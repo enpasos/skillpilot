@@ -1,0 +1,552 @@
+{
+  "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+  "currentGoal": {
+    "id": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "title": "Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen",
+    "titleEn": "Classify local maximum and minimum points using the second derivative",
+    "description": "Die lernende Person kann bei einer ganzrationalen Funktion mit der notwendigen Bedingung $f'(x_0)=0$ mögliche innere Extremstellen bestimmen und an einer solchen Stelle mit $f''(x_0)<0$ einen Hochpunkt, mit $f''(x_0)>0$ einen Tiefpunkt nachweisen. Sie kann dieses hinreichende Kriterium begründen, indem sie $f''(x_0)$ als Steigung des Graphen von $f'$ an seiner Nullstelle deutet, und bei $f''(x_0)=0$ anhand der Vorzeichen von $f'$ auf beiden Seiten entscheiden.",
+    "descriptionEn": "The learner can use the necessary condition $f'(x_0)=0$ to find candidate interior extrema of a polynomial function and, at such a location, establish a local maximum point when $f''(x_0)<0$ or a local minimum point when $f''(x_0)>0$. The learner can justify this sufficient test by interpreting $f''(x_0)$ as the slope of the graph of $f'$ at its zero and can decide the case $f''(x_0)=0$ from the signs of $f'$ on either side.",
+    "weight": 1,
+    "tags": [
+      "GK",
+      "LK"
+    ],
+    "contains": [],
+    "requires": [
+      "350fc8b1-ead0-4239-b28a-217cbd3bd1c3"
+    ],
+    "dimensionTags": {
+      "framework": "canonical-gymnasium-math",
+      "demandLevel": "AB2",
+      "processCompetencies": [
+        "K1.4",
+        "K2.3",
+        "K3.2"
+      ],
+      "guidingIdeas": [
+        "L1",
+        "L2",
+        "L4"
+      ],
+      "phase": "E"
+    },
+    "applicability": {
+      "jurisdiction": [
+        "DE-BB",
+        "DE-BE",
+        "DE-BW",
+        "DE-BY",
+        "DE-HB",
+        "DE-HE",
+        "DE-HH",
+        "DE-MV",
+        "DE-NI",
+        "DE-NW",
+        "DE-RP",
+        "DE-SH",
+        "DE-SL",
+        "DE-SN",
+        "DE-ST",
+        "DE-TH"
+      ]
+    },
+    "type": "atomic",
+    "semanticAtomic": true,
+    "resourceLinks": [
+      {
+        "type": "goal-visualization",
+        "resourceType": "image",
+        "role": "primary",
+        "skillpilotId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+        "title": "Visualisierung: Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen",
+        "url": "/assets/goal-visualizations/mathematik/d2b8f4e7-2418-412b-881f-917f04d26fca/d2b8f4e7-2418-412b-881f-917f04d26fca.p1-20261209.png",
+        "provider": "Claude · eigene SVG-Präzisionszeichnung (librsvg)",
+        "description": "Visualisierung zum Lernziel: Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen.",
+        "altText": "Überschrift „Hoch- und Tiefpunkte mit f″“. Oben der Graph von f(x) = x³ − 3x mit dem Hochpunkt H(−1 | 2) und dem Tiefpunkt T(1 | −2), beide mit waagerechter Tangente. Darunter, mit gleichen x-Werten senkrecht untereinander, der Graph von f′(x) = 3x² − 3; gestrichelte Linien führen von H und T zu den Nullstellen −1 und 1 von f′. Pfeile auf der Tangente an den Graphen von f′: Bei −1 fällt er mit der Steigung f″(−1) = −6 durch null, bei 1 steigt er mit der Steigung f″(1) = 6. Darunter zwei Kästen: „x = −1: f′(−1) = 0, f″(−1) < 0 → Hochpunkt“ und „x = 1: f′(1) = 0, f″(1) > 0 → Tiefpunkt“. Unten: „f″(x₀) ist die Steigung von f′ in x₀. Ist f″(x₀) = 0: das Vorzeichen von f′ links und rechts von x₀ entscheidet.“",
+        "lang": "de",
+        "license": "AI-generated, SkillPilot-curated",
+        "reviewStatus": "pilot"
+      }
+    ]
+  },
+  "dependentGoals": [
+    {
+      "id": "65cfab82-2269-4a28-880b-5d702e8cfe7a",
+      "title": "Hochpunkt, Tiefpunkt oder keiner von beiden?",
+      "description": "Die lernende Person kann selbstständig bei einer ganzrationalen Funktion mit der notwendigen Bedingung $f'(x_0)=0$ mögliche innere Extremstellen bestimmen und an einer solchen Stelle mit $f''(x_0)<0$ einen Hochpunkt, mit $f''(x_0)>0$ einen Tiefpunkt nachweisen. Sie kann dieses hinreichende Kriterium begründen, indem sie $f''(x_0)$ als Steigung des Graphen von $f'$ an seiner Nullstelle deutet, und bei $f''(x_0)=0$ anhand der Vorzeichen von $f'$ auf beiden Seiten entscheiden.",
+      "requires": [
+        "d2b8f4e7-2418-412b-881f-917f04d26fca"
+      ]
+    },
+    {
+      "id": "d5feba00-4336-4f26-8dba-0537a797eddb",
+      "title": "Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden",
+      "description": "Die lernende Person kann zunächst an ganzrationalen Funktionen notwendige und hinreichende Bedingungen für innere Extrem- und Wendestellen unterscheiden. Sie deutet die dritte Ableitung als Änderungsrate der zweiten Ableitung, verwendet f″(x₀) = 0 und f‴(x₀) ≠ 0 bei dreimal stetig differenzierbaren Funktionen als hinreichendes Wendekriterium und begründet mit Gegenbeispielen, warum f′(x₀) = 0 oder f″(x₀) = 0 allein nicht genügen und f‴(x₀) ≠ 0 für eine Wendestelle nicht notwendig ist.",
+      "requires": [
+        "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+        "d2b8f4e7-2418-412b-881f-917f04d26fca"
+      ]
+    }
+  ],
+  "exam": {
+    "id": "65cfab82-2269-4a28-880b-5d702e8cfe7a",
+    "shortKey": "assess_extremum_second_derivative",
+    "title": "Hochpunkt, Tiefpunkt oder keiner von beiden?",
+    "titleEn": "Local maximum, local minimum or neither?",
+    "description": "Die lernende Person kann selbstständig bei einer ganzrationalen Funktion mit der notwendigen Bedingung $f'(x_0)=0$ mögliche innere Extremstellen bestimmen und an einer solchen Stelle mit $f''(x_0)<0$ einen Hochpunkt, mit $f''(x_0)>0$ einen Tiefpunkt nachweisen. Sie kann dieses hinreichende Kriterium begründen, indem sie $f''(x_0)$ als Steigung des Graphen von $f'$ an seiner Nullstelle deutet, und bei $f''(x_0)=0$ anhand der Vorzeichen von $f'$ auf beiden Seiten entscheiden.",
+    "descriptionEn": "The learner can independently use the necessary condition $f'(x_0)=0$ to find candidate interior extrema of a polynomial function and, at such a location, establish a local maximum point when $f''(x_0)<0$ or a local minimum point when $f''(x_0)>0$. The learner can justify this sufficient test by interpreting $f''(x_0)$ as the slope of the graph of $f'$ at its zero and can decide the case $f''(x_0)=0$ from the signs of $f'$ on either side.",
+    "weight": 1,
+    "tags": [
+      "GK",
+      "LK",
+      "Practice",
+      "Assessment",
+      "ExamTask"
+    ],
+    "type": "atomic",
+    "contains": [],
+    "requires": [
+      "d2b8f4e7-2418-412b-881f-917f04d26fca"
+    ],
+    "dimensionTags": {
+      "framework": "canonical-gymnasium-math",
+      "demandLevel": "AB2",
+      "processCompetencies": [
+        "K1.4",
+        "K2.3",
+        "K3.2"
+      ],
+      "guidingIdeas": [
+        "L1",
+        "L2",
+        "L4"
+      ],
+      "phase": "E"
+    },
+    "applicability": {
+      "jurisdiction": [
+        "DE-BB",
+        "DE-BE",
+        "DE-BW",
+        "DE-BY",
+        "DE-HB",
+        "DE-HE",
+        "DE-HH",
+        "DE-MV",
+        "DE-NI",
+        "DE-NW",
+        "DE-RP",
+        "DE-SH",
+        "DE-SL",
+        "DE-SN",
+        "DE-ST",
+        "DE-TH"
+      ]
+    },
+    "nodeKind": "exam",
+    "examData": {
+      "reviewStatus": "released",
+      "coveredGoalIds": [
+        "d2b8f4e7-2418-412b-881f-917f04d26fca"
+      ],
+      "coveredStrands": [
+        "L1",
+        "L2",
+        "L4"
+      ],
+      "demandLevels": [
+        "AB2",
+        "AB3"
+      ],
+      "taskContent": "Gegeben sind die ganzrationalen Funktionen $p(x)=x^3-3x$, $q(x)=x^4$ und $r(x)=x^3$.\n\nA. Bestimme mit der notwendigen Bedingung alle Stellen, an denen der Graph von $p$ einen inneren Extrempunkt haben kann. Entscheide mit der zweiten Ableitung, welche Art von Extrempunkt an der kleineren dieser Stellen liegt, und gib den Punkt mit beiden Koordinaten an. (4 BE)\nB. Entscheide ebenso mit der zweiten Ableitung, welche Art von Extrempunkt an der größeren Stelle liegt, und gib den Punkt mit beiden Koordinaten an. (4 BE)\nC. Erkläre deine beiden Entscheidungen am Graphen von $p'$: Welche Steigung hat dieser Graph an seinen beiden Nullstellen, und wie wechselt dort das Vorzeichen von $p'$? (4 BE)\nD. Für $q$ gilt $q'(0)=0$ und $q''(0)=0$. Entscheide, ob der Graph von $q$ an der Stelle $0$ einen Hochpunkt, einen Tiefpunkt oder keinen Extrempunkt hat. Begründe deine Entscheidung mit den Vorzeichen von $q'$. (4 BE)\nE. Auch der Graph von $r$ hat an der Stelle $0$ eine waagerechte Tangente. Entscheide, ob dort ein Extrempunkt liegt, und begründe deine Entscheidung mit den Vorzeichen von $r'$. (4 BE)",
+      "taskContentEn": "Consider the polynomial functions $p(x)=x^3-3x$, $q(x)=x^4$ and $r(x)=x^3$.\n\nA. Use the necessary condition to find every location where the graph of $p$ can have an interior extreme point. Use the second derivative to decide which kind of extreme point lies at the smaller of these locations, and state the point with both coordinates. (4 marks)\nB. In the same way, use the second derivative to decide which kind of extreme point lies at the larger location, and state the point with both coordinates. (4 marks)\nC. Explain both decisions using the graph of $p'$: what is the slope of this graph at each of its two zeros, and how does the sign of $p'$ change there? (4 marks)\nD. For $q$, both $q'(0)=0$ and $q''(0)=0$ hold. Decide whether the graph of $q$ has a local maximum point, a local minimum point or no extreme point at $0$. Justify your decision using the signs of $q'$. (4 marks)\nE. The graph of $r$ also has a horizontal tangent at $0$. Decide whether there is an extreme point there, and justify your decision using the signs of $r'$. (4 marks)",
+      "solutionContent": "A. $p'(x)=3x^2-3=3(x+1)(x-1)$. Die notwendige Bedingung $p'(x)=0$ liefert die beiden Kandidaten $x=-1$ und $x=1$. Mit $p''(x)=6x$ gilt $p''(-1)=-6<0$. Zusammen mit $p'(-1)=0$ ist das hinreichend für einen Hochpunkt. Wegen $p(-1)=-1+3=2$ ist es der Hochpunkt $H(-1\\mid2)$.\nB. Es gilt $p'(1)=0$ und $p''(1)=6>0$. Das ist hinreichend für einen Tiefpunkt. Wegen $p(1)=1-3=-2$ ist es der Tiefpunkt $T(1\\mid-2)$.\nC. $p''$ ist die Ableitung von $p'$ und gibt deshalb die Steigung des Graphen von $p'$ an. An der Nullstelle $-1$ hat dieser Graph die Steigung $p''(-1)=-6$. Er fällt dort durch die Achse, also wechselt $p'$ von positiv zu negativ: Der Graph von $p$ steigt erst und fällt dann, an der Stelle $-1$ liegt ein Hochpunkt. An der Nullstelle $1$ hat der Graph von $p'$ die Steigung $p''(1)=6$. Er steigt dort durch die Achse, also wechselt $p'$ von negativ zu positiv: Der Graph von $p$ fällt erst und steigt dann, an der Stelle $1$ liegt ein Tiefpunkt. Kontrolle mit Werten: $p'(-2)=9>0$, $p'(0)=-3<0$, $p'(2)=9>0$.\nD. $q'(x)=4x^3$ und $q''(x)=12x^2$. Wegen $q''(0)=0$ entscheidet die zweite Ableitung hier nicht. Für $x<0$ ist $q'(x)=4x^3<0$, für $x>0$ ist $q'(x)>0$. $q'$ wechselt an der Stelle $0$ von negativ zu positiv. Der Graph von $q$ fällt also links von $0$ und steigt rechts davon, und an der Stelle $0$ liegt der Tiefpunkt $T(0\\mid0)$.\nE. $r'(x)=3x^2$, also $r'(0)=0$: Der Graph hat dort eine waagerechte Tangente. Für jedes $x\\neq0$ ist $r'(x)=3x^2>0$, also ist $r'$ links und rechts von $0$ positiv. Ohne Vorzeichenwechsel steigt der Graph von $r$ auf beiden Seiten von $0$, und an der Stelle $0$ liegt kein Extrempunkt. Die waagerechte Tangente allein genügt also nicht.\n\nBestanden ab 17 von 20 BE. Beurteile die gezeigte Leistung. Jede Teilaufgabe hat einen Kern: in A und B die Entscheidung über $p'(x_0)=0$ und das Vorzeichen von $p''(x_0)$, in C die Deutung von $p''$ als Steigung des Graphen von $p'$ an seinen Nullstellen mit dem Vorzeichenwechsel von $p'$, in D die Entscheidung über den Vorzeichenwechsel von $q'$, in E der Ausschluss über die beidseits positiven Werte von $r'$. Fehlt dieser Kern oder ist er durchgehend falsch begründet, erhält die Teilaufgabe 0 BE. Ein einzelner kleiner Rechen-, Vorzeichen-, Rundungs- oder Beschriftungsfehler bei erkennbar richtigem Kern kostet höchstens 0,5 BE, einmal und ohne Folgeabzug. Bewerte konsistente Folgeschritte mit dem eigenen Zwischenergebnis.",
+      "solutionContentEn": "A. $p'(x)=3x^2-3=3(x+1)(x-1)$. The necessary condition $p'(x)=0$ gives the two candidates $x=-1$ and $x=1$. With $p''(x)=6x$ we get $p''(-1)=-6<0$. Together with $p'(-1)=0$ this is sufficient for a local maximum point. Since $p(-1)=-1+3=2$, it is the local maximum point $H(-1\\mid2)$.\nB. Here $p'(1)=0$ and $p''(1)=6>0$. This is sufficient for a local minimum point. Since $p(1)=1-3=-2$, it is the local minimum point $T(1\\mid-2)$.\nC. $p''$ is the derivative of $p'$, so it gives the slope of the graph of $p'$. At the zero $-1$ this graph has slope $p''(-1)=-6$. It falls through the axis there, so $p'$ changes from positive to negative: the graph of $p$ first rises and then falls, and there is a local maximum point at $-1$. At the zero $1$ the graph of $p'$ has slope $p''(1)=6$. It rises through the axis there, so $p'$ changes from negative to positive: the graph of $p$ first falls and then rises, and there is a local minimum point at $1$. Check with values: $p'(-2)=9>0$, $p'(0)=-3<0$, $p'(2)=9>0$.\nD. $q'(x)=4x^3$ and $q''(x)=12x^2$. Since $q''(0)=0$, the second derivative does not decide this case. For $x<0$, $q'(x)=4x^3<0$; for $x>0$, $q'(x)>0$. So $q'$ changes from negative to positive at $0$. The graph of $q$ falls to the left of $0$ and rises to the right, and the local minimum point $T(0\\mid0)$ lies at $0$.\nE. $r'(x)=3x^2$, so $r'(0)=0$: the graph has a horizontal tangent there. For every $x\\neq0$, $r'(x)=3x^2>0$, so $r'$ is positive on both sides of $0$. Without a change of sign the graph of $r$ rises on both sides of $0$, and there is no extreme point at $0$. A horizontal tangent alone is therefore not enough.\n\nPass mark 17 out of 20. Grade the work shown. Each part has a core: in A and B the decision from $p'(x_0)=0$ and the sign of $p''(x_0)$, in C the interpretation of $p''$ as the slope of the graph of $p'$ at its zeros together with the change of sign of $p'$, in D the decision from the change of sign of $q'$, and in E the exclusion from the values of $r'$ being positive on both sides. If this core is missing or wrongly justified throughout, the part earns 0 marks. A single minor arithmetic, sign, rounding or labelling slip with clearly sound core reasoning costs at most 0.5 marks, once, with no follow-on deduction. Credit consistent follow-through from the learner's own intermediate result.",
+      "scoring": {
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "steps": [
+          {
+            "id": "A",
+            "points": 4,
+            "description": "1 BE für $p'$ und die Kandidaten $-1$ und $1$ aus der notwendigen Bedingung, 2 BE für die Entscheidung mit $p''(-1)=-6<0$ zusammen mit $p'(-1)=0$ als Hochpunkt, 1 BE für $H(-1\\mid2)$ mit beiden Koordinaten. Fehlt die Entscheidung mit der zweiten Ableitung oder ist sie durchgehend falsch begründet, 0 BE. / EN: 1 for $p'$ and the candidates $-1$ and $1$ from the necessary condition, 2 for the decision from $p''(-1)=-6<0$ together with $p'(-1)=0$ as a local maximum point, 1 for $H(-1\\mid2)$ with both coordinates. 0 if the decision by the second derivative is missing or wrongly justified throughout."
+          },
+          {
+            "id": "B",
+            "points": 4,
+            "description": "1 BE für $p''(1)=6$, 2 BE für den Schluss aus $p'(1)=0$ und $p''(1)>0$ auf einen Tiefpunkt, 1 BE für $T(1\\mid-2)$ mit beiden Koordinaten. Fehlt die Entscheidung mit der zweiten Ableitung oder ist sie durchgehend falsch begründet, 0 BE. / EN: 1 for $p''(1)=6$, 2 for concluding a local minimum point from $p'(1)=0$ and $p''(1)>0$, 1 for $T(1\\mid-2)$ with both coordinates. 0 if the decision by the second derivative is missing or wrongly justified throughout."
+          },
+          {
+            "id": "C",
+            "points": 4,
+            "description": "1 BE für $p''$ als Steigung des Graphen von $p'$, je 1 BE für die beiden Nullstellen mit der Steigung $-6$ beziehungsweise $6$ und dem passenden Vorzeichenwechsel von $p'$, 1 BE für den Schluss auf Steigen und Fallen von $p$ und damit auf die Art des Extrempunkts. Fehlt die Deutung von $p''$ als Steigung des Graphen von $p'$ an seinen Nullstellen oder der Vorzeichenwechsel von $p'$, 0 BE. / EN: 1 for $p''$ as the slope of the graph of $p'$, 1 each for the two zeros with slope $-6$ and $6$ and the matching change of sign of $p'$, 1 for concluding how $p$ rises and falls and hence the kind of extreme point. 0 if the interpretation of $p''$ as the slope of the graph of $p'$ at its zeros or the change of sign of $p'$ is missing."
+          },
+          {
+            "id": "D",
+            "points": 4,
+            "description": "1 BE für $q'(x)=4x^3$ und die Feststellung, dass $q''(0)=0$ nicht entscheidet, 2 BE für die Vorzeichen von $q'$ links und rechts von $0$, 1 BE für den Tiefpunkt $T(0\\mid0)$. Fehlt die Begründung über den Vorzeichenwechsel von $q'$ oder ist sie durchgehend falsch, 0 BE. / EN: 1 for $q'(x)=4x^3$ and stating that $q''(0)=0$ does not decide, 2 for the signs of $q'$ to the left and right of $0$, 1 for the local minimum point $T(0\\mid0)$. 0 if the justification by the change of sign of $q'$ is missing or wrong throughout."
+          },
+          {
+            "id": "E",
+            "points": 4,
+            "description": "1 BE für $r'(x)=3x^2$ mit $r'(0)=0$, 2 BE für $r'(x)>0$ auf beiden Seiten von $0$, 1 BE für den Schluss, dass kein Extrempunkt vorliegt, obwohl die Tangente waagerecht ist. Fehlt die Begründung über die beidseits positiven Werte von $r'$ oder ist sie durchgehend falsch, 0 BE. / EN: 1 for $r'(x)=3x^2$ with $r'(0)=0$, 2 for $r'(x)>0$ on both sides of $0$, 1 for concluding that there is no extreme point although the tangent is horizontal. 0 if the justification by the values of $r'$ being positive on both sides is missing or wrong throughout."
+          }
+        ]
+      },
+      "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/extremum-second-derivative-20261209-v1/author-assessments.json"
+    },
+    "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/extremum-second-derivative-20261209-v1/author-assessments.json"
+  },
+  "semanticKind": "curricularAtomic",
+  "previousMDecision": {
+    "schemaVersion": 1,
+    "reviewId": "canonical-math-full",
+    "ruleVersion": "memory-card-review-v1",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "fingerprint": "sha256:a7c352948d0a3bf4a6f05e8872b1320c420f81a750824d46cf379a4db861c967",
+    "status": "memory_required",
+    "memoryUseful": true,
+    "reviewedAt": "2026-12-09",
+    "reviewer": "Codex · unabhängige A/M/V9-Prüfung, Extremstellen Paket 1 (gpt-6.2-sol, nur lesend)",
+    "reason": "Die Kartensuche weist dem Ziel in beiden Sprachfassungen genau math_analysis_c17, math_analysis_c18 und math_analysis_c19 zu. Die ersten beiden Karten sichern knapp und fachlich richtig die hinreichenden Hoch- und Tiefpunktkriterien, die dritte die Rückfallregel bei $f'(x_0)=f''(x_0)=0$ für nichtkonstante Polynome; die deutschen und englischen Fassungen sind gleichbedeutend. Bei c19 sollte präzisiert werden, dass die Vorzeichen in hinreichend kleinen einseitigen Umgebungen von $x_0$ zu prüfen sind. Die Karten sichern den Abruf der Kriterien und der Fallunterscheidung, ohne deren Begründung oder Anwendung auf konkrete Funktionen zu ersetzen.",
+    "memoryGoalIds": [
+      "ca708087-71f8-5fae-91c5-b80721a4208f"
+    ],
+    "deckIds": [
+      "de_gymnasium_math_analysis_core"
+    ]
+  },
+  "memoryGoal": {
+    "id": "ca708087-71f8-5fae-91c5-b80721a4208f",
+    "title": "Lernkarten - Analysis-Kernregeln",
+    "titleEn": "Flashcards - Core Analysis Rules",
+    "description": "Die lernende Person festigt zentrale Ableitungs- und Stammfunktionsregeln sowie Bedingungen für Extrem- und Wendestellen und den Hauptsatz der Analysis. Verstehen und Anwenden werden in den zugehörigen Lernzielen geübt.",
+    "descriptionEn": "The learner consolidates key differentiation and antiderivative rules, criteria for extrema and inflection points, and the fundamental theorem of calculus. Understanding and application are practiced in the related learning goals.",
+    "weight": 1,
+    "tags": [
+      "GK",
+      "LK",
+      "srs-deck:de_gymnasium_math_analysis_core",
+      "memorization"
+    ],
+    "applicability": {
+      "jurisdiction": [
+        "DE-BB",
+        "DE-BE",
+        "DE-BW",
+        "DE-BY",
+        "DE-HB",
+        "DE-HE",
+        "DE-HH",
+        "DE-MV",
+        "DE-NI",
+        "DE-NW",
+        "DE-RP",
+        "DE-SH",
+        "DE-SL",
+        "DE-SN",
+        "DE-ST",
+        "DE-TH"
+      ]
+    },
+    "extendedData": {
+      "vocabularySource": "/data/de_gymnasium_math_flashcards_analysis_core.de.json",
+      "vocabularySourceEn": "/data/de_gymnasium_math_flashcards_analysis_core.en.json"
+    },
+    "contains": [],
+    "requires": [
+      "858113c5-e53b-57bb-b01f-ba95c3ddcb6f"
+    ],
+    "dimensionTags": {
+      "framework": "hessen-kc-2024",
+      "demandLevel": "AB1",
+      "processCompetencies": [
+        "K5"
+      ],
+      "guidingIdeas": [
+        "L1",
+        "L4"
+      ],
+      "phase": "GLOBAL"
+    },
+    "nodeKind": "memory",
+    "type": "atomic"
+  },
+  "cards": {
+    "checkedDeckPaths": [
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_biology_flashcards_core.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_biology_flashcards_core.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_biology_flashcards_native_tree_species.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_biology_flashcards_native_tree_species.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_biology_flashcards_vertebrate_groups.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_biology_flashcards_vertebrate_groups.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_chemistry_flashcards_arrhenius_names_formulas.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_chemistry_flashcards_arrhenius_names_formulas.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_chemistry_flashcards_basics_seki.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_chemistry_flashcards_bonding_structure.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_chemistry_flashcards_energy_q4.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_chemistry_flashcards_equilibria_q3.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_chemistry_flashcards_natural_q2.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_chemistry_flashcards_organic_q1.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_commercial_concepts_recall.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_elasticity_recall.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_flashcards_accounting_business_finance.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_flashcards_business_law.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_flashcards_international_development.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_flashcards_macro_money_policy.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_flashcards_market_order_policy.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_investigation_levels_recall.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_product_development_recall.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_economics_science_disciplines_recall.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_german_flashcards_grammar_orthography.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_german_flashcards_literary_forms.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_german_flashcards_literary_periods.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_german_flashcards_rhetoric_media_language.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_german_flashcards_text_argumentation.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_history_flashcards_19th_century.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_history_flashcards_cold_war_present.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_history_flashcards_democracy_dictatorship.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_history_flashcards_memory_culture.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_history_flashcards_premodern_revolution.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_informatics_flashcards_databases.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_informatics_flashcards_formal_languages.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_informatics_flashcards_graphs.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_informatics_flashcards_logic_programming.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_informatics_flashcards_network_oop.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_latin_flashcards_culture_philosophy_terms.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_latin_flashcards_morphology_core.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_latin_flashcards_rhetoric_style.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_latin_flashcards_syntax_constructions.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_latin_flashcards_vocabulary_word_formation.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_analysis_core.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_analysis_core.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_complex_parameter.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_complex_parameter.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_functions_basics.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_functions_basics.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_linalg_core.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_linalg_core.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_seki_core.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_seki_core.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_stochastics_core.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_stochastics_core.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_physics_flashcards_fields_q1.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.en.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_physics_flashcards_quantum_q3.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_physics_flashcards_structure_q4.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_physics_flashcards_waves_q2.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_politics_economics_flashcards_democracy_law.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_politics_economics_flashcards_europe_integration.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_politics_economics_flashcards_global_security.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_politics_economics_flashcards_market_social_policy.de.json",
+      "curricula/DE/Gymnasium/memory-decks/de_gymnasium_politics_economics_flashcards_participation_media.de.json"
+    ],
+    "matchedRows": [
+      {
+        "deckPath": "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_analysis_core.de.json",
+        "cardId": "math_analysis_c17"
+      },
+      {
+        "deckPath": "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_analysis_core.de.json",
+        "cardId": "math_analysis_c18"
+      },
+      {
+        "deckPath": "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_analysis_core.de.json",
+        "cardId": "math_analysis_c19"
+      },
+      {
+        "deckPath": "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_analysis_core.en.json",
+        "cardId": "math_analysis_c17"
+      },
+      {
+        "deckPath": "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_analysis_core.en.json",
+        "cardId": "math_analysis_c18"
+      },
+      {
+        "deckPath": "curricula/DE/Gymnasium/memory-decks/de_gymnasium_math_flashcards_analysis_core.en.json",
+        "cardId": "math_analysis_c19"
+      }
+    ],
+    "cardsOfThisGoal": [
+      {
+        "deckId": "de_gymnasium_math_analysis_core",
+        "cardId": "math_analysis_c17",
+        "de": {
+          "id": "math_analysis_c17",
+          "front": "Wie weist du mit der zweiten Ableitung bei $x_0$ einen Hochpunkt nach?",
+          "back": "Es gilt $f'(x_0)=0$ und $f''(x_0)<0$.",
+          "originGoalIds": [
+            "d2b8f4e7-2418-412b-881f-917f04d26fca"
+          ],
+          "category": "Kurvendiskussion",
+          "tags": [
+            "GK",
+            "LK"
+          ]
+        },
+        "en": {
+          "id": "math_analysis_c17",
+          "front": "How do you establish a local maximum point at $x_0$ using the second derivative?",
+          "back": "Both $f'(x_0)=0$ and $f''(x_0)<0$ hold.",
+          "originGoalIds": [
+            "d2b8f4e7-2418-412b-881f-917f04d26fca"
+          ],
+          "category": "Curve Analysis",
+          "tags": [
+            "GK",
+            "LK"
+          ]
+        },
+        "cardReviewRow": {
+          "schemaVersion": 1,
+          "reviewId": "canonical-math-full",
+          "ruleVersion": "memory-card-review-v1",
+          "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+          "deckId": "de_gymnasium_math_analysis_core",
+          "cardId": "math_analysis_c17",
+          "fingerprint": "sha256:2bc4d03012a3d03b9964a28bf1e2df807d833cc75efad5fcd487a28b55bdf1c2",
+          "status": "kept",
+          "necessary": true,
+          "originGoalIds": [
+            "d2b8f4e7-2418-412b-881f-917f04d26fca"
+          ],
+          "reviewedAt": "2026-12-09",
+          "reviewer": "Claude Opus 5.5 · Kartenautor (Paket 1 Extremstellen, 9. Dezember 2026)",
+          "reason": "Behalten: Der Nachweis eines Hochpunkts mit $f'(x_0)=0$ und $f''(x_0)<0$ ist der knappe Kriterienbaustein des Ziels d2b8f4e7 und muss in Klausuraufgaben sicher abrufbar sein. Ersetzt die ausgemusterte Karte math_analysis_c09 mit neuer ID; die Begründung über die Steigung des Graphen von $f'$ bleibt Gegenstand von Ziel und Prüfung."
+        }
+      },
+      {
+        "deckId": "de_gymnasium_math_analysis_core",
+        "cardId": "math_analysis_c18",
+        "de": {
+          "id": "math_analysis_c18",
+          "front": "Wie weist du mit der zweiten Ableitung bei $x_0$ einen Tiefpunkt nach?",
+          "back": "Es gilt $f'(x_0)=0$ und $f''(x_0)>0$.",
+          "originGoalIds": [
+            "d2b8f4e7-2418-412b-881f-917f04d26fca"
+          ],
+          "category": "Kurvendiskussion",
+          "tags": [
+            "GK",
+            "LK"
+          ]
+        },
+        "en": {
+          "id": "math_analysis_c18",
+          "front": "How do you establish a local minimum point at $x_0$ using the second derivative?",
+          "back": "Both $f'(x_0)=0$ and $f''(x_0)>0$ hold.",
+          "originGoalIds": [
+            "d2b8f4e7-2418-412b-881f-917f04d26fca"
+          ],
+          "category": "Curve Analysis",
+          "tags": [
+            "GK",
+            "LK"
+          ]
+        },
+        "cardReviewRow": {
+          "schemaVersion": 1,
+          "reviewId": "canonical-math-full",
+          "ruleVersion": "memory-card-review-v1",
+          "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+          "deckId": "de_gymnasium_math_analysis_core",
+          "cardId": "math_analysis_c18",
+          "fingerprint": "sha256:04146eb2cc56735c9c6b9a0e15b5fd255e65c9a3f67c11b600b13e984e88e64b",
+          "status": "kept",
+          "necessary": true,
+          "originGoalIds": [
+            "d2b8f4e7-2418-412b-881f-917f04d26fca"
+          ],
+          "reviewedAt": "2026-12-09",
+          "reviewer": "Claude Opus 5.5 · Kartenautor (Paket 1 Extremstellen, 9. Dezember 2026)",
+          "reason": "Behalten: Der Nachweis eines Tiefpunkts mit $f'(x_0)=0$ und $f''(x_0)>0$ ist der knappe Kriterienbaustein des Ziels d2b8f4e7 und muss in Klausuraufgaben sicher abrufbar sein; die Begründung über die Steigung des Graphen von $f'$ bleibt Gegenstand von Ziel und Prüfung."
+        }
+      },
+      {
+        "deckId": "de_gymnasium_math_analysis_core",
+        "cardId": "math_analysis_c19",
+        "de": {
+          "id": "math_analysis_c19",
+          "front": "$f'(x_0)=f''(x_0)=0$. Wie entscheidest du bei einer nichtkonstanten ganzrationalen Funktion?",
+          "back": "Prüfe das Vorzeichen von $f'$ in hinreichend kleinen einseitigen Umgebungen von $x_0$. Ein Wechsel von positiv zu negativ ergibt einen Hochpunkt, der umgekehrte Wechsel einen Tiefpunkt. Gleiches Vorzeichen auf beiden Seiten ergibt keinen Extrempunkt.",
+          "originGoalIds": [
+            "d2b8f4e7-2418-412b-881f-917f04d26fca"
+          ],
+          "category": "Kurvendiskussion",
+          "tags": [
+            "GK",
+            "LK"
+          ]
+        },
+        "en": {
+          "id": "math_analysis_c19",
+          "front": "$f'(x_0)=f''(x_0)=0$. How do you decide this case for a nonconstant polynomial function?",
+          "back": "Check the sign of $f'$ in sufficiently small one-sided neighbourhoods of $x_0$. Positive to negative gives a local maximum, negative to positive a local minimum, and the same sign on both sides gives neither.",
+          "originGoalIds": [
+            "d2b8f4e7-2418-412b-881f-917f04d26fca"
+          ],
+          "category": "Curve Analysis",
+          "tags": [
+            "GK",
+            "LK"
+          ]
+        },
+        "cardReviewRow": {
+          "schemaVersion": 1,
+          "reviewId": "canonical-math-full",
+          "ruleVersion": "memory-card-review-v1",
+          "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+          "deckId": "de_gymnasium_math_analysis_core",
+          "cardId": "math_analysis_c19",
+          "fingerprint": "sha256:049ed2a4c19e8736fa17266444bf6e0c635cf9d44aff6b856cb00284594ba453",
+          "status": "kept",
+          "necessary": true,
+          "originGoalIds": [
+            "d2b8f4e7-2418-412b-881f-917f04d26fca"
+          ],
+          "reviewedAt": "2026-12-09",
+          "reviewer": "Claude Opus 5.5 · Kartenautor (Paket 1 Extremstellen, 9. Dezember 2026)",
+          "reason": "Behalten in der endgültigen Fassung: Bei $f'(x_0)=f''(x_0)=0$ entscheidet das Vorzeichen von $f'$ in hinreichend kleinen einseitigen Umgebungen von $x_0$ (Präzisierung der M-Prüfung vom 9. Dezember 2026); die Karte sichert diese Rückfallregel des Ziels d2b8f4e7 als knappen Abruf. Anwenden an neuen Funktionen bleibt Gegenstand von Ziel und Prüfung."
+        }
+      }
+    ],
+    "c19AtPreviousReview": {
+      "deckId": "de_gymnasium_math_analysis_core",
+      "cardId": "math_analysis_c19",
+      "de": {
+        "id": "math_analysis_c19",
+        "front": "$f'(x_0)=f''(x_0)=0$. Wie entscheidest du bei einer nichtkonstanten ganzrationalen Funktion?",
+        "back": "Prüfe $f'$ links und rechts. Ein Wechsel von positiv zu negativ ergibt einen Hochpunkt, der umgekehrte Wechsel einen Tiefpunkt. Gleiches Vorzeichen ergibt keinen Extrempunkt.",
+        "originGoalIds": [
+          "d2b8f4e7-2418-412b-881f-917f04d26fca"
+        ],
+        "category": "Kurvendiskussion",
+        "tags": [
+          "GK",
+          "LK"
+        ]
+      },
+      "en": {
+        "id": "math_analysis_c19",
+        "front": "$f'(x_0)=f''(x_0)=0$. How do you decide this case for a nonconstant polynomial function?",
+        "back": "Check $f'$ on either side. Positive to negative gives a local maximum, negative to positive a local minimum, and the same sign gives neither.",
+        "originGoalIds": [
+          "d2b8f4e7-2418-412b-881f-917f04d26fca"
+        ],
+        "category": "Curve Analysis",
+        "tags": [
+          "GK",
+          "LK"
+        ]
+      },
+      "cardReviewRow": null
+    }
+  },
+  "knowledgeContext": {
+    "command": "npm --prefix app run knowledge-context -- d2b8f4e7-2418-412b-881f-917f04d26fca --full",
+    "sha256": "sha256:324b8ed47e9ecf77430f0f689691c072cb251fe1bfe68eb8e63c0793a7a1478d",
+    "text": "Wissenskontext: Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen (Lernziel, d2b8f4e7-2418-412b-881f-917f04d26fca)\nFach: Mathematik\nBeschreibung: Die lernende Person kann bei einer ganzrationalen Funktion mit der notwendigen Bedingung $f'(x_0)=0$ mögliche innere Extremstellen bestimmen und an einer solchen Stelle mit $f''(x_0)<0$ einen Hochpunkt, mit $f''(x_0)>0$ einen Tiefpunkt nachweisen. Sie kann dieses hinreichende Kriterium begründen, indem sie $f''(x_0)$ als Steigung des Graphen von $f'$ an seiner Nullstelle deutet, und bei $f''(x_0)=0$ anhand der Vorzeichen von $f'$ auf beiden Seiten entscheiden.\n\nBaut auf (1):\n- Monotonie und Extremstellen mit der ersten Ableitung untersuchen\n\nDarauf baut auf (1):\n- Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden\n\nNoch nicht gesichert im Bereich „Grundlagen der Analysis und mathematische Modelle“ (21):\n- Ableitungen elementarer Funktionen berechnen\n- Achsen, Skalen und Einheiten lesen\n- Arithmetische und geometrische Folgen beschreiben\n- Bisektionsverfahren zur Nullstellennäherung anwenden\n- Bogenmaß in periodischen Prozessen nutzen\n- Darstellungsform auswählen und begründen\n- Definitionsmenge einer Funktion bestimmen\n- Digitale Werkzeuge zur Analyse von Funktionen nutzen\n- Exponentielles Wachstum und Zerfall deuten\n- Funktionen digital darstellen und untersuchen\n- Ganzrationale Funktionen über Term und Graph beschreiben\n- Krümmung und Wendestellen mit der zweiten Ableitung untersuchen\n- Lokale Differenzierbarkeit am Graphen beurteilen\n- Momentane Änderungsrate qualitativ verstehen\n- Parameter linearer Funktionen deuten\n- Potenzfunktionen mit ganzzahligen Exponenten beschreiben\n- Quadratische Funktionen im Graphen deuten\n- Sekanten-, Tangenten- und Normalensteigungen mit Steigungswinkeln bestimmen\n- Symmetrie von Funktionsgraphen nachweisen\n- Tangenten- und Normalengleichungen bestimmen\n- Tangentengleichungen und Steigungswinkel bestimmen\n\nGesichert (38):\nMathematik – Einfache Zuordnungen, Tabellen und Diagramme / Funktionsgrundlagen / Jahrgangsstufe 7 / Strukturen und funktionale Zusammenhänge:\n- Zuordnungen analysieren\nMathematik – Frühe Zahlvorstellungen und Zahlendarstellungen / Jahrgangsstufe 5 / Zahlen, Terme und Algebra:\n- Dezimalsystem als Stellenwertsystem erklären und vergleichen\nMathematik – Frühe Zahlvorstellungen und Zahlendarstellungen / Jahrgangsstufe 6 / Zahlen, Terme und Algebra:\n- Brüche als Zahlen, Anteile und Quotienten deuten\n- Dezimalzahlen auf der Zahlengeraden, im Stellenwertsystem und als Bruch darstellen\nMathematik – Grundlagen der Analysis und mathematische Modelle:\n- Ableitung als Steigung im Punkt deuten\n- Faktor- und Summenregel beweisen und anwenden\n- Funktionsbegriff und Darstellungen verstehen\n- Funktionswerte aus Graphen ablesen\n- Funktionswerte berechnen\n- Ganzrationale Funktionen ableiten\n- Grenzwerte des Differenzenquotienten bestimmen\n- Mittlere Änderungsrate berechnen und deuten\n- Monotonie und Extremstellen mit der ersten Ableitung untersuchen\n- Potenzregel für ganzzahlige Exponenten exemplarisch begründen\n- Zusammenhang von f und f′ am Graphen beschreiben\nMathematik – Jahrgangsstufe 5:\n- Multiplikation und ganzzahlige Division als Umkehroperationen nutzen\nMathematik – Jahrgangsstufe 5 / Zahlen, Terme und Algebra:\n- Aussagen über ganze Zahlen prüfen und mit Gegenbeispielen widerlegen\n- Einfache additive Gleichungen durch Umkehraufgaben lösen\n- Ganze Zahlen addieren\n- Ganze Zahlen ordnen und an der Zahlengeraden darstellen\n- Ganze Zahlen subtrahieren\n- Klammerterme und Rechenreihenfolge sicher auswerten\n- Natürliche Zahlen darstellen und am Zahlenstrahl verorten\n- Natürliche Zahlen in Primfaktoren zerlegen\n- Natürliche Zahlen ordnen und vergleichen\n- Natürliche Zahlen runden\n- Rechenvorteile mit Kommutativ- und Assoziativgesetz nutzen\n- Rechnungen mit Umkehroperationen überprüfen\n- Teilbarkeit durch 2, 3, 5 und 10 prüfen und begründen\n- Unbegrenztheit der natürlichen Zahlen mit dem Nachfolgerprinzip begründen\n- Vier Grundrechenarten mit natürlichen Zahlen in Sachsituationen auswählen und prüfen\nMathematik – Jahrgangsstufe 6 / Zahlen, Terme und Algebra:\n- Anteilssachprobleme mit rationalen Zahlen modellieren\n- Bruchdarstellungen verwenden und wechseln\n- Brüche und Dezimalbrüche ineinander umwandeln\n- Rationale Zahlen addieren und subtrahieren\n- Rationale Zahlen multiplizieren und dividieren\n- Rechengesetze bei rationalen Zahlen nutzen\n- Terme mit rationalen Zahlen strukturiert auswerten\n\nRegel: Was ein Ziel des Katalogs erarbeitet, darf nur benutzt werden, wenn dieses Ziel gesichert ist. Was kein Ziel des Katalogs erarbeitet, gilt als Grundwissen und wird im Review beurteilt.\nWas dieses Ziel selbst erarbeitet, ist Gegenstand der Arbeit.\n"
+  }
+}

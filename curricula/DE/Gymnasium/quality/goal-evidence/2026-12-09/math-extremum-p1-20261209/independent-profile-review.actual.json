@@ -2,181 +2,107 @@
   {
     "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
     "decision": "accept",
-    "revisionCheckSha256": "sha256:b69647a9bbc0a01c2641664b6cfb94fc632e75fd53cfd8e571eda99b5ef2508e",
-    "reviewInputFingerprint": "sha256:310305ae891f997a81c9f130f5bba01dd88a0bbe0afe14199148b3f43b772633",
+    "revisionCheckSha256": "sha256:521873b4ca51a7a9795d990793a40c3fe903993874ff6dd91263f7f205fd0007",
+    "reviewInputFingerprint": "sha256:738d54449f933c422f3c576ed9c77e3456d8610c18f86e9b4a95f8afe05f590d",
     "profileFingerprint": "sha256:55fed9189a0f90c268ec1dfb34373ab700b1ada73c1b43b8d856e5f6c8248f3e",
-    "reviewedAt": "2026-12-09T17:41:12Z",
+    "reviewedAt": "2026-12-09T20:19:57Z",
     "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Prüfung gpt-6.2-astra, nur lesend)",
-    "reason": "Das Profil deckt alle vier Bestandteile des Ziels ab: die notwendige Bedingung, beide Vorzeichen des hinreichenden Kriteriums, deren Begründung über die Steigung des Graphen von $f'$ an seiner Nullstelle und die Entscheidung bei $f''(x_0)=0$. Die beiden Fälle sind unabhängig lösbar und verlangen eigene Rechnungen und Begründungen, die das Bild nicht vorwegnimmt. Das Profil entspricht dem Satzschema, nutzt das gesicherte Vorwissen zur ersten Ableitung gezielt und verlangt keine Kompetenz aus einem nachfolgenden Ziel.",
+    "reason": "Das schemagültige Profil deckt alle vier Zielbestandteile ab: die notwendige Bedingung, beide hinreichenden Vorzeichenkriterien, ihre Begründung über die Steigung des Graphen von $f'$ an seiner Nullstelle und die Entscheidung bei $f''(x_0)=0$. Die beiden Fälle sind unabhängig lösbar und verlangen eigene Rechnungen und Begründungen. Das Vorzeichenwissen aus dem Ziel 350fc8b1 dient der Begründung und der Entscheidung im Grenzfall. Beide Fälle kommen mit dem gesicherten Vorwissen und den gegebenen Hilfen aus.",
     "corrections": [],
     "caseReviews": [
       {
         "caseId": "three-candidate-extrema",
-        "reason": "Akzeptiert: Die gegebene Faktorisierung und die Nullproduktregel liefern alle drei Kandidaten. Die Steigungen $f''(-2)=72$, $f''(0)=-24$ und $f''(1)=36$ begründen über die jeweiligen Vorzeichenwechsel von $f'$ die Tiefpunkte $T_1(-2\\mid-32)$ und $T_2(1\\mid-5)$ sowie den Hochpunkt $H(0\\mid0)$. Bei $x=2$ schließt $f'(2)=96\\ne 0$ trotz $f''(2)=168>0$ einen inneren Extrempunkt aus."
+        "reason": "Akzeptiert: Die gegebene Faktorisierung und die Nullproduktregel liefern die Kandidaten $x=-2$, $x=0$ und $x=1$. Die Steigungen $72$, $-24$ und $36$ begründen über die jeweiligen Vorzeichenwechsel von $f'$ die Tiefpunkte $T_1(-2\\mid -32)$ und $T_2(1\\mid -5)$ sowie den Hochpunkt $H(0\\mid 0)$; auch an der mit dem Bild gemeinsamen Stelle $x=1$ müssen Steigung und Punktkoordinaten neu bestimmt werden. Bei $x=2$ schließt $f'(2)=96\\ne 0$ trotz $f''(2)=168>0$ einen inneren Extrempunkt aus."
       },
       {
         "caseId": "same-second-derivative-different-outcomes",
-        "reason": "Akzeptiert: Bei $x=1$ verschwinden für alle drei Funktionen die erste und die zweite Ableitung. Aus den gegebenen Termen folgen für die erste Ableitung links und rechts die Vorzeichenpaare $(-,+)$, $(+,-)$ und $(+,+)$, also bei $g$ der Tiefpunkt $T(1\\mid2)$, bei $h$ der Hochpunkt $H(1\\mid3)$ und bei $k$ kein Extrempunkt. Damit erklärt die lernende Person an einem frischen Fall, warum derselbe Wert der zweiten Ableitung drei verschiedene Ergebnisse zulässt."
+        "reason": "Akzeptiert: Bei $x=1$ verschwinden jeweils beide Ableitungen, und aus den gegebenen Termen folgen für die erste Ableitung links und rechts die Vorzeichenpaare $(-,+)$, $(+,-)$ und $(+,+)$. Damit hat $g$ den Tiefpunkt $T(1\\mid 2)$, $h$ den Hochpunkt $H(1\\mid 3)$ und $k$ dort keinen Extrempunkt. Das Bild nennt für diesen Grenzfall das Verfahren und lässt alle drei konkreten Entscheidungen offen."
       }
     ],
     "proposal": {
-      "packetSha256": "sha256:b7c6885108a1c487676f73567e8131335d91d620a7d24b8ee8bbf6064000e604",
+      "packetSha256": "sha256:0c119be899e5acfcfadc8e5a20235a8fb377e6c95c8bec04816804913f366b60",
       "reviewer": "Codex · P-Vorschlag, Mathematik (gpt-6.2-sol, nur lesend)",
-      "reviewedAt": "2026-12-09T17:38:56Z",
-      "decisionOnPreviousProfile": "new",
-      "reason": "Das Profil verlangt die Bestimmung möglicher innerer Extremstellen, den begründeten Nachweis von Hoch- und Tiefpunkten mit der zweiten Ableitung und die Entscheidung bei verschwindender zweiter Ableitung. Der erste Fall prüft das Kriterium an einer neuen ganzrationalen Funktion mit drei möglichen Extremstellen und überprüft ausdrücklich seine Anwendungsbedingung. Der zweite Fall verlangt eine eigenständige Entscheidung zwischen drei unterschiedlichen lokalen Verläufen bei identischem Befund der zweiten Ableitung und ist unabhängig vom ersten Fall lösbar.",
-      "caseReviews": [],
-      "profileChangeNeeded": true
-    },
-    "profileChangeNeeded": false
-  },
-  {
-    "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
-    "decision": "accept_with_corrections",
-    "revisionCheckSha256": "sha256:6b9071f9befa9107568e893e3096b403d6594c21b0be4bade43d3f1907336485",
-    "reviewInputFingerprint": "sha256:6a451673e48ac561d1b5337b8be12e097d3d8ae449ad2e045fedb9f8949256b6",
-    "profileFingerprint": "sha256:c8ce57adb773edcc3f7e996b1f339b6e55e07126abc5698115d2ffa5198970cd",
-    "reviewedAt": "2026-12-09T17:42:55Z",
-    "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Prüfung gpt-6.2-astra, nur lesend)",
-    "reason": "Das Profil deckt die Deutung der zweiten Ableitung als Änderungsrate der Steigung, beide Krümmungsrichtungen, den begründeten Wendepunkt und den Sonderfall der waagerechten Tangente vollständig ab. Kein Fall verlangt oder prüft das Hoch- und Tiefpunktkriterium aus d2b8f4e7, also $f'(x_0)=0$ zusammen mit $f''(x_0)<0$ oder $f''(x_0)>0$, und auch der Extremumnachweis über einen Vorzeichenwechsel von $f'$ wird nicht erneut verlangt. Die Fälle nutzen das gesicherte Vorwissen und ermöglichen unabhängige Nachweise durch Kontextdeutung und Funktionsvergleich, deren Ergebnisse das Bild nicht vorgibt. Kleine Präzisierungen betreffen die Bedeutung der Änderungsrate und die Modellannahme zum Zufluss.",
-    "corrections": [
-      "Bei rate-at-inflection unterscheiden beide Sprachfassungen den Funktionswert und die momentane Änderungsrate anhand ihrer Bedeutung, da ihre Zahlenwerte an einer Wendestelle übereinstimmen können.",
-      "Bei volume-inflow geben beide Aufgabenfassungen an, dass sich das Flüssigkeitsvolumen ausschließlich durch Zufluss ändert, weil aus dem Volumenverlauf allein nur der Nettozufluss folgt.",
-      "Die englische Aufgabenfassung von volume-inflow benennt das Volumen als die Größe, deren Änderungsrate am Wendepunkt zu deuten ist.",
-      "Die englische Aufgabenfassung von cooling-rate benennt entsprechend die Temperatur als die Größe, deren Änderungsrate an der Wendestelle zu erklären ist."
-    ],
-    "caseReviews": [
-      {
-        "caseId": "volume-inflow",
-        "reason": "Akzeptiert: Der Wechsel von Links- zu Rechtskrümmung begründet $W(2\\mid 26)$ und den maximalen Volumenzuwachs von $12\\,\\mathrm{L/min}$. Als Zuflussrate ist dieser Wert mit der ergänzten Modellannahme eindeutig, und $V''(1)=6\\,\\mathrm{L/min^2}$ ist als momentane Zunahme dieser Rate richtig gedeutet."
-      },
-      {
-        "caseId": "cooling-rate",
-        "reason": "Akzeptiert: Bei $t=1$ wechselt $T''$ von negativ zu positiv, sodass die Temperaturänderungsrate zunächst fällt und anschließend steigt. Ihr kleinster Wert $T'(1)=-4\\,{}^{\\circ}\\mathrm{C/min}$ bedeutet die stärkste Abkühlung bei einer Temperatur von $30\\,{}^{\\circ}\\mathrm{C}$. Die Deutung einer zunehmend negativen Rate verlangt einen eigenständigen Transfer gegenüber dem Zuflussmodell."
-      },
-      {
-        "caseId": "stationary-inflection-vs-extremum",
-        "reason": "Akzeptiert: Beide Graphen haben bei $x=0$ eine waagerechte Tangente. Während $f''(x)=6x$ das Vorzeichen wechselt und damit den Terrassenpunkt $W(0\\mid 2)$ begründet, bleibt $g''(x)=12x^2$ auf beiden Seiten positiv. Damit ist der Vergleich vollständig begründet, ohne dass für $g$ ein Tiefpunkt nachgewiesen werden muss."
-      }
-    ],
-    "proposal": {
-      "packetSha256": "sha256:95cccb01b0dc904b6aed126917938bed699fecad84e6ed27f2f3cd96fcf15752",
-      "reviewer": "Codex · P-Vorschlag, Mathematik (gpt-6.2-sol, nur lesend)",
-      "reviewedAt": "2026-12-09T17:38:46Z",
-      "decisionOnPreviousProfile": "revise",
-      "reason": "Das bisherige Profil beansprucht nicht das nun vorausgesetzte hinreichende Extremstellenkriterium $f'(x_0)=0$ zusammen mit $f''(x_0)<0$ oder $f''(x_0)>0$. Der dritte Anwendungsfall verlangt jedoch bei verschwindender zweiter Ableitung ausdrücklich einen Extrempunktnachweis anhand des Vorzeichenwechsels der ersten Ableitung und prüft damit eine bereits gesicherte Kompetenz erneut. Die beiden Sachkontexte bleiben fachlich tragfähig; die Bestimmung der Krümmungsrichtungen und die Deutung der Steigungsänderung werden als beobachtbare Leistungen präzisiert. Alle überarbeiteten Fälle sind mit dem gesicherten Vorwissen lösbar und verlangen eigenständige Leistungen über die Bildinformation hinaus.",
+      "reviewedAt": "2026-12-09T20:18:30Z",
+      "decisionOnPreviousProfile": "keep",
+      "reason": "Das schemagültige Profil deckt alle vier Bestandteile der unveränderten Zielbeschreibung fachlich richtig und vollständig ab. Das neu gezeichnete Bild veranschaulicht zwar die hinreichenden Kriterien und benennt das Vorgehen bei $f''(x_0)=0$, nimmt aber die konkreten Rechnungen, Begründungen und Entscheidungen der beiden Anwendungsfälle nicht vorweg. Beide Fälle sind unabhängig voneinander mit dem gesicherten Vorwissen und den gegebenen Angaben lösbar. Das Vorzeichenwechselkriterium wird zielgerecht zur Begründung und zur Entscheidung bei verschwindender zweiter Ableitung eingesetzt, ohne das vorausgesetzte Ziel erneut als eigenen Inhalt zu prüfen oder nachfolgende Kompetenzen vorwegzunehmen.",
       "caseReviews": [
         {
-          "caseId": "volume-inflow",
-          "reason": "Akzeptiert: Die Berechnungen sind richtig, und die Deutung des maximalen Zuflusses ergibt sich unmittelbar aus dem untersuchten Krümmungswechsel. Die kontextbezogene Interpretation beider Ableitungen verlangt eine eigenständige Leistung, die das Bild nicht vorwegnimmt."
+          "caseId": "three-candidate-extrema",
+          "reason": "Akzeptiert: Die gegebene Faktorisierung und die ausdrücklich erläuterte Nullproduktregel ermöglichen die Bestimmung aller drei möglichen Extremstellen; sämtliche Ableitungswerte, Punktkoordinaten und Begründungen sind korrekt. Die drei unterschiedlichen Steigungen $72$, $-24$ und $36$ erfordern eine eigenständige Anwendung und Deutung des Kriteriums, die das aktuelle Bild nicht vorwegnimmt. Die zusätzliche Prüfung bei $x=2$ macht die Bedeutung der notwendigen Bedingung sichtbar."
         },
         {
-          "caseId": "cooling-rate",
-          "reason": "Akzeptiert: Die negative Änderungsrate am Wendepunkt und ihre Veränderung liefern einen sinnvollen Transfer gegenüber dem Zuflussmodell. Die äquivalente ausmultiplizierte Funktionsgleichung stellt sicher, dass keine zusätzliche Ableitungsregel oder ungesicherte Termumformung benötigt wird."
-        },
-        {
-          "caseId": "stationary-inflection-vs-extremum",
-          "reason": "Abgelehnt: Der geforderte Nachweis des Tiefpunkts von $g$ durch den Vorzeichenwechsel von $g'$ bei $g''(0)=0$ prüft unmittelbar eine Leistung der vorausgesetzten Ziele. Der Funktionsvergleich bleibt geeignet, wenn er ausschließlich die Unterscheidung zwischen einem Sattelpunkt und einem Punkt mit waagerechter Tangente ohne Krümmungswechsel verlangt."
+          "caseId": "same-second-derivative-different-outcomes",
+          "reason": "Akzeptiert: Die gegebenen Ableitungsterme ermöglichen mit gesichertem Vorzeichenwissen die eigenständige Herleitung der Vorzeichenpaare $(-,+)$, $(+,-)$ und $(+,+)$. Alle drei Entscheidungen sowie die angegebenen Extrempunktkoordinaten sind korrekt. Das aktuelle Bild nennt lediglich das Entscheidungsverfahren bei $f''(x_0)=0$, zeigt aber keinen der drei konkreten Befunde dieses Falls."
         }
       ],
-      "profileChangeNeeded": true
+      "profileChangeNeeded": false
     },
-    "profileChangeNeeded": false
+    "profileChangeNeeded": false,
+    "earlierRound": {
+      "reason": "superseded by the redrawn image and its new alt text",
+      "commit": "e18748bceddd179a23a9bb0f0250beeaa9cd26a8",
+      "packetSha256": "sha256:b7c6885108a1c487676f73567e8131335d91d620a7d24b8ee8bbf6064000e604",
+      "revisionCheckSha256": "sha256:b69647a9bbc0a01c2641664b6cfb94fc632e75fd53cfd8e571eda99b5ef2508e",
+      "reviewInputFingerprint": "sha256:310305ae891f997a81c9f130f5bba01dd88a0bbe0afe14199148b3f43b772633",
+      "profileFingerprint": "sha256:55fed9189a0f90c268ec1dfb34373ab700b1ada73c1b43b8d856e5f6c8248f3e",
+      "firstDecision": "new",
+      "firstAt": "2026-12-09T17:38:56Z",
+      "checkDecision": "accept",
+      "checkAt": "2026-12-09T17:41:12Z",
+      "corrections": []
+    }
   },
   {
     "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
     "decision": "accept",
-    "revisionCheckSha256": "sha256:c2e36733bcb7b14396fa6797cffbbe810b93a9909b2b681359b90dfba505db4e",
-    "reviewInputFingerprint": "sha256:92eb822aa0b440e946257236ada7dd6e23abc134d112495a7a93086455cf0e98",
+    "revisionCheckSha256": "sha256:0f19e85c55b5ddfd38c6ff1a3064ad2be5f5619957db36a6c3c1ab1d45f90abb",
+    "reviewInputFingerprint": "sha256:ecc680330a7782720efb7fc0909d5173057d886a946db68a9098f8e81cba7e7f",
     "profileFingerprint": "sha256:985831d76074ffa0a54c995da8b4a91e294c975720b38f6465b7d8df6563006e",
-    "reviewedAt": "2026-12-09T17:41:27Z",
+    "reviewedAt": "2026-12-09T20:20:05Z",
     "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Prüfung gpt-6.2-astra, nur lesend)",
-    "reason": "Das Profil erfüllt das Satzschema und deckt die aktuelle Zielbeschreibung vollständig ab. Die beiden unabhängigen Fälle verlangen, die Richtung der Kriterien zu begründen, Gegenbeispiele zu belegen und die dritte Ableitung als lokale Änderungsrate der zweiten zu deuten. Der Wechsel von zwei Funktionstermen zu einer gegebenen zweiten Ableitung mit drei Kandidatenstellen ermöglicht einen eigenständigen Transfer mit dem gesicherten Vorwissen.",
+    "reason": "Das Profil erfüllt das Satzschema und deckt die Zielbeschreibung vollständig ab. Es verlangt die korrekte Schlussrichtung unter den jeweiligen Differenzierbarkeitsvoraussetzungen, alle drei geforderten Gegenbeispiele und die Deutung der dritten Ableitung als momentane Änderungsrate der zweiten. Der Wechsel vom lokalen Vergleich zweier Funktionsterme zur Beurteilung dreier Stellen anhand einer gegebenen zweiten Ableitung ermöglicht zwei unabhängige Nachweise mit gesichertem Vorwissen.",
     "corrections": [],
     "caseReviews": [
       {
         "caseId": "stationary-test",
-        "reason": "Akzeptiert: Trotz $p'(0)=0$ liegen die Funktionswerte links von null über und rechts von null unter $p(0)$, während $q$ bei null trotz $q''(0)=0$ ein strenges lokales Minimum hat. Das Bild liefert keinen dieser lokalen Vergleiche für die gegebenen Polynome. Die Stelle ist vorgegeben, und die Extremstellenkenntnisse aus d2b8f4e7 dienen dazu, die behauptete Hinlänglichkeit im ersten und die behauptete Notwendigkeit im zweiten Beispiel zu widerlegen."
+        "reason": "Akzeptiert: Obwohl $p'(0)=0$ gilt, liegen die Funktionswerte unmittelbar links von null über und rechts von null unter $p(0)$, womit die behauptete Hinlänglichkeit widerlegt ist. Bei $q$ folgt aus der Faktorform ein strenges lokales Minimum bei null mit $q''(0)=0$, womit auch die behauptete Notwendigkeit von $q''(0)>0$ widerlegt ist. Beide im Bild ungelösten Wertvergleiche nutzen das Extremstellenwissen aus d2b8f4e7 zur Prüfung der jeweiligen Schlussrichtung."
       },
       {
         "caseId": "inflection-test",
-        "reason": "Akzeptiert: Bei $x=-1$ greift das hinreichende Wendekriterium, und $g'''(-1)=-8$ gibt die momentane Änderungsrate von $g''$ an. Bei $x=0$ bleibt $g''$ beidseits negativ, bei $x=1$ wechselt es trotz $g'''(1)=0$ von negativ zu positiv. Diese im Bild ungelöste Zuordnung nutzt den bekannten Vorzeichenwechsel aus b3604df4, um zwei unterschiedliche Implikationen zu widerlegen."
+        "reason": "Akzeptiert: Bei $x=-1$ fällt $g''$ mit der momentanen Änderungsrate $g'''(-1)=-8$ durch null, sodass das hinreichende Wendekriterium greift. Bei $x=0$ bleibt $g''$ beidseits negativ, bei $x=1$ wechselt es trotz $g'''(1)=0$ von negativ zu positiv. Diese im Bild ungelöste Zuordnung nutzt das Vorzeichenkriterium aus b3604df4, um am selben Polynom die behauptete Hinlänglichkeit von $g''(x_0)=0$ und die behauptete Notwendigkeit von $g'''(x_0)\\ne 0$ unabhängig zu widerlegen."
       }
     ],
     "proposal": {
-      "packetSha256": "sha256:ec594f1a00a6c95043073979c91f20701bf1e2bf0dee9e9f7b751e1c555383a6",
+      "packetSha256": "sha256:df2de03256488b227d26312fe06ed1d0891dedd31c2259432ed91bae3c7b3ddc",
       "reviewer": "Codex · P-Vorschlag, Mathematik (gpt-6.2-sol, nur lesend)",
-      "reviewedAt": "2026-12-09T17:39:47Z",
-      "decisionOnPreviousProfile": "revise",
-      "reason": "Die logische Unterscheidung notwendiger und hinreichender Bedingungen, die Gegenbeweisführung und die Deutung der dritten Ableitung sind fachlich tragfähig. Das neue Bild nimmt jedoch die wesentlichen Gegenbeispiele beider Anwendungsfälle vorweg. Die Bestimmung von Sattelpunkten, das vollständige Bilden der Ableitungskette und die rechnerische Bestimmung von Hoch- und Tiefpunkten sind bereits gesichertes Vorwissen und dürfen nicht erneut als eigenständige Zielkompetenzen verlangt werden. Das bisherige Profil wird deshalb auf die logische Beurteilung der Kriterien, frische Gegenbeispiele und die tatsächliche Anwendung des hinreichenden Wendekriteriums konzentriert.",
+      "reviewedAt": "2026-12-09T20:18:38Z",
+      "decisionOnPreviousProfile": "keep",
+      "reason": "Das schemagültige Profil deckt die unveränderte Zielbeschreibung fachlich richtig und vollständig ab, einschließlich der Deutung der dritten Ableitung und sämtlicher geforderter Gegenbeispiele. Die Kenntnisse aus beiden aktuellen direkten Voraussetzungen werden als Werkzeuge zur Beurteilung der logischen Tragweite der Kriterien genutzt und nicht als eigenständige Kompetenzen erneut geprüft. Beide Anwendungsfälle verlangen auch gegenüber dem neu gezeichneten Bild eigenständige mathematische Begründungen und sind mit dem gesicherten Vorwissen und den gegebenen Angaben lösbar.",
       "caseReviews": [
         {
           "caseId": "stationary-test",
-          "reason": "Abgelehnt: Das Gegenbeispiel $f(x)=x^3$ und das lokale Verhalten von $f(x)=x^4$ sind im aktuellen Bild dargestellt. Die zusätzlich verlangte Sattelpunktbestimmung und vollständige Ableitungskette prüfen bereits gesicherte Voraussetzungen statt der eigenständigen logischen Unterscheidung."
+          "reason": "Akzeptiert: Trotz $p'(0)=0$ liegt bei $p$ keine Extremstelle vor, während $q$ trotz $q''(0)=0$ ein strenges lokales Minimum besitzt. Die gegebenen faktorisierten Terme ermöglichen die erforderlichen lokalen Funktionswertvergleiche mit gesichertem Vorwissen, ohne ein Gegenbeispiel aus dem Bild zu übernehmen. Die Extremstellenkenntnisse dienen gezielt der Widerlegung zweier unterschiedlicher behaupteter Implikationen."
         },
         {
           "caseId": "inflection-test",
-          "reason": "Abgelehnt: Das aktuelle Bild erklärt sowohl das Gegenbeispiel $f(x)=x^4$ als auch den Wendepunkt bei $f(x)=x^5$ trotz verschwindender dritter Ableitung vollständig. Die Deutung der dritten Ableitung im Volumenmodell ist fachlich richtig und eigenständig, aber eine tatsächliche Anwendung des hinreichenden Wendekriteriums auf einen neuen Fall fehlt."
+          "reason": "Akzeptiert: Bei $x=-1$ greift das hinreichende Wendekriterium mit $g'''(-1)=-8$, dessen Wert als momentane Änderungsrate der zweiten Ableitung zu deuten ist. Bei $x=0$ bleibt die zweite Ableitung beidseits negativ, während sie bei $x=1$ trotz $g'''(1)=0$ das Vorzeichen wechselt. Diese eigenständige Zuordnung dreier Kandidatenstellen ist im Bild nicht vorweggenommen und nutzt die gesicherten Krümmungskenntnisse zur Unterscheidung notwendiger und hinreichender Bedingungen."
         }
       ],
-      "profileChangeNeeded": true
-    },
-    "profileChangeNeeded": false
-  },
-  {
-    "goalId": "7feaaebd-cc8d-522b-8b3a-ea22675c65dd",
-    "decision": "accept",
-    "revisionCheckSha256": "sha256:2a03c13ff401f27aabcdf7b7da075dff9e8481e16fde7a70c247b142dc09a1e9",
-    "reviewInputFingerprint": "sha256:bbc2b59bd858be0360fbddd5334526230c2048ac4fbe86c993458fa07f1aa055",
-    "profileFingerprint": "sha256:3e6342dd995a67606385959543e62690b5a6055f5d37c04eae7cfcbecb0b896e",
-    "reviewedAt": "2026-12-09T18:05:02Z",
-    "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Prüfung gpt-6.2-astra, nur lesend)",
-    "reason": "Das Profil deckt die aktuelle Zielbeschreibung vollständig ab. Beide Fälle verlangen, sämtliche inneren Extremstellen in Abhängigkeit vom Parameter zu bestimmen und die Art der zugehörigen Extrempunkte zu begründen. Die quadratische Schar liefert den direkten Nachweis, die kubische Schar einen unabhängigen Transfer durch den Typwechsel und das Zusammenfallen der stationären Stellen. Die Ableitungskriterien aus d2b8f4e7 dienen als Werkzeug für diese Untersuchung. Auch die übrigen Voraussetzungen werden nur angewendet.",
-    "corrections": [],
-    "caseReviews": [
-      {
-        "caseId": "shifted-quadratic-full-minimum",
-        "reason": "Akzeptiert: Aus $p'_a(x)=4x-8a$ folgt für jedes reelle $a$ genau eine stationäre Stelle $x=2a$, an der $p''_a(2a)=4>0$ einen Tiefpunkt nachweist. Da die Scharfunktionen überall differenzierbar sind, ist damit jede weitere innere Extremstelle ausgeschlossen. Die Rechnung ist mit dem gesicherten Vorwissen möglich und verlangt eine eigene Herleitung, denn das Bild liefert für seine Schar die andere Stelle $x=a$."
-      },
-      {
-        "caseId": "cubic-merged-stationary-transfer",
-        "reason": "Akzeptiert: Mit der angegebenen Faktorisierungshilfe und der Nullproduktregel ergeben sich aus $q'_a(x)=3x(x-2a)$ alle Kandidaten. Für $a>0$ begründen $q''_a(0)=-6a<0$ und $q''_a(2a)=6a>0$ den Hochpunkt bei $x=0$ und den Tiefpunkt bei $x=2a$, für $a<0$ kehren sich die Typen um. Bei $a=0$ fallen beide Stellen zusammen, und weil $q'_0(x)=3x^2$ auf beiden Seiten von $x=0$ positiv ist, liegt dort kein Extrempunkt vor."
-      }
-    ],
-    "proposal": {
-      "packetSha256": "sha256:f030d4047d147b890c63e9395c5f8b35433b27d31f4f2394f2ffe49de34e4208",
-      "reviewer": "Codex · P-Vorschlag, Mathematik (gpt-6.2-sol, nur lesend)",
-      "reviewedAt": "2026-12-09T18:03:59Z",
-      "decisionOnPreviousProfile": "revise",
-      "reason": "Die beiden gespeicherten Anwendungsfälle sind fachlich richtig und decken die parameterabhängige Bestimmung innerer Extremstellen sowie die Begründung der Extrempunktart einschließlich relevanter Parametersonderfälle ab. Die zusätzlich verlangten Kontrollen an einzelnen Parameterwerten gehen jedoch über die aktuelle Beschreibung hinaus, sobald die Extrempunktart bereits für den gesamten jeweiligen Parameterbereich begründet wurde. Die aus d2b8f4e7 bekannten Ableitungskriterien sollen weiterhin als Werkzeug der parameterabhängigen Untersuchung dienen, ohne einen bestimmten Lösungsweg verbindlich vorzuschreiben. Beide Scharen können deshalb unter Beschränkung der Anforderungen auf die aktuelle Zielbeschreibung erhalten bleiben.",
-      "caseReviews": [
-        {
-          "caseId": "shifted-quadratic-full-minimum",
-          "reason": "Abgelehnt: Die Herleitung der Tiefstelle $x=2a$ und die parameterübergreifende Begründung sind fachlich richtig, mit dem gesicherten Vorwissen möglich und nicht aus dem Bild übernehmbar. Die zusätzlich verlangte Kontrolle für $a=-1$ überschreitet jedoch die aktuelle Zielbeschreibung."
-        },
-        {
-          "caseId": "cubic-merged-stationary-transfer",
-          "reason": "Abgelehnt: Die parameterabhängige Klassifikation einschließlich des Falls $a=0$ ist fachlich richtig, mit den angegebenen algebraischen Hilfen lösbar und stellt einen eigenständigen Transfer dar. Die gesonderten Kontrollen für $a=1$ und $a=-1$ sind nach der Begründung für sämtliche Parameterfälle nicht mehr erforderlich."
-        }
-      ],
-      "profileChangeNeeded": true
+      "profileChangeNeeded": false
     },
     "profileChangeNeeded": false,
     "earlierRound": {
-      "reason": "superseded by the new text of commit ead29a5578",
-      "reviewInputFingerprint": "sha256:b93c0bad3554711d6cc152291175eed5d008f0c588751f2ff92d901e0fed762c",
-      "profileFingerprint": "sha256:7897dd21b89656f8e03c843a09f53c267a55f19b289e96b83f539624e93288ad",
+      "reason": "superseded by the redrawn image and its new alt text and the new direct prerequisite d2b8f4e7",
+      "commit": "e18748bceddd179a23a9bb0f0250beeaa9cd26a8",
+      "packetSha256": "sha256:ec594f1a00a6c95043073979c91f20701bf1e2bf0dee9e9f7b751e1c555383a6",
+      "revisionCheckSha256": "sha256:c2e36733bcb7b14396fa6797cffbbe810b93a9909b2b681359b90dfba505db4e",
+      "reviewInputFingerprint": "sha256:92eb822aa0b440e946257236ada7dd6e23abc134d112495a7a93086455cf0e98",
+      "profileFingerprint": "sha256:985831d76074ffa0a54c995da8b4a91e294c975720b38f6465b7d8df6563006e",
       "firstDecision": "revise",
-      "firstAt": "2026-12-09T17:38:55Z",
-      "checkDecision": "accept_with_corrections",
-      "checkAt": "2026-12-09T17:42:54Z",
-      "corrections": [
-        "Die erste Erwartung und beide Fallaufträge verlangen die Bestimmung der Extremstellen, während die richtig berechneten Ordinaten als ergänzende Angaben erhalten bleiben.",
-        "Die zweite Erwartung und die Fallaufträge lassen einen geeigneten Prüfweg zu, und die Musterleistungen zeigen die Monotoniekontrolle als eine mögliche Ausführung.",
-        "Der kubische Fall bezeichnet die gesuchten Extremstellen in beiden Sprachen ausdrücklich als lokal."
-      ],
-      "packetSha256": "sha256:49cc85c4f1303b238f1713eb9e790599aa0476dcd18f99fdfb6026b05c876bf3",
-      "revisionCheckSha256": "sha256:2579fc69fe760a5ad55eb5592c8fff0486625b10b33aabb284f29f5715a6bb6c"
+      "firstAt": "2026-12-09T17:39:47Z",
+      "checkDecision": "accept",
+      "checkAt": "2026-12-09T17:41:27Z",
+      "corrections": []
     }
   }
 ]
