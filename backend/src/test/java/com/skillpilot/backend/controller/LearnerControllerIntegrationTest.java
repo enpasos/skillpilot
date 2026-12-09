@@ -2081,6 +2081,34 @@ public class LearnerControllerIntegrationTest {
                 fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
             }
         }
+        // Case 9 of Mathematics (8 December 2026): two Grundkurs goals no longer require the Leistungskurs normal form
+        // of a plane, so it leaves the closed learning set of the six Grundkurs cross-stage scopes; no seed changes.
+        JsonNode case9 = objectMapper.readTree(Path.of(
+                "../contracts/stage-plan-review-evidence/2026-12-08/case9-math-seed-successor-v1/"
+                        + "seed-fixtures.actual.json").toFile());
+        assertThat(case9.required("checkedScopes").intValue()).isEqualTo(scopes.size());
+        JsonNode case9Deltas = case9.required("scopes");
+        assertThat(case9Deltas.size()).isEqualTo(6);
+        for (var entry : case9Deltas.properties()) {
+            String key = entry.getKey();
+            var fixture = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
+            JsonNode delta = entry.getValue();
+            assertThat(delta.required("addedSeedAtomicGoalIds").isEmpty()).isTrue();
+            assertThat(delta.required("removedSeedAtomicGoalIds").isEmpty()).isTrue();
+            assertThat(delta.required("addedLearningAtomicGoalIds").isEmpty()).isTrue();
+            assertThat(jsonTextValues(delta.required("removedLearningAtomicGoalIds")))
+                    .containsExactly("36e0de23-1e3b-5c69-888f-e5e19e79cbbe");
+            if (fixture.has("currentLearningAtomicGoalIds")) {
+                applySeedFixtureDelta(fixture, key, "Learning", delta);
+            }
+            if (fixture.has("currentLearningAtomicGoalIdsSha256")) {
+                assertThat(fixture.required("currentLearningCount")).isEqualTo(delta.required("beforeLearningCount"));
+                assertThat(fixture.required("currentLearningAtomicGoalIdsSha256"))
+                        .isEqualTo(delta.required("beforeLearningAtomicGoalIdsSha256"));
+                fixture.set("currentLearningCount", delta.required("currentLearningCount"));
+                fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
+            }
+        }
         return scopes;
     }
 

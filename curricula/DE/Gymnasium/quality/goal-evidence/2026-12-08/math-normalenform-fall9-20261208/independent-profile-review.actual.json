@@ -1,0 +1,71 @@
+[
+  {
+    "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+    "decision": "accept",
+    "revisionCheckSha256": "sha256:b6f7d22545009f120b2b0421014683e3ec7f30fceff864cadb84cb3ea083287e",
+    "reviewInputFingerprint": "sha256:b7d9908966a4c799a2c421bb7d9b5eb4927af9f74b9f98d4f97b4ba6e80c756b",
+    "profileFingerprint": "sha256:b986dd49d45d8361d7b3b66104eb8ee2a55a27a8e1d1c0dea279d6ef46ff3fbf",
+    "reviewedAt": "2026-12-08T17:44:51Z",
+    "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Prüfung gpt-6.2-astra, nur lesend)",
+    "reason": "Das Profil deckt die aktuelle Zielbeschreibung vollständig ab. Die lernende Person entwickelt das Verfahren aus Normalenrichtung und Ebenenbedingung, wendet es an und begründet die Minimalität der Lotstrecke durch den Vergleich mit jedem anderen Ebenenpunkt. Der Wechsel zur schiefen Ebene verlangt eine eigenständige Übertragung innerhalb des Lernziels. Für beide Fälle reichen die gegebenen Angaben und das gesicherte Vorwissen zu Ebenennormalen, räumlichen Punktabständen und dem Satz des Pythagoras aus.",
+    "corrections": [],
+    "caseReviews": [
+      {
+        "caseId": "horizontal-plane",
+        "reason": "Akzeptiert: Auf der Normalen durch $P$ bleiben die ersten beiden Koordinaten gleich, sodass aus $z=1$ der Lotfußpunkt $F=(1,2,1)$ und der Abstand $d(P,E)=4$ folgen. Für jeden anderen Ebenenpunkt $Q$ ergibt der rechte Winkel bei $F$ die Beziehung $|PQ|^2=16+|FQ|^2>16$ und begründet damit die Minimalität."
+      },
+      {
+        "caseId": "oblique-plane",
+        "reason": "Akzeptiert: In Normalenrichtung ändern sich alle drei Koordinaten um denselben Wert $t$, und die Ebenenbedingung liefert $t=-2$ sowie $F=(0,-1,1)$. Der Betrag des Verbindungsvektors ergibt $d(P,E)=2\\sqrt{3}$. Für jeden anderen Ebenenpunkt $Q$ zeigt $|PQ|^2=12+|FQ|^2>12$, warum auch in dieser Lage allein der Lotfußpunkt den kleinsten Abstand erreicht."
+      }
+    ],
+    "proposal": {
+      "packetSha256": "sha256:96a39f0032a1482a7c8ecb71e132270907b5619bc83c7cc2ec4e243a25905ae0",
+      "reviewer": "Codex · P-Vorschlag, Mathematik (gpt-6.2-sol, nur lesend)",
+      "reviewedAt": "2026-12-08T17:37:36Z",
+      "decisionOnPreviousProfile": "reject",
+      "reason": "Das bisherige Profil verknüpft den Lotfußpunkt zutreffend mit der Normalenrichtung, der Ebenenzugehörigkeit und der Abstandsberechnung, verlangt aber keine geometrische Begründung dafür, dass die Lotstrecke die kürzeste Verbindung zur Ebene ist. Auch das Erarbeiten des Verfahrens aus den geometrischen Bedingungen wird in den erwarteten Fallleistungen nicht vollständig sichtbar. Der frühere Einwand gegen die Betragsberechnung im schiefen Fall ist durch das neu gesicherte Vorwissen ausgeräumt.",
+      "profileChangeNeeded": true
+    },
+    "profileChangeNeeded": false
+  },
+  {
+    "goalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+    "decision": "accept_with_corrections",
+    "revisionCheckSha256": "sha256:5a786ed19d4d5fce1c2071b615189a917af5d41914538ff61f4471391e36e7e9",
+    "reviewInputFingerprint": "sha256:715fc93c8941082eeb89c695969322ca2d283eaeb465b0b161aa36f1d691a7ae",
+    "profileFingerprint": "sha256:ea199b70e5f25665c1bca309878a7cbb524047524b53fd65c4f990a7b0edb6d1",
+    "reviewedAt": "2026-12-08T17:45:59Z",
+    "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Prüfung gpt-6.2-astra, nur lesend)",
+    "reason": "Die drei Fälle decken die aktuelle Beschreibung vollständig ab, weil die lernende Person jeweils aus beiden Gleichungen bestimmt und begründet, ob die Schnittmenge aus einem Punkt besteht, leer ist oder die ganze Gerade umfasst. Dieser Wechsel der Lösungsmenge trägt drei eigenständige Nachweise, die mit den gegebenen Daten und dem gesicherten Vorwissen möglich sind. Das Ziel schreibt die Darstellungen vor und lässt den Rechenweg offen, weshalb die beobachtbare Leistung und die Aufgabenstellungen auch gleichwertige Begründungen zulassen müssen.",
+    "corrections": [
+      "Die beobachtbare Leistung verlangt in beiden Sprachen die Bestimmung und geometrische Deutung der zulässigen Parameterwerte aus beiden Gleichungen und lässt das Rechenverfahren offen.",
+      "Im Fall unique-intersection entfällt in beiden Sprachen die Vorgabe des Einsetzens bei der Schnittpunktberechnung.",
+      "Im Fall parallel-separate verlangt der Auftrag in beiden Sprachen eine Begründung aus den gegebenen Gleichungen und lässt damit auch den direkten Koordinatenvergleich zu.",
+      "Im Fall line-contained entfällt in beiden Sprachen die Vorgabe des Einsetzens bei der Bestimmung der gemeinsamen Punkte."
+    ],
+    "caseReviews": [
+      {
+        "caseId": "unique-intersection",
+        "reason": "Akzeptiert: Aus $4t=4$ folgt eindeutig $t=1$. Der zugehörige Punkt $S=(1,2,1)$ erfüllt beide Gleichungen, und die Eindeutigkeit des Parameterwerts begründet die Eindeutigkeit des Schnittpunkts."
+      },
+      {
+        "caseId": "parallel-separate",
+        "reason": "Akzeptiert: Auf der Geraden gilt für jeden Parameterwert $z=0$, während die Ebene durch $z=2$ gegeben ist. Dieser Vergleich begründet unmittelbar, dass die Gerade parallel zur Ebene verläuft und die Schnittmenge leer ist."
+      },
+      {
+        "caseId": "line-contained",
+        "reason": "Akzeptiert: Die Ebenengleichung vereinfacht sich für jedes $s\\in\\mathbb{R}$ zu $2=2$, sodass die gesamte Gerade $k$ die Schnittmenge bildet. An der ersten Koordinate $2+s$ lässt sich zudem ablesen, dass verschiedene Parameterwerte verschiedene gemeinsame Punkte liefern."
+      }
+    ],
+    "proposal": {
+      "packetSha256": "sha256:04a20beaa6fe3c5eb5434a0ee6b4df4d240db316ab38bc9558c10fccf372e9b7",
+      "reviewer": "Codex · P-Vorschlag, Mathematik (gpt-6.2-sol, nur lesend)",
+      "reviewedAt": "2026-12-08T17:36:51Z",
+      "decisionOnPreviousProfile": "reject",
+      "reason": "Die Einsetzrechnung ist mit dem aktuell gesicherten Vorwissen möglich und setzt das entfallene Leistungskursziel nicht voraus. Das bisherige Profil berücksichtigt jedoch nicht den Fall, dass die Parameterbedingung für jeden reellen Parameterwert erfüllt ist und die Gerade vollständig in der Ebene liegt. Zudem verlangt die beobachtbare Leistung uneingeschränkt die Angabe und Prüfung eines Schnittpunkts, obwohl kein eindeutig bestimmter Schnittpunkt existieren muss.",
+      "profileChangeNeeded": true
+    },
+    "profileChangeNeeded": false
+  }
+]
