@@ -444,6 +444,17 @@ Gleichungssystem als Aufgabe stellen lassen, dann eine Umformung erklären
 lassen; jede gesprochene Formel steht gesetzt im Chat, sobald der Coach sie
 verwendet, und die beiden Gleichungen stehen untereinander.
 
+Die Karteikarten-Prüfung war im Lauf des Product Owners vom 9. Dezember 2026
+im Desktop-Client nicht erfüllt (sein Bericht, keine aufgezeichnete Spur): Im
+Sprachmodus verschwand die Kartenansicht wieder, „Im Blick behalten“ hielt sie
+nicht bedienbar, und richtig sichtbar waren die Karten erst nach dem
+Ausschalten des Sprachmodus. Seit diesem Tag gibt es eine Umgehung: Im
+gesprochenen Gespräch sagt der Coach, dass die Karten am Bildschirm bedient
+werden und die lernende Person dafür den Sprachmodus ausschaltet, und die FAQ
+der Web-App sagt dasselbe. Ob die Abnahmeprüfung zu dieser Umgehung wird (der
+Coach nennt sie, das Üben ohne Sprachmodus funktioniert und behält die
+Bewertungen), entscheidet der Product Owner.
+
 Das alte Reviewvideo bleibt ausschließlich historische `1.0.0`-Evidenz:
 SHA-256 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,
 11.104.503 Bytes, H.264/AAC, 1920 × 1080, 329,110 Sekunden. Content-addressierte

@@ -426,6 +426,16 @@ have a system of equations set as a task, then have a transformation
 explained; every spoken formula is set in the chat as soon as the coach uses
 it, and the two equations stand one below the other.
 
+The flashcard check was not met in the Product Owner's run of 9 December 2026
+in the desktop client (his report, no recorded trace): with voice on the card
+view disappeared again, "Keep in view" did not keep it usable, and the cards
+were properly visible only after he turned voice off. A workaround is built
+since that day: in a spoken conversation the coach says that the cards are
+used on the screen and that the learner turns voice off for the practice, and
+the FAQ of the web app says the same. Whether the acceptance check becomes
+this workaround (the coach names it, practice with voice off works and keeps
+the ratings) is the Product Owner's decision.
+
 The old review video remains strictly historical `1.0.0` evidence: SHA-256
 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,
 11,104,503 bytes, H.264/AAC, 1920 × 1080, 329.110 seconds. Its

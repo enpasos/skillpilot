@@ -2435,6 +2435,9 @@ class OpenAiDeCoachMcpContractTest {
                 .contains("Karteikartenlernen")
                 // The handover: from here on the coach waits, and thinking aloud asks for nothing.
                 .contains("antworte mit höchstens einem kurzen Satz und warte dann",
+                        // In voice the host hides the cards, so the one sentence names the way out.
+                        "Im gesprochenen Gespräch (Sprachmodus) sagt dieser eine Satz",
+                        "dafür den Sprachmodus ausschaltet", "danach kann sie ihn wieder einschalten",
                         "Lautes Denken", "kein Auftrag", "rufe dann kein Werkzeug auf",
                         "nur dann erneut, wenn die lernende Person ausdrücklich darum bittet")
                 .doesNotContain("beherrscht", "Mastery gespeichert");
