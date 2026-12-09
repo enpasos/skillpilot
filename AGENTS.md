@@ -628,15 +628,17 @@ progress, and an explicit focus on a section of a view that holds the active
 goal decides the card context before a catalog path.
 Measured on the 20 whole catalogs (`validate:learning-units`, configuration
 `catalog:<subject>`, and `CatalogUnitsByRuleTest`, equal in every subject):
-934 units, 730 owning ordinary goals, 256 of them with a task, 134 above
-eight; of 1,059 tasks 32 stay, 200 close the unit above, 809 move and 18 stay
+934 units, 730 owning ordinary goals, 257 of them with a task, 134 above
+eight; of 1,059 tasks 32 stay, 199 close the unit above, 810 move and 18 stay
 without an examined goal (seventeen Mathematics Abitur proposal tasks that keep
 only the subject's opening, nine because they examine no goal completely and
 eight because their edges would place them before content they need in a view
 that holds them, and a Chemistry task), and none stays in a unit while
 examining nothing; 75 sections and 22 clusters are not shown; 291 second
-places (185 lowest, 106 first). These are the counts since package MA
-(7 December 2026), in which 10 of the 27 Hessian Mathematics Abitur proposal
+places (185 lowest, 106 first). These are the counts since #428 (8 December
+2026), after which one Physics task moves into a unit instead of closing the
+unit above (256 with a task, 200 close, 809 move before it). Package MA
+(7 December 2026) made 10 of the 27 Hessian Mathematics Abitur proposal
 tasks require the goals they examine completely; before it all 27 named only the subject's opening and stayed without an
 examined goal (252 with a task, 197 close, 802 move, 28 without an examined
 goal). Mathematics,
