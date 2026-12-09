@@ -3833,7 +3833,12 @@ and pair annihilation (`48e3d6c2`, Leistungskurs) stays in Q4.1, in
 in both courses, and a move to "Elementarteilchen und Standardmodell" would
 have put that closing behind the elective fields in the Leistungskurs. Since
 #428 (8 December 2026) `b585ff81` no longer requires `48e3d6c2`, which none of
-its parts examines; the goal stays in Q4.1.
+its parts examines; the goal stays in Q4.1. Its own tags name the
+Leistungskurs only since then: its parts examine the energies in the infinite
+potential well, the probability reading of the wave function and the
+position-momentum uncertainty, which the Kerncurriculum assigns to the
+Leistungskurs (Q4.1). The Grundkurs views still name it; the course filter
+leaves it out, so it closes Q4.1 in the Leistungskurs only.
 
 Rules for every cut of the Qualifikationsphase:
 
