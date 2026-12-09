@@ -2,17 +2,23 @@
 """Exactly computed SVG precision drawings for package 1 (extremum test with the second derivative).
 
 Every point is computed from the polynomials; nothing is placed by eye. The SVG is rendered to PNG with
-librsvg (librsvg-2.so.2 through ctypes and cairo), at 1600 x 900 pixels.
+librsvg (librsvg-2.so.2 through ctypes and cairo) at the size the SVG states. Both drawings are 1200 pixels
+wide, so that a goal card of 360 pixels shows them at 0.3 of their size: body text of 30 to 32 pixels stays
+about 9 to 10 pixels high there.
 
 Imported by replay.py, which checks the SVG against the archived bytes in svg/ before rendering.
 """
 import ctypes
 import math
+import re
 
-W, H = 1600, 900
 FONT = "DejaVu Sans"
 RED, BLUE, GRAY, INK, GRID = "#c0392b", "#1f5fa8", "#5f6b7a", "#1d2733", "#dde3ea"
-GREEN = "#2e7d32"
+GREEN, VIOLET = "#2e7d32", "#6a3d9a"
+
+# Every text placed in a bounded area is recorded with its width limit; the author's check measures it
+# with the font metrics before the drawing is accepted. Replay does not read this list.
+WIDTH_LIMITS = []
 
 
 def fmt(value):
@@ -44,7 +50,9 @@ class Plot:
         return "M" + " L".join(points)
 
 
-def text(x, y, content, size=24, color=INK, anchor="start", weight="normal", style="normal"):
+def text(x, y, content, size=30, color=INK, anchor="start", weight="normal", style="normal", limit=None):
+    if limit is not None:
+        WIDTH_LIMITS.append((content, size, weight, limit))
     return (f'<text x="{fmt(x)}" y="{fmt(y)}" font-family="{FONT}" font-size="{size}" fill="{color}" '
             f'text-anchor="{anchor}" font-weight="{weight}" font-style="{style}">{esc(content)}</text>')
 
@@ -56,46 +64,29 @@ def line(x1, y1, x2, y2, color=INK, width=2, dash=None, marker=None):
             f'stroke-width="{width}"{extra}/>')
 
 
-def dot(x, y, color, r=8):
+def dot(x, y, color, r=9):
     return f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{r}" fill="{color}" stroke="#ffffff" stroke-width="2"/>'
 
 
-def label_box(x, y, content, color, size=24, anchor="start"):
-    """A label with a white backing box so that it stays readable over grid lines."""
-    width = 0.56 * size * len(content) + 16
-    left = x - 8 if anchor == "start" else x - width + 8 if anchor == "end" else x - width / 2
-    return (f'<rect x="{fmt(left)}" y="{fmt(y - size - 4)}" width="{fmt(width)}" height="{fmt(size + 14)}" '
-            f'rx="6" fill="#ffffff" fill-opacity="0.92" stroke="{color}" stroke-width="1.5"/>'
+def box(x, y, width, height, color, fill="#ffffff", radius=12, stroke=3):
+    return (f'<rect x="{fmt(x)}" y="{fmt(y)}" width="{fmt(width)}" height="{fmt(height)}" rx="{radius}" '
+            f'fill="{fill}" stroke="{color}" stroke-width="{stroke}"/>')
+
+
+def label_box(x, y, content, color, size, width, anchor="start"):
+    """A bold label on a white box of the given width (checked against the font metrics)."""
+    WIDTH_LIMITS.append((content, size, "bold", width - 20))
+    left = x - 10 if anchor == "start" else x - width + 10 if anchor == "end" else x - width / 2
+    return (box(left, y - size - 6, width, size + 18, color, "#ffffff", 8, 2)
             + text(x, y, content, size, color, anchor, "bold"))
 
 
-def axes(plot, xticks, yticks, xname="x", yname="y"):
-    out = []
-    for x in xticks:
-        out.append(line(plot.px(x), plot.top, plot.px(x), plot.bottom, GRID, 1))
-    for y in yticks:
-        out.append(line(plot.left, plot.py(y), plot.right, plot.py(y), GRID, 1))
-    out.append(line(plot.left, plot.py(0), plot.right + 14, plot.py(0), INK, 2, marker="arrowInk"))
-    out.append(line(plot.px(0), plot.bottom, plot.px(0), plot.top - 14, INK, 2, marker="arrowInk"))
-    for x in xticks:
-        if x != 0:
-            out.append(line(plot.px(x), plot.py(0) - 6, plot.px(x), plot.py(0) + 6, INK, 2))
-            out.append(text(plot.px(x), plot.py(0) + 30, fmt(x).replace("-", "−"), 20, GRAY, "middle"))
-    for y in yticks:
-        if y != 0:
-            out.append(line(plot.px(0) - 6, plot.py(y), plot.px(0) + 6, plot.py(y), INK, 2))
-            out.append(text(plot.px(0) - 12, plot.py(y) + 7, fmt(y).replace("-", "−"), 20, GRAY, "end"))
-    out.append(text(plot.right + 18, plot.py(0) + 8, xname, 24, INK, "start", "normal", "italic"))
-    out.append(text(plot.px(0) + 12, plot.top - 6, yname, 24, INK, "start", "normal", "italic"))
-    return out
-
-
-def defs():
+def defs(clips):
     markers = []
     for name, color in (("arrowInk", INK), ("arrowRed", RED), ("arrowBlue", BLUE)):
-        markers.append(f'<marker id="{name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" '
+        markers.append(f'<marker id="{name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" '
                        f'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{color}"/></marker>')
-    return "<defs>" + "".join(markers) + "</defs>"
+    return "<defs>" + "".join(markers) + "".join(clips) + "</defs>"
 
 
 def clip(identifier, plot):
@@ -103,140 +94,190 @@ def clip(identifier, plot):
             f'width="{fmt(plot.right - plot.left)}" height="{fmt(plot.bottom - plot.top)}"/></clipPath>')
 
 
-def svg(body, clips):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-            + defs() + "<defs>" + "".join(clips) + "</defs>"
-            + f'<rect width="{W}" height="{H}" fill="#ffffff"/>' + "".join(body) + "</svg>\n")
+def svg(width, height, body, clips):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}">' + defs(clips)
+            + f'<rect width="{width}" height="{height}" fill="#ffffff"/>' + "".join(body) + "</svg>\n")
+
+
+def axes(plot, grid_x, grid_y, labels_x, labels_y, size=28):
+    """Grid, axes with arrows, and tick labels. labels_x maps a tick to its anchor (start, middle, end)."""
+    out = []
+    for x in grid_x:
+        out.append(line(plot.px(x), plot.top, plot.px(x), plot.bottom, GRID, 1))
+    for y in grid_y:
+        out.append(line(plot.left, plot.py(y), plot.right, plot.py(y), GRID, 1))
+    out.append(line(plot.left, plot.py(0), plot.right + 16, plot.py(0), INK, 2.5, marker="arrowInk"))
+    out.append(line(plot.px(0), plot.bottom, plot.px(0), plot.top - 16, INK, 2.5, marker="arrowInk"))
+    for x, anchor in labels_x.items():
+        shift = {"start": 8, "middle": 0, "end": -8}[anchor]
+        out.append(line(plot.px(x), plot.py(0) - 7, plot.px(x), plot.py(0) + 7, INK, 2.5))
+        out.append(text(plot.px(x) + shift, plot.py(0) + 36, fmt(x).replace("-", "−"), size, GRAY, anchor))
+    for y in labels_y:
+        out.append(line(plot.px(0) - 7, plot.py(y), plot.px(0) + 7, plot.py(y), INK, 2.5))
+        out.append(text(plot.px(0) - 14, plot.py(y) + 10, fmt(y).replace("-", "−"), size, GRAY, "end"))
+    out.append(text(plot.right + 22, plot.py(0) + 10, "x", 30, INK, "start", "normal", "italic"))
+    out.append(text(plot.px(0) + 14, plot.top - 4, "y", 30, INK, "start", "normal", "italic"))
+    return out
 
 
 def image_e():
-    """E: extreme points of f above the axis crossings of f', on the same horizontal coordinate."""
+    """E: the extreme points of f lie straight above the zeros of f'; f'' is the slope of the graph of f' there."""
+    width, height = 1200, 1225
     f = lambda x: x ** 3 - 3 * x
     df = lambda x: 3 * x ** 2 - 3
     ddf = lambda x: 6 * x
-    left, right = 110, 960
-    top = Plot(-2.2, 2.2, -3.2, 3.2, left, right, 95, 455)
-    bottom = Plot(-2.2, 2.2, -4.5, 7.0, left, right, 520, 860)
-    assert top.px(-1) == bottom.px(-1) and top.px(1) == bottom.px(1)
-    body = [text(40, 50, "Hoch- und Tiefpunkte mit der zweiten Ableitung", 34, INK, "start", "bold")]
-    body += axes(top, [-2, -1, 1, 2], [-3, -2, -1, 1, 2, 3], "x", "y")
-    body += axes(bottom, [-2, -1, 1, 2], [-3, 3, 6], "x", "y")
-    body.append(f'<path d="{top.path(f)}" fill="none" stroke="{INK}" stroke-width="4" clip-path="url(#clipTop)"/>')
-    body.append(f'<path d="{bottom.path(df)}" fill="none" stroke="#6a3d9a" stroke-width="4" clip-path="url(#clipBottom)"/>')
-    # Same horizontal coordinate: dashed guides from the extreme points down to the zeros of f'.
-    for x0, color in ((-1, RED), (1, BLUE)):
-        body.append(line(top.px(x0), top.py(f(x0)), bottom.px(x0), bottom.py(0), color, 2, "8 7"))
-    # Horizontal tangents at the extreme points.
-    for x0, color in ((-1, RED), (1, BLUE)):
-        body.append(line(top.px(x0 - 0.35), top.py(f(x0)), top.px(x0 + 0.35), top.py(f(x0)), color, 3))
-    body.append(text(top.px(0.25), top.py(2.6), "f(x) = x\u00b3 \u2212 3x", 24, INK, "start", "bold"))
-    body.append(label_box(bottom.px(0.12), bottom.py(6.0), "f\u2032(x) = 3x\u00b2 \u2212 3", "#6a3d9a", 23, "start"))
     assert f(-1) == 2 and f(1) == -2 and df(-1) == 0 and df(1) == 0 and ddf(-1) == -6 and ddf(1) == 6
+    left, right = 90, 1110
+    top = Plot(-2.2, 2.2, -3.2, 3.2, left, right, 95, 440)
+    bottom = Plot(-2.2, 2.2, -4.0, 8.0, left, right, 490, 790)
+    assert top.px(-1) == bottom.px(-1) and top.px(1) == bottom.px(1)
+    body = [text(30, 58, "Hoch- und Tiefpunkte mit der zweiten Ableitung", 38, INK, "start", "bold", limit=1140)]
+    body += axes(top, [-2, -1, 1, 2], [-3, -2, -1, 1, 2, 3], {-2: "middle", -1: "end", 1: "start", 2: "middle"},
+                 [-2, 2])
+    body += axes(bottom, [-2, -1, 1, 2], [-3, 3, 6], {-2: "middle", 2: "middle"}, [3])
+    body.append(f'<path d="{top.path(f)}" fill="none" stroke="{INK}" stroke-width="5" clip-path="url(#clipTop)"/>')
+    body.append(f'<path d="{bottom.path(df)}" fill="none" stroke="{VIOLET}" stroke-width="5" '
+                f'clip-path="url(#clipBottom)"/>')
+    # The same x lies straight below: dashed guides from the extreme points to the zeros of f'.
+    for x0, color in ((-1, RED), (1, BLUE)):
+        body.append(line(top.px(x0), top.py(f(x0)), bottom.px(x0), bottom.py(0), color, 2.5, "10 8"))
+        body.append(line(top.px(x0 - 0.35), top.py(f(x0)), top.px(x0 + 0.35), top.py(f(x0)), color, 4))
+    body.append(text(top.px(0.3), top.py(2.45), "f(x) = x³ − 3x", 34, INK, "start", "bold", limit=480))
     body.append(dot(top.px(-1), top.py(2), RED))
     body.append(dot(top.px(1), top.py(-2), BLUE))
-    body.append(label_box(top.px(-1) - 22, top.py(2) - 18, "H(\u22121 | 2)", RED, 24, "end"))
-    body.append(label_box(top.px(1) + 22, top.py(-2) + 34, "T(1 | \u22122)", BLUE, 24, "start"))
-    # Arrows along the graph of f' through its zeros, in the direction of growing x: the slope there is f''(x0).
+    body.append(label_box(top.px(-1) - 26, top.py(2) - 24, "H(−1 | 2)", RED, 34, 200, "end"))
+    body.append(label_box(top.px(1) + 26, top.py(-2) + 50, "T(1 | −2)", BLUE, 34, 200, "start"))
+    body.append(label_box(bottom.px(0), bottom.py(5.4), "f′(x) = 3x² − 3", VIOLET, 34, 330, "middle"))
+    # Arrows along the tangent of the graph of f' through its zeros, in the direction of growing x.
     for x0, color, marker in ((-1, RED, "arrowRed"), (1, BLUE, "arrowBlue")):
-        slope = ddf(x0)
         dx_px = bottom.px(1) - bottom.px(0)
-        dy_px = bottom.py(slope) - bottom.py(0)
+        dy_px = bottom.py(ddf(x0)) - bottom.py(0)
         norm = math.hypot(dx_px, dy_px)
         ux, uy = dx_px / norm, dy_px / norm
         cx, cy = bottom.px(x0), bottom.py(0)
-        body.append(line(cx - 70 * ux, cy - 70 * uy, cx + 70 * ux, cy + 70 * uy, color, 5, marker=marker))
+        body.append(line(cx - 80 * ux, cy - 80 * uy, cx + 80 * ux, cy + 80 * uy, color, 6, marker=marker))
     body.append(dot(bottom.px(-1), bottom.py(0), RED))
     body.append(dot(bottom.px(1), bottom.py(0), BLUE))
-    # Below the axis, left of -1 and right of 1, the graph of f' does not run (f' > 0 there).
-    body.append(label_box(bottom.px(-1) - 30, bottom.py(0) + 46, "(\u22121 | 0)", RED, 22, "end"))
-    body.append(text(bottom.px(-2.15), bottom.py(-3.4), "Steigung f\u2033(\u22121) = \u22126", 21, RED, "start", "bold"))
-    body.append(label_box(bottom.px(1) + 30, bottom.py(0) + 46, "(1 | 0)", BLUE, 22, "start"))
-    body.append(text(bottom.px(2.15), bottom.py(-3.4), "Steigung f\u2033(1) = 6", 21, BLUE, "end", "bold"))
-    for x, y, sign in ((-1.75, 1.0, "f\u2032 > 0"), (0.4, -1.3, "f\u2032 < 0"), (1.75, 1.0, "f\u2032 > 0")):
-        body.append(text(bottom.px(x), bottom.py(y), sign, 22, GREEN, "middle", "bold"))
-    # Explanation column.
-    col = 1010
+    for x, y, sign in ((-1.8, 1.2, "f′ > 0"), (0.45, -1.3, "f′ < 0"), (1.8, 1.2, "f′ > 0")):
+        body.append(text(bottom.px(x), bottom.py(y), sign, 30, GREEN, "middle", "bold"))
+    body.append(text(20, bottom.py(-2.6), "Steigung", 30, RED, "start", "bold"))
+    body.append(text(20, bottom.py(-3.85), "f″(−1) = −6", 30, RED, "start", "bold", limit=260))
+    body.append(text(1180, bottom.py(-2.6), "Steigung", 30, BLUE, "end", "bold"))
+    body.append(text(1180, bottom.py(-3.85), "f″(1) = 6", 30, BLUE, "end", "bold", limit=260))
+    # Four boxes below the graphs.
     rows = [
-        (RED, "Bei x = −1:", ["f′(−1) = 0 und f″(−1) = −6 < 0.",
-                                    "Der Graph von f′ fällt durch null:",
-                                    "f′ wechselt von + nach −.",
-                                    "Also Hochpunkt H(−1 | 2)."]),
-        (BLUE, "Bei x = 1:", ["f′(1) = 0 und f″(1) = 6 > 0.",
-                              "Der Graph von f′ steigt durch null:",
-                              "f′ wechselt von − nach +.",
-                              "Also Tiefpunkt T(1 | −2)."]),
-        (INK, "Warum das reicht:", ["f″(x₀) ist die Steigung des Graphen",
-                                    "von f′ an seiner Nullstelle x₀."]),
-        (GRAY, "Ist f″(x₀) = 0:", ["Dann entscheiden die Vorzeichen",
-                                          "von f′ links und rechts von x₀."]),
+        (20, 815, RED, "Bei x = −1:", ["f′(−1) = 0, f″(−1) = −6 < 0",
+                                             "f′ wechselt von + nach −",
+                                             "→ Hochpunkt H(−1 | 2)"]),
+        (610, 815, BLUE, "Bei x = 1:", ["f′(1) = 0, f″(1) = 6 > 0",
+                                        "f′ wechselt von − nach +",
+                                        "→ Tiefpunkt T(1 | −2)"]),
+        (20, 1020, INK, "Warum das reicht:", ["f″(x₀) ist die Steigung des",
+                                              "Graphen von f′ in x₀: Er fällt",
+                                              "oder steigt durch null."]),
+        (610, 1020, GRAY, "Ist f″(x₀) = 0:", ["Dann entscheiden die",
+                                                         "Vorzeichen von f′ links und",
+                                                         "rechts von x₀."]),
     ]
-    y = 120
-    for color, head, lines_ in rows:
-        height = 54 + 32 * len(lines_)
-        body.append(f'<rect x="{col}" y="{y}" width="560" height="{height}" rx="12" fill="#ffffff" '
-                    f'stroke="{color}" stroke-width="3"/>')
-        body.append(text(col + 20, y + 38, head, 25, color, "start", "bold"))
+    for x, y, color, head, lines_ in rows:
+        body.append(box(x, y, 570, 190, color))
+        body.append(text(x + 20, y + 44, head, 34, color, "start", "bold", limit=530))
         for i, content in enumerate(lines_):
-            body.append(text(col + 20, y + 74 + 32 * i, content, 23, INK))
-        y += height + 22
-    return svg(body, [clip("clipTop", top), clip("clipBottom", bottom)])
+            body.append(text(x + 20, y + 88 + 40 * i, content, 31, INK, limit=530))
+    return svg(width, height, body, [clip("clipTop", top), clip("clipBottom", bottom)])
 
 
-def mini(plot_id, left, top_, width, height, f, caption_lines, color, y_range=(-1.4, 1.4), tangent=False):
-    plot = Plot(-1.3, 1.3, y_range[0], y_range[1], left, left + width, top_, top_ + height)
-    out = [f'<rect x="{left - 8}" y="{top_ - 8}" width="{width + 16}" height="{height + 16}" fill="#fbfcfe" '
-           f'stroke="{GRID}" stroke-width="1"/>']
-    out.append(line(plot.left, plot.py(0), plot.right, plot.py(0), GRAY, 1.5))
-    out.append(line(plot.px(0), plot.bottom, plot.px(0), plot.top, GRAY, 1.5))
-    out.append(f'<path d="{plot.path(f, 300)}" fill="none" stroke="{color}" stroke-width="4" '
-               f'clip-path="url(#{plot_id})"/>')
+def panel(identifier, x, y, head, curves, lines_, y_range=(-1.4, 1.4), extra=None, tangent=False):
+    """A panel of 570 x 545 pixels: heading, one coordinate system around the point 0, text lines."""
+    plot = Plot(-1.3, 1.3, y_range[0], y_range[1], x + 20, x + 550, y + 70, y + 300)
+    out = [box(x, y, 570, 545, "#b8c2cf", "#ffffff", 14, 2.5),
+           text(x + 20, y + 46, head, 34, INK, "start", "bold", limit=530),
+           f'<rect x="{fmt(plot.left)}" y="{fmt(plot.top)}" width="530" height="230" fill="#fbfcfe" '
+           f'stroke="{GRID}" stroke-width="1"/>',
+           line(plot.left, plot.py(0), plot.right, plot.py(0), GRAY, 2),
+           line(plot.px(0), plot.bottom, plot.px(0), plot.top, GRAY, 2)]
     if tangent:
-        # f'(0) = 0 for both curves of this field: the tangent at 0 is horizontal.
-        out.append(line(plot.px(-0.55), plot.py(f(0)), plot.px(0.55), plot.py(f(0)), INK, 3, "9 6"))
-    out.append(dot(plot.px(0), plot.py(f(0)), color, 7))
-    for i, content in enumerate(caption_lines):
-        out.append(text(left + width / 2, top_ + height + 34 + 26 * i, content, 20, INK, "middle"))
-    return out, clip(plot_id, plot)
+        # f'(0) = 0 for both curves of this panel: the tangent at 0 is horizontal.
+        out.append(line(plot.px(-0.6), plot.py(0), plot.px(0.6), plot.py(0), INK, 4, "12 8"))
+    for f, color, dash, label, lx, ly, anchor in curves:
+        dashing = f' stroke-dasharray="{dash}"' if dash else ""
+        out.append(f'<path d="{plot.path(f, 400)}" fill="none" stroke="{color}" stroke-width="5"{dashing} '
+                   f'clip-path="url(#{identifier})"/>')
+        out.append(text(plot.px(lx), plot.py(ly), label, 30, color, anchor, "bold"))
+    if extra:
+        out += extra(plot)
+    out.append(dot(plot.px(0), plot.py(0), INK, 8))
+    for i, content in enumerate(lines_):
+        out.append(text(x + 20, y + 346 + 40 * i, content, 30, INK, limit=530))
+    return out, clip(identifier, plot)
 
 
 def image_d5feba00():
-    """d5feba00: necessary versus sufficient conditions, four fields, every curve stated exactly."""
-    body = [text(40, 48, "Notwendige und hinreichende Bedingungen an einer inneren Stelle x₀ = 0", 32, INK,
-                 "start", "bold")]
+    """d5feba00: necessary versus sufficient conditions at the interior point 0, every curve stated exactly."""
+    width, height = 1200, 1400
+    # Exact derivative values at 0 that the drawing states.
+    assert all(v == 0 for v in (-2 * 0, 3 * 0 ** 2, 2 * 0, 6 * 0, 12 * 0 ** 2, 20 * 0 ** 3, 60 * 0 ** 2))
+    body = [text(30, 58, "Notwendige und hinreichende Bedingungen", 40, INK, "start", "bold", limit=1140),
+            text(30, 104, "Alle Beispiele an der inneren Stelle x₀ = 0; f ist differenzierbar,", 28, GRAY,
+                 limit=1140),
+            text(30, 140, "für das Wendekriterium dreimal stetig differenzierbar.", 28, GRAY, limit=1140)]
     clips = []
-    fields = [
-        (40, 70, "Extremstelle: f′(x₀) = 0 ist notwendig, nicht hinreichend", [
-            ("m1", lambda x: -x * x, ["f(x) = −x²: f′(0) = 0,", "Hochpunkt mit waagerechter Tangente"], RED),
-            ("m2", lambda x: x ** 3, ["Gegenbeispiel f(x) = x³: f′(0) = 0,", "aber kein Extrempunkt"], GRAY),
-        ]),
-        (810, 70, "Extremstelle: hinreichend sind f′(x₀) = 0 und f″(x₀) ≠ 0", [
-            ("m3", lambda x: -x * x, ["f(x) = −x²: f′(0) = 0, f″(0) = −2 < 0", "→ Hochpunkt"], RED),
-            ("m4", lambda x: x * x, ["f(x) = x²: f′(0) = 0, f″(0) = 2 > 0", "→ Tiefpunkt"], BLUE),
-        ]),
-        (40, 480, "Wendestelle: f″(x₀) = 0 liefert nur einen Kandidaten", [
-            ("m5", lambda x: x ** 3, ["f(x) = x³: f″(0) = 0, f″ wechselt", "das Vorzeichen → Wendepunkt"], GREEN),
-            ("m6", lambda x: x ** 4, ["Gegenbeispiel f(x) = x⁴: f″(0) = 0,", "kein Wechsel → kein Wendepunkt"], GRAY),
-        ]),
-        (810, 480, "Wendestelle: f″(x₀) = 0 und f‴(x₀) ≠ 0 ist hinreichend", [
-            ("m7", lambda x: x ** 3, ["f(x) = x³: f″(0) = 0, f‴(0) = 6 ≠ 0", "→ Wendepunkt"], GREEN),
-            ("m8", lambda x: x ** 5, ["f(x) = x⁵: f‴(0) = 0, doch f″ = 20x³", "wechselt → Wendepunkt:", "f‴(x₀) ≠ 0 ist nicht notwendig"], GREEN),
-        ]),
+
+    def triangle(plot):
+        # Slope triangle on f''(x) = 6x: one unit to the right, six units up.
+        x1, x2 = 0.2, 1.2
+        return [line(plot.px(x1), plot.py(6 * x1), plot.px(x2), plot.py(6 * x1), INK, 3),
+                line(plot.px(x2), plot.py(6 * x1), plot.px(x2), plot.py(6 * x2), INK, 3),
+                text(plot.px(0.8), plot.py(6 * x1) - 6, "1", 30, INK, "middle", "bold"),
+                text(plot.px(x2) - 12, plot.py(6 * (x1 + x2) / 2) + 11, "6", 30, INK, "end", "bold")]
+
+    panels = [
+        ("pA", 20, 165, "Extremstelle: notwendig", [
+            (lambda x: -x * x, RED, None, "−x²", 0.98, -0.45, "start"),
+            (lambda x: x ** 3, GRAY, None, "x³", 0.9, 0.95, "end"),
+        ], ["f′(0) = 0 bei −x² und bei x³.",
+            "Nur −x² hat in 0 einen Hochpunkt:",
+            "f′(x₀) = 0 ist notwendig,",
+            "aber nicht hinreichend."], (-1.4, 1.4), None, True),
+        ("pB", 610, 165, "Extremstelle: hinreichend", [
+            (lambda x: -x * x, RED, None, "−x²", 0.98, -0.45, "start"),
+            (lambda x: x * x, BLUE, None, "x²", 0.98, 0.3, "start"),
+        ], ["f′(x₀) = 0 und f″(x₀) ≠ 0:",
+            "−x²: f″(0) = −2 < 0 → Hochpunkt",
+            "x²: f″(0) = 2 > 0 → Tiefpunkt"], (-1.4, 1.4), None, False),
+        ("pC", 20, 725, "Wendestelle: notwendig", [
+            (lambda x: x ** 3, GREEN, None, "x³", -1.25, -0.55, "start"),
+            (lambda x: x ** 4, GRAY, None, "x⁴", -0.98, 0.5, "end"),
+        ], ["f″(0) = 0 bei x³ und bei x⁴.",
+            "Nur bei x³ wechselt f″ in 0",
+            "das Vorzeichen: Wendepunkt.",
+            "f″(x₀) = 0 allein genügt nicht."], (-1.4, 1.4), None, False),
+        ("pD", 610, 725, "Wendestelle: hinreichend", [
+            (lambda x: 6 * x, GREEN, None, "f″(x) = 6x", -1.25, 5.0, "start"),
+        ], ["f″(x₀) = 0 und f‴(x₀) ≠ 0:",
+            "x³: f″(0) = 0, f‴(0) = 6 ≠ 0.",
+            "f‴ ist die Änderungsrate von f″:",
+            "f″ = 6x steigt durch 0 und wechselt",
+            "das Vorzeichen: Wendepunkt."], (-9.0, 9.0), triangle, False),
     ]
-    # Exact checks of every stated derivative value.
-    assert (-2 * 0) == 0 and (3 * 0 ** 2) == 0 and (6 * 0) == 0 and (12 * 0 ** 2) == 0 and (60 * 0 ** 2) == 0
-    for left, top_, title, minis in fields:
-        body.append(f'<rect x="{left - 16}" y="{top_ - 4}" width="766" height="392" rx="14" fill="none" '
-                    f'stroke="#b8c2cf" stroke-width="2"/>')
-        body.append(text(left, top_ + 30, title, 21, INK, "start", "bold"))
-        for i, (identifier, f, caption, color) in enumerate(minis):
-            out, c = mini(identifier, left + 30 + i * 370, top_ + 58, 300, 220, f, caption, color,
-                          tangent=title.startswith("Extremstelle: f\u2032"))
-            body += out
-            clips.append(c)
-    return svg(body, clips)
+    for identifier, x, y, head, curves, lines_, y_range, extra, tangent in panels:
+        out, c = panel(identifier, x, y, head, curves, lines_, y_range, extra, tangent)
+        body += out
+        clips.append(c)
+    body.append(box(20, 1285, 1160, 100, "#b8c2cf", "#f2f4f7", 14, 2))
+    body.append(text(40, 1325, "x⁵: f″(0) = 0 und f‴(0) = 0, doch f″(x) = 20x³ wechselt in 0",
+                     30, INK, limit=1120))
+    body.append(text(40, 1365, "das Vorzeichen → Wendepunkt. f‴(x₀) ≠ 0 ist also nicht notwendig.",
+                     30, INK, limit=1120))
+    return svg(width, height, body, clips)
 
 
 def render(svg_bytes, png_path):
+    match = re.match(rb'<svg [^>]*width="(\d+)" height="(\d+)"', svg_bytes)
+    if not match:
+        raise RuntimeError("SVG without width and height")
+    width, height = int(match.group(1)), int(match.group(2))
     rsvg = ctypes.CDLL("librsvg-2.so.2")
     cairo = ctypes.CDLL("libcairo.so.2")
     rsvg.rsvg_handle_new_from_data.restype = ctypes.c_void_p
@@ -252,7 +293,7 @@ def render(svg_bytes, png_path):
     handle = rsvg.rsvg_handle_new_from_data(svg_bytes, len(svg_bytes), None)
     if not handle:
         raise RuntimeError("librsvg could not parse the SVG")
-    surface = cairo.cairo_image_surface_create(0, W, H)  # CAIRO_FORMAT_ARGB32
+    surface = cairo.cairo_image_surface_create(0, width, height)  # CAIRO_FORMAT_ARGB32
     context = cairo.cairo_create(surface)
     if not rsvg.rsvg_handle_render_cairo(handle, context):
         raise RuntimeError("librsvg could not render the SVG")

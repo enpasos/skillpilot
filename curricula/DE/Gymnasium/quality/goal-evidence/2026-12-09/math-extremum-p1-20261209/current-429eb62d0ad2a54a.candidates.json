@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "math-extremum-p1-20261209-429eb62d0ad2a54a",
+  "reviewedAt": "2026-12-09T17:42:55Z",
+  "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Vorschlag gpt-6.2-sol, Prüfung gpt-6.2-astra, nur lesend)",
+  "goals": [
+    {
+      "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+      "reason": "Das Profil deckt die Deutung der zweiten Ableitung als Änderungsrate der Steigung, beide Krümmungsrichtungen, den begründeten Wendepunkt und den Sonderfall der waagerechten Tangente vollständig ab. Kein Fall verlangt oder prüft das Hoch- und Tiefpunktkriterium aus d2b8f4e7, also $f'(x_0)=0$ zusammen mit $f''(x_0)<0$ oder $f''(x_0)>0$, und auch der Extremumnachweis über einen Vorzeichenwechsel von $f'$ wird nicht erneut verlangt. Die Fälle nutzen das gesicherte Vorwissen und ermöglichen unabhängige Nachweise durch Kontextdeutung und Funktionsvergleich, deren Ergebnisse das Bild nicht vorgibt. Kleine Präzisierungen betreffen die Bedeutung der Änderungsrate und die Modellannahme zum Zufluss. volume-inflow: Akzeptiert: Der Wechsel von Links- zu Rechtskrümmung begründet $W(2\\mid 26)$ und den maximalen Volumenzuwachs von $12\\,\\mathrm{L/min}$. Als Zuflussrate ist dieser Wert mit der ergänzten Modellannahme eindeutig, und $V''(1)=6\\,\\mathrm{L/min^2}$ ist als momentane Zunahme dieser Rate richtig gedeutet. cooling-rate: Akzeptiert: Bei $t=1$ wechselt $T''$ von negativ zu positiv, sodass die Temperaturänderungsrate zunächst fällt und anschließend steigt. Ihr kleinster Wert $T'(1)=-4\\,{}^{\\circ}\\mathrm{C/min}$ bedeutet die stärkste Abkühlung bei einer Temperatur von $30\\,{}^{\\circ}\\mathrm{C}$. Die Deutung einer zunehmend negativen Rate verlangt einen eigenständigen Transfer gegenüber dem Zuflussmodell. stationary-inflection-vs-extremum: Akzeptiert: Beide Graphen haben bei $x=0$ eine waagerechte Tangente. Während $f''(x)=6x$ das Vorzeichen wechselt und damit den Terrassenpunkt $W(0\\mid 2)$ begründet, bleibt $g''(x)=12x^2$ auf beiden Seiten positiv. Damit ist der Vergleich vollständig begründet, ohne dass für $g$ ein Tiefpunkt nachgewiesen werden muss.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "curvature-change",
+            "essentialUnderstandingDe": "Für wachsendes $x$ bedeutet $f''(x)>0$ zunehmende Steigung und Linkskrümmung, $f''(x)<0$ abnehmende Steigung und Rechtskrümmung. Ein Krümmungswechsel ist von einer bloßen Nullstelle der zweiten Ableitung zu unterscheiden.",
+            "essentialUnderstandingEn": "As $x$ increases, $f''(x)>0$ means increasing slope and concave-up curvature, while $f''(x)<0$ means decreasing slope and concave-down curvature. A change of curvature differs from a mere zero of the second derivative.",
+            "observablePerformanceDe": "Bestimmt bei einer einfachen ganzrationalen Funktion anhand der Vorzeichen von $f''$ die Krümmungsrichtungen und begründet durch einen Vorzeichenwechsel einen Wendepunkt beziehungsweise durch das Ausbleiben eines Krümmungswechsels das Fehlen eines Wendepunkts an einer Kandidatenstelle.",
+            "observablePerformanceEn": "Determines the directions of curvature of a simple polynomial function from the signs of $f''$ and justifies an inflection point by a sign change or the absence of an inflection point at a candidate location by the absence of a change in curvature."
+          },
+          {
+            "id": "rate-at-inflection",
+            "essentialUnderstandingDe": "An der Wendestelle $x_W$ gibt $f(x_W)$ den Wert der betrachteten Größe an und $f'(x_W)$ ihre momentane Änderungsrate. Diese Rate kann positiv, negativ oder gleich $0$ sein. Die zweite Ableitung beschreibt, wie sich diese Änderungsrate verändert.",
+            "essentialUnderstandingEn": "At the inflection location $x_W$, $f(x_W)$ gives the value of the quantity and $f'(x_W)$ gives its instantaneous rate of change. This rate can be positive, negative or equal to $0$. The second derivative describes how this rate of change changes.",
+            "observablePerformanceDe": "Bestimmt und deutet die Änderungsrate am Wendepunkt sowie die Steigungsänderung im gegebenen Sachkontext einschließlich ihrer Vorzeichen und Einheiten. Erklärt den Verlauf der Änderungsrate in den unterschiedlich gekrümmten Abschnitten.",
+            "observablePerformanceEn": "Determines and interprets the rate of change at the inflection point and the change in slope in the given context, including their signs and units. Explains how the rate of change behaves in the sections with different curvature."
+          },
+          {
+            "id": "stationary-inflection",
+            "essentialUnderstandingDe": "Ein Sattel- oder Terrassenpunkt ist ein Wendepunkt mit waagerechter Tangente; zusätzlich zum Krümmungswechsel gilt dort $f'(x_W)=0$. Eine waagerechte Tangente allein begründet keinen Wendepunkt.",
+            "essentialUnderstandingEn": "A stationary inflection point is an inflection point with a horizontal tangent; in addition to a change in curvature, $f'(x_W)=0$ holds. A horizontal tangent alone does not establish an inflection point.",
+            "observablePerformanceDe": "Weist an derselben Stelle einen Vorzeichenwechsel von $f''$ und das Verschwinden von $f'$ nach und identifiziert damit einen Sattel- oder Terrassenpunkt. Unterscheidet diesen von einem Punkt mit waagerechter Tangente ohne Krümmungswechsel.",
+            "observablePerformanceEn": "Establishes a sign change of $f''$ and a zero value of $f'$ at the same location and thereby identifies a stationary inflection point. Distinguishes it from a point with a horizontal tangent but no change in curvature."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "curvature-change",
+            "rate-at-inflection",
+            "stationary-inflection"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "increasing-or-decreasing-rate",
+            "textDe": "Einen Krümmungswechsel von links nach rechts bei positiver Änderungsrate und einen Krümmungswechsel von rechts nach links bei negativer Änderungsrate untersuchen und ihre jeweils unterschiedliche Bedeutung im Sachkontext deuten.",
+            "textEn": "Investigate a change from concave-up to concave-down curvature with a positive rate of change and a change from concave-down to concave-up curvature with a negative rate of change, interpreting their different meanings in context."
+          },
+          {
+            "id": "zero-with-or-without-curvature-change",
+            "textDe": "Bei einer waagerechten Tangente Nullstellen von $f''$ mit und ohne Vorzeichenwechsel unterscheiden.",
+            "textEn": "At a horizontal tangent, distinguish zeros of $f''$ with and without a sign change."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "volume-inflow",
+            "taskDemandDe": "Ein Modell gibt das Flüssigkeitsvolumen durch $V(t)=10+6t^2-t^3$ in Litern für $0\\leq t\\leq 4$ Minuten an. Das Volumen ändert sich ausschließlich durch Zufluss. Bestimme die Krümmungsrichtungen und den Wendepunkt. Deute den Wendepunkt, die dortige Änderungsrate und den Wert von $V''(1)$ im Sachkontext.",
+            "taskDemandEn": "A model gives the liquid volume as $V(t)=10+6t^2-t^3$ in litres for $0\\leq t\\leq 4$ minutes. The volume changes only through inflow. Determine the directions of curvature and the inflection point. Interpret the inflection point, the rate of change of the volume there and the value of $V''(1)$ in context.",
+            "expectedPerformanceDe": "Es gilt $V'(t)=12t-3t^2$ und $V''(t)=12-6t$. Aus $12-6t=0$ folgt $t=2$. Für $0<t<2$ gilt $V''(t)>0$ (Linkskrümmung), für $2<t<4$ gilt $V''(t)<0$ (Rechtskrümmung). Der Vorzeichenwechsel begründet einen Wendepunkt. Mit $V(2)=10+24-8=26$ ergibt sich $W(2\\mid 26)$. Die Zuflussrate nimmt bis zur Wendestelle zu und danach ab; dort erreicht sie mit $V'(2)=24-12=12\\,\\mathrm{L/min}$ ihren größten Wert im Modellintervall. $V''(1)=12-6=6\\,\\mathrm{L/min^2}$ bedeutet, dass die Zuflussrate zu diesem Zeitpunkt lokal mit einer Änderungsrate von sechs Litern pro Minute je weiterer Minute zunimmt.",
+            "expectedPerformanceEn": "We have $V'(t)=12t-3t^2$ and $V''(t)=12-6t$. Solving $12-6t=0$ gives $t=2$. For $0<t<2$, $V''(t)>0$ (concave up), while for $2<t<4$, $V''(t)<0$ (concave down). The sign change establishes an inflection point. Since $V(2)=10+24-8=26$, the inflection point is $W=(2,26)$. The inflow rate increases until the inflection location and decreases afterwards; there it reaches its greatest value on the model interval, $V'(2)=24-12=12\\,\\mathrm{L/min}$. The value $V''(1)=12-6=6\\,\\mathrm{L/min^2}$ means that at this time the inflow rate is locally increasing at a rate of six litres per minute per additional minute.",
+            "understandingFocusDe": "Krümmung als Veränderung einer physikalisch bezeichneten Rate und Deutung des Übergangs von zunehmendem zu abnehmendem Zufluss.",
+            "understandingFocusEn": "Curvature as the change in a physically defined rate and interpretation of the transition from increasing to decreasing inflow."
+          },
+          {
+            "id": "cooling-rate",
+            "taskDemandDe": "Für $0\\leq t\\leq 2$ Minuten sei die Temperatur durch $T(t)=t^3-3t^2-t+33$ in Grad Celsius gegeben. Untersuche die Krümmung und bestimme den Wendepunkt. Erkläre die dortige Änderungsrate und wie sich die Temperaturänderungsrate vor und nach der Wendestelle entwickelt.",
+            "taskDemandEn": "For $0\\leq t\\leq 2$ minutes, let the temperature be given by $T(t)=t^3-3t^2-t+33$ in degrees Celsius. Investigate the curvature and determine the inflection point. Explain the rate of temperature change there and how this rate behaves before and after the inflection location.",
+            "expectedPerformanceDe": "Es gilt $T'(t)=3t^2-6t-1$ und $T''(t)=6t-6$. Aus $6t-6=0$ folgt $t=1$. Für $0<t<1$ gilt $T''(t)<0$ (Rechtskrümmung), für $1<t<2$ gilt $T''(t)>0$ (Linkskrümmung). Der Vorzeichenwechsel begründet den Wendepunkt $W(1\\mid 30)$, denn $T(1)=1-3-1+33=30$. Vor der Wendestelle nimmt die Temperaturänderungsrate ab, danach nimmt sie zu. Mit $T'(0)=T'(2)=-1$ und $T'(1)=3-6-1=-4$ bleibt die Rate im ganzen Modellintervall negativ. Die Abkühlung wird zunächst stärker und anschließend schwächer. An der Wendestelle ist sie mit $T'(1)=-4\\,{}^{\\circ}\\mathrm{C/min}$ am stärksten. Der negative Wert beschreibt eine fallende Temperatur, nicht eine waagerechte Tangente oder ein Temperaturminimum.",
+            "expectedPerformanceEn": "We have $T'(t)=3t^2-6t-1$ and $T''(t)=6t-6$. Solving $6t-6=0$ gives $t=1$. For $0<t<1$, $T''(t)<0$ (concave down), while for $1<t<2$, $T''(t)>0$ (concave up). The sign change establishes the inflection point $W=(1,30)$ because $T(1)=1-3-1+33=30$. The rate of temperature change decreases before the inflection location and increases afterwards. With $T'(0)=T'(2)=-1$ and $T'(1)=3-6-1=-4$, the rate remains negative throughout the model interval. Cooling initially becomes faster and subsequently slows down. It is fastest at the inflection location, where $T'(1)=-4\\,{}^{\\circ}\\mathrm{C/min}$. The negative value describes decreasing temperature, not a horizontal tangent or a minimum temperature.",
+            "understandingFocusDe": "Die Veränderung einer negativen Änderungsrate anhand der Krümmung deuten und die stärkste Abkühlung von der niedrigsten Temperatur unterscheiden.",
+            "understandingFocusEn": "Interpret the change in a negative rate of change using curvature and distinguish fastest cooling from lowest temperature."
+          },
+          {
+            "id": "stationary-inflection-vs-extremum",
+            "taskDemandDe": "Vergleiche $f(x)=x^3+2$ und $g(x)=x^4$ an der Stelle $x=0$. Bei welcher Funktion liegt dort ein Sattel- oder Terrassenpunkt vor? Begründe deine Entscheidung jeweils anhand der Tangentensteigung an dieser Stelle und der Krümmung auf beiden Seiten.",
+            "taskDemandEn": "Compare $f(x)=x^3+2$ and $g(x)=x^4$ at $x=0$. Which function has a stationary inflection point there? Justify your decision in each case using the tangent slope at that location and the curvature on both sides.",
+            "expectedPerformanceDe": "Für $f$ gilt $f'(x)=3x^2$ und $f''(x)=6x$. Es gilt $f'(0)=0$ und $f''(0)=0$. Links von $x=0$ ist $f''(x)<0$ (Rechtskrümmung), rechts davon ist $f''(x)>0$ (Linkskrümmung). Damit liegt ein Krümmungswechsel bei waagerechter Tangente vor. Wegen $f(0)=2$ ist $W(0\\mid 2)$ ein Sattel- oder Terrassenpunkt. Für $g$ gilt $g'(x)=4x^3$ und $g''(x)=12x^2$. Auch hier gilt $g'(0)=0$ und $g''(0)=0$. Jedoch ist $g''(x)>0$ sowohl für $x<0$ als auch für $x>0$: Auf beiden Seiten liegt Linkskrümmung vor. Die waagerechte Tangente bei $x=0$ gehört daher nicht zu einem Wendepunkt.",
+            "expectedPerformanceEn": "For $f$, we have $f'(x)=3x^2$ and $f''(x)=6x$. At the given location, $f'(0)=0$ and $f''(0)=0$. To the left of $x=0$, $f''(x)<0$ (concave down), while to the right, $f''(x)>0$ (concave up). Thus there is a change of curvature at a horizontal tangent. Since $f(0)=2$, $W=(0,2)$ is a stationary inflection point. For $g$, we have $g'(x)=4x^3$ and $g''(x)=12x^2$. Again, $g'(0)=0$ and $g''(0)=0$. However, $g''(x)>0$ both for $x<0$ and for $x>0$: the graph is concave up on both sides. Therefore, the horizontal tangent at $x=0$ does not belong to an inflection point.",
+            "understandingFocusDe": "Einen Sattelpunkt durch das Zusammenwirken von waagerechter Tangente und Krümmungswechsel erkennen und von einer waagerechten Tangente ohne Krümmungswechsel unterscheiden.",
+            "understandingFocusEn": "Identify a stationary inflection point through the combination of a horizontal tangent and a change in curvature, and distinguish it from a horizontal tangent without a change in curvature."
+          }
+        ]
+      }
+    }
+  ]
+}

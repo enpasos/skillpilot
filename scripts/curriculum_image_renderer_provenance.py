@@ -31,7 +31,7 @@ TRUSTED_MANIFESTS = {
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261202-renderer-b03-v1/manifest.json": "sha256:fb8c55d5c97b92afc4bdc844e56cb1fbb43d04f3871a3e85d49fcd6e461c1f2d",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261203-renderer-b04-v1/manifest.json": "sha256:ba8a610f76cdcc4fd3bbd913ded98253e152144f133478fe3c56c15961ab1b3b",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-phase2-20261203-renderer-v1/manifest.json": "sha256:9bdce99fba9712dfb2a9579e028b5455d2679074f3a86d1a3b1276a5f3137d30",
-    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-extremum-second-derivative-20261209-renderer-v1/manifest.json": "sha256:789bda19ebbd907c5a08b1fe55a7f2ab53b93f6d60fd38e4f8baf2e95bc7c865",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-extremum-second-derivative-20261209-renderer-v1/manifest.json": "sha256:97a38f77222fa15633d87fdc432d0cce86bc1609a15f1c4d76212c34d2f8fc08",
 }
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,
