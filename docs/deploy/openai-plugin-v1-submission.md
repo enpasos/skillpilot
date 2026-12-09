@@ -114,6 +114,26 @@ sind im Kandidaten korrigiert:
   unverändert. Sein Blick auf die korrigierte Karte im Client folgt nach dem
   Deployment.
 
+Seit dem späten Abend des 9. Dezember 2026 läuft auf der Produktion Commit
+`5c9616d3043b` (gelesen aus `https://skillpilot.com/version.json`). Er
+enthält die Orientierungsregel, die korrigierte Lernkarte und den geänderten
+Fall. Darauf hat die Beispielprüfung für P1 bis P5 bestanden, und ein echtes
+Modell hat alle acht Fälle über die Codex CLI mit dem oben genannten ZIP und
+mittlerem Denkaufwand gespielt. Sieben bestanden in der Werkzeugreihenfolge
+der Falldatei. In P4 enthielt die erste Belegbestätigung des Modells einen
+falsch abgeschriebenen Wert; zwei Zeichen des einmaligen Belegwerts fehlten.
+Der Server antwortete mit einem Konflikt, der Coach las den Kontext einmal
+neu und bestätigte, und der Fall lief weiter durch die Prüfung, ihre
+Bewertung und das Speichern. Das Werkzeug zählt jeden Aufruf, der nicht
+gelang, und meldete P4 deshalb als nicht bestanden; erneut gespielt bestand
+P4 in der Werkzeugreihenfolge der Falldatei. In P2 schrieb der Coach „In der
+Oberstufe erwarten dich drei spannende Themenbereiche“ und nach dem
+Abschluss, die Orientierung sei abgeschlossen und gespeichert; er nannte
+keinen Pfad, keine Richtung und keine gespeicherte Wahl. Das ist ein
+Modell-Replay und keine Host-Abnahme. Offen: der Blick des Product Owners
+auf eine Orientierung im ChatGPT-Client und in Claude und auf die korrigierte
+Karte.
+
 Aufbewahrung, wie der Server sie am 8. Dezember 2026 zeigte, nach einer nur
 lesenden Ausgabe, die der Product Owner eingefügt hat; das ist seine
 Beobachtung und kein aufgezeichneter Nachweis:

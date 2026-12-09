@@ -130,9 +130,13 @@ a direction that is then pursued for good.
    ([OpenAI portal cases on production](docs/qa-ci/openai-portal-cases-on-production.md)):
    both passed with the tool calls of the case file, the `orientationPathId`
    included, and the coach wrote "Drei spannende Themenbereiche erwarten
-   dich". All eight cases are played again once production runs this
-   backend, and the acceptance is the Product Owner's look at an orientation
-   in the ChatGPT client and in Claude.
+   dich". All eight cases were played on the deployed backend late that
+   evening (production commit `5c9616d3043b`, reasoning effort medium): seven
+   passed at once and P4 on its repeat, after the model had mistyped a
+   receipt value and the coach had recovered from the conflict by itself. In
+   P2 the coach wrote "drei spannende Themenbereiche" and named no path, no
+   direction and no saved choice. The acceptance is the Product Owner's look
+   at an orientation in the ChatGPT client and in Claude.
 
 ## Product decision of 9 December 2026: a formula stays readable in a spoken conversation
 

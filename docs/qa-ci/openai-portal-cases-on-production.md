@@ -246,6 +246,18 @@ case runner passed P3 three times on the same production commit with
 runs kept the tool order of the case file; in one the coach started the
 opening at the first message already, which the verdict allows.
 
+Production moved to commit `5c9616d3043b` late that evening. On it the sample
+check passed for P1 to P5, and the case runner played the eight cases with the
+same ZIP and `COACH_REASONING_EFFORT=medium`. Seven passed in the tool order
+of the case file; P4 was reported as failed. In its first turn the model sent
+a receipt value with two characters missing to
+`confirm_skillpilot_completion_contract`. The server answered
+`STATE_CONFLICT`, the coach read the context once more, confirmed with the
+right value and went on through the exam, its grading and the save. Played
+again alone, P4 passed in the tool order of the case file. A call marked `!`
+therefore needs a look at its arguments in the turn's `.jsonl` before it
+counts against the coach or the server.
+
 ## Related documents
 
 - [Automated OpenAI dialog regression (DE)](openai-dialog-regression.md):
