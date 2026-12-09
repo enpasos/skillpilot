@@ -69079,6 +69079,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Gegeben ist die Funktion $f(x) = \\frac{e^x}{x}$ für $x > 0$.\nBestimmen Sie das Verhalten von $f$ für $x \\to 0$ und $x \\to \\infty$.\nBerechnen Sie das Extremum und skizzieren Sie den Graphen.",
         "solutionContent": "**Grenzwerte:**\n$\\lim_{x \\to 0} f(x) = \\infty$ (Polstelle).\n$\\lim_{x \\to \\infty} f(x) = \\infty$ (da $e^x$ schneller wächst als $x$).\n\n**Extrempunkt:**\n$f'(x) = \\frac{e^x x - e^x}{x^2} = \\frac{e^x(x-1)}{x^2}$.\nNullstelle $x=1$. $f(1)=e$. VZW $- \\to +$ (Tiefpunkt).\n\n**Skizze:**\nVerlauf von oben kommend zum TP $(1|e)$, dann steil ansteigend.",
         "scoring": {
@@ -69120,7 +69121,7 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "12f4b957-da3d-53d5-a924-45a634ab8d44"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -69145,6 +69146,10 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "12f4b957-da3d-53d5-a924-45a634ab8d44",
+          "c65ecabf-d00b-4e2d-99ae-b64692325ffb"
+        ],
         "taskContent": "Berechnen Sie das Integral: $$\\int_0^{\\sqrt{\\pi}} x \\cdot \\sin(x^2) \\, dx$$\n(Hinweis: Substitution $z = x^2$).",
         "solutionContent": "Substitution $z = x^2 \\Rightarrow dz = 2x dx \\Rightarrow x dx = \\frac{1}{2} dz$.\nGrenzen: $x=0 \\to z=0$, $x=\\sqrt{\\pi} \\to z=\\pi$.\n\n$$\\int_0^\\pi \\frac{1}{2} \\sin(z) dz = \\frac{1}{2} [-\\cos(z)]_0^\\pi$$\n$$= \\frac{1}{2} (-\\cos(\\pi) - (-\\cos(0))) = \\frac{1}{2} (1 + 1) = 1$$",
         "scoring": {
@@ -69211,6 +69216,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Ein Test für eine binomialverteilte Zufallsgröße $X$ ($n=100$) hat den Annahmebereich $A = \\{0, \\dots, k\\}$. Die Nullhypothese ist $H_0: p \\le 0,1$.\nBeschreiben Sie, wie sich die Fehlerwahrscheinlichkeit 1. Art verändert, wenn man den kritischen Wert $k$ vergrößert. Begründen Sie Ihre Aussage ohne Rechnung.",
         "solutionContent": "**Hypothese:** $H_0: p \\le 0,1$.\nDer Fehler 1. Art ist die Wahrscheinlichkeit, dass $X$ im Ablehnungsbereich $\\bar{A} = \\{k+1, \\dots, 100\\}$ liegt, obwohl $H_0$ wahr ist.\nWenn $k$ vergrößert wird, verschiebt sich die Grenzen nach rechts, d.h. der Annahmebereich $A$ wird größer und der Ablehnungsbereich $\\bar{A}$ wird kleiner.\nDamit sinkt die Wahrscheinlichkeit, in den Ablehnungsbereich zu fallen.\n\n**Antwort:** Die Wahrscheinlichkeit für den Fehler 1. Art wird **kleiner**.",
         "scoring": {
@@ -69242,7 +69248,7 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "3def350a-c01c-51c3-be74-b3de20ee53e1"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -69267,6 +69273,9 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "3def350a-c01c-51c3-be74-b3de20ee53e1"
+        ],
         "taskContent": "Gegeben sind die Gerade\n$$\ng: \\vec{x} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix} + r \\cdot \\begin{pmatrix} 2 \\\\ 0 \\\\ -2 \\end{pmatrix}\n$$\nund die Ebene\n$$\nE: x_3 = 1.\n$$\n\n1. Bestimmen Sie den Schnittpunkt von $g$ mit $E$.\n2. Berechnen Sie den spitzen Winkel, unter dem die Gerade $g$ die Ebene $E$ schneidet.",
         "solutionContent": "**1. Schnittpunkt:**\nFür Punkte der Geraden gilt\n$$\n\\vec{x}(r)=\\begin{pmatrix}1+2r\\\\2\\\\3-2r\\end{pmatrix}.\n$$\nFür den Schnitt mit $E$ muss die dritte Koordinate gleich $1$ sein:\n$$\n3-2r=1 \\Rightarrow r=1.\n$$\nDamit ist der Schnittpunkt\n$$\nS=\\begin{pmatrix}3\\\\2\\\\1\\end{pmatrix}.\n$$\n\n**2. Winkel zwischen Gerade und Ebene:**\nEin Normalenvektor der Ebene ist\n$$\n\\vec n=\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}.\n$$\nDer Richtungsvektor der Geraden ist\n$$\n\\vec u=\\begin{pmatrix}2\\\\0\\\\-2\\end{pmatrix}.\n$$\nFür den Winkel $\\beta$ zwischen Gerade und Ebene gilt\n$$\n\\sin(\\beta)=\\frac{|\\vec u\\cdot \\vec n|}{|\\vec u|\\cdot|\\vec n|}\n=\\frac{2}{\\sqrt{8}\\cdot 1}=\\frac{1}{\\sqrt2}.\n$$\nAlso folgt\n$$\n\\beta=45^\\circ.\n$$",
         "scoring": {
@@ -69328,6 +69337,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Gegeben ist $f(x) = e^{2x - 1}$.\nBestimmen Sie die Ableitung $f'(x)$ und die Stammfunktion $F(x)$.\nBerechnen Sie den Wert von $f'(0,5)$.",
         "solutionContent": "**Ableitung:**\nKettenregel: $f'(x) = e^{2x - 1} \\cdot 2 = 2e^{2x - 1}$.\n\n**Stammfunktion:**\nLineare Substitution: $F(x) = \\frac{1}{2} e^{2x - 1}$.\n\n**Wert:**\n$f'(0,5) = 2e^{2(0,5) - 1} = 2e^0 = 2$.",
         "scoring": {
@@ -69394,6 +69404,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "In einer Gruppe sind 60% weiblich ($W$). 20% der Personen sind weiblich und rauchen ($R$).\nBestimmen Sie die Wahrscheinlichkeit, dass eine zufällig ausgewählte Person raucht, unter der Bedingung, dass sie weiblich ist: $P_W(R)$.\nInterpretieren Sie das Ergebnis im Kontext.",
         "solutionContent": "Gegeben: $P(W) = 0,6$ und $P(W \\cap R) = 0,2$.\nGesucht: $P(R|W) = \\frac{P(W \\cap R)}{P(W)}$.\n\n$$P_W(R) = \\frac{0,2}{0,6} = \\frac{1}{3} \\approx 33,3\\%$$\n\n**Interpretation:** Ein Drittel der Frauen in der Gruppe raucht.",
         "scoring": {
@@ -69460,6 +69471,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Die Funktion $f$ ist punktsymmetrisch zum Ursprung und für alle $x$ definiert. Es gilt $\\int_0^3 f(x) \\, dx = 4$.\nBestimmen Sie den Wert des Integrals $\\int_{-3}^3 (f(x) + 2) \\, dx$. Begründen Sie Ihren Rechenweg.",
         "solutionContent": "**1. Symmetrie (2 BE)**\nPunktsymmetrie $\\Rightarrow \\int_{-3}^3 f(x) dx = 0$.\n\n**2. Rechnung (3 BE)**\n$\\int_{-3}^3 (f(x)+2) dx = \\int_{-3}^3 f(x) dx + \\int_{-3}^3 2 dx = 0 + [2x]_{-3}^3 = 2(3) - 2(-3) = 12$.",
         "scoring": {
@@ -69491,7 +69503,7 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "72dfc164-455d-4b63-85f0-96e803c9a1d5"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -69516,6 +69528,9 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "72dfc164-455d-4b63-85f0-96e803c9a1d5"
+        ],
         "taskContent": "Gegeben ist ein Parallelogramm $ABCD$ mit den Ortsvektoren $\\vec{a}$, $\\vec{b}$, $\\vec{c}$ und $\\vec{d}$. Der Diagonalenschnittpunkt ist $M$.\nDrücken Sie den Vektor $\\vec{m} = \\vec{OM}$ ausschließlich durch $\\vec{a}$ und $\\vec{c}$ aus und begründen Sie vektoriell, dass $M$ der Mittelpunkt der Strecke $AC$ ist.",
         "solutionContent": "$\\vec{m} = \\vec{a} + \\frac{1}{2}\\vec{AC} = \\vec{a} + \\frac{1}{2}(\\vec{c}-\\vec{a}) = \\frac{1}{2}(\\vec{a}+\\vec{c})$.\nDa $\\vec{AM} = \\vec{m}-\\vec{a} = \\frac{1}{2}(\\vec{c}-\\vec{a}) = \\frac{1}{2}\\vec{AC}$, ist M der Mittelpunkt.",
         "scoring": {
@@ -69547,7 +69562,7 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "edaf0bb4-e12e-5a6c-b484-91124ba209f3"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -69572,6 +69587,9 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "edaf0bb4-e12e-5a6c-b484-91124ba209f3"
+        ],
         "taskContent": "Gegeben sind die Gerade $g: \\vec{x} = \\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix} + r \\begin{pmatrix} 1 \\\\ 1 \\\\ 0 \\end{pmatrix}$ und die Geradenschar $h_a: \\vec{x} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 2 \\end{pmatrix} + s \\begin{pmatrix} 1 \\\\ a \\\\ 0 \\end{pmatrix}$.\nUntersuchen Sie, für welchen Parameter $a$ die Geraden $g$ und $h_a$ echt parallel zueinander sind.",
         "solutionContent": "**1. Parallelität (Richtungsvektoren)**\n$\\vec{u} = (1, 1, 0)^T$, $\\vec{v} = (1, a, 0)^T$. Kollinear, wenn $a=1$.\n\n**2. Echt parallel (Punktprobe)**\nLiegt $P(1|0|1)$ auf $h_1$? $(1, 0, 1)^T = (0, 1, 2)^T + s(1, 1, 0)^T$. Zeile 3: $1 = 2$ (Widerspruch). Echt parallel.",
         "scoring": {
@@ -69628,6 +69646,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Ein Multiple-Choice-Test besteht aus $n$ Fragen mit je 4 Antwortmöglichkeiten, von denen genau eine richtig ist. Ein Kandidat rät bei allen Fragen (Bernoulli-Kette).\nGeben Sie einen Ansatz an, um die Mindestanzahl $n$ der Fragen zu bestimmen, damit die Wahrscheinlichkeit, **mindestens eine** Frage richtig zu beantworten, größer als 99% ist. (Rechnung muss nicht zu Ende geführt werden, Ansatz genügt).",
         "solutionContent": "$p=0,25$. $P(X \\ge 1) > 0,99 \\Rightarrow 1 - P(X=0) > 0,99$.\n$1 - 0,75^n > 0,99 \\Rightarrow 0,75^n < 0,01$.\nAnsatz genügt (Logarithmus).",
         "scoring": {
@@ -69724,6 +69743,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "![Abb. 4: Eine komplexe Hängebrücke zwischen zwei Pylonen. Das Haupttragseil hängt durch, daran hängen vertikal weitere Seile, die die Fahrbahn halten. Die Fahrbahn ist leicht nach oben gewölbt.](/assets/abi/2026_1/image4.png)\n\nDas Haupttragseil einer Brücke wird durch die Funktion der Kettenlinie approximiert:\n\n$$\nk(x) = 10 \\cdot (e^{0,02x} + e^{-0,02x})\n$$\n\nDie x‑Achse beschreibt die Wasseroberfläche (Höhe 0). Die Fahrbahn verläuft (wegen der Wölbung) gemäß der Parabel:\n\n$$\nf(x) = -0,0005x^2 + 10\n$$\n\n(Alle Angaben in Metern. Symmetrie zur y-Achse wird angenommen, Pylone bei $x = \\pm 100$).\n\n1. **Geometrie:** Bestimmen Sie die Gesamthöhe der Pylone über dem Wasserspiegel (y‑Koordinate der Aufhängepunkte des Seils bei $x=\\pm 100$) sowie den tiefsten Punkt des Tragseils. (5 BE)\n2. **Vertikal-Seile:** Zwischen dem Tragseil $k(x)$ und der Fahrbahn $f(x)$ verlaufen vertikale Haltestreben.\n   Bestimmen Sie die Länge der kürzesten und der längsten Haltestrebe im Bereich $-100 \\le x \\le 100$. (8 BE)\n3. **Winkel:** Unter welchem Winkel trifft das Tragseil auf die Pylone? (4 BE)\n4. **Fläche/Anstrich:** Die Fläche zwischen Tragseil und Fahrbahn soll seitlich mit einem Werbenetz verhängt werden.\n   Berechnen Sie den Flächeninhalt. (7 BE)\n5. **Variation:** Bei Belastung ändert sich die Form des Seils. Die neue Funktion ist $k_a(x) = \\frac{1}{5a} (e^{ax} + e^{-ax})$ mit $a>0$ (für $a=0{,}02$ erhält man das Seil aus Teilaufgabe 1).\n   Zeigen Sie allgemein durch Rechnung oder Argumentation: Je größer der Parameter $a$, desto steiler ist der Anstieg des Seils am Pylon ($x=100$). (6 BE)",
         "solutionContent": "**1. Geometrie (5 BE)**\n$k(100) \\approx 75,2\\,\\text{m}$. Damit sind die Pylone etwa $75,2\\,\\text{m}$ hoch.\nWegen der Symmetrie liegt der tiefste Punkt bei $x=0$ mit\n$$\nk(0)=10(1+1)=20\\,\\text{m}.\n$$\n\n**2. Vertikal-Seile (8 BE)**\nDie Strebenlänge ist\n$$\nL(x)=k(x)-f(x).\n$$\nWegen der Symmetrie und des Wachstums von $L(x)$ für $x>0$ ist die kürzeste Strebe bei $x=0$:\n$$\nL(0)=20-10=10\\,\\text{m}.\n$$\nDie längste Strebe liegt an den Pylonen bei $x=\\pm 100$:\n$$\nL(100)=k(100)-f(100)\\approx 75,2-5=70,2\\,\\text{m}.\n$$\n\n**3. Winkel (4 BE)**\nDie Tangentensteigung am Pylon ist\n$$\nk'(x)=0,2\\left(e^{0,02x}-e^{-0,02x}\\right),\\qquad k'(100)\\approx 1,4507.\n$$\nDamit beträgt der Winkel der Tangente mit der Horizontalen\n$$\n\\varphi=\\arctan(1,4507)\\approx 55,4^\\circ.\n$$\nDa der Pylon vertikal steht, ist der gesuchte Winkel zwischen Tragseil und Pylon der Ergänzungswinkel:\n$$\n\\alpha=90^\\circ-55,4^\\circ\\approx 34,6^\\circ.\n$$\n\n**4. Fläche (7 BE)**\n$\\int_{-100}^{100} (k(x)-f(x)) dx \\approx 5.587,1 \\, m^2$.\n\n**5. Variation (6 BE)**\n$k_a'(100) = \\frac{1}{5}(e^{100a} - e^{-100a})$. Streng monoton wachsend für $a>0$.",
         "scoring": {
@@ -69775,7 +69795,9 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "49f9059a-876c-5051-8146-d008b5cc691c",
+        "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+        "647888d2-8e23-52b2-a2ec-fad3f31cb1a6"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -69800,6 +69822,13 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "49f9059a-876c-5051-8146-d008b5cc691c",
+          "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+          "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+          "7feaaebd-cc8d-522b-8b3a-ea22675c65dd",
+          "993a14e8-60f0-5764-9340-b2447a5fa84b"
+        ],
         "taskContent": "Die Konzentration eines Medikaments im Blut wird modelliert durch die Funktionenschar:\n\n$$\nc_k(t) = 10 \\cdot t \\cdot e^{1 - k \\cdot t} \\quad (t \\ge 0, k > 0)\n$$\n\n($t$ in Stunden, $c_k(t)$ in mg/l).\n\n1. **Verlauf:** Untersuchen Sie das Verhalten für $t \\to \\infty$. Begründen Sie, dass die Konzentration für $t>0$ stets positiv ist. (4 BE)\n2. **Wirkungsmaximum:** Bestimmen Sie in Abhängigkeit von $k$ den Zeitpunkt der maximalen Konzentration und die Höhe der maximalen Konzentration.\n   Für welchen Parameter $k$ wird das Maximum genau nach 2 Stunden erreicht? (9 BE)\n3. **Abbaugeschwindigkeit:** Zeigen Sie, dass die Wendestelle der Funktion bei $t_W = \\frac{2}{k}$ liegt.\n   Interpretieren Sie die Bedeutung der Wendestelle im Kontext des Abbaus des Medikaments. (6 BE)\n4. **Gesamtmenge:** Das Integral $\\int_0^{\\infty} c_k(t) \\, dt$ ist ein Maß für die \"totale Exposition\" des Körpers (AUC = Area Under Curve).\n   Bestimmen Sie diesen Wert in Abhängigkeit von $k$.\n   Ein Arzt möchte die Exposition verdoppeln. Untersuchen Sie, wie er dafür den Parameter $k$ ändern muss. (11 BE)",
         "solutionContent": "**1. Verlauf (4 BE)**\n$\\lim_{t \\to \\infty} c_k(t) = 0$ (e-Funktion dominiert). $t, k, e^x > 0 \\Rightarrow c_k(t) > 0$.\n\n**2. Maximum (9 BE)**\n$c_k'(t) = 10e^{1-kt}(1-kt) = 0 \\Rightarrow t = 1/k$. $c(1/k) = 10/k$. $t=2 \\Rightarrow k=0,5$.\n\n**3. Wendepunkt (6 BE)**\n$c_k''(t) = 10e^{1-kt}(-k(1-kt) - k) = 10k e^{1-kt}(kt-2) = 0 \\Rightarrow t=2/k$. Stärkste Abnahme.\n\n**4. Gesamtmenge (11 BE)**\nPartielle Integration. $\\int_0^{\\infty} c_k(t) dt = \\frac{10e}{k^2}$. Verdopplung: $k$ durch $k/\\sqrt{2}$ ersetzen.",
         "scoring": {
@@ -69871,6 +69900,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "### **C1 (Lineare Algebra – \"Populationsdynamik\", 20 BE)**\n\n![Abb. 5: Übergangsdiagrammvorstufe und ein Virus.](/assets/abi/2026_1/image5.png)\n\nEine Virenpopulation mutiert zwischen den Zuständen A, B und C.\nDie Übergangsmatrix pro Woche lautet:\n\n$$\nM = \\begin{pmatrix} 0,6 & 0,1 & 0 \\\\ 0,3 & 0,7 & 0,2 \\\\ 0,1 & 0,2 & 0,8 \\end{pmatrix}\n$$\n\n1. **Systemverständnis:** Interpretieren Sie die Spaltensummen von $M$. Handelt es sich um eine geschlossene Population?\n   Zeichnen Sie ein Übergangsdiagramm für die Zustände A, B und C. (4 BE)\n2. **Prognose:** Zu Beginn sind 10.000 Viren vom Typ A vorhanden (Rest 0).\n   Bestimmen Sie die Verteilung nach 10 Wochen.\n   Untersuchen Sie, ob sich langfristig ein stabiles Gleichgewicht einstellt. (8 BE)\n3. **Rekonstruktion:** In einer Probe fand man die Verteilung $\\vec{x}_{t+1} = (500, 800, 1000)^T$. \n   Bestimmen Sie die Verteilung in der Woche davor.\n   Erläutern Sie, warum nicht jede beliebige Verteilung eine \"Vorgänger\"-Verteilung haben muss. (8 BE)",
         "solutionContent": "**1. Systemverständnis (4 BE)**\nDie Spaltensummen von $M$ sind jeweils $1$. Damit wird die gesamte Population nur zwischen den Zuständen A, B und C umverteilt; es geht also keine Population verloren und es kommt keine hinzu. Das Modell beschreibt daher eine geschlossene Population.\nDas Übergangsdiagramm enthält für jede Spalte die zugehörigen Übergangswahrscheinlichkeiten, z. B. von A nach A mit $0{,}6$, von A nach B mit $0{,}3$ und von A nach C mit $0{,}1$.\n\n**2. Prognose (8 BE)**\nMit der Konvention\n$$\n\\vec{x}_{t+1}=M\\vec{x}_t\n$$\nund\n$$\n\\vec{x}_0=\\begin{pmatrix}10000\\\\0\\\\0\\end{pmatrix}\n$$\nfolgt\n$$\n\\vec{x}_{10}=M^{10}\\vec{x}_0\\approx \\begin{pmatrix}1128\\\\4254\\\\4618\\end{pmatrix}.\n$$\nLangfristig stellt sich ein Gleichgewicht ein, da $M$ einen Fixvektor zum Eigenwert $1$ besitzt. Nach Normierung auf insgesamt 10.000 Viren ergibt sich zum Beispiel\n$$\n\\vec{x}_*\\approx \\begin{pmatrix}1053\\\\4211\\\\4737\\end{pmatrix}.\n$$\n\n**3. Rekonstruktion (8 BE)**\nDa $\\det(M)=0{,}29\\neq 0$, ist $M$ invertierbar. Daher gilt\n$$\n\\vec{x}_t=M^{-1}\\vec{x}_{t+1}=M^{-1}\\begin{pmatrix}500\\\\800\\\\1000\\end{pmatrix}\n=\\begin{pmatrix}\\frac{21600}{29}\\\\\\frac{15400}{29}\\\\\\frac{29700}{29}\\end{pmatrix}\n\\approx \\begin{pmatrix}745\\\\531\\\\1024\\end{pmatrix}.\n$$\nDiese Probe besitzt also eine sinnvolle Vorgänger-Verteilung.\nNicht jede beliebige Verteilung ist jedoch als Vorgänger möglich: Zwar existiert wegen der Invertierbarkeit für jeden Vektor eine formale Urbildlösung, diese kann aber negative Einträge enthalten und wäre dann als Populationsverteilung fachlich nicht zulässig.",
         "scoring": {
@@ -69912,7 +69942,7 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "9de07e13-6a5f-5b49-a6d4-0decefb95784"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -69937,6 +69967,9 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "9de07e13-6a5f-5b49-a6d4-0decefb95784"
+        ],
         "taskContent": "![Abb. 6: Ein Baumdiagramm, das den Testablauf visualisiert. Erste Stufe: Infiziert (C) vs. Nicht-Infiziert. Zweite Stufe: Test Positiv (+) vs. Test Negativ (-).](/assets/abi/2026_1/image6.de.png)\n\nEin Schnelltest für Typ C reagiert bei 99% der infizierten Proben positiv (Sensitivität), aber auch bei 2% der nicht-infizierten Proben (Falsch-Positiv-Rate).\nDie Verbreitung von Typ C in der Gesamtbevölkerung liegt bei 0,5% ($P(C) = 0,005$).\n\n1. **Testanalyse:** Bestimmen Sie die Wahrscheinlichkeit, dass eine zufällige Probe positiv getestet wird. (4 BE)\n2. **Bedingte Wahrscheinlichkeit:** Eine Person erhält ein positives Testergebnis.\n   Berechnen Sie die Wahrscheinlichkeit, dass sie *tatsächlich* den Virustyp C hat.\n   Interpretieren Sie das Ergebnis für die Teststrategie. (5 BE)\n3. **Testoptimierung:** Wie oft muss der Test bei einer Person wiederholt werden (unabhängig), damit bei lauter positiven Ergebnissen die Wahrscheinlichkeit für eine tatsächliche Infektion auf über 90% steigt? (6 BE)\n4. **Kapazitätsplanung:** Ein Labor wertet eine Serie von 2.000 Proben aus (Falsch-Positiv-Rate $p=0,02$). Bestimmen Sie die kleinste Zahl $k$, sodass die Anzahl der falsch-positiven Ergebnisse mit einer Wahrscheinlichkeit von mindestens 95% im Intervall $[0; k]$ liegt. (5 BE)",
         "solutionContent": "**1. Testanalyse (4 BE)**\n$P(T+) = 0,005 \\cdot 0,99 + 0,995 \\cdot 0,02 \\approx 2,49\\%$.\n\n**2. Bedingte Wahrscheinlichkeit (5 BE)**\n$P(C|T+) = \\frac{0,00495}{0,02485} \\approx 19,9\\%$.\nInterpretation: Trotz positivem Test ist eine Infektion weiterhin unwahrscheinlich (Massentest problematisch).\n\n**3. Testoptimierung (6 BE)**\nBei $n$ unabhängigen Tests:\n$P(C|n \\times Pos) = \\frac{0,005 \\cdot 0,99^n}{0,005 \\cdot 0,99^n + 0,995 \\cdot 0,02^n}$.\nFür $n=2$ ergibt sich $\\approx 92\\% > 90\\%$.\nErgebnis: Eine Wiederholung (insgesamt 2 Tests) reicht rechnerisch aus. Hinweis: Unabhängigkeit ist in der Praxis fraglich.\n\n**4. Kapazitätsplanung (5 BE)**\n$X \\sim B_{2000; 0,02}$. Gesucht ist das kleinste $k$ mit $P(X \\le k) \\ge 0,95$.\nRechnerisch erhält man zum Beispiel\n$$\nP(X \\le 50) \\approx 0{,}9491 < 0{,}95,\n$$\naber\n$$\nP(X \\le 51) \\approx 0{,}9628 \\ge 0{,}95.\n$$\n**Ergebnis:** $k = 51$.",
         "scoring": {
@@ -70102,6 +70135,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Gegeben ist die Funktion $f(x) = (x^2 - 3) \\cdot e^x$.\n\n1. Bestimmen Sie die Nullstellen von $f$. (2 BE)\n2. Untersuchen Sie $f$ auf lokale Extremstellen und bestimmen Sie deren Art. (3 BE)",
         "solutionContent": "**1. Nullstellen (2 BE)**\n\nAnsatz: $f(x) = 0$.\nDa $e^x > 0$ für alle $x$, muss gelten:\n$$x^2 - 3 = 0 \\Rightarrow x_{1,2} = \\pm\\sqrt{3}$$\n\n**2. Extrema (3 BE)**\n\nAbleitung (Produktregel):\n$$f'(x) = 2x e^x + (x^2-3)e^x = e^x(x^2+2x-3)$$\n\nNotwendige Bedingung $f'(x)=0$:\n$$x^2+2x-3=0 \\Rightarrow x_1=1, x_2=-3$$\n\nVorzeichenwechsel von $f'$ (durch Parabel $x^2+2x-3$ bestimmt):\n* $x=-3$: VZW $+ \\to -$ (Hochpunkt)\n* $x=1$: VZW $- \\to +$ (Tiefpunkt)",
         "scoring": {
@@ -70148,7 +70182,8 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "e9c401b1-144d-525f-a148-a1113b2e82a8",
+        "70f37fda-545f-51dc-a002-c8e435e5c4a5"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -70173,6 +70208,12 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "e9c401b1-144d-525f-a148-a1113b2e82a8",
+          "70f37fda-545f-51dc-a002-c8e435e5c4a5",
+          "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+          "c65ecabf-d00b-4e2d-99ae-b64692325ffb"
+        ],
         "taskContent": "![Deichskizze](/assets/abi/2026_1/image1.de.png)\n\nDer Querschnitt eines Deiches wird modelliert durch $h(x) = x \\cdot (5-x)$ für $0 \\le x \\le 5$. (Profil vereinfacht, Einheiten Meter).\nEin Beobachter steht im Punkt $P(-1|0)$ am Boden vor dem Deich.\nDie Körpergröße des Beobachters ist zu vernachlässigen; die Sichtlinie beginnt im Punkt $P$ auf dem Boden.\nUntersuchen Sie rechnerisch, ob die direkte Sichtlinie vom Beobachter zur Deichspitze (Hochpunkt) durch das Deichprofil unterbrochen wird.",
         "solutionContent": "**1. Koordinate der Spitze (Hochpunkt):**\n$$h'(x) = 5 - 2x = 0 \\Rightarrow x = 2,5$$\n$$h(2,5) = 2,5 \\cdot 2,5 = 6,25 \\Rightarrow S(2,5 | 6,25)$$\n\n**2. Sichtprüfung (Tangenten-Ansatz):**\nTangente von $P(-1|0)$ an $h(x)$. Steigung:\n$$\\frac{h(u) - 0}{u - (-1)} = h'(u) \\Rightarrow \\frac{5u - u^2}{u+1} = 5 - 2u$$\n$$5u - u^2 = (5 - 2u)(u + 1) \\Rightarrow u^2 + 2u - 5 = 0$$\n$u = -1 + \\sqrt{6} \\approx 1,45$.\n\n**Schlussfolgerung:** Die Tangente berührt bei $x \\approx 1,45$. Da der Deich bis $x=2,5$ weiter ansteigt (Wölbung), liegt die Spitze \"hinter\" der Wölbung und ist somit nicht sichtbar.\n\n**Ergebnis:** Die Sichtlinie wird unterbrochen.",
         "scoring": {
@@ -70244,6 +70285,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Gegeben ist die Ebene $E: 2x_1 + 2x_2 - x_3 = 10$.\nBestimmen Sie die Koordinaten der Schnittpunkte der Ebene mit den drei Koordinatenachsen (Spurpunkte) und zeichnen Sie den Ausschnitt der Ebene in ein Koordinatensystem ein.",
         "solutionContent": "**Spurpunkte bestimmen:**\n\n* $S_1$ (setze $x_2=x_3=0$): $2x_1 = 10 \\Rightarrow S_1(5|0|0)$\n* $S_2$ (setze $x_1=x_3=0$): $2x_2 = 10 \\Rightarrow S_2(0|5|0)$\n* $S_3$ (setze $x_1=x_2=0$): $-x_3 = 10 \\Rightarrow S_3(0|0|-10)$\n\n**Zeichnung:**\nKoordinatensystem zeichnen und das Dreieck $S_1 S_2 S_3$ markieren.",
         "scoring": {
@@ -70305,6 +70347,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "In einer Urne liegen 2 rote und 3 schwarze Kugeln.\nEs wird dreimal *mit* Zurücklegen gezogen.\nGeben Sie einen Term an für die Wahrscheinlichkeit, dass...\n\n1. ...genau zwei rote Kugeln gezogen werden. (2 BE)\n2. ...die erste Kugel rot ist und danach nie wieder rot gezogen wird. (3 BE)",
         "solutionContent": "**1. Genau zwei rote Kugeln (2 BE)**\nBinomialverteilung ($n=3, p=0,4$):\n$$P(X=2) = \\binom{3}{2} \\cdot \\left(\\frac{2}{5}\\right)^2 \\cdot \\left(\\frac{3}{5}\\right)^1 = 3 \\cdot \\frac{4}{25} \\cdot \\frac{3}{5} = \\frac{36}{125}$$\n\n**2. Erste Rot, danach nie wieder Rot (3 BE)**\nPfad: Rot – Schwarz – Schwarz.\n$$P = \\frac{2}{5} \\cdot \\frac{3}{5} \\cdot \\frac{3}{5} = \\frac{18}{125}$$",
         "scoring": {
@@ -70376,6 +70419,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Ein Glücksrad hat drei Sektoren: Rot (50%), Blau (30%) und Gelb (20%).\nEs wird zweimal gedreht.\nBestimmen Sie die Wahrscheinlichkeit, dass...\n\n1. ...zweimal die gleiche Farbe erscheint. (2 BE)\n2. ...mindestens einmal Gelb erscheint. (3 BE)",
         "solutionContent": "**1. Zweimal gleiche Farbe (2 BE)**\n$P(\\text{gleich}) = 0{,}5^2 + 0{,}3^2 + 0{,}2^2 = 0{,}25 + 0{,}09 + 0{,}04 = 0{,}38$.\n\n**2. Mindestens einmal Gelb (3 BE)**\nGegenereignis: \"Keinmal Gelb\" ($P(\\text{nicht Gelb}) = 0{,}8$).\n$P(\\text{min 1x Gelb}) = 1 - 0{,}8^2 = 1 - 0{,}64 = 0{,}36$.",
         "scoring": {
@@ -70437,6 +70481,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Gegeben ist der Graph der Ableitungsfunktion $f'$ einer Polynomfunktion $f$.\nDer Graph von $f'$ ist eine nach oben geöffnete Parabel, die die x-Achse in den Punkten $x_1 = -2$ und $x_2 = 2$ schneidet.\n\n1. Begründen Sie, welche Steigung der Graph von $f$ an der Stelle $x=0$ hat. (2 BE)\n2. Bestimmen Sie die x-Koordinaten der lokalen Extremstellen von $f$ und geben Sie jeweils die Art des Extremums an. (3 BE)",
         "solutionContent": "**1. Steigung bei x=0 (2 BE)**\nParabel durch $(-2|0)$ und $(2|0)$ ist symmetrisch. Scheitel bei $x=0$ (unten). $f'(0) < 0$.\n\n**2. Extremstellen (3 BE)**\nNullstellen von $f'$: $-2$ und $2$. VZW bei $-2$ ($+ \\to -$): Hochpunkt. VZW bei $2$ ($- \\to +$): Tiefpunkt.",
         "scoring": {
@@ -70498,6 +70543,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Gegeben sind die Punkte $A(2|0|0)$, $B(0|2|0)$ und eine Schar von Punkten $C_k(0|0|k)$ mit $k \\in \\mathbb{R}$.\nBestimmen Sie alle Werte für $k$, sodass das Dreieck $ABC_k$ im Punkt $C_k$ einen rechten Winkel hat.",
         "solutionContent": "Rechter Winkel bei $C_k$: $\\vec{C_kA} \\cdot \\vec{C_kB} = 0$.\n$\\vec{C_kA} = (2, 0, -k)^T$, $\\vec{C_kB} = (0, 2, -k)^T$.\nSkalarprodukt: $0 + 0 + k^2 = 0 \\Rightarrow k=0$.",
         "scoring": {
@@ -70529,7 +70575,7 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "7aa1abee-d6ec-528a-b110-f2260b0cda51"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -70554,6 +70600,9 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "7aa1abee-d6ec-528a-b110-f2260b0cda51"
+        ],
         "taskContent": "Gegeben sind die Punkte $P(1|2|3)$ und $Q(3|2|1)$.\n\n1. Stellen Sie eine Parametergleichung der Geraden $g$ durch $P$ und $Q$ auf. (3 BE)\n2. Prüfen Sie, ob der Punkt $R(5|2|-1)$ auf der Geraden $g$ liegt. (2 BE)",
         "solutionContent": "**1. Gerade $g$ (3 BE)**\n$\\vec{x} = \\vec{OP} + r \\vec{PQ} = (1, 2, 3)^T + r(2, 0, -2)^T$.\n\n**2. Punktprobe (2 BE)**\n$(5, 2, -1)^T = (1, 2, 3)^T + r(2, 0, -2)^T \\Rightarrow r=2$. Liegt auf $g$.",
         "scoring": {
@@ -70615,6 +70664,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Bei einem Gewinnspiel beträgt der Einsatz $e$ Euro. Aus einer Urne mit 4 Gewinnerlosen und 6 Nieten wird ein Los gezogen.\nIst es ein Gewinnerlos, erhält man 10 Euro ausgezahlt. Ist es eine Niete, erhält man nichts.\nBestimmen Sie den Einsatz $e$ so, dass das Spiel fair ist (d.h. der Erwartungswert des Gewinns für den Spieler beträgt 0 Euro).",
         "solutionContent": "E(Gewinn) = $0,4 \\cdot (10 - e) + 0,6 \\cdot (-e) = 0$.\n$4 - 0,4e - 0,6e = 0 \\Rightarrow 4 - e = 0 \\Rightarrow e = 4$ Euro.",
         "scoring": {
@@ -70686,7 +70736,8 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "886caebc-a042-4a94-91f9-6dc184203c42",
+        "1511b39a-4094-5450-a755-4a3ad3339733"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -70711,6 +70762,11 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "886caebc-a042-4a94-91f9-6dc184203c42",
+          "1511b39a-4094-5450-a755-4a3ad3339733",
+          "c65ecabf-d00b-4e2d-99ae-b64692325ffb"
+        ],
         "taskContent": "![Abb. 2: Ein See von oben. In der Mitte breitet sich ein grüner Teppich (Algen) kreisförmig aus. Daneben ein Graph, der die Fläche A(t) zeigt: sigmoidaler Verlauf (S-Kurve).](/assets/abi/2026_1/image2.de.png)\n\nDas Wachstum eines Algenteppichs auf einem See wird modelliert durch die Funktion:\n\n$$\nA(t) = \\frac{500}{1 + 49 \\cdot e^{-0{,}2 \\cdot t}} \\quad (t \\ge 0)\n$$\n\n($t$ in Tagen seit Beobachtungsbeginn, $A(t)$ in $m^2$).\n\n1. **Anfangszustand:** Berechnen Sie die bedeckte Fläche zu Beginn ($t=0$). (3 BE)\n2. **Sättigung:** Bestimmen Sie den Grenzwert von $A(t)$ für $t \\to \\infty$ und interpretieren Sie diesen im Sachkontext \"See\". (4 BE)\n3. **Wachstumsgeschwindigkeit:** Bestimmen Sie den Zeitpunkt, an dem der Algenteppich am schnellsten wächst. Wie groß ist die Zunahme an diesem Tag (in $m^2/\\text{Tag}$)? (8 BE)\n4. **Rückschritt:** Durch den Einsatz eines biologischen Mittels ändert sich das Modell ab Tag 30. Die Fläche nimmt ab Tag 30 exponentiell um 5% pro Tag ab.\n   Stellen Sie die neue Funktionsgleichung $A_{neu}(t)$ für $t \\ge 30$ auf.\n   Berechnen Sie, wann die Fläche wieder auf den Anfangswert von $t=0$ gesunken ist. (6 BE)\n5. **Bewertung:** Ein Experte kritisiert das logistische Modell $A(t)$ für die Anfangsphase, da Algen bei guten Bedingungen eher exponentiell wachsen. \n   Vergleichen Sie $A(t)$ für kleine $t$ mit einer geeigneten Exponentialfunktion und nehmen Sie Stellung. (4 BE)",
         "solutionContent": "**1. Anfangszustand (3 BE)**\n$A(0) = 10,0 \\, m^2$.\n\n**2. Sättigung (4 BE)**\nGrenzwert 500. See-Fläche ist begrenzt.\n\n**3. Wendepunkt (8 BE)**\n$t \\approx 19,46$. Zunahme ca. $25 \\, m^2/Tag$.\n\n**4. Rückschritt (6 BE)**\n$A(30) \\approx 446$. $A_{neu}(t) = 446 \\cdot 0,95^{t-30}$. $t \\approx 104$ Tage.\n\n**5. Bewertung (4 BE)**\nNenner $\\approx 49 e^{-0,2t}$. $A(t) \\approx \\text{const} \\cdot e^{0,2t}$. Anfangs sehr gut exponentiell genähert.",
         "scoring": {
@@ -70787,6 +70843,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "Ein Fahrzeug führt einen Bremstest durch. Die Geschwindigkeit wird für $0 \\le t \\le 10$ modelliert durch:\n\n$$\nv(t) = -\\frac{1}{40}t^3 + \\frac{3}{10}t^2 - \\frac{9}{4}t + 20\n$$\n\n($t$ in Sekunden, $v(t)$ in $m/s$).\n\n1. **Anfangsphase:** Bestimmen Sie die Geschwindigkeit zu Beginn ($t=0$) und zum Zeitpunkt $t=10$.\n   Berechnen Sie die Beschleunigung $a(t) = v'(t)$ zum Zeitpunkt $t=0$. (4 BE)\n2. **Extremwerte:** Bestimmen Sie den Zeitpunkt im Intervall $[0; 10]$, an dem die Geschwindigkeit am geringsten ist. (6 BE)\n3. **Bremsweg:** Die zurückgelegte Strecke entspricht dem Integral der Geschwindigkeitsfunktion.\n   Berechnen Sie die Strecke, die das Fahrzeug in den ersten 10 Sekunden zurücklegt.\n   Bestimmen Sie die Durchschnittsgeschwindigkeit in diesem Zeitraum. (8 BE)\n4. **Reaktion:** Ein Sensor überwacht die Bremswirkung. Er meldet ein Warnsignal (\"Brake Fading\"), sobald die Verzögerung (Bremskraft) im Verlauf des Bremsvorgangs **am geringsten** ist (lokales Maximum der Beschleunigung $a(t)$).\n   Ermitteln Sie rechnerisch den Zeitpunkt $t \\in [0; 10]$, an dem die Verzögerung am geringsten ist (lokales Maximum von $a(t)$), und geben Sie die dort herrschende Beschleunigung an. (7 BE)",
         "solutionContent": "**1. Anfangsphase (4 BE)**\n$v(0) = 20$. $v(10) = 2,5$.\n$a(t) = -\\frac{3}{40}t^2 + \\frac{3}{5}t - \\frac{9}{4}$. $a(0) = -2,25 \\, m/s^2$.\n\n**2. Extremwerte (6 BE)**\n$v'(t) = 0$ hat im Intervall keine Lösung. Minimum am Rand $t=10$ ($v=2,5$).\n\n**3. Bremsweg (8 BE)**\nIntegral $\\int_0^{10} v(t) dt \\approx 125$ m. Durchschnitt $\\approx 12,5$ m/s.\n\n**4. Reaktion (7 BE)**\n$a'(t) = 0 \\Rightarrow -\\frac{6}{40}t + \\frac{3}{5} = 0 \\Rightarrow t=4$. $a(4) = -1,05 \\, m/s^2$.",
         "scoring": {
@@ -70858,6 +70915,7 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [],
         "taskContent": "![Abb. 3: Ein modernes Haus mit einem schrägen Pultdach. Auf dem Dach ist ein rechteckiges Modul montiert. Die Sonne scheint in einem bestimmten Vektor darauf.](/assets/abi/2026_1/image3.de.png)\n\nIn einem Modell (1 LE = 1 m) liegen die Eckpunkte einer Dachfläche in $A(10|0|3)$, $B(10|10|3)$, $C(0|10|6)$ und $D(0|0|6)$.\n\n1. Zeigen Sie, dass die Dachfläche ein Rechteck ist. Bestimmen Sie eine Koordinatengleichung der Ebene $E$ sowie einen Normalenvektor der Dachfläche. (5 BE)\n2. **Schattenwurf:** Ein 10 m hoher Mast steht im Punkt $M(13|5|0)$. Die Sonnenstrahlen fallen in Richtung $\\vec{v} = \\begin{pmatrix} -1 \\\\ 0 \\\\ -2 \\end{pmatrix}$ ein.\n   Bestimmen Sie den Schnittpunkt der Schattenlinie der Mastspitze mit der Ebene $E$ und prüfen Sie, ob dieser Punkt auf der Dachfläche liegt. (5 BE)\n3. **Einfallswinkel:** Bestimmen Sie den spitzen Winkel, unter dem die Sonnenstrahlen die Dachfläche treffen. Beurteilen Sie, ob die Strahlen die Dachfläche nahezu senkrecht treffen. (5 BE)",
         "solutionContent": "**1. Rechteck, Ebene und Normalenvektor (5 BE)**\nEs gilt\n$$\n\\overrightarrow{AB}=\\begin{pmatrix}0\\\\10\\\\0\\end{pmatrix},\\qquad \\overrightarrow{AD}=\\begin{pmatrix}-10\\\\0\\\\3\\end{pmatrix}.\n$$\nWegen\n$$\n\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=0\n$$\nstehen die benachbarten Kanten senkrecht aufeinander. Zudem sind die gegenüberliegenden Seiten parallel, also ist die Dachfläche ein Rechteck.\n\nEin Normalenvektor ist das Kreuzprodukt\n$$\n\\vec n=\\overrightarrow{AB}\\times\\overrightarrow{AD}=\\begin{pmatrix}30\\\\0\\\\100\\end{pmatrix},\n$$\nalso zum Beispiel\n$$\n\\vec n=\\begin{pmatrix}3\\\\0\\\\10\\end{pmatrix}.\n$$\nMit dem Punkt $A(10|0|3)$ folgt für die Ebene\n$$\n3(x_1-10)+10(x_3-3)=0,\n$$\nalso\n$$\nE: 3x_1+10x_3=60.\n$$\n\n**2. Schattenwurf (5 BE)**\nDie Mastspitze ist\n$$\nS_M=(13|5|10).\n$$\nDie Schattenlinie hat die Form\n$$\n\\vec x=\\begin{pmatrix}13\\\\5\\\\10\\end{pmatrix}+t\\begin{pmatrix}-1\\\\0\\\\-2\\end{pmatrix}.\n$$\nEinsetzen in die Ebenengleichung liefert\n$$\n3(13-t)+10(10-2t)=60.\n$$\nDaraus folgt\n$$\n139-23t=60 \\Rightarrow t=\\frac{79}{23}.\n$$\nDamit ist der Schnittpunkt\n$$\nP=\\begin{pmatrix}13-\\frac{79}{23}\\\\5\\\\10-2\\cdot\\frac{79}{23}\\end{pmatrix}=\\begin{pmatrix}\\frac{220}{23}\\\\5\\\\\\frac{72}{23}\\end{pmatrix}\\approx(9{,}57|5|3{,}13).\n$$\nWegen $0\\le 5\\le 10$ und $0\\le 9{,}57\\le 10$ liegt der Punkt innerhalb des rechteckigen Dachbereichs. Der Schatten der Mastspitze fällt also auf die Dachfläche.\n\n**3. Einfallswinkel (5 BE)**\nFür den Winkel $\\beta$ zwischen den Sonnenstrahlen und der Ebene gilt mit\n$$\n\\vec v=\\begin{pmatrix}-1\\\\0\\\\-2\\end{pmatrix},\\qquad \\vec n=\\begin{pmatrix}3\\\\0\\\\10\\end{pmatrix}\n$$\n\n$$\n\\sin(\\beta)=\\frac{|\\vec v\\cdot\\vec n|}{|\\vec v|\\cdot|\\vec n|}=\\frac{23}{\\sqrt5\\cdot\\sqrt{109}}\\approx 0{,}9852.\n$$\nDaraus folgt\n$$\n\\beta\\approx 80{,}1^\\circ.\n$$\nDie Sonnenstrahlen treffen die Dachfläche also unter einem grossen Winkel und damit nahezu senkrecht.",
         "scoring": {
@@ -70899,7 +70957,7 @@
       ],
       "contains": [],
       "requires": [
-        "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+        "9de07e13-6a5f-5b49-a6d4-0decefb95784"
       ],
       "dimensionTags": {
         "framework": "hessen-kc-2024",
@@ -70924,6 +70982,10 @@
         ]
       },
       "examData": {
+        "coveredGoalIds": [
+          "9de07e13-6a5f-5b49-a6d4-0decefb95784",
+          "e495fa38-b198-5280-a405-9e41cafd6d17"
+        ],
         "taskContent": "![Abb. 6: Ein Baumdiagramm, das den Testablauf visualisiert. Erste Stufe: Infiziert (C) vs. Nicht-Infiziert. Zweite Stufe: Test Positiv (+) vs. Test Negativ (-).](/assets/abi/2026_1/image6.de.png)\n\nEin Schnelltest für Typ C reagiert bei 99% der infizierten Proben positiv (Sensitivität), aber auch bei 2% der nicht-infizierten Proben (Falsch-Positiv-Rate).\nDie Verbreitung von Typ C in der Gesamtbevölkerung liegt bei 0,5% ($P(C) = 0,005$).\n\n1. **Testanalyse:** Bestimmen Sie die Wahrscheinlichkeit, dass eine zufällige Probe positiv getestet wird. (4 BE)\n2. **Bedingte Wahrscheinlichkeit:** Eine Person erhält ein positives Testergebnis.\n   Berechnen Sie die Wahrscheinlichkeit, dass sie *tatsächlich* den Virustyp C hat.\n   Interpretieren Sie das Ergebnis im Hinblick auf die Verlässlichkeit eines einzelnen Massentests. (6 BE)\n3. **Screening-Planung:** Bei einer Massentestung werden $200$ Personen unabhängig voneinander getestet.\n   Bestimmen Sie die kleinste Zahl $k$, sodass die Anzahl der positiven Testergebnisse mit einer Wahrscheinlichkeit von mindestens $95\\,$% im Intervall $[0;k]$ liegt. (5 BE)",
         "solutionContent": "**1. Testanalyse (4 BE)**\nSatz der totalen Wahrscheinlichkeit:\n$$\nP(T+) = 0{,}005 \\cdot 0{,}99 + 0{,}995 \\cdot 0{,}02 = 0{,}02485.\n$$\nAlso wird eine zufällige Probe mit einer Wahrscheinlichkeit von etwa\n$$\n2{,}485\\,\\%\n$$\npositiv getestet.\n\n**2. Bedingte Wahrscheinlichkeit (6 BE)**\nSatz von Bayes:\n$$\nP(C\\mid T+) = \\frac{0{,}005 \\cdot 0{,}99}{0{,}02485} \\approx 0{,}199.\n$$\nAlso liegt die Wahrscheinlichkeit für eine tatsächliche Infektion trotz positivem Test nur bei etwa\n$$\n19{,}9\\,\\%.\n$$\nInterpretation: Wegen der geringen Prävalenz sind viele positive Ergebnisse falsch-positiv. Ein einzelner Massentest ist daher nur begrenzt verlässlich.\n\n**3. Screening-Planung (5 BE)**\nDie Anzahl positiver Testergebnisse bei $200$ Tests wird modelliert durch\n$$\nX\\sim B(200;0{,}02485).\n$$\nGesucht ist das kleinste $k$ mit\n$$\nP(X\\le k)\\ge 0{,}95.\n$$\nMit dem WTR/CAS erhält man zum Beispiel\n$$\nP(X\\le 8)\\approx 0{,}936<0{,}95,\n$$\naber\n$$\nP(X\\le 9)\\approx 0{,}971\\ge 0{,}95.\n$$\nDamit ist\n$$\nk=9.\n$$\nMit mindestens $95\\,$% Wahrscheinlichkeit gibt es also höchstens $9$ positive Testergebnisse.",
         "scoring": {

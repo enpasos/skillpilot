@@ -387,7 +387,7 @@ const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
 const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
 // The split-layout and stage-placement decisions replay the exact predecessor
-// graph. Replay the H6, H5, H3 and H2 amendments only on this working copy. The final
+// graph. Replay the MA, H6, H5, H3 and H2 amendments only on this working copy. The final
 // normalizer and compiler still consume the live catalog and its requirements.
 const hesseRequiresReview = readJson<{
   oldSha256WithoutLearningUnitLayer: string
@@ -421,8 +421,36 @@ const solidPropertiesReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/phase2-bildbefunde-h6-20261204/mathematik-katalogaenderung.actual.json',
 ))
+// MA (7 December 2026): the 27 Hessian Abitur proposal tasks require what they examine and credit
+// what a pass proves; only their requires and examData.coveredGoalIds changed.
+const abiturPrerequisitesReview = readJson<{
+  currentCatalogSha256WithoutLearningUnits: string
+  previousCatalogSha256WithoutLearningUnits: string
+  changes: Array<{
+    goalId: string
+    previous: { requires: string[]; coveredGoalIds: string[] | null }
+    current: { requires: string[]; coveredGoalIds: string[] | null }
+  }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/mathematik-katalogaenderung.actual.json',
+))
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== abiturPrerequisitesReview.currentCatalogSha256WithoutLearningUnits
+  || abiturPrerequisitesReview.previousCatalogSha256WithoutLearningUnits !== solidPropertiesReview.currentCatalogSha256WithoutLearningUnits) {
+  throw new Error('Current Mathematics catalog differs from the reviewed Abitur-task prerequisites')
+}
+for (const change of abiturPrerequisitesReview.changes) {
+  const goal = predecessorGoals.get(change.goalId)
+  if (!goal?.examData || JSON.stringify(goal.requires) !== JSON.stringify(change.current.requires)
+    || JSON.stringify(goal.examData.coveredGoalIds ?? null) !== JSON.stringify(change.current.coveredGoalIds)) {
+    throw new Error(`Changed Abitur-task prerequisite review for ${change.goalId}`)
+  }
+  goal.requires = change.previous.requires
+  if (change.previous.coveredGoalIds === null) delete goal.examData.coveredGoalIds
+  else goal.examData.coveredGoalIds = change.previous.coveredGoalIds
+}
 const solidPropertiesGoal = predecessorGoals.get(solidPropertiesReview.goalId)
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== solidPropertiesReview.currentCatalogSha256WithoutLearningUnits
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+  !== solidPropertiesReview.currentCatalogSha256WithoutLearningUnits
   || !solidPropertiesGoal
   || solidPropertiesGoal.description !== solidPropertiesReview.current.description
   || solidPropertiesGoal.descriptionEn !== solidPropertiesReview.current.descriptionEn

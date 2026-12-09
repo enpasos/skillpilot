@@ -61,6 +61,23 @@ export type MemoryCardReviewArguments = {
   clientRequestId: string;
 };
 
+export function memoryCardPracticeConflict(result: unknown): {
+  stateVersion: number;
+  reason: "stale-version" | "card-not-due";
+} | undefined {
+  const envelope = record(result);
+  if (envelope?.isError !== true) return undefined;
+  const error = record(envelope.structuredContent);
+  const stateVersion = nonNegativeInteger(error?.stateVersion);
+  if (stateVersion === undefined) return undefined;
+  // The coordinator can reject an old batch version before checking this card.
+  if (error?.code === "STATE_VERSION_CONFLICT") return { stateVersion, reason: "stale-version" };
+  if (error?.code === "STATE_CONFLICT" && record(envelope._meta)?.skillpilotMemoryCardError === "CARD_NOT_DUE") {
+    return { stateVersion, reason: "card-not-due" };
+  }
+  return undefined;
+}
+
 /**
  * Parse the public REVIEW receipt. Unlike START, REVIEW intentionally carries
  * no private card batch, and an idempotent coordinator replay may omit `_meta`

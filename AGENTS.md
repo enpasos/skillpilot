@@ -474,7 +474,14 @@ A1 to D1, named only the subject's opening and would have moved to the end of
 the Einführungsphase (in Hamburg into Q1/Q2, in the two national course views
 into the analysis basics); they now examine nothing and stay in their Abitur
 section in all 24 views that hold them (Hesse, Berlin, Brandenburg, Hamburg
-and the national views). In a merged
+and the national views). Since 7 December 2026 (package MA) a task directly
+requires only goals it examines completely, and only where these edges place
+it after the content it needs in every view that holds it (rule R7); it
+credits to teachers what a pass proves. So the rule places the ten that
+require what they examine like any other task, and the other seventeen keep
+only the opening and stay: nine examine no goal completely, and eight would
+otherwise land before content they need (record in
+`curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/`). In a merged
 Grundkurs and Leistungskurs pair a goal that is a regular target in one
 profile is regular, as the backend's merger decides. A task whose section
 holds an understanding goal (its own or below it) stays. Otherwise its unit is
@@ -621,12 +628,18 @@ progress, and an explicit focus on a section of a view that holds the active
 goal decides the card context before a catalog path.
 Measured on the 20 whole catalogs (`validate:learning-units`, configuration
 `catalog:<subject>`, and `CatalogUnitsByRuleTest`, equal in every subject):
-934 units, 730 owning ordinary goals, 252 of them with a task, 134 above
-eight; of 1,059 tasks 32 stay, 197 close the unit above, 802 move and 28 stay
-without an examined goal (27 of them the Mathematics Abitur proposal tasks
-that name only the subject's opening), and none stays in a unit while
+934 units, 730 owning ordinary goals, 256 of them with a task, 134 above
+eight; of 1,059 tasks 32 stay, 200 close the unit above, 809 move and 18 stay
+without an examined goal (seventeen Mathematics Abitur proposal tasks that keep
+only the subject's opening, nine because they examine no goal completely and
+eight because their edges would place them before content they need in a view
+that holds them, and a Chemistry task), and none stays in a unit while
 examining nothing; 75 sections and 22 clusters are not shown; 291 second
-places (185 lowest, 106 first). Mathematics,
+places (185 lowest, 106 first). These are the counts since package MA
+(7 December 2026), in which 10 of the 27 Hessian Mathematics Abitur proposal
+tasks require the goals they examine completely; before it all 27 named only the subject's opening and stayed without an
+examined goal (252 with a task, 197 close, 802 move, 28 without an examined
+goal). Mathematics,
 Physics and Chemistry have a view in every combination of Land and stage, yet
 the backend delivers their catalog to a learner without a stage and, in the
 upper stage and across both stages, to a learner without a stored course
@@ -1011,8 +1024,29 @@ holds of a learner's requests, the hoster's snapshots, the retention wording
 of the privacy notice, host acceptance on the deployed candidate with the
 demo recording, and the attestations in the portal. The terms and imprint
 addresses (`/legal`, `/imprint`) answer a client without JavaScript with the
-empty app shell, unlike `/privacy`; static pages with the same text are
-planned.
+empty app shell, unlike `/privacy`.
+
+That evening the Product Owner decided nine open points, following Claude's
+recommendations. (1) The system journal gets a time limit of 30 days for the
+whole machine (a journald drop-in with `MaxRetentionSec=30day` and
+`MaxFileSec=1day`); the step is prepared as commands for him and not yet run.
+(2) The age boundary of the ChatGPT lane is OpenAI's own: at least 13 or the
+higher minimum age of the learner's country, and under 18 with the permission
+of a parent or guardian. The ChatGPT start already asks for it; a paragraph in
+the terms follows with the next terms version, together with the sentences on
+the inactivity period. (3) The privacy notice names the retention periods of
+backups and logs and describes the review entrance, and it goes online before
+the submission; a changed privacy notice asks no learner for a new acceptance,
+a new terms version asks every learner. (4) If the nginx access log holds a
+learner's ID in the request path, access logging is switched off for
+`/api/ui/learners/`. (5) Snapshots of the hoster are a fact to learn; their
+period goes into the text of (3). (6) An entry "Kartenübung fortsetzen" in the
+Cockpit is built only as a fallback, and only if the run in the desktop client
+shows the need (§7.2). (7) Host acceptance and the demo recording follow the
+correction of the flashcard component. (8) Claude plugin 1.2.3 with the
+missing listing fields is prepared and published only after Anthropic's
+decision. (9) Static pages for `/legal` and `/imprint` are not built now. The
+wording of (2) and (3) waits for his approval; nothing of it is online.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
@@ -5302,7 +5336,34 @@ Interpretation:
   local operations and must not call a tool or write learner state. The model
   starts the component exactly once; after a bounded batch has been reviewed,
   only the component may call the start tool again with the newest state version
-  to load the next due batch.
+  to load the next due batch. Since 8 December 2026 the start result with cards
+  hands the practice over in its text: the coach replies with at most one short
+  sentence and waits; thinking aloud, a pause or silence asks for nothing (no
+  tool call, no card, no rating); an explicit question is answered briefly with
+  the practice left open; the cards are opened again only on the learner's
+  explicit request. It stands in the result because it must hold at once, also
+  with an open microphone, where every coach reply or repeated start call can
+  take the card out of the learner's view. Keeping the card visible is a matter
+  of the component and its host, not of this rule.
+* The component keeps a running practice usable while the conversation goes on
+  (8 December 2026). The Codex client hides the component whenever its place in
+  the thread disappears, which voice causes each time the coach speaks; the
+  instance and its state survive, and after five minutes out of view it is
+  built anew from the original result (finding from the client's own code, see
+  `ai/openai app/README.md`; not yet observed in the desktop client). Therefore:
+  one control "Im Blick behalten" / "Keep in view" asks the host, on the
+  learner's click only, for a display mode beside the conversation (`pip` where
+  offered, else `fullscreen`, in the Codex client a tab in the side panel) and
+  offers the way back; a rebuilt component restores card, side, ratings and
+  progress from the host's widget state in every order of delivery and writes
+  no state before the learner acts; and when the server refuses a rating
+  because the card is no longer due (private result marker
+  `_meta.skillpilotMemoryCardError = "CARD_NOT_DUE"`, ChatGPT lane only) or the
+  state version is stale, the component records nothing, says so and reads the
+  due cards once. The host is never recognised by its name. A changed component
+  is a new content-addressed resource: the start tool's resource URI and the
+  advertised contract fingerprint change with it, and its predecessor stays
+  served byte for byte.
 * Normal in-chat card practice and strict Verified Recall are separate modes.
   Only Verified Recall can supply the hard, no-help evidence used by the
   memory-goal mastery rule. Completing today's due cards must not be described

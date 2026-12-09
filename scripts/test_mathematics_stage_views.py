@@ -444,6 +444,33 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertNotIn(support, base['children'])
         self.assertEqual(n.atomic_roles(view['rootNodes'])['application'], 'prerequisiteOnly')
 
+    def test_examination_task_pulls_no_prerequisite_into_an_earlier_phase(self):
+        # The Hessian Abitur tasks require what they examine (7 December 2026). In the views that keep a closing
+        # examination unit they sit in the Einfuehrungsphase until restore_selected_examination_unit moves them
+        # behind every phase; that provisional place must neither pull their prerequisites forward nor make the
+        # tasks a consumer topic or order the instructional topics.
+        n = self.normalizer
+        view = n.normalize(read(VIEW_DIR / 'de-be-sekii-gk.view.json'))
+        examination = n.examination_atoms(view['scope'])
+        self.assertTrue(examination)
+        self.assertTrue(any(n.goals[task].get('requires') != ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2']
+                            for task in examination))
+        self.assertFalse([move for move in n.moves if move['viewId'] == view['viewId']
+                          and move.get('requiredBy') in examination])
+        self.assertFalse([conflict for conflict in n.learning_window_conflicts if conflict['viewId'] == view['viewId']])
+
+        def find(nodes, identifier):
+            for node in nodes:
+                if node.get('id') == identifier:
+                    return node
+                if node['kind'] == 'structure' and (found := find(node['children'], identifier)) is not None:
+                    return found
+            return None
+        stage = find(view['rootNodes'], 'sek-ii')
+        self.assertEqual([child['id'] for child in stage['children']][-1], 'math-layout-sekii-abitur')
+        self.assertIsNotNone(find(view['rootNodes'],
+            'shared-vector-operations-q2-6b3e75b2-fbfd-51c1-9e02-e9b9f7080d44-sekii-q1'))
+
     def test_shared_editorial_topic_identity_is_not_course_array_index(self):
         n = self.normalizer
         views = [dict(rootNodes=[structure('analysis-basics', 'Analysis',

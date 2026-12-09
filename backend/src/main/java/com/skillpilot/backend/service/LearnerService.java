@@ -140,6 +140,7 @@ import org.springframework.core.io.Resource;
 @Service
 public class LearnerService {
 
+    public static final String MEMORY_PRACTICE_CARD_NOT_DUE_REASON = "Card is not due for memory practice.";
     private static final int MEMORY_PRACTICE_BATCH_LIMIT = 20;
     private static final double PLANNING_SCOPE_MASTERY_THRESHOLD = Mastery.LEGACY_MASTERED_THRESHOLD;
 
@@ -2529,7 +2530,7 @@ public class LearnerService {
         if (!SrsCardSelection.due(card, context.states().get(card.id()), context.release(), reviewedAt)) {
             throw new ResponseStatusException(
                     org.springframework.http.HttpStatus.CONFLICT,
-                    "Card is not due for memory practice.");
+                    MEMORY_PRACTICE_CARD_NOT_DUE_REASON);
         }
 
         Map<String, Object> cardState = requireCardStateStore().updateCards(skillpilotId, context.goal().getId(),

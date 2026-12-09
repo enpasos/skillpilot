@@ -624,8 +624,12 @@ version 3 (`catalogs`, `staysExaminingNothing`). The backend half is built:
 card scope, coach; a cluster's containment is read in that tree, so a cluster
 left without a goal selects nothing new, is never offered and a stored focus
 on it reads as the nearest shown cluster above), and app and backend count the same in every
-subject (934 units, of 1,059 tasks 32 stay, 197 close the unit above, 802
-move, 28 examine nothing). Fixture:
+subject (934 units, of 1,059 tasks 32 stay, 200 close the unit above, 809
+move, 18 examine nothing; since 7 December 2026 10 of the 27 Hessian
+Mathematics Abitur tasks require the goals they examine completely, the other
+seventeen keep only the opening: nine examine no goal completely, and eight
+would otherwise land before content they need in a view that holds them).
+Fixture:
 `contracts/composition-view/v1.4/examples/catalog-units`,
 asserted by both. See the decision at the top of `AGENTS.md`.
 
@@ -1151,10 +1155,32 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   the entrance off). He reported the account facts (business verification
   approved, the project's residency global) and set no country restriction.
   A daily `cron` entry on the server removes database dumps older than 30
-  days. Open: a time limit for the backend's log in the system journal, the
-  retention wording of the privacy notice, host acceptance with the demo
+  days. That evening he decided nine open points: the system journal gets a
+  30-day limit (step prepared, not yet run); the age boundary of the ChatGPT
+  lane is OpenAI's own (from 13, under 18 with a parent's permission), with a
+  paragraph in the next terms version; the privacy notice names the retention
+  periods and the review entrance before the submission; the nginx access log
+  is switched off for `/api/ui/learners/` if it holds a learner's ID; the
+  hoster's snapshot period goes into that text; a Cockpit entry to continue
+  card practice only as a fallback; host acceptance and the demo recording
+  after the flashcard correction; Claude plugin 1.2.3 published only after
+  Anthropic's decision; no static `/legal` and `/imprint` pages now. Open: his
+  approval of the wording, the server steps, host acceptance with the demo
   recording, the portal attestations. See "ChatGPT Coach 1.2.3" in
   `AGENTS.md`.
+- **ChatGPT flashcard practice stays usable while the conversation goes on
+  (8 December 2026)**: the start result hands the practice over (the coach
+  replies with at most one short sentence and waits; thinking aloud or silence
+  asks for nothing). The Codex client hides the component whenever its place
+  in the thread disappears, which voice causes each time the coach speaks
+  (read from the client's code, not yet observed in the desktop client). The
+  component therefore offers "Im Blick behalten" / "Keep in view" (a display
+  mode beside the conversation, only on the learner's click), restores card,
+  side and ratings after a rebuild without writing state first, and after a
+  refused rating reads the due cards once. Only a successful receipt records a
+  rating. A changed component is a new content-addressed resource and changes
+  the advertised contract fingerprint. Open: the run in the real desktop client
+  with voice. See §7.2 of `AGENTS.md` and `ai/openai app/README.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach

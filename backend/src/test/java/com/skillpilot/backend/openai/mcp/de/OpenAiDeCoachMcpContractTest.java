@@ -55,6 +55,7 @@ import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1McpSessionCoordinator;
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1ContractMetadata;
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1SessionMetadata;
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1SessionStateException;
+import com.skillpilot.backend.service.LearnerService;
 import com.skillpilot.backend.service.OpenAiDeLearningSessionRequiredException;
 import com.skillpilot.backend.service.srs.SrsCardStepFacts;
 import com.skillpilot.backend.service.srs.UnitCheckStart;
@@ -134,7 +135,8 @@ class OpenAiDeCoachMcpContractTest {
             "8524ee20837971227c35f1e16518d2b5bdbd60637fbec6beede9f2f4b29e4852",
             "7e1e4f1acbc61a9b50e620ebdf56f10c782517f6454edb1777a8d796832c2962",
             "3665591f88892a89ce22bec7076e7ed7727db8b9360b438f1e1345e9a01bf7cb",
-            "aae01ed523f6268fd5948db66879176049e99140e7bda48d8891a425a89fe2eb");
+            "aae01ed523f6268fd5948db66879176049e99140e7bda48d8891a425a89fe2eb",
+            "fb2957bf97ff084d8b7efc66b44b6e78c30d98e73e4272f4462ec5239a000b6f");
     private static final String LEGACY_GOAL_VISUALIZATION_RESOURCE_URI =
             "ui://skillpilot/coach/v1/1.0.0/goal-visualization.html";
     private static final String LEGACY_GOAL_VISUALIZATION_ARTIFACT_SHA256 =
@@ -2409,6 +2411,10 @@ class OpenAiDeCoachMcpContractTest {
                         "card-public-id",
                         "card-second")
                 .contains("Karteikartenlernen")
+                // The handover: from here on the coach waits, and thinking aloud asks for nothing.
+                .contains("antworte mit höchstens einem kurzen Satz und warte dann",
+                        "Lautes Denken", "kein Auftrag", "rufe dann kein Werkzeug auf",
+                        "nur dann erneut, wenn die lernende Person ausdrücklich darum bittet")
                 .doesNotContain("beherrscht", "Mastery gespeichert");
         Map<String, Object> component = memoryPracticeComponent(result);
         assertThat(component)
@@ -2504,7 +2510,9 @@ class OpenAiDeCoachMcpContractTest {
                         "PRIVATE NEXT FRONT",
                         "PRIVATE NEXT BACK",
                         "card-next",
-                        "beherrscht");
+                        "beherrscht",
+                        // A rating comes from the component; only the start result hands the practice over.
+                        "warte dann");
         Map<String, Object> component = memoryPracticeComponent(result);
         assertThat(component)
                 .containsEntry(OpenAiDeV1McpContractAdapter.LEARNING_SESSION_ID, LEARNING_SESSION_ID)
@@ -2523,6 +2531,36 @@ class OpenAiDeCoachMcpContractTest {
                         "Local card browsing records no rating", "Finishing unit practice can start an AutoPilot goal");
         verify(coachTools).reviewMemoryPracticeCard(eq(LEARNER_ID), eq("de"), any());
         verify(coachTools, never()).setMastery(any(), any());
+    }
+
+    @Test
+    void onlyTheNotDueReviewConflictCarriesThePrivateCardMarker() {
+        String deck = "memory-public-id";
+        String review = OpenAiDeV1McpContractAdapter.REVIEW_MEMORY_PRACTICE_CARD;
+        String start = OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE;
+        when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(memoryState(deck));
+        when(coachTools.startMemoryPractice(eq(LEARNER_ID), eq("de"), any()))
+                .thenReturn(memoryPracticeBatch("card-public-id"))
+                .thenThrow(new ResponseStatusException(
+                        HttpStatus.CONFLICT, LearnerService.MEMORY_PRACTICE_CARD_NOT_DUE_REASON));
+        Map<String, Object> startArgs = Map.of("goalId", deck, "expectedStateVersion", 0L);
+        Map<String, Object> reviewArgs = Map.of("goalId", deck, "cardId", "card-public-id", "rating", "known",
+                "reviewCapability", reviewCapability(call(start, startArgs), 0));
+        when(coachTools.reviewMemoryPracticeCard(eq(LEARNER_ID), eq("de"), any()))
+                .thenThrow(new ResponseStatusException(
+                        HttpStatus.CONFLICT, LearnerService.MEMORY_PRACTICE_CARD_NOT_DUE_REASON))
+                .thenThrow(new ResponseStatusException(HttpStatus.CONFLICT, "No unit card action is available."));
+
+        McpSchema.CallToolResult notDue = call(review, reviewArgs);
+        McpSchema.CallToolResult other = call(review, reviewArgs);
+        assertThat(notDue.isError()).isTrue();
+        assertThat(notDue.meta()).isEqualTo(Map.of("skillpilotMemoryCardError", "CARD_NOT_DUE"));
+        assertThat(notDue.structuredContent()).isEqualTo(other.structuredContent());
+        assertThat(notDue.structuredContent()).isInstanceOfSatisfying(Map.class, fields -> assertThat(fields)
+                .containsEntry("code", "STATE_CONFLICT").containsEntry("stateChanged", false)
+                .containsEntry("stateVersion", 1L));
+        assertThat(other.meta()).isNullOrEmpty();
+        assertThat(call(start, startArgs).meta()).isNullOrEmpty();
     }
 
     @Test
@@ -2580,6 +2618,8 @@ class OpenAiDeCoachMcpContractTest {
         assertThat(stale.structuredContent())
                 .isInstanceOfSatisfying(Map.class, content -> assertThat(content)
                         .containsEntry("status", "conflict")
+                        .containsEntry("code", "STATE_VERSION_CONFLICT")
+                        .containsEntry("stateVersion", 0L)
                         .containsEntry("reloadContextAtMostOnce", true));
         assertThat(nonMemory.isError()).isTrue();
         assertThat(nonMemory.content().toString())
