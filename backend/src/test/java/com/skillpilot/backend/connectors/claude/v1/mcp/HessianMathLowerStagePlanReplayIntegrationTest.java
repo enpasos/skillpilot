@@ -8,7 +8,7 @@ import java.util.Map;
 import org.junit.jupiter.params.ParameterizedTest;
 
 /** Plan blocks stored before the cut of Hessian lower-stage Mathematics, read today. */
-class HessianMathematicsLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySupport {
+class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySupport {
     @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
     @org.junit.jupiter.params.provider.MethodSource("historicalMathSekIPlanSelections")
     void hessianMathSekICutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,

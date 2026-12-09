@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 
 /** Plan blocks stored before the cuts of Hessian upper-stage Mathematics, read today. */
-class HessianMathematicsUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySupport {
+class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySupport {
     @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
     @org.junit.jupiter.params.provider.MethodSource("historicalMathEPlanSelections")
     void hessianMathECutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
