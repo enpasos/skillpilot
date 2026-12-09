@@ -939,7 +939,15 @@ Commits follow Conventional Commits where a scope is meaningful
 
 Remote CI (`.github/workflows/ci.yml`) has two tiers: a draft PR gets only the
 quick tier; marking it ready for review, or pushing to `main`, runs the
-complete check as parallel jobs. Details: `docs/qa-ci/ci.md`. "Optional
+complete check as parallel jobs. Details: `docs/qa-ci/ci.md`. Gradle hands test
+classes to the test JVMs of a job in turn and never spreads the cases of one
+class, so a long group of backend tests gets a class of its own (9 December
+2026): the plan replays of a cut go into the replay class of their subject and
+stage (`Hessian…PlanReplayIntegrationTest` on `HessianPlanReplaySupport`), not
+into `ClaudeV1CompletionRouteIntegrationTest`, and a new class of the
+assessment tests gets its row in `backend/backend-assessment-tests.tsv`. A
+draft runs only the specialized partition of "Assessment completion". See
+`AGENTS.md` §9. "Optional
 Package CI" (`.github/workflows/owl-ci.yml`) belongs to no pull request: it
 runs weekly and by hand. Before work on the view, package or export contract
 read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
