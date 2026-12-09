@@ -378,7 +378,7 @@ Kante (seit dem 9. Dezember 2026 sechzehn) also schon nach der Eröffnung. Für 
 Gemessen mit `validate:learning-units` (Konfiguration `catalog:<Fach>`, 20 Kataloge). App und Backend
 (`CatalogUnitsByRuleTest`) zählen gleich.
 
-| Größe | vor MA | erste Fassung | vor R7 | R7 nur in Hessen | jetzt | seit LK B1 (9. Dezember) |
+| Größe | vor MA | erste Fassung | vor R7 | R7 nur in Hessen | Fall 9 (`ec6930942c`) | LK B1 auf `ec6930942c` |
 |---|---:|---:|---:|---:|---:|---:|
 | Einheiten | 934 | 933 | 934 | 934 | 934 | 934 |
 | davon mit eigener Aufgabe | 252 | 256 | 258 | 256 | 256 | 256 |
@@ -388,6 +388,10 @@ Gemessen mit `validate:learning-units` (Konfiguration `catalog:<Fach>`, 20 Katal
 | wandern | 802 | 823 | 817 | 811 | 809 | 810 |
 | bleiben ohne geprüftes Ziel | 28 | 1 | 10 | 16 | 18 | 17 |
 | nicht gezeigte Abschnitte | 75 | 76 | 75 | 75 | 75 | 75 |
+
+Die letzten beiden Spalten zählen auf `main` vor #444. #444 lässt eine Physikaufgabe wandern, statt abzuschließen; auf
+`main` mit #444 und LK B1 sind es 257 Einheiten mit eigener Aufgabe, 199 abschließende und 811 wandernde Aufgaben,
+17 bleiben ohne geprüftes Ziel (README von LK B1, Abschnitt „Einheiten nach Regel und Befunde“).
 
 Ohne geprüftes Ziel bleiben die siebzehn Aufgaben ohne Kante und eine Chemieaufgabe (seit dem 9. Dezember 2026
 sechzehn und die Chemieaufgabe). Im Katalog nach Regel wanderten

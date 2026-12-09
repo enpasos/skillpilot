@@ -48,7 +48,9 @@ liegt in allen 14 Leistungskursansichten vor dem Platz der Aufgabe (Abschnitt �
   anderen) und kurszulässig (LK-Aufgabe; `164921f6` LK, `e9114fc2` GK und LK). `validate:graph` und
   `check:transitive-minimality` sind grün.
 - **R6:** Die fünf Anrechnungen sind die beiden Kanten und die drei Ziele ihrer Hülle, die die Aufgabe ausdrücklich und
-  vollständig prüft, wie in der von Codex geprüften Fassung vor R7.
+  vollständig prüft, wie in der von Codex geprüften Fassung vor R7: `c65ecabf` „Funktionswerte berechnen“ in Teil 1
+  und 2, `e9ad45b9` „Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen“ in Teil 2 und
+  `e7350739` „Parameteruntersuchungen mit Exponentialfunktionen (LK)“ in Teil 5.
 - **R7:** gilt jetzt (Abschnitt „Platz“).
 
 Nicht geändert: Aufgabentext, Musterlösung, Bewertungsschritte, Aufgabenbank, andere Ziele und Kanten. LK A1, A3, A5
@@ -171,7 +173,8 @@ Alle Läufe auf dem Zweig nach der Umsetzung auf `3afb98816b` (`main` mit #444),
 - **Schnellprüfungen:** `testTaskUnitPlacement.ts`, `validate:graph`, `check:transitive-minimality`,
   `check:goal-source-rationale-coverage`, `check:math-duration-composition-views` (alle drei Ansichtserzeuger,
   keine Ansicht ändert sich) und `validate:learning-units` grün.
-- **Qualitätsstatus:** Der ganze Schritt „Verify committed curriculum quality status“ ist grün:
+- **Qualitätsstatus:** Der eingecheckte Status entstand zuerst als Differenz zweier Statusläufe im schlanken
+  Arbeitsbaum, übertragen auf den Status von `main` nach #444 (Commit `7f9a5bde53`). Der ganze Schritt „Verify committed curriculum quality status“ ist grün:
   `quality:curriculum-status` erzeugt den eingecheckten Stand bytegleich, `check:curriculum-maturity-floors` gegen
   `origin/main` besteht, keine unverfolgte Statusdatei. Keine Reifestufe und kein Pin ändert sich; die Mathematik
   bleibt M7.
@@ -198,6 +201,11 @@ Alle Läufe auf dem Zweig nach der Umsetzung auf `3afb98816b` (`main` mit #444),
 - **LK A3 und LK C1** liegen nur in Hessen ein Kind zu früh; ein eigener Platz für die Prüfungsvorschläge
   (Abiturerlass §19) ist ein eigenes Inhaltspaket (README von MA, „Offen“).
 - **LK A1 und LK A5** bleiben auch dann zurückgehalten.
+- **Regressionstest für den Platz:** Abschnitt 4c von `testTaskUnitPlacement.ts` sichert die Kanten und Anrechnungen,
+  nicht den Platz in den 14 Leistungskursansichten. Ein dauerhafter Test dafür fehlt (Hinweis der unabhängigen
+  Prüfung).
+- **Musterlösung Teil 1:** Die Symmetrie allein beweist das Minimum nicht; die Monotonie für positives $x$ fehlt in der
+  Begründung. Der Mangel bestand schon vor R7 und ist nicht Teil dieses Pakets.
 - **`e9ad45b9`** hat keinen Weg zur e-Funktion `628928a6` und nicht zu `d0a9e407`; ein Bestehen von LK B1 rechnet
   diese Regeln deshalb nicht an. Ob `e9ad45b9` eine Kante auf `d0a9e407` braucht, ist eine Graphfrage für Phase 3.
 
