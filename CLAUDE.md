@@ -939,6 +939,12 @@ node scripts/claude_coach_web_e2e.mjs run          # needs the one-time setup on
 # the CLI's one-time OAuth sign-in by the Product Owner). See docs/qa-ci/openai-portal-cases-on-production.md
 npm --prefix app run check:openai-review-samples -- https://skillpilot.com    # no model, no sign-in
 npm --prefix app run run:openai-portal-cases -- https://skillpilot.com tmp/openai-submission/skillpilot-coach-<version>-submission.zip
+
+# After a change of the ChatGPT skill, coaching policy, server instructions or coach context: the learner
+# journeys of the ZIP against a local backend, as CI runs them. A plain Gradle run of
+# OpenAiDeCoachEndToEndIntegrationTest skips the learner turn (no SKILLPILOT_OPENAI_TEST_ZIP) and passes
+# where CI fails; the turn's request is bounded at 200,000 bytes (181,692 on 9 December 2026).
+scripts/test_openai_learner_journeys.sh tmp/openai-submission/skillpilot-coach-<version>-submission.zip
 ```
 
 Commits follow Conventional Commits where a scope is meaningful

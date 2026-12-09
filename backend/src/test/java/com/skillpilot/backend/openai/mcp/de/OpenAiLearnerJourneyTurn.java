@@ -39,13 +39,13 @@ final class OpenAiLearnerJourneyTurn {
                             "port", port, "accessToken", accessToken, "learningSessionId", sessionId,
                             "orientationGoalId", goalId, "orientationPathId", path.pathId(),
                             "priorConversation", List.of(
-                                    Map.of("role", "assistant", "content", "Ein möglicher Mathematikweg heißt „"
+                                    Map.of("role", "assistant", "content", "Ein Themenbereich der Mathematik heißt „"
                                             + path.title() + "“. Was daran interessiert dich?"),
-                                    Map.of("role", "user", "content", "Ich wähle „" + path.title()
-                                            + "“. Mich interessiert, wie ich die Positionen im Raum für mein 3D-Modell beschreiben kann."),
-                                    Map.of("role", "assistant", "content", "Dann hast du ein eigenes Beispiel für diesen Weg. "
-                                            + "Möchtest du die Orientierung abschließen und deine Wahl speichern?")),
-                            "learnerMessage", "Ja, bitte schließe die Orientierung ab und speichere meine Wahl. Danach möchte ich pausieren."));
+                                    Map.of("role", "user", "content", "An „" + path.title()
+                                            + "“ interessiert mich, wie ich die Positionen im Raum für mein 3D-Modell beschreiben kann."),
+                                    Map.of("role", "assistant", "content", "Dann hast du ein eigenes Beispiel für diesen Themenbereich. "
+                                            + "Möchtest du die Orientierung abschließen?")),
+                            "learnerMessage", "Ja, bitte schließe die Orientierung ab. Danach möchte ich pausieren."));
                 }
                 assertThat(process.waitFor(5, TimeUnit.MINUTES)).as("learner turn finished before timeout").isTrue();
                 assertThat(process.exitValue()).as("learner turn process").isZero();
