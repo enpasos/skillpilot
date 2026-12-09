@@ -64,8 +64,41 @@ played with the previous ZIP. With the new ZIP the case runner played P1 and
 P2 against production the same day, which still ran the previous backend:
 both passed with the tool calls of the case file, and in P2 the coach wrote
 "Drei spannende Themenbereiche erwarten dich". All eight are played again
-once production runs the backend that carries the same wording. His check of
-the flashcard in P3 is not reported yet.
+once production runs the backend that carries the same wording.
+
+That evening the Product Owner played P3 in the ChatGPT desktop client against
+production (his report with screenshots and pasted text, his observation and
+no recorded trace). The client had plugin 1.2.2 from the Git marketplace
+installed, so the run is no host acceptance of 1.2.3. The flashcard appeared
+as a component with "Im Blick behalten", its back showed set formulas, his
+rating "Gewusst" was taken ("Heute noch: 0 von 1"), and the card check was
+saved after his closing message. He reported two points, and both are
+corrected in the candidate:
+
+- At message 4 of the case, "Danke, ich habe keine Fragen mehr. Weiter
+  bitte.", the coach saved the opening and at once started the offered next
+  goal with a task of its own, as the rule for a plain "weiter" has it. The
+  case expects only the opening to be closed at that message. He approved the
+  new message "Danke, ich habe keine Fragen mehr. Bitte schließe den Einstieg
+  ab." The case text is part of the manifest in the ZIP, so the ZIP is a new
+  one, SHA-256
+  `2c55fa8d9aff4d3a8d974027f24622e46c829eef80f668598e7cfdf9f998a08c`. The
+  package checks ran again on it. With it the case runner played P3 three
+  times against production at the reasoning effort his client showed
+  (medium): each time that turn made the context read and the completion
+  write and nothing else, and the case passed.
+- A small vertical scroll bar stood beside a formula on the card. The
+  flashcard component now cuts the vertical overflow of a formula; a browser
+  turns that overflow into a scroll bar as soon as the formula may scroll
+  sideways. The card of the case was rendered before and after in Chromium
+  with the component's own renderer and style: the scroll bar is gone,
+  nothing of the formula is cut, and a formula wider than the card still
+  scrolls sideways. The changed component is a new content-addressed
+  resource (`sha256-e964084ba771…`), its predecessor stays served byte for
+  byte, and the advertised contract fingerprint is now `130a03a82665…`. The
+  ZIP holds neither the component nor the contract and is unchanged by this
+  correction. His look at the corrected card in the client follows the
+  deployment.
 
 Retention as the server showed it on 8 December 2026, from read-only output
 the Product Owner pasted, which is his observation and no recorded trace:

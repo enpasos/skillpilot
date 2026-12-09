@@ -74,8 +74,45 @@ echtes Modell am selben Tag P1 und P2 über die Codex CLI gegen die Produktion
 gespielt, auf der noch das vorherige Backend lief: Beide bestanden mit den
 Werkzeugaufrufen der Falldatei, und in P2 schrieb der Coach „Drei spannende
 Themenbereiche erwarten dich“. Alle acht werden erneut gespielt, sobald auf der Produktion
-das Backend mit demselben Wortlaut läuft. Seine Prüfung der Karteikarte in P3
-ist noch nicht berichtet.
+das Backend mit demselben Wortlaut läuft.
+
+Am Abend hat der Product Owner P3 im ChatGPT-Desktop-Client gegen die
+Produktion gespielt (sein Bericht mit Bildschirmfotos und eingefügtem Text,
+seine Beobachtung und kein aufgezeichneter Nachweis). Im Client war das
+Plugin 1.2.2 aus dem Git-Marketplace installiert, der Lauf ist deshalb keine
+Host-Abnahme von 1.2.3. Die Lernkarte erschien als Komponente mit „Im Blick
+behalten“, die Rückseite zeigte gesetzte Formeln, seine Bewertung „Gewusst“
+wurde übernommen („Heute noch: 0 von 1“), und die Kartenprüfung wurde nach
+seiner Abschlussnachricht gespeichert. Er hat zwei Punkte gemeldet, beide
+sind im Kandidaten korrigiert:
+
+- Auf Nachricht 4 des Falls, „Danke, ich habe keine Fragen mehr. Weiter
+  bitte.“, hat der Coach den Einstieg gespeichert und sofort das angebotene
+  nächste Lernziel mit einer eigenen Aufgabe begonnen, wie es die Regel für
+  ein bloßes „weiter“ vorsieht. Der Fall erwartet an dieser Nachricht nur
+  den Abschluss des Einstiegs. Er hat die neue Nachricht „Danke, ich habe
+  keine Fragen mehr. Bitte schließe den Einstieg ab.“ freigegeben. Der
+  Falltext gehört zum Manifest im ZIP, das ZIP ist deshalb ein neues, SHA-256
+  `2c55fa8d9aff4d3a8d974027f24622e46c829eef80f668598e7cfdf9f998a08c`. Die
+  Paketprüfungen sind darauf erneut gelaufen. Damit hat ein echtes Modell P3
+  dreimal über die Codex CLI gegen die Produktion gespielt, mit dem
+  Denkaufwand, den sein Client anzeigte (mittel): Jedes Mal bestand dieser
+  Schritt aus dem Lesen des Kontexts und dem Speichern des Abschlusses und
+  aus nichts weiter, und der Fall bestand.
+- Neben einer Formel auf der Karte stand ein kleiner senkrechter Rollbalken.
+  Die Lernkarten-Komponente schneidet den senkrechten Überlauf einer Formel
+  jetzt ab; ein Browser macht aus diesem Überlauf einen Rollbalken, sobald
+  die Formel seitlich rollen darf. Die Karte des Falls wurde vorher und
+  nachher in Chromium mit dem eigenen Renderer und Stil der Komponente
+  dargestellt: Der Rollbalken ist weg, von der Formel ist nichts
+  abgeschnitten, und eine Formel, die breiter ist als die Karte, rollt
+  weiterhin seitlich. Die geänderte Komponente ist eine neue
+  inhaltsadressierte Ressource (`sha256-e964084ba771…`), ihre Vorgängerin wird
+  weiter Byte für Byte ausgeliefert, und der veröffentlichte
+  Vertrags-Fingerabdruck lautet jetzt `130a03a82665…`. Das ZIP enthält weder
+  die Komponente noch den Vertrag und bleibt von dieser Korrektur
+  unverändert. Sein Blick auf die korrigierte Karte im Client folgt nach dem
+  Deployment.
 
 Aufbewahrung, wie der Server sie am 8. Dezember 2026 zeigte, nach einer nur
 lesenden Ausgabe, die der Product Owner eingefügt hat; das ist seine

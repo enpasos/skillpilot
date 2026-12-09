@@ -44,6 +44,14 @@ const server = 'skillpilot-coach'
 const turnTimeoutMs = 300_000
 const deleteTimeoutMs = 30_000
 const dryRun = Boolean(process.env.COACH_DRY_RUN)
+// The model and its reasoning effort are the CLI's defaults unless named. A desktop client shows the pair it uses
+// (for example "GPT-6.2 Sol Mittel" is the effort "medium"); a replay that shall behave like that client names the same.
+const optionName = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
+const model = process.env.COACH_MODEL || null
+const reasoningEffort = process.env.COACH_REASONING_EFFORT || null
+for (const [name, value] of [['COACH_MODEL', model], ['COACH_REASONING_EFFORT', reasoningEffort]] as const) {
+  if (value !== null && !optionName.test(value)) throw new Error(`${name} must be a plain model or effort name`)
+}
 const appOnlyTools = new Set(['review_skillpilot_memory_practice_card'])
 // As in scripts/openai_codex_journey_actor.mjs: only the coach connection, nothing else of the local Codex setup.
 const disabledFeatures = ['apps', 'plugins', 'remote_plugin', 'hooks', 'memories', 'shell_tool', 'unified_exec',
@@ -102,6 +110,8 @@ function codexTurn(message: string, thread: string | null, cwd: string, log: str
     '-c', `mcp_servers.${server}.url=${JSON.stringify(endpoint)}`,
     '-c', `mcp_servers.${server}.required=true`,
     '-c', `mcp_servers.${server}.default_tools_approval_mode="approve"`,
+    ...(model ? ['-c', `model=${JSON.stringify(model)}`] : []),
+    ...(reasoningEffort ? ['-c', `model_reasoning_effort=${JSON.stringify(reasoningEffort)}`] : []),
     ...disabledFeatures.flatMap(feature => ['--disable', feature])]
   const args = ['exec', ...(thread ? ['resume', thread] : []), '--json', '--skip-git-repo-check', '--ignore-user-config',
     '--ignore-rules', ...settings, '-']
@@ -261,7 +271,8 @@ for (const item of cases) {
     + (findings.length ? '\n   ' + findings.join('\n   ') : ''))
 }
 writeFileSync(join(outDir, 'report.json'), JSON.stringify({
-  origin, endpoint, archiveSha256: packaged.report.archiveSha256, dryRun, finishedAt: new Date().toISOString(), cases: report,
+  origin, endpoint, archiveSha256: packaged.report.archiveSha256, model: model ?? 'CLI default',
+  reasoningEffort: reasoningEffort ?? 'CLI default', dryRun, finishedAt: new Date().toISOString(), cases: report,
 }, null, 1) + '\n')
 if (dryRun) {
   if (!allPassed) console.log('SETUP OR CLEANUP FAILED')

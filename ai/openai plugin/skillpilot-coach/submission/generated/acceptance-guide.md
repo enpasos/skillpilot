@@ -6,11 +6,11 @@ Automatisch aus den aktuellen Einreichungsquellen erzeugt. Nicht hier bearbeiten
 
 Kandidat: `1.2.3` · MCP-Endpunkt: `https://mcp-openai.skillpilot.com/mcp`
 
-Testsuite-SHA-256: `0deacfb94ea7b5f871100f081d3eadffe8aa8f59e2646dedfdbd43192716e7a1`
+Testsuite-SHA-256: `511fd3bd08fdbb65d250b7174bb27b3426f1aebc0f7b89c85d9b72251354628c`
 
-Vertrags-SHA-256: `2ac1e50e3a9922ef7a48c18a93bd7605549b088ecb67ead75fcf0545597efbd5`
+Vertrags-SHA-256: `0022c1b2b249f461dfd88b8e645f3f3a93b7499bd3052fa18797ca31842f49e4`
 
-Paket-Snapshot-SHA-256: `476c01b5f72f02b514bb7228e3cddce8edef2f68de23a497bae07d151971fe5d`
+Paket-Snapshot-SHA-256: `b7ecb613f0ed300475c8383cd1285caec7f90ff4126fca19260bcfab8d04d84f`
 
 ## Vorbereitung
 
@@ -185,7 +185,7 @@ Erwarteter Startzustand: No active goal, saved results or released cards. The fo
 
 #### 4. user · turnId: `orientation-closure`
 
-> Danke, ich habe keine Fragen mehr. Weiter bitte.
+> Danke, ich habe keine Fragen mehr. Bitte schließe den Einstieg ab.
 
 #### 5. user · turnId: `switch`
 

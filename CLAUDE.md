@@ -1148,7 +1148,11 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   a direct exam in progress in a ChatGPT session. A positive portal case is
   what a reviewer really gets: a starting state as the ordinary start leaves
   it, each named goal offered at that moment, and a real-catalog test that
-  starts the ordinary way and makes the same tool calls. He approved the
+  starts the ordinary way and makes the same tool calls. A message that
+  shall only close a goal says so, because a plain "weiter" also starts the
+  offered next goal (message 4 of P3, changed with his approval on
+  9 December 2026), and a model replay that stands for a client runs at that
+  client's reasoning effort (`COACH_REASONING_EFFORT`). He approved the
   listing and picker texts, the eight portal cases and the privacy and terms
   wording on 8 December 2026. Of that wording the directory sentences wait
   for the day OpenAI publishes the plugin
@@ -1201,8 +1205,9 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   spoken conversation, that the cards are used on the screen and that the
   learner turns voice off for the practice, and the FAQ carries the same
   advice. Practice during voice is not solved; cards by conversation in voice
-  are proposed and not decided. See §7.2 of `AGENTS.md` and
-  `ai/openai app/README.md`.
+  are proposed and not decided. A formula on a card cuts its vertical
+  overflow since that day (no small scroll bar beside it). See §7.2 of
+  `AGENTS.md` and `ai/openai app/README.md`.
 - **A formula stays readable in a spoken conversation (Product Owner,
   9 December 2026)**: as soon as the coach uses a formula in voice mode it
   also stands in the chat as set mathematics (a short one inside a sentence, a

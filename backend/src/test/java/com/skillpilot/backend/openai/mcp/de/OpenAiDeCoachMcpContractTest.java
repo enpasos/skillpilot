@@ -138,7 +138,8 @@ class OpenAiDeCoachMcpContractTest {
             "7e1e4f1acbc61a9b50e620ebdf56f10c782517f6454edb1777a8d796832c2962",
             "3665591f88892a89ce22bec7076e7ed7727db8b9360b438f1e1345e9a01bf7cb",
             "aae01ed523f6268fd5948db66879176049e99140e7bda48d8891a425a89fe2eb",
-            "fb2957bf97ff084d8b7efc66b44b6e78c30d98e73e4272f4462ec5239a000b6f");
+            "fb2957bf97ff084d8b7efc66b44b6e78c30d98e73e4272f4462ec5239a000b6f",
+            "f96bbd79c5dbfc93763ff3df688c9f1d84fc5eb93325ae6d5cbc01f9488d1cf0");
     private static final String LEGACY_GOAL_VISUALIZATION_RESOURCE_URI =
             "ui://skillpilot/coach/v1/1.0.0/goal-visualization.html";
     private static final String LEGACY_GOAL_VISUALIZATION_ARTIFACT_SHA256 =

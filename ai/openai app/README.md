@@ -140,6 +140,14 @@ usable while the conversation goes on (8 December 2026):
   cards once at the version the refusal names. Only a successful receipt
   records a rating.
 
+A formula on a card may scroll sideways when it is wider than the card, and
+its vertical overflow is cut (`.math-inline` and `.math-display` in
+`widget/src/memory-card-practice.css`, 9 December 2026). A browser computes
+`overflow-y: auto` for an element that states only `overflow-x: auto`, and a
+formula with indices or a fraction then showed a small vertical scroll bar
+beside it, which the Product Owner saw in the desktop client. A small
+vertical padding keeps the ink of a tall formula inside the clipping edge.
+
 ### What the Codex client does with the component
 
 Read on 8 December 2026 from the webview bundle of the Codex VS Code extension

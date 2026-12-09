@@ -89,7 +89,19 @@ npm --prefix app run run:openai-portal-cases -- https://skillpilot.com "tmp/open
 
 # Dry run: samples and learning starts as above, nothing to a model
 COACH_DRY_RUN=1 npm --prefix app run run:openai-portal-cases -- https://skillpilot.com "tmp/openai-submission/skillpilot-coach-${version}-submission.zip"
+
+# With the reasoning effort a desktop client shows ("GPT-6.2 Sol Mittel" is the effort "medium")
+COACH_REASONING_EFFORT=medium npm --prefix app run run:openai-portal-cases -- https://skillpilot.com "tmp/openai-submission/skillpilot-coach-${version}-submission.zip" tmp/openai-portal-cases/p3-medium P3
 ```
+
+Without `COACH_MODEL` and `COACH_REASONING_EFFORT` the CLI's own defaults
+apply, on 9 December 2026 the model `gpt-6.2-sol` without reasoning effort.
+The desktop client of that day ran the same model with the effort "Mittel",
+and the coach behaved differently there: at a plain "weiter" after an opening
+it started the first offered goal at once (the Product Owner's report), which
+the replay without effort had not done. A replay that shall stand for a
+client names that client's effort.
+`report.json` records both values.
 
 The arguments of the case runner are the origin (`https://` and a host
 name, nothing else), the ZIP, an optional output folder and optional case
@@ -185,7 +197,8 @@ coach tools were called exactly in one of the orders the case file lists.
 `report.json` in the output folder:
 
 - `origin`, `endpoint` (the coach address of the ZIP), `archiveSha256` (of
-  the checked ZIP), `dryRun`, `finishedAt`;
+  the checked ZIP), `model` and `reasoningEffort` (`CLI default` where the
+  variable was not set), `dryRun`, `finishedAt`;
 - per case: `id`, `title`, `passed` (`null` in a dry run), `findings`,
   `orderAsInCaseFile` (`null` in a dry run), `called` (the coach tools in call
   order), `expectedOrder`, `stateBefore` and `stateAfter` (the sample as the
@@ -220,6 +233,18 @@ new submission ZIP, SHA-256
 same production commit the case runner passed P1 and P2 with it, in the tool
 order of the case file. All eight cases are due again once production runs
 the backend that carries the same wording.
+
+In the evening message 4 of P3 changed, with the Product Owner's approval,
+from "… Weiter bitte." to "… Bitte schließe den Einstieg ab.". In his own run
+of P3 in the desktop client the coach had taken the plain "weiter" as the
+choice of the offered next goal and started it, where the case expects only
+the opening to be closed. With the ZIP of that change (SHA-256
+`2c55fa8d9aff4d3a8d974027f24622e46c829eef80f668598e7cfdf9f998a08c`) the
+case runner passed P3 three times on the same production commit with
+`COACH_REASONING_EFFORT=medium`. In each run the turn of message 4 called
+`get_skillpilot_context` and `set_skillpilot_mastery` and nothing else. Two
+runs kept the tool order of the case file; in one the coach started the
+opening at the first message already, which the verdict allows.
 
 ## Related documents
 
