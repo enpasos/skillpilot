@@ -92,8 +92,13 @@ async function buildLifecycleSource() {
                 };
                 export class MemoryCardPracticeBridge {
                   ready = Promise.resolve();
-                  constructor(onToolResult: (result: MemoryCardPracticeToolResult) => void) {
+                  constructor(onToolResult, onHostContext) {
                     globalThis.__deliverToolResult = onToolResult;
+                    globalThis.__deliverHostContext = onHostContext;
+                  }
+                  requestDisplayMode(mode) {
+                    globalThis.__requestedModes.push(mode);
+                    return globalThis.__answerDisplayMode(mode);
                   }
                   callTool(name: string, args: Record<string, unknown>) {
                     globalThis.__toolCalls.push({ name, args });
@@ -196,6 +201,8 @@ function createHarness({ initialPayload = true, widgetState } = {}) {
     Math,
     __toolCalls: [],
     __openedLinks: [],
+    __requestedModes: [],
+    __answerDisplayMode: async (mode) => mode,
     __toolHandler(name, args) {
       return toolHandler(name, args);
     },
@@ -303,6 +310,82 @@ async function flushPromises() {
   await Promise.resolve();
 }
 
+test("the display control waits for the practice and an advertised mode, then follows host changes", async () => {
+  const harness = createHarness({ initialPayload: false });
+  const { rootElement, context } = harness;
+  const control = () => findByText(rootElement, "Keep in view");
+  const back = () => findByText(rootElement, "Back to the chat");
+  context.__deliverHostContext({ displayMode: "inline", availableDisplayModes: ["inline", "fullscreen"] });
+  assert.equal(control(), undefined);
+  for (const timeout of harness.timers.values()) timeout();
+  assert.ok(findByText(rootElement, "Flashcard practice unavailable"));
+  assert.equal(control(), undefined);
+
+  const initial = practiceResult();
+  initial._meta.skillpilotMemoryCard.communicationLocale = "en";
+  context.__deliverToolResult(initial);
+  assert.equal(control().tagName, "button");
+  assert.deepEqual(context.__requestedModes, []);
+  context.__deliverHostContext({ availableDisplayModes: ["inline"] });
+  assert.equal(control(), undefined);
+  context.__deliverHostContext({ availableDisplayModes: ["inline", "fullscreen"] });
+  harness.dispatchWindow("keydown", { key: "ArrowRight", target: control() });
+  harness.dispatchWindow("keydown", { key: " ", code: "Space", target: control() });
+  assert.ok(findByText(rootElement, "Front one"));
+  assert.deepEqual(context.__requestedModes, []);
+  control().dispatch("click");
+  await flushPromises();
+  assert.ok(back());
+  back().dispatch("click");
+  await flushPromises();
+  context.__deliverHostContext({ availableDisplayModes: ["fullscreen", "pip", "inline"] });
+  control().dispatch("click");
+  await flushPromises();
+  assert.deepEqual(context.__requestedModes, ["fullscreen", "inline", "pip"]);
+  assert.ok(back());
+  context.__deliverHostContext({ displayMode: "inline" });
+  assert.ok(control());
+});
+
+test("a refusal or error keeps the card usable without trying a second presentation API", async () => {
+  const harness = createHarness();
+  const { context, rootElement } = harness;
+  context.__deliverHostContext({ displayMode: "inline", availableDisplayModes: ["fullscreen"] });
+  const compatibilityCalls = [];
+  context.openai.requestDisplayMode = async ({ mode }) => { compatibilityCalls.push(mode); return { mode }; };
+  findByText(rootElement, "Antwort zeigen").dispatch("click");
+  for (const answer of [async () => "inline", async () => { throw new Error("declined"); }]) {
+    context.__answerDisplayMode = answer;
+    findByText(rootElement, "Im Blick behalten").dispatch("click");
+    await flushPromises();
+    assert.ok(findByText(rootElement, "Im Blick behalten"));
+    assert.ok(findByText(rootElement, "Back one"));
+    assert.ok(findByText(rootElement, "Gewusst"));
+    assert.equal(findByText(rootElement, "Zurück in den Chat"), undefined);
+  }
+  assert.deepEqual(compatibilityCalls, []);
+  assert.deepEqual(context.__requestedModes, ["fullscreen", "fullscreen"]);
+});
+
+test("compatibility fills missing mode information and a missing request method only", async () => {
+  const harness = createHarness();
+  const { rootElement, context } = harness;
+  const compatibilityCalls = [];
+  context.openai.requestDisplayMode = async ({ mode }) => { compatibilityCalls.push(mode); return { mode }; };
+  const globalsMode = (mode) => harness.dispatchWindow("openai:set_globals", { detail: { globals: { displayMode: mode } } });
+  globalsMode("inline");
+  assert.equal(findByText(rootElement, "Im Blick behalten"), undefined, "a helper alone does not advertise any modes");
+  context.__deliverHostContext({ availableDisplayModes: ["pip"] });
+  context.__answerDisplayMode = async () => { throw Object.assign(new Error("method not found"), { code: -32601 }); };
+  findByText(rootElement, "Im Blick behalten").dispatch("click");
+  await new Promise(setImmediate);
+  assert.deepEqual(compatibilityCalls, ["pip"]);
+  assert.ok(findByText(rootElement, "Zurück in den Chat"));
+  context.__deliverHostContext({ displayMode: "inline" });
+  globalsMode("pip");
+  assert.ok(findByText(rootElement, "Im Blick behalten"), "the native current mode wins");
+});
+
 test("local browsing and keyboard shortcuts never rate or write", () => {
   const harness = createHarness();
   assert.ok(findByText(harness.rootElement, "Front one"));
@@ -407,6 +490,94 @@ test("rating locks the visible card, never auto-advances, and next batch is expl
   );
 });
 
+test("the not-due marker reloads the same scope at the current version without recording the attempted rating", async () => {
+  const harness = createHarness({ initialPayload: false });
+  const practiceScopeId = "unit-one";
+  harness.context.__deliverToolResult(practiceResult({ practiceScopeId }));
+  harness.setToolHandler((name) => Promise.resolve(name === "review_skillpilot_memory_practice_card"
+    ? { isError: true, structuredContent: { code: "STATE_CONFLICT", stateVersion: 8 },
+        _meta: { skillpilotMemoryCardError: "CARD_NOT_DUE" } }
+    : practiceResult({ cards: [card("card-2", "Front two", "Back two")],
+        due: 1, scheduled: 4, stateVersion: 8, practiceScopeId })));
+  findByText(harness.rootElement, "Antwort zeigen").dispatch("click");
+  findByText(harness.rootElement, "Gewusst").dispatch("click");
+  await flushPromises();
+  await flushPromises();
+
+  assert.deepEqual(JSON.parse(JSON.stringify(harness.context.__toolCalls.slice(1))), [{
+    name: "start_skillpilot_memory_practice",
+    args: { learningSessionId, goalId: "memory-goal", expectedStateVersion: 8, practiceScopeId }
+  }]);
+  assert.ok(findByText(harness.rootElement, "Die eben gezeigte Karte ist nicht mehr fällig; es wurde nichts gespeichert. Es geht mit den fälligen Karten weiter."));
+  assert.ok(findByText(harness.rootElement, "Front two"));
+  assert.ok(findByText(harness.rootElement, "Heute noch: 1 von 5"));
+  assert.ok(harness.widgetStates.every(state => state.ratings.every(rating => rating === null)));
+  findByText(harness.rootElement, "Antwort zeigen").dispatch("click");
+  assert.ok(findByText(harness.rootElement, "Gewusst"), "the first due card can be rated");
+});
+
+test("a stale review version refreshes the due batch without asserting a previous rating", async () => {
+  const harness = createHarness();
+  harness.setToolHandler((name) => Promise.resolve(name === "review_skillpilot_memory_practice_card"
+    ? { isError: true, structuredContent: { code: "STATE_VERSION_CONFLICT", stateVersion: 12 } }
+    : practiceResult({ stateVersion: 12 })));
+  findByText(harness.rootElement, "Antwort zeigen").dispatch("click");
+  findByText(harness.rootElement, "Gewusst").dispatch("click");
+  await flushPromises();
+  await flushPromises();
+
+  assert.equal(harness.context.__toolCalls.length, 2);
+  assert.equal(harness.context.__toolCalls[1].name, "start_skillpilot_memory_practice");
+  assert.equal(harness.context.__toolCalls[1].args.expectedStateVersion, 12);
+  assert.ok(findByText(harness.rootElement, "Der Lernstand hat sich geändert; die Bewertung wurde nicht gespeichert. Es geht mit den fälligen Karten weiter."));
+  assert.equal(findByText(harness.rootElement, "Die eben gezeigte Karte ist nicht mehr fällig; es wurde nichts gespeichert. Es geht mit den fälligen Karten weiter."), undefined);
+  assert.ok(findByText(harness.rootElement, "Front one"));
+  assert.ok(harness.widgetStates.every(state => state.ratings.every(rating => rating === null)));
+});
+
+test("a failed refresh stops in the error view and a manual retry only reads", async () => {
+  const harness = createHarness({ initialPayload: false });
+  const english = practiceResult();
+  english._meta.skillpilotMemoryCard.communicationLocale = "en";
+  harness.context.__deliverToolResult(english);
+  harness.setToolHandler((name) => Promise.resolve(name === "review_skillpilot_memory_practice_card"
+    ? { isError: true, structuredContent: { code: "STATE_CONFLICT", stateVersion: 8 },
+        _meta: { skillpilotMemoryCardError: "CARD_NOT_DUE" } }
+    : { isError: true, structuredContent: { code: "STATE_VERSION_CONFLICT", stateVersion: 9 } }));
+  findByText(harness.rootElement, "Show answer").dispatch("click");
+  findByText(harness.rootElement, "Got it").dispatch("click");
+  await flushPromises();
+  await flushPromises();
+
+  assert.equal(harness.context.__toolCalls.length, 2);
+  assert.ok(findByText(harness.rootElement, "Flashcard practice unavailable"));
+  assert.ok(findByText(harness.rootElement, "The card just shown is no longer due; nothing was saved. Practice continues with the cards that are due."));
+  assert.ok(harness.widgetStates.every(state => state.ratings.every(rating => rating === null)));
+  const finished = practiceResult({ cards: [], due: 0, scheduled: 5, stateVersion: 9 });
+  finished._meta.skillpilotMemoryCard.communicationLocale = "en";
+  harness.setToolHandler(() => Promise.resolve(finished));
+  findByText(harness.rootElement, "Try again").dispatch("click");
+  await flushPromises();
+  assert.equal(harness.context.__toolCalls.length, 3);
+  assert.equal(harness.context.__toolCalls[2].name, "start_skillpilot_memory_practice");
+  assert.equal(harness.context.__toolCalls[2].args.expectedStateVersion, 9);
+  assert.ok(findByText(harness.rootElement, "Done for today"));
+});
+
+test("an unmarked conflict stays in the existing review error flow", async () => {
+  const harness = createHarness();
+  harness.setToolHandler(() => Promise.resolve({
+    isError: true, structuredContent: { code: "STATE_CONFLICT", stateVersion: 8 },
+    content: [{ type: "text", text: "This card is no longer due." }]
+  }));
+  findByText(harness.rootElement, "Antwort zeigen").dispatch("click");
+  findByText(harness.rootElement, "Gewusst").dispatch("click");
+  await flushPromises();
+  assert.equal(harness.context.__toolCalls.length, 1);
+  assert.ok(findByText(harness.rootElement, "Karteikartenlernen nicht verfügbar"));
+  assert.equal(findByText(harness.rootElement, "Die eben gezeigte Karte ist nicht mehr fällig; es wurde nichts gespeichert. Es geht mit den fälligen Karten weiter."), undefined);
+});
+
 test("a REVIEW replay without _meta is accepted as success", async () => {
   const harness = createHarness();
   harness.setToolHandler(() => Promise.resolve(
@@ -496,6 +667,93 @@ test("safe widget state restores position and ratings without persisting private
       clientRequestId: "request-1"
     }
   );
+});
+
+const savedBatch = {
+  version: 1,
+  goalId: "memory-goal",
+  batchStartStateVersion: 7,
+  expectedStateVersion: 8,
+  activeCardIndex: 1,
+  answerRevealed: true,
+  ratings: ["known", null],
+  progress: { due: 3, scheduled: 2, total: 5 }
+};
+
+function deliverGlobals(harness, globals) {
+  harness.dispatchWindow("openai:set_globals", { detail: { globals } });
+}
+
+for (const delivery of [
+  "globals at load", "notification then full globals", "notification then state-only event",
+  "notification with readable state", "state-only event then notification"
+]) {
+  test(`rebuild restores the same batch, side, ratings and state version: ${delivery}`, () => {
+    const harness = delivery === "globals at load"
+      ? createHarness({ widgetState: savedBatch })
+      : createHarness({ initialPayload: false });
+    const result = practiceResult();
+    if (delivery !== "globals at load") {
+      if (delivery === "notification with readable state") harness.context.openai.widgetState = savedBatch;
+      if (delivery === "state-only event then notification") deliverGlobals(harness, { widgetState: savedBatch });
+      harness.context.__deliverToolResult(result);
+      assert.equal(harness.widgetStates.length, 0, "fresh adoption must leave the host's saved state alone");
+      if (delivery === "notification then full globals") {
+        harness.context.openai.widgetState = savedBatch;
+        deliverGlobals(harness, { toolResponseMetadata: result._meta, toolOutput: result.structuredContent });
+      } else if (delivery === "notification then state-only event") {
+        deliverGlobals(harness, { widgetState: savedBatch });
+      }
+    }
+
+    assert.ok(findByText(harness.rootElement, "Back two"));
+    assert.ok(findByText(harness.rootElement, "Heute noch: 3 von 5"));
+    findByText(harness.rootElement, "Zurück").dispatch("click");
+    assert.ok(findByText(harness.rootElement, "Bewertet: Gewusst"));
+    findByText(harness.rootElement, "Weiter").dispatch("click");
+    findByText(harness.rootElement, "Antwort zeigen").dispatch("click");
+    findByText(harness.rootElement, "Gewusst").dispatch("click");
+    assert.equal(harness.context.__toolCalls[0].args.expectedStateVersion, 8);
+  });
+}
+
+test("partial globals sample readable state and identical snapshots preserve the focusable controls", () => {
+  const harness = createHarness({ initialPayload: false });
+  harness.context.__deliverToolResult(practiceResult());
+  harness.context.openai.widgetState = savedBatch;
+  deliverGlobals(harness, { displayMode: "inline" });
+  assert.ok(findByText(harness.rootElement, "Back two"));
+
+  const flip = findByText(harness.rootElement, "Vorderseite zeigen");
+  deliverGlobals(harness, { widgetState: structuredClone(savedBatch) });
+  assert.equal(findByText(harness.rootElement, "Vorderseite zeigen"), flip);
+
+  deliverGlobals(harness, { widgetState: { ...savedBatch, activeCardIndex: 0 } });
+  assert.ok(findByText(harness.rootElement, "Back one"), "browsing can change at the same server version");
+  assert.equal(harness.widgetStates.length, 0);
+});
+
+test("a late snapshot recovers confirmed ratings without reversing local browsing", () => {
+  const harness = createHarness();
+  findByText(harness.rootElement, "Antwort zeigen").dispatch("click");
+  deliverGlobals(harness, { widgetState: savedBatch });
+  assert.ok(findByText(harness.rootElement, "Back one"), "the learner's card and side survive");
+  assert.ok(findByText(harness.rootElement, "Bewertet: Gewusst"), "the earlier rating is recovered");
+  assert.deepEqual(JSON.parse(JSON.stringify(harness.widgetStates.at(-1))), { ...savedBatch, activeCardIndex: 0 });
+
+  findByText(harness.rootElement, "Vorderseite zeigen").dispatch("click");
+  deliverGlobals(harness, { widgetState: savedBatch });
+  assert.ok(findByText(harness.rootElement, "Front one"), "a repeated snapshot cannot undo the next flip");
+  assert.deepEqual(harness.context.__toolCalls, []);
+});
+
+test("a snapshot for another batch or unit cannot restore the first batch", () => {
+  const harness = createHarness({ widgetState: { ...savedBatch, batchStartStateVersion: 6 } });
+  deliverGlobals(harness, { widgetState: { ...savedBatch, practiceScopeId: "another-unit" } });
+  assert.ok(findByText(harness.rootElement, "Front one"));
+  assert.ok(findByText(harness.rootElement, "Heute noch: 4 von 5"));
+  assert.equal(findByText(harness.rootElement, "Bewertet: Gewusst"), undefined);
+  assert.equal(harness.widgetStates.length, 0);
 });
 
 test("review timeout ends visibly and retries the identical idempotent request", async () => {

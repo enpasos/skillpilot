@@ -1826,11 +1826,22 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(practice.path("structuredContent").toString()).doesNotContain("Einzelimpulse und Gesamtimpuls", "reviewCapability");
         Map<String, Double> previousMastery = learnerService.getMastery(sample.learnerId());
         JsonNode card = cards.get(0);
-        successfulTool(token, 408, OpenAiDeV1McpContractAdapter.REVIEW_MEMORY_PRACTICE_CARD,
-                objectMapper.createObjectNode().put("goalId", practiceAction.at("/arguments/goalId").asText())
-                        .put("cardId", card.path("id").asText())
-                        .put("reviewCapability", card.path("reviewCapability").asText())
-                        .put("rating", "known").toString(), session);
+        String reviewTool = OpenAiDeV1McpContractAdapter.REVIEW_MEMORY_PRACTICE_CARD;
+        String reviewArguments = objectMapper.createObjectNode().put("goalId", practiceAction.at("/arguments/goalId").asText())
+                .put("cardId", card.path("id").asText()).put("reviewCapability", card.path("reviewCapability").asText())
+                .put("rating", "known").toString();
+        long ratedVersion = successfulTool(token, 408, reviewTool, reviewArguments, session).required("stateVersion").asLong();
+        // callTool supplies the current revision and a fresh clientRequestId for each rating.
+        JsonNode refused = result(callTool(token, 4081, reviewTool, reviewArguments, session), true);
+        assertThat(refused.at("/structuredContent/code").asText()).isEqualTo("STATE_CONFLICT");
+        assertThat(refused.at("/_meta/skillpilotMemoryCardError").asText()).isEqualTo("CARD_NOT_DUE");
+        assertThat(refused.at("/structuredContent/stateVersion").asLong(-1)).isEqualTo(ratedVersion);
+        ObjectNode reload = practiceAction.required("arguments").deepCopy();
+        reload.put("expectedStateVersion", ratedVersion);
+        JsonNode refreshed = result(callTool(token, 4082, practiceAction.required("tool").asText(), reload.toString(), session));
+        assertThat(refreshed.at("/structuredContent/stateVersion").asLong(-1)).isEqualTo(ratedVersion);
+        assertThat(refreshed.at("/structuredContent/completed").asBoolean()).isTrue();
+        assertThat(refreshed.required("_meta").required("skillpilotMemoryCard").required("cardBatch").required("cards")).isEmpty();
         JsonNode afterPractice = successfulTool(token, 409, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
         assertThat(afterPractice.at("/cardStep/dueCards").asInt(-1)).isZero();
         assertThat(afterPractice.at("/cardStep/boxCards").asInt()).isEqualTo(1);

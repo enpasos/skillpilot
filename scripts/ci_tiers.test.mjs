@@ -148,6 +148,22 @@ test('assessment-only events retain the standalone lane and all main trigger pat
   assert.match(assessment.concurrency.group, /specialized.*authoring.*standalone/u)
 })
 
+test('a draft against main runs the specialized partition; all assessment tests stay where nothing else runs them', () => {
+  // 9 December 2026: the assessment tests took 106 minutes in three test JVMs of the complete check.
+  // The standalone lane runs one JVM, so a draft waits for them only in the complete check.
+  const lane = loadYaml(read('.github/workflows/assessment-completion.yml')).jobs['backend-and-postgres']
+  const quick = "(inputs.specialized_only || (github.event_name == 'pull_request' && github.base_ref == 'main'))"
+  assert.equal(lane.env.BACKEND_TEST_PARTITION, `\${{ ${quick} && 'specialized' || 'assessment-standalone' }}`)
+  assert.equal(lane['timeout-minutes'], `\${{ ${quick} && 40 || 180 }}`)
+  const run = lane.steps.find(step => step.run?.includes('./gradlew test'))
+  assert.match(run.run, /-PbackendTestPartition="\$\{BACKEND_TEST_PARTITION\}"/u)
+  const verifier = lane.steps.find(step => step.run?.includes('verify_backend_test_partition.py'))
+  assert.match(verifier.run, /verify_backend_test_partition\.py "\$\{BACKEND_TEST_PARTITION\}" backend\/build\/test-results\/test/u)
+  assert.equal(verifier.if, 'always()')
+  // The complete check runs the partition this lane leaves out for a draft.
+  assert.deepEqual(jobs['backend-ci'].strategy.matrix.partition, ['remainder', 'assessment'])
+})
+
 test('split jobs keep the environment of the job they were split from', () => {
   const stepNames = (name) => jobs[name].steps.map(step => step.name ?? step.uses)
   const until = (name, last) => stepNames(name).slice(0, stepNames(name).indexOf(last) + 1)
