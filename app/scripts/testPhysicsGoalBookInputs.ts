@@ -2015,7 +2015,20 @@ for (const row of vectorE2Preparation.hesseViews) {
 // live sets to the single, measured addition (all other rows unchanged).
 const h2ThermodynamicsId = '6ba2e47f-7e88-5d30-8f1a-3f4b4f785ca1'
 const h2FunctionAtomId = '7dea79d2-67f2-4d92-b6cc-ad1b953dca3d'
+// #428 (8 December 2026) removes task edges that no subtask examines; of these
+// closures only task 72649cf5 changes. Its closure loses exactly the removed
+// direct prerequisites and the goals its record names as having left.
+const k428TaskEdgeRecord = readJson<{tasks: Array<{goalId: string, goalsThatLeftTheClosure: string[],
+  change: {requiresRemoved: Array<{goalId: string}>}}>}>(
+  'curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/task-edge-successor.actual.json')
+const k428LostClosureIds = new Map(k428TaskEdgeRecord.tasks.map(task => [task.goalId,
+  new Set([...task.change.requiresRemoved.map(row => row.goalId), ...task.goalsThatLeftTheClosure])]))
 function h2CurrentClosureIds(goalId: string, historicalIds: string[]): string[] {
+  const lost = k428LostClosureIds.get(goalId)
+  if (lost) {
+    assert([...lost].every(id => historicalIds.includes(id)), goalId)
+    historicalIds = historicalIds.filter(id => !lost.has(id))
+  }
   if (goalId !== h2ThermodynamicsId) return historicalIds
   assert(!historicalIds.includes(h2FunctionAtomId), goalId)
   return [...historicalIds, h2FunctionAtomId].sort(compareCodePoints)
@@ -2810,11 +2823,13 @@ rawLandscape.goals.forEach((goal) => {
   }
 })
 assert.deepEqual(foreignContainsEdges, [], 'Physics canonical contains must remain subject-internal')
-// Seven reviewed foreign edges leave and seven enter, so the total remains 167.
-assert.equal(foreignRequiresEdges.length, 167, 'seven foreign requirements leave and seven enter')
+// Seven reviewed foreign edges leave and seven enter, so the total remained 167; #428 (8 December 2026) adds the
+// reviewed replacement edge from task f532c772 to the Mathematics goal a6469c01, so it is 168.
+assert.equal(foreignRequiresEdges.length, 168, 'seven foreign requirements leave and seven enter, #428 adds one')
 for (const [ownerId, required] of [
   [FORCE_BALANCE_GOAL_ID, ['4b67bed9-06da-40b2-a306-24e9e7dfd390']],
   ['6affc2ea-ecd2-4fcd-8877-3ffa15b0425b', ['a6469c01-6ca3-5eb2-a82c-94f3d0560b32']],
+  ['f532c772-7b6e-59aa-ad65-e0eeafc3767f', ['a6469c01-6ca3-5eb2-a82c-94f3d0560b32']],
   ['2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b', ['2c4830e6-a8d5-48d0-9202-3b7d18a419c2']],
   ['53afbda1-5776-502b-8867-471975d7b766', ['4eeab7d5-eeb3-579b-845e-1c52ffe9e89f', 'ee48e811-4c9c-5080-9836-8403fc9f0810']],
   ['059c1adc-e4d2-5222-a923-15abc417d59f', ['b1dcc191-d046-50de-984a-ee5c17157628']],
@@ -4598,7 +4613,32 @@ for (const row of diodeTaskPlaceReceipt.views) {
   diodeTaskPriorRawByPath.set(row.path, priorRaw)
 }
 assert.equal(diodeTaskPlaceReceipt.views.filter(row => k6ExpectedPaths.includes(row.path)).length, 4)
-const diodeTaskPriorOrCurrentRaw = (path: string) => diodeTaskPriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
+// Replay the task-edge correction of #428 (8 December 2026) before the diode package. 18 task edges that no subtask
+// examines leave nine Hessian Physics tasks; the Laender generator then rewrites 22 views (learning places and
+// preparation order) and keeps every raw role. The Hessian views keep their bytes.
+const k428PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/reference-place-successor.actual.json'
+const k428PlaceReceipt = readJson<HessenRelocationReceipt>(k428PlaceReceiptPath)
+assert.equal(k428PlaceReceipt.predecessorPath, diodeTaskPlaceReceiptPath)
+assert.equal(k428PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, diodeTaskPlaceReceiptPath), 'utf8')))
+const k428ChangedViewNames = new Set(['de-hb-gk', 'de-hb-sekii-gk', 'de-mv-gk', 'de-mv-sekii-gk', 'de-ni-gk', 'de-ni-sekii-gk',
+  'de-nw-gk', 'de-nw-sekii-gk', 'de-rp-gk', 'de-rp-lk', 'de-rp-seki', 'de-rp-sekii-gk',
+  'de-rp-sekii-lk', 'de-sh-gk', 'de-sh-sekii-gk', 'de-sl-gk', 'de-sl-lk', 'de-sl-seki',
+  'de-sl-sekii-gk', 'de-sl-sekii-lk', 'de-sn-gk', 'de-sn-sekii-gk'])
+const k428ExpectedPaths = allPhysicsViewPaths.filter(path => k428ChangedViewNames.has(path.split('/').at(-1)!.replace(/\.view\.json$/u, '')))
+assert.equal(k428ExpectedPaths.length, 22)
+assert.deepEqual(k428PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), k428ExpectedPaths)
+const k428PriorRawByPath = new Map<string, string>()
+for (const row of k428PlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+    k6PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256
+      ?? kkPlaceReceipt.views.find(item => item.path === row.path)?.currentSha256 ?? kkPreviousSha(row.path))
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  k428PriorRawByPath.set(row.path, priorRaw)
+}
+assert(!k428PlaceReceipt.views.some(row => diodeTaskPlaceReceipt.views.some(item => item.path === row.path)))
+const diodeTaskPriorOrCurrentRaw = (path: string) => diodeTaskPriorRawByPath.get(path) ?? k428PriorRawByPath.get(path)
+  ?? readFileSync(resolve(repoRoot, path), 'utf8')
 const k6PriorRawByPath = new Map<string, string>()
 for (const row of k6PlaceReceipt.views) {
   const {priorRaw, before, after} = replayHessenRelocation(row, diodeTaskPriorOrCurrentRaw(row.path),
@@ -5278,7 +5318,32 @@ assert.equal(w1VectorMeasured.metric, w1VectorImportMetric)
 assert.deepEqual([w1VectorMeasured.countBefore, w1VectorMeasured.countAfter, w1VectorMeasured.otherMetricCount],
   [210, 208, 50])
 assert.equal(Object.keys(w1VectorMeasured.metricsAfter).length, 51)
-for (const [metric, value] of Object.entries(w1VectorMeasured.metricsAfter)) {
+// #428 (8 December 2026): the quantum task b585ff81 names the Leistungskurs only, so the national cross-stage
+// Grundkurs views no longer give it as a target that the lower-stage authority excludes; one count of the lane moves.
+const k428RoutePath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/physics-sek1-route-metrics.successor.actual.json'
+const k428Route = readJson<{
+  schemaVersion: number; kind: string; predecessor: EvidenceFile; scopeId: string; ruleId: string
+  ruleStatusBeforeAfter: string[]; metricsBefore: Record<string, number>; metricsAfter: Record<string, number>
+  changedMetrics: Array<{ metric: string; before: number; after: number }>
+  cause: { goalId: string; tagsBefore: string[]; tagsAfter: string[] }
+}>(k428RoutePath)
+assert.equal(k428Route.schemaVersion, 1)
+assert.equal(k428Route.kind, 'contentSuccessor')
+assert.deepEqual(k428Route.predecessor, { path: w1VectorRoutePath, sha256: sha256(readFileSync(resolve(repoRoot, w1VectorRoutePath), 'utf8')) })
+assert.equal(k428Route.scopeId, physicsSekIRouteScope.scopeId)
+assert.equal(k428Route.ruleId, 'CQR-104')
+assert.deepEqual(k428Route.ruleStatusBeforeAfter, ['pass', 'pass'])
+assert.deepEqual(k428Route.metricsBefore, w1VectorMeasured.metricsAfter)
+assert.deepEqual(Object.keys(k428Route.metricsAfter).sort(compareCodePoints), Object.keys(k428Route.metricsBefore).sort(compareCodePoints))
+assert.deepEqual(k428Route.changedMetrics, Object.keys(k428Route.metricsBefore)
+  .filter(metric => k428Route.metricsBefore[metric] !== k428Route.metricsAfter[metric])
+  .map(metric => ({ metric, before: k428Route.metricsBefore[metric], after: k428Route.metricsAfter[metric] })))
+assert.deepEqual(k428Route.changedMetrics, [
+  { metric: 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority', before: 13714, after: 13698 }])
+assert.equal(k428Route.cause.goalId, 'b585ff81-6332-5d11-ae63-ee6a9928c00d')
+assert.deepEqual(rawGoalById.get(k428Route.cause.goalId)?.tags, k428Route.cause.tagsAfter)
+assert.deepEqual(k428Route.cause.tagsBefore, ['GK', ...k428Route.cause.tagsAfter])
+for (const [metric, value] of Object.entries(k428Route.metricsAfter)) {
   assert.equal(routeMetrics[metric], value, `Current lower-stage W1 route metric ${metric}`)
 }
 
@@ -5353,6 +5418,20 @@ for (const id of w1VectorRoute.learnerEffects.catalogGoalsRetained) assert(mathG
 
 const legacyRouteProfile = routeProfileDefinitions.find(profile => profile.profileId === 'canonical-physics-sek1')!
 const currentRouteProfile = createRouteProfiles(repoRoot).find(profile => profile.profileId === legacyRouteProfile.profileId)!
+{
+  // #428: the tag alone moves the count. Measured with GK back in the tags of b585ff81 (in memory), the lane differs
+  // from the current catalog in exactly the recorded metric, by exactly the recorded values.
+  const cqr104 = (landscape: SkillLandscape) => evaluateRouteProfile(landscape, currentRouteProfile, applicabilityCompilation)
+    .rules.find(rule => rule.id === 'CQR-104')!.metrics ?? {}
+  const withGrundkurs = structuredClone(rawLandscape) as unknown as SkillLandscape
+  const quantumTask = withGrundkurs.goals.find(goal => goal.id === k428Route.cause.goalId)!
+  quantumTask.tags = [...k428Route.cause.tagsBefore]
+  const measuredNow = cqr104(rawLandscape as unknown as SkillLandscape)
+  const measuredWithGrundkurs = cqr104(withGrundkurs)
+  assert.deepEqual(Object.keys(measuredNow).sort(compareCodePoints), Object.keys(measuredWithGrundkurs).sort(compareCodePoints))
+  assert.deepEqual(Object.keys(measuredNow).filter(metric => measuredNow[metric] !== measuredWithGrundkurs[metric])
+    .map(metric => ({ metric, before: measuredWithGrundkurs[metric], after: measuredNow[metric] })), k428Route.changedMetrics)
+}
 const currentPhysics = rawLandscape as unknown as SkillLandscape
 const currentSekIIProfile = createRouteProfiles(repoRoot).find(profile => profile.profileId === 'canonical-physics-sek2')!
 const currentTerminalRelease = evaluateRouteProfile(currentPhysics, currentSekIIProfile, applicabilityCompilation)

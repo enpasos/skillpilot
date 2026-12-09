@@ -570,6 +570,14 @@ assert.equal(precedingMultiphaseOffers.size, 32)
 // The mixed E.1 exam "Bewegungsanalyse und freier Fall" (Grundkurs only) was retired on 25 Nov 2026.
 const precedingMixedMotionOffers = new Set<string>(readRepoJson('curricula/DE/Gymnasium/quality/assessment-review/physik/e1-mixed-exam-retirement-20261125-v1/retirement.actual.json').views.previousVisibleViewIds)
 assert.equal(precedingMixedMotionOffers.size, 32)
+// #428 (8 December 2026): the quantum task b585ff81 names the Leistungskurs only (its parts examine Leistungskurs content
+// of the Hessian Q4.1). It left the 32 Grundkurs views that offered it; the role count of #428 names their files.
+const quantumTaskId = 'b585ff81-6332-5d11-ae63-ee6a9928c00d'
+const quantumTaskLeftViewFiles = new Set<string>((readRepoJson('curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/role-changes.actual.json')
+  .changes as Array<{ goalId: string; from: string; to: string; viewFiles: string[] }>)
+  .find(change => change.goalId === quantumTaskId && change.from === 'Z' && change.to === '-')!.viewFiles)
+assert.equal(quantumTaskLeftViewFiles.size, 32)
+const quantumTaskLeftViews = new Set<string>()
 const derivationGoalId = '2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b'
 const derivationTaskId = 'e0085acf-af64-5c73-8abf-85a5bbfbdaa6'
 let derivationTargetViews = 0
@@ -603,6 +611,11 @@ for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith
     ;(children.get(id) ?? []).forEach((childId) => visit(childId, [...ancestors, id]))
   }
   projected.goals.filter((goal) => goal.tags?.includes('root')).forEach((goal) => visit(goal.id))
+  if (quantumTaskLeftViewFiles.has(filename)) {
+    assert.equal(course, 'GK', `${view.viewId}: the quantum task left Grundkurs views only`)
+    assert(!visible.has(quantumTaskId), `${view.viewId}: the quantum task names the Leistungskurs only (#428)`)
+    quantumTaskLeftViews.add(view.viewId)
+  }
   const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, canonicalById)
   const admitsHesseE1Assessments = hesseStageViewIds.has(view.viewId)
   const offersIndividualProtocol = childMaterial.unit.viewIds.includes(view.viewId)
@@ -841,8 +854,14 @@ assert.equal(derivationTargetViews, 14, 'Eight Hessian, four Saarland and two Sa
 // The closing tasks of the Hessian units E.2 and E.3 (1 Dec 2026): twelve in each Grundkurs and thirteen in each
 // Leistungskurs view (N14), so 50 in the four original and 50 in the four duration views.
 const hesseUnitClosingTaskPairs = releasedHesseUnitTasks.length ? 2 * 12 + 2 * 13 : 0
-assertCount('practiceTaskPairs', 4278 - retiredOriginalPairs - retiredMixedMotionOriginalPairs + 10 + hesseUnitClosingTaskPairs,
-  320 - retiredHesseDurationPairs - retiredMixedMotionDurationPairs + 4 + hesseUnitClosingTaskPairs,
+// The quantum task of #428 left 30 original and two additional duration Grundkurs views.
+assert.equal(quantumTaskLeftViews.size, 32)
+const quantumTaskDurationPairs = [...quantumTaskLeftViews].filter(id => newHesseDurationViewIds.has(id)).length
+assert.equal(quantumTaskDurationPairs, 2)
+const quantumTaskOriginalPairs = quantumTaskLeftViews.size - quantumTaskDurationPairs
+assertCount('practiceTaskPairs',
+  4278 - retiredOriginalPairs - retiredMixedMotionOriginalPairs - quantumTaskOriginalPairs + 10 + hesseUnitClosingTaskPairs,
+  320 - retiredHesseDurationPairs - retiredMixedMotionDurationPairs - quantumTaskDurationPairs + 4 + hesseUnitClosingTaskPairs,
   'Expose every current canonical collection obligation, including the new individual and nested assessments.')
 assertCount('abiturTaskPairs', 480, 32, 'Every applicable view must expose both Abitur sample exams and all eight proposals.')
 assertCount('preservedSekITaskPairs', 30, 0, 'Preserve the source-backed Sek-I task placements, including six SL/SN astronomy placements.')

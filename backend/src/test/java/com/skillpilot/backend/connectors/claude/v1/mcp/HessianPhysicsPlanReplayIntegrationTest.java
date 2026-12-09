@@ -315,6 +315,12 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
      */
     private static final List<String> SEMICONDUCTOR_PREPARATIONS = List.of(
             "9f265f49-1342-5ba7-9c5d-54e97fdb2f19", "dc55adac-91a5-5cc3-ab47-be008480616f");
+    /**
+     * Since #428 (8 December 2026) the Grundkurs offers the Q4 task f532c772 "Relativitaet und Raumzeit": it no longer
+     * requires a Leistungskurs goal that none of its parts examines. The quantum task b585ff81 stays out of the
+     * Grundkurs: its own tags name the Leistungskurs only.
+     */
+    private static final String RELATIVITY_TASK_GRUNDKURS_SINCE_428 = "f532c772-7b6e-59aa-ad65-e0eeafc3767f";
     private static final String DIODE_MERGED_VIEW = "merged:de-he-gym-physics-lk-g9+de-he-gym-physics-gk-g9";
     private static final String MERGED_SEMICONDUCTOR = "composition:" + DIODE_MERGED_VIEW
             + ":structure:physics-semiconductor-sekii";
@@ -350,6 +356,10 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
                 var expected = new java.util.LinkedHashSet<>(block.atomicGoalIds());
                 expected.addAll(DIODE_TASKS);
                 if (diodes) expected.remove(SEMICONDUCTOR_PREPARATIONS.getFirst());
+                // A new selection of Q4 in the Grundkurs also takes the relativity task #428 brought into the course.
+                if ("GK".equals(course) && section.endsWith("/physics-q4")) {
+                    expected.add(RELATIVITY_TASK_GRUNDKURS_SINCE_428);
+                }
                 assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
             }
         }

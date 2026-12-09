@@ -672,15 +672,17 @@ progress, and an explicit focus on a section of a view that holds the active
 goal decides the card context before a catalog path.
 Measured on the 20 whole catalogs (`validate:learning-units`, configuration
 `catalog:<subject>`, and `CatalogUnitsByRuleTest`, equal in every subject):
-934 units, 730 owning ordinary goals, 256 of them with a task, 134 above
-eight; of 1,059 tasks 32 stay, 200 close the unit above, 809 move and 18 stay
+934 units, 730 owning ordinary goals, 257 of them with a task, 134 above
+eight; of 1,059 tasks 32 stay, 199 close the unit above, 810 move and 18 stay
 without an examined goal (seventeen Mathematics Abitur proposal tasks that keep
 only the subject's opening, nine because they examine no goal completely and
 eight because their edges would place them before content they need in a view
 that holds them, and a Chemistry task), and none stays in a unit while
 examining nothing; 75 sections and 22 clusters are not shown; 291 second
-places (185 lowest, 106 first). These are the counts since package MA
-(7 December 2026), in which 10 of the 27 Hessian Mathematics Abitur proposal
+places (185 lowest, 106 first). These are the counts since #428 (8 December
+2026), after which one Physics task moves into a unit instead of closing the
+unit above (256 with a task, 200 close, 809 move before it). Package MA
+(7 December 2026) made 10 of the 27 Hessian Mathematics Abitur proposal
 tasks require the goals they examine completely; before it all 27 named only the subject's opening and stayed without an
 examined goal (252 with a task, 197 close, 802 move, 28 without an examined
 goal). Mathematics,
@@ -3909,7 +3911,14 @@ its official place. The Q4 cut moved no goal to another half-year. Antimatter
 and pair annihilation (`48e3d6c2`, Leistungskurs) stays in Q4.1, in
 "Unbestimmtheit und Messung": the task `b585ff81` examines it and closes Q4.1
 in both courses, and a move to "Elementarteilchen und Standardmodell" would
-have put that closing behind the elective fields in the Leistungskurs.
+have put that closing behind the elective fields in the Leistungskurs. Since
+#428 (8 December 2026) `b585ff81` no longer requires `48e3d6c2`, which none of
+its parts examines; the goal stays in Q4.1. Its own tags name the
+Leistungskurs only since then: its parts examine the energies in the infinite
+potential well, the probability reading of the wave function and the
+position-momentum uncertainty, which the Kerncurriculum assigns to the
+Leistungskurs (Q4.1). The Grundkurs views still name it; the course filter
+leaves it out, so it closes Q4.1 in the Leistungskurs only.
 
 Rules for every cut of the Qualifikationsphase:
 
@@ -3941,7 +3950,10 @@ Rules for every cut of the Qualifikationsphase:
   three of its tasks (`a94f9b05`, and in the Leistungskurs `23530be9` and
   `2c3f9ee1`) examine goals that now lie in Q4. The two nuclear tasks
   `4daef009` and `5a5bc118` examine goals of both nuclear children and close
-  "Kernphysik".
+  "Kernphysik". Since #428 (8 December 2026) `4daef009` no longer requires
+  `3b50255a` and `7e719cc2`, which none of its parts examines; without the
+  nuclear-energy goal of the other child it moves into "Radioaktive Strahlung
+  und Zerfallsgesetze".
 - **A group without a Hessian source row stays pure.** A group boundary is not
   moved to give a group a task of its own when that puts a goal with a Hessian
   row of its own into a group that otherwise has none; such a group can become

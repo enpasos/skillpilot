@@ -56,10 +56,26 @@ class CourseTaskScopeIntegrationTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
-    /** "Wellenphänomene, Ultraschall und Wellengleichung" (GK, LK): requires the Leistungskurs goal WAVE_EQUATION. */
+    /**
+     * "Q2-Klausuraufgaben Physik selbstständig lösen" (GK, LK), a task of "Übungen Q2": requires the Leistungskurs goal
+     * WAVE_EQUATION and ten further Leistungskurs goals.
+     */
+    private static final String Q2_EXAM_TASK = "50328a4f-91e8-5c8b-8d61-8f9c98a5cddf";
+    /**
+     * "Wellenphänomene, Ultraschall und Wellengleichung" (GK, LK): until #428 (8 December 2026) it required the
+     * Leistungskurs goal WAVE_EQUATION, which none of its parts examines; since then the Grundkurs offers it.
+     */
     private static final String WAVES_TASK = "eecb0af8-a45a-51fc-8987-2acb6292ca7f";
-    /** "Interferenz, stehende Wellen und Musikinstrumente" (GK, LK): requires two Leistungskurs goals. */
+    /**
+     * "Interferenz, stehende Wellen und Musikinstrumente" (GK, LK): until #428 it required two Leistungskurs goals, which
+     * none of its parts examines; since then the Grundkurs offers it.
+     */
     private static final String WAVE_APPLICATION_TASK = "ab2b9c0f-db98-5d20-adee-e46eafe037b4";
+    /**
+     * "Quantenobjekte, Unbestimmtheit und Messproblem" (LK): its parts examine Leistungskurs content of the Hessian
+     * Kerncurriculum (Q4.1), so since #428 (8 December 2026) its own tags name the Leistungskurs only.
+     */
+    private static final String QUANTUM_TASK = "b585ff81-6332-5d11-ae63-ee6a9928c00d";
     /** "Wellengleichung formulieren" (LK only). */
     private static final String WAVE_EQUATION = "e160acb4-5b88-509e-8055-2653df420c65";
     /** "Schwingungsanalyse und Energiebilanz" (GK): a task of the same group whose requirements all belong to the Grundkurs. */
@@ -71,6 +87,15 @@ class CourseTaskScopeIntegrationTest {
     private static final String INDUCTION_SECTION = "he-physics-topic-b2b74d0a-575c-5c6b-8e24-b0b0f32c1126";
     /** The catalog cluster "Übungen Q2". */
     private static final String EXERCISES_Q2 = "9dd7c596-a751-523c-acba-916f73e900a5";
+    /** The catalog cluster "Übungen Q3" ("Übungen Q3 und Q4" in the Hessian views). */
+    private static final String EXERCISES_Q3 = "b47a2a23-b56d-5433-9036-075d6bb7c782";
+    /**
+     * Two tasks of "Übungen Q3" (GK, LK) the Grundkurs does not offer: "Q3-Klausuraufgaben Physik selbstständig lösen"
+     * requires ten Leistungskurs goals, "Photonenmodell und Fotoeffekt" the Leistungskurs goal "Fotoeffekt-Daten
+     * auswerten".
+     */
+    private static final List<String> Q3_TASKS_OUTSIDE_GRUNDKURS = List.of("a94f9b05-ecb1-5a13-8364-44c1c98be8e4",
+            "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c");
     /** The parts A to D of the Hessian E.1 unit assignment. */
     private static final List<String> E1_PARTS = List.of("ee7d5f3d-858f-59d6-89b0-e5a7f437f458",
             "39f52dcb-ff1d-5cad-9ccb-30da803cfa85", "c933b7d2-edcb-5747-9378-9762659f260a",
@@ -112,25 +137,30 @@ class CourseTaskScopeIntegrationTest {
     void onlyOneStoredCourseTakesOutTheTasksThatRequireAGoalOfTheOtherCourse() throws Exception {
         String grundkurs = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
         Set<String> excluded = excluded(grundkurs);
-        assertThat(excluded).contains(WAVES_TASK, WAVE_APPLICATION_TASK, WAVE_EQUATION).doesNotContain(OSCILLATION_TASK)
+        assertThat(excluded).contains(Q2_EXAM_TASK, WAVE_EQUATION).doesNotContain(OSCILLATION_TASK)
                 .doesNotContainAnyElementsOf(SHARED_Q2_TASKS);
-        // Measured on 5 December 2026: fourteen tasks of the Hessian Physics Grundkurs (Sek II).
-        assertThat(excluded.stream().filter(id -> CourseTaskScope.isTask(landscapes.getGoalDefinition(id)))).hasSize(14);
-        assertThat(targets(grundkurs)).doesNotContainAnyElementsOf(excluded).contains(OSCILLATION_TASK);
+        // Measured on 5 December 2026: fourteen tasks of the Hessian Physics Grundkurs (Sek II). Since #428 (8 December
+        // 2026) ten: the two wave tasks and the relativity task f532c772 no longer require a Leistungskurs goal that
+        // none of their parts examines, and the quantum task b585ff81 belongs to the Leistungskurs only by its own tags,
+        // so the course filter leaves it out before the rule.
+        assertThat(excluded.stream().filter(id -> CourseTaskScope.isTask(landscapes.getGoalDefinition(id)))).hasSize(10);
+        assertThat(excluded).doesNotContain(WAVES_TASK, WAVE_APPLICATION_TASK, QUANTUM_TASK);
+        assertThat(targets(grundkurs)).doesNotContainAnyElementsOf(excluded).doesNotContain(QUANTUM_TASK)
+                .contains(OSCILLATION_TASK, WAVES_TASK, WAVE_APPLICATION_TASK);
         assertThat(learningScope(grundkurs).learningAtomicGoalIds()).doesNotContainAnyElementsOf(excluded);
         assertThat(learnerService.getPlanningScope(grundkurs, PHYSICS).scopeAtomicGoalIds())
-                .doesNotContain(WAVES_TASK, WAVE_APPLICATION_TASK, WAVE_EQUATION).contains(OSCILLATION_TASK);
+                .doesNotContain(Q2_EXAM_TASK, WAVE_EQUATION).contains(OSCILLATION_TASK, WAVES_TASK, WAVE_APPLICATION_TASK);
 
         String leistungskurs = learner(PHYSICS, "DE-HE", "SekII", null, "LK");
-        assertThat(excluded(leistungskurs)).doesNotContain(WAVES_TASK, WAVE_APPLICATION_TASK, WAVE_EQUATION);
+        assertThat(excluded(leistungskurs)).doesNotContain(Q2_EXAM_TASK, WAVE_EQUATION);
         assertThat(learnerService.getPlanningScope(leistungskurs, PHYSICS).scopeAtomicGoalIds())
-                .contains(WAVES_TASK, WAVE_APPLICATION_TASK);
+                .contains(Q2_EXAM_TASK, WAVES_TASK, WAVE_APPLICATION_TASK);
         // Both courses, or no stored course: every task stays.
         for (String course : java.util.Arrays.asList("GK+LK", null)) {
             String learner = learner(PHYSICS, "DE-HE", "SekII", null, course);
             assertThat(excluded(learner)).as("course %s", course).isEmpty();
             assertThat(learnerService.getPlanningScope(learner, PHYSICS).scopeAtomicGoalIds()).as("course %s", course)
-                    .contains(WAVES_TASK, WAVE_APPLICATION_TASK);
+                    .contains(Q2_EXAM_TASK, WAVES_TASK, WAVE_APPLICATION_TASK);
         }
     }
 
@@ -184,14 +214,14 @@ class CourseTaskScopeIntegrationTest {
     void aPassedResultOfATaskTheCourseDoesNotOfferStaysAndIsShown() throws Exception {
         String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
         Learner learner = learners.findById(learnerId).orElseThrow();
-        masteries.saveAndFlush(new Mastery(learner, WAVES_TASK, 1.0));
-        assertThat(learnerService.getMastery(learnerId)).containsEntry(WAVES_TASK, 1.0);
+        masteries.saveAndFlush(new Mastery(learner, Q2_EXAM_TASK, 1.0));
+        assertThat(learnerService.getMastery(learnerId)).containsEntry(Q2_EXAM_TASK, 1.0);
         var backup = learnerService.exportLearner(learnerId);
-        assertThat(backup.data().mastery()).containsKey(WAVES_TASK);
+        assertThat(backup.data().mastery()).containsKey(Q2_EXAM_TASK);
         learnerService.importLearner(learnerId, backup);
-        assertThat(learnerService.getMastery(learnerId)).containsEntry(WAVES_TASK, 1.0);
+        assertThat(learnerService.getMastery(learnerId)).containsEntry(Q2_EXAM_TASK, 1.0);
         assertThat(masteries.findByLearner_SkillpilotId(learnerId)).anySatisfy(mastery -> {
-            assertThat(mastery.getGoalKey()).isEqualTo(WAVES_TASK);
+            assertThat(mastery.getGoalKey()).isEqualTo(Q2_EXAM_TASK);
             assertThat(mastery.getValue()).isEqualTo(1.0);
         });
     }
@@ -200,55 +230,56 @@ class CourseTaskScopeIntegrationTest {
     void aStoredActiveTaskStaysThroughAChangeOfCourseAndReadsNotActiveUntilTheCourseOffersItAgain() throws Exception {
         String learnerId = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
         Learner learner = learners.findById(learnerId).orElseThrow();
-        learner.setActiveGoalId(WAVES_TASK);
+        learner.setActiveGoalId(Q2_EXAM_TASK);
         learner.setLearningState(LearningState.TEACHING);
         learners.saveAndFlush(learner);
-        assertThat(activeGoalId(learnerService.getLearnerState(learnerId))).isEqualTo(WAVES_TASK);
+        assertThat(activeGoalId(learnerService.getLearnerState(learnerId))).isEqualTo(Q2_EXAM_TASK);
 
         // Decision E2, through the learner's own change of course: the personalization keeps the active task, the
         // Grundkurs reads it as not active, in the Cockpit's read as in the coach's, and no read clears it.
         changeCourse(learnerId, PHYSICS, "GK");
-        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(WAVES_TASK);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(Q2_EXAM_TASK);
         var cockpit = learnerService.getLearnerState(learnerId);
         assertThat(activeGoalId(cockpit)).isNull();
         assertThat(cockpit.learningState()).isEqualTo(LearningState.FRONTIER.name());
         assertThat(activeGoalId(learnerService.getCoachLearnerState(learnerId))).isNull();
-        assertThat(learnerService.getUncompactedRichFrontier(learnerId)).extracting(FrontierGoal::id).doesNotContain(WAVES_TASK);
+        assertThat(learnerService.getUncompactedRichFrontier(learnerId)).extracting(FrontierGoal::id)
+                .doesNotContain(Q2_EXAM_TASK);
         assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).as("nothing stored is rewritten")
-                .isEqualTo(WAVES_TASK);
+                .isEqualTo(Q2_EXAM_TASK);
 
         changeCourse(learnerId, PHYSICS, "LK");
-        assertThat(activeGoalId(learnerService.getLearnerState(learnerId))).isEqualTo(WAVES_TASK);
+        assertThat(activeGoalId(learnerService.getLearnerState(learnerId))).isEqualTo(Q2_EXAM_TASK);
     }
 
     @Test
     void aStoredFocusOnATaskTheCourseDoesNotOfferStaysAndReadsAsTheSectionAboveIt() throws Exception {
         String learnerId = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
-        learnerService.setPlannedGoals(learnerId, Set.of(WAVES_TASK));
-        assertThat(focusAsRead(learnerId)).containsExactly(WAVES_TASK);
+        learnerService.setPlannedGoals(learnerId, Set.of(Q2_EXAM_TASK));
+        assertThat(focusAsRead(learnerId)).containsExactly(Q2_EXAM_TASK);
 
         // The change of course and the Cockpit's read keep the stored focus; it reads like a focus on a section the
         // tree left without a goal: as the nearest section above it that the Grundkurs shows.
         changeCourse(learnerId, PHYSICS, "GK");
         learnerService.getLearnerState(learnerId);
-        assertThat(storedFocus(learnerId)).containsExactly(WAVES_TASK);
+        assertThat(storedFocus(learnerId)).containsExactly(Q2_EXAM_TASK);
         List<String> read = focusAsRead(learnerId);
-        assertThat(read).isNotEmpty().doesNotContain(WAVES_TASK);
+        assertThat(read).isNotEmpty().doesNotContain(Q2_EXAM_TASK);
         // The frontier is the one of that section as a focus (in strict mode only goals under it whose
         // prerequisites are met, so none for this new learner); it never offers the task.
         assertThat(learnerService.getUncompactedRichFrontier(learnerId)).extracting(FrontierGoal::id)
-                .doesNotContain(WAVES_TASK)
+                .doesNotContain(Q2_EXAM_TASK)
                 .containsExactlyInAnyOrderElementsOf(learnerService.getUncompactedRichFrontierForFocus(learnerId, read)
                         .stream().map(FrontierGoal::id).toList());
         // A backup holds the focus as stored, and its restore keeps it so.
         var backup = learnerService.exportLearner(learnerId);
-        assertThat(backup.data().plannedGoals()).containsExactly(WAVES_TASK);
+        assertThat(backup.data().plannedGoals()).containsExactly(Q2_EXAM_TASK);
         learnerService.importLearner(learnerId, backup);
-        assertThat(storedFocus(learnerId)).containsExactly(WAVES_TASK);
+        assertThat(storedFocus(learnerId)).containsExactly(Q2_EXAM_TASK);
         assertThat(focusAsRead(learnerId)).isEqualTo(read);
 
         changeCourse(learnerId, PHYSICS, "LK");
-        assertThat(focusAsRead(learnerId)).containsExactly(WAVES_TASK);
+        assertThat(focusAsRead(learnerId)).containsExactly(Q2_EXAM_TASK);
     }
 
     @Test
@@ -259,7 +290,7 @@ class CourseTaskScopeIntegrationTest {
                 block("q2", today.with(DayOfWeek.MONDAY), SHARED_Q2_TASKS))), today);
         Learner learner = learners.findById(learnerId).orElseThrow();
         learner.setFollowLearningPlans(true);
-        learner.setActiveGoalId(WAVES_TASK);
+        learner.setActiveGoalId(Q2_EXAM_TASK);
         learner.setLearningState(LearningState.TEACHING);
         learners.saveAndFlush(learner);
         // The Leistungskurs waits for the active task.
@@ -270,15 +301,15 @@ class CourseTaskScopeIntegrationTest {
         var choices = learningPlans.getManualCoachPlanGoals(learnerId, "de");
         assertThat(choices).isPresent();
         assertThat(choices.get()).isNotEmpty().extracting(LearnerLearningPlanService.CoachPlanGoal::goalId)
-                .doesNotContain(WAVES_TASK);
+                .doesNotContain(Q2_EXAM_TASK);
         // The automatic reconciliation starts nothing and leaves the task stored.
         var automatic = learningPlans.reconcile(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
         assertThat(automatic.changed()).isFalse();
-        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(WAVES_TASK);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(Q2_EXAM_TASK);
         // An explicit continuation skips it and starts the next goal.
         var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
         assertThat(resumed.changed()).isTrue();
-        assertThat(resumed.activeGoalId()).isNotNull().isNotEqualTo(WAVES_TASK);
+        assertThat(resumed.activeGoalId()).isNotNull().isNotEqualTo(Q2_EXAM_TASK);
         assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(resumed.activeGoalId());
     }
 
@@ -287,7 +318,7 @@ class CourseTaskScopeIntegrationTest {
         String learnerId = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
         LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
         LocalDate monday = today.with(DayOfWeek.MONDAY);
-        List<String> captured = List.of(SHARED_Q2_TASKS.get(0), SHARED_Q2_TASKS.get(1), WAVES_TASK);
+        List<String> captured = List.of(SHARED_Q2_TASKS.get(0), SHARED_Q2_TASKS.get(1), Q2_EXAM_TASK);
         learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
                 block("q2", monday, captured))), today);
         String storedBefore = storedBlocksJson(learnerId);
@@ -296,10 +327,10 @@ class CourseTaskScopeIntegrationTest {
         var read = learningPlans.getPlan(learnerId, PHYSICS, today);
         assertThat(read.stale()).isFalse();
         assertThat(read.blocks().getFirst().atomicGoalIds()).containsExactlyElementsOf(SHARED_Q2_TASKS);
-        assertThat(storedBlocksJson(learnerId)).isEqualTo(storedBefore).contains(WAVES_TASK);
+        assertThat(storedBlocksJson(learnerId)).isEqualTo(storedBefore).contains(Q2_EXAM_TASK);
         // A backup holds the block as stored, and its restore keeps it so.
         var backup = learnerService.exportLearner(learnerId);
-        assertThat(mapper.writeValueAsString(backup.data().learningPlans())).contains(WAVES_TASK);
+        assertThat(mapper.writeValueAsString(backup.data().learningPlans())).contains(Q2_EXAM_TASK);
         learnerService.importLearner(learnerId, backup);
         assertThat(storedBlocks(learnerId).getFirst().atomicGoalIds()).containsExactlyElementsOf(captured);
         assertThat(learningPlans.getPlan(learnerId, PHYSICS, today).blocks().getFirst().atomicGoalIds())
@@ -311,22 +342,23 @@ class CourseTaskScopeIntegrationTest {
 
         // A plan with nothing left reads as outdated; ordinary learning stays open.
         String other = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
-        learningPlans.upsert(other, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Wellen", List.of(
-                block("waves", monday, List.of(WAVES_TASK, WAVE_APPLICATION_TASK)))), today);
+        learningPlans.upsert(other, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q3", List.of(
+                block("q3", monday, EXERCISES_Q3, Q3_TASKS_OUTSIDE_GRUNDKURS))), today);
         changeCourse(other, PHYSICS, "GK");
         assertThat(learningPlans.getPlan(other, PHYSICS, today).stale()).isTrue();
-        assertThat(storedBlocks(other).getFirst().atomicGoalIds()).containsExactly(WAVES_TASK, WAVE_APPLICATION_TASK);
+        assertThat(storedBlocks(other).getFirst().atomicGoalIds()).containsExactlyElementsOf(Q3_TASKS_OUTSIDE_GRUNDKURS);
         assertThat(learnerService.getUncompactedRichFrontier(other)).isNotEmpty();
     }
 
     @Test
     void aBackupIsRestoredWithoutTheCourseRuleAndReadWithItAfterwards() throws Exception {
-        // Decision E3: a block of "Übungen Q2" that names only the wave tasks has nothing left in the Grundkurs.
+        // Decision E3: a block of "Übungen Q3" that names only two tasks the Grundkurs does not offer has nothing left
+        // in the Grundkurs.
         String learnerId = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
         LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
-        List<String> waves = List.of(WAVES_TASK, WAVE_APPLICATION_TASK);
-        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Wellen", List.of(
-                block("waves", today.with(DayOfWeek.MONDAY), waves))), today);
+        List<String> q3Tasks = Q3_TASKS_OUTSIDE_GRUNDKURS;
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q3", List.of(
+                block("q3", today.with(DayOfWeek.MONDAY), EXERCISES_Q3, q3Tasks))), today);
         changeCourse(learnerId, PHYSICS, "GK");
         var backup = learnerService.exportLearner(learnerId);
 
@@ -335,7 +367,7 @@ class CourseTaskScopeIntegrationTest {
         var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
         assertThat(row.getCurriculumId()).isEqualTo(ROOT).isNotEqualTo(
                 com.skillpilot.backend.domain.LearnerLearningPlan.RESTORED_OUTDATED_CURRICULUM_ID);
-        assertThat(storedBlocks(learnerId).getFirst().atomicGoalIds()).containsExactlyElementsOf(waves);
+        assertThat(storedBlocks(learnerId).getFirst().atomicGoalIds()).containsExactlyElementsOf(q3Tasks);
         // The Grundkurs reads it without the tasks: nothing is left, so it is not evaluable; ordinary learning stays open.
         assertThat(learningPlans.getPlan(learnerId, PHYSICS, today).stale()).isTrue();
         assertThat(learnerService.getUncompactedRichFrontier(learnerId)).isNotEmpty();
@@ -343,7 +375,7 @@ class CourseTaskScopeIntegrationTest {
         changeCourse(learnerId, PHYSICS, "LK");
         var advanced = learningPlans.getPlan(learnerId, PHYSICS, today);
         assertThat(advanced.stale()).isFalse();
-        assertThat(advanced.blocks().getFirst().atomicGoalIds()).containsExactlyElementsOf(waves);
+        assertThat(advanced.blocks().getFirst().atomicGoalIds()).containsExactlyElementsOf(q3Tasks);
     }
 
     @Test
@@ -357,7 +389,7 @@ class CourseTaskScopeIntegrationTest {
         for (String node : List.of("physics-e1-motion", "physics-q2", "physics-q4")) {
             String focus = "composition:" + view + ":structure:" + node;
             List<String> selection = learnerService.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(focus));
-            assertThat(selection).as(node).isNotEmpty().doesNotContain(WAVES_TASK, WAVE_APPLICATION_TASK, WAVE_EQUATION);
+            assertThat(selection).as(node).isNotEmpty().doesNotContain(Q2_EXAM_TASK, WAVE_EQUATION);
             blocks.add(new LearnerLearningPlanApi.Block(node, "learning", focus, node, monday.plusWeeks(week),
                     monday.plusWeeks(week).plusDays(6), null, selection, List.of(focus), true));
             week++;

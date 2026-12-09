@@ -1,0 +1,1789 @@
+{
+ "schemaVersion": 1,
+ "kind": "taskEdgeConsequenceReviewPacket",
+ "issue": 428,
+ "base": "d6ad494b36ba6485a2501af795f563b80f7c35b2",
+ "rule": "A direct requires edge of a task credits the goal when the task is passed. The 21 edges that no subtask examines leave requires and examData.coveredGoalIds. If a goal leaves the prerequisite closure of the task although a subtask needs it, a direct replacement edge to exactly this goal is added; no other edge is added. A goal in examData.coveredGoalIds must lie in the prerequisite closure (rule R3).",
+ "tasks": [
+  {
+   "taskId": "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c",
+   "title": "Photonenmodell und Fotoeffekt",
+   "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+   ],
+   "taskContent": "**Kontext:**\n\nEin Solar-Startup prueft neue Lichtsensoren. Aus Fotoeffekt-Daten sollen Austrittsarbeit, Planck-Konstante und die Eignung eines Materials für sichtbares Licht abgeschaetzt werden.\n\n**Material 1 (Fotoeffekt):**\n\n| $f$ in $10^{14}\\,Hz$ | 5.5 | 6.0 | 6.5 | 7.0 |\n|---|---:|---:|---:|---:|\n| Grenzspannung $U_g$ in V | 0.15 | 0.36 | 0.57 | 0.78 |\n\n**Material 2 (Photonen):**\n\n- sichtbares Licht mit $\\lambda = 500\\,nm$\n- Vakuumlichtgeschwindigkeit $c = 3.00 \\cdot 10^8\\,m/s$\n\n**Material 3 (Materialwahl):**\n\n- eine Austrittsarbeit unter $2.6\\,eV$ gilt für den geplanten Sensor als günstig\n\n**Aufgaben:**\n\n1. Bestimmen Sie aus Material 1 eine lineare Beziehung zwischen $U_g$ und $f$. (8 BE)\n2. Berechnen Sie daraus das Plancksche Wirkungsquantum $h$ und die Austrittsarbeit $W_A$. (8 BE)\n3. Bestimmen Sie die Photonenergie für Material 2 in eV. (6 BE)\n4. Beurteilen Sie mit Material 3, ob das Material für sichtbares Licht um $500\\,nm$ gut geeignet ist. (8 BE)",
+   "solutionContent": "1. Die Werte liegen linear mit Steigung  \n   $m = \\Delta U / \\Delta f = 0.21 / (0.5\\cdot 10^{14}) = 4.2\\cdot 10^{-15}\\,V s$.  \n   Ein passender Achsenabschnitt ist etwa $b \\approx -2.16\\,V$.  \n   **8 BE**\n\n2. Aus $U_g = (h/e)f - W_A/e$ folgt  \n   $h = e m \\approx 1.602\\cdot 10^{-19} \\cdot 4.2\\cdot 10^{-15} \\approx 6.73\\cdot 10^{-34}\\,J s$.  \n   $W_A \\approx 2.16\\,eV$.  \n   **8 BE**\n\n3. $E = hc/\\lambda = 1240\\,eV\\,nm / 500\\,nm = 2.48\\,eV$.  \n   **6 BE**\n\n4. $E_{Photon} = 2.48\\,eV > W_A = 2.16\\,eV$ -> der Fotoeffekt tritt auf.  \n   Zudem liegt $W_A < 2.6\\,eV$, also ist das Material gemaess Material 3 für sichtbares Licht gut geeignet.  \n   **8 BE**",
+   "scoring": {
+    "maxPoints": 30,
+    "passingPoints": 18,
+    "steps": [
+     {
+      "id": "s1",
+      "points": 8,
+      "description": "linearen Zusammenhang aus Fotoeffekt-Daten bestimmt"
+     },
+     {
+      "id": "s2",
+      "points": 8,
+      "description": "Planck-Konstante und Austrittsarbeit berechnet"
+     },
+     {
+      "id": "s3",
+      "points": 6,
+      "description": "Photonenergie für sichtbares Licht bestimmt"
+     },
+     {
+      "id": "s4",
+      "points": 8,
+      "description": "Materialeignung physikalisch beurteilt"
+     }
+    ]
+   },
+   "removedEdges": [
+    {
+     "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+     "subject": "PHYSIK",
+     "title": "Wie funktionieren Solarzellen und Lichtsensoren?",
+     "description": "Einstieg in die Quantenphysik über Alltagsanwendungen: Die lernende Person kann die Funktionsidee von Solarzellen und Lichtsensoren beschreiben und offene Fragen formulieren.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 4 prüft die Materialwahl über Photonenergie und Austrittsarbeit. Keine Teilaufgabe fragt nach der Funktionsweise von Solarzellen oder Lichtsensoren oder nach offenen Fragen.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 4 prüft die Materialeignung anhand der Austrittsarbeit. Weder die Funktionsidee von Solarzellen und Lichtsensoren noch offene Fragen werden verlangt."
+    }
+   ],
+   "requiresNow": [
+    {
+     "goalId": "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+     "subject": "PHYSIK",
+     "title": "Methode: Naturkonstanten bestimmen (Linearisierung)",
+     "description": "Die lernende Person kann das Plancksche Wirkungsquantum h aus Fotoeffekt-Messdaten durch eine lineare Auswertung der Einstein-Gleichung für die maximale kinetische Energie bestimmen und den Zusammenhang zwischen Geradensteigung und h physikalisch deuten.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "5476480f-7ff2-529f-aade-968198c782a9",
+     "subject": "PHYSIK",
+     "title": "Fotoeffekt-Daten auswerten",
+     "description": "Die lernende Person kann Fotoeffekt-Daten mithilfe der Einstein-Gleichung geeignet linearisieren, das Plancksche Wirkungsquantum aus der Steigung unter Berücksichtigung der gewählten Achsengrößen bestimmen und den materialabhängigen Achsenabschnitt deuten.",
+     "tags": [
+      "LK"
+     ],
+     "replacementEdge": false
+    }
+   ],
+   "coveredGoalIdsBefore": [
+    "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+    "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+    "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+    "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+    "5476480f-7ff2-529f-aade-968198c782a9"
+   ],
+   "coveredGoalIdsNow": [
+    "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+    "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+    "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+    "5476480f-7ff2-529f-aade-968198c782a9"
+   ],
+   "goalsThatLeftTheClosure": [],
+   "closureSizeBefore": 104,
+   "closureSizeNow": 103
+  },
+  {
+   "taskId": "36d5b915-1cb8-5a05-b64a-5f9497a33d1f",
+   "title": "Interferenz, Beugung und optische Instrumente",
+   "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+   ],
+   "taskContent": "**Kontext:**\n\nEin Optiklabor entwickelt ein kompaktes Messmikroskop. Die Auswertung nutzt Interferenz am Doppelspalt, Beugung am Gitter und die Auflösungsgrenze optischer Instrumente.\n\n**Material 1 (Doppelspalt):**\n\n- Spaltabstand $d = 0.25\\,mm$\n- Wellenlaenge $\\lambda = 532\\,nm$\n- Abstand zum Schirm $L = 2.0\\,m$\n\n**Material 2 (Beugungsgitter):**\n\n- Gitterkonstante $g = 1.67\\,\\mu m$\n- Licht der Wellenlaenge $\\lambda = 600\\,nm$\n\n**Material 3 (Mikroskop):**\n\n- numerische Apertur $NA = 0.25$\n- Lichtwellenlaenge $\\lambda = 550\\,nm$\n- Auflösungsgrenze naeherungsweise $d_{min} = 0.61\\lambda/NA$\n\n**Aufgaben:**\n\n1. Berechnen Sie den Abstand benachbarter Interferenzmaxima auf dem Schirm. (8 BE)\n2. Bestimmen Sie den Beugungswinkel 1. Ordnung für Material 2. (7 BE)\n3. Berechnen Sie mit Material 3 die Auflösungsgrenze des Mikroskops. (7 BE)\n4. Erläutern Sie, warum die Beugung gleichzeitig Messhilfe und Auflösungsgrenze optischer Systeme ist. (8 BE)",
+   "solutionContent": "1. Maximaabstand: $\\Delta y = \\lambda L / d = 532\\cdot 10^{-9} \\cdot 2.0 / 2.5\\cdot 10^{-4} \\approx 4.26\\,mm$.  \n   **8 BE**\n\n2. Gittergleichung: $\\sin \\alpha = \\lambda/g = 600\\cdot 10^{-9} / 1.67\\cdot 10^{-6} \\approx 0.359$.  \n   $\\alpha \\approx 21.1^\\circ$.  \n   **7 BE**\n\n3. $d_{min} = 0.61 \\lambda / NA = 0.61 \\cdot 550\\cdot 10^{-9} / 0.25 \\approx 1.34\\cdot 10^{-6}\\,m = 1.34\\,\\mu m$.  \n   **7 BE**\n\n4. Beugung macht Wellenlaengenmessung und Interferenzverfahren erst möglich, begrenzt aber zugleich die Schaerfe und damit die Trennbarkeit feiner Strukturen.  \n   **8 BE**",
+   "scoring": {
+    "maxPoints": 30,
+    "passingPoints": 18,
+    "steps": [
+     {
+      "id": "s1",
+      "points": 8,
+      "description": "Interferenzabstand am Doppelspalt berechnet"
+     },
+     {
+      "id": "s2",
+      "points": 7,
+      "description": "Beugungswinkel am Gitter bestimmt"
+     },
+     {
+      "id": "s3",
+      "points": 7,
+      "description": "Auflösungsgrenze eines Mikroskops berechnet"
+     },
+     {
+      "id": "s4",
+      "points": 8,
+      "description": "Doppelfunktion der Beugung fachlich erklärt"
+     }
+    ]
+   },
+   "removedEdges": [
+    {
+     "goalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+     "subject": "PHYSIK",
+     "title": "Stehende elektromagnetische Wellen",
+     "description": "Die lernende Person kann eindimensionale stehende elektromagnetische Wellen als Überlagerung gegenläufiger Wellen mit festen Knoten und Bäuchen erklären und Resonatorbeispiele über ihre Randbedingungen einordnen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 1–4 untersuchen Doppelspalt, Gitter und Mikroskop. Kein Schritt verlangt gegenläufige Wellen, ortsfeste Knoten und Bäuche oder die Randbedingungen eines Resonators.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Keine Teilaufgabe verlangt die Erklärung gegenläufiger Wellen, fester Knoten und Bäuche oder der Randbedingungen eines Resonators."
+    },
+    {
+     "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+     "subject": "PHYSIK",
+     "title": "Interferometer verstehen",
+     "description": "Die lernende Person kann die Funktionsweise eines Interferometers über die Aufteilung kohärenten Lichts auf unterschiedliche optische Wege und seine Überlagerung erklären und aus Änderungen des Interferenzsignals optische Weglängenunterschiede bestimmen.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 1 berechnet den Abstand der Doppelspaltmaxima. Kein Schritt verlangt den Aufbau eines Interferometers oder eine Wegdifferenz aus einer Änderung des Interferenzsignals.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Keine Teilaufgabe verlangt die Erklärung eines Interferometers oder die Bestimmung optischer Weglängenunterschiede aus Interferenzsignalen."
+    },
+    {
+     "goalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+     "subject": "PHYSIK",
+     "title": "Dispersion elektromagnetischer Wellen",
+     "description": "Die lernende Person kann Dispersionsrelationen und die Frequenz- beziehungsweise Wellenlängenabhängigkeit der Brechzahl analysieren und daraus erklären, wie ein Medium Phasengeschwindigkeit und Brechung elektromagnetischer Wellen frequenzabhängig verändert.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 2 bestimmt einen Beugungswinkel am Gitter. Keine Teilaufgabe fragt nach der Frequenzabhängigkeit von Brechzahl, Phasengeschwindigkeit oder Brechung in einem Medium.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 2 behandelt Gitterbeugung. Keine Teilaufgabe prüft die Frequenzabhängigkeit von Brechzahl oder Phasengeschwindigkeit in einem Medium."
+    }
+   ],
+   "requiresNow": [
+    {
+     "goalId": "91683676-01cf-5003-80fa-a04d043b4e61",
+     "subject": "PHYSIK",
+     "title": "Spektren mit Beugungsgitter deuten",
+     "description": "Die lernende Person kann die Hauptmaxima eines optischen Gitters aus der kohärenten Überlagerung regelmäßig angeordneter Spalte begründen und das Modell nutzen, um polychromatische Spektren nach Wellenlänge und Beugungsordnung zu deuten sowie Wellenlängen aus gemessenen Winkeln oder Schirmpositionen zu bestimmen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+     "subject": "PHYSIK",
+     "title": "Auflösungsvermögen optischer Instrumente",
+     "description": "Die lernende Person kann mithilfe des Rayleigh-Kriteriums erklären und beurteilen, wie Beugung, Wellenlänge und wirksame Öffnung das Auflösungsvermögen von Mikroskopen, Teleskopen und dem menschlichen Auge begrenzen.",
+     "tags": [
+      "LK"
+     ],
+     "replacementEdge": false
+    }
+   ],
+   "coveredGoalIdsBefore": [
+    "6270e558-d657-5363-a6b2-e49a032a453b",
+    "91683676-01cf-5003-80fa-a04d043b4e61",
+    "4c919da9-157a-5a14-a725-f7343975c9ab",
+    "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+    "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+    "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+    "0693f68f-1bd4-50a9-ba2b-af95b1c949ee"
+   ],
+   "coveredGoalIdsNow": [
+    "6270e558-d657-5363-a6b2-e49a032a453b",
+    "91683676-01cf-5003-80fa-a04d043b4e61",
+    "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+    "709e688c-eb07-5f83-a506-82c9bfe0d89f"
+   ],
+   "goalsThatLeftTheClosure": [
+    {
+     "goalId": "549269d3-1aef-5c55-9640-ee2a8e2ee9a1",
+     "subject": "PHYSIK",
+     "title": "Polarisation und Schwingungsebene",
+     "description": "Die lernende Person kann lineare Polarisation von Licht anhand der festen Schwingungsrichtung des elektrischen Feldes beschreiben, die zugehörige Schwingungsebene kennzeichnen und einfache Anwendungen polarisierender Elemente erläutern.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+     "subject": "MATHEMATIK",
+     "title": "Funktionen als eindeutige Zuordnungen charakterisieren",
+     "description": "Die lernende Person kann Funktionen als Zuordnungen charakterisieren, bei denen jedem zulässigen Eingabewert genau ein Ausgabewert zugeordnet ist, und sie anhand dieser Eigenschaft von allgemeineren Zuordnungen abgrenzen.",
+     "tags": []
+    },
+    {
+     "goalId": "85157cf0-7f68-5aea-b375-0f9797008cc9",
+     "subject": "PHYSIK",
+     "title": "Interferenz in der Technik (ANC)",
+     "description": "Die lernende Person kann Active Noise Cancellation als gezielt erzeugte destruktive Interferenz erklären und seine Eignung als Lärmschutzmaßnahme anhand der physikalischen Wirkungsweise, Wirksamkeit und Grenzen bewerten.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+     "subject": "MATHEMATIK",
+     "title": "Sinus- und Kosinusfunktionen verstehen",
+     "description": "Die lernende Person kann erklären, wie Sinus- und Kosinusfunktionen als Koordinatenverläufe einer Kreisbewegung entstehen, ihre Graphen skizzieren sowie Amplitude und Nullstellen als charakteristische Merkmale benennen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8",
+     "subject": "PHYSIK",
+     "title": "Harmonische Wellen über ihre Kenngrößen beschreiben",
+     "description": "Die lernende Person kann bei einer fortschreitenden harmonischen Welle Frequenz und Wellenlänge als zeitliche beziehungsweise räumliche Periodizität deuten, die Phasengeschwindigkeit von der lokalen Schwingungsbewegung unterscheiden und den Zusammenhang $v = \\lambda \\cdot f$ begründen und nutzen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+     "subject": "MATHEMATIK",
+     "title": "Bogenmaß in periodischen Prozessen nutzen",
+     "description": "Die lernende Person kann das Bogenmaß als Winkelmaß in trigonometrischen Funktionstermen verwenden, zwischen Grad- und Bogenmaß wechseln und Bogenmaßangaben im Verlauf periodischer Prozesse deuten.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "d5772db3-120c-5c37-ab46-2336d02236b0",
+     "subject": "PHYSIK",
+     "title": "Stehende Wellen und Wellenlängenbestimmung",
+     "description": "Die lernende Person kann stehende Wellen im eindimensionalen Fall beschreiben und mithilfe von Reflexionsexperimenten Wellenlängen bestimmen, ohne Phasensprünge im Detail zu behandeln.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "d716a35e-e422-5aba-b39a-f2e22f1e1e74",
+     "subject": "PHYSIK",
+     "title": "Wellenphänomene: Brechung, Reflexion, Beugung",
+     "description": "Die lernende Person kann Reflexion, Brechung und Beugung anhand von Wellenfronten voneinander unterscheiden und ihre charakteristischen Veränderungen mithilfe des Huygens’schen Prinzips unter den jeweiligen Randbedingungen qualitativ erklären.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    }
+   ],
+   "closureSizeBefore": 141,
+   "closureSizeNow": 130
+  },
+  {
+   "taskId": "4daef009-6425-526a-8574-4fa75f28f946",
+   "title": "Radioaktivitaet, Zerfall und Strahlenschutz",
+   "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+   ],
+   "taskContent": "**Kontext:**\n\nEin Krankenhaus bewertet die Lagerung radioaktiver Praeparate. Dabei muessen Zerfall, Abschirmung und Strahlenschutz gemeinsam beurteilt werden.\n\n**Material 1 (Zerfall):**\n\n- Anfangsaktivitaet $A_0 = 320\\,kBq$\n- Halbwertszeit $T_{1/2} = 6.0\\,h$\n\n**Material 2 (Betriebszeit):**\n\n- Zeit seit Einlagerung: $t = 18.0\\,h$\n\n**Material 3 (Abschirmung):**\n\n- hinter einer Schutzplatte bleiben $18\\%$ der urspruenglichen Intensitaet uebrig\n- für den Arbeitsbereich gilt: unter $20\\%$ Restintensitaet ist die Abschirmung ausreichend\n\n**Aufgaben:**\n\n1. Berechnen Sie die Aktivitaet nach $18.0\\,h$. (8 BE)\n2. Bestimmen Sie, welcher Bruchteil der urspruenglichen Kerne dann noch nicht zerfallen ist. (6 BE)\n3. Beurteilen Sie mit Material 3, ob die Abschirmung ausreicht. (6 BE)\n4. Erläutern Sie zwei Strahlenschutzprinzipien, die neben der Abschirmung im klinischen Alltag wichtig sind. (10 BE)",
+   "solutionContent": "1. Nach drei Halbwertszeiten gilt $A = A_0 \\cdot (1/2)^3 = 320\\,kBq / 8 = 40\\,kBq$.  \n   **8 BE**\n\n2. Der unverfallene Kernanteil entspricht ebenfalls $(1/2)^3 = 1/8 = 12.5\\%$.  \n   **6 BE**\n\n3. Restintensitaet $18\\% < 20\\%$ -> die Abschirmung erfuellt das angegebene Kriterium.  \n   **6 BE**\n\n4. Wichtige Strahlenschutzprinzipien: Aufenthaltszeit verkleinern, Abstand vergrößern, gezielte Abschirmung, organisatorische Kontrolle und Dosisüberwachung.  \n   **10 BE**",
+   "scoring": {
+    "maxPoints": 30,
+    "passingPoints": 18,
+    "steps": [
+     {
+      "id": "s1",
+      "points": 8,
+      "description": "Aktivitaet über das Zerfallsgesetz berechnet"
+     },
+     {
+      "id": "s2",
+      "points": 6,
+      "description": "verbleibenden Kernanteil bestimmt"
+     },
+     {
+      "id": "s3",
+      "points": 6,
+      "description": "Abschirmkriterium bewertet"
+     },
+     {
+      "id": "s4",
+      "points": 10,
+      "description": "Strahlenschutzprinzipien fachlich erklärt"
+     }
+    ]
+   },
+   "removedEdges": [
+    {
+     "goalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+     "subject": "PHYSIK",
+     "title": "Zerfallsreihen analysieren",
+     "description": "Die lernende Person kann in einer vorgegebenen Zerfallsreihe die Änderungen von Massenzahl und Kernladungszahl bei den angegebenen Zerfallsarten prüfen und die Konsistenz der aufeinanderfolgenden Nuklide begründen.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 1–2 berechnen Aktivität und verbleibenden Kernanteil. Es gibt keine Nuklidfolge, deren Übergänge anhand von Massen- und Kernladungszahl zu prüfen wären.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 1–2 verlangen Aktivität und Restkernanteil. Keine Zerfallsreihe, Änderung von Massen- oder Kernladungszahl oder Nuklidkonsistenz wird geprüft."
+    },
+    {
+     "goalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+     "subject": "PHYSIK",
+     "title": "Kernenergieoptionen mit physikalischen Kriterien bewerten",
+     "description": "Die lernende Person kann Optionen der Kernenergienutzung mit physikalischen Kriterien und Unsicherheiten strukturiert bewerten.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 3–4 bewerten Abschirmung und Schutz bei der Lagerung eines Klinikpräparats. Keine Teilaufgabe verlangt einen Vergleich von Optionen der Kernenergienutzung.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Keine Teilaufgabe vergleicht oder bewertet Optionen der Kernenergienutzung. Gegenstand sind radioaktiver Zerfall und Strahlenschutz im Krankenhaus."
+    }
+   ],
+   "requiresNow": [
+    {
+     "goalId": "e6a50c74-c922-508c-aa27-07bac2566955",
+     "subject": "PHYSIK",
+     "title": "Strahlendosis und Schutz",
+     "description": "Die lernende Person kann Energiedosis, Äquivalentdosis und effektive Dosis unterscheiden, die zur Fragestellung passende Dosisgröße unter benannten Modellannahmen aus gegebenen Daten bestimmen und die Wirksamkeit einer Abschirmung unter sonst vergleichbaren Expositionsbedingungen anhand der Dosisreduktion beurteilen.",
+     "tags": [
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+     "subject": "PHYSIK",
+     "title": "Strahlungsrisiken mit physikalischen Größen beurteilen",
+     "description": "Die lernende Person kann Strahlungsrisiken fachlich beurteilen, indem sie Aktivität als Quellenkenngröße von einer zur Fragestellung passenden Dosisgröße unterscheidet, die Energiedeposition pro Masseneinheit oder eine daraus abgeleitete strahlenschutzbezogene Gewichtung beschreibt, und dabei je nach Expositionssituation Strahlungsart, Expositionsdauer, Geometrie und Abstand, Abschirmung sowie Unsicherheit berücksichtigt.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    }
+   ],
+   "coveredGoalIdsBefore": [
+    "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+    "a12fddce-0215-58d9-bd91-21be8a960d25",
+    "3b50255a-6b01-578b-8f5c-4383536a3221",
+    "e6a50c74-c922-508c-aa27-07bac2566955",
+    "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+    "7e719cc2-0866-5267-a252-e7e7ac0d03f1"
+   ],
+   "coveredGoalIdsNow": [
+    "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+    "a12fddce-0215-58d9-bd91-21be8a960d25",
+    "e6a50c74-c922-508c-aa27-07bac2566955",
+    "bb5c5eab-2fc1-5336-b8cf-14d147695487"
+   ],
+   "goalsThatLeftTheClosure": [
+    {
+     "goalId": "50877233-7abf-54df-b347-6d3224678fc9",
+     "subject": "PHYSIK",
+     "title": "Kernspaltung und Kernfusion qualitativ beschreiben",
+     "description": "Die lernende Person kann Kernspaltung und Kernfusion anhand der Ausgangskerne, der Reaktionsprodukte und der erforderlichen Bedingungen qualitativ vergleichen sowie heutige Kernkraftwerke der Kernspaltung und Sterne der Kernfusion begründet zuordnen.",
+     "tags": [
+      "GK",
+      "LK",
+      "SekI"
+     ]
+    },
+    {
+     "goalId": "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+     "subject": "PHYSIK",
+     "title": "Energiefreisetzung bei Kernreaktionen mit Masse-Energie-Äquivalenz erklären",
+     "description": "Die lernende Person kann die Energiefreisetzung beim Alpha-Zerfall und bei einfachen Kernreaktionen qualitativ aus der Differenz der Ruhemassensummen vor und nach dem Prozess mithilfe der Masse-Energie-Äquivalenz erklären.",
+     "tags": [
+      "GK",
+      "LK",
+      "SekI"
+     ]
+    },
+    {
+     "goalId": "979e0d0d-8933-4ace-814f-f28060ad280f",
+     "subject": "PHYSIK",
+     "title": "Anwendungen und Risiken radioaktiver Strahlung beurteilen",
+     "description": "Die lernende Person kann bei einem konkreten Einsatz ionisierender Strahlung oder radioaktiver Stoffe in Medizin, Materialprüfung oder Kerntechnik Nutzen, Strahlenrisiken und Schutzmaßnahmen anhand physikalischer Wirkungen, Einsatzbedingungen und benannter Bewertungskriterien qualitativ abwägen.",
+     "tags": [
+      "GK",
+      "LK",
+      "SekI"
+     ]
+    }
+   ],
+   "closureSizeBefore": 64,
+   "closureSizeNow": 59
+  },
+  {
+   "taskId": "72649cf5-893c-5f03-88bd-a2497171d434",
+   "title": "Energie, Impuls und Stöße",
+   "tags": [
+    "GK",
+    "Practice",
+    "Assessment"
+   ],
+   "taskContent": "**Kontext:**\n\nSie arbeiten in einem kommunalen Crash- und Sicherheitszentrum. Stoßprozesse, Impulsübertragung und Belastungen von Fahrzeuginsassen sollen quantitativ bewertet werden, um Schutzmaßnahmen physikalisch zu begründen.\n\nAlle Materialien gehören zu derselben Sicherheitsanalyse: Material 1 bildet den Modellstoß ab, Material 2 die Fahrzeugsimulation und Material 3 die Belastung einer Person mit und ohne Rückhaltesystem.\n\n**Material 1 (Stoß auf Luftkissenbahn):**\n\n- Wagen 1: $m_1=0.60\\,\\mathrm{kg}$, $v_1=2.5\\,\\mathrm{m/s}$\n- Wagen 2: $m_2=0.90\\,\\mathrm{kg}$, $v_2=0$\n- Beide Wagen koppeln nach dem Stoß (vollständig inelastisch).\n- Stoßmodell: zentraler eindimensionaler Stoß, äußere Kräfte während der Stoßdauer vernachlässigbar.\n\n**Material 2 (Crash-Simulation):**\n\n- Fahrzeugmasse: $m=1200\\,\\mathrm{kg}$\n- Geschwindigkeit vor dem Aufprall: $v_0=50\\,\\mathrm{km/h}$\n- Variante A: Abbremszeit $\\Delta t_A=0.12\\,\\mathrm{s}$\n- Variante B: Abbremszeit $\\Delta t_B=0.06\\,\\mathrm{s}$\n- In beiden Varianten wird das Fahrzeug bis zum Stillstand abgebremst ($v_{\\mathrm{end}}=0$).\n\n**Material 3 (Rückhaltesystem):**\n\n- Masse einer Person: $m_P=75\\,\\mathrm{kg}$\n- Relativgeschwindigkeit vor dem Abbremsen: $v_P=13.9\\,\\mathrm{m/s}$\n- ohne Airbag/Gurtstraffer: $\\Delta t_S=0.040\\,\\mathrm{s}$\n- mit Airbag/Gurtstraffer: $\\Delta t_A=0.18\\,\\mathrm{s}$\n- In beiden Varianten wird die Person relativ zum Fahrzeuginnenraum bis zum Stillstand abgebremst ($v_{\\mathrm{end}}=0$).\n\n**Aufgaben:**\n\n1. Berechnen Sie die gemeinsame Geschwindigkeit direkt nach dem Stoß (Material 1). (6 BE)\n2. Vergleichen Sie die kinetische Energie vor und nach dem Stoß. Bestimmen Sie den Energieverlust. (7 BE)\n3. Berechnen Sie für Material 2 die mittlere Aufprallkraft in Variante A und B. (6 BE)\n4. Berechnen Sie mit Material 3 die mittlere Kraft auf die Person in beiden Varianten und bewerten Sie den Sicherheitsgewinn. (6 BE)",
+   "solutionContent": "1. Impulserhaltung beim vollständig inelastischen Stoß:\n\n$$\nv' = \\frac{m_1 v_1 + m_2 v_2}{m_1+m_2}\n=\\frac{0.60\\cdot 2.5+0}{1.50}=1.0\\,\\mathrm{m/s}\n$$\n\n**6 BE**\n\n2. Kinetische Energie vor dem Stoß:\n\n$$\nE_{\\mathrm{kin,vor}}=\\frac12 m_1 v_1^2=\\frac12\\cdot 0.60\\cdot 2.5^2=1.875\\,\\mathrm{J}\n$$\n\nKinetische Energie nach dem Stoß:\n\n$$\nE_{\\mathrm{kin,nach}}=\\frac12 (m_1+m_2) v'^2=\\frac12\\cdot 1.50\\cdot 1.0^2=0.75\\,\\mathrm{J}\n$$\n\nEnergieverlust:\n\n$$\n\\Delta E=E_{\\mathrm{kin,vor}}-E_{\\mathrm{kin,nach}}=1.125\\,\\mathrm{J}\n$$\n\nDas entspricht ca. $60\\,\\%$ Verlust.\n\n**7 BE**\n\n3. Umrechnung: $v_0=50\\,\\mathrm{km/h}=13.89\\,\\mathrm{m/s}$.\n\nMit\n\n$$\n\\bar F = \\frac{m\\,\\Delta v}{\\Delta t}\n$$\n\nfolgt:\n\n$$\n\\bar F_A=\\frac{1200\\cdot 13.89}{0.12}=1.39\\cdot 10^5\\,\\mathrm{N}\n$$\n\n$$\n\\bar F_B=\\frac{1200\\cdot 13.89}{0.06}=2.78\\cdot 10^5\\,\\mathrm{N}\n$$\n\n**6 BE**\n\n4. Für die Person gilt analog:\n\n$$\n\\bar F_S=\\frac{75\\cdot 13.9}{0.040}=2.61\\cdot 10^4\\,\\mathrm{N}\n$$\n\n$$\n\\bar F_A=\\frac{75\\cdot 13.9}{0.18}=5.79\\cdot 10^3\\,\\mathrm{N}\n$$\n\nDie mittlere Kraft sinkt um etwa den Faktor $4.5$. Längere Abbremszeit durch Airbag/Gurtstraffer reduziert die Belastung deutlich.\n\n**6 BE**",
+   "scoring": {
+    "maxPoints": 25,
+    "passingPoints": 15,
+    "steps": [
+     {
+      "id": "s1",
+      "points": 6,
+      "description": "Stoßgeschwindigkeit mit Impulserhaltung korrekt bestimmt"
+     },
+     {
+      "id": "s2",
+      "points": 7,
+      "description": "Energiebilanz vor und nach dem Stoß korrekt erstellt"
+     },
+     {
+      "id": "s3",
+      "points": 6,
+      "description": "Mittlere Kräfte in der Crash-Simulation korrekt berechnet"
+     },
+     {
+      "id": "s4",
+      "points": 6,
+      "description": "Personenbelastung berechnet und Sicherheitsgewinn fachlich bewertet"
+     }
+    ]
+   },
+   "removedEdges": [
+    {
+     "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+     "subject": "PHYSIK",
+     "title": "Elastische Stöße im Schwerpunktsystem analysieren",
+     "description": "Die lernende Person kann elastische Stöße im Schwerpunktsystem analysieren, Relativgeschwindigkeiten vor und nach dem Stoß verknüpfen und Ergebnisse ins Laborsystem zurücktransformieren.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 1–2 behandeln einen vollständig inelastischen Stoß, Nr. 3–4 das Abbremsen. Kein Teil verlangt einen elastischen Stoß im Schwerpunktsystem oder die Rücktransformation ins Laborsystem.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 1–2 behandeln einen vollständig inelastischen Stoß; Nr. 3–4 Bremskräfte. Kein elastischer Stoß und keine Transformation ins oder aus dem Schwerpunktsystem."
+    }
+   ],
+   "requiresNow": [
+    {
+     "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+     "subject": "PHYSIK",
+     "title": "Inelastische Stöße",
+     "description": "Die lernende Person kann inelastische Stöße in einer Dimension mithilfe der Impulserhaltung analysieren und Energieumwandlungen qualitativ beschreiben.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+     "subject": "PHYSIK",
+     "title": "Kinetische Energie",
+     "description": "Die lernende Person kann die kinetische Energie $E_\\mathrm{k}=\\frac{1}{2}mv^2$ berechnen und die Abhängigkeit von Masse und Geschwindigkeit erläutern.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": true
+    },
+    {
+     "goalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+     "subject": "PHYSIK",
+     "title": "Kraftstoß",
+     "description": "Die lernende Person kann den Kraftstoß als über die Einwirkdauer aufsummierte Wirkung der resultierenden äußeren Kraft beschreiben, ihn in einer gewählten Richtung als vorzeichenbehaftete Fläche unter einem Kraft-Zeit-Diagramm und bei konstanter Kraft als Produkt aus Kraft und Einwirkdauer bestimmen sowie mit der Impulsänderung verknüpfen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    }
+   ],
+   "coveredGoalIdsBefore": [
+    "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+    "839ecc8f-3a60-418b-bc92-64bfeef33824",
+    "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+    "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+    "e790de73-f8e5-4027-bc05-9f12a0e8c9cb"
+   ],
+   "coveredGoalIdsNow": [
+    "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+    "839ecc8f-3a60-418b-bc92-64bfeef33824",
+    "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+    "e790de73-f8e5-4027-bc05-9f12a0e8c9cb"
+   ],
+   "goalsThatLeftTheClosure": [
+    {
+     "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+     "subject": "PHYSIK",
+     "title": "Elastische Stöße",
+     "description": "Die lernende Person kann elastische Stöße in einer Dimension mithilfe von Impuls- und kinetischer Energieerhaltung analysieren und sie fachlich von inelastischen Stößen abgrenzen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    }
+   ],
+   "closureSizeBefore": 92,
+   "closureSizeNow": 90
+  },
+  {
+   "taskId": "ab2b9c0f-db98-5d20-adee-e46eafe037b4",
+   "title": "Interferenz, stehende Wellen und Musikinstrumente",
+   "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+   ],
+   "taskContent": "**Kontext:**\n\nEin Akustiklabor stimmt ein neues Musikinstrument ab. Dabei werden Interferenz, stehende Wellen und Resonanzbedingungen gemeinsam genutzt.\n\n**Material 1 (Saite):**\n\n- Saitenlaenge $L = 0.65\\,m$\n- Grundfrequenz $f_1 = 262\\,Hz$\n\n**Material 2 (Doppelquellen):**\n\n- Frequenz $f = 850\\,Hz$\n- Ausbreitungsgeschwindigkeit in Luft $c = 340\\,m/s$\n- Wegdifferenz an einem Punkt $P$: $\\Delta s = 0.20\\,m$\n\n**Material 3 (Resonator):**\n\n- ein offenes Rohr hat die Laenge $0.50\\,m$\n- gesucht ist die Grundfrequenz\n\n**Aufgaben:**\n\n1. Bestimmen Sie für Material 1 die Ausbreitungsgeschwindigkeit auf der Saite. (7 BE)\n2. Berechnen Sie für Material 2 die Wellenlaenge und entscheiden Sie, ob am Punkt $P$ ein Maximum oder Minimum der Interferenz vorliegt. (9 BE)\n3. Bestimmen Sie für Material 3 die Grundfrequenz des offenen Rohres. (7 BE)\n4. Erläutern Sie den Zusammenhang zwischen stehenden Wellen, Eigenfrequenzen und Klangcharakter eines Instruments. (7 BE)",
+   "solutionContent": "1. Für die Grundschwingung gilt $\\lambda_1 = 2L = 1.30\\,m$.  \n   Daher $v = f_1 \\lambda_1 = 262 \\cdot 1.30 \\approx 341\\,m/s$.  \n   **7 BE**\n\n2. $\\lambda = c/f = 340 / 850 = 0.40\\,m$.  \n   Wegdifferenz: $\\Delta s = 0.20\\,m = \\lambda/2$.  \n   Das entspricht destruktiver Interferenz -> Minimum.  \n   **9 BE**\n\n3. Offenes Rohr, Grundschwingung: $\\lambda_1 = 2L = 1.0\\,m$.  \n   $f_1 = c/\\lambda_1 = 340\\,Hz$.  \n   **7 BE**\n\n4. Stehende Wellen entstehen bei Resonanzbedingungen; nur bestimmte Eigenfrequenzen passen zur Geometrie des Systems.  \n   Diese Eigenfrequenzen bestimmen Obertonstruktur und damit den Klangcharakter.  \n   **7 BE**",
+   "scoring": {
+    "maxPoints": 30,
+    "passingPoints": 18,
+    "steps": [
+     {
+      "id": "s1",
+      "points": 7,
+      "description": "Wellengeschwindigkeit auf der Saite bestimmt"
+     },
+     {
+      "id": "s2",
+      "points": 9,
+      "description": "Interferenzlage über Wellenlaenge und Wegdifferenz entschieden"
+     },
+     {
+      "id": "s3",
+      "points": 7,
+      "description": "Grundfrequenz des offenen Rohres berechnet"
+     },
+     {
+      "id": "s4",
+      "points": 7,
+      "description": "Zusammenhang von Resonanz, Eigenfrequenz und Klang erklärt"
+     }
+    ]
+   },
+   "removedEdges": [
+    {
+     "goalId": "215f5558-562c-5686-b649-931f324c7983",
+     "subject": "PHYSIK",
+     "title": "Phasensprünge bei Reflexion",
+     "description": "Die lernende Person kann erklären und mathematisch beschreiben, warum eine eindimensionale Auslenkungswelle bei der Reflexion am festen Ende einen Phasensprung von π und am losen Ende keinen Phasensprung erfährt.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 2 prüft die Wegdifferenz zweier Quellen. Für Nr. 1 und 3 reicht λ₁ = 2L. Kein Schritt fordert die Erklärung oder mathematische Beschreibung des Phasensprungs am festen und losen Ende.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 2 bestimmt die Interferenzlage aus dem Gangunterschied. Keine Teilaufgabe verlangt Phasensprünge bei Reflexion am festen oder losen Ende."
+    },
+    {
+     "goalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+     "subject": "PHYSIK",
+     "title": "Wellenpakete",
+     "description": "Die lernende Person kann bei einem schmalbandigen Wellenpaket die Gruppengeschwindigkeit als Geschwindigkeit seiner Hüllkurve deuten und erklären, wie frequenzabhängige Ausbreitung (Dispersion) seine Form und Breite verändert.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 1–4 prüfen Saiten- und Rohrmoden, Zwei-Quellen-Interferenz und Klang. Weder die Bewegung einer Hüllkurve noch ihre dispersive Verbreiterung kommt vor.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Keine Teilaufgabe behandelt Wellenpakete, Hüllkurven, Gruppengeschwindigkeit oder die durch Dispersion verursachte Formveränderung."
+    }
+   ],
+   "requiresNow": [
+    {
+     "goalId": "0d2a4690-d891-503b-96f4-42c2de48fd8b",
+     "subject": "PHYSIK",
+     "title": "Physik der Musikinstrumente",
+     "description": "Die lernende Person kann erklären, wie die Randbedingungen die möglichen stehenden Wellenmoden in Saiten und Luftsäulen festlegen und dadurch die möglichen Töne bestimmen, und den Zusammenhang zwischen Instrumentenlänge, möglichen Wellenlängen und Frequenzen qualitativ ableiten.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8",
+     "subject": "PHYSIK",
+     "title": "Harmonische Wellen über ihre Kenngrößen beschreiben",
+     "description": "Die lernende Person kann bei einer fortschreitenden harmonischen Welle Frequenz und Wellenlänge als zeitliche beziehungsweise räumliche Periodizität deuten, die Phasengeschwindigkeit von der lokalen Schwingungsbewegung unterscheiden und den Zusammenhang $v = \\lambda \\cdot f$ begründen und nutzen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": true
+    }
+   ],
+   "coveredGoalIdsBefore": [
+    "d5772db3-120c-5c37-ab46-2336d02236b0",
+    "0d2a4690-d891-503b-96f4-42c2de48fd8b",
+    "215f5558-562c-5686-b649-931f324c7983",
+    "1c430e0a-b63e-5729-8715-a96a5a68740f"
+   ],
+   "coveredGoalIdsNow": [
+    "d5772db3-120c-5c37-ab46-2336d02236b0",
+    "0d2a4690-d891-503b-96f4-42c2de48fd8b"
+   ],
+   "goalsThatLeftTheClosure": [
+    {
+     "goalId": "02013455-72a0-5213-9509-ed77f7ede62b",
+     "subject": "MATHEMATIK",
+     "title": "Brüche mit geeigneten Strategien vergleichen",
+     "description": "Die lernende Person kann Brüche mithilfe gemeinsamer Nenner oder Zähler, geeigneter Bezugsbrüche oder wertgleicher Darstellungen vergleichen, die jeweils passende Strategie auswählen und die Ordnung begründen.",
+     "tags": []
+    },
+    {
+     "goalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+     "subject": "MATHEMATIK",
+     "title": "Positive und negative Zahlen an der Zahlengeraden veranschaulichen",
+     "description": "Die lernende Person kann positive und negative Zahlen auf einer passend skalierten Zahlengeraden verorten, ihre Lage relativ zu 0 deuten und Zahlen anhand der Links-rechts-Ordnung begründet vergleichen.",
+     "tags": []
+    },
+    {
+     "goalId": "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+     "subject": "MATHEMATIK",
+     "title": "Ableitungen von Sinus und Kosinus grafisch begründen",
+     "description": "Die lernende Person kann aus dem Verlauf der Sinus- und Kosinusgraphen die Ableitungsfunktionen durch grafisches Differenzieren begründen und die Vorzeichen- und Extremstellenzusammenhänge erklären.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "26f668a0-6425-5466-9cf7-6295dd189005",
+     "subject": "MATHEMATIK",
+     "title": "Potenzen mit rationalen Basen und negativen Exponenten deuten und berechnen",
+     "description": "Die lernende Person kann Potenzen mit rationalen Basen berechnen, negative ganzzahlige Exponenten als Kehrwertschreibweisen deuten und Darstellungen sehr kleiner Größen mit negativen Zehnerpotenzen in Sachzusammenhängen interpretieren.",
+     "tags": []
+    },
+    {
+     "goalId": "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5",
+     "subject": "MATHEMATIK",
+     "title": "Einfache Wurzelterme vollständig radizieren und mit Beträgen vereinfachen",
+     "description": "Die lernende Person kann einfache vollständig radizierbare Wurzelterme vereinfachen und bei Variablen die entstehenden Beträge korrekt verwenden.",
+     "tags": []
+    },
+    {
+     "goalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+     "subject": "MATHEMATIK",
+     "title": "Terme im Bereich rationaler Zahlen äquivalent umformen",
+     "description": "Die lernende Person kann Terme mit rationalen Zahlen und Variablen mithilfe von Rechengesetzen so umformen, dass sie für alle zulässigen Variablenwerte denselben Termwert haben, und dies nachvollziehbar begründen.",
+     "tags": []
+    },
+    {
+     "goalId": "339a7bf5-f1df-5d5a-9ec4-41f471f0c111",
+     "subject": "MATHEMATIK",
+     "title": "Brüche erweitern und kürzen",
+     "description": "Die lernende Person kann Zähler und Nenner mit demselben positiven ganzen Faktor multiplizieren oder durch denselben gemeinsamen Teiler dividieren, so wertgleiche Brüche erzeugen und begründen, warum der Bruchwert erhalten bleibt.",
+     "tags": []
+    },
+    {
+     "goalId": "3401d95d-2191-5929-ac78-4de51d71a6be",
+     "subject": "MATHEMATIK",
+     "title": "Ableitungen von Sinus- und Kosinusfunktionen anwenden",
+     "description": "Die lernende Person kann die Ableitungsregeln für Sinus und Kosinus anwenden, um bei Funktionen der Form $f(x)=a\\cdot\\sin(x)+d$ beziehungsweise $f(x)=a\\cdot\\cos(x)+d$ die Ableitungsfunktion und an vorgegebenen Stellen die Tangentensteigung zu bestimmen sowie die Ergebnisse am Graphen zu überprüfen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "3e4032bd-4d8c-4e72-bfdd-64a34df053c9",
+     "subject": "MATHEMATIK",
+     "title": "Scheitelpunkte quadratischer Funktionen bestimmen",
+     "description": "Die lernende Person kann aus quadratischen Termen den Scheitelpunkt ermitteln, zwischen Normal- und Scheitelpunktform wechseln und den zugehörigen Graphen skizzieren.",
+     "tags": []
+    },
+    {
+     "goalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+     "subject": "MATHEMATIK",
+     "title": "Betrag einer Zahl angeben",
+     "description": "Die lernende Person kann den Betrag einer Zahl bestimmen und ihn als Abstand der Zahl von 0 auf der Zahlengeraden deuten.",
+     "tags": []
+    },
+    {
+     "goalId": "58d2f963-4fb9-550d-a832-f5ac60808900",
+     "subject": "MATHEMATIK",
+     "title": "Transformierte Sinus- und Kosinusfunktionen mit der Kettenregel ableiten",
+     "description": "Die lernende Person kann Funktionen der Form $f(x)=a\\cdot\\sin(b\\cdot(x-c))+d$ beziehungsweise $f(x)=a\\cdot\\cos(b\\cdot(x-c))+d$ mit der Kettenregel ableiten und die Bedeutung der inneren linearen Transformation für die Ableitung erklären.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+     "subject": "MATHEMATIK",
+     "title": "Variablen in Sachsituationen einführen und deuten",
+     "description": "Die lernende Person kann in Sachsituationen passende Variablen festlegen, ihre Bedeutung erklären und einfache Abhängigkeiten mit Variablen sprachlich und symbolisch beschreiben.",
+     "tags": []
+    },
+    {
+     "goalId": "5bced7dc-6557-4af1-9e70-d87f850d3b7f",
+     "subject": "MATHEMATIK",
+     "title": "Parameter quadratischer Funktionen in Scheitelpunktform deuten",
+     "description": "Die lernende Person kann bei quadratischen Funktionen der Form f(x) = a(x + d)^2 + e mit a ≠ 0 die Wirkung von a, d und e auf Scheitelpunktlage, Symmetrieachse, Öffnungsrichtung und Streckung oder Stauchung der Parabel beschreiben und an Term und Graph begründen.",
+     "tags": []
+    },
+    {
+     "goalId": "6596405a-9728-41df-9163-53670ec2a937",
+     "subject": "MATHEMATIK",
+     "title": "Potenzgesetze mit ganzzahligen Exponenten anwenden",
+     "description": "Die lernende Person kann Rechengesetze für Potenzen mit ganzzahligen Exponenten plausibel machen und sie in einfachen algebraischen Situationen sicher anwenden.",
+     "tags": []
+    },
+    {
+     "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+     "subject": "MATHEMATIK",
+     "title": "Ableitungsbegriff aus mittleren und momentanen Änderungsraten entwickeln",
+     "description": "Die lernende Person kann mittlere Änderungsraten als Differenzenquotienten bestimmen, als Sekantensteigungen deuten und daraus den Übergang zur momentanen Änderungsrate als Tangentensteigung motivieren.",
+     "tags": []
+    },
+    {
+     "goalId": "7bff61c1-1a69-4991-97de-0cff764f507e",
+     "subject": "MATHEMATIK",
+     "title": "Darstellungsformen quadratischer Funktionen situationsgerecht nutzen",
+     "description": "Die lernende Person kann allgemeine Form, Scheitelpunktform und Nullstellenform quadratischer Funktionen unterscheiden, ihre jeweiligen Vorteile erklären und in passenden Situationen gezielt verwenden.",
+     "tags": []
+    },
+    {
+     "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+     "subject": "MATHEMATIK",
+     "title": "Funktionen als eindeutige Zuordnungen charakterisieren",
+     "description": "Die lernende Person kann Funktionen als Zuordnungen charakterisieren, bei denen jedem zulässigen Eingabewert genau ein Ausgabewert zugeordnet ist, und sie anhand dieser Eigenschaft von allgemeineren Zuordnungen abgrenzen.",
+     "tags": []
+    },
+    {
+     "goalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+     "subject": "MATHEMATIK",
+     "title": "Ableitungen elementarer Funktionen berechnen",
+     "description": "Die lernende Person kann bei ganzrationalen Funktionen bis Grad 3 sowie einfachen Exponential- und Potenzfunktionen aus dem Aufbau des Funktionsterms die passende Ableitungsregel auswählen und damit die Ableitung schrittweise berechnen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+     "subject": "MATHEMATIK",
+     "title": "Bogenmass am Einheitskreis veranschaulichen und sicher zwischen Grad- und Bogenmass wechseln",
+     "description": "Die lernende Person kann das Bogenmass als alternative Beschreibung von Winkelgrößen am Einheitskreis veranschaulichen und sicher zwischen Gradmass und Bogenmass wechseln.",
+     "tags": []
+    },
+    {
+     "goalId": "9023226b-fc17-412b-807c-2bb45cd551d5",
+     "subject": "MATHEMATIK",
+     "title": "Quadratische Gleichungen lösen",
+     "description": "Die lernende Person kann gegebene quadratische Gleichungen mit einem zur Form passenden rechnerischen Verfahren einschließlich der Lösungsformel lösen, grafische Lösungen bei Bedarf näherungsweise bestimmen, die Fälle null, eine oder zwei reelle Lösungen begründen und Ergebnisse durch Einsetzen sowie eine geeignete Skizze überprüfen.",
+     "tags": []
+    },
+    {
+     "goalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+     "subject": "MATHEMATIK",
+     "title": "Grundlegende Ableitungsregeln auf elementare Funktionsterme anwenden",
+     "description": "Die lernende Person kann Faktorregel, Summenregel und Potenzregel auf einfache Funktionsterme anwenden und die einzelnen Ableitungsschritte fachsprachlich nachvollziehbar darstellen.",
+     "tags": []
+    },
+    {
+     "goalId": "a1c79897-6ded-57f8-bee1-2d365a5083c9",
+     "subject": "MATHEMATIK",
+     "title": "Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen",
+     "description": "Die lernende Person kann aus Scheitelpunkt und Öffnungsrichtung des Graphen einer quadratischen Funktion den Extremwert, die Wertemenge und die Intervalle des Steigens und Fallens bestimmen.",
+     "tags": []
+    },
+    {
+     "goalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+     "subject": "MATHEMATIK",
+     "title": "Funktionswerte aus Graphen ablesen",
+     "description": "Die lernende Person kann aus Graphen zu gegebenen x-Werten die zugehörigen Funktionswerte sowie zu gegebenen Funktionswerten die zugehörigen x-Werte ablesen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+     "subject": "MATHEMATIK",
+     "title": "Mittlere Änderungsrate berechnen und deuten",
+     "description": "Die lernende Person kann mittlere Änderungsraten als Differenzenquotienten berechnen und im Kontext von Sachsituationen (z. B. Durchschnittsgeschwindigkeit) deuten.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+     "subject": "MATHEMATIK",
+     "title": "Grenzwerte des Differenzenquotienten bestimmen",
+     "description": "Die lernende Person kann Grenzwerte des Differenzenquotienten mit der h-Methode (h → 0) tabellarisch oder numerisch bestimmen und den Übergang von der Sekante zur Tangente begründen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+     "subject": "MATHEMATIK",
+     "title": "Sinus- und Kosinusfunktionen verstehen",
+     "description": "Die lernende Person kann erklären, wie Sinus- und Kosinusfunktionen als Koordinatenverläufe einer Kreisbewegung entstehen, ihre Graphen skizzieren sowie Amplitude und Nullstellen als charakteristische Merkmale benennen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+     "subject": "MATHEMATIK",
+     "title": "Variablen in Termen, Gleichungen und Formeln verwenden und deuten",
+     "description": "Die lernende Person kann Variablen in Termen, Gleichungen und Formeln als Unbekannte, Veränderliche oder Parameter verwenden, ihre jeweilige Rolle fachsprachlich erklären und passenden Situationen zuordnen.",
+     "tags": []
+    },
+    {
+     "goalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+     "subject": "MATHEMATIK",
+     "title": "Bogenmaß in periodischen Prozessen nutzen",
+     "description": "Die lernende Person kann das Bogenmaß als Winkelmaß in trigonometrischen Funktionstermen verwenden, zwischen Grad- und Bogenmaß wechseln und Bogenmaßangaben im Verlauf periodischer Prozesse deuten.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+     "subject": "MATHEMATIK",
+     "title": "Potenzen mit natürlichen Exponenten deuten und berechnen",
+     "description": "Die lernende Person kann bei Potenzen a^n mit ganzzahliger Basis a und natürlichem Exponenten n ≥ 1 Basis und Exponent unterscheiden, a^n als Produkt aus n gleichen Faktoren deuten, den Wert berechnen und das Ergebnis an der Faktorstruktur prüfen.",
+     "tags": []
+    },
+    {
+     "goalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+     "subject": "MATHEMATIK",
+     "title": "Ableitungen von Sinus- und Kosinusfunktionen herleiten",
+     "description": "Die lernende Person kann im Bogenmaß die Ableitungsregeln $(\\sin x)^{\\prime}=\\cos x$ und $(\\cos x)^{\\prime}=-\\sin x$ mithilfe geometrischer Argumente oder Grenzwertüberlegungen herleiten und insbesondere das Minuszeichen der Kosinusableitung begründen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+     "subject": "MATHEMATIK",
+     "title": "Quadratische Terme mit binomischen Formeln umformen",
+     "description": "Die lernende Person kann binomische Formeln anwenden und quadratische Terme so umformen oder faktorisieren, dass Ausdrucksformen gezielt verglichen werden können.",
+     "tags": []
+    },
+    {
+     "goalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+     "subject": "MATHEMATIK",
+     "title": "Große Zahlen mit Zehnerpotenzen darstellen und deuten",
+     "description": "Die lernende Person kann große natürliche Zahlen mithilfe der Stellenwertstruktur zwischen Dezimalschreibweise und Darstellungen durch Zehnerpotenzen mit nichtnegativen Exponenten wechseln, ihre Größenordnung am Exponenten der größten Zehnerpotenz deuten, die die Zahl nicht überschreitet, und die Darstellung in einfachen Sachzusammenhängen auf Plausibilität prüfen.",
+     "tags": []
+    },
+    {
+     "goalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+     "subject": "MATHEMATIK",
+     "title": "Parameter periodischer Funktionen deuten",
+     "description": "Die lernende Person kann Amplitude, Periodenlänge, Phasenverschiebung und vertikale Verschiebung interpretieren und entsprechende Parameter in Termen $y = a \\cdot \\sin(bx+c)+d$ bestimmen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+     "subject": "MATHEMATIK",
+     "title": "Dichtheit der rationalen Zahlen erläutern",
+     "description": "Die lernende Person kann erläutern, dass zwischen zwei verschiedenen rationalen Zahlen stets weitere rationale Zahlen liegen, durch wiederholte Mittelwertbildung beliebig viele davon konstruieren und damit die Dichtheit begründen.",
+     "tags": []
+    },
+    {
+     "goalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+     "subject": "MATHEMATIK",
+     "title": "Charakteristische Punkte trigonometrischer Funktionen mit Symmetrie bestimmen",
+     "description": "Die lernende Person kann bei Sinus- und Kosinusfunktionen Nullstellen, Extrempunkte und Wendepunkte ohne Differenzialrechnung aus Periodizität, Amplitude, Verschiebungen und Symmetrieargumenten bestimmen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+     "subject": "MATHEMATIK",
+     "title": "Terme mit Variablen lesen und deuten",
+     "description": "Die lernende Person kann Terme mit Variablen lesen, ihre Bestandteile und Rechenstruktur benennen und ihre Bedeutung in einfachen Kontexten erklären.",
+     "tags": []
+    },
+    {
+     "goalId": "f6b13b8e-1ecd-5420-905d-21290aa996a6",
+     "subject": "MATHEMATIK",
+     "title": "Rationale Zahlen an der Zahlengeraden darstellen und ordnen",
+     "description": "Die lernende Person kann positive und negative nicht ganze rationale Zahlen, insbesondere Bruch- und Dezimalzahlen, auf einer passend skalierten Zahlengeraden darstellen, begründet ordnen und wertgleiche Darstellungen demselben Punkt zuordnen.",
+     "tags": []
+    },
+    {
+     "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+     "subject": "MATHEMATIK",
+     "title": "Quadratwurzeln definieren und schätzen",
+     "description": "Die lernende Person kann die Quadratwurzel einer nichtnegativen Zahl als die nichtnegative Zahl erklären, deren Quadrat die Ausgangszahl ergibt, und Quadratwurzeln aus Quadratzahlen exakt sowie andere Quadratwurzeln näherungsweise bestimmen.",
+     "tags": []
+    },
+    {
+     "goalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+     "subject": "MATHEMATIK",
+     "title": "Sachsituationen in Terme mit Variablen übersetzen",
+     "description": "Die lernende Person kann zu einfachen Sachsituationen passende Terme mit Variablen aufstellen und die Bedeutung der verwendeten Variablen im Kontext erklären.",
+     "tags": []
+    }
+   ],
+   "closureSizeBefore": 122,
+   "closureSizeNow": 81
+  },
+  {
+   "taskId": "b585ff81-6332-5d11-ae63-ee6a9928c00d",
+   "title": "Quantenobjekte, Unbestimmtheit und Messproblem",
+   "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+   ],
+   "taskContent": "**Kontext:**\n\nEin Forschungskurs plant eine Ausstellung zu modernen Quantenbildern. Im Zentrum stehen Potenzialtopf, Wahrscheinlichkeitsdeutung und die Grenze klassischer Vorstellungsmodelle.\n\n**Material 1 (Teilchen im Kasten):**\n\n- Kaestenlaenge $L = 0.50\\,nm$\n- für den unendlichen Potenzialtopf gilt $E_n = n^2 h^2 /(8 m_e L^2)$\n- nutzen Sie $h = 6.626\\cdot 10^{-34}\\,J s$ und $m_e = 9.11\\cdot 10^{-31}\\,kg$\n\n**Material 2 (Wahrscheinlichkeitsdichte):**\n\n- für den Grundzustand ist die Wahrscheinlichkeitsdichte in der Mitte des Kastens am größten\n- an den Randpunkten verschwindet sie\n\n**Material 3 (Messproblem):**\n\n- ein Nachweisgeraet registriert nur einzelne Trefferorte, nicht die Wellenfunktion selbst\n\n**Aufgaben:**\n\n1. Berechnen Sie die Energien $E_1$ und $E_2$ des Elektrons im Potenzialtopf in eV. (10 BE)\n2. Erklären Sie mithilfe von Material 2 die Wahrscheinlichkeitsdeutung der Wellenfunktion. (7 BE)\n3. Formulieren Sie die Orts-Impuls-Unbestimmtheit qualitativ und grenzen Sie sie von klassischer Messungenauigkeit ab. (7 BE)\n4. Beurteilen Sie mit Material 3, warum das Messproblem über eine rein klassische Teilchenvorstellung hinausweist. (6 BE)",
+   "solutionContent": "1. $E_1 = h^2 /(8 m_e L^2) \\approx 2.41\\cdot 10^{-19}\\,J = 1.50\\,eV$.  \n   $E_2 = 4E_1 \\approx 6.00\\,eV$.  \n   **10 BE**\n\n2. Die Wellenfunktion selbst ist kein direkt beobachtbarer Stoffwert.  \n   Ihr Betragsquadrat ist eine Wahrscheinlichkeitsdichte. Die Fläche unter dieser Dichte über einem Raumabschnitt gibt dessen Nachweiswahrscheinlichkeit an.  \n   Hohe Wahrscheinlichkeitsdichte bedeutet hohe Trefferhaeufigkeit in vielen gleichartigen Messungen.  \n   **7 BE**\n\n3. Orts-Impuls-Unbestimmtheit bedeutet: Ort und Impuls können nicht gleichzeitig beliebig genau festgelegt werden.  \n   Das ist keine blösse Apparategenauigkeit, sondern eine prinzipielle Eigenschaft quantenmechanischer Zustaende.  \n   **7 BE**\n\n4. Das Nachweisgeraet misst einzelne Treffer, während die Theorie eine Wahrscheinlichkeitsverteilung beschreibt.  \n   Der Messvorgang greift in die Zustandsbeschreibung ein; genau das geht über eine klassische Bahnvorstellung hinaus.  \n   **6 BE**",
+   "scoring": {
+    "maxPoints": 30,
+    "passingPoints": 18,
+    "steps": [
+     {
+      "id": "s1",
+      "points": 10,
+      "description": "diskrete Energien im Potenzialtopf berechnet"
+     },
+     {
+      "id": "s2",
+      "points": 7,
+      "description": "Wahrscheinlichkeitsdeutung der Wellenfunktion erklärt"
+     },
+     {
+      "id": "s3",
+      "points": 7,
+      "description": "Unbestimmtheit gegenüber klassischer Messung abgegrenzt"
+     },
+     {
+      "id": "s4",
+      "points": 6,
+      "description": "Messproblem fachlich beurteilt"
+     }
+    ]
+   },
+   "removedEdges": [
+    {
+     "goalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+     "subject": "PHYSIK",
+     "title": "Grenzen des Potentialtopf-Modells",
+     "description": "Die lernende Person kann das idealisierte unendliche Kastenpotential mit dem atomaren Coulomb-Potential vergleichen und daraus Aussagegrenzen des Kastenmodells für Atome erläutern.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 1–2 nutzen den Kasten für Energien und Wahrscheinlichkeiten. Kein Schritt vergleicht die Kastenwände mit dem Coulomb-Potential oder fragt nach Grenzen des Kastenmodells für Atome.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 1–2 verwenden das Kastenmodell. Kein Vergleich mit dem atomaren Coulomb-Potential und keine Beurteilung der Aussagegrenzen für Atome werden verlangt."
+    },
+    {
+     "goalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+     "subject": "PHYSIK",
+     "title": "Koinzidenznachweis einzelner Photonen",
+     "description": "Die lernende Person kann Koinzidenzmessungen zum Nachweis einzelner Photonen qualitativ erklären und begründen, wie unterdrückte gleichzeitige Nachweise an den beiden Ausgängen eines Strahlteilers bei geeigneter Einzelphotonenpräparation die Unteilbarkeit eines Photons beim Nachweis stützen.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 4 behandelt einzelne Trefferorte. Kein Schritt verlangt einen Strahlteiler mit zwei Detektoren oder die Deutung unterdrückter gleichzeitiger Nachweise.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 2 und 4 behandeln einzelne Treffer und Wahrscheinlichkeiten allgemein. Keine Frage zu Einzelphotonen, Strahlteilern oder Koinzidenzmessungen."
+    },
+    {
+     "goalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+     "subject": "PHYSIK",
+     "title": "Antimaterie und Paarvernichtung",
+     "description": "Die lernende Person kann das Positron als Antiteilchen des Elektrons beschreiben und erklären, wie bei der Vernichtung eines annähernd ruhenden Elektron-Positron-Paares unter Energie- und Impulserhaltung zwei nahezu entgegengesetzt ausgesandte Photonen entstehen, die in der PET als Messsignal genutzt werden.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 1–4 prüfen Kastenenergien, Wahrscheinlichkeitsdeutung, Unbestimmtheit und Messproblem. Keine Teilaufgabe fragt nach Positronen, Vernichtungsphotonen oder dem PET-Signal.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Keine Teilaufgabe verlangt Kenntnisse über Positronen, Paarvernichtung, die dabei entstehenden Photonen oder PET."
+    },
+    {
+     "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+     "subject": "PHYSIK",
+     "title": "Lokalität und Verschränkung einordnen",
+     "description": "Die lernende Person kann Verschränkung als nichtklassische Korrelation zwischen räumlich getrennten Messungen erklären, erläutern, wie entsprechende Experimente lokale realistische Modelle begrenzen, und dies von überlichtschneller Signalübertragung unterscheiden.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 3 fragt nach Orts-Impuls-Unbestimmtheit, Nr. 4 nach einzelnen Trefferorten. Räumlich getrennte korrelierte Messungen, lokale realistische Modelle und Signalübertragung kommen nicht vor.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Keine Teilaufgabe fragt nach Verschränkung, räumlich getrennten Messungen, Grenzen lokal realistischer Modelle oder überlichtschneller Signalübertragung."
+    }
+   ],
+   "requiresNow": [
+    {
+     "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+     "subject": "PHYSIK",
+     "title": "Diskrete Energien im unendlichen Potenzialtopf berechnen",
+     "description": "Die lernende Person kann für ein Elektron im eindimensionalen Potenzialtopf der Breite $L$ mit unendlich hohen Wänden und $V=0$ im Inneren die erlaubten Energien $E_n=n^2h^2/(8m_eL^2)$ für $n=1,2,\\ldots$ berechnen und ihre Abhängigkeit von Topfbreite und Quantenzahl physikalisch deuten.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+     "subject": "PHYSIK",
+     "title": "Zeitentwicklung von Quantenzuständen einordnen",
+     "description": "Die lernende Person kann erklären, dass die zeitliche Entwicklung eines Quantenzustands im Modell deterministisch beschrieben wird, während Messergebnisse probabilistisch gedeutet werden.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "727d0946-7019-50ed-8fc6-85db12508733",
+     "subject": "PHYSIK",
+     "title": "Realitätsbegriff in der Quantenphysik diskutieren",
+     "description": "Die lernende Person kann den Realitätsbegriff in der Quantenphysik anhand von Messung, Präparation und Wahrscheinlichkeitsaussagen fachlich diskutieren.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    }
+   ],
+   "coveredGoalIdsBefore": [
+    "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+    "d05a146f-7fcd-56ae-b9b9-b54203328579",
+    "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+    "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+    "8c97c234-a932-5e84-aed5-237b4e2a8336",
+    "aef1e312-6a0c-5323-9202-c22ae84086f2",
+    "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+    "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+    "727d0946-7019-50ed-8fc6-85db12508733",
+    "b9fcbad4-a855-54b7-8017-4caac1e2ffb7"
+   ],
+   "coveredGoalIdsNow": [
+    "d05a146f-7fcd-56ae-b9b9-b54203328579",
+    "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+    "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+    "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+    "727d0946-7019-50ed-8fc6-85db12508733"
+   ],
+   "goalsThatLeftTheClosure": [
+    {
+     "goalId": "1a1c09f0-96b7-4c33-a623-0e8101537876",
+     "subject": "PHYSIK",
+     "title": "Interferenz einzelner Quantenobjekte mit Wahrscheinlichkeitsaussagen beschreiben",
+     "description": "Die lernende Person kann die Interferenz einzelner Quantenobjekte mithilfe von Wahrscheinlichkeitsaussagen beschreiben und den Aufbau eines Interferenzmusters aus vielen Einzelereignissen qualitativ deuten.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "53afbda1-5776-502b-8867-471975d7b766",
+     "subject": "PHYSIK",
+     "title": "Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen",
+     "description": "Die lernende Person kann für zwei Körper, die sich auf derselben Geraden bewegen oder ruhen, eine positive Richtung wählen, aus ihren gegebenen Massen und Geschwindigkeiten zu einem gemeinsamen Zeitpunkt die vorzeichenbehafteten Einzelimpulse bestimmen und diese zum Gesamtimpuls addieren.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+     "subject": "PHYSIK",
+     "title": "Komplementaritaet durch Interferenzfaehigkeit und Welcher-Weg-Information erlaeutern",
+     "description": "Die lernende Person kann Komplementaritaet erlaeutern, indem sie die Sichtbarkeit von Interferenz mit verfuegbarer Welcher-Weg-Information in Beziehung setzt.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+     "subject": "PHYSIK",
+     "title": "Impulserhaltung",
+     "description": "Die lernende Person kann in einem Inertialsystem die vektoriellen Gesamtimpulse derselben Körper vor und nach einer Wechselwirkung gleichsetzen, wenn der resultierende äußere Kraftstoß auf diese Körper in der betrachteten Zeit null ist, und damit einfache Rückstoßsituationen qualitativ begründen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+     "subject": "PHYSIK",
+     "title": "Delayed-Choice-Experimente messkontextbezogen deuten",
+     "description": "Die lernende Person kann an einem Delayed-Choice-Experiment erklären, wie die gewählte Messanordnung entweder Interferenzstatistik oder Weginformation zugänglich macht, und diesen experimentellen Befund von retrokausalen oder klassisch-ontologischen Deutungen unterscheiden.",
+     "tags": [
+      "LK"
+     ]
+    },
+    {
+     "goalId": "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+     "subject": "PHYSIK",
+     "title": "Newtons 3. Axiom anwenden",
+     "description": "Die lernende Person kann in Alltagssituationen Wechselwirkungskräfte als gleich große, entgegengesetzt gerichtete Kräfte identifizieren, die gleichzeitig auf zwei verschiedene Körper wirken, und sie von einer Kräftebilanz an einem einzelnen Körper unterscheiden.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "ad984bb6-e225-432a-952d-d83cda40b7f8",
+     "subject": "PHYSIK",
+     "title": "Newtons 3. Axiom (Wechselwirkungsprinzip)",
+     "description": "Die lernende Person kann Newtons drittes Axiom formulieren und an Beispielen erläutern, dass zwei wechselwirkende Körper gleichzeitig gleich große, entgegengesetzt gerichtete Kräfte aufeinander ausüben.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    }
+   ],
+   "closureSizeBefore": 154,
+   "closureSizeNow": 143
+  },
+  {
+   "taskId": "be6d4895-65ab-545b-8df9-84e5a308a5e3",
+   "title": "Grundlagenaufgaben zu Newton, Energie und Impuls lösen",
+   "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+   ],
+   "taskContent": "**Kontext:**\n\nIn einem Verkehrssicherheitsprojekt für den städtischen Alltag werden Newtonsche Grundlagen, Energie- und Impulsbetrachtungen genutzt, um Transport-, Brems- und Stoßsituationen physikalisch zu bewerten.\n\n**Material 1 (Kraftbilanz und Axiome):**\n\n- Kiste auf horizontaler Fläche, $m = 5.0\\,\\mathrm{kg}$\n- Fall A: Zugkraft nach vorn 18 N, Reibungskraft nach hinten 8 N\n- Fall B: Zugkraft nach vorn 8 N, Reibungskraft nach hinten 8 N\n\n**Material 2 (Energie auf Rampe):**\n\n- $m = 2.0\\,\\mathrm{kg}$\n- Höhenunterschied $h = 3.0\\,\\mathrm{m}$\n- Reibungsarbeit $W_R = -8\\,\\mathrm{J}$\n- Erdbeschleunigung: $g = 9.81\\,\\mathrm{m/s^2}$\n- Startbedingung: Der Körper befindet sich oben auf der Rampe in Ruhe ($v_0 = 0\\,\\mathrm{m/s}$)\n- Bezugsniveau: Am Rampenende gilt $E_{\\mathrm{pot}} = 0$\n- Luftwiderstand wird vernachlässigt\n\n**Material 3 (Stoßprozesse):**\n\n- Modellannahme: geradliniger zentraler Stoß (1D), äußere Kräfte während des Stoßvorgangs vernachlässigbar\n- Fall A (elastisch): $m_1 = 1.0\\,\\mathrm{kg}$, $v_1 = 4.0\\,\\mathrm{m/s}$, $m_2 = 1.0\\,\\mathrm{kg}$, $v_2 = 0$\n- Fall B (vollständig inelastisch): gleiche Anfangsdaten, Körper haften zusammen\n\n**Material 4 (Kraftstoß):**\n\n- Kraft-Zeit-Impuls näherungsweise rechteckig: $F = 3000\\,\\mathrm{N}$, $\\Delta t = 0.040\\,\\mathrm{s}$\n- Masse der Person: 75 kg\n\n**Aufgaben:**\n\n1. Bestimmen Sie für Material 1 im Fall A die resultierende Kraft und Beschleunigung. Deuten Sie Fall B mit dem 1. Newtonschen Axiom und nennen Sie ein passendes Kräftepaar zum 3. Newtonschen Axiom. (7 BE)\n2. Berechnen Sie die mechanische Energieänderung in Material 2 und bestimmen Sie die verbleibende kinetische Energie nach Reibungsverlust. (7 BE)\n3. Bestimmen Sie für Material 3 die Endgeschwindigkeiten in Fall A und B. Vergleichen Sie die kinetischen Energien vor/nach dem Stoß. (8 BE)\n4. Berechnen Sie aus Material 4 die Impulsänderung und die Geschwindigkeitsänderung der Person. Erläutern Sie kurz die Bedeutung längerer Einwirkzeit. (6 BE)\n5. Nennen Sie ein Beispiel, in dem die Wahl des Bezugssystems für die Beschreibung wesentlich ist. (2 BE)",
+   "solutionContent": "1. Fall A:\n$F_{\\mathrm{res}} = 18 - 8 = 10\\,\\mathrm{N}$\nBeschleunigung:\n$a = \\frac{F_{\\mathrm{res}}}{m} = \\frac{10}{5.0} = 2.0\\,\\mathrm{m/s^2}$ (2. Newtonsches Axiom)\n\nFall B:\n$F_{\\mathrm{res}} = 8 - 8 = 0$ $\\Rightarrow$ keine Beschleunigung, der Körper bleibt in Ruhe oder bewegt sich gleichförmig geradlinig (1. Newtonsches Axiom).\n\nBeispiel Kräftepaar (3. Axiom):\nKraft der Hand auf das Seil und gleich große entgegengesetzte Kraft des Seils auf die Hand.\n\n2. Potenzielle Energie oben:\n$E_{\\mathrm{pot}} = m \\cdot g \\cdot h = 2.0 \\cdot 9.81 \\cdot 3.0 = 58.9\\,\\mathrm{J}$\nNach Reibung:\n$E_{\\mathrm{kin}} = 58.9\\,\\mathrm{J} - 8\\,\\mathrm{J} = 50.9\\,\\mathrm{J}$\n\n3. Fall A (elastisch, gleiche Massen):\n$v_1' = 0$, $v_2' = 4.0\\,\\mathrm{m/s}$\nE_kin bleibt erhalten.\n\nFall B (vollständig inelastisch):\nImpulserhaltung: $v' = \\frac{1.0 \\cdot 4.0 + 1.0 \\cdot 0}{2.0} = 2.0\\,\\mathrm{m/s}$\n\n$E_{\\mathrm{vor}} = 0.5 \\cdot 1.0 \\cdot 4.0^2 = 8\\,\\mathrm{J}$\n$E_{\\mathrm{nach}}(B) = 0.5 \\cdot 2.0 \\cdot 2.0^2 = 4\\,\\mathrm{J}$\n$\\Rightarrow$ $4\\,\\mathrm{J}$ werden in innere Energie/Deformation umgewandelt.\n\n4. Kraftstoß:\n$\\Delta p = F \\cdot \\Delta t = 3000 \\cdot 0.040 = 120\\,\\mathrm{N\\,s}$\nGeschwindigkeitsänderung:\n$\\Delta v = \\frac{\\Delta p}{m} = \\frac{120}{75} = 1.6\\,\\mathrm{m/s}$\n\nLängere Einwirkzeit bei gleichem $\\Delta p$ senkt mittlere Kraftspitzen.\n\n5. Beispiel: Mitrotierendes Karussellsystem vs Inertialsystem (Scheinkräfte treten nur im nicht-inertialen System auf).",
+   "scoring": {
+    "maxPoints": 30,
+    "passingPoints": 18,
+    "steps": [
+     {
+      "id": "s1",
+      "points": 7,
+      "description": "Newton-1/2/3 in der Kraftbilanz korrekt angewendet"
+     },
+     {
+      "id": "s2",
+      "points": 7,
+      "description": "Energiebetrachtung mit Reibungsverlust korrekt"
+     },
+     {
+      "id": "s3",
+      "points": 8,
+      "description": "Elastischer/inelastischer Stoß korrekt analysiert"
+     },
+     {
+      "id": "s4",
+      "points": 6,
+      "description": "Kraftstoß und Bedeutung der Einwirkzeit korrekt eingeordnet"
+     },
+     {
+      "id": "s5",
+      "points": 2,
+      "description": "Bezugssystembeispiel fachlich korrekt benannt"
+     }
+    ]
+   },
+   "removedEdges": [
+    {
+     "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+     "subject": "PHYSIK",
+     "title": "Elastische Stöße im Schwerpunktsystem analysieren",
+     "description": "Die lernende Person kann elastische Stöße im Schwerpunktsystem analysieren, Relativgeschwindigkeiten vor und nach dem Stoß verknüpfen und Ergebnisse ins Laborsystem zurücktransformieren.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Nr. 3A lässt sich wie in der Musterlösung durch Geschwindigkeitstausch gleicher Massen im Labor lösen. Weder Wechsel ins Schwerpunktsystem noch Relativgeschwindigkeiten oder Rücktransformation zählen.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 3A löst einen elastischen Stoß gleicher Massen direkt im Laborsystem. Die Analyse im Schwerpunktsystem, Relativgeschwindigkeiten und Rücktransformation fehlen."
+    }
+   ],
+   "requiresNow": [
+    {
+     "goalId": "32b896b9-f2f1-4d4e-96ad-e869ac3d3759",
+     "subject": "PHYSIK",
+     "title": "Newtons 1. Axiom anwenden",
+     "description": "Die lernende Person kann für Alltagssituationen in einem Inertialsystem mit dem Trägheitsprinzip vorhersagen und begründen: Solange die resultierende äußere Kraft null ist, bleibt ein ruhender Körper in Ruhe und ein bewegter Körper behält Richtung und Betrag seiner Geschwindigkeit bei.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "00245a43-eb89-47d2-92d7-21799dbec9f3",
+     "subject": "PHYSIK",
+     "title": "Inertialsysteme und Bezugssysteme",
+     "description": "Die lernende Person kann Inertialsysteme definieren und von nicht-inertialen Bezugssystemen unterscheiden.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+     "subject": "PHYSIK",
+     "title": "Potenzielle Energie (Lageenergie)",
+     "description": "Die lernende Person kann in einfachen Situationen nahe der Erdoberfläche die gravitative potenzielle Energie des Systems Erde–Körper relativ zu einer gewählten Bezugshöhe beschreiben und ohne Feldbegriff berechnen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "253a71d2-e751-4c63-acbe-238b71463cd8",
+     "subject": "PHYSIK",
+     "title": "Reibungsenergie",
+     "description": "Die lernende Person kann den Begriff Reibungsenergie als Bilanzgröße für den Anteil mechanischer Energie deuten, der bei Reibung in innere Energie der beteiligten Körper umgewandelt wird, und diese Energieumwandlung für ein festgelegtes System qualitativ bilanzieren.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+     "subject": "PHYSIK",
+     "title": "Elastische Stöße",
+     "description": "Die lernende Person kann elastische Stöße in einer Dimension mithilfe von Impuls- und kinetischer Energieerhaltung analysieren und sie fachlich von inelastischen Stößen abgrenzen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": true
+    },
+    {
+     "goalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+     "subject": "PHYSIK",
+     "title": "Kraftstoß",
+     "description": "Die lernende Person kann den Kraftstoß als über die Einwirkdauer aufsummierte Wirkung der resultierenden äußeren Kraft beschreiben, ihn in einer gewählten Richtung als vorzeichenbehaftete Fläche unter einem Kraft-Zeit-Diagramm und bei konstanter Kraft als Produkt aus Kraft und Einwirkdauer bestimmen sowie mit der Impulsänderung verknüpfen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+     "subject": "PHYSIK",
+     "title": "Inelastische Stöße",
+     "description": "Die lernende Person kann inelastische Stöße in einer Dimension mithilfe der Impulserhaltung analysieren und Energieumwandlungen qualitativ beschreiben.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "6ba20688-8cbf-5db1-bda8-346893798d2f",
+     "subject": "PHYSIK",
+     "title": "Kräfte auf einer Linie bilanzieren",
+     "description": "Die lernende Person kann für einen gewählten Körper eine positive Richtung festlegen, seine kollinearen äußeren Kräfte mit Vorzeichen addieren und die resultierende Kraft bestimmen. Bei einer von null verschiedenen Summe gibt sie auch deren Richtung an. Sie erklärt, warum die Kraftsumme null zu Ruhe wie zu geradlinig gleichförmiger Bewegung passt. In der Skizze beginnen die Kraftpfeile am Körper. Ihre Länge liest sie am angegebenen Kraftmaßstab ab.",
+     "tags": [
+      "GK",
+      "LK",
+      "SekI"
+     ],
+     "replacementEdge": false
+    }
+   ],
+   "coveredGoalIdsBefore": [
+    "32b896b9-f2f1-4d4e-96ad-e869ac3d3759",
+    "ad984bb6-e225-432a-952d-d83cda40b7f8",
+    "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+    "00245a43-eb89-47d2-92d7-21799dbec9f3",
+    "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+    "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+    "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+    "253a71d2-e751-4c63-acbe-238b71463cd8",
+    "91c49019-ea51-4ce5-a919-c91c45b25e83",
+    "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+    "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+    "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+    "5a1b3cb2-c0e6-4372-9c57-f33675cffc9b"
+   ],
+   "coveredGoalIdsNow": [
+    "32b896b9-f2f1-4d4e-96ad-e869ac3d3759",
+    "ad984bb6-e225-432a-952d-d83cda40b7f8",
+    "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+    "00245a43-eb89-47d2-92d7-21799dbec9f3",
+    "94784e0a-7ddc-48be-91fb-dc82b78eb322",
+    "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+    "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b",
+    "253a71d2-e751-4c63-acbe-238b71463cd8",
+    "91c49019-ea51-4ce5-a919-c91c45b25e83",
+    "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+    "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+    "5a1b3cb2-c0e6-4372-9c57-f33675cffc9b"
+   ],
+   "goalsThatLeftTheClosure": [],
+   "closureSizeBefore": 98,
+   "closureSizeNow": 97
+  },
+  {
+   "taskId": "eecb0af8-a45a-51fc-8987-2acb6292ca7f",
+   "title": "Wellenphaenomene, Ultraschall und Wellengleichung",
+   "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+   ],
+   "taskContent": "**Kontext:**\n\nEin Gebaeudetechnik-Team nutzt Ultraschall zur Leitungsdiagnostik. Neben Laufzeitmessungen sollen auch Wellenausbreitung und Doppler-Effekt bewertet werden.\n\n**Material 1 (Ultraschallimpuls):**\n\n- Schallgeschwindigkeit in Wasser $c = 1480\\,m/s$\n- Echozeit eines Impulses: $t_E = 2.40\\,ms$\n\n**Material 2 (Dauerbetrieb):**\n\n- Sende-Frequenz $f = 40.0\\,kHz$\n- gemessene Doppler-Verschiebung bei einer Stroemung: $\\Delta f = 1.2\\,kHz$\n- für Reflexion an kleinen Partikeln gilt naeherungsweise $\\Delta f = 2 f v / c$\n\n**Material 3 (Wellenbeschreibung):**\n\n- Ausbreitungsgeschwindigkeit einer Stoerung in einem Rohrsystem: $v = 320\\,m/s$\n- Frequenz einer periodischen Stoerung: $f = 80\\,Hz$\n\n**Aufgaben:**\n\n1. Berechnen Sie aus Material 1 die Entfernung zur reflektierenden Stoerung. (6 BE)\n2. Bestimmen Sie aus Material 2 die Stroemungsgeschwindigkeit. (7 BE)\n3. Berechnen Sie für Material 3 die Wellenlaenge und formulieren Sie die passende Wellengleichung in der Form $v = \\lambda f$. (7 BE)\n4. Erklären Sie, warum Ultraschallmessungen in Luft und in Wasser unterschiedliche Reichweiten und Auswertequalitaeten zeigen können. (5 BE)\n5. Bewerten Sie die Vor- und Nachteile des Doppler-Verfahrens gegenüber einer reinen Echo-Laufzeitmessung. (5 BE)",
+   "solutionContent": "1. Hin- und Rückweg: $s = c t_E / 2 = 1480 \\cdot 2.40\\cdot 10^{-3}/2 \\approx 1.78\\,m$.  \n   **6 BE**\n\n2. $v = \\Delta f \\cdot c /(2f) = 1.2\\cdot 10^3 \\cdot 1480 /(2 \\cdot 40.0\\cdot 10^3) \\approx 22.2\\,m/s$.  \n   **7 BE**\n\n3. $\\lambda = v/f = 320 / 80 = 4.0\\,m$.  \n   Zusammenhang: $v = \\lambda f$.  \n   **7 BE**\n\n4. Begründung: unterschiedliche Schallgeschwindigkeiten, Daempfung, akustische Impedanz und Streuung beeinflussen Reichweite und Signalqualitaet. Wasser koppelt Ultraschall meist effizienter als Luft.  \n   **5 BE**\n\n5. Doppler misst Bewegungen bzw. Stroemungen direkt, während die Echo-Laufzeit eher Ortsinformationen liefert.  \n   Nachteil des Doppler-Verfahrens: staerker modellabhaengig und winkel- bzw. streuungsempfindlich.  \n   **5 BE**",
+   "scoring": {
+    "maxPoints": 30,
+    "passingPoints": 18,
+    "steps": [
+     {
+      "id": "s1",
+      "points": 6,
+      "description": "Entfernung aus Echo-Laufzeit bestimmt"
+     },
+     {
+      "id": "s2",
+      "points": 7,
+      "description": "Stroemungsgeschwindigkeit mit Doppler-Modell berechnet"
+     },
+     {
+      "id": "s3",
+      "points": 7,
+      "description": "Wellenlaenge und Grundgleichung bestimmt"
+     },
+     {
+      "id": "s4",
+      "points": 5,
+      "description": "Mediumseinfluss auf Ultraschallmessung erklärt"
+     },
+     {
+      "id": "s5",
+      "points": 5,
+      "description": "Doppler- und Laufzeitverfahren bewertet"
+     }
+    ]
+   },
+   "removedEdges": [
+    {
+     "goalId": "e160acb4-5b88-509e-8055-2653df420c65",
+     "subject": "PHYSIK",
+     "title": "Wellengleichung formulieren",
+     "description": "Die lernende Person kann eine harmonische Wellengleichung aufstellen und Amplitude, Frequenz, Wellenlänge, Phase sowie Ausbreitungsrichtung aus ihren Parametern deuten.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Teil 3 bewertet die Berechnung von λ und den Zusammenhang v = λf. Keine Teilaufgabe verlangt, eine harmonische Wellenfunktion y(x,t) aufzustellen oder ihre Parameter zu deuten.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 3 prüft nur v = λf. Keine harmonische Orts-Zeit-Wellenfunktion wird aufgestellt oder hinsichtlich Amplitude, Phase und Ausbreitungsrichtung gedeutet."
+    },
+    {
+     "goalId": "68020906-e615-462e-a56f-dd1ccc14b8d7",
+     "subject": "PHYSIK",
+     "title": "Longitudinal- und Transversalwellen unterscheiden",
+     "description": "Die lernende Person kann Longitudinal- und Transversalwellen danach unterscheiden, ob die lokale Schwingungsrichtung parallel beziehungsweise senkrecht zur Ausbreitungsrichtung verläuft, und charakteristische Beispiele anhand dieses Kriteriums begründet zuordnen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "In den Teilen 1–5 muss niemand Schwingungs- und Ausbreitungsrichtung vergleichen oder eine Welle anhand dieses Kriteriums als longitudinal oder transversal einordnen.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Keine Teilaufgabe verlangt die Unterscheidung der Schwingungsrichtung relativ zur Ausbreitungsrichtung oder eine darauf beruhende Zuordnung von Beispielen."
+    }
+   ],
+   "requiresNow": [
+    {
+     "goalId": "f47a7fa0-b929-5264-b038-b83fd682967f",
+     "subject": "PHYSIK",
+     "title": "Ultraschall in Medizin und Technik",
+     "description": "Die lernende Person kann erklären, wie Ultraschallortung und -bildgebung Reflexionen und Laufzeiten mechanischer Wellen nutzen, und die erreichbare räumliche Auflösung qualitativ einordnen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+     "subject": "PHYSIK",
+     "title": "Doppler-Effekt in der Medizin",
+     "description": "Die lernende Person kann erklären, wie die Frequenzverschiebung von an bewegten Blutbestandteilen gestreutem Ultraschall von deren Geschwindigkeitskomponente in Strahlrichtung abhängt, und daraus bei bekanntem Einschallwinkel die Strömungsgeschwindigkeit bestimmen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    }
+   ],
+   "coveredGoalIdsBefore": [
+    "f47a7fa0-b929-5264-b038-b83fd682967f",
+    "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+    "e160acb4-5b88-509e-8055-2653df420c65",
+    "68020906-e615-462e-a56f-dd1ccc14b8d7"
+   ],
+   "coveredGoalIdsNow": [
+    "f47a7fa0-b929-5264-b038-b83fd682967f",
+    "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29"
+   ],
+   "goalsThatLeftTheClosure": [
+    {
+     "goalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+     "subject": "MATHEMATIK",
+     "title": "Graphen von Sinus und Kosinus aus dem Einheitskreis ableiten und Periodizität sowie ihren Zusammenhang begründen",
+     "description": "Die lernende Person kann mithilfe des Einheitskreises den Verlauf der Graphen von Sinus- und Kosinusfunktion ableiten, ihre Periodizität begründen und den Zusammenhang zwischen beiden Funktionen erklären.",
+     "tags": []
+    },
+    {
+     "goalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+     "subject": "MATHEMATIK",
+     "title": "Sinus- und Kosinuswerte für Winkel größer als 2π und für negative Winkel auf den Grundbereich zurückführen",
+     "description": "Die lernende Person kann mithilfe des Einheitskreises Sinus- und Kosinuswerte für Winkelgrößen größer als 2π sowie für negative Winkelgrößen auf entsprechende Werte im Grundbereich zwischen 0 und 2π zurückführen und die Reduktionsschritte erläutern.",
+     "tags": []
+    },
+    {
+     "goalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+     "subject": "MATHEMATIK",
+     "title": "Periodische Realsituationen mit Sinus- und Kosinusfunktionen modellieren und Modelle variieren",
+     "description": "Die lernende Person kann realitätsbezogene periodische Vorgänge graphisch und rechnerisch mit geeigneten Sinus- oder Kosinusfunktionen modellieren, Modellannahmen bei Bedarf variieren und Aussagen zum Verlauf im Kontext deuten.",
+     "tags": []
+    },
+    {
+     "goalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+     "subject": "MATHEMATIK",
+     "title": "Einheitskreis und Bogenmass für trigonometrische Funktionen nutzen",
+     "description": "Die lernende Person kann Einheitskreis- und Bogenmassvorstellungen nutzen, um Werte und Eigenschaften von Sinus- und Kosinusfunktionen zu erklären und zwischen Winkel- und Funktionsvorstellungen zu wechseln.",
+     "tags": []
+    },
+    {
+     "goalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+     "subject": "MATHEMATIK",
+     "title": "Parameter trigonometrischer Funktionen deuten",
+     "description": "Die lernende Person kann Parameter von Sinus- und Kosinusfunktionen in Termen und Graphen deuten und deren Wirkung auf Amplitude, Spiegelung, horizontale und vertikale Verschiebung sowie Periodenlänge beschreiben.",
+     "tags": []
+    },
+    {
+     "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+     "subject": "MATHEMATIK",
+     "title": "Bogenmass am Einheitskreis veranschaulichen und sicher zwischen Grad- und Bogenmass wechseln",
+     "description": "Die lernende Person kann das Bogenmass als alternative Beschreibung von Winkelgrößen am Einheitskreis veranschaulichen und sicher zwischen Gradmass und Bogenmass wechseln.",
+     "tags": []
+    },
+    {
+     "goalId": "97b3232d-b89f-48b8-9fa1-7a25a1bdbb3d",
+     "subject": "MATHEMATIK",
+     "title": "Sinus- und Kosinuswerte am Einheitskreis im Gradmaß deuten",
+     "description": "Die lernende Person kann Sinuswerte als y- und Kosinuswerte als x-Koordinaten zu Winkeln von 0° bis 360° am Einheitskreis deuten, ihre Vorzeichen bestimmen, zu vorgegebenen Werten passende Winkel finden und vom Taschenrechner ausgegebene negative Winkelgrößen als äquivalente Winkel im betrachteten Bereich einordnen.",
+     "tags": []
+    },
+    {
+     "goalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+     "subject": "MATHEMATIK",
+     "title": "Trigonometrische Graphen aus Funktionstermen zeichnen",
+     "description": "Die lernende Person kann für Funktionsterme der Form $a\\cdot\\sin(b\\cdot(x+c))+d$ den zugehörigen Graphen aus dem Sinusgrundgraphen mithilfe von Amplitude, Periodenlänge, horizontaler und vertikaler Verschiebung sowie gegebenenfalls Spiegelung zeichnen.",
+     "tags": []
+    },
+    {
+     "goalId": "c8818eae-0c4d-4fa1-9085-04a9c95a668b",
+     "subject": "MATHEMATIK",
+     "title": "Sinus- und Kosinuswerte am Einheitskreis im Bogenmass deuten und Winkel bestimmen",
+     "description": "Die lernende Person kann Sinus- und Kosinuswerte von Winkelgrößen zwischen 0 und 2π am Einheitskreis veranschaulichen, Vorzeichen sicher bestimmen und zu vorgegebenen Sinus- oder Kosinuswerten passende Winkelgrößen angeben.",
+     "tags": []
+    }
+   ],
+   "closureSizeBefore": 91,
+   "closureSizeNow": 80
+  },
+  {
+   "taskId": "f532c772-7b6e-59aa-ad65-e0eeafc3767f",
+   "title": "Relativitaet und Raumzeit",
+   "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+   ],
+   "taskContent": "**Kontext:**\n\nEin Satellitennavigationssystem wird im Unterricht als Anwendungsfall der Relativitaet untersucht. Zeitdilatation und Signallaufzeit muessen gemeinsam bewertet werden.\n\n**Material 1 (Satellit):**\n\n- Bahngeschwindigkeit $v = 3.90 \\cdot 10^3\\,m/s$\n- Borduhr-Eigenzeitintervall $\\Delta t_0 = 1.000000\\,s$\n- Lichtgeschwindigkeit $c = 3.00 \\cdot 10^8\\,m/s$\n\n**Material 2 (Signalstrecke):**\n\n- Abstand Satellit-Empfaenger: $2.10 \\cdot 10^7\\,m$\n\n**Material 3 (Bewertung):**\n\n- für Navigationssignale fuehren Mikrosekundenfehler bereits zu merklichen Ortsfehlern\n\n**Aufgaben:**\n\n1. Berechnen Sie mit der Naeherung der speziellen Relativitaet die Zeitdilatation pro Sekunde für die Borduhr. (10 BE)\n2. Bestimmen Sie die Laufzeit eines Signals von Material 2. (6 BE)\n3. Erläutern Sie qualitativ, warum neben der speziellen auch die allgemeine Relativitaet für GPS eine Rolle spielt. (7 BE)\n4. Beurteilen Sie mit Material 3, warum selbst sehr kleine Zeitfehler technisch relevant sind. (7 BE)",
+   "solutionContent": "1. Für kleine $v/c$ gilt naeherungsweise  \n   $\\Delta t - \\Delta t_0 \\approx \\frac12 \\frac{v^2}{c^2} \\Delta t_0$.  \n   $\\frac12 \\frac{(3.90\\cdot 10^3)^2}{(3.00\\cdot 10^8)^2} \\approx 8.45\\cdot 10^{-11}\\,s$.  \n   Die bewegte Borduhr geht also pro Sekunde um etwa $8.5\\cdot 10^{-11}\\,s$ nach.  \n   **10 BE**\n\n2. Laufzeit: $t = s/c = 2.10\\cdot 10^7 / 3.00\\cdot 10^8 = 7.0\\cdot 10^{-2}\\,s = 70\\,ms$.  \n   **6 BE**\n\n3. Spezielle Relativitaet beschreibt die Bewegungswirkung auf die Uhr.  \n   Die allgemeine Relativitaet berücksichtigt zusätzlich den anderen Gravitationszustand der Satellitenuhr gegenüber einer Uhr auf der Erdoberflaeche.  \n   Beide Effekte muessen zusammen korrigiert werden.  \n   **7 BE**\n\n4. Positionsbestimmung beruht auf Laufzeiten von Signalen mit Lichtgeschwindigkeit.  \n   Schon sehr kleine Zeitabweichungen fuehren daher zu grossen Ortsfehlern; Mikrosekundenfehler können Kilometerordnungen bedeuten.  \n   **7 BE**",
+   "scoring": {
+    "maxPoints": 30,
+    "passingPoints": 18,
+    "steps": [
+     {
+      "id": "s1",
+      "points": 10,
+      "description": "Zeitdilatation für die Borduhr berechnet"
+     },
+     {
+      "id": "s2",
+      "points": 6,
+      "description": "Signallaufzeit bestimmt"
+     },
+     {
+      "id": "s3",
+      "points": 7,
+      "description": "Bedeutung der allgemeinen Relativitaet für GPS erklärt"
+     },
+     {
+      "id": "s4",
+      "points": 7,
+      "description": "technische Relevanz kleiner Zeitfehler beurteilt"
+     }
+    ]
+   },
+   "removedEdges": [
+    {
+     "goalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+     "subject": "PHYSIK",
+     "title": "Minkowski-Diagramme nutzen",
+     "description": "Die lernende Person kann Minkowski-Diagramme zur Veranschaulichung relativistischer Effekte einsetzen und einfache Aussagen über Gleichzeitigkeit und Weltlinien treffen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Für die Zeitdilatation in Teil 1 genügt die Näherungsformel. Kein Teil verlangt ein Minkowski-Diagramm oder eine Aussage zu Weltlinien oder Gleichzeitigkeit.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Keine Teilaufgabe verlangt ein Minkowski-Diagramm, Weltlinien oder eine geometrische Betrachtung der Gleichzeitigkeit."
+    },
+    {
+     "goalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+     "subject": "PHYSIK",
+     "title": "Lorentztransformationen anwenden",
+     "description": "Die lernende Person kann Raum- und Zeitkoordinaten von Ereignissen zwischen gleichförmig relativ bewegten Inertialsystemen mit Lorentztransformationen umrechnen und die Ergebnisse physikalisch interpretieren.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Teil 1 berechnet nur die Gangabweichung der Borduhr. Kein Bewertungsschritt verlangt, Orts- und Zeitkoordinaten eines Ereignisses in ein anderes Inertialsystem umzurechnen.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 1 verwendet eine Näherungsformel für die Zeitdilatation. Keine Teilaufgabe verlangt die Transformation von Raum- und Zeitkoordinaten zwischen Inertialsystemen."
+    },
+    {
+     "goalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+     "subject": "PHYSIK",
+     "title": "Geschwindigkeitsabhängige „relativistische Masse“ herleiten und einordnen",
+     "description": "Die lernende Person kann für ein massives Teilchen mit fester Ruhemasse $m_0$ die historische geschwindigkeitsabhängige Konvention $m_{\\mathrm{rel}}=\\gamma m_0=E/c^2$ herleiten, sie von der invarianten Ruhemasse unterscheiden und erklären, dass in moderner Darstellung Energie und Impulsbetrag – nicht die invariante Masse – mit der Geschwindigkeit relativ zu einem Inertialsystem zunehmen.",
+     "tags": [
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Teil 1–4 behandeln Uhren, Signallaufzeit und Ortungsfehler. Keine Teilaufgabe verlangt eine Herleitung der relativistischen Masse oder ihre Einordnung anhand von Ruhemasse, Energie und Impuls.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Keine Teilaufgabe behandelt relativistische Masse, invariante Ruhemasse oder die Geschwindigkeitsabhängigkeit von Energie und Impuls."
+    },
+    {
+     "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+     "subject": "PHYSIK",
+     "title": "Allgemeine Relativitätstheorie (Qualitativ)",
+     "description": "Die lernende Person kann Gravitation qualitativ als Wirkung der durch Masse geprägten Raumzeitgeometrie erläutern und Schwarze Löcher mithilfe des Begriffs Ereignishorizont in diese Beschreibung einordnen.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Für Teil 3 genügt der Einfluss der Gravitation auf den Uhrengang. Kein Schritt verlangt, Gravitation durch Raumzeitgeometrie zu erklären oder Schwarze Löcher über den Ereignishorizont einzuordnen.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 3 fragt nach dem gravitativen Einfluss auf GPS-Uhren. Weder die Erklärung der Gravitation durch Raumzeitgeometrie noch Schwarze Löcher und Ereignishorizonte werden geprüft."
+    },
+    {
+     "goalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+     "subject": "PHYSIK",
+     "title": "Einstein-Synchronisation erläutern",
+     "description": "Die lernende Person kann erläutern, wie räumlich getrennte, ruhende Uhren in einem Inertialsystem mit Lichtsignalen in Hin- und Rückrichtung nach der Einstein-Konvention synchronisiert werden, und erklären, warum diese Festlegung die Gleichzeitigkeit in diesem Bezugssystem definiert.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "auditVerdict": "nicht",
+     "auditEvidence": "Teil 2 bewertet die einfache Signallaufzeit s/c. Kein Teil verlangt, zwei ruhende Uhren mit Hin- und Rücksignalen zu synchronisieren oder damit Gleichzeitigkeit zu definieren.",
+     "secondVerdict": "nicht",
+     "secondEvidence": "Nr. 2 berechnet eine einfache Signallaufzeit. Keine Teilaufgabe verlangt Uhrensynchronisation durch Hin- und Rücksignale oder die Definition der Gleichzeitigkeit."
+    }
+   ],
+   "requiresNow": [
+    {
+     "goalId": "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+     "subject": "PHYSIK",
+     "title": "GPS und Relativitätstheorie",
+     "description": "Die lernende Person kann qualitativ erklären, wie Bewegung und Gravitation den Gang von GPS-Satellitenuhren gegenüber einer erdgebundenen Zeitreferenz beeinflussen und warum relativistische Zeitkorrekturen für eine präzise Positionsbestimmung erforderlich sind.",
+     "tags": [
+      "GK",
+      "LK"
+     ],
+     "replacementEdge": false
+    },
+    {
+     "goalId": "6596405a-9728-41df-9163-53670ec2a937",
+     "subject": "MATHEMATIK",
+     "title": "Potenzgesetze mit ganzzahligen Exponenten anwenden",
+     "description": "Die lernende Person kann Rechengesetze für Potenzen mit ganzzahligen Exponenten plausibel machen und sie in einfachen algebraischen Situationen sicher anwenden.",
+     "tags": [],
+     "replacementEdge": true
+    },
+    {
+     "goalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+     "subject": "MATHEMATIK",
+     "title": "Termwerte durch Einsetzen berechnen",
+     "description": "Die lernende Person kann in Terme mit Variablen konkrete Werte einsetzen, die Termwerte korrekt berechnen und die Rechnung nachvollziehbar notieren.",
+     "tags": [],
+     "replacementEdge": true
+    }
+   ],
+   "coveredGoalIdsBefore": [
+    "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+    "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+    "6ebb6182-f221-5f4c-b112-4ac72b104321",
+    "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+    "79da5c34-86b2-5c10-9726-9de886ccef7d",
+    "14d99a65-8d58-5647-88ab-02137b96d55b",
+    "a08e33db-d821-457b-86dd-870e7648c5f4"
+   ],
+   "coveredGoalIdsNow": [
+    "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+    "a9169a74-de19-54a9-a8ac-a2ce43c7342e"
+   ],
+   "goalsThatLeftTheClosure": [
+    {
+     "goalId": "25593605-5e13-55cc-9a05-8f3d737e15e9",
+     "subject": "MATHEMATIK",
+     "title": "Punktlagen und daraus bestimmte lineare Objekte im Koordinatensystem darstellen",
+     "description": "Die lernende Person kann in einem passend skalierten kartesischen Koordinatensystem Punktlagen aus Koordinaten darstellen und daraus vorgegebene Strecken oder Geraden erzeugen, wobei sie die begrenzte beziehungsweise unbegrenzte Ausdehnung begründet.",
+     "tags": []
+    },
+    {
+     "goalId": "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+     "subject": "PHYSIK",
+     "title": "Potenzielle Energie und Potential",
+     "description": "Die lernende Person kann potenzielle Energie über ein Potential beschreiben, einfache Fälle etwa im Gravitationsfeld berechnen und erläutern, wie Lage und gewähltes Nullniveau den Energiewert bestimmen, während Energiedifferenzen vom Nullniveau unabhängig sind.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "5ea765ac-c279-551a-8a94-a07da2381e5b",
+     "subject": "PHYSIK",
+     "title": "Kräfte und Trägheit qualitativ erklären",
+     "description": "Die lernende Person kann Bewegungsänderungen auf eine resultierende Kraft zurückführen und mit dem Trägheitsprinzip erklären, warum ein Körper bei verschwindender resultierender Kraft seinen Bewegungszustand beibehält.",
+     "tags": [
+      "GK",
+      "LK",
+      "SekI"
+     ]
+    },
+    {
+     "goalId": "80c232f1-8f72-5829-9dbe-5a610ccab3be",
+     "subject": "MATHEMATIK",
+     "title": "Achsen, Skalen und Einheiten lesen",
+     "description": "Die lernende Person kann bei Diagrammen Achsenbeschriftung, Skalierung und Einheiten korrekt lesen und daraus Werte bzw. Aussagen ableiten.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "9c328f68-41ed-55dd-9e02-34414a6246f2",
+     "subject": "PHYSIK",
+     "title": "Masse und Gewichtskraft unterscheiden",
+     "description": "Die lernende Person kann Masse als ortsunabhängige Eigenschaft eines Körpers von der Gewichtskraft als vom Gravitationsfeld abhängiger Kraft unterscheiden, beide mit passenden Einheiten angeben und alltagssprachliche Verwechslungen fachlich korrigieren.",
+     "tags": [
+      "GK",
+      "LK",
+      "SekI"
+     ]
+    },
+    {
+     "goalId": "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+     "subject": "PHYSIK",
+     "title": "Gravitationskraft und Gravitationspotential",
+     "description": "Der Lernende versteht die Gravitationskraft als konservative Kraft, die aus einem Potential abgeleitet ist. Das wird im Rahmen der mathematischen Möglichkeiten der Oberstufe erklärt.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "ae67bcf1-f3ee-50d6-9a12-25a159dff659",
+     "subject": "PHYSIK",
+     "title": "Bewegungen mit Weg-Zeit-Diagrammen beschreiben",
+     "description": "Die lernende Person kann in Weg-Zeit-Diagrammen Ruhe, gleichförmige Bewegung und qualitative Geschwindigkeitsänderungen anhand des Verlaufs und seiner Steigung unterscheiden und passende Bewegungen beschreiben.",
+     "tags": [
+      "GK",
+      "LK",
+      "SekI"
+     ]
+    },
+    {
+     "goalId": "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff",
+     "subject": "PHYSIK",
+     "title": "Gravitationsgesetz und Gewichtskraft anwenden",
+     "description": "Die lernende Person kann das Gravitationsgesetz formulieren, die Gewichtskraft aus der Feldstärke herleiten und einfache Aufgaben zu Gravitationskräften lösen.",
+     "tags": [
+      "GK",
+      "LK"
+     ]
+    },
+    {
+     "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+     "subject": "MATHEMATIK",
+     "title": "Quadratwurzeln definieren und schätzen",
+     "description": "Die lernende Person kann die Quadratwurzel einer nichtnegativen Zahl als die nichtnegative Zahl erklären, deren Quadrat die Ausgangszahl ergibt, und Quadratwurzeln aus Quadratzahlen exakt sowie andere Quadratwurzeln näherungsweise bestimmen.",
+     "tags": []
+    }
+   ],
+   "closureSizeBefore": 61,
+   "closureSizeNow": 47
+  }
+ ]
+}

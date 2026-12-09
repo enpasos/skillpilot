@@ -84,9 +84,10 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     /** "Übungen Q2" of the Hessian Physics Grundkurs (Sek II view): its tasks move into the Q2 topics, one closes Q2. */
     private static final String EXERCISES_Q2 = "he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5";
     /**
-     * "Mechanische Wellen" (Q2): in the Leistungskurs both its tasks move into it. Since the course rule of 5 December 2026
-     * (a course offers a task only when everything it requires belongs to the course) the Grundkurs offers neither: they
-     * require the Leistungskurs goals "Wellengleichung formulieren", "Phasensprünge bei Reflexion" and "Wellenpakete".
+     * "Mechanische Wellen" (Q2): in the Leistungskurs both its tasks move into it. From the course rule of 5 December 2026
+     * (a course offers a task only when everything it requires belongs to the course) until #428 (8 December 2026) the
+     * Grundkurs offered neither: they required the Leistungskurs goals "Wellengleichung formulieren", "Phasensprünge bei
+     * Reflexion" and "Wellenpakete", which none of their parts examines.
      */
     private static final String WAVES = "he-physics-topic-dc38c943-11f6-5f4f-945b-67e330814727";
     private static final String WAVES_TASK = "eecb0af8-a45a-51fc-8987-2acb6292ca7f";
