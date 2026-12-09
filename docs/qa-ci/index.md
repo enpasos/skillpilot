@@ -20,6 +20,8 @@ Use this page by role: start with the bilingual handbooks and durable contracts 
   Local and GitHub Actions validation entry points.
 - [Automated OpenAI Dialog Regression (DE)](openai-dialog-regression.md)
   Repeatable API dialogs, isolated fixtures, cost limits, and separate host acceptance.
+- [OpenAI Portal Cases on Production](openai-portal-cases-on-production.md)
+  The review samples and the eight portal cases of the ChatGPT submission against the live origin, with a real model through the Codex CLI; what reaches production, cleanup, privacy and limits.
 - [Claude Coach Test Through the Web Interface](claude-coach-web-e2e.md)
   A browser agent operates claude.ai, the test program decides the learner's messages and reads the verdict from the public backend; setup on Windows, what reaches production, report and limits.
 - [Claude Plugin Pre-Check with a Real Model (Headless Host)](claude-plugin-e2e.md)
@@ -94,6 +96,8 @@ Nutze diese Übersicht nach Rolle: Starte mit den zweisprachigen Handbüchern un
   Lokale Validierungskommandos und GitHub-Actions-Einstiegspunkte.
 - [Automatische OpenAI-Dialogregression](openai-dialog-regression.md)
   Wiederholbare API-Dialoge, isolierte Fixtures, Kostenlimits und getrennte Host-Abnahme.
+- [OpenAI-Portalfälle auf der Produktion (EN)](openai-portal-cases-on-production.md)
+  Die Beispiel-Lernenden der Review-Seite und die acht Portalfälle der ChatGPT-Einreichung gegen die laufende Produktion, mit echtem Modell über die Codex CLI; was auf der Produktion entsteht, Aufräumen, Datenschutz und Grenzen.
 - [Claude-Coach: Test über die Weboberfläche (EN)](claude-coach-web-e2e.md)
   Ein Browser-Agent bedient claude.ai, das Testprogramm bestimmt die Nachrichten der lernenden Person und liest das Urteil aus dem öffentlichen Backend; Einrichtung unter Windows, was die Produktion erreicht, Bericht und Grenzen.
 - [Claude-Plugin: Vorprüfung mit echtem Modell ohne Oberfläche (EN)](claude-plugin-e2e.md)
