@@ -4,7 +4,8 @@ Stand: 9. Dezember 2026. Gemessen auf der Basis `ec6930942c` (`main` mit Fall 9,
 `fix/mathe-lk-b1-kanten` auf `3afb98816b` umgesetzt (`main` mit den Physik-Aufgabenkanten #444). Grundlage ist die
 Analyse `tmp/r7-handover/analyse.md` (außerhalb des Repositorys). Die Entscheidung hat der Koordinator (Claude) am
 9. Dezember 2026 getroffen, nicht der Product Owner. Die Zahlen gelten für beide Basen; wo #444 eine Zahl ändert,
-steht es bei der Tabelle.
+steht es bei der Tabelle. Danach ist `main` mit KK3 a (#450, `814173870d`) eingemischt; was sich dadurch ändert, steht
+im Abschnitt „Läufe“.
 
 ## Änderung im Katalog
 
@@ -21,7 +22,7 @@ Im Mathematikkatalog `DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json` ändert sich nu
   Exponentialfunktionen (LK)“; `e9ad45b9` „Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen“.
 - Beide Felder sind bytegleich mit der Fassung vor R7 (`9faeba0c13^`), die Codex in MA geprüft hatte.
 - Mathematik hat 1.617 statt 1.616 `requires`-Relationen, die Wurzel „Gymnasium (DE)“ 11.562 statt 11.561 (auf
-  `ec6930942c` 11.577 statt 11.576; #444 nimmt 15 Physikkanten heraus).
+  `ec6930942c` 11.577 statt 11.576; #444 nimmt 15 Physikkanten heraus; nach dem Merge mit #450 11.563 statt 11.562).
 - Von den 27 hessischen Abituraufgaben verlangen jetzt 11 zusammen 16 fachliche Kanten (vorher 10 und 14). 16 behalten
   nur die Eröffnung `71cec9fb`: neun nach R5, sieben nach R7. Die Anrechnungen steigen von 21 auf 26.
 - Ein Bestehen von LK B1 erlässt wieder 51 atomare Ziele (die Hülle hat 52 Ziele; die Eröffnung zählt nicht).
@@ -196,6 +197,28 @@ Alle Läufe auf dem Zweig nach der Umsetzung auf `3afb98816b` (`main` mit #444),
   `build:application`, `pip install` und die Konformität (getrennt gelaufen, oben).
 - **Dokumentation:** `check:generated-doc-notices`, `check:generated-status-registry`, `check:docs-indexes` und
   `check:terminology` grün.
+
+### Nach dem Merge mit `main` (#450)
+
+`main` mit KK3 a (#450, `814173870d`) und den OpenAI-Portalfällen (#449) ist mit einem Merge-Commit eingemischt.
+Konflikte gab es nur in erzeugten Dateien, im K4-Zeiger und in der Management Summary. Alle Läufe im schlanken
+Arbeitsbaum:
+
+- **Neu erzeugt:** der K4-Beleg (gegenüber dem von KK3 a ändert sich nur der Hash des Mathematikkatalogs; der
+  Konsumentenbeleg von KK3 a bleibt aktuell) und der Qualitätsstatus (nur Mathematik 1.616 → 1.617 und die Wurzel
+  11.562 → 11.563). Kein Kartenbericht, keine Reifestufe und kein Pin ändert sich.
+- **Einheiten nach Regel:** 934 Einheiten, 1.060 Aufgaben, 32 bleiben, 199 schließen ab, 812 wandern, 17 ohne
+  geprüftes Ziel. KK3 a bringt die wandernde Physik-Leistungskursaufgabe `28c24066`, LK B1 wie oben eine wandernde
+  Mathematikaufgabe mehr.
+- **Prüfungen:** `testTaskUnitPlacement.ts`, `validate:graph`, `check:transitive-minimality`,
+  `check:goal-source-rationale-coverage`, `validate:composition-views` (0 Fehler, 2576 Hinweise),
+  `validate:learning-units`, `check:math-duration-composition-views`, `validate_schemas.py` und
+  `quality:curriculum-status:check` grün; der ganze Schritt „Verify committed curriculum quality status“ ist grün.
+- **Paketkonformität:** besteht, der Digest bleibt `sha256:30e6e86b…`; kein Pin ändert sich.
+- **Backend:** dieselben 15 Klassen mit 870 Tests grün.
+- **Curriculum-Schritte der CI:** 54 ausgewählte Schritte, die Mathematik, Physik, Einheiten, Karten oder Pakete
+  lesen, grün. `check:docs-links` meldet dieselben 42 Ziele außerhalb des Arbeitsbaums wie vor dem Merge; die vier
+  übrigen Dokumentationsprüfungen sind grün.
 
 ## Offene Punkte
 

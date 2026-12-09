@@ -35,7 +35,7 @@ Die Leistungskursaufgabe LK B1 `68a262fc` verlangt wieder die beiden Ziele, die 
 
 **Nachweise.** Auf dem Zweig über `main` mit #444 (`3afb98816b`) sind Graph, Minimalität, Abdeckung der Quellbegründungen, Mathematikansichten (bytegleich) und Einheiten grün; `validate:learning-units` zählt 811 wandernde Aufgaben und 17 ohne geprüftes Ziel (vorher 810 und 18). Der Reifestatus ist neu erzeugt, und der ganze Schritt „Verify committed curriculum quality status“ ist grün. Die Paketkonformität bestätigt den neuen Inhaltsdigest `sha256:30e6e86b…`. 15 Backend-Klassen bestehen mit 870 Tests. Von 110 gelaufenen Curriculum-Schritten sind 105 grün; die fünf roten sind Umgebungsfehler des schlanken Arbeitsbaums (keine gebaute Anwendung, kein `bwrap`, Dokumentlinks auf nicht ausgecheckte Pfade). Das V9-Register bleibt unverändert.
 
-**Integration offen.** PR folgt.
+**Integration offen.** PR folgt. `main` mit KK3 a (#450, `814173870d`) ist mit einem Merge-Commit eingemischt: K4-Beleg und Reifestatus sind neu erzeugt (Wurzel 11.563 `requires`), die Einheiten nach Regel zählen 1.060 Aufgaben, 812 wandernde und 17 ohne geprüftes Ziel. Der Paketdigest bleibt `sha256:30e6e86b…`. Auf dem Merge sind Graph, Minimalität, Ansichten, Einheiten, Schemata, der Schritt „Verify committed curriculum quality status“, die Paketkonformität, 54 ausgewählte Curriculum-Schritte und dieselben 15 Backend-Klassen mit 870 Tests grün.
 
 ## 9. Dezember 2026, 07:53 MEZ – Physik: Aufgabenkanten ohne Prüfung (Issue #428)
 
