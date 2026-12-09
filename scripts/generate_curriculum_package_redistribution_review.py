@@ -55,7 +55,8 @@ V13_MQ3_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-mq3-2026
 V13_MQ4_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-mq4-20261205.review.json")
 V13_MS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-ms-20261205.review.json")
 V13_MA_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-ma-20261207.review.json")
-V13_ACTIVE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-case9-20261208.review.json")
+V13_CASE9_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-case9-20261208.review.json")
+V13_ACTIVE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-extremum-20261209.review.json")
 V13_SCHEMA = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_V2 = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review-v2.schema.json"
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
@@ -2381,16 +2382,21 @@ def run_self_test(
     )
 
     if TARGET_PROFILE_ID == "full-standalone-v1.3":
-        vector_source_override = review["pathClassificationOverrides"][-1]
-        if vector_source_override != {"role": "provenance-report", "classId": "skillpilot-data",
-                "provenanceClass": "skillpilot-authored",
-                "pathPrefix": "data/assessment-sources/plane-vector-ladder-20261128-typesetting-v1/author-assessments.json"}:
-            raise ReviewError("The original structured vector task source requires an exact content classification")
-        case("vector-source-pretending-to-be-released-software", "PATH_CLASSIFICATION_OVERRIDE_DRIFT",
-             lambda value: value["pathClassificationOverrides"][-1].update({"classId": "software-contracts"}))
-        case("vector-source-directory-inherits-content-label", "PATH_CLASSIFICATION_OVERRIDE_DRIFT",
-             lambda value: value["pathClassificationOverrides"][-1].update({
-                 "pathPrefix": "data/assessment-sources/plane-vector-ladder-20261128-typesetting-v1/"}))
+        for label, source_path in (
+            ("vector", "data/assessment-sources/plane-vector-ladder-20261128-typesetting-v1/author-assessments.json"),
+            ("extremum", "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json"),
+        ):
+            source_indexes = [i for i, row in enumerate(review["pathClassificationOverrides"])
+                              if row.get("pathPrefix") == source_path]
+            if len(source_indexes) != 1 or review["pathClassificationOverrides"][source_indexes[0]] != {
+                    "role": "provenance-report", "classId": "skillpilot-data",
+                    "provenanceClass": "skillpilot-authored", "pathPrefix": source_path}:
+                raise ReviewError(f"The original structured {label} task source requires an exact content classification")
+            case(f"{label}-source-pretending-to-be-released-software", "PATH_CLASSIFICATION_OVERRIDE_DRIFT",
+                 lambda value, i=source_indexes[0]: value["pathClassificationOverrides"][i].update({"classId": "software-contracts"}))
+            case(f"{label}-source-directory-inherits-content-label", "PATH_CLASSIFICATION_OVERRIDE_DRIFT",
+                 lambda value, i=source_indexes[0], p=source_path: value["pathClassificationOverrides"][i].update({
+                     "pathPrefix": p.rsplit("/", 1)[0] + "/"}))
         drawing_indexes = [i for i, row in enumerate(review["assetDecisions"])
                            if row["provenanceClass"] == pillow.PROVENANCE_CLASS
                            and row["provenanceSource"] == pillow.SOURCE]
@@ -2568,6 +2574,11 @@ def select_runtime_v13_candidate() -> None:
         "pathPrefix": "data/assessment-sources/plane-vector-ladder-20261128-typesetting-v1/author-assessments.json",
         "classId": "skillpilot-data",
         "provenanceClass": "skillpilot-authored",
+    }, {
+        "role": "provenance-report",
+        "pathPrefix": "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json",
+        "classId": "skillpilot-data",
+        "provenanceClass": "skillpilot-authored",
     })
     CLASS_SPECS = tuple({**spec, "artifactRoles": spec["artifactRoles"] +
                         (["learning-unit-coverage-review"] if spec["classId"] == "skillpilot-data" else [])}
@@ -2632,6 +2643,7 @@ def main() -> int:
         V13_MQ4_LEDGER.resolve(),
         V13_MS_LEDGER.resolve(),
         V13_MA_LEDGER.resolve(),
+        V13_CASE9_LEDGER.resolve(),
     }:
         parser.error("The historical runtime 1.3 ledger is retained by sealed evidence; generate a separate candidate with explicit --ledger")
     if args.runtime_v13_candidate:
@@ -2687,7 +2699,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v13_candidate:
-                previous = read_json(V13_MA_LEDGER)
+                previous = read_json(V13_CASE9_LEDGER)
             review = build_review(source, previous)
             diagnostics = validate_review(review, source, schema)
             if diagnostics:
