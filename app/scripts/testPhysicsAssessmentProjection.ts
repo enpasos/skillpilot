@@ -859,9 +859,15 @@ assert.equal(quantumTaskLeftViews.size, 32)
 const quantumTaskDurationPairs = [...quantumTaskLeftViews].filter(id => newHesseDurationViewIds.has(id)).length
 assert.equal(quantumTaskDurationPairs, 2)
 const quantumTaskOriginalPairs = quantumTaskLeftViews.size - quantumTaskDurationPairs
+// KK3 (a) (9 December 2026): the own Leistungskurs task 28c24066 joins the collection "Übungen Q3" of the 30 original
+// and the two additional duration Leistungskurs views.
+const interferenceTaskOriginalPairs = 30
+const interferenceTaskDurationPairs = 2
 assertCount('practiceTaskPairs',
-  4278 - retiredOriginalPairs - retiredMixedMotionOriginalPairs - quantumTaskOriginalPairs + 10 + hesseUnitClosingTaskPairs,
-  320 - retiredHesseDurationPairs - retiredMixedMotionDurationPairs - quantumTaskDurationPairs + 4 + hesseUnitClosingTaskPairs,
+  4278 - retiredOriginalPairs - retiredMixedMotionOriginalPairs - quantumTaskOriginalPairs + 10 + hesseUnitClosingTaskPairs
+    + interferenceTaskOriginalPairs,
+  320 - retiredHesseDurationPairs - retiredMixedMotionDurationPairs - quantumTaskDurationPairs + 4 + hesseUnitClosingTaskPairs
+    + interferenceTaskDurationPairs,
   'Expose every current canonical collection obligation, including the new individual and nested assessments.')
 assertCount('abiturTaskPairs', 480, 32, 'Every applicable view must expose both Abitur sample exams and all eight proposals.')
 assertCount('preservedSekITaskPairs', 30, 0, 'Preserve the source-backed Sek-I task placements, including six SL/SN astronomy placements.')
