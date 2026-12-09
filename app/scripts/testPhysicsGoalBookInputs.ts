@@ -659,7 +659,7 @@ const HESSE_E1_ASSESSMENT_IDS = new Set([
   'f13ca187-b680-5f47-b4ad-76bd474bd8a2',
 ])
 // The pilot integration of 1 Dec 2026 adds eleven unit openings; the thirteen closing tasks of the Hessian units
-// E.2 and E.3 enter with their release (then practiceAssessment 268, total 902). The curricular atoms are unchanged.
+// E.2 and E.3 enter with their release (then practiceAssessment 267, total 901). The curricular atoms are unchanged.
 // KK3 (a) of 9 Dec 2026 adds the own Leistungskurs task 28c24066 (practiceAssessment 255, total 889).
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
   curricularAtomic: 497,
