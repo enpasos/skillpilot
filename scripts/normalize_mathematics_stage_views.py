@@ -2047,13 +2047,6 @@ class Normalizer:
                 continue
             if not target and goal_id not in required:
                 raise ValueError(f'{view["viewId"]}: no current learner demand for planar vector {goal_id}')
-            if placement.get('parentId', '') is None:
-                # A scope-wide role declaration: the goal keeps the learning place of the
-                # canonical subtree that holds it and is a preparation in this view.
-                if target or 'closingTask' in placement:
-                    raise ValueError(f'{view["viewId"]}: a root role declaration is no target: {goal_id}')
-                view['rootNodes'].insert(0, dict(kind='goalEntry', goalId=goal_id, projectionRole='prerequisiteOnly'))
-                continue
             if placement.get('earlierDemand') == 'foreignPhysics':
                 bound = placement.get('earlierDemandPlace', ['SekII', 'E'])
                 if not any(row['goalId'] == goal_id and row.get('demandPlace') == bound for row in foreign):
@@ -2074,6 +2067,16 @@ class Normalizer:
             if (closing := placement.get('closingTask')) is not None:
                 if self.goals[closing['goalId']].get('requires') != [goal_id]:
                     raise ValueError(f'{view["viewId"]}: unrelated planar-vector closing task')
+                if closing.get('parentId', '') is None:
+                    # The closing task of a preparation takes the role of its goal: a
+                    # preparation that nothing requires, which the learner's projection
+                    # leaves out, as the closing task of the Physics goal b77a7e93 is
+                    # absent where that goal is a preparation. Declared at the root, it
+                    # overrides the target role of the canonical subtree that holds it.
+                    if target:
+                        raise ValueError(f'{view["viewId"]}: the closing task of a target has a place: {goal_id}')
+                    view['rootNodes'][0:0] = [dict(kind='goalEntry', goalId=closing['goalId'], projectionRole='prerequisiteOnly')]
+                    continue
                 closing_leaf = dict(kind='goalEntry', goalId=closing['goalId'])
                 if 'beforeGoalId' in placement and closing['parentId'] == placement['parentId']:
                     leaves.append(closing_leaf)
