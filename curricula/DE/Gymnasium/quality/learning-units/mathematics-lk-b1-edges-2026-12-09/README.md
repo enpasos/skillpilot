@@ -142,9 +142,10 @@ Alle anderen Länder und Zeilen bleiben gleich, ebenso `incourse`.
   `check:math-duration-composition-views` ist grün; keine Ansicht ändert sich.
 - **Test** `app/scripts/testTaskUnitPlacement.ts`, Abschnitt 4c: Zeile LK B1 mit den beiden Kanten und fünf
   Anrechnungen, R7-Liste im Kommentar mit sieben Aufgaben.
-- **K4-Pfeilbeleg** `k4-current-offer.successor.actual.json`: neu erzeugt auf dem Stand nach #444; gegenüber dessen
-  Beleg (`../physics-he-task-edges-428-2026-12-08/`) ändert sich nur der Hash des Mathematikkatalogs. Zeiger in
-  `scripts/config/physics-arrow-current-receipts.json`: Konsumenten weiter auf #428, K4 auf diesen Ordner.
+- **K4-Pfeilbeleg** `k4-current-offer.successor.actual.json`: neu erzeugt auf dem Merge mit `main` nach #450
+  (KK3 a); gegenüber dessen Beleg (`../physics-course-boundary-kk3a-2026-12-09/`) ändert sich nur der Hash des
+  Mathematikkatalogs. Zeiger in `scripts/config/physics-arrow-current-receipts.json`: Konsumenten auf KK3 a (der
+  Konsumentenbeleg bleibt gültig), K4 auf diesen Ordner.
 - **Quellbegründungs-Abdeckung** `docs/qa-ci/status/goal-source-rationale-coverage.*`: neu erzeugt, 1.617
   `requires`-Relationen. Die Quellbegründungen selbst ändern sich nicht (kein Text geändert).
 - **Qualitätsstatus** `docs/qa-ci/status/curriculum-quality-status.*`: siehe „Läufe“.
@@ -214,7 +215,7 @@ Alle Läufe auf dem Zweig nach der Umsetzung auf `3afb98816b` (`main` mit #444),
 | Datei | SHA-256 | Inhalt |
 |---|---|---|
 | `mathematik-katalogaenderung.actual.json` | `cdfa2d46a90d9bfcaf1b98180a89dd622e56ef532060c561154fcca1fc56d1af` | Änderung von LK B1 gegenüber `ec6930942c`, vorher und nachher, mit den Kataloghashes |
-| `k4-current-offer.successor.actual.json` | `34e475b5cf3379423891b5c6d2a211016ab7fcb5930da36a97b1df46e65b3938` | aktueller K4-Pfeilbeleg |
+| `k4-current-offer.successor.actual.json` | `bea206ca372d173abcb045a84593336627bb1649f2e35e3b1ccf466c8b1ba658` | aktueller K4-Pfeilbeleg |
 
 Läufe und Protokolle stehen außerhalb des Repositorys unter `tmp/r7-handover/b1/ci/`. Die Übergabe steht in
 `tmp/r7-handover/uebergabe-b1.md`.
