@@ -100,6 +100,23 @@ corrected in the candidate:
   correction. His look at the corrected card in the client follows the
   deployment.
 
+Production runs commit `5c9616d3043b` since the late evening of 9 December
+2026 (read from `https://skillpilot.com/version.json`). It carries the
+orientation rule, the corrected flashcard and the changed case. On it the
+sample check passed for P1 to P5, and the case runner played all eight cases
+with the ZIP named above at the reasoning effort medium. Seven passed in the
+tool order of the case file. In P4 the model's first receipt confirmation
+carried a mistyped value, with two characters of the one-time receipt value
+missing. The server answered with a conflict, the coach read the context once
+more and confirmed, and the case went on through the exam, its grading and
+the save. The runner counts every call that did not succeed, so it reported
+P4 as failed; played again, P4 passed in the tool order of the case file. In
+P2 the coach wrote "In der Oberstufe erwarten dich drei spannende
+Themenbereiche" and, after the closure, that the orientation is completed and
+saved; it named no path, no direction and no saved choice. This is a model
+replay and no host acceptance. Open: the Product Owner's look at an
+orientation in the ChatGPT client and in Claude, and at the corrected card.
+
 Retention as the server showed it on 8 December 2026, from read-only output
 the Product Owner pasted, which is his observation and no recorded trace:
 
