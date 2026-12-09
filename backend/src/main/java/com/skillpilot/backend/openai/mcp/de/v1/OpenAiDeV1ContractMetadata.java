@@ -50,7 +50,7 @@ public final class OpenAiDeV1ContractMetadata {
     public static final String LEGACY_GOAL_VISUALIZATION_RESOURCE_CLASSPATH =
             "/openai/retained/skillpilot/coach/v1/legacy-1.0.0/goal-visualization.html";
     public static final String MEMORY_CARD_PRACTICE_ARTIFACT_SHA256 =
-            "f96bbd79c5dbfc93763ff3df688c9f1d84fc5eb93325ae6d5cbc01f9488d1cf0";
+            "e964084ba77124729ef913f8c258f8a781b0bad93a32c382b799304b8585b298";
     public static final String MEMORY_CARD_PRACTICE_RESOURCE_URI =
             "ui://skillpilot/coach/v1/sha256-"
                     + MEMORY_CARD_PRACTICE_ARTIFACT_SHA256
@@ -80,7 +80,8 @@ public final class OpenAiDeV1ContractMetadata {
             "7e1e4f1acbc61a9b50e620ebdf56f10c782517f6454edb1777a8d796832c2962",
             "3665591f88892a89ce22bec7076e7ed7727db8b9360b438f1e1345e9a01bf7cb",
             "aae01ed523f6268fd5948db66879176049e99140e7bda48d8891a425a89fe2eb",
-            "fb2957bf97ff084d8b7efc66b44b6e78c30d98e73e4272f4462ec5239a000b6f");
+            "fb2957bf97ff084d8b7efc66b44b6e78c30d98e73e4272f4462ec5239a000b6f",
+            "f96bbd79c5dbfc93763ff3df688c9f1d84fc5eb93325ae6d5cbc01f9488d1cf0");
     /** Loopback-only transport target behind the dedicated V1 reverse proxy. */
     public static final String INTERNAL_MCP_PATH = "/internal/openai/v1/mcp";
     /** Loopback-only metadata target rewritten from the public path-specific URL. */

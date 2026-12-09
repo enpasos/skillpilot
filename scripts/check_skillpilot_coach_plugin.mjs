@@ -1418,7 +1418,7 @@ assertBehaviorFragments(
   policy,
   [
     /`learningPlanToday\.activeGoalAnnouncement` verbatim once[\s\S]+exact\s+localized `activeGoal\.title`[\s\S]+never substitute the\s+description/u,
-    /A bare path choice starts the dialogue; it is not completion/u,
+    /Naming a topic area starts the dialogue; it is not completion/u,
     /meaningful engagement with that follow-up or a direct-continue\s+request as orientation completion evidence, not advance consent/u,
     /Wait for a separate\s+learner answer and consent before the write/u,
     /content-free\s+acknowledgement\s+is insufficient evidence/u,
@@ -1452,8 +1452,30 @@ assert.ok(
   orientationSection,
   "The coaching policy must contain a dedicated motivation and orientation mode.",
 );
-assert.match(orientationSection[1], /present every\s+supplied path/u);
+assert.match(orientationSection[1], /present every\s+supplied topic area/u);
 assert.match(orientationSection[1], /practical contexts/u);
+// Product Owner, 9 December 2026: an orientation shows what the part it opens is
+// about; its entries are topic areas that are all learned, never paths to choose.
+assert.match(
+  orientationSection[1],
+  /are the topic areas\s+of that one part, not alternatives\. All of them belong to it and will be\s+learned; none is chosen or dropped/u,
+  "Orientation must present its outlook entries as topic areas that are all learned, not as alternatives.",
+);
+assert.match(
+  orientationSection[1],
+  /Toward the learner call them topic areas\s+\(German: Themenbereiche\), never paths, learning paths, routes, tracks or\s+directions/u,
+  "Orientation must never call its topic areas paths toward the learner.",
+);
+assert.match(
+  orientationSection[1],
+  /Never\s+present it as a decision about the way ahead[\s\S]+only the completion of the\s+orientation is saved/u,
+  "An interest named in orientation is no choice of a direction and is never saved.",
+);
+assert.doesNotMatch(
+  orientationSection[1],
+  /learning map|selected path|supplied path|path choice/iu,
+  "Orientation must not describe its outlook as a map of paths to choose from.",
+);
 assert.match(
   orientationSection[1],
   /meaningful engagement with that follow-up or a direct-continue\s+request as orientation completion evidence, not advance consent[\s\S]+wait for a separate learner answer\s+before persisting/u,
@@ -1560,7 +1582,7 @@ assertBehaviorFragments(
   skill,
   [
     /feedback\/closure response from the new content/u,
-    /direct-continue request as\s+orientation evidence, not advance consent[\s\S]+wait for a\s+separate learner answer before saving mastery/u,
+    /direct-continue request as\s+orientation evidence, not advance consent[\s\S]+wait\s+for\s+a\s+separate learner answer before saving mastery/u,
   ],
   "coach skill task and goal closure",
 );

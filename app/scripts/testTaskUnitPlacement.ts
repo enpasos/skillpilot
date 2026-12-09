@@ -498,7 +498,8 @@ for (const profile of ['gk', 'lk'] as const) {
     }
     const own: Record<string, string[]> = {
       'physics-q3-electromagnetic-light': ['7e2017d0-e76e-559c-bace-d5d7809a241f'],
-      'physics-q3-light-interference': ['caf8fc1e-83d5-5aaf-8863-0f7d4948ace5', '90f8f0dc-d919-54a2-a487-93547706e40e', ...(profile === 'lk' ? ['e1abfda1-f1c4-5b32-a6bd-da605698bf73'] : ['36d5b915-1cb8-5a05-b64a-5f9497a33d1f'])],
+      // KK3 (a): the own Leistungskurs task 28c24066 examines only c71315c1 and moves to the end of its child.
+      'physics-q3-light-interference': ['caf8fc1e-83d5-5aaf-8863-0f7d4948ace5', '90f8f0dc-d919-54a2-a487-93547706e40e', ...(profile === 'lk' ? ['e1abfda1-f1c4-5b32-a6bd-da605698bf73', '28c24066-77e9-5e41-8aee-5b6d4b67cb05'] : ['36d5b915-1cb8-5a05-b64a-5f9497a33d1f'])],
       'physics-q3-optical-applications': [],
       'he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e': ['22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'],
       'physics-q3-bohr-energy-levels': ['d0eb16e9-9a52-5237-baca-ad5a14a4c59b'],
@@ -737,7 +738,9 @@ for (const stem of ['gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'sekii-gk', 
 // curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/README.md). A task requires
 // only goals it examines completely; one that examines none keeps only the opening and credits nothing, and so does one
 // that these edges would place before content it needs in any view that holds it (R7: GK A1, GK B2, GK C1, LK A1, LK A3,
-// LK A5, LK B1, LK C1).
+// LK A5, LK C1). LK B1 has its two edges and five credits back since 9 December 2026: its sample solution differentiates
+// only e^(±0.02x) and e^(±ax), the case of d0a9e407 that lies before it in every view, not the Leistungskurs chain rule
+// ae5010cc (curricula/DE/Gymnasium/quality/learning-units/mathematics-lk-b1-edges-2026-12-09/README.md).
 {
   const math = landscapes.find(landscape => landscape.landscapeId === '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced')!
   const mathGoals = new Map(math.goals.map(goal => [goal.id, goal]))
@@ -788,8 +791,8 @@ for (const stem of ['gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'sekii-gk', 
       ['edaf0bb4-e12e-5a6c-b484-91124ba209f3']],
     '0c36723f-0de5-5bdb-8f07-3e67405c855e': ['LK A10', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
       []],
-    '68a262fc-43f4-5d23-af30-853870bfd45b': ['LK B1', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
-      []],
+    '68a262fc-43f4-5d23-af30-853870bfd45b': ['LK B1', ['164921f6-3bf7-5efc-a438-ea4759dca9ef', 'e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd'],
+      ['164921f6-3bf7-5efc-a438-ea4759dca9ef', 'e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd', 'c65ecabf-d00b-4e2d-99ae-b64692325ffb', 'e7350739-c89f-5c7b-b4d1-717d6a767298', 'e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c']],
     '5d3fd2c4-7c7e-569e-ae02-75486573f3cc': ['LK B2', ['49f9059a-876c-5051-8146-d008b5cc691c', '6ca8ad6b-a770-5d5e-9f91-7211c54c45b0', '647888d2-8e23-52b2-a2ec-fad3f31cb1a6'],
       ['49f9059a-876c-5051-8146-d008b5cc691c', '6ca8ad6b-a770-5d5e-9f91-7211c54c45b0', '647888d2-8e23-52b2-a2ec-fad3f31cb1a6', '7feaaebd-cc8d-522b-8b3a-ea22675c65dd', '993a14e8-60f0-5764-9340-b2447a5fa84b']],
     '000b2764-c5d9-5521-b39e-fc15a4aa72e2': ['LK C1', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],

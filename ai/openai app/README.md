@@ -140,6 +140,14 @@ usable while the conversation goes on (8 December 2026):
   cards once at the version the refusal names. Only a successful receipt
   records a rating.
 
+A formula on a card may scroll sideways when it is wider than the card, and
+its vertical overflow is cut (`.math-inline` and `.math-display` in
+`widget/src/memory-card-practice.css`, 9 December 2026). A browser computes
+`overflow-y: auto` for an element that states only `overflow-x: auto`, and a
+formula with indices or a fraction then showed a small vertical scroll bar
+beside it, which the Product Owner saw in the desktop client. A small
+vertical padding keeps the ink of a tall formula inside the clipping edge.
+
 ### What the Codex client does with the component
 
 Read on 8 December 2026 from the webview bundle of the Codex VS Code extension
@@ -160,8 +168,16 @@ client.
   a tab in the side panel beside the thread: the same iframe, outside the
   virtualized list, never destroyed for being off-screen.
 
-Whether that side panel stays visible in the desktop client's voice
-presentation is settled only by a run in the real client.
+Observed by the Product Owner in the desktop client on 9 December 2026 (his
+report, no recorded trace): with voice on, the card view disappeared again,
+"Keep in view" did not keep it usable, and the cards were properly visible
+only after he turned voice off. The side panel therefore does not solve
+practice during voice. Since that day the start result tells the coach what
+its one sentence says in a spoken conversation: the cards are used on the
+screen and the learner turns voice off for the practice and can turn it on
+again afterwards. The FAQ of the web app carries the same advice (entry
+`chatgpt-voice-flashcards`). Whether "Keep in view" helps in a written
+conversation is not observed yet.
 
 ### Voice in the Codex client
 

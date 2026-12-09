@@ -25,7 +25,7 @@ The same day he chose the reviewer access route: a review login on
 skillpilot.com in its small form. The server checks a username and a
 password, the page prepares a fresh sample learner for the chosen case in the
 reviewer's browser with the web app's own first-party calls, and the reviewer
-chooses **Start learning** personally. It is implemented locally. Production configuration and verification are pending. He
+chooses **Start learning** personally. It was implemented locally that day; the production configuration followed on 9 December 2026 (below). He
 also looked at the OpenAI Platform and reported what it shows: the business
 verification of the organization is approved, the draft names the developer
 "enpasos GmbH", and the organization's one project has global data residency.
@@ -35,6 +35,70 @@ He set no country restriction on 8 December 2026; the package names no
 country list. Production runs commit `cdad75d6851c` since that afternoon (read
 from `https://skillpilot.com/version.json`). It holds the 1.2.3 backend and
 not yet the review login.
+
+On 9 December 2026 the Product Owner set up the review entrance on the
+production server, which ran commit `3afb98816b6a`: the operator program
+printed `configured`, and after the restart the status read from outside was
+`on`. His sign-in check with the credentials (`verify openai`) is not recorded
+here. The same day two automated checks ran against production with synthetic
+sample learners that were deleted again
+([OpenAI portal cases on production](../qa-ci/openai-portal-cases-on-production.md)).
+The review page's own sample logic prepared, repeated, renewed and deleted the
+samples of P1 to P5. A real model then played the eight portal cases through
+the Codex CLI with the coach instructions of the submission ZIP (SHA-256
+`92695ee709306def5326eb8989937710e0148a8b4332a33d4022f6d3b328687d`) and made
+the tool calls of the case file, in their order, in every case. This is a
+model replay (layer 3 in section 6): it shows nothing visible, skips the card
+rating in P3 and installs no plugin, so the acceptance in the real ChatGPT
+client remains open.
+
+In his check of P2 in the ChatGPT client that day the Product Owner found the
+goal image in order, and he saw the coach present the outlook of the
+orientation as learning paths to choose from. He decided that an orientation
+shows what a unit is about and fixes no direction (decision at the top of
+`AGENTS.md`). The skill and the coaching policy of the candidate changed with
+that rule, so the submission ZIP is a new one, SHA-256
+`c1724de7f14fcf454b399b482c46ff0d02f8897f4507b0779397f97be026e2d4`. The
+package checks ran again on it. The eight portal cases of the morning were
+played with the previous ZIP. With the new ZIP the case runner played P1 and
+P2 against production the same day, which still ran the previous backend:
+both passed with the tool calls of the case file, and in P2 the coach wrote
+"Drei spannende Themenbereiche erwarten dich". All eight are played again
+once production runs the backend that carries the same wording.
+
+That evening the Product Owner played P3 in the ChatGPT desktop client against
+production (his report with screenshots and pasted text, his observation and
+no recorded trace). The client had plugin 1.2.2 from the Git marketplace
+installed, so the run is no host acceptance of 1.2.3. The flashcard appeared
+as a component with "Im Blick behalten", its back showed set formulas, his
+rating "Gewusst" was taken ("Heute noch: 0 von 1"), and the card check was
+saved after his closing message. He reported two points, and both are
+corrected in the candidate:
+
+- At message 4 of the case, "Danke, ich habe keine Fragen mehr. Weiter
+  bitte.", the coach saved the opening and at once started the offered next
+  goal with a task of its own, as the rule for a plain "weiter" has it. The
+  case expects only the opening to be closed at that message. He approved the
+  new message "Danke, ich habe keine Fragen mehr. Bitte schließe den Einstieg
+  ab." The case text is part of the manifest in the ZIP, so the ZIP is a new
+  one, SHA-256
+  `2c55fa8d9aff4d3a8d974027f24622e46c829eef80f668598e7cfdf9f998a08c`. The
+  package checks ran again on it. With it the case runner played P3 three
+  times against production at the reasoning effort his client showed
+  (medium): each time that turn made the context read and the completion
+  write and nothing else, and the case passed.
+- A small vertical scroll bar stood beside a formula on the card. The
+  flashcard component now cuts the vertical overflow of a formula; a browser
+  turns that overflow into a scroll bar as soon as the formula may scroll
+  sideways. The card of the case was rendered before and after in Chromium
+  with the component's own renderer and style: the scroll bar is gone,
+  nothing of the formula is cut, and a formula wider than the card still
+  scrolls sideways. The changed component is a new content-addressed
+  resource (`sha256-e964084ba771…`), its predecessor stays served byte for
+  byte, and the advertised contract fingerprint is now `130a03a82665…`. The
+  ZIP holds neither the component nor the contract and is unchanged by this
+  correction. His look at the corrected card in the client follows the
+  deployment.
 
 Retention as the server showed it on 8 December 2026, from read-only output
 the Product Owner pasted, which is his observation and no recorded trace:
@@ -425,6 +489,16 @@ answer, and after a rebuild or reopening card, side and ratings match. Formulas:
 have a system of equations set as a task, then have a transformation
 explained; every spoken formula is set in the chat as soon as the coach uses
 it, and the two equations stand one below the other.
+
+The flashcard check was not met in the Product Owner's run of 9 December 2026
+in the desktop client (his report, no recorded trace): with voice on the card
+view disappeared again, "Keep in view" did not keep it usable, and the cards
+were properly visible only after he turned voice off. A workaround is built
+since that day: in a spoken conversation the coach says that the cards are
+used on the screen and that the learner turns voice off for the practice, and
+the FAQ of the web app says the same. Whether the acceptance check becomes
+this workaround (the coach names it, practice with voice off works and keeps
+the ratings) is the Product Owner's decision.
 
 The old review video remains strictly historical `1.0.0` evidence: SHA-256
 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,

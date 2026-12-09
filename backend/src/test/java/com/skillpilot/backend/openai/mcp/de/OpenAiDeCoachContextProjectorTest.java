@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.ai.CoachStateProjection;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
+import com.skillpilot.backend.ai.OrientationPurposeGuidance;
 import com.skillpilot.backend.domain.CopySource;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.GoalSourceLink;
@@ -367,7 +368,9 @@ class OpenAiDeCoachContextProjectorTest {
                         "Speichere belegten Erfolg bei gewöhnlichen Zielen und Prüfungen sofort",
                         "„Dein aktives Lernziel: Warum Mathematik? – Denken, Muster & Zukunft“",
                         "Verwende den Titel, nicht die Beschreibung",
-                        "Landkarte",
+                        "knappen Überblick über alle in orientationOutlook gelieferten Themenbereiche",
+                        "Alle Themenbereiche gehören dazu und werden gelernt",
+                        "nenne sie nie Pfade oder Richtungen",
                         "praktisch nützlich",
                         "neugierig",
                         "beginnt erst das motivierende Gespräch",
@@ -379,19 +382,26 @@ class OpenAiDeCoachContextProjectorTest {
                         "nicht zu einer unverbundenen Zielliste",
                         "keine Fachkompetenz")
                 .doesNotContain("Ein Überblick über Möglichkeiten von Analysis bis Stochastik.")
-                .doesNotContain("zwei unabhängigen Checks", "Transfer", "Feynman");
+                .doesNotContain("zwei unabhängigen Checks", "Transfer", "Feynman")
+                .doesNotContain("Landkarte", "gewählten Pfad", "Pfadwahl");
         assertThat(context.policies())
                 .anySatisfy(policy -> assertThat(policy)
                         .contains("Prüfe weder Vorwissen", "Detailwissen")
                         .contains("keine Wissens-, Übungs-, Transfer-, Recall- oder Prüfungsaufgabe"))
                 .anySatisfy(policy -> assertThat(policy)
-                        .contains("nur eine angebotene Möglichkeit", "noch kein Abschluss", "kein Auftrag zum Zielwechsel"))
+                        .contains("nur einen angebotenen Themenbereich", "noch kein Abschluss",
+                                "kein Auftrag zum Zielwechsel"))
                 .anySatisfy(policy -> assertThat(policy)
                         .contains("aktive persönliche Anschlussfrage", "Abschlussbereitschaft")
                         .contains("warte auf eine weitere Lernendenantwort", "Speichere erst nach dieser Zustimmung")
                         .contains("sofortiger unverbundener Zielliste ist verboten", "niemals fachliche Kompetenz"));
         assertThat(String.join("\n", context.policies()))
-                .doesNotContain("Speichere Mastery nur nach zwei unabhängigen Checks");
+                .doesNotContain("Speichere Mastery nur nach zwei unabhängigen Checks")
+                .doesNotContain("Lernlandkarte", "Pfadauswahl", "Pfadwahl", "gewählten orientationOutlook-Pfad");
+        // What an orientation is for (Product Owner, 9 December 2026), in the session's language only.
+        assertThat(context.policies())
+                .contains(OrientationPurposeGuidance.DE)
+                .doesNotContain(OrientationPurposeGuidance.EN);
     }
 
     @Test
@@ -429,17 +439,25 @@ class OpenAiDeCoachContextProjectorTest {
                         "Save warranted ordinary or exam mastery immediately",
                         "“Your active learning goal: Why mathematics? – Thinking, patterns & the future”",
                         "Use the title, not the description",
-                        "only selects a path starts the motivational dialogue",
+                        "only names a topic area starts the motivational dialogue",
+                        "All topic areas belong to the learning ahead and will be learned",
+                        "never call them paths or directions",
                         "active personal follow-up",
                         "invite questions or closure, and wait for a further learner answer",
                         "Save completion only after that separate consent",
                         "nextAllowedTools lists immediate actions and omits the conditional mastery write",
                         "call set_skillpilot_mastery for this activeGoal.goalId",
                         "never claim subject mastery")
-                .doesNotContain("An overview of possibilities from calculus to probability.");
+                .doesNotContain("An overview of possibilities from calculus to probability.")
+                .doesNotContain("selects a path", "selected path", "compact map");
+        assertThat(context.policies())
+                .contains(OrientationPurposeGuidance.EN)
+                .doesNotContain(OrientationPurposeGuidance.DE);
+        assertThat(String.join("\n", context.policies()))
+                .doesNotContain("learning map", "supplied path", "selected orientationOutlook path", "path choice");
         assertThat(context.policies())
                 .anySatisfy(policy -> assertThat(policy)
-                        .contains("merely selects an offered possibility", "not completion", "not a request to switch goals"))
+                        .contains("merely names an offered topic area", "not completion", "not a request to switch goals"))
                 .anySatisfy(policy -> assertThat(policy)
                         .contains("active personal follow-up", "readiness, not the reply to a closure discussion")
                         .contains("wait for a further learner answer", "Save completion only after that consent")
@@ -526,6 +544,9 @@ class OpenAiDeCoachContextProjectorTest {
                 assertThat(policies).contains(locale.equals("de")
                         ? "ausreichende Leistung zusammen mit einem Pausenwunsch wird zuerst gespeichert"
                         : "sufficient evidence together with a pause request is saved first");
+                // What an orientation is for belongs to orientation contexts only (9 December 2026).
+                assertThat(context.policies())
+                        .doesNotContain(OrientationPurposeGuidance.DE, OrientationPurposeGuidance.EN);
                 assertThat(context.instruction() + policies)
                         .doesNotContain("workFeedback", "outcomeFeedback", "always pass concrete feedback",
                                 "Übergib beim Abschluss immer", "earnedPoints plus complete work",
