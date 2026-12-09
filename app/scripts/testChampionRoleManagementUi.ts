@@ -145,6 +145,8 @@ try {
   endStatus = 200
   await outdated.getByRole('button', { name: 'Ja, Rolle beenden', exact: true }).click()
   await area.getByTestId('champion-role-notice').getByText(`Die Rolle „${OLD_COURSES_TITLE}“ ist beendet.`, { exact: true }).waitFor()
+  // The notice is shown before the roles are read again, so the card is awaited, not assumed.
+  await outdated.waitFor({ state: 'detached' })
   assert.equal(await cards.count(), 2, 'only the ended role is gone')
   assert.equal(await mathematics.count(), 1, 'the other roles of the account stay')
   assert.equal(await physics.count(), 1, 'the other roles of the account stay')
@@ -187,8 +189,9 @@ try {
   await area.getByTestId('champion-role-notice').getByText(`Du hast jetzt die Rolle „${COURSE_TITLE} · Gesamtes Curriculum“. Danke für dein Engagement!`, { exact: true }).waitFor()
   assert.deepEqual(writes.at(-1), { url: 'register', body: { curriculumId: COURSE, topicId: null, skillpilotId: DEVICE_ID } })
   assert.equal(await area.locator('form').count(), 0, 'the form closes after the role is taken on')
-  assert.equal(await cards.count(), 3, 'the new role is listed')
+  // Here too the notice comes before the roles are read again.
   await cards.filter({ hasText: `${COURSE_TITLE} · Gesamtes Curriculum` }).getByText('Maschinelle QS', { exact: true }).waitFor()
+  assert.equal(await cards.count(), 3, 'the new role is listed')
   if (shots) await area.screenshot({ path: `${shots}/5-role-added.png` })
 
   // A scope the account already holds cannot be chosen again.
