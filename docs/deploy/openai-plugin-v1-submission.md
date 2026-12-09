@@ -436,6 +436,14 @@ mit dem gespeicherten Zustand vergleichen. Eine Karte im Kartenfenster bewerten
 und den geänderten Wiederholungstermin unabhängig prüfen. Die aktuelle Demo
 aufnehmen und die anonyme Wiedergabe prüfen.
 
+Dazu gehören zwei Prüfungen im Sprachmodus (Product Owner, 8. und 9. Dezember
+2026). Karteikarten: Die Rückseite der zweiten Karte bleibt während des
+Sprechens und einer Antwort des Coaches bedienbar, und nach einem Neuaufbau
+oder erneuten Öffnen stimmen Karte, Seite und Bewertungen. Formeln: zuerst ein
+Gleichungssystem als Aufgabe stellen lassen, dann eine Umformung erklären
+lassen; jede gesprochene Formel steht gesetzt im Chat, sobald der Coach sie
+verwendet, und die beiden Gleichungen stehen untereinander.
+
 Das alte Reviewvideo bleibt ausschließlich historische `1.0.0`-Evidenz:
 SHA-256 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,
 11.104.503 Bytes, H.264/AAC, 1920 × 1080, 329,110 Sekunden. Content-addressierte

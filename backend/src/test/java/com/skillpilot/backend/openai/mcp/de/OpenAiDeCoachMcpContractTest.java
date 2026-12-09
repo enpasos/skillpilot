@@ -17,6 +17,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.skillpilot.backend.ai.CoachStateProjection;
 import com.skillpilot.backend.ai.ConversationLanguageGuidance;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
+import com.skillpilot.backend.ai.FormulaDisplayGuidance;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.api.ActiveGoalRequest;
 import com.skillpilot.backend.api.FrontierGoal;
@@ -1295,6 +1296,27 @@ class OpenAiDeCoachMcpContractTest {
                 .doesNotContain("SkillPilot-Kontext geladen");
         assertThat(result.structuredContent()).isInstanceOfSatisfying(Map.class, content -> assertThat(content)
                 .containsEntry("communicationLocale", "en-GB"));
+    }
+
+    @Test
+    void serverInstructionsShowEveryFormulaInTheChatWhileTheConversationIsSpoken() {
+        assertThat(contract.serverInstructions())
+                .contains("never with dollar delimiters. " + FormulaDisplayGuidance.EN)
+                .doesNotContain("{{FORMULA_DISPLAY}}");
+        assertThat(FormulaDisplayGuidance.EN)
+                .contains("In a spoken conversation (voice mode), every formula you use must also stand in the chat "
+                        + "as written mathematics at the moment you use it")
+                .contains("a task, an explanation, a hint, a calculation step, a solution or feedback")
+                .contains("the transcript of speech holds only its words")
+                .contains("say it in words in what is spoken")
+                .contains("A short formula may stand inside a written sentence")
+                .contains("one connected displayed block with one line per equation or step")
+                .contains("between \\[ and \\] that each stand on a line of their own")
+                .contains("never what you may reveal or when")
+                // The rule names no host and none of its mechanisms.
+                .doesNotContainIgnoringCase("codex")
+                .doesNotContainIgnoringCase("chatgpt")
+                .doesNotContain("::");
     }
 
     @Test

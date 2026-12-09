@@ -1,0 +1,52 @@
+[
+  {
+    "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+    "packetSha256": "sha256:7f06257443841290b89b9554bc96739bac6214513f11fb0b3711f336d67d2de4",
+    "reviewer": "Codex · unabhängige A/M/V9-Prüfung, Fall 9 (gpt-6.2-astra, nur lesend)",
+    "model": "GPT-6.2 (gpt-6.2-astra)",
+    "reviewedAt": "2026-12-08T17:35:20Z",
+    "A": {
+      "status": "atomic",
+      "reason": "Eine Aufgabe mit einem Punkt P und einer Ebene prüft das gesamte Ziel, wenn die Lernenden den Lotfußpunkt F konstruieren, |PF| berechnen und die Wahl dieser Strecke begründen. Für jeden anderen Ebenenpunkt Q gilt nach Pythagoras |PQ|² = |PF|² + |FQ|² > |PF|². Damit begründet derselbe Lösungsweg, warum die berechnete Länge der gesuchte Abstand ist.",
+      "suggestedSplit": []
+    },
+    "M": {
+      "status": "no_memory_needed",
+      "reason": "Die Kartensuche hat keine diesem Ziel zugeordnete Karte ergeben. Das Verfahren lässt sich aus Normalenrichtung, Geraden-Ebenen-Schnitt und Punktabstand herleiten, die Begründung aus dem Satz des Pythagoras. Für ihre Verbindung in einer Aufgabe ist keine zusätzliche Merkformel erforderlich."
+    },
+    "image": {
+      "fitsCurrentText": true,
+      "altTextDescribesImage": true,
+      "notes": "Links zeigt das Bild die Lotgerade durch P(4|2|5) mit Richtung (1,2,2) zur Ebene x + 2y + 2z = 9. Die Rechnung ergibt aus 18 + 9t = 9 den Parameter t = −1, den Lotfußpunkt F(3|0|3) und den Abstand 3. Der Alternativtext gibt diese Rechnung und die schematische Seitenansicht mit blauem Ebenenband, roter Lotstrecke und Rechtwinkelzeichen bei F korrekt wieder."
+    },
+    "V9": {
+      "status": "fail",
+      "findings": "Der Abstand zweier Raumpunkte wird für |PF| benötigt, und über dieses Ziel ist auch der Satz des Pythagoras für die Minimalitätsbegründung erreichbar. Das Spiegelungsziel verlangt zusätzlich einen Spiegelpunkt und den Nachweis der Mittelpunktbeziehung, obwohl das Verfahren beides nicht verwendet. Für F muss die Lotgerade mit der Ebene geschnitten werden, doch die Berechnung dieses Schnittpunkts ist über keine der beiden direkten Voraussetzungen erreichbar. Die beiden direkten Voraussetzungen sind auch untereinander nicht transitiv verbunden.",
+      "frozenTransferInRegistry": false
+    }
+  },
+  {
+    "goalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+    "packetSha256": "sha256:87b22d103119f6c3ef7a1fb96176735ae8ee075b3f0f34530623d11754ae3aa2",
+    "reviewer": "Codex · unabhängige A/M/V9-Prüfung, Fall 9 (gpt-6.2-astra, nur lesend)",
+    "model": "GPT-6.2 (gpt-6.2-astra)",
+    "reviewedAt": "2026-12-08T17:35:20Z",
+    "V9": {
+      "status": "fail",
+      "findings": "Die Parameterform der Geraden und die Punktprobe liefern den Ansatz, den Geradenpunkt in die Ebenengleichung einzusetzen. Für die anschließende Bestimmung des Parameters fehlt das über keine direkte Voraussetzung erreichbare Ziel „Lineare Gleichungen systematisch lösen“ (325771e1). Das Aufstellen einer Ebene aus geometrischen Bedingungen verlangt der Zieltext nicht. Die beiden Formwechselziele überschneiden sich beim Übergang zwischen Koordinaten- und Normalenform, und bei gegebener Koordinatengleichung entfällt dieser Übergang ganz. Zwischen den fünf direkten Voraussetzungen besteht kein transitiver Pfad.",
+      "frozenTransferInRegistry": true
+    }
+  },
+  {
+    "goalId": "2f8a3a90-717d-5ac1-b54e-facca26e9008",
+    "packetSha256": "sha256:4664a6abb091bc61be1399dbd13e716338224dd77aec776c93aab8e0c5f7239b",
+    "reviewer": "Codex · unabhängige A/M/V9-Prüfung, Fall 9 (gpt-6.2-astra, nur lesend)",
+    "model": "GPT-6.2 (gpt-6.2-astra)",
+    "reviewedAt": "2026-12-08T17:35:20Z",
+    "V9": {
+      "status": "fail",
+      "findings": "Teil 1 nutzt die Punktprobe auf der Geraden, Teil 3 das Normieren des Normalenvektors für die Hessesche Normalenform und Teil 4 das Bestimmen der Schnittfigur am Quader. Das für Teil 2 benötigte Schnittpunktziel 3def350a ist über das Schnittfigurenziel 3aea4d33 und dessen Voraussetzung bd3576b8 bereits erreichbar. Keine Teilaufgabe verlangt die Schnittgerade zweier Ebenen, einen Vergleich von LGS-Lösungsstrategien, besondere Geradenlagen zu Koordinatenachsen oder Koordinatenebenen, das Lotfußpunktverfahren oder ein Vektorprodukt. Auch parameterabhängige Winkel- und Lagebedingungen, Geradenscharen, Ebenenscharen und Parabelbahnen kommen nicht vor. Damit sind neun der zwölf direkten Voraussetzungen fachlich entbehrlich, obwohl keine der zwölf über eine andere direkte Voraussetzung erreichbar ist.",
+      "frozenTransferInRegistry": true
+    }
+  }
+]
