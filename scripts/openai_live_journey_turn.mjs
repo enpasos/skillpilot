@@ -132,7 +132,9 @@ export async function runLiveJourneyTurn(fixture, { packaged, contract, config, 
       reasoning: { effort: config.reasoningEffort }, include: ['reasoning.encrypted_content'] }
     const publicPayload = parseJson(publicJson(payload, fixture, alias, apiKey, receiptCapability, receiptAlias), 'sanitized test prompt')
     const requestBody = { ...publicPayload, store: false, max_output_tokens: config.maxOutputTokens, service_tier: 'default' }
-    assert.ok(Buffer.byteLength(JSON.stringify(requestBody)) <= config.maxRequestBytes, 'Orientation model request exceeds its byte limit')
+    const requestBytes = Buffer.byteLength(JSON.stringify(requestBody))
+    assert.ok(requestBytes <= config.maxRequestBytes,
+      `Orientation model request exceeds its byte limit (${requestBytes} > ${config.maxRequestBytes})`)
     const response = await actor.respond(publicPayload, phase)
     assert.ok(Array.isArray(response?.output), 'Actor returned no tool decision')
     const actions = response.output.filter(item => item?.type === 'function_call')
@@ -232,7 +234,7 @@ async function main() {
   if (values.codex) assert.ok(!process.env.CI, 'The opt-in Codex turn runs locally')
   const config = JSON.parse(readFileSync(resolve(root, 'scripts/config/openai-dialog-eval.json'), 'utf8'))
   Object.assign(config, { maxRequests: 4, maxRequestsPerTurn: 4, maxOutputTokens: 2_048,
-    maxRequestBytes: 180_000, requestTimeoutMs: 30_000, maxEstimatedUsd: 2 })
+    maxRequestBytes: 200_000, requestTimeoutMs: 30_000, maxEstimatedUsd: 2 })
   validateConfig(config, new Date(), { requireCurrentPricing: values.model === true })
   const fixture = parseJson(await boundedBody(process.stdin, 128 * 1024), 'test stdin')
   const packaged = bindDialogSubmissionPackage(values.zip[0])

@@ -56,6 +56,84 @@ there);
 Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
+## Product decision of 9 December 2026: an orientation shows what a unit is about and fixes no direction
+
+In his check of the ChatGPT lane the Product Owner saw the coach present the
+outlook of an orientation goal as "Lernpfade" and ask which of them the
+learner wants ("Drei spannende Lernpfade erwarten dich", "Möchtest du diesen
+Pfad näher entdecken?"). He decided on **9 December 2026**: an orientation
+goal conveys what the unit it opens is about and what that is good for, and
+it sparks interest. It must never give the impression that the learner picks
+a direction that is then pursued for good.
+
+1. **The rule.** The entries of the reviewed outlook (`paths` in the data)
+   are the topic areas of the one part of the curriculum the goal opens (a
+   subject, a course or a unit), not alternatives: all of them belong to it
+   and are learned, none is chosen or dropped. Toward the learner the coach
+   calls them topic areas ("Themenbereiche"), never paths, learning paths,
+   routes, tracks or directions, and introduces the overview so that it is
+   clear that all of it lies ahead. What the learner is curious about opens
+   the conversation and decides nothing about the way ahead; the coach never
+   says that a choice or direction was set, saved or will be pursued.
+2. **What is stored.** Only the completion of the orientation; the interest
+   is not stored. The `pathId` passed with the completion keeps its one
+   effect, which this decision does not change: where the learner chooses the
+   next goal (AutoPilot off, no followed plan, no successor started) the
+   first offered goal of that entry starts, and the choice after it is free
+   again. The coach calls that the entry point and no commitment.
+3. **One source.** `ai/OrientationPurposeGuidance` holds the wording in
+   German and English. The ChatGPT lane states it where a rule that must hold
+   at once belongs, in tool results: as a policy of every orientation
+   context, in the instruction of an orientation goal and in the result of an
+   orientation completion (`OpenAiDeCoachContextProjector`,
+   `OpenAiDeV1McpContractAdapter`); and also in the server instructions and
+   in the skill and coaching policy of plugin 1.2.3. The policy reaches a
+   session with the installed 1.2.2 as well. Field names, schemas, tools,
+   descriptions, annotations and UI resources are unchanged. The server
+   instructions belong to the advertised contract, so its fingerprint changes
+   as it did with the formula rule, and the skill belongs to the submission
+   ZIP, which was a new one (SHA-256
+   `c1724de7f14fcf454b399b482c46ff0d02f8897f4507b0779397f97be026e2d4` at
+   that point; the submission dossier names the ZIP in force).
+4. **Claude, the same day** (his word: the same problem there must be fixed
+   as well). In the Claude lane the interest never had an effect: the context
+   carries no identifiers of the entries and the backend alone decides what
+   follows. The wording had the same fault in a milder form; in the coach web
+   run of 7 December 2026 the coach asked "Welche dieser drei Richtungen
+   interessiert dich am meisten?". The Claude context now carries the rule
+   from the same source as `orientationOutlook.instruction`, before the
+   entries and in the session language (`ClaudeV1CoachContextProjector`).
+   That is a tool result: the context has no declared output schema, so no
+   tool name, description, annotation, schema or server instruction changes,
+   the completion contract fingerprint stays, no learning session pauses, and
+   there is nothing to report to Anthropic. The server instructions ("do not
+   invent paths", "summarize the positive direction") and two sentences of
+   the published skill 1.2.2 ("a path choice starts a tailored follow-up")
+   keep their wording until Claude plugin 1.2.3, which is published after
+   Anthropic's decision. No work on Gemini.
+5. **Evidence so far, and acceptance.** Wording rehearsals with real
+   models and without tools, on the outlook that production returned for
+   portal case P2. ChatGPT lane, through the Codex CLI: the orientation rules
+   of the skill and the context with the new policies and instruction. The
+   coach wrote "drei spannende Themenbereiche, die alle zu deinem
+   Mathematikkurs gehören", asked "Was davon macht dich besonders
+   neugierig?", and answered the question whether only Analysis follows now
+   with "Du wirst alle drei Themenbereiche kennenlernen" and "Dein Interesse
+   legt aber nicht fest, was du anschließend lernst." Claude lane, a Claude Opus subagent with the
+   orientation parts of the server instructions and of the published skill:
+   without the rule it wrote "Es gibt drei große Wege", "Welcher dieser Wege
+   spricht dich spontan am meisten an?" and later "Deine Wahl eben"; with the
+   rule in the context "Zum Kurs gehören drei Themenbereiche. Alle drei
+   lernst du, keiner fällt weg" and "Damit legst du nichts fest". A rehearsal
+   is no acceptance. With the new ZIP the case runner played P1 and P2
+   against production the same day, which still ran the previous backend
+   ([OpenAI portal cases on production](docs/qa-ci/openai-portal-cases-on-production.md)):
+   both passed with the tool calls of the case file, the `orientationPathId`
+   included, and the coach wrote "Drei spannende Themenbereiche erwarten
+   dich". All eight cases are played again once production runs this
+   backend, and the acceptance is the Product Owner's look at an orientation
+   in the ChatGPT client and in Claude.
+
 ## Product decision of 9 December 2026: a formula stays readable in a spoken conversation
 
 In his voice test of the ChatGPT lane the Product Owner saw a system of
@@ -1027,7 +1105,12 @@ reply and one save the coach begins the successor that the result returns,
 without a list. The read choice is the internal case R5. P3 starts with the
 focus on the momentum unit of E.2 and AutoPilot off (the unit's opening, the
 momentum goal, two saves, one released card); under the subject focus the
-same goal needs four saves, which a test keeps.
+same goal needs four saves, which a test keeps. Message 4 of P3 asks the
+coach to close the opening ("Bitte schließe den Einstieg ab.", approved by
+the Product Owner on 9 December 2026): at the earlier "Weiter bitte." the
+coach in his desktop client saved the opening and at once started the
+offered next goal, as the rule for a plain "weiter" has it. A message of a
+portal case that shall only close a goal says so.
 `submission/annotation-justifications.json` holds one reason per tool and
 hint. The published marketplace mirror is unchanged, so the validator that an
 export ships lives in `scripts/lib/openai_marketplace_validator.mjs`. The
@@ -1068,7 +1151,11 @@ the case file. Both use synthetic learners and delete them; the case runner
 is a model replay that shows nothing visible, skips the card rating of P3 and
 installs no plugin, so it replaces no host acceptance. That day both passed
 on production (eight of eight cases, each in the tool order of the case
-file). The Product Owner looked at the OpenAI
+file). A replay that stands for a client names that client's reasoning
+effort (`COACH_REASONING_EFFORT`, `COACH_MODEL`): the CLI's default is no
+effort, the desktop client of that day ran the same model at medium, and at
+a plain "weiter" after an opening the coach started the next goal in the
+client and not in the replay. The Product Owner looked at the OpenAI
 Platform the same day and reported: business verification approved, the
 draft's developer "enpasos GmbH", the organization's one project with global
 data residency, a 1.2.1 draft in the portal. He set no country restriction.
@@ -5430,7 +5517,15 @@ Interpretation:
   due cards once. The host is never recognised by its name. A changed component
   is a new content-addressed resource: the start tool's resource URI and the
   advertised contract fingerprint change with it, and its predecessor stays
-  served byte for byte.
+  served byte for byte. Since 9 December 2026 a formula on a card cuts its
+  vertical overflow: a browser gives a formula that may scroll sideways a
+  small vertical scroll bar as well, which the Product Owner saw beside a
+  formula with indices in the desktop client (his report); a formula wider
+  than the card still scrolls sideways. The card component of the Claude lane
+  (`ai/claude/app/src/memory-card-practice.css`) states the same sideways
+  overflow for a displayed formula; no scroll bar was observed there, and a
+  change of that component waits for Anthropic's decision like every change
+  of the Claude lane.
 * Normal in-chat card practice and strict Verified Recall are separate modes.
   Only Verified Recall can supply the hard, no-help evidence used by the
   memory-goal mastery rule. Completing today's due cards must not be described

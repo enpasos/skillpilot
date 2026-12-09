@@ -45,6 +45,11 @@ import org.springframework.test.context.ActiveProfiles;
  * a formula used in a spoken conversation also stands in the chat ({@code FormulaDisplayGuidance}, Product Owner,
  * 9 December 2026). Nothing else of the five ChatGPT contexts changed, and the Gemini contexts are unchanged.</p>
  *
+ * <p>The orientation wording of 9 December 2026 ({@code OrientationPurposeGuidance}, Product Owner, 9 December 2026)
+ * moved no recorded value: none of the five learners has an orientation goal active, so all five ChatGPT contexts are
+ * in selection mode and carry neither the orientation policies nor the orientation instruction. Recorded anew that
+ * day, the file was byte-identical; the Gemini contexts and the coach states are unchanged.</p>
+ *
  * <p>Excluded from the comparison: calendar dates (the plan status names today's date and week), which the
  * normalization replaces, and the build-stamped visualization URL of the OpenAI lane ({@code ?v=<build>}): the
  * projector is built here without a server build, as the recording was. To record anew, run with

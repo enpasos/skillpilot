@@ -12,6 +12,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.ai.OrientationPurposeGuidance;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.api.ActiveGoalContext;
 import com.skillpilot.backend.api.FrontierGoal;
@@ -872,7 +873,15 @@ class ClaudeV1CoachContextProjectorTest {
 
         Map<String, Object> projected = (Map<String, Object>) context.get("orientationOutlook");
         assertNotNull(projected);
-        assertEquals(Set.of("paths"), projected.keySet());
+        assertEquals(List.of("instruction", "paths"), List.copyOf(projected.keySet()));
+        // Product Owner, 9 December 2026: the rule that the entries are topic areas which are all learned, and no
+        // direction a learner chooses, stands before the entries, in the session language.
+        assertEquals(OrientationPurposeGuidance.DE, projected.get("instruction"));
+        when(toolFacade.getOrientationOutlook("internal-learner", "en")).thenReturn(outlook);
+        Map<String, Object> english = (Map<String, Object>) projector
+                .projectContext("internal-learner", 7, "en").get("orientationOutlook");
+        assertEquals(OrientationPurposeGuidance.EN, english.get("instruction"));
+        assertEquals(projected.get("paths"), english.get("paths"));
         List<Map<String, Object>> paths = (List<Map<String, Object>>) projected.get("paths");
         assertEquals(1, paths.size());
         assertEquals(

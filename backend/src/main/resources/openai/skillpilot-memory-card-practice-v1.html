@@ -260,10 +260,15 @@ h1 {
   font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif;
 }
 
+/* A formula may scroll sideways when it is wider than the card. Without a stated vertical overflow the browser
+   computes "auto" for it as well, and a formula whose indices reach a little below its line then shows a tiny
+   vertical scrollbar beside it. The padding keeps those indices inside the clipping edge. */
 .math-inline {
   display: inline-block;
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.12em 0;
   vertical-align: middle;
   margin: 0 0.08em;
 }
@@ -273,6 +278,8 @@ h1 {
   width: 100%;
   margin: 0.75rem 0;
   overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.12em 0;
   text-align: center;
 }
 
