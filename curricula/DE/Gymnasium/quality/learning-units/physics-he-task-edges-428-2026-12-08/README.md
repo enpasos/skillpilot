@@ -211,6 +211,36 @@ Gemessen nach der Nachbesserung; Variante A hatte im Grundkurs fünf Ziele mehr 
 
 Alle Läufe im schlanken Arbeitsbaum, am 8. Dezember 2026 und nach dem Einmischen von `main` am 9. Dezember 2026. „Ausgangsstand im selben Baum“ heißt: die Bytes von `d6ad494b36` aller geänderten Dateien schreibgeschützt über den Arbeitsbaum gelegt und den Ordner dieses Belegs ausgeblendet.
 
+### Nach dem Einmischen von #442
+
+Am 9. Dezember 2026 auf dem Merge `7a2dc4341d` mit `main` auf `ec6930942c` (Fall 9 der Mathematik, #442, und Formeln in der ChatGPT-Spur, #443). Vorher lief dieselbe Kombination auf einem lokalen Hilfszweig (`e6d447cd43`: dieser Zweig mit dem Kopf `eb14a3486f` von #442). Der Merge übernimmt dessen Auflösung; gegenüber dem Hilfszweig kommen nur die 25 Dateien von #443 dazu, keine davon unter `curricula/` oder `docs/qa-ci/status/`. Dieses Paket landet nach Fall 9 und erzeugt deshalb neu, was beide ändern:
+
+- **K4-Pfeilbeleg** ([K4-Beleg](k4-current-offer.successor.actual.json)): auf dem Merge-Stand neu erzeugt. Es ändert sich nur der Hash des Mathematikkatalogs (`cb1ad7dc…`, der Katalog nach Fall 9, bytegleich mit #442). Der Beleg der Pfeilverbraucher bleibt unverändert. Beide Zeiger in `scripts/config/physics-arrow-current-receipts.json` zeigen weiter auf diesen Ordner.
+- **Reifestatus** `docs/qa-ci/status/`: die Dateien von #442 und der Unterschied zweier Erzeugungen im selben schlanken Baum, einmal mit den Bytes von `eb14a3486f` für die 43 geänderten Dateien und ohne diesen Ordner, einmal auf dem Hilfszweig. Der Unterschied ist derselbe wie beim Merge mit `main` (Abschnitt [Nach dem Einmischen von main](#nach-dem-einmischen-von-main)). Gegenprobe: Der Merge-Stand unterscheidet sich im JSON vom Stand vor dem Merge genau so wie #442 von `07d9d1e4f2`, bis auf den Zeitstempel. Die aus der JSON-Datei gerenderten Markdown-Dateien sind bytegleich. Was `--check` im schlanken Baum als veraltet meldet, ist auf #442 und auf dem Merge-Stand gleich.
+- **Kartenbericht** `docs/qa-ci/status/memory-card-review-canonical-physics-full.md` (Commit `7344931f3b`): Die hessische Grundkursansicht zeigt 567 statt 568 sichtbare Ziele, weil `b585ff81` seit der Nachbesserung nur noch den Leistungskurs nennt. Die Curriculum CI von #444 (Run [48247633040](https://github.com/enpasos/skillpilot/actions/runs/48247633040)) fand den veralteten Bericht. Lokal war er durchgerutscht: `quality:curriculum-status:check` prüft nur die drei Statusdateien. Die CI erzeugt dagegen mit `npm run quality:curriculum-status` vorher alle Kartenberichte neu und vergleicht den ganzen Ordner. `quality:memory-card-review:report:all` auf dem Hilfszweig ändert nur diesen Bericht.
+- **Planprüfung** (`LearningPlanCompatibilityCacheIntegrationTest`, von `main` seit dem ersten Merge): Der Test `theReadingWithoutTheCourseRuleOfTasksIsAnotherCheck` nahm die Wellenaufgaben `eecb0af8` und `ab2b9c0f` als Aufgaben, die der Grundkurs nach der Kursregel nicht anbietet. Seit diesem Paket bietet er sie an: `eecb0af8` verlangt die LK-Wellengleichung `e160acb4` nicht mehr, `ab2b9c0f` statt seiner beiden LK-Ziele die Ersatzkante auf `cb0ced6d`. Die backend-ci von #444 fand den Test (1 von 3385). Er nimmt jetzt die Q2-Klausuraufgabe `50328a4f`. Sie ist in „Übungen Q2“ die einzige Aufgabe mit GK- und LK-Tag, die die Kursregel aus dem Grundkurs nimmt. `d350cfa7` und `acf192a8` nennen nur den Leistungskurs; sie nimmt schon der Kursfilter heraus, auch ohne die Kursregel. Mit `CourseTaskScopeIntegrationTest` zusammen: 36 Tests bestanden, 1 Messmethode übersprungen (nur mit `SKILLPILOT_I212_MEASURE=1`); Protokoll sha256 `606a40df2f7f7e15b247a283f14bfa239d83d8541d00d4fa6837d3401b037159`.
+- **Katalogsicht**: unverändert 934 Einheiten, 257 mit Aufgabe; von 1059 Aufgaben schließen 199 ab, 810 rücken, 18 prüfen nichts.
+- **W1**: Physik 670 und Ledger 852 Zeilen mit Beleg wie vorher; die Mathematik hat durch Fall 9 1152 statt 1155, deshalb verlassen 397 statt 394 Zeilen den Beleg.
+- **Auf dem Merge-Stand `7a2dc4341d` selbst**: `quality:memory-card-review:report:all` lässt `docs/qa-ci/status/` unverändert. Pfeilbelege und K4-Beleg sind bytegleich mit dem Hilfszweig.
+
+| Lauf auf dem Hilfszweig | Ergebnis |
+|---|---|
+| `validate:graph`, `check:transitive-minimality`, `test:transitive-minimality` | bestanden |
+| `generate_laender_physics_stage_views.py --check` und die beiden hessischen Prüfungen | bestanden |
+| `check:math-duration-composition-views`, `check:he-math-duration-projection` | bestanden |
+| `validate:composition-views` | bestanden: 387 Ansichten, 0 Fehler, 2576 Warnungen |
+| `validate:learning-units`, `test:learning-unit-contracts`, `testTaskUnitPlacement` | bestanden, 0 Befunde der Stufe 1 |
+| `test:physics-goal-book-inputs` | bestanden (W1 siehe oben) |
+| `test:physics-source-method-routes` (Pfeilprüfungen) | bestanden |
+| `quality:memory-card-review:check:all`, `test:memory-card-origins` | bestanden |
+| die sechs Prüfungen der Quellbegründungen, `check:generated-doc-notices`, `check:generated-status-registry` | bestanden |
+| `test:curriculum-maturity-floors`, `check:curriculum-maturity-floors` | bestanden |
+| `validate_schemas.py`, `generate_curriculum_package_learning_unit_contracts.py --check`, `validate_curriculum_package_contracts.py` | bestanden |
+| `run_curriculum_release_model_conformance.sh` (wie in der CI mit `committed-bindings`) | Ableitung v1.3, Bereitschaftsbindungen und Quellprüfung bestanden; die Zeichnungsprüfung und die Redistributionsprüfung brauchen Mathematik-Zielbilder, die der schlanke Baum nicht hat |
+| `test:deep-understanding-rollout` | scheitert wie auf dem Ausgangsstand (dieselbe Assertion zu fehlenden Mathematik-Zielbildern) |
+| `quality:curriculum-status:check` | Untergrenzen bestanden; veraltet nur im schlanken Baum (siehe oben) |
+| Gradle, dieselben 17 Klassen wie beim Merge mit `main` | 610 Tests, 0 fehlgeschlagen, 2 übersprungen (aus denselben Gründen); drei Tests mehr kommen aus #442 in `CourseTaskScopeIntegrationTest`. Protokoll sha256 `0c62b94cbeda27bc13507922701ba76eca5802d29e42f1bf550f183a40fba923` |
+
 ### Nach dem Einmischen von main
 
 Am 9. Dezember 2026 auf dem Merge `5e5febdfda` mit `main` auf `07d9d1e4f2` (Paket MA, #438, und die Kartenübung in ChatGPT, #440). Dieses Paket landet nach MA und erzeugt deshalb neu, was beide ändern:

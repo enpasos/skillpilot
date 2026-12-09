@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "math-normalenform-fall9-20261208-df3b143a295adce4",
+  "reviewedAt": "2026-12-08T17:45:59Z",
+  "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Vorschlag gpt-6.2-sol, Prüfung gpt-6.2-astra, nur lesend)",
+  "goals": [
+    {
+      "goalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+      "reason": "Die drei Fälle decken die aktuelle Beschreibung vollständig ab, weil die lernende Person jeweils aus beiden Gleichungen bestimmt und begründet, ob die Schnittmenge aus einem Punkt besteht, leer ist oder die ganze Gerade umfasst. Dieser Wechsel der Lösungsmenge trägt drei eigenständige Nachweise, die mit den gegebenen Daten und dem gesicherten Vorwissen möglich sind. Das Ziel schreibt die Darstellungen vor und lässt den Rechenweg offen, weshalb die beobachtbare Leistung und die Aufgabenstellungen auch gleichwertige Begründungen zulassen müssen. unique-intersection: Akzeptiert: Aus $4t=4$ folgt eindeutig $t=1$. Der zugehörige Punkt $S=(1,2,1)$ erfüllt beide Gleichungen, und die Eindeutigkeit des Parameterwerts begründet die Eindeutigkeit des Schnittpunkts. parallel-separate: Akzeptiert: Auf der Geraden gilt für jeden Parameterwert $z=0$, während die Ebene durch $z=2$ gegeben ist. Dieser Vergleich begründet unmittelbar, dass die Gerade parallel zur Ebene verläuft und die Schnittmenge leer ist. line-contained: Akzeptiert: Die Ebenengleichung vereinfacht sich für jedes $s\\in\\mathbb{R}$ zu $2=2$, sodass die gesamte Gerade $k$ die Schnittmenge bildet. An der ersten Koordinate $2+s$ lässt sich zudem ablesen, dass verschiedene Parameterwerte verschiedene gemeinsame Punkte liefern.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "line-plane-intersection",
+            "essentialUnderstandingDe": "Ein gemeinsamer Punkt muss gleichzeitig die Geradengleichung und die Ebenengleichung erfüllen. Die durch Einsetzen entstehende Parameterbedingung kann genau einen Parameterwert liefern, einen Widerspruch ergeben oder für jeden reellen Parameterwert erfüllt sein. Diese Ergebnisse bedeuten geometrisch genau einen Schnittpunkt, eine zur Ebene parallele Gerade ohne gemeinsamen Punkt beziehungsweise eine vollständig in der Ebene liegende Gerade mit unendlich vielen gemeinsamen Punkten.",
+            "essentialUnderstandingEn": "A common point must satisfy both the line equation and the plane equation. The parameter condition obtained by substitution can yield exactly one parameter value, produce a contradiction, or hold for every real parameter value. Geometrically, these results mean exactly one intersection point, a line parallel to the plane with no common point, or a line lying entirely in the plane with infinitely many common points, respectively.",
+            "observablePerformanceDe": "Die lernende Person bestimmt aus beiden Gleichungen, für welche Parameterwerte der Geradenpunkt in der Ebene liegt, und deutet das Ergebnis geometrisch. Bei genau einem Parameterwert berechnet sie den Schnittpunkt und prüft ihn in beiden Ausgangsgleichungen. Erfüllt kein Parameterwert die Bedingung, begründet sie, dass die Gerade parallel zur Ebene verläuft und nicht in ihr liegt. Erfüllt jeder Parameterwert die Bedingung, begründet sie, dass die gesamte Gerade in der Ebene liegt.",
+            "observablePerformanceEn": "The learner uses both equations to determine for which parameter values the point on the line lies in the plane and interprets the result geometrically. If there is exactly one parameter value, the learner calculates the intersection point and verifies it in both original equations. If no parameter value satisfies the condition, the learner explains why the line is parallel to and separate from the plane. If every parameter value satisfies the condition, the learner explains why the entire line lies in the plane."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "line-plane-intersection"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 3,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "line-plane-intersection-variation",
+            "textDe": "Die Einsetzrechnung führt in unterschiedlichen Fällen auf genau einen Parameterwert, einen Widerspruch oder eine Identität. Entsprechend wechselt die geometrische Deutung zwischen einem eindeutigen Schnittpunkt, einer parallelen Geraden ohne Schnittpunkt und einer vollständig in der Ebene liegenden Geraden.",
+            "textEn": "In different cases, substitution leads to exactly one parameter value, a contradiction, or an identity. Accordingly, the geometric interpretation varies between a unique intersection point, a parallel line without an intersection point, and a line lying entirely in the plane."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "unique-intersection",
+            "taskDemandDe": "Gegeben sind $g:\\vec{X}=t(1,2,1)$ mit $t\\in\\mathbb{R}$ und $E:x+y+z=4$. Bestimme den Schnittpunkt, prüfe ihn in beiden Gleichungen und deute das Ergebnis geometrisch.",
+            "taskDemandEn": "Given $g:\\vec{X}=t(1,2,1)$ with $t\\in\\mathbb{R}$ and $E:x+y+z=4$, determine the intersection point, verify it in both equations, and interpret the result geometrically.",
+            "expectedPerformanceDe": "Einsetzen ergibt $t+2t+t=4$, also $4t=4$ und damit eindeutig $t=1$. Aus der Geradengleichung folgt $S=(1,2,1)$. Die Geradenprobe ergibt $1\\cdot(1,2,1)=(1,2,1)$, die Ebenenprobe ergibt $1+2+1=4$. Gerade und Ebene haben somit genau einen gemeinsamen Punkt.",
+            "expectedPerformanceEn": "Substitution gives $t+2t+t=4$, hence $4t=4$ and the unique value $t=1$. The line equation yields $S=(1,2,1)$. Verification in the line equation gives $1\\cdot(1,2,1)=(1,2,1)$, and verification in the plane equation gives $1+2+1=4$. The line and plane therefore have exactly one common point.",
+            "understandingFocusDe": "Der eindeutig bestimmte Parameterwert liefert genau einen Punkt, dessen Zugehörigkeit zur Geraden und zur Ebene überprüfbar ist.",
+            "understandingFocusEn": "The uniquely determined parameter value yields exactly one point whose membership in both the line and the plane can be verified."
+          },
+          {
+            "id": "parallel-separate",
+            "taskDemandDe": "Gegeben sind $h:\\vec{X}=(1,0,0)+t(1,1,0)$ mit $t\\in\\mathbb{R}$ und $F:z=2$. Gibt es einen Schnittpunkt? Begründe deine Antwort mithilfe der beiden Gleichungen und deute das Ergebnis geometrisch.",
+            "taskDemandEn": "Given $h:\\vec{X}=(1,0,0)+t(1,1,0)$ with $t\\in\\mathbb{R}$ and $F:z=2$, is there an intersection point? Justify your answer using both equations and interpret the result geometrically.",
+            "expectedPerformanceDe": "Auf $h$ gilt für jeden Parameterwert $z=0+0t=0$. Einsetzen in die Ebenengleichung ergibt $0=2$, also einen Widerspruch. Kein Parameterwert erfüllt die Ebenengleichung. Da alle Punkte der Geraden die dritte Koordinate $0$ und alle Punkte der Ebene die dritte Koordinate $2$ haben, verläuft die Gerade parallel zur Ebene, ohne in ihr zu liegen.",
+            "expectedPerformanceEn": "On $h$, every parameter value gives $z=0+0t=0$. Substitution into the plane equation yields $0=2$, a contradiction. No parameter value satisfies the plane equation. Since every point on the line has third coordinate $0$ and every point in the plane has third coordinate $2$, the line is parallel to and separate from the plane.",
+            "understandingFocusDe": "Die unlösbare Parameterbedingung weist nach, dass kein gemeinsamer Punkt existiert, und wird als parallele Lage außerhalb der Ebene gedeutet.",
+            "understandingFocusEn": "The unsatisfiable parameter condition establishes that no common point exists and is interpreted as a parallel line lying outside the plane."
+          },
+          {
+            "id": "line-contained",
+            "taskDemandDe": "Gegeben sind $k:\\vec{X}=(2,1,-1)+s(1,2,-3)$ mit $s\\in\\mathbb{R}$ und $G:x+y+z=2$. Bestimme die gemeinsamen Punkte und deute das Ergebnis geometrisch.",
+            "taskDemandEn": "Given $k:\\vec{X}=(2,1,-1)+s(1,2,-3)$ with $s\\in\\mathbb{R}$ and $G:x+y+z=2$, determine the common points and interpret the result geometrically.",
+            "expectedPerformanceDe": "Einsetzen ergibt $(2+s)+(1+2s)+(-1-3s)=2$. Durch Zusammenfassen folgt $2+0s=2$, also die Identität $2=2$. Die Lösungsmenge der Parameterbedingung ist damit $\\mathbb{R}$. Jeder Punkt der Geraden erfüllt die Ebenengleichung. Da die erste Koordinate $2+s$ mit dem Parameter variiert, entstehen unendlich viele verschiedene gemeinsame Punkte. Die Gerade liegt vollständig in der Ebene; die Menge der gemeinsamen Punkte ist die gesamte Gerade $k$.",
+            "expectedPerformanceEn": "Substitution gives $(2+s)+(1+2s)+(-1-3s)=2$. Collecting terms yields $2+0s=2$, hence the identity $2=2$. The solution set of the parameter condition is therefore $\\mathbb{R}$. Every point on the line satisfies the plane equation. Since the first coordinate $2+s$ varies with the parameter, there are infinitely many distinct common points. The line lies entirely in the plane; the set of common points is the entire line $k$.",
+            "understandingFocusDe": "Eine identisch erfüllte Parameterbedingung bedeutet, dass jeder Geradenpunkt zugleich ein Ebenenpunkt ist und die gesamte Gerade die Schnittmenge bildet.",
+            "understandingFocusEn": "A parameter condition that holds identically means that every point on the line also lies in the plane and that the entire line constitutes the intersection."
+          }
+        ]
+      }
+    }
+  ]
+}

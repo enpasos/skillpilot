@@ -80,9 +80,12 @@ class LearningPlanCompatibilityCacheIntegrationTest {
     private static final String EXERCISES_Q2 = "9dd7c596-a751-523c-acba-916f73e900a5";
     private static final List<String> SHARED_Q2_TASKS = List.of("82feb329-c3bc-58ba-a5b0-6ccdf226dbeb",
             "b15f3e47-6051-5382-aa86-1e4f09e245d5");
-    /** Two tasks of "Übungen Q2" that require Leistungskurs goals: the course rule takes them out of the Grundkurs. */
-    private static final List<String> WAVE_TASKS = List.of("eecb0af8-a45a-51fc-8987-2acb6292ca7f",
-            "ab2b9c0f-db98-5d20-adee-e46eafe037b4");
+    /**
+     * "Q2-Klausuraufgaben Physik selbstständig lösen" (GK, LK), a task of "Übungen Q2" that requires Leistungskurs goals:
+     * the course rule takes it out of the Grundkurs. Until #428 (8 December 2026) this test used the two wave tasks
+     * eecb0af8 and ab2b9c0f, which the Grundkurs offers since then.
+     */
+    private static final List<String> LEISTUNGSKURS_Q2_TASKS = List.of("50328a4f-91e8-5c8b-8d61-8f9c98a5cddf");
     /** A goal the catalog does not know. */
     private static final String UNKNOWN_GOAL = "00000000-0000-4000-8000-000000071208";
 
@@ -197,7 +200,7 @@ class LearningPlanCompatibilityCacheIntegrationTest {
         String learner = learner("GK");
         LocalDate monday = LocalDate.now(ZoneId.of("Europe/Berlin")).with(DayOfWeek.MONDAY);
         save(learner, List.of(block("q2", monday, SHARED_Q2_TASKS)));
-        storeBlocks(learner, List.of(block("waves", monday, WAVE_TASKS)));
+        storeBlocks(learner, List.of(block("q2-exam", monday, LEISTUNGSKURS_Q2_TASKS)));
         var blocks = storedBlocks(learner);
         inOneTransaction(() -> {
             reset();

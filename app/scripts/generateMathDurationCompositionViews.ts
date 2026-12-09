@@ -387,7 +387,7 @@ const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
 const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
 // The split-layout and stage-placement decisions replay the exact predecessor
-// graph. Replay the MA, H6, H5, H3 and H2 amendments only on this working copy. The final
+// graph. Replay the case-9, MA, H6, H5, H3 and H2 amendments only on this working copy. The final
 // normalizer and compiler still consume the live catalog and its requirements.
 const hesseRequiresReview = readJson<{
   oldSha256WithoutLearningUnitLayer: string
@@ -434,9 +434,36 @@ const abiturPrerequisitesReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/mathematik-katalogaenderung.actual.json',
 ))
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== abiturPrerequisitesReview.currentCatalogSha256WithoutLearningUnits
+// Case 9 (8 December 2026): the Leistungskurs goal 36e0de23 is no longer a direct prerequisite of 79c4cd21 and
+// baf7276f (79c4cd21 requires 68d4faef, baf7276f effe43eb instead), and the exam task 2f8a3a90 requires it in
+// place of 68d4faef; the text and image alternative text of 79c4cd21 were sharpened.
+type NormalFormReviewedFields = Partial<Pick<LearningGoal, 'requires' | 'description' | 'descriptionEn' | 'resourceLinks'>>
+const normalFormReview = readJson<{
+  currentCatalogSha256WithoutLearningUnits: string
+  previousCatalogSha256WithoutLearningUnits: string
+  changes: Array<{ goalId: string; previous: NormalFormReviewedFields; current: NormalFormReviewedFields }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/mathematics-normal-form-case-9-2026-12-08/mathematik-katalogaenderung.actual.json',
+))
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== normalFormReview.currentCatalogSha256WithoutLearningUnits
+  || normalFormReview.previousCatalogSha256WithoutLearningUnits
+    !== abiturPrerequisitesReview.currentCatalogSha256WithoutLearningUnits) {
+  throw new Error('Current Mathematics catalog differs from the reviewed normal-form prerequisites of case 9')
+}
+for (const change of normalFormReview.changes) {
+  const goal = predecessorGoals.get(change.goalId)
+  const fields = Object.keys(change.current) as Array<keyof NormalFormReviewedFields>
+  if (!goal || !fields.includes('requires')
+    || JSON.stringify(Object.keys(change.previous)) !== JSON.stringify(fields)
+    || fields.some(field => JSON.stringify(goal[field]) !== JSON.stringify(change.current[field]))) {
+    throw new Error(`Changed case-9 review for ${change.goalId}`)
+  }
+  Object.assign(goal, change.previous)
+}
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+  !== abiturPrerequisitesReview.currentCatalogSha256WithoutLearningUnits
   || abiturPrerequisitesReview.previousCatalogSha256WithoutLearningUnits !== solidPropertiesReview.currentCatalogSha256WithoutLearningUnits) {
-  throw new Error('Current Mathematics catalog differs from the reviewed Abitur-task prerequisites')
+  throw new Error('Case-9 amendment did not replay the reviewed Abitur-task prerequisites')
 }
 for (const change of abiturPrerequisitesReview.changes) {
   const goal = predecessorGoals.get(change.goalId)

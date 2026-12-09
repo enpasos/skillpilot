@@ -110,6 +110,18 @@ class CourseTaskScopeIntegrationTest {
     private static final String RHETORIC_DECK = "d44c70eb-2cfb-5fc0-9a0c-64902ce1f1f6";
     /** Its card "Was unterscheidet Stil und Register?": one origin leaves the Grundkurs, the other is outside its scope. */
     private static final String STYLE_AND_REGISTER_CARD = "german_rhetoric_media_language_007";
+    /** "Normalenform und Hessesche Normalenform einer Ebene anwenden (LK)": the goal of Mathematics case 9. */
+    private static final String NORMAL_FORM = "36e0de23-1e3b-5c69-888f-e5e19e79cbbe";
+    /** "Ebenen durch verschiedene Gleichungsformen beschreiben", NORMAL_FORM's section in Saarland and Thuringia before case 9. */
+    private static final String PLANE_FORMS = "math-source-ed62ab23-4991-52e2-93fc-a1052fd0063a-sekii-e";
+    /**
+     * The goals that case 9 moved out of PLANE_FORMS in Saarland and Thuringia: NORMAL_FORM, and the angle of
+     * intersection, the relative position of a line and a plane and the choice of a distance method, which moved
+     * before the goals that need them in "Körper, Flächen und Volumen im Raum".
+     */
+    private static final List<String> MOVED_FROM_PLANE_FORMS = List.of(NORMAL_FORM,
+            "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5", "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+            "fac75b4a-4ec2-5d38-bbce-9b002c8a4904");
 
     @Autowired LearnerService learnerService;
     @Autowired LearnerLearningPlanService learningPlans;
@@ -879,6 +891,118 @@ class CourseTaskScopeIntegrationTest {
         assertThat(deckCardRelease(target, advanced, deck, SrsCardRelease.all()).countsCard(card)).isTrue();
     }
 
+    // Case 9 of Mathematics (8 December 2026): the Leistungskurs goal NORMAL_FORM is no longer a direct prerequisite of
+    // the goals 79c4cd21 (Lotfußpunktverfahren) and baf7276f (Schnittpunkte von Geraden mit Ebenen), which both courses
+    // learn; the exam task 2f8a3a90 requires it instead. It left the learning scope of every Grundkurs view, where it
+    // was a preparation, and in the Leistungskurs views of Saarland and Thuringia it moved from the section PLANE_FORMS
+    // to the section of distances and angles, while three goals of its chain moved to an earlier section of the
+    // Einführungsphase. The three tests measure what a learner's stored state reads after it.
+
+    @Test
+    void aGrundkursPlanThatCapturedTheNormalFormReadsWithoutItAndStaysValid() throws Exception {
+        String learnerId = learner(MATHEMATICS, "DE-HE", "SekII", null, "GK");
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        String distances = "composition:de-he-gym-sekii-math-gk:structure:he-upper-2-q2-3-distances-reflection";
+        List<String> section = learnerService.resolveLearningPlanGoalIds(learnerId, MATHEMATICS, List.of(distances));
+        assertThat(section).as("the section of the Grundkurs no longer holds it").isNotEmpty().doesNotContain(NORMAL_FORM);
+        assertThat(learnerService.getPlanningScope(learnerId, MATHEMATICS).scopeAtomicGoalIds()).doesNotContain(NORMAL_FORM);
+        learningPlans.upsert(learnerId, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
+                block("q2", monday, distances, section))), today);
+        List<String> captured = new java.util.ArrayList<>(section);
+        captured.add(NORMAL_FORM);
+        storeCapturedBlocks(learnerId, MATHEMATICS, List.of(block("q2", monday, distances, captured)));
+        Learner owner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAndFlush(new Mastery(owner, NORMAL_FORM, 1.0));
+        List<Object> stored = storedRow(learnerId, MATHEMATICS);
+
+        // Rule E (7 December 2026): the goal lies within the widest scope of Hesse's upper stage (the Leistungskurs), so
+        // the plan reads without it and stays valid; nothing stored is rewritten.
+        assertThat(goalsReadAway(learnerId, MATHEMATICS)).contains(NORMAL_FORM);
+        var read = learningPlans.getPlan(learnerId, MATHEMATICS, today);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).singleElement().satisfies(block -> {
+            assertThat(block.focusGoalIds()).containsExactly(distances);
+            assertThat(block.atomicGoalIds()).containsExactlyElementsOf(section);
+        });
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, MATHEMATICS,
+                storedBlocks(learnerId, MATHEMATICS))).isTrue();
+        assertThat(learningPlans.getPlans(learnerId, today).plans()).singleElement()
+                .satisfies(summary -> assertThat(summary.stale()).isFalse());
+        assertThat(learnerService.getUncompactedRichFrontier(learnerId)).extracting(FrontierGoal::id)
+                .doesNotContain(NORMAL_FORM);
+        assertThat(storedRow(learnerId, MATHEMATICS)).as("no read writes the plan").isEqualTo(stored);
+        // The own result stays stored, is shown and goes into a backup, and the backup restores the plan as held.
+        assertThat(learnerService.getMastery(learnerId)).containsEntry(NORMAL_FORM, 1.0);
+        var backup = learnerService.exportLearner(learnerId);
+        assertThat(backup.data().mastery()).containsKey(NORMAL_FORM);
+        learnerService.importLearner(learnerId, backup);
+        assertThat(learnerService.getMastery(learnerId)).containsEntry(NORMAL_FORM, 1.0);
+        assertThat(storedBlocks(learnerId, MATHEMATICS).getFirst().atomicGoalIds()).containsExactlyElementsOf(captured);
+        var restored = learningPlans.getPlan(learnerId, MATHEMATICS, today);
+        assertThat(restored.stale()).isFalse();
+        assertThat(restored.blocks().getFirst().atomicGoalIds()).containsExactlyElementsOf(section);
+    }
+
+    @Test
+    void aLeistungskursPlanInSaarlandAndThuringiaKeepsTheNormalFormAfterItsSectionChanged() throws Exception {
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        Map<String, List<String>> lands = new LinkedHashMap<>();
+        lands.put("DE-SL", List.of("de-sl-gym-sekii-math-lk",
+                "math-layout-sekii-q-required-foundations-content-1a84cea4-d2a2-4527-b914-1a03e56e0814"));
+        lands.put("DE-TH", List.of("de-th-gym-sekii-math-lk",
+                "math-layout-sekii-j11-12-required-foundations-content-1a84cea4-d2a2-4527-b914-1a03e56e0814"));
+        for (var land : lands.entrySet()) {
+            String learnerId = learner(MATHEMATICS, land.getKey(), "SekII", null, "LK");
+            String planeForms = "composition:" + land.getValue().get(0) + ":structure:" + PLANE_FORMS;
+            String distances = "composition:" + land.getValue().get(0) + ":structure:" + land.getValue().get(1);
+            List<String> section = learnerService.resolveLearningPlanGoalIds(learnerId, MATHEMATICS, List.of(planeForms));
+            assertThat(section).as("%s: the former section", land.getKey()).isNotEmpty()
+                    .doesNotContainAnyElementsOf(MOVED_FROM_PLANE_FORMS);
+            assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, MATHEMATICS, List.of(distances)))
+                    .as("%s: the new section", land.getKey()).contains(NORMAL_FORM);
+            learningPlans.upsert(learnerId, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Ebenen", List.of(
+                    block("planes", monday, planeForms, section))), today);
+            List<String> captured = new java.util.ArrayList<>(section);
+            captured.addAll(MOVED_FROM_PLANE_FORMS);
+            storeCapturedBlocks(learnerId, MATHEMATICS, List.of(block("planes", monday, planeForms, captured)));
+            List<Object> stored = storedRow(learnerId, MATHEMATICS);
+
+            // The regrouping rule of 25 November 2026: a block keeps the goals it captured, all four moved ones included.
+            var read = learningPlans.getPlan(learnerId, MATHEMATICS, today);
+            assertThat(read.stale()).as("%s", land.getKey()).isFalse();
+            assertThat(read.blocks()).singleElement().satisfies(block -> {
+                assertThat(block.focusGoalIds()).containsExactly(planeForms);
+                assertThat(block.atomicGoalIds()).containsExactlyElementsOf(captured);
+            });
+            assertThat(goalsReadAway(learnerId, MATHEMATICS)).doesNotContainAnyElementsOf(MOVED_FROM_PLANE_FORMS);
+            assertThat(storedRow(learnerId, MATHEMATICS)).as("no read writes the plan").isEqualTo(stored);
+        }
+    }
+
+    @Test
+    void aStoredActiveNormalFormOfAGrundkursLearnerReadsNotActive() throws Exception {
+        String learnerId = learner(MATHEMATICS, "DE-HE", "SekII", null, "GK");
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        learner.setActiveGoalId(NORMAL_FORM);
+        learner.setLearningState(LearningState.TEACHING);
+        learners.saveAndFlush(learner);
+        // Measured on 8 December 2026: the Leistungskurs goal left the Grundkurs scope and is read like a goal of the
+        // other course; the coach and the Cockpit read no active goal, and neither read rewrites the stored one.
+        assertThat(excluded(learnerId)).contains(NORMAL_FORM);
+        assertThat(goalsReadAway(learnerId, MATHEMATICS)).contains(NORMAL_FORM);
+        var coach = learnerService.getCoachLearnerState(learnerId);
+        assertThat(activeGoalId(coach)).isNull();
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(NORMAL_FORM);
+        var cockpit = learnerService.getLearnerState(learnerId);
+        assertThat(activeGoalId(cockpit)).isNull();
+        assertThat(String.valueOf(cockpit.learningState())).isEqualTo("FRONTIER");
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(NORMAL_FORM);
+        assertThat(learnerService.getUncompactedRichFrontier(learnerId)).extracting(FrontierGoal::id)
+                .doesNotContain(NORMAL_FORM);
+    }
+
     private SrsCardRelease deckCardRelease(Object target, Object projection, LearningGoal deck, SrsCardRelease release) {
         return ReflectionTestUtils.invokeMethod(target, "deckCardRelease", projection, deck, release);
     }
@@ -942,9 +1066,13 @@ class CourseTaskScopeIntegrationTest {
 
     /** The goals a stored Physics plan of the learner reads away ({@code LearnerService#goalsOutsideLearningScope}). */
     private Set<String> goalsReadAway(String learnerId) {
+        return goalsReadAway(learnerId, PHYSICS);
+    }
+
+    private Set<String> goalsReadAway(String learnerId, String landscapeId) {
         Learner learner = learners.findById(learnerId).orElseThrow();
         LearnerService target = AopTestUtils.getUltimateTargetObject(learnerService);
-        return target.goalsOutsideLearningScope(learner, PHYSICS);
+        return target.goalsOutsideLearningScope(learner, landscapeId);
     }
 
     /** The week's target and progress of the learner's Physics plan: {@code [target, completed]}. */
@@ -978,24 +1106,42 @@ class CourseTaskScopeIntegrationTest {
 
     /** Writes blocks into the stored row as a plan captured before its learner's scope changed holds them. */
     private void storeCapturedBlocks(String learnerId, List<LearnerLearningPlanApi.Block> blocks) throws Exception {
-        var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
+        storeCapturedBlocks(learnerId, PHYSICS, blocks);
+    }
+
+    private void storeCapturedBlocks(String learnerId, String landscapeId, List<LearnerLearningPlanApi.Block> blocks)
+            throws Exception {
+        var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, landscapeId).orElseThrow();
         row.setBlocksJson(mapper.writeValueAsString(blocks));
         planRepository.saveAndFlush(row);
     }
 
     /** Everything the stored plan row holds that a read must not change. */
     private List<Object> storedRow(String learnerId) {
-        var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
+        return storedRow(learnerId, PHYSICS);
+    }
+
+    private List<Object> storedRow(String learnerId, String landscapeId) {
+        var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, landscapeId).orElseThrow();
         return java.util.Arrays.asList(row.getId(), row.getBlocksJson(), row.getRevision(), row.getScopeFingerprint(),
                 row.getCurriculumId(), row.getCapturedAt(), row.getPlanLabel());
     }
 
     private String storedBlocksJson(String learnerId) {
-        return planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow().getBlocksJson();
+        return storedBlocksJson(learnerId, PHYSICS);
+    }
+
+    private String storedBlocksJson(String learnerId, String landscapeId) {
+        return planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, landscapeId).orElseThrow()
+                .getBlocksJson();
     }
 
     private List<LearnerLearningPlanApi.Block> storedBlocks(String learnerId) throws Exception {
-        return mapper.readValue(storedBlocksJson(learnerId), new TypeReference<>() { });
+        return storedBlocks(learnerId, PHYSICS);
+    }
+
+    private List<LearnerLearningPlanApi.Block> storedBlocks(String learnerId, String landscapeId) throws Exception {
+        return mapper.readValue(storedBlocksJson(learnerId, landscapeId), new TypeReference<>() { });
     }
 
     private Set<String> excluded(String learnerId) {
