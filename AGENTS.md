@@ -5390,13 +5390,23 @@ Interpretation:
   explicit request. It stands in the result because it must hold at once, also
   with an open microphone, where every coach reply or repeated start call can
   take the card out of the learner's view. Keeping the card visible is a matter
-  of the component and its host, not of this rule.
+  of the component and its host, not of this rule. Since 9 December 2026 the
+  same text says what the one sentence holds in a spoken conversation: the
+  cards are used on the screen, and the learner turns voice mode off for the
+  practice and can turn it on again afterwards (`OpenAiDeCoachMcpContractTest`
+  holds it). The reason is the Product Owner's run of that day in the desktop
+  client, his report and no recorded trace: with voice on the card view
+  disappeared again, "Keep in view" did not keep it usable, and the cards were
+  properly visible only with voice off. The FAQ of the web app carries the
+  advice for learners (`chatgpt-voice-flashcards` in
+  `app/src/utils/faqViewCopy.ts`).
 * The component keeps a running practice usable while the conversation goes on
   (8 December 2026). The Codex client hides the component whenever its place in
   the thread disappears, which voice causes each time the coach speaks; the
   instance and its state survive, and after five minutes out of view it is
   built anew from the original result (finding from the client's own code, see
-  `ai/openai app/README.md`; not yet observed in the desktop client). Therefore:
+  `ai/openai app/README.md`; that the view disappears in voice was observed in
+  the desktop client on 9 December 2026). Therefore:
   one control "Im Blick behalten" / "Keep in view" asks the host, on the
   learner's click only, for a display mode beside the conversation (`pip` where
   offered, else `fullscreen`, in the Codex client a tab in the side panel) and

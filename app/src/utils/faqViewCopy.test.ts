@@ -78,6 +78,16 @@ assert(paragraphs(de, 'chatgpt', 'chatgpt-availability').includes('Veröffentlic
 assert(paragraphs(de, 'chatgpt', 'chatgpt-app-voice').includes('gesondert') && paragraphs(en, 'chatgpt', 'chatgpt-app-voice').includes('separately'), 'Claude app and voice experience does not prove ChatGPT behavior')
 assert(paragraphs(de, 'chatgpt', 'chatgpt-app-voice').includes('Lernen mit Voice Mode') && paragraphs(en, 'chatgpt', 'chatgpt-app-voice').includes('Learning with voice mode'), 'ChatGPT voice guidance includes the earlier Windows Work experience')
 assert(paragraphs(de, 'chatgpt', 'chatgpt-app-voice').includes('Die Bildfolge prüfen wir weiter') && paragraphs(en, 'chatgpt', 'chatgpt-app-voice').includes('still checking the image sequence'), 'the first displayed ChatGPT image does not certify subsequent images')
+assert(JSON.stringify(ids(section(de, 'chatgpt').questions)) === JSON.stringify(['chatgpt-work', 'chatgpt-availability', 'chatgpt-app-voice', 'chatgpt-voice-flashcards']), 'the flashcard entry follows the ChatGPT voice entry')
+for (const [copy, hidden, cause, voiceOff, saved, voiceOn] of [
+  [de, 'Lernkarten ausblenden', 'kann es derzeit nicht verhindern', 'Voice Mode für die Kartenübung aus', 'bleibt gespeichert', 'Voice Mode wieder einschalten'],
+  [en, 'hide the flashcards', 'cannot currently prevent it', 'Turn voice mode off for flashcard practice', 'stays saved', 'turn voice mode back on'],
+] as const) {
+  const guidance = paragraphs(copy, 'chatgpt', 'chatgpt-voice-flashcards')
+  assert(guidance.includes(hidden) && guidance.includes(cause), 'ChatGPT voice FAQ says that voice mode can hide the flashcards and that SkillPilot cannot prevent it')
+  const positions = [voiceOff, saved, voiceOn].map(step => guidance.indexOf(step))
+  assert(positions.every(position => position >= 0) && positions[0] < positions[1] && positions[1] < positions[2], 'ChatGPT flashcard workaround: voice off, ratings stay, voice on again')
+}
 assert(paragraphs(de, 'learning', 'session-duration').includes('24 Stunden') && paragraphs(en, 'learning', 'session-duration').includes('24 hours'), 'shared FAQ preserves session duration')
 assert(paragraphs(de, 'learning', 'session-duration').includes('nicht mit anderen') && paragraphs(en, 'learning', 'session-duration').includes('not share'), 'shared FAQ preserves private start-message caution')
 assert(paragraphs(de, 'learning', 'saved-progress').includes('kein Beleg') && paragraphs(en, 'learning', 'saved-progress').includes('not evidence'), 'coach praise is not proof of saved progress')

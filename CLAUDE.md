@@ -1188,8 +1188,15 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   side and ratings after a rebuild without writing state first, and after a
   refused rating reads the due cards once. Only a successful receipt records a
   rating. A changed component is a new content-addressed resource and changes
-  the advertised contract fingerprint. Open: the run in the real desktop client
-  with voice. See §7.2 of `AGENTS.md` and `ai/openai app/README.md`.
+  the advertised contract fingerprint. The Product Owner's run in the desktop
+  client with voice on 9 December 2026 (his report): the card view disappeared
+  again and "Keep in view" did not help; the cards were properly visible only
+  with voice off. Since that day the start result has the coach say, in a
+  spoken conversation, that the cards are used on the screen and that the
+  learner turns voice off for the practice, and the FAQ carries the same
+  advice. Practice during voice is not solved; cards by conversation in voice
+  are proposed and not decided. See §7.2 of `AGENTS.md` and
+  `ai/openai app/README.md`.
 - **A formula stays readable in a spoken conversation (Product Owner,
   9 December 2026)**: as soon as the coach uses a formula in voice mode it
   also stands in the chat as set mathematics (a short one inside a sentence, a
