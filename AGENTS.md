@@ -5818,6 +5818,14 @@ When an LLM/agent works on this repo, it should:
   * The complete check contains every check on its own and runs as parallel jobs.
     Splitting a job must not drop or weaken a check. See `docs/qa-ci/ci.md`.
 
+* **Give a long group of backend tests a class of its own** (rule since 9 December 2026):
+  * Gradle hands the test classes of a CI job to its test JVMs in turn. It never spreads the cases of one class. From 3 to 9 December 2026 `ClaudeV1CompletionRouteIntegrationTest` grew from 185 to 1,225 cases, because every cut added its plan replays to it. The assessment tests of the complete check went from 27 to 106 minutes, 92 of them in that one class, and every draft failed the job "Completion core, HTTP browser, sessions and PostgreSQL snapshots" at its limit of 40 minutes.
+  * The plan replays of a cut go into the replay class of their subject and stage: `HessianPhysicsPlanReplayIntegrationTest`, `HessianMathUpperStagePlanReplayIntegrationTest` or `HessianMathLowerStagePlanReplayIntegrationTest`, all on `HessianPlanReplaySupport`. A further subject, Land or stage gets a class of its own beside them. `ClaudeV1CompletionRouteIntegrationTest` takes no replay matrix.
+  * A new class whose tests belong to the assessment tests gets its row in `backend/backend-assessment-tests.tsv`, with a floor for its number of cases. Without the row it runs in the other backend job.
+  * The fully qualified name of a test class has at most 96 characters. Gradle writes the report of a long name into a file with a hashed name, and `scripts/verify_backend_test_partition.py` refuses that report although every test passed (seen on 9 December 2026 with two names of 101 characters; the longest name that works has 96).
+  * A class that takes more than about 20 minutes in CI is split before more is added to it. The times stand in the JUnit reports that the job "Backend assessment tests" keeps as an artifact.
+  * A draft against `main` runs only the specialized partition in the workflow "Assessment completion" (PostgreSQL contracts, restart, backend browser). All assessment tests run in the complete check.
+
 If you extend the project in a conceptually new way (new types of nodes, new semantics),
 update this document so future agents don’t have to reverse-engineer intentions from code.
 
