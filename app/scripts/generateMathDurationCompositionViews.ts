@@ -387,7 +387,7 @@ const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
 const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
 // The split-layout and stage-placement decisions replay the exact predecessor
-// graph. Replay the case-9, MA, H6, H5, H3 and H2 amendments only on this working copy. The final
+// graph. Replay the extremum package 1, case-9, MA, H6, H5, H3 and H2 amendments only on this working copy. The final
 // normalizer and compiler still consume the live catalog and its requirements.
 const hesseRequiresReview = readJson<{
   oldSha256WithoutLearningUnitLayer: string
@@ -445,7 +445,39 @@ const normalFormReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/mathematics-normal-form-case-9-2026-12-08/mathematik-katalogaenderung.actual.json',
 ))
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== normalFormReview.currentCatalogSha256WithoutLearningUnits
+// Extremum package 1 (9 December 2026): the new goal d2b8f4e7 (local maximum and minimum points with the second
+// derivative) and its own exam 65cfab82 stand in cluster 38234acf; b3604df4 requires d2b8f4e7 instead of 350fc8b1,
+// 7feaaebd requires it as well, and d5feba00 has a new image. Replay removes the two goals and restores the fields.
+type ExtremumReviewedFields = Partial<Pick<LearningGoal, 'requires' | 'contains' | 'resourceLinks'>>
+const extremumReview = readJson<{
+  currentCatalogSha256WithoutLearningUnits: string
+  previousCatalogSha256WithoutLearningUnits: string
+  addedGoals: Array<{ goalId: string }>
+  changes: Array<{ goalId: string; previous: ExtremumReviewedFields; current: ExtremumReviewedFields }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/math-extremum-second-derivative-20261209-v1/mathematik-katalogaenderung.actual.json',
+))
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== extremumReview.currentCatalogSha256WithoutLearningUnits
+  || extremumReview.previousCatalogSha256WithoutLearningUnits !== normalFormReview.currentCatalogSha256WithoutLearningUnits) {
+  throw new Error('Current Mathematics catalog differs from the reviewed extremum package 1')
+}
+const extremumAddedIds = new Set(extremumReview.addedGoals.map(goal => goal.goalId))
+if (extremumAddedIds.size !== 2 || [...extremumAddedIds].some(id => !predecessorGoals.has(id))) {
+  throw new Error('Changed extremum package 1 goals')
+}
+canonicalMath.goals = canonicalMath.goals?.filter(goal => !extremumAddedIds.has(goal.id!))
+for (const change of extremumReview.changes) {
+  const goal = predecessorGoals.get(change.goalId)
+  const fields = Object.keys(change.current) as Array<keyof ExtremumReviewedFields>
+  if (!goal || fields.length === 0
+    || JSON.stringify(Object.keys(change.previous)) !== JSON.stringify(fields)
+    || fields.some(field => JSON.stringify(goal[field]) !== JSON.stringify(change.current[field]))) {
+    throw new Error(`Changed extremum package 1 review for ${change.goalId}`)
+  }
+  Object.assign(goal, change.previous)
+}
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+  !== normalFormReview.currentCatalogSha256WithoutLearningUnits
   || normalFormReview.previousCatalogSha256WithoutLearningUnits
     !== abiturPrerequisitesReview.currentCatalogSha256WithoutLearningUnits) {
   throw new Error('Current Mathematics catalog differs from the reviewed normal-form prerequisites of case 9')
@@ -2088,17 +2120,27 @@ const generatedViews = new Map(
 const serialize = (view: CompositionView) => `${JSON.stringify(view, null, 2)}\n`
 const canonicalAuthoringLandscape = normalizeCanonicalLandscape(canonicalMath)
 const currentCanonicalAuthoringLandscape = normalizeCanonicalLandscape(canonicalMathWithPlanarVectors)
+// The final check compares the normalized view with the live catalog: a goal added to a canonical
+// subtree after the replayed predecessor (extremum package 1) is expected wherever that subtree is.
+const currentGoalById = new Map(
+  (canonicalMathWithPlanarVectors.goals ?? []).flatMap((goal) => goal.id ? [[goal.id, goal]] as const : []),
+)
+const applicableIn = (goals: ReadonlyMap<string, LearningGoal>, goalId: string, jurisdiction: string): boolean => {
+  const jurisdictions = goals.get(goalId)?.applicability?.jurisdiction
+  return !jurisdictions || jurisdictions.includes(jurisdiction)
+}
 const collectCompiledAtomicGoalIds = (
   nodes: CompiledCompositionPreviewNode[],
   jurisdiction?: string,
+  goals: ReadonlyMap<string, LearningGoal> = goalById,
 ): Set<string> => {
   const result = new Set<string>()
   const visit = (node: CompiledCompositionPreviewNode) => {
     if (
       node.kind === 'goal'
       && node.sourceGoalId
-      && (goalById.get(node.sourceGoalId)?.contains?.length ?? 0) === 0
-      && (!jurisdiction || isGoalApplicableToJurisdiction(node.sourceGoalId, jurisdiction))
+      && (goals.get(node.sourceGoalId)?.contains?.length ?? 0) === 0
+      && (!jurisdiction || applicableIn(goals, node.sourceGoalId, jurisdiction))
     ) result.add(node.sourceGoalId)
     node.children.forEach(visit)
   }
@@ -2106,7 +2148,11 @@ const collectCompiledAtomicGoalIds = (
   return result
 }
 
-const assertGeneratedViewIntegrity = (view: CompositionView, landscape = canonicalAuthoringLandscape) => {
+const assertGeneratedViewIntegrity = (
+  view: CompositionView,
+  landscape = canonicalAuthoringLandscape,
+  goals: ReadonlyMap<string, LearningGoal> = goalById,
+) => {
   const normalized = normalizeCompositionView(view)
   const result = compileCompositionView(normalized, landscape)
   const blockingCodes = new Set(['CPV-004', 'CPV-005', 'CPV-006', 'CPV-007', 'CPV-009'])
@@ -2119,11 +2165,13 @@ const assertGeneratedViewIntegrity = (view: CompositionView, landscape = canonic
     )
   }
 
+  const jurisdiction = view.scope.jurisdiction
   const expectedGoalIds = new Set(
-    [...collectProjectedTargetGoalIds(view.rootNodes, view.scope.jurisdiction)]
-      .filter((goalId) => (goalById.get(goalId)?.contains?.length ?? 0) === 0),
+    [...collectCompositionProjectionRoleGoalIds(view.rootNodes, goals).targetGoalIds]
+      .filter((goalId) => !jurisdiction || applicableIn(goals, goalId, jurisdiction))
+      .filter((goalId) => (goals.get(goalId)?.contains?.length ?? 0) === 0),
   )
-  const actualGoalIds = collectCompiledAtomicGoalIds(result.compiledRootNodes, view.scope.jurisdiction)
+  const actualGoalIds = collectCompiledAtomicGoalIds(result.compiledRootNodes, jurisdiction, goals)
   const missing = [...expectedGoalIds].filter((goalId) => !actualGoalIds.has(goalId))
   const unexpected = [...actualGoalIds].filter((goalId) => !expectedGoalIds.has(goalId))
   if (missing.length > 0 || unexpected.length > 0) {
@@ -2155,7 +2203,7 @@ if (normalizedViews.length !== GENERATED_VIEW_PATHS.length) throw new Error('Inc
 let differences = 0
 for (const [viewIndex, fileName] of GENERATED_VIEW_PATHS.entries()) {
   const generatedView = normalizedViews[viewIndex]
-  assertGeneratedViewIntegrity(generatedView, currentCanonicalAuthoringLandscape)
+  assertGeneratedViewIntegrity(generatedView, currentCanonicalAuthoringLandscape, currentGoalById)
 
   const targetPath = resolve(compositionViewDir, fileName)
   const generated = serialize(generatedView)
