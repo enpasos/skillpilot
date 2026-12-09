@@ -112,14 +112,21 @@ jobs:
 
   backend-and-postgres:
     # On complete main CI this lane is called by ci.yml in the same run.
-    # Draft, non-main PR, and explicit standalone runs retain all assessment tests.
+    # A draft against main runs the specialized partition (PostgreSQL contracts, restart and the
+    # backend browser), like the complete check: its assessment tests run in ci.yml once the pull
+    # request is ready, in three test JVMs. They took 106 minutes there on 9 December 2026, and
+    # this job runs them in one JVM, so a draft no longer waits for them here.
+    # A pull request against another branch and an explicit standalone run keep all assessment
+    # tests, because no other workflow runs them for these two.
     if: >-
       ${{ inputs.specialized_only || (!inputs.authoring_only && (github.event_name == 'workflow_dispatch' ||
           (github.event_name == 'pull_request' && (github.base_ref != 'main' ||
           (github.event.pull_request.draft && vars.HESSEN_FOCUS_CI_ENABLED != 'true'))))) }}
     name: Completion core, HTTP browser, sessions and PostgreSQL snapshots
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: ${{ (inputs.specialized_only || (github.event_name == 'pull_request' && github.base_ref == 'main')) && 40 || 180 }}
+    env:
+      BACKEND_TEST_PARTITION: ${{ (inputs.specialized_only || (github.event_name == 'pull_request' && github.base_ref == 'main')) && 'specialized' || 'assessment-standalone' }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -195,12 +202,12 @@ jobs:
           SKILLPILOT_COMPLETION_BACKEND_BROWSER: 'true'
         run: >-
           ./gradlew test --console=plain --rerun-tasks
-          -PbackendTestPartition=${{ inputs.specialized_only && 'specialized' || 'assessment-standalone' }}
+          -PbackendTestPartition="${BACKEND_TEST_PARTITION}"
       - name: Require executed integration evidence, including every PostgreSQL contract
         if: always()
         run: >-
           python3 -B scripts/verify_backend_test_partition.py
-          ${{ inputs.specialized_only && 'specialized' || 'assessment-standalone' }}
+          "${BACKEND_TEST_PARTITION}"
           backend/build/test-results/test
       - name: Stop disposable PostgreSQL
         if: always()
