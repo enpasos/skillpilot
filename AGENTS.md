@@ -56,6 +56,46 @@ there);
 Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
+## Product decision of 9 December 2026: the extremum criterion with the second derivative has its own goal
+
+The Product Owner reported a gross error in Hessian G9 E.3: no goal text of
+the chain `350fc8b1` → `b3604df4` → `d5feba00` stated the criterion
+$f'(x_0)=0$, $f''(x_0)\neq 0$, and the image of `d5feba00` showed a saddle
+point as the picture of an extremum. He decided on **9 December 2026**:
+
+1. **The rule.** The $f''$ criterion is the focus of a goal of its own with
+   its own exam in every Land. The sign change of $f'$ stays as the idea and
+   as the fallback for $f''(x_0)=0$. The $f'''$ criterion for inflection
+   points stays in the learning path in every Land. An official text that
+   names "notwendige und hinreichende Kriterien/Bedingungen" for extrema
+   counts as a witness of the goal.
+2. **Four packages.** The remodelling of "Funktionsuntersuchung
+   ganzrationaler Funktionen" is decided and runs in four packages
+   (`tmp/extrema-handover/astra/konzept-v2.md`):
+   1. the new goal everywhere;
+   2. the order of learning and the source bindings, with the retirement of
+      `b3604df4`, `d5feba00` and `d78946f9`;
+   3. tasks, cards and images;
+   4. course and stored-state acceptance.
+3. **Built in package 1.**
+   - The goal "Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen"
+     (`d2b8f4e7`) requires `350fc8b1`. Its exam `65cfab82` has 20 points and
+     passes at 17.
+   - `d5feba00` now requires `b3604df4` and the new goal.
+   - The cards are `c17` to `c19`; `c09` is retired.
+   - Both goal images are own drawings, approved by two independent reviews.
+   - In 64 views the goal and its exam are regular targets: 13 Länder, with
+     Baden-Württemberg and Hamburg also in the lower stage.
+   - In the 18 views of Mecklenburg-Western Pomerania, Saxony, Thuringia, the
+     Berlin Grundkurs and the national views the goal is a preparation. It is
+     placed before `d5feba00`, and its exam stays out of the learner's
+     projection, as the closing task of the Physics goal `b77a7e93` does
+     where that goal is a preparation.
+4. **Not built yet.** The texts of `350fc8b1`, `b3604df4`, `d5feba00` and
+   `d78946f9` are unchanged. No goal is retired. `7feaaebd` is unchanged.
+   Packages 2 to 4 are open, and their findings are collected in
+   `tmp/extrema-handover/paket1/befunde-fuer-paket2.md`.
+
 ## Product decision of 9 December 2026: a formula stays readable in a spoken conversation
 
 In his voice test of the ChatGPT lane the Product Owner saw a system of

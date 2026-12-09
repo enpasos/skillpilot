@@ -99,6 +99,26 @@ decision, or the Cockpit write without a saved scope choice, which is every
 canonical course change today) still removes the active goal and focus
 (existing, outside the rule). See the decision at the top of `AGENTS.md`.
 
+**The extremum criterion with $f''$ has its own goal (Product Owner,
+9 December 2026).** The criterion $f'(x_0)=0$, $f''(x_0)\neq 0$ is the focus
+of its own goal with its own exam in every Land. The sign change of $f'$ stays
+as the idea and as the fallback for $f''(x_0)=0$. The $f'''$ inflection
+criterion stays in the learning path in every Land. An official "notwendige
+und hinreichende Kriterien/Bedingungen" counts as a witness. The remodelling
+of "Funktionsuntersuchung ganzrationaler Funktionen" runs in four packages.
+
+Package 1 is built:
+- goal `d2b8f4e7`, which requires `350fc8b1`, with exam `65cfab82`;
+- `d5feba00` requires `b3604df4` and the new goal;
+- cards c17 to c19, where c17 replaces c09;
+- two approved images;
+- a regular target in 64 views of 13 Länder, and a preparation placed before
+  `d5feba00` in 18 views, where its exam stays out like the closing task of
+  `b77a7e93`.
+
+Not built: no text of the old chain changed, no goal is retired, and
+packages 2 to 4 are open. See the decision at the top of `AGENTS.md`.
+
 **Quality status outside the maturity ladder (Product Owner, 3 December
 2026).** A curriculum the ladder M0–M7 does not cover is experimental, except
 a course built with units that states `learningUnitCoverage: "complete"`: its
