@@ -447,8 +447,10 @@ const normalFormReview = readJson<{
 ))
 // Extremum package 1 (9 December 2026): the new goal d2b8f4e7 (local maximum and minimum points with the second
 // derivative) and its own exam 65cfab82 stand in cluster 38234acf; b3604df4 requires d2b8f4e7 instead of 350fc8b1,
-// 7feaaebd requires it as well, and d5feba00 has a new image. Replay removes the two goals and restores the fields.
-type ExtremumReviewedFields = Partial<Pick<LearningGoal, 'requires' | 'contains' | 'resourceLinks'>>
+// 7feaaebd requires it as well and takes the concept wording, and d5feba00 has a new image. Replay removes the two
+// goals and restores the fields.
+type ExtremumReviewedFields = Partial<Pick<LearningGoal,
+  'requires' | 'contains' | 'resourceLinks' | 'titleEn' | 'description' | 'descriptionEn'>>
 const extremumReview = readJson<{
   currentCatalogSha256WithoutLearningUnits: string
   previousCatalogSha256WithoutLearningUnits: string

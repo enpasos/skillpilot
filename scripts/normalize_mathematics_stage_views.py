@@ -113,8 +113,8 @@ class Normalizer:
                 if source and (source['id'] not in policy_sources or any(
                         key not in policy_sources for key in source.get('supportingSources', []))):
                     raise ValueError('Unknown Mathematics planar-vector witness: ' + view_id)
-                if placement.get('support') and placement['goalId'] in self.planar_goals:
-                    raise ValueError('A support reference cannot be a managed placement: ' + view_id)
+                if placement.get('deck') and placement['goalId'] in self.planar_goals:
+                    raise ValueError('A deck placement cannot be a managed placement: ' + view_id)
         self.preparation_topic_repairs = read(self.root / 'app/scripts/config/math-preparation-topic-repairs.json')['rules']
         topic_labels = read(self.root / 'app/scripts/config/math-single-skill-topic-labels.json')
         self.single_skill_topic_labels = topic_labels['labels']
@@ -2031,16 +2031,19 @@ class Normalizer:
         for placement in plan['placements']:
             goal_id = placement['goalId']
             target = 'source' in placement
-            if placement.get('support'):
-                # A support reference keeps a scope's deck or context visible. It is
-                # no learning place and gets no demand check (cards are no prerequisites).
+            if placement.get('deck'):
+                # A deck placement makes the card deck of a placed goal a regular target of a
+                # scope that holds no place for it yet, so that the goal's cards reach the
+                # learner. It gets no demand check (cards are no prerequisites).
                 if target or 'closingTask' in placement:
-                    raise ValueError(f'{view["viewId"]}: a support reference is no target: {goal_id}')
+                    raise ValueError(f'{view["viewId"]}: a deck placement has no source or closing task: {goal_id}')
                 if placement['parentId'] not in parents:
-                    raise ValueError(f'{view["viewId"]}: missing support parent {placement["parentId"]}')
-                if not present(view['rootNodes'], goal_id):
-                    by_parent[placement['parentId']].append(
-                        dict(kind='goalEntry', goalId=goal_id, projectionRole='prerequisiteOnly'))
+                    raise ValueError(f'{view["viewId"]}: missing deck parent {placement["parentId"]}')
+                if 'memorization' not in (self.goals.get(goal_id, {}).get('tags') or []):
+                    raise ValueError(f'{view["viewId"]}: a deck placement needs a card deck: {goal_id}')
+                if present(view['rootNodes'], goal_id):
+                    raise ValueError(f'{view["viewId"]}: the deck {goal_id} already has a place')
+                by_parent[placement['parentId']].append(dict(kind='canonicalSubtree', goalId=goal_id))
                 continue
             if not target and goal_id not in required:
                 raise ValueError(f'{view["viewId"]}: no current learner demand for planar vector {goal_id}')
