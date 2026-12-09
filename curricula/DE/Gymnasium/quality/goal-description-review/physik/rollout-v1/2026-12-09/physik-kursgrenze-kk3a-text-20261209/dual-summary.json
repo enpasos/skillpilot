@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:0ee9c31f1b4906c46f278d13d10d29446e97fd7d55b4e4a2f28049b330484f43",
+  "reviewInputFingerprint": "sha256:aedf2f944c549b2cd7d9c0f3ae6ea5f7091c612767fdc7cb9783e7e638284db2",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physik-kursgrenze-kk3a-text-20261209-a",
+      "roundId": "physik-kursgrenze-kk3a-text-20261209-first-pass-a",
+      "independenceGroupId": "physik-kursgrenze-kk3a-text-20261209-independent-a",
+      "runIds": [
+        "physik-kursgrenze-kk3a-text-20261209-first-pass-a-codex-reading"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6.2::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physik-kursgrenze-kk3a-text-20261209-b",
+      "roundId": "physik-kursgrenze-kk3a-text-20261209-first-pass-b",
+      "independenceGroupId": "physik-kursgrenze-kk3a-text-20261209-independent-b",
+      "runIds": [
+        "physik-kursgrenze-kk3a-text-20261209-first-pass-b-codex-reading"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6.2::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI::GPT-6.2::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "2c6af966-7703-4176-a117-5ddb8295bedf",
+      "firstRecordId": "physik-kursgrenze-kk3a-text-20261209-first-pass-a-codex-reading.2c6af966-7703-4176-a117-5ddb8295bedf",
+      "secondRecordId": "physik-kursgrenze-kk3a-text-20261209-first-pass-b-codex-reading.2c6af966-7703-4176-a117-5ddb8295bedf",
+      "firstRunId": "physik-kursgrenze-kk3a-text-20261209-first-pass-a-codex-reading",
+      "secondRunId": "physik-kursgrenze-kk3a-text-20261209-first-pass-b-codex-reading",
+      "firstDecision": "keep",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}
