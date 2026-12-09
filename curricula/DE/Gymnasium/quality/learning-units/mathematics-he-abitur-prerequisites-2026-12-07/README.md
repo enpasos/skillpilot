@@ -4,6 +4,14 @@ Stand: 7. Dezember 2026, Korrekturfassung nach dem unabhängigen Review, ergänz
 bis `e8c835df99` (Paket E, Physik-Kursgrenze Fall 4 und 6 #430, hessische Diodenaufgaben #435). Zweig
 `feat/mathe-he-abitur-voraussetzungen`.
 
+**Nachtrag vom 9. Dezember 2026.** LK B1 `68a262fc` („Die Hängebrücke“) hat seine beiden Kanten `164921f6` und
+`e9114fc2` und seine fünf Anrechnungen zurück (Belegordner `../mathematics-lk-b1-edges-2026-12-09/`). Die
+Musterlösung leitet nur $e^{\pm 0{,}02x}$ und $e^{\pm ax}$ ab, also den Fall $a\cdot e^{kx+c}+b$ von `d0a9e407`
+(Einführungsphase, GK und LK), nicht die allgemeine Kettenregel `ae5010cc` des Leistungskurses. `d0a9e407` liegt in
+allen 14 Leistungskursansichten vor dem Platz der Aufgabe; R7 trifft LK B1 deshalb nicht. Seitdem betrifft R7 sieben
+Aufgaben. Die Zahlen dieses README sind der Stand von MA; wo LK B1 eine Zahl ändert, steht der neue Wert dabei.
+Außerdem ist der benötigte Inhalt von LK C1 in der Tabelle „Sieben Aufgaben nach R7“ berichtigt.
+
 Die 27 hessischen Abitur-Prüfungsvorschläge im Mathematikkatalog (13 Grundkurs, 14 Leistungskurs, Cluster
 `9ad83149` und `464a6024`) verlangten vor MA nur die Fach-Eröffnung `71cec9fb` („Warum Mathematik?“). Sie prüften
 für die Einheitenregel nichts und standen außerhalb jeder Einheit.
@@ -50,9 +58,11 @@ Die Kanten sind fachliche Zuordnungen, keine Quellbehauptung. Aufgabentexte, Mus
   geprüften Ziele und was die Musterlösung benutzt.
   - Sonst bleibt sie auf dem Stand von R5: nur `71cec9fb`, `coveredGoalIds: []`. Sie bleibt dann nach Regel 3 der
     Einheitenregel in „Prüfungsvorschläge“.
-  - R7 gilt in jeder Ansicht, die die Aufgabe führt, nicht nur in Hessen, und ohne Ausnahme. Betroffen sind acht
-    Aufgaben: GK A1, GK B2, GK C1, LK A1, LK A3, LK A5, LK B1 und LK C1. Gemessen in allen 28 Ansichten, die
+  - R7 gilt in jeder Ansicht, die die Aufgabe führt, nicht nur in Hessen, und ohne Ausnahme. Betroffen sind sieben
+    Aufgaben: GK A1, GK B2, GK C1, LK A1, LK A3, LK A5 und LK C1. Gemessen in allen 28 Ansichten, die
     Abituraufgaben führen (8 hessische, 20 aus Brandenburg, Berlin, Bremen, Hamburg und bundesweit).
+  - LK B1 gehörte vom 8. bis zum 9. Dezember 2026 dazu, weil seine Musterlösung der allgemeinen Kettenregel
+    `ae5010cc` zugeordnet war. Sie benutzt aber nur den Fall $a\cdot e^{kx+c}+b$ von `d0a9e407` (Nachtrag oben).
 
 ### Warum Befund 3 nicht umgesetzt ist
 
@@ -72,10 +82,12 @@ das Bestehen jetzt deren Hülle. Es wird keine Mastery geschrieben, der Abschlus
 
 - 10 Aufgaben verlangen statt `71cec9fb` zusammen 14 fachliche Kanten. Mathematik hat damit 1.616
   `requires`-Kanten (vor MA 1.612, in der ersten Fassung 1.641, vor R7 1.622, mit R7 nur in Hessen 1.618).
-- Siebzehn Aufgaben behalten nur `71cec9fb`: neun nach R5, acht nach R7.
+  Seit dem 9. Dezember 2026 sind es 11 Aufgaben mit 16 Kanten und 1.617 `requires`-Kanten (LK B1).
+- Siebzehn Aufgaben behalten nur `71cec9fb`: neun nach R5, acht nach R7. Seit dem 9. Dezember 2026 sind es
+  sechzehn: neun nach R5, sieben nach R7.
 - Alle 27 Aufgaben haben jetzt das Feld `examData.coveredGoalIds`, die siebzehn ohne Kante mit `[]`. Die zehn
   übrigen haben zusammen 21 Anrechnungen (vor R7 45, erste Fassung 82). Vor MA war das Feld bei keiner der 27
-  Aufgaben gesetzt.
+  Aufgaben gesetzt. Seit dem 9. Dezember 2026 haben die elf Aufgaben mit Kanten zusammen 26 Anrechnungen.
 - Sonst ändert sich im Katalog nichts: kein Ziel, kein Text, keine Geltung, keine Kante außerhalb der 27 Aufgaben.
 - `validate:graph` und `check:transitive-minimality` sind grün.
 - Die Änderung je Aufgabe gegenüber `bd601fde4d` steht in `mathematik-katalogaenderung.actual.json`. Der Generator
@@ -116,7 +128,7 @@ schließt die Oberstufe ab, weil ihre geprüften Ziele in mehreren Halbjahren li
 | LK A8 | `4a906a0c` | `72dfc164` | `72dfc164` | `72dfc164` | wandert nach „Vertiefungen zur Vektorrechnung“ (Q2.3) |
 | LK A9 | `4e0291cf` | `edaf0bb4` | `edaf0bb4` | `edaf0bb4` | wandert nach „Lage zweier Ebenen und Scharen (LK)“ (Q2.3) |
 | LK A10 | `0c36723f` | `837b015a` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
-| LK B1 | `68a262fc` | `164921f6`, `1511b39a`, `6aed5be9`, `e9114fc2` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (R7) |
+| LK B1 | `68a262fc` | `164921f6`, `1511b39a`, `6aed5be9`, `e9114fc2` | seit 9. Dezember `164921f6`, `e9114fc2` (vorher `71cec9fb`) | seit 9. Dezember `164921f6`, `e9114fc2`, `c65ecabf`, `e7350739`, `e9ad45b9` (vorher `[]`) | seit 9. Dezember schließt ab „Sekundarstufe II“ (vorher bleibt in „Prüfungsvorschläge“, R7) |
 | LK B2 | `5d3fd2c4` | `49f9059a`, `6ca8ad6b`, `b3604df4`, `f4935b24`, `647888d2` | `49f9059a`, `6ca8ad6b`, `647888d2` | `49f9059a`, `6ca8ad6b`, `647888d2`, `7feaaebd`, `993a14e8` | schließt ab „Sekundarstufe II“ |
 | LK C1 | `000b2764` | `5e893892`, `8d893e63`, `3d4d510c` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (R7) |
 | LK D1 | `6eb917e6` | `2a1158e5`, `3e974075`, `9de07e13` | `9de07e13` | `9de07e13` | wandert nach „Bernoulli-Ketten und Binomialwahrscheinlichkeiten“ (Q3.2) |
@@ -140,6 +152,7 @@ Ziele der Tabelle:
 - `3def350a` Schnittpunkt von Gerade und Ebene berechnen
 - `3e974075` Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen
 - `49f9059a` Exponential- und Potenzfunktionen asymptotisch vergleichen
+- `4bc6cc77` Langfristige Entwicklung von Übergangsprozessen (LK)
 - `4b58b855` Fehler 1. und 2. Art deuten
 - `57b11e9a` Schnittwinkel über Richtungs- und Normalenvektoren bestimmen
 - `5e893892` Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben
@@ -164,6 +177,7 @@ Ziele der Tabelle:
 - `848af536` Exponentielle, begrenzte und logistische Wachstumsmodelle vergleichen
 - `886caebc` Asymptotisches Verhalten von Wachstumsmodellen im Kontext deuten
 - `8d893e63` Stabile Zustände mithilfe von Fixvektoren bestimmen
+- `922d89fc` Grenzprozesse und Grenzmatrizen interpretieren (LK)
 - `9460c3ff` Skalarprodukt als Orthogonalitätskriterium nutzen
 - `993a14e8` Parameter in Funktionenscharen deuten
 - `9de07e13` Inverse Fragestellungen zu Binomialverteilungen lösen
@@ -178,7 +192,8 @@ Ziele der Tabelle:
 - `d0a9e407` Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden
 - `d1910e24` Argumentationsmuster von Hypothesentests erläutern
 - `d81bc960` Binomialkoeffizienten kombinatorisch deuten und in einfachen Fällen berechnen
-- `e4656e83` Übergangsprozesse und Grenzverhalten mit Matrizen untersuchen (LK)
+- `e4656e83` Übergangsprozesse und Grenzverhalten mit Matrizen untersuchen (LK), eine Übungsprüfung (Tags
+  `Practice`, `Assessment`), kein Inhaltsziel
 - `e495fa38` Bernoulli-Experimente und -Ketten identifizieren und parametrisieren
 - `e7350739` Parameteruntersuchungen mit Exponentialfunktionen (LK)
 - `e9114fc2` Flächen mit Integralen berechnen
@@ -195,7 +210,8 @@ Im Grundkurs wandern zwei Aufgaben (A8, D1) in die Einheit dessen, was sie prüf
 Oberstufe ab, und neun bleiben ohne geprüftes Ziel in „Prüfungsvorschläge“. Im Leistungskurs wandern fünf (A2, A4,
 A8, A9, D1), B2 schließt ab, acht bleiben. Vor R7 waren es im Grundkurs fünf, zwei und sechs, im Leistungskurs neun,
 zwei und drei; mit R7 nur in Hessen drei, zwei und acht bzw. fünf, zwei und sieben. Eine frühere Fassung dieses
-README nannte im Leistungskurs vor R7 fälschlich elf wandernde Aufgaben.
+README nannte im Leistungskurs vor R7 fälschlich elf wandernde Aufgaben. Seit dem 9. Dezember 2026 schließen im
+Leistungskurs B1 und B2 ab, fünf wandern und sieben bleiben.
 „Prüfungsvorschläge“ wird in keinem Kurs leer. `app/scripts/testTaskUnitPlacement.ts` (Abschnitt 4b) hält
 die Grundkursplätze fest.
 
@@ -246,7 +262,9 @@ Aufgaben in „Prüfungsvorschläge“, und ihr Bestehen erlässt kein Fachziel.
 Kante. Die erste Fassung dieses README sagte fälschlich, das Feld fehle (Befund 10). Weil GK A9 jetzt nur die
 Eröffnung verlangt, erlässt ein Bestehen auch nicht mehr Varianz und Standardabweichung (Befund 4).
 
-### Acht Aufgaben nach R7
+### Sieben Aufgaben nach R7
+
+Bis zum 9. Dezember 2026 waren es acht, mit LK B1 (Abschnitt „LK B1 seit dem 9. Dezember 2026“ unten).
 
 Diese Aufgaben prüfen Ziele vollständig, landeten mit diesen Kanten aber vor Inhalt, den sie brauchen. Nach R7
 verlangen sie nur `71cec9fb` und haben `coveredGoalIds: []`. Zurückgehalten sind die vollständig geprüften Ziele der
@@ -259,12 +277,32 @@ Kanten und die Anrechnungen aus deren Hülle:
 | LK A1 `57c6506d` | `49f9059a`, `0272c501` | `c65ecabf` | Ende der Einführungsphase | Pol bei 0 und Ableitung eines Quotienten: `61686d85` und `6517427b` (Q2.1) |
 | LK A3 `083079c3` | `d1910e24` | – | Q3.3 › „Hypothesen und Entscheidungsregel“ | Fehler erster und zweiter Art `4b58b855` im nächsten Kind von Q3.3 |
 | LK A5 `81798ff9` | `c65ecabf` | – | E.1 › „Funktionsbegriff, Definitions- und Wertemenge“ | Ableitung und Stammfunktion von $e^{2x-1}$: `d0a9e407` (E.4), Kettenregel `ae5010cc`, `23589682` (Q1.1) |
-| LK C1 `000b2764` | `5e893892`, `8d893e63`, `3d4d510c` | `10a33d93`, `6f09c97e` | Q2.4 › „Übergangsprozesse und Markov-Ketten“ | Grenzverhalten mit Matrizen `e4656e83` und das spätere Kind „Matrixpotenzen und Grenzverhalten (LK)“ `0de1e45c` in Q2.4 |
+| LK C1 `000b2764` | `5e893892`, `8d893e63`, `3d4d510c` | `10a33d93`, `6f09c97e` | Q2.4 › „Übergangsprozesse und Markov-Ketten“ | Teil 2 fragt, ob sich langfristig ein stabiles Gleichgewicht einstellt: das ist der Stoff des späteren LK-Kindes „Matrixpotenzen und Grenzverhalten (LK)“ in Q2.4 mit `0de1e45c`, `4bc6cc77` und `922d89fc`, die die Aufgabe alle nur teilweise prüft |
 | GK C1 `3449ecb6` | `ef1524f1`, `bd3576b8` | `3def350a`, `ea4bd128` | in zehn Grundkursansichten anderer Länder am Ende von „Körper, Flächen und Volumen im Raum“ (in Hessen am Ende von Q2, ohne Befund) | Der Lernplatz der verlangten Vorbereitung `bd3576b8` liegt im selben Halbjahr später in „Übungen“, ebenso der von `3def350a` (außer in Bremen) und in den bundesweiten, Bremer und Hamburger Ansichten der des teilweise geprüften `57b11e9a` |
-| LK B1 `68a262fc` | `164921f6`, `e9114fc2` | `c65ecabf`, `e7350739`, `e9ad45b9` | in sechs Leistungskursansichten (bundesweit, Bremen, Hamburg) am Ende von „Integralrechnung und Differenzialgleichungen“ (in Hessen schloss sie die Oberstufe ab) | Die Kettenregel `ae5010cc`, die die Musterlösung benutzt, liegt dort später in „Vertiefung der Analysis“ |
 
-Zusammen sind das 14 Kanten und 24 Anrechnungen. Ein Bestehen dieser Aufgaben erlässt jetzt nur noch die Eröffnung;
-vorher erließ es GK A1 67, GK B2 40, LK A1 40, LK A3 4, LK A5 30, LK C1 8, GK C1 23 und LK B1 51 atomare Ziele.
+Eine frühere Fassung dieser Tabelle nannte bei LK C1 als benötigten Inhalt `e4656e83` „Übergangsprozesse und
+Grenzverhalten mit Matrizen untersuchen (LK)“. Das ist selbst eine Übungsprüfung (Tags `Practice`, `Assessment`), kein
+Inhaltsziel; berichtigt am 9. Dezember 2026.
+
+Zusammen sind das 12 Kanten und 19 Anrechnungen (mit LK B1 bis zum 9. Dezember 14 und 24). Ein Bestehen dieser
+Aufgaben erlässt jetzt nur noch die Eröffnung; vorher erließ es GK A1 67, GK B2 40, LK A1 40, LK A3 4, LK A5 30,
+LK C1 8 und GK C1 23 atomare Ziele.
+
+#### LK B1 seit dem 9. Dezember 2026
+
+Bis zum 9. Dezember stand LK B1 `68a262fc` mit dieser Zeile in der Tabelle: zurückgehaltene Kanten `164921f6`,
+`e9114fc2`; weitere Anrechnungen `c65ecabf`, `e7350739`, `e9ad45b9`; Platz mit diesen Kanten in sechs
+Leistungskursansichten (bundesweit, Bremen, Hamburg) am Ende von „Integralrechnung und Differenzialgleichungen“ (in
+Hessen schloss sie die Oberstufe ab); Grund: Die Kettenregel `ae5010cc`, die die Musterlösung benutze, liege dort
+später in „Vertiefung der Analysis“.
+
+Dieser Grund trägt nicht. Die Musterlösung leitet nur $e^{\pm 0{,}02x}$ (Teil 3) und $e^{\pm ax}$ (Teil 5) ab. Das
+ist der Fall $a\cdot e^{kx+c}+b$ von `d0a9e407` „Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden“
+(Einführungsphase, GK und LK), nicht die allgemeine Kettenregel `ae5010cc` des Leistungskurses. Mit `d0a9e407` als
+benötigtem Inhalt liegt die Aufgabe mit ihren beiden Kanten in keiner der 14 Leistungskursansichten vor benötigtem
+Inhalt. Sie hat deshalb ihre Kanten und ihre fünf Anrechnungen zurück, wie in der Fassung vor R7. Ein Bestehen
+erlässt wieder 51 atomare Ziele. Änderung, Messungen und Läufe stehen in
+`../mathematics-lk-b1-edges-2026-12-09/README.md`.
 
 R7 galt zuerst nur an den hessischen Plätzen (GK A1 bis LK C1 in der Tabelle). GK C1 und LK B1 kamen am
 8. Dezember dazu, als R7 für jede Ansicht entschieden wurde, die die Aufgabe führt. Ein kleinerer Eingriff hilft
@@ -275,10 +313,12 @@ dort nicht (gemessen, außerhalb des Repositorys in `tmp/ma-handover/work4/`):
   benötigte Ziele. In den zehn anderen bliebe sie vor `bd3576b8`.
 - LK B1: Keine Kante führt über die Kettenregel `ae5010cc`; sie liegt in keiner der beiden Hüllen und ist nur Methode
   der Musterlösung. Mit nur `164921f6` läge sie in sechs Ansichten vor der Kettenregel, mit nur `e9114fc2` in zehn vor
-  der Kettenregel und in zwölf vor Zielen, die sie vollständig prüft.
+  der Kettenregel und in zwölf vor Zielen, die sie vollständig prüft. (Am 9. Dezember 2026 zurückgenommen: Die
+  Musterlösung braucht `ae5010cc` nicht, siehe „LK B1 seit dem 9. Dezember 2026“.)
 
-LK A3 und LK C1 kämen mit einer Kante auf `4b58b855` bzw. `e4656e83` an den richtigen Platz, ein Kind später. Diese
-Ziele prüfen sie aber nur zum Teil, und R1 lässt solche Kanten nicht zu.
+LK A3 käme mit einer Kante auf `4b58b855` an den richtigen Platz, ein Kind später, LK C1 mit den Kanten `3d4d510c`
+und `922d89fc`. Diese Ziele prüfen sie aber nur zum Teil, und R1 lässt solche Kanten nicht zu. Eine frühere Fassung
+nannte für LK C1 die Übungsprüfung `e4656e83`.
 
 ### Eigene Bestehenspflicht im Grundkurs
 
@@ -319,13 +359,16 @@ trigonometrische Ableitungen `58d2f963`, GK A4 nicht mehr auf die Punktprobe `ce
 R1 verlangt nur vollständig geprüfte Ziele. Mit diesen Kanten allein setzte die Einheitenregel acht Aufgaben in
 mindestens einer Ansicht vor Inhalt, den sie brauchen (Tabelle oben). R7 hält sie im Abiturabschnitt. Danach liegt in
 keiner der 28 Ansichten, die Abituraufgaben führen, eine der zehn Aufgaben mit Kanten vor benötigtem Inhalt.
+Seit dem 9. Dezember 2026 hält R7 sieben Aufgaben zurück, und der Satz gilt für elf Aufgaben mit Kanten: LK B1 liegt
+mit `164921f6` und `e9114fc2` in keiner der 14 Leistungskursansichten vor benötigtem Inhalt (in den vier hessischen
+schließt sie die Oberstufe ab, in den zehn anderen „Integralrechnung und Differenzialgleichungen“).
 Gemessen mit `early-places.mts` und `prep-order.py` (außerhalb des Repositorys, `tmp/ma-handover/analyse/` und
 `tmp/ma-handover/work4/`); die zweite Probe vergleicht auch den Lernplatz einer Vorbereitung, die der Baum der
 Lernenden nicht einordnet. Eine frühere Fassung dieses README nannte für GK C1 fälschlich zwölf statt zehn
 Grundkursansichten anderer Länder.
 
 Die Frontier bietet eine Aufgabe an, sobald ihre direkten Voraussetzungen bestanden sind, die siebzehn Aufgaben ohne
-Kante also schon nach der Eröffnung. Für alle 27 war das schon auf `main` so.
+Kante (seit dem 9. Dezember 2026 sechzehn) also schon nach der Eröffnung. Für alle 27 war das schon auf `main` so.
 
 
 ## Folgen
@@ -335,18 +378,23 @@ Kante also schon nach der Eröffnung. Für alle 27 war das schon auf `main` so.
 Gemessen mit `validate:learning-units` (Konfiguration `catalog:<Fach>`, 20 Kataloge). App und Backend
 (`CatalogUnitsByRuleTest`) zählen gleich.
 
-| Größe | vor MA | erste Fassung | vor R7 | R7 nur in Hessen | jetzt |
-|---|---:|---:|---:|---:|---:|
-| Einheiten | 934 | 933 | 934 | 934 | 934 |
-| davon mit eigener Aufgabe | 252 | 256 | 258 | 256 | 256 |
-| Aufgaben insgesamt | 1.059 | 1.059 | 1.059 | 1.059 | 1.059 |
-| bleiben | 32 | 32 | 32 | 32 | 32 |
-| schließen die Einheit darüber ab | 197 | 203 | 200 | 200 | 200 |
-| wandern | 802 | 823 | 817 | 811 | 809 |
-| bleiben ohne geprüftes Ziel | 28 | 1 | 10 | 16 | 18 |
-| nicht gezeigte Abschnitte | 75 | 76 | 75 | 75 | 75 |
+| Größe | vor MA | erste Fassung | vor R7 | R7 nur in Hessen | Fall 9 (`ec6930942c`) | LK B1 auf `ec6930942c` |
+|---|---:|---:|---:|---:|---:|---:|
+| Einheiten | 934 | 933 | 934 | 934 | 934 | 934 |
+| davon mit eigener Aufgabe | 252 | 256 | 258 | 256 | 256 | 256 |
+| Aufgaben insgesamt | 1.059 | 1.059 | 1.059 | 1.059 | 1.059 | 1.059 |
+| bleiben | 32 | 32 | 32 | 32 | 32 | 32 |
+| schließen die Einheit darüber ab | 197 | 203 | 200 | 200 | 200 | 200 |
+| wandern | 802 | 823 | 817 | 811 | 809 | 810 |
+| bleiben ohne geprüftes Ziel | 28 | 1 | 10 | 16 | 18 | 17 |
+| nicht gezeigte Abschnitte | 75 | 76 | 75 | 75 | 75 | 75 |
 
-Ohne geprüftes Ziel bleiben die siebzehn Aufgaben ohne Kante und eine Chemieaufgabe. Im Katalog nach Regel wanderten
+Die letzten beiden Spalten zählen auf `main` vor #444. #444 lässt eine Physikaufgabe wandern, statt abzuschließen; auf
+`main` mit #444 und LK B1 sind es 257 Einheiten mit eigener Aufgabe, 199 abschließende und 811 wandernde Aufgaben,
+17 bleiben ohne geprüftes Ziel (README von LK B1, Abschnitt „Einheiten nach Regel und Befunde“).
+
+Ohne geprüftes Ziel bleiben die siebzehn Aufgaben ohne Kante und eine Chemieaufgabe (seit dem 9. Dezember 2026
+sechzehn und die Chemieaufgabe). Im Katalog nach Regel wanderten
 alle acht Aufgaben nach R7 vorher. Der Abschnitt „Teil 1: Hilfsmittelfrei
 (LK)“ (`f1786add`), den die erste Fassung leerte, behält LK A6, A7 und A10 und bleibt sichtbar. Die Zählungen stehen
 in `AGENTS.md` und `CLAUDE.md`.
@@ -356,18 +404,18 @@ in `AGENTS.md` und `CLAUDE.md`.
 Zeile „placed“ der Mathematik (Aufgaben in einem Abschnitt mit Zielen, gemessen mit `scripts/progress_dashboard.py`
 auf den Commits):
 
-| Ansicht | vor MA | erste Fassung | vor R7 | R7 nur in Hessen | jetzt |
-|---|---:|---:|---:|---:|---:|
-| DE-HE, alle Stufen | 149/163 | 163/163 | 160/163 | 156/163 | 155/163 |
-| DE-HE, Sek II | 76/90 | 90/90 | 87/90 | 83/90 | 82/90 |
-| DE, alle Stufen | 138/167 | 151/167 | 148/167 | 144/167 | 143/167 |
-| DE-BB, alle Stufen | 128/158 | 141/158 | 138/158 | 134/158 | 133/158 |
-| DE-BE, alle Stufen | 122/154 | 135/154 | 132/154 | 128/154 | 127/154 |
-| DE-HH, alle Stufen | 119/151 | 132/151 | 129/151 | 125/151 | 124/151 |
+| Ansicht | vor MA | erste Fassung | vor R7 | R7 nur in Hessen | jetzt | seit LK B1 (9. Dezember) |
+|---|---:|---:|---:|---:|---:|---:|
+| DE-HE, alle Stufen | 149/163 | 163/163 | 160/163 | 156/163 | 155/163 | 156/163 |
+| DE-HE, Sek II | 76/90 | 90/90 | 87/90 | 83/90 | 82/90 | 83/90 |
+| DE, alle Stufen | 138/167 | 151/167 | 148/167 | 144/167 | 143/167 | 144/167 |
+| DE-BB, alle Stufen | 128/158 | 141/158 | 138/158 | 134/158 | 133/158 | 134/158 |
+| DE-BE, alle Stufen | 122/154 | 135/154 | 132/154 | 128/154 | 127/154 | 128/154 |
+| DE-HH, alle Stufen | 119/151 | 132/151 | 129/151 | 125/151 | 124/151 | 125/151 |
 
 Das Dashboard zählt in der größten Ansicht eines Landes, in Hessen der des Leistungskurses. Dort fehlen LK A6, A7
-und A10 in „Teil 1: Hilfsmittelfrei (LK)“, einem Abschnitt ohne Ziel, und seit R7 auch LK A1, A3, A5, B1 und C1, die im
-Abiturabschnitt bleiben. Bremen (105/118) ändert sich nicht. In den hessischen Grundkursansichten stehen GK
+und A10 in „Teil 1: Hilfsmittelfrei (LK)“, einem Abschnitt ohne Ziel, und seit R7 auch LK A1, A3, A5 und C1 (bis zum 9. Dezember 2026
+auch LK B1), die im Abiturabschnitt bleiben. Bremen (105/118) ändert sich nicht. In den hessischen Grundkursansichten stehen GK
 A3 bis A7 und A9 ebenso in „Teil 1: Hilfsmittelfrei“ ohne Ziel; diese Zeile zählt sie nicht.
 
 ### Rollen in den Ansichten
@@ -520,9 +568,10 @@ der Aufgabe ist eine Frage für Phase 3.
   §19.3, Operatorenliste; `curricula/DE/Gymnasium/input/HE/abi/Mathe/la26_abiturerlass_mathe.txt`). Danach können die
   nach R7 zurückgehaltenen Kanten wiederkommen, ebenso nach einer Korrektur der Ansichten anderer Länder. Das ist
   ein eigenes Inhaltspaket, nicht MA.
-- **Frontier:** Sie bietet die Aufgaben mit wenigen frühen Kanten weiter früh an, die siebzehn ohne Kante nach der
+- **Frontier:** Sie bietet die Aufgaben mit wenigen frühen Kanten weiter früh an, die siebzehn (seit dem 9. Dezember 2026 sechzehn) ohne Kante nach der
   Eröffnung. Für alle 27 war das schon auf `main` so.
 - **Siebzehn Aufgaben ohne Kante:** neun ohne vollständig geprüftes Ziel (feinere Ziele in Phase 3), acht nach R7.
+  Seit dem 9. Dezember 2026 sechzehn: neun und sieben.
 - **Fall 9** (`79c4cd21` ohne `36e0de23`): nicht in diesem Paket. Der Product Owner entscheidet zuerst.
 - **Musterlösungen** (LK A1, A8, C1) und **LK D1** ($k = 51$ oder $50$): Phase 3.
 - **Status im vollen Baum:** `npm run quality:curriculum-status` und danach

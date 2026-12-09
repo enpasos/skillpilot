@@ -599,11 +599,15 @@ section in all 24 views that hold them (Hesse, Berlin, Brandenburg, Hamburg
 and the national views). Since 7 December 2026 (package MA) a task directly
 requires only goals it examines completely, and only where these edges place
 it after the content it needs in every view that holds it (rule R7); it
-credits to teachers what a pass proves. So the rule places the ten that
-require what they examine like any other task, and the other seventeen keep
-only the opening and stay: nine examine no goal completely, and eight would
+credits to teachers what a pass proves. So the rule places the eleven that
+require what they examine like any other task, and the other sixteen keep
+only the opening and stay: nine examine no goal completely, and seven would
 otherwise land before content they need (record in
-`curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/`). In a merged
+`curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/`;
+LK B1 `68a262fc` has its two edges back since 9 December 2026, because its
+sample solution uses only the case $a\cdot e^{kx+c}+b$ of `d0a9e407`, not the
+general chain rule `ae5010cc`: record in
+`curricula/DE/Gymnasium/quality/learning-units/mathematics-lk-b1-edges-2026-12-09/`). In a merged
 Grundkurs and Leistungskurs pair a goal that is a regular target in one
 profile is regular, as the backend's merger decides. A task whose section
 holds an understanding goal (its own or below it) stays. Otherwise its unit is
@@ -751,17 +755,20 @@ goal decides the card context before a catalog path.
 Measured on the 20 whole catalogs (`validate:learning-units`, configuration
 `catalog:<subject>`, and `CatalogUnitsByRuleTest`, equal in every subject):
 934 units, 730 owning ordinary goals, 257 of them with a task, 134 above
-eight; of 1,059 tasks 32 stay, 199 close the unit above, 810 move and 18 stay
-without an examined goal (seventeen Mathematics Abitur proposal tasks that keep
+eight; of 1,060 tasks 32 stay, 199 close the unit above, 812 move and 17 stay
+without an examined goal (sixteen Mathematics Abitur proposal tasks that keep
 only the subject's opening, nine because they examine no goal completely and
-eight because their edges would place them before content they need in a view
+seven because their edges would place them before content they need in a view
 that holds them, and a Chemistry task), and none stays in a unit while
 examining nothing; 75 sections and 22 clusters are not shown; 291 second
 places (185 lowest, 106 first). These are the counts since #428 (8 December
 2026), after which one Physics task moves into a unit instead of closing the
-unit above (256 with a task, 200 close, 809 move before it). Package MA
-(7 December 2026) made 10 of the 27 Hessian Mathematics Abitur proposal
-tasks require the goals they examine completely; before it all 27 named only the subject's opening and stayed without an
+unit above (256 with a task, 200 close, 809 move before it), KK3 a (#450,
+9 December 2026), whose new Physics Leistungskurs task `28c24066` moves into a
+unit (1,059 tasks and 810 move before it), and LK B1 (9 December 2026), after
+which 11 of the 27 Hessian Mathematics Abitur proposal tasks require the goals
+they examine completely (811 move and 18 without an examined goal before it). Package MA (7 December 2026) made 10 of
+the 27 require the goals they examine completely; before it all 27 named only the subject's opening and stayed without an
 examined goal (252 with a task, 197 close, 802 move, 28 without an examined
 goal). Mathematics,
 Physics and Chemistry have a view in every combination of Land and stage, yet

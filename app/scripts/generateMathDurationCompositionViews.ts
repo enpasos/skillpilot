@@ -387,7 +387,7 @@ const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
 const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
 // The split-layout and stage-placement decisions replay the exact predecessor
-// graph. Replay the case-9, MA, H6, H5, H3 and H2 amendments only on this working copy. The final
+// graph. Replay the LK B1, case-9, MA, H6, H5, H3 and H2 amendments only on this working copy. The final
 // normalizer and compiler still consume the live catalog and its requirements.
 const hesseRequiresReview = readJson<{
   oldSha256WithoutLearningUnitLayer: string
@@ -445,10 +445,39 @@ const normalFormReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/mathematics-normal-form-case-9-2026-12-08/mathematik-katalogaenderung.actual.json',
 ))
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== normalFormReview.currentCatalogSha256WithoutLearningUnits
+// LK B1 (9 December 2026): the Leistungskurs Abitur proposal task 68a262fc requires again the two goals it examines
+// completely (164921f6, e9114fc2) and credits five goals, as before rule R7 of package MA; only its requires and
+// examData.coveredGoalIds changed.
+const lkB1EdgesReview = readJson<{
+  currentCatalogSha256WithoutLearningUnits: string
+  previousCatalogSha256WithoutLearningUnits: string
+  changes: Array<{
+    goalId: string
+    previous: { requires: string[]; coveredGoalIds: string[] | null }
+    current: { requires: string[]; coveredGoalIds: string[] | null }
+  }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/mathematics-lk-b1-edges-2026-12-09/mathematik-katalogaenderung.actual.json',
+))
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== lkB1EdgesReview.currentCatalogSha256WithoutLearningUnits
+  || lkB1EdgesReview.previousCatalogSha256WithoutLearningUnits !== normalFormReview.currentCatalogSha256WithoutLearningUnits) {
+  throw new Error('Current Mathematics catalog differs from the reviewed edges of LK B1')
+}
+for (const change of lkB1EdgesReview.changes) {
+  const goal = predecessorGoals.get(change.goalId)
+  if (!goal?.examData || JSON.stringify(goal.requires) !== JSON.stringify(change.current.requires)
+    || JSON.stringify(goal.examData.coveredGoalIds ?? null) !== JSON.stringify(change.current.coveredGoalIds)) {
+    throw new Error(`Changed LK B1 edge review for ${change.goalId}`)
+  }
+  goal.requires = change.previous.requires
+  if (change.previous.coveredGoalIds === null) delete goal.examData.coveredGoalIds
+  else goal.examData.coveredGoalIds = change.previous.coveredGoalIds
+}
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+  !== normalFormReview.currentCatalogSha256WithoutLearningUnits
   || normalFormReview.previousCatalogSha256WithoutLearningUnits
     !== abiturPrerequisitesReview.currentCatalogSha256WithoutLearningUnits) {
-  throw new Error('Current Mathematics catalog differs from the reviewed normal-form prerequisites of case 9')
+  throw new Error('LK B1 amendment did not replay the reviewed normal-form prerequisites of case 9')
 }
 for (const change of normalFormReview.changes) {
   const goal = predecessorGoals.get(change.goalId)
