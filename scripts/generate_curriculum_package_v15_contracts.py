@@ -50,7 +50,7 @@ def add_link_fields(link, *, image):
 
 def runtime_components():
     landscape = successor("v1.2", "compiled-landscape.schema.json", "landscapeFormatVersion")
-    landscape["title"] = "Compiled learning landscape with lossless language editions"
+    landscape["title"] = "Compiled skill landscape with lossless language editions"
     add_link_fields(landscape["$defs"]["resourceLink"], image=True)
     landscape["$defs"]["scoringStep"]["properties"]["descriptionEn"] = language_text()
 
