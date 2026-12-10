@@ -645,15 +645,16 @@ version 3 (`catalogs`, `staysExaminingNothing`). The backend half is built:
 card scope, coach; a cluster's containment is read in that tree, so a cluster
 left without a goal selects nothing new, is never offered and a stored focus
 on it reads as the nearest shown cluster above), and app and backend count the same in every
-subject (934 units, of 1,060 tasks 32 stay, 198 close the unit above, 813
+subject (934 units, of 1,061 tasks 33 stay, 198 close the unit above, 813
 move, 17 examine nothing; since 7 December 2026 the Hessian Mathematics Abitur
 tasks require only goals they examine completely, since 9 December 2026 11 of
 the 27 (LK B1 has its edges back), the other sixteen keep only the opening:
 nine examine no goal completely, and seven would otherwise land before content
 they need in a view that holds them; since #428 of 8 December 2026 one Physics
 task moves instead of closing, since KK3 a (#450) of 9 December 2026 the
-new Physics Leistungskurs task `28c24066` moves as well, and since #437 of
-9 December 2026 one Mathematics task moves instead of closing).
+new Physics Leistungskurs task `28c24066` moves as well, since #437 of
+9 December 2026 one Mathematics task moves instead of closing, and the exam
+`65cfab82` of extremum package 1 stays in the unit of its goal).
 Fixture:
 `contracts/composition-view/v1.4/examples/catalog-units`,
 asserted by both. See the decision at the top of `AGENTS.md`.
