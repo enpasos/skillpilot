@@ -4,7 +4,8 @@
 
 Package 1 adds the goal d2b8f4e7 (extremum test with the second derivative), which requires 350fc8b1, and its exam
 65cfab82, which requires d2b8f4e7. The goal d5feba00 now requires d2b8f4e7 beside b3604df4. Both new atoms are regular
-targets in 64 views of 13 Laender and d2b8f4e7 is a preparation in 18 further views. Seeds, roles, applicability,
+targets in 64 views of 13 Laender and d2b8f4e7 is a preparation in 18 further views. The analysis deck ca708087 is a
+regular target in the Sek I views of BW and HH (in HH it was a preparation before). Seeds, roles, applicability,
 closure and the course rule come from the sealed algorithms, unchanged; they are applied to the baseline and to the
 current tree independently of the backend.
 """

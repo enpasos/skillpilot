@@ -2201,8 +2201,8 @@ public class LearnerControllerIntegrationTest {
         // totals additionally include the independently checked prerequisite demand.
         // Since the course rule of 5 December 2026 the stored Grundkurs no longer offers
         // the four tasks of BW and RP that directly require Leistungskurs goals.
-        // Extremum package 1 (9 December 2026) adds the goal d2b8f4e7 and its exam 65cfab82 in BW and HH,
-        // and in BW the analysis deck ca708087.
+        // Extremum package 1 (9 December 2026) adds the goal d2b8f4e7, its exam 65cfab82 and the analysis deck
+        // ca708087 in BW and HH (in HH the deck was a preparation before).
         String[][] scopes = {
                 { "DE-BB", "280", "280" },
                 { "DE-BE", "265", "265" },
@@ -2210,7 +2210,7 @@ public class LearnerControllerIntegrationTest {
                 { "DE-BY", "288", "288" },
                 { "DE-HB", "221", "221" },
                 { "DE-HE", "335", "354" },
-                { "DE-HH", "281", "281" },
+                { "DE-HH", "282", "282" },
                 { "DE-MV", "220", "220" },
                 { "DE-NI", "265", "265" },
                 { "DE-NW", "266", "266" },
