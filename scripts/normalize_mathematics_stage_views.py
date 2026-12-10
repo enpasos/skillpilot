@@ -93,6 +93,9 @@ class Normalizer:
         if extremum and extremum['schemaVersion'] != 1:
             raise ValueError('Unsupported Mathematics extremum placement policy')
         self.extremum_goals = set(extremum.get('managedGoalIds', []))
+        self.published_section_ids = {view_id: plan['publishedSectionIds']
+                                      for view_id, plan in extremum.get('views', {}).items()
+                                      if 'publishedSectionIds' in plan}
         if extremum:
             if self.extremum_goals & self.planar_goals or set(extremum['sources']) & set(policy_sources):
                 raise ValueError('Overlapping Mathematics placement policies')
@@ -573,8 +576,11 @@ class Normalizer:
                                and not re.match(r'^(?:Jahrgang|Sekundarstufe|Einführungsphase|Qualifikationsphase)', self.goals[p]['title'])]
                     topic = min(parents, key=lambda p: (len(self.atoms(p)), p)) if parents else node['goalId']
                     loose[topic].append(node)
+        published = getattr(self, 'published_section_ids', {}).get(getattr(self, 'current_view_id', None), {})
         for topic, children in sorted(loose.items()):
-            result.append(structure(parent_id + '-content-' + topic, self.goals[topic]['title'], children))
+            # Moving a topic to an earlier year must preserve saved plan references to the same section.
+            generated = parent_id + '-content-' + topic
+            result.append(structure(published.get(generated, generated), self.goals[topic]['title'], children))
         return result
 
     def sort_topics(self, node, targets):
