@@ -223,8 +223,12 @@ const oldCoverage = oldShared.examData.coveredGoalIds
 assert(oldCoverage, 'Snapshot must contain shared-assessment coverage')
 assert(oldCoverage.includes(rotation), 'Snapshot must contain the known false rotation coverage')
 assert(oldShared.requires.includes(rotation), 'Snapshot must contain the known false rotation prerequisite')
-assert.deepEqual(shared.requires, oldShared.requires.filter((id) => id !== rotation))
-assert.deepEqual(shared.examData.coveredGoalIds, oldCoverage.filter((id) => id !== rotation))
+// Since issue #437 (9 December 2026) the shared assessment no longer requires or credits the central dilation
+// 35558905 either: none of its parts examines a dilation with one factor in every direction.
+const unexaminedCentralDilation = '35558905-753d-5fcb-b25e-7f85ffdbff56'
+const keptByShared = (id: string) => id !== rotation && id !== unexaminedCentralDilation
+assert.deepEqual(shared.requires, oldShared.requires.filter(keptByShared))
+assert.deepEqual(shared.examData.coveredGoalIds, oldCoverage.filter(keptByShared))
 for (const field of ['taskContent', 'taskContentEn', 'solutionContent', 'solutionContentEn', 'scoring'] as const) {
   assert.deepEqual(shared.examData[field], oldShared.examData[field], `Shared assessment ${field} must remain unchanged`)
 }

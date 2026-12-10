@@ -845,16 +845,18 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
         '56fba457-ab98-5b96-963e-ec284458c17f', '58d2f963-4fb9-550d-a832-f5ac60808900',
       ], view.viewId)
 
-      // The growth assessment spans two Q1.3 children. The integral assessment closes just the first child.
-      // It requires the Leistungskurs goals e7350739 and df7338ef: since the course rule of 5 December 2026 the
-      // Grundkurs does not offer it (before, it moved there too and examined neither).
+      // Since issue #437 (9 December 2026) the growth assessment no longer requires the unexamined e7350739 and
+      // 93fcf49d: what it examines lies in the Q1.3 child on growth and decay, so it moves to the end of that child
+      // instead of spanning two Q1.3 children. The integral assessment closes just the first Q1.3 child. The growth
+      // assessment requires the Leistungskurs goal df7338ef: since the course rule of 5 December 2026 the Grundkurs
+      // does not offer it.
       const growth = learner.taskPlacement!.tasks.get('5886c6e8-2bea-5401-a834-9bd621b04bda')
       if (view.scope.courseProfile === 'LK') {
         assert(growth, view.viewId)
-        assert.deepEqual([growth.rule, growth.unitId], ['moves', 'he-upper-1-q1-3'], view.viewId)
-        for (const id of ['e7350739-c89f-5c7b-b4d1-717d6a767298', 'df7338ef-65ba-5ece-8aec-7f520dfe5710']) {
-          assert(growth.examinedGoalIds.includes(id), view.viewId)
-        }
+        assert.deepEqual([growth.rule, growth.sectionId, growth.unitId],
+          ['moves', 'he-upper-1-exercises', 'he-upper-1-q1-3-growth-decay'], view.viewId)
+        assert(growth.examinedGoalIds.includes('df7338ef-65ba-5ece-8aec-7f520dfe5710'), view.viewId)
+        assert(!growth.examinedGoalIds.includes('e7350739-c89f-5c7b-b4d1-717d6a767298'), view.viewId)
       } else assert.equal(growth, undefined, view.viewId)
       assert.equal(learner.taskPlacement!.tasks.get('2a371566-b59c-5e32-98b4-c2e41e2b7280')?.unitId,
         'he-upper-1-q1-3-integral-function', view.viewId)
@@ -868,8 +870,10 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
         return place ? [place.rule, place.unitId] : null
       }
       const lkOnly = (unitId: string) => lk ? ['moves', unitId] : null
-      // The Leistungskurs task of Q2.1 examines goals of three of its children and now closes Q2.1, not all of Q2.
-      assert.deepEqual(q2('bd2c5e29-31c6-58bf-9858-d08e9c8a32ad'), lkOnly('he-upper-2-q2-1'), view.viewId)
+      // The Leistungskurs task of Q2.1 examined goals of three of its children and closed Q2.1. Since issue #437
+      // (9 December 2026) it no longer requires the unexamined 6517427b and 91311908 and examines only the
+      // compositions of its child on parameters and compositions, at whose end it now stands.
+      assert.deepEqual(q2('bd2c5e29-31c6-58bf-9858-d08e9c8a32ad'), lkOnly('he-upper-2-q2-1-parameters-compositions'), view.viewId)
       assert.deepEqual(q2('e457af0b-e87f-5d61-9177-41daa6361dd3'), lkOnly('he-upper-2-q2-1-parameters-compositions'), view.viewId)
       for (const taskId of ['be48054d-48f7-54c0-8248-d0a462ad6dc9', 'e98672c6-871a-5d0b-889c-5afc51040f0d']) {
         assert.deepEqual(q2(taskId), lkOnly('he-upper-2-q2-2-vectors-dot-product'), view.viewId)
@@ -932,7 +936,9 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       assert.deepEqual(q4('74e9a588-cd05-5007-a715-f360fdea9989'), lk ? moves('he-upper-4-q4-1-calculus') : null, view.viewId)
       const lkOnlyQ4 = (place: string[]) => lk ? place : null
       assert.deepEqual(q4('1969d4dc-2ba6-5c26-ad7c-6e0114ab1fdf'), lkOnlyQ4(closes('sek2-lk')), view.viewId)
-      assert.deepEqual(q4('a8525adc-fad3-53f5-953f-213bd37b09e8'), lkOnlyQ4(moves('he-upper-4-q4-3')), view.viewId)
+      // Since issue #437 the complex-number task no longer requires the roots of unity 8e18154d and closes the
+      // Q4.3 child of forms, arithmetic and equations.
+      assert.deepEqual(q4('a8525adc-fad3-53f5-953f-213bd37b09e8'), lkOnlyQ4(moves('he-upper-4-q4-3-forms-arithmetic-equations')), view.viewId)
       assert.deepEqual(q4('1ff9d055-70cd-52d7-98b1-4338bc1ee59a'), lk ? moves('he-upper-4-q4-3-further-topics') : null, view.viewId)
       assert.deepEqual(q4('99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd'), lkOnlyQ4(moves('he-upper-4-q4-2-problem-solving')), view.viewId)
       assert.deepEqual(q4('0c44524c-f617-5076-8acf-729cd5515c14'), moves('he-upper-4-q4-2-modelling'), view.viewId)

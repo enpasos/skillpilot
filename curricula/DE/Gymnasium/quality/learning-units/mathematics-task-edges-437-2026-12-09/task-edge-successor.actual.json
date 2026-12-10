@@ -1,0 +1,2235 @@
+{
+  "schemaVersion": 1,
+  "issue": 437,
+  "variant": "A4",
+  "base": "8d6ba8ba8914f11fecd2ffe206b6bca003205069",
+  "catalogPath": "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json",
+  "counts": {
+    "edgesFound": 79,
+    "removed": 18,
+    "keptOnlyTerminalPath": 56,
+    "keptViewGrouping": 2,
+    "keptStoredPlans": 3,
+    "replacementEdges": 0,
+    "coveredGoalIdsDropped": 11,
+    "changedTasks": 13
+  },
+  "method": "Readings: both independent readings of issue #437 (gpt-6.2-astra and gpt-6.2-sol) judge every listed edge \"not examined\". Kept set: exact set cover over the goals that lose their direct atomic terminal path (CQR-102, GVR-012) when an edge leaves; 56 edges are each the only restorer of some goal (forced, unique minimum: reattachedOnlyByThisEdge is never empty), and two more stay because the Mathematics view normalization (scripts/normalize_mathematics_stage_views.py) finds non-contiguous sibling groups without them; three more (e45a39e5 -> 4c6369b0, 772b11c9, dd1d9f9c) stay because without them these goals leave every learning scope of Baden-Wuerttemberg and Rhineland-Palatinate Sek I and a stored plan that captured one would read as outdated. No replacement edge is added: the independent review of variant A3 found that no part examines 845440ce (296fdd9f, 5886c6e8) or a12bef54 (bd2c5e29) fully, so a replacement edge would again credit a goal without examining it. Covered goals that leave the prerequisite hull of their task leave examData.coveredGoalIds (R3). reattachedComparedWithRemovingAll: the failing goals this edge alone reconnects when all 79 edges leave. Hull: all atomic goals the task requires directly or transitively over all Gymnasium catalogs; the lost goals equal the change of `knowledge-context --full` (Gesichert) for all 27 tasks.",
+  "tasks": [
+    {
+      "taskId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+      "title": "Aufgabe 7 (Jahrgangsstufe 8, 6 BE)",
+      "removed": [
+        {
+          "goalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+          "title": "Schnittpunkte zweier Geraden berechnen",
+          "readingAstra": "Nr. 1–3 behandeln nur die Preisfunktion A, ihre Steigung und die Durchschnittskosten. Keine Teilaufgabe gibt eine zweite Gerade vor oder fragt nach einem gemeinsamen Punkt.",
+          "readingSol": "Es ist nur eine lineare Funktion gegeben. Keine Teilaufgabe verlangt das Gleichsetzen zweier Geraden oder die Schnittpunktbestimmung."
+        }
+      ],
+      "kept": [],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [
+        {
+          "goalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+          "title": "Geradengleichungen linearer Funktionen aufstellen",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        }
+      ],
+      "requiresBefore": [
+        "e09072f9-67d9-412c-b872-24ecbf329232",
+        "2f598bc7-c117-47d7-bb81-0f08ad679b91"
+      ],
+      "requiresAfter": [
+        "e09072f9-67d9-412c-b872-24ecbf329232"
+      ],
+      "examDataSha256Before": "3fe3191576f38a1a5b8b23ae4e0903b40895c977b4d8d1d1ea29a0e82eb3cf5d",
+      "examDataSha256After": "b384fb5c5810f7b70d0507b9587280d7eaf8349e6756a7f1ab76f0d2a2782bf5",
+      "hullBefore": 35,
+      "hullAfter": 32,
+      "leavesHull": [
+        {
+          "goalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+          "title": "Schnittpunkte zweier Geraden berechnen"
+        },
+        {
+          "goalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+          "title": "Nullstellen linearer Funktionen berechnen"
+        },
+        {
+          "goalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+          "title": "Geradengleichungen linearer Funktionen aufstellen"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "1969d4dc-2ba6-5c26-ad7c-6e0114ab1fdf",
+      "title": "Funktionenscharen und Ortskurven untersuchen",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+          "title": "Integrale bei verknüpften Exponential- und ganzrationalen Funktionen berechnen",
+          "readingAstra": "Teil 4 integriert ein quadratisches Polynom. Ein Exponentialfaktor und der Nachweis einer entsprechenden Stammfunktion durch Ableiten kommen nicht vor.",
+          "readingSol": "Teil 4 integriert ausschließlich ein Polynom. Exponentialfunktionen und ein Stammfunktionsnachweis durch Ableiten fehlen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "0e8417d7-effb-5314-93ba-a571b01726ce",
+            "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+            "ccfd4e60-5728-568f-adb7-0b932d8e5aac"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "0e8417d7-effb-5314-93ba-a571b01726ce",
+            "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+            "ccfd4e60-5728-568f-adb7-0b932d8e5aac"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "49f9059a-876c-5051-8146-d008b5cc691c",
+          "title": "Exponential- und Potenzfunktionen asymptotisch vergleichen",
+          "readingAstra": "Teile 1–4 untersuchen Parabeln. Kein Teil vergleicht ihr Wachstum mit e^x oder verlangt einen Grenzwert im Unendlichen.",
+          "readingSol": "Keine Exponentialfunktion und keine Untersuchung des Grenzwertverhaltens im Unendlichen kommen vor.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "49f9059a-876c-5051-8146-d008b5cc691c"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "49f9059a-876c-5051-8146-d008b5cc691c"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "f1eee698-04c6-5d60-bcc6-a3c67129eea2",
+          "title": "Bildungsgesetze zu Folgengliedern aufstellen (LK)",
+          "readingAstra": "Teil 2 eliminiert den reellen Scharparameter aus den Scheitelkoordinaten. Es sind keine Folgenglieder gegeben, aus denen ein Bildungsgesetz erschlossen werden soll.",
+          "readingSol": "Keine Teilaufgabe enthält eine Zahlenfolge oder verlangt die Herleitung eines Bildungsgesetzes aus Folgengliedern.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "10efb267-9733-5db3-a807-03f4cf54e336",
+            "6a66b4f5-d36e-5b53-91ad-cf25a849d66b",
+            "f1eee698-04c6-5d60-bcc6-a3c67129eea2"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "10efb267-9733-5db3-a807-03f4cf54e336",
+            "6a66b4f5-d36e-5b53-91ad-cf25a849d66b",
+            "f1eee698-04c6-5d60-bcc6-a3c67129eea2"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "315093d4-515a-542c-b776-d72a12763d1a",
+          "title": "Reihendarstellung der eulerschen Zahl angeben (LK)",
+          "readingAstra": "Teile 1–4 behandeln Scheitel, Ortskurve, Nullstellen und Fläche. Kein Teil verlangt die Reihe für e oder die Herleitung ihrer Partialsummen aus Taylorpolynomen.",
+          "readingSol": "Die eulersche Zahl, Reihen und Taylorpolynome werden in keiner Teilaufgabe behandelt.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "1b664036-3c29-5d94-9f42-97069aaa2c53",
+            "315093d4-515a-542c-b776-d72a12763d1a",
+            "3773bd34-3631-5fd2-b9b7-dfa01adf5abd",
+            "4d55ba50-8d67-560c-a10f-cccff4728c40",
+            "565fcd3f-52cd-5402-a0ac-a1069ed9c598",
+            "911f3200-1dbc-59a6-90df-c883c77de39c",
+            "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+            "c66cb27b-8199-58fb-95f4-6314c0c2d07b",
+            "ccd47872-4d9d-44db-8c8d-eda24019b502"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "1b664036-3c29-5d94-9f42-97069aaa2c53",
+            "315093d4-515a-542c-b776-d72a12763d1a",
+            "3773bd34-3631-5fd2-b9b7-dfa01adf5abd",
+            "4d55ba50-8d67-560c-a10f-cccff4728c40",
+            "565fcd3f-52cd-5402-a0ac-a1069ed9c598",
+            "911f3200-1dbc-59a6-90df-c883c77de39c",
+            "b66d13c5-187e-530b-b4d3-efc7506a7f34",
+            "c66cb27b-8199-58fb-95f4-6314c0c2d07b",
+            "ccd47872-4d9d-44db-8c8d-eda24019b502"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "d144a855-9139-55c7-a801-e8b85dab5f01",
+        "fdce0ced-46a0-594a-9b5d-d2dc18e5e473",
+        "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+        "0e8417d7-effb-5314-93ba-a571b01726ce",
+        "e33e75e3-eae5-5a09-862f-d1a11176373f",
+        "49f9059a-876c-5051-8146-d008b5cc691c",
+        "f1eee698-04c6-5d60-bcc6-a3c67129eea2",
+        "315093d4-515a-542c-b776-d72a12763d1a"
+      ],
+      "requiresAfter": [
+        "d144a855-9139-55c7-a801-e8b85dab5f01",
+        "fdce0ced-46a0-594a-9b5d-d2dc18e5e473",
+        "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+        "0e8417d7-effb-5314-93ba-a571b01726ce",
+        "e33e75e3-eae5-5a09-862f-d1a11176373f",
+        "49f9059a-876c-5051-8146-d008b5cc691c",
+        "f1eee698-04c6-5d60-bcc6-a3c67129eea2",
+        "315093d4-515a-542c-b776-d72a12763d1a"
+      ],
+      "examDataSha256Before": "ee7c2590a1f7b21446d6e5df1bcec486ae76dbd0d7d98a859a0c31d4babbf2ec",
+      "examDataSha256After": "ee7c2590a1f7b21446d6e5df1bcec486ae76dbd0d7d98a859a0c31d4babbf2ec",
+      "hullBefore": 103,
+      "hullAfter": 103,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "226e5c66-b5ce-5b58-a11c-7ed64feadcc1",
+      "title": "Integrationsmethoden gezielt auswählen",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "649b673c-1a74-5dc5-af01-b4c9e090b90d",
+          "title": "Intervalladditivität und Linearität von Integralen nutzen",
+          "readingAstra": "Nr. 1–3 lassen sich ohne Aufteilen eines Intervalls oder Zerlegen einer Integralsumme lösen. Nr. 4 bewertet die Methodenwahl und fordert keine Begründung mit Additivität oder Linearität.",
+          "readingSol": "Keine Teilaufgabe verlangt eine Intervallzerlegung oder eine begründete Umformung mittels Linearität. Bewertet werden andere Integrationstechniken.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "649b673c-1a74-5dc5-af01-b4c9e090b90d"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "649b673c-1a74-5dc5-af01-b4c9e090b90d"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+          "title": "Flächeninhalte mithilfe uneigentlicher Integrale ermitteln (LK)",
+          "readingAstra": "Nr. 1–3 haben stetige Integranden und endliche Grenzen. Keine Teilaufgabe verlangt die Flächenbestimmung über einen uneigentlichen Grenzwert.",
+          "readingSol": "Alle drei Integrale besitzen endliche Grenzen und stetige Integranden. Uneigentliche Integrale, Grenzwerte und Flächenzerlegungen fehlen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "bfc2bf06-9b37-4912-a8eb-25fb5d489d72"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "bfc2bf06-9b37-4912-a8eb-25fb5d489d72"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "5ccf0d90-2967-576e-8f72-f002792d8515",
+        "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+        "12f4b957-da3d-53d5-a924-45a634ab8d44",
+        "90662398-a0fd-45bf-9ce9-2abbc20428ed",
+        "649b673c-1a74-5dc5-af01-b4c9e090b90d",
+        "bfc2bf06-9b37-4912-a8eb-25fb5d489d72"
+      ],
+      "requiresAfter": [
+        "5ccf0d90-2967-576e-8f72-f002792d8515",
+        "6d89d813-29dc-5e76-b004-98ed6b6fe8ce",
+        "12f4b957-da3d-53d5-a924-45a634ab8d44",
+        "90662398-a0fd-45bf-9ce9-2abbc20428ed",
+        "649b673c-1a74-5dc5-af01-b4c9e090b90d",
+        "bfc2bf06-9b37-4912-a8eb-25fb5d489d72"
+      ],
+      "examDataSha256Before": "21295e5bfb3196129900fa6283b7b5fa18842d072420c9765cb33634009b12d3",
+      "examDataSha256After": "21295e5bfb3196129900fa6283b7b5fa18842d072420c9765cb33634009b12d3",
+      "hullBefore": 56,
+      "hullAfter": 56,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "296fdd9f-59a4-5d3d-9512-cfc78c8ac3e0",
+      "title": "Ableitungen am Graphen deuten",
+      "removed": [
+        {
+          "goalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+          "title": "Begriff der Stammfunktion verstehen",
+          "readingAstra": "Nr. 1–4 verlangen f′ und seine Anwendungen. Keine Teilaufgabe fragt nach einer Stammfunktion F oder nach der Beziehung F′ = f.",
+          "readingSol": "Keine Teilaufgabe verlangt die Umkehrung des Ableitens oder eine Erklärung des Stammfunktionsbegriffs."
+        }
+      ],
+      "kept": [
+        {
+          "goalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+          "title": "Lokale Differenzierbarkeit am Graphen beurteilen",
+          "readingAstra": "Nr. 1–4 setzen die Ableitbarkeit des Polynoms voraus. Nirgends ist an einem Graphen zu entscheiden, ob die Ableitung an einer Stelle existiert.",
+          "readingSol": "Keine Teilaufgabe verlangt die Beurteilung der Differenzierbarkeit oder die Untersuchung nicht differenzierbarer Stellen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [
+        {
+          "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+          "title": "Von der Ableitung an einer Stelle zur Ableitungsfunktion übergehen",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        },
+        {
+          "goalId": "845440ce-f63f-5835-903f-739145ca27bd",
+          "title": "Zusammenhang von f und f′ am Graphen beschreiben",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        }
+      ],
+      "requiresBefore": [
+        "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+        "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+        "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+        "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+        "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+        "f042385e-f772-42db-9c96-f21a792ac5ea",
+        "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+        "7c0dee9b-a827-456d-9f88-b196fc4e9a13"
+      ],
+      "requiresAfter": [
+        "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+        "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+        "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+        "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+        "f042385e-f772-42db-9c96-f21a792ac5ea",
+        "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+        "7c0dee9b-a827-456d-9f88-b196fc4e9a13"
+      ],
+      "examDataSha256Before": "8cf2767ab0c59e421f0e8ef322c289513bc64d3a0bb4afe122c5cec497b227b1",
+      "examDataSha256After": "3ea7e356b070e89f12e637b383e5c583d3fa8e296de052fc4b7f85636ecd22a3",
+      "hullBefore": 48,
+      "hullAfter": 45,
+      "leavesHull": [
+        {
+          "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+          "title": "Von der Ableitung an einer Stelle zur Ableitungsfunktion übergehen"
+        },
+        {
+          "goalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+          "title": "Begriff der Stammfunktion verstehen"
+        },
+        {
+          "goalId": "845440ce-f63f-5835-903f-739145ca27bd",
+          "title": "Zusammenhang von f und f′ am Graphen beschreiben"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "2f8a3a90-717d-5ac1-b54e-facca26e9008",
+      "title": "Geraden, Ebenen und Schnittfiguren analysieren",
+      "removed": [
+        {
+          "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+          "title": "Abstand zweier Punkte im Raum berechnen",
+          "readingAstra": "Teil 3 benötigt den Betrag des Normalenvektors. Kein Teil verlangt, aus zwei Punkten einen Verbindungsvektor zu bilden und daraus ihren Abstand zu berechnen.",
+          "readingSol": "Teil 3 berechnet den Betrag eines Normalenvektors zur Normierung. Keine Teilaufgabe verlangt einen Verbindungsvektor oder Abstand zweier Punkte."
+        },
+        {
+          "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+          "title": "Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung anwenden",
+          "readingAstra": "Teil 3 verlangt die Hessesche Normalenform. Kein Teil konstruiert eine Lotgerade, bestimmt einen Lotfuß oder berechnet den Abstand eines Punkts von E.",
+          "readingSol": "Keine Teilaufgabe verlangt eine Lotgerade, einen Lotfußpunkt oder einen Punkt-Ebene-Abstand. Die Hessesche Normalenform allein prüft das Verfahren nicht."
+        }
+      ],
+      "kept": [
+        {
+          "goalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+          "title": "Schnittgerade zweier Ebenen bestimmen (LK)",
+          "readingAstra": "Teil 2 berechnet den Schnittpunkt von g und E. Auch für die Schnittfigur in Teil 4 muss keine Schnittgerade zweier Ebenen berechnet oder in Parameterform angegeben werden.",
+          "readingSol": "Teil 2 verlangt den Schnittpunkt einer Geraden mit einer Ebene. Eine Schnittgerade zweier Ebenen ist nicht zu bestimmen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "857c1c46-5d94-5dfb-9697-9a9fd04103c3"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "857c1c46-5d94-5dfb-9697-9a9fd04103c3"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "6481fc23-d923-5ffc-ba49-f499328f43b8",
+          "title": "Geeignete Lösungsstrategien für lineare Gleichungssysteme auswählen",
+          "readingAstra": "In Teil 2 genügt das Einsetzen von g in E. Kein Teil verlangt, eine Lösungsstrategie für ein Gleichungssystem auszuwählen und ihren Vorteil gegenüber einer Alternative zu erklären.",
+          "readingSol": "Teil 1 und 2 lösen einfache Parameterbedingungen. Keine Teilaufgabe verlangt eine begründete Strategiewahl oder den Vergleich alternativer Lösungsverfahren.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "6481fc23-d923-5ffc-ba49-f499328f43b8"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "6481fc23-d923-5ffc-ba49-f499328f43b8"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+          "title": "Besondere Lagen von Geraden zu Koordinatenachsen und Koordinatenebenen untersuchen",
+          "readingAstra": "Teil 2 schneidet g mit der Ebene E. Die Achsenabschnitte in Teil 4 gehören zu E. Die Lage der Geraden g zu einer Koordinatenachse oder Koordinatenebene wird nie untersucht.",
+          "readingSol": "Keine Teilaufgabe untersucht die Lage einer Geraden zu Koordinatenachsen oder Koordinatenebenen. Teil 4 betrifft Achsenabschnitte einer Ebene.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "58f613da-03be-5c6a-90a9-ff0958aa7849",
+            "a9fde754-51b4-58d7-85e5-5e36160581e6"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "58f613da-03be-5c6a-90a9-ff0958aa7849",
+            "a9fde754-51b4-58d7-85e5-5e36160581e6"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+          "title": "Parameterabhängige Winkel und Lagebeziehungen untersuchen",
+          "readingAstra": "In Teilen 1–2 bezeichnet t Punkte einer festen Geraden. Es gibt keinen zusätzlichen Parameter, für den eine Winkel-, Parallelitäts- oder andere Lagebedingung zu lösen wäre.",
+          "readingSol": "Es gibt keinen zusätzlichen Scharparameter und keine vorgegebene Winkel- oder parameterabhängige Lagebedingung.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+            "bda6a659-9640-53a5-8be0-24705ab623ef"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+            "bda6a659-9640-53a5-8be0-24705ab623ef"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "7bb3c312-f714-55e6-a31f-f31605a93760",
+          "title": "Vektorprodukt für Normalenvektoren und Flächeninhalte anwenden (LK)",
+          "readingAstra": "Teil 3 liest den Normalenvektor (1|1|1) aus der Ebenengleichung ab. Kein Teil verlangt ein Vektorprodukt. Auch der Flächeninhalt der Schnittfigur wird nicht berechnet.",
+          "readingSol": "Teil 3 entnimmt den Normalenvektor direkt der Koordinatengleichung. Weder eine Vektorproduktberechnung noch eine Flächenberechnung wird verlangt.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "7bb3c312-f714-55e6-a31f-f31605a93760"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "7bb3c312-f714-55e6-a31f-f31605a93760"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+          "title": "Geradenscharen untersuchen (LK)",
+          "readingAstra": "Teile 1–2 verwenden eine einzige Gerade g. Der Laufparameter t wählt Punkte auf g aus. Verschiedene Geraden einer Schar kommen nicht vor.",
+          "readingSol": "Die Gerade g ist fest vorgegeben. Ihr Laufparameter definiert keine Geradenschar; entsprechende Untersuchungen fehlen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "edaf0bb4-e12e-5a6c-b484-91124ba209f3"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "edaf0bb4-e12e-5a6c-b484-91124ba209f3"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+          "title": "Ebenenscharen in Koordinatengleichung untersuchen (LK)",
+          "readingAstra": "Teile 2–4 untersuchen die feste Ebene x₁+x₂+x₃=9. Kein Scharparameter verändert die Ebene oder ist aus einer Lage- oder Schnittbedingung zu bestimmen.",
+          "readingSol": "Die Ebene E besitzt keinen Scharparameter. Keine Teilaufgabe verlangt parameterabhängige Ebenenkonfigurationen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "eb112b6f-4cc4-58af-975a-f1ea61b727f0",
+          "title": "Parabelbahnen mithilfe von Parametern darstellen (LK)",
+          "readingAstra": "Teile 1–4 behandeln eine Gerade, eine Ebene und einen Quader. Eine Parabelbahn und die Deutung ihrer Parameter in einer Bewegungssituation kommen nicht vor.",
+          "readingSol": "Keine Teilaufgabe behandelt eine Parabelbahn oder eine parameterabhängige Bewegungssituation.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "492463cf-6cb2-5a5a-98e0-c1d77c36c256",
+            "eb112b6f-4cc4-58af-975a-f1ea61b727f0"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "492463cf-6cb2-5a5a-98e0-c1d77c36c256",
+            "eb112b6f-4cc4-58af-975a-f1ea61b727f0"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+        "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+        "6481fc23-d923-5ffc-ba49-f499328f43b8",
+        "7aa1abee-d6ec-528a-b110-f2260b0cda51",
+        "58f613da-03be-5c6a-90a9-ff0958aa7849",
+        "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+        "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+        "7bb3c312-f714-55e6-a31f-f31605a93760",
+        "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+        "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+        "eb112b6f-4cc4-58af-975a-f1ea61b727f0",
+        "36e0de23-1e3b-5c69-888f-e5e19e79cbbe"
+      ],
+      "requiresAfter": [
+        "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+        "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+        "6481fc23-d923-5ffc-ba49-f499328f43b8",
+        "7aa1abee-d6ec-528a-b110-f2260b0cda51",
+        "58f613da-03be-5c6a-90a9-ff0958aa7849",
+        "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+        "7bb3c312-f714-55e6-a31f-f31605a93760",
+        "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+        "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+        "eb112b6f-4cc4-58af-975a-f1ea61b727f0",
+        "36e0de23-1e3b-5c69-888f-e5e19e79cbbe"
+      ],
+      "examDataSha256Before": "fd0a0dd5d778e41c1614c7a1552945f1c0e13abeccd1d2f16506f1ffe82450fe",
+      "examDataSha256After": "4c43015f6be9dbf32dd576c1f7ad6282e8d5947cae2f5da70a5b351ee87910fb",
+      "hullBefore": 102,
+      "hullAfter": 96,
+      "leavesHull": [
+        {
+          "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+          "title": "Abstand zweier Punkte im Raum berechnen"
+        },
+        {
+          "goalId": "7680701b-35e3-519e-beaa-09753e733756",
+          "title": "Schrägbilder räumlicher Objekte zeichnen"
+        },
+        {
+          "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+          "title": "Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung anwenden"
+        },
+        {
+          "goalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+          "title": "Punkte an Ebenen spiegeln"
+        },
+        {
+          "goalId": "aae119f2-925f-5fc1-b795-b52c9e980863",
+          "title": "Räumliche Objekte im Koordinatensystem verorten"
+        },
+        {
+          "goalId": "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+          "title": "Punkte im Raum mit Koordinaten beschreiben"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "3045f00d-a5b9-547c-b568-593aeac9ffa3",
+      "title": "Aufgabe 5 (Jahrgangsstufe 8, 7 BE)",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+          "title": "Zylindermantel aus dem Kreisumfang herleiten",
+          "readingAstra": "Nr. 2 fragt nach der Volumenformel. Keine Teilaufgabe verlangt ein Zylindernetz, die Seitenlängen des Mantelrechtecks oder die Herleitung seiner Fläche.",
+          "readingSol": "Teil 2 begründet die Volumenformel durch gleich große Schichten. Zylindernetz, Kreisumfang und Mantelfläche werden nirgends geprüft.",
+          "reason": "view-grouping",
+          "reattachedComparedWithRemovingAll": [],
+          "reattachedOnlyByThisEdge": [],
+          "viewReason": "Ohne die Kante legen die thüringischen Ansichten `f65ab452` in die Gruppe der Kugelvolumina; `b9f2cf6b` Rotationskörper verlangt es, `bb227e31` Kugelvolumen verlangt `b9f2cf6b`. Die Geschwister sind dann nicht mehr als zusammenhängende Einheiten lernbar (6 Gruppierungskonflikte)."
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+        "f65ab452-1884-57b0-9be3-c7d9e4944891",
+        "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+        "743e5470-ff39-551e-9aba-529656418c66"
+      ],
+      "requiresAfter": [
+        "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+        "f65ab452-1884-57b0-9be3-c7d9e4944891",
+        "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
+        "743e5470-ff39-551e-9aba-529656418c66"
+      ],
+      "examDataSha256Before": "7882b2fad6a64a1ce89a4e172698bc3a77dc11e14f0c45d6a243d0c25325c514",
+      "examDataSha256After": "7882b2fad6a64a1ce89a4e172698bc3a77dc11e14f0c45d6a243d0c25325c514",
+      "hullBefore": 52,
+      "hullAfter": 52,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "450a77d6-2814-571a-af1e-78c9fa61ed2c",
+      "title": "Extremwertprobleme modellieren",
+      "removed": [
+        {
+          "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+          "title": "Ableitungen von $e^x$ und $a^x$ verwenden",
+          "readingAstra": "Teile 1–4 untersuchen die quadratische Flächenfunktion A(x)=40x−2x². Eine Exponentialfunktion oder deren Ableitung kommt nicht vor.",
+          "readingSol": "Keine Teilaufgabe enthält eine Exponentialfunktion oder verlangt deren Ableitung."
+        }
+      ],
+      "kept": [
+        {
+          "goalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+          "title": "Einfache Parametertransformationen in Funktionsuntersuchungen nutzen",
+          "readingAstra": "Teile 1–3 untersuchen eine feste Parabel. Die Variable x beschreibt die Breite des Auslaufs. Kein Teil variiert einen Parameter und fragt nach dessen Wirkung auf den Graphen.",
+          "readingSol": "Untersucht wird eine einzelne quadratische Zielfunktion. Parametertransformationen und deren Auswirkungen werden nicht untersucht.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "250daae6-58fd-59e4-8a11-f994e789ee47"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "250daae6-58fd-59e4-8a11-f994e789ee47"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+          "title": "Anschlussbedingungen ohne Sprung und Knick modellieren",
+          "readingAstra": "Teile 1–4 verwenden einen einzigen Flächenterm. Es gibt keine Anschlussstelle, an der Funktionswerte und Steigungen zweier Teilfunktionen abzugleichen wären.",
+          "readingSol": "Keine Teilaufgabe behandelt den Anschluss zweier Funktionen oder Bedingungen an gemeinsame Funktionswerte und Ableitungen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+            "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+            "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+            "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+            "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+            "d78946f9-1f5f-462c-a99c-fe01054042dd",
+            "e9c401b1-144d-525f-a148-a1113b2e82a8"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+            "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+            "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+            "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+            "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+            "d78946f9-1f5f-462c-a99c-fe01054042dd"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "1511b39a-4094-5450-a755-4a3ad3339733",
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+        "250daae6-58fd-59e4-8a11-f994e789ee47",
+        "4b16fce6-84cc-52ae-98ca-f88cc518cc28"
+      ],
+      "requiresAfter": [
+        "1511b39a-4094-5450-a755-4a3ad3339733",
+        "250daae6-58fd-59e4-8a11-f994e789ee47",
+        "4b16fce6-84cc-52ae-98ca-f88cc518cc28"
+      ],
+      "examDataSha256Before": "21135ff535b99f9c903691a4a746425776aba39203753a294e1ef6bcfb2bf7bb",
+      "examDataSha256After": "4ec0a6ae27d0d940c77d81537592cc92cd5ab5c5cc8ef487118a41fef402deaa",
+      "hullBefore": 90,
+      "hullAfter": 87,
+      "leavesHull": [
+        {
+          "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+          "title": "Besonderheit der natürlichen Exponentialfunktion erläutern"
+        },
+        {
+          "goalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+          "title": "Eigenschaften exponentieller Funktionen der Form $a^x$ beschreiben"
+        },
+        {
+          "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+          "title": "Ableitungen von $e^x$ und $a^x$ verwenden"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "4c319dfd-ebb1-504b-a036-c780e1915900",
+      "title": "Formale Verfahren und Werkzeuge reflektiert einsetzen",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+          "title": "RSA-Verfahren mathematisch erläutern und anwenden (LK)",
+          "readingAstra": "Teile 1–4 untersuchen ln(x)=2−x. Kein Schritt behandelt das RSA-Prinzip, das Verschlüsseln einer Nachricht oder die Begründung der Entschlüsselung.",
+          "readingSol": "Keine Teilaufgabe behandelt RSA, Verschlüsselung oder die mathematische Begründung einer Entschlüsselung.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+            "474fe553-d868-50d9-a19b-761e64f21c0d",
+            "701b3942-9f70-548e-9d02-a34b7e64aa17",
+            "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+            "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+            "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+            "c371b3f0-dd0e-5263-b616-de6c362f70db",
+            "d8cbf2bd-2512-5661-b431-4aea7e688912",
+            "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+            "e4eaff7f-1e3d-54ea-8a59-02864948b5eb"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "474fe553-d868-50d9-a19b-761e64f21c0d",
+            "97b03cce-6641-5ec9-a6d2-f31838e2dbb9"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+          "title": "Faktorisierungsverfahren erläutern (LK)",
+          "readingAstra": "Teile 2–3 verlangen die numerische Lösung einer Logarithmusgleichung. Kein Teil verlangt die Zerlegung einer Zahl in Faktoren oder die Erklärung eines Faktorisierungsverfahrens.",
+          "readingSol": "Teile 1–4 behandeln die Lösung einer Logarithmusgleichung. Kein Faktorisierungsverfahren wird erläutert.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "16767f5e-5f21-5adb-8365-01b0d64c28f4",
+            "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+            "701b3942-9f70-548e-9d02-a34b7e64aa17",
+            "a7c2aa01-4942-597f-a65f-ebb913d0019b",
+            "c1f08d89-d65a-5041-8ff3-37538f771b8c",
+            "c371b3f0-dd0e-5263-b616-de6c362f70db",
+            "d32f599e-3b38-5557-8ad3-565bcd99f4c6",
+            "d8cbf2bd-2512-5661-b431-4aea7e688912",
+            "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+            "e4eaff7f-1e3d-54ea-8a59-02864948b5eb"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "1c1754b7-2cd3-5635-824d-ce93f7b99514",
+            "d32f599e-3b38-5557-8ad3-565bcd99f4c6"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+        "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+        "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+        "fbcb4ad3-786d-5365-94ba-b105660694a5",
+        "619f29f5-7f44-5654-9692-01b250997d52",
+        "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+        "1c1754b7-2cd3-5635-824d-ce93f7b99514"
+      ],
+      "requiresAfter": [
+        "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+        "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+        "c97a33d9-d5e4-56c5-ae4c-822bc4f54898",
+        "fbcb4ad3-786d-5365-94ba-b105660694a5",
+        "619f29f5-7f44-5654-9692-01b250997d52",
+        "97b03cce-6641-5ec9-a6d2-f31838e2dbb9",
+        "1c1754b7-2cd3-5635-824d-ce93f7b99514"
+      ],
+      "examDataSha256Before": "55c0cfcef9815a380f654715f3b65d6e50fc619c0278ca8e1489e075d6f2c646",
+      "examDataSha256After": "55c0cfcef9815a380f654715f3b65d6e50fc619c0278ca8e1489e075d6f2c646",
+      "hullBefore": 90,
+      "hullAfter": 90,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "5886c6e8-2bea-5401-a834-9bd621b04bda",
+      "title": "Wachstums- und Bestandsmodelle vertiefen",
+      "removed": [
+        {
+          "goalId": "e7350739-c89f-5c7b-b4d1-717d6a767298",
+          "title": "Parameteruntersuchungen mit Exponentialfunktionen (LK)",
+          "readingAstra": "Nr. 1 deutet feste Parameter einer logistischen Differentialgleichung. Nr. 4 vergleicht Modelle verbal. Eine Verknüpfung von Exponentialfunktion und Polynom wird nirgends untersucht.",
+          "readingSol": "Teil 1 deutet feste Parameter eines logistischen Modells. Parametrisierte Verknüpfungen von Exponentialfunktionen und ganzrationalen Funktionen werden nicht untersucht."
+        },
+        {
+          "goalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+          "title": "Stammfunktionen durch Ableiten nachweisen",
+          "readingAstra": "Nr. 2 prüft durch Einsetzen, ob P = 5000 die Differentialgleichung löst. Keine Teilaufgabe verlangt, eine vorgegebene Stammfunktion durch Ableiten nachzuweisen.",
+          "readingSol": "Teil 2 prüft eine konstante Lösung der Differentialgleichung durch Einsetzen. Ein Stammfunktionsnachweis durch Ableiten wird nirgends verlangt."
+        }
+      ],
+      "kept": [],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "e7350739-c89f-5c7b-b4d1-717d6a767298",
+        "df7338ef-65ba-5ece-8aec-7f520dfe5710",
+        "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+        "886caebc-a042-4a94-91f9-6dc184203c42",
+        "848af536-c7e5-4df0-a4e9-d5d0ff15244c",
+        "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4"
+      ],
+      "requiresAfter": [
+        "df7338ef-65ba-5ece-8aec-7f520dfe5710",
+        "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+        "886caebc-a042-4a94-91f9-6dc184203c42",
+        "848af536-c7e5-4df0-a4e9-d5d0ff15244c"
+      ],
+      "examDataSha256Before": "ee25d877a7529e4d4a2dab0257b45689034eaabba101cac02678838a22b403a3",
+      "examDataSha256After": "a1cbc0d110023e9367742003e5b8495972d3441e2d5b7aacad6c9ce21ebc5190",
+      "hullBefore": 61,
+      "hullAfter": 45,
+      "leavesHull": [
+        {
+          "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+          "title": "Von der Ableitung an einer Stelle zur Ableitungsfunktion übergehen"
+        },
+        {
+          "goalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+          "title": "Begriff der Stammfunktion verstehen"
+        },
+        {
+          "goalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+          "title": "Analysisgrundlagen in Q1-Anschlussaufgaben nutzen"
+        },
+        {
+          "goalId": "2afba4a2-287d-5e8f-aeee-a3bcf8652236",
+          "title": "Integral als Bestand und Flächeninhalt verstehen"
+        },
+        {
+          "goalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+          "title": "Stammfunktionen ganzrationaler Funktionen ohne Hilfsmittel bestimmen"
+        },
+        {
+          "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+          "title": "Ganzrationale Funktionen ableiten"
+        },
+        {
+          "goalId": "845440ce-f63f-5835-903f-739145ca27bd",
+          "title": "Zusammenhang von f und f′ am Graphen beschreiben"
+        },
+        {
+          "goalId": "93fcf49d-a08c-5aa5-a5b2-cb4ee56fdae4",
+          "title": "Stammfunktionen durch Ableiten nachweisen"
+        },
+        {
+          "goalId": "94d63ad9-ae1c-5ff2-b05e-188a0f5ebec6",
+          "title": "Flächen unter Graphen näherungsweise bestimmen"
+        },
+        {
+          "goalId": "a9ed219d-d497-55e5-a4e0-4d45d2554f6b",
+          "title": "Einfache Integrale berechnen"
+        },
+        {
+          "goalId": "b1dcc191-d046-50de-984a-ee5c17157628",
+          "title": "Ableitung als Steigung im Punkt deuten"
+        },
+        {
+          "goalId": "b9bbd2a8-1379-5ffb-817f-41467d48abef",
+          "title": "Hauptsatz der Differential- und Integralrechnung nutzen"
+        },
+        {
+          "goalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+          "title": "Faktor- und Summenregel beweisen und anwenden"
+        },
+        {
+          "goalId": "e7350739-c89f-5c7b-b4d1-717d6a767298",
+          "title": "Parameteruntersuchungen mit Exponentialfunktionen (LK)"
+        },
+        {
+          "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+          "title": "Potenzregel für ganzzahlige Exponenten exemplarisch begründen"
+        },
+        {
+          "goalId": "e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c",
+          "title": "Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "6420e4be-fcb1-537a-8367-206431e5b14e",
+      "title": "Integralmodelle in Sachkontexten anwenden",
+      "removed": [
+        {
+          "goalId": "3862890e-9ea9-4c62-bcf2-e354c9d8f306",
+          "title": "Bestimmtes Integral als Grenzwert von Ober- und Untersummen sowie als Bestandsänderung deuten",
+          "readingAstra": "Nr. 1 und 4 verlangen Volumenrechnung und Querschnittsdeutung. Weder der gemeinsame Grenzwert von Ober- und Untersummen noch eine Bestandsänderung aus einer Rate wird geprüft.",
+          "readingSol": "Teile 1 und 4 behandeln ein Volumenintegral. Weder der gemeinsame Grenzwert von Ober- und Untersummen noch die Bestandsänderung aus einer Änderungsrate wird geprüft."
+        }
+      ],
+      "kept": [
+        {
+          "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+          "title": "Integrationsgrenzen und Parameter bestimmen",
+          "readingAstra": "Nr. 1 übernimmt die Grenzen 0 und 12 sowie das gegebene Radiusprofil. Nr. 3 vergleicht das fertige Volumen mit 0,33 l. Keine Integralgleichung ist nach einer Grenze oder einem Parameter zu lösen.",
+          "readingSol": "Intervall und Radiusfunktion sind vorgegeben. Teil 3 vergleicht das berechnete Volumen mit einem Zielwert, bestimmt aber keine Grenze und keinen Parameter.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "647888d2-8e23-52b2-a2ec-fad3f31cb1a6"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "647888d2-8e23-52b2-a2ec-fad3f31cb1a6"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+          "title": "Uneigentliche Integrale berechnen (LK)",
+          "readingAstra": "Nr. 1 integriert ein Polynom auf [0,12]. Keine Teilaufgabe enthält eine unendliche Grenze, eine Singularität oder eine Konvergenzprüfung.",
+          "readingSol": "Teil 1 behandelt ein reguläres Integral auf dem endlichen Intervall [0,12]. Uneigentliche Integrale, Grenzwerte und Konvergenz werden nicht geprüft.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "ece68088-71a8-466b-874c-09e6baac19fc",
+          "title": "Bestände aus Änderungsraten und Anfangsbestand rekonstruieren und deuten",
+          "readingAstra": "Nr. 1 berechnet die Kapazität aus dem Radiusprofil. In Nr. 1–4 sind weder eine Änderungsrate noch ein Anfangsbestand für die Rekonstruktion eines Endbestands gegeben.",
+          "readingSol": "Keine Teilaufgabe enthält eine Bestandsrekonstruktion aus einer Änderungsrate und einem Anfangsbestand.",
+          "reason": "view-grouping",
+          "reattachedComparedWithRemovingAll": [],
+          "reattachedOnlyByThisEdge": [],
+          "viewReason": "Ohne die Kante rückt `ece68088` in den Ansichten von Brandenburg und Berlin nach seiner Quellzuordnung in Q2 und teilt den Q1-Cluster `93ac7fc8` Einführung in die Integralrechnung; dessen Kinder `460b3df5` und „Hauptsatz der Differential- und Integralrechnung nutzen“ verlangen einander (16 Gruppierungskonflikte)."
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+        "34604a97-0c64-5b06-81e2-6ac818732d60",
+        "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+        "269675a9-13cd-4a3a-ab75-63794f5c9710",
+        "3862890e-9ea9-4c62-bcf2-e354c9d8f306",
+        "ece68088-71a8-466b-874c-09e6baac19fc",
+        "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+        "281e0c6e-d06d-580f-8443-4369f0ea524b"
+      ],
+      "requiresAfter": [
+        "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+        "34604a97-0c64-5b06-81e2-6ac818732d60",
+        "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+        "269675a9-13cd-4a3a-ab75-63794f5c9710",
+        "ece68088-71a8-466b-874c-09e6baac19fc",
+        "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+        "281e0c6e-d06d-580f-8443-4369f0ea524b"
+      ],
+      "examDataSha256Before": "b316d0cd62b07d19286ccaf4a9488a97a512e13db1274a696dcb62ca94a69c82",
+      "examDataSha256After": "83c14d3b671b4c73c3d64e480435e252c3fffc33de0ebe64c0c19ef93cbab43a",
+      "hullBefore": 58,
+      "hullAfter": 57,
+      "leavesHull": [
+        {
+          "goalId": "3862890e-9ea9-4c62-bcf2-e354c9d8f306",
+          "title": "Bestimmtes Integral als Grenzwert von Ober- und Untersummen sowie als Bestandsänderung deuten"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "7337049a-c85c-5b94-adaa-81dc93528bf8",
+      "title": "Darstellungen sicher wechseln und bewerten",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+          "title": "Handrechnung mit digitaler Kontrolle kombinieren",
+          "readingAstra": "Nr. 1–4 verlangen weder eine digitale Gegenprobe zur Handrechnung noch die fachliche Einordnung einer Abweichung zwischen beiden Ergebnissen.",
+          "readingSol": "Keine Teilaufgabe verlangt ein digitales Werkzeug, den Abgleich mit einem handschriftlichen Ergebnis oder die Erklärung von Abweichungen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "56f9632d-37fe-5edf-a654-f53dbb373c91",
+            "7c4e8d59-4acb-5f62-a387-c804c6fa23e0"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "56f9632d-37fe-5edf-a654-f53dbb373c91",
+            "7c4e8d59-4acb-5f62-a387-c804c6fa23e0"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "cf4fe700-dec2-502f-888b-90acefa307bb",
+        "42b57670-d2be-5da2-be2f-d58055901813",
+        "d668c22d-caeb-5e91-8980-721c931a2bcf",
+        "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+        "d0475ed5-cb6f-5694-9501-a1c94288d65a"
+      ],
+      "requiresAfter": [
+        "cf4fe700-dec2-502f-888b-90acefa307bb",
+        "42b57670-d2be-5da2-be2f-d58055901813",
+        "d668c22d-caeb-5e91-8980-721c931a2bcf",
+        "7c4e8d59-4acb-5f62-a387-c804c6fa23e0",
+        "d0475ed5-cb6f-5694-9501-a1c94288d65a"
+      ],
+      "examDataSha256Before": "b6a6c8e728036ddb902752b2ebd08d336ecc76ce50d3f4bc62fbf1d445909bff",
+      "examDataSha256After": "b6a6c8e728036ddb902752b2ebd08d336ecc76ce50d3f4bc62fbf1d445909bff",
+      "hullBefore": 20,
+      "hullAfter": 20,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "77940875-ad1e-5272-9002-3ca9db810a18",
+      "title": "Zufallsexperimente und Modelle vergleichen",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+          "title": "Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen",
+          "readingAstra": "Nr. 3–4 beurteilen Modelle einer vorgegebenen Verlosung. Keine aus erhobenen Daten abgeleitete Aussage muss anhand bedingter Wahrscheinlichkeiten oder möglicher Verzerrungen geprüft werden.",
+          "readingSol": "Teil 3 und 4 vergleichen theoretische Ziehungsmodelle. Keine Teilaufgabe verlangt die kritische Prüfung empirischer Datenaussagen mittels bedingter Wahrscheinlichkeiten.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "3e974075-b2fd-43e6-88d9-5f596ad053ec"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "3e974075-b2fd-43e6-88d9-5f596ad053ec"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+        "dabff49b-d40a-4c81-a584-21408b2d4219",
+        "3e974075-b2fd-43e6-88d9-5f596ad053ec"
+      ],
+      "requiresAfter": [
+        "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+        "dabff49b-d40a-4c81-a584-21408b2d4219",
+        "3e974075-b2fd-43e6-88d9-5f596ad053ec"
+      ],
+      "examDataSha256Before": "8f9995c73ee74bff8685c1da5c469aec7591d38ded66d68b739ccdb38b5cafb4",
+      "examDataSha256After": "8f9995c73ee74bff8685c1da5c469aec7591d38ded66d68b739ccdb38b5cafb4",
+      "hullBefore": 55,
+      "hullAfter": 55,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "81823f27-0c92-5444-ac4e-32b83169f318",
+      "title": "Lineare Abbildungen mit Matrizen beschreiben",
+      "removed": [
+        {
+          "goalId": "35558905-753d-5fcb-b25e-7f85ffdbff56",
+          "title": "Zentrische Streckungen am Koordinatenursprung mit Matrizen darstellen",
+          "readingAstra": "Nr. 2 behandelt eine Streckung in x-Richtung mit Scherung. Nr. 3 prüft Au=2u für einen einzelnen Vektor. Eine zentrische Streckung mit gleichem Faktor in allen Richtungen kommt nicht vor.",
+          "readingSol": "Teil 2 betrifft eine Kombination aus Scherung und richtungsabhängiger Streckung, keine zentrische Streckung am Ursprung. Eine entsprechende Matrix wird nicht geprüft."
+        }
+      ],
+      "kept": [
+        {
+          "goalId": "803d910d-96d1-5118-b9ca-29e93d0da76d",
+          "title": "Parallelprojektionen auf Ursprungsebenen mit Matrizen darstellen (LK)",
+          "readingAstra": "Nr. 4 gibt eine 2×2-Matrix zur Projektion auf die x-Achse vor. Das Bestimmen einer Matrix aus Projektionsrichtung und Zielebene im dreidimensionalen Raum fehlt.",
+          "readingSol": "Teil 4 behandelt eine vorgegebene 2×2-Matrix zur Projektion auf die x-Achse. Eine Matrix für eine beliebige Ursprungsebene und Projektionsrichtung im R³ fehlt.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "803d910d-96d1-5118-b9ca-29e93d0da76d"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "803d910d-96d1-5118-b9ca-29e93d0da76d"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "168d8879-0412-5524-94c5-c1d8169dbd65",
+        "803d910d-96d1-5118-b9ca-29e93d0da76d",
+        "4c494716-567b-59c2-855c-6ea45635c666",
+        "55039f9c-4ebc-5115-add5-fae95b915e46",
+        "35558905-753d-5fcb-b25e-7f85ffdbff56",
+        "d3c42193-f1b7-5c6d-a991-bf034d99359f",
+        "5748633c-113f-5ea8-9041-24da55919de7"
+      ],
+      "requiresAfter": [
+        "168d8879-0412-5524-94c5-c1d8169dbd65",
+        "803d910d-96d1-5118-b9ca-29e93d0da76d",
+        "4c494716-567b-59c2-855c-6ea45635c666",
+        "55039f9c-4ebc-5115-add5-fae95b915e46",
+        "d3c42193-f1b7-5c6d-a991-bf034d99359f",
+        "5748633c-113f-5ea8-9041-24da55919de7"
+      ],
+      "examDataSha256Before": "73dc4f9159e2e2be247244f302db25c81ae6033d52733636ed037b3edb8c6e60",
+      "examDataSha256After": "9caa390d637f3174db88ace1e2bd6551eec0d9f854aea4deaa3bbf9cd75d811b",
+      "hullBefore": 37,
+      "hullAfter": 36,
+      "leavesHull": [
+        {
+          "goalId": "35558905-753d-5fcb-b25e-7f85ffdbff56",
+          "title": "Zentrische Streckungen am Koordinatenursprung mit Matrizen darstellen"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "9634bfe1-39ea-5428-a042-c3f970f811a3",
+      "title": "Exponentialfunktionen und Ableitungsregeln anwenden",
+      "removed": [
+        {
+          "goalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+          "title": "Eulersche Zahl e näherungsweise bestimmen",
+          "readingAstra": "Teil 2 verlangt einen Näherungswert für k=ln(0,8). Die Basis e ist vorgegeben. Kein Teil verlangt, ihren Zahlenwert näherungsweise zu bestimmen.",
+          "readingSol": "Teil 2 verlangt die Umformung in e-Schreibweise und die Bestimmung von k. Eine Näherungsbestimmung der Zahl e selbst wird nicht verlangt."
+        }
+      ],
+      "kept": [],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "ccd47872-4d9d-44db-8c8d-eda24019b502",
+        "ab720928-9dbc-53c2-a1f8-865dda92122d",
+        "adcac2a7-e763-5442-abf2-866532fedcda",
+        "d0a9e407-e654-5940-958f-6f608bf3d654"
+      ],
+      "requiresAfter": [
+        "ab720928-9dbc-53c2-a1f8-865dda92122d",
+        "adcac2a7-e763-5442-abf2-866532fedcda",
+        "d0a9e407-e654-5940-958f-6f608bf3d654"
+      ],
+      "examDataSha256Before": "ab66a8dc624d90a7d661d84e251de84c9772211a65ba8dedbeb76d2e2d9529a1",
+      "examDataSha256After": "8bcfe04dc412ed9049304cc7932795623b2b8cdd0885cb43995ca12b450619f9",
+      "hullBefore": 84,
+      "hullAfter": 83,
+      "leavesHull": [
+        {
+          "goalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+          "title": "Eulersche Zahl e näherungsweise bestimmen"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "97fb270f-9ede-5fe0-9a1f-600ffbd65610",
+      "title": "Differenzialgleichungen im Kontext interpretieren",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "58fda9b4-4336-5594-99ce-722c4a453372",
+          "title": "Differenzialgleichungen zweiter Ordnung untersuchen (LK)",
+          "readingAstra": "Nr. 1–4 behandeln ausschließlich die Gleichung erster Ordnung T′ = −0,25(T−20). Eine Gleichung mit zweiter Ableitung kommt in keinem Bewertungsschritt vor.",
+          "readingSol": "Alle vier Teilaufgaben beziehen sich ausschließlich auf eine Differenzialgleichung erster Ordnung.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+            "58fda9b4-4336-5594-99ce-722c4a453372"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+            "58fda9b4-4336-5594-99ce-722c4a453372"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+        "58fda9b4-4336-5594-99ce-722c4a453372"
+      ],
+      "requiresAfter": [
+        "963907f9-8d4c-5e1c-945d-10b7be07e1b9",
+        "58fda9b4-4336-5594-99ce-722c4a453372"
+      ],
+      "examDataSha256Before": "c6a7dbbb9ad3a76a5762ab8a96a648fabcb4c2a40bb1e2d3e19e9941abf7de29",
+      "examDataSha256After": "c6a7dbbb9ad3a76a5762ab8a96a648fabcb4c2a40bb1e2d3e19e9941abf7de29",
+      "hullBefore": 57,
+      "hullAfter": 57,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd",
+      "title": "Problemlösestrategien reflektiert wählen",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+          "title": "Spezial- und Extremfälle nutzen",
+          "readingAstra": "Nr. 1 lässt den systematischen Lösungsweg offen. Nr. 2–3 prüfen Umformung und Vollständigkeit. Keine Teilaufgabe verlangt, aus einem Spezial- oder Extremfall eine Hypothese zu gewinnen.",
+          "readingSol": "Keine Teilaufgabe verlangt das Gewinnen einer Hypothese aus Spezial-, Grenz- oder Extremfällen. Die Musterlösung arbeitet mit Faktorzerlegung.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "86022c15-9847-5864-b84f-9ffe5d71556e"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "86022c15-9847-5864-b84f-9ffe5d71556e"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "909d8b16-5156-528b-a300-d9aee5405ba0",
+          "title": "Modell gezielt anpassen",
+          "readingAstra": "In Nr. 4 ist die geänderte Gleichung ab=3a+3b vorgegeben. Bewertet wird die Übertragbarkeit der Lösungswege. Keine Teilaufgabe verlangt eine eigene, begründete Modelländerung.",
+          "readingSol": "Teil 4 gibt eine veränderte Gleichung vor und fragt nach der Übertragbarkeit einer Strategie. Ein Modell wird nicht eigenständig angepasst.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "909d8b16-5156-528b-a300-d9aee5405ba0",
+            "e02b994f-376d-5a8e-a14c-c4acacae57cf"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "909d8b16-5156-528b-a300-d9aee5405ba0",
+            "e02b994f-376d-5a8e-a14c-c4acacae57cf"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "86022c15-9847-5864-b84f-9ffe5d71556e",
+        "22fb19c1-9b26-5090-a8ae-6cea79ee581a",
+        "909d8b16-5156-528b-a300-d9aee5405ba0",
+        "8b885220-9985-52f1-a236-449d2f897acc"
+      ],
+      "requiresAfter": [
+        "86022c15-9847-5864-b84f-9ffe5d71556e",
+        "22fb19c1-9b26-5090-a8ae-6cea79ee581a",
+        "909d8b16-5156-528b-a300-d9aee5405ba0",
+        "8b885220-9985-52f1-a236-449d2f897acc"
+      ],
+      "examDataSha256Before": "2382c028885e44211ef56b880fcc2514cb6040b62dc1aae4b527b742552c3440",
+      "examDataSha256After": "2382c028885e44211ef56b880fcc2514cb6040b62dc1aae4b527b742552c3440",
+      "hullBefore": 34,
+      "hullAfter": 34,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "99e45593-8509-5f51-832e-39ed2a9c10d9",
+      "title": "Hypothesentests durchführen und bewerten",
+      "removed": [
+        {
+          "goalId": "ae483d98-54e0-5985-96d2-fc1351d22e4f",
+          "title": "Hypothesentests bei verändertem Stichprobenumfang variieren",
+          "readingAstra": "Teile 2–3 bestimmen Regel und Entscheidung ausschließlich für n=400. Kein Teil variiert den Stichprobenumfang oder fragt nach den Folgen für Regel, Fehlerwahrscheinlichkeit oder Entscheidung.",
+          "readingSol": "Der Stichprobenumfang bleibt durchgehend n=400. Keine Teilaufgabe verlangt eine Variation oder die Untersuchung ihrer Auswirkungen."
+        }
+      ],
+      "kept": [
+        {
+          "goalId": "03357e70-2280-532f-b629-5dfa31dc44eb",
+          "title": "Tests vergleichen und bewerten (LK)",
+          "readingAstra": "Teile 2–4 behandeln einen einzigen Test. Teil 4 erklärt dessen Fehler 1. Art. Kein Teil vergleicht Testverfahren oder Einstellungen hinsichtlich Fehlerwahrscheinlichkeit oder Teststärke.",
+          "readingSol": "Teile 1–4 behandeln einen einzigen Test. Weder Testverfahren noch Parametereinstellungen werden hinsichtlich Fehlerwahrscheinlichkeiten oder Teststärke verglichen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "03357e70-2280-532f-b629-5dfa31dc44eb"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "03357e70-2280-532f-b629-5dfa31dc44eb"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "03357e70-2280-532f-b629-5dfa31dc44eb",
+        "ae483d98-54e0-5985-96d2-fc1351d22e4f"
+      ],
+      "requiresAfter": [
+        "03357e70-2280-532f-b629-5dfa31dc44eb"
+      ],
+      "examDataSha256Before": "dad9732e137ddc62c2c3520cc290c20bf35dee2e43bf36b7f8caf561602579ba",
+      "examDataSha256After": "776e586dacaf7f6e1af872a381b8e4bcd4d2ee00b4809a01748622487303b6d4",
+      "hullBefore": 50,
+      "hullAfter": 49,
+      "leavesHull": [
+        {
+          "goalId": "ae483d98-54e0-5985-96d2-fc1351d22e4f",
+          "title": "Hypothesentests bei verändertem Stichprobenumfang variieren"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "9cf020ee-4f6b-554e-97d6-eca3e2aabe99",
+      "title": "Verteilungen in Kontexten nutzen",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "42d300e3-e982-5889-98d7-fc297f10eff1",
+          "title": "Einfluss von n und p auf Binomialverteilungen analysieren",
+          "readingAstra": "Nr. 1–4 verwenden durchgehend n = 250 und p = 0,06. Kein Schritt variiert die Parameter oder verlangt einen Vergleich von Histogrammen nach Lage, Streuung oder Symmetrie.",
+          "readingSol": "Alle Teilaufgaben verwenden feste Werte für n und p. Histogramme und Vergleiche von Lage, Streuung oder Symmetrie fehlen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "42d300e3-e982-5889-98d7-fc297f10eff1"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "42d300e3-e982-5889-98d7-fc297f10eff1"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+          "title": "Relative Streuung binomialverteilter Zufallsgrößen berechnen (LK)",
+          "readingAstra": "Nr. 1 bewertet μ und σ einzeln. Weder der Quotient σ/μ noch seine Abnahme bei festem p und wachsendem n ist gefragt.",
+          "readingSol": "Teil 1 verlangt Erwartungswert und Standardabweichung, aber nicht deren Quotienten oder dessen Abhängigkeit vom Stichprobenumfang.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "5b54f272-f588-5009-8b42-eb15f846d3e2"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "5b54f272-f588-5009-8b42-eb15f846d3e2"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+          "title": "Binomialkoeffizienten kombinatorisch deuten und in einfachen Fällen berechnen",
+          "readingAstra": "Nr. 2–3 berechnen Wahrscheinlichkeiten per Normalapproximation. Keine Teilaufgabe verlangt, einen Binomialkoeffizienten zu berechnen oder seine kombinatorische Bedeutung zu erklären.",
+          "readingSol": "Die Wahrscheinlichkeiten werden durch Normalapproximation bestimmt. Binomialkoeffizienten müssen weder berechnet noch erklärt werden.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+          "title": "Zufallsgrößen beschreiben und Wahrscheinlichkeitsverteilungen in Tabellen und Diagrammen nutzen",
+          "readingAstra": "X ist als Anzahl verspäteter Sendungen vorgegeben. Nr. 1–4 verlangen weder eine Beschreibung der Ergebniszuordnung noch die Nutzung einer diskreten Verteilungstabelle oder eines Diagramms.",
+          "readingSol": "Die Zufallsgröße X ist bereits definiert. Keine Teilaufgabe verlangt die Beschreibung ihrer Zuordnung oder das Nutzen einer Verteilungstabelle bzw. eines Diagramms.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "5927ca6a-91d5-4541-84e9-833bbb2cd7df"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "5927ca6a-91d5-4541-84e9-833bbb2cd7df"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+          "title": "Annähernd normalverteilte Zufallsgrößen in Situationen erkennen",
+          "readingAstra": "Nr. 2 schreibt die Normalapproximation vor. Kein Schritt verlangt eine begründete Einschätzung ihrer Eignung. Die Modellbegründung in Nr. 1 betrifft die Binomialverteilung.",
+          "readingSol": "Teil 2 schreibt die Normalapproximation vor. Keine Teilaufgabe verlangt eine begründete Prüfung, ob diese Approximation geeignet ist.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "b431148b-526c-4bde-b04b-48d23101d0d3"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "b431148b-526c-4bde-b04b-48d23101d0d3"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "42d300e3-e982-5889-98d7-fc297f10eff1",
+        "837b015a-c2a2-5f31-831c-ae16ee2ee6ce",
+        "5b54f272-f588-5009-8b42-eb15f846d3e2",
+        "66f432e9-22d3-51a9-8787-35f91db30616",
+        "8c32d941-b51c-5663-951c-a610f8900f76",
+        "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+        "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+        "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+        "f7879354-1a82-4195-8e3c-a339a820439c",
+        "b431148b-526c-4bde-b04b-48d23101d0d3"
+      ],
+      "requiresAfter": [
+        "42d300e3-e982-5889-98d7-fc297f10eff1",
+        "837b015a-c2a2-5f31-831c-ae16ee2ee6ce",
+        "5b54f272-f588-5009-8b42-eb15f846d3e2",
+        "66f432e9-22d3-51a9-8787-35f91db30616",
+        "8c32d941-b51c-5663-951c-a610f8900f76",
+        "d81bc960-4eff-5c87-90b8-fec8e1cb8b3a",
+        "5927ca6a-91d5-4541-84e9-833bbb2cd7df",
+        "6053aeda-84f7-4c2c-98d7-1753a7e26dcc",
+        "f7879354-1a82-4195-8e3c-a339a820439c",
+        "b431148b-526c-4bde-b04b-48d23101d0d3"
+      ],
+      "examDataSha256Before": "15b51b4f6d374975c8afbea3d7e5a04b5f10f3be53e78860cde0284aba9bceb1",
+      "examDataSha256After": "15b51b4f6d374975c8afbea3d7e5a04b5f10f3be53e78860cde0284aba9bceb1",
+      "hullBefore": 53,
+      "hullAfter": 53,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "a8525adc-fad3-53f5-953f-213bd37b09e8",
+      "title": "Komplexe Zahlen sicher anwenden",
+      "removed": [
+        {
+          "goalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+          "title": "Einheitswurzeln komplexer Zahlen am Einheitskreis deuten (LK)",
+          "readingAstra": "Nr. 1 löst z²−4z+13=0. Auch Nr. 2–4 verlangen weder Lösungen von zⁿ=1 noch deren Anordnung am Einheitskreis.",
+          "readingSol": "Keine Teilaufgabe verlangt die Lösung einer Gleichung z^n=1 oder die Deutung von Einheitswurzeln am Einheitskreis."
+        }
+      ],
+      "kept": [
+        {
+          "goalId": "5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d",
+          "title": "Komplexe Zahlen algebraisch dividieren",
+          "readingAstra": "Nr. 1 teilt in der Lösungsformel durch die reelle Zahl 2. Keine Teilaufgabe verlangt die Division durch einen nichtreellen Nenner oder den Einsatz der konjugierten Zahl.",
+          "readingSol": "Keine Teilaufgabe verlangt die Division durch eine nichtreelle komplexe Zahl oder die Verwendung konjugiert komplexer Zahlen zur Division.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "5922affd-b1f9-5ad9-963e-25d3734c3b72",
+        "eda8580e-1f10-5dbd-9aaf-92367f40a6bd",
+        "5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d",
+        "a7fb1a7a-8315-5bcb-842e-48293293dfcc",
+        "8e18154d-41d6-592e-ba98-537edad338e8"
+      ],
+      "requiresAfter": [
+        "5922affd-b1f9-5ad9-963e-25d3734c3b72",
+        "eda8580e-1f10-5dbd-9aaf-92367f40a6bd",
+        "5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d",
+        "a7fb1a7a-8315-5bcb-842e-48293293dfcc"
+      ],
+      "examDataSha256Before": "50e268dd59ee11ab30cacf55cae4e22144b925b242eadbe056cf6f51207dfa62",
+      "examDataSha256After": "92c7d6d96290bff21c5c2c327f0813ee207371defc9d9628ed6c2f2d56b4edb0",
+      "hullBefore": 67,
+      "hullAfter": 66,
+      "leavesHull": [
+        {
+          "goalId": "8e18154d-41d6-592e-ba98-537edad338e8",
+          "title": "Einheitswurzeln komplexer Zahlen am Einheitskreis deuten (LK)"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "b9a501c4-9d74-5514-b77b-895980b89b1b",
+      "title": "Mathematische Ergebnisse adressatengerecht kommunizieren",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+          "title": "Kooperativ Ergebnisse erarbeiten",
+          "readingAstra": "Nr. 1–4 verlangen Formulierungen zu einer Befragung. Keine Teilaufgabe fordert eine Aufgabenverteilung, das Zusammenführen von Gruppenbeiträgen oder eine gemeinsame Dokumentation.",
+          "readingSol": "Keine Teilaufgabe verlangt Gruppenarbeit, Aufgabenverteilung, Zusammenführung von Zwischenergebnissen oder gemeinsame Dokumentation.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "ded082ed-ea38-510c-ab91-e0a50b064e07",
+            "fc2cf102-dcde-5565-884f-7c9e3e3b54b6"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "ded082ed-ea38-510c-ab91-e0a50b064e07",
+            "fc2cf102-dcde-5565-884f-7c9e3e3b54b6"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "aeae526e-b3a4-5a17-b177-351df0307cb9",
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+        "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+        "8b635349-abc3-59e7-af93-ec28940bf690",
+        "b35f8254-dfcc-5d4d-b77f-7b182999617f"
+      ],
+      "requiresAfter": [
+        "aeae526e-b3a4-5a17-b177-351df0307cb9",
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+        "fc2cf102-dcde-5565-884f-7c9e3e3b54b6",
+        "8b635349-abc3-59e7-af93-ec28940bf690",
+        "b35f8254-dfcc-5d4d-b77f-7b182999617f"
+      ],
+      "examDataSha256Before": "cd4885a38c0720c63ef4eff490fcbd8bf656559abd666569342366c5199b8c87",
+      "examDataSha256After": "cd4885a38c0720c63ef4eff490fcbd8bf656559abd666569342366c5199b8c87",
+      "hullBefore": 24,
+      "hullAfter": 24,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "bd2c5e29-31c6-58bf-9858-d08e9c8a32ad",
+      "title": "Funktionsverknüpfungen und Transformationen untersuchen",
+      "removed": [
+        {
+          "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+          "title": "Einfache gebrochen rationale und Wurzelfunktionen ableiten",
+          "readingAstra": "Teile 1–4 verlangen keine Ableitung. Weder eine Wurzelfunktion noch ein Kehrwert einer Potenz kommt vor.",
+          "readingSol": "Keine Teilaufgabe verlangt das Ableiten einer Funktion, insbesondere keiner gebrochen rationalen Funktion oder Wurzelfunktion."
+        },
+        {
+          "goalId": "91311908-9209-58e4-8429-99dad9df546d",
+          "title": "Eigenschaften von Funktionsverkettungen graphisch begründen (LK)",
+          "readingAstra": "Teil 1 beschreibt Streckung und Verschiebung von f. Teil 4 untersucht g∘f allein am Term. Eine Skizze der Verkettung oder eine Begründung anhand von Graphen wird nicht verlangt.",
+          "readingSol": "Teil 1 beschreibt Transformationen von f. Teil 4 untersucht die Verkettung ausschließlich algebraisch. Eine grafische Begründung ihrer Eigenschaften fehlt."
+        }
+      ],
+      "kept": [],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [
+        {
+          "goalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+          "title": "Einfache gebrochen rationale Funktionen untersuchen",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        },
+        {
+          "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+          "title": "Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        },
+        {
+          "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+          "title": "Eigenschaften von Funktionssummen graphisch begründen (LK)",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        },
+        {
+          "goalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+          "title": "Eigenschaften von Funktionsprodukten graphisch begründen (LK)",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        },
+        {
+          "goalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+          "title": "Verschiebungen von Funktionsgraphen beschreiben",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        },
+        {
+          "goalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+          "title": "Streckungen und Stauchungen von Funktionsgraphen beschreiben",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        },
+        {
+          "goalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+          "title": "Spiegelungen von Funktionsgraphen beschreiben",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        },
+        {
+          "goalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+          "title": "Allgemeinen Transformationsterm interpretieren",
+          "rule": "R3: left the prerequisite hull, no part examines it"
+        }
+      ],
+      "requiresBefore": [
+        "c72a8032-71f6-56ed-a896-06ae435ff2ec",
+        "6517427b-cf4e-5ebf-9a76-e1035617687c",
+        "91311908-9209-58e4-8429-99dad9df546d"
+      ],
+      "requiresAfter": [
+        "c72a8032-71f6-56ed-a896-06ae435ff2ec"
+      ],
+      "examDataSha256Before": "a3fc9d4c2b0772b3fc9f51c27693edaddadbd4794a0d4640321bf238601cb57c",
+      "examDataSha256After": "bcf56d1d5be6c9ed725b6a847518cd19ec928b821d88f1d6ac119f34772ac3ec",
+      "hullBefore": 85,
+      "hullAfter": 55,
+      "leavesHull": [
+        {
+          "goalId": "02013455-72a0-5213-9509-ed77f7ede62b",
+          "title": "Brüche mit geeigneten Strategien vergleichen"
+        },
+        {
+          "goalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+          "title": "Eigenschaften von Funktionsprodukten graphisch begründen (LK)"
+        },
+        {
+          "goalId": "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+          "title": "Positive und negative Zahlen an der Zahlengeraden veranschaulichen"
+        },
+        {
+          "goalId": "26f668a0-6425-5466-9cf7-6295dd189005",
+          "title": "Potenzen mit rationalen Basen und negativen Exponenten deuten und berechnen"
+        },
+        {
+          "goalId": "2afba4a2-287d-5e8f-aeee-a3bcf8652236",
+          "title": "Integral als Bestand und Flächeninhalt verstehen"
+        },
+        {
+          "goalId": "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+          "title": "Terme im Bereich rationaler Zahlen äquivalent umformen"
+        },
+        {
+          "goalId": "339a7bf5-f1df-5d5a-9ec4-41f471f0c111",
+          "title": "Brüche erweitern und kürzen"
+        },
+        {
+          "goalId": "44cb7404-114e-5b14-b33a-ddee41952d46",
+          "title": "Betrag einer Zahl angeben"
+        },
+        {
+          "goalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+          "title": "Spiegelungen von Funktionsgraphen beschreiben"
+        },
+        {
+          "goalId": "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+          "title": "Variablen in Sachsituationen einführen und deuten"
+        },
+        {
+          "goalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+          "title": "Wurzelfunktionen beschreiben und darstellen"
+        },
+        {
+          "goalId": "61686d85-0301-550e-bab9-bd9411c3e7ce",
+          "title": "Einfache gebrochen rationale Funktionen untersuchen"
+        },
+        {
+          "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+          "title": "Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen"
+        },
+        {
+          "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+          "title": "Einfache gebrochen rationale und Wurzelfunktionen ableiten"
+        },
+        {
+          "goalId": "6596405a-9728-41df-9163-53670ec2a937",
+          "title": "Potenzgesetze mit ganzzahligen Exponenten anwenden"
+        },
+        {
+          "goalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+          "title": "Streckungen und Stauchungen von Funktionsgraphen beschreiben"
+        },
+        {
+          "goalId": "91311908-9209-58e4-8429-99dad9df546d",
+          "title": "Eigenschaften von Funktionsverkettungen graphisch begründen (LK)"
+        },
+        {
+          "goalId": "94d63ad9-ae1c-5ff2-b05e-188a0f5ebec6",
+          "title": "Flächen unter Graphen näherungsweise bestimmen"
+        },
+        {
+          "goalId": "a12bef54-7595-5f48-a7a8-9cfe1d8e9729",
+          "title": "Allgemeinen Transformationsterm interpretieren"
+        },
+        {
+          "goalId": "b9bbd2a8-1379-5ffb-817f-41467d48abef",
+          "title": "Hauptsatz der Differential- und Integralrechnung nutzen"
+        },
+        {
+          "goalId": "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+          "title": "Variablen in Termen, Gleichungen und Formeln verwenden und deuten"
+        },
+        {
+          "goalId": "d658e26a-e351-4bca-824e-f346deaa87c5",
+          "title": "Potenzen mit natürlichen Exponenten deuten und berechnen"
+        },
+        {
+          "goalId": "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+          "title": "Verschiebungen von Funktionsgraphen beschreiben"
+        },
+        {
+          "goalId": "e331a425-e9c6-46eb-89cb-dedf72857974",
+          "title": "Große Zahlen mit Zehnerpotenzen darstellen und deuten"
+        },
+        {
+          "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+          "title": "Eigenschaften von Funktionssummen graphisch begründen (LK)"
+        },
+        {
+          "goalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+          "title": "Dichtheit der rationalen Zahlen erläutern"
+        },
+        {
+          "goalId": "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+          "title": "Terme mit Variablen lesen und deuten"
+        },
+        {
+          "goalId": "f6b13b8e-1ecd-5420-905d-21290aa996a6",
+          "title": "Rationale Zahlen an der Zahlengeraden darstellen und ordnen"
+        },
+        {
+          "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+          "title": "Quadratwurzeln definieren und schätzen"
+        },
+        {
+          "goalId": "fd860da9-73ba-47cd-a1a8-452424915a80",
+          "title": "Sachsituationen in Terme mit Variablen übersetzen"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "c83dc2d1-f44f-5fae-86ce-280c68c3c55e",
+      "title": "Statistische Daten und Verteilungen abgleichen",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+          "title": "Experimentdaten mit Kenngrößen auswerten",
+          "readingAstra": "Nr. 1 verlangt erwartete Klassenhäufigkeiten, Nr. 2 den Vergleich mit Beobachtungen. Kein Schritt verlangt ein Lage- oder Streuungsmaß der erhobenen Daten oder dessen Deutung.",
+          "readingSol": "Teil 1 und 2 vergleichen beobachtete und erwartete Häufigkeiten. Lage- oder Streuungsmaße der beobachteten Daten werden nicht berechnet.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+            "83a5546e-0ea6-576e-83e2-3387b30872bb",
+            "aeb947a2-2dd4-5017-a429-0d777e22db6a"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "aeb947a2-2dd4-5017-a429-0d777e22db6a"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "1cefd1ad-a250-5a03-8de7-04bdaf465ad8",
+          "title": "Herleitung der Poisson-Verteilung als Grenzfall (LK)",
+          "readingAstra": "Nr. 1 setzt die Poisson-Verteilung mit λ = 2 voraus. Keine Teilaufgabe beginnt mit einer Binomialverteilung oder verlangt den Grenzübergang n → ∞, p → 0 und np → λ.",
+          "readingSol": "Keine Teilaufgabe verlangt den Grenzübergang von der Binomialverteilung zur Poisson-Verteilung oder eine Begründung der Grenzschritte.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "1cefd1ad-a250-5a03-8de7-04bdaf465ad8"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "1cefd1ad-a250-5a03-8de7-04bdaf465ad8"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "5dbf149c-d335-552c-a918-768a12e09201",
+          "title": "Normalverteilung zur Modellierung von Messdaten verwenden (LK)",
+          "readingAstra": "Nr. 1–3 behandeln diskrete Anrufzahlen im Poisson-Modell. Normalverteilte Messdaten, Bereichswahrscheinlichkeiten aus Mittelwert und Standardabweichung sowie eine Modellprüfung dafür fehlen.",
+          "readingSol": "Das einzige verwendete Verteilungsmodell ist die Poisson-Verteilung. Die Normalverteilung wird nicht verlangt.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "5dbf149c-d335-552c-a918-768a12e09201"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "5dbf149c-d335-552c-a918-768a12e09201"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "455ef29a-7194-5c5a-b832-1c27fcbf2516",
+          "title": "Weitere stetige Verteilungen exemplarisch nutzen (LK)",
+          "readingAstra": "Nr. 3 fragt nach der Wahrscheinlichkeit für mindestens acht Anrufe in drei Intervallen. Keine Teilaufgabe verwendet eine stetige Verteilung, etwa für die Wartezeit zwischen Anrufen.",
+          "readingSol": "Alle Teilaufgaben behandeln diskrete Anrufzahlen. Keine stetige Wahrscheinlichkeitsverteilung wird verwendet oder untersucht.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "44dba16e-2e86-56be-974b-a62093ef9211",
+            "455ef29a-7194-5c5a-b832-1c27fcbf2516"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "44dba16e-2e86-56be-974b-a62093ef9211",
+            "455ef29a-7194-5c5a-b832-1c27fcbf2516"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+          "title": "Normalverteilungsdichte über μ, σ und Grapheneigenschaften beschreiben (LK)",
+          "readingAstra": "Nr. 1–4 geben weder eine Normaldichte noch deren Graphen vor. Kein Schritt fragt nach dem Einfluss von μ und σ oder der Lage von Hoch- und Wendepunkten.",
+          "readingSol": "Keine Teilaufgabe behandelt Normalverteilungsdichten, deren Parameter, Hochpunkte oder Wendepunkte.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+          "title": "Statistische Erhebungen exemplarisch planen und dokumentieren",
+          "readingAstra": "Merkmal, Zeitintervalle und Häufigkeiten sind vorgegeben. Nr. 4 fragt nach dem Nutzen einer Simulation. Kein Schritt verlangt einen eigenen Erhebungsplan oder die Dokumentation der Datenerhebung.",
+          "readingSol": "Die erhobenen Daten sind vorgegeben. Teil 4 behandelt eine Simulation zur Modellprüfung, nicht die Planung oder Dokumentation einer statistischen Erhebung.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "18293a33-a5ff-4a0f-9b6a-085f171cbffe"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "18293a33-a5ff-4a0f-9b6a-085f171cbffe"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "75efcc7c-3c96-47c6-a681-1e9337862a20",
+          "title": "Veröffentlichte Erhebungen kritisch beurteilen",
+          "readingAstra": "Nr. 2 prüft, wie gut die Anrufhäufigkeiten zum Poisson-Modell passen. Keine Teilaufgabe verlangt die Kritik an Design, Stichprobe, Darstellung oder Schlussfolgerungen einer veröffentlichten Erhebung.",
+          "readingSol": "Teil 2 beurteilt die Anpassung einer theoretischen Verteilung. Erhebungsdesign, Stichprobenauswahl und Aussagekraft der Erhebung müssen nicht kritisch geprüft werden.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+            "75efcc7c-3c96-47c6-a681-1e9337862a20",
+            "83a5546e-0ea6-576e-83e2-3387b30872bb"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "75efcc7c-3c96-47c6-a681-1e9337862a20"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "84069c5e-5526-57c1-9417-a886ccfd3f66",
+        "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+        "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+        "c9a897ca-a0a2-5895-bbc4-23b20840c548",
+        "1cefd1ad-a250-5a03-8de7-04bdaf465ad8",
+        "5dbf149c-d335-552c-a918-768a12e09201",
+        "455ef29a-7194-5c5a-b832-1c27fcbf2516",
+        "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+        "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+        "75efcc7c-3c96-47c6-a681-1e9337862a20"
+      ],
+      "requiresAfter": [
+        "84069c5e-5526-57c1-9417-a886ccfd3f66",
+        "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+        "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+        "c9a897ca-a0a2-5895-bbc4-23b20840c548",
+        "1cefd1ad-a250-5a03-8de7-04bdaf465ad8",
+        "5dbf149c-d335-552c-a918-768a12e09201",
+        "455ef29a-7194-5c5a-b832-1c27fcbf2516",
+        "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+        "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+        "75efcc7c-3c96-47c6-a681-1e9337862a20"
+      ],
+      "examDataSha256Before": "42612ad3008f308275b3b92cb7a173827f15da61c4ec5eda818143c00894ed01",
+      "examDataSha256After": "42612ad3008f308275b3b92cb7a173827f15da61c4ec5eda818143c00894ed01",
+      "hullBefore": 73,
+      "hullAfter": 73,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "c87597fd-4d54-5e9a-a3d0-9a2943d8153c",
+      "title": "Exponentielle Modelle auswerten",
+      "removed": [
+        {
+          "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+          "title": "Besonderheit der natürlichen Exponentialfunktion erläutern",
+          "readingAstra": "Teile 1–4 prüfen Wachstumsfaktor und Zeitpunkte. Kein Schritt fragt nach Tangentensteigungen oder nach der Gleichheit von Funktionswert und Ableitung bei e^x.",
+          "readingSol": "Keine Teilaufgabe verlangt Ableitungen, Tangentensteigungen oder die Erläuterung der Gleichheit von natürlicher Exponentialfunktion und ihrer Ableitung."
+        },
+        {
+          "goalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+          "title": "Eulersche Zahl e näherungsweise bestimmen",
+          "readingAstra": "Teil 1 nähert den Wachstumsfaktor a an. Die Logarithmen in Teilen 3–4 dienen der Zeitberechnung. Der Zahlenwert von e wird weder bestimmt noch eingeordnet.",
+          "readingSol": "Keine Teilaufgabe verlangt die Bestimmung oder Einordnung der eulerschen Zahl. Die Verwendung des Logarithmus prüft diese Kompetenz nicht."
+        }
+      ],
+      "kept": [],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "ab720928-9dbc-53c2-a1f8-865dda92122d",
+        "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+        "ccd47872-4d9d-44db-8c8d-eda24019b502",
+        "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+        "fec30a5a-835a-4932-a436-d83549029486"
+      ],
+      "requiresAfter": [
+        "ab720928-9dbc-53c2-a1f8-865dda92122d",
+        "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+        "fec30a5a-835a-4932-a436-d83549029486"
+      ],
+      "examDataSha256Before": "b66605ce536d73e6504d6b65a8396f3454114760dee72ff7c4c97207045e4a8f",
+      "examDataSha256After": "fc749c5e0f02d71f6f0dfcb9f417779f7672673d916b88a292c8dc408d18653d",
+      "hullBefore": 45,
+      "hullAfter": 43,
+      "leavesHull": [
+        {
+          "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+          "title": "Besonderheit der natürlichen Exponentialfunktion erläutern"
+        },
+        {
+          "goalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+          "title": "Eulersche Zahl e näherungsweise bestimmen"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "e45a39e5-cc9b-577e-a28d-691319410b9a",
+      "title": "Aussagen präzise begründen und prüfen",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+          "title": "Beweis durch Kontraposition",
+          "readingAstra": "Nr. 1 und 4 verlangen direkte Begründungen aus der Geradheit, Nr. 2 eine Widerlegung. Kein Bewertungsschritt verlangt eine Kontraposition oder die Begründung ihrer Äquivalenz.",
+          "readingSol": "Teile 1 und 4 verwenden direkte Beweise, Teil 2 ein Gegenbeispiel. Weder ein Kontrapositionsbeweis noch dessen logische Äquivalenz wird verlangt.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+            "81527aac-1abf-588d-acae-b82a86564b06"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "740ab443-776a-5c7a-8f1d-2b0b59a5ed32",
+            "81527aac-1abf-588d-acae-b82a86564b06"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+          "title": "Beweis mit Fallunterscheidung",
+          "readingAstra": "Nr. 1 und 4 lassen sich durch Gleichheiten für alle Argumente begründen. Nr. 2 braucht nur ein Gegenbeispiel. Eine vollständige Fallunterscheidung wird nirgends verlangt.",
+          "readingSol": "Keine der vier Teilaufgaben verlangt einen Beweis durch vollständige Fallunterscheidung.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "9ea981ed-8b78-502c-b316-01d8cb885814"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "9ea981ed-8b78-502c-b316-01d8cb885814"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+          "title": "Streckungen und Stauchungen von Funktionsgraphen beschreiben",
+          "readingAstra": "In Nr. 1 genügt die Gleichung g(−x) = 2f(−x)−3 = g(x). Die Wirkung des Faktors 2 auf den Graphen muss weder beschrieben noch dargestellt werden.",
+          "readingSol": "Teil 1 enthält den Faktor 2, verlangt aber ausschließlich einen Geradheitsbeweis. Die geometrische Wirkung des Faktors muss weder beschrieben noch dargestellt werden.",
+          "reason": "stored-plans",
+          "reattachedComparedWithRemovingAll": [],
+          "reattachedOnlyByThisEdge": [],
+          "viewReason": "Ohne die Kante verlässt das Ziel jeden Lernumfang von Baden-Württemberg Sek I (`4c6369b0`, `772b11c9`) und Rheinland-Pfalz Sek I G8 und G9 (alle drei): Die Sek-I-Sichten führen die Aufgabe im Abschnitt „Sekundarstufe II > Qualifikationsphase > Übungen Prozesskompetenzen“, und dort verlangt sonst nichts diese Ziele. Ein gespeicherter Plan, der eines davon erfasst hat, läse sich als veraltet; Regel E vom 7. Dezember 2026 liest nur Ziele innerhalb des weitesten Umfangs von Land und Stufe weg."
+        },
+        {
+          "goalId": "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+          "title": "Spiegelungen von Funktionsgraphen beschreiben",
+          "readingAstra": "Nr. 1–4 prüfen Geradheit und Symmetrieachsen. Keine Teilaufgabe verlangt, einen durch Vorzeichenänderung gespiegelten Graphen zu beschreiben oder zu zeichnen.",
+          "readingSol": "Teile 1–4 untersuchen Symmetrieeigenschaften. Keine Teilaufgabe verlangt, die Spiegelung eines Graphen als Transformation durch Vorzeichenänderungen zu beschreiben.",
+          "reason": "stored-plans",
+          "reattachedComparedWithRemovingAll": [],
+          "reattachedOnlyByThisEdge": [],
+          "viewReason": "Ohne die Kante verlässt das Ziel jeden Lernumfang von Baden-Württemberg Sek I (`4c6369b0`, `772b11c9`) und Rheinland-Pfalz Sek I G8 und G9 (alle drei): Die Sek-I-Sichten führen die Aufgabe im Abschnitt „Sekundarstufe II > Qualifikationsphase > Übungen Prozesskompetenzen“, und dort verlangt sonst nichts diese Ziele. Ein gespeicherter Plan, der eines davon erfasst hat, läse sich als veraltet; Regel E vom 7. Dezember 2026 liest nur Ziele innerhalb des weitesten Umfangs von Land und Stufe weg."
+        },
+        {
+          "goalId": "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c",
+          "title": "Beweislücken identifizieren (LK)",
+          "readingAstra": "Nr. 2 legt eine Behauptung zur Prüfung vor. Kein Teil enthält einen vorgelegten Beweis, in dem eine fehlende oder unzureichende Begründung zu lokalisieren wäre.",
+          "readingSol": "Teil 2 prüft eine Behauptung, keinen vorgelegten Beweis. Nirgends muss eine fehlende oder unzureichende Begründung in einem Beweis lokalisiert werden.",
+          "reason": "stored-plans",
+          "reattachedComparedWithRemovingAll": [],
+          "reattachedOnlyByThisEdge": [],
+          "viewReason": "Ohne die Kante verlässt das Ziel jeden Lernumfang von Baden-Württemberg Sek I (`4c6369b0`, `772b11c9`) und Rheinland-Pfalz Sek I G8 und G9 (alle drei): Die Sek-I-Sichten führen die Aufgabe im Abschnitt „Sekundarstufe II > Qualifikationsphase > Übungen Prozesskompetenzen“, und dort verlangt sonst nichts diese Ziele. Ein gespeicherter Plan, der eines davon erfasst hat, läse sich als veraltet; Regel E vom 7. Dezember 2026 liest nur Ziele innerhalb des weitesten Umfangs von Land und Stufe weg."
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+        "f84ea3d8-c255-552a-998a-202e42843f56",
+        "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+        "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+        "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+        "81527aac-1abf-588d-acae-b82a86564b06",
+        "9ea981ed-8b78-502c-b316-01d8cb885814",
+        "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+        "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+        "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c"
+      ],
+      "requiresAfter": [
+        "a8d4eb81-b77a-53e3-813a-dbfeed09f1bf",
+        "f84ea3d8-c255-552a-998a-202e42843f56",
+        "dd6c5e08-0cc6-53c0-b317-ebaba277c776",
+        "772b11c9-1348-5ab9-bc3f-458c46b312b6",
+        "4c6369b0-4b58-5ac0-915c-82c348ae1c14",
+        "81527aac-1abf-588d-acae-b82a86564b06",
+        "9ea981ed-8b78-502c-b316-01d8cb885814",
+        "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+        "4ae439c0-ce3c-5c96-9755-9899bc70e948",
+        "dd1d9f9c-0a4e-5d01-95d8-f6993163b20c"
+      ],
+      "examDataSha256Before": "beaa2f659c2951fb4a3ad593f72c27270b62157b203a8be6713110e2fcf1b3f1",
+      "examDataSha256After": "beaa2f659c2951fb4a3ad593f72c27270b62157b203a8be6713110e2fcf1b3f1",
+      "hullBefore": 71,
+      "hullAfter": 71,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "e7013f6e-6051-5c88-8b4b-e054dc8db4cc",
+      "title": "Funktionen und Darstellungen analysieren",
+      "removed": [
+        {
+          "goalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+          "title": "Eigenschaften exponentieller Funktionen der Form $a^x$ beschreiben",
+          "readingAstra": "Teile 1–4 untersuchen eine Parabel und eine Gerade. Eine Funktion a^x oder deren Merkmale in Term, Tabelle oder Graph kommen nicht vor.",
+          "readingSol": "Alle Teilaufgaben behandeln lineare oder quadratische Funktionen. Exponentialfunktionen kommen nicht vor."
+        },
+        {
+          "goalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+          "title": "Schnittwinkel zwischen Funktionsgraphen deuten",
+          "readingAstra": "Teil 4 vergleicht Änderungsraten nahe dem Scheitel. Kein Teil verlangt Tangentensteigungen an einem gemeinsamen Schnittpunkt oder die Bestimmung eines Schnittwinkels.",
+          "readingSol": "Teil 4 vergleicht Änderungsraten, verlangt aber weder einen gemeinsamen Schnittpunkt noch Tangentenwinkel oder einen Schnittwinkel."
+        }
+      ],
+      "kept": [
+        {
+          "goalId": "0b47fec8-33ec-5f29-8d3e-64941a7c8ac5",
+          "title": "Verhalten ganzrationaler Funktionen im Unendlichen beschreiben",
+          "readingAstra": "Teil 1 untersucht die vollständige Parabel auf Symmetrie. Kein Teil verlangt Grenzwerte für x→±∞ oder eine Begründung des Endverhaltens aus dem Leitterm.",
+          "readingSol": "Keine Teilaufgabe verlangt Grenzverhalten, Limes-Schreibweise oder die Begründung des Verhaltens für betragsgroße Argumente.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "0b47fec8-33ec-5f29-8d3e-64941a7c8ac5"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "0b47fec8-33ec-5f29-8d3e-64941a7c8ac5"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+          "title": "Funktionsgleichungen aus Graphen bestimmen",
+          "readingAstra": "Teil 4 bestimmt m aus dem vorgegebenen Ansatz g(x)=mx+2 und dem Punkt (4|6). Kein Graph muss abgelesen werden, um eine Funktionsgleichung zu gewinnen.",
+          "readingSol": "Teil 4 ergänzt einen vorgegebenen Funktionsterm anhand eines Punktes. Kein gegebener Graph muss zur Bestimmung einer Funktionsgleichung ausgewertet werden.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "1801c759-d92d-5bfb-a44f-cfd2455d207b"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "1801c759-d92d-5bfb-a44f-cfd2455d207b"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+          "title": "Vielfachheiten und Graphverhalten aus Linearfaktoren deuten",
+          "readingAstra": "Teil 2 berechnet Nullstellen und deutet den Bodentreffer. Teil 3 löst eine Ungleichung. Weder Vielfachheiten noch Berühren oder Schneiden aufgrund der Vielfachheit werden verlangt.",
+          "readingSol": "Teil 2 und 3 prüfen Nullstellen und Ungleichungen. Die Vielfachheit von Nullstellen und deren Auswirkung auf den Graphen werden nicht verlangt.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+            "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+            "71f62cfa-7cc2-5f60-9691-bcdc2ee910df"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+            "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+            "71f62cfa-7cc2-5f60-9691-bcdc2ee910df"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "d8c9eb57-1614-4c1d-829a-618134def352",
+        "741a8120-71ad-5f87-b9d8-be9d778b097b",
+        "0b47fec8-33ec-5f29-8d3e-64941a7c8ac5",
+        "7ba19509-8ee6-50e0-a411-a371f05b1801",
+        "1b70498a-62a0-5a84-99dd-476b8af68da6",
+        "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+        "8fa32a68-46eb-414e-8292-a4c4052b2522",
+        "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+        "56b4acb5-6024-573f-9890-35fbd21ee343"
+      ],
+      "requiresAfter": [
+        "d8c9eb57-1614-4c1d-829a-618134def352",
+        "741a8120-71ad-5f87-b9d8-be9d778b097b",
+        "0b47fec8-33ec-5f29-8d3e-64941a7c8ac5",
+        "7ba19509-8ee6-50e0-a411-a371f05b1801",
+        "1b70498a-62a0-5a84-99dd-476b8af68da6",
+        "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+        "71f62cfa-7cc2-5f60-9691-bcdc2ee910df"
+      ],
+      "examDataSha256Before": "647a96582ed4e25e16c5549e706f4d4c91d8c2878e6bbe37e52d4277bb85fe31",
+      "examDataSha256After": "5b73ea8015eab9fba155fe86d3caefe3d2c1f6642168735f01a00e29073ac70b",
+      "hullBefore": 88,
+      "hullAfter": 85,
+      "leavesHull": [
+        {
+          "goalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+          "title": "Schnittwinkel zwischen Funktionsgraphen deuten"
+        },
+        {
+          "goalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+          "title": "Sekanten-, Tangenten- und Normalensteigungen bestimmen"
+        },
+        {
+          "goalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+          "title": "Eigenschaften exponentieller Funktionen der Form $a^x$ beschreiben"
+        }
+      ],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "e96bc8e4-463b-5e86-b0c4-2c87b74d68f5",
+      "title": "Aufgabe 4 (Jahrgangsstufe 8, 6 BE)",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+          "title": "Formale Schreibweisen situationsgerecht nutzen",
+          "readingAstra": "Nr. 1–3 verlangen Ausschlüsse wie x ≠ 0. Keine Teilaufgabe verlangt, Mengen-, Intervall- oder Funktionsnotation auszuwählen oder ihre Bedeutung zu erläutern.",
+          "readingSol": "Die Variableneinschränkungen in Teilen 1–3 können ohne Mengen-, Intervall- oder Funktionsnotation angegeben werden. Deren Auswahl und Erläuterung fehlen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "647ec09d-68ae-57db-9ca4-aeb2da4218f1"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "647ec09d-68ae-57db-9ca4-aeb2da4218f1"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+        "0a154cbd-1218-4553-835c-a754e9901bba",
+        "797ee047-b8dd-45cf-880e-98571a56c690"
+      ],
+      "requiresAfter": [
+        "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+        "0a154cbd-1218-4553-835c-a754e9901bba",
+        "797ee047-b8dd-45cf-880e-98571a56c690"
+      ],
+      "examDataSha256Before": "271ac7fa1eb0283c7cedec7987f58f87a69808ef734200f14ad477004a18737f",
+      "examDataSha256After": "271ac7fa1eb0283c7cedec7987f58f87a69808ef734200f14ad477004a18737f",
+      "hullBefore": 61,
+      "hullAfter": 61,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    },
+    {
+      "taskId": "f77b9b40-6afc-5d9e-821e-79903bbbcb94",
+      "title": "Problemlösestrategien und Argumente entwickeln",
+      "removed": [],
+      "kept": [
+        {
+          "goalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+          "title": "Funktionsklassen argumentativ vergleichen",
+          "readingAstra": "Nr. 2 untersucht das Minimum einer einzigen Umfangsfunktion. Nr. 4 vergleicht die beiden Lösungswege. Ein Vergleich von Eigenschaften verschiedener Funktionsklassen fehlt.",
+          "readingSol": "Teil 4 vergleicht Differentialrechnung und Ungleichungsargumente als Lösungsstrategien, nicht die Eigenschaften verschiedener Funktionsklassen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+            "e9c401b1-144d-525f-a148-a1113b2e82a8"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "08b80080-4895-55df-8ca6-4e8c5eb0f9f5"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+          "title": "Anzahl von Graph-Schnittpunkten anschaulich begründen",
+          "readingAstra": "Nr. 2–3 bestimmen den minimalen Umfang mit Analysis und Ungleichung. Es gibt keinen vorgegebenen Graphen, an dem die Zahl der Schnittpunkte mit einer Geraden zu begründen wäre.",
+          "readingSol": "Keine Teilaufgabe verlangt eine grafische Untersuchung oder die Begründung der Anzahl von Schnittpunkten eines Graphen mit einer Geraden.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "1675fdde-cba7-5456-ae70-a846e1924a68",
+            "56b4acb5-6024-573f-9890-35fbd21ee343"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "1675fdde-cba7-5456-ae70-a846e1924a68",
+            "56b4acb5-6024-573f-9890-35fbd21ee343"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "27bdc580-ba17-5399-bf02-48f354846d1d",
+          "title": "Heuristischen Stetigkeitsbegriff zum Argumentieren nutzen",
+          "readingAstra": "Nr. 2–3 begründen das Minimum durch Ableitungen und eine Ungleichung. Keine Teilaufgabe verlangt die Begründung, dass ein Wert zwischen zwei Funktionswerten angenommen wird.",
+          "readingSol": "Teil 2 bestimmt ein Extremum anhand von Ableitungen. Die Zwischenwertidee oder die Annahme von Zwischenwerten wird nirgends zur Begründung benötigt.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "27bdc580-ba17-5399-bf02-48f354846d1d"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "27bdc580-ba17-5399-bf02-48f354846d1d"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+          "title": "Besondere Lagen von Geraden und Ebenen begründen",
+          "readingAstra": "Nr. 1–3 untersuchen Seitenlängen, Fläche und Umfang eines Rechtecks. Keine Teilaufgabe fragt nach Lagebeziehungen von Geraden und Ebenen im Raum.",
+          "readingSol": "Keine Teilaufgabe behandelt Lagebeziehungen von Geraden und Ebenen im Raum.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "e75ec65a-9692-5871-b90b-fbebe38ae0c3"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "e75ec65a-9692-5871-b90b-fbebe38ae0c3"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+          "title": "Teilungsverhältnisse bei Volumina untersuchen",
+          "readingAstra": "Nr. 1 nutzt 36 m² als Flächenbedingung. Nr. 2–3 minimieren den Umfang des Geheges. Weder Volumina noch deren Teilungsverhältnisse kommen vor.",
+          "readingSol": "Teile 1–3 behandeln Flächeninhalt und Umfang eines ebenen Rechtecks. Räumliche Konfigurationen und Volumenteilungsverhältnisse fehlen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+            "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+            "f2a12269-6bcb-564a-9fdb-45cfdbd704fc"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+            "9f9c7ece-b81c-55fa-8073-dd816d7d4778",
+            "f2a12269-6bcb-564a-9fdb-45cfdbd704fc"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "d8305a49-6d45-52aa-ab88-9163c3b9f198",
+          "title": "Wahrscheinlichkeiten anhand von Termen vergleichen",
+          "readingAstra": "Nr. 3 vergleicht den Umfangsterm mit einer unteren Schranke. In Nr. 1–4 gibt es keinen Zufallskontext und keine zu vergleichenden Wahrscheinlichkeitsterme.",
+          "readingSol": "Keine Teilaufgabe enthält Wahrscheinlichkeitsterme oder einen Wahrscheinlichkeitsvergleich.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "d8305a49-6d45-52aa-ab88-9163c3b9f198"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "d8305a49-6d45-52aa-ab88-9163c3b9f198"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "21fa0c22-976e-59b3-a871-899f0c0177f3",
+          "title": "Zufallsexperimente und Ereignisse aus Termen formulieren",
+          "readingAstra": "Nr. 1 stellt einen Umfangsterm aus den Seitenlängen auf. Keine Teilaufgabe gibt einen Wahrscheinlichkeitsterm vor oder verlangt ein dazu passendes Ereignis oder Zufallsexperiment.",
+          "readingSol": "Keine Teilaufgabe behandelt Zufallsexperimente, Ereignisse oder die Interpretation von Wahrscheinlichkeitstermen.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "21fa0c22-976e-59b3-a871-899f0c0177f3",
+            "71d1fd4d-8471-5f25-94a0-4c531a74783c"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "21fa0c22-976e-59b3-a871-899f0c0177f3",
+            "71d1fd4d-8471-5f25-94a0-4c531a74783c"
+          ],
+          "viewReason": null
+        },
+        {
+          "goalId": "ae3483e3-4712-56a1-a881-2e1f8a1a8df9",
+          "title": "Entscheidungsregel oder Stichprobenumfang aus Gütefunktionsgraphen bestimmen (LK)",
+          "readingAstra": "Nr. 4 bewertet zwei Optimierungsmethoden für das Gehege. Es fehlen Gütefunktionsgraphen, Verwerfungswahrscheinlichkeiten und jede Auswahl eines statistischen Tests oder Stichprobenumfangs.",
+          "readingSol": "Keine Teilaufgabe enthält Gütefunktionsgraphen, Operationscharakteristiken, statistische Entscheidungsregeln oder Stichprobenumfänge.",
+          "reason": "only-terminal-path",
+          "reattachedComparedWithRemovingAll": [
+            "ae3483e3-4712-56a1-a881-2e1f8a1a8df9",
+            "ae483d98-54e0-5985-96d2-fc1351d22e4f"
+          ],
+          "reattachedOnlyByThisEdge": [
+            "ae3483e3-4712-56a1-a881-2e1f8a1a8df9",
+            "ae483d98-54e0-5985-96d2-fc1351d22e4f"
+          ],
+          "viewReason": null
+        }
+      ],
+      "replacementEdges": [],
+      "coveredGoalIdsDropped": [],
+      "requiresBefore": [
+        "613871f6-ccb2-51fe-aba2-0dd17b86a89e",
+        "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+        "1675fdde-cba7-5456-ae70-a846e1924a68",
+        "27bdc580-ba17-5399-bf02-48f354846d1d",
+        "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+        "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+        "d8305a49-6d45-52aa-ab88-9163c3b9f198",
+        "21fa0c22-976e-59b3-a871-899f0c0177f3",
+        "ae3483e3-4712-56a1-a881-2e1f8a1a8df9"
+      ],
+      "requiresAfter": [
+        "613871f6-ccb2-51fe-aba2-0dd17b86a89e",
+        "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+        "1675fdde-cba7-5456-ae70-a846e1924a68",
+        "27bdc580-ba17-5399-bf02-48f354846d1d",
+        "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+        "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+        "d8305a49-6d45-52aa-ab88-9163c3b9f198",
+        "21fa0c22-976e-59b3-a871-899f0c0177f3",
+        "ae3483e3-4712-56a1-a881-2e1f8a1a8df9"
+      ],
+      "examDataSha256Before": "2b57edbb518cf97515249862c3cad5ad24bc5ef6d102e5fffc07274056d23148",
+      "examDataSha256After": "2b57edbb518cf97515249862c3cad5ad24bc5ef6d102e5fffc07274056d23148",
+      "hullBefore": 194,
+      "hullAfter": 194,
+      "leavesHull": [],
+      "hullMatchesKnowledgeContext": true
+    }
+  ]
+}

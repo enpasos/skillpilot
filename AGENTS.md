@@ -758,15 +758,18 @@ progress, and an explicit focus on a section of a view that holds the active
 goal decides the card context before a catalog path.
 Measured on the 20 whole catalogs (`validate:learning-units`, configuration
 `catalog:<subject>`, and `CatalogUnitsByRuleTest`, equal in every subject):
-934 units, 730 owning ordinary goals, 257 of them with a task, 134 above
-eight; of 1,060 tasks 32 stay, 199 close the unit above, 812 move and 17 stay
+934 units, 730 owning ordinary goals, 259 of them with a task, 134 above
+eight; of 1,060 tasks 32 stay, 198 close the unit above, 813 move and 17 stay
 without an examined goal (sixteen Mathematics Abitur proposal tasks that keep
 only the subject's opening, nine because they examine no goal completely and
 seven because their edges would place them before content they need in a view
 that holds them, and a Chemistry task), and none stays in a unit while
 examining nothing; 75 sections and 22 clusters are not shown; 291 second
-places (185 lowest, 106 first). These are the counts since #428 (8 December
-2026), after which one Physics task moves into a unit instead of closing the
+places (185 lowest, 106 first). These are the counts since #437 (9 December
+2026), after which the Mathematics task `450a77d6` moves into "Ableitungen
+zur Funktionsuntersuchung und Optimierung nutzen" instead of closing the unit
+above (257 with a task, 199 close, 812 move before it). After #428
+(8 December 2026) one Physics task moves into a unit instead of closing the
 unit above (256 with a task, 200 close, 809 move before it), KK3 a (#450,
 9 December 2026), whose new Physics Leistungskurs task `28c24066` moves into a
 unit (1,059 tasks and 810 move before it), and LK B1 (9 December 2026), after
