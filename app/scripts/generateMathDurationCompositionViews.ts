@@ -446,9 +446,9 @@ const normalFormReview = readJson<{
   'curricula/DE/Gymnasium/quality/learning-units/mathematics-normal-form-case-9-2026-12-08/mathematik-katalogaenderung.actual.json',
 ))
 // Extremum package 1 (9 December 2026): the new goal d2b8f4e7 (local maximum and minimum points with the second
-// derivative) and its own exam 65cfab82 stand in cluster 38234acf; b3604df4 requires d2b8f4e7 instead of 350fc8b1,
-// 7feaaebd requires it as well and takes the concept wording, and d5feba00 has a new image. Replay removes the two
-// goals and restores the fields.
+// derivative), which requires 350fc8b1, and its own exam 65cfab82 stand in cluster 38234acf; d5feba00 requires
+// d2b8f4e7 beside b3604df4 and has a new image, and b3604df4 and 7feaaebd are unchanged. Replay removes the two goals
+// and restores the fields (the contains of 38234acf, the requires and resourceLinks of d5feba00).
 type ExtremumReviewedFields = Partial<Pick<LearningGoal,
   'requires' | 'contains' | 'resourceLinks' | 'titleEn' | 'description' | 'descriptionEn'>>
 const extremumReview = readJson<{

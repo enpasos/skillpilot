@@ -87,10 +87,17 @@ point as the picture of an extremum. He decided on **9 December 2026**:
    - In 64 views the goal and its exam are regular targets: 13 Länder, with
      Baden-Württemberg and Hamburg also in the lower stage.
    - In the 18 views of Mecklenburg-Western Pomerania, Saxony, Thuringia, the
-     Berlin Grundkurs and the national views the goal is a preparation. It is
-     placed before `d5feba00`, and its exam stays out of the learner's
-     projection, as the closing task of the Physics goal `b77a7e93` does
-     where that goal is a preparation.
+     Berlin Grundkurs and the four national views the goal is a preparation.
+     It is placed in the section of the chain before the entry that holds
+     `d5feba00`, and its exam stays out of the learner's projection, as the
+     closing task of the Physics goal `b77a7e93` does where that goal is a
+     preparation.
+   - The analysis deck `ca708087` is a regular target in the lower-stage
+     views of Baden-Württemberg and Hamburg. In the four Bavarian views it
+     has been missing for all analysis goals since before package 1; that
+     belongs to package 2.
+   - In all eight Hessian views the task `911c3dd4` stands in the
+     optimisation group of E.3 directly after `2850e8f6`.
 4. **Not built yet.** The texts of `350fc8b1`, `b3604df4`, `d5feba00` and
    `d78946f9` are unchanged. No goal is retired. `7feaaebd` is unchanged.
    Packages 2 to 4 are open, and their findings are collected in

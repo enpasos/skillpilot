@@ -113,8 +113,9 @@ Package 1 is built:
 - cards c17 to c19, where c17 replaces c09;
 - two approved images;
 - a regular target in 64 views of 13 Länder, and a preparation placed before
-  `d5feba00` in 18 views, where its exam stays out like the closing task of
-  `b77a7e93`.
+  the subtree with `d5feba00` in 18 views, where its exam stays out like the
+  closing task of `b77a7e93`;
+- the analysis deck `ca708087` regular in the Sek I views of BW and HH.
 
 Not built: no text of the old chain changed, no goal is retired, and
 packages 2 to 4 are open. See the decision at the top of `AGENTS.md`.
