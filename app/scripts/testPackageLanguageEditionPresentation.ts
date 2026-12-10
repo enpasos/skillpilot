@@ -22,6 +22,9 @@ assert.equal(translatedTool.url, tool.url)
 const blank = resourceLinkInLanguage({ ...image, titleEn: '\u00a0', descriptionEn: '\ufeff' }, 'en')
 assert.equal(blank.title, image.title)
 assert.equal(blank.description, image.description)
-const { urlEn, reviewStatusEn, titleEn, altTextEn, descriptionEn, ...plain } = image
+const plain = { ...image }
+for (const field of ['urlEn', 'reviewStatusEn', 'titleEn', 'altTextEn', 'descriptionEn']) {
+  delete plain[field]
+}
 assert.deepEqual(resourceLinkInLanguage(plain, 'en'), plain)
 console.log('Packaged links passed the goal-book link language selector for German, English, blank and unapproved editions.')
