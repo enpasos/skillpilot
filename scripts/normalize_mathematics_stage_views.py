@@ -1981,7 +1981,8 @@ class Normalizer:
         plan = getattr(self, 'planar_placements', {}).get(view_id, {})
         targets = set()
         for placement in plan.get('placements', []):
-            if 'source' in placement:
+            if 'source' in placement or placement.get('deck'):
+                # A deck placement makes its card deck a regular target as well.
                 targets.add(placement['goalId'])
                 if 'closingTask' in placement:
                     targets.add(placement['closingTask']['goalId'])
@@ -2028,6 +2029,12 @@ class Normalizer:
         def present(nodes, goal_id):
             return any(node.get('goalId') == goal_id or (node['kind'] == 'structure' and present(node['children'], goal_id))
                        for node in nodes)
+        def occurrences(nodes, goal_id):
+            for node in nodes:
+                if node.get('goalId') == goal_id:
+                    yield node
+                if node['kind'] == 'structure':
+                    yield from occurrences(node['children'], goal_id)
         for placement in plan['placements']:
             goal_id = placement['goalId']
             target = 'source' in placement
@@ -2041,6 +2048,19 @@ class Normalizer:
                     raise ValueError(f'{view["viewId"]}: missing deck parent {placement["parentId"]}')
                 if 'memorization' not in (self.goals.get(goal_id, {}).get('tags') or []):
                     raise ValueError(f'{view["viewId"]}: a deck placement needs a card deck: {goal_id}')
+                if placement.get('replacesPreparation'):
+                    # The scope holds the deck only as a preparation in the named section;
+                    # that entry becomes regular in its place (Hamburg Sek I). A replay of
+                    # a normalized excerpt finds it regular already.
+                    entries = [node for node in parents[placement['parentId']]['children']
+                               if node.get('goalId') == goal_id]
+                    if (len(entries) != 1 or entries[0]['kind'] != 'goalEntry'
+                            or entries[0].get('projectionRole', 'prerequisiteOnly') != 'prerequisiteOnly'
+                            or entries[0].get('acquisitionPlacement')
+                            or sum(1 for _ in occurrences(view['rootNodes'], goal_id)) != 1):
+                        raise ValueError(f'{view["viewId"]}: no single preparation of the deck {goal_id} to replace')
+                    entries[0].pop('projectionRole', None)
+                    continue
                 if present(view['rootNodes'], goal_id):
                     raise ValueError(f'{view["viewId"]}: the deck {goal_id} already has a place')
                 by_parent[placement['parentId']].append(dict(kind='canonicalSubtree', goalId=goal_id))
@@ -2215,6 +2235,21 @@ class Normalizer:
         phase_tasks = [entry for entry in phase['children'] if entry.get('goalId') == mixed_task]
         for entry in phase_tasks:
             phase['children'].remove(entry)
+        # A cross-stage view keeps the E-phase tasks in its exercise section. A group may take
+        # named tasks from there (`tasksFromExercises`), so that every Hessian view gives them
+        # the same reviewed place as the Sek II views (911c3dd4, extremum package 1).
+        lifted = {task: group['id'] for group in groups for task in group.get('tasksFromExercises', [])}
+        if any(task not in group['taskIds'] for group in groups for task in group.get('tasksFromExercises', [])):
+            raise ValueError('An analysis group lifts a task it does not own')
+        exercises = contents.get('he-upper-0-exercises')
+        if exercises is not None and lifted:
+            remaining = []
+            for entry in exercises['children']:
+                if entry.get('goalId') in lifted and entry.get('projectionRole') != 'prerequisiteOnly':
+                    collected[lifted[entry['goalId']]].append(entry)
+                else:
+                    remaining.append(entry)
+            exercises['children'] = remaining
         for field in fields:
             keep = []
             entries = []
