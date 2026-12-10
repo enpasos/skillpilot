@@ -321,6 +321,7 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
      * Grundkurs: its own tags name the Leistungskurs only.
      */
     private static final String RELATIVITY_TASK_GRUNDKURS_SINCE_428 = "f532c772-7b6e-59aa-ad65-e0eeafc3767f";
+    private static final String SINGLE_PHOTON_INTERFERENCE = "c5413852-abae-566b-b435-f9939209ca63";
     private static final String DIODE_MERGED_VIEW = "merged:de-he-gym-physics-lk-g9+de-he-gym-physics-gk-g9";
     private static final String MERGED_SEMICONDUCTOR = "composition:" + DIODE_MERGED_VIEW
             + ":structure:physics-semiconductor-sekii";
@@ -356,9 +357,13 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
                 var expected = new java.util.LinkedHashSet<>(block.atomicGoalIds());
                 expected.addAll(DIODE_TASKS);
                 if (diodes) expected.remove(SEMICONDUCTOR_PREPARATIONS.getFirst());
-                // A new selection of Q4 in the Grundkurs also takes the relativity task #428 brought into the course.
-                if ("GK".equals(course) && section.endsWith("/physics-q4")) {
-                    expected.add(RELATIVITY_TASK_GRUNDKURS_SINCE_428);
+                if (section.equals("learner/physics-q4")) {
+                    assertThat(block.atomicGoalIds()).contains(SINGLE_PHOTON_INTERFERENCE);
+                    if ("GK".equals(course)) {
+                        expected.add(RELATIVITY_TASK_GRUNDKURS_SINCE_428);
+                        // A fresh Grundkurs plan can now reach the two-path interferometer without the LK experiment.
+                        expected.remove(SINGLE_PHOTON_INTERFERENCE);
+                    }
                 }
                 assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
             }
