@@ -322,6 +322,14 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
      */
     private static final String RELATIVITY_TASK_GRUNDKURS_SINCE_428 = "f532c772-7b6e-59aa-ad65-e0eeafc3767f";
     private static final String SINGLE_PHOTON_INTERFERENCE = "c5413852-abae-566b-b435-f9939209ca63";
+    /**
+     * Since #459 (10 December 2026) the Bell task 528c6dca examines the locality goal b9fcbad4 in every Hessian GK and LK
+     * view, so the learner reading places it in Q4 beside that goal. The locality goal no longer requires the
+     * Leistungskurs goal 8c97c234 (delayed choice); in the Grundkurs that goal is then reached only through the Q4 task
+     * 4a58df57, which the course does not offer, and the course rule of tasks takes it out of a new selection.
+     */
+    private static final String BELL_CORRELATION_TASK_SINCE_459 = "528c6dca-bf5f-51c5-990e-ed3cd2c7d446";
+    private static final String DELAYED_CHOICE_LEISTUNGSKURS = "8c97c234-a932-5e84-aed5-237b4e2a8336";
     private static final String DIODE_MERGED_VIEW = "merged:de-he-gym-physics-lk-g9+de-he-gym-physics-gk-g9";
     private static final String MERGED_SEMICONDUCTOR = "composition:" + DIODE_MERGED_VIEW
             + ":structure:physics-semiconductor-sekii";
@@ -358,11 +366,16 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
                 expected.addAll(DIODE_TASKS);
                 if (diodes) expected.remove(SEMICONDUCTOR_PREPARATIONS.getFirst());
                 if (section.equals("learner/physics-q4")) {
-                    assertThat(block.atomicGoalIds()).contains(SINGLE_PHOTON_INTERFERENCE);
+                    assertThat(block.atomicGoalIds()).contains(SINGLE_PHOTON_INTERFERENCE, DELAYED_CHOICE_LEISTUNGSKURS)
+                            .doesNotContain(BELL_CORRELATION_TASK_SINCE_459);
+                    // A new selection of Q4 takes the Bell task in every course.
+                    expected.add(BELL_CORRELATION_TASK_SINCE_459);
                     if ("GK".equals(course)) {
                         expected.add(RELATIVITY_TASK_GRUNDKURS_SINCE_428);
                         // A fresh Grundkurs plan can now reach the two-path interferometer without the LK experiment.
                         expected.remove(SINGLE_PHOTON_INTERFERENCE);
+                        // The locality goal no longer needs the LK delayed-choice goal; only a task outside the course does.
+                        expected.remove(DELAYED_CHOICE_LEISTUNGSKURS);
                     }
                 }
                 assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
