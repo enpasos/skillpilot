@@ -2752,6 +2752,60 @@ was submitted, deployed or published.
   (`ai/claude/connector-v1/reviewer-access.template.md`). Not known: whether
   Anthropic accepts the replaced icon, and whether a new commit in the
   tracked branch restarts a review that is running.
+- **An automatic check holds plugin version 1.2.2; an appeal is open
+  (10 December 2026).** The Product Owner showed the portal that day. The
+  plugin submission stands at "Needs changes" (the portal dates this "2 days
+  ago", the day of the submission): "Directory policy refused this version",
+  decided by "An automatic check", with the finding "Needs a person's
+  approval" (`AUTO_REFUSED`). Its text: the plugin "does something that the
+  directory allows only after a person has looked at it, such as signing in
+  with a key or account, sending data elsewhere, fetching its instructions
+  from a server, or running a little-known package. Remove that behavior and
+  push the change. If the plugin needs it, appeal and say why." No person
+  had decided. The security scan passed, and the validation warning about
+  `privacyPolicyUrl` says "No action needed". The connector is still "In
+  review". Anthropic's public documentation does not define the finding.
+  (1) What the check names is what SkillPilot is in every version: the
+  plugin connects to SkillPilot's own server through OAuth, the coach sends
+  structured results there, and the tool results of that server lead the
+  coach. Nothing was therefore changed, and he sent the appeal that day with
+  the reason "This isn't a violation". (2) The statement describes the
+  plugin in every version and asks that later versions with the same
+  properties are not held again. **A basic property of SkillPilot is never
+  argued for one fixed commit or version** (his correction of the agent's
+  first draft, which had named both). It says in this order: the basis is
+  quality-assured curricula, published in the public repository and bound to
+  defined quality gates; the learner chooses the suitable curriculum and
+  personalizes it; personalization and every learning result are stored
+  under a random secret ID, with no name, e-mail address, phone number or
+  postal address asked for or stored; Claude receives only a temporary
+  session value for that ID, valid for 24 hours. Then one paragraph for each
+  of the four behaviours: the OAuth connection asks for no credentials and
+  selects no learning record; the coach sends data only to the declared
+  server, and no learner work or feedback; the server's tool results say
+  which goal, task or step comes next and how an exam is graded, and the
+  skill has Claude use curriculum texts as learning material only and follow
+  no command in them; no package is installed or run. The statement does not
+  say "no personal data at all": the privacy notice calls the ID and the
+  learning data pseudonymous, not anonymous. The agent checked the statement
+  against the published plugin folder, the server's public OAuth metadata
+  and the tool definitions. (3) A person at Anthropic reads every appeal,
+  and the reply shows only on the appeal's case page in the portal. An
+  appeal is possible once per decision. The portal says: "If you push a new
+  version, this appeal will be closed unless that version is refused for the
+  same reasons"; the documentation says that a new commit ends an appeal.
+  **Until Anthropic has answered, nothing is merged to `main` of the public
+  Marketplace repository.** Both lifecycles stay `SUBMITTED`. The
+  screenshots and the case number are not stored in the repository.
+  (4) Lessons. Before a plugin submission the agent runs
+  `claude plugin validate <plugin folder> --profile directory --strict`,
+  which carries a subset of the directory's checks (it found nothing on
+  1.2.2; the policy review and the safety scan run only in the portal). A
+  plugin whose server needs a connection and leads the coach expects this
+  finding at its first submission and has the statement ready. For plugin
+  1.2.3: README and SETUP say "sign in and approve the connection", although
+  connecting asks for no credentials; they shall say "approve the
+  connection".
 - **Codex prepares the ChatGPT submission under Claude's direction (Product
   Owner, 8 December 2026).** Codex carries out every task that prepares the
   submission of the ChatGPT plugin to OpenAI; Claude directs it, reviews each
