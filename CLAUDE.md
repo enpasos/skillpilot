@@ -99,6 +99,27 @@ decision, or the Cockpit write without a saved scope choice, which is every
 canonical course change today) still removes the active goal and focus
 (existing, outside the rule). See the decision at the top of `AGENTS.md`.
 
+**The extremum criterion with $f''$ has its own goal (Product Owner,
+9 December 2026).** The criterion $f'(x_0)=0$, $f''(x_0)\neq 0$ is the focus
+of its own goal with its own exam in every Land. The sign change of $f'$ stays
+as the idea and as the fallback for $f''(x_0)=0$. The $f'''$ inflection
+criterion stays in the learning path in every Land. An official "notwendige
+und hinreichende Kriterien/Bedingungen" counts as a witness. The remodelling
+of "Funktionsuntersuchung ganzrationaler Funktionen" runs in four packages.
+
+Package 1 is built:
+- goal `d2b8f4e7`, which requires `350fc8b1`, with exam `65cfab82`;
+- `d5feba00` requires `b3604df4` and the new goal;
+- cards c17 to c19, where c17 replaces c09;
+- two approved images;
+- a regular target in 64 views of 13 Länder, and a preparation placed before
+  the subtree with `d5feba00` in 18 views, where its exam stays out like the
+  closing task of `b77a7e93`;
+- the analysis deck `ca708087` regular in the Sek I views of BW and HH.
+
+Not built: no text of the old chain changed, no goal is retired, and
+packages 2 to 4 are open. See the decision at the top of `AGENTS.md`.
+
 **Quality status outside the maturity ladder (Product Owner, 3 December
 2026).** A curriculum the ladder M0–M7 does not cover is experimental, except
 a course built with units that states `learningUnitCoverage: "complete"`: its
@@ -624,15 +645,16 @@ version 3 (`catalogs`, `staysExaminingNothing`). The backend half is built:
 card scope, coach; a cluster's containment is read in that tree, so a cluster
 left without a goal selects nothing new, is never offered and a stored focus
 on it reads as the nearest shown cluster above), and app and backend count the same in every
-subject (934 units, of 1,060 tasks 32 stay, 198 close the unit above, 813
+subject (934 units, of 1,061 tasks 33 stay, 198 close the unit above, 813
 move, 17 examine nothing; since 7 December 2026 the Hessian Mathematics Abitur
 tasks require only goals they examine completely, since 9 December 2026 11 of
 the 27 (LK B1 has its edges back), the other sixteen keep only the opening:
 nine examine no goal completely, and seven would otherwise land before content
 they need in a view that holds them; since #428 of 8 December 2026 one Physics
 task moves instead of closing, since KK3 a (#450) of 9 December 2026 the
-new Physics Leistungskurs task `28c24066` moves as well, and since #437 of
-9 December 2026 one Mathematics task moves instead of closing).
+new Physics Leistungskurs task `28c24066` moves as well, since #437 of
+9 December 2026 one Mathematics task moves instead of closing, and the exam
+`65cfab82` of extremum package 1 stays in the unit of its goal).
 Fixture:
 `contracts/composition-view/v1.4/examples/catalog-units`,
 asserted by both. See the decision at the top of `AGENTS.md`.

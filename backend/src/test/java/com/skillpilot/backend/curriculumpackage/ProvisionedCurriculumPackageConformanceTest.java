@@ -46,15 +46,15 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:604aa9048ce496fee46b7e47967d4d7fffc1f65a73e6579c8fb1cbea4e2bb190");
+                .isEqualTo("sha256:36d747b9f928d7058a240091d6f2c7acbc029de6d60fcda243f2d0be50c5f51e");
         assertThat(activePackage.capabilities()).contains("learningUnitsV1", "assessmentMaterialsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
         assertThat(snapshot.landscapesById()).hasSize(1);
         assertThat(snapshot.viewsById()).hasSize(100);
         assertThat(snapshot.offeringsById()).hasSize(140);
         assertThat(snapshot.decksByKey()).hasSize(12);
-        assertThat(snapshot.resourcesById()).hasSize(944);
-        assertThat(snapshot.resourcesByPublicUrl()).hasSize(868);
+        assertThat(snapshot.resourcesById()).hasSize(945);
+        assertThat(snapshot.resourcesByPublicUrl()).hasSize(869);
         long cardCount = snapshot.decksByKey().values().stream().mapToLong(deck -> {
             try {
                 return mapper.readTree(deck.json()).path("cards").size();
@@ -62,32 +62,32 @@ class ProvisionedCurriculumPackageConformanceTest {
                 throw new AssertionError("real package deck is not readable JSON", error);
             }
         }).sum();
-        assertThat(cardCount).isEqualTo(136);
+        assertThat(cardCount).isEqualTo(140);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
-                .hasSize(868);
+                .hasSize(869);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
                         .mapToLong(CurriculumRuntimeSnapshot.Artifact::bytes)
                         .sum())
-                .isEqualTo(1_556_288_888L);
+                .isEqualTo(1_554_847_609L);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/jpeg"))
                         .count())
-                .isEqualTo(550);
+                .isEqualTo(549);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(300);
+                .isEqualTo(302);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
                         .count())
                 .isEqualTo(18);
-        assertThat(snapshot.artifactsByKey()).hasSize(1124);
+        assertThat(snapshot.artifactsByKey()).hasSize(1126);
         assertThat(snapshot.artifactsByRole().get("mapping"))
                 .singleElement()
                 .satisfies(artifact -> {
@@ -97,7 +97,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.artifactsByRole().get("quality-evidence"))
                 .singleElement()
                 .satisfies(artifact -> assertThat(artifact.runtimeRequired()).isFalse());
-        assertThat(snapshot.definitionCount()).isEqualTo(2877);
+        assertThat(snapshot.definitionCount()).isEqualTo(2884);
 
         PackageCompositionViewState compositionViews = PackageCompositionViewState.load(snapshot, mapper);
         assertThat(compositionViews.generationSha256()).isEqualTo(snapshot.generationSha256());
@@ -131,7 +131,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 mapper);
         assertThat(domainState.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(domainState.landscapes()).hasSize(1);
-        assertThat(domainState.landscapeIdByGoalId()).hasSize(1317);
+        assertThat(domainState.landscapeIdByGoalId()).hasSize(1319);
         Map.of(
                 "49507f95-d079-5113-8aac-1a08299473a3", "Beim Spendenlauf haben vier Klassen ihre Schritte gezählt.",
                 "de7e0bb2-262a-50e7-8398-f91ab1b365ca", "Für ein Konzert wurden")
@@ -204,7 +204,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 new CurriculumPackageArtifactReader(reader));
         assertThat(resources.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(resources.deckHrefs()).hasSize(12);
-        assertThat(resources.resourceHrefs()).hasSize(944);
+        assertThat(resources.resourceHrefs()).hasSize(945);
         var germanDeck = resources.resolveDeck(
                         PACKAGE_ID,
                         PACKAGE_VERSION,

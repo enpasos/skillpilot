@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-04T12:16:11.182Z
+Generated: 2026-12-09T20:49:59.802Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1317 |
-| Atomare Ziele im Visualisierungs-Scope | 811 |
-| Ziele mit primaerem Visualisierungslink | 811 |
+| Alle Ziele in der Landschaft | 1319 |
+| Atomare Ziele im Visualisierungs-Scope | 812 |
+| Ziele mit primaerem Visualisierungslink | 812 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 811 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 812 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,7 +30,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 2 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 1 |
+| Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 2 |
 | Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 63 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
@@ -38,10 +38,10 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 30 |
+| `accepted` | 29 |
 | `ai-reviewed` | 10 |
 | `approved` | 13 |
-| `pilot` | 758 |
+| `pilot` | 760 |
 
 ## Ledger Decisions
 
@@ -210,6 +210,7 @@ Weitere 33 Eintraege stehen in der JSON-Begleitdatei.
 
 | Goal ID | Title | Link status | Latest ledger decision |
 | --- | --- | --- | --- |
+| `d2b8f4e7-2418-412b-881f-917f04d26fca` | Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen | `pilot` | - |
 | `34200b88-c616-58f6-aa03-efb9fd766f88` | Mittelsenkrechten konstruieren und begründen | `accepted` | `deferred_provider_limitation` |
 
 ### Accepted Review Without Link

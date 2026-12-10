@@ -56,6 +56,53 @@ there);
 Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
+## Product decision of 9 December 2026: the extremum criterion with the second derivative has its own goal
+
+The Product Owner reported a gross error in Hessian G9 E.3: no goal text of
+the chain `350fc8b1` → `b3604df4` → `d5feba00` stated the criterion
+$f'(x_0)=0$, $f''(x_0)\neq 0$, and the image of `d5feba00` showed a saddle
+point as the picture of an extremum. He decided on **9 December 2026**:
+
+1. **The rule.** The $f''$ criterion is the focus of a goal of its own with
+   its own exam in every Land. The sign change of $f'$ stays as the idea and
+   as the fallback for $f''(x_0)=0$. The $f'''$ criterion for inflection
+   points stays in the learning path in every Land. An official text that
+   names "notwendige und hinreichende Kriterien/Bedingungen" for extrema
+   counts as a witness of the goal.
+2. **Four packages.** The remodelling of "Funktionsuntersuchung
+   ganzrationaler Funktionen" is decided and runs in four packages
+   (`tmp/extrema-handover/astra/konzept-v2.md`):
+   1. the new goal everywhere;
+   2. the order of learning and the source bindings, with the retirement of
+      `b3604df4`, `d5feba00` and `d78946f9`;
+   3. tasks, cards and images;
+   4. course and stored-state acceptance.
+3. **Built in package 1.**
+   - The goal "Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen"
+     (`d2b8f4e7`) requires `350fc8b1`. Its exam `65cfab82` has 20 points and
+     passes at 17.
+   - `d5feba00` now requires `b3604df4` and the new goal.
+   - The cards are `c17` to `c19`; `c09` is retired.
+   - Both goal images are own drawings, approved by two independent reviews.
+   - In 64 views the goal and its exam are regular targets: 13 Länder, with
+     Baden-Württemberg and Hamburg also in the lower stage.
+   - In the 18 views of Mecklenburg-Western Pomerania, Saxony, Thuringia, the
+     Berlin Grundkurs and the four national views the goal is a preparation.
+     It is placed in the section of the chain before the entry that holds
+     `d5feba00`, and its exam stays out of the learner's projection, as the
+     closing task of the Physics goal `b77a7e93` does where that goal is a
+     preparation.
+   - The analysis deck `ca708087` is a regular target in the lower-stage
+     views of Baden-Württemberg and Hamburg. In the four Bavarian views it
+     has been missing for all analysis goals since before package 1; that
+     belongs to package 2.
+   - In all eight Hessian views the task `911c3dd4` stands in the
+     optimisation group of E.3 directly after `2850e8f6`.
+4. **Not built yet.** The texts of `350fc8b1`, `b3604df4`, `d5feba00` and
+   `d78946f9` are unchanged. No goal is retired. `7feaaebd` is unchanged.
+   Packages 2 to 4 are open, and their findings are collected in
+   `tmp/extrema-handover/paket1/befunde-fuer-paket2.md`.
+
 ## Product decision of 9 December 2026: an orientation shows what a unit is about and fixes no direction
 
 In his check of the ChatGPT lane the Product Owner saw the coach present the
@@ -758,17 +805,20 @@ progress, and an explicit focus on a section of a view that holds the active
 goal decides the card context before a catalog path.
 Measured on the 20 whole catalogs (`validate:learning-units`, configuration
 `catalog:<subject>`, and `CatalogUnitsByRuleTest`, equal in every subject):
-934 units, 730 owning ordinary goals, 259 of them with a task, 134 above
-eight; of 1,060 tasks 32 stay, 198 close the unit above, 813 move and 17 stay
+934 units, 730 owning ordinary goals, 259 of them with a task, 135 above
+eight; of 1,061 tasks 33 stay, 198 close the unit above, 813 move and 17 stay
 without an examined goal (sixteen Mathematics Abitur proposal tasks that keep
 only the subject's opening, nine because they examine no goal completely and
 seven because their edges would place them before content they need in a view
 that holds them, and a Chemistry task), and none stays in a unit while
 examining nothing; 75 sections and 22 clusters are not shown; 291 second
-places (185 lowest, 106 first). These are the counts since #437 (9 December
-2026), after which the Mathematics task `450a77d6` moves into "Ableitungen
-zur Funktionsuntersuchung und Optimierung nutzen" instead of closing the unit
-above (257 with a task, 199 close, 812 move before it). After #428
+places (185 lowest, 106 first). These are the counts since extremum package 1
+(9 December 2026), whose exam `65cfab82` stays in "Ableitungen zur
+Funktionsuntersuchung und Optimierung nutzen", which now holds nine own
+ordinary goals (1,060 tasks, 32 stay and 134 above eight before it), and
+#437 (9 December 2026), after which the Mathematics task `450a77d6` moves into
+that unit instead of closing the unit above (257 with a task, 199 close, 812
+move before it). After #428
 (8 December 2026) one Physics task moves into a unit instead of closing the
 unit above (256 with a task, 200 close, 809 move before it), KK3 a (#450,
 9 December 2026), whose new Physics Leistungskurs task `28c24066` moves into a

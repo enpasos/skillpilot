@@ -471,6 +471,20 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertIsNotNone(find(view['rootNodes'],
             'shared-vector-operations-q2-6b3e75b2-fbfd-51c1-9e02-e9b9f7080d44-sekii-q1'))
 
+    def test_bw_function_values_keep_the_published_section_id_in_year_9_10(self):
+        view = self.normalizer.normalize(read(VIEW_DIR / 'de-bw-seki.view.json'))
+        published = 'math-layout-sekii-q-required-foundations-content-c9d92f32-167a-4006-a940-b8063a6ed434'
+        def paths(nodes, parents=()):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    if node['id'] == published:
+                        yield parents, node['children']
+                    yield from paths(node['children'], parents + (node['id'],))
+        self.assertEqual(list(paths(view['rootNodes'])), [(
+            ('math-layout-root', 'sek1', 'math-layout-seki-j9-10'),
+            [dict(kind='goalEntry', goalId='c65ecabf-d00b-4e2d-99ae-b64692325ffb',
+                  projectionRole='prerequisiteOnly', acquisitionPlacement=True)])])
+
     def test_shared_editorial_topic_identity_is_not_course_array_index(self):
         n = self.normalizer
         views = [dict(rootNodes=[structure('analysis-basics', 'Analysis',

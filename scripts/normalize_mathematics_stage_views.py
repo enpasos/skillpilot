@@ -84,16 +84,40 @@ class Normalizer:
             raise ValueError('Unsupported Mathematics planar-vector placement policy')
         self.planar_placements = planar.get('views', {})
         self.planar_goals = set(planar.get('managedGoalIds', []))
-        for source in planar.get('sources', {}).values():
+        policy_sources = dict(planar.get('sources', {}))
+        # Extremum package 1 (9 December 2026): the second-derivative criterion
+        # and its own exam use the same reviewed placement mechanism. Its places
+        # are merged view by view; the planar-vector policy file stays unchanged.
+        extremum_policy = self.root / 'app/scripts/config/math-extremum-placements.json'
+        extremum = read(extremum_policy) if extremum_policy.exists() else {}
+        if extremum and extremum['schemaVersion'] != 1:
+            raise ValueError('Unsupported Mathematics extremum placement policy')
+        self.extremum_goals = set(extremum.get('managedGoalIds', []))
+        self.published_section_ids = {view_id: plan['publishedSectionIds']
+                                      for view_id, plan in extremum.get('views', {}).items()
+                                      if 'publishedSectionIds' in plan}
+        if extremum:
+            if self.extremum_goals & self.planar_goals or set(extremum['sources']) & set(policy_sources):
+                raise ValueError('Overlapping Mathematics placement policies')
+            policy_sources.update(extremum['sources'])
+            self.planar_placements = {view_id: {**plan, 'placements': list(plan['placements'])}
+                                      for view_id, plan in self.planar_placements.items()}
+            for view_id, plan in extremum['views'].items():
+                merged = self.planar_placements.setdefault(view_id, {'placements': []})
+                merged['placements'].extend(plan['placements'])
+            self.planar_goals |= self.extremum_goals
+        for source in policy_sources.values():
             path = source['retainedPath']
             if hashlib.sha256((self.root / path).read_bytes()).hexdigest() != source['sha256']:
                 raise ValueError('Stale Mathematics planar-vector source: ' + path)
         for view_id, plan in self.planar_placements.items():
             for placement in plan['placements']:
                 source = placement.get('source')
-                if source and (source['id'] not in planar['sources'] or any(
-                        key not in planar['sources'] for key in source.get('supportingSources', []))):
+                if source and (source['id'] not in policy_sources or any(
+                        key not in policy_sources for key in source.get('supportingSources', []))):
                     raise ValueError('Unknown Mathematics planar-vector witness: ' + view_id)
+                if placement.get('deck') and placement['goalId'] in self.planar_goals:
+                    raise ValueError('A deck placement cannot be a managed placement: ' + view_id)
         self.preparation_topic_repairs = read(self.root / 'app/scripts/config/math-preparation-topic-repairs.json')['rules']
         topic_labels = read(self.root / 'app/scripts/config/math-single-skill-topic-labels.json')
         self.single_skill_topic_labels = topic_labels['labels']
@@ -552,8 +576,11 @@ class Normalizer:
                                and not re.match(r'^(?:Jahrgang|Sekundarstufe|Einführungsphase|Qualifikationsphase)', self.goals[p]['title'])]
                     topic = min(parents, key=lambda p: (len(self.atoms(p)), p)) if parents else node['goalId']
                     loose[topic].append(node)
+        published = getattr(self, 'published_section_ids', {}).get(getattr(self, 'current_view_id', None), {})
         for topic, children in sorted(loose.items()):
-            result.append(structure(parent_id + '-content-' + topic, self.goals[topic]['title'], children))
+            # Moving a topic to an earlier year must preserve saved plan references to the same section.
+            generated = parent_id + '-content-' + topic
+            result.append(structure(published.get(generated, generated), self.goals[topic]['title'], children))
         return result
 
     def sort_topics(self, node, targets):
@@ -1717,6 +1744,14 @@ class Normalizer:
                     for atom in atoms & authored_targets & set(paths):
                         seed_places.setdefault(atom, (stage, unit))
         visit(view['rootNodes'])
+        # A reviewed extremum target is placed after this step. Its official place
+        # bounds the places of its own preparations like an authored target.
+        for placement in getattr(self, 'planar_placements', {}).get(view['viewId'], {}).get('placements', []):
+            if 'source' in placement and placement['goalId'] in getattr(self, 'extremum_goals', set()):
+                place = tuple(placement['source']['officialPlace'].split(':'))
+                for goal in [placement['goalId']] + ([placement['closingTask']['goalId']] if 'closingTask' in placement else []):
+                    if goal in paths:
+                        seed_places.setdefault(goal, place)
         # An examination task of the closing examination unit is moved behind
         # every instructional phase later (restore_selected_examination_unit);
         # its demand is that unit, not the phase it provisionally sits in.
@@ -1952,7 +1987,8 @@ class Normalizer:
         plan = getattr(self, 'planar_placements', {}).get(view_id, {})
         targets = set()
         for placement in plan.get('placements', []):
-            if 'source' in placement:
+            if 'source' in placement or placement.get('deck'):
+                # A deck placement makes its card deck a regular target as well.
                 targets.add(placement['goalId'])
                 if 'closingTask' in placement:
                     targets.add(placement['closingTask']['goalId'])
@@ -1995,9 +2031,46 @@ class Normalizer:
             parents[section['parentId']]['children'].insert(0, group)
             parents[identifier] = group
         by_parent = defaultdict(list)
+        inserts = []
+        def present(nodes, goal_id):
+            return any(node.get('goalId') == goal_id or (node['kind'] == 'structure' and present(node['children'], goal_id))
+                       for node in nodes)
+        def occurrences(nodes, goal_id):
+            for node in nodes:
+                if node.get('goalId') == goal_id:
+                    yield node
+                if node['kind'] == 'structure':
+                    yield from occurrences(node['children'], goal_id)
         for placement in plan['placements']:
             goal_id = placement['goalId']
             target = 'source' in placement
+            if placement.get('deck'):
+                # A deck placement makes the card deck of a placed goal a regular target of a
+                # scope that holds no place for it yet, so that the goal's cards reach the
+                # learner. It gets no demand check (cards are no prerequisites).
+                if target or 'closingTask' in placement:
+                    raise ValueError(f'{view["viewId"]}: a deck placement has no source or closing task: {goal_id}')
+                if placement['parentId'] not in parents:
+                    raise ValueError(f'{view["viewId"]}: missing deck parent {placement["parentId"]}')
+                if 'memorization' not in (self.goals.get(goal_id, {}).get('tags') or []):
+                    raise ValueError(f'{view["viewId"]}: a deck placement needs a card deck: {goal_id}')
+                if placement.get('replacesPreparation'):
+                    # The scope holds the deck only as a preparation in the named section;
+                    # that entry becomes regular in its place (Hamburg Sek I). A replay of
+                    # a normalized excerpt finds it regular already.
+                    entries = [node for node in parents[placement['parentId']]['children']
+                               if node.get('goalId') == goal_id]
+                    if (len(entries) != 1 or entries[0]['kind'] != 'goalEntry'
+                            or entries[0].get('projectionRole', 'prerequisiteOnly') != 'prerequisiteOnly'
+                            or entries[0].get('acquisitionPlacement')
+                            or sum(1 for _ in occurrences(view['rootNodes'], goal_id)) != 1):
+                        raise ValueError(f'{view["viewId"]}: no single preparation of the deck {goal_id} to replace')
+                    entries[0].pop('projectionRole', None)
+                    continue
+                if present(view['rootNodes'], goal_id):
+                    raise ValueError(f'{view["viewId"]}: the deck {goal_id} already has a place')
+                by_parent[placement['parentId']].append(dict(kind='canonicalSubtree', goalId=goal_id))
+                continue
             if not target and goal_id not in required:
                 raise ValueError(f'{view["viewId"]}: no current learner demand for planar vector {goal_id}')
             if placement.get('earlierDemand') == 'foreignPhysics':
@@ -2012,13 +2085,44 @@ class Normalizer:
             leaf = dict(kind='goalEntry', goalId=goal_id)
             if not target:
                 leaf.update(projectionRole='prerequisiteOnly', acquisitionPlacement=True)
-            by_parent[placement['parentId']].append(leaf)
+            leaves = [leaf]
+            if 'beforeGoalId' in placement:
+                inserts.append((placement['parentId'], placement['beforeGoalId'], leaves))
+            else:
+                by_parent[placement['parentId']].append(leaf)
             if (closing := placement.get('closingTask')) is not None:
                 if self.goals[closing['goalId']].get('requires') != [goal_id]:
                     raise ValueError(f'{view["viewId"]}: unrelated planar-vector closing task')
-                by_parent[closing['parentId']].append(dict(kind='goalEntry', goalId=closing['goalId']))
+                if closing.get('parentId', '') is None:
+                    # The closing task of a preparation takes the role of its goal: a
+                    # preparation that nothing requires, which the learner's projection
+                    # leaves out, as the closing task of the Physics goal b77a7e93 is
+                    # absent where that goal is a preparation. Declared at the root, it
+                    # overrides the target role of the canonical subtree that holds it.
+                    if target:
+                        raise ValueError(f'{view["viewId"]}: the closing task of a target has a place: {goal_id}')
+                    view['rootNodes'][0:0] = [dict(kind='goalEntry', goalId=closing['goalId'], projectionRole='prerequisiteOnly')]
+                    continue
+                closing_leaf = dict(kind='goalEntry', goalId=closing['goalId'])
+                if 'beforeGoalId' in placement and closing['parentId'] == placement['parentId']:
+                    leaves.append(closing_leaf)
+                else:
+                    by_parent[closing['parentId']].append(closing_leaf)
         for parent_id, leaves in by_parent.items():
             parents[parent_id]['children'].extend(leaves)
+        def insert_before(children, before, leaves):
+            # Directly before the entry that holds the goal, also inside a nested section.
+            for index, child in enumerate(children):
+                if child['kind'] == 'structure':
+                    if insert_before(child['children'], before, leaves):
+                        return True
+                elif before in self.atoms(child['goalId']):
+                    children[index:index] = leaves
+                    return True
+            return False
+        for parent_id, before, leaves in inserts:
+            if not insert_before(parents[parent_id]['children'], before, leaves):
+                raise ValueError(f'{view["viewId"]}: {before} is not below {parent_id}')
         self.declare_orders(view)
         return view
 
@@ -2137,6 +2241,21 @@ class Normalizer:
         phase_tasks = [entry for entry in phase['children'] if entry.get('goalId') == mixed_task]
         for entry in phase_tasks:
             phase['children'].remove(entry)
+        # A cross-stage view keeps the E-phase tasks in its exercise section. A group may take
+        # named tasks from there (`tasksFromExercises`), so that every Hessian view gives them
+        # the same reviewed place as the Sek II views (911c3dd4, extremum package 1).
+        lifted = {task: group['id'] for group in groups for task in group.get('tasksFromExercises', [])}
+        if any(task not in group['taskIds'] for group in groups for task in group.get('tasksFromExercises', [])):
+            raise ValueError('An analysis group lifts a task it does not own')
+        exercises = contents.get('he-upper-0-exercises')
+        if exercises is not None and lifted:
+            remaining = []
+            for entry in exercises['children']:
+                if entry.get('goalId') in lifted and entry.get('projectionRole') != 'prerequisiteOnly':
+                    collected[lifted[entry['goalId']]].append(entry)
+                else:
+                    remaining.append(entry)
+            exercises['children'] = remaining
         for field in fields:
             keep = []
             entries = []
@@ -2168,7 +2287,11 @@ class Normalizer:
             entries = collected[key]
             if not entries:
                 continue
-            order = {goal: index for index, goal in enumerate(group['goalIds'] + group['taskIds'])}
+            # An optional reviewed `order` places a closing task directly after its goal.
+            sequence = group.get('order', group['goalIds'] + group['taskIds'])
+            if sorted(sequence) != sorted(group['goalIds'] + group['taskIds']):
+                raise ValueError(f'Analysis group order differs from its members: {key}')
+            order = {goal: index for index, goal in enumerate(sequence)}
             def rank(entry):
                 goal = entry['goalId']
                 atoms = self.atoms(goal) if entry['kind'] == 'canonicalSubtree' else {goal}

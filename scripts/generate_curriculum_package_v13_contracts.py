@@ -26,6 +26,7 @@ PUBLICATION_PROFILE_20261204 = ROOT / source_verification.V13_CANDIDATE_20261204
 PUBLICATION_PROFILE_20261204_H3 = ROOT / source_verification.V13_CANDIDATE_20261204_H3.profile_path
 PUBLICATION_PROFILE_20261204_H5 = ROOT / source_verification.V13_CANDIDATE_20261204_H5.profile_path
 PUBLICATION_PROFILE_20261204_H6 = ROOT / source_verification.V13_CANDIDATE_20261204_H6.profile_path
+PUBLICATION_PROFILE_20261208_CASE9 = ROOT / source_verification.V13_CANDIDATE_20261208_CASE9.profile_path
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -34,6 +35,14 @@ PUBLICATION_SUCCESSOR_EVIDENCE = ROOT / "curricula/DE/Gymnasium/quality/goal-evi
 PUBLICATION_COUNT_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1"
     / "round-0336/package-publication-quality-counts.actual.json"
+)
+EXTREMUM_ASSESSMENT_SOURCE = "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json"
+PUBLICATION_EXTREMUM_SUCCESSIONS = (
+    ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/math-extremum-p1-AM/successions.actual.json"
+)
+PUBLICATION_EXTREMUM_COUNT_EVIDENCE = (
+    ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/math-extremum-p1-package"
+    / "package-publication-quality-counts.actual.json"
 )
 
 
@@ -375,7 +384,7 @@ def publication_evidence_20261204_h6_profile() -> dict:
     )
 
 
-def publication_evidence_profile() -> dict:
+def publication_evidence_20261208_case9_profile() -> dict:
     predecessor = publication_evidence_20261204_h6_profile()
     if PUBLICATION_PROFILE_20261204_H6.read_bytes() != raw(predecessor):
         raise ValueError("Immutable 4 December H6 publication profile differs from its derivation")
@@ -383,7 +392,64 @@ def publication_evidence_profile() -> dict:
         predecessor,
         ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-08"
              / "math-normalenform-fall9-AM/successions.actual.json",
-        PUBLICATION_PROFILE_ID, "1.3.7",
+        source_verification.V13_CANDIDATE_20261208_CASE9.profile_id, "1.3.7",
+    )
+
+
+def apply_quality_count_record(profile: dict, predecessor_path: Path, successions_path: Path,
+                               evidence_path: Path, successor_path: Path) -> dict:
+    """Move the quality counts of a profile by one reviewed record of measured changes."""
+    profile = copy.deepcopy(profile)
+    evidence = load(evidence_path)
+    predecessor_bytes = predecessor_path.read_bytes()
+    predecessor = json.loads(predecessor_bytes)
+    if evidence["predecessorProfile"] != {
+        "path": predecessor_path.relative_to(ROOT).as_posix(),
+        "profileId": predecessor["profileId"], "version": predecessor["version"],
+        "sha256": hashlib.sha256(predecessor_bytes).hexdigest(),
+    }:
+        raise ValueError("Quality count record does not bind the immutable predecessor profile")
+    if evidence["reviewSuccessions"] != {
+        "path": successions_path.relative_to(ROOT).as_posix(),
+        "sha256": hashlib.sha256(successions_path.read_bytes()).hexdigest(),
+    }:
+        raise ValueError("Quality count record does not bind the reviewed A/M successions")
+    counts = profile["expectedCounts"]["quality"]
+    changes = evidence["changedQualityCounts"]
+    unchanged = evidence["unchangedQualityCounts"]
+    if set(changes) & set(unchanged) or set(changes) | set(unchanged) != set(counts):
+        raise ValueError("Quality count record must name every quality count exactly once")
+    for name, value in unchanged.items():
+        if counts[name] != value:
+            raise ValueError(f"Quality count {name} changed without a reviewed record")
+    for name, change in changes.items():
+        if counts[name] != change["before"] or change["after"] == change["before"]:
+            raise ValueError(f"Quality count predecessor changed for {name}")
+        if not isinstance(change.get("reason"), str) or not change["reason"].strip():
+            raise ValueError(f"Quality count change {name} has no reason")
+        counts[name] = change["after"]
+    if counts["publishedQualityDecisions"] != (
+        counts["semanticAtomicityDecisions"] + counts["memoryGoalDecisions"]
+        + counts["activeKeptCardDecisions"] + counts["visualizationDecisions"]
+    ):
+        raise ValueError("Published quality decisions differ from the sum of their lanes")
+    if evidence["successorProfile"] != {
+        "path": successor_path.relative_to(ROOT).as_posix(),
+        "profileId": profile["profileId"], "version": profile["version"],
+        "sha256": hashlib.sha256(raw(profile)).hexdigest(),
+    }:
+        raise ValueError("Quality count record does not bind its successor profile")
+    return profile
+
+
+def publication_evidence_profile() -> dict:
+    predecessor = publication_evidence_20261208_case9_profile()
+    if PUBLICATION_PROFILE_20261208_CASE9.read_bytes() != raw(predecessor):
+        raise ValueError("Immutable 8 December case-9 publication profile differs from its derivation")
+    return apply_quality_count_record(
+        apply_review_successions(predecessor, PUBLICATION_EXTREMUM_SUCCESSIONS, PUBLICATION_PROFILE_ID, "1.3.8"),
+        PUBLICATION_PROFILE_20261208_CASE9, PUBLICATION_EXTREMUM_SUCCESSIONS,
+        PUBLICATION_EXTREMUM_COUNT_EVIDENCE, PUBLICATION_PROFILE,
     )
 
 
@@ -448,6 +514,11 @@ def renderer_review_schema(previous: dict) -> dict:
     }
     schema["$defs"]["rendererManifestDecision"] = decision
     schema["$defs"]["assetDecision"]["oneOf"].append({"$ref": "#/$defs/rendererManifestDecision"})
+    # The structured task source of extremum package 1 (9 December) is a
+    # current-format classification only; format 1 keeps its exact bytes.
+    extremum_override = copy.deepcopy(schema["$defs"]["pathClassificationOverride"]["oneOf"][-1])
+    extremum_override["properties"]["pathPrefix"] = {"const": EXTREMUM_ASSESSMENT_SOURCE}
+    schema["$defs"]["pathClassificationOverride"]["oneOf"].append(extremum_override)
     return schema
 
 
@@ -548,6 +619,7 @@ def generated() -> dict[Path, bytes]:
     result[PUBLICATION_PROFILE_20261204_H3] = raw(publication_evidence_20261204_h3_profile())
     result[PUBLICATION_PROFILE_20261204_H5] = raw(publication_evidence_20261204_h5_profile())
     result[PUBLICATION_PROFILE_20261204_H6] = raw(publication_evidence_20261204_h6_profile())
+    result[PUBLICATION_PROFILE_20261208_CASE9] = raw(publication_evidence_20261208_case9_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
     result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
     result[source_verification.V13_CANDIDATE_20261202.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261202))
@@ -556,6 +628,7 @@ def generated() -> dict[Path, bytes]:
     result[source_verification.V13_CANDIDATE_20261204_H3.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261204_H3))
     result[source_verification.V13_CANDIDATE_20261204_H5.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261204_H5))
     result[source_verification.V13_CANDIDATE_20261204_H6.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261204_H6))
+    result[source_verification.V13_CANDIDATE_20261208_CASE9.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261208_CASE9))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)

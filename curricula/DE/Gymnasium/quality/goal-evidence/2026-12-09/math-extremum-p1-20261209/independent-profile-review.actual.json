@@ -1,0 +1,108 @@
+[
+  {
+    "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "decision": "accept",
+    "revisionCheckSha256": "sha256:521873b4ca51a7a9795d990793a40c3fe903993874ff6dd91263f7f205fd0007",
+    "reviewInputFingerprint": "sha256:738d54449f933c422f3c576ed9c77e3456d8610c18f86e9b4a95f8afe05f590d",
+    "profileFingerprint": "sha256:55fed9189a0f90c268ec1dfb34373ab700b1ada73c1b43b8d856e5f6c8248f3e",
+    "reviewedAt": "2026-12-09T20:19:57Z",
+    "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Prüfung gpt-6.2-astra, nur lesend)",
+    "reason": "Das schemagültige Profil deckt alle vier Zielbestandteile ab: die notwendige Bedingung, beide hinreichenden Vorzeichenkriterien, ihre Begründung über die Steigung des Graphen von $f'$ an seiner Nullstelle und die Entscheidung bei $f''(x_0)=0$. Die beiden Fälle sind unabhängig lösbar und verlangen eigene Rechnungen und Begründungen. Das Vorzeichenwissen aus dem Ziel 350fc8b1 dient der Begründung und der Entscheidung im Grenzfall. Beide Fälle kommen mit dem gesicherten Vorwissen und den gegebenen Hilfen aus.",
+    "corrections": [],
+    "caseReviews": [
+      {
+        "caseId": "three-candidate-extrema",
+        "reason": "Akzeptiert: Die gegebene Faktorisierung und die Nullproduktregel liefern die Kandidaten $x=-2$, $x=0$ und $x=1$. Die Steigungen $72$, $-24$ und $36$ begründen über die jeweiligen Vorzeichenwechsel von $f'$ die Tiefpunkte $T_1(-2\\mid -32)$ und $T_2(1\\mid -5)$ sowie den Hochpunkt $H(0\\mid 0)$; auch an der mit dem Bild gemeinsamen Stelle $x=1$ müssen Steigung und Punktkoordinaten neu bestimmt werden. Bei $x=2$ schließt $f'(2)=96\\ne 0$ trotz $f''(2)=168>0$ einen inneren Extrempunkt aus."
+      },
+      {
+        "caseId": "same-second-derivative-different-outcomes",
+        "reason": "Akzeptiert: Bei $x=1$ verschwinden jeweils beide Ableitungen, und aus den gegebenen Termen folgen für die erste Ableitung links und rechts die Vorzeichenpaare $(-,+)$, $(+,-)$ und $(+,+)$. Damit hat $g$ den Tiefpunkt $T(1\\mid 2)$, $h$ den Hochpunkt $H(1\\mid 3)$ und $k$ dort keinen Extrempunkt. Das Bild nennt für diesen Grenzfall das Verfahren und lässt alle drei konkreten Entscheidungen offen."
+      }
+    ],
+    "proposal": {
+      "packetSha256": "sha256:0c119be899e5acfcfadc8e5a20235a8fb377e6c95c8bec04816804913f366b60",
+      "reviewer": "Codex · P-Vorschlag, Mathematik (gpt-6.2-sol, nur lesend)",
+      "reviewedAt": "2026-12-09T20:18:30Z",
+      "decisionOnPreviousProfile": "keep",
+      "reason": "Das schemagültige Profil deckt alle vier Bestandteile der unveränderten Zielbeschreibung fachlich richtig und vollständig ab. Das neu gezeichnete Bild veranschaulicht zwar die hinreichenden Kriterien und benennt das Vorgehen bei $f''(x_0)=0$, nimmt aber die konkreten Rechnungen, Begründungen und Entscheidungen der beiden Anwendungsfälle nicht vorweg. Beide Fälle sind unabhängig voneinander mit dem gesicherten Vorwissen und den gegebenen Angaben lösbar. Das Vorzeichenwechselkriterium wird zielgerecht zur Begründung und zur Entscheidung bei verschwindender zweiter Ableitung eingesetzt, ohne das vorausgesetzte Ziel erneut als eigenen Inhalt zu prüfen oder nachfolgende Kompetenzen vorwegzunehmen.",
+      "caseReviews": [
+        {
+          "caseId": "three-candidate-extrema",
+          "reason": "Akzeptiert: Die gegebene Faktorisierung und die ausdrücklich erläuterte Nullproduktregel ermöglichen die Bestimmung aller drei möglichen Extremstellen; sämtliche Ableitungswerte, Punktkoordinaten und Begründungen sind korrekt. Die drei unterschiedlichen Steigungen $72$, $-24$ und $36$ erfordern eine eigenständige Anwendung und Deutung des Kriteriums, die das aktuelle Bild nicht vorwegnimmt. Die zusätzliche Prüfung bei $x=2$ macht die Bedeutung der notwendigen Bedingung sichtbar."
+        },
+        {
+          "caseId": "same-second-derivative-different-outcomes",
+          "reason": "Akzeptiert: Die gegebenen Ableitungsterme ermöglichen mit gesichertem Vorzeichenwissen die eigenständige Herleitung der Vorzeichenpaare $(-,+)$, $(+,-)$ und $(+,+)$. Alle drei Entscheidungen sowie die angegebenen Extrempunktkoordinaten sind korrekt. Das aktuelle Bild nennt lediglich das Entscheidungsverfahren bei $f''(x_0)=0$, zeigt aber keinen der drei konkreten Befunde dieses Falls."
+        }
+      ],
+      "profileChangeNeeded": false
+    },
+    "profileChangeNeeded": false,
+    "earlierRound": {
+      "reason": "superseded by the redrawn image and its new alt text",
+      "commit": "e18748bceddd179a23a9bb0f0250beeaa9cd26a8",
+      "packetSha256": "sha256:b7c6885108a1c487676f73567e8131335d91d620a7d24b8ee8bbf6064000e604",
+      "revisionCheckSha256": "sha256:b69647a9bbc0a01c2641664b6cfb94fc632e75fd53cfd8e571eda99b5ef2508e",
+      "reviewInputFingerprint": "sha256:310305ae891f997a81c9f130f5bba01dd88a0bbe0afe14199148b3f43b772633",
+      "profileFingerprint": "sha256:55fed9189a0f90c268ec1dfb34373ab700b1ada73c1b43b8d856e5f6c8248f3e",
+      "firstDecision": "new",
+      "firstAt": "2026-12-09T17:38:56Z",
+      "checkDecision": "accept",
+      "checkAt": "2026-12-09T17:41:12Z",
+      "corrections": []
+    }
+  },
+  {
+    "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+    "decision": "accept",
+    "revisionCheckSha256": "sha256:0f19e85c55b5ddfd38c6ff1a3064ad2be5f5619957db36a6c3c1ab1d45f90abb",
+    "reviewInputFingerprint": "sha256:ecc680330a7782720efb7fc0909d5173057d886a946db68a9098f8e81cba7e7f",
+    "profileFingerprint": "sha256:985831d76074ffa0a54c995da8b4a91e294c975720b38f6465b7d8df6563006e",
+    "reviewedAt": "2026-12-09T20:20:05Z",
+    "reviewer": "Codex · unabhängige P-Prüfung, Mathematik (Prüfung gpt-6.2-astra, nur lesend)",
+    "reason": "Das Profil erfüllt das Satzschema und deckt die Zielbeschreibung vollständig ab. Es verlangt die korrekte Schlussrichtung unter den jeweiligen Differenzierbarkeitsvoraussetzungen, alle drei geforderten Gegenbeispiele und die Deutung der dritten Ableitung als momentane Änderungsrate der zweiten. Der Wechsel vom lokalen Vergleich zweier Funktionsterme zur Beurteilung dreier Stellen anhand einer gegebenen zweiten Ableitung ermöglicht zwei unabhängige Nachweise mit gesichertem Vorwissen.",
+    "corrections": [],
+    "caseReviews": [
+      {
+        "caseId": "stationary-test",
+        "reason": "Akzeptiert: Obwohl $p'(0)=0$ gilt, liegen die Funktionswerte unmittelbar links von null über und rechts von null unter $p(0)$, womit die behauptete Hinlänglichkeit widerlegt ist. Bei $q$ folgt aus der Faktorform ein strenges lokales Minimum bei null mit $q''(0)=0$, womit auch die behauptete Notwendigkeit von $q''(0)>0$ widerlegt ist. Beide im Bild ungelösten Wertvergleiche nutzen das Extremstellenwissen aus d2b8f4e7 zur Prüfung der jeweiligen Schlussrichtung."
+      },
+      {
+        "caseId": "inflection-test",
+        "reason": "Akzeptiert: Bei $x=-1$ fällt $g''$ mit der momentanen Änderungsrate $g'''(-1)=-8$ durch null, sodass das hinreichende Wendekriterium greift. Bei $x=0$ bleibt $g''$ beidseits negativ, bei $x=1$ wechselt es trotz $g'''(1)=0$ von negativ zu positiv. Diese im Bild ungelöste Zuordnung nutzt das Vorzeichenkriterium aus b3604df4, um am selben Polynom die behauptete Hinlänglichkeit von $g''(x_0)=0$ und die behauptete Notwendigkeit von $g'''(x_0)\\ne 0$ unabhängig zu widerlegen."
+      }
+    ],
+    "proposal": {
+      "packetSha256": "sha256:df2de03256488b227d26312fe06ed1d0891dedd31c2259432ed91bae3c7b3ddc",
+      "reviewer": "Codex · P-Vorschlag, Mathematik (gpt-6.2-sol, nur lesend)",
+      "reviewedAt": "2026-12-09T20:18:38Z",
+      "decisionOnPreviousProfile": "keep",
+      "reason": "Das schemagültige Profil deckt die unveränderte Zielbeschreibung fachlich richtig und vollständig ab, einschließlich der Deutung der dritten Ableitung und sämtlicher geforderter Gegenbeispiele. Die Kenntnisse aus beiden aktuellen direkten Voraussetzungen werden als Werkzeuge zur Beurteilung der logischen Tragweite der Kriterien genutzt und nicht als eigenständige Kompetenzen erneut geprüft. Beide Anwendungsfälle verlangen auch gegenüber dem neu gezeichneten Bild eigenständige mathematische Begründungen und sind mit dem gesicherten Vorwissen und den gegebenen Angaben lösbar.",
+      "caseReviews": [
+        {
+          "caseId": "stationary-test",
+          "reason": "Akzeptiert: Trotz $p'(0)=0$ liegt bei $p$ keine Extremstelle vor, während $q$ trotz $q''(0)=0$ ein strenges lokales Minimum besitzt. Die gegebenen faktorisierten Terme ermöglichen die erforderlichen lokalen Funktionswertvergleiche mit gesichertem Vorwissen, ohne ein Gegenbeispiel aus dem Bild zu übernehmen. Die Extremstellenkenntnisse dienen gezielt der Widerlegung zweier unterschiedlicher behaupteter Implikationen."
+        },
+        {
+          "caseId": "inflection-test",
+          "reason": "Akzeptiert: Bei $x=-1$ greift das hinreichende Wendekriterium mit $g'''(-1)=-8$, dessen Wert als momentane Änderungsrate der zweiten Ableitung zu deuten ist. Bei $x=0$ bleibt die zweite Ableitung beidseits negativ, während sie bei $x=1$ trotz $g'''(1)=0$ das Vorzeichen wechselt. Diese eigenständige Zuordnung dreier Kandidatenstellen ist im Bild nicht vorweggenommen und nutzt die gesicherten Krümmungskenntnisse zur Unterscheidung notwendiger und hinreichender Bedingungen."
+        }
+      ],
+      "profileChangeNeeded": false
+    },
+    "profileChangeNeeded": false,
+    "earlierRound": {
+      "reason": "superseded by the redrawn image and its new alt text and the new direct prerequisite d2b8f4e7",
+      "commit": "e18748bceddd179a23a9bb0f0250beeaa9cd26a8",
+      "packetSha256": "sha256:ec594f1a00a6c95043073979c91f20701bf1e2bf0dee9e9f7b751e1c555383a6",
+      "revisionCheckSha256": "sha256:c2e36733bcb7b14396fa6797cffbbe810b93a9909b2b681359b90dfba505db4e",
+      "reviewInputFingerprint": "sha256:92eb822aa0b440e946257236ada7dd6e23abc134d112495a7a93086455cf0e98",
+      "profileFingerprint": "sha256:985831d76074ffa0a54c995da8b4a91e294c975720b38f6465b7d8df6563006e",
+      "firstDecision": "revise",
+      "firstAt": "2026-12-09T17:39:47Z",
+      "checkDecision": "accept",
+      "checkAt": "2026-12-09T17:41:27Z",
+      "corrections": []
+    }
+  }
+]
