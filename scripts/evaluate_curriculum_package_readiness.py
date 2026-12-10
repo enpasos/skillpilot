@@ -478,10 +478,12 @@ def validate_policy_contract(
         },
         "readiness policy",
     )
-    material_contract = profile.get("profileId") == "full-standalone-v1.3"
-    policy_id = "full-standalone-v1.3-readiness-v1" if material_contract else POLICY_ID
-    policy_scope = "json-full-standalone-v1.3" if material_contract else POLICY_SCOPE
-    report_schema_id = REPORT_SCHEMA_ID.replace("/v1/", "/v1.3/") if material_contract else REPORT_SCHEMA_ID
+    profile_id = profile.get("profileId")
+    material_contract = profile_id in {"full-standalone-v1.3", "full-standalone-v1.5"}
+    version = profile["compatibility"]["runtimeContractVersion"]
+    policy_id = f"{profile_id}-readiness-v1" if material_contract else POLICY_ID
+    policy_scope = f"json-{profile_id}" if material_contract else POLICY_SCOPE
+    report_schema_id = REPORT_SCHEMA_ID.replace("/v1/", f"/v{version}/") if material_contract else REPORT_SCHEMA_ID
     consumer_schema_id = (CONSUMER_REPORT_SCHEMA_ID.replace("/v1/", "/v1.3/")
                           if material_contract else CONSUMER_REPORT_SCHEMA_ID)
     expected_runner_binding = trusted_consumer_runner_binding(material_contract)
@@ -690,14 +692,16 @@ def validate_policy_contract(
 
 def trusted_contracts(contract_dir: Path = CONTRACT_DIR) -> TrustedContracts:
     contract_dir = contract_dir.resolve()
-    material_contract = contract_dir == CONTRACT_DIR.parent / "v1.3"
+    material_contract = contract_dir in {CONTRACT_DIR.parent / "v1.3", CONTRACT_DIR.parent / "v1.5"}
     if contract_dir != CONTRACT_DIR and not material_contract:
         raise ReadinessError("Unsupported readiness contract directory")
     profile_path = contract_selection.profile_path(contract_dir)
-    policy_path = (contract_dir / "profiles/full-standalone-v1.3.readiness-policy.json"
+    policy_path = (contract_dir / "profiles" / f"full-standalone-{contract_dir.name}.readiness-policy.json"
                    if material_contract else POLICY_PATH)
     report_schema_path = contract_dir / "package-readiness-report.schema.json"
-    consumer_schema_path = contract_dir / "package-consumer-smoke-report.schema.json"
+    # Both material dialects execute the same pinned runner and report the same fifteen operations.
+    consumer_contract_dir = CONTRACT_DIR.parent / "v1.3" if material_contract else CONTRACT_DIR
+    consumer_schema_path = consumer_contract_dir / "package-consumer-smoke-report.schema.json"
     try:
         installed_jsonschema_version = distribution_version("jsonschema")
     except PackageNotFoundError as error:
@@ -1200,7 +1204,7 @@ def execute_consumer_runner(
 ) -> ConsumerEvidenceContext:
     """Execute one exactly pinned runner and capture only its fresh private report."""
 
-    material_contract = contracts.contract_dir == CONTRACT_DIR.parent / "v1.3"
+    material_contract = contracts.contract_dir in {CONTRACT_DIR.parent / "v1.3", CONTRACT_DIR.parent / "v1.5"}
     trusted_binding = trusted_consumer_runner_binding(material_contract)
     if runner_path is None:
         runner_path = REPO_ROOT / trusted_binding["path"]
@@ -5347,7 +5351,7 @@ def parse_args() -> argparse.Namespace:
         help="Return success only when the exact status is produced (for CI fixtures)",
     )
     parser.add_argument("--contracts-dir", type=Path, default=CONTRACT_DIR,
-                        help="Exact repository-pinned v1 or v1.3 readiness contract directory")
+                        help="Exact repository-pinned v1, v1.3 or v1.5 readiness contract directory")
     parser.add_argument("--compact", action="store_true", help="Print compact JSON")
     args = parser.parse_args()
     if args.self_test and (

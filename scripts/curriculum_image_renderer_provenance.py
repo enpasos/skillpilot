@@ -41,6 +41,9 @@ TRUSTED_MANIFESTS_BY_SUBJECT = {
         "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-phase2-20261203-renderer-v1/manifest.json": "sha256:2ca9a153e050dcf7c128852827009be370316ba3e1fb3c8458a2c1970136ad87",
     },
 }
+# Separate editions need their own reviewed replay programs and measured outputs.
+# No current course registers an English program drawing.
+ENGLISH_MANIFESTS_BY_SUBJECT: dict[str, dict[str, str]] = {}
 ORIGIN_IMAGEGEN = "OpenAI/ChatGPT-Codex imagegen (model/version not exposed)"
 
 
@@ -85,12 +88,14 @@ def drawing_evidence(row: dict) -> dict:
     }
 
 
-def load_records(root: Path, *, replay: bool = False, subject: str = "mathematik") -> dict[str, dict]:
+def load_records(root: Path, *, replay: bool = False, subject: str = "mathematik",
+                 english: bool = False) -> dict[str, dict]:
     root = Path(root).resolve()
     result: dict[str, dict] = {}
     if subject not in TRUSTED_MANIFESTS_BY_SUBJECT:
         raise ValueError("Unknown renderer evidence subject")
-    for manifest_path, manifest_sha in TRUSTED_MANIFESTS_BY_SUBJECT[subject].items():
+    manifests = ENGLISH_MANIFESTS_BY_SUBJECT.get(subject, {}) if english else TRUSTED_MANIFESTS_BY_SUBJECT[subject]
+    for manifest_path, manifest_sha in manifests.items():
         manifest = json.loads(trusted_file(root, manifest_path, manifest_sha))
         if manifest["schemaVersion"] != 1:
             raise ValueError("Unknown renderer manifest version")
@@ -114,14 +119,24 @@ def load_records(root: Path, *, replay: bool = False, subject: str = "mathematik
                 raise ValueError("Invalid renderer visualization subject path")
             name = parts[4]
             expected_prefix = f"assets/goal-visualizations/{subject}/{goal}/"
+            resource_id = row["resourceId"]
+            if english:
+                valid_id = isinstance(resource_id, str) and re.fullmatch(
+                    rf"goal-resource:{goal}:(?:0|[1-9][0-9]*):en", resource_id
+                )
+                valid_name = name == f"{goal}.en.png"
+                key = resource_id
+            else:
+                valid_id = resource_id == f"goal-resource:{goal}:0"
+                valid_name = re.fullmatch(re.escape(goal) + r"\.[a-z0-9-]+\.png", name)
+                key = goal
             if (
-                row["resourceId"] != f"goal-resource:{goal}:0"
-                or not re.fullmatch(re.escape(goal) + r"\.[a-z0-9-]+\.png", name)
+                not valid_id or not valid_name
                 or artifact != expected_prefix + name
                 or out["publicPath"] != "app/public/" + artifact
                 or out["path"] != f"curricula/DE/Gymnasium/visualizations/{subject}/{goal}/{name}"
-                or prompt["path"] != out["path"].removesuffix(".png") + ".prompt.md"
-                or goal in result
+                or prompt["path"] != str(PurePosixPath(out["path"]).with_suffix(".prompt.md"))
+                or key in result
             ):
                 raise ValueError("Renderer output/prompt/owner binding differs")
             # All output copies, prompt and program bytes are separately verified.
@@ -135,7 +150,10 @@ def load_records(root: Path, *, replay: bool = False, subject: str = "mathematik
                 raise ValueError("Renderer prompt provider differs")
             if row["programPath"] != directory + "/replay.py" or files[row["programPath"]]["sha256"] != row["programSha256"]:
                 raise ValueError("Untrusted renderer entrypoint")
-            command = ["python3", "-B", row["programPath"], "--goal", goal, "--output", "tmp/renderer-replay/" + goal + ".png"]
+            output_name = name if english else goal + ".png"
+            edition_args = ["--edition", "en"] if english else []
+            command = ["python3", "-B", row["programPath"], "--goal", goal, *edition_args,
+                       "--output", "tmp/renderer-replay/" + output_name]
             if row["command"] != command or row["reproduction"] != "byte-identical" or row["rightsDecision"] != "pending-human-review":
                 raise ValueError("Renderer command, measurement or rights decision differs")
             meta_path = row["sourceMetadataPath"]
@@ -157,9 +175,9 @@ def load_records(root: Path, *, replay: bool = False, subject: str = "mathematik
             else:
                 raise ValueError("Unknown renderer technique")
             row = {**row, "manifestPath": manifest_path, "manifestSha256": manifest_sha}
-            result[goal] = row
+            result[key] = row
     if replay:
-        replay_records(root, result, subject=subject)
+        replay_records(root, result, subject=subject, english=english)
     return result
 
 
@@ -170,11 +188,29 @@ def match_record(
 ) -> dict | None:
     """Exact active resource binding; a known owner with different bytes fails closed."""
     row = records.get(owner_goal_id)
+    return match_resource(row, owner_goal_id=owner_goal_id, resource_id=resource_id, provider=provider,
+                          artifact_path=artifact_path, asset_sha256=asset_sha256, asset_bytes=asset_bytes,
+                          prompt_path=prompt_path, prompt_sha256=prompt_sha256)
+
+
+def resource_authority(primaries: dict, english_records: dict, historical_drawings: dict, *,
+                       owner_goal_id: str, resource_id: str, english: bool) -> dict | None:
+    if not english:
+        return primaries.get(owner_goal_id)
+    row = english_records.get(resource_id)
+    if row is None and (owner_goal_id in primaries or owner_goal_id in historical_drawings):
+        raise ValueError(f"English renderer edition requires its own registered provenance: {resource_id}")
+    return row
+
+
+def match_resource(row: dict | None, *, owner_goal_id: str, resource_id: str, provider: str,
+                   artifact_path: str, asset_sha256: str, asset_bytes: int, prompt_path: str,
+                   prompt_sha256: str) -> dict | None:
     if row is None:
         return None
     allowed_provider = {row["declaredProvider"], row["originProvider"]}
     if (
-        resource_id != row["resourceId"]
+        owner_goal_id != row["ownerGoalId"] or resource_id != row["resourceId"]
         or provider not in allowed_provider
         or artifact_path != row["artifactPath"]
         or normalize_digest(asset_sha256) != row["output"]["sha256"]
@@ -186,20 +222,24 @@ def match_record(
     return row
 
 
-def replay_records(root: Path, records: dict[str, dict], *, kind: str | None = None, subject: str = "mathematik") -> None:
+def replay_records(root: Path, records: dict[str, dict], *, kind: str | None = None,
+                   subject: str = "mathematik", english: bool = False) -> None:
     """Execute only fixed entrypoints previously verified under a trusted registry."""
     # Disallow a caller from supplying arbitrary programs even through this Python API.
-    verified = load_records(root, subject=subject)
+    verified = load_records(root, subject=subject, english=english)
     if records != verified:
         raise ValueError("Renderer records are not the exact trusted registry")
-    for goal, row in verified.items():
+    for row in verified.values():
+        goal = row["ownerGoalId"]
         if kind is not None and row["techniqueKind"] != kind:
             continue
         with tempfile.TemporaryDirectory(prefix="skillpilot-render-proof-") as tmp:
-            output = Path(tmp) / (goal + ".png")
+            name = PurePosixPath(row["artifactPath"]).name if english else goal + ".png"
+            output = Path(tmp) / name
+            edition_args = ["--edition", "en"] if english else []
             # The command is deliberately constructed here, not executed from JSON.
             subprocess.run(
-                [sys.executable, "-B", str(root / row["programPath"]), "--goal", goal, "--output", str(output)],
+                [sys.executable, "-B", str(root / row["programPath"]), "--goal", goal, *edition_args, "--output", str(output)],
                 cwd=root, check=True,
             )
             if sha256(output.read_bytes()) != row["output"]["sha256"] or output.stat().st_size != row["output"]["bytes"]:
@@ -211,11 +251,12 @@ def main() -> int:
     parser.add_argument("--repository-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--replay", choices=("own-program", "imagegen-composite"))
     parser.add_argument("--subject", choices=tuple(TRUSTED_MANIFESTS_BY_SUBJECT), default="mathematik")
+    parser.add_argument("--english", action="store_true", help="Verify separately registered English editions")
     args = parser.parse_args()
     root = args.repository_root.resolve()
-    rows = load_records(root, subject=args.subject)
+    rows = load_records(root, subject=args.subject, english=args.english)
     if args.replay:
-        replay_records(root, rows, kind=args.replay, subject=args.subject)
+        replay_records(root, rows, kind=args.replay, subject=args.subject, english=args.english)
     print(f"Bound renderer provenance verified: {len(rows)} records; rights remain pending.")
     return 0
 

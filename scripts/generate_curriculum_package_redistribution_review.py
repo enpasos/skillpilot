@@ -61,6 +61,9 @@ V13_437_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-437-2026
 V13_ACTIVE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-extremum-20261209.review.json")
 V13_SCHEMA = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_V2 = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review-v2.schema.json"
+V15_SCHEMA_V2 = CONTRACT_ROOT.parent / "v1.5/package-redistribution-review-v2.schema.json"
+V15_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.5/package-redistribution-review-v2.schema.json"
+V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5.review.json")
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
 REVIEW_SCHEMA_VERSION = 1
@@ -805,7 +808,7 @@ def load_source_model(release_root: Path) -> SourceModel:
     target_non_binary_roles = tuple(sorted(set(target_roles) - {"binary-asset"}))
 
     resources = require_list(resource_index.get("resources"), "resource index resources")
-    material_candidate = TARGET_PROFILE_ID == "full-standalone-v1.3"
+    material_candidate = TARGET_PROFILE_ID in ("full-standalone-v1.3", "full-standalone-v1.5")
     material_declaration = (read_json(repo_file(ASSESSMENT_MATERIAL_PROFILE_PATH))
                             if material_candidate else None)
     material_goals = (read_json(repo_file(material_declaration["canonicalLandscape"]["sourcePath"]))["goals"]
@@ -821,10 +824,13 @@ def load_source_model(release_root: Path) -> SourceModel:
     ]
     drawings = pillow.drawing_rows(REPO_ROOT, replay=True) if material_candidate else {}
     renderer_records = {}
+    english_renderer_records = {}
     renderer = None
     if REVIEW_SCHEMA_VERSION == 2:
         import curriculum_image_renderer_provenance as renderer
         renderer_records = renderer.load_records(REPO_ROOT)
+        if TARGET_PROFILE_ID == "full-standalone-v1.5" and any(item.get("edition") == "en" for item in embedded):
+            english_renderer_records = renderer.load_records(REPO_ROOT, english=True, replay=True)
     elif material_candidate:
         reject_registered_renderer_downgrade(embedded)
     declaration_digest = ""
@@ -894,10 +900,11 @@ def load_source_model(release_root: Path) -> SourceModel:
             raise ReviewError(f"Duplicate embedded artifactPath {artifact_path!r}")
         artifact_paths.add(artifact_path)
         is_material = item.get("resourceKind") == "assessment-material"
-        drawing = drawings.get(owner_goal_id)
+        english = TARGET_PROFILE_ID == "full-standalone-v1.5" and item.get("edition") == "en"
+        drawing = None if english else drawings.get(owner_goal_id)
         if drawing and (is_material or item.get("runtimeRequired") is not True):
             raise ReviewError(f"Program drawing is not an embedded curricular visualization: {resource_id}")
-        if (drawing is not None) != (material_candidate and provider == pillow.PROVIDER):
+        if not english and (drawing is not None) != (material_candidate and provider == pillow.PROVIDER):
             raise ReviewError(f"Program drawing provider/owner mismatch: {resource_id}")
         build_item = build_by_id[resource_id]
         expected_build = {
@@ -960,13 +967,17 @@ def load_source_model(release_root: Path) -> SourceModel:
             raise ReviewError(
                 f"Historical provider review differs for resource {resource_id!r}"
             )
-        general = renderer.match_record(
-            renderer_records, owner_goal_id=owner_goal_id, resource_id=resource_id,
+        authority = renderer.resource_authority(
+            renderer_records, english_renderer_records, drawings, owner_goal_id=owner_goal_id,
+            resource_id=resource_id, english=english,
+        ) if renderer is not None else None
+        general = renderer.match_resource(
+            authority, owner_goal_id=owner_goal_id, resource_id=resource_id,
             provider=provider, artifact_path=artifact_path, asset_sha256=asset_sha256,
             asset_bytes=byte_count, prompt_path=prompt_relative,
             prompt_sha256=prompt_sha256,
         ) if renderer is not None else None
-        if owner_goal_id in renderer_records and general is None:
+        if english and provider == pillow.PROVIDER and general is None:
             raise ReviewError(f"Renderer provenance record does not bind the current resource {resource_id!r}")
         if general is not None and drawing is not None:
             raise ReviewError(f"General and historical renderer evidence overlap: {resource_id!r}")
@@ -2383,7 +2394,7 @@ def run_self_test(
         lambda value: value["summary"].update({"publicationReady": True}),
     )
 
-    if TARGET_PROFILE_ID == "full-standalone-v1.3":
+    if TARGET_PROFILE_ID in ("full-standalone-v1.3", "full-standalone-v1.5"):
         for label, source_path in (
             ("vector", "data/assessment-sources/plane-vector-ladder-20261128-typesetting-v1/author-assessments.json"),
             ("extremum", "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json"),
@@ -2587,6 +2598,16 @@ def select_runtime_v13_candidate() -> None:
                        for spec in CLASS_SPECS)
 
 
+def select_runtime_v15_candidate() -> None:
+    global PROFILE_ID, TARGET_PROFILE_ID, TARGET_PROFILE_PATH, REVIEW_ID, ASSESSMENT_MATERIAL_PROFILE_PATH
+    select_runtime_v13_candidate()
+    PROFILE_ID = "de-gymnasium-mathematik-release-model-v1.5"
+    TARGET_PROFILE_ID = "full-standalone-v1.5"
+    TARGET_PROFILE_PATH = "contracts/curriculum-package/v1.5/profiles/full-standalone-v1.5.profile.json"
+    ASSESSMENT_MATERIAL_PROFILE_PATH = f"contracts/curriculum-package/v1.5/profiles/{PROFILE_ID}.profile.json"
+    REVIEW_ID = "de-gymnasium-mathematik-v1.5"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
@@ -2610,8 +2631,18 @@ def main() -> int:
                         help="bind the runtime-1.2 learning-unit profile; no publication approval")
     parser.add_argument("--runtime-v13-candidate", action="store_true",
                         help="bind unpublished runtime 1.3 and exact assessment-material provenance")
+    parser.add_argument("--runtime-v15-candidate", action="store_true",
+                        help="bind lossless runtime 1.5 to separate redistribution evidence")
     args = parser.parse_args()
-    if sum((args.completion_candidate, args.learning_unit_candidate, args.runtime_v13_candidate)) > 1:
+    if args.runtime_v15_candidate:
+        if args.ledger is None:
+            args.ledger = V15_LEDGER
+        elif (args.ledger.resolve().parent != DEFAULT_LEDGER.resolve().parent or not re.fullmatch(
+                r"de-gymnasium-mathematik-v1\.5(?:-[a-zA-Z0-9-]+)?\.review\.json", args.ledger.name)):
+            parser.error("Runtime 1.5 requires its own edition-specific redistribution ledger")
+        select_runtime_v15_candidate()
+    if sum((args.completion_candidate, args.learning_unit_candidate, args.runtime_v13_candidate,
+            args.runtime_v15_candidate)) > 1:
         parser.error("Runtime candidates require one exact profile")
     if args.generate and args.runtime_v13_candidate and args.ledger is None:
         parser.error("The historical runtime 1.3 ledger is retained; generate a separate candidate with explicit --ledger")
@@ -2672,7 +2703,14 @@ def main() -> int:
         supplied_review = (require_object(read_json(args.ledger), "redistribution review ledger")
                            if args.ledger.exists() or not args.generate else None)
         trusted_schema = DEFAULT_SCHEMA
-        if args.runtime_v13_candidate:
+        if args.runtime_v15_candidate:
+            REVIEW_SCHEMA_VERSION = 2
+            SCHEMA_ID = V15_SCHEMA_ID_V2
+            trusted_schema = V15_SCHEMA_V2
+            if supplied_review is not None and (supplied_review.get("$schema") != SCHEMA_ID
+                    or type(supplied_review.get("schemaVersion")) is not int or supplied_review["schemaVersion"] != 2):
+                raise ReviewError("Runtime 1.5 requires its own v2 redistribution evidence")
+        elif args.runtime_v13_candidate:
             if args.generate:
                 REVIEW_SCHEMA_VERSION = 2
                 SCHEMA_ID = V13_SCHEMA_ID_V2
@@ -2702,6 +2740,8 @@ def main() -> int:
         source = load_source_model(args.release_root)
         if args.generate:
             previous = supplied_review
+            if previous is None and args.runtime_v15_candidate:
+                previous = read_json(V13_ACTIVE_LEDGER)
             if previous is None and args.runtime_v13_candidate:
                 previous = read_json(V13_437_LEDGER)
             review = build_review(source, previous)

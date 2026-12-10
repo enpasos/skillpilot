@@ -1,0 +1,94 @@
+{
+  "landscapeId": "language-edition-example",
+  "locale": "de-DE",
+  "title": "Sprachprüfung",
+  "description": "Synthetische Daten für den Sprachtransport.",
+  "goals": [
+    {
+      "id": "42eba5b2-da61-4d24-8fd1-16a3cd8cca8a",
+      "type": "atomic",
+      "semanticKind": "curricularAtomic",
+      "title": "Markierung lesen",
+      "description": "Lies die Markierung.",
+      "weight": 1,
+      "dimensionTags": {
+        "framework": "example",
+        "phase": "example"
+      },
+      "tags": [],
+      "contains": [],
+      "requires": [],
+      "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "role": "primary",
+          "resourceType": "image",
+          "skillpilotId": "42eba5b2-da61-4d24-8fd1-16a3cd8cca8a",
+          "title": "Markierung",
+          "description": "Markierter Rasterpunkt.",
+          "altText": "Ein Punkt auf weißem Grund.",
+          "reviewStatus": "pilot",
+          "titleEn": "Mark",
+          "descriptionEn": "Marked grid point.",
+          "altTextEn": "A dot on white.",
+          "url": "/assets/goal-visualizations/test/42eba5b2-da61-4d24-8fd1-16a3cd8cca8a/42eba5b2-da61-4d24-8fd1-16a3cd8cca8a.png",
+          "urlEn": "/assets/goal-visualizations/test/42eba5b2-da61-4d24-8fd1-16a3cd8cca8a/42eba5b2-da61-4d24-8fd1-16a3cd8cca8a.en.png",
+          "reviewStatusEn": "pending",
+          "provider": "fixture",
+          "lang": "de",
+          "license": "CC0-1.0"
+        },
+        {
+          "type": "reference",
+          "resourceType": "tool",
+          "title": "Erläuterung",
+          "url": "https://example.org/grid",
+          "provider": "fixture",
+          "description": "Ein Rasterpunkt.",
+          "lang": "de",
+          "titleEn": "Annotation"
+        }
+      ]
+    },
+    {
+      "id": "b329699e-91de-4e31-bb5f-563e41af0c16",
+      "type": "atomic",
+      "semanticKind": "practiceAssessment",
+      "title": "Markierung benennen",
+      "description": "Benenne die Form.",
+      "weight": 1,
+      "dimensionTags": {
+        "framework": "example",
+        "phase": "example"
+      },
+      "tags": [],
+      "contains": [],
+      "requires": [
+        "42eba5b2-da61-4d24-8fd1-16a3cd8cca8a"
+      ],
+      "examData": {
+        "taskContent": "Nenne die Form.",
+        "taskContentEn": "Name the shape.",
+        "solutionContent": "Punkt.",
+        "solutionContentEn": "Dot.",
+        "scoring": {
+          "maxPoints": 2,
+          "passingPoints": 1,
+          "steps": [
+            {
+              "id": "name",
+              "points": 1,
+              "description": "Punkt benannt.",
+              "descriptionEn": "The dot is named."
+            },
+            {
+              "id": "extra",
+              "points": 1,
+              "description": "Form beschrieben."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

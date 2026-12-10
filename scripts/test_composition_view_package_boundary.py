@@ -80,7 +80,8 @@ class CompositionViewPackageBoundary(unittest.TestCase):
 
     def test_all_existing_dpk_routes_keep_the_current_mathematics_views(self):
         paths = sorted((ROOT / "contracts/curriculum-package").glob("*/profiles/*release-model*.profile.json"))
-        self.assertEqual(len(paths), 4)
+        versions = {path.parent.parent.name for path in paths}
+        self.assertLessEqual({"v1", "v1.1", "v1.2", "v1.3", "v1.5"}, versions)
         directories = set()
         for path in paths:
             profile = json.loads(path.read_text())

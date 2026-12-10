@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { resourceLinkInLanguage } from '../src/utils/resourceLinkLanguage'
 import {
   findRuntimeRootLandscapeId,
   loadRuntimeCurriculumCatalog,
@@ -378,6 +379,23 @@ assert.equal(
   ),
   'https://example.org/tool',
 )
+const externalFixture = fixture()
+const original = externalFixture.resources.find((entry) => entry.delivery === 'external')!
+const externalGoal = { id: original.ownerGoalId, landscapeId: original.landscapeId }
+const imageLink = { resourceType: 'image', url: original.href, urlEn: 'https://example.org/diagram-en.png', reviewStatusEn: 'released' }
+const english = { ...original, resourceId: original.resourceId + ':en', href: imageLink.urlEn, publicUrl: null }
+const externalState = {
+  ...packageState,
+  catalog: parseRuntimeCurriculumCatalog({ ...externalFixture, resources: [...externalFixture.resources, english] }),
+}
+for (const language of ['de', 'en'] as const) {
+  const selected = resourceLinkInLanguage(imageLink, language)
+  for (const identity of [{}, { resourceId: original.resourceId }]) {
+    assert.equal(resolveGoalResourceHref(externalState, externalGoal, { url: selected.url, ...identity }), selected.url)
+  }
+}
+assert.equal(resolveGoalResourceHref(packageState, externalGoal, { url: imageLink.urlEn }), undefined)
+assert.equal(resolveGoalResourceHref(externalState, { ...externalGoal, id: 'another-goal' }, { url: imageLink.urlEn }), undefined)
 assert.deepEqual(parsed.sourceEvidence[0]?.goals, [{ goalId: GOAL_ID, jurisdictions: ['DE-HE'] }])
 
 const optionalEvidenceFixture = fixture()

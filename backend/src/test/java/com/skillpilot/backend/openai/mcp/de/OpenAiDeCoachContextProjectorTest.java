@@ -115,6 +115,32 @@ class OpenAiDeCoachContextProjectorTest {
     }
 
     @Test
+    void displaysOnlyTheCuratedPrimaryImageChosenForTheSession() {
+        var projector = new OpenAiDeCoachContextProjector(
+                new CoachStateProjection("https://skillpilot.test"), "https://skillpilot.test", SERVER_BUILD);
+        var fallback = selectedImage(projector, "primary", "approved", "pending");
+        assertThat(fallback.goalVisualization().imageUrl()).contains("/goal-with-image.jpg?");
+        var english = selectedImage(projector, "primary", "ai-reviewed", "approved");
+        assertThat(english.goalVisualization().imageUrl()).contains("/goal-with-image.en.jpg?");
+        for (var hidden : List.of(
+                selectedImage(projector, "primary", "ai-reviewed", "pending"),
+                selectedImage(projector, "secondary", "approved", "approved"))) {
+            assertThat(hidden.goalVisualization()).isNull();
+            assertThat(hidden.nextAllowedTools()).doesNotContain(OpenAiDeV1McpContractAdapter.RENDER_GOAL_VISUALIZATION);
+        }
+    }
+
+    private static OpenAiDeCoachContext selectedImage(
+            OpenAiDeCoachContextProjector projector, String role, String primaryStatus, String englishStatus) {
+        String path = "/assets/goal-visualizations/physik/goal-with-image/goal-with-image";
+        var image = new GoalSourceLink("goal-visualization", "Skizze", path + ".jpg", "image",
+                "SkillPilot", List.of(), null, "de", null, "goal-with-image", role, "Skizze", primaryStatus,
+                null, null, "Diagram", path + ".en.jpg", englishStatus);
+        return projector.project(goalVisualizationState("atomic", image),
+                PersonalizationPlan.complete(List.of()), true, "en-US");
+    }
+
+    @Test
     void changesTheVisualizationCacheKeyWithTheDeployedServerBuild() {
         GoalSourceLink image = new GoalSourceLink(
                 "goal-visualization",

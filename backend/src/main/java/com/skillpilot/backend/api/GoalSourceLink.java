@@ -3,6 +3,7 @@ package com.skillpilot.backend.api;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * A resource link of a goal. The optional English fields carry the authored English edition of
@@ -33,8 +34,20 @@ public record GoalSourceLink(
     public static final Set<String> CURATED_IMAGE_STATUSES = Set.of(
             "pilot", "accepted", "approved", "release_approved", "released");
 
+    // Whitespace and line terminators stripped by the browser's String.trim().
+    private static final Pattern EDITION_EDGE_SPACE =
+            Pattern.compile("^[\\p{Z}\\x09-\\x0D\\uFEFF]+|[\\p{Z}\\x09-\\x0D\\uFEFF]+$");
+
+    public static boolean hasEditionText(String value) {
+        return value != null && !EDITION_EDGE_SPACE.matcher(value).replaceAll("").isEmpty();
+    }
+
+    public static String editionText(String main, String english) {
+        return hasEditionText(english) ? english : main;
+    }
+
     public static boolean curatedImageStatus(String reviewStatus) {
-        return reviewStatus != null && CURATED_IMAGE_STATUSES.contains(reviewStatus.trim().toLowerCase(Locale.ROOT));
+        return reviewStatus != null && CURATED_IMAGE_STATUSES.contains(EDITION_EDGE_SPACE.matcher(reviewStatus).replaceAll("").toLowerCase(Locale.ROOT));
     }
 
     /** A link with English text fields and, for an image, an English file without its own review status. */
@@ -73,18 +86,18 @@ public record GoalSourceLink(
         }
         boolean englishFile = englishImageApproved();
         return new GoalSourceLink(type,
-                SessionLanguage.authoredText(language, title, titleEn),
+                editionText(title, titleEn),
                 englishFile ? urlEn : url,
                 resourceType, provider, sections,
-                SessionLanguage.authoredText(language, description, descriptionEn),
+                editionText(description, descriptionEn),
                 lang, license, skillpilotId, role,
-                SessionLanguage.authoredText(language, altText, altTextEn),
+                editionText(altText, altTextEn),
                 englishFile ? reviewStatusEn : reviewStatus,
                 titleEn, descriptionEn, altTextEn, urlEn, reviewStatusEn);
     }
 
     /** An image whose English file is authored together with its own curated review status. */
     public boolean englishImageApproved() {
-        return "image".equals(resourceType) && urlEn != null && !urlEn.isBlank() && curatedImageStatus(reviewStatusEn);
+        return "image".equals(resourceType) && hasEditionText(urlEn) && curatedImageStatus(reviewStatusEn);
     }
 }

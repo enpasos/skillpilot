@@ -601,7 +601,13 @@ export const resolveGoalResourceHref = (
       || (link.url && (entry.publicUrl === link.url || (entry.delivery === 'external' && entry.href === link.url)))
     )
   ))
-  return matches.length === 1 ? resolveRuntimeApiHref(state.apiBase, matches[0].href) : undefined
+  // A localized link may retain its primary resource ID after its URL selects the declared edition.
+  const edition = link.resourceId && link.url ? matches.find((entry) => (
+    entry.resourceId === `${link.resourceId}:en`
+    && (entry.publicUrl === link.url || (entry.delivery === 'external' && entry.href === link.url))
+  )) : undefined
+  const resource = edition ?? (matches.length === 1 ? matches[0] : undefined)
+  return resource ? resolveRuntimeApiHref(state.apiBase, resource.href) : undefined
 }
 
 export const loadRuntimeCurriculumCatalog = async (

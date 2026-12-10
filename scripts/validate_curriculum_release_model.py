@@ -35,6 +35,7 @@ import curriculum_package_completion_contracts as completion_contracts
 import curriculum_learning_units as learning_units
 import curriculum_package_learning_unit_contracts as learning_unit_contracts
 import curriculum_package_v13_contracts as v13_contracts
+import curriculum_package_v15_contracts as v15_contracts
 from legacy_composition_view import catalog_learning_unit_refusal, has_extension_declarations, unsupported_view_format
 from curriculum_assessment_materials import validate_static_assessment_svg
 from prerequisite_reduction_semantic_kind import (
@@ -1717,10 +1718,10 @@ def validate_schema_registry_coverage(
     if registry.value.get("registryId") == "skillpilot-fwu-field-semantics-completion-v1":
         role_schemas.update({role: "completion-artifact" for role in completion_contracts.ROLES.values()})
         runtime_roles.update(completion_contracts.ROLES.values())
-    if registry.value.get("registryId") in (learning_unit_contracts.REGISTRY_ID, v13_contracts.REGISTRY_ID):
+    if registry.value.get("registryId") in (learning_unit_contracts.REGISTRY_ID, v13_contracts.REGISTRY_ID, v15_contracts.REGISTRY_ID):
         role_schemas.update({role: "learning-unit-review" for role in learning_unit_contracts.ROLES.values()})
         runtime_roles.update(learning_unit_contracts.ROLES.values())
-    if registry.value.get("registryId") == v13_contracts.REGISTRY_ID:
+    if registry.value.get("registryId") in (v13_contracts.REGISTRY_ID, v15_contracts.REGISTRY_ID):
         role_schemas["composition-view"] = "composition-view-partial-order"
     for role, schema_name in role_schemas.items():
         if role not in runtime_roles:
@@ -1730,12 +1731,12 @@ def validate_schema_registry_coverage(
             paths = {(field,) for field in schemas[schema_name]["properties"]}
         else:
             schema = schemas[schema_name]
-            if schema.get("$id") in (completion_contracts.CATALOG_SCHEMA_ID, learning_unit_contracts.CATALOG_SCHEMA_ID, v13_contracts.CATALOG_SCHEMA_ID):
+            if schema.get("$id") in (completion_contracts.CATALOG_SCHEMA_ID, learning_unit_contracts.CATALOG_SCHEMA_ID, v13_contracts.CATALOG_SCHEMA_ID, v15_contracts.CATALOG_SCHEMA_ID):
                 schema = completion_artifacts.schema_for_coverage(REPO_ROOT, schema)
             paths = schema_field_paths(schema)
             if schema.get("$id") == completion_contracts.CATALOG_SCHEMA_ID:
                 paths.add(("completionArtifacts", "*"))
-            if schema.get("$id") in (learning_unit_contracts.CATALOG_SCHEMA_ID, v13_contracts.CATALOG_SCHEMA_ID):
+            if schema.get("$id") in (learning_unit_contracts.CATALOG_SCHEMA_ID, v13_contracts.CATALOG_SCHEMA_ID, v15_contracts.CATALOG_SCHEMA_ID):
                 paths.add(("learningUnitReviews", "*"))
         require(paths, f"No reachable fields found in {schema_name}")
         paths_by_role[role] = paths
@@ -1894,7 +1895,9 @@ def load_trusted_context(profile_path: Path) -> TrustedContext:
     require(isinstance(profile, dict), "Build profile must be an object")
     completion = "completion" in profile
     learning = "learningUnits" in profile
-    material = v13_contracts.is_build_profile(profile)
+    localized = v15_contracts.is_build_profile(profile)
+    material = localized or v13_contracts.is_build_profile(profile)
+    material_contract = v15_contracts if localized else v13_contracts
     schema_files = dict(SCHEMA_FILES)
     if completion:
         schema_files["build-profile"] = CONTRACT_ROOT.parent / "v1.1/release-model-build-profile.schema.json"
@@ -1910,7 +1913,9 @@ def load_trusted_context(profile_path: Path) -> TrustedContext:
         schema_files["composition-view-partial-order"] = REPO_ROOT / v13_contracts.VIEW_SCHEMA_PATH
         for name in ("build-profile", "runtime-catalog", "resource-index"):
             filename = "release-model-build-profile.schema.json" if name == "build-profile" else name + ".schema.json"
-            schema_files[name] = CONTRACT_ROOT.parent / "v1.3" / filename
+            schema_files[name] = CONTRACT_ROOT.parent / ("v" + material_contract.RUNTIME_CONTRACT_VERSION) / filename
+    if localized:
+        schema_files["compiled-landscape"] = CONTRACT_ROOT.parent / "v1.5/compiled-landscape.schema.json"
     schemas: dict[str, dict[str, Any]] = {}
     validators: dict[str, Draft202012Validator] = {}
     for name, path in schema_files.items():
@@ -1931,8 +1936,9 @@ def load_trusted_context(profile_path: Path) -> TrustedContext:
             schema_id = learning_unit_contracts.CATALOG_SCHEMA_ID
         if learning and name == "compiled-landscape":
             schema_id = learning_unit_contracts.LANDSCAPE_SCHEMA_ID
-        if material and name == "runtime-catalog": schema_id = v13_contracts.CATALOG_SCHEMA_ID
-        if material and name == "resource-index": schema_id = v13_contracts.RESOURCE_SCHEMA_ID
+        if material and name == "runtime-catalog": schema_id = material_contract.CATALOG_SCHEMA_ID
+        if material and name == "resource-index": schema_id = material_contract.RESOURCE_SCHEMA_ID
+        if localized and name == "compiled-landscape": schema_id = v15_contracts.LANDSCAPE_SCHEMA_ID
         require(
             schemas[name].get("$id") == schema_id,
             f"Unexpected $id in trusted {name} schema",
@@ -1948,10 +1954,12 @@ def load_trusted_context(profile_path: Path) -> TrustedContext:
         validators["compiled-landscape"] = offline[learning_unit_contracts.LANDSCAPE_SCHEMA_ID]
         validators["learning-unit-review"] = offline[learning_unit_contracts.REVIEW_SCHEMA_ID]
     if material:
-        offline = v13_contracts.validators(REPO_ROOT)
-        for name, schema_id in (("runtime-catalog", v13_contracts.CATALOG_SCHEMA_ID),
-                                ("resource-index", v13_contracts.RESOURCE_SCHEMA_ID),
-                                ("build-profile", v13_contracts.BUILD_PROFILE_SCHEMA_ID)):
+        offline = material_contract.validators(REPO_ROOT)
+        if localized:
+            validators["compiled-landscape"] = offline[v15_contracts.LANDSCAPE_SCHEMA_ID]
+        for name, schema_id in (("runtime-catalog", material_contract.CATALOG_SCHEMA_ID),
+                                ("resource-index", material_contract.RESOURCE_SCHEMA_ID),
+                                ("build-profile", material_contract.BUILD_PROFILE_SCHEMA_ID)):
             validators[name] = offline[schema_id]
     validate_schema(profile, validators["build-profile"], str(profile_path))
 
@@ -3174,7 +3182,14 @@ def build_expected_quality_evidence(
     visual_qa_path = resolve_repo_path(visual_binding["qaPath"])
     visual_qa = load_json(visual_qa_path)
     require(isinstance(visual_qa, dict), "Goal-visualization QA must be an object")
-    classifier.observe("goal-visualization-qa", visual_qa)
+    localized = v15_contracts.is_build_profile(context.profile)
+    observed = visual_qa
+    if localized:
+        # The language discriminator is verified against the actual edition during reconstruction.
+        observed = {**visual_qa, "records": [
+            {field: value for field, value in row.items() if field != "language"} for row in visual_qa["records"]
+        ]}
+    classifier.observe("goal-visualization-qa", observed)
     input_files.append(
         publication_input_record(
             "goal-visualization-qa",
@@ -3192,7 +3207,7 @@ def build_expected_quality_evidence(
     visual_resources: dict[str, Mapping[str, Any]] = {}
     visual_resource_owner_ids: set[str] = set()
     for resource in resources:
-        if resource.get("resourceKind") != "goal-visualization":
+        if resource.get("resourceKind") != "goal-visualization" or resource.get("edition") == "en":
             continue
         goal_id = resource.get("ownerGoalId")
         require(
@@ -3213,6 +3228,8 @@ def build_expected_quality_evidence(
             isinstance(record, dict) and isinstance(record.get("goalId"), str),
             "Malformed goal-visualization QA decision",
         )
+        if localized and record.get("language") == "en":
+            continue
         goal_id = record["goalId"]
         # Independently mirror the release projection: retained decisions for
         # known non-atomic goals are authoring-only, while unknown IDs fail.
@@ -3505,9 +3522,81 @@ def build_expected_publication_evidence(
     }
 
 
+def bind_expected_book_reviews(resources: Sequence[dict[str, Any]], qa: Mapping[str, Any], landscape_id: str) -> None:
+    """Bind the independent goal-book record to the actual bytes of its English edition."""
+    editions = {resource["ownerGoalId"]: resource for resource in resources if resource.get("edition") == "en"}
+    seen: set[str] = set()
+    for row in qa.get("records", []):
+        if "language" not in row:
+            continue
+        owner = row.get("goalId")
+        require(isinstance(owner, str) and row["language"] == "en" and row.get("landscapeId") == landscape_id
+                and owner not in seen, "Unknown or duplicate language edition in the goal-book QA ledger")
+        seen.add(owner)
+        if row.get("visualizationState") == "missing":
+            require(valid_missing_visualization_evidence(row), f"Invalid missing English book image for {owner}")
+            continue
+        require(row.get("visualizationState") == "available" and row.get("missingReason") in (None, "")
+                and re.fullmatch(r"sha256:[0-9a-f]{64}", str(row.get("assetSha256"))),
+                f"Invalid English book image state or digest for {owner}")
+        edition = editions.get(owner)
+        require(edition is not None and row.get("imageUrl") == edition["publicUrl"],
+                f"English book review is not bound to the English image for {owner}")
+        digest = "sha256:" + edition["sha256"]
+        if row.get("assetSha256") != digest:
+            continue
+        require(all(row.get(field) in ("yes", "no") for field in ("humanApproved", "humanIssueIdentified")),
+                f"Malformed goal-book decision for {owner}")
+        edition["goalBookQa"] = {
+            "landscapeId": landscape_id, "goalId": owner, "language": "en", "imageUrl": edition["publicUrl"],
+            "assetSha256": digest, "humanApproved": row["humanApproved"],
+            "humanIssueIdentified": row["humanIssueIdentified"],
+            "sourceRecordSha256": "sha256:" + sha256_bytes(canonical_json_bytes(row)),
+        }
+
+
+def expected_resource_edition(link: Mapping[str, Any], primary: Mapping[str, Any],
+                              public_root: Path, material_urls: set[str]) -> dict[str, Any] | None:
+    """Reconstruct a localized asset from source bytes and its own editorial decision."""
+    if "urlEn" not in link and "reviewStatusEn" not in link:
+        return None
+    url = link.get("urlEn")
+    status = link.get("reviewStatusEn")
+    require(isinstance(url, str) and url != link.get("url") and link.get("resourceType") == "image"
+            and v15_contracts.has_edition_text(status), "Incomplete alternate image declaration")
+    if primary["resourceKind"] == "assessment-material":
+        require(url in material_urls, "English task stimulus has no independently bound material")
+        return None
+    if primary["delivery"] == "external":
+        require(v15_contracts.external_image_url(url),
+                "External alternate image must have an HTTPS URL")
+        return None
+    owner = primary["ownerGoalId"]
+    try:
+        v15_contracts.english_image_edition(owner, dict(link))
+    except ValueError as error:
+        raise ValidationError(str(error)) from error
+    source_path = safe_join(public_root, url[1:])
+    require(source_path.is_file(), f"Missing English goal image: {url}")
+    media_type = image_media_type(source_path)
+    require(media_type == ("image/png" if source_path.suffix == ".png" else "image/jpeg"),
+            f"English goal image bytes do not match the filename: {url}")
+    size, digest = sha256_file(source_path)
+    edition = {field: value for field, value in primary.items() if field not in v15_contracts.LINK_LANGUAGE_FIELDS}
+    for field in v15_contracts.TEXT_FIELDS:
+        translated = link.get(field + "En")
+        if v15_contracts.has_edition_text(translated):
+            edition[field] = translated
+    return {**edition, "edition": "en", "language": "en", "resourceId": primary["resourceId"] + ":en",
+            "publicUrl": url, "artifactPath": url[1:], "reviewStatus": status,
+            "bytes": size, "sha256": digest, "mediaType": media_type}
+
+
 def build_expected_model(context: TrustedContext, release_root: Path) -> dict[str, Any]:
     profile = context.profile
-    material_profile = v13_contracts.is_build_profile(profile)
+    localized = v15_contracts.is_build_profile(profile)
+    material_profile = localized or v13_contracts.is_build_profile(profile)
+    material_contract = v15_contracts if localized else v13_contracts
     package = profile["package"]
     release_id = package["releaseId"]
     package_id = package["packageId"]
@@ -3581,7 +3670,10 @@ def build_expected_model(context: TrustedContext, release_root: Path) -> dict[st
     except learning_units.LearningUnitError as error:
         raise ValidationError(str(error)) from error
     compiled_landscape = copy.deepcopy(contract_source_landscape)
-    if learning_unit_profile:
+    if localized:
+        compiled_landscape["$schema"] = v15_contracts.LANDSCAPE_SCHEMA_ID
+        compiled_landscape["landscapeFormatVersion"] = v15_contracts.RUNTIME_CONTRACT_VERSION
+    elif learning_unit_profile:
         compiled_landscape["$schema"] = learning_unit_contracts.LANDSCAPE_SCHEMA_ID
         compiled_landscape["landscapeFormatVersion"] = learning_unit_contracts.LANDSCAPE_FORMAT_VERSION
     else:
@@ -3894,7 +3986,11 @@ def build_expected_model(context: TrustedContext, release_root: Path) -> dict[st
         ordered_links = list(enumerate(links))
         if material_profile:
             ordered_links = [(index, link) for index, link in ordered_links if link.get("type") != "assessment-material"]
-            ordered_links.extend((item["order"], {**item, "type": "assessment-material", "resourceType": "image",
+            authored_materials = {link["url"]: link for link in links if link.get("type") == "assessment-material"}
+            ordered_links.extend((item["order"], {**item,
+                                                **{field: value for field, value in authored_materials.get(item["url"], {}).items()
+                                                   if localized and field in v15_contracts.LINK_LANGUAGE_FIELDS},
+                                                "type": "assessment-material", "resourceType": "image",
                                                 "lang": item["language"], "_packageResourceId": item["resourceId"]})
                                  for item in materials_by_owner.get(goal["id"], []))
             ordered_links.sort(key=lambda item: item[0])
@@ -4037,6 +4133,22 @@ def build_expected_model(context: TrustedContext, release_root: Path) -> dict[st
                 if raw_link.get("license") is not None:
                     resource["license"] = raw_link["license"]
             resources.append(resource)
+            if localized:
+                for field in v15_contracts.LINK_LANGUAGE_FIELDS:
+                    if field in raw_link:
+                        resource[field] = raw_link[field]
+                edition = expected_resource_edition(raw_link, resource, public_root, set(material_by_url))
+                if edition is not None:
+                    resource["englishResourceId"] = edition["resourceId"]
+                    resources.append(edition)
+                    binary_inputs.append({
+                        "resourceId": edition["resourceId"],
+                        "sourcePath": safe_join(public_root, edition["artifactPath"]).relative_to(REPO_ROOT).as_posix(),
+                        **{field: edition[field] for field in ("artifactPath", "bytes", "sha256")},
+                    })
+    if localized:
+        qa_path = context.publication_profile["qualitySources"]["goalVisualizations"]["qaPath"]
+        bind_expected_book_reviews(resources, load_json(resolve_repo_path(qa_path)), landscape_id)
     resource_ids = [resource["resourceId"] for resource in resources]
     require(len(resource_ids) == len(set(resource_ids)), "Duplicate resource ID")
     embedded_paths = [
@@ -4049,8 +4161,8 @@ def build_expected_model(context: TrustedContext, release_root: Path) -> dict[st
         "Multiple visualization resources claim the same embedded artifact path",
     )
     resource_index = {
-        "$schema": v13_contracts.RESOURCE_SCHEMA_ID if material_profile else SCHEMA_IDS["resource-index"],
-        "indexFormatVersion": "1.3" if material_profile else "1.0",
+        "$schema": material_contract.RESOURCE_SCHEMA_ID if material_profile else SCHEMA_IDS["resource-index"],
+        "indexFormatVersion": material_contract.RUNTIME_CONTRACT_VERSION if material_profile else "1.0",
         "resources": resources,
     }
     validate_schema(
@@ -4160,7 +4272,9 @@ def validate_reference_registry_contract(
 
 def complete_expected_model(context: TrustedContext, model: dict[str, Any]) -> None:
     profile = context.profile
-    material_profile = v13_contracts.is_build_profile(profile)
+    localized = v15_contracts.is_build_profile(profile)
+    material_profile = localized or v13_contracts.is_build_profile(profile)
+    material_contract = v15_contracts if localized else v13_contracts
     package = profile["package"]
     package_id = model["packageId"]
     release_id = model["releaseId"]
@@ -4464,7 +4578,7 @@ def complete_expected_model(context: TrustedContext, model: dict[str, Any]) -> N
 
     resource_id_by_owner_order = {
         (resource["ownerGoalId"], resource["order"]): resource["resourceId"]
-        for resource in resources
+        for resource in resources if "edition" not in resource
     }
     for goal in goals:
         source_key = goal_keys[goal["id"]]
@@ -4575,6 +4689,9 @@ def complete_expected_model(context: TrustedContext, model: dict[str, Any]) -> N
             "resource.owner-goal-id",
             goal_keys[resource["ownerGoalId"]],
         )
+        if localized and "englishResourceId" in resource:
+            hard(resource_keys[resource["resourceId"]], pointer("englishResourceId"),
+                 "resource.english-resource-id", resource_keys[resource["englishResourceId"]])
         if resource["delivery"] == "external":
             soft_uri(
                 resource_keys[resource["resourceId"]],
@@ -4751,6 +4868,7 @@ def complete_expected_model(context: TrustedContext, model: dict[str, Any]) -> N
                 "delivery": resource["delivery"],
                 "runtimeRequired": resource["runtimeRequired"],
                 "mediaType": resource["mediaType"],
+                **({"edition": resource["edition"]} if "edition" in resource else {}),
                 **(
                     {"artifactPath": resource["artifactPath"]}
                     if resource["delivery"] == "embedded"
@@ -4794,10 +4912,12 @@ def complete_expected_model(context: TrustedContext, model: dict[str, Any]) -> N
             for _role, logical_id, path, _document in learning_unit_documents
         ]
     if material_profile:
-        runtime_catalog["$schema"] = v13_contracts.CATALOG_SCHEMA_ID
-        runtime_catalog["catalogVersion"] = v13_contracts.RUNTIME_CONTRACT_VERSION
-        runtime_catalog["runtimeContractVersion"] = v13_contracts.RUNTIME_CONTRACT_VERSION
+        runtime_catalog["$schema"] = material_contract.CATALOG_SCHEMA_ID
+        runtime_catalog["catalogVersion"] = material_contract.RUNTIME_CONTRACT_VERSION
+        runtime_catalog["runtimeContractVersion"] = material_contract.RUNTIME_CONTRACT_VERSION
         runtime_catalog["capabilities"].append(v13_contracts.CAPABILITY)
+    if localized:
+        runtime_catalog["capabilities"].append(v15_contracts.CAPABILITY)
 
     logical_documents: list[tuple[str, str, str, Any]] = [
         ("canonical-landscape", landscape_id, model["landscapePath"], landscape),
@@ -5883,7 +6003,7 @@ def validate_publication_evidence_integrity(
     all_visual_resources = [
         resource
         for resource in model["resources"]
-        if resource["resourceKind"] == "goal-visualization"
+        if resource["resourceKind"] == "goal-visualization" and resource.get("edition") != "en"
     ]
     visual_resource_goal_ids = [
         resource["ownerGoalId"] for resource in all_visual_resources
@@ -6035,7 +6155,7 @@ def validate_cross_document_integrity(
         landscape = documents_by_path[model["landscapePath"]]
         completion_artifacts.validate_package_documents(
             completion_documents, {goal["id"]: goal for goal in landscape["goals"]})
-    if catalog.get("runtimeContractVersion") in (learning_unit_contracts.RUNTIME_CONTRACT_VERSION, v13_contracts.RUNTIME_CONTRACT_VERSION):
+    if catalog.get("runtimeContractVersion") in (learning_unit_contracts.RUNTIME_CONTRACT_VERSION, v13_contracts.RUNTIME_CONTRACT_VERSION, v15_contracts.RUNTIME_CONTRACT_VERSION):
         review_documents = [
             (learning_unit_contracts.REVIEW_ROLE, entry["id"], entry["artifactPath"], documents_by_path[entry["artifactPath"]])
             for entry in catalog.get("learningUnitReviews", [])
