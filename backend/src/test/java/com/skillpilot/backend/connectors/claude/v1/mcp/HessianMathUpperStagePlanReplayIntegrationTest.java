@@ -221,21 +221,30 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91");
         // The course rule of tasks (Product Owner, 5 December 2026): the Grundkurs does not offer the Q4 tasks 1969d4dc,
         // 4c319dfd, 7337049a, 99b3435a, a8525adc, b9a501c4, e45a39e5 and f77b9b40 (each directly requires a goal of the
-        // Leistungskurs only), and the 33 goals that only they brought into the learning basis leave it with them,
-        // among them 8e18154d and, in the E.4 blocks of de-he-sekii-gk, 49f9059a (brought in only by 1969d4dc).
-        // The stored block is unchanged; its reading leaves exactly these entries out, as computed
-        // here independently: 40 of the semester blocks, 2 and 1 of Q4.1 (learner and authored reading), 34 and 30 of
-        // Q4.2 (33 in the learner reading without a duration, where 4c319dfd is an exercise), 2 and 1 of Q4.3, 2 and 8
-        // of the exercises (3 in the learner reading without a duration). The Leistungskurs and both courses read
-        // exactly as before.
+        // Leistungskurs only), and the goals that only they brought into the learning basis leave it with them, among
+        // them, in the E.4 blocks of de-he-sekii-gk, 49f9059a (brought in only by 1969d4dc).
+        // The stored block is unchanged; its reading leaves exactly these entries out, as computed here independently.
+        // The Leistungskurs and both courses read exactly as before.
         var hidden = hiddenByTheHessianGrundkurs(course,
                 com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
         assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
                 .as("the entries the course rule hides").isEqualTo(
                         block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
+        // Until issue #437 (9 December 2026) the Leistungskurs goal 8e18154d was one of these entries, brought in only
+        // by a8525adc. That task no longer requires it, and nothing else brings it into the Grundkurs basis: the course
+        // rule no longer hides it, it is outside the Grundkurs basis altogether. A stored block of the Grundkurs that
+        // captured it reads it away as a goal outside the learning scope within the widest scope of the Land and stage
+        // (7 December 2026); the plan stays valid, as replayHistoricalHessianBlock has asserted.
+        var outsideTheGrundkurs = course.equals("GK")
+                ? java.util.Set.of("8e18154d-41d6-592e-ba98-537edad338e8") : java.util.Set.<String>of();
+        if (outsideTheGrundkurs.stream().anyMatch(block.atomicGoalIds()::contains)) {
+            assertThat(goalsOutsideLearningScope(MATH)).containsAll(outsideTheGrundkurs);
+        }
+        var leftOut = new java.util.TreeSet<>(hidden);
+        leftOut.addAll(outsideTheGrundkurs);
         // A stored block keeps every goal it captured; a new selection of the same focus differs exactly by the goals
-        // the cut moved out of it or into it and, in the Grundkurs, by the entries the course rule hides. There the
-        // moved goal 8e18154d is hidden, so a new Q4.2 or Q4.3 selection of the Grundkurs shows its move no longer.
+        // the cut moved out of it or into it and, in the Grundkurs, by the entries left out there. The moved goal
+        // 8e18154d is one of them, so a new Q4.2 or Q4.3 selection of the Grundkurs shows its move no longer.
         var moved = mathQ4MovedGoals(stage, course, section);
         var fresh = freshLearningPlanSelection(section, block);
         assertThat(moved.getKey()).allMatch(block.atomicGoalIds()::contains);
@@ -243,7 +252,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var expected = new java.util.LinkedHashSet<>(block.atomicGoalIds());
         expected.removeAll(moved.getKey());
         expected.addAll(moved.getValue());
-        expected.removeAll(hidden);
+        expected.removeAll(leftOut);
         assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
         String target = capture.required("target").asText();
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
@@ -251,7 +260,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             // Grundkurs, in all four configurations: the target of the semester (learner and authored reading) and of
             // the exercises (learner and authored reading) is 7337049a, which directly requires d0475ed5 of the
             // Leistungskurs only.
-            var left = block.atomicGoalIds().stream().filter(id -> !hidden.contains(id)).distinct().toList();
+            var left = block.atomicGoalIds().stream().filter(id -> !leftOut.contains(id)).distinct().toList();
             if (left.isEmpty()) {
                 // The learner reading of the exercises in the three cross-stage views (7337049a, e45a39e5 and without a
                 // duration 4c319dfd): nothing of the block is left, so the plan is not evaluable (outdated, ordinary
@@ -271,12 +280,12 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             assertThat(next).isNotNull();
             assertContinuationBeyondTheBlock(block, target, next.goalId(), today);
             assertThat(historicalTargetLeftTheCourse(MATH, target, today)).isTrue();
-            assertHistoricalPlanProgress(MATH, block, target, hidden, today);
+            assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
             return;
         }
         var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
-        assertHistoricalPlanProgress(MATH, block, target, hidden, today);
+        assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
         assertHistoricalHessianResume(offered, today);
     }
 

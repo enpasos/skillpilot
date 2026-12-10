@@ -56,6 +56,8 @@ V13_MQ4_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-mq4-2026
 V13_MS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-ms-20261205.review.json")
 V13_MA_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-ma-20261207.review.json")
 V13_CASE9_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-case9-20261208.review.json")
+V13_LK_B1_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-lk-b1-20261209.review.json")
+V13_437_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-437-20261209.review.json")
 V13_ACTIVE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-extremum-20261209.review.json")
 V13_SCHEMA = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_V2 = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review-v2.schema.json"
@@ -2644,6 +2646,8 @@ def main() -> int:
         V13_MS_LEDGER.resolve(),
         V13_MA_LEDGER.resolve(),
         V13_CASE9_LEDGER.resolve(),
+        V13_LK_B1_LEDGER.resolve(),
+        V13_437_LEDGER.resolve(),
     }:
         parser.error("The historical runtime 1.3 ledger is retained by sealed evidence; generate a separate candidate with explicit --ledger")
     if args.runtime_v13_candidate:
@@ -2699,7 +2703,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v13_candidate:
-                previous = read_json(V13_CASE9_LEDGER)
+                previous = read_json(V13_437_LEDGER)
             review = build_review(source, previous)
             diagnostics = validate_review(review, source, schema)
             if diagnostics:

@@ -13,6 +13,11 @@ In voice mode, the coach now also shows each formula it uses in the chat as
 set mathematics. A system of equations or a calculation in several steps
 appears line by line.
 
+When an orientation opens a subject, a course or a unit, the coach presents
+what it shows as the topic areas of that part. You learn all of them, and the
+coach no longer calls them paths. An interest you name starts the
+conversation; it is no choice of a direction and is not saved.
+
 For reviewers, the sixteen tool descriptions now explain what each tool
 reads or changes. Eight tools that can replace or reset saved state carry
 the destructive hint. The package lists the issuer's OAuth authorization

@@ -387,7 +387,7 @@ const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
 const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
 // The split-layout and stage-placement decisions replay the exact predecessor
-// graph. Replay the extremum package 1, case-9, MA, H6, H5, H3 and H2 amendments only on this working copy. The final
+// graph. Replay the extremum package 1, #437, LK B1, case-9, MA, H6, H5, H3 and H2 amendments only on this working copy. The final
 // normalizer and compiler still consume the live catalog and its requirements.
 const hesseRequiresReview = readJson<{
   oldSha256WithoutLearningUnitLayer: string
@@ -445,10 +445,40 @@ const normalFormReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/mathematics-normal-form-case-9-2026-12-08/mathematik-katalogaenderung.actual.json',
 ))
+// LK B1 (9 December 2026): the Leistungskurs Abitur proposal task 68a262fc requires again the two goals it examines
+// completely (164921f6, e9114fc2) and credits five goals, as before rule R7 of package MA; only its requires and
+// examData.coveredGoalIds changed.
+const lkB1EdgesReview = readJson<{
+  currentCatalogSha256WithoutLearningUnits: string
+  previousCatalogSha256WithoutLearningUnits: string
+  changes: Array<{
+    goalId: string
+    previous: { requires: string[]; coveredGoalIds: string[] | null }
+    current: { requires: string[]; coveredGoalIds: string[] | null }
+  }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/mathematics-lk-b1-edges-2026-12-09/mathematik-katalogaenderung.actual.json',
+))
+// Issue #437 (9 December 2026), variant A4: 13 tasks no longer require and credit 18 goals that none of their
+// parts examines, and no replacement edge is added; 61 such edges stay until their goals have tasks of their own,
+// the views a reviewed repair or stored plans a decision. Only requires and examData.coveredGoalIds changed. Its
+// predecessor is the catalog with LK B1.
+const taskEdgesReview = readJson<{
+  currentCatalogSha256WithoutLearningUnits: string
+  previousCatalogSha256WithoutLearningUnits: string
+  changes: Array<{
+    goalId: string
+    previous: { requires: string[]; coveredGoalIds: string[] | null }
+    current: { requires: string[]; coveredGoalIds: string[] | null }
+  }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/mathematics-task-edges-437-2026-12-09/mathematik-katalogaenderung.actual.json',
+))
 // Extremum package 1 (9 December 2026): the new goal d2b8f4e7 (local maximum and minimum points with the second
 // derivative), which requires 350fc8b1, and its own exam 65cfab82 stand in cluster 38234acf; d5feba00 requires
 // d2b8f4e7 beside b3604df4 and has a new image, and b3604df4 and 7feaaebd are unchanged. Replay removes the two goals
-// and restores the fields (the contains of 38234acf, the requires and resourceLinks of d5feba00).
+// and restores the fields (the contains of 38234acf, the requires and resourceLinks of d5feba00). Its predecessor is
+// the catalog with #437.
 type ExtremumReviewedFields = Partial<Pick<LearningGoal,
   'requires' | 'contains' | 'resourceLinks' | 'titleEn' | 'description' | 'descriptionEn'>>
 const extremumReview = readJson<{
@@ -460,7 +490,8 @@ const extremumReview = readJson<{
   'curricula/DE/Gymnasium/quality/learning-units/math-extremum-second-derivative-20261209-v1/mathematik-katalogaenderung.actual.json',
 ))
 if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== extremumReview.currentCatalogSha256WithoutLearningUnits
-  || extremumReview.previousCatalogSha256WithoutLearningUnits !== normalFormReview.currentCatalogSha256WithoutLearningUnits) {
+  || extremumReview.previousCatalogSha256WithoutLearningUnits
+    !== taskEdgesReview.currentCatalogSha256WithoutLearningUnits) {
   throw new Error('Current Mathematics catalog differs from the reviewed extremum package 1')
 }
 const extremumAddedIds = new Set(extremumReview.addedGoals.map(goal => goal.goalId))
@@ -479,10 +510,41 @@ for (const change of extremumReview.changes) {
   Object.assign(goal, change.previous)
 }
 if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+  !== taskEdgesReview.currentCatalogSha256WithoutLearningUnits
+  || taskEdgesReview.previousCatalogSha256WithoutLearningUnits
+    !== lkB1EdgesReview.currentCatalogSha256WithoutLearningUnits) {
+  throw new Error('Extremum package 1 amendment did not replay the reviewed task edges of issue #437')
+}
+for (const change of taskEdgesReview.changes) {
+  const goal = predecessorGoals.get(change.goalId)
+  if (!goal?.examData || JSON.stringify(goal.requires) !== JSON.stringify(change.current.requires)
+    || JSON.stringify(goal.examData.coveredGoalIds ?? null) !== JSON.stringify(change.current.coveredGoalIds)) {
+    throw new Error(`Changed issue-437 task-edge review for ${change.goalId}`)
+  }
+  goal.requires = change.previous.requires
+  if (change.previous.coveredGoalIds === null) delete goal.examData.coveredGoalIds
+  else goal.examData.coveredGoalIds = change.previous.coveredGoalIds
+}
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+  !== lkB1EdgesReview.currentCatalogSha256WithoutLearningUnits
+  || lkB1EdgesReview.previousCatalogSha256WithoutLearningUnits !== normalFormReview.currentCatalogSha256WithoutLearningUnits) {
+  throw new Error('Issue-437 amendment did not replay the reviewed edges of LK B1')
+}
+for (const change of lkB1EdgesReview.changes) {
+  const goal = predecessorGoals.get(change.goalId)
+  if (!goal?.examData || JSON.stringify(goal.requires) !== JSON.stringify(change.current.requires)
+    || JSON.stringify(goal.examData.coveredGoalIds ?? null) !== JSON.stringify(change.current.coveredGoalIds)) {
+    throw new Error(`Changed LK B1 edge review for ${change.goalId}`)
+  }
+  goal.requires = change.previous.requires
+  if (change.previous.coveredGoalIds === null) delete goal.examData.coveredGoalIds
+  else goal.examData.coveredGoalIds = change.previous.coveredGoalIds
+}
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
   !== normalFormReview.currentCatalogSha256WithoutLearningUnits
   || normalFormReview.previousCatalogSha256WithoutLearningUnits
     !== abiturPrerequisitesReview.currentCatalogSha256WithoutLearningUnits) {
-  throw new Error('Current Mathematics catalog differs from the reviewed normal-form prerequisites of case 9')
+  throw new Error('LK B1 amendment did not replay the reviewed normal-form prerequisites of case 9')
 }
 for (const change of normalFormReview.changes) {
   const goal = predecessorGoals.get(change.goalId)

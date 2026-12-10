@@ -498,7 +498,8 @@ for (const profile of ['gk', 'lk'] as const) {
     }
     const own: Record<string, string[]> = {
       'physics-q3-electromagnetic-light': ['7e2017d0-e76e-559c-bace-d5d7809a241f'],
-      'physics-q3-light-interference': ['caf8fc1e-83d5-5aaf-8863-0f7d4948ace5', '90f8f0dc-d919-54a2-a487-93547706e40e', ...(profile === 'lk' ? ['e1abfda1-f1c4-5b32-a6bd-da605698bf73'] : ['36d5b915-1cb8-5a05-b64a-5f9497a33d1f'])],
+      // KK3 (a): the own Leistungskurs task 28c24066 examines only c71315c1 and moves to the end of its child.
+      'physics-q3-light-interference': ['caf8fc1e-83d5-5aaf-8863-0f7d4948ace5', '90f8f0dc-d919-54a2-a487-93547706e40e', ...(profile === 'lk' ? ['e1abfda1-f1c4-5b32-a6bd-da605698bf73', '28c24066-77e9-5e41-8aee-5b6d4b67cb05'] : ['36d5b915-1cb8-5a05-b64a-5f9497a33d1f'])],
       'physics-q3-optical-applications': [],
       'he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e': ['22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'],
       'physics-q3-bohr-energy-levels': ['d0eb16e9-9a52-5237-baca-ad5a14a4c59b'],
@@ -737,7 +738,9 @@ for (const stem of ['gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'sekii-gk', 
 // curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/README.md). A task requires
 // only goals it examines completely; one that examines none keeps only the opening and credits nothing, and so does one
 // that these edges would place before content it needs in any view that holds it (R7: GK A1, GK B2, GK C1, LK A1, LK A3,
-// LK A5, LK B1, LK C1).
+// LK A5, LK C1). LK B1 has its two edges and five credits back since 9 December 2026: its sample solution differentiates
+// only e^(±0.02x) and e^(±ax), the case of d0a9e407 that lies before it in every view, not the Leistungskurs chain rule
+// ae5010cc (curricula/DE/Gymnasium/quality/learning-units/mathematics-lk-b1-edges-2026-12-09/README.md).
 {
   const math = landscapes.find(landscape => landscape.landscapeId === '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced')!
   const mathGoals = new Map(math.goals.map(goal => [goal.id, goal]))
@@ -788,8 +791,8 @@ for (const stem of ['gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'sekii-gk', 
       ['edaf0bb4-e12e-5a6c-b484-91124ba209f3']],
     '0c36723f-0de5-5bdb-8f07-3e67405c855e': ['LK A10', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
       []],
-    '68a262fc-43f4-5d23-af30-853870bfd45b': ['LK B1', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
-      []],
+    '68a262fc-43f4-5d23-af30-853870bfd45b': ['LK B1', ['164921f6-3bf7-5efc-a438-ea4759dca9ef', 'e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd'],
+      ['164921f6-3bf7-5efc-a438-ea4759dca9ef', 'e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd', 'c65ecabf-d00b-4e2d-99ae-b64692325ffb', 'e7350739-c89f-5c7b-b4d1-717d6a767298', 'e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c']],
     '5d3fd2c4-7c7e-569e-ae02-75486573f3cc': ['LK B2', ['49f9059a-876c-5051-8146-d008b5cc691c', '6ca8ad6b-a770-5d5e-9f91-7211c54c45b0', '647888d2-8e23-52b2-a2ec-fad3f31cb1a6'],
       ['49f9059a-876c-5051-8146-d008b5cc691c', '6ca8ad6b-a770-5d5e-9f91-7211c54c45b0', '647888d2-8e23-52b2-a2ec-fad3f31cb1a6', '7feaaebd-cc8d-522b-8b3a-ea22675c65dd', '993a14e8-60f0-5764-9340-b2447a5fa84b']],
     '000b2764-c5d9-5521-b39e-fc15a4aa72e2': ['LK C1', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
@@ -842,16 +845,18 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
         '56fba457-ab98-5b96-963e-ec284458c17f', '58d2f963-4fb9-550d-a832-f5ac60808900',
       ], view.viewId)
 
-      // The growth assessment spans two Q1.3 children. The integral assessment closes just the first child.
-      // It requires the Leistungskurs goals e7350739 and df7338ef: since the course rule of 5 December 2026 the
-      // Grundkurs does not offer it (before, it moved there too and examined neither).
+      // Since issue #437 (9 December 2026) the growth assessment no longer requires the unexamined e7350739 and
+      // 93fcf49d: what it examines lies in the Q1.3 child on growth and decay, so it moves to the end of that child
+      // instead of spanning two Q1.3 children. The integral assessment closes just the first Q1.3 child. The growth
+      // assessment requires the Leistungskurs goal df7338ef: since the course rule of 5 December 2026 the Grundkurs
+      // does not offer it.
       const growth = learner.taskPlacement!.tasks.get('5886c6e8-2bea-5401-a834-9bd621b04bda')
       if (view.scope.courseProfile === 'LK') {
         assert(growth, view.viewId)
-        assert.deepEqual([growth.rule, growth.unitId], ['moves', 'he-upper-1-q1-3'], view.viewId)
-        for (const id of ['e7350739-c89f-5c7b-b4d1-717d6a767298', 'df7338ef-65ba-5ece-8aec-7f520dfe5710']) {
-          assert(growth.examinedGoalIds.includes(id), view.viewId)
-        }
+        assert.deepEqual([growth.rule, growth.sectionId, growth.unitId],
+          ['moves', 'he-upper-1-exercises', 'he-upper-1-q1-3-growth-decay'], view.viewId)
+        assert(growth.examinedGoalIds.includes('df7338ef-65ba-5ece-8aec-7f520dfe5710'), view.viewId)
+        assert(!growth.examinedGoalIds.includes('e7350739-c89f-5c7b-b4d1-717d6a767298'), view.viewId)
       } else assert.equal(growth, undefined, view.viewId)
       assert.equal(learner.taskPlacement!.tasks.get('2a371566-b59c-5e32-98b4-c2e41e2b7280')?.unitId,
         'he-upper-1-q1-3-integral-function', view.viewId)
@@ -865,8 +870,10 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
         return place ? [place.rule, place.unitId] : null
       }
       const lkOnly = (unitId: string) => lk ? ['moves', unitId] : null
-      // The Leistungskurs task of Q2.1 examines goals of three of its children and now closes Q2.1, not all of Q2.
-      assert.deepEqual(q2('bd2c5e29-31c6-58bf-9858-d08e9c8a32ad'), lkOnly('he-upper-2-q2-1'), view.viewId)
+      // The Leistungskurs task of Q2.1 examined goals of three of its children and closed Q2.1. Since issue #437
+      // (9 December 2026) it no longer requires the unexamined 6517427b and 91311908 and examines only the
+      // compositions of its child on parameters and compositions, at whose end it now stands.
+      assert.deepEqual(q2('bd2c5e29-31c6-58bf-9858-d08e9c8a32ad'), lkOnly('he-upper-2-q2-1-parameters-compositions'), view.viewId)
       assert.deepEqual(q2('e457af0b-e87f-5d61-9177-41daa6361dd3'), lkOnly('he-upper-2-q2-1-parameters-compositions'), view.viewId)
       for (const taskId of ['be48054d-48f7-54c0-8248-d0a462ad6dc9', 'e98672c6-871a-5d0b-889c-5afc51040f0d']) {
         assert.deepEqual(q2(taskId), lkOnly('he-upper-2-q2-2-vectors-dot-product'), view.viewId)
@@ -929,7 +936,9 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       assert.deepEqual(q4('74e9a588-cd05-5007-a715-f360fdea9989'), lk ? moves('he-upper-4-q4-1-calculus') : null, view.viewId)
       const lkOnlyQ4 = (place: string[]) => lk ? place : null
       assert.deepEqual(q4('1969d4dc-2ba6-5c26-ad7c-6e0114ab1fdf'), lkOnlyQ4(closes('sek2-lk')), view.viewId)
-      assert.deepEqual(q4('a8525adc-fad3-53f5-953f-213bd37b09e8'), lkOnlyQ4(moves('he-upper-4-q4-3')), view.viewId)
+      // Since issue #437 the complex-number task no longer requires the roots of unity 8e18154d and closes the
+      // Q4.3 child of forms, arithmetic and equations.
+      assert.deepEqual(q4('a8525adc-fad3-53f5-953f-213bd37b09e8'), lkOnlyQ4(moves('he-upper-4-q4-3-forms-arithmetic-equations')), view.viewId)
       assert.deepEqual(q4('1ff9d055-70cd-52d7-98b1-4338bc1ee59a'), lk ? moves('he-upper-4-q4-3-further-topics') : null, view.viewId)
       assert.deepEqual(q4('99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd'), lkOnlyQ4(moves('he-upper-4-q4-2-problem-solving')), view.viewId)
       assert.deepEqual(q4('0c44524c-f617-5076-8acf-729cd5515c14'), moves('he-upper-4-q4-2-modelling'), view.viewId)

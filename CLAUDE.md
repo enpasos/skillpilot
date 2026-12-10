@@ -645,12 +645,15 @@ version 3 (`catalogs`, `staysExaminingNothing`). The backend half is built:
 card scope, coach; a cluster's containment is read in that tree, so a cluster
 left without a goal selects nothing new, is never offered and a stored focus
 on it reads as the nearest shown cluster above), and app and backend count the same in every
-subject (934 units, of 1,059 tasks 32 stay, 199 close the unit above, 810
-move, 18 examine nothing; since 7 December 2026 10 of the 27 Hessian
-Mathematics Abitur tasks require the goals they examine completely, the other
-seventeen keep only the opening: nine examine no goal completely, and eight
-would otherwise land before content they need in a view that holds them;
-since #428 of 8 December 2026 one Physics task moves instead of closing).
+subject (934 units, of 1,060 tasks 32 stay, 198 close the unit above, 813
+move, 17 examine nothing; since 7 December 2026 the Hessian Mathematics Abitur
+tasks require only goals they examine completely, since 9 December 2026 11 of
+the 27 (LK B1 has its edges back), the other sixteen keep only the opening:
+nine examine no goal completely, and seven would otherwise land before content
+they need in a view that holds them; since #428 of 8 December 2026 one Physics
+task moves instead of closing, since KK3 a (#450) of 9 December 2026 the
+new Physics Leistungskurs task `28c24066` moves as well, and since #437 of
+9 December 2026 one Mathematics task moves instead of closing).
 Fixture:
 `contracts/composition-view/v1.4/examples/catalog-units`,
 asserted by both. See the decision at the top of `AGENTS.md`.
@@ -954,6 +957,18 @@ node --test scripts/claude_coach_web_e2e.test.mjs && node scripts/claude_coach_w
 node scripts/claude_coach_web_e2e.mjs run          # needs the one-time setup on Windows and a person at the computer
 # While a run is in progress nobody deploys, switches the checkout's branch or changes
 # the files the run binds; its agent says "deploy ok" at the end (AGENTS.md §9).
+
+# ChatGPT submission: the review samples and the eight portal cases against production, the cases with a
+# real model through the Codex CLI (synthetic sample learners, deleted again; shows nothing visible; needs
+# the CLI's one-time OAuth sign-in by the Product Owner). See docs/qa-ci/openai-portal-cases-on-production.md
+npm --prefix app run check:openai-review-samples -- https://skillpilot.com    # no model, no sign-in
+npm --prefix app run run:openai-portal-cases -- https://skillpilot.com tmp/openai-submission/skillpilot-coach-<version>-submission.zip
+
+# After a change of the ChatGPT skill, coaching policy, server instructions or coach context: the learner
+# journeys of the ZIP against a local backend, as CI runs them. A plain Gradle run of
+# OpenAiDeCoachEndToEndIntegrationTest skips the learner turn (no SKILLPILOT_OPENAI_TEST_ZIP) and passes
+# where CI fails; the turn's request is bounded at 200,000 bytes (181,692 on 9 December 2026).
+scripts/test_openai_learner_journeys.sh tmp/openai-submission/skillpilot-coach-<version>-submission.zip
 ```
 
 Commits follow Conventional Commits where a scope is meaningful
@@ -1163,7 +1178,11 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   a direct exam in progress in a ChatGPT session. A positive portal case is
   what a reviewer really gets: a starting state as the ordinary start leaves
   it, each named goal offered at that moment, and a real-catalog test that
-  starts the ordinary way and makes the same tool calls. He approved the
+  starts the ordinary way and makes the same tool calls. A message that
+  shall only close a goal says so, because a plain "weiter" also starts the
+  offered next goal (message 4 of P3, changed with his approval on
+  9 December 2026), and a model replay that stands for a client runs at that
+  client's reasoning effort (`COACH_REASONING_EFFORT`). He approved the
   listing and picker texts, the eight portal cases and the privacy and terms
   wording on 8 December 2026. Of that wording the directory sentences wait
   for the day OpenAI publishes the plugin
@@ -1175,8 +1194,8 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   nothing in the Claude lane changes while Anthropic reviews, so it is built
   for Claude and Gemini after Anthropic's decision and the sentences go
   online with it. A statement about all coaches is checked in every lane
-  before it is published. Reviewer access is built, and neither deployed nor
-  configured: a review login on skillpilot.com in its small form (page
+  before it is published. Reviewer access is built, deployed, and configured on
+  production since 9 December 2026: a review login on skillpilot.com in its small form (page
   `/review`; the server checks username and password, which the Product Owner
   sets with `scripts/review_login.py` and no agent sees; the page prepares a
   fresh sample learner in the reviewer's browser with first-party calls from
@@ -1216,8 +1235,9 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   spoken conversation, that the cards are used on the screen and that the
   learner turns voice off for the practice, and the FAQ carries the same
   advice. Practice during voice is not solved; cards by conversation in voice
-  are proposed and not decided. See §7.2 of `AGENTS.md` and
-  `ai/openai app/README.md`.
+  are proposed and not decided. A formula on a card cuts its vertical
+  overflow since that day (no small scroll bar beside it). See §7.2 of
+  `AGENTS.md` and `ai/openai app/README.md`.
 - **A formula stays readable in a spoken conversation (Product Owner,
   9 December 2026)**: as soon as the coach uses a formula in voice mode it
   also stands in the chat as set mathematics (a short one inside a sentence, a
@@ -1229,6 +1249,25 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   it can write into the chat, so speech alone shows words (read from the
   client's code). Claude follows after Anthropic's decision. Open: his run in
   voice mode. See the decision at the top of `AGENTS.md`.
+- **An orientation shows what a unit is about and fixes no direction
+  (Product Owner, 9 December 2026)**: an orientation goal conveys what the
+  part of the curriculum it opens is about and what that is good for, and it
+  sparks interest; it never gives the impression that the learner picks a
+  direction that is then pursued for good. The entries of the outlook
+  (`paths` in the data) are topic areas ("Themenbereiche") that are all
+  learned: the coach never calls them paths, routes or directions toward the
+  learner and never says that a choice or direction was saved. Only the
+  completion is stored; in the ChatGPT lane the `pathId` still starts the
+  first offered goal of that entry once, where the learner chooses the next
+  goal. One source, `ai/OrientationPurposeGuidance`. The ChatGPT lane states
+  it in every orientation context, in the completion result, in the server
+  instructions and in the skill of plugin 1.2.3 (new submission ZIP). The
+  Claude lane states it in the orientation context only
+  (`orientationOutlook.instruction`), a tool result that changes no tool
+  definition, server instruction or contract fingerprint; its server
+  instructions and skill follow with Claude plugin 1.2.3. Open: his look at
+  an orientation in both clients after the deployment. See the decision at
+  the top of `AGENTS.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach

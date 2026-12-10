@@ -29,7 +29,7 @@ Prüf-Login auf skillpilot.com in der kleinen Form. Der Server prüft
 Benutzername und Passwort, die Seite bereitet für den gewählten Fall im
 Browser der prüfenden Person eine frische Beispiel-Lernperson vor, mit den
 eigenen Aufrufen der Web-App, und die prüfende Person wählt **Lernen starten**
-selbst. Der Zugang ist lokal implementiert. Die Einrichtung und Prüfung auf dem Produktionsserver stehen aus. Er hat außerdem auf der
+selbst. Der Zugang war an diesem Tag lokal implementiert; die Einrichtung auf dem Produktionsserver folgte am 9. Dezember 2026 (unten). Er hat außerdem auf der
 OpenAI-Plattform nachgesehen und berichtet, was sie zeigt: Die
 Unternehmensverifizierung der Organisation ist bestätigt, der Entwurf nennt
 als Entwickler „enpasos GmbH“, und das eine Projekt der Organisation hat
@@ -41,6 +41,98 @@ Paket nennt keine Länderliste. Die Produktion läuft seit dem Nachmittag
 dieses Tages auf Commit `cdad75d6851c` (gelesen aus
 `https://skillpilot.com/version.json`). Er enthält das Backend für 1.2.3 und
 noch nicht das Prüf-Login.
+
+Am 9. Dezember 2026 hat der Product Owner den Prüfzugang auf dem
+Produktionsserver eingerichtet, der auf Commit `3afb98816b6a` lief: Das
+Betriebsprogramm gab `configured` aus, und nach dem Neustart lautete der von
+außen gelesene Status `on`. Seine Anmeldeprüfung mit den Zugangsdaten
+(`verify openai`) ist hier nicht festgehalten. Am selben Tag liefen zwei
+automatische Prüfungen gegen die Produktion, mit synthetischen
+Beispiel-Lernpersonen, die wieder gelöscht wurden
+([OpenAI-Portalfälle auf der Produktion](../qa-ci/openai-portal-cases-on-production.md)).
+Die eigene Beispiel-Logik der Prüfseite hat die Beispiele für P1 bis P5
+vorbereitet, wiederholt, erneuert und gelöscht. Danach hat ein echtes Modell
+die acht Portalfälle über die Codex CLI durchgespielt, mit den
+Coach-Anweisungen des Einreichungs-ZIP (SHA-256
+`92695ee709306def5326eb8989937710e0148a8b4332a33d4022f6d3b328687d`), und in
+jedem Fall die Werkzeugaufrufe der Falldatei in deren Reihenfolge gemacht.
+Das ist ein Modell-Replay (Ebene 3 in Abschnitt 6): Es zeigt nichts
+Sichtbares, überspringt die Kartenbewertung in P3 und installiert kein
+Plugin; die Abnahme im echten ChatGPT-Client bleibt offen.
+
+Bei seiner Prüfung von P2 im ChatGPT-Client fand der Product Owner an diesem
+Tag das Lernbild in Ordnung, und er sah, dass der Coach den Ausblick der
+Orientierung als Lernpfade zur Auswahl vorstellte. Er entschied, dass eine
+Orientierung zeigt, worum es in einer Einheit geht, und keine Richtung
+festlegt (Entscheidung am Anfang von `AGENTS.md`). Mit dieser Regel haben
+sich der Skill und die Coaching-Regeln des Kandidaten geändert, das
+Einreichungs-ZIP ist deshalb ein neues, SHA-256
+`c1724de7f14fcf454b399b482c46ff0d02f8897f4507b0779397f97be026e2d4`. Die
+Paketprüfungen sind darauf erneut gelaufen. Die acht Portalfälle des
+Vormittags wurden mit dem vorherigen ZIP gespielt. Mit dem neuen ZIP hat ein
+echtes Modell am selben Tag P1 und P2 über die Codex CLI gegen die Produktion
+gespielt, auf der noch das vorherige Backend lief: Beide bestanden mit den
+Werkzeugaufrufen der Falldatei, und in P2 schrieb der Coach „Drei spannende
+Themenbereiche erwarten dich“. Alle acht werden erneut gespielt, sobald auf der Produktion
+das Backend mit demselben Wortlaut läuft.
+
+Am Abend hat der Product Owner P3 im ChatGPT-Desktop-Client gegen die
+Produktion gespielt (sein Bericht mit Bildschirmfotos und eingefügtem Text,
+seine Beobachtung und kein aufgezeichneter Nachweis). Im Client war das
+Plugin 1.2.2 aus dem Git-Marketplace installiert, der Lauf ist deshalb keine
+Host-Abnahme von 1.2.3. Die Lernkarte erschien als Komponente mit „Im Blick
+behalten“, die Rückseite zeigte gesetzte Formeln, seine Bewertung „Gewusst“
+wurde übernommen („Heute noch: 0 von 1“), und die Kartenprüfung wurde nach
+seiner Abschlussnachricht gespeichert. Er hat zwei Punkte gemeldet, beide
+sind im Kandidaten korrigiert:
+
+- Auf Nachricht 4 des Falls, „Danke, ich habe keine Fragen mehr. Weiter
+  bitte.“, hat der Coach den Einstieg gespeichert und sofort das angebotene
+  nächste Lernziel mit einer eigenen Aufgabe begonnen, wie es die Regel für
+  ein bloßes „weiter“ vorsieht. Der Fall erwartet an dieser Nachricht nur
+  den Abschluss des Einstiegs. Er hat die neue Nachricht „Danke, ich habe
+  keine Fragen mehr. Bitte schließe den Einstieg ab.“ freigegeben. Der
+  Falltext gehört zum Manifest im ZIP, das ZIP ist deshalb ein neues, SHA-256
+  `2c55fa8d9aff4d3a8d974027f24622e46c829eef80f668598e7cfdf9f998a08c`. Die
+  Paketprüfungen sind darauf erneut gelaufen. Damit hat ein echtes Modell P3
+  dreimal über die Codex CLI gegen die Produktion gespielt, mit dem
+  Denkaufwand, den sein Client anzeigte (mittel): Jedes Mal bestand dieser
+  Schritt aus dem Lesen des Kontexts und dem Speichern des Abschlusses und
+  aus nichts weiter, und der Fall bestand.
+- Neben einer Formel auf der Karte stand ein kleiner senkrechter Rollbalken.
+  Die Lernkarten-Komponente schneidet den senkrechten Überlauf einer Formel
+  jetzt ab; ein Browser macht aus diesem Überlauf einen Rollbalken, sobald
+  die Formel seitlich rollen darf. Die Karte des Falls wurde vorher und
+  nachher in Chromium mit dem eigenen Renderer und Stil der Komponente
+  dargestellt: Der Rollbalken ist weg, von der Formel ist nichts
+  abgeschnitten, und eine Formel, die breiter ist als die Karte, rollt
+  weiterhin seitlich. Die geänderte Komponente ist eine neue
+  inhaltsadressierte Ressource (`sha256-e964084ba771…`), ihre Vorgängerin wird
+  weiter Byte für Byte ausgeliefert, und der veröffentlichte
+  Vertrags-Fingerabdruck lautet jetzt `130a03a82665…`. Das ZIP enthält weder
+  die Komponente noch den Vertrag und bleibt von dieser Korrektur
+  unverändert. Sein Blick auf die korrigierte Karte im Client folgt nach dem
+  Deployment.
+
+Seit dem späten Abend des 9. Dezember 2026 läuft auf der Produktion Commit
+`5c9616d3043b` (gelesen aus `https://skillpilot.com/version.json`). Er
+enthält die Orientierungsregel, die korrigierte Lernkarte und den geänderten
+Fall. Darauf hat die Beispielprüfung für P1 bis P5 bestanden, und ein echtes
+Modell hat alle acht Fälle über die Codex CLI mit dem oben genannten ZIP und
+mittlerem Denkaufwand gespielt. Sieben bestanden in der Werkzeugreihenfolge
+der Falldatei. In P4 enthielt die erste Belegbestätigung des Modells einen
+falsch abgeschriebenen Wert; zwei Zeichen des einmaligen Belegwerts fehlten.
+Der Server antwortete mit einem Konflikt, der Coach las den Kontext einmal
+neu und bestätigte, und der Fall lief weiter durch die Prüfung, ihre
+Bewertung und das Speichern. Das Werkzeug zählt jeden Aufruf, der nicht
+gelang, und meldete P4 deshalb als nicht bestanden; erneut gespielt bestand
+P4 in der Werkzeugreihenfolge der Falldatei. In P2 schrieb der Coach „In der
+Oberstufe erwarten dich drei spannende Themenbereiche“ und nach dem
+Abschluss, die Orientierung sei abgeschlossen und gespeichert; er nannte
+keinen Pfad, keine Richtung und keine gespeicherte Wahl. Das ist ein
+Modell-Replay und keine Host-Abnahme. Offen: der Blick des Product Owners
+auf eine Orientierung im ChatGPT-Client und in Claude und auf die korrigierte
+Karte.
 
 Aufbewahrung, wie der Server sie am 8. Dezember 2026 zeigte, nach einer nur
 lesenden Ausgabe, die der Product Owner eingefügt hat; das ist seine

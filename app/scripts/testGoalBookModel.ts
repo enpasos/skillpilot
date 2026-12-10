@@ -1158,9 +1158,9 @@ assert.deepEqual(
     '9a0987cd-1e6e-5c09-a602-9fda43b8f655',
     '5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d',
     'a7fb1a7a-8315-5bcb-842e-48293293dfcc',
-    '8e18154d-41d6-592e-ba98-537edad338e8',
   ],
-  'The Q4 complex-number exam retains its six explicitly authored assessment coverage goals',
+  // Since issue #437 (9 December 2026) the exam no longer requires or credits the unexamined Leistungskurs goal 8e18154d.
+  'The Q4 complex-number exam retains its five explicitly authored assessment coverage goals',
 )
 assert.deepEqual(
   complexQ4Assessment.requires,
@@ -1169,9 +1169,8 @@ assert.deepEqual(
     'eda8580e-1f10-5dbd-9aaf-92367f40a6bd',
     '5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d',
     'a7fb1a7a-8315-5bcb-842e-48293293dfcc',
-    '8e18154d-41d6-592e-ba98-537edad338e8',
   ],
-  'The Q4 complex-number exam has five current directly authored preparation goals',
+  'The Q4 complex-number exam has four current directly authored preparation goals',
 )
 // Atomic tail[688] preserves the literal exam -> division -> multiplication
 // preparation witness while assessment coverage remains explicitly authored.

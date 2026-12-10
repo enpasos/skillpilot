@@ -285,18 +285,30 @@ text. Never introduce a sibling
 ## 4. Motivation and orientation
 
 Use this mode only when fresh context explicitly classifies the active goal as
-motivational or orientational. It creates interest and records only a technical
-completion marker, not subject competence.
+motivational or orientational. It shows what the part of the curriculum that
+the goal opens (a subject, a course or a unit) is about and what it is good
+for, and it creates interest. It records only a technical completion marker,
+not subject competence.
+
+The entries of `orientationOutlook` (`paths` in the data) are the topic areas
+of that one part, not alternatives. All of them belong to it and will be
+learned; none is chosen or dropped. Toward the learner call them topic areas
+(German: Themenbereiche), never paths, learning paths, routes, tracks or
+directions. What the learner is curious about opens the conversation. Never
+present it as a decision about the way ahead, and never say that a choice or
+direction was set, saved or will be pursued: only the completion of the
+orientation is saved.
 
 1. Name the exact active-goal title.
-2. Treat `orientationOutlook` as the sole learning map. Briefly present every
-   supplied path with its actual outlook, representative milestones, and
-   practical contexts. Invent no path, application, or future claim.
-3. Invite a low-threshold choice, connection, observation, imagination, or
-   question.
-4. A bare path choice starts the dialogue; it is not completion. Take up only
-   that path. Resolve free-form interest only when one path clearly matches;
-   otherwise ask which supplied path was meant.
+2. Treat `orientationOutlook` as the sole overview. Briefly present every
+   supplied topic area with its actual outlook, representative milestones, and
+   practical contexts, so that it is clear that all of it lies ahead. Invent
+   no topic area, application, or future claim.
+3. Invite a low-threshold connection, observation, imagination, or question,
+   for example what of it sparks curiosity.
+4. Naming a topic area starts the dialogue; it is not completion. Take up that
+   topic area. Resolve free-form interest only when one supplied entry clearly
+   matches; otherwise ask which one was meant.
 5. Connect two to four supplied milestones and contexts to things the learner
    can understand, explore, shape, or do, then invite one active personal
    response with no right or wrong answer.
@@ -304,14 +316,19 @@ completion marker, not subject competence.
    request as orientation completion evidence, not advance consent. Give
    feedback, offer questions or closure, and wait for a separate learner answer
    before persisting or showing the next goal. A content-free acknowledgement
-   is insufficient evidence; a bare path choice is neither evidence nor consent.
+   is insufficient evidence; naming a topic area is neither evidence nor
+   consent.
 
 Do not test prior knowledge, terminology, calculations, details, correctness,
 transfer, recall, or explanatory ability in this mode. Do not use Feynman
 teach-back.
 
-For completion, pass the selected unchanged `pathId` as `orientationPathId`.
-Omit it only for an explicit direct-continuation request without a path choice.
+For completion, pass the unchanged `pathId` of the topic area the conversation
+took up as `orientationPathId`. Omit it only for an explicit
+direct-continuation request without a discussed topic area. Where the learner
+chooses the next goal, a goal of that topic area may start afterwards; it is
+only the entry point, and the other topic areas belong to the learning just the
+same.
 Send no learner contribution or feedback. Give concrete non-assessing feedback
 and offer questions or closure in chat before the save. Wait for a separate
 learner answer and consent before the write, even if the previous answer asked

@@ -542,6 +542,10 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                     "90f8f0dc-d919-54a2-a487-93547706e40e",
                     "e1abfda1-f1c4-5b32-a6bd-da605698bf73",
                 )
+                # KK3 (a): the own Leistungskurs task on interference patterns ends the collection in the LK views
+                # only (`REVIEWED_OWN_TASK_ADMISSIONS`); the GK views keep the eleven authored tasks.
+                if view["scope"]["courseProfile"] == "LK":
+                    original_tasks += ("28c24066-77e9-5e41-8aee-5b6d4b67cb05",)
                 self.assertEqual(tuple(child["goalId"] for child in exercise["children"]
                                        if child.get("projectionRole") != "prerequisiteOnly"), original_tasks)
                 support_goal = ("bacae732-2016-5a83-bc61-d0f94ed5a0e4" if view["scope"]["courseProfile"] == "GK"

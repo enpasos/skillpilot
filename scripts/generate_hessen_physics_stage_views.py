@@ -270,6 +270,50 @@ def structure(identifier, label, children):
     return {"kind": "structure", "id": identifier, "label": label, "children": children}
 
 
+# A reviewed own task becomes a regular target of exactly the views of its courses in which every goal it requires
+# is a regular target; it brings no new competency and no source claim. KK3 (a), decision E4 of 9 December 2026: the
+# Leistungskurs practice task on interference patterns, catalog child of "Übungen Q3" (`b47a2a23`), examines only
+# `c71315c1`. A view that opens the catalog section ("he-physics-topic-…" in Hesse, "physics-open-…" in the national
+# views) takes the task at its end, as its released siblings stand there; any other view takes it at the root, where
+# the Länder replay gives every practice task its place from what it requires and examines.
+REVIEWED_OWN_TASK_ADMISSIONS = {
+    "28c24066-77e9-5e41-8aee-5b6d4b67cb05": {
+        "requires": ["c71315c1-f329-4289-a145-d99819da7bad"],
+        "catalogParentId": "b47a2a23-b56d-5433-9036-075d6bb7c782",
+        "courseProfiles": ["LK"],
+    },
+}
+
+
+def admit_reviewed_own_tasks(view):
+    """Admit each task of `REVIEWED_OWN_TASK_ADMISSIONS` where its contract holds. Idempotent; returns a new view."""
+    view = copy.deepcopy(view)
+    for task_id, binding in REVIEWED_OWN_TASK_ADMISSIONS.items():
+        task = GOALS[task_id]
+        exam = task.get("examData", {})
+        if (task.get("contains") or task.get("requires") != binding["requires"]
+                or exam.get("coveredGoalIds") != binding["requires"] or exam.get("reviewStatus") != "released"
+                or not exam.get("taskContent") or task_id not in GOALS[binding["catalogParentId"]].get("contains", [])
+                or not set(binding["courseProfiles"]) <= set(task.get("tags", []))):
+            raise ValueError("Reviewed own task lost its admission contract: " + task_id)
+        roles = role_atoms(view)
+        if (view["scope"].get("courseProfile") not in binding["courseProfiles"]
+                or not set(binding["requires"]) <= roles["target"]):
+            continue
+        if task_id in roles["target"] | roles["prerequisiteOnly"]:
+            continue
+        sections = [node for node in walk(view["rootNodes"]) if node["kind"] == "structure"
+                    and node.get("id") in ("he-physics-topic-" + binding["catalogParentId"],
+                                           "physics-open-" + binding["catalogParentId"])]
+        if len(sections) > 1:
+            raise ValueError(f"{view['viewId']}: catalog section {binding['catalogParentId']} opened twice")
+        if sections:
+            sections[0]["children"].append({"kind": "canonicalSubtree", "goalId": task_id})
+        else:
+            view["rootNodes"].append({"kind": "goalEntry", "goalId": task_id})
+    return view
+
+
 # KCGO Physics 2024 (stand 01.08.2025), Q1.1 p. 32: both profiles
 # teach this goal. Q4.5's diode and doping pairs wait for exact source mappings
 # (CQR-003); their existing view roles and places remain unchanged.
@@ -326,7 +370,7 @@ def author_h1_target_roles(view):
 
 
 def generate(view):
-    view = q3_generation_input(view)
+    view = q3_generation_input(admit_reviewed_own_tasks(view))
     scope = view["scope"]
     if scope.get("jurisdiction") != "DE-HE" or scope.get("stage") not in ("CrossStage", "SekII"):
         raise ValueError("Hessen Physics authoring requires an HE CrossStage or SekII view")
