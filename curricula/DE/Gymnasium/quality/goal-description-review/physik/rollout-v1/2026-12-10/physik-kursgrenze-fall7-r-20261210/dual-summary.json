@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:492debb01084292b540f877cec92aa1782142ae6600df54ded43e4ca1bcbbcc1",
+  "reviewInputFingerprint": "sha256:61b12d513c945f1e7a85741619a411e290b926000bb1e0b6760c013af0e7b916",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physik-kursgrenze-fall7-r-20261210-a",
+      "roundId": "physik-kursgrenze-fall7-r-20261210-first-pass-a",
+      "independenceGroupId": "physik-kursgrenze-fall7-r-20261210-independent-a",
+      "runIds": [
+        "physik-kursgrenze-fall7-r-20261210-first-pass-a.batch-001-codex-native"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6.2::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physik-kursgrenze-fall7-r-20261210-b",
+      "roundId": "physik-kursgrenze-fall7-r-20261210-first-pass-b",
+      "independenceGroupId": "physik-kursgrenze-fall7-r-20261210-independent-b",
+      "runIds": [
+        "physik-kursgrenze-fall7-r-20261210-first-pass-b.batch-001-codex-native"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6.2::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI::GPT-6.2::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+      "firstRecordId": "physik-kursgrenze-fall7-r-20261210-first-pass-a.batch-001-52b6722a",
+      "secondRecordId": "physik-kursgrenze-fall7-r-20261210-first-pass-b.batch-001-52b6722a",
+      "firstRunId": "physik-kursgrenze-fall7-r-20261210-first-pass-a.batch-001-codex-native",
+      "secondRunId": "physik-kursgrenze-fall7-r-20261210-first-pass-b.batch-001-codex-native",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

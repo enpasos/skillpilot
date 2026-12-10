@@ -1,0 +1,52 @@
+[
+  {
+    "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+    "packetSha256": "sha256:29d03d66531e391c22be38675e1346286e1b588cb67345e570d4675462f1723e",
+    "revisionCheckSha256": "sha256:b0c9e6dc8d2617e40660cd6dcb33184a1d7856bade9620483bff6870ba3bc9a6",
+    "reviewedAt": "2026-12-10T06:47:12Z",
+    "caseReviews": [
+      {
+        "caseId": "phasor-output",
+        "reason": "Weg A führt über PS und den Spiegel A, Weg B über den Spiegel B. Ab ST2 liefert jeder Weg einen Beitrag zu jedem Ausgang. Mit dem B-Zeiger $(1/2,0)$ ergeben sich ohne Markierung bei $\\varphi=0$ die Summenzeiger $(1,0)$ und $(0,0)$, also $(P_0,P_1)=(1,0)$. Bei $\\varphi=\\pi$ tauschen sie die Plätze und es folgt $(0,1)$. Bei $\\varphi=2\\pi/3$ sind die Summenzeiger $(1/4,\\sqrt{3}/4)$ und $(3/4,-\\sqrt{3}/4)$. Ihre Längenquadrate sind $1/16+3/16=1/4$ und $9/16+3/16=3/4$. Bei vollständiger Markierung gilt an jedem Ausgang für jede Phase $(1/2)^2+(1/2)^2=1/2$. Alle Paare sind normiert. Die korrigierte Erwartung macht deutlich, weshalb die Wegbeiträge bei vollständiger Markierung als Wahrscheinlichkeiten addiert werden."
+      },
+      {
+        "caseId": "orthogonal-records",
+        "reason": "Die Simulation hält die Phase beim Wechsel des Modus fest und lässt die unterscheidbaren Markierungen ungelesen. In Modus I ergeben die relativen Winkel an den beiden Ausgängen $P_0=(1+\\cos\\varphi)/2$ und $P_1=(1-\\cos\\varphi)/2$. In der verlangten Reihenfolge $\\pi,0,2\\pi/3$ ergeben die Kosinuswerte $-1,1,-1/2$ die Paare $(0,1)$, $(1,0)$ und $(1/4,3/4)$. In Modus II entfällt für beide Ausgänge der Interferenzterm. Je Ausgang bleiben $1/4+1/4=1/2$, also bei allen drei Phasen $(1/2,1/2)$. Jede Summe ist eins. Bei $\\varphi=\\pi$ steigt damit $P_0$ von $0$ auf $1/2$, obwohl niemand die Markierung liest. Das widerlegt die Behauptung unmittelbar. Eine endliche Klickserie muss das Verhältnis nicht exakt treffen."
+      },
+      {
+        "caseId": "path-difference-diagnostic",
+        "reason": "A führt über L und den Spiegel A, B über den Spiegel B. In dieser Skizze liegt $D_0$ unten und $D_1$ links. Für $\\varphi=2\\pi/3$ liefert A relativ zu B die Zeiger $(-1/4,\\sqrt{3}/4)$ und $(1/4,-\\sqrt{3}/4)$. Nach Addition von $(1/2,0)$ ergeben sich unten $P_0=(1/4)^2+(\\sqrt{3}/4)^2=1/4$ und links $P_1=(3/4)^2+(-\\sqrt{3}/4)^2=3/4$. Bei $\\varphi=0$ sind die Summenlängen unten und links $1$ und $0$, bei $\\varphi=\\pi$ sind sie $0$ und $1$. Die geordneten Wahrscheinlichkeitspaare sind entsprechend $(1,0)$ und $(0,1)$. Bei vollständiger Markierung gilt unten wie links für jede Einstellung $1/4+1/4=1/2$. Alle Verteilungen sind normiert. Der Transfer liegt im geänderten Aufbau und in der Einstellung der Phase über L. Die drei Phasenwerte selbst sind dieselben wie zuvor."
+      }
+    ],
+    "decision": "accept_with_corrections",
+    "reviewInputFingerprint": "sha256:0eaa5c739fe8d1d9afbe7e3f1dc6d08dc4543b09b6d366505e543b0303ccf6ac",
+    "profileFingerprint": "sha256:d81662756d261bf1f4039dcfd31af2bab014973beb011b54f01f89684f1228fd",
+    "reviewer": "Codex · unabhängige P-Zweitlesung",
+    "reason": "Alle drei Fälle sind mit ihren eigenen Skizzen und Zeigerregeln lösbar. Beide Ausgänge, beide Markierungsbedingungen und alle drei Phasen sind jeweils abgedeckt. Sämtliche Zahlenpaare, Komponenten und Vorzeichen stimmen in Deutsch und Englisch. Die gemeinsame obligatorische Erwartung passt zum Lernziel. Komplementarität trägt die Erklärung der Wegmarkierung, der Einheitskreis liefert die Zeigerrichtungen, skalare Multiplikation die Komponenten der Zeiger und Vektoraddition die Resultierenden. Die Deutung von Einzelereignissen und ihren Häufigkeiten ist im gesicherten Kontext zur Interferenz einzelner Quantenobjekte verankert. Die Strahlteilerregel steht im Material. Die drei Variationsachsen sind fachlich sinnvoll. Für zwei unabhängige Nachweise zählt die zusätzliche Denkaufgabe, etwa die Prüfung der ungelesenen Markierung oder die Zuordnung zu den räumlich versetzten Detektoren. Die bloße Wiederholung derselben Ergebnistabelle reicht dafür nicht. Kleine Korrekturen betreffen die Erklärung der Wahrscheinlichkeitsaddition, die Aussage über endliche Zählserien und den Transfer im dritten Fall. Beide angeforderten Datei-Prüfsummen stimmen. Die Aussagen der Erstlesung über eine frühere Entwurfsfassung, insbesondere über deren Feldlänge, sind am vorliegenden Vorschlag nicht überprüfbar und begründen dieses Urteil nicht.",
+    "corrections": [
+      "Die gemeinsame Erwartung und die fallbezogenen Leistungen benennen den physikalischen Grund für die Addition der Einzelwahrscheinlichkeiten. Bei vollständiger Markierung gehört derselbe Detektorklick je nach Weg zu einem unterscheidbaren Markierungsergebnis. Beim Zählen aller Klicks an diesem Ausgang addieren sich die beiden Wahrscheinlichkeiten.",
+      "Im Fall orthogonal-records beschreiben beide Sprachfassungen relative Häufigkeiten als statistische Annäherung bei vielen Wiederholungen. Die Wahrscheinlichkeiten legen keine exakten Häufigkeiten einer endlichen Serie fest.",
+      "Im Fall path-difference-diagnostic benennen beide Sprachfassungen denselben Transfer. Die Phase wird über einen optischen Wegunterschied eingestellt. Die Lernleistung wird an der Zuordnung zu unten und links sichtbar, und die Häufigkeiten werden für jede festgehaltene Phaseneinstellung getrennt gedeutet."
+    ],
+    "execution": {
+      "model": "gpt-6.2-astra",
+      "sessionId": "01a25eb1-a429-7c90-9342-817fa7049898",
+      "sandbox": "read-only",
+      "promptSha256": "sha256:2b8977c3a2688907e4ff7e8787fd687d5227f71141cbee690f5543582e885b61",
+      "outputSha256": "sha256:c89c1c9d08c54f108bb93605ac37b9606f2845a21acba037dbfd6a85e3d3cc55",
+      "completedAt": "2026-12-10T06:47:12Z"
+    },
+    "proposal": {
+      "model": "gpt-6.2-sol",
+      "sessionId": "01a25ead-aaab-70c3-a3ce-299f3a39f4ea",
+      "sandbox": "read-only",
+      "promptSha256": "sha256:17606ba62ec59d1bbe0d651f27afd9f4db845f1f578e97ff721e9c733468fc0a",
+      "outputSha256": "sha256:91dad527c2586d8568be0bc4ca2e3cd8413b2d4b9e825886dfbd0fe780bef2f6",
+      "completedAt": "2026-12-10T06:43:31Z",
+      "decisionOnPreviousProfile": "revise",
+      "reason": "Der vorbereitende Entwurf ist fachlich weitgehend richtig und verwendet gegenüber dem bisherigen Profil eine angemessene, ohne komplexe Exponentialdarstellung zugängliche Zeigerregel. Die drei angegebenen SHA-256-Prüfsummen stimmen. Der Entwurf bildet den aktuellen Zieltext jedoch noch nicht hinreichend genau ab: Er macht die Erklärung sämtlicher Bauteilfunktionen zu einer eigenständigen Pflichtkompetenz, obwohl die Bedeutung des Aufbaus aus dem Material entnommen werden darf. Zugleich verteilt er die Erklärung der phasenabhängigen und der phasenunabhängigen Detektorstatistik auf unterschiedliche Fälle. Der aktuelle Zieltext verlangt gerade deren zusammenhängende Erklärung anhand der verfolgten Wegamplituden. Diese Verbindung wird deshalb als eine obligatorische Verständniserwartung gefasst. Jeder Fall verlangt die eigenständige Zuordnung der Amplituden zu den Wegalternativen, die Herleitung beider Nachweiswahrscheinlichkeiten bei allen drei Phaseneinstellungen und die Erklärung des Unterschieds zwischen fehlender und vollständiger Weginformation. Die vier verbliebenen Voraussetzungen und ihr gesicherter Wissenskontext tragen diese Anforderungen: Komplementarität und Einzelquanteninterferenz sowie Skalierung, Addition und Winkelzuordnung von Zeigern. Die gerätespezifische Strahlteilerkonvention wird vollständig angegeben. Weder Kenntnisse komplexer Zahlen noch die eigenständige Konstruktion eines Interferometers oder die Entwicklung eines experimentellen Prüfverfahrens werden vorausgesetzt. Zwei unabhängige vollständige Demonstrationen genügen; drei unterschiedlich akzentuierte Fälle stehen dafür zur Verfügung. Das Profil bleibt ein AI-Kandidat mit den bisherigen Anspruchsgrenzen E1 und G1.",
+      "profileChangeNeeded": true
+    },
+    "profileChangeNeeded": false
+  }
+]
