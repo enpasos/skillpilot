@@ -7,14 +7,15 @@ Package 1 adds the goal d2b8f4e7 (extremum test with the second derivative), whi
 targets in 64 views of 13 Laender and d2b8f4e7 is a preparation in 18 further views. The analysis deck ca708087 is a
 regular target in the Sek I views of BW and HH (in HH it was a preparation before). Seeds, roles, applicability,
 closure and the course rule come from the sealed algorithms, unchanged; they are applied to the baseline and to the
-current tree independently of the backend.
+current tree independently of the backend. The baseline is main with LK B1 and #437 (9 December 2026); neither binds a
+seed successor of its own, so the case-9 fixtures are still the last layer the backend test reads before this one.
 """
 import argparse
 import importlib.util
 import json
 from pathlib import Path
 
-BASELINE = '90a4be547043edc4ca894afeaa378524b429ebf0'
+BASELINE = '4e6c9ade9d1fbb841c349e5bafdea7a94c03393b'
 CASE9_DIR = Path('contracts/stage-plan-review-evidence/2026-12-08/case9-math-seed-successor-v1')
 CASE9_DELTA = CASE9_DIR / 'seed-fixtures.actual.json'
 spec = importlib.util.spec_from_file_location(

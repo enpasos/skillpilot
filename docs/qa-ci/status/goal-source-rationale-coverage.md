@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `app/public/data/goal-source-rationales-math-public.json`
 
-Generated: 2026-12-09T22:02:40.152Z
+Generated: 2026-12-10T05:25:50.909Z
 
 Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung schon skaliert. Er ist ein Status- und Arbeitslisten-Artefakt: offene Eintraege blockieren die Runtime nicht, machen aber sichtbar, welche Ziel- und Relationstexte noch aufgebaut werden muessen.
 
@@ -16,27 +16,27 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 
 | Metric | Value |
 | --- | --- |
-| Alle Mathematik-Ziele | 1317 |
-| Atomare Blattleernziele | 1039 |
-| Davon relevant fuer Quellenbegruendung | 811 |
-| Memory-/Nicht-Content-Blattziele | 228 |
+| Alle Mathematik-Ziele | 1319 |
+| Atomare Blattleernziele | 1041 |
+| Davon relevant fuer Quellenbegruendung | 812 |
+| Memory-/Nicht-Content-Blattziele | 229 |
 | Clusterziele | 278 |
-| Runtime-Quellenbegruendungen | 756 |
-| Runtime-Ziele mit klassischem Quellenweg | 756 |
-| Runtime-Ziele mit MEM/FWU-konsistenter Route | 260 |
-| Relevante Blattziele mit klassischem Quellenweg | 756/811 (93.2%) |
-| Relevante Blattziele mit MEM/FWU-konsistenter Route | 260/811 (32.1%) |
+| Runtime-Quellenbegruendungen | 757 |
+| Runtime-Ziele mit klassischem Quellenweg | 757 |
+| Runtime-Ziele mit MEM/FWU-konsistenter Route | 261 |
+| Relevante Blattziele mit klassischem Quellenweg | 757/812 (93.2%) |
+| Relevante Blattziele mit MEM/FWU-konsistenter Route | 261/812 (32.1%) |
 | Relevante Blattziele ohne Runtime-Quellenbegruendung | 55 |
 | Relevante Blattziele mit Runtime-Classic-Gap | 0 |
 | Cluster mit direkter Runtime-Quellenbegruendung | 0/278 |
 | Cluster ohne direkte Runtime-Quellenbegruendung | 278 |
-| contains-Relationen mit Begruendungstext | 0/1451 |
-| requires-Relationen mit Begruendungstext | 0/1600 |
+| contains-Relationen mit Begruendungstext | 0/1453 |
+| requires-Relationen mit Begruendungstext | 0/1603 |
 
 ## Interpretation
 
 - Die Runtime-Datei enthaelt aktuell direkte Quellenbegruendungen fuer alle bereits klassisch belegten relevanten Mathematik-Blattziele. Sie deckt Zielknoten ab, aber noch keine `requires`- oder `contains`-Relationstexte.
-- Die 756 Runtime-Eintraege sind der online ausgelieferte, gap-freie Ausschnitt. Die fehlenden relevanten Blattziele bleiben als nicht-blockierende Arbeitsliste im All-Relevant-Report sichtbar.
+- Die 757 Runtime-Eintraege sind der online ausgelieferte, gap-freie Ausschnitt. Die fehlenden relevanten Blattziele bleiben als nicht-blockierende Arbeitsliste im All-Relevant-Report sichtbar.
 - MEM/FWU-SPARQL ist nur dort als konsistent gezaehlt, wo der klassische Quellenweg bereits auf einen passenden MEM-Erwartungstext gematcht werden konnte.
 
 ## Gaps By Phase
@@ -44,7 +44,7 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Bucket | Relevant leaves | Classic | MEM consistent | Missing |
 | --- | --- | --- | --- | --- |
 | Q4 | 162 | 123 (75.9%) | 39 (24.1%) | 39 |
-| E | 96 | 88 (91.7%) | 26 (27.1%) | 8 |
+| E | 97 | 89 (91.8%) | 27 (27.8%) | 8 |
 | Q3 | 76 | 73 (96.1%) | 19 (25.0%) | 3 |
 | J9 | 54 | 51 (94.4%) | 23 (42.6%) | 3 |
 | Q2 | 141 | 139 (98.6%) | 20 (14.2%) | 2 |
@@ -60,7 +60,7 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 
 | Bucket | Relevant leaves | Classic | MEM consistent | Missing |
 | --- | --- | --- | --- | --- |
-| unknown | 382 | 335 (87.7%) | 74 (19.4%) | 47 |
+| unknown | 383 | 336 (87.7%) | 75 (19.6%) | 47 |
 | Analysis | 133 | 128 (96.2%) | 51 (38.3%) | 5 |
 | Mathematik | 4 | 2 (50.0%) | 0 (0.0%) | 2 |
 | Stochastics | 2 | 1 (50.0%) | 1 (50.0%) | 1 |
@@ -299,5 +299,5 @@ Weitere 218 Eintraege stehen in der JSON-Begleitdatei.
 
 - Landscape: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 - Runtime index: `app/public/data/goal-source-rationales-math-public.json`
-- Runtime index generated: 2026-12-08T19:10:54.110Z
+- Runtime index generated: 2026-12-09T20:50:48.035Z
 
