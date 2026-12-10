@@ -173,6 +173,7 @@ class PackageCurriculumResourceStateTest {
                         original.mediaType(),
                         "/assets/not-intercepted.png",
                         original.externalUrl(),
+                        original.approvedEnglishExternalUrl(),
                         original.artifact());
         Map<String, CurriculumRuntimeSnapshot.ResourceDescriptor> resources =
                 new java.util.LinkedHashMap<>(snapshot.resourcesById());

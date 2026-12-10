@@ -14,18 +14,21 @@ try:
     from . import curriculum_package_completion_contracts as completion_contracts
     from . import curriculum_package_learning_unit_contracts as learning_unit_contracts
     from . import curriculum_package_v13_contracts as v13_contracts
+    from . import curriculum_package_v15_contracts as v15_contracts
 except ImportError:  # Direct CLI execution from scripts/.
     import curriculum_package_completion_contracts as completion_contracts
     import curriculum_package_learning_unit_contracts as learning_unit_contracts
     import curriculum_package_v13_contracts as v13_contracts
+    import curriculum_package_v15_contracts as v15_contracts
 
 BASE_PROFILE_ID = "full-standalone-v1"
-EXTENSIONS: tuple[ModuleType, ...] = (completion_contracts, learning_unit_contracts, v13_contracts)
+EXTENSIONS: tuple[ModuleType, ...] = (completion_contracts, learning_unit_contracts, v13_contracts, v15_contracts)
 RUNTIME_CONTRACT_VERSIONS = {
     BASE_PROFILE_ID: "1.0",
     completion_contracts.PROFILE_ID: "1.1",
     learning_unit_contracts.PROFILE_ID: learning_unit_contracts.RUNTIME_CONTRACT_VERSION,
     v13_contracts.PROFILE_ID: v13_contracts.RUNTIME_CONTRACT_VERSION,
+    v15_contracts.PROFILE_ID: v15_contracts.RUNTIME_CONTRACT_VERSION,
 }
 
 

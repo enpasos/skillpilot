@@ -24,6 +24,7 @@ from referencing.exceptions import NoSuchResource, Unresolvable
 import curriculum_package_completion_contracts as completion_contracts
 import curriculum_package_learning_unit_contracts as learning_unit_contracts
 import curriculum_package_v13_contracts as runtime_v13_contracts
+import curriculum_package_v15_contracts as runtime_v15_contracts
 
 from validate_curriculum_package_contracts import (
     JSONSCHEMA_VERSION,
@@ -820,6 +821,11 @@ def validate_catalog_against_manifest(
                 and manifest.get("releaseProfile") == runtime_v13_contracts.PROFILE_ID
                 and runtime_v13_contracts.CATALOG_SCHEMA_ID in trusted_schema_bytes):
             trusted_schema_id = runtime_v13_contracts.CATALOG_SCHEMA_ID
+        if (binding_name == "runtimeCatalogSchema"
+                and manifest.get("runtimeContractVersion") == runtime_v15_contracts.RUNTIME_CONTRACT_VERSION
+                and manifest.get("releaseProfile") == runtime_v15_contracts.PROFILE_ID
+                and runtime_v15_contracts.CATALOG_SCHEMA_ID in trusted_schema_bytes):
+            trusted_schema_id = runtime_v15_contracts.CATALOG_SCHEMA_ID
         trusted_bytes = trusted_schema_bytes[trusted_schema_id]
         matching = entries_by_id.get(trusted_schema_id, [])
         binding = bindings.get(binding_name)

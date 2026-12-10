@@ -338,6 +338,7 @@ public final class CurriculumRuntimeSnapshot {
             String mediaType,
             String publicUrl,
             String externalUrl,
+            String approvedEnglishExternalUrl,
             Artifact artifact) {
     }
 

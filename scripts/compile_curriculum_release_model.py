@@ -36,6 +36,7 @@ import curriculum_package_completion_contracts as completion_contracts
 import curriculum_learning_units as learning_units
 import curriculum_package_learning_unit_contracts as learning_unit_contracts
 import curriculum_package_v13_contracts as v13_contracts
+import curriculum_package_v15_contracts as v15_contracts
 from legacy_composition_view import catalog_learning_unit_refusal, has_extension_declarations, unsupported_view_format
 from curriculum_assessment_materials import validate_static_assessment_svg
 from semantic_kind_ledger_contracts import semantic_kind_ledger_schema_path
@@ -1138,7 +1139,9 @@ def schema_validator(path: Path) -> Draft202012Validator:
 
 
 def validate_schema(value: Any, schema_name: str, context: str) -> None:
-    if isinstance(value, dict) and value.get("$schema") == v13_contracts.VIEW_SCHEMA_ID:
+    if isinstance(value, dict) and value.get("$schema") in (*v15_contracts.SCHEMA_IDS, v15_contracts.BUILD_PROFILE_SCHEMA_ID):
+        validator = v15_contracts.validators(REPO_ROOT)[value["$schema"]]
+    elif isinstance(value, dict) and value.get("$schema") == v13_contracts.VIEW_SCHEMA_ID:
         validator = schema_validator(REPO_ROOT / v13_contracts.VIEW_SCHEMA_PATH)
     elif isinstance(value, dict) and value.get("$schema") in {
         v13_contracts.RESOURCE_SCHEMA_ID, v13_contracts.CATALOG_SCHEMA_ID, v13_contracts.BUILD_PROFILE_SCHEMA_ID,
@@ -2202,6 +2205,7 @@ def compile_release_quality_evidence(
     resources: Sequence[Mapping[str, Any]],
     classifier: PublicationInputClassifier,
     schema_id: str,
+    language_editions: bool = False,
 ) -> tuple[dict[str, Any], dict[str, int], list[dict[str, Any]]]:
     landscape_id = str(publication_profile["targetLandscapeId"])
     quality_sources = publication_profile.get("qualitySources")
@@ -2509,7 +2513,13 @@ def compile_release_quality_evidence(
     visual_qa = load_json(visual_qa_path)
     if not isinstance(visual_qa, dict):
         raise CompilationError("Goal-visualization QA must be an object")
-    classifier.observe("goal-visualization-qa", visual_qa)
+    observed_qa = visual_qa
+    if language_editions:
+        # The independent language marker was checked together with its own image by the resource compiler.
+        observed_qa = {**visual_qa, "records": [
+            {key: value for key, value in row.items() if key != "language"} for row in visual_qa["records"]
+        ]}
+    classifier.observe("goal-visualization-qa", observed_qa)
     input_files.append(
         publication_input_record(
             "goal-visualization-qa", visual_qa_path, "publication-evidence-projected"
@@ -2525,7 +2535,7 @@ def compile_release_quality_evidence(
     visual_resources: dict[str, Mapping[str, Any]] = {}
     visual_resource_owner_ids: set[str] = set()
     for resource in resources:
-        if resource.get("resourceKind") != "goal-visualization":
+        if resource.get("resourceKind") != "goal-visualization" or (language_editions and resource.get("edition") == "en"):
             continue
         goal_id = resource.get("ownerGoalId")
         if not isinstance(goal_id, str) or goal_id in visual_resource_owner_ids:
@@ -2542,6 +2552,8 @@ def compile_release_quality_evidence(
     for record in visual_records:
         if not isinstance(record, dict) or not isinstance(record.get("goalId"), str):
             raise CompilationError("Malformed goal-visualization QA decision")
+        if language_editions and record.get("language") == "en":
+            continue
         goal_id = record["goalId"]
         # The authoring ledger may retain reviewed images for known canonical
         # goals that later left the ordinary-atomic scope. Unknown IDs remain
@@ -2846,6 +2858,7 @@ def compile_publication_evidence(
         resources,
         classifier,
         outputs["qualityEvidence"]["schemaId"],
+        language_editions=compiled_landscape.get("$schema") == v15_contracts.LANDSCAPE_SCHEMA_ID,
     )
     input_files.extend(quality_inputs)
     classifier.assert_complete()
@@ -2965,9 +2978,294 @@ def compile_publication_evidence(
     return logical_documents, build_inputs, counts
 
 
+def compile_visualization_resource(common: dict, raw_link: dict, profile: dict, public_root: Path,
+                                   binary_inputs: list[dict]) -> dict:
+    owner = common["ownerGoalId"]
+    url = raw_link.get("url")
+    if raw_link.get("resourceType") != "image":
+        raise CompilationError(
+            f"Goal visualization has non-image resourceType on {owner}"
+        )
+    if raw_link.get("skillpilotId") != owner:
+        raise CompilationError(
+            f"Goal visualization owner identity mismatch on {owner}"
+        )
+    if raw_link.get("role") != "primary":
+        raise CompilationError(
+            f"Goal visualization must use role=primary on {owner}"
+        )
+    if not isinstance(url, str) or not url.startswith("/") or url.startswith("//"):
+        raise CompilationError(f"Invalid embedded resource URL on goal {owner}")
+    artifact_path = url[1:]
+    filename = artifact_path.rsplit("/", 1)[-1]
+    if not goal_visualization_filename_matches_owner(filename, owner):
+        raise CompilationError(
+            f"Goal visualization filename does not match owner {owner}"
+        )
+    embedded_prefix = profile["resources"]["embeddedOutputPrefix"].rstrip("/") + "/"
+    if not artifact_path.startswith(embedded_prefix):
+        raise CompilationError(
+            f"Embedded resource is outside configured output prefix: {artifact_path}"
+        )
+    source_path = safe_join(public_root, artifact_path)
+    if not source_path.is_file():
+        raise CompilationError(f"Missing embedded resource: {source_path}")
+    media_type = media_type_for_image(source_path)
+    if media_type not in profile["resources"]["supportedImageMediaTypes"]:
+        raise CompilationError(f"Unsupported configured image media type: {media_type}")
+    size, digest = sha256_file(source_path)
+    resource = {
+        **common,
+        "resourceKind": "goal-visualization",
+        "resourceType": "image",
+        "delivery": "embedded",
+        "runtimeRequired": True,
+        "artifactPath": artifact_path,
+        "publicUrl": url,
+        "mediaType": media_type,
+        "bytes": size,
+        "sha256": digest,
+        "role": raw_link.get("role"),
+        "title": raw_link.get("title"),
+        "provider": raw_link.get("provider"),
+        "description": raw_link.get("description"),
+        "altText": raw_link.get("altText"),
+        "language": raw_link.get("lang"),
+        "license": raw_link.get("license"),
+        "reviewStatus": raw_link.get("reviewStatus"),
+    }
+    binary_inputs.append(
+        {
+            "resourceId": common["resourceId"],
+            "sourcePath": str(source_path.relative_to(REPO_ROOT)).replace("\\", "/"),
+            "artifactPath": artifact_path,
+            "bytes": size,
+            "sha256": digest,
+        }
+    )
+    return resource
+
+
+def add_resource_language_editions(
+    resource: dict, link: dict, public_root: Path, binary_inputs: list[dict], resources: list[dict]
+) -> None:
+    """Preserve authored optional fields and bind a separate embedded English file to its exact bytes."""
+    for field in v15_contracts.LINK_LANGUAGE_FIELDS:
+        if field in link:
+            resource[field] = link[field]
+    if "urlEn" not in link and "reviewStatusEn" not in link:
+        return
+    owner = resource["ownerGoalId"]
+    if resource["resourceKind"] != "goal-visualization":
+        url, status = link.get("urlEn"), link.get("reviewStatusEn")
+        if (link.get("resourceType") != "image" or not v15_contracts.has_edition_text(status)
+                or not isinstance(url, str) or url == link.get("url")):
+            raise CompilationError(f"{owner}: an alternative image requires its own URL and reviewStatusEn")
+        if resource["delivery"] == "external" and v15_contracts.external_image_url(url):
+            return
+        if resource["resourceKind"] == "assessment-material":
+            # The material inventory must independently carry either task language's actual bytes.
+            if v13_contracts.TASK_MATERIAL_URL.fullmatch(url):
+                return
+        raise CompilationError(f"{owner}: unresolved alternative image {url}")
+    try:
+        url = v15_contracts.english_image_edition(owner, link)
+    except ValueError as error:
+        raise CompilationError(str(error)) from error
+    source_path = safe_join(public_root, url[1:])
+    if not source_path.is_file():
+        raise CompilationError(f"Missing English image for {owner}: {url}")
+    media_type = media_type_for_image(source_path)
+    expected_type = "image/png" if source_path.suffix == ".png" else "image/jpeg"
+    if media_type != expected_type:
+        raise CompilationError(f"English image has incompatible media type: {url}")
+    size, digest = sha256_file(source_path)
+    identifier = resource["resourceId"] + ":en"
+    edition = {key: value for key, value in resource.items() if key not in v15_contracts.LINK_LANGUAGE_FIELDS}
+    for key in v15_contracts.TEXT_FIELDS:
+        translated = link.get(key + "En")
+        if v15_contracts.has_edition_text(translated):
+            edition[key] = translated
+    edition.update(resourceId=identifier, edition="en", language="en", publicUrl=url, artifactPath=url[1:],
+                   mediaType=media_type, bytes=size, sha256=digest, reviewStatus=link["reviewStatusEn"])
+    resources.append(edition)
+    resource["englishResourceId"] = identifier
+    binary_inputs.append({"resourceId": identifier, "sourcePath": source_path.relative_to(REPO_ROOT).as_posix(),
+                          "artifactPath": url[1:], "bytes": size, "sha256": digest})
+
+
+def bind_english_book_reviews(resources: list[dict], qa: Mapping[str, Any], landscape_id: str) -> None:
+    """Bind the public book's independent human judgement to its own English image bytes."""
+    editions = {resource["ownerGoalId"]: resource for resource in resources if resource.get("edition") == "en"}
+    seen = set()
+    for row in qa.get("records", []):
+        if "language" not in row:
+            continue
+        owner = row.get("goalId")
+        if row["language"] != "en" or not isinstance(owner, str) or owner in seen or row.get("landscapeId") != landscape_id:
+            raise CompilationError(f"Invalid or duplicate English book QA identity: {owner}")
+        seen.add(owner)
+        if row.get("visualizationState") == "missing":
+            if not valid_missing_visualization_evidence(row):
+                raise CompilationError(f"Invalid missing English book image for {owner}")
+            continue
+        if (row.get("visualizationState") != "available" or row.get("missingReason") not in (None, "")
+                or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(row.get("assetSha256")))):
+            raise CompilationError(f"Invalid English book image state or digest for {owner}")
+        edition = editions.get(owner)
+        if not edition or row.get("imageUrl") != edition["publicUrl"]:
+            raise CompilationError(f"English book QA URL does not identify the English image for {owner}")
+        if row.get("assetSha256") != "sha256:" + edition["sha256"]:
+            continue  # The book falls back to the main image when the reviewed bytes were replaced.
+        for key in ("humanApproved", "humanIssueIdentified"):
+            if row.get(key) not in ("yes", "no"):
+                raise CompilationError(f"Invalid {key} in English book QA for {owner}")
+        edition["goalBookQa"] = {key: row[key] for key in ("landscapeId", "goalId", "language", "imageUrl",
+                                                           "assetSha256", "humanApproved", "humanIssueIdentified")}
+        edition["goalBookQa"]["sourceRecordSha256"] = "sha256:" + sha256_bytes(canonical_json_bytes(row))
+
+
+def compile_resource_index(profile: dict, compiled_landscape: dict, source_goals: list[dict],
+                           visualization_qa: Mapping[str, Any] | None = None) -> tuple[dict, list, list]:
+    """Compile the package's complete resource list and canonical binary input bindings."""
+    goals = compiled_landscape["goals"]
+    source_goal_by_id = {goal["id"]: goal for goal in source_goals}
+    language_profile = v15_contracts.is_build_profile(profile)
+    material_profile = language_profile or v13_contracts.is_build_profile(profile)
+    resources: list[dict[str, Any]] = []
+    binary_inputs: list[dict[str, Any]] = []
+    public_root = resolve_repo_path(profile["resources"]["publicAssetRoot"])
+    material_uses = v13_contracts.task_material_uses(source_goals) if material_profile else []
+    material_bindings = profile["resources"].get("assessmentMaterials", []) if material_profile else []
+    material_by_url = {item["url"]: item for item in material_bindings}
+    materials_by_owner: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    if material_profile:
+        if len(material_by_url) != len(material_bindings) or set(material_by_url) != {use["url"] for use in material_uses}:
+            raise CompilationError("Required task-image references and the closed material inventory differ")
+        for item in material_bindings:
+            users = {use["goalId"] for use in material_uses if use["url"] == item["url"]}
+            declarations = sorted((goal["id"], index) for goal in source_goals
+                                  for index, link in enumerate(goal.get("resourceLinks", []))
+                                  if link.get("type") == "assessment-material" and link.get("url") == item["url"])
+            owner = declarations[0][0] if declarations else min(users)
+            if item["ownerGoalId"] != owner or owner not in users:
+                raise CompilationError("Assessment material owner is not its declared or deterministic actual task owner")
+            source_path = source_goal_by_id[owner]["examData"].get("sourceArtifactPath")
+            if item["sourceArtifactPath"] != source_path or sha256_file(resolve_repo_path(source_path))[1] != item["sourceArtifactSha256"]:
+                raise CompilationError("Assessment material author-source binding is stale")
+            materials_by_owner[owner].append(item)
+    for goal in goals:
+        links = goal.get("resourceLinks")
+        links = links if isinstance(links, list) else []
+        ordered_links = list(enumerate(links))
+        if material_profile:
+            ordered_links = [(index, link) for index, link in ordered_links if link.get("type") != "assessment-material"]
+            declared_materials = {link["url"]: link for link in links if link.get("type") == "assessment-material"}
+            ordered_links.extend((item["order"], {
+                **({key: value for key, value in declared_materials.get(item["url"], {}).items()
+                    if key in v15_contracts.LINK_LANGUAGE_FIELDS} if language_profile else {}),
+                **item, "type": "assessment-material", "resourceType": "image", "lang": item["language"],
+                "_packageResourceId": item["resourceId"],
+            }) for item in materials_by_owner.get(goal["id"], []))
+            ordered_links.sort(key=lambda item: item[0])
+        for order, raw_link in ordered_links:
+            if not isinstance(raw_link, dict):
+                raise CompilationError(f"Malformed resource link on goal {goal['id']}")
+            resource_id = raw_link.get("_packageResourceId", f"goal-resource:{goal['id']}:{order}")
+            common = {
+                "resourceId": resource_id,
+                "landscapeId": compiled_landscape["landscapeId"],
+                "ownerGoalId": goal["id"],
+                "order": order,
+            }
+            if raw_link.get("type") == "goal-visualization":
+                resource = compile_visualization_resource(common, raw_link, profile, public_root, binary_inputs)
+            elif raw_link.get("type") == "assessment-material":
+                if not material_profile:
+                    raise CompilationError("Required assessment material needs the common runtime 1.3 profile")
+                url = raw_link.get("url")
+                prefix = "/" + profile["resources"]["assessmentMaterialOutputPrefix"].rstrip("/") + "/"
+                exam = goal.get("examData")
+                if (raw_link.get("resourceType") != "image" or not isinstance(url, str)
+                        or not url.startswith(prefix) or not url.endswith((".svg", ".png"))
+                        or not isinstance(exam, dict) or exam.get("reviewStatus") != "released"):
+                    raise CompilationError(f"Invalid required SVG assessment material on {goal['id']}")
+                if not any(isinstance(exam.get(field), str) and url in exam[field] for field in ("taskContent", "taskContentEn")):
+                    raise CompilationError(f"Assessment stimulus URL is not bound to {goal['id']}")
+                artifact_path = url[1:]
+                source_path = safe_join(public_root, artifact_path)
+                if not source_path.is_file():
+                    raise CompilationError(f"Missing required assessment material: {source_path}")
+                if url.endswith(".svg"):
+                    try:
+                        validate_static_assessment_svg(source_path.read_bytes())
+                    except (ValueError, UnicodeError) as error:
+                        raise CompilationError(f"Unsafe assessment SVG on {goal['id']}: {error}") from error
+                    media_type = "image/svg+xml"
+                else:
+                    media_type = media_type_for_image(source_path)
+                    if media_type != "image/png":
+                        raise CompilationError("Assessment PNG has incompatible payload bytes")
+                size, digest = sha256_file(source_path)
+                binding = material_by_url[url]
+                if (size, digest, media_type) != (binding["bytes"], binding["sha256"], binding["mediaType"]):
+                    raise CompilationError("Required assessment material bytes differ from the pinned original stimulus")
+                resource = {
+                    **common, "resourceKind": "assessment-material", "resourceType": "image",
+                    "delivery": "embedded", "runtimeRequired": True, "artifactPath": artifact_path,
+                    "publicUrl": url, "mediaType": media_type, "bytes": size, "sha256": digest,
+                    "title": raw_link.get("title"), "provider": raw_link.get("provider"),
+                    "description": raw_link.get("description"), "language": raw_link.get("lang"),
+                    "license": raw_link.get("license"),
+                }
+                binary_inputs.append({"resourceId": resource_id, "sourcePath": str(source_path.relative_to(REPO_ROOT)).replace("\\", "/"),
+                                      "artifactPath": artifact_path, "bytes": size, "sha256": digest})
+            else:
+                resource = {
+                    **common,
+                    "resourceKind": "tool",
+                    "resourceType": raw_link.get("resourceType"),
+                    "delivery": "external",
+                    "runtimeRequired": False,
+                    "externalUrl": raw_link.get("url"),
+                    "mediaType": profile["resources"]["externalToolMediaType"],
+                    "bytes": None,
+                    "sha256": None,
+                    "title": raw_link.get("title"),
+                    "provider": raw_link.get("provider"),
+                    "description": raw_link.get("description"),
+                    "language": raw_link.get("lang"),
+                }
+                if raw_link.get("license") is not None:
+                    resource["license"] = raw_link["license"]
+            resources.append(resource)
+            if language_profile:
+                add_resource_language_editions(resource, raw_link, public_root, binary_inputs, resources)
+    resource_contract = v15_contracts if language_profile else v13_contracts
+    resource_index = {
+        "$schema": resource_contract.RESOURCE_SCHEMA_ID if material_profile else SCHEMA_IDS["resource-index"],
+        "indexFormatVersion": resource_contract.RUNTIME_CONTRACT_VERSION if material_profile else "1.0",
+        "resources": resources,
+    }
+    if language_profile:
+        if visualization_qa is None:
+            publication = load_json(resolve_repo_path(profile["contracts"]["publicationEvidenceProfilePath"]))
+            qa_path = publication["qualitySources"]["goalVisualizations"]["qaPath"]
+            visualization_qa = load_json(resolve_repo_path(qa_path))
+        bind_english_book_reviews(resources, visualization_qa, compiled_landscape["landscapeId"])
+        declared_urls = {item["publicUrl"] for item in resources if item["resourceKind"] == "assessment-material"}
+        for item in resources:
+            if item["resourceKind"] == "assessment-material" and "urlEn" in item and item["urlEn"] not in declared_urls:
+                raise CompilationError(f"English task image is outside the pinned stimulus inventory: {item['urlEn']}")
+    validate_schema(resource_index, "resource-index", "resource index")
+    uses = [{**use, "resourceId": material_by_url[use["url"]]["resourceId"]} for use in material_uses]
+    return resource_index, binary_inputs, uses
+
+
 def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
     profile = load_json(profile_path)
-    material_profile = v13_contracts.is_build_profile(profile)
+    language_profile = v15_contracts.is_build_profile(profile)
+    material_profile = language_profile or v13_contracts.is_build_profile(profile)
     validate_schema(profile, "build-profile", str(profile_path))
     package = profile["package"]
     expected_release_id = f"{package['packageId']}@{package['packageVersion']}"
@@ -3059,7 +3357,8 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
     source_landscape = load_json(source_landscape_path)
     if not isinstance(source_landscape, dict):
         raise CompilationError("Canonical landscape must be an object")
-    refuse_untransportable_language_fields(source_landscape, profile["canonicalLandscape"]["sourcePath"])
+    if not language_profile:
+        refuse_untransportable_language_fields(source_landscape, profile["canonicalLandscape"]["sourcePath"])
     refuse_catalog_learning_units(source_landscape, profile["canonicalLandscape"]["sourcePath"])
     if source_landscape.get("landscapeId") != profile["canonicalLandscape"]["landscapeId"]:
         raise CompilationError("Canonical landscape identity does not match build profile")
@@ -3138,7 +3437,10 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
     except learning_units.LearningUnitError as error:
         raise CompilationError(str(error)) from error
     compiled_landscape = copy.deepcopy(contract_source_landscape)
-    if learning_unit_profile:
+    if language_profile:
+        compiled_landscape["$schema"] = v15_contracts.LANDSCAPE_SCHEMA_ID
+        compiled_landscape["landscapeFormatVersion"] = v15_contracts.RUNTIME_CONTRACT_VERSION
+    elif learning_unit_profile:
         compiled_landscape["$schema"] = learning_unit_contracts.LANDSCAPE_SCHEMA_ID
         compiled_landscape["landscapeFormatVersion"] = learning_unit_contracts.LANDSCAPE_FORMAT_VERSION
     else:
@@ -3376,177 +3678,8 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
     write_json(output_root, card_index_path, card_index)
 
     resource_index_path = "data/resources/resource-index.json"
-    resources: list[dict[str, Any]] = []
-    binary_inputs: list[dict[str, Any]] = []
-    public_root = resolve_repo_path(profile["resources"]["publicAssetRoot"])
-    material_uses = v13_contracts.task_material_uses(source_goals) if material_profile else []
-    material_bindings = profile["resources"].get("assessmentMaterials", []) if material_profile else []
-    material_by_url = {item["url"]: item for item in material_bindings}
-    materials_by_owner: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    if material_profile:
-        if len(material_by_url) != len(material_bindings) or set(material_by_url) != {use["url"] for use in material_uses}:
-            raise CompilationError("Required task-image references and the closed material inventory differ")
-        for item in material_bindings:
-            users = {use["goalId"] for use in material_uses if use["url"] == item["url"]}
-            declarations = sorted((goal["id"], index) for goal in source_goals
-                                  for index, link in enumerate(goal.get("resourceLinks", []))
-                                  if link.get("type") == "assessment-material" and link.get("url") == item["url"])
-            owner = declarations[0][0] if declarations else min(users)
-            if item["ownerGoalId"] != owner or owner not in users:
-                raise CompilationError("Assessment material owner is not its declared or deterministic actual task owner")
-            source_path = source_goal_by_id[owner]["examData"].get("sourceArtifactPath")
-            if item["sourceArtifactPath"] != source_path or sha256_file(resolve_repo_path(source_path))[1] != item["sourceArtifactSha256"]:
-                raise CompilationError("Assessment material author-source binding is stale")
-            materials_by_owner[owner].append(item)
-    for goal in goals:
-        links = goal.get("resourceLinks")
-        links = links if isinstance(links, list) else []
-        ordered_links = list(enumerate(links))
-        if material_profile:
-            ordered_links = [(index, link) for index, link in ordered_links if link.get("type") != "assessment-material"]
-            ordered_links.extend((item["order"], {
-                **item, "type": "assessment-material", "resourceType": "image", "lang": item["language"],
-                "_packageResourceId": item["resourceId"],
-            }) for item in materials_by_owner.get(goal["id"], []))
-            ordered_links.sort(key=lambda item: item[0])
-        for order, raw_link in ordered_links:
-            if not isinstance(raw_link, dict):
-                raise CompilationError(f"Malformed resource link on goal {goal['id']}")
-            resource_id = raw_link.get("_packageResourceId", f"goal-resource:{goal['id']}:{order}")
-            common = {
-                "resourceId": resource_id,
-                "landscapeId": compiled_landscape["landscapeId"],
-                "ownerGoalId": goal["id"],
-                "order": order,
-            }
-            if raw_link.get("type") == "goal-visualization":
-                url = raw_link.get("url")
-                if raw_link.get("resourceType") != "image":
-                    raise CompilationError(
-                        f"Goal visualization has non-image resourceType on {goal['id']}"
-                    )
-                if raw_link.get("skillpilotId") != goal["id"]:
-                    raise CompilationError(
-                        f"Goal visualization owner identity mismatch on {goal['id']}"
-                    )
-                if raw_link.get("role") != "primary":
-                    raise CompilationError(
-                        f"Goal visualization must use role=primary on {goal['id']}"
-                    )
-                if not isinstance(url, str) or not url.startswith("/") or url.startswith("//"):
-                    raise CompilationError(f"Invalid embedded resource URL on goal {goal['id']}")
-                artifact_path = url[1:]
-                filename = artifact_path.rsplit("/", 1)[-1]
-                if not goal_visualization_filename_matches_owner(filename, goal["id"]):
-                    raise CompilationError(
-                        f"Goal visualization filename does not match owner {goal['id']}"
-                    )
-                embedded_prefix = profile["resources"]["embeddedOutputPrefix"].rstrip("/") + "/"
-                if not artifact_path.startswith(embedded_prefix):
-                    raise CompilationError(
-                        f"Embedded resource is outside configured output prefix: {artifact_path}"
-                    )
-                source_path = safe_join(public_root, artifact_path)
-                if not source_path.is_file():
-                    raise CompilationError(f"Missing embedded resource: {source_path}")
-                media_type = media_type_for_image(source_path)
-                if media_type not in profile["resources"]["supportedImageMediaTypes"]:
-                    raise CompilationError(f"Unsupported configured image media type: {media_type}")
-                size, digest = sha256_file(source_path)
-                resource = {
-                    **common,
-                    "resourceKind": "goal-visualization",
-                    "resourceType": "image",
-                    "delivery": "embedded",
-                    "runtimeRequired": True,
-                    "artifactPath": artifact_path,
-                    "publicUrl": url,
-                    "mediaType": media_type,
-                    "bytes": size,
-                    "sha256": digest,
-                    "role": raw_link.get("role"),
-                    "title": raw_link.get("title"),
-                    "provider": raw_link.get("provider"),
-                    "description": raw_link.get("description"),
-                    "altText": raw_link.get("altText"),
-                    "language": raw_link.get("lang"),
-                    "license": raw_link.get("license"),
-                    "reviewStatus": raw_link.get("reviewStatus"),
-                }
-                binary_inputs.append(
-                    {
-                        "resourceId": resource_id,
-                        "sourcePath": str(source_path.relative_to(REPO_ROOT)).replace("\\", "/"),
-                        "artifactPath": artifact_path,
-                        "bytes": size,
-                        "sha256": digest,
-                    }
-                )
-            elif raw_link.get("type") == "assessment-material":
-                if not material_profile:
-                    raise CompilationError("Required assessment material needs the common runtime 1.3 profile")
-                url = raw_link.get("url")
-                prefix = "/" + profile["resources"]["assessmentMaterialOutputPrefix"].rstrip("/") + "/"
-                exam = goal.get("examData")
-                if (raw_link.get("resourceType") != "image" or not isinstance(url, str)
-                        or not url.startswith(prefix) or not url.endswith((".svg", ".png"))
-                        or not isinstance(exam, dict) or exam.get("reviewStatus") != "released"):
-                    raise CompilationError(f"Invalid required SVG assessment material on {goal['id']}")
-                if not any(isinstance(exam.get(field), str) and url in exam[field] for field in ("taskContent", "taskContentEn")):
-                    raise CompilationError(f"Assessment stimulus URL is not bound to {goal['id']}")
-                artifact_path = url[1:]
-                source_path = safe_join(public_root, artifact_path)
-                if not source_path.is_file():
-                    raise CompilationError(f"Missing required assessment material: {source_path}")
-                if url.endswith(".svg"):
-                    try:
-                        validate_static_assessment_svg(source_path.read_bytes())
-                    except (ValueError, UnicodeError) as error:
-                        raise CompilationError(f"Unsafe assessment SVG on {goal['id']}: {error}") from error
-                    media_type = "image/svg+xml"
-                else:
-                    media_type = media_type_for_image(source_path)
-                    if media_type != "image/png":
-                        raise CompilationError("Assessment PNG has incompatible payload bytes")
-                size, digest = sha256_file(source_path)
-                binding = material_by_url[url]
-                if (size, digest, media_type) != (binding["bytes"], binding["sha256"], binding["mediaType"]):
-                    raise CompilationError("Required assessment material bytes differ from the pinned original stimulus")
-                resource = {
-                    **common, "resourceKind": "assessment-material", "resourceType": "image",
-                    "delivery": "embedded", "runtimeRequired": True, "artifactPath": artifact_path,
-                    "publicUrl": url, "mediaType": media_type, "bytes": size, "sha256": digest,
-                    "title": raw_link.get("title"), "provider": raw_link.get("provider"),
-                    "description": raw_link.get("description"), "language": raw_link.get("lang"),
-                    "license": raw_link.get("license"),
-                }
-                binary_inputs.append({"resourceId": resource_id, "sourcePath": str(source_path.relative_to(REPO_ROOT)).replace("\\", "/"),
-                                      "artifactPath": artifact_path, "bytes": size, "sha256": digest})
-            else:
-                resource = {
-                    **common,
-                    "resourceKind": "tool",
-                    "resourceType": raw_link.get("resourceType"),
-                    "delivery": "external",
-                    "runtimeRequired": False,
-                    "externalUrl": raw_link.get("url"),
-                    "mediaType": profile["resources"]["externalToolMediaType"],
-                    "bytes": None,
-                    "sha256": None,
-                    "title": raw_link.get("title"),
-                    "provider": raw_link.get("provider"),
-                    "description": raw_link.get("description"),
-                    "language": raw_link.get("lang"),
-                }
-                if raw_link.get("license") is not None:
-                    resource["license"] = raw_link["license"]
-            resources.append(resource)
-    resource_index = {
-        "$schema": v13_contracts.RESOURCE_SCHEMA_ID if material_profile else SCHEMA_IDS["resource-index"],
-        "indexFormatVersion": "1.3" if material_profile else "1.0",
-        "resources": resources,
-    }
-    validate_schema(resource_index, "resource-index", "resource index")
+    resource_index, binary_inputs, material_uses = compile_resource_index(profile, compiled_landscape, source_goals)
+    resources = resource_index["resources"]
     write_json(output_root, resource_index_path, resource_index)
 
     (
@@ -3781,6 +3914,7 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
 
     resource_id_by_owner_order = {
         (resource["ownerGoalId"], resource["order"]): resource["resourceId"] for resource in resources
+        if "edition" not in resource
     }
     for goal_index, goal in enumerate(goals):
         source_key = goal_keys[goal["id"]]
@@ -3852,6 +3986,9 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
                 card_keys[(deck["deckId"], deck["language"], card["id"])],
             )
     for resource in resources:
+        if "englishResourceId" in resource:
+            hard(resource_keys[resource["resourceId"]], "/englishResourceId", "resource.english-resource-id",
+                 resource_keys[resource["englishResourceId"]])
         hard(
             resource_keys[resource["resourceId"]],
             pointer("landscapeId"),
@@ -3945,7 +4082,7 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
     seeds = [landscape_key, *[view_keys[view_id] for view_id in sorted(view_keys)]]
     if material_profile:
         # Required package payload roots, not pedagogical prerequisite edges.
-        seeds.extend(resource_keys[item["resourceId"]] for item in material_bindings)
+        seeds.extend(resource_keys[item["resourceId"]] for item in profile["resources"]["assessmentMaterials"])
     adjacency: dict[str, set[str]] = defaultdict(set)
     for reference in references:
         if reference["strength"] == "hard":
@@ -4087,6 +4224,7 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
                 "resourceKind": resource["resourceKind"] if resource["delivery"] == "embedded" else "external-tool",
                 "landscapeId": resource["landscapeId"],
                 "goalId": resource["ownerGoalId"],
+                **({"edition": resource["edition"]} if "edition" in resource else {}),
                 "delivery": resource["delivery"],
                 "runtimeRequired": resource["runtimeRequired"],
                 "mediaType": resource["mediaType"],
@@ -4132,10 +4270,13 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
             for _role, logical_id, path, _document in learning_unit_documents
         ]
     if material_profile:
-        runtime_catalog["$schema"] = v13_contracts.CATALOG_SCHEMA_ID
-        runtime_catalog["catalogVersion"] = v13_contracts.RUNTIME_CONTRACT_VERSION
-        runtime_catalog["runtimeContractVersion"] = v13_contracts.RUNTIME_CONTRACT_VERSION
+        resource_contract = v15_contracts if language_profile else v13_contracts
+        runtime_catalog["$schema"] = resource_contract.CATALOG_SCHEMA_ID
+        runtime_catalog["catalogVersion"] = resource_contract.RUNTIME_CONTRACT_VERSION
+        runtime_catalog["runtimeContractVersion"] = resource_contract.RUNTIME_CONTRACT_VERSION
         runtime_catalog["capabilities"].append(v13_contracts.CAPABILITY)
+    if language_profile:
+        runtime_catalog["capabilities"].append(v15_contracts.CAPABILITY)
     validate_schema(runtime_catalog, "runtime-catalog", "runtime catalog")
     write_json(output_root, runtime_catalog_path, runtime_catalog)
 
@@ -4362,7 +4503,7 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
     if learning_unit_profile:
         build_inputs["learningUnitReviews"] = learning_unit_inputs
     if material_profile:
-        build_inputs["assessmentMaterialUses"] = [{**use, "resourceId": material_by_url[use["url"]]["resourceId"]} for use in material_uses]
+        build_inputs["assessmentMaterialUses"] = material_uses
     write_json(output_root, "metadata/build-inputs.json", build_inputs)
 
     summary = {

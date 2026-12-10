@@ -1,5 +1,6 @@
 package com.skillpilot.backend.landscape;
 
+import com.skillpilot.backend.api.GoalSourceLink;
 import com.skillpilot.backend.api.LandscapeOverviewResponse;
 import com.skillpilot.backend.api.TopicSummary;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -711,15 +712,15 @@ public class LandscapeService {
             }
             Map<String, Object> copy = null;
             for (String field : LINK_TEXT_FIELDS) {
-                if (link.get(field + "En") instanceof String text && StringUtils.hasText(text)) {
+                if (link.get(field + "En") instanceof String text && GoalSourceLink.hasEditionText(text)) {
                     if (copy == null) copy = new LinkedHashMap<>(link);
                     copy.put(field, text);
                 }
             }
             if ("image".equals(link.get("resourceType"))
-                    && link.get("urlEn") instanceof String url && StringUtils.hasText(url)
+                    && link.get("urlEn") instanceof String url && GoalSourceLink.hasEditionText(url)
                     && link.get("reviewStatusEn") instanceof String status
-                    && com.skillpilot.backend.api.GoalSourceLink.curatedImageStatus(status)) {
+                    && GoalSourceLink.curatedImageStatus(status)) {
                 if (copy == null) copy = new LinkedHashMap<>(link);
                 copy.put("url", url);
                 copy.put("reviewStatus", status);
