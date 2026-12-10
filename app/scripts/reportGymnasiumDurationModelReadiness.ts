@@ -222,7 +222,7 @@ const inferSubject = (source: SourceExtraction, path: string, m6Subjects: Set<st
     .find((value): value is string => !!value)
   if (fromTags) return fromTags
 
-  const haystack = `${path} ${source.title ?? ''}`.toLocaleLowerCase('de-DE')
+  const haystack = `${repoPath(path)} ${source.title ?? ''}`.toLocaleLowerCase('de-DE')
   return Array.from(m6Subjects).find((subject) => haystack.includes(subject.toLocaleLowerCase('de-DE')))
 }
 
@@ -245,8 +245,8 @@ const inferJurisdiction = (source: SourceExtraction, path: string) => {
 const inferStage = (source: SourceExtraction, path: string) => {
   const stage = source.stage?.trim()
   if (stage) return stage
-  if (path.includes('/lower-secondary/')) return 'SekI'
-  if (path.includes('/upper-secondary/')) return 'SekII'
+  if (repoPath(path).includes('/lower-secondary/')) return 'SekI'
+  if (repoPath(path).includes('/upper-secondary/')) return 'SekII'
   return 'CrossStage'
 }
 
