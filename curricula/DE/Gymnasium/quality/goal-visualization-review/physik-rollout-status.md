@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-09T09:05:16.685Z
+Generated: 2026-12-10T18:15:37.983Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 889 |
-| Atomare Ziele im Visualisierungs-Scope | 497 |
-| Ziele mit primaerem Visualisierungslink | 497 |
+| Alle Ziele in der Landschaft | 893 |
+| Atomare Ziele im Visualisierungs-Scope | 498 |
+| Ziele mit primaerem Visualisierungslink | 498 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 497 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 498 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,7 +30,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 30 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 31 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -38,7 +38,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Status | Count |
 | --- | --- |
 | `accepted` | 102 |
-| `pilot` | 395 |
+| `pilot` | 396 |
 
 ## Ledger Decisions
 
@@ -148,6 +148,7 @@ Keine Eintraege.
 | `922f32ba-f214-5a82-be5c-1111aca51d4a` | Einen Audio-Licht-Übertragungsversuch funktional umsetzen | `accepted` | - |
 | `f505f039-3f07-5afe-88b8-f02532e9c2f0` | Einen Modellversuch zu optischem Multiplexing entwickeln | `accepted` | - |
 | `e19fccd7-6a35-5c9e-86e1-dcca76481e9c` | Elektrische Dipolfelder mit dem EKG verknüpfen | `pilot` | `deferred_provider_limitation` |
+| `dd725435-fcd1-5649-b1b2-ab93f23e032f` | Erklären, warum Verschränkung allein keine Nachricht überträgt | `pilot` | - |
 | `49bb609a-bfb7-5391-9120-f5fc737efb9a` | Exoplanetenkandidaten mit der Transitmethode erklären | `pilot` | `deferred_provider_limitation` |
 | `6dca3b0a-c872-543b-808f-97e855f5fafd` | Exoplanetenkandidaten mit Stern-Radialbewegungen erklären | `pilot` | `deferred_provider_limitation` |
 | `e0004439-ed34-5caf-858a-6107918224eb` | Fallhöhe und Fallzeit in einem Messprotokoll festhalten | `pilot` | - |
@@ -167,7 +168,8 @@ Keine Eintraege.
 | `69280706-5af6-5788-85b7-93287c2ffe74` | Stern-Endstadien aus Anfangsmasse und Massenverlust prognostizieren | `accepted` | - |
 | `77ab31a9-8961-511c-8637-06e98023d869` | Transistorschaltung selbst aufbauen und untersuchen | `accepted` | - |
 | `d8b2b349-b83a-5225-a180-1afe205750cd` | Transistorstromverstärkung selbst experimentell untersuchen | `accepted` | - |
-| `c52d55c3-b687-586c-b0f9-8ffcd1069424` | Urknallmodell anhand kosmologischer Beobachtungen erläutern | `pilot` | - |
+
+Weitere 1 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
