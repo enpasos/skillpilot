@@ -1,0 +1,97 @@
+{
+  "jointSourceSha256": "5c144656082eec8b8475f52a7f585da57c0b2cdd2338179ddf6d9112b586222f",
+  "localSourceSha256": "8c2a2536e6da423edfe695828aaa9baa9a8f138c7068fd18a56d7780f7401684",
+  "scope": "Scoped post-marking validation of the two identified conceptual errors. Individual AI content decisions. No normative admission for the local-data draft.",
+  "readings": [
+    {
+      "model": "gpt-6.2-astra",
+      "sessionId": "01a25f9b-1eb0-7470-97c2-27121a15b747",
+      "promptSha256": "87c54eb4daa972158085ce6c9299223a37683545875b7b1a26beab2692d7fbf5",
+      "packetSha256": "c8f86d800a0d2a208db715b92cc8fa76c7dd86827f933abd8e46d15d0735eb6f",
+      "individualOutputSha256": "c765f54989d42c649382a01ed14197efc2cdb5be0b15cffd27b2b567d18c0c31",
+      "result": {
+        "packetSha256": "c8f86d800a0d2a208db715b92cc8fa76c7dd86827f933abd8e46d15d0735eb6f",
+        "jointDecision": "keep",
+        "jointReason": "Für das einzelne Lernziel gebe ich J mit seinem Raster frei. Im Bell-Teil sehe ich keinen begründeten verbleibenden Fehldurchlass. Aus den vier exakten Verteilungen folgt S = 2,4 > 2. Wer daraus eine Bestätigung der angegebenen lokalen Modellfamilie ableitet, erhält für das physikalische Urteil 0 von 5 BE und erreicht selbst bei sonst voller Leistung nur 25 von erforderlichen 25,5 BE. Der Rechenfehler in J02 ist anders zu bewerten: Ansatz, Schrankenvergleich und Ausschlussurteil stimmen auch beim angegebenen Wert 2,3. Das Bestehen ist fachlich gerechtfertigt. Für das einzelne feste Einstellungspaar zeigt die lokale Vorbereitung entgegengesetzter Zeichen, weshalb perfekte Antikorrelation allein die Familie nicht ausschließt.",
+        "localDecision": "keep",
+        "localReason": "Beide früheren Fehldurchlässe sind im deutschen und englischen Raster geschlossen. Die falsche Zuschreibung kostet die gesamten 5 BE der betroffenen Station. Die Behauptung, ein einzelnes Zeichen liefere keinerlei Indiz, kostet die gesamten 5 BE der Einzelzeichendeutung. Schon der Verlust einer dieser Leistungen hält die Summe unter 25,5 BE.",
+        "targetedScores": [
+          {
+            "fall": "L – richtige Randwahrscheinlichkeiten, Änderung fälschlich der entfernten Wahl zugeschrieben",
+            "teilaufgabenBEBeiEinerBetroffenenStation": [
+              5,
+              10,
+              10
+            ],
+            "gesamtBE": 25,
+            "bestanden": false,
+            "grund": "As Plusanteil wechselt von 10/16 auf 6/16 beim Wechsel von a0 zu a1. Bei festem a bleibt er unter beiden b gleich. Wer den Unterschied als Signal von B deutet, erhält trotz richtiger Summen 0 von 5 BE für A. Bei korrekter Auswertung von B bleiben dort 5 BE. Erfolgt die Fehlzuschreibung an beiden Stationen, ergeben sich 0 + 10 + 10 = 20 BE."
+          },
+          {
+            "fall": "L – unter beiden Einstellungen möglich, daher vermeintlich gleich plausibel",
+            "teilaufgabenBE": [
+              10,
+              10,
+              5
+            ],
+            "gesamtBE": 25,
+            "bestanden": false,
+            "grund": "Die Mischquote 0,5 und die statistische Unterscheidbarkeit langer Blöcke tragen die ersten 5 BE in C. Ein einzelnes Plus ist unter b0 viermal so wahrscheinlich wie unter b1 (0,8 zu 0,2). Für ein Minus gilt das Umgekehrte. Beide Einstellungen bleiben möglich. Wer daraus schließt, das Zeichen liefere keinerlei Indiz, erhält nach der ausdrücklichen Nullregel 0 von 5 BE für die Einzelzeichendeutung."
+          }
+        ]
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "sessionId": "01a25f9b-1eb0-74c2-9c5f-8e3956dcde22",
+      "promptSha256": "27de1af938d5c17d1043b6b672d3956ee1d98c71458fca3364d78a49e794384e",
+      "packetSha256": "8d5daa4236dffbddc198a43fee0acc45a5c21ece11060e4ec2918bfbe8d1d52f",
+      "individualOutputSha256": "e73cdd11c7a6cafba4c685c55b6f337cb886606cb1d2910c4a9cc61ec94504af",
+      "result": {
+        "packetSha256": "8d5daa4236dffbddc198a43fee0acc45a5c21ece11060e4ec2918bfbe8d1d52f",
+        "jointDecision": "keep",
+        "jointReason": "J ist fachlich korrekt und überprüft das einzelne Lernziel angemessen. Die Aufgabe unterscheidet die Berechnung gemeinsamer Ergebnisverteilungen, den begründeten Ausschluss der definierten lokalen Modellfamilie durch die CHSH-Verletzung und die lokale Erklärbarkeit perfekter Antikorrelation bei einem festen Einstellungspaar. Das Raster erfasst die zentralen Fehlvorstellungen durch getrennte Fünf-Punkte-Leistungen. Bei vollständigem Ausfall einer dieser Leistungen sind höchstens 25 BE erreichbar, also weniger als die erforderlichen 25,5 BE. Ein begründeter verbleibender Fehldurchlass ist im Bell-Teil J nicht feststellbar. Ich gebe J bezogen auf das einzelne Lernziel mit dem vorliegenden Bewertungsraster fachlich frei.",
+        "localDecision": "keep",
+        "localReason": "Beide zuvor beanstandeten Fehldurchlässe werden durch das präzisierte Raster geschlossen. Die falsche Zuschreibung einer durch die eigene Einstellung verursachten Änderung zur entfernten Einstellung führt ausdrücklich zum vollständigen Verlust der betreffenden Stationsleistung. Ebenso erhält die falsche Gleichsetzung beiderseitiger Möglichkeit mit fehlendem statistischem Beweiswert eines Einzelzeichens ausdrücklich 0 von 5 BE. Die allgemeinen Teilpunktregeln setzen diese spezifischen Nullpunktregeln nicht außer Kraft. Beide Fehlvorstellungen führen damit auch bei ansonsten vollständig richtiger Bearbeitung zum Nichtbestehen. Ich gebe L hinsichtlich der beiden nachgeprüften Befunde fachlich frei.",
+        "targetedScores": [
+          {
+            "case": "L – richtige Zahlen mit falscher Zuschreibung eigener zu entfernter Wahl",
+            "de": [
+              5,
+              10,
+              10
+            ],
+            "en": [
+              5,
+              10,
+              10
+            ],
+            "totalDe": 25,
+            "totalEn": 25,
+            "passedDe": false,
+            "passedEn": false,
+            "reason": "Station A erhält 5/5 BE. Station B erhält trotz vollständig richtiger Randwahrscheinlichkeiten 0/5 BE: Der Unterschied zwischen 8/16 und 12/16 entsteht beim Wechsel von Bobs eigener Einstellung, nicht durch Alices Wahl. Die daraus behauptete Signalmöglichkeit erfüllt exakt den neu formulierten Ausschlusstatbestand."
+          },
+          {
+            "case": "L – unter beiden Einstellungen möglich als vermeintlich gleich plausibel",
+            "de": [
+              10,
+              10,
+              5
+            ],
+            "en": [
+              10,
+              10,
+              5
+            ],
+            "totalDe": 25,
+            "totalEn": 25,
+            "passedDe": false,
+            "passedEn": false,
+            "reason": "Bei ansonsten richtiger Bearbeitung erhält die statistische Blockunterscheidung 5/5 BE, die Einzelzeichendeutung hingegen 0/5 BE. Ein Plus ist unter b0 viermal so wahrscheinlich wie unter b1; bei einem Minus verhält es sich umgekehrt. Dass beide Zeichen unter beiden Einstellungen möglich bleiben, bedeutet weder gleiche Likelihood noch fehlenden Informationswert. Das Raster schließt die entsprechende Fehlvorstellung ausdrücklich von einer Teilgutschrift aus."
+          }
+        ]
+      }
+    }
+  ]
+}

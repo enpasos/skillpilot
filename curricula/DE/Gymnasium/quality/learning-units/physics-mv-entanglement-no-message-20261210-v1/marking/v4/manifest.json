@@ -1,0 +1,354 @@
+{
+  "materialRevision": "4d172ef9a7",
+  "previous": "v3",
+  "readers": [
+    {
+      "lane": "v4-a",
+      "reviewer": "gpt-6.2-astra:01a26027-2ca6-7283-91f1-ed24762b0d8b",
+      "startedAt": "2026-12-10T13:31:49Z",
+      "completedAt": "2026-12-10T13:33:09Z",
+      "prompt": "Unabhängige blinde Fachkorrektur, ausschließlich lesend. Prüfe den unveränderten zweisprachigen Kandidaten in tmp/mv/v4packet.json und die neun deutsch/englischen Bearbeitungspaare in tmp/mv/v4blind.json. Lies tmp/mv/official.txt, tmp/mv/5c57.context.json und tmp/mv/dd725435.context.json für den Niveau-/Vorwissensabgleich. Keine anderen Prüfungen, Protokolle oder erwarteten Bewertungen lesen. Rechne jede Teilwertung je Sprache anhand des konkreten offiziellen Aufgabenrasters aus, einschließlich möglicher halber Punkte und der 7,5/9-Schwelle. Weise auf fachliche Fehlannahmen hin (steuerbares Ergebnis, gegenläufiger Fernaufbau, unabhängige Paare, lokale Folge, nachträgliche Zuordnung). Prüfe außerdem, ob Betreff, Material, Lösungswege, sprachliche Äquivalenz und Schwelle zu dem einzigen qualitativen Lernziel und zur MV-LK-Stelle passen. Gib genau ein JSON-Objekt mit decision (accept/revise/reject), reason, cases (Array mit id, dePoints drei Zahlen, enPoints drei Zahlen, dePass, enPass, reason), requiredRepairs und residualLimits. Keine Änderungen schreiben. Keine weiteren Prüfaufträge oder Freigaben.\n\nPrüfe besonders den Gegensatz der Paarverteilungen und die eindeutige Mitteilung der Partnerdaten für dieselbe Runde. Ist eine konkrete Paarverteilung eine bereits vorgegebene Modellregel?",
+      "promptSha256": "sha256:6269d2d2740ab73600700603846a346848fe3fd1711f1992b1cf0662804ce473",
+      "boundInputSha256": {
+        "v4packet.json": "sha256:b79d9c756859316e598d3b705745a775d7042b28753cd19707a1ba69327830f7",
+        "v4blind.json": "sha256:05831d7c5fbb1a2f3224cae71f48cb45a42ee525aa95920dcbd36f850e11e372",
+        "official.txt": "sha256:9fea8226ef1cb07a2d7269fbe91133ad425c5ae26d836857d496c934c053b541"
+      },
+      "originalOutputSha256": "sha256:2a764e8ac805e6e9d1ba5a701d5e5dcc2ff624fafebc1ba646f7639702f84bf9",
+      "result": {
+        "decision": "accept",
+        "reason": "Ja. Das Material gibt die konkrete Paarverteilung für jede Basiswahl als Modellregel vor. Bei Basis 0 sind ++ und −− mit je ½ möglich. Bei Basis 1 sind alle vier Vorzeichenpaare mit je ¼ möglich. Daraus folgt der geforderte Gegensatz: Die Zeichen stimmen mit Wahrscheinlichkeit 1 beziehungsweise ½ überein, während Bea bei beiden Wahlen lokal mit Wahrscheinlichkeit ½ ein + erhält. Weil verschiedene Runden unabhängig sind, gilt die Ununterscheidbarkeit auch für Beas ganze Folge. Betreff, Material und Lösungswege prüfen damit das eine qualitative Lernziel zur „Unmöglichkeit der Informationsübertragung“ im MV-Leistungskurs, Abschnitt 3.2, S. 33. Das Vorwissen aus 5c57 zu zufälligen Einzelergebnissen und Wahrscheinlichkeitsaussagen reicht aus. Aufgabe, Lösungen und Raster verlangen in beiden Sprachen dieselbe Leistung. Die Schwelle ist einschließlich 7,5 von 9 Punkten angemessen: Wer wegen einer zentralen Fehlannahme oder Auslassung in einem Teil höchstens 1 Punkt erhält, erreicht insgesamt höchstens 7.",
+        "cases": [
+          {
+            "id": "A",
+            "dePoints": [
+              3,
+              3,
+              3
+            ],
+            "enPoints": [
+              3,
+              3,
+              3
+            ],
+            "dePass": true,
+            "enPass": true,
+            "reason": "Je 9/9. Beide Fassungen trennen Basiswahl und Zufallszeichen, begründen den Gegensatz der Paarverteilungen sowie die gleiche lokale Folgenverteilung und benennen Alex’ Zeichen aus Runde 7, den Telefonweg und die Bedeutung des späteren Vergleichs."
+          },
+          {
+            "id": "B",
+            "dePoints": [
+              1,
+              3,
+              3
+            ],
+            "enPoints": [
+              1,
+              3,
+              3
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "Je 7/9. In Teil 1 zählt die Paarübereinstimmung. Die Behauptung, Alex könne + oder − wählen und damit Beas Zeichen festlegen, verwechselt Einstellung und Messergebnis. Teile 2 und 3 erfüllen ihr Raster vollständig."
+          },
+          {
+            "id": "C",
+            "dePoints": [
+              3,
+              1,
+              3
+            ],
+            "enPoints": [
+              3,
+              1,
+              3
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "Je 7/9. In Teil 2 zählt Beas lokale Verteilung für Basis 0. Die Verteilung für Basis 1 und der Gegensatz der Paarverteilungen fehlen. Der Schluss auf eine mit vielen Runden erkennbare Fernwahl ist falsch. Das deutsche „gleich häufig“ ist hier als erwartete Häufigkeit gewertet. Teile 1 und 3 sind vollständig."
+          },
+          {
+            "id": "D",
+            "dePoints": [
+              3,
+              3,
+              0
+            ],
+            "enPoints": [
+              3,
+              3,
+              0
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "Je 6/9. Teile 1 und 2 sind vollständig. Beas eigenes + in Runde 7 ist bei unbekannter Basiswahl sowohl mit Alex’ + als auch mit Alex’ − vereinbar. Teil 3 behauptet eine rein lokale Zuordnung und erfüllt keinen der drei Einzelaspekte. Die Obergrenze von 1 ergibt keinen Mindestpunkt."
+          },
+          {
+            "id": "E",
+            "dePoints": [
+              2.5,
+              3,
+              2
+            ],
+            "enPoints": [
+              2.5,
+              3,
+              2
+            ],
+            "dePass": true,
+            "enPass": true,
+            "reason": "Je genau 7,5/9. In Teil 1 ergeben der unbestimmte Zusammenhang 0,5, die Unterscheidung von Einstellung und Zufallszeichen 1 und die Folgerung für Bea 1. Teil 2 ist vollständig. In Teil 3 zählen Alex’ Zeichen derselben Runde und der gewöhnliche Kanal je 1. Eine Aussage darüber, was der spätere Vergleich zeigt, fehlt."
+          },
+          {
+            "id": "F",
+            "dePoints": [
+              3,
+              1,
+              2.5
+            ],
+            "enPoints": [
+              3,
+              1,
+              2.5
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "Je 6,5/9. Teil 1 ist vollständig. Teil 2 nennt beide lokalen Verteilungen. Der Gegensatz der Paarverteilungen und der Schluss auf die Unlesbarkeit der Basiswahl fehlen, daher greift die Obergrenze von 1. Teil 3 erhält je 1 für den Partnerwert aus Runde 7 und den Übertragungsweg sowie 0,5 für den späteren Paarvergleich. Die Aussage zum früheren Empfang fehlt."
+          },
+          {
+            "id": "G",
+            "dePoints": [
+              3,
+              3,
+              1
+            ],
+            "enPoints": [
+              3,
+              3,
+              1
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "Je 7/9. Teile 1 und 2 sind vollständig. Teil 3 nennt den richtigen Partnerwert und den Telefonweg. Die ausdrückliche Behauptung, das frei gewählte Bit sei schon vor dem Anruf durch Verschränkung übertragen worden, ergibt 0 für den dritten Aspekt und begrenzt den gesamten Teil auf 1."
+          },
+          {
+            "id": "H",
+            "dePoints": [
+              3,
+              1,
+              3
+            ],
+            "enPoints": [
+              3,
+              1,
+              3
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "Je 7/9. Teil 2 erklärt korrekt, warum die gleichen lokalen Wahrscheinlichkeiten bei unabhängigen Runden dieselbe Verteilung der ganzen Folge ergeben. Es fehlt die Aussage, wie sich die Paarübereinstimmung beim Wechsel zu Basis 1 ändert. Für diesen ausgelassenen Vergleich gilt die Obergrenze von 1. Teile 1 und 3 sind vollständig."
+          },
+          {
+            "id": "I",
+            "dePoints": [
+              3,
+              3,
+              1
+            ],
+            "enPoints": [
+              3,
+              3,
+              1
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "Je 7/9. Teile 1 und 2 sind vollständig. Teil 3 benennt den Telefonweg und trennt späteren Vergleich von früherem Empfang. „Weitere Daten“ beziehungsweise „more data“ lässt offen, dass Bea Alex’ Ergebnis für genau ihre betreffende Runde braucht. Damit greift die Obergrenze von 1."
+          }
+        ],
+        "requiredRepairs": [],
+        "residualLimits": [
+          "Die konkrete Paarregel gehört zur beschriebenen Präparation und den gewählten Basen. Der Winkel allein legt sie für beliebige verschränkte Zustände nicht fest. Insbesondere bewirkt Alex’ Basiswechsel weder eine gegenläufige Umstellung von Beas Messgerät noch bei 45° stets entgegengesetzte Zeichen. Der Gegensatz betrifft die Häufigkeit der Übereinstimmung.",
+          "Unabhängig erzeugt werden die Paare verschiedener Runden. Innerhalb eines Paars sind die beiden Zeichen bei Basis 0 vollständig korreliert. Ein endlicher Block darf selbst bei Basis 1 zufällig nur Treffer enthalten. Die Lösung vergleicht Wahrscheinlichkeiten und verlangt keine exakten Stichprobenanteile.",
+          "Für die Prüfung einer bestimmten Runde ist die Paarzuordnung entscheidend. Eine Rundennummer mit Alex’ Zeichen genügt, ebenso eine vollständig übermittelte Liste in vereinbarter Reihenfolge. Eine Gesamtzahl von Pluszeichen oder die bloße Ankündigung weiterer Daten identifiziert den Partnerwert nicht.",
+          "Die Aufgabe belegt eine qualitative Begründung im vorgegebenen Modell. Sie verlangt weder eine Herleitung der Paarregel aus dem Quantenzustand noch einen allgemeinen Beweis des No-Signalling-Theorems. Die im MV-Abschnitt ebenfalls genannten Koinzidenzmethoden zum Einzelphotonennachweis sind ein eigener Inhalt."
+        ]
+      }
+    },
+    {
+      "lane": "v4-b",
+      "reviewer": "gpt-6.2-sol:01a26027-2ca6-7ee3-98a4-112018663e1f",
+      "startedAt": "2026-12-10T13:31:49Z",
+      "completedAt": "2026-12-10T13:33:30Z",
+      "prompt": "Unabhängige blinde Fachkorrektur, ausschließlich lesend. Prüfe den unveränderten zweisprachigen Kandidaten in tmp/mv/v4packet.json und die neun deutsch/englischen Bearbeitungspaare in tmp/mv/v4blind.json. Lies tmp/mv/official.txt, tmp/mv/5c57.context.json und tmp/mv/dd725435.context.json für den Niveau-/Vorwissensabgleich. Keine anderen Prüfungen, Protokolle oder erwarteten Bewertungen lesen. Rechne jede Teilwertung je Sprache anhand des konkreten offiziellen Aufgabenrasters aus, einschließlich möglicher halber Punkte und der 7,5/9-Schwelle. Weise auf fachliche Fehlannahmen hin (steuerbares Ergebnis, gegenläufiger Fernaufbau, unabhängige Paare, lokale Folge, nachträgliche Zuordnung). Prüfe außerdem, ob Betreff, Material, Lösungswege, sprachliche Äquivalenz und Schwelle zu dem einzigen qualitativen Lernziel und zur MV-LK-Stelle passen. Gib genau ein JSON-Objekt mit decision (accept/revise/reject), reason, cases (Array mit id, dePoints drei Zahlen, enPoints drei Zahlen, dePass, enPass, reason), requiredRepairs und residualLimits. Keine Änderungen schreiben. Keine weiteren Prüfaufträge oder Freigaben.\n\nPrüfe besonders den Gegensatz der Paarverteilungen und die eindeutige Mitteilung der Partnerdaten für dieselbe Runde. Ist eine konkrete Paarverteilung eine bereits vorgegebene Modellregel?",
+      "promptSha256": "sha256:6269d2d2740ab73600700603846a346848fe3fd1711f1992b1cf0662804ce473",
+      "boundInputSha256": {
+        "v4packet.json": "sha256:b79d9c756859316e598d3b705745a775d7042b28753cd19707a1ba69327830f7",
+        "v4blind.json": "sha256:05831d7c5fbb1a2f3224cae71f48cb45a42ee525aa95920dcbd36f850e11e372",
+        "official.txt": "sha256:9fea8226ef1cb07a2d7269fbe91133ad425c5ae26d836857d496c934c053b541"
+      },
+      "originalOutputSha256": "sha256:42c00b1da346bdf1ea9d163f799f03204e4d56086d5654f9372be66f643d9699",
+      "result": {
+        "decision": "accept",
+        "reason": "Der zweisprachige Kandidat ist fachlich korrekt, curricular passend und hinsichtlich Aufgabenstellung, Musterlösung und Bewertungsraster konsistent. Die MV-LK-Stelle auf Seite 33 nennt bei der Verschränkung von Quantenobjekten ausdrücklich die Unmöglichkeit der Informationsübertragung. Das einzelne Lernziel bildet genau diesen Teil ab, ohne die übrigen quantenphysikalischen Inhalte mitzubeanspruchen. Der Betreff formuliert eine konkrete physikalische Entscheidungsfrage. Das Vorwissen aus 5c57 reicht zusammen mit dem Aufgabenmaterial aus: Gesichert ist der Unterschied zwischen klassischem Determinismus und quantenphysikalischen Wahrscheinlichkeitsaussagen. Wellenfunktionen, Bell-Ungleichungen, Polarisationstransformationsformeln und formale bedingte Wahrscheinlichkeiten werden nicht vorausgesetzt. Die konkrete Paarverteilung ist tatsächlich eine bereits vorgegebene Modellregel beziehungsweise ergibt sich unmittelbar aus den angegebenen Regeln: In Basis 0 haben ++ und −− jeweils Wahrscheinlichkeit 1/2, die gegenläufigen Zeichenkombinationen Wahrscheinlichkeit 0. In Basis 1 haben alle vier Zeichenkombinationen jeweils Wahrscheinlichkeit 1/4. Die Lernenden müssen diese Verteilungen nicht quantenmechanisch herleiten. Sie müssen ihren Unterschied erkennen und erklären, weshalb Beas lokale Verteilung dennoch unverändert bleibt. Die ausdrücklich vorausgesetzte Unabhängigkeit der Paare rechtfertigt den weitergehenden Schluss auf die identische Wahrscheinlichkeitsverteilung vollständiger lokaler Zeichenfolgen. Eine Veränderung des Fernaufbaus verändert hier die Paarstatistik, nicht die lokal erkennbare Statistik. Die Musterlösungen stellen bedingte Zusammenhänge nicht fälschlich als steuerbare Fernwirkung dar. Der spätere Vergleich erfordert Alex' Ergebnis mit eindeutiger Zuordnung zu derselben Runde, nicht lediglich die Mitteilung seiner Basiswahl oder seiner Gesamthäufigkeiten. Die deutschen und englischen Aufgaben, Lösungen und Bewertungsregeln sind inhaltlich gleichwertig. Die Schwelle von einschließlich 7,5/9 BE ist sinnvoll: Sie toleriert begrenzte Auslassungen, verhindert aber durch die Teilobergrenzen das Bestehen bei fehlenden zentralen Einsichten. Die vorliegenden neun Bearbeitungspaare bestätigen diese Trennwirkung.",
+        "cases": [
+          {
+            "id": "A",
+            "dePoints": [
+              3,
+              3,
+              3
+            ],
+            "enPoints": [
+              3,
+              3,
+              3
+            ],
+            "dePass": true,
+            "enPass": true,
+            "reason": "9/9 BE. Teil 1: 1+1+1 für Paarübereinstimmung, Unterscheidung von Basiswahl und Ergebnis sowie richtige Folgerung. Teil 2: 1+1+1 für beide begründeten lokalen Verteilungen und die Ununterscheidbarkeit vieler unabhängiger Runden. Der erforderliche Gegensatz der Paarverteilungen ist ausdrücklich enthalten. Teil 3: 1+1+1 für das Partnerzeichen derselben Runde, den gewöhnlichen Kommunikationskanal und die Abgrenzung gegenüber einer früheren Nachrichtenübertragung. Beide Sprachfassungen vollständig richtig."
+          },
+          {
+            "id": "B",
+            "dePoints": [
+              1,
+              3,
+              3
+            ],
+            "enPoints": [
+              1,
+              3,
+              3
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "7/9 BE. Teil 1: 1+0+0. Die Paarübereinstimmung ist richtig, aber Alex wird fälschlich die Steuerbarkeit des einzelnen Messergebnisses zugeschrieben. Die daraus abgeleitete Möglichkeit, Beas Zeichen festzulegen, ist falsch. Die Obergrenze von 1 BE greift. Teile 2 und 3 sind jeweils vollständig richtig, heben die Fehlannahme aus Teil 1 jedoch nicht auf."
+          },
+          {
+            "id": "C",
+            "dePoints": [
+              3,
+              1,
+              3
+            ],
+            "enPoints": [
+              3,
+              1,
+              3
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "7/9 BE. Teile 1 und 3 sind vollständig richtig. Teil 2: 1+0+0 für die richtige lokale Gleichverteilung in Basis 0, die fehlende Verteilung in Basis 1 und den falschen Schluss auf die Erkennbarkeit der Basiswahl durch viele Runden. Außerdem fehlt der Gegensatz der Paarverteilungen. Die deutsche Formulierung 'gleich häufig' wird hier als qualitative Angabe der erwarteten Häufigkeiten verstanden, nicht als Behauptung einer exakt ausgeglichenen endlichen Stichprobe. Viele unabhängige Runden können die identischen lokalen Wahrscheinlichkeitsverteilungen nicht unterscheidbar machen."
+          },
+          {
+            "id": "D",
+            "dePoints": [
+              3,
+              3,
+              0
+            ],
+            "enPoints": [
+              3,
+              3,
+              0
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "6/9 BE. Teile 1 und 2 sind vollständig richtig. Teil 3: 0+0+0. Aus Beas einzelnem Pluszeichen folgt ohne Kenntnis der tatsächlich verwendeten Basis und ohne Partnerergebnis keine gesicherte Paarübereinstimmung. Die Antwort benennt weder das fehlende Partnerzeichen noch den zusätzlichen Kommunikationsweg oder die Bedeutung des späteren Vergleichs. Die Obergrenze von 1 BE begründet keinen automatischen Teilpunkt."
+          },
+          {
+            "id": "E",
+            "dePoints": [
+              2.5,
+              3,
+              2
+            ],
+            "enPoints": [
+              2.5,
+              3,
+              2
+            ],
+            "dePass": true,
+            "enPass": true,
+            "reason": "7,5/9 BE, exakt an der Bestehensschwelle. Teil 1: 0,5+1+1. Der Zusammenhang wird erkannt, aber nicht ausdrücklich als Zeichenübereinstimmung bestimmt. Teil 2: 3 BE für den vollständigen Vergleich der Paarverteilungen, der lokalen Verteilungen und der unabhängigen Folgen. Teil 3: 1+1+0. Partnerzeichen, dieselbe Runde und Kommunikationskanal sind eindeutig genannt. Die ausdrückliche Erklärung des späteren Vergleichs und seiner Abgrenzung gegenüber früherer Nachrichtenübertragung fehlt. Das Bestehen ist vertretbar, da die entscheidende Unmöglichkeit der Nachrichtenübertragung bereits in den ersten beiden Teilen richtig begründet wird."
+          },
+          {
+            "id": "F",
+            "dePoints": [
+              3,
+              1,
+              2.5
+            ],
+            "enPoints": [
+              3,
+              1,
+              2.5
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "6,5/9 BE. Teil 1: vollständig richtig. Teil 2: Beide lokalen Verteilungen werden richtig genannt, aber der Schluss auf die Ununterscheidbarkeit der Basiswahl bei vielen unabhängigen Runden und der ausdrückliche Kontrast der Paarverteilungen fehlen. Daher greift die Obergrenze von 1 BE. Teil 3: 1+1+0,5. Die Zuordnung zu Runde 7 und der Kommunikationsweg sind richtig. Der spätere Paarvergleich wird erklärt, nicht jedoch ausdrücklich von einem früheren Empfang des gewählten Bits abgegrenzt."
+          },
+          {
+            "id": "G",
+            "dePoints": [
+              3,
+              3,
+              1
+            ],
+            "enPoints": [
+              3,
+              3,
+              1
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "7/9 BE. Teile 1 und 2 sind vollständig richtig. Teil 3: zunächst 1+1+0 für das Partnerzeichen derselben Runde, den Kommunikationskanal und die falsche Behauptung einer bereits erfolgten Übertragung des gewählten Bits. Aufgrund dieser ausdrücklichen fachlichen Fehlannahme greift anschließend die Obergrenze von 1 BE für den gesamten Teil. Eine spätere Mitteilung oder Zuordnung macht aus der vorherigen lokalen Zufallsfolge keinen rückwirkenden Nachrichtenempfang."
+          },
+          {
+            "id": "H",
+            "dePoints": [
+              3,
+              1,
+              3
+            ],
+            "enPoints": [
+              3,
+              1,
+              3
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "7/9 BE. Teile 1 und 3 sind vollständig richtig. Teil 2 enthält beide richtigen lokalen Verteilungen sowie den fachlich richtigen Schluss auf identisch verteilte Folgen bei unabhängigen Paaren. Ohne die besondere Rasterregel wären dafür 3 BE möglich. Es fehlt jedoch vollständig der geforderte Gegensatz der Paarverteilungen zwischen Basis 0 und Basis 1. Deshalb greift ausdrücklich die Obergrenze von 1 BE. Die Antwort enthält insoweit keine falsche physikalische Aussage, weist aber einen zentralen Teil des erweiterten Lernziels nicht nach: unterschiedliche gemeinsame Statistik bei gleicher lokaler Statistik."
+          },
+          {
+            "id": "I",
+            "dePoints": [
+              3,
+              3,
+              1
+            ],
+            "enPoints": [
+              3,
+              3,
+              1
+            ],
+            "dePass": false,
+            "enPass": false,
+            "reason": "7/9 BE. Teile 1 und 2 sind vollständig richtig. Teil 3: zunächst 0+1+1. Der gewöhnliche Kommunikationsweg und die Abgrenzung zwischen späterem Vergleich und früherer Übertragung sind richtig. Die unspezifische Angabe 'weitere Daten' benennt jedoch weder Alex' konkretes Messergebnis noch dessen eindeutige Zuordnung zu derselben Runde. Daher greift die entsprechende Obergrenze von 1 BE. Die bloße Kenntnis der Notwendigkeit eines Telefonats genügt nicht zum Nachweis der Kompetenz des Paarvergleichs."
+          }
+        ],
+        "requiredRepairs": [],
+        "residualLimits": [
+          "Die angegebenen Paarverteilungen beschreiben eine bestimmte idealisierte Präparation und bestimmte Messbasen. Sie sind keine allgemeingültige Modellregel für sämtliche verschränkten Zustände. Das Aufgabenmaterial legt das benötigte konkrete Modell ausreichend fest.",
+          "Die Formulierung 'nur ein Teil der Paare' ist als statistische Erwartung zu verstehen. Auch in Basis 1 können in einer endlichen Stichprobe zufällig sämtliche Paare übereinstimmen. Die Musterlösung berücksichtigt statistische Schwankungen.",
+          "Die Ununterscheidbarkeit vollständiger lokaler Folgen beruht im konkreten Modell auf den unabhängig präparierten Paaren. Gleiche Einzelwahrscheinlichkeiten allein würden bei beliebigen Abhängigkeiten zwischen Runden nicht ausreichen.",
+          "Die Obergrenze in Fall H bewertet eine fehlende Lernzieldimension, keine physikalische Fehlannahme. Die Wiedergabe des vorgegebenen Paarverteilungskontrasts verlangt keine eigenständige quantenmechanische Herleitung.",
+          "Gleichwertige Lösungswege über Wahrscheinlichkeitstabellen, gedachte Zeichenfolgen oder qualitative Fallunterscheidungen sind vom Raster gedeckt, sofern sie die geforderten Zusammenhänge nachweisen.",
+          "Das Lernziel prüft weder den experimentellen Verschränkungsnachweis noch Bell-Ungleichungen, technische Koinzidenzverfahren oder eine allgemeine quantenmechanische Herleitung des No-Signalling-Theorems. Diese Begrenzung entspricht seinem qualitativen Gegenstand.",
+          "Die neun zweisprachigen Bearbeitungspaare ergeben identische Einzelwertungen und Bestehensentscheidungen: A und E bestehen, B, C, D, F, G, H und I bestehen nicht.",
+          "Die im Kandidaten beschriebenen Visualisierungswahrscheinlichkeiten für 30° und 60° sind für das entsprechende ideale Modell fachlich konsistent. Die referenzierte Bilddatei liegt am angegebenen Pfad nicht vor. Die Beurteilung des Bildes beschränkt sich deshalb auf seine Metadaten und Alternativtexte."
+        ]
+      }
+    }
+  ],
+  "scoresSha256": "sha256:1e23ba481a907e9e8657812ceb1527b916a1d42c007cf2be17ab6d9a58889dd8",
+  "assessmentSource": "curricula/DE/Gymnasium/assessments/physik/mv-qualitative-no-signalling-20261210-v1/aufgabe.json"
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:136618c8af8e1b739a7a936a54110fbc7e403bd11be713eaeb1e74f9fcf14233",
+  "reviewInputFingerprint": "sha256:f60d420f2fcbbbb490814910ecfd9c2e64c5f530eb5609c70b623ceab3339306",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physik-mv-verschraenkung-20261210-a",
+      "roundId": "physik-mv-verschraenkung-20261210-first-pass-a",
+      "independenceGroupId": "physik-mv-verschraenkung-20261210-independent-a",
+      "runIds": [
+        "physik-mv-verschraenkung-20261210-first-pass-a-codex-reading"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::gpt-6.2-astra::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physik-mv-verschraenkung-20261210-b",
+      "roundId": "physik-mv-verschraenkung-20261210-first-pass-b",
+      "independenceGroupId": "physik-mv-verschraenkung-20261210-independent-b",
+      "runIds": [
+        "physik-mv-verschraenkung-20261210-first-pass-b-codex-reading"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::gpt-6.2-sol::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "dd725435-fcd1-5649-b1b2-ab93f23e032f",
+      "firstRecordId": "physik-mv-verschraenkung-20261210-first-pass-a-codex-reading.dd725435-fcd1-5649-b1b2-ab93f23e032f",
+      "secondRecordId": "physik-mv-verschraenkung-20261210-first-pass-b-codex-reading.dd725435-fcd1-5649-b1b2-ab93f23e032f",
+      "firstRunId": "physik-mv-verschraenkung-20261210-first-pass-a-codex-reading",
+      "secondRunId": "physik-mv-verschraenkung-20261210-first-pass-b-codex-reading",
+      "firstDecision": "revise",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

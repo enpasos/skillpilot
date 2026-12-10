@@ -19,7 +19,7 @@ import generate_hessen_physics_stage_views as graph
 from generate_physics_arrow_places import apply_arrow_places, with_arrow_places
 from generate_physics_force_places import apply_force_places, complete_force_authoring, with_clean_force_input
 from generate_physics_partial_orders import (partial_order as derive_partial_order,
-    acquisition_placements, contextual_targets, course_seeds)
+    acquisition_placements, contextual_targets, course_seeds, MV_ENTANGLEMENT_ASSESSMENT)
 
 ROOT, DIRECTORY = graph.ROOT, graph.DIRECTORY
 SCHEMA = graph.PARTIAL_ORDER_SCHEMA
@@ -901,12 +901,32 @@ def generate_source_land(view):
     unmatched existing scope remains an explicitly own supplementary placement.
     """
     state = view["scope"]["jurisdiction"].removeprefix("DE-")
+    profile = view["scope"].get("courseProfile", "GK")
+    topics, candidates, sources = retained_source_plan(state, profile)
+    own_material_for = {}
+    if state == "MV" and profile == "LK" and view["scope"]["stage"] in ("SekII", "CrossStage"):
+        # The source maps the qualitative no-signalling requirement to one atom.
+        # Its own assessment belongs to the same course and examines only this atom.
+        goal_id = "dd725435-fcd1-5649-b1b2-ab93f23e032f"
+        task_id = MV_ENTANGLEMENT_ASSESSMENT
+        deck_id = "39eb74b9-41fa-5980-87d9-aaf819d9fc8b"
+        task = graph.GOALS[task_id]
+        if (graph.GOALS[deck_id].get("requires") != [goal_id]
+                or "srs-deck:de_gymnasium_physics_mv_q4" not in graph.GOALS[deck_id].get("tags", [])
+                or not any(size == 1 for size, _, _ in candidates.get(goal_id, []))
+                or task.get("requires") != [goal_id] or task["examData"].get("coveredGoalIds") != [goal_id]
+                or task["examData"].get("reviewStatus") != "released"):
+            raise ValueError("Missing MV Leistungskurs source or assessment for qualitative no-signalling")
+        view = copy.deepcopy(view)
+        selected = graph.role_atoms(view)["target"]
+        own_material_for[deck_id] = goal_id
+        for atom in (goal_id, task_id, deck_id):
+            if atom not in selected:
+                view["rootNodes"].append({"kind": "goalEntry", "goalId": atom})
     view = graph.admit_reviewed_own_tasks(view)
     view = admit_momentum_targets(view)
     view = admit_energy_derivation_targets(view)
     view, own_new_tasks = reviewed_cross_stage_tasks(view, state)
-    profile = view["scope"].get("courseProfile", "GK")
-    topics, candidates, sources = retained_source_plan(state, profile)
     lower_topics, lower_candidates, lower_sources = online_lower_plan(view)
     topics.update(lower_topics)
     for atom, choices in lower_candidates.items():
@@ -1001,7 +1021,7 @@ def generate_source_land(view):
         return node
     own_assignments = []
     for atom in sorted(selected - practice_ids - exam_atoms):
-        choice = chosen.get(atom)
+        choice = chosen.get(own_material_for.get(atom, atom))
         if choice:
             unit_id, label = choice
             topic = topics[choice]
@@ -1010,6 +1030,9 @@ def generate_source_land(view):
                 topic_nodes[choice] = graph.structure(node_id, label, [])
                 units[unit_id]["children"].append(topic_nodes[choice])
             topic_nodes[choice]["children"].append(content_reference(atom))
+            if atom in own_material_for:
+                own_assignments.append({"goalId": atom, "learningUnit": unit_id, "understandingGoalId": own_material_for[atom],
+                                        "status": "Own recall material at its understanding goal's place."})
         else:
             stage = original_stage.get(atom, scope_stage if scope_stage != "CrossStage" else "SekI")
             # An atom-specific stage correction is authority for that atom,
@@ -1335,6 +1358,8 @@ def normalize_canonical_surface(view):
             continue
         if node["id"] == "physics-canonical-additional-5c44b9ba-9b05-4774-95d5-073230d3fc4f":
             node["label"] = "Orientierung in der Physik"
+        elif node["id"] == "physics-canonical-additional-528c6dca-bf5f-51c5-990e-ed3cd2c7d446":
+            node["label"] = "Prüfung zu Bell-Korrelationen"
         elif node["id"] == "physics-canonical-topic-8939373f-a243-54e4-99c6-7a18f212edcf":
             node["label"] = "Elektrische Ladung: Trennung und Ausgleich"
         duplicates = [child for child in node["children"] if child["kind"] == "structure"

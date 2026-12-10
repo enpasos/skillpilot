@@ -63,6 +63,12 @@ CASE7_VIEWS = {
     for course, lands in (("gk", "bb be hb hh mv ni nw rp sh sl st th"), ("lk", "hh mv sh"))
     for land in lands.split() for stage in ("", "-sekii")
 }
+BELL_REVIEW = QUALITY_LEARNING_UNITS / "physics-quantenlokalitaet-k428b-2026-12-10"
+BELL_PLACEMENTS = BELL_REVIEW / "reference-place-successor.actual.json"
+BELL_TASK = "528c6dca-bf5f-51c5-990e-ed3cd2c7d446"
+MV_TASK = "82f9324b-dc65-5623-b7e7-828a1f91d4bc"
+MV_GOAL = "dd725435-fcd1-5649-b1b2-ab93f23e032f"
+MV_DECK = "39eb74b9-41fa-5980-87d9-aaf819d9fc8b"
 KK3A_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-course-boundary-kk3a-2026-12-09/reference-place-successor.actual.json"
 KK3A_ADMITTED_TASKS = frozenset({"28c24066-77e9-5e41-8aee-5b6d4b67cb05"})
 KK3A_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/{name}.view.json" for name in (
@@ -182,8 +188,17 @@ def kk3a_prior_view_bytes():
         pins.update({row["path"]: row["currentSha256"] for row in json.loads(record.read_text())["views"]})
     pins_before_case7 = dict(pins)
     pins_before_case7.update({row["path"]: row["currentSha256"] for row in json.loads(K428_PLACEMENTS.read_text())["views"]})
+    pins_before_bell = dict(pins_before_case7)
+    pins_before_bell.update({r["path"]: r["currentSha256"] for r in json.loads(KK3A_PLACEMENTS.read_text())["views"]})
+    pins_before_bell.update({r["path"]: r["currentSha256"] for r in json.loads(CASE7_PLACEMENTS.read_text())["views"]})
+    changed = {path for path, digest in pins_before_bell.items()
+               if hashlib.sha256((authoring.ROOT / path).read_bytes()).hexdigest() != digest}
+    assert len(pins_before_bell) == 90 and len(changed) == 62
+    before_bell = replay_hessen_relocation(
+        BELL_PLACEMENTS, CASE7_PLACEMENTS, {}, changed,
+        {path: pins_before_bell[path] for path in changed - CASE7_VIEWS}, {BELL_TASK, MV_GOAL, MV_TASK, MV_DECK})
     before_case7 = replay_hessen_relocation(
-        CASE7_PLACEMENTS, KK3A_PLACEMENTS, {}, CASE7_VIEWS,
+        CASE7_PLACEMENTS, KK3A_PLACEMENTS, before_bell, CASE7_VIEWS,
         {path: pins_before_case7[path] for path in CASE7_VIEWS - KK3A_VIEWS})
     return replay_hessen_relocation(KK3A_PLACEMENTS, K428_PLACEMENTS, before_case7, KK3A_VIEWS,
                                     {path: pins[path] for path in sorted(KK3A_VIEWS - K428_VIEWS)}, KK3A_ADMITTED_TASKS)
@@ -486,6 +501,30 @@ def own_task_delta(view, roles):
         raise AssertionError("The KK3 (a) task left its reviewed views or role: " + view["viewId"])
     return expected
 
+@functools.cache
+def bell_course_admissions():
+    rows = json.loads((BELL_REVIEW / "kursangebot-und-bestand.actual.json").read_bytes())["views"]
+    return {row["viewId"]: row for row in rows}
+
+
+def quantum_pairs_delta(view, roles):
+    # The authoring graph expands raw subtrees. In the two upper-only Hessian views
+    # the runtime jurisdiction filter removes the regional task before planning.
+    scope = view["scope"]
+    runtime = bell_course_admissions()[view["viewId"]]
+    expected = {BELL_TASK} if runtime["jointAssessment"] else set()
+    regional = scope.get("jurisdiction") == "DE-MV" and scope.get("courseProfile") == "LK"
+    assert runtime["mvGoalTaskAndDeck"] == regional
+    if regional:
+        expected.update((MV_GOAL, MV_TASK, MV_DECK))
+    if scope.get("jurisdiction") == "DE-HE" and scope["stage"] == "SekII":
+        expected.add(MV_TASK)
+    ids = {BELL_TASK, MV_GOAL, MV_TASK, MV_DECK}
+    if roles["target"] & ids != expected or roles["prerequisiteOnly"] & ids:
+        raise AssertionError("Unexpected quantum-pair target or support role: " + view["viewId"])
+    return expected
+
+
 def momentum_delta(view, roles):
     """Independent expected full-competence routes, not the authoring policy."""
     state, stage = view["scope"].get("jurisdiction", "DE"), view["scope"]["stage"]
@@ -585,6 +624,7 @@ def retained_authority_seeds(view, roles, baseline):
     allowed_new_task.update(momentum_delta(view, roles))
     allowed_new_task.update(energy_derivation_delta(view, roles))
     allowed_new_task.update(own_task_delta(view, roles))
+    allowed_new_task.update(quantum_pairs_delta(view, roles))
     allowed_new_task.update(arrow_delta(view, roles))
     allowed_new_task.update(force_balance_delta(view, roles))
     allowed_new_task.update(hesse_unit_delta(view, roles))
@@ -854,17 +894,22 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual(len(h2_prior_view_bytes()), 88)
         # #428 replays its 22 views from the bytes KK3 (a) left (15 of them KK3 (a) changed too) and passes on the other
         # 41 views KK3 (a) changed; the diode package replays its eight views and passes on all of them.
-        self.assertEqual(set(k428_prior_view_bytes()), K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
+        bell_paths = {row["path"] for row in json.loads(BELL_PLACEMENTS.read_text())["views"]}
+        self.assertEqual(set(k428_prior_view_bytes()), bell_paths | K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
         self.assertEqual(len(KK3A_VIEWS - K428_VIEWS), 41)
         admitted = [row for row in json.loads(KK3A_PLACEMENTS.read_text())["views"] if row.get("admittedTargetGoalIds")]
         self.assertEqual(len(admitted), 36)
         self.assertEqual({goal for row in admitted for goal in row["admittedTargetGoalIds"]}, set(KK3A_ADMITTED_TASKS))
-        self.assertEqual(set(diode_task_prior_view_bytes()), DIODE_TASK_VIEWS | K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
+        self.assertEqual(set(diode_task_prior_view_bytes()), bell_paths | DIODE_TASK_VIEWS | K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
         # Case 6 replays its 63 views from the bytes the diode package left and passes on the four diode views, the
         # two #428 views and the 15 KK3 (a) views it did not change; KK replays its 15 views from the bytes case 6
         # left; 11 of them case 6 changed too.
-        self.assertEqual(len(k6_prior_view_bytes()), 84)
-        self.assertEqual(len(kk_prior_view_bytes()), 84)
+        # The Bell replay also carries back the three Bavarian GK/SekI files that the older 84 did not touch.
+        bavarian_bell_paths = {f"curricula/DE/Gymnasium/composition-views/physik/{name}.view.json"
+                               for name in ("de-by-gk", "de-by-seki", "de-by-sekii-gk")}
+        for prior in (k6_prior_view_bytes(), kk_prior_view_bytes()):
+            self.assertTrue(bavarian_bell_paths <= set(prior))
+            self.assertEqual(len(set(prior) - bavarian_bell_paths), 84)
         self.assertEqual(set(ps_prior_view_bytes()), set(kk_prior_view_bytes()) | PS_VIEWS)
         pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
         self.assertEqual(hashlib.sha256(h2_prior_view_bytes()[HE_SEKI_G9]).hexdigest(), pilot[HE_SEKI_G9])

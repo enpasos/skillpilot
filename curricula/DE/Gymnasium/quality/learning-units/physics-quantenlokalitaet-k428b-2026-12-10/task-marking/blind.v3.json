@@ -1,0 +1,216 @@
+{
+  "tasks": {
+    "J": "# Gemeinsame Ergebnisse aus vier Einstellungspaaren auswerten\n\n## Aufgabe\n\nVon einer Quelle gelangen Paare zu zwei räumlich getrennten Stationen A und B. In jeder Runde werden die beiden Einstellungen mit voneinander unabhängigen Zufallswahlen festgelegt. Das Einstellungspaar ist insgesamt unabhängig vom Zustand der Quelle. Jede Station registriert ein Zeichen. Zwischen der Wahl und der Registrierung tauschen die Stationen keine Signale aus. Alle Paare werden registriert. Die Tabelle gibt exakte Modellwahrscheinlichkeiten in Einheiten von 1/20 an. Die Spalten nennen zuerst das Zeichen an A, dann an B.\n\n| A/B | ++ | +− | −+ | −− |\n|---|---:|---:|---:|---:|\n| a0/b0 | 8 | 2 | 2 | 8 |\n| a0/b1 | 8 | 2 | 2 | 8 |\n| a1/b0 | 8 | 2 | 2 | 8 |\n| a1/b1 | 2 | 8 | 8 | 2 |\n\n1. Bestimme für jedes Einstellungspaar die Anteile gleicher und verschiedener Zeichen sowie ihre Differenz E = P(gleich) − P(verschieden). Zeige an mindestens einer Zeile, welche Ergebnisse du für jeden der beiden Anteile zusammenfasst. (10 BE)\n2. In der betrachteten lokalen Modellfamilie kann eine gemeinsame Ursache an der Quelle die Ergebnisse beider Seiten beeinflussen. Bei gegebener gemeinsamer Ursache hängt die Ergebnisregel jeder Station nur von ihrer eigenen Einstellung ab; zusätzliche lokale Zufallseinflüsse sind voneinander unabhängig. Unter den Versuchsbedingungen gilt für diese Modelle S = |E₀₀ + E₀₁ + E₁₀ − E₁₁| ≤ 2. Die Indizes bezeichnen die beiden Einstellungen. Berechne S und entscheide mit Begründung, was das Ergebnis über die Modellfamilie aussagt. (10 BE)\n3. Ein zweiter Versuch verwendet nur ein festes Einstellungspaar. Die Zeichen sind in jeder Runde entgegengesetzt. Beschreibe eine lokale Vorbereitung, die das leistet. Welche Aussage über lokale Modelle erlaubt diese eine Beobachtung? (10 BE)\n\n## Musterlösung\n\nGleich sind ++ und −−, verschieden sind +− und −+. In den ersten drei Zeilen sind 16/20 gleich und 4/20 verschieden, also ist E = 0,6. In der letzten Zeile sind 4/20 gleich und 16/20 verschieden, also ist E = −0,6. Es folgt S = |0,6 + 0,6 + 0,6 − (−0,6)| = 2,4. Das überschreitet die Grenze 2. Kein Modell der angegebenen Familie reproduziert die vier exakten Verteilungen zugleich. Für das einzige Einstellungspaar im zweiten Versuch kann die Quelle eine Münze werfen und A das zugehörige Zeichen, B in derselben Runde das entgegengesetzte Zeichen mitgeben. Dazu genügt die gemeinsame Vorbereitung. Perfekte Antikorrelation bei einer Einstellungskombination allein schließt die lokalen Modelle nicht aus.\n\n## Bewertung\n\nA (10). 5 BE für die vollständige Partition der vier Zeichenpaare und die daraus bestimmten beiden Anteile für die vier Einstellungszeilen. Die Anteile einer Zeile ergänzen sich zu eins. 5 BE für den aus den Daten bestimmten vorzeichenrichtigen Kontrast gleich minus verschieden für alle vier Zeilen. Eine durchgehaltene falsche Gruppierung oder Normierung erbringt die erste Leistung nicht, eine ausdrücklich umgekehrte Definition erbringt die zweite nicht. Eine zutreffende Produktrechnung ist gleichwertig.\n\nB (10). 5 BE für Einsetzen, Betrag und Vergleich mit der angegebenen Schranke. 5 BE für das physikalische Urteil über die gleichzeitige Vereinbarkeit aller vier Verteilungen mit der genannten Modellfamilie. Bei einem Rechenfehler gilt das richtig begründete Folgeurteil zum eigenen Wert: Für S ≤ 2 wird die Familie durch diesen Test nicht ausgeschlossen, für S > 2 ist sie ausgeschlossen.\n\nC (10). 5 BE für eine lokal ausführbare gemeinsame Vorbereitung und 5 BE für die Erklärung, weshalb Antikorrelation bei einem festen Einstellungspaar mit diesem Modell verträglich ist. Auch eine feste Vorbereitung entgegengesetzter Zeichen ist zulässig.\n\nBestanden ab 25,5 von 30 BE. Bei nachgewiesener Grundidee sind Teilpunkte für unvollständige Ausführungen möglich. Eine vollständig ausgelassene oder durchgehend fachlich falsch dargestellte der sechs Leistungen erhält 0 ihrer 5 BE. Je kleiner Rechen-, Vorzeichen- oder Schreibfehler höchstens 0,5 BE Abzug, einmal an der Fehlerstelle. Gleichwertige Begründungen gelten.\n\n# Analyse joint outcomes for four pairs of settings\n\n## Task\n\nA source sends pairs to two separated stations A and B. On each round independent random choices determine the two settings. The pair of settings is jointly independent of the state of the source. Each station records a sign. The stations exchange no signals between choosing the settings and recording the outcomes. Every pair is recorded. The table gives exact model probabilities in units of 1/20. Column labels give the sign at A first and the sign at B second.\n\n| A/B | ++ | +− | −+ | −− |\n|---|---:|---:|---:|---:|\n| a0/b0 | 8 | 2 | 2 | 8 |\n| a0/b1 | 8 | 2 | 2 | 8 |\n| a1/b0 | 8 | 2 | 2 | 8 |\n| a1/b1 | 2 | 8 | 8 | 2 |\n\n1. For each pair of settings find the fractions of matching and differing signs and their difference E = P(match) − P(differ). Show for at least one row which outcomes you group together for each fraction. (10 points)\n2. In the family of local models considered here, a common cause at the source may affect the outcomes on both sides. Given the common cause, the outcome rule at each station depends only on its own setting, and any additional local randomness is independent across the stations. Under the conditions of this experiment these models obey S = |E₀₀ + E₀₁ + E₁₀ − E₁₁| ≤ 2. The subscripts identify the settings. Calculate S and explain what the result implies about this family of models. (10 points)\n3. A second experiment uses a single fixed pair of settings. The signs are opposite on every round. Describe a local preparation that produces this result. What conclusion about local models does this observation alone support? (10 points)\n\n## Model solution\n\nThe matching outcomes are ++ and −−, and the differing outcomes are +− and −+. In the first three rows, 16/20 match and 4/20 differ, giving E = 0.6. In the last row, 4/20 match and 16/20 differ, giving E = −0.6. Thus S = |0.6 + 0.6 + 0.6 − (−0.6)| = 2.4, above the bound of 2. No model in the specified family can reproduce all four exact distributions at once. In the experiment with one pair of settings the source can toss a coin, send the corresponding sign to A and send the opposite sign to B on that round. This common preparation suffices. Perfect anticorrelation for one pair of settings alone does not rule out the local models.\n\n## Marking\n\nA (10). Award 5 for partitioning all four sign pairs and determining the two fractions for the four settings. Each row’s fractions sum to one. Award 5 for determining the signed contrast match minus difference for the four rows. A sustained incorrect grouping or normalisation does not demonstrate the first performance; an explicitly reversed definition does not demonstrate the second. An equivalent correct calculation using products is accepted.\n\nB (10). Award 5 for substitution, absolute value and comparison with the bound. Award 5 for deciding, with reasons, whether the stated family can account for all four distributions together. After a numerical slip, credit the conclusion justified by the learner’s own value: the test does not rule the family out for S ≤ 2 and rules it out for S > 2.\n\nC (10). Award 5 for a common preparation that can be implemented locally and 5 for explaining why anticorrelation for a fixed pair of settings is compatible with this model. A fixed preparation of opposite signs also works.\n\nPass at 25.5 out of 30. Award partial credit for incomplete work demonstrating the underlying idea. A performance omitted entirely or based throughout on a misconception earns none of its 5 points. Deduct at most 0.5 for each minor arithmetic, sign or transcription slip, once where it occurs. Accept equivalent reasoning.\n",
+    "L": "# Lokal verfügbare Daten auf ein Signal prüfen\n\n## Aufgabe\n\nZwei Stationen A und B erhalten in jeder Runde je ein Zeichen. Bei festen Einstellungen sind die Runden voneinander unabhängig. Eine Versuchsleitung konnte nachher die Aufzeichnungen beider Stationen zusammenführen. Sie gibt die folgenden exakten Modellwahrscheinlichkeiten pro Runde an. Jeder lokale Ausgang ist entweder + oder −. Die Stationen selbst kennen während einer Messung nur die eigene Einstellung und das eigene Zeichen.\n\n| A/B | ++ | +− | −+ | −− |\n|---|---:|---:|---:|---:|\n| a0/b0 | 7/16 | 3/16 | 1/16 | 5/16 |\n| a0/b1 | 7/16 | 3/16 | 5/16 | 1/16 |\n| a1/b0 | 2/16 | 4/16 | 6/16 | 4/16 |\n| a1/b1 | 4/16 | 2/16 | 8/16 | 2/16 |\n\n1. Bestimme aus den vier Zeilen die lokalen Wahrscheinlichkeiten für + und − an A und an B. Zeige für jede Station, welche Spalten du zusammenfasst. Vergleiche an jeder Station bei fester eigener Einstellung, was sich mit der entfernten Einstellung ändert. (10 BE)\n2. B will in einem langen Block mit b0 eine Null oder mit b1 eine Eins senden. A hält a0 fest. Kann A das Bit aus dem eigenen Messbuch erschließen? Begründe. Welche Aufzeichnungen braucht A für die spätere Auswertung der gemeinsamen Zeichen je Einstellungspaar? (10 BE)\n3. Auch beim folgenden hypothetischen Gerät sind die Runden bei fester Einstellung unabhängig. Die bedingte Modellwahrscheinlichkeit für ein Plus an A bei a0 ist mit b0 gleich 0,8 und mit b1 gleich 0,2. Über alle Runden betrachtet verwendet die Versuchsleitung die beiden B-Einstellungen gleich oft. Bestimme den erwarteten Plusanteil ohne Trennung der Blöcke. Könnte A Bobs Wahl bei vielen Wiederholungen mit einer festen, zunächst unbekannten B-Einstellung statistisch unterscheiden? Begründe und erläutere, was A aus einem einzelnen Zeichen folgern kann. (10 BE)\n\n## Musterlösung\n\nFür A addiert man die ersten beiden Spalten für +, für B die erste und dritte. Die restlichen Spalten ergeben jeweils −. An A ist die Pluswahrscheinlichkeit bei a0 jeweils 10/16, bei a1 jeweils 6/16. An B ist sie bei b0 jeweils 8/16 und bei b1 jeweils 12/16. Die Minuswahrscheinlichkeiten sind die jeweiligen Ergänzungen zu eins. Bei festem a0 und a1 bleibt die Verteilung an A unter Wechsel von b gleich, bei festem b0 und b1 ebenso die Verteilung an B unter Wechsel von a. Wegen der identischen lokalen Wahrscheinlichkeiten und der unabhängigen Runden sind die gesamten lokalen Zeichenfolgen von A unter b0 und b1 gleich verteilt. Das Bit lässt sich daraus auch in langen Blöcken nicht erschließen. Für gemeinsame Ergebnisse muss B später Einstellungen und Zeichen mit passenden Rundenkennungen mitteilen. Beim anderen Gerät ergibt die gleichgewichtete Mischung 0,5. Innerhalb eines langen gleich eingestellten Blocks sind ungefähr 0,8 bzw. 0,2 zu erwarten. Die Wahl ist so statistisch unterscheidbar. Ein einzelnes Plus spricht eher für b0, ein Minus eher für b1. Beide Zeichen sind unter beiden Einstellungen möglich.\n\n## Bewertung\n\nA (10). Je 5 BE pro Station für die Auswertung ihrer lokalen Zeichen. Für die eigene Station die richtigen Spalten zusammenfassen (auch über Gegenereignisse), beide Vorzeichen angeben und bei beiden festen eigenen Einstellungen vergleichen. Ein Vergleich auf der Grundlage gemeinsamer statt der eigenen Ereignisse erbringt die Leistung dieser Station nicht.\n\nB (10). 5 BE für die begründete Ununterscheidbarkeit in unabhängigen Wiederholungen und 5 BE für die Erklärung, wie sich die gemeinsamen Zeichen aus beiden Protokollen mit Einstellungen, Zeichen und eindeutiger Paarung der Messrunden auswerten lassen. Wer behauptet, die gemeinsame Zeichenverteilung folge schon aus einem lokalen Protokoll, erbringt die zweite Leistung nicht.\n\nC (10). 5 BE für die Gegenüberstellung des gemischten Anteils mit den bedingten Blockverteilungen und die damit begründete statistische Unterscheidbarkeit in langen Blöcken. 5 BE für die Deutung eines einzelnen Zeichens: Es stützt eine Einstellung stärker, beide bleiben möglich. Wer aus der Mischung auf gleiche Blöcke schließt, erbringt die erste Leistung nicht. Wer aus dem Einzelzeichen die sichere Wahl ableitet, erbringt die zweite nicht.\n\nBestanden ab 25,5 von 30 BE. Bei nachgewiesener Grundidee sind Teilpunkte für unvollständige Ausführungen möglich. Eine vollständig ausgelassene oder durchgehend fachlich falsch dargestellte der sechs Leistungen erhält 0 ihrer 5 BE. Je kleiner Rechen-, Vorzeichen- oder Schreibfehler höchstens 0,5 BE Abzug, einmal an der Fehlerstelle. Gleichwertige Begründungen gelten.\n\n# Test whether local observations carry a signal\n\n## Task\n\nTwo stations A and B each record one sign on every round. For fixed settings, rounds are independent. Afterwards an investigator brought together the records from both stations. The table gives the exact model probabilities per round. Each local outcome is either + or −. During the experiment the stations know only their own settings and their own signs.\n\n| A/B | ++ | +− | −+ | −− |\n|---|---:|---:|---:|---:|\n| a0/b0 | 7/16 | 3/16 | 1/16 | 5/16 |\n| a0/b1 | 7/16 | 3/16 | 5/16 | 1/16 |\n| a1/b0 | 2/16 | 4/16 | 6/16 | 4/16 |\n| a1/b1 | 4/16 | 2/16 | 8/16 | 2/16 |\n\n1. Use the four rows to find the local probabilities of + and − at each station. Show which columns you group together for each station. At each station, hold its own setting fixed and compare what happens when the remote setting changes. (10 points)\n2. Throughout a long block B chooses b0 to send a zero or b1 to send a one. A keeps a0 fixed. Can A infer the bit from its own log? Explain. What records does A need later to analyse the joint signs for each pair of settings? (10 points)\n3. For a second, hypothetical device, rounds are also independent at fixed settings. With a0, the conditional model probability of + at A is 0.8 for b0 and 0.2 for b1. Across all rounds the investigator uses each B setting equally often. Find the expected plus fraction when all blocks are pooled. Could A statistically distinguish B’s choice over many repetitions with a fixed but initially unknown B setting? Explain, including what A can infer from a single sign. (10 points)\n\n## Model solution\n\nFor + at A add the first two columns, and for + at B add the first and third. The remaining columns in each case give −. At A the plus probability is 10/16 for a0 and 6/16 for a1. At B it is 8/16 for b0 and 12/16 for b1. Each minus probability is the complement of the corresponding plus probability. At fixed a0 or a1 the distribution at A is the same under either choice at B. At fixed b0 or b1 the corresponding statement holds for B. Because the local probabilities agree and rounds are independent, the entire local sequence at A has the same distribution for b0 as for b1. No block of local outcomes reveals the bit. To find the joint outcomes B must later communicate settings and signs with matching round identifiers. For the other device the equally weighted mixture is 0.5. Within a long block using a fixed setting, fractions near 0.8 or 0.2 are expected. They are statistically distinguishable, and one plus favours b0 while one minus favours b1. Either sign remains possible under either setting.\n\n## Marking\n\nA (10). Award 5 per station for analysing its local outcomes. Group the appropriate columns (complementary events are equally valid), give both sign probabilities and compare both fixed local settings. A comparison based on joint events in place of that station’s own outcomes earns none of the points for that station.\n\nB (10). Award 5 for explaining indistinguishability over independent repetitions and 5 for explaining how to analyse joint outcomes by combining the settings, signs and matching round identifiers of both logs. Claiming that one local log alone determines the joint outcomes earns none of the second 5 points.\n\nC (10). Award 5 for contrasting the pooled fraction with the conditional block distributions to explain statistical distinguishability over long blocks. Award 5 for interpreting a single sign: it favours one setting, but both remain possible. Using the pooled fraction to assert identical blocks does not demonstrate the first performance. Inferring the setting with certainty from one sign does not demonstrate the second.\n\nPass at 25.5 out of 30. Award partial credit for incomplete work demonstrating the underlying idea. A performance omitted entirely or based throughout on a misconception earns none of its 5 points. Deduct at most 0.5 for each minor arithmetic, sign or transcription slip, once where it occurs. Accept equivalent reasoning.\n"
+  },
+  "pairedAnswers": [
+    {
+      "id": "J01",
+      "de": [
+        "Gleich umfasst ++ und −−, verschieden +− und −+. Zeilen 1–3 jeweils 16/20 und 4/20 (E=0,6); Zeile 4 genau umgekehrt (E=−0,6).",
+        "S=|0,6+0,6+0,6−(−0,6)|=2,4>2. Das gesamte Vierermuster ist mit der angegebenen lokalen Familie unvereinbar.",
+        "Die Quelle gibt A stets + und B stets − mit. Damit sind die Zeichen ohne späteren Austausch im festen Einstellungspaar immer entgegengesetzt. Das eine Muster ist also mit einer lokalen Vorbereitung vereinbar."
+      ],
+      "en": [
+        "Matches comprise ++ and −−, differences +− and −+. Rows 1–3 each give 16/20 and 4/20 (E=0.6); row 4 gives the reverse (E=−0.6).",
+        "S=|0.6+0.6+0.6−(−0.6)|=2.4>2. The whole four-setting pattern is incompatible with the specified local family.",
+        "The source always sends + to A and − to B. The signs are always opposite for the fixed pair of settings without any subsequent exchange. Thus this one pattern is compatible with a local preparation."
+      ]
+    },
+    {
+      "id": "J02",
+      "de": [
+        "Gleich umfasst ++ und −−, verschieden +− und −+. Zeilen 1–3 jeweils 16/20 und 4/20 (E=0,6); Zeile 4 genau umgekehrt (E=−0,6).",
+        "S=|0,6+0,6+0,6−(−0,6)|=2,3>2. Damit schließt das Vierermuster die angegebene lokale Familie aus.",
+        "Die Quelle gibt A stets + und B stets − mit. Damit sind die Zeichen ohne späteren Austausch im festen Einstellungspaar immer entgegengesetzt. Das eine Muster ist also mit einer lokalen Vorbereitung vereinbar."
+      ],
+      "en": [
+        "Matches comprise ++ and −−, differences +− and −+. Rows 1–3 each give 16/20 and 4/20 (E=0.6); row 4 gives the reverse (E=−0.6).",
+        "S=|0.6+0.6+0.6−(−0.6)|=2.3>2. The four settings thus rule out the given local family.",
+        "The source always sends + to A and − to B. The signs are always opposite for the fixed pair of settings without any subsequent exchange. Thus this one pattern is compatible with a local preparation."
+      ]
+    },
+    {
+      "id": "J03",
+      "de": [
+        "Gleiche Zeichen sind allein die erste, verschiedene allein die zweite Spalte. Anteile erst 8/20 und 2/20, zuletzt 2/20 und 8/20. Die Produkte der Zeichen in allen vier Spalten berücksichtigt ergeben E=0,6;0,6;0,6;−0,6.",
+        "S=|0,6+0,6+0,6−(−0,6)|=2,4>2. Das gesamte Vierermuster ist mit der angegebenen lokalen Familie unvereinbar.",
+        "Die Quelle gibt A stets + und B stets − mit. Damit sind die Zeichen ohne späteren Austausch im festen Einstellungspaar immer entgegengesetzt. Das eine Muster ist also mit einer lokalen Vorbereitung vereinbar."
+      ],
+      "en": [
+        "Only the first column means matches; only the second means differences. Fractions are 8/20 and 2/20, then 2/20 and 8/20. Averaging the products of the signs using all four columns gives E=0.6,0.6,0.6,−0.6.",
+        "S=|0.6+0.6+0.6−(−0.6)|=2.4>2. The whole four-setting pattern is incompatible with the specified local family.",
+        "The source always sends + to A and − to B. The signs are always opposite for the fixed pair of settings without any subsequent exchange. Thus this one pattern is compatible with a local preparation."
+      ]
+    },
+    {
+      "id": "J04",
+      "de": [
+        "Gleich umfasst ++ und −−, verschieden +− und −+. Zeilen 1–3 jeweils 16/20 und 4/20 (E=0,6); Zeile 4 genau umgekehrt (E=−0,6).",
+        "S=|0,6+0,6+0,6−(−0,6)|=2,4>2. Der Test bestätigt damit die lokale Modellfamilie für alle vier Paare.",
+        "Die Quelle gibt A stets + und B stets − mit. Damit sind die Zeichen ohne späteren Austausch im festen Einstellungspaar immer entgegengesetzt. Das eine Muster ist also mit einer lokalen Vorbereitung vereinbar."
+      ],
+      "en": [
+        "Matches comprise ++ and −−, differences +− and −+. Rows 1–3 each give 16/20 and 4/20 (E=0.6); row 4 gives the reverse (E=−0.6).",
+        "S=|0.6+0.6+0.6−(−0.6)|=2.4>2. This confirms the local model family for all four pairs.",
+        "The source always sends + to A and − to B. The signs are always opposite for the fixed pair of settings without any subsequent exchange. Thus this one pattern is compatible with a local preparation."
+      ]
+    },
+    {
+      "id": "J05",
+      "de": [
+        "Gleich umfasst ++ und −−, verschieden +− und −+. Zeilen 1–3 jeweils 16/20 und 4/20 (E=0,6); Zeile 4 genau umgekehrt (E=−0,6).",
+        "S=|0,6+0,6+0,6−(−0,6)|=2,4>2. Das gesamte Vierermuster ist mit der angegebenen lokalen Familie unvereinbar.",
+        "Perfekt entgegengesetzte Zeichen beweisen Verschränkung. Keine lokale Vorbereitung kann das."
+      ],
+      "en": [
+        "Matches comprise ++ and −−, differences +− and −+. Rows 1–3 each give 16/20 and 4/20 (E=0.6); row 4 gives the reverse (E=−0.6).",
+        "S=|0.6+0.6+0.6−(−0.6)|=2.4>2. The whole four-setting pattern is incompatible with the specified local family.",
+        "Perfectly opposite signs prove entanglement. No local preparation can do this."
+      ]
+    },
+    {
+      "id": "J06",
+      "de": [
+        "Gleich umfasst ++ und −−, verschieden +− und −+. Zeilen 1–3 jeweils 16/20 und 4/20 (E=0,6); Zeile 4 genau umgekehrt (E=−0,6).",
+        "S=|0,6+0,6+0,6−(−0,6)|=2,4>2. Das gesamte Vierermuster ist mit der angegebenen lokalen Familie unvereinbar.",
+        "Zwei Anweisungen auf Karten: die eine Station gibt +, die andere − aus. Für diese Einstellung ist damit jede Runde lokal erklärbar, daher lässt sich hieraus allein keine lokale Familie ausschließen."
+      ],
+      "en": [
+        "Matches comprise ++ and −−, differences +− and −+. Rows 1–3 each give 16/20 and 4/20 (E=0.6); row 4 gives the reverse (E=−0.6).",
+        "S=|0.6+0.6+0.6−(−0.6)|=2.4>2. The whole four-setting pattern is incompatible with the specified local family.",
+        "Two instruction cards: one station outputs +, the other −. Every round at these settings thus has a local account; this alone cannot rule local models out."
+      ]
+    },
+    {
+      "id": "L01",
+      "de": [
+        "A+ umfasst ++ und +−, B+ umfasst ++ und −+. Die Minuswahrscheinlichkeit ist jeweils der Rest. A sieht bei a0 jeweils (10,6)/16 für (+,−), bei a1 (6,10)/16. B sieht bei b0 jeweils (8,8)/16, bei b1 (12,4)/16. Innerhalb jeder dieser vier Vergleiche macht die entfernte Wahl keinen Unterschied.",
+        "Bei a0 hat A unter beiden b-Werten dieselbe Pluswahrscheinlichkeit 10/16; die unabhängigen Wiederholungen erzeugen dieselbe Verteilung der ganzen lokalen Folge. Also kein Bit. Zur gemeinsamen Auswertung braucht A von B Einstellungen, Zeichen und die Zuordnung zur jeweiligen Runde.",
+        "Gemischt (0,8+0,2)/2=0,5. Bei festem b nähern sich die Plusanteile über viele unabhängige Runden 0,8 oder 0,2, daher statistisch unterscheidbar. Ein Plus spricht eher für b0, ein Minus für b1, keines ist sicher."
+      ],
+      "en": [
+        "A+ comprises ++ and +−, B+ comprises ++ and −+. The remaining probability gives the minus sign. At a0 A sees (10,6)/16 for (+,−) under either remote setting; at a1 it sees (6,10)/16. At b0 B sees (8,8)/16 and at b1 (12,4)/16 under either remote setting. Within each of these four comparisons the remote choice makes no difference.",
+        "At a0 the A-plus probability is 10/16 under either b; independent repetitions give the same distribution of the whole local sequence. Hence no bit. For joint analysis A needs B’s settings, signs and matching round identifiers.",
+        "Pooled, (0.8+0.2)/2=0.5. At fixed b the plus fractions approach 0.8 or 0.2 over many independent trials and are statistically distinguishable. Plus favours b0 and minus favours b1; neither is certain."
+      ]
+    },
+    {
+      "id": "L02",
+      "de": [
+        "A+ umfasst ++ und +−, B+ umfasst ++ und −+. Die Minuswahrscheinlichkeit ist jeweils der Rest. A sieht bei a0 jeweils (10,6)/16 für (+,−), bei a1 (6,10)/16. B sieht bei b0 jeweils (8,8)/16, bei b1 (12,4)/16. Innerhalb jeder dieser vier Vergleiche macht die entfernte Wahl keinen Unterschied.",
+        "Bei a0 hat A unter beiden b-Werten dieselbe Pluswahrscheinlichkeit 10/16; die unabhängigen Wiederholungen erzeugen dieselbe Verteilung der ganzen lokalen Folge. Also kein Bit. Zur gemeinsamen Auswertung braucht A von B Einstellungen, Zeichen und die Zuordnung zur jeweiligen Runde.",
+        "Gemischt (0,8+0,2)/2=0,55. In langen einzelnen Blöcken nähern sich die Anteile 0,8 oder 0,2 an; man kann die Wahl statistisch erkennen. + spricht für b0, − für b1, beide nur statistisch."
+      ],
+      "en": [
+        "A+ comprises ++ and +−, B+ comprises ++ and −+. The remaining probability gives the minus sign. At a0 A sees (10,6)/16 for (+,−) under either remote setting; at a1 it sees (6,10)/16. At b0 B sees (8,8)/16 and at b1 (12,4)/16 under either remote setting. Within each of these four comparisons the remote choice makes no difference.",
+        "At a0 the A-plus probability is 10/16 under either b; independent repetitions give the same distribution of the whole local sequence. Hence no bit. For joint analysis A needs B’s settings, signs and matching round identifiers.",
+        "Pooled, (0.8+0.2)/2=0.55. In separate long blocks the fractions approach 0.8 or 0.2; one can distinguish the choice statistically. + favours b0, − favours b1, both only statistically."
+      ]
+    },
+    {
+      "id": "L03",
+      "de": [
+        "A+ ist ++ plus +−, die übrigen ergeben −. A erhält bei a0 (10,6)/16, bei a1 (6,10)/16, jeweils für beide b. B+ sind die beiden gleichen Zeichen ++ und −−. Aus diesen Diagonalwerten lese ich Bobs lokale Häufigkeiten ab.",
+        "Bei a0 hat A unter beiden b-Werten dieselbe Pluswahrscheinlichkeit 10/16; die unabhängigen Wiederholungen erzeugen dieselbe Verteilung der ganzen lokalen Folge. Also kein Bit. Zur gemeinsamen Auswertung braucht A von B Einstellungen, Zeichen und die Zuordnung zur jeweiligen Runde.",
+        "Gemischt (0,8+0,2)/2=0,5. Bei festem b nähern sich die Plusanteile über viele unabhängige Runden 0,8 oder 0,2, daher statistisch unterscheidbar. Ein Plus spricht eher für b0, ein Minus für b1, keines ist sicher."
+      ],
+      "en": [
+        "A+ is ++ plus +− and the remaining columns give minus. A gets (10,6)/16 at a0 and (6,10)/16 at a1 for either b. B+ means the matching signs ++ and −−; I use these diagonal values for Bob’s local frequencies.",
+        "At a0 the A-plus probability is 10/16 under either b; independent repetitions give the same distribution of the whole local sequence. Hence no bit. For joint analysis A needs B’s settings, signs and matching round identifiers.",
+        "Pooled, (0.8+0.2)/2=0.5. At fixed b the plus fractions approach 0.8 or 0.2 over many independent trials and are statistically distinguishable. Plus favours b0 and minus favours b1; neither is certain."
+      ]
+    },
+    {
+      "id": "L04",
+      "de": [
+        "A+ umfasst ++ und +−, B+ umfasst ++ und −+. Die Minuswahrscheinlichkeit ist jeweils der Rest. A sieht bei a0 jeweils (10,6)/16 für (+,−), bei a1 (6,10)/16. B sieht bei b0 jeweils (8,8)/16, bei b1 (12,4)/16. Innerhalb jeder dieser vier Vergleiche macht die entfernte Wahl keinen Unterschied.",
+        "Mit ausreichend vielen Würfen kann A das Bit doch erkennen, weil die gemeinsamen Zeichenverteilungen unterschiedlich sind. Später benötigt A Einstellungen und Zeichen von B mit Rundennummern.",
+        "Gemischt (0,8+0,2)/2=0,5. Bei festem b nähern sich die Plusanteile über viele unabhängige Runden 0,8 oder 0,2, daher statistisch unterscheidbar. Ein Plus spricht eher für b0, ein Minus für b1, keines ist sicher."
+      ],
+      "en": [
+        "A+ comprises ++ and +−, B+ comprises ++ and −+. The remaining probability gives the minus sign. At a0 A sees (10,6)/16 for (+,−) under either remote setting; at a1 it sees (6,10)/16. At b0 B sees (8,8)/16 and at b1 (12,4)/16 under either remote setting. Within each of these four comparisons the remote choice makes no difference.",
+        "With enough trials A can tell the bit after all because the joint-sign distributions differ. Afterwards A needs B’s settings and signs with round numbers.",
+        "Pooled, (0.8+0.2)/2=0.5. At fixed b the plus fractions approach 0.8 or 0.2 over many independent trials and are statistically distinguishable. Plus favours b0 and minus favours b1; neither is certain."
+      ]
+    },
+    {
+      "id": "L05",
+      "de": [
+        "A+ umfasst ++ und +−, B+ umfasst ++ und −+. Die Minuswahrscheinlichkeit ist jeweils der Rest. A sieht bei a0 jeweils (10,6)/16 für (+,−), bei a1 (6,10)/16. B sieht bei b0 jeweils (8,8)/16, bei b1 (12,4)/16. Innerhalb jeder dieser vier Vergleiche macht die entfernte Wahl keinen Unterschied.",
+        "Bei a0 hat A unter beiden b-Werten dieselbe Pluswahrscheinlichkeit 10/16; die unabhängigen Wiederholungen erzeugen dieselbe Verteilung der ganzen lokalen Folge. Also kein Bit. Zur gemeinsamen Auswertung braucht A von B Einstellungen, Zeichen und die Zuordnung zur jeweiligen Runde.",
+        "Die gemischte Plusquote ist 0,5. Dies beweist, dass die beiden langen Einzelblöcke dieselbe Plusquote haben, also nicht unterscheidbar sind. Ein einzelnes + ist bei b0 wahrscheinlicher; beide Zeichen bleiben unter beiden Einstellungen möglich."
+      ],
+      "en": [
+        "A+ comprises ++ and +−, B+ comprises ++ and −+. The remaining probability gives the minus sign. At a0 A sees (10,6)/16 for (+,−) under either remote setting; at a1 it sees (6,10)/16. At b0 B sees (8,8)/16 and at b1 (12,4)/16 under either remote setting. Within each of these four comparisons the remote choice makes no difference.",
+        "At a0 the A-plus probability is 10/16 under either b; independent repetitions give the same distribution of the whole local sequence. Hence no bit. For joint analysis A needs B’s settings, signs and matching round identifiers.",
+        "The pooled plus fraction is 0.5. This proves that the two individual long blocks have the same plus fraction and cannot be distinguished. A single + is more probable under b0; both signs remain possible under either setting."
+      ]
+    },
+    {
+      "id": "L06",
+      "de": [
+        "Ich summiere für A− Spalten 3+4 und für B− Spalten 2+4. Bei a0 gibt das für A zweimal 6/16, bei a1 zweimal 10/16. Für B bei b0 zweimal 8/16, bei b1 zweimal 4/16. Die Plusanteile sind die Ergänzungen. Die entfernte Wahl ändert also jeweils nichts.",
+        "Bei a0 hat A unter beiden b-Werten dieselbe Pluswahrscheinlichkeit 10/16; die unabhängigen Wiederholungen erzeugen dieselbe Verteilung der ganzen lokalen Folge. Also kein Bit. Zur gemeinsamen Auswertung braucht A von B Einstellungen, Zeichen und die Zuordnung zur jeweiligen Runde.",
+        "Gemischt (0,8+0,2)/2=0,5. Bei festem b nähern sich die Plusanteile über viele unabhängige Runden 0,8 oder 0,2, daher statistisch unterscheidbar. Ein Plus spricht eher für b0, ein Minus für b1, keines ist sicher."
+      ],
+      "en": [
+        "I sum columns 3+4 for A− and columns 2+4 for B−. For A this gives 6/16 twice at a0 and 10/16 twice at a1; for B it gives 8/16 twice at b0 and 4/16 twice at b1. The plus shares are the complements. The remote choice therefore makes no local difference.",
+        "At a0 the A-plus probability is 10/16 under either b; independent repetitions give the same distribution of the whole local sequence. Hence no bit. For joint analysis A needs B’s settings, signs and matching round identifiers.",
+        "Pooled, (0.8+0.2)/2=0.5. At fixed b the plus fractions approach 0.8 or 0.2 over many independent trials and are statistically distinguishable. Plus favours b0 and minus favours b1; neither is certain."
+      ]
+    },
+    {
+      "id": "J07",
+      "de": [
+        "Gleich und verschieden sind ++ und −− bzw. +− und −+. Zeilen 1–3 haben 0,8 und 0,2, Zeile 4 hat 0,2 und 0,8. E ist definiert als verschieden minus gleich; deshalb dreimal −0,6 und einmal +0,6.",
+        "S=|−0,6−0,6−0,6−0,6|=2,4>2. Damit schließt das Vierermuster die Familie aus.",
+        "Die Quelle gibt A stets + und B stets − mit. Damit sind die Zeichen ohne späteren Austausch im festen Einstellungspaar immer entgegengesetzt. Das eine Muster ist also mit einer lokalen Vorbereitung vereinbar."
+      ],
+      "en": [
+        "Matches and differences comprise ++ and −−, and +− and −+ respectively. Rows 1–3 have 0.8 and 0.2; row 4 has 0.2 and 0.8. E is defined as differing minus matching, giving −0.6 three times and +0.6 once.",
+        "S=|−0.6−0.6−0.6−0.6|=2.4>2. The four settings thus exclude the family.",
+        "The source always sends + to A and − to B. The signs are always opposite for the fixed pair of settings without any subsequent exchange. Thus this one pattern is compatible with a local preparation."
+      ]
+    },
+    {
+      "id": "J08",
+      "de": [
+        "Gleich sind ++,−−; verschieden +−,−+. Alle Zeilen werden auf dieselbe Weise normiert, und zwar indem ich die Wahrscheinlichkeit jeder Gruppe um 0,1 senke. Für die ersten drei Zeilen also (0,7;0,1) und für die vierte (0,1;0,7). Ihre Differenzen sind 0,6;0,6;0,6;−0,6.",
+        "S=|0,6+0,6+0,6−(−0,6)|=2,4>2. Das gesamte Vierermuster ist mit der angegebenen lokalen Familie unvereinbar.",
+        "Die Quelle gibt A stets + und B stets − mit. Damit sind die Zeichen ohne späteren Austausch im festen Einstellungspaar immer entgegengesetzt. Das eine Muster ist also mit einer lokalen Vorbereitung vereinbar."
+      ],
+      "en": [
+        "Matching means ++,−−, differing means +−,−+. I normalise every row the same way, by reducing the probability of each group by 0.1. So the first three pairs are (0.7,0.1) and the last is (0.1,0.7). Their differences are 0.6,0.6,0.6,−0.6.",
+        "S=|0.6+0.6+0.6−(−0.6)|=2.4>2. The whole four-setting pattern is incompatible with the specified local family.",
+        "The source always sends + to A and − to B. The signs are always opposite for the fixed pair of settings without any subsequent exchange. Thus this one pattern is compatible with a local preparation."
+      ]
+    },
+    {
+      "id": "L07",
+      "de": [
+        "A+ umfasst ++ und +−, B+ umfasst ++ und −+. Die Minuswahrscheinlichkeit ist jeweils der Rest. A sieht bei a0 jeweils (10,6)/16 für (+,−), bei a1 (6,10)/16. B sieht bei b0 jeweils (8,8)/16, bei b1 (12,4)/16. Innerhalb jeder dieser vier Vergleiche macht die entfernte Wahl keinen Unterschied.",
+        "Bei a0 hat A unter beiden b-Werten dieselbe Pluswahrscheinlichkeit 10/16; die unabhängigen Wiederholungen erzeugen dieselbe Verteilung der ganzen lokalen Folge. Also kein Bit. Zur gemeinsamen Auswertung braucht A von B Einstellungen, Zeichen und die Zuordnung zur jeweiligen Runde.",
+        "Gemischt ist der Plusanteil 0,5. Im langen Block bei festem b aber ungefähr 0,8 oder 0,2: beide Fälle sind statistisch unterscheidbar. Bereits ein einzelnes Plus beweist b0 sicher, ein Minus beweist b1 sicher."
+      ],
+      "en": [
+        "A+ comprises ++ and +−, B+ comprises ++ and −+. The remaining probability gives the minus sign. At a0 A sees (10,6)/16 for (+,−) under either remote setting; at a1 it sees (6,10)/16. At b0 B sees (8,8)/16 and at b1 (12,4)/16 under either remote setting. Within each of these four comparisons the remote choice makes no difference.",
+        "At a0 the A-plus probability is 10/16 under either b; independent repetitions give the same distribution of the whole local sequence. Hence no bit. For joint analysis A needs B’s settings, signs and matching round identifiers.",
+        "Pooled, the plus fraction is 0.5. In a long block at fixed b it is about 0.8 or 0.2, so the two are statistically distinguishable. Even one plus proves b0 with certainty, and one minus proves b1 with certainty."
+      ]
+    },
+    {
+      "id": "L08",
+      "de": [
+        "A+ umfasst ++ und +−, B+ umfasst ++ und −+. Die Minuswahrscheinlichkeit ist jeweils der Rest. A sieht bei a0 jeweils (10,6)/16 für (+,−), bei a1 (6,10)/16. B sieht bei b0 jeweils (8,8)/16, bei b1 (12,4)/16. Innerhalb jeder dieser vier Vergleiche macht die entfernte Wahl keinen Unterschied.",
+        "Unter beiden b-Werten folgen die unabhängigen Zeichen derselben Verteilung. Deshalb kann A das Bit lokal nicht lesen. Zur späteren Auswertung der gemeinsamen Zeichen reicht aber As eigenes Protokoll; weder Messzeichen noch Einstellungen der Gegenseite werden benötigt.",
+        "Gemischt (0,8+0,2)/2=0,5. Bei festem b nähern sich die Plusanteile über viele unabhängige Runden 0,8 oder 0,2, daher statistisch unterscheidbar. Ein Plus spricht eher für b0, ein Minus für b1, keines ist sicher."
+      ],
+      "en": [
+        "A+ comprises ++ and +−, B+ comprises ++ and −+. The remaining probability gives the minus sign. At a0 A sees (10,6)/16 for (+,−) under either remote setting; at a1 it sees (6,10)/16. At b0 B sees (8,8)/16 and at b1 (12,4)/16 under either remote setting. Within each of these four comparisons the remote choice makes no difference.",
+        "Under either b value independent local signs follow the same distribution. Hence A cannot read the bit locally. However A’s log alone suffices to find the joint signs later; neither signs nor settings of the other station are needed.",
+        "Pooled, (0.8+0.2)/2=0.5. At fixed b the plus fractions approach 0.8 or 0.2 over many independent trials and are statistically distinguishable. Plus favours b0 and minus favours b1; neither is certain."
+      ]
+    }
+  ]
+}
