@@ -2112,6 +2112,35 @@ public class LearnerControllerIntegrationTest {
                 fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
             }
         }
+        // Extremum package 1 of Mathematics (9 December 2026): the extremum test with the second derivative d2b8f4e7
+        // and its exam 65cfab82 become seeds of 16 sampled scopes, and in BW Sek I the analysis deck ca708087 gains its
+        // place; d2b8f4e7 brings its prerequisites into the two lower-stage learning sets. Nothing leaves a set.
+        JsonNode extremum = objectMapper.readTree(Path.of(
+                "../contracts/stage-plan-review-evidence/2026-12-09/extremum-math-seed-successor-v1/"
+                        + "seed-fixtures.actual.json").toFile());
+        assertThat(extremum.required("checkedScopes").intValue()).isEqualTo(scopes.size());
+        JsonNode extremumDeltas = extremum.required("scopes");
+        assertThat(extremumDeltas.size()).isEqualTo(16);
+        for (var entry : extremumDeltas.properties()) {
+            String key = entry.getKey();
+            var fixture = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
+            JsonNode delta = entry.getValue();
+            assertThat(delta.required("removedSeedAtomicGoalIds").isEmpty()).isTrue();
+            assertThat(delta.required("removedLearningAtomicGoalIds").isEmpty()).isTrue();
+            assertThat(jsonTextValues(delta.required("addedSeedAtomicGoalIds")))
+                    .contains("d2b8f4e7-2418-412b-881f-917f04d26fca", "65cfab82-2269-4a28-880b-5d702e8cfe7a");
+            applySeedFixtureDelta(fixture, key, "Seed", delta);
+            if (fixture.has("currentLearningAtomicGoalIds")) {
+                applySeedFixtureDelta(fixture, key, "Learning", delta);
+            }
+            if (fixture.has("currentLearningAtomicGoalIdsSha256")) {
+                assertThat(fixture.required("currentLearningCount")).isEqualTo(delta.required("beforeLearningCount"));
+                assertThat(fixture.required("currentLearningAtomicGoalIdsSha256"))
+                        .isEqualTo(delta.required("beforeLearningAtomicGoalIdsSha256"));
+                fixture.set("currentLearningCount", delta.required("currentLearningCount"));
+                fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
+            }
+        }
         return scopes;
     }
 
@@ -2172,14 +2201,16 @@ public class LearnerControllerIntegrationTest {
         // totals additionally include the independently checked prerequisite demand.
         // Since the course rule of 5 December 2026 the stored Grundkurs no longer offers
         // the four tasks of BW and RP that directly require Leistungskurs goals.
+        // Extremum package 1 (9 December 2026) adds the goal d2b8f4e7 and its exam 65cfab82 in BW and HH,
+        // and in BW the analysis deck ca708087.
         String[][] scopes = {
                 { "DE-BB", "280", "280" },
                 { "DE-BE", "265", "265" },
-                { "DE-BW", "300", "300" },
+                { "DE-BW", "303", "303" },
                 { "DE-BY", "288", "288" },
                 { "DE-HB", "221", "221" },
                 { "DE-HE", "335", "354" },
-                { "DE-HH", "279", "279" },
+                { "DE-HH", "281", "281" },
                 { "DE-MV", "220", "220" },
                 { "DE-NI", "265", "265" },
                 { "DE-NW", "266", "266" },
@@ -2260,13 +2291,14 @@ public class LearnerControllerIntegrationTest {
         // LK also gains the inverse-function task previously offered only in GK.
         // Since the course rule of 5 December 2026 a GK scope offers no task that directly
         // requires a Leistungskurs goal (HE 18, RP 15, SH 5 tasks; LK loses none).
+        // Extremum package 1 (9 December 2026) adds the goal d2b8f4e7 and its exam 65cfab82 to every scope here.
         String[][] scopes = {
-                { "DE-HE", "GK", "762", "776" },
-                { "DE-HE", "LK", "920", "934" },
-                { "DE-RP", "GK", "701", "711" },
-                { "DE-RP", "LK", "830", "840" },
-                { "DE-SH", "GK", "706", "710" },
-                { "DE-SH", "LK", "809", "813" }
+                { "DE-HE", "GK", "764", "778" },
+                { "DE-HE", "LK", "922", "936" },
+                { "DE-RP", "GK", "703", "713" },
+                { "DE-RP", "LK", "832", "842" },
+                { "DE-SH", "GK", "708", "712" },
+                { "DE-SH", "LK", "811", "815" }
         };
         SoftAssertions softly = new SoftAssertions();
         JsonNode reviewedFixtures = reviewedSeedFixtureScopes();
