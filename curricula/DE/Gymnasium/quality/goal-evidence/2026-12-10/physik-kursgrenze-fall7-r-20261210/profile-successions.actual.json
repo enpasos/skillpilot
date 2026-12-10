@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "base": "4e6c9ade9d",
+  "reviewedGoals": [
+    {
+      "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+      "packetSha256": "sha256:29d03d66531e391c22be38675e1346286e1b588cb67345e570d4675462f1723e",
+      "revisionCheckSha256": "sha256:b0c9e6dc8d2617e40660cd6dcb33184a1d7856bade9620483bff6870ba3bc9a6",
+      "reviewedAt": "2026-12-10T06:47:12Z",
+      "caseReviews": [
+        {
+          "caseId": "phasor-output",
+          "reason": "Weg A führt über PS und den Spiegel A, Weg B über den Spiegel B. Ab ST2 liefert jeder Weg einen Beitrag zu jedem Ausgang. Mit dem B-Zeiger $(1/2,0)$ ergeben sich ohne Markierung bei $\\varphi=0$ die Summenzeiger $(1,0)$ und $(0,0)$, also $(P_0,P_1)=(1,0)$. Bei $\\varphi=\\pi$ tauschen sie die Plätze und es folgt $(0,1)$. Bei $\\varphi=2\\pi/3$ sind die Summenzeiger $(1/4,\\sqrt{3}/4)$ und $(3/4,-\\sqrt{3}/4)$. Ihre Längenquadrate sind $1/16+3/16=1/4$ und $9/16+3/16=3/4$. Bei vollständiger Markierung gilt an jedem Ausgang für jede Phase $(1/2)^2+(1/2)^2=1/2$. Alle Paare sind normiert. Die korrigierte Erwartung macht deutlich, weshalb die Wegbeiträge bei vollständiger Markierung als Wahrscheinlichkeiten addiert werden."
+        },
+        {
+          "caseId": "orthogonal-records",
+          "reason": "Die Simulation hält die Phase beim Wechsel des Modus fest und lässt die unterscheidbaren Markierungen ungelesen. In Modus I ergeben die relativen Winkel an den beiden Ausgängen $P_0=(1+\\cos\\varphi)/2$ und $P_1=(1-\\cos\\varphi)/2$. In der verlangten Reihenfolge $\\pi,0,2\\pi/3$ ergeben die Kosinuswerte $-1,1,-1/2$ die Paare $(0,1)$, $(1,0)$ und $(1/4,3/4)$. In Modus II entfällt für beide Ausgänge der Interferenzterm. Je Ausgang bleiben $1/4+1/4=1/2$, also bei allen drei Phasen $(1/2,1/2)$. Jede Summe ist eins. Bei $\\varphi=\\pi$ steigt damit $P_0$ von $0$ auf $1/2$, obwohl niemand die Markierung liest. Das widerlegt die Behauptung unmittelbar. Eine endliche Klickserie muss das Verhältnis nicht exakt treffen."
+        },
+        {
+          "caseId": "path-difference-diagnostic",
+          "reason": "A führt über L und den Spiegel A, B über den Spiegel B. In dieser Skizze liegt $D_0$ unten und $D_1$ links. Für $\\varphi=2\\pi/3$ liefert A relativ zu B die Zeiger $(-1/4,\\sqrt{3}/4)$ und $(1/4,-\\sqrt{3}/4)$. Nach Addition von $(1/2,0)$ ergeben sich unten $P_0=(1/4)^2+(\\sqrt{3}/4)^2=1/4$ und links $P_1=(3/4)^2+(-\\sqrt{3}/4)^2=3/4$. Bei $\\varphi=0$ sind die Summenlängen unten und links $1$ und $0$, bei $\\varphi=\\pi$ sind sie $0$ und $1$. Die geordneten Wahrscheinlichkeitspaare sind entsprechend $(1,0)$ und $(0,1)$. Bei vollständiger Markierung gilt unten wie links für jede Einstellung $1/4+1/4=1/2$. Alle Verteilungen sind normiert. Der Transfer liegt im geänderten Aufbau und in der Einstellung der Phase über L. Die drei Phasenwerte selbst sind dieselben wie zuvor."
+        }
+      ],
+      "previousConfigPath": "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/physik-kursgrenze-kk3a-20261209/retained-76b0554599d9e503.config.json",
+      "previousReviewInputFingerprint": "sha256:c38b1aa041d3ebb2e494ea77a47a0935cca462cbcd71e859a62b30cdff87fd0b",
+      "currentReviewInputFingerprint": "sha256:0eaa5c739fe8d1d9afbe7e3f1dc6d08dc4543b09b6d366505e543b0303ccf6ac",
+      "previousProfileFingerprint": "sha256:80c79b9d1c19bb485511e7a4efaeb5d64a47f2e7952a1a34e9554d85275ac677",
+      "profileFingerprint": "sha256:d81662756d261bf1f4039dcfd31af2bab014973beb011b54f01f89684f1228fd",
+      "successorConfigPath": "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-10/physik-kursgrenze-fall7-r-20261210/current-f46eb2550525bad8.config.json"
+    }
+  ],
+  "retainedGoals": [
+    {
+      "goalId": "52b6722a-b3b2-5d2d-a507-0215532b0422",
+      "previousConfigPath": "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/physik-kursgrenze-kk3a-20261209/retained-76b0554599d9e503.config.json",
+      "successorConfigPath": "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-10/physik-kursgrenze-fall7-r-20261210/retained-99e7210db09cd8d1.config.json",
+      "goalIds": [
+        "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+        "8ea46612-7f0d-4ef4-a732-9428e640ae92",
+        "1a1c09f0-96b7-4c33-a623-0e8101537876"
+      ]
+    }
+  ]
+}

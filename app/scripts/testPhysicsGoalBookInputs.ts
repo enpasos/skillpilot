@@ -4640,10 +4640,30 @@ const kk3aChangedViewNames = new Set(['de-bb-gk', 'de-bb-lk', 'de-bb-sekii-gk', 
 const kk3aExpectedPaths = allPhysicsViewPaths.filter(path => kk3aChangedViewNames.has(path.split('/').at(-1)!.replace(/\.view\.json$/u, '')))
 assert.equal(kk3aExpectedPaths.length, 56)
 assert.deepEqual(kk3aPlaceReceipt.views.map(row => row.path).sort(compareCodePoints), kk3aExpectedPaths)
+const case7PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-case-7-2026-12-10/reference-place-successor.actual.json'
+const case7PlaceReceipt = readJson<HessenRelocationReceipt>(case7PlaceReceiptPath)
+assert.equal(case7PlaceReceipt.predecessorPath, kk3aPlaceReceiptPath)
+assert.equal(case7PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, kk3aPlaceReceiptPath), 'utf8')))
+const expectedCase7Views = new Set([
+  ...'bb be hb hh mv ni nw rp sh sl st th'.split(' ').flatMap(land => [`de-${land}-gk`, `de-${land}-sekii-gk`]),
+  ...'hh mv sh'.split(' ').flatMap(land => [`de-${land}-lk`, `de-${land}-sekii-lk`]),
+])
+assert.deepEqual(case7PlaceReceipt.views.map(row => row.path).sort(compareCodePoints),
+  allPhysicsViewPaths.filter(path => expectedCase7Views.has(path.split('/').at(-1)!.replace(/\.view\.json$/u, ''))))
+const case7PriorRawByPath = new Map<string, string>()
+for (const row of case7PlaceReceipt.views) {
+  const priorSha = [kk3aPlaceReceipt, k428PlaceReceipt, diodeTaskPlaceReceipt, k6PlaceReceipt, kkPlaceReceipt]
+    .map(receipt => receipt.views.find(item => item.path === row.path)?.currentSha256).find(Boolean) ?? kkPreviousSha(row.path)
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  case7PriorRawByPath.set(row.path, priorRaw)
+}
+const case7PriorOrCurrentRaw = (path: string) => case7PriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
 const kk3aPriorRawByPath = new Map<string, string>()
 const KK3A_ADMITTED_TASK_ID = '28c24066-77e9-5e41-8aee-5b6d4b67cb05'
 for (const row of kk3aPlaceReceipt.views as Array<HessenRelocationReceipt['views'][number] & {admittedTargetGoalIds?: string[]}>) {
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+  const {priorRaw, before, after} = replayHessenRelocation(row, case7PriorOrCurrentRaw(row.path),
     k428PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256
       ?? diodeTaskPlaceReceipt.views.find(item => item.path === row.path)?.currentSha256
       ?? k6PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256
@@ -4659,7 +4679,7 @@ for (const row of kk3aPlaceReceipt.views as Array<HessenRelocationReceipt['views
 }
 assert.equal(kk3aPlaceReceipt.views.filter(row => (row as {admittedTargetGoalIds?: string[]}).admittedTargetGoalIds?.length).length, 36)
 assert.equal(kk3aPlaceReceipt.views.filter(row => diodeTaskPlaceReceipt.views.some(item => item.path === row.path)).length, 4)
-const kk3aPriorOrCurrentRaw = (path: string) => kk3aPriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
+const kk3aPriorOrCurrentRaw = (path: string) => kk3aPriorRawByPath.get(path) ?? case7PriorOrCurrentRaw(path)
 for (const row of k428PlaceReceipt.views) {
   const {priorRaw, before, after} = replayHessenRelocation(row, kk3aPriorOrCurrentRaw(row.path),
     k6PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256

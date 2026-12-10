@@ -1,0 +1,47 @@
+{
+  "reviewedCommit": "5130a9d42ed43b2318bbef221a3e5600cdf1285a",
+  "base": "4e6c9ade9d1fbb841c349e5bafdea7a94c03393b",
+  "model": "gpt-6.2-sol",
+  "sessionId": "01a25ec4-5f5c-7d81-a3d9-00bcf1134eea",
+  "sandbox": "read-only",
+  "promptSha256": "sha256:d96c2bdfbd9707a5518d7e623fd78e81a4aa223d591c8099692d0ef55d1fa359",
+  "answerSha256": "sha256:31800637461473a0a58cd2eaf1dbb1c61a447468ffe9f2ac307cd0a23a7dde79",
+  "verdict": "pass_with_corrections",
+  "findings": [
+    {
+      "id": "KK3B-01",
+      "schwere": "Korrektur erforderlich",
+      "dateistelle": "curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-case-7-2026-12-10/README.md:9",
+      "befund": "Die Aussage, eine eigenständige Planung eines Einzelphotonenexperiments verbleibe im LK-Ziel c5413852, widerspricht dessen verbindlichem Zieltext. c5413852 verlangt die Deutung des Aufbaus eines relativen Häufigkeitsmusters aus lokalisierten Einzelphotonennachweisen ohne Zuschreibung klassischer Bahnen. Eine Experimentplanung verlangt dieses Ziel nicht.",
+      "reparatur": "Den Satz durch eine zutreffende Beschreibung der LK-Leistung ersetzen und erläutern, weshalb für Fall 7 bereits die qualitative Einzelquanteninterferenz aus 1a1c09f0 über 6031bed0 genügt. Primärbeleg: DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json:30566 und :24973. Keine Katalogänderung erforderlich."
+    },
+    {
+      "id": "KK3B-02",
+      "schwere": "Korrektur erforderlich",
+      "dateistelle": "curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-case-7-2026-12-10/README.md:27",
+      "befund": "Die Aussage, reguläre Plätze änderten sich für kein Atom, ist als Aussage über Lernorte unzutreffend. Der eigene Nachfolgebeleg enthält 28 verschobene Referenzorte von c5413852, darunter reguläre LK-Plätze, beispielsweise in de-hh-lk.view.json. Unverändert bleiben die Rollenmitgliedschaften, nicht sämtliche Orte.",
+      "reparatur": "Unveränderte reguläre Zielmitgliedschaften und ausdrücklich deklarierte Vorbereitungsrollen von den 28 tatsächlichen Ortsverschiebungen und den angepassten Reihenfolgerelationen unterscheiden. reference-place-successor.actual.json ist hierfür der passende Nachweis."
+    },
+    {
+      "id": "KK3B-03",
+      "schwere": "Korrektur der Nachweisabgrenzung erforderlich",
+      "dateistelle": "curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-case-7-2026-12-10/README.md:33",
+      "befund": "Der Digest b0c9e6dc… bindet das der unabhängigen Zweitlesung vorgelegte Revisionspaket, nicht unmittelbar das nach ihren Korrekturen materialisierte finale P-Profil. Die Zweitlesung lautet accept_with_corrections. Das finale Profil unterscheidet sich tatsächlich vom darin enthaltenen proposedProfile.",
+      "reparatur": "Die Abfolge ausdrücklich dokumentieren: Revisionsvorschlag, unabhängige Zweitlesung mit drei Korrekturen, Umsetzung und finales Profil mit ProfileFingerprint sha256:d81662756d261bf1f4039dcfd31af2bab014973beb011b54f01f89684f1228fd. Der finale Review-Record besitzt den Datei-SHA-256 c94ba249c7c9b06a50b1dc8cf13a6382a0052654e82ebe789984c9af60179c8f. Die Umsetzung der Korrekturen wurde in dieser Paketprüfung am finalen Material bestätigt; ein weiterer D-/P-Lauf ist dafür nicht erforderlich."
+    }
+  ],
+  "dispositions": {
+    "KK3B-01": "Die Erklärung nennt Musterbildung aus lokalisierten Nachweisen und das bereits gesicherte qualitative Ziel.",
+    "KK3B-02": "Die 28 Referenzen mit geändertem Lernort sind von den unveränderten Rollenmitgliedschaften getrennt.",
+    "KK3B-03": "Der Bericht nennt den Eingabedigest des Revisionsvorschlags, die drei Korrekturen und die Bindungen des finalen Profils."
+  },
+  "limitations": [
+    "Kein fachliches oder konstruktives Abnahmehindernis im Zielgraphen oder im finalen P-Material festgestellt. Die erforderlichen Korrekturen betreffen die sachliche Genauigkeit und Reichweite des Paketberichts.",
+    "Die früheren verworfenen D-Formulierungen und der vorbereitende P-Entwurf sind nicht vollständig durch die finalen Artefakte belegt. Insbesondere lässt sich die behauptete frühere Überschreitung der Feldlänge nicht unabhängig bestätigen. Sie trägt dieses Urteil nicht.",
+    "Die Quellenprüfung bestätigt die lokalen amtlichen Extraktionen und Zuordnungen, keine erneute vollständige Quellenabnahme sämtlicher historischer Exact- und Partial-Zuordnungen.",
+    "Die Kartenmessung belegt die angegebenen Hessenszenarien mit Standardauswahlen, nicht sämtliche personalisierten Wahlprofile. Dashboard-, Routen- und Generatorbelege wurden gelesen und abgeglichen, nicht vollständig neu ausgeführt.",
+    "Die 152 nativen Planwiedergaben, die vollständige Statusablesung und CI bleiben offen. Insbesondere sind Wiederaufnahme, aktive historische Ziele und gespeicherte Pläne durch diese statische Prüfung nicht abschließend abgenommen.",
+    "Während der Prüfung erschienen weitere Arbeitsbaumänderungen. Das Urteil bezieht sich ausschließlich auf den ausdrücklich benannten Commit 5130a9d42e. Nachträgliche uncommittete Änderungen sind nicht Gegenstand der Abnahme.",
+    "Die Prüfung erfolgte ausschließlich lesend, ohne Netzwerk, Push, neue D-/P-Läufe oder Eingriffe in andere Stränge."
+  ]
+}

@@ -57,6 +57,12 @@ K428_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/{name}.view.json
 # instead of the Leistungskurs goal c71315c1, and the own Leistungskurs task 28c24066 examines c71315c1. Both generators
 # rewrite 56 views: places and orders, and in the 36 Leistungskurs views where c71315c1 is a target the new task as a
 # target (`REVIEWED_OWN_TASK_ADMISSIONS`, named per view in `admittedTargetGoalIds`). Every other raw atom stays.
+CASE7_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-course-boundary-case-7-2026-12-10/reference-place-successor.actual.json"
+CASE7_VIEWS = {
+    f"curricula/DE/Gymnasium/composition-views/physik/de-{land}{stage}-{course}.view.json"
+    for course, lands in (("gk", "bb be hb hh mv ni nw rp sh sl st th"), ("lk", "hh mv sh"))
+    for land in lands.split() for stage in ("", "-sekii")
+}
 KK3A_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-course-boundary-kk3a-2026-12-09/reference-place-successor.actual.json"
 KK3A_ADMITTED_TASKS = frozenset({"28c24066-77e9-5e41-8aee-5b6d4b67cb05"})
 KK3A_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/{name}.view.json" for name in (
@@ -174,7 +180,12 @@ def kk3a_prior_view_bytes():
     for record in (H1_PLACEMENTS, H2_PLACEMENTS, Q1_PLACEMENTS, Q2_PLACEMENTS, Q3_PLACEMENTS, Q4_PLACEMENTS, PE_PLACEMENTS,
                    PS_PLACEMENTS, KK_PLACEMENTS, K6_PLACEMENTS, DIODE_TASK_PLACEMENTS):
         pins.update({row["path"]: row["currentSha256"] for row in json.loads(record.read_text())["views"]})
-    return replay_hessen_relocation(KK3A_PLACEMENTS, K428_PLACEMENTS, {}, KK3A_VIEWS,
+    pins_before_case7 = dict(pins)
+    pins_before_case7.update({row["path"]: row["currentSha256"] for row in json.loads(K428_PLACEMENTS.read_text())["views"]})
+    before_case7 = replay_hessen_relocation(
+        CASE7_PLACEMENTS, KK3A_PLACEMENTS, {}, CASE7_VIEWS,
+        {path: pins_before_case7[path] for path in CASE7_VIEWS - KK3A_VIEWS})
+    return replay_hessen_relocation(KK3A_PLACEMENTS, K428_PLACEMENTS, before_case7, KK3A_VIEWS,
                                     {path: pins[path] for path in sorted(KK3A_VIEWS - K428_VIEWS)}, KK3A_ADMITTED_TASKS)
 
 
@@ -843,12 +854,12 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual(len(h2_prior_view_bytes()), 88)
         # #428 replays its 22 views from the bytes KK3 (a) left (15 of them KK3 (a) changed too) and passes on the other
         # 41 views KK3 (a) changed; the diode package replays its eight views and passes on all of them.
-        self.assertEqual(set(k428_prior_view_bytes()), K428_VIEWS | KK3A_VIEWS)
+        self.assertEqual(set(k428_prior_view_bytes()), K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
         self.assertEqual(len(KK3A_VIEWS - K428_VIEWS), 41)
         admitted = [row for row in json.loads(KK3A_PLACEMENTS.read_text())["views"] if row.get("admittedTargetGoalIds")]
         self.assertEqual(len(admitted), 36)
         self.assertEqual({goal for row in admitted for goal in row["admittedTargetGoalIds"]}, set(KK3A_ADMITTED_TASKS))
-        self.assertEqual(set(diode_task_prior_view_bytes()), DIODE_TASK_VIEWS | K428_VIEWS | KK3A_VIEWS)
+        self.assertEqual(set(diode_task_prior_view_bytes()), DIODE_TASK_VIEWS | K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
         # Case 6 replays its 63 views from the bytes the diode package left and passes on the four diode views, the
         # two #428 views and the 15 KK3 (a) views it did not change; KK replays its 15 views from the bytes case 6
         # left; 11 of them case 6 changed too.
