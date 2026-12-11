@@ -455,11 +455,17 @@ try {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(goalBookFeedbackUrl(linearAlgebraBinding, fixtureUrl))
   await page.getByRole('button', { name: 'EN', exact: true }).click()
-  const mathGoalTitle = page.locator('#feedback-goal-title')
-  await mathGoalTitle.waitFor()
-  assert(await mathGoalTitle.locator('.katex .katex-mathml math').count() === 2, 'the bound linear algebra heading typesets both formulas')
-  assert(await mathGoalTitle.locator('.katex-mathml').first().evaluate((formula) => getComputedStyle(formula).position === 'absolute'), 'KaTeX accessibility markup is visually hidden by the production stylesheet')
-  assert(await mathGoalTitle.locator('.katex-html').first().isVisible(), 'the typeset math is visible')
+  // The language switch can replace the formula spans. Inspect both formulas in
+  // the live heading in one browser turn, including the production KaTeX styles.
+  await page.waitForFunction(() => {
+    const formulas = document.querySelectorAll('#feedback-goal-title .katex')
+    return formulas.length === 2 && [...formulas].every((formula) => {
+      const accessible = formula.querySelector('.katex-mathml')
+      const visible = formula.querySelector('.katex-html')
+      return accessible?.querySelector('math') && getComputedStyle(accessible).position === 'absolute'
+        && visible && visible.getBoundingClientRect().width > 0 && getComputedStyle(visible).visibility === 'visible'
+    })
+  })
   const mathGoal = page.locator('section[aria-labelledby="feedback-goal-title"]')
   assert(await mathGoal.locator('p').first().locator('.katex').count() === 1, 'the bound breadcrumbs typeset formulas')
   await page.getByText('View the learning goal and image', { exact: true }).click()
