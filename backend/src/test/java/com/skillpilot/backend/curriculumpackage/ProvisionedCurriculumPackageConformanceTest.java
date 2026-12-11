@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:731ed7492df5338412ce1efab30705b7c8f93dc0f0e420787c374fd3a71e89dd");
+                .isEqualTo("sha256:1cf258a1b73d78ea69758b12f11356064287751afad99138c54b2c3010d75826");
         assertThat(activePackage.capabilities()).contains("learningUnitsV1", "assessmentMaterialsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
         assertThat(snapshot.landscapesById()).hasSize(1);
@@ -66,22 +66,23 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
                 .hasSize(869);
+        // The 10 December redraws changed three image sizes and moved b3604df4 from JPEG to PNG.
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
                         .mapToLong(CurriculumRuntimeSnapshot.Artifact::bytes)
                         .sum())
-                .isEqualTo(1_554_847_609L);
+                .isEqualTo(1_554_176_681L);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/jpeg"))
                         .count())
-                .isEqualTo(549);
+                .isEqualTo(548);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(302);
+                .isEqualTo(303);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
