@@ -489,7 +489,24 @@ const extremumReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/math-extremum-second-derivative-20261209-v1/mathematik-katalogaenderung.actual.json',
 ))
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== extremumReview.currentCatalogSha256WithoutLearningUnits
+// The three reviewed image replacements change only the primary resources of these goals.
+// Restore the earlier resources on the replay copy before checking the extremum package.
+const feedbackImageReview = readJson<{
+  catalogSha256WithoutLearningUnits: string
+  images: Array<{ goalId: string; previousResourceLinks: LearningGoal['resourceLinks'] }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/goal-visualization-review/math-analysis-illustrations-feedback-20261210/catalog-change.json',
+))
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== feedbackImageReview.catalogSha256WithoutLearningUnits) {
+  throw new Error('Current Mathematics catalog differs from the reviewed image replacements')
+}
+for (const image of feedbackImageReview.images) {
+  const goal = predecessorGoals.get(image.goalId)
+  if (!goal) throw new Error(`Missing illustrated Mathematics goal ${image.goalId}`)
+  goal.resourceLinks = image.previousResourceLinks
+}
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+    !== extremumReview.currentCatalogSha256WithoutLearningUnits
   || extremumReview.previousCatalogSha256WithoutLearningUnits
     !== taskEdgesReview.currentCatalogSha256WithoutLearningUnits) {
   throw new Error('Current Mathematics catalog differs from the reviewed extremum package 1')

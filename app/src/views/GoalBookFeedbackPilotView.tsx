@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { LanguageToggle } from '../components/LanguageToggle'
+import { MathText } from '../components/MathText'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { useLanguage } from '../contexts/LanguageContext'
 import {
@@ -348,9 +349,16 @@ export const GoalBookFeedbackPilotView: React.FC = () => {
               </div>
             </fieldset>}
             {loadState.status === 'ready' && feedbackScope === 'goal' && <section className="mt-7 rounded-xl border border-violet-200 bg-violet-50/70 p-4 dark:border-violet-900 dark:bg-violet-950/30" aria-labelledby="feedback-goal-title">
-              <p className="text-xs text-text-secondary">{loadState.value.goal.breadcrumbs.join(' › ')}</p>
+              <p className="text-xs text-text-secondary">
+                {loadState.value.goal.breadcrumbs.map((crumb, index) => (
+                  <React.Fragment key={`${index}:${crumb}`}>
+                    {index > 0 && ' › '}
+                    <MathText text={crumb} />
+                  </React.Fragment>
+                ))}
+              </p>
               <h2 id="feedback-goal-title" className="mt-1 text-xl font-semibold text-violet-950 dark:text-violet-100">
-                {loadState.value.goal.title}
+                <MathText text={loadState.value.goal.title} />
               </h2>
               <details className="mt-3">
                 <summary className="min-h-11 cursor-pointer py-2 text-sm font-medium">{c.goalDetails}</summary>
@@ -366,7 +374,7 @@ export const GoalBookFeedbackPilotView: React.FC = () => {
                     className="mx-auto max-h-[32rem] w-full object-contain"
                   />
                   <figcaption className="mt-2 text-center text-xs text-text-secondary">
-                    {loadState.value.goal.visualization.title}
+                    <MathText text={loadState.value.goal.visualization.title} />
                   </figcaption>
                 </figure>
               )}
@@ -376,7 +384,9 @@ export const GoalBookFeedbackPilotView: React.FC = () => {
                   {c.imageUnavailable}
                 </p>
               )}
-              <p className="mt-2 text-sm leading-6 text-text-primary">{loadState.value.goal.description}</p>
+              <p className="mt-2 overflow-x-auto whitespace-pre-line text-sm leading-6 text-text-primary">
+                <MathText text={loadState.value.goal.description} />
+              </p>
               <dl className="mt-4 grid gap-2 text-xs sm:grid-cols-[9rem_minmax(0,1fr)]">
                 <dt className="font-semibold">{c.goalId}</dt>
                 <dd><code className="break-all">{loadState.value.context.goalId}</code></dd>

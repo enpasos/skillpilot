@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "lane": "B",
+  "reviewer": "Codex independent review agent (not the renderer author)",
+  "reviewedAt": "2026-12-08T06:29:01Z",
+  "goalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "assetPath": "curricula/US/MIT_OCW/18.06-aligned/static/assets/goal-visualizations/mit-1806/u4-subspaces.png",
+  "assetSha256": "sha256:13744a531bb59be28fe9a1f0bf5f26253cdedc82c9970d584169607ac70bdb3f",
+  "renderingTool": "Python / NumPy / Matplotlib / Agg (deterministic mathematical rendering)",
+  "renderingSource": "curricula/US/MIT_OCW/18.06-aligned/render_u4_subspaces.py",
+  "renderingSourceSha256": "sha256:f21c99b31c6625dd0e94d000e9958ccee0f0f62c4d870a92bb5c0e872a5c7ae6",
+  "imageDimensions": [
+    1536,
+    1024
+  ],
+  "reviewedDisplayWidths": [
+    1536,
+    360
+  ],
+  "decision": "accepted",
+  "checks": [
+    {
+      "id": "worked-example-algebra",
+      "result": "pass",
+      "notes": "nP=(1,-1,2), nQ=(2,1,-1); cross product=(-1,5,3), so intersection is exactly span(1,-5,-3). nP·d=nQ·d=0. nP·u=nQ·v=0, while nQ·u=nP·v=4, so the summands belong exclusively to their stated planes. u+v=(2,2,2); both normal dot products are 4, hence sum is outside both and their union."
+    },
+    {
+      "id": "geometric-representation",
+      "result": "pass",
+      "notes": "Both finite windows visibly intersect across the black line through the labelled origin; the teal/orange arrows share that origin, end inside their respective window and outside the other, and black sum arrow terminates above and outside both. The dashed translated arrows form a correct parallelogram; plane labels and colours agree with equations. The rendering source uses one checked orthonormal linear projection and verifies plane vertices and tip containment."
+    },
+    {
+      "id": "notation-and-legibility",
+      "result": "pass",
+      "notes": "Plane equations, vector tuples, set-builder parameter t in R, intersection and non-membership notation all accurately represent the lesson. Inspected the full 1536×1024 PNG and a 360×240 preview; smallest line is intersection set expression at 360 pixels but remains readable. No overlaps, cut labels or generated visual artefacts found."
+    },
+    {
+      "id": "representation-and-style",
+      "result": "pass",
+      "notes": "Retains previous instructional colour scheme and recognisable planes/shared line. The explicit sum geometry and consistent mathematical notation remove the former ambiguity; diagram is suited to early university linear algebra. Language-neutral notation plus literal P/Q/u/v labels support both German and English; labels do not rely on colour alone. Programmatic plotting is fachlich justified because exact plane/vector geometry is the corrective requirement."
+    },
+    {
+      "id": "provenance",
+      "result": "pass",
+      "notes": "Standalone original mathematical drawing, derived from the course’s own worked-example coordinates, not copied from a third-party illustration."
+    },
+    {
+      "id": "accessibility-and-language",
+      "result": "pass",
+      "notes": "Final German and English alt texts accurately describe the coloured planes, black line through zero with exact direction, u/v shared origin, dashed parallelogram and sum outside both planes; spoken minus/tuples rather than LaTeX. Primary and English title identify the geometry, and one language-neutral PNG is appropriate in both languages. No old semantic promise or stale alt text remains."
+    },
+    {
+      "id": "rendering-reproduction",
+      "result": "pass",
+      "notes": "Ran final render_u4_subspaces.py --output <temporary PNG> using NumPy 2.2.5 and Matplotlib 3.10.3 and compared its bytes with the approved PNG; byte-identical output. Script’s exact membership, projection and tip-separation assertions passed."
+    }
+  ],
+  "scope": "Exact PNG bytes only; this is AI review evidence, not human approval, learner trial, release or deployment approval.",
+  "linkedMetadata": {
+    "url": "/assets/goal-visualizations/mit-1806/u4-subspaces.png",
+    "title": "Zwei Ebenen und ihre gemeinsame Gerade",
+    "titleEn": "Two planes and their common line",
+    "altText": "Die türkisfarbene Ebene P und die rotbraune Ebene Q schneiden sich in der schwarzen Geraden durch den Nullvektor mit der Richtung (1, minus 5, minus 3). Die Vektoren u = (1, 3, 1) in P und v = (1, minus 1, 1) in Q beginnen beide im Ursprung. Gestrichelte, verschobene Seiten vervollständigen das Parallelogramm. Der Summenvektor u + v = (2, 2, 2) liegt in keiner der beiden Ebenen.",
+    "altTextEn": "The teal plane P and the rust-red plane Q meet along the black line through the zero vector in the direction (1, minus 5, minus 3). The vectors u = (1, 3, 1) in P and v = (1, minus 1, 1) in Q both start at the origin. Dashed translated sides complete the parallelogram. The sum vector u + v = (2, 2, 2) lies in neither plane.",
+    "provider": "SkillPilot",
+    "license": "CC BY 4.0",
+    "reviewStatus": "pilot"
+  }
+}
