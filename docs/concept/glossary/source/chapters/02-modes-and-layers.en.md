@@ -1,30 +1,30 @@
 ## Node types (learning modes) {#sec:node-types}
 
-Pedagogical goal kinds are orthogonal to the structural atomic/cluster split. See [Node Types](repo:docs/concept/skill-graph/node-types.md).
+A goal’s structure tells us whether it contains other goals. Its learning mode describes what the learner does. See [Node Types](repo:docs/concept/skill-graph/node-types.md).
 
 ### Understanding {unnumbered=true}
 
 *DE: Verstehen*
 
-The default type: conceptual or procedural competence, coached and practised in dialogue. A goal with no special exam or memorization fields is an Understanding node; orientation goals are marked explicitly and do not test subject knowledge.
+The learner explores and practises a concept or procedure in conversation. A separately marked orientation goal introduces the topic, sparks interest and shows why it matters.
 
 ### Memorize {unnumbered=true}
 
 *DE: Sich merken*
 
-A spaced-repetition goal for facts, vocabulary, notation, or selected formulas. Controlled unaided recall (*Verified Recall*) across **all required cards** of a fully resolved deck establishes permanent goal mastery; subsequent SRS review due dates do not withdraw established mastery.
+A spaced-repetition goal for facts, vocabulary, notation, or selected formulas. Learners complete the goal by recalling **all required cards** in the deck without help during Verified Recall. Completion stands when the cards come up for review again.
 
 ### Exam {unnumbered=true}
 
 *DE: Selbstständig Probleme lösen, Prüfungsknoten*
 
-A goal carrying `examData`: an independent assessment or practice task with a model solution and scoring scheme. In the target model no `requires` edge points to an `Exam` goal (assessments are endpoints of prerequisite paths). The applicable recognition concept binds independent application of own content goals to R1–R5 and reviewed `coverageReviews` of declared **units with assessments**. Standalone practice tasks and Abitur exams remain selectable as usual but do not establish implicit recognition on their own. The proposal of 19 November would judge unit completion separately; it expands no existing exam's meaning.
+An assessment or practice task that the learner solves independently. In the target model, assessments are endpoints of the learning sequence. [Rules R1 to R5](repo:docs/concept/skill-graph/assessment-gated-completion.md) govern recognition of a unit’s own content goals through assessment. A unit with its own assessment contract needs complete, valid `coverageReviews`. A standalone exercise or Abitur exam alone confers no such credit.
 
 ### `examData` and scoring {unnumbered=true}
 
 *DE: Prüfungsdaten, Bewertung* — see [Node Types](repo:docs/concept/skill-graph/node-types.md)
 
-Task content, solution content, and a scoring object with `maxPoints`, `passingPoints`, and per-step points: $\mathrm{total} = \min(\sum \text{step points}, \mathrm{maxPoints})$, passed iff $\mathrm{total} \ge \mathrm{passingPoints}$. Only passing writes mastery (`1.0`); an unsuccessful attempt is explained in dialogue without altering stored learner state, so the task can be retried.
+`examData` contains the task, model solution and scoring rubric. The score is the sum of step scores, capped at `maxPoints`. A score of at least `passingPoints` earns a pass and records mastery of the assessment goal. `coveredGoalIds` lists the goals the authors intend the task to assess. A subject review checks whether passing actually requires learners to use those skills.
 
 ### Exam Mode {unnumbered=true}
 
@@ -42,7 +42,7 @@ Spaced-repetition scheduling following the SuperMemo-2 algorithm. Each card stor
 
 *DE: geprüfter Abruf* — see [Node Types](repo:docs/concept/skill-graph/node-types.md)
 
-The hard recall gate on memorization cards: the coach shows only the prompt, the learner answers unaided, and only afterwards does the coach retrieve the expected answer and persist `passed` or `failed`. Ordinary SRS practice in the Cockpit never substitutes for this check.
+The coach shows the front of a card. The learner answers without help. Only then does the coach retrieve the expected answer and record `passed` or `failed`. This check provides evidence of recall. Practice updates the review schedule.
 
 ---
 
@@ -52,7 +52,7 @@ The hard recall gate on memorization cards: the coach shows only the prompt, the
 
 *DE: Schichtenmodell* — see [General Goal System and Migration](repo:docs/concept/skill-graph/general-goal-system-and-migration.md)
 
-SkillPilot separates five layers that older legacy graphs sometimes mixed:
+Five layers answer different questions about the structure of a curriculum.
 
 :::table{cols="3.6cm,5.2cm,X"}
 | Layer | Holds | Example |
@@ -68,21 +68,21 @@ SkillPilot separates five layers that older legacy graphs sometimes mixed:
 
 *DE: Programmeinheit* — see [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-An explicit organizational structural container (year, semester, module, phase, track, exam section) forming an ordered tree via `parentUnitId` and `order`. A content goal must never be reused as a stand-in for a program unit. Under compatibility contract 1.2, a `programUnits` entry of kind `learningUnit` temporarily declares a learning unit before subject units move to declared clusters after `F8`.
+A program unit divides a program into sections such as years, terms or modules. `parentUnitId` and `order` specify its place and order in the program tree. The older 1.2 package contract also allows a `programUnits` entry of kind `learningUnit` to declare a learning unit.
 
 ### Learning unit {unnumbered=true}
 
 *DE: Lerneinheit* — see [Learning Units](repo:docs/concept/skill-graph/learning-units.md) and [Unit Ordering (§11.5)](repo:docs/concept/skill-graph/learning-unit-progression.md)
 
-A recursively composed educational whole in the three-tier progression **Cluster $\to$ Unit $\to$ Unit with assessments**. In the binding target model, a subject unit is declared as a canonical cluster with a learning promise, `revision`, sibling `after` order, and optional `coverageReviews`; own goals (`Own(U)`) and direct child units derive from `contains`, and leaf subject units stay whole inside one plan unit across all 16 Bundesländer. Until migration (`F8`–`F11`), the three existing canonical units use compatibility contract 1.2 (`programUnits` of kind `learningUnit` with `own` placements and `parentUnitId`; see [field reference](repo:docs/dev/landscape-json-field-reference.md)).
+A learning unit forms a coherent part of the learning sequence. It can contain goals of its own and child units. Completion follows from the obligations of the unit and its children within the relevant scope. SkillPilot stores no separate mastery value for the unit.
 
-Every unit obeys the ordering rules **E1–E4** without imposing technical access locks via `after`. Completion derives from child units and own obligations without a stored unit-mastery value. Adopted individual recognition under R1–R5 and its incomplete implementation remain separate from the representative unit judgement in the proposal of 19 November. The proposal neither declares all constituent atoms mastered nor waives a required child exam ([Unit evidence and applicable recognition contract](repo:docs/concept/skill-graph/assessment-gated-completion.md)).
+In a Gymnasium view, every section containing a regular target forms a unit. Where a selected subject has no matching view, the corresponding catalog nodes serve this purpose. A subject supplying prerequisites alone contributes only the goals needed. An explicit `learningUnit` declaration adds the learning promise and revision. The Linear Algebra course declares its units directly on catalog nodes. E1–E4 describe the intended structure and order. Validation of existing views distinguishes errors from advisory findings.
 
 ### Goal placement {unnumbered=true}
 
 *DE: Zielplatzierung* — see [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-An entry attaching an unchanged goal to a program unit under a reviewed context (`primary`, `secondary`, `assessed`). A placement never re-parents the content `contains` tree and never creates a duplicate occurrence in the default tree. Under compatibility contract 1.2, relation `own` temporarily records direct learning-unit ownership without attaching anything to the program tree.
+A placement identifies where a goal appears in a given context. For program units, `goalPlacements` records the relationship (`primary`, `secondary`, `assessed`). In package contract 1.2, `own` marks a learning unit’s own goal. Changing the placement preserves the goal ID and the content hierarchy defined by `contains`.
 
 ### Competency axis {unnumbered=true}
 
@@ -92,9 +92,9 @@ An orthogonal taxonomy view built from `competencyCatalog` plus `competencyRefs`
 
 ### Composition view {unnumbered=true}
 
-*DE: Composition View, Sichtkomposition* — see [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
+*DE: Kompositionssicht* — see [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-An explicit, reviewed definition of the learner-facing upper tree for one resolved scope: structure nodes, labels, ordering, and references to canonical subtree roots. It contains neither newly authored atomic goals nor new `requires` edges and—where present—is the authoritative source for that scope's default tree.
+A composition view orders sections for a given context and references goals or subtrees in the shared catalog. The catalog defines the goals and their prerequisites. For each learner, the backend also applies the stored course selection and the rules for placing tasks.
 
 ### Canonical subtree reference {unnumbered=true}
 
@@ -106,12 +106,12 @@ A pointer from a composition view to a reviewed cluster root of the canonical gr
 
 *DE: Projektionsrolle* — see [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Authored per composition-view reference as `projectionRole` (defaulting to `target`):
+`projectionRole` defines the role of a goal referenced in a composition view. The default is `target`.
 
-- `target` — a selectable learning target in this scope; counts toward navigation, frontier, progress, and completion.
-- `prerequisiteOnly` — a supporting goal whose global mastery may unlock or block targets but which is not itself selectable here.
+- `target` marks a regular target of the view. If selected for the learner, it belongs to the initial set of goals.
+- `prerequisiteOnly` marks a prerequisite. It serves as preparation in this view. If a selected goal requires it, it enters the learner’s personal learning basis and can be studied there.
 
-Roles are never inferred implicitly from `requires`, `phase`, year, or stage. On overlap, specificity decides (direct `goalEntry` beats subtree role, deeper subtree beats broader subtree; only at equal specificity does `target` win).
+The reference determines the role. A direct `goalEntry` takes precedence over a subtree, and a nested subtree takes precedence over its parent. At equal specificity, `target` wins.
 
 ### Applicability {unnumbered=true}
 
@@ -141,7 +141,7 @@ A fully determined combination such as `DE-HE / Gymnasium / G9 / SekII / Mathema
 
 *DE: Standardbaum* — see [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-The single tree a learner sees for a resolved scope. Every visible edge comes from exactly one explicit source (`contains`, `parentUnitId`, `goalPlacements`, or `competencyRefs`), never from title or `phase` heuristics. **Single-occurrence rule:** within one resolved scope each visible goal appears at most once and under at most one visible parent.
+The tree a learner sees for a resolved scope. Each visible goal appears at most once. The structure data and applicable placement rules determine where it appears.
 
 ### Content tree, program tree, competency view {unnumbered=true}
 
@@ -153,7 +153,7 @@ The three classic view families, each with one structural source of truth (`cont
 
 *DE: Lernzielbaum und Lernkarte* — see [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Two coordinated presentations of the same resolved projection: the **goal tree** shows all structure nodes, units, non-unit clusters, and atomic goals. The **learner map** contracts all non-unit clusters along `contains`, displays units and atomic goals only (with subjects acting as filters), and draws arrows strictly between direct children of the opened unit from sibling `after` and crossing atomic `requires` without hiding backflows.
+Both displays use the same learning scope. The **goal tree** shows the structure down to individual goals. The **learner map** shows the immediate children of the open unit. Its arrows reflect sibling order and dependencies between the goals they contain.
 
 ### `phase` {unnumbered=true}
 

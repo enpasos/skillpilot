@@ -27,15 +27,17 @@ Let $g$ be an atomic learning goal. Its **secured goals** $W(g)$ are the atomic 
 | Not yet | the first goals of the same area outside $W(g)$: those that require no other such goal | the neighbouring subject matter that suggests itself |
 {cols="14%,44%,42%"}
 
-One rule of use applies to generator, reviewer, and coach alike: **what some goal of the catalog develops may be used only if that goal is secured for $g$.** What $g$ itself develops is the subject of the work. What no goal of the catalog develops counts as baseline knowledge, such as everyday and primary-school knowledge, and is judged by review.
+**What can an explanation assume?** For a goal $g$, authors and the coach can draw on $W(g)$ and baseline knowledge. They introduce what $g$ itself teaches at this point. Subject review determines what counts as baseline knowledge, such as everyday experience. A gap in the catalogue alone cannot establish that.
 
 Only ordinary content goals are listed. Memory and orientation goals on a prerequisite path carry the path without developing subject matter of their own; in the target model no `requires` edge points to an assessment goal (assessments are endpoints of prerequisite paths, and any legacy edge onto an assessment is a repair finding). An area is a cluster directly below the subject root of the landscape, or a separate root.
 
 The projection has two renderings with a fixed order of entries. The **core** consists of goal, builds on, leads to, and not yet; it accompanies the coach. The **full** rendering adds the secured goals; it accompanies generation and review.
 
-The same definition covers the other kinds of nodes. An assessment or memory goal $q$ develops nothing; its content may use $W(q)$. The knowledge context of a learning unit is the union of the contexts of its own goals and assessments; nothing is written for a unit by hand. Because the prerequisite relation is canonical, the knowledge context is the same in every curriculum context.
+An assessment or memory goal $q$ introduces no new subject matter. Its content stays within $W(q)$. The overview of a unit combines the contexts of its own goals and assessments. Each step still uses the context of the particular goal.
 
-**Interplay of `requires` and `after` across unit boundaries:** Only atomic `requires` paths enter the knowledge context; a sibling `after` declaration ([Unit Progression](repo:docs/concept/skill-graph/learning-unit-progression.md)) adds zero goals to $W(g)$ and never unlocks subject matter for tasks, cards, images, or explanations. Conversely, in an E3-compliant unit hierarchy for two distinct child units at their smallest common parent, the prerequisite branch precedes the dependent branch in `after`. When either branch is an own atom, atomic demand itself provides the order instead. `after` describes block order in the intended learning flow; only `requires` secures exact conceptual usability.
+**When does physics need mathematics?** In the [motion example](repo:docs/concept/skill-graph/learning-unit-design-and-examples.md#sec-sga-ud-phys-math), learners can use a familiar method to find the area of a triangle on a velocity–time graph. Physics introduces the idea that signed area represents displacement. General integration remains open. A later goal that asks learners to find an antiderivative independently needs the corresponding mathematics prerequisite path.
+
+**Which connection fits?** An action that learners must already be able to perform at the new goal justifies a requirement through `requires`. A pedagogically useful [sequence](repo:docs/concept/skill-graph/learning-unit-progression.md) among siblings can be expressed through `after`. Neither the sequence nor a reminder in an opening expands $W(g)$. In both subjects we can distinguish encountering a method, explaining it and using it independently in a new situation.
 
 The knowledge context supports content development. It derives from `contains`, `requires`, titles and descriptions. A personal recommendation also uses the learner’s record, including goals recognized under R1–R5. The proposal of 19 November would use individually demonstrated goals and the content goals released for planning by the unit versions that own them and have been passed.
 
@@ -64,7 +66,7 @@ In other subjects the graph models few or no prerequisites, and the context is e
 The knowledge context can bind content only where the graph is **sufficient**:
 
 - **A goal is sufficient** if someone who has $W(g)$ and baseline knowledge can learn $g$ as it is described.
-- **An artifact is faithful** if it uses only $W(g)$ and what $g$ develops.
+- **An artifact is faithful** if it uses only justified basic knowledge, $W(g)$ and what $g$ itself develops.
 
 A review with the knowledge context as input yields three kinds of findings:
 
@@ -77,7 +79,7 @@ A review with the knowledge context as input yields three kinds of findings:
 
 The derivation is deterministic. Whether a text stays inside the context is a review by a model or a person. The context turns that review into a question with a checkable answer: which goals of the catalog does this text presuppose, and are they all secured?
 
-Verdicts are **monotone**. An added edge only enlarges $W(g)$, so a goal that was sufficient and an artifact that was faithful remain so. Only when $W(g)$ loses a goal must the content of $g$ be reviewed again, and a comparison of two states of the graph finds those goals deterministically.
+**When is another review needed?** If only prerequisite edges change, adding an edge can only expand available knowledge. Comparing graph versions identifies goals for which $W(g)$ loses a member, even if it gains another. Review their content again. If goal content, basic knowledge or materials change, an explanation can lose its foundation even when the goal IDs stay the same.
 
 ### Who Receives the Context {#sec:sga-kc-consumers anchors="who-receives-the-context"}
 

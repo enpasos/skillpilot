@@ -10,19 +10,19 @@
 
 ---
 !!! abstract "Zweck dieses Glossars"
-    Dieses Dokument definiert die zentralen Fachbegriffe von SkillPilot und grenzt nah verwandte Konzepte präzise voneinander ab. Es bildet das gemeinsame Vokabular für Curriculum-Autorinnen und -Autoren, Curriculum Champions, Entwicklerinnen und Entwickler sowie KI-Coach-Adapter.
+    Wer Curricula erarbeitet, prüft oder mit SkillPilot vermittelt, begegnet denselben Begriffen im Lernzielbaum, im Coach-Chat und im Code. Dieses Glossar erklärt, wie sie zusammenhängen.
 
 ## Wie dieses Glossar zu lesen ist
 
-- **Definitionen sind bewusst knapp gehalten.** Jeder Eintrag benennt, was der Begriff bedeutet und – wo Verwechslungsgefahr besteht – was er *nicht* ist. Maßgeblich bleibt immer das verlinkte Fachdokument; dieses Glossar überschreibt keine Spezifikation.
+- **Jeder Eintrag erklärt einen Begriff in Kürze.** Für Einzelheiten und verbindliche Regeln gilt das jeweils verlinkte Fachdokument.
 - **EN** nennt jeweils das englische Äquivalent aus Code, englischer Dokumentation und Spezifikation. Feldnamen wie `contains`, `requires` oder `applicability` sind technische Bezeichner und bleiben in beiden Sprachen englisch.
-- **Begriffe sind nach Schichten geordnet**, von den Curriculum-Quellen bis zur Qualitäts-Governance, da Missverständnisse meist durch das Vermischen von Schichten entstehen.
-- **Beschlossene Verträge und Vorschläge bleiben getrennt.** Der [Einheitenvorschlag vom 19. November 2026](skill-graph/unit-assessment-discussion-2026-11-19.de.md) ist noch nicht als Produktregel angenommen. Seine Begriffe ergänzen die Diskussion; bestehende Ergebnisverträge und Qualitätsgates gelten weiter.
+- **Die Kapitel folgen dem Weg vom Lehrplan zum Lernen.** Sie führen von den Quellen über den Skill-Graphen und die persönliche Auswahl bis zum Lerngespräch und zur Qualitätssicherung.
+- **Vorschläge sind gekennzeichnet.** Der [Vorschlag zum Einheitenabschluss vom 19. November 2026](skill-graph/unit-assessment-discussion-2026-11-19.de.md) ist als allgemeine Regel offen. Für den ausdrücklich gewählten Einheitenauftrag E.1 in hessischer Physik gilt eine eigene Entscheidung.
 
-Zwei Grundregeln erklären einen großen Teil des Vokabulars:
+Zwei Grundgedanken helfen beim Lesen.
 
-- **Lernziele sind stabil, Struktur ist kontextabhängig.** Ein Lernziel ist eine erlernbare, überprüfbare Kompetenz mit stabiler Identität; Jahrgänge, Phasen, Kurse und Bundesländer bilden den Kontext darum herum.
-- **So viel Semantik wie nötig, so wenig Ontologie wie möglich.** Eine neue Unterscheidung wird nur eingeführt, wenn sie ein konkretes Problem bei Modellierung, Migration, Validierung, Projektion oder Laufzeit löst.
+- **Ein Lernziel behält seine Identität.** Die gleiche Kompetenz kann je nach Land, Jahrgang oder Kurs an einer anderen Stelle stehen.
+- **Jede Unterscheidung soll eine konkrete Frage beantworten.** Was gehört zusammen? Was muss ich schon können? Was lerne ich als Nächstes? Woran erkenne ich, dass ich es kann?
 
 <a id="sec-curricula-and-provenance"></a>
 ## 1. Curricula, Skill-Graphen und Herkunft
@@ -39,7 +39,7 @@ Nicht identisch mit dem daraus abgeleiteten Skill-Graphen. Im Qualitäts-Dashboa
 
 *EN: Skill graph* — siehe [Graph-Definition](skill-graph/graph-definition.de.md)
 
-Das versionierte, maschinenlesbare **operative Modell**, das aus einem Curriculum abgeleitet wird: Lernziele, verbunden über `contains` und `requires`, zusammen mit ihrer Semantik, ihren Gültigkeitsbedingungen und der Frontier-Logik. Den Skill-Graphen baut, validiert und navigiert SkillPilot; das Curriculum bleibt die übergeordnete normative Quelle.
+Ein maschinenlesbares, versioniertes Modell eines Curriculums. `contains` beschreibt, welche Inhalte zusammengehören. `requires` verbindet ein Ziel mit dem dafür nötigen Vorwissen. `after` ordnet Geschwistereinheiten. Aus dem Graphen und dem Lernstand ermittelt SkillPilot, welche Ziele im aktuellen Fokus erreichbar sind.
 
 ### Skill-Landschaft
 
@@ -53,7 +53,7 @@ Eine abgegrenzte, veröffentlichte Instanz eines Skill-Graphen: eine nach Fach u
 
 *EN: Canonical landscape* — siehe [Canonical Gymnasium Rollout Policy](skill-graph/canonical-gymnasium-rollout.de.md)
 
-Eine Skill-Landschaft, die einmalig für eine gesamte Schulform gepflegt und von allen Bundesländern gemeinsam genutzt wird, statt je Land einen eigenen Graphen zu duplizieren. Länderspezifische Unterschiede werden über Gültigkeit (`applicability`) und Kompositionssichten ausgedrückt, nicht durch Kopieren von Zielen.
+Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
 
 ### Wurzelcurriculum und Curriculum-Manifest
 
@@ -134,9 +134,9 @@ Vorfahren- und Nachfahrenbeziehungen ergeben sich über Pfade aus einer oder meh
 
 *EN: `requires`* — siehe [Graph-Definition](skill-graph/graph-definition.de.md)
 
-Die modellierte Voraussetzungsrelation $R$: $(g, p)$ bedeutet, dass Lernziel $g$ die Voraussetzung $p$ unmittelbar benötigt. Der Pfeil zeigt vom abhängigen Ziel zur Voraussetzung; $p$ muss sitzen, bevor $g$ bearbeitet wird. Die Relation muss azyklisch sein. Im verbindlichen Zielzustand verlaufen sämtliche modellierten `requires`-Kanten zwischen **atomaren** Zielen ($R \subseteq A \times A$), und keine `requires`-Kante zeigt auf ein Prüfungsziel; bestehende Voraussetzungen auf Clustern werden während der Migration über `contains`-Vererbung und atomare Expansion ausgewertet.
+`g requires p` bedeutet, dass die lernende Person für einen konkreten Schritt an $g$ das Vorwissen $p$ braucht. Der Pfeil zeigt vom Ziel zur Voraussetzung. Wer etwa in Physik die mittlere Geschwindigkeit aus Strecke und Zeit berechnet, muss einen Quotienten bilden können. Die Frontier berücksichtigt diesen Bedarf nach den Regeln des gewählten Modus. Eine Prüfung lässt sich auch direkt versuchen.
 
-Sowohl `contains` als auch `requires` speichern direkte Kanten; abgeleitete Beziehungen werden berechnet und nicht als zusätzliche Kantenarten modelliert.
+Im Zielmodell verbinden die Kanten der kreisfreien Relation $R$ ausschließlich atomare Ziele. Prüfungen stehen am Ende eines Lernwegs. Führt bereits ein anderer Voraussetzungspfad von $g$ zu $p$, entfällt die direkte Kante (G17). Was eine Prüfung tatsächlich nachweist, ergibt sich aus Aufgabe, Lösung und Bewertungsraster.
 
 ### Vererbte Voraussetzungen
 
@@ -160,7 +160,7 @@ Ziele, die über eine oder mehrere Kanten der jeweiligen Voraussetzungsrelation 
 
 *EN: Weight* — siehe [Graph-Definition](skill-graph/graph-definition.de.md) und [AGENTS.md](https://github.com/enpasos/skillpilot/blob/main/AGENTS.md)
 
-Eine strikt positive Zahl für den Anteil eines Lernziels am Fortschritt. Konvention in den kanonischen Landschaften: Atomare Ziele tragen `weight = 1`, Cluster die Anzahl ihrer *eindeutigen* atomaren Nachfahren, sodass mehrfach eingehängte Ziele nur einfach zählen.
+Ein positives Gewicht bestimmt den Anteil eines Ziels am Fortschritt. Bei der Berechnung für ein Fach oder einen Cluster zählt jedes atomare Ziel einmal, auch wenn mehrere Pfade zu ihm führen.
 
 ### Lernziel-ID und `shortKey`
 
@@ -172,16 +172,16 @@ Eine strikt positive Zahl für den Anteil eines Lernziels am Fortschritt. Konven
 
 *EN: Graph validity* — siehe [Graph-Definition](skill-graph/graph-definition.de.md)
 
-Ein Graph ist gültig genau dann, wenn alle IDs eindeutig sind, `contains`, `requires` und die effektive atomare Voraussetzungsrelation azyklisch sind und beide Minimalitätsregeln gelten:
+Zur Prüfung gehören eindeutige und auflösbare Ziel-IDs sowie die Zyklenfreiheit von `contains`, `requires` und den effektiven atomaren Voraussetzungen. Für die Voraussetzungskanten gelten zwei Regeln.
 
-- **Lokale Minimalität:** Eine bereits von einem `contains`-Vorfahren geerbte Voraussetzung darf am Kindknoten nicht erneut notiert werden.
-- **Transitive Minimalität:** Eine Kante darf nicht gesetzt sein, wenn dieselbe Voraussetzung bereits über andere effektive Voraussetzungspfade folgt.
+- **Lokale Minimalität** schließt direkte Einträge aus, die das Ziel bereits von einem Vorfahren erbt.
+- **Transitive Minimalität** schließt eine direkte Kante aus, wenn die Voraussetzung bereits über einen anderen Pfad folgt.
 
 ### Motivationsanker
 
 *EN: Motivation anchor* — siehe [Context & Views](skill-graph/context-and-views.de.md)
 
-Ein atomares Orientierungsziel, das eine didaktische Route eröffnet und die Sinnfrage eines Fachs oder Themenbereichs aufschließt, etwa `Warum Physik? – Weltverständnis & Zukunft`. Routenprüfungen messen die Rückanbindung an solche Anker.
+Ein Orientierungsziel eröffnet ein Fach, einen Kurs oder eine Einheit. Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
 
 ### Terminales Autonomieziel
 
@@ -199,19 +199,25 @@ Die Eigenschaft, dass jedes routenrelevante atomare Lernziel auf mindestens eine
 
 *EN: Plan unit* — siehe [Lerneinheiten](skill-graph/learning-units.de.md) und [Sichtenprojektion](skill-graph/view-projection-and-goal-placement.de.md)
 
-Erklärte Einheit im gemeinsamen Plan eines Landes und Dauermodells über die gewählten Fächer (`SekI`, `SekII` mit `SekII after SekI`, darunter Jahrgänge bzw. `E` und `Q1`–`Q4`); ordnet den Lernweg nach E1–E4, erzeugt keine neue Kompetenz und erkennt selbst nichts implizit an.
+Eine Planeinheit ordnet den Stoff im gemeinsamen Plan eines Landes und Dauermodells. Beispiele sind ein Jahrgang oder ein Halbjahr wie Q1. Planeinheiten können mehrere Fächer umfassen. Ihre Reihenfolge folgt E1–E4. Die Einordnung allein begründet keine Anerkennung.
 
 ### Fachliche Einheit
 
 *EN: Subject unit* — siehe [Lerneinheiten](skill-graph/learning-units.de.md)
 
-Erklärter Cluster der kanonischen Fachlandschaft mit Lernversprechen und Revision; gilt in allen Bundesländern (fachliche Blatteinheiten liegen in allen 16 Ländern ungeteilt in einer Planeinheit). Im geltenden Anerkennungskonzept belegt eine **Einheit mit Prüfungen** mit eigenen Prüfungen und gültigen vollständigen `coverageReviews` die selbstständige Anwendung ihrer eigenen Inhaltsziele nach R1–R5. Der noch unentschiedene Vorschlag vom 19. November trennt davon ein repräsentatives Urteil über die Einheit und eine gesondert begründete Planungsfreigabe ganzer Atome.
+Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
+
+### Lernversprechen
+
+*EN: Learning promise* — siehe [Lerneinheiten](skill-graph/learning-units.de.md)
+
+Das Lernversprechen (`promise`, `promiseEn`) nennt die neue Idee und was die Lernenden damit selbstständig tun können. Zum Beispiel „Du kannst mit dem Skalarprodukt bestimmen und erklären, wie weit dich ein schräger Weg nach Osten führt.“ Im Entwurf bezeichnet **Kern** die gemeinsame Leistung, **Erweiterung** eine zusätzliche Leistung für einen bestimmten Kurs. Die Kernaufgaben müssen sich mit dem vorgesehenen Vorwissen auch ohne die Erweiterung lösen lassen.
 
 ### `after`
 
 *EN: `after`* — siehe [Einheitsordnung](skill-graph/learning-unit-progression.de.md)
 
-Erklärte Reihenfolge zwischen Geschwistereinheiten derselben Elterneinheit: Die vorausgehende Einheit ist im vorgesehenen Lernfluss vollständig erledigt, bevor die nachfolgende beginnt. `after` vererbt Reihenfolge statt Bedarf, erzeugt keine technische Zugangssperre, schreibt keine Mastery und erweitert keinen Wissenskontext.
+`U after V` heißt, dass im vorgesehenen Lernfluss die Ziele von V vor denen von U kommen. Das gilt zwischen Geschwistereinheiten, auch auf der obersten Ebene. Liegen zwei Einheiten in verschiedenen Modulen, ordnet man die entsprechenden Geschwister unter ihrem nächsten gemeinsamen Vorfahren. `after` lässt die Frontier, den Lernumfang, den Wissenskontext und die Beherrschung unverändert.
 
 ### Rückgriff
 
@@ -223,19 +229,19 @@ Ein Ziel einer früheren Einheit oder Planeinheit setzt direkt oder transitiv ei
 
 *EN: Preparation* — siehe [Kontext und Sichten](skill-graph/context-and-views.de.md)
 
-Ein notwendiges Atom außerhalb der im Landesplan geführten Ausgangsziele erhält im geschlossenen persönlichen Umfang $L$ deterministisch einen abgeleiteten Lernplatz am **frühesten tatsächlichen Bedarf**. Eine didaktisch begründete frühere Vorbereitung eines geführten Ziels bleibt ausdrücklich gekennzeichnet (`reviewedPreparation`), ohne die amtliche Quellenzuordnung zu überschreiben.
+Ein Lernziel kann als Vorbereitung nötig sein, auch wenn es in der gewählten Sicht kein reguläres Ziel ist. Im Zielmodell erhält es seinen Lernplatz beim frühesten tatsächlichen Bedarf. Soll ein reguläres Ziel schon vor der amtlich belegten Stelle vorbereitet werden, hält `reviewedPreparation` die begründete Vorverlegung fest. Die Quellenzuordnung bleibt bestehen.
 
 ### Zusatzbedarf
 
 *EN: Additional demand* — siehe [Kontext und Sichten](skill-graph/context-and-views.de.md)
 
-Notwendige Voraussetzungsatome in $L$ außerhalb der gewählten fachlichen Ausgangsziele $S$. Nur diese tatsächlich benötigten Atome werden ergänzt, unabhängig vom aktuellen Mastery-Stand; eine Anzeige nach Einheiten zieht niemals unbenötigte Geschwister einer fremden Einheit mit.
+Der Zusatzbedarf umfasst alle notwendigen Voraussetzungen außerhalb der gewählten Ausgangsziele, also $L \setminus S$. Braucht ein Physikziel eine einzelne mathematische Fertigkeit, zählen diese Fertigkeit und ihre Voraussetzungen. Die übrigen Ziele der Mathematikeinheit kommen nur hinzu, wenn sie selbst benötigt werden. Bereits erworbene Fähigkeiten bleiben Teil der Lernbasis.
 
 ### Geführt in / steht in
 
 *EN: Carried in / placed in* — siehe [Kontext und Sichten](skill-graph/context-and-views.de.md)
 
-*Geführt in* bezeichnet die amtlich belegte curriculare Quellenzuordnung (`officialSource`); *steht in* bezeichnet den didaktischen Lernplatz in einer Planeinheit. Frühere Vorbereitung oder eine vorläufige kanonische Standardmarke erzeugt keinen Landesbeleg und schreibt kein Lernergebnis.
+*Geführt in* nennt die amtlich belegte Stelle im Lehrplan (`officialSource`). *Steht in* nennt den Lernplatz im Plan. Dasselbe Ziel kann für zwei Schulstufen belegt sein und im gemeinsamen Lernweg einen einzigen Platz haben.
 
 ### Standardzuordnung
 
@@ -247,36 +253,36 @@ Ausdrücklich als vorläufig gekennzeichnete didaktische Einordnung (`canonicalD
 
 *EN: Assessment gap* — siehe [Prüfungsnachweise und Anerkennungsvertrag](skill-graph/assessment-gated-completion.de.md)
 
-Nach dem geltenden Anerkennungsvertrag bleibt ein eigenes Inhaltsziel einer Einheit mit Prüfungen ohne geeignete geprüfte Aufgaben- und Rasterabdeckung ein nicht bestandener Befund (R1/R2). Die Reparatur liefert eine tragfähige Prüfung samt unabhängigem Review, niemals fiktive Voraussetzungen oder gelockerte Qualitätsgates. Der Vorschlag vom 19. November hebt keinen solchen Befund auf und stuft kein Gate um.
+Für eines der eigenen Inhaltsziele einer Einheit fehlt der im Prüfungsvertrag verlangte Nachweis. Das kann etwa passieren, wenn die Lernenden die Prüfung auch ohne Anwendung dieser Kompetenz bestehen können. Die Korrektur erfordert eine geeignete Aufgabe mit Lösung, Bewertungsraster und unabhängigem fachlichem Review (R1 und R2).
 
 <a id="sec-node-types"></a>
 ## 3. Knotentypen (Lernmodi)
 
-Die pädagogischen Zielarten stehen orthogonal zur strukturellen Unterscheidung zwischen atomaren Zielen und Clustern. Siehe [Node Types](skill-graph/node-types.de.md).
+Die Struktur eines Ziels zeigt, ob es weitere Ziele enthält. Sein Lernmodus beschreibt, was die lernende Person tut. Siehe [Knotentypen](skill-graph/node-types.de.md).
 
 ### Verstehen (`Understanding`)
 
 *EN: Understanding*
 
-Der Standardtyp: begriffliche oder prozedurale Kompetenz, die im Lerndialog erarbeitet und geübt wird. Ein Ziel ohne spezielle Prüfungs- oder Memorierfelder ist ein Verständnisziel; Orientierungsziele sind gesondert gekennzeichnet und prüfen kein Fachwissen.
+Im Lerngespräch erarbeitet und übt die Person einen Begriff oder ein Verfahren. Ein gesondert gekennzeichnetes Orientierungsziel führt in ein Thema ein. Dabei geht es darum, Interesse zu wecken und den Nutzen zu zeigen.
 
 ### Sich merken (`Memorize`)
 
 *EN: Memorize*
 
-Ein Spaced-Repetition-Ziel für Fakten, Vokabeln, Notation oder ausgewählte Formeln. Der kontrollierte, ungeholfene Abruftest (*Verified Recall*) über **alle Pflichtkarten** eines vollständig aufgelösten Decks begründet den dauerhaften Zielabschluss; spätere SRS-Fälligkeiten entziehen eine erreichte Ziel-Mastery nicht.
+Ein Spaced-Repetition-Ziel für Fakten, Vokabeln, Notation oder ausgewählte Formeln. Wer **alle Pflichtkarten** des zugehörigen Stapels im geprüften Abruf (*Verified Recall*) ohne Hilfe beantworten kann, schließt das Ziel ab. Der Abschluss bleibt bestehen, wenn Karten später erneut fällig werden.
 
 ### Selbstständig Probleme lösen / Prüfungsknoten (`Exam`)
 
 *EN: Exam*
 
-Ein Ziel mit `examData`: eine eigenständig zu bearbeitende Prüfungs- oder Übungsaufgabe samt Musterlösung und Bewertungsschema. Im Zielmodell zeigt keine `requires`-Kante auf ein `Exam`-Ziel (Prüfungen sind Endpunkte von Voraussetzungspfaden). Das geltende Anerkennungskonzept bindet die selbstständige Anwendung eigener Inhaltsziele an R1–R5 und die geprüften `coverageReviews` erklärter **Einheiten mit Prüfungen**. Freie Übungsaufgaben und Abiturklausuren bleiben regulär wählbar, begründen aber für sich keine implizite Anerkennung. Der Vorschlag vom 19. November würde den Einheitenabschluss gesondert beurteilen; er erweitert keine vorhandene Prüfungsbedeutung.
+Eine Prüfungs- oder Übungsaufgabe, die die Person selbstständig löst. Im Zielmodell stehen Prüfungen am Ende eines Lernwegs. Für die Anerkennung eigener Inhaltsziele durch eine Prüfung gelten die [Regeln R1 bis R5](skill-graph/assessment-gated-completion.de.md). Einheiten mit eigenem Prüfungsvertrag brauchen dafür vollständige, gültige `coverageReviews`. Eine frei gewählte Übung oder Abiturklausur allein begründet keine solche Anerkennung.
 
 ### `examData` und Bewertung
 
 *EN: `examData` and scoring* — siehe [Node Types](skill-graph/node-types.de.md)
 
-Aufgabentext, Musterlösung und ein Bewertungsobjekt mit `maxPoints`, `passingPoints` und Teilpunkten je Lösungsschritt: $\mathrm{total} = \min(\sum \text{Teilpunkte}, \mathrm{maxPoints})$, bestanden genau für $\mathrm{total} \ge \mathrm{passingPoints}$. Nur das Bestehen schreibt Mastery (`1.0`); ein nicht bestandener Versuch wird im Dialog erläutert, verändert aber den gespeicherten Lernzustand nicht, sodass die Aufgabe erneut bearbeitet werden kann.
+`examData` enthält Aufgabe, Musterlösung und Bewertungsraster. Die Summe der Punkte aus den einzelnen Schritten zählt bis höchstens `maxPoints`. Ab `passingPoints` gilt die Prüfung als bestanden. Erst dann erhält die Person den Nachweis für das Prüfungsziel. `coveredGoalIds` nennt die Ziele, deren Anwendung die Aufgabe laut Autorenteam prüft. Das fachliche Review untersucht, ob diese Leistung zum Bestehen tatsächlich erforderlich ist.
 
 ### Prüfungsmodus (`Exam Mode`)
 
@@ -294,7 +300,7 @@ Zeitgesteuerte Wiederholungsplanung nach dem SuperMemo-2-Algorithmus. Jede Karte
 
 *EN: Verified recall* — siehe [Node Types](skill-graph/node-types.de.md)
 
-Das verbindliche Abschluss-Gate für Memorierkarten: Der Coach zeigt ausschließlich die Vorderseite, die lernende Person antwortet ohne Hilfestellung, und erst danach ruft der Coach die erwartete Antwort ab und speichert `passed` oder `failed`. Reines Karteikartenüben im Cockpit ersetzt diesen Nachweis nicht.
+Der Coach zeigt zunächst die Vorderseite einer Karte. Die Person antwortet ohne Hilfe. Erst danach ruft der Coach die erwartete Antwort ab und erfasst `passed` oder `failed`. Der Abruf liefert den Nachweis für die Karte. Beim Üben passt sich der Wiederholungsplan an.
 
 ---
 
@@ -305,7 +311,7 @@ Das verbindliche Abschluss-Gate für Memorierkarten: Der Coach zeigt ausschließ
 
 *EN: Layer model* — siehe [General Goal System and Migration](skill-graph/general-goal-system-and-migration.de.md)
 
-SkillPilot trennt fünf Ebenen, die in älteren Bestandsgraphen teilweise noch vermischt waren:
+Die fünf Schichten beantworten unterschiedliche Fragen zur Struktur eines Curriculums.
 
 | Schicht | Inhalt | Beispiel |
 | --- | --- | --- |
@@ -319,21 +325,21 @@ SkillPilot trennt fünf Ebenen, die in älteren Bestandsgraphen teilweise noch v
 
 *EN: Program unit* — siehe [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.de.md)
 
-Ein expliziter organisatorischer Strukturcontainer (Jahrgang, Halbjahr, Modul, Phase, Kursprofil, Prüfungsabschnitt), der über `parentUnitId` und `order` einen geordneten Baum bildet. Ein fachliches Lernziel darf nicht als Ersatz für eine Programmeinheit zweckentfremdet werden. Im Kompatibilitätsvertrag 1.2 deklariert ein `programUnits`-Eintrag der Art `learningUnit` übergangsweise eine Lerneinheit, bevor fachliche Einheiten nach `F8` als erklärte Cluster geführt werden.
+Eine Programmeinheit gliedert ein Bildungsangebot, etwa in Jahrgänge, Halbjahre oder Module. `parentUnitId` und `order` geben Ort und Reihenfolge im Programmbaum an. Im älteren Paketvertrag 1.2 kann ein Eintrag in `programUnits` mit der Art `learningUnit` auch eine Lerneinheit erklären.
 
 ### Lerneinheit (`LearningUnit`)
 
 *EN: Learning unit* — siehe [Lerneinheiten](skill-graph/learning-units.de.md) und [Einheitsordnung (§11.5)](skill-graph/learning-unit-progression.de.md)
 
-Ein rekursiv aufgebautes pädagogisches Ganzes im dreistufigen Modell **Cluster $\to$ Einheit $\to$ Einheit mit Prüfungen**. Im verbindlichen Zielmodell wird eine fachliche Einheit als kanonischer Cluster mit Lernversprechen, `revision`, Geschwisterfolge `after` und optionalen `coverageReviews` erklärt; eigene Ziele (`Own(U)`) und direkte Untereinheiten leiten sich aus `contains` ab, und Blatteinheiten bleiben in allen 16 Bundesländern ungeteilt in einer Planeinheit. Bis zur Migration (`F8`–`F11`) nutzen die drei bestehenden kanonischen Einheiten den Kompatibilitätsvertrag 1.2 (`programUnits` der Art `learningUnit` mit `own`-Platzierungen und `parentUnitId`; siehe [Feldreferenz](../dev/landscape-json-field-reference.de.md)).
+Eine Lerneinheit bildet einen zusammenhängenden Abschnitt des Lernwegs. Sie kann eigene Ziele und Untereinheiten enthalten. Ihr Abschluss ergibt sich aus den eigenen Pflichten und den Pflichten der Untereinheiten im jeweiligen Umfang. SkillPilot speichert dafür keinen eigenen Beherrschungswert.
 
-Jede Einheit erfüllt die Ordnungsregeln **E1–E4**, ohne über `after` eine technische Zugangssperre aufzubauen. Der Abschluss folgt aus Untereinheiten und eigenen Pflichten ohne gespeicherte Einheits-Mastery. Die beschlossene Einzelanerkennung nach R1–R5 und ihre noch unvollständige Umsetzung bleiben von dem repräsentativen Einheitenurteil des Vorschlags vom 19. November getrennt. Der Vorschlag erklärt nicht alle enthaltenen Atome für gemeistert und hebt keine Pflichtprüfung eines Kindes auf ([Einheitennachweis und geltender Anerkennungsvertrag](skill-graph/assessment-gated-completion.de.md)).
+In einer Gymnasialsicht bildet jeder Abschnitt mit mindestens einem regulären Ziel eine Einheit. Fehlt für ein gewähltes Fach die passende Sicht, übernehmen die entsprechenden Katalogknoten diese Rolle. Ein Fach, das nur Voraussetzungen liefert, bringt seine benötigten Ziele ein. Eine ausdrückliche Erklärung über `learningUnit` ergänzt Lernversprechen und Revision. Der Kurs Lineare Algebra erklärt seine Einheiten direkt an den Katalogknoten. E1–E4 beschreiben die angestrebte Gliederung und Reihenfolge. Die Prüfung bestehender Sichten unterscheidet dabei Fehler und Hinweise.
 
 ### Zielplatzierung (`Goal placement`)
 
 *EN: Goal placement* — siehe [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.de.md)
 
-Ein Eintrag, der ein unverändertes Lernziel unter einem geprüften Kontext an eine Programmeinheit anbindet (`primary`, `secondary`, `assessed`). Eine Platzierung hängt den fachlichen `contains`-Baum niemals um und erzeugt kein doppeltes Vorkommen im Standardbaum. Im Kompatibilitätsvertrag 1.2 hält `own` vorläufig das direkte Eigentum einer Lerneinheit fest, ohne etwas in den Programmbaum einzuhängen.
+Eine Zielplatzierung gibt an, wo ein Lernziel in einem bestimmten Kontext steht. Bei Programmeinheiten hält `goalPlacements` die Zuordnung fest (`primary`, `secondary`, `assessed`). Im Paketvertrag 1.2 bezeichnet `own` ein eigenes Ziel einer Lerneinheit. Die fachliche Gliederung über `contains` und die Ziel-ID bleiben bei einer anderen Platzierung erhalten.
 
 ### Kompetenzachse
 
@@ -345,7 +351,7 @@ Eine orthogonale Taxonomiesicht aus `competencyCatalog` und `competencyRefs`, et
 
 *EN: Composition view* — siehe [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.de.md)
 
-Eine explizite, geprüfte Definition des lernendenseitigen oberen Baums für genau einen aufgelösten Kontext: Strukturknoten, Bezeichnungen, Reihenfolge und Referenzen auf kanonische Teilbaumwurzeln. Sie enthält weder neu verfasste atomare Ziele noch neue `requires`-Kanten und ist – wo vorhanden – die maßgebliche Quelle für den Standardbaum dieses Kontexts.
+Eine Kompositionssicht ordnet für einen bestimmten Kontext die Abschnitte und verweist auf Ziele oder Teilbäume im gemeinsamen Katalog. Ziele und Voraussetzungen bleiben dort definiert. Für die lernende Person berücksichtigt das Backend zusätzlich die gespeicherte Kurswahl und die Regeln für die Platzierung von Aufgaben.
 
 ### Kanonische Teilbaumreferenz
 
@@ -357,12 +363,12 @@ Ein Verweis aus einer Kompositionssicht auf eine geprüfte Cluster-Wurzel des ka
 
 *EN: Projection role* — siehe [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.de.md)
 
-Pro Referenz in einer Kompositionssicht deklarierte Rolle (Standardwert `target`):
+`projectionRole` gibt für einen Verweis in einer Kompositionssicht an, welche Rolle das Ziel dort hat. Der Standardwert ist `target`.
 
-- `target` — eigenes Lernziel dieses Umfangs; zählt für Navigation, Frontier, Fortschritt und Abschluss.
-- `prerequisiteOnly` — reine Voraussetzung, deren globaler Lernstand Ziele freischalten oder blockieren kann, die hier aber nicht selbst als Ziel ausgewählt wird.
+- `target` kennzeichnet ein reguläres Ziel der Sicht. Nach der persönlichen Auswahl zählt es zu den Ausgangszielen.
+- `prerequisiteOnly` kennzeichnet eine Voraussetzung. Sie zählt in dieser Sicht als Vorbereitung. Wenn ein gewähltes Ziel sie benötigt, gehört sie zur persönlichen Lernbasis und kann dort erarbeitet werden.
 
-Rollen werden niemals implizit aus `requires`, `phase`, Jahrgang oder Schulstufe abgeleitet. Bei Überlappung entscheidet die Spezifität (direkter `goalEntry` vor Teilbaumrolle, tieferer Teilbaum vor breiterem; erst bei gleicher Spezifität gewinnt `target`).
+Die Rolle ergibt sich aus dem Verweis. Ein direkter `goalEntry` hat Vorrang vor einem Teilbaum, ein tieferer Teilbaum vor einem übergeordneten. Bei gleicher Genauigkeit gilt `target`.
 
 ### Gültigkeit / Anwendbarkeit (`Applicability`)
 
@@ -392,7 +398,7 @@ Eine vollständig bestimmte Kombination wie `DE-HE / Gymnasium / G9 / SekII / Ma
 
 *EN: Default tree* — siehe [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.de.md)
 
-Der eindeutige Baum, den Lernende für einen aufgelösten Kontext sehen. Jede sichtbare Kante entstammt genau einer expliziten Quelle (`contains`, `parentUnitId`, `goalPlacements` oder `competencyRefs`), niemals einer Heuristik über Titel oder `phase`. **Einmalvorkommen:** In einem aufgelösten Kontext erscheint jedes sichtbare Ziel höchstens einmal und unter höchstens einem sichtbaren Elternknoten.
+Der Baum, den eine Person für den aufgelösten Kontext sieht. Jedes sichtbare Ziel erscheint höchstens einmal. Wo es steht, ergibt sich aus den Strukturdaten und den geltenden Platzierungsregeln.
 
 ### Inhaltsbaum, Programmbaum, Kompetenzsicht
 
@@ -404,7 +410,7 @@ Die drei klassischen Sichtfamilien mit jeweils eindeutiger Strukturquelle (`cont
 
 *EN: Goal tree and learner map* — siehe [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.de.md)
 
-Zwei koordinierte Darstellungen derselben aufgelösten Projektion: Der **Lernzielbaum** zeigt alle Gliederungsknoten, Einheiten, gewöhnlichen Cluster und atomaren Ziele. Die **Lernkarte** kontrahiert alle Nicht-Einheits-Cluster entlang `contains`, zeigt ausschließlich Einheiten und atomare Ziele (mit Fächern als Filter) und zeichnet Pfeile nur zwischen den direkten Kindern der geöffneten Einheit aus Geschwister-`after` und kreuzenden atomaren `requires`, ohne Rückgriffe zu verdecken.
+Beide Darstellungen beruhen auf demselben Lernumfang. Der **Lernzielbaum** zeigt die Gliederung bis zu den einzelnen Zielen. Die **Lernkarte** zeigt die direkten Kinder der geöffneten Einheit. Ihre Pfeile machen die Reihenfolge der Geschwister und den Bedarf zwischen ihren Zielen sichtbar.
 
 ### `phase`
 
@@ -425,7 +431,7 @@ Ein reiner Abfrage-Platzhalter mit der Bedeutung „diese Dimension bei der Kont
 
 *EN: Levels of personalization* — siehe [Levels of Personalization](levels-of-personalization.de.md)
 
-Die vierstufige Eingrenzung vom Curriculum bis zum individuellen Lernstand: **1** Basiscurriculum → **2** bestätigtes persönliches Curriculum → **3a** aktueller Fokus plus **3b** genau ein aktives atomares Lernziel → **4** globale Mastery. Katalognavigation wie Schule, Hochschule oder Sprachen liegt vor Level 1 und ist kein Lernumfang.
+SkillPilot unterscheidet vier Ebenen. Auf das Basiscurriculum (1) folgt das bestätigte persönliche Curriculum (2). Darin wählt die Person einen Fokus (3a) und arbeitet an höchstens einem aktiven Ziel (3b). Die gespeicherten Ergebnisse (4) gelten unabhängig vom aktuellen Fokus.
 
 ### Basiscurriculum (`Base curriculum`)
 
@@ -437,9 +443,9 @@ Die vor Lernbeginn gewählte Skill-Landschaft; sie spannt das gesamte Zieluniver
 
 *EN: Personal curriculum* — siehe [Learning Workflow](runtime-workflows/learning-workflow.de.md)
 
-Der bestätigte, längerfristig gültige Ausschnitt des Basiscurriculums für eine lernende Person (Bundesland oder kanonische Sicht, Dauermodell, Schulstufe, Fächer und Kursprofile je Fach). Er bestimmt die lernendenseitige Kompositionssicht und bildet den Kandidatenraum für Fokus, Frontier, Fortschritt und Abschluss, während das Backend bei strikten Prüfungen weiterhin den Gesamtgraphen heranziehen kann. Die Auswahl liefert die atomaren Ausgangsziele $S$. Die persönliche Lernbasis $L$ umfasst $S$ und alle im kanonischen Graphen transitiv benötigten Voraussetzungen. Dazu können Ziele eines anderen Fachs gehören. Ein Fokuswechsel ändert diese Lernbasis nicht.
+Die längerfristige Auswahl einer Person im Basiscurriculum umfasst je nach Angebot Land, Dauermodell, Schulstufe, Fächer und Kurse. Sie bestimmt die regulären Ausgangsziele $S$. Bei der Auswahl eines einzelnen Kurses berücksichtigt das Backend, welche Aufgaben dieser Kurs anbietet. Eine Aufgabe, die im selben Fach unmittelbar ein Ziel ausschließlich des anderen Kurses verlangt, entfällt dort bei aktiver Kursfilterung. Bereits gespeicherte Ergebnisse bleiben erhalten.
 
-Dieser Zustand gehört verbindlich dem Backend und wird ausschließlich über die SkillPilot-Weboberfläche bzw. das Cockpit bearbeitet – der Chat-Coach fragt ihn weder ab noch verändert er ihn.
+Die **persönliche Lernbasis** $L$ umfasst $S$ und die dafür direkt oder über weitere Schritte benötigten Voraussetzungen, auch aus anderen Fächern. Die Person richtet ihr persönliches Curriculum in der Weboberfläche ein. Danach kann sie den gesamten Lernweg im Coach-Chat durchlaufen.
 
 ### Personalisierung (`Personalization`)
 
@@ -451,10 +457,10 @@ Die von der lernenden Person gesetzten Gültigkeitsentscheidungen wie Bundesland
 
 *EN: Learning scope and focus* — siehe [Verhaltensintegration des MCP-Lerncoaches](runtime-workflows/openai-mcp-coach-behavioral-integration.md)
 
-Zwei Ebenen, die der Coach sauber trennen muss:
+Der Lernumfang bleibt bei einem Fokuswechsel erhalten.
 
-- **Lernumfang (*Learning scope*):** das bestätigte persönliche Curriculum dieser lernenden Person.
-- **Fokus (*Level 3a*):** der aktuell ausgewählte Teilbaum oder Lernkorridor (`plannedGoals`), aus dem Frontier- und Zieloptionen stammen. Sobald das persönliche Curriculum vollständig festgelegt ist, bleibt der Fokus niemals leer: Ohne gültige explizite Auswahl greift deterministisch die oberste erste sichtbare Wurzel. Ein Jahrgang oder eine Phase kann den Fokus begrenzen, ohne selbst ein Lernziel zu sein.
+- Der **Lernumfang** ergibt sich aus dem persönlichen Curriculum und den benötigten Grundlagen.
+- Der **Fokus** (Ebene 3a, `plannedGoals`) grenzt die aktuelle Arbeit ein, etwa auf eine Einheit oder einen Jahrgang. Ohne gültige ausdrückliche Auswahl dient die erste sichtbare Wurzel als Ausgangspunkt.
 
 Frontier und Zielempfehlungen werden erst angeboten, wenn Umfang und Fokus aufgelöst sind.
 
@@ -462,13 +468,13 @@ Frontier und Zielempfehlungen werden erst angeboten, wenn Umfang und Fokus aufge
 
 *EN: Active goal* — siehe [Learning Workflow](runtime-workflows/learning-workflow.de.md)
 
-Genau ein vom Backend bestätigtes atomares Lernziel (**Level 3b**), das aktuell in Oberfläche und Coach bearbeitet wird. Im Regelfall entstammt es der Frontier; bei einer Auswahl außerhalb der Frontier weist das System die fehlenden Voraussetzungen aus, statt sie stillschweigend zu übergehen.
+Das vom Backend bestätigte atomare Ziel, an dem die Person gerade arbeitet (Ebene 3b). Zwischen zwei Zielen kann die Auswahl offen sein. Ein Wechsel des aktiven Ziels ändert für sich genommen kein Lernergebnis.
 
 ### Frontier
 
 *EN: Frontier* — siehe [Graph-Definition](skill-graph/graph-definition.de.md)
 
-Die Menge der noch nicht gemeisterten **atomaren** Lernziele, deren effektive Voraussetzungen sämtlich erfüllt sind – die didaktische Zone der nächsten Entwicklung, deterministisch aus dem Graphen berechnet statt durch die KI geschätzt.
+Die **Frontier** umfasst die offenen atomaren Ziele, die im aktuellen Fokus als Nächstes erreichbar sind. Das Backend berücksichtigt dafür den Lernstand, die noch nötige Arbeit und die im gewählten Modus maßgeblichen Voraussetzungen. Die Reihenfolge der Empfehlungen und die Wahl eines Ziels setzen auf dieser Menge auf.
 
 ### Erfüllung (`Satisfaction`)
 
@@ -492,21 +498,21 @@ Kandidaten stammen weiterhin aus dem gefilterten Umfang, Voraussetzungen werden 
 
 *EN: Missing prerequisites* — siehe [Context & Views](skill-graph/context-and-views.de.md)
 
-Die noch unerfüllten effektiven Voraussetzungen eines Ziels, getrennt nach Lücken innerhalb und außerhalb des aktiven Filters – die präzise Antwort auf „Warum ist dieses Ziel noch gesperrt?“.
+Offene Voraussetzungen eines Ziels innerhalb oder außerhalb des aktuellen Fokus. Ob sie eine Empfehlung verhindern, hängt vom gewählten Modus ab.
 
 ### Beherrschung (`Mastery`)
 
 *EN: Mastery* — siehe [Learning Workflow](runtime-workflows/learning-workflow.de.md) und [Prüfungsnachweise und Anerkennungsvertrag](skill-graph/assessment-gated-completion.de.md)
 
-Das einzige gespeicherte Ergebnis für ein atomares Lernziel: **gemeistert oder noch nicht gemeistert** (kodierbar als `0` und `1`, ohne Zwischennoten oder zweite Qualifikationsstufe). Mastery hängt an stabilen Lernziel-IDs und gilt global über alle Kompositionssichten hinweg. Cluster- oder Fachfortschritt ist der gewichtete Anteil eindeutiger gemeisterter atomarer Ziele.
+Für jedes atomare Ziel speichert SkillPilot unter seiner stabilen ID, ob die Person es gemeistert hat. Das Ergebnis gilt über Sichten hinweg. Für den Fortschritt zählt jedes atomare Ziel mit seinem Gewicht einmal.
 
-Die beschlossenen Anerkennungsregeln vom 4. und 11. November 2026 ergänzen die **effektive Beherrschung** $M_{\mathrm{eff}} = M \cup I$: Dabei bezeichnet $I$ die abgeleitete Anerkennung gewöhnlicher Kompetenzen in gültigen lokalen Prüfungsverträgen. Prüfungs- und Memorierziele gelangen niemals nach $I$. Die globale revisionsgebundene Laufzeitumsetzung ist noch unvollständig. Der Vorschlag vom 19. November ersetzt diese geltende Vertragsgrundlage nicht; seine Begriffe unterscheiden Einheitenurteil, direkten Einzelbeleg und Planungsfreigabe.
+Zur **effektiven Beherrschung** $M_{\mathrm{eff}} = M \cup I$ zählen nach dem geltenden Vertrag ausdrückliche Ergebnisse $M$ und gültige, abgeleitete Anerkennungen $I$. Prüfungen und Kartenstapel brauchen eigene Nachweise. Die revisionsgebundene Anerkennung ist technisch erst teilweise umgesetzt. Entfällt in einem Auftrag der Bedarf an einer Vorbereitung, lässt sich daraus keine globale Beherrschung ableiten.
 
 ### Einheitennachweis (Vorschlag vom 19. November 2026)
 
 *EN: Unit qualification (proposal)* — siehe [Einheitenabschluss](skill-graph/learning-units.de.md#sec-proposal-unit-completion)
 
-Das vorgeschlagene Urteil, dass eine benannte fachliche Einheit auf dem ausgewiesenen Niveau durch die Pflichtbelege ihrer Fassung nachgewiesen ist. Repräsentative Leistungen können dieses Urteil tragen, ohne jedes Detail einzeln zu prüfen. Der Vorschlag zählt alle ausgewiesenen Pflichtkinder mit; ein Ersatz ihrer Prüfungen durch eine Elternprüfung ist gesondert zu entscheiden. Er erzeugt keine nie erbrachten Einzelresultate und keinen Vermerk über einen übersprungenen Auftakt, Kartenabruf oder Versuch. Produktentscheidung und Erprobung stehen aus.
+Der Vorschlag sieht vor, eine benannte Einheit auf dem ausgewiesenen Niveau durch repräsentative Leistungen nachzuweisen. Das Urteil lässt offen, welche Einzelziele separat nachgewiesen wurden. Für den ausdrücklich gewählten Auftrag E.1 in hessischer Physik gilt bereits eine begrenzte Entscheidung. Mit den vier zur jeweiligen Fassung passenden Prüfungserfolgen A bis D endet die Pflichtarbeit dieses Auftrags. Gesonderte Aufträge behalten ihre eigenen Pflichten.
 
 ### Planungsfreigabe (Vorschlag vom 19. November 2026)
 
@@ -544,17 +550,17 @@ Ein prüfsummengebundenes Stichtags-Lesemodell einer Planrevision mit textuellem
 
 Die beobachtete Rate abgeschlossener atomarer Lernziele pro Zeitraum. Das Cockpit-Diagramm zählt dokumentierte Abschlüsse je Kalenderwoche; ein gebundener Zeitplan vergleicht neu erreichte Planungseinheiten je effektiver Unterrichtswoche mit seiner Sollkurve. Beide Größen sind Verlaufsindikatoren, weder Noten noch Ranglisten.
 
-### Autopilot
+### AutoPilot
 
-*EN: Autopilot* — siehe [Frontier Goal Selection Strategies & Autopilot](didactic/frontier-goal-selection-strategies-autopilot.de.md)
+*EN: AutoPilot* — siehe [Frontier Goal Selection Strategies & Autopilot](didactic/frontier-goal-selection-strategies-autopilot.de.md)
 
-Ein optionaler Modus, der nach dem Meistern des aktiven Ziels automatisch das erste Ziel der gemäß Auswahlstrategie geordneten nächsten Schritte aktiviert.
+**AutoPilot** bestimmt, wer das nächste Ziel der Frontier wählt. Ist er eingeschaltet, wählt das Backend. Ist er ausgeschaltet, stellt der Coach die erreichbaren Ziele vor und die Person wählt im Chat. Folgt die Person einem Lernplan, gibt dieser die Reihenfolge der Vorschläge vor. In beiden Einstellungen kann die Person ein anderes angebotenes Ziel nennen.
 
 ### Auswahlpriorisierung (`Selection strategy`)
 
 *EN: Selection strategy* — siehe [Frontier Goal Selection Strategies & Autopilot](didactic/frontier-goal-selection-strategies-autopilot.de.md)
 
-Die Sortierregel über der berechneten Frontier: `Random` für Abwechslung über Themenbereiche hinweg, `Sequential` für ein lineares Vorgehen entlang der Baumstruktur sowie als Zielstandard `Einheit für Einheit` (*Unit by unit*, rekursiver Abstieg über begonnene und über `after` an der Reihe liegende Einheiten ohne Frontier-Sperre; Laufzeitumsetzung `F13` offen). Die bestehenden Strategien werden je Profil zusammen mit Autopilot und `strictMode` gespeichert; dies behauptet noch kein gespeichertes F13-Auswahlprofil.
+Die Strategie ordnet die erreichbaren Ziele. `Random` sorgt für Abwechslung, `Sequential` folgt der Baumstruktur. Die vorgesehene Strategie „Einheit für Einheit“ würde begonnene und nach `after` anstehende Einheiten berücksichtigen. Ihre Umsetzung steht aus.
 
 ---
 
@@ -583,13 +589,13 @@ Die widerrufbare OAuth-Autorisierung, mit der sich die zugelassene Provider-Inte
 
 *EN: SkillPilot Lerncoach* — siehe [Kommunikationsvertrag ChatClient/Backend](runtime-workflows/provider-neutral-coach-boundary.md)
 
-Die KI-seitige Dialogschicht, die den Backendzustand in ein Lerngespräch übersetzt. Der Coach führt das Gespräch; das Backend entscheidet verbindlich über Lernzustand, aktive Filter, zulässige Übergänge und erreichbare nächste Schritte.
+Der Coach führt das Lerngespräch und verwendet dafür den vom Backend gelieferten Stand. Nach der Einrichtung des persönlichen Curriculums können Lernende im Chat auch Untereinheiten beginnen, üben, Prüfungen antreten oder verlassen, pausieren, weiterlernen und einen Auftrag abschließen. Anschließend können sie auf Wunsch an weiteren verfügbaren Zielen arbeiten.
 
 ### Cockpit
 
 *EN: Cockpit* — siehe [Schnellstart](../quickstart/story.de.md)
 
-Die SkillPilot-Weboberfläche für Lernlandkarte, Fortschritt, Lernplanstand und SRS-Karteikartentraining. Cockpit und Coach arbeiten auf demselben Backend-Lernzustand; den ungeholfenen Abruftest (*Verified Recall*) bewertet nicht das Cockpit, sondern der Coach-Ablauf.
+Die Weboberfläche zeigt Lernkarte, Fortschritt und Lernplan. Hier lassen sich auch Karten üben. Cockpit und Coach greifen auf denselben Lernstand zu. Nach der Einrichtung des persönlichen Curriculums ist die Nutzung des Cockpits zum Lernen freiwillig.
 
 ### Sichere Zustandsprojektion (`Safe state projection`)
 
@@ -616,7 +622,7 @@ Eine fachkundige Person, die Verantwortung für die praktische Erprobung eines C
 
 *EN: Four-level champion model* — siehe [Four-Level Champion Model](../qa-ci/four-level-champion-model.de.md)
 
-Die QS-Kaskade zwischen maschineller Prüfung und menschlicher Erprobung: `1a` automatisierte CI-Pipeline (aktiv), `1b` statischer KI-Review-Agent und `1c` dynamischer KI-Agent sowie `2` die unabhängige menschliche Champion-Erprobung.
+Die vier Stufen unterscheiden automatisierte Prüfungen in der CI (`1a`), die statische Prüfung von Material durch KI (`1b`), die Erprobung des Lernablaufs durch KI (`1c`) und die unabhängige Erprobung durch einen Menschen (`2`).
 
 ### QA-Scope
 
@@ -628,7 +634,7 @@ Ein explizit konfiguriertes Prüfprofil für einen lernendenseitigen Curriculuma
 
 *EN: CQR rule* — siehe [Curriculum-Qualität](../qa-ci/curriculum-quality-maturity-and-routes.md)
 
-Eine *Curriculum-Quality-Review*-Regel mit stabiler ID im Qualitäts-Dashboard, z. B. `CQR-003` für bidirektionale Bundesland-Abdeckung oder `CQR-101` für geschlossene Lernrouten. CQR-Regeln bewerten die inhaltliche Curriculum-Qualität.
+Eine Regel zur Curriculum-Qualität mit fester Kennung im Dashboard. `CQR-001` prüft unter anderem die atomare Form und die transitive Minimalität von `requires`. `CQR-101` prüft, ob die relevanten Ziele zwischen Einstieg und selbstständiger Anwendung liegen.
 
 ### GVR-Regel
 
@@ -640,9 +646,9 @@ Eine *Graph-Validation-Rollout*-Regel mit stabiler ID im CI-Validator, z. B. `GV
 
 *EN: Maturity level* — siehe [Curriculum-Qualität](../qa-ci/curriculum-quality-maturity-and-routes.md) und [Qualitäts- und Erprobungskonzept](curriculum-quality-and-human-trial.md)
 
-Eine kumulative, konservative Einstufung (`M0`–`M7`) für einen exakt benannten Umfang und Inhaltsstand. Ein einzelner QA-Scope erreicht höchstens `M3`; ein Curriculum kann `M0` bis `M7` erreichen. `M5` steht für den abgeschlossenen Kern-QS-Stand (Quellen erfasst, Ländersichten bidirektional belegt, Pflicht-QA-Scopes routen- und prüfungsvollständig). `M6` ergänzt die geprüfte Memory-Schicht; `M7` ist der vollständig abgeschlossene maschinelle QS-Stand über alle fünf Einzelziel-Gates (`D` Beschreibungen, `P` Verständnisprofile, `A` Atomizität, `M` Memory, `V` Visualisierungen).
+Der Reifegrad gilt für einen benannten Umfang und Inhaltsstand. Die Skala reicht für einen einzelnen QA-Scope von `M0` bis `M4`, für ein Curriculum von `M0` bis `M7`. Mit `M5` sind die Kernprüfungen der Qualitätssicherung erfüllt. `M6` ergänzt die Prüfung der Lernkarten. `M7` verlangt zusätzlich die vertiefte maschinelle Prüfung der Beschreibungen, Verständnisprofile, Atomarität, Kartenentscheidungen und Visualisierungen sowie die vorgesehenen Fachprüfungen.
 
-Menschliche Erprobung durch Curriculum Champions wird als eigenes Merkmal separat ausgewiesen (kein `M8`); `M7` allein bescheinigt keine menschliche Freigabe oder Unterrichtswirksamkeit.
+`M7` beschreibt den Stand der maschinellen Qualitätssicherung. Die praktische Erprobung durch Curriculum Champions wird gesondert dokumentiert. Ob Lernende dadurch mehr oder besser lernen, ist eine weitere Frage und erfordert eigene Wirksamkeitsnachweise.
 
 ### Semantische Atomarität (`Semantic atomicity`)
 
@@ -661,33 +667,34 @@ Ein durch ein Skript erzeugter Bericht, Status-Snapshot oder Dokumentations-Buil
 <a id="sec-key-distinctions"></a>
 ## 8. Wichtige Abgrenzungen auf einen Blick
 
-| Nicht dasselbe | Warum die Trennung zählt |
+| Begriffe | Warum die Unterscheidung zählt |
 | --- | --- |
-| `contains` vs. `requires` | `contains` bündelt Inhalte hierarchisch; `requires` ordnet Lernvoraussetzungen. Nur `requires` steuert die Frontier. |
+| `contains` und `requires` | `contains` gliedert den Inhalt. `requires` nennt das Vorwissen für einen konkreten Schritt. |
 | `contains` vs. `goalPlacement` | Fachliche Zusammensetzung vs. Verortung im Programmbaum. Eine Platzierung hängt niemals den Inhaltsbaum um. |
-| `requires` vs. effektive Voraussetzungen | `requires` speichert direkte Kanten; effektive Voraussetzungen umfassen während der Migration auch von Vorfahren geerbte Voraussetzungen. |
+| `requires` und `after` | Eine Voraussetzung kann die Lernbasis erweitern. Eine Reihenfolge unter Geschwistern lässt sie unverändert. |
+| Vorbereitung und Prüfungsdeckung | Ein Voraussetzungspfad beschreibt den Bedarf. Ob die Anwendung zum Bestehen nötig ist, klärt die Prüfung von Aufgabe, Lösung und Bewertungsraster. |
 | Atomares Lernziel vs. Cluster-Ziel | Mastery, Frontier und Abdeckungszählungen sind auf atomaren Zielen definiert; Cluster aggregieren ausschließlich. |
 | Strukturelle vs. semantische Atomarität | Ein Blattknoten ohne `contains`-Kinder kann inhaltlich trotzdem mehrere Teilkompetenzen vermischen. |
 | `applicability` vs. `projectionRole` | `applicability` regelt, *ob* ein Ziel im Kontext sichtbar ist; `projectionRole` regelt, ob es eigenes Ziel (`target`) oder reine Voraussetzung (`prerequisiteOnly`) ist. |
 | `applicability` vs. Knotentyp | `applicability` ist kontextuelle Sichtmetadaten, kein vierter Lernmodus. |
 | Einstiegskontext vs. persönliches Curriculum | Der Einstiegskontext filtert eine Abfrage; das persönliche Curriculum ist der dauerhaft bestätigte Lernumfang. |
 | Lernumfang vs. Fokus | Der Umfang legt fest, was insgesamt zählt; der Fokus wählt den aktuellen Arbeitskorridor. |
-| Frontier vs. Empfehlung | Die Frontier ist mathematisch aus Graph und Lernstand bestimmt; Auswahlstrategie und Autopilot ordnen nur innerhalb der Frontier. |
+| Frontier, Empfehlung und AutoPilot | Die Frontier bestimmt die erreichbaren Ziele. Die Auswahlstrategie ordnet sie. AutoPilot regelt, wer wählt. |
 | Optimistischer vs. strikter Modus | Gleiche Zielkandidaten, unterschiedliche Voraussetzungstiefe – strikter Modus ist Diagnose, kein strengerer Lehrplan. |
-| SRS-Üben vs. Verified Recall | Karteikartenüben plant Wiederholungen; erst der ungeholfene Abruftest im Coach schließt ein Memorierziel ab. |
+| Kartenübung und geprüfter Abruf | Üben aktualisiert den Wiederholungsplan. Der Abruf ohne Hilfe belegt die Leistung. |
 | SkillPilot-ID vs. Lernsession | Dauerhafte pseudonyme Backend-Identität vs. frischer 24-Stunden-Schlüssel für die Provider-Anbindung. |
 | OAuth-Bindung vs. Lernsession | OAuth authentisiert die App/Integration; die Lernsession adressiert den Lernkontext. |
 | `phase` vs. Programmeinheit | `phase` ist Kompatibilitätsmetadaten; nur explizite Programmeinheiten bilden Strukturknoten. |
-| Lerneinheit vs. Personalisierungsstufe | Rekursive pädagogische Einheit mit abgeleitetem Abschluss vs. eine der vier Umfangs-/Zustandsebenen. |
+| Fachliche Einheit und Planeinheit | Ein gemeinsames Lernversprechen verbindet die Ziele einer fachlichen Einheit. Eine Planeinheit ordnet sie zeitlich ein. |
 | Lerneinheit vs. Zielschwierigkeit | Erwerbs- und Abschlusseinheit vs. Anspruchsniveau eines einzelnen Ziels (`level`). |
-| Einheitsabschluss vs. Zielverfügbarkeit | Erfüllte Kind- und Eigenpflichten vs. Startvoraussetzungen; das Zielmodell enthält keine technischen Einheitssperren, und `after` ordnet ohne Bedarf oder Mastery. |
-| Einheit vs. Einheit mit Prüfungen | Jede Einheit erfüllt E1–E4 und ordnet über `after`; im geltenden Anerkennungskonzept ist implizite Einzelanerkennung an einen eigenen gültigen Prüfungsvertrag, R1–R5 und vollständige aktuelle `coverageReviews` gebunden. |
+| Einheitsabschluss und Zielverfügbarkeit | Der Abschluss folgt aus den erfüllten Pflichten. Welche Ziele für die weitere Arbeit erreichbar sind, bestimmt die Frontier. |
+| Einheit und Einheit mit Prüfungen | E1–E4 betreffen Aufbau und Reihenfolge. Eine fachliche Anerkennung erfordert einen gültigen Prüfungsvertrag nach R1–R5 mit vollständigen aktuellen `coverageReviews`. |
 | Einheitennachweis vs. Einzelresultat | Im Vorschlag vom 19. November kann die repräsentative Leistung eine Einheit nachweisen, während nie einzeln geprüfte Details offenbleiben. Pflichtbelege und tatsächlich abgelegte Einzelprüfungen bleiben sichtbar. |
 | Planungsfreigabe vs. Mastery | Die vorgeschlagene Freigabe betrifft fachlich geprüfte eigene Inhaltsatome der bestandenen Einheit für die weitere Planung. Sie schreibt weder Einzelmastery noch neue Periodenereignisse; die Produktentscheidung steht aus. |
 | Geführt in vs. steht in | Belegte amtliche Quellenzuordnung (`officialSource`) vs. didaktischer Lernplatz in der Planeinheit (inkl. begründeter Vorarbeit und abgeleitetem frühestem Bedarf in $L$). |
 | Lernzielbaum vs. Lernkarte | Vollständiger Baum inkl. gewöhnlicher Fachcluster vs. entlang `contains` kontrahierte Sicht nur aus Einheiten und atomaren Zielen mit aggregierten Kindpfeilen. |
 | QA-Scope vs. Lernroute | Ein QA-Scope ist ein registriertes Prüfprofil, kein einzelner Lernpfad. |
-| CQR- vs. GVR-Regeln | Inhaltliche Curriculum-Qualitätssicherung vs. strukturelle Graphvalidierung. |
+| CQR- und GVR-Regeln | CQR-Regeln bewerten die Curriculum-Qualität einschließlich der Graphstruktur. GVR-Regeln prüfen einzelne Eigenschaften des Graphen. |
 | Curriculum vs. Skill-Graph | Normatives externes Dokument vs. versioniertes operatives Graphmodell. |
 | Skill-Graph vs. Skill-Landschaft | Formales Modell und Semantik vs. konkrete veröffentlichte Fachinstanz mit `landscapeId`, Champion und Reifegrad. |
 

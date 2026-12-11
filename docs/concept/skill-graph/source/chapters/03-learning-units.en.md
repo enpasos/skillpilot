@@ -2,21 +2,32 @@
 
 **Applicable structure and recognition contract.** Completion Equation~@eqref{eq:unit-complete} and recognition before full completion remain in force. The separate proposal of 19 November appears in Section~@ref{sec:proposal-unit-completion} and in Section~@ref{sec:proposal-unit-assessment}. “Target model” here means confirmed target requirements. The Product Owner adopted the guided unit opening on 22 November.
 
-A learning unit connects a learning promise to a coherent path through its goals. When a unit has assessments of its own, it introduces the topic through a dedicated opening and its assessments show what learners can apply independently by the end.
+A learning unit connects a learning promise to a coherent path through its goals. Design starts with a question learners will be able to answer on their own by the end. The flight of a ball illustrates [how learning progresses across mathematics and physics](repo:docs/concept/skill-graph/learning-unit-design-and-examples.md#sec-sga-ud-foundation).
+
+Four questions connect the design of a subject to an individual learner’s experience.
+
+:::table {cols="52mm,X"}
+| Question | What determines the answer |
+| --- | --- |
+| What do I need to know already? | In the canonical graph, `requires` connects goals to their prerequisites, including those in other subjects. |
+| How can I make sense of the topic? | Learning units bring related ideas together. `after` describes the intended sequence of sibling units. |
+| What belongs to my course? | The view for the Land, programme and course specifies the regular targets and where they are taught. The Personal Curriculum adds the necessary preparation. |
+| What can I do now? | Scope, focus and progress determine the frontier. In coach chat the learner chooses from it, or the backend chooses when AutoPilot is on. |
+:::
 
 :::principle {title="Cluster, Unit, Unit With Assessments"}
 A **cluster** groups goals. A declared **unit** can be studied as one continuous block in the intended learning flow. A **unit with assessments** demonstrates independent application of its own content goals through its own assessments with reviewed coverage. An assessment-free unit can order goals and child units. Subjects serve as filters on the learning map.
 :::
 
 :::principle {title="Subject Units and Plan Units"}
-Subject units describe conceptual steps that apply across the Länder. **Plan units** organise the shared plan across the subjects selected for one Land and duration model. They include stages, years and phases. Different Länder may therefore schedule the same subject unit at different points.
+A **subject unit** describes a conceptual step that can be shared across Länder. **Plan units** organise the selected subjects into stages, years and phases in the shared plan for a Land and duration model. The same subject requirements may arise at different times. In a resolved course the applicable view determines where learners encounter the unit.
 :::
 
 ### Motivation and Distinct Domain Claims {#sec:unit-claims}
 
-A unit’s **learning promise** describes what learners will be able to do and why it matters. Every unit with assessments of its own has exactly one **motivation goal** of its own. This is an atomic orientation goal. The backend supplies the coach with the learning promise and the relevant details of the active unit. The coach illustrates its purpose with a concrete situation where possible. For the dot product, the coach might begin: “Your path on the map heads northeast. By the end you can show how much of the journey takes you east and use that to explain the dot product.”
+The **learning promise** names the new idea that makes a question answerable and what learners can do with it independently. In the target model each unit with assessments of its own has exactly one **motivation goal** of its own. This orientation goal opens the unit. The coach draws on the learning promise supplied by the backend and illustrates its purpose with a concrete situation. For the dot product, the coach might ask “Your path leads northeast. How far east does it take you?” The new idea is projection onto a direction. By the end, learners can use the dot product to find and explain that component.
 
-In the Cockpit the unit opens with a scene, the guiding question, the topics and the learning promise. The learning map shows the current location in its header and the unit’s own motivation goal as the first node in reading order. It is labelled **Introduction** and connects to the first steps on the guided path. Opening a child unit shows its own introduction first. The opening is the first step on the guided path. Content goals, exercises and card practice follow personal completion or valid credit for this orientation. Opening a unit leaves the learner’s results intact. On return the saved progress and next step suffice. Section~@ref{sec:orientation} describes how the coach offers closure.
+Once the Personal Curriculum is set up, the entire learning journey must be possible in coach chat, including entry, practice, assessment, pausing and resuming. Learners who open the Cockpit see a scene, the guiding question, the topics and the learning promise. The learning map shows the current location in its header and the unit’s own motivation goal as the first node in reading order. It is labelled **Introduction** and connects to the first steps on the guided path. Opening a child unit shows its own introduction first. The opening is the first step on the guided path. Content goals, exercises and card practice follow personal completion or valid credit for this orientation. Opening a unit leaves the learner’s results intact. On return the saved progress and next step suffice. Section~@ref{sec:orientation} describes how the coach offers closure.
 
 Learners can ask for a short review during the conversation. If the current unit has suitable flashcards, the coach can also offer them once a concept has been explored. The learner can practise the cards or carry on with their question. After practice the coach returns to the open question at the same learning goal. Learners who ask for an explanation get one in the conversation. Practice updates the card review schedule. A unit that expressly requires verified recall has a separate check for it.
 
@@ -26,9 +37,9 @@ A simplified example with two content goals shows how the graph represents a lea
 
 **Proposed edge rule.** Every atomic goal the unit owns, apart from orientation goals, reaches its motivation goal along a prerequisite path. This also applies to exercises represented as own goals. The motivation goal requires no content goals. Direct references to it come from within its unit. Starting from the other prerequisites, a tool adds the desired connections and writes direct motivation edges only where no other path provides the connection. This lets the first content goal require both the opening and prior knowledge from a child unit or another subject. The complete graph must be acyclic and transitively minimal.
 
-**Nested units.** A learner starting the parent and then descending into a child on the guided path encounters both openings in that order and keeps the parent as focus, with or without Autopilot. When entering the child directly, its own opening explains the connection to the parent in one sentence, and the child becomes the focus. This adds no prerequisite between the two orientation goals. Pure groupings show their location and children. Assessments may be attempted directly. After leaving before submission, guided study resumes with the chosen unit’s outstanding opening.
+**Nested units.** A learner starting the parent and then descending into a child on the guided path encounters both openings in that order and keeps the parent as focus, with or without AutoPilot. When entering the child directly, its own opening explains the connection to the parent in one sentence, and the child becomes the focus. This adds no prerequisite between the two orientation goals. Pure groupings show their location and children. Assessments may be attempted directly. After leaving before submission, guided study resumes with the chosen unit’s outstanding opening.
 
-The unit boundary follows a meaningful conceptual transition. A few well-founded prerequisites can support such a transition. A questionable edge is reviewed on its subject-matter merits independently of the desired grouping. The [design criteria](repo:docs/concept/skill-graph/learning-unit-design-and-examples.md) give examples.
+The conceptual step defines the unit boundary. In the design, the **core** is the shared learning promise. An **extension** asks for an additional performance, such as deriving a method. The course determines whether it is compulsory. As a check, set the extension aside. Can learners still complete the core and its assessments with the intended prior knowledge? A missing step calls for a review of the promise, the preparation or the assessment.
 
 At full rollout each content goal, including an experimental one, belongs as an own goal to a unit with motivation and assessments. Its assessments sit in its cluster and cover its own content goals under R1 to R5. A parent synthesis assessment can also require learners to combine content from several children. An aggregate without assessments of its own can connect its children through order alone. During rollout assessment-free units may also order content goals of their own.
 
@@ -46,13 +57,13 @@ Total scope is non-empty. An aggregate may have no own goals when its children c
 
 #### Representation in the Unit Entry {#sec:unit-representation}
 
-The entry in the placement layer references the cluster and carries the learning promise, revision and any `after` declarations. For a unit with assessments it identifies the coverage reviews of its own assessments. For guided entry the unit references its own motivation goal. References keep the goals and assessment data in their canonical locations.
+In a view the section forms the unit (Section~@ref{sec:view-declared-units}). In a course organised by its catalogue the cluster does (Section~@ref{sec:catalog-declared-units}). Goals and assessments keep their canonical identities. The table compares the older representation of the three subject units with the target model.
 
-:::table {#tab:unit-representation caption="Unit entry under the existing contract and in the target model." cols="30mm,46mm,X"}
-| Item | Existing contract | Target model |
+:::table {#tab:unit-representation caption="Unit entry under the compatibility contract and in the target model." cols="30mm,46mm,X"}
+| Item | Contract 1.2 | Target model |
 | --- | --- | --- |
-| Subject unit | `programUnits`, kind `learningUnit`, `promise`, `promiseEn`, `revision` | Declared cluster in the same placement layer; promise and revision remain. |
-| Own goals and children | `goalPlacements` with `relation: own`, no `context`, and `parentUnitId` | Derived from `contains` and nested unit declarations. |
+| Subject unit | `programUnits`, kind `learningUnit`, `promise`, `promiseEn`, `revision` | Learning promise and revision on the view section or catalogue node. |
+| Own goals and children | `goalPlacements` with `relation: own`, no `context`, and `parentUnitId` | Derived from the view structure or from `contains` and nested units. |
 | Guided opening (22 November decision) | The three existing subject units already carry a learning promise. | A reference to exactly one own motivation goal per unit with assessments of its own. |
 | Coverage reviews | `coverageReviews`, at most one per own assessment, bound to task and rubric hashes and a review record | Required for units with assessments. |
 | Plan units | Stage-plan foundation under `v1.3`, without an activated Land plan | One shared plan per Land and duration model; views are derived excerpts. |
@@ -93,6 +104,8 @@ The full unit is complete exactly when its own goals are satisfied and all requi
 
 Figure~@ref{fig:unit-entry-paths} illustrates the distinction between a **required portion** and a **whole unit**. Suppose a physics goal needs only $\nd{a}$ from this mathematics unit. The introduction $\nd{m}$ and the external prerequisite $\nd{p}$ then also enter the Personal Curriculum. Once both and $\nd{a}$ are satisfied, this part of the mathematical preparation is complete. Completing the mathematics unit also requires $\nd{b}$ and assessment $\nd{q}$.
 
+A course can require regular assessment of a goal or use it solely as preparation (Section~@ref{sec:projection-roles}). Needing it for another subject brings in neither the entire unit nor its assessment automatically. The coach can explain the purpose of that preparation in terms of the next task.
+
 Figure~@ref{fig:recursive-unit} shows two learner states in mechanics. In the first, kinematics and dynamics are complete and the shared synthesis assessment is open. In the second, the synthesis assessment is passed while assessments and card recall in the child units remain open. In both cases the mechanics unit as a whole is still open. Its status follows from the goal outcomes.
 
 ::figure{id="fig:recursive-unit"}
@@ -112,7 +125,7 @@ The proposed contract binds identity, learning promise, level, revision $\rho$, 
 
 In the proposal, $\operatorname{Valid}$ requires an expressly declared, subject-approved contract with real obligations; an empty list is insufficient. $\rho_V$ binds the child's revision. Pure aggregates can bundle real required children. Without an approved direct assessment route, scheduled individual obligations remain necessary. Every independent required exam needs its own valid pass; expressly declared practical or recall obligations apply on both routes. Performing an experiment is no general extra obligation for every unit. Where an individual atom's claim requires own performance, however, neither dialogue nor assessment can evidence that whole atom solely through analysis of supplied data.
 
-The E.1 trial requires four exam parts A–D, one in each of its four child structures; only the structure “Free fall of heavy balls” is a declared unit. A child can release its own ordinary atoms only through its own passed, revision-bound contract; parent completion gains no authority over child or foreign-subject atoms. Details, the deliberate delay in release and open decisions appear in Section~@ref{sec:proposal-unit-assessment}.
+In the Hessian E.1 pilot, passing all four parts A–D of the selected version completes the unit assignment. Credit for an individual goal depends on the evidence reviewed for the responsible unit. For example, A and D both appear under “Free fall of heavy balls”. Only D with the appropriate binding can release accelerated motion for planning. Section~@ref{sec:proposal-unit-assessment} distinguishes this pilot rule from the general proposal.
 
 
 ### Recognition Before Overall Completion {#sec:unit-early-recognition}
@@ -123,7 +136,9 @@ Figure~@ref{fig:orientation-outcome} shows how an open assessment or memory goal
 
 ### `after`, Atomic Demand, and Rules E1 to E4 {#sec:unit-progression}
 
-`U after V` orders all atoms of U after all atoms of V in the intended learning flow. This order connects sibling units, including children of the imaginary root. It identifies what comes later in the plan. A claim about where learners will use something again requires a concrete application. `requires` connects atomic goals and expresses their preparation needs. Assessments are endpoints of the learning path. A synthesis assessment may require content from its child units, while their assessment results count as independent obligations for full completion.
+**What must the learner already be able to do?** For a subject prerequisite expressed by `requires`, identify the specific action at the dependent goal that needs it. An existing path covering that need suffices. A synthesis assessment may require content from its child units. Their assessment results count as independent obligations for overall completion.
+
+**What should come first?** `U after V` places all atoms of U after all atoms of V in the intended learning flow. This order connects sibling units, including children of the imaginary root. For goals in different course modules, inspect the two relevant children of their lowest common ancestor. Declare the necessary sibling order there only if the existing order does not already imply it. A later opening can recall a familiar idea. That reference alone creates no edge.
 
 :::table {#tab:unit-ordering caption="Binding ordering rules; each structure is checked separately." cols="14mm,X"}
 | Rule | Requirement |

@@ -1,56 +1,28 @@
 # Curriculum-Zeitachse, Pufferplanung und Soll-Ist-Lerntempo
 
-**Status:** Zielkonzept; lokaler, rein browserbasierter Planungs-Pilot
-implementiert. Die backend-autoritative Zielarchitektur ist noch offen.
+Eine Klasse plant den freien Fall für die nächste Woche. Eine Schülerin hat das Modell bereits erklärt, ihre eigene Messreihe steht noch aus. Was soll bis Freitag fertig sein? Welche Leistung liegt schon vor? Und wie viel Zeit bleibt für den Versuch?
 
-**Verbindliche Korrektur vom 21. September 2026:** Gespeicherte
-Lernzielergebnisse sind die einzige Quelle der Zielerreichung in Cockpit,
-Lernzielbaum und Lehrkraftplanung. Der frühere manuelle Unterrichtsstand
-(`CoverageEvent`, `CoverageLedgerAttestation`, Unterrichts-IST samt zugehöriger
-Kurve, Prognose und Bestätigungsablauf) ist **abgelöst**, auch als künftige
-Zielarchitektur. Die betreffenden technischen Entwurfsdetails in den Abschnitten
-4–18 und im historischen Stufenplan bleiben zur Einordnung bestehender
-Datensätze erhalten; sie sind keine aktiven Implementierungs- oder
-Abnahmeanforderungen. Altdaten werden weder gelöscht noch in Mastery umgedeutet.
-Der aktuelle Pilotvertrag steht in Abschnitt 19.1; den persönlichen
-Soll-Ist-Status regelt das
-[einheitliche Lernplanstatus-Konzept](unified-learning-plan-status.md).
+Die Zeitachse ordnet Lernzielen Termine und Puffer zu. Welche fachliche Vorbereitung ein Versuch braucht, steht im [Skill-Graphen](../skill-graph/index.md). Was die Schülerin erreicht hat, ergibt sich aus ihren Lernergebnissen und der jeweils gültigen Anerkennung. Ein Kalendereintrag allein erledigt kein Ziel.
 
-**Ergebnisgrenze vom 29. Oktober 2026:** Mastery ist der einzige gespeicherte
-Ergebniszustand pro Lernziel: geschafft oder noch offen. Das gilt auch für
-Prüfungsziele. Eine Planung liest diesen Zustand und kann Ereigniszeitpunkte
-für Verlaufsmetriken auswerten; sie führt keine eigene Bestehensprojektion,
-keinen qualifizierenden Zweitnachweis und keine gespeicherten Fehlversuche ein.
-Die frühere Anforderung an `AssessmentResultEvent` ist zurückgenommen.
-Fehlende Zeit- oder Berichtsdaten begrenzen die auswertbare Historie, nicht die
-Anerkennung vorhandener Mastery. Prozentwerte fassen mehrere Ziele zusammen.
+**Was heute gilt**
 
-**Geltungsbereich:** first-party SkillPilot WebGUI und Backend; keine implizite
-Änderung veröffentlichter Providerverträge oder historischer Artefakte.
+- **Für Lehrkräfte** beschreibt der [lokale Pilot](#teacher-pilot) die Planung im Browser. Einen kurzen Einstieg bietet die [Zeitplanung im Lernzielbuch](../skill-graph/teacher-goal-book-time-planning.md). Eine gemeinsame serverseitige Klassenplanung bleibt ein Entwurf.
+- **Für Lernende** beschreibt der [persönliche Zeitplan](#personal-plan) die Arbeit mit Terminen. Für den Vergleich mit dem tatsächlich Erreichten gilt der [einheitliche Lernplanstatus](unified-learning-plan-status.md).
+- **Für den Verlauf** zählen datierte Abschlussereignisse. Fehlt das Datum, kann ein Ziel trotzdem erreicht sein. Prozentwerte fassen mehrere Ziele zusammen. Ein einzelnes Ziel ist geschafft oder offen.
+
+**Frühere Entwürfe.** Seit dem 21. September 2026 ist der manuelle Unterrichtsstand mit `CoverageEvent`, `CoverageLedgerAttestation`, Kurve, Prognose und Bestätigungsablauf abgelöst. Seit der Klärung vom 29. Oktober gilt auch die frühere Forderung nach `AssessmentResultEvent` nicht mehr. Die Zeitplanung führt weder eine eigene Bestehensentscheidung noch eine Liste fehlgeschlagener Versuche. Altdaten bleiben erhalten und erzeugen keine Mastery. Die entsprechenden Passagen in den Abschnitten 4–18 und im Stufenplan dokumentieren den damaligen Entwurf. Sie begründen keine Umsetzungs- oder Abnahmepflichten.
+
+Das Konzept betrifft die SkillPilot-Weboberfläche und das Backend. Die Verträge der angebundenen Anbieter bleiben unverändert.
 
 ## 1. Ziel
 
-SkillPilot soll nicht nur beantworten, **was** gelernt werden soll und **was**
-bereits beherrscht wird, sondern auch:
+- Wann beginnt und endet ein Abschnitt? Wie viel Unterrichtszeit steht nach Abzug der geschützten Puffer zur Verfügung?
+- Welche Lernziele und Prüfungen sind bis zu einem bestimmten Termin vorgesehen?
+- Welche Ziele hat die Person seit ihrem Start erreicht? Wie schnell kommt sie voran und wie liegt sie im Plan?
+- Was sollte die Lehrkraft am Zeitplan ändern, wenn die Klasse mehr Zeit braucht?
+- Wie kann die Lehrkraft der Fachbereichs- oder Schulleitung auf einer Seite zeigen, was geplant war und wie weit der Kurs ist?
 
-- wann ein fachlicher Abschnitt planmäßig beginnt und endet,
-- wie viel reale Unterrichtskapazität in diesem Zeitraum verfügbar ist,
-- welcher Puffer bewusst geschützt bleibt,
-- welcher Fortschritt bis zu einem Datum erwartet wird,
-- welche konkreten Lern- oder Prüfungsziele bis zu einem Meilensteindatum
-  abgeschlossen sein sollen,
-- wie schnell seit dem individuellen Lernstart tatsächlich neue Lernziele
-  erreicht wurden,
-- ob die gespeicherten individuellen Lernfortschritte zum Plan passen,
-- wie eine Lehrkraft Plan und aktuelle Planlage gegenüber Fachbereichs- oder
-  Schulleitung auf einer Seite nachvollziehbar darstellen kann,
-- und welche transparente Planänderung bei Abweichungen sinnvoll wäre.
-
-Das primäre Schulszenario ist ein von einer Lehrkraft geplanter Fachkurs. Das
-gleiche Modell soll auch für einen persönlichen Lernplan ohne Klasse
-funktionieren. Die Leitungsansicht ist dabei eine zugriffsgeschützte,
-standardmäßig aggregierte Projektion desselben Kursplans, kein separates
-Berichtssystem mit abweichenden Zahlen.
+Ausgangspunkt ist ein von einer Lehrkraft geplanter Fachkurs. Das gleiche Modell soll auch einen persönlichen Lernplan ohne Klasse tragen. Die vorgesehene Leitungsansicht soll zugriffsgeschützt sein und standardmäßig die Daten desselben Kursplans zusammenfassen.
 
 ## 2. Kernentscheidung
 
@@ -113,6 +85,8 @@ einen scheinbar verlässlichen Nullstand zu erzeugen. Die bisherige
 Coverage-Dokumentation wird nicht als Ersatzquelle verwendet.
 
 ## 4. Fachliches Domänenmodell
+
+> **Leseschlüssel für die Abschnitte 4–18.** Die Beschreibungen eines manuell bestätigten Unterrichtsstands und einer eigenen Prüfungshistorie sind historisch. Die heutigen Abläufe stehen im [Lehrkraft-Pilot](#teacher-pilot) und im [persönlichen Zeitplan](#personal-plan).
 
 ### 4.1 `InstructionalCalendar` — Unterrichtskalender
 
@@ -2262,9 +2236,7 @@ Eine veröffentlichte Planrevision ist nur gültig, wenn:
 
 ## 19. Bestehender Stand und technische Lücken
 
-Das vorhandene [Learning-Velocity-Konzept](learning-velocity.de.md) und die
-aktuelle Oberfläche sind eine sinnvolle Vorstufe, aber noch keine belastbare
-Zeitplanung:
+Die folgende Bestandsaufnahme dokumentiert den Ausgangspunkt des Entwurfs. Für den heutigen Verlauf gilt die [Lernaktivität](learning-velocity.de.md), für den aktuellen Planstand die [Bilanz des Backends](unified-learning-plan-status.md). Die beiden Pilotabläufe folgen in den Abschnitten 19.1 und 19.2.
 
 - `ProgressPopover.tsx` ordnet die von der History-Route gelieferten Einträge
   für ein Balkendiagramm acht lokalen, montagsbeginnenden Wochen-Buckets zu und
@@ -2311,6 +2283,8 @@ ausdrücklich einzelnen Lernenden zuordnen. Der bestehende vollständige
 Klassenexport ist dafür nicht geeignet; der Pilot braucht ein eigenes,
 schema-validiertes Format. Auch das bleibt eine Zwischenstufe, nicht die
 Zielarchitektur.
+
+<a id="teacher-pilot"></a>
 
 ### 19.1 Lokaler Lehrkraft-Pilot
 
@@ -2373,6 +2347,8 @@ Leitungssicht bleiben bis zur serverseitigen Kurszuordnung, Zweckbindung und
 Capability-Prüfung gesperrt. Die bestehende rein lesende persönliche Ansicht
 unter der bekannten SkillPilot-ID behauptet keine solche institutionelle
 Berechtigung.
+
+<a id="personal-plan"></a>
 
 ### 19.2 Persönlicher Lernplan-Cockpit-Pilot
 

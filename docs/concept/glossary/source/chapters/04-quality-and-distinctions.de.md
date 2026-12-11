@@ -10,7 +10,7 @@ Eine fachkundige Person, die Verantwortung für die praktische Erprobung eines C
 
 *EN: Four-level champion model* — siehe [Four-Level Champion Model](repo:docs/qa-ci/four-level-champion-model.md)
 
-Die QS-Kaskade zwischen maschineller Prüfung und menschlicher Erprobung: `1a` automatisierte CI-Pipeline (aktiv), `1b` statischer KI-Review-Agent und `1c` dynamischer KI-Agent sowie `2` die unabhängige menschliche Champion-Erprobung.
+Die vier Stufen unterscheiden automatisierte Prüfungen in der CI (`1a`), die statische Prüfung von Material durch KI (`1b`), die Erprobung des Lernablaufs durch KI (`1c`) und die unabhängige Erprobung durch einen Menschen (`2`).
 
 ### QA-Scope {unnumbered=true}
 
@@ -22,7 +22,7 @@ Ein explizit konfiguriertes Prüfprofil für einen lernendenseitigen Curriculuma
 
 *EN: CQR rule* — siehe [Curriculum-Qualität](repo:docs/qa-ci/curriculum-quality-maturity-and-routes.md)
 
-Eine *Curriculum-Quality-Review*-Regel mit stabiler ID im Qualitäts-Dashboard, z. B. `CQR-003` für bidirektionale Bundesland-Abdeckung oder `CQR-101` für geschlossene Lernrouten. CQR-Regeln bewerten die inhaltliche Curriculum-Qualität.
+Eine Regel zur Curriculum-Qualität mit fester Kennung im Dashboard. `CQR-001` prüft unter anderem die atomare Form und die transitive Minimalität von `requires`. `CQR-101` prüft, ob die relevanten Ziele zwischen Einstieg und selbstständiger Anwendung liegen.
 
 ### GVR-Regel {unnumbered=true}
 
@@ -34,9 +34,9 @@ Eine *Graph-Validation-Rollout*-Regel mit stabiler ID im CI-Validator, z. B. `GV
 
 *EN: Maturity level* — siehe [Curriculum-Qualität](repo:docs/qa-ci/curriculum-quality-maturity-and-routes.md) und [Qualitäts- und Erprobungskonzept](repo:docs/concept/curriculum-quality-and-human-trial.md)
 
-Eine kumulative, konservative Einstufung (`M0`–`M7`) für einen exakt benannten Umfang und Inhaltsstand. Ein einzelner QA-Scope erreicht höchstens `M3`; ein Curriculum kann `M0` bis `M7` erreichen. `M5` steht für den abgeschlossenen Kern-QS-Stand (Quellen erfasst, Ländersichten bidirektional belegt, Pflicht-QA-Scopes routen- und prüfungsvollständig). `M6` ergänzt die geprüfte Memory-Schicht; `M7` ist der vollständig abgeschlossene maschinelle QS-Stand über alle fünf Einzelziel-Gates (`D` Beschreibungen, `P` Verständnisprofile, `A` Atomizität, `M` Memory, `V` Visualisierungen).
+Der Reifegrad gilt für einen benannten Umfang und Inhaltsstand. Die Skala reicht für einen einzelnen QA-Scope von `M0` bis `M4`, für ein Curriculum von `M0` bis `M7`. Mit `M5` sind die Kernprüfungen der Qualitätssicherung erfüllt. `M6` ergänzt die Prüfung der Lernkarten. `M7` verlangt zusätzlich die vertiefte maschinelle Prüfung der Beschreibungen, Verständnisprofile, Atomarität, Kartenentscheidungen und Visualisierungen sowie die vorgesehenen Fachprüfungen.
 
-Menschliche Erprobung durch Curriculum Champions wird als eigenes Merkmal separat ausgewiesen (kein `M8`); `M7` allein bescheinigt keine menschliche Freigabe oder Unterrichtswirksamkeit.
+`M7` beschreibt den Stand der maschinellen Qualitätssicherung. Die praktische Erprobung durch Curriculum Champions wird gesondert dokumentiert. Ob Lernende dadurch mehr oder besser lernen, ist eine weitere Frage und erfordert eigene Wirksamkeitsnachweise.
 
 ### Semantische Atomarität (`Semantic atomicity`) {unnumbered=true}
 
@@ -55,33 +55,34 @@ Ein durch ein Skript erzeugter Bericht, Status-Snapshot oder Dokumentations-Buil
 ## Wichtige Abgrenzungen auf einen Blick {#sec:key-distinctions}
 
 :::table{longtable=true cols="5.4cm,X"}
-| Nicht dasselbe | Warum die Trennung zählt |
+| Begriffe | Warum die Unterscheidung zählt |
 | --- | --- |
-| `contains` vs. `requires` | `contains` bündelt Inhalte hierarchisch; `requires` ordnet Lernvoraussetzungen. Nur `requires` steuert die Frontier. |
+| `contains` und `requires` | `contains` gliedert den Inhalt. `requires` nennt das Vorwissen für einen konkreten Schritt. |
 | `contains` vs. `goalPlacement` | Fachliche Zusammensetzung vs. Verortung im Programmbaum. Eine Platzierung hängt niemals den Inhaltsbaum um. |
-| `requires` vs. effektive Voraussetzungen | `requires` speichert direkte Kanten; effektive Voraussetzungen umfassen während der Migration auch von Vorfahren geerbte Voraussetzungen. |
+| `requires` und `after` | Eine Voraussetzung kann die Lernbasis erweitern. Eine Reihenfolge unter Geschwistern lässt sie unverändert. |
+| Vorbereitung und Prüfungsdeckung | Ein Voraussetzungspfad beschreibt den Bedarf. Ob die Anwendung zum Bestehen nötig ist, klärt die Prüfung von Aufgabe, Lösung und Bewertungsraster. |
 | Atomares Lernziel vs. Cluster-Ziel | Mastery, Frontier und Abdeckungszählungen sind auf atomaren Zielen definiert; Cluster aggregieren ausschließlich. |
 | Strukturelle vs. semantische Atomarität | Ein Blattknoten ohne `contains`-Kinder kann inhaltlich trotzdem mehrere Teilkompetenzen vermischen. |
 | `applicability` vs. `projectionRole` | `applicability` regelt, *ob* ein Ziel im Kontext sichtbar ist; `projectionRole` regelt, ob es eigenes Ziel (`target`) oder reine Voraussetzung (`prerequisiteOnly`) ist. |
 | `applicability` vs. Knotentyp | `applicability` ist kontextuelle Sichtmetadaten, kein vierter Lernmodus. |
 | Einstiegskontext vs. persönliches Curriculum | Der Einstiegskontext filtert eine Abfrage; das persönliche Curriculum ist der dauerhaft bestätigte Lernumfang. |
 | Lernumfang vs. Fokus | Der Umfang legt fest, was insgesamt zählt; der Fokus wählt den aktuellen Arbeitskorridor. |
-| Frontier vs. Empfehlung | Die Frontier ist mathematisch aus Graph und Lernstand bestimmt; Auswahlstrategie und Autopilot ordnen nur innerhalb der Frontier. |
+| Frontier, Empfehlung und AutoPilot | Die Frontier bestimmt die erreichbaren Ziele. Die Auswahlstrategie ordnet sie. AutoPilot regelt, wer wählt. |
 | Optimistischer vs. strikter Modus | Gleiche Zielkandidaten, unterschiedliche Voraussetzungstiefe – strikter Modus ist Diagnose, kein strengerer Lehrplan. |
-| SRS-Üben vs. Verified Recall | Karteikartenüben plant Wiederholungen; erst der ungeholfene Abruftest im Coach schließt ein Memorierziel ab. |
+| Kartenübung und geprüfter Abruf | Üben aktualisiert den Wiederholungsplan. Der Abruf ohne Hilfe belegt die Leistung. |
 | SkillPilot-ID vs. Lernsession | Dauerhafte pseudonyme Backend-Identität vs. frischer 24-Stunden-Schlüssel für die Provider-Anbindung. |
 | OAuth-Bindung vs. Lernsession | OAuth authentisiert die App/Integration; die Lernsession adressiert den Lernkontext. |
 | `phase` vs. Programmeinheit | `phase` ist Kompatibilitätsmetadaten; nur explizite Programmeinheiten bilden Strukturknoten. |
-| Lerneinheit vs. Personalisierungsstufe | Rekursive pädagogische Einheit mit abgeleitetem Abschluss vs. eine der vier Umfangs-/Zustandsebenen. |
+| Fachliche Einheit und Planeinheit | Ein gemeinsames Lernversprechen verbindet die Ziele einer fachlichen Einheit. Eine Planeinheit ordnet sie zeitlich ein. |
 | Lerneinheit vs. Zielschwierigkeit | Erwerbs- und Abschlusseinheit vs. Anspruchsniveau eines einzelnen Ziels (`level`). |
-| Einheitsabschluss vs. Zielverfügbarkeit | Erfüllte Kind- und Eigenpflichten vs. Startvoraussetzungen; das Zielmodell enthält keine technischen Einheitssperren, und `after` ordnet ohne Bedarf oder Mastery. |
-| Einheit vs. Einheit mit Prüfungen | Jede Einheit erfüllt E1–E4 und ordnet über `after`; im geltenden Anerkennungskonzept ist implizite Einzelanerkennung an einen eigenen gültigen Prüfungsvertrag, R1–R5 und vollständige aktuelle `coverageReviews` gebunden. |
+| Einheitsabschluss und Zielverfügbarkeit | Der Abschluss folgt aus den erfüllten Pflichten. Welche Ziele für die weitere Arbeit erreichbar sind, bestimmt die Frontier. |
+| Einheit und Einheit mit Prüfungen | E1–E4 betreffen Aufbau und Reihenfolge. Eine fachliche Anerkennung erfordert einen gültigen Prüfungsvertrag nach R1–R5 mit vollständigen aktuellen `coverageReviews`. |
 | Einheitennachweis vs. Einzelresultat | Im Vorschlag vom 19. November kann die repräsentative Leistung eine Einheit nachweisen, während nie einzeln geprüfte Details offenbleiben. Pflichtbelege und tatsächlich abgelegte Einzelprüfungen bleiben sichtbar. |
 | Planungsfreigabe vs. Mastery | Die vorgeschlagene Freigabe betrifft fachlich geprüfte eigene Inhaltsatome der bestandenen Einheit für die weitere Planung. Sie schreibt weder Einzelmastery noch neue Periodenereignisse; die Produktentscheidung steht aus. |
 | Geführt in vs. steht in | Belegte amtliche Quellenzuordnung (`officialSource`) vs. didaktischer Lernplatz in der Planeinheit (inkl. begründeter Vorarbeit und abgeleitetem frühestem Bedarf in $L$). |
 | Lernzielbaum vs. Lernkarte | Vollständiger Baum inkl. gewöhnlicher Fachcluster vs. entlang `contains` kontrahierte Sicht nur aus Einheiten und atomaren Zielen mit aggregierten Kindpfeilen. |
 | QA-Scope vs. Lernroute | Ein QA-Scope ist ein registriertes Prüfprofil, kein einzelner Lernpfad. |
-| CQR- vs. GVR-Regeln | Inhaltliche Curriculum-Qualitätssicherung vs. strukturelle Graphvalidierung. |
+| CQR- und GVR-Regeln | CQR-Regeln bewerten die Curriculum-Qualität einschließlich der Graphstruktur. GVR-Regeln prüfen einzelne Eigenschaften des Graphen. |
 | Curriculum vs. Skill-Graph | Normatives externes Dokument vs. versioniertes operatives Graphmodell. |
 | Skill-Graph vs. Skill-Landschaft | Formales Modell und Semantik vs. konkrete veröffentlichte Fachinstanz mit `landscapeId`, Champion und Reifegrad. |
 :::

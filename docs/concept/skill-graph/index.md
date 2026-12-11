@@ -1,69 +1,49 @@
 <div data-sp-content-lang="en" markdown>
 
-# Skill Graph
+# Skill graph
 
-SkillPilot represents learning goals and their prerequisites as a shared skill graph. Educational programmes organise those stable goals into contextual views, plan units, and subject learning units. This section explains both the skill graph and the contracts around it.
+**What will learners be able to explain, decide or do independently?** This question connects the learning promise to a suitable task. We can then identify the goals and prior knowledge needed along the way.
 
-Sections 11 and 13 distinguish the recognition contract in force since 4/11 November from the proposal of 19 November. The latter and the proposed Hessian E.1 assessment await a decision.
+In a [vertical throw](learning-unit-design-and-examples.md#sec-sga-ud-foundation) the ball’s velocity is zero at the highest point. Physics explains why the velocity is still changing there. Mathematics asks when a horizontal tangent indicates a local maximum. The [design sheet](learning-unit-design-and-examples.md#sec-sga-ud-sheet) applies this approach to other topics.
 
-## Foundations (Single-Source Compendium — Volume I)
+## Four questions about the same learning path
 
-- **Complete PDF Compendium:**
-  [The SkillPilot Graph Definition (English PDF)](skillpilot-graph-definition.en.pdf) — generated from the canonical single source with full mathematics, bilingual illustrations, rule enforcement traffic light (`Ampelschaltung`), and implementation boundaries.
-- [Graph Definition — Core (§§1–5)](graph-definition.md):
-  formal goals, relations, prerequisites, frontier, and graph-validity conditions.
-- [Context, Views, Scope & Goal Types (§§6–10)](context-and-views.en.md):
-  canonical layer vs. educational views, shared Land/duration plan authority, carried-in vs. placed-in semantics, goal tree vs. learner map, personal curriculum scope $L=\mathrm{Closure}(S)$, orientation/understanding/memorisation/assessment goals, and evidence boundaries.
-- [Declared Units: Structure & Completion (§§11.1–11.4)](learning-units.md):
-  Learning promises, entry, required components and two ways to qualify in units with final assessments.
-- [Unit Ordering, Rules E1–E4 & Unit-by-Unit Mode (§11.5)](learning-unit-progression.md):
-  sibling `after` ordering without access locks, binding rules E1–E4 across subject and plan units, cross-Land leaf wholeness, and the target [“Unit by Unit” learning mode](learning-unit-progression.md#sec-unit-by-unit).
-  Decision record & rollout plan (`F1`–`F13`): [Learning units: clusters, `after` and learning flow (DE)](learning-unit-wiring-concept-2026-11-14.md).
-  Concept draft of 17 November 2026, not decided: [Learning units: motivation at the start, assessments at the end (DE)](learning-unit-motivation-concept-2026-11-17.md).
-  [What does passing a learning unit demonstrate? (DE)](unit-assessment-discussion-2026-11-19.de.md) explores direct entry and representative final assessments in a discussion paper for expert review.
-- [Optional Acquisition & Time Planning (§12)](planning-and-budget.en.md):
-  dated multi-period schedules, structural completion witnesses, workload budgets, and the boundary to binding plan units.
-- [Recognition through local assessments (§13)](assessment-gated-completion.md):
-  The contract in force defines recognition of ordinary goals under R1–R5. The proposal of 19 November introduces a judgement about the unit as a whole.
-  Historical decision records: [4 November 2026 (DE)](completion-semantics-clarification-2026-11-04.md); working plans: [Stage-Plan & Units Handover (DE)](../../dev/stage-plan-units-handover-2026-11-15.md), [Learning Units for Mathematics and Physics (DE)](../../dev/mathematics-physics-learning-units-plan.md).
-- [Compendium Appendices (B–F)](compendium-appendix.en.md):
-  current implementation status, verification strategy, glossary/symbols, sources, and build reference; for Appendix A see [Rule & Milestone Matrix](../../qa-ci/graph-definition-rule-milestone-matrix.en.md).
+| Question | Where to find the answer |
+| --- | --- |
+| Which step calls for which prior knowledge? | In the [graph](graph-definition.md), `requires` edges connect a goal to its prerequisites. The [knowledge context](knowledge-context.md) shows what an explanation or task may assume. |
+| What belongs together and what comes first? | [Learning units](learning-units.md) organise steps around a learning promise. [`after` and rules E1–E4](learning-unit-progression.md) order siblings. This order imposes no access restrictions. |
+| Where will I encounter the goal in my course? | [Views and placements](view-projection-and-goal-placement.md) show how the same goal can be a regular target in one course and necessary preparation in another. Its identity stays the same. |
+| What can I learn now? | [Personal Curriculum, focus and progress](context-and-views.en.md) determine the eligible goals. The proposed [Unit by Unit](learning-unit-progression.md#sec-unit-by-unit) mode would help order suggestions. |
 
-## Architecture, Media, Goal Book & Interchange (Single-Source Compendium — Volume Ia)
+## What counts towards completion?
 
-- **Complete PDF Compendium:**
-  [Skill Graph Architecture, Media, Goal Book & Package Interchange (English PDF)](skillpilot-skill-graph-architecture.en.pdf)
-- [General Goal System and Incremental Migration (§1)](general-goal-system-and-migration.md):
-  separation of goals, declared cluster units & plan units, placements, competency axes, and goal-tree / learner-map projections.
-- [Node Types (§2)](node-types.md):
-  orientation, understanding, memorisation (SM-2 + Verified Recall), and assessment goals (recognition exams vs. standalone practice/Abitur tasks).
-- [View Projection and Goal Placement (§3)](view-projection-and-goal-placement.md):
-  five view families including the learner map, shared Land/duration plan authority, carried-in vs. placed-in & earliest-need preparation in $L$, and E1–E4 unit projection rules.
-- [Source and Resource Links (§4)](source-and-resource-links.md)
-- [Content Integration Architecture (§5)](content-integration.en.md)
-- [Human-Readable Source Rationales (§6)](human-readable-source-rationales.md)
-- [Atomic Goal Visualizations (§7)](atomic-goal-visualizations.md)
-- [Learning-Goal Book and Evidence-Review Pipeline (§8)](learning-goal-book-and-evidence-review-pipeline.md)
-  (for teacher timeline planning on top of the GoalBook, see [Teacher Goal-Book Time Planning](teacher-goal-book-time-planning.en.md) in Volume II).
-- [Canonical Gymnasium Rollout Policy (§9)](canonical-gymnasium-rollout.md)
-- [MEM/FWU Roundtrip Plan (§10)](mem-fwu-roundtrip-plan.md)
-- [Dual Curriculum Package Releases (§11)](dual-curriculum-package-releases.en.md):
-  JSON runtime and ontology packages, runtime contracts 1.0, 1.1 (`assessmentCompletionV1`), and 1.2 (`learningUnitsV1`), plus the boundary to the `v1.3` stage-plan foundation and cluster-unit carrier (`F8`).
-- [Learning-Unit Design Criteria and Examples (§12)](learning-unit-design-and-examples.md):
-  How to turn a learning promise into tasks and passing criteria, with the nested Hessian kinematics unit E.1 as a worked case.
-- [Knowledge Context (§13)](knowledge-context.md):
-  what a learner can be assumed to know at a goal ($W(g)$), the interface interplay of `requires` and `after`, and prerequisite sufficiency as the property the graph must gain.
+A goal’s [outcome contract](node-types.md) and [recognition rules R1–R5](assessment-gated-completion.md) govern individual achievement. Reviewed evidence can count towards a goal before the entire unit is complete. The [clarification of 4 and 11 November](completion-semantics-clarification-2026-11-04.md) explains this effect.
 
-## Learner-Facing Presentation
+In the [Hessian physics E.1 pilot](assessment-gated-completion.md#sec-unit-assessment-example), disabled by default, passing all four parts A–D of the selected version completes the unit assignment. For subsequent planning a properly bound pass on D alone can establish accelerated motion. This supplies no blanket evidence for the other goals. The [general proposal of 19 November](unit-assessment-discussion-2026-11-19.de.md) remains open.
 
-- [Goal Marks: Kind and State](goal-marks.md):
-  one mark for every goal, unit and section in tree, map and goal card. The glyph says the kind, colour and a corner badge say the state (decision of 1 December 2026).
+## Further reading and reference
 
-See the [Concept Documentation Index](../index.md) for didactic concepts and runtime workflows, and the [Glossary](../glossary.md) for shared terminology.
+**Volume I · [Graph Definition (PDF)](skillpilot-graph-definition.en.pdf)**
 
-## Build Web & PDF Compendia from the Canonical Single Source
+- [Time planning and budgets](planning-and-budget.en.md) explain how to schedule feasible learning steps.
+- [Rules and verification status](../../qa-ci/graph-definition-rule-milestone-matrix.en.md) and the [appendices and implementation limits](compendium-appendix.en.md) identify the checks supporting each claim.
 
-All bilingual Web chapters, the rule traffic-light matrix, the bilingual diagrams (`00`, `08`–`18`), and both LuaLaTeX PDFs are compiled from the canonical single sources under `docs/concept/skill-graph/source/` and `docs/concept/skill-graph/architecture-source/`:
+**Volume Ia · [Skill Graph Architecture (PDF)](skillpilot-skill-graph-architecture.en.pdf)**
+
+- **Design and presentation.** [Goal system](general-goal-system-and-migration.md), [learning units with examples](learning-unit-design-and-examples.md), [goal illustrations](atomic-goal-visualizations.md), [symbols for type and state](goal-marks.md).
+- **Sources and materials.** [Sources and resource links](source-and-resource-links.md), [readable source rationales](human-readable-source-rationales.md), [optional content](content-integration.en.md).
+- **Working with curricula.** [Goal books and evidence review](learning-goal-book-and-evidence-review-pipeline.md), [time planning for teachers](teacher-goal-book-time-planning.en.md), [canonical Gymnasium subjects](canonical-gymnasium-rollout.md).
+- **Exchange.** [MEM/FWU](mem-fwu-roundtrip-plan.md) and [dual curriculum packages](dual-curriculum-package-releases.en.md).
+
+The [glossary](../glossary.md) defines these terms. The [concept index](../index.md) leads on to didactics and coach chat.
+
+## Design history and implementation
+
+The earlier designs for [unit boundaries and order](learning-unit-wiring-concept-2026-11-14.md) and [motivation and entry](learning-unit-motivation-concept-2026-11-17.md) trace the development of the rules. The [stage plan handover](../../dev/stage-plan-units-handover-2026-11-15.md) and [mathematics and physics work plan](../../dev/mathematics-physics-learning-units-plan.md) record implementation work at the time.
+
+## Building the web and PDF editions
+
+The two volumes are maintained in `docs/concept/skill-graph/source/` and `docs/concept/skill-graph/architecture-source/`.
 
 ```bash
 python3 scripts/build_compendia.py --compendium skill-graph --all
@@ -71,9 +51,9 @@ python3 scripts/build_compendia.py --compendium skill-graph-architecture --web-a
 python3 docs/concept/skill-graph/latex/check-assessment-model.py
 ```
 
-The [single-source compiler](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/build_spec.py) (and compatibility wrapper [latex/build-document.py](latex/build-document.py)) keeps intermediate LaTeX files under `tmp/` and writes the generated Markdown pages, bilingual diagram PNGs, and DE/EN PDFs into `docs/`. Its optional `--texmf` argument accepts a locally unpacked TeX package tree without changing system packages.
+The [compiler](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/build_spec.py) builds web pages and PDFs from the German and English sources. The [earlier build entry point](latex/build-document.py) remains available. Use `--texmf` to supply a locally unpacked TeX package tree.
 
-The [reference checks](latex/check-assessment-model.py) cover the four-part E.1 draft of 20 November and the recognition rules in force.
+The [reference check](latex/check-assessment-model.py) uses the historical E.1 structure of 20 November. It tests completion calculations on model cases. Consult the current course view for the actual placement of tasks.
 
 </div>
 
@@ -81,68 +61,48 @@ The [reference checks](latex/check-assessment-model.py) cover the four-part E.1 
 
 # Skill-Graph
 
-SkillPilot stellt Lernziele und ihre Voraussetzungen als gemeinsamen Skill-Graph dar. Bildungsprogramme ordnen diese stabilen Lernziele in kontextbezogene Sichten, Planeinheiten und fachliche Lerneinheiten ein. Dieser Bereich erläutert sowohl den Skill-Graph als auch die zugehörigen Fach- und Laufzeitverträge.
+**Was können Lernende am Ende selbstständig erklären, entscheiden oder tun?** Diese Frage führt vom Lernversprechen zu einer passenden Aufgabe. Erst dann lässt sich beurteilen, welche Ziele und welches Vorwissen der Lernweg braucht.
 
-Die §§11 und 13 unterscheiden den geltenden Anerkennungsvertrag vom 4./11. November vom Vorschlag des 19. November. Zur Entscheidung stehen die vorgeschlagene Abschlussregel und die fachliche Eignung der E.1-Prüfungen.
+Beim [senkrechten Wurf](learning-unit-design-and-examples.de.md#sec-sga-ud-foundation) ist die Geschwindigkeit am höchsten Punkt null. Die Physik erklärt, warum sich die Geschwindigkeit auch dort ändert. Die Mathematik untersucht, wann eine waagerechte Tangente einen Hochpunkt anzeigt. Das [Entwurfsblatt](learning-unit-design-and-examples.de.md#sec-sga-ud-sheet) überträgt das Vorgehen auf andere Themen.
 
-## Grundlagen (Single-Source-Kompendium — Band I)
+## Vier Fragen zum selben Lernweg
 
-- **Vollständiges PDF-Kompendium:**
-  [Die Graph-Definition von SkillPilot (Deutsches PDF)](skillpilot-graph-definition.pdf) — erzeugt aus der kanonischen Single-Source mit vollständiger Mathematik, zweisprachigen Illustrationen, Regel-Ampelmatrix und Umsetzungsstand.
-- [Graph-Definition — Kern (§§1–5)](graph-definition.de.md):
-  formale Lernziele, Relationen, Voraussetzungen, Frontier und Gültigkeitsbedingungen.
-- [Kontext, Sichten, Scope & Zielarten (§§6–10)](context-and-views.de.md):
-  kanonische Schicht vs. Bildungssichten, gemeinsame Landes-/Dauer-Planautorität, *geführt in* vs. *steht in*, Lernzielbaum vs. Lernkarte, persönlicher Curriculum-Scope $L=\mathrm{Closure}(S)$, Orientierungs-/Verständnis-/Memorier-/Prüfungsziele und Nachweisgrenzen.
-- [Erklärte Einheiten: Gliederung & Abschluss (§§11.1–11.4)](learning-units.de.md):
-  Lernversprechen, Einstieg, Pflichtbestandteile und zwei Wege zum Nachweis bei Einheiten mit Abschlussprüfung.
-- [Einheitsordnung, Regeln E1–E4 & Lernweise „Einheit für Einheit“ (§11.5)](learning-unit-progression.de.md):
-  Geschwisterfolge `after` ohne Zugangssperren, verbindliche Ordnungsregeln E1–E4 für Fach- und Planeinheiten, länderübergreifende Blatt-Ganzheit sowie die Ziel-Lernweise [„Einheit für Einheit“](learning-unit-progression.de.md#sec-unit-by-unit).
-  Entscheidungsprotokoll & Einführungsplan (`F1`–`F13`): [Lerneinheiten: Cluster, `after` und Lernfluss](learning-unit-wiring-concept-2026-11-14.md).
-  Konzeptentwurf vom 17. November 2026, nicht beschlossen: [Lerneinheiten: Motivation am Anfang, Prüfungen am Ende](learning-unit-motivation-concept-2026-11-17.md).
-  Das Arbeitspapier [Was weist der Abschluss einer Lerneinheit nach?](unit-assessment-discussion-2026-11-19.de.md) stellt den freien Einstieg und repräsentative Einheitenprüfungen zur Diskussion.
-- [Optionale Erwerbs- & Zeitplanung (§12)](planning-and-budget.de.md):
-  datierte mehrperiodige Erwerbspläne, strukturelle Abschlusszeugen, Arbeitslastbudgets und Abgrenzung zu verbindlichen Planeinheiten.
-- [Anerkennung durch lokale Prüfungen (§13)](assessment-gated-completion.de.md):
-  Der geltende Vertrag definiert die Anerkennung gewöhnlicher Ziele nach R1–R5. Der Vorschlag vom 19. November führt ein Urteil über die Einheit als Ganzes ein.
-  Historische Entscheidungsdokumente: [4. November 2026](completion-semantics-clarification-2026-11-04.md); Arbeitspläne: [Übergabe Stufenpläne & Einheiten](../../dev/stage-plan-units-handover-2026-11-15.md), [Lerneinheiten für Mathematik und Physik](../../dev/mathematics-physics-learning-units-plan.md).
-- [Kompendiums-Anhänge (B–F)](compendium-appendix.de.md):
-  aktueller Umsetzungsstand, Prüfstrategie, Glossar/Symbole, Quellen und Build-Referenz; zu Anhang A siehe die [Regel- & Meilenstein-Matrix](../../qa-ci/graph-definition-rule-milestone-matrix.md).
+| Frage | Wo die Antwort steht |
+| --- | --- |
+| Welcher Schritt braucht welches Vorwissen? | Im [Graphen](graph-definition.de.md) verbinden `requires`-Kanten ein Lernziel mit seinen Voraussetzungen. Der [Wissenskontext](knowledge-context.de.md) zeigt, worauf eine Erklärung oder Aufgabe aufbauen darf. |
+| Was gehört zusammen und was kommt zuerst? | [Lerneinheiten](learning-units.de.md) bündeln Schritte um ein Lernversprechen. [`after` und die Regeln E1–E4](learning-unit-progression.de.md) ordnen Geschwister. Diese Reihenfolge erzeugt keine Zugangssperre. |
+| Wo begegnet mir das Ziel im Kurs? | [Sichten und Lernplätze](view-projection-and-goal-placement.de.md) zeigen, wie ein Ziel je nach Kurs zum regulären Umfang oder zur nötigen Vorbereitung gehört. Die Zielidentität bleibt gleich. |
+| Was kann ich jetzt lernen? | [Personal Curriculum, Fokus und Lernstand](context-and-views.de.md) bestimmen die erreichbaren Ziele. Die vorgeschlagene Lernweise [Einheit für Einheit](learning-unit-progression.de.md#sec-unit-by-unit) soll bei der Auswahl helfen. |
 
-## Architektur, Medien, Lernzielbuch & Austausch (Single-Source-Kompendium — Band Ia)
+## Was zählt beim Abschluss?
 
-- **Vollständiges PDF-Kompendium:**
-  [Skill-Graph-Architektur, Medien, Lernzielbuch und Paketaustausch (Deutsches PDF)](skillpilot-skill-graph-architecture.de.pdf)
-- [Allgemeines Zielsystem und schrittweise Migration (§1)](general-goal-system-and-migration.de.md):
-  Trennung von Lernzielen, erklärten Cluster- und Planeinheiten, Platzierungen, Kompetenzachsen sowie Lernzielbaum und Lernkarte.
-- [Knotentypen (§2)](node-types.de.md):
-  Orientierungs-, Verständnis-, Memorier- (SM-2 + Verified Recall) und Prüfungsziele (eigene Anerkennungsprüfungen vs. freie Übungs-/Abituraufgaben).
-- [Sichtenprojektion und Goal-Placement (§3)](view-projection-and-goal-placement.de.md):
-  fünf Sichtenfamilien inkl. Lernkarte, gemeinsame Landes-/Dauer-Planautorität, *geführt in* vs. *steht in* samt frühestem Bedarf in $L$ und Einheitsregeln E1–E4.
-- [Quellen- und Ressourcenlinks (§4)](source-and-resource-links.de.md)
-- [Contentanbindung: Architekturrahmen (§5)](content-integration.md)
-- [Nachvollziehbare Quellenbegründungen (§6)](human-readable-source-rationales.de.md)
-- [Visualisierungen für atomare Lernziele (§7)](atomic-goal-visualizations.de.md)
-- [Lernzielbuch und Evidenz-Review-Pipeline (§8)](learning-goal-book-and-evidence-review-pipeline.de.md)
-  (zur lokalen Unterrichts-Zeitplanung auf Basis des Lernzielbuchs siehe [Lernzielbuch-Zeitplanung](teacher-goal-book-time-planning.md) in Band II).
-- [Rollout-Politik für das kanonische Gymnasium (§9)](canonical-gymnasium-rollout.de.md)
-- [MEM/FWU-Roundtrip-Plan (§10)](mem-fwu-roundtrip-plan.de.md)
-- [Duale Curriculum-Pakete (§11)](dual-curriculum-package-releases.md):
-  JSON-Runtime- und Ontologiepakete, Laufzeitverträge 1.0, 1.1 (`assessmentCompletionV1`) und 1.2 (`learningUnitsV1`) sowie Abgrenzung zur Stufenplan-Grundlage `v1.3` und zum Cluster-Einheiten-Träger (`F8`).
-- [Entwurfskriterien und Beispiele für Lerneinheiten (§12)](learning-unit-design-and-examples.de.md):
-  Wie aus einem Lernversprechen Aufgaben und Bestehenskriterien werden. Mit der geschachtelten Kinematik-Einheit E.1 in Hessen als Prüfstein.
-- [Wissenskontext (§13)](knowledge-context.de.md):
-  was bei Lernenden an einem Ziel vorausgesetzt werden darf ($W(g)$), das Zusammenspiel von `requires` und `after` an Einheitsgrenzen und die Hinlänglichkeit als Eigenschaft, die der Graph gewinnen muss.
+Für ein einzelnes Ziel gelten der [Ergebnisvertrag des Zieltyps](node-types.de.md) und die [Anerkennungsregeln R1–R5](assessment-gated-completion.de.md). Eine fachlich gedeckte Leistung kann schon vor dem Abschluss der gesamten Einheit zählen. Die [Klärung vom 4. und 11. November](completion-semantics-clarification-2026-11-04.md) erläutert diese Wirkung.
 
-## Darstellung für Lernende
+Im standardmäßig ausgeschalteten [Pilotprojekt zu Physik E.1 in Hessen](assessment-gated-completion.de.md#sec-unit-assessment-example) beenden die vier bestandenen Teile A–D der gewählten Fassung den Einheitenauftrag. Für die weitere Planung kann der passend gebundene Teil D bereits allein die beschleunigte Bewegung belegen. Daraus folgt kein pauschaler Nachweis aller Einzelziele. Der [allgemeine Vorschlag vom 19. November](unit-assessment-discussion-2026-11-19.de.md) ist weiterhin offen.
 
-- [Lernziel-Marken: Typ und Zustand (EN)](goal-marks.md):
-  eine Marke für jedes Lernziel, jede Einheit und jeden Bereich in Baum, Karte und Zielkarte. Das Zeichen sagt den Typ, Farbe und ein Abzeichen in der Ecke sagen den Zustand (Entscheidung vom 1. Dezember 2026).
+## Vertiefen und nachschlagen
 
-Siehe die [Konzept-Übersicht](../index.md) für didaktische Konzepte und Laufzeit-Workflows sowie das [Glossar](../glossary.de.md) für die gemeinsame Terminologie.
+**Band I · [Graph-Definition (PDF)](skillpilot-graph-definition.pdf)**
 
-## Web- & PDF-Kompendien aus der kanonischen Single-Source bauen
+- [Zeitplanung und Budget](planning-and-budget.de.md) beschreiben, wie sich fachlich mögliche Schritte auf Termine verteilen lassen.
+- [Regeln und Prüfstand](../../qa-ci/graph-definition-rule-milestone-matrix.md) sowie [Anhänge und Umsetzungsgrenzen](compendium-appendix.de.md) zeigen, welche Aussagen durch welche Prüfungen abgesichert sind.
 
-Alle zweisprachigen Web-Kapitel, die Regel-Ampelmatrix, die zweisprachigen Diagramme (`00`, `08`–`18`) und beide LuaLaTeX-PDFs werden aus den kanonischen Single-Sources unter `docs/concept/skill-graph/source/` und `docs/concept/skill-graph/architecture-source/` erzeugt:
+**Band Ia · [Architektur des Skill-Graphen (PDF)](skillpilot-skill-graph-architecture.de.pdf)**
+
+- **Entwurf und Darstellung.** [Zielsystem](general-goal-system-and-migration.de.md), [Lerneinheiten mit Beispielen](learning-unit-design-and-examples.de.md), [Lernzielbilder](atomic-goal-visualizations.de.md), [Zeichen für Typ und Zustand](goal-marks.md).
+- **Quellen und Material.** [Quellen und Verweise](source-and-resource-links.de.md), [lesbare Quellenbegründungen](human-readable-source-rationales.de.md), [optionale Inhalte](content-integration.md).
+- **Arbeit mit dem Curriculum.** [Lernzielbuch und Belegprüfung](learning-goal-book-and-evidence-review-pipeline.de.md), [Zeitplanung für Lehrkräfte](teacher-goal-book-time-planning.md), [kanonische Gymnasialfächer](canonical-gymnasium-rollout.de.md).
+- **Austausch.** [MEM/FWU](mem-fwu-roundtrip-plan.de.md) und [duale Curriculumpakete](dual-curriculum-package-releases.md).
+
+Im [Glossar](../glossary.de.md) stehen die Begriffe. Die [Konzeptübersicht](../index.md) führt weiter zur Didaktik und zum Coach-Chat.
+
+## Entstehung und Umsetzung
+
+Die früheren Entwürfe zu [Einheitsgrenzen und Reihenfolge](learning-unit-wiring-concept-2026-11-14.md) sowie [Motivation und Einstieg](learning-unit-motivation-concept-2026-11-17.md) dokumentieren, wie die Regeln entstanden sind. Die [Übergabe zu Stufenplänen](../../dev/stage-plan-units-handover-2026-11-15.md) und der [Arbeitsplan für Mathematik und Physik](../../dev/mathematics-physics-learning-units-plan.md) halten die damalige Umsetzung fest.
+
+## Web und PDF erstellen
+
+Die Quellen der beiden Bände liegen unter `docs/concept/skill-graph/source/` und `docs/concept/skill-graph/architecture-source/`.
 
 ```bash
 python3 scripts/build_compendia.py --compendium skill-graph --all
@@ -150,8 +110,8 @@ python3 scripts/build_compendia.py --compendium skill-graph-architecture --web-a
 python3 docs/concept/skill-graph/latex/check-assessment-model.py
 ```
 
-Der [Single-Source-Compiler](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/build_spec.py) (sowie der Kompatibilitäts-Wrapper [latex/build-document.py](latex/build-document.py)) legt LaTeX-Zwischendateien unter `tmp/` ab und schreibt die generierten Markdown-Seiten, zweisprachigen Diagramm-PNGs und DE/EN-PDFs nach `docs/`. Mit `--texmf` lässt sich ein lokal entpackter TeX-Paketbaum ohne Änderung der Systempakete nutzen.
+Der [Compiler](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/build_spec.py) erzeugt aus den deutschen und englischen Quellen die Webseiten und PDFs. Der [ältere Build-Aufruf](latex/build-document.py) bleibt verfügbar. Mit `--texmf` lässt sich ein lokal entpackter TeX-Paketbaum verwenden.
 
-Die [Referenzprüfung](latex/check-assessment-model.py) behandelt den vierteiligen E.1-Entwurf vom 20. November und die geltende Anerkennungsrechnung.
+Die [Referenzprüfung](latex/check-assessment-model.py) verwendet für E.1 den historischen Zuschnitt vom 20. November. Sie prüft die Abschlussrechnung an Modellfällen. Für die heutige Verteilung der Aufgaben ist die jeweilige Kurssicht maßgeblich.
 
 </div>

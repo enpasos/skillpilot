@@ -4,7 +4,7 @@
 
 *EN: Levels of personalization* — siehe [Levels of Personalization](repo:docs/concept/levels-of-personalization.md)
 
-Die vierstufige Eingrenzung vom Curriculum bis zum individuellen Lernstand: **1** Basiscurriculum → **2** bestätigtes persönliches Curriculum → **3a** aktueller Fokus plus **3b** genau ein aktives atomares Lernziel → **4** globale Mastery. Katalognavigation wie Schule, Hochschule oder Sprachen liegt vor Level 1 und ist kein Lernumfang.
+SkillPilot unterscheidet vier Ebenen. Auf das Basiscurriculum (1) folgt das bestätigte persönliche Curriculum (2). Darin wählt die Person einen Fokus (3a) und arbeitet an höchstens einem aktiven Ziel (3b). Die gespeicherten Ergebnisse (4) gelten unabhängig vom aktuellen Fokus.
 
 ### Basiscurriculum (`Base curriculum`) {unnumbered=true}
 
@@ -16,9 +16,9 @@ Die vor Lernbeginn gewählte Skill-Landschaft; sie spannt das gesamte Zieluniver
 
 *EN: Personal curriculum* — siehe [Learning Workflow](repo:docs/concept/runtime-workflows/learning-workflow.md)
 
-Der bestätigte, längerfristig gültige Ausschnitt des Basiscurriculums für eine lernende Person (Bundesland oder kanonische Sicht, Dauermodell, Schulstufe, Fächer und Kursprofile je Fach). Er bestimmt die lernendenseitige Kompositionssicht und bildet den Kandidatenraum für Fokus, Frontier, Fortschritt und Abschluss, während das Backend bei strikten Prüfungen weiterhin den Gesamtgraphen heranziehen kann. Die Auswahl liefert die atomaren Ausgangsziele $S$. Die persönliche Lernbasis $L$ umfasst $S$ und alle im kanonischen Graphen transitiv benötigten Voraussetzungen. Dazu können Ziele eines anderen Fachs gehören. Ein Fokuswechsel ändert diese Lernbasis nicht.
+Die längerfristige Auswahl einer Person im Basiscurriculum umfasst je nach Angebot Land, Dauermodell, Schulstufe, Fächer und Kurse. Sie bestimmt die regulären Ausgangsziele $S$. Bei der Auswahl eines einzelnen Kurses berücksichtigt das Backend, welche Aufgaben dieser Kurs anbietet. Eine Aufgabe, die im selben Fach unmittelbar ein Ziel ausschließlich des anderen Kurses verlangt, entfällt dort bei aktiver Kursfilterung. Bereits gespeicherte Ergebnisse bleiben erhalten.
 
-Dieser Zustand gehört verbindlich dem Backend und wird ausschließlich über die SkillPilot-Weboberfläche bzw. das Cockpit bearbeitet – der Chat-Coach fragt ihn weder ab noch verändert er ihn.
+Die **persönliche Lernbasis** $L$ umfasst $S$ und die dafür direkt oder über weitere Schritte benötigten Voraussetzungen, auch aus anderen Fächern. Die Person richtet ihr persönliches Curriculum in der Weboberfläche ein. Danach kann sie den gesamten Lernweg im Coach-Chat durchlaufen.
 
 ### Personalisierung (`Personalization`) {unnumbered=true}
 
@@ -30,10 +30,10 @@ Die von der lernenden Person gesetzten Gültigkeitsentscheidungen wie Bundesland
 
 *EN: Learning scope and focus* — siehe [Verhaltensintegration des MCP-Lerncoaches](repo:docs/concept/runtime-workflows/openai-mcp-coach-behavioral-integration.md)
 
-Zwei Ebenen, die der Coach sauber trennen muss:
+Der Lernumfang bleibt bei einem Fokuswechsel erhalten.
 
-- **Lernumfang (*Learning scope*):** das bestätigte persönliche Curriculum dieser lernenden Person.
-- **Fokus (*Level 3a*):** der aktuell ausgewählte Teilbaum oder Lernkorridor (`plannedGoals`), aus dem Frontier- und Zieloptionen stammen. Sobald das persönliche Curriculum vollständig festgelegt ist, bleibt der Fokus niemals leer: Ohne gültige explizite Auswahl greift deterministisch die oberste erste sichtbare Wurzel. Ein Jahrgang oder eine Phase kann den Fokus begrenzen, ohne selbst ein Lernziel zu sein.
+- Der **Lernumfang** ergibt sich aus dem persönlichen Curriculum und den benötigten Grundlagen.
+- Der **Fokus** (Ebene 3a, `plannedGoals`) grenzt die aktuelle Arbeit ein, etwa auf eine Einheit oder einen Jahrgang. Ohne gültige ausdrückliche Auswahl dient die erste sichtbare Wurzel als Ausgangspunkt.
 
 Frontier und Zielempfehlungen werden erst angeboten, wenn Umfang und Fokus aufgelöst sind.
 
@@ -41,13 +41,13 @@ Frontier und Zielempfehlungen werden erst angeboten, wenn Umfang und Fokus aufge
 
 *EN: Active goal* — siehe [Learning Workflow](repo:docs/concept/runtime-workflows/learning-workflow.md)
 
-Genau ein vom Backend bestätigtes atomares Lernziel (**Level 3b**), das aktuell in Oberfläche und Coach bearbeitet wird. Im Regelfall entstammt es der Frontier; bei einer Auswahl außerhalb der Frontier weist das System die fehlenden Voraussetzungen aus, statt sie stillschweigend zu übergehen.
+Das vom Backend bestätigte atomare Ziel, an dem die Person gerade arbeitet (Ebene 3b). Zwischen zwei Zielen kann die Auswahl offen sein. Ein Wechsel des aktiven Ziels ändert für sich genommen kein Lernergebnis.
 
 ### Frontier {unnumbered=true}
 
 *EN: Frontier* — siehe [Graph-Definition](repo:docs/concept/skill-graph/graph-definition.md)
 
-Die Menge der noch nicht gemeisterten **atomaren** Lernziele, deren effektive Voraussetzungen sämtlich erfüllt sind – die didaktische Zone der nächsten Entwicklung, deterministisch aus dem Graphen berechnet statt durch die KI geschätzt.
+Die **Frontier** umfasst die offenen atomaren Ziele, die im aktuellen Fokus als Nächstes erreichbar sind. Das Backend berücksichtigt dafür den Lernstand, die noch nötige Arbeit und die im gewählten Modus maßgeblichen Voraussetzungen. Die Reihenfolge der Empfehlungen und die Wahl eines Ziels setzen auf dieser Menge auf.
 
 ### Erfüllung (`Satisfaction`) {unnumbered=true}
 
@@ -71,21 +71,21 @@ Kandidaten stammen weiterhin aus dem gefilterten Umfang, Voraussetzungen werden 
 
 *EN: Missing prerequisites* — siehe [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-Die noch unerfüllten effektiven Voraussetzungen eines Ziels, getrennt nach Lücken innerhalb und außerhalb des aktiven Filters – die präzise Antwort auf „Warum ist dieses Ziel noch gesperrt?“.
+Offene Voraussetzungen eines Ziels innerhalb oder außerhalb des aktuellen Fokus. Ob sie eine Empfehlung verhindern, hängt vom gewählten Modus ab.
 
 ### Beherrschung (`Mastery`) {unnumbered=true}
 
 *EN: Mastery* — siehe [Learning Workflow](repo:docs/concept/runtime-workflows/learning-workflow.md) und [Prüfungsnachweise und Anerkennungsvertrag](repo:docs/concept/skill-graph/assessment-gated-completion.md)
 
-Das einzige gespeicherte Ergebnis für ein atomares Lernziel: **gemeistert oder noch nicht gemeistert** (kodierbar als `0` und `1`, ohne Zwischennoten oder zweite Qualifikationsstufe). Mastery hängt an stabilen Lernziel-IDs und gilt global über alle Kompositionssichten hinweg. Cluster- oder Fachfortschritt ist der gewichtete Anteil eindeutiger gemeisterter atomarer Ziele.
+Für jedes atomare Ziel speichert SkillPilot unter seiner stabilen ID, ob die Person es gemeistert hat. Das Ergebnis gilt über Sichten hinweg. Für den Fortschritt zählt jedes atomare Ziel mit seinem Gewicht einmal.
 
-Die beschlossenen Anerkennungsregeln vom 4. und 11. November 2026 ergänzen die **effektive Beherrschung** $M_{\mathrm{eff}} = M \cup I$: Dabei bezeichnet $I$ die abgeleitete Anerkennung gewöhnlicher Kompetenzen in gültigen lokalen Prüfungsverträgen. Prüfungs- und Memorierziele gelangen niemals nach $I$. Die globale revisionsgebundene Laufzeitumsetzung ist noch unvollständig. Der Vorschlag vom 19. November ersetzt diese geltende Vertragsgrundlage nicht; seine Begriffe unterscheiden Einheitenurteil, direkten Einzelbeleg und Planungsfreigabe.
+Zur **effektiven Beherrschung** $M_{\mathrm{eff}} = M \cup I$ zählen nach dem geltenden Vertrag ausdrückliche Ergebnisse $M$ und gültige, abgeleitete Anerkennungen $I$. Prüfungen und Kartenstapel brauchen eigene Nachweise. Die revisionsgebundene Anerkennung ist technisch erst teilweise umgesetzt. Entfällt in einem Auftrag der Bedarf an einer Vorbereitung, lässt sich daraus keine globale Beherrschung ableiten.
 
 ### Einheitennachweis (Vorschlag vom 19. November 2026) {unnumbered=true}
 
 *EN: Unit qualification (proposal)* — siehe [Einheitenabschluss](repo:docs/concept/skill-graph/learning-units.md#sec-proposal-unit-completion)
 
-Das vorgeschlagene Urteil, dass eine benannte fachliche Einheit auf dem ausgewiesenen Niveau durch die Pflichtbelege ihrer Fassung nachgewiesen ist. Repräsentative Leistungen können dieses Urteil tragen, ohne jedes Detail einzeln zu prüfen. Der Vorschlag zählt alle ausgewiesenen Pflichtkinder mit; ein Ersatz ihrer Prüfungen durch eine Elternprüfung ist gesondert zu entscheiden. Er erzeugt keine nie erbrachten Einzelresultate und keinen Vermerk über einen übersprungenen Auftakt, Kartenabruf oder Versuch. Produktentscheidung und Erprobung stehen aus.
+Der Vorschlag sieht vor, eine benannte Einheit auf dem ausgewiesenen Niveau durch repräsentative Leistungen nachzuweisen. Das Urteil lässt offen, welche Einzelziele separat nachgewiesen wurden. Für den ausdrücklich gewählten Auftrag E.1 in hessischer Physik gilt bereits eine begrenzte Entscheidung. Mit den vier zur jeweiligen Fassung passenden Prüfungserfolgen A bis D endet die Pflichtarbeit dieses Auftrags. Gesonderte Aufträge behalten ihre eigenen Pflichten.
 
 ### Planungsfreigabe (Vorschlag vom 19. November 2026) {unnumbered=true}
 
@@ -123,17 +123,17 @@ Ein prüfsummengebundenes Stichtags-Lesemodell einer Planrevision mit textuellem
 
 Die beobachtete Rate abgeschlossener atomarer Lernziele pro Zeitraum. Das Cockpit-Diagramm zählt dokumentierte Abschlüsse je Kalenderwoche; ein gebundener Zeitplan vergleicht neu erreichte Planungseinheiten je effektiver Unterrichtswoche mit seiner Sollkurve. Beide Größen sind Verlaufsindikatoren, weder Noten noch Ranglisten.
 
-### Autopilot {unnumbered=true}
+### AutoPilot {unnumbered=true}
 
-*EN: Autopilot* — siehe [Frontier Goal Selection Strategies & Autopilot](repo:docs/concept/didactic/frontier-goal-selection-strategies-autopilot.md)
+*EN: AutoPilot* — siehe [Frontier Goal Selection Strategies & Autopilot](repo:docs/concept/didactic/frontier-goal-selection-strategies-autopilot.md)
 
-Ein optionaler Modus, der nach dem Meistern des aktiven Ziels automatisch das erste Ziel der gemäß Auswahlstrategie geordneten nächsten Schritte aktiviert.
+**AutoPilot** bestimmt, wer das nächste Ziel der Frontier wählt. Ist er eingeschaltet, wählt das Backend. Ist er ausgeschaltet, stellt der Coach die erreichbaren Ziele vor und die Person wählt im Chat. Folgt die Person einem Lernplan, gibt dieser die Reihenfolge der Vorschläge vor. In beiden Einstellungen kann die Person ein anderes angebotenes Ziel nennen.
 
 ### Auswahlpriorisierung (`Selection strategy`) {unnumbered=true}
 
 *EN: Selection strategy* — siehe [Frontier Goal Selection Strategies & Autopilot](repo:docs/concept/didactic/frontier-goal-selection-strategies-autopilot.md)
 
-Die Sortierregel über der berechneten Frontier: `Random` für Abwechslung über Themenbereiche hinweg, `Sequential` für ein lineares Vorgehen entlang der Baumstruktur sowie als Zielstandard `Einheit für Einheit` (*Unit by unit*, rekursiver Abstieg über begonnene und über `after` an der Reihe liegende Einheiten ohne Frontier-Sperre; Laufzeitumsetzung `F13` offen). Die bestehenden Strategien werden je Profil zusammen mit Autopilot und `strictMode` gespeichert; dies behauptet noch kein gespeichertes F13-Auswahlprofil.
+Die Strategie ordnet die erreichbaren Ziele. `Random` sorgt für Abwechslung, `Sequential` folgt der Baumstruktur. Die vorgesehene Strategie „Einheit für Einheit“ würde begonnene und nach `after` anstehende Einheiten berücksichtigen. Ihre Umsetzung steht aus.
 
 ---
 
@@ -161,13 +161,13 @@ Die widerrufbare OAuth-Autorisierung, mit der sich die zugelassene Provider-Inte
 
 *EN: SkillPilot Lerncoach* — siehe [Kommunikationsvertrag ChatClient/Backend](repo:docs/concept/runtime-workflows/provider-neutral-coach-boundary.md)
 
-Die KI-seitige Dialogschicht, die den Backendzustand in ein Lerngespräch übersetzt. Der Coach führt das Gespräch; das Backend entscheidet verbindlich über Lernzustand, aktive Filter, zulässige Übergänge und erreichbare nächste Schritte.
+Der Coach führt das Lerngespräch und verwendet dafür den vom Backend gelieferten Stand. Nach der Einrichtung des persönlichen Curriculums können Lernende im Chat auch Untereinheiten beginnen, üben, Prüfungen antreten oder verlassen, pausieren, weiterlernen und einen Auftrag abschließen. Anschließend können sie auf Wunsch an weiteren verfügbaren Zielen arbeiten.
 
 ### Cockpit {unnumbered=true}
 
 *EN: Cockpit* — siehe [Schnellstart](repo:docs/quickstart/story.de.md)
 
-Die SkillPilot-Weboberfläche für Lernlandkarte, Fortschritt, Lernplanstand und SRS-Karteikartentraining. Cockpit und Coach arbeiten auf demselben Backend-Lernzustand; den ungeholfenen Abruftest (*Verified Recall*) bewertet nicht das Cockpit, sondern der Coach-Ablauf.
+Die Weboberfläche zeigt Lernkarte, Fortschritt und Lernplan. Hier lassen sich auch Karten üben. Cockpit und Coach greifen auf denselben Lernstand zu. Nach der Einrichtung des persönlichen Curriculums ist die Nutzung des Cockpits zum Lernen freiwillig.
 
 ### Sichere Zustandsprojektion (`Safe state projection`) {unnumbered=true}
 

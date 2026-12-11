@@ -15,15 +15,15 @@
 ## 7. Reliable Course Plans Across Curriculum Updates
 
 !!! info "Status and Scope"
-    As of 8 September 2026 — Product Owner requested UX and architecture concept; automated transition rules and structured diagnostic payloads beyond the initial local hotfix remain future implementation work. *Plan author* refers to the teacher or mentor defining learning sections and dates. This specification implies neither automatic deployment nor changes to published coach contracts.
+    The proposal of 8 September 2026 describes how teachers should be able to continue using their plans when the curriculum changes. The next section describes the current baseline. The subsequent displays, automatic transitions and checks describe the intended design.
 
 <a id="sec-update-continuity-goal"></a>
 ### 7.1. Goal and current baseline
 
 A teacher who schedules "Upper-Secondary Physics through late September" must be able to keep using that schedule after editorial refinements or semantically equivalent goal revisions without manual repair steps. Teacher intervention belongs only where the chosen competence scope, a deadline, or a didactically relevant prerequisite genuinely changes. Primary protection sits **before** curriculum publication: routine updates must never silently break a substantively valid active schedule.
 
-- **Local teacher draft:** A local fix already prevents a single retired atomic ID in the historical subject-wide baseline from locking every section in the draft.
-- **Copied learner schedule:** The independent personal schedule already ignores subject-wide fingerprint churn, yet retired copied atom IDs or altered prerequisite ordering can still lock a subject plan, and split goals require reviewed transition mappings (title similarity never suffices).
+- **Local draft.** If one goal disappears from the original subject baseline, the other sections remain editable.
+- **Personal plan.** When reading ordinary sections, the backend leaves out retired goals and goals outside the learner’s scope. The stored blocks are preserved. If no usable section remains, the plan appears outdated. Unit assignments retain their revision binding. Similar wording alone cannot justify transferring evidence.
 - **Diagnostic and communication boundary:** Subject cards must separate local draft state from the active learner schedule, and the backend must stop collapsing distinct conflicts into generic `stale` / `personal-curriculum-changed` claims without proof. Because classes live exclusively in browser storage, no server push channel can notify an offline teacher ahead of the learner's next visit.
 
 <a id="sec-update-continuity-states"></a>
@@ -50,7 +50,7 @@ Red styling is reserved for verified execution blockers; version bumps, changed 
 <a id="sec-update-continuity-platform"></a>
 ### 7.3. Platform obligations across updates
 
-**Separate planning intent from derived execution:** Competence scope, validity, and dates are durable; expanded atomic goal lists are versioned projections, and recomputation neither rewrites historical baselines nor fabricates mastery.
+A revision may split a goal or combine several goals. A learner who determined a growth factor from measurements has yet to demonstrate how to calculate a half-life. Two questions therefore need separate answers. Which goals correspond to the agreed teaching scope? Which of those goals did the earlier work actually demonstrate? Recalculation preserves the original planning baseline and the stored results.
 
 | Change category | Required platform handling |
 | --- | --- |

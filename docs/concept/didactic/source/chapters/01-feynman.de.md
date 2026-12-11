@@ -2,28 +2,33 @@
 
 ### Kernprinzip {#sec:feynman-principle}
 
-Eine Erklärung in eigenen Worten zeigt, wie jemand einen Zusammenhang versteht. Der Coach kann an das anknüpfen, was die lernende Person schon weiß, vermutet oder wissen möchte. Wer das Thema zum ersten Mal sieht, bekommt eine verständliche Einführung und bei Bedarf ein vorgemachtes Beispiel.
+„Wenn ich schnell fahre, beschleunige ich dann?“ Mit dieser Frage kann der Unterricht beginnen. Der Coach greift auf, was die lernende Person schon weiß oder vermutet. Wer den Begriff zum ersten Mal hört oder um eine Erklärung bittet, bekommt eine verständliche Einführung, bei Bedarf mit einem vorgemachten Beispiel.
 
-Im Gespräch kann die Person eine Frage stellen, einen eigenen Erklärungsversuch wagen oder um ein weiteres Beispiel bitten. Der Coach beantwortet Fragen und erklärt die Stelle, an der etwas unklar wird. Anschließend bekommt die Person Raum, den Zusammenhang erneut in eigenen Worten darzustellen oder auf einen neuen Fall zu übertragen. Eine solche eigene Leistung kann zum Nachweis des Lernziels beitragen. [Zieltypen](repo:docs/concept/skill-graph/node-types.md) · [Beispiel für den lokalen Claude-Kandidaten](repo:docs/concept/didactic/claude-beta-erklaeren-2026-11-19.de.md)
+Auf einer geraden Strecke zeigt ein Fahrradtacho eine Zeit lang gleichbleibend 8 Meter pro Sekunde an. Das Fahrrad fährt schnell. Seine Geschwindigkeit ändert sich in dieser Zeit aber nicht, die Beschleunigung ist null. Beim Anfahren kann man viel langsamer unterwegs sein und trotzdem beschleunigen.
+
+Die Feynman-Methode lädt dazu ein, den Zusammenhang jemand anderem in eigenen Worten zu erklären. Dabei zeigt sich oft, wo noch eine Frage offen ist. Wer zuerst etwas nachfragen, eine Skizze machen oder einen weiteren Fall sehen möchte, kann das im selben Gespräch tun. [Beispiel aus der Claude-Beta vom 19. November](repo:docs/concept/didactic/claude-beta-erklaeren-2026-11-19.de.md)
 
 ### Vier Schritte für einen Erklärungsversuch {#sec:feynman-steps}
 
-1. **Einen Gedanken wählen.** Die Person kann eine eigene Frage mitbringen. Der Coach kann auch einen Begriff vorstellen, der zum Lernziel führt.
-2. **In eigenen Worten erklären.** Wie würde man den Zusammenhang jemandem erklären, der ihn zum ersten Mal hört? Ein eigenes Beispiel kann helfen.
-3. **Die offene Stelle finden.** Der Coach greift eine konkrete Aussage auf. Wer Geschwindigkeit und Beschleunigung verwechselt, kann etwa an einer Fahrt mit gleichbleibendem Tempo auf gerader Strecke prüfen, wie sich die beiden Größen unterscheiden.
-4. **Gemeinsam klären, selbst neu darstellen.** Der Coach erklärt die fehlende Verbindung, wenn sie gebraucht wird. Anschließend kann die Person die eigene Erklärung überarbeiten oder einen ähnlichen Fall selbst deuten. Die vier Schritte sind ein Angebot für das Gespräch. Umfang und Reihenfolge richten sich danach, was die Person bereits versteht.
+1. **Einen Gedanken auswählen.** Was verrät der Tacho über die Beschleunigung?
+2. **In eigenen Worten erklären.** „Ich muss sehen, wie sich die Anzeige mit der Zeit ändert.“
+3. **Die offene Stelle finden.** „Wenn der Tacho von 2 auf 6 steigt, beschleunige ich dann immer gleich stark?“ Der Coach greift die Frage auf und vergleicht dieselbe Tempoänderung in einer und in zwei Sekunden.
+4. **Selbst weiterdenken.** Die Person kann ihre Erklärung ergänzen oder eigene Tachowerte für einen Bremsvorgang skizzieren und deuten.
+
+Umfang und Reihenfolge der Schritte richten sich danach, was die Person bereits versteht.
 
 ### Nutzen und Anwendungshinweise {#sec:feynman-benefits}
 
-- Eine eigene Erklärung macht nachvollziehbar, welche Verbindung die Person bereits ziehen kann.
-- Eine Rückfrage kann zeigen, welche Erklärung, Darstellung oder Anwendung als Nächstes hilfreich wäre.
-- Lässt sich die Begründung auf ein neues Beispiel übertragen, gewinnt der Coach einen weiteren Hinweis auf das Verständnis. Für einen Abschluss gelten die Nachweisanforderungen des konkreten Ziels.
-- Das Gespräch kann mündlich oder schriftlich stattfinden. Lernende können auch mit einer Skizze oder einem Diagramm zeigen, was sie meinen.
+Die Erklärung des Coachs hilft beim Lernen. Für den Nachweis zählt, was die Person selbst leistet. Soll sie einen Unterschied erklären, kann eine eigene Begründung dafür aussagekräftig sein. Soll sie aus Messwerten eine mittlere Beschleunigung bestimmen, muss sie die Werte auch selbst auswerten können. Ein bloßes „Verstanden“ belegt beides noch nicht.
+
+Der Coach prüft gezielt, was noch offen ist. Ein anspruchsvoller Fall kann mehrere Aspekte zugleich zeigen. Sind die Anforderungen des [Lernziels](repo:docs/concept/skill-graph/node-types.md) erfüllt, braucht es keine zusätzliche Aufgabe, nur um eine bestimmte Anzahl zu erreichen. Bei einer ausdrücklich gestarteten Prüfung bearbeitet die Person die Aufgabe eigenständig.
 
 ### Vom Experiment zur Theorie {#sec:experiment-to-model}
 
-Beim ersten Aufbau eines Modells führt der Coach durch eine zusammenhängende Untersuchung. Die Einheit beginnt mit einer beobachtbaren Frage. Die lernende Person gewinnt die benötigten Messwerte zu Hause oder arbeitet mit einem im Chat bereitgestellten Originalprotokoll. Sie benennt Herkunft, Messgrößen, Einheiten und Bezugspunkte. Die erste fachliche Leistung ist ein Protokoll, mit dem jemand weiterarbeiten kann.
+Wie lange fällt ein Ball aus verschiedenen Höhen? In einer geführten Untersuchung erhebt die lernende Person zu Hause Messwerte oder arbeitet mit einem Originalprotokoll aus dem Chat. Sie hält Herkunft, Messgrößen, Einheiten und Bezugspunkte so fest, dass jemand anderes mit den Daten weiterarbeiten kann.
 
-Danach bittet der Coach um eine Vermutung zum beobachteten Muster. Beim freien Fall dauert ein Fall aus 80 cm ungefähr doppelt so lange wie einer aus 20 cm. Was würde bei konstanter Geschwindigkeit passieren? Die Person prüft ihre Vermutung an den Daten, verbindet sie mit einem Modell und erklärt die dazugehörigen Diagramme. Anschließend nutzt sie das Modell für eine Vorhersage und vergleicht diese mit einem Messwert, den sie bei der Bestimmung der Modellparameter zurückbehalten hat. Beim Wiedereinstieg kann sie ihre bisherigen Werte nutzen. Das bereitgestellte Protokoll ermöglicht die Fortsetzung auch ohne eigene Aufzeichnung.
+Lässt man den Ball aus der Ruhe fallen, dauert der Fall aus 80 cm ungefähr doppelt so lange wie der Fall aus 20 cm. Was wäre bei gleichbleibender Geschwindigkeit zu erwarten? Die Person formuliert eine Vermutung, prüft sie an den Daten und erklärt, wie ihr Modell zu den Diagrammen passt. Einen Messwert hält sie beim Bestimmen der Modellparameter zurück. Anschließend vergleicht sie die Vorhersage des Modells mit diesem Wert. Beim Wiedereinstieg kann sie die eigenen Aufzeichnungen oder das bereitgestellte Protokoll verwenden.
 
-Die Prüfung schließt den geführten Weg mit einer eigenständigen Anwendung ab. Wer ausdrücklich direkt zur Prüfung geht, kann sie vorher versuchen. Sichtbare Lernkarte und Coach verwenden die im Material festgelegte Reihenfolge. Eine allgemeine fachliche Voraussetzung wird als `requires` modelliert, wenn das nachfolgende Ziel diese Kompetenz auch in seinen weiteren Geltungsbereichen benötigt. Persönliche Datenerhebung, Auswertung eines fremden Versuchs und Prüfungsergebnis lassen sich so jeweils der tatsächlich erbrachten Leistung zuordnen.
+Die abschließende Prüfung verlangt eine selbstständige Anwendung. Wer direkt zur Prüfung gehen möchte, kann sie dort, wo sie angeboten wird, auch früher versuchen. Die Auswertung eines fremden Protokolls kann zeigen, wie jemand Daten deutet. Ob die Person selbst messen kann, lässt sich daraus allein nicht schließen.
+
+Die Lernkarte und der Coach folgen beim geführten Lernen der im Material vorgesehenen Reihenfolge. Eine allgemeine Voraussetzung `requires` entsteht erst, wenn das spätere Ziel die Kompetenz auch in seinen anderen Einsatzbereichen braucht. Die Wahl des nächsten erreichbaren Ziels beschreibt @ref{sec:frontier-autopilot}.
