@@ -1,0 +1,45 @@
+[
+  {
+    "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+    "packetSha256": "sha256:881cd6ca7653f3fc4df359cf9fe6732d77a91e82f4c3f7322c97e6e8c73f8c4b",
+    "revisionCheckSha256": "sha256:69616f01a9876138317bdd91226aec25697771fc3276b8501ff119507ec32881",
+    "reviewedAt": "2026-12-10T11:57:33Z",
+    "caseReviews": [
+      {
+        "caseId": "unequal-totals-local-bound-violation",
+        "reason": "Die Zeilensummen sind 20, 30, 40 und 60. In der Reihenfolge 00, 01, 10, 11 ergeben sich die Paare (gleich, verschieden) zu (1/5, 4/5), (1/5, 4/5), (1/10, 9/10) und (9/10, 1/10). Die Vergleichssumme 17/5 überschreitet 3. Das schließt für diese exakten Verteilungen eine gemeinsame, einstellungsunabhängige Quellenverteilung mit ausschließlich lokalen Antworten aus. Die angegebenen Singulett-Richtungen liefern tatsächlich die Korrelationen −3/5, −3/5, −4/5 und +4/5 bei jeweils fairen lokalen Vorzeichen. Für 10 allein funktioniert eine andere Erklärung: Die Quelle wählt das erste Zeichen fair und kehrt es für B mit Wahrscheinlichkeit 9/10 um. Das trifft sogar die vier Einzelwahrscheinlichkeiten (1/20, 9/20, 9/20, 1/20). Weder die Vergleichssumme noch diese Quellenregel steht im Aufgabenmaterial. Eine statistische Signifikanzbehauptung wäre bei den gelieferten Idealgewichten gegenstandslos."
+      },
+      {
+        "caseId": "perfect-anticorrelation-with-local-model",
+        "reason": "Die Listen liefern (0, 1), (1/2, 1/2), (1/2, 1/2) und (0, 1). Bei 11 geht der Gleichanteil 0 in die Regel ein. Die Summe ist daher 2. Für 11 allein genügen ein faires Quellenzeichen und dessen Gegenteil. In Teil B liefern gleiche Einstellungen stets entgegengesetzte Zeichen, gekreuzte Einstellungen zwei unabhängige faire Zeichen. Damit stimmen alle vier vollständigen Verteilungen überein. Dasselbe Muster ist für ein Singulett mit zwei gemeinsamen, zueinander senkrechten Achsen möglich. Die Daten legen den Quellenmechanismus folglich nicht fest. Die gestufte Vorlage schützt die Konstruktion in Teil A. In Teil B macht die Zuordnung zu jeder einzelnen Quellenkombination die Modellprüfung sichtbar. Bloßes Abschreiben der Ausgangslisten liefert diese Zuordnung nicht."
+      }
+    ],
+    "decision": "accept_with_corrections",
+    "reason": "Beide Prüfsummen stimmen. Beide Fälle haben eine eigenständige Lösung und ein begrenztes Modellurteil. Sie nutzen die tatsächlichen Voraussetzungen: Die Lernenden bilden relative Anteile mit dem Bezugswert des jeweiligen Einstellungspaars und deuten Wahrscheinlichkeiten für ein Ensemble. Die Bell-Regel wird in beiden Sprachen geliefert. Weder ihre Herleitung noch die Berechnung einer Singulettverteilung ist vorausgesetzt. Die Variation trägt fachlich: Im ersten Fall verletzt das Gesamtmuster die lokale Grenze, obwohl eine lokale Quelle eine einzelne Zeile exakt erzeugen kann. Im zweiten Fall hält das Muster die Grenze ein, und erst die Prüfung eines konkreten Modells zeigt seine lokale Erklärbarkeit. Die Korrekturen präzisieren die Konstruktion und ihre eigenständige Überprüfung.",
+    "corrections": [
+      "Im ersten Fall benennt die deutsche Musterlösung jetzt wie die englische für jedes der beiden A-Zeichen die Wahrscheinlichkeit 1/2. Beide Aufgabenfassungen verlangen die lokale Ausgaberegel und die Prüfung aller vier Einzelwahrscheinlichkeiten.",
+      "Im zweiten Fall verlangen beide Sprachfassungen in Teil A die Quellen- und Ausgaberegel sowie die Begründung ihrer Reichweite. In Teil B wird für jede Quellenkombination das zugehörige Ergebnis verlangt. Die frühere Formulierung „vier mögliche gemeinsame Ergebnisse“ konnte vier verschiedene Ergebnisse nahelegen, obwohl bei 00 und 11 nur zwei vorkommen.",
+      "Die Ergebnisnotation benennt die Reihenfolge der Anteile und verwendet in der deutschen Fassung eindeutige Paartrenner. Die Listen werden in beiden Sprachen als gewichtete Darstellungen idealer Verteilungen bezeichnet."
+    ],
+    "execution": {
+      "model": "gpt-6.2-astra",
+      "sessionId": "01a25fce-accd-7263-bded-b4bddd63a348",
+      "sandbox": "read-only",
+      "promptSha256": "sha256:b46d66830a8231888957e5bd4d87e1a598d4ebdd94bb9113ca4059b1d7e6e1a6",
+      "outputSha256": "sha256:cbff89fc402e4e1a57287c4df8db5835c0cffcd64ab004d75762b74b26e30b69",
+      "completedAt": "2026-12-10T11:57:33Z"
+    },
+    "proposal": {
+      "model": "gpt-6.2-sol",
+      "sessionId": "01a25fca-6035-7af1-92c5-4b887f304a5d",
+      "sandbox": "read-only",
+      "promptSha256": "sha256:de7f5f9e5880a558671d942bf10d575dbd05e9d520841d68e4324ae3c05d00b2",
+      "outputSha256": "sha256:9b90f7d4e3de8f3463410eeedba2032c85f651e0a8de9b9f62fb46b703c2c65c",
+      "completedAt": "2026-12-10T11:54:21Z",
+      "decision": "revise",
+      "reason": "Die Prüfsummen beider Eingaben stimmen überein. Das aktuelle Ziel verlangt drei zusammenhängende Leistungen: die einstellungsbezogene Bestimmung der Anteile gleicher und verschiedener gemeinsamer Ergebnisse, die begründete Beurteilung des Gesamtmusters anhand einer angegebenen Modellvergleichsregel und die Konstruktion eines lokalen Gegenbeispiels für ein festes Einstellungspaar. Das Altprofil vermischt dieses Ziel mit der früheren Zielbeschreibung zur überlichtschnellen Signalübertragung. Die Untersuchung lokaler Randverteilungen, die Behandlung von Detektionslücken und die Herleitung einer Bell-Ungleichung sind keine eigenständigen Anforderungen des aktuellen Ziels. Dagegen fehlen im Altprofil die selbständige Anteilsbildung und das lokale Gegenbeispiel vollständig. Der Archetyp data bleibt passend. Das Nachfolgeprofil unterscheidet die Widerlegung einer Modellklasse, ihre Nichtwiderlegung durch eine notwendige Bedingung und den konstruktiven Nachweis der Vereinbarkeit mit einem konkreten Modell. Beide neuen Fälle verwenden physikalisch realisierbare idealisierte Quantenverteilungen und keine erfundenen experimentellen Befunde. Im ersten Fall ergeben die Skalarprodukte der angegebenen Messrichtungen für ein Spin-Singulett die Korrelationen $-0{,}6$, $-0{,}6$, $-0{,}8$ und $+0{,}8$; im zweiten Fall lauten sie $-1$, $0$, $0$ und $-1$. Die quantenmechanische Berechnung dieser Verteilungen ist nicht Gegenstand der verlangten Lernleistung. Der Vorschlag bleibt ein AI-Kandidat zur menschlichen Prüfung mit E1/G1 und stellt keine Freigabe dar."
+    },
+    "reviewInputFingerprint": "sha256:99e2ed92d9d0dd5a910be1474e1c2101880c1a96c4942e0682aef1c20cafc369",
+    "profileFingerprint": "sha256:93e852734d3c4c263232e9bec0769908de77fd1ef080cbea48ea77506445ec04"
+  }
+]

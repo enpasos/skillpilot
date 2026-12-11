@@ -578,6 +578,28 @@ const quantumTaskLeftViewFiles = new Set<string>((readRepoJson('curricula/DE/Gym
   .find(change => change.goalId === quantumTaskId && change.from === 'Z' && change.to === '-')!.viewFiles)
 assert.equal(quantumTaskLeftViewFiles.size, 32)
 const quantumTaskLeftViews = new Set<string>()
+const bellGoalId = 'b9fcbad4-a855-54b7-8017-4caac1e2ffb7'
+const bellTaskId = '528c6dca-bf5f-51c5-990e-ed3cd2c7d446'
+const mvQuantumGoal = 'dd725435-fcd1-5649-b1b2-ab93f23e032f'
+const mvQuantumTask = '82f9324b-dc65-5623-b7e7-828a1f91d4bc'
+const mvQuantumDeck = '39eb74b9-41fa-5980-87d9-aaf819d9fc8b'
+const mvQuantumViews = new Set<string>()
+const bellCourseDecision = readRepoJson('curricula/DE/Gymnasium/quality/learning-units/physics-quantenlokalitaet-k428b-2026-12-10/bell-assessment-course-profiles.json') as {
+  assessmentGoalId: string
+  understandingGoalId: string
+  nationalCourseProfiles: string[]
+  jurisdictions: Record<string, { courseProfiles: string[]; sources: Array<{ path: string; sha256: string }> }>
+}
+assert.equal(bellCourseDecision.assessmentGoalId, bellTaskId)
+assert.equal(bellCourseDecision.understandingGoalId, bellGoalId)
+assert.equal(Object.keys(bellCourseDecision.jurisdictions).length, 16)
+for (const [land, decision] of Object.entries(bellCourseDecision.jurisdictions)) {
+  assert(decision.sources.length > 0, land)
+  for (const source of decision.sources) {
+    assert.equal(createHash('sha256').update(readFileSync(resolve(root, source.path))).digest('hex'), source.sha256, land)
+  }
+}
+const bellTaskViews = new Set<string>()
 const derivationGoalId = '2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b'
 const derivationTaskId = 'e0085acf-af64-5c73-8abf-85a5bbfbdaa6'
 let derivationTargetViews = 0
@@ -617,6 +639,22 @@ for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith
     quantumTaskLeftViews.add(view.viewId)
   }
   const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, canonicalById)
+  const offersBellGoal = visible.has(bellGoalId) && targetGoalIds.has(bellGoalId)
+  const bellProfiles = view.scope.jurisdiction
+    ? bellCourseDecision.jurisdictions[view.scope.jurisdiction].courseProfiles : bellCourseDecision.nationalCourseProfiles
+  const offersBellTask = offersBellGoal && !!course && bellProfiles.includes(course)
+  assert.equal(visible.has(bellTaskId), offersBellTask, `${view.viewId}: course scope of the Bell assessment`)
+  assert.equal(targetGoalIds.has(bellTaskId), offersBellTask, view.viewId)
+  assert(!prerequisiteOnlyGoalIds.has(bellTaskId), view.viewId)
+  if (offersBellTask) bellTaskViews.add(view.viewId)
+  const offersMvQuantum = view.scope.jurisdiction === 'DE-MV' && course === 'LK'
+  if (offersMvQuantum) mvQuantumViews.add(view.viewId)
+  for (const id of [mvQuantumGoal, mvQuantumTask, mvQuantumDeck]) {
+    assert.equal(visible.has(id), offersMvQuantum, `${view.viewId}: learner scope for ${id}`)
+    const rawCollectionChild = id === mvQuantumTask && view.scope.jurisdiction === 'DE-HE' && view.scope.stage === 'SekII'
+    assert.equal(targetGoalIds.has(id), offersMvQuantum || rawCollectionChild, `${view.viewId}: raw role for ${id}`)
+    assert(!prerequisiteOnlyGoalIds.has(id), view.viewId)
+  }
   const admitsHesseE1Assessments = hesseStageViewIds.has(view.viewId)
   const offersIndividualProtocol = childMaterial.unit.viewIds.includes(view.viewId)
   assert.equal(visible.has(protocolOffer.assessmentGoalId), offersIndividualProtocol,
@@ -785,6 +823,8 @@ for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith
       .map((id) => canonicalById.get(id)!)
       .filter((goal) => goal.examData && goalMatchesFilters(goal, filters) && !prerequisiteOnlyGoalIds.has(goal.id)
         && (goal.id !== derivationTaskId || offersDerivation)
+        && (goal.id !== bellTaskId || offersBellTask)
+        && (goal.id !== mvQuantumTask || offersMvQuantum)
         && (goal.id !== protocolOffer.assessmentGoalId || offersIndividualProtocol)
         && !(admitsHesseE1Assessments && hesseChildVariantByHistorical.has(goal.id))
         && (admitsHesseE1Assessments || !hesseChildAssessments.has(goal.id))
@@ -863,11 +903,17 @@ const quantumTaskOriginalPairs = quantumTaskLeftViews.size - quantumTaskDuration
 // and the two additional duration Leistungskurs views.
 const interferenceTaskOriginalPairs = 30
 const interferenceTaskDurationPairs = 2
+// Six of the 44 course memberships are in the separate Bavarian and Baden-Württemberg
+// structures. Four are additional Hessian duration views.
+assert.equal(bellTaskViews.size, 44)
+assert.deepEqual([...mvQuantumViews].sort(), ['de-mv-gym-physics-lk', 'de-mv-gym-sekii-physics-lk'])
+const bellOriginalCollectionPairs = 34
+const bellDurationCollectionPairs = 4
 assertCount('practiceTaskPairs',
   4278 - retiredOriginalPairs - retiredMixedMotionOriginalPairs - quantumTaskOriginalPairs + 10 + hesseUnitClosingTaskPairs
-    + interferenceTaskOriginalPairs,
+    + interferenceTaskOriginalPairs + bellOriginalCollectionPairs + mvQuantumViews.size,
   320 - retiredHesseDurationPairs - retiredMixedMotionDurationPairs - quantumTaskDurationPairs + 4 + hesseUnitClosingTaskPairs
-    + interferenceTaskDurationPairs,
+    + interferenceTaskDurationPairs + bellDurationCollectionPairs,
   'Expose every current canonical collection obligation, including the new individual and nested assessments.')
 assertCount('abiturTaskPairs', 480, 32, 'Every applicable view must expose both Abitur sample exams and all eight proposals.')
 assertCount('preservedSekITaskPairs', 30, 0, 'Preserve the source-backed Sek-I task placements, including six SL/SN astronomy placements.')

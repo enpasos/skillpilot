@@ -37,6 +37,9 @@ import {
   type CompositionViewNode,
 } from '../src/utils/authoring/compositionViewAuthoring'
 import { buildApplicabilityCompilation } from './applicabilityCompiler'
+import { loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
+import { requireCompleteCurrentCatalog } from './curriculumGraphIntegrity'
+import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { collectRenderedAtomicGoalIdsFromCompositionView, collectWholeMaterialPrerequisiteClosure, createRouteProfiles, evaluateRouteProfile, routeProfileDefinitions, sourceCoverageAtomicScopeMatcher } from './generateCurriculumQualityStatus'
 import type { ExamData, SkillLandscape } from '../src/landscapeTypes'
 import { fingerprintSemanticKindSourceGoal, parseSubjectDurationModelPolicy, type GoalBookDurationPolicyViewSource } from './goalBookModel'
@@ -132,8 +135,6 @@ const repoRoot = resolve(scriptDir, '../..')
 const prerequisiteReductionContext = await loadVerifiedPrerequisiteReductionContext()
 const LANDSCAPE_ID = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const LANDSCAPE_PATH = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'
-const ATOMICITY_CONFIG_PATH = 'curricula/DE/Gymnasium/quality/semantic-atomicity/canonical-physics-full.config.json'
-const ATOMICITY_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/semantic-atomicity/canonical-physics-full.review.jsonl'
 const LEDGER_PATH = 'curricula/DE/Gymnasium/quality/release-model/physik.semantic-kinds.json'
 const MATH_PROFILE_PATH = 'contracts/curriculum-package/v1/profiles/de-gymnasium-mathematik-v1.profile.json'
 const MATH_LANDSCAPE_PATH = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'
@@ -661,20 +662,22 @@ const HESSE_E1_ASSESSMENT_IDS = new Set([
 // The pilot integration of 1 Dec 2026 adds eleven unit openings; the thirteen closing tasks of the Hessian units
 // E.2 and E.3 enter with their release (then practiceAssessment 267, total 901). The curricular atoms are unchanged.
 // KK3 (a) of 9 Dec 2026 adds the own Leistungskurs task 28c24066 (practiceAssessment 255, total 889).
+// The Bell assessment adds one practice task for the existing quantum goal.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
-  curricularAtomic: 497,
+  curricularAtomic: 498,
   curricularArea: 112,
-  practiceAssessment: 255,
+  practiceAssessment: 257,
   programStructure: 1,
-  memory: 5,
+  memory: 6,
   runtimeSupport: 4,
   orientation: 15,
-  total: 889,
+  total: 893,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
 const ATLAS_PREPARATION_ONLY_GOAL_ID = '13b338eb-f761-5817-9058-11043b9cb253'
-const EXPECTED_ATLAS_TARGET_COUNT = 496
+const EXPECTED_ATLAS_TARGET_COUNT = 497
+const MV_ENTANGLEMENT_ATLAS_GOAL_ID = 'dd725435-fcd1-5649-b1b2-ab93f23e032f'
 const DIRECTED_QUANTITY_GOAL_ID = 'b77a7e93-22f9-5722-a4cc-f18a149ab030'
 const ENERGY_DERIVATION_GOAL_ID = '2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b'
 const FORCE_BALANCE_GOAL_ID = '6ba20688-8cbf-5db1-bda8-346893798d2f'
@@ -2765,17 +2768,21 @@ assert(
   'excluded legacy aggregate assessment must not remain in the live practice cluster',
 )
 
+const rolloutSubjects = readJson<{subjects: Array<{subject: string; semanticAtomicityConfigPath: string}>}>(
+  'curricula/DE/Gymnasium/quality/deep-understanding-rollout/de-gymnasium-math-physics.config.json',
+).subjects
+const physicsRollouts = rolloutSubjects.filter(({subject}) => subject === 'physik')
+assert.equal(physicsRollouts.length, 1, 'one current Physics atomicity review must be configured')
 const atomicityConfig = readJson<{
   reviewId: string
   ruleVersion: string
   landscapeId: string
   landscapePath: string
   reviewPath: string
-}>(ATOMICITY_CONFIG_PATH)
+}>(physicsRollouts[0].semanticAtomicityConfigPath)
 assert.equal(atomicityConfig.landscapeId, LANDSCAPE_ID)
 assert.equal(atomicityConfig.landscapePath, LANDSCAPE_PATH)
-assert.equal(atomicityConfig.reviewPath, ATOMICITY_REVIEW_PATH)
-const atomicityRecords = readJsonLines<AtomicityReviewRecord>(ATOMICITY_REVIEW_PATH)
+const atomicityRecords = readJsonLines<AtomicityReviewRecord>(atomicityConfig.reviewPath)
 assert.equal(atomicityRecords.length, EXPECTED_COUNTS.curricularAtomic)
 const reviewedAtomicGoalIds = new Set<string>()
 atomicityRecords.forEach((record) => {
@@ -2824,10 +2831,11 @@ rawLandscape.goals.forEach((goal) => {
   }
 })
 assert.deepEqual(foreignContainsEdges, [], 'Physics canonical contains must remain subject-internal')
-// Seven reviewed foreign edges leave and seven enter, so the total remained 167; #428 (8 December 2026) adds the
-// reviewed replacement edge from task f532c772 to the Mathematics goal a6469c01, so it is 168.
-assert.equal(foreignRequiresEdges.length, 168, 'seven foreign requirements leave and seven enter, #428 adds one')
+// The Bell goal uses relative frequencies to interpret paired measurements, adding one
+// Mathematics requirement to the 168 cross-subject edges after #428.
+assert.equal(foreignRequiresEdges.length, 169)
 for (const [ownerId, required] of [
+  ['b9fcbad4-a855-54b7-8017-4caac1e2ffb7', ['91571d3f-3651-4477-ba21-320fc4077453']],
   [FORCE_BALANCE_GOAL_ID, ['4b67bed9-06da-40b2-a306-24e9e7dfd390']],
   ['6affc2ea-ecd2-4fcd-8877-3ffa15b0425b', ['a6469c01-6ca3-5eb2-a82c-94f3d0560b32']],
   ['f532c772-7b6e-59aa-ad65-e0eeafc3767f', ['a6469c01-6ca3-5eb2-a82c-94f3d0560b32']],
@@ -3928,6 +3936,34 @@ assert.deepEqual(
   'Physics projection QA must bind all 30 existing matching LK views plus both HE duration LK views with the broad gravitation target',
 )
 
+type AtlasTargetSetDigest = { count: number; sha256: string }
+type MvAtlasView = AtlasTargetSetDigest & { viewId: string; withMvGoal?: AtlasTargetSetDigest }
+const mvAtlasPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-mv-entanglement-no-message-20261210-v1/atlas/atlas-targets.successor.actual.json'
+assert.equal(sha256(readFileSync(resolve(repoRoot, mvAtlasPath), 'utf8')),
+  '7acf612779cb7e2a08beedb5ca438af551b19e73ca66df8031ffe273eb9ef953')
+const mvAtlas = readJson<{
+  predecessor: EvidenceFile; archivedSourceManifest: EvidenceFile; currentSourceManifest: EvidenceFile
+  navigation: { path: string; previousSha256: string; currentSha256: string }
+  addedCurricularTarget: string; removedCurricularTargets: string[]
+  previousUnion: AtlasTargetSetDigest; currentUnion: AtlasTargetSetDigest
+  sourceViews: MvAtlasView[]; canonicalNationalProfiles: MvAtlasView[]
+}>(mvAtlasPath)
+const atlasSetDigest = (ids: Iterable<string>): AtlasTargetSetDigest => {
+  const sorted = [...ids].sort(compareCodePoints)
+  return { count: sorted.length, sha256: sha256(JSON.stringify(sorted)) }
+}
+function assertMvAtlasView(viewId: string, ids: Set<string>, row: MvAtlasView | undefined): void {
+  assert(row, `missing MV atlas receipt for ${viewId}`)
+  assert.equal(row.viewId, viewId)
+  const { count, sha256: digest } = row
+  assert.deepEqual(atlasSetDigest([...ids].filter(id => id !== MV_ENTANGLEMENT_ATLAS_GOAL_ID)), { count, sha256: digest })
+  assert.equal(ids.has(MV_ENTANGLEMENT_ATLAS_GOAL_ID), Boolean(row.withMvGoal))
+  if (row.withMvGoal) assert.deepEqual(atlasSetDigest(ids), row.withMvGoal)
+}
+const mvAtlasSources = new Map(mvAtlas.sourceViews.map(row => [row.viewId, row]))
+assert.equal(mvAtlasSources.size, sourceManifest.sourcePaths.length)
+assert.deepEqual(mvAtlas.sourceViews.filter(row => row.withMvGoal).map(row => row.viewId).sort(compareCodePoints),
+  ['de-mv-gym-physics-lk', 'de-mv-gym-sekii-physics-lk'])
 const atlasCurricularAtomicGoalIds = new Set<string>()
 let atlasPreparationOnlyOccurrences = 0
 const sourceViews: GoalBookDurationPolicyViewSource[] = []
@@ -4085,11 +4121,10 @@ sourceManifest.sourcePaths.forEach((sourcePath) => {
       view.scope.courseProfile === 'GK' ? [...HE_LK_ONLY_QUANTUM_GOAL_IDS].sort(compareCodePoints) : [],
       'BB/BE template cloning removes only the two HE-specific quantum exclusions')
   }
-  collectAtomicGoalIds(compilation.compiledRootNodes, physicsAndMathGoalById).forEach((goalId) => {
-    if (decisionByGoalId.get(goalId)?.semanticKind === 'curricularAtomic') {
-      atlasCurricularAtomicGoalIds.add(goalId)
-    }
-  })
+  const viewAtlasTargets = new Set([...collectAtomicGoalIds(compilation.compiledRootNodes, physicsAndMathGoalById)]
+    .filter(id => decisionByGoalId.get(id)?.semanticKind === 'curricularAtomic'))
+  viewAtlasTargets.forEach(id => atlasCurricularAtomicGoalIds.add(id))
+  assertMvAtlasView(view.viewId, viewAtlasTargets, mvAtlasSources.get(view.viewId))
   sourceViews.push({
     viewId: view.viewId,
     jurisdiction: view.scope.jurisdiction!,
@@ -4115,7 +4150,8 @@ assert.equal(atlasDelta.beforeActualUnionCount, 485)
 assert.equal(atlasDelta.currentActualUnionCount, 489)
 assert.deepEqual(atlasDelta.addedTargetGoalIds, E1_ADDED_NATIONAL_TARGET_IDS)
 assert.deepEqual(atlasDelta.removedTargetGoalIds, [])
-const beforeE2AtlasTargetIds = [...atlasCurricularAtomicGoalIds]
+const atlasTargetsBeforeMv = [...atlasCurricularAtomicGoalIds].filter(id => id !== MV_ENTANGLEMENT_ATLAS_GOAL_ID)
+const beforeE2AtlasTargetIds = atlasTargetsBeforeMv
   .filter(id => !E2_ADDED_ATLAS_TARGET_IDS.includes(id) && !W1_ADDED_ATLAS_TARGET_IDS.includes(id)
     && id !== ENERGY_DERIVATION_GOAL_ID && id !== DIRECTED_QUANTITY_GOAL_ID)
 assert.deepEqual(beforeE2AtlasTargetIds.sort(compareCodePoints), atlasDelta.currentUnionGoalIds)
@@ -4136,7 +4172,7 @@ assert.equal(e2AtlasDelta.currentActualUnionCount, 492)
 assert.deepEqual(e2AtlasDelta.beforeUnionGoalIds, atlasDelta.currentUnionGoalIds)
 assert.deepEqual(e2AtlasDelta.addedTargetGoalIds, E2_ADDED_ATLAS_TARGET_IDS)
 assert.deepEqual(e2AtlasDelta.removedTargetGoalIds, [])
-assert.deepEqual([...atlasCurricularAtomicGoalIds].filter(id => !W1_ADDED_ATLAS_TARGET_IDS.includes(id)
+assert.deepEqual(atlasTargetsBeforeMv.filter(id => !W1_ADDED_ATLAS_TARGET_IDS.includes(id)
   && id !== ENERGY_DERIVATION_GOAL_ID && id !== DIRECTED_QUANTITY_GOAL_ID)
   .sort(compareCodePoints), e2AtlasDelta.currentUnionGoalIds,
   'E.2 adds exactly its three source-backed atlas targets and retains the complete previous target set')
@@ -4395,14 +4431,18 @@ assert.deepEqual(forceAtlas.predecessor, {path: arrowAtlasPath,
 assert.equal(forceAtlas.sourceViewCount, 70)
 assert.equal(forceAtlas.ordinarySourceViewCount, 64)
 assert.equal(forceAtlas.durationSourceViewCount, 6)
-assert.equal(forceAtlas.currentActualUnionCount, EXPECTED_ATLAS_TARGET_COUNT)
+assert.equal(forceAtlas.currentActualUnionCount, 496)
 assert.deepEqual(forceAtlas.sourceViews.map(row => ({path: row.path, sha256: row.previousSha256})),
   arrowAtlas.sourceViews.map(row => ({path: row.path, sha256: row.sha256})))
 assert.deepEqual(forceAtlas.addedCurricularTargetGoalIds, W1_ADDED_ATLAS_TARGET_IDS)
 assert.deepEqual(forceAtlas.removedCurricularTargetGoalIds, [])
 assert.deepEqual(forceAtlas.currentUnionGoalIds,
   [...arrowAtlas.currentUnionGoalIds, ...W1_ADDED_ATLAS_TARGET_IDS].sort(compareCodePoints))
-assert.deepEqual([...atlasCurricularAtomicGoalIds].sort(compareCodePoints), forceAtlas.currentUnionGoalIds)
+assert.deepEqual(atlasTargetsBeforeMv.sort(compareCodePoints), forceAtlas.currentUnionGoalIds)
+assert.deepEqual(mvAtlas.previousUnion, atlasSetDigest(forceAtlas.currentUnionGoalIds))
+assert.equal(mvAtlas.addedCurricularTarget, MV_ENTANGLEMENT_ATLAS_GOAL_ID)
+assert.deepEqual(mvAtlas.removedCurricularTargets, [])
+assert.deepEqual(mvAtlas.currentUnion, atlasSetDigest(atlasCurricularAtomicGoalIds))
 assert.deepEqual(forceAtlas.canonicalProfileTargets.goalIds, arrowAtlas.canonicalProfileTargets.goalIds)
 assert.deepEqual(forceAtlas.canonicalProfileTargets.addedGoalIds, [])
 const w1VectorAtlasPath = 'curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1/goal-book-w1-atlas.actual.json'
@@ -4424,7 +4464,25 @@ assert.deepEqual(w1VectorAtlas.predecessor, { path: forceAtlasPath, sha256: sha2
 assert.deepEqual(w1VectorAtlas.catalogEvidence, { path: w1VectorCatalogPath, sha256: w1VectorCatalogSha })
 assert.deepEqual(w1VectorAtlas.sourceManifest, forceAtlas.currentManifest)
 assert.equal(forceAtlas.currentManifest.path, SOURCE_MANIFEST_PATH)
-assert.equal(sha256(readFileSync(resolve(repoRoot, SOURCE_MANIFEST_PATH), 'utf8')), forceAtlas.currentManifest.sha256)
+assert.deepEqual(mvAtlas.predecessor, { path: w1VectorAtlasPath, sha256: sha256(readFileSync(resolve(repoRoot, w1VectorAtlasPath), 'utf8')) })
+const archivedAtlasManifest = readFileSync(resolve(repoRoot, mvAtlas.archivedSourceManifest.path), 'utf8')
+assert.equal(sha256(archivedAtlasManifest), forceAtlas.currentManifest.sha256)
+assert.equal(mvAtlas.archivedSourceManifest.sha256, forceAtlas.currentManifest.sha256)
+assert.deepEqual(JSON.parse(archivedAtlasManifest),
+  { ...sourceManifest, expectedCurricularAtomicGoalCount: forceAtlas.currentActualUnionCount })
+assert.deepEqual(mvAtlas.currentSourceManifest,
+  { path: SOURCE_MANIFEST_PATH, sha256: sha256(readFileSync(resolve(repoRoot, SOURCE_MANIFEST_PATH), 'utf8')) })
+assert.equal(mvAtlas.navigation.path, sourceManifest.navigationViewPath)
+assert.equal(mvAtlas.navigation.currentSha256, sha256(readFileSync(resolve(repoRoot, mvAtlas.navigation.path), 'utf8')))
+const precedingNavigation = readJson<{rootNodes: CompositionViewNode[]}>(mvAtlas.navigation.path)
+const quantumChapters = collectCompositionStructures(precedingNavigation.rootNodes, 'canonical-goal-ab636b78-6031-5a5b-afa2-9ffefbdd5dda')
+assert.equal(quantumChapters.length, 1)
+const quantumEntries = quantumChapters[0].children
+assert.deepEqual(quantumEntries.filter(node => node.kind === 'goalEntry' && node.goalId === MV_ENTANGLEMENT_ATLAS_GOAL_ID),
+  [{kind: 'goalEntry', goalId: MV_ENTANGLEMENT_ATLAS_GOAL_ID}])
+quantumChapters[0].children = quantumEntries.filter(node => node.kind !== 'goalEntry' || node.goalId !== MV_ENTANGLEMENT_ATLAS_GOAL_ID)
+assert.equal(sha256(`${JSON.stringify(precedingNavigation, null, 2)}\n`), mvAtlas.navigation.previousSha256,
+  'removing the one MV page must reproduce the prior navigation exactly')
 assert.deepEqual(w1VectorAtlas.previousSourceCounts, {
   total: forceAtlas.sourceViewCount, ordinary: forceAtlas.ordinarySourceViewCount, duration: forceAtlas.durationSourceViewCount,
 })
@@ -4463,7 +4521,7 @@ const h2PlaceReceipt = readJson<{
   predecessorPath: string; predecessorSha256: string
   views: Array<{
     path: string; viewId: string; previousSha256: string; currentSha256: string
-    removedExactReferences: H2Ref[]; addedExactReferences: H2Ref[]
+    removedExactReferences: H2Ref[]; addedExactReferences: H2Ref[]; admittedTargetGoalIds?: string[]
     reverseLineHunks: Array<{newStart: number; oldLines: string[]; newLines: string[]}>
   }>
 }>(h2PlaceReceiptPath)
@@ -4498,7 +4556,7 @@ const q1PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physic
 type HessenRelocationReceipt = {
   predecessorPath: string; predecessorSha256: string
   views: Array<{path: string; viewId: string; previousSha256: string; currentSha256: string
-    removedExactReferences: H2Ref[]; addedExactReferences: H2Ref[]
+    removedExactReferences: H2Ref[]; addedExactReferences: H2Ref[]; admittedTargetGoalIds?: string[]
     reverseLineHunks: Array<{newStart: number; oldLines: string[]; newLines: string[]}>}>
 }
 const q1PlaceReceipt = readJson<HessenRelocationReceipt>(q1PlaceReceiptPath)
@@ -4650,16 +4708,53 @@ const expectedCase7Views = new Set([
 ])
 assert.deepEqual(case7PlaceReceipt.views.map(row => row.path).sort(compareCodePoints),
   allPhysicsViewPaths.filter(path => expectedCase7Views.has(path.split('/').at(-1)!.replace(/\.view\.json$/u, ''))))
+const bellReviewPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-quantenlokalitaet-k428b-2026-12-10'
+const bellPlaceReceipt = readJson<HessenRelocationReceipt>(`${bellReviewPath}/reference-place-successor.actual.json`)
+assert.equal(bellPlaceReceipt.predecessorPath, case7PlaceReceiptPath)
+assert.equal(bellPlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, case7PlaceReceiptPath), 'utf8')))
+const bellRuntime = readJson<{views: Array<{filename: string; viewSha256: string; jointAssessment: boolean; mvGoalTaskAndDeck: boolean}>}>(
+  `${bellReviewPath}/kursangebot-und-bestand.actual.json`)
+assert.deepEqual(bellRuntime.views.map(row => row.filename).sort(compareCodePoints),
+  allPhysicsViewPaths.map(path => path.split('/').at(-1)!).sort(compareCodePoints))
+const bellRuntimeByFile = new Map(bellRuntime.views.map(row => [row.filename, row]))
+for (const path of allPhysicsViewPaths) {
+  assert.equal(sha256(readFileSync(resolve(repoRoot, path), 'utf8')), bellRuntimeByFile.get(path.split('/').at(-1)!)!.viewSha256, path)
+}
+const bellPriorRawByPath = new Map<string, string>()
+const jointTaskId = '528c6dca-bf5f-51c5-990e-ed3cd2c7d446'
+for (const row of bellPlaceReceipt.views) {
+  const priorSha = [case7PlaceReceipt, kk3aPlaceReceipt, k428PlaceReceipt, diodeTaskPlaceReceipt, k6PlaceReceipt, kkPlaceReceipt]
+    .map(receipt => receipt.views.find(item => item.path === row.path)?.currentSha256).find(Boolean) ?? kkPreviousSha(row.path)
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  const rolesBefore = collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById)
+  const rolesAfter = collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById)
+  const runtime = bellRuntimeByFile.get(row.path.split('/').at(-1)!)!
+  const mvTask = '82f9324b-dc65-5623-b7e7-828a1f91d4bc'
+  const mvGoal = 'dd725435-fcd1-5649-b1b2-ab93f23e032f'
+  const mvDeck = '39eb74b9-41fa-5980-87d9-aaf819d9fc8b'
+  const rawHessianTask = after.scope.jurisdiction === 'DE-HE' && after.scope.stage === 'SekII'
+  assert.equal(rolesAfter.targetGoalIds.has(jointTaskId), runtime.jointAssessment, row.path)
+  assert.equal(rolesAfter.targetGoalIds.has(mvTask), runtime.mvGoalTaskAndDeck || rawHessianTask, row.path)
+  for (const id of [mvGoal, mvDeck]) assert.equal(rolesAfter.targetGoalIds.has(id), runtime.mvGoalTaskAndDeck, row.path)
+  for (const id of row.admittedTargetGoalIds ?? []) {
+    assert([jointTaskId, mvTask, mvGoal, mvDeck].includes(id), id)
+    assert(!rolesBefore.targetGoalIds.has(id) && rolesAfter.targetGoalIds.delete(id), `${row.path}: ${id}`)
+  }
+  assert.deepEqual(rolesAfter, rolesBefore, row.path)
+  bellPriorRawByPath.set(row.path, priorRaw)
+}
+assert.equal(bellPriorRawByPath.size, 62)
+const bellPriorOrCurrentRaw = (path: string) => bellPriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
 const case7PriorRawByPath = new Map<string, string>()
 for (const row of case7PlaceReceipt.views) {
   const priorSha = [kk3aPlaceReceipt, k428PlaceReceipt, diodeTaskPlaceReceipt, k6PlaceReceipt, kkPlaceReceipt]
     .map(receipt => receipt.views.find(item => item.path === row.path)?.currentSha256).find(Boolean) ?? kkPreviousSha(row.path)
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  const {priorRaw, before, after} = replayHessenRelocation(row, bellPriorOrCurrentRaw(row.path), priorSha)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
   case7PriorRawByPath.set(row.path, priorRaw)
 }
-const case7PriorOrCurrentRaw = (path: string) => case7PriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
+const case7PriorOrCurrentRaw = (path: string) => case7PriorRawByPath.get(path) ?? bellPriorOrCurrentRaw(path)
 const kk3aPriorRawByPath = new Map<string, string>()
 const KK3A_ADMITTED_TASK_ID = '28c24066-77e9-5e41-8aee-5b6d4b67cb05'
 for (const row of kk3aPlaceReceipt.views as Array<HessenRelocationReceipt['views'][number] & {admittedTargetGoalIds?: string[]}>) {
@@ -4892,6 +4987,7 @@ assert.deepEqual(
   'the nationwide atlas contains all current ordinary targets; only the explicit preparation-only atom has no target page',
 )
 
+assert.equal(mvAtlas.canonicalNationalProfiles.length, 2)
 const canonicalProfileTargetIds = new Set<string>()
 for (const profilePath of [
   'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-gk.view.json',
@@ -4915,6 +5011,8 @@ for (const profilePath of [
       profileTargetIds.add(goalId)
     }
   })
+  assert.equal(profileTargetIds.has(MV_ENTANGLEMENT_ATLAS_GOAL_ID), false)
+  assertMvAtlasView(view.viewId, profileTargetIds, mvAtlas.canonicalNationalProfiles.find(row => row.viewId === view.viewId))
   assert.deepEqual(
     [...profileTargetIds].filter((goalId) => wellSplitGoalIds.has(goalId)).sort(compareCodePoints),
     (view.scope.courseProfile === 'GK' ? [wellEnergyId] : [wellEnergyId, wellProbabilityId])
@@ -5431,9 +5529,24 @@ assert.deepEqual(kk3aRoute.changedMetrics, [
 assert.equal(kk3aRoute.cause.goalId, '28c24066-77e9-5e41-8aee-5b6d4b67cb05')
 assert.deepEqual(rawGoalById.get(kk3aRoute.cause.goalId)?.tags, kk3aRoute.cause.tags)
 assert(kk3aRoute.cause.tags.includes('LK') && !kk3aRoute.cause.tags.includes('GK'))
-for (const [metric, value] of Object.entries(kk3aRoute.metricsAfter)) {
-  assert.equal(routeMetrics[metric], value, `Current lower-stage W1 route metric ${metric}`)
-}
+const bellMvRoutePath = 'curricula/DE/Gymnasium/quality/learning-units/physics-quantenlokalitaet-k428b-2026-12-10/physics-route-and-terminal.successor.actual.json'
+assert.equal(sha256(readFileSync(resolve(repoRoot, bellMvRoutePath), 'utf8')), '9d22e2f87ffc26cfc2233e012458e7bab5a5c414114ac514ef524fffbf6c4156')
+type BellMvRouteRule = { status: string; metrics: Record<string, number> }
+type BellMvSample = { cqr104: BellMvRouteRule; cqr203: BellMvRouteRule }
+const bellMvRoute = readJson<{
+  predecessor: EvidenceFile
+  goalIds: { bell: string; mv: string; mvUnderstanding: string; mvDeck: string; upperPracticeCluster: string }
+  samples: { baseline: BellMvSample; bell: BellMvSample; bellAndMv: BellMvSample }
+  controls: { bellAtFinalStep: { cqr203: BellMvRouteRule } }
+}>(bellMvRoutePath)
+assert.deepEqual(bellMvRoute.predecessor, { path: kk3aRoutePath, sha256: sha256(readFileSync(resolve(repoRoot, kk3aRoutePath), 'utf8')) })
+const bellMvSamples = bellMvRoute.samples
+assert.deepEqual(bellMvSamples.baseline.cqr104.metrics, kk3aRoute.metricsAfter)
+assert.deepEqual(bellMvSamples.bell.cqr104.metrics, {
+  ...kk3aRoute.metricsAfter, nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority: 13749,
+})
+assert.deepEqual(bellMvSamples.bellAndMv.cqr104, bellMvSamples.bell.cqr104)
+assert.deepEqual(routeMetrics, bellMvSamples.bellAndMv.cqr104.metrics)
 
 const w1VectorContexts = new Map(w1VectorMeasured.authorityContexts.map(row => [row.scope, row]))
 assert.equal(w1VectorContexts.size, 51)
@@ -5506,41 +5619,64 @@ for (const id of w1VectorRoute.learnerEffects.catalogGoalsRetained) assert(mathG
 
 const legacyRouteProfile = routeProfileDefinitions.find(profile => profile.profileId === 'canonical-physics-sek1')!
 const currentRouteProfile = createRouteProfiles(repoRoot).find(profile => profile.profileId === legacyRouteProfile.profileId)!
+const currentPhysics = rawLandscape as unknown as SkillLandscape
 {
-  // KK3 (a): the course tag of the own task alone moves the count. Measured with GK in place of LK in the tags of
-  // 28c24066 (in memory), the lane differs from the current catalog in exactly the recorded metric, by exactly the
-  // recorded values; the three edge changes of KK3 (a) move no count.
-  const cqr104 = (landscape: SkillLandscape) => evaluateRouteProfile(landscape, currentRouteProfile, applicabilityCompilation)
-    .rules.find(rule => rule.id === 'CQR-104')!.metrics ?? {}
+  const catalog = loadCurrentCurriculumCatalog(liveVerificationInputs, repoRoot)
+  const completeCatalog = requireCompleteCurrentCatalog(catalog.entries, catalog.sources).map(doc => doc as SkillLandscape)
+  const upperProfile = createRouteProfiles(repoRoot).find(profile => profile.profileId === 'canonical-physics-sek2')!
+  const ids = bellMvRoute.goalIds
+  function measure(landscape: SkillLandscape, id: 'CQR-104' | 'CQR-203', compilation = applicabilityCompilation): BellMvRouteRule {
+    const documents = completeCatalog.map(doc => doc.landscapeId === landscape.landscapeId ? landscape : doc)
+    const result = evaluateRouteProfile(landscape, id === 'CQR-203' ? upperProfile : currentRouteProfile, compilation, documents)
+    const rule = result.rules.find(row => row.id === id)!
+    return { status: rule.status, metrics: rule.metrics ?? {} }
+  }
+  function excludeFromJurisdictions(goalIds: string[]) {
+    const compilation = structuredClone(applicabilityCompilation)
+    const goals = compilation.reports.find(row => row.landscapeId === currentPhysics.landscapeId)!.goals
+    for (const id of goalIds) {
+      const row = goals.find(goal => goal.goalId === id)!
+      assert(row.compiledApplicability.jurisdiction?.length, id)
+      row.compiledApplicability = { jurisdiction: [] }
+    }
+    return compilation
+  }
+  function withoutTerminal(goalIds: string[]) {
+    const copy = structuredClone(currentPhysics)
+    const cluster = copy.goals.find(goal => goal.id === ids.upperPracticeCluster)!
+    for (const id of goalIds) assert(cluster.contains?.includes(id), id)
+    cluster.contains = cluster.contains!.filter(id => !goalIds.includes(id))
+    return copy
+  }
+  const withoutBell = excludeFromJurisdictions([ids.bell])
+  const withoutMv = excludeFromJurisdictions([ids.mvUnderstanding, ids.mv])
+  assert.deepEqual(measure(currentPhysics, 'CQR-104'), bellMvSamples.bellAndMv.cqr104)
+  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), bellMvSamples.baseline.cqr104)
+  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutMv), bellMvSamples.bell.cqr104)
+
+  // Replay the historical tag controls at their original counts with the new Bell task out of the route.
   const changedBetween = (before: Record<string, number>, after: Record<string, number>) => {
     assert.deepEqual(Object.keys(after).sort(compareCodePoints), Object.keys(before).sort(compareCodePoints))
     return Object.keys(after).filter(metric => after[metric] !== before[metric])
       .map(metric => ({ metric, before: before[metric], after: after[metric] }))
   }
-  const withoutOwnTask = structuredClone(rawLandscape) as unknown as SkillLandscape
+  const withoutOwnTask = structuredClone(currentPhysics)
   const ownTask = withoutOwnTask.goals.find(goal => goal.id === kk3aRoute.cause.goalId)!
   ownTask.tags = ownTask.tags!.map(tag => tag === 'LK' ? 'GK' : tag)
-  const measuredNow = cqr104(rawLandscape as unknown as SkillLandscape)
-  const measuredWithoutOwnTask = cqr104(withoutOwnTask)
-  assert.deepEqual(changedBetween(measuredWithoutOwnTask, measuredNow), kk3aRoute.changedMetrics)
-  // #428: the tag alone moves the count. Measured on the catalog before KK3 (a) with GK back in the tags of b585ff81
-  // (in memory), the lane differs in exactly the recorded metric, by exactly the recorded values.
+  const measuredWithoutOwnTask = measure(withoutOwnTask, 'CQR-104', withoutBell).metrics
+  assert.deepEqual(changedBetween(measuredWithoutOwnTask, bellMvSamples.baseline.cqr104.metrics), kk3aRoute.changedMetrics)
   const withGrundkurs = structuredClone(withoutOwnTask)
   const quantumTask = withGrundkurs.goals.find(goal => goal.id === k428Route.cause.goalId)!
   quantumTask.tags = [...k428Route.cause.tagsBefore]
-  const measuredWithGrundkurs = cqr104(withGrundkurs)
-  assert.deepEqual(changedBetween(measuredWithGrundkurs, measuredWithoutOwnTask), k428Route.changedMetrics)
+  assert.deepEqual(changedBetween(measure(withGrundkurs, 'CQR-104', withoutBell).metrics, measuredWithoutOwnTask),
+    k428Route.changedMetrics)
+
+  // Removing just the named terminal memberships isolates the two new released assessments.
+  assert.deepEqual(measure(currentPhysics, 'CQR-203'), bellMvSamples.bellAndMv.cqr203)
+  assert.deepEqual(measure(withoutTerminal([ids.mv]), 'CQR-203'), bellMvSamples.bell.cqr203)
+  assert.deepEqual(measure(withoutTerminal([ids.bell]), 'CQR-203'), bellMvRoute.controls.bellAtFinalStep.cqr203)
+  assert.deepEqual(measure(withoutTerminal([ids.bell, ids.mv]), 'CQR-203'), bellMvSamples.baseline.cqr203)
 }
-const currentPhysics = rawLandscape as unknown as SkillLandscape
-const currentSekIIProfile = createRouteProfiles(repoRoot).find(profile => profile.profileId === 'canonical-physics-sek2')!
-const currentTerminalRelease = evaluateRouteProfile(currentPhysics, currentSekIIProfile, applicabilityCompilation)
-  .rules.find(rule => rule.id === 'CQR-203')!
-assert.equal(currentTerminalRelease.status, 'pass', 'every active terminal assessment must carry reviewed whole-goal coverage')
-assert.equal(currentTerminalRelease.metrics?.releaseCoverageIncompleteExamData, 0)
-// K3 in the upper-stage practice cluster adds one reviewed terminal to the 110 after the E.1 retirement, and the own
-// Leistungskurs task 28c24066 of KK3 (a) one more.
-assert.equal(currentTerminalRelease.metrics?.releasedCoverageCompleteExamData, 112)
-assert.equal(currentTerminalRelease.metrics?.terminalAutonomyGoals, currentTerminalRelease.metrics?.releasedCoverageCompleteExamData)
 
 const legacySelectedGoalIds = currentPhysics.goals.filter(legacyRouteProfile.goalSelector).map(goal => goal.id)
 const currentSelectedGoalIds = currentPhysics.goals.filter(currentRouteProfile.goalSelector).map(goal => goal.id)

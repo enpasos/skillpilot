@@ -4,6 +4,9 @@
 import re
 
 
+MV_ENTANGLEMENT_ASSESSMENT = "82f9324b-dc65-5623-b7e7-828a1f91d4bc"
+
+
 def course_seeds(selected, goals, scope):
     """The native course filter restricts seeds, never their prerequisite closure."""
     profile = scope.get("courseProfile")
@@ -11,6 +14,10 @@ def course_seeds(selected, goals, scope):
         return set(selected)
     def applies(atom):
         goal = goals[atom]
+        # A shared Q4 collection can contain the regional assessment in its raw
+        # subtree. Only its admitted MV course can demand a learning place for it.
+        if atom == MV_ENTANGLEMENT_ASSESSMENT and scope.get("jurisdiction") not in goal["applicability"]["jurisdiction"]:
+            return False
         tags = goal.get("tags", [])
         if not tags or profile in tags:
             return True
