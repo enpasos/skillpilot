@@ -1,5 +1,7 @@
 # Stufen als Planeinheiten: Übergabe an die Fachprüfung, 15. November 2026
 
+**Anschluss an die Einheitenplanung vom 11. Dezember 2026.** Die Übergabe beschreibt den Auftrag für die Stufenpläne. Für die Frage, welche Ziele in Mathematik und Physik an einem Stück lernbar sind, führt das [Dossier zum Lernfluss](canonical-math-physics-learning-flow-dossier-2026-12-11.md#module) die Arbeit mit konkreten Gegenproben fort. Die Ergebnisse zu K1–K13 und F1–F7 stehen im [Lieferstand](stage-plan-management-summary.md).
+
 **Stand: 15. November 2026.** Dieses Dokument übergibt den ersten Schritt der
 Einführung von Einheiten, die Stufen als Planeinheiten, an die Fachprüfung für
 Mathematik und Physik. Es beschreibt den Iststand, den Zielzustand des Modells,
