@@ -129,7 +129,9 @@ When a terminal Recall write activates an ordinary atomic successor goal with an
 
 The value `consentRequired: false` avoids a second confirmation. When the learner has agreed to continue beyond the card check, the ChatClient invokes `continuation.toolCall` for `render_skillpilot_goal_visualization` exactly once as its next action and starts teaching the active successor in the same turn. If the learner agrees only to finish and pause, the image waits until later resumption with fresh context.
 
-The client copies the name, `goalId` and `expectedStateVersion` unchanged from the continuation and adds only the current `learningSessionId`. The receipt omits that session capability. The client never derives image arguments from `goalVisualization`, `nextAllowedTools` or other metadata and never reloads context to obtain them. If rendering fails or the host omits the component, full text instruction follows without a retry. Only the renderer binds the image UI.
+The client copies the tool name and the server-supplied values of `goalId` and `expectedStateVersion` unchanged from `continuation.toolCall`. It adds only the current session’s unchanged `learningSessionId`. The global session gate requires that identifier here too. The client takes it from the session because the Recall receipt does not mirror it for privacy reasons.
+
+The client never derives image arguments from `goalVisualization`, `nextAllowedTools` or other metadata. It does not reload context. If rendering fails or the host omits the component, the client continues with the full text without retrying. The Recall write has no UI binding. Only the renderer binds the image UI.
 
 ### Choice, errors, privacy, anti-patterns, and 11-point gate {#sec:coach-boundary-acceptance}
 

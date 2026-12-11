@@ -129,7 +129,9 @@ Aktiviert ein terminaler Recall-Write ein gewöhnliches atomares Folgeziel mit a
 
 Die Angabe `consentRequired: false` erspart eine zweite Nachfrage. Hat die Person dem Weiterlernen nach dem Kartenabruf zugestimmt, ruft der ChatClient als nächsten Schritt genau einmal `continuation.toolCall` für `render_skillpilot_goal_visualization` auf und beginnt danach im selben Zug mit dem aktiven Folgeziel. Bei Zustimmung nur zum Abschluss mit Pause wartet die Anzeige bis zur späteren Fortsetzung mit frischem Kontext.
 
-Der Client übernimmt Name, `goalId` und `expectedStateVersion` unverändert aus der Fortsetzung und ergänzt nur die aktuelle `learningSessionId`. Das Receipt enthält diese Sitzungskennung nicht. Der Client leitet keine Bildargumente aus `goalVisualization`, `nextAllowedTools` oder sonstigen Metadaten ab und lädt dafür keinen neuen Kontext. Scheitert die Anzeige oder lässt der Host die Komponente weg, folgt der vollständige Text ohne erneuten Aufruf. Nur der Renderer bindet die Bildoberfläche.
+Der Client übernimmt den Werkzeugnamen und die serverseitig gesetzten Werte für `goalId` und `expectedStateVersion` unverändert aus `continuation.toolCall`. Er ergänzt nur die unveränderte `learningSessionId` der laufenden Sitzung. Das globale Session-Gate verlangt diese Kennung auch hier. Sie kommt aus der Sitzung, weil das Recall-Receipt sie aus Datenschutzgründen nicht zurückspiegelt.
+
+Der Client leitet keine Bildargumente aus `goalVisualization`, `nextAllowedTools` oder anderen Metadaten ab. Er ruft den Context nicht erneut ab. Scheitert die Anzeige oder lässt der Host die Komponente weg, folgt der vollständige Text ohne zweiten Aufruf. Der Recall-Write hat keine UI-Bindung. Nur der Renderer bindet die Bildoberfläche.
 
 ### Auswahl, Fehler, Datenschutz, Anti-Patterns und 11-Punkte-Abnahme {#sec:coach-boundary-acceptance}
 
