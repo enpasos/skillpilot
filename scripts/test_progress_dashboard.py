@@ -949,6 +949,32 @@ class LearningFlow(unittest.TestCase):
         self.blobs["pr:" + flow.FROZEN] = b'{"scoredPhysicsPayloads":[]}'
         self.assertEqual(self.measure()["preview"]["physics"], [])
 
+    def test_order_uses_direct_requirements_and_stated_precedence_only(self):
+        plan = r"""
+| `MM01` | Stufe | Titel | 3 | 3 | — | `MA1.01`, `MA1.02`, `MA1.03` |
+| `MM02` | Stufe | Titel | 1 | 1 | `MM01` | `MA2.01` |
+| `MM03` | Stufe | Titel | 1 | 1 | `MM02` | `MA3.01` |
+| `MM04` | Stufe | Titel | 1 | 1 | — | `MA4.01` |
+| `MA1.01` | `MM01` | A | 1 | — | — | `aaaaaaaa` |
+| `MA1.02` | `MM01` | B | 1 | `MA1.01` | — | `bbbbbbbb` |
+| `MA1.03` | `MM01` | C | 1 | `MA1.02` | — | `cccccccc` |
+| `MA2.01` | `MM02` | D | 1 | — | — | `dddddddd` |
+| `MA3.01` | `MM03` | E \|ψ\|² | 1 | — | — | `eeeeeeee` |
+| `MA4.01` | `MM04` | F | 1 | — | — | `ffffffff` |
+"""
+        goals = {letter * 8: {} for letter in "abcdef"}
+        goals["aaaaaaaa"]["requires"] = ["cccccccc", "eeeeeeee", "ffffffff"]
+        goals["dddddddd"]["requires"] = ["bbbbbbbb"]
+        order = flow.order_index(plan)
+        self.assertEqual(flow.later_requirements(order, goals), [
+            ["MA1.01", "aaaaaaaa", "MA1.03", "cccccccc"],
+            ["MA1.01", "aaaaaaaa", "MA3.01", "eeeeeeee"],
+        ])
+        goals["aaaaaaaa"]["requires"] = ["ffffffff"]  # modules with no stated order
+        self.assertEqual(flow.later_requirements(order, goals), [])
+        with self.assertRaises(ValueError):
+            flow.order_index(plan.replace("`ffffffff`", "`aaaaaaaa`"))
+
     def test_missing_equal_or_merged_branch_has_no_preview(self):
         self.blobs["main:pilot/README.md"] = b"Newer main report"
         for head, merged in ((None, False), ("main", False), ("pr", True)):

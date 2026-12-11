@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 from collections import Counter
+from graphlib import TopologicalSorter
 
 GYM = "curricula/DE/Gymnasium"
 CHAT = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest"
@@ -43,6 +44,56 @@ def dossier(text):
         "transitions": len(transitions), "pairs": [ids for ids in transitions if len(ids) == 2],
         "merges": len(merges), "candidates": sorted({goal for row in merges for goal in row}),
     }
+
+
+def order_index(text):
+    """Expand only stated precedence. Parallel branches do not acquire an order from table positions."""
+    modules, units, before, placements = {}, {}, {}, {}
+    for line in text.splitlines():
+        # Escaped bars occur inside formulas, e.g. the probability density in MA4.06.
+        cells = re.split(r"(?<!\\)\|", line)[1:-1]
+        if len(cells) != 7:
+            continue
+        key = cells[0].strip(" `")
+        if re.fullmatch(r"[MP]M\d+", key):
+            modules[key] = set(re.findall(r"[MP]M\d+", cells[5]))
+        elif re.fullmatch(r"[MS]A?\d+\.\d+[a-z]?", key):
+            units[key] = re.search(r"[MP]M\d+", cells[1])[0]
+            before[key] = set(re.findall(r"[MS]A?\d+\.\d+[a-z]?", cells[4]))
+            for goal in SHORT_ID.findall(cells[6]):
+                if placements.setdefault(goal, key) != key:
+                    raise ValueError(f"{goal} ist mehreren Einheiten zugewiesen.")
+
+    def ancestors(graph):
+        result = {}
+        for node in TopologicalSorter(graph).static_order():
+            result[node] = set(graph[node])
+            for parent in graph[node]:
+                result[node].update(result[parent])
+        return result
+
+    # Across units in different modules the ordering of their parent modules is decisive.
+    for key in before:
+        before[key] = {other for other in before[key] if units[other] == units[key]}
+    return placements, units, ancestors(before), ancestors(modules)
+
+
+def later_requirements(order, goals):
+    """Look up direct requirements of mapped goals in the same subject. Keep the concrete witnesses."""
+    placements, units, earlier_units, earlier_modules = order
+    conflicts = []
+    for key, goal in goals.items():
+        current = placements.get(key[:8])
+        if not current:
+            continue
+        for ref in goal.get("requires", []):
+            required = ref.split(":")[-1]
+            other = placements.get(required[:8])
+            if required not in goals or not other or other == current:
+                continue
+            if current in earlier_units[other] or units[current] in earlier_modules[units[other]]:
+                conflicts.append([current, key[:8], other, required[:8]])
+    return sorted(conflicts)
 
 
 def exercises(text, case):
@@ -115,7 +166,7 @@ def pathways(pairs, goals):
     return dict(result)
 
 
-def snapshot(plan, scope, sha, read, git):
+def snapshot(plan, scope, order, sha, read, git):
     def raw(path):
         return read(f"{sha}:{path}")
 
@@ -144,8 +195,12 @@ def snapshot(plan, scope, sha, read, git):
     for subject in scope["subjects"]:
         files = git("ls-tree", "-r", "--name-only", sha, "--", f"{GYM}/composition-views/{subject}/")
         views[subject] = dict(Counter(re.findall(r"/de-([a-z]{2})-[^/]+\.view\.json$", files.decode(), re.M)))
+    later = {"mathematik": later_requirements(order, math), "physik": later_requirements(order, physics)}
+    cited = {row[i] for rows in later.values() for row in rows for i in (1, 3)}
     return {
         "sha": sha, "cases": cases, "chat": chat, "math": check_math(record, math), "physics": revisions,
+        "later": later, "titles": {key[:8]: goal["title"] for subject in (physics, math)
+                                   for key, goal in subject.items() if key[:8] in cited},
         "paths": pathways(scope["pairs"], physics),
         "existing": len({key[:8] for key in math} & set(scope["candidates"])), "views": views,
         "hasReport": bool(raw(f"{pilot}/README.md")),
@@ -164,7 +219,8 @@ def learning_flow(config, main, git, objects):
         else:
             raise ValueError("Fassung 1.6 fehlt im lokalen Git-Verlauf. Bitte PR #462 oder main abrufen.")
         scope = dossier(text.decode())
-        baseline = snapshot(config, scope, main, reader.read, git)
+        order = order_index(text.decode())
+        baseline = snapshot(config, scope, order, main, reader.read, git)
         result = {"scope": scope, "main": baseline, "preview": None, "plan": config}
         try:
             head = git("rev-parse", "--verify", "--quiet", config["branch"] + "^{commit}").decode().strip()
@@ -177,7 +233,7 @@ def learning_flow(config, main, git, objects):
         except subprocess.CalledProcessError as error:
             if error.returncode != 1:
                 raise
-            preview = snapshot(config, scope, head, reader.read, git)
+            preview = snapshot(config, scope, order, head, reader.read, git)
             if any(value != baseline[key] for key, value in preview.items() if key != "sha"):
                 result["preview"] = preview
         return result
