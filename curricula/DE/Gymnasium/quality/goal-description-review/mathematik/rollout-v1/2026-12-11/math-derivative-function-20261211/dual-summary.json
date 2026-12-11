@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:ecfe57377e37818949d23b0d5249dba19c76499e62f85040cee3bdea546e4110",
+  "reviewInputFingerprint": "sha256:9709bb019feaaae47dc1bdd3a8fe952f0b5670ff7c28b674017b87ac6d37b0b6",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "math-derivative-function-20261211-a",
+      "roundId": "math-derivative-function-20261211-first-pass-a",
+      "independenceGroupId": "math-derivative-function-20261211-independent-a",
+      "runIds": [
+        "math-derivative-function-20261211-first-pass-a-codex"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-derivative-function-20261211-b",
+      "roundId": "math-derivative-function-20261211-first-pass-b",
+      "independenceGroupId": "math-derivative-function-20261211-independent-b",
+      "runIds": [
+        "math-derivative-function-20261211-first-pass-b-codex"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI::GPT-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+      "firstRecordId": "math-derivative-function-20261211-first-pass-a-codex.01acfcc8-7204-5c22-8774-13f6383f4fd4",
+      "secondRecordId": "math-derivative-function-20261211-first-pass-b-codex.01acfcc8-7204-5c22-8774-13f6383f4fd4",
+      "firstRunId": "math-derivative-function-20261211-first-pass-a-codex",
+      "secondRunId": "math-derivative-function-20261211-first-pass-b-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

@@ -393,3 +393,4 @@ Entfernte Karten bleiben im Card-Ledger als negative Entscheidung erhalten. Sie 
 ## Blocking Issues
 
 Keine.
+
