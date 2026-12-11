@@ -3,245 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkillPilot · Fortschritt</title>
+<title>SkillPilot · Lernfluss Mathematik und Physik</title>
 <style>
-:root {
-  color-scheme: light;
-  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
-  --ring: rgba(11, 11, 11, .10); --series: #257de0; --track: #cce3fd; --good: #0aac23; --good-ink: #006c10;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --grid: #303030; --axis: #474747;
-    --ring: rgba(255, 255, 255, .10); --series: #338ced; --track: #0e3d7e; --good: #0aac23; --good-ink: #53c556;
-  }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
-main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
-h1 { font-size: 24px; line-height: 1.25; margin: 0 0 4px; }
-h2 { font-size: 18px; line-height: 1.3; margin: 0; }
-h3 { font-size: 15px; margin: 0; }
-p { margin: 0; }
-.muted { color: var(--ink-2); }
-.small { font-size: 13px; }
-.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 16px; }
-section { margin-top: 32px; }
-section > h2 { margin-bottom: 12px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 20px; }
-.tile .figure { font-size: 21px; font-weight: 600; line-height: 1.3; margin: 2px 0 8px; white-space: normal; }
-.meter { display: block; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
-.meter > i { display: block; height: 100%; background: var(--series); border-radius: 4px; }
-.meter.done > i { background: var(--good); }
-.phase { padding: 0; margin-bottom: 12px; overflow: hidden; }
-.phase > summary, .task > summary { list-style: none; cursor: pointer; }
-summary::-webkit-details-marker { display: none; }
-summary:focus-visible, button:focus-visible { outline: 2px solid var(--series); outline-offset: -2px; border-radius: 10px; }
-.phase > summary { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(90px, 160px) 48px 220px; gap: 12px; align-items: center; padding: 14px 16px; }
-.phase .note { padding: 0 16px 12px 48px; }
-.task { border-top: 1px solid var(--grid); }
-.task > summary { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(90px, 160px) 48px 220px; gap: 12px; align-items: center; padding: 9px 16px; }
-.task > summary:hover, .phase > summary:hover { background: var(--page); }
-.eta { text-align: right; }
-.check { width: 18px; height: 18px; display: block; }
-.steps { padding: 4px 16px 14px 48px; overflow-x: auto; }
-#paces { min-width: 720px; }
-table { border-collapse: collapse; width: 100%; }
-th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 13px; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--axis); }
-td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--grid); vertical-align: middle; }
-tr:last-child td { border-bottom: 0; }
-th.r, td.r { text-align: right; }
-td .meter { width: 110px; }
-td:first-child { white-space: nowrap; }
-.named { display: inline-flex; gap: 8px; align-items: center; }
-.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-figure { margin: 0; }
-figcaption { margin-bottom: 6px; }
-svg.chart { display: block; width: 100%; height: 108px; touch-action: none; }
-svg text { fill: var(--ink-2); font: 11px system-ui, "Segoe UI", sans-serif; }
-.tip { position: fixed; z-index: 5; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; padding: 5px 8px; font-size: 13px; box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
-.banner { margin-top: 16px; border-left: 4px solid #fbb315; }
-#back { margin-bottom: 8px; }
-#back a { color: var(--series); text-decoration: none; }
-#back a:hover { text-decoration: underline; }
-[hidden] { display: none !important; }
-@media (max-width: 760px) {
-  .phase > summary, .task > summary { grid-template-columns: 20px minmax(0, 1fr) 48px; }
-  .phase > summary .meter, .task > summary .meter { grid-column: 2 / -1; grid-row: 2; }
-  .phase > summary .eta, .task > summary .eta { grid-column: 2 / -1; text-align: left; }
-  .steps, .phase .note { padding-left: 16px; }
+:root{color-scheme:light;--bg:#f4f6f7;--card:#fff;--ink:#172b3b;--muted:#526478;--line:#dce4e8;--main:#006759;--main-bg:#e1f4ee;--pr:#4d48a4;--pr-bg:#edecff;--note:#794300;--warn:#fff3d8;--soft:#f4f7f9}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#101821;--card:#192532;--ink:#edf5fc;--muted:#b3c5d5;--line:#304256;--main:#83e5c7;--main-bg:#143d39;--pr:#bcb9ff;--pr-bg:#322f58;--note:#ffd796;--warn:#453114;--soft:#202f40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,93%);margin:0 auto;padding:30px 0 42px}
+header,.row,.refs,.refs span,nav,summary,.stats,.case,footer{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:24px}
+.logo{font-size:17px;font-weight:780;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.logo:before{content:"";width:23px;height:23px;border-radius:7px;background:linear-gradient(135deg,#0d9180 0 43%,transparent 43% 55%,#6667d6 55%)}
+nav,.refs{flex-wrap:wrap}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted)}
+a:hover{color:var(--pr);text-decoration-color:currentColor}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--pr);outline-offset:3px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.1px;line-height:1.2}
+h2{font-size:19px;letter-spacing:-.45px}
+p{margin-top:7px}
+small,.small,nav,footer{font-size:13px;color:var(--muted)}
+.eyebrow{color:var(--main);font-size:12px;letter-spacing:1.5px;font-weight:760;text-transform:uppercase;margin-bottom:6px}
+.refs span,.badge{padding:5px 10px;border-radius:7px;font-size:13px;font-weight:640;gap:7px;background:var(--soft);color:var(--muted)}
+.main,.refs .main{background:var(--main-bg);color:var(--main)}
+.pr,.refs .pr{background:var(--pr-bg);color:var(--pr)}
+#when{margin-top:10px}
+#error:not(:empty),.caution{color:var(--note);background:var(--warn);padding:11px 15px;border-radius:9px;margin-top:16px;overflow-wrap:anywhere}
+.stats{align-items:stretch;gap:12px;margin:22px 0 28px}
+.metric,details{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.metric{flex:1;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+.metric b{font-size:32px;line-height:1.3;letter-spacing:-.9px;color:var(--main)}
+.metric b small{font-size:18px;font-weight:500;letter-spacing:0}
+.metric .badge{align-self:start;padding:3px 7px}
+.metric .small{font-weight:550}
+#jump{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 16px}
+#jump a{text-decoration:none;border-top:4px solid var(--line);padding:6px 0;font-size:13px;font-weight:600;color:var(--muted)}
+#jump a[aria-current],#jump a:hover{color:var(--main);border-color:var(--main)}
+details{scroll-margin:20px}
+@media(max-width:720px){#jump{grid-template-columns:repeat(3,1fr)}}
+#phases{margin-top:12px}
+details{margin-top:9px}
+summary{cursor:pointer;list-style:none;padding:17px 20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";border-bottom:2px solid var(--muted);border-right:2px solid var(--muted);width:7px;height:7px;transform:rotate(45deg);margin:0 3px 3px 5px}
+details[open] summary:after{transform:rotate(225deg);margin:4px 3px 0 5px}
+.summary{flex:1}
+.summary strong{font-size:16px}
+.summary small,.case small{display:block;margin-top:2px}
+.num{display:grid;place-items:center;align-self:start;min-width:36px;height:36px;background:var(--soft);font-size:16px;font-weight:730;border-radius:11px}
+details[open] .num{background:var(--main-bg);color:var(--main)}
+.body{border-top:1px solid var(--line);padding:15px 20px 19px}
+.body p{max-width:90ch}
+.case{padding:10px 0;border-bottom:1px solid var(--line)}
+.case:first-child{padding-top:0}
+.case>div{flex:1}
+.case>strong{font-size:15px;min-width:22px;color:var(--muted)}
+.case a{font-weight:600}
+.case .badge{white-space:nowrap}
+.caution{font-size:14px}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:13px}
+footer{margin-top:20px;align-items:start}
+footer p{max-width:83ch}
+table{width:100%;margin-top:12px;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:6px}
+th:first-child,td:first-child{text-align:left}
+@media(max-width:800px){.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:13px}.refs{gap:7px}.stats{gap:8px}.refs span{font-size:12px}}
+@media(max-width:620px){
+body{font-size:14px}main{padding-top:16px}header{margin-bottom:17px}nav{gap:12px}.stats{margin:16px 0 20px}.metric b{font-size:26px}
+summary{display:grid;grid-template-columns:30px 1fr 10px;gap:7px 10px;padding:13px}.num{min-width:30px;height:30px}.summary strong{font-size:15px}
+summary:after{grid-column:3;grid-row:1;margin-left:0}summary .badge{grid-column:2;justify-self:start}
+.body{padding:12px}.case{display:grid;grid-template-columns:20px 1fr 1fr;gap:7px}.case>div{grid-column:2/4}.case>.main{grid-column:2}.case .badge{padding:4px 6px;font-size:12px;text-align:center}.badge{font-size:12px}
+th,td{font-size:12px;padding:5px 3px}
 }
 </style>
 </head>
 <body>
 <main>
-  <p class="small" id="back" hidden><a href="/workbench">← Workbench</a></p>
-  <h1>Fortschritt zur neuen Form</h1>
-  <p class="muted small" id="state">Die erste Messung läuft. Das dauert etwa eine halbe Minute.</p>
-  <div class="card banner small" id="error" hidden></div>
-  <div id="content" hidden>
-    <div class="tiles" id="tiles"></div>
-    <section>
-      <h2>Aufgaben</h2>
-      <p class="small muted" style="margin:-6px 0 12px; max-width:80ch">
-        Die Termine gelten, wenn an allen Arbeitsarten weitergearbeitet wird. Ruht eine Art, verschiebt sich ihr Termin
-        mit jedem Tag. Ein Klick auf eine Aufgabe zeigt ihre Arbeitsschritte.
-      </p>
-      <div id="phases"></div>
-    </section>
-    <section>
-      <h2>Verlauf über alle Fächer und Länder</h2>
-      <div class="charts" id="charts"></div>
-    </section>
-    <section>
-      <h2>Gemessenes Tempo</h2>
-      <div class="card" style="overflow-x:auto"><table id="paces"></table></div>
-      <p class="small muted" style="margin-top:8px; max-width:72ch">
-        Der frühe Termin rechnet mit dem Tempo an Arbeitstagen, der späte mit allen Tagen seit dem ersten Fortschritt,
-        also einschließlich Pausen. Arbeitsarten laufen nebeneinander, Aufgaben einer Art in der gezeigten Reihenfolge.
-        Gezählt werden das Gymnasium und der Kurs Lineare Algebra, weil er als einziger Kurs die neue Form schon ganz hat.
-        Ohne gemessenes Tempo gibt es keinen Termin. Ein Tempo trägt außerdem nur so weit, wie gemessen wurde:
-        Hochgerechnet wird höchstens das <span id="reach">Zehn</span>fache der Menge, an der es gemessen ist; dahinter steht
-        „noch nicht abschätzbar“. Menschliche Abnahmen sind nicht enthalten.
-      </p>
-    </section>
-  </div>
+<header><div class="logo">SkillPilot</div><nav id="sources"></nav></header>
+<div class="eyebrow">Gymnasium · Lernfluss</div>
+<div class="row"><h1>Mathematik und Physik</h1><div id="refs" class="refs"></div></div>
+<p class="small" id="when" role="status">Die Git-Stände werden eingelesen …</p>
+<p id="error" role="alert"></p>
+<section id="content" hidden>
+<div id="stats" class="stats"></div>
+<div class="row"><h2>Die sechs Phasen</h2></div>
+<nav id="jump" aria-label="Direkt zur Phase"></nav>
+<div id="phases"></div>
+<footer>
+<p>Die Messung liest Dateien aus Git. Der Entwurf bestimmt den Umfang. Eine Prüfung kann auch ergeben, dass der bisherige Lernweg bleibt. Eine belastbare Gesamtquote oder ein Endtermin lässt sich daraus noch nicht ableiten.</p>
+<p id="refresh"></p>
+</footer>
+</section>
 </main>
-<div class="tip" id="tip" hidden></div>
 <script>
 let data = /*DATA*/null
 const $ = id => document.getElementById(id)
-const escape = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
-const day = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short', timeZone: 'Europe/Berlin' })
-const dayYear = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Berlin' })
-const clock = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })
-const number = (value, digits = 0) => value.toLocaleString('de-DE', { maximumFractionDigits: digits })
-const percent = share => `${share >= 1 ? 100 : Math.min(99, Math.round(share * 100))} %`
-const date = seconds => new Date(seconds * 1000)
-
-function etaText(item) {
-  if (item.finished || item.open === 0) return 'erledigt'
-  if (item.atOnce) return 'mit einem Paket'
-  // A date that leaves part of the open work out is a lower bound and says so.
-  const least = item.unknown?.length ? 'frühestens ' : ''
-  if (item.eta) {
-    const [early, late] = [date(item.eta.early), date(item.eta.late)]
-    const first = early.getFullYear() === late.getFullYear() ? day : dayYear
-    return least + (day.format(early) === day.format(late) && first === day ? dayYear.format(late) : `${first.format(early)} – ${dayYear.format(late)}`)
+const repo = 'https://github.com/enpasos/skillpilot'
+const link = (path, title) => `<a target="_blank" rel="noopener noreferrer" href="${repo}/${path}">${title}</a>`
+const commit = s => link('commit/' + s.sha, s.sha.slice(0,8))
+const size = items => Object.values(items).reduce((a,b) => a+b, 0)
+const tasks = s => Object.values(s.cases).flat().length
+const cases = s => Object.values(s.cases).filter(list => list.length).length
+const stamp = t => new Date(t*1000).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})
+const lands = {bw:'Baden-Württemberg',by:'Bayern',be:'Berlin',bb:'Brandenburg',hb:'Bremen',hh:'Hamburg',he:'Hessen',mv:'Mecklenburg-Vorpommern',ni:'Niedersachsen',nw:'Nordrhein-Westfalen',rp:'Rheinland-Pfalz',sl:'Saarland',sn:'Sachsen',st:'Sachsen-Anhalt',sh:'Schleswig-Holstein',th:'Thüringen'}
+function render() {
+  const {main:m, preview:p, scope:s, plan, generated, fetched} = data
+  const latest = p || m
+  const stageNames = ['Lernwege','Ziele','Einheiten','Kurse','Lernstände','Einführung']
+  $('jump').innerHTML = stageNames.map((name,i)=>`<a href="#phase-${i}">${i} · ${name}</a>`).join('')
+  const pr = '#' + plan.pull
+  const prName = 'PR ' + pr
+  const doc = 'blob/' + plan.dossierCommit + '/' + plan.dossier
+  const report = 'blob/' + latest.sha + '/' + plan.pilot
+  const summary = 'blob/' + latest.sha + '/docs/dev/stage-plan-management-summary.md'
+  const {mathematik:math, physik:physics} = s.subjects
+  $('sources').innerHTML = [link(doc,'Dossier 1.6'),link(summary,'Lieferstand'),link('pull/'+plan.pull+'/checks',prName+' · CI ↗')].join('')
+  $('refs').innerHTML = `<span class="main">main ${commit(m)}</span>` +
+    (p ? `<span class="pr">Vorschau ${pr} ${commit(p)}</span>` : '')
+  $('when').textContent = (fetched ? 'main abgerufen am ' + stamp(fetched) : 'Lokaler Stand von main · Messung vom ' + stamp(generated)) +
+    (p ? (data.previewFetched ? ' · PR gleichzeitig abgerufen' : ' · Lokale PR-Vorschau') + ' · Die Vorschau zählt separat.' : ' · Keine abweichende PR-Vorschau verfügbar.')
+  function metric(label, count, total='') {
+    return `<div class="metric"><div class="small">${label}</div><b>${count(m)}${total ? ' <small>/ '+total+'</small>' : ''}</b>
+      ${p ? `<span class="badge pr">${prName} · ${count(p)}</span>` : ''}</div>`
   }
-  if (item.waits) return 'noch nicht abschätzbar'  // a phase behind one that carries no date
-  if (item.days) return `${least}${number(Math.ceil(item.days.early))}–${number(Math.ceil(item.days.late))} Tage ab Beginn`
-  return item.kind && !item.beyond ? 'noch kein Tempo' : 'noch nicht abschätzbar'  // only a single step knows which of the two
-}
-// Why a step has no date although its kind of work has a pace: the pace was measured on too little to carry that far.
-const beyond = row => row.beyond ? `Gemessen sind bisher ${number(row.beyond.measured)} ${data.kinds[row.kind].unit}, offen sind bis hierher ${number(row.beyond.ahead)}. Eine Hochrechnung reicht höchstens ${number(data.reach)}-mal so weit wie die Messung.` : ''
-const names = kinds => kinds.map(kind => data.kinds[kind].label).join(', ')
-const without = item => item.unknown?.length && (item.eta || item.days) && !item.waits ? `ohne ${names(item.unknown)}: dafür trägt die Messung noch keinen Termin` : ''
-const check = done => done
-  ? '<svg class="check" viewBox="0 0 18 18" role="img" aria-label="erledigt"><rect width="18" height="18" rx="4" fill="var(--good)"/><path d="M4.5 9.4l3 3 6-6.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-  : '<svg class="check" viewBox="0 0 18 18" role="img" aria-label="offen"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="var(--axis)" stroke-width="1.6"/></svg>'
-const meter = share => `<span class="meter${share >= 1 ? ' done' : ''}" role="img" aria-label="${percent(share)}"><i style="width:${Math.max(0, Math.min(100, share * 100))}%"></i></span>`
-const head = item => `${check(item.finished)}<span>${escape(item.label)}</span>${meter(item.share)}<span class="num r">${percent(item.share)}</span><span class="eta num small" title="${escape(without(item))}">${etaText(item)}${without(item) ? '*' : ''}</span>`
-
-function stepsTable(task) {
-  if (!task.rows.length) return '<p class="small muted">Hier gibt es noch nichts zu zählen.</p>'
-  return `<table><thead><tr><th>Arbeitsschritt</th><th></th><th class="r">Stand</th><th class="r">letzte 7 Tage</th><th class="r">Termin</th></tr></thead><tbody>${task.rows.map(row => `
-    <tr title="${escape(data.kinds[row.kind].help)}"><td><span class="named">${check(row.open === 0)}${escape(data.kinds[row.kind].label)}</span></td><td>${meter(row.done / row.total)}</td>
-    <td class="r num">${number(row.done)} von ${number(row.total)}${row.notApplicable ? ` <span class="muted small">(${number(row.notApplicable)} nicht zutreffend)</span>` : ''}</td><td class="r num">${row.week > 0 ? '+' : ''}${row.week ? number(row.week) : '–'}</td><td class="r num" title="${escape(beyond(row))}">${etaText(row)}</td></tr>`).join('')}</tbody></table>`
-}
-
-function tiles() {
-  const rows = data.phases.flatMap(phase => phase.tasks.flatMap(task => task.rows))
-  const started = data.phases
-  const week = Object.keys(data.kinds).map(kind => [kind, started.flatMap(p => p.tasks).flatMap(t => t.rows).filter(r => r.kind === kind).reduce((sum, r) => sum + r.week, 0)])
-    .filter(([, value]) => value > 0).sort((a, b) => b[1] - a[1]).slice(0, 3)
-  $('tiles').innerHTML = started.map(phase => `<div class="card tile"><p class="muted small">${escape(phase.label)}</p>
-    <p class="figure num">${etaText(phase)}</p>${meter(phase.share)}<p class="small muted" style="margin-top:8px">${percent(phase.share)} erledigt${without(phase) ? `, Termin ${escape(without(phase))}` : ''}</p></div>`).join('') +
-    `<div class="card tile"><p class="muted small">Abgehakte Arbeitsschritte</p><p class="figure num">${number(rows.filter(r => r.open === 0).length)} von ${number(rows.length)}</p>
-    <p class="small muted">über alle Fächer und Länder</p></div>
-    <div class="card tile"><p class="muted small">In den letzten 7 Tagen</p>${week.map(([kind, value]) => `<p><strong class="num">+${number(value)}</strong> ${escape(data.kinds[kind].label)}</p>`).join('') || '<p>kein Fortschritt</p>'}</div>`
-}
-
-function phases() {
-  const open = new Set([...document.querySelectorAll('details[open]')].map(element => element.dataset.id))
-  const first = !document.querySelector('details')
-  $('phases').innerHTML = data.phases.map((phase, index) => `<details class="card phase" data-id="${phase.id}" ${open.has(phase.id) || first && index === 0 ? 'open' : ''}>
-    <summary>${head(phase).replace(`<span>${escape(phase.label)}</span>`, `<h3>${escape(phase.label)}</h3>`)}</summary>
-    ${phase.note || phase.ownPace && !phase.days || without(phase) ? `<p class="note small muted">${escape(phase.note)} ${phase.ownPace && !phase.days ? 'Ein Tempo gibt es, sobald die Phase davor erledigt ist und hier gearbeitet wird. Was sich bisher bewegt hat, war Nebenwirkung anderer Arbeit.' : ''}${phase.waits ? 'Die Phase beginnt nach der davor, und für die gibt es noch keinen Termin. Die Tage an den einzelnen Schritten zählen ab ihrem Beginn.' : ''}${without(phase) ? ` * ${escape(without(phase))}.` : ''}</p>` : ''}
-    ${phase.tasks.map(task => `<details class="task" data-id="${task.id}" ${open.has(task.id) ? 'open' : ''}><summary>${head(task)}</summary><div class="steps">${stepsTable(task)}</div></details>`).join('')}</details>`).join('')
-}
-
-function paces() {
-  const span = rate => `${number(rate.items)} an ${number(rate.days, 1)} Arbeitstagen, zuletzt am ${day.format(new Date(rate.last + 'T12:00:00'))}`
-  $('paces').innerHTML = `<thead><tr><th>Arbeitsart</th><th class="r">an Arbeitstagen</th><th class="r">mit Pausen</th><th>Grundlage</th></tr></thead><tbody>${Object.entries(data.kinds).map(([kind, text]) => {
-    const rate = data.rates[kind]
-    return `<tr title="${escape(text.help)}"><td>${escape(text.label)}</td>${rate ? `<td class="r num">${number(rate.early, 1)} ${escape(text.unit)} am Tag</td><td class="r num">${number(rate.late, 1)} ${escape(text.unit)} am Tag</td><td class="small">${span(rate)}</td>` : '<td class="r muted">–</td><td class="r muted">–</td><td class="small muted">seit Beginn der Messung nicht an zwei Tagen daran gearbeitet</td>'}</tr>`
-  }).join('')}</tbody>`
-}
-
-function charts() {
-  const rows = data.phases.flatMap(phase => phase.tasks).flatMap(task => task.rows)
-  const from = data.historyStart, to = data.generated
-  $('charts').innerHTML = Object.keys(data.kinds).map(kind => {
-    const mine = rows.filter(row => row.kind === kind)
-    if (!mine.length) return ''
-    const total = mine.reduce((sum, row) => sum + row.total, 0)
-    const value = time => mine.reduce((sum, row) => { let last = row.points[0][1]; for (const [stamp, done] of row.points) { if (stamp > time) break; last = done } return sum + last }, 0)
-    const times = [...new Set([from, ...mine.flatMap(row => row.points.map(point => point[0])), to])].filter(time => time >= from).sort((a, b) => a - b)
-    const points = times.map(time => [time, Math.max(0, value(time))])
-    const x = time => 4 + 292 * (time - from) / (to - from), y = done => 84 - 74 * done / total
-    const path = points.map(([time, done], i) => i ? `H${x(time).toFixed(1)}V${y(done).toFixed(1)}` : `M${x(time).toFixed(1)} ${y(done).toFixed(1)}`).join('')
-    const last = points.at(-1)
-    return `<figure class="card"><figcaption><h3>${escape(data.kinds[kind].label)}</h3><span class="num small muted">${number(last[1])} von ${number(total)} ${escape(data.kinds[kind].unit)}</span></figcaption>
-      <svg class="chart" viewBox="0 0 300 108" preserveAspectRatio="none" role="img" aria-label="${escape(data.kinds[kind].label)}: ${number(last[1])} von ${number(total)}" data-points='${JSON.stringify(points)}' data-total="${total}" data-unit="${escape(data.kinds[kind].unit)}">
-      <line x1="4" x2="296" y1="10" y2="10" stroke="var(--grid)" vector-effect="non-scaling-stroke"/><line x1="4" x2="296" y1="84" y2="84" stroke="var(--axis)" vector-effect="non-scaling-stroke"/>
-      <path d="${path}" fill="none" stroke="var(--series)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
-      <line class="cross" y1="10" y2="84" stroke="var(--ink-2)" vector-effect="non-scaling-stroke" visibility="hidden"/></svg>
-      <div class="small muted" style="display:flex;justify-content:space-between;margin-top:-18px"><span>${day.format(date(from))}</span><span>heute</span></div></figure>`
+  $('stats').innerHTML = metric('Lernwege mit Material',cases,plan.cases.length) + metric('Aufgaben mit Auswertung',tasks) +
+    metric('Änderungen im Katalog',a=>Number(a.math)+a.physics.length) + metric('Chat-Tests im Prüfplan',a=>a.chat)
+  const open = new Set([...document.querySelectorAll('details[open]')].map(e=>e.id))
+  const first = !$('phases').children.length
+  function phase(index, title, caption, status, body, style='') {
+    const id = 'phase-'+index
+    return `<details id="${id}" ${open.has(id) || first && !index ? 'open' : ''}>
+      <summary><span class="num">${index}</span><div class="summary"><strong>${title}</strong><small>${caption}</small></div>
+      <span class="badge ${style}">${status}</span></summary><div class="body">${body}</div></details>`
+  }
+  const caseList = plan.cases.map(({id,label,units}) => {
+    const title = latest.cases[id].length ? link(report+'/fall-'+id.toLowerCase()+'.md',label) : label
+    return `<div class="case"><strong>${id}</strong><div>${title}<small>${units.join(' · ')}</small></div>
+      <span class="badge main">main · ${m.cases[id].length}</span>${p?`<span class="badge pr">${pr} · ${p.cases[id].length}</span>`:''}</div>`
   }).join('')
-  for (const svg of document.querySelectorAll('svg.chart')) {
-    const points = JSON.parse(svg.dataset.points), cross = svg.querySelector('.cross')
-    svg.onpointermove = event => {
-      const box = svg.getBoundingClientRect(), at = ((event.clientX - box.left) / box.width * 300 - 4) / 292
-      const time = from + Math.max(0, Math.min(1, at)) * (to - from)
-      const point = points.filter(([stamp]) => stamp <= time).at(-1) ?? points[0]
-      const position = 4 + 292 * Math.max(0, Math.min(1, at))
-      cross.setAttribute('x1', position); cross.setAttribute('x2', position); cross.setAttribute('visibility', 'visible')
-      $('tip').textContent = `${day.format(date(time))}: ${number(point[1])} von ${number(+svg.dataset.total)} ${svg.dataset.unit}`
-      $('tip').hidden = false
-      $('tip').style.left = `${Math.min(event.clientX + 12, innerWidth - $('tip').offsetWidth - 8)}px`
-      $('tip').style.top = `${event.clientY - 38}px`
-    }
-    svg.onpointerleave = () => { cross.setAttribute('visibility', 'hidden'); $('tip').hidden = true }
+  const v = m.views
+  const reachable = m.paths
+  const scope = plan.cases.flatMap(item=>item.units).length
+  const viewTable = Object.entries(lands).map(([id,name])=>`<tr><td>${name}</td><td>${v.mathematik[id]||0}</td><td>${v.physik[id]||0}</td></tr>`).join('')
+  $('phases').innerHTML =
+    phase(0,'Drei Lernwege erproben',`${scope} Einheiten · Anzahl der Aufgaben mit passender Auswertung je Lernweg`,
+      cases(latest) > cases(m) ? 'Material im PR' : cases(m) ? 'Material auf main' : 'Material offen',
+      caseList + `<p>${latest.math ? 'Die Änderung zur Ableitungsfunktion stimmt mit dem Katalog überein.' : 'Für die Ableitungsfunktion fehlt ein passender Änderungsbeleg.'} ${latest.physics.length} Physikprüfungen haben einen passenden Änderungsnachweis${p?' im PR':' auf main'}.</p>
+      <p class="small">Der Prüfplan zählt registrierte automatisierte Chat-Fälle. Den Lauf mit Pause, Wiedereinstieg und beiden AutoPilot-Einstellungen prüft die CI.</p>
+      <div class="caution"><strong>Erprobung mit Lernenden offen.</strong> Können sie das Gelernte nach der Pause ohne Hilfe auf eine neue Aufgabe übertragen?</div>
+      <div class="links">${latest.hasReport ? link(report+'/README.md','Befunde und Gegenproben') : ''}${link(doc+'#phase-0','Prüfauftrag')}</div>`,
+      cases(latest)>cases(m)?'pr':cases(m)?'main':'') +
+    phase(1,'Ziele und Voraussetzungen prüfen',`${s.transitions} Übergänge in Physik · ${s.merges} Vorschläge für ${s.candidates.length} Mathematikziele`,'Fachprüfung offen',
+      `<p>Für ${s.pairs.length} Übergänge nennt Anhang C ein konkretes Zielpaar. Auf main sind ${reachable.direct||0} direkt und ${reachable.indirect||0} indirekt verbunden. Bei ${reachable.absent||0} fehlt ein Pfad.${reachable.unknown?' Bei '+reachable.unknown+' Paaren fehlt eine ID.':''}</p>
+      <p>Jedes Paar braucht eine fachliche Entscheidung. Eine neue Kante kann den Lernweg unnötig einschränken. Bei den übrigen ${s.transitions-s.pairs.length} Übergängen geht es um Reihenfolge oder Hilfen.</p>
+      <p>Von ${s.candidates.length} zur Zusammenführung vorgeschlagenen Mathematikzielen stehen ${m.existing} im Katalog. Erst Aufgaben, Quellen und Kursrollen zeigen, ob die Leistungen gleichwertig sind.</p>`) +
+    phase(2,'Einheiten und Methoden ordnen',`${math.units} Mathematik- und ${physics.units} Physikeinheiten · ${s.bridges} fachübergreifende Brücken`,'Entwurf',
+      `<p>Der Vorschlag verteilt die Einheiten auf ${math.modules} Mathematik- und ${physics.modules} Physikmodule. Für ${s.process} weitere Ziele ist zu klären, welche Prozesskompetenz eigenständig geprüft werden muss.</p>
+      <p>Für jede Methode zählt ihre erste Anwendung. Zum Beispiel braucht die Simulation in S1.12 bereits die Zeitschritte aus MA5.02.</p>`) +
+    phase(3,'Länder und Kurse abgleichen',`${Object.keys(lands).length} Länder · ${size(v.mathematik)} Mathematik- und ${size(v.physik)} Physiksichten auf main`,'Bestand',
+      `<p>Die Tabelle zählt die vorhandenen Sichten nach Land, Stufe und Kurs. Für die Abnahme muss jede Einheit auch mit den persönlichen Kursfiltern und Vorbereitungen erreichbar sein.</p>
+      <table><thead><tr><th>Land</th><th>Mathematik</th><th>Physik</th></tr></thead><tbody>${viewTable}
+      <tr><td>Bundesweit</td><td>${v.mathematik.de||0}</td><td>${v.physik.de||0}</td></tr></tbody></table>`) +
+    phase(4,'Lernstände und Belege schützen',`Geänderte Prüfungen mit passendem W1-Nachweis auf main · ${m.physics.length}${p?'  /  '+prName+' · '+p.physics.length:''}`,latest.physics.length?'Teilprüfung':'Offen',
+      `<p>Der Abgleich prüft die Vorgängerversion, die aktuelle Prüfungsfassung und den Fingerabdruck des Nachweises. Frühere Ergebnisse gelten für die damals bearbeitete Fassung.</p>
+      <p>Offen bleibt die vollständige Gegenprobe für gespeicherte Erfolge, offene Ziele, Pläne, Prüfungsbelege und Kurswechsel.</p>
+      ${latest.physics.length ? '<div class="links">'+link(report+'/lc/task-correction.successor.actual.json','Nachweise für '+latest.physics.join(', '))+'</div>' : ''}`) +
+    phase(5,'Schrittweise einführen','Lieferung, CI und tatsächlicher Einsatz werden getrennt geprüft.',m.hasDelivery ? 'Eintrag auf main' : 'Lieferung offen',
+      `<p>${m.hasDelivery ? 'Der Lieferstand auf main nennt '+prName+'.' : 'Auf main fehlt der Liefervermerk für '+prName+'.'} Für jede Lieferung sind der integrierte Commit, die zugehörigen CI-Läufe und die geprüften Kurswege maßgeblich. Eine Bereitstellung im Produkt wird hier nicht gemessen.</p>
+      <div class="links">${link(summary,'Lieferstand')}${link('actions?query=branch%3Amain+sha%3A'+m.sha,'CI auf main')}${link('pull/'+plan.pull,prName)}</div>`)
+  const stages = [...document.querySelectorAll('details')]
+  const links = [...$('jump').children]
+  const mark = index => links.forEach((a,i)=> {
+    if (i===index) a.setAttribute('aria-current','location')
+    else a.removeAttribute('aria-current')
+  })
+  links.forEach((a,i)=>a.onclick = ()=>{ stages[i].open = true; mark(i) })
+  stages.forEach((el,i)=>el.ontoggle = ()=>{ if (el.open) mark(i) })
+  if (first) {
+    const target = stages.find(el=>'#'+el.id===location.hash)
+    if (target) { target.open=true; requestAnimationFrame(()=>target.scrollIntoView()) }
   }
-}
-
-function render(error) {
-  $('error').hidden = !error
-  if (error) $('error').textContent = `Die letzte Messung ist fehlgeschlagen, gezeigt wird der Stand davor. ${error}`
-  if (!data) return
   $('content').hidden = false
-  $('state').innerHTML = `Gemessen am ${clock.format(date(data.generated))} Uhr an main <span class="num">${data.commit.sha.slice(0, 10)}</span> vom ${clock.format(date(data.commit.time))} Uhr${data.fetched ? '' : ' (ohne neuen Abruf von main)'}. Grundlage sind ${number(data.commits)} Stände von main seit ${day.format(date(data.historyStart))} Nichts davon ist von Hand eingetragen.`
-  $('reach').textContent = number(data.reach)
-  tiles(); phases(); paces(); charts()
+  $('refresh').textContent = location.protocol === 'file:' ? 'Gespeicherte Messung' : 'Automatische Aktualisierung'
 }
 async function refresh() {
   try {
-    const answer = await (await fetch('data.json', { cache: 'no-store' })).json()
-    const changed = answer.data && answer.data.generated !== data?.generated
-    if (changed) data = answer.data
-    if (changed || answer.error || !$('error').hidden) render(answer.error)
+    const response = await fetch('data.json',{cache:'no-store'})
+    if (!response.ok) throw new Error('HTTP '+response.status)
+    const result = await response.json()
+    $('error').textContent = result.error || ''
+    if (result.data && result.data.generated !== data?.generated) { data = result.data; render() }
   } catch {
-    $('error').hidden = false
-    $('error').textContent = 'Das Dashboard antwortet nicht mehr. Läuft die lokale Anwendung oder python3 scripts/progress_dashboard.py noch?'
+    $('error').textContent = 'Aktualisierung fehlgeschlagen. Bitte den lokalen Dashboard-Server prüfen.'
   }
-  setTimeout(refresh, data ? 30000 : 2000)
+  setTimeout(refresh, data ? 30000 : 2500)
 }
-$('back').hidden = !location.pathname.startsWith('/__progress-dashboard')  // served by the local application
-render()
-if (location.protocol.startsWith('http')) refresh()
+if (data) render()
+if (location.protocol !== 'file:') refresh()
 </script>
 </body>
 </html>
