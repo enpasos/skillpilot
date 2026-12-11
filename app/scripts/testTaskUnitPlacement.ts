@@ -505,8 +505,7 @@ for (const profile of ['gk', 'lk'] as const) {
       'physics-q3-bohr-energy-levels': ['d0eb16e9-9a52-5237-baca-ad5a14a4c59b'],
       'physics-q3-spectra-x-rays': [],
     }
-    // Q4 changes no task or source collection. Native destinations are
-    // finer children, or the genuine common parent if several are examined.
+    // The Q4 exercise collection supplies the Bell assessment to the quantum worldview unit in all eight Hessian upper-stage views.
     const upperOnly = stem.startsWith('sekii-')
     const q4Source = upperOnly ? 'physics-b034-assessments' : 'he-physics-topic-85bbad98-2f48-5d64-85c4-ab6cf67f24c2'
     const nuclear = upperOnly ? 'b034-preserved-rootNodes-0-children-13-children-3' : 'b034-preserved-rootNodes-0-children-11-children-4-children-3'
@@ -524,7 +523,7 @@ for (const profile of ['gk', 'lk'] as const) {
       'physics-q4-double-slit': [],
       'physics-q4-potential-well': profile === 'lk' ? ['2f8d4250-66c5-54e9-abb8-80735dc408d2'] : [],
       'physics-q4-uncertainty': [],
-      'physics-q4-quantum-worldview': [],
+      'physics-q4-quantum-worldview': ['528c6dca-bf5f-51c5-990e-ed3cd2c7d446'],
       'physics-q4-radioactive-decay': ['4daef009-6425-526a-8574-4fa75f28f946'],
       [upperOnly ? 'physics-b034-nuclear' : 'physics-b034-nuclear-sekii']: [],
       'physics-q4-relativity-postulates': ['f532c772-7b6e-59aa-ad65-e0eeafc3767f'],

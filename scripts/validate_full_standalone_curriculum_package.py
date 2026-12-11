@@ -43,6 +43,7 @@ import validate_curriculum_schema_catalog_contract as schema_catalog_contracts  
 import curriculum_package_completion_contracts as completion_contracts  # noqa: E402
 import curriculum_completion_artifacts as completion_artifacts  # noqa: E402
 import curriculum_package_contract_selection as contract_selection  # noqa: E402
+import curriculum_package_v15_contracts as language_editions  # noqa: E402
 import curriculum_package_learning_unit_contracts as learning_unit_contracts  # noqa: E402
 import curriculum_learning_units as learning_units  # noqa: E402
 from curriculum_assessment_materials import MAX_SVG_BYTES, validate_static_assessment_svg  # noqa: E402
@@ -1994,9 +1995,12 @@ def semantic_binding_records(manifest: Mapping[str, Any], kind: str) -> list[dic
     ] if isinstance(files, list) else []
 
 
-def renderer_review_document_version(review: Mapping[str, Any]) -> int:
-    directory = "https://skillpilot.com/schemas/curriculum-package/v1.3/"
-    if review.get("$schema") == directory + "package-redistribution-review.schema.json" and "schemaVersion" not in review:
+def renderer_review_document_version(review: Mapping[str, Any], runtime_version: str) -> int:
+    if runtime_version not in {"1.3", "1.5"}:
+        raise ValidationFailure("Unsupported runtime for an assessment-material redistribution review")
+    directory = f"https://skillpilot.com/schemas/curriculum-package/v{runtime_version}/"
+    if (runtime_version == "1.3" and review.get("$schema") == directory + "package-redistribution-review.schema.json"
+            and "schemaVersion" not in review):
         return 1
     if (review.get("$schema") == directory + "package-redistribution-review-v2.schema.json"
             and type(review.get("schemaVersion")) is int and review["schemaVersion"] == 2):
@@ -2186,15 +2190,17 @@ def validate_deterministic_render_provenance(
             f"authority-bound resource {authority.resource_id!r} must be present in manifest, resource index, and redistribution review",
         )
 
-    program_candidate = manifest.get("runtimeContractVersion") == "1.3" and manifest.get("releaseProfile") == "full-standalone-v1.3"
+    program_candidate = supports_assessment_materials(manifest)
     version = None
     renderer_records = {}
+    english_renderer_records = {}
     historical_imports = {}
     if program_candidate:
         try:
-            version = renderer_review_document_version(review)
+            runtime_version = manifest["runtimeContractVersion"]
+            version = renderer_review_document_version(review, runtime_version)
             schema_name = "package-redistribution-review-v2.schema.json" if version == 2 else "package-redistribution-review.schema.json"
-            schema = json.loads((DEFAULT_CONTRACT_DIR.parent / "v1.3" / schema_name).read_bytes())
+            schema = json.loads((DEFAULT_CONTRACT_DIR.parent / ("v" + runtime_version) / schema_name).read_bytes())
             error = next(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(review), None)
             if error is not None:
                 raise ValidationFailure(f"Redistribution review violates {schema_name} at {error.json_path}")
@@ -2204,6 +2210,8 @@ def validate_deterministic_render_provenance(
             )
             if version == 2 or has_versioned_images:
                 renderer_records = renderers.load_records(REPO_ROOT)
+            if runtime_version == "1.5" and any(r.get("edition") == "en" for r in embedded_resources.values()):
+                english_renderer_records = renderers.load_records(REPO_ROOT, english=True)
             if any("userProvidedImportEvidence" in item for item in decisions):
                 historical_imports = historical_import_decisions()
         except (ValidationFailure, OSError, ValueError) as error:
@@ -2248,14 +2256,22 @@ def validate_deterministic_render_provenance(
                     validate_versioned_visualization(resource, record, decision)
             except (KeyError, TypeError, ValueError, OSError) as error:
                 collector.add("assetBytes", "VISUALIZATION_PROMPT_HASH_MISMATCH", decision_location, str(error))
-        registered = renderer_records.get(resource.get("ownerGoalId"))
-        matched_artifact = registered is not None and record_path == registered["artifactPath"]
+        english = manifest.get("runtimeContractVersion") == "1.5" and resource.get("edition") == "en"
+        try:
+            registered = renderers.resource_authority(
+                renderer_records, english_renderer_records, drawings, owner_goal_id=resource.get("ownerGoalId"),
+                resource_id=resource_id, english=english,
+            )
+        except ValueError as error:
+            collector.add("assetBytes", "RENDERER_MANIFEST_BINDING_MISMATCH", decision_location, str(error))
+            continue
+        matched_artifact = registered is not None and (english or record_path == registered["artifactPath"])
         if matched_artifact or decision.get("provenanceSource") == "hash-bound-renderer-manifest":
             try:
                 if version != 2:
                     raise ValueError("This renderer-bound image requires a version 2 redistribution review")
-                row = renderers.match_record(
-                    renderer_records, owner_goal_id=resource["ownerGoalId"], resource_id=resource_id,
+                row = renderers.match_resource(
+                    registered, owner_goal_id=resource["ownerGoalId"], resource_id=resource_id,
                     provider=resource["provider"], artifact_path=record_path, asset_sha256=record["sha256"],
                     asset_bytes=record["bytes"], prompt_path=decision["promptPath"], prompt_sha256=decision["promptSha256"],
                 )
@@ -2286,8 +2302,7 @@ def validate_deterministic_render_provenance(
             # fully bound 1.3 task stimulus may project the more precise ledger
             # subtype; its pending rights and every other binding stay exact.
             material_bound = (
-                manifest.get("runtimeContractVersion") == "1.3"
-                and manifest.get("releaseProfile") == "full-standalone-v1.3"
+                supports_assessment_materials(manifest)
                 and record.get("provenanceClass") == "skillpilot-authored"
                 and resource.get("resourceKind") == "assessment-material"
                 and resource.get("delivery") == "embedded"
@@ -2309,8 +2324,9 @@ def validate_deterministic_render_provenance(
             )
             if material_bound:
                 actual_decision_binding["provenanceClass"] = "skillpilot-authored"
-        drawing = drawing_resources.get(resource_id) or drawings.get(resource.get("ownerGoalId"))
-        if (drawing or resource.get("provider") == pillow.PROVIDER or (
+        drawing = None if english else (drawing_resources.get(resource_id) or drawings.get(resource.get("ownerGoalId")))
+        requires_historical_pillow = resource.get("provider") == pillow.PROVIDER and not (english and registered)
+        if (drawing or requires_historical_pillow or (
                 decision.get("provenanceSource") != "hash-bound-renderer-manifest"
                 and (decision.get("provenanceClass") == pillow.PROVENANCE_CLASS or "programDrawingEvidence" in decision))):
             if (drawing and resource.get("resourceKind") == "goal-visualization"
@@ -3131,6 +3147,7 @@ def validate_runtime_catalog(
                 "delivery": indexed.get("delivery"),
                 "runtimeRequired": indexed.get("runtimeRequired"),
                 "mediaType": indexed.get("mediaType"),
+                **({"edition": indexed["edition"]} if "edition" in indexed else {}),
                 **(
                     {"artifactPath": indexed.get("artifactPath")}
                     if indexed.get("delivery") == "embedded"
@@ -3167,6 +3184,72 @@ def validate_runtime_catalog(
 
 def entity_key_id(value: Mapping[str, Any]) -> str:
     return canonical_json_bytes(value).decode("utf-8")
+
+
+def supports_assessment_materials(manifest: Mapping[str, Any]) -> bool:
+    version = manifest.get("runtimeContractVersion")
+    return version in ("1.3", "1.5") and manifest.get("releaseProfile") == f"full-standalone-v{version}"
+
+
+def validate_english_resource_link(
+    link: Mapping[str, Any],
+    primary: Mapping[str, Any],
+    english: Mapping[str, Any] | None,
+    embedded_assessment_urls: set[str],
+) -> None:
+    for field in ("titleEn", "descriptionEn", "altTextEn", "urlEn", "reviewStatusEn"):
+        if (field in link) != (field in primary) or link.get(field) != primary.get(field):
+            raise ValidationFailure(f"Resource index disagrees with the canonical link on {field}")
+    if ("urlEn" in link) != ("reviewStatusEn" in link):
+        raise ValidationFailure("An alternate image and its separate review status must be paired")
+    if "urlEn" not in link:
+        if english is not None or "englishResourceId" in primary:
+            raise ValidationFailure("English image resource has no canonical English URL")
+        return
+    url = link["urlEn"]
+    if (not isinstance(url, str) or not url or url == link.get("url") or link.get("resourceType") != "image"
+            or not language_editions.has_edition_text(link.get("reviewStatusEn"))):
+        raise ValidationFailure("An alternate image requires its own URL and review status")
+    if primary.get("resourceKind") != "goal-visualization":
+        if english is not None or "englishResourceId" in primary:
+            raise ValidationFailure("An alternate goal-image resource belongs only to a goal visualization")
+        if primary.get("delivery") == "external" and language_editions.external_image_url(url):
+            return
+        if primary.get("resourceKind") == "assessment-material" and url in embedded_assessment_urls:
+            return
+        raise ValidationFailure("Alternate image is not an external HTTPS image or a bound assessment material")
+    owner = primary.get("ownerGoalId")
+    english_path = PurePosixPath(url)
+    primary_path = PurePosixPath(str(link.get("url")))
+    if (not isinstance(owner, str) or not re.fullmatch(r"/assets/goal-visualizations/[a-z0-9-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+", url)
+            or english_path.parent != primary_path.parent or english_path.parent.name != owner
+            or english_path.stem != owner + ".en" or english_path.suffix not in (".png", ".jpg", ".jpeg")):
+        raise ValidationFailure("English image URL does not identify a separate file for the same goal")
+    if english is None or primary.get("englishResourceId") != str(primary["resourceId"]) + ":en":
+        raise ValidationFailure("English image has no matching resource ID")
+    if (english.get("resourceId") != primary["englishResourceId"]
+            or english.get("edition") != "en" or english.get("landscapeId") != primary.get("landscapeId")
+            or english.get("ownerGoalId") != primary.get("ownerGoalId") or english.get("order") != primary.get("order")
+            or english.get("resourceKind") != "goal-visualization" or primary.get("resourceKind") != "goal-visualization"
+            or english.get("delivery") != "embedded" or english.get("runtimeRequired") is not True
+            or english.get("publicUrl") != link["urlEn"] or english.get("artifactPath") != link["urlEn"][1:]
+            or not link["urlEn"].startswith("/") or english.get("publicUrl") == primary.get("publicUrl")
+            or english.get("reviewStatus") != link.get("reviewStatusEn")):
+        raise ValidationFailure("The English image differs from its declared owner, URL or review status")
+    review = english.get("goalBookQa")
+    if review is not None:
+        expected = {"goalId": owner, "landscapeId": english["landscapeId"], "language": "en",
+                    "imageUrl": english["publicUrl"], "assetSha256": "sha256:" + str(english.get("sha256"))}
+        if (not isinstance(review, dict) or any(review.get(key) != value for key, value in expected.items())
+                or any(review.get(field) not in ("yes", "no") for field in ("humanApproved", "humanIssueIdentified"))
+                or not re.fullmatch(r"sha256:[0-9a-f]{64}", str(review.get("sourceRecordSha256")))):
+            raise ValidationFailure("English goal-book evidence is not bound to its own image and decision")
+    for field in ("title", "description", "altText"):
+        translated = link.get(field + "En")
+        expected = translated if language_editions.has_edition_text(translated) else link.get(field)
+        if english.get(field) != expected:
+            raise ValidationFailure(f"English image text disagrees with its canonical link on {field}")
+
 
 
 def required_assessment_materials(goals: Mapping[str, Mapping[str, Any]], resources: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
@@ -3639,6 +3722,12 @@ def derive_expected_closure(
         raise ValidationFailure("resource-index resources are malformed")
     resource_keys: dict[str, dict[str, Any]] = {}
     resource_by_owner_order: dict[tuple[str, int], dict[str, Any]] = {}
+    english_by_owner_order: dict[tuple[str, int], dict[str, Any]] = {}
+    supports_english_links = runtime_catalog.get("runtimeContractVersion") == "1.5"
+    embedded_assessment_urls = {
+        row["publicUrl"] for row in resources if isinstance(row, dict) and row.get("resourceKind") == "assessment-material"
+        and row.get("delivery") == "embedded" and isinstance(row.get("publicUrl"), str)
+    }
     for index, resource in enumerate(resources):
         if not isinstance(resource, dict) or not isinstance(resource.get("resourceId"), str):
             raise ValidationFailure(f"malformed resource at {resource_path}/resources/{index}")
@@ -3648,9 +3737,14 @@ def derive_expected_closure(
         key = {"kind": "resource", "id": resource_id}
         resource_keys[resource_id] = key
         owner_order = (str(resource.get("ownerGoalId")), int(resource.get("order", -1)))
-        if owner_order in resource_by_owner_order:
-            raise ValidationFailure(f"duplicate resource owner/order {owner_order!r}")
-        resource_by_owner_order[owner_order] = resource
+        slots = resource_by_owner_order
+        if "edition" in resource:
+            if not supports_english_links or resource["edition"] != "en":
+                raise ValidationFailure("Resource edition is unsupported by this package")
+            slots = english_by_owner_order
+        if owner_order in slots:
+            raise ValidationFailure(f"duplicate resource owner/order for the same edition {owner_order!r}")
+        slots[owner_order] = resource
         add_definition(
             key,
             "resource-index",
@@ -3825,8 +3919,19 @@ def derive_expected_closure(
                             registry_id,
                             deck_keys_by_path[target_path],
                         )
-            for index, _link in enumerate(goal.get("resourceLinks", [])):
-                resource = resource_by_owner_order[(goal["id"], index)]
+            for index, link in enumerate(goal.get("resourceLinks", [])):
+                slot = (goal["id"], index)
+                resource = resource_by_owner_order[slot]
+                if supports_english_links:
+                    address_field = "externalUrl" if resource["delivery"] == "external" else "publicUrl"
+                    if not link.get("url") or link["url"] != resource.get(address_field):
+                        raise ValidationFailure("Primary resource URL disagrees with its authored link")
+                    if resource["resourceKind"] == "goal-visualization":
+                        for key in ("role", "provider", "license", "lang"):
+                            resource_key = "language" if key == "lang" else key
+                            if link.get(key) != resource.get(resource_key):
+                                raise ValidationFailure(f"Primary goal image disagrees with its authored {key}")
+                    validate_english_resource_link(link, resource, english_by_owner_order.get(slot), embedded_assessment_urls)
                 hard(
                     source_key,
                     pointer("resourceLinks", index),
@@ -3872,6 +3977,9 @@ def derive_expected_closure(
         resource_key = resource_keys[resource["resourceId"]]
         hard(resource_key, pointer("landscapeId"), "resource.landscape-id", landscape_keys[resource["landscapeId"]])
         hard(resource_key, pointer("ownerGoalId"), "resource.owner-goal-id", goal_keys[resource["ownerGoalId"]])
+        if supports_english_links and "englishResourceId" in resource:
+            hard(resource_key, pointer("englishResourceId"), "resource.english-resource-id",
+                 resource_keys[resource["englishResourceId"]])
         if resource.get("delivery") == "external":
             soft_uri(resource_key, pointer("externalUrl"), "resource.external-url", str(resource["externalUrl"]))
 
@@ -3915,7 +4023,7 @@ def derive_expected_closure(
         raise ValidationFailure("runtime rootLandscapeIds are malformed")
     seeds = [landscape_keys[str(landscape_id)] for landscape_id in root_ids]
     seeds.extend(view_keys[view_id] for view_id in sorted(view_keys))
-    if runtime_catalog.get("runtimeContractVersion") == "1.3":
+    if runtime_catalog.get("runtimeContractVersion") in ("1.3", "1.5"):
         goal_documents = {goal["id"]: goal for _path, _logical_id, landscape in landscape_documents for goal in landscape.get("goals", [])}
         for resource in required_assessment_materials(goal_documents, resources):
             seeds.append(resource_keys[resource["resourceId"]])
@@ -4108,7 +4216,7 @@ def validate_learning_unit_contracts(
             binding = record.get("semanticBinding")
             logical_id = binding.get("logicalId") if isinstance(binding, dict) else None
             reviews.append((learning_unit_contracts.REVIEW_ROLE, logical_id, str(artifact_path), artifact))
-    if manifest.get("runtimeContractVersion") not in (learning_unit_contracts.RUNTIME_CONTRACT_VERSION, "1.3"):
+    if manifest.get("runtimeContractVersion") != learning_unit_contracts.RUNTIME_CONTRACT_VERSION and not supports_assessment_materials(manifest):
         if reviews or any(learning_units.has_learning_unit_content(landscape) for landscape in landscapes):
             collector.add("hardReferenceClosure", "LEARNING_UNIT_RUNTIME_MISMATCH", "/data/canonical",
                           "learning units and coverage reviews require runtime contract 1.2")
@@ -4364,7 +4472,7 @@ def run_self_test(trusted: TrustedContext, fixture_path: Path, verbose: bool, *,
     new_review = {"$schema": prefix + "-v2.schema.json", "schemaVersion": 2}
     for wrong_pair in ({**old_review, "schemaVersion": 2}, {"$schema": new_review["$schema"]}):
         try:
-            renderer_review_document_version(wrong_pair)
+            renderer_review_document_version(wrong_pair, "1.3")
         except ValidationFailure:
             passed += 1
         else:
@@ -5428,7 +5536,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.self_test:
             baseline = load_trusted_context(contract_selection.base_directory(args.contracts_dir)) if contract_selection.extended_directory(args.contracts_dir) else trusted
             report = run_self_test(baseline, args.fixtures.resolve(), args.verbose,
-                                   renderer_v13=trusted.profile.get("profileId") == "full-standalone-v1.3")
+                                   renderer_v13=trusted.profile.get("profileId") in ("full-standalone-v1.3", "full-standalone-v1.5"))
             exit_code = 0 if report["status"] == "passed" else 1
         else:
             report = validate_package(args.zip, trusted)

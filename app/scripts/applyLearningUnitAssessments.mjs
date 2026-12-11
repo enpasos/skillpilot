@@ -122,7 +122,9 @@ const landscapes = [{
   // Three reviewed semiconductor atoms and four K3/K6 ordinary goals are current, and the three
   // momentum goals of E.2 (individual and total momentum, mean and instantaneous resultant force).
   // W1 adds the force-balance and graphical weight-resolution goals; all prior atoms remain.
-  curricularAtomicCount: 497,
+  // Case 8 adds the Leistungskurs goal of Mecklenburg-Vorpommern on why entanglement alone
+  // transmits no message (dd725435); all prior atoms remain.
+  curricularAtomicCount: 498,
   // Physics cluster weights are authored workload weights, not counts of atomic descendants,
   // and Physics marks an assessment by its exam data alone; the projection adds the node kind.
   countedClusterWeights: false,

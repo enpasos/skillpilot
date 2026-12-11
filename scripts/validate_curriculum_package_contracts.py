@@ -492,7 +492,8 @@ def validate_trusted_contract(
         "profile",
     )
     completion = profile.get("profileId") == completion_contracts.PROFILE_ID
-    material = profile.get("profileId") == v13_contracts.PROFILE_ID
+    localized = profile.get("profileId") == contract_selection.v15_contracts.PROFILE_ID
+    material = localized or profile.get("profileId") == v13_contracts.PROFILE_ID
     learning = profile.get("profileId") == learning_unit_contracts.PROFILE_ID or material
     if (
         profile.get("profileFormatVersion") != 1
@@ -748,7 +749,11 @@ def validate_trusted_contract(
         semantic_roles[learning_unit_contracts.REVIEW_ROLE] = (
             "logical-artifact", (learning_unit_contracts.REVIEW_ROLE,), (learning_unit_contracts.REVIEW_SCHEMA_ID,))
     if material:
-        for role, schema_id in (("runtime-catalog", v13_contracts.CATALOG_SCHEMA_ID), ("resource-index", v13_contracts.RESOURCE_SCHEMA_ID)):
+        content_contract = contract_selection.v15_contracts if localized else v13_contracts
+        if localized:
+            semantic_roles["canonical-landscape"] = (*ROLE_SEMANTIC_CONTRACTS["canonical-landscape"][:2],
+                                                     (content_contract.LANDSCAPE_SCHEMA_ID,))
+        for role, schema_id in (("runtime-catalog", content_contract.CATALOG_SCHEMA_ID), ("resource-index", content_contract.RESOURCE_SCHEMA_ID)):
             semantic_roles[role] = (ROLE_SEMANTIC_CONTRACTS[role][0], ROLE_SEMANTIC_CONTRACTS[role][1], (schema_id,))
         semantic_roles["composition-view"] = (ROLE_SEMANTIC_CONTRACTS["composition-view"][0],
             ROLE_SEMANTIC_CONTRACTS["composition-view"][1],

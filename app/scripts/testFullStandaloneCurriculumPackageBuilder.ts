@@ -29,7 +29,7 @@ const scriptDir = dirname(fileURLToPath(import.meta.url))
 const realRepositoryRoot = resolve(scriptDir, '../..')
 for (const [profileId, count] of [
   ['full-standalone-v1', 22], ['full-standalone-completion-v1', 26],
-  ['full-standalone-learning-units-v1', 25], ['full-standalone-v1.3', 28],
+  ['full-standalone-learning-units-v1', 25], ['full-standalone-v1.3', 28], ['full-standalone-v1.5', 31],
 ] as const) assert.equal(fullStandaloneTrustedSchemaCount(profileId), count)
 assert.throws(() => fullStandaloneTrustedSchemaCount('unknown-profile'), /Unsupported/)
 const runtime13Profile = JSON.parse(readFileSync(resolve(realRepositoryRoot,

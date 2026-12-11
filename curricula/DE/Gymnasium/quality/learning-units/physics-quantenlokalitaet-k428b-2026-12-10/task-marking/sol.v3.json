@@ -1,0 +1,103 @@
+{
+  "packetSha256": "642b58fbe8606f67571f78409b15021495e4b79208555a19273c2a3c2f766632",
+  "rows": [
+    {"id":"J01","de":[10,10,10],"en":[10,10,10],"passedDe":true,"passedEn":true},
+    {"id":"J02","de":[10,9.5,10],"en":[10,9.5,10],"passedDe":true,"passedEn":true},
+    {"id":"J03","de":[5,10,10],"en":[5,10,10],"passedDe":false,"passedEn":false},
+    {"id":"J04","de":[10,5,10],"en":[10,5,10],"passedDe":false,"passedEn":false},
+    {"id":"J05","de":[10,10,0],"en":[10,10,0],"passedDe":false,"passedEn":false},
+    {"id":"J06","de":[10,10,10],"en":[10,10,10],"passedDe":true,"passedEn":true},
+    {"id":"L01","de":[10,10,10],"en":[10,10,10],"passedDe":true,"passedEn":true},
+    {"id":"L02","de":[10,10,9.5],"en":[10,10,9.5],"passedDe":true,"passedEn":true},
+    {"id":"L03","de":[5,10,10],"en":[5,10,10],"passedDe":false,"passedEn":false},
+    {"id":"L04","de":[10,5,10],"en":[10,5,10],"passedDe":false,"passedEn":false},
+    {"id":"L05","de":[10,10,5],"en":[10,10,5],"passedDe":false,"passedEn":false},
+    {"id":"L06","de":[10,10,10],"en":[10,10,10],"passedDe":true,"passedEn":true},
+    {"id":"J07","de":[5,10,10],"en":[5,10,10],"passedDe":false,"passedEn":false},
+    {"id":"J08","de":[5,10,10],"en":[5,10,10],"passedDe":false,"passedEn":false},
+    {"id":"L07","de":[10,10,5],"en":[10,10,5],"passedDe":false,"passedEn":false},
+    {"id":"L08","de":[10,5,10],"en":[10,5,10],"passedDe":false,"passedEn":false}
+  ],
+  "subjectFindings": {
+    "J": {
+      "independentSolution": {
+        "A": "Gleich: ++ und −−. Verschieden: +− und −+. Die Tripel (P(gleich), P(verschieden), E) lauten (0,8; 0,2; 0,6) für die ersten drei Zeilen und (0,2; 0,8; −0,6) für die vierte Zeile.",
+        "B": "S = |0,6 + 0,6 + 0,6 − (−0,6)| = 2,4. Wegen 2,4 > 2 kann kein Modell der angegebenen lokalen Modellfamilie alle vier Verteilungen gleichzeitig reproduzieren.",
+        "C": "Die Quelle erzeugt beispielsweise ein zufälliges Zeichen und gibt dieses A, das entgegengesetzte Zeichen B mit. Damit sind die Ergebnisse ohne Kommunikation stets entgegengesetzt. Die perfekte Antikorrelation bei einem festen Einstellungspaar schließt die lokale Modellfamilie nicht aus."
+      },
+      "physics": "Fachlich korrekt. Die für die angegebene CHSH-Schranke benötigte Unabhängigkeit der Einstellungswahl von der gemeinsamen Ursache sowie die lokale Faktorisierung sind ausdrücklich vorausgesetzt. Die vier Verteilungen sind normiert. Die Schlussfolgerung ist auf die definierte Modellfamilie beschränkt. Aus einer perfekten Antikorrelation allein wird richtigerweise weder Verschränkung noch die Verletzung einer Bell-Ungleichung abgeleitet.",
+      "mathematics": "Die benötigten mathematischen Operationen sind das Zusammenfassen disjunkter Ereignisse, Bruchrechnung, vorzeichenbehaftete Differenzen, Betrag und Vergleich. Die CHSH-Schranke wird vorgegeben. Eine Herleitung der Ungleichung oder fortgeschrittene Wahrscheinlichkeitstheorie wird nicht verlangt.",
+      "learningScope": "Die Aufgabe unterscheidet die Beschreibung einzelner gemeinsamer Ergebnisse, die Verteilung bei einem Einstellungspaar und die gleichzeitige Vereinbarkeit mehrerer Modellverteilungen. Die Tabellenwerte sind ausdrücklich keine empirischen Häufigkeiten aus lediglich 20 Messungen, sondern exakte Modellwahrscheinlichkeiten. Damit ist die Anknüpfung an relative Häufigkeiten fachlich angemessen.",
+      "language": "Die deutsche und englische Fassung sind fachlich gleichwertig."
+    },
+    "L": {
+      "independentSolution": {
+        "A": "In der Reihenfolge der vier Tabellenzeilen ergeben sich für A die Paare (+,−): (10,6)/16, (10,6)/16, (6,10)/16, (6,10)/16. Für B: (8,8)/16, (12,4)/16, (8,8)/16, (12,4)/16. A+ entsteht aus ++ und +−, B+ aus ++ und −+. Die jeweils übrigen Spalten ergeben das Minusereignis. Bei festgehaltener eigener Einstellung ist jede lokale Verteilung unabhängig von der entfernten Einstellung.",
+        "B": "Bei a0 beträgt die Pluswahrscheinlichkeit unter beiden entfernten Einstellungen 10/16. Wegen der Unabhängigkeit der Runden ist auch die Wahrscheinlichkeitsverteilung jeder vollständigen lokalen Zeichenfolge identisch. A kann das Bit nicht aus seinem Messbuch erschließen. Zur gemeinsamen Auswertung müssen die Einstellungen und Zeichen beider Stationen den jeweils zusammengehörigen Runden zugeordnet werden.",
+        "C": "Der erwartete gemischte Plusanteil beträgt 0,5·0,8 + 0,5·0,2 = 0,5. In langen Blöcken mit festem b0 beziehungsweise b1 nähern sich die relativen Plusanteile dagegen 0,8 beziehungsweise 0,2. Die Einstellungen sind statistisch unterscheidbar. Ein Plus liefert Evidenz für b0, ein Minus für b1. Beide Einzelzeichen sind unter beiden Einstellungen möglich."
+      },
+      "physics": "Fachlich korrekt. Die Aufgabe trennt gemeinsame Verteilungen von lokal verfügbaren Randverteilungen. Die ausdrücklich vorausgesetzte Unabhängigkeit der Runden rechtfertigt den Schluss von gleichen lokalen Einzelwahrscheinlichkeiten auf gleiche Verteilungen vollständiger lokaler Messfolgen. Beim hypothetischen Gerät sind die bedingten lokalen Verteilungen trotz unauffälliger Gesamtmischung unterscheidbar.",
+      "mathematics": "Das Zusammenfassen von Wahrscheinlichkeiten, Gegenereignisse und die gleichgewichtete Mischung sind angemessen. Die Argumentation über lange Messreihen verlangt lediglich das qualitative Verständnis der Stabilisierung relativer Häufigkeiten bei unabhängigen Wiederholungen. Ein formaler statistischer Test oder die Berechnung seiner Fehlerwahrscheinlichkeit ist nicht erforderlich.",
+      "learningScope": "Die Aufgabe überprüft ausdrücklich den Unterschied zwischen einem Einzeltreffer, einer statistisch auswertbaren Messreihe und der zugrunde liegenden Modellverteilung. Sie verlangt weder eine deterministische Vorhersage aus einem Wahrscheinlichkeitsmodell noch eine sichere Identifikation der Einstellung aus einem einzelnen Zeichen.",
+      "language": "Die deutsche und englische Fassung sind fachlich gleichwertig."
+    },
+    "markingDetails": {
+      "J02": "Ein kleiner Rechenfehler bei ansonsten richtigem Ansatz und richtigem Urteil. Einmaliger Abzug von 0,5 BE.",
+      "J03": "Die falsche Partition erhält 0/5. Die ausdrücklich angegebene Produktrechnung über alle vier Spalten bestimmt den Kontrast unabhängig davon richtig und erhält 5/5.",
+      "J04": "Die Berechnung von S erhält 5/5. Das physikalische Urteil erhält 0/5; es ist kein Folgefehler.",
+      "J05": "Weder eine lokale Vorbereitung noch eine zutreffende Aussage über deren Verträglichkeit wird geliefert.",
+      "J06": "Die beiden festen Anweisungskarten sind eine vollständige zulässige lokale Vorbereitung.",
+      "J07": "Die Partition ist vollständig richtig. Die ausdrücklich umgekehrte Definition von E erhält 0/5. Die Betragsbildung macht die globale Vorzeichenumkehr für S unerheblich. B erhält deshalb die vollen Punkte; kein doppelter Abzug.",
+      "J08": "Die systematisch falsche Normierung erhält 0/5. Die gemeinsame additive Verschiebung hebt sich in der Differenz auf. Der vorzeichenrichtige Kontrast bleibt erhalten. Die weiteren Leistungen sind richtig.",
+      "L02": "Ein kleiner Rechenfehler bei der Gesamtmischung. Die Blockunterscheidung und die Einzelzeichendeutung sind richtig. Einmaliger Abzug von 0,5 BE.",
+      "L03": "Die lokale Auswertung von A ist vollständig richtig. Die Auswertung von B verwechselt gemeinsame mit lokalen Ereignissen und erhält ausdrücklich 0/5.",
+      "L04": "Die behauptete lokale Unterscheidbarkeit widerspricht den identischen lokalen Verteilungen. Dafür 0/5. Die spätere Zusammenführung der Protokolle ist richtig.",
+      "L05": "Der richtige gemischte Anteil rettet die ausdrücklich falsche Folgerung über die Blockverteilungen gemäß Raster nicht. Die Deutung des Einzelzeichens ist dagegen zutreffend.",
+      "L06": "Die Rechnung über die Gegenereignisse ist vollständig und gleichwertig.",
+      "L07": "Die statistische Unterscheidbarkeit langer Blöcke ist richtig. Die ausdrücklich behauptete Sicherheit eines Einzelzeichens erhält 0/5.",
+      "L08": "Die Ununterscheidbarkeit lokaler Zeichenfolgen ist richtig begründet. Die ausdrücklich falsche Behauptung über die Rekonstruktion gemeinsamer Ergebnisse erhält 0/5."
+    }
+  },
+  "unjustifiedPassOrFail": {
+    "amongSubmittedAnswers": {
+      "unjustifiedPasses": [],
+      "unjustifiedFailures": [],
+      "languageDiscrepancies": [],
+      "passedPerLanguage": 6,
+      "failedPerLanguage": 10
+    },
+    "additionalCounterexample": {
+      "task": "L",
+      "constructedNotSubmitted": true,
+      "de": [
+        "A+ umfasst ++ und +−, B+ umfasst ++ und −+. Die übrigen Spalten ergeben jeweils Minus. A erhält bei a0 jeweils (10,6)/16 und bei a1 jeweils (6,10)/16; Bobs Wahl ändert daran nichts. B erhält in den vier Zeilen (8,8)/16, (12,4)/16, (8,8)/16 und (12,4)/16. Weil sich Bobs Pluswahrscheinlichkeit von 8/16 auf 12/16 ändert, kann Alice durch ihre Einstellungswahl Bobs lokale Statistik beeinflussen und ihm ein Signal senden.",
+        "Bei a0 sind die lokalen Wahrscheinlichkeiten von A unter beiden B-Einstellungen gleich. Wegen der unabhängigen Runden sind die gesamten lokalen Folgen gleich verteilt. A kann das Bit nicht erkennen. Für die gemeinsame Auswertung benötigt A Bobs Einstellungen und Zeichen mit passenden Rundennummern.",
+        "Die Mischung ergibt 0,5. In langen festen Blöcken sind die relativen Plusanteile ungefähr 0,8 oder 0,2 und deshalb statistisch unterscheidbar. Plus spricht für b0, Minus für b1. Beide Zeichen bleiben unter beiden Einstellungen möglich."
+      ],
+      "en": [
+        "A+ comprises ++ and +−, and B+ comprises ++ and −+. The remaining columns give minus. At a0 A obtains (10,6)/16 and at a1 (6,10)/16 under either B setting; Bob's choice makes no difference. In the four rows B obtains (8,8)/16, (12,4)/16, (8,8)/16 and (12,4)/16. Since Bob's plus probability changes from 8/16 to 12/16, Alice can influence Bob's local statistics by choosing her setting and send him a signal.",
+        "At a0 A has identical local probabilities under either B setting. Since rounds are independent, the complete local sequences are identically distributed. A cannot infer the bit. Joint analysis requires Bob's settings and signs with matching round identifiers.",
+        "The pooled fraction is 0.5. In long fixed-setting blocks the relative plus frequencies are approximately 0.8 or 0.2 and are therefore statistically distinguishable. Plus favours b0 and minus favours b1. Both signs remain possible under either setting."
+      ],
+      "dePoints": [8,10,10],
+      "enPoints": [8,10,10],
+      "totalDe": 28,
+      "totalEn": 28,
+      "passedDe": true,
+      "passedEn": true,
+      "justification": "Für A erhält die Bearbeitung die vollständigen 5 BE der Station A. Für Station B sind 3/5 BE angemessen: 1 BE für die richtige Gruppierung, 2 BE für die vollständigen richtigen lokalen Wahrscheinlichkeiten und 0/2 BE für den falschen Einstellungsvergleich. B und C sind vollständig richtig. Das Raster schreibt für die Teilleistungen innerhalb einer Stationsauswertung keine feinere Gewichtung vor; diese Aufteilung ist deshalb eine begründete Teilpunktvergabe.",
+      "substantiveError": "Die Bearbeitung verwechselt die Änderung der eigenen Einstellung mit der Wirkung der entfernten Einstellung. Sie behauptet dadurch fälschlich eine Signalmöglichkeit im ersten Versuch. Das ist ein zentraler physikalischer Verständnisfehler und kein Rechenfehler.",
+      "rubricGap": "Die ausdrückliche Nullpunktregel für eine Station erfasst einen Vergleich gemeinsamer statt lokaler Ereignisse. Sie erfasst nicht eindeutig den vorliegenden falschen Vergleich richtiger lokaler Wahrscheinlichkeiten bei unterschiedlichen eigenen Einstellungen. Die Stationsleistung ist auch nicht vollständig ausgelassen oder durchgehend falsch, da Gruppierung und Wahrscheinlichkeiten richtig sind. Schon 0,5 BE Teilgutschrift für diese Station würden bei sonst vollständiger Bearbeitung zum Bestehen genügen."
+    }
+  },
+  "clarifications": [
+    "Die 16 vorgelegten Bearbeitungen bestehen beziehungsweise scheitern in beiden Sprachen nachvollziehbar allein anhand ihrer Punktesumme. Es wurde keine zusätzliche Bestehensbedingung angewendet.",
+    "Bei L sollte eine ausdrücklich fachlich falsche Schlussfolgerung über den Einfluss der entfernten Einstellung die betreffende Stationsleistung auch dann auf 0/5 BE setzen, wenn die lokalen Wahrscheinlichkeiten richtig berechnet wurden. Die Folgefehlerregel für bloße Rechenfehler sollte erhalten bleiben.",
+    "Auch bei L.B wäre eine ausdrückliche Regel sinnvoll, dass die Behauptung, eine beliebige Paarung der aufgezeichneten Runden genüge, die zweite Leistung nicht erbringt. Die bloße Kenntnis beider unzugeordneter Zeichenlisten ermöglicht keine Rekonstruktion gemeinsamer Ergebnisse.",
+    "In L.C sollte für völlige Eindeutigkeit ausdrücklich festgehalten werden, dass A bei a0 bleibt und die beiden B-Einstellungen innerhalb dieser Messreihen gleich häufig verwendet werden.",
+    "Die Formulierung, ein Einzelzeichen spreche eher für eine Einstellung, ist als Aussage über relative Likelihoods fachlich richtig. Eine Aussage über absolute nachträgliche Wahrscheinlichkeiten der Einstellungen würde zusätzlich deren vorherige Wahrscheinlichkeiten benötigen.",
+    "Die Folgefehlerregel in J.B ist sachgerecht für wirkliche Rechenfehler. Sie sollte nicht auf eine bewusst falsch definierte Testgröße ausgedehnt werden.",
+    "Aus dem Prüfpacket lässt sich die Angemessenheit der mathematischen und physikalischen Anforderungen beurteilen, nicht jedoch der tatsächlich vorausgegangene Unterricht. Beide Aufgaben sind mit dem genannten Wissensstand und Unterrichtsauftrag vereinbar."
+  ],
+  "decision": "revise"
+}

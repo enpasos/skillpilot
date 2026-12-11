@@ -71,8 +71,19 @@ class PackageLanguageFieldRefusal(unittest.TestCase):
         self.assertTrue(Draft202012Validator(link).is_valid(accepted))
         self.assertFalse(Draft202012Validator(link).is_valid({**accepted, "titleEn": "Lecture 1"}))
 
-    def test_the_packaged_mathematics_landscape_carries_none_of_them(self):
-        compiler.refuse_untransportable_language_fields(json.loads(MATHEMATIK.read_text()), str(MATHEMATIK))
+    def test_legacy_admission_agrees_with_the_current_mathematics_source(self):
+        value = json.loads(MATHEMATIK.read_bytes())
+        unsupported = [
+            goal["id"] for goal in value["goals"]
+            if any(set(link) & {"titleEn", "descriptionEn", "altTextEn", "urlEn", "reviewStatusEn"}
+                   for link in goal.get("resourceLinks", []))
+            or any("descriptionEn" in step for step in (goal.get("examData") or {}).get("scoring", {}).get("steps", []))
+        ]
+        if unsupported:
+            with self.assertRaisesRegex(compiler.CompilationError, f"goal {unsupported[0]} "):
+                compiler.refuse_untransportable_language_fields(value, str(MATHEMATIK))
+        else:
+            compiler.refuse_untransportable_language_fields(value, str(MATHEMATIK))
 
     def test_the_input_is_not_changed(self):
         value = landscape()

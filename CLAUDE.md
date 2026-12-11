@@ -1156,6 +1156,21 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   stands in `LISTING-ICON.md` beside it. A listing asset is checked against
   what is in use, not only against the dossier.
   See `AGENTS.md` §0.1.
+- **An automatic check holds plugin 1.2.2; an appeal is open (10 December
+  2026)**: the portal shows the plugin submission at "Needs changes"
+  ("Directory policy refused this version", finding "Needs a person's
+  approval": signing in, sending data to a server, fetching instructions
+  from a server), decided by an automatic check and by no person; the
+  connector is still "In review". These are properties of SkillPilot in
+  every version, so nothing was changed and the Product Owner sent the
+  appeal that day ("This isn't a violation"). Its statement describes the
+  plugin in every version: a basic property of SkillPilot is never argued
+  for one fixed commit or version. The reply shows only on the appeal's case
+  page in the portal. **Until Anthropic has answered, nothing is merged to
+  `main` of the public Marketplace repository**, because a new version may
+  close the appeal. Before a plugin submission run
+  `claude plugin validate <plugin folder> --profile directory --strict`.
+  See `AGENTS.md` §0.1.
 - **Codex prepares the ChatGPT submission under Claude's direction (Product
   Owner, 8 December 2026)**: Codex carries out the preparation tasks, Claude
   directs, reviews and brings each result to `main`; publication, deployment,

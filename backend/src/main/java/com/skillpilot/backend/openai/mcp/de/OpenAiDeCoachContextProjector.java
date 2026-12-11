@@ -817,6 +817,8 @@ public final class OpenAiDeCoachContextProjector {
                 .filter(link -> link != null
                         && "goal-visualization".equals(link.type())
                         && "image".equals(link.resourceType())
+                        && "primary".equals(link.role())
+                        && GoalSourceLink.curatedImageStatus(link.reviewStatus())
                         && goal.id().equals(link.skillpilotId())
                         && !blank(link.url()))
                 .findFirst()

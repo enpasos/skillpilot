@@ -303,12 +303,14 @@ export const fullStandaloneTrustedSchemaCount = (profileId: string): number => {
     // Runtime 1.3 registers the closed partial-order view component alongside
     // the unchanged envelope and the original runtime-view component.
     case 'full-standalone-v1.3': return 28
+    case 'full-standalone-v1.5': return 31
     default: throw new Error(`Unsupported full-standalone profile: ${profileId}`)
   }
 }
 const DEFAULT_DEFINITION_PROFILE_PATH = 'contracts/curriculum-package/v1/profiles/canonical-definition-record-v1.profile.json'
 const DEFAULT_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.review.json'
 const DEFAULT_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.md'
+const V15_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5.review.json'
 const V13_CURRENT_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-feedback-20261210.review.json'
 const V13_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261209-extremum.review.json'
 const V13_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.3-candidate-20261209-extremum.md'
@@ -878,7 +880,7 @@ const assertRedistributionReviewDerivedState = (
     classId: 'skillpilot-data',
     provenanceClass: 'skillpilot-authored',
   }]
-  if (review.targetReleaseProfile.profileId === 'full-standalone-v1.3') {
+  if (['full-standalone-v1.3', 'full-standalone-v1.5'].includes(review.targetReleaseProfile.profileId)) {
     expectedOverrides.push(...STRUCTURED_ASSESSMENT_SOURCES.map((pathPrefix) => ({
       role: 'provenance-report', pathPrefix, classId: 'skillpilot-data', provenanceClass: 'skillpilot-authored',
     })))
@@ -1144,11 +1146,12 @@ export const createFullStandalonePackagePlan = (
   const profile = readJson<FullStandaloneProfile>(profilePath, 'full-standalone release profile')
   const completionProfile = profile.profileId === 'full-standalone-completion-v1'
   // Runtime 1.2 (learning units) is a sibling extension of 1.0, not a superset of 1.1.
-  const materialProfile = profile.profileId === 'full-standalone-v1.3'
+  const languageProfile = profile.profileId === 'full-standalone-v1.5'
+  const materialProfile = languageProfile || profile.profileId === 'full-standalone-v1.3'
   const learningUnitProfile = profile.profileId === 'full-standalone-learning-units-v1' || materialProfile
-  const extensionDirectory = materialProfile ? 'v1.3' : completionProfile ? 'v1.1' : learningUnitProfile ? 'v1.2' : 'v1'
-  if (profile.profileFormatVersion !== 1 || !['full-standalone-v1', 'full-standalone-completion-v1', 'full-standalone-learning-units-v1', 'full-standalone-v1.3'].includes(profile.profileId)) fail('Unsupported full-standalone release profile identity.')
-  if (profile.compatibility.runtimeContractVersion !== (materialProfile ? '1.3' : completionProfile ? '1.1' : learningUnitProfile ? '1.2' : '1.0')) fail('Release profile and runtime contract version differ.')
+  const extensionDirectory = languageProfile ? 'v1.5' : materialProfile ? 'v1.3' : completionProfile ? 'v1.1' : learningUnitProfile ? 'v1.2' : 'v1'
+  if (profile.profileFormatVersion !== 1 || !['full-standalone-v1', 'full-standalone-completion-v1', 'full-standalone-learning-units-v1', 'full-standalone-v1.3', 'full-standalone-v1.5'].includes(profile.profileId)) fail('Unsupported full-standalone release profile identity.')
+  if (profile.compatibility.runtimeContractVersion !== (languageProfile ? '1.5' : materialProfile ? '1.3' : completionProfile ? '1.1' : learningUnitProfile ? '1.2' : '1.0')) fail('Release profile and runtime contract version differ.')
   if (profile.compatibility.variant !== 'json') fail('Full-standalone profile variant must be json.')
   const expectedSchemaCount = options.expectedTrustedSchemaCount ?? fullStandaloneTrustedSchemaCount(profile.profileId)
   if (profile.trustedContractSchemas.length !== expectedSchemaCount) {
@@ -1233,14 +1236,15 @@ export const createFullStandalonePackagePlan = (
 
   const archiveRoot = options.archiveRoot ?? defaultArchiveRoot(packageVersion)
   assertArchiveRoot(archiveRoot)
-  const reviewRepositoryPath = options.redistributionReviewPath ?? (materialProfile ? V13_CURRENT_REVIEW_PATH : DEFAULT_REVIEW_PATH)
+  const reviewRepositoryPath = options.redistributionReviewPath ?? (languageProfile ? V15_REVIEW_PATH : materialProfile ? V13_CURRENT_REVIEW_PATH : DEFAULT_REVIEW_PATH)
   const reviewPath = resolveRepositoryFile(repositoryRoot, reviewRepositoryPath, 'redistribution review')
   const review = readJson<RedistributionReview>(reviewPath, 'redistribution review')
   let reviewSchema = 'package-redistribution-review.schema.json'
   if (materialProfile) {
+    if (languageProfile && review.schemaVersion !== 2) fail('Runtime 1.5 requires its own v2 redistribution review.')
     if (review.schemaVersion === 2) reviewSchema = 'package-redistribution-review-v2.schema.json'
     else if (review.schemaVersion !== undefined) fail('Unknown redistribution review schema version.')
-    if (review.$schema !== `https://skillpilot.com/schemas/curriculum-package/v1.3/${reviewSchema}`) {
+    if (review.$schema !== `https://skillpilot.com/schemas/curriculum-package/${extensionDirectory}/${reviewSchema}`) {
       fail('Redistribution review schema identity and version disagree.')
     }
   }
@@ -1267,7 +1271,7 @@ export const createFullStandalonePackagePlan = (
         '--release-root', releaseRoot,
         '--ledger', reviewPath,
         ...(completionProfile ? ['--completion-candidate'] : []),
-        ...(materialProfile ? ['--runtime-v13-candidate'] : learningUnitProfile ? ['--learning-unit-candidate'] : []),
+        ...(languageProfile ? ['--runtime-v15-candidate'] : materialProfile ? ['--runtime-v13-candidate'] : learningUnitProfile ? ['--learning-unit-candidate'] : []),
         '--schema', resolve(repositoryRoot, `contracts/curriculum-package/${extensionDirectory}/${reviewSchema}`),
       ],
       'redistribution review checker',

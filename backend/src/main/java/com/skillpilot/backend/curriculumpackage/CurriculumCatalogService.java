@@ -1,6 +1,7 @@
 package com.skillpilot.backend.curriculumpackage;
 
 import com.skillpilot.backend.api.CurriculumCatalogResponse;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -89,25 +90,28 @@ public final class CurriculumCatalogService {
                             requireHref(resourceState.deckHrefs(), key, "deck"));
                 })
                 .toList();
-        List<CurriculumCatalogResponse.ResourceEntry> resources = snapshot.resourcesById().values().stream()
-                .map(descriptor -> {
-                    CurriculumRuntimeSnapshot.Artifact artifact = descriptor.artifact();
-                    return new CurriculumCatalogResponse.ResourceEntry(
-                            descriptor.packageId(),
-                            requirePackageVersion(packageVersions, descriptor.packageId()),
-                            descriptor.resourceId(),
-                            descriptor.landscapeId(),
-                            descriptor.ownerGoalId(),
-                            descriptor.catalogResourceKind(),
-                            descriptor.delivery(),
-                            descriptor.mediaType(),
-                            descriptor.publicUrl(),
-                            requireHref(resourceState.resourceHrefs(), descriptor.resourceId(), "resource"),
-                            artifact != null && artifact.runtimeRequired(),
-                            artifact == null ? null : artifact.bytes(),
-                            artifact == null ? null : artifact.sha256());
-                })
-                .toList();
+        List<CurriculumCatalogResponse.ResourceEntry> resources = new ArrayList<>();
+        for (var descriptor : snapshot.resourcesById().values()) {
+            String version = requirePackageVersion(packageVersions, descriptor.packageId());
+            var artifact = descriptor.artifact();
+            resources.add(new CurriculumCatalogResponse.ResourceEntry(
+                    descriptor.packageId(), version, descriptor.resourceId(), descriptor.landscapeId(),
+                    descriptor.ownerGoalId(), descriptor.catalogResourceKind(), descriptor.delivery(),
+                    descriptor.mediaType(), descriptor.publicUrl(),
+                    requireHref(resourceState.resourceHrefs(), descriptor.resourceId(), "resource"),
+                    artifact != null && artifact.runtimeRequired(), artifact == null ? null : artifact.bytes(),
+                    artifact == null ? null : artifact.sha256()));
+            if (descriptor.approvedEnglishExternalUrl() != null) {
+                String englishId = descriptor.resourceId() + ":en";
+                if (snapshot.resourcesById().containsKey(englishId)) {
+                    throw new CurriculumPackageException("Ambiguous external image edition: " + englishId);
+                }
+                resources.add(new CurriculumCatalogResponse.ResourceEntry(
+                        descriptor.packageId(), version, englishId, descriptor.landscapeId(), descriptor.ownerGoalId(),
+                        descriptor.catalogResourceKind(), "external", descriptor.mediaType(), null,
+                        descriptor.approvedEnglishExternalUrl(), false, null, null));
+            }
+        }
         this.catalog = new CurriculumCatalogResponse(
                 CATALOG_API_VERSION,
                 snapshot.generationSha256(),

@@ -276,7 +276,15 @@ def structure(identifier, label, children):
 # `c71315c1`. A view that opens the catalog section ("he-physics-topic-…" in Hesse, "physics-open-…" in the national
 # views) takes the task at its end, as its released siblings stand there; any other view takes it at the root, where
 # the Länder replay gives every practice task its place from what it requires and examines.
+BELL_COURSE_DECISION = json.loads((ROOT / "curricula/DE/Gymnasium/quality/learning-units"
+    / "physics-quantenlokalitaet-k428b-2026-12-10/bell-assessment-course-profiles.json").read_text())
 REVIEWED_OWN_TASK_ADMISSIONS = {
+    BELL_COURSE_DECISION["assessmentGoalId"]: {
+        "requires": [BELL_COURSE_DECISION["understandingGoalId"]],
+        "courseDecision": BELL_COURSE_DECISION,
+        "catalogParentId": "85bbad98-2f48-5d64-85c4-ab6cf67f24c2",
+        "courseProfiles": ["GK", "LK"],
+    },
     "28c24066-77e9-5e41-8aee-5b6d4b67cb05": {
         "requires": ["c71315c1-f329-4289-a145-d99819da7bad"],
         "catalogParentId": "b47a2a23-b56d-5433-9036-075d6bb7c782",
@@ -297,7 +305,13 @@ def admit_reviewed_own_tasks(view):
                 or not set(binding["courseProfiles"]) <= set(task.get("tags", []))):
             raise ValueError("Reviewed own task lost its admission contract: " + task_id)
         roles = role_atoms(view)
-        if (view["scope"].get("courseProfile") not in binding["courseProfiles"]
+        profiles = binding["courseProfiles"]
+        if "courseDecision" in binding:
+            decision = binding["courseDecision"]
+            jurisdiction = view["scope"].get("jurisdiction")
+            profiles = (decision["jurisdictions"][jurisdiction]["courseProfiles"] if jurisdiction
+                        else decision["nationalCourseProfiles"])
+        if (view["scope"].get("courseProfile") not in profiles
                 or not set(binding["requires"]) <= roles["target"]):
             continue
         if task_id in roles["target"] | roles["prerequisiteOnly"]:

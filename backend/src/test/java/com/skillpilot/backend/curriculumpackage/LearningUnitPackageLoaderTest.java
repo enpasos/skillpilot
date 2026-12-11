@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.skillpilot.backend.curriculumpackage.CurriculumPackageTestFixture.Fixture;
 import com.skillpilot.backend.landscape.GoalPlacement;
 import com.skillpilot.backend.landscape.ProgramUnit;
 import com.skillpilot.backend.landscape.SkillLandscape;
@@ -277,11 +278,9 @@ class LearningUnitPackageLoaderTest {
 
     private Fixture fixture(boolean withUnits) throws Exception {
         var helper = new CurriculumPackageTestFixture(mapper);
-        var store = helper.create(temporary.resolve(UUID.randomUUID().toString()),
+        Fixture fixture = helper.mutablePackage(temporary.resolve(UUID.randomUUID().toString()),
                 CurriculumPackageTestFixture.PackageSpec.packageSpec("learning-units", 'd'));
-        Path root = store.packages().getFirst().packageRoot();
-        ObjectNode manifest = (ObjectNode) helper.readJson(root.resolve("metadata/manifest.json"));
-        Fixture fixture = new Fixture(root, manifest, store.packages().getFirst().lockEntry());
+        ObjectNode manifest = fixture.manifest;
         ObjectNode landscape = fixture.read(LANDSCAPE);
         landscape.put("$schema", "https://skillpilot.com/schemas/curriculum-package/v1.2/compiled-landscape.schema.json")
                 .put("landscapeFormatVersion", "1.2");
@@ -335,44 +334,4 @@ class LearningUnitPackageLoaderTest {
         return fixture;
     }
 
-    private class Fixture {
-        final Path root;
-        final ObjectNode manifest;
-        final Map<String, Object> originalLock;
-
-        Fixture(Path root, ObjectNode manifest, Map<String, Object> originalLock) {
-            this.root = root;
-            this.manifest = manifest;
-            this.originalLock = originalLock;
-        }
-
-        ObjectNode read(String path) throws Exception {
-            return (ObjectNode) mapper.readTree(root.resolve(path).toFile());
-        }
-
-        void write(String path, Object value) throws Exception {
-            Files.createDirectories(root.resolve(path).getParent());
-            Files.write(root.resolve(path), mapper.writeValueAsBytes(value));
-        }
-
-        JsonCurriculumPackageLoader loader() throws Exception {
-            for (JsonNode file : manifest.withArray("files")) {
-                byte[] bytes = Files.readAllBytes(root.resolve(file.path("path").asText()));
-                ((ObjectNode) file).put("bytes", bytes.length).put("sha256", CurriculumPackageFileReader.sha256(bytes));
-            }
-            byte[] manifestBytes = mapper.writeValueAsBytes(manifest);
-            Files.write(root.resolve("metadata/manifest.json"), manifestBytes);
-            var old = originalLock;
-            var entry = new CurriculumPackageLock.Entry((String) old.get("packageId"), (String) old.get("packageVersion"),
-                    (String) old.get("releaseId"), (String) old.get("outerZipSha256"),
-                    CurriculumPackageFileReader.sha256(manifestBytes), (String) old.get("contentDigest"),
-                    (String) old.get("archiveRoot"), (String) old.get("closureDigest"),
-                    (String) old.get("definitionIndexDigest"), (String) old.get("installRecordSha256"));
-            CurriculumPackageRepository repository = () -> new CurriculumPackageRepository.ActivePackageSet("fixture-lock",
-                    List.of(new InstalledCurriculumPackage(entry, root, manifest.path("files").size())));
-            var properties = new CurriculumPackageProperties();
-            properties.setConsumerVersion("0.1.0");
-            return new JsonCurriculumPackageLoader(properties, repository, new CurriculumPackageFileReader(), mapper);
-        }
-    }
 }

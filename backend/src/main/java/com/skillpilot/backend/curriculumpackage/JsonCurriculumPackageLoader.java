@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.skillpilot.backend.api.GoalSourceLink;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
@@ -49,6 +50,10 @@ public final class JsonCurriculumPackageLoader {
     private static final String MATERIAL_CAPABILITY = "assessmentMaterialsV1";
     private static final String MATERIAL_CATALOG_SCHEMA_ID =
             "https://skillpilot.com/schemas/curriculum-package/v1.3/runtime-catalog.schema.json";
+    private static final String LOCALIZED_VERSION = "1.5";
+    private static final String LOCALIZED_PROFILE = "full-standalone-v1.5";
+    private static final String LOCALIZED_CAPABILITY = "localizedResourceLinksAndRubricsV1";
+    private static final String LOCALIZED_SCHEMA = "https://skillpilot.com/schemas/curriculum-package/v1.5/";
     private static final String LEARNING_UNIT_REVIEW_ROLE = "learning-unit-coverage-review";
     private static final String RELEASE_PROFILE = "full-standalone-v1";
     private static final String PACKAGE_FORMAT_VERSION = "1.0";
@@ -61,7 +66,7 @@ public final class JsonCurriculumPackageLoader {
             "memoryCards",
             "goalVisualizations",
             "embeddedDependencies",
-            "examNodes", COMPLETION_CAPABILITY, LEARNING_UNIT_CAPABILITY, MATERIAL_CAPABILITY);
+            "examNodes", COMPLETION_CAPABILITY, LEARNING_UNIT_CAPABILITY, MATERIAL_CAPABILITY, LOCALIZED_CAPABILITY);
 
     private final CurriculumPackageProperties properties;
     private final CurriculumPackageRepository repository;
@@ -177,13 +182,15 @@ public final class JsonCurriculumPackageLoader {
         requireExactText(manifest, "packageFormatVersion", PACKAGE_FORMAT_VERSION, "package manifest");
         String runtimeVersion = requiredText(manifest, "runtimeContractVersion", "package manifest");
         boolean completion = runtimeVersion.equals("1.1");
-        boolean assessmentMaterials = runtimeVersion.equals(MATERIAL_RUNTIME_VERSION);
+        boolean localized = runtimeVersion.equals(LOCALIZED_VERSION);
+        boolean assessmentMaterials = runtimeVersion.equals(MATERIAL_RUNTIME_VERSION) || localized;
         boolean learningUnits = runtimeVersion.equals(LEARNING_UNIT_RUNTIME_VERSION) || assessmentMaterials;
         if (!completion && !learningUnits && !runtimeVersion.equals(RUNTIME_CONTRACT_VERSION)) {
             throw failure("Unsupported runtime contract version: " + runtimeVersion);
         }
         requireExactText(manifest, "releaseProfile",
-                completion ? COMPLETION_RELEASE_PROFILE
+                localized ? LOCALIZED_PROFILE
+                        : completion ? COMPLETION_RELEASE_PROFILE
                         : assessmentMaterials ? MATERIAL_RELEASE_PROFILE
                         : learningUnits ? LEARNING_UNIT_RELEASE_PROFILE : RELEASE_PROFILE,
                 "package manifest");
@@ -205,7 +212,8 @@ public final class JsonCurriculumPackageLoader {
         ManifestFile catalogFile = exactlyOneRole(files, "runtime-catalog");
         JsonNode catalog = readJsonArtifact(installedPackage, catalogFile, verifiedPaths);
         requireExactText(catalog, "$schema",
-                completion ? COMPLETION_CATALOG_SCHEMA_ID
+                localized ? LOCALIZED_SCHEMA + "runtime-catalog.schema.json"
+                        : completion ? COMPLETION_CATALOG_SCHEMA_ID
                         : assessmentMaterials ? MATERIAL_CATALOG_SCHEMA_ID
                         : learningUnits ? LEARNING_UNIT_CATALOG_SCHEMA_ID : RUNTIME_CATALOG_SCHEMA_ID,
                 "runtime catalog");
@@ -228,10 +236,14 @@ public final class JsonCurriculumPackageLoader {
             throw failure("Assessment completion capability requires the exact runtime 1.1 release profile");
         }
         if (learningUnits != capabilities.contains(LEARNING_UNIT_CAPABILITY)) {
-            throw failure("Learning-unit capability requires the exact runtime 1.2 or 1.3 release profile");
+            throw failure("Learning-unit capability requires the exact runtime 1.2, 1.3 or 1.5 release profile");
         }
         if (assessmentMaterials != capabilities.contains(MATERIAL_CAPABILITY)) {
-            throw failure("Assessment-material capability requires the exact runtime 1.3 release profile");
+            throw failure("Assessment-material capability requires the exact runtime 1.3 or 1.5 release profile");
+        }
+
+        if (localized != capabilities.contains(LOCALIZED_CAPABILITY)) {
+            throw failure("Localized resource links and rubrics require the exact runtime 1.5 profile and capability");
         }
 
         JsonNode indexes = requiredObject(catalog, "artifactIndexes", "runtime catalog");
@@ -268,8 +280,15 @@ public final class JsonCurriculumPackageLoader {
                 verifiedPaths);
         List<DefinitionRecord> definitions = validateClosure(closure, lock);
 
+        Map<String, CurriculumRuntimeSnapshot.ResourceDescriptor> resources = loadResources(
+                installedPackage, catalog, resourceIndex, files);
+        PackageLanguageEditions editions = localized
+                ? new PackageLanguageEditions(resourceIndex.path("resources"), resources) : null;
         Map<String, CurriculumRuntimeSnapshot.LandscapeDescriptor> landscapes = loadLandscapes(
-                installedPackage, catalog, files, verifiedPaths);
+                installedPackage, catalog, files, verifiedPaths, editions);
+        if (editions != null) {
+            editions.requireAllAuthoredLinks();
+        }
         List<String> roots = readRootLandscapeIds(catalog, landscapes);
         Map<String, CurriculumRuntimeSnapshot.ViewDescriptor> views = loadViews(
                 installedPackage, catalog, viewIndex, files, verifiedPaths);
@@ -277,8 +296,6 @@ public final class JsonCurriculumPackageLoader {
                 installedPackage.lockEntry().packageId(), catalog, views);
         Map<CurriculumRuntimeSnapshot.DeckKey, CurriculumRuntimeSnapshot.DeckDescriptor> decks = loadDecks(
                 installedPackage, catalog, cardIndex, files, verifiedPaths);
-        Map<String, CurriculumRuntimeSnapshot.ResourceDescriptor> resources = loadResources(
-                installedPackage, catalog, resourceIndex, files);
         validateLocalCatalogBindings(landscapes, views, offerings, decks, resources);
         validateCompletionArtifacts(installedPackage, catalog, files, artifacts, verifiedPaths, landscapes, completion);
         validateLearningUnitReviews(installedPackage, catalog, files, artifacts, verifiedPaths, learningUnits);
@@ -425,7 +442,7 @@ public final class JsonCurriculumPackageLoader {
                 .forEach(file -> inventory.add(file.path()));
         if (!learningUnits) {
             if (!inventory.isEmpty() || catalog.has("learningUnitReviews")) {
-                throw failure("Only runtime 1.2 or 1.3 can carry learning-unit coverage reviews");
+                throw failure("Only runtime 1.2, 1.3 or 1.5 can carry learning-unit coverage reviews");
             }
             return;
         }
@@ -698,7 +715,8 @@ public final class JsonCurriculumPackageLoader {
             InstalledCurriculumPackage installedPackage,
             JsonNode catalog,
             Map<String, ManifestFile> files,
-            Set<String> verifiedPaths) {
+            Set<String> verifiedPaths,
+            PackageLanguageEditions editions) {
         Map<String, CurriculumRuntimeSnapshot.LandscapeDescriptor> result = new LinkedHashMap<>();
         JsonNode entries = requiredArray(catalog, "landscapes", "runtime catalog");
         for (int index = 0; index < entries.size(); index += 1) {
@@ -723,6 +741,11 @@ public final class JsonCurriculumPackageLoader {
             JsonNode document = parseJson(bytes, "landscape " + id);
             requireExactText(document, "landscapeId", id, "landscape " + id);
             refuseCatalogLearningUnits(document, id);
+            if (editions != null) {
+                requireExactText(document, "$schema", LOCALIZED_SCHEMA + "compiled-landscape.schema.json", "landscape " + id);
+                requireExactText(document, "landscapeFormatVersion", LOCALIZED_VERSION, "landscape " + id);
+                editions.verifyLandscape(document, id);
+            }
             String defaultOfferingId = optionalText(entry, "defaultOfferingId");
             CurriculumRuntimeSnapshot.Artifact artifact = artifact(installedPackage, file);
             CurriculumRuntimeSnapshot.LandscapeDescriptor descriptor =
@@ -955,13 +978,14 @@ public final class JsonCurriculumPackageLoader {
             JsonNode catalog,
             JsonNode index,
             Map<String, ManifestFile> files) {
-        boolean assessmentMaterials = MATERIAL_RUNTIME_VERSION.equals(
-                requiredText(catalog, "runtimeContractVersion", "runtime catalog"));
+        String version = requiredText(catalog, "runtimeContractVersion", "runtime catalog");
+        boolean localized = LOCALIZED_VERSION.equals(version);
+        boolean assessmentMaterials = MATERIAL_RUNTIME_VERSION.equals(version) || localized;
         if (assessmentMaterials) {
             requireExactText(index, "$schema",
-                    "https://skillpilot.com/schemas/curriculum-package/v1.3/resource-index.schema.json",
+                    "https://skillpilot.com/schemas/curriculum-package/v" + version + "/resource-index.schema.json",
                     "resource index");
-            requireExactText(index, "indexFormatVersion", "1.3", "resource index");
+            requireExactText(index, "indexFormatVersion", version, "resource index");
         }
         Map<String, JsonNode> catalogEntries = indexObjectsById(
                 requiredArray(catalog, "resources", "runtime catalog"),
@@ -991,6 +1015,10 @@ public final class JsonCurriculumPackageLoader {
                     catalogEntry, "resourceKind", "runtime catalog resource " + id);
             String ownerGoalId = optionalText(entry, "ownerGoalId");
             String catalogGoalId = optionalText(catalogEntry, "goalId");
+            if (localized && (ownerGoalId == null || !ownerGoalId.equals(catalogGoalId)
+                    || !entry.path("edition").equals(catalogEntry.path("edition")))) {
+                throw failure("Localized resource edition or owner disagrees with runtime catalog for " + id);
+            }
             if (ownerGoalId == null) {
                 ownerGoalId = catalogGoalId;
             } else if (catalogGoalId != null && !ownerGoalId.equals(catalogGoalId)) {
@@ -1041,6 +1069,11 @@ public final class JsonCurriculumPackageLoader {
             } else {
                 throw failure("Unsupported resource delivery for " + id + ": " + delivery);
             }
+            String approvedEnglishExternalUrl = null;
+            if (localized && delivery.equals("external") && "image".equals(entry.path("resourceType").textValue())
+                    && GoalSourceLink.curatedImageStatus(entry.path("reviewStatusEn").textValue())) {
+                approvedEnglishExternalUrl = PackageLanguageEditions.externalImageEditionUrl(optionalText(entry, "urlEn"), id);
+            }
             CurriculumRuntimeSnapshot.ResourceDescriptor descriptor =
                     new CurriculumRuntimeSnapshot.ResourceDescriptor(
                             installedPackage.lockEntry().packageId(),
@@ -1053,6 +1086,7 @@ public final class JsonCurriculumPackageLoader {
                             mediaType,
                             publicUrl,
                             externalUrl,
+                            approvedEnglishExternalUrl,
                             artifact);
             CurriculumRuntimeSnapshot.putUnique(result, id, descriptor, "resourceId inside package");
         }
@@ -1289,7 +1323,7 @@ public final class JsonCurriculumPackageLoader {
         return value;
     }
 
-    private static String normalizeExternalUrl(String value, String resourceId) {
+    static String normalizeExternalUrl(String value, String resourceId) {
         if (value == null) {
             return null;
         }
