@@ -1218,9 +1218,15 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     closing = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
                     self.assertEqual(children[complex_leaf]['goalIds'][-1], closing)
                     self.assertEqual(by_id[complex_leaf]['labelEn'], children[complex_leaf]['labelEn'])
-                    ordered = [entry['goalId'] for entry in loose(complex_leaf)]
+                    coordinates = dict(kind='goalEntry', goalId='b2fab23f-4b80-5f94-97a8-4e821a1bb642',
+                                       projectionRole='prerequisiteOnly', acquisitionPlacement=True)
+                    sequence = loose(complex_leaf)
+                    self.assertEqual(sequence[1], coordinates)
+                    ordered = [entry['goalId'] for entry in sequence if entry != coordinates]
                     self.assertEqual(ordered[:2], [opening, '22b66c1e-50b1-505f-a388-c39131a4e1c3'])
                     self.assertEqual(ordered, children[complex_leaf]['goalIds'])
+                    self.assertEqual([e for e in entries(by_id['q4']) if e.get('goalId') == coordinates['goalId']],
+                                     [coordinates])
                     self.assertEqual([entry['goalId'] for entry in loose(exercises)].count(closing), 0)
                     self.assertEqual(n.goals[opening].get('semanticKind'), 'orientation')
                     self.assertEqual(n.goals[opening]['requires'], [])
@@ -1244,6 +1250,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         self.assertEqual(by_id[key]['label'], children[key]['label'])
                         self.assertEqual(structures(key), [])
                         held = atoms_under(key)
+                        if key == complex_leaf:
+                            held.remove(coordinates['goalId'])  # preparation, not a regular unit target
                         self.assertLessEqual(held, set(children[key]['goalIds']))
                         understanding = {goal for goal in held if n.goal_applies(goal, scope)
                                          and n.goals[goal].get('semanticKind') != 'orientation'
@@ -1251,7 +1259,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         self.assertTrue(understanding, key)
                         self.assertLessEqual(len(understanding), 8, key)
                     # Source and destination sets: each Themenfeld holds the configured goals of its leaves and nothing
-                    # else besides its preparations, which stay directly in it (W2 and the rules of the build order).
+                    # else besides its preparations. The coordinate pair is learned in the unit that uses it.
                     q4_targets = set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id['q4'])
                                                if entry.get('projectionRole') != 'prerequisiteOnly'))
                     for field in fields:
@@ -1261,7 +1269,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         targets = set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id[field])
                                                 if entry.get('projectionRole') != 'prerequisiteOnly'))
                         self.assertEqual(targets, configured & q4_targets, field)
-                        self.assertTrue(all(entry in by_id[field]['children'] for entry in entries(by_id[field])
+                        self.assertTrue(all(entry in by_id[field]['children'] or (field == q43 and entry == coordinates)
+                                            for entry in entries(by_id[field])
                                             if entry.get('projectionRole') == 'prerequisiteOnly'), field)
                     preparations = {entry['goalId'][:8] for entry in loose(q42) if entry.get('projectionRole') == 'prerequisiteOnly'}
                     self.assertEqual(preparations, {'9b339361'} if course == 'lk' else
@@ -1270,18 +1279,12 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     # in the Grundkurs their course-filtered references lie directly under Q4.3.
                     self.assertLessEqual(moves, atoms_under(q43))
                     self.assertFalse(moves & atoms_under(q42))
-                    # As in Q4.2, preparations stay directly under their field.
-                    # Keep the existing course-specific regular entries intact.
-                    coordinates = dict(kind='goalEntry', goalId='b2fab23f-4b80-5f94-97a8-4e821a1bb642',
-                                       projectionRole='prerequisiteOnly', acquisitionPlacement=True)
-                    self.assertEqual(by_id[q43]['children'][0], coordinates)
-                    self.assertEqual([entry for entry in loose(q43) if entry.get('projectionRole') == 'prerequisiteOnly'],
-                                     [coordinates])
+                    self.assertEqual([entry for entry in loose(q43) if entry.get('projectionRole') == 'prerequisiteOnly'], [])
                     if course == 'lk':
                         self.assertEqual(atoms_under(further), moves)
-                        self.assertEqual(loose(q43), [coordinates])
+                        self.assertEqual(loose(q43), [])
                     else:
-                        self.assertEqual({entry['goalId'] for entry in loose(q43)[1:]}, moves)
+                        self.assertEqual({entry['goalId'] for entry in loose(q43)}, moves)
                     # W8: the number-theory section holds only its leaves and their goals.
                     if course == 'lk':
                         self.assertEqual(loose(number_theory), [])

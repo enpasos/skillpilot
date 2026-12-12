@@ -611,12 +611,15 @@ def q43_entry(record, historical, read, goals):
     old = historical.get("after", {})
     before = effective.get("beforeOrderedSha256", "")
     after = effective.get("afterOrderedSha256", "")
+    # Older checks only removed the opening. The successor also restores the
+    # former location of the coordinate preparation before comparing the two trees.
+    restored = [effective[key] for key in ("withoutOpeningSha256", "restoredBeforeSha256") if key in effective]
     if (record.get("unitMaterials") is not True or record.get("checkedLocations") != 350
             or record.get("diff") != [] or effective.get("historical") != old
             or effective.get("method") != "atomic-learning-basis-with-selected-structure-and-visible-references"
             or old.get("combinations") != 350 or effective.get("changedReadings") != 24
             or not all(re.fullmatch(r"[a-f0-9]{64}", digest) for digest in (before, after))
-            or before == after or before != effective.get("withoutOpeningSha256")):
+            or before == after or restored != [before]):
         return None
     # The new entry changes the contents of a board, without moving or removing any arrow.
     regions, counts = record["regions"], record["after"]

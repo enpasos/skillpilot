@@ -18,6 +18,8 @@ const translation = '0908a10d-9b8c-4c09-8e8f-04e236bd2af8'
 const matrix = 'eda8580e-1f10-5dbd-9aaf-92367f40a6bd'
 const multiply = '9a0987cd-1e6e-5c09-a602-9fda43b8f655'
 const equation = '5922affd-b1f9-5ad9-963e-25d3734c3b72'
+const points = 'b2fab23f-4b80-5f94-97a8-4e821a1bb642'
+const field = 'he-upper-4-q4-3'
 const unitId = 'he-upper-4-q4-3-forms-arithmetic-equations'
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const materials = repositoryUnitMaterials()
@@ -52,7 +54,7 @@ export function effectiveGoals(sources: LandscapeEntry[], subjects: Set<string>,
     .map(goal => ({ ...goal, contains: goal.contains.filter(keep), requires: goal.requires.filter(keep) }))
 }
 
-type Reading = { view: string; goals: number; ordered: string; withoutOpening: string; complex?: number }
+type Reading = { view: string; goals: number; ordered: string; restoredBefore: string; complex?: number }
 const readings: Reading[] = []
 export function observe(view: string, fixture: LearnerUnitMapFixture, pending: Set<string>,
   paths: Map<string, string[]>, index: Map<string, UiGoal>, excluded: Set<string>, subjects: Set<string>) {
@@ -69,14 +71,26 @@ export function observe(view: string, fixture: LearnerUnitMapFixture, pending: S
   const own = board.length ? fixture.entries[board[0]].children : undefined
   if (own) {
     const advanced = math.includes('-lk')
-    assert.equal(own.length, (advanced ? 10 : 8) + Number(expected), view)
+    assert.equal(own.length, (advanced ? 10 : 8) + (expected ? 2 : 0), view)
     assert.equal(own[0], expected ? opening : first, view)
-    assert(own.includes(translation) && pending.has('b2fab23f-4b80-5f94-97a8-4e821a1bb642'), view)
+    assert(own.includes(translation) && pending.has(points), view)
+    assert.equal(own.includes(points), expected, view)
+    assert.equal(paths.get(points)!.length > 1, true, view)
     for (const id of [matrix, task]) assert.equal(own.includes(id), advanced, view)
   }
   const content = [...pending].map(id => [id, fixture.entries[id].children ?? []] as const)
-  const prior = content.filter(([id]) => id !== opening).map(([id, children]) => [id, children.filter(key => key !== opening)])
-  readings.push({ view, goals: ids.length, ordered: hash(content), withoutOpening: hash(prior), complex: own?.length })
+  // The projection appends preparations after regular targets. Undo the single
+  // move before comparing the full breadth-first order to the former map.
+  const prior = new Set([fixture.rootId])
+  const restored = []
+  for (const id of prior) {
+    let children = fixture.entries[id].children ?? []
+    if (expected && id === board[0]) children = children.filter(child => child !== opening && child !== points)
+    if (expected && id.endsWith(':' + field)) children = [...children, points]
+    for (const child of children) prior.add(child)
+    restored.push([id, children])
+  }
+  readings.push({ view, goals: ids.length, ordered: hash(content), restoredBefore: hash(restored), complex: own?.length })
 }
 
 type BoardRow = { view: string }
@@ -105,6 +119,7 @@ function hessianUnits() {
       const owner = (goal: string) => projection.units.filter(item => item.ownGoalIds.includes(goal)).map(item => item.id)
       assert.deepEqual(owner(opening), edition ? [unitId] : [])
       assert.deepEqual(owner(translation), [unitId])
+      assert.deepEqual(owner(points), [], "preparation remains outside the regular targets")
       for (const id of [multiply, equation]) assert.deepEqual(owner(id), [unitId])
       for (const id of [matrix, task]) assert.deepEqual(owner(id), advanced ? [unitId] : [])
       assert.equal(unit.ownGoalIds.length, (advanced ? 10 : 8) + edition)
@@ -127,11 +142,11 @@ export function check(before: BoardRow[], after: BoardRow[], locations: Change[]
   assert.equal(readings.length, 700)
   const prior = readings.slice(0, 350)
   const current = readings.slice(350)
-  const changed = current.filter(({ view, goals, ordered, withoutOpening, complex }, i) => {
+  const changed = current.filter(({ view, goals, ordered, restoredBefore, complex }, i) => {
     const earlier = prior[i]
     assert.equal(view, earlier.view)
     assert.equal(view, after[i].view)
-    assert.equal(earlier.ordered, withoutOpening, view)
+    assert.equal(earlier.ordered, restoredBefore, view)
     assert.equal(goals, earlier.goals + Number(complex !== undefined), view)
     assert.equal(earlier.ordered !== ordered, complex !== undefined, view)
     return complex !== undefined
@@ -141,11 +156,13 @@ export function check(before: BoardRow[], after: BoardRow[], locations: Change[]
   // Check the underlying navigation tree independently of the visible map.
   assert.deepEqual(locations.map(row => row.view), changed.map(row => row.view))
   for (const { view, parents } of locations) {
-    // The catalog parent and the visible composition unit both carry the new first entry.
-    const math = view.split('|')[0]
+    const prefix = 'composition:' + view.split('|')[0] + ':structure:'
     assert.deepEqual(parents.map(parent => parent.id),
-      ['248d7dc3-6d85-55b3-8859-584c79869d75', 'composition:' + math + ':structure:' + unitId], view)
-    for (const parent of parents) assert.deepEqual(parent.after, [opening, ...parent.before], view)
+      ['248d7dc3-6d85-55b3-8859-584c79869d75', prefix + field, prefix + unitId], view)
+    const [catalog, parent, child] = parents
+    assert.deepEqual(catalog.after, [opening, ...catalog.before], view)
+    assert.deepEqual(parent.before, [...parent.after, points], view)
+    assert.deepEqual(child.after, [opening, ...child.before, points], view)
   }
   const previous = JSON.parse(readFileSync(new URL('../math-physics-single-slit-232-20261212-v1/boards.actual.json', import.meta.url), 'utf8'))
   assert.equal(previous.after.combinations, 350)
@@ -154,7 +171,7 @@ export function check(before: BoardRow[], after: BoardRow[], locations: Change[]
     method: 'atomic-learning-basis-with-selected-structure-and-visible-references',
     beforeOrderedSha256: hash(prior.map(row => row.ordered)),
     afterOrderedSha256: hash(current.map(row => row.ordered)),
-    withoutOpeningSha256: hash(current.map(row => row.withoutOpening)),
+    restoredBeforeSha256: hash(current.map(row => row.restoredBefore)),
     changedReadings: changed.length,
     hessianUnits: hessianUnits(),
   }

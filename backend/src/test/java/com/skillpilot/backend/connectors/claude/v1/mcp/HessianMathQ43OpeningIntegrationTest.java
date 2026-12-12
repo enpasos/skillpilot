@@ -29,6 +29,7 @@ class HessianMathQ43OpeningIntegrationTest extends ClaudeV1CompletionRouteTestSu
     private static final String PARENT = "he-upper-4-q4-3";
     private static final String CHILD = PARENT + "-forms-arithmetic-equations";
     private static final String OPENING = "d21d3651-bec2-5511-a63b-379438f8d648";
+    private static final String POINTS = "b2fab23f-4b80-5f94-97a8-4e821a1bb642";
     private static final String ADD = "22b66c1e-50b1-505f-a388-c39131a4e1c3";
     private static final String MULTIPLY = "9a0987cd-1e6e-5c09-a602-9fda43b8f655";
     private static final String EQUATION = "5922affd-b1f9-5ad9-963e-25d3734c3b72";
@@ -67,14 +68,17 @@ class HessianMathQ43OpeningIntegrationTest extends ClaudeV1CompletionRouteTestSu
         }
     }
 
-    @ParameterizedTest(name = "Q4.3 {0}, AutoPilot {1}, {2}")
-    @CsvSource({"GK, false, de", "GK, true, en", "LK, false, en", "LK, true, de"})
-    void enterChildResumeAndContinueWithoutChoosingAPath(String course, boolean autoPilot, String language)
-            throws Exception {
+    @ParameterizedTest(name = "Q4.3 {0}, AutoPilot {1}, {2}, coordinates known {3}")
+    @CsvSource({"GK, false, de, true", "GK, true, en, true", "LK, false, en, true", "LK, true, de, true",
+            "GK, false, en, false", "GK, true, de, false", "LK, false, de, false", "LK, true, en, false"})
+    void enterChildResumeAndContinueWithoutChoosingAPath(String course, boolean autoPilot, String language,
+            boolean coordinatesKnown) throws Exception {
         toolLanguage = language;
-        prepare(course, autoPilot, false);
+        prepare(course, autoPilot, false, coordinatesKnown);
         var before = stored();
-        newChat();
+        var parent = newChat();
+        assertThat(before.scores().containsKey(POINTS)).isEqualTo(coordinatesKnown);
+        assertThat(offered(parent)).contains(OPENING).doesNotContain(POINTS, ADD, POLAR);
         JsonNode navigation = mapper.valueToTree(successful(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of()));
         var child = section(course, CHILD);
         assertThat(navigation.required("navigationOptions").findValues("goalIds"))
@@ -121,6 +125,23 @@ class HessianMathQ43OpeningIntegrationTest extends ClaudeV1CompletionRouteTestSu
         var expected = new LinkedHashMap<>(before.scores());
         expected.put(OPENING, 1.0);
         JsonNode learning = readOnly();
+        if (!coordinatesKnown) {
+            assertThat(stored().scores()).isEqualTo(expected);
+            if (!autoPilot) {
+                assertThat(offered(learning)).containsExactly(POINTS);
+                write(learning, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, Map.of("goalId", POINTS));
+            }
+            var coordinates = newChat();
+            assertThat(active(coordinates)).isEqualTo(POINTS);
+            assertThat(stored().focus()).containsExactly(child);
+            assertThat(stored().scores()).isEqualTo(expected);
+            // Locating 2-3i and reading (-4,0). A swapped coordinate pair earns no completion.
+            assertThat(new Answers(-3, 2, -4, 0).demonstrate(POINTS)).isFalse();
+            assertThat(new Answers(2, -3, -4, 0).demonstrate(POINTS)).isTrue();
+            write(coordinates, ClaudeV1Contract.TOOL_SET_MASTERY, Map.of("goalId", POINTS));
+            expected.put(POINTS, 1.0);
+            learning = readOnly();
+        }
         if (!autoPilot) {
             assertThat(active(learning)).isEmpty();
             assertThat(offered(learning)).containsExactlyInAnyOrder(ADD, POLAR);
@@ -140,13 +161,14 @@ class HessianMathQ43OpeningIntegrationTest extends ClaudeV1CompletionRouteTestSu
         applyAndContinue(active(learning), child, autoPilot);
     }
 
-    // Private responses to two fresh tasks. The coach checks the reasoning in the conversation.
+    // Private responses to fresh tasks. The coach checks the reasoning in the conversation.
     // The ordinary mastery tool must never receive student work, a score or invented feedback.
     private record Answers(double a, double b, double c, double d) {
         boolean demonstrate(String goal) {
             return switch (goal) {
                 // Add (-4+3i) and (1-5i). Independently subtract (-1-3i) from (5-4i).
                 // Check the second result by reversing the subtraction.
+                case POINTS -> a == 2 && b == -3 && c == -4 && d == 0;
                 case ADD -> a == -4 + 1 && b == 3 - 5 && c + (-1) == 5 && d + (-3) == -4;
                 // Express -sqrt(3)+i as (r, angle). Convert 4 exp(-i*pi/3) back to (x, y).
                 case POLAR -> a > 0 && Math.abs(a * Math.cos(b) + Math.sqrt(3)) < 1e-10
@@ -258,6 +280,10 @@ class HessianMathQ43OpeningIntegrationTest extends ClaudeV1CompletionRouteTestSu
     }
 
     private void prepare(String course, boolean autoPilot, boolean historical) throws Exception {
+        prepare(course, autoPilot, historical, true);
+    }
+
+    private void prepare(String course, boolean autoPilot, boolean historical, boolean coordinatesKnown) throws Exception {
         configureSubjectTestCurriculum(null, "SekII", course, "DE-HE", MATH);
         String child = section(course, CHILD);
         Set<String> local = learners.getLearningPlanFocusAtomicGoalIds(learnerId, MATH, List.of(child));
@@ -268,6 +294,8 @@ class HessianMathQ43OpeningIntegrationTest extends ClaudeV1CompletionRouteTestSu
         Set<String> prior = new LinkedHashSet<>();
         for (String id : local) prior.addAll(requirements.transitivePrerequisites(id));
         prior.removeAll(local);
+        if (coordinatesKnown) prior.add(POINTS);
+        else prior.remove(POINTS);
         if (historical) prior.add(ADD);
         var initial = learnerRepository.findById(learnerId).orElseThrow();
         masteryRepository.saveAllAndFlush(prior.stream().map(id -> new Mastery(initial, id, 1.0)).toList());

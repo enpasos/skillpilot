@@ -1265,6 +1265,11 @@ class LearningFlow(unittest.TestCase):
             return flow.q43_entry(doc, previous, files.get, goals)
 
         self.assertEqual(measure(record), {"single": 8, "combined": 4, "historical": 763})
+        moved = dict(effective)
+        moved["restoredBeforeSha256"] = moved.pop("withoutOpeningSha256")
+        self.assertEqual(measure(dict(record, effective=moved)), measure(record))
+        self.assertIsNone(measure(dict(record, effective=dict(moved, restoredBeforeSha256="b" * 64))))
+        self.assertIsNone(measure(dict(record, effective=dict(moved, withoutOpeningSha256="a" * 64))))
         for bad in (dict(record, before=previous["after"]), dict(record, regions=regions[1:]),
                     dict(record, unitMaterials=False), dict(record, effective=dict(effective, changedReadings=8)),
                     dict(record, effective=dict(effective, withoutOpeningSha256="b" * 64)),

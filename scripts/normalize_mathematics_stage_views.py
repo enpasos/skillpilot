@@ -3102,13 +3102,9 @@ class Normalizer:
         children[:] = [child for child in children if child.get('goalId') != COMPLEX_COORDINATES]
         preparation = dict(kind='goalEntry', goalId=COMPLEX_COORDINATES,
                            projectionRole='prerequisiteOnly', acquisitionPlacement=True)
-        if view['viewId'] in self.he_q4_groups['viewIds']:
-            # Q4 preparations belong directly to the Themenfeld, outside its goal groups.
-            field = self.he_q4_groups['fields'][2]
-            [section] = [node for _, node in entries(roots) if node.get('id') == field]
-            section['children'].insert(0, preparation)
-        else:
-            children.insert(children.index(anchor), preparation)
+        # Keep the preparation with the arithmetic it unlocks. In Hesse this puts it
+        # after the unit opening, so a first visit needs no change of focus in chat.
+        children.insert(children.index(anchor), preparation)
 
         if self.atomic_roles(roots).get(COMPLEX_COORDINATES) != 'prerequisiteOnly':
             raise ValueError(f"{view['viewId']}: complex coordinates would become a course target")
