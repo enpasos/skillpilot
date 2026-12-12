@@ -490,16 +490,22 @@ def visualization_version(owner_goal_id: str, artifact_path: str) -> str | None:
     return match.group(1)
 
 
+# First images have no edition suffix. Keep the v1 guard independent of
+# renderer manifests in historical catalogues that predate these goals.
+PRIMARY_RENDERER_OWNERS = frozenset({"d21d3651-bec2-5511-a63b-379438f8d648"})
+
+
 def reject_registered_renderer_downgrade(resources: list[dict[str, Any]]) -> None:
     """Old format may still read its historical unversioned images, never a
-    currently registered renderer's exact versioned artifact as generic AI."""
+    currently registered renderer's exact artifact as generic AI."""
     candidates = {
         (item["ownerGoalId"], item["artifactPath"])
         for item in resources
         if isinstance(item.get("ownerGoalId"), str)
         and isinstance(item.get("artifactPath"), str)
         and item.get("resourceKind") != "assessment-material"
-        and visualization_version(item["ownerGoalId"], item["artifactPath"]) is not None
+        and (visualization_version(item["ownerGoalId"], item["artifactPath"]) is not None
+             or item["ownerGoalId"] in PRIMARY_RENDERER_OWNERS)
     }
     if not candidates:
         # In a genuine old checkout, do not import the new module or touch any
@@ -511,7 +517,7 @@ def reject_registered_renderer_downgrade(resources: list[dict[str, Any]]) -> Non
         registered = {(row["ownerGoalId"], row["artifactPath"]) for row in manifest["records"]}
         overlap = candidates & registered
         if overlap:
-            raise ReviewError(f"Registered versioned renderer provenance requires review schema v2: {sorted(overlap)!r}")
+            raise ReviewError(f"Registered renderer provenance requires review schema v2: {sorted(overlap)!r}")
 
 
 def versioned_visualization_prompt(
@@ -2439,17 +2445,23 @@ def run_self_test(
                                if row["provenanceSource"] == GENERAL_DRAWING_PROVENANCE_SOURCE]
             if not general_indexes:
                 raise ReviewError("V2 self-test has no hash-bound general drawing")
-            gi = general_indexes[0]
+            gi = next(i for i in general_indexes if review["assetDecisions"][i]["ownerGoalId"]
+                      not in PRIMARY_RENDERER_OWNERS)
+            # Exercise the guard for both first images and later editions.
+            for renderer_index in general_indexes:
+                registered_row = review["assetDecisions"][renderer_index]
+                registered_resource = {"ownerGoalId": registered_row["ownerGoalId"],
+                                       "artifactPath": registered_row["artifactPath"]}
+                try:
+                    reject_registered_renderer_downgrade([registered_resource])
+                except ReviewError as error:
+                    if "requires review schema v2" not in str(error):
+                        raise
+                else:
+                    raise ReviewError("Self-test accepted registered current renderer in review format v1")
             registered_row = review["assetDecisions"][gi]
             registered_resource = {"ownerGoalId": registered_row["ownerGoalId"],
                                    "artifactPath": registered_row["artifactPath"]}
-            try:
-                reject_registered_renderer_downgrade([registered_resource])
-            except ReviewError as error:
-                if "requires review schema v2" not in str(error):
-                    raise
-            else:
-                raise ReviewError("Self-test accepted registered current renderer in review format v1")
             historical_resource = {**registered_resource, "artifactPath":
                 registered_resource["artifactPath"].rsplit("/", 1)[0] + "/"
                 + registered_resource["ownerGoalId"] + ".png"}
