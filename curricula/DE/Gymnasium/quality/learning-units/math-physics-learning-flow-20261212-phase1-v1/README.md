@@ -32,7 +32,9 @@ Die [Messung](boards.actual.json) vergleicht den Datenstand von [Phase 0](https:
 
 Ein Pfeil kann in mehreren Kombinationen vorkommen. Die Messung erfasst jede Anzeige auf einer Lernkarte mit ihren Untereinheiten. Die Reihenfolgefragen in Phase 2 des Dashboards zählen dagegen direkte Voraussetzungen zwischen den vorgeschlagenen Einheiten. Die Messung prüft die Standardangebote. Persönliche Lernstände, abweichende gespeicherte Kurswahlen und ihre Wechsel benötigen weitere Laufzeitproben.
 
-Die [Fortschrittsanzeige](../../../../../../scripts/progress_dashboard.py) zeigt beide Vergleiche. Mit `python3 scripts/progress_dashboard.py --working-tree` werden lokale Fachprüfungen separat ausgewiesen. Stimmen Kataloge oder Sichten nicht mehr mit der Messung überein, bleibt die Zahl der Pfeile bis zur Neumessung ausgeblendet.
+Die Tabelle hält den ersten Vergleich fest. Die [Physikkorrekturen](../math-physics-learning-flow-20261212-physics-v1/README.md) und die [Tabellenprüfung für B10](../math-physics-learning-flow-20261212-methods-v1/README.md) ändern diese Zahlen nicht. Erst die [frühere Platzierung der Tabellenvorbereitung](../math-physics-learning-flow-20261212-tables-v1/README.md) senkt die 881 Anzeigen auf 821.
+
+Die [Fortschrittsanzeige](../../../../../../scripts/progress_dashboard.py) trennt die Probe am Entwurf von der Messung in den Kursen. Mit `python3 scripts/progress_dashboard.py --working-tree` werden lokale Fachprüfungen separat ausgewiesen. Stimmen Kataloge oder Sichten nicht mehr mit der Messung überein, bleibt die Zahl der Pfeile bis zur Neumessung ausgeblendet.
 
 Für `main` zählt der letzte CI-Lauf zum angezeigten Push, für die Vorschau der Lauf zum selben PR und Commit. Auch wenn der Workflow Erfolg meldet, wird ein fehlgeschlagener Einzeljob angezeigt. In Phase 5 stehen die Zahlen für diesen Lauf. Bei fehlenden Daten bleibt das Ergebnis offen. Mit `--no-fetch` läuft die lokale Auswertung ohne Netzabruf.
 
@@ -58,7 +60,7 @@ pruefung=curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flo
 app/node_modules/.bin/tsx "$pruefung/annex-c/check.mts"
 app/node_modules/.bin/tsx "$pruefung/annex-d/check.mts"
 app/node_modules/.bin/tsx "$pruefung/math/tasks/check.mts"
-app/node_modules/.bin/tsx "$pruefung/compare-boards.mts" --physics
+app/node_modules/.bin/tsx "$pruefung/compare-boards.mts" --tables
 npm --prefix app run check:math-duration-composition-views
 npm --prefix app run check:learning-unit-assessments
 python3 -B scripts/test_progress_dashboard.py

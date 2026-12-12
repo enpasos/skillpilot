@@ -2938,6 +2938,48 @@ class Normalizer:
         self.declare_orders(view)
         return view
 
+    def place_table_preparation(self, view):
+        """Put the J5 table preparation before the regular number-line goal used by the J6 task."""
+        states = ('bw', 'hh', 'nw', 'sl', 'st', 'th')
+        reviewed = {f'de-{state}-gym-seki-math' for state in states}
+        reviewed.update(f'de-{state}-gym-math-{profile}' for state in (*states, 'rp', 'sh') for profile in ('gk', 'lk'))
+        if view.get('viewId') not in reviewed:
+            return
+
+        def entries(nodes, parent=None):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield from entries(node['children'], node)
+                elif parent is not None:
+                    yield parent, node
+
+        table = 'f39c49c7-003b-471a-a33e-6cfea1d7b7b1'
+        task = '54ce7136-5bdd-5d36-b0a5-f9a781bff82a'
+        number_line = 'f6b13b8e-1ecd-5420-905d-21290aa996a6'
+        exam_group = 'math-layout-seki-j5-6-topic-7a2a5706-aff4-4fd0-b092-1779d6ecbc1f'
+        refs = list(entries(view['rootNodes']))
+        regular = [(group, node) for group, node in refs if node.get('projectionRole', 'target') == 'target']
+        if not any(group['id'] == exam_group and node.get('goalId') == task for group, node in regular):
+            return
+        markers = [(group, node) for group, node in refs if node.get('goalId') == table and
+                   node.get('projectionRole') == 'prerequisiteOnly' and node.get('acquisitionPlacement') is True]
+        if not markers:
+            return
+        # A Sek I excerpt expands some GK subtrees into nested sections. Always
+        # resolve the anchor again against the actual tree of the current view.
+        anchors = [(group, node) for group, node in regular if node.get('goalId') == number_line or
+                   (node['kind'] == 'canonicalSubtree' and number_line in self.atoms(node['goalId']))]
+        if len(markers) != 1 or len(anchors) != 1 or anchors[0][0]['id'] == exam_group:
+            raise ValueError(f"{view['viewId']}: ambiguous table preparation or number-line placement")
+        source, marker = markers[0]
+        destination, anchor = anchors[0]
+        if source is not destination and source['id'] != exam_group and not any(
+                parent is destination for parent, _ in entries(source['children'])):
+            raise ValueError(f"{view['viewId']}: unexpected table preparation outside the reviewed groups")
+        source['children'].remove(marker)
+        children = destination['children']
+        children.insert(children.index(anchor), marker)
+
     def normalize(self, value):
         self.current_view_id = value['viewId']
         try:
@@ -2980,6 +3022,7 @@ class Normalizer:
             self.group_reviewed_topic_hierarchy(view)
             self.restore_selected_examination_unit(view)
             self.apply_he_h1_placements(view)
+            self.place_table_preparation(view)
             self.declare_orders(view)
             return view
         supports, contents = [], []
@@ -3051,6 +3094,7 @@ class Normalizer:
             self.sort_topics(node, {g for g, role in before_roles.items() if role == 'target'} - examination)
         self.group_reviewed_topic_hierarchy(view)
         self.restore_selected_examination_unit(view)
+        self.place_table_preparation(view)
         self.declare_orders(view)
         return view
 

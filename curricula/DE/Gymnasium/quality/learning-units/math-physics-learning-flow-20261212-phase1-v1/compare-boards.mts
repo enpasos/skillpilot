@@ -21,8 +21,10 @@ import { buildDirectChildrenMap } from '../../../../../../app/src/utils/treeProj
 
 const physicsReview = process.argv.includes('--physics')
 const methodReview = process.argv.includes('--methods')
-assert(!(physicsReview && methodReview), 'Choose one successor')
-const base = methodReview ? '51229f13c94ccc1dacbef2dcc83f9bbe276c1eb4'
+const tableReview = process.argv.includes('--tables')
+assert([physicsReview, methodReview, tableReview].filter(Boolean).length <= 1, 'Choose one successor')
+const base = tableReview ? 'ba6b91cc1323b2b5b00d754529359996bf137b6b'
+  : methodReview ? '51229f13c94ccc1dacbef2dcc83f9bbe276c1eb4'
   : physicsReview ? 'ca3badd058df2a28ea74535452200e040579bd35' : '41a45e62d4375fe82818c45022243db93ada520c'
 const root = 'curricula/DE/Gymnasium/'
 type Offering = { doc: SkillLandscape; view: CompositionView }
@@ -176,7 +178,8 @@ const result = {
     jurisdiction: jurisdiction ?? 'DE', before: totals(before.filter(row => row.jurisdiction === jurisdiction)),
     after: totals(after.filter(row => row.jurisdiction === jurisdiction)),
   })),
-  diff, ...(physicsReview || methodReview ? { arrowGroups: groupArrows() } : {}),
+  ...(tableReview ? { removedIn: diff.map(row => row.view) } : { diff }),
+  ...(physicsReview || methodReview || tableReview ? { arrowGroups: groupArrows() } : {}),
 }
 const priorEvidence = new URL('./boards.actual.json', import.meta.url)
 if (physicsReview) assert.deepEqual(result.before, JSON.parse(readFileSync(priorEvidence, 'utf8')).after)
@@ -186,7 +189,22 @@ if (methodReview) {
   assert.deepEqual(result.before, JSON.parse(readFileSync(physicsEvidence, 'utf8')).after)
   assert.deepEqual(after, before, 'Scoring and teaching text do not move any board entries')
 }
-const evidence = methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
+const tableEvidence = new URL('../math-physics-learning-flow-20261212-tables-v1/boards.actual.json', import.meta.url)
+if (tableReview) {
+  assert.deepEqual(result.before, JSON.parse(readFileSync(methodEvidence, 'utf8')).after)
+  assert.equal(diff.length, 60)
+  assert.equal(diff.filter(row => !row.view.includes('|')).length, 22)
+  for (const [i, previous] of before.entries()) {
+    // Keep every other relation, diagnostic, board and configuration exactly as it was.
+    const backwards = previous.backwards.filter(([, , , edges]) => !(edges.length === 1
+      && edges[0].requiredGoalId === 'f39c49c7-003b-471a-a33e-6cfea1d7b7b1'
+      && edges[0].dependentGoalId === '54ce7136-5bdd-5d36-b0a5-f9a781bff82a'
+      && !edges[0].inherited && !edges[0].unresolved))
+    assert(previous.backwards.length - backwards.length <= 1, previous.view)
+    assert.deepEqual(after[i], { ...previous, backwards }, previous.view)
+  }
+}
+const evidence = tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
 if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(result, null, 2) + '\n')
 else assert.deepEqual(result, JSON.parse(readFileSync(evidence, 'utf8')))
 console.log(result.before, result.after, 'changed combinations', diff.length)
