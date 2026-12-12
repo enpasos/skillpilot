@@ -4731,21 +4731,42 @@ const bellRuntime = readJson<{views: Array<{filename: string; viewSha256: string
 assert.deepEqual(bellRuntime.views.map(row => row.filename).sort(compareCodePoints),
   allPhysicsViewPaths.map(path => path.split('/').at(-1)!).sort(compareCodePoints))
 const bellRuntimeByFile = new Map(bellRuntime.views.map(row => [row.filename, row]))
-// C2 moved the SI target before the balance within six existing groups. Replay the order change before
-// checking the Bell snapshot, which binds every file including both otherwise unchanged Sek I excerpts.
-const c2Receipt = readJson<HessenRelocationReceipt>(
-  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-physics-v1/c2/reference-place-successor.actual.json')
+// C2 moved the SI target before the balance. C14 moved current before force in six other views.
+// Both receipts undo placements only. Bell still binds all 90 files, including the Sek I excerpts.
+const c2ReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-physics-v1/c2/reference-place-successor.actual.json'
+const c2Receipt = readJson<HessenRelocationReceipt>(c2ReceiptPath)
 assert.equal(c2Receipt.predecessorPath, `${bellReviewPath}/reference-place-successor.actual.json`)
 assert.equal(c2Receipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, c2Receipt.predecessorPath), 'utf8')))
 const c2Paths = allPhysicsViewPaths.filter(path => /\/de-(mv|st)-(gk|lk|seki)\.view\.json$/u.test(path))
 assert.equal(c2Paths.length, 6)
 assert.deepEqual(c2Receipt.views.map(row => row.path).sort(compareCodePoints), c2Paths)
+const c14Receipt = readJson<HessenRelocationReceipt>(
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-current-force-v1/c14/reference-place-successor.actual.json')
+assert.equal(c14Receipt.predecessorPath, c2ReceiptPath)
+assert.equal(c14Receipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, c2ReceiptPath), 'utf8')))
+const c14Paths = allPhysicsViewPaths.filter(path => /\/de-(de-gym-sekii-physics|sn|sn-sekii)-(gk|lk)\.view\.json$/u.test(path))
+assert.equal(c14Paths.length, 6)
+assert.deepEqual(c14Receipt.views.map(row => row.path).sort(compareCodePoints), c14Paths)
+// Only Saxony crosses a topic boundary. The Sek II excerpts carry the acquisition place
+// of the preparation with the current target. All other changes stay inside one topic.
+function currentReferences(path: string, topic: string): H2Ref[] {
+  const sn = /\/de-sn(-sekii)?-(gk|lk)\.view\.json$/u.exec(path)
+  if (!sn) return []
+  const place = ['physics-root', `physics-sekii-${sn[2]}`, 'physics-sn-unit-q11', `physics-sn-q11-topic-${topic}`]
+  const refs: H2Ref[] = []
+  if (sn[1]) refs.push({path: place, reference: {kind: 'goalEntry', projectionRole: 'prerequisiteOnly',
+    acquisitionPlacement: true, goalId: 'dc7dd287-6eac-574d-818d-65cfb23a2d94'}})
+  refs.push({path: place, reference: {kind: 'canonicalSubtree', projectionRole: 'target',
+    goalId: 'bbee4c52-4e95-5529-990f-706aa99316a3'}})
+  return refs
+}
 const beforeC2 = new Map<string, string>()
-for (const row of c2Receipt.views) {
+for (const row of [...c14Receipt.views, ...c2Receipt.views]) {
+  assert.ok(!beforeC2.has(row.path), row.path)
   const priorSha = bellRuntimeByFile.get(row.path.split('/').at(-1)!)!.viewSha256
   const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
-  assert.deepEqual(row.addedExactReferences, [])
-  assert.deepEqual(row.removedExactReferences, [])
+  assert.deepEqual(row.addedExactReferences, currentReferences(row.path, 'ab144bb3aa87'), row.path)
+  assert.deepEqual(row.removedExactReferences, currentReferences(row.path, 'c4407de522ff'), row.path)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
   beforeC2.set(row.path, priorRaw)
