@@ -58,7 +58,7 @@ pruefung=curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flo
 app/node_modules/.bin/tsx "$pruefung/annex-c/check.mts"
 app/node_modules/.bin/tsx "$pruefung/annex-d/check.mts"
 app/node_modules/.bin/tsx "$pruefung/math/tasks/check.mts"
-app/node_modules/.bin/tsx "$pruefung/compare-boards.mts"
+app/node_modules/.bin/tsx "$pruefung/compare-boards.mts" --physics
 npm --prefix app run check:math-duration-composition-views
 npm --prefix app run check:learning-unit-assessments
 python3 -B scripts/test_progress_dashboard.py

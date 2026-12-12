@@ -193,6 +193,13 @@ const early = Object.fromEntries(['d61ea362', '677a192d'].map(id =>
 const result = { revision: draft.revision, summary, roles, early, transitions, alternatives }
 if (process.argv.includes('--print')) console.log(JSON.stringify(result, null, 2))
 else {
-  assert.deepEqual(result, JSON.parse(readFileSync(local('transitions.actual.json'), 'utf8')))
+  const expected = JSON.parse(readFileSync(local('transitions.actual.json'), 'utf8'))
+  // Keep the 38 original counterprobes. C2 changed the relative order of two existing entries only.
+  const receipt = JSON.parse(readFileSync(local('../../math-physics-learning-flow-20261212-physics-v1/c2/reference-place-successor.actual.json'), 'utf8'))
+  const affected = receipt.views.map((v: {path:string}) => v.path.slice(root.length, -'.view.json'.length))
+  assert.deepEqual(affected, ['de-mv-gk', 'de-mv-lk', 'de-mv-seki', 'de-st-gk', 'de-st-lk', 'de-st-seki'])
+  assert.deepEqual(expected.transitions.C2.position, {both: 50, later: affected})
+  expected.transitions.C2.position.later = []
+  assert.deepEqual(result, expected)
   console.log('Annex C verified', summary)
 }

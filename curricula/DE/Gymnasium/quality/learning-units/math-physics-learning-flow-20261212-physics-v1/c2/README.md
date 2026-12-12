@@ -29,6 +29,8 @@ Der Befund betrifft die Kursstruktur. Die Prüfung umfasst weder Coach-Chat und 
 
 ## Nachprüfung
 
+Nach der Umordnung wurden alle 38 Vorschläge aus [Anhang C](../../math-physics-learning-flow-20261212-phase1-v1/annex-c/README.md) nochmals geprüft. Gegenüber dem erhaltenen Stand ändert sich genau ein Befund. Die Liste der sechs späteren Platzierungen bei C2 ist jetzt leer. Die Zahl der gemeinsamen Angebote bleibt 50.
+
 Mit installierten App-Abhängigkeiten im Repository-Stamm ausführen. Der [Vergleich](check.mts) rekonstruiert den früheren Stand durch genau eine Rückverschiebung je Datei. Die [nativen Tests](../../../../../../../scripts/test_generate_laender_physics_stage_views.py) prüfen die gesamte Kette der Belege, die Rollen und die erneute Anwendung der Anordnung.
 
 ```sh
