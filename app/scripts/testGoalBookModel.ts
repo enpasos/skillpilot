@@ -1287,9 +1287,10 @@ assert.equal(nationalAtlas.book.id, 'de-gym-mathematik-bundesweit')
 assert.equal(nationalAtlas.book.viewId, 'de-gym-math-national-atlas')
 assert.equal(nationalAtlas.book.scope.schoolForm, 'Gymnasium')
 assert.deepEqual(Object.keys(nationalAtlas.book.scope), ['schoolForm'])
-// SkillPilot's own vector stages have no official Land target. They provide
-// preparation where an authored target requires magnitude or direction angle.
+// The two vector steps and reading coordinates in the complex plane only
+// prepare other targets. The atlas lists the translation itself after addition.
 const MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS = [
+  'b2fab23f-4b80-5f94-97a8-4e821a1bb642',
   '3b6fa042-af1e-5c48-a9d0-798a2ab876d0',
   'b954088f-edef-5009-b82e-02a2f05d3bc8',
 ]
@@ -1316,13 +1317,16 @@ for (const id of MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS) {
   assert.ok(preparedInAtlasSources.has(id), `${id} must have a preparation role in an atlas source view`)
 }
 const mathAtlasPageIds = nationalAtlas.pages.map(({ goalId }) => goalId)
-assert.equal(nationalAtlas.book.pageCount, 810)
+assert.equal(nationalAtlas.book.pageCount, 811)
+const additionIndex = mathAtlasPageIds.indexOf('22b66c1e-50b1-505f-a388-c39131a4e1c3')
+assert.ok(additionIndex >= 0)
+assert.equal(mathAtlasPageIds[additionIndex + 1], 'f198e1c7-2c58-4c41-a444-7b3b4040b07e')
 assert.equal(mathAtlasPageIds.length, nationalAtlas.book.pageCount)
 assert.equal(new Set(mathAtlasPageIds).size, mathAtlasPageIds.length)
 assert.deepEqual(
   mathAtlasPageIds.sort(),
   [...curricularAtomicGoalIds].filter(id => !MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS.includes(id)).sort(),
-  'Every curricularAtomic goal outside the two named preparations has exactly one atlas page',
+  'Every curricularAtomic goal outside the three named preparations has exactly one atlas page',
 )
 const retiredSpecialPositionsId = '6b2a1c04-8c28-51ff-905b-9c9492a26cc3'
 const retiredSpecialPositions = canonicalGoalById.get(retiredSpecialPositionsId)
