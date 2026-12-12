@@ -36,11 +36,11 @@ small,.small,nav,footer{font-size:13px;color:var(--muted)}
 #error:not(:empty),.caution{color:var(--note);background:var(--warn);padding:11px 15px;border-radius:9px;margin-top:16px;overflow-wrap:anywhere}
 .stats{align-items:stretch;gap:12px;margin:22px 0 28px}
 .metric,details{border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.metric{flex:1;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+.metric{flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:7px}
 .metric b{font-size:32px;line-height:1.3;letter-spacing:-.9px;color:var(--main)}
 .metric b small{font-size:18px;font-weight:500;letter-spacing:0}
 .metric .badge{align-self:start;padding:3px 7px}
-.metric .small{font-weight:550}
+.metric .small{font-weight:550;min-height:2lh}
 #jump{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 16px}
 #jump a{text-decoration:none;border-top:4px solid var(--line);padding:6px 0;font-size:13px;font-weight:600;color:var(--muted)}
 #jump a[aria-current],#jump a:hover{color:var(--main);border-color:var(--main)}
@@ -159,8 +159,10 @@ function render() {
   $('when').textContent = (fetched ? 'main abgerufen am ' + stamp(fetched) : 'Lokaler Stand von main · Messung vom ' + stamp(generated)) +
     (p ? (data.previewFetched ? ' · PR gleichzeitig abgerufen' : ' · Lokale PR-Vorschau') + ' · Die Vorschau zählt separat.' : ' · Keine abweichende PR-Vorschau verfügbar.')
   function metric(label, count, total='') {
+    const local = data.working?.cases && data.working
     return `<div class="metric"><div class="small">${label}</div><b>${count(m)}${total ? ' <small>/ '+total+'</small>' : ''} <small>main</small></b>
-      ${p ? `<span class="badge pr">${prName} · ${count(p)}</span>` : ''}</div>`
+      ${p ? `<span class="badge pr">${prName} · ${count(p)}</span>` : ''}
+      ${local && count(local)!==count(latest) ? `<span class="badge">Lokal · ${count(local)}</span>` : ''}</div>`
   }
   const taskIds = a => new Set([...a.physics, ...a.physicsReview.tasks])
   $('stats').innerHTML = metric('Lernwege mit Material',cases,plan.cases.length) + metric('Pilotaufgaben mit Auswertung',tasks) +
@@ -243,6 +245,7 @@ function render() {
     `<div class="caution"><strong>Lokaler Entwurf · separat gezählt</strong>
       <p>Physik · Gegenproben für ${work.transitions} von ${s.transitions} Übergängen. ${work.candidates} davon wurden näher auf eine direkte Voraussetzung geprüft.</p>
       <p>Mathematik · ${work.retained} von ${s.candidates.length} Zielpaaren bleiben getrennt. ${work.mathChanges.length} Änderungen stimmen mit dem lokalen Katalog überein.</p>
+      ${work.chat!==latest.chat ? `<p>Für Lernwege und Lernorte sind lokal ${work.chat} Chat-Fälle eingetragen. Auf ${p ? prName : 'main'} sind es ${latest.chat}.</p>` : ''}
       ${revisionInfo(work.physicsReview)}
       <p class="small">Arbeitskopie vom ${stamp(generated)} · Die Werte für main und PR bleiben davon getrennt.</p></div>` : ''
   function reviewedRow(title, key, total, path) {

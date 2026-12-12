@@ -410,6 +410,25 @@ def method_trial(plan, read, order, math, physics, revised):
     return {"before": fixed + len(before), "after": fixed + len(after)}
 
 
+def pilot_metrics(plan, raw, math, physics):
+    """Apply the same checks to each source independently, including local drafts."""
+    def document(path):
+        return json.loads(raw(path) or b"{}")
+
+    pilot = plan["pilot"]
+    cases = {}
+    for item in plan["cases"]:
+        key = item["id"]
+        path = f"{pilot}/fall-{key.lower()}.md"
+        cases[key] = exercises((raw(path) or b"").decode(), key)
+    record = document(f"{pilot}/math/mathematik-katalogaenderung.actual.json")
+    successor = f"{pilot}/lc/task-correction.successor.actual.json"
+    frozen = dict(document(FROZEN).get("scoredPhysicsPayloads", []))
+    revisions = check_physics(raw(successor), successor, document(W1), physics, frozen)
+    return {"cases": cases, "chat": registered_tests(raw, CHAT),
+            "math": check_math(record, math), "physics": revisions}
+
+
 def working_review(root, report, order=None):
     """Show unpublished comparison evidence separately. Never include it in either Git measurement."""
     plan = report["plan"]
@@ -440,11 +459,15 @@ def working_review(root, report, order=None):
     boards = current_boards(plan, raw, views, {**math, **physics})
     revised = physics_review(plan, raw, physics, views)
     trial = method_trial(plan, raw, order, math, physics, revised)
+    pilot = pilot_metrics(plan, raw, math, physics)
     if (review == latest["review"] and changes == latest["mathChanges"] and boards == latest["boards"]
-            and revised == latest["physicsReview"] and trial == latest.get("methodTrial")) or not (
-            sum(review.values()) or changes or any(revised.values()) or boards):
+            and revised == latest["physicsReview"] and trial == latest.get("methodTrial")
+            and all(value == latest[key] for key, value in pilot.items())) or not (
+            sum(review.values()) or changes or any(revised.values()) or boards or pilot["chat"]
+            or pilot["math"] or pilot["physics"] or any(pilot["cases"].values())):
         return None
-    return {**review, "mathChanges": changes, "physicsReview": revised, "boards": boards, "methodTrial": trial}
+    return {**review, **pilot, "mathChanges": changes, "physicsReview": revised, "boards": boards,
+            "methodTrial": trial}
 
 
 
@@ -459,18 +482,7 @@ def snapshot(plan, scope, order, sha, read, git):
         path = f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
         return {goal["id"]: goal for goal in document(path)["goals"]}
 
-    pilot = plan["pilot"]
-    cases = {}
-    for item in plan["cases"]:
-        key = item["id"]
-        path = f"{pilot}/fall-{key.lower()}.md"
-        cases[key] = exercises((raw(path) or b"").decode(), key)
-    chat = registered_tests(raw, CHAT)
     physics, math = catalog("PHYSIK"), catalog("MATHEMATIK")
-    record = document(f"{pilot}/math/mathematik-katalogaenderung.actual.json")
-    successor = f"{pilot}/lc/task-correction.successor.actual.json"
-    frozen = dict(document(FROZEN).get("scoredPhysicsPayloads", []))
-    revisions = check_physics(raw(successor), successor, document(W1), physics, frozen)
     def phase1(path):
         return document(f"{plan['phase1']}/{path}") if plan.get("phase1") else {}
 
@@ -483,7 +495,7 @@ def snapshot(plan, scope, order, sha, read, git):
     revised = physics_review(plan, raw, physics, names)
     cited = {row[i] for rows in later.values() for row in rows for i in (1, 3)}
     return {
-        "sha": sha, "cases": cases, "chat": chat, "math": check_math(record, math), "physics": revisions,
+        "sha": sha, **pilot_metrics(plan, raw, math, physics),
         "review": reviewed_pairs(scope, plan["dossierCommit"], phase1, math, physics),
         "mathChanges": mathematics_changes(phase1, math),
         "physicsReview": revised, "methodTrial": method_trial(plan, raw, order, math, physics, revised),
@@ -492,7 +504,7 @@ def snapshot(plan, scope, order, sha, read, git):
                                    for key, goal in subject.items() if key[:8] in cited},
         "paths": pathways(scope["pairs"], physics),
         "existing": len({key[:8] for key in math} & set(scope["candidates"])), "views": views,
-        "hasReport": bool(raw(f"{pilot}/README.md")),
+        "hasReport": bool(raw(f"{plan['pilot']}/README.md")),
         "hasDelivery": f"pull/{plan['pull']})" in (raw("docs/dev/stage-plan-management-summary.md") or b"").decode(),
     }
 

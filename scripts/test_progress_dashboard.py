@@ -1150,6 +1150,17 @@ class LearningFlow(unittest.TestCase):
             folder = root / "work" / "math"
             folder.mkdir(parents=True)
             self.assertIsNone(flow.working_review(root, measured))
+            manifest = root / flow.MANIFEST
+            manifest.parent.mkdir(parents=True, exist_ok=True)
+            manifest.write_text(f"assessment\t41\t{flow.CHAT}\n")
+            self.assertIsNone(flow.working_review(root, measured))
+            chat = root / "backend/src/test/java" / (flow.CHAT.replace(".", "/") + ".java")
+            chat.parent.mkdir(parents=True)
+            chat.write_text("test")
+            self.assertEqual(flow.working_review(root, measured)["chat"], 41)
+            self.assertEqual(measured["main"]["chat"], 0)
+            self.assertEqual(measured["preview"]["chat"], 0)
+            self.assertIsNone(flow.working_review(root, {**measured, "preview": {**measured["preview"], "chat": 41}}))
             path = root / flow.GYM / "canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
             goal = {**self.math, "resourceLinks": [{"url": "/new.png"}]}
             path.write_text(json.dumps({"goals": [goal]}))
