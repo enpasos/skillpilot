@@ -4,7 +4,7 @@ Der Compiler übersetzt den Mathematikkatalog in ein entpacktes Release-Modell. 
 
 ### Überblick und vertrauenswürdige Eingaben {#sec:qal-release-inputs}
 
-[run_curriculum_release_model_conformance.sh](repo:scripts/run_curriculum_release_model_conformance.sh) wählt das [Build-Profil 1.5](repo:contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). Am 12. Dezember 2026 verlangt es eine Landschaft mit **1.323 Zielen**, 16 Programmeinheiten, 334 Platzierungen, sechs Kompetenzachsen-Einträgen, **100 Sichten** sowie zwölf Deckdateien mit 140 Kartenzeilen. Zu den 947 Ressourcenlinks gehören 871 eingebettete Dateien mit 1.549.992.771 Byte und 76 externe Ressourcen. Für Lerneinheiten nennt das Profil zwei Einheiten, neun eigene Platzierungen und drei Deckungsprüfungen.
+[run_curriculum_release_model_conformance.sh](repo:scripts/run_curriculum_release_model_conformance.sh) wählt das [Build-Profil 1.5](repo:contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). Am 12. Dezember 2026 verlangt es eine Landschaft mit **1.324 Zielen**, 16 Programmeinheiten, 334 Platzierungen, sechs Kompetenzachsen-Einträgen, **100 Sichten** sowie zwölf Deckdateien mit 140 Kartenzeilen. Zu den 948 Ressourcenlinks gehören 872 eingebettete Dateien mit 1.550.054.128 Byte und 76 externe Ressourcen. Für Lerneinheiten nennt das Profil zwei Einheiten, neun eigene Platzierungen und drei Deckungsprüfungen.
 
 Vier Eingaben bestimmen, was der Compiler erzeugt.
 

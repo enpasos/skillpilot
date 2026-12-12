@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROFILE="contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json"
 PACKAGE_PROFILE="contracts/curriculum-package/v1.5/profiles/full-standalone-v1.5.profile.json"
 CONTRACTS_DIR="contracts/curriculum-package/v1.5"
-REDISTRIBUTION_LEDGER="curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-complex-20261212.review.json"
+REDISTRIBUTION_LEDGER="curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-complex-entry-20261212.review.json"
 OUTPUT_BASE="tmp/curriculum-release-model"
 OUTPUT_A="${OUTPUT_BASE}/mathematik-v1.5-a"
 OUTPUT_B="${OUTPUT_BASE}/mathematik-v1.5-b"
@@ -25,7 +25,7 @@ PACKAGE_INSTALL_REPORT="${PACKAGE_OUTPUT}/provision-install.json"
 PACKAGE_VERIFY_REPORT="${PACKAGE_OUTPUT}/provision-verify.json"
 PACKAGE_ACTIVATE_REPORT="${PACKAGE_OUTPUT}/provision-activate.json"
 PACKAGE_STATUS_REPORT="${PACKAGE_OUTPUT}/provision-status.json"
-EXPECTED_CONTENT_DIGEST="sha256:7f35e96c71c69157cd56b12c48db2dc292edb213344102e5d04e4d6d7f0336c9"
+EXPECTED_CONTENT_DIGEST="sha256:fb4321d876ab2405e2788f0a8680dd604db5a14a44dfa72a04f07a3837ab4b09"
 cd "${ROOT_DIR}"
 
 SOURCE_PDF_MODE="${SKILLPILOT_SOURCE_PDF_MODE:-strict}"
@@ -55,6 +55,7 @@ python3 -B scripts/validate_curriculum_release_model_fixtures.py
 python3 -B scripts/generate_curriculum_package_v13_contracts.py --check
 python3 -B scripts/generate_curriculum_package_v15_contracts.py --check
 python3 -B scripts/test_package_language_fields.py
+python3 -B scripts/test_package_card_origins.py
 python3 -B scripts/test_curriculum_package_language_editions.py
 python3 -B scripts/test_package_language_reader_v15.py
 python3 -B scripts/test_curriculum_renderer_editions.py
@@ -141,6 +142,8 @@ if [[ "${SKILLPILOT_FULL_PACKAGE_CONFORMANCE:-false}" != "true" ]]; then
   exit 0
 fi
 
+app/node_modules/.bin/tsx app/scripts/testPackageCardSelection.ts "${PROFILE}" "${OUTPUT_A}"
+
 python3 -B - "${PACKAGE_STORE}" <<'PY'
 import sys
 from pathlib import Path
@@ -162,7 +165,7 @@ npm --prefix app run --silent export:full-standalone-package -- \
   --zip \
   --expect-entry-count 1135 \
   --expect-manifest-file-count 1133 \
-  --expect-binary-asset-count 871 \
+  --expect-binary-asset-count 872 \
   --expect-content-digest "${EXPECTED_CONTENT_DIGEST}" \
   > "${PACKAGE_BUILD_REPORT}"
 

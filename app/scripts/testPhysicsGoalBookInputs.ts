@@ -2121,29 +2121,30 @@ type StageScoringSuccessor = {
   reviewAuthority: string; humanApproval: boolean
   newOfficialWholeGoalCredit: boolean; cutAndPlacementsUnchanged: boolean; planningCreditGranted: boolean; learnerResultTransfer: boolean; r2?: EvidenceFile
 }
-type MaterialRegistrySuccessor = {
-  before: EvidenceFile; after: EvidenceFile
-  allowedDelta: { path: string; operation: string; appended: string[] }
-  unchangedReviewedPlanningReleases: Record<string, string>
-}
-const materialRegistrySuccessor = readJson<MaterialRegistrySuccessor>(
+type RegistryAppend = { before: EvidenceFile; after: EvidenceFile
+  allowedDelta: { path: string; operation: string; appended: string[] }; unchangedReviewedPlanningReleases: Record<string, string> }
+const materialRegistrySuccessor = readJson<RegistryAppend>(
   'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/material-registry-successor.actual.json')
 {
-  const q43 = readJson<MaterialRegistrySuccessor>(
+  const pilot = readJson<RegistryAppend>(
+    'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-pilot-exams-v1/material-registry-successor.actual.json')
+  const q43 = readJson<RegistryAppend>(
     'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-entry-v1/material-registry-successor.actual.json')
-  assert.deepEqual(q43.before, materialRegistrySuccessor.after)
-  assert.equal(materialRegistrySuccessor.allowedDelta.appended.length, 11)
+  assert.deepEqual(pilot.before, materialRegistrySuccessor.after)
+  assert.deepEqual(q43.before, pilot.after)
   assert.deepEqual(q43.allowedDelta.appended, ['DE/Gymnasium/materials/mathematik/he-q4-complex-numbers.json'])
-  const registry = readJson<{ materials: string[]; reviewedPlanningReleases: Record<string, string> }>(q43.after.path)
-  assert.equal(sha256(readFileSync(resolve(repoRoot, q43.after.path), 'utf8')), q43.after.sha256)
-  // Reconstruct each predecessor with its exact ordered list and unchanged planning releases.
-  for (const step of [q43, materialRegistrySuccessor]) {
-    const { path, operation, appended } = step.allowedDelta
-    assert.equal(step.after.path, step.before.path)
+  const raw = readFileSync(resolve(repoRoot, q43.after.path), 'utf8')
+  assert.equal(sha256(raw), q43.after.sha256)
+  const registry = JSON.parse(raw) as { materials: string[]; reviewedPlanningReleases: Record<string, string> }
+  // Peel off each append in reverse order. Reproduce the full, byte-exact registry at every review.
+  for (const change of [q43, pilot, materialRegistrySuccessor]) {
+    const { path, operation, appended } = change.allowedDelta
     assert.deepEqual([path, operation], ['/materials', 'append'])
-    assert.deepEqual(registry.reviewedPlanningReleases, step.unchangedReviewedPlanningReleases)
+    assert.equal(change.before.path, change.after.path)
+    assert.deepEqual(registry.reviewedPlanningReleases, change.unchangedReviewedPlanningReleases)
+    assert.ok(appended.length > 0)
     assert.deepEqual(registry.materials.splice(-appended.length), appended)
-    assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'), step.before.sha256)
+    assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'), change.before.sha256)
   }
 }
 const stageScoringHashes: Record<string, string> = {
@@ -2241,7 +2242,8 @@ for (const row of currentStageOffers.assessments) {
     successor.accepted, ...successor.sourceDocuments, ...successor.reviews.flatMap(r => [r.receipt, r.response])]) {
     assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, ref.path))).digest('hex'), ref.sha256)
   }
-  // The offer predates both registry additions. The replay above checks both transitions.
+  // The offer names the registry before the eleven physics introductions. The replay above
+  // reconstructs that version through the Q4.3, mathematics pilot and physics additions.
   assert.deepEqual(materialRegistrySuccessor.before, successor.materialRegistry)
   // The offer bound the Hessian parent material in its state before the mixed E.1 exam was retired.
   // The retirement record continues that state: the current bytes differ only by the removed
@@ -2856,10 +2858,11 @@ rawLandscape.goals.forEach((goal) => {
   }
 })
 assert.deepEqual(foreignContainsEdges, [], 'Physics canonical contains must remain subject-internal')
-// The Bell goal uses relative frequencies to interpret paired measurements, adding one
-// Mathematics requirement to the 168 cross-subject edges after #428.
-assert.equal(foreignRequiresEdges.length, 169)
+// Single-slit diffraction uses radian angles. Its scalar superposition model
+// drops both spatial vector prerequisites from the 169 edges after the Bell task.
+assert.equal(foreignRequiresEdges.length, 167)
 for (const [ownerId, required] of [
+  ['f6a3a602-1e45-5018-b0ff-3d49933cf634', ['c8818eae-0c4d-4fa1-9085-04a9c95a668b']],
   ['b9fcbad4-a855-54b7-8017-4caac1e2ffb7', ['91571d3f-3651-4477-ba21-320fc4077453']],
   [FORCE_BALANCE_GOAL_ID, ['4b67bed9-06da-40b2-a306-24e9e7dfd390']],
   ['6affc2ea-ecd2-4fcd-8877-3ffa15b0425b', ['a6469c01-6ca3-5eb2-a82c-94f3d0560b32']],
@@ -4751,8 +4754,8 @@ assert.equal(c2Receipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, 
 const c2Paths = allPhysicsViewPaths.filter(path => /\/de-(mv|st)-(gk|lk|seki)\.view\.json$/u.test(path))
 assert.equal(c2Paths.length, 6)
 assert.deepEqual(c2Receipt.views.map(row => row.path).sort(compareCodePoints), c2Paths)
-const c14Receipt = readJson<HessenRelocationReceipt>(
-  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-current-force-v1/c14/reference-place-successor.actual.json')
+const c14ReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-current-force-v1/c14/reference-place-successor.actual.json'
+const c14Receipt = readJson<HessenRelocationReceipt>(c14ReceiptPath)
 assert.equal(c14Receipt.predecessorPath, c2ReceiptPath)
 assert.equal(c14Receipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, c2ReceiptPath), 'utf8')))
 const c14Paths = allPhysicsViewPaths.filter(path => /\/de-(de-gym-sekii-physics|sn|sn-sekii)-(gk|lk)\.view\.json$/u.test(path))
@@ -4771,18 +4774,51 @@ function currentReferences(path: string, topic: string): H2Ref[] {
     goalId: 'bbee4c52-4e95-5529-990f-706aa99316a3'}})
   return refs
 }
+// Single slit (#232). Undo placement changes before reading the exact C14, C2 and Bell bytes.
+const slitPlaces = readJson<HessenRelocationReceipt>(
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-single-slit-232-20261212-v1/reference-place-successor.actual.json')
+assert.equal(slitPlaces.predecessorPath, c14ReceiptPath)
+assert.equal(slitPlaces.predecessorSha256, sha256(readFileSync(resolve(repoRoot, c14ReceiptPath), 'utf8')))
+const slitPaths = allPhysicsViewPaths.filter(path => !/-seki[.-]|[/]de-bw-(sekii-)?gk[.]view[.]json$/u.test(path))
+// These lower-stage excerpts retain their own learning path. Only root lookups change.
+slitPaths.push(...allPhysicsViewPaths.filter(path => /[/]de-(?:bb|be|by|hh|rp|sn|th)-seki[.]view[.]json$/u.test(path)))
+slitPaths.sort(compareCodePoints)
+assert.equal(slitPaths.length, 77)
+assert.deepEqual(slitPlaces.views.map(row => row.path).sort(compareCodePoints), slitPaths)
+const atC14 = new Map([...c14Receipt.views, ...c2Receipt.views].map(row => [row.path, row.currentSha256]))
+const beforeSlit = new Map<string, string>()
+for (const row of slitPlaces.views) {
+  const priorSha = atC14.get(row.path) ?? bellRuntimeByFile.get(row.path.split('/').at(-1)!)!.viewSha256
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  assert.deepEqual(row.admittedTargetGoalIds, [], row.path)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  if (row.path.endsWith('-seki.view.json')) {
+    assert.deepEqual(row.addedExactReferences, [], row.path)
+    const by = row.path.endsWith('/de-by-seki.view.json')
+    assert.deepEqual(row.removedExactReferences.map(r => String(r.reference.goalId).slice(0, 8)).sort(),
+      by ? ['19f170e4', '571793bd', '94b48b93', 'c63bbffd'] : [], row.path)
+    for (const removed of row.removedExactReferences) {
+      assert.deepEqual(removed.path, ['physics-root'])
+      assert.equal(removed.reference.projectionRole, 'prerequisiteOnly')
+      assert.equal(h2ReferencePlaces(after.rootNodes).filter(ref => h2RefKey(ref) === h2RefKey(removed)).length, 1)
+    }
+  }
+  beforeSlit.set(row.path, priorRaw)
+}
+const rawAtC14 = (path: string) => beforeSlit.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
 const beforeC2 = new Map<string, string>()
 for (const row of [...c14Receipt.views, ...c2Receipt.views]) {
   assert.ok(!beforeC2.has(row.path), row.path)
   const priorSha = bellRuntimeByFile.get(row.path.split('/').at(-1)!)!.viewSha256
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  const {priorRaw, before, after} = replayHessenRelocation(row, rawAtC14(row.path), priorSha)
   assert.deepEqual(row.addedExactReferences, currentReferences(row.path, 'ab144bb3aa87'), row.path)
   assert.deepEqual(row.removedExactReferences, currentReferences(row.path, 'c4407de522ff'), row.path)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
   beforeC2.set(row.path, priorRaw)
 }
-const rawAtBell = (path: string) => beforeC2.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
+const rawAtBell = (path: string) => beforeC2.get(path) ?? rawAtC14(path)
 for (const path of allPhysicsViewPaths) {
   assert.equal(sha256(rawAtBell(path)), bellRuntimeByFile.get(path.split('/').at(-1)!)!.viewSha256, path)
 }

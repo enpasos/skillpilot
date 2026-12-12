@@ -231,9 +231,11 @@ class LearnerPersonalizationProgressionIntegrationTest {
                     .contains(requiredOrientationPath.get(index + 1));
         }
         assertThat(masteryRepository.findByLearner_SkillpilotId(learner.getSkillpilotId())).isEmpty();
+        // The open offer follows the explicit J5 preparation before the E-phase entry.
+        // Focusing the upper-stage section below restricts the offer to its own opening.
         assertThat(afterCourseProfile.frontier())
                 .extracting(goal -> goal.id())
-                .containsExactly(MATH_SEK_TWO_ORIENTATION_ID, sekOneOrientation);
+                .containsExactly(sekOneOrientation, MATH_SEK_TWO_ORIENTATION_ID);
 
         learnerService.setPlannedGoals(
                 learner.getSkillpilotId(),

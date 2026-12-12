@@ -2861,6 +2861,27 @@ class OpenAiDeCoachMcpContractTest {
     }
 
     @Test
+    void aUnitCheckNeedsBothPublishedArgumentsEvenWhenThereIsOnlyOneAvailableDeck() {
+        useCurrentContract();
+        String unit = "unit-vectors";
+        String deck = "memory-public-id";
+        when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(visualizationState());
+        when(coachTools.getCardStepFacts(LEARNER_ID, "de")).thenReturn(
+                new SrsCardStepFacts(unit, List.of(deck), 0, 1, false, null, deck, false, null));
+
+        for (var incomplete : List.<Map<String, Object>>of(
+                Map.of(), Map.of("practiceScopeId", unit), Map.of("expectedStateVersion", 0L))) {
+            var result = call(OpenAiDeV1McpContractAdapter.START_RECALL, incomplete);
+            assertThat(result.isError()).isTrue();
+            assertThat(result.structuredContent()).isInstanceOfSatisfying(Map.class, content ->
+                    assertThat(content).containsEntry("code", "INVALID_INPUT")
+                            .doesNotContainKeys("batchCapability", "cards"));
+        }
+        verify(coachTools, never()).startVerifiedRecallUnitCheck(any(), any(), any());
+        verify(coachTools, never()).startVerifiedRecallBatch(any(), any(), any(), any(Integer.class));
+    }
+
+    @Test
     void requestingUnitCheckWhileMemoryGoalIsActiveDoesNotStartDeckRecall() {
         when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(memoryState("memory-public-id"));
         // The shared start asks the service, which starts no unit check while a deck goal is active (issue #230).

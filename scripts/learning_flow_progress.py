@@ -11,6 +11,7 @@ from collections import Counter
 from graphlib import TopologicalSorter
 
 GYM = "curricula/DE/Gymnasium"
+Q43_OPENING = "d21d3651-bec2-5511-a63b-379438f8d648"
 CHAT = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest"
 REVISION_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsAssessmentRevisionIntegrationTest"
 PLAN_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsPlanReplayIntegrationTest"
@@ -339,6 +340,15 @@ def board_counts(record, read, views, goals=None):
         return None
     files = [f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json"
              for name in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
+    if record.get("unitMaterials"):
+        index = "curricula/unit-learning-materials.json"
+        materials = json.loads(read(index) or b"{}").get("materials")
+        if not isinstance(materials, list) or not materials or any(
+                not isinstance(path, str) or not path.startswith("DE/Gymnasium/materials/") or ".." in path
+                or not path.endswith(".json") for path in materials):
+            return None
+        files.append(index)
+        files.extend("curricula/" + path for path in materials)
     digest = hashlib.sha256()
     for path in sorted([*files, *views]):
         source = read(path)
@@ -441,12 +451,16 @@ def physics_review(plan, read, physics, views):
         return {"tasks": [], "placements": [], "tests": 0}
     frozen = dict(json.loads(read(FROZEN) or b"{}").get("scoredPhysicsPayloads", []))
     registry = json.loads(read(W1) or b"{}")
-    tasks = set()
-    for folder in filter(None, (directory, plan.get("methods"), plan.get("conductor"))):
-        path = f"{folder}/tasks/task-correction.successor.actual.json"
-        tasks.update(check_physics(read(path), path, registry, physics, frozen))
+    sources = {}
+    for step in ("physicsReview", "methods", "conductor", "pilotExams", "singleSlit"):
+        if plan.get(step):
+            path = f"{plan[step]}/tasks/task-correction.successor.actual.json"
+            ids = check_physics(read(path), path, registry, physics, frozen)
+            if ids:
+                sources[step] = ids
+    tasks = {key for group in sources.values() for key in group}
     placement = json.loads(read(f"{directory}/c2/reference-place-successor.actual.json") or b"{}")
-    result = {"tasks": sorted(tasks), "placements": checked_placements(placement, read, views),
+    result = {"tasks": sorted(tasks), "sources": sources, "placements": checked_placements(placement, read, views),
               "tests": registered_tests(read, REVISION_TEST)}
     if plan.get("currentForce"):
         path = plan["currentForce"] + "/c14/reference-place-successor.actual.json"
@@ -480,44 +494,58 @@ def complex_changes(plan, read):
     """Reconstruct both measured catalogs. Exclude the parent cluster's list of children."""
     if not plan.get("complex"):
         return []
-    folder = plan["complex"]
-    delta = json.loads(read(f"{folder}/view-catalog-delta.actual.json") or b"{}")
-    if not delta.get("addedGoalIds") or not delta.get("changes"):
-        return []
     from curriculum_learning_units import project_out_learning_units
+
+    catalog = json.loads(read(f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json") or b"{}")
+    current = project_out_learning_units(catalog)
+    # Replay the latest catalog change first. The earlier claims still need their exact inputs.
+    recorded = set()
+    for step in ("complexEntry", "complex"):
+        raw = read(f"{plan[step]}/view-catalog-delta.actual.json") if plan.get(step) else None
+        if step == "complexEntry" and raw is None:
+            continue
+        changes = undo_math_delta(current, json.loads(raw or b"{}"))
+        if not changes or (step == "complexEntry" and changes != {Q43_OPENING}):
+            return []
+        recorded.update(changes)
+    return sorted(key[:8] for key in recorded)
+
+
+def undo_math_delta(current, delta):
+    """Reconstruct the predecessor in the private projection and return changed goal IDs."""
+    if not delta.get("addedGoalIds") or not delta.get("changes"):
+        return None
 
     def digest(doc):
         body = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
         return hashlib.sha256(body.encode()).hexdigest()
 
-    catalog = json.loads(read(f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json") or b"{}")
-    current = project_out_learning_units(catalog)
     if digest(current) != delta.get("currentCatalogSha256WithoutLearningUnits"):
-        return []
+        return None
     goals = {g["id"]: g for g in current["goals"]}
     new = set(delta["addedGoalIds"])
     if not new.issubset(goals) or len(new) != len(delta["addedGoalIds"]):
-        return []
+        return None
     recorded = set(new)
     for row in delta["changes"]:
         key = row["goalId"]
         if key not in goals or key in recorded:
-            return []
+            return None
         goal = goals[key]
         previous = row["previous"]
         if any(goal.get(field) == value for field, value in previous.items()):
-            return []
+            return None
         if previous.keys() != {"contains"}:
             recorded.add(key)
         for field in row["addedFields"]:
             if field not in goal:
-                return []
+                return None
             del goal[field]
         goal.update(previous)
     current["goals"] = [g for g in current["goals"] if g["id"] not in new]
     if digest(current) != delta.get("previousCatalogSha256WithoutLearningUnits"):
-        return []
-    return sorted(key[:8] for key in recorded)
+        return None
+    return recorded
 
 
 def card_observations(record, board_digest, read):
@@ -555,20 +583,114 @@ def card_observations(record, board_digest, read):
     return counts
 
 
+def same_pilot_locations(record, prior):
+    """The pilot exercises must preserve every measured location and every regional result."""
+    after = prior.get("after", {})
+    regions = prior.get("regions")
+    return (record.get("unitMaterials") is True and record.get("diff") == []
+            and (after.get("combinations") or 0) > 0
+            and record.get("checkedLocations") == after["combinations"]
+            and record.get("before") == record.get("after") == after
+            and record.get("arrowGroups") == prior.get("arrowGroups")
+            and bool(regions) and record.get("regions") == [
+                {**item, "before": item["after"]} for item in regions])
+
+
+def single_slit_locations(record, pilot):
+    """The vector groups move intact. All displayed sections and arrows remain."""
+    if not same_pilot_locations(record, pilot) or record.get("checkedLocations") != 350:
+        return False
+    # Bind the reviewed child lists as well. A preparation may move without changing any total.
+    locations = json.dumps(record.get("locationChanges"), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(locations.encode()).hexdigest() == "b098cf355c96edd6fdd8c22cfcf7f734688c96a2609b778688ca3c50de4dae4a"
+
+
+def q43_entry(record, historical, read, goals):
+    """Compare only effective maps. The old, unfiltered count documents a change of method."""
+    effective = record.get("effective", {})
+    old = historical.get("after", {})
+    before = effective.get("beforeOrderedSha256", "")
+    after = effective.get("afterOrderedSha256", "")
+    if (record.get("unitMaterials") is not True or record.get("checkedLocations") != 350
+            or record.get("diff") != [] or effective.get("historical") != old
+            or effective.get("method") != "atomic-learning-basis-with-selected-structure-and-visible-references"
+            or old.get("combinations") != 350 or effective.get("changedReadings") != 24
+            or not all(re.fullmatch(r"[a-f0-9]{64}", digest) for digest in (before, after))
+            or before == after or before != effective.get("withoutOpeningSha256")):
+        return None
+    # The new entry changes the contents of a board, without moving or removing any arrow.
+    regions, counts = record["regions"], record["after"]
+    if (record["before"] != counts or counts.get("combinations") != 350 or not counts.get("digest")
+            or len(regions) != 17 or any(r["before"] != r["after"] for r in regions)
+            or {r["jurisdiction"] for r in regions} != {r["jurisdiction"] for r in historical["regions"]}
+            or any(counts[key] != sum(r["after"][key] for r in regions)
+                   for key in ("combinations", "boards", "backflows", "diagnostics"))):
+        return None
+    goal = goals.get(Q43_OPENING, {})
+    if goal.get("semanticKind") != "orientation" or goal.get("requires") != []:
+        return None
+    path = "DE/Gymnasium/materials/mathematik/he-q4-complex-numbers.json"
+    if path not in json.loads(read("curricula/unit-learning-materials.json") or b"{}").get("materials", []):
+        return None
+    material = json.loads(read("curricula/" + path) or b"{}")
+    unit = material.get("unit", {})
+    if (unit.get("orientationGoalId") != Q43_OPENING
+            or unit.get("compositionNodeId") != "he-upper-4-q4-3-forms-arithmetic-equations"
+            or any(not material.get("intro", {}).get(lang, {}).get("question") for lang in ("de", "en"))):
+        return None
+    single = unit.get("viewIds", [])
+    pairs = {tuple(pattern.format(course) for course in ("gk", "lk")) for pattern in (
+        "de-he-gym-math-{}", "de-he-gym-math-{}-g8", "de-he-gym-math-{}-g9", "de-he-gym-sekii-math-{}")}
+    if len(single) != 8 or {v for pair in pairs for v in pair} != set(single):
+        return None
+    rows = effective.get("hessianUnits", [])
+    if len(rows) != 12 or {tuple(sorted(row["views"])) for row in rows} != pairs | {(v,) for v in single}:
+        return None
+    for row in rows:
+        lk = any("-lk" in name for name in row["views"])
+        if (row.get("opening") != Q43_OPENING or row.get("translation") is not True
+                or row.get("exam") is not lk or row.get("matrix") is not lk
+                or row.get("before") != (10 if lk else 8) or row.get("after") != row["before"] + 1):
+            return None
+    return {"single": len(single), "combined": len(pairs), "historical": old["backflows"]}
+
+
 def current_boards(plan, read, views, goals):
-    for step in ("complex", "currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
+    for step in ("complexEntry", "singleSlit", "pilotExams", "complex", "currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
         if plan.get(step):
-            record = json.loads(read(f"{plan[step]}/boards.actual.json") or b"{}")
+            raw = read(f"{plan[step]}/boards.actual.json")
+            if raw is None:
+                continue
+            record = json.loads(raw or b"{}")
             valid = board_counts(record, read, views, goals)
+            if step == "complexEntry":
+                historical = json.loads(read(plan["singleSlit"] + "/boards.actual.json") or b"{}")
+                entry = q43_entry(record, historical, read, goals) if valid and valid.get("groups") else None
+                if not entry:
+                    return None
+                valid["entry"] = entry
+            if step in ("singleSlit", "pilotExams"):
+                # Never replace stale evidence with an older report that omitted the material files.
+                prior = json.loads(read(plan["complex"] + "/boards.actual.json") or b"{}")
+                pilot = (json.loads(read(plan["pilotExams"] + "/boards.actual.json") or b"{}")
+                         if step == "singleSlit" else record)
+                if valid is None or not same_pilot_locations(pilot, prior):
+                    return None
+                if step == "singleSlit":
+                    if not single_slit_locations(record, pilot):
+                        return None
+                    valid["locationChanges"] = len(record["locationChanges"])
             if valid is not None:
-                if step == "complex":
+                if step in ("complexEntry", "singleSlit", "pilotExams", "complex"):
                     scan = json.loads(read(f"{plan[step]}/course-cards.actual.json") or b"{}")
                     cards = card_observations(scan, record["inputsSha256"], read)
                     if cards:
                         valid["cards"] = cards
-                if step in ("complex", "currentForce", "representations") and plan.get("representations"):
+                if step in ("singleSlit", "pilotExams", "complex", "currentForce", "representations") and plan.get("representations"):
                     earlier = json.loads(read(plan["representations"] + "/boards.actual.json") or b"{}")
                     reference = record["before"] if step == "complex" else record["after"]
+                    if step in ("singleSlit", "pilotExams"):
+                        reference = prior["before"]
                     if (earlier.get("after") == reference and earlier.get("arrowGroups") == record.get("arrowGroups")
                             and (step == "representations" or record["before"]["backflows"] == record["after"]["backflows"])):
                         moves = representation_changes(earlier, views, read)
@@ -801,6 +923,7 @@ def matching_main_comparison(source, main, git):
     inputs = [f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json"
               for name in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
     inputs.extend(f"{GYM}/composition-views/{subject}" for subject in ("mathematik", "physik"))
+    inputs.extend(["curricula/unit-learning-materials.json", f"{GYM}/materials"])
     try:
         git("diff", "--quiet", "--no-ext-diff", base, main, "--", "app/src", *inputs)
     except subprocess.CalledProcessError:

@@ -42,7 +42,7 @@ import { applyPersonalCurriculumProjection } from './compositionViewRuntime'
 import { projectViewLearningUnits, type ViewUnitProjection } from './compositionViewUnits'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from './curriculumDisplay'
 import { normalizeLearnerProjectedEntries } from './learnerTreeProjection'
-import { placeTasksInLearnerTree, shownSectionsAbove } from './taskUnitPlacement'
+import { placeTasksInLearnerTree, shownSectionsAbove, type TaskUnitTreeOptions } from './taskUnitPlacement'
 
 /** The view ID of the units by rule of one catalog: `catalog-units:<landscapeId>`. */
 export const CATALOG_UNITS_VIEW_PREFIX = 'catalog-units:'
@@ -326,12 +326,14 @@ export interface LearnerTreeUnits<T> {
  * the checks read the same tree.
  */
 export function placeLearnerTreeUnits(entries: LandscapeEntry[], options: { catalogUnitLandscapeIds: readonly string[]
-  learnerSourceEntries: LandscapeEntry[]; language: string }): LearnerTreeUnits<LandscapeEntry> {
+  learnerSourceEntries: LandscapeEntry[]; language: string
+  /** Outside the Vite build, pass the material bindings of the measured course revision. */
+  materials?: TaskUnitTreeOptions['materials'] }): LearnerTreeUnits<LandscapeEntry> {
   const { catalogUnitLandscapeIds, learnerSourceEntries, language } = options
   const catalogUnits = placeCatalogUnitsByRule(normalizeLearnerProjectedEntries(entries,
     entry => catalogUnitLandscapeIds.includes(entry.meta.landscapeId)), { landscapeIds: catalogUnitLandscapeIds })
   const placed = placeTasksInLearnerTree(applyPersonalCurriculumProjection(catalogUnits.entries, learnerSourceEntries, language),
-    { canonicalGoals: learnerSourceEntries.flatMap(entry => entry.goals) })
+    { canonicalGoals: learnerSourceEntries.flatMap(entry => entry.goals), materials: options.materials })
   return { entries: placed.entries, catalogs: catalogUnits.catalogs,
     shownSectionAbove: shownCatalogClustersAbove(catalogUnits.catalogs, shownSectionsAbove(placed)) }
 }

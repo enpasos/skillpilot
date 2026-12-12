@@ -23,6 +23,20 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 12. Dezember 2026, 17:01 MEZ – Was die Lernenden selbst zeigen müssen
+
+Bei Pendel, Induktion, Optik und Transformator entscheidet jetzt auch die fachliche Begründung über das Bestehen. Am Einzelspalt erarbeiten die Lernenden die Phasendifferenz. Die nötige Integrationsregel steht in der Aufgabe. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 abgeschlossenen Arbeiten hinzu. 0 weitere reale Stufenpläne sind aktiviert.
+
+**Drei Kontrollstellen**
+
+1. In den [vier Pilotaufgaben](https://github.com/enpasos/skillpilot/blob/3b05747eaab2e6b727d4fd737a887744b3dc8516/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-pilot-exams-v1/README.md) kann bei keiner der 3.498 rechnerisch erfolgreichen Punkteverteilungen ein ganzer Teil fehlen. Bei der [Beugung am Einzelspalt](https://github.com/enpasos/skillpilot/blob/3b05747eaab2e6b727d4fd737a887744b3dc8516/curricula/DE/Gymnasium/quality/learning-units/math-physics-single-slit-232-20261212-v1/README.md) gilt dasselbe für alle 35 erfolgreichen Verteilungen. Ein früheres Bestehen mit sechs von zehn Punkten bleibt erhalten. Die überarbeitete Aufgabe verlangt acht.
+2. Die [Aufgaben im Chat](https://github.com/enpasos/skillpilot/blob/3b05747eaab2e6b727d4fd737a887744b3dc8516/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-pilot-exams-v1/chat.md) verbinden die Berliner Messreihen mit der Deutung von Steigungen. Der Coach nennt beim fachübergreifenden Einstieg den Zweck der Vorbereitung. In der hessischen Physik prüft der ChatGPT-Adapter vor einer Einheitsprüfung, ob die Einheit und der Lernstand noch zum Angebot passen. Beim [Mathematikpaket](https://github.com/enpasos/skillpilot/blob/3b05747eaab2e6b727d4fd737a887744b3dc8516/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-pilot-exams-v1/standalone-cards.md) setzt die erste Karte wieder ein passendes bestandenes Ziel voraus.
+3. Der Einzelspalt braucht keine Raumvektoren. In Hessen und im bundesweiten Angebot stehen die weiterhin benötigten Rechenschritte beim Quanteninterferometer. Ein alter Mathematikplan mit zwei dieser Schritte war beim ersten Verschieben veraltet. Die Gruppen ziehen jetzt unter derselben Kennung um. Alle 5.998 bisherigen Abschnittskennungen bleiben erhalten. Die 90 Physikansichten wurden neu erzeugt. In 70 Ansichten mit Oberstufe und sieben Ansichten der Sekundarstufe I ändern sich die Verweise. In 70 von 350 Kurskombinationen ändern sich Zuordnung oder Reihenfolge. Die 35.834 Teilansichten und 763 Rückpfeile bleiben erhalten.
+
+**Prüfstand.** Die Aufgaben wurden in beiden Sprachen unabhängig durch KI geprüft. Lokale Backendfälle belegen den Wiedereinstieg mit beiden AutoPilot-Einstellungen, den Sprachwechsel und die Wiederherstellung älterer Erfolge. Mit dem installierten Mathematikarchiv bestanden alle 15 Prüfungen des Paketbetriebs. Die Weitergabe bleibt bis zur Rechteprüfung gesperrt. Die Durchführung des Schulversuchs, die Beurteilung freier Antworten im Unterricht und die Erprobung mit Lernenden stehen aus.
+
+**Lieferstand.** Die Änderungen zu [#192](https://github.com/enpasos/skillpilot/issues/192), [#230](https://github.com/enpasos/skillpilot/issues/230) und [#232](https://github.com/enpasos/skillpilot/issues/232) sind lokal geprüft und in [PR #469](https://github.com/enpasos/skillpilot/pull/469) zur Prüfung. Integration und CI auf `main` stehen aus. Als Nächstes folgen die eigenständigen Nachweise zum elastischen Stoß, zu den Wellenarten und zur Paarvernichtung.
+
 ## 12. Dezember 2026, 12:02 MEZ – Hochschulkurs Lineare Algebra
 
 [PR #467](https://github.com/enpasos/skillpilot/pull/467) prüft den eigenständigen Kurs als Referenz für Lernziele, Voraussetzungen und Prüfungen. K1–K13 und F1–F7 erhalten dadurch 0 weitere Abschlüsse und es kommen 0 reale Stufenpläne hinzu. Im Hochschulkurs besitzen die 21 Einheiten jetzt alle 190 Atome. Die 21 Kartenansichten zeigten vorher 205 Pfeile, darunter 0 rückwärts gerichtete. Jetzt sind es 206 und weiterhin 0 rückwärts gerichtete.
@@ -31,7 +45,7 @@ CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
 **Nachweise und Lieferstand.** Die fachliche KI-Gegenprüfung umfasste Aufgaben, Lösungen und Bewertungsbeispiele. Alle 36 Aufgaben legen den halben Punkt für einen kleinen Fehler bei richtigem Ansatz als Obergrenze fest. 45 Backend-Tests bestanden. Die Lernbücher mit 323 deutschen und 299 englischen A4-Seiten bestanden die PDF-Prüfung einschließlich Seitenzielen und Links. Graph, Formelsatz und Kartenlayout sind lokal geprüft. Der PR ist zur Prüfung offen. Die didaktische Abnahme dieser Fassung und der Durchlauf mit Lernenden stehen aus. [Kursbefund](https://github.com/enpasos/skillpilot/blob/feat/lineare-algebra-qualitaet/curricula/US/MIT_OCW/18.06-aligned/course-quality.md) · [Bewertungsfälle](https://github.com/enpasos/skillpilot/blob/feat/lineare-algebra-qualitaet/curricula/US/MIT_OCW/18.06-aligned/scoring-review-2026-12-12.md)
 
-## 12. Dezember 2026, 11:29 MEZ – Komplexe Zahlen rechnen, zeichnen und deuten
+## 12. Dezember 2026, 17:01 MEZ – Komplexe Zahlen rechnen, zeichnen und deuten
 
 [PR #466](https://github.com/enpasos/skillpilot/pull/466) trennt die Rechnung mit Koordinaten von der geometrischen Deutung. Für die Addition genügen damit 21 statt 48 fachliche Voraussetzungen. In 350 Kurskombinationen mit 35.834 Teilansichten bleiben 763 Rückwärtspfeile. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 abgeschlossenen Arbeiten hinzu. 0 weitere reale Stufenpläne sind aktiviert.
 
@@ -43,9 +57,9 @@ CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
 **Prüfstand.** Die unabhängige fachliche KI-Prüfung wurde durch Gegenbeispiele und Tests der Punkteverteilung ergänzt. Lokal bestanden 168 Backendfälle, fünf zusätzliche Prüfungen zum engen Lernbereich, 640 hessische Planfälle und 15 Browserfälle am isolierten Paket. Die Erprobung mit Lernenden und die Rechtefreigabe zur Weitergabe stehen aus.
 
-**Lieferstand.** Integration und CI auf `main` stehen aus. Unter 220 Kursprofilen sinkt die Zahl sofort verfügbarer Karten mit ausschließlich im anderen Kurs liegenden Ursprüngen von 291 auf 276 Kombinationen von Karte und Profil. Diese Fälle bleiben einzeln zu prüfen. Als Nächstes folgen die Kernbegründungen in den drei Pilotwegen und die Vorbereitung im offenen Kurs.
+**Lieferstand.** [PR #466](https://github.com/enpasos/skillpilot/pull/466) ist mit [bf4fad07bc](https://github.com/enpasos/skillpilot/commit/bf4fad07bcd503536f82f819eb32a5538c97015a) integriert. Der [PR-Lauf](https://github.com/enpasos/skillpilot/actions/runs/48986430740) war nach der Korrektur der erwarteten Kursumfänge erfolgreich. Die [CI auf `main`](https://github.com/enpasos/skillpilot/actions/runs/48994851306) läuft. Unter 220 Kursprofilen sinkt die Zahl sofort verfügbarer Karten mit ausschließlich im anderen Kurs liegenden Ursprüngen von 291 auf 276 Kombinationen von Karte und Profil. Diese Fälle bleiben einzeln zu prüfen. Als Nächstes folgen die Kernbegründungen in den drei Pilotwegen und die Vorbereitung im offenen Kurs.
 
-## 12. Dezember 2026, 08:54 MEZ – Darstellungen vor der Anwendung und Stromstärke vor der Leiterkraft
+## 12. Dezember 2026, 12:43 MEZ – Darstellungen vor der Anwendung und Stromstärke vor der Leiterkraft
 
 [PR #465](https://github.com/enpasos/skillpilot/pull/465) verschiebt 22 Vorbereitungen in 15 Mathematiksichten sowie die Stromstärke in sechs Physiksichten. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 abgeschlossenen Arbeiten hinzu. 0 weitere reale Stufenpläne sind aktiviert.
 
@@ -59,7 +73,7 @@ Die [Leitlinie für alle Fächer](../concept/skill-graph/general-goal-system-and
 
 **Prüfstand.** In den drei zugehörigen Backendklassen liefen lokal 47 simulierte Chat-Fälle mit Pause, Wiedereinstieg und beiden AutoPilot-Einstellungen, 21 Fälle zu Prüfungen und Importen und acht Fälle zu früheren Plänen erfolgreich durch. Die unabhängige fachliche KI-Prüfung der [Lieferfolge](https://github.com/enpasos/skillpilot/blob/076dad2d143af04c5e97a93ddb45278ebf2ca197/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-current-force-v1/delivery/README.md) zeigte, dass eine vorgegebene Feldrichtung das Verständnis des Feldbildes offenlässt. Die Gegenprobe verlangt nun die Begründung aus der Pollage. Sie gehört zum Einheitenentwurf. Die Erprobung mit Lernenden steht aus.
 
-**Lieferstand.** [PR #465](https://github.com/enpasos/skillpilot/pull/465) ist in `main` integriert. Der [CI-Lauf nach der Integration](https://github.com/enpasos/skillpilot/actions/runs/48963275914) steht noch aus. Im Entwurf verlangen noch 31 direkte Verweise ein Ziel aus einer späteren Lieferung, davon 19 bereits in der ersten. Als Nächstes folgen die fachlichen Gegenproben zu diesen Voraussetzungen und der Schutz bisheriger Prüfungserfolge.
+**Lieferstand.** PR #465 ist mit [`8e2fa27a9c` auf `main`](https://github.com/enpasos/skillpilot/commit/8e2fa27a9ccadb9b9d9a1e8d319a3c3eb12cfbcd) abgeschlossen. Im [CI-Lauf nach der Integration](https://github.com/enpasos/skillpilot/actions/runs/48963275914) waren 41 Jobs erfolgreich, fünf wurden übersprungen. Im Entwurf verlangen noch 31 direkte Verweise ein Ziel aus einer späteren Lieferung, davon 19 bereits in der ersten. Als Nächstes folgen die fachlichen Gegenproben zu diesen Voraussetzungen und der Schutz bisheriger Prüfungserfolge.
 
 ## 12. Dezember 2026, 09:21 MEZ – Prüfungen und Lernorte in Mathematik und Physik
 

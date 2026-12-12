@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "previousRequires": [
+    "9dba2826-b179-59f0-8d91-5916079e5abe",
+    "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+    "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+    "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+    "c8818eae-0c4d-4fa1-9085-04a9c95a668b"
+  ],
+  "changes": [
+    {
+      "goalId": "e1abfda1-f1c4-5b32-a6bd-da605698bf73",
+      "previousExamData": {
+        "reviewStatus": "released",
+        "reviewNote": "Released after separately performed internal AI author review and root counterreview on 2026-09-07; no human or external assessment validation claimed. Evidence: quality/goal-visualization-review/physics-c648-slit-split-v1/existing-assessments-root-review-v1.json",
+        "coveredGoalIds": [
+          "f6a3a602-1e45-5018-b0ff-3d49933cf634"
+        ],
+        "coveredStrands": [
+          "LI_WELLEN"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2",
+          "AB3"
+        ],
+        "taskContent": "**Material:** Ein Einzelspalt der Breite b = 0,20 mm wird gleichmäßig und senkrecht mit kohärentem Licht der Wellenlänge λ = 500 nm beleuchtet. Der Schirm liegt im Fernfeld bei L = 2,0 m. Verwende u = b sin θ/λ und die normierte Spaltkoordinate ξ zwischen −1/2 und +1/2. Im skalaren Modell ist die normierte resultierende Amplitude A/A₀ = ∫ cos(2πuξ) dξ über diese Spaltkoordinate; die ungeraden Sinusbeiträge heben sich auf.\n\n1. Erläutere die physikalische Bedeutung dieser Überlagerung. Werte das Integral aus und stelle das normierte Intensitätsmodell einschließlich des Zentrums u = 0 auf. (4 BE)\n2. Begründe die Minima, bestimme die beiden ersten Minima auf dem Schirm und die Breite des Zentralmaximums. Warum ist m = 0 kein Minimum? (3 BE)\n3. Für Nebenmaxima liefert das Modell tan(πu) = πu. Die erste positive nichttriviale Lösung ist u ≈ 1,4303. Berechne ihre relative Intensität und Schirmlage und bewerte die Aussage „Nebenmaxima liegen exakt bei halben Ordnungen“. (3 BE)",
+        "taskContentEn": "**Material:** A single slit of width b = 0.20 mm is uniformly illuminated normally by coherent light with λ = 500 nm. A screen is in the far field at L = 2.0 m. Use u = b sin θ/λ and normalised aperture coordinate ξ from −1/2 to +1/2. In the scalar model the normalised resultant amplitude A/A₀ is the integral of cos(2πuξ) over that coordinate; odd sine contributions cancel.\n\n1. Explain the physical meaning of the superposition, evaluate the integral and construct the normalised intensity model including u = 0. (4 points)\n2. Explain the minima, find the first two screen minima and the central-maximum width. Why is m = 0 not a minimum? (3 points)\n3. Secondary maxima satisfy tan(πu) = πu. The first positive nontrivial solution is u ≈ 1.4303. Calculate its relative intensity and screen position and assess the claim that secondary maxima are exactly at half orders. (3 points)",
+        "solutionContent": "1. Die gleichmäßig verteilten Elementarwellen tragen mit ortsabhängigen Phasen zur resultierenden Amplitude bei, nicht als einzeln addierte Intensitäten. Das Integral ergibt A/A₀ = sin(πu)/(πu), daher I/I₀ = [sin(πu)/(πu)]². Für u → 0 ist der Grenzwert 1; das Zentrum ist hell. (4 BE)\n2. Nichtverschwindende ganzzahlige u = m liefern Nullstellen: b sin θₘ = m λ mit m = ±1, ±2, … . Für das erste Minimum löschen sich entsprechende Beiträge der beiden Spalthälften paarweise aus. y₁ = L tan(arcsin(λ/b)) ≈ 5,000016 mm, also erste Minima bei ±5,0 mm und Zentralbreite etwa 10,0 mm. u = 0 ist der oben bestimmte Grenzwert, kein Nullpunkt. (3 BE)\n3. Bei u = 1,4303 ist I/I₀ ≈ 0,04719 und y ≈ 7,15 mm; symmetrisch auch −7,15 mm. 1,4303 ist nicht 1,5; halbe Ordnungen sind keine exakte Regel. Die Intensitäten müssen auf derselben linearen Skala wie das Zentralmaximum verglichen werden; die Seitenmaxima sind nicht 47 %, sondern etwa 4,72 % des Zentralwerts. (3 BE)",
+        "solutionContentEn": "1. Uniformly distributed elementary waves contribute phase-dependent amplitudes, not independently summed intensities. The integral gives A/A₀ = sin(πu)/(πu), hence I/I₀ = [sin(πu)/(πu)]². The limit as u → 0 is 1, so the centre is bright. (4 points)\n2. Nonzero integer u = m gives zeros: b sin θₘ = m λ for m = ±1, ±2, … . At the first minimum corresponding contributions from the two aperture halves cancel pairwise. y₁ = L tan(arcsin(λ/b)) ≈ 5.000016 mm: first minima at ±5.0 mm and central width about 10.0 mm. u = 0 has the limit above, not a zero. (3 points)\n3. At u = 1.4303, I/I₀ ≈ 0.04719 and y ≈ 7.15 mm, with a symmetric negative position. 1.4303 is not 1.5: half orders are not an exact rule. Compare intensities on the same linear scale; the side peaks are about 4.72 %, not 47 %, of the centre. (3 points)",
+        "scoring": {
+          "maxPoints": 10,
+          "passingPoints": 6,
+          "steps": [
+            {
+              "id": "single-fraunhofer-model-1",
+              "points": 4,
+              "description": "Teilaufgabe 1: nur die zugehörige begründete Leistung der Musterlösung; Teilpunkte für nachvollziehbare Ansätze, Folgefehler nicht mehrfach werten."
+            },
+            {
+              "id": "single-fraunhofer-model-2",
+              "points": 3,
+              "description": "Teilaufgabe 2: nur die zugehörige begründete Leistung der Musterlösung; Teilpunkte für nachvollziehbare Ansätze, Folgefehler nicht mehrfach werten."
+            },
+            {
+              "id": "single-fraunhofer-model-3",
+              "points": 3,
+              "description": "Teilaufgabe 3: nur die zugehörige begründete Leistung der Musterlösung; Teilpunkte für nachvollziehbare Ansätze, Folgefehler nicht mehrfach werten."
+            }
+          ]
+        }
+      },
+      "currentExamDataSha256": "be1feb1731f388fe249dd7218dcf735eed6f0b623d18f7178e81e24611978a74"
+    }
+  ]
+}

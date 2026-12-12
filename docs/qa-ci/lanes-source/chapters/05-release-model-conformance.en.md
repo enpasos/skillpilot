@@ -4,7 +4,7 @@ The compiler turns the Mathematics catalog into an unpacked release model. The p
 
 ### Overview and trusted inputs {#sec:qal-release-inputs}
 
-[run_curriculum_release_model_conformance.sh](repo:scripts/run_curriculum_release_model_conformance.sh) selects the [1.5 build profile](repo:contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). On 12 December 2026 it requires one landscape with **1,323 goals**, 16 program units, 334 placements, six competency axis entries, **100 views** and twelve deck files with 140 card rows. The 947 resource links comprise 871 embedded files totaling 1,549,992,771 bytes and 76 external resources. The learning unit inventory calls for two units, nine own placements and three coverage reviews.
+[run_curriculum_release_model_conformance.sh](repo:scripts/run_curriculum_release_model_conformance.sh) selects the [1.5 build profile](repo:contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). On 12 December 2026 it requires one landscape with **1,324 goals**, 16 program units, 334 placements, six competency axis entries, **100 views** and twelve deck files with 140 card rows. The 948 resource links comprise 872 embedded files totaling 1,550,054,128 bytes and 76 external resources. The learning unit inventory calls for two units, nine own placements and three coverage reviews.
 
 Four inputs determine what the compiler produces.
 

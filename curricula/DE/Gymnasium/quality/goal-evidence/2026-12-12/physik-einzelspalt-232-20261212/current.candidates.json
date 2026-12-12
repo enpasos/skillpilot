@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "physik-einzelspalt-232-20261212-current",
+  "reviewedAt": "2026-12-12T11:47:24Z",
+  "reviewer": "Codex (GPT-6) · Fachprüfung durch beugung_a und beugung_b",
+  "goals": [
+    {
+      "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+      "reason": "Die normierte Intensität folgt aus der phasengerechten Addition der Beiträge über den Spalt. Die Rechenhilfe lässt die Phasenbildung und die Modellbegründung offen. Die Schirmgeometrie begrenzt die erreichbaren Minima. Der zweite Fall enthält nach der Gegenprobe eigene Ausgangsdaten für die halbierte Breite und prüft die Grenze des Modells bei ungleichmäßiger Beleuchtung. Beide unabhängigen Lesungen bestätigen die korrigierte Fassung.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "continuous-aperture-model",
+            "essentialUnderstandingDe": "Bei senkrechtem Einfall kohärenten Lichts auf einen gleichmäßig beleuchteten Einzelspalt werden im Fernfeld die Beiträge aller Spaltpunkte mit ihrer jeweiligen Phase überlagert. Für u = b sin θ / λ gilt I/I₀ = [sin(πu)/(πu)]² bei u ≠ 0. Im Zentrum stimmen alle Phasen überein, daher ist I/I₀ = 1. Das Addieren der einzelnen Intensitäten würde die Auslöschung nicht erklären.",
+            "essentialUnderstandingEn": "For coherent light normally incident on a uniformly illuminated single slit, the far-field contributions of all points in the slit are combined with their respective phases. For u = b sin θ / λ the relative intensity is I/I₀ = [sin(πu)/(πu)]² when u ≠ 0. At the center all phases agree, so I/I₀ = 1. Adding individual intensities would fail to explain cancellation.",
+            "observablePerformanceDe": "Die lernende Person bestimmt aus dem Gangunterschied die Phase, bildet mit der bereitgestellten Rechenhilfe die mittlere Amplitude und begründet den Übergang zur relativen Intensität. Sie erklärt den Zentrumwert und skizziert den normierten Verlauf mit Nullstellen.",
+            "observablePerformanceEn": "The learner finds the phase from the path difference, uses the supplied calculation aid to obtain the mean amplitude and explains how to obtain the relative intensity. The learner explains the central value and sketches the normalized pattern including its zeros."
+          },
+          {
+            "id": "minima-side-maxima-and-validity",
+            "essentialUnderstandingDe": "Auf einem beliebig ausgedehnten ebenen Schirm hinter dem Spalt sind genau die ganzzahligen Ordnungen m mit 0 < |m| < b/λ als dunkle Minima erreichbar. Die Minima m = ±1 begrenzen das Zentralmaximum, sofern beide erreichbar sind. Die Nebenmaxima folgen aus dem Intensitätsmodell und liegen nur näherungsweise bei halben Ordnungen. Gleichmäßige Beleuchtung, Fernfeld und Kleinwinkelnäherung sind getrennt zu prüfen.",
+            "essentialUnderstandingEn": "On an arbitrarily large flat screen in the forward direction, precisely the integer orders m with 0 < |m| < b/λ are accessible as dark minima. The minima m = ±1 bound the central maximum when both are accessible. The secondary maxima follow from the intensity model and lie only approximately at half orders. Uniform illumination, the far-field assumption and the small-angle approximation must be checked separately.",
+            "observablePerformanceDe": "Die lernende Person begründet die erreichbaren Minima, berechnet Schirmorte und Zentralbreite mit der exakten Schirmgeometrie und prüft die Kleinwinkelnäherung. Sie lokalisiert ein Nebenmaximum anhand von Modelldaten, bestimmt seine relative Höhe und beurteilt Änderungen der Spaltbreite und der Beleuchtung.",
+            "observablePerformanceEn": "The learner explains which minima are accessible, calculates screen positions and central width using exact screen geometry and checks the small-angle approximation. The learner locates a secondary maximum from model data, determines its relative height and assesses changes to slit width and illumination."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "continuous-aperture-model",
+            "minima-side-maxima-and-validity"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "model-construction-versus-reading",
+            "textDe": "Den Intensitätsverlauf aus der kohärenten Überlagerung der Amplituden entwickeln und vorgegebene Modelldaten darin einordnen.",
+            "textEn": "Construct the intensity pattern from coherently superposed amplitudes and interpret supplied model data in that pattern."
+          },
+          {
+            "id": "aperture-width-and-illumination",
+            "textDe": "Spaltbreite und Beleuchtungsprofil getrennt verändern.",
+            "textEn": "Vary slit width and illumination profile separately."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "fresh-single-slit-model",
+            "taskDemandDe": "Kohärentes Licht (λ = 600 nm) trifft senkrecht auf einen gleichmäßig beleuchteten Einzelspalt der Breite b = 0,30 mm. Ein ebener Schirm steht im Fernfeld bei L = 1,5 m. Für −π/2 < θ < π/2 gilt y = L tan θ. Setze u = b sin θ / λ. An der normierten Spaltposition ξ zwischen −1/2 und +1/2 beträgt der Gangunterschied zur Mitte bξ sin θ. Einer Wellenlänge entspricht die Phasendifferenz 2π. Bei ±ξ heben sich die Sinusanteile auf. Die relative Amplitude ist der Mittelwert der Kosinusanteile, die relative Intensität das Quadrat dieses Mittelwerts. Nutze auf diesem Intervall der Länge eins für k ≠ 0 die Hilfe ∫[p,q] cos(kξ) dξ = [sin(kq) − sin(kp)]/k. Bestimme das Modell und den Zentrumwert und erkläre, warum die Intensitäten der Einzelbeiträge nicht einfach addiert werden können. Skizziere den normierten Verlauf. Welche Minima sind erreichbar? Berechne die ersten Minimumorte und die Zentralbreite und prüfe die Kleinwinkelnäherung. Die erste positive Lösung von tan(πu) = πu liegt bei u ≈ 1,4303. Bestimme Lage und relative Höhe der ersten Nebenmaxima.",
+            "taskDemandEn": "Coherent light (λ = 600 nm) is normally incident on a uniformly illuminated single slit of width b = 0.30 mm. A flat screen is in the far field at L = 1.5 m. For −π/2 < θ < π/2 use y = L tan θ. Set u = b sin θ / λ. At normalized slit position ξ between −1/2 and +1/2 the path difference from the center is bξ sin θ. One wavelength corresponds to a phase difference of 2π. The sine terms at ±ξ cancel. Relative amplitude is the mean of the cosine terms, and relative intensity is the square of this mean amplitude. For k ≠ 0 use ∫[p,q] cos(kξ) dξ = [sin(kq) − sin(kp)]/k on this interval of length one. Derive the model and central value and explain why individual intensities cannot simply be added. Sketch the normalized pattern. Which minima are accessible? Find the first minimum positions and central width and check the small-angle approximation. The first positive solution of tan(πu) = πu is at u ≈ 1.4303. Determine the positions and relative height of the first secondary maxima.",
+            "expectedPerformanceDe": "Die Phase ist 2πuξ. Der Mittelwert liefert für u ≠ 0 die relative Amplitude sin(πu)/(πu). Ihr Quadrat ergibt den Intensitätsverlauf. Bei u = 0 ist jeder Kosinusanteil eins. Nur die phasenabhängige Addition erklärt die dunklen Minima bei m = ±1 bis ±499. Für |m| = 500 wäre |θ| = π/2. Mit y = L tan(arcsin(uλ/b)) folgen für die ersten Minima etwa ±3,000006 mm und für die Breite 6,000012 mm. Die Näherung y ≈ Luλ/b genügt hier auf 0,01 mm. Die ersten Nebenmaxima liegen bei etwa ±4,29 mm mit I/I₀ ≈ 0,04719. Ihr Abstand vom Zentrum entspricht keiner exakten halben Ordnung.",
+            "expectedPerformanceEn": "The phase is 2πuξ. For u ≠ 0 the mean yields the relative amplitude sin(πu)/(πu). Squaring gives the intensity pattern. At u = 0 each cosine term is one. Only phase-dependent addition explains the dark minima at m = ±1 through ±499. For |m| = 500 the angle would satisfy |θ| = π/2. Using y = L tan(arcsin(uλ/b)) gives first minima at about ±3.000006 mm and a width of 6.000012 mm. Here y ≈ Luλ/b suffices to within 0.01 mm. The first secondary maxima are at about ±4.29 mm with I/I₀ ≈ 0.04719. Their distance from the center does not correspond to an exact half order.",
+            "understandingFocusDe": "Vom Gangunterschied über die relative Amplitude zum messbaren Schirmbild.",
+            "understandingFocusEn": "Connect path differences to the measurable screen pattern via relative amplitude."
+          },
+          {
+            "id": "changed-width-and-model-limit",
+            "taskDemandDe": "Kohärentes Licht (λ = 600 nm) trifft senkrecht auf einen gleichmäßig beleuchteten Einzelspalt der Breite b = 0,30 mm. Ein ebener Schirm steht senkrecht zur optischen Achse im Fernfeld bei L = 1,5 m. Für −π/2 < θ < π/2 gilt y = L tan θ. Setze u = b sin θ / λ. Halbiere die Spaltbreite bei gleicher Wellenlänge und gleichem Schirmabstand. Begründe die Änderung der Winkel und Schirmorte der Minima. Berechne die neuen Positionen der ersten Minima und die Breite des Zentralmaximums. Was bleibt im normierten Diagramm über u erhalten? Nun wird die Spaltmitte stärker beleuchtet als die Ränder. Beurteile, ob dasselbe Modell noch gilt.",
+            "taskDemandEn": "Coherent light (λ = 600 nm) is normally incident on a uniformly illuminated single slit of width b = 0.30 mm. A flat screen is perpendicular to the optical axis in the far field at L = 1.5 m. For −π/2 < θ < π/2 use y = L tan θ. Set u = b sin θ / λ. Halve the slit width while keeping wavelength and screen distance fixed. Explain the changes to the angles and screen positions of the minima. Calculate the new positions of the first minima and the width of the central maximum. What stays the same in the normalized plot against u? Now illuminate the center more strongly than the edges. Assess whether the same model still applies.",
+            "expectedPerformanceDe": "Für dieselbe weiterhin erreichbare Ordnung verdoppelt sich sin θ. Dadurch wachsen die Beträge der Winkel und Schirmorte. Die ersten Minima liegen nun bei etwa ±6,00 mm, die Breite beträgt etwa 12,00 mm. Die Verdopplung von Winkelbeträgen und Abständen gilt näherungsweise für kleine Winkel. Die normierte Kurve über u bleibt im gemeinsamen Bereich gleich, eine unveränderte absolute Spitzenintensität folgt daraus nicht. Bei ungleichmäßiger Beleuchtung müssen die Amplituden gewichtet werden. Die bisherigen Nullstellen und Höhen der Nebenmaxima sind nicht mehr gesichert.",
+            "expectedPerformanceEn": "For the same order, provided it remains accessible, sin θ doubles. The magnitudes of the angle and screen position increase. The first minima are now at about ±6.00 mm and the width is about 12.00 mm. Doubling angle magnitudes and distances is only approximate for small angles. The normalized curve against u is unchanged on the common domain, which does not imply unchanged absolute peak intensity. Nonuniform illumination requires weighting the amplitudes. The old zeros and secondary peak heights are no longer guaranteed.",
+            "understandingFocusDe": "Die geometrische Verbreiterung von einer Änderung der Amplitudengewichte unterscheiden.",
+            "understandingFocusEn": "Distinguish geometric broadening from a change in amplitude weights."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -345,21 +345,57 @@ def goal_review_fingerprint(goal: Mapping[str, Any], rule_version: str) -> str:
     )
 
 
-def project_source_deck(value: Mapping[str, Any]) -> dict[str, Any]:
-    """Project a memory-deck source onto the closed package card-deck format 1.0.
+# Card-deck 1.0 carries origins via its existing goal tags. A reserved marker
+# distinguishes added tags from the authored ones covered by review fingerprints.
+ORIGIN_MIRROR = "skillpilot:origin-mirror"
+ORIGIN_MIRROR_ONLY = "skillpilot:origin-mirror-only"
 
-    Source format 2 (contracts/memory-deck/v2) adds the deck marker `schemaVersion`
-    and the card field `originGoalIds`. Card-deck 1.0 has neither; the package keeps
-    the reviewed relation in `lanes.memoryCards.activeCardDecisions[].originGoalIds`.
-    """
+
+def project_source_deck(value: Mapping[str, Any]) -> dict[str, Any]:
+    """Preserve the release rule in the closed runtime deck, including translations."""
     projected = copy.deepcopy(dict(value))
-    projected.pop("schemaVersion", None)
-    cards = projected.get("cards")
-    if isinstance(cards, list):
-        for card in cards:
-            if isinstance(card, dict):
-                card.pop("originGoalIds", None)
+    version = projected.pop("schemaVersion", None)
+    for card in projected.get("cards", []):
+        tags = card.get("tags", [])
+        if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
+            raise CompilationError(f"Invalid card tags for {card.get('id')}")
+        if ORIGIN_MIRROR in tags or ORIGIN_MIRROR_ONLY in tags:
+            raise CompilationError(f"Reserved package tag on source card {card.get('id')}")
+        mirrors = [tag[5:] for tag in tags if tag.startswith("goal:")]
+        if "originGoalIds" not in card:
+            if version == 2 and mirrors:
+                raise CompilationError(f"Missing card origins for {card.get('id')}")
+            continue
+        origins = card.pop("originGoalIds")
+        if (not isinstance(origins, list) or not origins
+                or not all(isinstance(i, str) and i and i == i.strip() for i in origins)
+                or len(set(origins)) != len(origins) or (mirrors and sorted(mirrors) != sorted(origins))):
+            raise CompilationError(f"Invalid card origins for {card.get('id')}")
+        if not mirrors:
+            marker = ORIGIN_MIRROR if "tags" in card else ORIGIN_MIRROR_ONLY
+            card["tags"] = [*tags, marker, *("goal:" + i for i in origins)]
     return projected
+
+
+def check_runtime_card_origins(
+    decks: Sequence[tuple[str, Mapping[str, Any]]],
+    primary_cards: Mapping[tuple[str, str], Mapping[str, Any]],
+    reviews: Mapping[tuple[str, str], Mapping[str, Any]],
+) -> None:
+    """Every edition keeps the primary deck's card order and reviewed origins."""
+    card_ids: dict[str, list[str]] = defaultdict(list)
+    for deck_id, card_id in primary_cards:
+        card_ids[deck_id].append(card_id)
+    for _, deck in decks:
+        deck_id = deck["deckId"]
+        if [card["id"] for card in deck["cards"]] != card_ids.get(deck_id):
+            raise CompilationError(f"Card identities or order differ in {deck_id}@{deck['language']}")
+        for card in deck["cards"]:
+            key = (deck_id, card["id"])
+            origins = [tag[5:] for tag in card.get("tags", []) if tag.startswith("goal:")]
+            reviewed = reviews.get(key, {}).get("originGoalIds")
+            if not isinstance(reviewed, list) or not reviewed or sorted(origins) != sorted(reviewed):
+                raise CompilationError(f"Card origins differ from review for {key} in {deck['language']}")
 
 
 def card_review_fingerprint(card: Mapping[str, Any], rule_version: str) -> str:
@@ -2408,13 +2444,17 @@ def compile_release_quality_evidence(
             key = (deck_id, card["id"])
             if key in primary_cards:
                 raise CompilationError(f"Duplicate primary card identity {key}")
+            tags = card.get("tags", [])
+            if ORIGIN_MIRROR in tags or ORIGIN_MIRROR_ONLY in tags:
+                tags = [tag for tag in tags if tag not in (ORIGIN_MIRROR, ORIGIN_MIRROR_ONLY)
+                        and not tag.startswith("goal:")]
             primary_cards[key] = {
                 "deckId": deck_id,
                 "cardId": card["id"],
                 "front": card.get("front"),
                 "back": card.get("back"),
                 "category": card.get("category"),
-                "tags": card.get("tags", []),
+                "tags": tags,
             }
     card_record_by_key: dict[tuple[str, str], Mapping[str, Any]] = {}
     removed_card_count = 0
@@ -2430,6 +2470,7 @@ def compile_release_quality_evidence(
         card_record_by_key[typed_key] = record
         if record.get("status") == "remove":
             removed_card_count += 1
+    check_runtime_card_origins(compiled_decks, primary_cards, card_record_by_key)
     active_card_decisions: list[dict[str, Any]] = []
     for key, card in primary_cards.items():
         record = card_record_by_key.get(key)

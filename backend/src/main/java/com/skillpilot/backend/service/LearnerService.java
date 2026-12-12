@@ -9660,7 +9660,7 @@ public class LearnerService {
             if (prerequisitesMet) {
                 String reason = projection.extensionPreparations().contains(goal.getId())
                         ? "Required preparation" : "Prerequisites met";
-                frontier.add(toFrontierGoal(goal, reason, null));
+                frontier.add(withPreparationTarget(toFrontierGoal(goal, reason, null), projection));
             }
         }
         frontier = new ArrayList<>(filterVerifiedRecallAvailableMemoryGoals(skillpilotId, frontier,
@@ -9710,7 +9710,15 @@ public class LearnerService {
             return frontier == null ? Collections.emptyList() : frontier;
         }
 
-        return orderFrontierByTargetOrder(frontier, projection.targetGoalIds());
+        // The learning basis appends derived preparations after the seed targets. In the
+        // offer, respect their authored placement before applying the compact choice limit.
+        // Membership, focus, study guidance and the order of unplaced goals are unchanged.
+        if (projection.learningScope() == null || projection.placedFrontierOrder().isEmpty()) {
+            return orderFrontierByTargetOrder(frontier, projection.targetGoalIds());
+        }
+        var order = new LinkedHashSet<>(projection.placedFrontierOrder());
+        order.addAll(projection.targetGoalIds());
+        return orderFrontierByTargetOrder(frontier, order);
     }
 
     private List<FrontierGoal> applyStudyGuidance(List<FrontierGoal> frontier, Map<String, StudyGuidance> guidance) {
@@ -10944,6 +10952,15 @@ public class LearnerService {
         List<List<CompositionViewService.CompositionStructureResolution>> paths = new ArrayList<>(compositionViewService == null
                 ? List.of()
                 : projection.compositionViewIds().stream().flatMap(viewId -> projectedFocusPaths(viewId, activeId, projection).stream()).toList());
+        // A preparation can have a teaching location without becoming a selectable focus.
+        // Look up that location only for an active goal in this learner's prerequisite closure.
+        if (paths.isEmpty() && compositionViewService != null && projection.learningScope() != null
+                && projection.learningScope().requiredByPaths().containsKey(activeId)) {
+            for (String viewId : projection.compositionViewIds()) {
+                paths.addAll(compositionViewService.findCoachPreparationPaths(viewId, activeId,
+                        projection.structuralGoals(), projection.learnerViews()));
+            }
+        }
         // A goal of a catalog delivered without a view: its path of catalog units, read as the sections of that catalog's
         // view by rule (review of package C, 3 December 2026).
         List<DeclaredCourseUnits.Unit> catalogPath = projection.declaredUnits().path(activeId);
@@ -11856,7 +11873,7 @@ public class LearnerService {
         activeGoalMastered = activeGoalId != null && !activeGoalId.isBlank()
                 && mastery.getOrDefault(activeGoalId, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD;
 
-        FrontierGoal activeGoal = resolveActiveGoal(activeGoalId, allGoals);
+        FrontierGoal activeGoal = withPreparationTarget(resolveActiveGoal(activeGoalId, allGoals), goalProjection);
         boolean activeGoalIsMemory = isMemoryFrontierGoal(activeGoal);
 
         if (curriculumId != null) {
@@ -13796,6 +13813,24 @@ public class LearnerService {
                 .withEnglishText(titleEn, description.isEmpty() ? null : "Planned learning area from the curriculum view.");
     }
 
+    /** Use the personal learning basis, never a global reverse lookup. A witness explains a use
+     * of the preparation. It does not choose a successor or expose a future assessment. */
+    private FrontierGoal withPreparationTarget(FrontierGoal goal, GoalProjection projection) {
+        if (goal == null || projection == null || projection.learningScope() == null) return goal;
+        var scope = projection.learningScope();
+        var path = scope.requiredByPaths().get(goal.id());
+        if (path == null || path.size() < 2 || !scope.seedAtomicGoalIds().contains(path.getFirst())) return goal;
+        for (String id : path) {
+            var step = projection.visibleGoals().get(id);
+            if (step == null || CompletionProfileCompiler.isAssessment(step)
+                    || CompletionProfileCompiler.isMemory(step) || CompletionProfileCompiler.isOrientation(step)) {
+                return goal;
+            }
+        }
+        var target = projection.visibleGoals().get(path.getFirst());
+        return goal.withPreparationTarget(new FrontierGoal.PreparationTarget(target.getTitle(), target.getTitleEn()));
+    }
+
     private FrontierGoal toFrontierGoal(LearningGoal goal, String reason, com.skillpilot.backend.landscape.ExamData examData) {
         if (goal == null) {
             return null;
@@ -14800,7 +14835,7 @@ public class LearnerService {
                 declared, projection.learnerViews(), projection.extensionPreparations(), projection.explicitExtensionLandscapeIds(),
                 projection.extensionPreparationTopology(), projection.excludedCardOriginsByLandscape(), Map.copyOf(taskPlacements),
                 projection.catalogUnitLandscapeIds(), CatalogUnitsByRule.Trees.of(placedCatalogTrees.values()),
-                projection.courseExcludedGoalIds());
+                projection.courseExcludedGoalIds(), projection.placedFrontierOrder());
     }
 
     /**
@@ -14936,7 +14971,8 @@ public class LearnerService {
                 projection.compositionViewApplied(), learningScope, immutableGoalMap(canonical), DeclaredCourseUnits.EMPTY,
                 projection.learnerViews(), Set.copyOf(extensionPreparations), projection.explicitExtensionLandscapeIds(),
                 extensionPreparations.isEmpty() ? null : compilation.topology(), Map.copyOf(excludedCardOriginsByLandscape),
-                projection.taskPlacements(), projection.catalogUnitLandscapeIds(), projection.catalogTrees(), courseExcluded);
+                projection.taskPlacements(), projection.catalogUnitLandscapeIds(), projection.catalogTrees(), courseExcluded,
+                projection.placedFrontierOrder());
     }
 
     /**
@@ -15069,7 +15105,7 @@ public class LearnerService {
                     identity.prerequisiteOnlyGoalIds(), identity.structuralGoals(), identity.compositionViewIds(),
                     identity.presentationRootGoalIds(), identity.compositionViewApplied(), identity.learningScope(),
                     identity.canonicalPrerequisiteGoals(), DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null,
-                    Map.of(), Map.of(), Set.of(curriculumId), CatalogUnitsByRule.Trees.EMPTY, Set.of());
+                    Map.of(), Map.of(), Set.of(curriculumId), CatalogUnitsByRule.Trees.EMPTY, Set.of(), List.of());
         }
         Map<String, Map<String, Object>> effectiveConfig =
                 config == null ? Collections.emptyMap() : config;
@@ -15283,6 +15319,8 @@ public class LearnerService {
                 placeTasks(placedViews, compositionStructuralGoals, allGoals, learnerViews);
         var projectedViews = Map.copyOf(learnerViews);
         var explicitLandscapeIds = Set.copyOf(explicitExtensionLandscapeIds);
+        var placedFrontierOrder = PreparationPlacement.order(placedViews.values(),
+                effectiveTargetGoalIds, effectivePrerequisiteOnlyGoalIds);
         GoalProjection provisionalProjection = new GoalProjection(
                 immutableGoalMap(scopedGoals),
                 Collections.unmodifiableSet(effectiveTargetGoalIds),
@@ -15292,7 +15330,7 @@ public class LearnerService {
                 Collections.emptyList(),
                 true, null, Map.of(), DeclaredCourseUnits.EMPTY,
                 projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements,
-                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY, Set.of());
+                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY, Set.of(), placedFrontierOrder);
         List<String> effectivePresentationRootGoalIds = orderVisibleFocusGoalIds(
                         presentationRootGoalIds,
                         provisionalProjection.visibleGoals()).stream()
@@ -15307,7 +15345,7 @@ public class LearnerService {
                 effectivePresentationRootGoalIds,
                 true, null, Map.of(), DeclaredCourseUnits.EMPTY,
                 projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements,
-                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY, Set.of());
+                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY, Set.of(), placedFrontierOrder);
     }
 
     /**
@@ -15622,7 +15660,9 @@ public class LearnerService {
              * that were in it only through them. Read like retired goals by stored plans; a card whose counted
              * understanding goals all left with them leaves the deck.
              */
-            Set<String> courseExcludedGoalIds) {
+            Set<String> courseExcludedGoalIds,
+            /** Authored order including explicit preparations, for ranking eligible choices only. */
+            List<String> placedFrontierOrder) {
         GoalProjection(Map<String, LearningGoal> visibleGoals, Set<String> targetGoalIds, Set<String> prerequisiteOnlyGoalIds,
                 Map<String, LearningGoal> structuralGoals, Set<String> compositionViewIds, List<String> presentationRootGoalIds,
                 boolean compositionViewApplied, PersonalCurriculumLearningScope learningScope,
@@ -15630,7 +15670,7 @@ public class LearnerService {
             this(visibleGoals, targetGoalIds, prerequisiteOnlyGoalIds, structuralGoals, compositionViewIds,
                     presentationRootGoalIds, compositionViewApplied, learningScope, canonicalPrerequisiteGoals,
                     DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null, Map.of(), Map.of(), Set.of(),
-                    CatalogUnitsByRule.Trees.EMPTY, Set.of());
+                    CatalogUnitsByRule.Trees.EMPTY, Set.of(), List.of());
         }
 
         private GoalProjection withCourseExclusions(Set<String> ids, Map<String, Set<String>> cardOrigins) {
@@ -15641,7 +15681,7 @@ public class LearnerService {
                     compositionViewIds, presentationRootGoalIds, compositionViewApplied, learningScope,
                     canonicalPrerequisiteGoals, declaredUnits, learnerViews, extensionPreparations,
                     explicitExtensionLandscapeIds, extensionPreparationTopology, Map.copyOf(excluded),
-                    taskPlacements, catalogUnitLandscapeIds, catalogTrees, Set.copyOf(ids));
+                    taskPlacements, catalogUnitLandscapeIds, catalogTrees, Set.copyOf(ids), placedFrontierOrder);
         }
 
         private Set<String> regularTargetGoalIds() {

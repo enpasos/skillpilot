@@ -35,6 +35,18 @@ Die [hessische Zuordnung für Q4.3](../../../mapping/DE-HE/upper-secondary/hesse
 
 Mit eigenem Einführungsmaterial wird die Einheit bei der automatischen Zuordnung von Prüfungen anders behandelt. Die Klausur würde dadurch eine Ebene nach oben wandern. Deshalb trägt die Einheit die schon bisher dort sichtbare Klausur direkt. Beide Autorenansichten verwenden dieselbe Stelle, damit die zusammengeführte Ansicht keine Kopie in den Übungen behält. Die Kursregel schließt sie im Grundkurs weiterhin aus.
 
+## Was sich auf der Karte ändert
+
+Der [Vergleich der Karten](boards.actual.json) prüft 350 Fach- und Kurskombinationen. In den acht hessischen Mathematikansichten und in 16 Kombinationen mit Physik kommt genau ein Einstieg hinzu. Lässt man ihn weg, bleiben Eltern, Kinder und Reihenfolge vollständig erhalten. Die vier zusammengeführten Ansichten beider Kurse werden zusätzlich geprüft.
+
+Die [Prüfung der Sichtbarkeit](board-check.mts) zählt auf beiden Seiten nur Ziele im tatsächlichen Lernumfang und die zugehörigen Abschnitte. Sie ergibt vorher und nachher 35.777 Tafeln mit 757 Rückgriffen. Die frühere Auswertung mit 35.834 Tafeln und 763 Rückgriffen hatte auch ausgeblendete Einträge berücksichtigt. Die Differenz ist eine Korrektur der Messung. Der Einstieg beseitigt keinen fachlichen Rückgriff. Für die [Lernkarten](course-cards.actual.json) bleibt der Vergleich der 220 Kursprofile separat nachvollziehbar.
+
+Zur Wiederholung vom Wurzelverzeichnis des Repositorys mit installiertem Frontend und verfügbarem Git-Stand `2ed13266f1` genügt der folgende Aufruf.
+
+```bash
+node --import ./app/node_modules/tsx/dist/loader.mjs curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1/compare-boards.mts --complex-entry
+```
+
 ## Wiedereinstieg und Bestand
 
 - Der [Coach-Test](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/HessianMathQ43OpeningIntegrationTest.java) öffnet die Einheit im Chat, wechselt die Sitzung und setzt das Lernen mit und ohne AutoPilot fort. „Weiter“ schließt nur die Einführung ab. Nach einem Vorzeichen- oder Quadrantenfehler bleibt das erste Fachziel aktiv. Erst nach der im Test vorgegebenen Korrektur meldet der simulierte Coach den Erfolg. Die nächste Leistung bleibt offen. Eine bereits aktive Aufgabe zur Verschiebung bleibt bei erneutem Lesen aktiv.

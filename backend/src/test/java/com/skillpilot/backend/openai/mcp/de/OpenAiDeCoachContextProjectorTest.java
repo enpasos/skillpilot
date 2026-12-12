@@ -792,6 +792,38 @@ class OpenAiDeCoachContextProjectorTest {
     }
 
     @Test
+    void preparationExplainsACourseGoalWithoutAddingItToTheChatGptOffer() throws Exception {
+        var projector = new OpenAiDeCoachContextProjector(
+                new CoachStateProjection("https://skillpilot.test"), "https://skillpilot.test");
+        var purpose = new FrontierGoal.PreparationTarget("Extremstellen begründen", "Justify extrema");
+        var prep = contentGoal("prep", "Ableitungen untersuchen")
+                .withEnglishText("Investigate derivatives", "Compare slopes.")
+                .withPreparationTarget(purpose);
+        var other = contentGoal("other", "Flächen bestimmen").withEnglishText("Find areas", "Find areas.");
+        var options = List.of(prep, other);
+        var open = goalState("setActiveGoal", null, options, options);
+        var active = goalState("teachActiveGoal", prep, options, List.of());
+        for (String language : List.of("de", "en-US")) {
+            String title = "de".equals(language) ? purpose.title() : purpose.titleEn();
+            String foreign = "de".equals(language) ? purpose.titleEn() : purpose.title();
+            var offer = projector.project(open, PersonalizationPlan.complete(List.of()), true, language);
+            assertThat(offer.options()).extracting(OpenAiDeCoachContext.Option::id)
+                    .containsExactly(prep.id(), other.id());
+            assertThat(offer.frontier()).extracting(OpenAiDeCoachContext.Goal::goalId)
+                    .containsExactly(prep.id(), other.id());
+            assertThat(offer.options().getFirst().goalIds()).containsExactly(prep.id());
+            assertThat(offer.options().getFirst().description()).containsOnlyOnce(title);
+            assertThat(offer.frontier().getFirst().description()).containsOnlyOnce(title);
+            assertThat(offer.frontier().getLast().description()).doesNotContain(title);
+            assertThat(new ObjectMapper().writeValueAsString(offer)).doesNotContain("preparationTarget", foreign);
+            var started = projector.project(active, PersonalizationPlan.complete(List.of()), true, language);
+            assertThat(started.frontier()).isEmpty();
+            assertThat(started.activeGoal().goalId()).isEqualTo(prep.id());
+            assertThat(started.activeGoal().description()).containsOnlyOnce(title).doesNotContain(foreign);
+        }
+    }
+
+    @Test
     void openGoalSelectionKeepsItsPublishedCandidatesVisible() {
         OpenAiDeCoachContextProjector projector = new OpenAiDeCoachContextProjector(
                 new CoachStateProjection("https://skillpilot.test"),
