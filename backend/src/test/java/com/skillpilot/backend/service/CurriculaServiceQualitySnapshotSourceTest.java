@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.api.CurriculumOverview;
 import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LandscapeSummary;
+import com.skillpilot.backend.landscape.SkillLandscape;
 import com.skillpilot.backend.repository.CurriculumChampionRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
@@ -16,6 +17,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.util.ReflectionTestUtils;
 
 class CurriculaServiceQualitySnapshotSourceTest {
 
@@ -38,6 +40,10 @@ class CurriculaServiceQualitySnapshotSourceTest {
                 "de-DE",
                 List.of())));
         ObjectMapper repositoryPoison = mock(ObjectMapper.class);
+        SkillLandscape installed = new SkillLandscape();
+        installed.setLandscapeId("package-landscape");
+        installed.setLearningUnitCoverage("complete");
+        when(landscapes.getById("package-landscape")).thenReturn(installed);
 
         CurriculaService service = new CurriculaService(
                 landscapes,
@@ -49,6 +55,8 @@ class CurriculaServiceQualitySnapshotSourceTest {
                 mock(CompositionViewService.class),
                 repositoryPoison,
                 new PackageCurriculumQualitySnapshotProvider());
+        ReflectionTestUtils.setField(service, "courseQualityProfileService", new CourseQualityProfileService(
+                new ObjectMapper(), mock(ChampionPracticeFingerprint.class), mock(DeckResourceService.class), landscapes));
 
         CurriculumOverview curriculum = service.getSnapshot().curricula().getFirst();
 
@@ -59,6 +67,7 @@ class CurriculaServiceQualitySnapshotSourceTest {
         assertThat(curriculum.qualityWarnings()).isZero();
         assertThat(curriculum.qualityFailures()).isZero();
         assertThat(curriculum.subjectQuality()).isEmpty();
+        assertThat(curriculum.courseQualityProfile()).isNull();
         verifyNoInteractions(repositoryPoison);
     }
 }

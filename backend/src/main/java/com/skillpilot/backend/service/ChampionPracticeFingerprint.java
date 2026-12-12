@@ -139,7 +139,7 @@ public class ChampionPracticeFingerprint {
         return practiced;
     }
 
-    private String assetDigest(String url) throws Exception {
+    String assetDigest(String url) throws Exception {
         var resource = resources.getResource("classpath:static" + url);
         if (!resource.exists()) throw new IllegalStateException("Missing practice material");
         long modified = resource.lastModified();
