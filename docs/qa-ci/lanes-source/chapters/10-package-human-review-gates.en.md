@@ -2,7 +2,7 @@
 
 This chapter consolidates the six strictly independent human sign-off gates that the automated toolchain is forbidden to decide on its own (initially scoped to `org.skillpilot.curriculum.de.gymnasium.mathematik`; any hash or content drift automatically marks affected prior approvals stale).
 
-**As of 12 December 2026.** The Mathematics 1.5 package has 869 pending binary file decisions and three decisions on other content classes. Separately, source verification lists 481 pending human decisions and 9,497 technical matches. The license mapping in `LICENSING.md` grants no clearance for third-party sources or images. M7 denotes machine quality assurance.
+**As of 12 December 2026.** The Mathematics 1.5 package has 871 pending binary file decisions and three decisions on other content classes. Separately, source verification lists 481 pending human decisions and 9,497 technical matches. The license mapping in `LICENSING.md` grants no clearance for third-party sources or images. M7 denotes machine quality assurance.
 
 ### Overview of the Six Independent Gates {#sec:qal-hr-overview}
 
@@ -10,9 +10,9 @@ This chapter consolidates the six strictly independent human sign-off gates that
 | Gate | Open scope | Blocks | Primary work source |
 | --- | --- | --- | --- |
 | `HR-001` Visual quality | Current hash-bound visual inventory; human approvals separate from M7 | Domain publication readiness | `curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json` |
-| `HR-002` Image rights | `869` asset decisions in the 1.5 ledger | Public redistribution | `curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-preparations-20261212.review.json` |
+| `HR-002` Image rights | `871` asset decisions in the 1.5 ledger | Public redistribution | `curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-complex-20261212.review.json` |
 | `HR-003` Non-binary rights | `3` class decisions (`skillpilot-data`, `official-source-evidence`, `generated-metadata`) | Public redistribution | Same redistribution ledger |
-| `HR-004` Source-text verification | `481` record decisions (alongside `9,497` technical matches) | Source QA / promotion | `curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261212-tangent.review.json` |
+| `HR-004` Source-text verification | `481` record decisions (alongside `9,497` technical matches) | Source QA / promotion | `curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261212-complex.review.json` |
 | `HR-005` Ontology sign-off | `1` hash-bound domain/ontology and legal expert sign-off | Ontology promotion | `DPK-008c` FWU receipt & `DPK-008d` reverse receipt |
 | `HR-006` Signature & `stable` | `1` trust/release decision per release group | Public `stable` release | Future `DPK-011` release index |
 :::
@@ -20,7 +20,7 @@ This chapter consolidates the six strictly independent human sign-off gates that
 ### Domain, Rights, and Source-Text Gates (`HR-001` through `HR-004`) {#sec:qal-hr-content-rights}
 
 - **`HR-001` (Domain visual sign-off):** Verifies mathematical accuracy of all values/relations, fit to learning goal and age group, legibility, language, and alt text on the exact asset hash (`human-approved`, `rejected`, `deferred-provider-limitation`).
-- **`HR-002` (Binary asset rights):** The current 1.5 ledger binds 869 assets to exact hashes and records `pending-human-review`, `review-required`, and `licenseExpression: null`; 19 are marked user-provided. Provenance labels grant no license. Rights decisions require source or provider terms, license expression, evidence, reviewer, and timestamp. Assets lacking clearance must be removed or replaced before public release.
+- **`HR-002` (Binary asset rights):** The current 1.5 ledger binds 871 assets to exact hashes and records `pending-human-review`, `review-required`, and `licenseExpression: null`; 19 are marked user-provided. Provenance labels grant no license. Rights decisions require source or provider terms, license expression, evidence, reviewer, and timestamp. Assets lacking clearance must be removed or replaced before public release.
 - **`HR-003` (Non-binary artifact rights):** Only `software-contracts` (bound to the root `LICENSE` hash) clears automatically as Apache-2.0. Open classes are (1) `skillpilot-data`, (2) `official-source-evidence` (distinguishing bare facts/metadata, original paraphrase, and protected wording), and (3) `generated-metadata`.
 - **`HR-004` (Source-text verification):** The current ledger contains 481 pending human decisions alongside 9,497 technical matches. Technical matching grants no rights clearance. Decisions (`verified-verbatim`, `verified-normalized-transcription`, `reviewed-paraphrase`, `rejected`) remain bound through `reviewEvidenceSha256` to source text, passage, PDF, and locator.
 

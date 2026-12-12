@@ -29,6 +29,7 @@ PUBLICATION_PROFILE_20261204_H6 = ROOT / source_verification.V13_CANDIDATE_20261
 PUBLICATION_PROFILE_20261208_CASE9 = ROOT / source_verification.V13_CANDIDATE_20261208_CASE9.profile_path
 PUBLICATION_PROFILE_20261209_EXTREMUM = ROOT / source_verification.V13_CANDIDATE_20261209_EXTREMUM.profile_path
 PUBLICATION_PROFILE_20261211_DERIVATIVE = ROOT / source_verification.V13_CANDIDATE_20261211_DERIVATIVE.profile_path
+PUBLICATION_PROFILE_20261212_TANGENT = ROOT / source_verification.V13_CANDIDATE_20261212_TANGENT.profile_path
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -38,7 +39,11 @@ PUBLICATION_COUNT_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1"
     / "round-0336/package-publication-quality-counts.actual.json"
 )
-EXTREMUM_ASSESSMENT_SOURCE = "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json"
+V2_ASSESSMENT_SOURCES = (
+    "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json",
+    "data/assessment-sources/complex-translation-20261212-v1/author-assessments.json",
+    "data/assessment-sources/roots-of-unity-20261212-v1/author-assessments.json",
+)
 PUBLICATION_EXTREMUM_SUCCESSIONS = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/math-extremum-p1-AM/successions.actual.json"
 )
@@ -318,7 +323,8 @@ def publication_evidence_20261203_profile() -> dict:
     )
 
 
-def apply_review_successions(profile: dict, evidence_path: Path, profile_id: str, version: str) -> dict:
+def apply_review_successions(profile: dict, evidence_path: Path, profile_id: str, version: str,
+                             *, advance_cards: bool = False) -> dict:
     profile = copy.deepcopy(profile)
     profile["profileId"] = profile_id
     profile["version"] = version
@@ -329,8 +335,11 @@ def apply_review_successions(profile: dict, evidence_path: Path, profile_id: str
     for lane, category in (("semanticAtomicity", "A"), ("memoryCards", "M")):
         binding = profile["qualitySources"][lane]
         record = reviews[category]
-        for field in ("Config", "Review"):
-            key = field.lower() + "Path"
+        fields = ["Config", "Review"]
+        if advance_cards and category == "M":
+            fields.append("CardReview")
+        for field in fields:
+            key = field[0].lower() + field[1:] + "Path"
             if binding[key] != record["old" + field + "Path"]:
                 raise ValueError(f"{lane} predecessor {key} differs from its reviewed succession")
             for generation in ("old", "next"):
@@ -338,6 +347,9 @@ def apply_review_successions(profile: dict, evidence_path: Path, profile_id: str
                 if "sha256:" + hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != record[generation + field + "Sha256"]:
                     raise ValueError(f"{lane} {generation} {key} differs from its reviewed bytes")
             binding[key] = record["next" + field + "Path"]
+        if advance_cards and category == "M":
+            if load(ROOT / binding["configPath"])["cardReviewPath"] != binding["cardReviewPath"]:
+                raise ValueError("The successor memory config binds a different card review")
     return profile
 
 
@@ -467,7 +479,7 @@ def publication_evidence_20261211_derivative_profile() -> dict:
     )
 
 
-def publication_evidence_profile() -> dict:
+def publication_evidence_20261212_tangent_profile() -> dict:
     predecessor = publication_evidence_20261211_derivative_profile()
     if PUBLICATION_PROFILE_20261211_DERIVATIVE.read_bytes() != raw(predecessor):
         raise ValueError("Immutable 11 December derivative publication profile differs from its derivation")
@@ -475,7 +487,27 @@ def publication_evidence_profile() -> dict:
         predecessor,
         ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-12"
              / "math-tangent-slope-20261212-AM/successions.actual.json",
-        PUBLICATION_PROFILE_ID, "1.3.10",
+        source_verification.V13_CANDIDATE_20261212_TANGENT.profile_id, "1.3.10",
+    )
+
+
+def publication_evidence_profile() -> dict:
+    predecessor = publication_evidence_20261212_tangent_profile()
+    if PUBLICATION_PROFILE_20261212_TANGENT.read_bytes() != raw(predecessor):
+        raise ValueError("Immutable 12 December tangent publication profile differs from its derivation")
+    folder = ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-12/math-complex-current-20261212-AM"
+    successions = folder / "successions.actual.json"
+    successor = apply_review_successions(
+        predecessor, successions, PUBLICATION_PROFILE_ID, "1.3.11", advance_cards=True,
+    )
+    # Bavaria reassigns existing edges. Hesse adds three reviewed edges whose
+    # individual match types come from the corresponding raw mappings.
+    successor["expectedCounts"]["mappings"].update(
+        decisionEdges=32951, rawMappingEdges=32903, decisionMatchTypesDerivedFromRawMappings=2254,
+    )
+    return apply_quality_count_record(
+        successor, PUBLICATION_PROFILE_20261212_TANGENT, successions,
+        folder / "package-publication-quality-counts.actual.json", PUBLICATION_PROFILE,
     )
 
 
@@ -540,11 +572,13 @@ def renderer_review_schema(previous: dict) -> dict:
     }
     schema["$defs"]["rendererManifestDecision"] = decision
     schema["$defs"]["assetDecision"]["oneOf"].append({"$ref": "#/$defs/rendererManifestDecision"})
-    # The structured task source of extremum package 1 (9 December) is a
-    # current-format classification only; format 1 keeps its exact bytes.
-    extremum_override = copy.deepcopy(schema["$defs"]["pathClassificationOverride"]["oneOf"][-1])
-    extremum_override["properties"]["pathPrefix"] = {"const": EXTREMUM_ASSESSMENT_SOURCE}
-    schema["$defs"]["pathClassificationOverride"]["oneOf"].append(extremum_override)
+    # Extend only review format 2. Format 1 keeps its exact source list.
+    overrides = schema["$defs"]["pathClassificationOverride"]["oneOf"]
+    structured_source = overrides[-1]
+    for path in V2_ASSESSMENT_SOURCES:
+        override = copy.deepcopy(structured_source)
+        override["properties"]["pathPrefix"] = {"const": path}
+        overrides.append(override)
     return schema
 
 
@@ -648,6 +682,7 @@ def generated() -> dict[Path, bytes]:
     result[PUBLICATION_PROFILE_20261208_CASE9] = raw(publication_evidence_20261208_case9_profile())
     result[PUBLICATION_PROFILE_20261209_EXTREMUM] = raw(publication_evidence_20261209_extremum_profile())
     result[PUBLICATION_PROFILE_20261211_DERIVATIVE] = raw(publication_evidence_20261211_derivative_profile())
+    result[PUBLICATION_PROFILE_20261212_TANGENT] = raw(publication_evidence_20261212_tangent_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
     result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
     result[source_verification.V13_CANDIDATE_20261202.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261202))
@@ -659,6 +694,7 @@ def generated() -> dict[Path, bytes]:
     result[source_verification.V13_CANDIDATE_20261208_CASE9.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261208_CASE9))
     result[source_verification.V13_CANDIDATE_20261209_EXTREMUM.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261209_EXTREMUM))
     result[source_verification.V13_CANDIDATE_20261211_DERIVATIVE.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261211_DERIVATIVE))
+    result[source_verification.V13_CANDIDATE_20261212_TANGENT.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261212_TANGENT))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)

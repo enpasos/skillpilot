@@ -68,7 +68,8 @@ V15_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.5/packa
 V15_PREVIOUS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5.review.json")
 V15_TANGENT_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-tangent-20261212.review.json")
 V15_TABLE_PLACEMENT_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-table-placement-20261212.review.json")
-V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-preparations-20261212.review.json")
+V15_PREPARATIONS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-preparations-20261212.review.json")
+V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-complex-20261212.review.json")
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
 REVIEW_SCHEMA_VERSION = 1
@@ -128,6 +129,15 @@ PATH_CLASSIFICATION_OVERRIDES: tuple[dict[str, str], ...] = (
         "classId": "skillpilot-data",
         "provenanceClass": "skillpilot-authored",
     },
+)
+
+STRUCTURED_ASSESSMENT_SOURCES = (
+    ("stage-plan", "data/assessment-sources/stage-plan-direct-evidence-20261115-v7/reviewed-assessments.json"),
+    ("task64", "data/assessment-sources/task64-digital-correction-20261115-v1/reviewed-assessment.json"),
+    ("vector", "data/assessment-sources/plane-vector-ladder-20261128-typesetting-v1/author-assessments.json"),
+    ("extremum", "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json"),
+    ("complex-translation", "data/assessment-sources/complex-translation-20261212-v1/author-assessments.json"),
+    ("roots-of-unity", "data/assessment-sources/roots-of-unity-20261212-v1/author-assessments.json"),
 )
 
 USER_PROVIDED_RE = re.compile(r"user-provided", re.IGNORECASE)
@@ -2400,10 +2410,7 @@ def run_self_test(
     )
 
     if TARGET_PROFILE_ID in ("full-standalone-v1.3", "full-standalone-v1.5"):
-        for label, source_path in (
-            ("vector", "data/assessment-sources/plane-vector-ladder-20261128-typesetting-v1/author-assessments.json"),
-            ("extremum", "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json"),
-        ):
+        for label, source_path in STRUCTURED_ASSESSMENT_SOURCES:
             source_indexes = [i for i, row in enumerate(review["pathClassificationOverrides"])
                               if row.get("pathPrefix") == source_path]
             if len(source_indexes) != 1 or review["pathClassificationOverrides"][source_indexes[0]] != {
@@ -2577,27 +2584,12 @@ def select_runtime_v13_candidate() -> None:
     TARGET_PROFILE_PATH = "contracts/curriculum-package/v1.3/profiles/full-standalone-v1.3.profile.json"
     SCHEMA_ID = SCHEMA_ID.replace("/v1/", "/v1.3/")
     REVIEW_ID = "de-gymnasium-mathematik-v1.3"
-    PATH_CLASSIFICATION_OVERRIDES = (*PATH_CLASSIFICATION_OVERRIDES, {
+    PATH_CLASSIFICATION_OVERRIDES += tuple({
         "role": "provenance-report",
-        "pathPrefix": "data/assessment-sources/stage-plan-direct-evidence-20261115-v7/reviewed-assessments.json",
+        "pathPrefix": source_path,
         "classId": "skillpilot-data",
         "provenanceClass": "skillpilot-authored",
-    }, {
-        "role": "provenance-report",
-        "pathPrefix": "data/assessment-sources/task64-digital-correction-20261115-v1/reviewed-assessment.json",
-        "classId": "skillpilot-data",
-        "provenanceClass": "skillpilot-authored",
-    }, {
-        "role": "provenance-report",
-        "pathPrefix": "data/assessment-sources/plane-vector-ladder-20261128-typesetting-v1/author-assessments.json",
-        "classId": "skillpilot-data",
-        "provenanceClass": "skillpilot-authored",
-    }, {
-        "role": "provenance-report",
-        "pathPrefix": "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json",
-        "classId": "skillpilot-data",
-        "provenanceClass": "skillpilot-authored",
-    })
+    } for _, source_path in STRUCTURED_ASSESSMENT_SOURCES)
     CLASS_SPECS = tuple({**spec, "artifactRoles": spec["artifactRoles"] +
                         (["learning-unit-coverage-review"] if spec["classId"] == "skillpilot-data" else [])}
                        for spec in CLASS_SPECS)
@@ -2652,6 +2644,7 @@ def main() -> int:
     if args.generate and args.ledger is not None and args.ledger.resolve() in {
         V13_ACTIVE_LEDGER.resolve(), V15_PREVIOUS_LEDGER.resolve(),
         V15_TANGENT_LEDGER.resolve(), V15_TABLE_PLACEMENT_LEDGER.resolve(),
+        V15_PREPARATIONS_LEDGER.resolve(),
     }:
         parser.error("The earlier 1.3 and 1.5 ledgers are immutable. Use the current language-edition candidate.")
     if args.generate and args.runtime_v13_candidate and args.ledger is None:
@@ -2755,7 +2748,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v15_candidate:
-                previous = read_json(V13_ACTIVE_LEDGER)
+                previous = read_json(V15_PREPARATIONS_LEDGER)
             if previous is None and args.runtime_v13_candidate:
                 previous = read_json(V13_FEEDBACK_LEDGER)
             review = build_review(source, previous)
