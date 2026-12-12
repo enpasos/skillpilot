@@ -36,6 +36,7 @@ class LearnerPersonalizationProgressionIntegrationTest {
     private static final String MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String BIOLOGY_ID = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String MATH_SEK_TWO_ORIENTATION_ID = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
+    private static final String Q43_OPENING_ID = "d21d3651-bec2-5511-a63b-379438f8d648";
     private static final String MATH_SEK_TWO_LK_SCOPE_ID =
             "composition:de-he-gym-sekii-math-lk:structure:sek2-lk";
 
@@ -231,27 +232,25 @@ class LearnerPersonalizationProgressionIntegrationTest {
                     .contains(requiredOrientationPath.get(index + 1));
         }
         assertThat(masteryRepository.findByLearner_SkillpilotId(learner.getSkillpilotId())).isEmpty();
-        // The open offer follows the explicit J5 preparation before the E-phase entry.
-        // Focusing the upper-stage section below restricts the offer to its own opening.
+        // The open offer starts with the J5 preparation. Focusing Sek II leaves the
+        // upper-stage introduction and the separate Q4.3 opening in placement order.
         assertThat(afterCourseProfile.frontier())
                 .extracting(goal -> goal.id())
-                .containsExactly(sekOneOrientation, MATH_SEK_TWO_ORIENTATION_ID);
+                .containsExactly(sekOneOrientation, MATH_SEK_TWO_ORIENTATION_ID, Q43_OPENING_ID);
 
         learnerService.setPlannedGoals(
                 learner.getSkillpilotId(),
                 Set.of(MATH_SEK_TWO_LK_SCOPE_ID));
         assertThat(learnerService.getFrontier(learner.getSkillpilotId()))
-                .containsExactly(MATH_SEK_TWO_ORIENTATION_ID);
+                .containsExactlyInAnyOrder(MATH_SEK_TWO_ORIENTATION_ID, Q43_OPENING_ID);
         var orientationOnlyFrontier = learnerService.getRichFrontier(learner.getSkillpilotId());
         assertThat(orientationOnlyFrontier)
                 .extracting(goal -> goal.id())
-                .containsExactly(MATH_SEK_TWO_ORIENTATION_ID);
-        assertThat(orientationOnlyFrontier)
-                .extracting(goal -> goal.reason())
-                .containsExactly("Orientation required");
-        assertThat(orientationOnlyFrontier)
-                .extracting(goal -> goal.semanticKind())
-                .containsExactly("orientation");
+                .containsExactly(MATH_SEK_TWO_ORIENTATION_ID, Q43_OPENING_ID);
+        assertThat(orientationOnlyFrontier).allSatisfy(goal -> {
+            assertThat(goal.reason()).isEqualTo("Orientation required");
+            assertThat(goal.semanticKind()).isEqualTo("orientation");
+        });
 
         learnerService.setActiveGoal(
                 learner.getSkillpilotId(),
@@ -335,16 +334,19 @@ class LearnerPersonalizationProgressionIntegrationTest {
                 .extracting(goal -> goal.id())
                 .doesNotContain(MATH_SEK_TWO_ORIENTATION_ID);
         assertThat(frontierAfterOrientation)
-                .allSatisfy(goal -> assertThat(goal.tags())
-                        .doesNotContain("Orientation", "Motivation"));
+                .filteredOn(goal -> "orientation".equals(goal.semanticKind())
+                        || goal.tags().contains("Orientation") || goal.tags().contains("Motivation"))
+                .extracting(goal -> goal.id())
+                .containsExactly(Q43_OPENING_ID);
         assertThat(frontierAfterOrientation)
                 .noneMatch(goal -> "exam".equals(goal.nodeKind()));
         assertThat(learnerService.getFrontier(learner.getSkillpilotId()))
                 .isNotEmpty()
                 .doesNotContain(MATH_SEK_TWO_ORIENTATION_ID);
 
+        // Ordinary progress excuses the subject introduction, but never substitutes for the unit opening.
         String existingProgressGoalId = frontierAfterOrientation.stream()
-                .filter(goal -> "atomic".equals(goal.type()))
+                .filter(goal -> "atomic".equals(goal.type()) && !"orientation".equals(goal.semanticKind()))
                 .findFirst()
                 .orElseThrow()
                 .id();
@@ -360,8 +362,9 @@ class LearnerPersonalizationProgressionIntegrationTest {
         masteryRepository.saveAndFlush(orientationMastery);
 
         assertThat(learnerService.getRichFrontier(learner.getSkillpilotId()))
-                .isNotEmpty()
-                .allSatisfy(goal -> assertThat(goal.reason()).isNotEqualTo("Orientation required"));
+                .filteredOn(goal -> "Orientation required".equals(goal.reason()))
+                .extracting(goal -> goal.id())
+                .containsExactly(Q43_OPENING_ID);
 
         Mastery existingProgressMastery = masteryRepository.findById(new MasteryId(
                         learner.getSkillpilotId(),
@@ -374,8 +377,9 @@ class LearnerPersonalizationProgressionIntegrationTest {
         learnerRepository.saveAndFlush(learnerWithExistingActiveGoal);
 
         assertThat(learnerService.getRichFrontier(learner.getSkillpilotId()))
-                .isNotEmpty()
-                .allSatisfy(goal -> assertThat(goal.reason()).isNotEqualTo("Orientation required"));
+                .filteredOn(goal -> "Orientation required".equals(goal.reason()))
+                .extracting(goal -> goal.id())
+                .containsExactly(Q43_OPENING_ID);
 
         Map<String, Object> matchedView = compositionViewService.findMatchingView(
                 MATH_ID,

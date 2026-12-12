@@ -922,10 +922,10 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(objectMapper.readTree(webPersonalizationRead.body()).path("stage").asText())
                 .isEqualTo("COMPLETE");
 
-        // The current authored root also contains acquisition units for required
-        // preparation. The identical target set (the view's outer root) must not be
-        // offered as a new focus; since 3 December 2026 the child units of the
-        // focus are, each with fewer targets than the root (checked below for sek2-lk).
+        // A material-bound unit is offered directly before the two child sections.
+        // The outer view root has the same targets as the current focus and stays out.
+        String complexScope = "composition:de-he-gym-sekii-math-lk:structure:he-upper-4-q4-3-forms-arithmetic-equations";
+        String complexOpening = "d21d3651-bec2-5511-a63b-379438f8d648";
         HttpResponse<String> scopeNavigation = callTool(
                 accessToken,
                 10,
@@ -940,6 +940,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                         .map(this::optionGoalIds)
                         .toList())
                 .containsExactly(
+                        List.of(complexScope),
                         List.of("composition:de-he-gym-sekii-math-lk:structure:sek1"),
                         List.of(HESSEN_SEKII_MATH_LK_SCOPE_ID));
         assertThat(persistedScopeGoalIds()).containsExactly(CANONICAL_MATHEMATICS_ROOT_FOCUS_ID);
@@ -964,6 +965,10 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(canonicalFocusAtoms).containsAll(sekTwoFocusAtoms).contains(modalValueId)
                 .hasSizeGreaterThan(sekTwoFocusAtoms.size());
         assertThat(sekTwoFocusAtoms).contains(statisticsTargetId).doesNotContain(modalValueId);
+        Set<String> complexAtoms = assertMathematicsFocusTargets(
+                complexScope, projection, learningScope, canonicalGoals);
+        assertThat(complexAtoms).contains(complexOpening).doesNotContain(statisticsTargetId, modalValueId);
+        assertThat(sekTwoFocusAtoms).containsAll(complexAtoms).hasSizeGreaterThan(complexAtoms.size());
         assertThat(objectMapper.readTree(
                         learnerRepository.findById(PERMANENT_SKILLPILOT_ID)
                                 .orElseThrow()
@@ -1098,7 +1103,9 @@ class OpenAiDeCoachEndToEndIntegrationTest {
             assertThat(canonicalGoals.get(foundationRequirementPath.get(index - 1)).getRequires())
                     .contains(foundationRequirementPath.get(index));
         }
-        assertThat(successorFrontierIds).containsExactly(foundationOrientationId);
+        // The independent Q4.3 unit opening remains available alongside the J5 preparation.
+        assertThat(successorFrontierIds).containsExactlyInAnyOrder(
+                foundationOrientationId, complexOpening);
         HttpResponse<String> activateFoundationOrientation = callTool(
                 accessToken, 151, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL,
                 objectMapper.writeValueAsString(Map.of("goalId", foundationOrientationId, "redirect", false)),
