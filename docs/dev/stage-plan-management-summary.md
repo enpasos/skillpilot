@@ -23,7 +23,7 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
-## 12. Dezember 2026, 15:18 MEZ – Was die Lernenden selbst zeigen müssen
+## 12. Dezember 2026, 17:01 MEZ – Was die Lernenden selbst zeigen müssen
 
 Bei Pendel, Induktion, Optik und Transformator entscheidet jetzt auch die fachliche Begründung über das Bestehen. Am Einzelspalt erarbeiten die Lernenden die Phasendifferenz. Die nötige Integrationsregel steht in der Aufgabe. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 abgeschlossenen Arbeiten hinzu. 0 weitere reale Stufenpläne sind aktiviert.
 
@@ -35,7 +35,7 @@ Bei Pendel, Induktion, Optik und Transformator entscheidet jetzt auch die fachli
 
 **Prüfstand.** Die Aufgaben wurden in beiden Sprachen unabhängig durch KI geprüft. Lokale Backendfälle belegen den Wiedereinstieg mit beiden AutoPilot-Einstellungen, den Sprachwechsel und die Wiederherstellung älterer Erfolge. Mit dem installierten Mathematikarchiv bestanden alle 15 Prüfungen des Paketbetriebs. Die Weitergabe bleibt bis zur Rechteprüfung gesperrt. Die Durchführung des Schulversuchs, die Beurteilung freier Antworten im Unterricht und die Erprobung mit Lernenden stehen aus.
 
-**Lieferstand.** Die Änderungen zu [#192](https://github.com/enpasos/skillpilot/issues/192), [#230](https://github.com/enpasos/skillpilot/issues/230) und [#232](https://github.com/enpasos/skillpilot/issues/232) sind lokal geprüft. Integration und CI auf `main` stehen aus. Als Nächstes folgen die eigenständigen Nachweise zum elastischen Stoß, zu den Wellenarten und zur Paarvernichtung.
+**Lieferstand.** Die Änderungen zu [#192](https://github.com/enpasos/skillpilot/issues/192), [#230](https://github.com/enpasos/skillpilot/issues/230) und [#232](https://github.com/enpasos/skillpilot/issues/232) sind lokal geprüft und in [PR #469](https://github.com/enpasos/skillpilot/pull/469) zur Prüfung. Integration und CI auf `main` stehen aus. Als Nächstes folgen die eigenständigen Nachweise zum elastischen Stoß, zu den Wellenarten und zur Paarvernichtung.
 
 ## 12. Dezember 2026, 12:02 MEZ – Hochschulkurs Lineare Algebra
 
@@ -45,7 +45,7 @@ Bei Pendel, Induktion, Optik und Transformator entscheidet jetzt auch die fachli
 
 **Nachweise und Lieferstand.** Die fachliche KI-Gegenprüfung umfasste Aufgaben, Lösungen und Bewertungsbeispiele. Alle 36 Aufgaben legen den halben Punkt für einen kleinen Fehler bei richtigem Ansatz als Obergrenze fest. 45 Backend-Tests bestanden. Die Lernbücher mit 323 deutschen und 299 englischen A4-Seiten bestanden die PDF-Prüfung einschließlich Seitenzielen und Links. Graph, Formelsatz und Kartenlayout sind lokal geprüft. Der PR ist zur Prüfung offen. Die didaktische Abnahme dieser Fassung und der Durchlauf mit Lernenden stehen aus. [Kursbefund](https://github.com/enpasos/skillpilot/blob/feat/lineare-algebra-qualitaet/curricula/US/MIT_OCW/18.06-aligned/course-quality.md) · [Bewertungsfälle](https://github.com/enpasos/skillpilot/blob/feat/lineare-algebra-qualitaet/curricula/US/MIT_OCW/18.06-aligned/scoring-review-2026-12-12.md)
 
-## 12. Dezember 2026, 11:29 MEZ – Komplexe Zahlen rechnen, zeichnen und deuten
+## 12. Dezember 2026, 17:01 MEZ – Komplexe Zahlen rechnen, zeichnen und deuten
 
 [PR #466](https://github.com/enpasos/skillpilot/pull/466) trennt die Rechnung mit Koordinaten von der geometrischen Deutung. Für die Addition genügen damit 21 statt 48 fachliche Voraussetzungen. In 350 Kurskombinationen mit 35.834 Teilansichten bleiben 763 Rückwärtspfeile. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 abgeschlossenen Arbeiten hinzu. 0 weitere reale Stufenpläne sind aktiviert.
 
@@ -57,7 +57,7 @@ Bei Pendel, Induktion, Optik und Transformator entscheidet jetzt auch die fachli
 
 **Prüfstand.** Die unabhängige fachliche KI-Prüfung wurde durch Gegenbeispiele und Tests der Punkteverteilung ergänzt. Lokal bestanden 168 Backendfälle, fünf zusätzliche Prüfungen zum engen Lernbereich, 640 hessische Planfälle und 15 Browserfälle am isolierten Paket. Die Erprobung mit Lernenden und die Rechtefreigabe zur Weitergabe stehen aus.
 
-**Lieferstand.** Integration und CI auf `main` stehen aus. Unter 220 Kursprofilen sinkt die Zahl sofort verfügbarer Karten mit ausschließlich im anderen Kurs liegenden Ursprüngen von 291 auf 276 Kombinationen von Karte und Profil. Diese Fälle bleiben einzeln zu prüfen. Als Nächstes folgen die Kernbegründungen in den drei Pilotwegen und die Vorbereitung im offenen Kurs.
+**Lieferstand.** [PR #466](https://github.com/enpasos/skillpilot/pull/466) ist mit [bf4fad07bc](https://github.com/enpasos/skillpilot/commit/bf4fad07bcd503536f82f819eb32a5538c97015a) integriert. Der [PR-Lauf](https://github.com/enpasos/skillpilot/actions/runs/48986430740) war nach der Korrektur der erwarteten Kursumfänge erfolgreich. Die [CI auf `main`](https://github.com/enpasos/skillpilot/actions/runs/48994851306) läuft. Unter 220 Kursprofilen sinkt die Zahl sofort verfügbarer Karten mit ausschließlich im anderen Kurs liegenden Ursprüngen von 291 auf 276 Kombinationen von Karte und Profil. Diese Fälle bleiben einzeln zu prüfen. Als Nächstes folgen die Kernbegründungen in den drei Pilotwegen und die Vorbereitung im offenen Kurs.
 
 ## 12. Dezember 2026, 12:43 MEZ – Darstellungen vor der Anwendung und Stromstärke vor der Leiterkraft
 
