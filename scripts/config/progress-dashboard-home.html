@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillPilot · Fortschritt am Gymnasium</title>
+<style>
+:root {
+  color-scheme:light;
+  --bg:#f4f6f9; --paper:#fff; --subtle:#f7f9fc; --line:#dce2eb; --track:#e5eaf1;
+  --ink:#14243b; --body:#31435a; --muted:#55677f; --teal:#007768; --mint:#e1f6ef;
+  --blue:#335dbe; --wash:#eaf0ff; --amber:#875007; --sand:#fff1cf; --red:#a02d40; --rose:#ffebed;
+  --bar:#118878; --accent:#456dd1; --shadow:0 2px 3px #14243b03;
+  --table:minmax(0,1fr) minmax(155px,19%) minmax(135px,16%) minmax(210px,25%);
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    color-scheme:dark;
+    --bg:#0e1623; --paper:#172334; --subtle:#1d2b3f; --line:#344256; --track:#36495d;
+    --ink:#f2f6ff; --body:#d1ddee; --muted:#adbed6; --teal:#6be1c4; --mint:#123e3d;
+    --blue:#a6c1ff; --wash:#253d64; --amber:#ffcf77; --sand:#49361d; --red:#ffacb6; --rose:#512638;
+    --bar:#46c3aa; --accent:#83a6ff; --shadow:none;
+  }
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; background:var(--bg); color:var(--body); font:14px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+main,.top {width:min(1180px,94%); margin:auto}
+header {background:var(--paper); border-bottom:1px solid var(--line)}
+.top,.brand,nav,.section-title,.inline,footer,.metric-line,.product,.meter,.eta,.twist {
+  display:flex; align-items:center; gap:9px;
+}
+.top,.section-title,footer {justify-content:space-between; flex-wrap:wrap}
+.top {min-height:54px; padding:8px 0}
+.brand {color:var(--ink); letter-spacing:-.6px; font-size:18px; font-weight:760}
+.brand span {font-weight:550; letter-spacing:0; font-size:14px; color:var(--muted); border-left:1px solid var(--line); padding-left:12px; margin-left:3px}
+.brand .logo {background:#162945; stroke:#ffbc46; border-radius:9px; width:31px; height:31px; padding:5px}
+nav {gap:24px; color:var(--muted); font-weight:600; font-size:13px}
+a {color:var(--blue); text-underline-offset:3px}
+nav a,.jump {text-decoration:none; color:inherit}
+button,summary {cursor:pointer; color:inherit; font:inherit}
+button {border:0; padding:0; background:none; text-align:left}
+a:hover,button:hover {color:var(--blue); text-decoration:underline; text-underline-offset:3px}
+:focus-visible {outline:3px solid var(--blue); outline-offset:3px; border-radius:3px}
+h1,h2,h3,p,ul {margin:0; padding:0}
+h1,h2,h3,strong {color:var(--ink)}
+h1 {text-wrap:balance; font-size:clamp(24px,3vw,31px); line-height:1.2; letter-spacing:-1.1px}
+h2 {font-size:19px; line-height:1.25; letter-spacing:-.42px}
+h3 {font-size:15px; line-height:1.3}
+section,li {scroll-margin-top:16px}
+.intro {margin:16px 0 12px}
+.intro p {margin-top:4px; font-size:15px}
+.topics {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px}
+.panel {background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+.metric {display:grid; grid-template-columns:auto 1fr; gap:5px 19px; align-items:center; padding:12px 18px}
+.metric h3 {grid-column:1/-1}
+.metric-line {align-items:baseline; gap:4px}
+.metric-line strong {font-size:37px; letter-spacing:-1.7px; line-height:1.15; color:var(--teal)}
+.metric.total strong {color:var(--blue)}
+.metric-line span {font-size:.64em; letter-spacing:-.5px}
+.metric-stats {min-width:0; font-size:13px; font-weight:580}
+.metric-stats p {margin-top:2px; font-size:12px; font-weight:500; color:var(--muted)}
+.metric-stats b {margin-right:3px; font-weight:700}
+.metric-stats button {display:flex; align-items:center; gap:7px; font-weight:600; text-wrap:balance}
+.metric-stats button:focus-visible {outline-offset:1px}
+.metric-stats button+p {margin-top:5px}
+.metric-description {grid-column:1/-1; margin-top:5px; font-size:13px}
+.metric .track {grid-column:1/-1; margin-top:5px}
+.track {height:6px; display:block; min-width:0; border-radius:6px; background:var(--track); overflow:hidden; flex:1}
+.track i {display:block; height:100%; border-radius:inherit; background:var(--bar)}
+.total .track i,.running .track i {background:var(--accent)}
+.down {color:var(--red)}
+.up {color:var(--teal)}
+.section-title {margin:22px 0 10px}
+.section-title .inline {gap:12px; flex-wrap:wrap}
+small,.small,.muted,footer {font-size:12.5px; color:var(--muted)}
+.pill {display:inline-flex; gap:5px; align-items:center; justify-self:start; font-weight:650; font-size:12px; padding:3px 9px; border-radius:7px; color:var(--muted); background:var(--subtle)}
+.fine {color:var(--teal); background:var(--mint)}
+.info {color:var(--blue); background:var(--wash)}
+.caution {color:var(--amber); background:var(--sand)}
+.late {color:var(--red); background:var(--rose)}
+.notice:not(:empty),.empty {padding:12px 16px; border-radius:10px; margin:12px 0}
+.notice:not(:empty) {background:var(--sand); color:var(--amber)}
+.notice.updating:not(:empty) {background:transparent; color:var(--muted); font-size:13px; padding:0}
+.updating::before {content:""; display:inline-block; width:8px; height:8px; margin-right:7px; background:var(--accent); border-radius:50%}
+.grid {display:grid; gap:16px; align-items:center; padding:9px 18px; font-size:13.5px}
+.grid>* {min-width:0}
+.grid+.grid,.choice,.after {border-top:1px solid var(--line)}
+.withdrawn {grid-column:2/-1; color:var(--muted)}
+.head {background:var(--subtle); color:var(--muted); font-size:12px; font-weight:650; border-radius:14px 14px 0 0; padding-block:8px}
+.proposal {grid-template-columns:1fr 10% 12% 26%}
+.running {grid-template-columns:minmax(0,1fr) 9% 9% 8% 13% minmax(130px,13%)}
+.goal {font-weight:560; color:var(--ink)}
+.contribution {padding:8px 18px; font-size:13px; font-weight:530; color:var(--teal)}
+.decision {display:block; color:var(--muted); font-weight:450; margin-top:2px}
+.contribution+.head {border-radius:0}
+.week .contribution,.after .contribution {padding:7px 0}
+.goal small,.acceptance {display:block; font-size:12.5px; font-weight:450; color:var(--muted); margin-top:2px}
+.audit {display:flex; align-items:baseline; gap:4px 14px; flex-wrap:wrap; margin-top:2px; font-size:12px}
+.audit summary {font-size:12px; color:var(--blue); gap:3px}
+.audit dl {display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:4px 0; padding:8px 10px; background:var(--subtle); border-radius:8px; font-weight:500}
+.audit dd {margin:0}
+.audit dt {color:var(--muted)}
+.audit details {min-width:0}
+.audit details[open] {width:100%}
+.criteria {list-style:none}
+.criteria li {display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:5px 0; border-top:1px solid var(--line); font-weight:500}
+.criteria b {font-weight:630; border-radius:5px; padding:2px 6px}
+.criteria .icon {width:12px}
+.jump {display:inline-flex; align-items:baseline}
+.jump .icon {color:var(--muted); width:13px; margin-left:4px}
+.choice {padding:10px 18px; font-size:13px}
+.choice p+p {margin-top:4px}
+.after {padding:9px 18px}
+.after .head,.after .grid {padding-inline:0; background:none}
+article .after {margin:0}
+article .after summary {font-weight:600}
+[data-caption]::before {display:none}
+.product-grid {grid-template-columns:var(--table)}
+#products {margin-top:22px}
+#products .section-title {margin-bottom:5px}
+.rule {margin-bottom:10px}
+.nodes {list-style:none}
+.node {border-top:1px solid var(--line)}
+.node-row {padding-block:7px; min-height:40px}
+.major {background:var(--subtle); color:var(--ink); font-weight:650}
+.major .product {font-size:14px}
+.product {padding-left:var(--indent); flex-wrap:wrap; gap:5px 9px}
+.twist {gap:7px; align-items:baseline; max-width:100%; line-height:1.4; color:var(--ink)}
+button.twist {min-height:25px; padding-block:3px}
+.icon {width:15px; height:15px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; vertical-align:-.16em}
+.chevron {width:14px; height:14px; align-self:center; color:var(--muted)}
+[aria-expanded=true]>.chevron,details[open]>summary>.chevron {transform:rotate(90deg)}
+.vacant {width:14px; flex:none}
+.num {color:var(--muted); font-weight:580; min-width:1.65em; flex:none}
+.major .num {color:var(--blue)}
+.node-link {font-size:12px; font-weight:600}
+.node-link .icon {width:12px}
+.meter {gap:9px}
+.pct {min-width:57px; text-align:right; color:var(--ink); font-weight:600}
+.eta {gap:5px; font-size:13px}
+.eta .icon {width:14px; color:var(--muted)}
+.finished,.finished .icon {color:var(--teal); font-weight:600}
+.marked {background:var(--wash); box-shadow:inset 3px 0 var(--accent)}
+.marked .pill {background:var(--paper); font-size:11px}
+.node-note {margin:0 16px 8px; padding:9px 14px; background:var(--subtle); border-radius:8px; color:var(--body); font-size:13px}
+.node-note ul {list-style:none}
+.node-note p+ul {margin-top:5px}
+.node-note li {display:flex; justify-content:space-between; gap:14px; padding:3px 0}
+.node-note b {white-space:nowrap; color:var(--ink)}
+.node:target>.node-row {outline:2px solid var(--blue); outline-offset:-2px}
+details>summary {list-style:none; display:flex; align-items:center; gap:7px; font-size:13px; font-weight:550}
+summary::-webkit-details-marker {display:none}
+summary:hover {color:var(--blue)}
+.week {padding:14px 18px}
+.week+.week {border-top:1px solid var(--line)}
+.week .section-title {margin:0 0 8px}
+.week .grid {padding-inline:0; background:none}
+.changes {display:flex; flex-wrap:wrap; gap:6px 24px; color:var(--body); font-size:13px}
+.week>details {padding-top:8px}
+.week .changes {margin-top:6px}
+.delivery,.coming {list-style:none; margin-top:9px}
+.delivery li,.coming li {display:flex; align-items:baseline; gap:16px; justify-content:space-between; padding:7px 0; border-top:1px solid var(--line); font-size:13px}
+.delivery span {color:var(--muted); flex:0 0 36%}
+.outlook {margin-top:10px; padding:14px 18px}
+#sunday-message {white-space:pre-line; margin-top:10px; line-height:1.6}
+.outlook summary {font-size:14px; color:var(--ink); font-weight:600}
+footer {padding:18px 0 32px}
+@media (min-width:761px) {
+  .grid.running:not(.head) {padding-block:6px; line-height:1.34}
+}
+@media (max-width:980px) {
+  :root {--table:1fr 19% 15% 23%}
+  .grid {gap:12px; padding-inline:13px; font-size:13px}
+  .metric {padding:13px 15px; gap:5px 13px}
+  .head {font-size:12px}
+  .metric-line strong {font-size:33px}
+  .proposal {grid-template-columns:1fr 11% 13% 26%}
+  .running {grid-template-columns:1fr 10% 10% 10% 10% minmax(120px,15%)}
+}
+@media (max-width:760px) {
+  .grid {gap:7px 12px}
+  .top {gap:8px 18px}
+  nav {gap:14px}
+  .metric {grid-template-columns:1fr; align-content:start; gap:4px}
+  .metric .track {grid-row:3; margin:0 0 3px}
+  .topics {gap:10px}
+  .metric h3 {font-size:14px}
+  .head {display:none}
+  .grid:not(.head) {padding-block:12px}
+  .grid:not(.head,.node-row) {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .goal,.withdrawn {grid-column:1/-1}
+  .proposal:not(.head):nth-child(2),.running:not(.head):nth-child(2) {border-top:0}
+  .running .track {grid-column:1/3; align-self:center}
+  [data-caption]::before {display:block; content:attr(data-caption); font-size:11.5px; line-height:1.2; color:var(--muted); margin-bottom:4px; font-weight:500}
+  .grid:not(.head).node-row {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); padding-block:8px}
+  .product {grid-column:1/-1; padding-left:min(8%,var(--indent))}
+  .meter {grid-column:1}
+  .meter + div {text-align:right; font-size:12px}
+  .eta {grid-column:1/-1; justify-self:start; text-align:left; font-size:12.5px; text-wrap:balance}
+  .delivery li,.coming li {display:grid; gap:2px}
+  .changes {display:grid; gap:3px}
+  .week,.choice,.after,.outlook,.contribution {padding-inline:13px}
+  .after>summary {flex-wrap:wrap}
+}
+@media (max-width:520px) {
+  body {font-size:13px}
+  main,.top {width:93%}
+  .top {padding-block:10px}
+  .intro {margin-top:16px}
+  .intro p {font-size:14px}
+  .metric {padding:11px}
+  .metric h3 {font-size:13px; min-height:2.6em}
+  .metric-line strong {font-size:29px}
+  .metric-stats p {font-size:11.5px; line-height:1.35}
+  .metric-stats {font-size:12px}
+  .section-title {margin-top:18px}
+  h2 {font-size:17px}
+  .grid.proposal:not(.head) {grid-template-columns:1fr 1fr}
+  .proposal [data-caption]:last-child {grid-column:1/-1}
+  .proposal [data-caption]:last-child::before {display:inline; margin-right:6px}
+  .running .track,.running>.pill {grid-column:1/-1}
+  .node-note {margin-inline:9px}
+  .node-note li {display:grid; gap:2px}
+}
+@media (max-width:420px) {
+  h1 {font-size:21px}
+  .topics {grid-template-columns:1fr}
+  .metric {grid-template-columns:auto 1fr; gap:4px 11px}
+  .metric h3 {min-height:0}
+  .metric .track {grid-row:3; margin-top:3px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <svg class="logo icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13m11-11-7 20-4-9-9-4Z"/></svg>
+      SkillPilot <span>Fortschritt</span>
+    </div>
+    <nav aria-label="Direkt zu">
+      <a href="#sprint">Sprint</a><a href="#products">Produktbaum</a><a href="#review">Rückblick</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <h1>Gymnasium in neuer Form</h1>
+    <p>Jede Lerneinheit soll das Niveau des Kurses Lineare Algebra erreichen.</p>
+  </div>
+  <noscript>Bitte JavaScript aktivieren, um den Fortschritt zu sehen.</noscript>
+  <p id="message" class="notice" role="status">Die erste Messung läuft. Der Stand erscheint hier automatisch.</p>
+  <div id="report" hidden>
+    <section id="metrics" class="topics" aria-label="Umsetzungsgrad"></section>
+    <section id="sprint" aria-label="Wochensprint"></section>
+    <section id="products" aria-labelledby="product-heading">
+      <div class="section-title"><h2 id="product-heading">Produktbaum</h2></div>
+      <p class="rule small">Für „Gesamt“ zählen die Bereiche 1, 3 und 4, gewichtet nach Lerneinheiten. Der Lernfluss und die Gliederung der übrigen Fächer haben einen eigenen Maßstab.</p>
+      <div class="panel">
+        <div class="grid product-grid head"><span>Produkt</span><span>Umsetzungsgrad</span><span>Stand</span><span>Termin</span></div>
+        <ul class="nodes" id="tree"></ul>
+      </div>
+    </section>
+    <section id="review" aria-labelledby="review-heading">
+      <div class="section-title"><h2 id="review-heading">Rückblick</h2></div>
+      <div id="weeks" class="panel"></div>
+      <details hidden id="sunday" class="outlook panel">
+        <summary><svg class="icon chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg>Sonntagsmeldung</summary>
+        <p id="sunday-message"></p>
+      </details>
+      <details class="outlook panel">
+        <summary><svg class="icon chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg>Ausblick, nicht zugesagt</summary>
+        <ul class="coming" id="outlook"></ul>
+      </details>
+    </section>
+  </div>
+  <footer>
+    <span>Für den Fortschritt zählt allein das gemessene Ergebnis auf <b>main</b>.</span>
+    <span id="timestamp"></span>
+  </footer>
+</main>
+<script>
+const initial = /*DATA*/null
+const $ = id => document.getElementById(id)
+const html = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;')
+// Some unit headings in the dossier include a short internal goal identifier.
+const heading = text => html(text.replace(/\s*\b[0-9a-f]{8,40}\b/gi,'').trim())
+const num = (n, decimals = 0) => Number.isFinite(n)
+  ? n.toLocaleString('de-DE', {minimumFractionDigits:decimals, maximumFractionDigits:decimals}) : '–'
+const date = (iso, options = {day:'numeric', month:'long'}) =>
+  new Intl.DateTimeFormat('de-DE', {...options, timeZone:'Europe/Berlin'}).format(new Date(iso))
+function range({start, end}) {
+  const year = start.slice(0,4) === end.slice(0,4) ? undefined : 'numeric'
+  const month = start.slice(0,7) === end.slice(0,7) ? undefined : 'long'
+  const left = month ? date(start,{day:'numeric',month,year}) : Number(start.slice(8)) + '.'
+  return start === end ? date(start) : `${left} bis ${date(end,{day:'numeric',month:'long',year})}`
+}
+function change(n) {
+  if (!Number.isFinite(n)) return 'kein Vergleichswert'
+  const sign = n > 0 ? '+' : n < 0 ? '−' : '±'
+  const precision = n && Math.abs(n) < .1 ? 2 : 1
+  return `<b class="${n > 0 ? 'up' : n < 0 ? 'down' : ''}">${sign}${num(Math.abs(n),precision)}</b> ${Math.abs(n) === 1 ? 'Prozentpunkt' : 'Prozentpunkte'}`
+}
+const icon = (path, name='') => `<svg class="icon ${name}" aria-hidden="true" viewBox="0 0 16 16"><path d="${path}"/></svg>`
+const arrow = icon('m6 3 5 5-5 5','chevron')
+const info = icon('M14.4 8A6.4 6.4 0 1 1 1.6 8a6.4 6.4 0 1 1 12.8 0ZM8 7.5v3M8 5h.02')
+const check = icon('m2 8 4 4 8-8')
+const linkArrow = icon('M4 12 12 4M4 4h8v8')
+function progress(value) {
+  const width = Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0
+  return `<span class="track" aria-hidden="true"><i style="width:${width}%"></i></span>`
+}
+function percent(node) {
+  if (!Number.isFinite(node.percent)) return '–'
+  const value = node.finished ? 100 : Math.min(99, node.percent)
+  return value > 0 && value < .05 ? '&lt;0,1' : num(value,1)
+}
+function metric(node, total) {
+  const commentary = reason(node)
+  const open = notes.has(node.id+'-metric')
+  const eta = html(node.etaLabel)
+  return `<article class="panel metric ${total ? 'total' : ''}">
+    <h3>${total ? 'Gesamt' : 'Hessen · Mathematik und Physik'}</h3>
+    <div class="metric-line"><strong>${percent(node)}<span> %</span></strong></div>
+    <div class="metric-stats">
+      ${commentary ? `<button id="forecast-${html(node.id)}" data-metric="${html(node.id)}" aria-expanded="${open}"
+        aria-controls="description-${html(node.id)}">${eta} ${info}</button>` : eta}
+      <p>${change(node.delta)} in 7 Tagen</p>
+    </div>
+    ${progress(node.percent)}
+    ${commentary ? `<p class="metric-description" id="description-${html(node.id)}" ${open ? '' : 'hidden'}>${commentary}</p>` : ''}
+  </article>`
+}
+$('metrics').addEventListener('click',event=>{
+  const button = event.target.closest('button[data-metric]')
+  if (!button) return
+  const id = button.dataset.metric
+  const detail = $('description-'+id)
+  detail.hidden = !detail.hidden
+  button.setAttribute('aria-expanded',String(!detail.hidden))
+  if (detail.hidden) notes.delete(id+'-metric')
+  else notes.add(id+'-metric')
+})
+const pill = (text, tone='') => `<span class="pill ${tone}">${html(text)}</span>`
+function caption(sprint) {
+  return `${num(sprint.reached)} von ${num(sprint.total)} ${sprint.total === 1 ? 'Ziel' : 'Zielen'} erreicht`
+}
+function cell(label, text) {
+  return `<span data-caption="${label}">${text}</span>`
+}
+function githubLink(address, safeLabel) {
+  if (!address || !URL.canParse(address)) return ''
+  const url = new URL(address)
+  if (url.protocol !== 'https:' || url.host !== 'github.com' || url.username || url.password) return ''
+  return `<a href="${html(url.href)}" target="_blank" rel="noopener noreferrer">${safeLabel}${linkArrow}</a>`
+}
+function productPath(id) {
+  if (!nodes.has(id)) return 'Kein aktueller Eintrag'
+  const path = []
+  for (let key=id; key && key!=='0'; key=parents.get(key)) path.unshift(heading(nodes.get(key).label))
+  const number = /^\d+(?:\.\d+)*(?:\.(?:E|Q[1-4]|J\d+))?$/.test(id) ? id+' · ' : ''
+  return number + path.join(' › ')
+}
+function criteria(items) {
+  if (!items?.length) return ''
+  return `<ul class="criteria">${items.map(item=>{
+    const label = heading(item.label)
+    const state = item.passed === true ? '<b class="fine">belegt</b>' : '<b class="caution">offen</b>'
+    return `<li>${githubLink(item.url,label) || label}${state}</li>`
+  }).join('')}</ul>`
+}
+function goalRows(sprint, proposal=false, review=false) {
+  const mode = proposal ? 'proposal' : 'running'
+  const labels = proposal ? ['Ziel','Offen heute','Erledigt in 7 Tagen','Gemessenes Tempo']
+    : ['Ziel','Zu Beginn',review ? 'Endstand' : 'Heute','Zielwert','Fortschritt','Zustand']
+  const headings = labels.map(label=>`<span>${label}</span>`).join('')
+  const rows = sprint.goals.map((goal,index) => {
+    const title = heading(goal.title)
+    const link = !review && nodes.has(goal.node)
+      ? `<a class="jump" data-node="${html(goal.node)}" id="jump-${mode}-${index}" href="#produkt-${html(goal.node)}">${title}${linkArrow}</a>`
+      : title
+    const fraction = (n,total) => Number.isFinite(total) && Number.isFinite(n) ? `${num(n)} von ${num(total)}` : num(n)
+    const start = fraction(goal.start,goal.startTotal)
+    const actual = fraction(goal.current,goal.total)
+    const target = goal.target === 'alle' ? 'alle' + (Number.isFinite(goal.total) ? ' '+num(goal.total) : '') : num(goal.target)
+    const name = `<div class="goal">${goal.withdrawn ? `<s>${title}</s>` : link}
+      ${goal.acceptance ? `<p class="acceptance">${html(goal.acceptance)}</p>` : ''}
+      ${goal.note ? `<small>${html(goal.note)}</small>` : ''}
+      <div class="audit">
+        <details id="values-${html(sprint.start)}-${index}">
+          <summary aria-label="Werte prüfen · ${title}">${arrow}Werte prüfen</summary>
+          <dl>
+            <dt>Produkt</dt><dd>${productPath(goal.node)}</dd>
+            <dt>${proposal && !sprint.day ? 'Start (vorläufig)' : 'Zu Beginn'}</dt><dd>${start}</dd>
+            <dt>${review ? 'Endstand' : 'Heute'}</dt><dd>${actual}</dd>
+            <dt>Zielwert</dt><dd>${target}</dd>
+          </dl>
+          ${criteria(goal.criteria)}
+        </details>
+        ${githubLink(goal.evidence,'Prüfgrundlage')}
+      </div>
+    </div>`
+    if (goal.withdrawn) return `<div class="grid ${mode}">${name}<span class="withdrawn">Gestrichen am ${date(goal.withdrawn)}</span></div>`
+    if (proposal) {
+      const warning = goal.ambitious ? ` <span class="pill caution">Über dem gemessenen Tempo</span>` : ''
+      return `<div class="grid proposal">${name}${cell(labels[1],num(goal.open))}${cell(labels[2],num(goal.done7))}
+        ${cell(labels[3],html(goal.pace || 'noch nicht gemessen')+warning)}</div>`
+    }
+    const tone = {'erreicht':'fine','im Plan':'info','hinter dem Plan':'caution','nicht erreicht':'late'}[goal.status]
+    return `<div class="grid running">${name}
+      ${cell(labels[1],start)}${cell(labels[2],actual)}
+      ${cell(labels[3],target)}${progress(goal.progress)}${pill(goal.status || 'Kein Messwert',tone)}</div>`
+  }).join('')
+  const decision = sprint.decision ? `<span class="decision">${html(sprint.decision)}</span>` : ''
+  const why = sprint.contribution || decision ? `<p class="contribution">${html(sprint.contribution)}${decision}</p>` : ''
+  return `${why}<div class="grid ${mode} head">${headings}</div>${rows}`
+}
+function sprintView({current, proposal, choice}) {
+  const warning = proposal?.goals.some(goal=>goal.ambitious)
+  const notices = proposal?.notices?.length ? proposal.notices :
+    warning ? ['Beim Vergleich mit dem Wochenziel zählen auch bisherige Pausen.'] : []
+  const note = notices.map(text=>`<p>${html(text)}</p>`).join('')
+  const aside = choice || note ? `<div class="choice">${note}${choice ? `<p>${html(choice)}</p>` : ''}</div>` : ''
+  const plan = proposal ? goalRows(proposal,true) + aside : ''
+  const approval = proposal?.confirmed
+    ? pill('Bestätigt am '+date(proposal.confirmed),'fine')
+    : pill('Vorschlag, noch nicht bestätigt','caution')
+  if (!current && !proposal) return '<h2 class="section-title">Dieser Sprint</h2><p class="empty panel">Aktuell sind keine Sprintziele festgelegt.</p>'
+  const sprint = current || proposal
+  return `<div class="section-title">
+    <h2>Sprint ${range(sprint)}</h2>
+    ${current ? `<b>Tag ${num(current.day)} von ${num(current.days)} · ${caption(current)}</b>` : approval}
+  </div>
+  <article class="panel">
+    ${current ? goalRows(current) : plan}
+    ${current && proposal ? `<details class="after" id="proposal"><summary>${arrow}Sprint ${range(proposal)} ${approval}</summary>${plan}</details>` : ''}
+  </article>`
+}
+// Titles come from the history, not from the product labels.
+function deliveryTitle(text) {
+  return html(text.replace(/\b(?:merge pull request|pr)\s*#?\d+\b|#\d+|\b[0-9a-f]{7,40}\b/gi,'')
+    .replace(/\b(?:CI(?:[- ](?:checks?|builds?|stände?))?|Vorschau|Arbeitskopie|Gegenproben?|Rückpfeile?|W1|Prüffälle?|Prüffall|Phasen?(?: \d+)?)(?![\p{L}\d])/giu,'')
+    .replace(/\(\s*\)|\[\s*\]/g,'').replace(/^\s*[-:·–\s]+|[-:·–\s]+$/g,'').trim() || 'Weitere Lieferung')
+}
+function week(sprint) {
+  const deliveries = sprint.deliveries || []
+  const count = deliveries.length
+  const goals = sprint.goals.length > 0 && sprint.confirmed
+  const added = sprint.unitsAdded
+  const scope = Number.isFinite(added)
+    ? `${num(Math.abs(added))} ${Math.abs(added)===1 ? 'Einheit' : 'Einheiten'} ${added < 0 ? 'weniger' : 'dazugekommen'}`
+    : 'kein Vergleich zum Umfang'
+  const summary = `${num(count)} ${count === 1 ? 'Lieferung' : 'Lieferungen'}${goals ? ', davon '+num(sprint.forGoals)+' für die Sprintziele' : ''}`
+  return `<article class="week">
+    <div class="section-title">
+      <h3>${range(sprint)}${sprint.closed === false ? ' · bis heute' : ''}</h3>
+      ${goals ? `<strong>${caption(sprint)}</strong>` : '<span class="small">Ohne Sprintziele</span>'}
+    </div>
+    ${goals ? goalRows(sprint,false,true) : ''}
+    <div class="changes">
+      <span>Hessen · ${change(sprint.delta1)}</span>
+      <span>Lernfluss · ${change(sprint.delta2)}</span>
+      <span>Hessen · ${scope}</span>
+    </div>
+    ${count ? `<details id="deliveries-${html(sprint.start)}"><summary>${arrow}${summary}</summary>
+      <ul class="delivery">${deliveries.map(item=>{
+        const title = deliveryTitle(item.title)
+        return `<li>${githubLink(item.url,title) || title}<span>${html(item.effect)}</span></li>`
+      }).join('')}</ul></details>`
+      : `<p class="small">${summary}</p>`}
+  </article>`
+}
+// Only materialise branches that are visible. Keep expansion and keyboard focus across updates.
+const nodes = new Map(), parents = new Map(), expanded = new Set(), notes = new Set()
+let targets = new Set()
+function index(node) {
+  nodes.set(node.id,node)
+  for (const child of node.children || []) {
+    parents.set(child.id,node.id)
+    index(child)
+  }
+}
+function reason(node) {
+  const unknown = node.unknown || []
+  if (node.detail) return html(node.detail)
+  return unknown.length ? html('Ohne Termin für ' + new Intl.ListFormat('de').format(unknown) + '.') : ''
+}
+function product(node,depth) {
+  const id = html(node.id)
+  const children = node.children || []
+  const rows = node.rows || []
+  const note = reason(node)
+  const hasNote = note || rows.length
+  const isOpen = expanded.has(node.id), showNote = notes.has(node.id)
+  const toggle = children.length ? 'branch' : hasNote ? 'note' : null
+  const control = toggle === 'branch' ? isOpen : showNote
+  const name = `${depth <= 2 && /^\d+(?:\.\d+)?$/.test(node.id) ? `<span class="num">${id}</span>` : ''}<span>${heading(node.label)}</span>`
+  const marked = targets.has(node.id)
+  const title = toggle ? `<button class="twist" id="toggle-${id}" data-toggle="${toggle}"
+    aria-expanded="${control}" aria-controls="${toggle}-${id}">${arrow}${name}</button>`
+    : `<span class="twist"><span class="vacant"></span>${name}</span>`
+  const eta = (node.finished ? check : '') + html(node.etaLabel)
+  return `<li id="produkt-${id}" data-id="${id}" class="node">
+    <div class="grid product-grid node-row ${depth===1 ? 'major' : ''} ${marked ? 'marked' : ''}">
+      <div class="product" style="--indent:${(depth-1)*19}px">
+        ${title}${marked ? pill('Sprint','info') : ''}
+        ${node.id==='2' ? `<a class="node-link" href="./lernfluss/">Details zum Lernfluss ${linkArrow}</a>` : ''}
+      </div>
+      <div class="meter">${progress(node.percent)}<span class="pct">${percent(node)} %</span></div>
+      <div>${html(node.stand)}</div>
+      ${hasNote ? `<button id="info-${id}" class="eta ${node.finished ? 'finished' : ''}" data-toggle="note" aria-expanded="${showNote}"
+        aria-controls="note-${id}">${eta} ${info}</button>` : `<span class="eta ${node.finished ? 'finished' : ''}">${eta}</span>`}
+    </div>
+    ${hasNote ? `<div class="node-note" id="note-${id}" ${showNote ? '' : 'hidden'}>
+      ${note ? `<p>${note}</p>` : ''}
+      ${rows.length ? `<ul>${rows.map(row=>`<li>${html(row.label)} <b>${num(row.done)} von ${num(row.total)}</b></li>`).join('')}</ul>` : ''}
+    </div>` : ''}
+    ${children.length ? `<ul id="branch-${id}" class="nodes" data-depth="${depth+1}" ${isOpen ? '' : 'hidden'}>
+      ${isOpen ? children.map(child=>product(child,depth+1)).join('') : ''}</ul>` : ''}
+  </li>`
+}
+function show(id,kind,open) {
+  const panel = $(kind+'-'+id)
+  if (!panel) return
+  const state = kind==='branch' ? expanded : notes
+  if (open) state.add(id)
+  else state.delete(id)
+  if (kind==='branch' && open && !panel.childElementCount) {
+    panel.innerHTML = nodes.get(id).children.map(child=>product(child,Number(panel.dataset.depth))).join('')
+  }
+  panel.hidden = !open
+  for (const prefix of ['toggle-','info-']) {
+    const button = $(prefix+id)
+    if (button?.dataset.toggle === kind) button.setAttribute('aria-expanded',String(open))
+  }
+}
+$('tree').addEventListener('click',event=>{
+  const button = event.target.closest('button[data-toggle]')
+  if (!button) return
+  const id = button.closest('[data-id]').dataset.id
+  const open = button.getAttribute('aria-expanded') !== 'true'
+  show(id,button.dataset.toggle,open)
+  if (button.dataset.toggle === 'branch') show(id,'note',open)
+})
+function focusProduct(id) {
+  const path = []
+  for (let ancestor=parents.get(id); ancestor; ancestor=parents.get(ancestor)) path.unshift(ancestor)
+  for (const ancestor of path) show(ancestor,'branch',true)
+  const item = $('produkt-'+id)
+  if (!item) return
+  const focus = $('toggle-'+id) || item
+  if (focus === item) item.tabIndex = -1
+  focus.focus({preventScroll:true})
+  item.scrollIntoView({block:'start'})
+}
+$('sprint').addEventListener('click',event=>{
+  const link = event.target.closest('a[data-node]')
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return
+  event.preventDefault()
+  location.hash = link.hash
+  focusProduct(link.dataset.node)
+})
+function render(data) {
+  const first = $('report').hidden
+  const focused = document.activeElement?.id
+  const open = Array.from(document.querySelectorAll('details[open][id]'),item=>item.id)
+  nodes.clear()
+  parents.clear()
+  index(data.root)
+  if (first) data.root.children.forEach(node=>expanded.add(node.id))
+  const sprints = {...data.sprints}
+  if (sprints.current && !sprints.current.confirmed) {
+    sprints.proposal = sprints.current
+    sprints.current = null
+  }
+  targets = new Set((sprints.current?.goals || []).filter(goal=>!goal.withdrawn).map(goal=>goal.node))
+  $('metrics').innerHTML = metric(nodes.get('1'),false)+metric(data.root,true)
+  $('sprint').innerHTML = sprintView(sprints)
+  $('tree').innerHTML = data.root.children.map(node=>product(node,1)).join('')
+  $('weeks').innerHTML = (sprints.review || []).map(week).join('') || '<p class="empty">Noch keine abgeschlossene Woche.</p>'
+  const message = (data.sunday || '').trim().split(/\r?\n/).slice(0,10).join('\n')
+  $('sunday-message').textContent = message
+  $('sunday').hidden = !message
+  $('outlook').innerHTML = (sprints.outlook || []).map(item=>
+    `<li>${heading(item.title)} <strong>${date(item.date)}</strong></li>`
+  ).join('') || '<li>Für die nächsten drei Wochen ist noch kein Abschluss absehbar.</li>'
+  $('timestamp').textContent = 'Gemessen am ' + date(data.measuredAt,{dateStyle:'long',timeStyle:'short'}) + '\u00a0Uhr'
+  $('report').hidden = false
+  for (const id of open) if ($(id)) $(id).open = true
+  if (focused) $(focused)?.focus({preventScroll:true})
+  if (first && location.hash.startsWith('#produkt-')) focusProduct(decodeURIComponent(location.hash.slice(9)))
+}
+let revision = ''
+function update(data) {
+  if (data?.root) {
+    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday])
+    if (revision !== key) {
+      render(data)
+      revision = key
+    }
+  }
+  let message = ''
+  $('message').classList.toggle('updating',Boolean(data?.refreshing && !data.error && revision))
+  if (data?.error) message = revision ? 'Die letzte Messung bleibt sichtbar. Die Aktualisierung ist fehlgeschlagen.' : 'Noch kein Stand verfügbar. Die Messung wird erneut versucht.'
+  else if (!revision) message = 'Die erste Messung läuft. Der Stand erscheint hier automatisch.'
+  else if (data.refreshing) {
+    const when = data.measuredAt ? 'Stand vom ' + date(data.measuredAt,{dateStyle:'medium',timeStyle:'short'}) + ' Uhr. ' : ''
+    message = when + 'Die Messung läuft im Hintergrund.'
+  }
+  else if (data.stale) message = 'Die letzte Messung ist sichtbar. Ein neuerer Stand ist noch nicht verfügbar.'
+  $('message').textContent = message
+}
+async function refresh() {
+  let retry = true
+  try {
+    const response = await fetch('./data.json',{cache:'no-store'})
+    if (!response.ok) throw new Error()
+    const result = await response.json()
+    update(result)
+    retry = !result.root
+  } catch {
+    update({error:true})
+  }
+  setTimeout(refresh,retry ? 4000 : 30000)
+}
+if (initial) update(initial)
+if (location.protocol !== 'file:') refresh()
+</script>
+</body>
+</html>

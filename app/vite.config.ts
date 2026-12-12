@@ -52,7 +52,8 @@ const SOURCE_GOAL_CLOSURE_REGISTRY_PATH = path.resolve(CURRICULA_ROOT, 'DE', 'Gy
 const QUALITY_STATUS_ROOT = path.resolve(REPO_ROOT, 'docs', 'qa-ci', 'status')
 const QUALITY_STATUS_PATH = path.resolve(REPO_ROOT, 'docs', 'qa-ci', 'status', 'curriculum-quality-status.json')
 const PROGRESS_DASHBOARD_SCRIPT_PATH = path.resolve(REPO_ROOT, 'scripts', 'progress_dashboard.py')
-const PROGRESS_DASHBOARD_PAGE_PATH = path.resolve(REPO_ROOT, 'scripts', 'config', 'progress-dashboard.html')
+const PROGRESS_DASHBOARD_PAGES = path.resolve(REPO_ROOT, 'scripts', 'config')
+const PROGRESS_DASHBOARD_OUTPUT = path.resolve(REPO_ROOT, 'tmp', 'progress-dashboard')
 const PROGRESS_DASHBOARD_REFRESH_MS = 5 * 60 * 1000
 const PUBLIC_DATA_ROOT = path.resolve(APP_ROOT, 'public', 'data')
 const execFileAsync = promisify(execFile)
@@ -2127,37 +2128,33 @@ const sendText = (res: ServerResponse, statusCode: number, body: string, content
   res.end(body)
 }
 
-// The dashboard reads Git and separate local evidence (scripts/progress_dashboard.py --json --working-tree). The dev server
-// starts one measurement at a time, at most every five minutes, and answers with the last one meanwhile.
-const progressDashboard: { answer: { data: unknown; error: string | null }; measuredAt: number; running: boolean } = {
-  answer: { data: null, error: null },
-  measuredAt: 0,
-  running: false,
-}
+// The local server and Workbench share the last atomic snapshots. A cold measurement
+// can take more than ten minutes. Never hold a browser request while waiting for it.
+const progressDashboard = { next: 0, running: false, failed: false }
 
-const progressDashboardAnswer = (): { data: unknown; error: string | null } => {
-  if (!progressDashboard.running && Date.now() - progressDashboard.measuredAt > PROGRESS_DASHBOARD_REFRESH_MS) {
-    progressDashboard.running = true
-    execFile(
-      'python3',
-      ['-B', PROGRESS_DASHBOARD_SCRIPT_PATH, '--json', '--working-tree'],
-      { cwd: REPO_ROOT, maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60 * 1000 },
-      (error, stdout, stderr) => {
-        progressDashboard.running = false
-        progressDashboard.measuredAt = Date.now()
-        try {
-          if (error) throw new Error(String(stderr).trim().split('\n').at(-1) || error.message)
-          progressDashboard.answer = JSON.parse(String(stdout))
-        } catch (failure) {
-          progressDashboard.answer = {
-            data: progressDashboard.answer.data,
-            error: failure instanceof Error ? failure.message : String(failure),
-          }
-        }
-      },
-    )
+const progressDashboardAnswer = async (detail: boolean): Promise<Record<string, unknown>> => {
+  const snapshot = path.join(PROGRESS_DASHBOARD_OUTPUT, detail ? 'flow.json' : 'home.json')
+  let answer: Record<string, unknown>
+  try {
+    answer = JSON.parse(await fs.readFile(snapshot, 'utf8'))
+  } catch {
+    answer = detail ? { data: null } : { root: null }
   }
-  return progressDashboard.answer
+  if (!progressDashboard.running && Date.now() >= progressDashboard.next) {
+    progressDashboard.running = true
+    execFile('python3', ['-B', PROGRESS_DASHBOARD_SCRIPT_PATH, '--refresh', '--working-tree'],
+      { cwd: REPO_ROOT, maxBuffer: 8 * 1024 * 1024 }, (error) => {
+        progressDashboard.running = false
+        progressDashboard.failed = Boolean(error)
+        progressDashboard.next = Date.now() + (error ? 30_000 : PROGRESS_DASHBOARD_REFRESH_MS)
+      })
+  }
+  if (progressDashboard.failed) answer.error = 'Die letzte Aktualisierung ist fehlgeschlagen.'
+  if (!detail) {
+    answer.refreshing = progressDashboard.running
+    answer.stale = Boolean(answer.stale || progressDashboard.failed)
+  }
+  return answer
 }
 
 type SkillpilotBuildVersion = {
@@ -2346,13 +2343,16 @@ const deckEditorDevPlugin = (useLocalApiProxy: boolean) => ({
             return
           }
           res.setHeader('Cache-Control', 'no-store')
-          if (requestUrl.pathname === '/__progress-dashboard/data.json') {
-            sendJson(res, 200, progressDashboardAnswer())
-          } else if (requestUrl.pathname === '/__progress-dashboard/') {
-            sendText(res, 200, await fs.readFile(PROGRESS_DASHBOARD_PAGE_PATH, 'utf8'), 'text/html; charset=utf-8')
-          } else if (requestUrl.pathname === '/__progress-dashboard') {
-            res.statusCode = 302  // the page asks for its data relative to its own address
-            res.setHeader('Location', '/__progress-dashboard/')
+          const route = requestUrl.pathname.slice('/__progress-dashboard'.length)
+          if (route === '/data.json' || route === '/lernfluss/data.json') {
+            const answer = await progressDashboardAnswer(route === '/lernfluss/data.json')
+            sendJson(res, route === '/data.json' && !answer.root ? 202 : 200, answer)
+          } else if (route === '/' || route === '/lernfluss/') {
+            const file = route === '/' ? 'progress-dashboard-home.html' : 'progress-dashboard.html'
+            sendText(res, 200, await fs.readFile(path.join(PROGRESS_DASHBOARD_PAGES, file), 'utf8'), 'text/html; charset=utf-8')
+          } else if (route === '' || route === '/lernfluss') {
+            res.statusCode = 302
+            res.setHeader('Location', requestUrl.pathname + '/')
             res.end()
           } else {
             sendJson(res, 404, { error: 'Not found' })

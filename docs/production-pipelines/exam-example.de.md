@@ -16,8 +16,18 @@
 
 Dieses Kapitel definiert die allgemeine, wiederholbare Blaupause zur Erstellung qualitätsgesicherter Klausur- und Abitur-Beispielpakete aus amtlichen Prüfungsvorgaben, bevor diese stabilisierten Pakete als `examData` in den Skill-Graph übernommen werden ([1](skill-graph.de.md#sec-pp-skill-graph)).
 
+<a id="sec-pp-exam-standard"></a>
+### 5.1. Welchen Maßstab setzt das Abitur?
+
+Die Landesvorgaben bestimmen Stoff und Prüfungsformat. Für dieselbe Fähigkeit streben wir länderübergreifend das höchste in vergleichbaren Prüfungen belegte Niveau an, jeweils getrennt für grundlegendes und erhöhtes Anforderungsniveau. Eine Simulation folgt in der gesamten Spannweite ihrer Aufgaben dem jeweiligen Landesabitur. Für beide Vergleiche nutzen wir die vorhandene Quellenliste, die Checkliste und das abschließende Fachreview.
+
+1. **Referenz auswählen.** Land, Bildungsgang, Fach, Jahr, Anforderungsniveau, Aufgabe und Material mit Fundstelle belegen. Hilfsmittel, Vorleistungen aus anderen Teilaufgaben und Bewertung berücksichtigen. Prüfen, ob Lehrplan und Prüfungsformat noch vergleichbar sind. Ein Poolbeitrag allein belegt keinen Einsatz in einem bestimmten Land. Muster, ältere Formate und eigene Aufgaben als solche kennzeichnen.
+2. **Abschluss einer Sek-II-Einheit prüfen.** Die anspruchsvollste vergleichbare Teilaufgabe als Ganzes betrachten. Ihre Hilfen und Anforderungen gehören zusammen. Gleiche Poolaufgaben in mehreren Ländern zählen als ein fachlicher Beleg. Die entscheidende Handlung in einem neuen Fall verlangen und nach demselben Maßstab bewerten. Wer das Modell selbst wählen soll, muss dazu auch in der eigenen Aufgabe Gelegenheit haben. Nach der Abgabe nur die selbstständig gezeigte Leistung als Beitrag zum Abitur benennen.
+3. **Ganze Prüfung vergleichen.** Eine unabhängige Person löst die eigene Prüfung ohne Musterlösung unter den vorgesehenen Bedingungen. Sie vergleicht den Weg mit echten Prüfungen, darunter einer beim Entwurf ungenutzten Gegenprobe. Für jede zulässige Auswahl prüfen wir Aufbau, fachliche Breite, Operatoren, Materialauswertung, Hilfen, Verhältnis von Routine und Transfer, Lese- und Bearbeitungszeit einschließlich Wahl sowie Punkte, Folgefehler und Bewertung. Zu starke Führung und unnötige Erschwernisse erfordern beide eine Überarbeitung.
+4. **Freigabe begründen.** Fundstelle, erwartete Eigenleistung und Befund an der geprüften Fassung festhalten. Bei fehlender Vergleichsgrundlage oder wesentlicher Abweichung bleibt die Freigabe als Simulation des jeweiligen Landesabiturs offen. Eigene Übungen bleiben entsprechend gekennzeichnet nutzbar. Die Gesamtwertung folgt den Prüfungsregeln des Landes. Für die Anrechnung einzelner Ziele gelten die gesonderten Nachweise der Einheitenprüfung.
+
 <a id="sec-pp-exam-layout"></a>
-### 5.1. Verzeichnisstruktur und Blueprint-Schema
+### 5.2. Verzeichnisstruktur und Blueprint-Schema
 
 Fachübergreifende Steuerdateien liegen unter `curricula/<...>/abi/<Subject>/` (`exam-example-authoring-guide.md`, `input/references.md`, `*_exam_blueprint*.json`); jedes Beispielpaket erhält einen eigenen Ordner wie `Klausurbeispiel2026_1/`:
 
@@ -48,21 +58,21 @@ Temporäre Ähnlichkeits- oder Originalitätsberichte gehören ausschließlich u
 ```
 
 <a id="sec-pp-exam-steps"></a>
-### 5.2. Zehnstufiger Workflow (Schritt 0 bis Schritt 9)
+### 5.3. Zehnstufiger Workflow (Schritt 0 bis Schritt 9)
 
-1. **Schritt 0 (Quellen registrieren):** Erlasse, Kerncurricula, Stilkorpora und frühere SkillPilot-Beispiele in `input/references.md` erfassen und amtliche Rechtsquellen strikt von Stilreferenzen trennen.
+1. **Schritt 0 (Quellen registrieren)** erfasst geltende Erlasse und Kerncurricula, reale Prüfungen mit Material und möglichst Erwartungshorizont sowie ergänzende Stilbeispiele getrennt in der Quellenliste.
 2. **Schritt 1 (QA-Checkliste anlegen):** Prüfbare Kriterien für Formalia, Auswahlmodus, Themenabdeckung, Anforderungsniveau, Originalität, Hilfsmittel und Konsistenz zwischen Aufgabe, Lösung und Bewertung definieren (`checkliste.md`).
 3. **Schritt 2 (Blueprint entwerfen):** `GK`/`LK`-Varianten, Auswahlregeln, Teilaufgaben-Matrix und Komplementarität/Originalität gegenüber bestehenden Beispielen planen.
 4. **Schritt 3 (Aufgabenblatt verfassen):** Eigenständige, nicht kopierte Aufgaben mit realistischem Kontext, sauberer Operatorensprache, konsistenten Einheiten/Daten und rein lernendenseitiger Formulierung erstellen.
 5. **Schritt 4 (Musterlösung & Bewertung erstellen):** Vollständigen Lösungsweg je Teilaufgabe, transparente `BE`-Zuordnung, Begründungen, fachlich zulässige Alternativwege sowie Rundungs-/Toleranzregeln dokumentieren. Soll ein Einzelziel daraus anerkannt werden, prüfen, ob dessen wesentliche Leistung zum Bestehen nötig ist oder durch andere Punkte vollständig ausgeglichen werden kann.
-6. **Schritt 5 (Abschluss-QS durchführen):** Punkt-für-Punkt-Bewertung gegen die Checkliste samt Restrisiken und Status (`draft-ready`, `release candidate`) in `Schritt5_Abschluss_QS.md` festhalten.
+6. **Schritt 5 (Abschluss-QS)** hält die Ergebnisse der Checkliste einschließlich des Abiturvergleichs ([5.1](#sec-pp-exam-standard)), Restrisiken und Status (`draft-ready`, `release candidate`) in `Schritt5_Abschluss_QS.md` fest. Nach der Integration auch das tatsächlich angebotene Heft mit allen Wahlmöglichkeiten gegen die geprüfte Fassung abgleichen.
 7. **Schritt 6 (Findings erfassen):** Review-Rückmeldungen strukturiert in `findings.md` aufnehmen (ID, Quelle, Beschreibung, Priorität, betroffene Dateien, Akzeptanzkriterium, Status).
 8. **Schritt 7 (Findings abarbeiten):** Umgesetzte Änderungen, Ort, Begründung, Ähnlichkeits-/Originalitätsprüfungen und Folgerisiken in `Schritt7_Finding_Bearbeitung.md` protokollieren.
 9. **Schritt 8 (Re-QS nach Findings):** Status-Delta (`behoben`, `teilweise behoben`, `offen`), betroffene Checklistenpunkte und aktualisierten Releasestatus in `Schritt8_ReQS.md` bestätigen.
 10. **Schritt 9 (Graph-Integration):** Erst nach inhaltlicher Stabilisierung neue Prüfungsknoten mit `examData.taskContent`, `examData.solutionContent` und `examData.scoring` in das Landschafts-JSON eintragen ([Knotentypen](../concept/skill-graph/node-types.de.md)). Notwendige Vorbereitung in `requires` und fachlich geprüfte Deckungsansprüche in `examData.coveredGoalIds` getrennt pflegen; der Graphpfad beweist keine Aufgabenabdeckung. Fachspezifische Guides (`exam-example-authoring-guide.md`) instanziieren diesen Prozess mit konkreten Quellen, Pfaden und aktivem Schritt, ohne den allgemeinen Workflow zu duplizieren.
 
 <a id="sec-pp-unit-assessments"></a>
-### 5.3. Bestehende Produktionslane für Einheitenprüfungen
+### 5.4. Bestehende Produktionslane für Einheitenprüfungen
 
 [applyLearningUnitAssessments.mjs](https://github.com/enpasos/skillpilot/blob/main/app/scripts/applyLearningUnitAssessments.mjs) bindet die ausgewählten Mathematik- und Physikaufgaben an ihre Markdown-Quellabschnitte, Aufgaben-/Lösungs- und Rubrikrevisionen sowie die unabhängigen Deckungsreview-Referenzen. Es erzeugt beziehungsweise prüft kanonische Prüfungsknoten, `programUnits`, eigene `goalPlacements` und die betroffenen semantischen Ledger-Fingerprints. Bestehende geprüfte Aufgaben können über ihre exakten Revisionen eingebunden werden; eine zweite abweichende Aufgabenkopie ist kein Ersatz.
 
