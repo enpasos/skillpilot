@@ -48,9 +48,23 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         masteryRepository.saveAndFlush(new Mastery(learnerRepository.findById(learnerId).orElseThrow(), FORCE, 1.0));
         var block = replayHistoricalHessianBlock(PHYSICS, capture, CURRENT);
         assertThat(learners.getPlannedGoals(learnerId)).containsExactlyElementsOf(block.focusGoalIds());
-        var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
-        assertThat(new CompletionProfileCompiler().normalizePrerequisites(graph).transitivePrerequisites(FORCE))
-                .doesNotContain(CURRENT);
+        var context = learners.getLearningPlanCompletionContext(learnerId);
+        var topology = new CompletionProfileCompiler().normalizePrerequisites(context.canonicalGoals());
+        assertThat(topology.transitivePrerequisites(FORCE)).doesNotContain(CURRENT);
+
+        // The stored section also includes prerequisites absent from the course-filtered unit list.
+        if (!course.equals("GK+LK")) {
+            boolean basic = course.equals("GK");
+            String topic = basic ? "e28381b4-50ef-5cac-bfa4-b7c8e03aef82" : "6d18104b-5704-5c45-b39a-2c84565b1796";
+            var preparations = basic ? Set.of("ea2d5085-4ec1-5e33-87e0-15edcad635bf")
+                    : Set.of("d873ffa2-04b3-5978-a955-89563802a348", "25edd154-b1d8-546c-94a5-88502b6725cd",
+                            "15b56a1e-3eec-52ca-82fa-b4df9ce88415");
+            assertThat(block.atomicGoalIds()).containsAll(preparations);
+            // The course may need a preparation in a different section from its consumer.
+            assertThat(context.level2TargetGoalIds()).contains(topic);
+            assertThat(topology.transitivePrerequisites(topic)).containsAll(preparations);
+            assertThat(context.ownDemand().rootGoalIds()).doesNotContainAnyElementsOf(preparations);
+        }
 
         // The task follows current. In the combined stages charge keeps its place in year 6.
         var moved = stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE) : Set.of(CURRENT, CURRENT_TASK);

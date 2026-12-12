@@ -21,7 +21,12 @@ Der [Backendtest](../../../../../../../backend/src/test/java/com/skillpilot/back
 
 [Der Vergleich der Lerneinheiten](compare.mts) liest frühere und aktuelle Ansichten mit demselben aktuellen Katalog und derselben App-Logik. In 21 Einzelsichten und acht zusammengeführten Kursen bleiben Abschnittskennungen, Titel, übergeordnete Abschnitte, Zielmengen und Rollen erhalten. Nur die beiden Mathematikvorbereitungen, Stromstärke, ihre Aufgabe und die Ladung wechseln den Lernort.
 
-Die gefilterten Einheiten und ein gespeicherter Plan haben schon vorher nicht immer denselben Umfang. In Sachsens Grundkurs fehlt in der statischen Projektion das als LK markierte Ziel zu Spektrallinien. Im Leistungskurs fehlen drei als GK markierte Ziele zu Weltbildern und Planetenbewegungen. Die gespeicherten Blöcke enthalten sie weiterhin. Der Vergleich gibt die Kennungen aus. Er prüft weder eine konkrete Bildschirmansicht noch die Arbeit mit Lernenden.
+Der persönliche Kurs kann mehr Vorbereitungen enthalten als die nach Kurs gefilterte Ansicht. Diese vier Beispiele gab es schon vor dem Wechsel des Lernorts.
+
+- Im sächsischen Grundkurs setzt die Untersuchung von Planetenatmosphären voraus, dass die Lernenden Spektrallinien deuten können. Dieses Ziel ist im Katalog dem Leistungskurs zugeordnet.
+- Im sächsischen Leistungskurs baut die Reflexion über astronomische Weltbilder auf drei Grundkurszielen auf. Die Lernenden ordnen die Modelle zeitlich ein, vergleichen das geozentrische und das heliozentrische Weltbild und erläutern Newtons Beitrag.
+
+Die gespeicherten Blöcke enthalten diese Vorbereitungen weiterhin. Die statische Prüfung der Kursansichten gibt die abweichenden Kennungen aus. Der Backendtest prüft die fachlichen Pfade und schließt für diese Ziele eine eigene Abschlusspflicht aus. Die Bildschirmdarstellung und die Erprobung mit Lernenden sind offen.
 
 ## Nachprüfen
 
