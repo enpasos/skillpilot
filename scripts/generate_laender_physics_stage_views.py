@@ -1902,7 +1902,19 @@ lower_excerpt = with_clean_force_input(lower_excerpt, clean_seed_ids=True)
 
 def complete_authoring(view):
     """Public final source/role/acquisition/order completion used by main."""
-    return complete_force_authoring(view, graph.GOALS)
+    result = complete_force_authoring(view, graph.GOALS)
+    # Introduce units before using the balance, within the same local group.
+    # This is presentation order only. It adds no requirement or stage transfer.
+    for node in graph.walk(result["rootNodes"]):
+        if node.get("id") not in {"physics-mv-j7-supplements-d145ce4f", "physics-st-j6-supplements-d145ce4f"}:
+            continue
+        children = node["children"]
+        ids = [child.get("goalId") for child in children]
+        units = "3ed3279e-c524-5230-a277-dda89493df6d"
+        mass = "af0e2efb-f634-5f2d-abea-b2e1a67a2894"
+        if units in ids and mass in ids and ids.index(units) > ids.index(mass):
+            children.insert(ids.index(mass), children.pop(ids.index(units)))
+    return result
 
 
 def main():

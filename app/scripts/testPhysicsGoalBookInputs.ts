@@ -589,9 +589,23 @@ const CQR104_ROUTE_ASSESSMENT_EVIDENCE = new Map<string, Map<string, string[]>>(
     ['5be98160-5189-58aa-8183-1df1c400cc8c', ['10–18 ct/kWh', '13–24 ct/kWh', 'abgewogenes Urteil', 'Klimawirkungen']],
   ])],
   ['2c195204-2e21-5369-8782-7bf4fc41bf9f', new Map([
-    ['a4681378-ade4-4f20-bf77-fb020469510f', ['räumliche Spektralzerlegung', 'annähernd weißen Gesamteindruck', 'zeitliche Integration']],
-    ['cdab9fd1-5054-4a7e-8c9a-4474062ddd23', ['Lichtüberlagerung additiv', 'Filtermischung aber subtraktiv']],
-    ['9a9e2085-5ab6-534f-b622-83774d51f36b', ['breiter Lichtkegel sichtbar', 'Stoff erwärmt sich messbar', 'geringere Transmission allein', 'nebeneinander auftreten können']],
+    // The exhibit asks for both explanations without disclosing the expected colour on the disc.
+    ['a4681378-ade4-4f20-bf77-fb020469510f', [
+      'Warum liegen die Farben auf dem Schirm nebeneinander?', 'drei gleich großen Kreissektoren',
+      'wenn sich die Farben zu schnell zum einzelnen Erkennen abwechseln?', 'Erkläre den Unterschied zum Prisma.',
+      'Vergleiche die Helligkeit mit der bei drei gleichzeitig eingeschalteten Scheinwerfern',
+    ]],
+    ['cdab9fd1-5054-4a7e-8c9a-4474062ddd23', [
+      'Welche Farbe siehst du bei Rot und Grün zusammen, welche bei Rot und Blau?',
+      'Was kommt durch Cyan und Magenta, was durch Magenta und Gelb?',
+      'Erkläre den Unterschied zwischen der additiven und der subtraktiven Mischung an deinen Beispielen.',
+    ]],
+    ['9a9e2085-5ab6-534f-b622-83774d51f36b', [
+      'von der Seite einen hellen, breiten Lichtkegel', 'Er erwärmt sich im Licht messbar stärker als im Schatten.',
+      'bei einem dunkleren Schirm werde das fehlende Licht immer vollständig aufgenommen',
+      'Was spricht jeweils für Streuung oder Absorption?', 'Können beide Vorgänge im selben Material auftreten?',
+      'Wie könntest du das prüfen?',
+    ]],
   ])],
   ['44985d9f-7b49-52e4-86ec-eddc7b70429f', new Map([
     ['6a4c6042-052b-502b-a39a-0ed8941247ac', ['Wasser-Luft-Grenze', 'Brechung sowie optische Hebung']],
@@ -4717,15 +4731,35 @@ const bellRuntime = readJson<{views: Array<{filename: string; viewSha256: string
 assert.deepEqual(bellRuntime.views.map(row => row.filename).sort(compareCodePoints),
   allPhysicsViewPaths.map(path => path.split('/').at(-1)!).sort(compareCodePoints))
 const bellRuntimeByFile = new Map(bellRuntime.views.map(row => [row.filename, row]))
+// C2 moved the SI target before the balance within six existing groups. Replay the order change before
+// checking the Bell snapshot, which binds every file including both otherwise unchanged Sek I excerpts.
+const c2Receipt = readJson<HessenRelocationReceipt>(
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-physics-v1/c2/reference-place-successor.actual.json')
+assert.equal(c2Receipt.predecessorPath, `${bellReviewPath}/reference-place-successor.actual.json`)
+assert.equal(c2Receipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, c2Receipt.predecessorPath), 'utf8')))
+const c2Paths = allPhysicsViewPaths.filter(path => /\/de-(mv|st)-(gk|lk|seki)\.view\.json$/u.test(path))
+assert.equal(c2Paths.length, 6)
+assert.deepEqual(c2Receipt.views.map(row => row.path).sort(compareCodePoints), c2Paths)
+const beforeC2 = new Map<string, string>()
+for (const row of c2Receipt.views) {
+  const priorSha = bellRuntimeByFile.get(row.path.split('/').at(-1)!)!.viewSha256
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  assert.deepEqual(row.addedExactReferences, [])
+  assert.deepEqual(row.removedExactReferences, [])
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  beforeC2.set(row.path, priorRaw)
+}
+const rawAtBell = (path: string) => beforeC2.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
 for (const path of allPhysicsViewPaths) {
-  assert.equal(sha256(readFileSync(resolve(repoRoot, path), 'utf8')), bellRuntimeByFile.get(path.split('/').at(-1)!)!.viewSha256, path)
+  assert.equal(sha256(rawAtBell(path)), bellRuntimeByFile.get(path.split('/').at(-1)!)!.viewSha256, path)
 }
 const bellPriorRawByPath = new Map<string, string>()
 const jointTaskId = '528c6dca-bf5f-51c5-990e-ed3cd2c7d446'
 for (const row of bellPlaceReceipt.views) {
   const priorSha = [case7PlaceReceipt, kk3aPlaceReceipt, k428PlaceReceipt, diodeTaskPlaceReceipt, k6PlaceReceipt, kkPlaceReceipt]
     .map(receipt => receipt.views.find(item => item.path === row.path)?.currentSha256).find(Boolean) ?? kkPreviousSha(row.path)
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  const {priorRaw, before, after} = replayHessenRelocation(row, rawAtBell(row.path), priorSha)
   const rolesBefore = collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById)
   const rolesAfter = collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById)
   const runtime = bellRuntimeByFile.get(row.path.split('/').at(-1)!)!
@@ -4744,7 +4778,7 @@ for (const row of bellPlaceReceipt.views) {
   bellPriorRawByPath.set(row.path, priorRaw)
 }
 assert.equal(bellPriorRawByPath.size, 62)
-const bellPriorOrCurrentRaw = (path: string) => bellPriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
+const bellPriorOrCurrentRaw = (path: string) => bellPriorRawByPath.get(path) ?? rawAtBell(path)
 const case7PriorRawByPath = new Map<string, string>()
 for (const row of case7PlaceReceipt.views) {
   const priorSha = [kk3aPlaceReceipt, k428PlaceReceipt, diodeTaskPlaceReceipt, k6PlaceReceipt, kkPlaceReceipt]

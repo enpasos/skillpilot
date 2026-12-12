@@ -2,6 +2,8 @@
 
 **Stand vom 12. Dezember 2026.** [Phase 1 des Dossiers](https://github.com/enpasos/skillpilot/blob/ab0440ba2c0263612b077db51e518724b5b82c88/docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#phasen-1-bis-5--vom-geprüften-beispiel-zur-einführung) baut auf [drei Lernwegen](../math-physics-learning-flow-20261211-v1/README.md) auf. Geprüft wurde, welche Leistungen Lernende vor einem Ziel tatsächlich brauchen und was die bisherigen Prüfungen davon belegen.
 
+**Fortsetzung in Physik.** Die folgenden Vergleiche halten den Stand vor der [Überarbeitung der drei Physikprüfungen und sechs Kursansichten](../math-physics-learning-flow-20261212-physics-v1/README.md) fest. Die ursprünglichen Befunde zu C2, C6 und C17 beziehen sich auf diesen Zwischenstand (`ca3badd058`). Beim Nachrechnen der Lernkarte im aktuellen Stand wählt `--physics` den anschließenden Vergleich.
+
 ## Was Lernende in Mathematik anders vorfinden
 
 - [Wie schnell steigt das Wasser jetzt?](math/README.md) Die mittlere Rate genügt als direkter Einstieg in die grafische Deutung. Im neuen Bild bleibt ein Punkt fest. Die numerische Annäherung bleibt als zweiter Zugang erhalten. Die nachfolgenden Verfahren haben weiterhin eigene Voraussetzungen.

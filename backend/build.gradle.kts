@@ -198,6 +198,9 @@ tasks.test {
         "../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json"
     )).withPropertyName("canonicalPhysicsSourceMethodRoute")
         .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(layout.projectDirectory.file(
+        "../curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-physics-v1/tasks/catalog-delta.actual.json"
+    )).withPropertyName("physicsAssessmentPredecessors").withPathSensitivity(PathSensitivity.RELATIVE)
     // ClaudeV1CanonicalExamIntegrationTest exercises current authored exam data through MCP.
     inputs.file(layout.projectDirectory.file(
         "../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"

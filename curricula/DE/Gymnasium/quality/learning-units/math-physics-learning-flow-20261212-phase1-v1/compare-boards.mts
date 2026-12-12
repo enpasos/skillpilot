@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { getLearningScopeRelations } from '../../../../../../app/src/components/learningUnitMap/scopeRelations.ts'
+import type { LearningMapRequirement } from '../../../../../../app/src/components/learningUnitMap/types.ts'
 import { prepareLandscapeEntries, type LandscapeEntry } from '../../../../../../app/src/hooks/useLandscapes.ts'
 import type { SkillLandscape } from '../../../../../../app/src/landscapeTypes.ts'
 import { collectCompositionProjectionRoleGoalIds, type CompositionView } from '../../../../../../app/src/utils/authoring/compositionViewAuthoring.ts'
@@ -18,7 +19,8 @@ import { buildLearnerUnitMapProjection, filterLearnerUnitMapToSubjects } from '.
 import { buildLearnerNavigationProjection } from '../../../../../../app/src/utils/learnerTreeProjection.ts'
 import { buildDirectChildrenMap } from '../../../../../../app/src/utils/treeProjectionRuntime.ts'
 
-const base = '41a45e62d4375fe82818c45022243db93ada520c'
+const physicsReview = process.argv.includes('--physics')
+const base = physicsReview ? 'ca3badd058df2a28ea74535452200e040579bd35' : '41a45e62d4375fe82818c45022243db93ada520c'
 const root = 'curricula/DE/Gymnasium/'
 type Offering = { doc: SkillLandscape; view: CompositionView }
 
@@ -77,7 +79,7 @@ function project(sources: LandscapeEntry[], selected: Offering[]) {
   const map = buildLearnerUnitMapProjection({ ...input, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
   const fixture = filterLearnerUnitMapToSubjects(map, subjects)
   const boards = new Set<string>()
-  const backwards = []
+  const backwards: [string, string, string, LearningMapRequirement[]][] = []
   const pending = new Set([fixture.rootId])
   for (const id of pending) {
     const children = fixture.entries[id].children
@@ -152,15 +154,32 @@ const inputs = [
 ].sort()
 const digest = createHash('sha256')
 for (const path of inputs) digest.update(path + '\0').update(createHash('sha256').update(readFileSync(path)).digest())
+// Several direct requirements may share one arrow. Keep them together, even across combined views.
+function groupArrows() {
+  const groups = new Map<string, Record<string, number>>()
+  for (const row of after) for (const [, , , edges] of row.backwards) {
+    const region = row.jurisdiction ?? 'DE'
+    assert(edges.length && edges.every(edge => !edge.inherited && !edge.unresolved))
+    const key = [...new Set(edges.map(edge => edge.requiredGoalId + '>' + edge.dependentGoalId))].sort().join('|')
+    const counts = groups.get(key) ?? {}
+    counts[region] = (counts[region] ?? 0) + 1
+    groups.set(key, counts)
+  }
+  return [...groups].map(([key, counts]) => ({ pairs: key.split('|').map(pair => pair.split('>')), counts }))
+}
 const result = {
   schemaVersion: 1, base, inputsSha256: digest.digest('hex'), before: totals(before), after: totals(after),
   regions: jurisdictions.map(jurisdiction => ({
     jurisdiction: jurisdiction ?? 'DE', before: totals(before.filter(row => row.jurisdiction === jurisdiction)),
     after: totals(after.filter(row => row.jurisdiction === jurisdiction)),
   })),
-  diff,
+  diff, ...(physicsReview ? { arrowGroups: groupArrows() } : {}),
 }
-const evidence = new URL('./boards.actual.json', import.meta.url)
+const priorEvidence = new URL('./boards.actual.json', import.meta.url)
+if (physicsReview) assert.deepEqual(result.before, JSON.parse(readFileSync(priorEvidence, 'utf8')).after)
+const evidence = physicsReview
+  ? new URL('../math-physics-learning-flow-20261212-physics-v1/boards.actual.json', import.meta.url)
+  : priorEvidence
 if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(result, null, 2) + '\n')
 else assert.deepEqual(result, JSON.parse(readFileSync(evidence, 'utf8')))
 console.log(result.before, result.after, 'changed combinations', diff.length)
