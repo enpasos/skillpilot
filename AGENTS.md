@@ -5625,10 +5625,11 @@ Interpretation:
   revision, in both lanes through one shared start
   (`CoachUnitProjection.startUnitCheck`); another unit is `CONFLICT`. A
   changed revision is `STALE_STATE` in Claude and a state-version conflict
-  with one reload in ChatGPT. An empty call still starts the check published
-  at the current revision: in Claude for one release, until a plugin release
-  tells the coach to copy the arguments; in ChatGPT without any revision check
-  (unchanged, open for package P5). Product Owner, 1 December 2026: no unit
+  with one reload in ChatGPT. In ChatGPT a unit check requires both
+  published arguments (issue #230, 12 December 2026). Only the Claude
+  transition release may start the current unit check with an empty call
+  until its plugin tells the coach to copy the arguments.
+  Product Owner, 1 December 2026: no unit
   card check and no unit flashcard practice starts while an exam or a deck
   goal is the active goal (the service refuses both with `CONFLICT`); an empty
   call with an active deck goal checks that deck as before. The server chooses

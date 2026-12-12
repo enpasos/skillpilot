@@ -40,3 +40,13 @@ app/node_modules/.bin/tsx curricula/DE/Gymnasium/quality/learning-units/math-phy
 ```
 
 Der Vergleich verwendet die aktuelle Projektion für beide Datenstände. Er rekonstruiert keine historischen Sitzungen. Die Chat-Prüfung mit Pause nutzt den Claude-Adapter. Für ChatGPT ist die Darstellung des Zwecks im Kontext separat geprüft. Die Fälle simulieren Leistungen und sind keine Erprobung mit Lernenden.
+
+## Welche Karte darf der Chat prüfen?
+
+Im hessischen Physik-LK berechnet die Person zuerst die Einzelimpulse und den Gesamtimpuls zweier Gleiter. Dadurch wird genau eine Karte frei. Auch wenn nur diese eine Karte bereitliegt, muss der Coach beim Start der Einheitsprüfung das jüngste Angebot verwenden. Die Person muss dazu weder den Namen ihrer Einheit noch eine technische Kennung kennen.
+
+Der [lokale Physikfall P3](../../../../../../backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java) stellt den Übergang nach dem Üben nach. Der ChatGPT-Adapter erhielt früher allein mit der Sitzung eine Kartenprüfung. Das umging die Prüfung des Lernstands aus [#230](https://github.com/enpasos/skillpilot/issues/230). Jetzt weist er die unvollständige Anfrage zurück. Dasselbe Angebot funktioniert danach mit der veröffentlichten Einheit und dem zugehörigen Stand. Die Person beantwortet die Frage, der Kartennachweis wird gespeichert und das Verständnisziel behält seinen bisherigen Stand.
+
+Vor und nach der Kartenprüfung stehen dieselben beiden Ziele in derselben Reihenfolge zur Wahl. In [„Impuls und Stöße“](../../../composition-views/physik/de-he-sekii-lk.view.json) hat die mittlere resultierende Kraft ihren eigenen Lernort vor der Impulserhaltung. Beide setzen die erarbeiteten Einzelimpulse voraus. Die Reihenfolge im Angebot lässt offen, welches der beiden Ziele die Person wählt.
+
+Der [Adaptertest](../../../../../../backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java) prüft fehlende Angaben, einen veralteten Stand und eine abweichende Einheit. Ein bereits aktives Lernkartenziel hat seine eigene Prüfung und kann weiterhin allein mit der Sitzung gestartet werden. Die Übergangsregel für ältere Claude-Clients bleibt bestehen. P3 läuft mit einem lokalen Backend. Die Bedienung in einem externen Client und die Erprobung mit Lernenden stehen aus.

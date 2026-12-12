@@ -1850,6 +1850,10 @@ class OpenAiDeCoachEndToEndIntegrationTest {
 
         JsonNode checkAction = afterPractice.at("/cardStep/checkAction");
         assertThat(checkAction.path("tool").asText()).isEqualTo(OpenAiDeV1McpContractAdapter.START_RECALL);
+        // A session alone must not start the unit check, even with one card and one available unit.
+        assertToolError(callTool(token, 4091, OpenAiDeV1McpContractAdapter.START_RECALL, "{}", session),
+                "INVALID_INPUT");
+        assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(previousMastery);
         JsonNode prompts = successfulTool(token, 410, checkAction.path("tool").asText(),
                 checkAction.path("arguments").toString(), session);
         assertThat(prompts.path("cards")).hasSize(1);
@@ -1875,8 +1879,14 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(previousMastery);
         assertThat(receipt.at("/continuation/consentRequired").asBoolean()).isTrue();
         JsonNode afterRecall = receipt.required("context");
+        // In the Hessian LK unit the explicit placement of average force precedes conservation.
+        // The signed momentum goal needed for both was the only choice after the opening.
         assertThat(afterRecall.path("options").findValuesAsText("label")).containsExactly(
-                "Impulserhaltung", "Mittlere resultierende Kraft aus der Impulsänderung bestimmen");
+                "Mittlere resultierende Kraft aus der Impulsänderung bestimmen", "Impulserhaltung");
+        assertThat(afterRecall.path("options").findValuesAsText("id")).containsExactly(
+                "ecbaa101-cb10-5da3-9368-ae40ff587d74", "839ecc8f-3a60-418b-bc92-64bfeef33824");
+        assertThat(afterRecall.path("options").findValuesAsText("id"))
+                .isEqualTo(afterPractice.path("options").findValuesAsText("id"));
         assertThat(afterRecall.at("/cardStep/boxCards").asInt()).isZero();
         assertThat(afterRecall.at("/cardStep/checkAction").isMissingNode()).isTrue();
     }
