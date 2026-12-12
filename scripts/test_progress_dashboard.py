@@ -3,6 +3,7 @@
 """Test the live dossier, workflow results and the shared historical counting rules."""
 
 from datetime import datetime
+from pathlib import Path
 import hashlib
 import json
 import subprocess
@@ -1181,6 +1182,24 @@ class LearningFlow(unittest.TestCase):
         files["curricula/" + path] = b"exercise"
         files[index] = json.dumps({"materials": []}).encode()
         self.assertIsNone(flow.board_counts(record, files.get, []))
+
+    def test_single_slit_updates_only_the_reviewed_sections_and_preserves_every_arrow(self):
+        root = Path(__file__).resolve().parents[1]
+        plan = json.loads((root / "scripts/config/progress-dashboard-plan.json").read_bytes())["learningFlow"]
+
+        def boards(step):
+            return json.loads((root / plan[step] / "boards.actual.json").read_bytes())
+
+        record, pilot = boards("singleSlit"), boards("pilotExams")
+        self.assertTrue(flow.same_pilot_locations(pilot, boards("complex")))
+        self.assertTrue(flow.single_slit_locations(record, pilot))
+        for bad in (dict(record, checkedLocations=349), dict(record, diff=record["diff"][1:]),
+                    dict(record, arrowGroups=[]), dict(record, unitMaterials=False),
+                    dict(record, after=dict(record["after"], diagnostics=0)),
+                    dict(record, regions=record["regions"][:-1])):
+            self.assertFalse(flow.single_slit_locations(bad, pilot))
+        record["locationChanges"][0]["parents"][0]["before"].reverse()
+        self.assertFalse(flow.single_slit_locations(record, pilot))
 
     def test_main_comparison_requires_matching_inputs_and_consistent_regions(self):
         source = {"base": "a" * 40, "before": {"backflows": 5, "digest": "data"},

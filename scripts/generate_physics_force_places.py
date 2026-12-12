@@ -338,12 +338,18 @@ def complete_force_authoring(view, goals):
     old_orders = legacy_unit_orders()[result["viewId"]] if national_upper else {}
     containers = {(): result["rootNodes"]}
     existing_acquisitions = {}
+    generated_preparations = set()
 
     def index_legacy_places(nodes, trail=()):
         for node in nodes:
             if node["kind"] == "structure":
                 path = trail + (node["id"],)
                 containers[path] = node["children"]
+                # A large national topic can be split before legacy places are restored.
+                # Only a generated group made entirely of acquisition markers can disappear here.
+                if (national_upper and node["id"].startswith("physics-canonical-board-topic-")
+                        and node["children"] and all(c.get("acquisitionPlacement") is True for c in node["children"])):
+                    generated_preparations.add(node["id"])
                 index_legacy_places(node["children"], path)
                 if node["id"] in old_orders:
                     known = {
@@ -643,7 +649,7 @@ def complete_force_authoring(view, goals):
         n["children"] = [
             c for c in n["children"]
             if c["kind"] != "structure" or c["children"]
-            or not c["id"].startswith("physics-required-preparation-")
+            or (not c["id"].startswith("physics-required-preparation-") and c["id"] not in generated_preparations)
         ]
         groups = [c for c in n["children"] if c["kind"] == "structure"]
         if len(groups) < 2:

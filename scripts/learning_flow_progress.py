@@ -581,29 +581,72 @@ def same_pilot_locations(record, prior):
                 {**item, "before": item["after"]} for item in regions])
 
 
+def single_slit_locations(record, pilot):
+    """Keep the original pilot comparison intact. Only the national group gains a board."""
+    before = pilot.get("after", {})
+    if not (record.get("unitMaterials") is True and record.get("before") == before
+            and record.get("checkedLocations") == before.get("combinations") == 350
+            and record.get("arrowGroups") == pilot.get("arrowGroups")):
+        return False
+
+    def split(old, new, count):
+        return (new.get("digest") and old.get("digest") != new["digest"]
+                and new == {**old, "boards": old["boards"] + count, "digest": new["digest"]})
+
+    local = record.get("regions", [])
+    regions = {item["jurisdiction"]: item["after"] for item in pilot.get("regions", [])}
+    if (len(local) != len(regions) or "DE" not in regions
+            or {row["jurisdiction"]: row["before"] for row in local} != regions
+            or not split(before, record.get("after", {}), 12)):
+        return False
+    for row in local:
+        if row["jurisdiction"] == "DE":
+            if not split(row["before"], row["after"], 12):
+                return False
+        elif row["before"] != row["after"]:
+            return False
+    # Four physics views, each by itself and with the two Mathematics courses.
+    national = {prefix + f"de-de-gym-{stage}physics-{course}"
+                for stage in ("", "sekii-") for course in ("gk", "lk")
+                for prefix in ("", f"de-de-gym-{stage}math-gk|", f"de-de-gym-{stage}math-lk|")}
+    delta = record.get("diff", [])
+    if (len(delta) != len(national) or {row["view"] for row in delta} != national
+            or any(row["removed"] or row["added"] or not split(row["before"], row["after"], 1) for row in delta)):
+        return False
+    # Bind the reviewed child lists as well. A preparation may move without changing any total.
+    locations = json.dumps(record.get("locationChanges"), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(locations.encode()).hexdigest() == "f1ca36364cfefe12b55be8aeb5772cf997f9d1c56a1cc66eca22362182295a97"
+
+
 def current_boards(plan, read, views, goals):
-    for step in ("pilotExams", "complex", "currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
+    for step in ("singleSlit", "pilotExams", "complex", "currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
         if plan.get(step):
             raw = read(f"{plan[step]}/boards.actual.json")
             if raw is None:
                 continue
             record = json.loads(raw or b"{}")
             valid = board_counts(record, read, views, goals)
-            if step == "pilotExams":
+            if step in ("singleSlit", "pilotExams"):
                 # Never replace stale evidence with an older report that omitted the material files.
                 prior = json.loads(read(plan["complex"] + "/boards.actual.json") or b"{}")
-                if valid is None or not same_pilot_locations(record, prior):
+                pilot = (json.loads(read(plan["pilotExams"] + "/boards.actual.json") or b"{}")
+                         if step == "singleSlit" else record)
+                if valid is None or not same_pilot_locations(pilot, prior):
                     return None
+                if step == "singleSlit":
+                    if not single_slit_locations(record, pilot):
+                        return None
+                    valid["locationChanges"] = len(record["locationChanges"])
             if valid is not None:
-                if step in ("pilotExams", "complex"):
+                if step in ("singleSlit", "pilotExams", "complex"):
                     scan = json.loads(read(f"{plan[step]}/course-cards.actual.json") or b"{}")
                     cards = card_observations(scan, record["inputsSha256"], read)
                     if cards:
                         valid["cards"] = cards
-                if step in ("pilotExams", "complex", "currentForce", "representations") and plan.get("representations"):
+                if step in ("singleSlit", "pilotExams", "complex", "currentForce", "representations") and plan.get("representations"):
                     earlier = json.loads(read(plan["representations"] + "/boards.actual.json") or b"{}")
                     reference = record["before"] if step == "complex" else record["after"]
-                    if step == "pilotExams":
+                    if step in ("singleSlit", "pilotExams"):
                         reference = prior["before"]
                     if (earlier.get("after") == reference and earlier.get("arrowGroups") == record.get("arrowGroups")
                             and (step == "representations" or record["before"]["backflows"] == record["after"]["backflows"])):

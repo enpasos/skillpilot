@@ -4751,8 +4751,8 @@ assert.equal(c2Receipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, 
 const c2Paths = allPhysicsViewPaths.filter(path => /\/de-(mv|st)-(gk|lk|seki)\.view\.json$/u.test(path))
 assert.equal(c2Paths.length, 6)
 assert.deepEqual(c2Receipt.views.map(row => row.path).sort(compareCodePoints), c2Paths)
-const c14Receipt = readJson<HessenRelocationReceipt>(
-  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-current-force-v1/c14/reference-place-successor.actual.json')
+const c14ReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-current-force-v1/c14/reference-place-successor.actual.json'
+const c14Receipt = readJson<HessenRelocationReceipt>(c14ReceiptPath)
 assert.equal(c14Receipt.predecessorPath, c2ReceiptPath)
 assert.equal(c14Receipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, c2ReceiptPath), 'utf8')))
 const c14Paths = allPhysicsViewPaths.filter(path => /\/de-(de-gym-sekii-physics|sn|sn-sekii)-(gk|lk)\.view\.json$/u.test(path))
@@ -4771,18 +4771,37 @@ function currentReferences(path: string, topic: string): H2Ref[] {
     goalId: 'bbee4c52-4e95-5529-990f-706aa99316a3'}})
   return refs
 }
+// Single slit (#232). Undo placement changes before reading the exact C14, C2 and Bell bytes.
+const slitPlaces = readJson<HessenRelocationReceipt>(
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-single-slit-232-20261212-v1/reference-place-successor.actual.json')
+assert.equal(slitPlaces.predecessorPath, c14ReceiptPath)
+assert.equal(slitPlaces.predecessorSha256, sha256(readFileSync(resolve(repoRoot, c14ReceiptPath), 'utf8')))
+const slitPaths = allPhysicsViewPaths.filter(path => !/-seki[.-]|[/]de-bw-(sekii-)?gk[.]view[.]json$/u.test(path))
+assert.equal(slitPaths.length, 70)
+assert.deepEqual(slitPlaces.views.map(row => row.path).sort(compareCodePoints), slitPaths)
+const atC14 = new Map([...c14Receipt.views, ...c2Receipt.views].map(row => [row.path, row.currentSha256]))
+const beforeSlit = new Map<string, string>()
+for (const row of slitPlaces.views) {
+  const priorSha = atC14.get(row.path) ?? bellRuntimeByFile.get(row.path.split('/').at(-1)!)!.viewSha256
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  assert.deepEqual(row.admittedTargetGoalIds, [], row.path)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  beforeSlit.set(row.path, priorRaw)
+}
+const rawAtC14 = (path: string) => beforeSlit.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
 const beforeC2 = new Map<string, string>()
 for (const row of [...c14Receipt.views, ...c2Receipt.views]) {
   assert.ok(!beforeC2.has(row.path), row.path)
   const priorSha = bellRuntimeByFile.get(row.path.split('/').at(-1)!)!.viewSha256
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  const {priorRaw, before, after} = replayHessenRelocation(row, rawAtC14(row.path), priorSha)
   assert.deepEqual(row.addedExactReferences, currentReferences(row.path, 'ab144bb3aa87'), row.path)
   assert.deepEqual(row.removedExactReferences, currentReferences(row.path, 'c4407de522ff'), row.path)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
   beforeC2.set(row.path, priorRaw)
 }
-const rawAtBell = (path: string) => beforeC2.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
+const rawAtBell = (path: string) => beforeC2.get(path) ?? rawAtC14(path)
 for (const path of allPhysicsViewPaths) {
   assert.equal(sha256(rawAtBell(path)), bellRuntimeByFile.get(path.split('/').at(-1)!)!.viewSha256, path)
 }

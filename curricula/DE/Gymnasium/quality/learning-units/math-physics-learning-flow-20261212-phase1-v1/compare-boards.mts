@@ -26,9 +26,12 @@ const representationReview = process.argv.includes('--representations')
 const conductorReview = process.argv.includes('--conductor')
 const complexReview = process.argv.includes('--complex')
 const pilotReview = process.argv.includes('--pilot-exams')
-assert([pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
+const slitReview = process.argv.includes('--single-slit')
+const withMaterials = pilotReview || slitReview
+assert([slitReview, pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
   .filter(Boolean).length <= 1, 'Choose one successor')
-const base = pilotReview ? '75fe7e40dd7569714f05efdedf8710e0d8ee003e'
+const base = slitReview ? '6531d5371c22afbf8b5d83ced12bc068d5dbfecc'
+  : pilotReview ? '75fe7e40dd7569714f05efdedf8710e0d8ee003e'
   : complexReview ? 'ec0e240b4018601c7e8d73826123b2a5b744892f'
   : conductorReview ? 'a9439a9179bc7200043dd5bece05bbf3a358932f'
   : representationReview ? 'c5277b0affc91b25e27fbe5e0e8fcf5be4c12cda'
@@ -40,7 +43,7 @@ type Offering = { doc: SkillLandscape; view: CompositionView }
 
 // Older receipts used the view's course a second time for Bavarian Mathematics.
 // The authored view has already selected it. Replay the old projection only to verify that boundary.
-const useCourseRule = pilotReview || representationReview || conductorReview || complexReview
+const useCourseRule = withMaterials || representationReview || conductorReview || complexReview
 const materialIndex = 'curricula/unit-learning-materials.json'
 function materialPaths(read: <T>(path: string) => T) {
   const paths = read<{ materials: string[] }>(materialIndex).materials
@@ -49,7 +52,31 @@ function materialPaths(read: <T>(path: string) => T) {
 }
 
 // A comparison of counts alone misses tasks that changed section within the same board.
-const locations = new Map<string, string>()
+type Order = [string, readonly string[]][]
+const locations = new Map<string, Order>()
+const locationChanges: { view: string; parents: { id: string; before: readonly string[]; after: readonly string[] }[] }[] = []
+function compareLocations(view: string, order: Order) {
+  const prior = locations.get(view)
+  if (!prior) {
+    locations.set(view, order)
+    return
+  }
+  if (pilotReview) {
+    assert.deepEqual(order, prior, view + ': a learning location changed')
+    return
+  }
+  // An empty preparation section may disappear. Record every changed child list,
+  // including sibling order, even when the totals and back arrows stay the same.
+  const before = new Map(prior)
+  const after = new Map(order)
+  const parents = [...new Set([...before.keys(), ...after.keys()])].flatMap(id => {
+    const a = before.get(id) ?? []
+    const b = after.get(id) ?? []
+    if (JSON.stringify(a) === JSON.stringify(b)) return []
+    return [{ id, before: a, after: b }]
+  })
+  if (parents.length) locationChanges.push({ view, parents })
+}
 function project(sources: LandscapeEntry[], selected: Offering[], current: boolean,
   materials?: readonly MapPracticeMaterial[]) {
   const index = new Map(sources.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
@@ -107,9 +134,7 @@ function project(sources: LandscapeEntry[], selected: Offering[], current: boole
   if (materials) {
     const key = selected.map(item => item.view.viewId).join('|')
     const edges = [...childrenByParent.entries()].sort(([a], [b]) => a.localeCompare(b))
-    const hash = createHash('sha256').update(JSON.stringify(edges)).digest('hex')
-    if (locations.has(key)) assert.equal(hash, locations.get(key), key + ': a learning location changed')
-    else locations.set(key, hash)
+    compareLocations(key, edges)
   }
   const map = buildLearnerUnitMapProjection({ ...input, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
   const fixture = filterLearnerUnitMapToSubjects(map, subjects)
@@ -136,7 +161,7 @@ function measure(commit?: string) {
       { maxBuffer: 40e6, encoding: 'utf8' }) : readFileSync(path, 'utf8'))
   }
   // Earlier comparisons predate the material check. Replay them with their original inputs.
-  const materials = pilotReview ? materialPaths(read).map(path => read<MapPracticeMaterial>(path)) : undefined
+  const materials = withMaterials ? materialPaths(read).map(path => read<MapPracticeMaterial>(path)) : undefined
   const groups = ['mathematik', 'physik'].map(subject => {
     const dir = root + 'composition-views/' + subject + '/'
     const doc = read<SkillLandscape>(root + 'canonical/DE_DEU_S_GYM_CANONICAL_' + subject.toUpperCase() + '.de.json')
@@ -191,7 +216,7 @@ const diff = before.flatMap((previous, i) => {
 })
 assert.equal(before.length, after.length)
 const inputs = [
-  ...(pilotReview ? [materialIndex, ...materialPaths(path => JSON.parse(readFileSync(path, 'utf8')))] : []),
+  ...(withMaterials ? [materialIndex, ...materialPaths(path => JSON.parse(readFileSync(path, 'utf8')))] : []),
   ...['MATHEMATIK', 'PHYSIK', 'CHEMIE'].map(name => root + 'canonical/DE_DEU_S_GYM_CANONICAL_' + name + '.de.json'),
   ...['mathematik', 'physik'].flatMap(subject => {
     const dir = root + 'composition-views/' + subject + '/'
@@ -214,7 +239,8 @@ function groupArrows() {
   return [...groups].map(([key, counts]) => ({ pairs: key.split('|').map(pair => pair.split('>')), counts }))
 }
 const result = {
-  ...(pilotReview ? { unitMaterials: true, checkedLocations: locations.size } : {}),
+  ...(withMaterials ? { unitMaterials: true, checkedLocations: locations.size } : {}),
+  ...(slitReview ? { locationChanges } : {}),
   schemaVersion: 1, base, inputsSha256: digest.digest('hex'), before: totals(before), after: totals(after),
   regions: jurisdictions.map(jurisdiction => ({
     jurisdiction: jurisdiction ?? 'DE', before: totals(before.filter(row => row.jurisdiction === jurisdiction)),
@@ -223,7 +249,7 @@ const result = {
   ...(representationReview ? { removals: diff.map(row => ({
     view: row.view, preparations: row.removed.map(([, , , edges]) => edges[0].requiredGoalId),
   })) } : tableReview ? { removedIn: diff.map(row => row.view) } : { diff }),
-  ...(pilotReview || physicsReview || methodReview || tableReview || representationReview || conductorReview || complexReview
+  ...(withMaterials || physicsReview || methodReview || tableReview || representationReview || conductorReview || complexReview
     ? { arrowGroups: groupArrows() } : {}),
 }
 const priorEvidence = new URL('./boards.actual.json', import.meta.url)
@@ -314,8 +340,41 @@ if (pilotReview) {
   assert.equal(locations.size, before.length)
   assert.deepEqual(after, before)
 }
-const evidence = pilotReview
-  ? new URL('../math-physics-learning-flow-20261212-pilot-exams-v1/boards.actual.json', import.meta.url)
+const pilotEvidence = new URL('../math-physics-learning-flow-20261212-pilot-exams-v1/boards.actual.json', import.meta.url)
+if (slitReview) {
+  const pilot = JSON.parse(readFileSync(pilotEvidence, 'utf8'))
+  assert.deepEqual(result.before, pilot.after)
+  assert.deepEqual(result.arrowGroups, pilot.arrowGroups)
+  assert.equal(locations.size, before.length)
+  const receipt = new URL('../math-physics-single-slit-232-20261212-v1/reference-place-successor.actual.json', import.meta.url)
+  const moved: { path: string; viewId: string; currentSha256: string }[] = JSON.parse(readFileSync(receipt, 'utf8')).views
+  for (const row of moved) assert.equal(createHash('sha256').update(readFileSync(row.path)).digest('hex'), row.currentSha256)
+  assert.equal(moved.length, 70)
+  const national = (view: string) => /(?:^|\|)de-de-gym-(?:sekii-)?physics-(?:gk|lk)$/.test(view)
+  const combined = before.filter(row => row.view.includes('|') && national(row.view)).map(row => row.view)
+  const affected = [...moved.map(row => row.viewId), ...combined].sort()
+  assert.equal(affected.length, 78)
+  assert.deepEqual(locationChanges.map(row => row.view).sort(), affected)
+  const vectors = ['571793bd-34f1-539e-969c-dfcc2dfa96b3', '94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6', 'c63bbffd-8d1c-5fe2-a428-db194e6fe592']
+  for (const { view, parents } of locationChanges) {
+    const removed = /^de-bw-gym-(sekii-)?physics-lk$/.test(view) ? vectors
+      : /^de-by-gym-(sekii-)?physics-gk$/.test(view) ? [...vectors, '19f170e4-b88f-4c06-b72a-ce6923748bb4'] : []
+    const entries = (key: 'before' | 'after') => parents.flatMap(row => row[key]).filter(id => !id.startsWith('composition:'))
+    assert.deepEqual(entries('before').sort(), [...entries('after'), ...removed].sort(), view)
+  }
+  assert.equal(diff.length, 12)
+  for (const [i, row] of before.entries()) {
+    const next = after[i]
+    if (!national(row.view)) assert.deepEqual(next, row, row.view)
+    else {
+      assert.deepEqual(next, { ...row, boards: next.boards }, row.view)
+      assert.equal(next.boards.length, row.boards.length + 1, row.view)
+    }
+  }
+}
+const evidence = slitReview
+  ? new URL('../math-physics-single-slit-232-20261212-v1/boards.actual.json', import.meta.url)
+  : pilotReview ? pilotEvidence
   : complexReview ? complexEvidence
   : conductorReview ? conductorEvidence
   : representationReview ? representationEvidence
