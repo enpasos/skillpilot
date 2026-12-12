@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:73678eddcbb6319aeeab3ebb9f73ade17b0a00c5bf78c5b820218c07ca0de091",
+  "reviewInputFingerprint": "sha256:195e5595c1947ccd5504b5503ce8c6141b682dae0c98ae8c7ac31d3a203efacc",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physik-einzelspalt-232-20261212-a",
+      "roundId": "physik-einzelspalt-232-20261212-first-pass-a",
+      "independenceGroupId": "physik-einzelspalt-232-20261212-independent-a",
+      "runIds": [
+        "physik-einzelspalt-232-20261212-first-pass-a.run-001"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physik-einzelspalt-232-20261212-b",
+      "roundId": "physik-einzelspalt-232-20261212-first-pass-b",
+      "independenceGroupId": "physik-einzelspalt-232-20261212-independent-b",
+      "runIds": [
+        "physik-einzelspalt-232-20261212-first-pass-b.run-001"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI::GPT-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+      "firstRecordId": "physik-einzelspalt-232-20261212-first-pass-a.record-001",
+      "secondRecordId": "physik-einzelspalt-232-20261212-first-pass-b.run-001.record-001",
+      "firstRunId": "physik-einzelspalt-232-20261212-first-pass-a.run-001",
+      "secondRunId": "physik-einzelspalt-232-20261212-first-pass-b.run-001",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

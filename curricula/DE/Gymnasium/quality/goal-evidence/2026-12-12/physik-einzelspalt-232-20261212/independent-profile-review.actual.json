@@ -1,0 +1,69 @@
+{
+  "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+  "initial": [
+    {
+      "sha256": "fb8ee2d61c6d316b5e1392713a24fc5b1e588429c2864b114d8041050cf1fe55",
+      "contextSha256": "58781d43fd66c1cdc39550517388ec36cacd5827fded7282fcacbf62c25e68e9",
+      "reviewerId": "beugung_a",
+      "reviewedAt": "2026-12-12T11:42:58Z",
+      "decision": "none",
+      "rationale": "Beide Sprachfassungen führen vom Gangunterschied über die phasenrichtige Mittelung der Amplituden zur normierten Intensität. Die Rechenhilfe lässt die Phasenbildung, die Auswertung über den ganzen Spalt und die Erklärung des hellen Zentrums und der Auslöschung als Eigenleistung bestehen. Für den ebenen Schirm ist die Grenze |m| < b/λ streng. Im Profilfall ergeben sich für die dunklen Ordnungen 1 bis 499 je Seite, die ersten Minima bei ±3,000006 mm, die volle Breite 6,000012 mm und die ersten Nebenmaxima bei rund ±4,29 mm mit I/I₀ ≈ 0,04719. Der zweite Fall verlangt eine eigenständige Begründung dafür, weshalb sich bei halbierter Spaltbreite der Sinus des Winkels für weiterhin erreichbare Ordnungen verdoppelt, während die normierte Kurve über u im gemeinsamen Bereich gleich bleibt. Die anschließende ungleichmäßige Beleuchtung verändert die Gewichtung der Amplituden. Das prüft eine echte Modellgrenze ohne eine neue Beugungsrechnung zu fordern. Beide Erwartungen, zwei unabhängige Leistungen und frischer Transfer sind im Profil verlangt. Die zugehörige Prüfung bewertet die drei fachlichen Kerne in beiden Sprachen gleich. Bei 4, 3 und 3 Punkten und einer Bestehensgrenze von 8 Punkten schließt ein fehlender Kernnachweis in jedem der drei Teile das Bestehen aus. Die Prüfung allein belegt den gesonderten Transfer des Profils nicht.",
+      "findings": []
+    },
+    {
+      "reviewer": "beugung_b",
+      "model": "Codex (GPT-6)",
+      "reviewedAtUtc": "2026-12-12T11:45:24Z",
+      "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+      "sha256": {
+        "profile.json": "fb8ee2d61c6d316b5e1392713a24fc5b1e588429c2864b114d8041050cf1fe55",
+        "lesung.json": "58781d43fd66c1cdc39550517388ec36cacd5827fded7282fcacbf62c25e68e9"
+      },
+      "decision": "revise",
+      "rationale": "Deutsch und Englisch verlangen denselben Aufbau des Fraunhofer-Modells aus den phasenabhängigen Amplituden. Der normierte Wert im Zentrum, die offenen Grenzen für die erreichbaren Minima auf dem ebenen Schirm, die Geometrie und die Unterscheidung zwischen Nebenmaximum und halber Ordnung stimmen. Die Rechenhilfe lässt die physikalische Begründung der Auslöschung und des Zentrums offen. Die Kontrollrechnung liefert für den ersten Profilfall |m| = 1 bis 499, |y₁| ≈ 3,000006 mm, W ≈ 6,000012 mm, |yₙₑᵦ| ≈ 4,29 mm und I/I₀ ≈ 0,04719. Die Verengung und die geänderte Beleuchtung prüfen eigenständigen Transfer, weil die erste die Zuordnung von u zum Ort ändert und die zweite die Gewichtung der Amplituden betrifft. Der zweite Fall benötigt für eine getrennte quantitative Prüfung die unten genannten Angaben. Die Prüfung mit 500 nm ist in beiden Sprachen rechnerisch richtig und bewertet alle drei Kernleistungen. Bei 4, 3 und 3 Punkten bleiben ohne einen der Kerne höchstens 7 von 10 Punkten und damit weniger als die nötigen 8. Das Bestehen dieser einzelnen Aufgabe belegt für sich noch keine zwei unabhängigen Nachweise mit Transfer.",
+      "findings": [
+        {
+          "location": "applicationCaseBriefs.changed-width-and-model-limit.taskDemandDe/taskDemandEn",
+          "issue": "Bei unabhängiger Vorlage erlaubt die Angabe „Halbiere b“ beziehungsweise „Halve b“ einen symbolischen Vergleich. Die erwarteten Werte von ±6,00 mm und 12,00 mm hängen jedoch von drei Zahlen aus dem ersten Fall ab. Auch der anfängliche Beleuchtungszustand wird dort festgelegt.",
+          "recommendation": "Die Ausgangslage im zweiten Auftrag beider Sprachen wiederholen und die Berechnung ausdrücklich verlangen. Alternativ die Zahlen ausschließlich als Beispiel zu den Daten des ersten Falls kennzeichnen und die symbolische Begründung als vollständige Leistung werten.",
+          "proposedDemandDe": "Kohärentes Licht mit λ = 600 nm fällt senkrecht auf einen gleichmäßig beleuchteten Einzelspalt der Breite b = 0,30 mm. Ein ebener Schirm steht im Fernfeld bei L = 1,5 m. Halbiere die Spaltbreite bei gleichem λ und L. Begründe die Änderung der Winkel und Schirmorte und berechne die neuen Positionen der ersten Minima und die volle Zentralbreite. Was bleibt im normierten Diagramm über u = b sin θ/λ erhalten? Nun wird die Spaltmitte stärker beleuchtet als die Ränder. Beurteile, ob dasselbe Modell noch gilt.",
+          "proposedDemandEn": "Coherent light of wavelength λ = 600 nm is normally incident on a uniformly illuminated single slit of width b = 0.30 mm. A flat screen is in the far field at L = 1.5 m. Halve the slit width while keeping λ and L fixed. Explain the changes to angles and screen positions and calculate the new positions of the first minima and the full width of the central maximum. What stays the same in the normalized plot against u = b sin θ/λ? Now illuminate the center more strongly than the edges. Assess whether the same model still applies."
+        }
+      ]
+    }
+  ],
+  "revision": {
+    "location": "applicationCaseBriefs.changed-width-and-model-limit",
+    "previousValues": {
+      "taskDemandDe": "Halbiere b bei gleicher Wellenlänge und gleichem Schirmabstand. Begründe die Änderung der Winkel, Schirmorte und Zentralbreite. Was bleibt im normierten Diagramm über u erhalten? Nun wird die Spaltmitte stärker beleuchtet als die Ränder. Beurteile, ob dasselbe Modell noch gilt.",
+      "taskDemandEn": "Halve b while keeping wavelength and screen distance fixed. Explain the changes to angles, screen positions and central width. What stays the same in the normalized plot against u? Now illuminate the center more strongly than the edges. Assess whether the same model still applies."
+    },
+    "decision": "Beide Sprachfassungen führen nun die vollständigen Ausgangsdaten und die verlangte Berechnung im zweiten Fall selbst auf. Die erwarteten Werte für die Minima und die Breite bleiben gleich. Alle anderen Felder bleiben unverändert."
+  },
+  "final": [
+    {
+      "reviewerId": "beugung_a",
+      "model": "Codex (GPT-6)",
+      "startedAt": "2026-12-12T11:46:26Z",
+      "reviewedAt": "2026-12-12T11:46:40Z",
+      "sha256": "b59fe58f60040de8e5dfe409a83a7f4cf727cbc05f7f89b8dafe5d23d107ab9c",
+      "contextSha256": "023883881c30dd423c00aa24906ea13ac34f06abcb5fba71cce4f483ccf8e7aa",
+      "decision": "none",
+      "rationale": "Fall 2 liefert in beiden Sprachen sämtliche Ausgangsgrößen und die Schirmgeometrie. Die Aufgabe kann unabhängig von einer Lösung zu Fall 1 vorgelegt werden. Die geforderten Rechnungen stimmen mit der Leistungserwartung überein. Nach der Halbierung auf 0,15 mm gilt für erreichbare Minima 0 < |m| < 250. Zu fester weiterhin erreichbarer Ordnung verdoppelt sich sin θ exakt, die Winkelbeträge und Schirmabstände verdoppeln sich nur in der Kleinwinkelnäherung. Aus der exakten Schirmgeometrie ergeben sich ±6,000048 mm und 12,000096 mm volle Breite. Die Interpretation der unveränderten normierten Kurve im gemeinsamen u-Bereich und die anschließende Beurteilung einer ungleichmäßigen Beleuchtung erfordern selbstständigen Transfer. Bei veränderter Amplitudengewichtung sind die alten Nullstellen und Nebenmaximalhöhen nicht garantiert. Die unveränderten Erwartungen und die drei Bewertungsteile der zugehörigen Prüfung sind fachlich stimmig. Der gesonderte Transfer des Profils bleibt eigenständig nachzuweisen.",
+      "findings": []
+    },
+    {
+      "reviewer": "beugung_b",
+      "model": "Codex (GPT-6)",
+      "reviewedAtUtc": "2026-12-12T11:47:24Z",
+      "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+      "sha256": {
+        "profile-v2.json": "b59fe58f60040de8e5dfe409a83a7f4cf727cbc05f7f89b8dafe5d23d107ab9c",
+        "lesung-v2.json": "023883881c30dd423c00aa24906ea13ac34f06abcb5fba71cce4f483ccf8e7aa"
+      },
+      "decision": "none",
+      "rationale": "Fall 2 ist in beiden Sprachen selbstständig lösbar. Beide Aufträge nennen die Anfangsbeleuchtung, Wellenlänge, Spaltbreite, Schirmlage und Geometrie und fordern die Rechnung ausdrücklich. Nach dem Halbieren ist b = 0,15 mm. Für die ersten Minima ergibt sich |sin θ| = 0,004, somit |y₁| = 1,5 m · tan(arcsin(0,004)) ≈ 6,000048 mm und W ≈ 12,000096 mm. Die erwarteten Rundungen stimmen. Die Verdopplung von sin θ gilt für weiterhin erreichbare Ordnungen, die der Winkel und Ortsbeträge nur näherungsweise bei kleinen Winkeln. Der Transfer verlangt die Unterscheidung zwischen der unveränderten normierten Kurve im gemeinsamen u-Bereich und einer veränderten Gewichtung der Amplituden bei ungleichmäßiger Beleuchtung. Die Prüfung mit 4, 3 und 3 Punkten sichert bei der Bestehensgrenze 8 alle drei Kernleistungen. Die gesonderte Anforderung an zwei unabhängige Nachweise einschließlich Transfer bleibt fachlich sinnvoll. Für das vorgelegte Profil besteht kein weiterer Änderungsbedarf.",
+      "findings": []
+    }
+  ]
+}
