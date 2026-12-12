@@ -30,19 +30,39 @@ def ci_status(sha, pull=None, read=public_actions):
     """Match one CI workflow to its Git revision and event. Check jobs even on a green workflow."""
     event = "push" if pull is None else "pull_request"
     try:
-        runs = read(f"workflows/ci.yml/runs?head_sha={sha}&event={event}&per_page=20")["workflow_runs"]
-        run = next((r for r in runs if r["head_sha"] == sha and r["event"] == event and (
+        source = "workflows/ci.yml/runs" if pull is None else "runs"
+        listing = read(f"{source}?head_sha={sha}&event={event}&per_page=100")
+        runs = [r for r in listing["workflow_runs"] if r["head_sha"] == sha and r["event"] == event and (
             r["head_branch"] == "main" if pull is None else
             any(pr["number"] == pull and pr["base"]["ref"] == "main" for pr in r["pull_requests"])
-        )), None)
+        )]
+        # A PR can have a green CI run and a failed independent connector or documentation workflow.
+        # Keep the latest run per workflow. Only CI contributes to the job counts.
+        separate = {}
+        if pull is not None:
+            latest = {}
+            for r in sorted(runs, key=lambda row: int(row["id"])):
+                latest[r["path"]] = r
+            run = latest.pop(".github/workflows/ci.yml", None)
+            separate["additional"] = [
+                {"run": int(r["id"]), "name": r["name"],
+                 "status": "pending" if r["status"] != "completed" else
+                 "failure" if r["conclusion"] in ("failure", "timed_out", "action_required", "startup_failure") else
+                 "success" if r["conclusion"] == "success" else "incomplete"}
+                for r in latest.values()
+            ]
+            if listing.get("total_count", 0) > len(listing["workflow_runs"]):
+                separate["partial"] = True
+        else:
+            run = next(iter(runs), None)
         if not run:
-            return {"status": "missing"}
+            return {"status": "missing", **separate}
         number = int(run["id"])
         report = read(f"runs/{number}/jobs?filter=latest&per_page=100")
         jobs = report["jobs"]
         if (not jobs or len(jobs) != report["total_count"]
                 or any(job["run_id"] != number or job["head_sha"] != sha for job in jobs)):
-            return {"status": "unavailable", "run": number}
+            return {"status": "unavailable", "run": number, **separate}
         counts = Counter(job["conclusion"] if job["status"] == "completed" else "pending" for job in jobs)
         failed = sum(counts[k] for k in ("failure", "timed_out", "action_required", "startup_failure"))
         passed, skipped, pending = counts["success"], counts["skipped"], counts["pending"]
@@ -56,7 +76,7 @@ def ci_status(sha, pull=None, read=public_actions):
         else:
             state = "incomplete"
         return {"status": state, "run": number, "passed": passed, "skipped": skipped,
-                "pending": pending, "failed": failed, "other": other}
+                "pending": pending, "failed": failed, "other": other, **separate}
     except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError):
         return {"status": "unavailable"}
 

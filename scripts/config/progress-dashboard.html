@@ -148,7 +148,14 @@ function render() {
       [ci.skipped,'übersprungen'],[ci.other,'sonstige']].filter(([n])=>n).map(row=>row.join(' ')).join(' · ')
     return detail ? `<p><b>${title}</b>${counts ? '<br>Jobs · ' + counts : ''}</p>` : `<span data-state="${ci.status}">${title}</span>`
   }
-  $('ci').innerHTML = runs.map(pair=>runStatus(pair)).join('')
+  const additional = p?.ci?.additional || []
+  function extraStatus(item) {
+    const text = document.createElement('span')
+    text.textContent = item.name + ' · ' + states[item.status]
+    return `<span data-state="${item.status}">${link('actions/runs/'+item.run,text.innerHTML)}</span>`
+  }
+  $('ci').innerHTML = runs.map(pair=>runStatus(pair)).join('') +
+    additional.filter(item=>item.status==='failure').map(extraStatus).join('')
   const doc = 'blob/' + plan.dossierCommit + '/' + plan.dossier
   const report = 'blob/' + latest.sha + '/' + plan.pilot
   const summary = 'blob/' + latest.sha + '/docs/dev/stage-plan-management-summary.md'
@@ -252,7 +259,7 @@ function render() {
   }).join('')
   const workNote = data.workingError ? '<p class="caution">Lokale Entwürfe derzeit nicht lesbar.</p>' : work ?
     `<div class="caution"><strong>Lokaler Entwurf · separat gezählt</strong>
-      <p>Physik · Gegenproben für ${work.transitions} von ${s.transitions} Übergängen. ${work.candidates} davon wurden näher auf eine direkte Voraussetzung geprüft.</p>
+      <p>Physik · Gegenproben für ${work.transitions} von ${s.transitions} Übergängen. Bei ${work.candidates} Paaren kam eine direkte Voraussetzung in Betracht.</p>
       <p>Mathematik · ${work.retained} von ${s.candidates.length} Zielpaaren bleiben getrennt. ${work.mathChanges.length} Änderungen stimmen mit dem lokalen Katalog überein.</p>
       ${work.chat!==latest.chat ? `<p>Für Lernwege und Lernorte sind lokal ${work.chat} Chat-Fälle eingetragen. Auf ${p ? prName : 'main'} sind es ${latest.chat}.</p>` : ''}
       ${revisionInfo(work.physicsReview)}
@@ -263,7 +270,7 @@ function render() {
   }
   const findings = reviewedRow('Physik · Übergänge mit Gegenprobe','transitions',s.transitions,'/annex-c/README.md') +
     reviewedRow('Mathematik · Zielpaare getrennt beibehalten','retained',s.candidates.length,'/annex-d/README.md') +
-    (reviewed.transitions ? `<p>${reviewed.candidates} Übergänge wurden als mögliche direkte Voraussetzungen untersucht. Eine Gegenprobe allein ändert den Lernweg nicht.</p>` : '') +
+    (reviewed.transitions ? `<p>Bei ${reviewed.candidates} der ${s.pairs.length} vorgeschlagenen Zielpaare kam nach der Gegenprobe eine direkte Voraussetzung in Betracht. Eine Gegenprobe allein ändert den Lernweg nicht.</p>` : '') +
     revisionInfo(latest.physicsReview) +
     (latest.mathChanges.length ? `<p>${latest.mathChanges.length} Änderungen in Mathematik stimmen mit dem Katalog überein.</p>
       <div class="links">${latest.mathChanges.includes('2143e9e8') ? link(evidence+'/math/README.md','Tangentensteigung') : ''}
@@ -292,12 +299,15 @@ function render() {
       <tbody>${viewTable}</tbody></table></div>`) +
     phase(4,'Lernstände und Belege schützen',`Physikprüfungen mit passendem W1-Nachweis auf main · ${taskIds(m).size}${p?'  /  '+prName+' · '+taskIds(p).size:''}`,taskIds(latest).size?'Teilprüfung':'Offen',
       `<p>Der Abgleich prüft die Vorgängerversion, die aktuelle Prüfungsfassung und den Fingerabdruck des Nachweises. Frühere Ergebnisse gelten für die damals bearbeitete Fassung.</p>
+      <p>Der Prüfplan ${p?'in '+prName:'auf main'} enthält ${latest.chat} Chat-Fälle zu Lernwegen und Lernorten sowie ${latest.physicsReview.tests} Fälle zu geänderten Prüfungen und Importen. Diese Zahlen beschreiben den Umfang der Tests. Das Ergebnis der CI steht in Phase 5.</p>
       <p>Offen bleibt die vollständige Gegenprobe für gespeicherte Erfolge, offene Ziele, Pläne, Prüfungsbelege und Kurswechsel.</p>
       ${latest.physics.length ? '<div class="links">'+link(report+'/lc/task-correction.successor.actual.json','Nachweise für '+latest.physics.join(', '))+'</div>' : ''}
       ${revisionLinks ? '<div class="links">'+revisionLinks+'</div>' : ''}`) +
-    phase(5,'Schrittweise einführen','Lieferung, CI und tatsächlicher Einsatz werden getrennt geprüft.',m.hasDelivery ? 'Eintrag auf main' : 'Lieferung offen',
+    phase(5,'Schrittweise einführen','Lieferung, CI und tatsächlicher Einsatz werden getrennt geprüft.',m.hasDelivery ? 'Eintrag auf main' : p?.hasDelivery ? 'Eintrag im PR' : 'Lieferung offen',
       `${runs.map(pair=>runStatus(pair,true)).join('')}
-      <p class="small">Gezählt werden die Jobs im jeweiligen Workflow „CI“ für den Push auf main oder den Pull Request. Zusätzliche Workflows und zeitgesteuerte Läufe zählen separat. Der Prüfumfang kann sich unterscheiden.</p>
+      <p class="small">Gezählt werden die Jobs im jeweiligen Workflow „CI“ für den Push auf main oder den Pull Request. Der Prüfumfang kann sich unterscheiden.</p>
+      ${additional.length ? `<p><b>Weitere Prüfungen für ${prName}</b></p><div class="links" id="additional">${additional.map(extraStatus).join('')}</div>` : ''}
+      ${p?.ci?.partial ? '<p class="caution">Die Liste zusätzlicher Prüfungen ist unvollständig.</p>' : ''}
       <p>${m.hasDelivery ? 'Der Lieferstand auf main nennt '+prName+'.' : 'Auf main fehlt der Liefervermerk für '+prName+'.'} Für jede Lieferung sind der integrierte Commit, die zugehörigen CI-Läufe und die geprüften Kurswege maßgeblich. Eine Bereitstellung im Produkt wird hier nicht gemessen.</p>
       <div class="links">${link(summary,'Lieferstand')}${link('actions?query=branch%3Amain+sha%3A'+m.sha,'CI auf main')}${link('pull/'+plan.pull,prName)}</div>`)
   const select = $('comparison')

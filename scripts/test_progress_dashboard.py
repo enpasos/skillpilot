@@ -880,6 +880,7 @@ class WorkflowStatus(unittest.TestCase):
         self.push = {"head_sha": "abc", "head_branch": "main", "event": "push", "id": 41,
                      "status": "completed", "conclusion": "success"}
         self.pr = dict(self.push, event="pull_request", head_branch="feature", id=42,
+                       path=".github/workflows/ci.yml", name="CI",
                        pull_requests=[{"number": 463, "base": {"ref": "main"}}])
 
     def status(self, runs, outcomes, pull=None, count=None, **changes):
@@ -903,6 +904,17 @@ class WorkflowStatus(unittest.TestCase):
     def test_failed_focus_job_overrides_successful_summary(self):
         row = self.status([self.pr], ["success", "failure", "skipped"], 463)
         self.assertEqual((row["status"], row["failed"]), ("failure", 1))
+
+    def test_separate_pr_workflows_cannot_overwrite_ci_or_mask_a_failure(self):
+        extra = dict(self.pr, id=43, path=".github/workflows/gemini.yml", name="Gemini", conclusion="failure")
+        older = dict(extra, id=37, conclusion="success")
+        unrelated = dict(extra, id=45, pull_requests=[{"number": 464, "base": {"ref": "main"}}])
+        runs = [extra, self.pr, older, unrelated, dict(extra, id=46, head_sha="another")]
+        row = self.status(runs, ["success"], 463)
+        self.assertEqual((row["status"], row["run"], row["passed"], row["failed"]), ("success", 42, 1, 0))
+        self.assertEqual(row["additional"], [{"name": "Gemini", "run": 43, "status": "failure"}])
+        row = self.status([dict(extra, id=48, status="in_progress", conclusion=None), extra], [], 463)
+        self.assertEqual((row["status"], row["additional"][0]["status"]), ("missing", "pending"))
 
     def test_no_success_for_pending_skipped_cancelled_or_missing_jobs(self):
         for jobs, expected in ((["success", None], "pending"), (["skipped"], "incomplete"),
