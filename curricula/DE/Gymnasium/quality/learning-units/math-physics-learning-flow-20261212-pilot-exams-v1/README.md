@@ -6,6 +6,8 @@ Die [erste Auswertung](../math-physics-learning-flow-20261211-v1/README.md) hatt
 
 [Fall A im offenen Kurs](chat.md) prüft die andere Seite desselben Problems. Die Person muss zunächst die passende Vorbereitung finden und ohne vorweggenommene Lösung erarbeiten können.
 
+Die [Gegenprobe im Mathematikpaket](standalone-cards.md) prüft, wann nach dem Lernen die erste Karte freigegeben wird und ob die Übung dieselben Karten enthält wie in den Quelldateien.
+
 ## Vier Gegenproben aus den Lernwegen B und C
 
 Die Punkte in der letzten Spalte gelten bei voller Leistung in jedem anderen Teil. Die jeweilige Fehlvorstellung ist fachlich eingeordnet. Die Berechnung prüft, was aus dieser Einordnung folgt.

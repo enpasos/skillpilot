@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { UiGoal } from '../goalTypes'
 import { calculateCardBoxStats, countedDeckCards, readExcludedCardIds, readLockedCardIds } from '../components/srs/cardBox'
+import { selectPracticeCards } from '../utils/flashcardPractice'
 import { getSrsFilterTags, isFlashcardDeckGoal } from '../utils/srsTags'
 import { waitForSrsPracticeWrites } from '../utils/srsPracticeSync'
 
@@ -92,11 +93,7 @@ export function useFlashcardSetStatus(
           return
         }
 
-        let cards = deck.cards
-        const filterTags = getSrsFilterTags(goal.tags)
-        if (filterTags.length > 0) {
-          cards = cards.filter((card) => card.tags?.some((tag) => filterTags.includes(tag)))
-        }
+        const cards = selectPracticeCards(deck.cards, getSrsFilterTags(goal.tags))
 
         const apiBase = (import.meta.env.VITE_API_BASE ?? '').replace(/\/+$/, '')
         const syncUrl = apiBase

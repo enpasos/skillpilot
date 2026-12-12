@@ -1327,8 +1327,9 @@ same place.
 
 On **23 November 2026**, the Product Owner decided how memory cards work
 together with learning units
-([issue #85](https://github.com/enpasos/skillpilot/issues/85)). Cards do not
-become goals of the graph. Each card has its own state, belongs to its
+([original decision in #85](https://github.com/enpasos/skillpilot/issues/85)).
+[Issue #192](https://github.com/enpasos/skillpilot/issues/192) tracks the
+remaining work. Cards do not become goals of the graph. Each card has its own state, belongs to its
 understanding goals (the ordinary curricular goals it was written for) and is
 practised and checked through the learning unit. The *box* is the set of a
 learner's released and not yet removed cards; the *deck goal* is the memory
@@ -7198,7 +7199,7 @@ provider policy and product review explicitly permit it.
 - **Development:** Edit the source deck and rerun the deployment step; never edit the deployed copies.
 - **Source format 2 (23 November 2026):** A canonical Gymnasium source deck carries `schemaVersion: 2`, and every card names its understanding goals in `originGoalIds`. The contract is `contracts/memory-deck/v2/`; `python3 scripts/validate_schemas.py` validates every deck against it. `npm --prefix app run sync:memory-deck-origins` writes the field from the kept records of the active card-review ledgers, and `check:memory-deck-origins` verifies it. The memory-card review check fails when a card's field differs from its kept record. Never write an understanding goal into a deck by hand that the ledger does not hold.
 - **Card tags `goal:<id>`** remain on Physics and Chemistry cards and mirror the eight Mathematics cards on complex numbers in both languages. The field `originGoalIds` is authoritative. A tag that does not mirror it fails the review check. Changing the tags changes review fingerprints. Removing the tags is an open point of issue #192.
-- **Packages:** The closed package deck schema (`contracts/curriculum-package/v1/card-deck.schema.json`) has no such field. The release-model compiler drops `schemaVersion` and `originGoalIds` on purpose, so published package contents stay byte-identical; a package carries the reviewed relation in `lanes.memoryCards.activeCardDecisions`. The ordinary subject export keeps the field.
+- **Standalone packages.** The closed card-deck schema 1.0 lacks `originGoalIds`. For [#192](https://github.com/enpasos/skillpilot/issues/192) the release-model compiler now carries the reviewed origins in the runtime deck of every language using the existing `goal:<id>` fallback. The [deck contract](contracts/memory-deck/v2/README.md#packages) distinguishes generated tags from authored selectors. Only authored tags affect selection and prior practice evidence. Check each language against the primary deck and its reviewed origins. Historical packages missing origins need rebuilding. The separate subject export keeps the source field.
 
 ---
 

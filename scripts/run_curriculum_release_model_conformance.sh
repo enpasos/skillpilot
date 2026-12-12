@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROFILE="contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json"
 PACKAGE_PROFILE="contracts/curriculum-package/v1.5/profiles/full-standalone-v1.5.profile.json"
 CONTRACTS_DIR="contracts/curriculum-package/v1.5"
-REDISTRIBUTION_LEDGER="curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-complex-20261212.review.json"
+REDISTRIBUTION_LEDGER="curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-card-origins-20261212.review.json"
 OUTPUT_BASE="tmp/curriculum-release-model"
 OUTPUT_A="${OUTPUT_BASE}/mathematik-v1.5-a"
 OUTPUT_B="${OUTPUT_BASE}/mathematik-v1.5-b"
@@ -25,7 +25,7 @@ PACKAGE_INSTALL_REPORT="${PACKAGE_OUTPUT}/provision-install.json"
 PACKAGE_VERIFY_REPORT="${PACKAGE_OUTPUT}/provision-verify.json"
 PACKAGE_ACTIVATE_REPORT="${PACKAGE_OUTPUT}/provision-activate.json"
 PACKAGE_STATUS_REPORT="${PACKAGE_OUTPUT}/provision-status.json"
-EXPECTED_CONTENT_DIGEST="sha256:7f35e96c71c69157cd56b12c48db2dc292edb213344102e5d04e4d6d7f0336c9"
+EXPECTED_CONTENT_DIGEST="sha256:688647fd1ccbe2e2c9441021f112398312af608d18167c74e8f337aff83dd406"
 cd "${ROOT_DIR}"
 
 SOURCE_PDF_MODE="${SKILLPILOT_SOURCE_PDF_MODE:-strict}"
@@ -55,6 +55,7 @@ python3 -B scripts/validate_curriculum_release_model_fixtures.py
 python3 -B scripts/generate_curriculum_package_v13_contracts.py --check
 python3 -B scripts/generate_curriculum_package_v15_contracts.py --check
 python3 -B scripts/test_package_language_fields.py
+python3 -B scripts/test_package_card_origins.py
 python3 -B scripts/test_curriculum_package_language_editions.py
 python3 -B scripts/test_package_language_reader_v15.py
 python3 -B scripts/test_curriculum_renderer_editions.py
@@ -140,6 +141,8 @@ if [[ "${SKILLPILOT_FULL_PACKAGE_CONFORMANCE:-false}" != "true" ]]; then
   echo "Curriculum release-model conformance passed: independent model validation, current review bindings, and byte-identical model builds."
   exit 0
 fi
+
+app/node_modules/.bin/tsx app/scripts/testPackageCardSelection.ts "${PROFILE}" "${OUTPUT_A}"
 
 python3 -B - "${PACKAGE_STORE}" <<'PY'
 import sys

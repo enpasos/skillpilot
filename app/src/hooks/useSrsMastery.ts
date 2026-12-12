@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { UiGoal } from '../goalTypes'
+import { selectPracticeCards } from '../utils/flashcardPractice'
 import { getSrsFilterTags, isFlashcardDeckGoal } from '../utils/srsTags'
 import { waitForSrsPracticeWrites } from '../utils/srsPracticeSync'
 import { calculateCardBoxStats, countedDeckCards, readExcludedCardIds, readLockedCardIds } from '../components/srs/cardBox'
@@ -127,13 +128,7 @@ export function useSrsMastery(
       if (runId !== runRef.current) return
       if (!deck) continue
 
-      let cards = deck.cards
-      const filterTags = getSrsFilterTags(goal.tags)
-      if (filterTags.length > 0) {
-        cards = cards.filter((card) =>
-          card.tags && card.tags.some((tag) => filterTags.includes(tag)),
-        )
-      }
+      const cards = selectPracticeCards(deck.cards, getSrsFilterTags(goal.tags))
 
       const snapshot = await loadClientState(goal.id, runId)
       if (runId !== runRef.current) return
