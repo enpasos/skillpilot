@@ -384,8 +384,30 @@ def current_boards(plan, read, views, goals):
     return None
 
 
+def analysis_placements(original, math, proposal):
+    """Keep every goal once and check local order before counting a move within one unit as resolved."""
+    groups = proposal.get("order", {})
+    if not groups or proposal.get("bridges") != ["B3", "B4"]:
+        return None
+    goals = {key[:8]: goal for key, goal in math.items()}
+    placed = {}
+    for unit, ids in groups.items():
+        if not ids or not unit.startswith("MA2.") or unit not in original.values():
+            return None
+        for i, key in enumerate(ids):
+            if key in placed or key not in goals:
+                return None
+            needs = {ref.split(":")[-1][:8] for ref in goals[key].get("requires", [])}
+            if needs.intersection(ids[i:]):
+                return None
+            placed[key] = unit
+    if set(placed) != {key for key, unit in original.items() if unit in groups}:
+        return None
+    return original | placed
+
+
 def method_trial(plan, read, order, math, physics, revised):
-    """Recalculate the proposed B10 move independently of the actual course maps."""
+    """Recalculate proposed unit changes independently of the actual course maps."""
     if not order or not plan.get("methods") or "3791c574" not in revised["tasks"]:
         return None
     proposal = json.loads(read(f"{plan['methods']}/plan.json") or b"{}")
@@ -406,8 +428,19 @@ def method_trial(plan, read, order, math, physics, revised):
         return None
     before = later_requirements(order, physics)
     after = later_requirements((proposed, *structure), physics)
-    fixed = len(later_requirements(order, math))
-    return {"before": fixed + len(before), "after": fixed + len(after)}
+    fixed = later_requirements(order, math)
+    trial = {"before": len(fixed) + len(before), "after": len(fixed) + len(after)}
+    analysis = json.loads(read(f"{plan['methods']}/analysis/plan.json") or b"{}")
+    if analysis.get("dossierCommit") == plan["dossierCommit"]:
+        placements = analysis_placements(proposed, math, analysis)
+        if placements:
+            later = later_requirements((placements, *structure), math)
+            trial["analysis"] = {
+                "moves": sum(placements[key] != proposed[key] for key in proposed),
+                "later": {"mathematik": later, "physik": after},
+                "original": {"mathematik": fixed, "physik": before},
+            }
+    return trial
 
 
 def pilot_metrics(plan, raw, math, physics):

@@ -12,6 +12,8 @@ Der [Vorschlag für die Reihenfolge](plan.json) lässt die Messreihen in M0.04. 
 
 In 68 Physiksichten liegen Methode, Anwendung und Prüfung als reguläre Ziele vor. Das Reibungsmodell ist dort 64-mal Ziel und in vier bayerischen Sichten Vorbereitung. Das Angebot umfasst 15 Länder und die bundesweiten Kurse. Die [Quellenprobe](tasks/check_sources.py) unterscheidet Hessens E.4 von den verbindlichen Themenfeldern 1 bis 3 (Physik, S. 30–31), Bayerns Profilbereich am NTG, die Zellformeln in Hessen (Mathematik G8, S. 21) und die Zinsrechnung in Baden-Württemberg (Mathematik, S. 26). Daraus folgt keine allgemeine Simulationspflicht.
 
+Der [anschließende Vergleich für B3 und B4](analysis/README.md) nimmt diesen Entwurf als Ausgangspunkt. Sechs weitere direkte Voraussetzungen kommen dort rechtzeitig vor. Auch das ist eine Probe an der Einteilung der Lernziele. Die späteren [Änderungen in Mathematikkursen](../math-physics-learning-flow-20261212-tables-v1/README.md) haben einen eigenen Kartenvergleich.
+
 ## Selbstständige Transferprobe für MA5.02
 
 Ein Getränk mit 80 °C kühlt in einem Raum von 20 °C ab. Für die Rechnung gilt $T_{n+1}=T_n+h\,k(20-T_n)$ mit $k=0{,}25$ pro Minute. Baue eine kopierbare Tabelle bis Minute 4 für zwei Minuten und für eine Minute Schrittweite. Zeige die Formeln und prüfe die erste Zeile von Hand. Verdopple anschließend nur $k$ im feineren Raster. Was ändert sich am Modell, was nur an der Rechnung? Prüfe außerdem, ob ein einziger Sechsminutenschritt glaubwürdig ist.

@@ -1092,6 +1092,21 @@ class LearningFlow(unittest.TestCase):
         proposal["proposedUnits"][0]["goals"].append("ac25ffe3")
         self.assertIsNone(trial(["3791c574"]))
 
+    def test_analysis_placements_preserve_membership_and_respect_order_within_a_unit(self):
+        original = {"first": "MA2.18", "rule": "MA2.18b", "use": "MA2.18", "other": "S1.12"}
+        math = {"first": {}, "rule": {"requires": ["first"]}, "use": {"requires": ["math:rule"]}}
+        def replay(early, later):
+            proposal = {"bridges": ["B3", "B4"], "order": {"MA2.18": early, "MA2.18b": later}}
+            return flow.analysis_placements(original, math, proposal)
+
+        self.assertEqual(replay(["first"], ["rule", "use"]), {**original, "use": "MA2.18b"})
+        self.assertIsNone(replay(["first"], ["use", "rule"]))
+        self.assertIsNone(replay(["first"], ["use"]))
+        self.assertIsNone(replay(["first", "use"], ["rule", "use"]))
+        self.assertIsNone(replay([], ["first", "rule", "use"]))
+        self.assertIsNone(replay(["first"], ["rule", "use", "other"]))
+        self.assertEqual(original["use"], "MA2.18")
+
     def test_method_receipt_is_counted_once_and_requires_a_current_binding(self):
         self.plan.update(physicsReview="revised", methods="trial")
         registry = []

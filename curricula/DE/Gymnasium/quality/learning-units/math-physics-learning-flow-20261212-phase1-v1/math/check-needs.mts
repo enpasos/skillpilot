@@ -164,4 +164,3 @@ for (const { id, old, trials, exams, count, size } of probes) {
       'affected', rows.length, 'exams', exams, 'views', touched, 'with additions', add, 'with losses', drop)
   }
 }
-

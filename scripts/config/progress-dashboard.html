@@ -209,11 +209,20 @@ function render() {
   }
   const mainCases = conflicts(m), prCases = p ? conflicts(p) : []
   const difference = (a,b) => a.filter(row=>!b.some(other=>row.join()===other.join()))
+  const trial = data.working?.methodTrial || latest.methodTrial
+  const analysis = trial?.analysis
   const lists = {'main':mainCases}
   if (p) {
     lists[prName] = prCases
     lists['Im PR entfallen'] = difference(mainCases,prCases)
     lists['Im PR hinzugekommen'] = difference(prCases,mainCases)
+  }
+  if (analysis) {
+    const original = conflicts({later:analysis.original}), after = conflicts(analysis)
+    const changed = (a,b) => a.filter(row=>!b.some(other=>row[2]===other[2] && row[4]===other[4]))
+    lists['Im Entwurf noch offen'] = after
+    lists['Im Entwurf entfallen'] = changed(original, after)
+    lists['Im Entwurf hinzugekommen'] = changed(after, original)
   }
   const previousList = $('comparison')?.value
   const options = Object.keys(lists).map(name=>`<option value="${name}">${name} · ${lists[name].length}</option>`).join('')
@@ -233,10 +242,10 @@ function render() {
       (review.placements.length ? `<p>In ${review.placements.length} Kursansichten stehen die Maßeinheiten jetzt direkt vor dem Messen der Masse. Die Wirkung auf die Lernkarte zeigt Phase 3.</p>` : '') +
       (review.tests ? `<p>${review.tests} zusätzliche Fälle für Chat und Import stehen im Prüfplan.</p>` : '')
   }
-  const trial = work?.methodTrial || latest.methodTrial
-  const trialInfo = trial ?
+  const trialInfo = (trial ?
     `<p><strong>B10 · Probe am Entwurf (${work?.methodTrial ? 'Arbeitskopie' : p ? prName : 'main'})</strong> · Die Messreihe bleibt in M0.04. Die Tabellenmethode wechselt zur Bewegungsmodellierung in S1.12. Damit verändert sich die Zahl der Prüffälle von ${trial.before} auf ${trial.after}. Die Kurskarten bleiben bei dieser Probe unverändert.</p>` :
-    '<p>Für die Simulation in S1.12 ist zu klären, wo man das Rechnen in Zeitschritten lernt. Die Zuordnung zu MA5.02 ist ein Vorschlag.</p>'
+    '<p>Für die Simulation in S1.12 ist zu klären, wo man das Rechnen in Zeitschritten lernt. Die Zuordnung zu MA5.02 ist ein Vorschlag.</p>') +
+    (analysis ? `<p><strong>B3 und B4 · Ableiten und Integrieren</strong> · ${analysis.moves} Ziele wechseln im selben Entwurf die Einheit. Danach bleiben ${lists['Im Entwurf noch offen'].length} Fälle offen, davon ${analysis.later.mathematik.length} in Mathematik und ${analysis.later.physik.length} in Physik. Die Auswahlliste zeigt die Änderungen beider Schritte zusammen.</p>` : '')
   const revisionLinks = ['physicsReview','methods'].map(step => {
     const ids = latest.physicsReview.tasks.filter(id => (id === '3791c574') === (step === 'methods'))
     return ids.length ? link('blob/'+latest.sha+'/'+plan[step]+'/tasks/task-correction.successor.actual.json','Nachweise für '+ids.join(', ')) : ''
@@ -295,7 +304,7 @@ function render() {
   const defaultList = p && lists['Im PR entfallen'].length ? 'Im PR entfallen' : 'main'
   select.value = Object.hasOwn(lists,previousList) ? previousList : defaultList
   select.onchange = () => {
-    const snapshot = ['main','Im PR entfallen'].includes(select.value) ? m : p
+    const snapshot = ['main','Im PR entfallen'].includes(select.value) ? m : latest
     function title(id) {
       const el = document.createElement('small')
       el.textContent = snapshot.titles?.[id] || ''
