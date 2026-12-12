@@ -7,6 +7,8 @@
 
 ---
 
+**Vorrang bei einer Abitursimulation.** Die folgenden Faustregeln helfen beim Entwerfen einzelner Aufgaben. Für das Heft entscheiden die geltenden hessischen Vorgaben und der Vergleich mit tatsächlich gestellten Prüfungen. Eine zusätzliche Hürde braucht dort einen fachlichen Grund. Ein hoher Wert in der internen Rubrik belegt für sich kein Abiturniveau.
+
 ## 1. Begriffe und Mapping
 
 ### 1.1 Kursniveau
@@ -252,12 +254,12 @@ Bewerte jede Aufgabe auf 0–2 Punkte je Kriterium (max 10):
 - Teil 2: Analysis‑Wahl + Pflichtbereiche.
 - Alle drei Sachgebiete insgesamt abgedeckt.
 
-### 7.2 Niveaudoing‑Checks
+### 7.2 Fachlicher Anspruch
 - Jede „Niveau 2“-Aufgabe erfüllt `min_decision_points ≥ 1` und `min_justification_steps ≥ 1`.
 - LK insgesamt enthält ausreichend AB3‑Prozesskompetenzen (z. B. 53–56 / 59 / 82–84 / 126 / 131–133).
 
 ### 7.3 Tool‑Checks (Teil 2)
-- Mindestens 1 Stelle mit **inverser** Tool‑Nutzung (Quantil/Parameter/n).
+- Bei einer inversen Fragestellung prüfen, welche Entscheidung die Lernenden selbst treffen und welche Rechnung das Werkzeug übernimmt. Eine solche Fragestellung kommt nur dort vor, wo sie zur Referenzprüfung passt.
 - Tool‑Ergebnisse werden **interpretiert** und **geprüft** (nicht nur hingeschrieben).
 - Eingaben/Outputs sind dokumentierbar (keine „Blackbox“).
 
