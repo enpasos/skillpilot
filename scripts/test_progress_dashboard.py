@@ -905,6 +905,17 @@ class WorkflowStatus(unittest.TestCase):
         row = self.status([self.pr], ["success", "failure", "skipped"], 463)
         self.assertEqual((row["status"], row["failed"]), ("failure", 1))
 
+    def test_waiting_run_before_the_first_job_is_distinct_from_missing_data(self):
+        run = dict(self.pr, status="pending", conclusion=None)
+        self.assertEqual(self.status([run], [], 463), {"status": "queued", "run": 42, "additional": []})
+        self.assertEqual(self.status([run], [], 463, count=1)["status"], "unavailable")
+
+    def test_failed_job_is_linked_while_another_job_is_still_running(self):
+        run = dict(self.pr, status="in_progress", conclusion=None)
+        row = self.status([run], ["failure", None], 463, id=35, name="Curriculum integrated build")
+        self.assertEqual((row["status"], row["pending"], row["failed"]), ("failure", 1, 1))
+        self.assertEqual(row["failures"], [{"id": 35, "name": "Curriculum integrated build"}])
+
     def test_separate_pr_workflows_cannot_overwrite_ci_or_mask_a_failure(self):
         extra = dict(self.pr, id=43, path=".github/workflows/gemini.yml", name="Gemini", conclusion="failure")
         older = dict(extra, id=37, conclusion="success")

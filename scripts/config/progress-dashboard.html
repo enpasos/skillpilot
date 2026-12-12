@@ -31,7 +31,7 @@ small,.small,nav,footer{font-size:13px;color:var(--muted)}
 .pr,.refs .pr{background:var(--pr-bg);color:var(--pr)}
 #when{margin-top:10px}
 #ci{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-weight:600}
-#ci [data-state=failure]{color:var(--note)}
+#ci [data-state=failure]{color:var(--note);overflow-wrap:anywhere}
 #ci [data-state=success]{color:var(--main)}
 #error:not(:empty),.caution{color:var(--note);background:var(--warn);padding:11px 15px;border-radius:9px;margin-top:16px;overflow-wrap:anywhere}
 .stats{align-items:stretch;gap:12px;margin:22px 0 28px}
@@ -137,7 +137,7 @@ function render() {
   $('jump').innerHTML = stageNames.map((name,i)=>`<a href="#phase-${i}">${i} · ${name}</a>`).join('')
   const pr = '#' + plan.pull
   const prName = 'PR ' + pr
-  const states = {success:'bestanden',failure:'fehlgeschlagen',pending:'läuft',incomplete:'unvollständig',
+  const states = {success:'bestanden',failure:'fehlgeschlagen',pending:'läuft',queued:'wartet auf Jobs',incomplete:'unvollständig',
     unavailable:'Abruf nicht möglich',missing:'kein zugehöriger Lauf',offline:'nicht abgerufen'}
   const runs = [[m,'main'],...(p ? [[p,prName]] : [])]
   function runStatus([snapshot,label],detail=false) {
@@ -146,7 +146,13 @@ function render() {
     const title = ci.run ? link('actions/runs/'+ci.run,text) : text
     const counts = [[ci.passed,'erfolgreich'],[ci.failed,'fehlgeschlagen'],[ci.pending,'offen'],
       [ci.skipped,'übersprungen'],[ci.other,'sonstige']].filter(([n])=>n).map(row=>row.join(' ')).join(' · ')
-    return detail ? `<p><b>${title}</b>${counts ? '<br>Jobs · ' + counts : ''}</p>` : `<span data-state="${ci.status}">${title}</span>`
+    const failures = (ci.failures || []).map(job=>{
+      const name = document.createElement('span')
+      name.textContent = job.name
+      return link('actions/runs/'+ci.run+'/job/'+job.id,name.innerHTML)
+    })
+    if (detail) return `<p><b>${title}</b>${counts ? '<br>Jobs · ' + counts : ''}${failures.map(a=>'<br>'+a).join('')}</p>`
+    return `<span data-state="${ci.status}">${[title,...failures.slice(0,1)].join(' · ')}</span>`
   }
   const additional = p?.ci?.additional || []
   function extraStatus(item) {

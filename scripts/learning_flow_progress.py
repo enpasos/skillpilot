@@ -71,11 +71,20 @@ def ci_status(sha, pull=None, read=public_actions):
         number = int(run["id"])
         report = read(f"runs/{number}/jobs?filter=latest&per_page=100")
         jobs = report["jobs"]
+        if not jobs and report["total_count"] == 0 and run["status"] in ("queued", "pending", "waiting", "in_progress"):
+            return {"status": "queued", "run": number, **separate}
         if (not jobs or len(jobs) != report["total_count"]
                 or any(job["run_id"] != number or job["head_sha"] != sha for job in jobs)):
             return {"status": "unavailable", "run": number, **separate}
         counts = Counter(job["conclusion"] if job["status"] == "completed" else "pending" for job in jobs)
-        failed = sum(counts[k] for k in ("failure", "timed_out", "action_required", "startup_failure"))
+        failures = [job for job in jobs if job["status"] == "completed" and
+                    job["conclusion"] in ("failure", "timed_out", "action_required", "startup_failure")]
+        failed = len(failures)
+        if failures:
+            separate["failures"] = [
+                {"id": job["id"], "name": job["name"]}
+                for job in failures if isinstance(job.get("id"), int) and job.get("name")
+            ]
         passed, skipped, pending = counts["success"], counts["skipped"], counts["pending"]
         other = len(jobs) - passed - skipped - pending - failed
         if failed or run["conclusion"] == "failure":
