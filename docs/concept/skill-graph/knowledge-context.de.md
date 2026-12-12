@@ -50,7 +50,9 @@ Aufgeführt werden nur gewöhnliche Inhaltsziele. Lernkarten- und Orientierungsz
 
 Die Projektion hat zwei Ausgaben mit fester Reihenfolge der Einträge. Der **Kern** besteht aus Ziel, „baut auf", „darauf baut auf" und „noch nicht"; er begleitet den Coach. Die **Vollform** ergänzt die gesicherten Ziele; sie begleitet Erzeugung und Review.
 
-Ein Prüfungs- oder Lernkartenziel $q$ führt keinen neuen Stoff ein. Seine Inhalte bleiben innerhalb von $W(q)$. Für den Überblick über eine Einheit werden die Kontexte ihrer eigenen Ziele und Prüfungen vereinigt. Für jeden einzelnen Schritt gilt weiter der Kontext des jeweiligen Ziels.
+Prüfungen und Lernkarten führen keinen neuen Stoff ein. Für ein Prüfungsziel $q$ bleiben Aufgabe, Lösung und Bewertung innerhalb von $W(q)$. Für den Überblick über eine Einheit werden die Kontexte ihrer eigenen Ziele und Prüfungen vereinigt. Für jeden einzelnen Schritt gilt weiter der Kontext des jeweiligen Ziels.
+
+Bei einer Lernkarte prüfen wir Frage und Antwort an ihren Verständniszielen (`originGoalIds`) und deren Wissenskontext. Die Voraussetzungen des gesamten Decks allein reichen dafür nicht aus. Für jeden Kurs prüfen wir, ob Lernende das benötigte Wissen bis zum ersten möglichen Abruf erwerben können. Auch eine sofort freigegebene Karte braucht diese Prüfung.
 
 **Wann braucht die Physik Mathematik?** Im [Beispiel zur Bewegung](learning-unit-design-and-examples.de.md#sec-sga-ud-phys-math) können Lernende eine bekannte Dreiecksfläche im Zeit-Geschwindigkeits-Diagramm berechnen. Dass die Fläche mit Vorzeichen eine Ortsänderung beschreibt, erarbeiten sie in der Physik. Die allgemeine Integralrechnung bleibt dabei offen. Erst wenn ein späteres Ziel verlangt, selbstständig eine Stammfunktion zu bestimmen, braucht es dafür den entsprechenden mathematischen Voraussetzungspfad.
 
@@ -108,7 +110,8 @@ Die Ableitung ist deterministisch. Ob ein Text im Kontext bleibt, ist ein Review
 | --- | --- |
 | Erzeugung und Review von Zieltexten und Kanten | Die Frage nach der Hinlänglichkeit für jedes Ziel; das Review schlägt Kandidatenkanten vor und ergänzt sie nie selbst. |
 | Lernzielbilder | Der Bild-Prompt trägt den Kontext; heute trägt er nur Titel und Beschreibung des Ziels. Das Bildreview hält die Kontexttreue fest. |
-| Lernkarten, Übungsaufgaben und Prüfungen | Der Kontext des Prüfungs- oder Lernkartenziels begrenzt Aufgabe, Lösung und Raster. |
+| Lernkarten | Die Verständnisziele der einzelnen Karte und deren Wissenskontexte begrenzen Frage und Antwort. |
+| Übungsaufgaben und Prüfungen | Der Kontext des Prüfungsziels begrenzt Aufgabe, Lösung und Raster. |
 | Lerneinheiten | Der Wissenskontext begrenzt die fachlichen Mittel einer Aufgabe. Die geltenden R1–R5 bestimmen gesondert die Anerkennung eigener Ziele. Der Vorschlag vom 19. November würde zusätzlich das Gesamturteil über die Einheit und deren Planungsfreigaben prüfen. |
 | Lernzielbuch | Der Kontext des Ziels begrenzt dessen Seite. |
 | Coach | Der Kernkontext beschreibt die fachlich vorgesehenen Voraussetzungen. Für die persönliche Empfehlung zählt der individuelle Nachweisstand einschließlich gültiger Anerkennung nach R1–R5. Eine gesonderte Planungsfreigabe durch bestandene Einheitenfassungen gehört zum Vorschlag vom 19. November. |

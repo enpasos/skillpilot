@@ -290,7 +290,9 @@ Official sources, mappings, and structured provenance remain inspectable on the 
 
 ### Source Rationales for Goals and Relations {#sec:source-rationales}
 
-An inspectable provenance chain links each canonical goal to a source document, a specific source passage, a traceable extraction, and a reviewed mapping decision -- whether one-to-one, partial, aggregating, or splitting across multiple goals. A human-readable rationale explains that relationship honestly rather than presenting every mapping as a verbatim curriculum quote.
+For each official curriculum link to a goal, we document the source, passage, extraction and reviewed mapping decision. The rationale explains whether the match is full or partial, whether one goal combines several requirements or whether a requirement spans several goals.
+
+When we add preparation for teaching reasons, we name the goal that needs it. We explain where learners would get stuck and where they acquire the missing skill. The official placement remains visible even when we teach a step earlier.
 
 For `requires` and `contains`, provenance must likewise distinguish relationships explicitly stated in the source from domain-justified modeling decisions. Plausible goal wording never licenses retroactively invented provenance; unresolved sources, superseded editions, and conflicting mappings remain visible findings.
 

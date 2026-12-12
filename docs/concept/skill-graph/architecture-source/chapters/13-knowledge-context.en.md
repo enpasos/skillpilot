@@ -33,7 +33,9 @@ Only ordinary content goals are listed. Memory and orientation goals on a prereq
 
 The projection has two renderings with a fixed order of entries. The **core** consists of goal, builds on, leads to, and not yet; it accompanies the coach. The **full** rendering adds the secured goals; it accompanies generation and review.
 
-An assessment or memory goal $q$ introduces no new subject matter. Its content stays within $W(q)$. The overview of a unit combines the contexts of its own goals and assessments. Each step still uses the context of the particular goal.
+Assessments and memory cards introduce no new subject matter. For an assessment goal $q$, the task, solution and rubric stay within $W(q)$. The overview of a unit combines the contexts of its own goals and assessments. Each step still uses the context of the particular goal.
+
+For each card, review the question and answer against its understanding goals (`originGoalIds`) and their knowledge contexts. The prerequisites of the deck alone cannot establish what the card may assume. Check that the course prepares learners by the first time they can be asked to recall the answer. This check also applies to cards released immediately.
 
 **When does physics need mathematics?** In the [motion example](repo:docs/concept/skill-graph/learning-unit-design-and-examples.md#sec-sga-ud-phys-math), learners can use a familiar method to find the area of a triangle on a velocity–time graph. Physics introduces the idea that signed area represents displacement. General integration remains open. A later goal that asks learners to find an antiderivative independently needs the corresponding mathematics prerequisite path.
 
@@ -87,7 +89,8 @@ The derivation is deterministic. Whether a text stays inside the context is a re
 | --- | --- |
 | Generation and review of goal texts and edges | The sufficiency question for every goal; the review proposes candidate edges and never adds them itself. |
 | Goal images | The image prompt carries the context; today it carries only the title and description of the goal. The image review records faithfulness. |
-| Memory cards, practice tasks, and exams | The context of the assessment or memory goal bounds task, solution, and rubric. |
+| Memory cards | Each card’s understanding goals and their knowledge contexts bound its question and answer. |
+| Practice tasks and exams | The context of the assessment goal bounds the task, solution and rubric. |
 | Learning units | The knowledge context bounds the tools a task may use. The applicable R1–R5 separately determine recognition of own goals. The proposal of 19 November would additionally review the overall judgement about the unit and its planning releases. |
 | Learning-goal book | The context of the goal bounds its page. |
 | Coach | The core context describes the intended subject prerequisites. Personal recommendations use individual evidence including valid recognition under R1–R5. Separate planning release through passed unit versions belongs to the proposal of 19 November. |

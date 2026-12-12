@@ -4937,12 +4937,15 @@ with the respective goal.
   `W(g)` requires), the secured goals, what leads on from it (its direct
   dependents), and what is "not yet" (the first goals of the same area
   outside `W(g)`; an area is a cluster directly below the subject root).
-  Only ordinary goals are listed. An assessment or memory goal develops
-  nothing and may use `W(q)`.
-- **Rule of use.** What some goal of the catalog develops may be used only if
-  that goal is secured. What no goal of the catalog develops is baseline
-  knowledge and is judged by review. The rule is the same for generator,
-  reviewer and coach.
+  Only ordinary goals are listed. Assessments and cards introduce no new
+  subject matter. Check an assessment against `W(q)`. Check each card
+  against its understanding goals (`originGoalIds`) and their knowledge
+  contexts. Verify that the course prepares learners by the first possible
+  recall, including for a card released immediately.
+- **Rule of use.** Authors, reviewers and coaches may rely on `W(g)` and
+  justified baseline knowledge. Introduce what the goal itself teaches.
+  When the catalog teaches a skill in its own goal, secure it before
+  assuming it. A gap in the catalog is no evidence of baseline knowledge.
 - **Sufficiency.** The context is exactly as good as the edges. The existing
   gates establish that `requires` is acyclic, atomic and transitively minimal;
   none establishes that the prerequisites of a goal suffice to learn it. The
@@ -4952,11 +4955,12 @@ with the respective goal.
   ordinary goal has any prerequisite. Until a subject is reviewed for
   sufficiency, its derived context is a mirror for the graph and must not be
   used to restrict the coach.
-- **Findings, never repairs.** A competence that is needed but not secured is
-  a candidate `requires` edge (a pedagogical modelling decision with honest
-  provenance, through subject review), a goal that reaches into later subject
-  matter, or a gap in the catalog. Do not add an edge, narrow a goal text or
-  invent a goal to make a context fit.
+- **Review and repair.** Review the derived context against the
+  independent task. Decide what to teach in place and what learners must
+  already know. Close the gap by first use under the general directive of
+  12 December 2026. Preserve the official assignment and explain the actual
+  learning placement. Never invent a source claim, add a spurious edge or
+  silently narrow a goal to make a context fit.
 - **Monotone verdicts.** An added edge only enlarges `W(g)`; content that
   stayed inside the context still does. Only a goal whose `W(g)` loses a goal
   needs its content reviewed again.

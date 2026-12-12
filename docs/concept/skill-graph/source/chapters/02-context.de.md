@@ -290,7 +290,9 @@ Offizielle Quellen, Mappings und strukturierte Provenienz bleiben am Curriculum 
 
 ### Quellenbegründung für Ziele und Beziehungen {#sec:source-rationales}
 
-Eine überprüfbare Herkunftskette verbindet das kanonische Ziel mit einer Quelle, einem konkreten Quellabschnitt, einer nachvollziehbaren Extraktion und einer geprüften Mappingentscheidung. Diese kann eins zu eins, teilweise, aggregierend oder auf mehrere Ziele aufteilend sein. Eine verständliche Begründung erklärt diese Form, anstatt jede Zuordnung als wortgleiche Lehrplanübernahme darzustellen.
+Für jede amtliche Zuordnung eines Lernziels dokumentieren wir die Quelle, die Fundstelle, die Extraktion und die geprüfte Mappingentscheidung. Die Begründung erklärt, ob die Zuordnung vollständig oder teilweise gilt, ob ein Ziel mehrere Anforderungen bündelt oder ob sich eine Anforderung auf mehrere Ziele verteilt.
+
+Ergänzen wir eine Vorbereitung aus didaktischen Gründen, benennen wir das Ziel, das sie voraussetzt. Wir zeigen, an welchem Schritt Lernende sonst scheitern würden und wo sie die fehlende Kompetenz erwerben. Die amtliche Zuordnung bleibt erkennbar, auch wenn wir einen Schritt früher vermitteln.
 
 Für `requires` und `contains` ist ebenfalls zu unterscheiden, ob eine Beziehung ausdrücklich in der Quelle steht oder eine fachlich begründete Modellierungsentscheidung ist. Ein plausibler Zieltext erlaubt keine nachträglich erfundene Provenienz. Ungeklärte Quellen, veraltete Fassungen und widersprüchliche Zuordnungen bleiben sichtbare Befunde.
 
