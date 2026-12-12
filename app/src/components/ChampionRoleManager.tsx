@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Plus, TriangleAlert } from 'lucide-react'
 import { CurriculumChampionTrialControls, type ChampionTrial } from './CurriculumChampionTrialControls'
-import { QualityStatusBadge } from './CurriculumQualityBadge'
+import { CourseMaturityBadge, QualityStatusBadge } from './CurriculumQualityBadge'
 import { CurriculumQualityFilter as QualityFilterControls } from './CurriculumQualityFilter'
 import { getCurriculaChampionCopy, readChampionRoleErrorCode } from '../utils/curriculaChampionCopy'
 import { getCurriculumQualityCopy } from '../utils/curriculumQualityPresentation'
 import {
   filterCurriculaByQuality,
   getCurriculumQualityStatus,
+  getCourseQualityProfile,
   type CurriculumQualityFilter,
   type CurriculumQualityProjection,
   type CurriculumQualityStatus,
@@ -316,6 +317,7 @@ export function ChampionRoleManager({ language, access, roles, curricula, onSign
               const outdated = isOutdated(role)
               const title = roleTitle(role)
               const confirming = Boolean(role.id) && endingRoleId === role.id
+              const courseProfile = role.topicId || outdated ? null : getCourseQualityProfile(curriculumById.get(role.curriculumId))
               return (
                 <li
                   key={role.id ?? `${role.curriculumId}:${role.topicId ?? ''}`}
@@ -335,6 +337,7 @@ export function ChampionRoleManager({ language, access, roles, curricula, onSign
                             </span>
                           )
                           : <QualityStatusBadge status={roleQualityStatus(role)} language={language} />}
+                        {courseProfile && <CourseMaturityBadge profile={courseProfile} language={language} />}
                       </h3>
                       <p className="mt-1 text-sm text-text-secondary">
                         {outdated

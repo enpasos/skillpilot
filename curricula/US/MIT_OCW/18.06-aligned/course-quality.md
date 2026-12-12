@@ -14,6 +14,14 @@ The audit started at [main, 8e2fa27](https://github.com/enpasos/skillpilot/commi
 | Can readers follow the sources? | On 12 December all 58 distinct MIT links in the course folder opened successfully. Each of the 21 U14 video passages begins and ends at an official caption boundary. All 14 references to problem sections resolve in the three linked PDFs. [U14 lecture and exercise map](lecture-map.md#u14) |
 | Which approvals are open? | The current revision has an AI subject review and local technical checks. Human didactic acceptance of the revision and an observed end-to-end trial with learners remain open. The cluster declaration records ownership and prerequisite paths. It has no R2 recognition contract for the 114 ordinary goals. The validator reports these separately, and these content reviews grant no learner credit. [Course unit contract](../../../../docs/dev/course-units-on-clusters-concept-2026-12-01.md) |
 
+## Course milestones on the Champion page
+
+The catalog links each stage to its review evidence. M1 through M5 are fully evidenced for the reviewed edition. M1 covers traceability to the MIT lectures and exercises. M2 covers the correspondence between the declared course scope, its units and the lecture map. M3 covers the atomic prerequisite paths across all 21 units. M4 covers their assessment endpoints, and M5 includes the independent assessment reviews and the implemented course checks. The [lecture map](lecture-map.md) and [scoring review](scoring-review-2026-12-12.md) show how these claims were checked.
+
+M6 is partially evidenced. The review verified the 19 bilingual deck pairs and their 112 cards. A complete current decision about recall for every understanding goal remains open. M7 is also partial. The [illustration reviews](goal-visualization-qa.json) and course reviews cover individual aspects. Complete, current evidence for descriptions, understanding, atomicity, recall and visualizations together is still outstanding for all goals taken as a set. M8 is planned under the [unit-quality criteria](../../../../docs/concept/curriculum-quality-and-human-trial.en.md#sec-qa-unit-quality-m8). The course profile describes the material offered to every learner. The Champion’s progress and content-bound practice records are tracked separately.
+
+The profile binds the served course definition, both card editions and the local illustrations by content digest. To check a reviewed revision, run `./gradlew test --tests '*CourseQualityProfileServiceTest'` from `backend/`. A mismatch reports the measured digest. After reviewing the affected evidence, update the relevant stage records, their source links and the binding together.
+
 ## Original review of the course opening
 
 | Question | State on 30 November 2026 |
