@@ -339,6 +339,15 @@ def board_counts(record, read, views, goals=None):
         return None
     files = [f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json"
              for name in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
+    if record.get("unitMaterials"):
+        index = "curricula/unit-learning-materials.json"
+        materials = json.loads(read(index) or b"{}").get("materials")
+        if not isinstance(materials, list) or not materials or any(
+                not isinstance(path, str) or not path.startswith("DE/Gymnasium/materials/") or ".." in path
+                or not path.endswith(".json") for path in materials):
+            return None
+        files.append(index)
+        files.extend("curricula/" + path for path in materials)
     digest = hashlib.sha256()
     for path in sorted([*files, *views]):
         source = read(path)
@@ -441,12 +450,16 @@ def physics_review(plan, read, physics, views):
         return {"tasks": [], "placements": [], "tests": 0}
     frozen = dict(json.loads(read(FROZEN) or b"{}").get("scoredPhysicsPayloads", []))
     registry = json.loads(read(W1) or b"{}")
-    tasks = set()
-    for folder in filter(None, (directory, plan.get("methods"), plan.get("conductor"))):
-        path = f"{folder}/tasks/task-correction.successor.actual.json"
-        tasks.update(check_physics(read(path), path, registry, physics, frozen))
+    sources = {}
+    for step in ("physicsReview", "methods", "conductor", "pilotExams"):
+        if plan.get(step):
+            path = f"{plan[step]}/tasks/task-correction.successor.actual.json"
+            ids = check_physics(read(path), path, registry, physics, frozen)
+            if ids:
+                sources[step] = ids
+    tasks = {key for group in sources.values() for key in group}
     placement = json.loads(read(f"{directory}/c2/reference-place-successor.actual.json") or b"{}")
-    result = {"tasks": sorted(tasks), "placements": checked_placements(placement, read, views),
+    result = {"tasks": sorted(tasks), "sources": sources, "placements": checked_placements(placement, read, views),
               "tests": registered_tests(read, REVISION_TEST)}
     if plan.get("currentForce"):
         path = plan["currentForce"] + "/c14/reference-place-successor.actual.json"
@@ -555,20 +568,43 @@ def card_observations(record, board_digest, read):
     return counts
 
 
+def same_pilot_locations(record, prior):
+    """The pilot exercises must preserve every measured location and every regional result."""
+    after = prior.get("after", {})
+    regions = prior.get("regions")
+    return (record.get("unitMaterials") is True and record.get("diff") == []
+            and (after.get("combinations") or 0) > 0
+            and record.get("checkedLocations") == after["combinations"]
+            and record.get("before") == record.get("after") == after
+            and record.get("arrowGroups") == prior.get("arrowGroups")
+            and bool(regions) and record.get("regions") == [
+                {**item, "before": item["after"]} for item in regions])
+
+
 def current_boards(plan, read, views, goals):
-    for step in ("complex", "currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
+    for step in ("pilotExams", "complex", "currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
         if plan.get(step):
-            record = json.loads(read(f"{plan[step]}/boards.actual.json") or b"{}")
+            raw = read(f"{plan[step]}/boards.actual.json")
+            if raw is None:
+                continue
+            record = json.loads(raw or b"{}")
             valid = board_counts(record, read, views, goals)
+            if step == "pilotExams":
+                # Never replace stale evidence with an older report that omitted the material files.
+                prior = json.loads(read(plan["complex"] + "/boards.actual.json") or b"{}")
+                if valid is None or not same_pilot_locations(record, prior):
+                    return None
             if valid is not None:
-                if step == "complex":
+                if step in ("pilotExams", "complex"):
                     scan = json.loads(read(f"{plan[step]}/course-cards.actual.json") or b"{}")
                     cards = card_observations(scan, record["inputsSha256"], read)
                     if cards:
                         valid["cards"] = cards
-                if step in ("complex", "currentForce", "representations") and plan.get("representations"):
+                if step in ("pilotExams", "complex", "currentForce", "representations") and plan.get("representations"):
                     earlier = json.loads(read(plan["representations"] + "/boards.actual.json") or b"{}")
                     reference = record["before"] if step == "complex" else record["after"]
+                    if step == "pilotExams":
+                        reference = prior["before"]
                     if (earlier.get("after") == reference and earlier.get("arrowGroups") == record.get("arrowGroups")
                             and (step == "representations" or record["before"]["backflows"] == record["after"]["backflows"])):
                         moves = representation_changes(earlier, views, read)
@@ -801,6 +837,7 @@ def matching_main_comparison(source, main, git):
     inputs = [f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json"
               for name in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
     inputs.extend(f"{GYM}/composition-views/{subject}" for subject in ("mathematik", "physik"))
+    inputs.extend(["curricula/unit-learning-materials.json", f"{GYM}/materials"])
     try:
         git("diff", "--quiet", "--no-ext-diff", base, main, "--", "app/src", *inputs)
     except subprocess.CalledProcessError:

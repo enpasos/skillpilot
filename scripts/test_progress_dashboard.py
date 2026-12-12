@@ -1149,12 +1149,47 @@ class LearningFlow(unittest.TestCase):
         files[names[-1]] = b"changed"
         self.assertIsNone(flow.board_counts(record, files.get, views))
 
+    def test_board_measurement_is_bound_to_the_material_index_and_each_exercise(self):
+        names = [f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{x}.de.json"
+                 for x in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
+        files = {path: path.encode() for path in names}
+        prior = hashlib.sha256(b"".join(p.encode() + b"\0" + hashlib.sha256(files[p]).digest()
+                                        for p in sorted(files))).hexdigest()
+        index = "curricula/unit-learning-materials.json"
+        path = "DE/Gymnasium/materials/mathematik/intro.json"
+        files[index] = json.dumps({"materials": [path]}).encode()
+        files["curricula/" + path] = b"exercise"
+        entries = [p.encode() + b"\0" + hashlib.sha256(files[p]).digest() for p in sorted(files)]
+        counts = {"combinations": 2, "backflows": 1}
+        record = {"inputsSha256": hashlib.sha256(b"".join(entries)).hexdigest(), "unitMaterials": True,
+                  "regions": [{"jurisdiction": "DE-BY", "before": counts, "after": counts}],
+                  "before": counts, "after": counts, "checkedLocations": 2, "diff": []}
+        self.assertIsNotNone(flow.board_counts(record, files.get, []))
+        folders = {"pilotExams": "current", "complex": "previous"}
+        files["previous/boards.actual.json"] = json.dumps(
+            dict(record, inputsSha256=prior, unitMaterials=False)).encode()
+        self.assertIsNotNone(flow.current_boards(folders, files.get, [], {}))
+        for bad in [{}, dict(record, checkedLocations=0), dict(record, unitMaterials=False),
+                    dict(record, regions=[], after={"combinations": 2, "backflows": 0})]:
+            files["current/boards.actual.json"] = json.dumps(bad).encode()
+            self.assertIsNone(flow.current_boards(folders, files.get, [], {}))
+        files["current/boards.actual.json"] = json.dumps(record).encode()
+        self.assertIsNotNone(flow.current_boards(folders, files.get, [], {}))
+        files["curricula/" + path] = b"changed"
+        self.assertIsNone(flow.board_counts(record, files.get, []))
+        self.assertIsNone(flow.current_boards(folders, files.get, [], {}))
+        files["curricula/" + path] = b"exercise"
+        files[index] = json.dumps({"materials": []}).encode()
+        self.assertIsNone(flow.board_counts(record, files.get, []))
+
     def test_main_comparison_requires_matching_inputs_and_consistent_regions(self):
         source = {"base": "a" * 40, "before": {"backflows": 5, "digest": "data"},
                   "regions": [{"jurisdiction": "DE-BY", "before": {"backflows": 5}}]}
 
         def diff(*args):
             self.assertIn("app/src", args)
+            self.assertIn("curricula/unit-learning-materials.json", args)
+            self.assertIn(f"{flow.GYM}/materials", args)
             self.assertIn(f"{flow.GYM}/composition-views/physik", args)
             self.assertIn(f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json", args)
             if "changed" in args:
@@ -1304,10 +1339,11 @@ class LearningFlow(unittest.TestCase):
         result = self.measure()
         self.assertEqual(result["main"]["physicsReview"]["tasks"], [])
         self.assertEqual(result["preview"]["physics"], [])
-        self.assertEqual(result["preview"]["physicsReview"], {"tasks": [self.goal[:8]], "tests": 0, "placements": []})
+        self.assertEqual(result["preview"]["physicsReview"], {
+            "tasks": [self.goal[:8]], "sources": {"physicsReview": [self.goal[:8]]}, "tests": 0, "placements": []})
         self.blobs["pr:backend/src/test/java/" + flow.REVISION_TEST.replace(".", "/") + ".java"] = b"test"
         self.blobs["pr:" + name] += b" "
-        self.assertEqual(self.measure()["preview"]["physicsReview"], {"tasks": [], "tests": 9, "placements": []})
+        self.assertEqual(self.measure()["preview"]["physicsReview"], {"tasks": [], "sources": {}, "tests": 9, "placements": []})
 
     def test_placements_check_input_order_and_count_each_view_once(self):
         children = [{"goalId": goal} for goal in ["other", "units", "mass"]]

@@ -281,7 +281,8 @@ function render() {
     <tbody>${testSources.map(([snapshot,label]) => `<tr><th scope="row">${label}</th>
       <td>${snapshot.chat}</td><td>${snapshot.physicsReview.tests}</td><td>${snapshot.planTests ?? '–'}</td></tr>`).join('')}</tbody></table>`
   function revisionInfo(review) {
-    const names = {'8a1d4093':'Planetenbahnen','2c195204':'Farben','2c3f9ee1':'Quantenphysik','3791c574':'Modellrechnung','d9d0fc38':'Leiterkraft'}
+    const names = {'8a1d4093':'Planetenbahnen','2c195204':'Farben','2c3f9ee1':'Quantenphysik','3791c574':'Modellrechnung','d9d0fc38':'Leiterkraft',
+      '1659e056':'Pendel','82feb329':'Induktion','7e2017d0':'Optik','11c964ff':'Motor und Transformator'}
     const topics = review.tasks.map(id => names[id] || id).join(', ')
     return (topics ? `<p>Physik · ${review.tasks.length} überarbeitete Prüfungen mit passendem Nachweis (${topics}).</p>` : '') +
       (review.placements.length ? `<p>In ${review.placements.length} Kursansichten stehen die Maßeinheiten jetzt direkt vor dem Messen der Masse. Die Wirkung auf die Lernkarte zeigt Phase 3.</p>` : '') +
@@ -293,11 +294,9 @@ function render() {
     '<p>Für die Simulation in S1.12 ist zu klären, wo man das Rechnen in Zeitschritten lernt. Die Zuordnung zu MA5.02 ist ein Vorschlag.</p>') +
     (analysis ? `<p><strong>B3 und B4 · Ableiten und Integrieren</strong> · ${analysis.moves} Ziele wechseln im selben Entwurf die Einheit. Danach bleiben ${conflicts(analysis).length} Fälle offen, davon ${analysis.later.mathematik.length} in Mathematik und ${analysis.later.physik.length} in Physik.</p>` : '') +
     (delivery ? `<p><strong>C13 · Feldlinien vor dem Elektromotor</strong> · Das qualitative Feldlinienbild rückt aus S3.11 in S3.06 vor den Motor. Die Berechnung der magnetischen Flussdichte bleibt in S3.11. Im Entwurf bleiben ${conflicts(delivery).length} Fälle offen.</p>` : '')
-  const taskSource = {'3791c574':'methods','d9d0fc38':'conductor'}
-  const revisionLinks = ['physicsReview','methods','conductor'].map(step => {
-    const ids = latest.physicsReview.tasks.filter(id => (taskSource[id] || 'physicsReview') === step)
-    return ids.length ? link('blob/'+latest.sha+'/'+plan[step]+'/tasks/task-correction.successor.actual.json','Nachweise für '+ids.join(', ')) : ''
-  }).join('')
+  const revisionLinks = Object.entries(latest.physicsReview.sources || {}).map(([step, ids]) =>
+    link('blob/'+latest.sha+'/'+plan[step]+'/tasks/task-correction.successor.actual.json','Nachweise für '+ids.join(', '))
+  ).join('')
   const workNote = data.workingError ? '<p class="caution">Lokale Entwürfe derzeit nicht lesbar.</p>' : work ?
     `<div class="caution"><strong>Lokaler Entwurf · separat gezählt</strong>
       <p>Physik · Gegenproben für ${work.transitions} von ${s.transitions} Übergängen. Bei ${work.candidates} Paaren kam eine direkte Voraussetzung in Betracht.</p>
@@ -320,7 +319,7 @@ function render() {
   $('phases').innerHTML =
     phase(0,'Drei Lernwege erproben',`${scope} Einheiten · Anzahl der Aufgaben mit passender Auswertung je Lernweg`,
       cases(latest) > cases(m) ? 'Material im PR' : cases(m) ? 'Material auf main' : 'Material offen',
-      caseList + `<p>${latest.math ? 'Die Änderung zur Ableitungsfunktion stimmt mit dem Katalog überein.' : 'Für die Ableitungsfunktion fehlt ein passender Änderungsbeleg.'} ${latest.physics.length} Physikprüfungen haben einen passenden Änderungsnachweis${p?' im PR':' auf main'}.</p>
+      caseList + `<p>${latest.math ? 'Die Änderung zur Ableitungsfunktion stimmt mit dem Katalog überein.' : 'Für die Ableitungsfunktion fehlt ein passender Änderungsbeleg.'} Bei ${latest.physics.length} Physikprüfungen gilt noch die Fassung aus der ersten Erprobung${p?' im PR':' auf main'}.</p>
       <p class="small">Der Prüfplan zählt registrierte automatisierte Chat-Fälle. Den Lauf mit Pause, Wiedereinstieg und beiden AutoPilot-Einstellungen prüft die CI.</p>
       <div class="caution"><strong>Erprobung mit Lernenden offen.</strong> Können sie das Gelernte nach der Pause ohne Hilfe auf eine neue Aufgabe übertragen?</div>
       <div class="links">${latest.hasReport ? link(report+'/README.md','Befunde und Gegenproben') : ''}${link(doc+'#phase-0','Prüfauftrag')}</div>`,
