@@ -174,7 +174,7 @@ function render() {
   const taskIds = a => new Set([...a.physics, ...a.physicsReview.tasks])
   $('stats').innerHTML = metric('Lernwege mit Material',cases,plan.cases.length) + metric('Pilotaufgaben mit Auswertung',tasks) +
     metric('Änderungen im Katalog',a=>Number(a.math)+taskIds(a).size+a.mathChanges.length) +
-    metric('Chat- und Importfälle im Prüfplan',a=>a.chat+a.physicsReview.tests)
+    metric('Testfälle für Chat, Import und Pläne',a=>a.chat+a.physicsReview.tests+(a.planTests ?? 0))
   const open = new Set([...document.querySelectorAll('details[open]')].map(e=>e.id))
   const first = !$('phases').children.length
   function phase(index, title, caption, status, body, style='') {
@@ -249,6 +249,11 @@ function render() {
   const reviewed = latest.review
   const records = reviewed.transitions + reviewed.retained
   const work = data.working
+  const testSources = [...runs, ...(work ? [[work,'Lokal']] : [])]
+  const testTable = `<table id="test-scope" aria-label="Registrierte Testfälle pro Stand">
+    <thead><tr><th>Stand</th><th>Chat</th><th>Prüfungen<br>und Import</th><th>Alte<br>Pläne</th></tr></thead>
+    <tbody>${testSources.map(([snapshot,label]) => `<tr><th scope="row">${label}</th>
+      <td>${snapshot.chat}</td><td>${snapshot.physicsReview.tests}</td><td>${snapshot.planTests ?? '–'}</td></tr>`).join('')}</tbody></table>`
   function revisionInfo(review) {
     const names = {'8a1d4093':'Planetenbahnen','2c195204':'Farben','2c3f9ee1':'Quantenphysik','3791c574':'Modellrechnung','d9d0fc38':'Leiterkraft'}
     const topics = review.tasks.map(id => names[id] || id).join(', ')
@@ -292,10 +297,10 @@ function render() {
       <div class="caution"><strong>Erprobung mit Lernenden offen.</strong> Können sie das Gelernte nach der Pause ohne Hilfe auf eine neue Aufgabe übertragen?</div>
       <div class="links">${latest.hasReport ? link(report+'/README.md','Befunde und Gegenproben') : ''}${link(doc+'#phase-0','Prüfauftrag')}</div>`,
       cases(latest)>cases(m)?'pr':cases(m)?'main':'') +
-    phase(1,'Ziele und Voraussetzungen prüfen',`${s.transitions} Übergänge in Physik · ${s.merges} Vorschläge für ${s.candidates.length} Mathematikziele`,work ? 'Lokale Prüfung' : records ? 'Gegenproben' : 'Fachprüfung offen',
+    phase(1,'Ziele und Voraussetzungen prüfen',`${s.transitions} Übergänge in Physik · ${s.merges} Vorschläge für ${s.candidates.length} Zielpaare in Mathematik`,work ? 'Lokale Prüfung' : records ? 'Gegenproben' : 'Fachprüfung offen',
       workNote + findings + `<p>Für ${s.pairs.length} Übergänge nennt Anhang C ein konkretes Zielpaar. Auf main sind ${reachable.direct||0} direkt und ${reachable.indirect||0} indirekt verbunden. Bei ${reachable.absent||0} fehlt ein Pfad.${reachable.unknown?' Bei '+reachable.unknown+' Paaren fehlt eine ID.':''}</p>
       <p>Jedes Paar braucht eine fachliche Entscheidung. Eine neue Kante kann den Lernweg unnötig einschränken. Bei den übrigen ${s.transitions-s.pairs.length} Übergängen geht es um Reihenfolge oder Hilfen.</p>
-      <p>Von ${s.candidates.length} zur Zusammenführung vorgeschlagenen Mathematikzielen stehen ${m.existing} im Katalog. Erst Aufgaben, Quellen und Kursrollen zeigen, ob die Leistungen gleichwertig sind.</p>`) +
+      <p>Für jedes Paar nennt Anhang D ein Ziel, das bei einer Zusammenführung entfallen könnte. Auf main stehen noch ${m.existing} von ${s.candidates.length} dieser Ziele im Katalog. Die Prüfung vergleicht Aufgaben, Quellen und die Rolle im jeweiligen Kurs.</p>`) +
     phase(2,'Einheiten und Methoden ordnen',`${math.units} Mathematik- und ${physics.units} Physikeinheiten · ${s.bridges} fachübergreifende Brücken`,
       `Prüffälle · main ${mainCases.length}${p ? ' / '+pr+' '+prCases.length : ''}`,
       `<p>Der Vorschlag verteilt die Einheiten auf ${math.modules} Mathematik- und ${physics.modules} Physikmodule. Für ${s.process} weitere Ziele ist zu klären, welche Prozesskompetenz eigenständig geprüft werden muss.</p>
@@ -308,7 +313,9 @@ function render() {
       <tbody>${viewTable}</tbody></table></div>`) +
     phase(4,'Lernstände und Belege schützen',`Physikprüfungen mit passendem W1-Nachweis auf main · ${taskIds(m).size}${p?'  /  '+prName+' · '+taskIds(p).size:''}`,taskIds(latest).size?'Teilprüfung':'Offen',
       `<p>Der Abgleich prüft die Vorgängerversion, die aktuelle Prüfungsfassung und den Fingerabdruck des Nachweises. Frühere Ergebnisse gelten für die damals bearbeitete Fassung.</p>
-      <p>Der Prüfplan ${p?'in '+prName:'auf main'} enthält ${latest.chat} Chat-Fälle zu Lernwegen und Lernorten sowie ${latest.physicsReview.tests} Fälle zu geänderten Prüfungen und Importen. Diese Zahlen beschreiben den Umfang der Tests. Das Ergebnis der CI steht in Phase 5.</p>
+      <p>Jede Zeile zeigt die im jeweiligen Stand eingetragenen Testfälle. Die Zeilen überschneiden sich. Die Ergebnisse der CI stehen in Phase 5.</p>
+      ${testTable}
+      ${testSources.some(([snapshot]) => snapshot.planTests) ? '<p>Die Tests für alte Pläne prüfen, was nach einem Wechsel des Lernorts erhalten bleibt. In Sachsen setzen Lernende die Arbeit am Thema Stromstärke fort. In Berlin behalten sie bereits erreichte Mathematikziele der Klassen 8 und 10.</p>' : ''}
       <p>Offen bleibt die vollständige Gegenprobe für gespeicherte Erfolge, offene Ziele, Pläne, Prüfungsbelege und Kurswechsel.</p>
       ${latest.physics.length ? '<div class="links">'+link(report+'/lc/task-correction.successor.actual.json','Nachweise für '+latest.physics.join(', '))+'</div>' : ''}
       ${revisionLinks ? '<div class="links">'+revisionLinks+'</div>' : ''}`) +

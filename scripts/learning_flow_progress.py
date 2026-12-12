@@ -13,6 +13,7 @@ from graphlib import TopologicalSorter
 GYM = "curricula/DE/Gymnasium"
 CHAT = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest"
 REVISION_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsAssessmentRevisionIntegrationTest"
+PLAN_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsPlanReplayIntegrationTest"
 MANIFEST = "backend/backend-assessment-tests.tsv"
 W1 = "scripts/config/w1-scored-payload-successors.json"
 FROZEN = f"{GYM}/quality/learning-units/w1-goal-scoped-reading-20261130-v1/frozen-goal-index.actual.json"
@@ -24,6 +25,16 @@ def public_actions(path):
     url = "https://api.github.com/repos/enpasos/skillpilot/actions/" + path
     with urllib.request.urlopen(url, timeout=5) as response:
         return json.load(response)
+
+
+def cli_actions(path):
+    """Opt in to the local GitHub CLI quota for the same read-only Actions metadata."""
+    result = subprocess.run(
+        ["gh", "api", "--hostname", "github.com", "--method", "GET",
+         "repos/enpasos/skillpilot/actions/" + path],
+        stdin=subprocess.DEVNULL, capture_output=True, timeout=10, check=True,
+    )
+    return json.loads(result.stdout)
 
 
 def ci_status(sha, pull=None, read=public_actions):
@@ -77,7 +88,7 @@ def ci_status(sha, pull=None, read=public_actions):
             state = "incomplete"
         return {"status": state, "run": number, "passed": passed, "skipped": skipped,
                 "pending": pending, "failed": failed, "other": other, **separate}
-    except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError):
+    except (OSError, http.client.HTTPException, subprocess.SubprocessError, ValueError, TypeError, KeyError):
         return {"status": "unavailable"}
 
 
@@ -548,6 +559,7 @@ def pilot_metrics(plan, raw, math, physics):
     frozen = dict(document(FROZEN).get("scoredPhysicsPayloads", []))
     revisions = check_physics(raw(successor), successor, document(W1), physics, frozen)
     return {"cases": cases, "chat": registered_tests(raw, CHAT),
+            "planTests": registered_tests(raw, PLAN_TEST),
             "math": check_math(record, math), "physics": revisions}
 
 
@@ -585,7 +597,7 @@ def working_review(root, report, order=None):
     if (review == latest["review"] and changes == latest["mathChanges"] and boards == latest["boards"]
             and revised == latest["physicsReview"] and trial == latest.get("methodTrial")
             and all(value == latest[key] for key, value in pilot.items())) or not (
-            sum(review.values()) or changes or any(revised.values()) or boards or pilot["chat"]
+            sum(review.values()) or changes or any(revised.values()) or boards or pilot["chat"] or pilot["planTests"]
             or pilot["math"] or pilot["physics"] or any(pilot["cases"].values())):
         return None
     return {**review, **pilot, "mathChanges": changes, "physicsReview": revised, "boards": boards,

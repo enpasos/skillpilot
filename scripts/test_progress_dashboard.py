@@ -7,7 +7,7 @@ import hashlib
 import json
 import subprocess
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import learning_flow_progress as flow
 import progress_dashboard as dashboard
@@ -924,6 +924,18 @@ class WorkflowStatus(unittest.TestCase):
         for mismatch in ({"count": 101}, {"head_sha": "old"}, {"run_id": 12}):
             self.assertEqual(self.status([self.push], ["success"], **mismatch)["status"], "unavailable")
 
+    def test_cli_reads_only_workflow_metadata_and_keeps_cli_errors_private(self):
+        with patch.object(subprocess, "run") as call:
+            call.return_value.stdout = b'{"workflow_runs":[]}'
+            self.assertEqual(flow.ci_status("abc", read=flow.cli_actions), {"status": "missing"})
+            self.assertEqual(call.call_args.args[0], [
+                "gh", "api", "--hostname", "github.com", "--method", "GET",
+                "repos/enpasos/skillpilot/actions/workflows/ci.yml/runs?head_sha=abc&event=push&per_page=100"])
+            for failure in (subprocess.CalledProcessError(1, "gh", stderr=b"private"),
+                            subprocess.TimeoutExpired("gh", 10), FileNotFoundError("gh")):
+                call.side_effect = failure
+                self.assertEqual(flow.ci_status("abc", read=flow.cli_actions), {"status": "unavailable"})
+
     def test_unavailable_api_is_separate_from_a_failed_workflow(self):
         for failure in (OSError("offline"), ValueError("invalid input"), KeyError("missing")):
             self.assertEqual(flow.ci_status("abc", read=Mock(side_effect=failure)), {"status": "unavailable"})
@@ -1211,6 +1223,17 @@ class LearningFlow(unittest.TestCase):
             probe = dict(record, views=[{**row, **change}])
             self.assertEqual(flow.checked_placements(probe, {path: data}.get, [path]), [])
 
+    def test_plan_replay_counts_require_the_registered_class_in_the_same_revision(self):
+        source = "backend/src/test/java/" + flow.PLAN_TEST.replace(".", "/") + ".java"
+        self.blobs["main:" + source] = b"test"
+        self.blobs["pr:" + flow.MANIFEST] = f"assessment\t8\t{flow.PLAN_TEST}\n".encode()
+        self.blobs["pr:pilot/README.md"] = b"Pilot"
+        self.assertEqual(self.measure()["preview"]["planTests"], 0)
+        self.blobs["pr:" + source] = b"test"
+        result = self.measure()
+        self.assertEqual(result["main"]["planTests"], 0)
+        self.assertEqual(result["preview"]["planTests"], 8)
+
     def test_a_working_document_is_never_counted_in_a_pr(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
@@ -1237,6 +1260,10 @@ class LearningFlow(unittest.TestCase):
             self.assertEqual(measured["main"]["chat"], 0)
             self.assertEqual(measured["preview"]["chat"], 0)
             self.assertIsNone(flow.working_review(root, {**measured, "preview": {**measured["preview"], "chat": 41}}))
+            manifest.write_text(f"assessment\t8\t{flow.PLAN_TEST}\n")
+            chat.with_name("MathPhysicsPlanReplayIntegrationTest.java").write_text("test")
+            self.assertEqual(flow.working_review(root, measured)["planTests"], 8)
+            self.assertEqual(measured["preview"]["planTests"], 0)
             path = root / flow.GYM / "canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
             goal = {**self.math, "resourceLinks": [{"url": "/new.png"}]}
             path.write_text(json.dumps({"goals": [goal]}))
