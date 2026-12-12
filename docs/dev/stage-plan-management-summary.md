@@ -39,7 +39,7 @@ Die [Leitlinie für alle Fächer](../concept/skill-graph/general-goal-system-and
 
 **Lieferstand.** Offen bis zur Integration und zur erfolgreichen CI auf dem zugehörigen Stand von `main`. Im Entwurf verlangen noch 31 direkte Verweise ein Ziel aus einer späteren Lieferung, davon 19 bereits in der ersten. Als Nächstes folgen die fachlichen Gegenproben zu diesen Voraussetzungen und der Schutz bisheriger Prüfungserfolge.
 
-## 12. Dezember 2026, 03:09 MEZ – Prüfungen und Lernorte in Mathematik und Physik
+## 12. Dezember 2026, 09:21 MEZ – Prüfungen und Lernorte in Mathematik und Physik
 
 [PR #464](https://github.com/enpasos/skillpilot/pull/464) setzt die [Gegenproben aus den Anhängen C und D](https://github.com/enpasos/skillpilot/blob/544a1399d8ec34b47099cd4c95e19670aaaf2f7a/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1/README.md) fort. Alle 38 Physikübergänge und 16 Mathematikpaare wurden einzeln geprüft. Die 29 Mathematik-IDs bleiben erhalten. Bei K1–K13 und F1–F7 kommen 0 von 13 bzw. 0 von 7 abgeschlossenen Arbeiten hinzu. 0 zusätzliche reale Stufenpläne sind aktiviert.
 
@@ -51,7 +51,7 @@ Die [Leitlinie für alle Fächer](../concept/skill-graph/general-goal-system-and
 
 **Prüfstand.** Bei sechs Prüfungen wurden Aufgaben, Lösungen und Punkte unabhängig fachlich gegengelesen. In [205 lokalen Backend-Fällen](https://github.com/enpasos/skillpilot/blob/544a1399d8ec34b47099cd4c95e19670aaaf2f7a/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1/README.md#was-im-backend-geprüft-wurde) sind 41 simulierte Coach-Fälle und [18 Fälle zum Wiedereinstieg und Import](https://github.com/enpasos/skillpilot/blob/544a1399d8ec34b47099cd4c95e19670aaaf2f7a/backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsAssessmentRevisionIntegrationTest.java) enthalten. Vorwissen und Punkte waren vorgegeben. Die früheren Bewertungen behalten ihre Skala. Die [neun Varianten zu drei Voraussetzungen](https://github.com/enpasos/skillpilot/blob/544a1399d8ec34b47099cd4c95e19670aaaf2f7a/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1/math/needs.md) zeigen auch noch offene Lücken in Prüfungen. Die Erprobung mit Lernenden steht aus.
 
-**Lieferstand.** Offen bis zur Integration und zur erfolgreichen CI auf dem zugehörigen Stand von `main`. Als Nächstes folgen die noch ungeklärte Leiterkraft (C14) und weitere Lernorte mit später eingeplanten Voraussetzungen.
+**Lieferstand.** PR #464 ist mit [`0453dca0ac` auf `main`](https://github.com/enpasos/skillpilot/commit/0453dca0ac487b4becfe934ad0f996a0de3f7005) abgeschlossen. Im [CI-Lauf nach der Integration](https://github.com/enpasos/skillpilot/actions/runs/48945122048) waren 41 Jobs erfolgreich, fünf wurden übersprungen. [PR #465](https://github.com/enpasos/skillpilot/pull/465) führt die Prüfung zur Leiterkraft (C14) und die Arbeit an den Lernorten fort.
 
 ## 12. Dezember 2026, 03:51 MEZ – Drei Lernwege in Mathematik und Physik
 
