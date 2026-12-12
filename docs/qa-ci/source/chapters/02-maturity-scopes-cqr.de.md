@@ -100,7 +100,7 @@ Die Sichtbarkeitsprüfung ist in acht Scopes vorgeschrieben. In den übrigen vie
 | **`CQR-501`** | `M5` | **Applicability Warning Debt:** `activeWarnings + obsoleteAcceptedWarnings = 0` gegenüber `docs/qa-ci/applicability-accepted-warnings.json` (`APV-202` zählt als Diagnose, nicht als Warnschuld). |
 :::
 
-**Grenze der Prüfungschecks:** `CQR-201`–`203` prüfen die im Profil konfigurierten Endpunkte, keine beliebige Einheitenabschlussprüfung. Ein formales Punkteschema und deklarierte `coveredGoalIds` beweisen nicht, dass jedes beanspruchte Ziel zum Bestehen nötig ist oder ein Coach das Raster zuverlässig anwendet. `requires` beschreibt Vorbereitung, keine Bewertungsdeckung. Das unabhängige Deckungsreview prüft Aufgabe, Lösung, Raster, zulässige Alternativwege und Bestehenskombinationen. Bewertungen tatsächlicher Abgaben und praktische Erprobung liefern weitere, getrennte Evidenz; `M7` ersetzt sie nicht.
+**Grenze der Prüfungschecks:** `CQR-201`–`203` prüfen die im Profil konfigurierten Endpunkte, keine beliebige Einheitenabschlussprüfung. Ein formales Punkteschema und deklarierte `coveredGoalIds` beweisen nicht, dass jedes beanspruchte Ziel zum Bestehen nötig ist oder ein Coach das Raster zuverlässig anwendet. `requires` beschreibt Vorbereitung, keine Bewertungsdeckung. Das unabhängige Deckungsreview prüft Aufgabe, Lösung, Raster, zulässige Alternativwege und Bestehenskombinationen. Bewertungen tatsächlicher Abgaben und praktische Erprobung liefern weitere, getrennte Evidenz; `M7` ersetzt sie nicht. Für M8 werden vollständige Einheiten in ihren tatsächlichen Kurswegen geprüft. Die Kriterien stehen in Abschnitt @ref{sec:qa-unit-quality-m8}.
 
 **CQR-302-Bilanzen des eingecheckten Snapshots vom 17. November 2026:**
 
