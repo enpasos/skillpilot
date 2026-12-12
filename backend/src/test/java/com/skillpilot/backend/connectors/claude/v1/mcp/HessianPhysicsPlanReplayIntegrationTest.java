@@ -188,11 +188,23 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             // retained task still starts under its own focus (PR #373).
             assertThat(fresh).isEmpty();
         }
-        if (historicalTargetWaived(target)) {
-            // Grundkurs optics: the course does not offer the exams that still required "Polarisation und
-            // Schwingungsebene" ("Interferenz, Beugung und optische Instrumente", "Q3-Klausuraufgaben Physik
-            // selbstständig lösen"); the passed practice task "Spektrum, Polarisation und Glasfaseroptik" of the
-            // block covers it. At the original learning state the block is complete and the plan goes on beyond it.
+        boolean waived = historicalTargetWaived(target);
+        if ("GK".equals(course) && ("optics".equals(topic) || "crossOptics".equals(topic))) {
+            // The passed optics exercise would cover polarization on its own. The pending card
+            // physics_q3_c02 still needs that origin, even though its deck is outside this block.
+            String deck = "341ec911-6624-529c-8799-b5a5113ee907";
+            assertThat(target).isEqualTo("549269d3-1aef-5c55-9640-ee2a8e2ee9a1");
+            assertThat(block.atomicGoalIds()).doesNotContain(deck);
+            assertThat(historicalTargetCreditedInTheCourse(block, target)).isTrue();
+            var context = learners.getLearningPlanCompletionContext(learnerId);
+            var mastery = learners.getMastery(learnerId);
+            var inputs = learners.resolveLearningPlanCompletionMastery(learnerId, mastery, java.util.Set.of(deck));
+            assertThat(inputs.pendingCardOrigins().get(deck)).contains(target);
+            assertThat(new com.skillpilot.backend.completion.LearningPlanCompletionProjection()
+                    .waivedGoals(context, java.util.Set.of(target), ids -> mastery)).contains(target);
+            assertThat(waived).isFalse();
+        }
+        if (waived) {
             assertThat(historicalTargetCreditedInTheCourse(block, target)).as("only the course rule credits it").isTrue();
             assertContinuationBeyondTheBlock(block, target, offered, today);
             return;

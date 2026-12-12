@@ -169,7 +169,9 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
         var context = learners.getLearningPlanCompletionContext(learnerId);
         var mastery = learners.getMastery(learnerId);
         return new com.skillpilot.backend.completion.LearningPlanCompletionProjection()
-                .waivedGoals(context, java.util.Set.of(target), ids -> mastery).contains(target);
+                .waivedGoalsWithCards(context, java.util.Set.of(target),
+                        ids -> learners.resolveLearningPlanCompletionMastery(learnerId, mastery, ids),
+                        learners.getUnitPlanningCredits(learnerId)).contains(target);
     }
 
     /**
