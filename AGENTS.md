@@ -30,6 +30,32 @@ This directive also governs how to read earlier subject-specific rules
 about exact source wording or a fixed year or term. See the
 [general design principle](docs/concept/skill-graph/general-goal-system-and-migration.md#sec-sga-goal-system).
 
+## Product decision of 12 December 2026: real Abitur examinations set the performance standard
+
+Use the curriculum and current examination rules for scope, timing and format,
+subject to the learning-path decision above. Use published exams actually sat
+by candidates to establish the depth and character of independent work.
+Check the Land, qualification, subject, level, year, choice rules, material,
+permitted aids and marking expectations. A single option or year cannot add
+or remove compulsory content. Identify examples, pool tasks and comparisons
+from other Länder as such. Keep any unsupported claim open.
+
+- For the same Sek II skill at the same level, aim for a common standard
+  across Länder. Use the most demanding comparable performance found in
+  actual papers, keeping the task's aids, data and time together. Compare
+  basic and elevated levels separately. Do not combine obstacles from
+  different papers, import topics or infer a national maximum from a sample.
+  Work backwards to the unit's final task. Teach missing steps before
+  testing them independently. Tell learners which part they demonstrated.
+- For a generated Abitur, independently compare the complete delivered exam
+  with actual papers under equivalent conditions. Check every allowed
+  selection for comparable demand, guidance, workload and scoring. Resolve
+  material discrepancies before release as an Abitur simulation. Passing
+  the paper cannot establish a skill the candidate could bypass.
+
+Use the existing [exam review](docs/production-pipelines/exam-example.md)
+and [worked comparisons](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#abiturniveau).
+
 ## Binding product decision on learning entirely in coach chat
 
 On **23 November 2026**, the Product Owner confirmed that once the learner's
@@ -914,22 +940,35 @@ new form (the level of the linear algebra course).
   in Baden-Württemberg, for example), are not applicable and are counted
   apart. Phases 2 and 3
   keep their order.
-- **A local dashboard instead of estimates in days.** It shows the tasks, ticks
-  them off and estimates their end from progress per time.
-  `python3 scripts/progress_dashboard.py` serves it at
-  `http://127.0.0.1:8770`, and the locally started application lists it in its
-  Workbench (`/workbench`): the dev server serves the same page at
-  `/__progress-dashboard/` and starts the measurement itself. Every number is counted in the files of a commit of
-  `main`, also for the past commits; nothing is entered or ticked by hand.
-  Order and scope of the work are in
-  `scripts/config/progress-dashboard-plan.json`, in the three phases he set
-  the same day: the conversion to units for all subjects and Länder, the worst
-  blunders, the level of the linear algebra course. Phase 1 ends with one
-  package for all views and has no pace. Phase 2 gets its pace only from what
-  moves after phase 1 is finished, because earlier movement in its counts was a
-  side effect of other work. A kind of work without measured progress has no
-  ETA. Human acceptance is not counted. The dashboard is a report: it blocks
-  nothing and proves no quality level.
+- **A local dashboard instead of estimates in days.** On 12 December 2026 the
+  Product Owner decided that the home page is a product breakdown. Each node
+  shows completion and an estimated finish or explains why it has no date.
+  Add new work to that tree. Replacing the home page requires his approval.
+  The local server (`python3 scripts/progress_dashboard.py`, port 8770) and
+  the Workbench (`/__progress-dashboard/`) share the same saved measurement.
+  The six learning-flow phases, comparisons and CI remain under `lernfluss/`.
+- **Read the current sprint before starting work** (Product Owner, 12 December
+  2026). Check `scripts/config/progress-dashboard-sprints.json`. Prioritize its
+  confirmed goals. A direct Product Owner request and a production incident
+  take precedence. Only the Product Owner sets, changes or withdraws goals.
+  A sprint has at most five measurable goals in at most seven days. The
+  opening sprint runs from 12 through 14 December 2026 at his request.
+  Resume the Monday-to-Sunday rhythm in Europe/Berlin with a short week
+  from 15 through 20 December. Record his decision with its date. Until then
+  the goals are proposals. Retain dated withdrawals. Submit each new sprint
+  in a small separate PR. On Sundays give him a review and a proposal for the
+  next week in at most ten lines altogether. State briefly what improves for
+  learners, what would disprove it and when to change approach. Use the
+  [dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung)
+  and existing evidence. Avoid a second reporting process.
+- The last measurement on `main` before the sprint starts establishes the
+  baseline. The last one before it ends determines achievement. Later work
+  cannot change that result. Never tick off a goal by hand. The counting plan
+  in `scripts/config/progress-dashboard-plan.json` retains its three phases
+  for forecasting. Phase 1 ends with one package for all views and has no
+  pace. Phase 2 uses only movement after phase 1 finished. A kind without
+  measured progress has no ETA. Human acceptance is separate. The dashboard
+  is a report and proves no quality level.
 - **The cut between phases 2 and 3 (5 December 2026, changed by Claude at the
   Product Owner's request to improve it, and reported to him).** A blunder of
   phase 2 is what harms a learner today and what a package can remove. Per
@@ -1718,8 +1757,9 @@ Mathematics and Physics first, working together, Hesse first.
   built yet; until the split exists the present gates apply unchanged.
 - **A quality card per unit instead of the maturity ladder in the focus.**
   Seven questions: does every official requirement have a decision (source);
-  do base and extensions match the curriculum, later also the Abitur exams
-  (scope); are the prerequisites sufficient and is Mathematics in time for
+  do base and extensions match the curriculum and the demands seen in real
+  Abitur papers where applicable (scope and level); are the prerequisites
+  sufficient and is Mathematics in time for
   Physics (graph); are opening, material and closing task complete and is the
   task tried on sample answers (unit); has a human accepted it didactically
   (acceptance); have real learners gone through it (trial); does the path
@@ -1901,12 +1941,8 @@ planning of the Personal Curriculum ("Wahlblöcke oder Aspekte").
   selection within a group, the declaration of the blocks Land by Land, and
   SkillPilot's own extensions (incline and friction in E.2 with the mixed
   Grundkurs exam `22561c66`, the measurement tasks in E.1).
-- **Note for later (Product Owner, about 07:10 CET; a reminder, not a work
-  order).** The curriculum has two norms: the official curricula, and the
-  Abitur exams that were actually held, because they show the scope and the
-  level those exams require in practice. To be taken up when the base of an
-  upper stage is cut, when the source tracing gets a second kind of witness,
-  and when the level of closing tasks is set.
+- **Abitur as a second source.** The Product Owner's earlier reminder is
+  now covered by the decision of 12 December 2026 on real Abitur examinations.
 
 ## Product decisions of 26 November 2026
 

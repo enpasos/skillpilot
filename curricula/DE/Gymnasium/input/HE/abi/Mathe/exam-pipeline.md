@@ -18,7 +18,6 @@ Everything in `abi/Mathe/` is derived build and QA infrastructure:
 How the pipeline works:
 
 1. Update the curriculum goals and `examData` in the curriculum JSON.
-2. Mark the four release anchors in the curriculum with `release.examYear`, `release.kind`, `release.courseLevel`, and `release.status`.
 2. Mark the two offer release anchors in the curriculum with `release.examYear`, `release.kind`, `release.courseLevel`, and `release.status`.
 3. Rebuild derived artifacts from the curriculum.
 4. Validate structure, coverage, and review status against the curriculum-derived release anchors.
@@ -38,6 +37,7 @@ Interpretation:
 - The master sets are not modeled as a second `contains` tree in the curriculum. They are derived by course level from the released offer tasks plus the phase and process practice clusters.
 - `draftReady` means the derived structure and declared coverage pass.
 - `releaseReady` additionally requires completed manual review fields in `task_bank.json`.
+- Before presenting an offer as an Abitur simulation, [compare the delivered paper with real exams](../../../../../../../docs/production-pipelines/exam-example.md#sec-pp-exam-standard). The validator cannot establish equivalent demand, workload or marking across every permitted selection.
 
 Important boundary:
 

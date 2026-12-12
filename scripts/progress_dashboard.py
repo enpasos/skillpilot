@@ -1,15 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Local dashboard for the canonical mathematics and physics learning flow.
+"""Local product dashboard. Only Git revisions of main contribute to progress.
 
-Run python3 scripts/progress_dashboard.py to serve http://127.0.0.1:8770. The Vite Workbench
-serves the same page at /__progress-dashboard/ using --json --working-tree. Use --once for an offline copy.
-The anonymous fetch uses private refs for main and the implementation PR. CI status comes from
-the public GitHub API by default. Use --github-cli for the same metadata with the local gh login.
-With --no-fetch the comparison stays offline and reads the locally
-tracked branch. No checkout or tracking branch changes.
-Use --working-tree to show local review, method and map evidence alongside both Git snapshots.
-The counting helpers below are shared with unit_review_report and the historical measurements.
+Run python3 scripts/progress_dashboard.py for http://127.0.0.1:8770. The Workbench uses
+the same two pages and atomic snapshots. The optional working-tree comparison and CI
+information belong to the separate learning-flow report at /lernfluss/.
 """
 
 import argparse
@@ -17,6 +12,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from fnmatch import fnmatchcase
 import hashlib
+from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -24,6 +20,8 @@ from pathlib import Path
 import subprocess
 import sys
 import threading
+import traceback
+from urllib.parse import urlsplit
 import time
 from zoneinfo import ZoneInfo
 
@@ -33,6 +31,8 @@ from check_course_formulas import formula_findings, texts  # noqa: E402
 from check_exam_pass_marks import above_achievable_pass_mark  # noqa: E402
 from learning_flow_progress import ci_status, cli_actions, learning_flow, public_actions  # noqa: E402
 
+HOME_PAGE = ROOT / "scripts/config/progress-dashboard-home.html"
+SPRINTS = ROOT / "scripts/config/progress-dashboard-sprints.json"
 PLAN = ROOT / "scripts/config/progress-dashboard-plan.json"
 PAGE = ROOT / "scripts/config/progress-dashboard.html"
 OUTPUT = ROOT / "tmp/progress-dashboard"
@@ -903,21 +903,39 @@ def measure(commit, plan, objects, cache, rules):
     return {"counts": counts, "rules": carried}
 
 
+def measurement_key(plan):
+    """Only inputs to measure() invalidate historical counts, never layout, ETA or sprints."""
+    source = Path(__file__).read_bytes()
+    counting = source[source.index(b"\nGYMNASIUM ="):source.index(b"\ndef measurement_key(")]
+    helpers = [(ROOT / "scripts" / name).read_bytes() for name in (
+        "check_course_formulas.py", "check_exam_pass_marks.py")]
+    counted = [plan["subjects"], *(plan.get(name) for name in (*RULES, "findings"))]
+    return hashlib.sha256(counting + b"".join(helpers) + json.dumps(counted, sort_keys=True).encode()).hexdigest()
+
+
+def main_commits(head, since):
+    """Keep merge titles and timestamps separate from counts, even on a cache hit."""
+    fields = git("log", "--first-parent", "-z", "--format=%H%x00%ct%x00%P%x00%s%x00%b",
+                 f"--since={since}T00:00:00+01:00", head).decode().split("\0")
+    result = []
+    for i in range(0, len(fields) - 1, 5):
+        sha, stamp, parents, subject, body = fields[i:i + 5]
+        merge = len(parents.split()) > 1
+        title = body.strip().splitlines()[0] if merge and body.strip() else subject
+        result.append({"sha": sha, "time": int(stamp), "merge": merge, "title": title})
+    return result[::-1]
+
+
 def history(plan, head, log=print):
-    """Count every merge of main since the plan's start; only new commits and changed subjects cost time."""
+    """Count first-parent commits, recomputing only changed subjects."""
     OUTPUT.mkdir(parents=True, exist_ok=True)
     store = OUTPUT / "measurements.json"
-    # Counts of older rules or of other subjects must not mix with the present ones.
-    code = b"".join((ROOT / "scripts" / name).read_bytes() for name in (
-        "progress_dashboard.py", "check_course_formulas.py", "check_exam_pass_marks.py"))
-    counted = [plan["subjects"], *(plan.get(name) for name in (*RULES, "findings"))]
-    rules = hashlib.sha256(code + json.dumps(counted, sort_keys=True).encode()).hexdigest()
+    rules = measurement_key(plan)
     saved = json.loads(store.read_text()) if store.exists() else {}
     if saved.get("rules") != rules:
         saved = {"rules": rules, "cache": {}, "commits": {}}
-    lines = git("log", "--first-parent", "--format=%H %ct %s", f"--since={plan['historyStart']}T00:00:00+01:00", head)
-    commits = [line.split(" ", 2) for line in lines.decode().splitlines()][::-1]
-    missing = [sha for sha, _, _ in commits if sha not in saved["commits"]]
+    commits = main_commits(head, plan["historyStart"])
+    missing = [c["sha"] for c in commits if c["sha"] not in saved["commits"]]
     if missing:
         objects = Objects()
         try:
@@ -930,7 +948,7 @@ def history(plan, head, log=print):
         temporary = store.with_suffix(".part")
         temporary.write_text(json.dumps(saved, separators=(",", ":")))
         temporary.replace(store)
-    return [{"sha": sha, "time": int(stamp), "title": title, **saved["commits"][sha]} for sha, stamp, title in commits]
+    return [{**c, **saved["commits"][c["sha"]]} for c in commits]
 
 
 # Pace and ETA
@@ -993,6 +1011,10 @@ def expand(log, plan):
             scopes = [scope for pattern in task["scopes"] for scope in ([pattern] if "*" not in pattern else sorted(
                 name for name in known if fnmatchcase(name, pattern) and name.count("/") == pattern.count("/")))
                 if scope not in task.get("except", [])]
+            if task.get("byLand") and scopes:
+                tasks.extend({**task, "id": f"{task['id']}-{scope.split('/')[0]}", "scopes": [scope]}
+                             for scope in scopes)
+                continue
             start = (scopes or task["scopes"])[0] + "/"
             parts = {scope: counts["label"] for scope, counts in known.items()
                      if task.get("split") and scope.startswith(start)}
@@ -1068,7 +1090,43 @@ def steps(points):
     return [p for i, p in enumerate(points) if i in (0, len(points) - 1) or p[1] != points[i - 1][1]]
 
 
-def forecast(log, plan, now):
+def counted_row(task, kind, pairs):
+    """The same numerator and denominator for a forecast and an earlier sprint cutoff."""
+    done = sum(pair[0] for pair in pairs)
+    total = sum(pair[1] for pair in pairs)
+    if total > 0:
+        return {"kind": kind, "done": done, "total": total, "open": total - done,
+                "subject": task["subject"], "scopes": task["scopes"], "task": task["id"]}
+
+
+def prior_counts(log, plan):
+    """Replay the input rows without forecasting again or looking past a historical cutoff."""
+    peaks = {}
+    for entry in log:
+        rows = []
+        for phase in expand([entry], plan):
+            for task in phase["tasks"]:
+                subject = task["subject"]
+                counts = entry["counts"].get(subject, {})
+                for kind in task["kinds"]:
+                    pairs = []
+                    for scope in task["scopes"]:
+                        pair = counts.get(scope, {}).get(kind)
+                        if not pair:
+                            continue
+                        done, total = pair
+                        if total == 0:
+                            key = (subject, scope, kind)
+                            peaks[key] = max(peaks.get(key, 0), -done)
+                            pair = with_baselines([(0, -peaks[key], 0), (entry["time"], done, total)])[-1][1:]
+                        pairs.append(pair)
+                    row = counted_row(task, kind, pairs)
+                    if row:
+                        rows.append(row)
+        yield rows
+
+
+def forecast(log, plan, now, *, include_points=True):
     """Put the open work of every kind in the order of the plan and let each kind run at its own pace."""
     phases = expand(log, plan)
     common, own = paces(log, plan, phases, now)
@@ -1086,15 +1144,16 @@ def forecast(log, plan, now):
             rows = []
             for kind in task["kinds"]:
                 columns = [c for c in (series(log, task["subject"], scope, kind) for scope in task["scopes"]) if c]
-                done, total = sum(c[-1][1] for c in columns), sum(c[-1][2] for c in columns)
-                if total <= 0:
+                row = counted_row(task, kind, [c[-1][1:] for c in columns])
+                if not row:
                     continue
                 # The last seven days count as the pace does: for a kind marked `byOpen`, 9 of 10 and then 10 of 11
                 # is no step, because one is still open.
                 moved = [by_open(c) for c in columns] if plan["kinds"][kind].get("byOpen") else columns
-                row = {"kind": kind, "done": done, "total": total, "open": total - done,
-                       "week": sum(c[-1][1] for c in moved) - sum(done_at(c, now - 7 * DAY) for c in moved),
-                       "points": steps([[e["time"], sum(done_at(c, e["time"]) for c in columns)] for e in log])}
+                row["week"] = sum(c[-1][1] - done_at(c, now - 7 * DAY) for c in moved)
+                row["pace"] = rates[kind]
+                if include_points:
+                    row["points"] = steps([[e["time"], sum(done_at(c, e["time"]) for c in columns)] for e in log])
                 # What a scope leaves out of its total because it does not apply there (`lands/all`: the combinations
                 # of Land and stage that do not hold the subject), as of the latest commit.
                 latest_counts = log[-1]["counts"].get(task["subject"]) or {}
@@ -1134,10 +1193,35 @@ def forecast(log, plan, now):
     return result, common
 
 
-def report(plan, fetched, now=None, worktree=None):
-    main = git("rev-parse", "--verify", REF + "^{commit}").decode().strip()
-    return {"generated": now or time.time(), "fetched": fetched,
-            **learning_flow(plan["learningFlow"], main, git, Objects, worktree)}
+def report(plan, head, now=None):
+    """No working tree or pull request can enter these measurements."""
+    from progress_flow_products import flow_products
+    from progress_products import history_trees, walk
+    from progress_sprint_evidence import attach_checks
+    from progress_sprints import sprints, sunday_report
+
+    log = history(plan, head)
+    if not log:
+        raise ValueError("Keine Messpunkte auf main im gewählten Zeitraum.")
+    now = time.time() if now is None else now
+    phases, _ = forecast(log, plan, now, include_points=False)
+    timeline = history_trees(log, plan, prior_counts(log, plan), phases, flow_products(log, git), now)
+    objects = Objects()
+    try:
+        attach_checks(timeline, objects)
+    finally:
+        objects.close()
+    schedule = sprints(json.loads(SPRINTS.read_text(encoding="utf-8")), timeline, now)
+    root = timeline[-1]["root"]
+    for item in walk(root):
+        for key in ("_share", "_changed", "mean", "reasons", "checks"):
+            item.pop(key, None)
+        item["rows"] = [{k: r[k] for k in ("kind", "label", "group", "done", "total", "open")}
+                        for r in item["rows"]]
+    measured = datetime.fromtimestamp(now, BERLIN)
+    return {"measuredAt": measured.isoformat(timespec="seconds"),
+            "sunday": sunday_report(schedule) if measured.weekday() == 6 else None,
+            "root": root, "sprints": schedule, "refreshing": False, "stale": False}
 
 
 # Delivery
@@ -1174,13 +1258,26 @@ def measure_current(arguments):
         else:
             fetched = fetch(arguments.remote)
     ensure_reference()
-    data = {**report(plan, fetched, worktree=ROOT if arguments.working_tree else None), "previewFetched": refreshed}
+    main = git("rev-parse", "--verify", REF + "^{commit}").decode().strip()
+    home = report(plan, main)
+    home["stale"] = not arguments.no_fetch and not fetched
+    if home["stale"]:
+        home["error"] = "Die Messung verwendet den letzten lokal verfügbaren Stand."
+    save_snapshot("home", home)
+    if home.get("sunday"):
+        output = OUTPUT / f"wochenbericht-{home['measuredAt'][:10]}.txt"
+        output.with_suffix(".part").write_text(home["sunday"] + "\n", encoding="utf-8")
+        output.with_suffix(".part").replace(output)
+    # A slow or unavailable preview must not hold back the product page.
+    data = {"generated": time.time(), "fetched": fetched, "previewFetched": refreshed,
+            **learning_flow(flow, main, git, Objects, ROOT if arguments.working_tree else None)}
     if fetched and arguments.remote == REMOTE:
         actions = cli_actions if arguments.github_cli else public_actions
         data["main"]["ci"] = ci_status(data["main"]["sha"], read=actions)
         if refreshed and data["preview"]:
             data["preview"]["ci"] = ci_status(data["preview"]["sha"], flow["pull"], read=actions)
-    return data
+    save_snapshot("flow", {"data": data, "error": None})
+    return home, data
 
 
 def ensure_reference():
@@ -1190,70 +1287,136 @@ def ensure_reference():
         git("update-ref", REF, git("rev-parse", "origin/main").decode().strip())
 
 
-def page(data):
-    return PAGE.read_text(encoding="utf-8").replace(
-        "/*DATA*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+def page(data, source=HOME_PAGE):
+    return source.read_text(encoding="utf-8").replace(
+        "/*DATA*/null", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
+
+
+def save_snapshot(name, data):
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    temporary = OUTPUT / f"{name}.part"
+    temporary.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    temporary.replace(OUTPUT / f"{name}.json")
+
+
+def snapshot(name, refreshing=False, error=None):
+    try:
+        data = json.loads((OUTPUT / f"{name}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {"root": None} if name == "home" else {"data": None}
+    if name == "home":
+        data["refreshing"] = refreshing
+        data["stale"] = bool(data.get("stale") or error)
+    if error:
+        data["error"] = error
+    return data
+
+
+@contextmanager
+def measurement_lock():
+    """Serialize a Vite refresh, the local server and offline exports across processes."""
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    with (OUTPUT / "measure.lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def refresh(arguments, allow_cached=True):
+    started = time.time()
+    with measurement_lock():
+        # A concurrent worker may just have completed the same measurement.
+        if allow_cached and all((OUTPUT / f"{key}.json").exists()
+                                and (OUTPUT / f"{key}.json").stat().st_mtime >= started
+                                for key in ("home", "flow")):
+            return snapshot("home"), snapshot("flow")["data"]
+        return measure_current(arguments)
 
 
 def serve(arguments):
-    state = {"data": None, "error": None}
+    state = {"running": True, "error": None}
 
-    def refresh():
+    def update():
         while True:
+            state["running"] = True
             try:
-                state["data"], state["error"] = measure_current(arguments), None
-            except (Exception, SystemExit) as error:  # the page keeps its last state and says why it is old
-                state["error"] = f"{type(error).__name__}: {error}"
-                print(state["error"], flush=True)
+                refresh(arguments)
+                state["error"] = None
+            except (Exception, SystemExit):
+                traceback.print_exc()
+                state["error"] = "Aktualisierung fehlgeschlagen. Die letzte Messung bleibt verfügbar."
+            state["running"] = False
             time.sleep(arguments.minutes * 60)
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            if self.path == "/data.json":  # the page asks for it relative to its own address
-                body, kind = json.dumps({"data": state["data"], "error": state["error"]}), "application/json"
-            elif self.path == "/":
-                body, kind = page(state["data"]), "text/html; charset=utf-8"
-            else:
+            path = urlsplit(self.path).path
+            if path == "/lernfluss":
+                self.send_response(302)
+                self.send_header("Location", "/lernfluss/")
+                self.end_headers()
+                return
+            if path not in {"/", "/data.json", "/lernfluss/", "/lernfluss/data.json"}:
                 return self.send_error(404)
-            self.send_response(200)
-            self.send_header("Content-Type", kind)
+            detail = path.startswith("/lernfluss/")
+            data = snapshot("flow" if detail else "home", state["running"], state["error"])
+            is_json = path.endswith(".json")
+            if is_json:
+                body = json.dumps(data, ensure_ascii=False)
+            else:
+                body = page(data.get("data"), PAGE) if detail else page(data)
+            content = body.encode()
+            self.send_response(202 if is_json and not detail and not data.get("root") else 200)
+            self.send_header("Content-Type", ("application/json" if is_json else "text/html") + "; charset=utf-8")
+            self.send_header("Content-Length", str(len(content)))
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
-            self.wfile.write(body.encode())
+            self.wfile.write(content)
 
         def log_message(self, *_):
             pass
 
     server = ThreadingHTTPServer(("127.0.0.1", arguments.port), Handler)
-    threading.Thread(target=refresh, daemon=True).start()
+    threading.Thread(target=update, daemon=True).start()
     print(f"Progress dashboard: http://127.0.0.1:{arguments.port} (stop with Ctrl+C)", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        server.server_close()
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Local mathematics and physics progress dashboard.")
-    parser.add_argument("--once", action="store_true", help="write the page to tmp/progress-dashboard and stop")
-    parser.add_argument("--json", action="store_true", help="measure once and print what the page reads as JSON")
-    parser.add_argument("--working-tree", action="store_true", help="show local comparisons separately")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--once", action="store_true", help="write both pages to tmp/progress-dashboard and stop")
+    parser.add_argument("--refresh", action="store_true", help="update the Workbench snapshots in the background")
+    parser.add_argument("--json", action="store_true", help="print the measured product page as JSON")
+    parser.add_argument("--working-tree", action="store_true", help="include local comparisons in /lernfluss/ only")
     parser.add_argument("--github-cli", action="store_true", help="read CI status with the local gh login")
     parser.add_argument("--no-fetch", action="store_true", help="use the main that is already here")
     parser.add_argument("--port", type=int, default=8770)
-    parser.add_argument("--minutes", type=float, default=5, help="time between two measurements")
+    parser.add_argument("--minutes", type=float, default=5, help="time between measurements")
     parser.add_argument("--remote", default=REMOTE, help="where main is fetched from")
     arguments = parser.parse_args()
-    if not (arguments.once or arguments.json):
+    if hasattr(os, "nice"):
+        os.nice(10)
+    if not (arguments.once or arguments.json or arguments.refresh):
         return serve(arguments)
-    answer, sys.stdout = sys.stdout, sys.stderr  # progress messages must not mix with the data
-    data = measure_current(arguments)
+    answer, sys.stdout = sys.stdout, sys.stderr
+    home, detail = refresh(arguments, allow_cached=arguments.refresh)
     if arguments.json:
-        json.dump({"data": data, "error": None}, answer, ensure_ascii=False)
-        return
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    (OUTPUT / "index.html").write_text(page(data), encoding="utf-8")
-    print(f"Written: {OUTPUT / 'index.html'}", file=answer)
+        json.dump(home, answer, ensure_ascii=False)
+    if arguments.once:
+        (OUTPUT / "lernfluss").mkdir(exist_ok=True)
+        (OUTPUT / "lernfluss/index.html").write_text(page(detail, PAGE), encoding="utf-8")
+        (OUTPUT / "index.html").write_text(page(home), encoding="utf-8")
+        print(f"Written: {OUTPUT / 'index.html'}", file=answer)
 
 
 if __name__ == "__main__":

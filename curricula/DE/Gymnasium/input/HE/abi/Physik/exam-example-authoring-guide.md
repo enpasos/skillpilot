@@ -7,23 +7,24 @@ Erstellung eines vollständigen, eigenständigen Klausurbeispiels für das Lande
 ## Allgemeine Pipeline-Referenz
 
 - Generische Production Pipeline: `docs/production-pipelines/exam-example.md`
-- Zentrale Quellenliste Hessen Oberstufe: `curricula/DE/Gymnasium/input/DE-HE/upper-secondary/references.md`
+- Zentrale Quellenliste Hessen Oberstufe: `curricula/DE/Gymnasium/input/HE/upper-secondary/references.md`
 - Diese Authoring-Guide-Datei konkretisiert die allgemeine Pipeline für das Fach Physik und den Jahrgang 2026.
 
 ## Verbindliche Quellen
 
-- Zentrale PDF-Registry: `curricula/DE/Gymnasium/input/DE-HE/upper-secondary/references.md`
-- Erlassauszug: `curricula/DE/Gymnasium/input/DE-HE/abi/Physik/la26_abiturerlass_physik.txt`
-- Primärquelle: `curricula/DE/Gymnasium/input/DE-HE/abi/la26-abiturerlass.pdf`
-- Stilreferenz (Niveau/Art): `curricula/DE/Gymnasium/input/DE-HE/abi/Physik/input/leifiphysik_abitur_md`
-- Mathe-Referenz für Aufbau/QS: `curricula/DE/Gymnasium/input/DE-HE/abi/Mathe/Klausurbeispiel2026_1`
+- Zentrale PDF-Registry: `curricula/DE/Gymnasium/input/HE/upper-secondary/references.md`
+- Erlassauszug: `curricula/DE/Gymnasium/input/HE/abi/Physik/la26_abiturerlass_physik.txt`
+- Primärquelle: `curricula/DE/Gymnasium/input/HE/abi/la26-abiturerlass.pdf`
+- Ergänzende Aufbereitung für die Suche nach Beispielen bei LEIFIphysik in `curricula/DE/Gymnasium/input/HE/abi/Physik/input/leifiphysik_abitur_md`
+- Mathe-Referenz für Aufbau/QS: `curricula/DE/Gymnasium/input/HE/abi/Mathe/Klausurbeispiel2026_1`
 
 ## Harte Randbedingungen
 
 - Aufgaben müssen die Vorgaben des Erlasses erfüllen (Inhalt, Auswahlmodus, Hilfsmittel, formale Anforderungen).
-- Aufgabenstil soll dem Niveau und der Aufgabenart der LEIFIphysik-Abituraufgaben entsprechen.
+- Für den [Vergleich mit dem Landesabitur](../../../../../../../docs/production-pipelines/exam-example.de.md#sec-pp-exam-standard) tatsächlich gestellte Aufgaben samt Material und möglichst Bewertung heranziehen. Bei Aufbereitungen die Quelle, das Jahr und die Hilfen im Original prüfen. Bayerische Aufgaben und IQB-Poolaufgaben können einzelne Anforderungen belegen. Ihr Einsatz in Hessen braucht einen eigenen Beleg.
+- Für den regulären Bildungsgang in Hessen 2026 jede Dreierwahl aus A bis D prüfen. Nach [Abiturerlass, Abschnitt II und 22.3](https://kultus.hessen.de/sites/kultus.hessen.de/files/2024-06/la26-abiturerlass.pdf#page=86) stehen einschließlich Auswahl 255 Minuten im GK und 300 im LK zur Verfügung. Lesezeit, selbstständige Materialauswertung, Begründungen und Bewertung am Gesamtumfang prüfen. Die Sonderregel für den LK an Schulen für Erwachsene getrennt behandeln.
 - Es dürfen keine Aufgaben oder Teilaufgaben aus `.../leifiphysik_abitur_md` kopiert werden (weder wörtlich noch als nahezu identische Struktur).
-- Alle Formeln und mathematischen Ausdrücke sind durchgängig in LaTeX zu schreiben (inline `$...$`, abgesetzt `$$...$$`), analog zum Stil in `curricula/DE/Gymnasium/input/DE-HE/abi/Mathe/Klausurbeispiel2026_1/Mathe_Hessen_2026_Klausurbeispiel_1.md`.
+- Alle Formeln und mathematischen Ausdrücke sind durchgängig in LaTeX zu schreiben (inline `$...$`, abgesetzt `$$...$$`), analog zum Stil in `curricula/DE/Gymnasium/input/HE/abi/Mathe/Klausurbeispiel2026_1/Mathe_Hessen_2026_Klausurbeispiel_1.md`.
 - Deutsche Umlaute sind im Fließtext als `ä/ö/ü` zu verwenden (statt `ae/oe/ue`), sofern keine technischen Ausnahmen vorliegen.
 - Der Hilfsmittelhinweis im Aufgabentext ist wortlautnah am Erlass zu formulieren (insbesondere die Einschränkung der eingeführten Formelsammlung: „ohne Herleitungen, weitergehende physikalische Erklärungen, Beispielaufgaben“).
 

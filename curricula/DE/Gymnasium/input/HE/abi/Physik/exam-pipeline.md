@@ -37,6 +37,7 @@ Interpretation:
 - The master sets are not modeled as a second `contains` tree in the curriculum. They are derived by course level from the released offer tasks plus the phase practice clusters.
 - `draftReady` means the derived structure and declared coverage pass.
 - `releaseReady` additionally requires completed manual review fields in `task_bank.json`.
+- Before presenting an offer as an Abitur simulation, [compare the delivered paper with real exams](../../../../../../../docs/production-pipelines/exam-example.md#sec-pp-exam-standard). The validator cannot establish equivalent demand, workload or marking across every permitted selection.
 
 Important boundary:
 

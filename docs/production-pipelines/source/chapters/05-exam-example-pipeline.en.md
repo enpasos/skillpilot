@@ -2,6 +2,15 @@
 
 This chapter defines the general, repeatable blueprint for authoring quality-assured draft exam packages from official exam specifications before promoting stabilized packages into the skill graph as `examData` (@ref{sec:pp-skill-graph}).
 
+### What standard does the Abitur set? {#sec:pp-exam-standard}
+
+State rules determine content and exam format. For the same skill across states, aim at the highest demand evidenced in comparable papers, considering basic and elevated levels separately. A simulation follows the full range of tasks in the particular state's Abitur. Use the existing source list, checklist and final review for both comparisons.
+
+1. **Select the reference.** Cite the state, qualification, subject, year, level, task and materials. Account for permitted aids, results supplied by earlier parts and marking. Check that the syllabus and format are still comparable. A pool item alone cannot establish use in a specific state. Identify samples, earlier formats and original SkillPilot work as such.
+2. **Review the final task of a Sek II unit.** Consider the most demanding comparable subtask as a whole, keeping its aids and demands together. Count a shared pool task used in several states as one subject reference. Require the decisive action in a fresh setting and apply the same marking standard. If candidates must select a model, leave that choice to them in the new task. After submission, describe only what the learner independently demonstrated as progress towards the Abitur.
+3. **Compare the entire paper.** An independent reviewer solves the new paper without the answer key under the intended conditions. They compare the work with actual exams, including a paper held back during drafting. For every permitted selection check structure, breadth, command words, use of materials, scaffolding, balance of routine and transfer, time to read, choose and solve, marks, consequential errors and grading. Revise both excessive guidance and unnecessary difficulty.
+4. **Justify release.** Record the reference, expected independent work and verdict against the reviewed version. Insufficient evidence or material discrepancies prevent approval as a simulation of that state's Abitur. Clearly labelled practice remains usable. Grade the full paper according to state rules. Recognition of individual goals requires the separate unit assessment evidence.
+
 ### Directory Layout and Blueprint Schema {#sec:pp-exam-layout}
 
 Subject-level control files reside under `curricula/<...>/abi/<Subject>/` (`exam-example-authoring-guide.md`, `input/references.md`, `*_exam_blueprint*.json`), with one subfolder per example package such as `Klausurbeispiel2026_1/`:
@@ -34,12 +43,12 @@ Temporary similarity or originality reports stay strictly under `tmp/`. The plan
 
 ### Ten-Step Workflow (Step 0 through Step 9) {#sec:pp-exam-steps}
 
-1. **Step 0 (Register sources):** Record decrees, curriculum standards, style corpora, and prior SkillPilot examples in `input/references.md`, cleanly separating binding regulations from style references.
+1. **Step 0 (Register sources)** records current regulations and curricula, actual papers with materials and marking guidance where available, and supplementary style examples separately in the source list.
 2. **Step 1 (Create QA checklist):** Phrase verifiable checks covering metadata, selection rules, topic coverage, cognitive level, originality, permitted aids, and task/solution/scoring consistency (`checkliste.md`).
 3. **Step 2 (Create blueprint):** Plan `GK`/`LK` course variants, task-part rules, proposal matrix, and explicit complementarity/originality relative to earlier examples.
 4. **Step 3 (Draft exam tasks):** Write independent, non-copied tasks with realistic contexts, clean operator wording, consistent units/data, and strictly learner-facing text.
 5. **Step 4 (Draft solution & scoring):** Provide complete per-subtask derivations, transparent `BE` point mapping, explanatory steps, valid alternative approaches, and explicit rounding/tolerance rules. Where recognition of an individual goal is claimed, check whether its essential performance is necessary to pass or can be fully compensated by other points.
-6. **Step 5 (Run final QA):** Record item-by-item checklist verdicts, residual risks, and release status (`draft-ready`, `release candidate`) in `Schritt5_Abschluss_QS.md`.
+6. **Step 5 (Run final QA)** records checklist results including the Abitur comparison (@ref{sec:pp-exam-standard}), residual risks and status (`draft-ready`, `release candidate`) in `Schritt5_Abschluss_QS.md`. After integration, also match the delivered paper and every permitted selection to the reviewed version.
 7. **Step 6 (Capture findings):** Turn review feedback into structured `findings.md` items (ID, source, description, priority, affected files, acceptance criterion, status).
 8. **Step 7 (Process findings):** Log addressed findings, exact edits, rationale, originality/similarity checks, and any follow-up risk in `Schritt7_Finding_Bearbeitung.md`.
 9. **Step 8 (Re-QA after findings):** Document finding-by-finding status deltas (`behoben`, `teilweise behoben`, `offen`), affected checklist categories, and updated release status in `Schritt8_ReQS.md`.
