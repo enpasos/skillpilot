@@ -36,4 +36,6 @@ app/node_modules/.bin/tsx curricula/DE/Gymnasium/quality/learning-units/math-phy
 
 Der [Backend-Test](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsAssessmentRevisionIntegrationTest.java) legt einen erreichten Vorlauf an. Er wechselt nach dem Start die Sprache, prüft die Ablehnung der vier angegebenen Punktzahlen und unterscheidet beim Import ältere von aktuellen Belegen. Im lokalen Lauf bestanden alle 49 Fälle dieser Testklasse. Zwölf Fälle betreffen die vier hier beschriebenen Prüfungen. Acht davon prüfen die Fortsetzung mit Sprachwechsel und AutoPilot an und aus, vier den doppelten Import.
 
+Bei der Induktionsaufgabe `82feb329` passt die frühere Fassung aus dem V9-Register nicht mehr. Die [aktuelle Qualitätsübersicht](../../../../../../docs/qa-ci/status/curriculum-quality-status.de.md) zählt daher in Physik 77 statt 78 übertragene Prüfungen. Die frühere Fachprüfung bleibt nachvollziehbar. Die maschinelle Qualitätsstufe M7 für 498 Physikziele sagt nichts darüber aus, wie gut Lernende die geänderten Aufgaben lösen.
+
 Der Coach bewertet die freie Antwort. Das Backend prüft die übermittelte Punktzahl. Die zuverlässige Bewertung einer freien Erklärung, die Durchführung des Experiments und der Lernweg im offenen Kurs bleiben Gegenstand einer Erprobung.
