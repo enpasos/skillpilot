@@ -207,6 +207,7 @@ function render() {
   const arrowInfo = boards?.groups?.length ? `<label class="picker">Rückpfeile untersuchen
     <select id="region"><option value="">Alle Sichten · ${boards.backflows}</option>
     ${places.map(([id,name])=>`<option value="${id}">${name} · ${boards.byRegion[id] ?? 0}</option>`).join('')}</select></label>
+    <p id="region-comparison" class="small" hidden></p>
     <p id="arrow-total" aria-live="polite"></p>
     <div class="table-wrap" tabindex="0" aria-label="Rückpfeile nach Häufigkeit">
     <table id="arrow-table"><thead><tr><th>Anzahl</th><th>Welches Ziel braucht eine später eingeordnete Voraussetzung?</th></tr></thead>
@@ -340,7 +341,11 @@ function render() {
       const count = item => region.value ? item.counts[region.value] || 0 : item.total
       const items = boards.groups.filter(count).sort((a,b)=>count(b)-count(a))
       const total = items.reduce((sum,item)=>sum+count(item),0)
-      $('arrow-total').textContent = total + ' Rückpfeile · ' + items.length + ' verschiedene Kombinationen von Zielpaaren'
+      const comparison = $('region-comparison')
+      comparison.hidden = !region.value || measured.length < 2
+      comparison.textContent = comparison.hidden ? '' : measured.map(([b,name])=>
+        name + ' ' + (b.byRegion[region.value] ?? '–')).join(' · ')
+      $('arrow-total').textContent = basis + ' · ' + total + ' Rückpfeile · ' + items.length + ' verschiedene Kombinationen von Zielpaaren'
       const list = $('arrow-list')
       list.replaceChildren()
       for (const item of items) {
