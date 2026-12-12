@@ -26,16 +26,22 @@ public final class LearningPlanCompletionProjection {
     public Set<String> waivedGoals(LearningPlanCompletionContext context, Set<String> obligations,
             Function<Set<String>, Map<String, Double>> masterySnapshot,
             Map<String, CompletionEvaluation.WaiverReason> planningCredits) {
+        return waivedGoalsWithCards(context, obligations, ids -> new CompletionInputs(masterySnapshot.apply(ids)), planningCredits);
+    }
+
+    public Set<String> waivedGoalsWithCards(LearningPlanCompletionContext context, Set<String> obligations,
+            Function<Set<String>, CompletionInputs> read, Map<String, CompletionEvaluation.WaiverReason> planningCredits) {
         if (context == null || obligations.isEmpty()
                 || context.semantics() == LearningPlanCompletionContext.Semantics.REVIEWED_RULES
                         && context.reviewedProfiles().isEmpty()) return Set.of();
         CompiledCompletionGraph graph = compiled(context, obligations);
-        Map<String, Double> mastery = java.util.Objects.requireNonNull(
-                masterySnapshot.apply(graph.contextGoalIds()), "Plan completion mastery is unavailable");
+        CompletionInputs inputs = read.apply(graph.contextGoalIds());
+        Map<String, Double> mastery = java.util.Objects.requireNonNull(inputs.mastery(), "Plan completion mastery is unavailable");
         Set<String> mastered = new TreeSet<>();
         mastery.forEach((id, value) -> { if (Mastery.isMastered(value)) mastered.add(id); });
         CompletionEvaluation evaluation = graph instanceof CompiledAutomaticCompletion automatic
-                ? evaluator.evaluateAutomatic(automatic, mastered) : evaluator.evaluateGraph(graph, mastered);
+                ? evaluator.evaluateAutomaticGraph(automatic, mastered, inputs.cardDemand(planningCredits.keySet()))
+                : evaluator.evaluateGraph(graph, mastered);
         if (context.semantics() == LearningPlanCompletionContext.Semantics.AUTOMATIC) {
             evaluation = evaluation.withPlanningCredits(planningCredits, graph.contextGoalIds(),
                     graph.targetGoalIds(), graph.protectedGoalIds());

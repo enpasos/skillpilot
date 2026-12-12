@@ -86,6 +86,22 @@ there);
 Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
+## Applying the decision of 12 December 2026 to cards
+
+Check the precise skill the card asks for against both the course topics
+and the work learners need to do. A course tag or the absence of the exact
+wording in the syllabus cannot settle this. Where a card belongs, secure
+the prerequisites by first use. Where it lies outside both, exclude it
+from the course's offer and count. A change of course keeps the identity,
+schedule and verified results of the card.
+
+The [first reviewed case](curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-v1/cards.md)
+is the polygon of the roots of unity. Solving individual complex equations
+does not establish the general construction. The GK with this deck counts
+seven cards. The LK counts eight and the eighth waits for its origin.
+This decision refines the default release rule below. It gives no credit
+for an omitted card or its origin.
+
 ## Product decision of 9 December 2026: the extremum criterion with the second derivative has its own goal
 
 The Product Owner reported a gross error in Hessian G9 E.3: no goal text of
@@ -1336,8 +1352,9 @@ for the check without prior practice.
 - **Removal.** A card passed in Verified Recall leaves the box for good and
   never becomes due again. The coach proposes the check only once the cards
   were known on at least two days.
-- **Deck goal.** It stays, and stays derived: it is mastered when all cards of
-  the deck are verified.
+- **Deck goal.** Its status is derived from the verified results of all cards
+  that count in the learner's current scope. Review course membership before
+  applying release, as decided on 12 December 2026.
 - **Coach chat.** The backend supplies the number of due cards of the context
   and sets the card step itself: at start or resume and at every goal boundary
   before the next goal. Without Autopilot it is the first option offered. Card
@@ -5534,8 +5551,14 @@ Interpretation:
   twelve-scope semantic audit remains diagnostic, with failure on missing
   M6 ledgers as well; it is not an M7 promotion check.
 * Do not turn a review queue green by bulk-writing `no_memory_needed`; each decision must be made from the current goal semantics.
-* Card box (Product Owner decision of 23 November 2026, see the opening
-  decision on card memorization). A card is *released* when every one of its
+* Card box (23 November 2026, with the scope clarification of 12 December
+  2026). Determine course membership before release. Check the intended
+  independent work and the later steps that need it. Provide the necessary
+  preparation by first use. A goal tagged only for the other course is a
+  reason to check, never sufficient evidence to exclude a card. See the
+  [roots of unity decision](curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-v1/cards.md).
+  An excluded card is neither counted nor offered. Its stored state survives.
+  A card included in the course is *released* when every one of its
   understanding goals that counts for the learner is passed. Counted goals are
   the learner-facing target goals of the learner's current projection;
   prerequisite-only entries do not count. Passed means the learner's own stored
@@ -5548,6 +5571,14 @@ Interpretation:
   A locked or removed card is never due, never delivered in a practice batch
   and cannot be rated. Release is derived on read from mastery and credits;
   passing a goal writes nothing for its cards.
+* A pending, counted card in a required deck can still need a goal after
+  an exam pass. Keep that goal and its necessary preparation reachable in
+  ordinary study. A waiver for lack of remaining exam demand does not
+  release a card. Use the same card state for the coach and dated plans.
+  If a strict focus has nothing to start and a card needs a goal outside
+  it, offer a broader focus in chat and keep the current focus incomplete.
+  A passed recall contributes no further demand. The separate assessment
+  route of a unit keeps its own completion contract.
 * The understanding goals of a card are its `originGoalIds` (§13). Backend,
   Cockpit and scripts read the field first and the card tag `goal:<id>` only as
   a fallback for decks that do not carry the field.
@@ -7173,7 +7204,7 @@ provider policy and product review explicitly permit it.
 - **Deployment:** `npm --prefix app run deploy:assets` (part of `prepare:runtime-assets` and therefore of `npm --prefix app run build`) copies the registered canonical decks to `app/public/data/` and `backend/src/main/resources/static/data/`. A new canonical deck must be registered in `scripts/deploy_curriculum_decks.ts`; that script covers only the canonical Gymnasium deck directory.
 - **Development:** Edit the source deck and rerun the deployment step; never edit the deployed copies.
 - **Source format 2 (23 November 2026):** A canonical Gymnasium source deck carries `schemaVersion: 2`, and every card names its understanding goals in `originGoalIds`. The contract is `contracts/memory-deck/v2/`; `python3 scripts/validate_schemas.py` validates every deck against it. `npm --prefix app run sync:memory-deck-origins` writes the field from the kept records of the active card-review ledgers, and `check:memory-deck-origins` verifies it. The memory-card review check fails when a card's field differs from its kept record. Never write an understanding goal into a deck by hand that the ledger does not hold.
-- **Card tags `goal:<id>`:** They remain on the Physics and Chemistry cards as a checked mirror of `originGoalIds`, because removing them changes the card fingerprints of the review ledgers. The field is authoritative; a tag that does not mirror it fails the review check. Removing the tags is an open point of issue #192.
+- **Card tags `goal:<id>`** remain on Physics and Chemistry cards and mirror the eight Mathematics cards on complex numbers in both languages. The field `originGoalIds` is authoritative. A tag that does not mirror it fails the review check. Changing the tags changes review fingerprints. Removing the tags is an open point of issue #192.
 - **Packages:** The closed package deck schema (`contracts/curriculum-package/v1/card-deck.schema.json`) has no such field. The release-model compiler drops `schemaVersion` and `originGoalIds` on purpose, so published package contents stay byte-identical; a package carries the reviewed relation in `lanes.memoryCards.activeCardDecisions`. The ordinary subject export keeps the field.
 
 ---

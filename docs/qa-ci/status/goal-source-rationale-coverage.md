@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `app/public/data/goal-source-rationales-math-public.json`
 
-Generated: 2026-12-12T00:02:51.325Z
+Generated: 2026-12-12T06:21:43.636Z
 
 Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung schon skaliert. Er ist ein Status- und Arbeitslisten-Artefakt: offene Eintraege blockieren die Runtime nicht, machen aber sichtbar, welche Ziel- und Relationstexte noch aufgebaut werden muessen.
 
@@ -16,34 +16,34 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 
 | Metric | Value |
 | --- | --- |
-| Alle Mathematik-Ziele | 1319 |
-| Atomare Blattleernziele | 1041 |
-| Davon relevant fuer Quellenbegruendung | 812 |
-| Memory-/Nicht-Content-Blattziele | 229 |
+| Alle Mathematik-Ziele | 1323 |
+| Atomare Blattleernziele | 1045 |
+| Davon relevant fuer Quellenbegruendung | 814 |
+| Memory-/Nicht-Content-Blattziele | 231 |
 | Clusterziele | 278 |
-| Runtime-Quellenbegruendungen | 757 |
-| Runtime-Ziele mit klassischem Quellenweg | 757 |
-| Runtime-Ziele mit MEM/FWU-konsistenter Route | 261 |
-| Relevante Blattziele mit klassischem Quellenweg | 757/812 (93.2%) |
-| Relevante Blattziele mit MEM/FWU-konsistenter Route | 261/812 (32.1%) |
+| Runtime-Quellenbegruendungen | 759 |
+| Runtime-Ziele mit klassischem Quellenweg | 759 |
+| Runtime-Ziele mit MEM/FWU-konsistenter Route | 265 |
+| Relevante Blattziele mit klassischem Quellenweg | 759/814 (93.2%) |
+| Relevante Blattziele mit MEM/FWU-konsistenter Route | 265/814 (32.6%) |
 | Relevante Blattziele ohne Runtime-Quellenbegruendung | 55 |
 | Relevante Blattziele mit Runtime-Classic-Gap | 0 |
 | Cluster mit direkter Runtime-Quellenbegruendung | 0/278 |
 | Cluster ohne direkte Runtime-Quellenbegruendung | 278 |
-| contains-Relationen mit Begruendungstext | 0/1453 |
-| requires-Relationen mit Begruendungstext | 0/1602 |
+| contains-Relationen mit Begruendungstext | 0/1457 |
+| requires-Relationen mit Begruendungstext | 0/1615 |
 
 ## Interpretation
 
 - Die Runtime-Datei enthaelt aktuell direkte Quellenbegruendungen fuer alle bereits klassisch belegten relevanten Mathematik-Blattziele. Sie deckt Zielknoten ab, aber noch keine `requires`- oder `contains`-Relationstexte.
-- Die 757 Runtime-Eintraege sind der online ausgelieferte, gap-freie Ausschnitt. Die fehlenden relevanten Blattziele bleiben als nicht-blockierende Arbeitsliste im All-Relevant-Report sichtbar.
+- Die 759 Runtime-Eintraege sind der online ausgelieferte, gap-freie Ausschnitt. Die fehlenden relevanten Blattziele bleiben als nicht-blockierende Arbeitsliste im All-Relevant-Report sichtbar.
 - MEM/FWU-SPARQL ist nur dort als konsistent gezaehlt, wo der klassische Quellenweg bereits auf einen passenden MEM-Erwartungstext gematcht werden konnte.
 
 ## Gaps By Phase
 
 | Bucket | Relevant leaves | Classic | MEM consistent | Missing |
 | --- | --- | --- | --- | --- |
-| Q4 | 162 | 123 (75.9%) | 39 (24.1%) | 39 |
+| Q4 | 164 | 125 (76.2%) | 43 (26.2%) | 39 |
 | E | 97 | 89 (91.8%) | 27 (27.8%) | 8 |
 | Q3 | 76 | 73 (96.1%) | 19 (25.0%) | 3 |
 | J9 | 54 | 51 (94.4%) | 23 (42.6%) | 3 |
@@ -60,7 +60,7 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 
 | Bucket | Relevant leaves | Classic | MEM consistent | Missing |
 | --- | --- | --- | --- | --- |
-| unknown | 383 | 336 (87.7%) | 75 (19.6%) | 47 |
+| unknown | 385 | 338 (87.8%) | 79 (20.5%) | 47 |
 | Analysis | 133 | 128 (96.2%) | 51 (38.3%) | 5 |
 | Mathematik | 4 | 2 (50.0%) | 0 (0.0%) | 2 |
 | Stochastics | 2 | 1 (50.0%) | 1 (50.0%) | 1 |
@@ -226,7 +226,7 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Ähnlichkeitsbeziehungen ebener Figuren untersuchen (canonical_math_q2_analyze_plane_figures_area_congruence_similarity_similarity) | Q2 | LinearAlgebra | CANONICAL.MATH.SEK2.Q2.2.ANALYZE_PLANE_FIGURES_AREA_CONGRUENCE_SIMILARITY.SIMILARITY | Mathematik > Analytische Geometrie, lineare Algebra und vertiefte Analysis > Raum, Matrizen und lineare Modelle (Sek II) > Punkte, Vektoren und Bewegungen im Raum > Körper und Figuren im Raum charakterisieren > Eigenschaften ebener Figuren für Flächenberechnungen untersuchen > Ähnlichkeitsbeziehungen ebener Figuren untersuchen |
 | Eigenschaften ebener Figuren für Flächenberechnungen nutzen (canonical_math_q2_analyze_plane_figures_area_congruence_similarity_area_properties) | Q2 | LinearAlgebra | CANONICAL.MATH.SEK2.Q2.2.ANALYZE_PLANE_FIGURES_AREA_CONGRUENCE_SIMILARITY.AREA_PROPERTIES | Mathematik > Analytische Geometrie, lineare Algebra und vertiefte Analysis > Raum, Matrizen und lineare Modelle (Sek II) > Punkte, Vektoren und Bewegungen im Raum > Körper und Figuren im Raum charakterisieren > Eigenschaften ebener Figuren für Flächenberechnungen untersuchen > Eigenschaften ebener Figuren für Flächenberechnungen nutzen |
 
-Weitere 416 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 414 Eintraege stehen in der JSON-Begleitdatei.
 
 ## Cluster Direct Rationale Pending
 
@@ -299,5 +299,5 @@ Weitere 218 Eintraege stehen in der JSON-Begleitdatei.
 
 - Landscape: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 - Runtime index: `app/public/data/goal-source-rationales-math-public.json`
-- Runtime index generated: 2026-12-12T00:02:12.818Z
+- Runtime index generated: 2026-12-12T06:21:28.134Z
 

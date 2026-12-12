@@ -39,8 +39,8 @@ const landscapes = [{
   idNamespace: 'DE-GYM-CANONICAL-MATH',
   framework: 'canonical-gymnasium-math',
   // The four curricular goals of the planar vector ladder raise the reviewed total from 807 to 811,
-  // the second-derivative extremum criterion of extremum package 1 to 812.
-  curricularAtomicCount: 812,
+  // the second-derivative extremum criterion to 812 and the two complex-number goals to 814.
+  curricularAtomicCount: 814,
   units: [{
     id: 'math-dot-product-projection',
     revision: '2026-11-13-v2',

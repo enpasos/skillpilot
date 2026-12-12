@@ -289,7 +289,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         assertHistoricalHessianResume(offered, today);
     }
 
-    /** The goals the Q4 cut and AO moved out of (key) and into (value) a fresh selection of the captured focus. */
+    /** Differences between a captured Q4 block and a fresh selection of the same focus. */
     private static Map.Entry<List<String>, List<String>> mathQ4MovedGoals(String stage, String course, String section) {
         var toQ43 = course.equals("GK") ? List.of("8e18154d-41d6-592e-ba98-537edad338e8") : List.of(
                 "8e18154d-41d6-592e-ba98-537edad338e8", "a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0", "e105bad8-b4e5-53fc-b02e-604f1df5b503");
@@ -305,6 +305,13 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         String focus = section.substring(section.indexOf('/') + 1);
         var out = new java.util.ArrayList<String>();
         var in = new java.util.ArrayList<String>();
+        // A fresh Q4.3 selection includes reading coordinates, translating points and
+        // the independent translation task. The historical block retains its original IDs.
+        if (focus.equals("q4") || focus.equals("he-upper-4-q4-3")) {
+            in.add("b2fab23f-4b80-5f94-97a8-4e821a1bb642");
+            in.add("f198e1c7-2c58-4c41-a444-7b3b4040b07e");
+            in.add("0908a10d-9b8c-4c09-8e8f-04e236bd2af8");
+        }
         switch (focus) {
             case "he-upper-4-q4-2" -> { out.addAll(toQ43); out.addAll(tasksToQ43); }
             case "he-upper-4-q4-3" -> {

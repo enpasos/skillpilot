@@ -327,6 +327,7 @@ export function FlashcardDrill({
                 const allGoalCards = countedDeckCards(selectPracticeCards(data.cards, filterTags), excludedCardIds)
                 setMasteryCards(allGoalCards)
                 data.cards = selectPracticeCards(allGoalCards, undefined, scopeGoalIds)
+                setError(null)
                 setVocabData(data)
 
                 const now = Date.now()

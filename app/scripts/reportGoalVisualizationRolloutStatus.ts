@@ -320,7 +320,8 @@ export function hasCurrentExactByteAiQaEvidence(
   if (!/^sha256:[0-9a-f]{64}$/u.test(record.assetSha256)
     || record.aiApprovedAssetSha256 !== record.assetSha256) return false
 
-  const urlParts = linked.url.match(/^\/assets\/goal-visualizations\/([a-z0-9-]+)\/([0-9a-f-]+)\/([0-9a-f-]+\.(?:png|jpe?g|webp))$/iu)
+  // A corrected drawing can have a dated edition beside the retained original.
+  const urlParts = linked.url.match(/^\/assets\/goal-visualizations\/([a-z0-9-]+)\/([0-9a-f-]+)\/([0-9a-f-]+(?:\.[a-z][a-z0-9]*-\d{8})?\.(?:png|jpe?g|webp))$/iu)
   if (!urlParts || urlParts[1] !== subject || urlParts[2] !== linked.goalId) return false
   const [, , , fileName] = urlParts
   if (!fileName.startsWith(`${linked.goalId}.`)) return false

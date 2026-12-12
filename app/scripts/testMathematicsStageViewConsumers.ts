@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { PROVISIONAL_STAGE_PLAN_UNITS } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
-import type { CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
+import { prepareLandscapeEntries } from '../src/hooks/useLandscapes'
+import { applyCompositionViewProjection } from '../src/utils/compositionViewRuntime'
+import { collectCompositionProjectionRoleGoalIds, type CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 
 const root = resolve(import.meta.dirname, '../..')
 const directory = resolve(root, process.argv[2] ?? 'curricula/DE/Gymnasium/composition-views/mathematik')
@@ -19,17 +21,83 @@ const checkStage = (node: { id: string; label: string }) => {
 // invisible to schema validation and caused complete Sek-II contents to sit
 // outside the shared stage board while backend S/L stayed correct.
 assert.throws(() => checkStage({ id: 'sek2', label: 'Sekundarstufe II' }), /does not recognize/)
+// The explicit preparation must override even a broad target subtree. Exercise
+// both the role resolver and the actual projection that removes target children.
+const coordinates = 'b2fab23f-4b80-5f94-97a8-4e821a1bb642'
+const addition = '22b66c1e-50b1-505f-a388-c39131a4e1c3'
+const translation = 'f198e1c7-2c58-4c41-a444-7b3b4040b07e'
+const vector = '94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6'
+const translationViews = new Set(['by-lk', 'by-sekii-lk', ...['gk', 'lk'].flatMap(course =>
+  [`he-${course}`, `he-${course}-g8`, `he-${course}-g9`, `he-sekii-${course}`])].map(id => `de-${id}.view.json`))
+const catalog = JSON.parse(readFileSync(resolve(root,
+  'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), 'utf8'))
+const entries = prepareLandscapeEntries([catalog])
+const byId = new Map(entries[0].goals.map(goal => [goal.id, goal]))
+// The old complex-number task still examines multiplication by i. Neither
+// its prerequisite closure nor its explicit assessment claims include translation.
+const task = byId.get('a8525adc-fad3-53f5-953f-213bd37b09e8')!
+const dependencies = new Set(task.requires)
+for (const id of dependencies) {
+  const goal = byId.get(id)!
+  for (const next of [...goal.contains, ...goal.requires]) dependencies.add(next)
+}
+assert(!dependencies.has(translation))
+assert(!task.examData!.coveredGoalIds?.includes(translation))
+assert.deepEqual(new Set(byId.get(translation)!.requires), new Set([addition, vector]))
+let preparations = 0
 let stages = 0
 const files = readdirSync(directory).filter(name => name.endsWith('.view.json'))
 assert.equal(files.length, 100)
 for (const filename of files) {
   const view = JSON.parse(readFileSync(resolve(directory, filename), 'utf8'))
+  const leafOrder: string[] = []
   const visit = (nodes: CompositionViewNode[]) => nodes.forEach(node => {
-    if (node.kind !== 'structure') return
+    if (node.kind !== 'structure') {
+      if (node.kind !== 'landscapeEntry') leafOrder.push(node.goalId)
+      return
+    }
     checkStage(node)
     if (/^Sekundarstufe II?\b/u.test(node.label)) stages += 1
     visit(node.children)
   })
   visit(view.rootNodes)
+  const roles = collectCompositionProjectionRoleGoalIds(view.rootNodes, byId)
+  const needed = roles.targetGoalIds.has(addition)
+  assert.equal(roles.targetGoalIds.has(coordinates), false, filename)
+  assert.equal(roles.prerequisiteOnlyGoalIds.has(coordinates), needed, filename)
+  const [projected] = applyCompositionViewProjection(entries, view)
+  const places = projected.compositionPreparationPlacements?.filter(p => p.goalId === coordinates) ?? []
+  assert.equal(places.length, Number(needed), filename)
+  const included = translationViews.delete(filename)
+  assert.equal(roles.targetGoalIds.has(translation), included, filename)
+  assert(!projected.compositionPreparationPlacements?.some(p => p.goalId === translation), filename)
+  // Follow only connected children. Unattached canonical goals remain in the
+  // lookup table even when the learner has no such goal in this view.
+  const projectedById = new Map(projected.goals.map(goal => [goal.id, goal]))
+  const reachable = new Set(projected.goals.filter(g => g.tags?.includes('root')).map(g => g.id))
+  for (const id of reachable) {
+    const children = projectedById.get(id)!.contains
+    if (children.includes(translation)) {
+      assert.equal(children[children.indexOf(translation) - 1], addition, filename)
+    }
+    for (const child of children) reachable.add(child)
+  }
+  assert.equal(reachable.has(translation), included, filename)
+  if (included) {
+    assert.equal(view.scope.jurisdiction, filename.startsWith('de-he-') ? 'DE-HE' : 'DE-BY', filename)
+    if (view.scope.jurisdiction === 'DE-BY') assert.equal(view.scope.courseProfile, 'LK', filename)
+    assert.equal(leafOrder.filter(id => id === translation).length, 1, filename)
+    assert(leafOrder.includes(vector) && leafOrder.indexOf(vector) < leafOrder.indexOf(coordinates), filename)
+    assert(leafOrder.indexOf(coordinates) < leafOrder.indexOf(addition), filename)
+    assert.equal(leafOrder.indexOf(translation), leafOrder.indexOf(addition) + 1, filename)
+    assert(roles.targetGoalIds.has(vector)
+      || projected.compositionPreparationPlacements?.some(p => p.goalId === vector), filename)
+  }
+  if (needed) {
+    preparations++
+    assert(!projected.goals.some(goal => goal.contains.includes(coordinates)), filename)
+  }
 }
+assert.equal(preparations, 70)
+assert.deepEqual([...translationViews], [])
 console.log(`Mathematics source/consumer stage identity: ${files.length} views, ${stages} stage wrappers PASS`)

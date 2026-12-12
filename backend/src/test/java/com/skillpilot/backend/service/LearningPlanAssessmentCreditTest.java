@@ -87,7 +87,7 @@ class LearningPlanAssessmentCreditTest {
             return obligations.contains("a") || obligations.contains("b") ? context : null;
         });
         when(learners.resolveLearningPlanCompletionMastery(eq(ID), any(), any()))
-                .thenAnswer(inv -> inv.getArgument(1));
+                .thenAnswer(inv -> new com.skillpilot.backend.completion.CompletionInputs(inv.getArgument(1)));
         when(learners.isLearningPlanCompatible(eq(ID), any(), anyString(), any())).thenReturn(true);
         when(learners.resolveLearningPlanGoalIds(eq(ID), anyString(), any()))
                 .thenAnswer(inv -> inv.getArgument(2));

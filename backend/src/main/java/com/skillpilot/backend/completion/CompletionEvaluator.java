@@ -17,10 +17,11 @@ public final class CompletionEvaluator {
      * but only into goals outside the coverage: a covered goal is demanded exactly as without the rule.
      */
     public CompletionEvaluation evaluateAutomatic(CompiledAutomaticCompletion graph, Set<String> mastery) {
-        return evaluateAutomaticGraph(graph, mastery);
+        return evaluateAutomaticGraph(graph, mastery, Map.of());
     }
 
-    private CompletionEvaluation evaluateAutomaticGraph(CompiledCompletionGraph graph, Set<String> mastery) {
+    CompletionEvaluation evaluateAutomaticGraph(CompiledCompletionGraph graph, Set<String> mastery,
+            Map<String, Set<String>> pendingCardOrigins) {
         Objects.requireNonNull(graph, "graph");
         Objects.requireNonNull(mastery, "mastery");
         boolean[] mastered = new boolean[graph.size()];
@@ -50,6 +51,25 @@ public final class CompletionEvaluator {
             }
         }
         propagate(graph, pending, needed, blockingObligation, graph.ownDemand().coveredGoalIds(), ownDemand);
+
+        // A card can still be locked when a passed assessment discharged its origin.
+        // Leave the two preceding passes intact, including a regular target's entitlement
+        // to use waived prerequisites. The open deck remains the reason for this demand.
+        if (!pendingCardOrigins.isEmpty()) {
+            for (int consumer = 0; consumer < graph.size(); consumer++) {
+                String deck = graph.goalIds().get(consumer);
+                var origins = pendingCardOrigins.get(deck);
+                if (origins == null || mastered[consumer] || !graph.protectedGoalIds().contains(deck)) continue;
+                for (String id : origins) {
+                    int origin = graph.index(id);
+                    if (origin < 0 || mastered[origin] || needed[origin]) continue;
+                    needed[origin] = true;
+                    blockingObligation[origin] = consumer;
+                    pending.addLast(origin);
+                }
+            }
+            propagate(graph, pending, needed, blockingObligation, null, null);
+        }
 
         Set<String> masteredIds = new LinkedHashSet<>();
         Set<String> waivedIds = new LinkedHashSet<>();
@@ -101,8 +121,13 @@ public final class CompletionEvaluator {
     }
 
     public CompletionEvaluation evaluate(CompiledCompletionProfile profile, Set<String> mastery) {
+        return evaluate(profile, mastery, Map.of());
+    }
+
+    CompletionEvaluation evaluate(CompiledCompletionProfile profile, Set<String> mastery,
+            Map<String, Set<String>> pendingCardOrigins) {
         Objects.requireNonNull(profile, "profile");
-        return profile.automatic() ? evaluateAutomaticGraph(profile, mastery) : evaluateGraph(profile, mastery);
+        return profile.automatic() ? evaluateAutomaticGraph(profile, mastery, pendingCardOrigins) : evaluateGraph(profile, mastery);
     }
 
     CompletionEvaluation evaluateGraph(CompiledCompletionGraph profile, Set<String> mastery) {

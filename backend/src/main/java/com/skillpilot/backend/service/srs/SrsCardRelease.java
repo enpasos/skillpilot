@@ -11,8 +11,8 @@ import java.util.Set;
  * targets of the current projection and extension goals still required as preparations.
  * Passed goals are the learner's own stored mastery at the existing threshold
  * and the evidence-backed unit planning credits (gray check). A learner's
- * extension choice can exclude a card whose understanding goals were all
- * removed by that choice. The course rule of tasks (5 December 2026) excludes a
+ * extension choice or a reviewed course boundary can exclude a card whose
+ * understanding goals were all removed. The course rule of tasks (5 December 2026) excludes a
  * card that names a goal the rule took out and keeps no understanding goal among
  * the goals that count with the rule ({@code courseCountedGoalIds}): its counted
  * understanding goals all left, also when another one was outside the scope

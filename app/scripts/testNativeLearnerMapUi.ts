@@ -101,6 +101,7 @@ async function open(width = 1440, failLayoutWorker = false, reducedMotion: 'redu
   const requests: string[] = []
   const writes: Array<{ path: string; body: unknown }> = []
   let physicsOnly = false
+  let excludedCardIds: string[] = []
   let planned: string[] = [id.section]
   let active: string = id.application
   let choosingSubjects = false
@@ -179,7 +180,7 @@ async function open(width = 1440, failLayoutWorker = false, reducedMotion: 'redu
       planned = [id.physicsRoot]
       return json(personalPlan())
     }
-    if (suffix === `/client-state/${id.memory}` && request.method() === 'GET') return json({ srsState: {}, updatedAt: '2026-11-05T08:00:00Z' })
+    if (suffix === `/client-state/${id.memory}` && request.method() === 'GET') return json({ srsState: {}, excludedCardIds, updatedAt: '2026-11-05T08:00:00Z' })
     if (suffix === '/planned' && request.method() === 'PUT') {
       const body = request.postDataJSON() as { goals: string[] }
       writes.push({ path, body })
@@ -195,6 +196,12 @@ async function open(width = 1440, failLayoutWorker = false, reducedMotion: 'redu
   await page.getByTestId('learner-active-goal-banner').waitFor()
   await page.getByTestId('learner-progress-loading').waitFor({ state: 'hidden' })
   return { page, context, errors, unexpected, requests, writes, mastery,
+    changeCountedCards: async (excluded: string[]) => {
+      excludedCardIds = excluded
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('native-map-test-sse', {
+        detail: { type: 'PERSONALIZATION_UPDATE' },
+      })))
+    },
     changePersonalCurriculum: async () => {
       await sidebarSettings(page).click()
       const settings = page.getByRole('dialog', { name: 'Mein Lehrplan', exact: true })
@@ -501,6 +508,24 @@ try {
   assert.equal(await flip.getAttribute('data-native-drill-witness'), 'original')
   assert.equal(await page.locator('.learner-cockpit-selection').innerText(), answer)
   assert.equal(await main.getAttribute('data-native-instance-witness'), 'original')
+
+  stage = 'a course change in another session returns to refreshed deck choices'
+  const stateReads = () => h.requests.filter(request => request === `GET /api/ui/learners/${id.learner}/client-state/${id.memory}`).length
+  const beforeChange = stateReads()
+  await h.changeCountedCards(['native-card-2'])
+  await page.getByText('0/1 bestanden · 1 heute prüfbar', { exact: true }).waitFor()
+  assert.equal(await flip.count(), 0, 'the previous answer is gone')
+  assert.equal(stateReads(), beforeChange + 1, 'one new snapshot after the course change')
+  await page.getByRole('button', { name: /^Karteikarten lernen/u }).click()
+  await page.getByText('Geprüft: 0/1', { exact: true }).waitFor()
+  await page.getByText(nativeMapDeck.cards[0].front, { exact: true }).waitFor()
+  assert.equal(await flip.getAttribute('aria-pressed'), 'false')
+  const beforeReturn = stateReads()
+  await h.changeCountedCards([])
+  await page.getByText('0/2 bestanden · 2 heute prüfbar', { exact: true }).waitFor()
+  assert.equal(stateReads(), beforeReturn + 1)
+  assert.equal(await main.getAttribute('data-native-instance-witness'), 'original')
+  assert.deepEqual(h.writes, [], 'changing the counted cards does not submit a rating')
 
   stage = 'genuine tree focus, subject selection and changed Personal Curriculum'
   const physicsRow = sidebar.locator(`[data-goal-id="${id.physicsRoot}"]`)

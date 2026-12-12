@@ -512,6 +512,40 @@ const derivativeReview = readJson<{
   'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261211-v1/math/mathematik-katalogaenderung.actual.json',
 ))
 const replayMathDigest = () => createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+// Reconstitute the pinned pre-split layout on the replay copy only. The normalizer
+// and final compilation still read the live Mathematics catalog.
+const complexReview = readJson<{
+  previousCatalogSha256WithoutLearningUnits: string
+  currentCatalogSha256WithoutLearningUnits: string
+  addedGoalIds: string[]
+  changes: Array<{ goalId: string; previous: Partial<LearningGoal>; addedFields: Array<keyof LearningGoal> }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-v1/view-catalog-delta.actual.json',
+))
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== complexReview.currentCatalogSha256WithoutLearningUnits
+  || complexReview.addedGoalIds.join(',') !== [
+    'b2fab23f-4b80-5f94-97a8-4e821a1bb642',
+    'f198e1c7-2c58-4c41-a444-7b3b4040b07e',
+    '0908a10d-9b8c-4c09-8e8f-04e236bd2af8',
+    'd4c44697-d842-4346-be8f-38c3b9a305a4',
+  ].join(',')
+  || complexReview.addedGoalIds.some(id => canonicalMath.goals?.filter(goal => goal.id === id).length !== 1)
+  || new Set(complexReview.changes.map(change => change.goalId)).size !== complexReview.changes.length) {
+  throw new Error('Changed Mathematics complex-number split')
+}
+canonicalMath.goals = canonicalMath.goals.filter(goal => !complexReview.addedGoalIds.includes(goal.id))
+for (const { goalId, previous, addedFields } of complexReview.changes) {
+  const goal = predecessorGoals.get(goalId)
+  if (!goal || complexReview.addedGoalIds.includes(goalId) || addedFields.some(field => !(field in goal))) {
+    throw new Error(`Invalid Mathematics complex-number replay for ${goalId}`)
+  }
+  for (const key of addedFields) delete goal[key]
+  Object.assign(goal, previous)
+}
+const catalogBeforeComplex = replayMathDigest()
+if (catalogBeforeComplex !== complexReview.previousCatalogSha256WithoutLearningUnits) {
+  throw new Error('Complex-number split does not restore the Mathematics catalog after D3 and D7')
+}
 // D3 and D7 (12 December 2026). Restore the earlier assessment revisions
 // and remove the two translations added with each new task. Check every
 // changed field as well as both complete projected catalogs.
@@ -528,7 +562,7 @@ const modelTaskReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1/math/tasks/catalog-delta.actual.json',
 ))
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== modelTaskReview.currentCatalogSha256WithoutLearningUnits
+if (catalogBeforeComplex !== modelTaskReview.currentCatalogSha256WithoutLearningUnits
   || modelTaskReview.changes.map(change => change.goalId).join(',') !==
     'c87597fd-4d54-5e9a-a3d0-9a2943d8153c,3b1f0646-fd0e-5d9d-b515-a5a45417a005') {
   throw new Error('Changed Mathematics exponential and trigonometric assessment review')

@@ -2,7 +2,7 @@
 
 Dieses Kapitel bündelt die sechs strikt voneinander unabhängigen menschlichen Freigabegates, die keine Toolchain automatisch entscheiden darf (zunächst bezogen auf `org.skillpilot.curriculum.de.gymnasium.mathematik`; jede Hash- oder Inhaltsänderung setzt betroffene Freigaben auf stale zurück).
 
-**Stand vom 12. Dezember 2026.** Für das Mathematikpaket 1.5 stehen 869 Entscheidungen zu Binärdateien und drei Entscheidungen zu anderen Inhaltsklassen aus. Die Quellprüfung weist getrennt davon 481 offene menschliche Entscheidungen und 9.497 technische Treffer aus. Die Lizenzzuordnung aus `LICENSING.md` erteilt keine Freigabe fremder Quellen oder Bildrechte. M7 bezeichnet maschinelle Qualitätssicherung.
+**Stand vom 12. Dezember 2026.** Für das Mathematikpaket 1.5 stehen 871 Entscheidungen zu Binärdateien und drei Entscheidungen zu anderen Inhaltsklassen aus. Die Quellprüfung weist getrennt davon 481 offene menschliche Entscheidungen und 9.497 technische Treffer aus. Die Lizenzzuordnung aus `LICENSING.md` erteilt keine Freigabe fremder Quellen oder Bildrechte. M7 bezeichnet maschinelle Qualitätssicherung.
 
 ### Überblick der sechs unabhängigen Gates {#sec:qal-hr-overview}
 
@@ -10,9 +10,9 @@ Dieses Kapitel bündelt die sechs strikt voneinander unabhängigen menschlichen 
 | Gate | Offener Umfang | Blockiert | Primäre Arbeitsquelle |
 | --- | --- | --- | --- |
 | `HR-001` Bildqualität | Aktuelles hashgebundenes Bildinventar; Human-Freigaben separat von M7 | Fachliche Publikationsreife | `curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json` |
-| `HR-002` Bildrechte | `869` Assetentscheidungen im 1.5-Ledger | Öffentliche Weiterverbreitung | `curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-preparations-20261212.review.json` |
+| `HR-002` Bildrechte | `871` Assetentscheidungen im 1.5-Ledger | Öffentliche Weiterverbreitung | `curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-complex-20261212.review.json` |
 | `HR-003` Nicht-Binärrechte | `3` Klassenentscheidungen (`skillpilot-data`, `official-source-evidence`, `generated-metadata`) | Öffentliche Weiterverbreitung | Dasselbe Redistribution-Ledger |
-| `HR-004` Quelltext-Verifikation | `481` Einzelentscheidungen (neben `9.497` technischen Treffern) | Quellen-QA / Promotion | `curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261212-tangent.review.json` |
+| `HR-004` Quelltext-Verifikation | `481` Einzelentscheidungen (neben `9.497` technischen Treffern) | Quellen-QA / Promotion | `curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261212-complex.review.json` |
 | `HR-005` Ontologie-Sign-off | `1` hashgebundene fachlich-ontologische und rechtliche Expertenfreigabe | Ontologie-Promotion | `DPK-008c`-FWU-Receipt & `DPK-008d`-Reverse-Receipt |
 | `HR-006` Signatur & `stable` | `1` Trust-/Release-Entscheidung je Releasegruppe | Öffentlicher `stable`-Release | Künftiger `DPK-011`-Release-Index |
 :::
@@ -20,7 +20,7 @@ Dieses Kapitel bündelt die sechs strikt voneinander unabhängigen menschlichen 
 ### Fach-, Rechte- und Quelltext-Gates (`HR-001` bis `HR-004`) {#sec:qal-hr-content-rights}
 
 - **`HR-001` (Fachliche Bildfreigabe):** Prüft mathematische Korrektheit aller Werte/Relationen, Passung zu Lernziel und Altersstufe sowie Lesbarkeit, Sprache und Alt-Text auf dem aktuellen Asset-Hash (`human-approved`, `rejected`, `deferred-provider-limitation`).
-- **`HR-002` (Rechte an Binär-Assets):** Das aktuelle 1.5-Ledger bindet 869 Assets an exakte Hashes und führt sie als `pending-human-review`, `review-required`, `licenseExpression: null`; 19 sind als nutzerbereitgestellt markiert. Provenienzlabels sind keine Lizenz. Eine Rechteentscheidung verlangt Quelle beziehungsweise Providerbedingungen, Lizenzexpression, Evidenz, Reviewer und Zeitstempel. Nicht belegbare Assets müssen vor öffentlicher Publikation entfernt oder ersetzt werden.
+- **`HR-002` (Rechte an Binär-Assets):** Das aktuelle 1.5-Ledger bindet 871 Assets an exakte Hashes und führt sie als `pending-human-review`, `review-required`, `licenseExpression: null`; 19 sind als nutzerbereitgestellt markiert. Provenienzlabels sind keine Lizenz. Eine Rechteentscheidung verlangt Quelle beziehungsweise Providerbedingungen, Lizenzexpression, Evidenz, Reviewer und Zeitstempel. Nicht belegbare Assets müssen vor öffentlicher Publikation entfernt oder ersetzt werden.
 - **`HR-003` (Rechte der Nicht-Binärartefakte):** Nur `software-contracts` (gebunden an den Root-`LICENSE`-Hash) ist automatisch Apache-2.0. Offen sind (1) `skillpilot-data`, (2) `official-source-evidence` (Trennung zwischen Fakten/Metadaten, eigener Paraphrase und geschütztem Wortlaut) und (3) `generated-metadata`.
 - **`HR-004` (Quelltext-Verifikation):** Der aktuelle Ledger enthält 481 offene menschliche Einzelentscheidungen neben 9.497 technischen Treffern. Technische Übereinstimmung ist keine Rechtsfreigabe. Entscheidungen (`verified-verbatim`, `verified-normalized-transcription`, `reviewed-paraphrase`, `rejected`) bleiben über `reviewEvidenceSha256` an Wortlaut, Passage, PDF und Locator gebunden.
 

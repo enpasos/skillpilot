@@ -10,7 +10,7 @@ import java.util.Map;
  *
  * @param lockedCardIds ids of the deck goal's cards that the release rule keeps out of the learner's
  *        box. Always present, empty when none.
- * @param excludedCardIds cards that do not count toward this deck for the learner's explicit subject scope
+ * @param excludedCardIds cards that do not count toward this deck in the learner's subject and course scope
  */
 public record ClientStateSnapshot(
         Instant updatedAt,
