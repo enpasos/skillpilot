@@ -22,6 +22,8 @@ Die Fassung 1.6 übernimmt die Tabellen der Fassung 1.5, ergänzt die fehlenden 
 
 **Leitlinie für die Umsetzung vom 12. Dezember 2026.** [Für alle Fächer](../concept/skill-graph/general-goal-system-and-migration.de.md#sec-sga-goal-system) bestimmen die Lehrpläne den Themenumfang und seine zeitliche Zuordnung, soweit der Lernweg damit zusammenhängend bleibt. Die Vermittlung gestalten wir selbst. Braucht die Physik beim ersten Bewegungsdiagramm bereits die Deutung einer Steigung, sichern wir genau diesen Schritt vor der Anwendung. Die formale Ableitung kann später folgen. Die amtliche Zuordnung und den tatsächlichen Lernplatz dokumentieren wir getrennt.
 
+Für die Schulcurricula ist [M8 · Didaktisch geprüfte Lerneinheiten](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) als nächster QS-Meilenstein nach M7 vorgesehen. Die Lernwege in Mathematik und Physik liefern die ersten Schulfälle. Bis zum vollständigen Nachweis wird ausgewiesen, welche Einheiten und Kursvarianten bereits geprüft sind.
+
 ### 0.1 Vier Fragen für jede Einheit
 
 1. **Was soll jemand selbstständig können?** Eine Leitfrage, die tragende Idee und eine Aufgabe mit nachvollziehbarer Bewertung bestimmen das Lernversprechen. Der [Entwurfsbogen](../concept/skill-graph/learning-unit-design-and-examples.de.md#sec-sga-ud-sheet) genügt dafür.

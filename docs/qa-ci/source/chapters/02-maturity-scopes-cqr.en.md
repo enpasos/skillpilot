@@ -100,7 +100,7 @@ Visibility checking is required in eight scopes. It remains absent in the other 
 | **`CQR-501`** | `M5` | **Applicability Warning Debt:** `activeWarnings + obsoleteAcceptedWarnings = 0` against `docs/qa-ci/applicability-accepted-warnings.json` (`APV-202` counts as diagnostic rather than warning debt). |
 :::
 
-**Limits of assessment checks:** `CQR-201`–`203` check the endpoints configured in a profile, not arbitrary unit-completion assessments. A formal scoring structure and declared `coveredGoalIds` do not establish that every claimed goal is necessary to pass or that a coach applies the rubric reliably. `requires` describes preparation rather than assessment coverage. Independent coverage review examines the task, solution, rubric, accepted alternative approaches, and passing combinations. Evaluations of actual submissions and practical trials provide further, separate evidence; `M7` does not replace them.
+**Limits of assessment checks:** `CQR-201`–`203` check the endpoints configured in a profile, not arbitrary unit-completion assessments. A formal scoring structure and declared `coveredGoalIds` do not establish that every claimed goal is necessary to pass or that a coach applies the rubric reliably. `requires` describes preparation rather than assessment coverage. Independent coverage review examines the task, solution, rubric, accepted alternative approaches, and passing combinations. Evaluations of actual submissions and practical trials provide further, separate evidence; `M7` does not replace them. M8 will assess complete units and the actual paths on which learners encounter them. Section @ref{sec:qa-unit-quality-m8} gives the criteria.
 
 **CQR-302 balances in the committed snapshot of 17 November 2026:**
 
