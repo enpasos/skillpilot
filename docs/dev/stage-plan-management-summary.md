@@ -35,7 +35,7 @@ CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
 **Lieferstand.** Offen bis zur Integration und zur erfolgreichen CI auf dem zugehörigen Stand von `main`. Als Nächstes folgen die noch ungeklärte Leiterkraft (C14) und weitere Lernorte mit später eingeplanten Voraussetzungen.
 
-## 12. Dezember 2026, 03:09 MEZ – Drei Lernwege in Mathematik und Physik
+## 12. Dezember 2026, 03:51 MEZ – Drei Lernwege in Mathematik und Physik
 
 [PR #463](https://github.com/enpasos/skillpilot/pull/463) erprobt die neun vorgeschlagenen Einheiten aus [Phase 0](https://github.com/enpasos/skillpilot/blob/ab0440ba2c0263612b077db51e518724b5b82c88/docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0). Bei K1–K13 und F1–F7 kommen 0 von 13 bzw. 0 von 7 abgeschlossenen Arbeiten hinzu. Es wurden 0 weitere reale Stufenpläne aktiviert. Auf 7.481 verschachtelten Tafeln in 38 hessischen Fach- und Kombinationssichten bleiben dieselben 26 Rückgriffspfeile mit denselben Belegen erhalten.
 
@@ -49,7 +49,7 @@ CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
 **Fortschritt lokal verfolgen.** Die Workbench und `python3 scripts/progress_dashboard.py` zeigen dieselbe Übersicht für die sechs Phasen. Der lokale Server läuft unter `http://127.0.0.1:8770/`. Er liest alle fünf Minuten `main` und die getrennte PR-Vorschau. Die Zahlen beziehen sich auf das Dossier. Sie zählen Aufgaben mit Auswertung, passende Katalogbelege und im Prüfplan registrierte Chat-Fälle. Für eine neue Lieferung stehen PR, Vergleichszweig und Belegpfad unter `learningFlow` in `scripts/config/progress-dashboard-plan.json`.
 
-**Lieferstand.** PR #463 ist auf `main` integriert. Der [CI-Lauf nach der Integration](https://github.com/enpasos/skillpilot/actions/runs/48911379636) ist für den Abschluss maßgeblich. Die Gegenproben zu den Anhängen C und D folgen in [PR #464](https://github.com/enpasos/skillpilot/pull/464).
+**Lieferstand.** PR #463 ist mit [`ec33701b47` auf `main`](https://github.com/enpasos/skillpilot/commit/ec33701b47582df3f00fc1412bb91c18d4f98ec6) abgeschlossen. Im [CI-Lauf nach der Integration](https://github.com/enpasos/skillpilot/actions/runs/48911379636) waren 41 Jobs erfolgreich, fünf wurden übersprungen. Die Gegenproben zu den Anhängen C und D folgen in [PR #464](https://github.com/enpasos/skillpilot/pull/464).
 
 ## 10. Dezember 2026, 15:14 MEZ – Verschränkung im Physikunterricht – Bell-Test und Unmöglichkeit der Signalübertragung (Fall 8)
 
