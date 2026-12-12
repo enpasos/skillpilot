@@ -32,6 +32,21 @@ Ein Pfeil kann in mehreren Kombinationen vorkommen. Die Messung erfasst jede Anz
 
 Die [Fortschrittsanzeige](../../../../../../scripts/progress_dashboard.py) zeigt beide Vergleiche. Mit `python3 scripts/progress_dashboard.py --working-tree` werden lokale Fachprüfungen separat ausgewiesen. Stimmen Kataloge oder Sichten nicht mehr mit der Messung überein, bleibt die Zahl der Pfeile bis zur Neumessung ausgeblendet.
 
+Für `main` zählt der letzte CI-Lauf zum angezeigten Push, für die Vorschau der Lauf zum selben PR und Commit. Auch wenn der Workflow Erfolg meldet, wird ein fehlgeschlagener Einzeljob angezeigt. In Phase 5 stehen die Zahlen für diesen Lauf. Bei fehlenden Daten bleibt das Ergebnis offen. Mit `--no-fetch` läuft die lokale Auswertung ohne Netzabruf.
+
+## Was im Backend geprüft wurde
+
+Am 12. Dezember liefen mit diesem Katalog lokal 54 automatisierte Fälle erfolgreich. Kein Fall wurde übersprungen.
+
+| Prüfung | Fälle | Aussagegrenze |
+| --- | ---: | --- |
+| Chat über die Claude-Schnittstelle | 33 | Die drei Lernwege aus Phase 0 bleiben mit Pause, Wiedereinstieg und beiden AutoPilot-Einstellungen nutzbar. Die Testfälle simulieren die Aufrufe des Coachs. |
+| Sitzungssprache | 9 | Der Coach erhält die Felder für die Sitzungssprache und die vorgesehenen Ersatztexte. |
+| Anrechnung und offene Ziele | 7 | Die Fälle prüfen, wie der Lernumfang nach einer bestandenen Prüfung und bei offenem eigenständigem Lernbedarf ausgewertet wird. |
+| Prüfungsbelege | 5 | Die Speicherung hält verschiedene Materialfassungen auseinander und schützt den ersten Erfolg bei wiederholter Einreichung. |
+
+Die beiden neuen Aufgaben wurden im [fachlichen Vergleich](math/tasks/README.md) nachgerechnet. Die allgemeinen Backendtests belegen weder ein Durchspielen dieser beiden neuen Aufgaben im Chat noch eine vollständige Migration bestehender Konten.
+
 ## Den Vergleich wiederholen
 
 Der Aufruf erfolgt im Projektstamm mit den Abhängigkeiten der App. Der Vergleich der Lernkarte benötigt den angegebenen Basiscommit. Die Gegenproben zu C und D sind ohne Git-Historie ausführbar.
@@ -45,4 +60,9 @@ app/node_modules/.bin/tsx "$pruefung/compare-boards.mts"
 npm --prefix app run check:math-duration-composition-views
 npm --prefix app run check:learning-unit-assessments
 python3 -B scripts/test_progress_dashboard.py
+(cd backend && ./gradlew test \
+  --tests com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest \
+  --tests com.skillpilot.backend.ai.CoachSessionLanguageTest \
+  --tests com.skillpilot.backend.service.RegularTargetCreditIntegrationTest \
+  --tests com.skillpilot.backend.service.VerifiedExamPassIntegrationTest)
 ~~~
