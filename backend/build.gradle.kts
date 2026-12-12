@@ -198,15 +198,13 @@ tasks.test {
         "../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json"
     )).withPropertyName("canonicalPhysicsSourceMethodRoute")
         .withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.file(layout.projectDirectory.file(
-        "../curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-physics-v1/tasks/catalog-delta.actual.json"
-    )).withPropertyName("physicsAssessmentPredecessors").withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.file(layout.projectDirectory.file(
-        "../curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-methods-v1/tasks/catalog-delta.actual.json"
-    )).withPropertyName("physicsMethodPredecessors").withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.file(layout.projectDirectory.file(
-        "../curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1/math/tasks/catalog-delta.actual.json"
-    )).withPropertyName("mathAssessmentPredecessors").withPathSensitivity(PathSensitivity.RELATIVE)
+    // Track additions, edits and removals. Sparse jobs running unrelated tests omit this archive.
+    // MathPhysicsAssessmentRevisionIntegrationTest reads all three files when selected.
+    inputs.files(fileTree("../curricula/DE/Gymnasium/quality/learning-units") {
+        include("math-physics-learning-flow-20261212-physics-v1/tasks/catalog-delta.actual.json")
+        include("math-physics-learning-flow-20261212-methods-v1/tasks/catalog-delta.actual.json")
+        include("math-physics-learning-flow-20261212-phase1-v1/math/tasks/catalog-delta.actual.json")
+    }).withPropertyName("mathPhysicsAssessmentPredecessors").withPathSensitivity(PathSensitivity.RELATIVE)
     // ClaudeV1CanonicalExamIntegrationTest exercises current authored exam data through MCP.
     inputs.file(layout.projectDirectory.file(
         "../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
