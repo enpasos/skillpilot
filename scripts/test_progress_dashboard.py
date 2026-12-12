@@ -1193,7 +1193,7 @@ class LearningFlow(unittest.TestCase):
         record, pilot = boards("singleSlit"), boards("pilotExams")
         self.assertTrue(flow.same_pilot_locations(pilot, boards("complex")))
         self.assertTrue(flow.single_slit_locations(record, pilot))
-        for bad in (dict(record, checkedLocations=349), dict(record, diff=record["diff"][1:]),
+        for bad in (dict(record, checkedLocations=349), dict(record, diff=[{"view": "de-de-gym-physics-gk"}]),
                     dict(record, arrowGroups=[]), dict(record, unitMaterials=False),
                     dict(record, after=dict(record["after"], diagnostics=0)),
                     dict(record, regions=record["regions"][:-1])):

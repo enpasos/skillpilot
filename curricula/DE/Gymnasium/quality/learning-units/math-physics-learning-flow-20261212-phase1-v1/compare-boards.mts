@@ -350,10 +350,7 @@ if (slitReview) {
   const moved: { path: string; viewId: string; currentSha256: string }[] = JSON.parse(readFileSync(receipt, 'utf8')).views
   for (const row of moved) assert.equal(createHash('sha256').update(readFileSync(row.path)).digest('hex'), row.currentSha256)
   assert.equal(moved.length, 70)
-  const national = (view: string) => /(?:^|\|)de-de-gym-(?:sekii-)?physics-(?:gk|lk)$/.test(view)
-  const combined = before.filter(row => row.view.includes('|') && national(row.view)).map(row => row.view)
-  const affected = [...moved.map(row => row.viewId), ...combined].sort()
-  assert.equal(affected.length, 78)
+  const affected = moved.map(row => row.viewId).sort()
   assert.deepEqual(locationChanges.map(row => row.view).sort(), affected)
   const vectors = ['571793bd-34f1-539e-969c-dfcc2dfa96b3', '94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6', 'c63bbffd-8d1c-5fe2-a428-db194e6fe592']
   for (const { view, parents } of locationChanges) {
@@ -362,15 +359,7 @@ if (slitReview) {
     const entries = (key: 'before' | 'after') => parents.flatMap(row => row[key]).filter(id => !id.startsWith('composition:'))
     assert.deepEqual(entries('before').sort(), [...entries('after'), ...removed].sort(), view)
   }
-  assert.equal(diff.length, 12)
-  for (const [i, row] of before.entries()) {
-    const next = after[i]
-    if (!national(row.view)) assert.deepEqual(next, row, row.view)
-    else {
-      assert.deepEqual(next, { ...row, boards: next.boards }, row.view)
-      assert.equal(next.boards.length, row.boards.length + 1, row.view)
-    }
-  }
+  assert.deepEqual(after, before)
 }
 const evidence = slitReview
   ? new URL('../math-physics-single-slit-232-20261212-v1/boards.actual.json', import.meta.url)

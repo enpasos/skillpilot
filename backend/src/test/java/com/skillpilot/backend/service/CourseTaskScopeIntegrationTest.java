@@ -774,6 +774,44 @@ class CourseTaskScopeIntegrationTest {
     }
 
     @Test
+    void singleSlitVectorPlanKeepsItsPhysicsPreparationFocus() throws Exception {
+        String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        Map<String, Object> config = mapper.readValue(learner.getPersonalCurriculum(), new TypeReference<>() { });
+        config.put(MATHEMATICS, Map.of("selected", true, "filterId", "GK"));
+        learner.setPersonalCurriculum(mapper.writeValueAsString(config));
+        learners.saveAndFlush(learner);
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        String maths = "composition:de-he-gym-sekii-math-gk:structure:he-preparation-vector-basics";
+        String former = "composition:de-he-gym-sekii-physics-gk:structure:physics-required-preparation-physics-q3";
+        List<String> vectors = List.of("c63bbffd-8d1c-5fe2-a428-db194e6fe592", "571793bd-34f1-539e-969c-dfcc2dfa96b3");
+        assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, MATHEMATICS, List.of(maths)))
+                .containsAll(vectors);
+        assertThat(learnerService.getLearningPlanFocusAtomicGoalIds(learnerId, PHYSICS, List.of(former))).isNull();
+        var captured = block("vectors", monday, former, vectors);
+        // A Mathematics plan could capture these two goals through this Q3 preparation section.
+        // Its stable focus now names the same four vector goals at the interferometer in Q4.
+        assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, MATHEMATICS, List.of(former)))
+                .containsExactlyInAnyOrder(vectors.get(0), vectors.get(1),
+                        "19f170e4-b88f-4c06-b72a-ce6923748bb4", "94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6");
+        learningPlans.upsert(learnerId, MATHEMATICS,
+                new LearnerLearningPlanApi.UpsertRequest(0L, "Vektoren", List.of(captured)), today);
+        var stored = storedRow(learnerId, MATHEMATICS);
+        var read = learningPlans.getPlan(learnerId, MATHEMATICS, today);
+        assertThat(read.stale()).as("both vector goals are still regular Mathematics targets").isFalse();
+        assertThat(read.blocks()).singleElement().satisfies(entry ->
+                assertThat(entry.atomicGoalIds()).containsExactlyInAnyOrderElementsOf(vectors));
+        assertThat(storedRow(learnerId, MATHEMATICS)).isEqualTo(stored);
+        learnerService.importLearner(learnerId, learnerService.exportLearner(learnerId));
+        assertThat(storedBlocks(learnerId, MATHEMATICS)).singleElement().satisfies(entry -> {
+            assertThat(entry.focusGoalIds()).containsExactly(former);
+            assertThat(entry.atomicGoalIds()).containsExactlyInAnyOrderElementsOf(vectors);
+        });
+        assertThat(learningPlans.getPlan(learnerId, MATHEMATICS, today).stale()).isFalse();
+    }
+
+    @Test
     void aGoalTheCatalogDoesNotKnowStillMakesAStoredPlanOutdated() throws Exception {
         String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
         LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
@@ -980,6 +1018,43 @@ class CourseTaskScopeIntegrationTest {
     // was a preparation, and in the Leistungskurs views of Saarland and Thuringia it moved from the section PLANE_FORMS
     // to the section of distances and angles, while three goals of its chain moved to an earlier section of the
     // Einführungsphase. The three tests measure what a learner's stored state reads after it.
+
+    @Test
+    void singleSlitPreparationChangesKeepThePhysicsBlocksAndTheirFocus() throws Exception {
+        // Sections and captured atoms from before #232 relocated the vector preparations.
+        record Capture(String land, String course, String view, String section, String atom) {}
+        var captures = List.of(
+                new Capture("DE-BW", "LK", "de-bw-gym-sekii-physics-lk", "physics-bw-q11-12-topic-12e13f935dbe",
+                        "f6a3a602-1e45-5018-b0ff-3d49933cf634"),
+                new Capture("DE-BY", "GK", "de-by-gym-sekii-physics-gk", "physics-by-ph12-ga-3",
+                        "2c6af966-7703-4176-a117-5ddb8295bedf"),
+                new Capture("DE-HE", "GK", "de-he-gym-sekii-physics-gk", "physics-q3",
+                        "4a7cbe83-b694-57d3-85ce-1eeca418daaf"),
+                new Capture(null, "LK", "de-de-gym-sekii-physics-lk",
+                        "physics-canonical-board-topic-physics-open-ab636b78-6031-5a5b-afa2-9ffefbdd5dda-"
+                                + "ab636b78-6031-5a5b-afa2-9ffefbdd5dda-ff023f1faa",
+                        "52b6722a-b3b2-5d2d-a507-0215532b0422"));
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        for (var capture : captures) {
+            String learnerId = learner(PHYSICS, capture.land(), "SekII", null, capture.course());
+            String section = "composition:" + capture.view() + ":structure:" + capture.section();
+            assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(section)))
+                    .as(capture.view()).contains(capture.atom())
+                    .allSatisfy(goal -> assertThat(landscapes.getLandscapeIdForGoal(goal)).isEqualTo(PHYSICS));
+            var captured = block("optics", monday, section, List.of(capture.atom()));
+            learningPlans.upsert(learnerId, PHYSICS,
+                    new LearnerLearningPlanApi.UpsertRequest(0L, "Physik", List.of(captured)), today);
+            var stored = storedRow(learnerId);
+            var read = learningPlans.getPlan(learnerId, PHYSICS, today);
+            assertThat(read.stale()).as(capture.view()).isFalse();
+            assertThat(read.blocks()).singleElement().satisfies(entry -> {
+                assertThat(entry.focusGoalIds()).containsExactly(section);
+                assertThat(entry.atomicGoalIds()).containsExactly(capture.atom());
+            });
+            assertThat(storedRow(learnerId)).isEqualTo(stored);
+        }
+    }
 
     @Test
     void aGrundkursPlanThatCapturedTheNormalFormReadsWithoutItAndStaysValid() throws Exception {

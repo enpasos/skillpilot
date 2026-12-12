@@ -1407,8 +1407,69 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 self.assertIsNotNone(authoring.Author(lower).find("physics-bw-seki" if state == "BW" else "physics-seki"))
                 self.assertFalse(any(n.get("id", "").startswith("physics-sekii-") for n in authoring.graph.walk(lower["rootNodes"])))
 
+    def test_single_slit_relocation_retains_plan_sections_and_target_order(self):
+        def sections(view):
+            result = {}
+            for node in authoring.graph.walk(view["rootNodes"]):
+                if node["kind"] != "structure":
+                    continue
+                section = node["id"]
+                self.assertNotIn(section, result, view["viewId"])
+                references = [n for n in authoring.graph.walk(node["children"]) if "goalId" in n]
+                self.assertTrue(references, (view["viewId"], section))
+                # The root also lists dependencies for lookup. Their order can follow the
+                # acquisition order without moving an entry in the actual learning path.
+                lookups = [n for n in node["children"] if section == "physics-root"
+                           and n["kind"] == "goalEntry" and n.get("projectionRole") == "prerequisiteOnly"
+                           and not n.get("acquisitionPlacement")]
+                ordered = [n for n in references if not n.get("acquisitionPlacement") and n not in lookups]
+                result[section] = ordered, sorted(lookups, key=lambda n: n["goalId"])
+            return result
+
+        for filename, current in self.views.items():
+            path = "curricula/DE/Gymnasium/composition-views/physik/" + filename
+            with self.subTest(view=current["viewId"]):
+                prior = sections(json.loads(view_at_c14(path)))
+                now = sections(current)
+                extra = {"physics-required-preparation-physics-q3"} if filename == "de-de-gym-sekii-physics-lk.view.json" else set()
+                self.assertEqual(set(now), set(prior) | extra)
+                # A focus containing only acquisitions must still resolve to a nonempty
+                # preparation section. Ordinary entries keep their order in every section.
+                for section, entries in prior.items():
+                    self.assertEqual(now[section], entries, section)
+
+    def test_interferometer_keeps_the_vector_section_and_only_its_actual_preparations(self):
+        # The old focus is used by stored plans. Its location follows the remaining consumer.
+        section = "physics-required-preparation-physics-q3"
+        consumer = "52b6722a-b3b2-5d2d-a507-0215532b0422"
+        cases = [v for v in self.views.values() if v["scope"].get("jurisdiction", "DE") in ("DE", "DE-HE")
+                 and v["scope"]["stage"] in ("CrossStage", "SekII")]
+        self.assertEqual(len(cases), 12)
+        for view in cases:
+            with self.subTest(view=view["viewId"]):
+                nodes = list(authoring.graph.walk(view["rootNodes"]))
+                group, = (n for n in nodes if n.get("id") == section)
+                q4 = next(n for n in nodes if n.get("id") == "physics-q4")
+                parent, = (n for n in authoring.graph.walk([q4]) if group in n.get("children", []))
+                index = parent["children"].index(group)
+                self.assertEqual(parent["children"][index + 1]["goalId"], consumer)
+                held = [n["goalId"] for n in group["children"]]
+                self.assertTrue(all(n.get("acquisitionPlacement") is True
+                                    and n["projectionRole"] == "prerequisiteOnly" for n in group["children"]))
+                expected = {"94b48b93", "c63bbffd", "571793bd"}
+                if view["scope"]["courseProfile"] == "GK":
+                    expected.add("19f170e4")
+                self.assertCountEqual([goal[:8] for goal in held], expected)
+                selected = authoring.graph.role_atoms(view)["target"]
+                seeds = course_seeds(selected, authoring.graph.GOALS, view["scope"])
+                for goal in held:
+                    self.assertEqual({atom for atom in seeds if goal in authoring.graph.prerequisites(atom)}, {consumer})
+                    self.assertFalse(set(authoring.graph.GOALS[goal].get("requires", [])) & set(held[held.index(goal):]))
+
     def test_restoring_national_vector_places_removes_only_the_group_they_emptied(self):
-        view = self.views["de-de-gym-sekii-physics-lk.view.json"]
+        # Reproduce the historical E-phase restoration on its own input. Today both courses
+        # place these three preparations together in Q4, so their merged group stays usable.
+        view = json.loads(view_at_c14("curricula/DE/Gymnasium/composition-views/physik/de-de-gym-sekii-physics-lk.view.json"))
         restored = copy.deepcopy(view)
         # Reproduce the intermediate canonical split before the established places are restored.
         vectors = []

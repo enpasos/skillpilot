@@ -324,7 +324,7 @@ def complete_force_authoring(view, goals):
     Only genuine required non-target acquisitions may be added or advanced;
     explicit after hulls include the newly introduced B/G demand.
     """
-    from generate_physics_partial_orders import course_seeds, partial_order
+    from generate_physics_partial_orders import VECTOR_FOUNDATIONS, VECTOR_SECTION, course_seeds, partial_order
 
     result = copy.deepcopy(view)
     old = legacy_regular_reference_order()[result["viewId"]]
@@ -367,6 +367,10 @@ def complete_force_authoring(view, goals):
             elif (
                 node.get("acquisitionPlacement") is True
                 and node.get("goalId") not in IDS
+                # Both national profiles need this preparation at the interferometer.
+                # Restoring the former E-phase places in LK would empty it on merge.
+                and not (trail and trail[-1] == VECTOR_SECTION and "physics-q4" in trail
+                         and node.get("goalId") in VECTOR_FOUNDATIONS)
             ):
                 existing_acquisitions[node["goalId"]] = (nodes, node)
 
