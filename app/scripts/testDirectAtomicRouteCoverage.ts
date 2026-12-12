@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import { createRouteProfiles, evaluateRouteProfile, collectRenderedAtomicGoalIdsFromCompositionView } from './generateCurriculumQualityStatus'
+import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import { evaluateDirectAtomicRouteCoverage } from './lib/directAtomicRouteCoverage'
 import { buildRouteCatalogContext, restrictForeignRouteSupport } from './lib/routeCatalogContext'
 import { validateHardDirectAtomicRoutes, type HardRouteSemanticKind } from './lib/hardLearningRouteValidation'
@@ -19,6 +20,35 @@ const goal = (id: string, requires: string[] = [], contains: string[] = []): Lea
 })
 const fixture = { landscapeId: 'L', goals: [goal('a'), goal('g', ['a']), goal('e', ['g']), goal('folder', [], ['e'])] } as SkillLandscape
 const profile = { motivationAnchorGoalIds: ['a'], terminalAutonomyClusterIds: ['folder'], goalSelector: (g: LearningGoal) => g.id === 'g' }
+
+test('upper-stage mathematics checks the stage anchor and every subject route, including the first goal after a unit opening', () => {
+  const landscape = JSON.parse(readFileSync(resolve(root, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), 'utf8')) as SkillLandscape
+  const scope = routeProfiles.find(item => item.profileId === 'canonical-math-sek2')!
+  const [anchor] = scope.motivationAnchorGoalIds
+  const byId = new Map(landscape.goals.map(item => [item.id, item]))
+  const openings = readUnitMapMaterials(resolve(root, 'curricula')).filter(item => item.unit.landscapeId === landscape.landscapeId)
+    .map(item => item.unit.orientationGoalId).filter(Boolean)
+  assert(scope.goalSelector(byId.get(anchor)!))
+  for (const item of landscape.goals) {
+    if (item.semanticKind !== 'orientation' || !scope.clusterSelector(item) || item.id === anchor) continue
+    assert(openings.includes(item.id), 'An independent orientation needs a registered unit')
+    assert.deepEqual(item.requires, [])
+    assert(!landscape.goals.some(other => other.requires.some(ref => ref.split(':').at(-1) === item.id)))
+    assert(!scope.goalSelector(item))
+    assert(scope.goalSelector({ ...item, semanticKind: 'curricularAtomic' }), 'Tags alone never waive a subject goal')
+    assert(scope.goalSelector({ ...item, requires: [anchor] }), 'A dependent goal is no independent opening')
+  }
+  const opening = byId.get('d21d3651-bec2-5511-a63b-379438f8d648')!
+  assert.equal(opening.semanticKind, 'orientation')
+  assert(scope.clusterSelector(opening) && !scope.goalSelector(opening))
+  const first = byId.get('22b66c1e-50b1-505f-a388-c39131a4e1c3')!
+  assert(scope.goalSelector(first))
+  const exam = byId.get('0908a10d-9b8c-4c09-8e8f-04e236bd2af8')!
+  assert(exam.examData && scope.goalSelector(exam))
+  assert(scope.goalSelector({ ...opening, examData: exam.examData }), 'An assessment cannot hide behind an opening')
+  const broken = { ...landscape, goals: landscape.goals.map(item => item === first ? { ...first, requires: [] } : item) }
+  assert(evaluateDirectAtomicRouteCoverage(broken, scope).missingDirectMotivation.some(item => item.id === first.id))
+})
 
 test('a G8 upper-stage assessment is not a lower-stage endpoint, but a wrong early placement remains visible', () => {
   const landscape = JSON.parse(readFileSync(resolve(root, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), 'utf8')) as SkillLandscape

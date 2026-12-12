@@ -19,7 +19,7 @@
     "de": {
       "question": "Kannst du aus eins die Zahl minus eins machen, indem du zweimal mit derselben Zahl multiplizierst?",
       "promise": "Du kannst komplexe Zahlen als Punkte zeichnen und erklären, wie eine Rechnung einen Punkt verschiebt, dreht oder seinen Abstand zum Ursprung verändert. Damit kannst du auch Gleichungen lösen, die auf der Zahlengeraden keine Lösung haben.",
-      "scene": "Auf kariertem Papier steht ein blauer Spielstein bei eins. Der leere Ring bei minus eins ist dein Ziel. Für beide Züge gilt dieselbe Regel. Multipliziere die aktuelle Zahl jedes Mal mit demselben Faktor.",
+      "scene": "Zum Einstieg genügen die Zahlengerade und das Multiplizieren mit Vorzeichen. Auf kariertem Papier steht ein blauer Spielstein bei eins. Der leere Ring bei minus eins ist dein Ziel. Für beide Züge gilt dieselbe Regel. Multipliziere die aktuelle Zahl jedes Mal mit demselben Faktor.",
       "imageUrl": "/assets/goal-visualizations/mathematik/d21d3651-bec2-5511-a63b-379438f8d648/d21d3651-bec2-5511-a63b-379438f8d648.entry-20261212.png",
       "imageAlt": "Auf einer waagerechten Zahlengeraden liegt ein blauer Spielstein bei eins. Ein orangefarbener Ring markiert minus eins. Genau dazwischen liegt die Null. Auf dem karierten Papier ist noch kein Zug eingezeichnet.",
       "topics": [
@@ -32,7 +32,7 @@
     "en": {
       "question": "Can you get from one to minus one by multiplying by the same number twice?",
       "promise": "You will be able to plot complex numbers as points and explain how a calculation moves a point, rotates it or changes its distance from the origin. You can then solve equations that have no solution on the real number line.",
-      "scene": "A blue game piece sits at one on a sheet of squared paper. The empty ring at minus one is your target. Both moves follow the same rule. Multiply the current number by the same factor each time.",
+      "scene": "To start, you only need the number line and multiplication with positive and negative numbers. A blue game piece sits at one on a sheet of squared paper. The empty ring at minus one is your target. Both moves follow the same rule. Multiply the current number by the same factor each time.",
       "imageUrl": "/assets/goal-visualizations/mathematik/d21d3651-bec2-5511-a63b-379438f8d648/d21d3651-bec2-5511-a63b-379438f8d648.entry-20261212.png",
       "imageAlt": "A blue game piece sits at one on a horizontal number line. An orange ring marks minus one. Zero is exactly halfway between them. No moves are drawn on the squared paper.",
       "topics": [
@@ -42,5 +42,57 @@
         "Solving equations with complex numbers"
       ]
     }
-  }
+  },
+  "exercises": [
+    {
+      "goalId": "9a0987cd-1e6e-5c09-a602-9fda43b8f655",
+      "de": {
+        "title": "Zwei gleiche Züge, ein neues Ziel",
+        "prompt": "Dein Stein startet bei 1. Multipliziere in beiden Zügen mit derselben Zahl. Wie kommst du zu −1? Warum reicht kein reeller Faktor aus?\nStarte noch einmal bei 1 und erreiche −4. Wo landest du, wenn du diesmal nur im zweiten Zug das Vorzeichen des Faktors wechselst?\nZum Schluss startest du bei $3-i$. Wohin bringt dich ein einziger Zug mit $1+i$? Zeige, welche Produkte zum Realteil beitragen.",
+        "hint": "Schreibe die beiden Züge als einzelne Produkte auf. Probiere einen rein imaginären Faktor. Was passiert, wenn du ihn in beiden Zügen mit derselben reellen Zahl vervielfachst?\nFür den letzten Zug multipliziere jeden Term der ersten Klammer mit jedem Term der zweiten.",
+        "solution": "Nach zwei gleichen Zügen steht dort das Quadrat des Faktors. Jede reelle Zahl außer null hat ein positives Quadrat. Null zum Quadrat bleibt null.\n$1\\cdot i=i$, dann $i^2=-1$.\n$1\\cdot(2i)=2i$, dann $(2i)^2=4i^2=-4$.\nZweimal $-i$ oder zweimal $-2i$ führt jeweils zum selben Ziel.\nÄnderst du nur im zweiten Zug das Vorzeichen, erhältst du\n$(2i)\\cdot(-2i)=-4i^2=4$.\nErsetzt du einen der beiden Faktoren durch sein Negatives, wechselt das Produkt sein Vorzeichen.\nFür den einzelnen Zug gilt\n$(3-i)(1+i)=3+3i-i-i^2$.\nZum Realteil gehören $3$ und $-i^2=1$. Die übrigen Terme ergeben $2i$.\nDu landest bei $4+2i$.",
+        "evidenceCriteria": [
+          "Zeige für jedes Ziel einen Weg mit Zwischenstand und beiden Produkten. Begründe, warum zwei gleiche reelle Faktoren nicht ausreichen.",
+          "Erkläre anhand der Rechnung, wie sich der Vorzeichenwechsel auf das Ergebnis auswirkt.",
+          "Zeige für den einzelnen Zug alle vier Produkte und fasse sie zu Realteil und Imaginärteil zusammen. Eine Zeichnung kann deine Rechnung ergänzen."
+        ]
+      },
+      "en": {
+        "title": "Two identical moves, a new target",
+        "prompt": "Your piece starts at 1. Multiply by the same number on both moves. How can you reach −1? Why can't a real factor do this?\nStart again at 1 and reach −4. Where do you end up if you change the sign of the factor only on the second move?\nFinally, start at $3-i$. Where does a single move with $1+i$ take you? Show which products contribute to the real part.",
+        "hint": "Write down the two products separately. Try a purely imaginary factor. What happens if you scale the factor by the same real number on both moves?\nFor the final move, multiply each term in the first pair of brackets by each term in the second.",
+        "solution": "Two identical moves give the square of the factor. Every nonzero real number has a positive square. Zero squared is zero.\n$1\\cdot i=i$, then $i^2=-1$.\n$1\\cdot(2i)=2i$, then $(2i)^2=4i^2=-4$.\nUsing $-i$ twice or $-2i$ twice also works for the respective targets.\nChanging the sign only on the second move gives\n$(2i)\\cdot(-2i)=-4i^2=4$.\nReplacing just one factor by its negative changes the sign of the product.\nFor the single move, expand the product.\n$(3-i)(1+i)=3+3i-i-i^2$.\nThe real part comes from $3$ and $-i^2=1$. The other two terms give $2i$.\nYou land at $4+2i$.",
+        "evidenceCriteria": [
+          "For each target, show one route with the intermediate position and both products. Explain why two equal real factors cannot work.",
+          "Use your calculation to explain how changing the sign affects the result.",
+          "For the single move, show all four products and combine them to find the real and imaginary parts. You can use a drawing to illustrate your calculation."
+        ]
+      }
+    },
+    {
+      "goalId": "5922affd-b1f9-5ad9-963e-25d3734c3b72",
+      "de": {
+        "title": "Wo kann der Stein gestartet sein?",
+        "prompt": "Dein Stein startet bei einer unbekannten komplexen Zahl $z$. Du ziehst 1 ab und quadrierst das Ergebnis. Jetzt steht der Stein bei −9.\nWarum kann der Startwert nicht reell sein? Finde alle möglichen Startpunkte in der Zahlenebene. Prüfe jeden Weg und erkläre, warum es keine weiteren Startpunkte gibt.\nDu kannst diese Regeln nutzen.\n$i^2=-1$\n$a^2-b^2=(a-b)(a+b)$\nAuch bei komplexen Zahlen ist ein Produkt nur dann null, wenn mindestens ein Faktor null ist.",
+        "hint": "Nenne die Zahl nach dem ersten Schritt $w$. Welches Vielfache von $i$ hat das gesuchte Quadrat?\nHast du eine Zahl $u$ mit diesem Quadrat gefunden, dann gilt\n$w^2-u^2=0$.\nWas folgt, wenn du die linke Seite als Produkt schreibst?",
+        "solution": "Setze $w=z-1$. Dann gilt $w^2=-9$.\nFür einen reellen Startwert wäre auch $w$ reell. Sein Quadrat könnte nicht negativ sein.\nWegen $i^2=-1$ gilt $(3i)^2=-9$.\nFür jede Lösung folgt daher\n$w^2-(3i)^2=0$ und damit\n$(w-3i)(w+3i)=0$.\nMindestens ein Faktor muss null sein.\nSomit ist $w=3i$ oder $w=-3i$.\nAddiere wieder 1. Du erhältst $1+3i$ und $1-3i$, also die Punkte $(1,3)$ und $(1,-3)$.\nDie Probe bestätigt beide Startwerte.\n$(1+3i-1)^2=(3i)^2=-9$.\n$(1-3i-1)^2=(-3i)^2=-9$.",
+        "evidenceCriteria": [
+          "Übersetze die Spielregel in eine Gleichung und erkläre, warum ein reeller Startwert ausscheidet.",
+          "Gib die Koordinaten aller Startpunkte an. Prüfe die Werte mit der Spielregel.",
+          "Begründe, dass deine Liste vollständig ist. Die Probe allein zeigt nur, dass die gefundenen Werte passen."
+        ]
+      },
+      "en": {
+        "title": "Where could the piece have started?",
+        "prompt": "Your piece starts at an unknown complex number $z$. Subtract 1 and square the result. The piece is now at −9.\nWhy can't the starting value be real? Find all possible starting points in the complex plane. Check each route and explain why there are no other starting points.\nYou can use these rules.\n$i^2=-1$\n$a^2-b^2=(a-b)(a+b)$\nFor complex numbers too, a product is zero only if at least one factor is zero.",
+        "hint": "Call the number after the first step $w$. Which multiple of $i$ has the required square?\nIf $u$ has that square too, then\n$w^2-u^2=0$.\nWhat follows if you write the left side as a product?",
+        "solution": "Let $w=z-1$. Then $w^2=-9$.\nA real starting value would make $w$ real. Its square could not be negative.\nSince $i^2=-1$, we have $(3i)^2=-9$.\nEvery solution therefore satisfies\n$w^2-(3i)^2=0$ and hence\n$(w-3i)(w+3i)=0$.\nAt least one factor must be zero.\nSo $w=3i$ or $w=-3i$.\nAdd 1 back. You get $1+3i$ and $1-3i$, the points $(1,3)$ and $(1,-3)$.\nCheck both starting values.\n$(1+3i-1)^2=(3i)^2=-9$.\n$(1-3i-1)^2=(-3i)^2=-9$.",
+        "evidenceCriteria": [
+          "Write an equation for the game and explain why no real starting value works.",
+          "Give the coordinates of every starting point and check the values using the rule of the game.",
+          "Explain why your list is complete. Checking your answers only shows that the values you found work."
+        ]
+      }
+    }
+  ]
 }
