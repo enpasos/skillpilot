@@ -2129,19 +2129,53 @@ public class LearnerControllerIntegrationTest {
             assertThat(delta.required("removedLearningAtomicGoalIds").isEmpty()).isTrue();
             assertThat(jsonTextValues(delta.required("addedSeedAtomicGoalIds")))
                     .contains("d2b8f4e7-2418-412b-881f-917f04d26fca", "65cfab82-2269-4a28-880b-5d702e8cfe7a");
-            applySeedFixtureDelta(fixture, key, "Seed", delta);
-            if (fixture.has("currentLearningAtomicGoalIds")) {
-                applySeedFixtureDelta(fixture, key, "Learning", delta);
-            }
-            if (fixture.has("currentLearningAtomicGoalIdsSha256")) {
-                assertThat(fixture.required("currentLearningCount")).isEqualTo(delta.required("beforeLearningCount"));
-                assertThat(fixture.required("currentLearningAtomicGoalIdsSha256"))
-                        .isEqualTo(delta.required("beforeLearningAtomicGoalIdsSha256"));
-                fixture.set("currentLearningCount", delta.required("currentLearningCount"));
-                fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
+            applyReviewedLearningDelta(fixture, key, delta);
+        }
+        // Complex numbers: only HE gains the translation and its exercise. Both HE and RP need
+        // the coordinate reading as preparation. Compare every retained scope, including unchanged SH.
+        JsonNode complex = objectMapper.readTree(Path.of(
+                "../contracts/stage-plan-review-evidence/2026-12-12/complex-math-seed-successor-v1/"
+                        + "seed-fixtures.actual.json").toFile());
+        assertThat(complex.required("checkedScopes").intValue()).isEqualTo(scopes.size());
+        JsonNode complexDeltas = complex.required("scopes");
+        assertThat(complexDeltas.size()).isEqualTo(8);
+        for (String land : List.of("DE-HE", "DE-RP")) {
+            for (String duration : List.of("G8", "G9")) {
+                for (String course : List.of("GK", "LK")) {
+                    String key = String.join("|", CANONICAL_MATH_ID, land, "CrossStage", duration, course);
+                    JsonNode delta = complexDeltas.required(key);
+                    var fixture = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
+                    List<String> seeds = land.equals("DE-HE")
+                            ? List.of("0908a10d-9b8c-4c09-8e8f-04e236bd2af8", "f198e1c7-2c58-4c41-a444-7b3b4040b07e")
+                            : List.of();
+                    var learning = new java.util.ArrayList<>(seeds);
+                    learning.add("b2fab23f-4b80-5f94-97a8-4e821a1bb642");
+                    assertThat(jsonTextValues(delta.required("addedSeedAtomicGoalIds")))
+                            .containsExactlyInAnyOrderElementsOf(seeds);
+                    assertThat(jsonTextValues(delta.required("addedLearningAtomicGoalIds")))
+                            .containsExactlyInAnyOrderElementsOf(learning);
+                    assertThat(delta.required("removedSeedAtomicGoalIds").isEmpty()).isTrue();
+                    assertThat(delta.required("removedLearningAtomicGoalIds").isEmpty()).isTrue();
+                    applyReviewedLearningDelta(fixture, key, delta);
+                }
             }
         }
         return scopes;
+    }
+
+    private void applyReviewedLearningDelta(com.fasterxml.jackson.databind.node.ObjectNode fixture,
+            String key, JsonNode delta) {
+        applySeedFixtureDelta(fixture, key, "Seed", delta);
+        if (fixture.has("currentLearningAtomicGoalIds")) {
+            applySeedFixtureDelta(fixture, key, "Learning", delta);
+        }
+        if (fixture.has("currentLearningAtomicGoalIdsSha256")) {
+            assertThat(fixture.required("currentLearningCount")).isEqualTo(delta.required("beforeLearningCount"));
+            assertThat(fixture.required("currentLearningAtomicGoalIdsSha256"))
+                    .isEqualTo(delta.required("beforeLearningAtomicGoalIdsSha256"));
+            fixture.set("currentLearningCount", delta.required("currentLearningCount"));
+            fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
+        }
     }
 
     private void applySeedFixtureDelta(com.fasterxml.jackson.databind.node.ObjectNode fixture, String key,
@@ -2292,9 +2326,10 @@ public class LearnerControllerIntegrationTest {
         // Since the course rule of 5 December 2026 a GK scope offers no task that directly
         // requires a Leistungskurs goal (HE 18, RP 15, SH 5 tasks; LK loses none).
         // Extremum package 1 (9 December 2026) adds the goal d2b8f4e7 and its exam 65cfab82 to every scope here.
+        // The separate translation goal and exercise are targets in the four Hessian scopes.
         String[][] scopes = {
-                { "DE-HE", "GK", "764", "778" },
-                { "DE-HE", "LK", "922", "936" },
+                { "DE-HE", "GK", "766", "780" },
+                { "DE-HE", "LK", "924", "938" },
                 { "DE-RP", "GK", "703", "713" },
                 { "DE-RP", "LK", "832", "842" },
                 { "DE-SH", "GK", "708", "712" },
