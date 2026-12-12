@@ -25,7 +25,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.TestPropertySource;
 
 /**
- * Three learning paths on the repository catalog. The fixture supplies the learner's scope, focus and prior
+ * Three pilot paths and the revised learning placements. The fixture supplies the learner's scope, focus and prior
  * knowledge. From the first offer onwards every learning action goes through the Claude MCP tools.
  * A pause is a break between two independent sessions, without replaying the old conversation.
  */
@@ -35,6 +35,10 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
     private static final String DIFFERENTIATION_RULES = "858113c5-e53b-57bb-b01f-ba95c3ddcb6f";
     private static final String EXTREMA_EXAM = "65cfab82-2269-4a28-880b-5d702e8cfe7a";
     private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
+    private static final String TABLE = "f39c49c7-003b-471a-a33e-6cfea1d7b7b1";
+    private static final String TABLE_TASK = "54ce7136-5bdd-5d36-b0a5-f9a781bff82a";
+    private static final String UNITS = "3ed3279e-c524-5230-a277-dda89493df6d";
+    private static final String MASS = "af0e2efb-f634-5f2d-abea-b2e1a67a2894";
 
     enum Path {
         A_TANGENT(MATH, "b42bdfcc-3db7-5697-8b3e-69e50962ca86", "b1dcc191-d046-50de-984a-ee5c17157628"),
@@ -118,6 +122,65 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
         }
     }
 
+    static Stream<Arguments> placements() {
+        return Stream.of("DE-BW", "DE-TH", "DE-MV", "DE-ST").flatMap(land ->
+                Stream.of(false, true).map(auto -> Arguments.of(land, auto)));
+    }
+
+    @ParameterizedTest(name = "{0}, Sek I, AutoPilot {1}")
+    @MethodSource("placements")
+    void resumeAtReorderedPlacementWithoutChangingTheCourseRole(String land, boolean autoPilot) throws Exception {
+        boolean tables = land.equals("DE-BW") || land.equals("DE-TH");
+        String subject = tables ? MATH : PHYSICS;
+        String first = tables ? TABLE : UNITS;
+        String next = tables ? TABLE_TASK : MASS;
+        configureSubjectTestCurriculum(null, "SekI", "GK", land, subject);
+        transactions.executeWithoutResult(ignored -> {
+            var scope = learners.getLearnerLandscapeClosure(learnerId, ROOT, "de").stream()
+                    .filter(row -> subject.equals(row.getLandscapeId()))
+                    .findFirst().orElseThrow().getPersonalCurriculumProjection();
+            assertThat(scope.targetGoalIds()).contains(first, next);
+            assertThat(scope.seedAtomicGoalIds()).contains(next);
+            if (tables) {
+                assertThat(scope.seedAtomicGoalIds()).doesNotContain(TABLE);
+                assertThat(scope.requiredByPaths()).containsKey(TABLE);
+            } else {
+                assertThat(scope.seedAtomicGoalIds()).contains(UNITS);
+            }
+            var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+            var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(graph);
+            var prior = new LinkedHashSet<>(prerequisites.transitivePrerequisites(next));
+            assertThat(prior.remove(first)).as("only the table is a hard prerequisite").isEqualTo(tables);
+            prior.addAll(prerequisites.transitivePrerequisites(first));
+            assertThat(prior).doesNotContain(first, next);
+            seedFocus(prior, first, next, autoPilot);
+        });
+
+        var stored = recordedGoals();
+        JsonNode offer = newSession();
+        if (tables) assertThat(ids(offer, false)).contains(TABLE).doesNotContain(TABLE_TASK);
+        else assertThat(ids(offer, false)).contains(UNITS, MASS);
+        var marked = ids(offer, true);
+        assertThat(marked).hasSize(autoPilot ? 1 : 0);
+        String selected = autoPilot ? marked.getFirst() : first;
+        assertThat(selected).isIn(first, next);
+        String remaining = selected.equals(first) ? next : first;
+        var started = writeGoal(offer, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, selected);
+        var resumed = newSession();
+        assertThat(active(resumed)).isEqualTo(selected);
+        assertThat(resumed.required("stateVersion")).isEqualTo(started.required("stateVersion"));
+        assertThat(recordedGoals()).containsExactlyInAnyOrderElementsOf(stored);
+        var after = writeGoal(resumed, ClaudeV1Contract.TOOL_SET_MASTERY, selected);
+        if (!autoPilot) {
+            assertThat(ids(after, false)).contains(remaining);
+            after = writeGoal(after, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, remaining);
+        }
+        assertThat(active(after)).isEqualTo(remaining);
+        assertThat(recordedGoals()).containsAll(stored).contains(selected).doesNotContain(remaining)
+                .hasSize(stored.size() + 1);
+        if (tables) assertThat(after.at("/activeGoal/examData/task").asText()).isNotBlank();
+    }
+
     @Test
     void hessianMotionPartDGrantsOnePlanningCreditWithoutPassingTheUnitOrWritingAnIndividualResult() throws Exception {
         configureHessianMotionUnit("G9", "SekII", "GK");
@@ -154,9 +217,6 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
     }
 
     private void prepare(Path path, String land, boolean autoPilot) {
-        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
-        learner.setAutoPilot(autoPilot);
-        learnerRepository.saveAndFlush(learner);
         var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         if (path == Path.A_EXTREMA || path == Path.C_MOTION || path == Path.C_AREA) checkCourseRole(path, land);
         var prior = new LinkedHashSet<>(new CompletionProfileCompiler().normalizePrerequisites(graph)
@@ -166,9 +226,16 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
         if (path == Path.A_DERIVATIVE) {
             assertThat(prior).as("from graphical slopes to the derivative function").doesNotContain(DIFFERENTIATION_RULES);
         }
+        seedFocus(prior, path.first, path.next, autoPilot);
+    }
+
+    private void seedFocus(Set<String> prior, String first, String next, boolean autoPilot) {
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        learner.setAutoPilot(autoPilot);
+        learnerRepository.saveAndFlush(learner);
         masteryRepository.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
-        learners.setPlannedGoals(learnerId, Set.of(path.first, path.next));
-        for (String goal : List.of(path.first, path.next)) {
+        learners.setPlannedGoals(learnerId, Set.of(first, next));
+        for (String goal : List.of(first, next)) {
             String opening;
             while ((opening = learners.getRequiredUnitOrientationGoalId(learnerId, goal)) != null) {
                 assertThat(prior.add(opening)).as("each entry is needed at most once").isTrue();

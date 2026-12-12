@@ -20,6 +20,10 @@ Im [Vergleich](boards.actual.json) bleiben 350 Kurskombinationen mit 35.825 Teil
 
 Der Vergleich prüft jede Kombination gegen ihren Vorgänger. Er lässt nur die genannte Änderung zu. Die übrigen Pfeile, Teilansichten und Hinweise müssen übereinstimmen. Insbesondere zählt ein Pfeil, hinter dem mehrere Zielpaare stehen, nur einmal je Anzeige.
 
+## Was im Chat ankommt
+
+Vier [Chat-Tests](../math-physics-learning-flow-20261212-phase1-v1/README.md#was-im-backend-geprüft-wurde) prüfen Baden-Württemberg und Thüringen in der Sekundarstufe I mit gespeichertem GK und AutoPilot an und aus. Das übrige Vorwissen ist vorgegeben. Die Tabelle ist eine Vorbereitung, die Aufgabe ein reguläres Ziel. Zunächst ist nur die Tabelle von beiden verfügbar. Nach einer Pause übernimmt die nächste Sitzung das aktive Ziel und die bisherigen Ergebnisse unverändert. Erst nach dem simulierten Erfolg bei der Tabelle lässt sich die Aufgabe im Chat mit ihrem Aufgabentext starten. Für die Aufgabe ist damit noch kein Erfolg gespeichert.
+
 ## Nachprüfung
 
 Mit den Git-Ständen `51229f13c9` und `ba6b91cc13` im lokalen Repository und installierten App-Abhängigkeiten vom Projektstamm aus ausführen. Die Mathematiksichten sind in beiden Ständen gleich. Die zweite Fassung enthält zusätzlich die geänderte Physikprüfung zu Zeitschritten.

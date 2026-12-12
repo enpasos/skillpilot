@@ -25,7 +25,7 @@ In **50 von 90** Physiksichten kommen beide Ziele regulär vor. Vorher standen d
 
 Der Vergleich umfasst **128 Konfigurationen** einschließlich 36 zusammengeführter GK/LK-Profile, einer zusätzlichen Hamburger GK-Lesart und des Fachkatalogs. Nur sechs Zielreihenfolgen ändern sich. Lernorte, Einstiege, Ziele, Vorbereitungen, `after` und der Einheitenbericht bleiben gleich. Es entsteht keine weitere rückwärts angezeigte direkte Voraussetzung. G17 meldet keine Verstöße. Die in W(g) gesicherten Ziel-IDs aller atomaren Physikziele stimmen mit dem Ausgangsstand überein. Beide Projektionen verwenden denselben aktuellen Katalog. Änderungen an Aufgabentexten und Bewertung werden separat geprüft.
 
-Der Befund betrifft die Kursstruktur. Die Prüfung umfasst weder Coach-Chat und gespeicherte Lernstände noch eine Erprobung mit Lernenden.
+Der Vergleich der Ansichten belegt die Kursstruktur. Vier zusätzliche [Chat-Tests](../../math-physics-learning-flow-20261212-phase1-v1/README.md#was-im-backend-geprüft-wurde) prüfen Mecklenburg-Vorpommern und Sachsen-Anhalt in der Sekundarstufe I mit gespeichertem GK und AutoPilot an und aus. Mit dem vorgegebenen Vorwissen sind beide regulären Ziele gleichzeitig wählbar. Die Reihenfolge in der Karte erzwingt keine neue Voraussetzung. Eine zweite Sitzung übernimmt das aktive Ziel und den bisherigen Stand. Nach dem simulierten Erfolg ist nur das bearbeitete Ziel zusätzlich bestanden. Das andere kann im Chat beginnen. Eine Erprobung mit Lernenden steht aus.
 
 ## Nachprüfung
 

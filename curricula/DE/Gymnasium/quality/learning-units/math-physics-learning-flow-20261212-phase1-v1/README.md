@@ -40,16 +40,20 @@ Für `main` zählt der letzte CI-Lauf zum angezeigten Push, für die Vorschau de
 
 ## Was im Backend geprüft wurde
 
-Am 12. Dezember liefen mit dem ersten Mathematikstand lokal 54 automatisierte Fälle erfolgreich. Kein Fall wurde übersprungen.
+Am 12. Dezember bestanden am gemeinsamen Stand mit den 22 geänderten Mathematiksichten lokal 205 verschiedene automatisierte Fälle aus zehn Testklassen. Die Läufe sind je Klasse nur einmal gezählt. Kein Fall wurde übersprungen.
 
 | Prüfung | Fälle | Aussagegrenze |
 | --- | ---: | --- |
-| Chat über die Claude-Schnittstelle | 33 | Die drei Lernwege aus Phase 0 bleiben mit Pause, Wiedereinstieg und beiden AutoPilot-Einstellungen nutzbar. Die Testfälle simulieren die Aufrufe des Coachs. |
+| Chat über die Claude-Schnittstelle | 41 | 33 Fälle zu den drei Lernwegen aus Phase 0 und acht Fälle zu [Tabellen](../math-physics-learning-flow-20261212-tables-v1/README.md) und [Maßeinheiten](../math-physics-learning-flow-20261212-physics-v1/c2/README.md). Die Tests simulieren die Aufrufe des Coachs mit Pause, Wiedereinstieg und beiden AutoPilot-Einstellungen. |
+| Geänderte Prüfungen und Import | 18 | Zwölf Fälle prüfen den Übergang in eine neue Sitzung, sechs den Erhalt früherer Erfolge. |
 | Sitzungssprache | 9 | Der Coach erhält die Felder für die Sitzungssprache und die vorgesehenen Ersatztexte. |
+| Aufgaben im Kurs | 28 | Zwei gemeinsame Beispiele und 26 Integrationsfälle prüfen, was der gespeicherte Kurs anbietet und was beim Wechsel erhalten bleibt. |
+| Persönlicher Lernumfang | 12 | Zwei gemeinsame Beispiele und zehn Integrationsfälle prüfen die Auswahl der Ziele und der nötigen Vorbereitungen. |
+| Lernpläne | 85 | Bestehende Tests prüfen unter anderem Auswahl, Fortsetzung und Abschluss von Plänen. |
 | Anrechnung und offene Ziele | 7 | Die Fälle prüfen, wie der Lernumfang nach einer bestandenen Prüfung und bei offenem eigenständigem Lernbedarf ausgewertet wird. |
 | Prüfungsbelege | 5 | Die Speicherung hält verschiedene Materialfassungen auseinander und schützt den ersten Erfolg bei wiederholter Einreichung. |
 
-Für die beiden [Mathematikprüfungen](math/tasks/README.md) und die vier anschließenden Physikprüfungen liefen am gemeinsamen Stand mit den 22 geänderten Mathematiksichten [18 weitere Fälle](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsAssessmentRevisionIntegrationTest.java) erfolgreich. Kein Fall wurde übersprungen. Die neun und zwölf Fälle der Zwischenstände sind darin enthalten.
+Die [18 Fälle zu geänderten Prüfungen und Import](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsAssessmentRevisionIntegrationTest.java) betreffen zwei [Mathematikprüfungen](math/tasks/README.md) und vier Physikprüfungen.
 
 - In zwölf Fällen beginnt die jeweilige Prüfung im Chat mit AutoPilot an oder aus. Nach einer Pause beginnt eine neue Sitzung in der jeweils anderen Sprache. Eine veraltete Bewertung und eine Punktzahl knapp unter der aktuellen Grenze ändern den Stand nicht. Genau an der Grenze entsteht ein Beleg für die aktuelle Aufgabe.
 - Sechs Fälle importieren die signierte Sicherung eines alten Erfolgs zweimal. Der inzwischen erreichte neue Erfolg bleibt bestehen. Für Wachstum und Gondel steht neben der früheren Grenze von 10 aus 20 Punkten die neue von 16 aus 20. Bei der Modellrechnung bleiben sogar zwei verschiedene Skalen erhalten (11 aus 12 und 51 aus 60).
@@ -73,6 +77,11 @@ python3 -B scripts/test_progress_dashboard.py
   --tests com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest \
   --tests com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsAssessmentRevisionIntegrationTest \
   --tests com.skillpilot.backend.ai.CoachSessionLanguageTest \
+  --tests com.skillpilot.backend.service.CourseTaskScopeFixtureTest \
+  --tests com.skillpilot.backend.service.CourseTaskScopeIntegrationTest \
+  --tests com.skillpilot.backend.service.LearnerScopeFixtureTest \
+  --tests com.skillpilot.backend.service.PersonalCurriculumLearningScopeIntegrationTest \
+  --tests com.skillpilot.backend.service.LearnerLearningPlanServiceIntegrationTest \
   --tests com.skillpilot.backend.service.RegularTargetCreditIntegrationTest \
   --tests com.skillpilot.backend.service.VerifiedExamPassIntegrationTest)
 ~~~
