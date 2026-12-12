@@ -10,14 +10,14 @@ Four inputs determine what the compiler produces.
 
 1. The build profile pins source paths, output, package identity, resources, path relocations and exact counts.
 2. The ontology profile binds the FWU Core repository, commit, file, IRI and digest.
-3. The [semantic kind ledger](repo:curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) assigns a kind to every goal. It records 814 `curricularAtomic`, 241 `curricularArea`, 242 `practiceAssessment`, seven `programStructure`, six `memory`, eleven `runtimeSupport` and two `orientation`.
+3. The [semantic kind ledger](repo:curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) assigns a kind to every goal. It records 814 `curricularAtomic`, 241 `curricularArea`, 242 `practiceAssessment`, seven `programStructure`, six `memory`, eleven `runtimeSupport` and three `orientation`.
 4. The field registry, normalization profile and closed schemas define the fields. `field-coverage.json` distinguishes fields present in the model from those available only in the schema.
 
 ### Generated model, digests and evidence {#sec:qal-release-structure}
 
 The compiler builds the model in a temporary directory under `tmp/` and promotes it as a whole. It contains the catalog, views, cards, resource index, runtime catalog, transitive dependencies, migration aliases, source and mapping evidence, quality reports and build reports. The runtime declares `learningUnitsV1`, `assessmentMaterialsV1` and the new `localizedResourceLinksAndRubricsV1`. Each English scoring step retains its ID, order and points. The local partial order `childOrder.after`, learning unit reviews and exact assessment media bytes are preserved.
 
-`semantic-content-index.json` identifies model content independently of local paths. Changes to goals, tasks, views or media require us to review affected evidence and bind the new content. The optional package run expects **1,135 ZIP entries with 1,133 manifest file records**. Three additional schemas describe the landscape, resource index and runtime catalog in version 1.5. An OWL round trip requires separate evidence.
+`semantic-content-index.json` identifies model content independently of local paths. Changes to goals, tasks, views or media require us to review affected evidence and bind the new content. The optional package run expects **1,136 ZIP entries with 1,134 manifest file records**. Three additional schemas describe the landscape, resource index and runtime catalog in version 1.5. An OWL round trip requires separate evidence.
 
 Mappings, the official source index, source goal references and quality evidence remain distinct. `requires` identifies preparation. Coverage depends on the task, scoring rubric and `examData.coveredGoalIds`. Source and rights clearance and trials with learners each require separate review.
 

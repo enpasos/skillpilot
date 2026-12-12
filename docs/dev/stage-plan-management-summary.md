@@ -23,7 +23,7 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
-## 12. Dezember 2026, 20:17 MEZ – Wozu brauchen wir komplexe Zahlen?
+## 12. Dezember 2026, 21:10 MEZ – Wozu brauchen wir komplexe Zahlen?
 
 [PR #472](https://github.com/enpasos/skillpilot/pull/472) öffnet Q4.3 mit der Frage, wie man von 1 zu −1 gelangt, wenn man zweimal mit demselben Faktor multipliziert. Ein Einstieg und zwei freiwillige Übungen sind umgesetzt. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 Abschlüssen sowie 0 neue reale Stufenpläne hinzu.
 
@@ -31,7 +31,7 @@ CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
 **Prüfstand.** Die [Gegenproben](https://github.com/enpasos/skillpilot/blob/c6f8b891fd3ee39cb263a6c5cace64e19062c35d/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-entry-v1/README.md) unterscheiden unabhängige fachliche KI-Prüfung, Browserdarstellung und simulierte Coach-Abläufe. In 24 von 350 Kombinationen kommt der Einstieg hinzu. Vorher und nachher ergeben sich 757 Rückgriffe auf 35.777 sichtbaren Tafeln. Erprobung mit Lernenden, Integration und CI auf `main` stehen aus. Als Nächstes prüfen wir die selbstständige Anwendung am Ende der Einheit.
 
-## 12. Dezember 2026, 20:17 MEZ – Was die Lernenden selbst zeigen müssen
+## 12. Dezember 2026, 21:10 MEZ – Was die Lernenden selbst zeigen müssen
 
 Bei Pendel, Induktion, Optik und Transformator entscheidet jetzt auch die fachliche Begründung über das Bestehen. Am Einzelspalt erarbeiten die Lernenden die Phasendifferenz. Die nötige Integrationsregel steht in der Aufgabe. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 abgeschlossenen Arbeiten hinzu. 0 weitere reale Stufenpläne sind aktiviert.
 
@@ -43,7 +43,7 @@ Bei Pendel, Induktion, Optik und Transformator entscheidet jetzt auch die fachli
 
 **Prüfstand.** Die Aufgaben wurden in beiden Sprachen unabhängig durch KI geprüft. Lokale Backendfälle belegen den Wiedereinstieg mit beiden AutoPilot-Einstellungen, den Sprachwechsel und die Wiederherstellung älterer Erfolge. Mit dem installierten Mathematikarchiv bestanden alle 15 Prüfungen des Paketbetriebs. Die Weitergabe bleibt bis zur Rechteprüfung gesperrt. Die Durchführung des Schulversuchs, die Beurteilung freier Antworten im Unterricht und die Erprobung mit Lernenden stehen aus.
 
-**Lieferstand.** Die Änderungen zu [#192](https://github.com/enpasos/skillpilot/issues/192), [#230](https://github.com/enpasos/skillpilot/issues/230) und [#232](https://github.com/enpasos/skillpilot/issues/232) sind mit [PR #469](https://github.com/enpasos/skillpilot/pull/469) auf [`main`](https://github.com/enpasos/skillpilot/commit/f23c46949383a247ba555d6d4ce2bdb81b1e7dc5) integriert. Der [CI-Lauf nach der Integration](https://github.com/enpasos/skillpilot/actions/runs/49013876213) läuft. Als Nächstes folgen die eigenständigen Nachweise zum elastischen Stoß, zu den Wellenarten und zur Paarvernichtung.
+**Lieferstand.** Die Änderungen zu [#192](https://github.com/enpasos/skillpilot/issues/192), [#230](https://github.com/enpasos/skillpilot/issues/230) und [#232](https://github.com/enpasos/skillpilot/issues/232) sind mit [PR #469](https://github.com/enpasos/skillpilot/pull/469) auf [`main`](https://github.com/enpasos/skillpilot/commit/f23c46949383a247ba555d6d4ce2bdb81b1e7dc5) integriert. Der [CI-Lauf nach der Integration](https://github.com/enpasos/skillpilot/actions/runs/49013876213) wurde nach dem nächsten Merge abgebrochen. Die [Prüfung des Folgestands](https://github.com/enpasos/skillpilot/actions/runs/49018750461) ist noch offen. Als Nächstes folgen die eigenständigen Nachweise zum elastischen Stoß, zu den Wellenarten und zur Paarvernichtung.
 
 ## 12. Dezember 2026, 12:02 MEZ – Hochschulkurs Lineare Algebra
 
