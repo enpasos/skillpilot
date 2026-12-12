@@ -9390,7 +9390,7 @@ public class LearnerService {
                     masteryMap,
                     projectedFocusIds,
                     plannedIds,
-                    scope, waived).stream().filter(goal -> isNavigationInFollowedScope(
+                    scope, waived, false).stream().filter(goal -> isNavigationInFollowedScope(
                             goal.id(), foreignScopes.apply(goal.id()), unitOrientationScopes)).toList();
             if (requiredOrientationGoals.stream().anyMatch(goal -> !unitOrientationScopes.containsKey(goal.id()))) {
                 return requiredOrientationGoals.stream()
@@ -9601,8 +9601,10 @@ public class LearnerService {
                 masteryMap,
                 projectedFocusIds,
                 plannedIds,
-                scope, waived).stream().filter(goal -> isNavigationInFollowedScope(
-                        goal.id(), foreignScopes.apply(goal.id()), unitOrientationScopes)).toList();
+                scope, waived, subjectContinuation).stream().filter(goal -> isNavigationInFollowedScope(
+                        goal.id(), foreignScopes.apply(goal.id()), unitOrientationScopes))
+                .filter(goal -> !subjectContinuation || isNavigationInFollowedScope(
+                        goal.id(), followedScope, unitOrientationScopes)).toList();
         if (requiredOrientationGoals.stream().anyMatch(goal -> !unitOrientationScopes.containsKey(goal.id()))) {
             return orderFrontierByProjection(requiredOrientationGoals.stream()
                     .filter(goal -> isNavigationInFollowedScope(goal.id(), followedScope, unitOrientationScopes)).toList(), projection);
@@ -10291,7 +10293,8 @@ public class LearnerService {
             List<String> projectedFocusIds,
             List<String> plannedIds,
             Set<String> scope,
-            Set<String> waived) {
+            Set<String> waived,
+            boolean subjectContinuation) {
         if (scope == null || scope.isEmpty()) {
             return Collections.emptyList();
         }
@@ -10320,11 +10323,12 @@ public class LearnerService {
         // Keep the old broad landscape orientations' continuity policy separately.
         Set<String> openUnitOrientations = unmasteredOrientationGoals.stream().map(FrontierGoal::id)
                 .filter(unitScopes::containsKey).collect(Collectors.toSet());
-        boolean explicitGuidedEntry = projectedOpenings(projection).stream()
-                    .anyMatch(unit -> projectedFocusIds.contains(unit.focusId()))
-                || !projectedFocusIds.isEmpty() && projectedFocusIds.stream()
-                    .allMatch(id -> isAtomicGoal(visibleGoals.get(id))) && projectedFocusIds.stream()
-                    .anyMatch(id -> unitScopes.values().stream().anyMatch(unitScope -> unitScope.contains(id)));
+        // Subject continuation expands the whole subject to atoms. This search
+        // scope says nothing about which unit the learner wants to enter.
+        boolean explicitGuidedEntry = !subjectContinuation && (
+                projectedOpenings(projection).stream().anyMatch(unit -> projectedFocusIds.contains(unit.focusId()))
+                || !projectedFocusIds.isEmpty() && projectedFocusIds.stream().allMatch(id -> isAtomicGoal(visibleGoals.get(id)))
+                    && projectedFocusIds.stream().anyMatch(id -> unitScopes.values().stream().anyMatch(unit -> unit.contains(id))));
         String projectionStateFilterId = resolveProjectionStateFilterId(learner);
         return unmasteredOrientationGoals.stream()
                 .filter(orientationGoal -> {
@@ -10334,12 +10338,13 @@ public class LearnerService {
                         return openUnitOrientations.stream().noneMatch(parent -> !parent.equals(orientationGoal.id())
                                 && unitScopes.get(parent).contains(orientationGoal.id()));
                     }
-                    Set<String> relevantScope = resolveRelevantPlannedScope(
-                            orientationGoal.id(),
-                            projectedFocusIds,
-                            structuralGoals,
-                            scope);
                     String landscape = landscapeService.getLandscapeIdForGoal(orientationGoal.id());
+                    // The subject query lists every atom separately. Looking for the
+                    // parent of an introduction in that list would find only itself.
+                    Set<String> relevantScope = subjectContinuation
+                            ? scope.stream().filter(id -> Objects.equals(landscape, landscapeService.getLandscapeIdForGoal(id)))
+                                    .collect(Collectors.toSet())
+                            : resolveRelevantPlannedScope(orientationGoal.id(), projectedFocusIds, structuralGoals, scope);
                     boolean hasUnitEntryOnThisPath = explicitGuidedEntry && unitScopes.entrySet().stream()
                             .filter(entry -> Objects.equals(landscape, landscapeService.getLandscapeIdForGoal(entry.getKey())))
                             .filter(entry -> scope.stream().anyMatch(entry.getValue()::contains))

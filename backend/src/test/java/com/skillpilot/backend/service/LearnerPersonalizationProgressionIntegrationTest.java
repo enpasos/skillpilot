@@ -365,6 +365,10 @@ class LearnerPersonalizationProgressionIntegrationTest {
                 .filteredOn(goal -> "Orientation required".equals(goal.reason()))
                 .extracting(goal -> goal.id())
                 .containsExactly(Q43_OPENING_ID);
+        assertThat(learnerService.getPersonalCurriculumSubjectFrontier(learner.getSkillpilotId(), MATH_ID))
+                .filteredOn(goal -> "Orientation required".equals(goal.reason()))
+                .extracting(goal -> goal.id())
+                .containsExactly(Q43_OPENING_ID);
 
         Mastery existingProgressMastery = masteryRepository.findById(new MasteryId(
                         learner.getSkillpilotId(),
@@ -377,6 +381,10 @@ class LearnerPersonalizationProgressionIntegrationTest {
         learnerRepository.saveAndFlush(learnerWithExistingActiveGoal);
 
         assertThat(learnerService.getRichFrontier(learner.getSkillpilotId()))
+                .filteredOn(goal -> "Orientation required".equals(goal.reason()))
+                .extracting(goal -> goal.id())
+                .containsExactly(Q43_OPENING_ID);
+        assertThat(learnerService.getPersonalCurriculumSubjectFrontier(learner.getSkillpilotId(), MATH_ID))
                 .filteredOn(goal -> "Orientation required".equals(goal.reason()))
                 .extracting(goal -> goal.id())
                 .containsExactly(Q43_OPENING_ID);
