@@ -949,6 +949,87 @@ class LearningFlow(unittest.TestCase):
         self.blobs["pr:" + flow.FROZEN] = b'{"scoredPhysicsPayloads":[]}'
         self.assertEqual(self.measure()["preview"]["physics"], [])
 
+    def test_decisions_are_bound_to_matching_pairs_and_counterprobes(self):
+        scope = {"transitionsById": {"C1": ["aaaaaaaa", "bbbbbbbb"], "C2": []},
+                 "mergesById": {"cccccccc": "dddddddd"}}
+        c = [{"id": name, "decision": decision, "summary": "Reviewed"} for name, decision in
+             (("C1", "candidate"), ("C2", "order"))]
+        pair = {"from": "cccccccc", "to": "dddddddd", "decision": "retain", "differingRoles": 12}
+        records = {
+            "annex-c/decisions.json": {"revision": "scope", "decisions": c + c},
+            "annex-c/transitions.actual.json": {"revision": "scope", "transitions": {
+                "C1": {"forward": [], "reverse": [], "trial": {"edits": ["aaaaaaaa>bbbbbbbb"]}},
+                "C2": {"forward": ["x>y"], "reverse": []}}},
+            "annex-d/comparisons.actual.json": {"source": "scope", "pairs": [pair, pair],
+                                                "probes": [{"name": "redirect", "displaced": ["x"]}]},
+        }
+
+        def counts(revision="scope"):
+            return flow.reviewed_pairs(scope, revision, records.get, ["cccccccc", "dddddddd"],
+                                       ["aaaaaaaa", "bbbbbbbb"])
+
+        self.assertEqual(counts(), {"transitions": 2, "candidates": 1, "retained": 1})
+        self.assertEqual(sum(counts("another").values()), 0)
+        pair["to"] = "cccccccc"
+        scope["transitionsById"]["C1"].reverse()
+        self.assertEqual(counts(), {"transitions": 1, "candidates": 0, "retained": 0})
+
+    def test_math_task_needs_predecessor_and_current_bytes(self):
+        before, after = {"value": 29.10}, {"value": 19.10}
+        goal = "12345678"
+        row = {"goalId": goal, "previousExamDataSha256": flow.exam_digest(before),
+               "currentExamDataSha256": flow.exam_digest(after)}
+        records = {"math/tasks/task-correction.successor.actual.json": {"rows": [row]},
+                   "math/tasks/catalog-delta.actual.json": {"changes": [{**row, "previousExamData": before}]}}
+
+        def measure(exam):
+            return flow.mathematics_changes(lambda p: records.get(p, {}), {goal: {"examData": exam}})
+
+        self.assertEqual(measure(after), [goal])
+        self.assertEqual(measure(before), [])
+        row["previousExamDataSha256"] = "f" * 64
+        self.assertEqual(measure(after), [])
+
+    def test_map_counts_require_the_same_view_and_catalog_inputs(self):
+        names = [f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{x}.de.json"
+                 for x in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
+        views = ["b.view.json", "a.view.json"]
+        files = {path: path.encode() for path in names + views}
+        entries = [path.encode() + b"\0" + hashlib.sha256(files[path]).digest() for path in sorted(files)]
+        record = {"inputsSha256": hashlib.sha256(b"".join(entries)).hexdigest(),
+                  "regions": [{"jurisdiction": "DE-BY", "after": {"backflows": 3}}],
+                  "before": {"backflows": 5}, "after": {"backflows": 3}}
+        self.assertEqual(flow.board_counts(record, files.get, views),
+                         {"backflows": 3, "prior": 5, "byRegion": {"by": 3}})
+        self.assertIsNone(flow.board_counts(record, files.get, views[1:]))
+        self.assertIsNone(flow.board_counts(record, files.get, views + ["new.view.json"]))
+        files[names[-1]] = b"changed"
+        self.assertIsNone(flow.board_counts(record, files.get, views))
+
+    def test_a_working_document_is_never_counted_in_a_pr(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        self.plan["phase1"] = "work"
+        self.blobs["pr:pilot/README.md"] = b"Pilot"
+        measured = self.measure()
+        with TemporaryDirectory() as repo:
+            root = Path(repo)
+            for subject in ("MATHEMATIK", "PHYSIK"):
+                path = f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
+                (root / path).parent.mkdir(exist_ok=True, parents=True)
+                (root / path).write_bytes(self.blobs["pr:" + path])
+            folder = root / "work" / "math"
+            folder.mkdir(parents=True)
+            self.assertIsNone(flow.working_review(root, measured))
+            path = root / flow.GYM / "canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
+            goal = {**self.math, "resourceLinks": [{"url": "/new.png"}]}
+            path.write_text(json.dumps({"goals": [goal]}))
+            (folder / "catalog-delta.actual.json").write_text(json.dumps({
+                "goalId": goal["id"], "current": goal, "previous": {"requires": ["eeeeeeee"]}}))
+            self.assertEqual(flow.working_review(root, measured)["mathChanges"], ["cccccccc"])
+            self.assertEqual(measured["main"]["mathChanges"], [])
+            self.assertEqual(measured["preview"]["mathChanges"], [])
+
     def test_order_uses_direct_requirements_and_stated_precedence_only(self):
         plan = r"""
 | `MM01` | Stufe | Titel | 3 | 3 | — | `MA1.01`, `MA1.02`, `MA1.03` |

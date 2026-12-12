@@ -6,6 +6,7 @@ Run python3 scripts/progress_dashboard.py to serve http://127.0.0.1:8770. The Vi
 serves the same page at /__progress-dashboard/ using --json. Use --once for an offline copy.
 The anonymous fetch uses private refs for main and the implementation PR. With --no-fetch
 the comparison reads the locally tracked branch. No checkout or tracking branch changes.
+Use --working-tree to show local Phase 1 evidence alongside both Git snapshots.
 The counting helpers below are shared with unit_review_report and the historical measurements.
 """
 
@@ -28,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_course_formulas import formula_findings, texts  # noqa: E402
 from check_exam_pass_marks import above_achievable_pass_mark  # noqa: E402
-from learning_flow_progress import learning_flow  # noqa: E402
+from learning_flow_progress import learning_flow, working_review  # noqa: E402
 
 PLAN = ROOT / "scripts/config/progress-dashboard-plan.json"
 PAGE = ROOT / "scripts/config/progress-dashboard.html"
@@ -1171,7 +1172,13 @@ def measure_current(arguments):
         else:
             fetched = fetch(arguments.remote)
     ensure_reference()
-    return {**report(plan, fetched), "previewFetched": refreshed}
+    data = {**report(plan, fetched), "previewFetched": refreshed}
+    if arguments.working_tree:
+        try:
+            data["working"] = working_review(ROOT, data)
+        except (OSError, ValueError, KeyError, TypeError):
+            data["workingError"] = True  # A draft being rewritten must not mask a successful remote refresh.
+    return data
 
 
 def ensure_reference():
@@ -1228,6 +1235,7 @@ def main():
     parser = argparse.ArgumentParser(description="Local mathematics and physics progress dashboard.")
     parser.add_argument("--once", action="store_true", help="write the page to tmp/progress-dashboard and stop")
     parser.add_argument("--json", action="store_true", help="measure once and print what the page reads as JSON")
+    parser.add_argument("--working-tree", action="store_true", help="show local Phase 1 comparisons separately")
     parser.add_argument("--no-fetch", action="store_true", help="use the main that is already here")
     parser.add_argument("--port", type=int, default=8770)
     parser.add_argument("--minutes", type=float, default=5, help="time between two measurements")

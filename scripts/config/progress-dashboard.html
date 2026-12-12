@@ -134,16 +134,16 @@ function render() {
   $('when').textContent = (fetched ? 'main abgerufen am ' + stamp(fetched) : 'Lokaler Stand von main · Messung vom ' + stamp(generated)) +
     (p ? (data.previewFetched ? ' · PR gleichzeitig abgerufen' : ' · Lokale PR-Vorschau') + ' · Die Vorschau zählt separat.' : ' · Keine abweichende PR-Vorschau verfügbar.')
   function metric(label, count, total='') {
-    return `<div class="metric"><div class="small">${label}</div><b>${count(m)}${total ? ' <small>/ '+total+'</small>' : ''}</b>
+    return `<div class="metric"><div class="small">${label}</div><b>${count(m)}${total ? ' <small>/ '+total+'</small>' : ''} <small>main</small></b>
       ${p ? `<span class="badge pr">${prName} · ${count(p)}</span>` : ''}</div>`
   }
   $('stats').innerHTML = metric('Lernwege mit Material',cases,plan.cases.length) + metric('Aufgaben mit Auswertung',tasks) +
-    metric('Änderungen im Katalog',a=>Number(a.math)+a.physics.length) + metric('Chat-Tests im Prüfplan',a=>a.chat)
+    metric('Änderungen im Katalog',a=>Number(a.math)+a.physics.length+a.mathChanges.length) + metric('Chat-Tests im Prüfplan',a=>a.chat)
   const open = new Set([...document.querySelectorAll('details[open]')].map(e=>e.id))
   const first = !$('phases').children.length
   function phase(index, title, caption, status, body, style='') {
     const id = 'phase-'+index
-    return `<details id="${id}" ${open.has(id) || first && !index ? 'open' : ''}>
+    return `<details id="${id}" ${open.has(id) || first && index === (data.working || latest.review.transitions || latest.review.retained ? 1 : 0) ? 'open' : ''}>
       <summary><span class="num">${index}</span><div class="summary"><strong>${title}</strong><small>${caption}</small></div>
       <span class="badge ${style}">${status}</span></summary><div class="body">${body}</div></details>`
   }
@@ -155,7 +155,14 @@ function render() {
   const v = m.views
   const reachable = m.paths
   const scope = plan.cases.flatMap(item=>item.units).length
-  const viewTable = Object.entries(lands).map(([id,name])=>`<tr><td>${name}</td><td>${v.mathematik[id]||0}</td><td>${v.physik[id]||0}</td></tr>`).join('')
+  const boards = data.working?.boards || latest.boards
+  const basis = data.working?.boards ? 'Arbeitskopie' : p ? prName : 'main'
+  const boardInfo = boards ? `<p><strong>Lernkarte · ${basis}</strong> · ${boards.combinations} Kurskombinationen mit ${boards.boards.toLocaleString('de-DE')} Teilansichten. Die Zahl der rückwärts gerichteten Pfeile beträgt vor der Änderung ${boards.prior} und danach ${boards.backflows}.</p>
+    <p class="small">Derselbe Pfeil kann in mehreren Kursen vorkommen. Gezählt wird jedes Vorkommen in der Lernkarte. Phase 2 untersucht dagegen die vorgeschlagene Reihenfolge im Dossier.</p>` : ''
+  const viewTable = Object.entries({...lands, de:'Bundesweit'}).map(([id,name])=>
+    `<tr><td>${name}</td><td>${v.mathematik[id]||0}</td><td>${v.physik[id]||0}</td>${boards ? `<td>${boards.byRegion[id] ?? '–'}</td>` : ''}</tr>`
+  ).join('')
+
   function conflicts(snapshot) {
     return Object.entries(snapshot.later || {}).flatMap(([subject,items]) =>
       items.map(([unit,goal,other,need])=>[subject==='mathematik'?'Mathematik':'Physik',unit,goal,other,need]))
@@ -175,6 +182,25 @@ function render() {
     <label class="picker">Prüffälle anzeigen <select id="comparison">${options}</select></label>
     <div class="table-wrap" tabindex="0" aria-label="Prüffälle zur Reihenfolge">
     <table><thead><tr><th>Fach</th><th>Ziel</th><th>Spätere Voraussetzung</th></tr></thead><tbody id="conflicts"></tbody></table></div>`
+  const evidence = 'blob/' + latest.sha + '/' + plan.phase1
+  const reviewed = latest.review
+  const records = reviewed.transitions + reviewed.retained
+  const work = data.working
+  const workNote = data.workingError ? '<p class="caution">Lokale Entwürfe derzeit nicht lesbar.</p>' : work ?
+    `<div class="caution"><strong>Lokaler Entwurf · separat gezählt</strong>
+      <p>Für ${work.transitions} von ${s.transitions} Übergängen in Physik liegen Gegenproben vor. Davon kommen ${work.candidates} als direkte Voraussetzung infrage.
+      In Mathematik bleiben ${work.retained} von ${s.candidates.length} Zielpaaren getrennt. ${work.mathChanges.length} Änderungen stimmen mit dem lokalen Mathematikkatalog überein.</p>
+      <p class="small">Arbeitskopie vom ${stamp(generated)} · Die Werte für main und PR bleiben davon getrennt.</p></div>` : ''
+  function reviewedRow(title, key, total, path) {
+    return `<div class="case"><div>${reviewed[key] ? link(evidence + path, title) : title}<small>${total} im Dossier</small></div>
+      <span class="badge main">main · ${m.review[key]}</span>${p ? `<span class="badge pr">${pr} · ${p.review[key]}</span>` : ''}</div>`
+  }
+  const findings = reviewedRow('Physik · Übergänge mit Gegenprobe','transitions',s.transitions,'/annex-c/README.md') +
+    reviewedRow('Mathematik · Zielpaare getrennt beibehalten','retained',s.candidates.length,'/annex-d/README.md') +
+    (reviewed.transitions ? `<p>${reviewed.candidates} direkte Voraussetzungen kommen für eine weitere Prüfung infrage. Die Gegenprobe allein ändert den Lernweg nicht.</p>` : '') +
+    (latest.mathChanges.length ? `<p>${latest.mathChanges.length} Änderungen in Mathematik stimmen mit dem Katalog überein.</p>
+      <div class="links">${latest.mathChanges.includes('2143e9e8') ? link(evidence+'/math/README.md','Tangentensteigung') : ''}
+      ${latest.mathChanges.some(id=>id!=='2143e9e8') ? link(evidence+'/math/tasks/README.md','Wachstum und Gondel') : ''}</div>` : '')
   $('phases').innerHTML =
     phase(0,'Drei Lernwege erproben',`${scope} Einheiten · Anzahl der Aufgaben mit passender Auswertung je Lernweg`,
       cases(latest) > cases(m) ? 'Material im PR' : cases(m) ? 'Material auf main' : 'Material offen',
@@ -183,8 +209,8 @@ function render() {
       <div class="caution"><strong>Erprobung mit Lernenden offen.</strong> Können sie das Gelernte nach der Pause ohne Hilfe auf eine neue Aufgabe übertragen?</div>
       <div class="links">${latest.hasReport ? link(report+'/README.md','Befunde und Gegenproben') : ''}${link(doc+'#phase-0','Prüfauftrag')}</div>`,
       cases(latest)>cases(m)?'pr':cases(m)?'main':'') +
-    phase(1,'Ziele und Voraussetzungen prüfen',`${s.transitions} Übergänge in Physik · ${s.merges} Vorschläge für ${s.candidates.length} Mathematikziele`,'Fachprüfung offen',
-      `<p>Für ${s.pairs.length} Übergänge nennt Anhang C ein konkretes Zielpaar. Auf main sind ${reachable.direct||0} direkt und ${reachable.indirect||0} indirekt verbunden. Bei ${reachable.absent||0} fehlt ein Pfad.${reachable.unknown?' Bei '+reachable.unknown+' Paaren fehlt eine ID.':''}</p>
+    phase(1,'Ziele und Voraussetzungen prüfen',`${s.transitions} Übergänge in Physik · ${s.merges} Vorschläge für ${s.candidates.length} Mathematikziele`,work ? 'Lokale Prüfung' : records ? 'Gegenproben' : 'Fachprüfung offen',
+      workNote + findings + `<p>Für ${s.pairs.length} Übergänge nennt Anhang C ein konkretes Zielpaar. Auf main sind ${reachable.direct||0} direkt und ${reachable.indirect||0} indirekt verbunden. Bei ${reachable.absent||0} fehlt ein Pfad.${reachable.unknown?' Bei '+reachable.unknown+' Paaren fehlt eine ID.':''}</p>
       <p>Jedes Paar braucht eine fachliche Entscheidung. Eine neue Kante kann den Lernweg unnötig einschränken. Bei den übrigen ${s.transitions-s.pairs.length} Übergängen geht es um Reihenfolge oder Hilfen.</p>
       <p>Von ${s.candidates.length} zur Zusammenführung vorgeschlagenen Mathematikzielen stehen ${m.existing} im Katalog. Erst Aufgaben, Quellen und Kursrollen zeigen, ob die Leistungen gleichwertig sind.</p>`) +
     phase(2,'Einheiten und Methoden ordnen',`${math.units} Mathematik- und ${physics.units} Physikeinheiten · ${s.bridges} fachübergreifende Brücken`,
@@ -193,8 +219,9 @@ function render() {
       <p>Für jede Methode zählt ihre erste Anwendung. Zum Beispiel braucht die Simulation in S1.12 bereits die Zeitschritte aus MA5.02.</p>${orderTable}`) +
     phase(3,'Länder und Kurse abgleichen',`${Object.keys(lands).length} Länder · ${size(v.mathematik)} Mathematik- und ${size(v.physik)} Physiksichten auf main`,'Bestand',
       `<p>Die Tabelle zählt die vorhandenen Sichten nach Land, Stufe und Kurs. Für die Abnahme muss jede Einheit auch mit den persönlichen Kursfiltern und Vorbereitungen erreichbar sein.</p>
-      <table><thead><tr><th>Land</th><th>Mathematik</th><th>Physik</th></tr></thead><tbody>${viewTable}
-      <tr><td>Bundesweit</td><td>${v.mathematik.de||0}</td><td>${v.physik.de||0}</td></tr></tbody></table>`) +
+      ${boardInfo}<div class="table-wrap" tabindex="0" aria-label="Kursangebote und Lernkarte">
+      <table><thead><tr><th>Land</th><th>Mathematik</th><th>Physik</th>${boards ? '<th>Rückpfeile</th>' : ''}</tr></thead>
+      <tbody>${viewTable}</tbody></table></div>`) +
     phase(4,'Lernstände und Belege schützen',`Geänderte Prüfungen mit passendem W1-Nachweis auf main · ${m.physics.length}${p?'  /  '+prName+' · '+p.physics.length:''}`,latest.physics.length?'Teilprüfung':'Offen',
       `<p>Der Abgleich prüft die Vorgängerversion, die aktuelle Prüfungsfassung und den Fingerabdruck des Nachweises. Frühere Ergebnisse gelten für die damals bearbeitete Fassung.</p>
       <p>Offen bleibt die vollständige Gegenprobe für gespeicherte Erfolge, offene Ziele, Pläne, Prüfungsbelege und Kurswechsel.</p>
