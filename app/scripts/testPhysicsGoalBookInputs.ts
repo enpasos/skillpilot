@@ -4777,7 +4777,10 @@ const slitPlaces = readJson<HessenRelocationReceipt>(
 assert.equal(slitPlaces.predecessorPath, c14ReceiptPath)
 assert.equal(slitPlaces.predecessorSha256, sha256(readFileSync(resolve(repoRoot, c14ReceiptPath), 'utf8')))
 const slitPaths = allPhysicsViewPaths.filter(path => !/-seki[.-]|[/]de-bw-(sekii-)?gk[.]view[.]json$/u.test(path))
-assert.equal(slitPaths.length, 70)
+// These lower-stage excerpts retain their own learning path. Only root lookups change.
+slitPaths.push(...allPhysicsViewPaths.filter(path => /[/]de-(?:bb|be|by|hh|rp|sn|th)-seki[.]view[.]json$/u.test(path)))
+slitPaths.sort(compareCodePoints)
+assert.equal(slitPaths.length, 77)
 assert.deepEqual(slitPlaces.views.map(row => row.path).sort(compareCodePoints), slitPaths)
 const atC14 = new Map([...c14Receipt.views, ...c2Receipt.views].map(row => [row.path, row.currentSha256]))
 const beforeSlit = new Map<string, string>()
@@ -4787,6 +4790,17 @@ for (const row of slitPlaces.views) {
   assert.deepEqual(row.admittedTargetGoalIds, [], row.path)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  if (row.path.endsWith('-seki.view.json')) {
+    assert.deepEqual(row.addedExactReferences, [], row.path)
+    const by = row.path.endsWith('/de-by-seki.view.json')
+    assert.deepEqual(row.removedExactReferences.map(r => String(r.reference.goalId).slice(0, 8)).sort(),
+      by ? ['19f170e4', '571793bd', '94b48b93', 'c63bbffd'] : [], row.path)
+    for (const removed of row.removedExactReferences) {
+      assert.deepEqual(removed.path, ['physics-root'])
+      assert.equal(removed.reference.projectionRole, 'prerequisiteOnly')
+      assert.equal(h2ReferencePlaces(after.rootNodes).filter(ref => h2RefKey(ref) === h2RefKey(removed)).length, 1)
+    }
+  }
   beforeSlit.set(row.path, priorRaw)
 }
 const rawAtC14 = (path: string) => beforeSlit.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')

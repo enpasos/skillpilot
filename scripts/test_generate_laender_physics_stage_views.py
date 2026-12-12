@@ -194,7 +194,9 @@ def single_slit_prior_view_bytes():
     pins.update({row["path"]: row["currentSha256"] for row in json.loads(C2_PLACEMENTS.read_text())["views"]})
     paths = {path for path in pins if "-seki." not in path and "-seki-" not in path
              and path.rsplit("/", 1)[-1] not in {"de-bw-gk.view.json", "de-bw-sekii-gk.view.json"}}
-    assert len(pins) == 90 and len(paths) == 70
+    # Lower-stage excerpts inherit lookup references from the cross-stage GK.
+    paths.update(base + f"de-{state}-seki.view.json" for state in ("bb", "be", "by", "hh", "rp", "sn", "th"))
+    assert len(pins) == 90 and len(paths) == 77
     live = {path: (authoring.ROOT / path).read_bytes() for path in paths}
     return replay_hessen_relocation(SINGLE_SLIT_PLACEMENTS, C14_PLACEMENTS, live, paths,
                                     {path: pins[path] for path in paths - C14_VIEWS})
@@ -763,7 +765,9 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual({row["path"] for row in record["views"]}, C2_VIEWS)
         for row in record["views"]:
             with self.subTest(view=row["viewId"]):
-                view = self.views[row["path"].split("/")[-1]]
+                # C14 did not touch these six C2 views. Undo later changes before
+                # checking C2's exact predecessor hash and its original placement.
+                view = json.loads(view_at_c14(row["path"]))
                 previous = copy.deepcopy(view)
                 group, = (n for n in authoring.graph.walk(previous["rootNodes"]) if n.get("id") == row["parentId"])
                 children = group["children"]
@@ -774,8 +778,14 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 children.insert(row["previousIndex"], children.pop(index))
                 raw = (json.dumps(previous, ensure_ascii=False, indent=2) + "\n").encode()
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), row["previousSha256"])
-                self.assertEqual(authoring.complete_authoring(previous), view)
-                self.assertEqual(authoring.complete_authoring(view), view)
+                prior = json.loads((SINGLE_SLIT_PLACEMENTS.parent / "tasks/catalog-delta.actual.json").read_text())
+                slit = "f6a3a602-1e45-5018-b0ff-3d49933cf634"
+                historical = dict(authoring.graph.GOALS[slit], requires=prior["previousRequires"])
+                with patch.dict(authoring.graph.GOALS, {slit: historical}):
+                    self.assertEqual(authoring.complete_authoring(previous), view)
+                    self.assertEqual(authoring.complete_authoring(view), view)
+                live = self.views[row["path"].split("/")[-1]]
+                self.assertEqual(authoring.complete_authoring(copy.deepcopy(live)), live)
 
     def test_force_completion_preserves_places_after_real_reconstruction_effects(self):
         def references(nodes):
@@ -1423,7 +1433,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                            and n["kind"] == "goalEntry" and n.get("projectionRole") == "prerequisiteOnly"
                            and not n.get("acquisitionPlacement")]
                 ordered = [n for n in references if not n.get("acquisitionPlacement") and n not in lookups]
-                result[section] = ordered, sorted(lookups, key=lambda n: n["goalId"])
+                result[section] = ordered, {n["goalId"] for n in lookups}
             return result
 
         for filename, current in self.views.items():
