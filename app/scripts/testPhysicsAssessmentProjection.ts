@@ -21,6 +21,7 @@ import { buildApplicabilityCompilation } from './applicabilityCompiler'
 import { fingerprintCurrentCurriculumDocument, loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
 import { collectRenderedAtomicGoalIdsFromCompositionView, evaluateRouteProfile, createRouteProfiles } from './generateCurriculumQualityStatus'
 import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
+import { checkTwoLanguages } from './lib/twoLanguageCheck'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { checkUnitPlanningReleases, planningGoalDefinition, validateIndividualAssessmentOffers, validateSectionAssessmentPolicy } from './checkUnitPlanningReleases'
 
@@ -31,6 +32,58 @@ const canonicalLandscape = JSON.parse(readFileSync(resolve(root,
 const canonical = normalizeLandscape(canonicalLandscape)
 assert(canonical, 'Canonical Physics must be loadable.')
 const canonicalById = new Map(canonical.goals.map((goal) => [goal.id, goal]))
+
+// Recalculate the key results from the data in the four Q2 tasks. A bilingual
+// template without readings or the former LC key must fail even with a valid rubric.
+function checkQ2Material(id: string, pass: number, inputs: string[], results: string[],
+  requiredWeights = (points: number[]) => points) {
+  const goal = canonicalLandscape.goals.find(item => item.id === id)
+  assert(goal?.examData)
+  const exam = goal.examData
+  assert.deepEqual(checkTwoLanguages({ goals: [goal] }, () => null).findings, [])
+  assert.equal(exam.scoring.passingPoints, pass)
+  assert.equal(exam.scoring.maxPoints, 30)
+  assert.deepEqual(exam.scoring.steps.map(step => step.id), ['s1', 's2', 's3', 's4'])
+  const weights = exam.scoring.steps.map(step => step.points)
+  assert.equal(weights.reduce((sum, points) => sum + points, 0), exam.scoring.maxPoints)
+  assert(requiredWeights(weights).every(weight => exam.scoring.maxPoints - weight < pass))
+  assert(exam.scoring.steps.every(step => step.description.trim() && step.descriptionEn?.trim()))
+  const normalize = (text: string) => text.replaceAll('{,}', '.').replaceAll('\\,', ' ').replace(/\\mathrm\{([^}]+)\}/gu, '$1')
+  for (const task of [exam.taskContent, exam.taskContentEn]) {
+    assert(task)
+    for (const value of inputs) assert(normalize(task).includes(value), id + ' missing input ' + value)
+  }
+  for (const solution of [exam.solutionContent, exam.solutionContentEn]) {
+    assert(solution)
+    for (const value of results) assert(normalize(solution).includes(value), id + ' missing result ' + value)
+  }
+  return exam
+}
+
+const pendulumEnergy = 0.2 * 9.81 * 0.02
+checkQ2Material('1659e056-c7ac-553d-b4d6-467cc5688dd1', 18, ['0.200 kg', '2.0 cm', '0.57 m/s'],
+  [pendulumEnergy.toFixed(5) + ' J', (pendulumEnergy - 0.5 * 0.2 * 0.57 ** 2).toFixed(5) + ' J'],
+  ([motion, energy, phase, balance]) => [motion + phase, energy + balance])
+checkQ2Material('d350cfa7-c606-501e-abf7-1c9e546b266b', 25, ['8.0', '6.4', '5.12 mm', '5.0 mm'],
+  [(8 * (6.4 / 8) ** 4).toFixed(2) + ' mm', (5 - 4).toFixed(1) + ' mm'])
+const initialEnergyMillijoules = 0.5 * (20 * 0.010) * 0.5 ** 2 * 1e3
+checkQ2Material('acf192a8-c398-51dc-a03b-672ab55df957', 25, ['20 \\Omega', '10 ms', '0.500 A', '0.500 mWb'],
+  [(10 / Math.E).toFixed(2) + ' V', (initialEnergyMillijoules / Math.E ** 2).toFixed(2) + ' mJ',
+    (initialEnergyMillijoules * (1 - Math.exp(-2))).toFixed(1) + ' mJ'])
+
+const nominalPeriod = 2 * Math.PI * Math.sqrt(12e-3 * 220e-9)
+const measuredPeriod = 10.3e-3
+const frequencyError = Math.abs(nominalPeriod / measuredPeriod - 1)
+assert(frequencyError > 0.05)
+const sensor = checkQ2Material('b15f3e47-6051-5382-aa86-1e4f09e245d5', 23,
+  ['12 mH', '220 nF', '6.0 V', '10.3 ms', '5 \\%'],
+  [(nominalPeriod * 1e3).toFixed(3) + ' ms', (1e-3 / nominalPeriod).toFixed(2) + ' kHz',
+    (1 / measuredPeriod).toFixed(1) + ' Hz', (100 * frequencyError).toFixed(1) + ' \\%',
+    (0.5 * 220e-9 * 6 ** 2 * 1e6).toFixed(2) + ' \\mu J'],
+  ([nominal, , exchange, comparison]) => [nominal, exchange, comparison])
+assert.match(sensor.solutionContent, /verfehlt die Vorgabe/u)
+assert.match(sensor.solutionContentEn!, /fails the specification/u)
+
 const viewDirectory = resolve(root, 'curricula/DE/Gymnasium/composition-views/physik')
 const practiceRootIds = [
   '424b07df-bf66-5d7f-99f5-f28b32ad1f22',

@@ -1,60 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Local progress dashboard: what is done, what is open, and when it ends at the measured pace.
+"""Local dashboard for the canonical mathematics and physics learning flow.
 
-    python3 scripts/progress_dashboard.py            # measure main and serve http://127.0.0.1:8770
-    python3 scripts/progress_dashboard.py --once     # write tmp/progress-dashboard/index.html and stop
-    python3 scripts/progress_dashboard.py --json     # measure once and print the data
-
-The locally started application lists the dashboard in its Workbench (`/workbench`): its dev server
-(`npm --prefix app run dev`) serves the page at `/__progress-dashboard/` and measures with `--json`.
-
-Nothing is ticked by hand. Every number is counted in the files of a commit of main: views, catalogs, card
-decks, image ledgers and source mappings. The same counts run over the past commits, so the pace is known from
-the first start. Order and scope of the work are in scripts/config/progress-dashboard-plan.json; half-years and
-school years come from the views.
-
-The plan has the three phases of 3 December 2026. Phase 1: every section of a view that holds a regular target is
-a learning unit, by rule from the commit that carries the rule (the plan names the file that shows it; the rule for a
-subject without a view counts only once the backend's half, `CATALOG_RULE_BACKEND`, is there too). Its scopes of Land
-and stage count only where the subject is offered; the others are not applicable and are counted apart. Phase 2
-counts the worst blunders of those units, phase 3 what separates them from the linear algebra course. Phase 2 also
-counts the goals whose image, text or application case a review rejected: the plan names their register, and a
-goal is done once none of its rejected contents is active any more.
-
-The cut between phases 2 and 3 is the plan's (5 December 2026). A blunder is what harms a learner today and what a
-package can remove: a task outside the unit of its goals, a goal or task that requires a goal of the other course, a
-unit above 8 goals, an order of units that runs in a circle, and views of one Land and stage that place the same goal
-in different sections (they are merged for a learner of both courses, and a plan stores the section). A unit without a
-task of its own is none: a task of the unit above usually examines its goals, and every cut of a large unit adds
-such units. It is counted in phase 3, where the linear algebra course has a task in every unit. From the commit that
-carries the course rule for tasks (5 December 2026), a course no longer offers a task that requires a goal of its own
-subject outside the course, so such a task is no blunder of that course any more; a goal still is.
-
-The pace of a kind of work is its progress since the start of the history, in the Gymnasium and in the linear
-algebra course, divided by the days on which it progressed ("early"), or by all days since its first progress,
-pauses included ("late"). An ETA is the open work in the order of the plan divided by that pace, as a range from
-early to late. Kinds run side by side, phases one after the other unless the plan lets them overlap. A kind
-without measured progress has no pace and no ETA; the page says so. A phase marked `atOnce` ends with one
-package for all views; it has no pace and the phases after it are forecast from today. A phase marked `ownPace`
-counts only what moved after the phases before it were finished: earlier movement in its kinds of work was a side
-effect of other work and says nothing about its pace. A kind marked `sinceRules` counts only what moved after the
-`atOnce` phases were finished: the rule that a task belongs to the unit of what it examines gave thousands of
-goals a task in their unit on one day, and nobody wrote a task for that. A kind that names a rule in `sinceRule`
-counts only what moved after the first commit that carries the marker of that rule: the course rule for tasks took
-the tasks beyond their course out of the open count at once. A kind marked `byOpen` takes as progress
-how much less is open, not how much more is done: the cut of one unit above 8 goals leaves four units that fit,
-and that is one unit of work, not four.
-
-A pace carries only so far. Thirty openings written by hand say nothing about two thousand openings in fifteen
-other Länder: that work has no method yet, and a date for it would be invented (the page once showed 2031 to 2045
-for phase 3). So a kind of work is forecast for at most `REACH` times the amount its pace was measured on, in the
-order of the plan; the rows beyond it say that they cannot be estimated yet, and the forecast reaches further as
-more is measured. The plan therefore lists phases 2 and 3 first for the focus, Mathematics and Physics in Hesse,
-and then for the other Länder and subjects.
-
-Only the standard library is needed. The page listens on 127.0.0.1 and sends nothing anywhere; an anonymous
-`git fetch` of the public main is its only network access (`--no-fetch` turns it off).
+Run python3 scripts/progress_dashboard.py to serve http://127.0.0.1:8770. The Vite Workbench
+serves the same page at /__progress-dashboard/ using --json. Use --once for an offline copy.
+The anonymous fetch uses private refs for main and the implementation PR. With --no-fetch
+the comparison reads the locally tracked branch. No checkout or tracking branch changes.
+The counting helpers below are shared with unit_review_report and the historical measurements.
 """
 
 import argparse
@@ -76,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_course_formulas import formula_findings, texts  # noqa: E402
 from check_exam_pass_marks import above_achievable_pass_mark  # noqa: E402
+from learning_flow_progress import learning_flow  # noqa: E402
 
 PLAN = ROOT / "scripts/config/progress-dashboard-plan.json"
 PAGE = ROOT / "scripts/config/progress-dashboard.html"
@@ -1179,28 +1132,46 @@ def forecast(log, plan, now):
 
 
 def report(plan, fetched, now=None):
-    log = history(plan, REF, log=lambda text: print(text, flush=True))
-    if not log:
-        raise SystemExit(f"No commit of main since {plan['historyStart']}; is the history complete?")
-    now = now or time.time()
-    phases, rates = forecast(log, plan, now)
-    return {"generated": now, "fetched": fetched, "commit": {k: log[-1][k] for k in ("sha", "time", "title")},
-            "commits": len(log), "historyStart": log[0]["time"], "kinds": plan["kinds"], "rates": rates, "phases": phases,
-            "reach": REACH}
+    main = git("rev-parse", "--verify", REF + "^{commit}").decode().strip()
+    return {"generated": now or time.time(), "fetched": fetched,
+            **learning_flow(plan["learningFlow"], main, git, Objects)}
 
 
 # Delivery
 
-def fetch(remote):
-    """Fetch main into a reference of its own; the branches of the checkout stay untouched."""
+def fetch(remote, extra=()):
+    """Fetch into dashboard refs. A missing PR must never prevent an update of main."""
     try:
         subprocess.run(["git", "-C", str(ROOT), "-c", "credential.helper=", "fetch", "--quiet", "--no-tags", remote,
-                        f"+refs/heads/main:{REF}"], check=True, capture_output=True, timeout=300,
+                        f"+refs/heads/main:{REF}", *extra], check=True, capture_output=True, timeout=120,
                        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
         return time.time()
     except (subprocess.SubprocessError, OSError) as error:
+        if extra:
+            return None
         print(f"main could not be fetched, the last known state is shown: {error}", flush=True)
         return None
+
+
+def measure_current(arguments):
+    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    flow = plan["learningFlow"]
+    fetched = None
+    refreshed = False
+    if not arguments.no_fetch:
+        ref = f"refs/skillpilot-dashboard/pull/{int(flow['pull'])}"
+        extra = [f"+refs/pull/{int(flow['pull'])}/head:{ref}"]
+        if subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", flow["dossierCommit"]],
+                          capture_output=True).returncode:
+            extra.append("+refs/pull/462/head:refs/skillpilot-dashboard/dossier")
+        fetched = fetch(arguments.remote, extra)
+        if fetched:
+            flow["branch"] = ref
+            refreshed = True
+        else:
+            fetched = fetch(arguments.remote)
+    ensure_reference()
+    return {**report(plan, fetched), "previewFetched": refreshed}
 
 
 def ensure_reference():
@@ -1219,12 +1190,9 @@ def serve(arguments):
     state = {"data": None, "error": None}
 
     def refresh():
-        fetched = None
         while True:
-            fetched = (None if arguments.no_fetch else fetch(arguments.remote)) or fetched
             try:
-                ensure_reference()
-                state["data"], state["error"] = report(json.loads(PLAN.read_text(encoding="utf-8")), fetched), None
+                state["data"], state["error"] = measure_current(arguments), None
             except (Exception, SystemExit) as error:  # the page keeps its last state and says why it is old
                 state["error"] = f"{type(error).__name__}: {error}"
                 print(state["error"], flush=True)
@@ -1257,7 +1225,7 @@ def serve(arguments):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Local progress dashboard with a measured ETA.")
+    parser = argparse.ArgumentParser(description="Local mathematics and physics progress dashboard.")
     parser.add_argument("--once", action="store_true", help="write the page to tmp/progress-dashboard and stop")
     parser.add_argument("--json", action="store_true", help="measure once and print what the page reads as JSON")
     parser.add_argument("--no-fetch", action="store_true", help="use the main that is already here")
@@ -1268,12 +1236,11 @@ def main():
     if not (arguments.once or arguments.json):
         return serve(arguments)
     answer, sys.stdout = sys.stdout, sys.stderr  # progress messages must not mix with the data
-    fetched = None if arguments.no_fetch else fetch(arguments.remote)
-    ensure_reference()
-    data = report(json.loads(PLAN.read_text(encoding="utf-8")), fetched)
+    data = measure_current(arguments)
     if arguments.json:
         json.dump({"data": data, "error": None}, answer, ensure_ascii=False)
         return
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / "index.html").write_text(page(data), encoding="utf-8")
     print(f"Written: {OUTPUT / 'index.html'}", file=answer)
 

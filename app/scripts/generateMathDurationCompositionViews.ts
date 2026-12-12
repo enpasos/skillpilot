@@ -387,7 +387,7 @@ const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
 const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
 // The split-layout and stage-placement decisions replay the exact predecessor
-// graph. Replay the extremum package 1, #437, LK B1, case-9, MA, H6, H5, H3 and H2 amendments only on this working copy. The final
+// graph. Replay the reviewed amendments only on this working copy. The final
 // normalizer and compiler still consume the live catalog and its requirements.
 const hesseRequiresReview = readJson<{
   oldSha256WithoutLearningUnitLayer: string
@@ -497,8 +497,36 @@ const feedbackImageReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/goal-visualization-review/math-analysis-illustrations-feedback-20261210/catalog-change.json',
 ))
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== feedbackImageReview.catalogSha256WithoutLearningUnits) {
-  throw new Error('Current Mathematics catalog differs from the reviewed image replacements')
+// The derivative function can be explained from tangent slopes. Restore
+// the previous description and prerequisite before replaying the image review.
+const derivativeReview = readJson<{
+  previousCatalogSha256WithoutLearningUnits: string
+  currentCatalogSha256WithoutLearningUnits: string
+  goalId: string
+  previousRequires: string[]
+  currentRequires: string[]
+  previousText: Pick<LearningGoal, 'description' | 'descriptionEn'>
+  currentText: Pick<LearningGoal, 'description' | 'descriptionEn'>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261211-v1/math/mathematik-katalogaenderung.actual.json',
+))
+const derivativeGoal = predecessorGoals.get(derivativeReview.goalId)
+if (!derivativeGoal || derivativeReview.goalId !== '01acfcc8-7204-5c22-8774-13f6383f4fd4'
+  || sha256WithoutLearningUnitLayer(canonicalMathBytes) !== derivativeReview.currentCatalogSha256WithoutLearningUnits
+  || JSON.stringify(derivativeGoal.requires) !== JSON.stringify(derivativeReview.currentRequires)
+  || derivativeGoal.description !== derivativeReview.currentText.description
+  || derivativeGoal.descriptionEn !== derivativeReview.currentText.descriptionEn
+  || JSON.stringify(derivativeReview.previousRequires)
+    !== JSON.stringify([...derivativeReview.currentRequires, '858113c5-e53b-57bb-b01f-ba95c3ddcb6f'])) {
+  throw new Error('Changed Mathematics derivative function prerequisite review')
+}
+derivativeGoal.requires = derivativeReview.previousRequires
+derivativeGoal.description = derivativeReview.previousText.description
+derivativeGoal.descriptionEn = derivativeReview.previousText.descriptionEn
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+    !== derivativeReview.previousCatalogSha256WithoutLearningUnits
+  || derivativeReview.previousCatalogSha256WithoutLearningUnits !== feedbackImageReview.catalogSha256WithoutLearningUnits) {
+  throw new Error('Derivative function review does not restore the reviewed Mathematics image replacements')
 }
 for (const image of feedbackImageReview.images) {
   const goal = predecessorGoals.get(image.goalId)

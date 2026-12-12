@@ -3,9 +3,13 @@
 """Tests for the counting rules, the pace and the ETA of scripts/progress_dashboard.py."""
 
 from datetime import datetime
+import hashlib
 import json
+import subprocess
 import unittest
+from unittest.mock import Mock
 
+import learning_flow_progress as flow
 import progress_dashboard as dashboard
 
 DAY = dashboard.DAY
@@ -869,6 +873,183 @@ class Findings(unittest.TestCase):
         value = {"b": [1, 2.0, True, None], "aB": "ä/\"\n", "aa": {"Z": 1, "z": 2}, "a": 1.5, "a1": 0, "a_b": 0}
         self.assertEqual(dashboard.stable(value),  # the order of JavaScript's `localeCompare`
                          '{"a":1.5,"a_b":0,"a1":0,"aa":{"z":2,"Z":1},"aB":"ä/\\"\\n","b":[1,2,true,null]}')
+
+
+class LearningFlow(unittest.TestCase):
+    """Two independent snapshots and a fixed workload, without a checkout or network."""
+
+    def setUp(self):
+        self.plan = {"dossierCommit": "scope", "dossier": "plan.md", "pilot": "pilot", "cases": [{"id": "A"}],
+                     "branch": "refs/remotes/origin/feature", "pull": 463}
+        self.blobs = {"scope:plan.md": """Fassung 1.6
+| `MA2.13` | `MM1` |
+| `S4.05` | `PM1` |
+| 1 | `S1 → S2` | Anlass | `aaaaaaaa` → `bbbbbbbb` |
+| 2 | `MA2.13` | Fall | `cccccccc` |
+""".encode()}
+        self.goal = "aaaaaaaa-0000-0000-0000-000000000001"
+        self.exam = '{"taskContent":"Prüfe die Änderung","points":30}'.encode()
+        self.path = "pilot/lc/task-correction.successor.actual.json"
+        self.row = {"goalId": self.goal, "previousExamDataSha256": "1" * 64,
+                    "currentExamDataSha256": hashlib.sha256(self.exam).hexdigest()}
+        self.receipt = json.dumps({"rows": [self.row]}).encode()
+        self.binding = {"goalId": self.goal, "frozenExamDataSha256": self.row["previousExamDataSha256"],
+                        "currentExamDataSha256": self.row["currentExamDataSha256"],
+                        "successorRecord": {"path": self.path, "sha256": hashlib.sha256(self.receipt).hexdigest()}}
+        self.physics = {"id": self.goal, "examData": json.loads(self.exam)}
+        self.math = {"id": "cccccccc", "requires": ["dddddddd"], "description": "Steigung", "descriptionEn": "Slope"}
+        self.record = {"goalId": self.math["id"], "currentRequires": self.math["requires"], "previousRequires": [],
+                       "currentText": {key: self.math[key] for key in ("description", "descriptionEn")}}
+        payloads = [[self.goal, self.row["previousExamDataSha256"]]]
+        for sha in ("main", "pr"):
+            self.blobs[f"{sha}:{flow.FROZEN}"] = json.dumps({"scoredPhysicsPayloads": payloads}).encode()
+            for subject, goals in (("MATHEMATIK", [self.math]), ("PHYSIK", [self.physics])):
+                path = f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
+                self.blobs[f"{sha}:{path}"] = json.dumps({"goals": goals}).encode()
+
+    def measure(self, head="pr", merged=False):
+        reader = Mock()
+        reader.read.side_effect = self.blobs.get
+
+        def git(*args):
+            if args[0] == "ls-tree":
+                return b""
+            if args[0] == "rev-parse":
+                self.assertEqual(args[-1], self.plan["branch"] + "^{commit}")
+                if head is None:
+                    raise subprocess.CalledProcessError(1, args)
+                return head.encode()
+            self.assertEqual(args, ("merge-base", "--is-ancestor", head, "main"))
+            if not merged:
+                raise subprocess.CalledProcessError(1, args)
+            return b""
+
+        result = flow.learning_flow(self.plan, "main", git, lambda: reader)
+        reader.close.assert_called_once_with()
+        return result
+
+    def test_only_the_pr_has_the_new_evidence_even_when_main_has_the_same_goals(self):
+        self.blobs.update({
+            "pr:pilot/math/mathematik-katalogaenderung.actual.json": json.dumps(self.record).encode(),
+            "pr:" + self.path: self.receipt,
+            "pr:" + flow.W1: json.dumps({"successors": [self.binding]}).encode(),
+            "pr:pilot/fall-a.md": "### A1 · Steigung\n## Nur für die Auswertung\n| A1 | Wert | Rückfrage |".encode(),
+            "pr:pilot/README.md": b"Report",
+            "pr:docs/dev/stage-plan-management-summary.md": b"[PR](https://github.com/x/y/pull/463)",
+        })
+        result = self.measure()
+        main, preview = result["main"], result["preview"]
+        self.assertEqual((main["sha"], main["math"], main["physics"], main["cases"]), ("main", False, [], {"A": []}))
+        self.assertEqual((preview["sha"], preview["math"], preview["physics"], preview["cases"]),
+                         ("pr", True, ["aaaaaaaa"], {"A": ["A1"]}))
+        for flag in ("hasReport", "hasDelivery"):
+            self.assertFalse(main[flag])
+            self.assertTrue(preview[flag])
+        # A matching main index cannot make up for a missing binding in the PR.
+        self.blobs["pr:" + flow.FROZEN] = b'{"scoredPhysicsPayloads":[]}'
+        self.assertEqual(self.measure()["preview"]["physics"], [])
+
+    def test_order_uses_direct_requirements_and_stated_precedence_only(self):
+        plan = r"""
+| `MM01` | Stufe | Titel | 3 | 3 | — | `MA1.01`, `MA1.02`, `MA1.03` |
+| `MM02` | Stufe | Titel | 1 | 1 | `MM01` | `MA2.01` |
+| `MM03` | Stufe | Titel | 1 | 1 | `MM02` | `MA3.01` |
+| `MM04` | Stufe | Titel | 1 | 1 | — | `MA4.01` |
+| `MA1.01` | `MM01` | A | 1 | — | — | `aaaaaaaa` |
+| `MA1.02` | `MM01` | B | 1 | `MA1.01` | — | `bbbbbbbb` |
+| `MA1.03` | `MM01` | C | 1 | `MA1.02` | — | `cccccccc` |
+| `MA2.01` | `MM02` | D | 1 | — | — | `dddddddd` |
+| `MA3.01` | `MM03` | E \|ψ\|² | 1 | — | — | `eeeeeeee` |
+| `MA4.01` | `MM04` | F | 1 | — | — | `ffffffff` |
+"""
+        goals = {letter * 8: {} for letter in "abcdef"}
+        goals["aaaaaaaa"]["requires"] = ["cccccccc", "eeeeeeee", "ffffffff"]
+        goals["dddddddd"]["requires"] = ["bbbbbbbb"]
+        order = flow.order_index(plan)
+        self.assertEqual(flow.later_requirements(order, goals), [
+            ["MA1.01", "aaaaaaaa", "MA1.03", "cccccccc"],
+            ["MA1.01", "aaaaaaaa", "MA3.01", "eeeeeeee"],
+        ])
+        goals["aaaaaaaa"]["requires"] = ["ffffffff"]  # modules with no stated order
+        self.assertEqual(flow.later_requirements(order, goals), [])
+        with self.assertRaises(ValueError):
+            flow.order_index(plan.replace("`ffffffff`", "`aaaaaaaa`"))
+
+    def test_missing_equal_or_merged_branch_has_no_preview(self):
+        self.blobs["main:pilot/README.md"] = b"Newer main report"
+        for head, merged in ((None, False), ("main", False), ("pr", True)):
+            with self.subTest(head=head, merged=merged):
+                result = self.measure(head, merged)
+                self.assertTrue(result["main"]["hasReport"])
+                self.assertIsNone(result["preview"])
+
+    def test_other_commit_with_identical_measurements_has_no_preview(self):
+        self.assertIsNone(self.measure()["preview"])
+
+    def test_math_requires_a_previous_list_and_a_real_change(self):
+        goals = {self.math["id"]: self.math}
+        incomplete = self.record.copy()
+        del incomplete["previousRequires"]
+        self.assertFalse(flow.check_math(incomplete, goals))
+        for previous in (None, "other", self.record["currentRequires"]):
+            with self.subTest(previous=previous):
+                self.assertFalse(flow.check_math({**self.record, "previousRequires": previous}, goals))
+        self.assertTrue(flow.check_math(self.record, goals))
+
+    def test_w1_requires_the_bound_receipt_and_the_current_payload(self):
+        def verified(binding, receipt=self.receipt, exam=self.physics["examData"]):
+            return flow.check_physics(receipt, self.path, {"successors": [binding]}, {self.goal: {"examData": exam}})
+
+        self.assertEqual(verified(self.binding), ["aaaaaaaa"])
+        self.assertEqual(verified(self.binding, receipt=self.receipt + b"\n"), [])
+        self.assertEqual(verified(self.binding, exam={**self.physics["examData"], "points": 31}), [])
+        for key in ("frozenExamDataSha256", "currentExamDataSha256"):
+            with self.subTest(field=key):
+                self.assertEqual(verified({**self.binding, key: "0" * 64}), [])
+        for key, value in (("sha256", "0" * 64), ("path", "elsewhere.json")):
+            with self.subTest(field=key):
+                successor = {**self.binding["successorRecord"], key: value}
+                self.assertEqual(verified({**self.binding, "successorRecord": successor}), [])
+        # A fresh hash of the receipt cannot repair a false hash of the exam inside it.
+        bad = json.dumps({"rows": [{**self.row, "currentExamDataSha256": "0" * 64}]}).encode()
+        rebound = {"path": self.path, "sha256": hashlib.sha256(bad).hexdigest()}
+        self.assertEqual(verified({**self.binding, "successorRecord": rebound}, receipt=bad), [])
+
+    def test_w1_checks_the_previous_hash_even_if_receipt_and_registry_agree(self):
+        def verify(previous, frozen=None):
+            raw = json.dumps({"rows": [{**self.row, "previousExamDataSha256": previous}]}).encode()
+            receipt = {"path": self.path, "sha256": hashlib.sha256(raw).hexdigest()}
+            binding = {**self.binding, "successorRecord": receipt, "frozenExamDataSha256": previous}
+            return flow.check_physics(raw, self.path, {"successors": [binding]}, {self.goal: self.physics}, frozen=frozen)
+
+        old = self.row["previousExamDataSha256"]
+        self.assertEqual(verify(old, {self.goal: old}), ["aaaaaaaa"])
+        self.assertEqual(verify("wrong"), [])
+        self.assertEqual(verify("2" * 64, {self.goal: old}), [])
+        self.assertEqual(verify(old, {}), [])
+        self.assertEqual(verify(self.row["currentExamDataSha256"]), [])
+
+    def test_only_prompts_with_a_complete_matching_evaluation_count(self):
+        prompts = """### A1 · Punkt
+### A2 · Steigung
+### A3 · Verlauf
+### A4 · Transfer
+### A6 · Betrag
+### A7 · Betrag am Graphen
+| A4 | Wert | Rückfrage |
+"""
+        self.assertEqual(flow.exercises(prompts, "A"), [])
+        rubrics = """## Nur für die Auswertung
+| A1 | Wert | Rückfrage |
+| A1 | Wert | Rückfrage |
+| A2 | Wert |   |
+| A3 |   | Rückfrage |
+| A5 | Wert | Rückfrage |
+| A6 | $|x|$ |   |
+| A7 | $|x|$ | Fehler | Rückfrage |
+### A5 · Nur in der Auswertung
+"""
+        self.assertEqual(flow.exercises(prompts + rubrics, "A"), ["A1", "A7"])
 
 
 class Plan(unittest.TestCase):

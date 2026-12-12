@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `app/public/data/goal-source-rationales-math-public.json`
 
-Generated: 2026-12-10T05:25:50.909Z
+Generated: 2026-12-12T00:02:44.648Z
 
 Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung schon skaliert. Er ist ein Status- und Arbeitslisten-Artefakt: offene Eintraege blockieren die Runtime nicht, machen aber sichtbar, welche Ziel- und Relationstexte noch aufgebaut werden muessen.
 
@@ -31,7 +31,7 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Cluster mit direkter Runtime-Quellenbegruendung | 0/278 |
 | Cluster ohne direkte Runtime-Quellenbegruendung | 278 |
 | contains-Relationen mit Begruendungstext | 0/1453 |
-| requires-Relationen mit Begruendungstext | 0/1603 |
+| requires-Relationen mit Begruendungstext | 0/1602 |
 
 ## Interpretation
 
@@ -299,5 +299,5 @@ Weitere 218 Eintraege stehen in der JSON-Begleitdatei.
 
 - Landscape: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 - Runtime index: `app/public/data/goal-source-rationales-math-public.json`
-- Runtime index generated: 2026-12-09T20:50:48.035Z
+- Runtime index generated: 2026-12-12T00:01:54.587Z
 

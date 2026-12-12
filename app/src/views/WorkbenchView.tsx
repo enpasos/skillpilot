@@ -131,8 +131,8 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
     {
       title: 'Fortschritts-Dashboard',
       path: '/__progress-dashboard/',
-      description: 'Zeigt die Aufgaben auf dem Weg zur neuen Form in drei Phasen, hakt sie nach gemessenem Fortschritt ab und schätzt die Termine aus dem gemessenen Tempo.',
-      scope: 'Stände von main seit dem 27. November: Ansichten, Kataloge, Kartendecks, Bildprüfungen und Quellenzuordnungen',
+      description: 'Zeigt den Stand der sechs Phasen für Mathematik und Physik. Vergleicht die Nachweise auf main mit dem lokal bekannten PR.',
+      scope: 'Lernwege, Ziele, Aufgaben, Kurse und Nachweise aus dem Dossier',
       group: 'maintenance',
       serverPage: true,
       icon: TrendingUp,
@@ -211,8 +211,8 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
     {
       title: 'Progress Dashboard',
       path: '/__progress-dashboard/',
-      description: 'Shows the tasks on the way to the new form in three phases, ticks them off from measured progress and estimates their end from the measured pace.',
-      scope: 'commits of main since 27 November: views, catalogs, card decks, image reviews, and source mappings',
+      description: 'Tracks the six phases for mathematics and physics. Compares evidence on main with the locally known PR.',
+      scope: 'Learning paths, goals, tasks, courses and evidence from the dossier',
       group: 'maintenance',
       serverPage: true,
       icon: TrendingUp,

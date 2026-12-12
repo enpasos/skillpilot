@@ -49,6 +49,7 @@ V13_20261204_H3_FLAG = "--publication-candidate-v13-20261204-h3"
 V13_20261204_H5_FLAG = "--publication-candidate-v13-20261204-h5"
 V13_20261204_H6_FLAG = "--publication-candidate-v13-20261204-h6"
 V13_20261208_CASE9_FLAG = "--publication-candidate-v13-20261208-case9"
+V13_20261209_EXTREMUM_FLAG = "--publication-candidate-v13-20261209-extremum"
 
 
 @dataclass(frozen=True)
@@ -95,7 +96,8 @@ V13_CANDIDATE_20261204_H3 = VerificationBinding("v1.3", "v1.3-candidate-20261204
 V13_CANDIDATE_20261204_H5 = VerificationBinding("v1.3", "v1.3-candidate-20261204-h5", "source-verification-review-20261204-h5.schema.json")
 V13_CANDIDATE_20261204_H6 = VerificationBinding("v1.3", "v1.3-candidate-20261204-h6", "source-verification-review-20261204-h6.schema.json")
 V13_CANDIDATE_20261208_CASE9 = VerificationBinding("v1.3", "v1.3-candidate-20261208-case9", "source-verification-review-20261208-case9.schema.json")
-V13_CANDIDATE = VerificationBinding("v1.3", "v1.3-candidate-20261209-extremum", "source-verification-review-20261209-extremum.schema.json")
+V13_CANDIDATE_20261209_EXTREMUM = VerificationBinding("v1.3", "v1.3-candidate-20261209-extremum", "source-verification-review-20261209-extremum.schema.json")
+V13_CANDIDATE = VerificationBinding("v1.3", "v1.3-candidate-20261211-derivative", "source-verification-review-20261211-derivative.schema.json")
 PACKAGE_ID = "org.skillpilot.curriculum.de.gymnasium.mathematik"
 SOURCE_GOAL_IDENTITY = "mappingCollectionId+sourceGoalId"
 PASSAGE_CARRIER_FIELDS = ("text", "rawText", "extractedText", "title")
@@ -1202,7 +1204,7 @@ def render_report(
     summary = review["summary"]
     scope = review["scope"]
     status = "Menschliche Reviews offen" if summary["humanReviewRequired"] else "Vollständig geprüft"
-    candidate_flag = f" {V13_FLAG}" if binding in (V13_CANDIDATE, V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202, V13_CANDIDATE_20261203, V13_CANDIDATE_20261204, V13_CANDIDATE_20261204_H3, V13_CANDIDATE_20261204_H5, V13_CANDIDATE_20261204_H6, V13_CANDIDATE_20261208_CASE9) else ""
+    candidate_flag = f" {V13_FLAG}" if binding in (V13_CANDIDATE, V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202, V13_CANDIDATE_20261203, V13_CANDIDATE_20261204, V13_CANDIDATE_20261204_H3, V13_CANDIDATE_20261204_H5, V13_CANDIDATE_20261204_H6, V13_CANDIDATE_20261208_CASE9, V13_CANDIDATE_20261209_EXTREMUM) else ""
     lines = [
         "# Source-Verification Mathematik-Pilot",
         "",
@@ -1577,6 +1579,7 @@ def parse_args() -> argparse.Namespace:
     candidate.add_argument(V13_20261204_H5_FLAG, action="store_true", help="verify the immutable 4 December H5 1.3 candidate")
     candidate.add_argument(V13_20261204_H6_FLAG, action="store_true", help="verify the immutable 4 December H6 1.3 candidate")
     candidate.add_argument(V13_20261208_CASE9_FLAG, action="store_true", help="verify the immutable 8 December case-9 1.3 candidate")
+    candidate.add_argument(V13_20261209_EXTREMUM_FLAG, action="store_true", help="verify the immutable 9 December extremum 1.3 candidate")
     parser.add_argument(
         "--replay-pdf-evidence",
         action="store_true",
@@ -1621,8 +1624,8 @@ def verify_immutable_predecessor(review: dict[str, Any], predecessor: dict[str, 
 
 
 def read_publication_predecessor() -> dict[str, Any]:
-    predecessor = require_object(read_json(repo_file(V13_CANDIDATE_20261208_CASE9.ledger_path)), "previous 1.3 source verification ledger")
-    diagnostics = schema_diagnostics(predecessor, V13_CANDIDATE_20261208_CASE9) + validate_unique_ledger_keys(predecessor)
+    predecessor = require_object(read_json(repo_file(V13_CANDIDATE_20261209_EXTREMUM.ledger_path)), "previous 1.3 source verification ledger")
+    diagnostics = schema_diagnostics(predecessor, V13_CANDIDATE_20261209_EXTREMUM) + validate_unique_ledger_keys(predecessor)
     if diagnostics:
         raise VerificationError("Published predecessor is invalid:\n" + "\n".join(diagnostics))
     return predecessor
@@ -1636,6 +1639,7 @@ def main() -> int:
             "--replay-pdf-evidence; both require the real PDFs"
         )
     binding = (V13_CANDIDATE if args.publication_candidate_v13 else
+               V13_CANDIDATE_20261209_EXTREMUM if args.publication_candidate_v13_20261209_extremum else
                V13_CANDIDATE_20261208_CASE9 if args.publication_candidate_v13_20261208_case9 else
                V13_CANDIDATE_20261204_H6 if args.publication_candidate_v13_20261204_h6 else
                V13_CANDIDATE_20261204_H5 if args.publication_candidate_v13_20261204_h5 else
@@ -1644,7 +1648,7 @@ def main() -> int:
                V13_CANDIDATE_20261203 if args.publication_candidate_v13_20261203 else
                V13_CANDIDATE_20261202 if args.publication_candidate_v13_20261202 else
                V13_CANDIDATE_PREDECESSOR if args.publication_candidate_v13_predecessor else PUBLISHED)
-    if binding in (V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202, V13_CANDIDATE_20261203, V13_CANDIDATE_20261204, V13_CANDIDATE_20261204_H3, V13_CANDIDATE_20261204_H5, V13_CANDIDATE_20261204_H6, V13_CANDIDATE_20261208_CASE9) and args.update:
+    if binding in (V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202, V13_CANDIDATE_20261203, V13_CANDIDATE_20261204, V13_CANDIDATE_20261204_H3, V13_CANDIDATE_20261204_H5, V13_CANDIDATE_20261204_H6, V13_CANDIDATE_20261208_CASE9, V13_CANDIDATE_20261209_EXTREMUM) and args.update:
         raise VerificationError("The predecessor publication source-verification candidate is immutable")
     ledger_relative = binding.ledger_path if args.ledger is None else args.ledger
     report_relative = binding.report_path if args.report is None else args.report

@@ -311,9 +311,9 @@ const DEFAULT_DEFINITION_PROFILE_PATH = 'contracts/curriculum-package/v1/profile
 const DEFAULT_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.review.json'
 const DEFAULT_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.md'
 const V15_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5.review.json'
-const V13_CURRENT_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-feedback-20261210.review.json'
-const V13_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261209-extremum.review.json'
-const V13_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.3-candidate-20261209-extremum.md'
+const V13_CURRENT_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-derivative-20261211.review.json'
+const V13_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261211-derivative.review.json'
+const V13_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.3-candidate-20261211-derivative.md'
 const RELEASE_MODEL_VALIDATOR_PATH = 'scripts/validate_curriculum_release_model.py'
 const STRUCTURED_ASSESSMENT_SOURCES = [
   'data/assessment-sources/stage-plan-direct-evidence-20261115-v7/reviewed-assessments.json',
