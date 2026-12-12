@@ -22,14 +22,22 @@ import { buildDirectChildrenMap } from '../../../../../../app/src/utils/treeProj
 const physicsReview = process.argv.includes('--physics')
 const methodReview = process.argv.includes('--methods')
 const tableReview = process.argv.includes('--tables')
-assert([physicsReview, methodReview, tableReview].filter(Boolean).length <= 1, 'Choose one successor')
-const base = tableReview ? 'ba6b91cc1323b2b5b00d754529359996bf137b6b'
+const representationReview = process.argv.includes('--representations')
+const conductorReview = process.argv.includes('--conductor')
+assert([physicsReview, methodReview, tableReview, representationReview, conductorReview]
+  .filter(Boolean).length <= 1, 'Choose one successor')
+const base = conductorReview ? 'a9439a9179bc7200043dd5bece05bbf3a358932f'
+  : representationReview ? 'c5277b0affc91b25e27fbe5e0e8fcf5be4c12cda'
+  : tableReview ? 'ba6b91cc1323b2b5b00d754529359996bf137b6b'
   : methodReview ? '51229f13c94ccc1dacbef2dcc83f9bbe276c1eb4'
   : physicsReview ? 'ca3badd058df2a28ea74535452200e040579bd35' : '41a45e62d4375fe82818c45022243db93ada520c'
 const root = 'curricula/DE/Gymnasium/'
 type Offering = { doc: SkillLandscape; view: CompositionView }
 
-function project(sources: LandscapeEntry[], selected: Offering[]) {
+// Older receipts used the view's course a second time for Bavarian Mathematics.
+// The authored view has already selected it. Replay the old projection only to verify that boundary.
+const useCourseRule = representationReview || conductorReview
+function project(sources: LandscapeEntry[], selected: Offering[], current: boolean) {
   const index = new Map(sources.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
   const roots = new Map(sources.map(entry =>
     [entry.meta.landscapeId, entry.goals.find(goal => goal.tags?.includes('root'))!.id]))
@@ -37,9 +45,10 @@ function project(sources: LandscapeEntry[], selected: Offering[]) {
   const excluded = new Set<string>()
   for (const { view, doc } of selected) {
     const { courseProfile, jurisdiction, durationModel } = view.scope
-    const filters = [courseProfile, jurisdiction, durationModel].filter((s): s is string => !!s)
+    const course = courseOfTaskRule(doc, courseProfile, jurisdiction)
+    const filters = [current ? course : courseProfile, jurisdiction, durationModel].filter((s): s is string => !!s)
     const goals = sources.find(entry => entry.meta.landscapeId === doc.landscapeId)!.goals
-    for (const id of tasksOutsideCourse(goals, courseOfTaskRule(doc, courseProfile, jurisdiction))) excluded.add(id)
+    for (const id of tasksOutsideCourse(goals, course)) excluded.add(id)
     const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, index, roots)
     for (const id of targetGoalIds) {
       const goal = index.get(id)
@@ -99,6 +108,7 @@ function project(sources: LandscapeEntry[], selected: Offering[]) {
     backwards, diagnostics: fixture.findings }
 }
 
+const previousReadings = new Map<string, ReturnType<typeof project>>()
 function measure(commit?: string) {
   function read<T>(path: string): T {
     return JSON.parse(commit ? execFileSync('git', ['show', commit + ':' + path],
@@ -119,12 +129,19 @@ function measure(commit?: string) {
   const chemistry = read<SkillLandscape>(root + 'canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json')
   const sources = prepareLandscapeEntries([...groups.map(group => structuredClone(group.doc)), chemistry])
   assert.deepEqual(groups.map(group => group.offerings.length), [100, 90])
-  const result = groups.flatMap(group => group.offerings.map(item => project(sources, [item])))
+  function readOffering(selected: Offering[]) {
+    const row = project(sources, selected, useCourseRule)
+    if (representationReview && commit && row.jurisdiction === 'DE-BY') {
+      previousReadings.set(row.view, project(sources, selected, false))
+    }
+    return row
+  }
+  const result = groups.flatMap(group => group.offerings.map(item => readOffering([item])))
   for (const math of groups[0].offerings) for (const physics of groups[1].offerings) {
     if (math.view.scope.jurisdiction === physics.view.scope.jurisdiction
       && math.view.scope.stage === physics.view.scope.stage
       && math.view.scope.durationModel === physics.view.scope.durationModel) {
-      result.push(project(sources, [math, physics]))
+      result.push(readOffering([math, physics]))
     }
   }
   return result
@@ -178,8 +195,11 @@ const result = {
     jurisdiction: jurisdiction ?? 'DE', before: totals(before.filter(row => row.jurisdiction === jurisdiction)),
     after: totals(after.filter(row => row.jurisdiction === jurisdiction)),
   })),
-  ...(tableReview ? { removedIn: diff.map(row => row.view) } : { diff }),
-  ...(physicsReview || methodReview || tableReview ? { arrowGroups: groupArrows() } : {}),
+  ...(representationReview ? { removals: diff.map(row => ({
+    view: row.view, preparations: row.removed.map(([, , , edges]) => edges[0].requiredGoalId),
+  })) } : tableReview ? { removedIn: diff.map(row => row.view) } : { diff }),
+  ...(physicsReview || methodReview || tableReview || representationReview || conductorReview
+    ? { arrowGroups: groupArrows() } : {}),
 }
 const priorEvidence = new URL('./boards.actual.json', import.meta.url)
 if (physicsReview) assert.deepEqual(result.before, JSON.parse(readFileSync(priorEvidence, 'utf8')).after)
@@ -204,7 +224,54 @@ if (tableReview) {
     assert.deepEqual(after[i], { ...previous, backwards }, previous.view)
   }
 }
-const evidence = tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
+if (representationReview) {
+  const historical = before.map(row => previousReadings.get(row.view) ?? row)
+  assert.deepEqual(totals(historical), JSON.parse(readFileSync(tableEvidence, 'utf8')).after)
+  const restored = before.flatMap((row, i) => {
+    const original = historical[i]
+    const added = row.boards.filter(id => !original.boards.includes(id))
+    assert.deepEqual(row, { ...original, boards: [...original.boards, ...added].sort() }, row.view)
+    return added.map(board => ({ view: row.view, board }))
+  })
+  assert.equal(restored.length, 6)
+  assert.equal(new Set(restored.map(row => row.view)).size, 6)
+  assert(restored.every(row => /^de-by-gym-(sekii-)?math-gk(\||$)/.test(row.view)))
+  console.log('Additional sections with the Bavarian course rule', restored)
+  assert.equal(diff.length, 40)
+  assert.equal(diff.filter(row => !row.view.includes('|')).length, 15)
+  const expected = new Map([
+    ['f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0', '4553367f-6265-511b-8632-46d99109e69b'],
+    ['3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6', 'e5055665-89ae-5be6-8fc7-42a9e991d63d'],
+  ])
+  const removed = new Map<string, Set<string>>()
+  for (const [i, previous] of before.entries()) {
+    const backwards = previous.backwards.filter(([, , , edges]) => {
+      if (edges.length !== 1) return true
+      const edge = edges[0]
+      if (edge.inherited || edge.unresolved || expected.get(edge.requiredGoalId) !== edge.dependentGoalId) return true
+      const names = removed.get(edge.requiredGoalId) ?? new Set<string>()
+      assert(!names.has(previous.view), previous.view)
+      names.add(previous.view)
+      removed.set(edge.requiredGoalId, names)
+      return false
+    })
+    assert.deepEqual(after[i], { ...previous, backwards }, previous.view)
+  }
+  assert.deepEqual([...expected.keys()].map(id => {
+    const names = [...(removed.get(id) ?? [])]
+    return [names.filter(name => !name.includes('|')).length, names.length]
+  }), [[10, 26], [12, 32]])
+}
+const representationEvidence = new URL('../math-physics-learning-flow-20261212-representations-v1/boards.actual.json', import.meta.url)
+if (conductorReview) {
+  assert.deepEqual(result.before, JSON.parse(readFileSync(representationEvidence, 'utf8')).after)
+  // The earlier section is guidance. Neither goal gains a prerequisite.
+  assert.deepEqual(after, before, 'C14 must preserve all boards, arrows and diagnostics')
+}
+const evidence = conductorReview
+  ? new URL('../math-physics-learning-flow-20261212-current-force-v1/boards.actual.json', import.meta.url)
+  : representationReview ? representationEvidence
+  : tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
 if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(result, null, 2) + '\n')
 else assert.deepEqual(result, JSON.parse(readFileSync(evidence, 'utf8')))
 console.log(result.before, result.after, 'changed combinations', diff.length)

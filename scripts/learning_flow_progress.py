@@ -13,6 +13,7 @@ from graphlib import TopologicalSorter
 GYM = "curricula/DE/Gymnasium"
 CHAT = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest"
 REVISION_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsAssessmentRevisionIntegrationTest"
+PLAN_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsPlanReplayIntegrationTest"
 MANIFEST = "backend/backend-assessment-tests.tsv"
 W1 = "scripts/config/w1-scored-payload-successors.json"
 FROZEN = f"{GYM}/quality/learning-units/w1-goal-scoped-reading-20261130-v1/frozen-goal-index.actual.json"
@@ -24,6 +25,16 @@ def public_actions(path):
     url = "https://api.github.com/repos/enpasos/skillpilot/actions/" + path
     with urllib.request.urlopen(url, timeout=5) as response:
         return json.load(response)
+
+
+def cli_actions(path):
+    """Opt in to the local GitHub CLI quota for the same read-only Actions metadata."""
+    result = subprocess.run(
+        ["gh", "api", "--hostname", "github.com", "--method", "GET",
+         "repos/enpasos/skillpilot/actions/" + path],
+        stdin=subprocess.DEVNULL, capture_output=True, timeout=10, check=True,
+    )
+    return json.loads(result.stdout)
 
 
 def ci_status(sha, pull=None, read=public_actions):
@@ -60,11 +71,20 @@ def ci_status(sha, pull=None, read=public_actions):
         number = int(run["id"])
         report = read(f"runs/{number}/jobs?filter=latest&per_page=100")
         jobs = report["jobs"]
+        if not jobs and report["total_count"] == 0 and run["status"] in ("queued", "pending", "waiting", "in_progress"):
+            return {"status": "queued", "run": number, **separate}
         if (not jobs or len(jobs) != report["total_count"]
                 or any(job["run_id"] != number or job["head_sha"] != sha for job in jobs)):
             return {"status": "unavailable", "run": number, **separate}
         counts = Counter(job["conclusion"] if job["status"] == "completed" else "pending" for job in jobs)
-        failed = sum(counts[k] for k in ("failure", "timed_out", "action_required", "startup_failure"))
+        failures = [job for job in jobs if job["status"] == "completed" and
+                    job["conclusion"] in ("failure", "timed_out", "action_required", "startup_failure")]
+        failed = len(failures)
+        if failures:
+            separate["failures"] = [
+                {"id": job["id"], "name": job["name"]}
+                for job in failures if isinstance(job.get("id"), int) and job.get("name")
+            ]
         passed, skipped, pending = counts["success"], counts["skipped"], counts["pending"]
         other = len(jobs) - passed - skipped - pending - failed
         if failed or run["conclusion"] == "failure":
@@ -77,7 +97,7 @@ def ci_status(sha, pull=None, read=public_actions):
             state = "incomplete"
         return {"status": state, "run": number, "passed": passed, "skipped": skipped,
                 "pending": pending, "failed": failed, "other": other, **separate}
-    except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError):
+    except (OSError, http.client.HTTPException, subprocess.SubprocessError, ValueError, TypeError, KeyError):
         return {"status": "unavailable"}
 
 
@@ -373,6 +393,42 @@ def checked_placements(record, read, views):
     return sorted(moved)
 
 
+def current_before_force(record, read, views):
+    """Count a change of order only when the old and new view both match their evidence."""
+    current = "bbee4c52-4e95-5529-990f-706aa99316a3"
+    force = "c6355a22-24cf-5d8b-88af-ea11711460fb"
+
+    def targets(nodes):
+        for node in nodes:
+            if node.get("projectionRole", "target") == "target" and node.get("goalId") in (current, force):
+                yield node["goalId"]
+            yield from targets(node.get("children", []))
+
+    moved = set()
+    for row in record.get("views", []):
+        path = row["path"]
+        data = read(path) if path in views else None
+        if not data or hashlib.sha256(data).hexdigest() != row["currentSha256"]:
+            continue
+        view = json.loads(data)
+        if view["viewId"] != row["viewId"] or list(targets(view["rootNodes"])) != [current, force]:
+            continue
+        lines = data.decode().splitlines(keepends=True)
+        for edit in reversed(row["reverseLineHunks"]):
+            start = edit["newStart"]
+            end = start + len(edit["newLines"])
+            if start < 0 or start > len(lines) or lines[start:end] != edit["newLines"]:
+                break
+            lines[start:end] = edit["oldLines"]
+        else:
+            previous = "".join(lines).encode()
+            if hashlib.sha256(previous).hexdigest() == row["previousSha256"]:
+                prior = json.loads(previous)
+                if prior["viewId"] == row["viewId"] and list(targets(prior["rootNodes"])) == [force, current]:
+                    moved.add(view["viewId"])
+    return sorted(moved)
+
+
 def registered_tests(read, name):
     manifest = (read(MANIFEST) or b"").decode()
     count = re.search(rf"^assessment\t(\d+)\t{re.escape(name)}$", manifest, re.M)
@@ -386,33 +442,63 @@ def physics_review(plan, read, physics, views):
     frozen = dict(json.loads(read(FROZEN) or b"{}").get("scoredPhysicsPayloads", []))
     registry = json.loads(read(W1) or b"{}")
     tasks = set()
-    for folder in filter(None, (directory, plan.get("methods"))):
+    for folder in filter(None, (directory, plan.get("methods"), plan.get("conductor"))):
         path = f"{folder}/tasks/task-correction.successor.actual.json"
         tasks.update(check_physics(read(path), path, registry, physics, frozen))
     placement = json.loads(read(f"{directory}/c2/reference-place-successor.actual.json") or b"{}")
-    return {"tasks": sorted(tasks), "placements": checked_placements(placement, read, views),
-            "tests": registered_tests(read, REVISION_TEST)}
+    result = {"tasks": sorted(tasks), "placements": checked_placements(placement, read, views),
+              "tests": registered_tests(read, REVISION_TEST)}
+    if plan.get("currentForce"):
+        path = plan["currentForce"] + "/c14/reference-place-successor.actual.json"
+        result["currentBeforeForce"] = current_before_force(json.loads(read(path) or b"{}"), read, views)
+    return result
+
+
+def representation_changes(record, views, read):
+    """Two arrows may disappear in a single view. Count occurrences separately from placements."""
+    identifiers = {"f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0", "3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6"}
+    known = {json.loads(read(path))["viewId"] for path in views}
+    changes = {}
+    for row in record.get("removals", []):
+        view = row["view"]
+        keys = set(row["preparations"])
+        if (view in changes or not keys or not keys <= identifiers or len(keys) != len(row["preparations"])
+                or len(view.split("|")) > 2 or not set(view.split("|")) <= known):
+            return None
+        changes[view] = keys
+    single = {name: keys for name, keys in changes.items() if "|" not in name}
+    if not single or any(keys != single.get(name.split("|")[0]) for name, keys in changes.items()):
+        return None
+    total = sum(map(len, changes.values()))
+    if total != record["before"]["backflows"] - record["after"]["backflows"]:
+        return None
+    return {"prior": record["before"]["backflows"], "single": len(single), "combined": len(changes) - len(single),
+            "placements": sum(map(len, single.values())), "arrows": total}
 
 
 def current_boards(plan, read, views, goals):
-    for step in ("tables", "methods", "physicsReview", "phase1"):
+    for step in ("currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
         if plan.get(step):
             record = json.loads(read(f"{plan[step]}/boards.actual.json") or b"{}")
             valid = board_counts(record, read, views, goals)
             if valid is not None:
+                if step in ("currentForce", "representations") and plan.get("representations"):
+                    earlier = json.loads(read(plan["representations"] + "/boards.actual.json") or b"{}")
+                    if (earlier.get("after") == record["after"] and earlier.get("arrowGroups") == record.get("arrowGroups")
+                            and (step == "representations" or record["before"] == record["after"])):
+                        moves = representation_changes(earlier, views, read)
+                        if moves:
+                            valid["representations"] = moves
                 return valid
     return None
 
 
-def analysis_placements(original, math, proposal):
+def reordered_units(original, catalog, groups, prefix):
     """Keep every goal once and check local order before counting a move within one unit as resolved."""
-    groups = proposal.get("order", {})
-    if not groups or proposal.get("bridges") != ["B3", "B4"]:
-        return None
-    goals = {key[:8]: goal for key, goal in math.items()}
+    goals = {key[:8]: goal for key, goal in catalog.items()}
     placed = {}
     for unit, ids in groups.items():
-        if not ids or not unit.startswith("MA2.") or unit not in original.values():
+        if not ids or not unit.startswith(prefix) or unit not in original.values():
             return None
         for i, key in enumerate(ids):
             if key in placed or key not in goals:
@@ -424,6 +510,57 @@ def analysis_placements(original, math, proposal):
     if set(placed) != {key for key, unit in original.items() if unit in groups}:
         return None
     return original | placed
+
+
+def analysis_placements(original, math, proposal):
+    if proposal.get("order") and proposal.get("bridges") == ["B3", "B4"]:
+        return reordered_units(original, math, proposal["order"], "MA2.")
+
+
+def delivery_trial(order, placements, math, physics, proposal):
+    """Compare production batches, including direct needs across subjects. Same-batch order is separate."""
+    original, units, earlier, modules = order
+    batches = proposal.get("original", [])
+    entries = [(mod, i) for i, batch in enumerate(batches, 1) for mod in batch]
+    schedule = dict(entries)
+    if (len(batches) != 5 or any(not batch for batch in batches) or len(entries) != len(schedule)
+            or schedule.keys() != modules.keys() or proposal.get("earlier") != {"PM03": 2, "PM04": 3}
+            or schedule.get("PM03") != 3 or schedule.get("PM04") != 4):
+        return None
+    planned = schedule | proposal["earlier"]
+    groups = proposal.get("order", {})
+    if set(groups) != {"S3.06", "S3.11"} or groups["S3.06"] != ["f778a659", "0f6b798b", "eb30189c"]:
+        return None
+    final = reordered_units(placements, physics, groups, "S3.")
+    if placements.get("0f6b798b") != "S3.11" or final != placements | {"0f6b798b": "S3.06"}:
+        return None
+    catalog = {**math, **physics}
+    ids = {key[:8]: key for key in catalog}
+    if len(ids) != len(math) + len(physics) or not original.keys() <= ids.keys():
+        return None
+    pairs, outside = [], 0
+    for key in original:
+        for ref in catalog[ids[key]].get("requires", []):
+            need = ref.split(":")[-1]
+            if need[:8] in original and ids[need[:8]] == need:
+                pairs.append((key, need[:8]))
+            else:
+                outside += 1
+
+    def conflicts(table, mapping):
+        slot = {key: table[units[unit]] for key, unit in mapping.items()}
+        return sorted([slot[k], mapping[k], k, slot[n], mapping[n], n] for k, n in pairs if slot[k] < slot[n])
+
+    def late_modules(table):
+        return sorted([k, p] for k in modules for p in modules[k] if table[k] < table[p])
+
+    before, after = conflicts(schedule, original), conflicts(planned, final)
+    cited = {row[i] for row in before + after for i in (2, 5)}
+    return {"start": late_modules(schedule), "end": late_modules(planned), "before": before,
+            "intermediate": len(conflicts(schedule, placements)), "after": after, "outside": outside,
+            "titles": {k: catalog[ids[k]]["title"] for k in sorted(cited)},
+            "later": {"mathematik": later_requirements((final, units, earlier, modules), math),
+                      "physik": later_requirements((final, units, earlier, modules), physics)}}
 
 
 def method_trial(plan, read, order, math, physics, revised):
@@ -460,6 +597,12 @@ def method_trial(plan, read, order, math, physics, revised):
                 "later": {"mathematik": later, "physik": after},
                 "original": {"mathematik": fixed, "physik": before},
             }
+            if plan.get("currentForce"):
+                sequence = json.loads(read(f"{plan['currentForce']}/delivery/plan.json") or b"{}")
+                if sequence.get("dossierCommit") == plan["dossierCommit"]:
+                    probe = delivery_trial(order, placements, math, physics, sequence)
+                    if probe:
+                        trial["delivery"] = probe
     return trial
 
 
@@ -479,6 +622,7 @@ def pilot_metrics(plan, raw, math, physics):
     frozen = dict(document(FROZEN).get("scoredPhysicsPayloads", []))
     revisions = check_physics(raw(successor), successor, document(W1), physics, frozen)
     return {"cases": cases, "chat": registered_tests(raw, CHAT),
+            "planTests": registered_tests(raw, PLAN_TEST),
             "math": check_math(record, math), "physics": revisions}
 
 
@@ -516,7 +660,7 @@ def working_review(root, report, order=None):
     if (review == latest["review"] and changes == latest["mathChanges"] and boards == latest["boards"]
             and revised == latest["physicsReview"] and trial == latest.get("methodTrial")
             and all(value == latest[key] for key, value in pilot.items())) or not (
-            sum(review.values()) or changes or any(revised.values()) or boards or pilot["chat"]
+            sum(review.values()) or changes or any(revised.values()) or boards or pilot["chat"] or pilot["planTests"]
             or pilot["math"] or pilot["physics"] or any(pilot["cases"].values())):
         return None
     return {**review, **pilot, "mathChanges": changes, "physicsReview": revised, "boards": boards,
@@ -562,6 +706,27 @@ def snapshot(plan, scope, order, sha, read, git):
     }
 
 
+def matching_main_comparison(source, main, git):
+    """A later report can measure the main inputs even if main has no report of its own."""
+    record = json.loads(source or b"{}")
+    base = record.get("base")
+    before = record.get("before", {})
+    if not base or not re.fullmatch(r"[a-f0-9]{40}", base) or not before.get("digest"):
+        return None
+    inputs = [f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json"
+              for name in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
+    inputs.extend(f"{GYM}/composition-views/{subject}" for subject in ("mathematik", "physik"))
+    try:
+        git("diff", "--quiet", "--no-ext-diff", base, main, "--", "app/src", *inputs)
+    except subprocess.CalledProcessError:
+        return None
+    regions = {item["jurisdiction"].lower().split("-")[-1]: item["before"]["backflows"]
+               for item in record.get("regions", [])}
+    if not regions or sum(regions.values()) != before.get("backflows"):
+        return None
+    return {"byRegion": regions, "backflows": before["backflows"], "measuredBase": base}
+
+
 def learning_flow(config, main, git, objects, worktree=None):
     """Always measure main first. A local remote-tracking ref can supply a separate preview."""
     reader = objects()
@@ -598,6 +763,9 @@ def learning_flow(config, main, git, objects, worktree=None):
             preview = snapshot(config, scope, order, head, reader.read, git)
             if any(value != baseline[key] for key, value in preview.items() if key != "sha"):
                 result["preview"] = preview
+                if not baseline.get("boards") and preview.get("boards") and config.get("phase1"):
+                    report = reader.read(f"{head}:{config['phase1']}/boards.actual.json")
+                    result["mainComparison"] = matching_main_comparison(report, main, git)
         return finish()
     finally:
         reader.close()

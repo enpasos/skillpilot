@@ -19,12 +19,14 @@ const specs = [
   { prefix: '2c195204', previous: 10, passing: 14, weights: [6, 6, 5], secured: 4, missing: '6a4c6042', views: 53, readings: 87 },
   { prefix: '2c3f9ee1', previous: 18, passing: 25, weights: [8, 10, 6, 6], secured: 78, views: 32, readings: 32 },
   { prefix: '3791c574', previous: 11, passing: 51, weights: [10, 10, 10, 10, 10, 10], secured: 73, views: 68, readings: 68 },
+  { prefix: 'd9d0fc38', previous: 10, passing: 10, weights: [4, 4, 4], secured: 45, views: 72, readings: 72 },
 ]
 const gym = 'curricula/DE/Gymnasium/'
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'))
 const local = (file: string) => read(resolve(import.meta.dirname, file))
 const methods = '../../math-physics-learning-flow-20261212-methods-v1/tasks/'
-const reports = ['', methods]
+const conductor = '../../math-physics-learning-flow-20261212-conductor-v1/tasks/'
+const reports = ['', methods, conductor]
 const rows = reports.flatMap(folder => local(folder + 'task-correction.successor.actual.json').rows)
 const examples = reports.flatMap(folder => local(folder + 'counterexamples.json').rows)
 const changes = reports.flatMap(folder => local(folder + 'catalog-delta.actual.json').changes)
@@ -79,9 +81,10 @@ for (const [i, spec] of specs.entries()) {
     fingerprintSemanticKindSourceGoal(goal))
   const material = ['taskContent', 'taskContentEn', 'solutionContent', 'solutionContentEn', 'scoring']
   const isTimeStep = spec.prefix === '3791c574'
-  if (isTimeStep) {
+  const isConductor = spec.prefix === 'd9d0fc38'
+  if (isTimeStep || isConductor) {
     material.push('reviewNote')
-    const review = local(methods + 'review.actual.json')
+    const review = local((isTimeStep ? methods : conductor) + 'review.actual.json')
     assert.equal(review.goalId, id)
     assert.equal(review.currentExamDataSha256, w1RowDigest(now))
     assert.equal(review.reviewedExamDataSha256, w1RowDigest({...now, reviewNote: review.previewNote}))
@@ -89,6 +92,18 @@ for (const [i, spec] of specs.entries()) {
       assert.equal(review.prior[field], row.previousReviewRevisions[field])
       assert.equal(review.reviewed[field], row.currentReviewRevisions[field])
     }
+  }
+  if (isConductor) {
+    assert.deepEqual(goal.requires, [byPrefix('c6355a22').id])
+    assert.deepEqual(now.coveredGoalIds, goal.requires)
+    for (const code of ['0f6b798b', '71a483ba', 'af3d6bff']) {
+      assert(relevant.some(id => id.startsWith(code)), code)
+    }
+    for (const code of ['bbee4c52', '5ea765ac', '8c9394cb']) {
+      assert(!relevant.some(id => id.startsWith(code)), code)
+    }
+  }
+  if (isTimeStep) {
     assert.deepEqual(goal.requires, [byPrefix('ac25ffe3').id])
     assert.deepEqual(now.coveredGoalIds, goal.requires)
     for (const code of ['761a0879', '12260012', 'f39c49c7', 'c9df47fa', '1842da92', 'f6574cdc', 'fc34449a', 'f378917f']) {
@@ -127,7 +142,7 @@ for (const [i, spec] of specs.entries()) {
   for (const [j, step] of score.steps.entries()) {
     assert(step.description?.trim() && step.descriptionEn?.trim())
     const counter = probe.steps[j]
-    if (isTimeStep) assert.equal(counter.subpoints.reduce((a: number,b: number) => a+b, 0), step.points)
+    if (isTimeStep || isConductor) assert.equal(counter.subpoints.reduce((a: number,b: number) => a+b, 0), step.points)
     assert(counter.contradiction && counter.correctiveReason)
     assert.equal(score.maxPoints - step.points, counter.missingCoreMaximum)
     assert(counter.missingCoreMaximum < score.passingPoints)

@@ -16,6 +16,10 @@
 
 Das langfristige Zielmodell von SkillPilot folgt zwei Leitprinzipien: **„So viel Semantik wie nötig, so wenig Ontologie wie möglich“** und **„Ziele sind stabil. Struktur ist kontextabhängig.“** Der formale mathematische Graphkern ist in [Graph-Definition](graph-definition.de.md) spezifiziert; Projektionsregeln stehen in [3](view-projection-and-goal-placement.de.md#sec-sga-view-projection), Laufzeit-Fallbacks in [Minimales Schema & Laufzeit-Fallback](../../dev/skill-graph-minimal-schema-runtime-fallback-and-math-pilot.de.md).
 
+**Was der Lehrplan festlegt und wie wir unterrichten.** In jedem Fach gibt der Lehrplan vor, welche Themen zum Kurs gehören und wann sie vorgesehen sind. Beides gilt, soweit es einen zusammenhängenden Lernweg ermöglicht. Wie wir eine Idee entwickeln, welche Beispiele wir wählen und mit welchen Zwischenschritten wir sie verständlich machen, entscheiden wir didaktisch.
+
+Zeigt eine konkrete Aufgabe eine Lücke, schließen wir sie. Ein Beispiel aus dem Geschichtsunterricht ist der Vergleich zweier Zeitungsberichte. Wer die unterschiedlichen Darstellungen eines Ereignisses erklären soll, muss erkennen können, an wen sich die Texte richten. Fehlt dieser Schritt, üben wir ihn vor dem Vergleich, auch wenn der Lehrplan ihn erst später oder gar nicht einzeln nennt. Dafür müssen wir keine ganze spätere Einheit vorziehen.
+
 <a id="sec-sga-gs-layers"></a>
 ### 1.1. Vier semantische Schichten plus Projektions- und Kartensichten
 

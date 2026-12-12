@@ -1,6 +1,6 @@
 ## Human-Readable Source Rationales {#sec:sga-source-rationales}
 
-Every canonical learning goal in a SkillPilot skill landscape should be explainable back to official curricular evidence without requiring teachers or reviewers to inspect raw JSON ledgers or SPARQL outputs (operational commands live in [Source Rationales Runbook](repo:docs/qa-ci/goal-source-rationales-runbook.md)).
+A source rationale explains which topics and timing the curriculum specifies. For a step added for teaching purposes, name the goal that needs it and explain the gap it closes. Teachers can then distinguish an official requirement from our decision about the learning path. The [Source Rationales Runbook](repo:docs/qa-ci/goal-source-rationales-runbook.md) describes the checks.
 
 ### Deterministic Explainability Envelope and Dual Evidence Routes {#sec:sga-sr-envelope}
 

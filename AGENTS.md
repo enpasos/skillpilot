@@ -1,5 +1,35 @@
 # AGENTS.md – Skill Graph Memory & Design Guide
 
+## Product decision of 12 December 2026: curriculum scope, timing and a coherent learning path
+
+This is a **general directive for every subject and course**. The official
+curriculum governs the scope of topics and their place on the timeline
+wherever both are compatible with a coherent learning path. SkillPilot
+decides how to teach them. A syllabus need not spell out each learning
+step, method, example, task or prerequisite.
+
+- Work through the intended independent performance with the knowledge
+  available at that point. If the official scope or timing would leave a
+  gap, **close it**. The Product Owner authorises these decisions without
+  further consultation, including in analogous cases.
+- Teach a local step where it is used. If a distinct skill must already be
+  available, secure its prerequisites and a real learning place by first use.
+  Bring forward the necessary part of a later topic when needed. Preserve
+  the remaining scope and timing wherever they work.
+- Keep the official assignment and the actual learning placement distinct.
+  Record what the source establishes, where the learner would get stuck,
+  what changed and how the repaired path was checked. Never invent official
+  backing. A preparation does not make the entire topic or its exam an
+  additional course requirement.
+- Apply this to goals, units, tasks, cards and their course projections.
+  Before removing material, check both its curricular scope and its use by
+  later learning. If needed, provide the full preparation. Where neither
+  applies, keep it outside the required path. Preserve learner results.
+
+This directive also governs how to read earlier subject-specific rules
+about exact source wording or a fixed year or term. See the
+[general design principle](docs/concept/skill-graph/general-goal-system-and-migration.md#sec-sga-goal-system).
+
 ## Binding product decision on learning entirely in coach chat
 
 On **23 November 2026**, the Product Owner confirmed that once the learner's
@@ -4907,12 +4937,15 @@ with the respective goal.
   `W(g)` requires), the secured goals, what leads on from it (its direct
   dependents), and what is "not yet" (the first goals of the same area
   outside `W(g)`; an area is a cluster directly below the subject root).
-  Only ordinary goals are listed. An assessment or memory goal develops
-  nothing and may use `W(q)`.
-- **Rule of use.** What some goal of the catalog develops may be used only if
-  that goal is secured. What no goal of the catalog develops is baseline
-  knowledge and is judged by review. The rule is the same for generator,
-  reviewer and coach.
+  Only ordinary goals are listed. Assessments and cards introduce no new
+  subject matter. Check an assessment against `W(q)`. Check each card
+  against its understanding goals (`originGoalIds`) and their knowledge
+  contexts. Verify that the course prepares learners by the first possible
+  recall, including for a card released immediately.
+- **Rule of use.** Authors, reviewers and coaches may rely on `W(g)` and
+  justified baseline knowledge. Introduce what the goal itself teaches.
+  When the catalog teaches a skill in its own goal, secure it before
+  assuming it. A gap in the catalog is no evidence of baseline knowledge.
 - **Sufficiency.** The context is exactly as good as the edges. The existing
   gates establish that `requires` is acyclic, atomic and transitively minimal;
   none establishes that the prerequisites of a goal suffice to learn it. The
@@ -4922,11 +4955,12 @@ with the respective goal.
   ordinary goal has any prerequisite. Until a subject is reviewed for
   sufficiency, its derived context is a mirror for the graph and must not be
   used to restrict the coach.
-- **Findings, never repairs.** A competence that is needed but not secured is
-  a candidate `requires` edge (a pedagogical modelling decision with honest
-  provenance, through subject review), a goal that reaches into later subject
-  matter, or a gap in the catalog. Do not add an edge, narrow a goal text or
-  invent a goal to make a context fit.
+- **Review and repair.** Review the derived context against the
+  independent task. Decide what to teach in place and what learners must
+  already know. Close the gap by first use under the general directive of
+  12 December 2026. Preserve the official assignment and explain the actual
+  learning placement. Never invent a source claim, add a spurious edge or
+  silently narrow a goal to make a context fit.
 - **Monotone verdicts.** An added edge only enlarges `W(g)`; content that
   stayed inside the context still does. Only a goal whose `W(g)` loses a goal
   needs its content reviewed again.

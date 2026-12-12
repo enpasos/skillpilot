@@ -1900,6 +1900,55 @@ generate_canonical = with_clean_force_input(generate_canonical)
 lower_excerpt = with_clean_force_input(lower_excerpt, clean_seed_ids=True)
 
 
+def place_current_before_conductor_force(view, original):
+    """C14. Preserve the seed roles, year, topic ids, openings and sibling orders."""
+    view_id = view["viewId"]
+    if view_id in {"de-de-gym-sekii-physics-gk", "de-de-gym-sekii-physics-lk"}:
+        # These Q1 topics are incomparable in childOrder. Keep both topics intact.
+        parent, = (n for n in graph.walk(view["rootNodes"]) if n.get("id") == "physics-q1")
+        # The force authoring pass can permute equal after pairs when
+        # incomparable siblings move. Keep the existing serialisation only
+        # when both passes agree on every dependency.
+        previous, = (n for n in graph.walk(original["rootNodes"]) if n.get("id") == "physics-q1")
+        def pairs(group):
+            return sorted((p["unit"], p["after"]) for p in group["childOrder"]["after"])
+        if pairs(previous) == pairs(parent):
+            parent["childOrder"]["after"] = copy.deepcopy(previous["childOrder"]["after"])
+        children = parent["children"]
+        field = "physics-canonical-topic-ed6cfd98-38fa-59c3-af0d-0f9f61d52d25"
+        current = "physics-canonical-topic-7df599e8-21ac-5be4-89f9-9b2a6f2e4465"
+        ids = [n.get("id") for n in children]
+        if ids.index(current) > ids.index(field):
+            children.insert(ids.index(field), children.pop(ids.index(current)))
+        return
+    if view_id not in {"de-sn-gym-physics-gk", "de-sn-gym-physics-lk",
+                       "de-sn-gym-sekii-physics-gk", "de-sn-gym-sekii-physics-lk"}:
+        return
+    # In Saxony the method and its existing acquisition place belong to the
+    # introduction to current-carrying conductors in year 11. Leave the first
+    # child (the opening in the upper-stage views) and the raw task places alone.
+    year, = (n for n in graph.walk(view["rootNodes"]) if n.get("id") == "physics-sn-unit-q11")
+    field, = (n for n in year["children"] if n.get("id") == "physics-sn-q11-topic-ab144bb3aa87")
+    source, = (n for n in year["children"] if n.get("id") == "physics-sn-q11-topic-c4407de522ff")
+    current = "bbee4c52-4e95-5529-990f-706aa99316a3"
+    charge = "dc7dd287-6eac-574d-818d-65cfb23a2d94"
+    first_use = {"0f6b798b-594e-5480-8c5f-95e2486a4d85", "106417ed-80db-5490-a1ee-bb4160d3f2b4"}
+    # Cross-stage learners already encounter charge in year 6.
+    bundle = [current] if view["scope"]["stage"] == "CrossStage" else [charge, current]
+    items = []
+    for identifier in bundle:
+        owner, = [node for node in (source, field)
+                  if any(n.get("goalId") == identifier for n in node["children"])]
+        item, = (n for n in owner["children"] if n.get("goalId") == identifier)
+        if identifier == charge and not (item.get("acquisitionPlacement") is True
+                                         and item.get("projectionRole") == "prerequisiteOnly"):
+            raise ValueError(f"{view_id}: C14 expects the existing charge preparation")
+        owner["children"].remove(item)
+        items.append(item)
+    index = next(i for i, n in enumerate(field["children"]) if n.get("goalId") in first_use)
+    field["children"][index:index] = items
+
+
 def complete_authoring(view):
     """Public final source/role/acquisition/order completion used by main."""
     result = complete_force_authoring(view, graph.GOALS)
@@ -1914,6 +1963,7 @@ def complete_authoring(view):
         mass = "af0e2efb-f634-5f2d-abea-b2e1a67a2894"
         if units in ids and mass in ids and ids.index(units) > ids.index(mass):
             children.insert(ids.index(mass), children.pop(ids.index(units)))
+    place_current_before_conductor_force(result, view)
     return result
 
 

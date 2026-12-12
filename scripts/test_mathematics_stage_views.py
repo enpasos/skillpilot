@@ -100,8 +100,43 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     [source] = [children for children in siblings if any(e.get('goalId') == task for e in children)]
                     self.assertIsNot(source, destination)
                     source.append(destination.pop(i))
-                    n.place_table_preparation(view)
+                    n.place_reviewed_exam_preparations(view)
                     self.assertEqual(view, read(VIEW_DIR / name))
+
+    def test_j8_and_j10_preparations_keep_their_own_prerequisites_before_them(self):
+        n = self.normalizer
+        cases = [
+            ('f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0', 'e09072f9-67d9-412c-b872-24ecbf329232',
+             ['bb', 'be', 'hb'], ['de-seki']),
+            ('3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6', 'e55edcb9-2184-4a24-890e-70cc91028990',
+             ['bb', 'be', 'de', 'ni'], []),
+        ]
+
+        def entries(nodes):
+            for i, node in enumerate(nodes):
+                if node['kind'] == 'structure':
+                    yield from entries(node['children'])
+                else:
+                    yield nodes, i, node
+
+        for preparation, anchor, states, extra in cases:
+            names = [f'{state}-{profile}' for state in states for profile in ('gk', 'lk', 'seki')] + extra
+            for name in names:
+                with self.subTest(view=name, preparation=preparation):
+                    view = read(VIEW_DIR / f'de-{name}.view.json')
+                    seen, count = set(), 0
+                    for children, i, entry in entries(view['rootNodes']):
+                        if entry.get('goalId') == preparation and entry.get('acquisitionPlacement'):
+                            count += 1
+                            self.assertEqual(entry.get('projectionRole'), 'prerequisiteOnly')
+                            self.assertEqual(n.prerequisite_closure(preparation) - seen, set())
+                            following = children[i + 1]
+                            self.assertEqual(following.get('projectionRole', 'target'), 'target')
+                            self.assertIn(anchor, n.atoms(following['goalId']))
+                        if entry.get('projectionRole', 'target') == 'target' or entry.get('acquisitionPlacement'):
+                            seen.update(n.atoms(entry['goalId']) if entry['kind'] == 'canonicalSubtree'
+                                        else {entry['goalId']})
+                    self.assertEqual(count, 1)
 
     def test_topic_numbers_are_not_whole_phase_containers(self):
         self.assertTrue(self.normalizer.year_structure(structure('q3', 'Q3: Stochastik', [])))

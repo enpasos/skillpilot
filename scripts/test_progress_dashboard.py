@@ -7,7 +7,7 @@ import hashlib
 import json
 import subprocess
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import learning_flow_progress as flow
 import progress_dashboard as dashboard
@@ -905,6 +905,17 @@ class WorkflowStatus(unittest.TestCase):
         row = self.status([self.pr], ["success", "failure", "skipped"], 463)
         self.assertEqual((row["status"], row["failed"]), ("failure", 1))
 
+    def test_waiting_run_before_the_first_job_is_distinct_from_missing_data(self):
+        run = dict(self.pr, status="pending", conclusion=None)
+        self.assertEqual(self.status([run], [], 463), {"status": "queued", "run": 42, "additional": []})
+        self.assertEqual(self.status([run], [], 463, count=1)["status"], "unavailable")
+
+    def test_failed_job_is_linked_while_another_job_is_still_running(self):
+        run = dict(self.pr, status="in_progress", conclusion=None)
+        row = self.status([run], ["failure", None], 463, id=35, name="Curriculum integrated build")
+        self.assertEqual((row["status"], row["pending"], row["failed"]), ("failure", 1, 1))
+        self.assertEqual(row["failures"], [{"id": 35, "name": "Curriculum integrated build"}])
+
     def test_separate_pr_workflows_cannot_overwrite_ci_or_mask_a_failure(self):
         extra = dict(self.pr, id=43, path=".github/workflows/gemini.yml", name="Gemini", conclusion="failure")
         older = dict(extra, id=37, conclusion="success")
@@ -923,6 +934,18 @@ class WorkflowStatus(unittest.TestCase):
                 self.assertEqual(self.status([self.push], jobs)["status"], expected)
         for mismatch in ({"count": 101}, {"head_sha": "old"}, {"run_id": 12}):
             self.assertEqual(self.status([self.push], ["success"], **mismatch)["status"], "unavailable")
+
+    def test_cli_reads_only_workflow_metadata_and_keeps_cli_errors_private(self):
+        with patch.object(subprocess, "run") as call:
+            call.return_value.stdout = b'{"workflow_runs":[]}'
+            self.assertEqual(flow.ci_status("abc", read=flow.cli_actions), {"status": "missing"})
+            self.assertEqual(call.call_args.args[0], [
+                "gh", "api", "--hostname", "github.com", "--method", "GET",
+                "repos/enpasos/skillpilot/actions/workflows/ci.yml/runs?head_sha=abc&event=push&per_page=100"])
+            for failure in (subprocess.CalledProcessError(1, "gh", stderr=b"private"),
+                            subprocess.TimeoutExpired("gh", 10), FileNotFoundError("gh")):
+                call.side_effect = failure
+                self.assertEqual(flow.ci_status("abc", read=flow.cli_actions), {"status": "unavailable"})
 
     def test_unavailable_api_is_separate_from_a_failed_workflow(self):
         for failure in (OSError("offline"), ValueError("invalid input"), KeyError("missing")):
@@ -1073,6 +1096,55 @@ class LearningFlow(unittest.TestCase):
         files[names[-1]] = b"changed"
         self.assertIsNone(flow.board_counts(record, files.get, views))
 
+    def test_main_comparison_requires_matching_inputs_and_consistent_regions(self):
+        source = {"base": "a" * 40, "before": {"backflows": 5, "digest": "data"},
+                  "regions": [{"jurisdiction": "DE-BY", "before": {"backflows": 5}}]}
+
+        def diff(*args):
+            self.assertIn("app/src", args)
+            self.assertIn(f"{flow.GYM}/composition-views/physik", args)
+            self.assertIn(f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json", args)
+            if "changed" in args:
+                raise subprocess.CalledProcessError(1, args)
+
+        self.assertEqual(flow.matching_main_comparison(json.dumps(source), "same", diff)["backflows"], 5)
+        self.assertIsNone(flow.matching_main_comparison(json.dumps(source), "changed", diff))
+        source["before"]["backflows"] = 6
+        self.assertIsNone(flow.matching_main_comparison(json.dumps(source), "same", diff))
+
+    def test_two_preparations_in_one_view_are_two_arrows_but_one_changed_view(self):
+        keys = ["f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0", "3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6"]
+        rows = [{"view": view, "preparations": keys} for view in ("math", "math|physics")]
+        def result(changes):
+            return flow.representation_changes(
+                {"removals": changes, "before": {"backflows": 5}, "after": {"backflows": 1}},
+                ["math", "physics"], lambda path: json.dumps({"viewId": path}).encode())
+
+        self.assertEqual(result(rows), dict(single=1, combined=1, prior=5, placements=2, arrows=4))
+        self.assertIsNone(result([rows[0], rows[0]]))
+        self.assertIsNone(result([rows[0], dict(rows[1], view="math|unknown")]))
+        self.assertIsNone(result([rows[0], dict(rows[1], preparations=keys[:1])]))
+        self.assertIsNone(result([rows[0], dict(rows[1], preparations=[keys[0]] * 2)]))
+
+    def test_current_must_really_have_moved_before_force(self):
+        current = "bbee4c52-4e95-5529-990f-706aa99316a3"
+        force = "c6355a22-24cf-5d8b-88af-ea11711460fb"
+        def view(first, second):
+            goals = [{"goalId": first}, {"goalId": second}]
+            return json.dumps({"viewId": "sn", "rootNodes": [{"children": goals}]}) + "\n"
+
+        old, new = view(force, current), view(current, force)
+        def check(before, after, cut):
+            row = {"path": "sn", "viewId": "sn", "currentSha256": hashlib.sha256(after.encode()).hexdigest(),
+                   "previousSha256": hashlib.sha256(before.encode()).hexdigest(),
+                   "reverseLineHunks": [{"newStart": 0, "oldLines": [cut], "newLines": [after]}]}
+            return flow.current_before_force({"views": [row, row]}, lambda _: after.encode(), ["sn"])
+
+        self.assertEqual(check(old, new, old), ["sn"])
+        self.assertEqual(check(new, old, new), [])
+        self.assertEqual(check(old, new, new), [])
+        self.assertEqual(check(new, new, new), [])
+
     def test_only_distinct_removed_arrows_from_existing_views_get_a_breakdown(self):
         names = [f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{x}.de.json"
                  for x in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
@@ -1103,6 +1175,42 @@ class LearningFlow(unittest.TestCase):
         self.assertEqual(original["ac25ffe3"], "M0.04")
         proposal["proposedUnits"][0]["goals"].append("ac25ffe3")
         self.assertIsNone(trial(["3791c574"]))
+
+    def test_delivery_separates_module_order_from_cross_subject_dependencies(self):
+        batches = [["MM01"], ["PM07"], ["PM03", "PM09", "PM08"], ["PM04"], ["MM14"]]
+        modules = {m: set() for batch in batches for m in batch}
+        modules.update(PM07={"PM03"}, PM09={"PM04"}, PM08={"PM03"})
+        units = {"S3.06": "PM03", "S3.11": "PM08", "MA1.01": "MM01", "MA4.06": "MM14"}
+        original = {"0f6b798b": "S3.11", "f778a659": "S3.06", "eb30189c": "S3.06",
+                    "c6355a22": "S3.11", "aaaaaaaa": "MA1.01", "bbbbbbbb": "MA4.06"}
+        order = original, units, {k: set() for k in units}, modules
+        math = {"aaaaaaaa": {}, "bbbbbbbb": {}}
+        physics = {"0f6b798b": {"title": "Field", "requires": ["outside"]}, "f778a659": {},
+                   "eb30189c": {"requires": ["0f6b798b"]},
+                   "c6355a22": {"title": "Force", "requires": ["0f6b798b", "math:bbbbbbbb"]}}
+        math["bbbbbbbb"]["title"] = "Method"
+        groups = {"S3.06": ["f778a659", "0f6b798b", "eb30189c"], "S3.11": ["c6355a22"]}
+        plan = {"order": groups, "original": batches, "earlier": {"PM03": 2, "PM04": 3}}
+
+        def replay():
+            return flow.delivery_trial(order, original, math, physics, plan)
+
+        trial = replay()
+        self.assertEqual(trial["start"], [["PM07", "PM03"], ["PM09", "PM04"]])
+        self.assertEqual(trial["end"], [])
+        self.assertEqual(trial["outside"], 1)
+        self.assertEqual(trial["before"], [[3, "S3.11", "c6355a22", 5, "MA4.06", "bbbbbbbb"]])
+        self.assertEqual(trial["before"], trial["after"])
+        self.assertEqual(trial["later"], {"mathematik": [], "physik": []})
+        self.assertEqual(original["0f6b798b"], "S3.11")
+        batches[2].append("PM03")
+        self.assertIsNone(replay())
+        batches[2].pop()
+        physics["0f6b798b"]["requires"].append("eb30189c")
+        self.assertIsNone(replay())
+        physics["0f6b798b"]["requires"].pop()
+        groups["S3.11"].append("0f6b798b")
+        self.assertIsNone(replay())
 
     def test_analysis_placements_preserve_membership_and_respect_order_within_a_unit(self):
         original = {"first": "MA2.18", "rule": "MA2.18b", "use": "MA2.18", "other": "S1.12"}
@@ -1162,6 +1270,17 @@ class LearningFlow(unittest.TestCase):
             probe = dict(record, views=[{**row, **change}])
             self.assertEqual(flow.checked_placements(probe, {path: data}.get, [path]), [])
 
+    def test_plan_replay_counts_require_the_registered_class_in_the_same_revision(self):
+        source = "backend/src/test/java/" + flow.PLAN_TEST.replace(".", "/") + ".java"
+        self.blobs["main:" + source] = b"test"
+        self.blobs["pr:" + flow.MANIFEST] = f"assessment\t8\t{flow.PLAN_TEST}\n".encode()
+        self.blobs["pr:pilot/README.md"] = b"Pilot"
+        self.assertEqual(self.measure()["preview"]["planTests"], 0)
+        self.blobs["pr:" + source] = b"test"
+        result = self.measure()
+        self.assertEqual(result["main"]["planTests"], 0)
+        self.assertEqual(result["preview"]["planTests"], 8)
+
     def test_a_working_document_is_never_counted_in_a_pr(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
@@ -1188,6 +1307,10 @@ class LearningFlow(unittest.TestCase):
             self.assertEqual(measured["main"]["chat"], 0)
             self.assertEqual(measured["preview"]["chat"], 0)
             self.assertIsNone(flow.working_review(root, {**measured, "preview": {**measured["preview"], "chat": 41}}))
+            manifest.write_text(f"assessment\t8\t{flow.PLAN_TEST}\n")
+            chat.with_name("MathPhysicsPlanReplayIntegrationTest.java").write_text("test")
+            self.assertEqual(flow.working_review(root, measured)["planTests"], 8)
+            self.assertEqual(measured["preview"]["planTests"], 0)
             path = root / flow.GYM / "canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
             goal = {**self.math, "resourceLinks": [{"url": "/new.png"}]}
             path.write_text(json.dumps({"goals": [goal]}))
