@@ -484,15 +484,12 @@ def current_boards(plan, read, views, goals):
     return None
 
 
-def analysis_placements(original, math, proposal):
+def reordered_units(original, catalog, groups, prefix):
     """Keep every goal once and check local order before counting a move within one unit as resolved."""
-    groups = proposal.get("order", {})
-    if not groups or proposal.get("bridges") != ["B3", "B4"]:
-        return None
-    goals = {key[:8]: goal for key, goal in math.items()}
+    goals = {key[:8]: goal for key, goal in catalog.items()}
     placed = {}
     for unit, ids in groups.items():
-        if not ids or not unit.startswith("MA2.") or unit not in original.values():
+        if not ids or not unit.startswith(prefix) or unit not in original.values():
             return None
         for i, key in enumerate(ids):
             if key in placed or key not in goals:
@@ -504,6 +501,57 @@ def analysis_placements(original, math, proposal):
     if set(placed) != {key for key, unit in original.items() if unit in groups}:
         return None
     return original | placed
+
+
+def analysis_placements(original, math, proposal):
+    if proposal.get("order") and proposal.get("bridges") == ["B3", "B4"]:
+        return reordered_units(original, math, proposal["order"], "MA2.")
+
+
+def delivery_trial(order, placements, math, physics, proposal):
+    """Compare production batches, including direct needs across subjects. Same-batch order is separate."""
+    original, units, earlier, modules = order
+    batches = proposal.get("original", [])
+    entries = [(mod, i) for i, batch in enumerate(batches, 1) for mod in batch]
+    schedule = dict(entries)
+    if (len(batches) != 5 or any(not batch for batch in batches) or len(entries) != len(schedule)
+            or schedule.keys() != modules.keys() or proposal.get("earlier") != {"PM03": 2, "PM04": 3}
+            or schedule.get("PM03") != 3 or schedule.get("PM04") != 4):
+        return None
+    planned = schedule | proposal["earlier"]
+    groups = proposal.get("order", {})
+    if set(groups) != {"S3.06", "S3.11"} or groups["S3.06"] != ["f778a659", "0f6b798b", "eb30189c"]:
+        return None
+    final = reordered_units(placements, physics, groups, "S3.")
+    if placements.get("0f6b798b") != "S3.11" or final != placements | {"0f6b798b": "S3.06"}:
+        return None
+    catalog = {**math, **physics}
+    ids = {key[:8]: key for key in catalog}
+    if len(ids) != len(math) + len(physics) or not original.keys() <= ids.keys():
+        return None
+    pairs, outside = [], 0
+    for key in original:
+        for ref in catalog[ids[key]].get("requires", []):
+            need = ref.split(":")[-1]
+            if need[:8] in original and ids[need[:8]] == need:
+                pairs.append((key, need[:8]))
+            else:
+                outside += 1
+
+    def conflicts(table, mapping):
+        slot = {key: table[units[unit]] for key, unit in mapping.items()}
+        return sorted([slot[k], mapping[k], k, slot[n], mapping[n], n] for k, n in pairs if slot[k] < slot[n])
+
+    def late_modules(table):
+        return sorted([k, p] for k in modules for p in modules[k] if table[k] < table[p])
+
+    before, after = conflicts(schedule, original), conflicts(planned, final)
+    cited = {row[i] for row in before + after for i in (2, 5)}
+    return {"start": late_modules(schedule), "end": late_modules(planned), "before": before,
+            "intermediate": len(conflicts(schedule, placements)), "after": after, "outside": outside,
+            "titles": {k: catalog[ids[k]]["title"] for k in sorted(cited)},
+            "later": {"mathematik": later_requirements((final, units, earlier, modules), math),
+                      "physik": later_requirements((final, units, earlier, modules), physics)}}
 
 
 def method_trial(plan, read, order, math, physics, revised):
@@ -540,6 +588,12 @@ def method_trial(plan, read, order, math, physics, revised):
                 "later": {"mathematik": later, "physik": after},
                 "original": {"mathematik": fixed, "physik": before},
             }
+            if plan.get("currentForce"):
+                sequence = json.loads(read(f"{plan['currentForce']}/delivery/plan.json") or b"{}")
+                if sequence.get("dossierCommit") == plan["dossierCommit"]:
+                    probe = delivery_trial(order, placements, math, physics, sequence)
+                    if probe:
+                        trial["delivery"] = probe
     return trial
 
 

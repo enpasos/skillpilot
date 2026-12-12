@@ -225,6 +225,7 @@ function render() {
   const difference = (a,b) => a.filter(row=>!b.some(other=>row.join()===other.join()))
   const trial = data.working?.methodTrial || latest.methodTrial
   const analysis = trial?.analysis
+  const delivery = trial?.delivery
   const lists = {'main':mainCases}
   if (p) {
     lists[prName] = prCases
@@ -232,19 +233,30 @@ function render() {
     lists['Im PR hinzugekommen'] = difference(prCases,mainCases)
   }
   if (analysis) {
-    const original = conflicts({later:analysis.original}), after = conflicts(analysis)
+    const original = conflicts({later:analysis.original}), after = conflicts(delivery || analysis)
     const changed = (a,b) => a.filter(row=>!b.some(other=>row[2]===other[2] && row[4]===other[4]))
     lists['Im Entwurf noch offen'] = after
     lists['Im Entwurf entfallen'] = changed(original, after)
     lists['Im Entwurf hinzugekommen'] = changed(after, original)
   }
+  const byBatch = rows => rows.map(([start,unit,goal,end,other,need])=>[start+' → '+end,unit,goal,other,need])
+  if (delivery) {
+    lists['Lieferfolge im Dossier'] = byBatch(delivery.before)
+    lists['Lieferfolge im Entwurf'] = byBatch(delivery.after)
+    for (let i=1;i<=5;i++) lists['Lieferung '+i+' im Entwurf'] = byBatch(delivery.after.filter(row=>row[0]===i))
+  }
+  const scheduling = delivery ? `<p><strong>In welcher Lieferung fehlt noch Vorwissen?</strong>
+    Im Dossier kommen ${delivery.start.length} benötigte Module zu spät. Im Entwurf rückt PM03 in die zweite und PM04 in die dritte Lieferung. ${delivery.end.length ? 'Offene Modulkonflikte · '+delivery.end.length : 'Damit sind alle Module rechtzeitig eingeplant.'}</p>
+    <p>Auch bei passender Modulfolge können einzelne Ziele eine spätere Lieferung brauchen. Über beide Fächer hinweg sind es ${delivery.before.length} direkte Verweise im Dossier, ${delivery.intermediate} nach den Methodenänderungen und ${delivery.after.length} mit der neuen Lieferfolge und dem früheren Feldlinienbild. ${delivery.outside} Verweise auf Ziele außerhalb der vorgeschlagenen Einheiten zählen separat.</p>
+    <p class="small">Bei der Lieferfolge bedeutet „1 → 3“, dass eine Voraussetzung für Lieferung 1 erst in Lieferung 3 kommt. Ein Ziel kann in beiden Prüfungen auffallen. Die Fallzahlen lassen sich daher nicht addieren.</p>` : ''
   const previousList = $('comparison')?.value
   const options = Object.keys(lists).map(name=>`<option value="${name}">${name} · ${lists[name].length}</option>`).join('')
   const orderTable = `<p>Ein Prüffall entsteht, wenn ein Ziel direkt ein anderes Ziel desselben Fachs voraussetzt, das im Entwurf erst später kommt. Maßgeblich ist die angegebene Folge der Einheiten und ihrer Module. Parallel angelegte Einheiten bleiben frei.</p>
     <p>${m.later?.mathematik.length} Fälle in Mathematik und ${m.later?.physik.length} in Physik auf main. Je Fall prüfen wir, ob sich die Reihenfolge oder die Voraussetzung ändern muss.</p>
+    ${scheduling}
     <label class="picker">Prüffälle anzeigen <select id="comparison">${options}</select></label>
     <div class="table-wrap" tabindex="0" aria-label="Prüffälle zur Reihenfolge">
-    <table><thead><tr><th>Fach</th><th>Ziel</th><th>Spätere Voraussetzung</th></tr></thead><tbody id="conflicts"></tbody></table></div>`
+    <table><thead><tr><th id="case-kind">Fach</th><th>Ziel</th><th>Spätere Voraussetzung</th></tr></thead><tbody id="conflicts"></tbody></table></div>`
   const evidence = 'blob/' + latest.sha + '/' + plan.phase1
   const reviewed = latest.review
   const records = reviewed.transitions + reviewed.retained
@@ -265,7 +277,8 @@ function render() {
   const trialInfo = (trial ?
     `<p><strong>B10 · Probe am Entwurf (${work?.methodTrial ? 'Arbeitskopie' : p ? prName : 'main'})</strong> · Die Messreihe bleibt in M0.04. Die Tabellenmethode wechselt zur Bewegungsmodellierung in S1.12. Damit verändert sich die Zahl der Prüffälle von ${trial.before} auf ${trial.after}. Die Kurskarten bleiben bei dieser Probe unverändert.</p>` :
     '<p>Für die Simulation in S1.12 ist zu klären, wo man das Rechnen in Zeitschritten lernt. Die Zuordnung zu MA5.02 ist ein Vorschlag.</p>') +
-    (analysis ? `<p><strong>B3 und B4 · Ableiten und Integrieren</strong> · ${analysis.moves} Ziele wechseln im selben Entwurf die Einheit. Danach bleiben ${lists['Im Entwurf noch offen'].length} Fälle offen, davon ${analysis.later.mathematik.length} in Mathematik und ${analysis.later.physik.length} in Physik. Die Auswahlliste zeigt die Änderungen beider Schritte zusammen.</p>` : '')
+    (analysis ? `<p><strong>B3 und B4 · Ableiten und Integrieren</strong> · ${analysis.moves} Ziele wechseln im selben Entwurf die Einheit. Danach bleiben ${conflicts(analysis).length} Fälle offen, davon ${analysis.later.mathematik.length} in Mathematik und ${analysis.later.physik.length} in Physik.</p>` : '') +
+    (delivery ? `<p><strong>C13 · Feldlinien vor dem Elektromotor</strong> · Das qualitative Feldlinienbild rückt aus S3.11 in S3.06 vor den Motor. Die Berechnung der magnetischen Flussdichte bleibt in S3.11. Im Entwurf bleiben ${conflicts(delivery).length} Fälle offen.</p>` : '')
   const taskSource = {'3791c574':'methods','d9d0fc38':'conductor'}
   const revisionLinks = ['physicsReview','methods','conductor'].map(step => {
     const ids = latest.physicsReview.tasks.filter(id => (taskSource[id] || 'physicsReview') === step)
@@ -331,9 +344,12 @@ function render() {
   select.value = Object.hasOwn(lists,previousList) ? previousList : defaultList
   select.onchange = () => {
     const snapshot = ['main','Im PR entfallen'].includes(select.value) ? m : latest
+    const batch = select.value.startsWith('Liefer')
+    $('case-kind').textContent = batch ? 'Nr.' : 'Fach'
+    $('case-kind').setAttribute('aria-label',batch ? 'Lieferung und spätere Lieferung' : 'Fach')
     function title(id) {
       const el = document.createElement('small')
-      el.textContent = snapshot.titles?.[id] || ''
+      el.textContent = (batch ? delivery.titles : snapshot.titles)?.[id] || ''
       return el.outerHTML
     }
     $('conflicts').innerHTML = lists[select.value].map(([subject,unit,goal,other,need])=>

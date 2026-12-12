@@ -18,10 +18,12 @@ Die [drei Pfade aus Abschnitt 1.2](math/needs.md) zeigen, wie eine spätere Prü
 
 | Betroffene Leistung | Gegenprobe | Entscheidung |
 | --- | --- | --- |
-| [38 Übergänge in Physik](annex-c/README.md) | 30 Vorschläge für direkte Voraussetzungen einzeln auf Kopien des Graphen erprobt, acht Reihenfolgen fachlich beurteilt | Die [Anschlussprüfung](../math-physics-learning-flow-20261212-physics-v1/README.md) ändert die Reihenfolge bei C2 und schließt die Lücken im Bewertungsraster bei C6 und C17. C14 bleibt offen. Der Physikgraph behält seine Voraussetzungen. |
+| [38 Übergänge in Physik](annex-c/README.md) | 30 Vorschläge für direkte Voraussetzungen einzeln auf Kopien des Graphen erprobt, acht Reihenfolgen fachlich beurteilt | Die [Anschlussprüfung](../math-physics-learning-flow-20261212-physics-v1/README.md) ändert die Reihenfolge bei C2 und schließt die Lücken im Bewertungsraster bei C6 und C17. Bei C14 kommt die [Stromstärke vor der Leiterkraft](../math-physics-learning-flow-20261212-current-force-v1/c14/README.md). Der Physikgraph behält seine Voraussetzungen. |
 | [16 Zielpaare in Mathematik](annex-d/README.md) | Bei reinem Ersetzen der IDs verlieren 16 Prüfungen den Zugang zu 17 ausgewiesenen Zielverweisen. | Alle 29 beteiligten IDs behalten. Das Erkennen eines Graphen genügt etwa noch nicht als Beleg, dass jemand aus einer Verlustquote selbst ein Modell aufstellt und zeichnet. |
 
 Die Prüfungen der Zieltexte, Abbildungen und Aufgaben erfolgten durch getrennte KI-Instanzen. Die begründete Überarbeitung eines Vorschlags, ein technischer Erfolg und die Erprobung mit Lernenden sind getrennte Schritte. Die Erprobung mit Lernenden und Aussagen zur Wirksamkeit stehen aus.
+
+Der [Abgleich der fünf Lieferungen](../math-physics-learning-flow-20261212-current-force-v1/delivery/README.md) zeigt den Unterschied zwischen Modulfolge und Vorwissen einzelner Ziele. Im Entwurf sind PM03 und PM04 rechtzeitig verfügbar. Für den Motor in S3.06 braucht es zusätzlich das qualitative Feldlinienbild aus S3.11. Auch nach dieser Korrektur verlangen 31 direkte Verweise ein Ziel aus einer späteren Lieferung.
 
 ## Was die Lernkarte zeigt
 
@@ -34,7 +36,7 @@ Die [Messung](boards.actual.json) vergleicht den Datenstand von [Phase 0](https:
 
 Ein Pfeil kann in mehreren Kombinationen vorkommen. Die Messung erfasst jede Anzeige auf einer Lernkarte mit ihren Untereinheiten. Die Reihenfolgefragen in Phase 2 des Dashboards zählen dagegen direkte Voraussetzungen zwischen den vorgeschlagenen Einheiten. Die Messung prüft die Standardangebote. Persönliche Lernstände, abweichende gespeicherte Kurswahlen und ihre Wechsel benötigen weitere Laufzeitproben.
 
-Die Tabelle hält den ersten Vergleich fest. Die [Physikkorrekturen](../math-physics-learning-flow-20261212-physics-v1/README.md) und die [Tabellenprüfung für B10](../math-physics-learning-flow-20261212-methods-v1/README.md) ändern diese Zahlen nicht. Erst die [frühere Platzierung der Tabellenvorbereitung](../math-physics-learning-flow-20261212-tables-v1/README.md) senkt die 881 Anzeigen auf 821.
+Die Tabelle hält den ersten Vergleich fest. Die [Physikkorrekturen](../math-physics-learning-flow-20261212-physics-v1/README.md) und die [Tabellenprüfung für B10](../math-physics-learning-flow-20261212-methods-v1/README.md) ändern diese Zahlen nicht. Die [frühere Platzierung der Tabellenvorbereitung](../math-physics-learning-flow-20261212-tables-v1/README.md) senkt die 881 Anzeigen auf 821. Mit [Darstellungswechsel und Zählen in den Klassen 8 und 10](../math-physics-learning-flow-20261212-representations-v1/README.md) bleiben 763. Die [neuen Lernorte zur Stromstärke](../math-physics-learning-flow-20261212-current-force-v1/c14/README.md) lassen diese Zahl unverändert.
 
 Die [Fortschrittsanzeige](../../../../../../scripts/progress_dashboard.py) trennt die Probe am Entwurf von der Messung in den Kursen. Mit `python3 scripts/progress_dashboard.py --working-tree` werden lokale Fachprüfungen separat ausgewiesen. Stimmen Kataloge oder Sichten nicht mehr mit der Messung überein, bleibt die Zahl der Pfeile bis zur Neumessung ausgeblendet.
 

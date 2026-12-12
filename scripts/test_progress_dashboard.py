@@ -1165,6 +1165,42 @@ class LearningFlow(unittest.TestCase):
         proposal["proposedUnits"][0]["goals"].append("ac25ffe3")
         self.assertIsNone(trial(["3791c574"]))
 
+    def test_delivery_separates_module_order_from_cross_subject_dependencies(self):
+        batches = [["MM01"], ["PM07"], ["PM03", "PM09", "PM08"], ["PM04"], ["MM14"]]
+        modules = {m: set() for batch in batches for m in batch}
+        modules.update(PM07={"PM03"}, PM09={"PM04"}, PM08={"PM03"})
+        units = {"S3.06": "PM03", "S3.11": "PM08", "MA1.01": "MM01", "MA4.06": "MM14"}
+        original = {"0f6b798b": "S3.11", "f778a659": "S3.06", "eb30189c": "S3.06",
+                    "c6355a22": "S3.11", "aaaaaaaa": "MA1.01", "bbbbbbbb": "MA4.06"}
+        order = original, units, {k: set() for k in units}, modules
+        math = {"aaaaaaaa": {}, "bbbbbbbb": {}}
+        physics = {"0f6b798b": {"title": "Field", "requires": ["outside"]}, "f778a659": {},
+                   "eb30189c": {"requires": ["0f6b798b"]},
+                   "c6355a22": {"title": "Force", "requires": ["0f6b798b", "math:bbbbbbbb"]}}
+        math["bbbbbbbb"]["title"] = "Method"
+        groups = {"S3.06": ["f778a659", "0f6b798b", "eb30189c"], "S3.11": ["c6355a22"]}
+        plan = {"order": groups, "original": batches, "earlier": {"PM03": 2, "PM04": 3}}
+
+        def replay():
+            return flow.delivery_trial(order, original, math, physics, plan)
+
+        trial = replay()
+        self.assertEqual(trial["start"], [["PM07", "PM03"], ["PM09", "PM04"]])
+        self.assertEqual(trial["end"], [])
+        self.assertEqual(trial["outside"], 1)
+        self.assertEqual(trial["before"], [[3, "S3.11", "c6355a22", 5, "MA4.06", "bbbbbbbb"]])
+        self.assertEqual(trial["before"], trial["after"])
+        self.assertEqual(trial["later"], {"mathematik": [], "physik": []})
+        self.assertEqual(original["0f6b798b"], "S3.11")
+        batches[2].append("PM03")
+        self.assertIsNone(replay())
+        batches[2].pop()
+        physics["0f6b798b"]["requires"].append("eb30189c")
+        self.assertIsNone(replay())
+        physics["0f6b798b"]["requires"].pop()
+        groups["S3.11"].append("0f6b798b")
+        self.assertIsNone(replay())
+
     def test_analysis_placements_preserve_membership_and_respect_order_within_a_unit(self):
         original = {"first": "MA2.18", "rule": "MA2.18b", "use": "MA2.18", "other": "S1.12"}
         math = {"first": {}, "rule": {"requires": ["first"]}, "use": {"requires": ["math:rule"]}}
