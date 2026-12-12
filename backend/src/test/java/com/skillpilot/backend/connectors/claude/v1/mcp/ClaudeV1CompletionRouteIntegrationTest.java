@@ -1225,8 +1225,11 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId)).extracting(Mastery::getGoalKey)
                 .containsExactlyInAnyOrderElementsOf(ids);
 
+        // The open offer includes Mathematics preparations. Only regular Physics targets can be assigned.
+        var assignable = learners.getPlanningScope(learnerId, physics).scopeAtomicGoalIds();
         String extra = learners.getPersonalCurriculumSubjectFrontier(learnerId, physics).stream()
-                .filter(goal -> "atomic".equals(goal.type()) && !ids.contains(goal.id())).findFirst().orElseThrow().id();
+                .filter(goal -> "atomic".equals(goal.type()) && assignable.contains(goal.id()) && !ids.contains(goal.id()))
+                .findFirst().orElseThrow().id();
         String acceleration = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
         var milestone = new LearnerLearningPlanApi.Block("proof", "milestone", acceleration, "Eigener Nachweis",
                 null, null, monday.plusDays(4), null, List.of(acceleration), true);
@@ -2154,7 +2157,10 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         String active = learners.getLearner(learnerId).getActiveGoalId();
         assertThat(active).isNotNull().isEqualTo(((Map<?, ?>) choices.getFirst()).get("id"));
         assertThat(map(map(resumed, "context"), "activeGoal")).containsEntry("id", active);
-        assertThat(learners.getPlanningScope(learnerId, physics).scopeAtomicGoalIds()).contains(active);
+        // The first step in this open Sek II offer is the Mathematics preparation before E.1.
+        assertThat(offered).contains(active);
+        assertThat(active).isEqualTo("71cec9fb-3751-4d61-8b34-c5adbbf6e5f2");
+        assertThat(learners.getPlanningScope(learnerId, physics).scopeAtomicGoalIds()).doesNotContain(active);
         assertThat(learningPlans.getPlan(learnerId, physics, today).stale()).isTrue();
     }
 
