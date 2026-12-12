@@ -13,6 +13,8 @@ The matrix goal retains its ID and reflection illustration. Compression has its 
 
 In the worked signal example, orthogonality makes the discarded energies additive. A basis must also fit the signal for a few coefficients to approximate it well. The example plots all four original and reconstructed samples. Both AI reviews checked the image against the numbers and inspected it at a width of 360 pixels. [Figure](static/assets/goal-visualizations/mit-1806/u14-signal-compression.png) · [Review A](reviews/u14-compression/image-review-a.json) · [Review B](reviews/u14-compression/image-review-b.json)
 
+The four-sample signal, its basis and the second worked example in a nonorthogonal basis already appeared in the previous matrix goal. The figure plots those course data. An independent comparison of the new trace-composition example with the transcripts of Lectures 30 and 31 and the solutions to Problem Sets 3 and 10 found no matching example. The comparison covered these four sources.
+
 ## Original unit review and scoring trials
 
 | Question | State on 30 November 2026 |
