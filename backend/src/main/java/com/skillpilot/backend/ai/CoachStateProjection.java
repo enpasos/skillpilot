@@ -339,11 +339,23 @@ public final class CoachStateProjection {
         return atomic.isEmpty() ? frontier : atomic;
     }
 
+    private static String courseDescription(FrontierGoal goal, FrontierGoal.PreparationTarget target, String language) {
+        String description = goal.description();
+        if (target == null || description == null || description.isBlank()) return description;
+        boolean english = SessionLanguage.english(language);
+        String title = english ? target.titleEn() : target.title();
+        if (title == null || title.isBlank()) return description;
+        return description + (english
+                ? " This preparation helps you with the course goal “" + title + "”."
+                : " Diese Vorbereitung hilft dir beim Kursziel „" + title + "“.");
+    }
+
     private FrontierGoal rewriteGoal(FrontierGoal source, String language) {
         if (source == null) {
             return null;
         }
         FrontierGoal goal = inLanguage(source, language);
+        String description = courseDescription(goal, source.preparationTarget(), language);
         List<GoalSourceLink> resourceLinks = rewriteResourceLinks(goal.resourceLinks());
         ExamData rewrittenExam = null;
         if (goal.examData() != null) {
@@ -367,7 +379,7 @@ public final class CoachStateProjection {
         return new FrontierGoal(
                 goal.id(),
                 normalizeMathDelimitersForChat(goal.title()),
-                normalizeMathDelimitersForChat(goal.description()),
+                normalizeMathDelimitersForChat(description),
                 goal.type(),
                 goal.nodeKind(),
                 goal.semanticKind(),
@@ -382,7 +394,8 @@ public final class CoachStateProjection {
                 goal.selectionGoalIds(),
                 goal.studyGuidance(),
                 goal.titleEn(),
-                goal.descriptionEn());
+                source.preparationTarget() != null && SessionLanguage.english(language)
+                        ? description : goal.descriptionEn());
     }
 
     private List<GoalSourceLink> rewriteResourceLinks(List<GoalSourceLink> links) {

@@ -94,6 +94,19 @@ def contextual_targets(view, goals, raw_selected, prerequisites, extract, struct
                        "basis": "applicable seed demand; source target role and requires unchanged"})
     return seeds, learning, shifts
 
+
+# The focus ID predates the move from the single slit (Q3) to the interferometer (Q4).
+# A stored plan can name this section. Its ID is independent of its current semester.
+VECTOR_SECTION = "physics-required-preparation-physics-q3"
+INTERFEROMETER = "52b6722a-b3b2-5d2d-a507-0215532b0422"
+VECTOR_FOUNDATIONS = (
+    "19f170e4-b88f-4c06-b72a-ce6923748bb4",  # coordinates, needed earlier in LK
+    "94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6",  # position and displacement
+    "c63bbffd-8d1c-5fe2-a428-db194e6fe592",  # addition
+    "571793bd-34f1-539e-969c-dfcc2dfa96b3",  # scaling
+)
+
+
 def acquisition_placements(view, goals, selected, prerequisites, structure, consumer_seeds=None):
     """Place only proven L-S atoms beside their first authored consumer.
 
@@ -147,6 +160,23 @@ def acquisition_placements(view, goals, selected, prerequisites, structure, cons
                 common = common[:next((i for i, (a, b) in enumerate(zip(common, path)) if a is not b), min(len(common), len(path)))]
             parent = common[-1]
         places[prerequisite] = (parent, consumer)
+    # Keep the vector preparation together at its remaining use, before packing
+    # large topics. Never move an atom that another consumer already needs.
+    vectors = []
+    if view.get("scope", {}).get("jurisdiction", "DE") in ("DE", "DE-HE"):
+        for atom in VECTOR_FOUNDATIONS:
+            uses = consumers.get(atom, [])
+            if uses and all(goal == INTERFEROMETER and any(n["id"] == "physics-q4" for n in path)
+                            for path, goal in uses):
+                vectors.append(atom)
+    if vectors:
+        topic = places[vectors[0]][0]
+        use = next(c for c in topic["children"] if INTERFEROMETER in atoms(c))
+        vector_group = structure(VECTOR_SECTION, "Vektoren für das Quanteninterferometer", [])
+        topic["children"].insert(topic["children"].index(use), vector_group)
+        for atom in vectors:
+            places[atom] = (vector_group, INTERFEROMETER)
+
     preparation_groups = {}
     for prerequisite, (parent, consumer) in sorted(places.items()):
         if any(c["kind"] == "structure" and atoms(c) for c in parent["children"]):
@@ -176,6 +206,8 @@ def acquisition_placements(view, goals, selected, prerequisites, structure, cons
         witnesses.append({"goalId": prerequisite, "consumerGoalId": consumer,
             "requiredByPath": path, "learningPlace": parent["id"],
             "sourceClaim": "canonical preparation demand only; not an official source assignment"})
+    if vectors:
+        vector_group["children"].sort(key=lambda node: vectors.index(node["goalId"]))
     if set(places) != required:
         raise ValueError("A required acquisition atom has no authored consumer")
     # A narrower applicable S can retire a location template. Retain its old

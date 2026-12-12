@@ -238,7 +238,7 @@ public class CompositionViewService {
     public List<CompositionStructureResolution> findLearnerFacingFocusAncestors(
             String viewId, String focusGoalId, Map<String, LearningGoal> structuralGoals,
             Map<String, Map<String, Object>> learnerViews) {
-        return findLearnerFacingFocusAncestorPaths(viewId, focusGoalId, structuralGoals, learnerViews, false)
+        return findLearnerFacingFocusAncestorPaths(viewId, focusGoalId, structuralGoals, learnerViews, false, false)
                 .stream().findFirst().orElseGet(List::of);
     }
 
@@ -251,12 +251,19 @@ public class CompositionViewService {
     public List<List<CompositionStructureResolution>> findLearnerFacingFocusAncestorPaths(
             String viewId, String focusGoalId, Map<String, LearningGoal> structuralGoals,
             Map<String, Map<String, Object>> learnerViews) {
-        return findLearnerFacingFocusAncestorPaths(viewId, focusGoalId, structuralGoals, learnerViews, true);
+        return findLearnerFacingFocusAncestorPaths(viewId, focusGoalId, structuralGoals, learnerViews, true, false);
+    }
+
+    /** Teaching context only. A support reference alone carries no place of learning. */
+    List<List<CompositionStructureResolution>> findCoachPreparationPaths(
+            String viewId, String goalId, Map<String, LearningGoal> structuralGoals,
+            Map<String, Map<String, Object>> learnerViews) {
+        return findLearnerFacingFocusAncestorPaths(viewId, goalId, structuralGoals, learnerViews, true, true);
     }
 
     private List<List<CompositionStructureResolution>> findLearnerFacingFocusAncestorPaths(
             String viewId, String focusGoalId, Map<String, LearningGoal> structuralGoals,
-            Map<String, Map<String, Object>> learnerViews, boolean includeAlternatives) {
+            Map<String, Map<String, Object>> learnerViews, boolean includeAlternatives, boolean preparation) {
         if (!StringUtils.hasText(viewId) || !StringUtils.hasText(focusGoalId)) {
             return Collections.emptyList();
         }
@@ -272,7 +279,7 @@ public class CompositionViewService {
 
         CompositionStructureReference structureReference = parseStructureReference(focusGoalId);
         if (structureReference != null) {
-            if (!resolvedViewId.equals(structureReference.viewId())) {
+            if (preparation || !resolvedViewId.equals(structureReference.viewId())) {
                 return Collections.emptyList();
             }
             List<Map<String, Object>> structurePath = findStructurePath(
@@ -305,6 +312,14 @@ public class CompositionViewService {
                 structuralGoals,
                 candidates,
                 new int[]{0});
+        if (preparation) {
+            return candidates.stream().filter(candidate -> candidate.directGoalEntry()
+                            && candidate.role() == ProjectionRole.PREREQUISITE_ONLY
+                            && !candidate.structurePath().isEmpty()
+                            && Boolean.TRUE.equals(candidate.referenceNode().get("acquisitionPlacement")))
+                    .map(candidate -> resolveFocusPath(candidate, resolvedViewId, structuralGoals))
+                    .filter(path -> !path.isEmpty()).distinct().toList();
+        }
         candidates.sort(Comparator
                 .comparingInt((FocusPathCandidate candidate) -> candidate.directGoalEntry() ? 0 : 1)
                 .thenComparingInt(candidate -> candidate.canonicalPath().size())

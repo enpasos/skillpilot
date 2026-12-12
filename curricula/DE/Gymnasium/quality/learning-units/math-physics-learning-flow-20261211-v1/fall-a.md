@@ -2,6 +2,8 @@
 
 **Lokale Übung im Chat.** Die Aufgaben lassen sich ohne Anmeldung einzeln vorlegen. Sie schreiben keinen Lernstand und ersetzen keine Prüfung. Eine Erprobung mit Lernenden steht aus.
 
+**Für weitere Durchläufe.** Die [Übungen am Lernort](../math-physics-learning-flow-20261212-pilot-exams-v1/chat.md) nutzen eine eigene Messreihe für A2 und andere Funktionen für A4. Die erste [Gesprächsprobe](https://github.com/enpasos/skillpilot/blob/75fe7e40dd7569714f05efdedf8710e0d8ee003e/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261211-v1/fall-a.md) enthielt in der Tabelle zu A1 noch das Ergebnis von Teil 1. Diese Spalte ist hier entfernt.
+
 Jeweils nur den Text einer Aufgabe zeigen. Im Projektstamm für `k` die gewünschte Nummer von `A1` bis `A6` einsetzen.
 
 ```sh
@@ -32,9 +34,9 @@ H in cm
 2. Für Geraden durch $P$ und einen zweiten Punkt auf der Kurve wurden die folgenden Steigungen abgelesen. Schätze daraus die momentane Änderungsrate nach genau drei Minuten. Welche Gerade beschreibt sie? Begründe deinen Schätzwert mit den Messungen von beiden Seiten.
 3. Was bedeutet die Zahl 4 in $P$? Wie unterscheidet sie sich von den beiden Raten?
 
-| Zeitpunkt des zweiten Punkts in min | 2 | 2,5 | 2,9 | 3,1 | 3,5 | 4 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Steigung in cm/min | 1 | 1,5 | 1,9 | 2,1 | 2,5 | 3 |
+| Zeitpunkt des zweiten Punkts in min | 2 | 2,5 | 2,9 | 3,1 | 3,5 |
+| --- | --- | --- | --- | --- | --- |
+| Steigung in cm/min | 1 | 1,5 | 1,9 | 2,1 | 2,5 |
 
 ### A2 · Ein zweiter Graph
 
@@ -46,7 +48,7 @@ Ein Gerät zeichnet eine Höhe in Zentimetern über der Zeit in Minuten auf. Sei
 
 ### A4 · Zwei waagerechte Tangenten
 
-Untersuche $p(x)=x^3$ und $q(x)=x^4$ an der Stelle $0$. Prüfe jeweils, was du aus den Werten der ersten und zweiten Ableitung an dieser Stelle schließen kannst. Entscheide mit einer begründeten Wahl des Verfahrens, ob ein Hochpunkt oder ein Tiefpunkt vorliegt. Gib gegebenenfalls seine Koordinaten an.
+Untersuche $p(x)=x^3$ und $q(x)=x^4$ an der Stelle $0$. Prüfe jeweils, was du aus den Werten der ersten und zweiten Ableitung an dieser Stelle schließen kannst. Entscheide mit einer begründeten Wahl des Verfahrens, ob ein Hochpunkt, ein Tiefpunkt oder keiner von beiden vorliegt. Gib gegebenenfalls seine Koordinaten an.
 
 ### A5 · Was verrät dieser neue Graph?
 
@@ -77,7 +79,7 @@ Im echten Coach-Chat mit AutoPilot aus wählt die Person ein angebotenes Ziel. M
 
 | Aufgabe | Fachlicher Kern der Lösung | Typischer Fehler | Mögliche Rückfrage |
 | --- | --- | --- | --- |
-| A1 | Die Sekante von $P$ zum Punkt bei $t=4$ liefert $(7-4)/(4-3)=3$ cm/min. Bei Annäherung an $P$ von links wachsen die Steigungen von 1 auf 1,9, von rechts sinken sie von 3 auf 2,1. Das spricht für eine Tangentensteigung von etwa 2 cm/min bei $t=3$. Die endliche Tabelle beweist keinen exakten Wert. 4 cm ist die Höhe. | „Gerade jetzt steigt das Wasser um 4 cm/min.“ | „Wofür steht jede Zahl in deiner Rechnung?“ |
+| A1 | Die Sekante von $P$ zum Punkt bei $t=4$ liefert $(7-4)/(4-3)=3$ cm/min. Bei Annäherung an $P$ von links wachsen die Steigungen von 1 auf 1,9, von rechts sinken die Tabellenwerte von 2,5 auf 2,1. Das spricht für eine Tangentensteigung von etwa 2 cm/min bei $t=3$. Die endliche Tabelle beweist keinen exakten Wert. 4 cm ist die Höhe. | „Gerade jetzt steigt das Wasser um 4 cm/min.“ | „Wofür steht jede Zahl in deiner Rechnung?“ |
 | A2 | Waagerecht steht die Zeit in min, senkrecht die Rate in cm/min. Die Punkte sind $(1\mid-2)$, $(2\mid0)$ und ungefähr $(3\mid2)$. Jedem Zeitpunkt mit eindeutiger Tangentensteigung wird genau diese Steigung zugeordnet. Durch drei Punkte passen verschiedene Graphen. | Die Wasserstände werden erneut eingetragen. | „Welche Information brauchst du für einen vierten Punkt?“ |
 | A3 | Die Steigungen sind links $(2-5)/(1-0)=-3$ und rechts $(4-2)/(3-1)=1$ cm/min. Am Knick fehlt eine gemeinsame Steigung. Eine eigene passende Skizze hat dort zwei verschiedene einseitige Steigungen, etwa ein umgedrehtes V. | „Der tiefste Punkt hat immer die Steigung null.“ | „Wie stützt die Zeichnung deine Aussage?“ |
 | A4 | $p'=3x^2$, $p''=6x$, $q'=4x^3$, $q''=12x^2$. Bei beiden verschwinden an der Stelle null beide Ableitungen. Das zweite Kriterium lässt die Entscheidung offen. $p'$ ist auf beiden Seiten positiv, also kein Extremum. $q'$ wechselt von negativ zu positiv, also Tiefpunkt $(0\mid0)$. | „In beiden Fällen ist auch die zweite Ableitung null, also gibt es keinen Extrempunkt.“ | „Welcher Schritt deiner Begründung unterscheidet die beiden Fälle?“ |

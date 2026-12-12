@@ -2878,7 +2878,14 @@ public final class OpenAiDeV1McpContractAdapter {
         FrontierGoal activeGoal = activeGoal(state);
         String language = communicationLanguage(metadata);
         VerifiedRecallPromptResponse response;
-        if (practiceScopeId == null && isMemoryGoal(activeGoal)) {
+        if (practiceScopeId == null) {
+            // Only an active deck accepts a session alone. The shared unit start also supports
+            // an older Claude client and would otherwise infer the unit without checking its revision.
+            if (!isMemoryGoal(activeGoal)) {
+                return errorResult(OpenAiDeV1ErrorCode.INVALID_INPUT, localized(metadata,
+                        "Verwende für die Kartenprüfung der Einheit die angebotene Einheit und den aktuellen Stand.",
+                        "Use the published unit and state version for the unit card check."), metadata);
+            }
             int batchSize = metadata != null && metadata.verifiedRecallBatchSize() != null
                     ? metadata.verifiedRecallBatchSize() : 10;
             response = coachTools.startVerifiedRecallBatch(skillpilotId, language, activeGoal.id(), batchSize);

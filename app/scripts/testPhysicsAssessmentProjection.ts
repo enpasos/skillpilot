@@ -61,9 +61,8 @@ function checkQ2Material(id: string, pass: number, inputs: string[], results: st
 }
 
 const pendulumEnergy = 0.2 * 9.81 * 0.02
-checkQ2Material('1659e056-c7ac-553d-b4d6-467cc5688dd1', 18, ['0.200 kg', '2.0 cm', '0.57 m/s'],
-  [pendulumEnergy.toFixed(5) + ' J', (pendulumEnergy - 0.5 * 0.2 * 0.57 ** 2).toFixed(5) + ' J'],
-  ([motion, energy, phase, balance]) => [motion + phase, energy + balance])
+checkQ2Material('1659e056-c7ac-553d-b4d6-467cc5688dd1', 25, ['0.200 kg', '2.0 cm', '0.57 m/s'],
+  [pendulumEnergy.toFixed(5) + ' J', (pendulumEnergy - 0.5 * 0.2 * 0.57 ** 2).toFixed(5) + ' J'])
 checkQ2Material('d350cfa7-c606-501e-abf7-1c9e546b266b', 25, ['8.0', '6.4', '5.12 mm', '5.0 mm'],
   [(8 * (6.4 / 8) ** 4).toFixed(2) + ' mm', (5 - 4).toFixed(1) + ' mm'])
 const initialEnergyMillijoules = 0.5 * (20 * 0.010) * 0.5 ** 2 * 1e3

@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.TestPropertySource;
 
@@ -106,7 +107,12 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
         assertThat(ids(offer, true)).isEqualTo(autoPilot ? List.of(path.first) : List.of());
         JsonNode started = writeGoal(offer, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, path.first);
         assertThat(active(started)).isEqualTo(path.first);
-        assertThat(started.at("/activeGoal/description").asText()).isNotBlank();
+        String description = started.at("/activeGoal/description").asText();
+        assertThat(description).isNotBlank();
+        if (path == Path.A_EXTREMA) {
+            if ("DE-BE".equals(land)) assertThat(description).containsOnlyOnce("Diese Vorbereitung hilft dir");
+            else assertThat(description).doesNotContain("Diese Vorbereitung hilft dir");
+        }
 
         JsonNode resumed = newSession();
         assertThat(resumed.path("activeGoal")).isEqualTo(started.path("activeGoal"));
@@ -270,12 +276,16 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
     }
 
     private void seedFocus(Set<String> prior, String first, String next, boolean autoPilot) {
+        seedFocus(prior, Set.of(first, next), autoPilot);
+    }
+
+    private void seedFocus(Set<String> prior, Set<String> goals, boolean autoPilot) {
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setAutoPilot(autoPilot);
         learnerRepository.saveAndFlush(learner);
         masteryRepository.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
-        learners.setPlannedGoals(learnerId, Set.of(first, next));
-        for (String goal : List.of(first, next)) {
+        learners.setPlannedGoals(learnerId, goals);
+        for (String goal : goals) {
             String opening;
             while ((opening = learners.getRequiredUnitOrientationGoalId(learnerId, goal)) != null) {
                 assertThat(prior.add(opening)).as("each entry is needed at most once").isTrue();
@@ -307,11 +317,110 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
         }
     }
 
+    static Stream<Arguments> rateExercises() {
+        String rate = "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c";
+        return Stream.of("GK", "LK").flatMap(course -> Stream.of(
+                Arguments.of("DE-BE", course, rate, "Wie schnell steigt das Wasser gerade?",
+                        "How fast is the water level rising right now?"),
+                Arguments.of("DE-HE", course, rate, "Wie schnell steigt das Wasser gerade?",
+                        "How fast is the water level rising right now?"),
+                Arguments.of("DE-BE", course, Path.A_DERIVATIVE.next, "Ein zweiter Graph", "A second graph")));
+    }
+
+    @ParameterizedTest(name = "{0}, {1} – {3}")
+    @MethodSource("rateExercises")
+    void practiseRatesAtTheirOwnLearningLocations(String land, String course, String goal, String de, String en)
+            throws Exception {
+        configureSubjectTestCurriculum(null, "SekII", course, land, MATH);
+        transactions.executeWithoutResult(ignored -> {
+            var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+            var prior = new LinkedHashSet<>(new CompletionProfileCompiler().normalizePrerequisites(graph)
+                    .transitivePrerequisites(goal));
+            seedFocus(prior, Set.of(goal), false);
+        });
+        var offer = newSession();
+        assertThat(ids(offer, false)).contains(goal);
+        var started = writeGoal(offer, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, goal);
+        assertThat(started.at("/activeGoalContext/practiceExercise/title").asText()).isEqualTo(de);
+        var resumed = newSession("en");
+        assertThat(active(resumed)).isEqualTo(goal);
+        assertThat(resumed.path("stateVersion")).isEqualTo(started.path("stateVersion"));
+        var exercise = resumed.at("/activeGoalContext/practiceExercise");
+        assertThat(exercise.path("title").asText()).isEqualTo(en);
+        assertThat(exercise.path("prompt").asText()).isNotBlank();
+        assertThat(exercise.has("solution") || exercise.has("hint")).isFalse();
+        assertThat(recordedGoals()).doesNotContain(goal);
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void explainPreparationInAnOpenBerlinCourse(boolean autoPilot) throws Exception {
+        Path path = Path.A_EXTREMA;
+        configureSubjectTestCurriculum(null, "SekII", "GK", "DE-BE", MATH);
+        checkCourseRole(path, "DE-BE");
+        var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+        var prior = new LinkedHashSet<>(new CompletionProfileCompiler().normalizePrerequisites(graph)
+                .transitivePrerequisites(path.first));
+        prior.removeIf(id -> CompletionProfileCompiler.isOrientation(graph.get(id)));
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        // Open both course entries in chat. Start the measured session with the selected
+        // preference, no active goal, no explicit focus and every other branch still open.
+        learner.setAutoPilot(false);
+        learnerRepository.saveAndFlush(learner);
+        masteryRepository.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        var opening = newSession();
+        for (int step = 0; step < 2; step++) {
+            var entry = ids(opening, false).stream().filter(id ->
+                    CompletionProfileCompiler.isOrientation(graph.get(id))).findFirst().orElseThrow();
+            opening = writeGoal(opening, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, entry);
+            opening = writeGoal(opening, ClaudeV1Contract.TOOL_SET_MASTERY, entry);
+        }
+        Learner ready = learnerRepository.findById(learnerId).orElseThrow();
+        ready.setAutoPilot(autoPilot);
+        learnerRepository.saveAndFlush(ready);
+        var offer = newSession();
+        var full = learners.getUncompactedRichFrontier(learnerId);
+        assertThat(active(offer)).isBlank();
+        assertThat(full.size()).isGreaterThan(ids(offer, false).size());
+        assertThat(ids(offer, true)).hasSize(autoPilot ? 1 : 0);
+        assertThat(ids(offer, false)).contains(path.first).doesNotContain(path.next, EXTREMA_EXAM);
+        assertThat(ids(offer, false)).containsAll(ids(offer, true));
+        var row = StreamSupport.stream(offer.required("frontier").spliterator(), false)
+                .filter(item -> path.first.equals(item.path("id").asText())).findFirst().orElseThrow();
+        String purpose = graph.get(path.next).getTitle();
+        assertThat(row.path("description").asText()).contains(purpose);
+        var started = writeGoal(offer, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, path.first);
+        assertThat(active(started)).isEqualTo(path.first);
+        assertThat(started.at("/activeGoal/description").asText()).contains(purpose);
+        assertThat(started.at("/activeGoalContext/practiceExercise/evidenceCriteria").size()).isEqualTo(2);
+        assertThat(recordedGoals()).doesNotContain(path.first, path.next);
+        assertThat(started.at("/activeGoalContext/practiceExercise/title").asText()).isEqualTo("Zwei waagerechte Tangenten");
+        var resumed = newSession("en");
+        var exercise = resumed.at("/activeGoalContext/practiceExercise");
+        assertThat(exercise.path("title").asText()).isEqualTo("Two horizontal tangents");
+        assertThat(exercise.path("prompt").asText()).contains("2-x^6", "2x^5-1").doesNotContain("x^3", "x^4");
+        assertThat(exercise.has("solution") || exercise.has("hint")).isFalse();
+        assertThat(active(resumed)).isEqualTo(path.first);
+        assertThat(resumed.at("/activeGoal/description").asText()).contains(graph.get(path.next).getTitleEn())
+                .doesNotContain(purpose);
+        assertThat(resumed.path("stateVersion")).isEqualTo(started.path("stateVersion"));
+        var after = writeGoal(resumed, ClaudeV1Contract.TOOL_SET_MASTERY, path.first);
+        // The second prerequisite of the course goal is still open.
+        assertThat(active(after)).isNotEqualTo(path.next);
+        assertThat(ids(after, false)).doesNotContain(path.next, EXTREMA_EXAM);
+        assertThat(recordedGoals()).contains(path.first).doesNotContain(path.next);
+    }
+
     private JsonNode newSession() throws Exception {
+        return newSession("de");
+    }
+
+    private JsonNode newSession(String language) throws Exception {
+        toolLanguage = language;
         SecurityContextHolder.clearContext();
         String previous = session;
         session = sessions.createFirstPartyLaunch(learnerId,
-                new ClaudeV1CoachStartRequest("de", "web-start")).learningSessionId();
+                new ClaudeV1CoachStartRequest(language, "web-start")).learningSessionId();
         assertThat(session).isNotBlank().isNotEqualTo(previous);
         authenticate();
         JsonNode initial = mapper.valueToTree(context());

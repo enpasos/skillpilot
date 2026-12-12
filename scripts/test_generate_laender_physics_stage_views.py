@@ -69,6 +69,7 @@ C2_PLACEMENTS = QUALITY_LEARNING_UNITS / "math-physics-learning-flow-20261212-ph
 C2_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-{land}-{profile}.view.json"
             for land in ("mv", "st") for profile in ("gk", "lk", "seki")}
 C14_PLACEMENTS = QUALITY_LEARNING_UNITS / "math-physics-learning-flow-20261212-current-force-v1/c14/reference-place-successor.actual.json"
+SINGLE_SLIT_PLACEMENTS = QUALITY_LEARNING_UNITS / "math-physics-single-slit-232-20261212-v1/reference-place-successor.actual.json"
 C14_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-{scope}-{course}.view.json"
              for scope in ("de-gym-sekii-physics", "sn", "sn-sekii") for course in ("gk", "lk")}
 BELL_TASK = "528c6dca-bf5f-51c5-990e-ed3cd2c7d446"
@@ -159,7 +160,7 @@ def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes, expe
         return json.dumps(ref, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     for row in receipt["views"]:
         path = row["path"]
-        raw = current_bytes.get(path, (authoring.ROOT / path).read_bytes())
+        raw = current_bytes[path] if path in current_bytes else view_at_c14(path)
         assert hashlib.sha256(raw).hexdigest() == row["currentSha256"], path
         assert row["previousSha256"] == prior[path], path
         lines = raw.decode().splitlines(keepends=True)
@@ -182,6 +183,28 @@ def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes, expe
         assert old_refs - new_refs == collections.Counter(map(encode, row["removedExactReferences"])), path
         reconstructed[path] = old_raw
     return reconstructed
+
+
+@functools.cache
+def single_slit_prior_view_bytes():
+    # Bell seals the complete inventory. C2 and C14 are exact placement-only successors.
+    base = "curricula/DE/Gymnasium/composition-views/physik/"
+    pins = {base + row["filename"]: row["viewSha256"]
+            for row in json.loads((BELL_REVIEW / "kursangebot-und-bestand.actual.json").read_text())["views"]}
+    pins.update({row["path"]: row["currentSha256"] for row in json.loads(C2_PLACEMENTS.read_text())["views"]})
+    paths = {path for path in pins if "-seki." not in path and "-seki-" not in path
+             and path.rsplit("/", 1)[-1] not in {"de-bw-gk.view.json", "de-bw-sekii-gk.view.json"}}
+    # Lower-stage excerpts inherit lookup references from the cross-stage GK.
+    paths.update(base + f"de-{state}-seki.view.json" for state in ("bb", "be", "by", "hh", "rp", "sn", "th"))
+    assert len(pins) == 90 and len(paths) == 77
+    live = {path: (authoring.ROOT / path).read_bytes() for path in paths}
+    return replay_hessen_relocation(SINGLE_SLIT_PLACEMENTS, C14_PLACEMENTS, live, paths,
+                                    {path: pins[path] for path in paths - C14_VIEWS})
+
+
+def view_at_c14(path):
+    previous = single_slit_prior_view_bytes()
+    return previous[path] if path in previous else (authoring.ROOT / path).read_bytes()
 
 
 @functools.cache
@@ -211,7 +234,7 @@ def kk3a_prior_view_bytes():
         C2_PLACEMENTS, BELL_PLACEMENTS, before_c14, C2_VIEWS,
         {path: pins_before_bell[path] for path in C2_VIEWS - bell_paths})
     changed = {path for path, digest in pins_before_bell.items()
-               if hashlib.sha256(before_c2.get(path, (authoring.ROOT / path).read_bytes())).hexdigest() != digest}
+               if hashlib.sha256(before_c2.get(path, view_at_c14(path))).hexdigest() != digest}
     assert len(pins_before_bell) == 90 and len(changed) == 62
     before_bell = replay_hessen_relocation(
         BELL_PLACEMENTS, CASE7_PLACEMENTS, before_c2, changed,
@@ -713,17 +736,26 @@ class PhysicsStageAuthoring(unittest.TestCase):
         for row in record["views"]:
             with self.subTest(view=row["viewId"]):
                 path = authoring.ROOT / row["path"]
-                lines = path.read_text().splitlines(keepends=True)
+                raw = view_at_c14(row["path"])
+                lines = raw.decode().splitlines(keepends=True)
                 for hunk in reversed(row["reverseLineHunks"]):
                     start = hunk["newStart"]
                     lines[start:start + len(hunk["newLines"])] = hunk["oldLines"]
                 old = json.loads("".join(lines))
-                new = self.views[path.name]
+                new = json.loads(raw)
                 self.assertEqual(orders(old), orders(new))
                 self.assertEqual(authoring.graph.role_atoms(old), authoring.graph.role_atoms(new))
-                self.assertEqual(authoring.complete_authoring(old), new)
-                self.assertEqual(authoring.complete_authoring(copy.deepcopy(new)), new)
-                ids = [n["goalId"][:8] for n in authoring.graph.walk(new["rootNodes"]) if n.get("goalId")
+                # C14 predates the narrower single-slit prerequisites. Reproduce its order
+                # with its own inputs, then independently check the live result and ordering.
+                prior = json.loads((SINGLE_SLIT_PLACEMENTS.parent / "tasks/catalog-delta.actual.json").read_text())
+                slit = "f6a3a602-1e45-5018-b0ff-3d49933cf634"
+                historical = dict(authoring.graph.GOALS[slit], requires=prior["previousRequires"])
+                with patch.dict(authoring.graph.GOALS, {slit: historical}):
+                    self.assertEqual(authoring.complete_authoring(old), new)
+                    self.assertEqual(authoring.complete_authoring(copy.deepcopy(new)), new)
+                live = self.views[path.name]
+                self.assertEqual(authoring.complete_authoring(copy.deepcopy(live)), live)
+                ids = [n["goalId"][:8] for n in authoring.graph.walk(self.views[path.name]["rootNodes"]) if n.get("goalId")
                        and n.get("projectionRole") != "prerequisiteOnly"]
                 self.assertLess(ids.index("bbee4c52"), ids.index("106417ed"))
                 self.assertLess(ids.index("106417ed"), ids.index("c6355a22"))
@@ -733,7 +765,9 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual({row["path"] for row in record["views"]}, C2_VIEWS)
         for row in record["views"]:
             with self.subTest(view=row["viewId"]):
-                view = self.views[row["path"].split("/")[-1]]
+                # C14 did not touch these six C2 views. Undo later changes before
+                # checking C2's exact predecessor hash and its original placement.
+                view = json.loads(view_at_c14(row["path"]))
                 previous = copy.deepcopy(view)
                 group, = (n for n in authoring.graph.walk(previous["rootNodes"]) if n.get("id") == row["parentId"])
                 children = group["children"]
@@ -744,8 +778,14 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 children.insert(row["previousIndex"], children.pop(index))
                 raw = (json.dumps(previous, ensure_ascii=False, indent=2) + "\n").encode()
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), row["previousSha256"])
-                self.assertEqual(authoring.complete_authoring(previous), view)
-                self.assertEqual(authoring.complete_authoring(view), view)
+                prior = json.loads((SINGLE_SLIT_PLACEMENTS.parent / "tasks/catalog-delta.actual.json").read_text())
+                slit = "f6a3a602-1e45-5018-b0ff-3d49933cf634"
+                historical = dict(authoring.graph.GOALS[slit], requires=prior["previousRequires"])
+                with patch.dict(authoring.graph.GOALS, {slit: historical}):
+                    self.assertEqual(authoring.complete_authoring(previous), view)
+                    self.assertEqual(authoring.complete_authoring(view), view)
+                live = self.views[row["path"].split("/")[-1]]
+                self.assertEqual(authoring.complete_authoring(copy.deepcopy(live)), live)
 
     def test_force_completion_preserves_places_after_real_reconstruction_effects(self):
         def references(nodes):
@@ -1376,6 +1416,86 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 self.assertNotIn("courseProfile", lower["scope"])
                 self.assertIsNotNone(authoring.Author(lower).find("physics-bw-seki" if state == "BW" else "physics-seki"))
                 self.assertFalse(any(n.get("id", "").startswith("physics-sekii-") for n in authoring.graph.walk(lower["rootNodes"])))
+
+    def test_single_slit_relocation_retains_plan_sections_and_target_order(self):
+        def sections(view):
+            result = {}
+            for node in authoring.graph.walk(view["rootNodes"]):
+                if node["kind"] != "structure":
+                    continue
+                section = node["id"]
+                self.assertNotIn(section, result, view["viewId"])
+                references = [n for n in authoring.graph.walk(node["children"]) if "goalId" in n]
+                self.assertTrue(references, (view["viewId"], section))
+                # The root also lists dependencies for lookup. Their order can follow the
+                # acquisition order without moving an entry in the actual learning path.
+                lookups = [n for n in node["children"] if section == "physics-root"
+                           and n["kind"] == "goalEntry" and n.get("projectionRole") == "prerequisiteOnly"
+                           and not n.get("acquisitionPlacement")]
+                ordered = [n for n in references if not n.get("acquisitionPlacement") and n not in lookups]
+                result[section] = ordered, {n["goalId"] for n in lookups}
+            return result
+
+        for filename, current in self.views.items():
+            path = "curricula/DE/Gymnasium/composition-views/physik/" + filename
+            with self.subTest(view=current["viewId"]):
+                prior = sections(json.loads(view_at_c14(path)))
+                now = sections(current)
+                extra = {"physics-required-preparation-physics-q3"} if filename == "de-de-gym-sekii-physics-lk.view.json" else set()
+                self.assertEqual(set(now), set(prior) | extra)
+                # A focus containing only acquisitions must still resolve to a nonempty
+                # preparation section. Ordinary entries keep their order in every section.
+                for section, entries in prior.items():
+                    self.assertEqual(now[section], entries, section)
+
+    def test_interferometer_keeps_the_vector_section_and_only_its_actual_preparations(self):
+        # The old focus is used by stored plans. Its location follows the remaining consumer.
+        section = "physics-required-preparation-physics-q3"
+        consumer = "52b6722a-b3b2-5d2d-a507-0215532b0422"
+        cases = [v for v in self.views.values() if v["scope"].get("jurisdiction", "DE") in ("DE", "DE-HE")
+                 and v["scope"]["stage"] in ("CrossStage", "SekII")]
+        self.assertEqual(len(cases), 12)
+        for view in cases:
+            with self.subTest(view=view["viewId"]):
+                nodes = list(authoring.graph.walk(view["rootNodes"]))
+                group, = (n for n in nodes if n.get("id") == section)
+                q4 = next(n for n in nodes if n.get("id") == "physics-q4")
+                parent, = (n for n in authoring.graph.walk([q4]) if group in n.get("children", []))
+                index = parent["children"].index(group)
+                self.assertEqual(parent["children"][index + 1]["goalId"], consumer)
+                held = [n["goalId"] for n in group["children"]]
+                self.assertTrue(all(n.get("acquisitionPlacement") is True
+                                    and n["projectionRole"] == "prerequisiteOnly" for n in group["children"]))
+                expected = {"94b48b93", "c63bbffd", "571793bd"}
+                if view["scope"]["courseProfile"] == "GK":
+                    expected.add("19f170e4")
+                self.assertCountEqual([goal[:8] for goal in held], expected)
+                selected = authoring.graph.role_atoms(view)["target"]
+                seeds = course_seeds(selected, authoring.graph.GOALS, view["scope"])
+                for goal in held:
+                    self.assertEqual({atom for atom in seeds if goal in authoring.graph.prerequisites(atom)}, {consumer})
+                    self.assertFalse(set(authoring.graph.GOALS[goal].get("requires", [])) & set(held[held.index(goal):]))
+
+    def test_restoring_national_vector_places_removes_only_the_group_they_emptied(self):
+        # Reproduce the historical E-phase restoration on its own input. Today both courses
+        # place these three preparations together in Q4, so their merged group stays usable.
+        view = json.loads(view_at_c14("curricula/DE/Gymnasium/composition-views/physik/de-de-gym-sekii-physics-lk.view.json"))
+        restored = copy.deepcopy(view)
+        # Reproduce the intermediate canonical split before the established places are restored.
+        vectors = []
+        for parent in authoring.graph.walk(restored["rootNodes"]):
+            if parent["kind"] != "structure":
+                continue
+            for node in list(parent["children"]):
+                if node.get("acquisitionPlacement") and node["goalId"][:8] in {"94b48b93", "571793bd"}:
+                    parent["children"].remove(node)
+                    vectors.append(node)
+        self.assertEqual(len(vectors), 2)
+        topic = next(n for n in authoring.graph.walk(restored["rootNodes"]) if n.get("id") == "physics-q4")
+        topic["children"].append(authoring.graph.structure("physics-canonical-board-topic-test", "Vektoren", vectors))
+        self.assertEqual(authoring.complete_authoring(restored), view)
+        self.assertFalse(any(n["kind"] == "structure" and not n["children"]
+                             for n in authoring.graph.walk(view["rootNodes"])))
 
     def test_acquisition_templates_are_only_proven_nonseed_atoms(self):
         for view in self.views.values():

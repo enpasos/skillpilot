@@ -25,7 +25,27 @@ public record FrontierGoal(
                 // The goal's authored English text. Only the coach projection reads it, through
                 // SessionLanguage, to give an English session the authored English text.
                 @JsonIgnore String titleEn,
-                @JsonIgnore String descriptionEn) {
+                @JsonIgnore String descriptionEn,
+                @JsonIgnore PreparationTarget preparationTarget) {
+
+        /** One regular course goal that needs this preparation. It is not a navigation choice. */
+        public record PreparationTarget(String title, String titleEn) {}
+
+        public FrontierGoal withPreparationTarget(PreparationTarget target) {
+                return new FrontierGoal(id, title, description, type, nodeKind, semanticKind, reason, tags, resourceLinks,
+                                sourceRef, sourceLicense, sourceLicenseUrl, examData, examReadyForSelection,
+                                selectionGoalIds, studyGuidance, titleEn, descriptionEn, target);
+        }
+
+        public FrontierGoal(String id, String title, String description, String type, String nodeKind,
+                        String semanticKind, String reason, List<String> tags, List<GoalSourceLink> resourceLinks,
+                        String sourceRef, String sourceLicense, String sourceLicenseUrl, ExamData examData,
+                        boolean examReadyForSelection, List<String> selectionGoalIds, StudyGuidance studyGuidance,
+                        String titleEn, String descriptionEn) {
+                this(id, title, description, type, nodeKind, semanticKind, reason, tags, resourceLinks, sourceRef,
+                                sourceLicense, sourceLicenseUrl, examData, examReadyForSelection, selectionGoalIds,
+                                studyGuidance, titleEn, descriptionEn, null);
+        }
 
         public record StudyGuidance(
                         @JsonInclude(JsonInclude.Include.NON_EMPTY) List<String> recommendedPreparationGoalIds,
@@ -55,7 +75,7 @@ public record FrontierGoal(
         public FrontierGoal withEnglishText(String englishTitle, String englishDescription) {
                 return new FrontierGoal(id, title, description, type, nodeKind, semanticKind, reason, tags, resourceLinks,
                                 sourceRef, sourceLicense, sourceLicenseUrl, examData, examReadyForSelection,
-                                selectionGoalIds, studyGuidance, englishTitle, englishDescription);
+                                selectionGoalIds, studyGuidance, englishTitle, englishDescription, preparationTarget);
         }
 
         public FrontierGoal(String id, String title, String description, String type, String nodeKind,
@@ -197,13 +217,14 @@ public record FrontierGoal(
                                 goalIds,
                                 studyGuidance,
                                 titleEn,
-                                descriptionEn);
+                                descriptionEn,
+                                preparationTarget);
         }
 
         public FrontierGoal withStudyGuidance(StudyGuidance guidance) {
                 return new FrontierGoal(id, title, description, type, nodeKind, semanticKind, reason, tags, resourceLinks,
                                 sourceRef, sourceLicense, sourceLicenseUrl, examData, examReadyForSelection,
-                                selectionGoalIds, guidance, titleEn, descriptionEn);
+                                selectionGoalIds, guidance, titleEn, descriptionEn, preparationTarget);
         }
 
         @JsonIgnore

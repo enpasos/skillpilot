@@ -43,6 +43,10 @@ The runtime determines the frontier for regular goal selection. It checks the ef
 - **Optimistic mode:** Restricts prerequisite blocking to the active focus (computing transitive reachability prior to target masking so hidden intermediate nodes never sever paths), letting learners start inside their chosen scope.
 - **Strict mode:** Keeps candidates inside the filtered scope while enforcing global prerequisite closure to surface foundational gaps outside the filter.
 
+**Why do I need this?** In the Berlin basic course, the second derivative test helps learners distinguish necessary from sufficient conditions for extrema and inflection points. The coach explains this connection when offering the goal. Once they start, learners can use two graphs to explore when the test gives a definite answer. To compare extrema with inflection points they also need an understanding of curvature. Their current progress determines what they can do next.
+
+The short list in chat follows the explicit teaching location of a preparation. An earlier reference to the same prerequisite does not establish that location. The coach names a purpose only when the learner’s own prerequisite chain leads to a regular course goal through subject knowledge alone. This adds neither an exam nor a completion requirement for the preparation.
+
 **Working through the goal.** If the requested content goal lies outside the frontier, the backend identifies missing preparation. For a distance–time graph the coach might first help the learner read values at two times. The learner’s own work shows whether they can independently determine and interpret the average speed.
 
 **Trying an assessment directly.** The learner can select an assessment offered by the backend at the assessment goal or in chat, even before preparation. The coach presents the task verbatim and gives no hints during the attempt. The learner can return to study before submission. After submission the coach uses the rubric and accepts equivalent methods. [Assessment access](repo:app/src/utils/levelCompletionApi.ts)

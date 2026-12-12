@@ -271,10 +271,47 @@ def validate_verified_recall_prompt_response(response: Any, memory_goal_id: str)
     return cards
 
 
+# The mathematics package has one card whose only origin immediately follows its
+# opening. Pin the example independently of the compiler and of the deck's tags.
+DISPLACEMENT_GOAL = "06194412-59dc-5768-96e0-71ca206b473c"
+DISPLACEMENT_CARD = "math_seki_displacement_composition"
+
+
+def complete_card_origin(learner_id: str, origin_id: str, memory_id: str, state: dict[str, Any]) -> dict[str, Any]:
+    """The orientation alone does not release a card. Use the same learner throughout."""
+    encoded = urllib.parse.quote(learner_id, safe="")
+    require_fixture_frontier_state(state, origin_id, "fixture after orientation")
+    blocked, _, blocked_body = json_response(
+        f"/api/ui/learners/{encoded}/active-goal",
+        method="POST",
+        json_body={"goalId": memory_id, "redirect": False},
+    )
+    require(blocked == 409, f"memory activation before card origin returned {blocked}")
+    activation = activate_fixture_goal(learner_id, origin_id, expected_required_action="teachActiveGoal")
+    status, completion, body = json_response(
+        f"/api/ai/de/learners/{encoded}/mastery",
+        method="POST",
+        json_body={"goalId": origin_id, "mastery": {origin_id: 1.0}},
+    )
+    require(status == 200 and isinstance(completion, dict), f"card origin completion status is {status}")
+    require(completion.get("saved") is True and completion.get("savedGoalId") == origin_id
+            and completion.get("savedMastery") == 1.0, "card origin completion was not saved")
+    require_fixture_frontier_state(completion, memory_id, "fixture after card origin")
+    return {
+        "fixtureOriginGoalId": origin_id,
+        "fixtureBeforeOriginMemoryActivationStatus": blocked,
+        "fixtureBeforeOriginMemoryActivationResponseSha256": sha256(blocked_body),
+        "fixtureOriginActivation": activation,
+        "fixtureOriginCompletionResponseSha256": sha256(body),
+    }
+
+
 def prepare_verified_recall_fixture(
     learner_id: str,
     goals: list[dict[str, Any]],
     catalog_deck_ids: set[str],
+    *,
+    origin_id: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     orientation_goal, memory_goal = select_verified_recall_fixture_pair(goals, catalog_deck_ids)
     orientation_id = orientation_goal["id"]
@@ -294,6 +331,11 @@ def prepare_verified_recall_fixture(
     require(isinstance(learner, dict) and learner.get("autoPilot") is False, "fixture AutoPilot is not false")
 
     scope_ids = [orientation_id, memory_id]
+    if origin_id is not None:
+        origin = next((goal for goal in goals if goal.get("id") == origin_id), None)
+        require(origin is not None and origin.get("type") == "atomic"
+                and origin.get("requires") == [orientation_id], "card origin does not follow the opening")
+        scope_ids.insert(1, origin_id)
     scope_status, scope_state, scope_body = json_response(
         f"/api/ui/learners/{encoded_learner_id}/scope",
         method="POST",
@@ -370,7 +412,11 @@ def prepare_verified_recall_fixture(
     require(isinstance(completion, dict) and completion.get("saved") is True, "orientation completion was not saved")
     require(completion.get("savedGoalId") == orientation_id, "orientation completion saved a different goal")
     require(completion.get("savedMastery") == 1.0, "orientation completion did not save marker 1.0")
-    require_fixture_frontier_state(completion, memory_id, "fixture completion response")
+    origin_evidence = {}
+    if origin_id is not None:
+        origin_evidence = complete_card_origin(learner_id, origin_id, memory_id, completion)
+    else:
+        require_fixture_frontier_state(completion, memory_id, "fixture completion response")
 
     successor_state_status, successor_state, successor_state_body = json_response(
         f"/api/ui/learners/{encoded_learner_id}/state"
@@ -412,6 +458,7 @@ def prepare_verified_recall_fixture(
         "fixtureSuccessorStateResponseSha256": sha256(successor_state_body),
         "fixtureSuccessorFrontierResponseSha256": sha256(successor_body),
         "fixtureMemoryActivation": memory_activation,
+        **origin_evidence,
     }
 
 
@@ -624,10 +671,16 @@ def run() -> int:
             for deck in context["catalog"].get("decks", [])
             if isinstance(deck, dict) and isinstance(deck.get("deckId"), str) and deck["deckId"]
         }
+        # Earlier package profiles use the original two-goal fixture.
+        with_origin = (expected.get("runtimeContractVersion") == "1.5"
+                       and expected["selectedPackage"]["packageId"] == "org.skillpilot.curriculum.de.gymnasium.mathematik")
+        if with_origin:
+            catalog_deck_ids &= {"de_gymnasium_math_seki_core"}
         memory_goal, fixture_evidence = prepare_verified_recall_fixture(
             learner_id,
             goals,
             catalog_deck_ids,
+            origin_id=DISPLACEMENT_GOAL if with_origin else None,
         )
         status, response, body = json_response(
             f"/api/ai/de/learners/{urllib.parse.quote(learner_id, safe='')}/verified-recall/start",
@@ -636,6 +689,9 @@ def run() -> int:
         )
         require(status == 200, f"verified recall status is {status}: {body[:500]!r}")
         cards = validate_verified_recall_prompt_response(response, memory_goal["id"])
+        if with_origin:
+            require([card["cardId"] for card in cards] == [DISPLACEMENT_CARD], "unexpected card after first origin")
+            fixture_evidence["fixtureReleasedCardId"] = DISPLACEMENT_CARD
         return {
             **fixture_evidence,
             "status": status,

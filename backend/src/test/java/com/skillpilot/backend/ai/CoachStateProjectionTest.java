@@ -143,6 +143,61 @@ class CoachStateProjectionTest {
     }
 
     @Test
+    void preparationPurposeIsPrivateAndSurvivesCopiesWithoutChangingSelection() throws Exception {
+        var purpose = new FrontierGoal.PreparationTarget("Extremstellen begründen", "Justify extrema");
+        var guidance = new FrontierGoal.StudyGuidance(List.of("prior"), false);
+        var goal = new FrontierGoal("prep", "Ableiten", "Untersuche die Steigung.", "atomic", "tutor",
+                "curricularAtomic", "frontier", List.of(), List.of(), null, null, null, null)
+                .withPreparationTarget(purpose)
+                .withSelectionGoalIds(List.of("prep", "alias"))
+                .withStudyGuidance(guidance)
+                .withEnglishText("Differentiate", "Investigate the slope.");
+        assertThat(goal.preparationTarget()).isEqualTo(purpose);
+        var mapper = new ObjectMapper();
+        String raw = mapper.writeValueAsString(goal);
+        assertThat(raw).isEqualTo(mapper.writeValueAsString(goal.withPreparationTarget(null)))
+                .doesNotContain("preparationTarget", purpose.title(), purpose.titleEn(), "selectionGoalIds");
+
+        var state = new UnifiedLearnerStateResponse(null, null, List.of(goal), null, List.of("setActiveGoal"),
+                List.of(), Set.of(), "frontier", null,
+                new StateMachineInfo("FRONTIER", "setActiveGoal", List.of(goal), List.of(), null, List.of()),
+                null, goal.id());
+        for (String language : List.of("de", "en-US")) {
+            boolean english = language.startsWith("en");
+            String title = english ? purpose.titleEn() : purpose.title();
+            String other = english ? purpose.title() : purpose.titleEn();
+            var projected = projection.project(state, language);
+            assertThat(projected.autopilotChoiceGoalId()).isEqualTo(goal.id());
+            assertThat(projected.activeGoal()).isNull();
+            assertThat(projected.stateMachine().requiredAction()).isEqualTo("setActiveGoal");
+            assertThat(projected.frontier()).extracting(FrontierGoal::id).containsExactly(goal.id());
+            assertThat(projected.stateMachine().goalOptions()).isEqualTo(projected.frontier());
+            var row = projected.frontier().getFirst();
+            assertThat(row.description()).startsWith(english ? goal.descriptionEn() : goal.description())
+                    .containsOnlyOnce(title).doesNotContain(other);
+            assertThat(row.selectionGoalIds()).containsExactly("prep", "alias");
+            assertThat(row.studyGuidance()).isEqualTo(guidance);
+            assertThat(mapper.writeValueAsString(projected))
+                    .doesNotContain("preparationTarget", "autopilotChoiceGoalId", other);
+            assertThat(projection.project(projected, language).frontier().getFirst().description())
+                    .isEqualTo(row.description());
+        }
+        assertThat(mapper.writeValueAsString(goal)).isEqualTo(raw);
+    }
+
+    @Test
+    void missingPreparationTranslationDoesNotMixLanguagesOrChangeOrdinaryGoals() {
+        var ordinary = new FrontierGoal("g", "Steigung", "Steigungen vergleichen.", "atomic", "tutor",
+                "curricularAtomic", "frontier", List.of(), List.of(), null, null, null, null)
+                .withEnglishText("Slope", "Compare slopes.");
+        var untranslated = ordinary.withPreparationTarget(new FrontierGoal.PreparationTarget("Kursziel", " "));
+        assertThat(projection.projectNavigationGoals(List.of(untranslated), "en").getFirst().description())
+                .isEqualTo(ordinary.descriptionEn());
+        assertThat(projection.projectNavigationGoals(List.of(ordinary), "de").getFirst().description())
+                .isEqualTo(ordinary.description());
+    }
+
+    @Test
     void projectReleasedEvaluationContentOnlyNormalizesAuthorizedContent() {
         String projected = projection.projectReleasedEvaluationContent(
                 "Siehe [Material](/assets/exam.pdf). Lösung: $x=2$. $$y=3$$");

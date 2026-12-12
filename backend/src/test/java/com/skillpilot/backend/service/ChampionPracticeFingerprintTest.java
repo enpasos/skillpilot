@@ -115,4 +115,48 @@ class ChampionPracticeFingerprintTest {
         goal.setResourceLinks(List.of(Map.of("type", "goal-visualization", "url", "/assets/missing.jpg")));
         assertThat(fingerprints.forGoal(goal)).isNull();
     }
+
+    @Test
+    void packageOriginMirrorGatesRecallAndKeepsSelectionAndEvidence() {
+        String source = """
+                {"cards":[{"id":"c1","front":"Q","back":"A","tags":["GK"],"originGoalIds":["a","b"]},
+                          {"id":"c2","front":"Q","back":"A","originGoalIds":["a"]},
+                          {"id":"c3","front":"Q","back":"A","tags":[],"originGoalIds":["a"]},
+                          {"id":"c4","front":"Q","back":"A","tags":["goal:a"],"originGoalIds":["a"]}]}""";
+        String packaged = """
+                {"deckFormatVersion":"1.0","cards":[
+                  {"id":"c1","front":"Q","back":"A","tags":["GK","skillpilot:origin-mirror","goal:a","goal:b"]},
+                  {"id":"c2","front":"Q","back":"A","tags":["skillpilot:origin-mirror-only","goal:a"]},
+                  {"id":"c3","front":"Q","back":"A","tags":["skillpilot:origin-mirror","goal:a"]},
+                  {"id":"c4","front":"Q","back":"A","tags":["goal:a"]}]}""";
+        var original = com.skillpilot.backend.service.srs.SrsDeck.parse(source.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                new ObjectMapper());
+        var runtime = com.skillpilot.backend.service.srs.SrsDeck.parse(packaged.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                new ObjectMapper());
+        assertThat(runtime.cards(true)).isEqualTo(original.cards(true));
+        var release = new com.skillpilot.backend.service.srs.SrsCardRelease(java.util.Set.of("a", "b"), java.util.Set.of("a"));
+        assertThat(runtime.cards(true)).filteredOn(release::isReleased).extracting("id").containsExactly("c2", "c3", "c4");
+        assertThat(runtime.select(List.of("goal:a"))).extracting("id").containsExactly("c4");
+        assertThat(fingerprint(packaged)).isNotNull().isEqualTo(fingerprint(source));
+        assertThat(fingerprint(packaged.replace("GK", "LK"))).isNotEqualTo(fingerprint(source));
+        assertThat(fingerprint(packaged.replace("goal:b", "goal:c"))).isEqualTo(fingerprint(source));
+        assertThat(fingerprints(packaged).legacyForGoal(memoryGoal())).isEqualTo(fingerprint(source));
+    }
+
+    @Test
+    void incompleteOrContradictoryPackageMirrorsNeverReleaseCards() throws Exception {
+        var mapper = new ObjectMapper();
+        String marker = "skillpilot:origin-mirror";
+        String only = "skillpilot:origin-mirror-only";
+        for (var tags : List.of(List.of(marker), List.of(only), List.of(marker, "goal:"),
+                List.of(marker, "goal: x"), List.of(marker, "goal:x", "goal:x"),
+                List.of(marker, marker, "goal:x"), List.of(marker, only, "goal:x"), List.of(only, "GK", "goal:x"))) {
+            var card = Map.of("id", "c1", "front", "Q", "back", "A", "tags", tags);
+            var bytes = mapper.writeValueAsBytes(Map.of("deckFormatVersion", "1.0", "cards", List.of(card)));
+            var deck = com.skillpilot.backend.service.srs.SrsDeck.parse(bytes, mapper);
+            assertThat(deck.cards(false)).isEmpty();
+            assertThatThrownBy(() -> deck.cards(true)).isInstanceOf(
+                    com.skillpilot.backend.service.srs.SrsStateUnavailableException.class);
+        }
+    }
 }

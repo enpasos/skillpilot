@@ -15,7 +15,9 @@ import hashlib
 import json
 from functools import cache, wraps
 from pathlib import Path
-from generate_physics_partial_orders import partial_order, acquisition_placements, contextual_targets, course_seeds
+from generate_physics_partial_orders import (
+    INTERFEROMETER, VECTOR_SECTION, acquisition_placements, contextual_targets, course_seeds, partial_order,
+)
 from generate_physics_arrow_places import apply_arrow_places, with_arrow_places
 from generate_physics_force_places import apply_force_places, complete_force_authoring, with_clean_force_input, GOALS as FORCE_GOAL_IDS, DECISIONS as FORCE_DECISIONS
 
@@ -1362,7 +1364,15 @@ def author_q4_structure(view):
         for key, label, refs in sections:
             section = topics.get(key) or structure(key, label, [])
             section["label"] = label
-            section["children"].extend(references[r] for r in refs if r in references)
+            for goal in refs:
+                if goal not in references:
+                    continue
+                if goal == INTERFEROMETER:
+                    preparation = next((child for child in children if child.get("id") == VECTOR_SECTION), None)
+                    if preparation:
+                        children.remove(preparation)
+                        section["children"].append(preparation)
+                section["children"].append(references[goal])
             ordered.append(section)
         children.extend(ordered)
         fixed = [(b["id"],a["id"]) for a,b in zip(ordered,ordered[1:])]
