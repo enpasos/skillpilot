@@ -3,6 +3,8 @@
 
 > Zweck dieses Dokuments: Aufgaben so zu entwerfen, dass sie **zielgenau** (GK vs. LK, Teil 1 vs. Teil 2, Niveau 1 vs. Niveau 2) sind – und insbesondere im LK **nicht** nur Arbeitsschritte abfragen, sondern **mehrschrittige Lösungswege** erfordern, die Lernende selbst entwickeln.
 
+**Abgleich mit gestellten Prüfungen.** Für jeden Teil eine echte Aufgabe mit vergleichbaren Hilfsmitteln heranziehen. Festhalten, welche Verfahrenswahl, Rechnung oder Deutung Lernende selbst leisten und welche Zwischenergebnisse sie erhalten. Für die [gesamte Prüfung](../../../../../../../docs/production-pipelines/exam-example.de.md#sec-pp-exam-standard) zusätzlich jede zulässige Auswahl aus Pflicht- und Wahlaufgaben prüfen. Der [hessische Abiturerlass 2026, Abschnitte II und 19](https://kultus.hessen.de/sites/kultus.hessen.de/files/2024-06/la26-abiturerlass.pdf#page=77) setzt einschließlich Auswahl 285 Minuten im GK und 330 im LK an. Auch im LK gehören zugängliche Einstiege zum Vergleich mit einem echten Heft.
+
 ---
 
 ## 1. Begriffe und Mapping

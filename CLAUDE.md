@@ -486,9 +486,13 @@ is a different thing and stays. A probe on the real projection showed that
 the graph decides the base (goals of removed blocks stay necessary where
 later goals require them) and that tasks of the base requiring extension
 content, the card release for an empty counted set and the champion totals
-need rules of their own. Note for later, no work order: besides the
-curricula, the Abitur exams actually held are a second norm for scope and
-level. See the decision at the top of `AGENTS.md`.
+need rules of their own.
+
+**Abitur standard (Product Owner, 12 December 2026).** Use published real
+papers to check the independent performance required in each Sek II unit's
+final task. For a generated Abitur check the character, level, workload and
+marking of the entire paper for every permitted selection. Apply the current
+Land and course rules and the learning-path decision at the top of `AGENTS.md`.
 
 **Exams and conversation language (Product Owner, 29 November 2026).** An
 exam runs like a written test: the whole task at once, the learner works alone

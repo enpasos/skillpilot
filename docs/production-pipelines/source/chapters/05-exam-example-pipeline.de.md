@@ -2,6 +2,15 @@
 
 Dieses Kapitel definiert die allgemeine, wiederholbare Blaupause zur Erstellung qualitätsgesicherter Klausur- und Abitur-Beispielpakete aus amtlichen Prüfungsvorgaben, bevor diese stabilisierten Pakete als `examData` in den Skill-Graph übernommen werden (@ref{sec:pp-skill-graph}).
 
+### Welchen Maßstab setzt das Abitur? {#sec:pp-exam-standard}
+
+Die aktuellen Landesvorgaben bestimmen Stoff, Prüfungsformat und Bedingungen. Tatsächlich gestellte Abituraufgaben zeigen, wie tief und selbstständig Lernende arbeiten müssen. Für beide Vergleiche nutzen wir die vorhandene Quellenliste, die Checkliste und das abschließende Fachreview.
+
+1. **Referenz auswählen.** Land, Bildungsgang, Fach, Jahr, Anforderungsniveau, Aufgabe und Material mit Fundstelle belegen. Hilfsmittel, Vorleistungen aus anderen Teilaufgaben und Bewertung berücksichtigen. Prüfen, ob Lehrplan und Prüfungsformat noch vergleichbar sind. Ein Poolbeitrag allein belegt keinen Einsatz in einem bestimmten Land. Muster, ältere Formate und eigene Aufgaben als solche kennzeichnen.
+2. **Abschluss einer Sek-II-Einheit prüfen.** Die entscheidende Handlung der echten Teilaufgabe in einem neuen Fall verlangen. Wer das Modell selbst wählen soll, muss dazu auch in der eigenen Aufgabe Gelegenheit haben. Lösung und Raster müssen eine fehlende Entscheidung sichtbar machen. Nach der Abgabe nur die selbstständig gezeigte Leistung als Beitrag zum Abitur benennen.
+3. **Ganze Prüfung vergleichen.** Eine unabhängige Person löst die eigene Prüfung ohne Musterlösung unter den vorgesehenen Bedingungen. Sie vergleicht den Weg mit echten Prüfungen, darunter einer beim Entwurf ungenutzten Gegenprobe. Für jede zulässige Auswahl prüfen wir Aufbau, fachliche Breite, Operatoren, Materialauswertung, Hilfen, Verhältnis von Routine und Transfer, Lese- und Bearbeitungszeit einschließlich Wahl sowie Punkte, Folgefehler und Bewertung. Zu starke Führung und unnötige Erschwernisse erfordern beide eine Überarbeitung.
+4. **Freigabe begründen.** Fundstelle, erwartete Eigenleistung und Befund an der geprüften Fassung festhalten. Bei fehlender Vergleichsgrundlage oder wesentlicher Abweichung bleibt die Freigabe als Simulation des jeweiligen Landesabiturs offen. Eigene Übungen bleiben entsprechend gekennzeichnet nutzbar. Die Gesamtwertung folgt den Prüfungsregeln des Landes. Für die Anrechnung einzelner Ziele gelten die gesonderten Nachweise der Einheitenprüfung.
+
 ### Verzeichnisstruktur und Blueprint-Schema {#sec:pp-exam-layout}
 
 Fachübergreifende Steuerdateien liegen unter `curricula/<...>/abi/<Subject>/` (`exam-example-authoring-guide.md`, `input/references.md`, `*_exam_blueprint*.json`); jedes Beispielpaket erhält einen eigenen Ordner wie `Klausurbeispiel2026_1/`:
@@ -34,12 +43,12 @@ Temporäre Ähnlichkeits- oder Originalitätsberichte gehören ausschließlich u
 
 ### Zehnstufiger Workflow (Schritt 0 bis Schritt 9) {#sec:pp-exam-steps}
 
-1. **Schritt 0 (Quellen registrieren):** Erlasse, Kerncurricula, Stilkorpora und frühere SkillPilot-Beispiele in `input/references.md` erfassen und amtliche Rechtsquellen strikt von Stilreferenzen trennen.
+1. **Schritt 0 (Quellen registrieren)** erfasst geltende Erlasse und Kerncurricula, reale Prüfungen mit Material und möglichst Erwartungshorizont sowie ergänzende Stilbeispiele getrennt in der Quellenliste.
 2. **Schritt 1 (QA-Checkliste anlegen):** Prüfbare Kriterien für Formalia, Auswahlmodus, Themenabdeckung, Anforderungsniveau, Originalität, Hilfsmittel und Konsistenz zwischen Aufgabe, Lösung und Bewertung definieren (`checkliste.md`).
 3. **Schritt 2 (Blueprint entwerfen):** `GK`/`LK`-Varianten, Auswahlregeln, Teilaufgaben-Matrix und Komplementarität/Originalität gegenüber bestehenden Beispielen planen.
 4. **Schritt 3 (Aufgabenblatt verfassen):** Eigenständige, nicht kopierte Aufgaben mit realistischem Kontext, sauberer Operatorensprache, konsistenten Einheiten/Daten und rein lernendenseitiger Formulierung erstellen.
 5. **Schritt 4 (Musterlösung & Bewertung erstellen):** Vollständigen Lösungsweg je Teilaufgabe, transparente `BE`-Zuordnung, Begründungen, fachlich zulässige Alternativwege sowie Rundungs-/Toleranzregeln dokumentieren. Soll ein Einzelziel daraus anerkannt werden, prüfen, ob dessen wesentliche Leistung zum Bestehen nötig ist oder durch andere Punkte vollständig ausgeglichen werden kann.
-6. **Schritt 5 (Abschluss-QS durchführen):** Punkt-für-Punkt-Bewertung gegen die Checkliste samt Restrisiken und Status (`draft-ready`, `release candidate`) in `Schritt5_Abschluss_QS.md` festhalten.
+6. **Schritt 5 (Abschluss-QS)** hält die Ergebnisse der Checkliste einschließlich des Abiturvergleichs (@ref{sec:pp-exam-standard}), Restrisiken und Status (`draft-ready`, `release candidate`) in `Schritt5_Abschluss_QS.md` fest. Nach der Integration auch das tatsächlich angebotene Heft mit allen Wahlmöglichkeiten gegen die geprüfte Fassung abgleichen.
 7. **Schritt 6 (Findings erfassen):** Review-Rückmeldungen strukturiert in `findings.md` aufnehmen (ID, Quelle, Beschreibung, Priorität, betroffene Dateien, Akzeptanzkriterium, Status).
 8. **Schritt 7 (Findings abarbeiten):** Umgesetzte Änderungen, Ort, Begründung, Ähnlichkeits-/Originalitätsprüfungen und Folgerisiken in `Schritt7_Finding_Bearbeitung.md` protokollieren.
 9. **Schritt 8 (Re-QS nach Findings):** Status-Delta (`behoben`, `teilweise behoben`, `offen`), betroffene Checklistenpunkte und aktualisierten Releasestatus in `Schritt8_ReQS.md` bestätigen.

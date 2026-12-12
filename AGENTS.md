@@ -30,6 +30,28 @@ This directive also governs how to read earlier subject-specific rules
 about exact source wording or a fixed year or term. See the
 [general design principle](docs/concept/skill-graph/general-goal-system-and-migration.md#sec-sga-goal-system).
 
+## Product decision of 12 December 2026: real Abitur examinations set the performance standard
+
+Use the curriculum and current examination rules for scope, timing and format,
+subject to the learning-path decision above. Use published exams actually sat
+by candidates to establish the depth and character of independent work.
+Check the Land, qualification, subject, level, year, choice rules, material,
+permitted aids and marking expectations. A single option or year cannot add
+or remove compulsory content. Identify examples, pool tasks and comparisons
+from other Länder as such. Keep any unsupported claim open.
+
+- In Sek II, work backwards from the relevant Abitur performance to each
+  unit's final task. Teach missing steps before testing them independently
+  in a new setting. Tell learners which part they have demonstrated.
+- For a generated Abitur, independently compare the complete delivered exam
+  with actual papers under equivalent conditions. Check every allowed
+  selection for comparable demand, guidance, workload and scoring. Resolve
+  material discrepancies before release as an Abitur simulation. Passing
+  the paper cannot establish a skill the candidate could bypass.
+
+Use the existing [exam review](docs/production-pipelines/exam-example.md)
+and [worked comparisons](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#abiturniveau).
+
 ## Binding product decision on learning entirely in coach chat
 
 On **23 November 2026**, the Product Owner confirmed that once the learner's
@@ -1730,8 +1752,9 @@ Mathematics and Physics first, working together, Hesse first.
   built yet; until the split exists the present gates apply unchanged.
 - **A quality card per unit instead of the maturity ladder in the focus.**
   Seven questions: does every official requirement have a decision (source);
-  do base and extensions match the curriculum, later also the Abitur exams
-  (scope); are the prerequisites sufficient and is Mathematics in time for
+  do base and extensions match the curriculum and the demands seen in real
+  Abitur papers where applicable (scope and level); are the prerequisites
+  sufficient and is Mathematics in time for
   Physics (graph); are opening, material and closing task complete and is the
   task tried on sample answers (unit); has a human accepted it didactically
   (acceptance); have real learners gone through it (trial); does the path
@@ -1913,12 +1936,8 @@ planning of the Personal Curriculum ("Wahlblöcke oder Aspekte").
   selection within a group, the declaration of the blocks Land by Land, and
   SkillPilot's own extensions (incline and friction in E.2 with the mixed
   Grundkurs exam `22561c66`, the measurement tasks in E.1).
-- **Note for later (Product Owner, about 07:10 CET; a reminder, not a work
-  order).** The curriculum has two norms: the official curricula, and the
-  Abitur exams that were actually held, because they show the scope and the
-  level those exams require in practice. To be taken up when the base of an
-  upper stage is cut, when the source tracing gets a second kind of witness,
-  and when the level of closing tasks is set.
+- **Abitur as a second source.** The Product Owner's earlier reminder is
+  now covered by the decision of 12 December 2026 on real Abitur examinations.
 
 ## Product decisions of 26 November 2026
 
