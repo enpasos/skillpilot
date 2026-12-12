@@ -576,6 +576,11 @@ jobs:
         name: Install pinned Playwright Chromium
         timeout-minutes: 10
         run: npx --no-install playwright install --with-deps chromium
+      - name: Check product progress, sprint boundaries and the dashboard in Chromium
+        working-directory: scripts
+        run: |
+          python3 -B -m unittest discover -p 'test_progress*.py'
+          node test_progress_home.mjs
       - &restore_goal_book_publications
         name: Restore same-run verified goal-book publications
         uses: actions/download-artifact@v7

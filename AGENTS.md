@@ -914,22 +914,35 @@ new form (the level of the linear algebra course).
   in Baden-Württemberg, for example), are not applicable and are counted
   apart. Phases 2 and 3
   keep their order.
-- **A local dashboard instead of estimates in days.** It shows the tasks, ticks
-  them off and estimates their end from progress per time.
-  `python3 scripts/progress_dashboard.py` serves it at
-  `http://127.0.0.1:8770`, and the locally started application lists it in its
-  Workbench (`/workbench`): the dev server serves the same page at
-  `/__progress-dashboard/` and starts the measurement itself. Every number is counted in the files of a commit of
-  `main`, also for the past commits; nothing is entered or ticked by hand.
-  Order and scope of the work are in
-  `scripts/config/progress-dashboard-plan.json`, in the three phases he set
-  the same day: the conversion to units for all subjects and Länder, the worst
-  blunders, the level of the linear algebra course. Phase 1 ends with one
-  package for all views and has no pace. Phase 2 gets its pace only from what
-  moves after phase 1 is finished, because earlier movement in its counts was a
-  side effect of other work. A kind of work without measured progress has no
-  ETA. Human acceptance is not counted. The dashboard is a report: it blocks
-  nothing and proves no quality level.
+- **A local dashboard instead of estimates in days.** On 12 December 2026 the
+  Product Owner decided that the home page is a product breakdown. Each node
+  shows completion and an estimated finish or explains why it has no date.
+  Add new work to that tree. Replacing the home page requires his approval.
+  The local server (`python3 scripts/progress_dashboard.py`, port 8770) and
+  the Workbench (`/__progress-dashboard/`) share the same saved measurement.
+  The six learning-flow phases, comparisons and CI remain under `lernfluss/`.
+- **Read the current sprint before starting work** (Product Owner, 12 December
+  2026). Check `scripts/config/progress-dashboard-sprints.json`. Prioritize its
+  confirmed goals. A direct Product Owner request and a production incident
+  take precedence. Only the Product Owner sets, changes or withdraws goals.
+  A sprint has at most five measurable goals in at most seven days. The
+  opening sprint runs from 12 through 14 December 2026 at his request.
+  Resume the Monday-to-Sunday rhythm in Europe/Berlin with a short week
+  from 15 through 20 December. Record his decision with its date. Until then
+  the goals are proposals. Retain dated withdrawals. Submit each new sprint
+  in a small separate PR. On Sundays give him a review and a proposal for the
+  next week in at most ten lines altogether. State briefly what improves for
+  learners, what would disprove it and when to change approach. Use the
+  [dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung)
+  and existing evidence. Avoid a second reporting process.
+- The last measurement on `main` before the sprint starts establishes the
+  baseline. The last one before it ends determines achievement. Later work
+  cannot change that result. Never tick off a goal by hand. The counting plan
+  in `scripts/config/progress-dashboard-plan.json` retains its three phases
+  for forecasting. Phase 1 ends with one package for all views and has no
+  pace. Phase 2 uses only movement after phase 1 finished. A kind without
+  measured progress has no ETA. Human acceptance is separate. The dashboard
+  is a report and proves no quality level.
 - **The cut between phases 2 and 3 (5 December 2026, changed by Claude at the
   Product Owner's request to improve it, and reported to him).** A blunder of
   phase 2 is what harms a learner today and what a package can remove. Per

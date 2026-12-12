@@ -1,10 +1,24 @@
 # Kanonischer Lernfluss für Mathematik und Physik am Gymnasium
 
-**Arbeitsgrundlage für die Umsetzung · 11. Dezember 2026 · Fassung 1.6**
+**Fachlicher Entwurf vom 11. Dezember 2026 · Fassung 1.6 · Vorgehen aktualisiert am 12. Dezember 2026**
 
-Wann steht ein senkrecht geworfener Ball für einen Augenblick still? Die Physik erklärt die Bewegung. Die Mathematik klärt, wie sich aus Messwerten eine momentane Änderungsrate gewinnen lässt. Der [fachliche Entwurf](../concept/skill-graph/learning-unit-design-and-examples.de.md#sec-sga-ud-foundation) entwickelt beide Fragen weiter. Dieses Dossier zeigt, wo wir dafür die bestehenden Lernziele, ihre Voraussetzungen und die Aufgaben prüfen müssen.
+<a id="steuerung"></a>
 
-**Hier beginnen wir.** In [Phase 0](#phase-0) prüfen wir neun Einheiten an drei Lernwegen. [Anhang E](#faelle) nennt die Ziele, Aufgaben und offenen Fragen. Die Tabellen für [Physik](#physik) und [Mathematik](#mathematik) halten den vollständigen Entwurf fest. Die [Übergänge](#uebergaenge) und [möglichen Zusammenführungen](#zusammenfuehrungen) sind Vorschläge für die fachliche Arbeit.
+## Auf einen Blick · Was wir erreichen und wie wir steuern
+
+**Ziel.** Lernende können am Ende jeder Einheit eine neue Aufgabe selbstständig lösen und ihre Lösung erklären. Der Einstieg zeigt, wozu sie das brauchen. Alles nötige Vorwissen ist rechtzeitig erreichbar. Das gilt für Mathematik und Physik in allen 16 Ländern, auch beim Lernen allein im Coach-Chat.
+
+**Wie wir schneller werden.** Wir entwerfen die Einheit von der Abschlussaufgabe her. Welche Idee muss man verstehen, welche Schritte muss man vorher lernen? Wir entwickeln den Lernweg einmal, prüfen ihn im konkreten Kursangebot und übertragen ihn auf vergleichbare Kurse. Wiederkehrende Abläufe im Chat prüfen wir automatisch. Der Product Owner kann gezielt neue oder strittige Beispiele ausprobieren. Die übrige Arbeit läuft weiter.
+
+**Wo lohnt es sich, jetzt in die Breite zu gehen?** Bei den [komplexen Zahlen](https://github.com/enpasos/skillpilot/blob/4acd1049875be2df501800de1be65e7f0d2dded7/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-v1/README.md) war die Reihenfolge der Rechenschritte schon verbessert. Warum braucht man überhaupt neue Zahlen? Diese Frage fehlte am Anfang. Ein Einstieg kann acht Kursansichten verbessern. Der [Sprint](http://127.0.0.1:8770/#sprint) macht überprüfbar, ob er dort ankommt. Ob er die Lernenden bis zur selbstständigen Anwendung trägt, prüfen wir an der ganzen Einheit.
+
+| Was der Rückblick zeigt | Wie wir darauf reagieren |
+| --- | --- |
+| Ein Lernweg trägt auch im zweiten Kurs. | Auf vergleichbare Angebote übertragen und die nächste fachliche Lücke angehen. |
+| Dieselbe Lücke taucht in mehreren Einheiten auf. | Die gemeinsame Ursache beheben und an einem zweiten Beispiel prüfen. |
+| Viele Einzelteile werden fertig, aber kein weiterer Lernweg lässt sich durchspielen. | Die nächste Einheit vom Einstieg bis zur selbstständigen Anwendung fertigstellen, bevor wir weitere Einzelteile produzieren. |
+
+[Stand und Termine](http://127.0.0.1:8770/) · [Drei Lernwege zum Nachprüfen](#faelle) · [Lieferungen und Belege](stage-plan-management-summary.md)
 
 ## Was feststeht und was wir prüfen
 
@@ -23,6 +37,8 @@ Die Fassung 1.6 übernimmt die Tabellen der Fassung 1.5, ergänzt die fehlenden 
 **Leitlinie für die Umsetzung vom 12. Dezember 2026.** [Für alle Fächer](../concept/skill-graph/general-goal-system-and-migration.de.md#sec-sga-goal-system) bestimmen die Lehrpläne den Themenumfang und seine zeitliche Zuordnung, soweit der Lernweg damit zusammenhängend bleibt. Die Vermittlung gestalten wir selbst. Braucht die Physik beim ersten Bewegungsdiagramm bereits die Deutung einer Steigung, sichern wir genau diesen Schritt vor der Anwendung. Die formale Ableitung kann später folgen. Die amtliche Zuordnung und den tatsächlichen Lernplatz dokumentieren wir getrennt.
 
 Für die Schulcurricula ist [M8 · Didaktisch geprüfte Lerneinheiten](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) als nächster QS-Meilenstein nach M7 vorgesehen. Die Lernwege in Mathematik und Physik liefern die ersten Schulfälle. Bis zum vollständigen Nachweis wird ausgewiesen, welche Einheiten und Kursvarianten bereits geprüft sind.
+
+Wann steht ein senkrecht geworfener Ball für einen Augenblick still? Die Physik erklärt die Bewegung. Die Mathematik klärt, wie sich aus Messwerten eine momentane Änderungsrate gewinnen lässt. Der [fachliche Entwurf](../concept/skill-graph/learning-unit-design-and-examples.de.md#sec-sga-ud-foundation) entwickelt beide Fragen weiter. Dieses Dossier zeigt, wo wir dafür die bestehenden Lernziele, ihre Voraussetzungen und die Aufgaben prüfen müssen.
 
 ### 0.1 Vier Fragen für jede Einheit
 
@@ -144,11 +160,21 @@ Bei einem positiven Bestand $y$ mit $y'=ky$ und $y(0)=y_0>0$ führt die Trennung
 
 ## 3. Umsetzung in sechs Phasen
 
+**So wählen wir die nächste Arbeit.** Vorrang hat die Lücke, die eine selbstständige Leistung verhindert oder mehrere Lernwege gleichzeitig aufhält. Ein Sprint dauert höchstens sieben Tage. Der Product Owner legt bis zu fünf messbare Ergebnisse fest. Ein Satz erklärt ihren Beitrag zum Ziel. Ein weiterer nennt bei Bedarf die Alternative, falls der Ansatz nicht trägt.
+
+**Was bringt uns schneller voran?** Wir können alle Einstiege eines Halbjahrs gemeinsam entwickeln oder erst eine Einheit abschließen und ihren Aufbau auf die nächste übertragen. Bei vergleichbarem Umfang und Anspruch zählt, wie viele Einheiten pro Woche die [vier fachlichen und praktischen Prüfungen](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) bestehen und wo wir nacharbeiten müssen. Fehlen vergleichbare Fälle, bleibt offen, welches Vorgehen schneller ist.
+
+**Wer prüft was?** Die fachliche Prüfung stellt eine typische falsche Erklärung einer tragfähigen Lösung gegenüber. Automatisierte Coach-Tests prüfen den Weg im tatsächlichen Angebot mit und ohne AutoPilot, einschließlich Pause, Wiedereinstieg, Prüfung, Rückmeldung und Fortsetzung. Bei identischen Inhalten, Anforderungen und Lernwegen können mehrere Kurse denselben Nachweis nutzen. Nach einer Änderung prüfen wir die betroffenen Wege erneut. Für einen neuen oder strittigen Fall kann der Product Owner selbst einen kurzen Durchlauf übernehmen. Seine Beobachtung ergänzen wir beim Beispiel. Die Umsetzung anderer Einheiten wartet darauf nicht. Fehlt ein Nachweis, bleibt genau dieser Punkt offen.
+
+**Was dafür genügt.** Der [Rückblick im Dashboard](http://127.0.0.1:8770/#review) zieht Ergebnisse und Änderungen des Umfangs aus `main`. Für die Entscheidung genügt ein prüfbares Beispiel mit dem bisherigen Hindernis, der Änderung und dem noch offenen Punkt. Vorhandene Aufgaben, Kursansichten und Chatverläufe liefern die Belege. Ein besserer Zähler für Bilder oder Einstiege allein belegt weder eine vollständige Einheit noch eine Lernwirkung.
+
+Die sechs Phasen beschreiben, was wir fachlich und technisch absichern. Innerhalb eines Sprints können wir mehrere davon an derselben Einheit durchlaufen. Welche Kurse schon abgedeckt sind und was bis zur Einführung noch fehlt, bleibt dabei sichtbar.
+
 <a id="phase-0"></a>
 
 ### Phase 0 · An drei Lernwegen prüfen, ob der Entwurf trägt
 
-**Erster Arbeitsschritt.** Mit [Fall A](#fall-a) beginnen. Eine Person soll an einem unbekannten Graphen die Tangentensteigung deuten. Wir lösen dafür die vorgesehene Aufgabe nur mit dem Wissen, das bis zu diesem Ziel verfügbar ist. Braucht die Aufgabe schon den formalen Grenzwert oder eine spätere Ableitungsregel, halten wir genau diesen Schritt fest und prüfen Aufgabe, Voraussetzung und Einheitsgrenze.
+**[Fall A](#fall-a) als Beispiel.** Eine Person soll an einem unbekannten Graphen die Tangentensteigung deuten. Wir lösen dafür die vorgesehene Aufgabe nur mit dem Wissen, das bis zu diesem Ziel verfügbar ist. Braucht die Aufgabe schon den formalen Grenzwert oder eine spätere Ableitungsregel, halten wir genau diesen Schritt fest und prüfen Aufgabe, Voraussetzung und Einheitsgrenze.
 
 | Lernweg | Was die Person selbstständig zeigen soll | Was wir vor einer Übertragung klären |
 | --- | --- | --- |
@@ -156,7 +182,7 @@ Bei einem positiven Bestand $y$ mit $y'=ky$ und $y(0)=y_0>0$ führt die Trennung
 | [B · Schwingungen](#fall-b) | Den LC-Kreis elektrisch erklären und anschließend die Energieumwandlung mit einem mechanischen System vergleichen. | An beiden Einstiegen prüfen, wann Mechanik wirklich nötig ist. Die Musterlösung zur Sensoraufgabe nachrechnen. |
 | [C · Frühe Darstellungen](#fall-c) | Im Diagramm Ortsänderung und Strecke unterscheiden und später die Änderung des magnetischen Flusses deuten. | Sichtbar machen, was eine Zeichnung schon erklärt und wann ein mathematisches Verfahren benötigt wird. |
 
-Für jeden Fall vergleichen wir den heutigen und den vorgeschlagenen Weg anhand derselben Leistung. Zum Ergebnis gehören die benötigten Schritte, eine Aufgabe mit Bewertungsmaßstab und eine typische falsche Begründung, die dabei auffallen muss. Dann erproben wir den Weg einschließlich Pause und Wiedereinstieg im Coach-Chat mit AutoPilot an und aus. Ein veränderter Fall ohne vorgegebene Lösung zeigt, welche Idee die Person selbst anwenden kann. Formale Prüfung, Fachreview, tatsächliche Erprobung und Aussagen über die Lernwirkung sind getrennt zu dokumentieren.
+Für jeden Fall vergleichen wir den heutigen und den vorgeschlagenen Weg anhand derselben Leistung. Zum Ergebnis gehören die benötigten Schritte, eine Aufgabe mit Bewertungsmaßstab und eine typische falsche Begründung, die dabei auffallen muss. Den Weg im Coach-Chat prüfen wir automatisiert mit Pause und Wiedereinstieg sowie mit AutoPilot an und aus. Ein veränderter Fall ohne vorgegebene Lösung zeigt, welche Idee die Person selbst anwenden kann. Formale Prüfung, Fachreview, tatsächliche Erprobung und Aussagen über die Lernwirkung sind getrennt zu dokumentieren.
 
 ### Phasen 1 bis 5 · Vom geprüften Beispiel zur Einführung
 
@@ -178,7 +204,7 @@ Für jeden Fall vergleichen wir den heutigen und den vorgeschlagenen Weg anhand 
 4. Stochastik, Wellen und Quantenphysik mit `MM12` sowie `PM04`, `PM10`–`PM13`.
 5. Vertiefung und Synthese mit `MM13`, `MM14` und `PM14` sowie der abschließenden Gegenprobe in allen 16 Ländern.
 
-Der Entwurf braucht vor der ersten Lieferung noch einen Abgleich mit den Modulfolgen. Zum Beispiel verlangt `PM07` schon `PM03` und `PM09` schon `PM04`. Die benötigten Inhalte müssen dort bereits verfügbar sein oder früher bereitgestellt werden. Ob eine Lieferung technisch möglich ist und ob der Lernweg fachlich vollständig ist, prüfen wir getrennt.
+Vor jeder Übertragung gleichen wir die geplante Lieferfolge mit den fachlichen Voraussetzungen ab. Zum Beispiel verlangt `PM07` schon `PM03` und `PM09` schon `PM04`. Die benötigten Inhalte müssen dort bereits verfügbar sein oder früher bereitgestellt werden. Ob eine Lieferung technisch möglich ist und ob der Lernweg fachlich vollständig ist, prüfen wir getrennt.
 
 <a id="physik"></a>
 

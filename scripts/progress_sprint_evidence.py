@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Two content checks for the first sprint. Read only the same main revision as the product tree."""
+
+import json
+
+from learning_flow_progress import FROZEN, GYM, W1, check_physics
+from progress_products import walk
+
+UNITS = f"{GYM}/quality/learning-units"
+PILOTS = f"{UNITS}/math-physics-learning-flow-20261212-pilot-exams-v1"
+SLIT = f"{UNITS}/math-physics-single-slit-232-20261212-v1"
+EXAMS = {"1659e056": "Fadenpendel", "82feb329": "Induktion", "7e2017d0": "Polarisation",
+         "11c964ff": "Motor und Transformator", "e1abfda1": "Einzelspalt"}
+MATERIAL = f"{GYM}/materials/mathematik/he-q4-complex-numbers.json"
+UNIT = "he-upper-4-q4-3-forms-arithmetic-equations"
+CATALOG = f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_"
+# A different prompt or rubric needs another content review before it counts for this sprint.
+QUESTION = "Kannst du aus eins die Zahl minus eins machen, indem du zweimal mit derselben Zahl multiplizierst?"
+RUBRIC = ("Ohne den Kernnachweis oder bei einer ausdrücklich aufrechterhaltenen Fehlvorstellung "
+          "dazu erhält dieser Teil 0 BE.")
+
+
+def opening(view, material, goal):
+    def sections(nodes):
+        for item in nodes:
+            if item.get("id") == UNIT:
+                yield item.get("children", [])
+            yield from sections(item.get("children", []))
+
+    unit = material.get("unit", {})
+    identifier = unit.get("orientationGoalId")
+    text = material.get("intro", {}).get("de", {})
+    placements = list(sections(view.get("rootNodes", [])))
+    return bool(identifier and goal.get("id") == identifier and goal.get("semanticKind") == "orientation"
+                and unit.get("compositionNodeId") == UNIT and view.get("viewId") in unit.get("viewIds", [])
+                and text.get("question") == QUESTION and text.get("promise") and len(placements) == 1 and placements[0]
+                and placements[0][0].get("kind") == "goalEntry" and placements[0][0].get("goalId") == identifier
+                and sum(item.get("goalId") == identifier for item in placements[0]) == 1)
+
+
+def needs_every_part(scoring):
+    """Every part withholds credit for a persistent misconception. Can the other points offset it?"""
+    points = [step["points"] for step in scoring.get("steps", [])]
+    return (len(points) > 1 and sum(points) == scoring.get("maxPoints")
+            and all(RUBRIC in step.get("description", "") for step in scoring["steps"])
+            and sum(points) - min(points) < scoring.get("passingPoints", 0) <= sum(points))
+
+
+def evidence(read):
+    def document(path):
+        return json.loads(read(path) or b"{}")
+
+    material = document(MATERIAL)
+    if material and MATERIAL.removeprefix("curricula/") not in document("curricula/unit-learning-materials.json").get("materials", []):
+        material = {}
+    identifier = material.get("unit", {}).get("orientationGoalId")
+    goal = next((g for g in document(CATALOG + "MATHEMATIK.de.json")["goals"]
+                 if g["id"] == identifier), {}) if identifier else {}
+    entries = []
+    for course in ("gk", "lk"):
+        for suffix, label in [(course, "beide Stufen"), (course + "-g8", "G8"), (course + "-g9", "G9"),
+                              ("sekii-" + course, "Oberstufe")]:
+            path = f"{GYM}/composition-views/mathematik/de-he-{suffix}.view.json"
+            passed = bool(goal) and opening(document(path), material, goal)
+            entries.append((course.upper() + " · " + label, passed, path))
+
+    verified, goals = set(), {}
+    for folder in (PILOTS, SLIT):
+        path = folder + "/tasks/task-correction.successor.actual.json"
+        raw = read(path)
+        if not raw or not read(folder + "/README.md"):
+            continue
+        if not goals:
+            goals = {g["id"]: g for g in document(CATALOG + "PHYSIK.de.json")["goals"]}
+        frozen = dict(document(FROZEN).get("scoredPhysicsPayloads", []))
+        current = check_physics(raw, path, document(W1), goals, frozen)
+        for key, item in goals.items():
+            if key[:8] in current and needs_every_part(item.get("examData", {}).get("scoring", {})):
+                verified.add(key[:8])
+    tasks = [(label, code in verified, (SLIT if code == "e1abfda1" else PILOTS) + "/README.md")
+             for code, label in EXAMS.items()]
+    return [("1.2.Q4", "complex_entry", "Kursansichten mit Einstieg", entries),
+            ("2.1", "physics_reasoning", "Aufgaben mit erforderlicher Begründung", tasks)]
+
+
+def attach_checks(history, objects):
+    """Keep these observations separate from forecasts, unit completion and M8 credit."""
+    for point in history:
+        sha = point["sha"]
+        by_id = {n["id"]: n for n in walk(point["root"])}
+        for key, kind, label, cases in evidence(lambda path: objects.read(f"{sha}:{path}")):
+            if key not in by_id:
+                continue
+            done = sum(ok for _, ok, _ in cases)
+            details = [{"label": title, "passed": ok,
+                        "url": f"https://github.com/enpasos/skillpilot/blob/{sha}/{path}" if ok else None}
+                       for title, ok, path in cases]
+            by_id[key].setdefault("checks", []).append({
+                "kind": kind, "label": label, "group": "proof", "criteria": details,
+                "done": done, "total": len(cases), "open": len(cases) - done,
+            })
