@@ -20,7 +20,9 @@ Die zehn Plätze in Jahrgang 8 und zwölf Plätze in Jahrgang 10 liegen in **15 
 
 ## Was sich auf den Lernkarten ändert
 
-Der [Vergleich der 350 Kurskonfigurationen](boards.actual.json) umfasst 35.825 Karten einschließlich der verschachtelten Einheiten. Die Zahl der Rückpfeile sinkt von 821 auf 763. Die 374 Diagnosehinweise bleiben unverändert. In jeder Konfiguration prüft der [Vergleich](../math-physics-learning-flow-20261212-phase1-v1/compare-boards.mts) die vollständige Ausgabe einschließlich der verbliebenen Pfeile und ihrer Belege. Entfallen darf nur ein Pfeil, der genau eine der beiden geprüften Beziehungen ausdrückt.
+Der [Vergleich der 350 Kurskonfigurationen](boards.actual.json) umfasst 35.831 Teilansichten einschließlich der verschachtelten Einheiten. Die Zahl der Rückpfeile sinkt von 821 auf 763. Die 374 Diagnosehinweise bleiben unverändert. In jeder Konfiguration prüft der [Vergleich](../math-physics-learning-flow-20261212-phase1-v1/compare-boards.mts) die vollständige Ausgabe einschließlich der verbliebenen Pfeile und ihrer Belege. Entfallen darf nur ein Pfeil, der genau eine der beiden geprüften Beziehungen ausdrückt.
+
+**Kontrolle der Zählung in Bayern.** Der [vorige Vergleich](../math-physics-learning-flow-20261212-tables-v1/boards.actual.json) hat bei bayerischen Mathematiksichten den Kurs ein zweites Mal gefiltert. Das Backend übernimmt dort die Auswahl der Sicht. Mit derselben Regel wie im Backend zählen wir in 19 bayerischen Kurskombinationen 2.422 statt 2.416 Teilansichten. In zwei Grundkurssichten und ihren vier Kombinationen mit Physik kommt jeweils ein Abschnitt hinzu. Die 43 Rückpfeile und 35 weiteren Hinweise in Bayern bleiben gleich. Die 58 entfallenen Rückpfeile in der Tabelle gehen vollständig auf die geänderten Lernorte zurück.
 
 | Vorbereitung | Einzelfächer | Kombinationen mit Physik | Entfallene Rückpfeile |
 | --- | ---: | ---: | ---: |

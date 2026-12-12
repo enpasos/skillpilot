@@ -34,7 +34,10 @@ const base = conductorReview ? 'a9439a9179bc7200043dd5bece05bbf3a358932f'
 const root = 'curricula/DE/Gymnasium/'
 type Offering = { doc: SkillLandscape; view: CompositionView }
 
-function project(sources: LandscapeEntry[], selected: Offering[]) {
+// Older receipts used the view's course a second time for Bavarian Mathematics.
+// The authored view has already selected it. Replay the old projection only to verify that boundary.
+const useCourseRule = representationReview || conductorReview
+function project(sources: LandscapeEntry[], selected: Offering[], current: boolean) {
   const index = new Map(sources.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
   const roots = new Map(sources.map(entry =>
     [entry.meta.landscapeId, entry.goals.find(goal => goal.tags?.includes('root'))!.id]))
@@ -42,9 +45,10 @@ function project(sources: LandscapeEntry[], selected: Offering[]) {
   const excluded = new Set<string>()
   for (const { view, doc } of selected) {
     const { courseProfile, jurisdiction, durationModel } = view.scope
-    const filters = [courseProfile, jurisdiction, durationModel].filter((s): s is string => !!s)
+    const course = courseOfTaskRule(doc, courseProfile, jurisdiction)
+    const filters = [current ? course : courseProfile, jurisdiction, durationModel].filter((s): s is string => !!s)
     const goals = sources.find(entry => entry.meta.landscapeId === doc.landscapeId)!.goals
-    for (const id of tasksOutsideCourse(goals, courseOfTaskRule(doc, courseProfile, jurisdiction))) excluded.add(id)
+    for (const id of tasksOutsideCourse(goals, course)) excluded.add(id)
     const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, index, roots)
     for (const id of targetGoalIds) {
       const goal = index.get(id)
@@ -104,6 +108,7 @@ function project(sources: LandscapeEntry[], selected: Offering[]) {
     backwards, diagnostics: fixture.findings }
 }
 
+const previousReadings = new Map<string, ReturnType<typeof project>>()
 function measure(commit?: string) {
   function read<T>(path: string): T {
     return JSON.parse(commit ? execFileSync('git', ['show', commit + ':' + path],
@@ -124,12 +129,19 @@ function measure(commit?: string) {
   const chemistry = read<SkillLandscape>(root + 'canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json')
   const sources = prepareLandscapeEntries([...groups.map(group => structuredClone(group.doc)), chemistry])
   assert.deepEqual(groups.map(group => group.offerings.length), [100, 90])
-  const result = groups.flatMap(group => group.offerings.map(item => project(sources, [item])))
+  function readOffering(selected: Offering[]) {
+    const row = project(sources, selected, useCourseRule)
+    if (representationReview && commit && row.jurisdiction === 'DE-BY') {
+      previousReadings.set(row.view, project(sources, selected, false))
+    }
+    return row
+  }
+  const result = groups.flatMap(group => group.offerings.map(item => readOffering([item])))
   for (const math of groups[0].offerings) for (const physics of groups[1].offerings) {
     if (math.view.scope.jurisdiction === physics.view.scope.jurisdiction
       && math.view.scope.stage === physics.view.scope.stage
       && math.view.scope.durationModel === physics.view.scope.durationModel) {
-      result.push(project(sources, [math, physics]))
+      result.push(readOffering([math, physics]))
     }
   }
   return result
@@ -213,7 +225,18 @@ if (tableReview) {
   }
 }
 if (representationReview) {
-  assert.deepEqual(result.before, JSON.parse(readFileSync(tableEvidence, 'utf8')).after)
+  const historical = before.map(row => previousReadings.get(row.view) ?? row)
+  assert.deepEqual(totals(historical), JSON.parse(readFileSync(tableEvidence, 'utf8')).after)
+  const restored = before.flatMap((row, i) => {
+    const original = historical[i]
+    const added = row.boards.filter(id => !original.boards.includes(id))
+    assert.deepEqual(row, { ...original, boards: [...original.boards, ...added].sort() }, row.view)
+    return added.map(board => ({ view: row.view, board }))
+  })
+  assert.equal(restored.length, 6)
+  assert.equal(new Set(restored.map(row => row.view)).size, 6)
+  assert(restored.every(row => /^de-by-gym-(sekii-)?math-gk(\||$)/.test(row.view)))
+  console.log('Additional sections with the Bavarian course rule', restored)
   assert.equal(diff.length, 40)
   assert.equal(diff.filter(row => !row.view.includes('|')).length, 15)
   const expected = new Map([
