@@ -12,7 +12,7 @@ Nicht identisch mit dem daraus abgeleiteten Skill-Graphen. Im Qualitäts-Dashboa
 
 *EN: Skill graph* — siehe [Graph-Definition](repo:docs/concept/skill-graph/graph-definition.md)
 
-Das versionierte, maschinenlesbare **operative Modell**, das aus einem Curriculum abgeleitet wird: Lernziele, verbunden über `contains` und `requires`, zusammen mit ihrer Semantik, ihren Gültigkeitsbedingungen und der Frontier-Logik. Den Skill-Graphen baut, validiert und navigiert SkillPilot; das Curriculum bleibt die übergeordnete normative Quelle.
+Ein maschinenlesbares, versioniertes Modell eines Curriculums. `contains` beschreibt, welche Inhalte zusammengehören. `requires` verbindet ein Ziel mit dem dafür nötigen Vorwissen. `after` ordnet Geschwistereinheiten. Aus dem Graphen und dem Lernstand ermittelt SkillPilot, welche Ziele im aktuellen Fokus erreichbar sind.
 
 ### Skill-Landschaft {unnumbered=true}
 
@@ -26,7 +26,7 @@ Eine abgegrenzte, veröffentlichte Instanz eines Skill-Graphen: eine nach Fach u
 
 *EN: Canonical landscape* — siehe [Canonical Gymnasium Rollout Policy](repo:docs/concept/skill-graph/canonical-gymnasium-rollout.md)
 
-Eine Skill-Landschaft, die einmalig für eine gesamte Schulform gepflegt und von allen Bundesländern gemeinsam genutzt wird, statt je Land einen eigenen Graphen zu duplizieren. Länderspezifische Unterschiede werden über Gültigkeit (`applicability`) und Kompositionssichten ausgedrückt, nicht durch Kopieren von Zielen.
+Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
 
 ### Wurzelcurriculum und Curriculum-Manifest {unnumbered=true}
 
@@ -106,9 +106,9 @@ Vorfahren- und Nachfahrenbeziehungen ergeben sich über Pfade aus einer oder meh
 
 *EN: `requires`* — siehe [Graph-Definition](repo:docs/concept/skill-graph/graph-definition.md)
 
-Die modellierte Voraussetzungsrelation $R$: $(g, p)$ bedeutet, dass Lernziel $g$ die Voraussetzung $p$ unmittelbar benötigt. Der Pfeil zeigt vom abhängigen Ziel zur Voraussetzung; $p$ muss sitzen, bevor $g$ bearbeitet wird. Die Relation muss azyklisch sein. Im verbindlichen Zielzustand verlaufen sämtliche modellierten `requires`-Kanten zwischen **atomaren** Zielen ($R \subseteq A \times A$), und keine `requires`-Kante zeigt auf ein Prüfungsziel; bestehende Voraussetzungen auf Clustern werden während der Migration über `contains`-Vererbung und atomare Expansion ausgewertet.
+`g requires p` bedeutet, dass die lernende Person für einen konkreten Schritt an $g$ das Vorwissen $p$ braucht. Der Pfeil zeigt vom Ziel zur Voraussetzung. Wer etwa in Physik die mittlere Geschwindigkeit aus Strecke und Zeit berechnet, muss einen Quotienten bilden können. Die Frontier berücksichtigt diesen Bedarf nach den Regeln des gewählten Modus. Eine Prüfung lässt sich auch direkt versuchen.
 
-Sowohl `contains` als auch `requires` speichern direkte Kanten; abgeleitete Beziehungen werden berechnet und nicht als zusätzliche Kantenarten modelliert.
+Im Zielmodell verbinden die Kanten der kreisfreien Relation $R$ ausschließlich atomare Ziele. Prüfungen stehen am Ende eines Lernwegs. Führt bereits ein anderer Voraussetzungspfad von $g$ zu $p$, entfällt die direkte Kante (G17). Was eine Prüfung tatsächlich nachweist, ergibt sich aus Aufgabe, Lösung und Bewertungsraster.
 
 ### Vererbte Voraussetzungen {unnumbered=true}
 
@@ -132,7 +132,7 @@ Ziele, die über eine oder mehrere Kanten der jeweiligen Voraussetzungsrelation 
 
 *EN: Weight* — siehe [Graph-Definition](repo:docs/concept/skill-graph/graph-definition.md) und [AGENTS.md](repo:AGENTS.md)
 
-Eine strikt positive Zahl für den Anteil eines Lernziels am Fortschritt. Konvention in den kanonischen Landschaften: Atomare Ziele tragen `weight = 1`, Cluster die Anzahl ihrer *eindeutigen* atomaren Nachfahren, sodass mehrfach eingehängte Ziele nur einfach zählen.
+Ein positives Gewicht bestimmt den Anteil eines Ziels am Fortschritt. Bei der Berechnung für ein Fach oder einen Cluster zählt jedes atomare Ziel einmal, auch wenn mehrere Pfade zu ihm führen.
 
 ### Lernziel-ID und `shortKey` {unnumbered=true}
 
@@ -144,16 +144,16 @@ Eine strikt positive Zahl für den Anteil eines Lernziels am Fortschritt. Konven
 
 *EN: Graph validity* — siehe [Graph-Definition](repo:docs/concept/skill-graph/graph-definition.md)
 
-Ein Graph ist gültig genau dann, wenn alle IDs eindeutig sind, `contains`, `requires` und die effektive atomare Voraussetzungsrelation azyklisch sind und beide Minimalitätsregeln gelten:
+Zur Prüfung gehören eindeutige und auflösbare Ziel-IDs sowie die Zyklenfreiheit von `contains`, `requires` und den effektiven atomaren Voraussetzungen. Für die Voraussetzungskanten gelten zwei Regeln.
 
-- **Lokale Minimalität:** Eine bereits von einem `contains`-Vorfahren geerbte Voraussetzung darf am Kindknoten nicht erneut notiert werden.
-- **Transitive Minimalität:** Eine Kante darf nicht gesetzt sein, wenn dieselbe Voraussetzung bereits über andere effektive Voraussetzungspfade folgt.
+- **Lokale Minimalität** schließt direkte Einträge aus, die das Ziel bereits von einem Vorfahren erbt.
+- **Transitive Minimalität** schließt eine direkte Kante aus, wenn die Voraussetzung bereits über einen anderen Pfad folgt.
 
 ### Motivationsanker {unnumbered=true}
 
 *EN: Motivation anchor* — siehe [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-Ein atomares Orientierungsziel, das eine didaktische Route eröffnet und die Sinnfrage eines Fachs oder Themenbereichs aufschließt, etwa `Warum Physik? – Weltverständnis & Zukunft`. Routenprüfungen messen die Rückanbindung an solche Anker.
+Ein Orientierungsziel eröffnet ein Fach, einen Kurs oder eine Einheit. Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
 
 ### Terminales Autonomieziel {unnumbered=true}
 
@@ -171,19 +171,25 @@ Die Eigenschaft, dass jedes routenrelevante atomare Lernziel auf mindestens eine
 
 *EN: Plan unit* — siehe [Lerneinheiten](repo:docs/concept/skill-graph/learning-units.md) und [Sichtenprojektion](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Erklärte Einheit im gemeinsamen Plan eines Landes und Dauermodells über die gewählten Fächer (`SekI`, `SekII` mit `SekII after SekI`, darunter Jahrgänge bzw. `E` und `Q1`–`Q4`); ordnet den Lernweg nach E1–E4, erzeugt keine neue Kompetenz und erkennt selbst nichts implizit an.
+Eine Planeinheit ordnet den Stoff im gemeinsamen Plan eines Landes und Dauermodells. Beispiele sind ein Jahrgang oder ein Halbjahr wie Q1. Planeinheiten können mehrere Fächer umfassen. Ihre Reihenfolge folgt E1–E4. Die Einordnung allein begründet keine Anerkennung.
 
 ### Fachliche Einheit {unnumbered=true}
 
 *EN: Subject unit* — siehe [Lerneinheiten](repo:docs/concept/skill-graph/learning-units.md)
 
-Erklärter Cluster der kanonischen Fachlandschaft mit Lernversprechen und Revision; gilt in allen Bundesländern (fachliche Blatteinheiten liegen in allen 16 Ländern ungeteilt in einer Planeinheit). Im geltenden Anerkennungskonzept belegt eine **Einheit mit Prüfungen** mit eigenen Prüfungen und gültigen vollständigen `coverageReviews` die selbstständige Anwendung ihrer eigenen Inhaltsziele nach R1–R5. Der noch unentschiedene Vorschlag vom 19. November trennt davon ein repräsentatives Urteil über die Einheit und eine gesondert begründete Planungsfreigabe ganzer Atome.
+Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
+
+### Lernversprechen {unnumbered=true}
+
+*EN: Learning promise* — siehe [Lerneinheiten](repo:docs/concept/skill-graph/learning-units.md)
+
+Das Lernversprechen (`promise`, `promiseEn`) nennt die neue Idee und was die Lernenden damit selbstständig tun können. Zum Beispiel „Du kannst mit dem Skalarprodukt bestimmen und erklären, wie weit dich ein schräger Weg nach Osten führt.“ Im Entwurf bezeichnet **Kern** die gemeinsame Leistung, **Erweiterung** eine zusätzliche Leistung für einen bestimmten Kurs. Die Kernaufgaben müssen sich mit dem vorgesehenen Vorwissen auch ohne die Erweiterung lösen lassen.
 
 ### `after` {unnumbered=true}
 
 *EN: `after`* — siehe [Einheitsordnung](repo:docs/concept/skill-graph/learning-unit-progression.md)
 
-Erklärte Reihenfolge zwischen Geschwistereinheiten derselben Elterneinheit: Die vorausgehende Einheit ist im vorgesehenen Lernfluss vollständig erledigt, bevor die nachfolgende beginnt. `after` vererbt Reihenfolge statt Bedarf, erzeugt keine technische Zugangssperre, schreibt keine Mastery und erweitert keinen Wissenskontext.
+`U after V` heißt, dass im vorgesehenen Lernfluss die Ziele von V vor denen von U kommen. Das gilt zwischen Geschwistereinheiten, auch auf der obersten Ebene. Liegen zwei Einheiten in verschiedenen Modulen, ordnet man die entsprechenden Geschwister unter ihrem nächsten gemeinsamen Vorfahren. `after` lässt die Frontier, den Lernumfang, den Wissenskontext und die Beherrschung unverändert.
 
 ### Rückgriff {unnumbered=true}
 
@@ -195,19 +201,19 @@ Ein Ziel einer früheren Einheit oder Planeinheit setzt direkt oder transitiv ei
 
 *EN: Preparation* — siehe [Kontext und Sichten](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-Ein notwendiges Atom außerhalb der im Landesplan geführten Ausgangsziele erhält im geschlossenen persönlichen Umfang $L$ deterministisch einen abgeleiteten Lernplatz am **frühesten tatsächlichen Bedarf**. Eine didaktisch begründete frühere Vorbereitung eines geführten Ziels bleibt ausdrücklich gekennzeichnet (`reviewedPreparation`), ohne die amtliche Quellenzuordnung zu überschreiben.
+Ein Lernziel kann als Vorbereitung nötig sein, auch wenn es in der gewählten Sicht kein reguläres Ziel ist. Im Zielmodell erhält es seinen Lernplatz beim frühesten tatsächlichen Bedarf. Soll ein reguläres Ziel schon vor der amtlich belegten Stelle vorbereitet werden, hält `reviewedPreparation` die begründete Vorverlegung fest. Die Quellenzuordnung bleibt bestehen.
 
 ### Zusatzbedarf {unnumbered=true}
 
 *EN: Additional demand* — siehe [Kontext und Sichten](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-Notwendige Voraussetzungsatome in $L$ außerhalb der gewählten fachlichen Ausgangsziele $S$. Nur diese tatsächlich benötigten Atome werden ergänzt, unabhängig vom aktuellen Mastery-Stand; eine Anzeige nach Einheiten zieht niemals unbenötigte Geschwister einer fremden Einheit mit.
+Der Zusatzbedarf umfasst alle notwendigen Voraussetzungen außerhalb der gewählten Ausgangsziele, also $L \setminus S$. Braucht ein Physikziel eine einzelne mathematische Fertigkeit, zählen diese Fertigkeit und ihre Voraussetzungen. Die übrigen Ziele der Mathematikeinheit kommen nur hinzu, wenn sie selbst benötigt werden. Bereits erworbene Fähigkeiten bleiben Teil der Lernbasis.
 
 ### Geführt in / steht in {unnumbered=true}
 
 *EN: Carried in / placed in* — siehe [Kontext und Sichten](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-*Geführt in* bezeichnet die amtlich belegte curriculare Quellenzuordnung (`officialSource`); *steht in* bezeichnet den didaktischen Lernplatz in einer Planeinheit. Frühere Vorbereitung oder eine vorläufige kanonische Standardmarke erzeugt keinen Landesbeleg und schreibt kein Lernergebnis.
+*Geführt in* nennt die amtlich belegte Stelle im Lehrplan (`officialSource`). *Steht in* nennt den Lernplatz im Plan. Dasselbe Ziel kann für zwei Schulstufen belegt sein und im gemeinsamen Lernweg einen einzigen Platz haben.
 
 ### Standardzuordnung {unnumbered=true}
 
@@ -219,4 +225,4 @@ Ausdrücklich als vorläufig gekennzeichnete didaktische Einordnung (`canonicalD
 
 *EN: Assessment gap* — siehe [Prüfungsnachweise und Anerkennungsvertrag](repo:docs/concept/skill-graph/assessment-gated-completion.md)
 
-Nach dem geltenden Anerkennungsvertrag bleibt ein eigenes Inhaltsziel einer Einheit mit Prüfungen ohne geeignete geprüfte Aufgaben- und Rasterabdeckung ein nicht bestandener Befund (R1/R2). Die Reparatur liefert eine tragfähige Prüfung samt unabhängigem Review, niemals fiktive Voraussetzungen oder gelockerte Qualitätsgates. Der Vorschlag vom 19. November hebt keinen solchen Befund auf und stuft kein Gate um.
+Für eines der eigenen Inhaltsziele einer Einheit fehlt der im Prüfungsvertrag verlangte Nachweis. Das kann etwa passieren, wenn die Lernenden die Prüfung auch ohne Anwendung dieser Kompetenz bestehen können. Die Korrektur erfordert eine geeignete Aufgabe mit Lösung, Bewertungsraster und unabhängigem fachlichem Review (R1 und R2).

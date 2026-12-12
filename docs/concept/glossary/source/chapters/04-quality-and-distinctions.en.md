@@ -10,7 +10,7 @@ A subject specialist taking responsibility for the practical trial of a curricul
 
 *DE: Vier-Stufen-Champion-Modell* — see [Four-Level Champion Model](repo:docs/qa-ci/four-level-champion-model.md)
 
-The QA cascade separating machine verification from human trials: `1a` the automated CI pipeline (active today), `1b` static AI review agent and `1c` dynamic AI agent, and `2` independent human Champion trials.
+The four levels distinguish automated CI checks (`1a`), static AI review of materials (`1b`), AI trials of the learning workflow (`1c`) and independent human trials (`2`).
 
 ### QA scope {unnumbered=true}
 
@@ -22,7 +22,7 @@ An explicitly configured check profile covering one learner-facing curriculum se
 
 *DE: CQR-Regel* — see [Curriculum Quality](repo:docs/qa-ci/curriculum-quality-maturity-and-routes.md)
 
-A *Curriculum-Quality-Review* rule with a stable ID evaluated by the quality dashboard, for example `CQR-003` for bidirectional jurisdiction coverage or `CQR-101` for closed routes. CQR rules judge curriculum content quality.
+A curriculum quality rule with a stable dashboard ID. `CQR-001` checks, among other things, that `requires` links atomic goals and is transitively minimal. `CQR-101` checks whether the relevant goals lie on paths from an opening to independent application.
 
 ### GVR rule {unnumbered=true}
 
@@ -34,9 +34,9 @@ A *Graph-Validation-Rollout* rule with a stable ID enforced by the CI validator,
 
 *DE: Reifegrad* — see [Curriculum Quality](repo:docs/qa-ci/curriculum-quality-maturity-and-routes.md) and [Quality and Human-Trial Concept](repo:docs/concept/curriculum-quality-and-human-trial.md)
 
-A cumulative, conservative rating (`M0`–`M7`) bound to an explicitly named scope and content revision. A single QA scope reaches at most `M3`; a curriculum can reach `M0` through `M7`. `M5` marks core automated readiness (sources captured, jurisdiction views proven bidirectionally, mandatory QA scopes route- and exam-complete). `M6` adds the reviewed memory layer; `M7` is the fully completed machine QA level across all five per-goal gates (`D` descriptions, `P` understanding profiles, `A` atomicity, `M` memory, `V` visualizations).
+A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
 
-Human trials by Curriculum Champions are reported as a separate attribute (not `M8`); `M7` alone does not certify human approval or classroom effectiveness.
+`M7` reports the status of machine quality assurance. Practical trials by Curriculum Champions are documented separately. Whether learners make greater progress is a further question that requires evidence of effectiveness.
 
 ### Semantic atomicity {unnumbered=true}
 
@@ -55,33 +55,34 @@ A report, status snapshot, or documentation output produced by a script and carr
 ## Distinctions that are easy to get wrong {#sec:key-distinctions}
 
 :::table{longtable=true cols="5.4cm,X"}
-| These are not the same | Why it matters |
+| Terms | Why the distinction matters |
 | --- | --- |
-| `contains` vs `requires` | Containment bundles content hierarchically; `requires` sequences prerequisites. Only `requires` drives the frontier. |
+| `contains` and `requires` | `contains` groups content. `requires` identifies prior knowledge needed for a specific step. |
 | `contains` vs `goalPlacement` | Content composition vs program membership. A placement never re-parents the content tree. |
-| `requires` vs effective prerequisites | `requires` records direct edges; effective prerequisites also include prerequisites inherited from ancestors during migration. |
+| `requires` and `after` | A prerequisite can extend the learning basis. Ordering siblings leaves it unchanged. |
+| Preparation and assessment coverage | A prerequisite path describes what learners need. Reviewing the task, solution and rubric establishes whether passing requires them to use it. |
 | Atomic goal vs cluster goal | Mastery, frontier, and coverage counts are defined on atomic goals; clusters only aggregate. |
 | Structural vs semantic atomicity | A leaf node without `contains` children can still bundle multiple competences. |
 | `applicability` vs `projectionRole` | `applicability` decides *whether* a goal is visible in a scope; `projectionRole` decides whether it is a `target` or `prerequisiteOnly`. |
 | `applicability` vs node type | `applicability` is contextual view metadata, not a fourth learning mode. |
 | Entry scope vs personal curriculum | Entry scope narrows a query; the personal curriculum is the learner's durably committed scope. |
 | Learning scope vs focus | Scope defines what is relevant overall; focus selects the active working corridor. |
-| Frontier vs recommendation | The frontier is computed mathematically from graph and mastery; selection strategy and autopilot only order within it. |
+| Frontier, recommendation and AutoPilot | The frontier identifies eligible goals. The selection strategy ranks them. AutoPilot determines who chooses. |
 | Optimistic vs strict mode | Same candidate goals, different prerequisite reach — strict mode is a diagnostic, not a stricter curriculum. |
-| SRS practice vs verified recall | Practice schedules review intervals; only the unaided coach recall check closes a memorization goal. |
+| Card practice and verified recall | Practice updates the review schedule. Unaided recall provides evidence of performance. |
 | SkillPilot ID vs learning session | Permanent backend-only pseudonymous identity vs fresh 24-hour key sent to the provider integration. |
 | OAuth binding vs learning session | OAuth authenticates the app/integration; the learning session selects the learner context. |
 | `phase` vs program unit | `phase` is compatibility metadata; only an explicit program unit forms a structural node. |
-| Learning unit vs personalization level | A recursively composed educational whole with derived completion vs one of the four scope/state layers. |
+| Subject unit and plan unit | A shared learning promise connects the goals in a subject unit. A plan unit places them in the teaching sequence. |
 | Learning unit vs goal difficulty | A unit of acquisition and completion vs the demand level of one goal (`level`). |
-| Unit completion vs goal availability | Fulfilled child and own obligations vs prerequisites for starting work; the target model has no technical whole-unit locks, and `after` orders without demand or mastery. |
-| Unit vs unit with assessments | Every unit obeys E1–E4 and orders via `after`; under the applicable recognition concept, implicit individual recognition is bound to an own valid assessment contract, R1–R5 and complete current `coverageReviews`. |
+| Unit completion and goal availability | Completion follows from meeting the obligations. The frontier determines which goals are within reach next. |
+| Unit and unit with assessments | E1–E4 concern structure and sequence. Recognition requires a valid assessment contract under R1–R5 with complete, current `coverageReviews`. |
 | Unit qualification vs individual result | In the proposal of 19 November, representative performance can demonstrate a unit while individually unassessed details remain open. Required evidence and individual exams actually taken remain visible. |
 | Planning release vs mastery | Proposed release concerns reviewed whole content goals owned by the passed unit for subsequent planning. It writes neither individual mastery nor new period events; the product decision remains pending. |
 | Carried in vs placed in | Evidenced official source assignment (`officialSource`) vs didactic learning placement inside a plan unit (including justified preparation and derived earliest need in $L$). |
 | Goal tree vs learner map | Full tree including non-unit subject clusters vs `contains`-contracted view showing only units and atomic goals with aggregated child arrows. |
 | QA scope vs learning route | A QA scope is a registered check profile, not a single path walked by a learner. |
-| CQR vs GVR rules | Content quality review vs structural graph validation. |
+| CQR and GVR rules | CQR rules assess curriculum quality, including graph structure. GVR rules check individual graph properties. |
 | Curriculum vs skill graph | Normative external document vs versioned operative graph model derived from it. |
 | Skill graph vs skill landscape | Formal model and semantics vs one delimited, published subject instance with `landscapeId`, Champion, and maturity level. |
 :::

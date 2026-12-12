@@ -12,7 +12,7 @@ Not the same as the skill graph derived from it. In the quality dashboard, "Curr
 
 *DE: Skill-Graph* — see [Graph Definition](repo:docs/concept/skill-graph/graph-definition.md)
 
-The versioned, machine-readable **operative model** derived from a curriculum: goals connected by `contains` and `requires`, together with their semantics, validity conditions, and frontier logic. The skill graph is what SkillPilot builds, validates, and navigates; the curriculum stays the normative source above it.
+A versioned, machine-readable model of a curriculum. `contains` groups related content. `requires` links a goal to the prior knowledge it needs. `after` orders sibling units. SkillPilot uses the graph and the learner’s progress to determine which goals are within reach in the current focus.
 
 ### Skill landscape {unnumbered=true}
 
@@ -26,7 +26,7 @@ Use *skill graph* when the point is the model, *skill landscape* when the point 
 
 *DE: kanonische Landschaft* — see [Canonical Gymnasium Rollout Policy](repo:docs/concept/skill-graph/canonical-gymnasium-rollout.md)
 
-A skill landscape maintained once for a whole school type and reused by all jurisdictions, instead of one separately authored landscape per state. Jurisdiction-specific differences are expressed through applicability and composition views, not by copying goals.
+SkillPilot maintains a shared catalog for each subject and school type. Different Länder may teach the same goal in different years or courses. Applicability metadata (`applicability`) and composition views express these differences. The goal ID stays the same.
 
 ### Root curriculum and curriculum manifest {unnumbered=true}
 
@@ -106,9 +106,9 @@ Ancestor/descendant relationships are derived through paths of one or more `cont
 
 *DE: setzt voraus* — see [Graph Definition](repo:docs/concept/skill-graph/graph-definition.md)
 
-The authored prerequisite relation $R$: $(g, p)$ means goal $g$ directly requires prerequisite $p$. Its arrow points from the dependent goal to its prerequisite; $p$ must be satisfied before $g$ is approached. It must be acyclic. Under the binding target state, all authored `requires` edges connect **atomic** goals ($R \subseteq A \times A$) and no `requires` edge points to an assessment goal; existing prerequisites on clusters are evaluated via `contains` inheritance and atomic expansion during migration.
+`g requires p` means that a specific step in $g$ calls for prior knowledge $p$. The arrow points from the goal to its prerequisite. For example, calculating average speed from distance and time requires the ability to form a quotient. The frontier takes these needs into account according to the selected mode. A learner may also attempt an assessment directly.
 
-Both `contains` and `requires` record direct relationships; derived relationships are computed rather than modeled as extra relation types.
+In the target model, the acyclic relation $R$ connects only atomic goals. Assessments are endpoints of the learning sequence. If another prerequisite path already connects $g$ to $p$, the direct edge is redundant (G17). The task, solution and scoring rubric determine what passing an assessment demonstrates.
 
 ### Inherited prerequisites {unnumbered=true}
 
@@ -132,7 +132,7 @@ Goals connected by one or more edges of the specified prerequisite relation, wri
 
 *DE: Gewicht* — see [Graph Definition](repo:docs/concept/skill-graph/graph-definition.md) and [AGENTS.md](repo:AGENTS.md)
 
-A strictly positive number expressing a goal's share in progress. Convention in the canonical landscapes: atomic goals carry `weight = 1`, clusters carry the number of their *unique* atomic descendants, so a goal reachable through several parents is counted once.
+A positive weight determines a goal’s contribution to progress. For a subject or cluster, each atomic goal counts once even if several paths lead to it.
 
 ### Goal ID and `shortKey` {unnumbered=true}
 
@@ -144,16 +144,16 @@ A strictly positive number expressing a goal's share in progress. Convention in 
 
 *DE: Graphgültigkeit* — see [Graph Definition](repo:docs/concept/skill-graph/graph-definition.md)
 
-A graph is valid iff IDs are unique, `contains`, `requires`, and the effective atomic prerequisite relation are acyclic, and both minimality rules hold:
+Validation checks that goal IDs are unique, references resolve and `contains`, `requires` and effective atomic prerequisites are acyclic. Two rules govern prerequisite edges.
 
-- **Local minimality:** a prerequisite already inherited from a `contains` ancestor must not be restated on the child node.
-- **Transitive minimality:** an edge must not be present if the same prerequisite already follows from other effective prerequisite paths.
+- **Local minimality** rules out restating a prerequisite that a goal already inherits from an ancestor.
+- **Transitive minimality** rules out a direct edge when another path already implies the same prerequisite.
 
 ### Motivation anchor {unnumbered=true}
 
 *DE: Motivationsanker* — see [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-An atomic orientation goal that opens a didactic route by answering "why this subject or topic?", for example `Warum Physik? – Weltverständnis & Zukunft`. Route checks measure connectivity back to such an anchor.
+An orientation goal opens a subject, course or unit. It uses a concrete question to show why the topic matters. All topic areas in the coach’s overview are part of what lies ahead. A learner’s curiosity can start the conversation without committing them to a direction. Route checks examine which goals connect to this opening.
 
 ### Terminal autonomy goal {unnumbered=true}
 
@@ -171,19 +171,25 @@ The property that every route-relevant atomic goal lies on at least one prerequi
 
 *DE: Planeinheit* — see [Learning Units](repo:docs/concept/skill-graph/learning-units.md) and [View Projection](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Declared unit in the shared plan of one Land and duration model across selected subjects (`SekI`, `SekII` with `SekII after SekI`, nesting years and `E`/`Q1`–`Q4`); orders the learning path under E1–E4, creates no new competency, and recognizes nothing implicitly on its own.
+A plan unit organizes content in the shared plan for a Land and a given program duration. Examples include a school year or a term such as Q1. Plan units can span subjects. Their order follows E1–E4. Placement alone confers no credit.
 
 ### Subject unit {unnumbered=true}
 
 *DE: Fachliche Einheit* — see [Learning Units](repo:docs/concept/skill-graph/learning-units.md)
 
-Declared cluster in the canonical subject landscape with a learning promise and revision; applies across all Bundesländer (leaf subject units stay whole inside one plan unit across all 16 Länder). Under the applicable recognition concept, a **unit with assessments**, own exams and valid complete `coverageReviews` demonstrates independent application of its own content goals under R1–R5. The undecided proposal of 19 November distinguishes this from a representative judgement about the unit and separately justified planning release for whole atoms.
+A subject unit groups goals around a question learners will be able to answer independently. A unit in the shared subject catalog holds together even when different Länder schedule it at different times. It may have goals of its own and child units. Its own goals are those that belong to none of its child units.
+
+### Learning promise {unnumbered=true}
+
+*DE: Lernversprechen* — see [Learning Units](repo:docs/concept/skill-graph/learning-units.md)
+
+The learning promise (`promise`, `promiseEn`) names the new idea and what learners will be able to do with it independently. For example, “You can use the dot product to work out how far east you travel along a diagonal path and explain your answer.” In unit design, the **core** is what all learners should achieve. An **extension** adds a skill for a particular course. Learners with the intended prior knowledge should be able to solve the core tasks without the extension.
 
 ### `after` {unnumbered=true}
 
 *DE: `after`* — see [Unit Ordering](repo:docs/concept/skill-graph/learning-unit-progression.md)
 
-Declared order between sibling units of the same parent unit: the preceding unit is done in the intended learning flow before the next unit begins. `after` inherits order rather than demand, imposes no technical access lock, writes no mastery, and expands no knowledge context.
+`U after V` puts the goals of V before those of U in the intended sequence. This applies to sibling units, including those at the top level. For units in separate modules, order the corresponding siblings under their nearest common ancestor. `after` leaves the frontier, learning scope, knowledge context and mastery unchanged.
 
 ### Backflow {unnumbered=true}
 
@@ -195,19 +201,19 @@ A goal in an earlier unit or plan unit requires, directly or transitively, a goa
 
 *DE: Vorbereitung* — see [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-A necessary atom outside a Land plan's carried seed targets receives a deterministic derived learning placement at **earliest actual need** inside the closed personal scope $L$. Justified earlier preparation of a carried target remains explicitly labeled (`reviewedPreparation`) without overwriting official source assignment.
+A learner may need a goal as preparation even when the selected view does not list it as a regular target. In the target model, its place in the sequence is where the learner first needs it. If a regular target needs to be introduced ahead of its official position, `reviewedPreparation` records the reason for the earlier placement. Its source assignment stays intact.
 
 ### Additional demand {unnumbered=true}
 
 *DE: Zusatzbedarf* — see [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-Necessary prerequisite atoms in $L$ outside the selected subject seed targets $S$. Only those genuinely needed atoms are added, independently of current mastery; displaying them by unit never pulls in unneeded siblings of an external unit.
+Additional demand comprises all necessary prerequisites outside the selected targets, $L \setminus S$. If a Physics goal calls for one Mathematics skill, that skill and its prerequisites count. Other goals in the Mathematics unit enter the scope only if needed. Skills already mastered remain part of the learning basis.
 
 ### Carried in / placed in {unnumbered=true}
 
 *DE: Geführt in / steht in* — see [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-*Carried in* means officially evidenced curricular source assignment (`officialSource`); *placed in* means didactic learning placement inside a plan unit. Earlier preparation or a provisional canonical phase marker creates neither Land source evidence nor learner results.
+*Carried in* identifies where the official curriculum lists a goal (`officialSource`). *Placed in* identifies where the learner encounters it in the plan. A goal can appear in the official curriculum for two stages and have a single place in the combined learning sequence.
 
 ### Default assignment {unnumbered=true}
 
@@ -219,4 +225,4 @@ Explicitly labeled provisional didactic assignment (`canonicalDefault`) derived 
 
 *DE: Prüfungslücke* — see [Assessment evidence and recognition contract](repo:docs/concept/skill-graph/assessment-gated-completion.md)
 
-Under the applicable recognition contract, an own content goal of a unit with assessments lacking suitable reviewed task and rubric coverage remains a failing finding (R1/R2). Repair supplies a sound assessment and independent review, never fictitious prerequisites or relaxed quality gates. The proposal of 19 November resolves no such finding and changes no gate status.
+A unit with its own assessment contract lacks the evidence required for one of its own content goals. For example, learners might be able to pass the assessment without using the skill. Closing the gap requires a suitable task, solution, scoring rubric and independent subject review (R1 and R2).

@@ -15,15 +15,15 @@
 ## 7. Verlässliche Kurspläne bei Curriculum-Updates
 
 !!! info "Stand und Geltungsrahmen"
-    Stand: 8. September 2026 — vom Product Owner angefordertes UX- und Umsetzungskonzept; die weitergehenden automatischen Ausführungsübergänge und Diagnosedaten sind noch nicht implementiert. Mit *Planersteller* ist die Lehrkraft bzw. betreuende Person gemeint, die Lernabschnitte und Termine festlegt. Aus diesem Konzept folgen weder ein automatisches Deployment noch Änderungen an veröffentlichten Coach-Verträgen.
+    Der Entwurf vom 8. September 2026 beschreibt, wie Lehrkräfte bei Änderungen des Curriculums ihre Planung fortführen sollen. Der nächste Abschnitt ordnet den heutigen Stand ein. Die anschließenden Anzeigen, automatischen Übergänge und Prüfungen sind als Zielbild zu lesen.
 
 <a id="sec-update-continuity-goal"></a>
 ### 7.1. Ziel und aktueller Befund
 
 Wer „Sek II Physik bis Ende September“ plant, soll diesen Plan nach einer redaktionellen oder fachlich gleichwertigen Überarbeitung einzelner Lernziele ohne technischen Reparaturschritt weiterverwenden können. Eine Lehrkraftentscheidung ist nur dann nötig, wenn sich der gewählte Kompetenzumfang, ein Termin oder eine didaktisch relevante Voraussetzung tatsächlich ändert. Der wichtigste Schutz liegt **vor** dem Curriculum-Update: Ein reguläres Update darf einen inhaltlich gültigen, laufenden Plan nicht unangekündigt unbrauchbar machen.
 
-- **Lokaler Lehrkraftplan:** Ein lokaler Korrektur-Fix verhindert inzwischen, dass ein einzelnes entfallenes Atom der historischen fachweiten Baseline sämtliche Abschnitte pauschal sperrt.
-- **Übernommener Schülerplan:** Die unabhängige persönliche Kopie ignoriert bereits bloße fachweite Fingerprint-Änderungen, kann aber bei entfallenen übernommenen Atom-IDs oder geänderter Voraussetzungssortierung weiterhin den Fachplan sperren; aufgeteilte Ziele benötigen eine fachlich geprüfte Übergangsregel (bloße Textähnlichkeit genügt nicht).
+- **Lokaler Entwurf.** Entfällt ein einzelnes Ziel aus der ursprünglichen Planungsbasis des Fachs, bleiben die übrigen Abschnitte im Entwurf bearbeitbar.
+- **Persönlicher Plan.** Beim Lesen gewöhnlicher Abschnitte lässt das Backend stillgelegte oder aus dem Lernumfang gefallene Ziele aus. Die gespeicherten Blöcke bleiben erhalten. Bleibt kein verwendbarer Abschnitt, erscheint der Plan als veraltet. Einheitenaufträge behalten ihre eigene Fassungsbindung. Aus der Ähnlichkeit zweier Zieltexte folgt keine Übertragung eines Nachweises.
 - **Diagnose- und Kommunikationsgrenze:** Die Fachübersicht muss lokalen Entwurf und wirksamen Schülerplan strikt trennen, und das Backend darf nicht verschiedene Konflikte pauschal unter `stale` / `personal-curriculum-changed` ausgeben, ohne dass eine Personalisierungsänderung belegt ist. Da Klassen lokal im Browser liegen, gibt es keinen zentralen Benachrichtigungskanal vor dem nächsten Schülerzugriff.
 
 <a id="sec-update-continuity-states"></a>
@@ -50,7 +50,7 @@ Rot bleibt einem nachgewiesenen Ausführungsproblem vorbehalten; bloße Versions
 <a id="sec-update-continuity-platform"></a>
 ### 7.3. Plattformpflichten bei Curriculum-Updates
 
-**Planungsentscheidung und abgeleitete Ausführung trennen:** Dauerhaft sind Kompetenzbereich, Geltung und Termine; die konkreten Atomlisten sind eine versionierte Ableitung, und eine Neuberechnung schreibt weder historische Baselines um noch erfindet sie Mastery.
+Eine Überarbeitung kann ein Ziel aufteilen oder mehrere Ziele zusammenführen. Wer aus Messwerten den Wachstumsfaktor bestimmt hat, hat damit noch keine Halbwertszeit berechnet. Deshalb braucht es zwei getrennte Prüfungen. Welche Ziele entsprechen dem vereinbarten Unterrichtsumfang? Welche davon deckt die frühere Leistung tatsächlich ab? Die Neuberechnung lässt die ursprüngliche Planungsbasis und die gespeicherten Ergebnisse unverändert.
 
 | Änderungstyp | Vorgesehener Umgang |
 | --- | --- |

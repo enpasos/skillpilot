@@ -17,26 +17,22 @@
 <a id="sec-plan-status-goals"></a>
 ### 4.1. Purpose and guiding principles
 
-SkillPilot uses a single shared learning-plan status across Cockpit, chat, and learner-facing planning to answer three questions:
-
-**What workload is scheduled for the current period? How does cumulative progress compare against the plan? What will the learner work on next?**
-
-Both the calculation and the wording live entirely in the backend. Cockpit, chat, and planning surfaces render the supplied statements verbatim — they neither recalculate the status locally nor invent competing assessments.
+How can someone meet today’s target and still be three goals behind? The daily target describes the work planned for today. The overall balance also takes earlier deadlines and work done ahead of schedule into account. Which goal the learner is working on is a separate question.
 
 !!! abstract "Core Principle"
-    One domain calculation, one authoritative wording, multiple output channels.
+    The backend calculates and phrases the status. The Cockpit, chat and planning views display the supplied wording unchanged.
 
-A typical status output reads:
+Here is how the status might look for two subjects.
 
 > Mathematics: Daily target reached · 3 learning goals behind Physics: No daily target today · 2 learning goals behind
 
-When transitioning into instruction, the active goal is announced separately:
+The active goal appears separately when teaching begins.
 
 > **Your active learning goal: Describe power functions with integer exponents**
 
 #### Simplicity as a design goal
 
-The design favors a clean, dependable contract for standard use cases over intricate special-case machinery. **That deliberate scope limit applies to feature breadth, never to the correctness of supported cases:** situations that cannot be evaluated reliably are named explicitly rather than masked behind estimates or heuristics. Existing plan structures, learner state, and sync boundaries are reused; this specification unifies distributed status logic into one shared backend component rather than introducing a new scheduling engine.
+The status uses saved plans and learning outcomes. If reliable data is missing, learners see which part of the plan cannot currently be evaluated. Other subjects with sufficient data retain their own status.
 
 !!! warning "Applicable planning contract of 4 and 11 November 2026"
     The confirmed contract specifies that cumulative achievement in an atomic plan counts explicitly achieved goals and valid implicit recognition. Recognition is to derive from subject-reviewed local contracts and remain available for later prerequisites across plan changes. Daily and weekly activity count actual, dated completions.
@@ -72,7 +68,7 @@ Displayed backlog is a quantity of this net balance, not a raw count of all earl
 
 #### No cross-subject offsetting
 
-Every subject is evaluated independently: working ahead in Mathematics never offsets a backlog in Physics. There is no cross-subject net score, overall percentage, or combined traffic light. Cross-subject `requires` edges in the skill graph remain unaffected: globally recognized competence satisfies prerequisites in other subjects too, while each subject plan counts solely its own deduplicated goal IDs.
+Work done ahead of schedule in Mathematics cannot offset a backlog in Physics. Each subject plan counts only its own goals, each at most once. There is no combined balance across subjects. A skill demonstrated in Mathematics can still meet a prerequisite in Physics.
 
 <a id="sec-plan-status-data"></a>
 ### 4.3. Authoritative data foundation
@@ -94,7 +90,7 @@ At plan creation, the baseline records which scheduled goals did not yet have ex
 - **Stable IDs:** Evaluation uses stable subject and goal UUIDs rather than display titles or translations.
 - **Deduplication:** Multiple active plans for the same subject merge into one set where each goal ID counts at most once at its earliest valid due date; review/exam blocks add no duplicate due count, and clusters never count on top of their atomic goals.
 - **Explicit mutations only:** Scope, dates, or baselines change only through explicit plan edits. Passing a plan's end date does not silently drop open goals from an active plan. Ambiguous legacy baselines are flagged as non-evaluable rather than guessed from current mastery.
-- **Tasks outside the learner's course (5 December 2026):** A stored plan that names a task the learner's one course does not offer, or a goal only such a task brought into the learning basis, is read without these entries and stays valid as long as the rest of it carries it; the stored blocks are not rewritten. A plan with nothing left reads as outdated, and ordinary learning stays open. A backup import checks and stores the plan without the course rule, as the backup held it, so a block of only such tasks neither fails the import nor outdates the plan; the rule applies when the plan is read, and a change of the course profile brings the entries back. An explicit continuation and the learner's choices in chat pass over a stored active task the course does not offer, without blocking.
+- **Tasks outside the learner’s course.** When reading a plan, the backend leaves out tasks unavailable in the selected course and goals included solely to prepare for those tasks. The rest of the plan remains valid if it can be evaluated. If nothing remains, the plan appears outdated and ordinary study is still available. Continuation and choices in chat also skip a previously active task that is now hidden. The stored blocks remain unchanged. The same rule applies to restored backups only when the plan is read. Switching courses can bring those entries back.
 
 <a id="34-implizite-erledigung-und-optionale-explizit-zahlung"></a>
 <a id="sec-implicit-completion"></a>
@@ -113,7 +109,7 @@ $W$ is reconstructed from fixed authored learning-unit contracts and stored expl
 Closing assessments of a learning unit must verify independent application of the recognized competences (a bare `requires` edge or lack of further consumers is insufficient). Within the directly governing unit, recognition propagates transitively across mastered intermediate goals; open assessments in later or outer units block neither local recognition nor its global effect.
 
 - **Example:** Suppose $Q$ is the sole closing assessment recognizing $A$ and $B$, with all three in $G$. Passing $Q$ yields $I = 3$ by default and $I = 1$ under explicit-only counting; only $Q$ receives an explicit mastery record. A later exam $Q_2$ requiring $A$ sees $A$ as satisfied without resetting $I$, whereas ordinary mastery of $B$ alone does not recognize $A$ while $Q$ remains open.
-- **Modeling boundaries:** An ordinary goal lacking valid assessment attachment is a modeling defect, not automatic progress. Assessment and memorization goals remain explicit obligations. Missing or unresolvable recognition contracts surface as an evaluation limitation without falling back to legacy demand-stop waivers.
+- **Goals without coverage.** Since 3 December 2026, learners must pass a regular content target individually if no assessment or card deck in their scope covers it. This includes cases where the selected course excludes the only task providing coverage. Assessments and card recall retain their own evidence requirements. An explicitly chosen unit assignment has its own required parts. Missing evidence for credit cannot generate progress.
 - **Single counting and explicit `H`:** Every goal ID in $G$ counts at most once; explicitly completing an already recognized goal does not increment $I$ a second time, though its genuine explicit completion today may count toward $H$. Deriving $W$, switching plans, importing state, or re-rendering never fabricates period events in $H$.
 - Under *Configuration → Learning Settings*, learners can choose to keep credited goals in their learning plan. By default the plan moves on to the next required goal. When enabled, it also suggests eligible credited goals in the same plan that still lack an individual outcome. Ordinary prerequisites govern which goal is ready. The assessment result stands. Daily and weekly quotas count actual dated completions.
 
@@ -131,13 +127,13 @@ In `subjects[].unitAssignments`, the day or week status reports each active assi
 
 Generic continuation may start an eligible goal from a separate, explicitly assigned item when due. The unit assignment alone never selects an exam part or an unrelated personal target. The server refuses that continuation through both the Cockpit and the coach. Deliberately choosing individual study respects prerequisites and can earn a separate result. Unit certification, planning credit and dated individual results remain distinct.
 
-Selecting a unit as a section in an ordinary individual-goal plan includes the applicable goals and required assessments. A supplementary assessment designated as optional in the applicable edition counts when selected individually or through another expressly selected scope that requires it. The same interpretation applies when reading an existing section plan. An expressly assigned individual goal retains its scope. In the Hessian E.1 basic-course comparison the ordinary plan has 16 positions. The version-bound unit assignment has four.
+With the pilot enabled, selecting a section as a block in an individual-goal plan includes the applicable goals and required assessments. An optional assessment counts only when selected separately or through another explicitly chosen scope that requires it. This also applies when reading existing section plans. Explicit individual assignments remain in effect. With the pilot disabled, stored goal lists apply under the usual rules for retired goals and goals excluded from the course.
 
 The assignment governs a general request to continue. When the learner expressly requests an available subject in their Personal Curriculum, the coach can switch to it while a unit assignment is open or complete. A reachable future goal of the expressly selected subject plan can then be brought forward. An unavailable assignment edition remains visible in the status and leaves other available work accessible.
 
 Learners can pause a saved unit assignment in the Cockpit even when its subject or edition is currently unavailable. Pausing applies only to the chosen assignment. The learner keeps its assessment evidence and all other assignments. When the same edition becomes available again, the learner can reactivate the assignment.
 
-The first implementation is the Hessian Physics E.1 pilot for G8 and G9, disabled by default. The four version-bound parts A–D certify the unit assignment. The additional horizontal-throw examination is voluntary in both course profiles. The advanced-course profile also offers “Multi-phase Motion and Model Validation” as a voluntary extension. Learners can assign each supplementary assessment available in their own profile separately. Adopting the broader 19 November assessment proposal beyond this pilot requires a separate decision. [Unit assessment and planning credit](../skill-graph/assessment-gated-completion.md#sec-proposal-planning-release)
+The Hessian physics E.1 pilot for G8 and G9 is disabled by default. When enabled, passing all four parts A–D of the selected version completes the unit assignment. An additional exam on horizontal projectile motion and a task requiring two personal free-fall measurement series remain voluntary. Learners can select them separately where offered in their course. The general proposal of 19 November remains open. [Unit assessment and planning credit](../skill-graph/assessment-gated-completion.md#sec-proposal-planning-release)
 
 <a id="sec-plan-status-period"></a>
 ### 4.5. Daily and weekly period basis
@@ -233,7 +229,7 @@ Chat receives only the rendered status and continuation controls — neither leg
 <a id="sec-plan-status-channels"></a>
 ### 4.9. Channel behavior across chat, Cockpit, and planning
 
-- **Chat:** Emits `status.text` verbatim at session start/resume, on status questions, and after status-relevant updates at most once per reply, without adding competing summaries. Upon mastering a goal, the didactic order stays: feedback on completed goal $\rightarrow$ updated plan status (when applicable) $\rightarrow$ announcement and teaching of next goal. On external AI hosts, verbatim rendering remains an integration check item.
+- **Chat.** On start or resume, on status questions and after relevant changes, the coach uses the supplied wording at most once per reply. After a confirmed completion the coach first reports success, then the updated plan status if applicable. The coach may offer the next goal. Learners can ask questions or pause before agreeing to continue. Verbatim rendering on external platforms requires a separate check.
 - **Cockpit:** Renders two equal-height needle dials per subject in plan mode (`periodGauge` blue/gray "x of y goals"; `balanceGauge` red/gray/green with the backend balance text directly beneath the needle, legible on narrow viewports, with no duplicate Settings or Continue button inside the Today panel). Missing period targets, missing `typicalAmount`, and degraded data are distinguished cleanly.
 - **Planning and details:** Displays plan dates, actual sections/deadlines/buffers (including scheduled buffers with 0 remaining weekdays), and `planCreditText` inside *Plan Details*. Legacy parallel counters ("Total to date…", "7-day pace") are retired; teaching coverage and exam prerequisites remain separate concepts.
 
@@ -244,7 +240,7 @@ Learners can close the Cockpit or leave the coach conversation at any time. When
 
 In weekly mode, eligible goals from the entire current week are selectable right from Monday. The backend prioritizes reachable open goals from earlier periods ahead of current-period goals while still allowing work ahead; graph prerequisites and Personal Curriculum scope remain authoritative, and an in-progress valid goal is not displaced merely because the calendar period rolled over.
 
-Authorized continuation of an accepted plan may set temporary focus to the required plan section without mutating the Personal Curriculum. Pure status queries, pauses, active exam sessions, or unresolved subject switches trigger no focus change; reaching a period target never locks out voluntary study, nor does backlog auto-start unrequested extra work.
+An authorised continuation may move the focus temporarily to the required plan section while preserving the Personal Curriculum. A status question, a pause, an active assessment or an unresolved subject switch causes no such change. Automatic continuation stops once the period target is met, even with an earlier backlog. An eligible goal in progress remains available. Learners can explicitly request further study. See [2.2](frontier-goal-selection-strategies-autopilot.md#sec-autopilot-mode) for who chooses the next goal.
 
 <a id="sec-plan-status-unavailable"></a>
 ### 4.11. Non-evaluable situations

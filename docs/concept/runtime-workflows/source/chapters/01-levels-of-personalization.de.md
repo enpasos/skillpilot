@@ -1,12 +1,12 @@
 ## Ebenen der Personalisierung {#sec:levels-of-personalization}
 
-Dieses Kapitel beschreibt, wie SkillPilot vom veröffentlichten Curriculum-Katalog bis zur individuellen atomaren Beherrschung eingrenzt. Die vorgeschaltete Katalognavigation liegt vor den vier Personalisierungsebenen und wird niemals als Lernendenzustand gespeichert.
+„Ich möchte heute in Physik mit Bewegung anfangen.“ Was dazugehört, hängt vom persönlichen Lehrplan ab. Welcher Ausschnitt heute im Mittelpunkt steht, bestimmt der Fokus. Was die Person schon kann, zeigen ihre Ergebnisse. Diese vier Ebenen verbinden die Wahl des Curriculums mit der Arbeit an einem einzelnen Lernziel.
 
-Die vier Ebenen beschreiben Auswahl und Lernstand einer Person. [Lerneinheiten](repo:docs/concept/skill-graph/learning-units.md) gliedern den Lernstoff im gewählten Bildungskontext. Eine Einheit kann als Fokus gewählt werden. Was ihr Abschluss belegt, ist eine eigene fachliche Frage.
+[Lerneinheiten](repo:docs/concept/skill-graph/learning-units.md) gliedern den Stoff. Wer eine Einheit als Fokus wählt, kann dort beginnen, ohne damit schon einen Teil der Einheit nachgewiesen zu haben.
 
 ### Vor Ebene 1: Katalognavigation {#sec:personalization-catalog}
 
-Lernende wählen zunächst einen Katalogbereich wie **Schule**, **Hochschule** oder **Sprachen und Weiterbildung**, um ein passendes Wurzel-Curriculum zu finden. Dieser Schritt dient ausschließlich der Orientierung im Katalog.
+Im Katalog führen Bereiche wie **Schule**, **Hochschule** oder **Sprachen und Weiterbildung** zu passenden Curricula. SkillPilot speichert diese Suche nicht im Lernstand.
 
 ### Ebene 1: Basis-Curriculum {#sec:personalization-level1}
 
@@ -26,30 +26,30 @@ Jede Manifest-ID muss unter `curricula/` existieren, darf keine Teil- oder Modul
 
 ### Ebene 2: Persönlicher Lehrplan (Personal Curriculum) {#sec:personalization-level2}
 
-Der Persönliche Lehrplan ist der verbindliche, längerfristige Lernumfang innerhalb des Basis-Curriculums — er bestimmt die geltende curriculare Sicht und nicht den kurzfristigen Arbeitsfokus. Für deutsche Schulcurricula gilt die semantische Reihenfolge:
+Der persönliche Lehrplan legt den längerfristigen Lernumfang innerhalb des Basis-Curriculums fest. Für deutsche Schulcurricula baut die Auswahl in dieser Reihenfolge aufeinander auf.
 
-1. **Bundesland / Jurisdiktion** (einschließlich expliziter kanonischer Sicht, sofern verfügbar);
-2. **Dauermodell** (z. B. G8 oder G9, sofern landesspezifisch relevant);
-3. **Stufe** (Sekundarstufe I, Sekundarstufe II oder ausdrücklich beide);
-4. **Ausgewählte Fächer**;
-5. **Kursprofil je gewähltem Fach** (sofern einschlägig).
+1. **Bundesland** oder eine ausdrücklich verfügbare kanonische Sicht
+2. **Dauermodell** wie G8 oder G9, soweit für das Land relevant
+3. **Stufe** mit Sekundarstufe I, Sekundarstufe II oder ausdrücklich beiden
+4. **Fächer**
+5. **Kursprofil** je gewähltem Fach, sofern einschlägig
 
-Die Auswahl liefert die atomaren Ausgangsziele $S$. Die persönliche Lernbasis $L$ umfasst $S$ und alle im kanonischen Graphen transitiv benötigten Voraussetzungen. Dazu können Ziele eines anderen Fachs gehören. Ein Fokuswechsel ändert diese Lernbasis nicht.
+Mathematik im Leistungskurs (`LK`) und Physik im Grundkurs (`GK`) sind gleichzeitig möglich. Das gespeicherte Kursprofil gilt jeweils für ein Fach. Aus `LK` folgt keine Stufe. Fehlt die Stufenangabe, bleibt sie offen.
 
-Das Kursprofil hängt am einzelnen Fach: Mathematik `LK` und Physik `GK` können parallel gelten, `LK` impliziert niemals automatisch Sekundarstufe II, und eine fehlende Stufenangabe wird niemals stillschweigend stufenübergreifend gedeutet. Ebene 2 löst die geltende Kompositionsansicht auf und begrenzt Fokus, Frontier, Fortschritt und Abschluss; Änderungen revalidieren Fokus und `activeGoal`, ohne stabile Ziel-IDs oder globale Mastery zu löschen.
+Die Auswahl liefert die atomaren Ausgangsziele $S$. Die persönliche Lernbasis $L$ umfasst diese Ziele und ihre direkt oder mittelbar benötigten Voraussetzungen. Für eine Aufgabe gilt zuerst die [Kursregel](repo:docs/concept/skill-graph/context-and-views.en.md#sec-four-levels). Eine ausgeschlossene Aufgabe kommt auch über eine Voraussetzungskette nicht zurück. Braucht ein Physikziel etwa das Ablesen von Funktionswerten, kann dieses Mathematikziel zur Lernbasis gehören. Weitere Ziele seiner Einheit und deren Prüfung kommen nur bei eigenem Bedarf hinzu.
 
-**Einheitlicher First-Party-Editorvertrag:** Ebene 2 wird ausschließlich im First-Party-WebGUI von SkillPilot gepflegt (vor dem Lernstart auf dem Startbildschirm sowie später im Cockpit) über gemeinsame Backend-Optionen, Validierung und Speicherung. Der OpenAI-ChatClient fragt Ebene 2 weder ab noch verändert er sie; ist sie unvollständig, stoppt er das Fachcoaching und verweist auf das WebGUI.
+Nur in der Weboberfläche von SkillPilot lässt sich diese Auswahl ändern. Vor dem Start steht die Auswahl auf der Startseite, später im Cockpit. Das Backend prüft und speichert sie. Eine Änderung führt zur erneuten Prüfung von Fokus und aktivem Ziel (`activeGoal`). Ziel-IDs und gespeicherte Erfolge bleiben erhalten. Der OpenAI-Coach liest die bestätigte Auswahl. Bei unvollständiger Einrichtung verweist er vor dem Fachunterricht auf die Weboberfläche. Danach muss die Person allein im Chat lernen können (@ref{sec:learning-workflow}).
 
 ### Ebene 3: Lernfokus und aktives Lernziel {#sec:personalization-level3}
 
-Ebene 3 ist bewusst leichtgewichtig veränderbar und besteht aus zwei Teilen:
+Der Fokus kann sich im Gespräch ändern. Die persönliche Lernbasis $L$ bleibt dabei dieselbe.
 
-- **Ebene 3a — Fokus:** eine oder mehrere Fokuswurzeln, die den aktuellen Lernkorridor wählen (z. B. Jahrgangsstufe 7, Q1 oder Analysis; Programmeinheiten sind selbst keine kanonischen Lernziele).
-- **Ebene 3b — Aktives atomares Ziel:** höchstens ein konkretes, überprüfbares atomares Lernziel als unmittelbares Arbeitsziel.
+- **Fokus (3a)** umfasst eine oder mehrere Wurzeln, etwa einen Jahrgang oder die Einheit zur Bewegung. Eine Gliederung wie der Jahrgang hat kein eigenes fachliches Lernergebnis.
+- **Aktives Ziel (3b)** ist höchstens ein atomares Ziel, etwa die mittlere Geschwindigkeit einer Fahrt zu bestimmen. Nach der Wahl eines Fachs kann dieses Ziel zunächst offenbleiben.
 
-Bei einer Fokusweitung veröffentlicht das Backend entlang des sichtbaren Vorfahrenpfads zur Wurzel nur gültige breitere Vorfahren, die noch offene `target`-Ziele ergänzen (nächstgelegener Vorfahr zuerst, unter Erhalt unabhängiger Mehrfachwurzeln in `goalIds`). Ein automatischer Vorschlag erfolgt nur nach tatsächlichem Abschluss des aktuellen Fokus (nicht bei bloß blockierter Frontier) und erfordert die Zustimmung der lernenden Person.
+Ist der Fokus abgeschlossen, kann der Coach eine Erweiterung anbieten. Im strikten Modus kann auch ein **offener** Fokus einen Wechsel erfordern, etwa wenn eine Voraussetzung außerhalb liegt. Das Backend bietet dann passende Bereiche an. Eine leere Frontier allein belegt keinen Abschluss.
 
-Die Wahl einer höheren Einstiegsebene beschreibt, woran die Person arbeiten möchte. Ein Fokuswechsel oder eine `requires`-Kante erzeugt keinen Nachweis für frühere Einheiten oder deren Ziele. Wer eine angebotene Prüfung direkt versucht, erbringt erst mit dem erfolgreichen Versuch einen eigenen Prüfungsbeleg. Zum Lernweg und zum Einheitenvorschlag siehe @ref{sec:workflow-step4}.
+Das Backend nennt zuerst den nächsten sichtbaren Vorfahren, der offene `target`-Ziele hinzunimmt. Unabhängige weitere Wurzeln bleiben in `goalIds` erhalten. Der Coach wechselt auf die bestätigte Auswahl der Person. Wie sie ein Ziel erarbeitet oder eine angebotene Prüfung direkt versucht, beschreibt @ref{sec:workflow-step4}.
 
 ### Ebene 4: Mastery und orthogonale Zeitachse {#sec:personalization-level4}
 
@@ -57,4 +57,4 @@ Der dauerhaft gespeicherte Lernstand gehört zur stabilen UUID des atomaren Ziel
 
 **Geltender Vertrag vom 4./11. November.** Für die effektive Beherrschung $M_{\mathrm{eff}}=M\cup I$ ergänzt die abgeleitete Anerkennung $I$ den gespeicherten Lernstand $M$. Die Anerkennung entsteht in der zuständigen Einheit und bleibt beim Fokuswechsel wirksam. Schritt 4 beschreibt den Stand der Umsetzung und den Vorschlag vom 19. November. Siehe @ref{sec:workflow-step4}.
 
-**Orthogonale Zeitachse:** Ein datierter Kurs- oder Klausurplan ist kein fünftes Personalisierungslevel, sondern eine Ausführungsplanung für das **Wann** innerhalb von Ebene 2 (siehe [Einheitlicher Lernplanstatus](repo:docs/concept/didactic/unified-learning-plan-status.md) und [Zeitachsenkonzept](repo:docs/concept/didactic/curriculum-time-axis-and-pacing.md)).
+Ein datierter Kurs- oder Klausurplan bestimmt, **wann** die Person an Zielen aus ihrem persönlichen Lehrplan arbeitet. Diese Zeitplanung ergänzt die vier Ebenen. [Zeitachsenkonzept](repo:docs/concept/didactic/curriculum-time-axis-and-pacing.md)

@@ -21,7 +21,7 @@ SkillPilot gliedert Lernziele in vier pädagogische Zielarten, die orthogonal zu
 
 | Knotentyp | Pädagogischer Zweck | Typischer Inhalt & Abschlusskriterium |
 | --- | --- | --- |
-| **Orientierung** | Ein Lernvorhaben verständlich machen | Beim Fachauftakt bestätigt die Person das Ende des Gesprächs. Ein kurzer Einheitsauftakt ist für den regulären Lernweg vorgeschlagen (17. November). |
+| **Orientierung** | Thema und Nutzen des Vorhabens zeigen | Die Person bestätigt am Ende des Gesprächs, dass sie weiterlernen möchte. |
 | **Understanding** | Konzeptuelles oder prozedurales Fachverständnis (Standard) | Prüfbare „Die lernende Person kann …“-Kompetenzen, gesteuert über `requires`. |
 | **Memorize** | Dauerhaftes Abrufwissen (Fakten, Vokabeln, Formeln) | SM-2-Spaced-Repetition-Training plus verpflichtender Coach-geführter **harter Abruftest** über alle Pflichtkarten. |
 | **Exam** | Realistische Prüfungsaufgabe mit Bepunktung | Unveränderte `examData`-Aufgaben, streng nach `scoring.steps` im neutralen KI-Prüfungsmodus bewertet. |
@@ -33,11 +33,11 @@ Für ein atomares Ziel speichert der [Lernworkflow](../runtime-workflows/learnin
 
 **Orientation (`semanticKind: "orientation"`):** Durch `GVR-014` ([Graph- und View-Validierung](../../qa-ci/graph-validation-rules.de.md)) auf null `requires` sowie Freiheit von Prüfungs-, Karten-, Beispiel- und Bewertungsdaten geprüft. Orientierungsanker prüfen kein Vorwissen und keine Fachbegriffe. In einem vollständigen Landesplan besitzen auch Orientierungsziele einen fachlich begründeten Platz innerhalb von `SekI` oder `SekII` (niemals freischwebend neben den Wurzelstufen) und dürfen direkt äußeren Einheiten angehören.
 
-Beim heutigen Fachauftakt bestätigt die Person im Gespräch, dass sie fortfahren möchte. Der Vorschlag vom 17. November ergänzt einen kurzen Auftakt zur Facheinheit, dessen Frage das Lernversprechen veranschaulicht. Im Vorschlag vom 19. November sieht die Person vor dem direkten Einheitennachweis den Anspruch und die Pflichtteile; der Prüfungserfolg würde keinen Vermerk über einen übersprungenen Auftakt erzeugen. [Orientierung in der Graph-Definition](context-and-views.de.md#sec-orientation)
+Der Auftakt einer Einheit eröffnet eine Frage aus ihrem Lernversprechen. Der Coach zeigt die Themenbereiche, die alle zur Einheit gehören. Was die Person neugierig macht, kann den Einstieg prägen. Offen bleibt, wie es danach weitergeht. Gespeichert wird der Abschluss der Orientierung. Die [Graph-Definition](context-and-views.de.md#sec-orientation) beschreibt den geführten Auftakt und den direkten Prüfungsversuch.
 
 Sind im gewählten Arbeitsbereich Orientierungsziele offen, bietet der normale Einstieg zunächst nur diese an, solange dort weder fachlicher Fortschritt noch ein aktives fachliches Ziel vorliegt. Eine verfügbare Prüfung kann die Person auch direkt wählen.
 
-**Verstehen im lokalen Claude-Kandidaten 1.1.14.** Der Coach kann an eine vorhandene Vorstellung anknüpfen. Er lädt die Person etwa ein, ein Beispiel zu nennen, hört zu und erklärt den fehlenden Zusammenhang. Ist der Begriff ganz neu, führt er ihn selbst ein. Danach kann die Person ihn in eigenen Worten erklären, nachfragen oder an einer passenden Aufgabe erproben. Das Gespräch liefert Rückmeldung für das Lernen. Eine selbstständige Begründung oder Anwendung kann nach dem geltenden Ergebnisvertrag zum Nachweis beitragen. [Gesprächsbeispiel aus dem Entwurf für die Claude-Beta](../didactic/claude-beta-erklaeren-2026-11-19.de.md)
+**Verstehen im Gespräch.** Der Coach kann an eine vorhandene Vorstellung anknüpfen. Er lädt die Person etwa ein, ein Beispiel zu nennen, hört zu und erklärt den fehlenden Zusammenhang. Ist der Begriff ganz neu, führt er ihn selbst ein. Danach kann die Person ihn in eigenen Worten erklären, nachfragen oder an einer passenden Aufgabe erproben. Das Gespräch liefert Rückmeldung für das Lernen. Eine selbstständige Begründung oder Anwendung kann nach dem geltenden Ergebnisvertrag zum Nachweis beitragen. [Gesprächsbeispiel aus dem Entwurf für die Claude-Beta](../didactic/claude-beta-erklaeren-2026-11-19.de.md)
 
 **Memorize (SM-2 + Verified Recall):** Jede Karte führt zwei Prozessspuren zur Bestimmung des einen Zielergebnisses:
 
@@ -54,7 +54,7 @@ Ein `Exam` trägt Aufgabenstellung, Musterlösung und Bewertung unter `examData`
 
 **Vorschlag vom 19. November.** Eine Facheinheit würde ihre Abschlussprüfungen, Pflichtkinder und weitere erforderliche Leistungen je Fassung ausweisen. Für ein eigenes Inhaltsatom gälte in einer Prüfung derselbe Maßstab wie beim Einzelbeleg. Verlangt das Atom eine selbst durchgeführte Messung, kann eine schriftliche Datenauswertung diese Leistung auf keinem der beiden Wege belegen. Ein Gesamtabschluss mit engerem Lernversprechen kann diese Messung offenlassen. Erst die vollständig bestandene Einheit würde die für ihre Fassung ausdrücklich geprüften eigenen Inhaltsatome für die Planung freigeben. [Diskussionsentwurf](unit-assessment-discussion-2026-11-19.de.md)
 
-Der Vorschlag vom 19. November sieht für einen erneuten qualifizierenden Versuch nach Einsicht in die Lösung eine gleichwertige neue Fassung vor. Diese zusätzliche Qualitätsregel ist noch nicht übernommen; die bekannte Aufgabe bleibt zur Übung verfügbar. Für heutige Prüfungsziele gelten die folgenden Regeln.
+Ein erneuter Versuch mit derselben Aufgabe ist zulässig. Der Vorschlag vom 19. November würde nach Einsicht in die Lösung für einen weiteren qualifizierenden Versuch eine gleichwertige neue Fassung verlangen. Diese zusätzliche Regel bleibt offen.
 
 - **Formeln:** $\text{total} = \min(\sum \text{stepPointsAwarded}, \text{scoring.maxPoints})$ und $\text{passed} = (\text{total} \ge \text{scoring.passingPoints})$ (Denkfehler ergeben `0` Schrittpunkte; reine Rechenfehler erlauben Teilpunkte).
 - **Binäre Speicherung.** Bei `passed == true` speichert das Backend unmittelbar `1.0`. Der Coach bestätigt den Erfolg nach der Schreibbestätigung. Bei `passed == false` bleibt der bisherige Lernstand erhalten. Fehlversuch und Punktzahl werden nicht gespeichert. Dieselbe Aufgabe darf auch nach Anzeige der Lösung beliebig oft wiederholt werden. [Bewertung und Wiederholung (§8.4)](context-and-views.de.md#sec-exams)

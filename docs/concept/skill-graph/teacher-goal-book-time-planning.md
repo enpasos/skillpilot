@@ -15,16 +15,16 @@
 ## 5. Lernzielbuch und lokale Zeitplanung für Lehrkräfte
 
 !!! info "Status und Abgrenzung"
-    Am 5. September 2026 vom Product Owner zur Planung und Umsetzung freigegeben; erste Ausbaustufe lokal implementiert. Einstieg: **Lehrkräfte → Klasse → Planung → Plan bearbeiten**. Dieses Vorhaben startet keinen neuen fachlichen Curriculum-QS-Lauf und ist nicht automatisch ein Deployment. Die fachlichen Grundbegriffe und die Trennung von Planung und gespeichertem Lernergebnis folgen dem [Zeitachsenkonzept](../didactic/curriculum-time-axis-and-pacing.md); dessen weitergehende mögliche Backend-Klassenarchitektur wird hier nicht umgesetzt — für Klassen gilt weiterhin die ausdrücklich gewählte lokale Browser-Ablage.
+    Die erste, am 5. September 2026 freigegebene Ausbaustufe ist lokal umgesetzt. Lehrkräfte öffnen sie über **Lehrkräfte → Klasse → Planung → Plan bearbeiten**. Die Klasse bleibt im Browser der Lehrkraft. Wie sich Planung und gespeicherte Lernergebnisse unterscheiden, erklärt das [Zeitachsenkonzept](../didactic/curriculum-time-axis-and-pacing.md).
 
 <a id="sec-goal-book-planning-goal"></a>
 ### 5.1. Produktziel
 
-Die Lehrkraft kann aus dem für ihren Kurs geltenden Lernzielbuch eine überschaubare Unterrichtseinheit planen: passende Ziele verstehen und auswählen, zeitlich einordnen und anschließend erkennen, welche Ziele noch ungeplant sind und welche Voraussetzungen außerhalb oder zeitlich nach der Einheit liegen.
+Eine Lehrkraft plant zwei Wochen zur Kinematik. Im Lernzielbuch ihres Kurses wählt sie Ziele aus, etwa Bewegungsdiagramme zu deuten und Beschleunigungen zu berechnen. Sie legt Termine fest und sieht, welche Ziele noch fehlen. Bei Voraussetzungen kann sie unterscheiden, ob ein Ziel im Plan ganz fehlt oder erst später vorgesehen ist.
 
 Die erste Ausbaustufe verbindet die vorhandene Kursplanung mit dem Lernzielbuch, ohne ein zweites Planmodell oder eine zentrale Klassenverwaltung einzuführen. Bestehende Planabschnitte, lokale Revisionen, Datumsprüfungen und die ausdrückliche Übernahme in persönliche Lernpläne werden wiederverwendet. Der Lernfokus ([6](../runtime-workflows/exam-preparation-planning.md#sec-exam-preparation-planning)) ergänzt eine frei gewählte Menge von Lernzielen als Plan für sich und einzeln deaktivierbare Planabschnitte.
 
-Ein lokaler Lernabschnitt ordnet Unterrichtstermine und ausgewählte Ziel-IDs. Sein Titel kann beispielsweise „Kinematik“ lauten. Ob eine Person das Lernversprechen einer bestimmten Einheitenfassung nachgewiesen hat, ist eine andere Auskunft. Ein späterer Einheitenauftrag müsste diesen Anspruch bei der Planerstellung ausdrücklich benennen.
+Ein Abschnitt mit dem Titel „Kinematik“ legt fest, welche Ziele wann vorgesehen sind. Ein Einheitenauftrag benennt ausdrücklich die Fassung und die erforderlichen Nachweise. Was die Person davon schon gezeigt hat, ergibt sich aus den Ergebnissen. Ein Beispiel für beide Planarten bietet der hessische Pilot in [4.4](../didactic/unified-learning-plan-status.md#sec-implicit-completion).
 
 <a id="sec-goal-book-planning-stage1"></a>
 ### 5.2. Erste Ausbaustufe
@@ -42,8 +42,8 @@ Ein lokaler Lernabschnitt ordnet Unterrichtstermine und ausgewählte Ziel-IDs. S
 - **Keine stillen Planumschreibungen:** Ein Buch- oder Curriculum-Update schreibt weder einen Plan noch dessen Termine automatisch um; nicht mehr passende Ziele werden als Konflikt ausgewiesen (siehe [7](../runtime-workflows/course-plan-update-continuity.md#sec-course-plan-update-continuity)).
 - **Einzige Ergebnisquelle:** Gespeicherte Lernzielergebnisse sind die alleinige Quelle für erreichte Ziele. Die frühere manuelle Unterrichtsabdeckung und Vollständigkeitsbestätigung sind als Fortschrittsmodell abgelöst (lokale Altdaten bleiben erhalten, erzeugen aber keine Mastery).
 - **Lesender Fortschritt und feste Planungsbasis:** Der Lernfortschritt wird je Lernendem und Fach rein lesend aus dem persönlichen Backend-Zielumfang und gespeicherten Ergebnissen gelesen (inklusive abgeschlossener Orientierungsziele ohne Fachbeherrschungsanspruch; fehlende/veraltete Daten erscheinen als nicht verfügbar, nicht als null). Die Planmenge $G$ bleibt fest: später gemeisterte Planziele bleiben in $G$, und der persönliche Status folgt [4](../didactic/unified-learning-plan-status.md#sec-unified-plan-status).
-- **Keine Stundenbudget-Illusion:** Zielzahlen sind keine belastbare Unterrichtsdauer; es werden keine scheinbar präzisen automatischen Stundenbudgets aus Atomzahlen errechnet, und eine fehlende Planauswertung gilt als unbekannt statt als „alles ungeplant“.
-- **Keine KI- oder Kalenderkopplung in Stufe 1:** Weder neue KI-Verbindungen noch Kalenderdienste oder externe Veröffentlichungen sind enthalten; spätere KI-Vorschläge müssten Annahmen zu Zeit, Vorwissen, Übung und Puffern offenlegen und editierbar halten. Historische OpenAI-Review-Artefakte und veröffentlichte Pakete bleiben unberührt; lokale Prüfungen sind kein Deployment.
+- Die Zahl der Lernziele allein sagt wenig über die benötigte Unterrichtszeit aus. Ist ein Plan nicht auswertbar, bleibt auch offen, wie viele Ziele noch einzuplanen sind.
+- Die erste Ausbaustufe kommt ohne zusätzliche KI- und Kalenderdienste oder externe Veröffentlichungen aus. Bei künftigen KI-Vorschlägen müssten Lehrkräfte die Annahmen zu Zeit, Vorwissen, Übung und Puffern prüfen und ändern können.
 
 Technisch liegt die Darstellung in `CoursePlanLearningBook.tsx` und `CoursePlanTimeline.tsx`, angebunden über `CoursePlanPilotView.tsx`; `testTrainerCoursePlanUi.ts` prüft Auswahl, Datenschutzgrenze, Entwurfsschutz, Tastaturfokus, Zeitproportionen und schmale Displays.
 

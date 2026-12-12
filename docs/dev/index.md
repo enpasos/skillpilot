@@ -17,15 +17,19 @@ Durable curriculum semantics belong in `docs/concept/`, QA contracts in `docs/qa
 - [Liquibase (§8)](liquibase.md)
 - [Auto-Update (SSE, §9)](auto-update.md)
 
-## Current Mandate and Delivery
+## Mathematics and physics · next implementation steps
 
-The stage-plan mandate dated 15 November governs current work. The management record distinguishes local checks, independent content review, integration, and fresh main CI. The 19 November unit-assessment proposal remains separate from confirmed contracts.
+Start with the [learning flow dossier of 11 December (German)](canonical-math-physics-learning-flow-dossier-2026-12-11.md). [Phase 0](canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) tests nine units on three learning paths. The tables record the proposed structure. The [skill graph](../concept/skill-graph/index.md) defines the rules in force.
+
+## Stage plans and delivery
+
+The mandate of 15 November covers K1–K13 and F1–F7. The management record distinguishes local checks, independent review, integration and CI on main. The selected Hessian E.1 assignment has its own pilot rules. The general proposal of 19 November remains open.
 
 - [Stage-plan mandate and subject findings, 15 November](stage-plan-units-handover-2026-11-15.md)
 - [Continuous delivery and management record](stage-plan-management-summary.md)
-- [Hessian upper-secondary physics handover for G8 and G9](hessen-physik-sekii-uebergabe.md)
+- [Earlier handover for Hessian upper-secondary physics, G8 and G9](hessen-physik-sekii-uebergabe.md)
 - [Run the Hessian E.1 assessment preview locally](hessen-physik-e1-vorschau.md)
-- [Mathematics and Physics learning-unit implementation plan](mathematics-physics-learning-units-plan.md)
+- [Earlier mathematics and physics unit plan, 15 November](mathematics-physics-learning-units-plan.md)
 - [Dual Curriculum Package Implementation Status](dual-curriculum-package-implementation-status.md)
 - [Reviewed partial order in state views, 16 November](composition-view-partial-orders-2026-11-16.md)
 - [Mathematics stage-view delivery](mathematics-stage-view-normalization-2026-11-16.md)
@@ -166,15 +170,19 @@ Dauerhafte Fachkonzepte liegen unter `docs/concept/`, QS-Verträge unter `docs/q
 - [Liquibase (§8)](liquibase.de.md)
 - [Auto-Update (SSE, §9)](auto-update.de.md)
 
-## Aktueller Auftrag und Lieferstand
+## Mathematik und Physik · nächste Umsetzungsschritte
 
-Der Stufenplan-Auftrag vom 15. November bestimmt die laufende Arbeit. Das Management Summary trennt lokale Prüfungen, unabhängige Inhaltsreviews, Integration und frische Main-CI. Der Vorschlag zur Einheitenanerkennung vom 19. November bleibt von den bestätigten Verträgen getrennt.
+Einstieg ist das [Dossier zum kanonischen Lernfluss vom 11. Dezember](canonical-math-physics-learning-flow-dossier-2026-12-11.md). [Phase 0](canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) prüft neun Einheiten an drei Lernwegen. Die Tabellen beschreiben den vorgeschlagenen Zuschnitt. Die geltenden Regeln stehen im [Skill-Graph-Konzept](../concept/skill-graph/index.md).
+
+## Stufenpläne und Lieferstand
+
+Der Auftrag vom 15. November umfasst K1–K13 und F1–F7. Das Management Summary trennt lokale Prüfungen, unabhängige Fachreviews, Integration und CI auf main. Für den gewählten hessischen E.1-Auftrag gelten eigene Pilotregeln. Der allgemeine Vorschlag vom 19. November bleibt offen.
 
 - [Stufenplan-Auftrag und Fachbefunde, 15. November](stage-plan-units-handover-2026-11-15.md)
 - [Fortlaufender Liefer- und Managementstand](stage-plan-management-summary.md)
-- [Übergabe für Hessen Physik Sek II in G8 und G9](hessen-physik-sekii-uebergabe.md)
+- [Frühere Übergabe für Hessen Physik Sek II in G8 und G9](hessen-physik-sekii-uebergabe.md)
 - [Hessische E.1-Prüfungen lokal ansehen](hessen-physik-e1-vorschau.md)
-- [Umsetzungsplan: Lerneinheiten für Mathematik und Physik](mathematics-physics-learning-units-plan.md)
+- [Früherer Einheitenplan für Mathematik und Physik, 15. November](mathematics-physics-learning-units-plan.md)
 - [Duale Curriculum-Pakete: Umsetzungsstand](dual-curriculum-package-implementation-status.de.md)
 - [Fachliche Teilordnungen der Länderansichten, 16. November](composition-view-partial-orders-2026-11-16.md)
 - [Mathematik: Lieferung der Stufenansichten](mathematics-stage-view-normalization-2026-11-16.md)

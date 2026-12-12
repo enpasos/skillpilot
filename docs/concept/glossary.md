@@ -10,19 +10,19 @@
 
 ---
 !!! abstract "Purpose of This Glossary"
-    This document defines the core terms SkillPilot coins and relies on, and draws clear boundaries between closely related concepts. It is the shared vocabulary for curriculum authors, Curriculum Champions, developers, and AI coach adapters.
+    Curriculum authors, reviewers and coaches encounter the same terms in the goal tree, the coach chat and the code. This glossary explains how they fit together.
 
 ## How to read this page
 
-- **Definitions are short on purpose.** Each entry states what the term means and, where it matters, what it is *not*. The linked document stays the normative source; this page never overrides it.
+- **Each entry gives a short definition.** The linked document sets out the details and the rules that apply.
 - **DE** gives the German term used in the app, in German documentation, and by the learning coach. Field names such as `contains`, `requires`, or `applicability` are code identifiers and stay English in both languages.
-- **Terms are grouped by layer**, from curriculum sources up to quality governance, because most misunderstandings come from mixing layers rather than from a single word.
-- **Adopted contracts and proposals remain separate.** The [unit proposal of 19 November 2026](skill-graph/unit-assessment-discussion-2026-11-19.de.md) has not been adopted as a product rule. Its terms support the discussion; existing outcome contracts and quality gates continue to apply.
+- **The chapters follow the journey from curriculum to practice.** They cover the sources, the skill graph, each learner’s choices, the coaching conversation and quality assurance.
+- **Proposals are labeled.** The [unit completion proposal of 19 November 2026](skill-graph/unit-assessment-discussion-2026-11-19.de.md) remains open as a general rule. A separate decision applies when learners explicitly choose the E.1 unit assignment in Physics in Hesse.
 
-Two rules explain a large part of the vocabulary below:
+Two ideas recur throughout the glossary.
 
-- **Goals are stable, structure is contextual.** A goal is a learnable, assessable competence with a stable identity; years, phases, tracks, and jurisdictions are context around it.
-- **As much semantics as necessary, as little ontology as possible.** A new distinction is introduced only when it solves a concrete authoring, migration, validation, projection, or runtime problem.
+- **A goal keeps its identity.** The same skill can appear in different places depending on the jurisdiction, year or course.
+- **Each distinction should answer a practical question.** What belongs together? What do I need to know first? What comes next? How can I tell that I can do it?
 
 <a id="sec-curricula-and-provenance"></a>
 ## 1. Curricula, skill graphs, and provenance
@@ -39,7 +39,7 @@ Not the same as the skill graph derived from it. In the quality dashboard, "Curr
 
 *DE: Skill-Graph* — see [Graph Definition](skill-graph/graph-definition.md)
 
-The versioned, machine-readable **operative model** derived from a curriculum: goals connected by `contains` and `requires`, together with their semantics, validity conditions, and frontier logic. The skill graph is what SkillPilot builds, validates, and navigates; the curriculum stays the normative source above it.
+A versioned, machine-readable model of a curriculum. `contains` groups related content. `requires` links a goal to the prior knowledge it needs. `after` orders sibling units. SkillPilot uses the graph and the learner’s progress to determine which goals are within reach in the current focus.
 
 ### Skill landscape
 
@@ -53,7 +53,7 @@ Use *skill graph* when the point is the model, *skill landscape* when the point 
 
 *DE: kanonische Landschaft* — see [Canonical Gymnasium Rollout Policy](skill-graph/canonical-gymnasium-rollout.md)
 
-A skill landscape maintained once for a whole school type and reused by all jurisdictions, instead of one separately authored landscape per state. Jurisdiction-specific differences are expressed through applicability and composition views, not by copying goals.
+SkillPilot maintains a shared catalog for each subject and school type. Different Länder may teach the same goal in different years or courses. Applicability metadata (`applicability`) and composition views express these differences. The goal ID stays the same.
 
 ### Root curriculum and curriculum manifest
 
@@ -134,9 +134,9 @@ Ancestor/descendant relationships are derived through paths of one or more `cont
 
 *DE: setzt voraus* — see [Graph Definition](skill-graph/graph-definition.md)
 
-The authored prerequisite relation $R$: $(g, p)$ means goal $g$ directly requires prerequisite $p$. Its arrow points from the dependent goal to its prerequisite; $p$ must be satisfied before $g$ is approached. It must be acyclic. Under the binding target state, all authored `requires` edges connect **atomic** goals ($R \subseteq A \times A$) and no `requires` edge points to an assessment goal; existing prerequisites on clusters are evaluated via `contains` inheritance and atomic expansion during migration.
+`g requires p` means that a specific step in $g$ calls for prior knowledge $p$. The arrow points from the goal to its prerequisite. For example, calculating average speed from distance and time requires the ability to form a quotient. The frontier takes these needs into account according to the selected mode. A learner may also attempt an assessment directly.
 
-Both `contains` and `requires` record direct relationships; derived relationships are computed rather than modeled as extra relation types.
+In the target model, the acyclic relation $R$ connects only atomic goals. Assessments are endpoints of the learning sequence. If another prerequisite path already connects $g$ to $p$, the direct edge is redundant (G17). The task, solution and scoring rubric determine what passing an assessment demonstrates.
 
 ### Inherited prerequisites
 
@@ -160,7 +160,7 @@ Goals connected by one or more edges of the specified prerequisite relation, wri
 
 *DE: Gewicht* — see [Graph Definition](skill-graph/graph-definition.md) and [AGENTS.md](https://github.com/enpasos/skillpilot/blob/main/AGENTS.md)
 
-A strictly positive number expressing a goal's share in progress. Convention in the canonical landscapes: atomic goals carry `weight = 1`, clusters carry the number of their *unique* atomic descendants, so a goal reachable through several parents is counted once.
+A positive weight determines a goal’s contribution to progress. For a subject or cluster, each atomic goal counts once even if several paths lead to it.
 
 ### Goal ID and `shortKey`
 
@@ -172,16 +172,16 @@ A strictly positive number expressing a goal's share in progress. Convention in 
 
 *DE: Graphgültigkeit* — see [Graph Definition](skill-graph/graph-definition.md)
 
-A graph is valid iff IDs are unique, `contains`, `requires`, and the effective atomic prerequisite relation are acyclic, and both minimality rules hold:
+Validation checks that goal IDs are unique, references resolve and `contains`, `requires` and effective atomic prerequisites are acyclic. Two rules govern prerequisite edges.
 
-- **Local minimality:** a prerequisite already inherited from a `contains` ancestor must not be restated on the child node.
-- **Transitive minimality:** an edge must not be present if the same prerequisite already follows from other effective prerequisite paths.
+- **Local minimality** rules out restating a prerequisite that a goal already inherits from an ancestor.
+- **Transitive minimality** rules out a direct edge when another path already implies the same prerequisite.
 
 ### Motivation anchor
 
 *DE: Motivationsanker* — see [Context & Views](skill-graph/context-and-views.en.md)
 
-An atomic orientation goal that opens a didactic route by answering "why this subject or topic?", for example `Warum Physik? – Weltverständnis & Zukunft`. Route checks measure connectivity back to such an anchor.
+An orientation goal opens a subject, course or unit. It uses a concrete question to show why the topic matters. All topic areas in the coach’s overview are part of what lies ahead. A learner’s curiosity can start the conversation without committing them to a direction. Route checks examine which goals connect to this opening.
 
 ### Terminal autonomy goal
 
@@ -199,19 +199,25 @@ The property that every route-relevant atomic goal lies on at least one prerequi
 
 *DE: Planeinheit* — see [Learning Units](skill-graph/learning-units.md) and [View Projection](skill-graph/view-projection-and-goal-placement.md)
 
-Declared unit in the shared plan of one Land and duration model across selected subjects (`SekI`, `SekII` with `SekII after SekI`, nesting years and `E`/`Q1`–`Q4`); orders the learning path under E1–E4, creates no new competency, and recognizes nothing implicitly on its own.
+A plan unit organizes content in the shared plan for a Land and a given program duration. Examples include a school year or a term such as Q1. Plan units can span subjects. Their order follows E1–E4. Placement alone confers no credit.
 
 ### Subject unit
 
 *DE: Fachliche Einheit* — see [Learning Units](skill-graph/learning-units.md)
 
-Declared cluster in the canonical subject landscape with a learning promise and revision; applies across all Bundesländer (leaf subject units stay whole inside one plan unit across all 16 Länder). Under the applicable recognition concept, a **unit with assessments**, own exams and valid complete `coverageReviews` demonstrates independent application of its own content goals under R1–R5. The undecided proposal of 19 November distinguishes this from a representative judgement about the unit and separately justified planning release for whole atoms.
+A subject unit groups goals around a question learners will be able to answer independently. A unit in the shared subject catalog holds together even when different Länder schedule it at different times. It may have goals of its own and child units. Its own goals are those that belong to none of its child units.
+
+### Learning promise
+
+*DE: Lernversprechen* — see [Learning Units](skill-graph/learning-units.md)
+
+The learning promise (`promise`, `promiseEn`) names the new idea and what learners will be able to do with it independently. For example, “You can use the dot product to work out how far east you travel along a diagonal path and explain your answer.” In unit design, the **core** is what all learners should achieve. An **extension** adds a skill for a particular course. Learners with the intended prior knowledge should be able to solve the core tasks without the extension.
 
 ### `after`
 
 *DE: `after`* — see [Unit Ordering](skill-graph/learning-unit-progression.md)
 
-Declared order between sibling units of the same parent unit: the preceding unit is done in the intended learning flow before the next unit begins. `after` inherits order rather than demand, imposes no technical access lock, writes no mastery, and expands no knowledge context.
+`U after V` puts the goals of V before those of U in the intended sequence. This applies to sibling units, including those at the top level. For units in separate modules, order the corresponding siblings under their nearest common ancestor. `after` leaves the frontier, learning scope, knowledge context and mastery unchanged.
 
 ### Backflow
 
@@ -223,19 +229,19 @@ A goal in an earlier unit or plan unit requires, directly or transitively, a goa
 
 *DE: Vorbereitung* — see [Context & Views](skill-graph/context-and-views.en.md)
 
-A necessary atom outside a Land plan's carried seed targets receives a deterministic derived learning placement at **earliest actual need** inside the closed personal scope $L$. Justified earlier preparation of a carried target remains explicitly labeled (`reviewedPreparation`) without overwriting official source assignment.
+A learner may need a goal as preparation even when the selected view does not list it as a regular target. In the target model, its place in the sequence is where the learner first needs it. If a regular target needs to be introduced ahead of its official position, `reviewedPreparation` records the reason for the earlier placement. Its source assignment stays intact.
 
 ### Additional demand
 
 *DE: Zusatzbedarf* — see [Context & Views](skill-graph/context-and-views.en.md)
 
-Necessary prerequisite atoms in $L$ outside the selected subject seed targets $S$. Only those genuinely needed atoms are added, independently of current mastery; displaying them by unit never pulls in unneeded siblings of an external unit.
+Additional demand comprises all necessary prerequisites outside the selected targets, $L \setminus S$. If a Physics goal calls for one Mathematics skill, that skill and its prerequisites count. Other goals in the Mathematics unit enter the scope only if needed. Skills already mastered remain part of the learning basis.
 
 ### Carried in / placed in
 
 *DE: Geführt in / steht in* — see [Context & Views](skill-graph/context-and-views.en.md)
 
-*Carried in* means officially evidenced curricular source assignment (`officialSource`); *placed in* means didactic learning placement inside a plan unit. Earlier preparation or a provisional canonical phase marker creates neither Land source evidence nor learner results.
+*Carried in* identifies where the official curriculum lists a goal (`officialSource`). *Placed in* identifies where the learner encounters it in the plan. A goal can appear in the official curriculum for two stages and have a single place in the combined learning sequence.
 
 ### Default assignment
 
@@ -247,36 +253,36 @@ Explicitly labeled provisional didactic assignment (`canonicalDefault`) derived 
 
 *DE: Prüfungslücke* — see [Assessment evidence and recognition contract](skill-graph/assessment-gated-completion.md)
 
-Under the applicable recognition contract, an own content goal of a unit with assessments lacking suitable reviewed task and rubric coverage remains a failing finding (R1/R2). Repair supplies a sound assessment and independent review, never fictitious prerequisites or relaxed quality gates. The proposal of 19 November resolves no such finding and changes no gate status.
+A unit with its own assessment contract lacks the evidence required for one of its own content goals. For example, learners might be able to pass the assessment without using the skill. Closing the gap requires a suitable task, solution, scoring rubric and independent subject review (R1 and R2).
 
 <a id="sec-node-types"></a>
 ## 3. Node types (learning modes)
 
-Pedagogical goal kinds are orthogonal to the structural atomic/cluster split. See [Node Types](skill-graph/node-types.md).
+A goal’s structure tells us whether it contains other goals. Its learning mode describes what the learner does. See [Node Types](skill-graph/node-types.md).
 
 ### Understanding
 
 *DE: Verstehen*
 
-The default type: conceptual or procedural competence, coached and practised in dialogue. A goal with no special exam or memorization fields is an Understanding node; orientation goals are marked explicitly and do not test subject knowledge.
+The learner explores and practises a concept or procedure in conversation. A separately marked orientation goal introduces the topic, sparks interest and shows why it matters.
 
 ### Memorize
 
 *DE: Sich merken*
 
-A spaced-repetition goal for facts, vocabulary, notation, or selected formulas. Controlled unaided recall (*Verified Recall*) across **all required cards** of a fully resolved deck establishes permanent goal mastery; subsequent SRS review due dates do not withdraw established mastery.
+A spaced-repetition goal for facts, vocabulary, notation, or selected formulas. Learners complete the goal by recalling **all required cards** in the deck without help during Verified Recall. Completion stands when the cards come up for review again.
 
 ### Exam
 
 *DE: Selbstständig Probleme lösen, Prüfungsknoten*
 
-A goal carrying `examData`: an independent assessment or practice task with a model solution and scoring scheme. In the target model no `requires` edge points to an `Exam` goal (assessments are endpoints of prerequisite paths). The applicable recognition concept binds independent application of own content goals to R1–R5 and reviewed `coverageReviews` of declared **units with assessments**. Standalone practice tasks and Abitur exams remain selectable as usual but do not establish implicit recognition on their own. The proposal of 19 November would judge unit completion separately; it expands no existing exam's meaning.
+An assessment or practice task that the learner solves independently. In the target model, assessments are endpoints of the learning sequence. [Rules R1 to R5](skill-graph/assessment-gated-completion.md) govern recognition of a unit’s own content goals through assessment. A unit with its own assessment contract needs complete, valid `coverageReviews`. A standalone exercise or Abitur exam alone confers no such credit.
 
 ### `examData` and scoring
 
 *DE: Prüfungsdaten, Bewertung* — see [Node Types](skill-graph/node-types.md)
 
-Task content, solution content, and a scoring object with `maxPoints`, `passingPoints`, and per-step points: $\mathrm{total} = \min(\sum \text{step points}, \mathrm{maxPoints})$, passed iff $\mathrm{total} \ge \mathrm{passingPoints}$. Only passing writes mastery (`1.0`); an unsuccessful attempt is explained in dialogue without altering stored learner state, so the task can be retried.
+`examData` contains the task, model solution and scoring rubric. The score is the sum of step scores, capped at `maxPoints`. A score of at least `passingPoints` earns a pass and records mastery of the assessment goal. `coveredGoalIds` lists the goals the authors intend the task to assess. A subject review checks whether passing actually requires learners to use those skills.
 
 ### Exam Mode
 
@@ -294,7 +300,7 @@ Spaced-repetition scheduling following the SuperMemo-2 algorithm. Each card stor
 
 *DE: geprüfter Abruf* — see [Node Types](skill-graph/node-types.md)
 
-The hard recall gate on memorization cards: the coach shows only the prompt, the learner answers unaided, and only afterwards does the coach retrieve the expected answer and persist `passed` or `failed`. Ordinary SRS practice in the Cockpit never substitutes for this check.
+The coach shows the front of a card. The learner answers without help. Only then does the coach retrieve the expected answer and record `passed` or `failed`. This check provides evidence of recall. Practice updates the review schedule.
 
 ---
 
@@ -305,7 +311,7 @@ The hard recall gate on memorization cards: the coach shows only the prompt, the
 
 *DE: Schichtenmodell* — see [General Goal System and Migration](skill-graph/general-goal-system-and-migration.md)
 
-SkillPilot separates five layers that older legacy graphs sometimes mixed:
+Five layers answer different questions about the structure of a curriculum.
 
 | Layer | Holds | Example |
 | --- | --- | --- |
@@ -319,21 +325,21 @@ SkillPilot separates five layers that older legacy graphs sometimes mixed:
 
 *DE: Programmeinheit* — see [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.md)
 
-An explicit organizational structural container (year, semester, module, phase, track, exam section) forming an ordered tree via `parentUnitId` and `order`. A content goal must never be reused as a stand-in for a program unit. Under compatibility contract 1.2, a `programUnits` entry of kind `learningUnit` temporarily declares a learning unit before subject units move to declared clusters after `F8`.
+A program unit divides a program into sections such as years, terms or modules. `parentUnitId` and `order` specify its place and order in the program tree. The older 1.2 package contract also allows a `programUnits` entry of kind `learningUnit` to declare a learning unit.
 
 ### Learning unit
 
 *DE: Lerneinheit* — see [Learning Units](skill-graph/learning-units.md) and [Unit Ordering (§11.5)](skill-graph/learning-unit-progression.md)
 
-A recursively composed educational whole in the three-tier progression **Cluster $\to$ Unit $\to$ Unit with assessments**. In the binding target model, a subject unit is declared as a canonical cluster with a learning promise, `revision`, sibling `after` order, and optional `coverageReviews`; own goals (`Own(U)`) and direct child units derive from `contains`, and leaf subject units stay whole inside one plan unit across all 16 Bundesländer. Until migration (`F8`–`F11`), the three existing canonical units use compatibility contract 1.2 (`programUnits` of kind `learningUnit` with `own` placements and `parentUnitId`; see [field reference](../dev/landscape-json-field-reference.md)).
+A learning unit forms a coherent part of the learning sequence. It can contain goals of its own and child units. Completion follows from the obligations of the unit and its children within the relevant scope. SkillPilot stores no separate mastery value for the unit.
 
-Every unit obeys the ordering rules **E1–E4** without imposing technical access locks via `after`. Completion derives from child units and own obligations without a stored unit-mastery value. Adopted individual recognition under R1–R5 and its incomplete implementation remain separate from the representative unit judgement in the proposal of 19 November. The proposal neither declares all constituent atoms mastered nor waives a required child exam ([Unit evidence and applicable recognition contract](skill-graph/assessment-gated-completion.md)).
+In a Gymnasium view, every section containing a regular target forms a unit. Where a selected subject has no matching view, the corresponding catalog nodes serve this purpose. A subject supplying prerequisites alone contributes only the goals needed. An explicit `learningUnit` declaration adds the learning promise and revision. The Linear Algebra course declares its units directly on catalog nodes. E1–E4 describe the intended structure and order. Validation of existing views distinguishes errors from advisory findings.
 
 ### Goal placement
 
 *DE: Zielplatzierung* — see [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.md)
 
-An entry attaching an unchanged goal to a program unit under a reviewed context (`primary`, `secondary`, `assessed`). A placement never re-parents the content `contains` tree and never creates a duplicate occurrence in the default tree. Under compatibility contract 1.2, relation `own` temporarily records direct learning-unit ownership without attaching anything to the program tree.
+A placement identifies where a goal appears in a given context. For program units, `goalPlacements` records the relationship (`primary`, `secondary`, `assessed`). In package contract 1.2, `own` marks a learning unit’s own goal. Changing the placement preserves the goal ID and the content hierarchy defined by `contains`.
 
 ### Competency axis
 
@@ -343,9 +349,9 @@ An orthogonal taxonomy view built from `competencyCatalog` plus `competencyRefs`
 
 ### Composition view
 
-*DE: Composition View, Sichtkomposition* — see [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.md)
+*DE: Kompositionssicht* — see [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.md)
 
-An explicit, reviewed definition of the learner-facing upper tree for one resolved scope: structure nodes, labels, ordering, and references to canonical subtree roots. It contains neither newly authored atomic goals nor new `requires` edges and—where present—is the authoritative source for that scope's default tree.
+A composition view orders sections for a given context and references goals or subtrees in the shared catalog. The catalog defines the goals and their prerequisites. For each learner, the backend also applies the stored course selection and the rules for placing tasks.
 
 ### Canonical subtree reference
 
@@ -357,12 +363,12 @@ A pointer from a composition view to a reviewed cluster root of the canonical gr
 
 *DE: Projektionsrolle* — see [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.md)
 
-Authored per composition-view reference as `projectionRole` (defaulting to `target`):
+`projectionRole` defines the role of a goal referenced in a composition view. The default is `target`.
 
-- `target` — a selectable learning target in this scope; counts toward navigation, frontier, progress, and completion.
-- `prerequisiteOnly` — a supporting goal whose global mastery may unlock or block targets but which is not itself selectable here.
+- `target` marks a regular target of the view. If selected for the learner, it belongs to the initial set of goals.
+- `prerequisiteOnly` marks a prerequisite. It serves as preparation in this view. If a selected goal requires it, it enters the learner’s personal learning basis and can be studied there.
 
-Roles are never inferred implicitly from `requires`, `phase`, year, or stage. On overlap, specificity decides (direct `goalEntry` beats subtree role, deeper subtree beats broader subtree; only at equal specificity does `target` win).
+The reference determines the role. A direct `goalEntry` takes precedence over a subtree, and a nested subtree takes precedence over its parent. At equal specificity, `target` wins.
 
 ### Applicability
 
@@ -392,7 +398,7 @@ A fully determined combination such as `DE-HE / Gymnasium / G9 / SekII / Mathema
 
 *DE: Standardbaum* — see [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.md)
 
-The single tree a learner sees for a resolved scope. Every visible edge comes from exactly one explicit source (`contains`, `parentUnitId`, `goalPlacements`, or `competencyRefs`), never from title or `phase` heuristics. **Single-occurrence rule:** within one resolved scope each visible goal appears at most once and under at most one visible parent.
+The tree a learner sees for a resolved scope. Each visible goal appears at most once. The structure data and applicable placement rules determine where it appears.
 
 ### Content tree, program tree, competency view
 
@@ -404,7 +410,7 @@ The three classic view families, each with one structural source of truth (`cont
 
 *DE: Lernzielbaum und Lernkarte* — see [View Projection and Goal Placement](skill-graph/view-projection-and-goal-placement.md)
 
-Two coordinated presentations of the same resolved projection: the **goal tree** shows all structure nodes, units, non-unit clusters, and atomic goals. The **learner map** contracts all non-unit clusters along `contains`, displays units and atomic goals only (with subjects acting as filters), and draws arrows strictly between direct children of the opened unit from sibling `after` and crossing atomic `requires` without hiding backflows.
+Both displays use the same learning scope. The **goal tree** shows the structure down to individual goals. The **learner map** shows the immediate children of the open unit. Its arrows reflect sibling order and dependencies between the goals they contain.
 
 ### `phase`
 
@@ -425,7 +431,7 @@ A query-only sentinel meaning "do not restrict this dimension" during scope reso
 
 *DE: Personalisierungsstufen* — see [Levels of Personalization](levels-of-personalization.md)
 
-The four-step narrowing from curriculum to individual mastery: **1** base curriculum → **2** committed personal curriculum → **3a** current focus plus **3b** one active atomic goal → **4** global mastery. Catalog navigation such as school, university, or languages precedes Level 1 and is not learner scope.
+SkillPilot distinguishes four levels. The base curriculum (1) provides the starting point for the confirmed personal curriculum (2). Within it, the learner selects a focus (3a) and works on at most one active goal (3b). Stored results (4) apply across changes of focus.
 
 ### Base curriculum
 
@@ -435,11 +441,11 @@ The skill landscape chosen before learning starts; it provides the full goal uni
 
 ### Personal curriculum
 
-*DE: persönliches Curriculum, persönlicher Lehrplan* — see [Learning Workflow](runtime-workflows/learning-workflow.md)
+*DE: Persönliches Curriculum* — see [Learning Workflow](runtime-workflows/learning-workflow.md)
 
-The committed, longer-lived subset of the base curriculum in scope for one learner (jurisdiction or canonical view, applicable duration model, stage, subjects, and course profiles per subject). It resolves the learner-facing composition view and becomes the candidate space for focus, frontier, progress, and completion, while the backend may still consult the full graph for strict prerequisite checks. The selection supplies the atomic seed goals $S$. The personal learning basis $L$ contains $S$ and all prerequisites transitively required in the canonical graph, including necessary goals from another subject. Changing focus leaves this basis intact.
+A learner’s longer-term selection within the base curriculum can include a jurisdiction, program duration, stage, subjects and courses. It determines the regular starting goals $S$. When the learner selects a single course, the backend takes the tasks offered in that course into account. Where course filtering applies, it omits a task that directly requires a goal exclusive to the other course in the same subject. Existing results are preserved.
 
-This state is backend-owned and configured exclusively through the first-party WebGUI and Cockpit; the chat coach neither asks for nor mutates it.
+The **personal learning basis** $L$ comprises $S$ and all prerequisites needed directly or through further steps, including those from other subjects. Learners set up their personal curriculum in the web interface. They can then complete the entire learning journey in the coach chat.
 
 ### Personalization
 
@@ -451,10 +457,10 @@ The learner's authored validity choices such as jurisdiction or course profile. 
 
 *DE: Lernumfang und Fokus* — see [Behavioral Integration of the MCP Coach](runtime-workflows/openai-mcp-coach-behavioral-integration.en.md)
 
-Two levels the coach must keep apart:
+Changing focus leaves the learning scope intact.
 
-- **Learning scope:** the committed Personal Curriculum for this learner.
-- **Focus (Level 3a):** the currently selected subtree or learning corridor (`plannedGoals`) from which frontier and goal options are drawn. Once the Personal Curriculum is complete, focus is never empty: without a valid explicit selection, the highest first visible root is chosen deterministically. A year or phase may bound focus without becoming a goal.
+- The **learning scope** follows from the personal curriculum and the necessary foundations.
+- The **focus** (Level 3a, `plannedGoals`) narrows the current work to an area such as a unit or year. Without a valid explicit selection, the first visible root serves as the starting point.
 
 Frontier and goal recommendations are offered only once scope and focus are resolved.
 
@@ -462,13 +468,13 @@ Frontier and goal recommendations are offered only once scope and focus are reso
 
 *DE: aktives Ziel* — see [Learning Workflow](runtime-workflows/learning-workflow.md)
 
-Exactly one backend-confirmed atomic goal (**Level 3b**) currently worked on in UI and coach. Normally drawn from the frontier; for a non-frontier selection, the system diagnoses missing prerequisites rather than silently bypassing them.
+The atomic goal the backend confirms as the learner’s current work (Level 3b). The choice may remain open between goals. Changing the active goal alone leaves all learning results intact.
 
 ### Frontier
 
 *DE: Frontier, nächste erreichbare Lernziele* — see [Graph Definition](skill-graph/graph-definition.md)
 
-The set of not-yet-mastered **atomic** goals whose effective prerequisites are all satisfied — the didactic zone of proximal development, deterministically computed from the graph rather than guessed by the AI.
+The **frontier** is the set of open atomic goals the learner can tackle next in the current focus. The backend takes account of the learner’s progress, remaining work and the prerequisites that apply in the selected mode. This set provides the basis for ranking recommendations and choosing a goal.
 
 ### Satisfaction
 
@@ -492,21 +498,21 @@ Candidates still come from the filtered scope, but prerequisites are enforced gl
 
 *DE: fehlende Voraussetzungen* — see [Context & Views](skill-graph/context-and-views.en.md)
 
-The unsatisfied effective prerequisites of a goal, split into gaps inside and outside the active filter — the diagnostic answer to "why is this goal still locked?".
+A goal’s outstanding prerequisites inside or outside the current focus. Whether they prevent a recommendation depends on the selected mode.
 
 ### Mastery
 
 *DE: Beherrschung; Lernziel geschafft oder noch nicht geschafft* — see [Learning Workflow](runtime-workflows/learning-workflow.md) and [Assessment evidence and recognition contract](skill-graph/assessment-gated-completion.md)
 
-The single stored outcome for an atomic goal: **mastered or not mastered** (encodable as `0` and `1`, without intermediate partial grades or extra qualification tiers). Mastery belongs to stable goal IDs and applies globally across composition views. Cluster or subject progress is the weighted share of unique mastered atomic goals.
+For each atomic goal, SkillPilot uses the goal’s stable ID to record whether the learner has mastered it. This result applies across views. Each atomic goal contributes its weight once to progress.
 
-The adopted recognition rules of 4 and 11 November 2026 add **effective mastery** $M_{\mathrm{eff}} = M \cup I$, where $I$ is derived recognition of ordinary competencies in valid local assessment contracts. Exam and memory goals never enter $I$. Global revision-bound runtime implementation remains incomplete. The proposal of 19 November does not replace this applicable contract basis; its terms distinguish unit judgement, direct individual evidence and planning release.
+Under the current contract, **effective mastery** $M_{\mathrm{eff}} = M \cup I$ combines explicit results $M$ with valid derived credit $I$. Assessments and card decks need their own evidence. The runtime implements revision-bound credit only in part. If an assignment no longer requires a preparation step, that alone gives no basis for inferring global mastery.
 
 ### Unit qualification (proposal of 19 November 2026)
 
 *DE: Einheitennachweis (Vorschlag)* — see [Unit completion](skill-graph/learning-units.md#sec-proposal-unit-completion)
 
-The proposed judgement that a named subject unit at its stated level is demonstrated through its version's required evidence. Representative performances can support this judgement without assessing every detail individually. The proposal includes all stated required children; replacing their exams with a parent assessment requires a separate decision. It creates neither individual results never demonstrated nor records of a skipped opening, flashcard recall or experiment. The product decision and trials remain pending.
+The proposal would allow representative work to demonstrate achievement of a named unit at its stated level. Individual results remain a separate question. A limited decision already applies when learners explicitly choose the E.1 assignment in Physics in Hesse. Passing all four parts A to D for the required version ends the compulsory work for that assignment. Separate assignments retain their own requirements.
 
 ### Planning release (proposal of 19 November 2026)
 
@@ -544,17 +550,17 @@ A digest-bound as-of read model of one plan revision showing textual course plan
 
 The observed rate of atomic goals becoming mastered over time. The Cockpit chart counts recorded completions per calendar week; a bound pacing plan compares newly achieved planning units per effective teaching week against its target curve. Neither form is a grade or learner ranking.
 
-### Autopilot
+### AutoPilot
 
-*DE: Autopilot* — see [Frontier Goal Selection Strategies & Autopilot](didactic/frontier-goal-selection-strategies-autopilot.md)
+*DE: AutoPilot* — see [Frontier Goal Selection Strategies & Autopilot](didactic/frontier-goal-selection-strategies-autopilot.md)
 
-An opt-in mode that automatically activates the first entry of the strategy-ordered next-steps list once the active goal reaches mastered state.
+**AutoPilot** determines who chooses the next goal from the frontier. When it is on, the backend chooses. When it is off, the coach presents the eligible goals and the learner chooses in chat. If learners follow a plan, it sets the order of suggestions. With either setting, the learner can name another goal on offer.
 
 ### Selection strategy
 
 *DE: Auswahlpriorisierung* — see [Frontier Goal Selection Strategies & Autopilot](didactic/frontier-goal-selection-strategies-autopilot.md)
 
-How frontier goals are ordered: `Random` for variety across topic areas, `Sequential` for linear progression along the tree structure, and the target default `Unit by unit` (*Einheit für Einheit*, recursive descent through started and `after`-ordered up-next units without locking the frontier; runtime implementation `F13` pending). The existing strategies are stored per learner alongside autopilot and `strictMode`; this does not claim a persisted F13 selection profile yet.
+The strategy ranks eligible goals. `Random` adds variety and `Sequential` follows the tree structure. The planned “Unit by unit” strategy would consider units already started and those due next under `after`. Implementation is pending.
 
 ---
 
@@ -583,13 +589,13 @@ The revocable OAuth authorization authenticating an approved provider integratio
 
 *DE: SkillPilot Lerncoach* — see [ChatClient/Backend Communication Contract](runtime-workflows/provider-neutral-coach-boundary.en.md)
 
-The AI-facing dialogue layer turning backend state into a learning conversation. The coach leads the dialogue; the backend decides authoritatively on learning state, active filters, allowed transitions, and reachable next steps.
+The coach guides the conversation using the state supplied by the backend. Once the personal curriculum is set up, learners can enter nested units, practise, take or leave assessments, pause, resume and finish an assignment in chat. They can then choose to study other available goals.
 
 ### Cockpit
 
 *DE: Cockpit* — see [Quickstart](../quickstart/story.en.md)
 
-The SkillPilot web surface displaying learning map, progress, learning-plan status, and SRS flashcard practice. Cockpit and coach operate on the same backend learning state; the unaided recall test (*Verified Recall*) is graded through the coach flow rather than the Cockpit drill.
+The web interface shows the learner map, progress and learning plan. Learners can also practise cards here. The Cockpit and coach use the same learning state. After setting up the personal curriculum, learners can use the Cockpit as they wish.
 
 ### Safe state projection
 
@@ -616,7 +622,7 @@ A subject specialist taking responsibility for the practical trial of a curricul
 
 *DE: Vier-Stufen-Champion-Modell* — see [Four-Level Champion Model](../qa-ci/four-level-champion-model.md)
 
-The QA cascade separating machine verification from human trials: `1a` the automated CI pipeline (active today), `1b` static AI review agent and `1c` dynamic AI agent, and `2` independent human Champion trials.
+The four levels distinguish automated CI checks (`1a`), static AI review of materials (`1b`), AI trials of the learning workflow (`1c`) and independent human trials (`2`).
 
 ### QA scope
 
@@ -628,7 +634,7 @@ An explicitly configured check profile covering one learner-facing curriculum se
 
 *DE: CQR-Regel* — see [Curriculum Quality](../qa-ci/curriculum-quality-maturity-and-routes.en.md)
 
-A *Curriculum-Quality-Review* rule with a stable ID evaluated by the quality dashboard, for example `CQR-003` for bidirectional jurisdiction coverage or `CQR-101` for closed routes. CQR rules judge curriculum content quality.
+A curriculum quality rule with a stable dashboard ID. `CQR-001` checks, among other things, that `requires` links atomic goals and is transitively minimal. `CQR-101` checks whether the relevant goals lie on paths from an opening to independent application.
 
 ### GVR rule
 
@@ -640,9 +646,9 @@ A *Graph-Validation-Rollout* rule with a stable ID enforced by the CI validator,
 
 *DE: Reifegrad* — see [Curriculum Quality](../qa-ci/curriculum-quality-maturity-and-routes.en.md) and [Quality and Human-Trial Concept](curriculum-quality-and-human-trial.en.md)
 
-A cumulative, conservative rating (`M0`–`M7`) bound to an explicitly named scope and content revision. A single QA scope reaches at most `M3`; a curriculum can reach `M0` through `M7`. `M5` marks core automated readiness (sources captured, jurisdiction views proven bidirectionally, mandatory QA scopes route- and exam-complete). `M6` adds the reviewed memory layer; `M7` is the fully completed machine QA level across all five per-goal gates (`D` descriptions, `P` understanding profiles, `A` atomicity, `M` memory, `V` visualizations).
+A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
 
-Human trials by Curriculum Champions are reported as a separate attribute (not `M8`); `M7` alone does not certify human approval or classroom effectiveness.
+`M7` reports the status of machine quality assurance. Practical trials by Curriculum Champions are documented separately. Whether learners make greater progress is a further question that requires evidence of effectiveness.
 
 ### Semantic atomicity
 
@@ -661,33 +667,34 @@ A report, status snapshot, or documentation output produced by a script and carr
 <a id="sec-key-distinctions"></a>
 ## 8. Distinctions that are easy to get wrong
 
-| These are not the same | Why it matters |
+| Terms | Why the distinction matters |
 | --- | --- |
-| `contains` vs `requires` | Containment bundles content hierarchically; `requires` sequences prerequisites. Only `requires` drives the frontier. |
+| `contains` and `requires` | `contains` groups content. `requires` identifies prior knowledge needed for a specific step. |
 | `contains` vs `goalPlacement` | Content composition vs program membership. A placement never re-parents the content tree. |
-| `requires` vs effective prerequisites | `requires` records direct edges; effective prerequisites also include prerequisites inherited from ancestors during migration. |
+| `requires` and `after` | A prerequisite can extend the learning basis. Ordering siblings leaves it unchanged. |
+| Preparation and assessment coverage | A prerequisite path describes what learners need. Reviewing the task, solution and rubric establishes whether passing requires them to use it. |
 | Atomic goal vs cluster goal | Mastery, frontier, and coverage counts are defined on atomic goals; clusters only aggregate. |
 | Structural vs semantic atomicity | A leaf node without `contains` children can still bundle multiple competences. |
 | `applicability` vs `projectionRole` | `applicability` decides *whether* a goal is visible in a scope; `projectionRole` decides whether it is a `target` or `prerequisiteOnly`. |
 | `applicability` vs node type | `applicability` is contextual view metadata, not a fourth learning mode. |
 | Entry scope vs personal curriculum | Entry scope narrows a query; the personal curriculum is the learner's durably committed scope. |
 | Learning scope vs focus | Scope defines what is relevant overall; focus selects the active working corridor. |
-| Frontier vs recommendation | The frontier is computed mathematically from graph and mastery; selection strategy and autopilot only order within it. |
+| Frontier, recommendation and AutoPilot | The frontier identifies eligible goals. The selection strategy ranks them. AutoPilot determines who chooses. |
 | Optimistic vs strict mode | Same candidate goals, different prerequisite reach — strict mode is a diagnostic, not a stricter curriculum. |
-| SRS practice vs verified recall | Practice schedules review intervals; only the unaided coach recall check closes a memorization goal. |
+| Card practice and verified recall | Practice updates the review schedule. Unaided recall provides evidence of performance. |
 | SkillPilot ID vs learning session | Permanent backend-only pseudonymous identity vs fresh 24-hour key sent to the provider integration. |
 | OAuth binding vs learning session | OAuth authenticates the app/integration; the learning session selects the learner context. |
 | `phase` vs program unit | `phase` is compatibility metadata; only an explicit program unit forms a structural node. |
-| Learning unit vs personalization level | A recursively composed educational whole with derived completion vs one of the four scope/state layers. |
+| Subject unit and plan unit | A shared learning promise connects the goals in a subject unit. A plan unit places them in the teaching sequence. |
 | Learning unit vs goal difficulty | A unit of acquisition and completion vs the demand level of one goal (`level`). |
-| Unit completion vs goal availability | Fulfilled child and own obligations vs prerequisites for starting work; the target model has no technical whole-unit locks, and `after` orders without demand or mastery. |
-| Unit vs unit with assessments | Every unit obeys E1–E4 and orders via `after`; under the applicable recognition concept, implicit individual recognition is bound to an own valid assessment contract, R1–R5 and complete current `coverageReviews`. |
+| Unit completion and goal availability | Completion follows from meeting the obligations. The frontier determines which goals are within reach next. |
+| Unit and unit with assessments | E1–E4 concern structure and sequence. Recognition requires a valid assessment contract under R1–R5 with complete, current `coverageReviews`. |
 | Unit qualification vs individual result | In the proposal of 19 November, representative performance can demonstrate a unit while individually unassessed details remain open. Required evidence and individual exams actually taken remain visible. |
 | Planning release vs mastery | Proposed release concerns reviewed whole content goals owned by the passed unit for subsequent planning. It writes neither individual mastery nor new period events; the product decision remains pending. |
 | Carried in vs placed in | Evidenced official source assignment (`officialSource`) vs didactic learning placement inside a plan unit (including justified preparation and derived earliest need in $L$). |
 | Goal tree vs learner map | Full tree including non-unit subject clusters vs `contains`-contracted view showing only units and atomic goals with aggregated child arrows. |
 | QA scope vs learning route | A QA scope is a registered check profile, not a single path walked by a learner. |
-| CQR vs GVR rules | Content quality review vs structural graph validation. |
+| CQR and GVR rules | CQR rules assess curriculum quality, including graph structure. GVR rules check individual graph properties. |
 | Curriculum vs skill graph | Normative external document vs versioned operative graph model derived from it. |
 | Skill graph vs skill landscape | Formal model and semantics vs one delimited, published subject instance with `landscapeId`, Champion, and maturity level. |
 

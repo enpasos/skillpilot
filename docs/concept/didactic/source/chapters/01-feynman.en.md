@@ -2,28 +2,33 @@
 
 ### Core principle {#sec:feynman-principle}
 
-Explaining an idea in one’s own words shows how one understands it. The coach can start from what the learner already knows, suspects or wants to find out. When the topic is new, the learner gets an accessible introduction and, when helpful, a worked example.
+“If I’m going fast, am I accelerating?” A question like this can start a lesson. The coach builds on what the learner already knows or suspects. Anyone encountering the concept for the first time or asking for an explanation gets a clear introduction, with a worked example if helpful.
 
-During the conversation the learner can ask a question, try an explanation or ask for a different example. The coach answers questions and explains the point that needs clarification. The learner then has room to explain the idea again in their own words or apply it to a new case. That independent performance can contribute evidence for the goal. [Goal types](repo:docs/concept/skill-graph/node-types.md) · [Example for the local Claude candidate, in German](repo:docs/concept/didactic/claude-beta-erklaeren-2026-11-19.de.md)
+On a straight stretch of road, a bicycle speedometer reads a steady 8 metres per second for a while. The bicycle is moving fast. Its velocity stays the same during this time, so its acceleration is zero. When you first start pedalling, you can be moving much more slowly and still be accelerating.
+
+The Feynman technique invites learners to explain the idea to someone else in their own words. This often brings an unresolved question to light. Learners can also ask a question first, draw a sketch or ask to see another example in the same conversation. [Example from the Claude beta on 19 November, in German](repo:docs/concept/didactic/claude-beta-erklaeren-2026-11-19.de.md)
 
 ### Four steps for trying an explanation {#sec:feynman-steps}
 
-1. **Choose an idea.** The learner can bring a question of their own. The coach can also introduce a concept that leads into the learning goal.
-2. **Explain it in your own words.** How would you explain the idea to someone encountering it for the first time? An example of your own can help.
-3. **Find the point that needs attention.** The coach responds to something the learner has actually said. If speed and acceleration are mixed up, motion at constant speed in a straight line can help distinguish the two.
-4. **Clarify together and try again.** The coach explains the missing connection when it is needed. The learner can then revise their own explanation or interpret a similar case independently. The four steps are an option for the conversation. Their order and extent depend on what the learner already understands.
+1. **Choose an idea.** What can a speedometer tell us about acceleration?
+2. **Explain it in your own words.** “I need to see how the reading changes over time.”
+3. **Find the open question.** “If the reading goes from 2 to 6, is the acceleration always the same?” The coach compares the same change in speed over one second and over two seconds.
+4. **Take it further.** The learner can revise the explanation or sketch and interpret a sequence of readings for a bicycle slowing down.
+
+The order and extent of these steps depend on what the learner already understands.
 
 ### Benefits and application tips {#sec:feynman-benefits}
 
-- A learner’s own explanation reveals which connections they can already make.
-- A learner’s question can show which explanation, representation or application would help next.
-- An explanation that carries over to a fresh example gives the coach further evidence of understanding. Completion depends on the requirements of the particular goal.
-- The conversation can be spoken or written. Learners can also use a sketch or a diagram to show what they mean.
+The coach’s explanation supports learning. Evidence comes from the learner’s own work. If the goal is to explain a distinction, the learner’s own reasoning can show that understanding. If the goal is to calculate average acceleration from measurements, the learner also needs to interpret and use those values independently. Saying “I understand” establishes neither.
+
+The coach checks what remains unclear. A single demanding example may demonstrate several aspects at once. Once the learner has met the requirements of the [goal](repo:docs/concept/skill-graph/node-types.md), there is no quota of extra tasks to complete. When learners explicitly start an assessment, they work independently.
 
 ### From experiment to theory {#sec:experiment-to-model}
 
-When learners first develop a model, the coach guides them through one investigation. The unit opens with an observable question. Learners obtain measurements at home or work with an original experimental record supplied in chat. They identify the source, quantities, units and reference points. The first subject outcome is a record that another person can use.
+How long does a ball take to fall from different heights? In a guided investigation, learners take measurements at home or use an original experimental record supplied in chat. They identify the source, quantities, units and reference points so that someone else can use the data.
 
-The coach then invites a conjecture about the observed pattern. In free fall, dropping a ball from 80 cm takes about twice as long as dropping it from 20 cm. What would happen at constant speed? Learners check their conjecture against the data, connect it to a model and explain the associated graphs. They then use the model to predict a measurement held out when estimating its parameters. When resuming, learners can use their previous measurements. The supplied record also supports continuation when their own notes are unavailable.
+When released from rest, a ball takes about twice as long to fall 80 cm as it does to fall 20 cm. What would we expect at constant speed? Learners propose an explanation, test it against the data and explain how their model fits the graphs. They set one measurement aside when estimating the model parameters, then compare the model’s prediction with that value. When returning to the investigation, they can use their notes or the supplied record.
 
-The assessment concludes guided study with an independent application. Learners who explicitly choose a direct assessment can attempt it earlier. The map and the coach use the study order authored in the material. A general subject prerequisite is expressed as `requires` when the later goal also needs that competence across its other applicable scopes. Personal data collection, analysis of another experiment and assessment results can each be attributed to the work actually performed.
+The final assessment calls for independent application. Where direct entry is available, learners can choose to attempt the assessment earlier. Interpreting someone else’s record can demonstrate skill in analysing data. It leaves open whether the learner can take the measurements independently.
+
+During guided study, the map and coach follow the order set out in the material. A general prerequisite `requires` applies only if the later goal also needs that skill in its other contexts. See @ref{sec:frontier-autopilot} for the choice of the next eligible goal.

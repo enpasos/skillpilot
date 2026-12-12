@@ -14,53 +14,54 @@
 <a id="sec-sga-unit-design"></a>
 ## 12. Learning-Unit Design Criteria and Examples
 
-**Working proposal for expert review, 19 November 2026.** Representative unit qualifications are a proposed design. The existing curriculum and assessment contracts apply pending a product decision.
+A ball is thrown straight up and returns to its starting height after four seconds. Its average vertical velocity was zero. How can that be when it travelled so far? And at what instant was its velocity actually zero?
 
-A [learning unit](learning-units.md) needs a clear learning promise. If learners should be able to demonstrate it directly, authors must answer a second question. What independent performance would convince us that someone fulfils this promise at the stated level?
+Questions like these give the **canonical learning flow** its direction. Learners encounter an idea, understand what it explains and later use it independently in a new situation. To design a [learning unit](learning-units.md), we first ask what question opens it, which idea helps answer it and how to recognise the new ability. We then match existing goals and tasks to that purpose.
 
-Hessian kinematics provides an existing child unit and a possible qualification for its parent unit E.1. A Mathematics example poses the same question for number sense. The [subject review paper](unit-assessment-discussion-2026-11-19.de.md) contains the E.1 task drafts, scoring examples and open decisions.
+The examples illustrate the design. The contracts of each unit govern completion and recognition. The [proposal of 19 November 2026](unit-assessment-discussion-2026-11-19.de.md) on representative unit assessments remains a separate, open question.
 
 <a id="1-establish-a-secure-foundation"></a>
 <a id="sec-sga-ud-foundation"></a>
-### 12.1. Establish a Secure Foundation
+### 12.1. Canonical Learning Flow in Mathematics and Physics
 
-A learning unit bundles one coherent conceptual step: learners understand a model or a subject-matter relationship and can act independently with it. The motivation explains which question becomes answerable and why the effort pays off. A unit may correspond to a familiar topic; it may equally open up a new way of thinking that connects several topics. Its scope follows this learning promise. A final application or synthesis can also form a unit; it does not need a later unit to justify its existence.
+Physics asks how we can describe and predict the motion of the ball. Mathematics asks a more general question. How can we use changes over intervals to find the rate of change at a point? Each subject pursues questions of its own. The two meet where an idea from one enables an explanation or prediction in the other.
 
-The regular route leads from an opening question through explanation, examples and practice to independent application. Someone familiar with the unit can choose to demonstrate it directly. They should first see which parts are required and which already have valid evidence. Both routes use the same assessment standard.
+| Conceptual step | What learners can do with the example of the ball |
+| --- | --- |
+| Observe | Describe the ascent, the turn and the descent. Recognise equal heights at different times. |
+| Measure and calculate | Divide the signed change in height by elapsed time. Over the whole flight the changes cancel. The distances travelled add up. |
+| Represent | Interpret the slope of a secant over an interval on a position–time graph and investigate how it changes as intervals shrink. |
+| Generalise | Interpret the tangent slope as a local rate of change and build the derivative function from slopes at individual points. |
+| Apply | Explain the horizontal tangent at the top and why acceleration still points downwards when $v=0$. |
+| Model and test | For a throw from a platform, choose initial values and the direction of the axis, predict the flight time and check it against measurements. |
 
-Representative performances can support a judgment about the unit. An arithmetic slip may be compatible with the promise. If someone fundamentally misunderstands a central model and can still pass, the task and its scoring rule fail to support the judgment. Reviewers use concrete answers to examine both cases.
+These steps can span several school years. When an idea returns, the opening shows what the familiar model already explains and where it reaches its limits. Average velocity describes an interval. Finding the time of the turn calls for a statement about individual instants. Section [12.4](#sec-sga-ud-phys-math) takes the reverse journey from velocity to displacement, initially without integration.
+
+**Mathematics takes the question further.** With the positive axis pointing upwards, $v=0$ and $a<0$ at the highest point. Does a horizontal tangent alone imply a local maximum or minimum? At an interior point with $f'(x_0)=0$, a negative $f''(x_0)$ guarantees a local maximum and a positive $f''(x_0)$ a local minimum. If $f''(x_0)=0$, the test is inconclusive. For both $f(x)=x^3$ and $g(x)=x^4$, the first and second derivatives vanish at zero. Only the derivative of $g$ changes from negative to positive there. That explains why only $g$ has a local minimum there.
+
+**Physics tests the model.** Reversing the positive direction of the axis for the same throw changes the signs of the velocities and acceleration. The predicted flight time must stay the same. This variation reveals whether learners can connect measurements, representations and a model independently.
 
 <a id="2-recognising-a-meaningful-boundary"></a>
 <a id="sec-sga-ud-boundary"></a>
 ### 12.2. Recognising a Meaningful Boundary
 
-A boundary is supported by an understandable shared learning promise and by an independent application that can test the whole claimed conceptual step. A recognisable transition to later demands is another important reason; a final unit needs no successor. Subject proximity and dense prerequisite connections are indications, not an automatic cut. A sparse, transitively minimal chain can also be closely connected. Shared foundations such as equations or number sense connect many topics without turning them into one giant unit.
+The learning promise determines what belongs together. For a graphical introduction to the derivative it might read “Given an unfamiliar graph, I can explain how average rates of change lead to the slope at a point.” A task that requires a symbolic limit calculation asks for more. Either the promise explicitly includes the calculation or the common core needs a task that can be solved graphically.
 
-In the target design the Cockpit tree and graphical learning map share the same hierarchy of units and atomic goals in the same personal scope. Each goal has the same parent path in both views. Prerequisites and linked materials may appear on other boards while keeping their original placement.
+**From core to extension.** An extension adds a skill. It can be compulsory in a given course. To test the core, we check its prerequisites and work through every step needed to pass the assessment without the extension or material from later units. A fitting title and a formally valid sequence can hide a gap here.
 
-The following justifications are unsuitable:
+**From subject to course.** The same skill keeps its goal identity across subjects. The second derivative test for extrema can be a regular target with its own assessment in one course and serve only as preparation for choosing a method in another. Preparation does not automatically bring its assessment into scope. We therefore also check the learning path in a course where the goal has a different role (Section [3.3](view-projection-and-goal-placement.md#sec-sga-vp-units)). In conversation it helps to name the immediate use. “The slope will tell you how fast the ball is moving at that instant.”
 
-- "There already is an assessment": the assessment must arise from the learning promise; its existing scope does not determine the unit.
-- "The group needs at least a few goals": the learning promise and the application that can be demonstrated determine the scope. An atomic goal opens directly. A folder containing only that goal without a distinct learning path adds no level to learner navigation.
-- "The heading looks tidy": an additional parent heading creates neither coherence nor a new learning outcome.
-- "Then all edges fit": prerequisites are neither invented nor removed to make a desired partition fit afterwards.
+**From topic to module.** A strand such as mechanics can recur at several points in a course. Comparing a mass on a spring with an electrical oscillator requires both models. Whether explaining the circuit itself requires the mechanical oscillator depends on the specific reasoning involved. A module groups only units that can be studied in one continuous block in the intended sequence. The size and number of modules follow from each subject’s needs. A final synthesis can stand on its own.
 
-A subject-matter questionable edge is a finding of its own. Its review must not be replaced by silently narrowing the meaning of the goals involved. Even an atomically acyclic sequence can, through poor grouping, produce a contradiction between whole blocks; boundary or nesting must then be reconsidered.
+How can we test the boundary? We solve a task from the first unit using only the knowledge available at that point. If it calls for a later unit, we review the structure and prerequisites against the learning promise. Each prerequisite change needs its own subject-matter justification.
 
 <a id="the-knowledge-context-of-a-unit"></a>
 <a id="sec-sga-ud-frame"></a>
 #### 12.2. The Knowledge Context of a Unit
 
-Whatever elaborates the goals of a unit addresses a learner who knows some things and does not yet know others. This knowledge is the [knowledge context](knowledge-context.md): a projection of the skill graph that says for every goal what it builds on, what is secured, what builds on it, and which neighbouring subject matter is not yet secured (Product Owner requirement of 13 November 2026). The knowledge context of a unit is the union of the contexts of its own goals and assessments. Nothing is written for a unit by hand.
+The [knowledge context](knowledge-context.md) shows which prior knowledge the graph establishes for each goal. A view of the entire unit helps with design. An explanation draws on the prerequisites of the goal at hand. An assessment relies on its own prerequisites, including in the sample solution and scoring rubric.
 
-In a unit on differentiating polynomial functions, the context secures power functions with natural exponents, their multiples and sums, and the rules the unit develops. Trigonometric, exponential, and logarithmic functions and the product and chain rules are not secured. An application in this unit, and equally the image of one of its goals, then shows a polynomial function and never $\sin x$ or $e^x$, however natural such an example looks to an author who knows the whole subject.
-
-Two rules follow for the design of a unit:
-
-1. **Every elaboration stays inside.** Tasks and sample solutions of the own assessments, memory cards, practice tasks, goal images, and the coach's examples for the unit's goals use only what the context secures and what the unit develops. Whatever leaves it is assigned to the wrong unit or is changed.
-2. **The graph must suffice.** If the unit needs something that its context does not secure, the graph lacks a prerequisite, a goal reaches into later subject matter, or the boundary is wrong. That is a finding for subject review. No edge is invented and no goal text is narrowed to remove it.
-
-The context is derived before tasks, cards, and images of the unit are written or reviewed. It is the same in every curriculum context, because the prerequisite relation is canonical: neither "planned for the same school year" nor a sibling `after` order unlocks concepts inside $W(g)$; in E3’s case of two distinct child units, `after` orders the prerequisite child unit before the dependent one (when either branch is an own atom, demand itself provides the order), whereas only atomic `requires` paths secure concepts for tasks, cards, images, and explanations.
+For example, a unit might introduce differentiation of polynomials. An example with $\sin x$ or $e^x$ requires further knowledge. Until that is available, we choose a polynomial example. If the promised performance itself requires more prior knowledge, we review the prerequisite path or the unit boundary.
 
 <a id="3-learn-demonstrate-and-continue-learning"></a>
 <a id="sec-sga-ud-loop"></a>
@@ -70,9 +71,9 @@ The context is derived before tasks, cards, and images of the unit are written o
 
 A direct entrant sees the learning promise and the performances required. In a task on superposition, the learner must decide independently how to relate the two motions in time. Whether they must actually perform the experiment depends on the claim. Analysing supplied data may leave experimental execution unobserved.
 
-A gap can lead back to focused work. Once the solution is known, the familiar case serves as practice. A new qualifying attempt that claims independent model choice needs an equivalent, sufficiently fresh situation. The validity and cost of providing such variants need trials.
+When a gap emerges, the coach returns to the open question and gradually withdraws support. Learners may retry the same task. After seeing a solution, a sufficiently different case gives better evidence of independent model choice. The existing [rules for assessment attempts](context-and-views.en.md#sec-exams) still apply.
 
-Passing creates no record of attending the introduction or completing skipped exercises. Later recommendations use only the reviewed scope of the version passed. The sibling relation `after` orders units without creating a subject prerequisite. [Unit progression](learning-unit-progression.md)
+From the opening to completion, learners should be able to study, pause and resume in coach chat. In a trial, we ask them to pick up the open question after a pause and explain what they can now decide on their own in a changed situation. A formal graph check alone cannot tell us this.
 
 <a id="4-main-example-motion-with-constant-acceleration-upper-secondary-physics"></a>
 <a id="sec-sga-ud-physics"></a>
@@ -112,7 +113,7 @@ At $t=2\,\mathrm{s}$ the position reaches its maximum and the velocity is zero, 
 
 What is needed are the mathematical skills these tasks actually require: using terms and units and solving equations, including the quadratic equations that occur. If the chosen task demands derivatives, those must be available beforehand as well. An application visible in the physics task does not prove the complete corresponding mathematics goals across the board; their own meaning and valid evidence count for that.
 
-The knowledge context of this example secures the description of motion in diagrams, uniform motion, and average and instantaneous velocity, together with linear functions and the reading of graphs. Vectors and motion in two dimensions, forces as causes, and derivatives and integrals are not secured. Neither are quadratic equations: no prerequisite path of the two goals provides them, although the tasks need them. That is a finding under the second rule of the knowledge context of a unit.
+The knowledge context of this example secures the description of motion in diagrams, uniform motion, and average and instantaneous velocity, together with linear functions and the reading of graphs. Vectors and motion in two dimensions, forces as causes, and derivatives and integrals are not secured. Finding the impact time for a throw from a platform also calls for solving a quadratic equation. Neither goal secures this prior knowledge. We therefore review the prerequisite path and the demands of the task.
 
 Uniform motion can form a sensible subject-matter entry, for example to distinguish velocity from acceleration. This creates no obligation to complete every physics unit that comes earlier in the calendar first.
 
@@ -144,13 +145,13 @@ The Hessian E.1 learning map for G8 and G9 links measurement and one-dimensional
 
 A possible course leads from representations of position, velocity, and acceleration through uniform and uniformly accelerated motion to independent components and their composition. For an idealised projectile without air resistance, horizontal and vertical motion are described separately in a fixed frame of reference and recombined at the **same time**. Independence follows from this model; it does not hold for arbitrary superposed motions.
 
-Since 24 November 2026 E.1 has four child structures in learning order: “Uniform motion”, “Free fall of heavy balls”, “Ball and feather, air and vacuum” and “Two motions at once”. Each holds one of the four required parts A–D; only the second is a declared unit with its own opening. The acceleration protocol D requires motion graphs and the distinction between displacement and distance travelled after a reversal; missing that distinction, the vertical throw C lost coverage of the full acceleration goal. A learner who solves A, B and C but still confuses the two has an outstanding part D. [Parts, thresholds and planning effect (§13)](assessment-gated-completion.md#sec-unit-assessment-example)
+The learning map starts with “Uniform motion”. Parts A and D appear in “Free fall of heavy balls”, C in “Ball and feather, air and vacuum” and B in “Two motions at once”. All four sections have their own openings. The explicitly selected E.1 assignment requires all four passes for the relevant version. Learners who pass A, B and C still have to draw motion graphs in D and distinguish displacement from distance travelled after a reversal. [Parts, thresholds and planning effect (§13)](assessment-gated-completion.md#sec-unit-assessment-example)
 
 <a id="recognition-inside-a-larger-unit"></a>
 <a id="sec-sga-ud-phys-recognition"></a>
 #### 12.4. What E.1 evidence means for later learning
 
-Of the twelve content goals only accelerated motion is released for planning, through D, even before A, B and C. For the other eleven the observed performance samples only part of the skill or leaves it unobserved: someone who correctly interprets supplied fall data has yet to demonstrate performing a fall experiment. The E.1 route can be complete while a separately assigned experiment remains open. Subject reviewers judge whether the four performances support the agreed promise and whether a different promise could be demonstrated with fewer required parts. [Goal-by-goal review](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-planning-release-2026-11-24/coverage-review.actual.json)
+Of the twelve content goals in the E.1 contract, only accelerated motion is eligible for planning credit. A pass on D suffices if the receipt was bound to the reviewed release at grading. For the other eleven the observed performance samples only part of the skill or leaves it unobserved: someone who correctly interprets supplied fall data has yet to demonstrate performing a fall experiment. The E.1 route can be complete while a separately assigned experiment remains open. Subject reviewers judge whether the four performances support the agreed promise and whether a different promise could be demonstrated with fewer required parts. [Goal-by-goal review](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-planning-release-2026-11-24/coverage-review.actual.json)
 
 <a id="what-textbook-structures-show"></a>
 <a id="sec-sga-ud-phys-textbooks"></a>
@@ -200,30 +201,28 @@ The existing edge from the goal "Use multiplication and integer division as inve
 <a id="sec-sga-ud-validity"></a>
 ### 12.6. How unit order, evidence and recommendations fit together
 
-A workable structure first answers in what order the subject can be learned. Qualification requires an additional answer about what passing actually demonstrates.
+In the target model the [ordering rules E1–E4](learning-unit-progression.md) apply separately to the subject structure and to each Land plan. A section without an assessment organises the learning path. The task, scoring and reviewed coverage determine what a pass demonstrates. A separate check (F8) determines whether each leaf subject unit fits intact within one plan unit in each Land.
 
-Every unit — whether an assessment-free plan unit, a parent subject unit, or a leaf unit with assessments — must first satisfy the four **ordering rules E1–E4** ([Unit Progression](learning-unit-progression.md)):
+- **E1.** Units are nested or disjoint. Each goal has exactly one learning placement in the full plan.
+- **E2.** The actual prerequisites of all goals, including assessments, must fit the intended sequence. If the first unit’s assessment requires a goal in the second and the second follows the first, the first cannot be studied as a block. A synthesis across subjects may need a later placement.
+- **E3.** For a dependency between two child units, the declared sibling order must put the preparatory unit before the dependent one.
+- **E4.** An order already implied through other siblings needs no further `after`.
 
-- **E1 (Subtree and projection shape):** A subject unit is a declared canonical cluster (own goals and child units derive from `contains`), and a plan unit is a projected plan container; leaf subject units stay whole inside a single plan unit across all 16 Bundesländer.
-- **E2 (Contiguous block order):** There exists an order of all atoms that respects atomic demand and `after` while keeping every unit contiguous. Thus the child-block graph formed by crossing demand and `after` must be acyclic at every unit, including the virtual root. Path convexity alone does not suffice: for $\operatorname{Own}(U)=\{a,c\}$, $\operatorname{Own}(V)=\{b,d\}$, $a\to b$, and $d\to c$, the atomic graph is acyclic and both sets are path-convex, yet the blocks require each other.
-- **E3 (Sibling-local completeness of `after`):** Whenever an atom beneath sibling unit $B$ requires an atom beneath sibling unit $A$ of the same parent unit, $B$ follows $A$ in the declared `after` order (zero backflows against unit order; no `requires` edge points to an assessment goal).
-- **E4 (Irredundancy):** No declared `after` link repeats what already follows transitively across other siblings in `after`.
+A feasible sequence leaves learners free to choose among reachable goals. `after` adds nothing to the learning scope or knowledge context and grants no recognition.
 
-**Proposal of 19 November.** Alongside individual evidence, only the reviewed release of a unit’s own ordinary content goals upon completion of that unit version would count for planning. The same standard applies to each goal on both routes. A child can already release its own goals while the parent route remains open. [Unit evidence and planning](assessment-gated-completion.md#sec-proposal-planning-release)
+**What applies today.** The [recognition rules R1–R5](assessment-gated-completion.md#sec-why-graph-not-enough) specify when an ordinary goal a unit owns can be recognised before the whole unit is complete. A [recognised goal](completion-semantics-clarification-2026-11-04.md) retains its meaning in other subjects. Work may also cease to be necessary in a particular scope because no outstanding obligation needs it. This creates no new individual evidence.
 
-Reviewers record the learning promise, level, required components, tasks and scoring, aspects left open, and the planning effect for each atom. A subsequent version may require an additional skill. Old results retain the meaning of the version passed. An unsuccessful direct attempt leads to advice on the observed gap. Prior successes remain valid.
+**What prior work demonstrates.** Interpreting the initial value and growth factor of an exponential function leaves the ability to calculate doubling time untested. Before merging similarly named goals, compare the performances required and the scoring rules that applied at the time. Earlier results retain their original meaning. Additional requirements still need evidence.
 
-Subject trials are particularly important in three places. Do task and rubric actually require the intended independent decision? Does the observed performance justify relying on every *whole* atom claimed? When a later task first needs an unresolved skill, is a short individual check or supported first application more appropriate? A required practical demonstration is a separate obligation in either case.
-
-**Contract in force, 4/11 November.** The three declared subject units retain their assessments and coverage reviews. Under R1–R5 an ordinary goal a unit owns can gain recognition before the whole unit is complete, once the relevant local obligations have been met. That recognition applies globally. Today’s runtime can already credit a goal because no open obligation in the evaluated scope still needs it. The proposal of 19 November would defer additional planning release until the owning unit version is complete. [Confirmed decision](completion-semantics-clarification-2026-11-04.md)
+**What remains open.** The [proposal of 19 November](assessment-gated-completion.md#sec-proposal-planning-release) would distinguish a judgement about the whole unit from the release of individual goals for later planning. Alongside individual evidence, only reviewed releases of a unit’s own content goals from a fully passed unit version would count. A child unit could release its goals while the parent route was still open.
 
 <a id="7-short-design-sheet"></a>
 <a id="sec-sga-ud-sheet"></a>
 ### 12.7. Short Design Sheet
 
-1. Which question invites curiosity? What should learners be able to do independently, and at what level?
-2. Which goals and required children belong to the unit? Where can it meaningfully begin and end? Do unit order, canonical prerequisites, knowledge context and learning placement fit the relevant views? Does each declared `after` rest on demand between its two units, or on a didactic reason recorded in a quality card ([Graph Definition §11.5](learning-unit-progression.md#sec-declared-unit-order))?
-3. How does the coach explain a new idea? What can they demonstrate, and how can learners try it with decreasing support?
-4. Which required performances and valid prior results are visible before a direct attempt? Which concrete task demands the promised decision in an integrated situation?
-5. Which sample answer must pass, and which must fail despite correct incidental calculations? Does the version justify each proposed atomic planning effect? What may the overall judgment leave open?
-6. What feedback helps after an unsuccessful attempt? After solution disclosure, is an equivalent fresh task available for an independent demonstration? What open questions need trials with subject experts and learners?
+1. **Learning promise.** Which question arouses curiosity? Which idea helps answer it? What can learners then do on their own?
+2. **Prior knowledge.** Which action needs which prerequisite? What is first taught here? Is the [order](learning-unit-progression.md#sec-declared-unit-order) justified, with any purely pedagogical `after` explained in the quality card?
+3. **Course.** Can learners complete the core and its assessment without the extension? If a goal serves only as preparation, which next step needs it?
+4. **Learning path.** How does the coach build on familiar ideas? Where does support fade? What can learners see about requirements and prior achievements before a direct attempt?
+5. **Evidence.** Which answer should pass? Which central misconception must surface even when the arithmetic is correct? Which goals do the task and scoring actually cover?
+6. **Continuing.** How can learners resume after a mistake or a pause? What new situation can we use with learners to test whether they can transfer the idea?

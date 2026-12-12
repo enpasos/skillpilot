@@ -14,47 +14,44 @@
 <a id="sec-frontier-autopilot"></a>
 ## 2. Frontier Goal Selection Strategies and Autopilot
 
-This chapter specifies how SkillPilot orders available next goals on the learner's frontier and how the optional **Autopilot** mode transitions between goals.
+A learner who can explain motion from a graph might want to calculate acceleration next. The backend checks whether that goal is already within reach. The **frontier** contains the goals available for the next step. The learning strategy orders suggestions. **AutoPilot** determines who chooses the next goal.
 
 <a id="sec-selection-strategies"></a>
 ### 2.1. Frontier goal selection strategies
 
-Once the backend determines the valid frontier (`stateMachineOptions`) from the skill graph, personal curriculum scope, and mastery state, selection strategies order those candidate goals to match different study habits.
+The backend considers the Personal Curriculum, current focus, prerequisites and prior results. Standard mode checks prerequisites within the focus. In strict mode, unmet prerequisites outside the focus can also block entry. Narrowing the focus alone grants no credit for outside prerequisites. [Context and Views](../skill-graph/context-and-views.en.md)
 
 #### Strategy 1: Random (*Abwechslung*)
 
-- **Concept:** Introduces variety by shuffling the currently reachable frontier goals.
-- **Use case:** Suited to learners who want interleaved practice across topics or want to avoid fatigue from staying in a single branch too long.
-- **Implementation:** The backend supplies the valid `stateMachineOptions` set; the client shuffles the list deterministically (or on refresh) to present a varied selection without violating `requires` prerequisites.
+The Cockpit shuffles the individual goals on display. This gives learners who like switching topics a varied list. The order on screen does not determine which goal the backend starts automatically.
 
 #### Strategy 2: Sequential (*Schritt für Schritt*)
 
-- **Concept:** Follows a structured progression along the curriculum tree.
-- **Use case:** Suited to learners who prefer completing one topic cluster cleanly before moving to the next branch.
-- **Implementation:** Candidate goals are ordered by their hierarchical tree position (tree index / stable goal order), prioritizing sibling goals within the current branch before advancing to subsequent branches.
+The Cockpit preserves the order of the offered goals. After completion during free study, AutoPilot first looks for a suitable next step near the previous goal. Recommended preparation can take priority. If the branch offers no suitable next step, the first eligible goal on the ordered frontier is a candidate. Voluntary work starts only on request.
 
 #### Strategy 3: Unit by Unit (*Einheit für Einheit* — target default; `F13` pending)
 
-- **Concept:** Follows declared subject learning units, plan units, and their sibling `after` order ([Graph Definition §11.5](../skill-graph/learning-unit-progression.md#sec-unit-by-unit)) without narrowing the computed frontier or introducing technical unit locks.
-- **Use case:** Target default mode for learners who want to work through an opened unit coherently up to its assessments before moving on to the next unit.
-- **Proposed selection (`F13` pending).** Descent from the root considers children with a reachable goal in `stateMachineOptions`. An already started child unit that is up next according to sibling order and subject dependencies has priority. Other children that are up next follow, then other started units, then remaining candidates. Under the contract in force since 4/11 November, completion is based on effectively mastered atoms, including explicitly required assessments and memory goals. Learner choice and an active plan take precedence. Orientation rules apply at first entry.
+This proposed strategy would help learners finish a unit they have started, including its assessments. The `after` order between sibling units guides recommendations. It adds no prerequisites to the scope and blocks no eligible goal.
 
-**Under discussion.** In the proposal of 19 November, a learner can deliberately start a unit with outstanding prerequisites. That choice applies only to entry into that unit. For the next guided recommendation, the backend would still check direct and transitive prerequisites in the selected focus mode. It could draw on individually demonstrated goals ($M$) and whole content goals released by their fully demonstrated owning unit versions after subject review ($F_{\mathrm{plan}}$). [Proposed frontier](../skill-graph/assessment-gated-completion.md#sec-proposal-planning-release)
+Starting at the root, the procedure considers only children with an eligible goal at each level. A unit that is both started and due next comes first. Other children due next follow, then other started units and finally the remaining candidates. The same order applies within the chosen unit. Completion covers the learner’s share of the unit, including its required assessments and card recall. Learner choice, a plan being followed and the rules for unit openings still apply. [Graph Definition on Unit by Unit](../skill-graph/learning-unit-progression.md#sec-unit-by-unit)
+
+**Open proposal of 19 November.** A deliberate choice to enter a unit with outstanding prerequisites would apply only to that unit. The backend would check prerequisites again when making the next regular recommendation. The [frontier proposal](../skill-graph/assessment-gated-completion.md#sec-proposal-planning-release) discusses which skills demonstrated for a specific unit revision could count.
 
 <a id="sec-autopilot-mode"></a>
 ### 2.2. Autopilot mode
 
-After the learning scope is configured, the entire learning path must be available in coach chat. Autopilot governs only the choice of the next frontier goal. With it off, the learner chooses in chat. With it on, the backend chooses and the coach guides the learner to that goal in chat. This also applies to plan-guided learning. [Product decision](https://github.com/enpasos/skillpilot/blob/main/AGENTS.md#binding-product-decision-on-learning-entirely-in-coach-chat)
+Once the Personal Curriculum is set up, the entire learning path must be available in coach chat, including study with a plan. The Cockpit and learning map are optional. [Product decision](https://github.com/enpasos/skillpilot/blob/main/AGENTS.md#binding-product-decision-on-learning-entirely-in-coach-chat)
 
 #### Current runtime behavior
 
-- **Trigger:** Fires when the current `activeGoal` transitions to the **Mastered** state.
-- **Selection:** Picks the **first** goal from the valid frontier after applying the configured selection strategy (*Random*, *Sequential*, or target default *Unit by Unit*). When an active learning plan governs progression (see [8.2](../runtime-workflows/existing-learner-teacher-view.md#sec-existing-learner-setup)), plan handoff rules take precedence and generic Autopilot is suppressed.
-- **Action:** Invokes `setActiveGoal(nextGoalId)` automatically without requiring manual tree selection.
+- **AutoPilot off.** The coach offers the eligible goals. The learner chooses in chat. When following a plan, its next goal appears first. “Continue” selects that goal. Naming just a subject switches focus and leaves the goal open.
+- **AutoPilot on.** The backend chooses from the same frontier. When the learner follows a plan, plan continuation takes priority. The learner can still ask for another goal from the offer. Assessments and unit assignments have their own rules for continuing.
+- **After completion.** Once the save is confirmed, the coach reports success and names the next goal if the backend has selected one. Even if that goal is already active, the learner has time for questions or a break. Teaching the new goal begins once the learner wants to continue.
+
+Reading the coach context saves no goal choice. During free study, Claude and ChatGPT can receive the backend’s choice on entry when no goal is active. The coach then starts the marked goal in a separate step. The [coach interface](../runtime-workflows/provider-neutral-coach-boundary.en.md) describes the conditions and version requirements.
 
 #### Configuration and persistence
 
-- **UI:** Configured in the *Mein Lehrplan* (*Personal Curriculum*) settings modal.
-- **Persistence:** Stored on the backend `Learner` entity (`learningStrategy`, `autoPilot`, `strictMode`, `showGoalVisualizationsInChat`) so preferences persist across sessions and devices.
-- **API:** Updated via `PUT /api/ui/learners/{skillpilotId}/preferences` using a partial JSON payload (`learningStrategy`, `autoPilot`, `strictMode`, `showGoalVisualizationsInChat`); omitted fields keep their persisted values.
-- **Strict-mode interaction:** `strictMode` determines whether frontier prerequisites are checked only within the active scope (*optimistic*) or across the complete global prerequisite closure (*strict*; see [Context and Views](../skill-graph/context-and-views.en.md)).
+Learners can set their strategy, AutoPilot and strict mode in *Personal Curriculum*. The backend saves preferences in `Learner` across devices. A `PUT /api/ui/learners/{skillpilotId}/preferences` request can update `learningStrategy`, `autoPilot`, `strictMode` and `showGoalVisualizationsInChat` individually. Omitted fields keep their values.
+
+See [4.10](unified-learning-plan-status.en.md#sec-plan-status-selection) for how the next study steps relate to a daily or weekly target.

@@ -1,6 +1,8 @@
 # Umsetzungsplan: Lerneinheiten für Mathematik und Physik
 
-**Stand: 15. November 2026. Arbeitsgrundlage.** Dieser Plan ersetzt den
+**Weiterarbeit ab 11. Dezember 2026.** Der [kanonische Lernfluss für Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md) führt die fachliche Planung fort. Die [drei Fälle der Phase 0](canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) verbinden beide Fächer schon beim ersten Entwurf. Die Stufen unten halten die damalige Reihenfolge, Datenform und Pilotabnahme fest. Für die heutige Modellierung gelten die [Darstellung der Einheiten](../concept/skill-graph/learning-units.de.md#sec-unit-representation) und der [Wissenskontext](../concept/skill-graph/knowledge-context.de.md). Der [hessische E.1-Pilot](hessen-physik-e1-vorschau.md) hat eigene Regeln für den gewählten Auftrag.
+
+**Arbeitsstand vom 15. November 2026.** Dieser Plan ersetzt den
 [Plan vom 5. November](learning-units-implementation-plan.md) und den
 eingefrorenen Plan gleichen Namens auf dem Archivzweig von
 [PR #83](https://github.com/enpasos/skillpilot/pull/83). Er beschreibt Sollzustand
@@ -33,7 +35,7 @@ Der Product Owner hat am 12. November 2026 entschieden:
   [#122](https://github.com/enpasos/skillpilot/pull/122) und
   [#125](https://github.com/enpasos/skillpilot/pull/125) erledigt.
 - Den Einheitenkatalog leiten wir blockweise selbst aus dem kanonischen Graphen
-  und dem [Entwurfsbogen](../concept/skill-graph/learning-unit-design-and-examples.md)
+  und dem [Entwurfsbogen](../concept/skill-graph/learning-unit-design-and-examples.de.md#sec-sga-ud-sheet)
   her. Ein externer Vorschlag ist höchstens benannte Herkunft, kein Vertrag.
 - Einheitenfolgen sind Ordnungen ohne Zugangssperren: Das bestätigte
   Strukturmodell verwendet `after`, während nur atomare `requires` den
