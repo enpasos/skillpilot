@@ -3,6 +3,7 @@ package com.skillpilot.backend.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.landscape.LearningGoal;
+import com.skillpilot.backend.service.srs.SrsDeck;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
@@ -98,7 +99,7 @@ public class ChampionPracticeFingerprint {
                         if (resource == null || !resource.exists()) return null;
                         try (var input = resource.getInputStream()) {
                             // Card semantics, including selection tags, are part of the practiced station.
-                            semantic.put(key, practicedCards(mapper.readTree(input).get("cards"), includeOriginGoalIds));
+                            semantic.put(key, practicedCards(mapper.readTree(input), includeOriginGoalIds));
                         }
                     }
                 }
@@ -113,14 +114,27 @@ public class ChampionPracticeFingerprint {
      * The practiced content of a deck's cards. The understanding-goal relation
      * ({@code originGoalIds}) is release metadata, not practiced card content: it
      * decides when a card enters the learner's box, not what the learner recalls.
-     * Excluding exactly this field keeps every fingerprint of a deck that gains the
-     * field identical to its value before, so existing evidence stays valid.
+     * A 1.0 package carries the same metadata as marked goal tags. Restore its
+     * original tags before hashing, including on the legacy evidence path.
      */
-    private static JsonNode practicedCards(JsonNode cards, boolean includeOriginGoalIds) {
-        if (includeOriginGoalIds || cards == null || !cards.isArray()) return cards;
+    private static JsonNode practicedCards(JsonNode deck, boolean includeOriginGoalIds) {
+        JsonNode cards = deck.get("cards");
+        if (cards == null || !cards.isArray()) return cards;
+        boolean packaged = "1.0".equals(deck.path("deckFormatVersion").asText());
         com.fasterxml.jackson.databind.node.ArrayNode practiced = cards.deepCopy();
         for (JsonNode card : practiced) {
-            if (card instanceof com.fasterxml.jackson.databind.node.ObjectNode object) object.remove(ORIGIN_GOAL_IDS);
+            if (!(card instanceof com.fasterxml.jackson.databind.node.ObjectNode object)) continue;
+            if (!includeOriginGoalIds) object.remove(ORIGIN_GOAL_IDS);
+            if (packaged && object.get("tags") instanceof com.fasterxml.jackson.databind.node.ArrayNode tags) {
+                List<String> raw = new ArrayList<>();
+                tags.forEach(tag -> raw.add(tag.asText()));
+                List<String> authored = SrsDeck.authoredPackageTags(raw);
+                if (authored == null) object.remove("tags");
+                else if (!authored.equals(raw)) {
+                    tags.removeAll();
+                    authored.forEach(tags::add);
+                }
+            }
         }
         return practiced;
     }

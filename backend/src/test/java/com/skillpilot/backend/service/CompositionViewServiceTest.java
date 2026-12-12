@@ -497,6 +497,21 @@ class CompositionViewServiceTest {
                 .containsExactly(List.of("Direct inner", "Outer"), List.of("Unrelated canonical parent", "Subtree root", "Outer"));
         assertThat(service.findLearnerFacingFocusAncestorPaths("focus-path-view", "requires-decoy", structuralGoals))
                 .isEmpty();
+        assertThat(service.findCoachPreparationPaths("focus-path-view", "requires-decoy", structuralGoals, Map.of()))
+                .isEmpty();
+        assertThat(service.findCoachPreparationPaths("focus-path-view", "direct-leaf", structuralGoals, Map.of()))
+                .isEmpty();
+        Map<String, Object> preparation = Map.of("kind", "goalEntry", "goalId", "requires-decoy",
+                "projectionRole", "prerequisiteOnly", "acquisitionPlacement", true);
+        Map<String, Object> selected = Map.of("viewId", "focus-path-view", "rootNodes", List.of(
+                preparation, Map.of("kind", "structure", "id", "course", "label", "Course",
+                        "children", List.of(preparation))));
+        var views = Map.of("focus-path-view", selected);
+        assertThat(service.findCoachPreparationPaths("focus-path-view", "requires-decoy", structuralGoals, views))
+                .extracting(path -> path.stream().map(CompositionViewService.CompositionStructureResolution::nodeId).toList())
+                .containsExactly(List.of("course"));
+        assertThat(service.findLearnerFacingFocusAncestorPaths("focus-path-view", "requires-decoy", structuralGoals, views))
+                .isEmpty();
         assertThat(service.findLearnerFacingFocusAncestors(
                         "focus-path-view",
                         "composition:other-view:structure:direct-inner",

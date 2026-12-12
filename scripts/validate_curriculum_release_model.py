@@ -259,20 +259,48 @@ def goal_review_fingerprint(goal: Mapping[str, Any], rule_version: str) -> str:
 
 
 def project_source_deck(value: Mapping[str, Any]) -> dict[str, Any]:
-    """Project a memory-deck source onto the closed package card-deck format 1.0.
+    """Independently recover the expected card-deck 1.0 origin encoding."""
+    expected = copy.deepcopy(dict(value))
+    version = expected.pop("schemaVersion", None)
+    for card in expected.get("cards", []):
+        tags = card.get("tags", [])
+        label = f"card {card.get('id')}"
+        require(isinstance(tags, list) and all(isinstance(t, str) for t in tags), f"Invalid tags on {label}")
+        require(not {"skillpilot:origin-mirror", "skillpilot:origin-mirror-only"}.intersection(tags),
+                f"Reserved package tag on {label}")
+        mirror = [tag for tag in tags if tag.startswith("goal:")]
+        if "originGoalIds" not in card:
+            require(version != 2 or not mirror, f"Missing origins on {label}")
+            continue
+        ids = card.pop("originGoalIds")
+        require(isinstance(ids, list) and bool(ids)
+                and all(isinstance(i, str) and bool(i.strip()) and i.strip() == i for i in ids)
+                and len(ids) == len(set(ids)), f"Invalid origins on {label}")
+        encoded = ["goal:" + i for i in ids]
+        if mirror:
+            require(sorted(mirror) == sorted(encoded), f"Contradictory origin tags on {label}")
+        else:
+            marker = "skillpilot:origin-mirror" if "tags" in card else "skillpilot:origin-mirror-only"
+            card["tags"] = tags + [marker] + encoded
+    return expected
 
-    Source format 2 (contracts/memory-deck/v2) adds the deck marker `schemaVersion`
-    and the card field `originGoalIds`. Card-deck 1.0 has neither; the package keeps
-    the reviewed relation in `lanes.memoryCards.activeCardDecisions[].originGoalIds`.
-    """
-    projected = copy.deepcopy(dict(value))
-    projected.pop("schemaVersion", None)
-    cards = projected.get("cards")
-    if isinstance(cards, list):
-        for card in cards:
-            if isinstance(card, dict):
-                card.pop("originGoalIds", None)
-    return projected
+
+def check_runtime_card_origins(
+    decks: Sequence[tuple[str, Mapping[str, Any]]],
+    primary_cards: Mapping[tuple[str, str], Mapping[str, Any]],
+    reviews: Mapping[tuple[str, str], Mapping[str, Any]],
+) -> None:
+    """Every edition keeps the primary deck's card order and reviewed origins."""
+    for _, deck in decks:
+        key = deck["deckId"]
+        expected = [card_id for deck_id, card_id in primary_cards if deck_id == key]
+        require(bool(expected) and expected == [card["id"] for card in deck["cards"]],
+                f"Card identities or order differ in {key}@{deck['language']}")
+        for card in deck["cards"]:
+            ids = [tag[5:] for tag in card.get("tags", []) if tag.startswith("goal:")]
+            reviewed = reviews.get((key, card["id"]), {}).get("originGoalIds")
+            require(isinstance(reviewed, list) and bool(reviewed) and sorted(ids) == sorted(reviewed),
+                    f"Card origins differ from review for {key}/{card['id']} in {deck['language']}")
 
 
 def card_review_fingerprint(card: Mapping[str, Any], rule_version: str) -> str:
@@ -3078,13 +3106,17 @@ def build_expected_quality_evidence(
             )
             key = (deck_id, card["id"])
             require(key not in primary_cards, f"Duplicate primary card identity {key}")
+            tags = card.get("tags", [])
+            if "skillpilot:origin-mirror" in tags or "skillpilot:origin-mirror-only" in tags:
+                tags = [tag for tag in tags if tag not in ("skillpilot:origin-mirror", "skillpilot:origin-mirror-only")
+                        and not tag.startswith("goal:")]
             primary_cards[key] = {
                 "deckId": deck_id,
                 "cardId": card["id"],
                 "front": card.get("front"),
                 "back": card.get("back"),
                 "category": card.get("category"),
-                "tags": card.get("tags", []),
+                "tags": tags,
             }
     card_record_by_key: dict[tuple[str, str], Mapping[str, Any]] = {}
     removed_card_count = 0
@@ -3102,6 +3134,7 @@ def build_expected_quality_evidence(
         )
         card_record_by_key[key] = record
         removed_card_count += record.get("status") == "remove"
+    check_runtime_card_origins(compiled_decks, primary_cards, card_record_by_key)
     active_card_decisions: list[dict[str, Any]] = []
     for key, card in primary_cards.items():
         record = card_record_by_key.get(key)

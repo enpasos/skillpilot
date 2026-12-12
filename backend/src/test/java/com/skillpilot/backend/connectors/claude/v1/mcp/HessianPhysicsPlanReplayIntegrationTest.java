@@ -251,10 +251,14 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             // Grundkurs, G9 and G8: the course does not offer the Q4 exams that still required the transistor switch
             // and the structure of the solar system ("Q4-Klausuraufgaben Physik selbstständig lösen", for the transistor
             // also "Festkoerperphysik und Halbleiterelektronik"); passed practice tasks of the block cover both. At the
-            // original learning state the block is complete, and continuation goes on beyond it to the fallback the
-            // capture records for a complete block (see "-children-6" above).
+            // original learning state the block is complete. Continue beyond it in the current open offer.
             assertThat(historicalTargetCreditedInTheCourse(block, target)).as("only the course rule credits it").isTrue();
-            assertThat(offered).isEqualTo(MOTION_OPENING);
+            // The E-phase preparation precedes motion. CrossStage places the lower-stage preparation
+            // earlier still. The transistor replay already includes it among the passed prerequisites.
+            String lower = "65365dce-f33f-49d8-9516-42f75883aa86";
+            String upper = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
+            boolean lowerOpen = learners.getMastery(learnerId).getOrDefault(lower, 0.0) < 1.0;
+            assertThat(offered).isEqualTo("CrossStage".equals(stage) && lowerOpen ? lower : upper);
             assertContinuationBeyondTheBlock(block, target, offered, today);
             return;
         }

@@ -1067,6 +1067,12 @@ jobs:
           python -B scripts/run_package_consumer_smoke.py --self-test
           SKILLPILOT_FULL_PACKAGE_CONFORMANCE=false \
             bash scripts/run_curriculum_release_model_conformance.sh
+      - name: Compare card selection and topics in both package languages
+        working-directory: .
+        run: |
+          app/node_modules/.bin/tsx app/scripts/testPackageCardSelection.ts \
+            contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json \
+            tmp/curriculum-release-model/mathematik-v1.5-a
       - name: Test unit learning material schema gate
         working-directory: .
         run: python -B scripts/test_unit_learning_material_schema.py -v

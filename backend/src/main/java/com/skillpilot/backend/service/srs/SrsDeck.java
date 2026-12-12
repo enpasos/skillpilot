@@ -25,6 +25,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class SrsDeck {
 
     private static final String GOAL_TAG_PREFIX = "goal:";
+    private static final String GENERATED_MIRROR = "skillpilot:origin-mirror";
+    private static final String GENERATED_ONLY = "skillpilot:origin-mirror-only";
     private static final SrsDeck MISSING = new SrsDeck(List.of(),
             new Failure("Required memorization deck is missing", null));
 
@@ -161,6 +163,16 @@ public final class SrsDeck {
             } else {
                 understanding = goalTags(tags);
             }
+            if ("1.0".equals(data.get("deckFormatVersion")) && hasGeneratedMirror(tags)) {
+                if (cardMap.containsKey("originGoalIds")) {
+                    return invalid(List.of(), "Package card has two origin encodings");
+                }
+                try {
+                    tags = authoredPackageTags(tags);
+                } catch (IllegalArgumentException malformed) {
+                    return invalid(List.of(), malformed.getMessage());
+                }
+            }
             cards.add(new SrsCard(id, front, back, stringValue(cardMap.get("category")), tags, understanding));
         }
         return firstDefect == null ? new SrsDeck(cards, null) : invalid(cards, firstDefect);
@@ -186,6 +198,41 @@ public final class SrsDeck {
             goals.add(text.trim());
         }
         return List.copyOf(goals);
+    }
+
+    /**
+     * Card-deck 1.0 needs goal tags for release. Only generated mirrors are transport
+     * metadata. Keep all authored tags for selection and for saved practice evidence,
+     * including the distinction between absent and empty tag lists.
+     */
+    public static List<String> authoredPackageTags(List<String> tags) {
+        if (!hasGeneratedMirror(tags)) return tags;
+        boolean absent = tags.contains(GENERATED_ONLY);
+        List<String> authored = new ArrayList<>();
+        int markers = 0;
+        int origins = 0;
+        for (String tag : tags) {
+            if (tag.equals(GENERATED_MIRROR) || tag.equals(GENERATED_ONLY)) {
+                markers++;
+            } else if (tag.startsWith(GOAL_TAG_PREFIX)) {
+                String id = tag.substring(GOAL_TAG_PREFIX.length());
+                if (id.isBlank() || !id.equals(id.trim())) {
+                    throw new IllegalArgumentException("Invalid package card origin");
+                }
+                origins++;
+            } else {
+                authored.add(tag);
+            }
+        }
+        if (markers != 1 || origins == 0 || (absent && !authored.isEmpty())
+                || tags.size() != new HashSet<>(tags).size()) {
+            throw new IllegalArgumentException("Invalid package card origin mirror");
+        }
+        return absent ? null : authored;
+    }
+
+    private static boolean hasGeneratedMirror(List<String> tags) {
+        return tags != null && (tags.contains(GENERATED_MIRROR) || tags.contains(GENERATED_ONLY));
     }
 
     private static List<String> goalTags(List<String> tags) {

@@ -90,7 +90,7 @@ PINNED_HELPER_SHA256 = {
     "scripts/package_consumer_browser_smoke.cjs": "b328b8ab63f8df6143602a2b2fd71fcf88008b7c4de7e2f9845a1fb476081f6e",
     "scripts/package_consumer_runtime.init.gradle": "e084d70053a16a9a499a3cab7e807035d9179ee0f318f26318de798f096b470b",
     "scripts/package_consumer_sandbox_entry.py": "32c348c4912271f3773705477bd4f2d86ad332ed2a68a92498188f45879499d3",
-    "scripts/package_consumer_smoke_http.py": "7a9c5943480e9d223367dc4c54164029d936d557d8072c623c669ad5a471668a",
+    "scripts/package_consumer_smoke_http.py": "d66a383bb0d1188e69378022682fa7bfe68432de37e4ea70d5540b9d1b7a64f2",
 }
 
 BACKEND_CLASSPATH_RESOURCES = (

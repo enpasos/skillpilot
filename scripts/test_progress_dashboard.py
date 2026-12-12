@@ -3,6 +3,7 @@
 """Test the live dossier, workflow results and the shared historical counting rules."""
 
 from datetime import datetime
+from pathlib import Path
 import hashlib
 import json
 import subprocess
@@ -1149,12 +1150,65 @@ class LearningFlow(unittest.TestCase):
         files[names[-1]] = b"changed"
         self.assertIsNone(flow.board_counts(record, files.get, views))
 
+    def test_board_measurement_is_bound_to_the_material_index_and_each_exercise(self):
+        names = [f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{x}.de.json"
+                 for x in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
+        files = {path: path.encode() for path in names}
+        prior = hashlib.sha256(b"".join(p.encode() + b"\0" + hashlib.sha256(files[p]).digest()
+                                        for p in sorted(files))).hexdigest()
+        index = "curricula/unit-learning-materials.json"
+        path = "DE/Gymnasium/materials/mathematik/intro.json"
+        files[index] = json.dumps({"materials": [path]}).encode()
+        files["curricula/" + path] = b"exercise"
+        entries = [p.encode() + b"\0" + hashlib.sha256(files[p]).digest() for p in sorted(files)]
+        counts = {"combinations": 2, "backflows": 1}
+        record = {"inputsSha256": hashlib.sha256(b"".join(entries)).hexdigest(), "unitMaterials": True,
+                  "regions": [{"jurisdiction": "DE-BY", "before": counts, "after": counts}],
+                  "before": counts, "after": counts, "checkedLocations": 2, "diff": []}
+        self.assertIsNotNone(flow.board_counts(record, files.get, []))
+        folders = {"pilotExams": "current", "complex": "previous"}
+        files["previous/boards.actual.json"] = json.dumps(
+            dict(record, inputsSha256=prior, unitMaterials=False)).encode()
+        self.assertIsNotNone(flow.current_boards(folders, files.get, [], {}))
+        for bad in [{}, dict(record, checkedLocations=0), dict(record, unitMaterials=False),
+                    dict(record, regions=[], after={"combinations": 2, "backflows": 0})]:
+            files["current/boards.actual.json"] = json.dumps(bad).encode()
+            self.assertIsNone(flow.current_boards(folders, files.get, [], {}))
+        files["current/boards.actual.json"] = json.dumps(record).encode()
+        self.assertIsNotNone(flow.current_boards(folders, files.get, [], {}))
+        files["curricula/" + path] = b"changed"
+        self.assertIsNone(flow.board_counts(record, files.get, []))
+        self.assertIsNone(flow.current_boards(folders, files.get, [], {}))
+        files["curricula/" + path] = b"exercise"
+        files[index] = json.dumps({"materials": []}).encode()
+        self.assertIsNone(flow.board_counts(record, files.get, []))
+
+    def test_single_slit_updates_only_the_reviewed_sections_and_preserves_every_arrow(self):
+        root = Path(__file__).resolve().parents[1]
+        plan = json.loads((root / "scripts/config/progress-dashboard-plan.json").read_bytes())["learningFlow"]
+
+        def boards(step):
+            return json.loads((root / plan[step] / "boards.actual.json").read_bytes())
+
+        record, pilot = boards("singleSlit"), boards("pilotExams")
+        self.assertTrue(flow.same_pilot_locations(pilot, boards("complex")))
+        self.assertTrue(flow.single_slit_locations(record, pilot))
+        for bad in (dict(record, checkedLocations=349), dict(record, diff=[{"view": "de-de-gym-physics-gk"}]),
+                    dict(record, arrowGroups=[]), dict(record, unitMaterials=False),
+                    dict(record, after=dict(record["after"], diagnostics=0)),
+                    dict(record, regions=record["regions"][:-1])):
+            self.assertFalse(flow.single_slit_locations(bad, pilot))
+        record["locationChanges"][0]["parents"][0]["before"].reverse()
+        self.assertFalse(flow.single_slit_locations(record, pilot))
+
     def test_main_comparison_requires_matching_inputs_and_consistent_regions(self):
         source = {"base": "a" * 40, "before": {"backflows": 5, "digest": "data"},
                   "regions": [{"jurisdiction": "DE-BY", "before": {"backflows": 5}}]}
 
         def diff(*args):
             self.assertIn("app/src", args)
+            self.assertIn("curricula/unit-learning-materials.json", args)
+            self.assertIn(f"{flow.GYM}/materials", args)
             self.assertIn(f"{flow.GYM}/composition-views/physik", args)
             self.assertIn(f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json", args)
             if "changed" in args:
@@ -1294,6 +1348,18 @@ class LearningFlow(unittest.TestCase):
         self.blobs["pr:" + path] += b" "
         self.assertIsNone(self.measure()["preview"])  # No remaining difference to main.
 
+    def test_single_slit_counts_only_with_the_matching_task_receipt(self):
+        self.plan.update(physicsReview="revised", singleSlit="slit")
+        path = "slit/tasks/task-correction.successor.actual.json"
+        binding = dict(self.binding, successorRecord={**self.binding["successorRecord"], "path": path})
+        self.blobs["pr:" + path] = self.receipt
+        self.blobs["pr:" + flow.W1] = json.dumps({"successors": [binding]}).encode()
+        review = self.measure()["preview"]["physicsReview"]
+        self.assertEqual(review["sources"], {"singleSlit": [self.goal[:8]]})
+        self.assertEqual(review["tasks"], [self.goal[:8]])
+        self.blobs["pr:" + path] += b" "
+        self.assertIsNone(self.measure()["preview"])
+
     def test_physics_review_binds_the_revision_and_its_test_plan_separately(self):
         self.plan["physicsReview"] = "revised"
         name = "revised/tasks/task-correction.successor.actual.json"
@@ -1304,10 +1370,11 @@ class LearningFlow(unittest.TestCase):
         result = self.measure()
         self.assertEqual(result["main"]["physicsReview"]["tasks"], [])
         self.assertEqual(result["preview"]["physics"], [])
-        self.assertEqual(result["preview"]["physicsReview"], {"tasks": [self.goal[:8]], "tests": 0, "placements": []})
+        self.assertEqual(result["preview"]["physicsReview"], {
+            "tasks": [self.goal[:8]], "sources": {"physicsReview": [self.goal[:8]]}, "tests": 0, "placements": []})
         self.blobs["pr:backend/src/test/java/" + flow.REVISION_TEST.replace(".", "/") + ".java"] = b"test"
         self.blobs["pr:" + name] += b" "
-        self.assertEqual(self.measure()["preview"]["physicsReview"], {"tasks": [], "tests": 9, "placements": []})
+        self.assertEqual(self.measure()["preview"]["physicsReview"], {"tasks": [], "sources": {}, "tests": 9, "placements": []})
 
     def test_placements_check_input_order_and_count_each_view_once(self):
         children = [{"goalId": goal} for goal in ["other", "units", "mass"]]

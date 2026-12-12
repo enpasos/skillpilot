@@ -90,7 +90,7 @@ PINNED_HELPER_SHA256 = {
     "scripts/v1.3/package_consumer_browser_smoke.cjs": "f3bc947aee48eb9bbeac8e9f975b655f35cde6dfbd3f0a947801230ca0a92643",
     "scripts/package_consumer_runtime.init.gradle": "e084d70053a16a9a499a3cab7e807035d9179ee0f318f26318de798f096b470b",
     "scripts/package_consumer_sandbox_entry.py": "32c348c4912271f3773705477bd4f2d86ad332ed2a68a92498188f45879499d3",
-    "scripts/package_consumer_smoke_http.py": "7a9c5943480e9d223367dc4c54164029d936d557d8072c623c669ad5a471668a",
+    "scripts/package_consumer_smoke_http.py": "d66a383bb0d1188e69378022682fa7bfe68432de37e4ea70d5540b9d1b7a64f2",
 }
 
 BACKEND_CLASSPATH_RESOURCES = (
@@ -1618,6 +1618,7 @@ def self_test() -> None:
         *,
         goals: list[dict[str, Any]] | None = None,
         preferences_status: int = 200,
+        origin_id: str | None = None,
     ):
         preference_calls: list[tuple[str, str, Any]] = []
 
@@ -1644,6 +1645,7 @@ def self_test() -> None:
             "learner/id",
             fixture_goals if goals is None else goals,
             {"fixture-deck"},
+            origin_id=origin_id,
         )
         expected_preference_call = (
             f"/api/ui/learners/{encoded_learner}/preferences",
@@ -1784,6 +1786,44 @@ def self_test() -> None:
             expected_required_action="orientActiveGoal",
         ),
     )
+
+    # The v1.5 mathematics fixture requires one additional, ordinary goal. The
+    # orientation may neither reveal the deck nor allow activation by ID.
+    def origin_responses():
+        sequence = fixture_json_responses()
+        path, method, _, status, response, body = sequence[1]
+        roots = ["orientation-goal", "origin", "memory-goal"]
+        sequence[1] = (path, method, {"goalIds": roots}, status, response, body)
+        path, method, request_body, status, orientation, _ = sequence[10]
+        origin_frontier = {
+            **orientation,
+            "frontier": [{"id": "origin"}],
+            "stateMachine": {"requiredAction": "setActiveGoal", "goalOptions": [{"id": "origin"}]},
+        }
+        active = {"activeGoal": {"id": "origin"}, "stateMachine": {"requiredAction": "teachActiveGoal"}}
+        saved = {**orientation, "savedGoalId": "origin"}
+        sequence[10:11] = [
+            (path, method, request_body, status, origin_frontier, helper_module.canonical_json(origin_frontier)),
+            sequence[4],
+            (sequence[6][0], "POST", {"goalId": "origin", "redirect": False}, 200, active, helper_module.canonical_json(active)),
+            (path, method, {"goalId": "origin", "mastery": {"origin": 1.0}}, 200, saved, helper_module.canonical_json(saved)),
+        ]
+        return sequence
+
+    def run_with_origin(sequence):
+        origin = {"id": "origin", "type": "atomic", "requires": ["orientation-goal"]}
+        return run_fixture_helper(sequence, goals=[*fixture_goals, origin], origin_id="origin")
+
+    _, origin_evidence = run_with_origin(origin_responses())
+    if origin_evidence.get("fixtureOriginGoalId") != "origin":
+        raise SmokeFailure("The origin fixture did not bind the ordinary goal")
+    early_offer = origin_responses()
+    early_offer[10] = fixture_json_responses()[10]
+    expect_fixture_failure("memory offered before card origin", lambda: run_with_origin(early_offer))
+    early_activation = origin_responses()
+    path, method, body, _, response, raw = early_activation[11]
+    early_activation[11] = (path, method, body, 200, response, raw)
+    expect_fixture_failure("memory activated before card origin", lambda: run_with_origin(early_activation))
 
     wrong_memory_mode = fixture_json_responses()
     path, method, body, status, response, _response_body = wrong_memory_mode[13]
@@ -2261,6 +2301,7 @@ def main(argv: Iterable[str] = sys.argv[1:]) -> int:
     expected = {
         "activeLockSha256": sha256_bytes(lock_bytes),
         "selectedPackage": selected,
+        "runtimeContractVersion": load_json(package_root / "metadata/manifest.json")["runtimeContractVersion"],
         "legacyDeckRoute": legacy_route,
         "rawDeckRoute": raw_route,
         "hostRepositoryPath": str(REPO_ROOT),

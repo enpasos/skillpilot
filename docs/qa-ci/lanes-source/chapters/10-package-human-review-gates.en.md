@@ -10,7 +10,7 @@ This chapter consolidates the six strictly independent human sign-off gates that
 | Gate | Open scope | Blocks | Primary work source |
 | --- | --- | --- | --- |
 | `HR-001` Visual quality | Current hash-bound visual inventory; human approvals separate from M7 | Domain publication readiness | `curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json` |
-| `HR-002` Image rights | `871` asset decisions in the 1.5 ledger | Public redistribution | `curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-complex-20261212.review.json` |
+| `HR-002` Image rights | `871` asset decisions in the 1.5 ledger | Public redistribution | `curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-card-origins-20261212.review.json` |
 | `HR-003` Non-binary rights | `3` class decisions (`skillpilot-data`, `official-source-evidence`, `generated-metadata`) | Public redistribution | Same redistribution ledger |
 | `HR-004` Source-text verification | `481` record decisions (alongside `9,497` technical matches) | Source QA / promotion | `curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261212-complex.review.json` |
 | `HR-005` Ontology sign-off | `1` hash-bound domain/ontology and legal expert sign-off | Ontology promotion | `DPK-008c` FWU receipt & `DPK-008d` reverse receipt |
