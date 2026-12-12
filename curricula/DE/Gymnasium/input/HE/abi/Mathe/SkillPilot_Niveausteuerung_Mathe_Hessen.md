@@ -3,7 +3,11 @@
 
 > Zweck dieses Dokuments: Aufgaben so zu entwerfen, dass sie **zielgenau** (GK vs. LK, Teil 1 vs. Teil 2, Niveau 1 vs. Niveau 2) sind – und insbesondere im LK **nicht** nur Arbeitsschritte abfragen, sondern **mehrschrittige Lösungswege** erfordern, die Lernende selbst entwickeln.
 
+**Abgleich mit gestellten Prüfungen.** Für jeden Teil eine echte Aufgabe mit vergleichbaren Hilfsmitteln heranziehen. Festhalten, welche Verfahrenswahl, Rechnung oder Deutung Lernende selbst leisten und welche Zwischenergebnisse sie erhalten. Für die [gesamte Prüfung](../../../../../../../docs/production-pipelines/exam-example.de.md#sec-pp-exam-standard) zusätzlich jede zulässige Auswahl aus Pflicht- und Wahlaufgaben prüfen. Der [hessische Abiturerlass 2026, Abschnitte II und 19](https://kultus.hessen.de/sites/kultus.hessen.de/files/2024-06/la26-abiturerlass.pdf#page=77) setzt einschließlich Auswahl 285 Minuten im GK und 330 im LK an. Auch im LK gehören zugängliche Einstiege zum Vergleich mit einem echten Heft.
+
 ---
+
+**Vorrang bei einer Abitursimulation.** Die folgenden Faustregeln helfen beim Entwerfen einzelner Aufgaben. Für das Heft entscheiden die geltenden hessischen Vorgaben und der Vergleich mit tatsächlich gestellten Prüfungen. Eine zusätzliche Hürde braucht dort einen fachlichen Grund. Ein hoher Wert in der internen Rubrik belegt für sich kein Abiturniveau.
 
 ## 1. Begriffe und Mapping
 
@@ -250,12 +254,12 @@ Bewerte jede Aufgabe auf 0–2 Punkte je Kriterium (max 10):
 - Teil 2: Analysis‑Wahl + Pflichtbereiche.
 - Alle drei Sachgebiete insgesamt abgedeckt.
 
-### 7.2 Niveaudoing‑Checks
+### 7.2 Fachlicher Anspruch
 - Jede „Niveau 2“-Aufgabe erfüllt `min_decision_points ≥ 1` und `min_justification_steps ≥ 1`.
 - LK insgesamt enthält ausreichend AB3‑Prozesskompetenzen (z. B. 53–56 / 59 / 82–84 / 126 / 131–133).
 
 ### 7.3 Tool‑Checks (Teil 2)
-- Mindestens 1 Stelle mit **inverser** Tool‑Nutzung (Quantil/Parameter/n).
+- Bei einer inversen Fragestellung prüfen, welche Entscheidung die Lernenden selbst treffen und welche Rechnung das Werkzeug übernimmt. Eine solche Fragestellung kommt nur dort vor, wo sie zur Referenzprüfung passt.
 - Tool‑Ergebnisse werden **interpretiert** und **geprüft** (nicht nur hingeschrieben).
 - Eingaben/Outputs sind dokumentierbar (keine „Blackbox“).
 

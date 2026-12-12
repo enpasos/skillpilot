@@ -131,8 +131,8 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
     {
       title: 'Fortschritts-Dashboard',
       path: '/__progress-dashboard/',
-      description: 'Zeigt den Stand der sechs Phasen für Mathematik und Physik. Vergleicht die Nachweise auf main mit dem lokal bekannten PR.',
-      scope: 'Lernwege, Ziele, Aufgaben, Kurse und Nachweise aus dem Dossier',
+      description: 'Zeigt den Fortschritt im Gymnasium, die voraussichtlichen Termine und den Stand der Wochenziele.',
+      scope: 'Produktstrukturplan, Sprints und Lernfluss in Mathematik und Physik',
       group: 'maintenance',
       serverPage: true,
       icon: TrendingUp,
@@ -211,8 +211,8 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
     {
       title: 'Progress Dashboard',
       path: '/__progress-dashboard/',
-      description: 'Tracks the six phases for mathematics and physics. Compares evidence on main with the locally known PR.',
-      scope: 'Learning paths, goals, tasks, courses and evidence from the dossier',
+      description: 'Tracks progress across Gymnasium subjects, estimated completion dates and weekly goals.',
+      scope: 'Product breakdown, sprints and the learning flow in mathematics and physics',
       group: 'maintenance',
       serverPage: true,
       icon: TrendingUp,

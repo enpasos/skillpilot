@@ -1,10 +1,27 @@
 # Kanonischer Lernfluss für Mathematik und Physik am Gymnasium
 
-**Arbeitsgrundlage für die Umsetzung · 11. Dezember 2026 · Fassung 1.6**
+**Fachlicher Entwurf vom 11. Dezember 2026 · Fassung 1.6 · Vorgehen aktualisiert am 12. Dezember 2026**
 
-Wann steht ein senkrecht geworfener Ball für einen Augenblick still? Die Physik erklärt die Bewegung. Die Mathematik klärt, wie sich aus Messwerten eine momentane Änderungsrate gewinnen lässt. Der [fachliche Entwurf](../concept/skill-graph/learning-unit-design-and-examples.de.md#sec-sga-ud-foundation) entwickelt beide Fragen weiter. Dieses Dossier zeigt, wo wir dafür die bestehenden Lernziele, ihre Voraussetzungen und die Aufgaben prüfen müssen.
+<a id="steuerung"></a>
 
-**Hier beginnen wir.** In [Phase 0](#phase-0) prüfen wir neun Einheiten an drei Lernwegen. [Anhang E](#faelle) nennt die Ziele, Aufgaben und offenen Fragen. Die Tabellen für [Physik](#physik) und [Mathematik](#mathematik) halten den vollständigen Entwurf fest. Die [Übergänge](#uebergaenge) und [möglichen Zusammenführungen](#zusammenfuehrungen) sind Vorschläge für die fachliche Arbeit.
+## Auf einen Blick · Was wir erreichen und wie wir steuern
+
+**Ziel.** Lernende können am Ende jeder Einheit eine neue Aufgabe selbstständig lösen und ihre Lösung erklären. Der Einstieg zeigt, wozu sie das brauchen. Alles nötige Vorwissen ist rechtzeitig erreichbar. Das gilt für Mathematik und Physik in allen 16 Ländern, auch beim Lernen allein im Coach-Chat.
+
+**Welches Niveau streben wir an?** Wer zum Studium das Bundesland wechselt, soll auf gemeinsamem Vorwissen aufbauen können. Für dieselbe Fähigkeit orientieren wir uns in allen Ländern an der [höchsten vergleichbaren Anforderung aus echten Abiturprüfungen](#abiturniveau), getrennt nach grundlegendem und erhöhtem Niveau. Eine komplette SkillPilot-Abiturprüfung bildet Niveau und Charakter des jeweiligen Landesabiturs ab.
+
+**Wie wir schneller werden.** Wir entwerfen die Einheit von der Abschlussaufgabe her. Welche Idee muss man verstehen, welche Schritte muss man vorher lernen? Wir entwickeln den Lernweg einmal, prüfen ihn im konkreten Kursangebot und übertragen ihn auf vergleichbare Kurse. Wiederkehrende Abläufe im Chat prüfen wir automatisch. Der Product Owner kann gezielt neue oder strittige Beispiele ausprobieren. Die übrige Arbeit läuft weiter.
+
+**Wo lohnt es sich, jetzt in die Breite zu gehen?** Bei den [komplexen Zahlen](https://github.com/enpasos/skillpilot/blob/4acd1049875be2df501800de1be65e7f0d2dded7/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-v1/README.md) war die Reihenfolge der Rechenschritte schon verbessert. Warum braucht man überhaupt neue Zahlen? Diese Frage fehlte am Anfang. Ein Einstieg kann acht Kursansichten verbessern. Der [Sprint](http://127.0.0.1:8770/#sprint) macht überprüfbar, ob er dort ankommt. Ob er die Lernenden bis zur selbstständigen Anwendung trägt, prüfen wir an der ganzen Einheit.
+
+| Was der Rückblick zeigt | Wie wir darauf reagieren |
+| --- | --- |
+| Die eigene Aufgabe gibt den entscheidenden Schritt vor, den das Abitur verlangt. | Den Schritt vorher üben und im Abschluss an einem neuen Fall selbstständig verlangen. |
+| Ein Lernweg trägt auch im zweiten Kurs. | Auf vergleichbare Angebote übertragen und die nächste fachliche Lücke angehen. |
+| Dieselbe Lücke taucht in mehreren Einheiten auf. | Die gemeinsame Ursache beheben und an einem zweiten Beispiel prüfen. |
+| Viele Einzelteile werden fertig, aber kein weiterer Lernweg lässt sich durchspielen. | Die nächste Einheit vom Einstieg bis zur selbstständigen Anwendung fertigstellen, bevor wir weitere Einzelteile produzieren. |
+
+[Stand und Termine](http://127.0.0.1:8770/) · [Drei Lernwege zum Nachprüfen](#faelle) · [Lieferungen und Belege](stage-plan-management-summary.md)
 
 ## Was feststeht und was wir prüfen
 
@@ -24,12 +41,59 @@ Die Fassung 1.6 übernimmt die Tabellen der Fassung 1.5, ergänzt die fehlenden 
 
 Für die Schulcurricula ist [M8 · Didaktisch geprüfte Lerneinheiten](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) als nächster QS-Meilenstein nach M7 vorgesehen. Die Lernwege in Mathematik und Physik liefern die ersten Schulfälle. Bis zum vollständigen Nachweis wird ausgewiesen, welche Einheiten und Kursvarianten bereits geprüft sind.
 
+Wann steht ein senkrecht geworfener Ball für einen Augenblick still? Die Physik erklärt die Bewegung. Die Mathematik klärt, wie sich aus Messwerten eine momentane Änderungsrate gewinnen lässt. Der [fachliche Entwurf](../concept/skill-graph/learning-unit-design-and-examples.de.md#sec-sga-ud-foundation) entwickelt beide Fragen weiter. Dieses Dossier zeigt, wo wir dafür die bestehenden Lernziele, ihre Voraussetzungen und die Aufgaben prüfen müssen.
+
 ### 0.1 Vier Fragen für jede Einheit
 
 1. **Was soll jemand selbstständig können?** Eine Leitfrage, die tragende Idee und eine Aufgabe mit nachvollziehbarer Bewertung bestimmen das Lernversprechen. Der [Entwurfsbogen](../concept/skill-graph/learning-unit-design-and-examples.de.md#sec-sga-ud-sheet) genügt dafür.
 2. **Welche Vorbereitung braucht die konkrete Handlung?** Ein atomarer Bedarf gehört zu `requires`. Ein vorhandener Pfad kann ihn bereits sichern. Die [Reihenfolge `after`](../concept/skill-graph/learning-unit-progression.de.md) ordnet ganze Geschwistereinheiten. Sie vergrößert weder die persönliche Lernbasis noch den [Wissenskontext](../concept/skill-graph/knowledge-context.de.md) und sperrt kein erreichbares Ziel.
 3. **Wie erscheint dasselbe Ziel im Kurs?** Wir entwerfen die fachliche Einheit einmal und prüfen die Einbettung in allen 16 Ländern. Die amtliche Zuordnung, der tatsächliche Lernplatz und die Rolle als reguläres Ziel oder Vorbereitung können sich unterscheiden. In der geltenden [Darstellung der Einheiten](../concept/skill-graph/learning-units.de.md#sec-unit-representation) zählen die wirksame Sicht und der Katalog, wo er den Kurs liefert. Die [Lösung für Lineare Algebra](course-units-on-clusters-concept-2026-12-01.md) ist ein Beispiel für Katalogeinheiten. Ihre Übertragung auf die Gymnasialfächer ist zu prüfen.
 4. **Wie geht die Person weiter?** Nach Einrichtung des Personal Curriculum muss der ganze Weg im Chat möglich sein. AutoPilot regelt die Wahl unter erreichbaren Zielen. Nach einer Pause soll die Person an die offene Frage anknüpfen können. Erst eine selbstständige Leistung im vereinbarten Umfang gibt Aufschluss über das erreichte Können.
+
+<a id="abiturniveau"></a>
+
+#### Vom echten Abitur zurück zur Einheit
+
+**Gemeinsames Können, landesspezifischer Stoff.** Themen und Zeitpunkt folgen dem jeweiligen Lehrplan, soweit der Lernweg trägt. Für eine gemeinsame Fähigkeit vergleichen wir tatsächlich gestellte Aufgaben über Ländergrenzen hinweg, getrennt nach grundlegendem und erhöhtem Anforderungsniveau. Ausgangspunkte sind etwa die bayerischen Prüfungen in [Mathematik](https://www.isb.bayern.de/schularten/gymnasium/leistungserhebungen/abiturpruefung/mathematik) und [Physik](https://www.isb.bayern.de/schularten/gymnasium/leistungserhebungen/abiturpruefung/physik/) sowie die [ländergemeinsamen Aufgabenpools](https://www.iqb.hu-berlin.de/de/schule/sekundarstufe-ii/abituraufgabenpools/).
+
+**Wie wählen wir den Maßstab?** Wir lösen die Aufgaben mit den jeweils verfügbaren Angaben, Hilfen und der vorgesehenen Zeit. Muss man einen vorgegebenen Weg ausführen, selbst einen Ansatz finden oder ihn auch begründen? Wir wählen die anspruchsvollste belegte Ausprägung derselben Leistung und lassen die Bedingungen dieser Aufgabe zusammen. Zusätzlicher Stoff, weniger Zeit oder umständlichere Rechnungen allein begründen kein höheres fachliches Niveau. Eine Aufgabe kann mehr Eigenständigkeit beim Modellieren verlangen, eine andere mehr Tiefe beim Begründen. Dann halten wir beide Anforderungen getrennt und setzen ihre schwierigsten Teile nicht zu einer künstlich schweren Prüfung zusammen. Das Ergebnis gilt für die geprüften Quellen und kann sich mit einem besseren Beleg ändern.
+
+**Wie halten wir das Niveau gleich?** Für dieselbe Fähigkeit verlangen wir in vergleichbaren Kursen dieselbe selbstständige Leistung. Wir prüfen zuerst zwei unterschiedliche Lernwege mit einer neuen Aufgabe. Eine tragfähige Lösung muss in beiden bestehen. Eine typische Fehlvorstellung muss in beiden auffallen, selbst bei zufällig richtigen Zahlen. Dabei lesen wir alles, was Lernende vor der Antwort sehen, einschließlich der Bewertungskriterien und der vorherigen Teilaufgaben. Gibt eine Hilfe die entscheidende Idee vor, prüfen wir diese später an einem unbekannten Fall ohne Hilfe. Fehlt Vorwissen, schließen wir die Lücke. Weitere Kurse können das Ergebnis übernehmen, wenn Vorbereitung, Aufgabenstellung und Prüfungsbedingungen übereinstimmen.
+
+| Was wir prüfen | Wann der Vergleich trägt |
+| --- | --- |
+| **Abschluss einer Sek-II-Einheit** | Die eigene Aufgabe verlangt die entsprechende Leistung ebenso selbstständig und in vergleichbarer Tiefe wie die echte Teilaufgabe. Lösung und Bewertung machen sichtbar, ob das gelingt. Fehlt Vorwissen, schließen wir die Lücke vor dem Abschluss. Der Einstieg und die Übungen dürfen stärker führen. |
+| **Ganze SkillPilot-Abiturprüfung** | Eine unabhängige fachliche Prüfung vergleicht das tatsächlich angebotene Aufgabenheft mit vollständigen Originalprüfungen und den geltenden Vorgaben. In jeder zulässigen Auswahl müssen Themenmix, Material, Anstieg der Anforderungen, Anteil eigenständiger Entscheidungen, Hilfsmittel, Zeitbedarf und Bewertung zusammenpassen. Eine Ansammlung guter Einzelaufgaben genügt dafür nicht. |
+
+**Was wir festhalten.** Im vorhandenen Aufgabenreview genügen die verglichenen Fundstellen, die selbstständige Leistung und der Grund für die Wahl des Maßstabs. Für ganze Prüfungen ziehen wir zur Gegenprobe einen beim Entwurf unbenutzten Aufgabensatz heran. Wo Landesoriginale fehlen, können Aufgaben anderer Länder oder [veröffentlichte IQB-Poolaufgaben](https://www.iqb.hu-berlin.de/de/schule/aufgaben/sekii/) das gemeinsame Können belegen. Der Nachweis für die konkrete Landesprüfung bleibt dann offen. Einzelne Jahrgänge und Wahlaufgaben entscheiden weder über den Pflichtstoff noch über dessen Streichung.
+
+**Wenn eine Einheit nur vorbereitet**, benennen wir die spätere Teilaufgabe, für die das Gelernte nötig ist. Die vollständige Leistung prüfen wir dort, wo alle Voraussetzungen zusammenkommen. Eine vorbereitende Übung allein belegt noch kein Abiturniveau.
+
+**Mathematik · Wann lädt die Batterie am schnellsten?** In [Bayern 2026, erhöhtes Niveau, Teil B mit wissenschaftlichem Taschenrechner, Analysis B1e, S. 2–3](https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Abiturpruefung/Mathematik/1607_Abiturpruefung_Mathematik_2026_-_Teil_B.pdf#page=3) sind die Koordinaten des Hochpunkts schon aus Teil b bekannt. Die zwei Bewertungseinheiten in e betreffen ihre Bedeutung. Zwei Sekunden nach Bremsbeginn nimmt die gespeicherte Energie am schnellsten zu, mit rund 5,44 Kilojoule pro Sekunde. Wer hier den höchsten Ladezustand sieht, verwechselt Rate und Bestand.
+
+Die [Stauaufgabe aus Schleswig-Holstein 2023, Mathematik, 2 a3/a4, S. 25 und 27](https://www.schleswig-holstein.de/DE/fachinhalte/Z/zentrale_abschluesse/downloads/2023_Abitur_allgembild_Pruefaufgaben) verlangt zwei Entscheidungen. Wann wächst ein Stau am schnellsten? Wann ist er am längsten und warum? Die ersten beiden Teilaufgaben bereiten die Nullstellen und die Bedeutung einer negativen Rate vor. Die [verwandte IQB-Aufgabe, erhöhtes Niveau, Teil B, 1c/d](https://www.iqb.hu-berlin.de/media/exercise_files/Abituraufgaben_Mathematik/2023MerhoehtBAnalysisWTR1_Aufgabe.pdf) gibt zudem eine Ableitung an. Für [Fall A](#fall-a) übernehmen wir die Unterscheidung beider Zeitpunkte. Die Höhe der Rate deuten wir wie in Bayern. Das Rechnen mit der Funktion vierten Grades aus der Stauaufgabe bleibt ein eigener Anspruch.
+
+**Gleicher Sachverhalt, anderer Anspruch.** In Nordrhein-Westfalen ging es 2020 in beiden Kursen um ein Rückhaltebecken. Wir vergleichen zwei Fassungen mit Computeralgebrasystem (CAS). Im [Grundkurs, B1 CAS, d(1–2)](https://media.frag-den-staat.de/files/docs/46/b7/dd/46b7dd41eaa9489ab737d9b7185b9dff/m_20_c_g_ht_gg.pdf#page=12) ist die Differenz von Zu- und Abflussrate vorgegeben. Nach der Deutung zweier Werte begründen Lernende an den Graphen, bis wann die Wassermenge zunimmt. Im [Leistungskurs, B1 CAS, d(1–2)](https://media.frag-den-staat.de/files/docs/23/63/bd/2363bdd93c2c4953a5d4403bd034dd6b/ml-lk-oh.pdf#page=12) begründen sie zuerst das Maximum des Bestands. Dann bestimmen sie aus den beiden Graphen den Hochpunkt der vorgegebenen Differenzfunktion und deuten beide Koordinaten. Allein diese Deutung zählt drei Punkte. Die [Aufgabe zum Sommerfest](#sommerfest) macht den Unterschied sichtbar.
+
+**Warum die Fassung zählt.** In der [LK-Fassung mit grafikfähigem Taschenrechner, d(2)](https://media.frag-den-staat.de/files/foi/571078/M_20_t_L_HT_GG.pdf#page=12) ist der Zeitpunkt bereits genannt. Ihn zu deuten bleibt die Leistung. Die [Fachlehrkraft wählte die Analysisaufgabe aus](https://media.frag-den-staat.de/files/foi/900517/mathematik-2020.pdf#page=3). Der Vergleich gilt für diese Aufgaben, eine allgemeine Grenze zwischen den Kursen lässt sich daraus nicht ableiten.
+
+**Üben am Wasserbecken.** Der Nettozufluss beträgt während der ersten 14 Minuten $r(t)=6t-0{,}5t^2$ Liter pro Minute. Wann steigt die Wassermenge am schnellsten, wann ist sie am größten? Nach sechs Minuten wächst sie mit 18 Litern pro Minute am schnellsten. Erst nach zwölf Minuten wird der Zufluss kleiner als der Abfluss. Wer den ersten Zeitpunkt einfach verdoppelt, trifft hier zufällig den zweiten.
+
+**Abschluss an einem unbekannten Fall.** Im Silo einer Mühle ändert sich die Mehlmenge während der ersten zehn Minuten mit $r(t)=9+8t-t^2$ Kilogramm pro Minute. Was bedeuten die beiden Koordinaten des Hochpunkts von $r$ für die Mehlmenge? Wann ist am meisten Mehl im Silo? Begründe beide Antworten.
+
+Nach **vier Minuten** wächst die Menge am schnellsten, mit 25 kg pro Minute. Nach acht Minuten kommen noch 9 kg pro Minute hinzu. Erst nach **neun Minuten** wechselt die Rate von positiv zu negativ. Wer beide Entscheidungen begründet, kann als Rückmeldung erhalten „Du hast erklärt, warum die Menge weiter steigt, obwohl die Rate schon fällt. Genau das brauchst du auch bei der Stauaufgabe im Abitur.“
+
+**Was der Vergleich trägt.** Das Silo prüft die offene Deutung wie in Bayern und die Begründung über die Bilanz wie in NRW. Der Term liefert die Nettorate schon. Ob Lernende das auch aus zwei Graphen erschließen, prüfen wir separat. Ein bundesweiter Höchststand ist damit noch nicht belegt.
+
+**Warum eine bestandene Prüfung dafür nicht genügt.** Im [hessischen SkillPilot-Entwurf, Mathematik LK, B2](https://github.com/enpasos/skillpilot/blob/f23c46949383a247ba555d6d4ce2bdb81b1e7dc5/curricula/DE/Gymnasium/input/HE/abi/Mathe/Klausurbeispiel2026_1/Mathe_Hessen_2026_Klausurbeispiel_1.md#L317-L334) geht es um die höchste Wirkstoffkonzentration und den schnellsten Abbau. Der zweite Zeitpunkt ist vorgegeben. Selbst ohne beide Teile reichen die 4 und 11 Punkte der übrigen Teile zum [Bestehen dieser Einzelaufgabe](https://github.com/enpasos/skillpilot/blob/f23c46949383a247ba555d6d4ce2bdb81b1e7dc5/curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json#L70234-L70257). Die Simulation behält ihren Punkteschlüssel. Für den Nachweis der gemeinsamen Fähigkeit zählen die beiden begründeten Entscheidungen.
+
+**Physik · Wie entsteht die Spannungskurve?** In [Bayern 2026, grundlegendes Niveau, Wahlaufgabe I, 2b und 2c](https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Faecher/Physik/Abi/2026_Ph_gA_A.pdf#page=2) führt der Weg vom [Diagramm der magnetischen Flussdichte und den Spulendaten in M3](https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Faecher/Physik/Abi/2026_Ph_gA_M.pdf#page=3) über die Flussänderung zur maximalen Spannung und zum selbst gezeichneten, quantitativ beschrifteten Spannungsverlauf. Der [IQB-Erwartungshorizont, S. 5–6](https://www.iqb.hu-berlin.de/media/exercise_files/Abituraufgaben_PHYSIK/2026GNFEmg1_Aufgabe.pdf#page=5) trennt Rechnung und Zeichnung mit fünf und drei Bewertungseinheiten. Eine korrekte Zeichnung mit dem erlaubten Ersatzwert belegt, dass die Person den Verlauf darstellen kann. Ob sie auch den Höchstwert berechnen kann, bleibt offen.
+
+**Was der Ländervergleich zeigt.** [Sachsen-Anhalt 2026, Aufgabe 2, S. 6](https://www.bildung-lsa.de/files/7b813937649657c8710d2f97f06bb735/2026_Phy_gAN_Aufgaben_Ver_ffentlichung.pdf#page=6) verwendet dieselben Teilaufgaben samt Ersatzwert. Das belegt zwei Einsätze, aber nur eine fachliche Referenz. [Sachsen-Anhalt 2024, G 2, Teil 1.2](https://www.bildung-lsa.de/files/7b813937649657c8710d2f97f06bb735/2024_Phy_gAN_Aufgaben_V_.pdf#page=4) verlangt zusätzlich Mechanik, um eine vorgegebene Beziehung zwischen Gleitweg und Spannungsbetrag zu begründen. Das ist eine andere Anwendung. Die Mechanik wird dadurch keine Voraussetzung für das Zeichnen der Spannung aus der Feldänderung. Ob der Elektrobus bereits die höchste vergleichbare Anforderung darstellt, ist offen.
+
+Im [SkillPilot-Entwurf für Hessen 2026, Physik GK, Beispiel 1, A.3–4](https://github.com/enpasos/skillpilot/blob/bf4fad07bcd503536f82f819eb32a5538c97015a/curricula/DE/Gymnasium/input/HE/abi/Physik/Klausurbeispiel2026_1/Physik_Hessen_2026_Klausurbeispiel_1.md) kommt ebenfalls ein Elektrobus vor. Die lineare Feldänderung ist angegeben. Die Aufgabe verlangt unter anderem ein Urteil über die Zuverlässigkeit des Sensors. Das Zeichnen der Spannungskurve lässt sich damit nicht nachweisen. Der [Aufgabenentwurf in Fall C](#messspule) verlangt diesen Schritt an einem neuen Diagramm. Für die ganze hessische Prüfung gilt zusätzlich die [Wahlregel des Landes, Abschnitt 22.3](https://kultus.hessen.de/sites/kultus.hessen.de/files/2024-06/la26-abiturerlass.pdf#page=86). Im Grundkurs darf man auch B, C und D wählen. Das Bestehen allein belegt daher keine Leistung aus A.
+
+**Wo stehen die eigenen Abiturprüfungen?** Die Strukturprüfung vom 12. Dezember erfasst für Hessen 2026 alle modellierten Wahlwege. In [Mathematik](https://github.com/enpasos/skillpilot/blob/bf4fad07bcd503536f82f819eb32a5538c97015a/scripts/validate_math_exam_pipeline.py) bestehen 18 im GK und 30 im LK, in [Physik](https://github.com/enpasos/skillpilot/blob/bf4fad07bcd503536f82f819eb32a5538c97015a/scripts/validate_physics_exam_pipeline.py) je acht. Das dortige `releaseReady` belegt noch keinen Vergleich ganzer Prüfungen. In Physik ergeben die [beiden eigenen Entwürfe](https://github.com/enpasos/skillpilot/blob/bf4fad07bcd503536f82f819eb32a5538c97015a/curricula/DE/Gymnasium/input/HE/abi/Physik/slot_matrix.json) pro Auswahl 75 bzw. 90 Bewertungseinheiten. Der [IQB-Pool](https://www.iqb.hu-berlin.de/media/documents/N_Beschreibung_der_Struktur_der_Aufgaben.pdf) sieht 90 bzw. 120 vor. Diese Differenz ist ein Prüfauftrag. Zuerst vergleichen wir, was Lernende in den [255 bzw. 300 Minuten einschließlich Auswahl](https://kultus.hessen.de/sites/kultus.hessen.de/files/2024-06/la26-abiturerlass.pdf#page=1) tatsächlich leisten müssen. Eine Umrechnung der Punkte beantwortet diese Frage nicht.
 
 ### 0.2 Fünf Vorschläge für die Umsetzung
 
@@ -144,11 +208,21 @@ Bei einem positiven Bestand $y$ mit $y'=ky$ und $y(0)=y_0>0$ führt die Trennung
 
 ## 3. Umsetzung in sechs Phasen
 
+**So wählen wir die nächste Arbeit.** Vorrang hat die Lücke, die eine selbstständige Leistung verhindert oder mehrere Lernwege gleichzeitig aufhält. Ein Sprint dauert höchstens sieben Tage. Der Product Owner legt bis zu fünf messbare Ergebnisse fest. Ein Satz erklärt ihren Beitrag zum Ziel. Ein weiterer nennt bei Bedarf die Alternative, falls der Ansatz nicht trägt.
+
+**Was bringt uns schneller voran?** Wir können alle Einstiege eines Halbjahrs gemeinsam entwickeln oder erst eine Einheit abschließen und ihren Aufbau auf die nächste übertragen. Bei vergleichbarem Umfang und Anspruch zählt, wie viele Einheiten pro Woche die [vier fachlichen und praktischen Prüfungen](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) bestehen und wo wir nacharbeiten müssen. Fehlen vergleichbare Fälle, bleibt offen, welches Vorgehen schneller ist.
+
+**Wer prüft was?** Die fachliche Prüfung stellt eine typische falsche Erklärung einer tragfähigen Lösung gegenüber. Automatisierte Coach-Tests prüfen den Weg im tatsächlichen Angebot mit und ohne AutoPilot, einschließlich Pause, Wiedereinstieg, Prüfung, Rückmeldung und Fortsetzung. Bei identischen Inhalten, Anforderungen und Lernwegen können mehrere Kurse denselben Nachweis nutzen. Nach einer Änderung prüfen wir die betroffenen Wege erneut. Für einen neuen oder strittigen Fall kann der Product Owner selbst einen kurzen Durchlauf übernehmen. Seine Beobachtung ergänzen wir beim Beispiel. Die Umsetzung anderer Einheiten wartet darauf nicht. Fehlt ein Nachweis, bleibt genau dieser Punkt offen.
+
+**Was dafür genügt.** Der [Rückblick im Dashboard](http://127.0.0.1:8770/#review) zieht Ergebnisse und Änderungen des Umfangs aus `main`. Für die Entscheidung genügt ein prüfbares Beispiel mit dem bisherigen Hindernis, der Änderung und dem noch offenen Punkt. Vorhandene Aufgaben, Kursansichten und Chatverläufe liefern die Belege. Ein besserer Zähler für Bilder oder Einstiege allein belegt weder eine vollständige Einheit noch eine Lernwirkung.
+
+Die sechs Phasen beschreiben, was wir fachlich und technisch absichern. Innerhalb eines Sprints können wir mehrere davon an derselben Einheit durchlaufen. Welche Kurse schon abgedeckt sind und was bis zur Einführung noch fehlt, bleibt dabei sichtbar.
+
 <a id="phase-0"></a>
 
 ### Phase 0 · An drei Lernwegen prüfen, ob der Entwurf trägt
 
-**Erster Arbeitsschritt.** Mit [Fall A](#fall-a) beginnen. Eine Person soll an einem unbekannten Graphen die Tangentensteigung deuten. Wir lösen dafür die vorgesehene Aufgabe nur mit dem Wissen, das bis zu diesem Ziel verfügbar ist. Braucht die Aufgabe schon den formalen Grenzwert oder eine spätere Ableitungsregel, halten wir genau diesen Schritt fest und prüfen Aufgabe, Voraussetzung und Einheitsgrenze.
+**[Fall A](#fall-a) als Beispiel.** Eine Person soll an einem unbekannten Graphen die Tangentensteigung deuten. Wir lösen dafür die vorgesehene Aufgabe nur mit dem Wissen, das bis zu diesem Ziel verfügbar ist. Braucht die Aufgabe schon den formalen Grenzwert oder eine spätere Ableitungsregel, halten wir genau diesen Schritt fest und prüfen Aufgabe, Voraussetzung und Einheitsgrenze.
 
 | Lernweg | Was die Person selbstständig zeigen soll | Was wir vor einer Übertragung klären |
 | --- | --- | --- |
@@ -156,17 +230,17 @@ Bei einem positiven Bestand $y$ mit $y'=ky$ und $y(0)=y_0>0$ führt die Trennung
 | [B · Schwingungen](#fall-b) | Den LC-Kreis elektrisch erklären und anschließend die Energieumwandlung mit einem mechanischen System vergleichen. | An beiden Einstiegen prüfen, wann Mechanik wirklich nötig ist. Die Musterlösung zur Sensoraufgabe nachrechnen. |
 | [C · Frühe Darstellungen](#fall-c) | Im Diagramm Ortsänderung und Strecke unterscheiden und später die Änderung des magnetischen Flusses deuten. | Sichtbar machen, was eine Zeichnung schon erklärt und wann ein mathematisches Verfahren benötigt wird. |
 
-Für jeden Fall vergleichen wir den heutigen und den vorgeschlagenen Weg anhand derselben Leistung. Zum Ergebnis gehören die benötigten Schritte, eine Aufgabe mit Bewertungsmaßstab und eine typische falsche Begründung, die dabei auffallen muss. Dann erproben wir den Weg einschließlich Pause und Wiedereinstieg im Coach-Chat mit AutoPilot an und aus. Ein veränderter Fall ohne vorgegebene Lösung zeigt, welche Idee die Person selbst anwenden kann. Formale Prüfung, Fachreview, tatsächliche Erprobung und Aussagen über die Lernwirkung sind getrennt zu dokumentieren.
+Für jeden Fall vergleichen wir den heutigen und den vorgeschlagenen Weg anhand derselben Leistung. Zum Ergebnis gehören die benötigten Schritte, eine Aufgabe mit Bewertungsmaßstab und eine typische falsche Begründung, die dabei auffallen muss. Den Weg im Coach-Chat prüfen wir automatisiert mit Pause und Wiedereinstieg sowie mit AutoPilot an und aus. Ein veränderter Fall ohne vorgegebene Lösung zeigt, welche Idee die Person selbst anwenden kann. Formale Prüfung, Fachreview, tatsächliche Erprobung und Aussagen über die Lernwirkung sind getrennt zu dokumentieren.
 
 ### Phasen 1 bis 5 · Vom geprüften Beispiel zur Einführung
 
 | Phase | Arbeit und überprüfbares Ergebnis |
 | --- | --- |
 | **1 · Ziele und Kanten** | Für die fachlich bestätigten Fälle aus den Anhängen C und D direkte Voraussetzungen, bestehende Pfade, G17, Kursangebot, Quellen und betroffene Prüfungen gemeinsam prüfen. Die bestehende Zuordnung bleibt bei ungeklärter Gleichwertigkeit erhalten. |
-| **2 · Einheiten** | Kern und Erweiterungen an Aufgaben prüfen. Die früheste Anwendung jeder Brücke B1–B10 bestimmt, wann die Methode verfügbar sein muss. Aufgabe, Lösung und Bewertungsraster müssen mit dem jeweiligen `W(g)` auskommen. |
-| **3 · Länder und Kurse** | Den Lernplatz jeder Einheit im Landesplan und in der tatsächlichen persönlichen Projektion prüfen. Für jeden automatisch gebildeten Abschnitt klären, wohin seine Ziele einschließlich der Vorbereitungen gelangen. |
+| **2 · Einheiten** | Kern und Erweiterungen an Aufgaben prüfen, in der Sek II die [selbstständige Leistung mit dem Abitur vergleichen](#abiturniveau). Die früheste Anwendung jeder Brücke B1–B10 bestimmt, wann die Methode verfügbar sein muss. Aufgabe, Lösung und Bewertungsraster müssen mit dem jeweiligen `W(g)` auskommen. |
+| **3 · Länder und Kurse** | Den Lernplatz jeder Einheit im Landesplan und in der tatsächlichen persönlichen Projektion prüfen. Für jeden automatisch gebildeten Abschnitt klären, wohin seine Ziele einschließlich der Vorbereitungen gelangen. Prüfen, ob der Abiturvergleich für Niveau, Prüfungsformat und Hilfsmittel dieses Kurses gilt. |
 | **4 · Bestehende Lernstände** | An gespeicherten Erfolgen, offenen Zielen, Plänen und Prüfungsbelegen die Umstellung und den Wechsel des Kurses nachvollziehen. E1–E4, G17, Kursfilter, Wissenskontext und Qualitätskarte erneut prüfen. Die [zielgebundenen Nachweise](prerequisite-reduction-proof-freeze-2026-11-12.md) und die Nachfolgeprüfung geänderter Aufgaben bleiben erhalten. |
-| **5 · Schrittweise Einführung** | Je Lieferung betroffene Kurswege beider Fächer nachprüfen. Offene Fachbefunde, technische Prüfungen und tatsächliche Auslieferung im [Lieferstand](stage-plan-management-summary.md) unterscheidbar halten. |
+| **5 · Schrittweise Einführung** | Betroffene Kurswege beider Fächer nachprüfen. Für generierte Abiturprüfungen vor Freigabe den [Vergleich der ganzen Prüfung](../production-pipelines/exam-example.de.md) einschließlich aller Wahlmöglichkeiten abschließen. Offene Fachbefunde, technische Prüfungen und tatsächliche Auslieferung im [Lieferstand](stage-plan-management-summary.md) unterscheidbar halten. |
 
 **Welche Belege bleiben gültig?** Für ein geändertes Ziel aus dem [V9-Register](../concept/skill-graph/learning-units.de.md) entfällt die Übertragung des früheren Reviews. Die [W1-Prüfung](https://github.com/enpasos/skillpilot/blob/245d888b522edd931b983db93230519e175687d8/app/scripts/testPhysicsGoalBookInputs.ts#L6096) verlangt für geänderte bewertete Physikaufgaben im erfassten Bestand einen Nachweis des geprüften Übergangs. Ändert sich die Auswahl, müssen wir auch die erwarteten Mengen (`EXPECTED_COUNTS`) und die Vergleiche der Sichten neu begründen.
 
@@ -178,7 +252,7 @@ Für jeden Fall vergleichen wir den heutigen und den vorgeschlagenen Weg anhand 
 4. Stochastik, Wellen und Quantenphysik mit `MM12` sowie `PM04`, `PM10`–`PM13`.
 5. Vertiefung und Synthese mit `MM13`, `MM14` und `PM14` sowie der abschließenden Gegenprobe in allen 16 Ländern.
 
-Der Entwurf braucht vor der ersten Lieferung noch einen Abgleich mit den Modulfolgen. Zum Beispiel verlangt `PM07` schon `PM03` und `PM09` schon `PM04`. Die benötigten Inhalte müssen dort bereits verfügbar sein oder früher bereitgestellt werden. Ob eine Lieferung technisch möglich ist und ob der Lernweg fachlich vollständig ist, prüfen wir getrennt.
+Vor jeder Übertragung gleichen wir die geplante Lieferfolge mit den fachlichen Voraussetzungen ab. Zum Beispiel verlangt `PM07` schon `PM03` und `PM09` schon `PM04`. Die benötigten Inhalte müssen dort bereits verfügbar sein oder früher bereitgestellt werden. Ob eine Lieferung technisch möglich ist und ob der Lernweg fachlich vollständig ist, prüfen wir getrennt.
 
 <a id="physik"></a>
 
@@ -495,7 +569,26 @@ Die Zuordnungen in den Tabellen A und B liefern den vollständigen Zielbestand d
 **`MA2.16` · Extrem- und Wendepunkte (`MM09`).** Auf der Grundlage von `MA2.14`, `MA2.15b` und `MA5.01` begründet die Person ihre Verfahrenswahl. An einer inneren Stelle mit $f'(x_0)=0$ sichert $f''(x_0)<0$ einen Hochpunkt, $f''(x_0)>0$ einen Tiefpunkt. Bei $f''(x_0)=0$ bleibt die Frage offen. Die Person erklärt mit dem Vorzeichenwechsel von $f'$, wodurch sich $x^3$ und $x^4$ bei null unterscheiden. Für Wendepunkte bleibt das Kriterium mit $f'''$ im Lernweg.
 
 - **Kern und Kursrolle.** `d5feba00` setzt `b3604df4` und `d2b8f4e7` voraus. Damit gehört das Kriterium mit der zweiten Ableitung zur nötigen Vorbereitung auf diese Leistung. In Hessen und Bayern sind `d2b8f4e7` und seine Prüfung `65cfab82` reguläre Ziele. In der Berliner GK-Sicht prüft man getrennt, wie `prerequisiteOnly` im persönlichen Angebot wirkt. Die Vorbereitung steht vor `d5feba00`, die Prüfung wird der Person dort nicht angeboten. Der Coach erklärt kurz, wozu sie das Kriterium braucht.
+- **Transfer prüfen.** Bei `350fc8b1` die [Unterscheidung von Änderungsrate und Bestand](#abiturniveau) am Wasserbecken üben. Den Fall „Mehl im Silo“ für die Prüfung zurückhalten. Weil man den Hochpunkt auch ohne Ableitung bestimmen kann, an einer zweiten Messung mit der ersten Ableitung entscheiden, ob eine waagerechte Tangente tatsächlich ein Extremum anzeigt. Die Zaunaufgabe `450a77d6` prüft Flächenoptimierung. Wer sie löst, muss die beiden Zeitpunkte noch nicht unterscheiden können.
 - **Bestand abgleichen.** Vor dem nächsten Zuschnitt den Stand des zweiten Extremumpakets für `b3604df4`, `d5feba00` und `d78946f9` nachsehen. `350fc8b1`, `e9c401b1`, `6947245e` und `8e1b0d9c` sowie die möglichen Erweiterungen `250daae6` und `2919b3f3` bleiben in der Bestandsliste nachvollziehbar.
+
+<a id="sommerfest"></a>
+
+#### Gegenprobe am Sommerfest
+
+**Aufgabenentwurf.** Auf dem Festgelände sind bereits Gäste. Das Diagramm zeigt, wie viele Menschen pro Minute ankommen und gehen. Zwischen den Messpunkten verläuft jede Rate geradlinig.
+
+**Für die Durchführung** nur die jeweilige Variante zeigen. Wie im Original ist auf dem LK-Blatt die Differenzformel der zweiten Frage schon sichtbar. Das kann bei der ersten helfen. Will der Coach zusätzlich prüfen, ob Lernende den Vergleich von sich aus wählen, zeigt er die zweite Frage erst nach der ersten Antwort. Diese Variante verlangt mehr Eigenständigkeit.
+
+![Raten in Personen pro Minute nach 0, 10, 20, 30, 40, 50 und 60 Minuten. Ankommende a durchgezogen mit 20, 40, 50, 60, 40, 20, 10. Gehende b gestrichelt mit 10, 10, 30, 50, 50, 60, 30.](assets/festival-zugaenge.svg)
+
+**Grundkurs.** Für $d(t)=a(t)-b(t)$ bestimme und deute $d(20)$ und $d(50)$. Bis wann nimmt die Zahl der Gäste auf dem Gelände zu? Begründe deine Antwort am Diagramm.
+
+**Leistungskurs.** Wann sind im dargestellten Zeitraum die meisten Gäste auf dem Gelände? Begründe deine Antwort am Diagramm. Bestimme anschließend anhand des Diagramms den höchsten Punkt des Graphen von $d(t)=a(t)-b(t)$ im dargestellten Zeitraum. Was bedeuten seine beiden Koordinaten für das Fest?
+
+**Auswertung nach dem Versuch.** Nach 20 Minuten kommen netto 20 Personen pro Minute hinzu. Nach 50 Minuten sinkt die Zahl mit 40 Personen pro Minute. Bis Minute 35 kommen mehr Gäste an als gehen, danach gehen mehr als ankommen. Bei Minute 35 sind also die meisten Gäste da. Am schnellsten wächst die Zahl nach 10 Minuten mit 30 Personen pro Minute. Wer Minute 30 nennt, hat nur die Ankommenden betrachtet. Bei Minute 50 ist der Abstand sogar größer. Dort sinkt die Zahl jedoch.
+
+**Bewertung nach dem Vorbild der [beiden Prüfungen](#abiturniveau).** Im Grundkurs zählen die beiden Werte zusammen 2 Punkte, ihre Deutung 3, das Ende der Zunahme und die Begründung je 2. Im Leistungskurs zählen der Zeitpunkt der größten Gästezahl mit Begründung 5 Punkte, der Hochpunkt der Differenz 2 und die Deutung 3. Wer den Punkt nur abliest, hat die Deutung noch nicht gezeigt. Die geraden Abschnitte erleichtern das Ablesen. Der Vergleich gilt für die Entscheidung und ihre Begründung.
 
 <a id="fall-b"></a>
 
@@ -526,5 +619,18 @@ Die Zuordnungen in den Tabellen A und B liefern den vollständigen Zielbestand d
 
 - **`S3.07` in `PM08`.** Nach `S1.09` und `S3.03` können Lernende an `4ca83b3f` Feldpfeile zeichnerisch addieren. Für den vorgeschlagenen Kern aus Anhang A die Aufgaben `716acf20`, `908a7f3d` und `28884133` prüfen. Für die Erweiterung `455c65ca` die Aufgabe `5307fc57` in GK und LK vergleichen.
 - **`S3.13` in `PM09`.** Nach `S3.04` und `S3.12` knüpfen Lernende an `S3.06` an. Sie deuten bei `eb1ea150` die Steigung im Fluss-Zeit-Diagramm und bestimmen daraus für eine Windung die mittlere Induktionsspannung $-\Delta\Phi/\Delta t$. Hierzu `82feb329` und `e0932fef` prüfen. Die Ableitungsform $-N\dot{\Phi}$ in `d18d4190` ist als LK-Erweiterung vorgesehen. Für `acf192a8` gilt die gemeinsame Prüfung mit `S3.14` aus [Fall B](#fall-b).
+
+<a id="messspule"></a>
+
+**Eigener Aufgabenentwurf zur [Abituraufgabe über den Elektrobus](#abiturniveau).** Eine ruhende Messspule hat 40 quadratische Windungen mit jeweils $5{,}0\,\mathrm{cm}$ Seitenlänge. Ein räumlich homogenes Magnetfeld durchsetzt die Spule senkrecht. Die dargestellte Folge von Feldänderungen wiederholt sich mit $100\,\mathrm{Hz}$. Für die positive Feldrichtung aus der Zeichenebene heraus zählt der Umlaufsinn gegen den Uhrzeigersinn als positiv.
+
+![Flussdichte an der Messspule. Die Werte bei 0, 20, 50 und 100 Prozent der Periodendauer betragen 0, 4, 4 und 0 Millitesla. Dazwischen verläuft der Graph geradlinig.](assets/induktion-messspule.svg)
+
+1. Bestimmen Sie den größten Betrag der Induktionsspannung.
+2. Zeichnen Sie den Spannungsverlauf für eine Periode mit Skalen in Millisekunden und Volt. Falls Ihnen das erste Ergebnis fehlt, verwenden Sie für den größten Betrag ersatzweise $0{,}25\,\mathrm{V}$.
+
+**Fachliche Gegenprobe.** Bei $T=10\,\mathrm{ms}$ und $A=25\,\mathrm{cm^2}$ liefert $U=-NA\,\Delta B/\Delta t$ nacheinander $-0{,}20\,\mathrm{V}$, $0\,\mathrm{V}$ und $+0{,}08\,\mathrm{V}$. Der größte Betrag ist $0{,}20\,\mathrm{V}$. Wer zwischen 2 und 5 Millisekunden die größte Spannung zeichnet, verwechselt die Flussdichte mit ihrer Änderungsrate. An den Knicken ist kein einzelner Spannungswert gefordert.
+
+**Bewertung.** Rechnung und Zeichnung getrennt bewerten. Wer mit dem Ersatzwert maßstäblich weiterarbeitet, erhält im letzten Abschnitt $+0{,}10\,\mathrm{V}$. Die Berechnung des Maximums bleibt dabei unbelegt. Einen eigenen Rechenfehler bei folgerichtiger Zeichnung nur einmal abziehen. Vor dem Einsatz klären, wo der Kurs den Übergang von der Flussdichte zum Fluss, die Wirkung mehrerer Windungen und die Umrechnung von Frequenz in Periodendauer sichert.
 
 **Gegenprobe im Chat.** Die Person wählt an einem neuen Diagramm selbst eine geeignete Darstellung und erklärt die Bedeutung von Steigung oder Fläche samt Vorzeichen und Einheit. Der Coach lässt nach einer Pause an derselben Frage weiterarbeiten. Anschließend vergleichen wir zwischen Hessen, Bayern und Berlin GK, welche Vorbereitung die jeweilige Person tatsächlich gebraucht hat.

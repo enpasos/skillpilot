@@ -368,14 +368,34 @@ at the top of `AGENTS.md`.
 
 **Progress and further subjects (Product Owner, 3 December 2026).** After
 Mathematics and Physics (Hesse, then all Länder with the canonical form) follow
-Chemistry, Biology and Economics. Instead of estimates in days he reads the
-local dashboard `python3 scripts/progress_dashboard.py`
-(`http://127.0.0.1:8770`; in the locally started application the Workbench
-lists it, served by the dev server at `/__progress-dashboard/`): tasks, progress and ETA measured on the commits of
-`main`, nothing entered by hand; the plan is
-`scripts/config/progress-dashboard-plan.json`, in three phases (conversion to
-units for all subjects and Länder, the worst blunders, the level of the linear
-algebra course). Phase 1 covers all 20 subjects of the Gymnasium catalog
+Chemistry, Biology and Economics.
+
+On 12 December 2026 the Product Owner chose a product breakdown as the
+dashboard home page. Every node shows completion and an estimated finish
+or a reason for the missing date. Add new work to the tree. Replacing the
+home page requires his approval. Run `python3 scripts/progress_dashboard.py`
+for `http://127.0.0.1:8770/` or open `/__progress-dashboard/` in the
+Workbench. The learning-flow detail remains at `lernfluss/`.
+
+**Read the current sprint before starting any work** (Product Owner,
+12 December 2026). Prioritize the confirmed goals in
+`scripts/config/progress-dashboard-sprints.json`. Direct requests from
+the Product Owner and production incidents take precedence. Only he sets or
+changes the goals. Record his confirmation or withdrawal with its date.
+Unconfirmed goals remain proposals. Each sprint has at most five measurable
+goals in at most seven days. The Product Owner chose 12 through 14 December
+2026 for the opening sprint. The Monday-to-Sunday rhythm in Europe/Berlin
+resumes with a short week from 15 through 20 December. State what improves
+for learners and when to change approach. Reuse the evidence linked from
+the [dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung).
+Only measurements on `main` count. Compare the last state before the start with the last one
+before the end. Submit each new sprint in a small separate PR. Every Sunday
+provide the review and next proposal in at most ten lines altogether.
+
+The internal plan in `scripts/config/progress-dashboard-plan.json` retains
+the three phases for estimating dates (conversion to units for all subjects
+and Länder, the worst blunders, the level of the linear algebra course).
+Phase 1 covers all 20 subjects of the Gymnasium catalog
 (the same day): per subject the dashboard counts the combinations of Land and
 stage in which a learner gets units. A view serves a learner only when it
 names exactly the learner's stage; ten subjects have no view at all and seven
@@ -466,9 +486,14 @@ is a different thing and stays. A probe on the real projection showed that
 the graph decides the base (goals of removed blocks stay necessary where
 later goals require them) and that tasks of the base requiring extension
 content, the card release for an empty counted set and the champion totals
-need rules of their own. Note for later, no work order: besides the
-curricula, the Abitur exams actually held are a second norm for scope and
-level. See the decision at the top of `AGENTS.md`.
+need rules of their own.
+
+**Abitur standard (Product Owner, 12 December 2026).** Use published real
+papers to set a common standard for the same Sek II skill and level across
+Länder. Aim at the highest comparable demand observed under real conditions.
+Keep the topics of each course. For a generated Abitur check the character, level, workload and
+marking of the entire paper for every permitted selection. Apply the current
+Land and course rules and the learning-path decision at the top of `AGENTS.md`.
 
 **Exams and conversation language (Product Owner, 29 November 2026).** An
 exam runs like a written test: the whole task at once, the learner works alone
