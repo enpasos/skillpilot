@@ -1,5 +1,7 @@
 # U13 quality card · Similar matrices, the Jordan form and the SVD
 
+> Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
+
 | Question | State on 30 November 2026 |
 |---|---|
 | What is the source? | Lecture 28 of 18.06 (Spring 2010) from the cue at 11:14.710, where the sentence that closes the positive definite matrices of U12 ends and the lecture turns to similar matrices, and Lecture 29 in full. The course calendar names sessions 30 and 31 "Similar matrices" and "Singular value decomposition" with the readings 6.6 and 6.7; Problem Set 10 holds Sections 6.6 and 6.7, Exam 3, Problem 3 (c) asks for a singular value decomposition, final exam Problem 8 asks about similar matrices and Problem 6 (a) about $A^{\mathrm T}A$ and $AA^{\mathrm T}$. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example, the figure and every task use SkillPilot's own matrices and vectors. |

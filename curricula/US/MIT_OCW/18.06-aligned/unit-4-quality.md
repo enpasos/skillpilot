@@ -1,5 +1,7 @@
 # U4 quality card · Vector spaces, column space and nullspace
 
+> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+
 | Question | State on 28 November 2026 |
 |---|---|
 | What is the source? | Lecture 5 of 18.06 (Spring 2010) from 20:17, where vector spaces begin, and Lecture 6. The course calendar names session 6 "Vector spaces and subspaces" with the reading 3.1 and session 7 "The nullspace: Solving $A\mathbf{x} = \mathbf{0}$" with the reading 3.2. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and task uses SkillPilot's own sets, planes, matrices and vectors. |

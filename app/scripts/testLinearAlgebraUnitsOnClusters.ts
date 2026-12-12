@@ -32,7 +32,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
 const SNAPSHOT_PATH = 'app/scripts/fixtures/linear-algebra-units-before-s2.json'
 
-type RawGoal = { id: string; title: string; titleEn?: string; type?: string; tags?: string[]; contains?: string[]
+type RawGoal = { id: string; shortKey?: string; title: string; titleEn?: string; type?: string; tags?: string[]; contains?: string[]
+  examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { points: number }[] } };
   requires?: string[]; nodeKind?: UiGoal['nodeKind']; semanticKind?: string; extendedData?: Record<string, unknown>; learningUnit?: unknown }
 type Course = { landscapeId: string; goals: RawGoal[]; programUnits?: Array<{ id: string }> }
 
@@ -126,6 +127,28 @@ const shapeOf = async (course: Course) => {
 }
 
 const course = JSON.parse(readFileSync(resolve(root, COURSE_PATH), 'utf8')) as Course
+const goal = (key: string) => {
+  const match = course.goals.find(entry => entry.shortKey === `linear-algebra-${key}`)
+  assert.ok(match, key)
+  return match
+}
+for (const exam of course.goals.filter(entry => entry.nodeKind === 'exam')) {
+  assert.ok(exam.examData, exam.shortKey)
+  const { maxPoints, passingPoints, steps } = exam.examData.scoring
+  assert.equal(steps.reduce((total, step) => total + step.points, 0), maxPoints, exam.shortKey)
+  assert.ok(passingPoints > 0 && passingPoints <= 0.85 * maxPoints, exam.shortKey)
+}
+const compression = goal('u14-signal-compression')
+const matrix = goal('u14-transformation-matrix')
+assert.deepEqual(goal('u14-closing-task-transformations').examData?.coveredGoalIds,
+  [goal('u14-linear-transformations').id, matrix.id])
+const compressionTask = goal('u14-closing-task-compression-pseudoinverse')
+assert.deepEqual(compressionTask.examData?.coveredGoalIds, [compression.id, goal('u14-pseudoinverse').id])
+assert.deepEqual(course.goals.filter(entry => entry.examData?.coveredGoalIds.includes(compression.id)).map(entry => entry.id),
+  [compressionTask.id], 'only the reconstruction assessment directly examines compression')
+assert.ok(!course.goals.some(entry => entry.id === 'dc67c3b4-cfb4-5534-b813-88d34efac40e'),
+  'the former assessment identity is retired from the current course')
+
 const current = await shapeOf(course)
 if (process.argv.includes('--write')) {
   writeFileSync(resolve(root, SNAPSHOT_PATH), `${JSON.stringify(current.shape)}\n`)
@@ -136,9 +159,9 @@ if (process.argv.includes('--write')) {
   const before = JSON.parse(readFileSync(resolve(root, SNAPSHOT_PATH), 'utf8')) as typeof current.shape
   // Compared as the snapshot stores them: as JSON.
   const now = JSON.parse(JSON.stringify(current.shape)) as typeof current.shape
-  assert.deepEqual(now.map, before.map, 'the same 21 map boards: hierarchy, order, openings, arrows and paths')
-  assert.deepEqual(now.books.de, before.books.de, 'the same German goal book: chapters, pages, order and material')
-  assert.deepEqual(now.books.en, before.books.en, 'the same English goal book: chapters, pages, order and material')
+  assert.deepEqual(now.map, before.map, 'reviewed 21 map boards: hierarchy, order, openings, arrows and paths')
+  assert.deepEqual(now.books.de, before.books.de, 'reviewed German goal book: chapters, pages, order and material')
+  assert.deepEqual(now.books.en, before.books.en, 'reviewed English goal book: chapters, pages, order and material')
   // The names: every unit is named by its cluster's title with its number, in the map and in both books.
   const titles = new Map(course.goals.map(goal => [goal.id, goal]))
   for (const [name, title] of Object.entries(current.names.map)) {
@@ -154,6 +177,6 @@ if (process.argv.includes('--write')) {
   const u15 = titles.get('864ba1c6-4412-5295-a85c-6e57f4e05006')!
   assert.match(u15.title, /^U15 · .*und die schnelle Fourier-Transformation$/u)
   assert.match(u15.titleEn!, /^U15 · .*and the fast Fourier transform$/u)
-  console.log(`Linear Algebra units on their clusters: the same ${Object.keys(current.names.map).length} map boards and both goal-book `
-    + `editions (${current.shape.books.de.pages.length} pages each) as before step S2; only unit keys and names changed.`)
+  console.log(`Linear Algebra units on their clusters: ${Object.keys(current.names.map).length} map boards and both goal-book `
+    + `editions (${current.shape.books.de.pages.length} pages each) match the reviewed snapshot.`)
 }

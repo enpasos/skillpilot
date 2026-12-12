@@ -1,5 +1,7 @@
 # U9 quality card · Determinants
 
+> Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
+
 | Question | State on 30 November 2026 |
 |---|---|
 | What is the source? | Lectures 18, 19 and 20 of 18.06 (Spring 2010), complete: the properties of determinants, the big formula and cofactors, and the formula for $A^{-1}$, Cramer's rule and volume. Lecture 20 leaves the last part of its proof of property 3 (b) for volumes to a figure of the textbook; the goal on volumes gives its own argument by sliding the box. The course calendar names sessions 18 to 20 "Properties of determinants", "Determinant formulas and cofactors" and "Cramer's rule, inverse matrix, and volume" with the readings 5.1 to 5.3; Problem Set 6 holds Section 5.1, Problem Set 7 Sections 5.2 and 5.3, and Exam 2 and the final exam ask about determinants. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and task uses SkillPilot's own matrices, vectors and corners. |

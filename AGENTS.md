@@ -5967,6 +5967,14 @@ Reference:
 
 ### 7.5 Champion trial start and completion
 
+On **12 December 2026** the Product Owner requested a further curriculum quality
+milestone for whole learning units, including school curricula. The planned
+[M8 criteria](docs/concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8)
+build on current M7 for canonical Gymnasium subjects. Linear Algebra pilots the
+unit criteria for a university course. A future award requires a central gate
+covering the complete unit inventory and its actual offerings. Champion trial
+status continues to follow the independent rules below.
+
 Human trial status is independent of machine-only maturity M0–M7. Per the
 Product Owner decision of 20 September 2026, an active Champion role with at
 least one completed goal in its current assigned scope counts as an ongoing

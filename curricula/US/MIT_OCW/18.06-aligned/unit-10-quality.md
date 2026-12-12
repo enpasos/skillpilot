@@ -1,5 +1,7 @@
 # U10 quality card · Eigenvalues and diagonalization
 
+> Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
+
 | Question | State on 30 November 2026 |
 |---|---|
 | What is the source? | Lectures 21 and 22 of 18.06 (Spring 2010), complete: eigenvalues and eigenvectors, and diagonalization with the powers of a matrix. Lecture 22 treats difference equations $\mathbf{u}_{k+1} = A\mathbf{u}_k$ and the Fibonacci numbers, so they belong here; its last remark on differential equations points to U11. The course calendar names sessions 21 and 22 "Eigenvalues and eigenvectors" and "Diagonalization and powers of A" with the readings 6.1 and 6.2; Problem Set 7 holds Sections 6.1 and 6.2, and Exam 2, Exam 3 and the final exam ask about eigenvalues. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and task uses SkillPilot's own matrices, vectors and recursions. |

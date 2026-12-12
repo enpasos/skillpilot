@@ -1,5 +1,7 @@
 # Part I quality card · Linear systems, from elimination to the four subspaces
 
+> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+
 | Question | State on 30 November 2026 |
 |---|---|
 | What is the source? | Part I is the learning unit that contains U1 to U6b (since 30 November 2026); the sources of its units are on their own cards. Its own goals, the review at its end, use Lecture 13 of 18.06, the review lecture of the first part of the course, up to 44:00; from there its closing question leads into orthogonality, which belongs to U7. The 2010 course calendar puts Exam 1 in session 12 with the chapters up to 3.4; Part I of this course also holds U6 and U6b, as the course plan decided, and goals 1 and 3 of the review use U6. The goal texts teach without the video: each one explains what the exam asks with its own worked example, and the lecture passages are optional links (decision of 29 November 2026). The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and exam item uses SkillPilot's own numbers, and the exam links Exam 1 of 2010 and Lecture 13 as practice. |
