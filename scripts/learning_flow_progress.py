@@ -373,6 +373,42 @@ def checked_placements(record, read, views):
     return sorted(moved)
 
 
+def current_before_force(record, read, views):
+    """Count a change of order only when the old and new view both match their evidence."""
+    current = "bbee4c52-4e95-5529-990f-706aa99316a3"
+    force = "c6355a22-24cf-5d8b-88af-ea11711460fb"
+
+    def targets(nodes):
+        for node in nodes:
+            if node.get("projectionRole", "target") == "target" and node.get("goalId") in (current, force):
+                yield node["goalId"]
+            yield from targets(node.get("children", []))
+
+    moved = set()
+    for row in record.get("views", []):
+        path = row["path"]
+        data = read(path) if path in views else None
+        if not data or hashlib.sha256(data).hexdigest() != row["currentSha256"]:
+            continue
+        view = json.loads(data)
+        if view["viewId"] != row["viewId"] or list(targets(view["rootNodes"])) != [current, force]:
+            continue
+        lines = data.decode().splitlines(keepends=True)
+        for edit in reversed(row["reverseLineHunks"]):
+            start = edit["newStart"]
+            end = start + len(edit["newLines"])
+            if start < 0 or start > len(lines) or lines[start:end] != edit["newLines"]:
+                break
+            lines[start:end] = edit["oldLines"]
+        else:
+            previous = "".join(lines).encode()
+            if hashlib.sha256(previous).hexdigest() == row["previousSha256"]:
+                prior = json.loads(previous)
+                if prior["viewId"] == row["viewId"] and list(targets(prior["rootNodes"])) == [force, current]:
+                    moved.add(view["viewId"])
+    return sorted(moved)
+
+
 def registered_tests(read, name):
     manifest = (read(MANIFEST) or b"").decode()
     count = re.search(rf"^assessment\t(\d+)\t{re.escape(name)}$", manifest, re.M)
@@ -386,20 +422,53 @@ def physics_review(plan, read, physics, views):
     frozen = dict(json.loads(read(FROZEN) or b"{}").get("scoredPhysicsPayloads", []))
     registry = json.loads(read(W1) or b"{}")
     tasks = set()
-    for folder in filter(None, (directory, plan.get("methods"))):
+    for folder in filter(None, (directory, plan.get("methods"), plan.get("conductor"))):
         path = f"{folder}/tasks/task-correction.successor.actual.json"
         tasks.update(check_physics(read(path), path, registry, physics, frozen))
     placement = json.loads(read(f"{directory}/c2/reference-place-successor.actual.json") or b"{}")
-    return {"tasks": sorted(tasks), "placements": checked_placements(placement, read, views),
-            "tests": registered_tests(read, REVISION_TEST)}
+    result = {"tasks": sorted(tasks), "placements": checked_placements(placement, read, views),
+              "tests": registered_tests(read, REVISION_TEST)}
+    if plan.get("currentForce"):
+        path = plan["currentForce"] + "/c14/reference-place-successor.actual.json"
+        result["currentBeforeForce"] = current_before_force(json.loads(read(path) or b"{}"), read, views)
+    return result
+
+
+def representation_changes(record, views, read):
+    """Two arrows may disappear in a single view. Count occurrences separately from placements."""
+    identifiers = {"f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0", "3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6"}
+    known = {json.loads(read(path))["viewId"] for path in views}
+    changes = {}
+    for row in record.get("removals", []):
+        view = row["view"]
+        keys = set(row["preparations"])
+        if (view in changes or not keys or not keys <= identifiers or len(keys) != len(row["preparations"])
+                or len(view.split("|")) > 2 or not set(view.split("|")) <= known):
+            return None
+        changes[view] = keys
+    single = {name: keys for name, keys in changes.items() if "|" not in name}
+    if not single or any(keys != single.get(name.split("|")[0]) for name, keys in changes.items()):
+        return None
+    total = sum(map(len, changes.values()))
+    if total != record["before"]["backflows"] - record["after"]["backflows"]:
+        return None
+    return {"prior": record["before"]["backflows"], "single": len(single), "combined": len(changes) - len(single),
+            "placements": sum(map(len, single.values())), "arrows": total}
 
 
 def current_boards(plan, read, views, goals):
-    for step in ("tables", "methods", "physicsReview", "phase1"):
+    for step in ("currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
         if plan.get(step):
             record = json.loads(read(f"{plan[step]}/boards.actual.json") or b"{}")
             valid = board_counts(record, read, views, goals)
             if valid is not None:
+                if step in ("currentForce", "representations") and plan.get("representations"):
+                    earlier = json.loads(read(plan["representations"] + "/boards.actual.json") or b"{}")
+                    if (earlier.get("after") == record["after"] and earlier.get("arrowGroups") == record.get("arrowGroups")
+                            and (step == "representations" or record["before"] == record["after"])):
+                        moves = representation_changes(earlier, views, read)
+                        if moves:
+                            valid["representations"] = moves
                 return valid
     return None
 
@@ -562,6 +631,27 @@ def snapshot(plan, scope, order, sha, read, git):
     }
 
 
+def matching_main_comparison(source, main, git):
+    """A later report can measure the main inputs even if main has no report of its own."""
+    record = json.loads(source or b"{}")
+    base = record.get("base")
+    before = record.get("before", {})
+    if not base or not re.fullmatch(r"[a-f0-9]{40}", base) or not before.get("digest"):
+        return None
+    inputs = [f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json"
+              for name in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
+    inputs.extend(f"{GYM}/composition-views/{subject}" for subject in ("mathematik", "physik"))
+    try:
+        git("diff", "--quiet", "--no-ext-diff", base, main, "--", "app/src", *inputs)
+    except subprocess.CalledProcessError:
+        return None
+    regions = {item["jurisdiction"].lower().split("-")[-1]: item["before"]["backflows"]
+               for item in record.get("regions", [])}
+    if not regions or sum(regions.values()) != before.get("backflows"):
+        return None
+    return {"byRegion": regions, "backflows": before["backflows"], "measuredBase": base}
+
+
 def learning_flow(config, main, git, objects, worktree=None):
     """Always measure main first. A local remote-tracking ref can supply a separate preview."""
     reader = objects()
@@ -598,6 +688,9 @@ def learning_flow(config, main, git, objects, worktree=None):
             preview = snapshot(config, scope, order, head, reader.read, git)
             if any(value != baseline[key] for key, value in preview.items() if key != "sha"):
                 result["preview"] = preview
+                if not baseline.get("boards") and preview.get("boards") and config.get("phase1"):
+                    report = reader.read(f"{head}:{config['phase1']}/boards.actual.json")
+                    result["mainComparison"] = matching_main_comparison(report, main, git)
         return finish()
     finally:
         reader.close()

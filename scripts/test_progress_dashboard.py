@@ -1073,6 +1073,55 @@ class LearningFlow(unittest.TestCase):
         files[names[-1]] = b"changed"
         self.assertIsNone(flow.board_counts(record, files.get, views))
 
+    def test_main_comparison_requires_matching_inputs_and_consistent_regions(self):
+        source = {"base": "a" * 40, "before": {"backflows": 5, "digest": "data"},
+                  "regions": [{"jurisdiction": "DE-BY", "before": {"backflows": 5}}]}
+
+        def diff(*args):
+            self.assertIn("app/src", args)
+            self.assertIn(f"{flow.GYM}/composition-views/physik", args)
+            self.assertIn(f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json", args)
+            if "changed" in args:
+                raise subprocess.CalledProcessError(1, args)
+
+        self.assertEqual(flow.matching_main_comparison(json.dumps(source), "same", diff)["backflows"], 5)
+        self.assertIsNone(flow.matching_main_comparison(json.dumps(source), "changed", diff))
+        source["before"]["backflows"] = 6
+        self.assertIsNone(flow.matching_main_comparison(json.dumps(source), "same", diff))
+
+    def test_two_preparations_in_one_view_are_two_arrows_but_one_changed_view(self):
+        keys = ["f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0", "3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6"]
+        rows = [{"view": view, "preparations": keys} for view in ("math", "math|physics")]
+        def result(changes):
+            return flow.representation_changes(
+                {"removals": changes, "before": {"backflows": 5}, "after": {"backflows": 1}},
+                ["math", "physics"], lambda path: json.dumps({"viewId": path}).encode())
+
+        self.assertEqual(result(rows), dict(single=1, combined=1, prior=5, placements=2, arrows=4))
+        self.assertIsNone(result([rows[0], rows[0]]))
+        self.assertIsNone(result([rows[0], dict(rows[1], view="math|unknown")]))
+        self.assertIsNone(result([rows[0], dict(rows[1], preparations=keys[:1])]))
+        self.assertIsNone(result([rows[0], dict(rows[1], preparations=[keys[0]] * 2)]))
+
+    def test_current_must_really_have_moved_before_force(self):
+        current = "bbee4c52-4e95-5529-990f-706aa99316a3"
+        force = "c6355a22-24cf-5d8b-88af-ea11711460fb"
+        def view(first, second):
+            goals = [{"goalId": first}, {"goalId": second}]
+            return json.dumps({"viewId": "sn", "rootNodes": [{"children": goals}]}) + "\n"
+
+        old, new = view(force, current), view(current, force)
+        def check(before, after, cut):
+            row = {"path": "sn", "viewId": "sn", "currentSha256": hashlib.sha256(after.encode()).hexdigest(),
+                   "previousSha256": hashlib.sha256(before.encode()).hexdigest(),
+                   "reverseLineHunks": [{"newStart": 0, "oldLines": [cut], "newLines": [after]}]}
+            return flow.current_before_force({"views": [row, row]}, lambda _: after.encode(), ["sn"])
+
+        self.assertEqual(check(old, new, old), ["sn"])
+        self.assertEqual(check(new, old, new), [])
+        self.assertEqual(check(old, new, new), [])
+        self.assertEqual(check(new, new, new), [])
+
     def test_only_distinct_removed_arrows_from_existing_views_get_a_breakdown(self):
         names = [f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{x}.de.json"
                  for x in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
