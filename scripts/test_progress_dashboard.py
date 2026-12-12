@@ -1032,6 +1032,19 @@ class LearningFlow(unittest.TestCase):
         row["previousExamDataSha256"] = "f" * 64
         self.assertEqual(measure(after), [])
 
+    def test_one_map_arrow_can_represent_several_pairs_and_recur_in_another_view(self):
+        goals = {key: {"title": key.upper()} for key in ["a", "b", "c"]}
+        goals["c"]["requires"] = ["a", "b"]
+        row = {"pairs": [["b", "c"], ["a", "c"]], "counts": {"DE-HE": 2, "DE": 1}}
+        regions = {"he": 2, "de": 1, "by": 0}
+        self.assertEqual(flow.arrow_groups([row], regions, goals), [
+            {"examples": [["C", "A", "c", "a"], ["C", "B", "c", "b"]],
+             "counts": {"he": 2, "de": 1}, "total": 3}])
+        self.assertIsNone(flow.arrow_groups([row, row], {"he": 4, "de": 2}, goals))
+        self.assertIsNone(flow.arrow_groups([row], {"he": 1, "de": 2}, goals))
+        goals["c"]["requires"].remove("a")
+        self.assertIsNone(flow.arrow_groups([row], regions, goals))
+
     def test_map_counts_require_the_same_view_and_catalog_inputs(self):
         names = [f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{x}.de.json"
                  for x in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
@@ -1047,6 +1060,35 @@ class LearningFlow(unittest.TestCase):
         self.assertIsNone(flow.board_counts(record, files.get, views + ["new.view.json"]))
         files[names[-1]] = b"changed"
         self.assertIsNone(flow.board_counts(record, files.get, views))
+
+    def test_physics_review_binds_the_revision_and_its_test_plan_separately(self):
+        self.plan["physicsReview"] = "revised"
+        name = "revised/tasks/task-correction.successor.actual.json"
+        binding = dict(self.binding, successorRecord={**self.binding["successorRecord"], "path": name})
+        self.blobs.update({"pr:" + name: self.receipt,
+                           "pr:" + flow.W1: json.dumps({"successors": [binding]}).encode(),
+                           "pr:" + flow.MANIFEST: f"assessment\t9\t{flow.REVISION_TEST}\n".encode()})
+        result = self.measure()
+        self.assertEqual(result["main"]["physicsReview"]["tasks"], [])
+        self.assertEqual(result["preview"]["physics"], [])
+        self.assertEqual(result["preview"]["physicsReview"], {"tasks": [self.goal[:8]], "tests": 0, "placements": []})
+        self.blobs["pr:backend/src/test/java/" + flow.REVISION_TEST.replace(".", "/") + ".java"] = b"test"
+        self.blobs["pr:" + name] += b" "
+        self.assertEqual(self.measure()["preview"]["physicsReview"], {"tasks": [], "tests": 9, "placements": []})
+
+    def test_placements_check_input_order_and_count_each_view_once(self):
+        children = [{"goalId": goal} for goal in ["other", "units", "mass"]]
+        data = json.dumps({"viewId": "mv", "rootNodes": [{"id": "area", "children": children}]}).encode()
+        path = "de-mv-gk.view.json"
+        row = {"path": path, "viewId": "mv", "currentIndex": 1, "previousIndex": 3,
+               "parentId": "area", "currentSha256": hashlib.sha256(data).hexdigest()}
+        record = {"unitsGoalId": "units", "massGoalId": "mass", "views": [row, row]}
+        self.assertEqual(flow.checked_placements(record, {path: data}.get, [path]), ["mv"])
+        self.assertEqual(flow.checked_placements(record, {path: data}.get, []), [])
+        self.assertEqual(flow.checked_placements(record, {path: data + b" "}.get, [path]), [])
+        for change in ({"currentIndex": 0}, {"previousIndex": 1}, {"viewId": "st"}, {"parentId": "other"}):
+            probe = dict(record, views=[{**row, **change}])
+            self.assertEqual(flow.checked_placements(probe, {path: data}.get, [path]), [])
 
     def test_a_working_document_is_never_counted_in_a_pr(self):
         from pathlib import Path

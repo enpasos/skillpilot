@@ -70,13 +70,20 @@ details[open] .num{background:var(--main-bg);color:var(--main)}
 footer{margin-top:20px;align-items:start}
 footer p{max-width:83ch}
 .picker{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:600;margin-top:12px}
-select{font:inherit;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px}
+select{max-width:100%;font:inherit;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px}
 .table-wrap{max-height:300px;overflow:auto}
 .table-wrap th{position:sticky;top:0;background:var(--card)}
 .table-wrap td,.table-wrap th{text-align:left;overflow-wrap:anywhere;vertical-align:top}
-.table-wrap td:first-child{width:18%}
-.table-wrap td+td{width:41%}
+#phase-2 td:first-child{width:18%}
+#phase-2 td+td{width:41%}
+#regions td:first-child{width:40%;hyphens:auto}
+#regions td+td,#regions th+th{text-align:right;white-space:nowrap}
+#regions .short{display:none}
 .table-wrap td small{display:block;color:var(--ink);hyphens:auto}
+#arrow-table td p{margin:0}
+#arrow-table td p+p{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+#arrow-table th:first-child{width:10%;white-space:nowrap}
+#arrow-table td span{display:block}
 code{font-size:.92em;color:var(--muted)}
 table{width:100%;margin-top:12px;border-collapse:collapse;font-size:14px}
 th,td{text-align:right;border-bottom:1px solid var(--line);padding:6px}
@@ -88,6 +95,8 @@ summary{display:grid;grid-template-columns:30px 1fr 10px;gap:7px 10px;padding:13
 summary:after{grid-column:3;grid-row:1;margin-left:0}summary .badge{grid-column:2;justify-self:start}
 .body{padding:12px}.case{display:grid;grid-template-columns:20px 1fr 1fr;gap:7px}.case>div{grid-column:2/4}.case>.main{grid-column:2}.case .badge{padding:4px 6px;font-size:12px;text-align:center}.badge{font-size:12px}
 th,td{font-size:12px;padding:5px 3px}
+#regions .long{display:none}
+#regions .short{display:inline}
 }
 </style>
 </head>
@@ -153,8 +162,10 @@ function render() {
     return `<div class="metric"><div class="small">${label}</div><b>${count(m)}${total ? ' <small>/ '+total+'</small>' : ''} <small>main</small></b>
       ${p ? `<span class="badge pr">${prName} · ${count(p)}</span>` : ''}</div>`
   }
-  $('stats').innerHTML = metric('Lernwege mit Material',cases,plan.cases.length) + metric('Aufgaben mit Auswertung',tasks) +
-    metric('Änderungen im Katalog',a=>Number(a.math)+a.physics.length+a.mathChanges.length) + metric('Chat-Tests im Prüfplan',a=>a.chat)
+  const taskIds = a => new Set([...a.physics, ...a.physicsReview.tasks])
+  $('stats').innerHTML = metric('Lernwege mit Material',cases,plan.cases.length) + metric('Pilotaufgaben mit Auswertung',tasks) +
+    metric('Änderungen im Katalog',a=>Number(a.math)+taskIds(a).size+a.mathChanges.length) +
+    metric('Chat- und Importfälle im Prüfplan',a=>a.chat+a.physicsReview.tests)
   const open = new Set([...document.querySelectorAll('details[open]')].map(e=>e.id))
   const first = !$('phases').children.length
   function phase(index, title, caption, status, body, style='') {
@@ -175,7 +186,17 @@ function render() {
   const basis = data.working?.boards ? 'Arbeitskopie' : p ? prName : 'main'
   const boardInfo = boards ? `<p><strong>Lernkarte · ${basis}</strong> · ${boards.combinations} Kurskombinationen mit ${boards.boards.toLocaleString('de-DE')} Teilansichten. Die Zahl der rückwärts gerichteten Pfeile beträgt vor der Änderung ${boards.prior} und danach ${boards.backflows}.</p>
     <p class="small">Derselbe Pfeil kann in mehreren Kursen vorkommen. Gezählt wird jedes Vorkommen in der Lernkarte. Phase 2 untersucht dagegen die vorgeschlagene Reihenfolge im Dossier.</p>` : ''
-  const viewTable = Object.entries({...lands, de:'Bundesweit'}).map(([id,name])=>
+  const places = Object.entries({...lands, de:'Bundesweit'})
+  const priorRegion = $('region')?.value || ''
+  const arrowInfo = boards?.groups?.length ? `<label class="picker">Rückpfeile untersuchen
+    <select id="region"><option value="">Alle Sichten · ${boards.backflows}</option>
+    ${places.map(([id,name])=>`<option value="${id}">${name} · ${boards.byRegion[id] ?? 0}</option>`).join('')}</select></label>
+    <p id="arrow-total" aria-live="polite"></p>
+    <div class="table-wrap" tabindex="0" aria-label="Rückpfeile nach Häufigkeit">
+    <table id="arrow-table"><thead><tr><th>Anzahl</th><th>Welches Ziel braucht eine später eingeordnete Voraussetzung?</th></tr></thead>
+    <tbody id="arrow-list"></tbody></table></div>
+    <p class="small">Ein Pfeil kann mehrere Zielpaare verbinden. Identische Kombinationen werden zusammengefasst. Ein Rückpfeil ist ein Anlass zur Prüfung. Er zeigt für sich allein keinen fachlichen Fehler.</p>` : ''
+  const viewTable = places.map(([id,name])=>
     `<tr><td>${name}</td><td>${v.mathematik[id]||0}</td><td>${v.physik[id]||0}</td>${boards ? `<td>${boards.byRegion[id] ?? '–'}</td>` : ''}</tr>`
   ).join('')
 
@@ -202,10 +223,18 @@ function render() {
   const reviewed = latest.review
   const records = reviewed.transitions + reviewed.retained
   const work = data.working
+  function revisionInfo(review) {
+    const names = {'8a1d4093':'Planetenbahnen','2c195204':'Farben','2c3f9ee1':'Quantenphysik'}
+    const topics = review.tasks.map(id => names[id] || id).join(', ')
+    return (topics ? `<p>Physik · ${review.tasks.length} überarbeitete Prüfungen mit passendem Nachweis (${topics}).</p>` : '') +
+      (review.placements.length ? `<p>In ${review.placements.length} Kursansichten stehen die Maßeinheiten jetzt direkt vor dem Messen der Masse. Die Wirkung auf die Lernkarte zeigt Phase 3.</p>` : '') +
+      (review.tests ? `<p>${review.tests} zusätzliche Fälle für Chat und Import stehen im Prüfplan.</p>` : '')
+  }
   const workNote = data.workingError ? '<p class="caution">Lokale Entwürfe derzeit nicht lesbar.</p>' : work ?
     `<div class="caution"><strong>Lokaler Entwurf · separat gezählt</strong>
-      <p>Für ${work.transitions} von ${s.transitions} Übergängen in Physik liegen Gegenproben vor. Davon kommen ${work.candidates} als direkte Voraussetzung infrage.
-      In Mathematik bleiben ${work.retained} von ${s.candidates.length} Zielpaaren getrennt. ${work.mathChanges.length} Änderungen stimmen mit dem lokalen Mathematikkatalog überein.</p>
+      <p>Physik · Gegenproben für ${work.transitions} von ${s.transitions} Übergängen. ${work.candidates} davon wurden näher auf eine direkte Voraussetzung geprüft.</p>
+      <p>Mathematik · ${work.retained} von ${s.candidates.length} Zielpaaren bleiben getrennt. ${work.mathChanges.length} Änderungen stimmen mit dem lokalen Katalog überein.</p>
+      ${revisionInfo(work.physicsReview)}
       <p class="small">Arbeitskopie vom ${stamp(generated)} · Die Werte für main und PR bleiben davon getrennt.</p></div>` : ''
   function reviewedRow(title, key, total, path) {
     return `<div class="case"><div>${reviewed[key] ? link(evidence + path, title) : title}<small>${total} im Dossier</small></div>
@@ -213,7 +242,8 @@ function render() {
   }
   const findings = reviewedRow('Physik · Übergänge mit Gegenprobe','transitions',s.transitions,'/annex-c/README.md') +
     reviewedRow('Mathematik · Zielpaare getrennt beibehalten','retained',s.candidates.length,'/annex-d/README.md') +
-    (reviewed.transitions ? `<p>${reviewed.candidates} direkte Voraussetzungen kommen für eine weitere Prüfung infrage. Die Gegenprobe allein ändert den Lernweg nicht.</p>` : '') +
+    (reviewed.transitions ? `<p>${reviewed.candidates} Übergänge wurden als mögliche direkte Voraussetzungen untersucht. Eine Gegenprobe allein ändert den Lernweg nicht.</p>` : '') +
+    revisionInfo(latest.physicsReview) +
     (latest.mathChanges.length ? `<p>${latest.mathChanges.length} Änderungen in Mathematik stimmen mit dem Katalog überein.</p>
       <div class="links">${latest.mathChanges.includes('2143e9e8') ? link(evidence+'/math/README.md','Tangentensteigung') : ''}
       ${latest.mathChanges.some(id=>id!=='2143e9e8') ? link(evidence+'/math/tasks/README.md','Wachstum und Gondel') : ''}</div>` : '')
@@ -232,16 +262,17 @@ function render() {
     phase(2,'Einheiten und Methoden ordnen',`${math.units} Mathematik- und ${physics.units} Physikeinheiten · ${s.bridges} fachübergreifende Brücken`,
       `Prüffälle · main ${mainCases.length}${p ? ' / '+pr+' '+prCases.length : ''}`,
       `<p>Der Vorschlag verteilt die Einheiten auf ${math.modules} Mathematik- und ${physics.modules} Physikmodule. Für ${s.process} weitere Ziele ist zu klären, welche Prozesskompetenz eigenständig geprüft werden muss.</p>
-      <p>Für jede Methode zählt ihre erste Anwendung. Zum Beispiel braucht die Simulation in S1.12 bereits die Zeitschritte aus MA5.02.</p>${orderTable}`) +
+      <p>Für jede Methode zählt ihre erste Anwendung. Für die Simulation in S1.12 ist zu klären, wo man das Rechnen in Zeitschritten lernt. Die Zuordnung zu MA5.02 ist ein Vorschlag.</p>${orderTable}`) +
     phase(3,'Länder und Kurse abgleichen',`${Object.keys(lands).length} Länder · ${size(v.mathematik)} Mathematik- und ${size(v.physik)} Physiksichten auf main`,'Bestand',
       `<p>Die Tabelle zählt die vorhandenen Sichten nach Land, Stufe und Kurs. Für die Abnahme muss jede Einheit auch mit den persönlichen Kursfiltern und Vorbereitungen erreichbar sein.</p>
-      ${boardInfo}<div class="table-wrap" tabindex="0" aria-label="Kursangebote und Lernkarte">
-      <table><thead><tr><th>Land</th><th>Mathematik</th><th>Physik</th>${boards ? '<th>Rückpfeile</th>' : ''}</tr></thead>
+      ${boardInfo}${arrowInfo}<div class="table-wrap" tabindex="0" aria-label="Kursangebote und Lernkarte">
+      <table id="regions"><thead><tr><th>Land</th><th>Mathe<span class="long">matik</span></th><th>Physik</th>${boards ? '<th aria-label="Rückpfeile"><span class="long">Rückpfeile</span><span class="short">Pfeile</span></th>' : ''}</tr></thead>
       <tbody>${viewTable}</tbody></table></div>`) +
-    phase(4,'Lernstände und Belege schützen',`Geänderte Prüfungen mit passendem W1-Nachweis auf main · ${m.physics.length}${p?'  /  '+prName+' · '+p.physics.length:''}`,latest.physics.length?'Teilprüfung':'Offen',
+    phase(4,'Lernstände und Belege schützen',`Physikprüfungen mit passendem W1-Nachweis auf main · ${taskIds(m).size}${p?'  /  '+prName+' · '+taskIds(p).size:''}`,taskIds(latest).size?'Teilprüfung':'Offen',
       `<p>Der Abgleich prüft die Vorgängerversion, die aktuelle Prüfungsfassung und den Fingerabdruck des Nachweises. Frühere Ergebnisse gelten für die damals bearbeitete Fassung.</p>
       <p>Offen bleibt die vollständige Gegenprobe für gespeicherte Erfolge, offene Ziele, Pläne, Prüfungsbelege und Kurswechsel.</p>
-      ${latest.physics.length ? '<div class="links">'+link(report+'/lc/task-correction.successor.actual.json','Nachweise für '+latest.physics.join(', '))+'</div>' : ''}`) +
+      ${latest.physics.length ? '<div class="links">'+link(report+'/lc/task-correction.successor.actual.json','Nachweise für '+latest.physics.join(', '))+'</div>' : ''}
+      ${latest.physicsReview.tasks.length ? '<div class="links">'+link('blob/'+latest.sha+'/'+plan.physicsReview+'/tasks/task-correction.successor.actual.json','Nachweise für '+latest.physicsReview.tasks.join(', '))+'</div>' : ''}`) +
     phase(5,'Schrittweise einführen','Lieferung, CI und tatsächlicher Einsatz werden getrennt geprüft.',m.hasDelivery ? 'Eintrag auf main' : 'Lieferung offen',
       `${runs.map(pair=>runStatus(pair,true)).join('')}
       <p class="small">Gezählt werden die Jobs im jeweiligen Workflow „CI“ für den Push auf main oder den Pull Request. Zusätzliche Workflows und zeitgesteuerte Läufe zählen separat. Der Prüfumfang kann sich unterscheiden.</p>
@@ -262,6 +293,33 @@ function render() {
     ).join('') || '<tr><td colspan="3">Keine Fälle in dieser Auswahl.</td></tr>'
   }
   select.onchange()
+  const region = $('region')
+  if (region) {
+    region.value = priorRegion
+    region.onchange = () => {
+      const count = item => region.value ? item.counts[region.value] || 0 : item.total
+      const items = boards.groups.filter(count).sort((a,b)=>count(b)-count(a))
+      const total = items.reduce((sum,item)=>sum+count(item),0)
+      $('arrow-total').textContent = total + ' Rückpfeile · ' + items.length + ' verschiedene Kombinationen von Zielpaaren'
+      const list = $('arrow-list')
+      list.replaceChildren()
+      for (const item of items) {
+        const row = list.insertRow()
+        row.insertCell().textContent = count(item)
+        const cell = row.insertCell()
+        for (const [title,need,id,needId] of item.examples) {
+          const pair = document.createElement('p')
+          const label = document.createElement('b')
+          label.textContent = title + ' (' + id + ')'
+          const description = document.createElement('span')
+          description.textContent = 'braucht „' + need + '“ (' + needId + ')'
+          pair.append(label,description)
+          cell.append(pair)
+        }
+      }
+    }
+    region.onchange()
+  }
   const stages = [...document.querySelectorAll('details')]
   const links = [...$('jump').children]
   const mark = index => links.forEach((a,i)=> {

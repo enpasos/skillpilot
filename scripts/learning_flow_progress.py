@@ -12,6 +12,7 @@ from graphlib import TopologicalSorter
 
 GYM = "curricula/DE/Gymnasium"
 CHAT = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest"
+REVISION_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.PhysicsAssessmentRevisionIntegrationTest"
 MANIFEST = "backend/backend-assessment-tests.tsv"
 W1 = "scripts/config/w1-scored-payload-successors.json"
 FROZEN = f"{GYM}/quality/learning-units/w1-goal-scoped-reading-20261130-v1/frozen-goal-index.actual.json"
@@ -271,7 +272,28 @@ def pathways(pairs, goals):
     return dict(result)
 
 
-def board_counts(record, read, views):
+def arrow_groups(groups, regions, goals):
+    """Keep the per-map arrow as the counting unit even when it represents multiple pairs."""
+    totals, seen, result = Counter(), set(), []
+    for group in groups:
+        pairs = tuple(sorted({tuple(pair) for pair in group["pairs"]}))
+        if not pairs or pairs in seen:
+            return None
+        seen.add(pairs)
+        examples = []
+        for need, goal in pairs:
+            if need not in goals or need not in goals.get(goal, {}).get("requires", []):
+                return None
+            examples.append([goals[goal]["title"], goals[need]["title"], goal[:8], need[:8]])
+        counts = {key.lower().split("-")[-1]: n for key, n in group["counts"].items()}
+        if not counts or any(k not in regions or type(n) is not int or n <= 0 for k, n in counts.items()):
+            return None
+        totals.update(counts)
+        result.append({"examples": examples, "counts": counts, "total": sum(counts.values())})
+    return result if totals == Counter(regions) else None
+
+
+def board_counts(record, read, views, goals=None):
     """Report the measured learner maps only for the exact catalog and view inputs."""
     if not record.get("inputsSha256"):
         return None
@@ -289,8 +311,66 @@ def board_counts(record, read, views):
     regions = {r["jurisdiction"].lower().split("-")[-1]: r["after"]["backflows"] for r in record["regions"]}
     if sum(regions.values()) != record["after"]["backflows"]:
         return None
-    return {"byRegion": regions, "prior": record["before"]["backflows"], **record["after"]}
+    counts = {"byRegion": regions, "prior": record["before"]["backflows"], **record["after"]}
+    if "arrowGroups" in record and goals is not None:
+        groups = arrow_groups(record["arrowGroups"], regions, goals)
+        if groups is not None:
+            counts["groups"] = groups
+    return counts
 
+
+
+def checked_placements(record, read, views):
+    """Count reordered views, including neither new requirements nor presumed map fixes."""
+    def parents(nodes):
+        for node in nodes:
+            if node.get("id") == row["parentId"]:
+                yield [child.get("goalId") for child in node.get("children", [])]
+            yield from parents(node.get("children", []))
+
+    moved = set()
+    for row in record.get("views", []):
+        path = row["path"]
+        if path not in views or row["previousIndex"] <= row["currentIndex"]:
+            continue
+        data = read(path)
+        if not data or hashlib.sha256(data).hexdigest() != row["currentSha256"]:
+            continue
+        view = json.loads(data)
+        groups = list(parents(view["rootNodes"]))
+        position = row["currentIndex"]
+        if (len(groups) == 1 and view["viewId"] == row["viewId"] and position >= 0
+                and groups[0][position:position+2] == [record["unitsGoalId"], record["massGoalId"]]):
+            moved.add(view["viewId"])
+    return sorted(moved)
+
+
+def registered_tests(read, name):
+    manifest = (read(MANIFEST) or b"").decode()
+    count = re.search(rf"^assessment\t(\d+)\t{re.escape(name)}$", manifest, re.M)
+    return int(count[1]) if count and read(f"backend/src/test/java/{name.replace('.', '/')}.java") else 0
+
+
+def physics_review(plan, read, physics, views):
+    directory = plan.get("physicsReview")
+    if not directory:
+        return {"tasks": [], "placements": [], "tests": 0}
+    path = f"{directory}/tasks/task-correction.successor.actual.json"
+    frozen = dict(json.loads(read(FROZEN) or b"{}").get("scoredPhysicsPayloads", []))
+    tasks = check_physics(read(path), path, json.loads(read(W1) or b"{}"), physics, frozen)
+    placement = json.loads(read(f"{directory}/c2/reference-place-successor.actual.json") or b"{}")
+    return {"tasks": tasks, "placements": checked_placements(placement, read, views),
+            "tests": registered_tests(read, REVISION_TEST)}
+
+
+def current_boards(plan, read, views, goals):
+    for step in ("physicsReview", "phase1"):
+        if plan.get(step):
+            record = json.loads(read(f"{plan[step]}/boards.actual.json") or b"{}")
+            valid = board_counts(record, read, views, goals)
+            if valid is not None:
+                return valid
+    return None
 
 
 def working_review(root, report):
@@ -310,16 +390,22 @@ def working_review(root, report):
         path = root / GYM / "canonical" / f"DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
         return {goal["id"]: goal for goal in json.loads(path.read_bytes())["goals"]}
 
-    math = catalog("MATHEMATIK")
-    review = reviewed_pairs(report["scope"], plan["dossierCommit"], document, math, catalog("PHYSIK"))
+    def raw(path):
+        file = root / path
+        return file.read_bytes() if file.is_file() else None
+
+    math, physics = catalog("MATHEMATIK"), catalog("PHYSIK")
+    review = reviewed_pairs(report["scope"], plan["dossierCommit"], document, math, physics)
     changes = mathematics_changes(document, math)
     latest = report.get("preview") or report["main"]
     views = [path.relative_to(root).as_posix() for subject in ("mathematik", "physik")
              for path in (root / GYM / "composition-views" / subject).glob("de-*.view.json")]
-    boards = board_counts(document("boards.actual.json"), lambda path: (root / path).read_bytes(), views)
-    if (review == latest["review"] and changes == latest["mathChanges"] and boards == latest["boards"]) or not (sum(review.values()) or changes):
+    boards = current_boards(plan, raw, views, {**math, **physics})
+    revised = physics_review(plan, raw, physics, views)
+    if (review == latest["review"] and changes == latest["mathChanges"] and boards == latest["boards"]
+            and revised == latest["physicsReview"]) or not (sum(review.values()) or changes or any(revised.values())):
         return None
-    return {**review, "mathChanges": changes, "boards": boards}
+    return {**review, "mathChanges": changes, "physicsReview": revised, "boards": boards}
 
 
 
@@ -340,9 +426,7 @@ def snapshot(plan, scope, order, sha, read, git):
         key = item["id"]
         path = f"{pilot}/fall-{key.lower()}.md"
         cases[key] = exercises((raw(path) or b"").decode(), key)
-    manifest = (raw(MANIFEST) or b"").decode()
-    count = re.search(rf"^assessment\t(\d+)\t{re.escape(CHAT)}$", manifest, re.M)
-    chat = int(count[1]) if count and raw(f"backend/src/test/java/{CHAT.replace('.', '/')}.java") else 0
+    chat = registered_tests(raw, CHAT)
     physics, math = catalog("PHYSIK"), catalog("MATHEMATIK")
     record = document(f"{pilot}/math/mathematik-katalogaenderung.actual.json")
     successor = f"{pilot}/lc/task-correction.successor.actual.json"
@@ -362,7 +446,8 @@ def snapshot(plan, scope, order, sha, read, git):
         "sha": sha, "cases": cases, "chat": chat, "math": check_math(record, math), "physics": revisions,
         "review": reviewed_pairs(scope, plan["dossierCommit"], phase1, math, physics),
         "mathChanges": mathematics_changes(phase1, math),
-        "boards": board_counts(phase1("boards.actual.json"), raw, names),
+        "physicsReview": physics_review(plan, raw, physics, names),
+        "boards": current_boards(plan, raw, names, {**math, **physics}),
         "later": later, "titles": {key[:8]: goal["title"] for subject in (physics, math)
                                    for key, goal in subject.items() if key[:8] in cited},
         "paths": pathways(scope["pairs"], physics),
