@@ -22,8 +22,10 @@ import { buildDirectChildrenMap } from '../../../../../../app/src/utils/treeProj
 const physicsReview = process.argv.includes('--physics')
 const methodReview = process.argv.includes('--methods')
 const tableReview = process.argv.includes('--tables')
-assert([physicsReview, methodReview, tableReview].filter(Boolean).length <= 1, 'Choose one successor')
-const base = tableReview ? 'ba6b91cc1323b2b5b00d754529359996bf137b6b'
+const representationReview = process.argv.includes('--representations')
+assert([physicsReview, methodReview, tableReview, representationReview].filter(Boolean).length <= 1, 'Choose one successor')
+const base = representationReview ? 'c5277b0affc91b25e27fbe5e0e8fcf5be4c12cda'
+  : tableReview ? 'ba6b91cc1323b2b5b00d754529359996bf137b6b'
   : methodReview ? '51229f13c94ccc1dacbef2dcc83f9bbe276c1eb4'
   : physicsReview ? 'ca3badd058df2a28ea74535452200e040579bd35' : '41a45e62d4375fe82818c45022243db93ada520c'
 const root = 'curricula/DE/Gymnasium/'
@@ -178,8 +180,10 @@ const result = {
     jurisdiction: jurisdiction ?? 'DE', before: totals(before.filter(row => row.jurisdiction === jurisdiction)),
     after: totals(after.filter(row => row.jurisdiction === jurisdiction)),
   })),
-  ...(tableReview ? { removedIn: diff.map(row => row.view) } : { diff }),
-  ...(physicsReview || methodReview || tableReview ? { arrowGroups: groupArrows() } : {}),
+  ...(representationReview ? { removals: diff.map(row => ({
+    view: row.view, preparations: row.removed.map(([, , , edges]) => edges[0].requiredGoalId),
+  })) } : tableReview ? { removedIn: diff.map(row => row.view) } : { diff }),
+  ...(physicsReview || methodReview || tableReview || representationReview ? { arrowGroups: groupArrows() } : {}),
 }
 const priorEvidence = new URL('./boards.actual.json', import.meta.url)
 if (physicsReview) assert.deepEqual(result.before, JSON.parse(readFileSync(priorEvidence, 'utf8')).after)
@@ -204,7 +208,36 @@ if (tableReview) {
     assert.deepEqual(after[i], { ...previous, backwards }, previous.view)
   }
 }
-const evidence = tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
+if (representationReview) {
+  assert.deepEqual(result.before, JSON.parse(readFileSync(tableEvidence, 'utf8')).after)
+  assert.equal(diff.length, 40)
+  assert.equal(diff.filter(row => !row.view.includes('|')).length, 15)
+  const expected = new Map([
+    ['f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0', '4553367f-6265-511b-8632-46d99109e69b'],
+    ['3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6', 'e5055665-89ae-5be6-8fc7-42a9e991d63d'],
+  ])
+  const removed = new Map<string, Set<string>>()
+  for (const [i, previous] of before.entries()) {
+    const backwards = previous.backwards.filter(([, , , edges]) => {
+      if (edges.length !== 1) return true
+      const edge = edges[0]
+      if (edge.inherited || edge.unresolved || expected.get(edge.requiredGoalId) !== edge.dependentGoalId) return true
+      const names = removed.get(edge.requiredGoalId) ?? new Set<string>()
+      assert(!names.has(previous.view), previous.view)
+      names.add(previous.view)
+      removed.set(edge.requiredGoalId, names)
+      return false
+    })
+    assert.deepEqual(after[i], { ...previous, backwards }, previous.view)
+  }
+  assert.deepEqual([...expected.keys()].map(id => {
+    const names = [...(removed.get(id) ?? [])]
+    return [names.filter(name => !name.includes('|')).length, names.length]
+  }), [[10, 26], [12, 32]])
+}
+const evidence = representationReview
+  ? new URL('../math-physics-learning-flow-20261212-representations-v1/boards.actual.json', import.meta.url)
+  : tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
 if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(result, null, 2) + '\n')
 else assert.deepEqual(result, JSON.parse(readFileSync(evidence, 'utf8')))
 console.log(result.before, result.after, 'changed combinations', diff.length)

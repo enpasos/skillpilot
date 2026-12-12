@@ -2938,14 +2938,34 @@ class Normalizer:
         self.declare_orders(view)
         return view
 
-    def place_table_preparation(self, view):
-        """Put the J5 table preparation before the regular number-line goal used by the J6 task."""
-        states = ('bw', 'hh', 'nw', 'sl', 'st', 'th')
-        reviewed = {f'de-{state}-gym-seki-math' for state in states}
-        reviewed.update(f'de-{state}-gym-math-{profile}' for state in (*states, 'rp', 'sh') for profile in ('gk', 'lk'))
-        if view.get('viewId') not in reviewed:
+    def place_reviewed_exam_preparations(self, view):
+        """Place only the reviewed preparations in the section where the task is actually offered."""
+        state = view.get('scope', {}).get('jurisdiction', 'DE').split('-')[-1].lower()
+        name = view.get('viewId')
+        lower = name == f'de-{state}-gym-seki-math'
+        combined = name in (f'de-{state}-gym-math-gk', f'de-{state}-gym-math-lk')
+        if not (lower or combined):
             return
+        if state in ('bw', 'hh', 'nw', 'sl', 'st', 'th') or (combined and state in ('rp', 'sh')):
+            # J6: table construction before the number line used for signed measurements.
+            self.place_exam_preparation(view, 'f39c49c7-003b-471a-a33e-6cfea1d7b7b1',
+                                        '54ce7136-5bdd-5d36-b0a5-f9a781bff82a',
+                                        'f6b13b8e-1ecd-5420-905d-21290aa996a6',
+                                        '7a2a5706-aff4-4fd0-b092-1779d6ecbc1f')
+        if state in ('bb', 'be', 'hb') or (lower and state == 'de'):
+            # J8: switching representations before using linear cost models.
+            self.place_exam_preparation(view, 'f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0',
+                                        '4553367f-6265-511b-8632-46d99109e69b',
+                                        'e09072f9-67d9-412c-b872-24ecbf329232',
+                                        '5fb3ee61-059c-47f4-8c6f-7285d7982a41')
+        if state in ('bb', 'be', 'de', 'ni'):
+            # J10: counting selections before comparing the model with a simulation.
+            self.place_exam_preparation(view, '3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6',
+                                        'e5055665-89ae-5be6-8fc7-42a9e991d63d',
+                                        'e55edcb9-2184-4a24-890e-70cc91028990',
+                                        'cb20dd6b-c4ff-4a1b-9636-3b3d6ea86aa8')
 
+    def place_exam_preparation(self, view, preparation, task, anchor_goal, exam_cluster):
         def entries(nodes, parent=None):
             for node in nodes:
                 if node['kind'] == 'structure':
@@ -2953,29 +2973,24 @@ class Normalizer:
                 elif parent is not None:
                     yield parent, node
 
-        table = 'f39c49c7-003b-471a-a33e-6cfea1d7b7b1'
-        task = '54ce7136-5bdd-5d36-b0a5-f9a781bff82a'
-        number_line = 'f6b13b8e-1ecd-5420-905d-21290aa996a6'
-        exam_group = 'math-layout-seki-j5-6-topic-7a2a5706-aff4-4fd0-b092-1779d6ecbc1f'
         refs = list(entries(view['rootNodes']))
         regular = [(group, node) for group, node in refs if node.get('projectionRole', 'target') == 'target']
-        if not any(group['id'] == exam_group and node.get('goalId') == task for group, node in regular):
-            return
-        markers = [(group, node) for group, node in refs if node.get('goalId') == table and
+        exams = [group for group, node in regular if node.get('goalId') == task and exam_cluster in group['id']]
+        markers = [(group, node) for group, node in refs if node.get('goalId') == preparation and
                    node.get('projectionRole') == 'prerequisiteOnly' and node.get('acquisitionPlacement') is True]
-        if not markers:
+        if not exams or not markers:
             return
         # A Sek I excerpt expands some GK subtrees into nested sections. Always
         # resolve the anchor again against the actual tree of the current view.
-        anchors = [(group, node) for group, node in regular if node.get('goalId') == number_line or
-                   (node['kind'] == 'canonicalSubtree' and number_line in self.atoms(node['goalId']))]
-        if len(markers) != 1 or len(anchors) != 1 or anchors[0][0]['id'] == exam_group:
-            raise ValueError(f"{view['viewId']}: ambiguous table preparation or number-line placement")
+        anchors = [(group, node) for group, node in regular if node.get('goalId') == anchor_goal or
+                   (node['kind'] == 'canonicalSubtree' and anchor_goal in self.atoms(node['goalId']))]
+        if len(exams) != 1 or len(markers) != 1 or len(anchors) != 1 or anchors[0][0] is exams[0]:
+            raise ValueError(f"{view['viewId']}: ambiguous preparation or anchor for {task}")
         source, marker = markers[0]
         destination, anchor = anchors[0]
-        if source is not destination and source['id'] != exam_group and not any(
+        if source is not destination and source is not exams[0] and not any(
                 parent is destination for parent, _ in entries(source['children'])):
-            raise ValueError(f"{view['viewId']}: unexpected table preparation outside the reviewed groups")
+            raise ValueError(f"{view['viewId']}: unexpected placement of {preparation} outside the reviewed groups")
         source['children'].remove(marker)
         children = destination['children']
         children.insert(children.index(anchor), marker)
@@ -3022,7 +3037,7 @@ class Normalizer:
             self.group_reviewed_topic_hierarchy(view)
             self.restore_selected_examination_unit(view)
             self.apply_he_h1_placements(view)
-            self.place_table_preparation(view)
+            self.place_reviewed_exam_preparations(view)
             self.declare_orders(view)
             return view
         supports, contents = [], []
@@ -3094,7 +3109,7 @@ class Normalizer:
             self.sort_topics(node, {g for g, role in before_roles.items() if role == 'target'} - examination)
         self.group_reviewed_topic_hierarchy(view)
         self.restore_selected_examination_unit(view)
-        self.place_table_preparation(view)
+        self.place_reviewed_exam_preparations(view)
         self.declare_orders(view)
         return view
 
