@@ -1,0 +1,43 @@
+{
+  "parameters": {
+    "host": "Codex",
+    "model": "GPT-6",
+    "inheritedContext": "Assigned review instructions and project constraints only. No other review or prior round supplied.",
+    "settings": "Inherited Codex subagent defaults. No model or sampling override requested.",
+    "review": "Independent blind first pass B, German and English, mathematics. Both batch entries and supplied page images reviewed."
+  },
+  "startedAt": "2026-12-12T06:14:58Z",
+  "finishedAt": "2026-12-12T06:16:12Z",
+  "reviews": [
+    {
+      "goalId": "b2fab23f-4b80-5f94-97a8-4e821a1bb642",
+      "decision": "keep",
+      "rationale": "Beide Fassungen nennen die Zuordnung in beiden Richtungen, die Bedeutung und Reihenfolge der beiden Koordinaten und den Fall einer Nullkoordinate. Das Beispiel auf der Seite zeigt einen negativen Imaginärteil. Auch die Achsenfälle lassen sich anhand des Textes selbstständig bearbeiten. Rechnen mit komplexen Zahlen und der Wechsel zur Polarform bleiben den Folgezielen vorbehalten.",
+      "understandingEvidence": {
+        "essentialUnderstandingDe": "Bei $z=a+bi$ ist $a$ die waagerechte Koordinate und der reelle Koeffizient $b$ von $i$ die senkrechte. Die Vorzeichen bestimmen die Lage relativ zu den Achsen. Für $a=0$ liegt der Punkt auf der imaginären Achse, für $b=0$ auf der reellen.",
+        "essentialUnderstandingEn": "For $z=a+bi$, $a$ is the horizontal coordinate and the real coefficient $b$ of $i$ is the vertical coordinate. The signs determine the position relative to the axes. For $a=0$ the point lies on the imaginary axis, and for $b=0$ it lies on the real axis.",
+        "observablePerformanceDe": "Die lernende Person trägt eine gegebene komplexe Zahl selbstständig in die Gaußsche Zahlenebene ein und gibt zu einem anderen markierten Punkt die komplexe Zahl an. Sie erklärt jeweils, wie sie den Realteil und den Imaginärteil mit ihren Vorzeichen den Achsen zuordnet.",
+        "observablePerformanceEn": "The learner independently plots a given complex number in the complex plane and writes the complex number corresponding to a different marked point. In each case they explain how they match the signed real and imaginary parts to the axes.",
+        "transferExpectationDe": "In einer neuen Aufgabe liest die lernende Person selbstständig die Zahl zu einem Punkt auf der negativen reellen Achse ab und markiert den Punkt zu einer rein imaginären Zahl. Sie erklärt für beide Darstellungen, welche Koordinate null ist und welcher Term deshalb entfallen kann.",
+        "transferExpectationEn": "In a new task the learner independently reads off the number represented by a point on the negative real axis and plots a purely imaginary number. For both representations they explain which coordinate is zero and which term can therefore be omitted."
+      },
+      "evidenceProfileContract": "positive-understanding-evidence-v2",
+      "evidenceProfileRecommendation": "create"
+    },
+    {
+      "goalId": "f198e1c7-2c58-4c41-a444-7b3b4040b07e",
+      "decision": "keep",
+      "rationale": "In beiden Sprachen verbindet die Beschreibung die zwei Bildpunkte mit dem gemeinsamen Ausgangspunkt und der Verschiebung durch Vektor und Gegenvektor. Die Abbildung stellt diesen Zusammenhang korrekt dar. Die beiden Rechenzeichen stehen für zwei Anwendungen derselben geometrischen Beziehung. Die vorausgesetzte komponentenweise Rechnung allein würde die geforderte Erklärung noch offenlassen.",
+      "understandingEvidence": {
+        "essentialUnderstandingDe": "Für $u=c+di$ verschiebt die Addition von $u$ den Punkt zu $z$ um den Vektor $(c,d)$. Wegen $z-u=z+(-u)$ verschiebt die Subtraktion denselben Ausgangspunkt um den Gegenvektor $(-c,-d)$. Die Verschiebungen hängen allein von $u$ und dem Rechenzeichen ab.",
+        "essentialUnderstandingEn": "For $u=c+di$, adding $u$ translates the point representing $z$ by the vector $(c,d)$. Since $z-u=z+(-u)$, subtraction translates the same starting point by the opposite vector $(-c,-d)$. The displacements depend only on $u$ and the operation.",
+        "observablePerformanceDe": "Die lernende Person bestimmt für gegebene komplexe Zahlen $z$ und $u$ selbstständig die Punkte zu $z+u$ und $z-u$ in der Gaußschen Zahlenebene. Aus dem Realteil und dem Imaginärteil von $u$ erklärt sie, wie sich vom Punkt zu $z$ aus beide Koordinaten bei jeder der beiden Verschiebungen ändern.",
+        "observablePerformanceEn": "Given complex numbers $z$ and $u$, the learner independently locates the points representing $z+u$ and $z-u$ in the complex plane. Using the real and imaginary parts of $u$, they explain how both coordinates change under each translation from the point representing $z$.",
+        "transferExpectationDe": "In einer neuen Zeichnung ist $z$ als Punkt gegeben und $u$ durch einen Pfeil dargestellt, der an einer anderen Stelle beginnt. Die lernende Person bestimmt selbstständig beide Bildpunkte und begründet, wie sich der Pfeil und sein Gegenpfeil mit unveränderter Länge und jeweiliger Richtung am Punkt zu $z$ ansetzen lassen.",
+        "transferExpectationEn": "In a new diagram $z$ is given as a point and $u$ is represented by an arrow starting elsewhere. The learner independently locates both image points and explains why the arrow and its opposite can be placed at the point representing $z$ while preserving the length and direction of each."
+      },
+      "evidenceProfileContract": "positive-understanding-evidence-v2",
+      "evidenceProfileRecommendation": "create"
+    }
+  ]
+}

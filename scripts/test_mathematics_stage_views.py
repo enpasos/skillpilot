@@ -540,6 +540,58 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertIsNotNone(find(view['rootNodes'],
             'shared-vector-operations-q2-6b3e75b2-fbfd-51c1-9e02-e9b9f7080d44-sekii-q1'))
 
+    def test_complex_applications_follow_their_own_goal_only_in_the_reviewed_courses(self):
+        translation = 'f198e1c7-2c58-4c41-a444-7b3b4040b07e'
+        roots = '8e18154d-41d6-592e-ba98-537edad338e8'
+        tasks = {translation: '0908a10d-9b8c-4c09-8e8f-04e236bd2af8',
+                 roots: 'd4c44697-d842-4346-be8f-38c3b9a305a4'}
+        bavaria = {'de-by-gym-math-lk', 'de-by-gym-sekii-math-lk'}
+        expected = {translation: bavaria | set(self.normalizer.he_q4_groups['viewIds']), roots: bavaria}
+        seen = {goal: set() for goal in tasks}
+
+        def lists(nodes):
+            yield nodes
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield from lists(node['children'])
+
+        for path in VIEW_DIR.glob('*.view.json'):
+            view = read(path)
+            roles = self.normalizer.atomic_roles(view['rootNodes'])
+            for goal, task in tasks.items():
+                if roles.get(task) != 'target':
+                    continue
+                with self.subTest(view=view['viewId'], task=task):
+                    seen[goal].add(view['viewId'])
+                    places = [(nodes, i) for nodes in lists(view['rootNodes']) for i, node in enumerate(nodes)
+                              if node.get('goalId') == task and node.get('projectionRole', 'target') == 'target']
+                    self.assertEqual(len(places), 1)
+                    nodes, i = places[0]
+                    self.assertGreater(i, 0)
+                    self.assertEqual(nodes[i - 1].get('goalId'), goal)
+                    self.assertEqual(roles[goal], 'target')
+        self.assertEqual(seen, expected)
+
+    def test_bavarian_complex_product_and_quotient_keep_the_published_section_in_year_12(self):
+        source = '36f16d92-7430-50c3-8696-cf486470f771'
+
+        def placements(nodes, parent=None):
+            for node in nodes:
+                if node.get('canonicalSourceGoalId') == source:
+                    yield parent, node
+                yield from placements(node.get('children', []), node)
+
+        for name, prefix in [('de-by-lk', 'lk-sek-ii'), ('de-by-sekii-lk', 'lk-sek-ii-only')]:
+            with self.subTest(view=name):
+                view = self.normalizer.normalize(read(VIEW_DIR / f'{name}.view.json'))
+                (parent, section), = placements(view['rootNodes'])
+                self.assertEqual(parent['id'], 'math-layout-sekii-j12-domain-complex')
+                self.assertEqual(section['id'], f'{prefix}-q4-weitere-kompetenzen-sekii-j13-subject-topic-{source}')
+                self.assertEqual([goal['goalId'] for goal in section['children']], [
+                    '9a0987cd-1e6e-5c09-a602-9fda43b8f655', '5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d'])
+                self.assertIn(dict(unit=section['id'], after=f'{prefix}-q4-weitere-kompetenzen-sekii-j12-subject-content-'
+                                   '248d7dc3-6d85-55b3-8859-584c79869d75'), parent['childOrder']['after'])
+
     def test_bw_function_values_keep_the_published_section_id_in_year_9_10(self):
         view = self.normalizer.normalize(read(VIEW_DIR / 'de-bw-seki.view.json'))
         published = 'math-layout-sekii-q-required-foundations-content-c9d92f32-167a-4006-a940-b8063a6ed434'
@@ -1187,11 +1239,18 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     # in the Grundkurs their course-filtered references lie directly under Q4.3.
                     self.assertLessEqual(moves, atoms_under(q43))
                     self.assertFalse(moves & atoms_under(q42))
+                    # As in Q4.2, preparations stay directly under their field.
+                    # Keep the existing course-specific regular entries intact.
+                    coordinates = dict(kind='goalEntry', goalId='b2fab23f-4b80-5f94-97a8-4e821a1bb642',
+                                       projectionRole='prerequisiteOnly', acquisitionPlacement=True)
+                    self.assertEqual(by_id[q43]['children'][0], coordinates)
+                    self.assertEqual([entry for entry in loose(q43) if entry.get('projectionRole') == 'prerequisiteOnly'],
+                                     [coordinates])
                     if course == 'lk':
                         self.assertEqual(atoms_under(further), moves)
-                        self.assertEqual(loose(q43), [])
+                        self.assertEqual(loose(q43), [coordinates])
                     else:
-                        self.assertEqual({entry['goalId'] for entry in loose(q43)}, moves)
+                        self.assertEqual({entry['goalId'] for entry in loose(q43)[1:]}, moves)
                     # W8: the number-theory section holds only its leaves and their goals.
                     if course == 'lk':
                         self.assertEqual(loose(number_theory), [])

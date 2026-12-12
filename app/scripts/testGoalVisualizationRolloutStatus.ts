@@ -202,6 +202,19 @@ try {
     qaRoot,
   )
   assert.equal(hasQaEvidence(), true, 'matching current public/canonical bytes and exact-hash AI QA count')
+  for (const [edition, valid] of [['coordinates-20261212', true], ['p1-20261210', true],
+    ['coordinates', false], ['p1-2026', false], ['x.y-20261212', false]] as const) {
+    const dated = (path: string) => path.replace(/\.png$/u, `.${edition}.png`)
+    const current = { ...record, imageUrl: dated(url), publicAssetPath: dated(publicAssetPath),
+      canonicalAssetPath: dated(canonicalAssetPath) }
+    const link = { goalId, url: current.imageUrl }
+    writeFileSync(join(qaRoot, current.publicAssetPath), imageBytes)
+    writeFileSync(join(qaRoot, current.canonicalAssetPath), imageBytes)
+    assert.equal(hasQaEvidence(current, link), valid, edition)
+    assert.equal(hasQaEvidence(record, link), false, 'the original approval is not inherited')
+    writeFileSync(join(qaRoot, current.canonicalAssetPath), Buffer.from('edited'))
+    assert.equal(hasQaEvidence(current, link), false, 'the reviewed edition must match both copies')
+  }
   assert.equal(hasQaEvidence({ aiApproved: 'no' }), false, 'AI rejection does not count')
   assert.equal(hasQaEvidence({ aiApprovedAssetSha256: `sha256:${'0'.repeat(64)}` }), false, 'stale approval does not count')
   assert.equal(hasQaEvidence({ humanIssueIdentified: 'yes' }), false, 'human NOK prevents this classification')

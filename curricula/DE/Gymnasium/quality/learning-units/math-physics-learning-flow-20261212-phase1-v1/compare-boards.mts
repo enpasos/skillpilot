@@ -24,9 +24,11 @@ const methodReview = process.argv.includes('--methods')
 const tableReview = process.argv.includes('--tables')
 const representationReview = process.argv.includes('--representations')
 const conductorReview = process.argv.includes('--conductor')
-assert([physicsReview, methodReview, tableReview, representationReview, conductorReview]
+const complexReview = process.argv.includes('--complex')
+assert([physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
   .filter(Boolean).length <= 1, 'Choose one successor')
-const base = conductorReview ? 'a9439a9179bc7200043dd5bece05bbf3a358932f'
+const base = complexReview ? 'ec0e240b4018601c7e8d73826123b2a5b744892f'
+  : conductorReview ? 'a9439a9179bc7200043dd5bece05bbf3a358932f'
   : representationReview ? 'c5277b0affc91b25e27fbe5e0e8fcf5be4c12cda'
   : tableReview ? 'ba6b91cc1323b2b5b00d754529359996bf137b6b'
   : methodReview ? '51229f13c94ccc1dacbef2dcc83f9bbe276c1eb4'
@@ -36,7 +38,7 @@ type Offering = { doc: SkillLandscape; view: CompositionView }
 
 // Older receipts used the view's course a second time for Bavarian Mathematics.
 // The authored view has already selected it. Replay the old projection only to verify that boundary.
-const useCourseRule = representationReview || conductorReview
+const useCourseRule = representationReview || conductorReview || complexReview
 function project(sources: LandscapeEntry[], selected: Offering[], current: boolean) {
   const index = new Map(sources.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
   const roots = new Map(sources.map(entry =>
@@ -198,7 +200,7 @@ const result = {
   ...(representationReview ? { removals: diff.map(row => ({
     view: row.view, preparations: row.removed.map(([, , , edges]) => edges[0].requiredGoalId),
   })) } : tableReview ? { removedIn: diff.map(row => row.view) } : { diff }),
-  ...(physicsReview || methodReview || tableReview || representationReview || conductorReview
+  ...(physicsReview || methodReview || tableReview || representationReview || conductorReview || complexReview
     ? { arrowGroups: groupArrows() } : {}),
 }
 const priorEvidence = new URL('./boards.actual.json', import.meta.url)
@@ -268,8 +270,24 @@ if (conductorReview) {
   // The earlier section is guidance. Neither goal gains a prerequisite.
   assert.deepEqual(after, before, 'C14 must preserve all boards, arrows and diagnostics')
 }
-const evidence = conductorReview
-  ? new URL('../math-physics-learning-flow-20261212-current-force-v1/boards.actual.json', import.meta.url)
+const conductorEvidence = new URL('../math-physics-learning-flow-20261212-current-force-v1/boards.actual.json', import.meta.url)
+if (complexReview) {
+  assert.deepEqual(result.before, JSON.parse(readFileSync(conductorEvidence, 'utf8')).after)
+  // Grade 10 preparation for the polar angle reopens three previously empty sections.
+  const sections = new Set(['de-be-gym-sekii-math-gk', 'de-de-gym-sekii-math-gk', 'de-de-gym-sekii-math-lk'])
+  assert.deepEqual(new Set(diff.map(row => row.view)), sections)
+  for (const [i, previous] of before.entries()) {
+    const boards = [...previous.boards]
+    if (sections.has(previous.view)) {
+      boards.push(`composition:${previous.view}:structure:math-acquisition-seki-j10`)
+      boards.sort()
+    }
+    assert.deepEqual(after[i], { ...previous, boards }, previous.view)
+  }
+}
+const evidence = complexReview
+  ? new URL('../math-physics-learning-flow-20261212-complex-v1/boards.actual.json', import.meta.url)
+  : conductorReview ? conductorEvidence
   : representationReview ? representationEvidence
   : tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
 if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(result, null, 2) + '\n')

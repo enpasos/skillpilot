@@ -1,0 +1,58 @@
+{
+  "parameters": {
+    "host": "Codex",
+    "model": "GPT-6 (Codex, genaue Modellkennung nicht verfügbar)",
+    "inheritedContext": "Eigener Auftrag als Unteragent mit allgemeinen System- und Projektvorgaben. Keine weiteren Prüfentscheidungen oder Vorfassungen eingesehen.",
+    "settings": "Modell und Einstellungen der Sitzung übernommen. Keine gesonderte Vorgabe zu Temperatur, Seed oder Reasoning-Aufwand bekannt.",
+    "review": "Unabhängige blinde Erstlesung A anhand von prompt.md, criteria.md, Eingabestapel, Buchseiten 3 bis 5, Schema und Kampagne. Abbildung zur Verschiebung zusätzlich im Original sowie mit 360 und 680 Pixeln Breite geprüft."
+  },
+  "startedAt": "2026-12-12T04:15:42Z",
+  "finishedAt": "2026-12-12T04:17:16Z",
+  "reviews": [
+    {
+      "goalId": "f198e1c7-2c58-4c41-a444-7b3b4040b07e",
+      "decision": "keep",
+      "rationale": "Beide Fassungen verbinden das Bestimmen der Bildpunkte mit der Erklärung der beiden Verschiebungen vom selben Ausgangspunkt aus. Damit ist klar, was über das vorausgesetzte Rechnen und die Kenntnis von Vektoren hinaus zu leisten ist. Die Subtraktion folgt aus der Gegenrichtung.",
+      "understandingEvidence": {
+        "essentialUnderstandingDe": "Für $u=a+bi$ verschiebt die Addition den Punkt zu $z$ um $(a,b)$, die Subtraktion um $(-a,-b)$. Beide Verschiebungen setzen bei $z$ an. Der Punkt zu $z$ liegt daher genau in der Mitte zwischen den beiden Bildpunkten.",
+        "essentialUnderstandingEn": "For $u=a+bi$, addition translates the point representing $z$ by $(a,b)$ and subtraction by $(-a,-b)$. Both translations start at $z$. The point representing $z$ is therefore the midpoint of the two images.",
+        "observablePerformanceDe": "Für $z=-2+i$ und $u=1-3i$ trägt die lernende Person selbstständig $z+u=-1-2i$ und $z-u=-3+4i$ ein. Sie erklärt an den Pfeilen von $z$ aus, warum die Addition um eine Einheit nach rechts und drei nach unten führt und die Subtraktion beide Richtungen umkehrt.",
+        "observablePerformanceEn": "Given $z=-2+i$ and $u=1-3i$, the learner independently plots $z+u=-1-2i$ and $z-u=-3+4i$. Using the arrows from $z$, they explain why addition moves the point one unit right and three down and why subtraction reverses both directions.",
+        "transferExpectationDe": "In einer neuen Skizze sind nur $z$ bei $(2,-1)$ und $z+u$ im Ursprung markiert. Die lernende Person liest aus der Verschiebung selbstständig $u=-2+i$ ab und begründet mit dem Gegenvektor, warum $z-u$ bei $(4,-2)$ liegt.",
+        "transferExpectationEn": "A new diagram marks only $z$ at $(2,-1)$ and $z+u$ at the origin. The learner independently reads $u=-2+i$ from the displacement and uses the opposite vector to explain why $z-u$ lies at $(4,-2)$."
+      },
+      "evidenceProfileContract": "positive-understanding-evidence-v2",
+      "evidenceProfileRecommendation": "create"
+    },
+    {
+      "goalId": "a7fb1a7a-8315-5bcb-842e-48293293dfcc",
+      "decision": "keep",
+      "rationale": "Die Beschreibung bezieht die Polarform von $u$ auf Drehung und Abstandsänderung. Die Division als Umkehrung verbindet beide Bildpunkte in einer geometrischen Aufgabe. Beide Sprachen behandeln den Sonderfall $u=0$ korrekt. Die zusätzlichen Rechenarten im Bild erweitern den Zielumfang nicht.",
+      "understandingEvidence": {
+        "essentialUnderstandingDe": "Für $u\\ne0$ bewirkt die Multiplikation eine Drehung um den Ursprung mit einem Argument von $u$ als Drehwinkel. Der Abstand zum Ursprung wird mit $|u|$ multipliziert. Die Division verwendet den Gegenwinkel und den Faktor $1/|u|$. Der Ursprung bleibt dabei fest. Für $u=0$ fallen alle Produktpunkte in den Ursprung und der Quotient ist undefiniert.",
+        "essentialUnderstandingEn": "For $u\\ne0$, multiplication rotates points about the origin through an argument of $u$ and scales distances from the origin by $|u|$. Division uses the opposite angle and the factor $1/|u|$. The origin remains fixed. For $u=0$, all products lie at the origin and the quotient is undefined.",
+        "observablePerformanceDe": "Für $z=2+i$ und $u=2i$ bestimmt die lernende Person selbstständig $zu=-2+4i$ und $z/u=\\frac12-i$. Sie erklärt die Lage mit einer Vierteldrehung gegen den Uhrzeigersinn und doppeltem Abstand beim Produkt sowie einer Vierteldrehung im Uhrzeigersinn und halbem Abstand beim Quotienten. Für $u=0$ erklärt sie, warum die Abbildung aller Punkte auf den Ursprung keine eindeutige Umkehrung zulässt.",
+        "observablePerformanceEn": "For $z=2+i$ and $u=2i$, the learner independently locates $zu=-2+4i$ and $z/u=\\frac12-i$. They explain the product by a quarter turn counterclockwise and twice the distance from the origin, and the quotient by a quarter turn clockwise and half the distance. For $u=0$, they explain why mapping all points to the origin has no unique inverse.",
+        "transferExpectationDe": "Eine neue Zeichnung zeigt $z=1+i$ und die beiden unbeschrifteten Bildpunkte bei $\\frac12-\\frac12 i$ und $-2+2i$ für $u=-\\frac12 i$. Die lernende Person ordnet selbstständig den näher am Ursprung liegenden Punkt dem Produkt und den ferneren dem Quotienten zu. Sie begründet dies mit $|u|<1$ und prüft die Drehrichtungen anhand des negativen Arguments $-\\frac{\\pi}{2}$.",
+        "transferExpectationEn": "A new diagram shows $z=1+i$ and the two unlabelled images at $\\frac12-\\frac12 i$ and $-2+2i$ for $u=-\\frac12 i$. The learner independently identifies the point closer to the origin as the product and the more distant one as the quotient. They justify this using $|u|<1$ and check the directions of rotation using the negative argument $-\\frac{\\pi}{2}$."
+      },
+      "evidenceProfileContract": "positive-understanding-evidence-v2",
+      "evidenceProfileRecommendation": "create"
+    },
+    {
+      "goalId": "9b339361-7719-573d-a913-432246c502ee",
+      "decision": "keep",
+      "rationale": "Beide Fassungen nennen die feste Startbedingung, die Rekursion, den veränderlichen Parameter und die Beschränktheit als Kriterium. Die Frage nach der Aussagekraft endlich vieler Schritte verlangt eine Erklärung der Näherung. Das lässt Raum für entscheidbare Einzelfälle und greift der weiterführenden Untersuchung der Parameterebene nicht vor.",
+      "understandingEvidence": {
+        "essentialUnderstandingDe": "Für jedes feste $c$ startet die Folge bei $z_0=0$ und folgt der Vorschrift $z_{n+1}=z_n^2+c$. Der zugehörige Bildpunkt steht für $c$. Er gehört genau dann zur Mandelbrot-Menge, wenn die Folge beschränkt bleibt. Ein sicher festgestelltes $|z_n|>2$ schließt die Zugehörigkeit aus. Bleibt diese Überschreitung bis zum Abbruch aus, reicht dieser Befund allein für den Nachweis der Beschränktheit nicht aus.",
+        "essentialUnderstandingEn": "Each run starts at $z_0=0$ and iterates $z_{n+1}=z_n^2+c$ with $c$ fixed. The corresponding point in the plot represents $c$. It belongs to the Mandelbrot set exactly when the sequence stays bounded. A reliably established $|z_n|>2$ rules out membership. If the run ends without crossing this threshold, that observation alone cannot establish boundedness.",
+        "observablePerformanceDe": "Die lernende Person untersucht selbstständig mit Software $c=-1$ und $c=1+i$ und erklärt die Markierungen dieser Parameter im Bild. Für $c=-1$ wiederholt sich wegen der exakten Rückkehr zu $0$ die Folge $0,-1,0,\\ldots$. Für $c=1+i$ ergibt sich $z_2=1+3i$ mit $|z_2|>2$. Sie erklärt, warum eine Markierung für bislang ausgebliebene Flucht im Allgemeinen nur vorläufig ist.",
+        "observablePerformanceEn": "The learner independently uses software to investigate $c=-1$ and $c=1+i$ and explains the markings for these parameters in the plot. For $c=-1$, the exact return to $0$ makes the sequence $0,-1,0,\\ldots$ repeat. For $c=1+i$, they obtain $z_2=1+3i$ with $|z_2|>2$. They explain why a mark indicating no escape so far is generally provisional.",
+        "transferExpectationDe": "In einer neuen Aufgabe untersucht die lernende Person selbstständig, warum zwei Softwarebilder denselben Parameter $c=\\frac{5}{16}$ bei einem Abbruch nach zehn bzw. zwanzig Schritten unterschiedlich einstufen. Sie verfolgt die Folge bis zur ersten Überschreitung von $2$ im Betrag bei $n=11$ und erklärt, warum erst der längere Lauf hier die Zugehörigkeit ausschließt.",
+        "transferExpectationEn": "In a fresh task, the learner independently investigates why two software plots classify the same parameter $c=\\frac{5}{16}$ differently when the iteration limits are ten and twenty steps. They trace the sequence until the modulus first exceeds $2$ at $n=11$ and explain why only the longer run rules out membership here."
+      },
+      "evidenceProfileContract": "positive-understanding-evidence-v2",
+      "evidenceProfileRecommendation": "create"
+    }
+  ]
+}

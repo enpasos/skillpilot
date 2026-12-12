@@ -1205,8 +1205,12 @@ export const routeProfileDefinitions: RouteProfile[] = [
     label: 'Sekundarstufe II',
     motivationAnchorGoalIds: [CANONICAL_GYM_MATH_SEK2_MOTIVATION_GOAL_ID],
     terminalAutonomyClusterIds: [...CANONICAL_GYM_MATH_SEK2_PRACTICE_CLUSTER_IDS, CANONICAL_GYM_MATH_SEK2_DIRECT_EVIDENCE_CLUSTER_ID],
-    // The own exam of the second-derivative extremum test stands beside its goal, not in a practice folder.
-    terminalAutonomyGoalIds: ['65cfab82-2269-4a28-880b-5d702e8cfe7a'],
+    // These exams stand beside their respective goals in the subject catalog.
+    terminalAutonomyGoalIds: [
+      '65cfab82-2269-4a28-880b-5d702e8cfe7a',
+      '0908a10d-9b8c-4c09-8e8f-04e236bd2af8',
+      'd4c44697-d842-4346-be8f-38c3b9a305a4',
+    ],
     goalSelector: (goal) => isAtomicGoal(goal) && isCanonicalGymMathSek2Goal(goal) && !isMemoryGoal(goal),
     clusterSelector: isCanonicalGymMathSek2Goal,
   },

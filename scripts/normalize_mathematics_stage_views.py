@@ -19,6 +19,11 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+COMPLEX_COORDINATES = 'b2fab23f-4b80-5f94-97a8-4e821a1bb642'
+COMPLEX_TRANSLATION = 'f198e1c7-2c58-4c41-a444-7b3b4040b07e'
+TRANSLATION_EXAM = '0908a10d-9b8c-4c09-8e8f-04e236bd2af8'
+ROOTS_OF_UNITY = '8e18154d-41d6-592e-ba98-537edad338e8'
+ROOTS_OF_UNITY_EXAM = 'd4c44697-d842-4346-be8f-38c3b9a305a4'
 VIEW_DIR = ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik'
 SCHEMA = 'https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json'
 
@@ -123,7 +128,13 @@ class Normalizer:
         self.single_skill_topic_labels = topic_labels['labels']
         self.common_unit_labels = topic_labels.get('unitLabels', {})
         self.common_family_labels = topic_labels.get('familyLabels', {})
-        self.reviewed_topic_hierarchy = read(self.root / 'app/scripts/config/math-reviewed-topic-hierarchy.json')['rules']
+        hierarchy = read(self.root / 'app/scripts/config/math-reviewed-topic-hierarchy.json')
+        self.reviewed_topic_hierarchy = hierarchy['rules']
+        for view_id, ids in hierarchy.get('publishedSectionIds', {}).items():
+            published = self.published_section_ids.setdefault(view_id, {})
+            if published.keys() & ids.keys():
+                raise ValueError(f'Conflicting published section IDs in {view_id}')
+            published.update(ids)
         self.reviewed_topic_cuts = read(self.root / 'app/scripts/config/math-reviewed-topic-reference-cuts.json')['rules']
         self.he_h1_placements = read(self.root / 'app/scripts/config/math-he-h1-assessment-placements.json')['views']
         hesse_stage_policy = read(self.root / 'app/scripts/config/math-he-seki-stage-placements.json')
@@ -560,13 +571,16 @@ class Normalizer:
 
     def wrap_topics(self, nodes, parent_id):
         result, loose = [], defaultdict(list)
+        # A change in the year of study preserves a published section's identity for stored plans.
+        published = getattr(self, 'published_section_ids', {}).get(getattr(self, 'current_view_id', None), {})
         for node in nodes:
             if node['kind'] == 'structure':
                 result.append(node)
             else:
                 goal = self.goals.get(node.get('goalId'), {})
                 if goal.get('contains'):
-                    result.append(structure(parent_id + '-topic-' + node['goalId'],
+                    generated = parent_id + '-topic-' + node['goalId']
+                    result.append(structure(published.get(generated, generated),
                         node.get('displayLabel', goal['title']), [node]))
                 elif goal.get('nodeKind') == 'memory' or any(t.lower() in ('motivation', 'orientation') for t in goal.get('tags', [])):
                     result.append(node)
@@ -576,9 +590,7 @@ class Normalizer:
                                and not re.match(r'^(?:Jahrgang|Sekundarstufe|Einführungsphase|Qualifikationsphase)', self.goals[p]['title'])]
                     topic = min(parents, key=lambda p: (len(self.atoms(p)), p)) if parents else node['goalId']
                     loose[topic].append(node)
-        published = getattr(self, 'published_section_ids', {}).get(getattr(self, 'current_view_id', None), {})
         for topic, children in sorted(loose.items()):
-            # Moving a topic to an earlier year must preserve saved plan references to the same section.
             generated = parent_id + '-content-' + topic
             result.append(structure(published.get(generated, generated), self.goals[topic]['title'], children))
         return result
@@ -1700,6 +1712,8 @@ class Normalizer:
         # Reviewed planar-vector places are fixed after the native tree repair.
         # Their real prerequisites still participate in this ordinary closure.
         needed = (set(paths) - authored_targets - getattr(self, 'planar_goals', set())) & getattr(self, 'math_atoms', set(self.goals))
+        # This place is attached directly to the entry into complex arithmetic.
+        needed.discard(COMPLEX_COORDINATES)
         if not needed:
             return
         state = view['scope'].get('jurisdiction', 'DE-DE')[-2:]
@@ -1995,7 +2009,7 @@ class Normalizer:
         return targets
 
     def without_planar_vector_places(self, nodes):
-        managed = getattr(self, 'planar_goals', set())
+        managed = getattr(self, 'planar_goals', set()) | {COMPLEX_COORDINATES, COMPLEX_TRANSLATION, TRANSLATION_EXAM, ROOTS_OF_UNITY_EXAM}
         remaining = []
         for node in nodes:
             if node.get('goalId') in managed:
@@ -2995,10 +3009,92 @@ class Normalizer:
         children = destination['children']
         children.insert(children.index(anchor), marker)
 
+    def place_complex_applications(self, view):
+        """Keep the new goals beside the work they test in their reviewed teaching contexts."""
+        if COMPLEX_TRANSLATION not in self.goals:
+            return view
+        roots = view['rootNodes']
+        hessian = view['viewId'] in self.he_q4_groups['viewIds']
+        bavarian = view['viewId'] in {'de-by-gym-math-lk', 'de-by-gym-sekii-math-lk'}
+        after_addition = '22b66c1e-50b1-505f-a388-c39131a4e1c3'
+        placements = {after_addition: [COMPLEX_TRANSLATION, TRANSLATION_EXAM],
+                      ROOTS_OF_UNITY: [ROOTS_OF_UNITY_EXAM]}
+        managed = {goal for goals in placements.values() for goal in goals}
+        anchors = defaultdict(list)
+
+        def collect(nodes):
+            nodes[:] = [node for node in nodes if node.get('goalId') not in managed]
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    collect(node['children'])
+                elif node.get('goalId') in placements and node.get('projectionRole', 'target') == 'target':
+                    anchors[node['goalId']].append((nodes, node))
+
+        collect(roots)
+        inherited = self.atomic_roles(roots)
+        for anchor, goals in placements.items():
+            if bavarian or (hessian and anchor == after_addition):
+                # The Q4 grouping step diagnoses a missing Hessian field or addition.
+                if hessian and not anchors[anchor]:
+                    continue
+                if len(anchors[anchor]) != 1 or not all(self.goal_applies(g, view['scope']) for g in goals):
+                    raise ValueError(f"{view['viewId']}: expected one source place following {anchor}")
+                nodes, node = anchors[anchor][0]
+                position = nodes.index(node) + 1
+                nodes[position:position] = [dict(kind='goalEntry', goalId=g) for g in goals]
+            else:
+                # A whole inherited subtree must not create another course obligation.
+                # No selected target requires the excluded applications.
+                for g in goals:
+                    if inherited.get(g) == 'target':
+                        roots.insert(0, dict(kind='goalEntry', goalId=g, projectionRole='prerequisiteOnly'))
+        return view
+
+    def place_complex_coordinates(self, view):
+        """Learn the pair notation where complex arithmetic starts, never as another course target."""
+        addition = '22b66c1e-50b1-505f-a388-c39131a4e1c3'
+        roots = view['rootNodes']
+        roles = self.atomic_roles(roots)
+        if roles.get(addition) != 'target' or not self.goal_applies(addition, view['scope']):
+            return view
+
+        def entries(nodes):
+            for node in nodes:
+                yield nodes, node
+                if node['kind'] == 'structure':
+                    yield from entries(node['children'])
+
+        anchors = [(nodes, node) for nodes, node in entries(roots)
+                   if node.get('projectionRole', 'target') == 'target' and
+                   (node.get('goalId') == addition or
+                    (node['kind'] == 'canonicalSubtree' and addition in self.atoms(node['goalId'])))]
+        if len(anchors) != 1:
+            raise ValueError(f"{view['viewId']}: expected one entry into complex arithmetic")
+        children, anchor = anchors[0]
+        # A wrapper may already have expanded the canonical subtree into its
+        # individual children. Give the pair a single explicit place in both cases.
+        children[:] = [child for child in children if child.get('goalId') != COMPLEX_COORDINATES]
+        preparation = dict(kind='goalEntry', goalId=COMPLEX_COORDINATES,
+                           projectionRole='prerequisiteOnly', acquisitionPlacement=True)
+        if view['viewId'] in self.he_q4_groups['viewIds']:
+            # Q4 preparations belong directly to the Themenfeld, outside its goal groups.
+            field = self.he_q4_groups['fields'][2]
+            [section] = [node for _, node in entries(roots) if node.get('id') == field]
+            section['children'].insert(0, preparation)
+        else:
+            children.insert(children.index(anchor), preparation)
+
+        if self.atomic_roles(roots).get(COMPLEX_COORDINATES) != 'prerequisiteOnly':
+            raise ValueError(f"{view['viewId']}: complex coordinates would become a course target")
+        self.declare_orders(view)
+        return view
+
     def normalize(self, value):
         self.current_view_id = value['viewId']
         try:
-            return self.group_he_seki(self.group_he_analysis(self.apply_planar_vector_places(self.normalize_base_view(value))))
+            base = self.place_complex_applications(self.normalize_base_view(value))
+            normalized = self.group_he_seki(self.group_he_analysis(self.apply_planar_vector_places(base)))
+            return self.place_complex_coordinates(normalized)
         finally:
             self.current_view_id = None
 

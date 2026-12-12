@@ -33,6 +33,9 @@ TRUSTED_MANIFESTS = {
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-phase2-20261203-renderer-v1/manifest.json": "sha256:9bdce99fba9712dfb2a9579e028b5455d2679074f3a86d1a3b1276a5f3137d30",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-extremum-feedback-20261210-renderer-v1/manifest.json": "sha256:7216b41bf38eeba498b8851b53f05312fd9b62427b774aa8b0cc3908d17fcfa4",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-tangent-slope-20261212-renderer-v1/manifest.json": "sha256:f1badc69cb7e900c383546d5d3b4d047e7ad2cae0464ec94abe3353af1486274",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-components-20261212-renderer-v1/manifest.json": "sha256:19f5c0111c995a7170302a865614a5087f0ace66971c7071d600c199c97922ed",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-coordinate-20261212-renderer-v1/manifest.json": "sha256:f7f85e547917f3ab2496581fbb8827a97280a49ce606bca0398aeb240cb1452b",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-translation-20261212-renderer-v1/manifest.json": "sha256:1879950096d28f9b49ddb2cf3bee65ff495621b884b7b28dee7edfd7975711fe",
 }
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,
