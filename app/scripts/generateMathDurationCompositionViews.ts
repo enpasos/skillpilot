@@ -60,10 +60,11 @@ interface LearningGoal {
   descriptionEn?: string
   resourceLinks?: Array<{ url?: string; altText?: string }>
   title?: string
+  titleEn?: string
   contains?: string[]
   requires?: string[]
   nodeKind?: string
-  examData?: unknown
+  examData?: { coveredGoalIds?: string[]; [key: string]: unknown }
   extendedData?: {
     applicabilityFromRequires?: boolean
   }
@@ -510,9 +511,68 @@ const derivativeReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261211-v1/math/mathematik-katalogaenderung.actual.json',
 ))
+const replayMathDigest = () => createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+// D3 and D7 (12 December 2026). Restore the earlier assessment revisions
+// and remove the two translations added with each new task. Check every
+// changed field as well as both complete projected catalogs.
+const modelTaskReview = readJson<{
+  previousCatalogSha256WithoutLearningUnits: string
+  currentCatalogSha256WithoutLearningUnits: string
+  changes: Array<{
+    goalId: string
+    previousExamData: NonNullable<LearningGoal['examData']>
+    currentExamDataSha256: string
+    titleEn: string
+    descriptionEn: string
+  }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1/math/tasks/catalog-delta.actual.json',
+))
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== modelTaskReview.currentCatalogSha256WithoutLearningUnits
+  || modelTaskReview.changes.map(change => change.goalId).join(',') !==
+    'c87597fd-4d54-5e9a-a3d0-9a2943d8153c,3b1f0646-fd0e-5d9d-b515-a5a45417a005') {
+  throw new Error('Changed Mathematics exponential and trigonometric assessment review')
+}
+for (const change of modelTaskReview.changes) {
+  const goal = predecessorGoals.get(change.goalId)
+  if (!goal?.examData || goal.titleEn !== change.titleEn || goal.descriptionEn !== change.descriptionEn
+    || createHash('sha256').update(JSON.stringify(goal.examData)).digest('hex') !== change.currentExamDataSha256) {
+    throw new Error(`Changed reviewed Mathematics assessment ${change.goalId}`)
+  }
+  goal.examData = change.previousExamData
+  delete goal.titleEn
+  delete goal.descriptionEn
+}
+const catalogBeforeModelTasks = replayMathDigest()
+if (catalogBeforeModelTasks !== modelTaskReview.previousCatalogSha256WithoutLearningUnits) {
+  throw new Error('D3 and D7 do not restore the Mathematics catalog after the tangent slope review')
+}
+// Restore the earlier secant illustration, text and numerical prerequisite
+// on the replay copy. The two approaches now start from the same average rate.
+type TangentFields = Pick<LearningGoal, 'requires' | 'description' | 'descriptionEn' | 'resourceLinks'>
+const tangentReview = readJson<{
+  goalId: string
+  previous: TangentFields
+  current: TangentFields
+  previousCatalogSha256WithoutLearningUnits: string
+  currentCatalogSha256WithoutLearningUnits: string
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1/math/catalog-delta.actual.json',
+))
+const tangentGoal = predecessorGoals.get(tangentReview.goalId)
+if (!tangentGoal || tangentReview.goalId !== '2143e9e8-b176-545b-b2fa-91bbb6c8cf5c'
+  || catalogBeforeModelTasks !== tangentReview.currentCatalogSha256WithoutLearningUnits
+  || tangentReview.previousCatalogSha256WithoutLearningUnits !== derivativeReview.currentCatalogSha256WithoutLearningUnits
+  || Object.entries(tangentReview.current).some(([field, value]) =>
+    JSON.stringify(tangentGoal[field as keyof TangentFields]) !== JSON.stringify(value))
+  || JSON.stringify(tangentGoal.requires) !== JSON.stringify(['ae20183e-92b5-5521-b8e0-9a8662cf51f5'])
+  || JSON.stringify(tangentReview.previous.requires) !== JSON.stringify(['b42bdfcc-3db7-5697-8b3e-69e50962ca86'])) {
+  throw new Error('Changed Mathematics tangent slope review')
+}
+Object.assign(tangentGoal, tangentReview.previous)
 const derivativeGoal = predecessorGoals.get(derivativeReview.goalId)
 if (!derivativeGoal || derivativeReview.goalId !== '01acfcc8-7204-5c22-8774-13f6383f4fd4'
-  || sha256WithoutLearningUnitLayer(canonicalMathBytes) !== derivativeReview.currentCatalogSha256WithoutLearningUnits
+  || replayMathDigest() !== derivativeReview.currentCatalogSha256WithoutLearningUnits
   || JSON.stringify(derivativeGoal.requires) !== JSON.stringify(derivativeReview.currentRequires)
   || derivativeGoal.description !== derivativeReview.currentText.description
   || derivativeGoal.descriptionEn !== derivativeReview.currentText.descriptionEn

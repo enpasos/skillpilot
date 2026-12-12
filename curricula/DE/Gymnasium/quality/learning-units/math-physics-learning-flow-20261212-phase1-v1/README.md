@@ -1,0 +1,48 @@
+# Lernfluss · Ziele, Voraussetzungen und Prüfungen
+
+**Stand vom 12. Dezember 2026.** [Phase 1 des Dossiers](https://github.com/enpasos/skillpilot/blob/ab0440ba2c0263612b077db51e518724b5b82c88/docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#phasen-1-bis-5--vom-geprüften-beispiel-zur-einführung) baut auf [drei Lernwegen](../math-physics-learning-flow-20261211-v1/README.md) auf. Geprüft wurde, welche Leistungen Lernende vor einem Ziel tatsächlich brauchen und was die bisherigen Prüfungen davon belegen.
+
+## Was Lernende in Mathematik anders vorfinden
+
+- [Wie schnell steigt das Wasser jetzt?](math/README.md) Die mittlere Rate genügt als direkter Einstieg in die grafische Deutung. Im neuen Bild bleibt ein Punkt fest. Die numerische Annäherung bleibt als zweiter Zugang erhalten. Die nachfolgenden Verfahren haben weiterhin eigene Voraussetzungen.
+- [Wann überschreiten die Anmeldungen eine Schwelle?](math/tasks/README.md) Eine kontinuierliche Kurve erreicht die Schwelle nach rund 8,24 Stunden. Wer nur stündlich zählt, beobachtet die erste Überschreitung nach neun Stunden. Ein zweites Modell berücksichtigt eine begrenzte Kapazität.
+- [Wie lange fährt die Gondel oberhalb von 20 Metern?](math/tasks/README.md) Das Zeitfenster endet nach rund 19,10 Sekunden. In der alten Lösung waren es 29,10. Die neue Aufgabe verlangt beide Lösungszweige und die Begründung der offenen Grenzen.
+
+Beide geänderten Prüfungen behalten ihre Kennungen und die 80 bisherigen Angebote unter 100 Mathematiksichten. Zu einem früheren Erfolg gehört weiterhin die damalige Aufgabenversion mit 10 von 20 Punkten als Bestehensgrenze. In der neuen Fassung zählen vier Teile je fünf Punkte. Nach dem Bewertungsraster bringt ein Teil ohne seine Kernleistung null Punkte. Damit sind die jetzt benötigten 16 Punkte nur möglich, wenn alle vier Kerne erkennbar sind. Ob eine Erklärung den Kern trifft, muss die Bewertung leisten. Die technische Summenprüfung allein stellt das nicht fest.
+
+## Welche Vorschläge weitertragen
+
+| Betroffene Leistung | Gegenprobe | Entscheidung |
+| --- | --- | --- |
+| [38 Übergänge in Physik](annex-c/README.md) | 30 Vorschläge für direkte Voraussetzungen einzeln auf Kopien des Graphen erprobt, acht Reihenfolgen fachlich beurteilt | Für C2, C6, C14 und C17 die benötigten Schritte und Lernplätze zusammen prüfen. Bei C6 und C17 lässt das derzeitige Raster einen Erfolg ohne die betreffende Leistung zu. In dieser Lieferung bleibt der Physikgraph unverändert. |
+| [16 Zielpaare in Mathematik](annex-d/README.md) | Bei reinem Ersetzen der IDs verlieren 16 Prüfungen den Zugang zu 17 ausgewiesenen Zielverweisen. | Alle 29 beteiligten IDs behalten. Das Erkennen eines Graphen genügt etwa noch nicht als Beleg, dass jemand aus einer Verlustquote selbst ein Modell aufstellt und zeichnet. |
+
+Die Prüfungen der Zieltexte, Abbildungen und Aufgaben erfolgten durch getrennte KI-Instanzen. Die begründete Überarbeitung eines Vorschlags, ein technischer Erfolg und die Erprobung mit Lernenden sind getrennte Schritte. Die Erprobung mit Lernenden und Aussagen zur Wirksamkeit stehen aus.
+
+## Was die Lernkarte zeigt
+
+Die [Messung](boards.actual.json) vergleicht den Datenstand von [Phase 0](https://github.com/enpasos/skillpilot/commit/41a45e62d4375fe82818c45022243db93ada520c) und diesen Entwurf mit derselben Projektion im Cockpit. Einbezogen sind 100 Mathematik- und 90 Physiksichten sowie 160 gemeinsame Angebote mit gleicher Region, Stufe und Dauer. Beim bayerischen Physikangebot sind auch die benötigten Chemieziele auflösbar. Jedes gemeinsame Angebot verwendet das hinterlegte Kursprofil je Fach. Der Vergleich enthält die 16 Länder und das bundesweite Angebot.
+
+| Auswahl | Kombinationen | Teilansichten | Rückwärts gerichtete Pfeile vorher → nachher | Diagnosen vorher → nachher |
+| --- | ---: | ---: | ---: | ---: |
+| Hessen | 38 | 7.481 | 26 → 26 | 30 → 30 |
+| Gesamter Vergleich einschließlich Hessen | 350 | 35.825 | 881 → 881 | 374 → 374 |
+
+Ein Pfeil kann in mehreren Kombinationen vorkommen. Die Messung erfasst jede Anzeige auf einer Lernkarte mit ihren Untereinheiten. Die Reihenfolgefragen in Phase 2 des Dashboards zählen dagegen direkte Voraussetzungen zwischen den vorgeschlagenen Einheiten. Die Messung prüft die Standardangebote. Persönliche Lernstände, abweichende gespeicherte Kurswahlen und ihre Wechsel benötigen weitere Laufzeitproben.
+
+Die [Fortschrittsanzeige](../../../../../../scripts/progress_dashboard.py) zeigt beide Vergleiche. Mit `python3 scripts/progress_dashboard.py --working-tree` werden lokale Fachprüfungen separat ausgewiesen. Stimmen Kataloge oder Sichten nicht mehr mit der Messung überein, bleibt die Zahl der Pfeile bis zur Neumessung ausgeblendet.
+
+## Den Vergleich wiederholen
+
+Der Aufruf erfolgt im Projektstamm mit den Abhängigkeiten der App. Der Vergleich der Lernkarte benötigt den angegebenen Basiscommit. Die Gegenproben zu C und D sind ohne Git-Historie ausführbar.
+
+~~~sh
+pruefung=curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1
+app/node_modules/.bin/tsx "$pruefung/annex-c/check.mts"
+app/node_modules/.bin/tsx "$pruefung/annex-d/check.mts"
+app/node_modules/.bin/tsx "$pruefung/math/tasks/check.mts"
+app/node_modules/.bin/tsx "$pruefung/compare-boards.mts"
+npm --prefix app run check:math-duration-composition-views
+npm --prefix app run check:learning-unit-assessments
+python3 -B scripts/test_progress_dashboard.py
+~~~
