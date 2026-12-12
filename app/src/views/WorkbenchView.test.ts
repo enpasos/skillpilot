@@ -57,23 +57,32 @@ ensure(
   'the scoped start-page decision must not silently expand into a sitemap change',
 )
 
-// The progress dashboard is a page of the local dev server: the Workbench links to it in both languages as a
-// plain link, and the dev server answers for the page and for its data.
+// The Workbench and the standalone server share the home and learning-flow snapshots.
 const workbenchSource = readFileSync(new URL('./WorkbenchView.tsx', import.meta.url), 'utf8')
 const devServerSource = readFileSync(new URL('../../vite.config.ts', import.meta.url), 'utf8')
 ensure(
-  devServerSource.includes("PROGRESS_DASHBOARD_SCRIPT_PATH, '--json', '--working-tree'"),
-  'the Workbench must include the same separate local evidence as the standalone dashboard',
+  devServerSource.includes("PROGRESS_DASHBOARD_SCRIPT_PATH, '--refresh', '--working-tree'"),
+  'the Workbench must refresh both snapshots with separate evidence for the working tree',
 )
 ensure(
   (workbenchSource.match(/path: '\/__progress-dashboard\/',[^}]*serverPage: true/gu) ?? []).length === 2,
   'the Workbench must list the progress dashboard in German and English as a page of the dev server',
 )
-for (const address of ['/__progress-dashboard/data.json', '/__progress-dashboard/']) {
+ensure(
+  devServerSource.includes("requestUrl.pathname.slice('/__progress-dashboard'.length)"),
+  'the dev server must resolve dashboard routes under the Workbench link',
+)
+for (const route of ['/', '/data.json', '/lernfluss/', '/lernfluss/data.json']) {
   ensure(
-    devServerSource.includes(`requestUrl.pathname === '${address}'`),
-    `the dev server must answer ${address}`,
+    devServerSource.includes(`route === '${route}'`),
+    `the dev server must answer /__progress-dashboard${route}`,
   )
 }
+ensure(
+  devServerSource.includes("progressDashboardAnswer(route === '/lernfluss/data.json')")
+    && devServerSource.includes("detail ? 'flow.json' : 'home.json'")
+    && devServerSource.includes("route === '/' ? 'progress-dashboard-home.html' : 'progress-dashboard.html'"),
+  'each dashboard page must receive its own snapshot',
+)
 
 console.log('Public and Workbench learning-goal book links passed')
