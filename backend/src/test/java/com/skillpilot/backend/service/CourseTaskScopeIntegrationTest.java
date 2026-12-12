@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.api.ClientStateRequest;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
@@ -22,8 +23,10 @@ import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.repository.PlannedGoalRepository;
 import com.skillpilot.backend.service.srs.SrsCard;
 import com.skillpilot.backend.service.srs.SrsCardRelease;
+import com.skillpilot.backend.service.srs.SrsCardStateStore;
 import com.skillpilot.backend.service.srs.SrsDeckCatalog;
 import java.time.DayOfWeek;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.HashMap;
@@ -38,6 +41,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.util.AopTestUtils;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
 /**
@@ -124,6 +128,8 @@ class CourseTaskScopeIntegrationTest {
             "fac75b4a-4ec2-5d38-bbce-9b002c8a4904");
 
     @Autowired LearnerService learnerService;
+    @Autowired SrsCardStateStore cardStates;
+    @Autowired TransactionTemplate transactions;
     @Autowired LearnerLearningPlanService learningPlans;
     @Autowired LearnerLearningPlanRepository planRepository;
     @Autowired LearnerRepository learners;
@@ -889,6 +895,65 @@ class CourseTaskScopeIntegrationTest {
         // The Leistungskurs counts the card.
         Object advanced = projection(learner(GERMAN, "DE-HE", "SekII", null, "LK"));
         assertThat(deckCardRelease(target, advanced, deck, SrsCardRelease.all()).countsCard(card)).isTrue();
+    }
+
+    private static final String COMPLEX_DECK = "1eb0b286-2dac-5164-8d39-cd36c5704bc4";
+    private static final String ROOTS_OF_UNITY = "8e18154d-41d6-592e-ba98-537edad338e8";
+    private static final String ROOTS_CARD = "math_complex_c10";
+
+    @Test
+    void theReviewedRootsCardIsOutsideTheGrundkursAndWaitsForItsOriginInTheLeistungskurs() throws Exception {
+        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+        LearningGoal deck = landscapes.getGoalDefinition(COMPLEX_DECK);
+        List<SrsCard> cards = deckCards(target, deck);
+        assertThat(cards).hasSize(8);
+        SrsCard roots = cards.stream().filter(card -> ROOTS_CARD.equals(card.id())).findFirst().orElseThrow();
+        assertThat(roots.understandingGoalIds()).containsExactly(ROOTS_OF_UNITY);
+        for (String course : List.of("GK", "LK", "GK+LK")) {
+            String id = learner(MATHEMATICS, "DE-HE", "SekII", null, course);
+            Object projection = projection(id);
+            assertThat(targets(id)).contains(COMPLEX_DECK);
+            Set<String> removedTasks = invoke(projection, "courseExcludedGoalIds");
+            assertThat(removedTasks).doesNotContain(ROOTS_OF_UNITY);
+            var counting = deckCardRelease(target, projection, deck, SrsCardRelease.all());
+            boolean basic = "GK".equals(course);
+            assertThat(counting.countedCards(cards)).hasSize(basic ? 7 : 8);
+            var initial = learnerService.getClientState(id, COMPLEX_DECK);
+            assertThat(initial.excludedCardIds()).isEqualTo(basic ? List.of(ROOTS_CARD) : List.of());
+            assertThat(initial.lockedCardIds()).contains(ROOTS_CARD);
+            masteries.saveAndFlush(new Mastery(learners.findById(id).orElseThrow(), ROOTS_OF_UNITY, 1.0));
+            assertThat(learnerService.getClientState(id, COMPLEX_DECK).lockedCardIds().contains(ROOTS_CARD))
+                    .as("a stored result does not enlarge the selected course").isEqualTo(basic);
+        }
+    }
+
+    @Test
+    void switchingCourseRecountsTheDeckAndKeepsTheExcludedRecallAndSchedule() throws Exception {
+        String id = courseChangingLearner(MATHEMATICS, "DE-HE", "SekII", "LK");
+        Instant time = Instant.parse("2026-12-01T10:00:00Z");
+        var target = AopTestUtils.getUltimateTargetObject(learnerService);
+        var cards = deckCards(target, landscapes.getGoalDefinition(COMPLEX_DECK));
+        Map<String, Object> stored = new LinkedHashMap<>();
+        for (SrsCard card : cards) {
+            stored.put(card.id(), ROOTS_CARD.equals(card.id())
+                    ? Map.of("due", time.toString(), "verifiedRecall", Map.of("status", "failed", "lastTestedAt", time.toString()))
+                    : Map.of("verifiedRecall", Map.of("status", "passed", "passedAt", time.toString())));
+        }
+        transactions.executeWithoutResult(status -> cardStates.replaceNode(id, COMPLEX_DECK, stored, time));
+        assertThat(learnerService.getMastery(id).get(COMPLEX_DECK)).isZero();
+        changeCourse(id, MATHEMATICS, "GK");
+        assertThat(learnerService.getMastery(id).get(COMPLEX_DECK)).isEqualTo(1.0);
+        var basic = learnerService.getClientState(id, COMPLEX_DECK);
+        assertThat(basic.excludedCardIds()).containsExactly(ROOTS_CARD);
+        assertThat(basic.srsState()).isEqualTo(stored);
+        Map<String, Object> practice = new LinkedHashMap<>(stored);
+        practice.remove(ROOTS_CARD);
+        learnerService.upsertClientState(id, COMPLEX_DECK, new ClientStateRequest(time, practice, basic.updatedAt()));
+        changeCourse(id, MATHEMATICS, "LK");
+        var advanced = learnerService.getClientState(id, COMPLEX_DECK);
+        assertThat(advanced.excludedCardIds()).isEmpty();
+        assertThat(advanced.srsState().get(ROOTS_CARD)).isEqualTo(stored.get(ROOTS_CARD));
+        assertThat(learnerService.getMastery(id).get(COMPLEX_DECK)).isZero();
     }
 
     // Case 9 of Mathematics (8 December 2026): the Leistungskurs goal NORMAL_FORM is no longer a direct prerequisite of

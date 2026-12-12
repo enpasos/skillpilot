@@ -61,9 +61,10 @@ export function useSrsMastery(
     return cache.get(url) ?? null
   }, [])
 
-  const loadClientState = useCallback(async (goalId: string) => {
+  const loadClientState = useCallback(async (goalId: string, runId: number) => {
     if (!skillpilotId || !goalId) return null
     await waitForSrsPracticeWrites(skillpilotId, goalId)
+    if (runId !== runRef.current) return null
 
     const cacheKey = `${skillpilotId}:${reloadSignal}:${goalId}`
     const cache = clientStateCacheRef.current
@@ -134,7 +135,7 @@ export function useSrsMastery(
         )
       }
 
-      const snapshot = await loadClientState(goal.id)
+      const snapshot = await loadClientState(goal.id, runId)
       if (runId !== runRef.current) return
       if (!snapshot?.srsState) continue
       // Mastery uses the counted cards; due-ness follows the box (#85).
@@ -160,6 +161,7 @@ export function useSrsMastery(
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void computeMastery()
+    return () => { runRef.current += 1 }
   }, [computeMastery, reloadSignal, timerTick])
 
   useEffect(() => {

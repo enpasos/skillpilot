@@ -17,6 +17,50 @@ class AutomaticCompletionTest {
     private final CompletionProfileCompiler compiler = new CompletionProfileCompiler();
     private final CompletionEvaluator evaluator = new CompletionEvaluator();
 
+    @Test void onlyPendingCardsOfAnOpenDeckKeepTheirUnmetOriginsInDemand() {
+        var deck = atom("deck");
+        deck.setNodeKind("memory");
+        var graph = graph(atom("base"), atom("origin", "base"), atom("other"), deck, exam("exam", "origin", "other"));
+        var compiled = compile(graph);
+        var cards = Map.of("deck", Set.of("origin", "outside"));
+        var open = evaluator.evaluateAutomaticGraph(compiled, Set.of("exam"), cards);
+        assertThat(open.pendingTargetGoalIds()).containsExactlyInAnyOrder("base", "origin", "deck");
+        assertThat(open.blockedByGoalIds()).containsEntry("origin", "deck").containsEntry("base", "deck");
+        assertThat(open.waivedGoalIds()).containsExactly("other");
+        assertThat(open.masteredGoalIds()).containsExactly("exam");
+        // The same compiled graph serves different learners and different recall states.
+        assertThat(evaluator.evaluateAutomaticGraph(compiled, Set.of("exam"), Map.of()).pendingTargetGoalIds())
+                .containsExactly("deck");
+        assertThat(evaluator.evaluateAutomaticGraph(compiled, Set.of("exam", "origin"), cards).pendingTargetGoalIds())
+                .containsExactly("deck");
+        assertThat(evaluator.evaluateAutomaticGraph(compiled, Set.of("exam", "deck"), cards).complete()).isTrue();
+        var inputs = new CompletionInputs(Map.of("exam", 1.0), cards);
+        var credited = evaluator.evaluateAutomaticGraph(compiled, Set.of("exam"), inputs.cardDemand(Set.of("origin")));
+        assertThat(credited.pendingTargetGoalIds()).containsExactly("deck");
+        assertThat(credited.masteredGoalIds()).containsExactly("exam");
+        var plan = new LearningPlanCompletionProjection();
+        var context = LearningPlanCompletionContext.automatic("base", "generation", graph, graph.keySet());
+        var obligations = Set.of("base", "origin", "other");
+        assertThat(plan.waivedGoalsWithCards(context, obligations, ids -> inputs, Map.of())).containsExactly("other");
+        assertThat(plan.waivedGoals(context, obligations, ids -> inputs.mastery())).containsExactlyInAnyOrderElementsOf(obligations);
+    }
+
+    @Test void aPendingCardDoesNotReopenCoveredPrerequisitesOfAnAlreadyRequiredRegularGoal() {
+        var deck = atom("deck");
+        deck.setNodeKind("memory");
+        var graph = graph(atom("polar"), atom("roots", "polar"), atom("application", "roots"),
+                exam("exam", "polar"), deck);
+        for (String root : List.of("roots", "application")) {
+            var own = OwnDemand.coverage(Set.of("polar")).withRoots(Set.of(root));
+            var compiled = compiler.compileAutomatic(graph, graph.keySet(), graph.keySet(), "generation", Set.of(), own);
+            var before = evaluator.evaluateAutomatic(compiled, Set.of("exam"));
+            assertThat(before.ownDemandGoalIds()).contains("roots");
+            assertThat(before.waivedGoalIds()).contains("polar");
+            assertThat(evaluator.evaluateAutomaticGraph(compiled, Set.of("exam"), Map.of("deck", Set.of("roots"))))
+                    .isEqualTo(before);
+        }
+    }
+
     @Test void masteredIntermediateRetainsTransitiveDemandFromAnOpenAssessment() {
         var graph = graph(atom("a"), atom("b", "a"), exam("c", "b"));
         var compiled = compile(graph);

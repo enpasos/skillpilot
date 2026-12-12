@@ -284,12 +284,17 @@ public class CompletionApplicationService {
     }
 
     public CompletionEvaluation evaluate(CompiledCompletionProfile profile, Map<String, Double> mastery) {
+        return evaluate(profile, mastery, Map.of());
+    }
+
+    public CompletionEvaluation evaluate(CompiledCompletionProfile profile, Map<String, Double> mastery,
+            Map<String, Set<String>> pendingCardOrigins) {
         Set<String> mastered = new LinkedHashSet<>();
         for (String id : profile.contextGoalIds()) {
             Double value = mastery.get(id);
             if (Mastery.isMastered(value)) mastered.add(id);
         }
-        return telemetry.timeEvaluate(() -> evaluator.evaluate(profile, mastered));
+        return telemetry.timeEvaluate(() -> evaluator.evaluate(profile, mastered, pendingCardOrigins));
     }
 
     /** Startup verifies the complete warm set after all LRU insertions, without recompiling under a learner lock. */

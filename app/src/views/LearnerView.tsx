@@ -2233,6 +2233,14 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   ])
 
   const handleSseUpdate = useCallback(async (payload?: { type?: string; nodeId?: string }) => {
+    // A course change in a second session can change the counted cards without a card write.
+    // Return to the deck choices before throttling, preserving the stored practice state.
+    if (payload?.type === 'PERSONALIZATION_UPDATE') {
+      setMemoryPractice(null)
+      setSrsMasteryTick(c => c + 1)
+      setSrsReloadCounter(c => c + 1)
+      setOptimisticSrsMasteryByGoal({})
+    }
     if (payload?.type === 'PREFERENCES_CHANGED') {
       const saving = preferenceSaveRefreshRef.current
       if (saving?.scopeKey === learnerStateScopeKey) {
@@ -3377,6 +3385,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             detail: { goalId: nodeId, srsState: payload.srsState, expectedUpdatedAt: payload.updatedAt ?? null,
               lockedCardIds: payload.lockedCardIds, excludedCardIds: payload.excludedCardIds },
           }))
+          setSrsMasteryTick(c => c + 1)
+          setSrsReloadCounter(c => c + 1)
         }
       }
       console.warn('Client-state sync failed', res.status)

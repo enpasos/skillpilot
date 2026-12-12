@@ -587,13 +587,18 @@ public class LearnerService {
         if (definition == null) throw new CompletionApplicationService.ScopeNotApplicableException();
         Set<String> targets = automaticCompletionTargets(id, projection);
         // Only the selected unit assessment route has its separately versioned completion terms.
-        boolean unitAssessmentRoute = unitPlanningCreditsEnabled() && unitLearningMaterialService != null
-                && unitLearningMaterialService.assessmentBindingForReference(id.substring(AUTOMATIC_COMPLETION_PREFIX.length())).isPresent();
+        boolean unitAssessmentRoute = isUnitAssessmentRoute(id);
         return completionApplicationService.compileAutomatic(definition,
                 learner.getSelectedCurriculum() + ":" + completionScopeDigest(learner), graph, targets,
                 projection.targetGoalIds(), voluntaryAssessments(id, projection, graph, targets),
                 unitAssessmentRoute ? Set.of() : requiredRegularGoals(projection, targets),
                 unitAssessmentRoute ? OwnDemand.NONE : ownDemand(learner, projection, graph).within(targets));
+    }
+
+    private boolean isUnitAssessmentRoute(String id) {
+        return unitPlanningCreditsEnabled() && unitLearningMaterialService != null
+                && id.startsWith(AUTOMATIC_COMPLETION_PREFIX)
+                && unitLearningMaterialService.assessmentBindingForReference(id.substring(AUTOMATIC_COMPLETION_PREFIX.length())).isPresent();
     }
 
     /** An individual assessment offer is optional in a broader assignment and required when explicitly selected. */
@@ -769,12 +774,13 @@ public class LearnerService {
     }
 
     private record CompletionSnapshot(LevelCompletionResponse response,
-                                      CompiledCompletionProfile compiled, CompletionEvaluation evaluation) { }
+                                      CompiledCompletionProfile compiled, CompletionEvaluation evaluation,
+                                      Map<String, Set<String>> pendingCardOrigins) { }
 
     private static final int MAX_COMPLETION_DISCOVERY_CHOICES = 24;
 
     /** One result snapshot for discovery and the selected route, never one database read per profile. */
-    private Map<String, Double> completionMasterySnapshot(Learner learner, GoalProjection projection,
+    private CompletionInputs completionMasterySnapshot(Learner learner, GoalProjection projection,
             Map<String, LearningGoal> graph, Collection<CompiledCompletionProfile> profiles, boolean includePreparation) {
         Map<String, LearningGoal> contextGoals = new LinkedHashMap<>();
         profiles.forEach(profile -> (includePreparation ? profile.contextGoalIds() : profile.assessmentGoalIds())
@@ -786,12 +792,9 @@ public class LearnerService {
                 contextGoals, storedMastery, resolveProjectionStateFilterId(learner)));
         // The ordinary discovery surface needs only assessment results; its exams are
         // never memorisation goals. Preparation/SRS work belongs to route evaluation.
-        if (includePreparation) {
-            resolveSrsMasterySnapshot(learner.getSkillpilotId(), contextGoals.values().stream()
-                    .filter(Objects::nonNull).toList(), projection)
-                    .forEach((id, mastered) -> mastery.put(id, mastered ? 1.0 : 0.0));
-        }
-        return mastery;
+        return includePreparation
+                ? completionInputs(learner.getSkillpilotId(), contextGoals.values(), projection, mastery, false)
+                : new CompletionInputs(mastery);
     }
 
     private void assertCompletionApplicability(Learner learner, CompiledCompletionProfile compiled) {
@@ -889,9 +892,9 @@ public class LearnerService {
 
     /** Resolve the whole obligation context from an existing read, with strict batched card results. */
     @Transactional(readOnly = true)
-    public Map<String, Double> resolveLearningPlanCompletionMastery(String skillpilotId,
+    public CompletionInputs resolveLearningPlanCompletionMastery(String skillpilotId,
             Map<String, Double> existingMastery, Set<String> contextGoalIds) {
-        if (contextGoalIds.isEmpty()) return existingMastery;
+        if (contextGoalIds.isEmpty()) return new CompletionInputs(existingMastery);
         Learner learner = getLearner(skillpilotId);
         GoalProjection projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
         Map<String, LearningGoal> graph = completionGraph(learner, projection);
@@ -903,9 +906,7 @@ public class LearnerService {
         }
         Map<String, Double> resolved = new LinkedHashMap<>(applyCanonicalMasteryProjection(
                 contextGoals, existingMastery, resolveProjectionStateFilterId(learner)));
-        resolveSrsMasterySnapshot(skillpilotId, List.copyOf(contextGoals.values()), projection)
-                .forEach((id, mastered) -> resolved.put(id, mastered ? 1.0 : 0.0));
-        return resolved;
+        return completionInputs(skillpilotId, contextGoals.values(), projection, resolved, false);
     }
 
     /** Current, version-bound unit evidence. It is never persisted as individual mastery. */
@@ -1160,10 +1161,14 @@ public class LearnerService {
         return new UnitAssessmentProjection(response, Map.copyOf(credits));
     }
 
-    private CompletionEvaluation withUnitPlanningCredits(CompletionEvaluation evaluation,
+    private CompletionEvaluation evaluateCompletion(CompletionInputs inputs,
             CompiledCompletionProfile compiled, Learner learner, GoalProjection projection, Map<String, LearningGoal> graph) {
-        if (!compiled.automatic()) return evaluation;
+        if (!compiled.automatic()) return completionApplicationService.evaluate(compiled, inputs.mastery());
         var credits = unitPlanningCredits(learner, projection, graph);
+        var demand = isUnitAssessmentRoute(compiled.profile().id())
+                ? Map.<String, Set<String>>of() : inputs.cardDemand(credits.keySet());
+        var evaluation = demand.isEmpty() ? completionApplicationService.evaluate(compiled, inputs.mastery())
+                : completionApplicationService.evaluate(compiled, inputs.mastery(), demand);
         if (credits.isEmpty()) return evaluation;
         var protectedGoals = new HashSet<>(compiled.protectedGoalIds());
         protectedGoals.removeIf(id -> credits.containsKey(id) && CompletionProfileCompiler.isOrientation(graph.get(id)));
@@ -1214,7 +1219,7 @@ public class LearnerService {
                 }
             }
         }
-        Map<String, Double> masterySnapshot = Map.of();
+        CompletionInputs masterySnapshot = new CompletionInputs(Map.of());
         RuntimeException masteryFailure = null;
         UnitAssessmentResponse unitResult = null;
         if (!candidates.isEmpty()) {
@@ -1249,7 +1254,7 @@ public class LearnerService {
                 for (String id : optionAssessments.stream().sorted(assessmentOrder)
                         .limit(catalog.automatic() ? Long.MAX_VALUE : MAX_COMPLETION_DISCOVERY_CHOICES).toList()) {
                     LearningGoal goal = graph.get(id);
-                    boolean mastered = Mastery.isMastered(masterySnapshot.get(id));
+                    boolean mastered = Mastery.isMastered(masterySnapshot.mastery().get(id));
                     if (definition.id().equals(unitProfileId)) mastered = partResults.getOrDefault(id, mastered);
                     boolean materialCurrent = unitPartMaterialCurrent(definition.id(), id, graph, changedUnitParts);
                     boolean taskAvailable = targets.contains(id) && !isExamGoalUnavailableForHardCheck(goal) && materialCurrent;
@@ -1298,14 +1303,14 @@ public class LearnerService {
                 }
                 if (workflow.profileId().equals(unitProfileId)
                         && compiled.requiredAssessmentGoalIds().size() < compiled.assessmentGoalIds().size()) {
-                    masterySnapshot = new HashMap<>(masterySnapshot);
+                    var revised = new HashMap<>(masterySnapshot.mastery());
                     for (var part : unitResult.parts()) {
-                        if (part.passed()) masterySnapshot.put(part.goalId(), 1.0);
-                        else masterySnapshot.remove(part.goalId());
+                        if (part.passed()) revised.put(part.goalId(), 1.0);
+                        else revised.remove(part.goalId());
                     }
+                    masterySnapshot = new CompletionInputs(revised);
                 }
-                evaluation = withUnitPlanningCredits(completionApplicationService.evaluate(compiled, masterySnapshot),
-                        compiled, learner, projection, graph);
+                evaluation = evaluateCompletion(masterySnapshot, compiled, learner, projection, graph);
                 status = "valid";
                 CompletionCallContext call = CompletionCallContext.current();
                 boolean foreignOwner = storedDirect && call != null && !ownsDirectAssessment(call, workflow);
@@ -1428,7 +1433,7 @@ public class LearnerService {
                 directRunning, notice, List.copyOf(actions));
         response = CompletionResponseProjection.withExplanations(response, evaluation, graph);
         if (evaluation != null && unitResult != null) response = response.withUnitAssessment(unitResult);
-        return new CompletionSnapshot(response, compiled, evaluation);
+        return new CompletionSnapshot(response, compiled, evaluation, masterySnapshot.pendingCardOrigins());
     }
 
     /** A current completed assignment retains its voluntary goals when its obligation is paused. */
@@ -1804,6 +1809,9 @@ public class LearnerService {
     private static final String APPLICABILITY_DIMENSION_DURATION_MODEL = "durationModel";
     private static final String CANONICAL_GYMNASIUM_ROOT_ID = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String CANONICAL_GYMNASIUM_MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
+    // Reviewed against the GK sources, including Hessen Q4.3. The polygon of all nth roots of unity
+    // belongs to the Vertiefungskurs, unlike solving individual complex equations.
+    private static final String ROOTS_OF_UNITY = "8e18154d-41d6-592e-ba98-537edad338e8";
     private static final String LEGACY_HE_BROAD_TRANSFORMATION_GOAL_ID = "9f8fcb66-4cf0-4e65-a6cb-9d7f7cb0f2d6";
 
     @Value("${skillpilot.security.signing-secret}")
@@ -2081,6 +2089,15 @@ public class LearnerService {
 
     private record SrsGoalSnapshot(boolean mastered, boolean recallAvailable) { }
 
+    /** The same batched read decides whether a deck is complete and which cards still need their origins. */
+    private CompletionInputs completionInputs(String learnerId, Collection<LearningGoal> goals, GoalProjection projection,
+            Map<String, Double> mastery, boolean unresolvableDeckNotPassed) {
+        Map<String, Set<String>> pending = new LinkedHashMap<>();
+        resolveSrsGoalSnapshots(learnerId, goals, true, null, projection, unresolvableDeckNotPassed, pending)
+                .forEach((id, snapshot) -> mastery.put(id, snapshot.mastered() ? 1.0 : 0.0));
+        return new CompletionInputs(mastery, Map.copyOf(pending));
+    }
+
     /**
      * One call-local input snapshot shared by strict completion and tolerant normal projections.
      *
@@ -2092,7 +2109,7 @@ public class LearnerService {
     private Map<String, SrsGoalSnapshot> resolveSrsGoalSnapshots(
             String skillpilotId, Collection<LearningGoal> goals, boolean strict, Supplier<SrsCardRelease> release,
             GoalProjection projection) {
-        return resolveSrsGoalSnapshots(skillpilotId, goals, strict, release, projection, false);
+        return resolveSrsGoalSnapshots(skillpilotId, goals, strict, release, projection, false, null);
     }
 
     /**
@@ -2104,7 +2121,7 @@ public class LearnerService {
      */
     private Map<String, SrsGoalSnapshot> resolveSrsGoalSnapshots(
             String skillpilotId, Collection<LearningGoal> goals, boolean strict, Supplier<SrsCardRelease> release,
-            GoalProjection projection, boolean unresolvableDeckNotPassed) {
+            GoalProjection projection, boolean unresolvableDeckNotPassed, Map<String, Set<String>> pending) {
         Map<String, LearningGoal> srsGoals = new LinkedHashMap<>();
         if (goals != null) for (LearningGoal goal : goals) {
             if (!isSrsGoal(goal)) continue;
@@ -2126,6 +2143,8 @@ public class LearnerService {
         // a shared source label alone must not conflate distinct package decks.
         Map<Resource, SrsDeck> decks = new HashMap<>();
         Map<String, SrsGoalSnapshot> result = new LinkedHashMap<>();
+        Set<String> countedOrigins = projection == null || (pending == null && projection.courseExcludedGoalIds().isEmpty())
+                ? Set.of() : countedCardOriginGoals(projection);
         Instant now = Instant.now();
         for (LearningGoal goal : srsGoals.values()) {
             try {
@@ -2140,7 +2159,7 @@ public class LearnerService {
                 if (resource == null) throw new SrsStateUnavailableException("Required memorization deck is unavailable");
                 List<SrsCard> required = filterSrsCards(goal, deckCatalog.deck(resource, decks), true);
                 if (required.isEmpty()) throw new SrsStateUnavailableException("Required memorization deck is empty for this goal");
-                required = deckCardRelease(projection, goal, SrsCardRelease.all()).countedCards(required);
+                required = deckCardRelease(projection, goal, SrsCardRelease.all(), countedOrigins).countedCards(required);
                 if (required.isEmpty()) {
                     result.put(goal.getId(), new SrsGoalSnapshot(false, false));
                     continue;
@@ -2148,6 +2167,17 @@ public class LearnerService {
                 SrsCardStateStore.NodeSummary stored = storedByGoal.get(goal.getId());
                 if (stored != null) stored.requireReadable();
                 Map<String, SrsCardStateSummary> states = stored == null ? Map.of() : stored.cards();
+                if (pending != null) {
+                    Set<String> origins = new LinkedHashSet<>();
+                    for (SrsCard card : required) {
+                        var state = states.get(card.id());
+                        if (state != null && state.recallPassed()) continue;
+                        for (String origin : card.understandingGoalIds()) {
+                            if (countedOrigins.contains(origin)) origins.add(origin);
+                        }
+                    }
+                    if (!origins.isEmpty()) pending.put(goal.getId(), Set.copyOf(origins));
+                }
                 result.put(goal.getId(), new SrsGoalSnapshot(SrsCardSelection.deckMastered(required, states),
                         release != null && hasReleasedRecallCard(required, states, now, release)));
             } catch (RuntimeException error) {
@@ -2254,21 +2284,27 @@ public class LearnerService {
 
     /**
      * The release of one deck with the cards that left the learner's deck: a card whose understanding goals were all
-     * removed by the learner's extension choice, or whose counted understanding goals all left with the tasks the course
-     * rule of 5 December 2026 takes out ({@link CourseTaskScope}; also when another one was outside the scope before),
+     * removed by an extension choice or a reviewed course boundary, or whose counted understanding goals all left
+     * with the tasks the course rule of 5 December 2026 takes out ({@link CourseTaskScope}; also when another one was outside the scope before),
      * is neither counted nor released. Its stored state stays.
      */
     private SrsCardRelease deckCardRelease(GoalProjection projection, LearningGoal deck, SrsCardRelease release) {
+        return deckCardRelease(projection, deck, release,
+                projection == null || projection.courseExcludedGoalIds().isEmpty() ? Set.of() : countedCardOriginGoals(projection));
+    }
+
+    private SrsCardRelease deckCardRelease(GoalProjection projection, LearningGoal deck,
+            SrsCardRelease release, Set<String> countedOrigins) {
         if (projection == null) return release;
-        Set<String> removedByExtension = Set.of();
-        if (!projection.removedExtensionGoalIdsByLandscape().isEmpty()) {
+        Set<String> excludedOrigins = Set.of();
+        if (!projection.excludedCardOriginsByLandscape().isEmpty()) {
             String landscapeId = landscapeService.getLandscapeIdForGoal(deck.getId());
-            Set<String> removed = landscapeId == null ? null : projection.removedExtensionGoalIdsByLandscape().get(landscapeId);
-            if (removed != null) removedByExtension = removed;
+            Set<String> removed = landscapeId == null ? null : projection.excludedCardOriginsByLandscape().get(landscapeId);
+            if (removed != null) excludedOrigins = removed;
         }
-        SrsCardRelease result = removedByExtension.isEmpty() ? release : release.excludingRemovedOrigins(removedByExtension);
+        SrsCardRelease result = excludedOrigins.isEmpty() ? release : release.excludingRemovedOrigins(excludedOrigins);
         return projection.courseExcludedGoalIds().isEmpty() ? result
-                : result.excludingCourseLeftOrigins(projection.courseExcludedGoalIds(), countedCardOriginGoals(projection));
+                : result.excludingCourseLeftOrigins(projection.courseExcludedGoalIds(), countedOrigins);
     }
 
     private SrsCardRelease cardRelease(Learner learner, GoalProjection projection) {
@@ -9247,8 +9283,13 @@ public class LearnerService {
      * an uncovered regular target (Product Owner, 3 December 2026). Such a goal may build on a waived prerequisite: its
      * demand stops at the coverage, so a covered prerequisite is waived exactly when its assessments credit it.
      */
-    private record FrontierCompletion(Set<String> waived, Set<String> ownDemand) {
-        private static final FrontierCompletion NONE = new FrontierCompletion(Set.of(), Set.of());
+    private record FrontierCompletion(Set<String> waived, Set<String> ownDemand,
+                                      Map<String, Set<String>> pendingCardOrigins) {
+        private static final FrontierCompletion NONE = new FrontierCompletion(Set.of(), Set.of(), Map.of());
+
+        private FrontierCompletion(CompletionEvaluation evaluation, Map<String, Set<String>> pending) {
+            this(evaluation.waivedGoalIds(), evaluation.ownDemandGoalIds(), pending);
+        }
     }
 
     /** See {@link #automaticFrontierWaivers}; null means unavailable automatic inputs. */
@@ -9266,11 +9307,9 @@ public class LearnerService {
             compiled.contextGoalIds().forEach(id -> contextGoals.put(id, graph.get(id)));
             Map<String, Double> mastery = new LinkedHashMap<>(applyCanonicalMasteryProjection(
                     contextGoals, existingMastery, resolveProjectionStateFilterId(learner)));
-            resolveSrsGoalSnapshots(learner.getSkillpilotId(), List.copyOf(contextGoals.values()), true, null,
-                    projection, true).forEach((id, snapshot) -> mastery.put(id, snapshot.mastered() ? 1.0 : 0.0));
-            CompletionEvaluation evaluation = withUnitPlanningCredits(completionApplicationService.evaluate(compiled, mastery),
-                    compiled, learner, projection, graph);
-            return new FrontierCompletion(evaluation.waivedGoalIds(), evaluation.ownDemandGoalIds());
+            var inputs = completionInputs(learner.getSkillpilotId(), contextGoals.values(), projection, mastery, true);
+            CompletionEvaluation evaluation = evaluateCompletion(inputs, compiled, learner, projection, graph);
+            return new FrontierCompletion(evaluation, inputs.pendingCardOrigins());
         } catch (RuntimeException unavailable) {
             // The context projection publishes the error. Do not recommend work from an
             // invented fallback outcome; explicit raw availability remains separate.
@@ -11711,16 +11750,17 @@ public class LearnerService {
         com.skillpilot.backend.api.GoalStats focusStats = (scopeStats != null && scopeStats.total_atomic() > 0)
                 ? scopeStats
                 : personalizedStats;
-        Set<String> ordinaryWaivers;
+        FrontierCompletion ordinary;
         if (completionOwnsNavigation || goalProjection == null) {
-            ordinaryWaivers = Set.of();
+            ordinary = FrontierCompletion.NONE;
         } else if (completion != null && completion.evaluation() != null && completion.compiled() != null
                 && completion.compiled().automatic()
                 && AUTOMATIC_COMPLETION_DEFAULT.equals(completion.compiled().profile().id())) {
-            ordinaryWaivers = completion.evaluation().waivedGoalIds();
+            ordinary = new FrontierCompletion(completion.evaluation(), completion.pendingCardOrigins());
         } else {
-            ordinaryWaivers = automaticFrontierWaivers(learner, goalProjection, mastery);
+            ordinary = automaticFrontierCompletion(learner, goalProjection, mastery);
         }
+        Set<String> ordinaryWaivers = ordinary == null ? null : ordinary.waived();
         Set<String> focusTargetAtoms = goalProjection == null ? Set.of()
                 : projectedAtomicTargetIds(plannedIds, goalProjection);
         if (!scope.isEmpty() && goalProjection != null) {
@@ -11856,7 +11896,7 @@ public class LearnerService {
         if (curriculumId != null && !completionOwnsNavigation && !personalizationRequired && activeGoal == null
                 && !exactFollowedScope && !plannedScopeIds.isEmpty()
                 && (scopeCompleted || frontierAtomic.isEmpty()
-                        && strictFocusWaitsOutside(learner, goalProjection, focusTargetAtoms, mastery, ordinaryWaivers))) {
+                        && strictFocusWaitsOutside(learner, goalProjection, focusTargetAtoms, mastery, ordinary))) {
             scopeExpansionOptions = buildBroaderFocusOptions(
                     goalProjection,
                     plannedIds,
@@ -12719,12 +12759,13 @@ public class LearnerService {
     /**
      * A strict focus with nothing to start whose open work waits for a prerequisite outside it: an open target of
      * the focus requires, directly or transitively, an open goal of the Personal Curriculum that lies outside the
-     * focus. The learner then gets the broader-focus choices, as after a completed focus, and the focus stays
+     * focus. A pending card can also require a goal outside the focus, independently of the deck's static
+     * prerequisites. The learner then gets the broader-focus choices and the focus stays
      * incomplete. Waived goals count as done on both sides, as in the frontier.
      */
     private boolean strictFocusWaitsOutside(Learner learner, GoalProjection projection, Set<String> focusAtoms,
-            Map<String, Double> mastery, Set<String> waived) {
-        if (!Boolean.TRUE.equals(learner.getStrictMode()) || projection == null || waived == null || focusAtoms.isEmpty()) {
+            Map<String, Double> mastery, FrontierCompletion completion) {
+        if (!Boolean.TRUE.equals(learner.getStrictMode()) || projection == null || completion == null || focusAtoms.isEmpty()) {
             return false;
         }
         CompletionProfileCompiler.PrerequisiteTopology topology;
@@ -12733,20 +12774,20 @@ public class LearnerService {
         } catch (CompletionCompilationException invalid) {
             return false;
         }
-        java.util.function.Predicate<String> open = id -> !waived.contains(id)
+        java.util.function.Predicate<String> open = id -> !completion.waived().contains(id)
                 && mastery.getOrDefault(id, 0.0) < PLANNING_SCOPE_MASTERY_THRESHOLD;
+        java.util.function.Predicate<String> outside = id -> !focusAtoms.contains(id)
+                && projection.targetGoalIds().contains(id) && open.test(id);
         for (String id : focusAtoms) {
             if (!open.test(id) || !isAtomicGoal(projection.visibleGoals().get(id))) continue;
+            if (completion.pendingCardOrigins().getOrDefault(id, Set.of()).stream().anyMatch(outside)) return true;
             Set<String> prerequisites;
             try {
                 prerequisites = topology.transitivePrerequisites(id);
             } catch (CompletionCompilationException unknown) {
                 continue;
             }
-            for (String prerequisite : prerequisites) {
-                if (!focusAtoms.contains(prerequisite) && projection.targetGoalIds().contains(prerequisite)
-                        && open.test(prerequisite)) return true;
-            }
+            if (prerequisites.stream().anyMatch(outside)) return true;
         }
         return false;
     }
@@ -14619,6 +14660,7 @@ public class LearnerService {
         Map<String, LearningGoal> allGoals = new LinkedHashMap<>();
         Map<String, LearningGoal> structuralGoals = new LinkedHashMap<>();
         Set<String> courseExcludedTaskIds = new LinkedHashSet<>();
+        Map<String, Set<String>> excludedCardOrigins = new LinkedHashMap<>();
         for (SkillLandscape l : runtimeLandscapes) {
             // Filter by landscape selection
             // With a sparse personalization configuration, descendants are active
@@ -14692,6 +14734,14 @@ public class LearnerService {
                 // to the course (CourseTaskScope, the one decision of the rule).
                 String course = ignoreCourseFilters || WITHOUT_COURSE_RULE_OF_TASKS.get() ? null
                         : courseOfTaskRule(l, effectiveFilterIds);
+                // Exclude only reviewed origins. A course tag by itself cannot decide a card's scope.
+                // Keep this separate from excluded tasks: it changes neither plan entries nor the learning graph.
+                if ("GK".equals(course) && CANONICAL_GYMNASIUM_MATH_ID.equals(l.getLandscapeId())) {
+                    LearningGoal roots = landscapeService.getGoalDefinition(ROOTS_OF_UNITY);
+                    if (roots != null && !matchesCourseFilter(roots, course)) {
+                        excludedCardOrigins.put(l.getLandscapeId(), Set.of(ROOTS_OF_UNITY));
+                    }
+                }
                 List<LearningGoal> kept = new ArrayList<>();
                 for (LearningGoal g : l.getGoals()) {
                     structuralGoals.put(g.getId(), g);
@@ -14720,7 +14770,8 @@ public class LearnerService {
         Set<String> courseExcludedTargets = new LinkedHashSet<>();
         GoalProjection seeds = applyCompositionViewProjection(curriculumId, allGoals, structuralGoals, config, runtimeLandscapes,
                 courseExcludedTaskIds, courseExcludedTargets);
-        seeds = seeds.withCourseExcluded(seeds.compositionViewApplied() ? courseExcludedTargets : courseExcludedTaskIds);
+        seeds = seeds.withCourseExclusions(seeds.compositionViewApplied() ? courseExcludedTargets : courseExcludedTaskIds,
+                excludedCardOrigins);
         if (!closeLearningScope) return seeds;
         GoalProjection projection = closePersonalCurriculumLearningScope(curriculumId, seeds, courseExcludedTaskIds);
         // The catalog views by rule place their tasks like every learner tree, clusters being the sections.
@@ -14747,7 +14798,7 @@ public class LearnerService {
                 projection.structuralGoals(), projection.compositionViewIds(), projection.presentationRootGoalIds(),
                 projection.compositionViewApplied(), projection.learningScope(), projection.canonicalPrerequisiteGoals(),
                 declared, projection.learnerViews(), projection.extensionPreparations(), projection.explicitExtensionLandscapeIds(),
-                projection.extensionPreparationTopology(), projection.removedExtensionGoalIdsByLandscape(), Map.copyOf(taskPlacements),
+                projection.extensionPreparationTopology(), projection.excludedCardOriginsByLandscape(), Map.copyOf(taskPlacements),
                 projection.catalogUnitLandscapeIds(), CatalogUnitsByRule.Trees.of(placedCatalogTrees.values()),
                 projection.courseExcludedGoalIds());
     }
@@ -14873,18 +14924,18 @@ public class LearnerService {
         Set<String> extensionPreparations = new LinkedHashSet<>(projection.extensionPreparations());
         extensionPreparations.retainAll(learningScope.learningAtomicGoalIds());
         support.addAll(extensionPreparations);
-        Map<String, Set<String>> removedExtensionGoalIdsByLandscape = new LinkedHashMap<>();
-        projection.removedExtensionGoalIdsByLandscape().forEach((landscapeId, ids) -> {
+        Map<String, Set<String>> excludedCardOriginsByLandscape = new LinkedHashMap<>();
+        projection.excludedCardOriginsByLandscape().forEach((landscapeId, ids) -> {
             Set<String> removed = new LinkedHashSet<>(ids);
             removed.removeAll(learningScope.learningAtomicGoalIds());
-            if (!removed.isEmpty()) removedExtensionGoalIdsByLandscape.put(landscapeId, Set.copyOf(removed));
+            if (!removed.isEmpty()) excludedCardOriginsByLandscape.put(landscapeId, Set.copyOf(removed));
         });
         return new GoalProjection(immutableGoalMap(visible), Collections.unmodifiableSet(targets),
                 Collections.unmodifiableSet(support), immutableGoalMap(structural),
                 projection.compositionViewIds(), projection.presentationRootGoalIds(),
                 projection.compositionViewApplied(), learningScope, immutableGoalMap(canonical), DeclaredCourseUnits.EMPTY,
                 projection.learnerViews(), Set.copyOf(extensionPreparations), projection.explicitExtensionLandscapeIds(),
-                extensionPreparations.isEmpty() ? null : compilation.topology(), Map.copyOf(removedExtensionGoalIdsByLandscape),
+                extensionPreparations.isEmpty() ? null : compilation.topology(), Map.copyOf(excludedCardOriginsByLandscape),
                 projection.taskPlacements(), projection.catalogUnitLandscapeIds(), projection.catalogTrees(), courseExcluded);
     }
 
@@ -15215,7 +15266,7 @@ public class LearnerService {
         Set<String> extensionPreparations = Set.copyOf(excludedGoalIds);
         // Historical assessments are migrated independently of deselecting an extension.
         // A surviving placement or a prerequisite retained by closure keeps its card origins.
-        Map<String, Set<String>> removedExtensionGoalIdsByLandscape = new LinkedHashMap<>();
+        Map<String, Set<String>> excludedCardOriginsByLandscape = new LinkedHashMap<>();
         deselectedExtensionReferences.forEach((landscapeId, references) -> {
             Set<String> removed = resolveCompositionProjectionAssignments(references, compositionStructuralGoals)
                     .entrySet().stream()
@@ -15224,9 +15275,9 @@ public class LearnerService {
                     .filter(allGoals::containsKey)
                     .filter(id -> !effectiveTargetGoalIds.contains(id) && !effectivePrerequisiteOnlyGoalIds.contains(id))
                     .collect(Collectors.toUnmodifiableSet());
-            if (!removed.isEmpty()) removedExtensionGoalIdsByLandscape.put(landscapeId, removed);
+            if (!removed.isEmpty()) excludedCardOriginsByLandscape.put(landscapeId, removed);
         });
-        var removedOrigins = Map.copyOf(removedExtensionGoalIdsByLandscape);
+        var removedOrigins = Map.copyOf(excludedCardOriginsByLandscape);
         // Membership and roles are read from the trees as built; the rule only places the tasks in them.
         Map<String, TaskUnitPlacement.Result> taskPlacements =
                 placeTasks(placedViews, compositionStructuralGoals, allGoals, learnerViews);
@@ -15558,7 +15609,7 @@ public class LearnerService {
             Set<String> extensionPreparations,
             Set<String> explicitExtensionLandscapeIds,
             CompletionProfileCompiler.PrerequisiteTopology extensionPreparationTopology,
-            Map<String, Set<String>> removedExtensionGoalIdsByLandscape,
+            Map<String, Set<String>> excludedCardOriginsByLandscape,
             /** What the task placement of 3 December 2026 did in each tree it placed, by view ID. */
             Map<String, TaskUnitPlacement.Result> taskPlacements,
             // The Gymnasium subjects delivered without a view, whose catalog clusters are units (CatalogUnitsByRule).
@@ -15582,12 +15633,14 @@ public class LearnerService {
                     CatalogUnitsByRule.Trees.EMPTY, Set.of());
         }
 
-        private GoalProjection withCourseExcluded(Set<String> ids) {
-            if (ids == null || ids.isEmpty()) return this;
+        private GoalProjection withCourseExclusions(Set<String> ids, Map<String, Set<String>> cardOrigins) {
+            if (ids.isEmpty() && cardOrigins.isEmpty()) return this;
+            var excluded = new LinkedHashMap<>(excludedCardOriginsByLandscape);
+            cardOrigins.forEach((landscape, origins) -> excluded.merge(landscape, origins, LearnerService::withAll));
             return new GoalProjection(visibleGoals, targetGoalIds, prerequisiteOnlyGoalIds, structuralGoals,
                     compositionViewIds, presentationRootGoalIds, compositionViewApplied, learningScope,
                     canonicalPrerequisiteGoals, declaredUnits, learnerViews, extensionPreparations,
-                    explicitExtensionLandscapeIds, extensionPreparationTopology, removedExtensionGoalIdsByLandscape,
+                    explicitExtensionLandscapeIds, extensionPreparationTopology, Map.copyOf(excluded),
                     taskPlacements, catalogUnitLandscapeIds, catalogTrees, Set.copyOf(ids));
         }
 

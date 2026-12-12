@@ -259,7 +259,7 @@ public class LearnerLearningPlanService {
                     if (automaticFailure != null) throw automaticFailure;
                     if (automaticWaived == null) {
                         try {
-                            automaticWaived = completionProjection.waivedGoals(context, automaticTargets,
+                            automaticWaived = completionProjection.waivedGoalsWithCards(context, automaticTargets,
                                     ids -> learners.resolveLearningPlanCompletionMastery(learnerId, mastery, ids),
                                     learners.getUnitPlanningCredits(learnerId));
                         } catch (RuntimeException e) {
@@ -272,7 +272,7 @@ public class LearnerLearningPlanService {
                     resolved = Set.copyOf(subjectWaived);
                 } else {
                     resolved = completionProjection.waivedGoals(context, allObligations,
-                            ids -> learners.resolveLearningPlanCompletionMastery(learnerId, mastery, ids));
+                            ids -> learners.resolveLearningPlanCompletionMastery(learnerId, mastery, ids).mastery());
                 }
                 resolvedBySubject.put(subject, resolved);
                 waived.put(entry.getKey(), resolved);
