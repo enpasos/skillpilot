@@ -74,7 +74,7 @@ Ein Review mit dem Wissenskontext als Eingabe liefert drei Arten von Befunden:
 | --- | --- |
 | Eine benötigte Kompetenz ist ein vorhandenes Ziel außerhalb von $W(g)$. | Kandidat für eine `requires`-Kante. Sie ist eine didaktische Modellierungsentscheidung mit ehrlicher Herkunft und durchläuft die Fachprüfung; die transitive Minimalität gilt weiter. |
 | Die Beschreibung des Ziels greift in späteren Stoff. | Befund zur Grenze oder zur Einordnung des Ziels. Der Text wird nie stillschweigend verengt. |
-| Eine benötigte Kompetenz ist kein Ziel des Katalogs und kein Grundwissen. | Befund zu einer Lücke. Kein Ziel wird erfunden. |
+| Eine benötigte Kompetenz fehlt im Katalog und gehört nicht zum Grundwissen. | Die Lücke am konkreten Schritt schließen. Was am Ziel selbst erarbeitet werden kann, dort einführen. Was zuvor beherrscht werden muss, als Vorbereitung modellieren, einordnen und an der Anwendung prüfen. |
 {cols="42%,58%"}
 
 Die Ableitung ist deterministisch. Ob ein Text im Kontext bleibt, ist ein Review durch ein Modell oder einen Menschen. Der Kontext macht aus diesem Review eine Frage mit prüfbarer Antwort: Welche Ziele des Katalogs setzt dieser Text voraus, und sind sie alle gesichert?

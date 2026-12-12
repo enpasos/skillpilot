@@ -1,5 +1,35 @@
 # AGENTS.md – Skill Graph Memory & Design Guide
 
+## Product decision of 12 December 2026: curriculum scope, timing and a coherent learning path
+
+This is a **general directive for every subject and course**. The official
+curriculum governs the scope of topics and their place on the timeline
+wherever both are compatible with a coherent learning path. SkillPilot
+decides how to teach them. A syllabus need not spell out each learning
+step, method, example, task or prerequisite.
+
+- Work through the intended independent performance with the knowledge
+  available at that point. If the official scope or timing would leave a
+  gap, **close it**. The Product Owner authorises these decisions without
+  further consultation, including in analogous cases.
+- Teach a local step where it is used. If a distinct skill must already be
+  available, secure its prerequisites and a real learning place by first use.
+  Bring forward the necessary part of a later topic when needed. Preserve
+  the remaining scope and timing wherever they work.
+- Keep the official assignment and the actual learning placement distinct.
+  Record what the source establishes, where the learner would get stuck,
+  what changed and how the repaired path was checked. Never invent official
+  backing. A preparation does not make the entire topic or its exam an
+  additional course requirement.
+- Apply this to goals, units, tasks, cards and their course projections.
+  Before removing material, check both its curricular scope and its use by
+  later learning. If needed, provide the full preparation. Where neither
+  applies, keep it outside the required path. Preserve learner results.
+
+This directive also governs how to read earlier subject-specific rules
+about exact source wording or a fixed year or term. See the
+[general design principle](docs/concept/skill-graph/general-goal-system-and-migration.md#sec-sga-goal-system).
+
 ## Binding product decision on learning entirely in coach chat
 
 On **23 November 2026**, the Product Owner confirmed that once the learner's

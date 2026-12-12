@@ -2,6 +2,10 @@
 
 Das langfristige Zielmodell von SkillPilot folgt zwei Leitprinzipien: **„So viel Semantik wie nötig, so wenig Ontologie wie möglich“** und **„Ziele sind stabil. Struktur ist kontextabhängig.“** Der formale mathematische Graphkern ist in [Graph-Definition](repo:docs/concept/skill-graph/graph-definition.md) spezifiziert; Projektionsregeln stehen in @ref{sec:sga-view-projection}, Laufzeit-Fallbacks in [Minimales Schema & Laufzeit-Fallback](repo:docs/dev/skill-graph-minimal-schema-runtime-fallback-and-math-pilot.md).
 
+**Was der Lehrplan festlegt und wie wir unterrichten.** In jedem Fach gibt der Lehrplan vor, welche Themen zum Kurs gehören und wann sie vorgesehen sind. Beides gilt, soweit es einen zusammenhängenden Lernweg ermöglicht. Wie wir eine Idee entwickeln, welche Beispiele wir wählen und mit welchen Zwischenschritten wir sie verständlich machen, entscheiden wir didaktisch.
+
+Zeigt eine konkrete Aufgabe eine Lücke, schließen wir sie. Ein Beispiel aus dem Geschichtsunterricht ist der Vergleich zweier Zeitungsberichte. Wer die unterschiedlichen Darstellungen eines Ereignisses erklären soll, muss erkennen können, an wen sich die Texte richten. Fehlt dieser Schritt, üben wir ihn vor dem Vergleich, auch wenn der Lehrplan ihn erst später oder gar nicht einzeln nennt. Dafür müssen wir keine ganze spätere Einheit vorziehen.
+
 ### Vier semantische Schichten plus Projektions- und Kartensichten {#sec:sga-gs-layers}
 
 Eine Frage wie „Wann kehrt der Ball seine Bewegungsrichtung um?“ verbindet mehrere Lernziele. Für den [Entwurf des Lernwegs](repo:docs/concept/skill-graph/learning-unit-design-and-examples.md#sec-sga-ud-foundation) unterscheiden wir die fachlichen Voraussetzungen, die Gliederung in Einheiten, den Lernplatz im Kurs und die Kompetenzen, die in verschiedenen Themen wiederkehren. Die persönliche Sicht führt sie zusammen.

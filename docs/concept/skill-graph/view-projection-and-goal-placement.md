@@ -39,6 +39,8 @@ Five binding rules govern all projections:
 <a id="sec-sga-vp-closure"></a>
 ### 3.2. Prerequisite Closure, Carried Source vs. Learning Placement, and Canonical Identity
 
+**When the timeline leaves a gap.** Keep the official assignment visible. At the first independent application, check which knowledge would be missing. Teach the necessary part in time, explain any change of placement and repeat the task with the knowledge available in the actual course. Check that the later topic builds on this preparation without unnecessary repetition.
+
 Personal learning scope is derived in two steps. First the [stored course](context-and-views.en.md#sec-four-levels) determines which tasks are offered under the rule of 5 December 2026. Excluded tasks cannot return as prerequisites. The full prerequisite closure is then computed on this graph ([Graph Definition §§5.1–5.2](graph-definition.md)).
 
 - **Full prerequisite closure (9 Nov 2026) & learner-read resilience (11 Nov 2026):** Selecting atomic goals must preserve their complete transitive prerequisite demand on this graph (`A requires B requires C` retains `B` even if `A` and `C` alone matched initial scope filters). Unknown IDs, cycles, or unaccounted required atoms remain hard errors in validation, curriculum QA, and native acceptance; on learner reads, when a learning context's canonical graph is not strictly compilable, the runtime keeps the reviewed seed scope without the derived closure, claims no learning basis, offers no goal whose demand is broken, and logs the failure once per curriculum and error code (errors in the seed selection itself remain hard errors).

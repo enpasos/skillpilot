@@ -1,6 +1,6 @@
 ## Nachvollziehbare Quellenbegründungen {#sec:sga-source-rationales}
 
-Jedes kanonische Lernziel einer SkillPilot-Skill-Landschaft muss nachvollziehbar auf amtliche Lehrplanevidenz zurückgeführt werden können, ohne dass Lehrkräfte oder Prüfende rohe JSON-Ledger oder SPARQL-Ausgaben lesen müssen (operative Befehle im [Quellenbegründungen-Runbook](repo:docs/qa-ci/goal-source-rationales-runbook.md)).
+Die Quellenbegründung erklärt, welche Themen und Zeitpunkte der Lehrplan vorgibt. Für einen didaktisch ergänzten Schritt benennen wir das Ziel, das ihn benötigt, und erklären die Lücke. So können Lehrkräfte zwischen einer amtlichen Vorgabe und unserer Entscheidung für den Lernweg unterscheiden. Die [Anleitung zu Quellenbegründungen](repo:docs/qa-ci/goal-source-rationales-runbook.md) beschreibt die Prüfung.
 
 ### Deterministischer Erklär-Umschlag und duale Nachweisrouten {#sec:sga-sr-envelope}
 

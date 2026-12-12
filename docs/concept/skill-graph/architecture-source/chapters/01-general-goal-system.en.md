@@ -2,6 +2,10 @@
 
 SkillPilot's long-term goal model follows two governing principles: **"As much semantics as necessary, as little ontology as possible"** and **"Goals are stable. Structure is contextual."** The formal mathematical graph core is specified in [Graph Definition](repo:docs/concept/skill-graph/graph-definition.md); projection rules live in @ref{sec:sga-view-projection}, and runtime fallback mechanics live in [Minimal Schema & Runtime Fallback](repo:docs/dev/skill-graph-minimal-schema-runtime-fallback-and-math-pilot.md).
 
+**What the curriculum determines and how we teach.** In every subject the curriculum sets the topics in scope and their place on the timeline. Both govern the course wherever they allow a coherent learning path. We choose how to develop an idea, which examples to use and which intermediate steps will help learners understand it.
+
+When a task reveals a gap, we close it. Consider a history class comparing two newspaper reports. To explain why the accounts of an event differ, learners need to recognise whom each text addresses. If this skill is missing, we practise it before the comparison, even if the curriculum mentions it later or never names it separately. The rest of a later unit can stay in place.
+
 ### Four Semantic Layers Plus Projection and Map Views {#sec:sga-gs-layers}
 
 A question such as “When does the ball change direction?” connects several learning goals. In [designing the learning path](repo:docs/concept/skill-graph/learning-unit-design-and-examples.md#sec-sga-ud-foundation), we distinguish subject prerequisites, grouping into units, placement in a course and skills that recur across topics. The personal view brings them together.

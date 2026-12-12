@@ -74,7 +74,7 @@ A review with the knowledge context as input yields three kinds of findings:
 | --- | --- |
 | A needed competence is an existing goal outside $W(g)$. | Candidate for a `requires` edge. It is a pedagogical modelling decision with honest provenance and goes through subject review; transitive minimality keeps holding. |
 | The description of the goal reaches into later subject matter. | Finding about the boundary or the placement of the goal. The text is never narrowed silently. |
-| A needed competence is no goal of the catalog and not baseline knowledge. | Finding about a gap. No goal is invented. |
+| A required skill is missing from the catalog and lies outside baseline knowledge. | Close the gap at the concrete step. Introduce what the goal itself can teach there. If learners need the skill beforehand, model and place the preparation, then test it in the application. |
 {cols="42%,58%"}
 
 The derivation is deterministic. Whether a text stays inside the context is a review by a model or a person. The context turns that review into a question with a checkable answer: which goals of the catalog does this text presuppose, and are they all secured?
