@@ -44,6 +44,8 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
             + "math-physics-learning-flow-20261212-physics-v1/tasks/catalog-delta.actual.json");
     private static final Path METHODS = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
             + "math-physics-learning-flow-20261212-methods-v1/tasks/catalog-delta.actual.json");
+    private static final Path CONDUCTOR_TASKS = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
+            + "math-physics-learning-flow-20261212-conductor-v1/tasks/catalog-delta.actual.json");
     private static final Path MATH_TASKS = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
             + "math-physics-learning-flow-20261212-phase1-v1/math/tasks/catalog-delta.actual.json");
 
@@ -55,6 +57,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         GRAVITATION("8a1d4093-9832-5010-b1ca-9d32d8c05afa", 18, 30, 25, 30),
         COLOURS("2c195204-2e21-5369-8782-7bf4fc41bf9f", 10, 17, 14, 17),
         MATTER_WAVES("2c3f9ee1-fe78-5583-8eb1-fa6369b95905", 18, 30, 25, 30),
+        CONDUCTOR("d9d0fc38-14e7-5a81-8ffc-241e77d06aa8", 10, 12, 10, 12),
         TIME_STEPS("3791c574-2194-52fa-846b-ee1d4e2c5877", 11, 12, 51, 60),
         GROWTH("c87597fd-4d54-5e9a-a3d0-9a2943d8153c", 10, 20, 16, 20),
         GONDOLA("3b1f0646-fd0e-5d9d-b515-a5a45417a005", 10, 20, 16, 20);
@@ -156,7 +159,15 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
                 examPasses.record(learnerId, exam.id, old, exam.historicalPass, exam.historicalMaximum, exam.historicalPass));
         var prior = examPasses.findForGoal(learnerId, exam.id).getFirst();
         assertThat(prior.fingerprint()).isEqualTo(old.fingerprint()).isNotEqualTo(current.fingerprint());
-        assertThat(prior.earnedPoints()).isEqualTo(exam.historicalPass).isLessThan(exam.pass);
+        assertThat(prior.earnedPoints()).isEqualTo(exam.historicalPass);
+        // The conductor exam changes both task and rubric while keeping its scale. Its two passes
+        // must remain distinct even if the score and the threshold are numerically identical.
+        if (exam == Exam.CONDUCTOR) {
+            assertThat(prior.earnedPoints()).isEqualTo(exam.pass);
+            assertThat(prior.maxPoints()).isEqualTo(exam.maximum);
+        } else {
+            assertThat(prior.earnedPoints()).isLessThan(exam.pass);
+        }
         assertThat(prior.passingPoints()).isEqualTo(exam.historicalPass);
         assertThat(prior.maxPoints()).isEqualTo(exam.historicalMaximum);
         var archive = mapper.readValue(
@@ -196,6 +207,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         switch (exam) {
             case GROWTH, GONDOLA -> configureSubjectTestCurriculum("G9", "SekII", "GK", "DE-HE", MATH);
             case COLOURS -> configureSubjectTestCurriculum(null, "SekI", "GK", "DE-BW", PHYSICS);
+            case CONDUCTOR -> configureSubjectTestCurriculum(null, "SekII", "GK", "DE-SN", PHYSICS);
             case TIME_STEPS -> configureSubjectTestCurriculum("G9", "SekII", "GK", "DE-HE", PHYSICS);
             case GRAVITATION, MATTER_WAVES -> configureSubjectTestCurriculum("G9", "SekII", "LK", "DE-HE", PHYSICS);
         }
@@ -204,6 +216,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
     private AssessmentMaterialRevision previous(Exam exam) throws Exception {
         Path source = switch (exam) {
             case GROWTH, GONDOLA -> MATH_TASKS;
+            case CONDUCTOR -> CONDUCTOR_TASKS;
             case TIME_STEPS -> METHODS;
             case GRAVITATION, MATTER_WAVES, COLOURS -> DELTA;
         };

@@ -39,6 +39,14 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
     private static final String TABLE_TASK = "54ce7136-5bdd-5d36-b0a5-f9a781bff82a";
     private static final String UNITS = "3ed3279e-c524-5230-a277-dda89493df6d";
     private static final String MASS = "af0e2efb-f634-5f2d-abea-b2e1a67a2894";
+    private static final String CURRENT = "bbee4c52-4e95-5529-990f-706aa99316a3";
+    private static final String CONDUCTOR_FORCE = "c6355a22-24cf-5d8b-88af-ea11711460fb";
+    private static final String REPRESENTATIONS = "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0";
+    private static final String LINEAR_VALUES = "e09072f9-67d9-412c-b872-24ecbf329232";
+    private static final String COST_COMPARISON = "4553367f-6265-511b-8632-46d99109e69b";
+    private static final String COUNTING = "3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6";
+    private static final String SIMULATION = "e55edcb9-2184-4a24-890e-70cc91028990";
+    private static final String SENSOR_TASK = "e5055665-89ae-5be6-8fc7-42a9e991d63d";
 
     enum Path {
         A_TANGENT(MATH, "b42bdfcc-3db7-5697-8b3e-69e50962ca86", "b1dcc191-d046-50de-984a-ee5c17157628"),
@@ -122,50 +130,73 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
         }
     }
 
-    static Stream<Arguments> placements() {
-        return Stream.of("DE-BW", "DE-TH", "DE-MV", "DE-ST").flatMap(land ->
-                Stream.of(false, true).map(auto -> Arguments.of(land, auto)));
+    private record Placement(String label, String land, String stage, String subject, String first, String next,
+                             boolean preparation, String beforeGoal) {
+        @Override public String toString() { return label + " " + land + " " + stage; }
     }
 
-    @ParameterizedTest(name = "{0}, Sek I, AutoPilot {1}")
+    static Stream<Arguments> placements() {
+        return Stream.of(
+                new Placement("Tables", "DE-BW", "SekI", MATH, TABLE, TABLE_TASK, true, null),
+                new Placement("Tables", "DE-TH", "SekI", MATH, TABLE, TABLE_TASK, true, null),
+                new Placement("Mass", "DE-MV", "SekI", PHYSICS, UNITS, MASS, false, null),
+                new Placement("Mass", "DE-ST", "SekI", PHYSICS, UNITS, MASS, false, null),
+                new Placement("Conductor", "DE-SN", "SekII", PHYSICS, CURRENT, CONDUCTOR_FORCE, false, CONDUCTOR_FORCE),
+                new Placement("J8", "DE-BE", "SekI", MATH, REPRESENTATIONS, COST_COMPARISON, true, LINEAR_VALUES),
+                new Placement("J10", "DE-BE", "SekI", MATH, COUNTING, SENSOR_TASK, true, SIMULATION))
+                .flatMap(p -> Stream.of(false, true).map(auto -> Arguments.of(p, auto)));
+    }
+
+    @ParameterizedTest(name = "{0}, AutoPilot {1}")
     @MethodSource("placements")
-    void resumeAtReorderedPlacementWithoutChangingTheCourseRole(String land, boolean autoPilot) throws Exception {
-        boolean tables = land.equals("DE-BW") || land.equals("DE-TH");
-        String subject = tables ? MATH : PHYSICS;
-        String first = tables ? TABLE : UNITS;
-        String next = tables ? TABLE_TASK : MASS;
-        configureSubjectTestCurriculum(null, "SekI", "GK", land, subject);
+    void resumeAtReorderedPlacementWithoutChangingTheCourseRole(
+            Placement placement, boolean autoPilot) throws Exception {
+        String subject = placement.subject();
+        String first = placement.first();
+        String next = placement.next();
+        configureSubjectTestCurriculum(null, placement.stage(), "GK", placement.land(), subject);
+        if (placement.beforeGoal() != null) {
+            // Check the actual course order separately. An earlier place alone does not block the other goal.
+            var view = compositionViews.findLearnerScopeView(subject, Map.of("schoolForm", "Gymnasium",
+                    "jurisdiction", placement.land(), "stage", placement.stage(), "courseProfile", "GK"));
+            JsonNode tree = mapper.valueToTree(view);
+            assertThat(tree.required("rootNodes").findValuesAsText("goalId")).as(placement.label())
+                    .containsSubsequence(first, placement.beforeGoal());
+        }
         transactions.executeWithoutResult(ignored -> {
             var scope = learners.getLearnerLandscapeClosure(learnerId, ROOT, "de").stream()
                     .filter(row -> subject.equals(row.getLandscapeId()))
                     .findFirst().orElseThrow().getPersonalCurriculumProjection();
             assertThat(scope.targetGoalIds()).contains(first, next);
             assertThat(scope.seedAtomicGoalIds()).contains(next);
-            if (tables) {
-                assertThat(scope.seedAtomicGoalIds()).doesNotContain(TABLE);
-                assertThat(scope.requiredByPaths()).containsKey(TABLE);
+            if (placement.preparation()) {
+                assertThat(scope.seedAtomicGoalIds()).doesNotContain(first);
+                assertThat(scope.requiredByPaths()).containsKey(first);
             } else {
-                assertThat(scope.seedAtomicGoalIds()).contains(UNITS);
+                assertThat(scope.seedAtomicGoalIds()).contains(first);
             }
             var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
             var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(graph);
             var prior = new LinkedHashSet<>(prerequisites.transitivePrerequisites(next));
-            assertThat(prior.remove(first)).as("only the table is a hard prerequisite").isEqualTo(tables);
+            assertThat(prior.remove(first)).as("prerequisite role in %s", placement)
+                    .isEqualTo(placement.preparation());
             prior.addAll(prerequisites.transitivePrerequisites(first));
             assertThat(prior).doesNotContain(first, next);
             seedFocus(prior, first, next, autoPilot);
         });
 
         var stored = recordedGoals();
+        assertThat(stored).doesNotContain(first, next);
         JsonNode offer = newSession();
-        if (tables) assertThat(ids(offer, false)).contains(TABLE).doesNotContain(TABLE_TASK);
-        else assertThat(ids(offer, false)).contains(UNITS, MASS);
+        if (placement.preparation()) assertThat(ids(offer, false)).contains(first).doesNotContain(next);
+        else assertThat(ids(offer, false)).contains(first, next);
         var marked = ids(offer, true);
         assertThat(marked).hasSize(autoPilot ? 1 : 0);
         String selected = autoPilot ? marked.getFirst() : first;
         assertThat(selected).isIn(first, next);
         String remaining = selected.equals(first) ? next : first;
         var started = writeGoal(offer, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, selected);
+        assertThat(active(started)).isEqualTo(selected);
         var resumed = newSession();
         assertThat(active(resumed)).isEqualTo(selected);
         assertThat(resumed.required("stateVersion")).isEqualTo(started.required("stateVersion"));
@@ -178,7 +209,16 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
         assertThat(active(after)).isEqualTo(remaining);
         assertThat(recordedGoals()).containsAll(stored).contains(selected).doesNotContain(remaining)
                 .hasSize(stored.size() + 1);
-        if (tables) assertThat(after.at("/activeGoal/examData/task").asText()).isNotBlank();
+        if (placement.preparation()) assertThat(after.at("/activeGoal/examData/task").asText()).isNotBlank();
+        if (placement.beforeGoal() != null) {
+            var continued = newSession();
+            assertThat(active(continued)).isEqualTo(remaining);
+            assertThat(continued.required("stateVersion")).isEqualTo(after.required("stateVersion"));
+            assertThat(recordedGoals()).containsAll(stored).contains(selected).doesNotContain(remaining)
+                    .hasSize(stored.size() + 1);
+            if (placement.preparation()) assertThat(continued.at("/activeGoal/examData/task").asText())
+                    .isEqualTo(after.at("/activeGoal/examData/task").asText());
+        }
     }
 
     @Test

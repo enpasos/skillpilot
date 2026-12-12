@@ -23,8 +23,11 @@ const physicsReview = process.argv.includes('--physics')
 const methodReview = process.argv.includes('--methods')
 const tableReview = process.argv.includes('--tables')
 const representationReview = process.argv.includes('--representations')
-assert([physicsReview, methodReview, tableReview, representationReview].filter(Boolean).length <= 1, 'Choose one successor')
-const base = representationReview ? 'c5277b0affc91b25e27fbe5e0e8fcf5be4c12cda'
+const conductorReview = process.argv.includes('--conductor')
+assert([physicsReview, methodReview, tableReview, representationReview, conductorReview]
+  .filter(Boolean).length <= 1, 'Choose one successor')
+const base = conductorReview ? 'a9439a9179bc7200043dd5bece05bbf3a358932f'
+  : representationReview ? 'c5277b0affc91b25e27fbe5e0e8fcf5be4c12cda'
   : tableReview ? 'ba6b91cc1323b2b5b00d754529359996bf137b6b'
   : methodReview ? '51229f13c94ccc1dacbef2dcc83f9bbe276c1eb4'
   : physicsReview ? 'ca3badd058df2a28ea74535452200e040579bd35' : '41a45e62d4375fe82818c45022243db93ada520c'
@@ -183,7 +186,8 @@ const result = {
   ...(representationReview ? { removals: diff.map(row => ({
     view: row.view, preparations: row.removed.map(([, , , edges]) => edges[0].requiredGoalId),
   })) } : tableReview ? { removedIn: diff.map(row => row.view) } : { diff }),
-  ...(physicsReview || methodReview || tableReview || representationReview ? { arrowGroups: groupArrows() } : {}),
+  ...(physicsReview || methodReview || tableReview || representationReview || conductorReview
+    ? { arrowGroups: groupArrows() } : {}),
 }
 const priorEvidence = new URL('./boards.actual.json', import.meta.url)
 if (physicsReview) assert.deepEqual(result.before, JSON.parse(readFileSync(priorEvidence, 'utf8')).after)
@@ -235,8 +239,15 @@ if (representationReview) {
     return [names.filter(name => !name.includes('|')).length, names.length]
   }), [[10, 26], [12, 32]])
 }
-const evidence = representationReview
-  ? new URL('../math-physics-learning-flow-20261212-representations-v1/boards.actual.json', import.meta.url)
+const representationEvidence = new URL('../math-physics-learning-flow-20261212-representations-v1/boards.actual.json', import.meta.url)
+if (conductorReview) {
+  assert.deepEqual(result.before, JSON.parse(readFileSync(representationEvidence, 'utf8')).after)
+  // The earlier section is guidance. Neither goal gains a prerequisite.
+  assert.deepEqual(after, before, 'C14 must preserve all boards, arrows and diagnostics')
+}
+const evidence = conductorReview
+  ? new URL('../math-physics-learning-flow-20261212-current-force-v1/boards.actual.json', import.meta.url)
+  : representationReview ? representationEvidence
   : tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
 if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(result, null, 2) + '\n')
 else assert.deepEqual(result, JSON.parse(readFileSync(evidence, 'utf8')))
