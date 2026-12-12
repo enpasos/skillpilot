@@ -19,4 +19,10 @@ Der [Paketvertrag](../../../../../../contracts/memory-deck/v2/README.md#packages
 
 Der [Vergleich der Karten im Paket](../../../../../../app/scripts/testPackageCardSelection.ts) läuft in der regulären [Paketprüfung der CI](../../../../../../.github/workflows/ci.yml) nach dem Modellbau und zusätzlich im vollständigen Paketlauf. In der lokalen Gegenprobe stimmten Auswahl und Ursprünge aller 140 Sprachfassungen überein. 29 Backendfälle prüften unter anderem Freigaberegeln, gespeicherte Kartendaten und den Aufruf der Einheitsprüfung in einer Physiksitzung. Eine unabhängige KI-Prüfung deckte die ursprüngliche Abweichung im Auswahlfilter der App auf. Beim erneuten Vergleich über 69 Deckdateien stimmte die Auswahl auch für einzeln abgefragte Zielverweise überein.
 
-Diese Vergleiche betreffen die Freigabe und Auswahl im lokalen Modell. Ein bereits ausgeliefertes Archiv ändert sich dadurch nicht. Der Test ersetzt weder eine Erprobung mit Lernenden noch die Prüfung der Rechte zur Weitergabe.
+## Gegenprobe mit dem installierten Paket
+
+Der lokale vollständige Paketlauf prüfte zwei übereinstimmende Modellbauten und das daraus erzeugte Mathematikarchiv (SHA-256 `ad36f4a97d8c40ede2c6ab48d6947cafd6077b2c416bb17876c35f768e32a5ee`). Der Kartenleser prüfte alle 288 Kombinationen aus einer Karte und einer Teilmenge ihrer Ursprünge. Die zwölf Deckdateien der ZIP stimmten mit beiden Modellen überein.
+
+Der [Test einer Sitzung](../../../../../../scripts/package_consumer_smoke_http.py) verwendet nur das installierte Archiv. Die Lernperson kann das Deck vor dem Einstieg und direkt danach auch per Kennung nicht öffnen (HTTP 409). Erst wenn sie das Ziel zu Verschiebungen erreicht hat, erhält sie genau die Frage `math_seki_displacement_composition`. Eine zu frühe Freigabe und ein zu früher Start per Kennung lassen die Prüfung scheitern.
+
+Alle 15 Prüfungen des Paketbetriebs bestanden. Die abschließende Bewertung hält die Weitergabe bis zur Rechteprüfung gesperrt (`REDISTRIBUTION_REVIEW_REQUIRED`). Diese Messung gilt für das genannte lokale Archiv. Bereits ausgelieferte Archive bleiben unverändert. Eine Erprobung mit Lernenden steht aus.
