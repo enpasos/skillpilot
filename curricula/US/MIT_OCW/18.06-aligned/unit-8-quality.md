@@ -1,5 +1,7 @@
 # U8 quality card · Least squares, orthogonal matrices and Gram–Schmidt
 
+> Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
+
 | Question | State on 30 November 2026 |
 |---|---|
 | What is the source? | Lecture 15 from 41:59, where it turns to fitting a line by least squares; Lecture 16 from 08:30, without its proof from 35:54 that independent columns make $A^{\mathrm T}A$ invertible, which U7 links; and Lecture 17. The statement of the least squares problem at the end of Lecture 14 (34:12–39:18) is linked from the goal on least squares. The course calendar names session 16 "Least squares approximations" with the reading 4.3 and session 17 "Gram-Schmidt and $A = QR$" with the reading 4.4; Problem Set 6 holds Sections 4.3 and 4.4, and Exam 2 covers them. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and task uses SkillPilot's own vectors, matrices and data points. |

@@ -23,6 +23,14 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 12. Dezember 2026, 12:02 MEZ – Hochschulkurs Lineare Algebra
+
+[PR #467](https://github.com/enpasos/skillpilot/pull/467) prüft den eigenständigen Kurs als Referenz für Lernziele, Voraussetzungen und Prüfungen. K1–K13 und F1–F7 erhalten dadurch 0 weitere Abschlüsse und es kommen 0 reale Stufenpläne hinzu. Im Hochschulkurs besitzen die 21 Einheiten jetzt alle 190 Atome. Die 21 Kartenansichten zeigten vorher 205 Pfeile, darunter 0 rückwärts gerichtete. Jetzt sind es 206 und weiterhin 0 rückwärts gerichtete.
+
+**Kontrollstellen.** In U14 prüft Aufgabe 1 die Darstellungsmatrix und den Basiswechsel. Aufgabe 2 prüft die eigenständig lernbare Signalkompression und die Pseudoinverse. Ohne Kompression sind höchstens 13 der nötigen 17 Punkte erreichbar. In U5 kann man die reduzierte Zeilenstufenform vor der Blockmultiplikation lernen. In U6b gilt die Summe zweier entgegengesetzter Rang-eins-Matrizen als korrektes Gegenbeispiel zur Abgeschlossenheit.
+
+**Nachweise und Lieferstand.** Die fachliche KI-Gegenprüfung umfasste Aufgaben, Lösungen und Bewertungsbeispiele. Alle 36 Aufgaben legen den halben Punkt für einen kleinen Fehler bei richtigem Ansatz als Obergrenze fest. 45 Backend-Tests bestanden. Die Lernbücher mit 323 deutschen und 299 englischen A4-Seiten bestanden die PDF-Prüfung einschließlich Seitenzielen und Links. Graph, Formelsatz und Kartenlayout sind lokal geprüft. Der PR ist zur Prüfung offen. Die didaktische Abnahme dieser Fassung und der Durchlauf mit Lernenden stehen aus. [Kursbefund](https://github.com/enpasos/skillpilot/blob/feat/lineare-algebra-qualitaet/curricula/US/MIT_OCW/18.06-aligned/course-quality.md) · [Bewertungsfälle](https://github.com/enpasos/skillpilot/blob/feat/lineare-algebra-qualitaet/curricula/US/MIT_OCW/18.06-aligned/scoring-review-2026-12-12.md)
+
 ## 12. Dezember 2026, 08:54 MEZ – Darstellungen vor der Anwendung und Stromstärke vor der Leiterkraft
 
 [PR #465](https://github.com/enpasos/skillpilot/pull/465) verschiebt 22 Vorbereitungen in 15 Mathematiksichten sowie die Stromstärke in sechs Physiksichten. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 abgeschlossenen Arbeiten hinzu. 0 weitere reale Stufenpläne sind aktiviert.

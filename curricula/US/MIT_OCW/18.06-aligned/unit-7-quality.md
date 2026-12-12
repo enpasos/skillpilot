@@ -1,5 +1,7 @@
 # U7 quality card · Orthogonality and projections
 
+> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+
 | Question | State on 30 November 2026 |
 |---|---|
 | What is the source? | Lecture 14 of 18.06 (Spring 2010) and Lecture 15 up to 41:58, where the lecture turns to fitting a line by least squares, which belongs to U8. Two passages of Lecture 16 belong here too: its opening recap of the projection matrix up to 08:30, and its proof from 35:54 that independent columns make $A^{\mathrm T}A$ invertible, which completes what Lecture 14 states. The closing question of Lecture 13 from 44:00, which the Part I review left out because it leads into orthogonality, is linked from the goal on the four subspaces. The course calendar names session 14 "Orthogonality" with the reading 4.1 and session 15 "Projections and subspaces" with the reading 4.2; Problem Set 5 holds Sections 4.1 and 4.2, and Exam 2 covers them. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and task uses SkillPilot's own vectors and matrices. |

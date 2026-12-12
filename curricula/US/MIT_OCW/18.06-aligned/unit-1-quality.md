@@ -1,5 +1,7 @@
 # U1 quality card · Linear systems by geometry and elimination
 
+> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+
 | Question | State on 27 November 2026 |
 |---|---|
 | What is the source? | The lecture map gives caption intervals and starting links for the passages used, plus separate entries for SkillPilot’s own activities. Learners use Strang’s examples in the lessons and different numbers in the tasks. [Lecture map](lecture-map.md) |
