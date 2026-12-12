@@ -1,0 +1,115 @@
+package com.skillpilot.backend.connectors.claude.v1.mcp;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.skillpilot.backend.completion.CompletionProfileCompiler;
+import com.skillpilot.backend.domain.Learner;
+import com.skillpilot.backend.domain.Mastery;
+import com.skillpilot.backend.domain.PlannedGoal;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.springframework.test.context.TestPropertySource;
+
+/** The original blocks and destination selections come from the backend at bf966ea812. */
+@TestPropertySource(properties = "spring.jpa.show-sql=false")
+class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
+    private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+    private static final String CURRENT = "bbee4c52-4e95-5529-990f-706aa99316a3";
+    private static final String CURRENT_TASK = "28884133-b448-5eb2-a589-8907a78d7687";
+    private static final String CHARGE = "dc7dd287-6eac-574d-818d-65cfb23a2d94";
+    private static final String FORCE = "c6355a22-24cf-5d8b-88af-ea11711460fb";
+
+    @Override
+    @BeforeEach
+    void launchSupportedProfileSession() {
+        var learner = new Learner();
+        learnerId = "placement-plan-" + UUID.randomUUID();
+        learner.setSkillpilotId(learnerId);
+        learner.setSelectedCurriculum(ROOT);
+        learner.setLearningStrategy("SEQUENTIAL");
+        learner.setStrictMode(true);
+        learnerRepository.saveAndFlush(learner);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"SekII,GK", "SekII,LK", "CrossStage,GK", "CrossStage,LK", "SekII,GK+LK", "CrossStage,GK+LK"})
+    void saxonyKeepsTheOldPlanAndResumesCurrentUnderItsOwnFocus(String stage, String course) throws Exception {
+        configureSubjectTestCurriculum(null, stage, course, "DE-SN", PHYSICS);
+        var capture = capture("sn-physics", stage + "-" + course);
+        // Learning about force first was and remains valid.
+        masteryRepository.saveAndFlush(new Mastery(learnerRepository.findById(learnerId).orElseThrow(), FORCE, 1.0));
+        var block = replayHistoricalHessianBlock(PHYSICS, capture, CURRENT);
+        assertThat(learners.getPlannedGoals(learnerId)).containsExactlyElementsOf(block.focusGoalIds());
+        var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+        assertThat(new CompletionProfileCompiler().normalizePrerequisites(graph).transitivePrerequisites(FORCE))
+                .doesNotContain(CURRENT);
+
+        // The task follows current. In the combined stages charge keeps its place in year 6.
+        var moved = stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE) : Set.of(CURRENT, CURRENT_TASK);
+        assertNewSelections(PHYSICS, capture, moved);
+
+        var today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        var next = offerHistoricalHessianGoal(PHYSICS, block, CURRENT,
+                HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        assertThat(next).isEqualTo(CURRENT);
+        assertHistoricalPlanProgress(PHYSICS, block, CURRENT, Set.of(), today);
+        assertHistoricalHessianResume(next, today);
+        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(CURRENT);
+        var plan = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(plan.stale()).isFalse();
+        assertThat(plan.blocks()).containsExactly(block);
+        assertThat(learners.getMastery(learnerId)).containsEntry(FORCE, 1.0).doesNotContainKey(CURRENT);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"J8,f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0", "J10,3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6"})
+    void berlinKeepsAPassedPreparationInTheOldAssessmentSectionPlan(String year, String preparation) throws Exception {
+        configureSubjectTestCurriculum(null, "SekI", "GK", "DE-BE", MATH);
+        var capture = capture("be-math", "SekI-" + year);
+        masteryRepository.saveAndFlush(new Mastery(learnerRepository.findById(learnerId).orElseThrow(), preparation, 1.0));
+        // Seed the database row with another goal: a new block must have at least one open goal.
+        String open = capture.required("block").required("atomicGoalIds").get(0).asText();
+        assertThat(open).isNotEqualTo(preparation);
+        var block = replayHistoricalHessianBlock(MATH, capture, open);
+        assertThat(learners.getPlannedGoals(learnerId)).containsExactlyElementsOf(block.focusGoalIds());
+        assertThat(learners.getMastery(learnerId)).containsEntry(preparation, 1.0);
+        assertNewSelections(MATH, capture, Set.of(preparation));
+
+        var plan = learningPlans.getPlan(learnerId, MATH, block.startDate());
+        assertThat(plan.stale()).isFalse();
+        assertThat(plan.blocks()).containsExactly(block);
+        assertThat(plan.learningScope().goalIds()).containsExactlyInAnyOrderElementsOf(block.atomicGoalIds());
+        assertThat(plan.learningScope().achievedGoalCount()).isEqualTo(1);
+        if (plan.nextEligibleGoal() != null) assertThat(plan.nextEligibleGoal().goalId()).isNotEqualTo(preparation);
+    }
+
+    private JsonNode capture(String subject, String key) throws Exception {
+        try (var input = getClass().getResourceAsStream("/fixtures/" + subject + "-before-placement-20261212.json")) {
+            assertThat(input).isNotNull();
+            return mapper.readTree(input).required("cases").required(key);
+        }
+    }
+
+    private void assertNewSelections(String subject, JsonNode capture, Set<String> moved) throws Exception {
+        var block = capture.required("block");
+        var former = new LinkedHashSet<>(List.of(mapper.treeToValue(block.required("atomicGoalIds"), String[].class)));
+        var destination = new LinkedHashSet<>(List.of(mapper.treeToValue(capture.required("destinationIds"), String[].class)));
+        assertThat(former).containsAll(moved);
+        assertThat(destination).doesNotContainAnyElementsOf(moved);
+        former.removeAll(moved);
+        destination.addAll(moved);
+        assertThat(learners.resolveLearningPlanGoalIds(learnerId, subject, List.of(block.required("goalId").asText())))
+                .containsExactlyInAnyOrderElementsOf(former);
+        assertThat(learners.resolveLearningPlanGoalIds(learnerId, subject, List.of(capture.required("destination").asText())))
+                .containsExactlyInAnyOrderElementsOf(destination);
+    }
+}
