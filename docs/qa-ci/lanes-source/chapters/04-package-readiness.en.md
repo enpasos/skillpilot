@@ -2,11 +2,11 @@
 
 This gate answers a narrower, stronger question than legacy subject-export validation: can an artifact honestly claim the self-contained `full-standalone-v1` runtime profile? Reproducible subject ZIPs remain valuable handoff and roundtrip artifacts, yet do not prove standalone execution from the ZIP alone and therefore receive `not-ready-legacy` (`standaloneProfileReady: false`).
 
-**Contract versions:** The required JSON model wrapper currently selects the unpublished common 1.3 candidate (`full-standalone-v1.3`); its readiness policy and report schema require explicit `--contracts-dir contracts/curriculum-package/v1.3`. The general status rules below remain unchanged. The retained 1.0 lane and historical DPK receipts establish only their bound artifacts, not a new 1.3 acceptance.
+**Active package format.** The JSON model run checks the unpublished `full-standalone-v1.5` candidate. The option `--contracts-dir contracts/curriculum-package/v1.5` selects its readiness policy and report schema. Historical DPK evidence applies to each original artifact.
 
 ### Status Vocabulary and Exit Codes {#sec:qal-readiness-vocabulary}
 
-The original 1.0 policy lives in `contracts/curriculum-package/v1/profiles/full-standalone-v1.readiness-policy.json`; the current 1.3 candidate uses the separate `contracts/curriculum-package/v1.3/profiles/full-standalone-v1.3.readiness-policy.json`. The evaluator validates its output against the selected report schema:
+The original 1.0 policy lives in `contracts/curriculum-package/v1/profiles/full-standalone-v1.readiness-policy.json`. The current candidate uses `contracts/curriculum-package/v1.5/profiles/full-standalone-v1.5.readiness-policy.json`. The evaluator checks the following fields against the selected report schema.
 
 :::table{cols="3.6cm,1.4cm,X"}
 | Status / condition | Exit | Semantics |

@@ -4,6 +4,8 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 from validate_curriculum_release_model import ValidationError, bind_expected_book_reviews, expected_resource_edition
@@ -29,6 +31,25 @@ class LanguageEditionReaderTests(unittest.TestCase):
             "reviewStatus": self.link["reviewStatusEn"],
             **{field: self.link[field + "En"] for field in ("title", "description", "altText")},
         }
+
+    def test_language_edition_preserves_previous_reviews_and_requires_its_profile(self):
+        root = Path(__file__).resolve().parents[1]
+        directory = root / "curricula/DE/Gymnasium/quality/package-redistribution"
+        for edition, candidate, expected in (
+                ("v1.3-derivative-20261211", "v13", "ledgers are immutable"),
+                ("v1.5", "v15", "ledgers are immutable"),
+                ("v1.5-tangent-20261212", "v13", "requires its exact candidate profile")):
+            with self.subTest(edition=edition):
+                ledger = directory / f"de-gymnasium-mathematik-{edition}.review.json"
+                before = ledger.read_bytes()
+                result = subprocess.run([
+                    sys.executable, "-B", str(root / "scripts/generate_curriculum_package_redistribution_review.py"),
+                    "--generate", f"--runtime-{candidate}-candidate", "--ledger", str(ledger),
+                    "--release-root", str(root / "tmp/nonexistent-edition-fixture"),
+                ], cwd=root, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(expected, result.stderr)
+                self.assertEqual(ledger.read_bytes(), before)
 
     def test_redistribution_review_is_bound_to_the_manifest_runtime(self):
         for version in ("1.3", "1.5"):

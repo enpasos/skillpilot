@@ -2,13 +2,13 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROFILE="contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-release-model-v1.3.profile.json"
-PACKAGE_PROFILE="contracts/curriculum-package/v1.3/profiles/full-standalone-v1.3.profile.json"
-CONTRACTS_DIR="contracts/curriculum-package/v1.3"
-REDISTRIBUTION_LEDGER="curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-derivative-20261211.review.json"
+PROFILE="contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json"
+PACKAGE_PROFILE="contracts/curriculum-package/v1.5/profiles/full-standalone-v1.5.profile.json"
+CONTRACTS_DIR="contracts/curriculum-package/v1.5"
+REDISTRIBUTION_LEDGER="curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-tangent-20261212.review.json"
 OUTPUT_BASE="tmp/curriculum-release-model"
-OUTPUT_A="${OUTPUT_BASE}/mathematik-v1.3-a"
-OUTPUT_B="${OUTPUT_BASE}/mathematik-v1.3-b"
+OUTPUT_A="${OUTPUT_BASE}/mathematik-v1.5-a"
+OUTPUT_B="${OUTPUT_BASE}/mathematik-v1.5-b"
 PACKAGE_OUTPUT="${OUTPUT_BASE}/full-standalone-package"
 PACKAGE_ARCHIVE_ROOT="skillpilot-curriculum-de-gymnasium-mathematik-0.1.0-runtime.1.json"
 PACKAGE_ZIP="${PACKAGE_OUTPUT}/${PACKAGE_ARCHIVE_ROOT}.zip"
@@ -25,7 +25,7 @@ PACKAGE_INSTALL_REPORT="${PACKAGE_OUTPUT}/provision-install.json"
 PACKAGE_VERIFY_REPORT="${PACKAGE_OUTPUT}/provision-verify.json"
 PACKAGE_ACTIVATE_REPORT="${PACKAGE_OUTPUT}/provision-activate.json"
 PACKAGE_STATUS_REPORT="${PACKAGE_OUTPUT}/provision-status.json"
-EXPECTED_CONTENT_DIGEST="sha256:1cf258a1b73d78ea69758b12f11356064287751afad99138c54b2c3010d75826"
+EXPECTED_CONTENT_DIGEST="sha256:e1babd11c367a68ba78b734b31008c6071382b3610ea88133eb2a45af308b431"
 cd "${ROOT_DIR}"
 
 SOURCE_PDF_MODE="${SKILLPILOT_SOURCE_PDF_MODE:-strict}"
@@ -50,12 +50,21 @@ esac
 bash scripts/provision_pinned_fwu_ontology.sh
 
 python3 -B scripts/validate_curriculum_release_model_fixtures.py
+# Keep the predecessor contracts sealed. The current Mathematics rubric
+# includes English step descriptions, which require the 1.5 language edition.
 python3 -B scripts/generate_curriculum_package_v13_contracts.py --check
+python3 -B scripts/generate_curriculum_package_v15_contracts.py --check
+python3 -B scripts/test_package_language_fields.py
+python3 -B scripts/test_curriculum_package_language_editions.py
+python3 -B scripts/test_package_language_reader_v15.py
+python3 -B scripts/test_curriculum_renderer_editions.py
 python3 -B scripts/generate_curriculum_package_v13_readiness.py --check
 node scripts/v1.3/package_consumer_browser_smoke.cjs --self-test
 python3 -B scripts/test_assessment_material_package_v13.py
 python3 -B scripts/test_program_drawing_package_v13.py
 python3 -B scripts/test_package_readiness_v13.py
+python3 -B scripts/validate_curriculum_package_contracts.py --contracts-dir contracts/curriculum-package/v1.3
+python3 -B scripts/validate_full_standalone_curriculum_package.py --self-test --contracts-dir contracts/curriculum-package/v1.3
 python3 -B scripts/validate_curriculum_package_contracts.py --contracts-dir "${CONTRACTS_DIR}"
 python3 -B scripts/validate_full_standalone_curriculum_package.py --self-test --contracts-dir "${CONTRACTS_DIR}"
 python3 -B scripts/test_prerequisite_reduction_semantic_kind.py
@@ -111,11 +120,11 @@ python3 -B scripts/compile_curriculum_release_model.py \
 diff -qr "${OUTPUT_A}" "${OUTPUT_B}"
 
 python3 -B scripts/generate_curriculum_package_redistribution_review.py \
-  --runtime-v13-candidate --ledger "${REDISTRIBUTION_LEDGER}" \
+  --runtime-v15-candidate --ledger "${REDISTRIBUTION_LEDGER}" \
   --check \
   --release-root "${OUTPUT_A}"
 python3 -B scripts/generate_curriculum_package_redistribution_review.py \
-  --runtime-v13-candidate --ledger "${REDISTRIBUTION_LEDGER}" \
+  --runtime-v15-candidate --ledger "${REDISTRIBUTION_LEDGER}" \
   --self-test \
   --release-root "${OUTPUT_A}"
 python3 -B scripts/generate_curriculum_source_verification_review.py \
@@ -151,8 +160,8 @@ npm --prefix app run --silent export:full-standalone-package -- \
   --archive-root "${PACKAGE_ARCHIVE_ROOT}" \
   --supported-skillpilot-software ">=0.1.0 <1.0.0" \
   --zip \
-  --expect-entry-count 1128 \
-  --expect-manifest-file-count 1126 \
+  --expect-entry-count 1131 \
+  --expect-manifest-file-count 1129 \
   --expect-binary-asset-count 869 \
   --expect-content-digest "${EXPECTED_CONTENT_DIGEST}" \
   > "${PACKAGE_BUILD_REPORT}"

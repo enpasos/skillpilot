@@ -19,7 +19,10 @@ import prerequisite_reduction_semantic_kind as bridge
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
 GERMAN_SOURCE = "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_DEUTSCH.de.json"
-PROFILE = ROOT / "contracts/curriculum-package/v1/profiles/de-gymnasium-mathematik-release-model-v1.profile.json"
+# The live Mathematics catalogue carries English rubric steps. Test the
+# fingerprint guard with a profile that can reach it. Older formats fail first
+# on the language fields, as tested in test_package_language_fields.py.
+PROFILE = ROOT / "contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json"
 Q = "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01"
 CURRENT = "sha256:" + "a" * 64
 BASELINE = "sha256:" + "b" * 64
