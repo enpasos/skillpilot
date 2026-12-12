@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "lane": "B",
+  "reviewer": "Codex independent assessment review agent (not the renderer author)",
+  "reviewedAt": "2026-12-12",
+  "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "assetPath": "curricula/US/MIT_OCW/18.06-aligned/static/assets/goal-visualizations/mit-1806/u14-signal-compression.png",
+  "assetSha256": "sha256:a356f535c402b2cfeb890f92b4aa85c79088a3091daa9fd505f4513c258c618f",
+  "renderingTool": "Python / NumPy / Matplotlib / Agg",
+  "renderingSource": "curricula/US/MIT_OCW/18.06-aligned/render_u14_compression.py",
+  "renderingSourceSha256": "sha256:0d2063b337ffe30f92cad1e2a205b2539985cd89c055fb24527ad9760b17ee2a",
+  "imageDimensions": [
+    1440,
+    880
+  ],
+  "reviewedDisplayWidths": [
+    1440,
+    360
+  ],
+  "decision": "accepted",
+  "checks": [
+    {
+      "id": "worked-example-algebra",
+      "result": "pass",
+      "notes": "Checked against the original U14 transformation-matrix worked example: x=(12,10,9,5), w1=(1,1,1,1), w2=(3,1,-1,-3). The retained pieces are 9w1=(9,9,9,9) and (11/10)w2=(3.3,1.1,-1.1,-3.3), summing to xhat=(12.3,10.1,7.9,5.7). The residual=(-0.3,-0.1,1.1,-0.7) has squared norm 0.09+0.01+1.21+0.49=1.8=9/5. These are precisely the plotted four values and the two displayed mathematical statements."
+    },
+    {
+      "id": "representation",
+      "result": "pass",
+      "notes": "Viewed the exact full-size PNG. The horizontal axis labels the discrete sample index i=1,2,3,4; teal circles show x_i and rust dashed crosses show xhat_i. The nonuniform original samples and the straight reconstruction are distinguished by markers and line style as well as color. The formula labels a sum of two retained basis pieces; it does not pretend the two plotted curves are those pieces separately. No wrong point, clipping or overlapping formula found."
+    },
+    {
+      "id": "notation-and-mobile-legibility",
+      "result": "pass",
+      "notes": "Also viewed an actual 360 by 220 Lanczos preview of these bytes. Reconstruction formula, residual norm, legend, sample positions and both marker types remain readable. Tick numerals are small at this width but distinguishable. At sample 2 the markers lie close, consistent with the true difference of 0.1; the different marker styles preserve the distinction."
+    },
+    {
+      "id": "provenance-and-limits",
+      "result": "pass",
+      "notes": "Original deterministic plotting source uses the course own four-sample worked example. This review inspected the rendered bytes and checked their mathematics; it does not assert a learner trial, human approval or any unviewed application layout. Final goal metadata and alt text are handled separately by the coordinator."
+    }
+  ],
+  "scope": "Exact PNG bytes and source checksum only; independent AI review, not human acceptance or release approval."
+}

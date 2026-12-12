@@ -72,12 +72,14 @@ if (!renderFormulas('Use $$\\begin{aligned} x &= 1 \\end{aligned}$$ here.').prob
 let courses = 0, inline = 0, display = 0
 const problems: string[] = []
 for (const path of jsonFiles(curricula).sort()) {
-  let document: { learningUnitCoverage?: string; goals?: { extendedData?: { vocabularySource?: unknown } }[] }
+  let document: { learningUnitCoverage?: string; goals?: { extendedData?: { vocabularySource?: unknown; vocabularySourceEn?: unknown } }[] }
   try { document = JSON.parse(readFileSync(path, 'utf8')) } catch { continue }
   if (document?.learningUnitCoverage !== 'complete') continue
   courses++
-  const decks = (document.goals ?? []).flatMap(goal => typeof goal.extendedData?.vocabularySource === 'string'
-    ? [join(dirname(path), basename(goal.extendedData.vocabularySource))] : [])
+  const decks = new Set((document.goals ?? []).flatMap(({ extendedData }) =>
+    [extendedData?.vocabularySource, extendedData?.vocabularySourceEn]
+      .filter((source): source is string => typeof source === 'string')
+      .map(source => join(dirname(path), basename(source)))))
   // Markdown documents beside the course (lecture map, quality card, README) are read as a whole.
   const markdown = [...new Set([dirname(path), dirname(dirname(path))])].flatMap(directory => readdirSync(directory)
     .filter(name => name.endsWith('.md')).map(name => join(directory, name)))

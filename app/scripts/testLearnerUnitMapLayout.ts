@@ -220,8 +220,13 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
       if (childUnits.length) singles.push(single)
     }
   }
-  // 178 arrows until 1 December 2026; since 2 December the opening's arrows on the 17 boards without child units add 27.
-  assert.equal(arrows, 205, 'the 21 boards of the course draw 205 arrows')
+  // The separate U14 compression goal adds a second entry path on that board.
+  assert.equal(arrows, 206, 'the 21 boards of the course draw 206 arrows')
+  const compression = clusterOf('u14-signal-compression')
+  const compressionTask = clusterOf('u14-closing-task-compression-pseudoinverse')
+  const u14 = getLearningScopeRelations(course, boardOf('u14'))
+  assert.deepEqual(u14.filter(edge => edge.source === compression).map(edge => edge.target), [compressionTask],
+    'compression leads to the assessment that asks the learner to reconstruct a signal')
   assert.deepEqual(singles, [8, 8, 20, 20, 14, 14, 16, 16], 'sides with a single arrow on the course board and the three part boards')
   // The Product Owner's case on the board of Part II: one arrow leaves "Determinants", to the next unit. The goal
   // "Measure areas and volumes", which needs goals of U8 and U9 only, hangs on the last unit U10 as a closing goal.

@@ -1,5 +1,7 @@
 # U12 quality card · Symmetric and positive definite matrices
 
+> Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
+
 | Question | State on 30 November 2026 |
 |---|---|
 | What is the source? | Lectures 25 and 27 of 18.06 (Spring 2010), complete, and Lecture 28 up to the cue at 11:14.710, where the sentence that closes the positive definite matrices ends and the lecture turns to similar matrices; that part belongs to U13. Lecture 26 (complex matrices and the fast Fourier transform) belongs to the Fourier unit. The course calendar names sessions 27 and 28 "Symmetric matrices" and "Positive definite matrices" with the readings 6.4 and 6.5; Problem Set 8 holds Section 6.4 and Problem Set 9 Section 6.5, Exam 3, Problem 2 asks about positive definite matrices, and final exam Problem 6 about $A^{\mathrm T}A$. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and task uses SkillPilot's own matrices, vectors and quadratic forms. |

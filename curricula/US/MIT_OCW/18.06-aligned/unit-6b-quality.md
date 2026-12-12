@@ -1,5 +1,7 @@
 # U6b quality card · Matrix spaces, rank one, graphs and networks
 
+> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+
 | Question | State on 29 November 2026 |
 |---|---|
 | What is the source? | Lecture 10 of 18.06 (Spring 2010) from 42:33, where the lecture turns to the matrix spaces, and Lectures 11 and 12. The course calendar names session 13 "Graphs and networks" with the reading 8.2; the matrix spaces and the matrices of rank one of Lectures 10 and 11 have no session of their own. The small world graphs at the end of Lecture 11 are a narrative; the opening points to them and no goal asks about them. The differential equation of Lecture 11 (14:37) needs calculus and is named in the goal on matrix spaces without a goal of its own. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and task uses SkillPilot's own matrices and graphs. |
