@@ -282,7 +282,8 @@ function render() {
       <td>${snapshot.chat}</td><td>${snapshot.physicsReview.tests}</td><td>${snapshot.planTests ?? '–'}</td></tr>`).join('')}</tbody></table>`
   function revisionInfo(review) {
     const names = {'8a1d4093':'Planetenbahnen','2c195204':'Farben','2c3f9ee1':'Quantenphysik','3791c574':'Modellrechnung','d9d0fc38':'Leiterkraft',
-      '1659e056':'Pendel','82feb329':'Induktion','7e2017d0':'Optik','11c964ff':'Motor und Transformator'}
+      '1659e056':'Pendel','82feb329':'Induktion','7e2017d0':'Optik','11c964ff':'Motor und Transformator',
+      'e1abfda1':'Beugung am Einzelspalt'}
     const topics = review.tasks.map(id => names[id] || id).join(', ')
     return (topics ? `<p>Physik · ${review.tasks.length} überarbeitete Prüfungen mit passendem Nachweis (${topics}).</p>` : '') +
       (review.placements.length ? `<p>In ${review.placements.length} Kursansichten stehen die Maßeinheiten jetzt direkt vor dem Messen der Masse. Die Wirkung auf die Lernkarte zeigt Phase 3.</p>` : '') +

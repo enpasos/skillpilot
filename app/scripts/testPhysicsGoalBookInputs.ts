@@ -2855,10 +2855,11 @@ rawLandscape.goals.forEach((goal) => {
   }
 })
 assert.deepEqual(foreignContainsEdges, [], 'Physics canonical contains must remain subject-internal')
-// The Bell goal uses relative frequencies to interpret paired measurements, adding one
-// Mathematics requirement to the 168 cross-subject edges after #428.
-assert.equal(foreignRequiresEdges.length, 169)
+// Single-slit diffraction uses radian angles. Its scalar superposition model
+// drops both spatial vector prerequisites from the 169 edges after the Bell task.
+assert.equal(foreignRequiresEdges.length, 167)
 for (const [ownerId, required] of [
+  ['f6a3a602-1e45-5018-b0ff-3d49933cf634', ['c8818eae-0c4d-4fa1-9085-04a9c95a668b']],
   ['b9fcbad4-a855-54b7-8017-4caac1e2ffb7', ['91571d3f-3651-4477-ba21-320fc4077453']],
   [FORCE_BALANCE_GOAL_ID, ['4b67bed9-06da-40b2-a306-24e9e7dfd390']],
   ['6affc2ea-ecd2-4fcd-8877-3ffa15b0425b', ['a6469c01-6ca3-5eb2-a82c-94f3d0560b32']],

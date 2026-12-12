@@ -1329,6 +1329,18 @@ class LearningFlow(unittest.TestCase):
         self.blobs["pr:" + path] += b" "
         self.assertIsNone(self.measure()["preview"])  # No remaining difference to main.
 
+    def test_single_slit_counts_only_with_the_matching_task_receipt(self):
+        self.plan.update(physicsReview="revised", singleSlit="slit")
+        path = "slit/tasks/task-correction.successor.actual.json"
+        binding = dict(self.binding, successorRecord={**self.binding["successorRecord"], "path": path})
+        self.blobs["pr:" + path] = self.receipt
+        self.blobs["pr:" + flow.W1] = json.dumps({"successors": [binding]}).encode()
+        review = self.measure()["preview"]["physicsReview"]
+        self.assertEqual(review["sources"], {"singleSlit": [self.goal[:8]]})
+        self.assertEqual(review["tasks"], [self.goal[:8]])
+        self.blobs["pr:" + path] += b" "
+        self.assertIsNone(self.measure()["preview"])
+
     def test_physics_review_binds_the_revision_and_its_test_plan_separately(self):
         self.plan["physicsReview"] = "revised"
         name = "revised/tasks/task-correction.successor.actual.json"

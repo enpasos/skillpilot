@@ -451,7 +451,7 @@ def physics_review(plan, read, physics, views):
     frozen = dict(json.loads(read(FROZEN) or b"{}").get("scoredPhysicsPayloads", []))
     registry = json.loads(read(W1) or b"{}")
     sources = {}
-    for step in ("physicsReview", "methods", "conductor", "pilotExams"):
+    for step in ("physicsReview", "methods", "conductor", "pilotExams", "singleSlit"):
         if plan.get(step):
             path = f"{plan[step]}/tasks/task-correction.successor.actual.json"
             ids = check_physics(read(path), path, registry, physics, frozen)

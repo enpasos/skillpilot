@@ -71,6 +71,8 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
             + "math-physics-learning-flow-20261212-conductor-v1/tasks/catalog-delta.actual.json");
     private static final Path PILOT_TASKS = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
             + "math-physics-learning-flow-20261212-pilot-exams-v1/tasks/catalog-delta.actual.json");
+    private static final Path SINGLE_SLIT_TASK = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
+            + "math-physics-single-slit-232-20261212-v1/tasks/catalog-delta.actual.json");
     private static final Path MATH_TASKS = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
             + "math-physics-learning-flow-20261212-phase1-v1/math/tasks/catalog-delta.actual.json");
     private static final Path COMPLEX_DELTA = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
@@ -87,6 +89,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         COLOURS("2c195204-2e21-5369-8782-7bf4fc41bf9f", 10, 17, 14, 17),
         MATTER_WAVES("2c3f9ee1-fe78-5583-8eb1-fa6369b95905", 18, 30, 25, 30),
         CONDUCTOR("d9d0fc38-14e7-5a81-8ffc-241e77d06aa8", 10, 12, 10, 12),
+        SINGLE_SLIT("e1abfda1-f1c4-5b32-a6bd-da605698bf73", 6, 10, 8, 10),
         PENDULUM("1659e056-c7ac-553d-b4d6-467cc5688dd1", 18, 30, 25, 30),
         BRAKE("82feb329-c3bc-58ba-a5b0-6ccdf226dbeb", 18, 30, 25, 30),
         FIBRE("7e2017d0-e76e-559c-bace-d5d7809a241f", 18, 30, 25, 30),
@@ -467,6 +470,10 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         }
         // Zero for a core explanation, full marks on all other steps. The upstream
         // grader chooses the marks. The backend must enforce the current threshold.
+        if (exam.id.equals(Exam.SINGLE_SLIT.id)) {
+            reject(exam, evaluation, 6, "not been passed");
+            reject(exam, evaluation, 7, "not been passed");
+        }
         if (exam.id.equals(Exam.PENDULUM.id)) reject(exam, evaluation, 20, "not been passed");
         if (exam.id.equals(Exam.BRAKE.id)) reject(exam, evaluation, 22, "not been passed");
         if (exam.id.equals(Exam.FIBRE.id)) reject(exam, evaluation, 24, "not been passed");
@@ -562,7 +569,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
             case COLOURS -> configureSubjectTestCurriculum(null, "SekI", "GK", "DE-BW", PHYSICS);
             case CONDUCTOR -> configureSubjectTestCurriculum(null, "SekII", "GK", "DE-SN", PHYSICS);
             case TRANSFORMER -> configureSubjectTestCurriculum(null, "SekI", "GK", "DE-BY", PHYSICS);
-            case FIBRE -> configureSubjectTestCurriculum("G9", "SekII", "LK", "DE-HE", PHYSICS);
+            case FIBRE, SINGLE_SLIT -> configureSubjectTestCurriculum("G9", "SekII", "LK", "DE-HE", PHYSICS);
             case PENDULUM, BRAKE, TIME_STEPS -> configureSubjectTestCurriculum("G9", "SekII", "GK", "DE-HE", PHYSICS);
             case GRAVITATION, MATTER_WAVES -> configureSubjectTestCurriculum("G9", "SekII", "LK", "DE-HE", PHYSICS);
         }
@@ -574,6 +581,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
             case COMPLEX -> COMPLEX_DELTA;
             case CONDUCTOR -> CONDUCTOR_TASKS;
             case PENDULUM, BRAKE, FIBRE, TRANSFORMER -> PILOT_TASKS;
+            case SINGLE_SLIT -> SINGLE_SLIT_TASK;
             case TIME_STEPS -> METHODS;
             case GRAVITATION, MATTER_WAVES, COLOURS -> DELTA;
         };
