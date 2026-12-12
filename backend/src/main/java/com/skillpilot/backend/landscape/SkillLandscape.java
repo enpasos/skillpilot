@@ -35,7 +35,18 @@ public class SkillLandscape {
     private List<CompetencyCatalogEntry> competencyCatalog;
     /** Runtime contract 1.2: absent means no claim (partial); "complete" means every atomic goal is owned. */
     private String learningUnitCoverage;
+    /** Authoring evidence is projected only by the first-party curriculum directory. */
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private com.fasterxml.jackson.databind.JsonNode courseQualityProfile;
     private List<LearningGoal> goals;
+
+    public com.fasterxml.jackson.databind.JsonNode getCourseQualityProfile() {
+        return courseQualityProfile;
+    }
+
+    public void setCourseQualityProfile(com.fasterxml.jackson.databind.JsonNode profile) {
+        courseQualityProfile = profile;
+    }
 
     // Only the learner response compiler may supply this runtime scope marker.
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)

@@ -63,6 +63,9 @@ public class CurriculaService {
     @org.springframework.beans.factory.annotation.Autowired
     private ChampionTrialService championTrialService;
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private CourseQualityProfileService courseQualityProfileService;
+
     private final LandscapeService landscapeService;
     private final MasteryRepository masteryRepository;
     private final LearnerRepository learnerRepository;
@@ -230,7 +233,8 @@ public class CurriculaService {
                             : qualityStatus(qualitySnapshot, summary, landscape, champions),
                     CANONICAL_GYMNASIUM_ROOT_ID.equals(curriculumId) ? null : summarizeTrial(champions),
                     (int) subjectQuality.stream().filter(q -> q.humanTrial() != null
-                            && !"not_started".equals(q.humanTrial().state())).count()));
+                            && !"not_started".equals(q.humanTrial().state())).count(),
+                    courseQualityProfileService == null ? null : courseQualityProfileService.project(landscape)));
         }
 
         result.sort(Comparator.comparing(CurriculumOverview::title, String.CASE_INSENSITIVE_ORDER));
