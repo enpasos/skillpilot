@@ -512,6 +512,36 @@ const derivativeReview = readJson<{
   'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261211-v1/math/mathematik-katalogaenderung.actual.json',
 ))
 const replayMathDigest = () => createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+// The Hessian opening precedes complex arithmetic only in the live catalog.
+// Undo exactly that addition on the copy used by the earlier layout decisions.
+const complexOpening = 'd21d3651-bec2-5511-a63b-379438f8d648'
+const complexParent = '248d7dc3-6d85-55b3-8859-584c79869d75'
+const complexOpeningReview = readJson<{
+  previousCatalogSha256WithoutLearningUnits: string
+  currentCatalogSha256WithoutLearningUnits: string
+  addedGoalIds: string[]
+  changes: Array<{ goalId: string; previous: { contains: string[] }; addedFields: string[] }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-entry-v1/view-catalog-delta.actual.json',
+))
+const openingChange = complexOpeningReview.changes[0]
+const parentBeforeOpening = predecessorGoals.get(complexParent)
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== complexOpeningReview.currentCatalogSha256WithoutLearningUnits
+  || complexOpeningReview.addedGoalIds.join(',') !== complexOpening
+  || canonicalMath.goals?.filter(goal => goal.id === complexOpening).length !== 1
+  || !parentBeforeOpening || complexOpeningReview.changes.length !== 1
+  || openingChange.goalId !== complexParent || openingChange.addedFields.length
+  || Object.keys(openingChange.previous).join(',') !== 'contains'
+  || JSON.stringify(parentBeforeOpening.contains) !== JSON.stringify([complexOpening, ...openingChange.previous.contains])) {
+  throw new Error('Changed Mathematics complex-number opening')
+}
+canonicalMath.goals = canonicalMath.goals.filter(goal => goal.id !== complexOpening)
+predecessorGoals.delete(complexOpening)
+parentBeforeOpening.contains = openingChange.previous.contains
+const catalogBeforeComplexOpening = replayMathDigest()
+if (catalogBeforeComplexOpening !== complexOpeningReview.previousCatalogSha256WithoutLearningUnits) {
+  throw new Error('Complex-number opening does not restore the Mathematics catalog after the split')
+}
 // Reconstitute the pinned pre-split layout on the replay copy only. The normalizer
 // and final compilation still read the live Mathematics catalog.
 const complexReview = readJson<{
@@ -522,7 +552,7 @@ const complexReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-v1/view-catalog-delta.actual.json',
 ))
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== complexReview.currentCatalogSha256WithoutLearningUnits
+if (catalogBeforeComplexOpening !== complexReview.currentCatalogSha256WithoutLearningUnits
   || complexReview.addedGoalIds.join(',') !== [
     'b2fab23f-4b80-5f94-97a8-4e821a1bb642',
     'f198e1c7-2c58-4c41-a444-7b3b4040b07e',

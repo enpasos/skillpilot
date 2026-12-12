@@ -20,6 +20,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPLEX_COORDINATES = 'b2fab23f-4b80-5f94-97a8-4e821a1bb642'
+COMPLEX_CLOSING_TASK = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+COMPLEX_OPENING = 'd21d3651-bec2-5511-a63b-379438f8d648'
 COMPLEX_TRANSLATION = 'f198e1c7-2c58-4c41-a444-7b3b4040b07e'
 TRANSLATION_EXAM = '0908a10d-9b8c-4c09-8e8f-04e236bd2af8'
 ROOTS_OF_UNITY = '8e18154d-41d6-592e-ba98-537edad338e8'
@@ -2644,6 +2646,19 @@ class Normalizer:
                     atoms |= self.atoms(child['goalId']) if child['kind'] == 'canonicalSubtree' else {child['goalId']}
             return atoms
 
+        before = Counter(self.q4_entries(sections[semester]))
+        roles = self.atomic_roles(view['rootNodes'])
+        # The opening material binds the complex-numbers unit, so task placement
+        # can no longer move the LK closing task into it. Keep one authored place
+        # across the pair. The course rule still excludes the task in the GK.
+        source = direct[exercises]['children']
+        reference = dict(kind='goalEntry', goalId=COMPLEX_CLOSING_TASK)
+        if before[COMPLEX_CLOSING_TASK, 'target', False] != 1:
+            raise ValueError(f"{self.current_view_id}: expected one regular complex closing task")
+        if reference in source:
+            source.remove(reference)
+            sections[field_of[owners[COMPLEX_CLOSING_TASK]]]['children'].append(reference)
+
         already_cut = any(node['id'] in known for field_id in fields for node in below(sections[field_id]))
         present = {field_id: held(sections[field_id]) for field_id in fields}
         for child in children:
@@ -2654,8 +2669,6 @@ class Normalizer:
                 if not any(goal in present[origin] for origin in origins):
                     raise ValueError(f'{self.current_view_id}: Q4 goal {goal} of {child["id"]} is missing from its '
                                      f'origin {" or ".join(origins)}')
-        before = Counter(self.q4_entries(sections[semester]))
-        roles = self.atomic_roles(view['rootNodes'])
         retained = defaultdict(list)
         collected = defaultdict(list)
 
@@ -2722,6 +2735,8 @@ class Normalizer:
             entries = [entry for _, entry in sorted(collected[child['id']], key=lambda pair: pair[0])]
             if any(regular(entry) for entry in entries):
                 built[child['id']] = structure(child['id'], child['label'], entries)
+                if 'labelEn' in child:
+                    built[child['id']]['labelEn'] = child['labelEn']
             else:
                 loose[field_of[child['id']]].extend(entries)
         for group in groups:
@@ -3020,6 +3035,8 @@ class Normalizer:
         placements = {after_addition: [COMPLEX_TRANSLATION, TRANSLATION_EXAM],
                       ROOTS_OF_UNITY: [ROOTS_OF_UNITY_EXAM]}
         managed = {goal for goals in placements.values() for goal in goals}
+        # Expanded national and NRW subtrees also contain the Hessian opening.
+        managed.add(COMPLEX_OPENING)
         anchors = defaultdict(list)
 
         def collect(nodes):
@@ -3032,6 +3049,10 @@ class Normalizer:
 
         collect(roots)
         inherited = self.atomic_roles(roots)
+        # National views have no jurisdiction filter. A whole inherited subtree
+        # must not turn a regional opening into a national target.
+        if not view['scope'].get('jurisdiction') and inherited.get(COMPLEX_OPENING) == 'target':
+            roots.insert(0, dict(kind='goalEntry', goalId=COMPLEX_OPENING, projectionRole='prerequisiteOnly'))
         for anchor, goals in placements.items():
             if bavarian or (hessian and anchor == after_addition):
                 # The Q4 grouping step diagnoses a missing Hessian field or addition.
@@ -3042,6 +3063,11 @@ class Normalizer:
                 nodes, node = anchors[anchor][0]
                 position = nodes.index(node) + 1
                 nodes[position:position] = [dict(kind='goalEntry', goalId=g) for g in goals]
+                if hessian:
+                    # An own opening of the Hessian unit. It adds no dependency to arithmetic.
+                    if not self.goal_applies(COMPLEX_OPENING, view['scope']):
+                        raise ValueError(f"{view['viewId']}: complex opening is outside this course")
+                    nodes.insert(position - 1, dict(kind='goalEntry', goalId=COMPLEX_OPENING))
             else:
                 # A whole inherited subtree must not create another course obligation.
                 # No selected target requires the excluded applications.

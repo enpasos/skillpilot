@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.*;
 
 import com.skillpilot.backend.api.LevelCompletionActionRequest;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
+import com.skillpilot.backend.api.MasteryUpdateRequest;
 import com.skillpilot.backend.domain.Mastery;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,9 @@ import org.junit.jupiter.params.ParameterizedTest;
 
 /** Plan blocks stored before the cuts of Hessian upper-stage Mathematics, read today. */
 class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySupport {
+    private static final String Q43_OPENING = "d21d3651-bec2-5511-a63b-379438f8d648";
+    private static final String Q43_EXAM = "a8525adc-fad3-53f5-953f-213bd37b09e8";
+
     @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
     @org.junit.jupiter.params.provider.MethodSource("historicalMathEPlanSelections")
     void hessianMathECutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
@@ -283,10 +287,29 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
             return;
         }
-        var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        prepareHistoricalHessianGoal(block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN);
+        boolean entersQ43 = section.endsWith("/he-upper-4-q4-3") || target.equals(Q43_EXAM);
+        if (entersQ43) {
+            // An unfinished goal of the old block keeps its place. The new opening comes first on
+            // resume, contributes no credit for the goal and never becomes a historical plan target.
+            var before = new java.util.LinkedHashMap<>(learners.getMastery(learnerId));
+            assertThat(before).doesNotContainKeys(Q43_OPENING, target);
+            assertThat(historicalHessianOffer(MATH, Q43_OPENING, today)).isEqualTo(Q43_OPENING);
+            assertThat(learners.getUncompactedRichFrontierForFocus(learnerId, List.of(target)))
+                    .extracting(goal -> goal.id()).containsExactly(Q43_OPENING);
+            assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
+            assertHistoricalHessianResume(Q43_OPENING, today);
+            var completion = learners.setMastery(learnerId, new MasteryUpdateRequest(Map.of(Q43_OPENING, 1.0), Q43_OPENING));
+            assertThat(completion.activeGoal()).isNotNull();
+            assertThat(completion.activeGoal().id()).isEqualTo(target);
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(target);
+            before.put(Q43_OPENING, 1.0);
+            assertThat(learners.getMastery(learnerId)).isEqualTo(before);
+        }
+        var offered = historicalHessianOffer(MATH, target, today);
         assertThat(offered).isEqualTo(target);
         assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
-        assertHistoricalHessianResume(offered, today);
+        if (!entersQ43) assertHistoricalHessianResume(offered, today);
     }
 
     /** Differences between a captured Q4 block and a fresh selection of the same focus. */
@@ -295,9 +318,8 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
                 "8e18154d-41d6-592e-ba98-537edad338e8", "a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0", "e105bad8-b4e5-53fc-b02e-604f1df5b503");
         boolean learner = section.startsWith("learner/");
         boolean lk = !course.equals("GK");
-        // In the learner reading the task rule follows them: 1ff9d055 into Q4.3-2 and a8525adc from the exercises into Q4.3.
+        // The learner reading places 1ff9d055 in Q4.3-2. Both readings now place the LK exam inside the unit.
         var tasksToQ43 = learner && lk ? List.of("1ff9d055-70cd-52d7-98b1-4338bc1ee59a") : List.<String>of();
-        String a8525adc = "a8525adc-fad3-53f5-953f-213bd37b09e8";
         String exponential = "9634bfe1-39ea-5428-a042-c3f970f811a3";
         String vertex = "0b2c68f9-f9d4-57c1-af56-3b7d639f1631";
         boolean upperGk = stage.equals("SekII") && course.equals("GK");
@@ -305,9 +327,10 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         String focus = section.substring(section.indexOf('/') + 1);
         var out = new java.util.ArrayList<String>();
         var in = new java.util.ArrayList<String>();
-        // A fresh Q4.3 selection includes reading coordinates, translating points and
+        // A fresh Q4.3 selection includes its opening, reading coordinates, translating points and
         // the independent translation task. The historical block retains its original IDs.
         if (focus.equals("q4") || focus.equals("he-upper-4-q4-3")) {
+            in.add(Q43_OPENING);
             in.add("b2fab23f-4b80-5f94-97a8-4e821a1bb642");
             in.add("f198e1c7-2c58-4c41-a444-7b3b4040b07e");
             in.add("0908a10d-9b8c-4c09-8e8f-04e236bd2af8");
@@ -317,10 +340,10 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             case "he-upper-4-q4-3" -> {
                 in.addAll(toQ43);
                 in.addAll(tasksToQ43);
-                if (learner && lk) in.add(a8525adc);
+                if (lk) in.add(Q43_EXAM);
             }
             case "he-upper-4-exercises" -> {
-                if (learner && lk) out.add(a8525adc);
+                if (lk) out.add(Q43_EXAM);
                 if (upperGk) out.add(vertex);
                 if (upperGk && !learner) out.add(exponential);
             }

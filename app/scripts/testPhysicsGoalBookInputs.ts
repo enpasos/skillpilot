@@ -2121,15 +2121,30 @@ type StageScoringSuccessor = {
   reviewAuthority: string; humanApproval: boolean
   newOfficialWholeGoalCredit: boolean; cutAndPlacementsUnchanged: boolean; planningCreditGranted: boolean; learnerResultTransfer: boolean; r2?: EvidenceFile
 }
-const materialRegistrySuccessor = readJson<{ before: EvidenceFile; after: EvidenceFile
-  allowedDelta: { path: string; operation: string; appended: string[] }; unchangedReviewedPlanningReleases: Record<string, string> }>(
+type MaterialRegistrySuccessor = {
+  before: EvidenceFile; after: EvidenceFile
+  allowedDelta: { path: string; operation: string; appended: string[] }
+  unchangedReviewedPlanningReleases: Record<string, string>
+}
+const materialRegistrySuccessor = readJson<MaterialRegistrySuccessor>(
   'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/material-registry-successor.actual.json')
 {
-  const registry = readJson<{ materials: string[]; reviewedPlanningReleases: Record<string, string> }>(materialRegistrySuccessor.after.path)
-  const { appended } = materialRegistrySuccessor.allowedDelta
-  assert.deepEqual([materialRegistrySuccessor.allowedDelta.path, materialRegistrySuccessor.allowedDelta.operation], ['/materials', 'append'])
-  assert.deepEqual(registry.materials.slice(registry.materials.length - appended.length), appended)
-  assert.deepEqual(registry.reviewedPlanningReleases, materialRegistrySuccessor.unchangedReviewedPlanningReleases)
+  const q43 = readJson<MaterialRegistrySuccessor>(
+    'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-entry-v1/material-registry-successor.actual.json')
+  assert.deepEqual(q43.before, materialRegistrySuccessor.after)
+  assert.equal(materialRegistrySuccessor.allowedDelta.appended.length, 11)
+  assert.deepEqual(q43.allowedDelta.appended, ['DE/Gymnasium/materials/mathematik/he-q4-complex-numbers.json'])
+  const registry = readJson<{ materials: string[]; reviewedPlanningReleases: Record<string, string> }>(q43.after.path)
+  assert.equal(sha256(readFileSync(resolve(repoRoot, q43.after.path), 'utf8')), q43.after.sha256)
+  // Reconstruct each predecessor with its exact ordered list and unchanged planning releases.
+  for (const step of [q43, materialRegistrySuccessor]) {
+    const { path, operation, appended } = step.allowedDelta
+    assert.equal(step.after.path, step.before.path)
+    assert.deepEqual([path, operation], ['/materials', 'append'])
+    assert.deepEqual(registry.reviewedPlanningReleases, step.unchangedReviewedPlanningReleases)
+    assert.deepEqual(registry.materials.splice(-appended.length), appended)
+    assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'), step.before.sha256)
+  }
 }
 const stageScoringHashes: Record<string, string> = {
   'a8dc0290-9f80-5763-8943-e16b8d2aa860': 'a868da38f0d2515b0d7f50139889e09785f67c02f63e5dccba0992a0130ff2b4',
@@ -2226,12 +2241,8 @@ for (const row of currentStageOffers.assessments) {
     successor.accepted, ...successor.sourceDocuments, ...successor.reviews.flatMap(r => [r.receipt, r.response])]) {
     assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, ref.path))).digest('hex'), ref.sha256)
   }
-  // The offer bound the shared material registry before the pilot integration of 1 Dec 2026 appended the eleven
-  // introduction records of the new unit openings. Its successor record continues that state exactly: the bound
-  // bytes are its predecessor, the current bytes its successor, and only materials were appended.
+  // The offer predates both registry additions. The replay above checks both transitions.
   assert.deepEqual(materialRegistrySuccessor.before, successor.materialRegistry)
-  assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, materialRegistrySuccessor.after.path))).digest('hex'),
-    materialRegistrySuccessor.after.sha256)
   // The offer bound the Hessian parent material in its state before the mixed E.1 exam was retired.
   // The retirement record continues that state: the current bytes differ only by the removed
   // closing-exam binding, and the planning parts, credit and fingerprint named below are unchanged.

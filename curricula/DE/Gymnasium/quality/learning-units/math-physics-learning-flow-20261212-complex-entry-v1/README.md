@@ -1,0 +1,33 @@
+# Von eins zu minus eins in zwei Zügen
+
+Auf der Zahlengeraden steht ein Spielstein bei 1. Das Ziel ist −1. Beide Züge haben dieselbe Regel. Multipliziere jeweils die aktuelle Zahl mit demselben Faktor. Gelingt das?
+
+Eine Vermutung, eine Frage oder „Weiter“ genügt. Die Spielregel macht verständlich, was die [Einheit über komplexe Zahlen](../../../materials/mathematik/he-q4-complex-numbers.json) leisten soll. Wer sich beim zweiten Zug eine Verschiebung um eins vorstellt, hat ein anderes Spiel gelöst. Der Coach kann die Regel noch einmal zeigen und die Frage offenlassen.
+
+## Warum diese Frage die Einheit zusammenhält
+
+Für den Unterricht ist der entscheidende Unterschied, dass jedes reelle Quadrat mindestens null ist. Ein reeller Faktor reicht für die beiden Züge also nie aus. In der Zahlenebene kann jeder Zug eine Vierteldrehung sein. Zweimal mit $i$ oder zweimal mit $-i$ zu multiplizieren führt jeweils zu $-1$. Damit treffen die Erweiterung des Zahlbereichs, das geometrische Deuten einer Rechnung und die Gleichung $z^2=-1$ in einem Beispiel zusammen.
+
+Die [Zeichnung](../../../visualizations/mathematik/d21d3651-bec2-5511-a63b-379438f8d648/d21d3651-bec2-5511-a63b-379438f8d648.entry-20261212.png) zeigt allein die Ausgangslage. Der Ausblick umfasst die Zahlenebene, Verschiebungen, die Bedeutung von Länge und Winkel und das Lösen von Gleichungen. Wer sich besonders für die Drehung interessiert, legt damit keinen Lernweg fest. Nach dem Einstieg stehen bei vorhandener Vorbereitung Addition und Subtraktion sowie der Wechsel der Darstellungsform offen.
+
+## Wo das Ziel erscheint
+
+In Hessen unter Mathematik, Sekundarstufe II, Q4, Q4.3 „Komplexe Zahlen“, „Komplexe Zahlen: Formen, Rechnen und Gleichungen“ fehlte direkt vor den Fachzielen die Orientierung. Der Abschnitt konnte auch ohne sie auf der Lernkarte erscheinen. Die vorige Lieferung hatte [Rechenarten und ihre geometrische Deutung](../math-physics-learning-flow-20261212-complex-v1/README.md) getrennt. Das erklärt den ersten Rechenschritt, lässt aber die Frage nach dem Zweck der Einheit offen.
+
+Die [hessische Zuordnung für Q4.3](../../../mapping/DE-HE/upper-secondary/hessen_math_upper_secondary_source_extraction_to_canonical_math.review.json) belegt unter anderem das Rechnen mit komplexen Zahlen und die Darstellung in der Gaußschen Zahlenebene. Das Spiel ist eine eigene didaktische Entscheidung. Der [Katalogvergleich](view-catalog-delta.actual.json) zeigt ein neues Orientierungsziel und dessen Einordnung in den bestehenden Abschnitt. Alle fachlichen Voraussetzungen bleiben gleich. Die [Abgrenzung auf Hessen](applicability-review.json) verhindert eine Ausweitung über den gemeinsamen Elternknoten.
+
+| Kontrolle | Beobachtung |
+| --- | --- |
+| Vier hessische Grundkursansichten | Der Einstieg steht vor den Fachzielen. Matrixdarstellung und die darauf aufbauende Klausur fehlen. |
+| Vier Leistungskursansichten und vier kombinierte Kurse | Der Einstieg und die Klausur kommen in der Einheit jeweils genau einmal vor. |
+| Übrige Mathematikansichten | In den beiden bundesweiten Oberstufenansichten wird die automatische Übernahme des hessischen Ziels verhindert. In den übrigen 90 Dateien bleibt der Inhalt bytegleich. |
+
+Mit eigenem Einführungsmaterial wird die Einheit bei der automatischen Zuordnung von Prüfungen anders behandelt. Die Klausur würde dadurch eine Ebene nach oben wandern. Deshalb trägt die Einheit die schon bisher dort sichtbare Klausur direkt. Beide Autorenansichten verwenden dieselbe Stelle, damit die zusammengeführte Ansicht keine Kopie in den Übungen behält. Die Kursregel schließt sie im Grundkurs weiterhin aus.
+
+## Wiedereinstieg und Bestand
+
+- Der [Coach-Test](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/HessianMathQ43OpeningIntegrationTest.java) öffnet die Einheit im Chat, wechselt die Sitzung und setzt das Lernen mit und ohne AutoPilot fort. Nur der Abschluss des Einstiegs wird vermerkt. Eine bereits aktive Aufgabe zur Verschiebung bleibt bei erneutem Lesen aktiv.
+- Der [Planvergleich](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/HessianMathUpperStagePlanReplayIntegrationTest.java) prüft, dass ein noch offenes Ziel nach dem Einstieg wieder an der Reihe ist. Alte Planblöcke behalten ihre Ziele und Zähler. Der [Vergleich der 128 Kursprofile](../../../../../../contracts/stage-plan-review-evidence/2026-12-12/complex-opening-math-seed-successor-v1/seed-fixtures.actual.json) weist das zusätzliche Ziel nur bei den vier hessischen Kombinationen von G8 oder G9 mit GK oder LK aus.
+- Ein [früherer Prüfungserfolg](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsAssessmentRevisionIntegrationTest.java) bleibt erhalten. Er bestätigt den neuen Einstieg nicht automatisch. Das Spiel erhält keine eigene Prüfung.
+
+Die beiden unabhängigen KI-Prüfungen [der Darstellung](../../goal-visualization-review/math-complex-entry-20261212-renderer-v1/review-1.json) und [der fachlichen Aussage](../../goal-visualization-review/math-complex-entry-20261212-renderer-v1/review-2.json) betrachteten das Bild in Originalgröße und mit 320 Pixeln Breite. Die Prüfungen im Browser und im lokalen Coach-Vertrag belegen Darstellung und Ablauf. Die Erprobung mit Lernenden und die Freigabe zur Weitergabe des Pakets stehen aus.

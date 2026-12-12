@@ -36,6 +36,7 @@ TRUSTED_MANIFESTS = {
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-components-20261212-renderer-v1/manifest.json": "sha256:19f5c0111c995a7170302a865614a5087f0ace66971c7071d600c199c97922ed",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-coordinate-20261212-renderer-v1/manifest.json": "sha256:f7f85e547917f3ab2496581fbb8827a97280a49ce606bca0398aeb240cb1452b",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-translation-20261212-renderer-v1/manifest.json": "sha256:1879950096d28f9b49ddb2cf3bee65ff495621b884b7b28dee7edfd7975711fe",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-entry-20261212-renderer-v1/manifest.json": "sha256:d99217c22dd92724714de1d1c350c974b7892ee51c8fba77f7383c8a6b955966",
 }
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,

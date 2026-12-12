@@ -47,6 +47,7 @@ import org.springframework.test.context.TestPropertySource;
 @TestPropertySource(properties = {"spring.jpa.show-sql=false",
         "skillpilot.security.signing-secret=physics-revision-test-archive-key-de20656f-2c62"})
 class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTestSupport {
+    private static final String Q43_OPENING = "d21d3651-bec2-5511-a63b-379438f8d648";
     private static final String COORDINATES = "b2fab23f-4b80-5f94-97a8-4e821a1bb642";
     private static final String ADDITION = "22b66c1e-50b1-505f-a388-c39131a4e1c3";
     private static final String TRANSLATION = "f198e1c7-2c58-4c41-a444-7b3b4040b07e";
@@ -330,7 +331,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         var before = recorded();
         var state = learners.getLearnerState(learnerId).levelCompletion();
         assertThat(state.calculationStatus()).isEqualTo("valid");
-        String[] newWork = {COORDINATES, RADIANS, TRANSLATION, TRANSLATION_EXAM, ROOTS_EXAM};
+        String[] newWork = {Q43_OPENING, COORDINATES, RADIANS, TRANSLATION, TRANSLATION_EXAM, ROOTS_EXAM};
         assertThat(state.planningCreditGoalIds()).doesNotContain(newWork);
         assertThat(learners.getUnitPlanningCredits(learnerId)).doesNotContainKeys(newWork);
         assertThat(recorded()).isEqualTo(before).doesNotContainKeys(newWork);
