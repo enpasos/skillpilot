@@ -16,7 +16,7 @@ Beide geänderten Prüfungen behalten ihre Kennungen und die 80 bisherigen Angeb
 
 | Betroffene Leistung | Gegenprobe | Entscheidung |
 | --- | --- | --- |
-| [38 Übergänge in Physik](annex-c/README.md) | 30 Vorschläge für direkte Voraussetzungen einzeln auf Kopien des Graphen erprobt, acht Reihenfolgen fachlich beurteilt | Für C2, C6, C14 und C17 die benötigten Schritte und Lernplätze zusammen prüfen. Bei C6 und C17 lässt das derzeitige Raster einen Erfolg ohne die betreffende Leistung zu. In dieser Lieferung bleibt der Physikgraph unverändert. |
+| [38 Übergänge in Physik](annex-c/README.md) | 30 Vorschläge für direkte Voraussetzungen einzeln auf Kopien des Graphen erprobt, acht Reihenfolgen fachlich beurteilt | Die [Anschlussprüfung](../math-physics-learning-flow-20261212-physics-v1/README.md) ändert die Reihenfolge bei C2 und schließt die Lücken im Bewertungsraster bei C6 und C17. C14 bleibt offen. Der Physikgraph behält seine Voraussetzungen. |
 | [16 Zielpaare in Mathematik](annex-d/README.md) | Bei reinem Ersetzen der IDs verlieren 16 Prüfungen den Zugang zu 17 ausgewiesenen Zielverweisen. | Alle 29 beteiligten IDs behalten. Das Erkennen eines Graphen genügt etwa noch nicht als Beleg, dass jemand aus einer Verlustquote selbst ein Modell aufstellt und zeichnet. |
 
 Die Prüfungen der Zieltexte, Abbildungen und Aufgaben erfolgten durch getrennte KI-Instanzen. Die begründete Überarbeitung eines Vorschlags, ein technischer Erfolg und die Erprobung mit Lernenden sind getrennte Schritte. Die Erprobung mit Lernenden und Aussagen zur Wirksamkeit stehen aus.
@@ -40,7 +40,7 @@ Für `main` zählt der letzte CI-Lauf zum angezeigten Push, für die Vorschau de
 
 ## Was im Backend geprüft wurde
 
-Am 12. Dezember liefen mit diesem Katalog lokal 54 automatisierte Fälle erfolgreich. Kein Fall wurde übersprungen.
+Am 12. Dezember liefen mit dem ersten Mathematikstand lokal 54 automatisierte Fälle erfolgreich. Kein Fall wurde übersprungen.
 
 | Prüfung | Fälle | Aussagegrenze |
 | --- | ---: | --- |
@@ -49,7 +49,12 @@ Am 12. Dezember liefen mit diesem Katalog lokal 54 automatisierte Fälle erfolgr
 | Anrechnung und offene Ziele | 7 | Die Fälle prüfen, wie der Lernumfang nach einer bestandenen Prüfung und bei offenem eigenständigem Lernbedarf ausgewertet wird. |
 | Prüfungsbelege | 5 | Die Speicherung hält verschiedene Materialfassungen auseinander und schützt den ersten Erfolg bei wiederholter Einreichung. |
 
-Die beiden neuen Aufgaben wurden im [fachlichen Vergleich](math/tasks/README.md) nachgerechnet. Die allgemeinen Backendtests belegen weder ein Durchspielen dieser beiden neuen Aufgaben im Chat noch eine vollständige Migration bestehender Konten.
+Für die beiden [Mathematikprüfungen](math/tasks/README.md) und die vier anschließenden Physikprüfungen liefen am gemeinsamen Stand mit den 22 geänderten Mathematiksichten [18 weitere Fälle](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsAssessmentRevisionIntegrationTest.java) erfolgreich. Kein Fall wurde übersprungen. Die neun und zwölf Fälle der Zwischenstände sind darin enthalten.
+
+- In zwölf Fällen beginnt die jeweilige Prüfung im Chat mit AutoPilot an oder aus. Nach einer Pause beginnt eine neue Sitzung in der jeweils anderen Sprache. Eine veraltete Bewertung und eine Punktzahl knapp unter der aktuellen Grenze ändern den Stand nicht. Genau an der Grenze entsteht ein Beleg für die aktuelle Aufgabe.
+- Sechs Fälle importieren die signierte Sicherung eines alten Erfolgs zweimal. Der inzwischen erreichte neue Erfolg bleibt bestehen. Für Wachstum und Gondel steht neben der früheren Grenze von 10 aus 20 Punkten die neue von 16 aus 20. Bei der Modellrechnung bleiben sogar zwei verschiedene Skalen erhalten (11 aus 12 und 51 aus 60).
+
+Vorwissen und Punktzahlen sind Testdaten. Die Schnittstellentests prüfen die ausgelieferten Aufgaben und das Speichern. Die fachliche Beurteilung einer freien Antwort und eine vollständige Migration vorhandener Konten sind damit offen.
 
 ## Den Vergleich wiederholen
 
@@ -66,6 +71,7 @@ npm --prefix app run check:learning-unit-assessments
 python3 -B scripts/test_progress_dashboard.py
 (cd backend && ./gradlew test \
   --tests com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest \
+  --tests com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsAssessmentRevisionIntegrationTest \
   --tests com.skillpilot.backend.ai.CoachSessionLanguageTest \
   --tests com.skillpilot.backend.service.RegularTargetCreditIntegrationTest \
   --tests com.skillpilot.backend.service.VerifiedExamPassIntegrationTest)

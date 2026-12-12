@@ -32,17 +32,20 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.TestPropertySource;
 
 /**
- * Three revised Physics exams in ordinary study. Prior knowledge and scores are fixtures.
+ * Revised mathematics and physics exams in ordinary study. Prior knowledge and scores are fixtures.
  * The Claude tools select, present, resume and record the real catalog exams. A scored result
  * stays bound to the material that was graded, including across export and restore.
  */
 @TestPropertySource(properties = {"spring.jpa.show-sql=false",
         "skillpilot.security.signing-secret=physics-revision-test-archive-key-de20656f-2c62"})
-class PhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTestSupport {
+class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTestSupport {
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final Path DELTA = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
             + "math-physics-learning-flow-20261212-physics-v1/tasks/catalog-delta.actual.json");
-    private static final Path METHODS = Path.of("../curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-methods-v1/tasks/catalog-delta.actual.json");
+    private static final Path METHODS = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
+            + "math-physics-learning-flow-20261212-methods-v1/tasks/catalog-delta.actual.json");
+    private static final Path MATH_TASKS = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
+            + "math-physics-learning-flow-20261212-phase1-v1/math/tasks/catalog-delta.actual.json");
 
     @Autowired private ClaudeV1CapabilityService capabilities;
     @Autowired private CoachStateProjection projection;
@@ -52,7 +55,9 @@ class PhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTe
         GRAVITATION("8a1d4093-9832-5010-b1ca-9d32d8c05afa", 18, 30, 25, 30),
         COLOURS("2c195204-2e21-5369-8782-7bf4fc41bf9f", 10, 17, 14, 17),
         MATTER_WAVES("2c3f9ee1-fe78-5583-8eb1-fa6369b95905", 18, 30, 25, 30),
-        TIME_STEPS("3791c574-2194-52fa-846b-ee1d4e2c5877", 11, 12, 51, 60);
+        TIME_STEPS("3791c574-2194-52fa-846b-ee1d4e2c5877", 11, 12, 51, 60),
+        GROWTH("c87597fd-4d54-5e9a-a3d0-9a2943d8153c", 10, 20, 16, 20),
+        GONDOLA("3b1f0646-fd0e-5d9d-b515-a5a45417a005", 10, 20, 16, 20);
 
         final String id;
         final double historicalPass;
@@ -73,7 +78,7 @@ class PhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTe
     @BeforeEach
     void launchSupportedProfileSession() {
         Learner learner = new Learner();
-        learnerId = "physics-revision-" + UUID.randomUUID();
+        learnerId = "exam-revision-" + UUID.randomUUID();
         learner.setSkillpilotId(learnerId);
         learner.setSelectedCurriculum(ROOT);
         learner.setLearningStrategy("SEQUENTIAL");
@@ -188,13 +193,20 @@ class PhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTe
     }
 
     private void configure(Exam exam) throws Exception {
-        if (exam == Exam.COLOURS) configureSubjectTestCurriculum(null, "SekI", "GK", "DE-BW", PHYSICS);
-        else if (exam == Exam.TIME_STEPS) configureSubjectTestCurriculum("G9", "SekII", "GK", "DE-HE", PHYSICS);
-        else configureSubjectTestCurriculum("G9", "SekII", "LK", "DE-HE", PHYSICS);
+        switch (exam) {
+            case GROWTH, GONDOLA -> configureSubjectTestCurriculum("G9", "SekII", "GK", "DE-HE", MATH);
+            case COLOURS -> configureSubjectTestCurriculum(null, "SekI", "GK", "DE-BW", PHYSICS);
+            case TIME_STEPS -> configureSubjectTestCurriculum("G9", "SekII", "GK", "DE-HE", PHYSICS);
+            case GRAVITATION, MATTER_WAVES -> configureSubjectTestCurriculum("G9", "SekII", "LK", "DE-HE", PHYSICS);
+        }
     }
 
     private AssessmentMaterialRevision previous(Exam exam) throws Exception {
-        Path source = exam == Exam.TIME_STEPS ? METHODS : DELTA;
+        Path source = switch (exam) {
+            case GROWTH, GONDOLA -> MATH_TASKS;
+            case TIME_STEPS -> METHODS;
+            case GRAVITATION, MATTER_WAVES, COLOURS -> DELTA;
+        };
         JsonNode changes = mapper.readTree(source.toFile()).required("changes");
         JsonNode change = StreamSupport.stream(changes.spliterator(), false)
                 .filter(row -> exam.id.equals(row.required("goalId").asText())).findFirst().orElseThrow();

@@ -4,6 +4,8 @@ Wer die Anmeldungen für Robotik, Theater und Musik in einer Tabelle mit aussage
 
 Die [fachliche Entscheidung zu Jahrgang 5 und 6](../../goal-evidence/2026-11-15/k2-table-task-boundary-current-v2/README.md) bleibt bestehen. Das Tabellenziel `f39c49c7` aus Jahrgang 5 setzt nur die Orientierung voraus. Die Aufgabe `54ce7136` aus Jahrgang 6 verlangt sowohl die Tabellenkompetenz als auch rationale Zahlen an der Zahlengeraden (`f6b13b8e`). Als Leistungsnachweis deckt die Aufgabe ausschließlich die Tabellenkompetenz ab. Der Wegfall der Zahlengeraden würde die Vorbereitung der Messaufgabe verkürzen. Eine Pflicht zur Zahlengeraden schon für einfache Tabellen würde den früheren Jahrgangsfehler wiederholen.
 
+Die Abgrenzung lässt sich am gesicherten Vorwissen W(g) prüfen. Die Orientierung zählt dabei nicht als fachliches Wissen. Für das Erstellen einer einfachen Tabelle ist die Menge leer. Für die spätere Aufgabe enthält sie fünf Ziele (`9ef6c4fa`, `cf474eab`, `d07ef7b1`, `f39c49c7` und `f6b13b8e`). Die Verschiebung lässt diese Mengen und die bewertete Leistung unverändert.
+
 ## Wo der Lernort fehlte
 
 In 22 Mathematiksichten standen die Tabellenvorbereitung und die Aufgabe gemeinsam unter „Prüfungen Jahrgangsstufe 6“. Die [Platzierung im Lernbaum](../../../../../../app/src/utils/taskUnitPlacement.ts) ordnet die Aufgabe dem einzigen hier regulären fachlichen Ziel zu, der Zahlengeraden. Die Vorbereitung blieb dadurch im späteren Prüfungsabschnitt zurück.
