@@ -179,7 +179,7 @@ function render() {
   }
   const taskIds = a => new Set([...a.physics, ...a.physicsReview.tasks])
   $('stats').innerHTML = metric('Lernwege mit Material',cases,plan.cases.length) + metric('Pilotaufgaben mit Auswertung',tasks) +
-    metric('Änderungen im Katalog',a=>Number(a.math)+taskIds(a).size+a.mathChanges.length) +
+    metric('Änderungen im Katalog',a=>Number(a.math)+taskIds(a).size+new Set([...a.mathChanges,...(a.complex || [])]).size) +
     metric('Testfälle für Chat, Import und Pläne',a=>a.chat+a.physicsReview.tests+(a.planTests ?? 0))
   const open = new Set([...document.querySelectorAll('details[open]')].map(e=>e.id))
   const first = !$('phases').children.length
@@ -199,6 +199,9 @@ function render() {
   const scope = plan.cases.flatMap(item=>item.units).length
   const boards = data.working?.boards || latest.boards
   const basis = data.working?.boards ? 'Arbeitskopie' : p ? prName : 'main'
+  const cards = boards?.cards
+  const cardInfo = cards ? `<p id="course-cards"><strong>Lernkarten · ${basis}</strong> · In ${cards.profiles} simulierten Kursprofilen waren zunächst ${cards.before.cards} verschiedene Karten sofort frei, obwohl alle ihre Lernziele dem anderen Kurs zugeordnet waren. Jetzt sind es ${cards.after.cards}.</p>
+    <p>Eine Karte kann in mehreren Profilen vorkommen. Die Zahl der Kombinationen aus Karte und Profil sank von ${cards.before.total} auf ${cards.after.total}. Zu prüfen sind ${cards.after.mathematik || 0} in Mathematik und ${cards.after.physik || 0} in Physik. Je nach Lernweg braucht es eine Vorbereitung oder eine andere Kurszuordnung.</p>` : ''
   const moves = boards?.representations
   const measured = [[m.boards || data.mainComparison,'main'],[p?.boards,prName],[data.working?.boards,'Arbeitskopie']].filter(([b])=>b)
   const boardInfo = boards ? `<p><strong>Lernkarte · ${basis}</strong> · ${boards.combinations} Kurskombinationen mit ${boards.boards.toLocaleString('de-DE')} Teilansichten. ${boards.diagnostics} weitere Hinweise sind gesondert zu prüfen.</p>
@@ -267,6 +270,11 @@ function render() {
   const reviewed = latest.review
   const records = reviewed.transitions + reviewed.retained
   const work = data.working
+  function complexInfo(snapshot) {
+    if (!snapshot.complex?.length) return ''
+    const source = snapshot.sha ? link('blob/'+snapshot.sha+'/'+plan.complex+'/README.md','Komplexe Zahlen') : 'Komplexe Zahlen'
+    return `<p><strong>${source}</strong> · ${snapshot.complex.length} weitere Änderungen in Mathematik. Koordinaten und Verschiebungen haben eigene Ziele. Für die überarbeitete Klausur sind 17 von 20 Punkten nötig. Alte Prüfungsbelege behalten ihre Fassung.</p>`
+  }
   const testSources = [...runs, ...(work ? [[work,'Lokal']] : [])]
   const testTable = `<table id="test-scope" aria-label="Registrierte Testfälle pro Stand">
     <thead><tr><th>Stand</th><th>Chat</th><th>Prüfungen<br>und Import</th><th>Alte<br>Pläne</th></tr></thead>
@@ -296,6 +304,7 @@ function render() {
       <p>Mathematik · ${work.retained} von ${s.candidates.length} Zielpaaren bleiben getrennt. ${work.mathChanges.length} Änderungen stimmen mit dem lokalen Katalog überein.</p>
       ${work.chat!==latest.chat ? `<p>Für Lernwege und Lernorte sind lokal ${work.chat} Chat-Fälle eingetragen. Auf ${p ? prName : 'main'} sind es ${latest.chat}.</p>` : ''}
       ${revisionInfo(work.physicsReview)}
+      ${complexInfo(work)}
       <p class="small">Arbeitskopie vom ${stamp(generated)} · Die Werte für main und PR bleiben davon getrennt.</p></div>` : ''
   function reviewedRow(title, key, total, path) {
     return `<div class="case"><div>${reviewed[key] ? link(evidence + path, title) : title}<small>${total} im Dossier</small></div>
@@ -304,7 +313,7 @@ function render() {
   const findings = reviewedRow('Physik · Übergänge mit Gegenprobe','transitions',s.transitions,'/annex-c/README.md') +
     reviewedRow('Mathematik · Zielpaare getrennt beibehalten','retained',s.candidates.length,'/annex-d/README.md') +
     (reviewed.transitions ? `<p>Bei ${reviewed.candidates} der ${s.pairs.length} vorgeschlagenen Zielpaare kam nach der Gegenprobe eine direkte Voraussetzung in Betracht. Eine Gegenprobe allein ändert den Lernweg nicht.</p>` : '') +
-    revisionInfo(latest.physicsReview) +
+    revisionInfo(latest.physicsReview) + complexInfo(latest) +
     (latest.mathChanges.length ? `<p>${latest.mathChanges.length} Änderungen in Mathematik stimmen mit dem Katalog überein.</p>
       <div class="links">${latest.mathChanges.includes('2143e9e8') ? link(evidence+'/math/README.md','Tangentensteigung') : ''}
       ${latest.mathChanges.some(id=>id!=='2143e9e8') ? link(evidence+'/math/tasks/README.md','Wachstum und Gondel') : ''}</div>` : '')
@@ -326,7 +335,8 @@ function render() {
       ${trialInfo}${orderTable}`) +
     phase(3,'Länder und Kurse abgleichen',`${Object.keys(lands).length} Länder · ${size(v.mathematik)} Mathematik- und ${size(v.physik)} Physiksichten auf main`,boards ? `${basis} · ${boards.backflows} Rückpfeile` : 'Bestand',
       `<p>Die Tabelle zählt die vorhandenen Sichten nach Land, Stufe und Kurs. Für die Abnahme muss jede Einheit auch mit den persönlichen Kursfiltern und Vorbereitungen erreichbar sein.</p>
-      ${work && !work.boards ? '<p class="caution">Für die aktuellen lokalen Kataloge und Kursansichten fehlt eine passende Kartenmessung.</p>' : ''}
+      ${work && !work.boards ? '<p class="caution">Für die lokalen Kataloge und Kursansichten fehlt eine passende Messung der Rückpfeile.</p>' : ''}
+      ${cardInfo}
       ${boardInfo}${arrowInfo}<div class="table-wrap" tabindex="0" aria-label="Kursangebote und Lernkarte">
       <table id="regions"><thead><tr><th>Land</th><th>Mathe<span class="long">matik</span></th><th>Physik</th>${boards ? '<th aria-label="Rückpfeile"><span class="long">Rückpfeile</span><span class="short">Pfeile</span></th>' : ''}</tr></thead>
       <tbody>${viewTable}</tbody></table></div>`) +

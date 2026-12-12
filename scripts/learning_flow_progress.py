@@ -476,16 +476,101 @@ def representation_changes(record, views, read):
             "placements": sum(map(len, single.values())), "arrows": total}
 
 
+def complex_changes(plan, read):
+    """Reconstruct both measured catalogs. Exclude the parent cluster's list of children."""
+    if not plan.get("complex"):
+        return []
+    folder = plan["complex"]
+    delta = json.loads(read(f"{folder}/view-catalog-delta.actual.json") or b"{}")
+    if not delta.get("addedGoalIds") or not delta.get("changes"):
+        return []
+    from curriculum_learning_units import project_out_learning_units
+
+    def digest(doc):
+        body = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+        return hashlib.sha256(body.encode()).hexdigest()
+
+    catalog = json.loads(read(f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json") or b"{}")
+    current = project_out_learning_units(catalog)
+    if digest(current) != delta.get("currentCatalogSha256WithoutLearningUnits"):
+        return []
+    goals = {g["id"]: g for g in current["goals"]}
+    new = set(delta["addedGoalIds"])
+    if not new.issubset(goals) or len(new) != len(delta["addedGoalIds"]):
+        return []
+    recorded = set(new)
+    for row in delta["changes"]:
+        key = row["goalId"]
+        if key not in goals or key in recorded:
+            return []
+        goal = goals[key]
+        previous = row["previous"]
+        if any(goal.get(field) == value for field, value in previous.items()):
+            return []
+        if previous.keys() != {"contains"}:
+            recorded.add(key)
+        for field in row["addedFields"]:
+            if field not in goal:
+                return []
+            del goal[field]
+        goal.update(previous)
+    current["goals"] = [g for g in current["goals"] if g["id"] not in new]
+    if digest(current) != delta.get("previousCatalogSha256WithoutLearningUnits"):
+        return []
+    return sorted(key[:8] for key in recorded)
+
+
+def card_observations(record, board_digest, read):
+    """Keep the synthetic course scan tied to its views, decks and release rules."""
+    if not board_digest or record.get("boardInputsSha256") != board_digest:
+        return None
+    inputs = record.get("inputs", {})
+    if not inputs or not record.get("profiles") or not record.get("cards"):
+        return None
+    for path, digest in inputs.items():
+        if not path.startswith((GYM + "/memory-decks/", "backend/src/main/java/")) or ".." in path:
+            return None
+        data = read(path)
+        if not data or hashlib.sha256(data).hexdigest() != digest:
+            return None
+    profiles = {(p["subject"], p["course"], p["name"]) for p in record["profiles"]}
+    if len(profiles) != len(record["profiles"]):
+        return None
+    rows = record["cards"]
+    if len({(r["subject"], r["course"], r["card"]) for r in rows}) != len(rows):
+        return None
+    counts = {"profiles": len(profiles)}
+    for stage in ("before", "after"):
+        by_subject = Counter()
+        distinct = set()
+        for row in rows:
+            names = row[stage]
+            subject = row["subject"]
+            if names != sorted(set(names)) or any((subject, row["course"], n) not in profiles for n in names):
+                return None
+            if names:
+                distinct.add((subject, row["card"]))
+                by_subject[subject] += len(names)
+        counts[stage] = {"cards": len(distinct), "total": sum(by_subject.values()), **by_subject}
+    return counts
+
+
 def current_boards(plan, read, views, goals):
-    for step in ("currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
+    for step in ("complex", "currentForce", "representations", "tables", "methods", "physicsReview", "phase1"):
         if plan.get(step):
             record = json.loads(read(f"{plan[step]}/boards.actual.json") or b"{}")
             valid = board_counts(record, read, views, goals)
             if valid is not None:
-                if step in ("currentForce", "representations") and plan.get("representations"):
+                if step == "complex":
+                    scan = json.loads(read(f"{plan[step]}/course-cards.actual.json") or b"{}")
+                    cards = card_observations(scan, record["inputsSha256"], read)
+                    if cards:
+                        valid["cards"] = cards
+                if step in ("complex", "currentForce", "representations") and plan.get("representations"):
                     earlier = json.loads(read(plan["representations"] + "/boards.actual.json") or b"{}")
-                    if (earlier.get("after") == record["after"] and earlier.get("arrowGroups") == record.get("arrowGroups")
-                            and (step == "representations" or record["before"] == record["after"])):
+                    reference = record["before"] if step == "complex" else record["after"]
+                    if (earlier.get("after") == reference and earlier.get("arrowGroups") == record.get("arrowGroups")
+                            and (step == "representations" or record["before"]["backflows"] == record["after"]["backflows"])):
                         moves = representation_changes(earlier, views, read)
                         if moves:
                             valid["representations"] = moves
@@ -621,7 +706,7 @@ def pilot_metrics(plan, raw, math, physics):
     successor = f"{pilot}/lc/task-correction.successor.actual.json"
     frozen = dict(document(FROZEN).get("scoredPhysicsPayloads", []))
     revisions = check_physics(raw(successor), successor, document(W1), physics, frozen)
-    return {"cases": cases, "chat": registered_tests(raw, CHAT),
+    return {"cases": cases, "chat": registered_tests(raw, CHAT), "complex": complex_changes(plan, raw),
             "planTests": registered_tests(raw, PLAN_TEST),
             "math": check_math(record, math), "physics": revisions}
 
@@ -659,9 +744,9 @@ def working_review(root, report, order=None):
     pilot = pilot_metrics(plan, raw, math, physics)
     if (review == latest["review"] and changes == latest["mathChanges"] and boards == latest["boards"]
             and revised == latest["physicsReview"] and trial == latest.get("methodTrial")
-            and all(value == latest[key] for key, value in pilot.items())) or not (
+            and all(value == latest.get(key, []) for key, value in pilot.items())) or not (
             sum(review.values()) or changes or any(revised.values()) or boards or pilot["chat"] or pilot["planTests"]
-            or pilot["math"] or pilot["physics"] or any(pilot["cases"].values())):
+            or pilot["math"] or pilot["physics"] or pilot["complex"] or any(pilot["cases"].values())):
         return None
     return {**review, **pilot, "mathChanges": changes, "physicsReview": revised, "boards": boards,
             "methodTrial": trial}

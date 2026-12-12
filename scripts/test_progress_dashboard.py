@@ -1067,6 +1067,30 @@ class LearningFlow(unittest.TestCase):
         row["previousExamDataSha256"] = "f" * 64
         self.assertEqual(measure(after), [])
 
+    def test_complex_changes_count_new_and_revised_goals_once_and_require_both_catalogs(self):
+        def encoded(doc):
+            return (json.dumps(doc, ensure_ascii=False, indent=2) + "\n").encode()
+
+        base = {"goals": [{"id": "cluster", "contains": ["sum"]}, {"id": "sum", "requires": ["matrix"]}]}
+        now = {"goals": [{"id": "cluster", "contains": ["axes", "sum"]},
+                         {"id": "axes"}, {"id": "sum", "requires": ["axes"], "titleEn": "Add"}]}
+        record = {"previousCatalogSha256WithoutLearningUnits": hashlib.sha256(encoded(base)).hexdigest(),
+                  "currentCatalogSha256WithoutLearningUnits": hashlib.sha256(encoded(now)).hexdigest(),
+                  "addedGoalIds": ["axes"], "changes": [
+                      {"goalId": "cluster", "previous": {"contains": ["sum"]}, "addedFields": []},
+                      {"goalId": "sum", "previous": {"requires": ["matrix"]}, "addedFields": ["titleEn"]}]}
+
+        def measure():
+            return flow.complex_changes({"complex": "example"}, lambda path: encoded(
+                record if path == "example/view-catalog-delta.actual.json" else now))
+
+        self.assertEqual(measure(), ["axes", "sum"])
+        now["goals"][1]["title"] = "Achsen"
+        self.assertEqual(measure(), [])
+        del now["goals"][1]["title"]
+        record["changes"][1]["previous"]["requires"] = ["other"]
+        self.assertEqual(measure(), [])
+
     def test_one_map_arrow_can_represent_several_pairs_and_recur_in_another_view(self):
         goals = {key: {"title": key.upper()} for key in ["a", "b", "c"]}
         goals["c"]["requires"] = ["a", "b"]
@@ -1079,6 +1103,35 @@ class LearningFlow(unittest.TestCase):
         self.assertIsNone(flow.arrow_groups([row], {"he": 1, "de": 2}, goals))
         goals["c"]["requires"].remove("a")
         self.assertIsNone(flow.arrow_groups([row], regions, goals))
+
+    def test_card_scan_is_bound_to_profiles_release_rules_and_map_inputs(self):
+        path = flow.GYM + "/memory-decks/course.de.json"
+        files = {path: b"current"}
+        record = {"boardInputsSha256": "views", "inputs": {path: hashlib.sha256(files[path]).hexdigest()},
+                  "profiles": [{"subject": subject, "course": "GK", "name": name}
+                               for subject in ("physik", "mathematik") for name in ("he", "by")],
+                  "cards": [{"subject": "mathematik", "course": "GK", "card": "roots",
+                             "before": ["he"], "after": []},
+                            {"subject": "physik", "course": "GK", "card": "force",
+                             "before": ["by", "he"], "after": ["by", "he"]}]}
+
+        def measure():
+            return flow.card_observations(record, "views", files.get)
+
+        self.assertEqual(measure(), {"profiles": 4,
+                                     "before": {"cards": 2, "total": 3, "physik": 2, "mathematik": 1},
+                                     "after": {"cards": 1, "total": 2, "physik": 2}})
+        self.assertIsNone(flow.card_observations(record, "other", files.get))
+        record["cards"][0]["after"] = ["he", "he"]
+        self.assertIsNone(measure())
+        record["cards"][0]["after"] = ["sn"]
+        self.assertIsNone(measure())
+        record["cards"][0]["after"] = []
+        record["cards"].append(record["cards"][0])
+        self.assertIsNone(measure())
+        record["cards"].pop()
+        files[path] = b"changed"
+        self.assertIsNone(measure())
 
     def test_map_counts_require_the_same_view_and_catalog_inputs(self):
         names = [f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{x}.de.json"

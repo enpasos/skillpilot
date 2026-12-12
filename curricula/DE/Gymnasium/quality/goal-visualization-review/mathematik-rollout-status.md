@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-12T03:57:39.618Z
+Generated: 2026-12-12T04:44:22.776Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1319 |
-| Atomare Ziele im Visualisierungs-Scope | 812 |
-| Ziele mit primaerem Visualisierungslink | 812 |
+| Alle Ziele in der Landschaft | 1321 |
+| Atomare Ziele im Visualisierungs-Scope | 814 |
+| Ziele mit primaerem Visualisierungslink | 814 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 812 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 814 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,8 +30,8 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 2 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 2 |
-| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 63 |
+| Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 0 |
+| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 67 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -41,7 +41,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | `accepted` | 29 |
 | `ai-reviewed` | 10 |
 | `approved` | 13 |
-| `pilot` | 760 |
+| `pilot` | 762 |
 
 ## Ledger Decisions
 
@@ -174,6 +174,7 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | Goal ID | Title | Latest ledger decision | Current QA asset SHA-256 |
 | --- | --- | --- | --- |
 | `6c26a00a-ad1e-59cc-93e2-a38e1683665c` | Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten | - | `sha256:8697ead37c9f52e0dbf5474a6a2f964fb249118e0f52b3d29134dbf660d57a23` |
+| `f198e1c7-2c58-4c41-a444-7b3b4040b07e` | Addition und Subtraktion komplexer Zahlen als Verschiebungen deuten | - | `sha256:1fed23dcd25e967ea7ced02214c81c2f7e247e925d1120fc889b269a045c508c` |
 | `74dc4b0d-a167-564c-bdc1-5cf510aee280` | Algebraische Terme ausmultiplizieren | `deferred_provider_limitation` | `sha256:a03a52c3259669e99836770640c2e19ad1e77a7b15a119f5a167ba10c5c539fd` |
 | `96c55cb6-d2c7-5145-8567-b5f570f55a8a` | Algebraische Terme faktorisieren | `deferred_provider_limitation` | `sha256:ad705c2b94b1e59d06d82d6834e4fcef28fb58bcd0750afb75c4a1109e2f920b` |
 | `e2bf726a-126c-5c66-9fbb-6e04c129bb0f` | Äquivalenz durch Begründung oder Gegenbeispiel prüfen | `deferred_provider_limitation` | `sha256:8a49fe5712e844c33ec5f3fdb15cf426c43be60d7008b725650f97d748dba8b5` |
@@ -201,17 +202,13 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `ad26e4d9-b025-57ec-8f25-df4a2415cc62` | Größen mit geeigneten Messmitteln erfassen | `deferred_provider_limitation` | `sha256:110889b4aa70f56e8cc5803ca3cf482bb5400f2a48ea90d4abdf98dcc73f82c1` |
 | `04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8` | Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK) | `deferred_provider_limitation` | `sha256:afef00903c8d8c8d60da5d9e1191b428ff421499e59159cd7d85401626e08056` |
 | `8823e26e-694c-581b-9adf-4db7db6f43c9` | Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen | `deferred_provider_limitation` | `sha256:1d1942cdde3d42dd8086ad98ded83431986b4f6e27487e9f88c450a3d0cfc8a7` |
-| `ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75` | Kettenregel beim Ableiten anwenden (LK) | `deferred_provider_limitation` | `sha256:6c71876d3782952b2e7293092a44f10d536b341f14c46a1b9108079ea8526f8f` |
-| `5c9ac68c-3928-518c-bbe0-e044667035a6` | Konfidenzintervalle im Kontext interpretieren | `deferred_provider_limitation` | `sha256:08326e4e189cf65f7d7ec89bcfb8e7e6a5ea7802782de79fe3c507a7d687f3ea` |
+| `d2b8f4e7-2418-412b-881f-917f04d26fca` | Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen | - | `sha256:8e5eb6aaaa0ed3fc7833f86d98c22b09945fa5eb2394dcbb7cfe34ed6a0bc8ae` |
 
-Weitere 33 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 37 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Linked Without Accepted Ledger Review or Current AI QA
 
-| Goal ID | Title | Link status | Latest ledger decision |
-| --- | --- | --- | --- |
-| `d2b8f4e7-2418-412b-881f-917f04d26fca` | Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen | `pilot` | - |
-| `34200b88-c616-58f6-aa03-efb9fd766f88` | Mittelsenkrechten konstruieren und begründen | `accepted` | `deferred_provider_limitation` |
+Keine Eintraege.
 
 ### Accepted Review Without Link
 
