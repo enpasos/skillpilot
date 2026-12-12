@@ -1,6 +1,6 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Leserhinweis vom 11. Dezember 2026.** Für die nächste fachliche Arbeit an den Lerneinheiten in Mathematik und Physik führt das [Dossier zum Lernfluss](canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) zu den ersten drei Fällen. Die dort vorgeschlagenen Änderungen sind offen. Die folgenden Einträge dokumentieren den jeweiligen Lieferstand des Stufenplan-Auftrags.
+**Stand vom 12. Dezember 2026.** Für Mathematik und Physik beschreibt das [Dossier zum Lernfluss](canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) die sechs Phasen. Die drei ersten Lernwege wurden mit Aufgaben und simulierten Coach-Gesprächen geprüft. Die folgenden Einträge unterscheiden Änderungen am Lernangebot, offene Entwürfe und die noch ausstehende Erprobung mit Lernenden.
 
 Ziel ist die vollständige Umsetzung von **K1–K13 und F1–F7** aus
 [PR #156](https://github.com/enpasos/skillpilot/pull/156), integriert auf
@@ -22,6 +22,22 @@ Ein kleiner Doku-Abschlusscommit oder kurzlebiger Doku-PR ist danach erlaubt;
 er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
+
+## 12. Dezember 2026, 08:54 MEZ – Darstellungen vor der Anwendung und Stromstärke vor der Leiterkraft
+
+[PR #465](https://github.com/enpasos/skillpilot/pull/465) verschiebt 22 Vorbereitungen in 15 Mathematiksichten sowie die Stromstärke in sechs Physiksichten. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 abgeschlossenen Arbeiten hinzu. 0 weitere reale Stufenpläne sind aktiviert.
+
+Die [Leitlinie für alle Fächer](../concept/skill-graph/general-goal-system-and-migration.de.md#sec-sga-goal-system) hält an Themenumfang und zeitlicher Zuordnung des Lehrplans fest, soweit der Lernweg damit zusammenhängend bleibt. Die Vermittlung gestalten wir didaktisch. Ist die Vorbereitung zu spät vorgesehen oder fehlt sie, schließt SkillPilot die Lücke. Die offizielle Zuordnung bleibt erkennbar. Für das Vorziehen der Stromstärke genügt hier eine andere Reihenfolge im Kurs.
+
+**Drei Kontrollstellen**
+
+1. [Klassen 8 und 10](https://github.com/enpasos/skillpilot/blob/076dad2d143af04c5e97a93ddb45278ebf2ca197/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-representations-v1/README.md) führen vom Graphen zum Kostenvergleich und vom Zählen zur Simulation. In 350 Kurskombinationen mit 35.831 Teilansichten sinkt die Zahl der Rückpfeile von 821 auf 763. Die 58 entfallenen Anzeigen verteilen sich auf 15 Mathematiksichten und 25 gemeinsame Angebote mit Physik. Hessen bleibt bei 26. Die korrigierte Zählweise erfasst sechs weitere Teilansichten in Bayern. Die 374 weiteren Hinweise bleiben erhalten.
+2. [Stromstärke](https://github.com/enpasos/skillpilot/blob/076dad2d143af04c5e97a93ddb45278ebf2ca197/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-current-force-v1/c14/README.md) steht in Sachsen und im bundesweiten Angebot vor der Leiterkraft. Die [Aufgabe zur Leiterkraft](https://github.com/enpasos/skillpilot/blob/076dad2d143af04c5e97a93ddb45278ebf2ca197/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-conductor-v1/tasks/README.md) gibt die Richtungen für beide Anordnungen an. Bei zehn von zwölf Punkten müssen auch die einfache und die doppelte Umkehr gelingen. Frühere Belege behalten ihre Fassung. Die Anordnung ändert die Zahl der Rückpfeile nicht.
+3. [Acht frühere Pläne](https://github.com/enpasos/skillpilot/blob/076dad2d143af04c5e97a93ddb45278ebf2ca197/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-phase1-v1/plans/README.md) aus Berlin und Sachsen behalten Ziele, Erfolge und Termine. Eine neue Auswahl für den Berliner Prüfungsabschnitt in Jahrgang 8 umfasst 15 Ziele, im früheren Block bleiben es 16.
+
+**Prüfstand.** In den drei zugehörigen Backendklassen liefen lokal 47 simulierte Chat-Fälle mit Pause, Wiedereinstieg und beiden AutoPilot-Einstellungen, 21 Fälle zu Prüfungen und Importen und acht Fälle zu früheren Plänen erfolgreich durch. Die unabhängige fachliche KI-Prüfung der [Lieferfolge](https://github.com/enpasos/skillpilot/blob/076dad2d143af04c5e97a93ddb45278ebf2ca197/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-current-force-v1/delivery/README.md) zeigte, dass eine vorgegebene Feldrichtung das Verständnis des Feldbildes offenlässt. Die Gegenprobe verlangt nun die Begründung aus der Pollage. Sie gehört zum Einheitenentwurf. Die Erprobung mit Lernenden steht aus.
+
+**Lieferstand.** Offen bis zur Integration und zur erfolgreichen CI auf dem zugehörigen Stand von `main`. Im Entwurf verlangen noch 31 direkte Verweise ein Ziel aus einer späteren Lieferung, davon 19 bereits in der ersten. Als Nächstes folgen die fachlichen Gegenproben zu diesen Voraussetzungen und der Schutz bisheriger Prüfungserfolge.
 
 ## 12. Dezember 2026, 03:09 MEZ – Prüfungen und Lernorte in Mathematik und Physik
 
