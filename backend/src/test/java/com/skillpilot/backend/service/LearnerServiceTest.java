@@ -3535,17 +3535,7 @@ public class LearnerServiceTest {
         return String.valueOf(role);
     }
 
-    @Test
-    @SuppressWarnings("unchecked")
-    void initialScopeKeepsWritableTargetFallbackWhenCompositionHasNoViewId() throws Exception {
-        LearningGoal spanishRoot = landscapeService.getById(CANONICAL_SPANISH_LANDSCAPE_ID)
-                .getGoals()
-                .stream()
-                .filter(goal -> CANONICAL_SPANISH_ROOT_SCOPE_ID.equals(goal.getId()))
-                .findFirst()
-                .orElseThrow();
-        Map<String, LearningGoal> visibleGoals =
-                Map.of(CANONICAL_SPANISH_ROOT_SCOPE_ID, spanishRoot);
+    private static java.lang.reflect.Constructor<?> projectionConstructor() throws NoSuchMethodException {
         Class<?> projectionType = java.util.Arrays.stream(LearnerService.class.getDeclaredClasses())
                 .filter(type -> "GoalProjection".equals(type.getSimpleName()))
                 .findFirst()
@@ -3561,6 +3551,44 @@ public class LearnerServiceTest {
                 PersonalCurriculumLearningScope.class,
                 Map.class);
         constructor.setAccessible(true);
+        return constructor;
+    }
+
+    @Test
+    void preparationPurposeDoesNotDiscloseAnAssessmentAnywhereInThePath() throws Exception {
+        var seed = goal("seed", List.of("step"), List.of());
+        seed.setTitle("Kursziel");
+        var step = goal("step", List.of("prep"), List.of());
+        var prep = goal("prep", List.of(), List.of());
+        var goals = Map.of("seed", seed, "step", step, "prep", prep);
+        var scope = new PersonalCurriculumLearningScope(Set.of("seed"), goals.keySet(),
+                Map.of("prep", List.of("seed", "step", "prep")));
+        var projection = projectionConstructor().newInstance(goals, goals.keySet(), Set.of(),
+                goals, Set.of(), List.of(), true, scope, goals);
+        var row = new FrontierGoal("prep", "Grundlage", "Text", "atomic", "tutor", "Prerequisites met",
+                List.of(), List.of(), null, null, null, null);
+        FrontierGoal visible = ReflectionTestUtils.invokeMethod(learnerService, "withPreparationTarget", row, projection);
+        assertThat(visible.preparationTarget().title()).isEqualTo("Kursziel");
+        for (var link : List.of(seed, step)) {
+            link.setSemanticKind("practiceAssessment");
+            FrontierGoal guarded = ReflectionTestUtils.invokeMethod(learnerService, "withPreparationTarget", row, projection);
+            assertThat(guarded.preparationTarget()).isNull();
+            link.setSemanticKind(null);
+        }
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void initialScopeKeepsWritableTargetFallbackWhenCompositionHasNoViewId() throws Exception {
+        LearningGoal spanishRoot = landscapeService.getById(CANONICAL_SPANISH_LANDSCAPE_ID)
+                .getGoals()
+                .stream()
+                .filter(goal -> CANONICAL_SPANISH_ROOT_SCOPE_ID.equals(goal.getId()))
+                .findFirst()
+                .orElseThrow();
+        Map<String, LearningGoal> visibleGoals =
+                Map.of(CANONICAL_SPANISH_ROOT_SCOPE_ID, spanishRoot);
+        var constructor = projectionConstructor();
         // Seed-stage presentation fixture, before the acquisition closure is compiled.
         Object projection = constructor.newInstance(
                 visibleGoals,

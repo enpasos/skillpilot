@@ -928,6 +928,24 @@ class CourseTaskScopeIntegrationTest {
     }
 
     @Test
+    void switchingBerlinCourseReusesMasteryWithoutPassingTheNewlyOfferedExam() throws Exception {
+        String criterion = "d2b8f4e7-2418-412b-881f-917f04d26fca";
+        String exam = "65cfab82-2269-4a28-880b-5d702e8cfe7a";
+        String id = courseChangingLearner(MATHEMATICS, "DE-BE", "SekII", "GK");
+        assertThat(learningScope(id).requiredByPaths()).containsKey(criterion);
+        assertThat(targets(id)).doesNotContain(exam);
+        masteries.saveAndFlush(new Mastery(learners.findById(id).orElseThrow(), criterion, 1.0));
+        changeCourse(id, MATHEMATICS, "LK");
+        assertThat(learningScope(id).seedAtomicGoalIds()).contains(criterion, exam);
+        assertThat(learningScope(id).requiredByPaths()).doesNotContainKey(criterion);
+        assertThat(learnerService.getMastery(id)).containsEntry(criterion, 1.0).doesNotContainKey(exam);
+        changeCourse(id, MATHEMATICS, "GK");
+        assertThat(learningScope(id).requiredByPaths()).containsKey(criterion);
+        assertThat(targets(id)).doesNotContain(exam);
+        assertThat(learnerService.getMastery(id)).containsEntry(criterion, 1.0).doesNotContainKey(exam);
+    }
+
+    @Test
     void switchingCourseRecountsTheDeckAndKeepsTheExcludedRecallAndSchedule() throws Exception {
         String id = courseChangingLearner(MATHEMATICS, "DE-HE", "SekII", "LK");
         Instant time = Instant.parse("2026-12-01T10:00:00Z");

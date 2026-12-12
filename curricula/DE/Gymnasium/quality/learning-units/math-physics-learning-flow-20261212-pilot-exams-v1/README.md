@@ -4,6 +4,8 @@ Beim Fadenpendel erreicht die Kugel am tiefsten Punkt die größte **kinetische*
 
 Die [erste Auswertung](../math-physics-learning-flow-20261211-v1/README.md) hatte die beiden Energieteile zusammengerechnet. Die Summe von 16 Punkten verdeckte die Lücke. Die neue Gegenprobe lässt die Person alle Nebenrechnungen richtig lösen und genau eine zentrale Aussage bis zum Schluss falsch begründen. Dann muss das Ergebnis unter der Bestehensgrenze liegen.
 
+[Fall A im offenen Kurs](chat.md) prüft die andere Seite desselben Problems. Die Person muss zunächst die passende Vorbereitung finden und ohne vorweggenommene Lösung erarbeiten können.
+
 ## Vier Gegenproben aus den Lernwegen B und C
 
 Die Punkte in der letzten Spalte gelten bei voller Leistung in jedem anderen Teil. Die jeweilige Fehlvorstellung ist fachlich eingeordnet. Die Berechnung prüft, was aus dieser Einordnung folgt.

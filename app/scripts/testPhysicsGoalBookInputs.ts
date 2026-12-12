@@ -2121,15 +2121,27 @@ type StageScoringSuccessor = {
   reviewAuthority: string; humanApproval: boolean
   newOfficialWholeGoalCredit: boolean; cutAndPlacementsUnchanged: boolean; planningCreditGranted: boolean; learnerResultTransfer: boolean; r2?: EvidenceFile
 }
-const materialRegistrySuccessor = readJson<{ before: EvidenceFile; after: EvidenceFile
-  allowedDelta: { path: string; operation: string; appended: string[] }; unchangedReviewedPlanningReleases: Record<string, string> }>(
+type RegistryAppend = { before: EvidenceFile; after: EvidenceFile
+  allowedDelta: { path: string; operation: string; appended: string[] }; unchangedReviewedPlanningReleases: Record<string, string> }
+const materialRegistrySuccessor = readJson<RegistryAppend>(
   'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/material-registry-successor.actual.json')
 {
-  const registry = readJson<{ materials: string[]; reviewedPlanningReleases: Record<string, string> }>(materialRegistrySuccessor.after.path)
-  const { appended } = materialRegistrySuccessor.allowedDelta
-  assert.deepEqual([materialRegistrySuccessor.allowedDelta.path, materialRegistrySuccessor.allowedDelta.operation], ['/materials', 'append'])
-  assert.deepEqual(registry.materials.slice(registry.materials.length - appended.length), appended)
-  assert.deepEqual(registry.reviewedPlanningReleases, materialRegistrySuccessor.unchangedReviewedPlanningReleases)
+  const pilot = readJson<RegistryAppend>(
+    'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-pilot-exams-v1/material-registry-successor.actual.json')
+  assert.deepEqual(pilot.before, materialRegistrySuccessor.after)
+  const raw = readFileSync(resolve(repoRoot, pilot.after.path), 'utf8')
+  assert.equal(sha256(raw), pilot.after.sha256)
+  const registry = JSON.parse(raw) as { materials: string[]; reviewedPlanningReleases: Record<string, string> }
+  // Peel off each append in reverse order. Reproduce the full, byte-exact registry at every review.
+  for (const change of [pilot, materialRegistrySuccessor]) {
+    const { path, operation, appended } = change.allowedDelta
+    assert.deepEqual([path, operation], ['/materials', 'append'])
+    assert.equal(change.before.path, change.after.path)
+    assert.deepEqual(registry.reviewedPlanningReleases, change.unchangedReviewedPlanningReleases)
+    assert.ok(appended.length > 0)
+    assert.deepEqual(registry.materials.splice(-appended.length), appended)
+    assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'), change.before.sha256)
+  }
 }
 const stageScoringHashes: Record<string, string> = {
   'a8dc0290-9f80-5763-8943-e16b8d2aa860': 'a868da38f0d2515b0d7f50139889e09785f67c02f63e5dccba0992a0130ff2b4',
@@ -2230,8 +2242,6 @@ for (const row of currentStageOffers.assessments) {
   // introduction records of the new unit openings. Its successor record continues that state exactly: the bound
   // bytes are its predecessor, the current bytes its successor, and only materials were appended.
   assert.deepEqual(materialRegistrySuccessor.before, successor.materialRegistry)
-  assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, materialRegistrySuccessor.after.path))).digest('hex'),
-    materialRegistrySuccessor.after.sha256)
   // The offer bound the Hessian parent material in its state before the mixed E.1 exam was retired.
   // The retirement record continues that state: the current bytes differ only by the removed
   // closing-exam binding, and the planning parts, credit and fingerprint named below are unchanged.
