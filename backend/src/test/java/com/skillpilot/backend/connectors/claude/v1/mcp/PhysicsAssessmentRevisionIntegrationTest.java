@@ -42,24 +42,30 @@ class PhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTe
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final Path DELTA = Path.of("../curricula/DE/Gymnasium/quality/learning-units/"
             + "math-physics-learning-flow-20261212-physics-v1/tasks/catalog-delta.actual.json");
+    private static final Path METHODS = Path.of("../curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-methods-v1/tasks/catalog-delta.actual.json");
 
     @Autowired private ClaudeV1CapabilityService capabilities;
     @Autowired private CoachStateProjection projection;
     @Autowired private VerifiedExamPassRepository receipts;
 
     enum Exam {
-        GRAVITATION("8a1d4093-9832-5010-b1ca-9d32d8c05afa", 18, 25),
-        COLOURS("2c195204-2e21-5369-8782-7bf4fc41bf9f", 10, 14),
-        MATTER_WAVES("2c3f9ee1-fe78-5583-8eb1-fa6369b95905", 18, 25);
+        GRAVITATION("8a1d4093-9832-5010-b1ca-9d32d8c05afa", 18, 30, 25, 30),
+        COLOURS("2c195204-2e21-5369-8782-7bf4fc41bf9f", 10, 17, 14, 17),
+        MATTER_WAVES("2c3f9ee1-fe78-5583-8eb1-fa6369b95905", 18, 30, 25, 30),
+        TIME_STEPS("3791c574-2194-52fa-846b-ee1d4e2c5877", 11, 12, 51, 60);
 
         final String id;
         final double historicalPass;
+        final double historicalMaximum;
         final double pass;
+        final double maximum;
 
-        Exam(String id, double historicalPass, double pass) {
+        Exam(String id, double historicalPass, double historicalMaximum, double pass, double maximum) {
             this.id = id;
             this.historicalPass = historicalPass;
+            this.historicalMaximum = historicalMaximum;
             this.pass = pass;
+            this.maximum = maximum;
         }
     }
 
@@ -122,6 +128,7 @@ class PhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTe
         assertThat(examPasses.findForGoal(learnerId, exam.id)).singleElement().satisfies(receipt -> {
             assertThat(receipt.fingerprint()).isEqualTo(current.fingerprint());
             assertThat(receipt.passingPoints()).isEqualTo(exam.pass);
+            assertThat(receipt.maxPoints()).isEqualTo(exam.maximum);
             assertThat(receipt.earnedPoints()).isEqualTo(exam.pass);
             assertThat(receipt.planningCreditBindingIds()).isEmpty();
         });
@@ -139,12 +146,14 @@ class PhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTe
         masteryRepository.saveAndFlush(new Mastery(learner, exam.id, 1.0));
         assertThat(examPasses.findForGoal(learnerId, exam.id)).isEmpty();
         double maximum = landscapeDefinitions.getGoalDefinition(exam.id).getExamData().getScoring().getMaxPoints();
+        assertThat(maximum).isEqualTo(exam.maximum);
         transactions.executeWithoutResult(ignored ->
-                examPasses.record(learnerId, exam.id, old, exam.historicalPass, maximum, exam.historicalPass));
+                examPasses.record(learnerId, exam.id, old, exam.historicalPass, exam.historicalMaximum, exam.historicalPass));
         var prior = examPasses.findForGoal(learnerId, exam.id).getFirst();
         assertThat(prior.fingerprint()).isEqualTo(old.fingerprint()).isNotEqualTo(current.fingerprint());
         assertThat(prior.earnedPoints()).isEqualTo(exam.historicalPass).isLessThan(exam.pass);
         assertThat(prior.passingPoints()).isEqualTo(exam.historicalPass);
+        assertThat(prior.maxPoints()).isEqualTo(exam.historicalMaximum);
         var archive = mapper.readValue(
                 mapper.writeValueAsBytes(learners.exportLearner(learnerId)), SignedLearnerDataDTO.class);
 
@@ -155,6 +164,7 @@ class PhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTe
                 examPasses.record(learnerId, exam.id, current, exam.pass, maximum, exam.pass));
         var later = examPasses.findForGoal(learnerId, exam.id).getFirst();
         assertThat(later.fingerprint()).isEqualTo(current.fingerprint());
+        assertThat(later.maxPoints()).isEqualTo(exam.maximum);
         learners.importLearner(learnerId, archive);
         learners.importLearner(learnerId, archive);
         assertThat(examPasses.findForGoal(learnerId, exam.id)).containsExactlyInAnyOrder(prior, later);
@@ -179,17 +189,18 @@ class PhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRouteTe
 
     private void configure(Exam exam) throws Exception {
         if (exam == Exam.COLOURS) configureSubjectTestCurriculum(null, "SekI", "GK", "DE-BW", PHYSICS);
+        else if (exam == Exam.TIME_STEPS) configureSubjectTestCurriculum("G9", "SekII", "GK", "DE-HE", PHYSICS);
         else configureSubjectTestCurriculum("G9", "SekII", "LK", "DE-HE", PHYSICS);
     }
 
     private AssessmentMaterialRevision previous(Exam exam) throws Exception {
-        JsonNode changes = mapper.readTree(DELTA.toFile()).required("changes");
+        Path source = exam == Exam.TIME_STEPS ? METHODS : DELTA;
+        JsonNode changes = mapper.readTree(source.toFile()).required("changes");
         JsonNode change = StreamSupport.stream(changes.spliterator(), false)
                 .filter(row -> exam.id.equals(row.required("goalId").asText())).findFirst().orElseThrow();
         ExamData prior = mapper.treeToValue(change.required("previousExamData"), ExamData.class);
         assertThat(prior.getScoring().getPassingPoints()).isEqualTo(exam.historicalPass);
-        assertThat(prior.getScoring().getMaxPoints())
-                .isEqualTo(landscapeDefinitions.getGoalDefinition(exam.id).getExamData().getScoring().getMaxPoints());
+        assertThat(prior.getScoring().getMaxPoints()).isEqualTo(exam.historicalMaximum);
         return AssessmentMaterialRevision.of(prior);
     }
 

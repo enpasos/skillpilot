@@ -20,7 +20,10 @@ import { buildLearnerNavigationProjection } from '../../../../../../app/src/util
 import { buildDirectChildrenMap } from '../../../../../../app/src/utils/treeProjectionRuntime.ts'
 
 const physicsReview = process.argv.includes('--physics')
-const base = physicsReview ? 'ca3badd058df2a28ea74535452200e040579bd35' : '41a45e62d4375fe82818c45022243db93ada520c'
+const methodReview = process.argv.includes('--methods')
+assert(!(physicsReview && methodReview), 'Choose one successor')
+const base = methodReview ? '51229f13c94ccc1dacbef2dcc83f9bbe276c1eb4'
+  : physicsReview ? 'ca3badd058df2a28ea74535452200e040579bd35' : '41a45e62d4375fe82818c45022243db93ada520c'
 const root = 'curricula/DE/Gymnasium/'
 type Offering = { doc: SkillLandscape; view: CompositionView }
 
@@ -173,13 +176,17 @@ const result = {
     jurisdiction: jurisdiction ?? 'DE', before: totals(before.filter(row => row.jurisdiction === jurisdiction)),
     after: totals(after.filter(row => row.jurisdiction === jurisdiction)),
   })),
-  diff, ...(physicsReview ? { arrowGroups: groupArrows() } : {}),
+  diff, ...(physicsReview || methodReview ? { arrowGroups: groupArrows() } : {}),
 }
 const priorEvidence = new URL('./boards.actual.json', import.meta.url)
 if (physicsReview) assert.deepEqual(result.before, JSON.parse(readFileSync(priorEvidence, 'utf8')).after)
-const evidence = physicsReview
-  ? new URL('../math-physics-learning-flow-20261212-physics-v1/boards.actual.json', import.meta.url)
-  : priorEvidence
+const physicsEvidence = new URL('../math-physics-learning-flow-20261212-physics-v1/boards.actual.json', import.meta.url)
+const methodEvidence = new URL('../math-physics-learning-flow-20261212-methods-v1/boards.actual.json', import.meta.url)
+if (methodReview) {
+  assert.deepEqual(result.before, JSON.parse(readFileSync(physicsEvidence, 'utf8')).after)
+  assert.deepEqual(after, before, 'Scoring and teaching text do not move any board entries')
+}
+const evidence = methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
 if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(result, null, 2) + '\n')
 else assert.deepEqual(result, JSON.parse(readFileSync(evidence, 'utf8')))
 console.log(result.before, result.after, 'changed combinations', diff.length)

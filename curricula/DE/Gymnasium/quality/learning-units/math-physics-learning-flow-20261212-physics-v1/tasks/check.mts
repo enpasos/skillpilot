@@ -18,13 +18,16 @@ const specs = [
   { prefix: '8a1d4093', previous: 18, passing: 25, weights: [6, 6, 6, 6, 6], secured: 146, missing: '37f17e7e', views: 32, readings: 32 },
   { prefix: '2c195204', previous: 10, passing: 14, weights: [6, 6, 5], secured: 4, missing: '6a4c6042', views: 53, readings: 87 },
   { prefix: '2c3f9ee1', previous: 18, passing: 25, weights: [8, 10, 6, 6], secured: 78, views: 32, readings: 32 },
+  { prefix: '3791c574', previous: 11, passing: 51, weights: [10, 10, 10, 10, 10, 10], secured: 73, views: 68, readings: 68 },
 ]
 const gym = 'curricula/DE/Gymnasium/'
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'))
 const local = (file: string) => read(resolve(import.meta.dirname, file))
-const rows = local('task-correction.successor.actual.json').rows
-const examples = local('counterexamples.json').rows
-const changes = local('catalog-delta.actual.json').changes
+const methods = '../../math-physics-learning-flow-20261212-methods-v1/tasks/'
+const reports = ['', methods]
+const rows = reports.flatMap(folder => local(folder + 'task-correction.successor.actual.json').rows)
+const examples = reports.flatMap(folder => local(folder + 'counterexamples.json').rows)
+const changes = reports.flatMap(folder => local(folder + 'catalog-delta.actual.json').changes)
 const ledger = read(gym + 'quality/release-model/physik.semantic-kinds.json')
 const catalog = loadCanonicalCatalog()
 const current = new KnowledgeContextIndex(catalog)
@@ -75,6 +78,23 @@ for (const [i, spec] of specs.entries()) {
   assert.equal(ledger.decisions.find((d: {goalId: string}) => d.goalId === id).sourceFingerprint,
     fingerprintSemanticKindSourceGoal(goal))
   const material = ['taskContent', 'taskContentEn', 'solutionContent', 'solutionContentEn', 'scoring']
+  const isTimeStep = spec.prefix === '3791c574'
+  if (isTimeStep) {
+    material.push('reviewNote')
+    const review = local(methods + 'review.actual.json')
+    assert.equal(review.goalId, id)
+    assert.equal(review.currentExamDataSha256, w1RowDigest(now))
+    assert.equal(review.reviewedExamDataSha256, w1RowDigest({...now, reviewNote: review.previewNote}))
+    for (const field of ['taskRevision', 'rubricRevision']) {
+      assert.equal(review.prior[field], row.previousReviewRevisions[field])
+      assert.equal(review.reviewed[field], row.currentReviewRevisions[field])
+    }
+    assert.deepEqual(goal.requires, [byPrefix('ac25ffe3').id])
+    assert.deepEqual(now.coveredGoalIds, goal.requires)
+    for (const code of ['761a0879', '12260012', 'f39c49c7', 'c9df47fa', '1842da92', 'f6574cdc', 'fc34449a', 'f378917f']) {
+      assert(!relevant.some(id => id.startsWith(code)), code)
+    }
+  }
   const untouched = (exam: object) => Object.entries(exam).filter(([field]) => !material.includes(field))
   assert.deepEqual(untouched(now), untouched(prior))
   assert.equal(now.reviewStatus, 'released')
@@ -96,7 +116,8 @@ for (const [i, spec] of specs.entries()) {
   assert.throws(() => w1(physics, [...without, {...pin, successorRecord:{...pin.successorRecord,sha256: w1Digest('wrong')}}]), /successor record bytes/)
   const score = now.scoring!
   assert.equal(prior.scoring!.passingPoints, spec.previous)
-  assert.equal(score.maxPoints, prior.scoring!.maxPoints)
+  if (isTimeStep) assert.deepEqual([prior.scoring!.maxPoints, score.maxPoints], [12, 60])
+  else assert.equal(score.maxPoints, prior.scoring!.maxPoints)
   assert.equal(score.passingPoints, spec.passing)
   assert(score.passingPoints * 100 <= score.maxPoints * 85)
   assert.deepEqual(score.steps.map(s => s.points), spec.weights)
@@ -106,6 +127,7 @@ for (const [i, spec] of specs.entries()) {
   for (const [j, step] of score.steps.entries()) {
     assert(step.description?.trim() && step.descriptionEn?.trim())
     const counter = probe.steps[j]
+    if (isTimeStep) assert.equal(counter.subpoints.reduce((a: number,b: number) => a+b, 0), step.points)
     assert(counter.contradiction && counter.correctiveReason)
     assert.equal(score.maxPoints - step.points, counter.missingCoreMaximum)
     assert(counter.missingCoreMaximum < score.passingPoints)
@@ -131,7 +153,7 @@ for (const sample of [[9, 1, 3, 7], [400, 100, 100, 400]]) {
 }
 
 const previousStatus = w1(previous, unchangedPins)
-assert.equal(currentStatus.successors, previousStatus.successors + 3)
+assert.equal(currentStatus.successors, previousStatus.successors + specs.length)
 for (const id of ids) assert.throws(() => w1(previous, [...unchangedPins, ...pinRows(id)]), /stale successor entry/)
 const oldIndex = new KnowledgeContextIndex(catalog.map(doc => doc === physics ? previous : doc))
 for (const key of current.graph.atomicKeys(physics.landscapeId)) {
@@ -171,7 +193,7 @@ for (const name of files) {
     readings++
     for (const [i,id] of ids.entries()) {
       if (!next.learner.targetOrder!.includes(id)) continue
-      if (i !== 1) assert.equal(courseProfile, 'LK')
+      if (['8a1d4093', '2c3f9ee1'].includes(specs[i].prefix)) assert.equal(courseProfile, 'LK')
       if (courseProfile === profile) offers[i].views++
       offers[i].readings++
     }
