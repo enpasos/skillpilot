@@ -14,53 +14,54 @@
 <a id="sec-sga-unit-design"></a>
 ## 12. Entwurfskriterien und Beispiele für Lerneinheiten
 
-**Arbeitsfassung für die Fachrunde vom 19. November 2026.** Die Regeln für repräsentative Abschlüsse sind Vorschläge. Die bestehenden Fach- und Prüfverträge gelten bis zu einer Produktentscheidung weiter.
+Ein Ball fliegt senkrecht nach oben und kehrt nach vier Sekunden auf die Abwurfhöhe zurück. Seine mittlere Geschwindigkeit in vertikaler Richtung war null. Wie passt das zu der weiten Strecke, die er zurückgelegt hat? Und in welchem Augenblick war seine Geschwindigkeit tatsächlich null?
 
-Eine [Lerneinheit](learning-units.de.md) braucht ein verständliches Lernversprechen. Soll sie direkt nachweisbar sein, gehört eine zweite Frage zum Entwurf. Welche selbstständige Leistung würde uns überzeugen, dass jemand dieses Versprechen auf dem angegebenen Niveau einlöst?
+Solche Fragen geben dem **kanonischen Lernfluss** seine Richtung. Lernende entdecken eine Idee, verstehen, was sie erklärt, und setzen sie später selbstständig in einer neuen Situation ein. Beim Entwurf einer [Lerneinheit](learning-units.de.md) klären wir deshalb zuerst, welche Frage die Einheit eröffnet, welche Idee sie erschließt und woran man das neue Können erkennt. Danach ordnen wir die vorhandenen Ziele und Aufgaben zu.
 
-Am Beispiel der hessischen Kinematik betrachten wir eine vorhandene Kindeinheit und einen möglichen Abschluss für ihre Elterneinheit E.1. Ein zweites Beispiel aus der Mathematik zeigt, wie sich dieselbe Frage beim Zahlverständnis stellt. Die [Unterlage für die Fachrunde](unit-assessment-discussion-2026-11-19.de.md) enthält die E.1-Aufgabenentwürfe, Bewertungsbeispiele und offenen Entscheidungen.
+Die Beispiele erläutern den Entwurf. Für Abschluss und Anerkennung gelten die Verträge der jeweiligen Einheit. Der [Vorschlag vom 19. November 2026](unit-assessment-discussion-2026-11-19.de.md) zu repräsentativen Einheitenprüfungen bleibt eine eigene, offene Frage.
 
 <a id="1-establish-a-secure-foundation"></a>
 <a id="sec-sga-ud-foundation"></a>
-### 12.1. Ein tragfähiges Fundament legen
+### 12.1. Kanonischer Lernfluss in Mathematik und Physik
 
-Eine Lerneinheit bündelt einen zusammenhängenden Erkenntnisschritt: Lernende verstehen ein Modell oder einen fachlichen Zusammenhang und können damit selbstständig handeln. Die Motivation erklärt, welche Frage dadurch beantwortbar wird und warum sich der Aufwand lohnt. Eine Einheit kann einem vertrauten Thema entsprechen; ebenso kann sie eine neue Denkweise erschließen, die mehrere Themen verbindet. Ihr Umfang folgt diesem Lernversprechen. Auch eine abschließende Anwendung oder Synthese kann eine Einheit bilden; sie braucht keine nachfolgende Einheit als Existenzberechtigung.
+Die Physik fragt, wie sich die Bewegung des Balls beschreiben und vorhersagen lässt. Die Mathematik fragt allgemeiner, wie aus der Änderung einer Größe über ein Intervall ihre Änderungsrate an einer Stelle hervorgeht. Beide Fächer verfolgen eigene Fragen. Sie treffen sich dort, wo eine Idee aus dem einen Fach im anderen eine Erklärung oder Vorhersage ermöglicht.
 
-Der reguläre Weg führt von einer Leitfrage über Erklärung, Beispiel und Übung zur selbstständigen Anwendung. Wer die Einheit bereits kennt, kann direkt zeigen, was er kann. Vorher soll sichtbar sein, welche Teile erforderlich sind und welche bereits anerkannt vorliegen. Für beide Wege gilt derselbe fachliche Maßstab.
+| Erkenntnisschritt | Was Lernende am Beispiel des Balls tun können |
+| --- | --- |
+| Beobachten | Aufstieg, Umkehr und Abstieg beschreiben und gleiche Höhen zu verschiedenen Zeiten erkennen. |
+| Messen und rechnen | Die vorzeichenbehaftete Höhenänderung durch die verstrichene Zeit teilen. Auf dem ganzen Flug heben sich die Änderungen auf. Die zurückgelegten Strecken addieren sich. |
+| Darstellen | Im Zeit-Ort-Diagramm die Steigung der Sekante für ein Intervall deuten und untersuchen, wie sie sich bei kürzeren Intervallen verändert. |
+| Verallgemeinern | Die Tangentensteigung als lokale Änderungsrate deuten und aus den Steigungen an einzelnen Stellen die Ableitungsfunktion gewinnen. |
+| Anwenden | Am höchsten Punkt die waagerechte Tangente erklären und begründen, warum die Beschleunigung auch bei $v=0$ nach unten zeigt. |
+| Modellieren und prüfen | Für einen Wurf von einer Plattform Anfangswerte und Achsenrichtung wählen, die Flugzeit vorhersagen und die Vorhersage mit Messwerten vergleichen. |
 
-Ein Urteil über die Einheit darf auf repräsentativen Leistungen beruhen. Ein Rechenfehler kann mit dem Lernversprechen vereinbar sein. Wenn die Person ein für das Versprechen zentrales Modell grundlegend missversteht und dennoch besteht, tragen Aufgabe und Bewertungsregel das Urteil nicht. Fachleute prüfen beide Fälle mit konkreten Antworten.
+Die Schritte können sich über mehrere Schuljahre verteilen. Beim Wiederaufgreifen einer Idee zeigt der Auftakt, was das vertraute Modell schon erklärt und wo es an seine Grenze kommt. Eine mittlere Geschwindigkeit beschreibt ein Intervall. Um den Zeitpunkt der Umkehr zu finden, brauchen wir eine Aussage über einzelne Augenblicke. Den umgekehrten Weg von der Geschwindigkeit zur Ortsänderung zeigt Abschnitt [12.4](#sec-sga-ud-phys-math) zunächst ohne Integralrechnung.
+
+**Die Mathematik führt die Frage weiter.** Beim Wurf mit positiver Achse nach oben gilt am höchsten Punkt $v=0$ und $a<0$. Reicht schon die waagerechte Tangente für einen Hoch- oder Tiefpunkt? An einer inneren Stelle mit $f'(x_0)=0$ sichert $f''(x_0)<0$ einen Hochpunkt und $f''(x_0)>0$ einen Tiefpunkt. Bei $f''(x_0)=0$ bleibt die Frage offen. Für $f(x)=x^3$ und $g(x)=x^4$ verschwinden bei null beide Ableitungen. Nur bei $g$ wechselt die erste Ableitung dort das Vorzeichen von Minus zu Plus. Der Vergleich erklärt, warum nur $g$ dort einen Tiefpunkt hat.
+
+**Die Physik prüft das Modell.** Wer für denselben Wurf die positive Achsenrichtung umkehrt, erhält andere Vorzeichen für Geschwindigkeit und Beschleunigung. Die vorhergesagte Flugzeit muss gleich bleiben. An dieser Veränderung sieht man, ob die Person Messung, Darstellung und Modell selbstständig verbinden kann.
 
 <a id="2-recognising-a-meaningful-boundary"></a>
 <a id="sec-sga-ud-boundary"></a>
 ### 12.2. Eine sinnvolle Einheitsgrenze erkennen
 
-Eine Grenze wird durch ein verständliches gemeinsames Lernversprechen und durch eine selbstständige Anwendung getragen, die den gesamten beanspruchten Erkenntnisschritt prüfen kann. Ein erkennbarer Übergang zu späteren Anforderungen ist ein weiterer wichtiger Grund; eine Abschlusseinheit benötigt keinen Nachfolger. Fachliche Nähe und dichte Voraussetzungsverbindungen sind Hinweise, kein automatischer Zuschnitt. Auch eine sparsame, transitiv minimale Kette kann eng zusammenhängen. Gemeinsame Grundlagen wie Gleichungen oder Zahlverständnis verbinden viele Themen, ohne sie zu einer einzigen Rieseneinheit zu verschmelzen.
+Das Lernversprechen bestimmt, was zusammengehört. Für den grafischen Einstieg in die Ableitung könnte es lauten „Ich kann an einem unbekannten Graphen erklären, wie aus mittleren Änderungsraten die Steigung an einem Punkt hervorgeht.“ Eine Aufgabe, die dazu zwingend eine symbolische Grenzwertrechnung verlangt, prüft mehr. Entweder gehört diese Rechnung ausdrücklich zum Anspruch oder die Aufgabe für den gemeinsamen Kern muss sich grafisch lösen lassen.
 
-Im Zielbild folgen Cockpit-Baum und grafische Lernkarte im selben persönlichen Ausschnitt derselben Hierarchie von Einheiten und atomaren Zielen. Ein Fachziel hat in beiden Ansichten denselben Elternpfad. Voraussetzungen und verlinkte Materialien dürfen auf anderen Tafeln erscheinen. Ihre fachliche Zuordnung bleibt dabei erhalten.
+**Vom Kern zur Erweiterung.** Eine Erweiterung fügt ein eigenes Können hinzu. Sie kann in einem Kurs verpflichtend sein. Für den Kern prüfen wir die Voraussetzungen und lösen die Aufgabe einschließlich aller für das Bestehen nötigen Schritte ohne die Erweiterung und ohne Vorgriff auf spätere Einheiten. Auch eine passende Überschrift und eine formal gültige Reihenfolge können eine solche Lücke verdecken.
 
-Ungeeignet sind folgende Begründungen:
+**Vom Fach zum Kurs.** Gleiches Können behält fachübergreifend dieselbe Zielidentität. Das Kriterium für Extremstellen mit der zweiten Ableitung kann in einem Kurs ein reguläres Ziel mit eigener Prüfung sein und in einem anderen nur die nötige Vorbereitung auf die begründete Wahl eines Verfahrens. Die Vorbereitung bringt ihre Prüfung nicht automatisch mit. Deshalb vergleichen wir den Lernweg auch mit einem Kurs, in dem das Ziel eine andere Rolle hat (Abschnitt [3.3](view-projection-and-goal-placement.de.md#sec-sga-vp-units)). Im Gespräch hilft ein Satz zum konkreten Bedarf. „Mit der Steigung kannst du gleich herausfinden, wie schnell der Ball in diesem Augenblick ist.“
 
-- „Es gibt schon eine Prüfung": Die Prüfung muss aus dem Lernversprechen hervorgehen; ihr vorhandener Zuschnitt bestimmt nicht die Einheit.
-- „Die Gruppe braucht mindestens ein paar Ziele": Der Zuschnitt ergibt sich aus dem Lernversprechen und der nachweisbaren Anwendung. Ein einzelnes atomares Ziel wird direkt angezeigt. Ein Ordner, der nur dieses Ziel enthält und keinen eigenständigen Lernweg eröffnet, entfällt in der Lernnavigation.
-- „Die Überschrift wirkt aufgeräumt": Eine zusätzliche Oberüberschrift erzeugt weder fachlichen Zusammenhang noch ein neues Lernergebnis.
-- „Dann passen alle Kanten": Voraussetzungen werden weder erfunden noch entfernt, um eine gewünschte Zerlegung nachträglich passend zu machen.
+**Vom Thema zum Modul.** Ein Fachstrang wie Mechanik kann an mehreren Stellen des Kurses wiederkehren. Ein Vergleich von Federpendel und elektrischem Schwingkreis braucht beide Modelle. Ob schon die Erklärung des Schwingkreises das Pendel voraussetzt, entscheidet der konkrete Erklärungsschritt. Ein Modul fasst nur Einheiten zusammen, die sich im vorgesehenen Lernfluss zusammenhängend bearbeiten lassen. Seine Größe und die Zahl der Module ergeben sich für jedes Fach einzeln. Eine abschließende Synthese kann für sich stehen.
 
-Eine fachlich fragwürdige Kante ist ein Befund für sich. Ihre Überprüfung darf nicht dadurch ersetzt werden, dass die Bedeutung der beteiligten Ziele stillschweigend verengt wird. Selbst eine atomar azyklische Folge kann durch ungünstige Gruppierung einen Widerspruch zwischen ganzen Blöcken erzeugen; Grenze oder Schachtelung müssen dann überdacht werden.
+Wie lässt sich die Grenze prüfen? Wir lösen eine Aufgabe aus der ersten Einheit mit dem bis dahin verfügbaren Wissen. Müssen wir dabei auf die nächste Einheit vorgreifen, prüfen wir die Gliederung und den fachlichen Bedarf am Lernversprechen. Jede Änderung einer Voraussetzung braucht eine eigene fachliche Begründung.
 
 <a id="the-knowledge-context-of-a-unit"></a>
 <a id="sec-sga-ud-frame"></a>
 #### 12.2. Der Wissenskontext einer Einheit
 
-Was die Ziele einer Einheit ausgestaltet, richtet sich an Lernende, die manches wissen und anderes noch nicht. Dieses Wissen ist der [Wissenskontext](knowledge-context.de.md): eine Projektion des Skill-Graphen, die für jedes Ziel sagt, worauf es aufbaut, was gesichert ist, was auf ihm aufbaut und welcher benachbarte Stoff noch nicht gesichert ist (Anforderung des Product Owners vom 13. November 2026). Der Wissenskontext einer Einheit ist die Vereinigung der Kontexte ihrer eigenen Ziele und Prüfungen. Für eine Einheit wird nichts von Hand geschrieben.
+Der [Wissenskontext](knowledge-context.de.md) zeigt für jedes Ziel, welches Vorwissen der Graph sichert. Der Überblick über die ganze Einheit hilft beim Entwurf. Für eine Erklärung zählt das Vorwissen am jeweiligen Lernziel. Für eine Prüfung zählen die Voraussetzungen dieser Prüfung, auch in Musterlösung und Bewertungsraster.
 
-In einer Einheit zum Ableiten ganzrationaler Funktionen sichert der Kontext Potenzfunktionen mit natürlichen Exponenten, ihre Vielfachen und Summen sowie die Regeln, die die Einheit erarbeitet. Trigonometrische Funktionen, Exponential- und Logarithmusfunktionen sowie Produkt- und Kettenregel sind nicht gesichert. Eine Anwendung in dieser Einheit und ebenso das Bild eines ihrer Ziele zeigt dann eine ganzrationale Funktion und nie $\sin x$ oder $e^x$, so naheliegend ein solches Beispiel für jemanden wirkt, der das ganze Fach kennt.
-
-Für den Entwurf einer Einheit folgen daraus zwei Regeln:
-
-1. **Jede Ausgestaltung bleibt im Kontext.** Aufgaben und Musterlösungen der eigenen Prüfungen, Lernkarten, Übungsaufgaben, Lernzielbilder und die Beispiele des Coachs zu den Zielen der Einheit benutzen nur, was der Kontext sichert und was die Einheit erarbeitet. Was ihn verlässt, ist der falschen Einheit zugeordnet oder wird geändert.
-2. **Der Graph muss ausreichen.** Braucht die Einheit etwas, das ihr Kontext nicht sichert, fehlt dem Graphen eine Voraussetzung, greift ein Ziel in späteren Stoff, oder die Grenze stimmt nicht. Das ist ein Befund für die Fachprüfung. Keine Kante wird erfunden und kein Zieltext verengt, um ihn zu beseitigen.
-
-Der Kontext wird abgeleitet, bevor Aufgaben, Karten und Bilder der Einheit geschrieben oder geprüft werden. Er ist in jedem Lehrplankontext derselbe, weil die Voraussetzungsrelation kanonisch ist: Weder „im selben Schuljahr vorgesehen" noch eine `after`-Reihenfolge zwischen Geschwistereinheiten schaltet Konzepte in $W(g)$ frei; beim E3-Fall zweier verschiedener Kindeinheiten ordnet `after` die benötigte Kindeinheit vor der abhängigen an (bei einem eigenen Atom ordnet der Bedarf selbst), während allein atomare `requires`-Pfade Begriffe für Aufgaben, Karten, Bilder und Erklärungen sichern.
+So kann eine Einheit zunächst Ableitungen ganzrationaler Funktionen erarbeiten. Ein Beispiel mit $\sin x$ oder $e^x$ verlangt zusätzliche Kenntnisse. Solange diese fehlen, wählen wir ein Beispiel aus den ganzrationalen Funktionen. Braucht schon die versprochene Leistung selbst weiteres Vorwissen, prüfen wir den Voraussetzungspfad oder die Einheitsgrenze.
 
 <a id="3-learn-demonstrate-and-continue-learning"></a>
 <a id="sec-sga-ud-loop"></a>
@@ -70,9 +71,9 @@ Der Kontext wird abgeleitet, bevor Aufgaben, Karten und Bilder der Einheit gesch
 
 Beim Direktversuch sehen Lernende das Lernversprechen und die erforderlichen Leistungen. Eine Aufgabe zur Überlagerung lässt die Person selbst entscheiden, wie sie beide Bewegungen zeitlich verbindet. Ob ein solcher Wurf tatsächlich auszuführen ist, hängt vom versprochenen Können ab. Eine Auswertung vorgegebener Daten kann die eigenhändige Durchführung eines Versuchs offenlassen.
 
-Zeigt sich eine Lücke, kann die Person genau diese Stelle erarbeiten. Nach Einsicht in die Lösung dient derselbe Fall der Übung. Für einen erneuten Nachweis der selbstständigen Modellwahl braucht es eine gleichwertige, hinreichend neue Situation. Tragfähigkeit und Aufwand solcher Varianten sind Gegenstand der Erprobung.
+Zeigt sich eine Lücke, greift der Coach die offene Frage wieder auf und nimmt die Hilfe schrittweise zurück. Ein erneuter Versuch mit derselben Aufgabe bleibt möglich. Nach Einsicht in die Lösung zeigt ein hinreichend neuer Fall besser, ob die Person das Modell selbst wählen kann. Die geltenden Regeln für [Prüfungsversuche](context-and-views.de.md#sec-exams) bleiben dabei bestehen.
 
-Ein bestandener Abschluss trägt weder den Vermerk „Einstieg erlebt“ noch ein Ereignis für übersprungene Übungen nach. Die spätere Empfehlung berücksichtigt nur den fachlich begründeten Umfang der bestandenen Fassung. Die Geschwisterrelation `after` ordnet die Einheiten und erzeugt keine fachliche Voraussetzung. [Einheitsfolge](learning-unit-progression.de.md)
+Vom Auftakt bis zum Abschluss soll die Person im Coach-Chat lernen, unterbrechen und wieder einsteigen können. In der Erprobung lassen wir sie nach einer Pause an der offenen Frage weiterarbeiten und an einem veränderten Fall erklären, was sie nun selbst entscheiden kann. Die formale Prüfung des Graphen allein gibt darüber keine Auskunft.
 
 <a id="4-main-example-motion-with-constant-acceleration-upper-secondary-physics"></a>
 <a id="sec-sga-ud-physics"></a>
@@ -112,7 +113,7 @@ Bei $t=2\,\mathrm{s}$ erreicht der Ort sein Maximum und die Geschwindigkeit ist 
 
 Benötigt werden die mathematischen Fertigkeiten, die diese Aufgaben tatsächlich verlangen: mit Termen und Einheiten umgehen sowie Gleichungen einschließlich auftretender quadratischer Gleichungen lösen. Verlangt die gewählte Aufgabe Ableitungen, müssen auch diese vorab verfügbar sein. Eine in der Physikaufgabe sichtbare Anwendung beweist nicht pauschal die vollständigen entsprechenden Mathematikziele; dafür zählen deren eigene Bedeutung und gültiger Nachweis.
 
-Der Wissenskontext dieses Beispiels sichert die Beschreibung von Bewegungen in Diagrammen, die gleichförmige Bewegung sowie Durchschnitts- und Momentangeschwindigkeit, dazu lineare Funktionen und das Lesen von Graphen. Vektoren und Bewegungen in zwei Dimensionen, Kräfte als Ursachen sowie Ableitungen und Integrale sind nicht gesichert. Quadratische Gleichungen sind es ebenfalls nicht: Kein Voraussetzungspfad der beiden Ziele stellt sie bereit, obwohl die Aufgaben sie brauchen. Das ist ein Befund nach der zweiten Regel zum Wissenskontext einer Einheit.
+Der Wissenskontext dieses Beispiels sichert die Beschreibung von Bewegungen in Diagrammen, die gleichförmige Bewegung sowie Durchschnitts- und Momentangeschwindigkeit, dazu lineare Funktionen und das Lesen von Graphen. Vektoren und Bewegungen in zwei Dimensionen, Kräfte als Ursachen sowie Ableitungen und Integrale sind nicht gesichert. Für die Aufprallzeit beim Wurf von einer Plattform verlangt die Aufgabe zudem das Lösen einer quadratischen Gleichung. Keines der beiden Ziele sichert dieses Vorwissen. Wir prüfen deshalb den Voraussetzungspfad und die Anforderungen der Aufgabe.
 
 Die gleichförmige Bewegung kann einen sinnvollen fachlichen Einstieg bilden, etwa um Geschwindigkeit und Beschleunigung voneinander abzugrenzen. Daraus entsteht keine Pflicht, zuvor jede kalendarisch früher liegende Physikeinheit abzuschließen.
 
@@ -144,13 +145,13 @@ Die hessische E.1-Lernkarte für G8 und G9 verbindet Messung und eindimensionale
 
 Ein möglicher Verlauf führt von Darstellungen für Ort, Geschwindigkeit und Beschleunigung über gleichförmige und gleichmäßig beschleunigte Bewegungen zu unabhängigen Komponenten und deren Überlagerung. Für einen idealisierten Wurf ohne Luftwiderstand werden horizontale und vertikale Bewegung in einem festen Bezugssystem getrennt beschrieben und zur **gleichen Zeit** wieder zusammengeführt. Die Unabhängigkeit folgt aus diesem Modell; sie gilt nicht für beliebige überlagerte Bewegungen.
 
-Seit dem 24. November 2026 gliedert sich E.1 in vier Kindstrukturen in Lernreihenfolge: „Gleichförmige Bewegung“, „Freier Fall schwerer Kugeln“, „Kugel und Feder, Luft und Vakuum“ und „Zwei Bewegungen zugleich“. Jede enthält einen der vier Pflichtteile A–D; nur die zweite ist eine erklärte Einheit mit eigenem Auftakt. Das Beschleunigungsprotokoll D verlangt Bewegungsdiagramme und die Unterscheidung von Ortsänderung und zurückgelegter Strecke nach einer Umkehr; ohne diese Unterscheidung verlor der Senkrechtwurf C die Deckung für das ganze Beschleunigungsziel. Wer A, B und C löst und beides noch verwechselt, hat einen offenen Teil D. [Teile, Schwellen und Planungswirkung (§13)](assessment-gated-completion.de.md#sec-unit-assessment-example)
+Die Lernkarte beginnt mit „Gleichförmige Bewegung“. In „Freier Fall schwerer Kugeln“ liegen die Teile A und D, in „Kugel und Feder, Luft und Vakuum“ der Teil C und in „Zwei Bewegungen zugleich“ der Teil B. Alle vier Abschnitte haben einen eigenen Auftakt. Im ausdrücklich gewählten E.1-Auftrag zählen alle vier Prüfungserfolge der passenden Fassung. Wer A, B und C löst, muss in D noch Bewegungsdiagramme zeichnen und die Ortsänderung von der zurückgelegten Strecke nach einer Umkehr unterscheiden. [Teile, Schwellen und Planungswirkung (§13)](assessment-gated-completion.de.md#sec-unit-assessment-example)
 
 <a id="recognition-inside-a-larger-unit"></a>
 <a id="sec-sga-ud-phys-recognition"></a>
 #### 12.4. Was der E.1-Nachweis für weitere Lernschritte bedeutet
 
-Von den zwölf Inhaltszielen ist nur die beschleunigte Bewegung für die Planung freigegeben, über D, auch vor A, B und C. Bei den übrigen elf reicht die beobachtete Leistung nur für einen Ausschnitt oder fehlt ganz: Wer vorgegebene Falldaten richtig deutet, hat noch keinen eigenen Fallversuch durchgeführt. Die E.1-Route kann abgeschlossen sein, während ein gesondert eingeplanter Versuchsauftrag offen bleibt. Die Fachrunde beurteilt, ob die vier Leistungen das vereinbarte Versprechen tragen und ob ein anders gefasstes Lernversprechen mit weniger Pflichtteilen auskäme. [Prüfung jedes Atoms](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-planning-release-2026-11-24/coverage-review.actual.json)
+Von den zwölf Inhaltszielen des E.1-Vertrags kann nur die beschleunigte Bewegung für die Planung angerechnet werden. Dafür genügt D, wenn der Beleg schon bei der Bewertung an die geprüfte Freigabe gebunden war. Bei den übrigen elf reicht die beobachtete Leistung nur für einen Ausschnitt oder fehlt ganz: Wer vorgegebene Falldaten richtig deutet, hat noch keinen eigenen Fallversuch durchgeführt. Die E.1-Route kann abgeschlossen sein, während ein gesondert eingeplanter Versuchsauftrag offen bleibt. Die Fachrunde beurteilt, ob die vier Leistungen das vereinbarte Versprechen tragen und ob ein anders gefasstes Lernversprechen mit weniger Pflichtteilen auskäme. [Prüfung jedes Atoms](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-planning-release-2026-11-24/coverage-review.actual.json)
 
 <a id="what-textbook-structures-show"></a>
 <a id="sec-sga-ud-phys-textbooks"></a>
@@ -200,30 +201,28 @@ Die bestehende Kante vom Ziel „Multiplikation und ganzzahlige Division als Umk
 <a id="sec-sga-ud-validity"></a>
 ### 12.6. Wie Einheitsfolge, Lernstand und Empfehlung zusammenwirken
 
-Eine brauchbare Gliederung beantwortet zunächst, in welcher Reihenfolge man das Gebiet erarbeiten kann. Für den Nachweis braucht sie zusätzlich eine Antwort darauf, was ein bestandener Abschluss belegt.
+Die [Ordnungsregeln E1–E4](learning-unit-progression.de.md) gelten im Zielmodell für die fachliche Gliederung und für jeden Landesplan gesondert. Ein prüfungsfreier Abschnitt ordnet den Lernweg. Welche Leistung eine bestandene Prüfung belegt, ergibt sich aus Aufgabe, Bewertung und geprüfter Deckung. Eine eigene Prüfung (F8) klärt, ob jede fachliche Blatteinheit in jedem Land ungeteilt in eine Planeinheit passt.
 
-Jede Einheit – ob prüfungsfreie Planeinheit, übergeordnete Facheinheit oder Blatteinheit mit Prüfungen – muss zuerst die vier **Ordnungsregeln E1–E4** ([Einheitsfolge](learning-unit-progression.de.md)) erfüllen:
+- **E1.** Einheiten sind geschachtelt oder haben keine Ziele gemeinsam. Jedes Ziel hat im vollständigen Plan genau einen Lernplatz.
+- **E2.** Die tatsächlichen Voraussetzungen aller Ziele einschließlich der Prüfungen müssen mit der vorgesehenen Reihenfolge zusammenpassen. Verlangt die Prüfung der ersten Einheit ein Ziel aus der zweiten und folgt die zweite auf die erste, lässt sich die erste nicht am Stück bearbeiten. Eine fachübergreifende Synthese kann einen späteren Platz brauchen.
+- **E3.** Für einen Bedarf zwischen zwei Kindeinheiten muss die erklärte Reihenfolge unter Geschwistern den vorbereitenden Teil vor den abhängigen stellen.
+- **E4.** Was sich über andere Geschwister ergibt, braucht kein weiteres `after`.
 
-- **E1 (Teilbaum- und Projektionsform):** Eine fachliche Einheit ist ein erklärter kanonischer Cluster (eigene Ziele und Kindeinheiten leiten sich aus `contains` ab), eine Planeinheit ein projizierter Plancontainer; Blatteinheiten liegen in allen 16 Bundesländern ungeteilt in einer Planeinheit.
-- **E2 (Zusammenhängende Blockordnung):** Es gibt eine Reihenfolge aller Atome, die atomaren Bedarf und `after` einhält und jede Einheit als zusammenhängenden Block enthält. Dazu muss der Kindblockgraph aus kreuzendem Bedarf und `after` an jeder Einheit einschließlich der gedachten Wurzel azyklisch sein. Pfadkonvexität allein genügt nicht: Bei $\operatorname{Own}(U)=\{a,c\}$, $\operatorname{Own}(V)=\{b,d\}$, $a\to b$ und $d\to c$ ist der atomare Graph azyklisch und beide Mengen sind pfadkonvex, aber die Blöcke benötigen einander.
-- **E3 (Geschwisterlokale Vollständigkeit von `after`):** Benötigt ein Atom unter Geschwistereinheit $B$ ein Atom unter Geschwistereinheit $A$ derselben Elterneinheit, so folgt $B$ in der erklärten `after`-Ordnung auf $A$ (keine Rückflüsse gegen die Einheitsfolge; auf Prüfungen selbst zeigt keine `requires`-Kante).
-- **E4 (Redundanzfreiheit):** Keine erklärte `after`-Beziehung wiederholt, was bereits über andere Geschwister in `after` folgt.
+Eine mögliche Reihenfolge lässt die persönliche Wahl unter erreichbaren Zielen offen. `after` erweitert weder den Lernumfang noch den Wissenskontext und begründet keine Anerkennung.
 
-**Vorschlag vom 19. November.** Neben den Einzelbelegen zählt für die Planung nur die geprüfte Freigabe eigener gewöhnlicher Inhaltsziele durch ihre vollständig bestandene Einheitenfassung. Für jedes dieser Ziele gilt auf beiden Wegen derselbe fachliche Maßstab. Ein Kind kann seine eigenen Ziele bereits freigeben, während die Elternroute noch offen ist. [Einheitennachweis und Planung](assessment-gated-completion.de.md#sec-proposal-planning-release)
+**Was heute gilt.** Die [Anerkennungsregeln R1–R5](assessment-gated-completion.de.md#sec-why-graph-not-enough) erlauben unter ihren Bedingungen die Anerkennung eines eigenen gewöhnlichen Ziels vor dem Abschluss der ganzen Einheit. Die [Anerkennung eines Ziels](completion-semantics-clarification-2026-11-04.md) gilt auch in anderen Fächern. Im persönlichen Umfang kann eine Arbeit außerdem entfallen, weil sie für keine offene Pflicht mehr gebraucht wird. Daraus entsteht kein neuer Einzelbeleg.
 
-Das Review dokumentiert Lernversprechen, Niveau, Pflichtteile, Aufgaben und Bewertung, offengelassene Aspekte und die Planungswirkung je Atom. Eine spätere Fassung kann eine zusätzliche Fähigkeit verlangen. Alte Ergebnisse behalten die Bedeutung ihrer damaligen Fassung. Aus einem gescheiterten Direktversuch folgt eine Lernempfehlung zur beobachteten Lücke. Frühere Erfolge bleiben gültig.
+**Was eine frühere Leistung belegt.** Wer Anfangswert und Wachstumsfaktor einer Exponentialfunktion richtig deutet, hat damit noch keine Verdopplungszeit bestimmt. Bevor ähnlich benannte Ziele zusammengelegt werden, vergleichen wir die geforderten Leistungen und die damaligen Bewertungsregeln. Frühere Ergebnisse behalten ihre ursprüngliche Bedeutung. Zusätzliche Anforderungen bleiben gesondert nachzuweisen.
 
-Fachliche Erprobung ist insbesondere an drei Stellen nötig. Verlangen Aufgaben und Bewertungsregeln tatsächlich die beabsichtigte selbstständige Entscheidung? Rechtfertigt das beobachtete Können die Freigabe jedes beanspruchten *ganzen* Atoms? Wenn eine spätere Aufgabe einen noch offenen Schritt benötigt, ist vorab ein kurzer Einzelcheck oder die begleitete erste Anwendung sinnvoller? Ein vorgeschriebener Praxisnachweis bleibt in beiden Fällen eine eigene Pflicht.
-
-**Geltender Vertrag vom 4./11. November.** Die drei deklarierten Facheinheiten behalten ihre Prüfungen und Deckungsreviews. Unter R1–R5 kann ein eigenes gewöhnliches Ziel schon vor dem Abschluss der ganzen Einheit anerkannt werden, sobald die dafür maßgeblichen lokalen Pflichten erfüllt sind. Diese Anerkennung gilt global. Die heutige Laufzeit kann ein Ziel schon aus dem Fehlen offener Pflichten im betrachteten Umfang anrechnen. Der Vorschlag vom 19. November würde eine zusätzliche Planungsfreigabe bis zum vollständigen Abschluss der zuständigen Einheitenfassung zurückstellen. [Bestätigte Entscheidung](completion-semantics-clarification-2026-11-04.md)
+**Was zur Diskussion steht.** Der [Vorschlag vom 19. November](assessment-gated-completion.de.md#sec-proposal-planning-release) würde ein Gesamturteil über die Einheit von der Freigabe einzelner Ziele für die weitere Planung trennen. Neben Einzelbelegen würden nur fachlich geprüfte Freigaben eigener Inhaltsziele aus einer vollständig bestandenen Einheitenfassung zählen. Eine Kindeinheit könnte ihre Ziele schon freigeben, während die Elternroute noch offen ist.
 
 <a id="7-short-design-sheet"></a>
 <a id="sec-sga-ud-sheet"></a>
 ### 12.7. Kurzes Entwurfsblatt
 
-1. Welche Frage weckt Interesse? Was soll die Person am Ende auf welchem Niveau selbstständig meistern?
-2. Welche Ziele und Pflichtkinder gehören zur Einheit? An welcher Stelle kann sie fachlich sinnvoll beginnen und enden? Stimmen Einheitsfolge, kanonische Voraussetzungen, Wissenskontext und Lernort in den betreffenden Sichten? Beruht jedes erklärte `after` auf Bedarf zwischen seinen beiden Einheiten oder auf einem didaktischen Grund, der in einer Qualitätskarte festgehalten ist ([Graph-Definition §11.5](learning-unit-progression.de.md#sec-declared-unit-order))?
-3. Wie erklärt der Coach einen neuen Gedanken, was kann er vormachen und woran können Lernende ihn mit abnehmender Hilfe erproben?
-4. Welche erforderlichen Leistungen und gültigen Vorleistungen sieht eine Person vor dem Direktversuch? Welche konkrete Aufgabe verlangt die versprochene Entscheidung im Zusammenspiel?
-5. Welche Beispielantwort muss bestehen, welche trotz richtiger Nebenrechnungen scheitern? Rechtfertigt die Fassung jede vorgeschlagene atomare Planungswirkung? Was darf für das Gesamturteil offenbleiben?
-6. Welche Rückmeldung hilft bei einem Fehlversuch? Gibt es nach Lösungseinsicht eine gleichwertige neue Aufgabe für einen selbstständigen Nachweis? Welche offenen Fragen müssen Fachleute und Lernende in der Erprobung klären?
+1. **Lernversprechen.** Welche Frage weckt Interesse? Welche Idee hilft weiter? Was kann die Person danach selbstständig tun?
+2. **Vorwissen.** Welcher konkrete Schritt braucht welche Voraussetzung? Was wird hier erstmals erarbeitet? Ist die [Reihenfolge](learning-unit-progression.de.md#sec-declared-unit-order) fachlich begründet und ein rein didaktisches `after` in der Qualitätskarte erklärt?
+3. **Kurs.** Lassen sich Kern und zugehörige Prüfung ohne Erweiterung bewältigen? Dient ein Ziel nur der Vorbereitung, wofür wird es als Nächstes gebraucht?
+4. **Lernweg.** Wie knüpft der Coach an Bekanntes an? Wo lässt die Hilfe nach? Was sehen Lernende vor einem Direktversuch über Anforderungen und bereits erbrachte Leistungen?
+5. **Nachweis.** Welche Antwort muss bestehen? Welche zentrale Fehlvorstellung muss trotz richtiger Nebenrechnungen auffallen? Welche Ziele decken Aufgabe und Bewertung tatsächlich ab?
+6. **Weiterlernen.** Wie kann die Person nach einem Fehler oder einer Pause fortfahren? An welchem neuen Fall prüfen wir mit Lernenden, ob sie die Idee übertragen können?

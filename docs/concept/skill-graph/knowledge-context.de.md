@@ -44,15 +44,17 @@ Sei $g$ ein atomares Lernziel. Seine **gesicherten Ziele** $W(g)$ sind die atoma
 | Darauf baut auf | die Ziele, die $g$ direkt benötigen | darf nicht vorweggenommen werden |
 | Noch nicht | die ersten Ziele desselben Bereichs außerhalb von $W(g)$: jene, die kein anderes solches Ziel benötigen | der naheliegende Nachbarstoff |
 
-Eine Regel gilt für Generator, Reviewer und Coach gleichermaßen: **Was ein Ziel des Katalogs erarbeitet, darf nur benutzt werden, wenn dieses Ziel für $g$ gesichert ist.** Was $g$ selbst erarbeitet, ist Gegenstand der Arbeit. Was kein Ziel des Katalogs erarbeitet, gilt als Grundwissen, etwa Alltags- und Grundschulwissen, und wird im Review beurteilt.
+**Was darf eine Erklärung voraussetzen?** Für ein Ziel $g$ dürfen Autoren und Coach auf $W(g)$ und auf Grundwissen zurückgreifen. Was $g$ selbst erarbeitet, führen sie an dieser Stelle ein. Ob etwas zum Grundwissen gehört, etwa eine Alltagserfahrung, klärt die Fachprüfung. Eine Lücke im Katalog allein ist dafür kein Beleg.
 
 Aufgeführt werden nur gewöhnliche Inhaltsziele. Lernkarten- und Orientierungsziele auf einem Voraussetzungspfad tragen den Pfad, erarbeiten aber keinen eigenen Stoff; auf Prüfungsziele zeigt im Zielmodell keine `requires`-Kante (Prüfungen sind Endpunkte von Voraussetzungspfaden, etwaige Altkanten auf Prüfungen sind Reparaturbefunde). Ein Bereich ist ein Cluster direkt unter der Fachwurzel der Landschaft oder eine eigene Wurzel.
 
 Die Projektion hat zwei Ausgaben mit fester Reihenfolge der Einträge. Der **Kern** besteht aus Ziel, „baut auf", „darauf baut auf" und „noch nicht"; er begleitet den Coach. Die **Vollform** ergänzt die gesicherten Ziele; sie begleitet Erzeugung und Review.
 
-Dieselbe Definition deckt die übrigen Knotenarten. Ein Prüfungs- oder Lernkartenziel $q$ erarbeitet nichts; sein Inhalt darf $W(q)$ benutzen. Der Wissenskontext einer Lerneinheit ist die Vereinigung der Kontexte ihrer eigenen Ziele und Prüfungen; für eine Einheit wird nichts von Hand geschrieben. Weil die Voraussetzungsrelation kanonisch ist, ist der Wissenskontext in jedem Lehrplankontext derselbe.
+Ein Prüfungs- oder Lernkartenziel $q$ führt keinen neuen Stoff ein. Seine Inhalte bleiben innerhalb von $W(q)$. Für den Überblick über eine Einheit werden die Kontexte ihrer eigenen Ziele und Prüfungen vereinigt. Für jeden einzelnen Schritt gilt weiter der Kontext des jeweiligen Ziels.
 
-**Zusammenspiel von `requires` und `after` an Einheitsgrenzen:** Für den Wissenskontext zählen ausschließlich atomare `requires`-Pfade; eine `after`-Reihenfolge zwischen Geschwistereinheiten ([Einheitsfolge](learning-unit-progression.de.md)) fügt $W(g)$ kein einziges Ziel hinzu und schaltet keinen Stoff für Aufgaben, Karten, Bilder oder Erklärungen frei. Umgekehrt garantiert Regel E3 in einem geordneten Einheitenbaum, dass bei zwei verschiedenen Kindeinheiten an der kleinsten gemeinsamen Elterneinheit der benötigte Zweig in `after` vorgelagert ist. Ist einer der beiden Zweige ein eigenes Atom, ordnet stattdessen der atomare Bedarf selbst. `after` beschreibt die Blockfolge im vorgesehenen Lernfluss; allein `requires` sichert die präzise fachliche Verwendbarkeit.
+**Wann braucht die Physik Mathematik?** Im [Beispiel zur Bewegung](learning-unit-design-and-examples.de.md#sec-sga-ud-phys-math) können Lernende eine bekannte Dreiecksfläche im Zeit-Geschwindigkeits-Diagramm berechnen. Dass die Fläche mit Vorzeichen eine Ortsänderung beschreibt, erarbeiten sie in der Physik. Die allgemeine Integralrechnung bleibt dabei offen. Erst wenn ein späteres Ziel verlangt, selbstständig eine Stammfunktion zu bestimmen, braucht es dafür den entsprechenden mathematischen Voraussetzungspfad.
+
+**Welche Verbindung passt?** Eine konkrete Handlung, die am neuen Ziel bereits beherrscht werden muss, begründet einen Bedarf über `requires`. Eine didaktisch sinnvolle [Reihenfolge](learning-unit-progression.de.md) unter Geschwistern lässt sich über `after` ausdrücken. Weder diese Reihenfolge noch ein Rückblick im Auftakt erweitert $W(g)$. Für beide Fächer bleibt erkennbar, welche Methode die Person kennenlernt, was sie erklären kann und was sie in einem neuen Fall selbstständig anwendet.
 
 Der Wissenskontext dient der Materialentwicklung. Er ergibt sich aus `contains`, `requires`, Titeln und Beschreibungen. Für eine persönliche Empfehlung gilt zusätzlich der individuelle Nachweisstand einschließlich der nach R1–R5 anerkannten Ziele. Der Vorschlag vom 19. November würde dafür die einzeln nachgewiesenen Ziele und die zur Planung freigegebenen eigenen Inhaltsziele bestandener Einheitenfassungen verwenden.
 
@@ -84,7 +86,7 @@ In anderen Fächern modelliert der Graph wenige oder keine Voraussetzungen, und 
 Der Wissenskontext kann Inhalte nur dort binden, wo der Graph **hinlänglich** ist:
 
 - **Ein Ziel ist hinlänglich**, wenn jemand, der $W(g)$ und Grundwissen besitzt, $g$ so lernen kann, wie es beschrieben ist.
-- **Ein Artefakt ist kontexttreu**, wenn es nur $W(g)$ benutzt und das, was $g$ erarbeitet.
+- **Ein Artefakt ist kontexttreu**, wenn es nur auf begründetem Grundwissen, $W(g)$ und dem aufbaut, was $g$ selbst erarbeitet.
 
 Ein Review mit dem Wissenskontext als Eingabe liefert drei Arten von Befunden:
 
@@ -96,7 +98,7 @@ Ein Review mit dem Wissenskontext als Eingabe liefert drei Arten von Befunden:
 
 Die Ableitung ist deterministisch. Ob ein Text im Kontext bleibt, ist ein Review durch ein Modell oder einen Menschen. Der Kontext macht aus diesem Review eine Frage mit prüfbarer Antwort: Welche Ziele des Katalogs setzt dieser Text voraus, und sind sie alle gesichert?
 
-Urteile sind **monoton**. Eine ergänzte Kante vergrößert $W(g)$ nur, sodass ein hinlängliches Ziel und ein kontexttreues Artefakt es bleiben. Nur wenn $W(g)$ ein Ziel verliert, muss der Inhalt von $g$ erneut geprüft werden, und ein Vergleich zweier Graphstände findet diese Ziele deterministisch.
+**Wann ist eine neue Prüfung nötig?** Ändern sich nur die Voraussetzungskanten, kann eine zusätzliche Kante das verfügbare Vorwissen nur erweitern. Ein Vergleich der Graphstände zeigt, für welche Ziele $W(g)$ kleiner wird oder ein bisheriges Ziel verliert. Dort prüfen wir den Inhalt erneut. Ändern sich Zielinhalte, Grundwissen oder Materialien, kann auch bei gleichen Ziel-IDs eine Erklärung ihre Grundlage verlieren.
 
 <a id="who-receives-the-context"></a>
 <a id="sec-sga-kc-consumers"></a>

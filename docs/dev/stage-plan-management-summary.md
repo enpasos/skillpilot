@@ -1,5 +1,7 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
+**Leserhinweis vom 11. Dezember 2026.** Für die nächste fachliche Arbeit an den Lerneinheiten in Mathematik und Physik führt das [Dossier zum Lernfluss](canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) zu den ersten drei Fällen. Die dort vorgeschlagenen Änderungen sind offen. Die folgenden Einträge dokumentieren den jeweiligen Lieferstand des Stufenplan-Auftrags.
+
 Ziel ist die vollständige Umsetzung von **K1–K13 und F1–F7** aus
 [PR #156](https://github.com/enpasos/skillpilot/pull/156), integriert auf
 `main` mit frischer erfolgreicher CI. Die Agenten verantworten Recherche,

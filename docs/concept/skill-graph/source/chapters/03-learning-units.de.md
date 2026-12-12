@@ -2,21 +2,32 @@
 
 **Geltender Struktur- und Anerkennungsvertrag.** Die Abschlussregel @eqref{eq:unit-complete} und die Anerkennung vor dem Gesamtabschluss gelten weiter. Der abgegrenzte Vorschlag vom 19. November steht in Abschnitt~@ref{sec:proposal-unit-completion} und in Abschnitt~@ref{sec:proposal-unit-assessment}. „Zielmodell“ bezeichnet hier bestätigte Zielvorgaben. Der Product Owner hat den geführten Einheitsauftakt am 22. November bestätigt.
 
-Eine Lerneinheit verbindet ein Lernversprechen mit einem zusammenhängenden Lernweg. Hat sie eigene Prüfungen, führt ein eigener Auftakt in das Thema ein und die Prüfungen zeigen am Ende, was die Person selbstständig anwenden kann.
+Eine Lerneinheit verbindet ein Lernversprechen mit einem zusammenhängenden Lernweg. Der Entwurf beginnt mit einer Frage, die Lernende am Ende aus eigener Kraft beantworten können. Wie sich daraus ein [Lernfluss durch Mathematik und Physik](repo:docs/concept/skill-graph/learning-unit-design-and-examples.md#sec-sga-ud-foundation) entwickelt, zeigt der Wurf eines Balls.
+
+Vier Fragen verbinden den fachlichen Entwurf mit dem Lernen einer einzelnen Person.
+
+:::table {cols="52mm,X"}
+| Frage | Was die Antwort bestimmt |
+| --- | --- |
+| Welches Vorwissen brauche ich? | Der kanonische Graph verbindet über `requires` die Ziele mit ihren fachlichen Voraussetzungen, auch über Fachgrenzen hinweg. |
+| Wie erschließt sich mir das Thema? | Lerneinheiten bündeln Erkenntnisschritte. `after` beschreibt die vorgesehene Reihenfolge unter Geschwistern. |
+| Was gehört zu meinem Kurs? | Die Sicht für Land, Bildungsgang und Kurs bestimmt die regulären Ziele und ihren Lernplatz. Das Personal Curriculum ergänzt die nötige Vorbereitung. |
+| Was kann ich jetzt tun? | Aus Umfang, Fokus und Lernstand ergibt sich die Frontier. Im Coach-Chat wählt daraus die Person selbst oder bei aktivem AutoPilot das Backend. |
+:::
 
 :::principle {title="Cluster, Einheit, Einheit mit Prüfungen"}
 Ein **Cluster** gliedert Ziele. Eine ausdrücklich erklärte **Einheit** lässt sich im vorgesehenen Lernfluss an einem Stück bearbeiten. Eine **Einheit mit Prüfungen** belegt die selbstständige Anwendung ihrer eigenen Inhaltsziele durch eigene Prüfungen mit fachlich geprüfter Deckung. Eine prüfungsfreie Einheit kann Ziele und Untereinheiten ordnen. Fächer dienen in der Lernkarte als Filter.
 :::
 
 :::principle {title="Fachliche Einheiten und Planeinheiten"}
-Fachliche Einheiten beschreiben einen Erkenntnisschritt, der länderübergreifend gilt. **Planeinheiten** gliedern den gemeinsamen Plan eines Landes und Dauermodells über die gewählten Fächer. Dazu gehören Stufen, Jahrgänge und Phasen. Dieselbe fachliche Einheit kann dadurch in verschiedenen Ländern zu unterschiedlichen Zeitpunkten vorgesehen sein.
+Eine **fachliche Einheit** beschreibt einen Erkenntnisschritt, der sich in mehreren Ländern wiederverwenden lässt. **Planeinheiten** gliedern den gemeinsamen Plan eines Landes und Dauermodells über die gewählten Fächer nach Stufen, Jahrgängen und Phasen. Gleiche fachliche Anforderungen können dort zu unterschiedlichen Zeiten anstehen. Im aufgelösten Kurs bestimmt die jeweilige Sicht, wo die Lernenden der Einheit begegnen.
 :::
 
 ### Motivation und eigener fachlicher Anspruch {#sec:unit-claims}
 
-Das **Lernversprechen** der Einheit sagt, was Lernende danach können und wozu es nützt. Jede Einheit mit eigenen Prüfungen erhält genau ein eigenes **Motivationsziel**. Es ist ein atomares Orientierungsziel. Der Coach erhält das Lernversprechen und die Angaben zur aktiven Einheit vom Backend und zeigt den Nutzen möglichst an einer konkreten Situation. Beim Skalarprodukt könnte der Coach so beginnen: „Dein Weg auf der Karte führt schräg nach Nordosten. Am Ende kannst du zeigen, welcher Teil des Weges dich nach Osten bringt, und damit das Skalarprodukt erklären.“
+Das **Lernversprechen** benennt, welche neue Idee eine Frage lösbar macht und was die Lernenden damit selbstständig tun können. Jede Einheit mit eigenen Prüfungen erhält im Zielmodell genau ein eigenes **Motivationsziel**. Dieses Orientierungsziel eröffnet die Einheit. Der Coach greift das Lernversprechen aus dem Backend auf und zeigt den Nutzen an einer konkreten Situation. „Du gehst nach Nordosten. Wie weit kommst du dabei nach Osten?“ Diese Frage führt zur Projektion auf eine Richtung. Am Ende können die Lernenden diesen Anteil mit dem Skalarprodukt bestimmen und erklären.
 
-Im Cockpit beginnt die Einheit mit einer fachlichen Szene, der Leitfrage, den Themen und dem Lernversprechen. Auf der grafischen Lernkarte stehen der Ort in der Kopfzeile und das eigene Motivationsziel als ersten Knoten im Graphen. Es trägt die Bezeichnung **Einstieg** und ist in Leserichtung mit den ersten regulären Lernschritten verbunden. Beim Öffnen einer Untereinheit steht deren eigener Einstieg am Anfang. Der Auftakt ist der erste Schritt des geführten Lernwegs. Erst nach seinem persönlichen Abschluss oder einer für dieses Ziel gültigen Anrechnung beginnt die Person ein Fachziel, eine Übung oder die Karten. Das Öffnen einer Einheit verändert kein Ergebnis. Bei der Rückkehr genügen der gespeicherte Stand und der nächste Schritt. Abschnitt~@ref{sec:orientation} beschreibt das Abschlussangebot des Coachs.
+Sobald das Personal Curriculum eingerichtet ist, muss der gesamte Lernweg im Coach-Chat möglich sein, einschließlich Einstieg, Übung, Prüfung, Pause und Wiedereinstieg. Wer das Cockpit öffnet, sieht die Einheit mit einer fachlichen Szene, der Leitfrage, den Themen und dem Lernversprechen. Auf der grafischen Lernkarte stehen der Ort in der Kopfzeile und das eigene Motivationsziel als erster Knoten im Graphen. Es trägt die Bezeichnung **Einstieg** und ist in Leserichtung mit den ersten regulären Lernschritten verbunden. Beim Öffnen einer Untereinheit steht deren eigener Einstieg am Anfang. Der Auftakt ist der erste Schritt des geführten Lernwegs. Erst nach seinem persönlichen Abschluss oder einer für dieses Ziel gültigen Anrechnung beginnt die Person ein Fachziel, eine Übung oder die Karten. Das Öffnen einer Einheit verändert kein Ergebnis. Bei der Rückkehr genügen der gespeicherte Stand und der nächste Schritt. Abschnitt~@ref{sec:orientation} beschreibt das Abschlussangebot des Coachs.
 
 Lernende können im Gespräch um eine kurze Wiederholung bitten. Liegen für die aktuelle Einheit passende Karten vor, kann der Coach sie auch anbieten, sobald ein Begriff erarbeitet ist. Die Person entscheidet, ob sie Karten übt oder an ihrer Frage weiterarbeitet. Nach den Karten greift der Coach die offene Frage am selben Lernziel wieder auf. Wer um eine Erklärung bittet, erhält sie im Gespräch. Die Wiederholung aktualisiert den Übungsstand der Karten. Ein ausdrücklich geforderter verifizierter Abruf hat seinen eigenen Nachweis.
 
@@ -26,9 +37,9 @@ Wie der Graph einen Lernweg abbildet, zeigt ein vereinfachtes Beispiel mit zwei 
 
 **Vorgeschlagene Kantenregel.** Jedes eigene atomare Ziel außer den Orientierungszielen erreicht die Motivation der Einheit über einen Voraussetzungspfad. Das gilt auch für Übungsaufgaben, die als eigene Ziele geführt werden. Die Motivation setzt keine Inhalte voraus. Direkte Verweise auf sie stammen aus der zugehörigen Einheit. Ausgangspunkt sind die übrigen Voraussetzungen. Ein Werkzeug ergänzt die gewünschten Verbindungen und schreibt nur die direkten Motivationskanten, für die kein anderer Pfad besteht. So kann das erste eigene Inhaltsziel sowohl die Motivation als auch Vorwissen aus einer Untereinheit oder einem anderen Fach benötigen. Der vollständige Graph muss azyklisch und transitiv minimal sein.
 
-**Geschachtelte Einheiten.** Wer die übergeordnete Einheit beginnt und von dort geführt in ein Kind wechselt, erlebt beide Einstiege in dieser Reihenfolge und behält die übergeordnete Einheit als Fokus, mit und ohne Autopilot. Beim gezielten Direkteinstieg in das Kind zeigt dessen eigener Auftakt in einem Satz den Zusammenhang mit der Elterneinheit, und das Kind wird zum Fokus. Zwischen den beiden Motivationszielen besteht dafür keine fachliche Voraussetzung. Reine Gliederungseinheiten zeigen ihren Ort und ihre Kinder. Prüfungen lassen sich direkt versuchen. Beim Verlassen vor Abgabe gilt für die weitere geführte Arbeit wieder der offene Auftakt der gewählten Einheit.
+**Geschachtelte Einheiten.** Wer die übergeordnete Einheit beginnt und von dort geführt in ein Kind wechselt, erlebt beide Einstiege in dieser Reihenfolge und behält die übergeordnete Einheit als Fokus, mit und ohne AutoPilot. Beim gezielten Direkteinstieg in das Kind zeigt dessen eigener Auftakt in einem Satz den Zusammenhang mit der Elterneinheit, und das Kind wird zum Fokus. Zwischen den beiden Motivationszielen besteht dafür keine fachliche Voraussetzung. Reine Gliederungseinheiten zeigen ihren Ort und ihre Kinder. Prüfungen lassen sich direkt versuchen. Beim Verlassen vor Abgabe gilt für die weitere geführte Arbeit wieder der offene Auftakt der gewählten Einheit.
 
-Die Einheitsgrenze folgt einem fachlich bedeutsamen Erkenntnisübergang. Auch wenige, gut begründete Voraussetzungen können einen solchen Übergang tragen. Wo eine Kante fachlich fragwürdig ist, wird ihre Begründung unabhängig vom gewünschten Zuschnitt geprüft. Die [Gestaltungskriterien](repo:docs/concept/skill-graph/learning-unit-design-and-examples.md) beschreiben Beispiele.
+Die Einheitsgrenze folgt dem Erkenntnisschritt. **Kern** nennt der Entwurf das gemeinsame Lernversprechen, **Erweiterung** eine zusätzliche Leistung, etwa die Herleitung eines Verfahrens. Ob sie Pflicht ist, richtet sich nach dem Kurs. Als Gegenprobe lässt man die Erweiterung im Entwurf weg. Lassen sich der Kern und seine Prüfungen dann noch mit dem vorgesehenen Vorwissen bewältigen? Fehlt ein notwendiger Schritt, müssen Lernversprechen, Vorbereitung oder Prüfung fachlich geklärt werden.
 
 Im Endausbau gehört jedes Inhaltsziel, auch ein experimentelles, als eigenes Ziel zu einer Einheit mit Motivation und Prüfungen. Deren Prüfungen liegen in ihrem Cluster und decken die eigenen Inhaltsziele gemäß R1 bis R5 ab. Eine übergeordnete Syntheseprüfung kann zusätzlich verlangen, dass die Person Inhalte mehrerer Kinder zusammen anwendet. Ein Aggregat ohne eigene Prüfungen kann seine Kinder allein durch die Reihenfolge verbinden. Während der Einführung dürfen prüfungsfreie Einheiten auch eigene Inhaltsziele ordnen.
 
@@ -46,13 +57,13 @@ Der Gesamtumfang ist nicht leer. Bei einem Aggregat können sämtliche Ziele zu 
 
 #### Darstellung im Einheiteneintrag {#sec:unit-representation}
 
-Der Eintrag in der Platzierungsschicht verweist auf den Cluster und führt Lernversprechen, Revision und gegebenenfalls `after`. Bei einer Einheit mit Prüfungen benennt er die Deckungsreviews der eigenen Prüfungen. Für den geführten Einstieg verweist die Einheit auf ihr eigenes Motivationsziel. Die Referenzen lassen die Ziel- und Prüfungsdaten an ihrer kanonischen Stelle.
+In einer Sicht bildet der Abschnitt die Einheit (Abschnitt~@ref{sec:view-declared-units}), in einem am Katalog gegliederten Kurs der Cluster (Abschnitt~@ref{sec:catalog-declared-units}). Die Ziele und Prüfungen behalten ihre kanonische Identität. Die Tabelle stellt die ältere Darstellung der drei Facheinheiten dem Zielmodell gegenüber.
 
-:::table {#tab:unit-representation caption="Einheiteneintrag im bestehenden Vertrag und im Zielmodell." cols="30mm,46mm,X"}
-| Gegenstand | Bestehender Vertrag | Zielmodell |
+:::table {#tab:unit-representation caption="Einheiteneintrag im Kompatibilitätsvertrag und im Zielmodell." cols="30mm,46mm,X"}
+| Gegenstand | Vertrag 1.2 | Zielmodell |
 | --- | --- | --- |
-| Fachliche Einheit | `programUnits`, Art `learningUnit`, `promise`, `promiseEn`, `revision` | Erklärter Cluster in derselben Platzierungsschicht; Lernversprechen und Revision bleiben. |
-| Eigene Ziele und Kinder | `goalPlacements` mit `relation: own`, ohne `context`, sowie `parentUnitId` | Aus `contains` und den geschachtelten Einheitenerklärungen abgeleitet. |
+| Fachliche Einheit | `programUnits`, Art `learningUnit`, `promise`, `promiseEn`, `revision` | Lernversprechen und Revision am Abschnitt der Sicht oder am Katalogknoten. |
+| Eigene Ziele und Kinder | `goalPlacements` mit `relation: own`, ohne `context`, sowie `parentUnitId` | Aus der Gliederung der Sicht oder aus `contains` und den geschachtelten Einheiten abgeleitet. |
 | Geführter Auftakt (Entscheidung vom 22. November) | Die drei bestehenden fachlichen Einheiten haben bereits ein Lernversprechen. | Eine Referenz auf genau ein eigenes Motivationsziel je Einheit mit eigenen Prüfungen. |
 | Deckungsreviews | `coverageReviews`, höchstens ein Eintrag je eigener Prüfung, gebunden an Aufgaben- und Raster-Hashes sowie Reviewprotokoll | Für Einheiten mit Prüfungen erforderlich. |
 | Planeinheiten | Stufenplan-Grundlage unter `v1.3`, ohne aktivierten Landesplan | Ein gemeinsamer Plan pro Land und Dauermodell; Sichten sind daraus abgeleitete Ausschnitte. |
@@ -93,6 +104,8 @@ Die vollständige Einheit ist abgeschlossen genau dann, wenn ihre eigenen Ziele 
 
 Die Unterscheidung zwischen einem **benötigten Anteil** und der **ganzen Einheit** zeigt Abbildung~@ref{fig:unit-entry-paths}. Angenommen, ein Physikziel braucht aus dieser Mathematikeinheit nur $\nd{a}$. Dann gehören auch $\nd{m}$ und das externe Vorwissen $\nd{p}$ zum persönlichen Lernumfang. Sind beide und $\nd{a}$ erfüllt, ist dieser Teil der mathematischen Vorbereitung erledigt. Zur vollständigen Mathematikeinheit gehören zusätzlich $\nd{b}$ und die Prüfung $\nd{q}$.
 
+Für ein einzelnes Ziel kann der Kurs einen regulären Nachweis vorsehen oder es ausschließlich als Vorbereitung benötigen (Abschnitt~@ref{sec:projection-roles}). Wer es für ein anderes Fach braucht, übernimmt dadurch weder die gesamte Einheit noch automatisch deren Prüfung. Der Coach kann den Zweck der Vorbereitung am nächsten fachlichen Schritt erklären.
+
 Abbildung~@ref{fig:recursive-unit} zeigt zwei Lernstände in der Mechanik. Im ersten sind Kinematik und Dynamik abgeschlossen, die gemeinsame Syntheseprüfung ist noch offen. Im zweiten ist die Syntheseprüfung bestanden, in den Untereinheiten fehlen noch Prüfungen und Kartenabrufe. In beiden Fällen ist die Mechanikeinheit insgesamt offen. Das ergibt sich aus den Zielergebnissen.
 
 ::figure{id="fig:recursive-unit"}
@@ -112,7 +125,7 @@ Der vorgeschlagene Vertrag bindet Identität, Lernversprechen, Niveau, Fassung $
 
 $\operatorname{Valid}$ verlangt im Vorschlag einen ausdrücklich erklärten und fachlich freigegebenen Vertrag mit tatsächlichen Pflichten; eine leere Pflichtliste genügt nicht. $\rho_V$ bindet die Fassung des Kindes. Reine Aggregate können reale Pflichtkinder bündeln. Ohne freigegebenen Direktnachweis bleiben die vorgesehenen Einzelpflichten erforderlich. Jede eigenständige Pflichtprüfung braucht ihren eigenen gültigen Erfolg; ausdrücklich ausgewiesene Praxis- oder Abrufpflichten bleiben auf beiden Wegen bestehen. Eine eigene Durchführung ist keine pauschale Zusatzpflicht jeder Einheit. Wo aber der Anspruch eines einzelnen Atoms eine Durchführung verlangt, kann weder ein Gespräch noch die Prüfung dieses ganze Atom allein durch Auswertung bereitgestellter Daten belegen.
 
-Die E.1-Probe verlangt vier Prüfungsteile A–D, je einen in jeder ihrer vier Kindstrukturen; nur die Struktur „Freier Fall schwerer Kugeln“ ist eine erklärte Einheit. Ein Kind kann seine eigenen gewöhnlichen Atome erst über seinen eigenen bestandenen und fassungsgebundenen Vertrag freigeben; der Elternabschluss erhält keine Zuständigkeit für Kind- oder fachfremde Atome. Die Einzelheiten, die bewusste Verzögerung der Freigabe und die offenen Entscheidungen stehen in Abschnitt~@ref{sec:proposal-unit-assessment}.
+Im hessischen E.1-Piloten beenden die vier bestandenen Teile A–D der gewählten Fassung den Einheitenauftrag. Für die Anrechnung einzelner Ziele zählt, welche Leistung die zuständige Einheit fachlich belegt. So liegen A und D beide im Abschnitt „Freier Fall schwerer Kugeln“. Nur D kann bei passender Bindung die beschleunigte Bewegung für die Planung freigeben. Abschnitt~@ref{sec:proposal-unit-assessment} trennt diese Pilotregel vom allgemeinen Vorschlag.
 
 
 ### Anerkennung vor dem Gesamtabschluss {#sec:unit-early-recognition}
@@ -123,7 +136,9 @@ Wie eine offene Prüfung oder ein offenes Lernkartenziel die Ableitung beeinflus
 
 ### `after`, atomarer Bedarf und Regeln E1 bis E4 {#sec:unit-progression}
 
-`U after V` ordnet im vorgesehenen Lernfluss alle Atome von U nach allen Atomen von V. Diese Reihenfolge gilt zwischen Geschwistereinheiten, auch unter der gedachten Wurzel. Aus ihr lässt sich ablesen, was im Plan folgt. Eine fachliche Aussage darüber, wo Lernende etwas wieder anwenden, braucht eine konkrete Anwendung. `requires` verbindet atomare Ziele und bezeichnet deren Vorbereitungsbedarf. Prüfungen sind Endpunkte des Lernwegs. Eine Syntheseprüfung kann Inhalte ihrer Untereinheiten voraussetzen, während deren Prüfungsergebnisse als eigenständige Pflichten in den Gesamtabschluss eingehen.
+**Was muss die Person schon können?** Für ein fachliches `requires` benennt man die konkrete Handlung am abhängigen Ziel, für die das Vorwissen gebraucht wird. Deckt ein vorhandener Pfad den Bedarf, genügt dieser. Eine Syntheseprüfung kann Inhalte ihrer Untereinheiten voraussetzen. Deren Prüfungsergebnisse gehen als eigenständige Pflichten in den Gesamtabschluss ein.
+
+**Was soll zuerst kommen?** `U after V` ordnet im vorgesehenen Lernfluss alle Atome von U nach allen Atomen von V. Diese Reihenfolge gilt zwischen Geschwistereinheiten, auch unter der gedachten Wurzel. Liegen zwei Ziele in verschiedenen Kursmodulen, betrachtet man an ihrem kleinsten gemeinsamen Vorfahren die beiden betroffenen Kinder. Nur dort wird die nötige Geschwisterfolge erklärt, soweit sie sich noch nicht aus der Reihenfolge ergibt. Ein späterer Rückgriff auf eine vertraute Idee lässt sich im Auftakt erklären. Allein daraus entsteht keine Kante.
 
 :::table {#tab:unit-ordering caption="Verbindliche Ordnungsregeln; jede Gliederung wird gesondert geprüft." cols="14mm,X"}
 | Regel | Anforderung |

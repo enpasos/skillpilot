@@ -4,7 +4,7 @@
 
 *DE: Personalisierungsstufen* — see [Levels of Personalization](repo:docs/concept/levels-of-personalization.md)
 
-The four-step narrowing from curriculum to individual mastery: **1** base curriculum → **2** committed personal curriculum → **3a** current focus plus **3b** one active atomic goal → **4** global mastery. Catalog navigation such as school, university, or languages precedes Level 1 and is not learner scope.
+SkillPilot distinguishes four levels. The base curriculum (1) provides the starting point for the confirmed personal curriculum (2). Within it, the learner selects a focus (3a) and works on at most one active goal (3b). Stored results (4) apply across changes of focus.
 
 ### Base curriculum {unnumbered=true}
 
@@ -14,11 +14,11 @@ The skill landscape chosen before learning starts; it provides the full goal uni
 
 ### Personal curriculum {unnumbered=true}
 
-*DE: persönliches Curriculum, persönlicher Lehrplan* — see [Learning Workflow](repo:docs/concept/runtime-workflows/learning-workflow.md)
+*DE: Persönliches Curriculum* — see [Learning Workflow](repo:docs/concept/runtime-workflows/learning-workflow.md)
 
-The committed, longer-lived subset of the base curriculum in scope for one learner (jurisdiction or canonical view, applicable duration model, stage, subjects, and course profiles per subject). It resolves the learner-facing composition view and becomes the candidate space for focus, frontier, progress, and completion, while the backend may still consult the full graph for strict prerequisite checks. The selection supplies the atomic seed goals $S$. The personal learning basis $L$ contains $S$ and all prerequisites transitively required in the canonical graph, including necessary goals from another subject. Changing focus leaves this basis intact.
+A learner’s longer-term selection within the base curriculum can include a jurisdiction, program duration, stage, subjects and courses. It determines the regular starting goals $S$. When the learner selects a single course, the backend takes the tasks offered in that course into account. Where course filtering applies, it omits a task that directly requires a goal exclusive to the other course in the same subject. Existing results are preserved.
 
-This state is backend-owned and configured exclusively through the first-party WebGUI and Cockpit; the chat coach neither asks for nor mutates it.
+The **personal learning basis** $L$ comprises $S$ and all prerequisites needed directly or through further steps, including those from other subjects. Learners set up their personal curriculum in the web interface. They can then complete the entire learning journey in the coach chat.
 
 ### Personalization {unnumbered=true}
 
@@ -30,10 +30,10 @@ The learner's authored validity choices such as jurisdiction or course profile. 
 
 *DE: Lernumfang und Fokus* — see [Behavioral Integration of the MCP Coach](repo:docs/concept/runtime-workflows/openai-mcp-coach-behavioral-integration.md)
 
-Two levels the coach must keep apart:
+Changing focus leaves the learning scope intact.
 
-- **Learning scope:** the committed Personal Curriculum for this learner.
-- **Focus (Level 3a):** the currently selected subtree or learning corridor (`plannedGoals`) from which frontier and goal options are drawn. Once the Personal Curriculum is complete, focus is never empty: without a valid explicit selection, the highest first visible root is chosen deterministically. A year or phase may bound focus without becoming a goal.
+- The **learning scope** follows from the personal curriculum and the necessary foundations.
+- The **focus** (Level 3a, `plannedGoals`) narrows the current work to an area such as a unit or year. Without a valid explicit selection, the first visible root serves as the starting point.
 
 Frontier and goal recommendations are offered only once scope and focus are resolved.
 
@@ -41,13 +41,13 @@ Frontier and goal recommendations are offered only once scope and focus are reso
 
 *DE: aktives Ziel* — see [Learning Workflow](repo:docs/concept/runtime-workflows/learning-workflow.md)
 
-Exactly one backend-confirmed atomic goal (**Level 3b**) currently worked on in UI and coach. Normally drawn from the frontier; for a non-frontier selection, the system diagnoses missing prerequisites rather than silently bypassing them.
+The atomic goal the backend confirms as the learner’s current work (Level 3b). The choice may remain open between goals. Changing the active goal alone leaves all learning results intact.
 
 ### Frontier {unnumbered=true}
 
 *DE: Frontier, nächste erreichbare Lernziele* — see [Graph Definition](repo:docs/concept/skill-graph/graph-definition.md)
 
-The set of not-yet-mastered **atomic** goals whose effective prerequisites are all satisfied — the didactic zone of proximal development, deterministically computed from the graph rather than guessed by the AI.
+The **frontier** is the set of open atomic goals the learner can tackle next in the current focus. The backend takes account of the learner’s progress, remaining work and the prerequisites that apply in the selected mode. This set provides the basis for ranking recommendations and choosing a goal.
 
 ### Satisfaction {unnumbered=true}
 
@@ -71,21 +71,21 @@ Candidates still come from the filtered scope, but prerequisites are enforced gl
 
 *DE: fehlende Voraussetzungen* — see [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-The unsatisfied effective prerequisites of a goal, split into gaps inside and outside the active filter — the diagnostic answer to "why is this goal still locked?".
+A goal’s outstanding prerequisites inside or outside the current focus. Whether they prevent a recommendation depends on the selected mode.
 
 ### Mastery {unnumbered=true}
 
 *DE: Beherrschung; Lernziel geschafft oder noch nicht geschafft* — see [Learning Workflow](repo:docs/concept/runtime-workflows/learning-workflow.md) and [Assessment evidence and recognition contract](repo:docs/concept/skill-graph/assessment-gated-completion.md)
 
-The single stored outcome for an atomic goal: **mastered or not mastered** (encodable as `0` and `1`, without intermediate partial grades or extra qualification tiers). Mastery belongs to stable goal IDs and applies globally across composition views. Cluster or subject progress is the weighted share of unique mastered atomic goals.
+For each atomic goal, SkillPilot uses the goal’s stable ID to record whether the learner has mastered it. This result applies across views. Each atomic goal contributes its weight once to progress.
 
-The adopted recognition rules of 4 and 11 November 2026 add **effective mastery** $M_{\mathrm{eff}} = M \cup I$, where $I$ is derived recognition of ordinary competencies in valid local assessment contracts. Exam and memory goals never enter $I$. Global revision-bound runtime implementation remains incomplete. The proposal of 19 November does not replace this applicable contract basis; its terms distinguish unit judgement, direct individual evidence and planning release.
+Under the current contract, **effective mastery** $M_{\mathrm{eff}} = M \cup I$ combines explicit results $M$ with valid derived credit $I$. Assessments and card decks need their own evidence. The runtime implements revision-bound credit only in part. If an assignment no longer requires a preparation step, that alone gives no basis for inferring global mastery.
 
 ### Unit qualification (proposal of 19 November 2026) {unnumbered=true}
 
 *DE: Einheitennachweis (Vorschlag)* — see [Unit completion](repo:docs/concept/skill-graph/learning-units.md#sec-proposal-unit-completion)
 
-The proposed judgement that a named subject unit at its stated level is demonstrated through its version's required evidence. Representative performances can support this judgement without assessing every detail individually. The proposal includes all stated required children; replacing their exams with a parent assessment requires a separate decision. It creates neither individual results never demonstrated nor records of a skipped opening, flashcard recall or experiment. The product decision and trials remain pending.
+The proposal would allow representative work to demonstrate achievement of a named unit at its stated level. Individual results remain a separate question. A limited decision already applies when learners explicitly choose the E.1 assignment in Physics in Hesse. Passing all four parts A to D for the required version ends the compulsory work for that assignment. Separate assignments retain their own requirements.
 
 ### Planning release (proposal of 19 November 2026) {unnumbered=true}
 
@@ -123,17 +123,17 @@ A digest-bound as-of read model of one plan revision showing textual course plan
 
 The observed rate of atomic goals becoming mastered over time. The Cockpit chart counts recorded completions per calendar week; a bound pacing plan compares newly achieved planning units per effective teaching week against its target curve. Neither form is a grade or learner ranking.
 
-### Autopilot {unnumbered=true}
+### AutoPilot {unnumbered=true}
 
-*DE: Autopilot* — see [Frontier Goal Selection Strategies & Autopilot](repo:docs/concept/didactic/frontier-goal-selection-strategies-autopilot.md)
+*DE: AutoPilot* — see [Frontier Goal Selection Strategies & Autopilot](repo:docs/concept/didactic/frontier-goal-selection-strategies-autopilot.md)
 
-An opt-in mode that automatically activates the first entry of the strategy-ordered next-steps list once the active goal reaches mastered state.
+**AutoPilot** determines who chooses the next goal from the frontier. When it is on, the backend chooses. When it is off, the coach presents the eligible goals and the learner chooses in chat. If learners follow a plan, it sets the order of suggestions. With either setting, the learner can name another goal on offer.
 
 ### Selection strategy {unnumbered=true}
 
 *DE: Auswahlpriorisierung* — see [Frontier Goal Selection Strategies & Autopilot](repo:docs/concept/didactic/frontier-goal-selection-strategies-autopilot.md)
 
-How frontier goals are ordered: `Random` for variety across topic areas, `Sequential` for linear progression along the tree structure, and the target default `Unit by unit` (*Einheit für Einheit*, recursive descent through started and `after`-ordered up-next units without locking the frontier; runtime implementation `F13` pending). The existing strategies are stored per learner alongside autopilot and `strictMode`; this does not claim a persisted F13 selection profile yet.
+The strategy ranks eligible goals. `Random` adds variety and `Sequential` follows the tree structure. The planned “Unit by unit” strategy would consider units already started and those due next under `after`. Implementation is pending.
 
 ---
 
@@ -161,13 +161,13 @@ The revocable OAuth authorization authenticating an approved provider integratio
 
 *DE: SkillPilot Lerncoach* — see [ChatClient/Backend Communication Contract](repo:docs/concept/runtime-workflows/provider-neutral-coach-boundary.md)
 
-The AI-facing dialogue layer turning backend state into a learning conversation. The coach leads the dialogue; the backend decides authoritatively on learning state, active filters, allowed transitions, and reachable next steps.
+The coach guides the conversation using the state supplied by the backend. Once the personal curriculum is set up, learners can enter nested units, practise, take or leave assessments, pause, resume and finish an assignment in chat. They can then choose to study other available goals.
 
 ### Cockpit {unnumbered=true}
 
 *DE: Cockpit* — see [Quickstart](repo:docs/quickstart/story.de.md)
 
-The SkillPilot web surface displaying learning map, progress, learning-plan status, and SRS flashcard practice. Cockpit and coach operate on the same backend learning state; the unaided recall test (*Verified Recall*) is graded through the coach flow rather than the Cockpit drill.
+The web interface shows the learner map, progress and learning plan. Learners can also practise cards here. The Cockpit and coach use the same learning state. After setting up the personal curriculum, learners can use the Cockpit as they wish.
 
 ### Safe state projection {unnumbered=true}
 

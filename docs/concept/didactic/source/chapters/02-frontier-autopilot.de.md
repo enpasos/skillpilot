@@ -1,44 +1,41 @@
 ## Frontier-Auswahlstrategien und Autopilot {#sec:frontier-autopilot}
 
-Dieses Kapitel beschreibt, wie SkillPilot die aktuell erreichbaren nächsten Lernziele auf der Frontier priorisiert und wie der optionale **Autopilot**-Modus beim Zielabschluss weiterleitet.
+Wer eine Bewegung am Diagramm erklären kann, möchte vielleicht als Nächstes eine Beschleunigung berechnen. Ob dieses Ziel schon erreichbar ist, prüft das Backend. Die **Frontier** umfasst die Ziele, die jetzt für den nächsten Schritt infrage kommen. Die Lernstrategie ordnet die Vorschläge. **AutoPilot** bestimmt, wer das nächste Ziel wählt.
 
 ### Auswahlstrategien auf der Frontier {#sec:selection-strategies}
 
-Sobald das Backend aus Skill-Graph, persönlichem Curriculum und Beherrschungsstand die zulässige Frontier (`stateMachineOptions`) bestimmt hat, ordnen Auswahlstrategien diese Kandidaten passend zu unterschiedlichen Lerngewohnheiten.
+Das Backend berücksichtigt den Persönlichen Lehrplan, den Fokus, die Voraussetzungen und die bisherigen Ergebnisse. Im normalen Modus prüft es die Voraussetzungen innerhalb des Fokus. Im Striktmodus können auch offene Voraussetzungen außerhalb des Fokus den Einstieg verhindern. Eine außerhalb des Fokus liegende Grundlage gilt durch das Eingrenzen allein noch nicht als beherrscht. [Kontext und Sichten](repo:docs/concept/skill-graph/context-and-views.en.md)
 
 #### Strategie 1: Zufällig (*Abwechslung* / *Random*)
 
-- **Konzept:** Bringt Abwechslung in den Lernfluss, indem die aktuell erreichbaren Frontier-Ziele gemischt werden.
-- **Einsatzfall:** Geeignet für Lernende, die Themen verschränkt üben oder Ermüdung durch langes Verweilen in einem einzelnen Teilbaum vermeiden möchten.
-- **Umsetzung:** Das Backend liefert die fachlich gültige Menge `stateMachineOptions`; der Client mischt diese Liste deterministisch (bzw. bei Aktualisierung), ohne `requires`-Voraussetzungen zu verletzen.
+Das Cockpit mischt die angezeigten Einzelziele der Frontier. Wer zwischen mehreren Themen wechseln möchte, sieht so eine wechselnde Auswahl. Die Reihenfolge auf dem Bildschirm bestimmt nicht, welches Ziel das Backend automatisch startet.
 
 #### Strategie 2: Sequenziell (*Schritt für Schritt* / *Sequential*)
 
-- **Konzept:** Folgt einer geordneten Progression entlang der Hierarchie des Curriculums.
-- **Einsatzfall:** Geeignet für Lernende, die ein Themengebiet geschlossen abschließen möchten, bevor sie in den nächsten Zweig wechseln.
-- **Umsetzung:** Die erreichbaren Ziele werden nach ihrer hierarchischen Baumposition (Tree-Index bzw. stabile Zielreihenfolge) sortiert; Geschwisterknoten im aktuellen Zweig haben Vorrang vor neuen Teilbäumen.
+Das Cockpit behält die Reihenfolge der angebotenen Ziele bei. Nach einem Abschluss sucht AutoPilot beim freien Lernen zunächst nach einem passenden Anschluss in der Nähe des bisherigen Ziels. Dabei kann eine empfohlene Vorbereitung Vorrang haben. Gibt es keinen passenden Anschluss im selben Zweig, kommt das erste geeignete Ziel der geordneten Frontier infrage. Freiwillige Zusatzarbeit beginnt nur auf Wunsch.
 
 #### Strategie 3: Einheit für Einheit (*Zielstandard; Umsetzung `F13` offen*)
 
-- **Konzept:** Folgt den erklärten fachlichen Lerneinheiten und Planeinheiten sowie deren Geschwisterfolge `after` ([Graph-Definition §11.5](repo:docs/concept/skill-graph/learning-unit-progression.md#sec-unit-by-unit)), ohne die berechnete Frontier einzuschränken oder technische Einheitssperren aufzubauen.
-- **Einsatzfall:** Vorgesehener Standardmodus für Lernende, die eine begonnene Einheit zusammenhängend bis zu ihren Nachweisen durcharbeiten möchten, bevor die nächste Einheit an die Reihe kommt.
-- **Vorgesehene Auswahl (`F13` offen).** Der Abstieg von der Wurzel betrachtet Kinder mit einem erreichbaren Ziel in `stateMachineOptions`. Vorrang hat eine begonnene Kindeinheit, die nach der Geschwisterfolge und den fachlichen Anschlüssen an der Reihe ist. Darauf folgen andere anstehende Kinder, dann weitere begonnene Einheiten und schließlich die übrigen Kandidaten. Im geltenden Vertrag vom 4./11. November beruht der Erledigungsstand auf den effektiv beherrschten Atomen, einschließlich der ausdrücklich geforderten Prüfungs- und Memorierziele. Die aktuelle Lernendenwahl und der aktive Lernplan haben Vorrang. Beim erstmaligen Einstieg bleiben die Orientierungsregeln wirksam.
+Diese vorgeschlagene Lernweise soll helfen, eine begonnene Einheit bis zu ihren Nachweisen zusammenhängend zu bearbeiten. Die Reihenfolge `after` zwischen Geschwistereinheiten ordnet die Empfehlung. Sie fügt dem Lernumfang keine Voraussetzungen hinzu und sperrt kein erreichbares Ziel.
 
-**Zur Diskussion.** Im Entwurf vom 19. November kann jemand bewusst mit einer Einheit beginnen, obwohl Grundlagen fehlen. Diese Wahl ist auf den Einstieg in diese Einheit begrenzt. Für die nächste reguläre Empfehlung prüft das Backend weiterhin die direkten und transitiven Voraussetzungen im gewählten Fokusmodus. Es könnte sich auf einzeln nachgewiesene Ziele ($M$) und eigene, fachlich begutachtete Inhaltsatome vollständig nachgewiesener Einheitenfassungen ($F_{\mathrm{plan}}$) stützen. [Vorschlag zur Frontier](repo:docs/concept/skill-graph/assessment-gated-completion.md#sec-proposal-planning-release)
+Vom Ausgangspunkt des Baums aus betrachtet das Verfahren auf jeder Ebene nur Kinder mit einem erreichbaren Ziel. Zuerst kommt eine begonnene Untereinheit, die an der Reihe ist. Dann folgen andere Kinder, die an der Reihe sind, weitere begonnene Untereinheiten und schließlich die übrigen Kandidaten. Innerhalb der gewählten Untereinheit gilt dieselbe Reihenfolge. Zum Abschluss zählt der persönliche Anteil der Einheit einschließlich der dort geforderten Prüfungen und Kartenabrufe. Die eigene Wahl, ein verfolgter Plan und die Regeln für den Auftakt bleiben maßgeblich. [Graph-Definition zur Lernweise „Einheit für Einheit“](repo:docs/concept/skill-graph/learning-unit-progression.md#sec-unit-by-unit)
+
+**Offener Vorschlag vom 19. November.** Ein bewusster Einstieg trotz fehlender Grundlagen würde nur für die gewählte Einheit gelten. Bei der nächsten regulären Empfehlung würde das Backend die Voraussetzungen erneut prüfen. Welche für eine bestimmte Einheitenfassung nachgewiesenen Kompetenzen dabei zählen könnten, erläutert der [Vorschlag zur Frontier](repo:docs/concept/skill-graph/assessment-gated-completion.md#sec-proposal-planning-release).
 
 ### Autopilot-Modus {#sec:autopilot-mode}
 
-Nach der Einrichtung des Lernumfangs muss der gesamte Lernweg im Coach-Chat möglich sein. Der Autopilot regelt allein die Wahl des nächsten Frontier-Ziels. Ist er aus, wählt die lernende Person im Chat. Ist er an, wählt das Backend und der Coach führt im Chat zum gewählten Ziel. Das gilt auch beim Lernen nach Plan. [Produktentscheidung](repo:AGENTS.md#binding-product-decision-on-learning-entirely-in-coach-chat)
+Nach Einrichtung des Persönlichen Lehrplans muss der gesamte Lernweg im Coach-Chat möglich sein, auch mit einem Plan. Cockpit und Lernkarte sind optional. [Produktentscheidung](repo:AGENTS.md#binding-product-decision-on-learning-entirely-in-coach-chat)
 
 #### Aktueller Implementierungsstand
 
-- **Auslöser:** Greift, sobald das aktuelle `activeGoal` in den Zustand **Gemeistert** (*Mastered*) übergeht.
-- **Auswahl:** Wählt das **erste** Ziel der gültigen Frontier nach Anwendung der eingestellten Auswahlstrategie (*Zufällig*, *Sequenziell* oder künftig *Einheit für Einheit*). Ist der Planmodus eines gültigen Lernplans aktiv (siehe @ref{sec:existing-learner-setup}), gelten vorrangig dessen Übergaberegeln und der generische Autopilot wird unterdrückt.
-- **Aktion:** Ruft `setActiveGoal(nextGoalId)` automatisch ohne manuellen Zwischenschritt im Lernzielbaum auf.
+- **AutoPilot aus.** Der Coach bietet die erreichbaren Ziele an. Die Person wählt im Chat. Folgt sie einem Plan, steht dessen nächstes Ziel an erster Stelle. „Weiter“ wählt dieses Ziel. Wer nur ein Fach nennt, wechselt den Fokus und lässt die Zielwahl offen.
+- **AutoPilot an.** Das Backend wählt aus derselben Frontier. Bei einem verfolgten Plan hat die Planfortsetzung Vorrang. Ein ausdrücklich gewünschtes anderes angebotenes Ziel bleibt wählbar. Für Prüfungen und Einheitenaufträge gelten die jeweiligen Regeln zur Fortsetzung.
+- **Nach einem Abschluss.** Sobald das Speichern bestätigt ist, meldet der Coach den Erfolg und nennt gegebenenfalls das vom Backend gewählte nächste Ziel. Auch wenn dieses Ziel bereits aktiv ist, bleibt Zeit für Rückfragen oder eine Pause. Erst wenn die Person weiterlernen möchte, beginnt der Unterricht zum neuen Ziel.
+
+Ein Abruf des Coach-Kontexts speichert keine Zielwahl. Beim freien Lernen können Claude und ChatGPT die Auswahl des Backends schon beim Einstieg erhalten, wenn noch kein Ziel aktiv ist. Dann startet der Coach das markierte Ziel in einem eigenen Schritt. Welche Bedingungen und Versionsgrenzen dafür gelten, beschreibt die [Schnittstelle zum Coach](repo:docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
 #### Konfiguration und Speicherung
 
-- **Oberfläche:** Einstellbar im Dialog *Mein Lehrplan* (*Personal Curriculum*).
-- **Persistenz:** Gespeichert in der Backend-Entität `Learner` (`learningStrategy`, `autoPilot`, `strictMode`, `showGoalVisualizationsInChat`), sodass die Einstellungen sitzungs- und geräteübergreifend erhalten bleiben.
-- **API:** Aktualisierung über `PUT /api/ui/learners/{skillpilotId}/preferences` mit partiellem JSON-Payload (`learningStrategy`, `autoPilot`, `strictMode`, `showGoalVisualizationsInChat`); nicht gesendete Felder behalten ihren gespeicherten Wert.
-- **Zusammenspiel mit Striktmodus:** `strictMode` legt fest, ob Frontier-Voraussetzungen nur innerhalb des aktiven Ausschnitts (*optimistisch*) oder über die gesamte globale Voraussetzungshülle (*strikt*; siehe [Kontext und Sichten](repo:docs/concept/skill-graph/context-and-views.en.md)) geprüft werden.
+Unter *Mein Lehrplan* lassen sich Lernstrategie, AutoPilot und Striktmodus einstellen. Das Backend speichert die Einstellungen pro Person und geräteübergreifend in `Learner`. Über `PUT /api/ui/learners/{skillpilotId}/preferences` lassen sich `learningStrategy`, `autoPilot`, `strictMode` und `showGoalVisualizationsInChat` einzeln ändern. Ausgelassene Felder behalten ihren Wert.
+
+Wie sich die nächsten Lernschritte zum Tages- oder Wochenpensum verhalten, erläutert @ref{sec:plan-status-selection}.

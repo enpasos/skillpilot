@@ -1,15 +1,15 @@
 :::titlebox{title="Purpose of This Glossary"}
-This document defines the core terms SkillPilot coins and relies on, and draws clear boundaries between closely related concepts. It is the shared vocabulary for curriculum authors, Curriculum Champions, developers, and AI coach adapters.
+Curriculum authors, reviewers and coaches encounter the same terms in the goal tree, the coach chat and the code. This glossary explains how they fit together.
 :::
 
 ## How to read this page {unnumbered=true shortMark="Reader's Guide"}
 
-- **Definitions are short on purpose.** Each entry states what the term means and, where it matters, what it is *not*. The linked document stays the normative source; this page never overrides it.
+- **Each entry gives a short definition.** The linked document sets out the details and the rules that apply.
 - **DE** gives the German term used in the app, in German documentation, and by the learning coach. Field names such as `contains`, `requires`, or `applicability` are code identifiers and stay English in both languages.
-- **Terms are grouped by layer**, from curriculum sources up to quality governance, because most misunderstandings come from mixing layers rather than from a single word.
-- **Adopted contracts and proposals remain separate.** The [unit proposal of 19 November 2026](repo:docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) has not been adopted as a product rule. Its terms support the discussion; existing outcome contracts and quality gates continue to apply.
+- **The chapters follow the journey from curriculum to practice.** They cover the sources, the skill graph, each learner’s choices, the coaching conversation and quality assurance.
+- **Proposals are labeled.** The [unit completion proposal of 19 November 2026](repo:docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) remains open as a general rule. A separate decision applies when learners explicitly choose the E.1 unit assignment in Physics in Hesse.
 
-Two rules explain a large part of the vocabulary below:
+Two ideas recur throughout the glossary.
 
-- **Goals are stable, structure is contextual.** A goal is a learnable, assessable competence with a stable identity; years, phases, tracks, and jurisdictions are context around it.
-- **As much semantics as necessary, as little ontology as possible.** A new distinction is introduced only when it solves a concrete authoring, migration, validation, projection, or runtime problem.
+- **A goal keeps its identity.** The same skill can appear in different places depending on the jurisdiction, year or course.
+- **Each distinction should answer a practical question.** What belongs together? What do I need to know first? What comes next? How can I tell that I can do it?
