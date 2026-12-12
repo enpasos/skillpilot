@@ -30,6 +30,9 @@ small,.small,nav,footer{font-size:13px;color:var(--muted)}
 .main,.refs .main{background:var(--main-bg);color:var(--main)}
 .pr,.refs .pr{background:var(--pr-bg);color:var(--pr)}
 #when{margin-top:10px}
+#ci{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-weight:600}
+#ci [data-state=failure]{color:var(--note)}
+#ci [data-state=success]{color:var(--main)}
 #error:not(:empty),.caution{color:var(--note);background:var(--warn);padding:11px 15px;border-radius:9px;margin-top:16px;overflow-wrap:anywhere}
 .stats{align-items:stretch;gap:12px;margin:22px 0 28px}
 .metric,details{border:1px solid var(--line);border-radius:14px;background:var(--card)}
@@ -94,6 +97,7 @@ th,td{font-size:12px;padding:5px 3px}
 <div class="eyebrow">Gymnasium · Lernfluss</div>
 <div class="row"><h1>Mathematik und Physik</h1><div id="refs" class="refs"></div></div>
 <p class="small" id="when" role="status">Die Git-Stände werden eingelesen …</p>
+<div class="small" id="ci" aria-label="CI für die angezeigten Commits"></div>
 <p id="error" role="alert"></p>
 <section id="content" hidden>
 <div id="stats" class="stats"></div>
@@ -124,6 +128,18 @@ function render() {
   $('jump').innerHTML = stageNames.map((name,i)=>`<a href="#phase-${i}">${i} · ${name}</a>`).join('')
   const pr = '#' + plan.pull
   const prName = 'PR ' + pr
+  const states = {success:'bestanden',failure:'fehlgeschlagen',pending:'läuft',incomplete:'unvollständig',
+    unavailable:'Abruf nicht möglich',missing:'kein zugehöriger Lauf',offline:'nicht abgerufen'}
+  const runs = [[m,'main'],...(p ? [[p,prName]] : [])]
+  function runStatus([snapshot,label],detail=false) {
+    const ci = snapshot.ci || {status:'offline'}
+    const text = 'CI ' + label + ' · ' + states[ci.status]
+    const title = ci.run ? link('actions/runs/'+ci.run,text) : text
+    const counts = [[ci.passed,'erfolgreich'],[ci.failed,'fehlgeschlagen'],[ci.pending,'offen'],
+      [ci.skipped,'übersprungen'],[ci.other,'sonstige']].filter(([n])=>n).map(row=>row.join(' ')).join(' · ')
+    return detail ? `<p><b>${title}</b>${counts ? '<br>Jobs · ' + counts : ''}</p>` : `<span data-state="${ci.status}">${title}</span>`
+  }
+  $('ci').innerHTML = runs.map(pair=>runStatus(pair)).join('')
   const doc = 'blob/' + plan.dossierCommit + '/' + plan.dossier
   const report = 'blob/' + latest.sha + '/' + plan.pilot
   const summary = 'blob/' + latest.sha + '/docs/dev/stage-plan-management-summary.md'
@@ -227,7 +243,9 @@ function render() {
       <p>Offen bleibt die vollständige Gegenprobe für gespeicherte Erfolge, offene Ziele, Pläne, Prüfungsbelege und Kurswechsel.</p>
       ${latest.physics.length ? '<div class="links">'+link(report+'/lc/task-correction.successor.actual.json','Nachweise für '+latest.physics.join(', '))+'</div>' : ''}`) +
     phase(5,'Schrittweise einführen','Lieferung, CI und tatsächlicher Einsatz werden getrennt geprüft.',m.hasDelivery ? 'Eintrag auf main' : 'Lieferung offen',
-      `<p>${m.hasDelivery ? 'Der Lieferstand auf main nennt '+prName+'.' : 'Auf main fehlt der Liefervermerk für '+prName+'.'} Für jede Lieferung sind der integrierte Commit, die zugehörigen CI-Läufe und die geprüften Kurswege maßgeblich. Eine Bereitstellung im Produkt wird hier nicht gemessen.</p>
+      `${runs.map(pair=>runStatus(pair,true)).join('')}
+      <p class="small">Gezählt werden die Jobs im jeweiligen Workflow „CI“ für den Push auf main oder den Pull Request. Zusätzliche Workflows und zeitgesteuerte Läufe zählen separat. Der Prüfumfang kann sich unterscheiden.</p>
+      <p>${m.hasDelivery ? 'Der Lieferstand auf main nennt '+prName+'.' : 'Auf main fehlt der Liefervermerk für '+prName+'.'} Für jede Lieferung sind der integrierte Commit, die zugehörigen CI-Läufe und die geprüften Kurswege maßgeblich. Eine Bereitstellung im Produkt wird hier nicht gemessen.</p>
       <div class="links">${link(summary,'Lieferstand')}${link('actions?query=branch%3Amain+sha%3A'+m.sha,'CI auf main')}${link('pull/'+plan.pull,prName)}</div>`)
   const select = $('comparison')
   const defaultList = p && lists['Im PR entfallen'].length ? 'Im PR entfallen' : 'main'

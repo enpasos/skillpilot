@@ -2,9 +2,11 @@
 """Evidence for the six phases of the mathematics and physics dossier, from immutable Git objects."""
 
 import hashlib
+import http.client
 import json
 import re
 import subprocess
+import urllib.request
 from collections import Counter
 from graphlib import TopologicalSorter
 
@@ -14,6 +16,48 @@ MANIFEST = "backend/backend-assessment-tests.tsv"
 W1 = "scripts/config/w1-scored-payload-successors.json"
 FROZEN = f"{GYM}/quality/learning-units/w1-goal-scoped-reading-20261130-v1/frozen-goal-index.actual.json"
 SHORT_ID = re.compile(r"(?<![a-z0-9])[a-f0-9]{8}(?![a-z0-9])")
+
+
+def public_actions(path):
+    """Only public workflow metadata. Never send local files, branch names or credentials."""
+    url = "https://api.github.com/repos/enpasos/skillpilot/actions/" + path
+    with urllib.request.urlopen(url, timeout=5) as response:
+        return json.load(response)
+
+
+def ci_status(sha, pull=None, read=public_actions):
+    """Match one CI workflow to its Git revision and event. Check jobs even on a green workflow."""
+    event = "push" if pull is None else "pull_request"
+    try:
+        runs = read(f"workflows/ci.yml/runs?head_sha={sha}&event={event}&per_page=20")["workflow_runs"]
+        run = next((r for r in runs if r["head_sha"] == sha and r["event"] == event and (
+            r["head_branch"] == "main" if pull is None else
+            any(pr["number"] == pull and pr["base"]["ref"] == "main" for pr in r["pull_requests"])
+        )), None)
+        if not run:
+            return {"status": "missing"}
+        number = int(run["id"])
+        report = read(f"runs/{number}/jobs?filter=latest&per_page=100")
+        jobs = report["jobs"]
+        if (not jobs or len(jobs) != report["total_count"]
+                or any(job["run_id"] != number or job["head_sha"] != sha for job in jobs)):
+            return {"status": "unavailable", "run": number}
+        counts = Counter(job["conclusion"] if job["status"] == "completed" else "pending" for job in jobs)
+        failed = sum(counts[k] for k in ("failure", "timed_out", "action_required", "startup_failure"))
+        passed, skipped, pending = counts["success"], counts["skipped"], counts["pending"]
+        other = len(jobs) - passed - skipped - pending - failed
+        if failed or run["conclusion"] == "failure":
+            state = "failure"
+        elif run["status"] != "completed" or pending:
+            state = "pending"
+        elif run["conclusion"] == "success" and passed and not other:
+            state = "success"
+        else:
+            state = "incomplete"
+        return {"status": state, "run": number, "passed": passed, "skipped": skipped,
+                "pending": pending, "failed": failed, "other": other}
+    except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError):
+        return {"status": "unavailable"}
 
 
 def dossier(text):

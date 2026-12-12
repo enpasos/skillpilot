@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests for the counting rules, the pace and the ETA of scripts/progress_dashboard.py."""
+"""Test the live dossier, workflow results and the shared historical counting rules."""
 
 from datetime import datetime
 import hashlib
@@ -873,6 +873,48 @@ class Findings(unittest.TestCase):
         value = {"b": [1, 2.0, True, None], "aB": "ä/\"\n", "aa": {"Z": 1, "z": 2}, "a": 1.5, "a1": 0, "a_b": 0}
         self.assertEqual(dashboard.stable(value),  # the order of JavaScript's `localeCompare`
                          '{"a":1.5,"a_b":0,"a1":0,"aa":{"z":2,"Z":1},"aB":"ä/\\"\\n","b":[1,2,true,null]}')
+
+
+class WorkflowStatus(unittest.TestCase):
+    def setUp(self):
+        self.push = {"head_sha": "abc", "head_branch": "main", "event": "push", "id": 41,
+                     "status": "completed", "conclusion": "success"}
+        self.pr = dict(self.push, event="pull_request", head_branch="feature", id=42,
+                       pull_requests=[{"number": 463, "base": {"ref": "main"}}])
+
+    def status(self, runs, outcomes, pull=None, count=None, **changes):
+        jobs = [dict({"head_sha": "abc", "run_id": 41 if pull is None else 42,
+                      "status": "completed" if value else "in_progress", "conclusion": value}, **changes)
+                for value in outcomes]
+        read = Mock(side_effect=[{"workflow_runs": runs},
+                                 {"total_count": len(jobs) if count is None else count, "jobs": jobs}])
+        return flow.ci_status("abc", pull, read)
+
+    def test_selects_the_matching_event_branch_sha_and_pr(self):
+        noisy = [dict(self.push, event="schedule"), dict(self.push, head_sha="old"),
+                 dict(self.push, head_branch="other"), self.pr]
+        self.assertEqual(self.status(noisy, [])["status"], "missing")
+        self.assertEqual(self.status(noisy, [], 464)["status"], "missing")
+        self.assertEqual(self.status(noisy, ["success"], 463)["run"], 42)
+        self.assertEqual(self.status(noisy + [self.push], ["success", "skipped"]),
+                         {"status": "success", "run": 41, "passed": 1, "skipped": 1,
+                          "failed": 0, "other": 0, "pending": 0})
+
+    def test_failed_focus_job_overrides_successful_summary(self):
+        row = self.status([self.pr], ["success", "failure", "skipped"], 463)
+        self.assertEqual((row["status"], row["failed"]), ("failure", 1))
+
+    def test_no_success_for_pending_skipped_cancelled_or_missing_jobs(self):
+        for jobs, expected in ((["success", None], "pending"), (["skipped"], "incomplete"),
+                               (["success", "cancelled"], "incomplete"), ([], "unavailable")):
+            with self.subTest(jobs=jobs):
+                self.assertEqual(self.status([self.push], jobs)["status"], expected)
+        for mismatch in ({"count": 101}, {"head_sha": "old"}, {"run_id": 12}):
+            self.assertEqual(self.status([self.push], ["success"], **mismatch)["status"], "unavailable")
+
+    def test_unavailable_api_is_separate_from_a_failed_workflow(self):
+        for failure in (OSError("offline"), ValueError("invalid input"), KeyError("missing")):
+            self.assertEqual(flow.ci_status("abc", read=Mock(side_effect=failure)), {"status": "unavailable"})
 
 
 class LearningFlow(unittest.TestCase):
