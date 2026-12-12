@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.completion.CompiledCompletionProfile;
 import com.skillpilot.backend.completion.CompletionApplicationService;
 import com.skillpilot.backend.completion.CompletionEvaluation;
+import com.skillpilot.backend.completion.CompletionInputs;
 import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.completion.CompletionProfileDefinition;
 import com.skillpilot.backend.domain.Learner;
@@ -105,10 +106,11 @@ class HessianLowerStagePreparationsHarnessTest {
         String identity = learner.getSelectedCurriculum() + ":" + ReflectionTestUtils.invokeMethod(target, "completionScopeDigest", learner);
         // The base rule: the scope's assessments, decks, unit entries and earlier required set, without own demand.
         CompiledCompletionProfile base = completion.compileAutomatic(definition, identity, graph, targets, level2, voluntary, required);
-        CompletionEvaluation underRule = ReflectionTestUtils.invokeMethod(target, "withUnitPlanningCredits",
-                completion.evaluate(rule, Map.of()), rule, learner, projection, graph);
-        CompletionEvaluation underBase = ReflectionTestUtils.invokeMethod(target, "withUnitPlanningCredits",
-                completion.evaluate(base, Map.of()), base, learner, projection, graph);
+        var inputs = new CompletionInputs(Map.of());
+        CompletionEvaluation underRule = ReflectionTestUtils.invokeMethod(target, "evaluateCompletion",
+                inputs, rule, learner, projection, graph);
+        CompletionEvaluation underBase = ReflectionTestUtils.invokeMethod(target, "evaluateCompletion",
+                inputs, base, learner, projection, graph);
 
         // Regular targets as the rule reads them, and their coverage by an exam or deck (as RegularTargetCreditIntegrationTest).
         Set<String> covered = new HashSet<>();

@@ -69,8 +69,11 @@ class UnitOrientationPlanningCreditTest {
         var explicit = Set.of(RECALL, "exam-a", "exam-b");
         var before = new CompletionEvaluator().evaluate(compiled, explicit);
         assertThat(before.pendingTargetGoalIds()).contains(OPENING);
-        CompletionEvaluation after = ReflectionTestUtils.invokeMethod(fixture.learners, "withUnitPlanningCredits",
-                before, compiled, fixture.learner, fixture.projection, fixture.graph);
+        var inputs = new CompletionInputs(Map.of(RECALL, 1.0, "exam-a", 1.0, "exam-b", 1.0));
+        when(fixture.completion.evaluate(compiled, inputs.mastery())).thenReturn(before);
+        CompletionEvaluation after = ReflectionTestUtils.invokeMethod(fixture.learners, "evaluateCompletion",
+                inputs, compiled, fixture.learner, fixture.projection, fixture.graph);
+        verify(fixture.completion).evaluate(compiled, inputs.mastery());
         assertThat(after.waivedGoalIds()).contains(OPENING);
         assertThat(after.masteredGoalIds()).containsExactlyInAnyOrderElementsOf(explicit).doesNotContain(OPENING);
         assertThat(after.complete()).isTrue();
@@ -167,6 +170,7 @@ class UnitOrientationPlanningCreditTest {
         UnitAssessmentContract contract;
         UnitPlanningRelease release;
         UnitLearningMaterialService.Material material;
+        final CompletionApplicationService completion = mock(CompletionApplicationService.class);
         final Object projection;
 
         Fixture() throws Exception {
@@ -232,7 +236,6 @@ class UnitOrientationPlanningCreditTest {
             ReflectionTestUtils.setField(learners, "unitLearningMaterialService", materials);
             ReflectionTestUtils.setField(learners, "verifiedExamPassService", passes);
             ReflectionTestUtils.setField(learners, "unitAssessmentPilotEnabled", true);
-            var completion = mock(CompletionApplicationService.class);
             var catalog = mock(CompletionProfileCatalog.class);
             when(completion.catalog()).thenReturn(catalog);
             when(catalog.enabled()).thenReturn(true);
