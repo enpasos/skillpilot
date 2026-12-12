@@ -1,5 +1,7 @@
 # U5 quality card · Solving $A\mathbf{x} = \mathbf{0}$ and $A\mathbf{x} = \mathbf{b}$
 
+> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+
 | Question | State on 28 November 2026 |
 |---|---|
 | What is the source? | Lectures 7 and 8 of 18.06 (Spring 2010). The course calendar names session 7 "The nullspace: Solving $A\mathbf{x} = \mathbf{0}$" with the reading 3.2, session 8 "Rectangular $PA = LU$ and $A\mathbf{x} = \mathbf{b}$" and session 9 "Row reduced echelon form", both with the readings 3.3 and 3.4. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and task uses SkillPilot's own matrices, right-hand sides and sizes. |

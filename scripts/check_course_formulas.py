@@ -93,11 +93,15 @@ def course_documents(root):
         yield path, document
         for markdown in sorted({*path.parent.glob("*.md"), *path.parent.parent.glob("*.md")}):
             yield markdown, {"markdown": markdown.read_text(encoding="utf-8")}
+        decks = set()
         for goal in document.get("goals", []):
-            source = (goal.get("extendedData") or {}).get("vocabularySource")
-            if isinstance(source, str):
-                deck = path.parent / Path(source).name
-                yield deck, json.loads(deck.read_text(encoding="utf-8")) if deck.is_file() else None
+            extended = goal.get("extendedData") or {}
+            for key in ("vocabularySource", "vocabularySourceEn"):
+                source = extended.get(key)
+                if isinstance(source, str):
+                    decks.add(path.parent / Path(source).name)
+        for deck in sorted(decks):
+            yield deck, json.loads(deck.read_text(encoding="utf-8")) if deck.is_file() else None
 
 
 def check(root=ROOT):

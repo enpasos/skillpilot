@@ -1,5 +1,22 @@
 # U14 quality card · Linear transformations, change of basis, compression and the pseudoinverse
 
+> Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
+
+## What the two current tasks establish · 12 December 2026
+
+| Understanding goal | Evidence required in U14 |
+|---|---|
+| Linearity and representation matrices | Task 1 uses the chosen input and output bases to construct, compose and change the matrix of a transformation. Its 9 linearity points and 11 matrix points require both performances for the pass at 17/20. |
+| Compression and the pseudoinverse | Task 2 uses a nonorthogonal basis. Learners compare reconstructed signals, account for cross terms and distinguish keeping a coefficient from projecting onto the retained span. Compression contributes 7 points and inverses 13. Omitting compression gives at most 13/20. |
+
+The matrix goal retains its ID and reflection illustration. Compression has its own ID, three lecture passages, a bilingual figure and a recall card. Its route uses the U8 projection onto orthogonal columns and the earlier basis and inverse skills in that route. The two U14 closing tasks can now demand their respective skills independently. The Part III goal on choosing input and output bases requires matrices and the pseudoinverse. The revised second task has its own assessment ID so an earlier pass keeps its original meaning.
+
+In the worked signal example, orthogonality makes the discarded energies additive. A basis must also fit the signal for a few coefficients to approximate it well. The example plots all four original and reconstructed samples. Both AI reviews checked the image against the numbers and inspected it at a width of 360 pixels. [Figure](static/assets/goal-visualizations/mit-1806/u14-signal-compression.png) · [Review A](reviews/u14-compression/image-review-a.json) · [Review B](reviews/u14-compression/image-review-b.json)
+
+The four-sample signal, its basis and the second worked example in a nonorthogonal basis already appeared in the previous matrix goal. The figure plots those course data. An independent comparison of the new trace-composition example with the transcripts of Lectures 30 and 31 and the solutions to Problem Sets 3 and 10 found no matching example. The comparison covered these four sources.
+
+## Original unit review and scoring trials
+
 | Question | State on 30 November 2026 |
 |---|---|
 | What is the source? | Lectures 30, 31 and 33 of 18.06 (Spring 2010) in full; Lecture 33 is linked from 00:52, after the remarks about the quiz. The course calendar names sessions 33 and 34 "Linear transformations" and "Choice of basis" with the readings 7.1–7.2 and 7.3; it has no session on the pseudoinverse of Section 7.4, which Lecture 33 of the video series covers. Lecture 32, the review for Exam 3, belongs to the review at the end of Part III. Problem Set 3, Problem 7 (b) and (c) (Section 3.3, Problem 27) asks for a right and a left inverse of a matrix in reduced row echelon form; Problem Set 10, Section 8.5, Problem 12 asks for the matrix of differentiation of sines and cosines, which needs calculus, a subject the course does not use; final exam Problem 3 finds a matrix from its values on $n$ vectors, Problem 8 (b) and (c) asks for the matrices that one invertible matrix diagonalizes, and Problem 6 (c) asks about $AA^{\mathrm T}$ for a matrix with more rows than columns. No 2010 problem set or exam asks about compression or the pseudoinverse. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and every task uses SkillPilot's own matrices, vectors and signals. |

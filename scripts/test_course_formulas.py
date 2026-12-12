@@ -65,6 +65,17 @@ class CourseScope(unittest.TestCase):
             self.write(root, "course.json", self.course("Solve x + y = 3."))
             self.assertEqual(len(check(root)[1]), 2)
 
+    def test_formula_error_in_english_deck_is_visible(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            course = self.course("Solve $x + y = 3$.")
+            course["goals"][0]["extendedData"]["vocabularySourceEn"] = "/data/deck.en.json"
+            self.write(root, "course.json", course)
+            self.write(root, "deck.json", {"cards": []})
+            self.write(root, "deck.en.json", {"cards": [{"front": "What is m in Rᵢ?"}]})
+            self.assertEqual(len(check(root)[1]), 1)
+            self.assertIn("deck.en.json/cards/0/front", check(root)[1][0])
+
     def test_links_alt_texts_and_other_landscapes_are_outside_the_check(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
