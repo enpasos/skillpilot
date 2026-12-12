@@ -489,8 +489,9 @@ content, the card release for an empty counted set and the champion totals
 need rules of their own.
 
 **Abitur standard (Product Owner, 12 December 2026).** Use published real
-papers to check the independent performance required in each Sek II unit's
-final task. For a generated Abitur check the character, level, workload and
+papers to set a common standard for the same Sek II skill and level across
+Länder. Aim at the highest comparable demand observed under real conditions.
+Keep the topics of each course. For a generated Abitur check the character, level, workload and
 marking of the entire paper for every permitted selection. Apply the current
 Land and course rules and the learning-path decision at the top of `AGENTS.md`.
 

@@ -40,9 +40,13 @@ permitted aids and marking expectations. A single option or year cannot add
 or remove compulsory content. Identify examples, pool tasks and comparisons
 from other Länder as such. Keep any unsupported claim open.
 
-- In Sek II, work backwards from the relevant Abitur performance to each
-  unit's final task. Teach missing steps before testing them independently
-  in a new setting. Tell learners which part they have demonstrated.
+- For the same Sek II skill at the same level, aim for a common standard
+  across Länder. Use the most demanding comparable performance found in
+  actual papers, keeping the task's aids, data and time together. Compare
+  basic and elevated levels separately. Do not combine obstacles from
+  different papers, import topics or infer a national maximum from a sample.
+  Work backwards to the unit's final task. Teach missing steps before
+  testing them independently. Tell learners which part they demonstrated.
 - For a generated Abitur, independently compare the complete delivered exam
   with actual papers under equivalent conditions. Check every allowed
   selection for comparable demand, guidance, workload and scoring. Resolve
