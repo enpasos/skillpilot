@@ -14,6 +14,8 @@ Beide geänderten Prüfungen behalten ihre Kennungen und die 80 bisherigen Angeb
 
 ## Welche Vorschläge weitertragen
 
+Die [drei Pfade aus Abschnitt 1.2](math/needs.md) zeigen, wie eine spätere Prüfung auf Vorwissen zugreift, das beim Einstieg entbehrlich ist. Neun Varianten bestehen die formale Prüfung. An der Wasserfontäne fehlt nach dem Kürzen trotzdem die Grundlage für die Tangentensteigung.
+
 | Betroffene Leistung | Gegenprobe | Entscheidung |
 | --- | --- | --- |
 | [38 Übergänge in Physik](annex-c/README.md) | 30 Vorschläge für direkte Voraussetzungen einzeln auf Kopien des Graphen erprobt, acht Reihenfolgen fachlich beurteilt | Die [Anschlussprüfung](../math-physics-learning-flow-20261212-physics-v1/README.md) ändert die Reihenfolge bei C2 und schließt die Lücken im Bewertungsraster bei C6 und C17. C14 bleibt offen. Der Physikgraph behält seine Voraussetzungen. |
@@ -69,6 +71,7 @@ pruefung=curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flo
 app/node_modules/.bin/tsx "$pruefung/annex-c/check.mts"
 app/node_modules/.bin/tsx "$pruefung/annex-d/check.mts"
 app/node_modules/.bin/tsx "$pruefung/math/tasks/check.mts"
+app/node_modules/.bin/tsx "$pruefung/math/check-needs.mts"
 app/node_modules/.bin/tsx "$pruefung/compare-boards.mts" --tables
 npm --prefix app run check:math-duration-composition-views
 npm --prefix app run check:learning-unit-assessments
