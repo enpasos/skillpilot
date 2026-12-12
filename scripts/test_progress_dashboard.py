@@ -1061,6 +1061,51 @@ class LearningFlow(unittest.TestCase):
         files[names[-1]] = b"changed"
         self.assertIsNone(flow.board_counts(record, files.get, views))
 
+    def test_only_distinct_removed_arrows_from_existing_views_get_a_breakdown(self):
+        names = [f"{flow.GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{x}.de.json"
+                 for x in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
+        views = ["a", "b"]
+        files = {path: json.dumps({"viewId": path}).encode() for path in names + views}
+        digest = hashlib.sha256(b"".join(k.encode() + b"\0" + hashlib.sha256(files[k]).digest()
+                                         for k in sorted(files))).hexdigest()
+        def result(names):
+            record = {"inputsSha256": digest, "regions": [], "before": {"backflows": 2},
+                      "after": {"backflows": 0}, "arrowGroups": [], "removedIn": names}
+            return flow.board_counts(record, files.get, views, {}).get("removed")
+        self.assertEqual(result(["a", "a|b"]), {"single": 1, "combined": 1})
+        for invalid in (["a"], ["a", "a"], ["a", "a|unknown"], ["a|b", "b|a"]):
+            self.assertIsNone(result(invalid))
+
+    def test_method_trial_replays_only_the_dossier_move_with_a_current_assessment(self):
+        self.plan["methods"] = "methods"
+        original = {"ac25ffe3": "M0.04", "30ddb2d7": "S1.12"}
+        order = (original, dict.fromkeys(original.values(), "P"), {"S1.12": {"M0.04"}}, {"P": set()})
+        physics = {"ac25ffe3": {"requires": ["30ddb2d7"]}, "30ddb2d7": {}}
+        proposal = {"bridge": "B10", "dossierCommit": "scope", "proposedUnits": [
+            {"id": "M0.04", "goals": []}, {"id": "S1.12", "goals": list(physics)}]}
+        def trial(tasks):
+            read = {"methods/plan.json": json.dumps(proposal).encode()}.get
+            return flow.method_trial(self.plan, read, order, {}, physics, {"tasks": tasks})
+        self.assertIsNone(trial([]))
+        self.assertEqual(trial(["3791c574"]), {"before": 1, "after": 0})
+        self.assertEqual(original["ac25ffe3"], "M0.04")
+        proposal["proposedUnits"][0]["goals"].append("ac25ffe3")
+        self.assertIsNone(trial(["3791c574"]))
+
+    def test_method_receipt_is_counted_once_and_requires_a_current_binding(self):
+        self.plan.update(physicsReview="revised", methods="trial")
+        registry = []
+        for folder in ("revised", "trial"):
+            path = folder + "/tasks/task-correction.successor.actual.json"
+            registry.append(dict(self.binding, successorRecord={**self.binding["successorRecord"], "path": path}))
+            self.blobs["pr:" + path] = self.receipt
+        self.blobs["pr:" + flow.W1] = json.dumps({"successors": registry}).encode()
+        self.assertEqual(self.measure()["preview"]["physicsReview"]["tasks"], [self.goal[:8]])
+        del self.blobs["pr:revised/tasks/task-correction.successor.actual.json"]
+        self.assertEqual(self.measure()["preview"]["physicsReview"]["tasks"], [self.goal[:8]])
+        self.blobs["pr:" + path] += b" "
+        self.assertIsNone(self.measure()["preview"])  # No remaining difference to main.
+
     def test_physics_review_binds_the_revision_and_its_test_plan_separately(self):
         self.plan["physicsReview"] = "revised"
         name = "revised/tasks/task-correction.successor.actual.json"

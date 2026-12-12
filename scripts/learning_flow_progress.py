@@ -12,7 +12,7 @@ from graphlib import TopologicalSorter
 
 GYM = "curricula/DE/Gymnasium"
 CHAT = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest"
-REVISION_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.PhysicsAssessmentRevisionIntegrationTest"
+REVISION_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsAssessmentRevisionIntegrationTest"
 MANIFEST = "backend/backend-assessment-tests.tsv"
 W1 = "scripts/config/w1-scored-payload-successors.json"
 FROZEN = f"{GYM}/quality/learning-units/w1-goal-scoped-reading-20261130-v1/frozen-goal-index.actual.json"
@@ -316,6 +316,14 @@ def board_counts(record, read, views, goals=None):
         groups = arrow_groups(record["arrowGroups"], regions, goals)
         if groups is not None:
             counts["groups"] = groups
+            removed = record.get("removedIn", [])
+            if removed and len(set(removed)) == len(removed) == counts["prior"] - counts["backflows"]:
+                # One physical placement also affects combinations of its math view with physics.
+                known = {json.loads(read(path))["viewId"] for path in views}
+                single = {name for name in removed if "|" not in name}
+                if (single == {name.split("|")[0] for name in removed}
+                        and all(part in known for name in removed for part in name.split("|"))):
+                    counts["removed"] = {"single": len(single), "combined": len(removed) - len(single)}
     return counts
 
 
@@ -355,16 +363,19 @@ def physics_review(plan, read, physics, views):
     directory = plan.get("physicsReview")
     if not directory:
         return {"tasks": [], "placements": [], "tests": 0}
-    path = f"{directory}/tasks/task-correction.successor.actual.json"
     frozen = dict(json.loads(read(FROZEN) or b"{}").get("scoredPhysicsPayloads", []))
-    tasks = check_physics(read(path), path, json.loads(read(W1) or b"{}"), physics, frozen)
+    registry = json.loads(read(W1) or b"{}")
+    tasks = set()
+    for folder in filter(None, (directory, plan.get("methods"))):
+        path = f"{folder}/tasks/task-correction.successor.actual.json"
+        tasks.update(check_physics(read(path), path, registry, physics, frozen))
     placement = json.loads(read(f"{directory}/c2/reference-place-successor.actual.json") or b"{}")
-    return {"tasks": tasks, "placements": checked_placements(placement, read, views),
+    return {"tasks": sorted(tasks), "placements": checked_placements(placement, read, views),
             "tests": registered_tests(read, REVISION_TEST)}
 
 
 def current_boards(plan, read, views, goals):
-    for step in ("physicsReview", "phase1"):
+    for step in ("tables", "methods", "physicsReview", "phase1"):
         if plan.get(step):
             record = json.loads(read(f"{plan[step]}/boards.actual.json") or b"{}")
             valid = board_counts(record, read, views, goals)
@@ -373,7 +384,33 @@ def current_boards(plan, read, views, goals):
     return None
 
 
-def working_review(root, report):
+def method_trial(plan, read, order, math, physics, revised):
+    """Recalculate the proposed B10 move independently of the actual course maps."""
+    if not order or not plan.get("methods") or "3791c574" not in revised["tasks"]:
+        return None
+    proposal = json.loads(read(f"{plan['methods']}/plan.json") or b"{}")
+    if proposal.get("dossierCommit") != plan["dossierCommit"] or proposal.get("bridge") != "B10":
+        return None
+    original, *structure = order
+    proposed = original.copy()
+    move = "ac25ffe3"
+    if original.get(move) != "M0.04":
+        return None
+    proposed[move] = "S1.12"
+    units = proposal.get("proposedUnits", [])
+    identifiers = {unit["id"] for unit in units}
+    pairs = [(key, unit["id"]) for unit in units for key in unit["goals"]]
+    if (len(units) != 2 or identifiers != {"M0.04", "S1.12"} or len(dict(pairs)) != len(pairs)
+            or dict(pairs) != {key: unit for key, unit in proposed.items() if unit in identifiers}
+            or not set(dict(pairs)).issubset({key[:8] for key in physics})):
+        return None
+    before = later_requirements(order, physics)
+    after = later_requirements((proposed, *structure), physics)
+    fixed = len(later_requirements(order, math))
+    return {"before": fixed + len(before), "after": fixed + len(after)}
+
+
+def working_review(root, report, order=None):
     """Show unpublished comparison evidence separately. Never include it in either Git measurement."""
     plan = report["plan"]
     if not plan.get("phase1"):
@@ -402,10 +439,12 @@ def working_review(root, report):
              for path in (root / GYM / "composition-views" / subject).glob("de-*.view.json")]
     boards = current_boards(plan, raw, views, {**math, **physics})
     revised = physics_review(plan, raw, physics, views)
+    trial = method_trial(plan, raw, order, math, physics, revised)
     if (review == latest["review"] and changes == latest["mathChanges"] and boards == latest["boards"]
-            and revised == latest["physicsReview"]) or not (sum(review.values()) or changes or any(revised.values())):
+            and revised == latest["physicsReview"] and trial == latest.get("methodTrial")) or not (
+            sum(review.values()) or changes or any(revised.values()) or boards):
         return None
-    return {**review, "mathChanges": changes, "physicsReview": revised, "boards": boards}
+    return {**review, "mathChanges": changes, "physicsReview": revised, "boards": boards, "methodTrial": trial}
 
 
 
@@ -441,12 +480,13 @@ def snapshot(plan, scope, order, sha, read, git):
         names.extend(name for name in files.decode().splitlines() if name.endswith(".view.json"))
         views[subject] = dict(Counter(re.findall(r"/de-([a-z]{2})-[^/]+\.view\.json$", files.decode(), re.M)))
     later = {"mathematik": later_requirements(order, math), "physik": later_requirements(order, physics)}
+    revised = physics_review(plan, raw, physics, names)
     cited = {row[i] for rows in later.values() for row in rows for i in (1, 3)}
     return {
         "sha": sha, "cases": cases, "chat": chat, "math": check_math(record, math), "physics": revisions,
         "review": reviewed_pairs(scope, plan["dossierCommit"], phase1, math, physics),
         "mathChanges": mathematics_changes(phase1, math),
-        "physicsReview": physics_review(plan, raw, physics, names),
+        "physicsReview": revised, "methodTrial": method_trial(plan, raw, order, math, physics, revised),
         "boards": current_boards(plan, raw, names, {**math, **physics}),
         "later": later, "titles": {key[:8]: goal["title"] for subject in (physics, math)
                                    for key, goal in subject.items() if key[:8] in cited},
@@ -457,7 +497,7 @@ def snapshot(plan, scope, order, sha, read, git):
     }
 
 
-def learning_flow(config, main, git, objects):
+def learning_flow(config, main, git, objects, worktree=None):
     """Always measure main first. A local remote-tracking ref can supply a separate preview."""
     reader = objects()
     try:
@@ -471,12 +511,20 @@ def learning_flow(config, main, git, objects):
         order = order_index(text.decode())
         baseline = snapshot(config, scope, order, main, reader.read, git)
         result = {"scope": scope, "main": baseline, "preview": None, "plan": config}
+        def finish():
+            if worktree is not None:
+                try:
+                    result["working"] = working_review(worktree, result, order)
+                except (OSError, ValueError, KeyError, TypeError):
+                    result["workingError"] = True  # Preserve remote evidence during local edits.
+            return result
+
         try:
             head = git("rev-parse", "--verify", "--quiet", config["branch"] + "^{commit}").decode().strip()
         except subprocess.CalledProcessError:
-            return result
+            return finish()
         if head == main:
-            return result
+            return finish()
         try:
             git("merge-base", "--is-ancestor", head, main)
         except subprocess.CalledProcessError as error:
@@ -485,6 +533,6 @@ def learning_flow(config, main, git, objects):
             preview = snapshot(config, scope, order, head, reader.read, git)
             if any(value != baseline[key] for key, value in preview.items() if key != "sha"):
                 result["preview"] = preview
-        return result
+        return finish()
     finally:
         reader.close()

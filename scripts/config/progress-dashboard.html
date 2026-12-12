@@ -184,7 +184,8 @@ function render() {
   const scope = plan.cases.flatMap(item=>item.units).length
   const boards = data.working?.boards || latest.boards
   const basis = data.working?.boards ? 'Arbeitskopie' : p ? prName : 'main'
-  const boardInfo = boards ? `<p><strong>Lernkarte · ${basis}</strong> · ${boards.combinations} Kurskombinationen mit ${boards.boards.toLocaleString('de-DE')} Teilansichten. Die Zahl der rückwärts gerichteten Pfeile beträgt vor der Änderung ${boards.prior} und danach ${boards.backflows}.</p>
+  const boardInfo = boards ? `<p><strong>Lernkarte · ${basis}</strong> · ${boards.combinations} Kurskombinationen mit ${boards.boards.toLocaleString('de-DE')} Teilansichten. Die Zahl der rückwärts gerichteten Pfeile beträgt vor der Änderung ${boards.prior} und danach ${boards.backflows}. ${boards.diagnostics} weitere Hinweise sind gesondert zu prüfen.</p>
+    ${boards.removed ? `<p>Die Vorbereitung zum Lesen und Erstellen von Tabellen steht früher im Lernweg. Das beseitigt je einen Rückpfeil in ${boards.removed.single} Mathematiksichten und ${boards.removed.combined} weiteren Kombinationen mit Physik. Die fachliche Voraussetzung bleibt erhalten.</p>` : ''}
     <p class="small">Derselbe Pfeil kann in mehreren Kursen vorkommen. Gezählt wird jedes Vorkommen in der Lernkarte. Phase 2 untersucht dagegen die vorgeschlagene Reihenfolge im Dossier.</p>` : ''
   const places = Object.entries({...lands, de:'Bundesweit'})
   const priorRegion = $('region')?.value || ''
@@ -224,12 +225,20 @@ function render() {
   const records = reviewed.transitions + reviewed.retained
   const work = data.working
   function revisionInfo(review) {
-    const names = {'8a1d4093':'Planetenbahnen','2c195204':'Farben','2c3f9ee1':'Quantenphysik'}
+    const names = {'8a1d4093':'Planetenbahnen','2c195204':'Farben','2c3f9ee1':'Quantenphysik','3791c574':'Modellrechnung'}
     const topics = review.tasks.map(id => names[id] || id).join(', ')
     return (topics ? `<p>Physik · ${review.tasks.length} überarbeitete Prüfungen mit passendem Nachweis (${topics}).</p>` : '') +
       (review.placements.length ? `<p>In ${review.placements.length} Kursansichten stehen die Maßeinheiten jetzt direkt vor dem Messen der Masse. Die Wirkung auf die Lernkarte zeigt Phase 3.</p>` : '') +
       (review.tests ? `<p>${review.tests} zusätzliche Fälle für Chat und Import stehen im Prüfplan.</p>` : '')
   }
+  const trial = work?.methodTrial || latest.methodTrial
+  const trialInfo = trial ?
+    `<p><strong>B10 · Probe am Entwurf (${work?.methodTrial ? 'Arbeitskopie' : p ? prName : 'main'})</strong> · Die Messreihe bleibt in M0.04. Die Tabellenmethode wechselt zur Bewegungsmodellierung in S1.12. Damit verändert sich die Zahl der Prüffälle von ${trial.before} auf ${trial.after}. Die Kurskarten bleiben bei dieser Probe unverändert.</p>` :
+    '<p>Für die Simulation in S1.12 ist zu klären, wo man das Rechnen in Zeitschritten lernt. Die Zuordnung zu MA5.02 ist ein Vorschlag.</p>'
+  const revisionLinks = ['physicsReview','methods'].map(step => {
+    const ids = latest.physicsReview.tasks.filter(id => (id === '3791c574') === (step === 'methods'))
+    return ids.length ? link('blob/'+latest.sha+'/'+plan[step]+'/tasks/task-correction.successor.actual.json','Nachweise für '+ids.join(', ')) : ''
+  }).join('')
   const workNote = data.workingError ? '<p class="caution">Lokale Entwürfe derzeit nicht lesbar.</p>' : work ?
     `<div class="caution"><strong>Lokaler Entwurf · separat gezählt</strong>
       <p>Physik · Gegenproben für ${work.transitions} von ${s.transitions} Übergängen. ${work.candidates} davon wurden näher auf eine direkte Voraussetzung geprüft.</p>
@@ -262,9 +271,10 @@ function render() {
     phase(2,'Einheiten und Methoden ordnen',`${math.units} Mathematik- und ${physics.units} Physikeinheiten · ${s.bridges} fachübergreifende Brücken`,
       `Prüffälle · main ${mainCases.length}${p ? ' / '+pr+' '+prCases.length : ''}`,
       `<p>Der Vorschlag verteilt die Einheiten auf ${math.modules} Mathematik- und ${physics.modules} Physikmodule. Für ${s.process} weitere Ziele ist zu klären, welche Prozesskompetenz eigenständig geprüft werden muss.</p>
-      <p>Für jede Methode zählt ihre erste Anwendung. Für die Simulation in S1.12 ist zu klären, wo man das Rechnen in Zeitschritten lernt. Die Zuordnung zu MA5.02 ist ein Vorschlag.</p>${orderTable}`) +
-    phase(3,'Länder und Kurse abgleichen',`${Object.keys(lands).length} Länder · ${size(v.mathematik)} Mathematik- und ${size(v.physik)} Physiksichten auf main`,'Bestand',
+      ${trialInfo}${orderTable}`) +
+    phase(3,'Länder und Kurse abgleichen',`${Object.keys(lands).length} Länder · ${size(v.mathematik)} Mathematik- und ${size(v.physik)} Physiksichten auf main`,boards ? `${basis} · ${boards.backflows} Rückpfeile` : 'Bestand',
       `<p>Die Tabelle zählt die vorhandenen Sichten nach Land, Stufe und Kurs. Für die Abnahme muss jede Einheit auch mit den persönlichen Kursfiltern und Vorbereitungen erreichbar sein.</p>
+      ${work && !work.boards ? '<p class="caution">Für die aktuellen lokalen Kataloge und Kursansichten fehlt eine passende Kartenmessung.</p>' : ''}
       ${boardInfo}${arrowInfo}<div class="table-wrap" tabindex="0" aria-label="Kursangebote und Lernkarte">
       <table id="regions"><thead><tr><th>Land</th><th>Mathe<span class="long">matik</span></th><th>Physik</th>${boards ? '<th aria-label="Rückpfeile"><span class="long">Rückpfeile</span><span class="short">Pfeile</span></th>' : ''}</tr></thead>
       <tbody>${viewTable}</tbody></table></div>`) +
@@ -272,7 +282,7 @@ function render() {
       `<p>Der Abgleich prüft die Vorgängerversion, die aktuelle Prüfungsfassung und den Fingerabdruck des Nachweises. Frühere Ergebnisse gelten für die damals bearbeitete Fassung.</p>
       <p>Offen bleibt die vollständige Gegenprobe für gespeicherte Erfolge, offene Ziele, Pläne, Prüfungsbelege und Kurswechsel.</p>
       ${latest.physics.length ? '<div class="links">'+link(report+'/lc/task-correction.successor.actual.json','Nachweise für '+latest.physics.join(', '))+'</div>' : ''}
-      ${latest.physicsReview.tasks.length ? '<div class="links">'+link('blob/'+latest.sha+'/'+plan.physicsReview+'/tasks/task-correction.successor.actual.json','Nachweise für '+latest.physicsReview.tasks.join(', '))+'</div>' : ''}`) +
+      ${revisionLinks ? '<div class="links">'+revisionLinks+'</div>' : ''}`) +
     phase(5,'Schrittweise einführen','Lieferung, CI und tatsächlicher Einsatz werden getrennt geprüft.',m.hasDelivery ? 'Eintrag auf main' : 'Lieferung offen',
       `${runs.map(pair=>runStatus(pair,true)).join('')}
       <p class="small">Gezählt werden die Jobs im jeweiligen Workflow „CI“ für den Push auf main oder den Pull Request. Zusätzliche Workflows und zeitgesteuerte Läufe zählen separat. Der Prüfumfang kann sich unterscheiden.</p>
