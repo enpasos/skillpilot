@@ -136,6 +136,12 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
 
     String offerHistoricalHessianGoal(String subject, LearnerLearningPlanApi.Block block, String target,
                                        HistoricalPlanProgress progress, java.time.LocalDate today) {
+        prepareHistoricalHessianGoal(block, target, progress);
+        return historicalHessianOffer(subject, target, today);
+    }
+
+    void prepareHistoricalHessianGoal(LearnerLearningPlanApi.Block block, String target,
+                                      HistoricalPlanProgress progress) {
         assertThat(block.atomicGoalIds()).contains(target);
         var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(graph);
@@ -153,6 +159,9 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
         var learner = learnerRepository.findById(learnerId).orElseThrow();
         masteryRepository.saveAllAndFlush(completed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
         learners.setPreferences(learnerId, null, false, true, null, true);
+    }
+
+    String historicalHessianOffer(String subject, String target, java.time.LocalDate today) {
         assertThat(learners.getUncompactedRichFrontierForFocus(learnerId, List.of(target)))
                 .anySatisfy(goal -> assertThat(goal.id()).isEqualTo(target));
         var offer = learningPlans.getPlan(learnerId, subject, today);

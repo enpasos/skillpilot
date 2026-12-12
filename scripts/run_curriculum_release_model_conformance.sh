@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROFILE="contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json"
 PACKAGE_PROFILE="contracts/curriculum-package/v1.5/profiles/full-standalone-v1.5.profile.json"
 CONTRACTS_DIR="contracts/curriculum-package/v1.5"
-REDISTRIBUTION_LEDGER="curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-card-origins-20261212.review.json"
+REDISTRIBUTION_LEDGER="curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-complex-entry-20261212.review.json"
 OUTPUT_BASE="tmp/curriculum-release-model"
 OUTPUT_A="${OUTPUT_BASE}/mathematik-v1.5-a"
 OUTPUT_B="${OUTPUT_BASE}/mathematik-v1.5-b"
@@ -25,7 +25,7 @@ PACKAGE_INSTALL_REPORT="${PACKAGE_OUTPUT}/provision-install.json"
 PACKAGE_VERIFY_REPORT="${PACKAGE_OUTPUT}/provision-verify.json"
 PACKAGE_ACTIVATE_REPORT="${PACKAGE_OUTPUT}/provision-activate.json"
 PACKAGE_STATUS_REPORT="${PACKAGE_OUTPUT}/provision-status.json"
-EXPECTED_CONTENT_DIGEST="sha256:688647fd1ccbe2e2c9441021f112398312af608d18167c74e8f337aff83dd406"
+EXPECTED_CONTENT_DIGEST="sha256:fb4321d876ab2405e2788f0a8680dd604db5a14a44dfa72a04f07a3837ab4b09"
 cd "${ROOT_DIR}"
 
 SOURCE_PDF_MODE="${SKILLPILOT_SOURCE_PDF_MODE:-strict}"
@@ -163,9 +163,9 @@ npm --prefix app run --silent export:full-standalone-package -- \
   --archive-root "${PACKAGE_ARCHIVE_ROOT}" \
   --supported-skillpilot-software ">=0.1.0 <1.0.0" \
   --zip \
-  --expect-entry-count 1135 \
-  --expect-manifest-file-count 1133 \
-  --expect-binary-asset-count 871 \
+  --expect-entry-count 1136 \
+  --expect-manifest-file-count 1134 \
+  --expect-binary-asset-count 872 \
   --expect-content-digest "${EXPECTED_CONTENT_DIGEST}" \
   > "${PACKAGE_BUILD_REPORT}"
 

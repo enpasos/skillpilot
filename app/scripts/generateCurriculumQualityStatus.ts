@@ -1211,7 +1211,11 @@ export const routeProfileDefinitions: RouteProfile[] = [
       '0908a10d-9b8c-4c09-8e8f-04e236bd2af8',
       'd4c44697-d842-4346-be8f-38c3b9a305a4',
     ],
-    goalSelector: (goal) => isAtomicGoal(goal) && isCanonicalGymMathSek2Goal(goal) && !isMemoryGoal(goal),
+    // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
+    // Keep the stage anchor and the complete route check for subject goals and assessments.
+    goalSelector: (goal) => isAtomicGoal(goal) && isCanonicalGymMathSek2Goal(goal) && !isMemoryGoal(goal)
+      && !(goal.semanticKind === 'orientation' && goal.id !== CANONICAL_GYM_MATH_SEK2_MOTIVATION_GOAL_ID
+        && !goal.requires.length && !goal.examData),
     clusterSelector: isCanonicalGymMathSek2Goal,
   },
   {

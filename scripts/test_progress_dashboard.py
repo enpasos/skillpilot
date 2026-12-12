@@ -1092,6 +1092,32 @@ class LearningFlow(unittest.TestCase):
         record["changes"][1]["previous"]["requires"] = ["other"]
         self.assertEqual(measure(), [])
 
+    def test_complex_entry_keeps_the_reviewed_predecessor_and_rejects_an_unrelated_change(self):
+        def encoded(goals):
+            return (json.dumps({"goals": goals}, ensure_ascii=False, indent=2) + "\n").encode()
+
+        def change(before, after):
+            return json.dumps({
+                "previousCatalogSha256WithoutLearningUnits": hashlib.sha256(encoded(before)).hexdigest(),
+                "currentCatalogSha256WithoutLearningUnits": hashlib.sha256(encoded(after)).hexdigest(),
+                "addedGoalIds": [after[-1]["id"]],
+                "changes": [{"goalId": "parent", "previous": {"contains": before[0]["contains"]}, "addedFields": []}]
+            }).encode()
+
+        initial = [{"id": "parent", "contains": []}]
+        prior = [{"id": "parent", "contains": ["axis"]}, {"id": "axis"}]
+        current = [{"id": "parent", "contains": [flow.Q43_OPENING, "axis"]}, prior[1], {"id": flow.Q43_OPENING}]
+        records = {"first/view-catalog-delta.actual.json": change(initial, prior),
+                   "entry/view-catalog-delta.actual.json": change(prior, current)}
+        plan = {"complex": "first", "complexEntry": "entry"}
+
+        def measure():
+            return flow.complex_changes(plan, lambda name: records.get(name, encoded(current)))
+
+        self.assertEqual(measure(), ["axis", flow.Q43_OPENING[:8]])
+        current[1]["title"] = "Unbelegte Änderung"
+        self.assertEqual(measure(), [])
+
     def test_one_map_arrow_can_represent_several_pairs_and_recur_in_another_view(self):
         goals = {key: {"title": key.upper()} for key in ["a", "b", "c"]}
         goals["c"]["requires"] = ["a", "b"]
@@ -1200,6 +1226,55 @@ class LearningFlow(unittest.TestCase):
             self.assertFalse(flow.single_slit_locations(bad, pilot))
         record["locationChanges"][0]["parents"][0]["before"].reverse()
         self.assertFalse(flow.single_slit_locations(record, pilot))
+
+    def test_hessian_entry_requires_all_twelve_actual_scopes_and_a_comparable_baseline(self):
+        root = Path(__file__).resolve().parents[1]
+        plan = json.loads((root / "scripts/config/progress-dashboard-plan.json").read_bytes())["learningFlow"]
+        previous = json.loads((root / plan["singleSlit"] / "boards.actual.json").read_bytes())
+        pairs = [[f"de-he-gym-{suffix}".format(level) for level in ("gk", "lk")]
+                 for suffix in ("math-{}", "math-{}-g8", "math-{}-g9", "sekii-math-{}")]
+        views = [name for pair in pairs for name in pair]
+        opening = flow.Q43_OPENING
+        goals = {opening: {"semanticKind": "orientation", "requires": []}}
+        path = "DE/Gymnasium/materials/mathematik/he-q4-complex-numbers.json"
+        unit = {"compositionNodeId": "he-upper-4-q4-3-forms-arithmetic-equations",
+                "viewIds": views, "orientationGoalId": opening}
+        files = {"curricula/unit-learning-materials.json": json.dumps({"materials": [path]}),
+                 "curricula/" + path: json.dumps({"unit": unit, "intro": {
+                     "de": {"question": "Worum geht es?"}, "en": {"question": "What is this about?"}}})}
+        rows = []
+        for names in [[name] for name in views] + pairs:
+            lk = any("-lk" in name for name in names)
+            rows.append({"views": names, "before": 10 if lk else 8, "after": 11 if lk else 9,
+                         "translation": True, "opening": opening, "matrix": lk, "exam": lk})
+        effective = {"historical": previous["after"], "changedReadings": 24, "hessianUnits": rows,
+                     "method": "atomic-learning-basis-with-selected-structure-and-visible-references",
+                     "beforeOrderedSha256": "a" * 64, "afterOrderedSha256": "b" * 64, "withoutOpeningSha256": "a" * 64}
+        counts = dict(previous["after"], backflows=757, boards=35777)
+        regions = []
+        for item in previous["regions"]:
+            numbers = dict(item["after"])
+            if item["jurisdiction"] == "DE-SH":
+                numbers["backflows"] -= 6
+                numbers["boards"] -= 57
+            regions.append({"jurisdiction": item["jurisdiction"], "before": numbers, "after": numbers})
+        record = {"unitMaterials": True, "checkedLocations": 350, "diff": [],
+                  "effective": effective, "before": counts, "after": counts, "regions": regions}
+
+        def measure(doc):
+            return flow.q43_entry(doc, previous, files.get, goals)
+
+        self.assertEqual(measure(record), {"single": 8, "combined": 4, "historical": 763})
+        for bad in (dict(record, before=previous["after"]), dict(record, regions=regions[1:]),
+                    dict(record, unitMaterials=False), dict(record, effective=dict(effective, changedReadings=8)),
+                    dict(record, effective=dict(effective, withoutOpeningSha256="b" * 64)),
+                    dict(record, effective=dict(effective, historical=counts))):
+            self.assertIsNone(measure(bad))
+        for bad in (rows[:-1], [*rows[:-1], rows[-2]], [dict(rows[0], exam=True), *rows[1:]],
+                    [dict(rows[0], opening="other"), *rows[1:]], [*rows[:-1], dict(rows[-1], matrix=False)]):
+            self.assertIsNone(measure(dict(record, effective=dict(effective, hessianUnits=bad))))
+        goals[opening]["requires"].append("matrix")
+        self.assertIsNone(measure(record))
 
     def test_main_comparison_requires_matching_inputs_and_consistent_regions(self):
         source = {"base": "a" * 40, "before": {"backflows": 5, "digest": "data"},

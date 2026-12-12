@@ -27,10 +27,13 @@ const conductorReview = process.argv.includes('--conductor')
 const complexReview = process.argv.includes('--complex')
 const pilotReview = process.argv.includes('--pilot-exams')
 const slitReview = process.argv.includes('--single-slit')
-const withMaterials = pilotReview || slitReview
-assert([slitReview, pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
+const entryReview = process.argv.includes('--complex-entry')
+const withMaterials = pilotReview || slitReview || entryReview
+assert([entryReview, slitReview, pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
   .filter(Boolean).length <= 1, 'Choose one successor')
-const base = slitReview ? '6531d5371c22afbf8b5d83ced12bc068d5dbfecc'
+const entry = entryReview ? await import('../math-physics-learning-flow-20261212-complex-entry-v1/board-check.mts') : undefined
+const base = entryReview ? '2ed13266f157a6ad918ccf72d8ea6089475b45da'
+  : slitReview ? '6531d5371c22afbf8b5d83ced12bc068d5dbfecc'
   : pilotReview ? '75fe7e40dd7569714f05efdedf8710e0d8ee003e'
   : complexReview ? 'ec0e240b4018601c7e8d73826123b2a5b744892f'
   : conductorReview ? 'a9439a9179bc7200043dd5bece05bbf3a358932f'
@@ -108,9 +111,12 @@ function project(sources: LandscapeEntry[], selected: Offering[], current: boole
     }
   }
   const subjects = new Set(selected.map(item => item.doc.landscapeId))
+  // Earlier receipts retain the original input. The new comparison clips both sides at the same boundary.
+  const visible = entry?.effectiveGoals(sources, subjects, paths)
   const source = sources.map(entry => {
     const matched = entry.goals.map(goal => goal.id).filter(id => paths.has(id))
-    const goals = subjects.has(entry.meta.landscapeId) ? entry.goals : entry.goals.filter(goal => paths.has(goal.id))
+    const goals = visible ? visible(entry)
+      : subjects.has(entry.meta.landscapeId) ? entry.goals : entry.goals.filter(goal => paths.has(goal.id))
     const projection = {
       revision: 'atomic-prerequisite-learning-v1' as const, scopeRevision: 'phase-1',
       rootLandscapeId: 'a0e13c56-c25f-4742-9272-3a1a603ee52e', targetGoalIds: matched,
@@ -150,6 +156,7 @@ function project(sources: LandscapeEntry[], selected: Offering[], current: boole
     }
     for (const child of children) pending.add(child)
   }
+  entry?.observe(selected.map(item => item.view.viewId).join('|'), fixture, pending, paths, index, excluded, subjects)
   return { jurisdiction: selected[0].view.scope.jurisdiction, view: selected.map(item => item.view.viewId).join('|'), boards: [...boards].sort(),
     backwards, diagnostics: fixture.findings }
 }
@@ -184,6 +191,7 @@ function measure(commit?: string) {
     }
     return row
   }
+  entry?.saveHesse(groups[0].offerings, materials!)
   const result = groups.flatMap(group => group.offerings.map(item => readOffering([item])))
   for (const math of groups[0].offerings) for (const physics of groups[1].offerings) {
     if (math.view.scope.jurisdiction === physics.view.scope.jurisdiction
@@ -242,6 +250,7 @@ const result = {
   ...(withMaterials ? { unitMaterials: true, checkedLocations: locations.size } : {}),
   ...(slitReview ? { locationChanges } : {}),
   schemaVersion: 1, base, inputsSha256: digest.digest('hex'), before: totals(before), after: totals(after),
+  ...(entry ? { effective: entry.check(before, after, locationChanges) } : {}),
   regions: jurisdictions.map(jurisdiction => ({
     jurisdiction: jurisdiction ?? 'DE', before: totals(before.filter(row => row.jurisdiction === jurisdiction)),
     after: totals(after.filter(row => row.jurisdiction === jurisdiction)),
@@ -362,8 +371,9 @@ if (slitReview) {
   }
   assert.deepEqual(after, before)
 }
-const evidence = slitReview
-  ? new URL('../math-physics-single-slit-232-20261212-v1/boards.actual.json', import.meta.url)
+const evidence = entryReview
+  ? new URL('../math-physics-learning-flow-20261212-complex-entry-v1/boards.actual.json', import.meta.url)
+  : slitReview ? new URL('../math-physics-single-slit-232-20261212-v1/boards.actual.json', import.meta.url)
   : pilotReview ? pilotEvidence
   : complexReview ? complexEvidence
   : conductorReview ? conductorEvidence

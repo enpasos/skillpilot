@@ -2160,6 +2160,26 @@ public class LearnerControllerIntegrationTest {
                 }
             }
         }
+        // The Q4.3 opening is a separate, unassessed target. Earlier plan selections keep their own IDs.
+        JsonNode opening = objectMapper.readTree(Path.of(
+                "../contracts/stage-plan-review-evidence/2026-12-12/complex-opening-math-seed-successor-v1/seed-fixtures.actual.json").toFile());
+        assertThat(opening.required("checkedScopes").intValue()).isEqualTo(scopes.size());
+        JsonNode openingDeltas = opening.required("scopes");
+        assertThat(openingDeltas.size()).isEqualTo(4);
+        for (String duration : List.of("G8", "G9")) {
+            for (String course : List.of("GK", "LK")) {
+                String key = String.join("|", CANONICAL_MATH_ID, "DE-HE", "CrossStage", duration, course);
+                JsonNode delta = openingDeltas.required(key);
+                for (String field : List.of("Seed", "Learning")) {
+                    assertThat(jsonTextValues(delta.required("added" + field + "AtomicGoalIds")))
+                            .containsExactly("d21d3651-bec2-5511-a63b-379438f8d648");
+                    assertThat(delta.required("removed" + field + "AtomicGoalIds").isEmpty()).isTrue();
+                    assertThat(delta.required("current" + field + "Count").intValue())
+                            .isEqualTo(delta.required("before" + field + "Count").intValue() + 1);
+                }
+                applyReviewedLearningDelta((com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key), key, delta);
+            }
+        }
         return scopes;
     }
 
@@ -2326,10 +2346,10 @@ public class LearnerControllerIntegrationTest {
         // Since the course rule of 5 December 2026 a GK scope offers no task that directly
         // requires a Leistungskurs goal (HE 18, RP 15, SH 5 tasks; LK loses none).
         // Extremum package 1 (9 December 2026) adds the goal d2b8f4e7 and its exam 65cfab82 to every scope here.
-        // The separate translation goal and exercise are targets in the four Hessian scopes.
+        // The separate translation goal, exercise and unit opening are targets in the four Hessian scopes.
         String[][] scopes = {
-                { "DE-HE", "GK", "766", "780" },
-                { "DE-HE", "LK", "924", "938" },
+                { "DE-HE", "GK", "767", "781" },
+                { "DE-HE", "LK", "925", "939" },
                 { "DE-RP", "GK", "703", "713" },
                 { "DE-RP", "LK", "832", "842" },
                 { "DE-SH", "GK", "708", "712" },

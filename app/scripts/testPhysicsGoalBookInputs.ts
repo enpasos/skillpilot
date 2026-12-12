@@ -2128,12 +2128,16 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
 {
   const pilot = readJson<RegistryAppend>(
     'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-pilot-exams-v1/material-registry-successor.actual.json')
+  const q43 = readJson<RegistryAppend>(
+    'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-entry-v1/material-registry-successor.actual.json')
   assert.deepEqual(pilot.before, materialRegistrySuccessor.after)
-  const raw = readFileSync(resolve(repoRoot, pilot.after.path), 'utf8')
-  assert.equal(sha256(raw), pilot.after.sha256)
+  assert.deepEqual(q43.before, pilot.after)
+  assert.deepEqual(q43.allowedDelta.appended, ['DE/Gymnasium/materials/mathematik/he-q4-complex-numbers.json'])
+  const raw = readFileSync(resolve(repoRoot, q43.after.path), 'utf8')
+  assert.equal(sha256(raw), q43.after.sha256)
   const registry = JSON.parse(raw) as { materials: string[]; reviewedPlanningReleases: Record<string, string> }
   // Peel off each append in reverse order. Reproduce the full, byte-exact registry at every review.
-  for (const change of [pilot, materialRegistrySuccessor]) {
+  for (const change of [q43, pilot, materialRegistrySuccessor]) {
     const { path, operation, appended } = change.allowedDelta
     assert.deepEqual([path, operation], ['/materials', 'append'])
     assert.equal(change.before.path, change.after.path)
@@ -2238,9 +2242,8 @@ for (const row of currentStageOffers.assessments) {
     successor.accepted, ...successor.sourceDocuments, ...successor.reviews.flatMap(r => [r.receipt, r.response])]) {
     assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, ref.path))).digest('hex'), ref.sha256)
   }
-  // The offer bound the shared material registry before the pilot integration of 1 Dec 2026 appended the eleven
-  // introduction records of the new unit openings. Its successor record continues that state exactly: the bound
-  // bytes are its predecessor, the current bytes its successor, and only materials were appended.
+  // The offer names the registry before the eleven physics introductions. The replay above
+  // reconstructs that version through the Q4.3, mathematics pilot and physics additions.
   assert.deepEqual(materialRegistrySuccessor.before, successor.materialRegistry)
   // The offer bound the Hessian parent material in its state before the mixed E.1 exam was retired.
   // The retirement record continues that state: the current bytes differ only by the removed
