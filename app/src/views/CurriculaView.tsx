@@ -8,7 +8,7 @@ import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
 import { BadgeCheck } from 'lucide-react'
-import { QualityStatusBadge, MaturityBadge, QualityLegend } from '../components/CurriculumQualityBadge'
+import { QualityStatusBadge, MaturityBadge, QualityLegend, CourseQualityLadder } from '../components/CurriculumQualityBadge'
 import { CurriculumQualityFilter as QualityFilterControls } from '../components/CurriculumQualityFilter'
 import { ChampionRoleManager, type ChampionRole } from '../components/ChampionRoleManager'
 import { maturityOrder, maturityClass, maturityCopy, type MaturityLevel } from '../utils/curriculumQualityPresentation'
@@ -20,11 +20,13 @@ import {
   buildGymnasiumSubjectQualityRows,
   CURRICULUM_QUALITY_FILTER_AVAILABLE,
   getCurriculumQualityStatus,
+  getCourseQualityProfile,
   getGymnasiumSubjectQualityStatus,
   matchesCurriculumQualityFilter,
   type CurriculumQualityFilter,
   type CurriculumQualityStatus,
   type CurriculumHumanTrial,
+  type CourseQualityProfile,
 } from '../utils/curriculumQualityTrafficLight'
 
 type ChampionEntry = ChampionRole
@@ -53,6 +55,7 @@ interface CurriculumEntry {
   totalAtomicGoals: number
   totalMastered: number
   qualityMaturity?: MaturityLevel | null
+  courseQualityProfile?: CourseQualityProfile | null
   qualityStatus?: CurriculumQualityStatus | null
   humanTrial?: CurriculumHumanTrial | null
   humanTrialSubjectCount?: number
@@ -165,7 +168,7 @@ export const CurriculaView: React.FC = () => {
     (curriculum.subjectQuality ?? []).find((quality) => quality.landscapeId === landscapeId) ?? null
   ), [])
   const getCurriculumQuality = useCallback((curriculum: CurriculumEntry): CurriculumSubjectQuality | null => {
-    if (!isMaturityLevel(curriculum.qualityMaturity)) {
+    if (getCourseQualityProfile(curriculum) || !isMaturityLevel(curriculum.qualityMaturity)) {
       return null
     }
     return {
@@ -661,6 +664,11 @@ export const CurriculaView: React.FC = () => {
                         )}
                       </div>
                     )
+                  })()}
+
+                  {(() => {
+                    const courseProfile = getCourseQualityProfile(curriculum)
+                    return courseProfile ? <CourseQualityLadder profile={courseProfile} language={localizedLanguage} /> : null
                   })()}
 
                   {/* Topics Preview */}

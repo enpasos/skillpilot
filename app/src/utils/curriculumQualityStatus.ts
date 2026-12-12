@@ -4,6 +4,19 @@ export const curriculumQualityStatuses = [
 ] as const
 export type CurriculumQualityStatus = typeof curriculumQualityStatuses[number]
 export type CurriculumQualityFilter = CurriculumQualityStatus | 'all'
+export const courseQualityMaturityLevels = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'] as const
+export type CourseQualityMaturityLevel = typeof courseQualityMaturityLevels[number]
+export interface CourseQualityProfile {
+  profileId: 'unit-course-v1'
+  scope: 'full' | 'partial'
+  bindingStatus: 'current' | 'stale' | 'unavailable'
+  highestVerifiedLevel: Exclude<CourseQualityMaturityLevel, 'M8'> | null
+  levels: {
+    level: CourseQualityMaturityLevel
+    status: 'verified' | 'partial' | 'not_evidenced' | 'planned'
+    evidence: string[]
+  }[]
+}
 
 export interface CurriculumHumanTrial {
   state: 'not_started' | 'in_progress' | 'completed'
@@ -15,6 +28,7 @@ export interface CurriculumHumanTrial {
 export interface CurriculumQualityProjection {
   qualityStatus?: CurriculumQualityStatus | null
   humanTrial?: CurriculumHumanTrial | null
+  courseQualityProfile?: CourseQualityProfile | null
 }
 export interface CurriculumQualityCandidate extends CurriculumQualityProjection {
   curriculumId: string
@@ -40,6 +54,39 @@ export const getCurriculumQualityStatus = (
     ? status as CurriculumQualityStatus : null
 }
 export const getGymnasiumSubjectQualityStatus = getCurriculumQualityStatus
+/** Only an explicit, complete server profile selects the course ladder. */
+export const getCourseQualityProfile = (
+  candidate: { courseQualityProfile?: unknown } | null | undefined,
+): CourseQualityProfile | null => {
+  const value = candidate?.courseQualityProfile
+  if (!value || typeof value !== 'object') return null
+  const profile = value as Record<string, unknown>
+  if (profile.profileId !== 'unit-course-v1'
+    || !['full', 'partial'].includes(profile.scope as string)
+    || !['current', 'stale', 'unavailable'].includes(profile.bindingStatus as string)
+    || !(profile.highestVerifiedLevel === null
+      || courseQualityMaturityLevels.slice(0, -1).includes(profile.highestVerifiedLevel as CourseQualityMaturityLevel))
+    || !Array.isArray(profile.levels) || profile.levels.length !== courseQualityMaturityLevels.length) return null
+  const validLevels = profile.levels.every((item: unknown, index: number) => {
+    if (!item || typeof item !== 'object') return false
+    const row = item as Record<string, unknown>
+    return row.level === courseQualityMaturityLevels[index]
+      && ['verified', 'partial', 'not_evidenced', 'planned'].includes(row.status as string)
+      && (row.level !== 'M8' || row.status === 'planned')
+      && Array.isArray(row.evidence) && row.evidence.every((link: unknown) => typeof link === 'string')
+  })
+  return validLevels ? value as CourseQualityProfile : null
+}
+
+/** A stale binding or a gap in earlier evidence cannot display an awarded course level. */
+export const getVerifiedCourseMaturity = (
+  profile: CourseQualityProfile,
+): CourseQualityProfile['highestVerifiedLevel'] => {
+  if (profile.bindingStatus !== 'current' || !profile.highestVerifiedLevel) return null
+  const index = courseQualityMaturityLevels.indexOf(profile.highestVerifiedLevel)
+  return profile.levels.slice(0, index + 1).every((item) => item.status === 'verified')
+    ? profile.highestVerifiedLevel : null
+}
 /**
  * The filter names a minimum: a status matches when it is the chosen step or a later one.
  * A missing status is no quality judgement and matches only 'all'.

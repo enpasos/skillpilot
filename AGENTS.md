@@ -6013,6 +6013,13 @@ status is now the rare case, and the category rule for it stays as the
 fallback. The preset of the learning start is unchanged, so "Sprachen &
 Weiterbildung" offers its experimental curricula one step lower and says so.
 
+**Champion page milestone display (12 December 2026).** The Gymnasium legend
+includes the planned M8 unit-quality criteria. Unit-based courses can carry a
+course-specific evidence profile for M1 through M8. Linear Algebra uses its
+university sources, published scope, learning paths, assessments and reviews.
+Show the highest consecutively verified course level and each stage’s evidence
+status. Champion progress remains a separate human-trial signal.
+
 **Champion roles are managed one at a time (3 December 2026).** The curricula
 page shows the roles of the signed-in GitHub account in one section ("Meine
 Champion-Rollen", `ChampionRoleManager`): each role with its scope, progress

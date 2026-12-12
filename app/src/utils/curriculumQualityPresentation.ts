@@ -1,4 +1,5 @@
 import type { CurriculumQualityFilter, CurriculumQualityStatus } from './curriculumQualityStatus'
+import { courseQualityMaturityLevels } from './curriculumQualityStatus'
 export type {
   CurriculumHumanTrial, CurriculumQualityFilter, CurriculumQualityProjection, CurriculumQualityStatus,
 } from './curriculumQualityStatus'
@@ -24,7 +25,8 @@ export const maturityCopy = {
   de: {
     label: 'QS-Reifegrad', routeLabel: 'Routenprüfung', subjectStatusTitle: 'Qualität pro Fach',
     goals: 'Ziele', atomicGoals: 'atomar', warnings: 'Warnungen', failures: 'Fehler',
-    legendTitle: 'Was bedeuten M0–M7?', unknown: 'Prüfstand nicht verfügbar',
+    legendTitle: 'Was bedeuten M0–M8?', unknown: 'Prüfstand nicht verfügbar',
+    planned: 'Geplant',
     legend: {
       M0: 'Noch kein belastbarer QS-Grundstand.',
       M1: 'Quellen und extrahierte Lehrplanziele sind erfasst und rückverfolgbar.',
@@ -34,12 +36,14 @@ export const maturityCopy = {
       M5: 'Schulgeeigneter Kern-QS-Stand: Die verbindlichen Kernprüfungen sind bestanden.',
       M6: 'M5 einschließlich geprüfter Memory-Entscheidungen, Zuordnungen und Sichtbarkeit.',
       M7: 'M6 einschließlich vollständig abgeschlossener vertiefter Curriculum-QS aller aktuellen fachlichen Einzellernziele im ausgewiesenen Umfang.',
+      M8: 'M7 mit geprüften Lerneinheiten: Erarbeitung, Vorwissen, Abschlussleistungen und Lernfluss im tatsächlichen Kurs.',
     },
   },
   en: {
     label: 'QA maturity', routeLabel: 'Route checks', subjectStatusTitle: 'Quality by subject',
     goals: 'goals', atomicGoals: 'atomic', warnings: 'warnings', failures: 'failures',
-    legendTitle: 'What do M0–M7 mean?', unknown: 'Quality evidence unavailable',
+    legendTitle: 'What do M0–M8 mean?', unknown: 'Quality evidence unavailable',
+    planned: 'Planned',
     legend: {
       M0: 'No reliable QA baseline yet.',
       M1: 'Sources and extracted curriculum goals are recorded and traceable.',
@@ -49,6 +53,50 @@ export const maturityCopy = {
       M5: 'School-ready core QA: all mandatory core checks have passed.',
       M6: 'M5 including reviewed memory decisions, mappings and visibility.',
       M7: 'M6 including completed in-depth curriculum QA for all current atomic subject-learning goals in the stated scope.',
+      M8: 'M7 plus reviewed learning units: instruction, prerequisites, completion evidence and learning flow in the actual course.',
+    },
+  },
+} as const
+export const courseMaturityOrder = courseQualityMaturityLevels
+export const courseMaturityCopy = {
+  de: {
+    title: 'Kurs-Meilensteine M1–M8',
+    label: 'QS des Kurses',
+    verified: 'Belegt', partial: 'Teilweise belegt', notEvidenced: 'Noch nicht belegt',
+    planned: 'Geplant', stale: 'Nachweise veraltet', unavailable: 'Prüfstand nicht verfügbar',
+    current: 'Aktueller Prüfstand',
+    fullScope: 'Ganzer Kurs', partialScope: 'Teilumfang',
+    evidence: 'Nachweis', moreEvidence: 'Weitere Nachweise',
+    noAward: 'Ein Meilenstein wird erst mit vollständigen, aktuellen Nachweisen erreicht.',
+    stages: {
+      M1: { title: 'Umfang und Quellen', description: 'Festgelegter Kursumfang und rückverfolgbare Quellen.' },
+      M2: { title: 'Ziele und Quellen', description: 'Vollständige Zuordnung der Lernziele zum Kursumfang und seinen Quellen.' },
+      M3: { title: 'Vorwissen', description: 'Geschlossene Lernwege und verfügbares Vorwissen vor der ersten Anwendung.' },
+      M4: { title: 'Lernwege und Abschlüsse', description: 'Prüfung der Lernwege einschließlich ihrer Übungs- und Prüfungsziele.' },
+      M5: { title: 'Fachlicher Kern', description: 'Fachprüfung von Inhalten und Lösungen mit unabhängigem Aufgaben- und Bewertungsreview.' },
+      M6: { title: 'Lernkarten', description: 'Begründete Kartenentscheidung je Lernziel, Zuordnung und Sichtbarkeit im Kurs.' },
+      M7: { title: 'Vertiefte Zielprüfung', description: 'Prüfung jedes fachlichen Lernziels: Erklärung, Verständnis, Atomizität, Lernkarten und Bilder.' },
+      M8: { title: 'Lerneinheiten', description: 'Erarbeitung, Vorwissen, Abschlussleistung und Lernfluss jeder Einheit im Coach-Chat.' },
+    },
+  },
+  en: {
+    title: 'Course milestones M1–M8',
+    label: 'Course QA',
+    verified: 'Evidenced', partial: 'Partly evidenced', notEvidenced: 'Not yet evidenced',
+    planned: 'Planned', stale: 'Evidence outdated', unavailable: 'Quality evidence unavailable',
+    current: 'Current QA stage',
+    fullScope: 'Full course', partialScope: 'Partial scope',
+    evidence: 'Evidence', moreEvidence: 'More evidence',
+    noAward: 'A milestone requires complete, current evidence.',
+    stages: {
+      M1: { title: 'Scope and sources', description: 'Defined course scope and traceable sources.' },
+      M2: { title: 'Goals and sources', description: 'Complete assignment of learning goals to the course scope and its sources.' },
+      M3: { title: 'Prerequisites', description: 'Complete learning routes and prior knowledge available before its first use.' },
+      M4: { title: 'Routes and assessments', description: 'Review of learning routes, including their practice and assessment goals.' },
+      M5: { title: 'Subject core', description: 'Subject review of content and solutions with independent task and scoring review.' },
+      M6: { title: 'Recall cards', description: 'Justified card decisions per goal, assignments and visibility in the course.' },
+      M7: { title: 'In-depth goal review', description: 'Review of every subject goal: explanation, understanding, atomicity, recall cards and images.' },
+      M8: { title: 'Learning units', description: 'Instruction, prerequisites, completion evidence and learning flow of every unit in coach chat.' },
     },
   },
 } as const

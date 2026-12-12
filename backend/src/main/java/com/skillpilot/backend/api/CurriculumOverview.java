@@ -24,5 +24,6 @@ public record CurriculumOverview(
                 List<CurriculumChampionProfile> champions,
                 String qualityStatus,
                 HumanTrialSummary humanTrial,
-                int humanTrialSubjectCount) {
+                int humanTrialSubjectCount,
+                CourseQualityProfile courseQualityProfile) {
 }

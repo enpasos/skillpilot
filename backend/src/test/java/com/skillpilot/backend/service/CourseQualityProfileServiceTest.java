@@ -1,0 +1,181 @@
+package com.skillpilot.backend.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.skillpilot.backend.landscape.LandscapeProperties;
+import com.skillpilot.backend.landscape.LandscapeService;
+import com.skillpilot.backend.landscape.SkillLandscape;
+import com.skillpilot.backend.SkillpilotApplication;
+import com.skillpilot.backend.controller.CurriculaController;
+import com.skillpilot.backend.repository.CurriculumChampionRepository;
+import com.skillpilot.backend.repository.LearnerRepository;
+import com.skillpilot.backend.repository.MasteryRepository;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.springframework.core.io.DefaultResourceLoader;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+class CourseQualityProfileServiceTest {
+    @TempDir Path temp;
+    private final ObjectMapper mapper = new SkillpilotApplication().objectMapper();
+    private DeckResourceService decks;
+    private CourseQualityProfileService service;
+    private SkillLandscape course;
+    private Path image;
+    private Path cards;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        image = temp.resolve("scene.svg");
+        cards = temp.resolve("cards.json");
+        Files.writeString(image, "<svg>reviewed scene</svg>");
+        Files.writeString(cards, "{\"cards\":[{\"id\":\"c1\",\"front\":\"Question\",\"back\":\"Answer\",\"originGoalIds\":[\"goal\"]}]}");
+        decks = mock(DeckResourceService.class);
+        when(decks.resolveDeckResource("deck", "cards.json")).thenReturn(new FileSystemResource(cards));
+        var resources = new DefaultResourceLoader() {
+            @Override public Resource getResource(String location) {
+                return location.equals("classpath:static/assets/scene.en.svg")
+                        ? new FileSystemResource(image) : super.getResource(location);
+            }
+        };
+        service = new CourseQualityProfileService(mapper,
+                new ChampionPracticeFingerprint(mapper, decks, resources), decks, mock(LandscapeService.class));
+        course = mapper.readValue("""
+                {"landscapeId":"course","title":"Course","description":"Edition", "learningUnitCoverage":"complete",
+                 "goals":[
+                  {"id":"unit","type":"cluster","contains":["goal","deck"],"learningUnit":{"unitId":"u","kind":"study"}},
+                  {"id":"goal","type":"atomic","description":"Explain the method","resourceLinks":[
+                   {"url":"https://example.org/source","urlEn":"/assets/scene.en.svg"}]},
+                  {"id":"deck","type":"atomic","extendedData":{"vocabularySource":"cards.json"}}
+                 ]}
+                """, SkillLandscape.class);
+        ObjectNode profile = mapper.createObjectNode();
+        profile.put("schemaVersion", 1).put("profileId", "unit-course-v1").put("scope", "full");
+        var levels = profile.putArray("levels");
+        for (int i = 1; i <= 8; i++) {
+            var level = levels.addObject().put("level", "M" + i)
+                    .put("status", i <= 5 ? "verified" : i == 8 ? "planned" : "partial");
+            level.putArray("evidence").add("https://example.org/review#M" + i);
+        }
+        course.setCourseQualityProfile(profile);
+        profile.put("contentSha256", service.contentSha256(course));
+    }
+
+    @Test
+    void projectsOnlyContiguousVerifiedEvidenceAndKeepsPlannedM8Separate() {
+        var result = service.project(course);
+        assertThat(result.bindingStatus()).isEqualTo("current");
+        assertThat(result.highestVerifiedLevel()).isEqualTo("M5");
+        assertThat(result.levels()).extracting(level -> level.status())
+                .containsExactly("verified", "verified", "verified", "verified", "verified", "partial", "partial", "planned");
+        ((ObjectNode) course.getCourseQualityProfile().path("levels").get(1)).put("status", "partial");
+        assertThat(service.project(course).highestVerifiedLevel()).isEqualTo("M1");
+        assertThat(mapper.valueToTree(course).has("courseQualityProfile")).isFalse();
+    }
+
+    @Test
+    void changedGoalOrUnitPlacementCannotKeepItsAward() throws Exception {
+        course.getGoals().get(1).setDescription("Different independently performed method");
+        assertStale();
+        setUp();
+        course.getGoals().getFirst().setContains(List.of("goal"));
+        assertStale();
+    }
+
+    @Test
+    void cardOriginMetadataAndEnglishIllustrationBytesAreBound() throws Exception {
+        Files.writeString(cards, Files.readString(cards).replace("[\"goal\"]", "[\"other\"]"));
+        assertStale();
+        setUp();
+        Files.writeString(image, "<svg>a different English illustration</svg>");
+        assertStale();
+        Files.delete(image);
+        assertThat(service.project(course).bindingStatus()).isEqualTo("unavailable");
+        assertThat(service.project(course).highestVerifiedLevel()).isNull();
+    }
+
+    @Test
+    void partialScopeAndUnsubstantiatedClaimsCannotAwardFullMaturity() {
+        ((ObjectNode) course.getCourseQualityProfile()).put("scope", "partial");
+        assertThat(service.project(course).highestVerifiedLevel()).isNull();
+        assertThat(service.project(course).levels().getFirst().status()).isEqualTo("partial");
+        ((ObjectNode) course.getCourseQualityProfile()).put("scope", "full");
+        ((ObjectNode) course.getCourseQualityProfile().path("levels").get(0)).putArray("evidence");
+        assertThat(service.project(course).highestVerifiedLevel()).isNull();
+        ((ObjectNode) course.getCourseQualityProfile().path("levels").get(7)).put("status", "verified");
+        assertThat(service.project(course)).isNull();
+    }
+
+    @Test
+    void missingProfileDoesNotInventCourseStagesOrReadAnyResources() {
+        var unused = mock(ChampionPracticeFingerprint.class);
+        var projection = new CourseQualityProfileService(mapper, unused, decks, mock(LandscapeService.class));
+        course.setCourseQualityProfile(null);
+        assertThat(projection.project(course)).isNull();
+        verifyNoInteractions(unused);
+    }
+
+    @Test
+    void actualLinearAlgebraProfileBindsTheServedEditionAndItsRuntimeResources() throws Exception {
+        Path root = Path.of("..").toAbsolutePath().normalize();
+        Path courseDirectory = root.resolve("curricula/US/MIT_OCW/18.06-aligned");
+        LandscapeProperties properties = new LandscapeProperties();
+        properties.setDirectory(courseDirectory.resolve("json").toString());
+        LandscapeService live = new LandscapeService(properties, mapper);
+        assertThat(live.getAll()).hasSize(1);
+        SkillLandscape actual = live.getAll().getFirst();
+        DeckResourceService actualDecks = new DeckResourceService(properties);
+        var resources = new DefaultResourceLoader() {
+            @Override public Resource getResource(String location) {
+                return location.startsWith("classpath:static/assets/")
+                        ? new FileSystemResource(courseDirectory.resolve(location.substring("classpath:".length())))
+                        : super.getResource(location);
+            }
+        };
+        var actualService = new CourseQualityProfileService(mapper,
+                new ChampionPracticeFingerprint(mapper, actualDecks, resources), actualDecks, live);
+        String current = actualService.contentSha256(actual);
+        assertThat(current).as("All actual course resources are available").isNotNull();
+        assertThat(actual.getCourseQualityProfile().path("contentSha256").asText())
+                .as("Reviewed course changed: independently review the changed materials/evidence before updating "
+                        + "courseQualityProfile.contentSha256; measured live digest is %s", current)
+                .isEqualTo(current);
+        assertThat(actualService.project(actual).highestVerifiedLevel()).isEqualTo("M5");
+        assertThat(actualService.project(actual).levels().get(7).status()).isEqualTo("planned");
+        var curricula = new CurriculaService(live, mock(MasteryRepository.class), mock(LearnerRepository.class),
+                mock(CurriculumChampionRepository.class), mock(GitHubStatsService.class), mock(LearnerService.class),
+                mock(CompositionViewService.class), mapper, CurriculumQualitySnapshotProvider.CurriculumQualitySnapshot::empty);
+        ReflectionTestUtils.setField(curricula, "courseQualityProfileService", actualService);
+        curricula.refreshMetrics();
+        var mvc = MockMvcBuilders.standaloneSetup(new CurriculaController(curricula))
+                .setMessageConverters(new MappingJackson2HttpMessageConverter(mapper)).build();
+        mvc.perform(get("/api/ui/curricula"))
+                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.bindingStatus").value("current"))
+                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.highestVerifiedLevel").value("M5"))
+                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[7].status").value("planned"))
+                .andExpect(jsonPath("$.curricula[0].title").value(actual.getTitle()))
+                .andExpect(jsonPath("$.curricula[0].titleEn").value(actual.getTitleEn()));
+    }
+
+    private void assertStale() {
+        var result = service.project(course);
+        assertThat(result.bindingStatus()).isEqualTo("stale");
+        assertThat(result.highestVerifiedLevel()).isNull();
+        assertThat(result.levels().getFirst().status()).isEqualTo("not_evidenced");
+    }
+}

@@ -79,6 +79,10 @@ tasks.test {
     val canonicalExamCatalogs = fileTree("../curricula/DE/Gymnasium/canonical") { include("*.json") }
     inputs.files(canonicalExamCatalogs).withPropertyName("canonicalExamCatalogs")
         .withPathSensitivity(PathSensitivity.RELATIVE)
+    // The served-course evidence test must rerun for any changed lesson, card or local illustration.
+    inputs.files(fileTree("../curricula/US/MIT_OCW/18.06-aligned/json"),
+        fileTree("../curricula/US/MIT_OCW/18.06-aligned/static"))
+        .withPropertyName("linearAlgebraCourseQualityMaterials").withPathSensitivity(PathSensitivity.RELATIVE)
     // In CI this class runs in the job that restores the verified goal books.
     if (providers.gradleProperty("backendExcludePublishedCatalog").orNull == "true") {
         filter.excludeTestsMatching("com.skillpilot.backend.goalfeedback.GoalFeedbackPublishedCatalogTest")
