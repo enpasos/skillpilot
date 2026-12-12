@@ -15,16 +15,16 @@
 ## 5. Learning-Goal Book and Local Time Planning for Teachers
 
 !!! info "Status and Scope Boundary"
-    Approved by the Product Owner on 5 September 2026 for planning and implementation; Stage 1 is implemented locally under **Teachers → Class → Planning → Edit Plan**. This workflow neither triggers a curriculum QA rerun nor constitutes a production deployment. Core domain terms and the strict separation between scheduling and stored learner outcomes follow [Curriculum Time Axis and Pacing](../didactic/curriculum-time-axis-and-pacing.en.md), while keeping class records strictly browser-local rather than introducing server-side class management.
+    The first stage, approved on 5 September 2026, has been implemented locally. Teachers open it under **Teachers → Class → Planning → Edit Plan**. The class stays in the teacher’s browser. [Curriculum Time Axis and Pacing](../didactic/curriculum-time-axis-and-pacing.en.md) explains how schedules relate to stored learner outcomes.
 
 <a id="sec-goal-book-planning-goal"></a>
 ### 5.1. Product goal
 
-Teachers can plan a manageable instructional unit directly from the learning-goal book governing their course: inspect and pick suitable goals, assign dates, and immediately see which goals remain unscheduled and which prerequisites lie outside or chronologically after the unit.
+A teacher is planning two weeks on kinematics. In the course’s learning-goal book, the teacher selects goals such as interpreting motion graphs and calculating acceleration. After assigning dates, the teacher can see which goals remain unscheduled and distinguish a missing prerequisite from one scheduled too late.
 
 Stage 1 connects existing course planning with the learning-goal book without introducing a second schedule model or centralized class storage. Existing plan sections, local revisions, date checks, and explicit handoff into learner-owned schedules are reused. The learning focus ([6](../runtime-workflows/exam-preparation-planning.en.md#sec-exam-preparation-planning)) adds a freely chosen set of learning goals as a plan on its own, and individually toggleable plan sections.
 
-A local learning section schedules teaching dates and selected goal IDs. Its title might be “Kinematics”. Whether a learner has demonstrated the promise of a particular unit revision is a separate claim. Any future unit assignment would have to identify that claim explicitly when the plan is created.
+A section called “Kinematics” records which goals are scheduled and when. A unit assignment explicitly identifies the unit revision and the evidence required. Stored results show what the learner has demonstrated. The Hessian pilot in [4.4](../didactic/unified-learning-plan-status.en.md#sec-implicit-completion) illustrates both kinds of plan.
 
 <a id="sec-goal-book-planning-stage1"></a>
 ### 5.2. Stage 1 capabilities
@@ -42,8 +42,8 @@ A local learning section schedules teaching dates and selected goal IDs. Its tit
 - **No silent schedule rewrites:** Book or curriculum updates never silently rewrite plans or dates; incompatible goals surface as explicit conflicts (see [7](../runtime-workflows/course-plan-update-continuity.en.md#sec-course-plan-update-continuity)).
 - **Single source of outcomes:** Stored learner goal results remain the sole source of achieved goals. Former manual teaching coverage and completeness attestations are retired as a progress workflow (legacy local entries remain intact without generating mastery).
 - **Read-only progress and immutable baseline:** Per-learner subject progress is read-only from the backend's personal target scope and stored results (counting completed orientation goals in scope without claiming subject mastery, and reporting missing/stale reads as unavailable rather than zero). Plan set $G$ stays fixed once captured, and learner plan status follows [4](../didactic/unified-learning-plan-status.en.md#sec-unified-plan-status).
-- **No fabricated hour budgets:** Raw atomic goal counts do not measure teaching hours; no pseudo-precise automatic hour budgets are synthesized from node counts, and missing plan evaluations render as unknown rather than "all unscheduled".
-- **No AI or calendar coupling in Stage 1:** Neither new AI calls nor external calendar services or publications are added; any future AI schedule proposal would have to expose editable assumptions on time, prior knowledge, practice, and buffers. Historical OpenAI review artifacts and published packages remain untouched; local checks do not constitute deployment.
+- Goal counts alone tell us little about the teaching time required. When the plan cannot be evaluated, the number of goals still to schedule is also unknown.
+- The first stage adds no AI or calendar services and publishes nothing externally. Any future AI suggestions would need to let teachers inspect and adjust assumptions about time, prior knowledge, practice and buffers.
 
 UI implementation resides in `CoursePlanLearningBook.tsx` and `CoursePlanTimeline.tsx` wired into `CoursePlanPilotView.tsx`; `testTrainerCoursePlanUi.ts` covers selection bounds, privacy, draft protection, keyboard focus, timeline proportions, and narrow viewports.
 

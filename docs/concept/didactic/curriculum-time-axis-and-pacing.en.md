@@ -1,55 +1,28 @@
 # Curriculum Time Axis, Buffer Planning, and Target-vs-Actual Learning Pace
 
-**Status:** Target concept; local, purely browser-based planning pilot
-implemented. The backend-authoritative target architecture is still open.
+A class plans to study free fall next week. One learner has already explained the model and still needs to record her own measurements. What is due by Friday? What has she demonstrated? How much time remains for the experiment?
 
-**Binding correction of 21 September 2026:** Stored learning-goal results are
-the sole source of goal achievement in the Cockpit, learning-goal tree, and
-teacher planning. The former manual instructional progress state
-(`CoverageEvent`, `CoverageLedgerAttestation`, instructional actuals together
-with their associated curve, forecast, and confirmation workflow) is
-**superseded**, including as a future target architecture. The corresponding
-technical design details in Sections 4–18 and in the historical staged rollout
-plan remain preserved to contextualize existing datasets; they are not active
-implementation or acceptance requirements. Legacy data is neither deleted nor
-reinterpreted as mastery. The current pilot contract is defined in Section 19.1;
-personal target-vs-actual status is governed by the
-[Unified Learning-Plan Status Concept](unified-learning-plan-status.en.md).
+The time axis assigns dates and buffers to goals. The [skill graph](../skill-graph/index.md) describes the preparation the experiment requires. Outcomes and applicable recognition rules determine what the learner has achieved. A calendar entry alone cannot complete a goal.
 
-**Outcome boundary of 29 October 2026:** Mastery is the sole stored outcome
-state per learning goal: achieved or still open. This also applies to exam
-goals. Planning reads this state and may evaluate event timestamps for
-trajectory metrics; it introduces no separate pass projection, no qualifying
-secondary proof, and no stored failed attempts. The former requirement for
-`AssessmentResultEvent` is withdrawn. Missing timestamp or reporting data limits
-the evaluable history, not the recognition of existing mastery. Percentage
-values aggregate across multiple goals.
+**What applies today**
 
-**Scope:** First-party SkillPilot WebGUI and backend; no implicit modification
-of published provider contracts or historical artifacts.
+- **For teachers**, the [local pilot](#teacher-pilot) covers planning in the browser. The [goal book planning guide](../skill-graph/teacher-goal-book-time-planning.en.md) offers a shorter introduction. Shared server-side class planning remains a proposal.
+- **For learners**, the [personal schedule](#personal-plan) explains how to work with dates. The [unified learning plan status](unified-learning-plan-status.en.md) compares planned and actual progress.
+- **For progress over time**, dated completion events count. A missing date can limit the available history even when a goal is complete. Percentages aggregate multiple goals. Each individual goal is achieved or open.
+
+**Earlier designs.** The manual record of instructional progress with `CoverageEvent`, `CoverageLedgerAttestation`, its curve, forecast and confirmation process was superseded on 21 September 2026. The clarification of 29 October also withdrew the earlier requirement for `AssessmentResultEvent`. Scheduling adds neither a separate pass decision nor a log of unsuccessful attempts. Legacy records are preserved and confer no mastery. The relevant passages in Sections 4–18 and the staged plan document the earlier design. They create no implementation or acceptance requirements.
+
+This concept concerns SkillPilot’s own web interface and backend. Provider contracts remain unchanged.
 
 ## 1. Objective
 
-SkillPilot should answer not only **what** is to be learned and **what** is
-already mastered, but also:
+- When does a section start and end? How much teaching time remains after reserving buffers?
+- Which goals and assessments are due by a given date?
+- Which goals has the learner achieved since starting? How quickly are they progressing and how does this compare with the plan?
+- What should a teacher change in the schedule if the class needs more time?
+- How can a teacher show department heads or school leadership both the schedule and actual progress on one page?
 
-- when a subject section is scheduled to start and end,
-- how much real instructional capacity is available during that period,
-- how much buffer remains deliberately protected,
-- what progress is expected by a given date,
-- which concrete learning or exam goals should be completed by a milestone date,
-- how quickly new learning goals have actually been achieved since the
-  individual learning start,
-- whether the stored individual learning progress matches the plan,
-- how a teacher can present both the plan and the current plan posture
-  transparently on a single page to department heads or school leadership,
-- and what transparent plan adjustment would make sense when deviations occur.
-
-The primary school scenario is a subject course planned by a teacher. The same
-model must also work for a personal learning plan without a class. The school
-leadership view is an access-controlled projection of the very same course plan,
-aggregated by default, rather than a separate reporting system with diverging
-numbers.
+The starting point is a course planned by a teacher. The same model should support a personal learning plan without a class. The proposed leadership view would restrict access and aggregate data from that same course plan by default.
 
 ## 2. Core Decision
 
@@ -114,6 +87,8 @@ producing an apparently reliable zero balance. Former coverage documentation is
 not used as a fallback source.
 
 ## 4. Functional Domain Model
+
+> **Reading Sections 4–18.** Manually confirmed teaching progress and a separate assessment history are historical designs. See the [teacher pilot](#teacher-pilot) and [personal schedule](#personal-plan) for current workflows.
 
 ### 4.1 `InstructionalCalendar` — Instructional Calendar
 
@@ -2211,9 +2186,7 @@ A published plan revision is valid strictly when:
 
 ## 19. Current State and Technical Gaps
 
-The existing [Learning Velocity Concept](learning-velocity.md) and today's user
-interface provide a sensible stepping stone, yet do not constitute reliable
-pacing schedules:
+The inventory below describes the starting point for the design. For current behaviour see [learning activity](learning-velocity.md) and [plan status from the backend](unified-learning-plan-status.en.md). Sections 19.1 and 19.2 describe the two pilots.
 
 - `ProgressPopover.tsx` buckets entries returned by the history route into eight
   local Monday-starting week buckets for a bar chart alongside five most
@@ -2256,6 +2229,8 @@ names while explicitly assigning versioned copies to individual learners. The
 existing full class export is unsuitable for that purpose; the pilot requires a
 dedicated, schema-validated format. Even that remains an interim step rather
 than the target architecture.
+
+<a id="teacher-pilot"></a>
 
 ### 19.1 Local Teacher Pilot
 
@@ -2315,6 +2290,8 @@ audit-proof leadership record. New institutional class statistics and leadership
 views remain gated behind server-side course assignment, purpose binding, and
 capability enforcement. The existing read-only personal view accessed via a
 known SkillPilot ID claims no such institutional authority.
+
+<a id="personal-plan"></a>
 
 ### 19.2 Personal Learning-Plan Cockpit Pilot
 

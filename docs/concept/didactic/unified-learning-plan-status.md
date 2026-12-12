@@ -17,26 +17,22 @@
 <a id="sec-plan-status-goals"></a>
 ### 4.1. Ziel und Leitprinzipien
 
-SkillPilot verwendet für Cockpit, Chat und lernendenbezogene Planung einen gemeinsamen Lernplanstatus, der drei Fragen beantwortet:
-
-**Welches Pensum ist für die laufende Periode vorgesehen? Wie steht der Lernfortschritt gegenüber dem Plan? Woran wird als Nächstes weitergelernt?**
-
-Die Berechnung und die sprachliche Formulierung liegen vollständig im Backend. Cockpit, Chat und Planung übernehmen die bereitgestellten Aussagen unverändert — sie rechnen den Status nicht selbst nach und erzeugen keine abweichenden Bewertungen.
+Wie kann jemand das Tagesziel erreicht haben und trotzdem drei Lernziele im Rückstand sein? Das Tagesziel beschreibt die Arbeit für heute. Der Planstand berücksichtigt auch frühere Termine und Vorarbeit. Eine dritte Frage ist, an welchem Ziel die Person gerade arbeitet.
 
 !!! abstract "Zentraler Grundsatz"
-    Eine fachliche Berechnung, eine verbindliche Formulierung, mehrere Ausgabekanäle.
+    Das Backend berechnet und formuliert den Status. Cockpit, Chat und Planung übernehmen die Aussagen unverändert.
 
-Eine typische Statusausgabe lautet:
+So kann der Status zweier Fächer aussehen.
 
 > Mathematik: Tagesziel erreicht · 3 Lernziele im Rückstand Physik: Heute kein Tagesziel · 2 Lernziele im Rückstand
 
-Beim anschließenden Einstieg in die Lernaufgabe folgt separat:
+Zu Beginn des Unterrichts erscheint das aktive Lernziel gesondert.
 
 > **Dein aktives Lernziel: Potenzfunktionen mit ganzzahligen Exponenten beschreiben**
 
 #### Einfachheit als Entwurfsziel
 
-Die Umsetzung bevorzugt eine einfache, verlässliche Lösung für die üblichen Anwendungssituationen gegenüber einer komplizierten Behandlung sämtlicher Sonderfälle. **Die bewusste Begrenzung betrifft den Funktionsumfang, nicht die Richtigkeit der unterstützten Fälle:** Nicht zuverlässig auswertbare Situationen werden verständlich benannt, statt durch Schätzwerte oder Sonderfallheuristiken verdeckt zu werden. Vorhandene Planstrukturen, Lernzustände und Aktualisierungsmechanismen werden weiterverwendet; das Vorhaben schafft kein neues allgemeines Planungssystem, sondern ersetzt verteilte Berechnungen durch einen gemeinsamen Backend-Baustein.
+Der Status nutzt die gespeicherten Pläne und Lernergebnisse. Fehlen verlässliche Daten, erfahren Lernende, welcher Teil des Plans sich gerade nicht auswerten lässt. Andere auswertbare Fächer behalten ihren eigenen Status.
 
 !!! warning "Geltender Planvertrag vom 4. und 11. November 2026"
     Der bestätigte Vertrag sieht vor, im Gesamt-IST des atomaren Plans ausdrücklich erreichte Ziele und gültige implizite Anerkennungen zu zählen. Die Anerkennung soll aus fachlich geprüften lokalen Verträgen entstehen und bei einem Wechsel des Plans für weitere Voraussetzungen wirksam bleiben. Das Tages- und Wochenpensum zählt tatsächliche, datierte Abschlüsse.
@@ -72,7 +68,7 @@ Der angezeigte Rückstand ist eine Größe dieser Mengenbilanz und nicht identis
 
 #### Keine Verrechnung zwischen Fächern
 
-Jedes Fach wird unabhängig ausgewertet: Vorarbeit in Mathematik gleicht keinen Rückstand in Physik aus. Es gibt keinen fachübergreifenden Gesamtsaldo, keine Gesamtquote und keine Gesamtampel. Fachübergreifende Voraussetzungsbeziehungen im Skill-Graphen bleiben davon unberührt: Eine anerkannte Kompetenz erfüllt auch Voraussetzungen anderer Fächer, aber jeder Fachplan zählt ausschließlich seine eigenen Ziel-IDs (je ID höchstens einmal).
+Vorarbeit in Mathematik gleicht keinen Rückstand in Physik aus. Jeder Fachplan zählt nur seine eigenen Ziele, jedes höchstens einmal. Es gibt keinen Gesamtsaldo über die Fächer hinweg. Eine in Mathematik nachgewiesene Kompetenz kann dennoch eine Voraussetzung in Physik erfüllen.
 
 <a id="sec-plan-status-data"></a>
 ### 4.3. Verbindliche Datengrundlage
@@ -94,7 +90,7 @@ Die bei Planerstellung erfasste Ausgangsbasis hält fest, welche vorgesehenen Zi
 - **Stabile Kennungen:** Ausgewertet wird über stabile Fach- und Ziel-IDs, nicht über Anzeigenamen oder Übersetzungen.
 - **Deduplizierung:** Mehrere aktive Pläne desselben Fachs werden zusammengeführt; jede Ziel-ID zählt im Fach höchstens einmal mit ihrem frühesten gültigen, fortschrittswirksamen Solltermin. Wiederholungs-/Prüfungsblöcke erzeugen keinen zweiten Sollbeitrag, und Cluster zählen nicht zusätzlich zu ihren atomaren Zielen.
 - **Explizite Planänderungen:** Änderungen von Umfang, Terminen oder Ausgangsbasis erfolgen nur durch ausdrückliche Planänderung. Ein überschrittenes Planende entfernt offene Ziele nicht automatisch aus einem aktiven Plan. Unklare Altbestände werden nicht heuristisch aus dem heutigen Lernstand rekonstruiert, sondern als nicht verlässlich auswertbar gekennzeichnet.
-- **Aufgaben außerhalb des eigenen Kurses (5. Dezember 2026):** Ein gespeicherter Plan, der eine Aufgabe nennt, die der eine Kurs der lernenden Person nicht anbietet, oder ein Ziel, das nur eine solche Aufgabe in die Lernbasis brachte, wird ohne diese Einträge gelesen und bleibt gültig, solange der Rest ihn trägt; die gespeicherten Blöcke werden nicht umgeschrieben. Ein Plan, von dem nichts bleibt, liest sich als veraltet, und das gewöhnliche Lernen bleibt offen. Ein Import aus einer Sicherung prüft und speichert den Plan ohne die Kursregel, wie die Sicherung ihn hielt, sodass ein Block aus nur solchen Aufgaben weder den Import scheitern lässt noch den Plan veralten lässt; die Regel wirkt beim Lesen, und ein Wechsel des Kursprofils bringt die Einträge zurück. Eine ausdrückliche Fortsetzung und die Auswahl der lernenden Person im Chat übergehen eine gespeicherte aktive Aufgabe, die der Kurs nicht anbietet, ohne zu blockieren.
+- **Aufgaben außerhalb des eigenen Kurses.** Beim Lesen entfallen Aufgaben, die der gewählte Kurs nicht anbietet, sowie Ziele, die nur wegen dieser Aufgaben zur Lernbasis gehörten. Der übrige Plan bleibt gültig, sofern er sich auswerten lässt. Bleibt nichts übrig, erscheint der Plan als veraltet. Gewöhnliches Lernen ist weiter möglich. Beim Fortsetzen und bei der Wahl im Chat wird auch eine bereits aktive, jetzt ausgeblendete Aufgabe übersprungen. Die gespeicherten Blöcke bleiben unverändert. Auch beim Import einer Sicherung wird die Kursregel erst beim Lesen angewandt. Bei einem Kurswechsel können die Einträge wieder erscheinen.
 
 <a id="34-implizite-erledigung-und-optionale-explizit-zahlung"></a>
 <a id="sec-implicit-completion"></a>
@@ -113,7 +109,7 @@ $W$ wird aus den festen fachlichen Abschlussverträgen der gültigen Lerneinheit
 Die Prüfungen einer Lerneinheit müssen die selbstständige Anwendung der anerkannten Kompetenzen absichern (bloßes `requires` oder fehlende Verbraucher genügen nicht). Innerhalb der direkt zugeordneten Lerneinheit wird transitiv gerechnet, auch über bereits gemeisterte Zwischenziele hinweg; offene spätere Prüfungen anderer oder übergeordneter Lerneinheiten verhindern weder diese Anerkennung noch ihren globalen Nutzen.
 
 - **Beispiel:** Berechtigt $Q$ als einzige relevante Abschlussprüfung zur Anerkennung von $A$ und $B$ und liegen alle drei in $G$, so gilt nach bestandener $Q$ im Standardmodus $I = 3$, mit Explizit-Option $I = 1$. Nur $Q$ erhält einen expliziten Mastery-Eintrag. Eine spätere Prüfung $Q_2$, die $A$ voraussetzt, trifft auf eine bereits erfüllte Voraussetzung und setzt $I$ nicht zurück; eine gewöhnliche $B$-Mastery allein erkennt $A$ dagegen nicht an, solange $Q$ in derselben Lerneinheit offen ist.
-- **Modellierungsgrenzen:** Ein gewöhnliches Ziel ohne gültige Prüfungsanbindung ist ein Modellierungsfehler, kein automatischer Fortschritt. Prüfungs- und Lernkartenziele bleiben selbst explizite Pflichten. Fehlende oder nicht auflösbare Anerkennungsdaten werden als Einschränkung ausgewiesen; es gibt keinen Rückfall auf die frühere Bedarfsstopp-Rechnung.
+- **Ziele ohne Abdeckung.** Seit dem 3. Dezember 2026 muss ein reguläres Inhaltsziel, das im persönlichen Umfang weder eine Prüfung noch ein Kartendeck abdeckt, selbst bestanden werden. Das gilt auch, wenn die einzige abdeckende Aufgabe im gewählten Kurs entfällt. Prüfungen und Kartenabrufe behalten ihre eigenen Nachweise. Für einen ausdrücklich gewählten Einheitenauftrag gelten dessen Pflichtteile. Fehlen die Daten für eine Anrechnung, darf daraus kein Fortschritt entstehen.
 - **Einfachzählung und Periodenkontingent:** Jede ID zählt in $G$ höchstens einmal; ein späterer expliziter Abschluss eines bereits anerkannten Ziels erhöht $I$ nicht erneut, darf aber am Abschlusstag regulär zum Periodenkontingent $H$ beitragen. Die Ableitung von $W$, ein Planwechsel, ein Import oder ein erneutes Anzeigen erzeugen **kein** künstliches Abschlussereignis in $H$.
 - Unter *Konfiguration → Lerneinstellungen* ist „Angerechnete Lernziele weiter einplanen“ standardmäßig aus. Nach einer Anrechnung geht der Plan zum nächsten erforderlichen Ziel. Wer die Option einschaltet, erhält im selben Plan auch Vorschläge für angerechnete Ziele, für die noch der Einzelbeleg fehlt. Ob der nächste Vorschlag schon zum Lernen bereitsteht, bestimmen die üblichen Voraussetzungen. Der Prüfungsnachweis bleibt bestehen. Tages- und Wochenpensum zählen die tatsächlich datierten Abschlüsse.
 
@@ -131,13 +127,13 @@ Unter `subjects[].unitAssignments` liefert der Tages- und Wochenstatus je aktive
 
 Ist ein gesondert gewählter Auftrag fällig und fachlich erreichbar, darf der allgemeine Fortsetzungsweg dessen Ziel starten. Ein Einheitenauftrag für sich allein berechtigt das Backend weder zur automatischen Teilwahl noch zum Start eines beliebigen Ziels im Persönlichen Lehrplan. Ohne ein fälliges separates Ziel verweigert der Server eine solche Fortsetzung über Cockpit und Coach. Ein manueller freiwilliger Einzelweg wahrt die Voraussetzungen und kann einen eigenen Nachweis ergeben. Einheitenabschluss, fachliche Anrechnung und datierte Einzelabschlüsse bleiben getrennte Größen.
 
-Wird eine Einheit im gewöhnlichen Einzelzielplan als Abschnitt ausgewählt, umfasst diese Auswahl die dort vorgesehenen Ziele und Pflichtprüfungen. Eine für die gültige Fassung ausgewiesene freiwillige Zusatzprüfung zählt erst mit eigener Auswahl oder über einen anderen ausdrücklich gewählten Umfang, der sie verlangt. Dasselbe gilt beim Lesen früher gespeicherter Abschnittspläne. Ein ausdrücklich erteilter Einzelauftrag behält seinen Umfang. Im hessischen E.1-Vergleich des Grundkursprofils ergeben sich für den Einzelzielplan 16 Positionen. Der fassungsgebundene Einheitenauftrag umfasst vier.
+Bei aktivem Pilot umfasst ein als Abschnitt gewählter Block im Einzelzielplan die vorgesehenen Ziele und Pflichtprüfungen. Eine freiwillige Zusatzprüfung zählt erst bei eigener Auswahl oder über einen anderen ausdrücklich gewählten Umfang, der sie verlangt. Das gilt auch beim Lesen gespeicherter Abschnittspläne. Ausdrücklich erteilte Einzelaufträge bleiben erhalten. Bei ausgeschaltetem Pilot gelten die gespeicherten Ziellisten unter den üblichen Regeln für zurückgezogene oder im Kurs entfallene Ziele.
 
 Die Auftragswahl steuert die Fortsetzung auf ein allgemeines „weiter“. Einen ausdrücklich gewünschten Wechsel in ein zugängliches Fach des persönlichen Lehrplans kann der Coach auch bei offenem oder abgeschlossenem Einheitenauftrag ausführen. Ein künftiges erreichbares Ziel eines ausdrücklich gewählten Fachplans kann dabei vorgezogen werden. Eine inzwischen unverfügbare Auftragsfassung bleibt im Status sichtbar und sperrt andere verfügbare Arbeit nicht.
 
 Ein gespeicherter Einheitenauftrag lässt sich im Cockpit auch dann pausieren, wenn sein Fach oder seine Fassung inzwischen aus dem Angebot gefallen ist. Die Pause betrifft nur den gewählten Auftrag. Seine Prüfungsbelege und die anderen Aufträge der Person bleiben erhalten. Sobald die gleiche Fassung wieder verfügbar ist, kann die Person den Auftrag reaktivieren.
 
-Der erste aktive Anwendungsfall ist der standardmäßig ausgeschaltete Pilot Hessen Physik E.1 für G8 und G9. Die vier versionierten Pflichtteile A–D tragen den Einheitenauftrag. Die zusätzliche Prüfung zum waagerechten Wurf ist in beiden Kursprofilen freiwillig. Das Leistungskursprofil bietet zusätzlich „Mehrphasenbewegung und Modellprüfung“ als freiwillige Vertiefung an. Die Person kann jede für ihr Profil angebotene Zusatzprüfung gesondert beauftragen. Eine generelle Übernahme des fachlichen Vorschlags vom 19. November über diesen Pilot hinaus bedarf einer eigenen Entscheidung. [Fachlicher Entwurf zur Planungsanrechnung](../skill-graph/assessment-gated-completion.de.md#sec-proposal-planning-release)
+Der Pilot für Physik E.1 in Hessen (G8 und G9) ist standardmäßig ausgeschaltet. Ist er aktiv, beenden die vier bestandenen Teile A–D der gewählten Fassung den Einheitenauftrag. Eine zusätzliche Prüfung zum waagerechten Wurf und eine Aufgabe mit zwei eigenen Fallmessreihen bleiben freiwillig. Die Person kann sie je nach Angebot ihres Kurses gesondert auswählen. Der allgemeine Vorschlag vom 19. November bleibt offen. [Fachlicher Entwurf zur Planungsanrechnung](../skill-graph/assessment-gated-completion.de.md#sec-proposal-planning-release)
 
 <a id="sec-plan-status-period"></a>
 ### 4.5. Tages- und Wochenbasis
@@ -233,7 +229,7 @@ Der Chat erhält nur den fertigen Status und die Steuerungsinformationen — wed
 <a id="sec-plan-status-channels"></a>
 ### 4.9. Verhalten von Chat, Cockpit und Planung
 
-- **Chat:** Gibt den Backendstatus beim Start/Fortsetzen, auf Statusfragen und nach statusrelevanten Änderungen höchstens einmal pro Antwort wörtlich aus, ohne eigene Mengenbilanz. Nach einem Zielabschluss gilt die Reihenfolge: Rückmeldung zum Ziel $\rightarrow$ ggf. aktualisierter Planstatus $\rightarrow$ Ankündigung und Einstieg in das nächste Ziel. Bei externen KI-Hosts bleibt die wortgetreue Wiedergabe eine zu prüfende Integrationsanforderung.
+- **Chat.** Beim Start und Fortsetzen, auf Statusfragen und nach relevanten Änderungen übernimmt der Coach den Status wörtlich, höchstens einmal pro Antwort. Nach einem bestätigten Abschluss meldet er zuerst den Erfolg, dann gegebenenfalls den aktualisierten Planstand. Er kann das nächste Ziel anbieten. Für Fragen oder eine Pause bleibt Zeit, bevor die Person dem Weiterlernen zustimmt. Die wortgetreue Wiedergabe auf externen Plattformen ist gesondert zu prüfen.
 - **Cockpit:** Zeigt im Plan-Modus je Fach zwei gleich hohe Nadelscheiben (`periodGauge` blau/grau „x von y Zielen“; `balanceGauge` rot/grau/grün mit dem Backend-Planstatustext direkt unter der Nadel, auch auf kleinen Bildschirmen klar lesbar, ohne doppelten Einstellungs- oder „Weiterlernen“-Knopf im Heute-Panel). Fehlendes Periodenpensum, fehlendes `typicalAmount` und Nicht-Auswertbarkeit werden klar unterschieden.
 - **Planung und Details:** Zeigt unter *Plandetails* den Planzeitraum, tatsächlich vorhandene Abschnitte/Termine/Puffer (inkl. geplanter Puffer mit 0 verbleibenden Werktagen) sowie `planCreditText`. Ältere Parallelbilanzen („Bis heute insgesamt …“, „Tempo der letzten 7 Tage“) entfallen; Unterrichtsabdeckung und Prüfungsvoraussetzungen bleiben fachlich getrennt.
 
@@ -244,7 +240,7 @@ Lernende können das Cockpit jederzeit schließen oder das Gespräch mit dem Coa
 
 Im Wochenmodus stehen geeignete Ziele der gesamten laufenden Woche bereits ab Wochenbeginn bereit. Das Backend bevorzugt fachlich zugängliche, früher eingeplante offene Ziele vor Zielen der laufenden Periode; Vorarbeiten bleibt möglich, und die konkreten Voraussetzungen sowie das Personal Curriculum bleiben maßgeblich. Ein begonnenes zulässiges Ziel wird durch einen Periodenwechsel nicht verdrängt.
 
-Eine autorisierte Planfortsetzung darf den temporären Fokus auf den erforderlichen Planabschnitt setzen, ohne das Personal Curriculum zu ändern. Reine Statusabfragen, Pausen, aktiver Prüfungsmodus oder ungeklärte Fachwechsel lösen keinen Fokuswechsel aus; ein erreichtes Periodenziel sperrt freiwilliges Weiterlernen nicht, startet aber keine ungefragte Zusatzarbeit wegen alten Rückstands.
+Eine bestätigte Planfortsetzung darf den Fokus vorübergehend auf den benötigten Abschnitt setzen. Der Persönliche Lehrplan bleibt dabei erhalten. Eine Statusfrage, eine Pause, eine laufende Prüfung oder ein ungeklärter Fachwechsel löst keinen solchen Wechsel aus. Sobald das Pensum erreicht ist, endet die automatische Fortsetzung, auch bei älterem Rückstand. Ein begonnenes, weiterhin zulässiges Ziel bleibt verfügbar. Wer mehr lernen möchte, kann ausdrücklich fortfahren. Für die Wahl des nächsten Ziels gilt [2.2](frontier-goal-selection-strategies-autopilot.de.md#sec-autopilot-mode).
 
 <a id="sec-plan-status-unavailable"></a>
 ### 4.11. Nicht auswertbare Situationen

@@ -1,30 +1,30 @@
 ## Knotentypen (Lernmodi) {#sec:node-types}
 
-Die pädagogischen Zielarten stehen orthogonal zur strukturellen Unterscheidung zwischen atomaren Zielen und Clustern. Siehe [Node Types](repo:docs/concept/skill-graph/node-types.md).
+Die Struktur eines Ziels zeigt, ob es weitere Ziele enthält. Sein Lernmodus beschreibt, was die lernende Person tut. Siehe [Knotentypen](repo:docs/concept/skill-graph/node-types.md).
 
 ### Verstehen (`Understanding`) {unnumbered=true}
 
 *EN: Understanding*
 
-Der Standardtyp: begriffliche oder prozedurale Kompetenz, die im Lerndialog erarbeitet und geübt wird. Ein Ziel ohne spezielle Prüfungs- oder Memorierfelder ist ein Verständnisziel; Orientierungsziele sind gesondert gekennzeichnet und prüfen kein Fachwissen.
+Im Lerngespräch erarbeitet und übt die Person einen Begriff oder ein Verfahren. Ein gesondert gekennzeichnetes Orientierungsziel führt in ein Thema ein. Dabei geht es darum, Interesse zu wecken und den Nutzen zu zeigen.
 
 ### Sich merken (`Memorize`) {unnumbered=true}
 
 *EN: Memorize*
 
-Ein Spaced-Repetition-Ziel für Fakten, Vokabeln, Notation oder ausgewählte Formeln. Der kontrollierte, ungeholfene Abruftest (*Verified Recall*) über **alle Pflichtkarten** eines vollständig aufgelösten Decks begründet den dauerhaften Zielabschluss; spätere SRS-Fälligkeiten entziehen eine erreichte Ziel-Mastery nicht.
+Ein Spaced-Repetition-Ziel für Fakten, Vokabeln, Notation oder ausgewählte Formeln. Wer **alle Pflichtkarten** des zugehörigen Stapels im geprüften Abruf (*Verified Recall*) ohne Hilfe beantworten kann, schließt das Ziel ab. Der Abschluss bleibt bestehen, wenn Karten später erneut fällig werden.
 
 ### Selbstständig Probleme lösen / Prüfungsknoten (`Exam`) {unnumbered=true}
 
 *EN: Exam*
 
-Ein Ziel mit `examData`: eine eigenständig zu bearbeitende Prüfungs- oder Übungsaufgabe samt Musterlösung und Bewertungsschema. Im Zielmodell zeigt keine `requires`-Kante auf ein `Exam`-Ziel (Prüfungen sind Endpunkte von Voraussetzungspfaden). Das geltende Anerkennungskonzept bindet die selbstständige Anwendung eigener Inhaltsziele an R1–R5 und die geprüften `coverageReviews` erklärter **Einheiten mit Prüfungen**. Freie Übungsaufgaben und Abiturklausuren bleiben regulär wählbar, begründen aber für sich keine implizite Anerkennung. Der Vorschlag vom 19. November würde den Einheitenabschluss gesondert beurteilen; er erweitert keine vorhandene Prüfungsbedeutung.
+Eine Prüfungs- oder Übungsaufgabe, die die Person selbstständig löst. Im Zielmodell stehen Prüfungen am Ende eines Lernwegs. Für die Anerkennung eigener Inhaltsziele durch eine Prüfung gelten die [Regeln R1 bis R5](repo:docs/concept/skill-graph/assessment-gated-completion.md). Einheiten mit eigenem Prüfungsvertrag brauchen dafür vollständige, gültige `coverageReviews`. Eine frei gewählte Übung oder Abiturklausur allein begründet keine solche Anerkennung.
 
 ### `examData` und Bewertung {unnumbered=true}
 
 *EN: `examData` and scoring* — siehe [Node Types](repo:docs/concept/skill-graph/node-types.md)
 
-Aufgabentext, Musterlösung und ein Bewertungsobjekt mit `maxPoints`, `passingPoints` und Teilpunkten je Lösungsschritt: $\mathrm{total} = \min(\sum \text{Teilpunkte}, \mathrm{maxPoints})$, bestanden genau für $\mathrm{total} \ge \mathrm{passingPoints}$. Nur das Bestehen schreibt Mastery (`1.0`); ein nicht bestandener Versuch wird im Dialog erläutert, verändert aber den gespeicherten Lernzustand nicht, sodass die Aufgabe erneut bearbeitet werden kann.
+`examData` enthält Aufgabe, Musterlösung und Bewertungsraster. Die Summe der Punkte aus den einzelnen Schritten zählt bis höchstens `maxPoints`. Ab `passingPoints` gilt die Prüfung als bestanden. Erst dann erhält die Person den Nachweis für das Prüfungsziel. `coveredGoalIds` nennt die Ziele, deren Anwendung die Aufgabe laut Autorenteam prüft. Das fachliche Review untersucht, ob diese Leistung zum Bestehen tatsächlich erforderlich ist.
 
 ### Prüfungsmodus (`Exam Mode`) {unnumbered=true}
 
@@ -42,7 +42,7 @@ Zeitgesteuerte Wiederholungsplanung nach dem SuperMemo-2-Algorithmus. Jede Karte
 
 *EN: Verified recall* — siehe [Node Types](repo:docs/concept/skill-graph/node-types.md)
 
-Das verbindliche Abschluss-Gate für Memorierkarten: Der Coach zeigt ausschließlich die Vorderseite, die lernende Person antwortet ohne Hilfestellung, und erst danach ruft der Coach die erwartete Antwort ab und speichert `passed` oder `failed`. Reines Karteikartenüben im Cockpit ersetzt diesen Nachweis nicht.
+Der Coach zeigt zunächst die Vorderseite einer Karte. Die Person antwortet ohne Hilfe. Erst danach ruft der Coach die erwartete Antwort ab und erfasst `passed` oder `failed`. Der Abruf liefert den Nachweis für die Karte. Beim Üben passt sich der Wiederholungsplan an.
 
 ---
 
@@ -52,7 +52,7 @@ Das verbindliche Abschluss-Gate für Memorierkarten: Der Coach zeigt ausschließ
 
 *EN: Layer model* — siehe [General Goal System and Migration](repo:docs/concept/skill-graph/general-goal-system-and-migration.md)
 
-SkillPilot trennt fünf Ebenen, die in älteren Bestandsgraphen teilweise noch vermischt waren:
+Die fünf Schichten beantworten unterschiedliche Fragen zur Struktur eines Curriculums.
 
 :::table{cols="3.6cm,5.2cm,X"}
 | Schicht | Inhalt | Beispiel |
@@ -68,21 +68,21 @@ SkillPilot trennt fünf Ebenen, die in älteren Bestandsgraphen teilweise noch v
 
 *EN: Program unit* — siehe [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Ein expliziter organisatorischer Strukturcontainer (Jahrgang, Halbjahr, Modul, Phase, Kursprofil, Prüfungsabschnitt), der über `parentUnitId` und `order` einen geordneten Baum bildet. Ein fachliches Lernziel darf nicht als Ersatz für eine Programmeinheit zweckentfremdet werden. Im Kompatibilitätsvertrag 1.2 deklariert ein `programUnits`-Eintrag der Art `learningUnit` übergangsweise eine Lerneinheit, bevor fachliche Einheiten nach `F8` als erklärte Cluster geführt werden.
+Eine Programmeinheit gliedert ein Bildungsangebot, etwa in Jahrgänge, Halbjahre oder Module. `parentUnitId` und `order` geben Ort und Reihenfolge im Programmbaum an. Im älteren Paketvertrag 1.2 kann ein Eintrag in `programUnits` mit der Art `learningUnit` auch eine Lerneinheit erklären.
 
 ### Lerneinheit (`LearningUnit`) {unnumbered=true}
 
 *EN: Learning unit* — siehe [Lerneinheiten](repo:docs/concept/skill-graph/learning-units.md) und [Einheitsordnung (§11.5)](repo:docs/concept/skill-graph/learning-unit-progression.md)
 
-Ein rekursiv aufgebautes pädagogisches Ganzes im dreistufigen Modell **Cluster $\to$ Einheit $\to$ Einheit mit Prüfungen**. Im verbindlichen Zielmodell wird eine fachliche Einheit als kanonischer Cluster mit Lernversprechen, `revision`, Geschwisterfolge `after` und optionalen `coverageReviews` erklärt; eigene Ziele (`Own(U)`) und direkte Untereinheiten leiten sich aus `contains` ab, und Blatteinheiten bleiben in allen 16 Bundesländern ungeteilt in einer Planeinheit. Bis zur Migration (`F8`–`F11`) nutzen die drei bestehenden kanonischen Einheiten den Kompatibilitätsvertrag 1.2 (`programUnits` der Art `learningUnit` mit `own`-Platzierungen und `parentUnitId`; siehe [Feldreferenz](repo:docs/dev/landscape-json-field-reference.md)).
+Eine Lerneinheit bildet einen zusammenhängenden Abschnitt des Lernwegs. Sie kann eigene Ziele und Untereinheiten enthalten. Ihr Abschluss ergibt sich aus den eigenen Pflichten und den Pflichten der Untereinheiten im jeweiligen Umfang. SkillPilot speichert dafür keinen eigenen Beherrschungswert.
 
-Jede Einheit erfüllt die Ordnungsregeln **E1–E4**, ohne über `after` eine technische Zugangssperre aufzubauen. Der Abschluss folgt aus Untereinheiten und eigenen Pflichten ohne gespeicherte Einheits-Mastery. Die beschlossene Einzelanerkennung nach R1–R5 und ihre noch unvollständige Umsetzung bleiben von dem repräsentativen Einheitenurteil des Vorschlags vom 19. November getrennt. Der Vorschlag erklärt nicht alle enthaltenen Atome für gemeistert und hebt keine Pflichtprüfung eines Kindes auf ([Einheitennachweis und geltender Anerkennungsvertrag](repo:docs/concept/skill-graph/assessment-gated-completion.md)).
+In einer Gymnasialsicht bildet jeder Abschnitt mit mindestens einem regulären Ziel eine Einheit. Fehlt für ein gewähltes Fach die passende Sicht, übernehmen die entsprechenden Katalogknoten diese Rolle. Ein Fach, das nur Voraussetzungen liefert, bringt seine benötigten Ziele ein. Eine ausdrückliche Erklärung über `learningUnit` ergänzt Lernversprechen und Revision. Der Kurs Lineare Algebra erklärt seine Einheiten direkt an den Katalogknoten. E1–E4 beschreiben die angestrebte Gliederung und Reihenfolge. Die Prüfung bestehender Sichten unterscheidet dabei Fehler und Hinweise.
 
 ### Zielplatzierung (`Goal placement`) {unnumbered=true}
 
 *EN: Goal placement* — siehe [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Ein Eintrag, der ein unverändertes Lernziel unter einem geprüften Kontext an eine Programmeinheit anbindet (`primary`, `secondary`, `assessed`). Eine Platzierung hängt den fachlichen `contains`-Baum niemals um und erzeugt kein doppeltes Vorkommen im Standardbaum. Im Kompatibilitätsvertrag 1.2 hält `own` vorläufig das direkte Eigentum einer Lerneinheit fest, ohne etwas in den Programmbaum einzuhängen.
+Eine Zielplatzierung gibt an, wo ein Lernziel in einem bestimmten Kontext steht. Bei Programmeinheiten hält `goalPlacements` die Zuordnung fest (`primary`, `secondary`, `assessed`). Im Paketvertrag 1.2 bezeichnet `own` ein eigenes Ziel einer Lerneinheit. Die fachliche Gliederung über `contains` und die Ziel-ID bleiben bei einer anderen Platzierung erhalten.
 
 ### Kompetenzachse {unnumbered=true}
 
@@ -94,7 +94,7 @@ Eine orthogonale Taxonomiesicht aus `competencyCatalog` und `competencyRefs`, et
 
 *EN: Composition view* — siehe [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Eine explizite, geprüfte Definition des lernendenseitigen oberen Baums für genau einen aufgelösten Kontext: Strukturknoten, Bezeichnungen, Reihenfolge und Referenzen auf kanonische Teilbaumwurzeln. Sie enthält weder neu verfasste atomare Ziele noch neue `requires`-Kanten und ist – wo vorhanden – die maßgebliche Quelle für den Standardbaum dieses Kontexts.
+Eine Kompositionssicht ordnet für einen bestimmten Kontext die Abschnitte und verweist auf Ziele oder Teilbäume im gemeinsamen Katalog. Ziele und Voraussetzungen bleiben dort definiert. Für die lernende Person berücksichtigt das Backend zusätzlich die gespeicherte Kurswahl und die Regeln für die Platzierung von Aufgaben.
 
 ### Kanonische Teilbaumreferenz {unnumbered=true}
 
@@ -106,12 +106,12 @@ Ein Verweis aus einer Kompositionssicht auf eine geprüfte Cluster-Wurzel des ka
 
 *EN: Projection role* — siehe [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Pro Referenz in einer Kompositionssicht deklarierte Rolle (Standardwert `target`):
+`projectionRole` gibt für einen Verweis in einer Kompositionssicht an, welche Rolle das Ziel dort hat. Der Standardwert ist `target`.
 
-- `target` — eigenes Lernziel dieses Umfangs; zählt für Navigation, Frontier, Fortschritt und Abschluss.
-- `prerequisiteOnly` — reine Voraussetzung, deren globaler Lernstand Ziele freischalten oder blockieren kann, die hier aber nicht selbst als Ziel ausgewählt wird.
+- `target` kennzeichnet ein reguläres Ziel der Sicht. Nach der persönlichen Auswahl zählt es zu den Ausgangszielen.
+- `prerequisiteOnly` kennzeichnet eine Voraussetzung. Sie zählt in dieser Sicht als Vorbereitung. Wenn ein gewähltes Ziel sie benötigt, gehört sie zur persönlichen Lernbasis und kann dort erarbeitet werden.
 
-Rollen werden niemals implizit aus `requires`, `phase`, Jahrgang oder Schulstufe abgeleitet. Bei Überlappung entscheidet die Spezifität (direkter `goalEntry` vor Teilbaumrolle, tieferer Teilbaum vor breiterem; erst bei gleicher Spezifität gewinnt `target`).
+Die Rolle ergibt sich aus dem Verweis. Ein direkter `goalEntry` hat Vorrang vor einem Teilbaum, ein tieferer Teilbaum vor einem übergeordneten. Bei gleicher Genauigkeit gilt `target`.
 
 ### Gültigkeit / Anwendbarkeit (`Applicability`) {unnumbered=true}
 
@@ -141,7 +141,7 @@ Eine vollständig bestimmte Kombination wie `DE-HE / Gymnasium / G9 / SekII / Ma
 
 *EN: Default tree* — siehe [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Der eindeutige Baum, den Lernende für einen aufgelösten Kontext sehen. Jede sichtbare Kante entstammt genau einer expliziten Quelle (`contains`, `parentUnitId`, `goalPlacements` oder `competencyRefs`), niemals einer Heuristik über Titel oder `phase`. **Einmalvorkommen:** In einem aufgelösten Kontext erscheint jedes sichtbare Ziel höchstens einmal und unter höchstens einem sichtbaren Elternknoten.
+Der Baum, den eine Person für den aufgelösten Kontext sieht. Jedes sichtbare Ziel erscheint höchstens einmal. Wo es steht, ergibt sich aus den Strukturdaten und den geltenden Platzierungsregeln.
 
 ### Inhaltsbaum, Programmbaum, Kompetenzsicht {unnumbered=true}
 
@@ -153,7 +153,7 @@ Die drei klassischen Sichtfamilien mit jeweils eindeutiger Strukturquelle (`cont
 
 *EN: Goal tree and learner map* — siehe [View Projection and Goal Placement](repo:docs/concept/skill-graph/view-projection-and-goal-placement.md)
 
-Zwei koordinierte Darstellungen derselben aufgelösten Projektion: Der **Lernzielbaum** zeigt alle Gliederungsknoten, Einheiten, gewöhnlichen Cluster und atomaren Ziele. Die **Lernkarte** kontrahiert alle Nicht-Einheits-Cluster entlang `contains`, zeigt ausschließlich Einheiten und atomare Ziele (mit Fächern als Filter) und zeichnet Pfeile nur zwischen den direkten Kindern der geöffneten Einheit aus Geschwister-`after` und kreuzenden atomaren `requires`, ohne Rückgriffe zu verdecken.
+Beide Darstellungen beruhen auf demselben Lernumfang. Der **Lernzielbaum** zeigt die Gliederung bis zu den einzelnen Zielen. Die **Lernkarte** zeigt die direkten Kinder der geöffneten Einheit. Ihre Pfeile machen die Reihenfolge der Geschwister und den Bedarf zwischen ihren Zielen sichtbar.
 
 ### `phase` {unnumbered=true}
 
