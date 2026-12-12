@@ -2127,7 +2127,7 @@ const sendText = (res: ServerResponse, statusCode: number, body: string, content
   res.end(body)
 }
 
-// The progress dashboard is measured by its own script (scripts/progress_dashboard.py --json). The dev server
+// The dashboard reads Git and separate local evidence (scripts/progress_dashboard.py --json --working-tree). The dev server
 // starts one measurement at a time, at most every five minutes, and answers with the last one meanwhile.
 const progressDashboard: { answer: { data: unknown; error: string | null }; measuredAt: number; running: boolean } = {
   answer: { data: null, error: null },
@@ -2140,7 +2140,7 @@ const progressDashboardAnswer = (): { data: unknown; error: string | null } => {
     progressDashboard.running = true
     execFile(
       'python3',
-      ['-B', PROGRESS_DASHBOARD_SCRIPT_PATH, '--json'],
+      ['-B', PROGRESS_DASHBOARD_SCRIPT_PATH, '--json', '--working-tree'],
       { cwd: REPO_ROOT, maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60 * 1000 },
       (error, stdout, stderr) => {
         progressDashboard.running = false

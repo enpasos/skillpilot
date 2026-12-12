@@ -1,0 +1,210 @@
+// SPDX-License-Identifier: Apache-2.0
+// Read the base and candidate data through the same Cockpit projection. Defaults only.
+// Run from the repository root. No historical client or stored learner session is involved.
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { getLearningScopeRelations } from '../../../../../../app/src/components/learningUnitMap/scopeRelations.ts'
+import type { LearningMapRequirement } from '../../../../../../app/src/components/learningUnitMap/types.ts'
+import { prepareLandscapeEntries, type LandscapeEntry } from '../../../../../../app/src/hooks/useLandscapes.ts'
+import type { SkillLandscape } from '../../../../../../app/src/landscapeTypes.ts'
+import { collectCompositionProjectionRoleGoalIds, type CompositionView } from '../../../../../../app/src/utils/authoring/compositionViewAuthoring.ts'
+import { placeLearnerTreeUnits } from '../../../../../../app/src/utils/catalogUnitsByRule.ts'
+import { applyCompositionViewProjection } from '../../../../../../app/src/utils/compositionViewRuntime.ts'
+import { courseOfTaskRule, tasksOutsideCourse } from '../../../../../../app/src/utils/courseTaskScope.ts'
+import { goalMatchesFilters } from '../../../../../../app/src/utils/goalFilters.ts'
+import { deriveLearnerUnitMapPreview } from '../../../../../../app/src/utils/learnerNavigation/learnerUnitMapPreview.ts'
+import { buildLearnerUnitMapProjection, filterLearnerUnitMapToSubjects } from '../../../../../../app/src/utils/learnerNavigation/learnerUnitMapProjection.ts'
+import { buildLearnerNavigationProjection } from '../../../../../../app/src/utils/learnerTreeProjection.ts'
+import { buildDirectChildrenMap } from '../../../../../../app/src/utils/treeProjectionRuntime.ts'
+
+const physicsReview = process.argv.includes('--physics')
+const methodReview = process.argv.includes('--methods')
+const tableReview = process.argv.includes('--tables')
+assert([physicsReview, methodReview, tableReview].filter(Boolean).length <= 1, 'Choose one successor')
+const base = tableReview ? 'ba6b91cc1323b2b5b00d754529359996bf137b6b'
+  : methodReview ? '51229f13c94ccc1dacbef2dcc83f9bbe276c1eb4'
+  : physicsReview ? 'ca3badd058df2a28ea74535452200e040579bd35' : '41a45e62d4375fe82818c45022243db93ada520c'
+const root = 'curricula/DE/Gymnasium/'
+type Offering = { doc: SkillLandscape; view: CompositionView }
+
+function project(sources: LandscapeEntry[], selected: Offering[]) {
+  const index = new Map(sources.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
+  const roots = new Map(sources.map(entry =>
+    [entry.meta.landscapeId, entry.goals.find(goal => goal.tags?.includes('root'))!.id]))
+  const paths = new Map<string, string[]>()
+  const excluded = new Set<string>()
+  for (const { view, doc } of selected) {
+    const { courseProfile, jurisdiction, durationModel } = view.scope
+    const filters = [courseProfile, jurisdiction, durationModel].filter((s): s is string => !!s)
+    const goals = sources.find(entry => entry.meta.landscapeId === doc.landscapeId)!.goals
+    for (const id of tasksOutsideCourse(goals, courseOfTaskRule(doc, courseProfile, jurisdiction))) excluded.add(id)
+    const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, index, roots)
+    for (const id of targetGoalIds) {
+      const goal = index.get(id)
+      assert(goal, view.viewId + ' unresolved target ' + id)
+      if (!excluded.has(id) && !goal.contains.length && goal.type !== 'cluster' && goalMatchesFilters(goal, filters)) {
+        paths.set(id, [id])
+      }
+    }
+  }
+  // With the checked atomic normal form, breadth-first expansion also gives each preparation a witness path.
+  for (const [id, path] of paths) {
+    for (const ref of index.get(id)!.requires) {
+      const need = ref.split(':').at(-1)!
+      assert.equal(index.get(need)?.contains.length, 0, ref)
+      if (!excluded.has(need) && !paths.has(need)) paths.set(need, [...path, need])
+    }
+  }
+  const subjects = new Set(selected.map(item => item.doc.landscapeId))
+  const source = sources.map(entry => {
+    const matched = entry.goals.map(goal => goal.id).filter(id => paths.has(id))
+    const goals = subjects.has(entry.meta.landscapeId) ? entry.goals : entry.goals.filter(goal => paths.has(goal.id))
+    const projection = {
+      revision: 'atomic-prerequisite-learning-v1' as const, scopeRevision: 'phase-1',
+      rootLandscapeId: 'a0e13c56-c25f-4742-9272-3a1a603ee52e', targetGoalIds: matched,
+      seedAtomicGoalIds: matched.filter(id => paths.get(id)!.length === 1),
+      requiredByPaths: Object.fromEntries(matched.filter(id => paths.get(id)!.length > 1).map(id => [id, paths.get(id)!])),
+    }
+    return { ...entry, goals, meta: { ...entry.meta, personalCurriculumProjection: projection } }
+  }).filter(entry => entry.goals.length > 0)
+
+  const composed = selected.reduce<LandscapeEntry[]>((entries, item) =>
+    applyCompositionViewProjection(entries, item.view), source)
+  const tree = placeLearnerTreeUnits(composed, { catalogUnitLandscapeIds: [], learnerSourceEntries: source, language: 'de' })
+  const goals = new Map(tree.entries.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
+  const { childrenByParent, navigationGoals } = buildLearnerNavigationProjection(goals, buildDirectChildrenMap(goals))
+  const rootGoals = [...navigationGoals.values()].filter(goal => goal.tags?.includes('root'))
+  const visibleGoalIds = new Set(rootGoals.map(goal => goal.id))
+  for (const id of visibleGoalIds) for (const child of childrenByParent.get(id) ?? []) visibleGoalIds.add(child)
+  const input = { rootGoals, goalIndexAll: navigationGoals, visibleGoalIds, visibleChildrenByParent: childrenByParent,
+    canonicalGoalIndexAll: index }
+  const preview = deriveLearnerUnitMapPreview({ ...input, landscapeSources: source })
+  const map = buildLearnerUnitMapProjection({ ...input, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  const fixture = filterLearnerUnitMapToSubjects(map, subjects)
+  const boards = new Set<string>()
+  const backwards: [string, string, string, LearningMapRequirement[]][] = []
+  const pending = new Set([fixture.rootId])
+  for (const id of pending) {
+    const children = fixture.entries[id].children
+    if (!children?.length) continue
+    boards.add(id)
+    for (const edge of getLearningScopeRelations(fixture, id)) {
+      if (edge.backward) backwards.push([id, edge.source, edge.target, edge.provenance])
+    }
+    for (const child of children) pending.add(child)
+  }
+  return { jurisdiction: selected[0].view.scope.jurisdiction, view: selected.map(item => item.view.viewId).join('|'), boards: [...boards].sort(),
+    backwards, diagnostics: fixture.findings }
+}
+
+function measure(commit?: string) {
+  function read<T>(path: string): T {
+    return JSON.parse(commit ? execFileSync('git', ['show', commit + ':' + path],
+      { maxBuffer: 40e6, encoding: 'utf8' }) : readFileSync(path, 'utf8'))
+  }
+  const groups = ['mathematik', 'physik'].map(subject => {
+    const dir = root + 'composition-views/' + subject + '/'
+    const doc = read<SkillLandscape>(root + 'canonical/DE_DEU_S_GYM_CANONICAL_' + subject.toUpperCase() + '.de.json')
+    const names = commit ? execFileSync('git', ['ls-tree', '--name-only', commit + ':' + dir.slice(0, -1)],
+      { encoding: 'utf8' }).trim().split('\n') : readdirSync(dir)
+    const offerings = names.filter(name => /^de-[a-z]{2}-.*\.view\.json$/.test(name)).sort()
+      .map(name => ({ doc, view: read<CompositionView>(dir + name) }))
+    assert(offerings.length)
+    return { doc, offerings }
+  })
+  // Some Bavarian Physics offerings explicitly draw on Chemistry. Include its
+  // source to resolve the learning basis without selecting an extra subject.
+  const chemistry = read<SkillLandscape>(root + 'canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json')
+  const sources = prepareLandscapeEntries([...groups.map(group => structuredClone(group.doc)), chemistry])
+  assert.deepEqual(groups.map(group => group.offerings.length), [100, 90])
+  const result = groups.flatMap(group => group.offerings.map(item => project(sources, [item])))
+  for (const math of groups[0].offerings) for (const physics of groups[1].offerings) {
+    if (math.view.scope.jurisdiction === physics.view.scope.jurisdiction
+      && math.view.scope.stage === physics.view.scope.stage
+      && math.view.scope.durationModel === physics.view.scope.durationModel) {
+      result.push(project(sources, [math, physics]))
+    }
+  }
+  return result
+}
+
+const before = measure(base)
+const after = measure()
+const totals = (items: typeof before) => ({
+  combinations: items.length,
+  boards: items.reduce((n, item) => n + item.boards.length, 0),
+  backflows: items.reduce((n, item) => n + item.backwards.length, 0),
+  diagnostics: items.reduce((n, item) => n + item.diagnostics.length, 0),
+  digest: createHash('sha256').update(JSON.stringify(items)).digest('hex'),
+})
+const jurisdictions = [...new Set(before.map(item => item.jurisdiction))].sort()
+const diff = before.flatMap((previous, i) => {
+  const next = after[i]
+  assert.equal(previous.view, next.view)
+  if (JSON.stringify(previous) === JSON.stringify(next)) return []
+  return [{ view: previous.view, before: totals([previous]), after: totals([next]),
+    removed: previous.backwards.filter(item => !next.backwards.some(other => JSON.stringify(other) === JSON.stringify(item))),
+    added: next.backwards.filter(item => !previous.backwards.some(other => JSON.stringify(other) === JSON.stringify(item))),
+  }]
+})
+assert.equal(before.length, after.length)
+const inputs = [
+  ...['MATHEMATIK', 'PHYSIK', 'CHEMIE'].map(name => root + 'canonical/DE_DEU_S_GYM_CANONICAL_' + name + '.de.json'),
+  ...['mathematik', 'physik'].flatMap(subject => {
+    const dir = root + 'composition-views/' + subject + '/'
+    return readdirSync(dir).filter(name => /^de-[a-z]{2}-.*\.view\.json$/.test(name)).map(name => dir + name)
+  }),
+].sort()
+const digest = createHash('sha256')
+for (const path of inputs) digest.update(path + '\0').update(createHash('sha256').update(readFileSync(path)).digest())
+// Several direct requirements may share one arrow. Keep them together, even across combined views.
+function groupArrows() {
+  const groups = new Map<string, Record<string, number>>()
+  for (const row of after) for (const [, , , edges] of row.backwards) {
+    const region = row.jurisdiction ?? 'DE'
+    assert(edges.length && edges.every(edge => !edge.inherited && !edge.unresolved))
+    const key = [...new Set(edges.map(edge => edge.requiredGoalId + '>' + edge.dependentGoalId))].sort().join('|')
+    const counts = groups.get(key) ?? {}
+    counts[region] = (counts[region] ?? 0) + 1
+    groups.set(key, counts)
+  }
+  return [...groups].map(([key, counts]) => ({ pairs: key.split('|').map(pair => pair.split('>')), counts }))
+}
+const result = {
+  schemaVersion: 1, base, inputsSha256: digest.digest('hex'), before: totals(before), after: totals(after),
+  regions: jurisdictions.map(jurisdiction => ({
+    jurisdiction: jurisdiction ?? 'DE', before: totals(before.filter(row => row.jurisdiction === jurisdiction)),
+    after: totals(after.filter(row => row.jurisdiction === jurisdiction)),
+  })),
+  ...(tableReview ? { removedIn: diff.map(row => row.view) } : { diff }),
+  ...(physicsReview || methodReview || tableReview ? { arrowGroups: groupArrows() } : {}),
+}
+const priorEvidence = new URL('./boards.actual.json', import.meta.url)
+if (physicsReview) assert.deepEqual(result.before, JSON.parse(readFileSync(priorEvidence, 'utf8')).after)
+const physicsEvidence = new URL('../math-physics-learning-flow-20261212-physics-v1/boards.actual.json', import.meta.url)
+const methodEvidence = new URL('../math-physics-learning-flow-20261212-methods-v1/boards.actual.json', import.meta.url)
+if (methodReview) {
+  assert.deepEqual(result.before, JSON.parse(readFileSync(physicsEvidence, 'utf8')).after)
+  assert.deepEqual(after, before, 'Scoring and teaching text do not move any board entries')
+}
+const tableEvidence = new URL('../math-physics-learning-flow-20261212-tables-v1/boards.actual.json', import.meta.url)
+if (tableReview) {
+  assert.deepEqual(result.before, JSON.parse(readFileSync(methodEvidence, 'utf8')).after)
+  assert.equal(diff.length, 60)
+  assert.equal(diff.filter(row => !row.view.includes('|')).length, 22)
+  for (const [i, previous] of before.entries()) {
+    // Keep every other relation, diagnostic, board and configuration exactly as it was.
+    const backwards = previous.backwards.filter(([, , , edges]) => !(edges.length === 1
+      && edges[0].requiredGoalId === 'f39c49c7-003b-471a-a33e-6cfea1d7b7b1'
+      && edges[0].dependentGoalId === '54ce7136-5bdd-5d36-b0a5-f9a781bff82a'
+      && !edges[0].inherited && !edges[0].unresolved))
+    assert(previous.backwards.length - backwards.length <= 1, previous.view)
+    assert.deepEqual(after[i], { ...previous, backwards }, previous.view)
+  }
+}
+const evidence = tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
+if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(result, null, 2) + '\n')
+else assert.deepEqual(result, JSON.parse(readFileSync(evidence, 'utf8')))
+console.log(result.before, result.after, 'changed combinations', diff.length)

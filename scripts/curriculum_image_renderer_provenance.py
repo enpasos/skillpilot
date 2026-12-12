@@ -32,6 +32,7 @@ TRUSTED_MANIFESTS = {
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261203-renderer-b04-v1/manifest.json": "sha256:ba8a610f76cdcc4fd3bbd913ded98253e152144f133478fe3c56c15961ab1b3b",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-phase2-20261203-renderer-v1/manifest.json": "sha256:9bdce99fba9712dfb2a9579e028b5455d2679074f3a86d1a3b1276a5f3137d30",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-extremum-feedback-20261210-renderer-v1/manifest.json": "sha256:7216b41bf38eeba498b8851b53f05312fd9b62427b774aa8b0cc3908d17fcfa4",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-tangent-slope-20261212-renderer-v1/manifest.json": "sha256:f1badc69cb7e900c383546d5d3b4d047e7ad2cae0464ec94abe3353af1486274",
 }
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,

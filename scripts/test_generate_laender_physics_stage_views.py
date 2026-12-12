@@ -65,6 +65,9 @@ CASE7_VIEWS = {
 }
 BELL_REVIEW = QUALITY_LEARNING_UNITS / "physics-quantenlokalitaet-k428b-2026-12-10"
 BELL_PLACEMENTS = BELL_REVIEW / "reference-place-successor.actual.json"
+C2_PLACEMENTS = QUALITY_LEARNING_UNITS / "math-physics-learning-flow-20261212-physics-v1/c2/reference-place-successor.actual.json"
+C2_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-{land}-{profile}.view.json"
+            for land in ("mv", "st") for profile in ("gk", "lk", "seki")}
 BELL_TASK = "528c6dca-bf5f-51c5-990e-ed3cd2c7d446"
 MV_TASK = "82f9324b-dc65-5623-b7e7-828a1f91d4bc"
 MV_GOAL = "dd725435-fcd1-5649-b1b2-ab93f23e032f"
@@ -191,11 +194,17 @@ def kk3a_prior_view_bytes():
     pins_before_bell = dict(pins_before_case7)
     pins_before_bell.update({r["path"]: r["currentSha256"] for r in json.loads(KK3A_PLACEMENTS.read_text())["views"]})
     pins_before_bell.update({r["path"]: r["currentSha256"] for r in json.loads(CASE7_PLACEMENTS.read_text())["views"]})
+    # C2 reorders two existing targets. Bell last touched the four CrossStage views.
+    # The two Sek I files must replay against the last earlier record that bound them.
+    bell_paths = {row["path"] for row in json.loads(BELL_PLACEMENTS.read_text())["views"]}
+    before_c2 = replay_hessen_relocation(
+        C2_PLACEMENTS, BELL_PLACEMENTS, {}, C2_VIEWS,
+        {path: pins_before_bell[path] for path in C2_VIEWS - bell_paths})
     changed = {path for path, digest in pins_before_bell.items()
-               if hashlib.sha256((authoring.ROOT / path).read_bytes()).hexdigest() != digest}
+               if hashlib.sha256(before_c2.get(path, (authoring.ROOT / path).read_bytes())).hexdigest() != digest}
     assert len(pins_before_bell) == 90 and len(changed) == 62
     before_bell = replay_hessen_relocation(
-        BELL_PLACEMENTS, CASE7_PLACEMENTS, {}, changed,
+        BELL_PLACEMENTS, CASE7_PLACEMENTS, before_c2, changed,
         {path: pins_before_bell[path] for path in changed - CASE7_VIEWS}, {BELL_TASK, MV_GOAL, MV_TASK, MV_DECK})
     before_case7 = replay_hessen_relocation(
         CASE7_PLACEMENTS, KK3A_PLACEMENTS, before_bell, CASE7_VIEWS,
@@ -682,6 +691,25 @@ class PhysicsStageAuthoring(unittest.TestCase):
         cls.views = {path.name: json.loads(path.read_text()) for path in authoring.DIRECTORY.glob("*.view.json")}
         cls.authorities = json.loads((authoring.ROOT / "scripts/generate_laender_physics_stage_views.memberships.json").read_text())["authorities"]
 
+    def test_c2_restores_only_the_units_target_immediately_before_the_balance(self):
+        record = json.loads(C2_PLACEMENTS.read_text())
+        self.assertEqual({row["path"] for row in record["views"]}, C2_VIEWS)
+        for row in record["views"]:
+            with self.subTest(view=row["viewId"]):
+                view = self.views[row["path"].split("/")[-1]]
+                previous = copy.deepcopy(view)
+                group, = (n for n in authoring.graph.walk(previous["rootNodes"]) if n.get("id") == row["parentId"])
+                children = group["children"]
+                index = row["currentIndex"]
+                self.assertEqual(children[index]["goalId"], record["unitsGoalId"])
+                self.assertEqual(children[index + 1]["goalId"], record["massGoalId"])
+                self.assertLess(index, row["previousIndex"])
+                children.insert(row["previousIndex"], children.pop(index))
+                raw = (json.dumps(previous, ensure_ascii=False, indent=2) + "\n").encode()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), row["previousSha256"])
+                self.assertEqual(authoring.complete_authoring(previous), view)
+                self.assertEqual(authoring.complete_authoring(view), view)
+
     def test_force_completion_preserves_places_after_real_reconstruction_effects(self):
         def references(nodes):
             for node in nodes:
@@ -895,12 +923,12 @@ class PhysicsStageAuthoring(unittest.TestCase):
         # #428 replays its 22 views from the bytes KK3 (a) left (15 of them KK3 (a) changed too) and passes on the other
         # 41 views KK3 (a) changed; the diode package replays its eight views and passes on all of them.
         bell_paths = {row["path"] for row in json.loads(BELL_PLACEMENTS.read_text())["views"]}
-        self.assertEqual(set(k428_prior_view_bytes()), bell_paths | K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
+        self.assertEqual(set(k428_prior_view_bytes()), C2_VIEWS | bell_paths | K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
         self.assertEqual(len(KK3A_VIEWS - K428_VIEWS), 41)
         admitted = [row for row in json.loads(KK3A_PLACEMENTS.read_text())["views"] if row.get("admittedTargetGoalIds")]
         self.assertEqual(len(admitted), 36)
         self.assertEqual({goal for row in admitted for goal in row["admittedTargetGoalIds"]}, set(KK3A_ADMITTED_TASKS))
-        self.assertEqual(set(diode_task_prior_view_bytes()), bell_paths | DIODE_TASK_VIEWS | K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
+        self.assertEqual(set(diode_task_prior_view_bytes()), C2_VIEWS | bell_paths | DIODE_TASK_VIEWS | K428_VIEWS | KK3A_VIEWS | CASE7_VIEWS)
         # Case 6 replays its 63 views from the bytes the diode package left and passes on the four diode views, the
         # two #428 views and the 15 KK3 (a) views it did not change; KK replays its 15 views from the bytes case 6
         # left; 11 of them case 6 changed too.

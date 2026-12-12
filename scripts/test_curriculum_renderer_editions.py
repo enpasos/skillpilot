@@ -85,7 +85,9 @@ class RendererEditionsTest(unittest.TestCase):
         self.root = Path(directory.name)
         self.row = write_english_fixture(self.root)
         digest = renderer.sha256((self.root / MANIFEST).read_bytes())
-        self.enterContext(patch.dict(renderer.ENGLISH_MANIFESTS_BY_SUBJECT, {"mathematik": {MANIFEST: digest}}))
+        manifests = patch.dict(renderer.ENGLISH_MANIFESTS_BY_SUBJECT, {"mathematik": {MANIFEST: digest}})
+        manifests.start()
+        self.addCleanup(manifests.stop)
 
     def test_exact_english_resource_has_its_own_replay_and_pending_rights(self):
         records = renderer.load_records(self.root, english=True, replay=True)

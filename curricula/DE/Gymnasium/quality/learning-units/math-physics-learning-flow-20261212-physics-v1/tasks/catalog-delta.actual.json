@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "changes": [
+    {
+      "goalId": "8a1d4093-9832-5010-b1ca-9d32d8c05afa",
+      "previousExamData": {
+        "reviewStatus": "released",
+        "coveredGoalIds": [
+          "481ffd56-d585-56fe-b525-ed423e30eed3",
+          "1b833656-cd16-5b21-973a-9810960dcfd2",
+          "c968d263-8be4-5cf9-b320-e95398fe648f",
+          "16caf92e-2800-57d1-946c-5b92ce848a96",
+          "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+          "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+          "f524f05c-4456-4fc3-a1f7-f40741fc1f16"
+        ],
+        "coveredStrands": [
+          "LI_BEWEGUNG",
+          "LI_KOSMOS",
+          "LI_ENERGIE"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2",
+          "AB3"
+        ],
+        "taskContent": "**Kontext:**\n\nEin Team aus Astrophysik-Interessierten bündelt Kepler-Herleitungen, Zentralfeldargumente und die historische Modellentwicklung in einer vertieften Analyseaufgabe.\n\n**Material 1 (Perihel/Aphel):**\n\n- $r_p = 0.90\\,\\mathrm{AU}$, $v_p = 33.0\\,\\mathrm{km/s}$\n- $r_a = 1.10\\,\\mathrm{AU}$\n\n**Material 2 (Skalierung):**\n\nUnter Newton-Gravitation wird der Bahnradius mit Faktor $\\lambda$ skaliert: $r \\rightarrow \\lambda r$.\n\n**Material 3 (Diskussion):**\n\n- Aussage A: Kepler beschreibt Bahngeometrie und Zeitbeziehungen.\n- Aussage B: Newton erklärt Bahnen über Kräfte und Bewegungsgleichung.\n\n**Aufgaben:**\n\n1. Leiten Sie aus Drehimpulserhaltung die Beziehung $r_p v_p = r_a v_a$ her und berechnen Sie $v_a$. (7 BE)\n2. Begründen Sie mit einem Skalierungsargument, warum $T \\propto r^{3/2}$ ist. (7 BE)\n3. Ein Exoplanet hat $a = 4\\,\\mathrm{AU}$ (um denselben Stern wie die Erde). Bestimmen Sie die Umlaufzeit in Erdjahren. (6 BE)\n4. Erläutern Sie den Unterschied zwischen Keplers Beschreibung und Newtons Erklärung und benennen Sie den wissenschaftshistorischen Fortschritt. (5 BE)\n5. Zeigen Sie kurz, warum in einem Zentralfeld der Drehimpuls erhalten ist. Leiten Sie mit dem Wechselwirkungsprinzip für ein isoliertes Zwei-Körper-System $\\frac{d}{dt}(p_1+p_2)=0$ her und geben Sie den zentralen Schritt an, mit dem aus $F=m \\cdot a$ und konservativer Kraft die Erhaltung der mechanischen Energie folgt. (5 BE)",
+        "solutionContent": "1. Zentralfeld bedeutet: Kraft zeigt radial, daher ist das Drehmoment null.\nDamit bleibt $L = m \\cdot r \\cdot v_{\\mathrm{tang}}$ konstant, also $r_p v_p = r_a v_a$.\n\n$v_a = \\frac{r_p}{r_a} \\cdot v_p = \\frac{0.90}{1.10} \\cdot 33.0 = 27.0\\,\\mathrm{km/s}$\n\n2. Für Kreisbahn gilt $v^2 \\propto 1/r$, also $v \\propto r^{-1/2}$.\nMit $T \\propto r/v$ folgt $T \\propto r / r^{-1/2} = r^{3/2}$.\nDamit $T^2 \\propto r^3$.\n\n3. $T/T_E = (a/a_E)^{3/2} = 4^{3/2} = 8$\n$\\Rightarrow$ $T = 8$ Jahre\n\n4. Kepler liefert präzise empirische Gesetzmäßigkeiten der Bahnen.\nNewton liefert die dynamische Ursache (Gravitation + Bewegungsgleichung) und vereint Himmels- und irdische Mechanik.\nFortschritt: von rein geometrischer Beschreibung zur kausalen Theorie.\n\n5. Drehimpuls: $\\frac{dL}{dt} = \\vec r \\times \\vec F$. Bei Zentralfeld ist $\\vec F$ parallel zu $\\vec r$, also $\\vec r \\times \\vec F = 0$, damit $L$ konstant.\n\nGesamtimpuls im Zwei-Körper-System:\n$\\frac{d}{dt}(p_1+p_2) = F_{12} + F_{21} = 0$ (Newtons 3. Axiom) $\\Rightarrow$ $p_{\\mathrm{ges}}$ konstant.\n\nEnergieerhaltung (Kernschritt):\n$F = m \\cdot a$ mit $v$ skalar multiplizieren: $\\frac{d}{dt}(E_{\\mathrm{kin}})=F \\cdot v$.\nFür konservative Kräfte gilt $F = -\\nabla U$, damit $F \\cdot v = -\\frac{dU}{dt}$ und folglich $\\frac{d}{dt}(E_{\\mathrm{kin}}+U)=0$.",
+        "scoring": {
+          "maxPoints": 30,
+          "passingPoints": 18,
+          "steps": [
+            {
+              "id": "s1",
+              "points": 7,
+              "description": "Drehimpulsargument und Aphelgeschwindigkeit korrekt"
+            },
+            {
+              "id": "s2",
+              "points": 7,
+              "description": "Skalierungsargument zu Kepler III korrekt"
+            },
+            {
+              "id": "s3",
+              "points": 6,
+              "description": "Umlaufzeit korrekt bestimmt"
+            },
+            {
+              "id": "s4",
+              "points": 5,
+              "description": "Beschreibung vs Erklärung fachlich sauber differenziert"
+            },
+            {
+              "id": "s5",
+              "points": 5,
+              "description": "Erhaltungsaussagen zu Drehimpuls, Impuls und mechanischer Energie korrekt begründet"
+            }
+          ]
+        }
+      },
+      "currentExamDataSha256": "c5efb953ea62f224d6bfe4a4a08aa260bd8f5162cc8c593e7d60f63620eb2188"
+    },
+    {
+      "goalId": "2c195204-2e21-5369-8782-7bf4fc41bf9f",
+      "previousExamData": {
+        "reviewStatus": "released",
+        "coveredGoalIds": [
+          "a4681378-ade4-4f20-bf77-fb020469510f",
+          "cdab9fd1-5054-4a7e-8c9a-4474062ddd23",
+          "9a9e2085-5ab6-534f-b622-83774d51f36b"
+        ],
+        "coveredStrands": [
+          "LI_WELLEN",
+          "LI_MATERIE"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2",
+          "AB3"
+        ],
+        "taskContent": "**Ausstellung:** Station P zerlegt weißes Licht mit einem Prisma. Station K lässt einen Farbkreis mit gleich großen roten, grünen und blauen Sektoren bei geeigneter Helligkeit schnell rotieren. Station RGB überlagert rote, grüne und blaue Lichtkegel; Station D mischt Cyan-, Magenta- und Gelbfilter. Station N beleuchtet bei gleicher Eingangshelligkeit zuerst eine Nebelkammer und dann einen schwarzen Stoff: Beim Nebel ist der Strahl seitlich als breiter Lichtkegel sichtbar und der Schirm dahinter noch mäßig hell. Beim Stoff bleibt der Schirm fast dunkel, seitlich entsteht kein vergleichbar heller Lichtkegel und der Stoff erwärmt sich messbar.\n\n1. Erklären Sie an P die räumliche Spektralzerlegung durch wellenlängenabhängige Brechung. Sagen Sie für K den annähernd weißen Gesamteindruck bei schneller Rotation voraus und erklären Sie ihn durch zeitliche Integration; nennen Sie eine Ursache für einen grauen oder farbstichigen nichtidealen Eindruck. (6 BE)\n2. Sagen Sie je zwei Mischungen an RGB und D voraus und erklären Sie, warum Lichtüberlagerung additiv, Filtermischung aber subtraktiv wirkt. (6 BE)\n3. Deuten Sie die gesamte Lichtverteilung und die Erwärmung an N im Hinblick auf Streuung und Absorption. Erklären Sie, warum geringere Transmission allein beide Vorgänge nicht unterscheidet und warum Streuung und Absorption in einem Material nebeneinander auftreten können. (5 BE)",
+        "solutionContent": "Das Prisma lenkt Wellenlängen verschieden stark ab und trennt Spektralfarben räumlich. Beim schnell rotierenden Farbkreis kann das Auge die rasch wechselnden roten, grünen und blauen Sektoren nicht zeitlich trennen und integriert sie bei geeigneten Anteilen zu einem annähernd weißen Gesamteindruck. Ungleiche Helligkeiten, Pigmentreflexionen oder ungeeignete Sektoranteile können den Eindruck grau oder farbstichig machen. RGB-Licht addiert Intensitäten, etwa Rot plus Grün zu Gelb und alle drei näherungsweise zu Weiß. Filter entziehen Spektralanteile; im idealisierten CMY-Modell ergeben Cyan plus Magenta Blau, Magenta plus Gelb Rot und Cyan plus Gelb Grün. Der breite seitlich sichtbare Lichtkegel im Nebel belegt eine starke Richtungsänderung und damit Streuung. Beim schwarzen Stoff stützen die geringe Transmission, das fehlende vergleichbar helle seitliche Streulicht und besonders die Erwärmung gemeinsam die Deutung, dass ein großer Lichtanteil absorbiert und in innere Energie überführt wird. Geringe Transmission allein wäre nicht eindeutig, weil sowohl Streuung als auch Absorption Licht aus dem ursprünglichen Strahl entfernen; reale Stoffe können beides zugleich bewirken.",
+        "scoring": {
+          "maxPoints": 17,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "color_light_1",
+              "points": 6,
+              "description": "Spektralzerlegung und zeitliche Farbintegration unterschieden"
+            },
+            {
+              "id": "color_light_2",
+              "points": 6,
+              "description": "Additive und subtraktive Mischungen vorhergesagt und erklärt"
+            },
+            {
+              "id": "color_light_3",
+              "points": 5,
+              "description": "Streuung und Absorption aus Beobachtungen abgeleitet"
+            }
+          ]
+        }
+      },
+      "currentExamDataSha256": "1b75f5d09b07aae7acaeec025f2a16f2550d1c691d528a21d0dc2982e9c8ecf3"
+    },
+    {
+      "goalId": "2c3f9ee1-fe78-5583-8eb1-fa6369b95905",
+      "previousExamData": {
+        "reviewStatus": "released",
+        "coveredGoalIds": [
+          "dfa53498-34f5-5326-9d94-87e7b528caf3",
+          "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+          "c5413852-abae-566b-b435-f9939209ca63"
+        ],
+        "coveredStrands": [
+          "LI_WELLEN",
+          "LI_MATERIE"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2",
+          "AB3"
+        ],
+        "taskContent": "**Kontext:**\n\nBearbeiten Sie eine materialgebundene Klausuraufgabe zu \"Materiewellen und Quantencharakter\". Nutzen Sie geeignete Modelle, Diagramme, Rechnungen und eine fachlich begruendete Bewertung.\n\n**Aufgaben:**\n\n1. Stellen Sie die relevanten physikalischen Groessen, Modelle und Zusammenhaenge dar. (8 BE)\n2. Werten Sie gegebene Mess- oder Materialdaten rechnerisch aus und dokumentieren Sie den Loesungsweg. (10 BE)\n3. Deuten Sie das Ergebnis fachlich und pruefen Sie Modellgrenzen. (6 BE)\n4. Beurteilen Sie eine Anwendung oder Entscheidungssituation mit physikalischen Kriterien. (6 BE)",
+        "solutionContent": "Eine vollstaendige Loesung zu \"Materiewellen und Quantencharakter\" enthaelt die Auswahl eines passenden Modells, korrekte Groessengleichungen mit Einheiten, nachvollziehbare Rechnungen, eine fachliche Deutung der Ergebnisse und eine begruendete Bewertung der Modellgrenzen.",
+        "scoring": {
+          "maxPoints": 30,
+          "passingPoints": 18,
+          "steps": [
+            {
+              "id": "s1",
+              "points": 8,
+              "description": "relevante Modelle und Groessen fuer Q3 fachlich richtig dargestellt"
+            },
+            {
+              "id": "s2",
+              "points": 10,
+              "description": "Materialdaten rechnerisch korrekt ausgewertet"
+            },
+            {
+              "id": "s3",
+              "points": 6,
+              "description": "Ergebnisse fachlich gedeutet und Modellgrenzen benannt"
+            },
+            {
+              "id": "s4",
+              "points": 6,
+              "description": "Anwendungssituation physikalisch begruendet bewertet"
+            }
+          ]
+        }
+      },
+      "currentExamDataSha256": "fd800a7d037883b8a56a20b2b7de18fdd584fde397ec4af7aeb094e5253a0d88"
+    }
+  ]
+}

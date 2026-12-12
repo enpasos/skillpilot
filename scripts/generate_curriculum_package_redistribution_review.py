@@ -65,7 +65,9 @@ V13_SCHEMA = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review.schema.j
 V13_SCHEMA_V2 = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review-v2.schema.json"
 V15_SCHEMA_V2 = CONTRACT_ROOT.parent / "v1.5/package-redistribution-review-v2.schema.json"
 V15_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.5/package-redistribution-review-v2.schema.json"
-V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5.review.json")
+V15_PREVIOUS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5.review.json")
+V15_TANGENT_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-tangent-20261212.review.json")
+V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-table-placement-20261212.review.json")
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
 REVIEW_SCHEMA_VERSION = 1
@@ -2646,6 +2648,10 @@ def main() -> int:
     if sum((args.completion_candidate, args.learning_unit_candidate, args.runtime_v13_candidate,
             args.runtime_v15_candidate)) > 1:
         parser.error("Runtime candidates require one exact profile")
+    if args.generate and args.ledger is not None and args.ledger.resolve() in {
+        V13_ACTIVE_LEDGER.resolve(), V15_PREVIOUS_LEDGER.resolve(), V15_TANGENT_LEDGER.resolve(),
+    }:
+        parser.error("The earlier 1.3 and 1.5 ledgers are immutable. Use the current language-edition candidate.")
     if args.generate and args.runtime_v13_candidate and args.ledger is None:
         parser.error("The historical runtime 1.3 ledger is retained; generate a separate candidate with explicit --ledger")
     if args.ledger is None:
@@ -2655,6 +2661,8 @@ def main() -> int:
                        if args.learning_unit_candidate
                        else V13_ACTIVE_LEDGER
                        if args.runtime_v13_candidate else DEFAULT_LEDGER)
+    if args.ledger.resolve() == V15_LEDGER.resolve() and not args.runtime_v15_candidate:
+        parser.error("The active runtime 1.5 review requires its exact candidate profile")
     if args.ledger.resolve() == V13_ACTIVE_LEDGER.resolve() and not args.runtime_v13_candidate:
         parser.error("The active runtime 1.3 review requires its exact candidate profile")
     historical_v13_ledger = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3.review.json")

@@ -72,6 +72,7 @@ abstract class ClaudeV1CompletionRouteTestSupport {
     @Autowired org.springframework.transaction.support.TransactionTemplate transactions;
     String learnerId;
     String session;
+    String toolLanguage = "de";
 
     @BeforeEach void launchSupportedProfileSession() throws Exception {
         Learner learner = new Learner();
@@ -138,7 +139,7 @@ abstract class ClaudeV1CompletionRouteTestSupport {
     Map<String, Object> context() throws Exception { return successful(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of()); }
     McpSchema.CallToolResult call(String tool, Map<String, Object> arguments) {
         Map<String, Object> request = new LinkedHashMap<>(arguments);
-        request.put("learningSessionId", session); request.put("language", "de");
+        request.put("learningSessionId", session); request.put("language", toolLanguage);
         var specification = adapter.toolSpecifications().stream().filter(spec -> tool.equals(spec.tool().name())).findFirst().orElseThrow();
         return specification.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(tool, request));
     }

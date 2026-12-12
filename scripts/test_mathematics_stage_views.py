@@ -69,6 +69,40 @@ class MathematicsStageViewsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.normalizer = Normalizer()
 
+    def test_table_acquisition_precedes_the_regular_anchor_of_its_j6_task(self):
+        n = self.normalizer
+        table = 'f39c49c7-003b-471a-a33e-6cfea1d7b7b1'
+        task = '54ce7136-5bdd-5d36-b0a5-f9a781bff82a'
+        line = 'f6b13b8e-1ecd-5420-905d-21290aa996a6'
+        self.assertEqual([n.goals[g]['dimensionTags']['phase'] for g in (table, line, task)], ['J5', 'J6', 'J6'])
+        self.assertEqual(n.goals[table]['requires'], ['65365dce-f33f-49d8-9516-42f75883aa86'])
+        self.assertEqual(n.goals[task]['requires'], [table, line])
+        self.assertEqual(n.goals[task]['examData']['coveredGoalIds'], [table])
+
+        def groups(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node['children']
+                    yield from groups(node['children'])
+
+        for state in ('bw', 'hh', 'nw', 'rp', 'sh', 'sl', 'st', 'th'):
+            for profile in (('gk', 'lk') if state in ('rp', 'sh') else ('gk', 'lk', 'seki')):
+                name = f'de-{state}-{profile}.view.json'
+                with self.subTest(view=name):
+                    view = read(VIEW_DIR / name)
+                    siblings = list(groups(view['rootNodes']))
+                    [(destination, i)] = [(children, i) for children in siblings for i, entry in enumerate(children)
+                                          if entry.get('goalId') == table and entry.get('acquisitionPlacement')]
+                    self.assertEqual(destination[i]['projectionRole'], 'prerequisiteOnly')
+                    anchor = destination[i + 1]
+                    self.assertEqual(anchor.get('projectionRole', 'target'), 'target')
+                    self.assertIn(line, n.atoms(anchor['goalId']))
+                    [source] = [children for children in siblings if any(e.get('goalId') == task for e in children)]
+                    self.assertIsNot(source, destination)
+                    source.append(destination.pop(i))
+                    n.place_table_preparation(view)
+                    self.assertEqual(view, read(VIEW_DIR / name))
+
     def test_topic_numbers_are_not_whole_phase_containers(self):
         self.assertTrue(self.normalizer.year_structure(structure('q3', 'Q3: Stochastik', [])))
         self.assertFalse(self.normalizer.year_structure(structure('q3-1', 'Q3.1 Wahrscheinlichkeiten', [])))

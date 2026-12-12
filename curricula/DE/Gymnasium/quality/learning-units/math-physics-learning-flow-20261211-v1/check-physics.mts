@@ -53,6 +53,20 @@ for (const [goal, preparation, present] of [
   assert.equal(index(current, goal).includes(key(preparation)), present, goal + ' needs ' + preparation)
 }
 
+// The measurement draft already changes direction. Neither signed area nor the rate is secured.
+const motion = (physics as SkillLandscape).goals.find(goal => goal.id === id('cd182a3c'))!.examData!
+assert.equal(motion.reviewStatus, 'needs_review')
+assert.deepEqual(motion.coveredGoalIds, [id('ce431132')])
+assert.deepEqual(index(current, 'cd182a3c').map(short).sort(), ['25593605', '80c232f1', 'ae67bcf1', 'ce431132'])
+assert.match(motion.taskContent!, /Hinweg, eine Pause und ein Rückweg/)
+assert.match(motion.taskContent!, /vorzeichenbehaftete Flächen/)
+const segments = [...motion.taskContent!.matchAll(/v=(0|[+−]\d+ m\/s) auf \[(\d+);(\d+)\] s/g)]
+const changes = segments.map(([, speed, start, end]) =>
+  Number(speed.replace('−', '-').split(' ')[0]) * (Number(end) - Number(start)))
+assert.deepEqual(changes, [4, 0, -3])
+assert.equal(changes.reduce((a, b) => a + b, 0), 1)
+assert.equal(changes.reduce((a, b) => a + Math.abs(b), 0), 7)
+
 // A tag alone does not decide whether a task is a target. Inspect the projected units.
 const targets = (file: string) => {
   const view = JSON.parse(readFileSync('curricula/DE/Gymnasium/composition-views/physik/' + file + '.view.json', 'utf8'))

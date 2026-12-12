@@ -12,43 +12,43 @@
 
 ---
 <a id="sec-qal-release-model"></a>
-## 5. Curriculum-Release-Modell-Konformität
+## 5. Konformität des Curriculum-Release-Modells
 
-Der Compiler übersetzt den Mathematik-Authoring-Bestand in ein striktes, entpacktes Release-Modell als Brücke zum Standalone-JSON-Paket ([4](curriculum-package-readiness.de.md#sec-qal-package-readiness)). Dabei sind drei Stände zu unterscheiden: die unveränderlichen historischen `DPK-004`–`DPK-008d`-Nachweise, die separat erhaltenen Verträge 1.0/1.1/1.2 und der derzeit vom JSON-Konformitätswrapper geprüfte, unveröffentlichte gemeinsame 1.3-Kandidat. Modellkonformität ist weder Publikation noch Freigabe der Quellen, Rechte oder menschlichen Erprobung.
+Der Compiler übersetzt den Mathematikkatalog in ein entpacktes Release-Modell. Daraus erstellt der Paketbau ein eigenständiges JSON-Archiv ([4](curriculum-package-readiness.de.md#sec-qal-package-readiness)). Für die englischen Bewertungsschritte der E-Phase braucht der aktuelle Bestand das [Paketformat 1.5](https://github.com/enpasos/skillpilot/blob/main/contracts/curriculum-package/v1.5/README.md). Die früheren Formate bis 1.3 lehnen solche Eingaben ab. Die historischen Nachweise `DPK-004` bis `DPK-008d` bleiben an die damaligen Artefakte gebunden.
 
 <a id="sec-qal-release-inputs"></a>
 ### 5.1. Überblick und vertrauenswürdige Eingaben
 
-Der aktive Wrapper [run_curriculum_release_model_conformance.sh](https://github.com/enpasos/skillpilot/blob/main/scripts/run_curriculum_release_model_conformance.sh) wählt das [1.3-Build-Profil](https://github.com/enpasos/skillpilot/blob/main/contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-release-model-v1.3.profile.json) ausdrücklich. Dessen Zähler am 19. November 2026 sind: eine Landschaft, **1.310 Ziele**, 16 Programmeinheiten, 334 Platzierungen, sechs Kompetenzachsen-Einträge, **100 Views**, zwölf Deckdateien mit 128 Kartenzeilen sowie 940 Ressourcenlinks (864 eingebettete Binär-Assets mit 1.636.716.703 Byte und 76 externe Ressourcen). Das Lernschicht-Inventar nennt zwei Lerneinheiten, neun eigene Platzierungen und drei Deckungsreviews. Dies sind Profilbindungen für den Modellbau, keine Ergebnisse eines neuen realen ZIP- oder Consumer-Laufs.
+[run_curriculum_release_model_conformance.sh](https://github.com/enpasos/skillpilot/blob/main/scripts/run_curriculum_release_model_conformance.sh) wählt das [Build-Profil 1.5](https://github.com/enpasos/skillpilot/blob/main/contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). Am 12. Dezember 2026 verlangt es eine Landschaft mit **1.319 Zielen**, 16 Programmeinheiten, 334 Platzierungen, sechs Kompetenzachsen-Einträgen, **100 Sichten** sowie zwölf Deckdateien mit 140 Kartenzeilen. Zu den 945 Ressourcenlinks gehören 869 eingebettete Dateien mit 1.552.008.591 Byte und 76 externe Ressourcen. Für Lerneinheiten nennt das Profil zwei Einheiten, neun eigene Platzierungen und drei Deckungsprüfungen.
 
-Die vier Eingabeklassen bleiben getrennt:
+Vier Eingaben bestimmen, was der Compiler erzeugt.
 
-1. Das Build-Profil bindet Quellpfade, Ausgabe, Paketidentität, Ressourcen, Relokationen und exakte Zähler.
-2. Das durch Hash gepinnte Ontologie-Profil bindet FWU-Core-Repository, Commit, Datei, IRI und Digest.
-3. Das [semantische Zielarten-Ledger](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) klassifiziert alle 1.310 Ziele ohne Titel-/ID-Heuristiken: 807 `curricularAtomic`, 241 `curricularArea`, 236 `practiceAssessment`, sieben `programStructure`, sechs `memory`, elf `runtimeSupport` und zwei `orientation`.
-4. Die 1.3-Feldsemantik-Registry, das Normalisierungsprofil und die geschlossenen Schemata binden die serialisierten Felder. `field-coverage.json` unterscheidet konkret belegte Instanzfelder von reinen Schemafeldern.
+1. Das Build-Profil bindet Quellpfade, Ausgabe, Paketidentität, Ressourcen, Pfadänderungen und exakte Anzahlen.
+2. Das Ontologie-Profil bindet das FWU-Core-Repository, Commit, Datei, IRI und Prüfsumme.
+3. Das [Register der Zielarten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) ordnet jedem Ziel eine Art zu. Es enthält 812 `curricularAtomic`, 241 `curricularArea`, 240 `practiceAssessment`, sieben `programStructure`, sechs `memory`, elf `runtimeSupport` und zwei `orientation`.
+4. Das Feldregister, das Normalisierungsprofil und die geschlossenen Schemata legen die Felder fest. `field-coverage.json` unterscheidet belegte Felder von Feldern, die nur das Schema vorsieht.
 
 <a id="sec-qal-release-structure"></a>
-### 5.2. Erzeugte Modellstruktur, Digests und Publikationsevidenz
+### 5.2. Erzeugtes Modell, Prüfsummen und Nachweise
 
-Der atomare Staging-Bau schreibt unter `tmp/` unter anderem kanonische Landschaft, Views, Karten, Ressourcenindex, Runtime-Katalog, Dependency-Closure, Migration-Aliase, Quell- und Mappingnachweise sowie Qualitäts- und Build-Berichte. Die 1.3-Lane trägt `learningUnitsV1`, `assessmentMaterialsV1`, die gebundenen Lerneinheitenreviews und die explizite lokale `childOrder.after`-Teilordnung. Die Prüfungsstimuli bleiben bytegenau erhalten; eine transportierte Bildabhängigkeit ist keine pädagogische Voraussetzung und erzeugt kein Lernergebnis.
+Der Compiler baut das Modell in einem temporären Verzeichnis unter `tmp/` und übernimmt es als Ganzes. Es enthält Katalog, Sichten, Karten, Ressourcenindex, Laufzeitkatalog, transitive Abhängigkeiten, Migrationsaliase, Quell- und Zuordnungsnachweise sowie Qualitäts- und Bauberichte. Zu `learningUnitsV1` und `assessmentMaterialsV1` kommt `localizedResourceLinksAndRubricsV1` hinzu. Jeder englische Bewertungsschritt bleibt an seine ID, Reihenfolge und Punktzahl gebunden. Die lokale Teilordnung `childOrder.after`, die Prüfungen der Lerneinheiten und die Bytes der Prüfungsmedien bleiben erhalten.
 
-`semantic-content-index.json` bindet den jeweiligen Modellinhalt pfadneutral. Änderungen an Zielinventar, Aufgaben, Views oder Assets erfordern neue aktuelle Digests und Reviews; alte Hashes werden nicht auf den Kandidaten übertragen. Der Wrapper pinnt für den optionalen Vollpaketbau **1.120 ZIP-Einträge, davon 1.118 Manifest-Dateirecords**, und 864 Binär-Assets. Diese Zähler sind weder die Zielzahl noch die Zahl amtlicher Lehrplananforderungen. Der historische `DPK-007a`-Freeze und die `DPK-008c`/`008d`-OWL-/Reverse-Nachweise bleiben an ihren alten Artefakten gebunden; sie beweisen keinen 1.3-OWL-Roundtrip.
+`semantic-content-index.json` identifiziert den Modellinhalt unabhängig vom lokalen Pfad. Bei Änderungen an Zielen, Aufgaben, Sichten oder Medien prüfen wir die betroffenen Nachweise und binden den neuen Inhalt. Der optionale Paketlauf erwartet **1.131 ZIP-Einträge mit 1.129 Dateieinträgen im Manifest**. Die drei zusätzlichen Schemata beschreiben Landschaft, Ressourcenindex und Laufzeitkatalog in Version 1.5. Ein OWL-Rückimport braucht einen eigenen Nachweis.
 
-Mappings, amtlicher Quellenindex, Quellziel-Verweisindex und Qualitätsevidenz sind eigene Publikationsrollen. `requires` beschreibt Vorbereitung; `examData.coveredGoalIds` und die gebundenen Aufgaben-/Rubrikreviews begründen gesonderte Deckungsansprüche. Ein technischer Modellpass schließt keine offenen Redistributions- oder Quelltextentscheidungen.
+Zuordnungen, amtlicher Quellenindex, Quellzielverweise und Qualitätsnachweise bleiben getrennt. `requires` benennt die Vorbereitung. Ob eine Prüfung ein Ziel abdeckt, ergibt sich aus Aufgabe, Bewertungsraster und `examData.coveredGoalIds`. Quellen- und Rechtefreigaben sowie Erprobung mit Lernenden bleiben gesonderte Schritte.
 
 <a id="sec-qal-release-commands"></a>
-### 5.3. Prüfkommandos und gehosteter PDF-Modus
+### 5.3. Prüfkommandos und PDF-Modus der CI
 
 ```bash
-PROFILE=contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-release-model-v1.3.profile.json
+PROFILE=contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json
 python3 -B scripts/compile_curriculum_release_model.py \
-  --profile "$PROFILE" --output tmp/curriculum-release-model/mathematik-v1.3-a
+  --profile "$PROFILE" --output tmp/curriculum-release-model/mathematik-v1.5-a
 python3 -B scripts/validate_curriculum_release_model.py \
-  --profile "$PROFILE" --release-root tmp/curriculum-release-model/mathematik-v1.3-a
+  --profile "$PROFILE" --release-root tmp/curriculum-release-model/mathematik-v1.5-a
 bash scripts/run_curriculum_release_model_conformance.sh
 ```
 
-Der normale Wrapper validiert Modell, aktuelle Reviewbindungen und zwei bytegleiche Modellbauten; erst `SKILLPILOT_FULL_PACKAGE_CONFORMANCE=true` ergänzt reales ZIP, unabhängige Paketvalidierung, Provisionierung und den hermetischen Consumer. Dabei wird `--contracts-dir contracts/curriculum-package/v1.3` explizit verwendet. Ein Modellbericht ersetzt diese zusätzlichen Laufnachweise nicht.
+Der reguläre Lauf prüft das Modell unabhängig, kontrolliert die Nachweise und vergleicht zwei Modellbauten byteweise. Mit `SKILLPILOT_FULL_PACKAGE_CONFORMANCE=true` prüft er zusätzlich das vollständige ZIP unter `--contracts-dir contracts/curriculum-package/v1.5`, installiert es in einem isolierten Speicher und testet den Betrieb allein aus dem Paket.
 
-Lokale Quell-PDFs werden als reguläre Dateien bytegenau gehasht; Symlinks scheitern. Für gehostete Checkouts ohne ignorierte PDFs erlaubt `SKILLPILOT_SOURCE_PDF_MODE=committed-bindings` nur bei tatsächlich fehlenden Dateien die eingecheckten Byte-/Hashbindungen. Vorhandene geänderte Dateien bleiben ein Fehler.
+Für lokale Quell-PDFs prüft der Lauf Dateityp und Prüfsumme. Symbolische Links sind unzulässig. Auf CI-Systemen ohne die ignorierten PDFs erlaubt `SKILLPILOT_SOURCE_PDF_MODE=committed-bindings` die eingecheckten Längen und Prüfsummen ausschließlich für fehlende Dateien. Eine vorhandene geänderte Datei löst einen Fehler aus.

@@ -2,18 +2,83 @@
 """Evidence for the six phases of the mathematics and physics dossier, from immutable Git objects."""
 
 import hashlib
+import http.client
 import json
 import re
 import subprocess
+import urllib.request
 from collections import Counter
 from graphlib import TopologicalSorter
 
 GYM = "curricula/DE/Gymnasium"
 CHAT = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsChatIntegrationTest"
+REVISION_TEST = "com.skillpilot.backend.connectors.claude.v1.mcp.MathPhysicsAssessmentRevisionIntegrationTest"
 MANIFEST = "backend/backend-assessment-tests.tsv"
 W1 = "scripts/config/w1-scored-payload-successors.json"
 FROZEN = f"{GYM}/quality/learning-units/w1-goal-scoped-reading-20261130-v1/frozen-goal-index.actual.json"
 SHORT_ID = re.compile(r"(?<![a-z0-9])[a-f0-9]{8}(?![a-z0-9])")
+
+
+def public_actions(path):
+    """Only public workflow metadata. Never send local files, branch names or credentials."""
+    url = "https://api.github.com/repos/enpasos/skillpilot/actions/" + path
+    with urllib.request.urlopen(url, timeout=5) as response:
+        return json.load(response)
+
+
+def ci_status(sha, pull=None, read=public_actions):
+    """Match one CI workflow to its Git revision and event. Check jobs even on a green workflow."""
+    event = "push" if pull is None else "pull_request"
+    try:
+        source = "workflows/ci.yml/runs" if pull is None else "runs"
+        listing = read(f"{source}?head_sha={sha}&event={event}&per_page=100")
+        runs = [r for r in listing["workflow_runs"] if r["head_sha"] == sha and r["event"] == event and (
+            r["head_branch"] == "main" if pull is None else
+            any(pr["number"] == pull and pr["base"]["ref"] == "main" for pr in r["pull_requests"])
+        )]
+        # A PR can have a green CI run and a failed independent connector or documentation workflow.
+        # Keep the latest run per workflow. Only CI contributes to the job counts.
+        separate = {}
+        if pull is not None:
+            latest = {}
+            for r in sorted(runs, key=lambda row: int(row["id"])):
+                latest[r["path"]] = r
+            run = latest.pop(".github/workflows/ci.yml", None)
+            separate["additional"] = [
+                {"run": int(r["id"]), "name": r["name"],
+                 "status": "pending" if r["status"] != "completed" else
+                 "failure" if r["conclusion"] in ("failure", "timed_out", "action_required", "startup_failure") else
+                 "success" if r["conclusion"] == "success" else "incomplete"}
+                for r in latest.values()
+            ]
+            if listing.get("total_count", 0) > len(listing["workflow_runs"]):
+                separate["partial"] = True
+        else:
+            run = next(iter(runs), None)
+        if not run:
+            return {"status": "missing", **separate}
+        number = int(run["id"])
+        report = read(f"runs/{number}/jobs?filter=latest&per_page=100")
+        jobs = report["jobs"]
+        if (not jobs or len(jobs) != report["total_count"]
+                or any(job["run_id"] != number or job["head_sha"] != sha for job in jobs)):
+            return {"status": "unavailable", "run": number, **separate}
+        counts = Counter(job["conclusion"] if job["status"] == "completed" else "pending" for job in jobs)
+        failed = sum(counts[k] for k in ("failure", "timed_out", "action_required", "startup_failure"))
+        passed, skipped, pending = counts["success"], counts["skipped"], counts["pending"]
+        other = len(jobs) - passed - skipped - pending - failed
+        if failed or run["conclusion"] == "failure":
+            state = "failure"
+        elif run["status"] != "completed" or pending:
+            state = "pending"
+        elif run["conclusion"] == "success" and passed and not other:
+            state = "success"
+        else:
+            state = "incomplete"
+        return {"status": state, "run": number, "passed": passed, "skipped": skipped,
+                "pending": pending, "failed": failed, "other": other, **separate}
+    except (OSError, http.client.HTTPException, ValueError, TypeError, KeyError):
+        return {"status": "unavailable"}
 
 
 def dossier(text):
@@ -25,14 +90,16 @@ def dossier(text):
             name, module = match.groups()
             subject = "physik" if module.startswith("P") else "mathematik"
             units[subject][name] = module
-    transitions, merges = [], []
+    transitions, merges = {}, {}
     for line in text.splitlines():
         if re.match(r"^\| \d+ \| `", line):
             cells = line.split("|")
             if "→" in cells[2]:
-                transitions.append(SHORT_ID.findall(cells[4]))
+                transitions["C" + cells[1].strip()] = SHORT_ID.findall(cells[4])
             elif "`MA" in cells[2]:
-                merges.append(SHORT_ID.findall(cells[4]))
+                target = SHORT_ID.search(cells[3])
+                for key in SHORT_ID.findall(cells[4]):
+                    merges[key] = target[0] if target else None
     if not all(units.values()) or not transitions or not merges:
         raise ValueError("Das Dossier enthält keine auswertbaren Einheiten oder Übergänge.")
     return {
@@ -41,8 +108,9 @@ def dossier(text):
         "bridges": len(set(re.findall(r"^\| \*\*(B\d+) ·", text, re.M))),
         "process": len({goal for line in text.splitlines() if re.match(r"^- \*\*\d+–\d+\*\*", line)
                         for goal in SHORT_ID.findall(line)}),
-        "transitions": len(transitions), "pairs": [ids for ids in transitions if len(ids) == 2],
-        "merges": len(merges), "candidates": sorted({goal for row in merges for goal in row}),
+        "transitions": len(transitions), "pairs": [ids for ids in transitions.values() if len(ids) == 2],
+        "merges": len(set(merges.values())), "candidates": sorted(merges),
+        "mergesById": merges, "transitionsById": transitions,
     }
 
 
@@ -118,6 +186,65 @@ def check_math(record, goals):
                         for key in ("description", "descriptionEn")))
 
 
+def exam_digest(exam):
+    return hashlib.sha256(json.dumps(exam, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def reviewed_pairs(scope, revision, document, math, physics):
+    """Match actual counterprobes to the proposed pairs. A decision creates no credit or prerequisite."""
+    choices = document("annex-c/decisions.json")
+    results = document("annex-c/transitions.actual.json")
+    reviewed = {}
+    if choices.get("revision") == results.get("revision") == revision:
+        present = {key[:8] for key in physics}
+        for row in choices.get("decisions", []):
+            name = row["id"]
+            trial = results["transitions"].get(name, {})
+            pair = scope["transitionsById"].get(name)
+            if (pair is None or not row.get("summary", "").strip()
+                    or not all(isinstance(trial.get(k), list) for k in ("forward", "reverse"))):
+                continue
+            if pair and (trial.get("trial", {}).get("edits") != [">".join(pair)] or not present.issuperset(pair)):
+                continue
+            if row["decision"] in ("order", "candidate", "reverse", "defer", "local"):
+                reviewed[name] = row["decision"]
+    comparisons = document("annex-d/comparisons.actual.json")
+    retained = set()
+    if comparisons.get("source") == revision and any(
+            row.get("name") == "redirect" and row.get("displaced") for row in comparisons.get("probes", [])):
+        present = {key[:8] for key in math}
+        for row in comparisons["pairs"]:
+            a, b = row["from"], row["to"]
+            if (scope["mergesById"].get(a) == b and a in present and b in present
+                    and row["decision"] == "retain" and row["differingRoles"] > 0):
+                retained.add(a)
+    return {"transitions": len(reviewed), "candidates": list(reviewed.values()).count("candidate"),
+            "retained": len(retained)}
+
+
+def mathematics_changes(document, goals):
+    """Only count each change while the reviewed values still agree with the catalog."""
+    result = set()
+    delta = document("math/catalog-delta.actual.json")
+    goal = goals.get(delta.get("goalId"))
+    if (goal and goal.get("requires") != delta.get("previous", {}).get("requires")
+            and all(goal.get(k) and goal[k] == delta.get("current", {}).get(k)
+                    for k in ("requires", "description", "descriptionEn", "resourceLinks"))):
+        result.add(goal["id"][:8])
+    tasks = document("math/tasks/task-correction.successor.actual.json")
+    rows = {r["goalId"]: r for r in tasks.get("rows", [])}
+    for change in document("math/tasks/catalog-delta.actual.json").get("changes", []):
+        key = change["goalId"]
+        task = goals.get(key, {}).get("examData")
+        row = rows.get(key, {})
+        if (task and change.get("previousExamData") and task != change["previousExamData"]
+                and exam_digest(task) == change["currentExamDataSha256"] == row.get("currentExamDataSha256")
+                and exam_digest(change["previousExamData"]) == row.get("previousExamDataSha256")):
+            result.add(key[:8])
+    return sorted(result)
+
+
+
 def check_physics(raw, path, registry, goals, frozen=None):
     """A changed exam counts only with a matching W1 entry, record and live payload."""
     if not raw:
@@ -131,8 +258,7 @@ def check_physics(raw, path, registry, goals, frozen=None):
         exam = goals.get(goal, {}).get("examData")
         if not exam:
             continue
-        encoded = json.dumps(exam, ensure_ascii=False, separators=(",", ":")).encode()
-        digest = hashlib.sha256(encoded).hexdigest()
+        digest = exam_digest(exam)
         previous = row["previousExamDataSha256"]
         if not re.fullmatch(r"[a-f0-9]{64}", previous) or frozen is not None and frozen.get(goal) != previous:
             continue
@@ -166,6 +292,238 @@ def pathways(pairs, goals):
     return dict(result)
 
 
+def arrow_groups(groups, regions, goals):
+    """Keep the per-map arrow as the counting unit even when it represents multiple pairs."""
+    totals, seen, result = Counter(), set(), []
+    for group in groups:
+        pairs = tuple(sorted({tuple(pair) for pair in group["pairs"]}))
+        if not pairs or pairs in seen:
+            return None
+        seen.add(pairs)
+        examples = []
+        for need, goal in pairs:
+            if need not in goals or need not in goals.get(goal, {}).get("requires", []):
+                return None
+            examples.append([goals[goal]["title"], goals[need]["title"], goal[:8], need[:8]])
+        counts = {key.lower().split("-")[-1]: n for key, n in group["counts"].items()}
+        if not counts or any(k not in regions or type(n) is not int or n <= 0 for k, n in counts.items()):
+            return None
+        totals.update(counts)
+        result.append({"examples": examples, "counts": counts, "total": sum(counts.values())})
+    return result if totals == Counter(regions) else None
+
+
+def board_counts(record, read, views, goals=None):
+    """Report the measured learner maps only for the exact catalog and view inputs."""
+    if not record.get("inputsSha256"):
+        return None
+    files = [f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json"
+             for name in ("MATHEMATIK", "PHYSIK", "CHEMIE")]
+    digest = hashlib.sha256()
+    for path in sorted([*files, *views]):
+        source = read(path)
+        if not source:
+            return None
+        digest.update(path.encode() + b"\0")
+        digest.update(hashlib.sha256(source).digest())
+    if digest.hexdigest() != record["inputsSha256"]:
+        return None
+    regions = {r["jurisdiction"].lower().split("-")[-1]: r["after"]["backflows"] for r in record["regions"]}
+    if sum(regions.values()) != record["after"]["backflows"]:
+        return None
+    counts = {"byRegion": regions, "prior": record["before"]["backflows"], **record["after"]}
+    if "arrowGroups" in record and goals is not None:
+        groups = arrow_groups(record["arrowGroups"], regions, goals)
+        if groups is not None:
+            counts["groups"] = groups
+            removed = record.get("removedIn", [])
+            if removed and len(set(removed)) == len(removed) == counts["prior"] - counts["backflows"]:
+                # One physical placement also affects combinations of its math view with physics.
+                known = {json.loads(read(path))["viewId"] for path in views}
+                single = {name for name in removed if "|" not in name}
+                if (single == {name.split("|")[0] for name in removed}
+                        and all(part in known for name in removed for part in name.split("|"))):
+                    counts["removed"] = {"single": len(single), "combined": len(removed) - len(single)}
+    return counts
+
+
+
+def checked_placements(record, read, views):
+    """Count reordered views, including neither new requirements nor presumed map fixes."""
+    def parents(nodes):
+        for node in nodes:
+            if node.get("id") == row["parentId"]:
+                yield [child.get("goalId") for child in node.get("children", [])]
+            yield from parents(node.get("children", []))
+
+    moved = set()
+    for row in record.get("views", []):
+        path = row["path"]
+        if path not in views or row["previousIndex"] <= row["currentIndex"]:
+            continue
+        data = read(path)
+        if not data or hashlib.sha256(data).hexdigest() != row["currentSha256"]:
+            continue
+        view = json.loads(data)
+        groups = list(parents(view["rootNodes"]))
+        position = row["currentIndex"]
+        if (len(groups) == 1 and view["viewId"] == row["viewId"] and position >= 0
+                and groups[0][position:position+2] == [record["unitsGoalId"], record["massGoalId"]]):
+            moved.add(view["viewId"])
+    return sorted(moved)
+
+
+def registered_tests(read, name):
+    manifest = (read(MANIFEST) or b"").decode()
+    count = re.search(rf"^assessment\t(\d+)\t{re.escape(name)}$", manifest, re.M)
+    return int(count[1]) if count and read(f"backend/src/test/java/{name.replace('.', '/')}.java") else 0
+
+
+def physics_review(plan, read, physics, views):
+    directory = plan.get("physicsReview")
+    if not directory:
+        return {"tasks": [], "placements": [], "tests": 0}
+    frozen = dict(json.loads(read(FROZEN) or b"{}").get("scoredPhysicsPayloads", []))
+    registry = json.loads(read(W1) or b"{}")
+    tasks = set()
+    for folder in filter(None, (directory, plan.get("methods"))):
+        path = f"{folder}/tasks/task-correction.successor.actual.json"
+        tasks.update(check_physics(read(path), path, registry, physics, frozen))
+    placement = json.loads(read(f"{directory}/c2/reference-place-successor.actual.json") or b"{}")
+    return {"tasks": sorted(tasks), "placements": checked_placements(placement, read, views),
+            "tests": registered_tests(read, REVISION_TEST)}
+
+
+def current_boards(plan, read, views, goals):
+    for step in ("tables", "methods", "physicsReview", "phase1"):
+        if plan.get(step):
+            record = json.loads(read(f"{plan[step]}/boards.actual.json") or b"{}")
+            valid = board_counts(record, read, views, goals)
+            if valid is not None:
+                return valid
+    return None
+
+
+def analysis_placements(original, math, proposal):
+    """Keep every goal once and check local order before counting a move within one unit as resolved."""
+    groups = proposal.get("order", {})
+    if not groups or proposal.get("bridges") != ["B3", "B4"]:
+        return None
+    goals = {key[:8]: goal for key, goal in math.items()}
+    placed = {}
+    for unit, ids in groups.items():
+        if not ids or not unit.startswith("MA2.") or unit not in original.values():
+            return None
+        for i, key in enumerate(ids):
+            if key in placed or key not in goals:
+                return None
+            needs = {ref.split(":")[-1][:8] for ref in goals[key].get("requires", [])}
+            if needs.intersection(ids[i:]):
+                return None
+            placed[key] = unit
+    if set(placed) != {key for key, unit in original.items() if unit in groups}:
+        return None
+    return original | placed
+
+
+def method_trial(plan, read, order, math, physics, revised):
+    """Recalculate proposed unit changes independently of the actual course maps."""
+    if not order or not plan.get("methods") or "3791c574" not in revised["tasks"]:
+        return None
+    proposal = json.loads(read(f"{plan['methods']}/plan.json") or b"{}")
+    if proposal.get("dossierCommit") != plan["dossierCommit"] or proposal.get("bridge") != "B10":
+        return None
+    original, *structure = order
+    proposed = original.copy()
+    move = "ac25ffe3"
+    if original.get(move) != "M0.04":
+        return None
+    proposed[move] = "S1.12"
+    units = proposal.get("proposedUnits", [])
+    identifiers = {unit["id"] for unit in units}
+    pairs = [(key, unit["id"]) for unit in units for key in unit["goals"]]
+    if (len(units) != 2 or identifiers != {"M0.04", "S1.12"} or len(dict(pairs)) != len(pairs)
+            or dict(pairs) != {key: unit for key, unit in proposed.items() if unit in identifiers}
+            or not set(dict(pairs)).issubset({key[:8] for key in physics})):
+        return None
+    before = later_requirements(order, physics)
+    after = later_requirements((proposed, *structure), physics)
+    fixed = later_requirements(order, math)
+    trial = {"before": len(fixed) + len(before), "after": len(fixed) + len(after)}
+    analysis = json.loads(read(f"{plan['methods']}/analysis/plan.json") or b"{}")
+    if analysis.get("dossierCommit") == plan["dossierCommit"]:
+        placements = analysis_placements(proposed, math, analysis)
+        if placements:
+            later = later_requirements((placements, *structure), math)
+            trial["analysis"] = {
+                "moves": sum(placements[key] != proposed[key] for key in proposed),
+                "later": {"mathematik": later, "physik": after},
+                "original": {"mathematik": fixed, "physik": before},
+            }
+    return trial
+
+
+def pilot_metrics(plan, raw, math, physics):
+    """Apply the same checks to each source independently, including local drafts."""
+    def document(path):
+        return json.loads(raw(path) or b"{}")
+
+    pilot = plan["pilot"]
+    cases = {}
+    for item in plan["cases"]:
+        key = item["id"]
+        path = f"{pilot}/fall-{key.lower()}.md"
+        cases[key] = exercises((raw(path) or b"").decode(), key)
+    record = document(f"{pilot}/math/mathematik-katalogaenderung.actual.json")
+    successor = f"{pilot}/lc/task-correction.successor.actual.json"
+    frozen = dict(document(FROZEN).get("scoredPhysicsPayloads", []))
+    revisions = check_physics(raw(successor), successor, document(W1), physics, frozen)
+    return {"cases": cases, "chat": registered_tests(raw, CHAT),
+            "math": check_math(record, math), "physics": revisions}
+
+
+def working_review(root, report, order=None):
+    """Show unpublished comparison evidence separately. Never include it in either Git measurement."""
+    plan = report["plan"]
+    if not plan.get("phase1"):
+        return None
+    directory = root / plan["phase1"]
+    if not directory.is_dir():
+        return None
+
+    def document(path):
+        source = directory / path
+        return json.loads(source.read_bytes()) if source.exists() else {}
+
+    def catalog(subject):
+        path = root / GYM / "canonical" / f"DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
+        return {goal["id"]: goal for goal in json.loads(path.read_bytes())["goals"]}
+
+    def raw(path):
+        file = root / path
+        return file.read_bytes() if file.is_file() else None
+
+    math, physics = catalog("MATHEMATIK"), catalog("PHYSIK")
+    review = reviewed_pairs(report["scope"], plan["dossierCommit"], document, math, physics)
+    changes = mathematics_changes(document, math)
+    latest = report.get("preview") or report["main"]
+    views = [path.relative_to(root).as_posix() for subject in ("mathematik", "physik")
+             for path in (root / GYM / "composition-views" / subject).glob("de-*.view.json")]
+    boards = current_boards(plan, raw, views, {**math, **physics})
+    revised = physics_review(plan, raw, physics, views)
+    trial = method_trial(plan, raw, order, math, physics, revised)
+    pilot = pilot_metrics(plan, raw, math, physics)
+    if (review == latest["review"] and changes == latest["mathChanges"] and boards == latest["boards"]
+            and revised == latest["physicsReview"] and trial == latest.get("methodTrial")
+            and all(value == latest[key] for key, value in pilot.items())) or not (
+            sum(review.values()) or changes or any(revised.values()) or boards or pilot["chat"]
+            or pilot["math"] or pilot["physics"] or any(pilot["cases"].values())):
+        return None
+    return {**review, **pilot, "mathChanges": changes, "physicsReview": revised, "boards": boards,
+            "methodTrial": trial}
+
+
+
 def snapshot(plan, scope, order, sha, read, git):
     def raw(path):
         return read(f"{sha}:{path}")
@@ -177,38 +535,34 @@ def snapshot(plan, scope, order, sha, read, git):
         path = f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
         return {goal["id"]: goal for goal in document(path)["goals"]}
 
-    pilot = plan["pilot"]
-    cases = {}
-    for item in plan["cases"]:
-        key = item["id"]
-        path = f"{pilot}/fall-{key.lower()}.md"
-        cases[key] = exercises((raw(path) or b"").decode(), key)
-    manifest = (raw(MANIFEST) or b"").decode()
-    count = re.search(rf"^assessment\t(\d+)\t{re.escape(CHAT)}$", manifest, re.M)
-    chat = int(count[1]) if count and raw(f"backend/src/test/java/{CHAT.replace('.', '/')}.java") else 0
     physics, math = catalog("PHYSIK"), catalog("MATHEMATIK")
-    record = document(f"{pilot}/math/mathematik-katalogaenderung.actual.json")
-    successor = f"{pilot}/lc/task-correction.successor.actual.json"
-    frozen = dict(document(FROZEN).get("scoredPhysicsPayloads", []))
-    revisions = check_physics(raw(successor), successor, document(W1), physics, frozen)
-    views = {}
+    def phase1(path):
+        return document(f"{plan['phase1']}/{path}") if plan.get("phase1") else {}
+
+    views, names = {}, []
     for subject in scope["subjects"]:
         files = git("ls-tree", "-r", "--name-only", sha, "--", f"{GYM}/composition-views/{subject}/")
+        names.extend(name for name in files.decode().splitlines() if name.endswith(".view.json"))
         views[subject] = dict(Counter(re.findall(r"/de-([a-z]{2})-[^/]+\.view\.json$", files.decode(), re.M)))
     later = {"mathematik": later_requirements(order, math), "physik": later_requirements(order, physics)}
+    revised = physics_review(plan, raw, physics, names)
     cited = {row[i] for rows in later.values() for row in rows for i in (1, 3)}
     return {
-        "sha": sha, "cases": cases, "chat": chat, "math": check_math(record, math), "physics": revisions,
+        "sha": sha, **pilot_metrics(plan, raw, math, physics),
+        "review": reviewed_pairs(scope, plan["dossierCommit"], phase1, math, physics),
+        "mathChanges": mathematics_changes(phase1, math),
+        "physicsReview": revised, "methodTrial": method_trial(plan, raw, order, math, physics, revised),
+        "boards": current_boards(plan, raw, names, {**math, **physics}),
         "later": later, "titles": {key[:8]: goal["title"] for subject in (physics, math)
                                    for key, goal in subject.items() if key[:8] in cited},
         "paths": pathways(scope["pairs"], physics),
         "existing": len({key[:8] for key in math} & set(scope["candidates"])), "views": views,
-        "hasReport": bool(raw(f"{pilot}/README.md")),
+        "hasReport": bool(raw(f"{plan['pilot']}/README.md")),
         "hasDelivery": f"pull/{plan['pull']})" in (raw("docs/dev/stage-plan-management-summary.md") or b"").decode(),
     }
 
 
-def learning_flow(config, main, git, objects):
+def learning_flow(config, main, git, objects, worktree=None):
     """Always measure main first. A local remote-tracking ref can supply a separate preview."""
     reader = objects()
     try:
@@ -222,12 +576,20 @@ def learning_flow(config, main, git, objects):
         order = order_index(text.decode())
         baseline = snapshot(config, scope, order, main, reader.read, git)
         result = {"scope": scope, "main": baseline, "preview": None, "plan": config}
+        def finish():
+            if worktree is not None:
+                try:
+                    result["working"] = working_review(worktree, result, order)
+                except (OSError, ValueError, KeyError, TypeError):
+                    result["workingError"] = True  # Preserve remote evidence during local edits.
+            return result
+
         try:
             head = git("rev-parse", "--verify", "--quiet", config["branch"] + "^{commit}").decode().strip()
         except subprocess.CalledProcessError:
-            return result
+            return finish()
         if head == main:
-            return result
+            return finish()
         try:
             git("merge-base", "--is-ancestor", head, main)
         except subprocess.CalledProcessError as error:
@@ -236,6 +598,6 @@ def learning_flow(config, main, git, objects):
             preview = snapshot(config, scope, order, head, reader.read, git)
             if any(value != baseline[key] for key, value in preview.items() if key != "sha"):
                 result["preview"] = preview
-        return result
+        return finish()
     finally:
         reader.close()

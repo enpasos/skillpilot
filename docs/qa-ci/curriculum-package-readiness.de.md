@@ -16,12 +16,12 @@
 
 Dieses Gate beantwortet eine strengere Frage als der klassische Fachexport: Darf ein Artefakt ehrlich das eigenständige Laufzeitprofil `full-standalone-v1` beanspruchen? Reproduzierbare Fachexport-ZIPs bleiben nützliche Übergabe- und Roundtrip-Artefakte, beweisen aber keinen autarken Betrieb aus dem ZIP allein und erhalten daher explizit `not-ready-legacy` (`standaloneProfileReady: false`).
 
-**Vertragsstände:** Der verpflichtende JSON-Modellwrapper wählt derzeit den unveröffentlichten gemeinsamen 1.3-Kandidaten (`full-standalone-v1.3`); dessen Readiness-Policy und Berichtsschema werden ausdrücklich mit `--contracts-dir contracts/curriculum-package/v1.3` ausgewählt. Die folgenden allgemeinen Statusregeln bleiben gleich. Die erhaltene 1.0-Lane und historische DPK-Receipts belegen nur ihre jeweils gebundenen Artefakte, keine neue 1.3-Freigabe.
+**Aktives Paketformat.** Der JSON-Modelllauf prüft den unveröffentlichten Kandidaten `full-standalone-v1.5`. Der Schalter `--contracts-dir contracts/curriculum-package/v1.5` wählt die zugehörigen Freigaberegeln und das Berichtsschema. Die historischen DPK-Nachweise gelten jeweils für ihr ursprüngliches Artefakt.
 
 <a id="sec-qal-readiness-vocabulary"></a>
 ### 4.1. Statusvokabular und Exit-Codes
 
-Die ursprüngliche 1.0-Policy liegt in `contracts/curriculum-package/v1/profiles/full-standalone-v1.readiness-policy.json`; der aktuelle 1.3-Kandidat verwendet die separate Policy unter `contracts/curriculum-package/v1.3/profiles/full-standalone-v1.3.readiness-policy.json`. Der Evaluator validiert seine Ausgabe gegen das jeweils ausgewählte Berichtsschema:
+Die ursprüngliche 1.0-Policy liegt in `contracts/curriculum-package/v1/profiles/full-standalone-v1.readiness-policy.json`. Für den aktuellen Kandidaten gilt `contracts/curriculum-package/v1.5/profiles/full-standalone-v1.5.readiness-policy.json`. Der Evaluator prüft die folgenden Angaben am gewählten Berichtsschema.
 
 | Status / Bedingung | Exit | Semantik |
 | --- | --- | --- |

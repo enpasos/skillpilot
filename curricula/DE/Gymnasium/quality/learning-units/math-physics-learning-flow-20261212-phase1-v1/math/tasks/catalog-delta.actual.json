@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "catalogPath": "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json",
+  "previousCatalogSha256WithoutLearningUnits": "5e8fcdd395ef7814eb38c928d1837dc6af9978ed3f57bf42583d39dd12b39861",
+  "currentCatalogSha256WithoutLearningUnits": "481b4550c8a192c170a08a40fd15e1339282ff2b53339c0e9a8e74280198a712",
+  "changes": [
+    {
+      "goalId": "c87597fd-4d54-5e9a-a3d0-9a2943d8153c",
+      "previousExamData": {
+        "reviewStatus": "released",
+        "coveredGoalIds": [
+          "ab720928-9dbc-53c2-a1f8-865dda92122d",
+          "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+          "fec30a5a-835a-4932-a436-d83549029486"
+        ],
+        "coveredStrands": [
+          "L1",
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "taskContent": "Eine Bakterienkultur wird zu Beginn mit $500$ Bakterien angesetzt. Nach $4$ Stunden sind $980$ Bakterien vorhanden. Die Entwicklung soll mit einer Exponentialfunktion\n$$\nN(t)=N_0\\cdot a^t\n$$\nmodelliert werden.\n\n1. Bestimmen Sie $N_0$ und den Wachstumsfaktor $a$.\n2. Geben Sie die Funktionsgleichung an.\n3. Berechnen Sie, nach wie vielen Stunden die Anzahl $2000$ erstmals überschritten wird.\n4. Bestimmen Sie die Verdopplungszeit und deuten Sie das Ergebnis.",
+        "solutionContent": "1. Anfangsbestand:\n$$\nN_0 = 500.\n$$\nMit $N(4)=980$ folgt\n$$\n500\\cdot a^4 = 980 \\Rightarrow a^4 = 1{,}96 \\Rightarrow a = 1{,}96^{1/4} \\approx 1{,}1832.\n$$\n\n2. Das Modell lautet\n$$\nN(t)=500\\cdot 1{,}1832^t.\n$$\n\n3. Gesucht ist\n$$\n500\\cdot 1{,}1832^t > 2000 \\Rightarrow 1{,}1832^t > 4.\n$$\nDaraus folgt\n$$\nt > \\frac{\\ln 4}{\\ln 1{,}1832} \\approx 8{,}22.\n$$\nDie Anzahl $2000$ wird also nach etwa $8{,}2$ Stunden erstmals überschritten.\n\n4. Verdopplungszeit $T$ aus\n$$\n1{,}1832^T = 2.\n$$\nAlso\n$$\nT = \\frac{\\ln 2}{\\ln 1{,}1832} \\approx 4{,}11.\n$$\nDie Kultur verdoppelt sich also ungefähr alle $4{,}1$ Stunden.",
+        "scoring": {
+          "maxPoints": 20,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "e_exp_1",
+              "points": 5,
+              "description": "Anfangsbestand und Wachstumsfaktor korrekt bestimmt"
+            },
+            {
+              "id": "e_exp_2",
+              "points": 4,
+              "description": "Funktionsgleichung korrekt angegeben"
+            },
+            {
+              "id": "e_exp_3",
+              "points": 6,
+              "description": "Zeitpunkt für das Überschreiten von 2000 korrekt berechnet"
+            },
+            {
+              "id": "e_exp_4",
+              "points": 5,
+              "description": "Verdopplungszeit korrekt bestimmt und passend gedeutet"
+            }
+          ]
+        }
+      },
+      "currentExamDataSha256": "c30dd31fc4601df2e560367ed1c1ea5885ca6b3d97d2c7659453f3a88474098b",
+      "titleEn": "Evaluate exponential models",
+      "descriptionEn": "The learner can independently solve a written assessment on exponential growth and decay and interpret model parameters in context."
+    },
+    {
+      "goalId": "3b1f0646-fd0e-5d9d-b515-a5a45417a005",
+      "previousExamData": {
+        "reviewStatus": "released",
+        "coveredGoalIds": [
+          "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+          "ecd13e54-ab0e-550f-9400-66e13306635d"
+        ],
+        "coveredStrands": [
+          "L1",
+          "L4"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "taskContent": "Die Höhe einer Gondel eines Riesenrads über dem Boden wird durch die Funktion\n$$\nh(t)=12+10\\sin\\left(\\frac{\\pi}{20}(t-5)\\right)\n$$\nbeschrieben. Dabei ist $t$ die Zeit in Sekunden und $h(t)$ die Höhe in Metern.\n\n1. Bestimmen Sie Amplitude, Mittellinie und Periode der Bewegung.\n2. Berechnen Sie die Höhe der Gondel zu Beginn ($t=0$).\n3. Bestimmen Sie einen Zeitpunkt im Intervall $0\\le t\\le 40$, zu dem die Gondel ihre maximale Höhe erreicht.\n4. Untersuchen Sie, in welchem Zeitintervall innerhalb der ersten Umdrehung die Gondel höher als $20\\,$m ist.",
+        "solutionContent": "1. Aus\n$$\nh(t)=12+10\\sin\\left(\\frac{\\pi}{20}(t-5)\\right)\n$$\nliest man ab:\n- Amplitude: $10$\n- Mittellinie: $h=12$\n- Kreisfrequenz: $\\omega = \\frac{\\pi}{20}$\n\nDie Periode ist\n$$\nT = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{\\pi/20} = 40.\n$$\n\n2. Für $t=0$ gilt\n$$\nh(0)=12+10\\sin\\left(-\\frac{\\pi}{4}\\right)=12-5\\sqrt2\\approx 4{,}93.\n$$\n\n3. Das Maximum wird erreicht, wenn der Sinuswert $1$ ist:\n$$\n\\frac{\\pi}{20}(t-5)=\\frac\\pi2 + 2k\\pi.\n$$\nFür $k=0$ folgt\n$$\nt-5=10 \\Rightarrow t=15.\n$$\nDann ist\n$$\nh(15)=22.\n$$\n\n4. Gesucht ist\n$$\n12+10\\sin\\left(\\frac{\\pi}{20}(t-5)\\right) > 20.\n$$\nAlso\n$$\n\\sin\\left(\\frac{\\pi}{20}(t-5)\\right) > 0{,}8.\n$$\nIm ersten Umlauf gilt dafür\n$$\n\\alpha \\in (\\arcsin(0{,}8),\\ \\pi-\\arcsin(0{,}8)).\n$$\nMit $\\arcsin(0{,}8)\\approx 0{,}9273$ ergibt sich\n$$\nt \\in \\left(5+\\frac{20}{\\pi}\\cdot 0{,}9273,\\ 5+\\frac{20}{\\pi}(\\pi-0{,}9273)\\right).\n$$\nNumerisch folgt\n$$\nt \\in (10{,}90,\\ 29{,}10).\n$$\nIn diesem Zeitintervall ist die Gondel höher als $20$ m.",
+        "scoring": {
+          "maxPoints": 20,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "e_trig_1",
+              "points": 5,
+              "description": "Amplitude, Mittellinie und Periode korrekt bestimmt"
+            },
+            {
+              "id": "e_trig_2",
+              "points": 4,
+              "description": "Anfangshöhe korrekt berechnet"
+            },
+            {
+              "id": "e_trig_3",
+              "points": 5,
+              "description": "Zeitpunkt der maximalen Höhe korrekt bestimmt"
+            },
+            {
+              "id": "e_trig_4",
+              "points": 6,
+              "description": "Zeitintervall mit Höhe über 20 m korrekt untersucht"
+            }
+          ]
+        }
+      },
+      "currentExamDataSha256": "cba03ee37303ed7e119220b3888e99078a1a93bcf0f3420638a6af98c3d8d721",
+      "titleEn": "Analyse trigonometric models",
+      "descriptionEn": "The learner can independently solve a written assessment task at the introductory upper secondary level on periodic processes using sine and cosine functions and justify the results."
+    }
+  ]
+}

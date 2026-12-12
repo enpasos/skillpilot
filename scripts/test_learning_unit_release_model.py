@@ -9,10 +9,11 @@ prerequisite-reduction proof is still verified by the real Node verifier against
 the unchanged canonical file, after checking that the injected copy differs from
 it only in learning-unit fields (the proof fingerprints documents without that layer).
 
-The Mathematics release uses package 1.3 to transport the 1.2 landscape
-and the partial orders of its format-1.2 views. We compare complete builds
+The Mathematics release uses package 1.5 to transport learning units,
+English rubric steps and the partial orders of its format-1.2 views. We compare complete builds
 with and without the injected unit, then repeat with its coverage review.
-Older package profiles must reject the current views. Other subjects have
+Older package profiles must reject the localized rubrics. We also check
+the legacy view reader separately because it runs after that guard. Other subjects have
 older views, but there is no trusted legacy standalone build profile for
 any of them. A full older-profile build cannot test layer removal today.
 
@@ -38,12 +39,15 @@ sys.dont_write_bytecode = True
 import compile_curriculum_release_model as compiler  # noqa: E402
 import curriculum_learning_units as lu  # noqa: E402
 import curriculum_package_learning_unit_contracts as contracts  # noqa: E402
+import curriculum_package_v13_contracts as material  # noqa: E402
+import curriculum_package_v15_contracts as language  # noqa: E402
 import prerequisite_reduction_semantic_kind as reduction  # noqa: E402
 import validate_curriculum_release_model as validator  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 CANONICAL = REPO / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
 PROFILES = {
+    "1.5": REPO / "contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json",
     "1.3": REPO / "contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-release-model-v1.3.profile.json",
     "1.0": REPO / "contracts/curriculum-package/v1/profiles/de-gymnasium-mathematik-release-model-v1.profile.json",
     "1.1": REPO / "contracts/curriculum-package/v1.1/profiles/de-gymnasium-mathematik-completion-release-model-v1.profile.json",
@@ -177,15 +181,34 @@ def tree(root: Path) -> dict[str, Path]:
     return {str(path.relative_to(root)): path for path in sorted(root.rglob("*")) if path.is_file()}
 
 
-def require_refused_downgrade(inputs: Inputs, version: str, landscape: dict[str, Any], output: Path) -> None:
+def require_refused_language_loss(inputs: Inputs, version: str, landscape: dict[str, Any], output: Path) -> None:
     try:
         compile_into(inputs, version, landscape, output)
     except compiler.CompilationError as error:
-        if "unsupported composition view format for the selected DPK profile; refusing downgrade to 1.0" not in str(error):
+        if "cannot carry the English fields of links or rubric steps" not in str(error):
             raise
-        print(f"  package {version} refused the current view format", flush=True)
+        print(f"  package {version} refused the current English fields", flush=True)
         return
-    raise AssertionError(f"Package {version} accepted a view that it cannot represent")
+    raise AssertionError(f"Package {version} accepted language fields it cannot represent")
+
+
+def require_refused_view_downgrade(version: str) -> None:
+    profile = json.loads(PROFILES[version].read_bytes())
+    views = profile["compositionViews"]
+    allow_partial_order = language.is_build_profile(profile) or material.is_build_profile(profile)
+    for path in sorted((REPO / views["sourceDirectory"]).glob("*.json")):
+        view = compiler.load_json(path)
+        if view.get("viewFormatVersion") != "1.2":
+            continue
+        try:
+            compiler.compile_composition_view(view, views["locale"], str(path), allow_partial_order=allow_partial_order)
+        except compiler.CompilationError as error:
+            if "unsupported composition view format for the selected DPK profile; refusing downgrade to 1.0" not in str(error):
+                raise
+            print(f"  legacy view reader for {version} refused {path.name}", flush=True)
+            return
+        raise AssertionError(f"Package {version} accepted a view that it cannot represent")
+    raise AssertionError("Expected a current view with partial order")
 
 
 def run(work: Path) -> None:
@@ -200,11 +223,13 @@ def run(work: Path) -> None:
     legacy_profile = json.loads(PROFILES["1.1"].read_bytes())
     legacy_profile["contracts"]["publicationEvidenceProfilePath"] = RETAINED_11_PUBLICATION_PROFILE
     inputs.profile_overrides[PROFILES["1.1"].resolve()] = legacy_profile
-    for legacy_version in ("1.0", "1.1"):
-        require_refused_downgrade(inputs, legacy_version, source, work / f"{legacy_version}-original")
-        require_refused_downgrade(inputs, legacy_version, injected, work / f"{legacy_version}-injected")
+    for legacy_version in ("1.0", "1.1", "1.3"):
+        require_refused_language_loss(inputs, legacy_version, source, work / f"{legacy_version}-original")
+        require_refused_language_loss(inputs, legacy_version, injected, work / f"{legacy_version}-injected")
+        if legacy_version in ("1.0", "1.1"):
+            require_refused_view_downgrade(legacy_version)
 
-    version = "1.3"
+    version = language.RUNTIME_CONTRACT_VERSION
     package_profile = json.loads(PROFILES[version].read_bytes())
     inputs.profile_overrides[PROFILES[version].resolve()] = package_profile
     counts = package_profile["learningUnits"]["expectedCounts"]
@@ -221,32 +246,35 @@ def run(work: Path) -> None:
 
     baseline, with_unit = tree(outputs["baseline"]), tree(outputs["injected"])
     if set(baseline) != set(with_unit):
-        raise AssertionError(f"1.2 file set differs: {sorted(set(baseline) ^ set(with_unit))}")
+        raise AssertionError(f"Learning-unit file set differs: {sorted(set(baseline) ^ set(with_unit))}")
     unexpected = [name for name in baseline if name not in RUNTIME_GENERATED
                   and not filecmp.cmp(baseline[name], with_unit[name], shallow=False)]
     if unexpected:
-        raise AssertionError(f"1.2 build changed content outside the learning-unit layer: {unexpected[:10]}")
+        raise AssertionError(f"Learning-unit build changed content outside the learning-unit layer: {unexpected[:10]}")
     base_landscape = json.loads(baseline["data/canonical/mathematik.landscape.json"].read_bytes())
-    landscape_12 = json.loads(with_unit["data/canonical/mathematik.landscape.json"].read_bytes())
-    if landscape_12["$schema"] != contracts.LANDSCAPE_SCHEMA_ID or landscape_12["landscapeFormatVersion"] != "1.2":
-        raise AssertionError("1.2 landscape does not declare the 1.2 landscape schema")
-    projected = lu.project_out_learning_units(landscape_12)
+    landscape = json.loads(with_unit["data/canonical/mathematik.landscape.json"].read_bytes())
+    if landscape["$schema"] != language.LANDSCAPE_SCHEMA_ID or landscape["landscapeFormatVersion"] != version:
+        raise AssertionError("The language edition does not declare its current landscape schema")
+    projected = lu.project_out_learning_units(landscape)
     if projected != base_landscape:
-        raise AssertionError("1.2 landscape differs from the baseline landscape outside the learning-unit fields")
-    if [unit for unit in landscape_12["programUnits"] if lu.is_learning_unit(unit)] != [UNIT]:
-        raise AssertionError("1.2 landscape lost or changed the learning unit")
+        raise AssertionError("Learning-unit landscape differs from the baseline landscape outside the learning-unit fields")
+    if [unit for unit in landscape["programUnits"] if lu.is_learning_unit(unit)] != [UNIT]:
+        raise AssertionError("Learning-unit landscape lost or changed the learning unit")
     if lu.has_learning_unit_content(base_landscape):
         raise AssertionError("baseline landscape carries learning-unit fields")
-    catalog_12 = json.loads(with_unit["data/runtime/catalog.json"].read_bytes())
+    unit_catalog = json.loads(with_unit["data/runtime/catalog.json"].read_bytes())
     base_catalog = json.loads(baseline["data/runtime/catalog.json"].read_bytes())
-    if (catalog_12["runtimeContractVersion"], catalog_12["catalogVersion"], catalog_12["learningUnitReviews"]) != (
+    required_capabilities = {contracts.CAPABILITY, language.CAPABILITY}
+    if (unit_catalog["runtimeContractVersion"], unit_catalog["catalogVersion"], unit_catalog["learningUnitReviews"]) != (
         version, version, []
-    ) or catalog_12["capabilities"] != base_catalog["capabilities"] or contracts.CAPABILITY not in catalog_12["capabilities"]:
-        raise AssertionError("The current package must carry the 1.2 learning-unit capability")
-    findings = lu.validate_package_learning_units([landscape_12], [])
+    ) or unit_catalog["capabilities"] != base_catalog["capabilities"] or not required_capabilities.issubset(
+        unit_catalog["capabilities"]
+    ):
+        raise AssertionError("The current package must carry both the learning-unit and language-edition capabilities")
+    findings = lu.validate_package_learning_units([landscape], [])
     if findings:
         raise AssertionError(f"Injected unit is not a valid learning unit: {[f.as_dict() for f in findings]}")
-    print("  1.2 build: one learning unit, two own placements, no coverage review; "
+    print("  Learning-unit build: one learning unit, two own placements, no coverage review; "
           "independent validation and package rules pass", flush=True)
 
     # A coverage review belongs to the unit. Its record travels unchanged.
@@ -260,17 +288,17 @@ def run(work: Path) -> None:
     summary = compile_into(inputs, version, reviewed, outputs["reviewed"])
     validate(inputs, version, reviewed, outputs["reviewed"])
     reviewed_tree = tree(outputs["reviewed"])
-    landscape = json.loads(reviewed_tree["data/canonical/mathematik.landscape.json"].read_bytes())
-    if landscape["goals"] != landscape_12["goals"]:
+    reviewed_landscape = json.loads(reviewed_tree["data/canonical/mathematik.landscape.json"].read_bytes())
+    if reviewed_landscape["goals"] != landscape["goals"]:
         raise AssertionError("A unit-level coverage review changed exported goal objects")
-    review = next(unit for unit in landscape["programUnits"] if unit.get("id") == UNIT_ID)["coverageReviews"][0]
+    review = next(unit for unit in reviewed_landscape["programUnits"] if unit.get("id") == UNIT_ID)["coverageReviews"][0]
     artifact = json.loads(reviewed_tree[review["reference"]].read_bytes())
     catalog = json.loads(reviewed_tree["data/runtime/catalog.json"].read_bytes())
     if (artifact["definition"]["content"].encode("utf-8") != REVIEW_RECORD.read_bytes()
             or catalog["learningUnitReviews"] != [{"id": review["reference"], "artifactPath": review["reference"]}]
             or summary["learningUnitCounts"]["coverageReviews"] != 1):
-        raise AssertionError("1.2 build did not ship exactly the unchanged review record")
-    print("  reviewed 1.2 build: review record shipped unchanged, goal objects identical; validation passes", flush=True)
+        raise AssertionError("Learning-unit build did not ship exactly the unchanged review record")
+    print("  reviewed learning-unit build: review record shipped unchanged, goal objects identical; validation passes", flush=True)
 
 
 def main(argv: list[str] | None = None) -> int:

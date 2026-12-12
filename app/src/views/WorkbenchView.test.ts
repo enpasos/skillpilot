@@ -62,6 +62,10 @@ ensure(
 const workbenchSource = readFileSync(new URL('./WorkbenchView.tsx', import.meta.url), 'utf8')
 const devServerSource = readFileSync(new URL('../../vite.config.ts', import.meta.url), 'utf8')
 ensure(
+  devServerSource.includes("PROGRESS_DASHBOARD_SCRIPT_PATH, '--json', '--working-tree'"),
+  'the Workbench must include the same separate local evidence as the standalone dashboard',
+)
+ensure(
   (workbenchSource.match(/path: '\/__progress-dashboard\/',[^}]*serverPage: true/gu) ?? []).length === 2,
   'the Workbench must list the progress dashboard in German and English as a page of the dev server',
 )
