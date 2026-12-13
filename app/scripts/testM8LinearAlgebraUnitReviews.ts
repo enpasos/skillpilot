@@ -55,12 +55,33 @@ try {
   assert.equal(check().didacticReview, 'reviewedWithOpenFeedback')
   assert.equal(check().teaching.profileEvidence?.[0].evidenceLevel, 'E1')
   const exchanges = ['manual','autopilot'].map(mode => ({ mode, assessmentId: 'exam', materialFingerprint: fingerprint, firstScore: 0, retryScore: 2,
-    submittedWork: 'candidate only names the result', feedback: 'show the missing method', retryWork: 'complete calculation', observedNextGoalId: null, nextFrontierGoalIds: [] }))
+    submittedWork: 'candidate only names the result', feedback: 'show the missing method', retryWork: 'complete calculation', observedNextGoalId: null, nextFrontierGoalIds: [],
+    turns: [
+      { learnerMessage: 'start the exam', coachMessages: ['exam ready'], activeGoalId: 'exam', verifiedExamPassCount: 0 },
+      { learnerMessage: 'candidate only names the result', coachMessages: ['show the missing method'], activeGoalId: 'exam', verifiedExamPassCount: 0 },
+      { learnerMessage: 'retry', coachMessages: ['exam ready'], activeGoalId: 'exam', verifiedExamPassCount: 0 },
+      { learnerMessage: 'complete calculation', coachMessages: ['passed'], activeGoalId: null, verifiedExamPassCount: 1 },
+    ] }))
   const exchange = put(cases, 'unit-feedback.json', { unitId: 'unit', contextSha256, observer: 'fixture host', source: 'synthetic test transcript', records: exchanges })
   const review = put(cases, 'unit-feedback-review.json', { unitId: 'unit', exchangeSha256: exchange.sha256, reviewer: 'second fixture reader', authority: 'AI',
     decisions: exchanges.map(e => ({ mode: e.mode, decision: 'supported', scoreRationale: 'method originally absent', individualCorrection: 'specific missed step', nextAction: 'course completion' })) })
   writeCases([{ ...record, feedback: { exchange, review } }])
   assert.equal(check().didacticReview, 'accepted')
+  const inconsistentObservations = [
+    { turn: 1, changes: { coachMessages: ['the recorded feedback was never delivered'] }, error: /delivered coach message/ },
+    { turn: 1, changes: { verifiedExamPassCount: 1 }, error: /pass was recorded before/ },
+    { turn: 3, changes: { verifiedExamPassCount: 0 }, error: /No new receipt/ },
+    { turn: 3, changes: { activeGoalId: 'exam' }, error: /observed active goal/ },
+  ]
+  for (const { turn, changes, error } of inconsistentObservations) {
+    const records = structuredClone(exchanges)
+    Object.assign(records[0].turns[turn], changes)
+    const changed = put(cases, exchange.file, { unitId: 'unit', contextSha256, observer: 'fixture host', source: 'test transcript', records })
+    const changedReview = put(cases, review.file, { unitId: 'unit', exchangeSha256: changed.sha256, reviewer: 'second fixture reader', authority: 'AI',
+      decisions: exchanges.map(e => ({ mode: e.mode, decision: 'supported', scoreRationale: 'method', individualCorrection: 'specific missed step', nextAction: 'completion' })) })
+    writeCases([{ ...record, feedback: { exchange: changed, review: changedReview } }])
+    assert.match(check().learnerFeedback.reason ?? '', error)
+  }
   const inflated = put(cases, exchange.file, { unitId: 'unit', contextSha256, observer: 'fixture host', source: 'synthetic test transcript',
     records: exchanges.map(e => ({ ...e, retryScore: 3 })) })
   const newReview = put(cases, review.file, { unitId: 'unit', exchangeSha256: inflated.sha256, reviewer: 'second fixture reader', authority: 'AI',

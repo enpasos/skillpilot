@@ -160,8 +160,10 @@ function checkUnitWalk(unit: ProjectedCatalogUnit, goals: Map<string, LearningGo
   return { completedAt: trace.completedAt, autoPilot: trace.autoPilot, ancestorOpenings, openingStep: indices.get(opening)! + 1, steps, verifiedCardIds: cards }
 }
 
+interface FeedbackTurn { learnerMessage: string; coachMessages: string[]; activeGoalId: string | null; verifiedExamPassCount: number }
 interface FeedbackRecord { mode: 'manual' | 'autopilot'; assessmentId: string; materialFingerprint: string
-  submittedWork: string; feedback: string; retryWork: string; firstScore: number; retryScore: number; observedNextGoalId: string | null; nextFrontierGoalIds: string[] }
+  submittedWork: string; feedback: string; retryWork: string; firstScore: number; retryScore: number; observedNextGoalId: string | null; nextFrontierGoalIds: string[]
+  turns: FeedbackTurn[] }
 interface FeedbackReview { unitId: string; exchangeSha256: string; reviewer: string; authority: 'AI' | 'human'
   decisions: { mode: string; decision: string; scoreRationale: string; individualCorrection: string; nextAction: string }[] }
 interface HeadlessExchange extends FeedbackRecord {
@@ -170,6 +172,25 @@ interface HeadlessExchange extends FeedbackRecord {
 }
 interface FeedbackFile { unitId: string; contextSha256: string; source: string; observer: string; records: FeedbackRecord[]
   hostHarnessSha256?: string }
+
+function checkFeedbackTurns(exchange: FeedbackRecord) {
+  const { turns, assessmentId } = exchange
+  assert(Array.isArray(turns) && turns.length, 'Missing the observed conversation')
+  const failed = unique(turns.filter(t => t.learnerMessage === exchange.submittedWork), 'observed incomplete submission')
+  const passed = unique(turns.filter(t => t.learnerMessage === exchange.retryWork), 'observed corrected submission')
+  const start = turns.indexOf(failed)
+  const end = turns.indexOf(passed)
+  assert(start > 0 && end > start, 'The recorded attempts lack their entry or are out of order')
+  assert(failed.coachMessages.includes(exchange.feedback), 'Feedback differs from the delivered coach message')
+  const before = turns[start - 1]
+  assert.equal(before.activeGoalId, assessmentId, 'The first submission was outside the active assessment')
+  assert.equal(turns[end - 1].activeGoalId, assessmentId, 'The corrected submission was outside the active assessment')
+  assert(Number.isInteger(before.verifiedExamPassCount) && before.verifiedExamPassCount >= 0, 'Missing initial receipt count')
+  assert(turns.slice(start, end).every(t => t.verifiedExamPassCount === before.verifiedExamPassCount),
+    'A pass was recorded before the corrected work')
+  assert.equal(passed.verifiedExamPassCount, before.verifiedExamPassCount + 1, 'No new receipt on the corrected work')
+  assert.equal(turns.at(-1)!.activeGoalId, exchange.observedNextGoalId, 'The reported continuation differs from the observed active goal')
+}
 
 /** The model host and the published plugin must still correspond to the observed conversations. */
 function checkHeadlessBinding(record: FeedbackFile, courseDir: string, goals: Map<string, LearningGoal>, backendSources?: Record<string, string>) {
@@ -213,7 +234,9 @@ function checkFeedback(file: Case, directory: string, prefix: string, walks: Ret
   assert.equal(record.contextSha256, file.contextSha256, 'Feedback belongs to a different edition')
   assert(record.source?.trim() && record.observer?.trim(), 'Missing source or observer of the exchange')
   sameIds(record.records.map(s => s.mode), ['manual', 'autopilot'], 'Both AutoPilot settings need an observed exchange')
-  if ('hostHarnessSha256' in record || record.records.some(r => 'loadedPlugin' in r)) checkHeadlessBinding(record, courseDir, goals, file.feedback.backendSources)
+  if (file.feedback.backendSources || 'hostHarnessSha256' in record || record.records.some(r => 'loadedPlugin' in r)) {
+    checkHeadlessBinding(record, courseDir, goals, file.feedback.backendSources)
+  }
   for (const exchange of record.records) {
     const walk = unique(walks.filter(w => w.autoPilot === (exchange.mode === 'autopilot')), 'verified walk in feedback mode')
     const graded = unique(walk.steps.filter(s => s.goalId === exchange.assessmentId && s.assessment), 'assessment in the unit walk')
@@ -228,6 +251,7 @@ function checkFeedback(file: Case, directory: string, prefix: string, walks: Ret
     assert(exchange.observedNextGoalId === null ? graded.nextNonCardGoalId === null && !exchange.nextFrontierGoalIds.length
       : exchange.nextFrontierGoalIds.includes(exchange.observedNextGoalId) && exchange.observedNextGoalId !== exchange.assessmentId,
     'Missing continuation from the recorded next frontier')
+    checkFeedbackTurns(exchange)
   }
   return { scope: 'one observed exchange per mode and unit', reference: file.feedback, source: record.source,
     observer: record.observer, reviewer: review.reviewer, authority: review.authority,
