@@ -76,4 +76,21 @@ class SpaControllerTest {
                 .andExpect(forwardedUrl("/index.html"));
     }
 
+    @Test
+    void ideaComicRoutesForwardToSpaIndexWithoutInterceptingStaticPngAssets() throws Exception {
+        for (String path : new String[] {
+                "/comics",
+                "/comics/linear-algebra/u1",
+                "/comics/linear-algebra/u1/row-picture",
+                "/comics/linear-algebra/u1/row-picture/en"
+        }) {
+            mockMvc.perform(get(path))
+                    .andExpect(status().isOk())
+                    .andExpect(forwardedUrl("/index.html"));
+        }
+
+        mockMvc.perform(get("/comics/linear-algebra/u1/u1-01-row-picture.de.png"))
+                .andExpect(status().isNotFound());
+    }
+
 }

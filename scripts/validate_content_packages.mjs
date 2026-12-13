@@ -140,11 +140,26 @@ export function canonicalInventory(root = ROOT) {
   return { goalIds, links }
 }
 
+export function knownCurriculumGoalIds(root = ROOT) {
+  const goalIds = new Set(canonicalInventory(root).goalIds)
+  for (const extraPath of [
+    'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json',
+  ]) {
+    const absolute = path.join(root, extraPath)
+    if (fs.existsSync(absolute)) {
+      for (const goal of JSON.parse(fs.readFileSync(absolute, 'utf8')).goals ?? []) {
+        if (goal?.id) goalIds.add(goal.id)
+      }
+    }
+  }
+  return goalIds
+}
+
 export function loadPackages(root = ROOT) {
   const contentRoot = fs.realpathSync(path.join(root, 'content'))
   const catalog = JSON.parse(fs.readFileSync(path.join(contentRoot, 'catalog.json'), 'utf8'))
   validateCatalog(catalog)
-  const goals = canonicalInventory(root).goalIds
+  const goals = knownCurriculumGoalIds(root)
   const seen = new Set()
   return catalog.packages.map((relative) => {
     const absolute = fs.realpathSync(path.resolve(contentRoot, relative))

@@ -47,6 +47,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
       'Physik-Lernkarte ansehen · 1 Min.',
       'SkillGraph erkunden',
       'Lernzielbuch',
+      'Ideen-Comics',
       'Curriculum-Champion werden',
     ],
     overviewTitle: 'SkillPilot im Überblick',
@@ -78,6 +79,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
       'Watch the physics map tour · 1 min',
       'Explore SkillGraph',
       'Learning goal book',
+      'Idea comics',
       'Become a Curriculum Champion',
     ],
     overviewTitle: 'SkillPilot at a glance',
@@ -120,6 +122,7 @@ const landingPillActionTestIds = [
   'public-landing-action-map-video',
   'public-landing-action-explorer',
   'public-landing-action-goal-book',
+  'public-landing-action-comics',
   'public-landing-action-curriculum-champions',
 ] as const
 
@@ -153,6 +156,7 @@ const routeActions = (language: Language) => ([
   ['skillpilot-overview-format-video', `/presentation/${language}`],
   ['skillpilot-overview-format-whitepaper', `/whitepaper/${language}#whitepaper`],
   ['public-landing-action-goal-book', '/lernzielbuch'],
+  ['public-landing-action-comics', '/comics'],
   ['public-landing-action-curriculum-champions', '/curricula'],
 ] as const)
 
@@ -482,6 +486,7 @@ const assertPillContentAndSizing = async (
         'public-landing-action-map-video',
         'public-landing-action-explorer',
         'public-landing-action-goal-book',
+        'public-landing-action-comics',
         'public-landing-action-curriculum-champions',
       ],
     },
@@ -1621,6 +1626,8 @@ try {
         await assertOerBadge(page, language, 'package-consumer')
         assert.equal(await page.getByTestId('public-landing-action-goal-book').count(), 0,
           `${language}: the original learning-goal-book promotion remains gated in package-consumer mode`)
+        assert.equal(await page.getByTestId('public-landing-action-comics').count(), 0,
+          `${language}: repository idea-comics promotion remains gated in package-consumer mode`)
         assert.equal(await page.getByTestId('public-landing-action-coaching-video').count(), 0,
           `${language}: standalone packages omit the repository-hosted coaching film`)
         assert.equal(await page.getByTestId('public-landing-action-map-video').count(), 0,
