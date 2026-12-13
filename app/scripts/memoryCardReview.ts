@@ -73,6 +73,7 @@ interface Args {
   mode: 'report' | 'check' | 'bootstrap'
   writeFingerprints: boolean
   writeReport: boolean
+  checkReport: boolean
   reportPath?: string
 }
 
@@ -128,6 +129,7 @@ function parseArgs(argv: string[]): Args {
     mode: 'report',
     writeFingerprints: false,
     writeReport: false,
+    checkReport: false,
   }
 
   argv.forEach((arg) => {
@@ -141,6 +143,8 @@ function parseArgs(argv: string[]): Args {
       args.mode = 'bootstrap'
     } else if (arg === '--write-fingerprints') {
       args.writeFingerprints = true
+    } else if (arg === '--check-report') {
+      args.checkReport = true
     } else if (arg === '--write-report') {
       args.writeReport = true
     } else if (arg.startsWith('--report-path=')) {
@@ -1224,12 +1228,11 @@ function main() {
     blockingErrors.forEach((issue) => console.log(`- ${issue}`))
   }
 
-  if (args.writeReport) {
+  if (args.writeReport || args.checkReport) {
     const reportPath = resolveRepoPath(args.reportPath
       ?? config.reportPath
       ?? `docs/qa-ci/status/memory-card-review-${config.reviewId}.md`)
-    mkdirSync(dirname(reportPath), { recursive: true })
-    writeFileSync(reportPath, buildMarkdownReport({
+    const report = buildMarkdownReport({
       config,
       configPath: toRepoPath(args.configPath),
       reviewGoals,
@@ -1242,8 +1245,15 @@ function main() {
       tracedMemoryGoalIds,
       visibilityReport,
       blockingErrors,
-    }), 'utf8')
-    console.log(`\nWrote ${args.reportPath ?? config.reportPath ?? `docs/qa-ci/status/memory-card-review-${config.reviewId}.md`}`)
+    })
+    if (args.checkReport && (!existsSync(reportPath) || readFileSync(reportPath, 'utf8') !== report)) {
+      throw new Error(`Outdated memory-card report: ${toRepoPath(reportPath)}. Run npm run quality:memory-card-review:report:all`)
+    }
+    if (args.writeReport) {
+      mkdirSync(dirname(reportPath), { recursive: true })
+      writeFileSync(reportPath, report, 'utf8')
+      console.log(`\nWrote ${toRepoPath(reportPath)}`)
+    }
   }
 
   if (args.mode === 'check' && blockingErrors.length > 0) {
