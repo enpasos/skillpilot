@@ -14,7 +14,10 @@ import com.skillpilot.backend.repository.MasteryRepository;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.Callable;
@@ -118,37 +121,54 @@ class VerifiedExamPassIntegrationTest {
     }
 
     @Test
-    void linearAlgebraKeepsTheOriginalReceiptWhenAnAssessmentRubricChanges() throws Exception {
-        List<String> historicalEditions;
+    void linearAlgebraKeepsEveryEarlierScoredEditionWhenTheCourseChanges() throws Exception {
+        record HistoricalEdition(String commit, AssessmentMaterialRevision revision, double passMark, double maximum) {}
+        Map<String, List<HistoricalEdition>> histories = new LinkedHashMap<>();
         try (var source = new BufferedReader(new InputStreamReader(Objects.requireNonNull(
-                getClass().getResourceAsStream("/linear-algebra-assessments-604cefa02b.csv")), StandardCharsets.UTF_8))) {
-            historicalEditions = source.lines().skip(1).toList();
+                getClass().getResourceAsStream("/linear-algebra-assessment-editions.csv")), StandardCharsets.UTF_8))) {
+            for (String line : source.lines().skip(1).toList()) {
+                var fields = line.split(",");
+                var revision = new AssessmentMaterialRevision(fields[2], fields[3], fields[4]);
+                histories.computeIfAbsent(fields[1], ignored -> new ArrayList<>()).add(
+                        new HistoricalEdition(fields[0], revision, Double.parseDouble(fields[5]), Double.parseDouble(fields[6])));
+            }
         }
-        assertThat(historicalEditions).hasSize(12);
+        assertThat(histories).hasSize(13);
+        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(14);
         var learner = learners.findById(learnerId).orElseThrow();
-        for (String line : historicalEditions) {
-            var fields = line.split(",");
-            var examId = fields[0];
-            var historical = new AssessmentMaterialRevision(fields[1], fields[2], fields[3]);
-            double priorPassMark = Double.parseDouble(fields[4]);
-            double maximum = Double.parseDouble(fields[5]);
+        for (var entry : histories.entrySet()) {
+            var examId = entry.getKey();
             mastery.saveAndFlush(new Mastery(learner, examId, 1.0));
-            transactions.executeWithoutResult(status ->
-                    passes.record(learnerId, examId, historical, priorPassMark, maximum, priorPassMark));
-            var originalReceipt = passes.findForGoal(learnerId, examId).getFirst();
+            List<VerifiedExamPassResponse> originals = new ArrayList<>();
+            for (var edition : entry.getValue()) {
+                transactions.executeWithoutResult(status -> passes.record(learnerId, examId, edition.revision(),
+                        edition.passMark(), edition.maximum(), edition.passMark()));
+                var stored = passes.findForGoal(learnerId, examId);
+                assertThat(stored).as("%s at %s", examId, edition.commit()).hasSize(originals.size() + 1)
+                        .containsAll(originals);
+                var receipt = stored.stream().filter(pass -> pass.fingerprint().equals(edition.revision().fingerprint()))
+                        .findFirst().orElseThrow();
+                assertThat(receipt.earnedPoints()).isEqualTo(edition.passMark());
+                assertThat(receipt.taskRevision()).isEqualTo(edition.revision().taskRevision());
+                assertThat(receipt.rubricRevision()).isEqualTo(edition.revision().rubricRevision());
+                originals.add(receipt);
+            }
 
             var material = landscapes.getGoalDefinition(examId).getExamData();
             var current = AssessmentMaterialRevision.of(material);
-            assertThat(current.rubricRevision()).isNotEqualTo(historical.rubricRevision());
-            assertThat(current.fingerprint()).isNotEqualTo(historical.fingerprint());
-            assertThat(material.getScoring().getMaxPoints()).isEqualTo(maximum);
-            assertThat(material.getScoring().getPassingPoints()).isEqualTo(priorPassMark);
-            assertThat(passes.findForGoal(learnerId, examId)).containsExactly(originalReceipt);
+            double maximum = material.getScoring().getMaxPoints();
+            double passMark = material.getScoring().getPassingPoints();
+            assertThat(originals).allSatisfy(pass -> {
+                assertThat(pass.fingerprint()).isNotEqualTo(current.fingerprint());
+                assertThat(pass.maxPoints()).isEqualTo(maximum);
+                assertThat(pass.passingPoints()).isEqualTo(passMark);
+            });
+            assertThat(passes.findForGoal(learnerId, examId)).containsExactlyInAnyOrderElementsOf(originals);
 
             transactions.executeWithoutResult(status ->
-                    passes.record(learnerId, examId, current, maximum - 0.5, maximum, priorPassMark));
+                    passes.record(learnerId, examId, current, maximum - 0.5, maximum, passMark));
             var receipts = passes.findForGoal(learnerId, examId);
-            assertThat(receipts).hasSize(2).contains(originalReceipt);
+            assertThat(receipts).hasSize(originals.size() + 1).containsAll(originals);
             assertThat(receipts).filteredOn(pass -> pass.fingerprint().equals(current.fingerprint()))
                     .singleElement().satisfies(pass -> assertThat(pass.earnedPoints()).isEqualTo(maximum - 0.5));
             assertThat(mastery.findById(new MasteryId(learnerId, examId)).orElseThrow().getValue()).isEqualTo(1.0);

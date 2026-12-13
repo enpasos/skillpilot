@@ -1,5 +1,7 @@
 # U3 quality card · Factorization, permutations and transposes
 
+The current edition teaches a row exchange after the first elimination step and gives a fresh permutation to apply from both sides. The regular factorization and permutation papers each require 13/16. The unit contains seven cards and eight understanding goals. [Current learning path, assessment claims and scoring](reviews/understanding/u3-synthesis.md) · [Visual review](reviews/understanding/u3-visuals.md)
+
 > Scoring update · 13 December 2026. The diagonal split alone and the construction of the lower factor now have separate partial-credit trials. Skipping the split leaves at most 12.5 of 16 points, below the pass mark of 13. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
 
 | Question | State on 27 November 2026 |
@@ -12,7 +14,7 @@
 | Have learners tried it? | Not yet. The adult learner trial on Claude is pending. |
 | Can a learner complete it in coach chat? | Not tested for U3. The platform observations of the [U1 quality card](unit-1-quality.md) apply to the course as a whole. A local connector run with U3 is pending. |
 
-## Scoring trials
+## Historical scoring trials
 
 The step ids of each rubric start with the prefix of the goal they assess, so the weight of a goal is the sum of its steps. Every goal of both tasks carries four points.
 
