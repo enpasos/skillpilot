@@ -8,7 +8,7 @@ import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import type { ProjectedCatalogUnit } from '../src/utils/catalogLearningUnits'
 import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
 import { linearAlgebraUnitContext } from './lib/linearAlgebraUnitContext'
-import { checkCodexExamObservation, openAiExamHarnessSources, coachBackendSources, reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
+import { checkCodexExamObservation, checkPreparedExamTurns, openAiExamHarnessSources, coachBackendSources, reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
 
 // A small, isolated edition keeps the regression executable when a real package rightfully stales its evidence.
 const repository = mkdtempSync(join(tmpdir(), 'm8-algebra-units-'))
@@ -253,6 +253,11 @@ try {
   const u1Harness = openAiExamHarnessSources('7306eed2-7efa-5f27-a91f-af2443aa26ca', u1Observer)
   assert(u1Harness.some(path => path.endsWith('OpenAiDeCoachEndToEndIntegrationTest.java')))
   assert(!u1Harness.some(path => path.endsWith('u6b-graph.json')))
+  const prepared = { unitId: u6bId, examId: 'exam', phaseMessages: { present: 'entry', fail: 'first', retry: 'corrected', continue: 'next' } }
+  const caseTurns = Object.entries(prepared.phaseMessages).map(([phase, learnerMessage]) => ({ phase, learnerMessage }))
+  checkPreparedExamTurns(u6bId, 'exam', caseTurns, prepared)
+  assert.throws(() => checkPreparedExamTurns(u6bId, 'another', caseTurns, prepared), /another exam/)
+  assert.throws(() => checkPreparedExamTurns(u6bId, 'exam', caseTurns, { ...prepared, phaseMessages: { ...prepared.phaseMessages, fail: 'different work' } }), /learner turns differ/)
   const verify = (r = codex, archive = codex.archiveSha256) => checkCodexExamObservation(r, nativeExam, next, archive)
   verify()
   assert.throws(() => verify(codex, 'b'.repeat(64)), /verified ZIP/)

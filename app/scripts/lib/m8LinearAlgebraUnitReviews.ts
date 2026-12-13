@@ -277,6 +277,16 @@ export function openAiExamHarnessSources(unitId: string, observer: string) {
     'backend/src/test/resources/openai-codex/u6b-graph.json']
 }
 
+interface PreparedExamCase { unitId: string; examId: string; phaseMessages: Record<string, string> }
+
+/** Bind each delivered synthetic learner turn to the actual case selected by the local runner. */
+export function checkPreparedExamTurns(unitId: string, goalId: string, turns: { phase: string; learnerMessage: string }[], fixture: PreparedExamCase) {
+  assert.equal(unitId, fixture.unitId, 'Prepared case belongs to another unit')
+  assert.equal(goalId, fixture.examId, 'Prepared case belongs to another exam')
+  assert.deepEqual(turns.map(turn => [turn.phase, turn.learnerMessage]),
+    Object.entries(fixture.phaseMessages), 'Observed learner turns differ from the selected prepared exam case')
+}
+
 /** The credential-free exam turns and their independent database reads share one local, authed, model-driven session. */
 export function checkCodexExamObservation(exchange: CodexObservation, goal: LearningGoal, next: LearningGoal, archiveSha256: string) {
   assert(exchange.provider === 'openai' && exchange.runtime === 'codex-cli-loopback-h2', 'Missing the native local OpenAI observation')
@@ -330,6 +340,8 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<
           exchange: reference.exchange, independentReview: reference.review, changedBackendSource: path})
       }
     }
+    const fixture = sourceNames.find(path => path.startsWith('backend/src/test/resources/openai-codex/'))
+    if (fixture) checkPreparedExamTurns(record.unitId, exchange.assessmentId, exchange.turns, JSON.parse(readFileSync(join(repo, fixture), 'utf8')))
     const goal = goals.get(exchange.assessmentId), next = goals.get(exchange.observedNextGoalId ?? '')
     assert(goal?.examData && next, 'Missing the observed OpenAI exam or its real continuation')
     checkCodexExamObservation(exchange, goal, next, archive)

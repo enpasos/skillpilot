@@ -73,6 +73,16 @@ node scripts/openai_dialog_eval.mjs check --zip "$SKILLPILOT_OPENAI_TEST_ZIP"
 
 `manual.json` und `autopilot.json` enthalten die tatsächlich ausgegebenen Nachrichten, aufgerufenen Werkzeugnamen, das nach jeder Nachricht gelesene aktive Ziel und die aus H2 gelesenen Prüfungsbelege. Der vollständige Lauf trägt `completedAt`. Der Revisionsnachweis für die bestandene Aufgabe enthält Punkte, Schwelle sowie Aufgaben-, Raster- und Materialfingerprints. Die vollständigen Quellbindungen stehen in `sourceFiles`. Ein unabhängiger Leser prüft die fachliche Bewertung von Fehlversuch und Wiederholung anhand des Wortlauts und den im Chat erreichten Folgeschritt. Eine Aufnahme mit vorformulierter Wiederholung erlaubt keine Aussage über spontanen Lernerfolg oder andere Einheiten.
 
+Für U6b steht die Graphprüfung als eigener opt-in-Fall bereit. Die erste vorbereitete Abgabe prüft beide vorgegebenen Kantenmengen. Die zweite ergänzt einen eigenen Spannbaum mit einem Nachweis für die Zeilenbasis. Nach demselben Paketbau und der ZIP-Prüfung startet dieser Befehl für jeden AutoPilot-Modus ein eigenes synthetisches H2-Konto.
+
+```bash
+export SKILLPILOT_OPENAI_EXAM_CASE=u6b-graph
+export SKILLPILOT_OPENAI_EXAM_OBSERVATIONS="$(mktemp -d)"
+(cd backend && ./gradlew test --rerun --tests '*.OpenAiCodexCaseIntegrationTest.observeSelectedExam')
+```
+
+Die Fixture unter `backend/src/test/resources/openai-codex/u6b-graph.json` enthält die vier vorbereiteten Lernbeiträge. Gebunden werden die tatsächlich gelesene Fixture, das ausführende Harness, die verwendeten Backend- und Modellquellen und das lokale Paket. Die Rückmeldung kann nach Festsetzung der Note einen korrekten Baum und seinen Beweis offenlegen. Bei der Lesung ist deshalb zu prüfen, welche Schritte vor der vorbereiteten Wiederholung bereits im Chat standen.
+
 ## Zweck und Grenzen
 
 Die 19 Fälle aus der aktuellen `review-cases.json` können zusätzlich zu den
