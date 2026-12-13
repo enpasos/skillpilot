@@ -806,6 +806,13 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
       partial = fit(next, head, body)
       if (!partial.placed) partial = null
     }
+    if (kind === 'children' && !partial) {
+      // Nothing from the next child fits. Move any trailing headings into the continuation.
+      while (low > 0 && head.lastChild instanceof Element && head.lastChild.classList.contains('keep-with-next')) {
+        head.lastChild.remove()
+        low -= 1
+      }
+    }
     if (low === 0 && !partial) {
       head.remove()
       return { placed: false, rest: block }
@@ -924,6 +931,10 @@ const launchUnitBrowser = async (options: GoalBookUnitRenderOptions) => launchGo
 const evaluateInPage = (page: Page, run: () => unknown) => page.evaluate(
   `(() => { const __name = (target) => target; return (${run.toString()})() })()`)
 
+/** Lay out the book flows in a browser page using their measured print geometry. */
+export const paginateGoalBookUnitPage = (page: Page) =>
+  evaluateInPage(page, paginateGoalBookUnitSheets) as Promise<PaginationResult>
+
 const openPaginatedPage = async (browser: Browser, model: GoalBookUnitChaptersModel, html: string,
   options: GoalBookUnitRenderOptions, paginate = true): Promise<{ page: Page; layout: PaginationResult }> => {
   const page = await browser.newPage({ locale: model.book.locale })
@@ -968,7 +979,7 @@ const openPaginatedPage = async (browser: Browser, model: GoalBookUnitChaptersMo
     // The bundler names inner functions with a helper the page does not have; supply it.
     const narrowedBlocks = await evaluateInPage(page, narrowGoalBookUnitBlocks) as PaginationResult['narrowedBlocks']
     if (!paginate) return { page, layout: { flows: [], physicalPageCount: 0, overflows: [], narrowedBlocks } }
-    const layout = { ...await evaluateInPage(page, paginateGoalBookUnitSheets) as PaginationResult, narrowedBlocks }
+    const layout = { ...await paginateGoalBookUnitPage(page), narrowedBlocks }
     if (layout.overflows.length) throw new Error(`Goal-book layout overflows: ${layout.overflows.join('; ')}`)
     if (layout.physicalPageCount > MAX_PHYSICAL_PAGES) throw new Error(`Goal book has ${layout.physicalPageCount} pages; the page slots hold three digits`)
     return { page, layout }
