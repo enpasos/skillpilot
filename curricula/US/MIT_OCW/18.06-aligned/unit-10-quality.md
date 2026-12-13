@@ -1,5 +1,10 @@
 # U10 quality card · Eigenvalues and diagonalization
 
+## Current review · 13 December 2026
+
+Both papers still pass at 17/20. The revised eigenvalue paper compares two pairs with matching individual spectra. The diagonalization paper distinguishes transformed eigenvalues from a concrete matrix power and an explicit recurrence solution. The earlier point allocations and trials below describe the preceding editions. [Current synthesis](reviews/understanding/u10-synthesis.md) · [Current scoring bounds](reviews/understanding/u10-review-b.md)
+
+
 The scalar shift preserves each eigenspace even for a defective matrix. The lesson now uses such a matrix to show why the rule needs no eigenbasis. [Current course review](course-quality.md#what-changed-in-the-course)
 
 > Scoring update · 13 December 2026. Computing a scalar shift and explaining a counterexample to the general sum rule now have separate omission trials. Either complete omission leaves at most 16.5 of 20 points, below the pass mark of 17. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
