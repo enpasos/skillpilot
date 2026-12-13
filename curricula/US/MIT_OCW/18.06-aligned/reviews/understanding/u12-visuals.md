@@ -1,6 +1,6 @@
 # U12 figures and assessments in the German and English goal books
 
-Both editions were produced from `7f4662a18d63ddcb1f15d5023abaa1912de0a6a1` with the native publishing registry. Their U12 material fingerprint is `sha256:2ef808dedbd705ab8a07ca5ebfbb4fa223d92c3b92fe191edef7ce81f2da3848`. The German book has 319 physical pages, the English book 296. Each contains 150 published learning goals and assessments. The native publication verifier checked book models, original sources, fonts, publication manifests, outlines and link destinations.
+Both editions were produced from `438723f8c1a2ec203dd0885ede7707f722b704a6` with the native publishing registry. Their U12 material fingerprint is `sha256:e8a777c01550e250c284c66c11c9752831f50e4f6ff0470f66479290639723da`. The German book has 319 physical pages, the English book 296. Each contains 150 published learning goals and assessments. The native publication verifier checked book models, original sources, fonts, publication manifests, outlines and link destinations.
 
 | Learning goal | Figure page DE / EN | Observation from the figure and localized alternative |
 |---|---:|---|
@@ -27,8 +27,8 @@ The earlier printed books used `b380ef4a18e843f18f488a45c581bacc4996b722`. The s
 
 | Edition | Updated lessons | Updated alternatives | Added profile summaries | Updated assessment texts | Inspected PDF SHA-256 | Native model digest |
 |---|---:|---:|---:|---:|---|---|
-| DE | 5 | 3 | 5 | 2 | `sha256:f13b7bc293d3929662b1084dc812031bb33eabf175e172a5769dadf798704320` | `sha256:3171bec08e82d42c10275a5c2a8cf21f5761a03fd3f578101610f1886102fe57` |
-| EN | 5 | 3 | 5 | 2 | `sha256:b21ae85e462f85e26c810a385b6da58c33daec6a99d4b3cd4500815465899614` | `sha256:023ffde8eb1f21b62d67f7fec04f8a4ca51caa85ced8703abe44f3df3179896b` |
+| DE | 5 | 3 | 5 | 2 | `sha256:ad8a87e846bfc87a675e79972d590096de9ea80f51ce5c6d3c96ac2608ad8cac` | `sha256:f397e2c3363cca65d2b768c36699b59b8487392e63c89e1851d24f87b218296e` |
+| EN | 5 | 3 | 5 | 2 | `sha256:3f1fe3c6c2a27238795da5d4777cd869919ff7ea42f587c060e3a7a25b6394c6` | `sha256:6df4e78ba87b3e87800e61707e9ac817aabc7726185e0ac71ad58729cf3f160b` |
 
 ## Physical pagination and assessment notation
 
@@ -36,4 +36,4 @@ In the German symmetric-matrix paper on pp. 258–259, the parameter question ab
 
 At 72 dpi the German symmetry pages leave lower blank bands of 16 and 524 points from the last body ink to the 810-point footer. The positive-definite pages leave 27 and 501 points. The English distances are 20 and 591 points for the first paper, then 20 and 588 points for the second. Each page is about 842 points tall.
 
-The full-course content fingerprint of the two publications is `sha256:f9eacea9b76761bb72c6ab58a8b64a45351599422a84ee051b83b8550c611bf7`.
+The full-course content fingerprint of these final books is `sha256:d4c48c8a9fe34661061e6ba5719f60c920435b408233e4274c6e52afabe222eb`. The earlier print run used `7f4662a18d63ddcb1f15d5023abaa1912de0a6a1`. The later revision clarified how work on the given matrix E earns partial credit in the second paper. The question and synthetic learner responses are unchanged. Both books were rerendered from the revised catalog and verified against their own manifests. A comparison of all 32 U12 goal and assessment page bodies across both languages matched every rendered pixel at 72 dpi above the page footer. The footer identifies the new edition. Covered-goal destinations and the positions of all eight assessment pages were checked independently in the new PDFs.

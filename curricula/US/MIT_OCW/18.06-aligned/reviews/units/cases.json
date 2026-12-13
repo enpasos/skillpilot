@@ -3844,6 +3844,333 @@
           "sha256": "sha256:3636af2fe1517526ec060c5596595299de29dc7eb91ada425589e63cf8364c0d"
         }
       }
+    },
+    {
+      "unitId": "b2960393-9679-56e7-8803-3d3056010a51",
+      "entryAndOutcome": "Five understanding goals connect orthogonality of symmetric eigenspaces with reconstruction by projectors, eigenvalue counts from pivots, positive definiteness and the principal axes of a conic. Both papers require computations in the supplied coordinates and allow equivalent mathematical arguments.",
+      "coreAndExtensions": "Both assessments, all five understanding goals and the unit deck belong to this standalone offering. Each paper has its own pass mark. The worked comparisons and the omission bounds distinguish what a pass requires from optional solution methods and individually scored extensions.",
+      "actions": [
+        {
+          "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+          "firstUse": {
+            "28654f60-be3f-51e6-aeec-0d35aa63bb07": "Express the two-dimensional characteristic equation through trace and determinant to derive the discriminant and determine when its repeated-root case occurs."
+          },
+          "action": "Determine the possible eigenvalue gap of a parameter-dependent symmetric matrix. Establish orthogonality across distinct eigenvalues, then choose a complete orthonormal basis when a measured eigenspace is repeated."
+        },
+        {
+          "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+          "firstUse": {
+            "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Choose perpendicular eigenvectors in different eigenspaces and an orthogonal basis inside a repeated eigenspace.",
+            "c5edbcd4-7568-569a-9981-682d356c0f13": "Match the eigenvalues with the eigenvector columns to factor the actual map in those coordinates.",
+            "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Normalize the columns so the change of coordinates has inverse equal to its transpose. Use the resulting outer products as orthogonal projectors."
+          },
+          "action": "Obtain the concrete operator as a weighted sum of orthogonal eigenspace projectors. Check the result on a basis and distinguish a projector from its eigenvalue-weighted summand."
+        },
+        {
+          "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+          "firstUse": {
+            "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9": "Use reality of the eigenvalues when sorting them above and below each threshold, and the two-dimensional root identities to resolve an indefinite block.",
+            "c2fc0019-59a7-5882-872b-7ecb5c5ee124": "Read the signs of the eigenvalues of A minus cI relative to zero as positions of the original eigenvalues relative to c."
+          },
+          "action": "Count eigenvalues in an open interval using the signs of the pivots at its endpoints. When an initial pivot vanishes, determine the inertia by a justified alternative at the given threshold."
+        },
+        {
+          "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+          "firstUse": {
+            "4603a52f-da4a-5b04-8282-0131cc1ee23c": "Interpret each pivot coefficient in the completed square and distinguish positive, zero and negative directions. Use a valid nonsingular elimination or a direct energy check at the boundary."
+          },
+          "action": "Use completed squares or a Gram representation to classify strict positivity, identify all zero-energy directions at the boundary, and decide whether an additional measurement removes the kernel."
+        },
+        {
+          "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+          "firstUse": {
+            "567c2eec-eb0e-5824-ac06-7fe3a681994f": "Identify when all coefficients in the energy are strictly positive. A zero or negative coefficient changes the kind of level set.",
+            "68878913-a88e-5ff2-84ff-290d47629067": "Change to orthonormal eigenvectors and reconstruct the concrete symmetric matrix as a weighted sum of their projectors. Take account of normalization when reporting axis tips in the original coordinates."
+          },
+          "action": "Recover an energy matrix from geometric data, determine normalized axes and their lengths, and read a change from ellipse to parallel lines and hyperbola under a spectral shift."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
+          "firstUse": {
+            "68878913-a88e-5ff2-84ff-290d47629067": "Item 2 constructs the two normalized eigendirections of S, resolves the operator into weighted projections and uses them in the inverse and reverse operator problems. The preceding symmetry work in item 1 supplies the orthogonality reasoning.",
+            "4603a52f-da4a-5b04-8282-0131cc1ee23c": "Item 3 compares both actual symmetric eliminations at thresholds zero and two, accounts for the endpoints and tests the scope of the inertia rule with a nonsymmetric example."
+          },
+          "omissions": [
+            {
+              "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+              "performance": "Does not give both general proofs for real roots and perpendicular distinct eigendirections, or never justifies the freedom of orthonormal basis at the double root. The isolated calculations may be correct.",
+              "withheldSteps": [
+                "sym-perp"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "sym-perp": 0.5
+              }
+            },
+            {
+              "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+              "performance": "Omits both general proofs and the concrete double-eigenspace basis problem; the joint argument is blank.",
+              "withheldSteps": [
+                "sym-real",
+                "sym-perp",
+                "sym-repeat"
+              ],
+              "ceiling": 10.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
+              "performance": "Omits the specific orthogonal basis for the repeated eigenspace in three dimensions while the two-dimensional general proof and other work are complete.",
+              "withheldSteps": [
+                "sym-repeat"
+              ],
+              "ceiling": 14.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+              "performance": "Does not establish the concrete orthonormal eigenbasis and its verifiable two-projector decomposition of the given S. A factor guess or isolated partial data receive limited credit.",
+              "withheldSteps": [
+                "spec-pieces"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "spec-pieces": 0.5
+              }
+            },
+            {
+              "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
+              "performance": "Completes the forward decomposition but skips the inverse and the independent reverse construction.",
+              "withheldSteps": [
+                "spec-inverse",
+                "spec-build"
+              ],
+              "ceiling": 14.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+              "performance": "No paired data-based pivot counts from the original and shifted matrix or no valid connection between those counts and the open interval.",
+              "withheldSteps": [
+                "piv-between"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "piv-between": 0.25
+              }
+            },
+            {
+              "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+              "performance": "Omission of both concrete pivot calculations and their interval interpretation, with the separate parameter and nonsymmetric counterexample correct.",
+              "withheldSteps": [
+                "piv-count",
+                "piv-shift",
+                "piv-between"
+              ],
+              "ceiling": 10.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
+              "performance": "Omits the parameter and nonsymmetric counterexample after correctly deriving the two threshold counts.",
+              "withheldSteps": [
+                "piv-backward",
+                "piv-counter"
+              ],
+              "ceiling": 14.25,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Either signs or order of normalized eigenvectors may change when the diagonal matches. A full real-root proof can use the discriminant or a completed square. For the double three-dimensional eigenvalue accept any two perpendicular nonzero vectors spanning the given normal plane. Rank-one outer products or basis-wise identities determine both projectors and their multiplication laws. Consecutive principal-minor ratios may supply the pivots, and different nonsymmetric counterexamples are valid when the two pivots and both real negative roots are actually verified.",
+          "alternativeCriteria": [
+            "sym-real",
+            "sym-perp",
+            "sym-third",
+            "sym-repeat",
+            "spec-derive",
+            "spec-pieces",
+            "spec-build",
+            "piv-count",
+            "piv-between",
+            "piv-counter"
+          ],
+          "minorError": "A single sign slip in a projector entry or shifted pivot costs at most 0.5 points overall if the intended mathematical work remains visible. Reuse an own pivot count or normalization in dependent answers. Sign reversal of an entire eigenvector or simultaneous permutation of eigenpairs is exactly correct.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
+          "firstUse": {
+            "3a806116-f7ac-5dee-943b-7588ba9d3b59": "Item 3 derives axes and lengths from a given positive quadratic form, checks its endpoint and reconstructs another symmetric operator from specified geometric data. Its positive-definiteness prerequisite is applied directly to square decompositions, boundary kernels and sums of Gram forms in items 1–2."
+          },
+          "omissions": [
+            {
+              "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+              "performance": "No concrete pivot-weighted square decomposition for K2, or no substantiated distinction between its zero set and the boundary kernel. Separate calculations can be fully credited.",
+              "withheldSteps": [
+                "pd-three"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "pd-three": 0.25
+              }
+            },
+            {
+              "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+              "performance": "Leaves the concrete square decomposition, its minimum proof and the explicit boundary kernel vector blank, while separately proving nonnegativity at the boundary.",
+              "withheldSteps": [
+                "pd-three",
+                "pd-energy",
+                "pd-border-pair"
+              ],
+              "ceiling": 15.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+              "performance": "Only a generic sum-of-squared-norms argument, with no substantiated trivial intersection for the actual matrices.",
+              "withheldSteps": [
+                "build-two"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "build-two": 0.25
+              }
+            },
+            {
+              "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+              "performance": "Omits the numeric Gram matrix and its full-column-rank check, the shift on the singular Gram and the proof for the sum of the two singular Grams.",
+              "withheldSteps": [
+                "build-ata",
+                "build-shift",
+                "build-two"
+              ],
+              "ceiling": 15.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
+              "performance": "Omits the separate negative witness and indefinite plane matrix, as well as the shifted inverse condition.",
+              "withheldSteps": [
+                "pd-fails",
+                "pd-negative",
+                "build-inverse"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+              "performance": "Computes eigenvalues of the actual E or checks one axis, without a complete justified correspondence for both directions and lengths. Accept this concrete work anywhere in the submission.",
+              "withheldSteps": [
+                "ell-axes"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "ell-axes": 0.5
+              }
+            },
+            {
+              "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+              "performance": "Leaves the entire direct E example blank, including the two eigenaxes and lengths, endpoint check and rescaling. All inverse, circle, indefinite and general questions can still be correct. The abstract length formula without an application to E gets no ell-axes credit.",
+              "withheldSteps": [
+                "ell-axes",
+                "ell-ends",
+                "ell-scale"
+              ],
+              "ceiling": 15.25,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+              "performance": "Only a general reconstruction formula, reciprocals alone or one axis action, without the concrete operator determined from both prescribed semiaxes.",
+              "withheldSteps": [
+                "ell-backward"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "ell-backward": 0.25
+              }
+            },
+            {
+              "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+              "performance": "Omission of the checked endpoint and the second contour after the actual axes and lengths are derived.",
+              "withheldSteps": [
+                "ell-ends",
+                "ell-scale"
+              ],
+              "ceiling": 19.0,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
+              "performance": "Omits the sample nonintersecting line, circle characterization and general argument relating eigencoordinates to the axes.",
+              "withheldSteps": [
+                "ell-hyperbola",
+                "ell-circle",
+                "ell-reason"
+              ],
+              "ceiling": 19.0,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Accept a common symbolic completion of squares followed by specialization. The boundary kernel comparison can also be proved directly by the shifted matrix equations. For the Gram sum, testing C on a generator of the exceptional kernel or proving full column rank of the stacked matrix suffices. The rank-one identity E=4I+vvᵀ with v=(1,5) derives the axis lengths directly. A concrete projector expression, full orthogonal factorization, or both basis actions solved for the operator reconstruct F. Any verified nonpositive direction is valid for H, and a circle admits every orthonormal axis pair.",
+          "alternativeCriteria": [
+            "pd-three",
+            "pd-energy",
+            "build-two",
+            "ell-axes",
+            "ell-ends",
+            "ell-backward",
+            "ell-hyperbola",
+            "ell-reason"
+          ],
+          "minorError": "An isolated arithmetic mistake in a square coefficient, endpoint substitution or matrix entry costs at most 0.5 points overall with the underlying construction visible. Propagate the learner’s eigenvalue into their semiaxis calculation without another deduction. Rescaled directions and a different ordering are equivalent if the lengths remain matched.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:e8a777c01550e250c284c66c11c9752831f50e4f6ff0470f66479290639723da",
+      "readings": {
+        "readerA": {
+          "file": "u12-review-a.md",
+          "sha256": "sha256:08fed1740da11743140d6767b99c24e3a0119a33c6caddd6ce414a1dfb23078c"
+        },
+        "readerB": {
+          "file": "u12-review-b.md",
+          "sha256": "sha256:0807ccf627f513d9aeaf3fb35ca607f6a68186a576a2973af03dd5537e819901"
+        },
+        "synthesis": {
+          "file": "u12-synthesis.md",
+          "sha256": "sha256:4ca3b687b871abfbd23b77fdf7da34370b0ef5fcb15444108aa6cbbdafd8dd21"
+        },
+        "visuals": {
+          "file": "u12-visuals.md",
+          "sha256": "sha256:628b949d71ee1505a60b54af41880bcbfb944fefb70d72a349082c6120c51661"
+        },
+        "profiles": {
+          "file": "u12.jsonl",
+          "sha256": "sha256:8fd2725f788112e718d50b329b18f4fbc7a1daa5d67d5074dc73c2b9b00776f0"
+        }
+      },
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "u12-feedback.json",
+          "sha256": "sha256:291758a8156268f9bfa6700e919d48130de34881d00d17c7f39bb4a4d9d50d28"
+        },
+        "review": {
+          "file": "u12-feedback-review.json",
+          "sha256": "sha256:68cb0df0f088d72719546b1fa3503cae532ec208a3640d756ffae1d9057695d8"
+        }
+      }
     }
   ]
 }
