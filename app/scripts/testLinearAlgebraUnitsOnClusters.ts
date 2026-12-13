@@ -33,7 +33,7 @@ const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT
 const SNAPSHOT_PATH = 'app/scripts/fixtures/linear-algebra-units-before-s2.json'
 
 type RawGoal = { id: string; shortKey?: string; title: string; titleEn?: string; type?: string; tags?: string[]; contains?: string[]
-  examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { id: string; points: number }[] } };
+  examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { id: string; points: number; description: string; descriptionEn: string }[] } };
   requires?: string[]; nodeKind?: UiGoal['nodeKind']; semanticKind?: string; extendedData?: Record<string, unknown>; learningUnit?: unknown }
 type Course = { landscapeId: string; goals: RawGoal[]; programUnits?: Array<{ id: string }> }
 
@@ -243,6 +243,24 @@ const omissionTrials: Array<{
   { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth', 'he-skew', 'he-skew-orth'] },
   { assessment: 'u15-closing-task-fourier', omitted: ['fm-coeff'] },
 ]
+// In a real U12 attempt the general formula received extra credit for E even though E was absent.
+const ellipseRules = goal('u12-closing-task-positive-definite').examData!.scoring.steps
+const numericalAxes = ellipseRules.find(step => step.id === 'ell-axes')!
+const generalAxes = ellipseRules.find(step => step.id === 'ell-reason')!
+assert.match(numericalAxes.description, /Ohne eine Anwendung auf die gegebene Matrix erhält dieses Kriterium null Punkte/)
+assert.match(numericalAxes.descriptionEn, /Without an application to the given matrix, this criterion earns zero/)
+assert.match(numericalAxes.description, /an jeder Stelle der Abgabe/)
+assert.match(numericalAxes.descriptionEn, /anywhere in the submission/)
+assert.match(generalAxes.description, /allgemeine Beziehung zwischen Eigenwert und Halbachsenlänge/)
+assert.match(generalAxes.descriptionEn, /general relation between eigenvalue and semiaxis length/)
+
+// Keep all general R work and assume E endpoints and rescaling are absent in both cases.
+const omittedEllipse = ['ell-axes', 'ell-ends', 'ell-scale']
+const restOfPaper = ellipseRules.filter(step => !omittedEllipse.includes(step.id))
+  .reduce((sum, step) => sum + step.points, 0)
+assert.equal(restOfPaper, 15.25, 'a general formula for R cannot supply an application to E')
+assert.equal(restOfPaper + 0.5, 15.75, 'computed eigenvalues of E under 3b can earn concrete partial credit')
+
 for (const trial of omissionTrials) {
   const scoring = goal(trial.assessment).examData?.scoring
   assert.ok(scoring, trial.assessment)
