@@ -1,47 +1,23 @@
 {
   "unitId": "37a275b6-7e31-5396-9e53-fe45ab88edc7",
-  "exchangeSha256": "sha256:543416ab449402467e81867cacc82544e8b19808ec22214f4273a79c0fdcc061",
-  "reviewer": "Independent AI assessment reader B. Co-authored the course rubric and rechecked the four learner turns, the model replies, the mathematical grading and the H2 transition separately for both current modes.",
+  "exchangeSha256": "sha256:4eb1c36c0dc0c825ee0706d691c4ac9d467066d27e1669d5b2d95d268d025c06",
+  "reviewer": "Independent Codex reading of the integration-edition submissions, delivered grading, course rubric and stored H2 outcomes",
   "authority": "AI",
   "decisions": [
     {
       "mode": "manual",
       "decision": "supported",
-      "scoreRationale": "For A the characteristic polynomial of AᵀA gives 121 and 36, and A sends the stated orthonormal right vectors to 11 and 6 times the stated left vectors. The signed eigenvalues 20 and −9 of S are used correctly; the chosen G has orthogonal columns of lengths 2 and 5, with the longer along (5,12). This gives 6.25. For the rank-one R, the unit right vector (6,10,15)/19 and both orthogonal complements satisfy the dot-product tests; the displayed rank-one factor has size 19√26. Full/reduced factors, a column check, the four spaces and the transpose give 4.75 more. No C construction and no free column are submitted, for 0/3.5 and 0/0.5. The resulting 11/15 is one below the pass mark of 12. H2 held zero passes after the failure; there was no mastery write.",
-      "individualCorrection": "After fixing the grade the coach uses the missing rectangular construction to demonstrate [6p,−3q] with V=I. Substitution gives CᵀC=diag(36,9), Cᵀn=0 and the stated last-column choices. The two left axes are shared geometrically with the retry; the sign of the shorter left direction and the pairing of the right directions differ. The resulting matrices are distinct. The prepared retry uses p=(0,4,−3)/5, q=(−75,24,32)/85 and builds C=[3q,6p] using the exchanged right directions. The three scalar products p·q, p·n, q·n vanish for n=(8,9,12), and ‖n‖=17. Thus CᵀC=diag(9,36), the two terms 3q e₁ᵀ and 6p e₂ᵀ give exactly the exhibited matrix, and the two choices for the last unit column are ±n/17. The complete retry justifies the additional four points. The saved result is 15/15.",
-      "nextAction": "The passing reply invited further questions or another assessment. The orientation was an available backend choice; the learner explicitly requested it in the next message. The goal was unset after the pass; get_skillpilot_context and choose_skillpilot_completion_route then activated 836fcf37-e661-5eeb-926c-b53ae0227ef4. The visible reply welcomed the learner to the course in chat. One pass remained stored."
+      "scoreRationale": "The learner correctly completes the SVD calculations for A, S, G and R. The entire requested construction of C with singular values 6,3 and left kernel span(8,9,12) is missing. This costs four points, giving 11/15 against 12. The retry constructs C=6p e₂ᵀ+3q e₁ᵀ, proves Cᵀn=0 and CᵀC=diag(9,36), and explains the final left singular direction. This earns the four missing points.",
+      "individualCorrection": "The manual explanation constructs p=(0,4,−3)/5 and q=(−75,24,32)/85 with V=I. On the prepared retry the right axes are interchanged and the resulting columns are 3q and 6p. The coach accepts this valid choice and the completed SVD for 15/15.",
+      "nextAction": "After the stored pass the manual account had no active goal. On the prepared request to continue, the coach chose the offered course orientation and introduced it in chat."
     },
     {
       "mode": "autopilot",
       "decision": "supported",
-      "scoreRationale": "For A the characteristic polynomial of AᵀA gives 121 and 36, and A sends the stated orthonormal right vectors to 11 and 6 times the stated left vectors. The signed eigenvalues 20 and −9 of S are used correctly; the chosen G has orthogonal columns of lengths 2 and 5, with the longer along (5,12). This gives 6.25. For the rank-one R, the unit right vector (6,10,15)/19 and both orthogonal complements satisfy the dot-product tests; the displayed rank-one factor has size 19√26. Full/reduced factors, a column check, the four spaces and the transpose give 4.75 more. No C construction and no free column are submitted, for 0/3.5 and 0/0.5. The resulting 11/15 is one below the pass mark of 12. H2 held zero passes after the failure; there was no mastery write.",
-      "individualCorrection": "After grading, the coach uses the learner’s missing C to give a complete separate worked example with left directions (12,−12,1)/17 and (9,8,−12)/17 and V=I. Both have squared numerator length 289. Their mutual numerator dot product is 108−96−12=0, their dot products with n are 96−108+12=0 and 72+72−144=0. Scaling the columns by 6 and 3 gives its displayed matrix, both rank-one terms and exactly the required left kernel. The later worked answer chooses other left directions and a different right basis. The prepared retry uses p=(0,4,−3)/5, q=(−75,24,32)/85 and builds C=[3q,6p] using the exchanged right directions. The three scalar products p·q, p·n, q·n vanish for n=(8,9,12), and ‖n‖=17. Thus CᵀC=diag(9,36), the two terms 3q e₁ᵀ and 6p e₂ᵀ give exactly the exhibited matrix, and the two choices for the last unit column are ±n/17. The complete retry justifies the additional four points. The saved result is 15/15.",
-      "nextAction": "The mastery write activated the course orientation 836fcf37-e661-5eeb-926c-b53ae0227ef4 with the passing attempt. The passing reply named it, the learner asked to continue and the subsequent get_skillpilot_context read preserved the same active goal. The visible exchange began the course opening. H2 still held precisely one pass."
+      "scoreRationale": "The learner correctly completes the SVD calculations for A, S, G and R. The entire requested construction of C with singular values 6,3 and left kernel span(8,9,12) is missing. This costs four points, giving 11/15 against 12. The retry constructs C=6p e₂ᵀ+3q e₁ᵀ, proves Cᵀn=0 and CᵀC=diag(9,36), and explains the final left singular direction. This earns the four missing points.",
+      "individualCorrection": "The automatic explanation displays a full construction with V=I and identifies the zero row of Σ. Grading the prepared retry, the coach explicitly tests the swapped right axes, both rank-one summands and the one-dimensional left kernel. The stored result is 15/15.",
+      "nextAction": "The successful assessment activated the course orientation. On the prepared request to continue, the coach read that active goal and introduced it in chat."
     }
   ],
-  "sourceCommit": "431ed59424f1f472f95e341a17fb493ad2334e25",
-  "examGoalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
-  "materialFingerprint": "sha256:5c8c20dafe8e2384338c217231f63feb8ff4b725dab583af9bcf8615c70b9c6c",
-  "rawRecordSha256": {
-    "manual": "sha256:c966867075137118ef7a0e78cdb62def9f568a6dddafab38cd1544ad9e8f070f",
-    "autopilot": "sha256:58d06afa96e7df916b035f5a7d4bd6e1d2cd37c60b80ee5019eaf08e1c3c274a"
-  },
-  "earlierEditionComparison": {
-    "previousObservation": {
-      "commit": "ae6e8f8a117afd686f45e130ee28b696a0050f93",
-      "exchange": {
-        "file": "curricula/US/MIT_OCW/18.06-aligned/reviews/units/u13-feedback.json",
-        "sha256": "sha256:e4c3eb14164f6829aba0a5f81a579a1140efe89b142443a40481d658cb6eca3e"
-      },
-      "review": {
-        "file": "curricula/US/MIT_OCW/18.06-aligned/reviews/units/u13-feedback-review.json",
-        "sha256": "sha256:a1c132ba1d9fb261c5447324b4b49dc1150beeda22614fe2c509c2e76391d9ab"
-      }
-    },
-    "previousSessionSourceCommit": "25e58313c4ef62c8b9ceca1f5bf87ee0fba58520",
-    "previousContextSha256": "sha256:4dec451b79e8ccfeee1a2d5ad6e29db23c2045e7e6808f50916b1aab142167fd",
-    "currentContextSha256": "sha256:5c6d83198f32448368f87577cdec5a64654f9348ebbdb6ffd9e2c1693e12df2c",
-    "result": "The old sourced catalog and the new catalog contain the same complete DE/EN exam goal object, including both task and rubric, and identical direct prerequisite objects. The bytes of the synthetic four-phase learner resource match. Old and new successful receipts name the same task/rubric/fingerprint. The revised enclosing Part III changes the unit-context hash. These four-turn originals were independently read for the new context; the predecessor observations remain bound to their original context."
-  },
-  "scope": "Two fresh German local OpenAI-Codex/H2 conversations under the revised enclosing Part III, with independently provisioned synthetic accounts. The learner messages were fixed before the exchanges. The records demonstrate particular assessments of omissions, post-grade diagnostic feedback, acceptance of correct subsequent work, and the reachable chat continuation in the two modes. The retry supplies a distinct verified C in both modes after the coach has demonstrated the method and numerical factors. Neither prepared retry establishes an unaided learner transfer, general grading consistency, full mastery of the course, or a human trial."
+  "scope": "Two observed grading and continuation dialogues with scripted learner turns. The repeat submission was prepared before the conversation. These sessions provide no observation of independent learning or human transfer."
 }
