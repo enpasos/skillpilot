@@ -56,6 +56,7 @@ interface ReviewedGoalText {
 
 interface LearningGoal {
   id?: string
+  weight?: number
   description?: string
   descriptionEn?: string
   resourceLinks?: Array<{ url?: string; altText?: string }>
@@ -512,6 +513,38 @@ const derivativeReview = readJson<{
   'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261211-v1/math/mathematik-katalogaenderung.actual.json',
 ))
 const replayMathDigest = () => createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+// Replay the old layouts without the new stock assessment. Its only parent
+// gained one child and one unit of weight. Check both versions before continuing.
+const cistern = '9cad015d-6dad-5658-bf0e-84529d49dab4'
+const cisternParent = 'c25158fc-4860-59b2-8ef0-dca355f3a8b1'
+const cisternReview = readJson<{
+  previousCatalogSha256WithoutLearningUnits: string
+  currentCatalogSha256WithoutLearningUnits: string
+  addedGoalIds: string[]
+  changes: Array<{ goalId: string; previous: { weight: number; contains: string[] } }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-cistern-v1/view-catalog-delta.actual.json',
+))
+const cisternChange = cisternReview.changes[0]
+const stockAssessments = predecessorGoals.get(cisternParent)
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== cisternReview.currentCatalogSha256WithoutLearningUnits
+  || cisternReview.addedGoalIds.join(',') !== cistern
+  || canonicalMath.goals?.filter(goal => goal.id === cistern).length !== 1
+  || !stockAssessments || cisternReview.changes.length !== 1
+  || cisternChange.goalId !== cisternParent
+  || Object.keys(cisternChange.previous).join(',') !== 'weight,contains'
+  || stockAssessments.weight !== cisternChange.previous.weight + 1
+  || JSON.stringify(stockAssessments.contains) !== JSON.stringify([cistern, ...cisternChange.previous.contains])) {
+  throw new Error('Changed Mathematics cistern assessment or its parent')
+}
+canonicalMath.goals = canonicalMath.goals.filter(goal => goal.id !== cistern)
+predecessorGoals.delete(cistern)
+stockAssessments.weight = cisternChange.previous.weight
+stockAssessments.contains = cisternChange.previous.contains
+const catalogBeforeCistern = replayMathDigest()
+if (catalogBeforeCistern !== cisternReview.previousCatalogSha256WithoutLearningUnits) {
+  throw new Error('Cistern assessment does not restore the Mathematics catalog after the complex-number opening')
+}
 // The Hessian opening precedes complex arithmetic only in the live catalog.
 // Undo exactly that addition on the copy used by the earlier layout decisions.
 const complexOpening = 'd21d3651-bec2-5511-a63b-379438f8d648'
@@ -526,7 +559,7 @@ const complexOpeningReview = readJson<{
 ))
 const openingChange = complexOpeningReview.changes[0]
 const parentBeforeOpening = predecessorGoals.get(complexParent)
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== complexOpeningReview.currentCatalogSha256WithoutLearningUnits
+if (catalogBeforeCistern !== complexOpeningReview.currentCatalogSha256WithoutLearningUnits
   || complexOpeningReview.addedGoalIds.join(',') !== complexOpening
   || canonicalMath.goals?.filter(goal => goal.id === complexOpening).length !== 1
   || !parentBeforeOpening || complexOpeningReview.changes.length !== 1

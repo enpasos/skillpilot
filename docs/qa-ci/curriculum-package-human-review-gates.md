@@ -24,9 +24,9 @@ Dieses Kapitel bündelt die sechs strikt voneinander unabhängigen menschlichen 
 | Gate | Offener Umfang | Blockiert | Primäre Arbeitsquelle |
 | --- | --- | --- | --- |
 | `HR-001` Bildqualität | Aktuelles hashgebundenes Bildinventar; Human-Freigaben separat von M7 | Fachliche Publikationsreife | `curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json` |
-| `HR-002` Bildrechte | `872` Assetentscheidungen im 1.5-Ledger | Öffentliche Weiterverbreitung | `curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-complex-entry-20261212.review.json` |
+| `HR-002` Bildrechte | `872` Assetentscheidungen im 1.5-Ledger | Öffentliche Weiterverbreitung | `curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-cistern-20261213.review.json` |
 | `HR-003` Nicht-Binärrechte | `3` Klassenentscheidungen (`skillpilot-data`, `official-source-evidence`, `generated-metadata`) | Öffentliche Weiterverbreitung | Dasselbe Redistribution-Ledger |
-| `HR-004` Quelltext-Verifikation | `481` Einzelentscheidungen (neben `9.497` technischen Treffern) | Quellen-QA / Promotion | `curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261212-complex.review.json` |
+| `HR-004` Quelltext-Verifikation | `481` Einzelentscheidungen (neben `9.497` technischen Treffern) | Quellen-QA / Promotion | `curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261213-cistern.review.json` |
 | `HR-005` Ontologie-Sign-off | `1` hashgebundene fachlich-ontologische und rechtliche Expertenfreigabe | Ontologie-Promotion | `DPK-008c`-FWU-Receipt & `DPK-008d`-Reverse-Receipt |
 | `HR-006` Signatur & `stable` | `1` Trust-/Release-Entscheidung je Releasegruppe | Öffentlicher `stable`-Release | Künftiger `DPK-011`-Release-Index |
 

@@ -273,6 +273,19 @@ const staticGeneratedStatusRows: GeneratedStatusRegistryRow[] = [
       'contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261212-complex.profile.json',
       'curricula/DE/Gymnasium/input/',
     ],
+    regenerateWith: 'python3 -B scripts/generate_curriculum_source_verification_review.py --check --publication-candidate-v13-20261212-complex',
+    historicalNoticeRegenerateWith: 'python3 -B scripts/generate_curriculum_source_verification_review.py --update --publication-candidate-v13',
+  },
+  {
+    artifactPaths: ['docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.3-candidate-20261213-cistern.md'],
+    generatedBy: 'scripts/generate_curriculum_source_verification_review.py',
+    role: 'Source verification and pending human reviews for the Mathematics 1.5 package candidate, using evidence profile 1.3.12.',
+    roleDe: 'Quelltextprüfung und offene menschliche Prüfungen für den Mathematik-Paketkandidaten 1.5 mit Nachweisprofil 1.3.12.',
+    sourceOfTruth: [
+      'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261213-cistern.review.json',
+      'contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261213-cistern.profile.json',
+      'curricula/DE/Gymnasium/input/',
+    ],
     regenerateWith: 'python3 -B scripts/generate_curriculum_source_verification_review.py --update --publication-candidate-v13',
   },
   {
