@@ -20,6 +20,8 @@ The U4 review compared all six cards in both languages with the five revised les
 
 The U5 review checked the six cards in both languages against the two papers. The reduction card gives the block rule when pivots come first. In the first paper the second reduced matrix has interleaved pivot and free positions, so the learner must put the coefficients back in the correct coordinates. The two rank cards separate existence and uniqueness in rectangular systems. The U6 left-nullspace decision links its row-dependence card to the later task that actually requires transforming the identity alongside the given matrix. [Independent U5 reading](../understanding/u5-review-b.md)
 
+The U6 review revisits eight goals and the Part I reconstruction after moving prerequisites to their first use. Both editions of the column-basis card now state which positions to read and which original vectors to select. Its existing schedule and verified result remain tied to that procedure. [U6 and Part I recall review](u6.md)
+
 ## Course visibility
 
 The 16 units U1–U15, counting U6b separately, and the three part reviews each own one memory goal. U0 and the course root have none. The catalog points those goals to one German and one English file. The course manifest, exact source filenames, unit ownership, card order, bilingual identity, reviewed bytes and origin tags are checked by the local verifier. The six cards with two origins combine the permutation expansion and cofactors in U9, the adjugate and Cramer's rule in U9, missing eigenvectors and diagonalization in U10, powers and sequences in U10, the eigenvalue 1 and Markov convergence in U11, and the Fourier matrix and FFT in U15. In each case the complete question can wait for both origins.
