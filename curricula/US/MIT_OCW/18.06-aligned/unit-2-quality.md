@@ -1,5 +1,7 @@
 # U2 quality card · Matrix multiplication and inverses
 
+The 13 December edition revises both tasks and their scoring. The block square uses noncommuting blocks. The inverse task requires an upward elimination step to reach the pass mark. The current unit has seven cards. Both bridge examples and the two assessment editions have been checked in German and English. [Current learning path and scoring](reviews/understanding/u2-synthesis.md) · [Visual review](reviews/understanding/u2-visuals.md)
+
 > Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
 
 | Question | State on 27 November 2026 |
@@ -12,7 +14,7 @@
 | Have learners tried it? | Not yet. The adult learner trial on Claude is pending. |
 | Can a learner complete it in coach chat? | Not tested for U2. The platform observations of the [U1 quality card](unit-1-quality.md) apply to the course as a whole. A local connector run with U2 is pending. |
 
-## Scoring trials
+## Historical scoring trials
 
 The step ids of each rubric start with the prefix of the goal they assess, so the weight of a goal is the sum of its steps. Every goal of task 1 carries four points and every goal of task 2 five points.
 
