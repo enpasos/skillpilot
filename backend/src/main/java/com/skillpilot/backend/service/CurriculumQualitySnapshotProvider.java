@@ -30,7 +30,12 @@ public interface CurriculumQualitySnapshotProvider {
 
     record CurriculumQualitySnapshot(
             Map<String, CurriculumQualityEntry> byLandscapeId,
-            Map<String, CurriculumQualityEntry> canonicalSubjects) {
+            Map<String, CurriculumQualityEntry> canonicalSubjects,
+            Map<String, LearningUnitQualityAward> standaloneOfferings) {
+        public CurriculumQualitySnapshot(Map<String, CurriculumQualityEntry> byLandscapeId,
+                Map<String, CurriculumQualityEntry> canonicalSubjects) {
+            this(byLandscapeId, canonicalSubjects, Map.of());
+        }
 
         public static CurriculumQualitySnapshot empty() {
             return new CurriculumQualitySnapshot(Collections.emptyMap(), Collections.emptyMap());

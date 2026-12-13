@@ -1,8 +1,39 @@
 # Recall decisions for Linear Algebra
 
+## Part III · 13 December 2026
+
+Six cards in each language retrieve the spectral comparison and equality-of-bases condition, continuous and discrete decay tests, and coordinate representations of the map and its pseudoinverse. Each of the three synthesis goals owns two cards. The revised paper additionally requires a constructed family of matrices, reasoning about a concrete scaled trajectory, paired singular bases and the measured rectangular reverse action. All six card identities and both original deck fingerprints remain the same.
+
+
+## U15 · 13 December 2026
+
+Six bilingual recall cards serve six goals. The Hermitian card now distinguishes the two short arguments it displays from the orthonormal-eigenbasis existence theorem it assumes. The last card serves both the Fourier matrix and the fast transform. The revised papers separately demand a root-family argument, a concrete unitary inverse action, two general Hermitian proof steps, a justified fitted signal, general column orthogonality, nontrivial coefficient recovery and numerical FFT work. The ledger binds each decision to its actual lesson and closing task, and the deck to both complete language editions.
+
+
+## U14 · 13 December 2026
+
+The six bilingual U14 cards still retrieve the linearity test and basis rule, the representation and coordinate changes, the compression-energy rule, and the two inverse/projection rules. The four decisions were checked against the actual cards, current prerequisites and two revised papers. Deriving an operator on all inputs, choosing coefficients and reconstructing the shortest fit for measured data are required applications in the papers. They are separate from recall of the rules.
+
+
 The 13 December 2026 review covers the German and English editions of the standalone course. All 114 understanding goals have an individual decision. For 105 goals a short rule, distinction or interpretation merits spaced recall. For nine goals a specific piece of independent work gives the practice needed. Each record names the released assessment that elicits the skill. The 19 deck pairs deliver 117 card identities. Six cards have two origin goals.
 
 [Goal-by-goal decisions, edition hashes and card IDs](decisions.json)
+
+In U7 seven card identities cover seven of the eight goals. The other goal asks learners to test all pairs of generators from two spans and justify extension by bilinearity in the first paper. The four-subspace card now expresses orthogonality using a zero dot product in both languages. The line-projection card also handles an input on the line. An H2 learner who had verified all seven cards kept the seven results and their review schedules after both deck editions and the goal prerequisites changed. [U7 decisions and stored-state check](../understanding/u7-review-a.md)
+
+U8 has a separate card for each of its six goals. The revised cards describe what a least squares solution minimizes, how a line is fitted to measurements, and how Gram–Schmidt removes the component along an already normalized direction. The exercises carry the independent calculations and proofs. A learner with all six old U8 card results and review dates retained all six after the revision. [Current U8 retrieval and history check](../understanding/u8-review-a.md)
+
+The six U9 cards retain their original identities. The pivot card now states how to account for a row scaling, and the geometric card specifies the three edges of a parallelepiped. The H2 replay retained the six verified results and their review dates. The inverse and Cramer card is released after both origins have been learned. [U9 recall and stored progress](../understanding/u9-review-a.md)
+
+The U10 trace card counts roots with algebraic multiplicity. The diagonalization card specifies the real field and matches each eigenvalue to its column. Six card identities and their scheduling state survive the revised bilingual decks. [U10 retrieval and stored-state checks](../understanding/u10-review-a.md)
+
+The U11 Markov prompt distinguishes the normalized stationary distribution from the stationary expected counts for a given total. Its identity and both origins are preserved. The seven U11 cards retain their previous verified results and schedules. The two Part III stability cards still require the discrete matrix-power calculation at its first independent use. [U11 recall and prerequisites](../understanding/u11-review-a.md)
+
+The U12 spectral prompt now specifies an orthonormal eigenbasis. The quadratic-form card names the nonzero leading coefficient needed for its square completion. The six old IDs keep their scheduling and verified recall state. [U12 recall and stored progress](../understanding/u12-review-a.md)
+
+U13 retains six German/English cards. Two recall the invertible coordinate change and transport of directions, two connect block structure to an actual Jordan chain, one checks how positive singular directions are paired and one identifies the four subspaces and the reduced rank-one expansion. The two revised papers exercise those computations. In Part III the two cards on spectral bounds and coincident bases still belong to the comparison goal. Its shifted-matrix calculation now draws directly on the earlier eigenvalue-shift lesson. The reviewed origins and release conditions for all eight cards carry over. [U13 assessment and learning review](../understanding/u13-synthesis.md)
+
+Part II retains six cards on its three integrating goals. The height card now distinguishes positive Gram–Schmidt normalization from an arbitrary QR sign choice. The replay retained all six schedules and verified results. [Part II retrieval and group entry](../understanding/part-2-review-a.md)
 
 ## What changes during learning
 

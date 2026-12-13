@@ -23,8 +23,8 @@ const reviewedMaterials: Record<string, string> = {
   [measurementTask]: 'c003439d399175690007f36f44584e774eff90fc965153d4dbdde9df4ac56021',
   [sliderTask]: 'a3c5842e3cbb8adba4a6ec2d9bbb3d0d7b817e7c64d757aeae2e0f2976beaa6e',
   [accelerationTask]: 'ee8df70c6cc77906c88ae1132385c545e139f7ac967467eb3f6b7bc873bec097',
-  [matrixTask]: '8a761a699800032dae34e811757e576d5f7ff0d2905517443180029f642cee5c',
-  [compressionTask]: '81a7a79fa455e4e050a07995b1971f9a8505e2f7b0da04d568b87331777d469e',
+  [matrixTask]: '26cd3223de2b3c350e839378e0496215a4f5a00bb68bedaa59c41c42f296e1e3',
+  [compressionTask]: '30996879d50c7088b566eef70cf688f7e99cc764e76877cec139f78519354883',
 }
 
 function reviewedTask(catalog: SkillLandscape, offered: ReadonlySet<string>, id: string) {
@@ -210,6 +210,20 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
   assert.equal(omissionCeiling, 14)
   assert(omissionCeiling < compression.data.scoring.passingPoints)
 
+  // The prediction and shortest input live in different spaces. Check the actual rank-one measurement.
+  const imageDirection = [4, 4, -7], rowDirection = [6, -7, 6], observedVector = [5, 3, -7]
+  const dot = (a: number[], b: number[]) => total(a.map((value, i) => value * b[i]))
+  const scale = dot(imageDirection, observedVector) / squaredNorm(imageDirection)
+  const prediction = imageDirection.map(value => scale * value)
+  const residual = observedVector.map((value, i) => value - prediction[i])
+  const shortestFit = rowDirection.map(value => value * scale / squaredNorm(rowDirection))
+  const otherDifference = [1, 0, -1]
+  assert.equal(dot(imageDirection, residual), 0)
+  assert.equal(dot(rowDirection, otherDifference), 0)
+  const measurementOmissionCeiling = compression.data.scoring.maxPoints
+    - pointsFor(compression.data, 'pinv-solve') - pointsFor(compression.data, 'pinv-shortest')
+  assert(measurementOmissionCeiling < compression.data.scoring.passingPoints)
+
   return {
     physicsSignedArea: {
       goalId: areaGoal,
@@ -222,6 +236,8 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
       scope: 'Only the archived task included the old rectangle item. The current measurement assesses a position–time experiment. The separate slider task and D2 assess signed areas. These responses provide no evidence of symbolic integration.',
     },
     algebraCompression: {
+      measuredFit: { assessmentId: compression.binding.assessmentId, goalId: 'ba4e43fb-ca69-545c-b20d-5821e155e99c',
+        prediction, residual, shortestFit, alternativeSquaredNormIncrease: squaredNorm(otherDifference), measurementOmissionCeiling },
       representation: { ...matrix.binding, goalId: matrixGoal, criterion: 'mat-matrix', matrixColumns, earnedForMatrix: pointsFor(matrix.data, 'mat-matrix') },
       compression: { ...compression.binding, goalId: compressionGoal, criteria: compressionCriteria.map(step => step.id),
         retainedPair, pairReconstruction, pairSquaredError: pairErrors[dropped],

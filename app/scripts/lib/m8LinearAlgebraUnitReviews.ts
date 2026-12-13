@@ -103,6 +103,9 @@ function checkAssessments(file: Case, goals: Map<string, LearningGoal>, ids: str
 export const coachBackendSources = ['connectors/claude/v1/mcp/ClaudeV1CoachContextProjector.java', 'connectors/claude/v1/mcp/ClaudeV1McpContractAdapter.java',
     'connectors/claude/v1/mcp/ClaudeV1SessionCoordinator.java', 'service/LearnerService.java', 'service/VerifiedExamPassService.java']
 
+const cardSources = ['service/srs/SrsCardScope.java', 'service/srs/SrsCardRelease.java']
+const walkSources = [...coachBackendSources, ...cardSources]
+
 function backendSource(courseDir: string, name: string) {
   return sha(readFileSync(resolve(courseDir, '../../../..', 'backend/src/main/java/com/skillpilot/backend', name)))
 }
@@ -112,8 +115,8 @@ function checkedRun(directory: string, runner: string, courseDir: string, mode: 
   assert.equal(sha(readFileSync(runner)), index.runnerSha256, 'Walkthrough implementation changed')
   const trace: Run = JSON.parse(checkedFile(directory, index[mode], mode + '.json'))
   assert.equal(trace.schemaVersion, 2, 'The walkthrough predates backend source binding')
-  sameIds(Object.keys(trace.backendSources ?? {}), coachBackendSources, 'Incomplete walkthrough backend binding')
-  for (const name of coachBackendSources) {
+  sameIds(Object.keys(trace.backendSources ?? {}), walkSources, 'Incomplete walkthrough backend binding')
+  for (const name of walkSources) {
     assert.equal(backendSource(courseDir, name), trace.backendSources[name], 'Walkthrough backend changed: ' + name)
   }
   assert.equal(trace.autoPilot, mode === 'autopilot', 'Wrong AutoPilot mode')
@@ -198,7 +201,7 @@ interface HeadlessExchange extends FeedbackRecord {
   savedPass: { earnedPoints: number; passingPoints: number; maxPoints: number; fingerprint: string }
 }
 interface FeedbackFile { provider?: string; syntheticLearnerInput?: boolean; unitId: string; contextSha256: string; source: string; observer: string; records: FeedbackRecord[]
-  hostHarnessSha256?: string; sourceCommit?: string }
+  hostHarnessSha256?: string; sourceCommit?: string; runtimeDependencies?: Record<string, string> }
 
 function checkFeedbackTurns(exchange: FeedbackRecord) {
   const { turns, assessmentId } = exchange
@@ -308,21 +311,43 @@ function scoreDecimal(text: string) {
 
 function reportsExamScore(message: string, score: number, maximum: number) {
   const stated = /(?<![\d.,+−-])(\d+(?:[.,]\d+)?)\s*(?:von|\/|out of)\s*(\d+(?:[.,]\d+)?)(?!\d|[.,]\d)/gi
-  for (const pair of message.matchAll(stated)) {
-    if (scoreDecimal(pair[1]) === score && scoreDecimal(pair[2]) === maximum) return true
-  }
-  let earnedAndPossible = false
+  let statedScore = false
+  const tableTotals = new Set<number>()
+  let columns: 'earnedAndPossible' | 'pointsPair' | undefined
+  let previousCells: string[] = []
   for (const line of message.split('\n')) {
     if (!line.trim().startsWith('|') || !line.trim().endsWith('|')) {
-      earnedAndPossible = false
+      columns = undefined
+      previousCells = []
+      if (line.includes('|')) continue
+      for (const pair of line.matchAll(stated)) {
+        const prefix = line.slice(0, pair.index).replace(/[*_]/g, '').trim()
+        if (/(?:Bestehensgrenze|Grenzwert|Schwelle|Teilpunkte|(?:Teil)?aufgabe \d+[a-z]?)\s*(?:liegt bei|beträgt|von)?\s*[:=–-]?$/i.test(prefix)) continue
+        if (scoreDecimal(pair[1]) === score && scoreDecimal(pair[2]) === maximum) statedScore = true
+      }
       continue
     }
     const cells = line.trim().slice(1, -1).split('|').map(cell => cell.trim().replace(/^\*\*(.+)\*\*$/, '$1'))
-    if (cells[0] === 'Aufgabe') earnedAndPossible = cells.length === 3 && cells[1] === 'Erreicht' && cells[2] === 'Möglich'
-    if (earnedAndPossible && cells[0] === 'Gesamt' && cells.length === 3 &&
-      scoreDecimal(cells[1]) === score && scoreDecimal(cells[2]) === maximum) return true
+    if (cells.every(cell => /^:?-{3,}:?$/.test(cell))) {
+      const [task, earned, possible] = previousCells
+      columns = undefined
+      if (cells.length === 3 && previousCells.length === 3 && earned === 'Erreicht' &&
+        ((task === 'Aufgabe' && (possible === 'Möglich' || possible === 'Maximal')) ||
+          (task === 'Teilaufgabe' && possible === 'Möglich'))) columns = 'earnedAndPossible'
+      if (cells.length === 2 && previousCells.length === 2 && task === 'Bewertung' && earned === 'Punkte') columns = 'pointsPair'
+    }
+    let points: string[] | undefined
+    if (columns === 'earnedAndPossible' && cells.length === 3 && cells[0] === 'Gesamt') points = cells.slice(1)
+    if (columns === 'pointsPair' && cells.length === 2 && cells[0] === 'Gesamtergebnis') {
+      points = cells[1].split('/').map(value => value.trim())
+    }
+    if (points?.length === 2 && scoreDecimal(points[1]) === maximum) {
+      const earned = scoreDecimal(points[0])
+      if (earned !== undefined) tableTotals.add(earned)
+    }
+    previousCells = cells
   }
-  return false
+  return tableTotals.size ? tableTotals.size === 1 && tableTotals.has(score) : statedScore
 }
 
 /** The credential-free exam turns and their independent database reads share one local, authed, model-driven session. */
@@ -390,13 +415,24 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<
     assert(goal?.examData && next, 'Missing the observed OpenAI exam or its real continuation')
     checkCodexExamObservation(exchange, goal, next, archive)
   }
+  for (const name of cardSources) {
+    const path = 'backend/src/main/java/com/skillpilot/backend/' + name
+    if (record.runtimeDependencies?.[path] !== backendSource(courseDir, name)) {
+      throw new HistoricalFeedbackError('Card release differs from the observed backend: ' + name, {
+        sourceCommit: record.sourceCommit, exchange: reference.exchange, independentReview: reference.review, changedBackendSource: path })
+    }
+  }
 }
 
 /** An actual exchange has its own source. A rubric instruction, suggested wording or a test-driver score cannot stand in for it. */
 function checkFeedback(file: Case, currentContext: string, directory: string, prefix: string, walks: ReturnType<typeof checkUnitWalk>[], goals: Map<string, LearningGoal>, courseDir: string) {
   assert(file.feedback, 'Individual explanatory feedback delivered to a learner was not observed.')
-  const record: FeedbackFile = JSON.parse(checkedFile(directory, file.feedback.exchange, prefix + '-feedback.json'))
-  const review: FeedbackReview = JSON.parse(checkedFile(directory, file.feedback.review, prefix + '-feedback-review.json'))
+  // A second host can publish a new pair while the first host's replay keeps its original files.
+  const openAiPrefix = prefix + '-openai'
+  const pairPrefix = file.feedback.provider === 'openai-codex' && file.feedback.exchange.file === openAiPrefix + '-feedback.json'
+    ? openAiPrefix : prefix
+  const record: FeedbackFile = JSON.parse(checkedFile(directory, file.feedback.exchange, pairPrefix + '-feedback.json'))
+  const review: FeedbackReview = JSON.parse(checkedFile(directory, file.feedback.review, pairPrefix + '-feedback-review.json'))
   assert.equal(review.unitId, file.unitId, 'Feedback review belongs to another unit')
   assert.equal(review.exchangeSha256, file.feedback.exchange.sha256, 'Feedback review covers another exchange')
   assert(review.reviewer?.trim() && review.reviewer !== record.observer && ['AI', 'human'].includes(review.authority), 'Independent reviewer missing')

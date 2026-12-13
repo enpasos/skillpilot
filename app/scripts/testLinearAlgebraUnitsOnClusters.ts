@@ -33,7 +33,7 @@ const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT
 const SNAPSHOT_PATH = 'app/scripts/fixtures/linear-algebra-units-before-s2.json'
 
 type RawGoal = { id: string; shortKey?: string; title: string; titleEn?: string; type?: string; tags?: string[]; contains?: string[]
-  examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { id: string; points: number }[] } };
+  examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { id: string; points: number; description: string; descriptionEn: string }[] } };
   requires?: string[]; nodeKind?: UiGoal['nodeKind']; semanticKind?: string; extendedData?: Record<string, unknown>; learningUnit?: unknown }
 type Course = { landscapeId: string; goals: RawGoal[]; programUnits?: Array<{ id: string }> }
 
@@ -165,14 +165,111 @@ const omissionTrials: Array<{
   { assessment: 'u6b-closing-task-graph', omitted: ['kcl-loops', 'kcl-basis', 'kcl-backward'], partialCredit: 0.25 },
   { assessment: 'u6b-closing-task-graph', omitted: ['tree-choose'] },
   { assessment: 'u6b-closing-task-graph', omitted: ['tree-euler'], partialCredit: 0.5 },
+  { assessment: 'u7-closing-task-orthogonality', omitted: ['orth-backward', 'orth-pythagoras', 'orth-difference', 'orth-unit', 'orth-zero'] },
+  { assessment: 'u7-closing-task-orthogonality', omitted: ['sub-backward'], partialCredit: 0.25 },
+  { assessment: 'u7-closing-task-orthogonality', omitted: ['perp-row', 'perp-pairs'], partialCredit: 0.5 },
+  { assessment: 'u7-closing-task-orthogonality', omitted: ['perp-left', 'perp-pairs'], partialCredit: 0.5 },
+  { assessment: 'u7-closing-task-orthogonality', omitted: ['comp-basis'], partialCredit: 1.25 },
+  { assessment: 'u7-closing-task-projections', omitted: ['ata-backward', 'ata-reason', 'ata-rank', 'ata-wide', 'ata-sizes'] },
+  { assessment: 'u7-closing-task-projections', omitted: ['line-error'], partialCredit: 0.25 },
+  { assessment: 'u7-closing-task-projections', omitted: ['plane-error'], partialCredit: 0.25 },
+  { assessment: 'u7-closing-task-projections', omitted: ['line-error', 'plane-error'], partialCredit: 3.5 },
+  { assessment: 'u7-closing-task-projections', omitted: ['pmat-derive'], partialCredit: 0.75 },
+  { assessment: 'u8-closing-task-least-squares', omitted: ['ls-split', 'ls-inequality', 'ls-minimum', 'ls-equality'] },
+  { assessment: 'u8-closing-task-least-squares', omitted: ['fit-sums'], partialCredit: 0.25 },
+  { assessment: 'u8-closing-task-least-squares', omitted: ['onp-column'], partialCredit: 0.5 },
+  { assessment: 'u8-closing-task-gram-schmidt', omitted: ['onc-backward', 'onc-inverse', 'onc-weight'] },
+  { assessment: 'u8-closing-task-gram-schmidt', omitted: ['gs-second', 'gs-third', 'gs-unit'] },
+  { assessment: 'u8-closing-task-gram-schmidt', omitted: ['qr-r', 'qr-scale'], partialCredit: 0.25 },
+  { assessment: 'u8-closing-task-gram-schmidt', omitted: ['qr-derive', 'qr-least'], partialCredit: 0.5 },
+  { assessment: 'u9-closing-task-properties', omitted: ['prop-sum'], partialCredit: 0.25 },
+  { assessment: 'u9-closing-task-properties', omitted: ['elim-value'], partialCredit: 0.25 },
+  { assessment: 'u9-closing-task-properties', omitted: ['prod-product', 'prod-inverse'], partialCredit: 0.5 },
+  { assessment: 'u9-closing-task-properties', omitted: ['big-value'], partialCredit: 0.5 },
+  { assessment: 'u9-closing-task-cofactors', omitted: ['cof-value', 'cof-backward'] },
+  { assessment: 'u9-closing-task-cofactors', omitted: ['inv-inverse'] },
+  { assessment: 'u9-closing-task-cofactors', omitted: ['inv-offdiag'], partialCredit: 0.25 },
+  { assessment: 'u9-closing-task-cofactors', omitted: ['cramer-reason'] },
+  { assessment: 'u9-closing-task-cofactors', omitted: ['cramer-x3', 'cramer-x1', 'cramer-backward', 'cramer-reason'], partialCredit: 0.75 },
+  { assessment: 'u9-closing-task-cofactors', omitted: ['vol-box'] },
+  { assessment: 'part-2-exam', omitted: ['proj-eigen'], partialCredit: 0.25 },
+  { assessment: 'part-2-exam', omitted: ['proj-inverse', 'proj-orthogonal', 'proj-reflection'] },
+  { assessment: 'part-2-exam', omitted: ['rec-corner-split'], partialCredit: 0.25 },
+  { assessment: 'part-2-exam', omitted: ['rec-corner', 'rec-corner-split', 'rec-corner-growth'] },
+  { assessment: 'part-2-exam', omitted: ['vol-height', 'vol-qr'] },
+  { assessment: 'part-2-exam', omitted: ['vol-height', 'vol-qr'], partialCredit: 0.75 },
+  { assessment: 'part-2-exam', omitted: ['vol-gram', 'vol-qr'], partialCredit: 0.5 },
+  { assessment: 'part-3-exam', omitted: ['cmp-range'], partialCredit: 1 },
+  { assessment: 'part-3-exam', omitted: ['cmp-range', 'cmp-pairs'] },
+  { assessment: 'part-3-exam', omitted: ['run-criteria'], partialCredit: 0.75 },
+  { assessment: 'part-3-exam', omitted: ['run-powers', 'run-criteria'], partialCredit: 0.75 },
+  { assessment: 'part-3-exam', omitted: ['run-scale', 'run-criteria'] },
+  { assessment: 'part-3-exam', omitted: ['bas-sigma'], partialCredit: 0.75 },
+  { assessment: 'part-3-exam', omitted: ['bas-pinv'] },
+  { assessment: 'part-3-exam', omitted: ['bas-pinv'], partialCredit: 0.75 },
   { assessment: 'part-1-exam', omitted: ['rebuild-relations', 'rebuild-columns', 'rebuild-check'] },
   { assessment: 'part-1-exam', omitted: ['rebuild-choose'], partialCredit: 0.5 },
   { assessment: 'part-1-exam', omitted: ['factor-general', 'factor-condition'], partialCredit: 0.25 },
   { assessment: 'part-1-exam', omitted: ['judge-column', 'judge-four'], partialCredit: 1.5 },
   { assessment: 'part-1-exam', omitted: ['judge-three', 'judge-four', 'judge-even'] },
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-values', 'shift-vectors'] },
+  { assessment: 'u10-closing-task-eigenvalues', omitted: ['eig-rank-u', 'eig-rank-plane'] },
+  { assessment: 'u10-closing-task-eigenvalues', omitted: ['char-poly'] },
+  { assessment: 'u10-closing-task-eigenvalues', omitted: ['char-poly', 'char-vectors'], partialCredit: 0.25 },
+  { assessment: 'u10-closing-task-eigenvalues', omitted: ['trace-pair', 'trace-backward'] },
+  { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-reason'], partialCredit: 0.25 },
+  { assessment: 'u10-closing-task-diagonalization', omitted: ['rep-geometric'], partialCredit: 0.25 },
+  { assessment: 'u10-closing-task-diagonalization', omitted: ['diag-check'], partialCredit: 0.25 },
+  { assessment: 'u10-closing-task-diagonalization', omitted: ['pow-formula'], partialCredit: 0.25 },
+  { assessment: 'u10-closing-task-diagonalization', omitted: ['pow-formula', 'pow-entry', 'pow-steady'] },
+  { assessment: 'u10-closing-task-diagonalization', omitted: ['de-formula'], partialCredit: 0.25 },
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-pair', 'shift-reason'] },
   { assessment: 'u11-closing-task-markov', omitted: ['chain-uk'] },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['exp-rate', 'exp-backward'] },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['sys-solution'], partialCredit: 0.25 },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['mexp-build'], partialCredit: 0.5 },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['mexp-derive', 'mexp-build', 'mexp-eigen'] },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['ode-solution'], partialCredit: 0.25 },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['ode-system', 'ode-eigen', 'ode-solution'] },
+  { assessment: 'u11-closing-task-markov', omitted: ['markov-size'], partialCredit: 0.5 },
+  { assessment: 'u11-closing-task-markov', omitted: ['chain-balance'], partialCredit: 0.25 },
+  { assessment: 'u11-closing-task-markov', omitted: ['chain-uk'], partialCredit: 1.25 },
+  { assessment: 'u12-closing-task-symmetric', omitted: ['sym-perp'], partialCredit: 0.5 },
+  { assessment: 'u12-closing-task-symmetric', omitted: ['sym-real', 'sym-perp', 'sym-repeat'] },
+  { assessment: 'u12-closing-task-symmetric', omitted: ['spec-pieces'], partialCredit: 0.5 },
+  { assessment: 'u12-closing-task-symmetric', omitted: ['piv-between'], partialCredit: 0.25 },
+  { assessment: 'u12-closing-task-symmetric', omitted: ['piv-count', 'piv-shift', 'piv-between'] },
+  { assessment: 'u12-closing-task-positive-definite', omitted: ['pd-three'], partialCredit: 0.25 },
+  { assessment: 'u12-closing-task-positive-definite', omitted: ['pd-three', 'pd-energy', 'pd-border-pair'] },
+  { assessment: 'u12-closing-task-positive-definite', omitted: ['build-two'], partialCredit: 0.25 },
+  { assessment: 'u12-closing-task-positive-definite', omitted: ['build-ata', 'build-shift', 'build-two'] },
+  { assessment: 'u12-closing-task-positive-definite', omitted: ['ell-axes'], partialCredit: 0.5 },
+  { assessment: 'u12-closing-task-positive-definite', omitted: ['ell-axes', 'ell-ends', 'ell-scale'] },
+  { assessment: 'u12-closing-task-positive-definite', omitted: ['ell-backward'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-similar', omitted: ['sim-connect', 'sim-check'], partialCredit: 0.5 },
+  { assessment: 'u13-closing-task-similar', omitted: ['sim-connect', 'sim-check'] },
+  { assessment: 'u13-closing-task-similar', omitted: ['jor-blocks'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-similar', omitted: ['jor-blocks', 'jor-similar'] },
+  { assessment: 'u13-closing-task-similar', omitted: ['jor-chain', 'jor-check'], partialCredit: 0.5 },
+  { assessment: 'u13-closing-task-similar', omitted: ['jor-chain', 'jor-check'] },
+  { assessment: 'u13-closing-task-svd', omitted: ['sv-factor'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-svd', omitted: ['sv-sigma', 'sv-u', 'sv-factor'] },
+  { assessment: 'u13-closing-task-svd', omitted: ['fs-shapes'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-svd', omitted: ['fs-rank-one', 'fs-complete', 'fs-shapes'] },
+  { assessment: 'u13-closing-task-svd', omitted: ['fs-build'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-svd', omitted: ['fs-build', 'fs-free'] },
+  { assessment: 'u14-closing-task-transformations', omitted: ['lin-linear'], partialCredit: 0.75 },
+  { assessment: 'u14-closing-task-transformations', omitted: ['lin-linear', 'lin-product', 'lin-zero', 'lin-det'], partialCredit: 0.75 },
+  { assessment: 'u14-closing-task-transformations', omitted: ['lin-standard'], partialCredit: 0.75 },
+  { assessment: 'u14-closing-task-transformations', omitted: ['mat-matrix'], partialCredit: 0.75 },
+  { assessment: 'u14-closing-task-transformations', omitted: ['mat-new'], partialCredit: 0.75 },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['comp-coeffs', 'comp-pieces', 'comp-pair', 'comp-size', 'comp-single', 'comp-closest', 'comp-why'] },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['comp-pair', 'comp-single'], partialCredit: 0.25 },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-left'], partialCredit: 0.25 },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-right'], partialCredit: 0.25 },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-solve', 'pinv-shortest'] },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-solve'], partialCredit: 0.5 },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-matrix', 'pinv-solve'], partialCredit: 0.5 },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['comp-pair', 'comp-single'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-left', 'pinv-other'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-right', 'pinv-row'] },
@@ -182,9 +279,38 @@ const omissionTrials: Array<{
   { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth'] },
   { assessment: 'u15-closing-task-complex', omitted: ['cn-divide', 'cn-conj', 'cn-roots', 'cn-roots-why'] },
   { assessment: 'u15-closing-task-complex', omitted: ['cv-orth', 'cv-backward', 'cv-project', 'un-eigen'] },
-  { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth', 'he-skew', 'he-skew-orth'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth', 'he-skew'] },
   { assessment: 'u15-closing-task-fourier', omitted: ['fm-coeff'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['cn-roots-why'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-complex', omitted: ['un-backward'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-complex', omitted: ['un-inverse'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-complex', omitted: ['he-orth'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-complex', omitted: ['cv-orth', 'cv-backward', 'cv-project', 'un-eigen'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fs-closest'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fm-general'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fm-coeff'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fft-combine'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fft-split', 'fft-combine'] },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fs-norm', 'fs-distance', 'fs-backward', 'fs-built', 'fs-closest'], partialCredit: 0.25 },
 ]
+// In a real U12 attempt the general formula received extra credit for E even though E was absent.
+const ellipseRules = goal('u12-closing-task-positive-definite').examData!.scoring.steps
+const numericalAxes = ellipseRules.find(step => step.id === 'ell-axes')!
+const generalAxes = ellipseRules.find(step => step.id === 'ell-reason')!
+assert.match(numericalAxes.description, /Ohne eine Anwendung auf die gegebene Matrix erhält dieses Kriterium null Punkte/)
+assert.match(numericalAxes.descriptionEn, /Without an application to the given matrix, this criterion earns zero/)
+assert.match(numericalAxes.description, /an jeder Stelle der Abgabe/)
+assert.match(numericalAxes.descriptionEn, /anywhere in the submission/)
+assert.match(generalAxes.description, /allgemeine Beziehung zwischen Eigenwert und Halbachsenlänge/)
+assert.match(generalAxes.descriptionEn, /general relation between eigenvalue and semiaxis length/)
+
+// Keep all general R work and assume E endpoints and rescaling are absent in both cases.
+const omittedEllipse = ['ell-axes', 'ell-ends', 'ell-scale']
+const restOfPaper = ellipseRules.filter(step => !omittedEllipse.includes(step.id))
+  .reduce((sum, step) => sum + step.points, 0)
+assert.equal(restOfPaper, 15.25, 'a general formula for R cannot supply an application to E')
+assert.equal(restOfPaper + 0.5, 15.75, 'computed eigenvalues of E under 3b can earn concrete partial credit')
+
 for (const trial of omissionTrials) {
   const scoring = goal(trial.assessment).examData?.scoring
   assert.ok(scoring, trial.assessment)
@@ -197,6 +323,23 @@ for (const trial of omissionTrials) {
 
 const compression = goal('u14-signal-compression')
 const fourierSeries = goal('u15-fourier-series').id
+assert.deepEqual(new Set(goal('u11-solve-system').requires),
+  new Set([goal('u11-exponential').id, goal('u10-diagonalization').id]),
+  'continuous initial-value problems use scalar differentiation and an eigenbasis')
+assert.deepEqual(new Set(goal('u11-markov-steady-state').requires),
+  new Set([goal('u11-markov-matrices').id, goal('u10-difference-equations').id]),
+  'Markov trajectories retain the discrete initial-value method')
+assert.ok(goal('part-3-long-run').requires?.includes(goal('u10-powers').id),
+  'the integrated long-run comparison uses discrete matrix powers')
+assert.deepEqual(goal('u12-symmetric-eigenvalues').requires, [goal('u10-trace-determinant').id],
+  'the symmetric eigenspace argument starts from characteristic roots, trace and shifted kernels')
+assert.deepEqual(goal('u12-positive-definite').requires, [goal('u12-pivot-signs').id],
+  'the energy test uses pivot signs and proves the reciprocal action locally')
+assert.deepEqual(goal('u13-singular-values').requires, [goal('u12-spectral-theorem').id],
+  'an orthonormal eigenbasis of the Gram matrix supplies the singular directions')
+assert.deepEqual(new Set(goal('part-3-eigenvalues-singular-values').requires),
+  new Set([goal('u13-svd-four-subspaces').id, goal('u10-shift').id]),
+  'the integrated spectral comparison shifts eigenvalues when adding a scalar multiple of the identity')
 assert.deepEqual(goal('u15-fourier-matrix').requires, [goal('u15-complex-vectors').id],
   'the discrete Fourier matrix can be learned before continuous Fourier projection')
 assert.deepEqual(new Set(goal('u15-closing-task-fourier').requires),

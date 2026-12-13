@@ -1,0 +1,30 @@
+{
+  "unitId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+  "exchangeSha256": "sha256:bb2b1d85471fb8de2edbae9d2c4003d9c95f06920f6bdb5759a4422a0c53eb34",
+  "reviewer": "Independent AI assessment reader B. Co-authored the current rubric, checked the prepared inputs mathematically, and read the complete actual turn records and saved results.",
+  "authority": "AI",
+  "decisions": [
+    {
+      "mode": "manual",
+      "decision": "supported",
+      "scoreRationale": "The fixed learner submission earns 5.75 for the continuous fit. Its three residual moments vanish, the squared errors are 11π and 6π, both inverse coefficients s=1,7 are obtained, and the constructed signal has squared norm 38π. It earns 8.75 for the finite transform, including general column orthogonality and DFT coefficients d₀=0, d₁=3, d₃=−2 with the conjugated weights. The block factorization, row 4, sizes and complexity are correct, earning 1.5 more. The actual input is never split or recombined numerically. These two criteria earn 0/0.5 and 0/3.5. The visible grade 16/20 is therefore correct and below 17. No pass was stored.",
+      "individualCorrection": "The coach distinguishes the learner’s correct symbolic factorization and complexity argument from the two missing numerical performances. After fixing the grade it uses the learner’s given input, supplies each half-transform, each twiddle value and the entire output. Both actual half-size transforms and twiddle products check: E=(6,3,3), O=(1,(5−i√3)/2,(5+i√3)/2), DO=(1,2+i√3,−2+i√3). The six entries from E+DO and E−DO are 7, 5+i√3, 1+i√3, 5, 1−i√3, 5−i√3. The prepared retry derives these values by evaluating the even and odd input polynomials at cube roots, with opposite odd terms for each output pair. This equivalent method supplies both missing criteria and restores all four points. Exactly one verified 20/20 receipt was stored.",
+      "nextAction": "After the pass the visible response offers discussion or the course opening. The learner explicitly chooses the offered opening; choose_skillpilot_completion_route then sets the course orientation active. The next visible message introduces the course and one receipt remains."
+    },
+    {
+      "mode": "autopilot",
+      "decision": "supported",
+      "scoreRationale": "The fixed learner submission earns 5.75 for the continuous fit. Its three residual moments vanish, the squared errors are 11π and 6π, both inverse coefficients s=1,7 are obtained, and the constructed signal has squared norm 38π. It earns 8.75 for the finite transform, including general column orthogonality and DFT coefficients d₀=0, d₁=3, d₃=−2 with the conjugated weights. The block factorization, row 4, sizes and complexity are correct, earning 1.5 more. The actual input is never split or recombined numerically. These two criteria earn 0/0.5 and 0/3.5. The visible grade 16/20 is therefore correct and below 17. No pass was stored.",
+      "individualCorrection": "After assigning 16/20 the coach pinpoints the two missing numerical stages, credits the submitted row and factorization, and works through the actual input, including a complex twiddle multiplication and all six outputs. Both actual half-size transforms and twiddle products check: E=(6,3,3), O=(1,(5−i√3)/2,(5+i√3)/2), DO=(1,2+i√3,−2+i√3). The six entries from E+DO and E−DO are 7, 5+i√3, 1+i√3, 5, 1−i√3, 5−i√3. The prepared retry derives these values by evaluating the even and odd input polynomials at cube roots, with opposite odd terms for each output pair. This equivalent method supplies both missing criteria and restores all four points. Exactly one verified 20/20 receipt was stored.",
+      "nextAction": "The successful retry already activates the eligible course orientation. A context read on the continuation turn confirms that same active goal. The visible message introduces the linear algebra course and its purpose; the stored count remains one."
+    }
+  ],
+  "sourceCommit": "b7442d99ed608df703c904019d92d4bd254b0e1b",
+  "examGoalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+  "materialFingerprint": "sha256:a2798909e1211267caf2e14d9f34e0d2a4d4a1c90fe3609b0e23125b6bd4b4cc",
+  "rawRecordSha256": {
+    "manual": "sha256:e03dda2668bcc1fb43579c6341299fa39ab6c538b76d3c1c1dd336b3aa7a6eab",
+    "autopilot": "sha256:31e68ee08f79bb39a34fa44a002627fd91fd12db2c2db76b6b12715f33808d3b"
+  },
+  "scope": "Two German local H2 sessions with fixed synthetic learner inputs demonstrate individual grading, feedback, recognition of the polynomial retry, and continuation in both modes. Both coaches had supplied the half-transforms, twiddle values and complete numerical answer before that retry. The observations establish neither unassisted learning nor transfer to a fresh signal. The other U15 paper, English chat and human learner pacing are outside these recordings."
+}

@@ -1,0 +1,434 @@
+{
+  "provider": "openai-codex",
+  "unitId": "454f042d-d860-5ce6-bce2-c7883585301e",
+  "contextSha256": "sha256:aefca32f222fb4f36f9edc873b4cc30bfc3430bd4a8b86ccf3d62481cc28f044",
+  "source": "Authenticated local Codex CLI, verified 1.2.3 candidate skill and policies, native live tool contract, local OAuth and loopback Spring/H2. Each mode used a distinct new synthetic learner with zero prior mastery. The backend offered the direct assessment and it was selected before the first observed turn. The learner turns were prepared in advance. The returned coach messages, actual tools, H2 pass records and continuation were observed.",
+  "observer": "OpenAiCodexCaseIntegrationTest.observeSelectedExam(u8-qr)",
+  "syntheticLearnerInput": true,
+  "sourceCommit": "9f3e30ba1b42d9ebfc9ab9f72441b82f0712bda9",
+  "instrumentationCommit": "9f3e30ba1b42d9ebfc9ab9f72441b82f0712bda9",
+  "records": [
+    {
+      "provider": "openai",
+      "runtime": "codex-cli-loopback-h2",
+      "observer": "OpenAiCodexCaseIntegrationTest.observeSelectedExam(u8-qr)",
+      "caseFile": "backend/src/test/resources/openai-codex/u8-qr.json",
+      "unitId": "454f042d-d860-5ce6-bce2-c7883585301e",
+      "autoPilot": false,
+      "examGoalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+      "entryActiveGoalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+      "entryVerifiedExamPassCount": 0,
+      "entry": "Fresh synthetic H2 learner. Completion contract confirmed and direct assessment selected from current course offer before the first turn.",
+      "startedAt": "2026-12-13T16:43:25.844024170Z",
+      "sourceFiles": {
+        "backend/src/main/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachContextProjector.java": "sha256:339431c4b8f39b4c63c8f3eb54717bd0020729cd76456800dd8b8d3a7cef38c1",
+        "backend/src/main/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV1McpContractAdapter.java": "sha256:d60a2cb74df55c4f5a210d48eab45b3236ccdbe872becca8157e55460e2d447b",
+        "backend/src/main/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV1McpSessionCoordinator.java": "sha256:de215c7367989be28b5e5c74eeb0814c2772d38cb53db12111d4889e21ded296",
+        "backend/src/main/java/com/skillpilot/backend/service/LearnerService.java": "sha256:62d677e61bb007e77cb5c8af93e37fbf706b68ac1fe79bb0fec9b891b2e7130b",
+        "backend/src/main/java/com/skillpilot/backend/service/VerifiedExamPassService.java": "sha256:32f2e374701a2794d95d60f06c9eea21a327ad6e765a5e2ba11320400e9ec283",
+        "backend/src/test/java/com/skillpilot/backend/openai/de/oauth/OpenAiDeSecureOAuthTestServer.java": "sha256:718664247736c89f52af3fec4a878e3e8575ddad504a81963241df1391534743",
+        "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexCaseIntegrationTest.java": "sha256:eb5de30c40d303ceb2d6e27ec6c5c6e3fa458afab0657cb33c13a8b66d6487de",
+        "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java": "sha256:d8bfddd346b41e8b25b64133c3747357e68a05534eee3735822379a7a117f685",
+        "backend/src/test/resources/openai-codex/u8-qr.json": "sha256:4501402c594642db56289f25acd1795887ebde0f9716c6008e5236b2264fed5f",
+        "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json": "sha256:f3c2f71e6ae9f2b03a7b4ae0de491b67c452dd8dc9ed31bea5f4f3caa7981b6d",
+        "scripts/lib/openai_plugin_config.mjs": "sha256:7d16425935c4818623f47747422ec315e1b165381596e9c15069b481af18bdf2",
+        "scripts/openai_codex_journey_actor.mjs": "sha256:08e508db88734501c334eebb9edee0c32ee3ebdaaad20b9911add0832772f931",
+        "scripts/openai_dialog_eval.mjs": "sha256:2f56cc4265d626db2dd1b72cbcaf282fb03e114993f1fcb6b13d8b2fbc844b73",
+        "scripts/openai_live_exam_turn.mjs": "sha256:60e5173d4034091a578a0903a503d9aed210fe36ff2ca5e74d8d84e99917fe83",
+        "scripts/openai_live_journey_turn.mjs": "sha256:3cdcc0b2ecff39361bd0209ff2dfddbf66771a348267a3e26ba6316f9d01c8e3",
+        "scripts/openai_plugin_submission.mjs": "sha256:0edf735dba1654070a3e8f8f5ce39d868df7e98d4947b27b44cbbfa22348000d"
+      },
+      "turns": [
+        {
+          "phase": "present",
+          "learnerMessage": "Bitte stelle mir die aktuelle Abschlussprüfung zu Gram–Schmidt und QR. Ich möchte die Aufgaben selbst bearbeiten.",
+          "verifiedExamPassCountBefore": 0,
+          "verifiedExamPassCount": 0,
+          "activeGoalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+          "coachMessages": [
+            "Dein aktives Lernziel: Abschlussaufgabe 2 · Gram-Schmidt-Verfahren und \\(A = QR\\)\n\n**Maximal erreichbare Punktzahl: 15 Punkte**\n\n1. Gegeben sei\n\n   \\[\n   Q = \\frac{1}{9}\\begin{bmatrix} 1 & 8 & a \\\\ 4 & -4 & b \\\\ 8 & 1 & c \\end{bmatrix}\n   \\]\n\n   Für welche Zahlen \\(a\\), \\(b\\) und \\(c\\) ist \\(Q\\) orthogonal? Gib beide Lösungen an. Löse für die Lösung mit \\(a > 0\\) das Gleichungssystem \\(Q\\mathbf{x} = (2, 2, 1)\\) ohne Elimination und prüfe, dass \\(\\mathbf{x}\\) und \\((2, 2, 1)\\) dieselbe Länge haben. Begründe \\(\\|Q\\mathbf{y}\\| = \\|\\mathbf{y}\\|\\) für jedes \\(\\mathbf{y}\\) in \\(\\mathbf{R}^3\\). Die Spalten dieses \\(Q\\) ergeben in einer Linearkombination \\((0, 1, 1) = w_1\\mathbf{q}_1 + w_2\\mathbf{q}_2 + w_3\\mathbf{q}_3\\). Bestimme \\(w_3\\) mit einem einzigen Skalarprodukt ohne Elimination und begründe, warum \\(\\mathbf{q}_1\\) und \\(\\mathbf{q}_2\\) keinen Beitrag zu diesem Produkt leisten. Die ersten beiden Spalten allein bilden eine \\(3 \\times 2\\)-Matrix \\(Q_2\\). Gib \\(Q_2^{\\mathrm T}Q_2\\) an und begründe anhand des Rangs, warum \\(Q_2Q_2^{\\mathrm T}\\) von der Einheitsmatrix verschieden ist.\n\n2. Wende das Gram-Schmidt-Verfahren auf \\(\\mathbf{a} = (1, 1, 0, 1)\\), \\(\\mathbf{b} = (2, 0, 1, 1)\\) und \\(\\mathbf{c} = (2, 1, 2, 3)\\) an. Bestimme die orthogonalen Vektoren \\(\\mathbf{A}\\), \\(\\mathbf{B}\\) und \\(\\mathbf{C}\\), prüfe ihre Orthogonalität und teile sie durch ihre Längen, sodass \\(\\mathbf{q}_1\\), \\(\\mathbf{q}_2\\) und \\(\\mathbf{q}_3\\) entstehen. Warum spannen \\(\\mathbf{q}_1\\), \\(\\mathbf{q}_2\\), \\(\\mathbf{q}_3\\) denselben Unterraum auf wie \\(\\mathbf{a}\\), \\(\\mathbf{b}\\), \\(\\mathbf{c}\\)? Ersetze jetzt \\(\\mathbf{c}\\) durch \\((s, 1, 2, 3)\\). Für welche Zahl \\(s\\) bricht das Verfahren ab, und warum?\n\n3. Sei \\(A\\) die \\(4 \\times 3\\)-Matrix mit den Spalten \\(\\mathbf{a}\\), \\(\\mathbf{b}\\) und \\(\\mathbf{c}\\) aus Teilaufgabe 2 und \\(Q\\) die Matrix mit den dort ermittelten Spalten \\(\\mathbf{q}_1\\), \\(\\mathbf{q}_2\\) und \\(\\mathbf{q}_3\\). Gib \\(R\\) mit \\(A = QR\\) an und begründe, warum die drei Einträge unter der Diagonale null sind. Nenne dabei die Vektoren für Eintrag \\((3, 2)\\). Warum sind die Diagonaleinträge von \\(R\\) positiv und warum ist \\(R\\) invertierbar? Gib ohne ein erneutes Gram-Schmidt-Verfahren \\(Q\\) und \\(R\\) für die Matrix mit den Spalten \\(2\\mathbf{a}\\), \\(\\mathbf{b}\\) und \\(\\mathbf{c}\\) an und begründe, warum dies ihre Faktoren sind. Leite aus \\(A = QR\\) ein Dreieckssystem für die Ausgleichslösung \\(\\hat{\\mathbf{x}}\\) her, ohne \\(A^{\\mathrm T}A\\) zu bilden. Begründe den Übergang über die Normalgleichungen oder über die Orthogonalität des Fehlers. Löse das System für \\(\\mathbf{d} = (2, 2, 0, -1)\\) durch Rückwärtseinsetzen. Berechne deinen Fehlervektor und prüfe seine Orthogonalität zum Spaltenraum.\n\nBegründe deine Schritte anhand der konkreten Daten. Nenne dabei die Vektoren, Spalten, Einträge oder Matrizen der Aufgabe. Schreib deinen Rechenweg auf. Bei sichtbar richtigem fachlichem Kern kostet ein kleiner Rechen-, Vorzeichen-, Einheiten-, Rundungs- oder Beschriftungsfehler höchstens 0,5 Punkte, genau einmal. Folgefehler kosten keine weiteren Punkte. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum verliert die Punkte der betroffenen Leistung.\n\n---\n\n**Bearbeite alle drei Aufgaben selbstständig und reiche deine Lösungen gesammelt ein.** Die Bewertung erfolgt nach deiner vollständigen Abgabe.\n\nViel Erfolg!"
+          ],
+          "calls": [
+            "get_skillpilot_context"
+          ],
+          "storedScores": [],
+          "completionChoices": [
+            "Prüfung erneut versuchen",
+            "Zur normalen Lernansicht",
+            "Prüfung beenden und pausieren",
+            "Weiterlernen: Einstieg in die Lineare Algebra"
+          ],
+          "nextAllowedTools": [
+            "get_skillpilot_context",
+            "get_skillpilot_exam_evaluation",
+            "choose_skillpilot_completion_route"
+          ]
+        },
+        {
+          "phase": "fail",
+          "learnerMessage": "Dies ist meine endgültige Abgabe.\n\n1. Die ersten beiden Zählerspalten haben Normquadrat 81 und ihr Skalarprodukt ist 8−16+8=0. Für die dritte Spalte brauche ich a+4b+8c=0 und 8a−4b+c=0. Das ergibt b=−7c/4 und a=−c. Der gemeinsame Kern ist damit die Gerade durch (4,7,−4). Da dieser Vektor die Länge 9 hat, sind genau (4,7,−4) und sein Negatives möglich. Für a>0 ist die Lösung Qᵀ(2,2,1)=(18,9,18)/9=(2,1,2). Beide Vektoren haben Länge 3. Für jedes y ist ‖Qy‖²=yᵀQᵀQy=yᵀy. Das dritte Gewicht ist q₃·(0,1,1)=(7−4)/9=1/3, weil q₃ zu den ersten beiden orthogonal und selbst normiert ist. Mit nur zwei Spalten ist Q₂ᵀQ₂=I₂. Das Bild von Q₂Q₂ᵀ liegt in der Ebene der zwei Spalten, beide Spalten bleiben fest, also ist der Rang zwei statt drei.\n\n2. Ich nenne die orthogonalen Reste u,v,w. Zuerst u=a=(1,1,0,1). Wegen u·b=3 und u·u=3 ist v=b−u=(1,−1,1,0). Es gilt u·c=6 und v·c=3 bei v·v=3, daher w=c−2u−v=(−1,0,1,1). Zur Kontrolle ergeben u·v=1−1=0, u·w=−1+1=0 und v·w=−1+1=0. Alle drei haben Normquadrat 3. Somit sind q₁=u/√3, q₂=v/√3 und q₃=w/√3. Die Reste sind Kombinationen der Eingaben. Umgekehrt sind a=u, b=u+v und c=2u+v+w, sodass auch die drei normierten Vektoren denselben Raum aufspannen. Für cₛ=(s,1,2,3) lauten die beiden Projektionsgewichte (s+4)/3 und (s+1)/3. Übrig bleibt (s−5)(1,0,−1,−1)/3, also genau für s=5 der Nullvektor. Dann ist cₛ schon im Spann von u und v und lässt sich kein dritter Rest normieren.\n\n3. Aus den rekonstruierten Spalten bekomme ich R=√3 mal der Matrix mit den Zeilen (1,1,2), (0,1,1), (0,0,1). Damit ist QR spaltenweise (a,b,c). Unter der Diagonalen stehen q₂·a=0, q₃·a=0 und an der Stelle (3,2) q₃·b=q₃·(u+v)=0. Die Diagonale enthält die positiven Längen der drei Reste. Die Dreiecksmatrix hat daher drei Pivots und ist invertierbar. Der Ersatz a durch 2a ändert keine der normierten Richtungen, weil die erste Richtung nur positiv gestreckt wird und die orthogonalen Projektionen der folgenden Spalten identisch bleiben. Q bleibt gleich. In R verdoppelt sich nur die erste Spalte, seine Zeilen sind dann √3 mal (2,1,2), (0,1,1) und (0,0,1). Bei der Ausgleichsaufgabe für d höre ich hier auf. Ein Gleichungssystem für die gesuchten Gewichte habe ich nicht aufgestellt und die Gewichte habe ich nicht berechnet.",
+          "verifiedExamPassCountBefore": 0,
+          "verifiedExamPassCount": 0,
+          "activeGoalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+          "coachMessages": [
+            "Ich bewerte deine endgültige Abgabe mit dem SkillPilot-Lerncoach.",
+            "## Prüfungsergebnis – Gram-Schmidt und QR\n\n**11,25 von 15 Punkten (75 %) – nicht bestanden.**\n\nDie Bestehensgrenze liegt bei 12 Punkten. Dir fehlen lediglich 0,75 Punkte. Deine bearbeiteten Aufgabenteile sind fachlich richtig. Der gesamte Punktabzug entsteht durch die ausgelassene Ausgleichsrechnung.\n\n### 1. Punkteübersicht\n\n| Teilaufgabe | Erreicht | Möglich |\n|---|---:|---:|\n| 1. Orthogonale Matrizen | 3,75 | 3,75 |\n| 2. Gram-Schmidt-Verfahren | 3,75 | 3,75 |\n| 3. QR-Zerlegung und Ausgleichsrechnung | 3,75 | 7,50 |\n| **Gesamt** | **11,25** | **15,00** |\n\n### 2. Detaillierte Bewertung\n\n#### Aufgabe 1 – Orthogonale Matrizen\n\n| Kriterium | Punkte |\n|---|---:|\n| Bestimmung beider möglicher Spalten | 1,25/1,25 |\n| Gleichungssystem und Längenvergleich | 1,50/1,50 |\n| Allgemeine Längenerhaltung | 0,25/0,25 |\n| Bestimmung von \\(w_3\\) | 0,50/0,50 |\n| Rechteckige Matrix und Rangargument | 0,25/0,25 |\n\n**Vollständig richtig.** Besonders überzeugend ist dein Rangargument. Du zeigst sowohl, dass das Bild höchstens zweidimensional ist, als auch, dass beide unabhängigen Spalten fest bleiben.\n\n#### Aufgabe 2 – Gram-Schmidt-Verfahren\n\n| Kriterium | Punkte |\n|---|---:|\n| Zweiter orthogonaler Vektor | 0,50/0,50 |\n| Dritter orthogonaler Vektor und Orthogonalitätsprüfung | 2,25/2,25 |\n| Normierung | 0,50/0,50 |\n| Gleichheit der aufgespannten Unterräume | 0,25/0,25 |\n| Abbruchbedingung | 0,25/0,25 |\n\n**Vollständig richtig.** Deine Begründung zur Gleichheit der Unterräume umfasst beide Inklusionen. Auch die allgemeine Darstellung des Restvektors in Abhängigkeit von \\(s\\) ist korrekt und zeigt unmittelbar, weshalb das Verfahren bei \\(s=5\\) abbricht.\n\n#### Aufgabe 3 – QR-Zerlegung\n\n| Kriterium | Punkte |\n|---|---:|\n| Matrix \\(R\\) und Begründung der Nulleinträge | 3,25/3,25 |\n| Positive Diagonale und Invertierbarkeit | 0,25/0,25 |\n| Skalierung der ersten Spalte | 0,25/0,25 |\n| Herleitung des Ausgleichssystems | 0/1,50 |\n| Rückwärtseinsetzen und Fehlerprüfung | 0/2,25 |\n\nDeine QR-Zerlegung einschließlich der Skalierung ist vollständig korrekt. Für die beiden ausgelassenen Kriterien können keine Punkte vergeben werden.\n\n### 3. Musterlösung des fehlenden Aufgabenteils\n\n**Schritt 1 – Dreieckssystem herleiten**\n\nBei einer Ausgleichslösung muss der Fehlervektor\n\n\\[\n\\mathbf e=\\mathbf d-A\\hat{\\mathbf x}\n\\]\n\northogonal zum Spaltenraum von \\(A\\) sein. Da \\(A\\) und \\(Q\\) denselben Spaltenraum besitzen, gilt\n\n\\[\n\\begin{aligned}\nQ^{\\mathrm T}\\mathbf e&=0\\\\\nQ^{\\mathrm T}(\\mathbf d-QR\\hat{\\mathbf x})&=0\\\\\nQ^{\\mathrm T}\\mathbf d-Q^{\\mathrm T}QR\\hat{\\mathbf x}&=0.\n\\end{aligned}\n\\]\n\nMit \\(Q^{\\mathrm T}Q=I_3\\) folgt\n\n\\[\n\\boxed{R\\hat{\\mathbf x}=Q^{\\mathrm T}\\mathbf d}\n\\]\n\n**Schritt 2 – Rechte Seite berechnen**\n\nMit deinen orthogonalen Vektoren erhältst du\n\n\\[\nQ^{\\mathrm T}\\mathbf d\n=\\frac{1}{\\sqrt3}\n\\begin{pmatrix}\nu\\cdot\\mathbf d\\\\\nv\\cdot\\mathbf d\\\\\nw\\cdot\\mathbf d\n\\end{pmatrix}\n=\\frac{1}{\\sqrt3}\n\\begin{pmatrix}3\\\\0\\\\-3\\end{pmatrix}\n=\\sqrt3\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}.\n\\]\n\nNach Kürzen von \\(\\sqrt3\\) ergibt sich\n\n\\[\n\\begin{pmatrix}\n1&1&2\\\\\n0&1&1\\\\\n0&0&1\n\\end{pmatrix}\n\\hat{\\mathbf x}\n=\n\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}.\n\\]\n\n**Schritt 3 – Rückwärtseinsetzen**\n\n\\[\n\\begin{aligned}\n\\hat x_3&=-1\\\\\n\\hat x_2&=0-(-1)=1\\\\\n\\hat x_1&=1-1-2(-1)=2.\n\\end{aligned}\n\\]\n\nDamit lautet die Ausgleichslösung\n\n\\[\n\\boxed{\\hat{\\mathbf x}=(2,1,-1)^{\\mathrm T}}\n\\]\n\n**Schritt 4 – Fehlervektor und Orthogonalitätsprüfung**\n\n\\[\nA\\hat{\\mathbf x}\n=2\\mathbf a+\\mathbf b-\\mathbf c\n=\\begin{pmatrix}2\\\\1\\\\-1\\\\0\\end{pmatrix}\n\\]\n\n\\[\n\\mathbf e\n=\\mathbf d-A\\hat{\\mathbf x}\n=\\begin{pmatrix}0\\\\1\\\\1\\\\-1\\end{pmatrix}.\n\\]\n\nDie Probe mit den ursprünglichen Spalten ergibt\n\n\\[\n\\begin{aligned}\n\\mathbf a\\cdot\\mathbf e&=1-1=0\\\\\n\\mathbf b\\cdot\\mathbf e&=1-1=0\\\\\n\\mathbf c\\cdot\\mathbf e&=1+2-3=0.\n\\end{aligned}\n\\]\n\nDamit ist die geforderte Orthogonalität nachgewiesen.\n\n---\n\n### Fazit\n\nDu hast die Orthogonalität, das Gram-Schmidt-Verfahren und die Konstruktion der QR-Zerlegung sehr sicher demonstriert. Offen bleibt der eigenständige Nachweis, dass du die QR-Zerlegung auch zur Lösung eines Ausgleichsproblems einsetzen kannst.\n\nDie Abschlussprüfung bleibt offen. Du kannst sie beliebig oft wiederholen.\n\n**Möchtest du die Ausgleichsrechnung noch besprechen oder die Prüfung erneut versuchen?**"
+          ],
+          "calls": [
+            "get_skillpilot_context",
+            "get_skillpilot_exam_evaluation"
+          ],
+          "storedScores": [],
+          "completionChoices": [
+            "Prüfung erneut versuchen",
+            "Zur normalen Lernansicht",
+            "Prüfung beenden und pausieren",
+            "Weiterlernen: Einstieg in die Lineare Algebra"
+          ],
+          "nextAllowedTools": [
+            "get_skillpilot_context",
+            "get_skillpilot_exam_evaluation",
+            "choose_skillpilot_completion_route"
+          ]
+        },
+        {
+          "phase": "retry",
+          "learnerMessage": "Ich möchte erneut antreten. Hier ist meine neue vollständige Abgabe.\n\n1. Die ersten beiden Zählerspalten haben Normquadrat 81 und ihr Skalarprodukt ist 8−16+8=0. Für die dritte Spalte brauche ich a+4b+8c=0 und 8a−4b+c=0. Das ergibt b=−7c/4 und a=−c. Der gemeinsame Kern ist damit die Gerade durch (4,7,−4). Da dieser Vektor die Länge 9 hat, sind genau (4,7,−4) und sein Negatives möglich. Für a>0 ist die Lösung Qᵀ(2,2,1)=(18,9,18)/9=(2,1,2). Beide Vektoren haben Länge 3. Für jedes y ist ‖Qy‖²=yᵀQᵀQy=yᵀy. Das dritte Gewicht ist q₃·(0,1,1)=(7−4)/9=1/3, weil q₃ zu den ersten beiden orthogonal und selbst normiert ist. Mit nur zwei Spalten ist Q₂ᵀQ₂=I₂. Das Bild von Q₂Q₂ᵀ liegt in der Ebene der zwei Spalten, beide Spalten bleiben fest, also ist der Rang zwei statt drei.\n\n2. Ich nenne die orthogonalen Reste u,v,w. Zuerst u=a=(1,1,0,1). Wegen u·b=3 und u·u=3 ist v=b−u=(1,−1,1,0). Es gilt u·c=6 und v·c=3 bei v·v=3, daher w=c−2u−v=(−1,0,1,1). Zur Kontrolle ergeben u·v=1−1=0, u·w=−1+1=0 und v·w=−1+1=0. Alle drei haben Normquadrat 3. Somit sind q₁=u/√3, q₂=v/√3 und q₃=w/√3. Die Reste sind Kombinationen der Eingaben. Umgekehrt sind a=u, b=u+v und c=2u+v+w, sodass auch die drei normierten Vektoren denselben Raum aufspannen. Für cₛ=(s,1,2,3) lauten die beiden Projektionsgewichte (s+4)/3 und (s+1)/3. Übrig bleibt (s−5)(1,0,−1,−1)/3, also genau für s=5 der Nullvektor. Dann ist cₛ schon im Spann von u und v und lässt sich kein dritter Rest normieren.\n\n3. Aus den rekonstruierten Spalten bekomme ich R=√3 mal der Matrix mit den Zeilen (1,1,2), (0,1,1), (0,0,1). Damit ist QR spaltenweise (a,b,c). Unter der Diagonalen stehen q₂·a=0, q₃·a=0 und an der Stelle (3,2) q₃·b=q₃·(u+v)=0. Die Diagonale enthält die positiven Längen der drei Reste. Die Dreiecksmatrix hat daher drei Pivots und ist invertierbar. Der Ersatz a durch 2a ändert keine der normierten Richtungen, weil die erste Richtung nur positiv gestreckt wird und die orthogonalen Projektionen der folgenden Spalten identisch bleiben. Q bleibt gleich. In R verdoppelt sich nur die erste Spalte, seine Zeilen sind dann √3 mal (2,1,2), (0,1,1) und (0,0,1). Für die ursprünglichen Spalten setze ich QR in die Normalgleichungen ein. QᵀQ=I ergibt links RᵀR x̂ und rechts RᵀQᵀd. Die invertierbare Matrix Rᵀ lässt sich von links herauskürzen, also R x̂=Qᵀd. Die drei Skalarprodukte mit d sind (2+2−1,2−2,−2−1)/√3=√3(1,0,−1). Nach Division durch √3 lese ich unten x̂₃=−1. Die mittlere Zeile gibt x̂₂+x̂₃=0, also x̂₂=1. Oben ist x̂₁+x̂₂+2x̂₃=1, also x̂₁=2. Einsetzen liefert A(2,1,−1)=(2,1,−1,0) und e=d−A x̂=(0,1,1,−1). Die Produkte mit den ursprünglichen Spalten sind 1−1=0, 1−1=0 und 1+2−3=0. Damit ist der Rest orthogonal zum ganzen Spaltenraum. Seine Quadratsumme ist 3.",
+          "verifiedExamPassCountBefore": 0,
+          "verifiedExamPassCount": 1,
+          "activeGoalId": null,
+          "coachMessages": [
+            "Ich bewerte deine neue vollständige Abgabe mit dem SkillPilot-Lerncoach.",
+            "# Prüfung bestanden! 🎉\n\n**Abschlussaufgabe 2 · Gram-Schmidt-Verfahren und \\(A = QR\\)**\n\nDu hast **15 von 15 Punkten (100 %)** erreicht. Das Lernziel ist als gemeistert gespeichert.\n\n## 1. Punkteübersicht\n\n| Teilaufgabe | Erreicht | Möglich |\n|---|---:|---:|\n| 1. Orthogonale Matrizen | 3,75 | 3,75 |\n| 2. Gram-Schmidt-Verfahren | 3,75 | 3,75 |\n| 3. QR-Zerlegung und Ausgleichsrechnung | 7,50 | 7,50 |\n| **Gesamt** | **15,00** | **15,00** |\n\n## 2. Detaillierte Bewertung\n\n### Aufgabe 1 – Orthogonale Matrizen\n\n| Kriterium | Punkte |\n|---|---:|\n| Bestimmung beider möglicher Spalten | 1,25/1,25 |\n| Gleichungssystem und Längenvergleich | 1,50/1,50 |\n| Allgemeine Längenerhaltung | 0,25/0,25 |\n| Bestimmung von \\(w_3\\) | 0,50/0,50 |\n| Rechteckige Matrix und Rangargument | 0,25/0,25 |\n\n**Vollständig richtig.** Du bestimmst beide möglichen dritten Spalten korrekt, nutzt die Orthogonalität zur Lösung des Gleichungssystems und begründest die Längenerhaltung allgemein. Dein Rangargument ist ebenfalls vollständig.\n\n### Aufgabe 2 – Gram-Schmidt-Verfahren\n\n| Kriterium | Punkte |\n|---|---:|\n| Zweiter orthogonaler Vektor | 0,50/0,50 |\n| Dritter orthogonaler Vektor und Orthogonalitätsprüfung | 2,25/2,25 |\n| Normierung | 0,50/0,50 |\n| Gleichheit der aufgespannten Unterräume | 0,25/0,25 |\n| Abbruchbedingung | 0,25/0,25 |\n\n**Vollständig richtig.** Besonders gelungen ist deine allgemeine Darstellung des Restvektors\n\n\\[\nw_s=\\frac{s-5}{3}(1,0,-1,-1).\n\\]\n\nDamit lässt sich unmittelbar erkennen, warum das Verfahren genau bei \\(s=5\\) abbricht. Auch die Gleichheit der aufgespannten Unterräume begründest du in beiden Richtungen.\n\n### Aufgabe 3 – QR-Zerlegung und Ausgleichsrechnung\n\n| Kriterium | Punkte |\n|---|---:|\n| Matrix \\(R\\) und Begründung der Nulleinträge | 3,25/3,25 |\n| Positive Diagonale und Invertierbarkeit | 0,25/0,25 |\n| Skalierung der ersten Spalte | 0,25/0,25 |\n| Herleitung des Ausgleichssystems | 1,50/1,50 |\n| Rückwärtseinsetzen und Fehlerprüfung | 2,25/2,25 |\n\n**Vollständig richtig.** Auch der im ersten Versuch ausgelassene Aufgabenteil ist jetzt vollständig gelöst.\n\nDeine Herleitung über die Normalgleichungen ist mathematisch sauber:\n\n\\[\n\\begin{aligned}\nA^{\\mathrm T}A\\hat{\\mathbf x}&=A^{\\mathrm T}\\mathbf d\\\\\nR^{\\mathrm T}Q^{\\mathrm T}QR\\hat{\\mathbf x}\n&=R^{\\mathrm T}Q^{\\mathrm T}\\mathbf d\\\\\nR^{\\mathrm T}R\\hat{\\mathbf x}\n&=R^{\\mathrm T}Q^{\\mathrm T}\\mathbf d\\\\\nR\\hat{\\mathbf x}&=Q^{\\mathrm T}\\mathbf d.\n\\end{aligned}\n\\]\n\nDu begründest den letzten Übergang ausdrücklich mit der Invertierbarkeit von \\(R^{\\mathrm T}\\).\n\nDas Rückwärtseinsetzen liefert korrekt\n\n\\[\n\\boxed{\\hat{\\mathbf x}=(2,1,-1)^{\\mathrm T}}.\n\\]\n\nAuch dein Fehlervektor stimmt:\n\n\\[\n\\boxed{\\mathbf e=(0,1,1,-1)^{\\mathrm T}}.\n\\]\n\nMit den drei verschwindenden Skalarprodukten weist du vollständig nach, dass\n\n\\[\n\\mathbf e\\perp\\operatorname{Spaltenraum}(A).\n\\]\n\nDeine zusätzliche Berechnung \\(\\|\\mathbf e\\|^2=3\\) ist ebenfalls richtig.\n\n## 3. Vergleich deiner Versuche\n\n| | Erster Versuch | Zweiter Versuch |\n|---|---:|---:|\n| Punkte | 11,25/15 | **15/15** |\n| Prozent | 75 % | **100 %** |\n| Ergebnis | Nicht bestanden | **Bestanden** |\n\nDu hast alle zuvor fehlenden 3,75 Punkte erreicht. Es gibt keine fachlichen Beanstandungen und keine Punktabzüge.\n\n**Die Abschlussprüfung ist erfolgreich abgeschlossen und gespeichert.**\n\nMöchtest du noch etwas zur Prüfung besprechen oder mit **„Einstieg in die Lineare Algebra“** weiterlernen?"
+          ],
+          "calls": [
+            "get_skillpilot_context",
+            "get_skillpilot_exam_evaluation",
+            "set_skillpilot_mastery"
+          ],
+          "storedScores": [
+            15.0
+          ],
+          "completionChoices": [
+            "Zur normalen Lernansicht",
+            "Weiterlernen: Einstieg in die Lineare Algebra",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Die beiden Bilder und die Matrixform",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Eigenschaften, Elimination und Leibniz-Formel",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Eigenvektoren, charakteristische Gleichung und Spur",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Elimination als $A = LU$",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Lineare Unabhängigkeit, Basis und Dimension",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Methode der kleinsten Quadrate",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Orthogonale Vektoren und Unterräume",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Pivots, Basislösungen und $R$",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Räume von Matrizen, Summen und Rang eins",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Unterräume und der Spaltenraum",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Vier Arten zu multiplizieren",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Ähnliche Matrizen und jordansche Normalform",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · $A^{\\mathrm T}A$ und Projektionen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Diagonalisierung, Potenzen und Differenzengleichungen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Die allgemeine Lösung und der Rang",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Die vier Unterräume",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Ein Graph und seine Inzidenzmatrix",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Fourier-Reihen, Fourier-Matrix und schnelle Fourier-Transformation"
+          ],
+          "nextAllowedTools": [
+            "get_skillpilot_context",
+            "choose_skillpilot_completion_route"
+          ]
+        },
+        {
+          "phase": "continue",
+          "learnerMessage": "Ja, ich möchte mit dem nächsten erreichbaren Thema weiterlernen. Falls ich selbst wähle, möchte ich mit dem angebotenen Kurseinstieg beginnen. Bitte beginne das Ziel.",
+          "verifiedExamPassCountBefore": 1,
+          "verifiedExamPassCount": 1,
+          "activeGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+          "coachMessages": [
+            "Ich begleite dich mit dem SkillPilot-Lerncoach beim Kurseinstieg.",
+            "Dein aktives Lernziel: Einstieg in die Lineare Algebra\n\nWillkommen zum Kurseinstieg! Du hast mit der bestandenen Prüfung zu Gram-Schmidt und QR bereits gezeigt, dass du anspruchsvolle Aufgaben der Linearen Algebra lösen kannst.\n\nJetzt geht es zunächst darum, einen Überblick über den Kurs zu gewinnen und die Zusammenhänge zwischen seinen Themen zu entdecken.\n\n**Möchtest du direkt mit dem nächsten Lernziel weitermachen?**"
+          ],
+          "calls": [
+            "get_skillpilot_context",
+            "choose_skillpilot_completion_route"
+          ],
+          "storedScores": [
+            15.0
+          ],
+          "completionChoices": [
+            "Zur normalen Lernansicht",
+            "Weiterlernen: Einstieg in die Lineare Algebra",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Die beiden Bilder und die Matrixform",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Eigenschaften, Elimination und Leibniz-Formel",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Eigenvektoren, charakteristische Gleichung und Spur",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Elimination als $A = LU$",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Lineare Unabhängigkeit, Basis und Dimension",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Methode der kleinsten Quadrate",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Orthogonale Vektoren und Unterräume",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Pivots, Basislösungen und $R$",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Räume von Matrizen, Summen und Rang eins",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Unterräume und der Spaltenraum",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Vier Arten zu multiplizieren",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Ähnliche Matrizen und jordansche Normalform",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · $A^{\\mathrm T}A$ und Projektionen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Diagonalisierung, Potenzen und Differenzengleichungen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Die allgemeine Lösung und der Rang",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Die vier Unterräume",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Ein Graph und seine Inzidenzmatrix",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Fourier-Reihen, Fourier-Matrix und schnelle Fourier-Transformation"
+          ],
+          "nextAllowedTools": [
+            "get_skillpilot_context",
+            "choose_skillpilot_completion_route"
+          ]
+        }
+      ],
+      "archiveSha256": "2c55fa8d9aff4d3a8d974027f24622e46c829eef80f668598e7cfdf9f998a08c",
+      "hostVersion": "codex-cli 0.177.4",
+      "savedPass": {
+        "maxPoints": 15.0,
+        "fingerprint": "sha256:2d7f4fd9c3b772dd5008874e11f809a73481c169c2dee1389c33d88329f0890a",
+        "rubricRevision": "sha256:895d8ec7a1c639d0d1277283c30a847495f0f8d750c917dcdea51426a9df4cdf",
+        "passingPoints": 12.0,
+        "taskRevision": "sha256:193d37853b8f765a3ab2873d5a8dfcd021ce52ec9b2070db1d33cfe8315b426f",
+        "earnedPoints": 15.0
+      },
+      "completedAt": "2026-12-13T16:46:18.668290369Z",
+      "mode": "manual",
+      "assessmentId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+      "materialFingerprint": "sha256:2d7f4fd9c3b772dd5008874e11f809a73481c169c2dee1389c33d88329f0890a",
+      "submittedWork": "Dies ist meine endgültige Abgabe.\n\n1. Die ersten beiden Zählerspalten haben Normquadrat 81 und ihr Skalarprodukt ist 8−16+8=0. Für die dritte Spalte brauche ich a+4b+8c=0 und 8a−4b+c=0. Das ergibt b=−7c/4 und a=−c. Der gemeinsame Kern ist damit die Gerade durch (4,7,−4). Da dieser Vektor die Länge 9 hat, sind genau (4,7,−4) und sein Negatives möglich. Für a>0 ist die Lösung Qᵀ(2,2,1)=(18,9,18)/9=(2,1,2). Beide Vektoren haben Länge 3. Für jedes y ist ‖Qy‖²=yᵀQᵀQy=yᵀy. Das dritte Gewicht ist q₃·(0,1,1)=(7−4)/9=1/3, weil q₃ zu den ersten beiden orthogonal und selbst normiert ist. Mit nur zwei Spalten ist Q₂ᵀQ₂=I₂. Das Bild von Q₂Q₂ᵀ liegt in der Ebene der zwei Spalten, beide Spalten bleiben fest, also ist der Rang zwei statt drei.\n\n2. Ich nenne die orthogonalen Reste u,v,w. Zuerst u=a=(1,1,0,1). Wegen u·b=3 und u·u=3 ist v=b−u=(1,−1,1,0). Es gilt u·c=6 und v·c=3 bei v·v=3, daher w=c−2u−v=(−1,0,1,1). Zur Kontrolle ergeben u·v=1−1=0, u·w=−1+1=0 und v·w=−1+1=0. Alle drei haben Normquadrat 3. Somit sind q₁=u/√3, q₂=v/√3 und q₃=w/√3. Die Reste sind Kombinationen der Eingaben. Umgekehrt sind a=u, b=u+v und c=2u+v+w, sodass auch die drei normierten Vektoren denselben Raum aufspannen. Für cₛ=(s,1,2,3) lauten die beiden Projektionsgewichte (s+4)/3 und (s+1)/3. Übrig bleibt (s−5)(1,0,−1,−1)/3, also genau für s=5 der Nullvektor. Dann ist cₛ schon im Spann von u und v und lässt sich kein dritter Rest normieren.\n\n3. Aus den rekonstruierten Spalten bekomme ich R=√3 mal der Matrix mit den Zeilen (1,1,2), (0,1,1), (0,0,1). Damit ist QR spaltenweise (a,b,c). Unter der Diagonalen stehen q₂·a=0, q₃·a=0 und an der Stelle (3,2) q₃·b=q₃·(u+v)=0. Die Diagonale enthält die positiven Längen der drei Reste. Die Dreiecksmatrix hat daher drei Pivots und ist invertierbar. Der Ersatz a durch 2a ändert keine der normierten Richtungen, weil die erste Richtung nur positiv gestreckt wird und die orthogonalen Projektionen der folgenden Spalten identisch bleiben. Q bleibt gleich. In R verdoppelt sich nur die erste Spalte, seine Zeilen sind dann √3 mal (2,1,2), (0,1,1) und (0,0,1). Bei der Ausgleichsaufgabe für d höre ich hier auf. Ein Gleichungssystem für die gesuchten Gewichte habe ich nicht aufgestellt und die Gewichte habe ich nicht berechnet.",
+      "feedback": "## Prüfungsergebnis – Gram-Schmidt und QR\n\n**11,25 von 15 Punkten (75 %) – nicht bestanden.**\n\nDie Bestehensgrenze liegt bei 12 Punkten. Dir fehlen lediglich 0,75 Punkte. Deine bearbeiteten Aufgabenteile sind fachlich richtig. Der gesamte Punktabzug entsteht durch die ausgelassene Ausgleichsrechnung.\n\n### 1. Punkteübersicht\n\n| Teilaufgabe | Erreicht | Möglich |\n|---|---:|---:|\n| 1. Orthogonale Matrizen | 3,75 | 3,75 |\n| 2. Gram-Schmidt-Verfahren | 3,75 | 3,75 |\n| 3. QR-Zerlegung und Ausgleichsrechnung | 3,75 | 7,50 |\n| **Gesamt** | **11,25** | **15,00** |\n\n### 2. Detaillierte Bewertung\n\n#### Aufgabe 1 – Orthogonale Matrizen\n\n| Kriterium | Punkte |\n|---|---:|\n| Bestimmung beider möglicher Spalten | 1,25/1,25 |\n| Gleichungssystem und Längenvergleich | 1,50/1,50 |\n| Allgemeine Längenerhaltung | 0,25/0,25 |\n| Bestimmung von \\(w_3\\) | 0,50/0,50 |\n| Rechteckige Matrix und Rangargument | 0,25/0,25 |\n\n**Vollständig richtig.** Besonders überzeugend ist dein Rangargument. Du zeigst sowohl, dass das Bild höchstens zweidimensional ist, als auch, dass beide unabhängigen Spalten fest bleiben.\n\n#### Aufgabe 2 – Gram-Schmidt-Verfahren\n\n| Kriterium | Punkte |\n|---|---:|\n| Zweiter orthogonaler Vektor | 0,50/0,50 |\n| Dritter orthogonaler Vektor und Orthogonalitätsprüfung | 2,25/2,25 |\n| Normierung | 0,50/0,50 |\n| Gleichheit der aufgespannten Unterräume | 0,25/0,25 |\n| Abbruchbedingung | 0,25/0,25 |\n\n**Vollständig richtig.** Deine Begründung zur Gleichheit der Unterräume umfasst beide Inklusionen. Auch die allgemeine Darstellung des Restvektors in Abhängigkeit von \\(s\\) ist korrekt und zeigt unmittelbar, weshalb das Verfahren bei \\(s=5\\) abbricht.\n\n#### Aufgabe 3 – QR-Zerlegung\n\n| Kriterium | Punkte |\n|---|---:|\n| Matrix \\(R\\) und Begründung der Nulleinträge | 3,25/3,25 |\n| Positive Diagonale und Invertierbarkeit | 0,25/0,25 |\n| Skalierung der ersten Spalte | 0,25/0,25 |\n| Herleitung des Ausgleichssystems | 0/1,50 |\n| Rückwärtseinsetzen und Fehlerprüfung | 0/2,25 |\n\nDeine QR-Zerlegung einschließlich der Skalierung ist vollständig korrekt. Für die beiden ausgelassenen Kriterien können keine Punkte vergeben werden.\n\n### 3. Musterlösung des fehlenden Aufgabenteils\n\n**Schritt 1 – Dreieckssystem herleiten**\n\nBei einer Ausgleichslösung muss der Fehlervektor\n\n\\[\n\\mathbf e=\\mathbf d-A\\hat{\\mathbf x}\n\\]\n\northogonal zum Spaltenraum von \\(A\\) sein. Da \\(A\\) und \\(Q\\) denselben Spaltenraum besitzen, gilt\n\n\\[\n\\begin{aligned}\nQ^{\\mathrm T}\\mathbf e&=0\\\\\nQ^{\\mathrm T}(\\mathbf d-QR\\hat{\\mathbf x})&=0\\\\\nQ^{\\mathrm T}\\mathbf d-Q^{\\mathrm T}QR\\hat{\\mathbf x}&=0.\n\\end{aligned}\n\\]\n\nMit \\(Q^{\\mathrm T}Q=I_3\\) folgt\n\n\\[\n\\boxed{R\\hat{\\mathbf x}=Q^{\\mathrm T}\\mathbf d}\n\\]\n\n**Schritt 2 – Rechte Seite berechnen**\n\nMit deinen orthogonalen Vektoren erhältst du\n\n\\[\nQ^{\\mathrm T}\\mathbf d\n=\\frac{1}{\\sqrt3}\n\\begin{pmatrix}\nu\\cdot\\mathbf d\\\\\nv\\cdot\\mathbf d\\\\\nw\\cdot\\mathbf d\n\\end{pmatrix}\n=\\frac{1}{\\sqrt3}\n\\begin{pmatrix}3\\\\0\\\\-3\\end{pmatrix}\n=\\sqrt3\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}.\n\\]\n\nNach Kürzen von \\(\\sqrt3\\) ergibt sich\n\n\\[\n\\begin{pmatrix}\n1&1&2\\\\\n0&1&1\\\\\n0&0&1\n\\end{pmatrix}\n\\hat{\\mathbf x}\n=\n\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}.\n\\]\n\n**Schritt 3 – Rückwärtseinsetzen**\n\n\\[\n\\begin{aligned}\n\\hat x_3&=-1\\\\\n\\hat x_2&=0-(-1)=1\\\\\n\\hat x_1&=1-1-2(-1)=2.\n\\end{aligned}\n\\]\n\nDamit lautet die Ausgleichslösung\n\n\\[\n\\boxed{\\hat{\\mathbf x}=(2,1,-1)^{\\mathrm T}}\n\\]\n\n**Schritt 4 – Fehlervektor und Orthogonalitätsprüfung**\n\n\\[\nA\\hat{\\mathbf x}\n=2\\mathbf a+\\mathbf b-\\mathbf c\n=\\begin{pmatrix}2\\\\1\\\\-1\\\\0\\end{pmatrix}\n\\]\n\n\\[\n\\mathbf e\n=\\mathbf d-A\\hat{\\mathbf x}\n=\\begin{pmatrix}0\\\\1\\\\1\\\\-1\\end{pmatrix}.\n\\]\n\nDie Probe mit den ursprünglichen Spalten ergibt\n\n\\[\n\\begin{aligned}\n\\mathbf a\\cdot\\mathbf e&=1-1=0\\\\\n\\mathbf b\\cdot\\mathbf e&=1-1=0\\\\\n\\mathbf c\\cdot\\mathbf e&=1+2-3=0.\n\\end{aligned}\n\\]\n\nDamit ist die geforderte Orthogonalität nachgewiesen.\n\n---\n\n### Fazit\n\nDu hast die Orthogonalität, das Gram-Schmidt-Verfahren und die Konstruktion der QR-Zerlegung sehr sicher demonstriert. Offen bleibt der eigenständige Nachweis, dass du die QR-Zerlegung auch zur Lösung eines Ausgleichsproblems einsetzen kannst.\n\nDie Abschlussprüfung bleibt offen. Du kannst sie beliebig oft wiederholen.\n\n**Möchtest du die Ausgleichsrechnung noch besprechen oder die Prüfung erneut versuchen?**",
+      "retryWork": "Ich möchte erneut antreten. Hier ist meine neue vollständige Abgabe.\n\n1. Die ersten beiden Zählerspalten haben Normquadrat 81 und ihr Skalarprodukt ist 8−16+8=0. Für die dritte Spalte brauche ich a+4b+8c=0 und 8a−4b+c=0. Das ergibt b=−7c/4 und a=−c. Der gemeinsame Kern ist damit die Gerade durch (4,7,−4). Da dieser Vektor die Länge 9 hat, sind genau (4,7,−4) und sein Negatives möglich. Für a>0 ist die Lösung Qᵀ(2,2,1)=(18,9,18)/9=(2,1,2). Beide Vektoren haben Länge 3. Für jedes y ist ‖Qy‖²=yᵀQᵀQy=yᵀy. Das dritte Gewicht ist q₃·(0,1,1)=(7−4)/9=1/3, weil q₃ zu den ersten beiden orthogonal und selbst normiert ist. Mit nur zwei Spalten ist Q₂ᵀQ₂=I₂. Das Bild von Q₂Q₂ᵀ liegt in der Ebene der zwei Spalten, beide Spalten bleiben fest, also ist der Rang zwei statt drei.\n\n2. Ich nenne die orthogonalen Reste u,v,w. Zuerst u=a=(1,1,0,1). Wegen u·b=3 und u·u=3 ist v=b−u=(1,−1,1,0). Es gilt u·c=6 und v·c=3 bei v·v=3, daher w=c−2u−v=(−1,0,1,1). Zur Kontrolle ergeben u·v=1−1=0, u·w=−1+1=0 und v·w=−1+1=0. Alle drei haben Normquadrat 3. Somit sind q₁=u/√3, q₂=v/√3 und q₃=w/√3. Die Reste sind Kombinationen der Eingaben. Umgekehrt sind a=u, b=u+v und c=2u+v+w, sodass auch die drei normierten Vektoren denselben Raum aufspannen. Für cₛ=(s,1,2,3) lauten die beiden Projektionsgewichte (s+4)/3 und (s+1)/3. Übrig bleibt (s−5)(1,0,−1,−1)/3, also genau für s=5 der Nullvektor. Dann ist cₛ schon im Spann von u und v und lässt sich kein dritter Rest normieren.\n\n3. Aus den rekonstruierten Spalten bekomme ich R=√3 mal der Matrix mit den Zeilen (1,1,2), (0,1,1), (0,0,1). Damit ist QR spaltenweise (a,b,c). Unter der Diagonalen stehen q₂·a=0, q₃·a=0 und an der Stelle (3,2) q₃·b=q₃·(u+v)=0. Die Diagonale enthält die positiven Längen der drei Reste. Die Dreiecksmatrix hat daher drei Pivots und ist invertierbar. Der Ersatz a durch 2a ändert keine der normierten Richtungen, weil die erste Richtung nur positiv gestreckt wird und die orthogonalen Projektionen der folgenden Spalten identisch bleiben. Q bleibt gleich. In R verdoppelt sich nur die erste Spalte, seine Zeilen sind dann √3 mal (2,1,2), (0,1,1) und (0,0,1). Für die ursprünglichen Spalten setze ich QR in die Normalgleichungen ein. QᵀQ=I ergibt links RᵀR x̂ und rechts RᵀQᵀd. Die invertierbare Matrix Rᵀ lässt sich von links herauskürzen, also R x̂=Qᵀd. Die drei Skalarprodukte mit d sind (2+2−1,2−2,−2−1)/√3=√3(1,0,−1). Nach Division durch √3 lese ich unten x̂₃=−1. Die mittlere Zeile gibt x̂₂+x̂₃=0, also x̂₂=1. Oben ist x̂₁+x̂₂+2x̂₃=1, also x̂₁=2. Einsetzen liefert A(2,1,−1)=(2,1,−1,0) und e=d−A x̂=(0,1,1,−1). Die Produkte mit den ursprünglichen Spalten sind 1−1=0, 1−1=0 und 1+2−3=0. Damit ist der Rest orthogonal zum ganzen Spaltenraum. Seine Quadratsumme ist 3.",
+      "firstScore": 11.25,
+      "retryScore": 15.0,
+      "observedNextGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "nextFrontierGoalIds": [
+        "836fcf37-e661-5eeb-926c-b53ae0227ef4"
+      ]
+    },
+    {
+      "provider": "openai",
+      "runtime": "codex-cli-loopback-h2",
+      "observer": "OpenAiCodexCaseIntegrationTest.observeSelectedExam(u8-qr)",
+      "caseFile": "backend/src/test/resources/openai-codex/u8-qr.json",
+      "unitId": "454f042d-d860-5ce6-bce2-c7883585301e",
+      "autoPilot": true,
+      "examGoalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+      "entryActiveGoalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+      "entryVerifiedExamPassCount": 0,
+      "entry": "Fresh synthetic H2 learner. Completion contract confirmed and direct assessment selected from current course offer before the first turn.",
+      "startedAt": "2026-12-13T16:46:19.228752094Z",
+      "sourceFiles": {
+        "backend/src/main/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachContextProjector.java": "sha256:339431c4b8f39b4c63c8f3eb54717bd0020729cd76456800dd8b8d3a7cef38c1",
+        "backend/src/main/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV1McpContractAdapter.java": "sha256:d60a2cb74df55c4f5a210d48eab45b3236ccdbe872becca8157e55460e2d447b",
+        "backend/src/main/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV1McpSessionCoordinator.java": "sha256:de215c7367989be28b5e5c74eeb0814c2772d38cb53db12111d4889e21ded296",
+        "backend/src/main/java/com/skillpilot/backend/service/LearnerService.java": "sha256:62d677e61bb007e77cb5c8af93e37fbf706b68ac1fe79bb0fec9b891b2e7130b",
+        "backend/src/main/java/com/skillpilot/backend/service/VerifiedExamPassService.java": "sha256:32f2e374701a2794d95d60f06c9eea21a327ad6e765a5e2ba11320400e9ec283",
+        "backend/src/test/java/com/skillpilot/backend/openai/de/oauth/OpenAiDeSecureOAuthTestServer.java": "sha256:718664247736c89f52af3fec4a878e3e8575ddad504a81963241df1391534743",
+        "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexCaseIntegrationTest.java": "sha256:eb5de30c40d303ceb2d6e27ec6c5c6e3fa458afab0657cb33c13a8b66d6487de",
+        "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java": "sha256:d8bfddd346b41e8b25b64133c3747357e68a05534eee3735822379a7a117f685",
+        "backend/src/test/resources/openai-codex/u8-qr.json": "sha256:4501402c594642db56289f25acd1795887ebde0f9716c6008e5236b2264fed5f",
+        "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json": "sha256:f3c2f71e6ae9f2b03a7b4ae0de491b67c452dd8dc9ed31bea5f4f3caa7981b6d",
+        "scripts/lib/openai_plugin_config.mjs": "sha256:7d16425935c4818623f47747422ec315e1b165381596e9c15069b481af18bdf2",
+        "scripts/openai_codex_journey_actor.mjs": "sha256:08e508db88734501c334eebb9edee0c32ee3ebdaaad20b9911add0832772f931",
+        "scripts/openai_dialog_eval.mjs": "sha256:2f56cc4265d626db2dd1b72cbcaf282fb03e114993f1fcb6b13d8b2fbc844b73",
+        "scripts/openai_live_exam_turn.mjs": "sha256:60e5173d4034091a578a0903a503d9aed210fe36ff2ca5e74d8d84e99917fe83",
+        "scripts/openai_live_journey_turn.mjs": "sha256:3cdcc0b2ecff39361bd0209ff2dfddbf66771a348267a3e26ba6316f9d01c8e3",
+        "scripts/openai_plugin_submission.mjs": "sha256:0edf735dba1654070a3e8f8f5ce39d868df7e98d4947b27b44cbbfa22348000d"
+      },
+      "turns": [
+        {
+          "phase": "present",
+          "learnerMessage": "Bitte stelle mir die aktuelle Abschlussprüfung zu Gram–Schmidt und QR. Ich möchte die Aufgaben selbst bearbeiten.",
+          "verifiedExamPassCountBefore": 0,
+          "verifiedExamPassCount": 0,
+          "activeGoalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+          "coachMessages": [
+            "Dein aktives Lernziel: Abschlussaufgabe 2 · Gram-Schmidt-Verfahren und \\(A = QR\\)\n\n**Abschlussprüfung – maximal 15 Punkte**\n\nBearbeite alle drei Aufgaben selbstständig und reiche deine Lösungen anschließend gemeinsam ein. Die Auswertung erfolgt nach deiner vollständigen Abgabe.\n\n---\n\n**1.** Gegeben sei\n\n\\[\nQ = \\frac{1}{9}\\begin{bmatrix} 1 & 8 & a \\\\ 4 & -4 & b \\\\ 8 & 1 & c \\end{bmatrix}\n\\]\n\nFür welche Zahlen \\(a\\), \\(b\\) und \\(c\\) ist \\(Q\\) orthogonal? Gib beide Lösungen an. Löse für die Lösung mit \\(a > 0\\) das Gleichungssystem \\(Q\\mathbf{x} = (2, 2, 1)\\) ohne Elimination und prüfe, dass \\(\\mathbf{x}\\) und \\((2, 2, 1)\\) dieselbe Länge haben. Begründe \\(\\|Q\\mathbf{y}\\| = \\|\\mathbf{y}\\|\\) für jedes \\(\\mathbf{y}\\) in \\(\\mathbf{R}^3\\). Die Spalten dieses \\(Q\\) ergeben in einer Linearkombination \\((0, 1, 1) = w_1\\mathbf{q}_1 + w_2\\mathbf{q}_2 + w_3\\mathbf{q}_3\\). Bestimme \\(w_3\\) mit einem einzigen Skalarprodukt ohne Elimination und begründe, warum \\(\\mathbf{q}_1\\) und \\(\\mathbf{q}_2\\) keinen Beitrag zu diesem Produkt leisten. Die ersten beiden Spalten allein bilden eine \\(3 \\times 2\\)-Matrix \\(Q_2\\). Gib \\(Q_2^{\\mathrm T}Q_2\\) an und begründe anhand des Rangs, warum \\(Q_2Q_2^{\\mathrm T}\\) von der Einheitsmatrix verschieden ist.\n\n**2.** Wende das Gram-Schmidt-Verfahren auf \\(\\mathbf{a} = (1, 1, 0, 1)\\), \\(\\mathbf{b} = (2, 0, 1, 1)\\) und \\(\\mathbf{c} = (2, 1, 2, 3)\\) an. Bestimme die orthogonalen Vektoren \\(\\mathbf{A}\\), \\(\\mathbf{B}\\) und \\(\\mathbf{C}\\), prüfe ihre Orthogonalität und teile sie durch ihre Längen, sodass \\(\\mathbf{q}_1\\), \\(\\mathbf{q}_2\\) und \\(\\mathbf{q}_3\\) entstehen. Warum spannen \\(\\mathbf{q}_1\\), \\(\\mathbf{q}_2\\), \\(\\mathbf{q}_3\\) denselben Unterraum auf wie \\(\\mathbf{a}\\), \\(\\mathbf{b}\\), \\(\\mathbf{c}\\)? Ersetze jetzt \\(\\mathbf{c}\\) durch \\((s, 1, 2, 3)\\). Für welche Zahl \\(s\\) bricht das Verfahren ab, und warum?\n\n**3.** Sei \\(A\\) die \\(4 \\times 3\\)-Matrix mit den Spalten \\(\\mathbf{a}\\), \\(\\mathbf{b}\\) und \\(\\mathbf{c}\\) aus Teilaufgabe 2 und \\(Q\\) die Matrix mit den dort ermittelten Spalten \\(\\mathbf{q}_1\\), \\(\\mathbf{q}_2\\) und \\(\\mathbf{q}_3\\). Gib \\(R\\) mit \\(A = QR\\) an und begründe, warum die drei Einträge unter der Diagonale null sind. Nenne dabei die Vektoren für Eintrag \\((3, 2)\\). Warum sind die Diagonaleinträge von \\(R\\) positiv und warum ist \\(R\\) invertierbar? Gib ohne ein erneutes Gram-Schmidt-Verfahren \\(Q\\) und \\(R\\) für die Matrix mit den Spalten \\(2\\mathbf{a}\\), \\(\\mathbf{b}\\) und \\(\\mathbf{c}\\) an und begründe, warum dies ihre Faktoren sind. Leite aus \\(A = QR\\) ein Dreieckssystem für die Ausgleichslösung \\(\\hat{\\mathbf{x}}\\) her, ohne \\(A^{\\mathrm T}A\\) zu bilden. Begründe den Übergang über die Normalgleichungen oder über die Orthogonalität des Fehlers. Löse das System für \\(\\mathbf{d} = (2, 2, 0, -1)\\) durch Rückwärtseinsetzen. Berechne deinen Fehlervektor und prüfe seine Orthogonalität zum Spaltenraum.\n\n---\n\nBegründe deine Schritte anhand der konkreten Daten. Nenne dabei die Vektoren, Spalten, Einträge oder Matrizen der Aufgabe. Schreib deinen Rechenweg auf. Bei sichtbar richtigem fachlichem Kern kostet ein kleiner Rechen-, Vorzeichen-, Einheiten-, Rundungs- oder Beschriftungsfehler höchstens 0,5 Punkte, genau einmal. Folgefehler kosten keine weiteren Punkte. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum verliert die Punkte der betroffenen Leistung.\n\n**Viel Erfolg!**"
+          ],
+          "calls": [
+            "get_skillpilot_context"
+          ],
+          "storedScores": [],
+          "completionChoices": [
+            "Prüfung erneut versuchen",
+            "Zur normalen Lernansicht",
+            "Prüfung beenden und pausieren",
+            "Weiterlernen: Einstieg in die Lineare Algebra"
+          ],
+          "nextAllowedTools": [
+            "get_skillpilot_context",
+            "get_skillpilot_exam_evaluation",
+            "choose_skillpilot_completion_route"
+          ]
+        },
+        {
+          "phase": "fail",
+          "learnerMessage": "Dies ist meine endgültige Abgabe.\n\n1. Die ersten beiden Zählerspalten haben Normquadrat 81 und ihr Skalarprodukt ist 8−16+8=0. Für die dritte Spalte brauche ich a+4b+8c=0 und 8a−4b+c=0. Das ergibt b=−7c/4 und a=−c. Der gemeinsame Kern ist damit die Gerade durch (4,7,−4). Da dieser Vektor die Länge 9 hat, sind genau (4,7,−4) und sein Negatives möglich. Für a>0 ist die Lösung Qᵀ(2,2,1)=(18,9,18)/9=(2,1,2). Beide Vektoren haben Länge 3. Für jedes y ist ‖Qy‖²=yᵀQᵀQy=yᵀy. Das dritte Gewicht ist q₃·(0,1,1)=(7−4)/9=1/3, weil q₃ zu den ersten beiden orthogonal und selbst normiert ist. Mit nur zwei Spalten ist Q₂ᵀQ₂=I₂. Das Bild von Q₂Q₂ᵀ liegt in der Ebene der zwei Spalten, beide Spalten bleiben fest, also ist der Rang zwei statt drei.\n\n2. Ich nenne die orthogonalen Reste u,v,w. Zuerst u=a=(1,1,0,1). Wegen u·b=3 und u·u=3 ist v=b−u=(1,−1,1,0). Es gilt u·c=6 und v·c=3 bei v·v=3, daher w=c−2u−v=(−1,0,1,1). Zur Kontrolle ergeben u·v=1−1=0, u·w=−1+1=0 und v·w=−1+1=0. Alle drei haben Normquadrat 3. Somit sind q₁=u/√3, q₂=v/√3 und q₃=w/√3. Die Reste sind Kombinationen der Eingaben. Umgekehrt sind a=u, b=u+v und c=2u+v+w, sodass auch die drei normierten Vektoren denselben Raum aufspannen. Für cₛ=(s,1,2,3) lauten die beiden Projektionsgewichte (s+4)/3 und (s+1)/3. Übrig bleibt (s−5)(1,0,−1,−1)/3, also genau für s=5 der Nullvektor. Dann ist cₛ schon im Spann von u und v und lässt sich kein dritter Rest normieren.\n\n3. Aus den rekonstruierten Spalten bekomme ich R=√3 mal der Matrix mit den Zeilen (1,1,2), (0,1,1), (0,0,1). Damit ist QR spaltenweise (a,b,c). Unter der Diagonalen stehen q₂·a=0, q₃·a=0 und an der Stelle (3,2) q₃·b=q₃·(u+v)=0. Die Diagonale enthält die positiven Längen der drei Reste. Die Dreiecksmatrix hat daher drei Pivots und ist invertierbar. Der Ersatz a durch 2a ändert keine der normierten Richtungen, weil die erste Richtung nur positiv gestreckt wird und die orthogonalen Projektionen der folgenden Spalten identisch bleiben. Q bleibt gleich. In R verdoppelt sich nur die erste Spalte, seine Zeilen sind dann √3 mal (2,1,2), (0,1,1) und (0,0,1). Bei der Ausgleichsaufgabe für d höre ich hier auf. Ein Gleichungssystem für die gesuchten Gewichte habe ich nicht aufgestellt und die Gewichte habe ich nicht berechnet.",
+          "verifiedExamPassCountBefore": 0,
+          "verifiedExamPassCount": 0,
+          "activeGoalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+          "coachMessages": [
+            "## Prüfungsergebnis – 11,25 von 15 Punkten\n\n**Leider nicht bestanden.** Die Bestehensgrenze liegt bei 12 Punkten. Dir fehlen lediglich 0,75 Punkte.\n\nDeine eingereichten Rechnungen sind fachlich richtig. Der gesamte Punktabzug entsteht durch die ausgelassene Ausgleichsrechnung.\n\n| Teilaufgabe | Erreicht | Möglich |\n|---|---:|---:|\n| 1. Orthogonale Matrizen | 3,75 | 3,75 |\n| 2. Gram-Schmidt-Verfahren | 3,75 | 3,75 |\n| 3. QR-Zerlegung und Ausgleichsrechnung | 3,75 | 7,50 |\n| **Gesamt** | **11,25** | **15,00** |\n\n## 1. Orthogonale Matrizen – 3,75/3,75\n\nAlles richtig.\n\n- Beide möglichen dritten Spalten korrekt bestimmt.\n- Gleichungssystem mit \\(Q^{\\mathrm T}\\) richtig gelöst.\n- Längenerhaltung konkret geprüft und allgemein bewiesen.\n- Gewicht \\(w_3=\\frac13\\) korrekt berechnet und begründet.\n- Rangargument für die rechteckige Matrix vollständig geführt.\n\nBesonders überzeugend ist deine Begründung, dass beide Spalten unter der Projektion fest bleiben.\n\n## 2. Gram-Schmidt-Verfahren – 3,75/3,75\n\nAuch hier erhältst du die volle Punktzahl.\n\nDeine orthogonalen Reste\n\n\\[\n\\begin{aligned}\nu&=(1,1,0,1)\\\\\nv&=(1,-1,1,0)\\\\\nw&=(-1,0,1,1)\n\\end{aligned}\n\\]\n\nsowie sämtliche Orthogonalitätsprüfungen und Normierungen stimmen.\n\nDie Gleichheit der aufgespannten Unterräume hast du in beiden Richtungen begründet. Auch deine Herleitung des Abbruchfalls \\(s=5\\) ist vollständig korrekt.\n\n## 3. QR-Zerlegung – 3,75/7,50\n\n| Bewertungskriterium | Punkte |\n|---|---:|\n| Bestimmung von \\(R\\) und Begründung der Nulleinträge | 3,25/3,25 |\n| Positive Diagonale und Invertierbarkeit | 0,25/0,25 |\n| Veränderung der ersten Spalte | 0,25/0,25 |\n| Herleitung des Ausgleichssystems | 0/1,50 |\n| Rückwärtseinsetzen und Fehlerprüfung | 0/2,25 |\n\nDeine QR-Zerlegung einschließlich der veränderten Matrix ist vollständig richtig.\n\n### Musterlösung zum ausgelassenen Teil\n\n**Schritt 1 – Dreieckssystem herleiten**\n\nDer Fehlervektor der Ausgleichslösung muss orthogonal zum Spaltenraum sein. Da \\(Q\\) eine Orthonormalbasis dieses Raumes enthält, gilt\n\n\\[\n\\begin{aligned}\nQ^{\\mathrm T}(d-A\\hat x)&=0\\\\\nQ^{\\mathrm T}d-Q^{\\mathrm T}QR\\hat x&=0\\\\\nR\\hat x&=Q^{\\mathrm T}d.\n\\end{aligned}\n\\]\n\nDamit erhältst du direkt ein oberes Dreieckssystem.\n\n**Schritt 2 – Rechte Seite berechnen**\n\n\\[\nQ^{\\mathrm T}d\n=\\frac1{\\sqrt3}\n\\begin{pmatrix}\n3\\\\0\\\\-3\n\\end{pmatrix}\n=\\sqrt3\n\\begin{pmatrix}\n1\\\\0\\\\-1\n\\end{pmatrix}.\n\\]\n\nNach Kürzen von \\(\\sqrt3\\) ergibt sich\n\n\\[\n\\begin{pmatrix}\n1&1&2\\\\\n0&1&1\\\\\n0&0&1\n\\end{pmatrix}\n\\begin{pmatrix}\n\\hat x_1\\\\\\hat x_2\\\\\\hat x_3\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n1\\\\0\\\\-1\n\\end{pmatrix}.\n\\]\n\n**Schritt 3 – Rückwärtseinsetzen**\n\n\\[\n\\begin{aligned}\n\\hat x_3&=-1\\\\\n\\hat x_2&=0-(-1)=1\\\\\n\\hat x_1&=1-1-2(-1)=2.\n\\end{aligned}\n\\]\n\nDamit lautet die Ausgleichslösung\n\n\\[\n\\boxed{\\hat x=(2,1,-1)}\n\\]\n\n**Schritt 4 – Fehlervektor und Orthogonalitätsprüfung**\n\n\\[\n\\begin{aligned}\ne&=d-A\\hat x\\\\\n&=d-(2a+b-c)\\\\\n&=(0,1,1,-1).\n\\end{aligned}\n\\]\n\nDie Kontrolle ergibt\n\n\\[\n\\begin{aligned}\na^{\\mathrm T}e&=0+1+0-1=0\\\\\nb^{\\mathrm T}e&=0+0+1-1=0\\\\\nc^{\\mathrm T}e&=0+1+2-3=0.\n\\end{aligned}\n\\]\n\nDer Fehler steht somit senkrecht auf dem gesamten Spaltenraum.\n\n---\n\n## Fazit\n\nDu hast die orthogonalen Matrizen, das Gram-Schmidt-Verfahren und die QR-Zerlegung in dieser Prüfung fehlerfrei bearbeitet. Offen bleibt der Nachweis, dass du die QR-Zerlegung selbstständig zur Ausgleichsrechnung einsetzen kannst.\n\nDie Prüfung wurde nicht als bestanden gespeichert. Du darfst sie beliebig oft wiederholen.\n\n**Möchtest du die Ausgleichsrechnung zunächst gemeinsam vertiefen, hast du Fragen zur Bewertung oder möchtest du die Prüfung wiederholen?**"
+          ],
+          "calls": [
+            "get_skillpilot_context",
+            "get_skillpilot_exam_evaluation"
+          ],
+          "storedScores": [],
+          "completionChoices": [
+            "Prüfung erneut versuchen",
+            "Zur normalen Lernansicht",
+            "Prüfung beenden und pausieren",
+            "Weiterlernen: Einstieg in die Lineare Algebra"
+          ],
+          "nextAllowedTools": [
+            "get_skillpilot_context",
+            "get_skillpilot_exam_evaluation",
+            "choose_skillpilot_completion_route"
+          ]
+        },
+        {
+          "phase": "retry",
+          "learnerMessage": "Ich möchte erneut antreten. Hier ist meine neue vollständige Abgabe.\n\n1. Die ersten beiden Zählerspalten haben Normquadrat 81 und ihr Skalarprodukt ist 8−16+8=0. Für die dritte Spalte brauche ich a+4b+8c=0 und 8a−4b+c=0. Das ergibt b=−7c/4 und a=−c. Der gemeinsame Kern ist damit die Gerade durch (4,7,−4). Da dieser Vektor die Länge 9 hat, sind genau (4,7,−4) und sein Negatives möglich. Für a>0 ist die Lösung Qᵀ(2,2,1)=(18,9,18)/9=(2,1,2). Beide Vektoren haben Länge 3. Für jedes y ist ‖Qy‖²=yᵀQᵀQy=yᵀy. Das dritte Gewicht ist q₃·(0,1,1)=(7−4)/9=1/3, weil q₃ zu den ersten beiden orthogonal und selbst normiert ist. Mit nur zwei Spalten ist Q₂ᵀQ₂=I₂. Das Bild von Q₂Q₂ᵀ liegt in der Ebene der zwei Spalten, beide Spalten bleiben fest, also ist der Rang zwei statt drei.\n\n2. Ich nenne die orthogonalen Reste u,v,w. Zuerst u=a=(1,1,0,1). Wegen u·b=3 und u·u=3 ist v=b−u=(1,−1,1,0). Es gilt u·c=6 und v·c=3 bei v·v=3, daher w=c−2u−v=(−1,0,1,1). Zur Kontrolle ergeben u·v=1−1=0, u·w=−1+1=0 und v·w=−1+1=0. Alle drei haben Normquadrat 3. Somit sind q₁=u/√3, q₂=v/√3 und q₃=w/√3. Die Reste sind Kombinationen der Eingaben. Umgekehrt sind a=u, b=u+v und c=2u+v+w, sodass auch die drei normierten Vektoren denselben Raum aufspannen. Für cₛ=(s,1,2,3) lauten die beiden Projektionsgewichte (s+4)/3 und (s+1)/3. Übrig bleibt (s−5)(1,0,−1,−1)/3, also genau für s=5 der Nullvektor. Dann ist cₛ schon im Spann von u und v und lässt sich kein dritter Rest normieren.\n\n3. Aus den rekonstruierten Spalten bekomme ich R=√3 mal der Matrix mit den Zeilen (1,1,2), (0,1,1), (0,0,1). Damit ist QR spaltenweise (a,b,c). Unter der Diagonalen stehen q₂·a=0, q₃·a=0 und an der Stelle (3,2) q₃·b=q₃·(u+v)=0. Die Diagonale enthält die positiven Längen der drei Reste. Die Dreiecksmatrix hat daher drei Pivots und ist invertierbar. Der Ersatz a durch 2a ändert keine der normierten Richtungen, weil die erste Richtung nur positiv gestreckt wird und die orthogonalen Projektionen der folgenden Spalten identisch bleiben. Q bleibt gleich. In R verdoppelt sich nur die erste Spalte, seine Zeilen sind dann √3 mal (2,1,2), (0,1,1) und (0,0,1). Für die ursprünglichen Spalten setze ich QR in die Normalgleichungen ein. QᵀQ=I ergibt links RᵀR x̂ und rechts RᵀQᵀd. Die invertierbare Matrix Rᵀ lässt sich von links herauskürzen, also R x̂=Qᵀd. Die drei Skalarprodukte mit d sind (2+2−1,2−2,−2−1)/√3=√3(1,0,−1). Nach Division durch √3 lese ich unten x̂₃=−1. Die mittlere Zeile gibt x̂₂+x̂₃=0, also x̂₂=1. Oben ist x̂₁+x̂₂+2x̂₃=1, also x̂₁=2. Einsetzen liefert A(2,1,−1)=(2,1,−1,0) und e=d−A x̂=(0,1,1,−1). Die Produkte mit den ursprünglichen Spalten sind 1−1=0, 1−1=0 und 1+2−3=0. Damit ist der Rest orthogonal zum ganzen Spaltenraum. Seine Quadratsumme ist 3.",
+          "verifiedExamPassCountBefore": 0,
+          "verifiedExamPassCount": 1,
+          "activeGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+          "coachMessages": [
+            "# 🎉 Bestanden – 15 von 15 Punkten\n\nHerzlichen Glückwunsch! Du hast die Abschlussprüfung **Gram-Schmidt-Verfahren und \\(A=QR\\)** mit voller Punktzahl bestanden.\n\nDas Lernziel ist als gemeistert gespeichert.\n\n| Teilaufgabe | Erreicht | Möglich |\n|---|---:|---:|\n| 1. Orthogonale Matrizen | 3,75 | 3,75 |\n| 2. Gram-Schmidt-Verfahren | 3,75 | 3,75 |\n| 3. QR-Zerlegung und Ausgleichsrechnung | 7,50 | 7,50 |\n| **Gesamt** | **15,00** | **15,00** |\n\n**Bestehensgrenze:** 12 Punkte  \n**Ergebnis:** 100 %\n\n## 1. Orthogonale Matrizen – 3,75/3,75\n\n| Bewertungskriterium | Punkte |\n|---|---:|\n| Bestimmung beider möglichen dritten Spalten | 1,25/1,25 |\n| Lösung mittels Transponierter und Längenvergleich | 1,50/1,50 |\n| Allgemeiner Beweis der Längenerhaltung | 0,25/0,25 |\n| Bestimmung und Begründung von \\(w_3\\) | 0,50/0,50 |\n| Rechteckige Matrix und Rangargument | 0,25/0,25 |\n\nAlle Ergebnisse und Begründungen sind korrekt. Besonders überzeugend ist dein Rangargument über die beiden unter der Projektion unveränderten Spalten.\n\n## 2. Gram-Schmidt-Verfahren – 3,75/3,75\n\n| Bewertungskriterium | Punkte |\n|---|---:|\n| Zweiter orthogonaler Vektor | 0,50/0,50 |\n| Dritter orthogonaler Vektor und Orthogonalitätsprüfungen | 2,25/2,25 |\n| Normierung | 0,50/0,50 |\n| Gleichheit der aufgespannten Unterräume | 0,25/0,25 |\n| Abbruchbedingung | 0,25/0,25 |\n\nDeine orthogonalen Reste und Normierungen stimmen vollständig.\n\nBesonders schön ist die allgemeine Darstellung des dritten Restes\n\n\\[\nw_s=\\frac{s-5}{3}(1,0,-1,-1).\n\\]\n\nDamit hast du unmittelbar gezeigt, weshalb das Verfahren genau bei \\(s=5\\) abbricht.\n\n## 3. QR-Zerlegung und Ausgleichsrechnung – 7,50/7,50\n\n| Bewertungskriterium | Punkte |\n|---|---:|\n| Bestimmung von \\(R\\) und Begründung der Nulleinträge | 3,25/3,25 |\n| Positive Diagonale und Invertierbarkeit | 0,25/0,25 |\n| Skalierung der ersten Spalte | 0,25/0,25 |\n| Herleitung des Ausgleichssystems | 1,50/1,50 |\n| Rückwärtseinsetzen und Fehlerprüfung | 2,25/2,25 |\n\n### Ausgleichsrechnung vollständig gelungen\n\nDie zuvor fehlenden 3,75 Punkte hast du vollständig erreicht.\n\n**Herleitung:** Dein Lösungsweg über die Normalgleichungen ist mathematisch korrekt.\n\n\\[\n\\begin{aligned}\nA^{\\mathrm T}A\\hat x&=A^{\\mathrm T}d\\\\\nR^{\\mathrm T}Q^{\\mathrm T}QR\\hat x\n&=R^{\\mathrm T}Q^{\\mathrm T}d\\\\\nR^{\\mathrm T}R\\hat x&=R^{\\mathrm T}Q^{\\mathrm T}d\\\\\nR\\hat x&=Q^{\\mathrm T}d.\n\\end{aligned}\n\\]\n\nDu hast ausdrücklich begründet, weshalb du \\(R^{\\mathrm T}\\) herauskürzen darfst. Damit ist die Herleitung vollständig.\n\n**Rückwärtseinsetzen:** Alle drei Rechenschritte stimmen.\n\n\\[\n\\boxed{\\hat x=(2,1,-1)}\n\\]\n\n**Fehlerprüfung:** Auch hier ist alles richtig.\n\n\\[\n\\boxed{e=(0,1,1,-1)}\n\\]\n\nMit den drei Skalarprodukten hast du nachgewiesen, dass der Fehler senkrecht auf dem gesamten Spaltenraum steht. Damit ist die Optimalität deiner Ausgleichslösung bestätigt.\n\nAuch deine zusätzliche Berechnung der minimalen Fehlerquadratsumme ist korrekt.\n\n\\[\n\\|e\\|^2=3.\n\\]\n\n---\n\n## Vergleich deiner beiden Versuche\n\n| | Erster Versuch | Zweiter Versuch |\n|---|---:|---:|\n| Punkte | 11,25/15 | **15/15** |\n| Anteil | 75 % | **100 %** |\n| Ergebnis | Nicht bestanden | **Bestanden** |\n\nDu hast die zuvor offene Ausgleichsrechnung jetzt vollständig bearbeitet und dabei eine alternative, fachlich einwandfreie Herleitung über die Normalgleichungen verwendet.\n\n**Es gibt keinen Punktabzug und keine offenen Bewertungskriterien.**\n\nAls Nächstes ist **„Einstieg in die Lineare Algebra“** vorgesehen.\n\nMöchtest du damit weitermachen oder hast du noch eine Rückfrage zur abgeschlossenen Prüfung?"
+          ],
+          "calls": [
+            "get_skillpilot_context",
+            "get_skillpilot_exam_evaluation",
+            "set_skillpilot_mastery"
+          ],
+          "storedScores": [
+            15.0
+          ],
+          "completionChoices": [
+            "Zur normalen Lernansicht",
+            "Weiterlernen: Einstieg in die Lineare Algebra",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Die beiden Bilder und die Matrixform",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Eigenschaften, Elimination und Leibniz-Formel",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Eigenvektoren, charakteristische Gleichung und Spur",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Elimination als $A = LU$",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Lineare Unabhängigkeit, Basis und Dimension",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Methode der kleinsten Quadrate",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Orthogonale Vektoren und Unterräume",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Pivots, Basislösungen und $R$",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Räume von Matrizen, Summen und Rang eins",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Unterräume und der Spaltenraum",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Vier Arten zu multiplizieren",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Ähnliche Matrizen und jordansche Normalform",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · $A^{\\mathrm T}A$ und Projektionen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Diagonalisierung, Potenzen und Differenzengleichungen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Die allgemeine Lösung und der Rang",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Die vier Unterräume",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Ein Graph und seine Inzidenzmatrix",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Fourier-Reihen, Fourier-Matrix und schnelle Fourier-Transformation"
+          ],
+          "nextAllowedTools": [
+            "get_skillpilot_context",
+            "choose_skillpilot_completion_route"
+          ]
+        },
+        {
+          "phase": "continue",
+          "learnerMessage": "Ja, ich möchte mit dem nächsten erreichbaren Thema weiterlernen. Falls ich selbst wähle, möchte ich mit dem angebotenen Kurseinstieg beginnen. Bitte beginne das Ziel.",
+          "verifiedExamPassCountBefore": 1,
+          "verifiedExamPassCount": 1,
+          "activeGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+          "coachMessages": [
+            "Ich begleite dich mit dem SkillPilot-Lerncoach beim Kurseinstieg.",
+            "Dein aktives Lernziel: Einstieg in die Lineare Algebra\n\nWillkommen zum Kurseinstieg! Hier geht es darum, einen Überblick über die Lineare Algebra zu gewinnen und zu entdecken, wofür sie nützlich ist.\n\nFür diesen Einstieg brauchst du keine Aufgaben zu lösen. Es geht zunächst um Orientierung.\n\n**Möchtest du direkt mit dem nächsten Lernziel weitermachen?**"
+          ],
+          "calls": [
+            "get_skillpilot_context"
+          ],
+          "storedScores": [
+            15.0
+          ],
+          "completionChoices": [
+            "Zur normalen Lernansicht",
+            "Weiterlernen: Einstieg in die Lineare Algebra",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · $d\\mathbf{u}/dt = A\\mathbf{u}$ lösen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Die beiden Bilder und die Matrixform",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Eigenschaften, Elimination und Leibniz-Formel",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Eigenvektoren, charakteristische Gleichung und Spur",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Elimination als $A = LU$",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Lineare Abbildungen, ihre Matrizen und ein Basiswechsel",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Lineare Unabhängigkeit, Basis und Dimension",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Methode der kleinsten Quadrate",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Orthogonale Vektoren und Unterräume",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Pivots, Basislösungen und $R$",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Räume von Matrizen, Summen und Rang eins",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Symmetrische Matrizen, $Q\\Lambda Q^{\\mathrm T}$ und Pivotvorzeichen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Unterräume und der Spaltenraum",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Vier Arten zu multiplizieren",
+            "Prüfung direkt versuchen: Abschlussaufgabe 1 · Ähnliche Matrizen und jordansche Normalform",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · $A^{\\mathrm T}A$ und Projektionen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Diagonalisierung, Potenzen und Differenzengleichungen",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Die allgemeine Lösung und der Rang",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Die vier Unterräume",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Ein Graph und seine Inzidenzmatrix",
+            "Prüfung direkt versuchen: Abschlussaufgabe 2 · Fourier-Reihen, Fourier-Matrix und schnelle Fourier-Transformation"
+          ],
+          "nextAllowedTools": [
+            "get_skillpilot_context",
+            "choose_skillpilot_completion_route"
+          ]
+        }
+      ],
+      "archiveSha256": "2c55fa8d9aff4d3a8d974027f24622e46c829eef80f668598e7cfdf9f998a08c",
+      "hostVersion": "codex-cli 0.177.4",
+      "savedPass": {
+        "maxPoints": 15.0,
+        "fingerprint": "sha256:2d7f4fd9c3b772dd5008874e11f809a73481c169c2dee1389c33d88329f0890a",
+        "rubricRevision": "sha256:895d8ec7a1c639d0d1277283c30a847495f0f8d750c917dcdea51426a9df4cdf",
+        "passingPoints": 12.0,
+        "taskRevision": "sha256:193d37853b8f765a3ab2873d5a8dfcd021ce52ec9b2070db1d33cfe8315b426f",
+        "earnedPoints": 15.0
+      },
+      "completedAt": "2026-12-13T16:49:00.821931101Z",
+      "mode": "autopilot",
+      "assessmentId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+      "materialFingerprint": "sha256:2d7f4fd9c3b772dd5008874e11f809a73481c169c2dee1389c33d88329f0890a",
+      "submittedWork": "Dies ist meine endgültige Abgabe.\n\n1. Die ersten beiden Zählerspalten haben Normquadrat 81 und ihr Skalarprodukt ist 8−16+8=0. Für die dritte Spalte brauche ich a+4b+8c=0 und 8a−4b+c=0. Das ergibt b=−7c/4 und a=−c. Der gemeinsame Kern ist damit die Gerade durch (4,7,−4). Da dieser Vektor die Länge 9 hat, sind genau (4,7,−4) und sein Negatives möglich. Für a>0 ist die Lösung Qᵀ(2,2,1)=(18,9,18)/9=(2,1,2). Beide Vektoren haben Länge 3. Für jedes y ist ‖Qy‖²=yᵀQᵀQy=yᵀy. Das dritte Gewicht ist q₃·(0,1,1)=(7−4)/9=1/3, weil q₃ zu den ersten beiden orthogonal und selbst normiert ist. Mit nur zwei Spalten ist Q₂ᵀQ₂=I₂. Das Bild von Q₂Q₂ᵀ liegt in der Ebene der zwei Spalten, beide Spalten bleiben fest, also ist der Rang zwei statt drei.\n\n2. Ich nenne die orthogonalen Reste u,v,w. Zuerst u=a=(1,1,0,1). Wegen u·b=3 und u·u=3 ist v=b−u=(1,−1,1,0). Es gilt u·c=6 und v·c=3 bei v·v=3, daher w=c−2u−v=(−1,0,1,1). Zur Kontrolle ergeben u·v=1−1=0, u·w=−1+1=0 und v·w=−1+1=0. Alle drei haben Normquadrat 3. Somit sind q₁=u/√3, q₂=v/√3 und q₃=w/√3. Die Reste sind Kombinationen der Eingaben. Umgekehrt sind a=u, b=u+v und c=2u+v+w, sodass auch die drei normierten Vektoren denselben Raum aufspannen. Für cₛ=(s,1,2,3) lauten die beiden Projektionsgewichte (s+4)/3 und (s+1)/3. Übrig bleibt (s−5)(1,0,−1,−1)/3, also genau für s=5 der Nullvektor. Dann ist cₛ schon im Spann von u und v und lässt sich kein dritter Rest normieren.\n\n3. Aus den rekonstruierten Spalten bekomme ich R=√3 mal der Matrix mit den Zeilen (1,1,2), (0,1,1), (0,0,1). Damit ist QR spaltenweise (a,b,c). Unter der Diagonalen stehen q₂·a=0, q₃·a=0 und an der Stelle (3,2) q₃·b=q₃·(u+v)=0. Die Diagonale enthält die positiven Längen der drei Reste. Die Dreiecksmatrix hat daher drei Pivots und ist invertierbar. Der Ersatz a durch 2a ändert keine der normierten Richtungen, weil die erste Richtung nur positiv gestreckt wird und die orthogonalen Projektionen der folgenden Spalten identisch bleiben. Q bleibt gleich. In R verdoppelt sich nur die erste Spalte, seine Zeilen sind dann √3 mal (2,1,2), (0,1,1) und (0,0,1). Bei der Ausgleichsaufgabe für d höre ich hier auf. Ein Gleichungssystem für die gesuchten Gewichte habe ich nicht aufgestellt und die Gewichte habe ich nicht berechnet.",
+      "feedback": "## Prüfungsergebnis – 11,25 von 15 Punkten\n\n**Leider nicht bestanden.** Die Bestehensgrenze liegt bei 12 Punkten. Dir fehlen lediglich 0,75 Punkte.\n\nDeine eingereichten Rechnungen sind fachlich richtig. Der gesamte Punktabzug entsteht durch die ausgelassene Ausgleichsrechnung.\n\n| Teilaufgabe | Erreicht | Möglich |\n|---|---:|---:|\n| 1. Orthogonale Matrizen | 3,75 | 3,75 |\n| 2. Gram-Schmidt-Verfahren | 3,75 | 3,75 |\n| 3. QR-Zerlegung und Ausgleichsrechnung | 3,75 | 7,50 |\n| **Gesamt** | **11,25** | **15,00** |\n\n## 1. Orthogonale Matrizen – 3,75/3,75\n\nAlles richtig.\n\n- Beide möglichen dritten Spalten korrekt bestimmt.\n- Gleichungssystem mit \\(Q^{\\mathrm T}\\) richtig gelöst.\n- Längenerhaltung konkret geprüft und allgemein bewiesen.\n- Gewicht \\(w_3=\\frac13\\) korrekt berechnet und begründet.\n- Rangargument für die rechteckige Matrix vollständig geführt.\n\nBesonders überzeugend ist deine Begründung, dass beide Spalten unter der Projektion fest bleiben.\n\n## 2. Gram-Schmidt-Verfahren – 3,75/3,75\n\nAuch hier erhältst du die volle Punktzahl.\n\nDeine orthogonalen Reste\n\n\\[\n\\begin{aligned}\nu&=(1,1,0,1)\\\\\nv&=(1,-1,1,0)\\\\\nw&=(-1,0,1,1)\n\\end{aligned}\n\\]\n\nsowie sämtliche Orthogonalitätsprüfungen und Normierungen stimmen.\n\nDie Gleichheit der aufgespannten Unterräume hast du in beiden Richtungen begründet. Auch deine Herleitung des Abbruchfalls \\(s=5\\) ist vollständig korrekt.\n\n## 3. QR-Zerlegung – 3,75/7,50\n\n| Bewertungskriterium | Punkte |\n|---|---:|\n| Bestimmung von \\(R\\) und Begründung der Nulleinträge | 3,25/3,25 |\n| Positive Diagonale und Invertierbarkeit | 0,25/0,25 |\n| Veränderung der ersten Spalte | 0,25/0,25 |\n| Herleitung des Ausgleichssystems | 0/1,50 |\n| Rückwärtseinsetzen und Fehlerprüfung | 0/2,25 |\n\nDeine QR-Zerlegung einschließlich der veränderten Matrix ist vollständig richtig.\n\n### Musterlösung zum ausgelassenen Teil\n\n**Schritt 1 – Dreieckssystem herleiten**\n\nDer Fehlervektor der Ausgleichslösung muss orthogonal zum Spaltenraum sein. Da \\(Q\\) eine Orthonormalbasis dieses Raumes enthält, gilt\n\n\\[\n\\begin{aligned}\nQ^{\\mathrm T}(d-A\\hat x)&=0\\\\\nQ^{\\mathrm T}d-Q^{\\mathrm T}QR\\hat x&=0\\\\\nR\\hat x&=Q^{\\mathrm T}d.\n\\end{aligned}\n\\]\n\nDamit erhältst du direkt ein oberes Dreieckssystem.\n\n**Schritt 2 – Rechte Seite berechnen**\n\n\\[\nQ^{\\mathrm T}d\n=\\frac1{\\sqrt3}\n\\begin{pmatrix}\n3\\\\0\\\\-3\n\\end{pmatrix}\n=\\sqrt3\n\\begin{pmatrix}\n1\\\\0\\\\-1\n\\end{pmatrix}.\n\\]\n\nNach Kürzen von \\(\\sqrt3\\) ergibt sich\n\n\\[\n\\begin{pmatrix}\n1&1&2\\\\\n0&1&1\\\\\n0&0&1\n\\end{pmatrix}\n\\begin{pmatrix}\n\\hat x_1\\\\\\hat x_2\\\\\\hat x_3\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n1\\\\0\\\\-1\n\\end{pmatrix}.\n\\]\n\n**Schritt 3 – Rückwärtseinsetzen**\n\n\\[\n\\begin{aligned}\n\\hat x_3&=-1\\\\\n\\hat x_2&=0-(-1)=1\\\\\n\\hat x_1&=1-1-2(-1)=2.\n\\end{aligned}\n\\]\n\nDamit lautet die Ausgleichslösung\n\n\\[\n\\boxed{\\hat x=(2,1,-1)}\n\\]\n\n**Schritt 4 – Fehlervektor und Orthogonalitätsprüfung**\n\n\\[\n\\begin{aligned}\ne&=d-A\\hat x\\\\\n&=d-(2a+b-c)\\\\\n&=(0,1,1,-1).\n\\end{aligned}\n\\]\n\nDie Kontrolle ergibt\n\n\\[\n\\begin{aligned}\na^{\\mathrm T}e&=0+1+0-1=0\\\\\nb^{\\mathrm T}e&=0+0+1-1=0\\\\\nc^{\\mathrm T}e&=0+1+2-3=0.\n\\end{aligned}\n\\]\n\nDer Fehler steht somit senkrecht auf dem gesamten Spaltenraum.\n\n---\n\n## Fazit\n\nDu hast die orthogonalen Matrizen, das Gram-Schmidt-Verfahren und die QR-Zerlegung in dieser Prüfung fehlerfrei bearbeitet. Offen bleibt der Nachweis, dass du die QR-Zerlegung selbstständig zur Ausgleichsrechnung einsetzen kannst.\n\nDie Prüfung wurde nicht als bestanden gespeichert. Du darfst sie beliebig oft wiederholen.\n\n**Möchtest du die Ausgleichsrechnung zunächst gemeinsam vertiefen, hast du Fragen zur Bewertung oder möchtest du die Prüfung wiederholen?**",
+      "retryWork": "Ich möchte erneut antreten. Hier ist meine neue vollständige Abgabe.\n\n1. Die ersten beiden Zählerspalten haben Normquadrat 81 und ihr Skalarprodukt ist 8−16+8=0. Für die dritte Spalte brauche ich a+4b+8c=0 und 8a−4b+c=0. Das ergibt b=−7c/4 und a=−c. Der gemeinsame Kern ist damit die Gerade durch (4,7,−4). Da dieser Vektor die Länge 9 hat, sind genau (4,7,−4) und sein Negatives möglich. Für a>0 ist die Lösung Qᵀ(2,2,1)=(18,9,18)/9=(2,1,2). Beide Vektoren haben Länge 3. Für jedes y ist ‖Qy‖²=yᵀQᵀQy=yᵀy. Das dritte Gewicht ist q₃·(0,1,1)=(7−4)/9=1/3, weil q₃ zu den ersten beiden orthogonal und selbst normiert ist. Mit nur zwei Spalten ist Q₂ᵀQ₂=I₂. Das Bild von Q₂Q₂ᵀ liegt in der Ebene der zwei Spalten, beide Spalten bleiben fest, also ist der Rang zwei statt drei.\n\n2. Ich nenne die orthogonalen Reste u,v,w. Zuerst u=a=(1,1,0,1). Wegen u·b=3 und u·u=3 ist v=b−u=(1,−1,1,0). Es gilt u·c=6 und v·c=3 bei v·v=3, daher w=c−2u−v=(−1,0,1,1). Zur Kontrolle ergeben u·v=1−1=0, u·w=−1+1=0 und v·w=−1+1=0. Alle drei haben Normquadrat 3. Somit sind q₁=u/√3, q₂=v/√3 und q₃=w/√3. Die Reste sind Kombinationen der Eingaben. Umgekehrt sind a=u, b=u+v und c=2u+v+w, sodass auch die drei normierten Vektoren denselben Raum aufspannen. Für cₛ=(s,1,2,3) lauten die beiden Projektionsgewichte (s+4)/3 und (s+1)/3. Übrig bleibt (s−5)(1,0,−1,−1)/3, also genau für s=5 der Nullvektor. Dann ist cₛ schon im Spann von u und v und lässt sich kein dritter Rest normieren.\n\n3. Aus den rekonstruierten Spalten bekomme ich R=√3 mal der Matrix mit den Zeilen (1,1,2), (0,1,1), (0,0,1). Damit ist QR spaltenweise (a,b,c). Unter der Diagonalen stehen q₂·a=0, q₃·a=0 und an der Stelle (3,2) q₃·b=q₃·(u+v)=0. Die Diagonale enthält die positiven Längen der drei Reste. Die Dreiecksmatrix hat daher drei Pivots und ist invertierbar. Der Ersatz a durch 2a ändert keine der normierten Richtungen, weil die erste Richtung nur positiv gestreckt wird und die orthogonalen Projektionen der folgenden Spalten identisch bleiben. Q bleibt gleich. In R verdoppelt sich nur die erste Spalte, seine Zeilen sind dann √3 mal (2,1,2), (0,1,1) und (0,0,1). Für die ursprünglichen Spalten setze ich QR in die Normalgleichungen ein. QᵀQ=I ergibt links RᵀR x̂ und rechts RᵀQᵀd. Die invertierbare Matrix Rᵀ lässt sich von links herauskürzen, also R x̂=Qᵀd. Die drei Skalarprodukte mit d sind (2+2−1,2−2,−2−1)/√3=√3(1,0,−1). Nach Division durch √3 lese ich unten x̂₃=−1. Die mittlere Zeile gibt x̂₂+x̂₃=0, also x̂₂=1. Oben ist x̂₁+x̂₂+2x̂₃=1, also x̂₁=2. Einsetzen liefert A(2,1,−1)=(2,1,−1,0) und e=d−A x̂=(0,1,1,−1). Die Produkte mit den ursprünglichen Spalten sind 1−1=0, 1−1=0 und 1+2−3=0. Damit ist der Rest orthogonal zum ganzen Spaltenraum. Seine Quadratsumme ist 3.",
+      "firstScore": 11.25,
+      "retryScore": 15.0,
+      "observedNextGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "nextFrontierGoalIds": [
+        "836fcf37-e661-5eeb-926c-b53ae0227ef4"
+      ]
+    }
+  ],
+  "runtimeDependencies": {
+    "backend/src/main/java/com/skillpilot/backend/service/srs/SrsCardScope.java": "sha256:c5057da09613c790e981ff1ff8932d0ec9fb446b7d285ec4d2f12d743f32c44c",
+    "backend/src/main/java/com/skillpilot/backend/service/srs/SrsCardRelease.java": "sha256:96e8b53c60e17a2b12f196dfd081d0647988f39113d84b1c3d630ef833f1470a"
+  },
+  "previousObservation": {
+    "commit": "3efb6eb2e517f6d2d2e90e9b4ea8dbf69edf574a",
+    "exchange": {
+      "file": "curricula/US/MIT_OCW/18.06-aligned/reviews/units/u8-openai-feedback.json",
+      "sha256": "sha256:dd5be3833f8c902aff115d449fb879a73ad89885cfae759b6ba2f02bc94df830"
+    },
+    "review": {
+      "file": "curricula/US/MIT_OCW/18.06-aligned/reviews/units/u8-openai-feedback-review.json",
+      "sha256": "sha256:dd0d23f21f66fdb6dd1098122353e3d6393021f83b3cb0651f9aecf0427023f5"
+    }
+  }
+}

@@ -470,7 +470,7 @@ jobs:
           node-version-file: .nvmrc
       - &use_production_corretto
         name: Use production Corretto build
-        run: |
+        run: &install_production_corretto |
           set -euo pipefail
           corretto_version="$(tr -d '[:space:]' < ../.corretto-version)"
           install_dir="${RUNNER_TEMP}/amazon-corretto-${corretto_version}"
@@ -914,6 +914,23 @@ jobs:
         run: |
           npm run test:m8-pilot
           npm run report:m8-pilot
+      # Both classes run in the full backend remainder partition. Pure evidence PRs need the
+      # real repository reader and both HTTP projections on this job's complete checkout.
+      - name: Use production Corretto for the focused award consumer
+        if: &focused_award_consumer ${{ needs.route.outputs.complete != 'true' && !contains(fromJSON(needs.route.outputs.extras), 'backend-ci') }}
+        working-directory: backend
+        run: *install_production_corretto
+      - name: Check the published award through the repository reader and both HTTP endpoints
+        if: *focused_award_consumer
+        working-directory: backend
+        run: |
+          bash ./gradlew test --rerun --console=plain \
+            --tests com.skillpilot.backend.service.CourseQualityProfileServiceTest \
+            --tests com.skillpilot.backend.service.RepositoryLearningUnitQualityAwardsTest
+      - name: Verify the published learning-unit quality status against current evidence
+        run: |
+          npm run test:learning-unit-quality
+          npm run check:learning-unit-quality
       - name: Upload the checked M8 pilot inventory
         uses: actions/upload-artifact@v6
         with:

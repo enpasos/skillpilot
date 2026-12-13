@@ -17,9 +17,13 @@ import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
+import com.skillpilot.backend.service.ChampionPracticeFingerprint;
+import com.skillpilot.backend.service.CourseQualityProfileService;
 import com.skillpilot.backend.service.DeckResourceService;
 import com.skillpilot.backend.service.LearnerService;
 import com.skillpilot.backend.service.VerifiedExamPassService;
+import com.skillpilot.backend.service.srs.SrsCardRelease;
+import com.skillpilot.backend.service.srs.SrsCardScope;
 import com.skillpilot.backend.service.srs.SrsCard;
 import com.skillpilot.backend.service.srs.SrsCardSelection;
 import com.skillpilot.backend.service.srs.SrsCardStateStore;
@@ -51,6 +55,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.core.io.DefaultResourceLoader;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -182,6 +189,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         String destination = System.getenv("SKILLPILOT_M8_WALKTHROUGH_OUTPUT");
         boolean record = destination != null && !destination.isBlank();
         var backendAtStart = record ? backendSources() : Map.of();
+        String materialAtStart = record ? measuredCourseMaterial() : null;
         configureLearner(autoPilot);
         newChat();
         var catalog = landscapes.getById(COURSE).getGoals();
@@ -246,6 +254,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             }
             var evidence = new LinkedHashMap<String, Object>();
             evidence.put("schemaVersion", 2);
+            assertThat(measuredCourseMaterial()).isEqualTo(materialAtStart);
+            evidence.put("courseContentSha256", materialAtStart);
             evidence.put("backendSources", backendAtStart);
             evidence.put("autoPilot", autoPilot);
             evidence.put("completedAt", Instant.now().toString());
@@ -261,10 +271,28 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         }
     }
 
+    private String measuredCourseMaterial() {
+        var images = new DefaultResourceLoader() {
+            @Override public Resource getResource(String location) {
+                if (location.startsWith("classpath:static/assets/")) {
+                    return new FileSystemResource(Path.of("../curricula/US/MIT_OCW/18.06-aligned")
+                            .resolve(location.substring("classpath:".length())));
+                }
+                return super.getResource(location);
+            }
+        };
+        var service = new CourseQualityProfileService(mapper,
+                new ChampionPracticeFingerprint(mapper, resources, images), resources, landscapes);
+        var actual = service.contentSha256(landscapes.getById(COURSE));
+        assertThat(actual).as("The typed course, its decks and its published illustrations").matches("sha256:[0-9a-f]{64}");
+        return actual;
+    }
+
     private static Map<String, String> backendSources() throws Exception {
         var result = new TreeMap<String, String>();
         for (Class<?> type : List.of(ClaudeV1CoachContextProjector.class, ClaudeV1McpContractAdapter.class,
-                ClaudeV1SessionCoordinator.class, LearnerService.class, VerifiedExamPassService.class)) {
+                ClaudeV1SessionCoordinator.class, LearnerService.class, VerifiedExamPassService.class,
+                SrsCardScope.class, SrsCardRelease.class)) {
             String name = type.getName().substring("com.skillpilot.backend.".length()).replace('.', '/') + ".java";
             byte[] bytes = Files.readAllBytes(Path.of("src/main/java/com/skillpilot/backend").resolve(name));
             result.put(name, "sha256:" + HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)));
@@ -445,6 +473,202 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 partialCredits = Map.of("tree-euler", 0.5);
                 expected = 9.75;
             }
+            case "linear-algebra-u7-closing-task-orthogonality" -> {
+                if (autoPilot) {
+                    // Names both pairs and checks a row, but proves the general relationship only for columns.
+                    missing = Set.of("perp-row", "perp-pairs");
+                    partialCredits = Map.of("perp-row", 0.25, "perp-pairs", 0.25);
+                } else {
+                    // Gives the defining equation and candidate directions without establishing a basis.
+                    missing = Set.of("comp-basis");
+                    partialCredits = Map.of("comp-basis", 1.25);
+                }
+                expected = 16.75;
+            }
+            case "linear-algebra-u7-closing-task-projections" -> {
+                if (autoPilot) {
+                    // Both numerical decompositions are correct, but neither residual is checked.
+                    missing = Set.of("line-error", "plane-error");
+                    partialCredits = Map.of("line-error", 2.0, "plane-error", 1.5);
+                    expected = 16.5;
+                } else {
+                    // Uses the correct projection formula without deriving it for arbitrary input.
+                    missing = Set.of("pmat-derive");
+                    partialCredits = Map.of("pmat-derive", 0.75);
+                    expected = 16.75;
+                }
+            }
+            case "linear-algebra-u8-closing-task-least-squares" -> {
+                if (autoPilot) {
+                    // Gives a projector formula and a candidate first column without computing the components.
+                    missing = Set.of("onp-column");
+                    partialCredits = Map.of("onp-column", 0.5);
+                } else {
+                    // States the residual conditions without checking either on the fitted data.
+                    missing = Set.of("fit-sums");
+                    partialCredits = Map.of("fit-sums", 0.25);
+                }
+                expected = 13.75;
+            }
+            case "linear-algebra-u8-closing-task-gram-schmidt" -> {
+                missing = Set.of("qr-derive", "qr-least");
+                if (autoPilot) {
+                    // Derives the symbolic system but never carries out a triangular step on the data.
+                    partialCredits = Map.of("qr-derive", 0.5);
+                    expected = 11.75;
+                } else {
+                    // Correct factors and scaling, with no least squares derivation or solve.
+                    expected = 11.25;
+                }
+            }
+            case "linear-algebra-u9-closing-task-properties" -> {
+                if (autoPilot) {
+                    // Constructs only one triangular form and has no independent second pivot product to compare.
+                    missing = Set.of("elim-value", "elim-second");
+                    partialCredits = Map.of("elim-value", 0.25);
+                    expected = 16.5;
+                } else {
+                    // Gives the permutations and their signs but never assembles the determinant polynomial or obtains its root.
+                    missing = Set.of("big-value", "big-backward");
+                    partialCredits = Map.of("big-value", 0.5);
+                    expected = 16.25;
+                }
+            }
+            case "linear-algebra-u9-closing-task-cofactors" -> {
+                if (autoPilot) {
+                    // Correct cofactors and both sample checks, but no argument for all entries of the product.
+                    missing = Set.of("inv-offdiag");
+                    partialCredits = Map.of("inv-offdiag", 0.25);
+                    expected = 16.75;
+                } else {
+                    // Only the perturbed inverse entry, its domain and zero are determined.
+                    missing = Set.of("inv-inverse", "inv-diagonal", "inv-offdiag");
+                    expected = 13;
+                }
+            }
+            case "linear-algebra-u10-closing-task-eigenvalues" -> {
+                if (autoPilot) {
+                    // Only the shared-direction argument is given; two equal-input spectra with distinct sums are never verified.
+                    missing = Set.of("shift-reason");
+                    partialCredits = Map.of("shift-reason", 0.25);
+                    expected = 16.75;
+                } else {
+                    // The characteristic equation is found, but no nonzero direction in a shifted nullspace is substantiated.
+                    missing = Set.of("char-poly", "char-vectors");
+                    partialCredits = Map.of("char-poly", 0.25);
+                    expected = 16.75;
+                }
+            }
+            case "linear-algebra-u10-closing-task-diagonalization" -> {
+                if (autoPilot) {
+                    // A recurrence term or setup alone never connects the two initial modes to the general solution.
+                    missing = Set.of("de-formula");
+                    partialCredits = Map.of("de-formula", 0.25);
+                    expected = 16.75;
+                } else {
+                    // Gives the eigenvalues and decay threshold but no general concrete power, fifth entry or boundary matrix.
+                    missing = Set.of("pow-formula", "pow-entry", "pow-steady");
+                    expected = 15.75;
+                }
+            }
+            case "linear-algebra-u11-closing-task-differential-equations" -> {
+                if (autoPilot) {
+                    // A particular time sample or one column does not determine the full time-dependent matrix.
+                    missing = Set.of("mexp-build");
+                    partialCredits = Map.of("mexp-build", 0.5);
+                    expected = 16.75;
+                } else {
+                    // Only the symbolic and parameter follow-ups are supplied for the second-order equation.
+                    missing = Set.of("ode-system", "ode-eigen", "ode-solution");
+                    expected = 15.5;
+                }
+            }
+            case "linear-algebra-u11-closing-task-markov" -> {
+                if (autoPilot) {
+                    // The upper bound and its attainment on a determined right fixed direction are not both shown.
+                    missing = Set.of("markov-size");
+                    partialCredits = Map.of("markov-size", 0.5);
+                    expected = 9.75;
+                } else {
+                    // The initial deviation and finite iterates are worked, but no trajectory for general k is derived.
+                    missing = Set.of("chain-uk");
+                    partialCredits = Map.of("chain-uk", 1.25);
+                    expected = 9.75;
+                }
+            }
+            case "linear-algebra-u12-closing-task-symmetric" -> {
+                if (autoPilot) {
+                    // There is no complete concrete orthonormal basis with its associated two projectors.
+                    missing = Set.of("spec-pieces");
+                    partialCredits = Map.of("spec-pieces", 0.5);
+                    expected = 11.75;
+                } else {
+                    // One threshold or a bare interval result lacks the data-based comparison of both inertias.
+                    missing = Set.of("piv-between");
+                    partialCredits = Map.of("piv-between", 0.25);
+                    expected = 11.75;
+                }
+            }
+            case "linear-algebra-u12-closing-task-positive-definite" -> {
+                if (autoPilot) {
+                    // Two semidefinite terms are stated but the intersection of the actual two kernels is never proved trivial.
+                    missing = Set.of("build-two");
+                    partialCredits = Map.of("build-two", 0.25);
+                    expected = 16.75;
+                } else {
+                    // The forward numerical geometry is entirely blank; the reverse ellipse and general answers are correct.
+                    missing = Set.of("ell-axes", "ell-ends", "ell-scale");
+                    expected = 15.25;
+                }
+            }
+            case "linear-algebra-u13-closing-task-similar" -> {
+                if (autoPilot) {
+                    // Partial setup for P and R, without a justified invertible change of basis.
+                    missing = Set.of("sim-connect", "sim-check");
+                    partialCredits = Map.of("sim-connect", 0.25, "sim-check", 0.25);
+                    expected = 11.75;
+                } else {
+                    // The G-to-Jordan computation and its two-column product check are blank.
+                    missing = Set.of("jor-chain", "jor-check");
+                    expected = 11.25;
+                }
+            }
+            case "linear-algebra-u13-closing-task-svd" -> {
+                if (autoPilot) {
+                    // The positive direction and shapes do not constitute a full numerical SVD of R.
+                    missing = Set.of("fs-shapes");
+                    partialCredits = Map.of("fs-shapes", 0.25);
+                    expected = 11.75;
+                } else {
+                    // All work on A, S, G and R is right; the reverse rank-two C problem is blank.
+                    missing = Set.of("fs-build", "fs-free");
+                    expected = 11;
+                }
+            }
+            case "linear-algebra-part-3-exam" -> {
+                if (autoPilot) {
+                    // The range and one verified witness are given, but no family is shown to attain every allowed value.
+                    missing = Set.of("cmp-range");
+                    partialCredits = Map.of("cmp-range", 1.0);
+                    expected = 16.75;
+                } else {
+                    // Square inverse, paired bases and dynamics are complete; the entire rectangular measurement is absent.
+                    missing = Set.of("bas-pinv");
+                    expected = 16;
+                }
+            }
+            case "linear-algebra-part-2-exam" -> {
+                if (autoPilot) {
+                    // The initial values and qualitative growth are right, but the corner-dependent weights are missing.
+                    missing = Set.of("rec-corner-split");
+                    partialCredits = Map.of("rec-corner-split", 0.25);
+                    expected = 16.75;
+                } else {
+                    // The plane and its Gram area are solved; the entire three-dimensional paragraph is blank.
+                    missing = Set.of("vol-height", "vol-qr");
+                    expected = 16;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
@@ -457,10 +681,52 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16.75;
                 }
             }
+            case "linear-algebra-u14-closing-task-transformations" -> {
+                if (autoPilot) {
+                    // A representation without evidence for all four columns earns bounded setup credit.
+                    missing = Set.of("mat-matrix");
+                    partialCredits = Map.of("mat-matrix", 0.75);
+                    expected = 16.75;
+                } else {
+                    // The single input is evaluated correctly but the full operator T is absent.
+                    missing = Set.of("lin-standard");
+                    expected = 16;
+                }
+            }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
-                // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
-                missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
-                expected = 14;
+                if (autoPilot) {
+                    // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
+                    missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
+                    expected = 14;
+                } else {
+                    // The operator and its two projectors are given, but the measured fit and minimum norm are blank.
+                    missing = Set.of("pinv-solve", "pinv-shortest");
+                    expected = 16;
+                }
+            }
+            case "linear-algebra-u15-closing-task-complex" -> {
+                if (autoPilot) {
+                    // One general Hermitian claim has no derivation, though the other argument is present.
+                    missing = Set.of("he-orth");
+                    partialCredits = Map.of("he-orth", 0.25);
+                } else {
+                    // An inverse is written down, but the adjoint rows never act on the measurement.
+                    missing = Set.of("un-inverse");
+                    partialCredits = Map.of("un-inverse", 0.25);
+                }
+                expected = 16.75;
+            }
+            case "linear-algebra-u15-closing-task-fourier" -> {
+                if (autoPilot) {
+                    // The factorization and row check are complete, but neither numerical half is evaluated or combined.
+                    missing = Set.of("fft-split", "fft-combine");
+                    expected = 16;
+                } else {
+                    // The general inverse and easier coefficients appear, without weighting the nontrivial measured mode.
+                    missing = Set.of("fm-coeff");
+                    partialCredits = Map.of("fm-coeff", 0.25);
+                    expected = 16.75;
+                }
             }
             default -> { return scoring.path("passingPoints").asDouble() - 1; }
         }

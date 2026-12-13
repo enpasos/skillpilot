@@ -13,7 +13,7 @@ assert.equal(hasCompletedPositiveEvidenceReview({ reviewAuthority: 'ai_candidate
 assert.equal(hasCompletedPositiveEvidenceReview({ reviewAuthority: 'human', status: 'approved' }), true)
 
 const base = resolve(dirname(fileURLToPath(import.meta.url)), '../../curricula/US/MIT_OCW/18.06-aligned')
-const course: SkillLandscape = JSON.parse(readFileSync(join(base, 'json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'), 'utf8'))
+const course: SkillLandscape & { courseQualityProfile: { levels: { level: string; status: string }[] } } = JSON.parse(readFileSync(join(base, 'json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'), 'utf8'))
 const index = JSON.parse(readFileSync(join(base, 'reviews/understanding/review-index.json'), 'utf8'))
 const initial = await reportUnderstanding()
 const scope = course.goals.filter(goal => goal.semanticKind === 'curricularAtomic')
@@ -48,9 +48,13 @@ try {
   const batch = altered.reviews.find((entry: { unitId: string }) => entry.unitId === u1.id)
   const open = batch.resolvedDescriptions.pop()
   writeFileSync(path, JSON.stringify(altered))
-  const partial = await reportUnderstanding(path)
-  assert.ok(partial.open.includes(open) && !partial.complete.includes(open))
-  assert.equal(partial.gates.P, initial.gates.P, 'the other four gates cannot replace an open description')
+  if (course.courseQualityProfile.levels.some(row => row.level === 'M7' && row.status === 'verified')) {
+    await assert.rejects(() => reportUnderstanding(path), /M7 requires M6 and current decisions at all five gates/)
+  } else {
+    const partial = await reportUnderstanding(path)
+    assert.ok(partial.open.includes(open) && !partial.complete.includes(open))
+    assert.equal(partial.gates.P, initial.gates.P, 'the other four gates cannot replace an open description')
+  }
   batch.readerA = structuredClone(batch.readerB)
   writeFileSync(path, JSON.stringify(altered))
   await assert.rejects(() => reportUnderstanding(path), /another unit or role|distinct independent/)

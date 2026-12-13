@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // Cover the full and focused routes, their shared contracts and the original shadow gates.
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { execFileSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { test } from 'node:test'
 
 const require = createRequire(new URL('../app/package.json', import.meta.url))
@@ -38,6 +41,70 @@ test('focus contracts runs both M8 pilot checks after installing the application
     assert.equal(focus.steps[index].if, "matrix.lane == 'contracts'")
     assert.equal(focus.steps[index]['working-directory'], 'app')
   }
+})
+
+test('assessment proofs test learning-unit awards and check the published status without writing it', () => {
+  const proofs = commands('curriculum-assessment-proofs').split('\n')
+  for (const command of ['npm run test:learning-unit-quality', 'npm run check:learning-unit-quality']) {
+    assert.ok(proofs.includes(command), command)
+  }
+  assert.ok(!proofs.includes('npm run report:learning-unit-quality'))
+  const pkg = JSON.parse(read('app/package.json'))
+  assert.match(pkg.scripts['check:learning-unit-quality'], /generateLearningUnitQualityStatus\.ts --check$/u)
+})
+
+test('a focused award proof exercises both Java consumers unless the full backend covers them', () => {
+  const proofs = jobs['curriculum-assessment-proofs'].steps
+  const consumer = proofs.find(step => step.name?.startsWith('Check the published award through'))
+  assert.equal(consumer.if, "${{ needs.route.outputs.complete != 'true' && !contains(fromJSON(needs.route.outputs.extras), 'backend-ci') }}")
+  assert.equal(consumer['working-directory'], 'backend')
+  assert.equal(consumer['continue-on-error'], undefined)
+  const checkout = proofs.find(step => step.uses?.startsWith('actions/checkout@'))
+  assert.equal(checkout.with?.['sparse-checkout'], undefined)
+  const java = proofs.find(step => step.name === 'Use production Corretto for the focused award consumer')
+  assert.equal(java.if, consumer.if)
+  assert.equal(java['working-directory'], 'backend')
+  assert.equal(java.run, jobs['backend-ci'].steps.find(step => step.name === 'Use production Corretto build').run)
+  assert.ok(proofs.indexOf(java) < proofs.indexOf(consumer))
+  assert.match(consumer.run, /bash \.\/gradlew test --rerun/u)
+  const fullPartition = read('backend/backend-assessment-tests.tsv')
+  for (const test of ['CourseQualityProfileServiceTest', 'RepositoryLearningUnitQualityAwardsTest']) {
+    assert.ok(consumer.run.includes('--tests com.skillpilot.backend.service.' + test))
+    assert.ok(!fullPartition.includes(test), test + ' belongs to the default remainder partition')
+  }
+})
+
+test('evidence and Java consumer changes reach a blocking Java lane in active and shadow PRs', () => {
+  const route = loadYaml(read('.github/workflows/ci-route.yml')).jobs.route
+  const policy = route.steps.find(s => s.id === 'policy').run
+  const evidence = 'curricula/US/MIT_OCW/18.06-aligned/reviews/units/u15-openai-feedback-review.json'
+  const output = mkdtempSync(join(tmpdir(), 'ci-award-route-'))
+  try {
+    for (const [file, protects] of [
+      [evidence, true], ['docs/qa-ci/status/learning-unit-quality-status.json', true],
+      ['backend/src/main/java/com/skillpilot/backend/service/RepositoryLearningUnitQualityAwards.java', true],
+      ['backend/src/test/java/com/skillpilot/backend/service/CourseQualityProfileServiceTest.java', true],
+      ['README.md', false],
+    ]) {
+      const classify = 'import sys,json; sys.path.insert(0,"scripts"); import ci_route; print(json.dumps(sorted(ci_route.select([sys.argv[1]], {sys.argv[2]}))))'
+      const jobs = execFileSync('python3', ['-B', '-c', classify, file, evidence], {
+        cwd: new URL('../', import.meta.url), encoding: 'utf8',
+      }).trim()
+      for (const active of ['true', 'false']) for (const draft of ['true', 'false']) {
+        const path = join(output, String(protects) + active + draft + file.split('/').pop())
+        execFileSync('python3', ['-c', policy], { env: {
+          ...process.env, EVENT: 'pull_request', ACTIVE: active, DRAFT: draft, JOBS: jobs, GITHUB_OUTPUT: path,
+        } })
+        const result = Object.fromEntries(readFileSync(path, 'utf8').trim().split('\n').map(l => l.split('=')))
+        const extras = JSON.parse(result.extras)
+        const fullBackend = result.complete === 'true' || extras.includes('backend-ci')
+        const proofs = result.complete === 'true' || extras.includes('curriculum-assessment-proofs')
+        assert.equal(proofs, protects, JSON.stringify({ file, active, draft }))
+        const expectsFull = protects && (active === 'true' ? file.startsWith('backend/') : draft === 'false')
+        assert.equal(fullBackend, expectsFull, JSON.stringify({ file, active, draft }))
+      }
+    }
+  } finally { rmSync(output, { recursive: true, force: true }) }
 })
 
 test('marking a draft ready starts the complete check for that head', () => {

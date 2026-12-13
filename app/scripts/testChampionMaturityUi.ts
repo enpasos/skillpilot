@@ -3,6 +3,7 @@ import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Page } from 'playwright'
 import { createServer } from 'vite'
+import { centralMaturityEvidenceUrl } from '../src/utils/curriculumQualityStatus'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 
 /** Exercises the public /curricula route, including the real application shell.
@@ -168,6 +169,30 @@ try {
         ['verified', 'verified', 'verified', 'verified', 'verified', 'partial', 'partial', 'planned'])
 
       const course = response.curricula[1] as unknown as Record<string, unknown>
+      const award = {
+        rulesVersion: 'learning-unit-quality-v1', offeringId: courseId,
+        contentSha256: 'sha256:' + 'a'.repeat(64), projectionSha256: 'sha256:' + 'b'.repeat(64),
+        evidenceSha256: 'sha256:' + 'c'.repeat(64), units: 21, understandingGoals: 114, assessments: 36,
+      }
+      const verified = { ...profile(), highestVerifiedLevel: 'M8', centralAward: award,
+        levels: levels.map(level => ({ level, status: 'verified', evidence: [level === 'M8'
+          ? centralMaturityEvidenceUrl : 'https://example.test/course-review'] })) }
+      course.courseQualityProfile = verified
+      await page.reload()
+      await ladder.locator('[data-course-maturity="M8"]').waitFor()
+      const m8 = ladder.locator('[data-course-milestone="M8"]')
+      assert.equal(await m8.getAttribute('data-evidence-status'), 'verified')
+      assert.equal(await m8.getByRole('link').getAttribute('href'), centralMaturityEvidenceUrl)
+      assert((await m8.getByRole('link').innerText()).includes(language === 'de' ? 'Belegt' : 'Evidenced'))
+      assert.equal(await overview.locator('[data-course-maturity="M8"]').count(), 0)
+      assert.equal(await page.getByText(completedLabel, { exact: true }).count(), completedBefore + 1)
+      for (const change of [{ centralAward: null }, { centralAward: { ...award, offeringId: 'other-course' } },
+        { centralAward: { ...award, evidenceSha256: '' } }, { scope: 'partial' }, { bindingStatus: 'stale' }]) {
+        course.courseQualityProfile = { ...verified, ...change }
+        await page.reload()
+        await overview.waitFor()
+        assert.equal(await page.locator('[data-course-maturity="M8"]').count(), 0)
+      }
       for (const bindingStatus of ['stale', 'unavailable']) {
         course.courseQualityProfile = { ...profile(), bindingStatus }
         await page.reload()

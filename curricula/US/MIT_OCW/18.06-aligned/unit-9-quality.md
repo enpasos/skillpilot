@@ -1,5 +1,9 @@
 # U9 quality card · Determinants
 
+## Current review · 13 December 2026
+
+The two papers retain their matrices, assessment identities and pass marks of 17/20. The current tasks and rubrics require independent signed determinant calculations and connect the adjugate formula to a proof for arbitrary indices. The earlier trials and point allocations below record the previous edition. [Final learning-path synthesis](reviews/understanding/u9-synthesis.md) · [Current scoring bounds](reviews/understanding/u9-review-b.md)
+
 > Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
 
 | Question | State on 30 November 2026 |

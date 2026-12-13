@@ -17,7 +17,7 @@ import java.util.TreeMap;
 import java.util.WeakHashMap;
 import org.springframework.stereotype.Service;
 
-/** Reads only evidence embedded in the served landscape, with no repository fallback or scan. */
+/** Projects the served author profile and, separately, any centrally verified standalone offering. */
 @Service
 public class CourseQualityProfileService {
     private final ObjectMapper mapper;
@@ -42,6 +42,17 @@ public class CourseQualityProfileService {
         CourseQualityProfile result = read(landscape);
         if (fixed && result != null) fixedProfiles.put(landscape, result);
         return result;
+    }
+
+    public CourseQualityProfile project(SkillLandscape landscape, LearningUnitQualityAward award) {
+        var authored = project(landscape);
+        if (award == null || authored == null || !"M7".equals(authored.highestVerifiedLevel())
+                || !"full".equals(authored.scope()) || !"current".equals(authored.bindingStatus())
+                || !award.matches(landscape, mapper)) return authored;
+        var levels = new ArrayList<>(authored.levels());
+        levels.set(7, new CourseQualityProfile.Level("M8", "verified", List.of(LearningUnitQualityAward.EVIDENCE_URL)));
+        return new CourseQualityProfile(authored.profileId(), authored.scope(), authored.bindingStatus(), "M8",
+                List.copyOf(levels), award.publicEvidence());
     }
 
     private CourseQualityProfile read(SkillLandscape landscape) {

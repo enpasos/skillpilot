@@ -8,11 +8,13 @@ import {
   goalBookPlainText,
   goalBookUnitThirdPartyNotices,
   loadGoalBookUnitVisualizations,
+  paginateGoalBookUnitPage,
   renderGoalBookMarkdown,
   renderGoalBookUnitHtml,
   writeGoalBookUnitPdf,
   type GoalBookUnitRenderOptions,
 } from './goalBookUnitRenderer'
+import { launchGoalBookBrowser } from './goalBookRenderer'
 import { buildGoalBookUnitChaptersModel } from './goalBookModel'
 import { addFormulaMaterialTitles, UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureInput, unitChaptersFixtureModel } from './testGoalBookUnitChaptersModel'
 
@@ -40,6 +42,7 @@ const model = unitChaptersFixtureModel((landscape) => {
   const goal = landscape.goals.find(({ id }) => id === 'a-2')!
   goal.description = LONG_TEXT
   const exam = landscape.goals.find(({ id }) => id === 'exam')!
+  ;(exam.requires as string[]).push('task')
   ;(exam.examData as Record<string, unknown>).taskContent = NESTED_TASK
   // A text link to a passage the book prints counts in the notice.
   const first = landscape.goals.find(({ id }) => id === 'a-1')!
@@ -188,14 +191,102 @@ try {
   rmSync(root, { recursive: true, force: true })
 }
 
+// Fix the available height so the heading fits but the first unsplittable reference may not.
+const checkNestedHeadings = async (executablePath: string) => {
+  const browser = await launchGoalBookBrowser({ chromiumExecutablePath: executablePath })
+  try {
+    const page = await browser.newPage()
+    await page.setContent(html)
+    const prerequisiteTask = page.locator('.flow[data-id="task"] .relations section')
+      .filter({ has: page.getByText('Directly required by', { exact: true }) })
+    assert.equal(await prerequisiteTask.locator('a[href="#goal-exam"]').count(), 1, 'a real dependant on an assessment remains navigable')
+    const terminalExam = page.locator('.flow[data-id="exam"]')
+    assert.equal(await terminalExam.locator('.relations a[href="#goal-task"]').count(), 1, 'the terminal assessment still links to its prerequisite')
+    assert.equal(await terminalExam.getByText('Directly required by', { exact: true }).count(), 0, 'an empty reverse list generates no terminal print section')
+    const heading = '<p class="keep-with-next">Covered goals</p>'
+    const list = '<ul><li><a>First goal</a></li><li><a>Second goal</a></li></ul>'
+    const nested = (children: string) => `<section class="split-children">${children}</section>`
+    const flow = (id: string, blocks: string) => `<section class="flow" data-id="${id}" data-flow="goal" data-anchor="${id}">
+      <template class="first-header"></template><template class="running-header"></template><template class="sheet-footer"></template>
+      <div class="flow-blocks">${blocks}</div></section>`
+    await page.setContent(`<style>
+      * { margin: 0; padding: 0; }
+      .sheet-body { height: 100px; overflow: hidden; }
+      .lead { height: 75px; }
+      .keep-with-next { height: 20px; }
+      li { list-style: none; }
+      li a { display: block; height: 25px; }
+    </style>
+    ${flow('whole', '<div class="lead">Before</div>' + nested(heading + list))}
+    ${flow('prefix', nested('<div class="lead">Before</div>' + heading + list))}
+    ${flow('partial', '<div style="height:50px">Before</div>' + nested(heading + list))}`)
+    const layout = await paginateGoalBookUnitPage(page)
+    assert.deepEqual(layout.overflows, [])
+    const sheets = await page.locator('.sheet-body').evaluateAll(elements => elements.map(element =>
+      [...element.querySelectorAll('div, p, a')].map(node => node.textContent)))
+    assert.deepEqual(sheets, [
+      ['Before'], ['Covered goals', 'First goal', 'Second goal'],
+      ['Before'], ['Covered goals', 'First goal', 'Second goal'],
+      ['Before', 'Covered goals', 'First goal'], ['Second goal'],
+    ], 'a nested heading shares a sheet with its first reference, including when a container has already split')
+    await page.setContent(`<style>
+      * { margin: 0; padding: 0; }
+      .sheet-body { height: 100px; overflow: hidden; }
+      ol { font: 10px/20px sans-serif; }
+      .katex-display { display: block; height: 45px; }
+    </style>
+    ${flow('formula', nested('<ol><li>First</li><li style="height:55px">Second</li><li>\n<p><a href="#eq">Let</a></p>\n<span class="katex-display" id="eq">K</span><p>Prove it.</p></li></ol>'))}
+    ${flow('prose', '<div style="height:55px">Before</div><ol><li><p>First line.<br>Second line.</p><span class="katex-display">L</span></li></ol>')}
+    ${flow('tall', '<ol><li><p>Given</p><span class="katex-display" style="height:95px">M</span></li></ol>')}`)
+    assert.deepEqual((await paginateGoalBookUnitPage(page)).overflows, [])
+    const pages = (id: string) => page.locator(`[data-flow-anchor="${id}"] .sheet-body`)
+    assert.deepEqual(await pages('formula').allTextContents(), ['FirstSecond', '\nLet\nKProve it.'])
+    const third = pages('formula').nth(1)
+    assert.equal(await third.locator('ol').getAttribute('start'), '3')
+    assert.equal(await third.locator('li:not(.continued) a[href="#eq"]').count(), 1)
+    assert.equal(await third.locator('#eq').count(), 1)
+    assert.deepEqual(await pages('prose').allTextContents(), ['BeforeFirst line.Second line.', 'L'])
+    assert.deepEqual(await pages('tall').allTextContents(), ['Given', 'M'])
+    const math = (formula: string, label: string) => `<span class="katex" style="display:inline-block;height:44px"><math>${formula}</math><a href="#${label}">${label}</a></span>`
+    const matrix = math('<mtable><mtr><mtd><mn>2</mn></mtd></mtr></mtable>', 'matrix')
+    const scalar = math('<mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac>', 'scalar')
+    const inline = (id: string, lead: string, equation: string) => flow(id,
+      `<ol><li style="height:72px">Before</li><li>\n<p>${lead} ${equation} and explain this step.</p><p id="${id}">Check.</p></li></ol>`)
+    await page.setContent(`<style>* { margin:0; padding:0; }
+      .sheet-body { height:100px; overflow:hidden; }
+      ol { font:10px/20px sans-serif; }</style>
+      ${inline('matrix', 'Let', matrix)}${inline('scalar', 'Given', scalar)}`)
+    assert.deepEqual((await paginateGoalBookUnitPage(page)).overflows, [])
+    assert.deepEqual(await pages('matrix').allTextContents(), ['Before', '\nLet 2matrix and explain this step.Check.'])
+    const moved = pages('matrix').nth(1)
+    assert.equal(await moved.locator('ol').getAttribute('start'), '2')
+    assert.equal(await moved.locator('li:not(.continued) a[href="#matrix"]').count(), 1)
+    assert.match((await pages('scalar').allTextContents())[0], /Before\s+Given/u)
+    assert.match((await pages('scalar').allTextContents())[1], /scalar and explain this step/u)
+    await page.setContent(`<style>* { margin:0; padding:0; }
+      .sheet-body { height:110px; overflow:hidden; }
+      ol { font:10px/20px sans-serif; }
+      .katex { width:100%; line-height:10px; }</style>
+      ${flow('tall-inline', '<ol><li><p>Let ' + matrix.replace('height:44px', 'height:99px') + '</p></li></ol>')}`)
+    assert.deepEqual((await paginateGoalBookUnitPage(page)).overflows, [])
+    const tallInline = pages('tall-inline')
+    assert.deepEqual((await tallInline.allTextContents()).map(s => s.trim()), ['Let', '2matrix'])
+    assert.equal(await tallInline.nth(1).locator('li.continued .katex').count(), 1)
+  } finally {
+    await browser.close()
+  }
+}
+
 // Chromium smoke: the long goal continues onto further pages with its running header.
-const runChromiumSmoke = async (required: boolean) => {
+const runChromiumChecks = async (required: boolean, renderPdf: boolean) => {
   const { chromium } = await import('playwright')
   if (!existsSync(chromium.executablePath())) {
     if (required) throw new Error(`Chromium is not installed at ${chromium.executablePath()}`)
     console.log('Unit goal-book Chromium smoke skipped: no browser')
     return
   }
+  await checkNestedHeadings(chromium.executablePath())
+  if (!renderPdf) return
   const directory = mkdtempSync(join(tmpdir(), 'skillpilot-unit-goal-book-pdf.'))
   try {
     const manifest = await writeGoalBookUnitPdf(model, join(directory, 'book.pdf'), options)
@@ -214,6 +305,8 @@ const runChromiumSmoke = async (required: boolean) => {
     assert.ok(exam.physicalPageCount >= 2, 'the nested list breaks the exam onto a second page')
     const examText = (await import('node:child_process').then(({ execFileSync }) => execFileSync('pdftotext', ['-f', String(exam.firstPhysicalPage),
       '-l', String(exam.firstPhysicalPage + exam.physicalPageCount - 1), join(directory, 'book.pdf'), '-'], { encoding: 'utf8' }))).replace(/\s+/gu, ' ')
+    assert.doesNotMatch(examText, /Directly required by/u, 'a terminal exam has no empty reverse-reference section in the printed PDF')
+    assert.match(examText, /Direct prerequisites/u, 'the printed exam still shows its prerequisite navigation')
     assert.equal(examText.split('Submit both answers, the value and its check:').length - 1, 1, 'the parent line of a split list item survives exactly once')
     for (const words of ['Answer in order.', 'Last nested words.', 'Name the pivot columns.', 'State the rank.']) {
       assert.ok(examText.includes(words), `the split task keeps "${words}"`)
@@ -223,7 +316,6 @@ const runChromiumSmoke = async (required: boolean) => {
     rmSync(directory, { recursive: true, force: true })
   }
 }
-if (process.argv.includes('--chromium') || process.argv.includes('--chromium-if-installed')) {
-  await runChromiumSmoke(process.argv.includes('--chromium'))
-}
+const requireChromium = process.argv.includes('--chromium')
+await runChromiumChecks(requireChromium, requireChromium || process.argv.includes('--chromium-if-installed'))
 console.log('Goal-book unit renderer tests passed (plain outline text, Markdown and TeX, chapter introductions with their final review, assessment block without solution, lecture passages and notice, bound inert figures, the German words of a German edition).')

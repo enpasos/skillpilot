@@ -612,7 +612,7 @@ const renderGoalFlow = (
     ${passages}
     <div class="relations split-children">
       ${referenceSection(c.directPrerequisites, page.requires, c)}
-      ${referenceSection(c.requiredBy, page.reverseRequires, c)}
+      ${assessment && page.reverseRequires.length === 0 ? '' : referenceSection(c.requiredBy, page.reverseRequires, c)}
       ${externalSection(c.externalPrerequisites, page.externalPrerequisites)}
       ${externalSection(c.externalDependants, page.externalReverseRequires)}
     </div>
@@ -780,7 +780,7 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
     }
     return tokens
   }
-  const fit = (block: Element, parent: Element, body: Element): { placed: boolean; rest: Element | null } => {
+  const fit = (block: Element, parent: Element, body: Element, hasEarlierContent: boolean): { placed: boolean; rest: Element | null } => {
     parent.appendChild(block)
     if (!overflows(body)) return { placed: true, rest: null }
     block.remove()
@@ -803,8 +803,30 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
     let partial: { placed: boolean; rest: Element | null } | null = null
     if (kind === 'children' && low < tokens.length && tokens[low].nodeType === Node.ELEMENT_NODE) {
       const next = tokens[low].cloneNode(true) as Element
-      partial = fit(next, head, body)
+      partial = fit(next, head, body, hasEarlierContent || head.childElementCount > 0 || Boolean(head.textContent?.trim()))
       if (!partial.placed) partial = null
+    }
+    // Keep a one-line numbered introduction with its display or inline matrix. An inline
+    // matrix may be the first token of a split paragraph's continuation. Retrying the whole
+    // item preserves its number. On an empty sheet the ordinary split still applies.
+    if (hasEarlierContent && head.matches('li') && parent.matches('ol') && head.childElementCount === 1) {
+      const lead = head.firstElementChild!
+      const next = tokens[low]
+      const inline = partial?.rest?.firstChild
+      const beforeDisplay = !partial && next instanceof Element && next.matches('.katex-display')
+      const beforeMatrix = inline instanceof Element && inline.matches('.katex') && inline.querySelector('math mtable')
+      if ((beforeDisplay || beforeMatrix) && lead.matches('p')
+        && lead.getBoundingClientRect().height <= parseFloat(getComputedStyle(lead).lineHeight) + 1) {
+        head.remove()
+        return { placed: false, rest: block }
+      }
+    }
+    if (kind === 'children' && !partial) {
+      // Nothing from the next child fits. Move any trailing headings into the continuation.
+      while (low > 0 && head.lastChild instanceof Element && head.lastChild.classList.contains('keep-with-next')) {
+        head.lastChild.remove()
+        low -= 1
+      }
     }
     if (low === 0 && !partial) {
       head.remove()
@@ -853,7 +875,7 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
     for (const block of [...flow.querySelector(':scope > .flow-blocks')!.children]) {
       let rest: Element | null = block
       while (rest) {
-        const outcome = fit(rest, body, body)
+        const outcome = fit(rest, body, body, body.childElementCount > 0)
         if (outcome.placed) {
           rest = outcome.rest
           if (rest) body = newSheet()
@@ -924,6 +946,10 @@ const launchUnitBrowser = async (options: GoalBookUnitRenderOptions) => launchGo
 const evaluateInPage = (page: Page, run: () => unknown) => page.evaluate(
   `(() => { const __name = (target) => target; return (${run.toString()})() })()`)
 
+/** Lay out the book flows in a browser page using their measured print geometry. */
+export const paginateGoalBookUnitPage = (page: Page) =>
+  evaluateInPage(page, paginateGoalBookUnitSheets) as Promise<PaginationResult>
+
 const openPaginatedPage = async (browser: Browser, model: GoalBookUnitChaptersModel, html: string,
   options: GoalBookUnitRenderOptions, paginate = true): Promise<{ page: Page; layout: PaginationResult }> => {
   const page = await browser.newPage({ locale: model.book.locale })
@@ -968,7 +994,7 @@ const openPaginatedPage = async (browser: Browser, model: GoalBookUnitChaptersMo
     // The bundler names inner functions with a helper the page does not have; supply it.
     const narrowedBlocks = await evaluateInPage(page, narrowGoalBookUnitBlocks) as PaginationResult['narrowedBlocks']
     if (!paginate) return { page, layout: { flows: [], physicalPageCount: 0, overflows: [], narrowedBlocks } }
-    const layout = { ...await evaluateInPage(page, paginateGoalBookUnitSheets) as PaginationResult, narrowedBlocks }
+    const layout = { ...await paginateGoalBookUnitPage(page), narrowedBlocks }
     if (layout.overflows.length) throw new Error(`Goal-book layout overflows: ${layout.overflows.join('; ')}`)
     if (layout.physicalPageCount > MAX_PHYSICAL_PAGES) throw new Error(`Goal book has ${layout.physicalPageCount} pages; the page slots hold three digits`)
     return { page, layout }

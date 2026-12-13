@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
@@ -24,6 +24,10 @@ const put = (dir: string, name: string, value: unknown) => {
 try {
   mkdirSync(cases, { recursive: true }); mkdirSync(readings)
   const backendSources = Object.fromEntries(coachBackendSources.map(name => {
+    mkdirSync(dirname(join(backend, name)), { recursive: true })
+    return [name, put(backend, name, 'recorded ' + name).sha256]
+  }))
+  const cardSources = Object.fromEntries(['service/srs/SrsCardScope.java', 'service/srs/SrsCardRelease.java'].map(name => {
     mkdirSync(dirname(join(backend, name)), { recursive: true })
     return [name, put(backend, name, 'recorded ' + name).sha256]
   }))
@@ -51,7 +55,7 @@ try {
   writeCases([record])
   const fingerprint = digest({ taskRevision: digest({ taskContent: exam.taskContent, solutionContent: exam.solutionContent }),
     rubricRevision: digest(exam.scoring), taskContentEn: exam.taskContentEn })
-  const trace = { schemaVersion: 2, backendSources, autoPilot: false, completedAt: '2026-12-13T00:00:00Z', sourceFiles: { 'curriculum_manifest.json': manifest.sha256.slice(7) },
+  const trace = { schemaVersion: 2, backendSources: { ...backendSources, ...cardSources }, autoPilot: false, completedAt: '2026-12-13T00:00:00Z', sourceFiles: { 'curriculum_manifest.json': manifest.sha256.slice(7) },
     goalBindings: Object.fromEntries(goals.map(g => [g.id, digest(g)])), goalOrder: ['open','a','b','exam'], assessments: { exam: {
       resumedGoalId: 'exam', retryGoalId: 'exam', savedGoalId: 'exam', feedbackGuidanceReturned: true,
       incompleteScore: 0, earnedPoints: 1.5, passingPoints: 1.5, fingerprint } }, practicedCards: [], verifiedCards: [], masteredGoals: 4, courseComplete: true }
@@ -74,6 +78,16 @@ try {
     decisions: exchanges.map(e => ({ mode: e.mode, decision: 'supported', scoreRationale: 'method originally absent', individualCorrection: 'specific missed step', nextAction: 'course completion' })) })
   writeCases([{ ...record, feedback: { exchange, review } }])
   assert.equal(check().didacticReview, 'accepted')
+  const secondHostExchange = { ...exchange, file: 'unit-openai-feedback.json' }
+  const secondHostReview = { ...review, file: 'unit-openai-feedback-review.json' }
+  copyFileSync(join(cases, exchange.file), join(cases, secondHostExchange.file))
+  copyFileSync(join(cases, review.file), join(cases, secondHostReview.file))
+  writeCases([{ ...record, feedback: { provider: 'openai-codex', exchange: secondHostExchange, review: secondHostReview } }])
+  assert.match(check().learnerFeedback.reason ?? '', /Missing OpenAI source attribution/)
+  writeCases([{ ...record, feedback: { provider: 'openai-codex', exchange: secondHostExchange, review } }])
+  assert.match(check().learnerFeedback.reason ?? '', /Unexpected evidence role or filename/)
+  writeCases([{ ...record, feedback: { exchange: secondHostExchange, review: secondHostReview } }])
+  assert.match(check().learnerFeedback.reason ?? '', /Unexpected evidence role or filename/)
   const inconsistentObservations = [
     { turn: 1, changes: { coachMessages: ['the recorded feedback was never delivered'] }, error: /delivered coach message/ },
     { turn: 1, changes: { verifiedExamPassCount: 1 }, error: /pass was recorded before/ },
@@ -289,6 +303,34 @@ try {
   const header = '| Aufgabe | Erreicht | Möglich |'
   const total = '| **Gesamt** | **12** | **20** |'
   verify(scoredTable(header, total))
+  for (const observed of ['| Aufgabe | Erreicht | Maximal |', '| Teilaufgabe | Erreicht | Möglich |']) {
+    verify(scoredTable(observed, total))
+    for (const wrongRow of ['| Bestehensgrenze | 12 | 20 |', '| Teilaufgabe 1 | 12/20 | 20 |', '| Gesamt | 12 | 20 | 12 |']) {
+      assert.throws(() => verify(scoredTable(observed, wrongRow)), /reported verdict/)
+    }
+  }
+  for (const unsupported of ['| Aufgabe | Maximal | Erreicht |', '| Teilaufgabe | Möglich | Erreicht |', '| Aufgabe | Grenze | Maximal |']) {
+    assert.throws(() => verify(scoredTable(unsupported, total)), /reported verdict/)
+  }
+  const adjacent = scoredTable(header, '| Kriterium 1 | 5 | 7 |\n| Sonstiges | Grenze | Maximal |\n|---|---:|---:|\n' + total)
+  assert.throws(() => verify(adjacent), /reported verdict/)
+  assert.throws(() => verify(scoredTable(header, total + '\n| Gesamt | 13 | 20 |')), /reported verdict/)
+  const pointsTable = (row: string) => {
+    const sample = structuredClone(codex)
+    sample.turns[1].coachMessages = ['| Bewertung | Punkte |\n|---|---:|\n' + row]
+    return sample
+  }
+  verify(pointsTable('| **Gesamtergebnis** | **12 / 20** |\n| Bestehensgrenze | 17 / 20 |'))
+  for (const wrong of ['| Bestehensgrenze | 12 / 20 |', '| Aufgabe 1 | 12 / 20 |', '| Gesamtergebnis | 12 / 20,5 |',
+    '| Gesamtergebnis | 12 / 20 / 1 |']) {
+    assert.throws(() => verify(pointsTable(wrong)), /reported verdict/)
+  }
+  const threshold = structuredClone(codex)
+  for (const label of ['Bestehensgrenze: **12 von 20 Punkten**', 'Die Bestehensgrenze liegt bei 12/20.',
+    '| Teilaufgabe 1 | 12/20', 'Bestehensgrenze | 12/20 |']) {
+    threshold.turns[1].coachMessages = [label]
+    assert.throws(() => verify(threshold), /reported verdict/)
+  }
   verify(scoredTable(header, '| Gesamt | 12,000 | 20,00 |'))
   assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,001 | 20,00 |')), /reported verdict/)
   assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,00 Punkte | 20,00 |')), /reported verdict/)

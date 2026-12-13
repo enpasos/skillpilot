@@ -1,6 +1,8 @@
 # U13 quality card · Similar matrices, the Jordan form and the SVD
 
-> Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
+The current U13 papers pass at 12/15. Without the constructed and checked Jordan basis for G the complete omission reaches 11.25/15. Omitting the whole reverse rectangular SVD construction, including its null-column question, reaches 11/15. A single minor slip costs at most 0.5 points across either paper when the method is evident. [Current grading limits and editions](reviews/understanding/u13-review-b.md)
+
+The original quality review and scoring trials below describe the earlier course edition. The [12 December review](scoring-review-2026-12-12.md) superseded the old minor-slip deductions. The revised 13 December papers use the current weights reported above.
 
 | Question | State on 30 November 2026 |
 |---|---|

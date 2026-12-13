@@ -1,5 +1,10 @@
 # U8 quality card · Least squares, orthogonal matrices and Gram–Schmidt
 
+The 13 December edition asks for a justified QR solve and a check of the actual residual on the line-fitting paper. A correct QR factorization with the whole least squares solve omitted earns at most 11.25/15. On the other paper, an abstract statement of residual orthogonality without a single numerical test gives at most 13.75/17. The pass marks are 12 and 14 respectively. [Current learning path and limits](reviews/understanding/u8-synthesis.md) · [Current scoring trials](reviews/understanding/u8-review-b.md)
+
+## Earlier review and scoring trials
+
+
 > Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
 
 | Question | State on 30 November 2026 |

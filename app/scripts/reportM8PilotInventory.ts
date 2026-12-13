@@ -18,6 +18,8 @@ import { reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
 import { evaluateM8PilotControls } from './lib/m8PilotControls'
 import { listRepositorySchoolOfferings } from './reportMathPhysicsNativeInventory'
 
+import { schoolProjectionBinding, type SchoolMaterialSource } from './lib/schoolUnitReviewBinding'
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const algebraDirectory = 'curricula/US/MIT_OCW/18.06-aligned'
 const schoolDirectory = 'curricula/DE/Gymnasium'
@@ -138,14 +140,20 @@ interface SchoolMaterial {
   individualAssessmentOffers?: { targetGoalId: string; assessmentGoalId: string }[]
 }
 
-/** A goal placed in the tree can also be one of several required section parts, or a voluntary individual offer. */
-function schoolAssessmentRoutes(viewId: string, offered: ReadonlySet<string>, goals: ReadonlyMap<string, LearningGoal>, unitIds: Set<string>) {
+export function readSchoolMaterialSources(): SchoolMaterialSource[] {
   const sources = read('curricula/unit-learning-materials.json') as { schemaVersion: number; materials: string[] }
   assert.equal(sources.schemaVersion, 1)
+  return sources.materials.map(name => {
+    const source = 'curricula/' + name
+    return { source, document: read(source) }
+  })
+}
+
+/** A goal placed in the tree can also be one of several required section parts, or a voluntary individual offer. */
+function schoolAssessmentRoutes(viewId: string, offered: ReadonlySet<string>, goals: ReadonlyMap<string, LearningGoal>, unitIds: Set<string>, sources: SchoolMaterialSource[]) {
   const materials: { unitId: string; source: string; binding: string }[] = []
-  const routes = sources.materials.flatMap(source => {
-    const path = `curricula/${source}`
-    const document = read(path) as SchoolMaterial
+  const routes = sources.flatMap(({source: path, document: raw}) => {
+    const document = raw as unknown as SchoolMaterial
     const unit = document.unit
     if (unit.landscapeId !== physicsId || !unit.viewIds.includes(viewId)) return []
     assert(unitIds.has(unit.compositionNodeId), `Missing material unit ${unit.compositionNodeId}`)
@@ -216,7 +224,8 @@ export function buildM8PilotInventory() {
   const physicsOffered = new Set([...schoolProjection.units.flatMap(u => u.ownGoalIds), ...schoolProjection.goalIdsOutsideUnits])
   const physicsInventory = inventorySchoolUnits(schoolProjection, allGoals)
   const roles = collectCompositionProjectionRoleGoalIds(view.rootNodes, allGoals)
-  const { materials: unitMaterials, routes: assessmentRoutes } = schoolAssessmentRoutes(view.viewId, physicsOffered, allGoals, new Set(schoolProjection.units.map(u => u.id)))
+  const materialSources = readSchoolMaterialSources()
+  const { materials: unitMaterials, routes: assessmentRoutes } = schoolAssessmentRoutes(view.viewId, physicsOffered, allGoals, new Set(schoolProjection.units.map(u => u.id)), materialSources)
   const statusPath = 'docs/qa-ci/status/curriculum-quality-status.json'
   const schoolStatus = unique((read(statusPath).curricula as { landscapeId: string; maturity: string }[])
     .filter(row => row.landscapeId === physicsId), 'school subject maturity')
@@ -232,6 +241,7 @@ export function buildM8PilotInventory() {
         didacticallyAcceptedUnitCount: unitReviews.filter(r => r.didacticReview === 'accepted').length,
         units: algebraInventory.units.map((unit, i) => ({ ...unit, didacticReview: unitReviews[i].didacticReview, review: unitReviews[i] })) },
       { offeringId: offering.key, mode: 'repositorySchoolOffering', landscapeId: physicsId, scope: offering.scope,
+        projectionSha256: schoolProjectionBinding(offering.scope, view, schoolProjection, physicsInventory, materialSources),
         catalog: school.path, selectedViewId: view.viewId, selectedView: viewPath, subjectMaturity: schoolStatus.maturity,
         binding: digest({ offering, view, unitMaterials, assessmentRoutes, catalog: physics, unitBindings: physicsInventory.units.map(u => u.contentBinding) }),
         authoredPrerequisiteOnlyGoalIds: [...roles.prerequisiteOnlyGoalIds].sort(), unitMaterials, assessmentRoutes, ...physicsInventory },
