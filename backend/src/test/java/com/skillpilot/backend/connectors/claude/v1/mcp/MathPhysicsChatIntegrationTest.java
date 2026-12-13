@@ -136,6 +136,97 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
         }
     }
 
+    // The cart belongs in Bavarian Sek I. A stored course still applies to the learner's
+    // profile there. It does not create two different year-8 tasks.
+    static Stream<Arguments> rateTasks() {
+        return Stream.of("DE-HE", "DE-BY", "DE-BE").flatMap(land -> Stream.of("GK", "LK")
+                .flatMap(course -> Stream.of(true, false).flatMap(pilot -> Stream.of(true, false)
+                        .map(cart -> Arguments.of(land, course, pilot, cart)))));
+    }
+
+    @ParameterizedTest(name = "{0} {1}, AutoPilot {2}, cart {3}")
+    @MethodSource("rateTasks")
+    void applyRatesInChatAndResumeWithTheSameUnfinishedTask(
+            String land, String course, boolean autoPilot, boolean cart) throws Exception {
+        String subject = cart ? PHYSICS : MATH;
+        String stage = cart && land.equals("DE-BY") ? "SekI" : "SekII";
+        // Vary the missing skill across the fixtures. All three are needed in every course.
+        String start = cart ? Path.C_AREA.first : switch (land) {
+            case "DE-HE" -> "ece68088-71a8-466b-874c-09e6baac19fc"; // reconstruct the stock
+            case "DE-BY" -> "23c8b5f9-ab35-4071-a3d4-b76a669a0995"; // balance the rates
+            case "DE-BE" -> "0b23413e-a334-5dd3-98e5-de067208819e"; // locate the intersection
+            default -> throw new IllegalArgumentException(land);
+        };
+        String exam = cart ? "092df3f3-a556-547b-a9cc-3c50e9bbedc2" : "9cad015d-6dad-5658-bf0e-84529d49dab4";
+        int pass = cart ? 10 : 17;
+        configureSubjectTestCurriculum(land.equals("DE-HE") ? "G9" : null, stage, course, land, subject);
+
+        // Only the last preparation is open. The fixture establishes neither the unit opening
+        // nor the cards. The first coach read must still withhold the task.
+        transactions.executeWithoutResult(ignored -> {
+            var scope = learners.getLearnerLandscapeClosure(learnerId, ROOT, "de").stream()
+                    .filter(row -> subject.equals(row.getLandscapeId()))
+                    .findFirst().orElseThrow().getPersonalCurriculumProjection();
+            assertThat(scope.seedAtomicGoalIds()).as("regular task").contains(exam);
+            var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+            var deps = new CompletionProfileCompiler().normalizePrerequisites(graph);
+            var prior = new LinkedHashSet<>(deps.transitivePrerequisites(exam));
+            assertThat(prior.remove(start)).isTrue();
+            assertThat(prior).doesNotContain(start, exam);
+            seedFocus(prior, start, exam, autoPilot);
+        });
+        var initial = recordedGoals();
+        assertThat(initial).doesNotContain(start, exam);
+        var offer = newSession();
+        assertThat(ids(offer, false)).contains(start).doesNotContain(exam);
+        assertThat(ids(offer, true)).isEqualTo(autoPilot ? List.of(start) : List.of());
+        var work = writeGoal(offer, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, start);
+        assertThat(active(work)).isEqualTo(start);
+        assertThat(work.at("/activeGoal/description").asText()).isNotBlank();
+        var back = newSession();
+        assertThat(back.required("activeGoal")).isEqualTo(work.required("activeGoal"));
+        assertThat(back.required("stateVersion")).isEqualTo(work.required("stateVersion"));
+
+        var next = writeGoal(back, ClaudeV1Contract.TOOL_SET_MASTERY, start);
+        if (!autoPilot) {
+            assertThat(ids(next, false)).contains(exam);
+            next = writeGoal(next, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, exam);
+        }
+        assertThat(active(next)).isEqualTo(exam);
+        assertThat(next.at("/activeGoal/examData/task").asText()).isNotBlank();
+        var resumed = newSession();
+        assertThat(active(resumed)).isEqualTo(exam);
+        assertThat(resumed.at("/activeGoal/examData/task")).isEqualTo(next.at("/activeGoal/examData/task"));
+        assertThat(resumed.required("stateVersion")).isEqualTo(next.required("stateVersion"));
+        assertThat(recordedGoals()).contains(start).doesNotContain(exam);
+
+        // Simulate the marks for an omitted performance, then the closest half point below
+        // the threshold. Neither attempt may change the learner state or invalidate the retry.
+        var evaluation = successful(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", exam));
+        var key = evaluation.get("evaluationCapability");
+        long old = version();
+        for (double points : new double[] { cart ? 8 : 16, pass - 0.5 }) {
+            var fail = call(ClaudeV1Contract.TOOL_SET_MASTERY, Map.of("goalId", exam, "earnedPoints", points,
+                    "evaluationCapability", key, "expectedStateVersion", old, "clientRequestId", UUID.randomUUID().toString()));
+            assertThat(fail.isError()).isTrue();
+            assertThat(fail.content().toString()).contains("not been passed");
+            assertThat(recordedGoals()).doesNotContain(exam);
+            assertThat(version()).isEqualTo(old);
+        }
+        var retry = newSession();
+        assertThat(active(retry)).isEqualTo(exam);
+        assertThat(retry.required("stateVersion")).isEqualTo(resumed.required("stateVersion"));
+        assertThat(retry.at("/activeGoal/examData/task")).isEqualTo(resumed.at("/activeGoal/examData/task"));
+        var fresh = successful(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", exam));
+        write(retry, ClaudeV1Contract.TOOL_SET_MASTERY,
+                Map.of("goalId", exam, "earnedPoints", pass, "evaluationCapability", fresh.get("evaluationCapability")));
+        assertThat(recordedGoals()).containsAll(initial).contains(start, exam).hasSize(initial.size() + 2);
+        var continued = newSession();
+        assertThat(active(continued)).isNotEqualTo(exam);
+        assertThat(ids(continued, false)).doesNotContain(exam);
+        assertThat(continued.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
+    }
+
     private record Placement(String label, String land, String stage, String subject, String first, String next,
                              boolean preparation, String beforeGoal) {
         @Override public String toString() { return label + " " + land + " " + stage; }

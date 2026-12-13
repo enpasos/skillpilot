@@ -58,11 +58,13 @@ function parseArgs(argv: string[]): Args {
   return args
 }
 
-function runReview(configPath: string, mode: Mode): void {
+function runReview(configPath: string, { mode, configDir }: Args): void {
   const script = mode === 'report'
     ? 'quality:memory-card-review:report'
     : 'quality:memory-card-review:check'
   const args = ['run', script, '--', `--config=${configPath}`]
+  // Active reports can live outside docs/qa-ci/status. Compare before the status build rewrites them.
+  if (mode === 'check' && configDir === defaultMemoryCardReviewConfigDir) args.push('--check-report')
   execFileSync(npmCommand, process.platform === 'win32' ? ['/d', '/s', '/c', 'npm', ...args] : args, {
     cwd: appRoot,
     stdio: 'inherit',
@@ -75,7 +77,7 @@ function main(): void {
     ? discoverActiveMemoryCardReviewConfigs(args.configDir)
     : discoverMemoryCardReviewConfigs(args.configDir)
   console.log(`Memory-card review configs: ${configs.length}`)
-  configs.forEach(({ configPath }) => runReview(configPath, args.mode))
+  configs.forEach(({ configPath }) => runReview(configPath, args))
 }
 
 main()
