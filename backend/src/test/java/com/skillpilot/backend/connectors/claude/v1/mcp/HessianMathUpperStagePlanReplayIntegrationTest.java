@@ -35,7 +35,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         if (historicalTargetLeftTheCourse(MATH, target, today)) return;
         String offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalMathEPlanSelections()
@@ -60,7 +60,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         if (historicalTargetLeftTheCourse(MATH, target, today)) return;
         var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalMathQ1PlanSelections()
@@ -86,7 +86,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
         var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalMathQ2PlanSelections()
@@ -196,7 +196,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             learners.setPreferences(learnerId, null, false, true, null, true);
             var next = learningPlans.getPlan(learnerId, MATH, today).nextEligibleGoal();
             assertThat(next).isNotNull();
-            assertContinuationBeyondTheBlock(block, target, next.goalId(), today);
+            assertContinuationBeyondTheBlock(block, target, next.goalId());
             assertThat(historicalTargetLeftTheCourse(MATH, target, today)).isTrue();
             assertHistoricalPlanProgress(MATH, block, target, hidden, today);
             return;
@@ -204,7 +204,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
         assertHistoricalPlanProgress(MATH, block, target, hidden, today);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalMathQ3PlanSelections()
@@ -282,7 +282,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             learners.setPreferences(learnerId, null, false, true, null, true);
             var next = learningPlans.getPlan(learnerId, MATH, today).nextEligibleGoal();
             assertThat(next).isNotNull();
-            assertContinuationBeyondTheBlock(block, target, next.goalId(), today);
+            assertContinuationBeyondTheBlock(block, target, next.goalId());
             assertThat(historicalTargetLeftTheCourse(MATH, target, today)).isTrue();
             assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
             return;
@@ -298,7 +298,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             assertThat(learners.getUncompactedRichFrontierForFocus(learnerId, List.of(target)))
                     .extracting(goal -> goal.id()).containsExactly(Q43_OPENING);
             assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
-            assertHistoricalHessianResume(Q43_OPENING, today);
+            assertHistoricalHessianResume(Q43_OPENING);
             var completion = learners.setMastery(learnerId, new MasteryUpdateRequest(Map.of(Q43_OPENING, 1.0), Q43_OPENING));
             assertThat(completion.activeGoal()).isNotNull();
             assertThat(completion.activeGoal().id()).isEqualTo(target);
@@ -309,7 +309,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var offered = historicalHessianOffer(MATH, target, today);
         assertThat(offered).isEqualTo(target);
         assertHistoricalPlanProgress(MATH, block, target, leftOut, today);
-        if (!entersQ43) assertHistoricalHessianResume(offered, today);
+        if (!entersQ43) assertHistoricalHessianResume(offered);
     }
 
     /** Differences between a captured Q4 block and a fresh selection of the same focus. */

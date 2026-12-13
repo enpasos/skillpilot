@@ -127,8 +127,7 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
         assertThat(learners.getUncompactedRichFrontier(learnerId)).noneSatisfy(goal -> assertThat(goal.id()).isEqualTo(target));
         var plan = learningPlans.getPlan(learnerId, subject, today);
         if (plan.nextEligibleGoal() != null) assertThat(plan.nextEligibleGoal().goalId()).isNotEqualTo(target);
-        assertThat(learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today))
-                .activeGoalId()).isNotEqualTo(target);
+        assertThat(resumeHistoricalPlan().activeGoalId()).isNotEqualTo(target);
         return true;
     }
 
@@ -214,15 +213,19 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
     }
 
     /** The plan's continuation beyond a block that is complete at the original learning state. */
-    void assertContinuationBeyondTheBlock(LearnerLearningPlanApi.Block block, String target, String offered,
-                                          java.time.LocalDate today) {
+    void assertContinuationBeyondTheBlock(LearnerLearningPlanApi.Block block, String target, String offered) {
         assertThat(offered).isNotEqualTo(target);
         assertThat(block.atomicGoalIds()).doesNotContain(offered);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
-    void assertHistoricalHessianResume(String offered, java.time.LocalDate today) {
-        var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+    private LearnerLearningPlanApi.TransitionResponse resumeHistoricalPlan() {
+        // A replay can cross midnight in Berlin after reading the offer. Let the server date the mutation.
+        return learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(null));
+    }
+
+    void assertHistoricalHessianResume(String offered) {
+        var resumed = resumeHistoricalPlan();
         assertThat(resumed.activeGoalId()).isEqualTo(offered);
         assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
     }
