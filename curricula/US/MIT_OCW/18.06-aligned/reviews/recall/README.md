@@ -1,5 +1,10 @@
 # Recall decisions for Linear Algebra
 
+## Part III · 13 December 2026
+
+Six cards in each language retrieve the spectral comparison and equality-of-bases condition, continuous and discrete decay tests, and coordinate representations of the map and its pseudoinverse. Each of the three synthesis goals owns two cards. The revised paper additionally requires a constructed family of matrices, reasoning about a concrete scaled trajectory, paired singular bases and the measured rectangular reverse action. All six card identities and both original deck fingerprints remain the same.
+
+
 ## U15 · 13 December 2026
 
 Six bilingual recall cards serve six goals. The Hermitian card now distinguishes the two short arguments it displays from the orthonormal-eigenbasis existence theorem it assumes. The last card serves both the Fourier matrix and the fast transform. The revised papers separately demand a root-family argument, a concrete unitary inverse action, two general Hermitian proof steps, a justified fitted signal, general column orthogonality, nontrivial coefficient recovery and numerical FFT work. The ledger binds each decision to its actual lesson and closing task, and the deck to both complete language editions.

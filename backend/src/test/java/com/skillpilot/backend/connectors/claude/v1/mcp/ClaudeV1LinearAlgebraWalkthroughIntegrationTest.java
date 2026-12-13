@@ -617,6 +617,18 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 11;
                 }
             }
+            case "linear-algebra-part-3-exam" -> {
+                if (autoPilot) {
+                    // The range and one verified witness are given, but no family is shown to attain every allowed value.
+                    missing = Set.of("cmp-range");
+                    partialCredits = Map.of("cmp-range", 1.0);
+                    expected = 16.75;
+                } else {
+                    // Square inverse, paired bases and dynamics are complete; the entire rectangular measurement is absent.
+                    missing = Set.of("bas-pinv");
+                    expected = 16;
+                }
+            }
             case "linear-algebra-part-2-exam" -> {
                 if (autoPilot) {
                     // The initial values and qualitative growth are right, but the corner-dependent weights are missing.
