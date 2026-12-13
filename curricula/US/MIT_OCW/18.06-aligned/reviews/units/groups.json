@@ -8,7 +8,7 @@
       "readings": {
         "readerA": {
           "file": "root-review-a.md",
-          "sha256": "sha256:5f096bc99b5bb617659a7599d0bad10c275b86c009805c6496766f878a13c54a",
+          "sha256": "sha256:b1e5bddc528c31d1575ce4a7145ec60ce3aaf073595f65a68817af4685038583",
           "contextSha256": "sha256:45c77f4576f137b1ad32f531be3a42816e5bb8367e0ef39541b22d660fd9674c"
         },
         "readerB": {
@@ -18,7 +18,7 @@
         },
         "followupB": {
           "file": "root-followup-b.md",
-          "sha256": "sha256:d3f93914495b7941e38642c1a916c21dc97d0759f1c632cdc43a9f886ff64702",
+          "sha256": "sha256:e88628c0db41c3bda411249ce5cde62ee18830fdc1ad6470d1dfd36608d6aa78",
           "contextSha256": "sha256:45c77f4576f137b1ad32f531be3a42816e5bb8367e0ef39541b22d660fd9674c"
         }
       },
@@ -119,31 +119,32 @@
           "assessments": [
             {
               "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
-              "examSha256": "sha256:b30bceeb7a56e0074e309379b290529a6b158b2909b37ae63973db39e924e283",
+              "examSha256": "sha256:a201fa395b1cc30a75efa3b4b269e5d0445133a68fa480368b80f033df30780c",
               "performances": [
                 {
                   "goalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
                   "criteria": [
-                    "proj-vectors"
+                    "proj-eigen"
                   ],
-                  "performanceDe": "Gibt Eigenvektoren der Projektion aus den beiden geometrischen Eigenräumen an.",
-                  "performanceEn": "Uses the two geometric eigenspaces to give eigenvectors of the projection."
+                  "performanceDe": "Leitet aus P²=P die möglichen Eigenwerte her und ordnet sie der tatsächlichen Wirkung auf Bild und orthogonales Komplement zu.",
+                  "performanceEn": "Derives the possible eigenvalues from P²=P and relates them to the action on the actual range and orthogonal complement."
                 },
                 {
                   "goalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
                   "criteria": [
                     "rec-corner-split"
                   ],
-                  "performanceDe": "Löst die abgeänderte Determinantenrekursion durch Zerlegung nach Eigenvektoren.",
-                  "performanceEn": "Solves the modified determinant recurrence by splitting into eigenvectors."
+                  "performanceDe": "Verknüpft die Determinanten der Familie mit verändertem Eckwert durch Kofaktoren und bestimmt die von diesem Anfangswert abhängigen Modengewichte.",
+                  "performanceEn": "Connects the determinants of the family with the changed corner by cofactors and derives the initial-value-dependent mode weights."
                 },
                 {
                   "goalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
                   "criteria": [
-                    "vol-height"
+                    "vol-height",
+                    "vol-qr"
                   ],
-                  "performanceDe": "Bestimmt die orthogonale Höhe zu einer Grundfläche für die Volumenrechnung.",
-                  "performanceEn": "Finds the perpendicular height above a base for the volume calculation."
+                  "performanceDe": "Konstruiert aus der dritten Kante ihre zur Grundfläche senkrechte Komponente und vergleicht das so gewonnene Volumen mit einer eigenständigen Determinantenrechnung über QR.",
+                  "performanceEn": "Constructs the component of the third edge perpendicular to the base and relates the resulting volume to an independent determinant check through QR."
                 }
               ]
             }
