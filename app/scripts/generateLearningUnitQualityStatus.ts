@@ -131,16 +131,18 @@ export async function generateLearningUnitQualityStatus() {
     'app/scripts/lib/learningUnitMaturity.ts', 'app/scripts/lib/schoolUnitReviewBinding.ts']) {
     inputs[path] = 'sha256:' + createHash('sha256').update(readFileSync(join(root, path))).digest('hex')
   }
+  const openUnitIds = decision.validatedOfferings.includes(expected.offeringId) ? [] :
+    decision.openUnits.find(offer => offer.offeringId === expected.offeringId)?.unitIds ?? expected.units.map(unit => unit.unitId).sort()
   const assessmentIds = expected.units.flatMap(u => u.assessmentIds).sort()
   const unitIds = expected.units.map(u => u.unitId).sort()
   const row = { mode: 'standaloneCatalog', landscapeId: expected.landscapeId, offeringId: expected.offeringId,
     contentSha256: profile.contentSha256, projectionSha256: expected.projectionSha256,
     baselineSha256: digest({ profileId: profile.profileId, scope: profile.scope, levels: profile.levels.slice(0, 7) }),
     awardedM8: decision.awardedM8, unitIds, assessmentIds, understandingGoalIds: baseline.expectedGoalIds.sort(),
-    expectedUnits: expected.units.length, acceptedUnits: algebra.didacticallyAcceptedUnitCount,
+    expectedUnits: expected.units.length, acceptedUnits: expected.units.length - openUnitIds.length,
     expectedGoals: understanding.expected, verifiedGoals: understanding.complete.length,
     assessments: algebra.assessmentCount, hardCheckReadyAssessments: algebra.hardCheckReadyAssessments,
-    unitsWithBothWalks: algebra.unitsWithBothWalks, openUnitIds: decision.openUnits.flatMap(u => u.unitIds), inputs }
+    unitsWithBothWalks: algebra.unitsWithBothWalks, openUnitIds, inputs }
   const evidenceSha256 = digest({ rulesVersion, course: row })
   return { schemaVersion: 1, rulesVersion, courses: [{ ...row, evidenceSha256 }],
     schoolControls: [{ landscapeId: physics.landscapeId, subjectMaturity: physics.subjectMaturity,

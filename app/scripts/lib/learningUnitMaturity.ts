@@ -94,6 +94,7 @@ export function evaluateOfferingCoverage(landscapeId: string,
         || evidence.projectionSha256 !== offer.projectionSha256 || evidence.outsideUnitAssessments.length || evidence.outsideUnitGoalIds.length
         || !sameIds(evidence.units.map(u => u.unitId), offer.units.map(u => u.unitId))) {
       openOfferingIds.push(offer.offeringId)
+      if (evidence) openUnits.push({ offeringId: offer.offeringId, unitIds: offer.units.map(unit => unit.unitId).sort() })
       continue
     }
     const missing: string[] = []
