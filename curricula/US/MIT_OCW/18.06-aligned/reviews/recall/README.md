@@ -10,6 +10,8 @@ U8 has a separate card for each of its six goals. The revised cards describe wha
 
 The six U9 cards retain their original identities. The pivot card now states how to account for a row scaling, and the geometric card specifies the three edges of a parallelepiped. The H2 replay retained the six verified results and their review dates. The inverse and Cramer card is released after both origins have been learned. [U9 recall and stored progress](../understanding/u9-review-a.md)
 
+The U10 trace card counts roots with algebraic multiplicity. The diagonalization card specifies the real field and matches each eigenvalue to its column. Six card identities and their scheduling state survive the revised bilingual decks. [U10 retrieval and stored-state checks](../understanding/u10-review-a.md)
+
 ## What changes during learning
 
 | Unit | Newly recalled decision | Where it is needed again |
