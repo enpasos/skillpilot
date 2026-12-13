@@ -195,6 +195,8 @@ const GOAL_BOOK_RENDERER_CODE_PATHS: Record<string, readonly string[]> = {
   [GOAL_BOOK_UNIT_CHAPTERS_EDITION]: [
     'scripts/goalBookRenderer.ts',
     'scripts/goalBookUnitRenderer.ts',
+    'src/components/MathText.tsx',
+    'src/utils/mathSegments.ts',
     'src/utils/goalBookLinks.ts',
     'src/utils/goalBookPlainText.ts',
     '../contracts/goal-book/v1/goal-book-render-manifest-v3.schema.json',

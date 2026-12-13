@@ -127,6 +127,19 @@ export const unitChaptersCrossSubjectFixtureModel = (): GoalBookUnitChaptersMode
 }
 
 /** A small nested course book (a part with one unit), for the runtime, renderer and publication suites. */
+/** Mixed external-link labels for the PDF and browser tests. Keep the shared source fixture intact. */
+export function addFormulaMaterialTitles(goals: Array<Record<string, unknown>>) {
+  const labels = new Map([
+    ['https://ocw.mit.edu/lecture-1/', 'Lecture 1 · Solving $A\\mathbf{x}=\\mathbf{0}$ & comparing <rows> for $5'],
+    ['https://ocw.mit.edu/lecture-9/', 'Lecture 9 · *Practice* with $R$ <review>'],
+  ])
+  for (const goal of goals) {
+    if (!Array.isArray(goal.resourceLinks)) continue
+    goal.resourceLinks = goal.resourceLinks.map(link => labels.has(link.url)
+      ? { ...link, title: labels.get(link.url) } : link)
+  }
+}
+
 export const unitChaptersFixtureModel = (change?: (landscape: { goals: Array<Record<string, unknown>> }) => void): GoalBookUnitChaptersModel => {
   const input = fixtureInput()
   change?.(input.landscape as { goals: Array<Record<string, unknown>> })
