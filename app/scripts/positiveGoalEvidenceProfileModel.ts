@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import type { LearningGoal } from '../src/landscapeTypes'
 import { normalizeCanonicalGoal } from '../src/utils/authoring/canonicalAuthoring'
-import { reviewBindingGoal, type VerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
+import { reviewBindingGoal, verifiedPrerequisiteReductionCatalogSources, type VerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
 import {
   fingerprintGoalForEvidence,
   goalEvidenceReviewInputPayload,
@@ -171,24 +171,20 @@ export function validatePositiveGoalEvidenceRecordSemantics(
   const expectedReviewInputFingerprint = fingerprintPositiveGoalEvidenceReviewInput(
     goal, record.reviewCriteriaFingerprint, resourceDigests, effectiveSemanticKind,
   )
-  const historicalReviewInputFingerprint = prerequisiteReductionContext === undefined ? undefined
-    : fingerprintPositiveGoalEvidenceReviewInput(
-      reviewBindingGoal(
-        prerequisiteReductionContext,
-        `${record.landscapeId}:${record.goalId}`,
-        currentRawGoal ?? goal as unknown as Record<string, unknown>,
-      ) as unknown as LearningGoal,
-      record.reviewCriteriaFingerprint,
-      resourceDigests,
-      effectiveSemanticKind,
-    )
+  // The publisher supplies the German prerequisite proof to every book. Only its catalog
+  // members have a verified raw snapshot and can use their certified previous prerequisites.
+  const coveredByProof = verifiedPrerequisiteReductionCatalogSources(prerequisiteReductionContext)
+    ?.some(source => source.landscapeId === record.landscapeId)
+  const historicalGoal = coveredByProof ? reviewBindingGoal(prerequisiteReductionContext,
+    `${record.landscapeId}:${record.goalId}`, currentRawGoal ?? goal as unknown as Record<string, unknown>) : undefined
   if (prerequisiteReductionContext && currentRawGoal && stableGoalEvidenceJson(normalizeCanonicalGoal(goal, 0))
     !== stableGoalEvidenceJson(normalizeCanonicalGoal(currentRawGoal, 0))) {
     errors.push(`${record.goalId}: current consumer goal differs from the verified raw goal after canonical normalization`)
   }
   if (record.reviewInputFingerprint !== expectedReviewInputFingerprint
-    && (historicalReviewInputFingerprint === undefined
-      || record.reviewInputFingerprint !== historicalReviewInputFingerprint)) {
+    && (!historicalGoal || record.reviewInputFingerprint !== fingerprintPositiveGoalEvidenceReviewInput(
+      historicalGoal as unknown as LearningGoal, record.reviewCriteriaFingerprint, resourceDigests, effectiveSemanticKind,
+    ))) {
     errors.push(`${record.goalId}: stale reviewInputFingerprint; expected ${expectedReviewInputFingerprint}`)
   }
 
