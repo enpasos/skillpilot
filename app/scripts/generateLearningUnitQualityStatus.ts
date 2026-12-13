@@ -111,9 +111,11 @@ export async function generateLearningUnitQualityStatus() {
   const expected = expectedCourse(course)
   const understanding = await reportUnderstanding()
   assert.equal(understanding.landscapeId, expected.landscapeId)
-  const measuredMaterial = ['manual', 'autopilot'].map(mode =>
-    read(courseDirectory + '/reviews/units/' + mode + '.json').courseContentSha256)
-  const baseline = { currentM7: hasVerifiedCourseBaseline(course, profile, measuredMaterial),
+  const walks = ['manual', 'autopilot'].map(mode => {
+    const trace = read(courseDirectory + '/reviews/units/' + mode + '.json')
+    return { mode, material: trace.courseContentSha256, verifiedCards: new Set<string>(trace.verifiedCards).size }
+  })
+  const baseline = { currentM7: hasVerifiedCourseBaseline(course, profile, walks.map(walk => walk.material)),
     expectedGoalIds: course.goals.filter(g => g.semanticKind === 'curricularAtomic').map(g => g.id),
     verifiedGoalIds: understanding.complete }
   const byId = new Map(course.goals.map(g => [g.id, g]))
@@ -142,7 +144,8 @@ export async function generateLearningUnitQualityStatus() {
     expectedUnits: expected.units.length, acceptedUnits: expected.units.length - openUnitIds.length,
     expectedGoals: understanding.expected, verifiedGoals: understanding.complete.length,
     assessments: algebra.assessmentCount, hardCheckReadyAssessments: algebra.hardCheckReadyAssessments,
-    unitsWithBothWalks: algebra.unitsWithBothWalks, openUnitIds, inputs }
+    unitsWithBothWalks: algebra.unitsWithBothWalks,
+    verifiedCardsPerWalk: Object.fromEntries(walks.map(walk => [walk.mode, walk.verifiedCards])), openUnitIds, inputs }
   const evidenceSha256 = digest({ rulesVersion, course: row })
   return { schemaVersion: 1, rulesVersion, courses: [{ ...row, evidenceSha256 }],
     schoolControls: [{ landscapeId: physics.landscapeId, subjectMaturity: physics.subjectMaturity,

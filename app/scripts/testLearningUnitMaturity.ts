@@ -165,6 +165,7 @@ assert(accepted.awardedM8 && accepted.fullScope && accepted.baselineReady, 'The 
 assert(published.awardedM8 && published.landscapeId === course.landscapeId && published.offeringId === declared.offeringId)
 assert.deepEqual([published.acceptedUnits, published.expectedUnits, published.verifiedGoals, published.expectedGoals], [21, 21, 114, 114])
 assert.deepEqual([published.assessments, published.hardCheckReadyAssessments, published.unitsWithBothWalks], [36, 36, 21])
+assert.deepEqual(published.verifiedCardsPerWalk, { manual: 117, autopilot: 117 })
 assert.deepEqual(published.openUnitIds, [])
 const staleProjection = evaluated({ ...native, projectionSha256: 'sha256:' + '0'.repeat(64) })
 assert(staleProjection.baselineReady && !staleProjection.fullScope && !staleProjection.awardedM8)
