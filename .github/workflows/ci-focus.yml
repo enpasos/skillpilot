@@ -59,6 +59,12 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - if: matrix.lane != 'learner'
         run: npm --prefix app ci
+      - name: Check the real offerings and assessment controls of the M8 pilot
+        if: matrix.lane == 'contracts'
+        working-directory: app
+        run: |
+          npm run test:m8-pilot
+          npm run report:m8-pilot
       - if: matrix.lane == 'contracts'
         uses: actions/setup-python@v6
         with:

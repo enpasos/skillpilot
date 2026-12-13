@@ -26,6 +26,20 @@ const completeJobs = [
 const commands = (name) => (jobs[name].steps ?? []).map(step => step.run ?? '').join('\n')
 const needs = (name) => [jobs[name].needs ?? []].flat()
 
+test('focus contracts runs both M8 pilot checks after installing the application dependencies', () => {
+  const focus = loadYaml(read('.github/workflows/ci-focus.yml')).jobs.focus
+  const install = focus.steps.findIndex(step => step.run === 'npm --prefix app ci')
+  assert.ok(focus.strategy.matrix.lane.includes('contracts'))
+  assert.ok(install >= 0)
+  assert.equal(focus.steps[install].if, "matrix.lane != 'learner'")
+  for (const command of ['npm run test:m8-pilot', 'npm run report:m8-pilot']) {
+    const index = focus.steps.findIndex(step => step.run?.split('\n').includes(command))
+    assert.ok(index > install, `${command} must run after npm ci`)
+    assert.equal(focus.steps[index].if, "matrix.lane == 'contracts'")
+    assert.equal(focus.steps[index]['working-directory'], 'app')
+  }
+})
+
 test('marking a draft ready starts the complete check for that head', () => {
   assert.deepEqual(workflow.on.pull_request.types, ['opened', 'synchronize', 'reopened', 'ready_for_review', 'edited'])
   assert.deepEqual(workflow.on.pull_request.branches, ['main'])
