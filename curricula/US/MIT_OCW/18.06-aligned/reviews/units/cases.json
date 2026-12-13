@@ -568,6 +568,243 @@
           "minorSlipMaximumDeduction": 0.5
         }
       ]
+    },
+    {
+      "unitId": "684be705-e7a9-58bb-9922-03def1d1e305",
+      "contextSha256": "sha256:be7fa01e8612ce63c5df7dacc21340ce21ff27974d1b7b3861b2dedd1c9f8154",
+      "readings": {
+        "readerA": {
+          "file": "u3-review-a.md",
+          "sha256": "sha256:e5d6083430a26c6810e2868783f247a38b77a89a4b8087c6263ca628068e9860"
+        },
+        "readerB": {
+          "file": "u3-review-b.md",
+          "sha256": "sha256:4a7ee82216eb3c3465b7e051014edddb373d5e45a90596b0187e0d79c2ec68b6"
+        },
+        "synthesis": {
+          "file": "u3-synthesis.md",
+          "sha256": "sha256:69af7685c5fd632944ae72a341336234984703dbfa47c42ea4aa7d28e3e5bd7a"
+        },
+        "visuals": {
+          "file": "u3-visuals.md",
+          "sha256": "sha256:538df0fd75c2df2ed54939771c847368d75a8afe10f1721f7cdc6ea13dc01af2"
+        },
+        "profiles": {
+          "file": "u3.jsonl",
+          "sha256": "sha256:ee6aa03d5b5feb3a482537ed25dd642df02b252b32fd42333ce5c77ccd3682be"
+        }
+      },
+      "entryAndOutcome": "After U2 invertibility, learners can enter with product inverse or transposes. The row-and-column product view also permits elimination matrices. The two papers check reusable factorizations and changes of representation, including an actual pivot exchange.",
+      "coreAndExtensions": "One standalone undergraduate core, comprising eight understanding goals and two regular papers. Seven recall cards support the same unit.",
+      "actions": [
+        {
+          "action": "Write a row operation as a left factor, compose successive changes and undo one.",
+          "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+          "firstUse": {
+            "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "The weights in a row of the left factor specify which rows are combined.",
+            "abab02f7-cb47-594a-b28c-ba6186ffbd77": "An inverse must undo the change for every input."
+          }
+        },
+        {
+          "action": "Recover the inverse of an ordered product and check the cancellation.",
+          "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+          "firstUse": {
+            "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Use the identity on the correct side to cancel two consecutive inverse factors."
+          }
+        },
+        {
+          "action": "Recover the lower factor from elimination and separate the pivot diagonal.",
+          "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+          "firstUse": {
+            "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Store the actual multipliers and identify the triangular result.",
+            "57b00a02-4d1c-5e73-85de-e8ad8a277a84": "Undo the sequence of row operations in reverse order to obtain the lower factor."
+          }
+        },
+        {
+          "action": "Compare the leading cost of a new elimination with solving for additional right-hand sides.",
+          "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+          "firstUse": {
+            "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "A fixed lower and upper triangular pair explains which work can be reused."
+          }
+        },
+        {
+          "action": "Transpose products using their paired indices and justify the transpose of an inverse.",
+          "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+          "firstUse": {
+            "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Transpose an identity product to obtain a two-sided inverse for the square transpose."
+          }
+        },
+        {
+          "action": "Construct and undo a row permutation, then read its possibly different action on columns.",
+          "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+          "firstUse": {
+            "1f688a50-a204-52e7-97df-f402b10830e5": "The inverse permutation is the transpose of the one-entry-per-row matrix.",
+            "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Left multiplication selects rows, while right multiplication selects columns."
+          }
+        },
+        {
+          "action": "Locate a necessary pivot exchange, move earlier multipliers with their rows, and verify PA=LU.",
+          "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+          "firstUse": {
+            "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "Compute lower and upper factors for the chosen ordering and check their product.",
+            "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Represent the row ordering of the original matrix by left multiplication with P."
+          }
+        },
+        {
+          "action": "Recognize symmetry and prove symmetry of the Gram matrix for arbitrary real columns.",
+          "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+          "firstUse": {
+            "1f688a50-a204-52e7-97df-f402b10830e5": "Mirror entries exchange their indices under transposition. The transpose rule also permits a general proof."
+          }
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
+          "firstUse": {
+            "d9919c53-38d2-5113-82ae-51f599c240d7": "The final part requires estimates for the factorization and repeated solves. Its prerequisite chain supplies the factors and the row operations for the other parts."
+          },
+          "omissions": [
+            {
+              "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+              "performance": "Omits all matrix representations, order and undoing of elimination.",
+              "withheldSteps": [
+                "elimination-multipliers",
+                "elimination-matrices",
+                "elimination-order",
+                "elimination-undo"
+              ],
+              "ceiling": 12.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+              "performance": "Omits reversing and checking the general inverse product and recovering the unknown factor.",
+              "withheldSteps": [
+                "inverse-reverse",
+                "inverse-check",
+                "inverse-backward-formula",
+                "inverse-backward-value"
+              ],
+              "ceiling": 12.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+              "performance": "Omits the diagonal split entirely.",
+              "withheldSteps": [
+                "lu-ldu"
+              ],
+              "ceiling": 12.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+              "performance": "Gives only the time for doubling the dimension in the cost item.",
+              "withheldSteps": [
+                "cost-matrix",
+                "cost-right-side",
+                "cost-reuse"
+              ],
+              "ceiling": 12.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+              "performance": "Supplies only the leading factorization cost in the cost item.",
+              "withheldSteps": [
+                "cost-right-side",
+                "cost-scaling",
+                "cost-reuse"
+              ],
+              "ceiling": 13.5,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "The two operations using the first pivot row act on different target rows. Either ordering produces U when the later operation on the updated second row is correctly placed.",
+          "alternativeCriteria": [
+            "elimination-order"
+          ],
+          "minorError": "A sign slip on one multiplier affects the factor entries carried forward. The stated method and consistent subsequent products keep their credit.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
+          "firstUse": {
+            "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Factor and check a specific reordered matrix and identify when a later pivot exchange becomes necessary.",
+            "e239cd87-daf7-5096-bddd-a97544f91fb7": "Enforce a mirror condition on a concrete matrix and explain symmetry for arbitrary Gram matrices."
+          },
+          "omissions": [
+            {
+              "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+              "performance": "Gives only the shapes of the two products and uses them to choose the possible order.",
+              "withheldSteps": [
+                "transpose-entry",
+                "transpose-inverse",
+                "transpose-reason"
+              ],
+              "ceiling": 12.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+              "performance": "Only counts the permutations, without building or applying one.",
+              "withheldSteps": [
+                "permutation-build",
+                "permutation-inverse",
+                "permutation-columns"
+              ],
+              "ceiling": 12.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+              "performance": "Earns credit for both exchanges but gives no lower factor, upper factor or reconstruction.",
+              "withheldSteps": [
+                "palu-lower",
+                "palu-upper"
+              ],
+              "ceiling": 12.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+              "performance": "Earns the small lower-factor credit but omits the entire upper-factor, matching-pair and reconstruction criterion.",
+              "withheldSteps": [
+                "palu-upper"
+              ],
+              "ceiling": 12.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+              "performance": "Only uses the mirror entries in the given parametric matrix.",
+              "withheldSteps": [
+                "symmetric-product",
+                "symmetric-diagonal",
+                "symmetric-proof"
+              ],
+              "ceiling": 12.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+              "performance": "Gets the numerical cases right and omits the general Gram symmetry proof.",
+              "withheldSteps": [
+                "symmetric-proof"
+              ],
+              "ceiling": 14,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Using arbitrary column dot products in either order proves Gram symmetry entry by entry, as does transposing the product.",
+          "alternativeCriteria": [
+            "symmetric-proof"
+          ],
+          "minorError": "A copied sign when specifying the upper factor after a correct row operation costs at most half a point once. The check is assessed using the displayed factors.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ]
     }
   ]
 }

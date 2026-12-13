@@ -372,6 +372,16 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 missing = Set.of("gauss-jordan-start", "gauss-jordan-down", "gauss-jordan-up", "gauss-jordan-result", "gauss-jordan-check");
                 expected = 10;
             }
+            case "linear-algebra-u3-closing-task-lu" -> {
+                // In the cost question only scaling the dimension was answered.
+                missing = Set.of("cost-matrix", "cost-right-side", "cost-reuse");
+                expected = 12.75;
+            }
+            case "linear-algebra-u3-closing-task-permutations" -> {
+                // The exchanges and the lower factor are correct. The upper factor and reconstruction are absent.
+                missing = Set.of("palu-upper");
+                expected = 12.75;
+            }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
                 // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
                 missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");

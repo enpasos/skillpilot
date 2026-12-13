@@ -33,7 +33,7 @@ try {
   const contextSha256 = linearAlgebraUnitContext(new Map(goals.map(g => [g.id,g])), goals[0], fixture)
   const source = { readerA: put(readings, 'unit-review-a.md', 'Independent A'), readerB: put(readings, 'unit-review-b.md', 'Independent B'),
     visuals: put(readings, 'unit-visuals.md', 'visual review'), synthesis: put(readings, 'unit-synthesis.md', 'synthesis'),
-    profiles: put(readings, 'unit.jsonl', ['a','b'].map(goalId => JSON.stringify({ landscapeId: 'course', goalId, profile: { applicationCaseBriefs: [{ id: 'one' }, { id: 'two' }] } })).join('\n')) }
+    profiles: put(readings, 'unit.jsonl', ['a','b'].map(goalId => JSON.stringify({ landscapeId: 'course', goalId, status: 'needs_human_review', reviewAuthority: 'ai_candidate', evidenceLevel: 'E1', maximumClaimScope: 'G1', profile: { applicationCaseBriefs: [{ id: 'one' }, { id: 'two' }] } })).join('\n')) }
   put(readings, 'review-index.json', { landscapeId: 'course', reviews: [{ unitId: 'unit', contextSha256, ...source }] })
   const record = { unitId: 'unit', contextSha256, readings: source, entryAndOutcome: 'entry and outcome', coreAndExtensions: 'core only',
     actions: [{ goalId: 'a', action: 'read', firstUse: {} }, { goalId: 'b', action: 'apply', firstUse: { a: 'read the input' } }],
@@ -53,6 +53,7 @@ try {
   writeIndex()
   const check = (edition = course) => reviewAlgebraUnits(edition, [projected], fixture, join(fixture, runner.file))[0]
   assert.equal(check().didacticReview, 'reviewedWithOpenFeedback')
+  assert.equal(check().teaching.profileEvidence?.[0].evidenceLevel, 'E1')
   const exchanges = ['manual','autopilot'].map(mode => ({ mode, assessmentId: 'exam', materialFingerprint: fingerprint, firstScore: 0, retryScore: 2,
     submittedWork: 'candidate only names the result', feedback: 'show the missing method', retryWork: 'complete calculation', observedNextGoalId: null, nextFrontierGoalIds: [] }))
   const exchange = put(cases, 'unit-feedback.json', { unitId: 'unit', contextSha256, observer: 'fixture host', source: 'synthetic test transcript', records: exchanges })

@@ -224,6 +224,7 @@ export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatal
       assert.equal(file.contextSha256, edition.contextSha256, 'Different edition in the readings')
       const prefix = goals.get(unit.id)!.shortKey!.replace('linear-algebra-', '')
       assert.notEqual(file.readings.readerA.sha256, file.readings.readerB.sha256, 'Duplicate independent readings')
+      const profileEvidence: { goalId: string; authority: string; status: string; evidenceLevel: string; maximumClaimScope: string }[] = []
       for (const [key, suffix] of Object.entries({ readerA: '-review-a.md', readerB: '-review-b.md', visuals: '-visuals.md',
         synthesis: '-synthesis.md', profiles: '.jsonl' }) as [keyof Readings, string][]) {
         assert.deepEqual(file.readings[key], edition[key], 'Conflicting reading: ' + key)
@@ -235,11 +236,15 @@ export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatal
             const briefs: { id: string }[] = profile.profile?.applicationCaseBriefs ?? []
             assert(profile.landscapeId === course.landscapeId && briefs.every(b => b.id?.trim()) &&
               new Set(briefs.map(b => b.id)).size >= 2, 'Missing two distinct application cases per goal')
+            assert([profile.reviewAuthority, profile.status, profile.evidenceLevel, profile.maximumClaimScope]
+              .every(value => typeof value === 'string' && value.trim()), 'Missing declared limits of the application review')
+            profileEvidence.push({ goalId: profile.goalId, authority: profile.reviewAuthority, status: profile.status,
+              evidenceLevel: profile.evidenceLevel, maximumClaimScope: profile.maximumClaimScope })
           }
         }
       }
       assert(file.entryAndOutcome.trim() && file.coreAndExtensions.trim(), 'Missing promise or unit scope')
-      return file
+      return { ...file, profileEvidence }
     })
     const read = () => { assert(reviewed.evidence, reviewed.reason); return reviewed.evidence }
     const firstUse = inspect(() => {
@@ -267,7 +272,7 @@ export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatal
       ? 'accepted' : documented ? 'reviewedWithOpenFeedback' : 'unverified'
     return { unitId: unit.id, role: unit.childUnitIds.length ? 'includesChildUnits' : 'teachingUnit', didacticReview,
       teaching: reviewed.evidence ? { state: 'verified', entryAndOutcome: reviewed.evidence.entryAndOutcome,
-        coreAndExtensions: reviewed.evidence.coreAndExtensions, evidence: reviewed.evidence.readings, contextSha256: reviewed.evidence.contextSha256 }
+        coreAndExtensions: reviewed.evidence.coreAndExtensions, evidence: reviewed.evidence.readings, profileEvidence: reviewed.evidence.profileEvidence, contextSha256: reviewed.evidence.contextSha256 }
         : { state: 'open', reason: reviewed.reason }, firstUse, assessments, walks,
       learnerFeedback, childUnitIds: unit.childUnitIds, openChildUnitIds: [] as string[] }
   })
