@@ -58,6 +58,21 @@ des angemeldeten Kontos. Der normale CI-Lauf
 verwendet die kostenlose Variante. Anmeldung im echten ChatGPT, Auswahl des Plugins,
 tatsächliche Bildanzeige und Voice bleiben eigene Hostprüfungen.
 
+## Bewertete Wiederholung in Linearer Algebra mit der Codex CLI
+
+Der optionale H2-Test spielt die zweite Abschlussaufgabe von U1 mit zwei frischen synthetischen Kontoständen durch. Einmal ist AutoPilot aus, einmal an. Die Vorbereitung wählt die vom Backend angebotene Direktprüfung bei null Vorwissen. Der beobachtete Chat beginnt mit der Bitte um die Aufgabe. Danach erhält der Coach eine vorbereitete vollständige Fehlantwort, eine korrigierte Abgabe und die ausdrückliche Bitte weiterzulernen. Jede Antwort entsteht durch die angemeldete Codex CLI mit den Anweisungen des geprüften ZIP und dem Modell-Werkzeugkatalog des lokalen Backends.
+
+Vom Repository-Hauptverzeichnis aus, nach dem Paketbau oben, in einem frischen Ausgabeverzeichnis:
+
+```bash
+export SKILLPILOT_OPENAI_TEST_ZIP="$(realpath tmp/openai-learner-test/*-submission.zip)"
+export SKILLPILOT_OPENAI_EXAM_OBSERVATIONS="$(mktemp -d)"
+node scripts/openai_dialog_eval.mjs check --zip "$SKILLPILOT_OPENAI_TEST_ZIP"
+(cd backend && ./gradlew test --rerun --tests '*.OpenAiDeCoachEndToEndIntegrationTest.codexAlgebraU1ExamFeedback')
+```
+
+`manual.json` und `autopilot.json` enthalten die tatsächlich ausgegebenen Nachrichten, aufgerufenen Werkzeugnamen, das nach jeder Nachricht gelesene aktive Ziel und die aus H2 gelesenen Prüfungsbelege. Der vollständige Lauf trägt `completedAt`. Der Revisionsnachweis für die bestandene Aufgabe enthält Punkte, Schwelle sowie Aufgaben-, Raster- und Materialfingerprints. Die vollständigen Quellbindungen stehen in `sourceFiles`. Ein unabhängiger Leser prüft die fachliche Bewertung von Fehlversuch und Wiederholung anhand des Wortlauts und den im Chat erreichten Folgeschritt. Eine Aufnahme mit vorformulierter Wiederholung erlaubt keine Aussage über spontanen Lernerfolg oder andere Einheiten.
+
 ## Zweck und Grenzen
 
 Die 19 Fälle aus der aktuellen `review-cases.json` können zusätzlich zu den

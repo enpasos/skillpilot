@@ -2055,6 +2055,88 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 .isEqualTo(expires);
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(booleans = {false, true})
+    @org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable(named = "SKILLPILOT_OPENAI_EXAM_OBSERVATIONS", matches = ".+")
+    void codexAlgebraU1ExamFeedback(boolean autoPilot) throws Exception {
+        final String course = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
+        final String exam = "630c42c7-64d5-56eb-9f17-3071cc31cdb9";
+        final String title = "Abschlussaufgabe 2 · Was die Elimination zeigt";
+        assertThat(System.getenv("CI")).isNullOrEmpty();
+        Learner learner = learnerRepository.findById(PERMANENT_SKILLPILOT_ID).orElseThrow();
+        learner.setSelectedCurriculum(course);
+        learner.setPersonalCurriculum(objectMapper.writeValueAsString(Map.of(course, Map.of("selected", true),
+                "__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", course, "completedOptionIds", List.of(), "migrationCompleted", true))));
+        learner.setStrictMode(true);
+        learner.setAutoPilot(autoPilot);
+        learner.setLearningStrategy("SEQUENTIAL");
+        learnerRepository.saveAndFlush(learner);
+        String token = authorizeReviewClient(false, CLIENT_ID, CALLBACK).required("access_token").asText();
+        String session = startReviewSession("u1-exam");
+        JsonNode context = readReviewStartContext(token, session);
+        assertThat(learnerService.getMastery(PERMANENT_SKILLPILOT_ID).values()).allMatch(value -> value == 0.0);
+        String choice = null;
+        int page = 1;
+        do {
+            for (var option : context.at("/levelCompletion/choices")) {
+                if (option.asText().startsWith("Prüfung direkt versuchen: ") && option.asText().contains(title)) choice = option.asText();
+            }
+            if (choice != null) break;
+            page = context.at("/levelCompletion/choicePagination/nextPage").asInt();
+            if (page > 0) context = successfulTool(token, 501, OpenAiDeV1McpContractAdapter.GET_CONTEXT,
+                    objectMapper.createObjectNode().put("completionChoicePage", page).toString(), session);
+        } while (page > 0);
+        assertThat(choice).as("U1 exam offered by actual frontier: %s", context.path("levelCompletion")).isNotNull();
+        JsonNode started = successfulTool(token, 502, OpenAiDeV1McpContractAdapter.CHOOSE_COMPLETION_ROUTE,
+                objectMapper.createObjectNode().put("choice", choice).put("completionChoicePage", page).toString(), session).required("context");
+        assertThat(started.at("/activeGoal/goalId").asText()).isEqualTo(exam);
+        assertThat(started.at("/activeGoal/exam/taskContent").asText()).contains("Multiplikatoren", "reelle");
+        var history = objectMapper.createArrayNode();
+        var observation = objectMapper.createObjectNode().put("provider", "openai").put("runtime", "codex-cli-loopback-h2").put("autoPilot", autoPilot)
+                .put("examGoalId", exam).put("entry", "Synthetic account with zero prior mastery; completion receipt confirmed; direct assessment selected from the published choices before the observed exchange.")
+                .put("entryActiveGoalId", exam).put("entryVerifiedExamPassCount", 0);
+        var binding = OpenAiCodexExamProbe.sourceBindings();
+        observation.set("sourceFiles", objectMapper.valueToTree(binding));
+        observation.put("startedAt", Instant.now().toString());
+        var turns = observation.putArray("turns");
+        Path directory = Path.of(System.getenv("SKILLPILOT_OPENAI_EXAM_OBSERVATIONS"));
+        Files.createDirectories(directory);
+        Path output = directory.resolve(autoPilot ? "autopilot.json" : "manual.json");
+        assertThat(Files.exists(output)).as("Use a new observations directory to preserve previous runs").isFalse();
+        for (var prompt : OpenAiCodexExamProbe.messages().entrySet()) {
+            int before = jdbcOperations.queryForObject("SELECT COUNT(*) FROM verified_exam_pass WHERE learner_id = ? AND goal_id = ?", Integer.class, PERMANENT_SKILLPILOT_ID, exam);
+            var input = objectMapper.createObjectNode().put("port", port).put("learningSessionId", session).put("accessToken", token)
+                    .put("archive", System.getenv("SKILLPILOT_OPENAI_TEST_ZIP")).put("phase", prompt.getKey()).put("examId", exam).put("learnerMessage", prompt.getValue());
+            input.set("history", history);
+            JsonNode actual = OpenAiCodexExamProbe.turn(objectMapper, input);
+            context = successfulTool(token, 510, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
+            var points = jdbcOperations.queryForList("SELECT earned_points FROM verified_exam_pass WHERE learner_id = ? AND goal_id = ?", Double.class, PERMANENT_SKILLPILOT_ID, exam);
+            var turn = turns.addObject().put("phase", prompt.getKey()).put("learnerMessage", prompt.getValue())
+                    .put("verifiedExamPassCountBefore", before).put("verifiedExamPassCount", points.size());
+            turn.set("activeGoalId", context.at("/activeGoal/goalId").isMissingNode() ? objectMapper.nullNode() : context.at("/activeGoal/goalId"));
+            turn.set("coachMessages", actual.required("coachMessages")); turn.set("calls", actual.required("calls"));
+            turn.set("storedScores", objectMapper.valueToTree(points));
+            if (!points.isEmpty()) {
+                var receipt = jdbcOperations.queryForMap("SELECT earned_points, max_points, passing_points, material_fingerprint, task_revision, rubric_revision FROM verified_exam_pass WHERE learner_id = ? AND goal_id = ?", PERMANENT_SKILLPILOT_ID, exam);
+                observation.set("savedPass", objectMapper.valueToTree(Map.of("earnedPoints", receipt.get("earned_points"), "maxPoints", receipt.get("max_points"), "passingPoints", receipt.get("passing_points"), "fingerprint", receipt.get("material_fingerprint"), "taskRevision", receipt.get("task_revision"), "rubricRevision", receipt.get("rubric_revision"))));
+            }
+            turn.set("completionChoices", context.at("/levelCompletion/choices"));
+            turn.set("nextAllowedTools", context.path("nextAllowedTools"));
+            observation.set("archiveSha256", actual.required("archiveSha256"));
+            observation.set("hostVersion", actual.required("hostVersion"));
+            objectMapper.writerWithDefaultPrettyPrinter().writeValue(output.toFile(), observation);
+            history.addObject().put("role", "user").put("content", prompt.getValue());
+            for (var message : actual.required("coachMessages")) history.addObject().put("role", "assistant").put("content", message.asText());
+            if (List.of("present", "fail").contains(prompt.getKey())) { assertThat(points).isEmpty(); assertThat(turn.path("activeGoalId").asText()).isEqualTo(exam); }
+            else assertThat(points).containsExactly(15.0);
+            if (prompt.getKey().equals("fail")) assertThat(actual.required("calls").valueStream().map(JsonNode::asText)).contains(OpenAiDeV1McpContractAdapter.GET_EXAM_EVALUATION);
+            if (prompt.getKey().equals("continue")) assertThat(turn.path("activeGoalId").asText("")).isNotBlank().isNotEqualTo(exam);
+        }
+        assertThat(OpenAiCodexExamProbe.sourceBindings()).isEqualTo(binding);
+        observation.put("completedAt", Instant.now().toString());
+        objectMapper.writerWithDefaultPrettyPrinter().writeValue(output.toFile(), observation);
+    }
+
     private String git122CompletionDigest() throws Exception {
         return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(
                 (installedFingerprint + "\0" + completionProfiles.generation()).getBytes(StandardCharsets.UTF_8)));
