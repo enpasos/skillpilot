@@ -664,6 +664,30 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16;
                 }
             }
+            case "linear-algebra-u15-closing-task-complex" -> {
+                if (autoPilot) {
+                    // One general Hermitian claim has no derivation, though the other argument is present.
+                    missing = Set.of("he-orth");
+                    partialCredits = Map.of("he-orth", 0.25);
+                } else {
+                    // An inverse is written down, but the adjoint rows never act on the measurement.
+                    missing = Set.of("un-inverse");
+                    partialCredits = Map.of("un-inverse", 0.25);
+                }
+                expected = 16.75;
+            }
+            case "linear-algebra-u15-closing-task-fourier" -> {
+                if (autoPilot) {
+                    // The factorization and row check are complete, but neither numerical half is evaluated or combined.
+                    missing = Set.of("fft-split", "fft-combine");
+                    expected = 16;
+                } else {
+                    // The general inverse and easier coefficients appear, without weighting the nontrivial measured mode.
+                    missing = Set.of("fm-coeff");
+                    partialCredits = Map.of("fm-coeff", 0.25);
+                    expected = 16.75;
+                }
+            }
             default -> { return scoring.path("passingPoints").asDouble() - 1; }
         }
         double score = 0;

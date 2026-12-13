@@ -271,8 +271,19 @@ const omissionTrials: Array<{
   { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth'] },
   { assessment: 'u15-closing-task-complex', omitted: ['cn-divide', 'cn-conj', 'cn-roots', 'cn-roots-why'] },
   { assessment: 'u15-closing-task-complex', omitted: ['cv-orth', 'cv-backward', 'cv-project', 'un-eigen'] },
-  { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth', 'he-skew', 'he-skew-orth'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth', 'he-skew'] },
   { assessment: 'u15-closing-task-fourier', omitted: ['fm-coeff'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['cn-roots-why'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-complex', omitted: ['un-backward'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-complex', omitted: ['un-inverse'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-complex', omitted: ['he-orth'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-complex', omitted: ['cv-orth', 'cv-backward', 'cv-project', 'un-eigen'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fs-closest'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fm-general'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fm-coeff'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fft-combine'], partialCredit: 0.25 },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fft-split', 'fft-combine'] },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fs-norm', 'fs-distance', 'fs-backward', 'fs-built', 'fs-closest'], partialCredit: 0.25 },
 ]
 // In a real U12 attempt the general formula received extra credit for E even though E was absent.
 const ellipseRules = goal('u12-closing-task-positive-definite').examData!.scoring.steps

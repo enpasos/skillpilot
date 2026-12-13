@@ -15,6 +15,12 @@
 
 ## Current scoring and independent work · 13 December 2026
 
+The papers pass at 17/20. The revised first paper requires work on the six-root family, construction of the second unitary matrix, application of its adjoint inverse to the supplied measurement, and general reasoning for both Hermitian spectral claims. Each missing core action caps the paper at 16.75 even with the allowed partial setup. The learner may use direct orthogonality instead of a phase change or two separate proofs instead of the shared adjoint identity. With correct vector lengths, a complete norm-preservation proof, correct unitary work and all other answers, direct vector orthogonality, reverse orthogonality and the line projection can still be bypassed together at exactly 17/20. Omitting just the construction of G still allows 19.75/20.
+
+On the revised Fourier paper a data-based justification of the closest signal fit, general column orthogonality, a weighted calculation on the nontrivial inverse mode and an actual numerical combination of the two half-size transforms each have a 16.75 ceiling when the substantive step is absent. Omitting the two numerical FFT criteria together gives exactly 16, compared with 18.5 on the previous paper. The matrix factorization, its entries and the row check can still be omitted together at 19/20. A small arithmetic slip costs at most 0.5 once. Both previous U15 editions remain available under their historical material fingerprints. [Current independent calculations](reviews/understanding/u15-review-b.md)
+
+## Previous scoring and independent work · before the U15 revision of 13 December 2026
+
 Both tasks pass at 17/20. In the first task the learner completes the complex matrix $V$, constructs a second unitary matrix $W$ from the specified entry, and applies its inverse to actual data. The distinct off-diagonal entries of $W$ distinguish conjugation from conjugate transposition. Its inverse maps $(7,7i)$ to $(6-i,-6-5i)$. A multiplication by $W$ checks both components. The numerical data of the other items are the same in both editions.
 
 | Evidence in the first task | Maximum with that work wholly absent | Pass |
