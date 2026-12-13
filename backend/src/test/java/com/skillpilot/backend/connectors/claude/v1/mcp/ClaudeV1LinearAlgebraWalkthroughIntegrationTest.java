@@ -493,6 +493,31 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 11.25;
                 }
             }
+            case "linear-algebra-u9-closing-task-properties" -> {
+                if (autoPilot) {
+                    // Constructs only one triangular form and has no independent second pivot product to compare.
+                    missing = Set.of("elim-value", "elim-second");
+                    partialCredits = Map.of("elim-value", 0.25);
+                    expected = 16.5;
+                } else {
+                    // Gives the permutations and their signs but never assembles the determinant polynomial or obtains its root.
+                    missing = Set.of("big-value", "big-backward");
+                    partialCredits = Map.of("big-value", 0.5);
+                    expected = 16.25;
+                }
+            }
+            case "linear-algebra-u9-closing-task-cofactors" -> {
+                if (autoPilot) {
+                    // Correct cofactors and both sample checks, but no argument for all entries of the product.
+                    missing = Set.of("inv-offdiag");
+                    partialCredits = Map.of("inv-offdiag", 0.25);
+                    expected = 16.75;
+                } else {
+                    // Only the perturbed inverse entry, its domain and zero are determined.
+                    missing = Set.of("inv-inverse", "inv-diagonal", "inv-offdiag");
+                    expected = 13;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
