@@ -300,9 +300,17 @@ export function checkSelectedExamSource(exchange: Pick<CodexObservation, 'observ
   checkPreparedExamTurns(unitId, exchange.assessmentId, exchange.turns, data)
 }
 
+function scoreDecimal(text: string) {
+  if (!/^\d+(?:[.,]\d+)?$/.test(text)) return undefined
+  const parsed = Number(text.replace(',', '.'))
+  return Number.isFinite(parsed) ? parsed : undefined
+}
+
 function reportsExamScore(message: string, score: number, maximum: number) {
-  const number = String(score).replace('.', '[.,]')
-  if (new RegExp(`(?<![\\d.,])${number}\\s*(?:von|/|out of)\\s*${maximum}(?!\\d)`, 'i').test(message)) return true
+  const stated = /(?<![\d.,+−-])(\d+(?:[.,]\d+)?)\s*(?:von|\/|out of)\s*(\d+(?:[.,]\d+)?)(?!\d|[.,]\d)/gi
+  for (const pair of message.matchAll(stated)) {
+    if (scoreDecimal(pair[1]) === score && scoreDecimal(pair[2]) === maximum) return true
+  }
   let earnedAndPossible = false
   for (const line of message.split('\n')) {
     if (!line.trim().startsWith('|') || !line.trim().endsWith('|')) {
@@ -312,7 +320,7 @@ function reportsExamScore(message: string, score: number, maximum: number) {
     const cells = line.trim().slice(1, -1).split('|').map(cell => cell.trim().replace(/^\*\*(.+)\*\*$/, '$1'))
     if (cells[0] === 'Aufgabe') earnedAndPossible = cells.length === 3 && cells[1] === 'Erreicht' && cells[2] === 'Möglich'
     if (earnedAndPossible && cells[0] === 'Gesamt' && cells.length === 3 &&
-      cells[1].replace(',', '.') === String(score) && cells[2] === String(maximum)) return true
+      scoreDecimal(cells[1]) === score && scoreDecimal(cells[2]) === maximum) return true
   }
   return false
 }

@@ -289,6 +289,12 @@ try {
   const header = '| Aufgabe | Erreicht | Möglich |'
   const total = '| **Gesamt** | **12** | **20** |'
   verify(scoredTable(header, total))
+  verify(scoredTable(header, '| Gesamt | 12,000 | 20,00 |'))
+  assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,001 | 20,00 |')), /reported verdict/)
+  assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,00 Punkte | 20,00 |')), /reported verdict/)
+  const wrongDenominator = structuredClone(codex)
+  wrongDenominator.turns[1].coachMessages = ['12/20,5']
+  assert.throws(() => verify(wrongDenominator), /reported verdict/)
   assert.throws(() => verify(scoredTable('| Aufgabe | Möglich | Erreicht |', total)), /reported verdict/)
   assert.throws(() => verify(scoredTable(header, '| Kriterium 1 | 12 | 20 |')), /reported verdict/)
   assert.throws(() => verify(scoredTable(header, '| Gesamt | 12 | 19 |')), /reported verdict/)
