@@ -18,6 +18,27 @@ visits. Autopilot determines only who chooses the next frontier goal. With it
 off the learner chooses in chat. With it on the backend chooses and the coach
 continues in chat. See the opening product decision in `AGENTS.md`.
 
+**The canonical catalog is the superset, a Land is a projection of it
+(Product Owner, 13 December 2026).** Units are cut once, in the canonical
+catalog of the subject. A Land or course is a time-ordered subset of it, and
+a learner without a Land gets the subject course directly. This lifts
+decision 1 of 30 November 2026 (units belong to the Hessian course), which
+was an intermediate step. Three rules make the projection work. Every
+canonical unit is cut into a core, with its own closing task and cards that
+need only core goals, and optional extensions (Leistungskurs or a topic of
+single Länder) with their own task and cards, so that leaving an extension
+out leaves a complete, assessable unit. A goal a Land does not name but needs
+stays as a preparation (`prerequisiteOnly`) without its exam. A `requires`
+holds only what the next action needs and softer order is `after`, so the
+superset contradicts no admissible timeline of a Land. Every unit an agent
+touches in a sprint, Codex included, gets this cut in the canonical catalog;
+build no second cut of the same content for one Land. Decided, not built: the
+runtime still reads a unit as a section of the view or a catalog cluster
+(3 December 2026), and the decision changes no view, validator, stored plan
+or section ID. Open: how the sections of the existing Land views map onto the
+85 Physics and 89 Mathematics units of the dossier. See the decision at the
+top of `AGENTS.md` and §9.
+
 **The coach starts only what was offered (1 December 2026, issue #230).** One
 offer function (`ai/CoachGoalOffer`) publishes the Claude `frontier` and checks
 `set_skillpilot_active_goal` on the state the write already holds under the
@@ -514,7 +535,9 @@ One backend source each (`ExamAttemptGuidance`,
 is declared in the Hessian view on a `structure` node, not in the shared
 canonical catalog. This amends the 14 November sentence that subject units
 hold in every Land; the accepted E.1 and E.2 cuts already have this shape,
-and composition view 1.4 carries the declaration (below). Old package formats
+and composition view 1.4 carries the declaration (below). Lifted as the
+target on 13 December 2026 (the canonical superset near the top of this
+file); what is built is unchanged. Old package formats
 refuse views with units or extensions for now (the transport question of
 E1b); a lossless successor comes when a package consumer needs it. After the
 pilot Physics E.1 to E.3 the Qualifikationsphase of both subjects comes next

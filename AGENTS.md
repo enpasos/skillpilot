@@ -1,5 +1,54 @@
 # AGENTS.md – Skill Graph Memory & Design Guide
 
+## Product decision of 13 December 2026: the canonical catalog is the superset, a Land is a projection of it
+
+The canonical catalog of a subject is the **subject-ordered superset**. Its
+learning units are cut once, there. Every Land and course is a
+**time-ordered subset** of it ("cut once, embed sixteen times"). The Product
+Owner set this as the directive on 13 December 2026: it is the only way
+sixteen Länder stay maintainable over several subjects, and it is how a
+learner without a Land gets the subject course directly. It lifts decision 1
+of 30 November 2026 (units belong to the Hessian course), which was an
+intermediate step.
+
+Three rules make the projection work. Each is solved in the superset:
+
+- **Core and extension instead of one collective closing task.** Every
+  canonical unit is cut into a core, with a closing task of its own that
+  requires only core goals and with cards bound to core goals only, and
+  optional extensions (Leistungskurs, or a topic of single Länder), each with
+  its own additional task and cards. A projection that leaves an extension
+  out leaves a complete unit that can be assessed. Without the cut, the unit
+  loses its only closing task together with the extension (in a Grundkurs by
+  the course rule of 5 December 2026) or keeps cards the learner cannot
+  answer.
+- **A silent preparation instead of a hole in the chain.** A goal that the
+  curriculum of a Land does not name, but that a regular target of that Land
+  needs, stays in the path as a preparation (`prerequisiteOnly`) without its
+  own exam. Example: in the Berlin Grundkurs view the criterion with $f''$
+  (`d2b8f4e7`) is a preparation before `d5feba00`, and its exam `65cfab82` is
+  not offered. The roles a goal can have in a Land are unchanged (26 and
+  27 November 2026).
+- **Sparse mandatory edges, because a Land has its own timeline.** A Land is
+  not only a subset; it orders its topics over its own years and half-years.
+  The superset states as `requires` only what the concrete next action needs;
+  softer order is `after`. Then the superset contradicts no admissible order
+  of a Land.
+
+**For every agent, Codex included:** a unit touched in a sprint gets its core
+and extension cut in the canonical catalog, so that the projection into a
+Land is a configuration step and no building site of its own (§9).
+
+**Decided, not built.** Until a package builds it, the runtime reads a unit
+as the decision of 3 December 2026 describes: a section of the learner's
+view, or a catalog cluster where no view exists. This decision changes no
+view, validator, stored plan or section ID, and the rules of the cuts hold
+for every step towards it (no section ID disappears, no stored plan becomes
+outdated). The proposed canonical cut is the one of the
+[dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md):
+85 Physics and 89 Mathematics units. Open: how the sections of the existing
+Land views map onto these units.
+
 ## Product decision of 12 December 2026: curriculum scope, timing and a coherent learning path
 
 This is a **general directive for every subject and course**. The official
@@ -1514,6 +1563,10 @@ proposed by the agents with the measurement of the Hessian gap that day.
    contract follows in its own package; until it exists units are declared
    only in the placement layer of a landscape, as before. (Built as
    composition view 1.4, §2.4; no Hessian view declares a unit with it yet.)
+   **Lifted as the target on 13 December 2026:** units are cut once in the
+   canonical catalog and a Land is a projection of it (decision at the top).
+   What is built stays as described here and in the decision of 3 December
+   2026 until a package changes it.
 2. **Old package formats refuse views with units or extensions for now.**
    This settles the open transport question of E1b by the visible refusal
    (the legacy subject ZIP, the standalone package and FWU-OWL already reject
@@ -4818,7 +4871,11 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   Land across the selected subjects, in a fixed order. (Amended on
   30 November 2026: a unit belongs to the course of a Land and is declared in
   its view, while goals stay shared; not built yet, see the decisions of
-  30 November at the top.) Between two units that
+  30 November at the top. On 13 December 2026 the Product Owner lifted that
+  amendment as the target: subject units are cut once in the canonical
+  catalog, each with a core and extensions, and a Land is a time-ordered
+  subset of it; decided, not built, see the decision at the top.) Between two
+  units that
   are children of the same unit the relation is `after` (the intended order:
   the other unit is completed before this one begins); between atomic goals
   it is `requires`, which is a special `after` that additionally states the
@@ -6141,6 +6198,11 @@ When an LLM/agent works on this repo, it should:
   * The bilingual Graph Definition compendium is single-sourced in `docs/concept/skill-graph/source/` and compiled by `docs/concept/skill-graph/build_spec.py`. Its Markdown pages, PDFs and generated diagrams are build outputs.
 
 * **Keep `CLAUDE.md` consistent**: it is the short practical orientation derived from this file. This file wins on any conflict; update both.
+
+* **Cut a unit in the canonical catalog, with core and extension** (Product Owner, 13 December 2026):
+  * A unit you touch in a sprint is cut in the canonical catalog of its subject, not for one Land: a core with a closing task that requires only core goals and cards bound to core goals only, and optional extensions with their own task and cards.
+  * Check the cut against the projection: leave each extension out and the unit must still be complete and assessable; a goal a Land needs but does not name stays as a preparation without its exam; a `requires` holds only what the next action needs, softer order is `after`.
+  * A Land then takes the unit by selection, role and place on its timeline. Do not build a second cut of the same content for one Land. See the decision at the top.
 
 * **Look at the optional package workflow before work on the view, package or export contract**:
   * "Optional Package CI" (`.github/workflows/owl-ci.yml`: the full standalone package, FWU-OWL and the MEM/FWU round trip, the subject export gate) runs only weekly and by hand and belongs to no pull request. It was red on `main` in every weekly run from 2 to 23 November 2026 and nobody saw it (issue #219).
