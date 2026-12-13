@@ -8,7 +8,7 @@ import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import type { ProjectedCatalogUnit } from '../src/utils/catalogLearningUnits'
 import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
 import { linearAlgebraUnitContext } from './lib/linearAlgebraUnitContext'
-import { checkCodexExamObservation, coachBackendSources, reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
+import { checkCodexExamObservation, openAiExamHarnessSources, coachBackendSources, reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
 
 // A small, isolated edition keeps the regression executable when a real package rightfully stales its evidence.
 const repository = mkdtempSync(join(tmpdir(), 'm8-algebra-units-'))
@@ -243,6 +243,16 @@ try {
       sampleTurn('continue',1,1,'next',['choose_skillpilot_completion_route'],'next lesson')] }
   const nativeExam = { id: 'exam', examData: { scoring: { maxPoints: 20, passingPoints: 17 } } } as LearningGoal
   const next = { id: 'next', title: 'Next' } as LearningGoal
+  const u1Observer = 'OpenAiDeCoachEndToEndIntegrationTest.codexAlgebraU1ExamFeedback'
+  const u6bObserver = 'OpenAiCodexCaseIntegrationTest.observeSelectedExam(u6b-graph)'
+  const u6bId = '0913a6db-1ef8-5a3b-964c-cb8079928ab2'
+  assert.throws(() => openAiExamHarnessSources(u6bId, u1Observer), /observer is not bound/)
+  const u6bHarness = openAiExamHarnessSources(u6bId, u6bObserver)
+  assert(u6bHarness.includes('backend/src/test/resources/openai-codex/u6b-graph.json'))
+  assert(!u6bHarness.some(path => path.endsWith('OpenAiDeCoachEndToEndIntegrationTest.java')))
+  const u1Harness = openAiExamHarnessSources('7306eed2-7efa-5f27-a91f-af2443aa26ca', u1Observer)
+  assert(u1Harness.some(path => path.endsWith('OpenAiDeCoachEndToEndIntegrationTest.java')))
+  assert(!u1Harness.some(path => path.endsWith('u6b-graph.json')))
   const verify = (r = codex, archive = codex.archiveSha256) => checkCodexExamObservation(r, nativeExam, next, archive)
   verify()
   assert.throws(() => verify(codex, 'b'.repeat(64)), /verified ZIP/)

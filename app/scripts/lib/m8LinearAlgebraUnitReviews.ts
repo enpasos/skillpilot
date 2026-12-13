@@ -260,10 +260,22 @@ interface CodexObservation extends FeedbackRecord {
 const openAiCatalog = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
 const openAiSources = ['openai/mcp/de/OpenAiDeCoachContextProjector.java', 'openai/mcp/de/v1/OpenAiDeV1McpContractAdapter.java',
   'openai/mcp/de/v1/OpenAiDeV1McpSessionCoordinator.java', 'service/LearnerService.java', 'service/VerifiedExamPassService.java']
-const openAiHarness = ['scripts/openai_codex_journey_actor.mjs', 'scripts/openai_live_exam_turn.mjs', 'scripts/openai_live_journey_turn.mjs',
+const openAiSharedHarness = ['scripts/openai_codex_journey_actor.mjs', 'scripts/openai_live_exam_turn.mjs', 'scripts/openai_live_journey_turn.mjs',
   'scripts/openai_dialog_eval.mjs', 'scripts/openai_plugin_submission.mjs',
-  'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java',
-  'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java']
+  'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java']
+
+/** The historical U1 observation and the independently selected case bind their own executed fixtures. */
+export function openAiExamHarnessSources(unitId: string, observer: string) {
+  if (unitId === '7306eed2-7efa-5f27-a91f-af2443aa26ca' && observer === 'OpenAiDeCoachEndToEndIntegrationTest.codexAlgebraU1ExamFeedback') {
+    return [...openAiSharedHarness, 'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java']
+  }
+  assert(unitId === '0913a6db-1ef8-5a3b-964c-cb8079928ab2' && observer === 'OpenAiCodexCaseIntegrationTest.observeSelectedExam(u6b-graph)',
+    'The OpenAI observer is not bound to this unit and assessment fixture')
+  return [...openAiSharedHarness, 'scripts/lib/openai_plugin_config.mjs',
+    'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexCaseIntegrationTest.java',
+    'backend/src/test/java/com/skillpilot/backend/openai/de/oauth/OpenAiDeSecureOAuthTestServer.java',
+    'backend/src/test/resources/openai-codex/u6b-graph.json']
+}
 
 /** The credential-free exam turns and their independent database reads share one local, authed, model-driven session. */
 export function checkCodexExamObservation(exchange: CodexObservation, goal: LearningGoal, next: LearningGoal, archiveSha256: string) {
@@ -308,7 +320,7 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<
   const module = join(repo, 'scripts/openai_dialog_eval.mjs')
   const { bindDialogSubmissionPackage } = createRequire(import.meta.url)(module) as { bindDialogSubmissionPackage(): { report: { archiveSha256: string } } }
   const archive = bindDialogSubmissionPackage().report.archiveSha256
-  const sourceNames = [...openAiSources.map(n => 'backend/src/main/java/com/skillpilot/backend/' + n), ...openAiHarness]
+  const sourceNames = [...openAiSources.map(n => 'backend/src/main/java/com/skillpilot/backend/' + n), ...openAiExamHarnessSources(record.unitId, record.observer)]
   for (const exchange of record.records as CodexObservation[]) {
     sameIds(Object.keys(exchange.sourceFiles), [openAiCatalog, ...sourceNames], 'Incomplete OpenAI exam source bindings')
     assert.match(exchange.sourceFiles[openAiCatalog], /^sha256:[a-f0-9]{64}$/, 'Missing original full-course digest')
