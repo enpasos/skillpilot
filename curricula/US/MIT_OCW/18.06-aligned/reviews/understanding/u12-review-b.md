@@ -1,6 +1,6 @@
 # U12 · Fachliche Lesung B der beiden Symmetrie-Prüfungen
 
-Ich habe die deutsch- und englischsprachigen Aufgaben der Ausgangsfassung `6bb0c7747d` selbst gerechnet und alle 35 Bewertungskriterien geprüft. Anschließend habe ich an der Überarbeitung beider Prüfungen mitgewirkt. Die folgenden Grenzen sind nachgerechnete Werte bei sonst vollständiger Bearbeitung der beschriebenen Antwortmuster. Lesung A bestätigte unabhängig die zentralen Rechnungen und alle sieben Kernobergrenzen. Die Editionsfingerprints am Ende bezeichnen die tatsächlichen Aufgaben und Raster im Fachstand `7f4662a18d63ddcb1f15d5023abaa1912de0a6a1`.
+Ich habe die deutsch- und englischsprachigen Aufgaben der Ausgangsfassung `6bb0c7747d` selbst gerechnet und alle 35 Bewertungskriterien geprüft. Anschließend habe ich an der Überarbeitung beider Prüfungen mitgewirkt. Die folgenden Grenzen sind nachgerechnete Werte bei sonst vollständiger Bearbeitung der beschriebenen Antwortmuster. Lesung A bestätigte unabhängig die zentralen Rechnungen und alle sieben Kernobergrenzen. Die Editionsfingerprints am Ende bezeichnen die tatsächlichen Aufgaben und Raster im Fachstand `438723f8c1a2ec203dd0885ede7707f722b704a6` nach der ersten direkten Modellgegenprobe.
 
 ## Bogen 1 – 7b43e078-6683-5ea0-aed2-a3f33716de5a, Bestehen 12/15
 
@@ -34,7 +34,7 @@ Im alten 15-Punkte-Bogen waren die folgenden drei Leistungen jeweils zusammen vo
 | Nur allgemeine Summe zweier Normquadrate, kein Beweis des trivialen gemeinsamen Kerns für die wirklichen Matrizen | 16,75/20 |
 | Kein konkreter Gram-Nachweis zu $A$, kein Shift-Nachweis und kein Nachweis zur Summe der beiden singulären Grams | 15,75/20 |
 | Negative ebene Beispielmatrix und Zeuge sowie die Bedingung für die verschobene Inverse fehlen | 19,25/20 |
-| Bloße Eigenwerte, eine Achse oder allgemeine Halbachsenformel ohne hergeleitete Zuordnung beider konkreten Richtungen und Längen | 16,75/20 |
+| Für die konkrete Matrix berechnete Eigenwerte oder eine tatsächlich geprüfte Achse, aber keine hergeleitete Zuordnung beider Richtungen und Längen | 16,75/20 |
 | Zur gegebenen Matrix $E$ fehlen Achsen und Längen, Endpunkte und Probe, die Längen der zweiten Niveaukurve; übrige Aufgaben einschließlich Rückwärtsellipse sind vollständig | 15,25/20 |
 | Kein konkreter aus den zwei Halbachsen bestimmter Operator $F$, sondern höchstens Ansatz oder Kehrwerte | 16,75/20 |
 | Endpunktprüfung und Niveauskalierung fehlen, erste Hauptachsen samt Längen richtig | 19/20 |
@@ -44,11 +44,17 @@ Im alten Bogen konnte der vollständige Verzicht auf den konkreten Fall $E$ zum 
 
 Ein einzelner Rechen- oder Vorzeichenfehler kostet höchstens einmal 0,5 Punkte, sofern der richtige Weg sichtbar bleibt. Bei sonst voller Leistung sind dann mindestens 14,5/15 bzw. 19,5/20 erreichbar. Geänderte Vorzeichen oder Reihenfolgen ganzer normierter Eigenrichtungen sind bei konsistenter Zuordnung exakt richtig. Die bis zu 0,5 bzw. 0,25 Punkte in den Auslassungsproben begrenzen fehlende Kernleistungen und betreffen keine bloßen Folgefehler.
 
+## Erste Modellgegenprobe und Bewertungspräzisierung
+
+Im ersten lokalen Lauf auf `7f4662a18d` enthielt dieselbe Abgabe für die beliebige Matrix die allgemeine Halbachsenformel. Sie enthielt keinerlei Rechnung mit der gegebenen Matrix $E$. Manuell wurden 15,25/20 vergeben. AutoPilot vergab 15,75/20 und rechnete die allgemeine Formel nochmals mit 0,5 bei `ell-axes` an. Das damalige Raster ließ als Teilansatz ausdrücklich auch die abstrakte Längenformel zu. Die beiden Erstnoten bleiben an dieser Ausgabe erhalten. Originalpaar SHA-256 `7bf3ce06e59db53472f25300ef0642200f1595b17793405b1cb984228ade2667`, unabhängige Lesung SHA-256 `7e51e34d39bebd5f4ced6105cf030c56287c63480e99d7ee44b54666e3dcba5e`.
+
+In der präzisierten Ausgabe kann ein allgemeiner Beweis an jeder Stelle das Kriterium `ell-reason` erfüllen. Im Kriterium `ell-axes` erhält eine Abgabe ohne Anwendung auf $E$ null. Die für $E$ gewonnenen Eigenwerte oder eine für $E$ nachgewiesene Achse zählen auch dann anteilig, wenn sie in der Antwort zur allgemeinen Matrix stehen. Eine konkrete Gegenprobe hält den restlichen Bogen und die allgemeine Lösung vollständig fest. Steht zu 3b nur die Herleitung mit den beliebigen Eigenwerten von $R$, ergibt das 15,25/20. Ergänzt dieselbe Antwort unter 3b ausdrücklich $\operatorname{tr}E=34$ und $\det E=120$, also die Eigenwerte $30,4$ von $E$, ist eine konkrete Teilleistung belegt. Bei 0,5 dafür und weiterhin fehlenden konkreten Richtungen, Endpunkten und Skalierung erreicht die Abgabe 15,75/20. Die Platzierung des Belegs ändert die Zuordnung nicht.
+
 ## Editionsbindung
 
-Die historischen Aufgaben-, Raster- und Editionsfingerprints für beide unveränderten Ziel-IDs wurden aus dem echten früheren Material erzeugt. Beide Ziel-IDs sind erstmals in der historischen Fixture vertreten. Damit umfasst die kumulative Repositoryprüfung 35 ältere Prüfungseditionen für 30 Ziele. Die früheren Gesamtergebnisse behalten den Leistungsanspruch ihrer damaligen Edition.
+Die historischen Aufgaben-, Raster- und Editionsfingerprints für beide unveränderten Ziel-IDs wurden aus dem echten früheren Material erzeugt. Beide Ziel-IDs sind erstmals in der historischen Fixture vertreten. Zusätzlich enthält die Fixture die tatsächlich bewertete lokale Zwischenfassung von Bogen 2. Damit umfasst die kumulative Repositoryprüfung 36 ältere Prüfungseditionen für 30 Ziele. Die früheren Gesamtergebnisse behalten den Leistungsanspruch ihrer damaligen Edition.
 
 | Ziel | Aufgabenrevision | Rasterrevision | Editionsfingerprint |
 |---|---|---|---|
 | `7b43e078-6683-5ea0-aed2-a3f33716de5a` | `89c47648c63bfc4ae442bffef4c6566281dbb3fa4b7ae5dcf2873e810ca0baa3` | `92604c614d92ccc9e2d7de011abc5807e2d18026f53442a5db9d60f19d37aa91` | `5186800be8d823a60de7623d7ad869fd2b823022ed64af7914b471b4a598ee23` |
-| `77427ccb-fa2f-552d-901e-15dca1d52b75` | `678e4a574caadb631cc1fe1ac30e82a191a2a20565f492e07848c261fc1e73e5` | `b681bd20b9dea41ad671bc310c4fb089c9518e98c8e57d13cf3dc2c7cc6359ce` | `e566b3bc2540c74f98d4285dc3409d3b1452e6d4f726c7c7fb748bb85ee5153d` |
+| `77427ccb-fa2f-552d-901e-15dca1d52b75` | `678e4a574caadb631cc1fe1ac30e82a191a2a20565f492e07848c261fc1e73e5` | `a86037911518cdfad7b905600046bb05693107559bcbf7d103fba2e60bbb1ef3` | `5a1512ee289ff03b8e2d61709713346179611475bfae4ca5dd06a58ff364866f` |
