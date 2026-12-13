@@ -5146,6 +5146,402 @@
           "sha256": "sha256:5ff56d015d6c4bbf213238fbae6b66e9fdef1a83b2b035c869e9fc898056aa25"
         }
       }
+    },
+    {
+      "unitId": "864ba1c6-4412-5295-a85c-6e57f4e05006",
+      "entryAndOutcome": "Six lessons connect complex arithmetic to unitary and Hermitian operators, orthogonal Fourier projections and fast finite transforms. Two distinct papers assess the complex-algebra and Fourier branches.",
+      "coreAndExtensions": "The standalone course offers all six lessons, its recall deck and both scored papers. Continuous Fourier approximation and discrete Fourier evaluation have separate entrances. The individual omission ceilings delimit the performance that each pass establishes.",
+      "actions": [
+        {
+          "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+          "firstUse": {},
+          "action": "Represent a complex scalar in rectangular or polar form as appropriate. Reconstruct conjugate pairs, check division, and obtain every member of a small root set."
+        },
+        {
+          "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+          "firstUse": {
+            "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1": "Conjugate and multiply complex components and read phases of unit modulus. These operations are used directly for inner products and unitary columns.",
+            "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47": "Form and solve the characteristic equation of the real matrix. Its conjugate roots give two eigenvector equations over the complex numbers."
+          },
+          "action": "Use conjugate transposes when computing lengths, orthogonality and components. Derive and test a unitary action and the projections onto complex eigendirections of a given real matrix."
+        },
+        {
+          "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+          "firstUse": {
+            "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": "Use the conjugate inner product and orthonormal complex columns when resolving eigenspaces and the resulting unitary factor.",
+            "68878913-a88e-5ff2-84ff-290d47629067": "Adapt the real symmetric spectral representation to the conjugate transpose. The known real result motivates which identity must now be proved for complex vectors."
+          },
+          "action": "Use self-adjointness to justify real energies and eigenvalues and the orthogonality of distinct eigenvectors. Reconstruct a Hermitian operator from spectral data."
+        },
+        {
+          "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+          "firstUse": {
+            "d7420c0d-a0b1-547f-aadb-55047cc51350": "Interpret the coefficients as orthogonal projections. Use the zero inner products of the residual and the squared norms of the functions to verify the best approximation."
+          },
+          "action": "Obtain trigonometric projections by integration, reconstruct a band-limited signal or identify undetected frequencies, and measure the remaining squared error."
+        },
+        {
+          "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+          "firstUse": {
+            "382c60b6-1f7e-51ce-b7d8-b999fd4288c2": "The character columns are complex vectors. Their conjugate inner products determine both mutual orthogonality and the normalization of the inverse."
+          },
+          "action": "Build the finite Fourier evaluation map and invert it using conjugate character columns. For partial observations identify which frequencies produce identical measured columns."
+        },
+        {
+          "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+          "firstUse": {
+            "ac1720f0-c992-592b-83d2-79caf49217d8": "Use the positive-exponent Fourier entries and the squares and half-period signs of the roots of unity to derive the two shorter transforms.",
+            "2110ccc4-c980-5557-8ed4-ae8c058f107d": "Represent the even/odd permutation, diagonal twiddle and the additions and subtractions as a product of conformable block matrices."
+          },
+          "action": "Separate the even-index and odd-index coefficients, compute their shorter transforms and combine paired values using the correct root of unity. Check a numerical transform or identify an incorrect ordering."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
+          "firstUse": {
+            "e67f23d0-1071-54cc-a792-6183efdd54db": "Item 3 uses Hermitian symmetry on the unknown entries of K, the quadratic form and the eigenvectors for arbitrary eigenvalues. The earlier vector and scalar work is used to calculate the adjoint, distinguish conjugating from transposing and construct normalized eigendirections."
+          },
+          "omissions": [
+            {
+              "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+              "performance": "A guessed list or isolated checks are supplied without deriving the family of six roots from the actual equation.",
+              "withheldSteps": [
+                "cn-roots-why"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "cn-roots-why": 0.25
+              }
+            },
+            {
+              "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+              "performance": "All complex-number work in item 1 is omitted.",
+              "withheldSteps": [
+                "cn-arith",
+                "cn-divide",
+                "cn-conj",
+                "cn-quadratic",
+                "cn-roots",
+                "cn-roots-why"
+              ],
+              "ceiling": 15.25,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
+              "performance": "The separate quotient-and-check and the equation with conjugation are omitted.",
+              "withheldSteps": [
+                "cn-divide",
+                "cn-conj"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+              "performance": "No case-specific construction of the second column of W from its orthogonality condition or a justified phase change.",
+              "withheldSteps": [
+                "un-backward"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "un-backward": 0.25
+              }
+            },
+            {
+              "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+              "performance": "Both inverse matrices may be written down, but there is no setup applying the two adjoint columns of W to the measured vector.",
+              "withheldSteps": [
+                "un-inverse"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "un-inverse": 0.25
+              }
+            },
+            {
+              "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+              "performance": "All concrete unitary completions and all concrete uses of their inverses are skipped.",
+              "withheldSteps": [
+                "un-backward",
+                "un-inverse"
+              ],
+              "ceiling": 13.0,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+              "performance": "Only the vector lengths are found; the forward inner product on x and y, backward condition, line projection and unitary eigenvalue argument are absent.",
+              "withheldSteps": [
+                "cv-orth",
+                "cv-backward",
+                "cv-project",
+                "un-eigen"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "cv-orth": 0.25
+              }
+            },
+            {
+              "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+              "performance": "Only the vector lengths are found in the direct, backward and projection items, but a full separate norm-preservation proof is supplied for unitary eigenvalues and the work on W is complete.",
+              "withheldSteps": [
+                "cv-orth",
+                "cv-backward",
+                "cv-project"
+              ],
+              "ceiling": 17.0,
+              "requiredToPass": false,
+              "partialCredit": {
+                "cv-orth": 0.25
+              }
+            },
+            {
+              "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+              "performance": "The separate projection onto the complex line and the reverse orthogonality computation are omitted.",
+              "withheldSteps": [
+                "cv-project",
+                "cv-backward"
+              ],
+              "ceiling": 18,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+              "performance": "A general proof of reality is present and the skew-Hermitian results may be transferred, but no general derivation of orthogonality for distinct eigenvalues is given.",
+              "withheldSteps": [
+                "he-orth"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "he-orth": 0.25
+              }
+            },
+            {
+              "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+              "performance": "An argument for orthogonality follows assuming real eigenvalues, but reality is never derived. Even allowing the complete separate quadratic-form/eigenvalue criterion gives this conservative bound.",
+              "withheldSteps": [
+                "he-orth"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "he-orth": 0.25
+              }
+            },
+            {
+              "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+              "performance": "The whole construction and factorization of G are omitted after the general arguments.",
+              "withheldSteps": [
+                "he-build"
+              ],
+              "ceiling": 19.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
+              "performance": "All transfers to the specific skew-Hermitian matrix B are omitted.",
+              "withheldSteps": [
+                "he-skew"
+              ],
+              "ceiling": 19.75,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "For the sixth roots use one seed times all sixth roots of unity or solve for radius and all six arguments. W may be completed directly from its orthogonal complement or through the phase change. Apply the inverse as two adjoint row products or undo the phase after applying the first adjoint. For K a joint identity on eigenvectors supplies both conclusions; two independent derivations are equally valid. For G use an orthogonal projector, solve for Hermitian entries or choose the second eigenvector up to any unit phase with the matched diagonal order.",
+          "alternativeCriteria": [
+            "cn-roots",
+            "cn-roots-why",
+            "cv-orth",
+            "cv-project",
+            "un-backward",
+            "un-inverse",
+            "he-eigen",
+            "he-orth",
+            "he-build"
+          ],
+          "minorError": "A single local sign or normalization slip in the new column or its adjoint costs at most 0.5 once when the construction is correct; evaluate the resulting inverse action by follow-through. A consistent decision to transpose without conjugation loses credit for that action.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
+          "firstUse": {
+            "4162f580-d1b3-5818-9123-099029c9750e": "Item 1 reconstructs the closest combination from actual signal moments and justifies minimization by the residual or an equivalent positive error expression.",
+            "20884d6a-05a0-536f-9ed2-dd489c04d09b": "Item 3 uses even and odd index sets to calculate two complex half-transforms, recombines their numerical outputs and verifies the matrix action by a row. The prerequisite Fourier matrix is used earlier in item 2 to prove general column orthogonality and recover a nontrivial coefficient."
+          },
+          "omissions": [
+            {
+              "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+              "performance": "Correct coefficients or the formal projection rule are supplied without a data-specific justification that the proposed function minimizes the distance.",
+              "withheldSteps": [
+                "fs-closest"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "fs-closest": 0.25
+              }
+            },
+            {
+              "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+              "performance": "All work on continuous Fourier-series coefficients, fits and the reverse problem is absent.",
+              "withheldSteps": [
+                "fs-norm",
+                "fs-closest",
+                "fs-distance",
+                "fs-more",
+                "fs-backward",
+                "fs-built"
+              ],
+              "ceiling": 14.25,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
+              "performance": "Only the squared distance, its improvement on adding the second harmonic, and the inverse problem in s are omitted.",
+              "withheldSteps": [
+                "fs-distance",
+                "fs-more",
+                "fs-backward"
+              ],
+              "ceiling": 18.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+              "performance": "The numerical six-column Gram result is correct, but there is no general cancellation or orthogonality argument for all sizes and pairs.",
+              "withheldSteps": [
+                "fm-general"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "fm-general": 0.25
+              }
+            },
+            {
+              "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+              "performance": "The inverse, DC coefficient and alternating coefficient can be correct; the nontrivial column weights have never been applied to the supplied data for d1.",
+              "withheldSteps": [
+                "fm-coeff"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "fm-coeff": 0.25
+              }
+            },
+            {
+              "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
+              "performance": "The square, fourth power and consequent eigenvalue candidate set are skipped.",
+              "withheldSteps": [
+                "fm-square",
+                "fm-eigen"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+              "performance": "All numerical even/odd and recombination work for the specified input is blank, despite a complete factorization, row check and complexity analysis.",
+              "withheldSteps": [
+                "fft-split",
+                "fft-combine"
+              ],
+              "ceiling": 16.0,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+              "performance": "The two transforms are complete, but there is no concrete nontrivial pair combined with a twiddle; the DC pair may be present.",
+              "withheldSteps": [
+                "fft-combine"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "fft-combine": 0.25
+              }
+            },
+            {
+              "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+              "performance": "The factor matrices, their entries and the row check are entirely omitted after a correct numerical transform.",
+              "withheldSteps": [
+                "fft-factor",
+                "fft-entries",
+                "fft-check"
+              ],
+              "ceiling": 19.0,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
+              "performance": "The radix-two count, the one-eighth comparison and the admissible sizes are skipped.",
+              "withheldSteps": [
+                "fft-count",
+                "fft-reason"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Normalize the constant separately; use moment equations, orthogonal residual and Pythagoras, or minimize the expanded squared error. The general Fourier-column proof may use a geometric sum or cyclic-shift invariance. Pair conjugated contributions or evaluate the inverse directly to recover the nontrivial coefficient. Accept polynomial even/odd evaluation, the ordinary half-size transforms and valid real-input conjugate symmetry. The block matrix may be split into a diagonal twiddle and a sum/difference factor, and an equivalent intermediate ordering may be used if the external coordinates agree.",
+          "alternativeCriteria": [
+            "fs-norm",
+            "fs-closest",
+            "fm-general",
+            "fm-coeff",
+            "fft-split",
+            "fft-combine",
+            "fft-factor",
+            "fft-entries",
+            "fft-check"
+          ],
+          "minorError": "A single local arithmetic error in a half-transform or a weighted coefficient is deducted once, by at most 0.5, with follow-through for recombination and comparisons. A maintained wrong exponent convention without conversion fails the corresponding weighted action.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:b136c653b57da692c0ff6705702944ba1651b645bba7ecaa04ecb65aee0ca9c9",
+      "readings": {
+        "readerA": {
+          "file": "u15-review-a.md",
+          "sha256": "sha256:0e36b7c428cc3e5bdd587968e699e4653a06633c2f08b74512d976b3f498712b"
+        },
+        "readerB": {
+          "file": "u15-review-b.md",
+          "sha256": "sha256:4b72d8c740e676ddbd6ecc816e61a707c939af6c4090a4b1e33f0a81caa16f21"
+        },
+        "synthesis": {
+          "file": "u15-synthesis.md",
+          "sha256": "sha256:a92ad438de373458a495fd484cf533072a4743e9c1e42f797c721630788483f6"
+        },
+        "visuals": {
+          "file": "u15-visuals.md",
+          "sha256": "sha256:2682491dbdf7b01c7aae335549bd61366e448b0f529a5fc1e29f55f1a073cabc"
+        },
+        "profiles": {
+          "file": "u15.jsonl",
+          "sha256": "sha256:9ce80e4177acf30d32b3b35c934b656a5860564702a37dd00990ff261e41836d"
+        }
+      },
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "u15-feedback.json",
+          "sha256": "sha256:bb2b1d85471fb8de2edbae9d2c4003d9c95f06920f6bdb5759a4422a0c53eb34"
+        },
+        "review": {
+          "file": "u15-feedback-review.json",
+          "sha256": "sha256:821338e378f3fe76401968f6bd7513ecabddcaafe803c37c2c7d75312eac2c2e"
+        }
+      }
     }
   ]
 }
