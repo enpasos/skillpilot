@@ -16,6 +16,8 @@ The U11 Markov prompt distinguishes the normalized stationary distribution from 
 
 The U12 spectral prompt now specifies an orthonormal eigenbasis. The quadratic-form card names the nonzero leading coefficient needed for its square completion. The six old IDs keep their scheduling and verified recall state. [U12 recall and stored progress](../understanding/u12-review-a.md)
 
+Part II retains six cards on its three integrating goals. The height card now distinguishes positive Gram–Schmidt normalization from an arbitrary QR sign choice. The replay retained all six schedules and verified results. [Part II retrieval and group entry](../understanding/part-2-review-a.md)
+
 ## What changes during learning
 
 | Unit | Newly recalled decision | Where it is needed again |
