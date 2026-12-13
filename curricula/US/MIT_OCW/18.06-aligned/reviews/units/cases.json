@@ -4769,6 +4769,383 @@
           "sha256": "sha256:a1c132ba1d9fb261c5447324b4b49dc1150beeda22614fe2c509c2e76391d9ab"
         }
       }
+    },
+    {
+      "unitId": "e55e49e3-f9de-5fe1-8461-81012eaeb083",
+      "entryAndOutcome": "The learner tests linearity, constructs a coordinate representation, compares retained signal terms and recovers the shortest least-squares input. Two papers separately test transformations and coordinates, then compression and pseudoinversion.",
+      "coreAndExtensions": "The standalone course offers all four lessons, its recall deck and both scored papers. Direct basis constructions, changes of coordinates, least-squares equations and geometric derivations are alternative routes to the requested performances. The two receipts and the individual omission ceilings describe the assessed scope.",
+      "actions": [
+        {
+          "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+          "firstUse": {
+            "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "The input may itself be a matrix. Expand it in elementary matrices and apply vector space operations entry by entry. A fixed projector can be treated locally as multiplication by a fixed matrix."
+          },
+          "action": "Decide whether a concrete rule is linear using a general identity or an explicit failed linear combination. Recover an action from basis images or explain inconsistent or underdetermined input data."
+        },
+        {
+          "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+          "firstUse": {
+            "9d5cda6e-e53f-59ae-887e-256de2f51f11": "The map is determined on all inputs by its action on the ordered domain basis. Extend those basis images by linear combinations.",
+            "f68f1b8d-60e7-555a-bb34-580c7b49fd15": "Recognize similarity for an endomorphism using the same change on input and output. Contrast this with independent coordinate changes by checking the action in both bases."
+          },
+          "action": "Construct the representation column by column from images expressed in the output basis. Reconcile differently based intermediate coordinates before composing two representations."
+        },
+        {
+          "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+          "firstUse": {
+            "d7420c0d-a0b1-547f-aadb-55047cc51350": "Use the orthogonal projection as the best fit onto retained directions. Perpendicular contributions have additive squared norms. Independently refitting an oblique subset may change its coefficients."
+          },
+          "action": "Reconstruct each admissible signal using its retained original coefficients and compare squared residuals. Explain the effect of rescaling an orthogonal basis and distinguish stored terms from a newly optimized fit."
+        },
+        {
+          "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+          "firstUse": {
+            "228639dc-0c39-5266-a6ea-7ac250441d83": "An error perpendicular to the column space certifies a least-squares fit, including for inconsistent data.",
+            "099771da-10b1-57e1-9948-019c9341be2f": "Reverse the positive singular pairs; right and left null directions and dimensions determine the remaining action and the spaces of the two projections.",
+            "96f30cd1-5100-538d-8afb-34ce59bd8221": "Use the orthogonal projector on the column space for the predicted measurement and the one on the row space to select its shortest input."
+          },
+          "action": "Build the inverse on positive singular pairs, obtain the best fitted measurement and identify every corresponding input. Use orthogonality to the kernel to establish uniqueness of the shortest one."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
+          "firstUse": {
+            "c867d5d7-2d00-5a4d-88b7-eea861922b90": "Item 1 reconstructs the complete transformation on arbitrary inputs from two prescribed images. Item 2 uses coordinates of G on matrix units in its output basis. Item 3 derives the representation of the same operator after changing basis, including the reverse direction."
+          },
+          "omissions": [
+            {
+              "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+              "performance": "All classifications are named and individual negative examples are supplied, but no general linearity argument on arbitrary inputs is given for either positive rule.",
+              "withheldSteps": [
+                "lin-linear"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "lin-linear": 0.75
+              }
+            },
+            {
+              "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+              "performance": "No calculated counterexample for any of the three nonlinear rules. Even with full decisions elsewhere the combined argument has a 0.75 ceiling; the three individual refutation criteria also vanish.",
+              "withheldSteps": [
+                "lin-linear",
+                "lin-product",
+                "lin-zero",
+                "lin-det"
+              ],
+              "ceiling": 16.0,
+              "requiredToPass": true,
+              "partialCredit": {
+                "lin-linear": 0.75
+              }
+            },
+            {
+              "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+              "performance": "Only an isolated standard image or test value is derived, without determining T on all inputs.",
+              "withheldSteps": [
+                "lin-standard"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "lin-standard": 0.75
+              }
+            },
+            {
+              "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+              "performance": "Only the consistency question about F and its possible corrected value are omitted.",
+              "withheldSteps": [
+                "lin-consistent",
+                "lin-possible"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
+              "performance": "One of the three nonlinear examples is omitted, with another explicitly worked refutation and the general positive proofs.",
+              "withheldSteps": [
+                "lin-det"
+              ],
+              "ceiling": 19.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+              "performance": "G is given only in standard output coordinates or by isolated examples, without a derivation covering all prescribed inputs and outputs.",
+              "withheldSteps": [
+                "mat-matrix"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "mat-matrix": 0.75
+              }
+            },
+            {
+              "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+              "performance": "No derivation of the new matrix of H for all inputs; one image, the isolated test or an unused change-of-basis formula is offered.",
+              "withheldSteps": [
+                "mat-new"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "mat-new": 0.75
+              }
+            },
+            {
+              "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+              "performance": "The entire derivation of the inverse-direction standard matrix and the final coordinates in Z are omitted.",
+              "withheldSteps": [
+                "mat-backward",
+                "mat-bases"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+              "performance": "Kernel basis and composition of G are skipped after the full representation is constructed.",
+              "withheldSteps": [
+                "mat-null",
+                "mat-compose"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+              "performance": "The invariant explanation and the separate eigenbasis calculation both disappear.",
+              "withheldSteps": [
+                "mat-similar",
+                "mat-eigen"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "For T, difference of the given input vectors gives e₂, then subtraction gives e₁; a formula on all inputs or solving for the six entries works equally. For G, map the units and convert, multiply by the inverse of the output basis, or derive all output coordinates for a general input matrix. Two independent output images with the proven scalings determine all four columns. Any basis of the kernel is valid. Compose through either intermediate basis with both factors matched. For H, the two coordinate-resolved images or AW=WB establish the same transformation, including when ordered or scaled eigenbases differ.",
+          "alternativeCriteria": [
+            "lin-linear",
+            "lin-product",
+            "lin-standard",
+            "mat-matrix",
+            "mat-null",
+            "mat-compose",
+            "mat-new",
+            "mat-eigen"
+          ],
+          "minorError": "A locally incorrect sign in a correctly derived coordinate gives a single deduction of at most 0.5. Apply the learner’s representation consistently in follow-on products. Using the wrong basis throughout as a stated method does not establish a correct conversion.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "3781448c-9a53-5143-92fe-7d20005d204d",
+          "firstUse": {
+            "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6": "Item 1 selects pairs and single original coefficients by actual reconstruction error, compares the error of freely refitting a vector in their plane, and uses the cross term to explain the oblique-basis discrepancy.",
+            "ba4e43fb-ca69-545c-b20d-5821e155e99c": "Item 2 constructs the general least-squares and shortest right-inverse operators. Item 3 uses a rank-one map to reconstruct one noisy measurement, characterize every least-squares input and prove uniqueness of the shortest one."
+          },
+          "omissions": [
+            {
+              "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+              "performance": "Every compression action is omitted while all pseudoinverse work is correct.",
+              "withheldSteps": [
+                "comp-coeffs",
+                "comp-pieces",
+                "comp-pair",
+                "comp-size",
+                "comp-single",
+                "comp-closest",
+                "comp-why"
+              ],
+              "ceiling": 14.0,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+              "performance": "The two reconstructions are entirely unsubstantiated guesses; only a cross term or other valid isolated single-piece partial result is shown.",
+              "withheldSteps": [
+                "comp-pair",
+                "comp-single"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "comp-single": 0.25
+              }
+            },
+            {
+              "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+              "performance": "Only the closest point of the freely refitted plane is omitted.",
+              "withheldSteps": [
+                "comp-closest"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+              "performance": "Only the single-coefficient optimum is skipped, after a justified two-term optimum.",
+              "withheldSteps": [
+                "comp-single"
+              ],
+              "ceiling": 18.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6",
+              "performance": "Only the two-term optimum criterion is missed, with independently derived shortcut and refitted-plane work.",
+              "withheldSteps": [
+                "comp-pair"
+              ],
+              "ceiling": 18,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+              "performance": "Only one fitted input of A or a generic expression, without evidence for the actual general least-squares operator.",
+              "withheldSteps": [
+                "pinv-left"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "pinv-left": 0.25
+              }
+            },
+            {
+              "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+              "performance": "Only an arbitrary right inverse or one fitted input of B, without deriving the shortest-solution operator.",
+              "withheldSteps": [
+                "pinv-right"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "pinv-right": 0.25
+              }
+            },
+            {
+              "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+              "performance": "The rank-one operator and projectors are derived, but the entire application to d and its alternative fit are blank.",
+              "withheldSteps": [
+                "pinv-solve",
+                "pinv-shortest"
+              ],
+              "ceiling": 16.0,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+              "performance": "Without a justified orthogonal fit to the actual measurement, despite correct matrices, isolated other steps and a valid different fit.",
+              "withheldSteps": [
+                "pinv-solve"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "pinv-solve": 0.5
+              }
+            },
+            {
+              "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+              "performance": "Omits the proof that the proposed fit alone is shortest among the full solution set; measurement projector and another concrete fit can both be present.",
+              "withheldSteps": [
+                "pinv-solve"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "pinv-solve": 0.5
+              }
+            },
+            {
+              "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+              "performance": "Gives one numerical reconstructed input but no concrete general rank-one reconstruction rule or equivalent action on arbitrary data; the C⁺ operator criterion is also empty.",
+              "withheldSteps": [
+                "pinv-matrix",
+                "pinv-solve"
+              ],
+              "ceiling": 15.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "pinv-solve": 0.5
+              }
+            },
+            {
+              "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+              "performance": "No additional concrete fit is supplied after the full affine description and unique minimum-norm proof.",
+              "withheldSteps": [
+                "pinv-shortest"
+              ],
+              "ceiling": 19.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
+              "performance": "Omits the isolated diagonal example and the separate explanations identifying A⁺ and B⁺.",
+              "withheldSteps": [
+                "pinv-diag",
+                "pinv-a",
+                "pinv-b"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "An oblique basis requires comparing actual errors; use a table or a direct inequality over every candidate. For the best refitted plane use x₁=x₂ and average the two coordinates, project along its normal, or solve normal equations. Construct L/R from a row/column-space inverse, normal equations or the SVD with the correct orthogonal complement. For C use either normalized SVD factors or its rank-one action on arbitrary data. In the actual measurement derive the projection before or after x⁺, in either residual sign convention, and use Pythagoras, a norm minimization, or the orthogonal decomposition to prove uniqueness. Any other input differing by an explicitly verified nonzero vector in the kernel is valid.",
+          "alternativeCriteria": [
+            "comp-pair",
+            "comp-single",
+            "comp-closest",
+            "pinv-left",
+            "pinv-right",
+            "pinv-colproj",
+            "pinv-rowproj",
+            "pinv-matrix",
+            "pinv-solve",
+            "pinv-shortest"
+          ],
+          "minorError": "One small arithmetic or normalization slip in an otherwise coherent derivation costs at most 0.5 once. Later calculations on those pieces, inverse or measurement are assessed by follow-through. A consistent alternative sign convention for the residual is exact. A conceptual choice of largest unscaled coefficient in an oblique basis receives no credit as an optimality argument.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:1383a97f7d9f7df858c231ed129dd07af81b8e29ba4719a679849a150ab0f01c",
+      "readings": {
+        "readerA": {
+          "file": "u14-review-a.md",
+          "sha256": "sha256:a54efbfe6889d4574809c4d392c9df2c1263397934d0e5645048715cdfcf74a2"
+        },
+        "readerB": {
+          "file": "u14-review-b.md",
+          "sha256": "sha256:7cdc95fb3c275f6aae7533dc114eb4d95340569c0402a7429b48607de9f66d30"
+        },
+        "synthesis": {
+          "file": "u14-synthesis.md",
+          "sha256": "sha256:0336b3cce2988a4709c835753bdf74fcdbf49a4811683cb4a0ba097ea81445e6"
+        },
+        "visuals": {
+          "file": "u14-visuals.md",
+          "sha256": "sha256:1b2d8ecca428b7fbe39e7469686ff585440a7f255c3a7de9bdfc4be72935100c"
+        },
+        "profiles": {
+          "file": "u14.jsonl",
+          "sha256": "sha256:4d59c66e40af87eaf0dcb22b5764fd0284823fdcfe6f4e16378a1d7d707f9c48"
+        }
+      },
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "u14-feedback.json",
+          "sha256": "sha256:9c57f411c47385ba264318e4efd305ccb2d013e3b5b16bd235af2e8925c77948"
+        },
+        "review": {
+          "file": "u14-feedback-review.json",
+          "sha256": "sha256:5ff56d015d6c4bbf213238fbae6b66e9fdef1a83b2b035c869e9fc898056aa25"
+        }
+      }
     }
   ]
 }
