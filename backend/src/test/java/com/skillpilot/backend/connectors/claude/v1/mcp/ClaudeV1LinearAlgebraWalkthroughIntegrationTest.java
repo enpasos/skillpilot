@@ -433,6 +433,18 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 partialCredits = Map.of("left-condition", 1.25);
                 expected = 16.75;
             }
+            case "linear-algebra-u6b-closing-task-matrix-spaces" -> {
+                // Only the guessed value of t and the two nullities are given for K.
+                missing = Set.of("rank-backward", "rank-spaces");
+                partialCredits = Map.of("rank-backward", 0.25, "rank-spaces", 0.25);
+                expected = 9.75;
+            }
+            case "linear-algebra-u6b-closing-task-graph" -> {
+                // Counts both networks separately but gives no derivation of the added edges.
+                missing = Set.of("tree-euler");
+                partialCredits = Map.of("tree-euler", 0.5);
+                expected = 9.75;
+            }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
                 // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
                 missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
