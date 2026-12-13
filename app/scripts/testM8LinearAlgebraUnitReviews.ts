@@ -128,5 +128,108 @@ try {
   assert.match(check().walks[0].reason ?? '', /Wrong AutoPilot mode/)
   rmSync(join(cases, 'autopilot.json')); assert.equal(check().walks[1].state, 'open')
   assert.notEqual(check().didacticReview, 'accepted')
+  // A group owns its opening. Each child retains its own independent teaching, assessment and exchange.
+  const groupGoal = { ...ordinary('group'), type: 'cluster', semanticKind: 'programStructure',
+    contains: ['group-opening','unit'], learningUnit: { promise: 'Überblick', promiseEn: 'Overview', revision: 'v1' } }
+  const groupOpening = { ...ordinary('group-opening'), semanticKind: 'orientation' }
+  const groupCourse = { ...course, goals: [groupGoal, groupOpening, ...goals] } as SkillLandscape
+  const projectedGroup = { id: 'group', openingGoalId: 'group-opening', ownGoalIds: ['group-opening'], childUnitIds: ['unit'] } as ProjectedCatalogUnit
+  const projectedChild = { ...projected, parentUnitId: 'group' }
+  const groupUnits = [projectedGroup, projectedChild]
+  const currentContext = (landscape: SkillLandscape, id: string) => {
+    const byId = new Map(landscape.goals.map(g => [g.id,g]))
+    return linearAlgebraUnitContext(byId, byId.get(id)!, fixture)
+  }
+  const groupRecord = { unitId: 'group', contextSha256: currentContext(groupCourse, 'group'), entryAndOutcome: 'orientation only',
+    coreAndExtensions: 'one assessed child', readings: {
+      readerA: { ...put(cases, 'group-review-a.md', 'Group scope and child paper, A'), contextSha256: currentContext(groupCourse, 'group') },
+      readerB: { ...put(cases, 'group-review-b.md', 'Initial independent reading B'), contextSha256: sha('original group edition') },
+      followupB: { ...put(cases, 'group-followup-b.md', 'B verified the changed orientation'), contextSha256: currentContext(groupCourse, 'group') } },
+    children: [{ unitId: 'unit', openingGoalId: 'open', promise: 'p', promiseEn: 'p', assessments: [{
+      goalId: 'exam', examSha256: digest(exam), performances: [{ goalId: 'b', performanceDe: 'Herleiten', performanceEn: 'Derive', criteria: ['method'] }] }] }] }
+  const childContext = currentContext(groupCourse, 'unit')
+  const childExchange = put(cases, 'unit-feedback.json', { unitId: 'unit', contextSha256: childContext,
+    observer: 'fixture host', sourceCommit: 'd34db33f', source: 'synthetic conversation', records: exchanges })
+  const childReview = put(cases, 'unit-feedback-review.json', { unitId: 'unit', exchangeSha256: childExchange.sha256,
+    reviewer: 'second reader', authority: 'AI', decisions: exchanges.map(e => ({ mode: e.mode, decision: 'supported',
+      scoreRationale: 'method missing', individualCorrection: 'explain the method', nextAction: 'course complete' })) })
+  const childCase = { ...record, contextSha256: childContext, feedback: { exchange: childExchange, review: childReview } }
+  const groupTrace = { ...trace, goalOrder: ['group-opening',...trace.goalOrder], masteredGoals: 5,
+    goalBindings: Object.fromEntries(groupCourse.goals.map(g => [g.id,digest(g)])) }
+  const groupRuns = (order = groupTrace.goalOrder, observedAssessments = groupTrace.assessments) => {
+    index.manual = put(cases,'manual.json',{ ...groupTrace,goalOrder: order,assessments: observedAssessments })
+    index.autopilot = put(cases,'autopilot.json',{ ...groupTrace,autoPilot: true })
+    writeIndex()
+  }
+  const groupCases = (value: typeof groupRecord) => put(cases, 'groups.json', { schemaVersion: 1, landscapeId: 'course', groups: [value] })
+  const childIndex = (id: string) => put(readings, 'review-index.json', { landscapeId: 'course', reviews: [{ unitId: 'unit', contextSha256: id, ...source }] })
+  const groupCheck = (landscape = groupCourse, units = groupUnits) => reviewAlgebraUnits(landscape, units, fixture, join(fixture, runner.file))
+  groupRuns(); groupCases(groupRecord); childIndex(childContext); writeCases([childCase])
+  const [acceptedGroup,acceptedChild] = groupCheck()
+  assert.equal(acceptedGroup.didacticReview, 'accepted')
+  assert.equal(acceptedChild.didacticReview, 'accepted')
+  assert.equal(acceptedGroup.learnerFeedback.state, 'notApplicable')
+  assert.equal(acceptedGroup.assessments.state, 'notApplicable')
+  assert.deepEqual(acceptedGroup.teaching.profileEvidence, [])
+  assert.equal(acceptedGroup.walks[0].state, 'verified')
+
+  const currentReaderB = { ...groupRecord.readings.readerB, contextSha256: groupRecord.contextSha256 }
+  put(cases, 'groups.json', { schemaVersion: 1, landscapeId: 'course', groups: [{ ...groupRecord,
+    readings: { readerA: groupRecord.readings.readerA, readerB: currentReaderB } }] })
+  assert.equal(groupCheck()[0].didacticReview, 'accepted')
+  put(cases, 'groups.json', { schemaVersion: 1, landscapeId: 'course', groups: [{ ...groupRecord,
+    readings: { readerA: groupRecord.readings.readerA, readerB: groupRecord.readings.readerB } }] })
+  assert.match(groupCheck()[0].teaching.reason ?? '', /Reader B covered another orientation edition/)
+  const withoutChild = structuredClone(groupRecord)
+  withoutChild.children = []
+  groupCases(withoutChild)
+  assert.match(groupCheck()[0].teaching.reason ?? '', /Incomplete group child inventory/)
+  const withoutAction = structuredClone(groupRecord)
+  withoutAction.children[0].assessments[0].performances = []
+  groupCases(withoutAction)
+  assert.match(groupCheck()[0].teaching.reason ?? '', /Missing individual child performance/)
+  const changedBinding = structuredClone(groupRecord)
+  changedBinding.children[0].assessments[0].performances[0].criteria = ['invented']
+  groupCases(changedBinding)
+  assert.match(groupCheck()[0].teaching.reason ?? '', /Missing current performance criterion/)
+  groupCases(groupRecord)
+  const changedChildPromise = structuredClone(groupCourse)
+  changedChildPromise.goals.find(g => g.id === 'unit')!.learningUnit!.promiseEn = 'New teaching promise'
+  assert.match(groupCheck(changedChildPromise)[0].teaching.reason ?? '', /Changed English child promise/)
+
+  groupRuns(['group-opening','a','b','exam'])
+  assert.match(groupCheck()[0].walks[0].reason ?? '', /Missing unit opening in walkthrough/)
+  assert.equal(groupCheck()[0].walks[1].state, 'verified')
+  groupRuns(groupTrace.goalOrder, {} as typeof groupTrace.assessments)
+  assert.match(groupCheck()[0].walks[0].reason ?? '', /Missing pause, resumption, or retry/)
+  groupRuns()
+  writeCases([{ ...childCase, feedback: undefined }])
+  const [waiting, openChild] = groupCheck()
+  assert.equal(openChild.didacticReview, 'reviewedWithOpenFeedback')
+  assert.equal(waiting.didacticReview, 'awaitingChildReviews')
+  assert.deepEqual(waiting.openChildUnitIds, ['unit'])
+
+  const mixed = structuredClone(groupCourse)
+  mixed.goals.push({ ...goals[2], ...ordinary('synthesis') } as LearningGoal,
+    { ...ordinary('group-exam', ['synthesis']), semanticKind: 'practiceAssessment',
+      examData: { ...exam, coveredGoalIds: ['synthesis'] } } as unknown as LearningGoal)
+  mixed.goals[0].contains.push('synthesis','group-exam')
+  const mixedView = { ...projectedGroup, ownGoalIds: [...projectedGroup.ownGoalIds,'synthesis','group-exam'] }
+  const mixedReview = groupCheck(mixed, [mixedView,projectedChild])[0]
+  assert.equal(mixedReview.role, 'includesChildUnits')
+  assert.equal(mixedReview.teaching.state, 'open')
+  assert.equal(mixedReview.learnerFeedback.state, 'open')
+  assert.equal(mixedReview.assessments.state, 'open')
+
+  const changedOpening = structuredClone(groupCourse)
+  changedOpening.goals.find(g => g.id === 'group-opening')!.description = 'A revised explanation of navigation'
+  const newer = currentContext(changedOpening, 'unit')
+  assert.notEqual(newer, childContext)
+  writeCases([{ ...childCase, contextSha256: newer }]); childIndex(newer)
+  const historical = groupCheck(changedOpening)[1].learnerFeedback
+  assert.equal(historical.state, 'open')
+  assert.deepEqual(historical.historicalEvidence, { sourceCommit: 'd34db33f', exchange: childExchange,
+    independentReview: childReview, observedContextSha256: childContext, currentContextSha256: newer })
+
   console.log('Unit-level decisions require distinct current readings, complete first-use explanations, two ordered coach visits and individually reviewed feedback.')
 } finally { rmSync(repository, { recursive: true, force: true }) }

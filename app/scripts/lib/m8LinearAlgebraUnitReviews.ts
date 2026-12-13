@@ -15,6 +15,12 @@ type FirstUse = { goalId: string; firstUse: Record<string, string> }
 interface Claim { goalId: string; performance: string; withheldSteps: string[]; partialCredit?: Record<string, number>; ceiling: number; requiredToPass: boolean }
 interface Case { unitId: string; contextSha256: string; readings: Readings; feedback?: { exchange: Evidence; review: Evidence; backendSources?: Record<string, string> }; entryAndOutcome: string; coreAndExtensions: string
   actions: (FirstUse & { action: string })[]; assessments: (FirstUse & { omissions: Claim[]; validAlternative: string; alternativeCriteria: string[]; minorError: string; minorSlipMaximumDeduction: number })[] }
+interface GroupPerformance { goalId: string; criteria: string[]; performanceDe: string; performanceEn: string }
+interface GroupChild { unitId: string; openingGoalId: string; promise: string; promiseEn: string
+  assessments: { goalId: string; examSha256: string; performances: GroupPerformance[] }[] }
+type GroupReading = Evidence & { contextSha256: string }
+interface GroupCase { unitId: string; contextSha256: string; readings: { readerA: GroupReading; readerB: GroupReading; followupB?: GroupReading }
+  entryAndOutcome: string; coreAndExtensions: string; children: GroupChild[] }
 interface Run { schemaVersion: number; backendSources: Record<string, string>; autoPilot: boolean; completedAt: string; sourceFiles: Record<string, string>
   goalBindings: Record<string, string>; goalOrder: string[]; assessments: Record<string, {
     resumedGoalId: string; incompleteScore: number; retryGoalId: string; feedbackGuidanceReturned: boolean
@@ -38,7 +44,7 @@ function checkedFile(directory: string, evidence: Evidence, expectedName: string
   return value.toString('utf8')
 }
 class HistoricalFeedbackError extends Error {
-  readonly historicalEvidence: { sourceCommit: string; exchange: Evidence; independentReview: Evidence; changedBackendSource: string }
+  readonly historicalEvidence: { sourceCommit: string; exchange: Evidence; independentReview: Evidence; changedBackendSource?: string; observedContextSha256?: string; currentContextSha256?: string }
   constructor(message: string, evidence: HistoricalFeedbackError['historicalEvidence']) {
     super(message)
     this.historicalEvidence = evidence
@@ -246,7 +252,7 @@ function checkHeadlessBinding(record: FeedbackFile, courseDir: string, goals: Ma
 }
 
 /** An actual exchange has its own source. A rubric instruction, suggested wording or a test-driver score cannot stand in for it. */
-function checkFeedback(file: Case, directory: string, prefix: string, walks: ReturnType<typeof checkUnitWalk>[], goals: Map<string, LearningGoal>, courseDir: string) {
+function checkFeedback(file: Case, currentContext: string, directory: string, prefix: string, walks: ReturnType<typeof checkUnitWalk>[], goals: Map<string, LearningGoal>, courseDir: string) {
   assert(file.feedback, 'Individual explanatory feedback delivered to a learner was not observed.')
   const record: FeedbackFile = JSON.parse(checkedFile(directory, file.feedback.exchange, prefix + '-feedback.json'))
   const review: FeedbackReview = JSON.parse(checkedFile(directory, file.feedback.review, prefix + '-feedback-review.json'))
@@ -257,10 +263,18 @@ function checkFeedback(file: Case, directory: string, prefix: string, walks: Ret
   for (const decision of review.decisions) assert(decision.decision === 'supported' && decision.scoreRationale?.trim()
     && decision.individualCorrection?.trim() && decision.nextAction?.trim(), 'Open independent feedback finding')
   assert.equal(record.unitId, file.unitId, 'Feedback belongs to a different unit')
-  assert.equal(record.contextSha256, file.contextSha256, 'Feedback belongs to a different edition')
   assert(record.source?.trim() && record.observer?.trim(), 'Missing source or observer of the exchange')
   sameIds(record.records.map(s => s.mode), ['manual', 'autopilot'], 'Both AutoPilot settings need an observed exchange')
   for (const exchange of record.records) checkFeedbackTurns(exchange)
+  if (record.contextSha256 !== currentContext) {
+    assert.match(record.contextSha256, /^sha256:[a-f0-9]{64}$/, 'Missing observed unit context')
+    assert(record.sourceCommit && /^[a-f0-9]{7,40}$/.test(record.sourceCommit), 'Missing original feedback revision')
+    throw new HistoricalFeedbackError('The observed conversation used an earlier unit context', {
+      sourceCommit: record.sourceCommit, exchange: file.feedback.exchange, independentReview: file.feedback.review,
+      observedContextSha256: record.contextSha256, currentContextSha256: currentContext,
+    })
+  }
+  assert.equal(record.contextSha256, file.contextSha256, 'Feedback belongs to a different case edition')
   if (file.feedback.backendSources || 'hostHarnessSha256' in record || record.records.some(r => 'loadedPlugin' in r)) {
     checkHeadlessBinding(record, courseDir, goals, file.feedback)
   }
@@ -284,6 +298,69 @@ function checkFeedback(file: Case, directory: string, prefix: string, walks: Ret
     observedExchanges: record.records.map(s => ({ mode: s.mode, assessmentId: s.assessmentId, materialFingerprint: s.materialFingerprint })) }
 }
 
+function structuralGroup(unit: ProjectedCatalogUnit, goals: Map<string, LearningGoal>) {
+  return unit.childUnitIds.length > 0 && unit.ownGoalIds.every(id => {
+    const goal = goals.get(id)!
+    return !goal.examData && ['orientation', 'memory'].includes(goal.semanticKind ?? '')
+  })
+}
+
+function checkGroupChildren(file: GroupCase, unit: ProjectedCatalogUnit, units: Map<string, ProjectedCatalogUnit>,
+  goals: Map<string, LearningGoal>) {
+  sameIds(file.children.map(child => child.unitId), unit.childUnitIds, 'Incomplete group child inventory')
+  return file.children.map(child => {
+    const offered = units.get(child.unitId)
+    assert(offered && offered.parentUnitId === unit.id, 'Missing child placement')
+    const declaration = goals.get(child.unitId)!.learningUnit!
+    assert(child.promise?.trim() && child.promiseEn?.trim(), 'Missing child promise')
+    assert.equal(child.promise, declaration.promise, 'Changed German child promise')
+    assert.equal(child.promiseEn, declaration.promiseEn, 'Changed English child promise')
+    assert.equal(child.openingGoalId, offered.openingGoalId, 'Changed child opening')
+    const exams = offered.ownGoalIds.filter(id => goals.get(id)?.examData)
+    sameIds(child.assessments.map(a => a.goalId), exams, 'Incomplete child assessment inventory')
+    const assessments = child.assessments.map(assessment => {
+      const exam = goals.get(assessment.goalId)!.examData!
+      assert.equal(exam.reviewStatus, 'released', 'Child assessment is not released')
+      assert.equal(assessment.examSha256, digest(exam), 'Changed child assessment')
+      assert(exam.coveredGoalIds?.length, 'Child assessment has no identified performances')
+      sameIds(assessment.performances.map(p => p.goalId), exam.coveredGoalIds, 'Missing individual child performance')
+      const performances = assessment.performances.map(performance => {
+        assert(offered.ownGoalIds.includes(performance.goalId), 'Performance belongs to a different child')
+        assert(performance.performanceDe?.trim() && performance.performanceEn?.trim(), 'Missing bilingual performance claim')
+        assert(performance.criteria.length && new Set(performance.criteria).size === performance.criteria.length
+          && performance.criteria.every(id => exam.scoring.steps.some(step => step.id === id)), 'Missing current performance criterion')
+        const listedPoints = exam.scoring.steps.filter(step => performance.criteria.includes(step.id)).reduce((sum, step) => sum + step.points, 0)
+        return { ...performance, maximumWithoutListedCriteria: exam.scoring.maxPoints - listedPoints }
+      })
+      return { ...assessment, performances, maxPoints: exam.scoring.maxPoints, passingPoints: exam.scoring.passingPoints }
+    })
+    return { ...child, assessments }
+  })
+}
+
+function checkGroupCase(directory: string, courseDir: string, landscapeId: string, unit: ProjectedCatalogUnit,
+  goals: Map<string, LearningGoal>, units: Map<string, ProjectedCatalogUnit>) {
+  const cases = json(join(directory, 'groups.json')) as { schemaVersion: number; landscapeId: string; groups: GroupCase[] }
+  assert.equal(cases.schemaVersion, 1)
+  assert.equal(cases.landscapeId, landscapeId)
+  assert(cases.groups.every(c => units.has(c.unitId) && structuralGroup(units.get(c.unitId)!, goals)), 'Group case outside the actual structural inventory')
+  const file = unique(cases.groups.filter(c => c.unitId === unit.id), 'structural group case')
+  const cluster = goals.get(unit.id)!
+  assert.equal(file.contextSha256, linearAlgebraUnitContext(goals, cluster, courseDir), 'Stale group orientation material')
+  const prefix = cluster.shortKey!.replace('linear-algebra-', '')
+  assert.notEqual(file.readings.readerA.sha256, file.readings.readerB.sha256, 'Duplicate independent group readings')
+  assert.equal(file.readings.readerA.contextSha256, file.contextSha256, 'Reader A covered another orientation edition')
+  assert.equal((file.readings.followupB ?? file.readings.readerB).contextSha256, file.contextSha256, 'Reader B covered another orientation edition')
+  for (const role of ['readerA', 'readerB', 'followupB'] as const) {
+    const evidence = file.readings[role]
+    if (!evidence && role === 'followupB') continue
+    const suffix = {readerA: '-review-a.md', readerB: '-review-b.md', followupB: '-followup-b.md'}[role]
+    assert(evidence && checkedFile(directory, evidence, prefix + suffix).trim(), 'Missing group reading')
+  }
+  assert(file.entryAndOutcome.trim() && file.coreAndExtensions.trim(), 'Missing orientation or scope')
+  return { ...file, children: checkGroupChildren(file, unit, units, goals) }
+}
+
 export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatalogUnit[], courseDir: string, runner: string) {
   const goals = new Map(course.goals.map(goal => [goal.id, goal]))
   const directory = join(courseDir, 'reviews/units')
@@ -297,7 +374,36 @@ export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatal
   const run = { manual: inspect(() => checkedRun(directory, runner, courseDir, 'manual', course)),
     autopilot: inspect(() => checkedRun(directory, runner, courseDir, 'autopilot', course)) }
   const understanding = join(courseDir, 'reviews/understanding')
+  const projectedUnits = new Map(units.map(unit => [unit.id, unit]))
   const results = units.map(unit => {
+    const isGroup = structuralGroup(unit, goals)
+    const walks = Object.entries(run).map(([mode, result]) => ({ mode, ...inspect(() => {
+      assert(result.evidence, result.reason)
+      const trace = result.evidence
+      const own = checkUnitWalk(unit, goals, trace, courseDir)
+      if (!isGroup) return own
+      const children = unit.childUnitIds.map(id => {
+        const child = projectedUnits.get(id)
+        assert(child, 'Child missing from walkthrough inventory')
+        const visited = checkUnitWalk(child, goals, trace, courseDir)
+        return { unitId: id, openingGoalId: child.openingGoalId, openingStep: visited.openingStep,
+          assessmentSteps: visited.steps.filter(step => step.assessment) }
+      })
+      return { ...own, children }
+    }) }))
+    if (isGroup) {
+      const reviewed = inspect(() => checkGroupCase(directory, courseDir, course.landscapeId, unit, goals, projectedUnits))
+      const group = reviewed.evidence
+      const notApplicable = (reason: string) => ({ state: 'notApplicable' as const, reason, historicalEvidence: undefined })
+      return { unitId: unit.id, role: 'structuralGroup', didacticReview: group && walks.every(w => w.state === 'verified') ? 'accepted' : 'unverified',
+        teaching: group ? { state: 'verified', entryAndOutcome: group.entryAndOutcome, coreAndExtensions: group.coreAndExtensions,
+          contextSha256: group.contextSha256, evidence: group.readings, children: group.children, profileEvidence: [] }
+          : { state: 'open', reason: reviewed.reason },
+        firstUse: notApplicable('The group only orients learners. The child goals carry their prerequisites.'),
+        assessments: notApplicable('The group has no assessment of its own. Its children retain their separate performance claims.'),
+        learnerFeedback: notApplicable('The group has no assessment submission. Feedback is checked at the assessed child units.'),
+        walks, childUnitIds: unit.childUnitIds, openChildUnitIds: [] as string[] }
+    }
     const reviewed = inspect(() => {
       assert(caseFile.evidence, caseFile.reason)
       const file = unique(caseFile.evidence.cases.filter(c => c.unitId === unit.id), 'didactic case file')
@@ -343,16 +449,18 @@ export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatal
       return file.actions
     })
     const assessments = inspect(() => checkAssessments(read(), goals, unit.ownGoalIds))
-    const walks = Object.entries(run).map(([mode, result]) => ({ mode, ...inspect(() => {
-      assert(result.evidence, result.reason)
-      return checkUnitWalk(unit, goals, result.evidence, courseDir)
-    }) }))
-    const learnerFeedback = inspect(() => checkFeedback(read(), directory, goals.get(unit.id)!.shortKey!.replace('linear-algebra-', ''),
-      walks.flatMap(w => w.evidence ? [w.evidence] : []), goals, courseDir))
+    const learnerFeedback = inspect(() => {
+      assert(caseFile.evidence, caseFile.reason)
+      const file = unique(caseFile.evidence.cases.filter(c => c.unitId === unit.id), 'didactic case file')
+      const context = linearAlgebraUnitContext(goals, goals.get(unit.id)!, courseDir)
+      const feedback = checkFeedback(file, context, directory, goals.get(unit.id)!.shortKey!.replace('linear-algebra-', ''),
+        walks.flatMap(w => w.evidence ? [w.evidence] : []), goals, courseDir)
+      read()
+      return feedback
+    })
     const documented = reviewed.state === 'verified' && firstUse.state === 'verified' && assessments.state === 'verified'
       && walks.every(w => w.state === 'verified')
-    const purelyStructural = unit.childUnitIds.length > 0 && unit.ownGoalIds.every(id => ['orientation', 'memory'].includes(goals.get(id)!.semanticKind ?? ''))
-    const didacticReview = documented && (learnerFeedback.state === 'verified' || purelyStructural)
+    const didacticReview = documented && learnerFeedback.state === 'verified'
       ? 'accepted' : documented ? 'reviewedWithOpenFeedback' : 'unverified'
     return { unitId: unit.id, role: unit.childUnitIds.length ? 'includesChildUnits' : 'teachingUnit', didacticReview,
       teaching: reviewed.evidence ? { state: 'verified', entryAndOutcome: reviewed.evidence.entryAndOutcome,
