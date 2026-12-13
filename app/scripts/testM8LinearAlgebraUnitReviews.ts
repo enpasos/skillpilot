@@ -326,8 +326,11 @@ try {
     assert.throws(() => verify(pointsTable(wrong)), /reported verdict/)
   }
   const threshold = structuredClone(codex)
-  threshold.turns[1].coachMessages = ['Bestehensgrenze: **12 von 20 Punkten**']
-  assert.throws(() => verify(threshold), /reported verdict/)
+  for (const label of ['Bestehensgrenze: **12 von 20 Punkten**', 'Die Bestehensgrenze liegt bei 12/20.',
+    '| Teilaufgabe 1 | 12/20', 'Bestehensgrenze | 12/20 |']) {
+    threshold.turns[1].coachMessages = [label]
+    assert.throws(() => verify(threshold), /reported verdict/)
+  }
   verify(scoredTable(header, '| Gesamt | 12,000 | 20,00 |'))
   assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,001 | 20,00 |')), /reported verdict/)
   assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,00 Punkte | 20,00 |')), /reported verdict/)

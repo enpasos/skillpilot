@@ -319,9 +319,10 @@ function reportsExamScore(message: string, score: number, maximum: number) {
     if (!line.trim().startsWith('|') || !line.trim().endsWith('|')) {
       columns = undefined
       previousCells = []
+      if (line.includes('|')) continue
       for (const pair of line.matchAll(stated)) {
         const prefix = line.slice(0, pair.index).replace(/[*_]/g, '').trim()
-        if (/(?:Bestehensgrenze|Grenzwert|Schwelle|Teilpunkte|(?:Teil)?aufgabe \d+)\s*[:=–-]?$/i.test(prefix)) continue
+        if (/(?:Bestehensgrenze|Grenzwert|Schwelle|Teilpunkte|(?:Teil)?aufgabe \d+[a-z]?)\s*(?:liegt bei|beträgt|von)?\s*[:=–-]?$/i.test(prefix)) continue
         if (scoreDecimal(pair[1]) === score && scoreDecimal(pair[2]) === maximum) statedScore = true
       }
       continue
