@@ -4,13 +4,13 @@ Der Compiler übersetzt den Mathematikkatalog in ein entpacktes Release-Modell. 
 
 ### Überblick und vertrauenswürdige Eingaben {#sec:qal-release-inputs}
 
-[run_curriculum_release_model_conformance.sh](repo:scripts/run_curriculum_release_model_conformance.sh) wählt das [Build-Profil 1.5](repo:contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). Am 12. Dezember 2026 verlangt es eine Landschaft mit **1.324 Zielen**, 16 Programmeinheiten, 334 Platzierungen, sechs Kompetenzachsen-Einträgen, **100 Sichten** sowie zwölf Deckdateien mit 140 Kartenzeilen. Zu den 948 Ressourcenlinks gehören 872 eingebettete Dateien mit 1.550.054.128 Byte und 76 externe Ressourcen. Für Lerneinheiten nennt das Profil zwei Einheiten, neun eigene Platzierungen und drei Deckungsprüfungen.
+[run_curriculum_release_model_conformance.sh](repo:scripts/run_curriculum_release_model_conformance.sh) wählt das [Build-Profil 1.5](repo:contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). Am 13. Dezember 2026 verlangt es eine Landschaft mit **1.325 Zielen**, 16 Programmeinheiten, 334 Platzierungen, sechs Kompetenzachsen-Einträgen, **100 Sichten** sowie zwölf Deckdateien mit 144 Kartenzeilen. Zu den 948 Ressourcenlinks gehören 872 eingebettete Dateien mit 1.550.054.128 Byte und 76 externe Ressourcen. Für Lerneinheiten nennt das Profil zwei Einheiten, neun eigene Platzierungen und drei Deckungsprüfungen.
 
 Vier Eingaben bestimmen, was der Compiler erzeugt.
 
 1. Das Build-Profil bindet Quellpfade, Ausgabe, Paketidentität, Ressourcen, Pfadänderungen und exakte Anzahlen.
 2. Das Ontologie-Profil bindet das FWU-Core-Repository, Commit, Datei, IRI und Prüfsumme.
-3. Das [Register der Zielarten](repo:curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) ordnet jedem Ziel eine Art zu. Es enthält 814 `curricularAtomic`, 241 `curricularArea`, 242 `practiceAssessment`, sieben `programStructure`, sechs `memory`, elf `runtimeSupport` und drei `orientation`.
+3. Das [Register der Zielarten](repo:curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) ordnet jedem Ziel eine Art zu. Es enthält 814 `curricularAtomic`, 241 `curricularArea`, 243 `practiceAssessment`, sieben `programStructure`, sechs `memory`, elf `runtimeSupport` und drei `orientation`.
 4. Das Feldregister, das Normalisierungsprofil und die geschlossenen Schemata legen die Felder fest. `field-coverage.json` unterscheidet belegte Felder von Feldern, die nur das Schema vorsieht.
 
 ### Erzeugtes Modell, Prüfsummen und Nachweise {#sec:qal-release-structure}
