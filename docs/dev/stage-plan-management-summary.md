@@ -23,11 +23,11 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
-## 13. Dezember 2026, 00:24 MEZ – Wozu brauchen wir komplexe Zahlen?
+## 13. Dezember 2026, 05:43 MEZ – Wozu brauchen wir komplexe Zahlen?
 
 [PR #472](https://github.com/enpasos/skillpilot/pull/472) öffnet Q4.3 mit der Frage, wie man von 1 zu −1 gelangt, wenn man zweimal mit demselben Faktor multipliziert. Ein Einstieg und zwei freiwillige Übungen sind umgesetzt. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 Abschlüssen sowie 0 neue reale Stufenpläne hinzu.
 
-**Zum Nachsehen.** In allen acht hessischen Kursansichten genügt beim Rätsel „Weiter“. Wer noch keine komplexe Zahl als Punkt darstellen kann, lernt es direkt in der Einheit. Wer es schon kann, darf gleich rechnen oder zur Polarform wechseln. In der späteren Gleichungsaufgabe zählt auch die Begründung, warum alle Lösungen gefunden sind.
+**Zum Nachsehen.** In allen acht hessischen Kursansichten genügt beim Rätsel „Weiter“. Wer noch keine komplexe Zahl als Punkt darstellen kann, lernt es direkt in der Einheit. Wer es schon kann, darf gleich rechnen oder zur Polarform wechseln. In der späteren Gleichungsaufgabe zählt auch die Begründung, warum alle Lösungen gefunden sind. Mathegrundlagen aus dem Physikkurs führen nicht mehr dazu, dass die Einführung in die Oberstufenmathematik entfällt.
 
 **Prüfstand.** Die erste Probe setzte die Darstellung als Punkt voraus. Ohne dieses Vorwissen verlangte der Chat einen Wechsel des Lernbereichs. Seit der Korrektur bestehen alle 15 [automatisierten Tests zum Einstieg](https://github.com/enpasos/skillpilot/blob/6e951dd227af684c5c9e95d6ab7b3543304d3e7e/backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/HessianMathQ43OpeningIntegrationTest.java). In [24 von 350 Kurskombinationen](https://github.com/enpasos/skillpilot/blob/6e951dd227af684c5c9e95d6ab7b3543304d3e7e/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261212-complex-entry-v1/README.md) kommt der Einstieg hinzu und die Vorbereitung wechselt in dieselbe Einheit. Die Zahl der Rückgriffe bleibt bei 757 auf 35.777 Tafeln. Erprobung mit Lernenden, Integration und CI auf `main` stehen aus. Als Nächstes prüfen wir die selbstständige Anwendung am Ende der Einheit.
 
