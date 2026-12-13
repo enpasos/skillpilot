@@ -1,6 +1,6 @@
 # U4 quality card · Vector spaces, column space and nullspace
 
-> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+> Scoring update · 13 December 2026. A numerical nullspace calculation alone cannot earn the 2.5 points for a general subspace proof. Omitting that proof leaves at most 9.5 of 12 points, below the pass mark of 10. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
 
 | Question | State on 28 November 2026 |
 |---|---|

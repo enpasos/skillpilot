@@ -55,7 +55,7 @@ const roleCounts = (goals: LearningGoal[], ids: ReadonlySet<string>) => Object.f
   roles.map((kind) => [kind, goals.filter((goal) => ids.has(goal.id) && role(goal) === kind).length]),
 )
 
-function buildRequests(landscapes: SkillLandscape[]): Request[] {
+export function listRepositorySchoolOfferings(landscapes: SkillLandscape[]): Request[] {
   const overview = json('curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_OVERVIEW.de.json') as SkillLandscape
   const jurisdictions = sorted((overview.filters ?? []).map(({ id }) => id).filter((id) => /^DE-[A-Z]{2}$/u.test(id)))
   const requests: Request[] = []
@@ -111,7 +111,7 @@ function runNative(requests: Request[]): NativeResult[] {
 
 export function buildInventory() {
   const landscapes = subjectFiles.map((path) => json(path) as SkillLandscape)
-  const requests = buildRequests(landscapes)
+  const requests = listRepositorySchoolOfferings(landscapes)
   const results = runNative(requests)
   assert.deepEqual(sorted(results.map(({ key }) => key)), sorted(requests.map(({ key }) => key)))
   const resultByKey = new Map(results.map((result) => [result.key, result]))

@@ -2,7 +2,11 @@
 
 > Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
 
-## What the two current tasks establish · 12 December 2026
+## Current evidence · 13 December 2026
+
+The second task passes at 17/20. Its signal comparison and selection now carry 6 points in total. The left-inverse construction, right-inverse construction and application, and use of a pseudoinverse for rank-deficient matrices have separate omission trials. With all unrelated points awarded, the ceilings are respectively 16.5, 16.5 and 16. Earlier passes remain bound to the task edition used. [Current rubric review](reviews/assessment-omissions.md)
+
+## What the two tasks established · 12 December 2026
 
 | Understanding goal | Evidence required in U14 |
 |---|---|

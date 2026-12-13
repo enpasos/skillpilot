@@ -73,6 +73,14 @@ const sha256 = (value: string): string => (
   `sha256:${createHash('sha256').update(value).digest('hex')}`
 )
 
+/** The P gate accepts a completed AI candidate or an explicit human approval. */
+export function hasCompletedPositiveEvidenceReview(
+  record: Pick<PositiveGoalEvidenceReviewRecord, 'status' | 'reviewAuthority'>,
+): boolean {
+  return (record.status === 'needs_human_review' && record.reviewAuthority === 'ai_candidate')
+    || (record.status === 'approved' && record.reviewAuthority === 'human')
+}
+
 export function fingerprintGoalForPositiveEvidence(
   goal: LearningGoal,
   effectiveSemanticKind?: string,

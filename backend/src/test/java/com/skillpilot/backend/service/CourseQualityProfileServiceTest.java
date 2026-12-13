@@ -155,7 +155,7 @@ class CourseQualityProfileServiceTest {
                 .as("Reviewed course changed: independently review the changed materials/evidence before updating "
                         + "courseQualityProfile.contentSha256; measured live digest is %s", current)
                 .isEqualTo(current);
-        assertThat(actualService.project(actual).highestVerifiedLevel()).isEqualTo("M5");
+        assertThat(actualService.project(actual).highestVerifiedLevel()).isEqualTo("M6");
         assertThat(actualService.project(actual).levels().get(7).status()).isEqualTo("planned");
         var curricula = new CurriculaService(live, mock(MasteryRepository.class), mock(LearnerRepository.class),
                 mock(CurriculumChampionRepository.class), mock(GitHubStatsService.class), mock(LearnerService.class),
@@ -166,7 +166,8 @@ class CourseQualityProfileServiceTest {
                 .setMessageConverters(new MappingJackson2HttpMessageConverter(mapper)).build();
         mvc.perform(get("/api/ui/curricula"))
                 .andExpect(jsonPath("$.curricula[0].courseQualityProfile.bindingStatus").value("current"))
-                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.highestVerifiedLevel").value("M5"))
+                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.highestVerifiedLevel").value("M6"))
+                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[6].status").value("partial"))
                 .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[7].status").value("planned"))
                 .andExpect(jsonPath("$.curricula[0].title").value(actual.getTitle()))
                 .andExpect(jsonPath("$.curricula[0].titleEn").value(actual.getTitleEn()));

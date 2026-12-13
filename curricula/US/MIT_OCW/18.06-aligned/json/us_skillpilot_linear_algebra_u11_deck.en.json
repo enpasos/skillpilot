@@ -61,7 +61,7 @@
     },
     {
       "id": "a2b79042-a7e3-58d8-b1c6-22ecc985a35b",
-      "front": "Why does a Markov matrix $A$ have the eigenvalue $1$, and what is the steady state of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$?",
+      "front": "Why does a Markov matrix $A$ have eigenvalue $1$? Give sufficient conditions for $\\mathbf{u}_{k+1}=A\\mathbf{u}_k$ to converge to a steady state determined by the total population.",
       "back": "Its columns add up to $1$, so the rows of $A - I$ add up to the zero row and $A - I$ is singular. When $1$ is a simple eigenvalue, the other eigenvalues are smaller than $1$ in size and $A$ has $n$ independent eigenvectors, or when all entries are positive, $\\mathbf{u}_k$ approaches the eigenvector for $1$ scaled to the total of $\\mathbf{u}_0$.",
       "originGoalIds": [
         "570b3dce-c660-5ec6-8304-1440db235f70",
@@ -69,6 +69,17 @@
       ],
       "tags": [
         "goal:570b3dce-c660-5ec6-8304-1440db235f70",
+        "goal:f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ]
+    },
+    {
+      "id": "77738142-a362-584e-9fad-c487304ac465",
+      "front": "What makes a probability distribution $\\mathbf{p}$ stationary? What happens to $(1/2,1/2)$ and to $(1,0)$ when a Markov matrix swaps two states?",
+      "back": "A stationary distribution has nonnegative entries with sum $1$ and satisfies $A\\mathbf{p}=\\mathbf{p}$. The swap keeps $(1/2,1/2)$ fixed while $(1,0)$ switches at every step. A stationary distribution can therefore exist even when the chain does not converge from the chosen starting state.",
+      "originGoalIds": [
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ],
+      "tags": [
         "goal:f9aa65c8-7221-53d4-b9be-56419fe71eb1"
       ]
     }

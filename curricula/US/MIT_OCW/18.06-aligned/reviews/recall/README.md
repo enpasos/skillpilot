@@ -1,0 +1,41 @@
+# Recall decisions for Linear Algebra
+
+The 13 December 2026 review covers the German and English editions of the standalone course. All 114 understanding goals have an individual decision. For 105 goals a short rule, distinction or interpretation merits spaced recall. For nine goals a specific piece of independent work gives the practice needed. Each record names the released assessment that elicits the skill. The 19 deck pairs deliver 117 card identities. Six cards have two origin goals.
+
+[Goal-by-goal decisions, edition hashes and card IDs](decisions.json)
+
+## What changes during learning
+
+| Unit | Newly recalled decision | Where it is needed again |
+|---|---|---|
+| U2 | Check that the inner block boundaries line up before multiplying the block row by the block column. | Part I factorization and the even/odd FFT factorization |
+| U3 | After a late row swap determine the multipliers by eliminating the correctly ordered matrix PA. | Factorizations in which the first pivot succeeds but the next pivot vanishes |
+| U6 | Use the nonzero rows of the reduced form for a basis of the row space. Reversible row operations preserve this space. | Bases of the four subspaces, later also the right singular vectors |
+| U7 | Distinguish the projection coefficient from the projected vector and check the residual. | Subspace projection, Gram–Schmidt and complex orthogonal projection |
+| U11 | A normalized fixed vector defines a stationary distribution even if an initial state alternates between two states. | Distinguishing an equilibrium from a claim about all starting values |
+
+The U0 refresher checks the four signed-vector operations with a forward or reverse calculation. Five further goals use problems for retrieval. The two U1 goals translate equations into a geometric picture and matrix form. The U3 goal builds an elimination matrix and applies it. The U6 goal constructs a basis for a kernel, for which the U5 cards already retrieve the construction. The U7 goal tests all cross-pairs needed for two subspaces and justifies why the result extends to their spans. The ledger identifies the individual task for each decision.
+
+## Course visibility
+
+The 16 units U1–U15, counting U6b separately, and the three part reviews each own one memory goal. U0 and the course root have none. The catalog points those goals to one German and one English file. The course manifest, exact source filenames, unit ownership, card order, bilingual identity, reviewed bytes and origin tags are checked by the local verifier. The six cards with two origins combine the permutation expansion and cofactors in U9, the adjugate and Cramer's rule in U9, missing eigenvectors and diagonalization in U10, powers and sequences in U10, the eigenvalue 1 and Markov convergence in U11, and the Fourier matrix and FFT in U15. In each case the complete question can wait for both origins.
+
+The backend predicate requires all counted origins to be passed. The integration test configures this actual course, resolves both resources for every deck, and reads the learner-facing locks with no passed origin, all origins passed, and each individual origin missing in turn. This also covers both orders of learning a two-origin card. The source verifier checks bindings and content freshness. The backend test checks the actual learner projection.
+[Backend test](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1LinearAlgebraWalkthroughIntegrationTest.java) · [Card release predicate](../../../../../../backend/src/main/java/com/skillpilot/backend/service/srs/SrsCardRelease.java)
+
+## Earlier results
+
+Against the [previous catalog edition](https://github.com/enpasos/skillpilot/tree/604cefa02bc1e0968c5a91f3276dd3959053d558/curricula/US/MIT_OCW/18.06-aligned/json), every previous card and deck keeps its ID, all origin IDs and the relative order of the previous cards. Four decks append a new procedural or interpretation prompt. U11 appends the two-state counterexample with a separate ID. Its old card `a2b79042-a7e3-58d8-b1c6-22ecc985a35b` now explicitly asks for sufficient conditions for convergence, the performance its previous answer taught. The answer remains identical in both editions. A verified result on that card documents the old question and gives no credit on the new counterexample.
+
+The five new cards have no inherited scheduling or verification state. Previous card results keep their stored deck and card keys. A learner with all six earlier cards verified in an expanded deck starts with six of its seven current cards verified. The current deck-completion check requires all seven. The backend regression recreated this state for each of the five decks. Its six earlier verification and practice records and timestamps were identical before and after the curriculum read. No record existed for the seventh card before practice. Individual stored assessment records are separate from that check. [Card state storage](../../../../../../backend/src/main/java/com/skillpilot/backend/service/srs/SrsCardStateStore.java) · [Derived completion rule](../../../../../../backend/src/main/java/com/skillpilot/backend/service/srs/SrsCardSelection.java)
+
+## Reproduction
+
+Run these commands from the repository root with the repository's backend Java toolchain configured.
+
+```sh
+python3 curricula/US/MIT_OCW/18.06-aligned/reviews/recall/check.py
+(cd backend && ./gradlew test --tests '*ClaudeV1LinearAlgebraWalkthroughIntegrationTest.bothDeckEditionsReleaseEachCardOnlyAfterEveryOriginIsMastered' --tests '*ClaudeV1LinearAlgebraWalkthroughIntegrationTest.previousRecallAndPracticeSurviveTheFiveExtendedDecks')
+```
+
+The ledger binds the goal's two teaching texts, title, immediate prerequisites, owning unit and actual covering question in both languages. A changed teaching text, task or deck fails the source check until the decision is reviewed again. These checks cover what the course offers and when cards are released. Human retention of the material requires an observed learner trial.

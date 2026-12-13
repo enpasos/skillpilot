@@ -910,6 +910,16 @@ jobs:
         run: npm run test:learning-unit-contracts
       - name: Validate authored learning-unit contracts
         run: npm run validate:learning-units
+      - name: Verify the M8 pilot inventory and its assessment controls
+        run: |
+          npm run test:m8-pilot
+          npm run report:m8-pilot
+      - name: Upload the checked M8 pilot inventory
+        uses: actions/upload-artifact@v6
+        with:
+          name: m8-pilot-inventory
+          path: tmp/m8-pilot/inventory.json
+          if-no-files-found: error
       - name: Check pass marks of new and revised canonical assessments
         run: |
           python3 -B ../scripts/test_exam_pass_marks.py

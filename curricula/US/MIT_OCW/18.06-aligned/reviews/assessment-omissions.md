@@ -1,0 +1,88 @@
+# Assessment omissions · 13 December 2026
+
+The baseline for this desk review is commit 604cefa02b. The first review changed eight assessments. The subsequent U1 review changed the two closing assessments on pictures and elimination. The U2 review subsequently revised both assessments on products and inverses. The U3 review revised the LU paper again and the permutation paper for the first time. Across all four rounds the 36 assessment IDs, earlier criterion IDs, maxima, pass marks and allocation of the 114 ordinary goals are preserved. Each ordinary goal still occurs exactly once. The course has no R2 recognition contract for the ordinary goals. [Baseline edition](https://github.com/enpasos/skillpilot/commit/604cefa02b) · [Current bilingual course and rubrics](../json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json)
+
+## What happens to earlier passes
+
+All eight rubrics in the first round changed. Seven assessments kept their task and solution texts. The U15 complex assessment changed both. The two later U1 revisions also changed the task, solution and rubric. The earlier U1 assessment material is identical in commits 604cefa02b and 4c85c569b0. In U2 the products task changes its block matrix and the inverse task changes its rubric. The earlier editions for both are identical in 604cefa02b and 4b23f269ab. U3 has an additional intermediate LU edition and an earlier permutation paper. The fixture therefore covers 14 prior editions of 13 current assessments. A learner with two earlier LU receipts keeps both when a third is added. [U3 review](understanding/u3-synthesis.md) · [U2 review](understanding/u2-synthesis.md) [U1 review A](understanding/u1-review-a.md) · [U1 review B](understanding/u1-review-b.md)
+
+The regression seeds the earlier mastery and scored receipt of a synthetic learner for each of the 13 assessment IDs, including both earlier LU revisions on one learner account. Reading the current course keeps the stored score, pass mark, passing date and material fingerprint. A legacy mastery value alone supplies no scored receipt. A successful current grading can add a second receipt under the same goal ID. Repeated passes on one fingerprint retain the first passing score for that edition. The fixture stores the historical task revision, rubric revision and combined fingerprint calculated by the production implementation. [H2 regression for 14 earlier editions](../../../../../backend/src/test/java/com/skillpilot/backend/service/VerifiedExamPassIntegrationTest.java) · [Historical material triplets](../../../../../backend/src/test/resources/linear-algebra-assessment-editions.csv)
+
+The coach grading regression separately exercises rejection of a stale grading capability and an insufficient score. The stored earlier result continues to describe the edition taken. [Coach grading regression](../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsAssessmentRevisionIntegrationTest.java)
+
+## What changes at the pass boundary
+
+In these counterfactual submissions all unrelated work earns full marks. A missed performance earns zero. Separate items that the learner could still solve are credited. Partial credit remains available for visible mathematics, including follow-through, and a minor slip costs at most half a point once.
+
+| Submission | Earlier ceiling | Current ceiling | Pass mark |
+|---|---:|---:|---:|
+| U3 omits the diagonal split in $A=LDU$ | 15 | 12.5 | 13 |
+| U4 computes a specific nullspace but provides no general subspace argument | 11 | 9.5 | 10 |
+| U6b omits Euler’s relation, including the reverse question | 11 | 9.5 | 10 |
+| U10 omits the scalar shift of the eigenvalues and eigenvectors | 18 | 16.5 | 17 |
+| U10 knows the common-eigenvector case but cannot construct or explain a counterexample to the general sum rule | 18 | 16.5 | 17 |
+| U11 finds equilibrium without solving for the given initial distribution over time | 11 | 9.5 | 10 |
+| U14 omits both concrete coefficient-selection problems while answering the surrounding questions | 18 | 16.5 | 17 |
+| U14 omits concrete left inverses, or omits constructing and applying the right inverse | 18 in either case | 16.5 in either case | 17 |
+| U14 omits the construction and use of the pseudoinverses in the three explicit criteria `pinv-matrix`, `pinv-solve`, `pinv-diag` | 17 | 16 | 17 |
+| U15 omits all concrete unitary construction and inverse work, but supplies the eigenvalue argument | 19 | 13 | 17 |
+| U15 omits a unitary construction alone, or concrete use of a unitary inverse alone | At least 19 for either single omission | 16.5 in either case | 17 |
+| U15 quotes the Hermitian spectral results and applies them to $iB$ without either general proof for $K$ | 18 | 16.75 | 17 |
+| U15 states a Fourier inverse but does not apply its conjugated weights to the data | At least 19 | 16.5 | 17 |
+
+A second U3 trial gives the learner the diagonal split of the upper factor, with no construction or check of a lower factor. The split alone earns at most 1 of the 3.5 `lu-ldu` points. Even with all other available credit this yields at most 12/16. In U14 the 16.5 ceilings allow credit for explanations of the full-rank pseudoinverses. A rank argument alone earns no concrete left- or right-inverse construction credit. U15 accepts an independent reconstruction of the new column or a valid phase argument. Its off-diagonal entries differ, so simple entrywise conjugation fails as an inverse. [Worked U15 boundaries](../unit-15-quality.md#current-scoring-and-independent-work--13-december-2026)
+
+## One checked omission in every assessment
+
+The last column is the highest score when the named rubric entries are absent, followed by the required score. An asterisk denotes all entries with that prefix. This is a finite check of specified performances. The arithmetic alone cannot show how a coach would score every possible answer. In all 36 rubrics, full work with two independent minor slips is still above the pass mark.
+
+| Assessment | Omitted evidence | Rubric entries | Ceiling / required |
+|---|---|---|---:|
+| u0-check | Dot product in both directions | `coordinate-products` `dot-product-sum` `dot-product-unknown` | 9 / 10 |
+| u1 | Multiply a matrix and a vector | `product-*` | 12 / 13 |
+| u1-elimination | Back substitution | `substitution-*` | 11.5 / 12 |
+| u2-products | Block multiplication | `blocks-*` | 12 / 13 |
+| u2-inverses | Gauss–Jordan inversion | `gauss-jordan-*` | 10 / 12 |
+| u3-lu | Separate the pivot diagonal in LDU | `lu-ldu` | 12.5 / 13 |
+| u3-permutations | LU with row exchanges | `palu-*` | 12 / 13 |
+| u4-subspaces | Subspace intersection, union and construction | `subspace-*` | 10 / 12 |
+| u4-nullspace | General nullspace subspace proof | `nullspace-proof` | 9.5 / 10 |
+| u5-special-solutions | Construct special solutions | `special-*` | 10 / 12 |
+| u5-complete-solution | Describe the complete solution | `complete-*` | 6 / 11 |
+| u6-independence | Basis of the column space | `colbasis-*` | 15 / 17 |
+| u6-four-subspaces | Determine and interpret the left nullspace | `left-*` | 15 / 17 |
+| u6b-matrix-spaces | Rank-one matrices | `rank-*` | 8 / 10 |
+| u6b-graph | Use Euler’s count on a graph and in reverse | `tree-euler` | 9.5 / 10 |
+| Part 1-exam | Reconstruct a matrix from its solution set | `rebuild-*` | 14 / 17 |
+| u7-orthogonality | Determine orthogonal complements | `comp-*` | 15 / 17 |
+| u7-projections | Project onto a column space | `plane-*` | 15 / 17 |
+| u8-least-squares | Fit a straight line | `fit-*` | 12 / 14 |
+| u8-gram-schmidt | Orthonormalize independent columns | `gs-*` | 10 / 12 |
+| u9-properties | Leibniz formula | `big-*` | 15 / 17 |
+| u9-cofactors | Cramer’s rule | `cramer-*` | 15 / 17 |
+| u10-eigenvalues | Demonstrate failure of the general sum rule | `shift-pair` `shift-reason` | 16.5 / 17 |
+| u10-diagonalization | Diagonalize | `diag-*` | 15 / 17 |
+| Part 2-exam | Obtain a determinant recurrence and solve it | `rec-*` | 12 / 17 |
+| u11-differential-equations | Change a second-order equation to a system and solve | `ode-*` | 15 / 17 |
+| u11-markov | Obtain the trajectory for the initial distribution | `chain-uk` | 9.5 / 10 |
+| u12-symmetric | Use the signs of the pivots | `piv-*` | 10 / 12 |
+| u12-positive-definite | Axes and geometry from a quadratic form | `ell-*` | 13 / 17 |
+| u13-similar | Jordan form and comparisons | `jor-*` | 8 / 12 |
+| u13-svd | Full SVD and its subspaces | `fs-*` | 8 / 12 |
+| u14-transformations | Representation matrices and change of basis | `mat-*` | 9 / 17 |
+| u14-compression-pseudoinverse | Determine a left inverse | `pinv-left` `pinv-other` | 16.5 / 17 |
+| u15-complex | Complete a concrete unitary matrix | `un-backward` | 16.5 / 17 |
+| u15-fourier | Invert the Fourier transform on the data | `fm-coeff` | 16.5 / 17 |
+| Part 3-exam | Compare eigenvalues and singular values | `cmp-*` | 13 / 17 |
+
+## What an overall score leaves open
+
+The course rule permits omissions within a carrying performance. Examples matter when reporting a learner’s result.
+
+- In the revised first U1 assessment, omitting one entire product method and making no corresponding comparison earns at most 12.75/16, below the pass mark of 13. A correct comparison at a selected output entry is compatible with omissions elsewhere in the calculation. In the revised second assessment, reading off the bottom equation without substituting a value into any higher row earns at most 11.75/15, below 12. Giving only the correct count in either parameter case earns at most 11.75/15 even if the other work is complete. A passing total can still include an incomplete explanation of a particular picture in one parameter case. [Reviewed U1 performances and limits](understanding/u1-review-a.md)
+- In U2 a learner can omit the **row** of a product written as a linear combination of rows while supplying its column construction and all other products (`by-rows-combination`, 15/16). This pass supports matrix multiplication and gives no specific evidence of that row representation.
+- In U7 a learner may state the correct projection formula and use it to calculate and interpret the projection without deriving it (`pmat-derive`, 19/20). In U9 both planar area questions can be absent while the learner calculates volumes by the same determinant method (`vol-triangle`, `vol-backward`, 18/20). These scores distinguish the general technique from a particular derivation or dimension.
+- In U13 a learner can determine and compare Jordan forms but omit the explicit similarity matrix for the defective $2\times2$ example and its check (`jor-chain`, `jor-check`, 13/15). Evidence for constructing that change of basis comes from the actual response.
+- In U15 the score requires work on general Hermitian proofs. A learner can still omit either individual proof when the other is complete and all unrelated work is correct. The task description and the unit card direct the coach to the actual arguments before crediting both results.
+
+No learner answers were collected in this review. A human marking exercise would have to test agreement on partial credit and the workload of the longer synthesis tasks.

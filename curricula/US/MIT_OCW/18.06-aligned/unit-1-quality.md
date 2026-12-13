@@ -1,6 +1,9 @@
 # U1 quality card · Linear systems by geometry and elimination
 
-> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+The 13 December edition uses two different systems in the two closing tasks. Actual substitution, independent use of both product methods and the reasoning in the singular parameter cases have new scoring boundaries. Earlier scores belong to their original editions. [Current U1 review and pass limits](reviews/understanding/u1-synthesis.md)
+
+## Historical reviews
+
 
 | Question | State on 27 November 2026 |
 |---|---|
