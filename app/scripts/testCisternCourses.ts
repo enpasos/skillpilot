@@ -8,6 +8,7 @@ import { prepareLandscapeEntries, type LandscapeEntry } from '../src/hooks/useLa
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import type { CompositionView, CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 import { viewUnitPreparationPlacements } from '../src/utils/authoring/compositionViewLearningUnits'
+import { isUnitMaterialSource } from '../src/utils/unitLearningMaterial'
 import { deriveBoardOrder } from '../src/utils/boardOrder'
 import { applyCompositionViewProjection, applyPersonalCurriculumProjection } from '../src/utils/compositionViewRuntime'
 import type { ViewUnitProjection } from '../src/utils/compositionViewUnits'
@@ -155,6 +156,67 @@ function checkMap(math: SkillLandscape, view: CompositionView, graph: UnitGraph,
   for (const id of [taskId, ...prior]) assert(visibleGoalIds.has(id) && map.entries[id], view.viewId + ':' + id)
 }
 
+/** The teaching material is shared. Each course has its own exact section, including merged views. */
+function checkBavarianPractice(read: (path: string) => string, math: SkillLandscape, graph: UnitGraph) {
+  const materials = repositoryUnitMaterials()
+  const views: CompositionView[] = ['gk', 'lk', 'sekii-gk', 'sekii-lk', 'seki']
+    .map(name => JSON.parse(read(`${gym}/composition-views/mathematik/de-by-${name}.view.json`)))
+  const files: Record<string, string> = {}
+  for (const [goalId, source] of [[stocks[1], 'by-j12-balance'], [stocks[0], 'by-j13-stored-energy']]) {
+    const path = `${gym}/materials/mathematik/${source}.json`
+    const content = read(path)
+    files[path] = sha(content)
+    const matching = materials.filter(item => item.exercises.some(exercise => exercise.goalId === goalId))
+    assert.equal(matching.length, 1)
+    const [material] = matching
+    assert.deepEqual(material.exercises, JSON.parse(content).exercises)
+    assert.deepEqual(material.exercises.map(exercise => exercise.goalId), [goalId])
+    for (const language of ['de', 'en'] as const) {
+      const exercise = material.exercises[0][language]
+      const intro = material.intro[language]
+      assert([intro.question, intro.promise, exercise.prompt, exercise.hint, exercise.solution].every(s => s.trim()))
+      assert(exercise.evidenceCriteria?.length)
+    }
+    const bindings = { [material.unit.viewIds[0]]: material.unit.compositionNodeId, ...material.unit.additionalPlacements }
+    const find = (compositionViewId: string, compositionNodeId: string) => materials.filter(item =>
+      isUnitMaterialSource(item, { landscapeId: math.landscapeId, extendedData: { compositionViewId, compositionNodeId } }))
+    assert.equal(Object.keys(bindings).length, 6)
+    for (const [gk, lk] of [views.slice(0, 2), views.slice(2, 4)]) {
+      const parents = (nodes: CompositionViewNode[]): string[] => nodes.flatMap(node => {
+        if (node.kind !== 'structure') return []
+        const owns = node.children.some(child => child.kind === 'goalEntry'
+          && child.goalId === goalId && child.projectionRole !== 'prerequisiteOnly')
+        return [...(owns ? [node.id] : []), ...parents(node.children)]
+      })
+      for (const view of [gk, lk]) {
+        const node = bindings[view.viewId]
+        assert.deepEqual(parents(view.rootNodes), [node])
+        assert.deepEqual(find(view.viewId, node), [material])
+        assert.deepEqual(find(views[4].viewId, node), [])
+      }
+      const merged = 'merged:' + gk.viewId + '+' + lk.viewId
+      const node = bindings[merged]
+      assert.deepEqual(find(merged, node), [material])
+      assert.deepEqual(find('merged:' + lk.viewId + '+' + gk.viewId, node), [material])
+      assert.deepEqual(find(merged, bindings[gk.viewId]), [])
+      assert.deepEqual(find(gk.viewId, node), [])
+      assert.deepEqual(find(merged + '+foreign', node), [])
+    }
+  }
+  const projections = (selected: typeof materials) => {
+    const result = checkViewLearningUnits(views, new Map([[math.landscapeId, math]]), graph, undefined, { materials: selected })
+    assert.deepEqual(result.report.filter(f => f.level === 1), [])
+    assert.equal(result.configurations.length, 7)
+    return result.configurations.map(({ viewIds, projection }) => ({
+      viewIds, order: projection.targetOrder, units: projection.units.map(unit =>
+        [unit.id, unit.ownGoalIds, unit.preparationGoalIds, unit.closingTaskIds]),
+    }))
+  }
+  const prior = materials.filter(m => !m.exercises.some(exercise => stocks.includes(exercise.goalId)))
+  assert.deepEqual(projections(materials), projections(prior), 'Practice must preserve the course and its assessment order')
+  return files
+}
+
 export function checkCisternCourses(root: string, write = false) {
   const read = (file: string) => readFileSync(resolve(root, file), 'utf8')
   const math = JSON.parse(read(gym + '/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')) as SkillLandscape
@@ -200,10 +262,15 @@ export function checkCisternCourses(root: string, write = false) {
     checkMap(math, view, graph, order, prior)
     offers[name] = sha(raw[i])
   }
-  const base = `${proof}/applications/${taskId}`
-  const receipt = JSON.stringify({ review: sha(read(base + '.md')), goals, foreignGoals: {}, files, offers }, null, 2) + '\n'
-  if (write) writeFileSync(resolve(root, base + '.actual.json'), receipt)
-  else assert.equal(read(base + '.actual.json'), receipt, 'Stale cistern application evidence')
+  function checkReceipt(key: string, sources: Record<string, string>, selected: Record<string, string>) {
+    const base = `${proof}/applications/${key}`
+    const receipt = JSON.stringify({ review: sha(read(base + '.md')), goals, foreignGoals: {}, files: sources, offers: selected }, null, 2) + '\n'
+    if (write) writeFileSync(resolve(root, base + '.actual.json'), receipt)
+    else assert.equal(read(base + '.actual.json'), receipt, 'Stale cistern evidence for ' + key)
+  }
+  checkReceipt(taskId, files, offers)
+  checkReceipt('cistern_chat', { ...files, ...checkBavarianPractice(read, math, graph) },
+    Object.fromEntries(Object.entries(offers).filter(([name]) => name.startsWith('de-by-'))))
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

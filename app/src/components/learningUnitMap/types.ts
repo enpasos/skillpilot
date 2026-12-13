@@ -22,6 +22,7 @@ export interface MapPracticeMaterial {
     landscapeId: string
     compositionNodeId: string
     viewIds: string[]
+    additionalPlacements?: Readonly<Record<string, string>>
     flashcardGoalId?: string
     assessmentGoalId?: string
     /** The atomic orientation whose confirmed result opens regular study. */

@@ -367,6 +367,9 @@ def bound_units(files, objects):
         unit = (objects.json(files["curricula/" + name]) if "curricula/" + name in files else {}).get("unit") or {}
         for view_id in unit.get("viewIds") or []:
             bound[view_id].add(unit.get("compositionNodeId"))
+        for view_id, node in unit.get("additionalPlacements", {}).items():
+            if not view_id.startswith("merged:"):
+                bound[view_id].add(node)
     return bound
 
 

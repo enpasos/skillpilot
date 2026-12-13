@@ -1,5 +1,6 @@
 import './testHessePhysicsGuidedEntryMaterials'
 import { buildSortedChildrenMap } from '../src/utils/learnerNavigation/treeSiblingOrder'
+import { materialBindsUnit } from '../src/utils/taskUnitPlacement'
 import { isUnitMaterialSource, findUnitPracticeExercise } from '../src/utils/unitLearningMaterial'
 import assert from 'node:assert/strict'
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -51,6 +52,28 @@ try {
   assert.deepEqual(readUnitMapMaterials(tempCatalog)[0].individualAssessmentOffers, individualAssessmentOffers)
   await writeFile(path, JSON.stringify({ schemaVersion: 5, ...material }))
   assert.throws(() => readUnitMapMaterials(tempCatalog), /Unsupported unit learning material version/)
+
+  const gk = 'de-he-gym-sekii-physics-gk'
+  const lk = 'de-he-gym-sekii-physics-lk'
+  const merged = 'merged:' + gk + '+' + lk
+  const motion = 'physics-e1-motion'
+  await writeFile(path, JSON.stringify({ schemaVersion: 1, intro: material.intro, unit: {
+    landscapeId: physics, viewIds: [merged], compositionNodeId: motion, additionalPlacements: { [gk]: 'single', [lk]: 'single' },
+  } }))
+  const shared = readUnitMapMaterials(tempCatalog)
+  assert(materialBindsUnit(shared, physics, merged, motion))
+  assert(materialBindsUnit(shared, physics, 'merged:' + lk + '+' + gk, motion))
+  for (const id of [gk, lk]) assert(materialBindsUnit(shared, physics, id, 'single'))
+  assert(!materialBindsUnit(shared, physics, merged, 'single'), 'no implicit merge for explicitly placed material')
+  assert(!materialBindsUnit(shared, physics, gk, motion))
+
+  const original = new URL('../../curricula/DE/Gymnasium/materials/physics/he-e1-motion-practice.json', import.meta.url)
+  await writeFile(join(tempCatalog, 'motion.json'), await readFile(original))
+  const files = ['motion.json', 'intro.json']
+  for (const order of [files, [...files].reverse()]) {
+    await writeFile(join(tempCatalog, 'unit-learning-materials.json'), JSON.stringify({ schemaVersion: 1, materials: order }))
+    assert.throws(() => readUnitMapMaterials(tempCatalog), /Overlapping merged material.*physics-e1-motion/)
+  }
 } finally {
   await rm(tempCatalog, { recursive: true, force: true })
 }

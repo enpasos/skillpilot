@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "unit": {
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "compositionNodeId": "gk-sek-ii-q1-weitere-kompetenzen-sekii-j12-subject-content-809ef78a-f282-5593-89be-0f2cb95570ac",
+    "viewIds": [
+      "de-by-gym-math-gk"
+    ],
+    "additionalPlacements": {
+      "de-by-gym-math-lk": "lk-sek-ii-q1-weitere-kompetenzen-sekii-j12-subject-content-809ef78a-f282-5593-89be-0f2cb95570ac",
+      "merged:de-by-gym-math-gk+de-by-gym-math-lk": "gk-lk-sek-ii-q1-weitere-kompetenzen-sekii-j12-subject-content-809ef78a-f282-5593-89be-0f2cb95570ac",
+      "de-by-gym-sekii-math-gk": "gk-sek-ii-only-q1-weitere-kompetenzen-sekii-j12-subject-content-809ef78a-f282-5593-89be-0f2cb95570ac",
+      "de-by-gym-sekii-math-lk": "lk-sek-ii-only-q1-weitere-kompetenzen-sekii-j12-subject-content-809ef78a-f282-5593-89be-0f2cb95570ac",
+      "merged:de-by-gym-sekii-math-gk+de-by-gym-sekii-math-lk": "gk-lk-sek-ii-only-q1-weitere-kompetenzen-sekii-j12-subject-content-809ef78a-f282-5593-89be-0f2cb95570ac"
+    }
+  },
+  "intro": {
+    "de": {
+      "question": "Ein Mehlsilo wird gleichzeitig befüllt und geleert. Nach vier Minuten zeigt die Waage wieder denselben Wert. Muss dann zu jedem Zeitpunkt genauso viel Mehl hineingeflossen sein wie heraus?",
+      "promise": "Du kannst bestimmte Integrale als Flächen mit Vorzeichen deuten. Jetzt lernst du, aus zwei Raten die Änderung des Vorrats zu bestimmen und mit dem Anfangswert den Endbestand zu berechnen. Später untersuchst du damit, ob ein Speicher auch zwischendurch ausreicht."
+    },
+    "en": {
+      "question": "Flour flows into a silo while a packing line draws flour out. After four minutes the scale is back to its starting reading. Must the two flow rates have been equal throughout?",
+      "promise": "You already know how to interpret a definite integral as signed area. Now you’ll use two rates to find the change in the amount stored and use the starting amount to find what’s left. Later you’ll check whether a storage limit holds between readings."
+    }
+  },
+  "exercises": [
+    {
+      "goalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+      "de": {
+        "title": "Was verrät die Waage?",
+        "prompt": "Zu Beginn sind 12 kg Mehl im Silo. In den nächsten fünf Minuten fließt Mehl mit der Rate $z(t)=7-t$ hinein. Die Abfüllanlage entnimmt es mit der Rate $a(t)=3+t$. Beide Raten sind in kg/min angegeben, $t$ in Minuten. Sonst gelangt kein Mehl ins Silo oder heraus.\n\nWie schnell und in welche Richtung ändert sich der Vorrat bei $t=1$ und bei $t=3$? Prüfe mit bestimmten Integralen, ob die Waage nach vier Minuten tatsächlich wieder 12 kg zeigt. Erkläre, was in der Zwischenzeit passiert ist. Wie groß sind nach fünf Minuten die Änderung seit Beginn und der Vorrat?",
+        "hint": "Betrachte zuerst eine Minute, in der mehr abgefüllt als eingefüllt wird. Welches Vorzeichen muss die Änderungsrate des Vorrats dann haben? Welche Einheit hat die Fläche unter ihrem Graphen?",
+        "solution": "Der Zufluss erhöht den Vorrat, die Entnahme senkt ihn. Daher gilt $r(t)=z(t)-a(t)=4-2t$. Bei $t=1$ nimmt der Vorrat mit 2 kg/min zu, bei $t=3$ mit 2 kg/min ab. Bis Minute 2 überwiegt der Zufluss, danach die Entnahme.\n\nDie Änderung in kg beträgt $\\Delta M(t)=\\int_0^t(4-2u)\\,\\mathrm{d}u=4t-t^2$. In den ersten zwei Minuten kommen insgesamt 4 kg hinzu, in den nächsten zwei gehen 4 kg verloren. Nach vier Minuten ist die Bilanz null und die Waage zeigt wieder 12 kg. Die Raten waren nur bei $t=2$ gleich.\n\nNach fünf Minuten ist $\\Delta M(5)=-5$ kg. Im Silo liegen noch $12-5=7$ kg. Wer beide Raten getrennt integriert, erhält für die fünf Minuten 22,5 kg Zufluss und 27,5 kg Entnahme und damit dieselbe Bilanz.",
+        "evidenceCriteria": [
+          "Die Person begründet die Richtung der Änderung mit beiden Raten und unterscheidet kg/min von kg.",
+          "Sie erklärt die gleiche Anzeige nach vier Minuten durch den Ausgleich positiver und negativer Beiträge.",
+          "Sie berechnet mit bestimmten Integralen die Änderung und bezieht den Anfangsbestand genau einmal ein."
+        ]
+      },
+      "en": {
+        "title": "What does the scale tell you?",
+        "prompt": "A silo holds 12 kg of flour at the start. Over the next five minutes flour flows in at a rate of $z(t)=7-t$ and the packing line draws flour out at a rate of $a(t)=3+t$. Both rates are in kg/min and $t$ is in minutes. No other flour enters or leaves the silo.\n\nAt $t=1$ and $t=3$, is the amount of flour rising or falling, and how fast? Use definite integrals to check whether the scale really reads 12 kg again after four minutes. Explain what happened in between. After five minutes, how much has the amount changed since the start, and how much is left?",
+        "hint": "Think of a minute when the packing line takes out more flour than comes in. What sign should the rate of change have? What units does the area under its graph have?",
+        "solution": "Flour entering the silo adds to the amount stored. Packing removes flour, so $r(t)=z(t)-a(t)=4-2t$. At $t=1$ the amount rises at 2 kg/min. At $t=3$ it falls at 2 kg/min. More flour enters than leaves until minute 2, then the balance reverses.\n\nThe change in kilograms is $\\Delta M(t)=\\int_0^t(4-2u)\\,\\mathrm{d}u=4t-t^2$. The silo gains 4 kg in the first two minutes and loses 4 kg in the next two. After four minutes the net change is zero and the scale reads 12 kg again. The rates were equal only at $t=2$.\n\nAfter five minutes $\\Delta M(5)=-5$ kg. The silo holds $12-5=7$ kg. Integrating the rates separately gives 22.5 kg entering and 27.5 kg leaving over the five minutes, with the same net change.",
+        "evidenceCriteria": [
+          "The learner uses both rates to explain the direction of change and distinguishes kg/min from kg.",
+          "They explain the equal readings four minutes apart by showing how positive and negative contributions cancel.",
+          "They use definite integrals to find the change and include the starting amount exactly once."
+        ]
+      }
+    }
+  ]
+}

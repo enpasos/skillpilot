@@ -42,10 +42,22 @@
       "additionalProperties": false,
       "required": ["landscapeId", "compositionNodeId", "viewIds"],
       "dependentRequired": { "sectionAssessmentPolicy": ["assessmentContract"] },
+      "if": { "required": ["additionalPlacements"] },
+      "then": {
+        "maxProperties": 4,
+        "properties": { "viewIds": { "maxItems": 1 } }
+      },
       "properties": {
         "landscapeId": { "$ref": "#/$defs/text" },
         "compositionNodeId": { "$ref": "#/$defs/text" },
         "viewIds": { "$ref": "#/$defs/nonemptyIds" },
+        "additionalPlacements": {
+          "description": "Additional view ID to exact section ID for plain v1 study material. A merged pair uses merged: followed by its two distinct, sorted, individually bound source view IDs joined by +.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^(?:[^+:\\s]+|merged:[^+:\\s]+\\+[^+:\\s]+)$" },
+          "additionalProperties": { "$ref": "#/$defs/text" }
+        },
         "flashcardGoalId": { "$ref": "#/$defs/text" },
         "assessmentGoalId": { "$ref": "#/$defs/text" },
         "assessmentContract": { "$ref": "#/$defs/assessmentContract" },
