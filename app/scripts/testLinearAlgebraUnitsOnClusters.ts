@@ -243,6 +243,14 @@ for (const trial of omissionTrials) {
 
 const compression = goal('u14-signal-compression')
 const fourierSeries = goal('u15-fourier-series').id
+assert.deepEqual(new Set(goal('u11-solve-system').requires),
+  new Set([goal('u11-exponential').id, goal('u10-diagonalization').id]),
+  'continuous initial-value problems use scalar differentiation and an eigenbasis')
+assert.deepEqual(new Set(goal('u11-markov-steady-state').requires),
+  new Set([goal('u11-markov-matrices').id, goal('u10-difference-equations').id]),
+  'Markov trajectories retain the discrete initial-value method')
+assert.ok(goal('part-3-long-run').requires?.includes(goal('u10-powers').id),
+  'the integrated long-run comparison uses discrete matrix powers')
 assert.deepEqual(goal('u15-fourier-matrix').requires, [goal('u15-complex-vectors').id],
   'the discrete Fourier matrix can be learned before continuous Fourier projection')
 assert.deepEqual(new Set(goal('u15-closing-task-fourier').requires),

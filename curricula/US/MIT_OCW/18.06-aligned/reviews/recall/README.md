@@ -12,6 +12,8 @@ The six U9 cards retain their original identities. The pivot card now states how
 
 The U10 trace card counts roots with algebraic multiplicity. The diagonalization card specifies the real field and matches each eigenvalue to its column. Six card identities and their scheduling state survive the revised bilingual decks. [U10 retrieval and stored-state checks](../understanding/u10-review-a.md)
 
+The U11 Markov prompt distinguishes the normalized stationary distribution from the stationary expected counts for a given total. Its identity and both origins are preserved. The seven U11 cards retain their previous verified results and schedules. The two Part III stability cards still require the discrete matrix-power calculation at its first independent use. [U11 recall and prerequisites](../understanding/u11-review-a.md)
+
 ## What changes during learning
 
 | Unit | Newly recalled decision | Where it is needed again |
