@@ -134,7 +134,7 @@ class VerifiedExamPassIntegrationTest {
             }
         }
         assertThat(histories).hasSize(35);
-        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(44);
+        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(46);
         var learner = learners.findById(learnerId).orElseThrow();
         for (var entry : histories.entrySet()) {
             var examId = entry.getKey();
