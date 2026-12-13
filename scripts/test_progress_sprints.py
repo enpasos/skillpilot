@@ -111,6 +111,19 @@ class WeeklySprints(unittest.TestCase):
         with self.assertRaises(ValueError):
             sprints({"sprints": [first, dict(second, confirmed="2026-12-14")]}, log, at(14))
 
+    def test_two_handoffs_on_one_day_keep_each_result_and_the_new_baseline(self):
+        first = dict(KICKOFF, end="2026-12-13", goals=[dict(GOAL, target=3)])
+        second = dict(SPRINT, goals=[dict(GOAL, target=6)])
+        third = dict(SPRINT, start="2026-12-21", end="2026-12-27")
+        log = [state(at(11), 0), state(at(13, 9), 3), state(at(13, 12), 6), state(at(13, 15), 7)]
+        report = sprints({"sprints": [first, second, third]}, log, at(13, 16))
+        active = report["current"]
+        self.assertEqual((active["start"], active["end"]), ("2026-12-13", "2026-12-27"))
+        self.assertEqual((active["goals"][0]["start"], active["goals"][0]["current"]), (6, 7))
+        self.assertEqual([s["goals"][0]["current"] for s in report["review"][:2]], [6, 3])
+        self.assertEqual([len(s["deliveries"]) for s in [active, *report["review"][:2]]], [1, 1, 1])
+        self.assertIn("Rückblick 13. Dezember 2026 · 1 von 1 Ziel erreicht", sunday_report(report))
+
     def test_completed_start_and_withdrawal_need_no_new_commit(self):
         second = dict(SPRINT, start="2026-12-21", end="2026-12-27", confirmed="2026-12-14")
         log = [state(at(13), 10)]

@@ -494,6 +494,8 @@ def sunday_report(schedule, learning_goals=None):
     """Render the Sunday snapshot, including the week before the first approved sprint."""
     def period(item):
         first, last = (date.fromisoformat(item[key]) for key in ("start", "end"))
+        if first == last:
+            return f"{first.day}. {MONTHS[first.month - 1]} {first.year}"
         if first.month == last.month:
             return f"{first.day}. bis {last.day}. {MONTHS[last.month - 1]} {last.year}"
         return f"{first:%d.%m.%Y} bis {last:%d.%m.%Y}"

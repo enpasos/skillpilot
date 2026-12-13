@@ -55,7 +55,18 @@ APPLICATIONS = (
 )
 
 
-# Bind the two positive reviews to the exact task, handout and independent
+# A reviewed end-to-end route is independent of the earlier application review.
+# Each route uses the existing course receipt format and its own review. For
+# these reviews the binding includes the measured profiles as well as the inputs.
+ROUTES = (
+    ("2.1", "early_motion", "physik", "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+     "Frühe Bewegungsmessung", (("Sachsen · Klasse 6", "de-sn-seki"), ("Saarland · Klasse 7", "de-sl-seki"))),
+    ("2.2", "cistern_chat", "mathematik", "9cad015d-6dad-5658-bf0e-84529d49dab4",
+     "Zisterne im Coach-Chat", (("Grundkurs", "de-by-sekii-gk"), ("Leistungskurs", "de-by-sekii-lk"))),
+)
+
+
+# Bind the positive reviews to the exact task, handout and independent
 # evidence. The course tests can regenerate placement receipts, not an approval.
 REVIEWED_APPLICATIONS = {
     "092df3f3-a556-547b-a9cc-3c50e9bbedc2": "f916b2bdbe59f9866ce1fab7b4f31073b9ff085d9f31fe9bc586bda35a2689a5",
@@ -88,9 +99,11 @@ def covers_path(task_id, catalogs, bindings):
     return True
 
 
-def application_cases(read, subject, task_id):
+def application_cases(read, subject, task_id, *, route=None, profiles=()):
     """Match the course test's inputs to this revision. Do not infer a projected role from a raw goal entry."""
-    path = f"{UNITS}/applications/{task_id}.actual.json"
+    key = route or task_id
+    base = f"{UNITS}/applications/{key}"
+    path = base + ".actual.json"
     receipt = json.loads(read(path) or b"{}")
     offers = receipt.get("offers", {})
     valid = False
@@ -119,13 +132,14 @@ def application_cases(read, subject, task_id):
         if subject == "physik":
             catalogs["mathematik"] = catalog("mathematik")
             bindings["mathematik"] = other.get("mathematik", {})
-        review = read(f"{UNITS}/applications/{task_id}.md")
+        review = read(base + ".md")
         valid = (exam.get("reviewStatus") == "released" and bool(task.get("requires"))
                  and bool(points) and sum(points) == score.get("maxPoints")
                  and sum(points) - min(points) < score.get("passingPoints", 0) <= sum(points)
                  and bool(review) and receipt.get("review") == hashlib.sha256(review).hexdigest()
                  and exam.get("sourceArtifactPath") in files
-                 and REVIEWED_APPLICATIONS.get(task_id) == review_digest(exam_digest(task), receipt["review"], files)
+                 and REVIEWED_APPLICATIONS.get(key) == review_digest(
+                     exam_digest(task), receipt["review"], receipt if route else files)
                  and all(current_source(source, digest) for source, digest in files.items())
                  and set(other) == set(catalogs) - {subject}
                  and covers_path(task_id, catalogs, bindings))
@@ -133,9 +147,13 @@ def application_cases(read, subject, task_id):
     def checked(view):
         return current_source(f"{GYM}/composition-views/{subject}/{view}.view.json", offers.get(view))
 
+    if route:
+        for label, view in profiles:
+            yield label, valid and checked(view), base + ".md"
+        return
     for land, label in (("he", "Hessen"), ("by", "Bayern"), ("be", "Berlin")):
         courses = ("seki",) if subject == "physik" and land == "by" else ("sekii-gk", "sekii-lk")
-        yield label, valid and all(checked(f"de-{land}-{course}") for course in courses), f"{UNITS}/applications/{task_id}.md"
+        yield label, valid and all(checked(f"de-{land}-{course}") for course in courses), base + ".md"
 
 
 def evidence(read):
@@ -174,7 +192,9 @@ def evidence(read):
     return [("1.2.Q4", "complex_entry", "Kursansichten mit Einstieg", entries),
             ("2.1", "physics_reasoning", "Aufgaben mit erforderlicher Begründung", tasks),
             *((node, kind, "Länder mit geprüftem Lernweg und Bewertung", list(application_cases(read, subject, task)))
-              for node, kind, subject, task in APPLICATIONS)]
+              for node, kind, subject, task in APPLICATIONS),
+            *((node, kind, label, list(application_cases(read, subject, task, route=kind, profiles=profiles)))
+              for node, kind, subject, task, label, profiles in ROUTES)]
 
 
 def attach_checks(history, objects):
