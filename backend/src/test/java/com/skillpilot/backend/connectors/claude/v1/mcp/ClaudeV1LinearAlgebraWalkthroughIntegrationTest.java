@@ -10,6 +10,7 @@ import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
 import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.completion.CompletionReviewBindings;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
 import com.skillpilot.backend.landscape.LandscapeService;
@@ -28,7 +29,10 @@ import io.modelcontextprotocol.spec.McpSchema;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
 import java.time.Instant;
+import java.util.HexFormat;
+import java.util.TreeMap;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -184,6 +188,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         Set<String> learned = new LinkedHashSet<>();
         Set<String> recalled = new HashSet<>();
         Set<String> practiced = new HashSet<>();
+        var observedExams = new LinkedHashMap<String, Map<String, Object>>();
         int examCount = 0;
         int openings = 0;
         JsonNode state = context();
@@ -208,7 +213,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             if ("orientation".equals(goal.getSemanticKind())) ++openings;
             if (goal.getExamData() != null) {
                 ++examCount;
-                pauseEvaluateAndRetry(state, goal);
+                observedExams.put(id, pauseEvaluateAndRetry(state, goal));
             } else {
                 var saved = read(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(state, Map.of("goalId", id)));
                 assertThat(saved.path("savedGoalId").asText()).isEqualTo(id);
@@ -221,6 +226,35 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         assertThat(recalled).hasSize(117);
         assertThat(state.path("levelCompletion").path("complete").asBoolean()).as("whole course completion").isTrue();
         assertThat(state.path("progress").path("masteredGoals").asInt()).isEqualTo(190);
+        String destination = System.getenv("SKILLPILOT_M8_WALKTHROUGH_OUTPUT");
+        if (destination != null && !destination.isBlank()) {
+            var files = new TreeMap<String, String>();
+            try (var paths = Files.walk(edition)) {
+                for (Path file : paths.filter(Files::isRegularFile).toList()) {
+                    String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
+                    files.put(edition.relativize(file).toString().replace('\\', '/'), digest);
+                }
+            }
+            Path directory = Files.createDirectories(Path.of(destination));
+            var goalBindings = new TreeMap<String, String>();
+            Path snapshot = edition.resolve("json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json");
+            for (var goal : mapper.readTree(snapshot.toFile()).path("goals")) {
+                goalBindings.put(goal.path("id").asText(), CompletionReviewBindings.canonicalHash(goal, mapper));
+            }
+            var evidence = new LinkedHashMap<String, Object>();
+            evidence.put("schemaVersion", 1);
+            evidence.put("autoPilot", autoPilot);
+            evidence.put("completedAt", Instant.now().toString());
+            evidence.put("sourceFiles", files);
+            evidence.put("goalBindings", goalBindings);
+            evidence.put("goalOrder", learned);
+            evidence.put("assessments", observedExams);
+            evidence.put("practicedCards", practiced.stream().sorted().toList());
+            evidence.put("verifiedCards", recalled.stream().sorted().toList());
+            evidence.put("masteredGoals", state.path("progress").path("masteredGoals").asInt());
+            evidence.put("courseComplete", state.path("levelCompletion").path("complete").asBoolean());
+            mapper.writerWithDefaultPrettyPrinter().writeValue(directory.resolve(autoPilot ? "autopilot.json" : "manual.json").toFile(), evidence);
+        }
     }
 
     private boolean takeOfferedCardStep(JsonNode state, Set<String> practiced, Set<String> recalled) throws Exception {
@@ -265,7 +299,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         return activated;
     }
 
-    private void pauseEvaluateAndRetry(JsonNode state, LearningGoal goal) throws Exception {
+    private Map<String, Object> pauseEvaluateAndRetry(JsonNode state, LearningGoal goal) throws Exception {
         String id = goal.getId();
         var exam = state.path("activeGoal").path("examData");
         assertThat(exam.path("task").asText())
@@ -286,7 +320,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         var submission = new LinkedHashMap<String, Object>();
         submission.put("goalId", id);
         submission.put("evaluationCapability", evaluation.path("evaluationCapability").asText());
-        submission.put("earnedPoints", incompleteSubmissionScore(goal, scores));
+        double incompleteScore = incompleteSubmissionScore(goal, scores);
+        submission.put("earnedPoints", incompleteScore);
         // A failed attempt receives conversational feedback without a write. This negative probe
         // separately verifies that an accidental below-threshold write cannot create a pass.
         var rejection = call(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(state, submission));
@@ -294,7 +329,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         assertThat(((McpSchema.TextContent) rejection.content().getFirst()).text())
                 .contains("not been passed", "same exam goal remains active");
         assertThat(passes.findForGoal(learner.getSkillpilotId(), id)).isEmpty();
-        assertThat(context().path("activeGoal").path("id").asText()).isEqualTo(id);
+        String retryGoal = context().path("activeGoal").path("id").asText();
+        assertThat(retryGoal).isEqualTo(id);
         submission.put("earnedPoints", scores.path("passingPoints").asDouble());
         var saved = read(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(state, submission));
         assertThat(saved.path("savedGoalId").asText()).isEqualTo(id);
@@ -302,6 +338,12 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             assertThat(pass.earnedPoints()).isEqualTo(pass.passingPoints());
             assertThat(pass.fingerprint()).isNotBlank();
         });
+        var pass = passes.findForGoal(learner.getSkillpilotId(), id).getFirst();
+        return Map.of("resumedGoalId", state.path("activeGoal").path("id").asText(),
+                "incompleteScore", incompleteScore, "retryGoalId", retryGoal,
+                "feedbackGuidanceReturned", evaluation.path("instruction").asText().contains("begründe jeden Abzug konkret"),
+                "savedGoalId", saved.path("savedGoalId").asText(), "earnedPoints", pass.earnedPoints(),
+                "passingPoints", pass.passingPoints(), "fingerprint", pass.fingerprint());
     }
 
     /** Score concrete response states against the released step IDs, independently of the threshold. */
@@ -313,6 +355,22 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 // The first three tasks are completely correct. The learner leaves the dot product blank.
                 missing = Set.of("coordinate-products", "dot-product-sum", "dot-product-unknown");
                 expected = 9;
+            }
+            case "linear-algebra-u1-closing-task" -> {
+                missing = Set.of("product-row-setup", "product-column-setup", "product-row-values", "product-column-values", "product-method-check");
+                expected = 12;
+            }
+            case "linear-algebra-u1-closing-task-elimination" -> {
+                missing = Set.of("classification-inconsistent");
+                expected = 11.5;
+            }
+            case "linear-algebra-u2-closing-task-products" -> {
+                missing = Set.of("blocks-cut", "blocks-square", "blocks-values", "blocks-backward");
+                expected = 12;
+            }
+            case "linear-algebra-u2-closing-task-inverses" -> {
+                missing = Set.of("gauss-jordan-start", "gauss-jordan-down", "gauss-jordan-up", "gauss-jordan-result", "gauss-jordan-check");
+                expected = 10;
             }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
                 // Both pseudoinverses and their applications are correct; the signal was never reconstructed.

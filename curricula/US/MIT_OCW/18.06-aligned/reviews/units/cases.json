@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cases": [
+    {
+      "unitId": "0910a75b-c873-5463-9b31-4c2a291b3dba",
+      "contextSha256": "sha256:8d02632e00dcc45cf546cda15142af0c3d1cbcd2e2abec3e21334cf5dc4bec4c",
+      "readings": {
+        "readerA": {
+          "file": "u0-review-a.md",
+          "sha256": "sha256:875f30bcb9bda0956e8a7661c0b1ecc51cb54b06fc216c454b5913cca16a8cf2"
+        },
+        "readerB": {
+          "file": "u0-review-b.md",
+          "sha256": "sha256:1a1d97d9e5c2b026de314a15597e488ddb3ee47f90279795f7654a530ee09602"
+        },
+        "synthesis": {
+          "file": "u0-synthesis.md",
+          "sha256": "sha256:b4895bfacfcd957de93b415641683c03a82559349e35b3c2eba3905d0fb55588"
+        },
+        "visuals": {
+          "file": "u0-visuals.md",
+          "sha256": "sha256:033e45183a2c5537812f9d0eef6d84f0c85eb9887372ed691203e2950e81a93e"
+        },
+        "profiles": {
+          "file": "u0.jsonl",
+          "sha256": "sha256:64385c5888bf7d1b39c9393ce6f096419c32196ea61cede5106242d065528954"
+        }
+      },
+      "entryAndOutcome": "Learners enter with signed-number arithmetic and a one-unknown equation. After reading axis order, they can determine a displacement, combine vectors and calculate a dot product. The refresher prepares the two pictures and multiplication in U1.",
+      "coreAndExtensions": "One refresher and an optional self-test. Mastery of a later U1 entry does not require passing the self-test.",
+      "actions": [
+        {
+          "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
+          "action": "Locate a component on its named axis and rebuild a point from the signed readings.",
+          "firstUse": {}
+        },
+        {
+          "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
+          "action": "Subtract endpoints in order and recover a missing starting point.",
+          "firstUse": {
+            "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Keep the same axis in each component and maintain its sign."
+          }
+        },
+        {
+          "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
+          "action": "Weight and combine corresponding components, including reverse determination of a weight.",
+          "firstUse": {
+            "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Pair like axes in a scaled sum."
+          }
+        },
+        {
+          "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
+          "action": "Multiply pairs of like components, sum the scalar contributions and solve for an unknown component.",
+          "firstUse": {
+            "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Identify corresponding positions in the two ordered lists."
+          }
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+          "omissions": [
+            {
+              "performance": "reading and ordering coordinates",
+              "withheldSteps": [
+                "plane-components",
+                "space-components",
+                "component-order"
+              ],
+              "ceiling": 9,
+              "requiredToPass": true,
+              "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71"
+            },
+            {
+              "performance": "directed displacement",
+              "withheldSteps": [
+                "displacement-forward",
+                "displacement-reverse",
+                "displacement-start"
+              ],
+              "ceiling": 9,
+              "requiredToPass": true,
+              "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2"
+            },
+            {
+              "performance": "linear combination",
+              "withheldSteps": [
+                "scale-vectors",
+                "subtract-vectors",
+                "combination-weight"
+              ],
+              "ceiling": 9,
+              "requiredToPass": true,
+              "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf"
+            },
+            {
+              "performance": "dot product",
+              "withheldSteps": [
+                "coordinate-products",
+                "dot-product-sum",
+                "dot-product-unknown"
+              ],
+              "ceiling": 9,
+              "requiredToPass": true,
+              "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51"
+            }
+          ],
+          "validAlternative": "Adding (−5,2,−1) to (4,1,0) gives the same start (−1,3,−1).",
+          "minorError": "Writes the three correct dot products 2, −3, −10, then adds them as −10. The incorrect addition costs at most 0.5 once.",
+          "firstUse": {
+            "9e3c9b4b-15fc-5f23-a093-99740da70dc2": "Recover a starting point or directed difference.",
+            "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Scale and add to obtain or recover the requested weight.",
+            "1cec0d1b-48a9-5b39-ad06-698217acab51": "Pair components, add the scalar products and recover an unknown entry."
+          },
+          "alternativeCriteria": [
+            "displacement-start"
+          ],
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ]
+    },
+    {
+      "unitId": "7306eed2-7efa-5f27-a91f-af2443aa26ca",
+      "contextSha256": "sha256:d9bcee524a17ad7f741dd8bf55226ea2893d13c26b3ba1ed331220dd942a7387",
+      "readings": {
+        "readerA": {
+          "file": "u1-review-a.md",
+          "sha256": "sha256:9278d5ea8f9cc697389af3d369b37b5ced033acc2482e201ffbeb0e7385a1d8c"
+        },
+        "readerB": {
+          "file": "u1-review-b.md",
+          "sha256": "sha256:ddee62aa81ce0884575ac11e4af81ed3cb7533bca4337cba03eb6392fad3c62d"
+        },
+        "synthesis": {
+          "file": "u1-synthesis.md",
+          "sha256": "sha256:33455be8e4c5530b5206e2d051913300189811656fd17c8b467a1639725ceb3d"
+        },
+        "visuals": {
+          "file": "u1-visuals.md",
+          "sha256": "sha256:26cc302da848b83f5ae62ad858db1bd58bb5c3faae4b34ab7c2d3b0cbfafc24a"
+        },
+        "profiles": {
+          "file": "u1.jsonl",
+          "sha256": "sha256:066fab1c3ea8039a7c5fcbd76d76b86e51ced6046556dd3dc669ba445cb5ffa9"
+        }
+      },
+      "entryAndOutcome": "Read two equations as geometry before choosing a computation. Signed arithmetic and U0 vector operations support the pictures; a triangular system is independently accessible with school algebra.",
+      "coreAndExtensions": "One core, two separate assessments and a recall deck. Prior study of the whole U0 unit or passing its test is unnecessary.",
+      "actions": [
+        {
+          "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
+          "action": "Construct another line through a given point and test common membership.",
+          "firstUse": {
+            "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Read the candidate in the fixed horizontal/vertical axis order."
+          }
+        },
+        {
+          "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
+          "action": "Write A, the unknowns and the right side for a fixed equation and variable order.",
+          "firstUse": {
+            "b8e742fe-ead8-519e-aa79-847b9fae6c71": "Use ordered components for the unknown and right-side vectors."
+          }
+        },
+        {
+          "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
+          "action": "Read a solution as weights that actually reach the target in the other coordinate space.",
+          "firstUse": {
+            "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Identify each matrix column.",
+            "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Weight and add the columns.",
+            "52d2d088-ed2e-5908-9864-e257918a6c49": "Contrast the meaning of the point in the two spaces."
+          }
+        },
+        {
+          "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
+          "action": "Calculate the same rectangular product by row products and column weights.",
+          "firstUse": {
+            "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Locate rows and columns.",
+            "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf": "Build the weighted column sum.",
+            "1cec0d1b-48a9-5b39-ad06-698217acab51": "Pair input components with each row."
+          }
+        },
+        {
+          "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
+          "action": "Choose the next nonzero pivot, skip a zero column or swap, and transform complete augmented rows.",
+          "firstUse": {
+            "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3": "Build the coefficient row and carry its right-hand side."
+          }
+        },
+        {
+          "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
+          "action": "Solve a supplied triangular system from the bottom upward; admission algebra supplies one-unknown equations.",
+          "firstUse": {}
+        },
+        {
+          "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
+          "action": "Distinguish no, one and infinitely many solutions and justify the row and column interpretations.",
+          "firstUse": {
+            "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Decide target reachability via column weights.",
+            "de79c37e-0a8c-5035-9c66-6e8a74de795c": "Expose a contradiction, pivot or missing pivot.",
+            "66baaa16-632c-5e19-8132-e56b5fa087bc": "Recover fixed variables or exhibit the parameter in solutions."
+          }
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
+          "omissions": [
+            {
+              "performance": "row picture",
+              "withheldSteps": [
+                "row-planar-construction",
+                "row-planar-check",
+                "row-space-objects",
+                "row-space-common-point"
+              ],
+              "ceiling": 12,
+              "requiredToPass": true,
+              "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49"
+            },
+            {
+              "performance": "matrix representation",
+              "withheldSteps": [
+                "matrix-coefficients",
+                "matrix-row-order",
+                "matrix-unknown-vector",
+                "matrix-right-hand-side"
+              ],
+              "ceiling": 12,
+              "requiredToPass": true,
+              "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
+            },
+            {
+              "performance": "column picture",
+              "withheldSteps": [
+                "column-vectors",
+                "column-weights",
+                "column-target",
+                "column-interpretation"
+              ],
+              "ceiling": 12,
+              "requiredToPass": true,
+              "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec"
+            },
+            {
+              "performance": "matrix-vector product",
+              "withheldSteps": [
+                "product-row-setup",
+                "product-column-setup",
+                "product-row-values",
+                "product-column-values",
+                "product-method-check"
+              ],
+              "ceiling": 12,
+              "requiredToPass": true,
+              "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13"
+            },
+            {
+              "performance": "second-line construction and point check individually",
+              "withheldSteps": [
+                "row-planar-construction",
+                "row-planar-check"
+              ],
+              "ceiling": 14,
+              "requiredToPass": false,
+              "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49"
+            },
+            {
+              "performance": "independent column calculation and component comparison at the new vector",
+              "withheldSteps": [
+                "product-column-setup",
+                "product-column-values",
+                "product-method-check"
+              ],
+              "ceiling": 12.75,
+              "requiredToPass": true,
+              "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13"
+            }
+          ],
+          "validAlternative": "Choose x=3 and show 3−3(−1)=6 and x=3 at (3,−1); this vertical line differs from the original.",
+          "minorError": "Computes the correct three row products, then copies 6 as 5 in the output vector. The visibly correct method and the independent component comparison remain credited.",
+          "firstUse": {
+            "8c747481-401b-5a5d-aaf7-735e7749a2ec": "Interpret the weights as a target in the other coordinate space.",
+            "63f47380-7d68-5310-b020-5a8a8f708d13": "Calculate and compare both representations of the new product."
+          },
+          "alternativeCriteria": [
+            "row-planar-construction",
+            "row-planar-check"
+          ],
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
+          "omissions": [
+            {
+              "performance": "elimination",
+              "withheldSteps": [
+                "elimination-first-column",
+                "elimination-multipliers",
+                "elimination-next-pivot",
+                "elimination-triangular-system",
+                "elimination-pivot-labels"
+              ],
+              "ceiling": 11.5,
+              "requiredToPass": true,
+              "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c"
+            },
+            {
+              "performance": "actual back substitution in a higher row",
+              "withheldSteps": [
+                "substitution-middle",
+                "substitution-top",
+                "substitution-arithmetic",
+                "substitution-vector"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc"
+            },
+            {
+              "performance": "consistent parameter case",
+              "withheldSteps": [
+                "classification-consistent"
+              ],
+              "ceiling": 11.5,
+              "requiredToPass": true,
+              "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+            },
+            {
+              "performance": "inconsistent parameter case",
+              "withheldSteps": [
+                "classification-inconsistent"
+              ],
+              "ceiling": 11.5,
+              "requiredToPass": true,
+              "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+            }
+          ],
+          "validAlternative": "The distinct triples (3,5,2) and (4,7,2) both lie on (h,2h−1,2).",
+          "minorError": "After correctly forming 2y+2=8, erroneously evaluates (8−2)/2 as 2 and consistently uses it above. The original arithmetic slip is charged once.",
+          "firstUse": {
+            "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Explain the ordinary and both parameter cases in the two pictures after solving the regular system."
+          },
+          "alternativeCriteria": [
+            "classification-witnesses"
+          ],
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ]
+    },
+    {
+      "unitId": "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1",
+      "contextSha256": "sha256:c3675a240e1ce8e29391609d427ee47fc2f4b93a89a5f146c71db24b2a7cc3ff",
+      "readings": {
+        "readerA": {
+          "file": "u2-review-a.md",
+          "sha256": "sha256:02ced3e3ed7c5dfa105b83a5ce91feb8049403d5c588e8af2f1571e1ddf12339"
+        },
+        "readerB": {
+          "file": "u2-review-b.md",
+          "sha256": "sha256:d06ab6f3954428326b6c4a5ef4bbd54cdedb34060387a41895b5174f21709bb3"
+        },
+        "synthesis": {
+          "file": "u2-synthesis.md",
+          "sha256": "sha256:33735119928a597f778beb4773c8ccff3e4989dabf878fe9536d0b846301db5b"
+        },
+        "visuals": {
+          "file": "u2-visuals.md",
+          "sha256": "sha256:9175953fc22f43f6f019e435001662c46c80110b2614bf655bc1977a73cd3bb8"
+        },
+        "profiles": {
+          "file": "u2.jsonl",
+          "sha256": "sha256:6694bd1ca5a22bef235eec8b60db1bf68feed2ef80656783003febfa581689fa"
+        }
+      },
+      "entryAndOutcome": "Work from the dimensions and row/column entries of a product to whole rows, columns, blocks, invertibility and row operations on the augmented identity.",
+      "coreAndExtensions": "One core with two assessments and a recall deck. MIT block problems give a comparison for recognizing structure; the entire MIT quiz is a different assessment.",
+      "actions": [
+        {
+          "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+          "action": "Check inner dimensions and compute an output entry or its unknown factor.",
+          "firstUse": {
+            "63f47380-7d68-5310-b020-5a8a8f708d13": "Apply a row to the selected column as a matrix–vector calculation."
+          }
+        },
+        {
+          "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+          "action": "Build a complete output column or row from weighted columns or rows.",
+          "firstUse": {
+            "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Group the shared factors across all entries of the selected row or column."
+          }
+        },
+        {
+          "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+          "action": "Add outer-product summands or reconstruct and check one rank-one factorization.",
+          "firstUse": {
+            "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Regroup the sum over its shared inner index."
+          }
+        },
+        {
+          "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+          "action": "Check inner cuts, preserve factor order and calculate the unknown block.",
+          "firstUse": {
+            "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Use the block counterpart of the row-by-column rule with compatible dimensions."
+          }
+        },
+        {
+          "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+          "action": "Distinguish changing order from regrouping and find when two matrices commute.",
+          "firstUse": {
+            "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131": "Check entries and shapes of both product orders."
+          }
+        },
+        {
+          "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+          "action": "Determine when an inverse exists, including failure witnessed by a nonzero null vector.",
+          "firstUse": {
+            "d78472df-ce6a-5946-a9e8-b03ab6f81082": "Interpret both product orders and the identity.",
+            "f6667c63-035d-559c-a1d4-d9232a79e8bd": "Link uniqueness and existence for all right-hand sides to the pivot test."
+          }
+        },
+        {
+          "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+          "action": "Transform both halves of an augmented matrix to read and verify its inverse.",
+          "firstUse": {
+            "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Interpret elementary row operations on the full augmented matrix.",
+            "abab02f7-cb47-594a-b28c-ba6186ffbd77": "Know the two-sided identity check and the condition for an inverse."
+          }
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "ce545069-d669-5883-b64e-020eda904328",
+          "omissions": [
+            {
+              "performance": "entry calculations and inverse entry condition",
+              "withheldSteps": [
+                "product-shapes",
+                "product-entry-ab",
+                "product-entry-ba",
+                "product-entry-backward"
+              ],
+              "ceiling": 12,
+              "requiredToPass": true,
+              "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131"
+            },
+            {
+              "performance": "whole row or column representation including reconstruction",
+              "withheldSteps": [
+                "by-columns-combination",
+                "by-rows-combination",
+                "by-columns-construction",
+                "by-columns-reason"
+              ],
+              "ceiling": 12,
+              "requiredToPass": true,
+              "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6"
+            },
+            {
+              "performance": "outer product representation including reconstruction",
+              "withheldSteps": [
+                "outer-terms",
+                "outer-sum",
+                "outer-factor",
+                "outer-reason"
+              ],
+              "ceiling": 12,
+              "requiredToPass": true,
+              "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c"
+            },
+            {
+              "performance": "block multiplication including reconstruction",
+              "withheldSteps": [
+                "blocks-cut",
+                "blocks-square",
+                "blocks-values",
+                "blocks-backward"
+              ],
+              "ceiling": 12,
+              "requiredToPass": true,
+              "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+            },
+            {
+              "performance": "whole-row and whole-column forward calculations alone",
+              "withheldSteps": [
+                "by-columns-combination",
+                "by-rows-combination"
+              ],
+              "ceiling": 14,
+              "requiredToPass": false,
+              "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6"
+            },
+            {
+              "performance": "forward outer-product sum alone",
+              "withheldSteps": [
+                "outer-terms",
+                "outer-sum"
+              ],
+              "ceiling": 14,
+              "requiredToPass": false,
+              "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c"
+            }
+          ],
+          "validAlternative": "Both (1,1,5) and (4,0,12) can serve as the new input column: multiplication gives the requested output in each case.",
+          "minorError": "Forms the required block sum in the correct order, then copies one sign incorrectly. The method is retained and the isolated slip is charged once.",
+          "firstUse": {
+            "ca5fadbe-bc02-5b8f-93f6-260d282567d6": "Reconstruct and justify an unknown column.",
+            "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Use and check rank-one summands and factorizations.",
+            "2110ccc4-c980-5557-8ed4-ae8c058f107d": "Compute within compatible cuts and solve for an unknown block."
+          },
+          "alternativeCriteria": [
+            "by-columns-construction",
+            "by-columns-reason"
+          ],
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
+          "omissions": [
+            {
+              "performance": "laws for matrix products",
+              "withheldSteps": [
+                "order-products",
+                "order-condition",
+                "order-construction",
+                "order-shapes",
+                "order-regroup"
+              ],
+              "ceiling": 10,
+              "requiredToPass": true,
+              "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082"
+            },
+            {
+              "performance": "existence and uniqueness of an inverse",
+              "withheldSteps": [
+                "invert-pivot",
+                "invert-condition",
+                "invert-null-vector",
+                "invert-reason",
+                "invert-unique"
+              ],
+              "ceiling": 10,
+              "requiredToPass": true,
+              "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77"
+            },
+            {
+              "performance": "upward clearing with a resulting inverse",
+              "withheldSteps": [
+                "gauss-jordan-up",
+                "gauss-jordan-result"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "gauss-jordan-up": 0.5
+              },
+              "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da"
+            }
+          ],
+          "validAlternative": "For the singular parameter use (−2,1,−1), the negative of (2,−1,1), and verify that all three components of Mx are zero.",
+          "minorError": "An arithmetic sign error in a correctly applied whole-row operation is charged once. Later operations on the displayed augmented matrix retain their method credit.",
+          "firstUse": {
+            "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Other inverse prerequisites feed the Gauss–Jordan goal. The new assessment requires full augmented-row operations."
+          },
+          "alternativeCriteria": [
+            "invert-null-vector"
+          ],
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+// SPDX-License-Identifier: Apache-2.0
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
+import type { ProjectedCatalogUnit } from '../../src/utils/catalogLearningUnits'
+import { fingerprintCurrentCurriculumDocument as digest } from '../currentCurriculumCatalog'
+import { linearAlgebraUnitContext, unitReviewGoals } from './linearAlgebraUnitContext'
+
+type Evidence = { file: string; sha256: string }
+type Readings = Record<'readerA' | 'readerB' | 'synthesis' | 'visuals' | 'profiles', Evidence>
+type FirstUse = { goalId: string; firstUse: Record<string, string> }
+interface Claim { goalId: string; performance: string; withheldSteps: string[]; partialCredit?: Record<string, number>; ceiling: number; requiredToPass: boolean }
+interface Case { unitId: string; contextSha256: string; readings: Readings; feedback?: { exchange: Evidence; review: Evidence }; entryAndOutcome: string; coreAndExtensions: string
+  actions: (FirstUse & { action: string })[]; assessments: (FirstUse & { omissions: Claim[]; validAlternative: string; alternativeCriteria: string[]; minorError: string; minorSlipMaximumDeduction: number })[] }
+interface Run { schemaVersion: number; autoPilot: boolean; completedAt: string; sourceFiles: Record<string, string>
+  goalBindings: Record<string, string>; goalOrder: string[]; assessments: Record<string, {
+    resumedGoalId: string; incompleteScore: number; retryGoalId: string; feedbackGuidanceReturned: boolean
+    savedGoalId: string; earnedPoints: number; passingPoints: number; fingerprint: string }>
+  practicedCards: string[]; verifiedCards: string[]; masteredGoals: number; courseComplete: boolean }
+type Cohort = { schemaVersion: number; landscapeId: string; cases: Case[] }
+type Index = { landscapeId: string; reviews: (Readings & { unitId: string; contextSha256: string })[] }
+type RunIndex = { runnerSha256: string; manual: Evidence; autopilot: Evidence }
+const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
+const json = (file: string) => JSON.parse(readFileSync(file, 'utf8'))
+const unique = <T>(items: readonly T[], name: string) => {
+  assert.equal(items.length, 1, items.length ? 'Ambiguous ' + name : 'Missing ' + name)
+  return items[0]
+}
+const sameIds = (actual: readonly string[], expected: readonly string[], description: string) =>
+  assert.deepEqual([...actual].sort(), [...expected].sort(), description)
+function checkedFile(directory: string, evidence: Evidence, expectedName: string) {
+  assert.equal(evidence.file, expectedName, 'Unexpected evidence role or filename')
+  const value = readFileSync(join(directory, expectedName))
+  assert.equal(sha(value), evidence.sha256, 'Stale evidence: ' + expectedName)
+  return value.toString('utf8')
+}
+function inspect<T>(operation: () => T) {
+  try { return { state: 'verified' as const, evidence: operation() } }
+  catch (error) { return { state: 'open' as const, reason: error instanceof Error ? error.message.split('\n')[0] : String(error) } }
+}
+
+function checkAssessments(file: Case, goals: Map<string, LearningGoal>, ids: string[]) {
+  sameIds(file.assessments.map(a => a.goalId), ids.filter(id => goals.get(id)!.examData), 'Incomplete assessment inventory')
+  return file.assessments.map(record => {
+    const goal = goals.get(record.goalId)!
+    const exam = goal.examData!
+    assert.equal(exam.reviewStatus, 'released', 'Assessment is not released')
+    assert(record.validAlternative?.trim() && record.minorError?.trim(), 'Missing alternate method or slip review')
+    assert(record.omissions.length, 'Missing omission response')
+    const steps = new Map(exam.scoring.steps.map(s => [s.id, s.points]))
+    assert.equal(steps.size, exam.scoring.steps.length, 'Duplicate assessment criterion')
+    assert.equal([...steps.values()].reduce((a, b) => a + b, 0), exam.scoring.maxPoints, 'Inconsistent rubric')
+    const essentialGoals = new Set<string>()
+    const omissions = record.omissions.map(claim => {
+      assert(claim.performance && claim.withheldSteps.length, 'A response must identify an omitted performance')
+      assert.equal(new Set(claim.withheldSteps).size, claim.withheldSteps.length, 'Repeated omitted criterion')
+      assert(exam.coveredGoalIds?.includes(claim.goalId), 'Performance belongs to a different goal')
+      if (claim.requiredToPass) essentialGoals.add(claim.goalId)
+      let ceiling = exam.scoring.maxPoints
+      for (const id of claim.withheldSteps) {
+        assert(steps.has(id), 'Missing rubric step ' + id)
+        ceiling -= steps.get(id)!
+      }
+      for (const [id, credit] of Object.entries(claim.partialCredit ?? {})) {
+        assert(claim.withheldSteps.includes(id) && credit > 0 && credit < steps.get(id)!, 'Invalid partial credit: ' + id)
+        ceiling += credit
+      }
+      assert.equal(ceiling, claim.ceiling, 'Changed score for ' + claim.performance)
+      assert.equal(ceiling < exam.scoring.passingPoints, claim.requiredToPass, 'Pass claim contradicted by ' + claim.performance)
+      return { ...claim, passingPoints: exam.scoring.passingPoints }
+    })
+    // An assessment may contain ancillary steps (individual witnesses, a diagonal label or a check).
+    // Only the independently reviewed essential performances can be inferred from its threshold.
+    assert(essentialGoals.size, 'Missing indispensable performance')
+    sameIds([...essentialGoals], exam.coveredGoalIds!, 'Claimed goal lacks an indispensable performance')
+    assert(record.alternativeCriteria.length && record.alternativeCriteria.every(id => steps.has(id)), 'Missing alternate method criterion')
+    assert.equal(record.minorSlipMaximumDeduction, 0.5, 'Unexpected cap on minor errors')
+    assert(exam.taskContent.includes('0,5') && exam.taskContentEn?.includes('0.5'), 'Bilingual minor-slip rule missing')
+    return { ...record, omissions, alternativeEarned: record.alternativeCriteria.reduce((sum, id) => sum + steps.get(id)!, 0),
+      minimumWithOnlyThatSlip: exam.scoring.maxPoints - record.minorSlipMaximumDeduction }
+  })
+}
+
+function checkedRun(directory: string, runner: string, mode: 'manual' | 'autopilot', landscape: SkillLandscape) {
+  const index = json(join(directory, 'runs.json')) as RunIndex
+  assert.equal(sha(readFileSync(runner)), index.runnerSha256, 'Walkthrough implementation changed')
+  const trace: Run = JSON.parse(checkedFile(directory, index[mode], mode + '.json'))
+  assert.equal(trace.schemaVersion, 1)
+  assert.equal(trace.autoPilot, mode === 'autopilot', 'Wrong AutoPilot mode')
+  assert(Number.isFinite(Date.parse(trace.completedAt)), 'Missing run date')
+  assert.equal(trace.courseComplete, true, 'Course did not finish')
+  assert.equal(trace.masteredGoals, Object.keys(trace.goalBindings).length -
+    landscape.goals.filter(g => g.learningUnit).length, 'Incomplete recorded course')
+  assert.equal(new Set(trace.goalOrder).size, trace.goalOrder.length, 'Repeated goal in walkthrough')
+  return trace
+}
+
+function checkUnitWalk(unit: ProjectedCatalogUnit, goals: Map<string, LearningGoal>, trace: Run, courseDir: string) {
+  const own = unit.ownGoalIds.map(id => goals.get(id)!)
+  const context = unitReviewGoals(goals, goals.get(unit.id)!)
+  for (const goal of context) {
+    assert.equal(trace.goalBindings[goal.id], digest(goal), 'Walkthrough material changed: ' + goal.shortKey)
+  }
+  assert.equal('sha256:' + trace.sourceFiles['curriculum_manifest.json'], sha(readFileSync(join(courseDir, 'curriculum_manifest.json'))), 'Course manifest changed')
+  const indices = new Map(trace.goalOrder.map((id, i) => [id, i]))
+  const opening = unit.openingGoalId
+  assert(opening && indices.has(opening), 'Missing unit opening in walkthrough')
+  const ancestorOpenings: { goalId: string; step: number }[] = []
+  let current = goals.get(unit.id)!
+  let childOpening = indices.get(opening)!
+  while (true) {
+    const parents = [...goals.values()].filter(g => g.contains.includes(current.id))
+    if (!parents.length) break
+    const parent = unique(parents, 'unit parent')
+    const orientation = unique(parent.contains.map(id => goals.get(id)!).filter(g => g.semanticKind === 'orientation'), 'parent orientation')
+    const step = indices.get(orientation.id)
+    assert(step !== undefined && step < childOpening, 'Nested unit reached before parent opening')
+    ancestorOpenings.unshift({ goalId: orientation.id, step: step + 1 })
+    current = parent
+    childOpening = step
+  }
+  const steps = own.filter(g => g.nodeKind !== 'memory').map(goal => {
+    const i = indices.get(goal.id)
+    assert(i !== undefined && i >= indices.get(opening)!, 'Goal not reached after its opening: ' + goal.shortKey)
+    const required = (goal.requires ?? []).map(id => {
+      const earlier = indices.get(id)
+      assert(earlier !== undefined && earlier < i, 'Preparation not shown before ' + goal.shortKey + ': ' + id)
+      return { goalId: id, step: earlier + 1 }
+    })
+    const exam = goal.examData
+    const observed = trace.assessments[goal.id]
+    if (exam) {
+      assert(observed && observed.resumedGoalId === goal.id && observed.retryGoalId === goal.id && observed.savedGoalId === goal.id,
+        'Missing pause, resumption, or retry: ' + goal.shortKey)
+      assert(observed.feedbackGuidanceReturned && observed.incompleteScore < observed.passingPoints &&
+        observed.earnedPoints === observed.passingPoints && observed.passingPoints === exam.scoring.passingPoints, 'Incomplete assessment observation')
+      // The pass service binds the German task and solution, the full fractional-point rubric and both English texts.
+      const revisions = { taskRevision: digest({ taskContent: exam.taskContent, solutionContent: exam.solutionContent }), rubricRevision: digest(exam.scoring) }
+      assert.equal(observed.fingerprint, digest({ ...revisions, ...(exam.taskContentEn != null && { taskContentEn: exam.taskContentEn }),
+        ...(exam.solutionContentEn != null && { solutionContentEn: exam.solutionContentEn }) }), 'Wrong material on recorded pass')
+    }
+    return { goalId: goal.id, step: i + 1, required, ...(exam && { assessment: observed, nextNonCardGoalId: trace.goalOrder[i + 1] ?? null }) }
+  })
+  const cards = own.filter(g => g.nodeKind === 'memory').flatMap(goal => {
+    const deckIds = ['vocabularySource', 'vocabularySourceEn'].map(field => {
+      const resource = String(goal.extendedData?.[field] ?? '')
+      assert.match(resource, /^\/data\/[\w.-]+\.json$/)
+      const name = 'json/' + resource.slice('/data/'.length)
+      const bytes = readFileSync(join(courseDir, name))
+      assert.equal('sha256:' + trace.sourceFiles[name], sha(bytes), 'Walkthrough deck changed: ' + name)
+      return (JSON.parse(bytes.toString()) as { cards: { id: string }[] }).cards.map(card => card.id)
+    })
+    assert.deepEqual(deckIds[0], deckIds[1], 'Deck editions differ')
+    for (const id of deckIds[0]) assert(trace.practicedCards.includes(id) && trace.verifiedCards.includes(id), 'Card practice or verification missing: ' + id)
+    return deckIds[0]
+  })
+  return { completedAt: trace.completedAt, autoPilot: trace.autoPilot, ancestorOpenings, openingStep: indices.get(opening)! + 1, steps, verifiedCardIds: cards }
+}
+
+interface FeedbackRecord { mode: 'manual' | 'autopilot'; assessmentId: string; materialFingerprint: string
+  submittedWork: string; feedback: string; retryWork: string; firstScore: number; retryScore: number; observedNextGoalId: string | null; nextFrontierGoalIds: string[] }
+interface FeedbackReview { unitId: string; exchangeSha256: string; reviewer: string; authority: 'AI' | 'human'
+  decisions: { mode: string; decision: string; scoreRationale: string; individualCorrection: string; nextAction: string }[] }
+interface FeedbackFile { unitId: string; contextSha256: string; source: string; observer: string; records: FeedbackRecord[] }
+
+/** An actual exchange has its own source. A rubric instruction, suggested wording or a test-driver score cannot stand in for it. */
+function checkFeedback(file: Case, directory: string, prefix: string, walks: ReturnType<typeof checkUnitWalk>[], goals: Map<string, LearningGoal>) {
+  assert(file.feedback, 'Individual explanatory feedback delivered to a learner was not observed.')
+  const record: FeedbackFile = JSON.parse(checkedFile(directory, file.feedback.exchange, prefix + '-feedback.json'))
+  const review: FeedbackReview = JSON.parse(checkedFile(directory, file.feedback.review, prefix + '-feedback-review.json'))
+  assert.equal(review.unitId, file.unitId, 'Feedback review belongs to another unit')
+  assert.equal(review.exchangeSha256, file.feedback.exchange.sha256, 'Feedback review covers another exchange')
+  assert(review.reviewer?.trim() && review.reviewer !== record.observer && ['AI', 'human'].includes(review.authority), 'Independent reviewer missing')
+  sameIds(review.decisions.map(d => d.mode), ['manual', 'autopilot'], 'Both observed exchanges require a review')
+  for (const decision of review.decisions) assert(decision.decision === 'supported' && decision.scoreRationale?.trim()
+    && decision.individualCorrection?.trim() && decision.nextAction?.trim(), 'Open independent feedback finding')
+  assert.equal(record.unitId, file.unitId, 'Feedback belongs to a different unit')
+  assert.equal(record.contextSha256, file.contextSha256, 'Feedback belongs to a different edition')
+  assert(record.source?.trim() && record.observer?.trim(), 'Missing source or observer of the exchange')
+  sameIds(record.records.map(s => s.mode), ['manual', 'autopilot'], 'Both AutoPilot settings need an observed exchange')
+  for (const exchange of record.records) {
+    const walk = unique(walks.filter(w => w.autoPilot === (exchange.mode === 'autopilot')), 'verified walk in feedback mode')
+    const graded = unique(walk.steps.filter(s => s.goalId === exchange.assessmentId && s.assessment), 'assessment in the unit walk')
+    assert(exchange.submittedWork?.trim() && exchange.feedback?.trim() && exchange.retryWork?.trim(), 'Missing learner or feedback text')
+    assert(exchange.feedback !== exchange.submittedWork && exchange.feedback !== exchange.retryWork, 'Feedback repeats the learner submission')
+    assert.equal(exchange.materialFingerprint, graded.assessment!.fingerprint, 'Feedback material differs from the assessed edition')
+    assert(Number.isFinite(exchange.firstScore) && exchange.firstScore >= 0 && exchange.firstScore < graded.assessment!.passingPoints, 'Missing incomplete attempt')
+    const maximum = goals.get(exchange.assessmentId)!.examData!.scoring.maxPoints
+    assert(Number.isFinite(exchange.retryScore) && exchange.retryScore >= graded.assessment!.passingPoints
+      && exchange.retryScore <= maximum, 'Retry score outside the passing score range')
+    assert(Array.isArray(exchange.nextFrontierGoalIds) && exchange.nextFrontierGoalIds.every(id => goals.has(id)), 'Invalid recorded next frontier')
+    assert(exchange.observedNextGoalId === null ? graded.nextNonCardGoalId === null && !exchange.nextFrontierGoalIds.length
+      : exchange.nextFrontierGoalIds.includes(exchange.observedNextGoalId) && exchange.observedNextGoalId !== exchange.assessmentId,
+    'Missing continuation from the recorded next frontier')
+  }
+  return { scope: 'one observed exchange per mode and unit', reference: file.feedback, source: record.source,
+    observer: record.observer, reviewer: review.reviewer, authority: review.authority,
+    observedExchanges: record.records.map(s => ({ mode: s.mode, assessmentId: s.assessmentId, materialFingerprint: s.materialFingerprint })) }
+}
+
+export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatalogUnit[], courseDir: string, runner: string) {
+  const goals = new Map(course.goals.map(goal => [goal.id, goal]))
+  const directory = join(courseDir, 'reviews/units')
+  const caseFile = inspect(() => {
+    const file = json(join(directory, 'cases.json')) as Cohort
+    assert.equal(file.schemaVersion, 1)
+    assert.equal(file.landscapeId, course.landscapeId)
+    assert(file.cases.every(c => units.some(u => u.id === c.unitId)), 'Case outside the actual unit inventory')
+    return file
+  })
+  const run = { manual: inspect(() => checkedRun(directory, runner, 'manual', course)),
+    autopilot: inspect(() => checkedRun(directory, runner, 'autopilot', course)) }
+  const understanding = join(courseDir, 'reviews/understanding')
+  const results = units.map(unit => {
+    const reviewed = inspect(() => {
+      assert(caseFile.evidence, caseFile.reason)
+      const file = unique(caseFile.evidence.cases.filter(c => c.unitId === unit.id), 'didactic case file')
+      const index = json(join(understanding, 'review-index.json')) as Index
+      assert.equal(index.landscapeId, course.landscapeId)
+      const edition = unique(index.reviews.filter(r => r.unitId === unit.id), 'review edition')
+      assert.equal(linearAlgebraUnitContext(goals, goals.get(unit.id)!, courseDir), file.contextSha256, 'Stale unit teaching material')
+      assert.equal(file.contextSha256, edition.contextSha256, 'Different edition in the readings')
+      const prefix = goals.get(unit.id)!.shortKey!.replace('linear-algebra-', '')
+      assert.notEqual(file.readings.readerA.sha256, file.readings.readerB.sha256, 'Duplicate independent readings')
+      for (const [key, suffix] of Object.entries({ readerA: '-review-a.md', readerB: '-review-b.md', visuals: '-visuals.md',
+        synthesis: '-synthesis.md', profiles: '.jsonl' }) as [keyof Readings, string][]) {
+        assert.deepEqual(file.readings[key], edition[key], 'Conflicting reading: ' + key)
+        const text = checkedFile(understanding, file.readings[key], prefix + suffix)
+        if (key === 'profiles') {
+          const profiles = text.trim().split(/\r?\n/).map(line => JSON.parse(line))
+          sameIds(profiles.map(p => p.goalId), unit.ownGoalIds.filter(id => goals.get(id)?.semanticKind === 'curricularAtomic'), 'Wrong positive case goals')
+          for (const profile of profiles) {
+            const briefs: { id: string }[] = profile.profile?.applicationCaseBriefs ?? []
+            assert(profile.landscapeId === course.landscapeId && briefs.every(b => b.id?.trim()) &&
+              new Set(briefs.map(b => b.id)).size >= 2, 'Missing two distinct application cases per goal')
+          }
+        }
+      }
+      assert(file.entryAndOutcome.trim() && file.coreAndExtensions.trim(), 'Missing promise or unit scope')
+      return file
+    })
+    const read = () => { assert(reviewed.evidence, reviewed.reason); return reviewed.evidence }
+    const firstUse = inspect(() => {
+      const file = read()
+      const expected = unit.ownGoalIds.filter(id => goals.get(id)!.semanticKind === 'curricularAtomic')
+      sameIds(file.actions.map(a => a.goalId), expected, 'Missing goal-specific first-use analysis')
+      assert(file.actions.every(a => a.action?.trim()), 'Missing independent goal action')
+      for (const evidence of [...file.actions, ...file.assessments]) {
+        sameIds(Object.keys(evidence.firstUse), goals.get(evidence.goalId)!.requires, 'Different prerequisites for ' + evidence.goalId)
+        assert(Object.values(evidence.firstUse).every(reason => reason.trim()), 'Missing prerequisite action')
+      }
+      return file.actions
+    })
+    const assessments = inspect(() => checkAssessments(read(), goals, unit.ownGoalIds))
+    const walks = Object.entries(run).map(([mode, result]) => ({ mode, ...inspect(() => {
+      assert(result.evidence, result.reason)
+      return checkUnitWalk(unit, goals, result.evidence, courseDir)
+    }) }))
+    const learnerFeedback = inspect(() => checkFeedback(read(), directory, goals.get(unit.id)!.shortKey!.replace('linear-algebra-', ''),
+      walks.flatMap(w => w.evidence ? [w.evidence] : []), goals))
+    const documented = reviewed.state === 'verified' && firstUse.state === 'verified' && assessments.state === 'verified'
+      && walks.every(w => w.state === 'verified')
+    const purelyStructural = unit.childUnitIds.length > 0 && unit.ownGoalIds.every(id => ['orientation', 'memory'].includes(goals.get(id)!.semanticKind ?? ''))
+    const didacticReview = documented && (learnerFeedback.state === 'verified' || purelyStructural)
+      ? 'accepted' : documented ? 'reviewedWithOpenFeedback' : 'unverified'
+    return { unitId: unit.id, role: unit.childUnitIds.length ? 'includesChildUnits' : 'teachingUnit', didacticReview,
+      teaching: reviewed.evidence ? { state: 'verified', entryAndOutcome: reviewed.evidence.entryAndOutcome,
+        coreAndExtensions: reviewed.evidence.coreAndExtensions, evidence: reviewed.evidence.readings, contextSha256: reviewed.evidence.contextSha256 }
+        : { state: 'open', reason: reviewed.reason }, firstUse, assessments, walks,
+      learnerFeedback, childUnitIds: unit.childUnitIds, openChildUnitIds: [] as string[] }
+  })
+  // The actual catalog projection is preorder. Review children before their parent, including mixed
+  // sections with their own integrating goals and exams, so a group cannot claim a missing child.
+  const byId = new Map(results.map(review => [review.unitId, review]))
+  for (const review of [...results].reverse()) {
+    review.openChildUnitIds = review.childUnitIds.filter(id => byId.get(id)?.didacticReview !== 'accepted')
+    if (review.didacticReview === 'accepted' && review.openChildUnitIds.length) review.didacticReview = 'awaitingChildReviews'
+  }
+  return results
+}

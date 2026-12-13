@@ -28,3 +28,20 @@ npm run report:m8-pilot
 ```
 
 Der zweite Befehl erzeugt `tmp/m8-pilot/inventory.json` im Repository. Mit `-- --output DATEI` lässt sich ein eigener Ausgabepfad setzen. Die reguläre CI veröffentlicht das geprüfte JSON als Artefakt `m8-pilot-inventory`. Uneindeutige oder fehlende Angebotsbindungen, leere Inventare, ungültige Einheitenbäume und Änderungen am fachlich geprüften Material der Kontrollfälle führen zum Abbruch. Für weitere Länder, Kurse oder Hochschulangebote ist der Geltungsbereich zu erweitern. Eine zentrale Vergabe benötigt zusätzlich die aktuellen unabhängigen didaktischen Nachweise pro Einheit und Lernweg. [Auswertung](https://github.com/enpasos/skillpilot/blob/main/app/scripts/reportM8PilotInventory.ts)
+
+## Fallakten der Linearen Algebra
+
+Der Abschnitt `offerings[].units[].review` folgt den 21 tatsächlichen Katalogeinheiten einschließlich der Kurswurzel und der beiden Teile. Die nach aktuellem Unterricht, Prüfung und Bildmaterial gebundenen Fallakten U0–U2 enthalten für 18 Verständnisziele die selbstständige Handlung, für jede direkte Voraussetzung den konkreten ersten Einsatz und für fünf Prüfungen die bei ausgelassenen Leistungen erreichbare Höchstpunktzahl. Die Prüfschritte unterscheiden prüfungsentscheidende Leistungen und trotz ihrer Auslassung mögliche Erfolge. Eine zulässige alternative Lösung und die Behandlung eines kleinen Rechenfehlers sind jeder Prüfung zugeordnet. Zwei unabhängige fachliche Lesungen, Synthese, Bildprüfung und zwei verschiedene Anwendungsfälle je Verständnisziel werden gegen die registrierte Ausgabe geprüft. [Fallakten und Laufspuren](https://github.com/enpasos/skillpilot/tree/main/curricula/US/MIT_OCW/18.06-aligned/reviews/units)
+
+Beide H2-Durchläufe nutzen die veröffentlichten Claude-Coach-Werkzeuge mit einem lokalen Lernkonto. Jede Laufspur enthält die tatsächlich erreichte Zielreihenfolge, die Ergebnisse der 36 Prüfungen, die geübten und verifizierten Karten und die Bindungen an benutzten Katalog und Material. Der Einheitenbericht zeigt Einstieg, Elternöffnungen, die früher erreichten Voraussetzungen, unterbrochene und wiederaufgenommene Prüfungen, unzureichenden Versuch, erfolgreiche Wiederholung und den nächsten erreichten Lernschritt außerhalb des Kartentrainings. Eine technische Rückmeldeanweisung belegt den Ablauf. Die individuelle Erklärung, die eine lernende Person in ihrer Unterhaltung tatsächlich erhalten hat, bleibt bei diesen beiden Läufen offen.
+
+Für den Rückmeldungsnachweis verlangt die Auswertung je Einheit und AutoPilot-Modus einen repräsentativen Fehlversuch mit tatsächlich ausgegebener individueller Erklärung, eingereichter Korrektur, Ergebnis und erreichter Fortsetzung. Eine zweite, vom Beobachter verschiedene Person oder KI beurteilt die protokollierte Punktvergabe, die individuelle Korrektur und die nächste Handlung. Der Bericht weist die Prüfungs- und Materialkennung für jeden beobachteten Modus einzeln aus. Weitere Prüfungen einer Einheit benötigen für Aussagen über ihre konkrete Rückmeldung eigene Beobachtungen. Die technischen Vergleiche zählen keine menschliche Erprobung. Die übrigen 18 Einheiten bleiben bis zu ihren Fallakten offen. Übergeordnete Einheiten benötigen zusätzlich die Abnahme ihrer Kinder.
+
+Der lokale Gradle-Lauf kann neue Ablaufspuren schreiben. Das Ausgabeverzeichnis ist vorab anzulegen. Der Abgleich verwendet die zwei registrierten JSON-Dateien sowie den SHA-256 des tatsächlich ausgeführten Tests in `reviews/units/runs.json`.
+
+```bash
+cd backend
+mkdir -p /tmp/m8-algebra-traces
+SKILLPILOT_M8_WALKTHROUGH_OUTPUT=/tmp/m8-algebra-traces ./gradlew test --rerun \
+  --tests 'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1LinearAlgebraWalkthroughIntegrationTest'
+```
