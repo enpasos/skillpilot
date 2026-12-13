@@ -13,7 +13,7 @@ type Evidence = { file: string; sha256: string }
 type Readings = Record<'readerA' | 'readerB' | 'synthesis' | 'visuals' | 'profiles', Evidence>
 type FirstUse = { goalId: string; firstUse: Record<string, string> }
 interface Claim { goalId: string; performance: string; withheldSteps: string[]; partialCredit?: Record<string, number>; ceiling: number; requiredToPass: boolean }
-interface Case { unitId: string; contextSha256: string; readings: Readings; feedback?: { exchange: Evidence; review: Evidence; backendSources?: Record<string, string> }; entryAndOutcome: string; coreAndExtensions: string
+interface Case { unitId: string; contextSha256: string; readings: Readings; feedback?: { provider?: 'openai-codex'; exchange: Evidence; review: Evidence; backendSources?: Record<string, string> }; entryAndOutcome: string; coreAndExtensions: string
   actions: (FirstUse & { action: string })[]; assessments: (FirstUse & { omissions: Claim[]; validAlternative: string; alternativeCriteria: string[]; minorError: string; minorSlipMaximumDeduction: number })[] }
 interface GroupPerformance { goalId: string; criteria: string[]; performanceDe: string; performanceEn: string }
 interface GroupChild { unitId: string; openingGoalId: string; promise: string; promiseEn: string
@@ -197,7 +197,7 @@ interface HeadlessExchange extends FeedbackRecord {
   loadedPlugin: { name: string; version: string }; candidateSha256: string; localConnectorConnected: boolean
   savedPass: { earnedPoints: number; passingPoints: number; maxPoints: number; fingerprint: string }
 }
-interface FeedbackFile { unitId: string; contextSha256: string; source: string; observer: string; records: FeedbackRecord[]
+interface FeedbackFile { provider?: string; syntheticLearnerInput?: boolean; unitId: string; contextSha256: string; source: string; observer: string; records: FeedbackRecord[]
   hostHarnessSha256?: string; sourceCommit?: string }
 
 function checkFeedbackTurns(exchange: FeedbackRecord) {
@@ -251,6 +251,79 @@ function checkHeadlessBinding(record: FeedbackFile, courseDir: string, goals: Ma
   }
 }
 
+interface CodexObservation extends FeedbackRecord {
+  provider: string; runtime: string; autoPilot: boolean; examGoalId: string; archiveSha256: string; hostVersion: string
+  startedAt: string; completedAt: string; entryActiveGoalId: string; entryVerifiedExamPassCount: number
+  sourceFiles: Record<string, string>; savedPass: HeadlessExchange['savedPass'] & { taskRevision: string; rubricRevision: string }
+  turns: (FeedbackTurn & { phase: string; calls: string[]; verifiedExamPassCountBefore: number; storedScores: number[]; completionChoices: string[] | null })[]
+}
+const openAiCatalog = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
+const openAiSources = ['openai/mcp/de/OpenAiDeCoachContextProjector.java', 'openai/mcp/de/v1/OpenAiDeV1McpContractAdapter.java',
+  'openai/mcp/de/v1/OpenAiDeV1McpSessionCoordinator.java', 'service/LearnerService.java', 'service/VerifiedExamPassService.java']
+const openAiHarness = ['scripts/openai_codex_journey_actor.mjs', 'scripts/openai_live_exam_turn.mjs', 'scripts/openai_live_journey_turn.mjs',
+  'scripts/openai_dialog_eval.mjs', 'scripts/openai_plugin_submission.mjs',
+  'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java',
+  'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java']
+
+/** The credential-free exam turns and their independent database reads share one local, authed, model-driven session. */
+export function checkCodexExamObservation(exchange: CodexObservation, goal: LearningGoal, next: LearningGoal, archiveSha256: string) {
+  assert(exchange.provider === 'openai' && exchange.runtime === 'codex-cli-loopback-h2', 'Missing the native local OpenAI observation')
+  assert.match(exchange.hostVersion, /^codex-cli \d+\.\d+\.\d+[\w.-]*$/, 'Missing observed Codex host version')
+  assert.equal(exchange.archiveSha256, archiveSha256, 'Observed OpenAI package differs from the verified ZIP')
+  assert.equal(exchange.autoPilot, exchange.mode === 'autopilot', 'AutoPilot differs from the local observation')
+  assert(Date.parse(exchange.startedAt) < Date.parse(exchange.completedAt), 'Incomplete or unordered OpenAI observation')
+  assert(exchange.entryActiveGoalId === goal.id && exchange.examGoalId === goal.id && exchange.entryVerifiedExamPassCount === 0, 'Unexpected OpenAI exam entry')
+  assert.deepEqual(exchange.turns.map(t => t.phase), ['present','fail','retry','continue'], 'Missing or out-of-order local exam turn')
+  const [present, failed, retried, continued] = exchange.turns
+  for (const [i, t] of exchange.turns.entries()) {
+    assert.equal(t.calls[0], 'get_skillpilot_context', 'A turn did not begin with a fresh context')
+    assert.equal(t.verifiedExamPassCountBefore, i === 0 ? 0 : exchange.turns[i-1].verifiedExamPassCount, 'Disconnected H2 states')
+    assert.deepEqual(t.storedScores, i < 2 ? [] : [exchange.retryScore], 'Stored H2 points do not agree with the reported verdict')
+  }
+  assert(present.activeGoalId === goal.id && failed.activeGoalId === goal.id, 'The failed submission changed the active exam')
+  assert(failed.calls.includes('get_skillpilot_exam_evaluation') && !failed.calls.includes('set_skillpilot_mastery'), 'Unsupported failed-attempt grading')
+  assert(retried.calls.includes('get_skillpilot_exam_evaluation') && retried.calls.includes('set_skillpilot_mastery'), 'Missing actual rubric or mastery call on retry')
+  assert(!continued.calls.includes('set_skillpilot_mastery'), 'Extra exam write after continuation')
+  const scoring = goal.examData!.scoring
+  const receipt = exchange.savedPass
+  assert(receipt.earnedPoints === exchange.retryScore && receipt.maxPoints === scoring.maxPoints && receipt.passingPoints === scoring.passingPoints
+    && receipt.fingerprint === exchange.materialFingerprint, 'OpenAI H2 receipt differs from the reviewed exam')
+  for (const revision of [receipt.taskRevision, receipt.rubricRevision]) assert.match(revision, /^sha256:[a-f0-9]{64}$/, 'Missing stored exam revision')
+  assert(continued.activeGoalId === next.id && (retried.activeGoalId === next.id ||
+    (retried.completionChoices?.includes('Weiterlernen: ' + next.title) && continued.calls.includes('choose_skillpilot_completion_route'))),
+  'The successor was neither already active nor selected from the observed completion offer')
+  assert.deepEqual(exchange.nextFrontierGoalIds, [next.id], 'This direct assessment records only its observed offered continuation')
+  for (const [turn, score] of [[failed, exchange.firstScore], [retried, exchange.retryScore]] as const) {
+    const number = String(score).replace('.', '[.,]')
+    assert(new RegExp(`(?<![\\d.,])${number}\\s*(?:von|/|out of)\\s*${scoring.maxPoints}(?!\\d)`, 'i').test(turn.coachMessages.join('\n')),
+      'The reported verdict was not found in the delivered grading text')
+  }
+}
+
+function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<string, LearningGoal>, reference: NonNullable<Case['feedback']>) {
+  assert(record.provider === 'openai-codex' && reference.provider === 'openai-codex' && record.syntheticLearnerInput === true,
+    'Missing OpenAI source attribution or identification of the prepared learner work')
+  assert(record.sourceCommit && /^[a-f0-9]{40}$/.test(record.sourceCommit), 'Missing the observed curriculum revision')
+  const repo = resolve(courseDir, '../../../..')
+  const module = join(repo, 'scripts/openai_dialog_eval.mjs')
+  const { bindDialogSubmissionPackage } = createRequire(import.meta.url)(module) as { bindDialogSubmissionPackage(): { report: { archiveSha256: string } } }
+  const archive = bindDialogSubmissionPackage().report.archiveSha256
+  const sourceNames = [...openAiSources.map(n => 'backend/src/main/java/com/skillpilot/backend/' + n), ...openAiHarness]
+  for (const exchange of record.records as CodexObservation[]) {
+    sameIds(Object.keys(exchange.sourceFiles), [openAiCatalog, ...sourceNames], 'Incomplete OpenAI exam source bindings')
+    assert.match(exchange.sourceFiles[openAiCatalog], /^sha256:[a-f0-9]{64}$/, 'Missing original full-course digest')
+    for (const path of sourceNames) {
+      if (sha(readFileSync(join(repo, path))) !== exchange.sourceFiles[path]) {
+        throw new HistoricalFeedbackError('The observed OpenAI source changed: ' + path, {sourceCommit: record.sourceCommit,
+          exchange: reference.exchange, independentReview: reference.review, changedBackendSource: path})
+      }
+    }
+    const goal = goals.get(exchange.assessmentId), next = goals.get(exchange.observedNextGoalId ?? '')
+    assert(goal?.examData && next, 'Missing the observed OpenAI exam or its real continuation')
+    checkCodexExamObservation(exchange, goal, next, archive)
+  }
+}
+
 /** An actual exchange has its own source. A rubric instruction, suggested wording or a test-driver score cannot stand in for it. */
 function checkFeedback(file: Case, currentContext: string, directory: string, prefix: string, walks: ReturnType<typeof checkUnitWalk>[], goals: Map<string, LearningGoal>, courseDir: string) {
   assert(file.feedback, 'Individual explanatory feedback delivered to a learner was not observed.')
@@ -275,7 +348,9 @@ function checkFeedback(file: Case, currentContext: string, directory: string, pr
     })
   }
   assert.equal(record.contextSha256, file.contextSha256, 'Feedback belongs to a different case edition')
-  if (file.feedback.backendSources || 'hostHarnessSha256' in record || record.records.some(r => 'loadedPlugin' in r)) {
+  if (file.feedback.provider || record.provider || record.records.some(r => 'sourceFiles' in r || 'archiveSha256' in r)) {
+    checkOpenAiBinding(record, courseDir, goals, file.feedback)
+  } else if (file.feedback.backendSources || 'hostHarnessSha256' in record || record.records.some(r => 'loadedPlugin' in r)) {
     checkHeadlessBinding(record, courseDir, goals, file.feedback)
   }
   for (const exchange of record.records) {

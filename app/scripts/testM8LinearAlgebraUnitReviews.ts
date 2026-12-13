@@ -8,7 +8,7 @@ import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import type { ProjectedCatalogUnit } from '../src/utils/catalogLearningUnits'
 import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
 import { linearAlgebraUnitContext } from './lib/linearAlgebraUnitContext'
-import { coachBackendSources, reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
+import { checkCodexExamObservation, coachBackendSources, reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
 
 // A small, isolated edition keeps the regression executable when a real package rightfully stales its evidence.
 const repository = mkdtempSync(join(tmpdir(), 'm8-algebra-units-'))
@@ -231,5 +231,33 @@ try {
   assert.deepEqual(historical.historicalEvidence, { sourceCommit: 'd34db33f', exchange: childExchange,
     independentReview: childReview, observedContextSha256: childContext, currentContextSha256: newer })
 
+  const sampleTurn = (phase: string, before: number, after: number, activeGoalId: string | null, calls: string[], text: string) => ({
+    phase, learnerMessage: 'sample ' + phase, coachMessages: [text], verifiedExamPassCountBefore: before, verifiedExamPassCount: after,
+    activeGoalId, calls: ['get_skillpilot_context', ...calls], storedScores: after ? [20] : [], completionChoices: phase === 'retry' ? ['Weiterlernen: Next'] : [] })
+  const codex = { ...exchanges[0], provider: 'openai', runtime: 'codex-cli-loopback-h2', autoPilot: false, mode: 'manual' as const,
+    archiveSha256: 'a'.repeat(64), hostVersion: 'codex-cli 1.0.0', examGoalId: 'exam', entryActiveGoalId: 'exam', entryVerifiedExamPassCount: 0,
+    startedAt: '2026-12-13T08:00:00Z', completedAt: '2026-12-13T08:01:00Z', retryScore: 20, firstScore: 12, nextFrontierGoalIds: ['next'],
+    savedPass: { earnedPoints: 20, maxPoints: 20, passingPoints: 17, fingerprint: exchanges[0].materialFingerprint, taskRevision: sha('task'), rubricRevision: sha('rubric') },
+    sourceFiles: {}, turns: [sampleTurn('present',0,0,'exam',[],'the exam'),sampleTurn('fail',0,0,'exam',['get_skillpilot_exam_evaluation'],'12 von 20 Punkten'),
+      sampleTurn('retry',0,1,null,['get_skillpilot_exam_evaluation','set_skillpilot_mastery'],'20/20'),
+      sampleTurn('continue',1,1,'next',['choose_skillpilot_completion_route'],'next lesson')] }
+  const nativeExam = { id: 'exam', examData: { scoring: { maxPoints: 20, passingPoints: 17 } } } as LearningGoal
+  const next = { id: 'next', title: 'Next' } as LearningGoal
+  const verify = (r = codex, archive = codex.archiveSha256) => checkCodexExamObservation(r, nativeExam, next, archive)
+  verify()
+  assert.throws(() => verify(codex, 'b'.repeat(64)), /verified ZIP/)
+  assert.throws(() => verify({ ...codex, completedAt: '' }), /Incomplete/)
+  assert.throws(() => verify({ ...codex, firstScore: 2 }), /reported verdict/)
+  assert.throws(() => verify({ ...codex, autoPilot: true }), /AutoPilot/)
+  for (const [which, changes, error] of [
+    [1, { calls: ['get_skillpilot_context'] }, /failed-attempt grading/],
+    [2, { storedScores: [] }, /stored H2 points/i],
+    [2, { completionChoices: [] }, /successor/],
+    [3, { verifiedExamPassCountBefore: 0 }, /Disconnected/],
+  ] as const) {
+    const altered = structuredClone(codex)
+    Object.assign(altered.turns[which], changes)
+    assert.throws(() => verify(altered), error)
+  }
   console.log('Unit-level decisions require distinct current readings, complete first-use explanations, two ordered coach visits and individually reviewed feedback.')
 } finally { rmSync(repository, { recursive: true, force: true }) }
