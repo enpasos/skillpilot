@@ -445,6 +445,31 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 partialCredits = Map.of("tree-euler", 0.5);
                 expected = 9.75;
             }
+            case "linear-algebra-u7-closing-task-orthogonality" -> {
+                if (autoPilot) {
+                    // Names both pairs and checks a row, but proves the general relationship only for columns.
+                    missing = Set.of("perp-row", "perp-pairs");
+                    partialCredits = Map.of("perp-row", 0.25, "perp-pairs", 0.25);
+                } else {
+                    // Gives the defining equation and candidate directions without establishing a basis.
+                    missing = Set.of("comp-basis");
+                    partialCredits = Map.of("comp-basis", 1.25);
+                }
+                expected = 16.75;
+            }
+            case "linear-algebra-u7-closing-task-projections" -> {
+                if (autoPilot) {
+                    // Both numerical decompositions are correct, but neither residual is checked.
+                    missing = Set.of("line-error", "plane-error");
+                    partialCredits = Map.of("line-error", 2.0, "plane-error", 1.5);
+                    expected = 16.5;
+                } else {
+                    // Uses the correct projection formula without deriving it for arbitrary input.
+                    missing = Set.of("pmat-derive");
+                    partialCredits = Map.of("pmat-derive", 0.75);
+                    expected = 16.75;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
