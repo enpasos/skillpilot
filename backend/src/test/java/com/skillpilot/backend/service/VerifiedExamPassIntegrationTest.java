@@ -124,7 +124,7 @@ class VerifiedExamPassIntegrationTest {
                 getClass().getResourceAsStream("/linear-algebra-assessments-604cefa02b.csv")), StandardCharsets.UTF_8))) {
             historicalEditions = source.lines().skip(1).toList();
         }
-        assertThat(historicalEditions).hasSize(8);
+        assertThat(historicalEditions).hasSize(10);
         var learner = learners.findById(learnerId).orElseThrow();
         for (String line : historicalEditions) {
             var fields = line.split(",");

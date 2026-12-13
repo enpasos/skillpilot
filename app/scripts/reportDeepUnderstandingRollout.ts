@@ -13,6 +13,7 @@ import {
   type PrerequisiteReductionProofSummary,
   type VerifiedPrerequisiteReductionContext,
 } from './prerequisiteReductionProof'
+import { hasCompletedPositiveEvidenceReview } from './positiveGoalEvidenceProfileModel'
 import { isAiApprovedForCurrentAsset } from '../src/utils/goalVisualizationQaStatus'
 import {
   fingerprintSemanticKindSourceGoal,
@@ -1896,11 +1897,7 @@ const loadEvidenceReadyGoals = (
         addIssue(issues, config.subject, `${configPath}: evidence goal ${record.goalId} is not current curricularAtomic`)
         return
       }
-      const acceptedCandidate = (
-        (record.status === 'needs_human_review' && record.reviewAuthority === 'ai_candidate')
-        || (record.status === 'approved' && record.reviewAuthority === 'human')
-      )
-      if (acceptedCandidate) configReady.add(record.goalId)
+      if (hasCompletedPositiveEvidenceReview(record)) configReady.add(record.goalId)
     })
     validatedByConfig.set(configPath, configReady)
   }

@@ -24,7 +24,7 @@ import { withCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
 import { buildLearnerUnitMapProjection, type LearnerUnitMapFixture } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
 import { deriveLearnerUnitMapPreview, learnerUnitMapSubjectIds } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
-import { buildGoalBookUnitChaptersModel, loadGoalBookUnitChaptersBuildInputs, type GoalBookUnitChaptersModel } from './goalBookModel'
+import { buildGoalBookUnitChaptersModel, type GoalBookUnitChaptersModel } from './goalBookModel'
 import { convertCourseUnitsToClusters, type OldFormCourse } from './lib/courseUnitsOnClusters'
 import { reviewCandidateCourseQa } from './testGoalBookUnitChaptersModel'
 
@@ -145,6 +145,12 @@ const omissionTrials: Array<{
   omitted: string[]
   partialCredit?: number
 }> = [
+  { assessment: 'u1-closing-task', omitted: ['product-row-setup', 'product-row-values', 'product-method-check'] },
+  { assessment: 'u1-closing-task', omitted: ['product-column-setup', 'product-column-values', 'product-method-check'] },
+  { assessment: 'u1-closing-task-elimination', omitted: ['substitution-middle', 'substitution-top', 'substitution-arithmetic', 'substitution-vector'] },
+  { assessment: 'u1-closing-task-elimination', omitted: ['classification-consistent'], partialCredit: 0.25 },
+  { assessment: 'u1-closing-task-elimination', omitted: ['classification-inconsistent'], partialCredit: 0.25 },
+  { assessment: 'u1-closing-task-elimination', omitted: ['classification-consistent', 'classification-inconsistent'], partialCredit: 3 },
   { assessment: 'u3-closing-task-lu', omitted: ['lu-ldu'] },
   { assessment: 'u3-closing-task-lu', omitted: ['lu-lower', 'lu-check', 'lu-ldu'], partialCredit: 1 },
   { assessment: 'u4-closing-task-nullspace', omitted: ['nullspace-proof'] },
@@ -181,16 +187,6 @@ assert.deepEqual(goal('u15-fourier-matrix').requires, [goal('u15-complex-vectors
 assert.deepEqual(new Set(goal('u15-closing-task-fourier').requires),
   new Set([fourierSeries, goal('u15-fast-fourier-transform').id]),
   'the Fourier assessment requires both the continuous and the discrete work')
-const refresherGoals = course.goals.filter(entry => goal('u0').contains?.includes(entry.id)
-  && entry.semanticKind === 'curricularAtomic')
-assert.equal(refresherGoals.length, 4)
-for (const edition of ['us-linear-algebra-mit-1806-aligned-de', 'us-linear-algebra-mit-1806-aligned']) {
-  const { model } = await loadGoalBookUnitChaptersBuildInputs(`app/scripts/config/goal-books/${edition}.json`, root)
-  for (const entry of refresherGoals) {
-    const review = model.pages.find(page => page.goalId === entry.id)?.evidenceReview
-    assert.ok(review && review.status !== 'rejected', `${edition}: missing current understanding review for ${entry.shortKey}`)
-  }
-}
 const matrix = goal('u14-transformation-matrix')
 assert.deepEqual(goal('u14-closing-task-transformations').examData?.coveredGoalIds,
   [goal('u14-linear-transformations').id, matrix.id])

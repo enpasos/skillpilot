@@ -1,19 +1,16 @@
-# Understanding evidence for the vector refresher
+# Understanding reviews for Linear Algebra
 
-The four records in [u0.jsonl](u0.jsonl) cover the four understanding goals of U0. Each has an observable performance in German and English, a variation and two worked transfer cases. The review uses the [mathematics criteria for positive understanding evidence](../../../../../../curricula/DE/Gymnasium/quality/goal-evidence/prompts/mathematik-positive-understanding-evidence-profile-criteria-v2.md) and the existing [v2 record format](../../../../../../contracts/goal-evidence/v2/goal-evidence-profile.schema.json). The records are AI candidates. The two goal books validate their current edition and display their review status.
+The 13 December edition has 114 understanding goals. For **11 of them**, the course review records a resolved independent reading of the descriptions (D), current positive understanding evidence (P), a semantic atomicity decision (A), reviewed recall (M) and a visual review of the images in the offered languages (V). These are the four goals in U0 and seven in U1. M6 is the highest complete course milestone.
 
-## Learning path and assessment
+| Unit | Independent work | Reviews |
+|---|---|---|
+| U0 · Vector arithmetic | Interpret signed components and work forwards and backwards with displacements, weights and dot products. The 12-point task requires 10 points. | [Synthesis and score limits](u0-synthesis.md) · [Reader A](u0-review-a.md) · [Reader B](u0-review-b.md) · [Visuals](u0-visuals.md) |
+| U1 · Linear systems | Construct and check a line, change matrix representations, compare the methods of multiplication, and determine solutions of a fresh regular system and its singular variant. | [Synthesis and score limits](u1-synthesis.md) · [Reader A](u1-review-a.md) · [Reader B](u1-review-b.md) · [Visuals](u1-visuals.md) |
 
-At entry learners can work with signed numbers and solve a linear equation in one unknown. Reading coordinates then supplies the axis order used by all three calculation goals. Displacement, linear combination and dot product can be learned in any order after coordinates. In U1 these operations support the geometry of the row picture, combinations of columns and multiplication by a matrix. U0 has one core, one self-test and no recall deck. Its understanding goals are practised in the refresher and again in U1.
+The [review index](review-index.json) identifies the texts that each pair of readers checked and the final synthesis for each unit. Its content binding includes the enclosing openings, the unit, its own lessons, assessment editions, the prerequisite closure and localized figure bytes. The two published book configurations must select exactly the indexed positive profiles. Each unit also has an explicit per-goal atomicity decision. The [course recall review](../recall/README.md) supplies the verified retrieval choices for all 114 goals. These reviews describe observable performances in the course. Scores and human approvals come from the corresponding learner and reviewer records.
 
-For example, the displacement lesson first forms the directed difference of two points. It then uses the endpoint and a known displacement to recover the start and checks the result by moving forward. The learner next works on new points without a supplied calculation. In the released self-test, the learner also reverses a three-dimensional displacement and accounts for its sign. The same progression from a worked calculation to a new inverse problem is present in the other three goals. The assessment supplies the data. It requires the learner to write the steps.
+From the repository root run the following command to see the goal IDs reviewed and open in each course unit.
 
-Each of the four skills has three rubric points. Omitting all work on any one skill leaves at most 9/12, below the pass mark of 10. For instance, giving the other nine correct answers while leaving the entire dot-product question empty earns 9. Two independent copying errors in otherwise mathematically correct work cost at most one point altogether, leaving at least 11. A correct method using endpoint plus the negative of the displacement is equivalent to subtracting that displacement. Omitting two one-point reverse questions while answering the rest correctly still earns 10. Feedback about individual reverse questions therefore follows the submitted answers.
+    (cd app && npx tsx scripts/reportLinearAlgebraUnderstanding.ts --json)
 
-## Review and scope
-
-[Independent reading A](u0-review-a.md) and [independent reading B](u0-review-b.md) examine the four goal texts, scope, prerequisites and the two fresh cases per goal. Reading A found five prompts that needed to elicit their stated reasoning more clearly. The revised wording asks for the relevant component, sign or contribution and identifies which position remains fixed. Both readers checked the final data. A [visual review of the eight DE/EN placements](u0-visuals.md) checked the current text and figure together. It found and corrected the missing scale factor in the English screen-reader description of the linear combination. The [recall decisions](../recall/decisions.json) identify where each skill is retrieved in a problem.
-
-Both book configurations include the same records. The course regression checks the four expected goal IDs in each built edition. From the repository root run `cd app && npx tsx scripts/testLinearAlgebraUnitsOnClusters.ts`.
-
-The records describe performances to look for. Actual learner work, its score and its history belong to the separate learner record.
+The reporter enumerates the goals from the served catalog, validates the supporting materials, builds both book editions and intersects the five sets by goal ID using the same operation as the central M7 report. The output covers this standalone course. The national Gymnasium report uses its own scopes.
