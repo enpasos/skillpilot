@@ -4,7 +4,7 @@
   "cases": [
     {
       "unitId": "0910a75b-c873-5463-9b31-4c2a291b3dba",
-      "contextSha256": "sha256:8d02632e00dcc45cf546cda15142af0c3d1cbcd2e2abec3e21334cf5dc4bec4c",
+      "contextSha256": "sha256:fc87de1a65142e9d0b2d31400375aa00e483022d48c6a8112cd61aeceba8dbfd",
       "readings": {
         "readerA": {
           "file": "u0-review-a.md",
@@ -139,7 +139,7 @@
     },
     {
       "unitId": "7306eed2-7efa-5f27-a91f-af2443aa26ca",
-      "contextSha256": "sha256:d9bcee524a17ad7f741dd8bf55226ea2893d13c26b3ba1ed331220dd942a7387",
+      "contextSha256": "sha256:c6c3ed870b3911ebe74626575d3266f8ec7d4faf031fdbfb57bbce8158a1fd15",
       "readings": {
         "readerA": {
           "file": "u1-review-a.md",
@@ -367,7 +367,7 @@
     },
     {
       "unitId": "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1",
-      "contextSha256": "sha256:c3675a240e1ce8e29391609d427ee47fc2f4b93a89a5f146c71db24b2a7cc3ff",
+      "contextSha256": "sha256:06cd5c649a0c4d7bc2787544468efb9ccb836f1832d8541766c8a393b08fe86a",
       "readings": {
         "readerA": {
           "file": "u2-review-a.md",
@@ -588,7 +588,7 @@
     },
     {
       "unitId": "684be705-e7a9-58bb-9922-03def1d1e305",
-      "contextSha256": "sha256:be7fa01e8612ce63c5df7dacc21340ce21ff27974d1b7b3861b2dedd1c9f8154",
+      "contextSha256": "sha256:665835396c346e3ba8c77a8beca70417c313b9588d287e4015e19fac542df260",
       "readings": {
         "readerA": {
           "file": "u3-review-a.md",
@@ -825,7 +825,7 @@
     },
     {
       "unitId": "93c6400b-bb83-5885-b7cb-648f5ca0e365",
-      "contextSha256": "sha256:ccc3a10b60992995e944012c65b7f33ab97e1e7be78f0cac3f83fb79068aecc9",
+      "contextSha256": "sha256:78d088e201e900569569303c1f906e9736ebe34898f682c1c4bf5e20e914ffa2",
       "readings": {
         "readerA": {
           "file": "u4-review-a.md",
@@ -1076,6 +1076,255 @@
             "nullspace-construct"
           ],
           "minorError": "If a learner slips in one fraction for a weight but uses that value consistently in the column combination, apply the minor-slip deduction once and keep the later method credit.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ]
+    },
+    {
+      "unitId": "c4de9da1-bca0-535c-b913-8aa95bbe4f3c",
+      "contextSha256": "sha256:92e10e526415c0a14ff5ec18f982f4f53d4c725adde14dcbf08fb6c7a872a778",
+      "readings": {
+        "readerA": {
+          "file": "u5-review-a.md",
+          "sha256": "sha256:4e826d4226b4f6a583a4b5334efcadffa957b8a98d611ab361c19a98ad9d1f4c"
+        },
+        "readerB": {
+          "file": "u5-review-b.md",
+          "sha256": "sha256:f4fe4398576433ce6ff7cba3e238893ef5dba835ffef6c4277649c5160a57ff0"
+        },
+        "synthesis": {
+          "file": "u5-synthesis.md",
+          "sha256": "sha256:8c33967fc1680cc4bb6ab207a0676518a6fc8e31daf0208686d12327f67db137"
+        },
+        "visuals": {
+          "file": "u5-visuals.md",
+          "sha256": "sha256:3e2bc1eff5e50262616b899626ae98155fb8048cbc528da5125c415a53870f0a"
+        },
+        "profiles": {
+          "file": "u5.jsonl",
+          "sha256": "sha256:d9cbeae7c2ddf542ed0f1a217a0748643b24cb2597368979db95f11f95eabeb8"
+        }
+      },
+      "entryAndOutcome": "After the Part I and U5 openings, deriving a whole kernel in U4 permits the rectangular pivot staircase. The first paper then becomes reachable without any U2 goal. U4 solvability additionally prepares the affine family and U2 conceptual invertibility prepares the square rank case. Completing the unit means distinguishing unattainable outputs from attainable outputs with one or infinitely many preimages, and deriving the whole solution set for an actual matrix.",
+      "coreAndExtensions": "Five regular understanding goals, two closing papers and six recall cards. The first paper closes the homogeneous system, the pivot pattern of a rectangular matrix, and forward and reverse work with reduced form. The second assesses the affine family and the row/column rank cases. There is no separate extension here. The inverse algorithm on an augmented identity is reserved for its explicit first downstream use in finding the U6 left nullspace. Each paper can pass with some individual implications or reverse calculations missing; the criteria below state which omissions the total actually excludes.",
+      "actions": [
+        {
+          "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+          "firstUse": {
+            "34155562-0cfc-54e7-b6e4-29b65670497e": "Reversible row operations preserve the entire homogeneous solution set. Use this to interpret a vanished row and, separately, a missing pivot in a given column."
+          },
+          "action": "Search the remaining rows of a rectangular matrix, skip columns with no available pivot, recover the original row dependence and distinguish the two ranks when a later pivot can vanish."
+        },
+        {
+          "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+          "firstUse": {
+            "a3faa9ea-7ee2-59cb-9071-8ce11758795a": "Read the pivot and free positions from the echelon staircase before assigning one unit of weight to a chosen free coordinate and zero to all the others."
+          },
+          "action": "Back-substitute for each unit choice. Then leave the free coordinates arbitrary to establish exactly why the normalized directions generate every solution, including when a different pair of generators is supplied."
+        },
+        {
+          "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+          "firstUse": {
+            "6cd0f3be-960f-57c8-9385-676b2cae65e9": "The normalized directions identify their free coordinates and the corresponding pivot entries. Use these entries with the opposite sign when recovering the free columns of the reduced matrix."
+          },
+          "action": "Normalize pivots and clear the entries above them. Match the identity and free columns of the resulting matrix to the nullspace directions in their original coordinate order, including when pivot and free indices interleave."
+        },
+        {
+          "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+          "firstUse": {
+            "4e361263-14a5-5100-a819-7607d88a0f1f": "Read the normalized homogeneous directions from reduced form. They give every allowable difference between two solutions of the same target.",
+            "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2": "Test whether the chosen output is a column combination before interpreting a particular preimage. A zero coefficient row in the augmented system imposes a condition on the target."
+          },
+          "action": "Derive all compatibility conditions. For a compatible target find a particular solution, prove both inclusions for its translate of the kernel and check that changing the particular solution leaves the same set."
+        },
+        {
+          "goalId": "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad",
+          "firstUse": {
+            "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "Separate the question of an attainable target from the number of free coordinates in its nonempty solution set.",
+            "abab02f7-cb47-594a-b28c-ba6186ffbd77": "In the square full-rank case, connect R=I, zero kernel and exactly one preimage for every output to the definition of an invertible matrix."
+          },
+          "action": "Compare rank separately with the number of rows and the number of columns. Prove what follows for consistency and uniqueness in tall, wide, square and rank-deficient systems, including when a parameter removes one pivot."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
+          "firstUse": {
+            "4e361263-14a5-5100-a819-7607d88a0f1f": "The final item needs the reduction of pivot columns and the sign and ordering of the free columns, in both directions. The earlier staircase and normalized directions on this parameter matrix are required through this same path."
+          },
+          "omissions": [
+            {
+              "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+              "performance": "Lists putative pivot positions without any row elimination. No staircase calculation is supplied.",
+              "withheldSteps": [
+                "echelon-staircase"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+              "performance": "Leaves both items on the two normalized special directions entirely blank.",
+              "withheldSteps": [
+                "special-first",
+                "special-second"
+              ],
+              "ceiling": 11.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+              "performance": "Lists both correct normalized directions, without deriving either pair of pivot entries.",
+              "withheldSteps": [
+                "special-first",
+                "special-second"
+              ],
+              "ceiling": 12.5,
+              "requiredToPass": false,
+              "partialCredit": {
+                "special-first": 0.5,
+                "special-second": 0.5
+              }
+            },
+            {
+              "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+              "performance": "Omits the second normalized direction, the explanation of the entire concrete kernel and the forward reading of its directions from the free columns of R.",
+              "withheldSteps": [
+                "special-second",
+                "special-nullspace",
+                "reduced-nullspace"
+              ],
+              "ceiling": 10.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+              "performance": "Supplies no reduction operations, reduced matrix or forward construction of N from F. Full credit on the separate inverse-direction item still leaves the total below twelve.",
+              "withheldSteps": [
+                "reduced-divide",
+                "reduced-r",
+                "reduced-nullspace"
+              ],
+              "ceiling": 11.25,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+              "performance": "Shows the correct final R and derives N from F but documents no operations reducing the pivot columns.",
+              "withheldSteps": [
+                "reduced-divide"
+              ],
+              "ceiling": 13.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+              "performance": "Omits the entire reverse reconstruction of the fresh reduced matrix, including identifying its pivot columns.",
+              "withheldSteps": [
+                "reduced-pivots",
+                "reduced-backward"
+              ],
+              "ceiling": 13.75,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Work in the original row order. First replace row 3 by row 3 minus row 1 and replace row 2 by half of row 2 plus row 1. The new rows are (0,2,2,q) and (0,1,1,−2) respectively. Subtract twice the new row 2 from row 3. Column 3 has no remaining pivot and the last entry is q+4. At q=−4 subtract three times the new row 2 from row 1. This gives (1,0,−5,6) above (0,1,1,−2). Thus R is fully reduced despite the early choice to normalize; F gives (5,−1,1,0) and (−6,2,0,1) by negating its columns and inserting unit free coordinates.",
+          "alternativeCriteria": [
+            "echelon-staircase",
+            "reduced-divide",
+            "reduced-r",
+            "reduced-nullspace"
+          ],
+          "minorError": "If the free-column sign was copied incorrectly once but the learner correctly negates their own F and inserts the unit free coordinates, apply at most the single 0.5-point deduction. Explicit insistence that the pivot part equals +F is a conceptual error in the forward reading; the follow-through rule still preserves independent work.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "196b0e11-b14d-5576-8efd-97a9ea2411cd",
+          "firstUse": {
+            "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad": "Use rank against the two independent dimensions in item 2 to justify possible solution counts. The preceding full-solution argument carries the separate consistency condition and affine family in item 1."
+          },
+          "omissions": [
+            {
+              "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+              "performance": "Checks only the specified individual right-hand side. Gives no general compatibility condition or necessity or sufficiency proof.",
+              "withheldSteps": [
+                "complete-condition"
+              ],
+              "ceiling": 10.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "complete-condition": 0.25
+              }
+            },
+            {
+              "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+              "performance": "Derives the general compatibility condition, proves necessity and checks the target; leaves sufficiency unjustified.",
+              "withheldSteps": [
+                "complete-condition"
+              ],
+              "ceiling": 12.5,
+              "requiredToPass": false,
+              "partialCredit": {
+                "complete-condition": 2
+              }
+            },
+            {
+              "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+              "performance": "Gives a family but proves neither that every allowed value solves the equations nor that the family contains every solution.",
+              "withheldSteps": [
+                "complete-reason"
+              ],
+              "ceiling": 10.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+              "performance": "Proves that every parameter value gives a solution, without showing that every solution occurs.",
+              "withheldSteps": [
+                "complete-reason"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": false,
+              "partialCredit": {
+                "complete-reason": 1
+              }
+            },
+            {
+              "goalId": "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad",
+              "performance": "Omits the full-column-rank example, including the distinction between no solution and one solution.",
+              "withheldSteps": [
+                "rank-column"
+              ],
+              "ceiling": 10.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad",
+              "performance": "Omits the full-row-rank example, including universal consistency and the two free variables.",
+              "withheldSteps": [
+                "rank-row"
+              ],
+              "ceiling": 10.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad",
+              "performance": "Leaves only the square full-rank question entirely blank.",
+              "withheldSteps": [
+                "rank-square"
+              ],
+              "ceiling": 12.75,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Put the second row first. Its equation gives x=b₂−3z, and the original first row then gives y=b₂−b₁/2−z. Substitution in the third row gives b₃=2b₁−3b₂. This is necessary and sufficient since arbitrary z and the two displayed expressions solve all rows exactly when the condition holds. At (4,1,5), z=0 yields (1,−1,0). Using u=x instead of z gives all vectors (u,(u−4)/3,(1−u)/3): substitution verifies each, and every solution is recovered by taking u equal to its first coordinate.",
+          "alternativeCriteria": [
+            "complete-condition",
+            "complete-particular",
+            "complete-family",
+            "complete-reason"
+          ],
+          "minorError": "A single sign slip in evaluating the last coordinate of the solution with x=0 costs at most 0.5 overall and cannot reduce any other sound family argument. The affected item is worth only 0.25, which bounds the loss there. Deliberately treating a single checked value as a proof for all parameters removes the unsupported performance.",
           "minorSlipMaximumDeduction": 0.5
         }
       ]

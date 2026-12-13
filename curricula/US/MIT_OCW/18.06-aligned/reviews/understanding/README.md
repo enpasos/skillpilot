@@ -13,6 +13,8 @@ The 13 December edition has 114 understanding goals. For **36 of them**, the cou
 
 The [review index](review-index.json) identifies the texts that each pair of readers checked and the final synthesis for each unit. Its content binding includes the enclosing openings, the unit, its own lessons, assessment editions, the prerequisite closure and localized figure bytes. The two published book configurations must select exactly the indexed positive profiles. Each unit also has an explicit per-goal atomicity decision. The [course recall review](../recall/README.md) supplies the verified retrieval choices for all 114 goals. These reviews describe observable performances in the course. Scores and human approvals come from the corresponding learner and reviewer records.
 
+The course opening and the overview of Part III were revised after the U5 reading. A comparison with the reviewed U5 edition found two changed texts in the dependency and book context of each of U0–U5, the course overview and its opening. They now explain the four offered entries and the role of AutoPilot. The Part III edit distinguishes continuous projection from the finite Fourier transform and lies outside all six contexts. The comparison covered goal IDs and edges, assessment editions, both book languages, figure bytes and the goal-specific review material. The [independent follow-up](../units/root-followup-b.md) records the scope of the revised statements.
+
 From the repository root run the following command to see the goal IDs reviewed and open in each course unit.
 
     (cd app && npx tsx scripts/reportLinearAlgebraUnderstanding.ts --json)
