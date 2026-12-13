@@ -26,9 +26,15 @@ const released = physicsSignedArea.releasedAssessment
 assert.equal(released.reviewStatus, 'released')
 assert.deepEqual(released.signedAreasMetres, [-0.25, 2.25])
 assert.deepEqual([released.distanceMetres, released.ceilingWithoutAreaBalance, released.passingPoints], [2.5, 16, 17])
-const { representation, compression } = algebraCompression
-assert.deepEqual([representation.earnedForMatrix, compression.pairSquaredError, compression.singleSquaredError], [1, 272, 1379])
+const { representation, compression, measuredFit } = algebraCompression
+assert.deepEqual([representation.earnedForMatrix, compression.pairSquaredError, compression.singleSquaredError], [4, 272, 1379])
 assert.deepEqual([compression.omissionCeiling, compression.maxPoints, compression.passingPoints], [14, 20, 17])
+
+assert.deepEqual(measuredFit.prediction, [4, 4, -7])
+assert.deepEqual(measuredFit.residual, [1, -1, 0])
+assert.deepEqual(measuredFit.shortestFit, [6 / 121, -7 / 121, 6 / 121])
+assert.equal(measuredFit.alternativeSquaredNormIncrease, 2)
+assert.equal(measuredFit.measurementOmissionCeiling, 16)
 
 // Content in the full catalog does not make an assessment available in a particular offering.
 const hiddenPhysics = new Set(physicsOffered)

@@ -641,10 +641,52 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16.75;
                 }
             }
+            case "linear-algebra-u14-closing-task-transformations" -> {
+                if (autoPilot) {
+                    // A representation without evidence for all four columns earns bounded setup credit.
+                    missing = Set.of("mat-matrix");
+                    partialCredits = Map.of("mat-matrix", 0.75);
+                    expected = 16.75;
+                } else {
+                    // The single input is evaluated correctly but the full operator T is absent.
+                    missing = Set.of("lin-standard");
+                    expected = 16;
+                }
+            }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
-                // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
-                missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
-                expected = 14;
+                if (autoPilot) {
+                    // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
+                    missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
+                    expected = 14;
+                } else {
+                    // The operator and its two projectors are given, but the measured fit and minimum norm are blank.
+                    missing = Set.of("pinv-solve", "pinv-shortest");
+                    expected = 16;
+                }
+            }
+            case "linear-algebra-u15-closing-task-complex" -> {
+                if (autoPilot) {
+                    // One general Hermitian claim has no derivation, though the other argument is present.
+                    missing = Set.of("he-orth");
+                    partialCredits = Map.of("he-orth", 0.25);
+                } else {
+                    // An inverse is written down, but the adjoint rows never act on the measurement.
+                    missing = Set.of("un-inverse");
+                    partialCredits = Map.of("un-inverse", 0.25);
+                }
+                expected = 16.75;
+            }
+            case "linear-algebra-u15-closing-task-fourier" -> {
+                if (autoPilot) {
+                    // The factorization and row check are complete, but neither numerical half is evaluated or combined.
+                    missing = Set.of("fft-split", "fft-combine");
+                    expected = 16;
+                } else {
+                    // The general inverse and easier coefficients appear, without weighting the nontrivial measured mode.
+                    missing = Set.of("fm-coeff");
+                    partialCredits = Map.of("fm-coeff", 0.25);
+                    expected = 16.75;
+                }
             }
             default -> { return scoring.path("passingPoints").asDouble() - 1; }
         }
