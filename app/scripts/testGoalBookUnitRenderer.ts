@@ -247,6 +247,31 @@ const checkNestedHeadings = async (executablePath: string) => {
     assert.equal(await third.locator('#eq').count(), 1)
     assert.deepEqual(await pages('prose').allTextContents(), ['BeforeFirst line.Second line.', 'L'])
     assert.deepEqual(await pages('tall').allTextContents(), ['Given', 'M'])
+    const math = (formula: string, label: string) => `<span class="katex" style="display:inline-block;height:44px"><math>${formula}</math><a href="#${label}">${label}</a></span>`
+    const matrix = math('<mtable><mtr><mtd><mn>2</mn></mtd></mtr></mtable>', 'matrix')
+    const scalar = math('<mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mrow><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac>', 'scalar')
+    const inline = (id: string, lead: string, equation: string) => flow(id,
+      `<ol><li style="height:72px">Before</li><li>\n<p>${lead} ${equation} and explain this step.</p><p id="${id}">Check.</p></li></ol>`)
+    await page.setContent(`<style>* { margin:0; padding:0; }
+      .sheet-body { height:100px; overflow:hidden; }
+      ol { font:10px/20px sans-serif; }</style>
+      ${inline('matrix', 'Let', matrix)}${inline('scalar', 'Given', scalar)}`)
+    assert.deepEqual((await paginateGoalBookUnitPage(page)).overflows, [])
+    assert.deepEqual(await pages('matrix').allTextContents(), ['Before', '\nLet 2matrix and explain this step.Check.'])
+    const moved = pages('matrix').nth(1)
+    assert.equal(await moved.locator('ol').getAttribute('start'), '2')
+    assert.equal(await moved.locator('li:not(.continued) a[href="#matrix"]').count(), 1)
+    assert.match((await pages('scalar').allTextContents())[0], /Before\s+Given/u)
+    assert.match((await pages('scalar').allTextContents())[1], /scalar and explain this step/u)
+    await page.setContent(`<style>* { margin:0; padding:0; }
+      .sheet-body { height:110px; overflow:hidden; }
+      ol { font:10px/20px sans-serif; }
+      .katex { width:100%; line-height:10px; }</style>
+      ${flow('tall-inline', '<ol><li><p>Let ' + matrix.replace('height:44px', 'height:99px') + '</p></li></ol>')}`)
+    assert.deepEqual((await paginateGoalBookUnitPage(page)).overflows, [])
+    const tallInline = pages('tall-inline')
+    assert.deepEqual((await tallInline.allTextContents()).map(s => s.trim()), ['Let', '2matrix'])
+    assert.equal(await tallInline.nth(1).locator('li.continued .katex').count(), 1)
   } finally {
     await browser.close()
   }

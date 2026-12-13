@@ -806,18 +806,22 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
       partial = fit(next, head, body, hasEarlierContent || head.childElementCount > 0 || Boolean(head.textContent?.trim()))
       if (!partial.placed) partial = null
     }
-    if (kind === 'children' && !partial) {
-      // Keep a one-line numbered introduction with its displayed formula. On an empty sheet
-      // allow the ordinary split so even a formula as tall as the page can still be placed.
-      if (hasEarlierContent && head.matches('li') && parent.matches('ol') && head.childElementCount === 1) {
-        const lead = head.firstElementChild!
-        const next = tokens[low]
-        if (lead.matches('p') && next instanceof Element && next.matches('.katex-display')
-          && lead.getBoundingClientRect().height <= parseFloat(getComputedStyle(lead).lineHeight) + 1) {
-          head.remove()
-          return { placed: false, rest: block }
-        }
+    // Keep a one-line numbered introduction with its display or inline matrix. An inline
+    // matrix may be the first token of a split paragraph's continuation. Retrying the whole
+    // item preserves its number. On an empty sheet the ordinary split still applies.
+    if (hasEarlierContent && head.matches('li') && parent.matches('ol') && head.childElementCount === 1) {
+      const lead = head.firstElementChild!
+      const next = tokens[low]
+      const inline = partial?.rest?.firstChild
+      const beforeDisplay = !partial && next instanceof Element && next.matches('.katex-display')
+      const beforeMatrix = inline instanceof Element && inline.matches('.katex') && inline.querySelector('math mtable')
+      if ((beforeDisplay || beforeMatrix) && lead.matches('p')
+        && lead.getBoundingClientRect().height <= parseFloat(getComputedStyle(lead).lineHeight) + 1) {
+        head.remove()
+        return { placed: false, rest: block }
       }
+    }
+    if (kind === 'children' && !partial) {
       // Nothing from the next child fits. Move any trailing headings into the continuation.
       while (low > 0 && head.lastChild instanceof Element && head.lastChild.classList.contains('keep-with-next')) {
         head.lastChild.remove()
