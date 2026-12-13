@@ -11,7 +11,7 @@ export const isMaturityLevel = (value: unknown): value is MaturityLevel =>
   maturityOrder.includes(value as MaturityLevel)
 
 // Fixed grey-to-green styles, with literal classes for Tailwind's scanner.
-export const maturityClass: Record<MaturityLevel, string> = {
+export const maturityClass: Record<MaturityLevel | 'M8', string> = {
   M0: 'border-[#cbd5d0] bg-[#f1f4f2] text-[#33413a] dark:border-[#57635d] dark:bg-[#242b27] dark:text-[#e2e9e5]',
   M1: 'border-[#bdcec2] bg-[#e8efea] text-[#304539] dark:border-[#526f5e] dark:bg-[#26392e] dark:text-[#e0ece4]',
   M2: 'border-[#a6c3b0] bg-[#dceadf] text-[#294733] dark:border-[#547e63] dark:bg-[#294632] dark:text-[#e5f2e9]',
@@ -20,6 +20,7 @@ export const maturityClass: Record<MaturityLevel, string> = {
   M5: 'border-[#4e8f63] bg-[#7fb58f] text-[#183423] dark:border-[#80bd92] dark:bg-[#2f6b44] dark:text-[#f6fff8]',
   M6: 'border-[#2d7247] bg-[#367d4f] text-[#ffffff] dark:border-[#96d2a6] dark:bg-[#317648] dark:text-[#ffffff]',
   M7: 'border-[#164b2a] bg-[#1d5f35] text-[#ffffff] dark:border-[#b0ebbd] dark:bg-[#227b40] dark:text-[#ffffff]',
+  M8: 'border-[#153f29] bg-[#15482d] text-white dark:border-[#c0efd0] dark:bg-[#174c2f] dark:text-white',
 }
 export const maturityCopy = {
   de: {

@@ -81,11 +81,11 @@ export const CourseQualityLadder = ({ profile, language = 'de' }: {
     </p>}
     <dl className="mt-3 grid gap-x-4 gap-y-3 text-xs [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
       {profile.levels.map(({ level, status, evidence }) => {
-        const effectiveStatus = level === 'M8' ? 'planned' : currentBinding ? status : 'not_evidenced'
+        const effectiveStatus = level === 'M8' && current !== 'M8' ? 'planned' : currentBinding ? status : 'not_evidenced'
         const state = effectiveStatus === 'verified' ? copy.verified
           : effectiveStatus === 'partial' ? copy.partial
             : effectiveStatus === 'planned' ? copy.planned : copy.notEvidenced
-        const badgeClass = effectiveStatus === 'verified' && level !== 'M8' ? maturityClass[level]
+        const badgeClass = effectiveStatus === 'verified' ? maturityClass[level]
           : effectiveStatus === 'partial'
             ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-200'
             : 'border-border-color text-text-secondary'
@@ -101,7 +101,7 @@ export const CourseQualityLadder = ({ profile, language = 'de' }: {
         return <div key={level} data-course-milestone={level} data-evidence-status={effectiveStatus}
           className="min-w-0">
           <dt className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
-            <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-semibold ${level === 'M8' ? 'border-dashed' : ''} ${badgeClass}`}>{level}</span>
+            <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-semibold ${effectiveStatus === 'planned' ? 'border-dashed' : ''} ${badgeClass}`}>{level}</span>
             <span className="font-medium text-text-primary">{copy.stages[level].title}</span>
           </dt>
           <dd className="mt-1 min-w-0 text-text-secondary">

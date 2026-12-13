@@ -40,6 +40,7 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
 
     private final ObjectMapper objectMapper;
     private final List<Path> statusPaths;
+    private final RepositoryLearningUnitQualityAwards courseAwards;
 
     @Autowired
     public RepositoryCurriculumQualitySnapshotProvider(ObjectMapper objectMapper) {
@@ -49,14 +50,16 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
     RepositoryCurriculumQualitySnapshotProvider(ObjectMapper objectMapper, List<Path> statusPaths) {
         this.objectMapper = objectMapper;
         this.statusPaths = List.copyOf(statusPaths);
+        this.courseAwards = new RepositoryLearningUnitQualityAwards(objectMapper, this.statusPaths);
     }
 
     @Override
     public String revision() {
         try {
             Path path = statusPaths.stream().filter(Files::isRegularFile).findFirst().orElse(null);
-            return path == null ? "missing" : path.toAbsolutePath() + ":"
+            String schoolRevision = path == null ? "missing" : path.toAbsolutePath() + ":"
                     + Files.getLastModifiedTime(path).toMillis() + ":" + Files.size(path);
+            return schoolRevision + ":" + courseAwards.revision();
         } catch (Exception exception) {
             return "unavailable";
         }
@@ -64,6 +67,11 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
 
     @Override
     public CurriculumQualitySnapshot load() {
+        var schools = loadSchools();
+        return new CurriculumQualitySnapshot(schools.byLandscapeId(), schools.canonicalSubjects(), courseAwards.load());
+    }
+
+    private CurriculumQualitySnapshot loadSchools() {
         Path statusPath = statusPaths.stream()
                 .filter(Files::isRegularFile)
                 .findFirst()

@@ -234,7 +234,7 @@ public class CurriculaService {
                     CANONICAL_GYMNASIUM_ROOT_ID.equals(curriculumId) ? null : summarizeTrial(champions),
                     (int) subjectQuality.stream().filter(q -> q.humanTrial() != null
                             && !"not_started".equals(q.humanTrial().state())).count(),
-                    courseQualityProfileService == null ? null : courseQualityProfileService.project(landscape)));
+                    courseQualityProfileService == null ? null : courseQualityProfileService.project(landscape, qualitySnapshot.standaloneOfferings().get(curriculumId))));
         }
 
         result.sort(Comparator.comparing(CurriculumOverview::title, String.CASE_INSENSITIVE_ORDER));

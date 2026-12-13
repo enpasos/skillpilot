@@ -6,11 +6,22 @@ export type CurriculumQualityStatus = typeof curriculumQualityStatuses[number]
 export type CurriculumQualityFilter = CurriculumQualityStatus | 'all'
 export const courseQualityMaturityLevels = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'] as const
 export type CourseQualityMaturityLevel = typeof courseQualityMaturityLevels[number]
+export const centralMaturityEvidenceUrl = 'https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json'
 export interface CourseQualityProfile {
   profileId: 'unit-course-v1'
   scope: 'full' | 'partial'
   bindingStatus: 'current' | 'stale' | 'unavailable'
-  highestVerifiedLevel: Exclude<CourseQualityMaturityLevel, 'M8'> | null
+  highestVerifiedLevel: CourseQualityMaturityLevel | null
+  centralAward?: {
+    rulesVersion: 'learning-unit-quality-v1'
+    offeringId: string
+    contentSha256: string
+    projectionSha256: string
+    evidenceSha256: string
+    units: number
+    understandingGoals: number
+    assessments: number
+  } | null
   levels: {
     level: CourseQualityMaturityLevel
     status: 'verified' | 'partial' | 'not_evidenced' | 'planned'
@@ -56,7 +67,7 @@ export const getCurriculumQualityStatus = (
 export const getGymnasiumSubjectQualityStatus = getCurriculumQualityStatus
 /** Only an explicit, complete server profile selects the course ladder. */
 export const getCourseQualityProfile = (
-  candidate: { courseQualityProfile?: unknown } | null | undefined,
+  candidate: { curriculumId?: string; courseQualityProfile?: unknown } | null | undefined,
 ): CourseQualityProfile | null => {
   const value = candidate?.courseQualityProfile
   if (!value || typeof value !== 'object') return null
@@ -65,14 +76,27 @@ export const getCourseQualityProfile = (
     || !['full', 'partial'].includes(profile.scope as string)
     || !['current', 'stale', 'unavailable'].includes(profile.bindingStatus as string)
     || !(profile.highestVerifiedLevel === null
-      || courseQualityMaturityLevels.slice(0, -1).includes(profile.highestVerifiedLevel as CourseQualityMaturityLevel))
+      || courseQualityMaturityLevels.includes(profile.highestVerifiedLevel as CourseQualityMaturityLevel))
     || !Array.isArray(profile.levels) || profile.levels.length !== courseQualityMaturityLevels.length) return null
+  const central = profile.centralAward as Record<string, unknown> | null | undefined
+  const awarded = profile.highestVerifiedLevel === 'M8'
+  if (awarded) {
+    if (profile.scope !== 'full' || profile.bindingStatus !== 'current' || !central
+      || central.rulesVersion !== 'learning-unit-quality-v1' || !candidate?.curriculumId
+      || central.offeringId !== candidate.curriculumId
+      || ![central.contentSha256, central.projectionSha256, central.evidenceSha256]
+        .every(value => typeof value === 'string' && /^sha256:[0-9a-f]{64}$/.test(value))
+      || ![central.units, central.understandingGoals, central.assessments]
+        .every(value => typeof value === 'number' && Number.isSafeInteger(value) && value > 0)) return null
+  } else if (central != null) return null
   const validLevels = profile.levels.every((item: unknown, index: number) => {
     if (!item || typeof item !== 'object') return false
     const row = item as Record<string, unknown>
     return row.level === courseQualityMaturityLevels[index]
       && ['verified', 'partial', 'not_evidenced', 'planned'].includes(row.status as string)
-      && (row.level !== 'M8' || row.status === 'planned')
+      && (!awarded || (row.status === 'verified' && Array.isArray(row.evidence) && row.evidence.length > 0))
+      && (row.level !== 'M8' || row.status === (awarded ? 'verified' : 'planned'))
+      && (!awarded || row.level !== 'M8' || (Array.isArray(row.evidence) && row.evidence.includes(centralMaturityEvidenceUrl)))
       && Array.isArray(row.evidence) && row.evidence.every((link: unknown) => typeof link === 'string')
   })
   return validLevels ? value as CourseQualityProfile : null
@@ -83,6 +107,9 @@ export const getVerifiedCourseMaturity = (
   profile: CourseQualityProfile,
 ): CourseQualityProfile['highestVerifiedLevel'] => {
   if (profile.bindingStatus !== 'current' || !profile.highestVerifiedLevel) return null
+  if (profile.highestVerifiedLevel === 'M8' && !getCourseQualityProfile({
+    curriculumId: profile.centralAward?.offeringId, courseQualityProfile: profile,
+  })) return null
   const index = courseQualityMaturityLevels.indexOf(profile.highestVerifiedLevel)
   return profile.levels.slice(0, index + 1).every((item) => item.status === 'verified')
     ? profile.highestVerifiedLevel : null

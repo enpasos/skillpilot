@@ -156,21 +156,32 @@ class CourseQualityProfileServiceTest {
                         + "courseQualityProfile.contentSha256; measured live digest is %s", current)
                 .isEqualTo(current);
         assertThat(actualService.project(actual).highestVerifiedLevel()).isEqualTo("M7");
-        assertThat(actualService.project(actual).levels().get(7).status()).isEqualTo("planned");
+        assertThat(actualService.project(actual).levels().getLast().status()).isEqualTo("planned");
+        var publication = new RepositoryCurriculumQualitySnapshotProvider(mapper);
         var curricula = new CurriculaService(live, mock(MasteryRepository.class), mock(LearnerRepository.class),
                 mock(CurriculumChampionRepository.class), mock(GitHubStatsService.class), mock(LearnerService.class),
-                mock(CompositionViewService.class), mapper, CurriculumQualitySnapshotProvider.CurriculumQualitySnapshot::empty);
+                mock(CompositionViewService.class), mapper, publication);
         ReflectionTestUtils.setField(curricula, "courseQualityProfileService", actualService);
         curricula.refreshMetrics();
         var mvc = MockMvcBuilders.standaloneSetup(new CurriculaController(curricula))
                 .setMessageConverters(new MappingJackson2HttpMessageConverter(mapper)).build();
-        mvc.perform(get("/api/ui/curricula"))
-                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.bindingStatus").value("current"))
-                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.highestVerifiedLevel").value("M7"))
-                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[6].status").value("verified"))
-                .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[7].status").value("planned"))
-                .andExpect(jsonPath("$.curricula[0].title").value(actual.getTitle()))
-                .andExpect(jsonPath("$.curricula[0].titleEn").value(actual.getTitleEn()));
+        var observed = new java.util.ArrayList<com.fasterxml.jackson.databind.JsonNode>();
+        for (String endpoint : List.of("/api/ui/curricula", "/api/ui/hall-of-fame")) {
+            var result = mvc.perform(get(endpoint))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.bindingStatus").value("current"))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.highestVerifiedLevel").value("M8"))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[7].status").value("verified"))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.offeringId").value(actual.getLandscapeId()))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.units").value(21))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.understandingGoals").value(114))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.assessments").value(36))
+                    .andExpect(jsonPath("$.curricula[0].title").value(actual.getTitle()))
+                    .andExpect(jsonPath("$.curricula[0].titleEn").value(actual.getTitleEn())).andReturn();
+            observed.add(mapper.readTree(result.getResponse().getContentAsByteArray()).path("curricula").get(0));
+        }
+        assertThat(observed.getFirst()).isEqualTo(observed.getLast());
+        assertThat(observed.getFirst().path("qualityStatus").asText()).isNotEqualTo("human_trial_completed");
+        assertThat(observed.getFirst().path("humanTrial").path("state").asText()).isNotEqualTo("completed");
     }
 
     private void assertStale() {
