@@ -220,8 +220,13 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
       if (childUnits.length) singles.push(single)
     }
   }
+  assert.equal(arrows, 207, 'the 21 boards of the course draw 207 arrows')
+  // In U9 the inverse formula, Cramer's rule and volume each lead directly to the second assessment.
+  const u9 = getLearningScopeRelations(course, boardOf('u9'))
+  assert.equal(u9.length, 14)
+  assert.deepEqual(u9.filter(edge => edge.target === clusterOf('u9-closing-task-cofactors')).map(edge => edge.source).sort(),
+    ['u9-inverse-formula', 'u9-cramer', 'u9-volume'].map(clusterOf).sort())
   // The separate U14 compression goal adds a second entry path on that board.
-  assert.equal(arrows, 206, 'the 21 boards of the course draw 206 arrows')
   const compression = clusterOf('u14-signal-compression')
   const compressionTask = clusterOf('u14-closing-task-compression-pseudoinverse')
   const u14 = getLearningScopeRelations(course, boardOf('u14'))
