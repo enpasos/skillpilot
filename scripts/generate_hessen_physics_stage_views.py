@@ -19,7 +19,7 @@ from generate_physics_partial_orders import (
     INTERFEROMETER, VECTOR_SECTION, acquisition_placements, contextual_targets, course_seeds, partial_order,
 )
 from generate_physics_arrow_places import apply_arrow_places, with_arrow_places
-from generate_physics_force_places import apply_force_places, complete_force_authoring, with_clean_force_input, GOALS as FORCE_GOAL_IDS, DECISIONS as FORCE_DECISIONS
+from generate_physics_force_places import apply_force_places, complete_force_authoring, with_clean_force_input, GOALS as FORCE_GOAL_IDS, IDS as FORCE_REFERENCES, DECISIONS as FORCE_DECISIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / "curricula/DE/Gymnasium/composition-views/physik"
@@ -392,9 +392,8 @@ def author_motion_tasks(view):
     tasks = motion_tasks()
     targets = role_atoms(result)["target"]
     place_motion_opening(result, targets)
-    # Where the year-specific and combined views give a goal different sections, use the
-    # established task placement rule: the task follows the goal's actual section at read time.
-    automatic = result["scope"].get("jurisdiction", "DE") in {"DE", "DE-SL", "DE-SN", "DE-ST"}
+    state = result["scope"].get("jurisdiction", "DE")
+    upper = result["scope"]["stage"] == "SekII"
     pending = {goal: task for goal, task in tasks.items() if goal in targets}
 
     def place(nodes):
@@ -411,8 +410,26 @@ def author_motion_tasks(view):
         phase, = (n for n in walk(result["rootNodes"]) if n.get("id") == "physics-e-phase")
         index = next(i for i, n in enumerate(phase["children"]) if n.get("id") == "physics-e1-motion")
         phase["children"][index + 1:index + 1] = [{"kind": "goalEntry", "goalId": task} for task in pending.values()]
-    elif automatic:
-        result["rootNodes"].extend({"kind": "goalEntry", "goalId": task} for task in pending.values())
+    elif pending and state in {"DE", "DE-SL", "DE-SN", "DE-ST", "DE-RP"}:
+        # Some courses introduce the underlying concept early for another topic.
+        # Assess it independently with mechanics, after the relevant learning goals.
+        sections = {node["id"]: node for node in walk(result["rootNodes"]) if "children" in node}
+        target = {
+            "DE": "physics-e1-motion",
+            "DE-SL": "physics-sl-e-topic-a23348c3fbeb",
+            "DE-SN": "physics-sn-j9-topic-52c60cfb944b",
+            "DE-ST": ("physics-acquisition-262f807a-30d0-503e-986f-856cbd048e8e" if upper
+                      else "physics-st-j9-topic-c3f9e8323c3a"),
+            "DE-RP": "physics-rp-e-topic-561eabe2b4a1",
+        }[state]
+        for goal, task in pending.items():
+            parent = "physics-sn-unit-q11" if state == "DE-SN" and (upper or goal == MOTION_TANGENT) else target
+            children = sections[parent]["children"]
+            # Keep the force tasks and preparations at their reviewed end of the section.
+            at = len(children)
+            while at and children[at - 1].get("goalId") in FORCE_REFERENCES:
+                at -= 1
+            children.insert(at, {"kind": "goalEntry", "goalId": task})
     else:
         place(result["rootNodes"])
         if pending:

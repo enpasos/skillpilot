@@ -14,7 +14,15 @@ Eine Schülerin kann nach der Umkehr eines Wagens den neuen Ort und die gefahren
 
 Jede der vier Aufgaben prüft genau ein Ziel und setzt nur dieses Ziel unmittelbar voraus. Die frühere Messaufgabe behält ihr Ziel und ihre ID. So bleibt eine bestandene Messung gültig und die Beurteilung einer gleichförmigen Bewegung wird getrennt nachgewiesen.
 
-In Hessen folgen die drei neuen Aufgaben in der Einführungsphase unmittelbar auf E.1. Die bestehende Freigabe der Teilprüfungen von E.1 bleibt gültig. Im landesfreien Angebot, im Saarland, in Sachsen und in Sachsen-Anhalt unterscheiden sich die Abschnitts-IDs zwischen kombinierten und stufenspezifischen Ansichten. Dort ordnet die vorhandene Aufgabenplatzierung die Aufgabe beim Lesen zu. In den übrigen Ansichten folgt jede neue Aufgabe direkt auf das geprüfte Ziel. In Bayern wird die vorhandene Messaufgabe in vier Konfigurationen in Ph8.3 sichtbar.
+## Wann wird die Bewegung geprüft?
+
+Ein früher Lernort für eine Voraussetzung kann für die selbstständige Anwendung zu früh sein. Vor der Korrektur hätte die automatische Platzierung in Sachsen die neue Flächenaufgabe im sechsten Schuljahr bei den Farben angeboten. Im Saarland wären die drei neuen Aufgaben in Klasse 9 bei der Brechung erschienen. Die [Kursprobe](../../../../../../../app/scripts/testLearningFlowInventory.ts) prüft deshalb auch nach dem Zusammenführen der Kurse den tatsächlichen Ort der Prüfung.
+
+- In Sachsen steht die Flächenaufgabe bei den Bewegungsgesetzen in Klasse 9. Dort wird auch die gleichförmige Bewegung geprüft, wenn sie ein reguläres Ziel ist. Der Vergleich mit der Tangentensteigung folgt in Klasse 11. Wer erst mit der Sek II beginnt, bearbeitet die vorgesehenen Aufgaben in Klasse 11. Der [sächsische Lehrplan](../../../../input/SN/lehrplan-gymnasium-physik-sachsen-2025.pdf) behandelt die Flächen in Klasse 9 und die vertiefte Kinematik in Klasse 11 (PDF-Seiten 37, 47 und 57).
+- Im Saarland stehen die Aufgaben in der Einführungsphase bei „Kraft und Bewegung“. In der reinen Sek I entfällt die Prüfung. In Sachsen-Anhalt gehören die Aufgaben zur Mechanik in Klasse 9 oder beim Einstieg in die Oberstufe zur Wiederholung der Bewegungsdiagramme. In Rheinland-Pfalz stehen sie bei den Bewegungsänderungen.
+- Im landesfreien Angebot stehen die Aufgaben in der Einführungsphase, in Hessen direkt nach E.1. Die bisherigen hessischen Teilprüfungen bleiben gültig. In den übrigen Ansichten folgt jede neue Aufgabe direkt auf das geprüfte Ziel. In Bayern wird die vorhandene Messaufgabe in vier Konfigurationen in Ph8.3 sichtbar.
+
+Der Abgleich betrifft die drei neuen Aufgaben. Die früheren Lernorte einzelner Voraussetzungen bei der Optik und die erste eigene Geschwindigkeitsmessung in Klasse 6 in Sachsen bleiben gesondert zu prüfen.
 
 ## Wo beginnt die Einheit?
 

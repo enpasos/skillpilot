@@ -107,9 +107,24 @@ for (const { label, viewIds, projection: p } of result.configurations) {
   for (const task of [steadyTask, areaTask, tangentTask]) {
     if (!targets.has(task.id)) continue
     assert.equal(owner(task.id).length, 1, label)
-    // The released Hessian E.1 pilot keeps its original part assessments.
-    const expected = scopes.get(viewIds[0]) === 'DE-HE' ? ['physics-e-phase'] : owner(coverage(task)[0])
-    assert.deepEqual(owner(task.id), expected, label)
+    // Early use of a prerequisite in a different topic must not move its independent
+    // assessment there. Check the learner's section after the runtime placement rule.
+    const state = scopes.get(viewIds[0])
+    const upper = views.find(v => v.viewId === viewIds[0]).scope.stage === 'SekII'
+    let section: string | undefined
+    if (state === 'DE-HE') section = 'physics-e-phase'
+    if (state === 'DE') section = 'physics-e1-motion'
+    if (state === 'DE-SL') section = 'physics-sl-e-topic-a23348c3fbeb'
+    if (state === 'DE-RP') section = 'physics-rp-e-topic-561eabe2b4a1'
+    if (state === 'DE-SN') section = upper || task === tangentTask
+      ? 'physics-sn-unit-q11' : 'physics-sn-j9-topic-52c60cfb944b'
+    if (state === 'DE-ST') section = upper
+      ? 'physics-acquisition-262f807a-30d0-503e-986f-856cbd048e8e' : 'physics-st-j9-topic-c3f9e8323c3a'
+    const assessed = coverage(task)[0]
+    assert.deepEqual(owner(task.id), section ? [section] : owner(assessed), label)
+    if (section && p.targetOrder) {
+      assert(p.targetOrder.indexOf(assessed) < p.targetOrder.indexOf(task.id), label + ' ' + task.title)
+    }
   }
   if (['DE-BY', 'DE-BE'].includes(scopes.get(viewIds[0]) ?? '')) {
     const local = p.units.filter(u => u.id === 'physics-motion-cart')

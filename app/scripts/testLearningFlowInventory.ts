@@ -109,7 +109,14 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
       assert.equal(task.examData.scoring.passingPoints, threshold)
       assert.equal(task.minorSlipCredit, maximum - 0.5)
       assert.equal(task.examData.reviewStatus, 'released')
-      assert(p.placements.some(m => 'own' in m && (m.own as string[]).includes(task.id)), p.key)
+      const places = p.placements.filter(m => 'own' in m && (m.own as string[]).includes(task.id))
+      assert.equal(places.length, 1, p.key)
+      // An earlier preparation for optics must not make a sixth grader take the mechanics exam.
+      if (prefix !== 'cd182a3c' && (p.jurisdiction === 'DE-SN' || p.jurisdiction === 'DE-SL')) {
+        const expected = p.jurisdiction === 'DE-SL' ? 'physics-sl-e-topic-a23348c3fbeb'
+          : p.key.includes('-sekii-') || prefix === '235a6d5f' ? 'physics-sn-unit-q11' : 'physics-sn-j9-topic-52c60cfb944b'
+        assert('id' in places[0] && places[0].id === expected, p.key + ' ' + prefix)
+      }
     }
     const cart = p.assessments.find(t => t.id.startsWith('ee7d5f3d'))
     if (cart) {
