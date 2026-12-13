@@ -2474,6 +2474,315 @@
           "sha256": "sha256:acc652036f5849e28feee80ff204e83fea96dea4d0b0614639e1bf250c16551b"
         }
       }
+    },
+    {
+      "unitId": "454f042d-d860-5ce6-bce2-c7883585301e",
+      "entryAndOutcome": "Six understanding goals take the learner from a projection proof of least squares through a two-parameter fit, orthonormal coordinates, Gram–Schmidt and a QR-based solution. The two available papers sample these performances; their scores describe the particular omissions below.",
+      "coreAndExtensions": "Both papers, all six understanding goals and the unit deck belong to this standalone offering. Each exam has its own passing score. Passing one supplies evidence only for the work in that paper. The rank-deficient extension, both signs of a square completion, general idempotence and the final numerical residual check are not individually guaranteed by a pass.",
+      "actions": [
+        {
+          "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+          "firstUse": {
+            "9fe43b35-ead9-56c0-b51f-a49955ab9074": "Project onto the actual column space and use the residual orthogonal to that space to prove the minimum by a Pythagorean identity."
+          },
+          "action": "Find the closest attainable right-hand side and characterize the minimizing coefficients by a proof for every candidate. Test uniqueness with the column kernel."
+        },
+        {
+          "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+          "firstUse": {
+            "228639dc-0c39-5266-a6ea-7ac250441d83": "The design columns encode intercept and slope. The normal equations and the residual perpendicular to their span identify the best fit."
+          },
+          "action": "Fit an intercept and slope to measurements and test the signed errors against both design columns. Decide which added measurement preserves the fit."
+        },
+        {
+          "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+          "firstUse": {
+            "8414a743-eefe-5e8e-bec3-87cf1d3837a9": "Evaluate inner products to determine perpendicularity and normalize the missing direction.",
+            "1f688a50-a204-52e7-97df-f402b10830e5": "Read the products of column pairs as entries of the transpose product and apply the transpose to retrieve coordinates.",
+            "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Use independence and dimension to identify when the columns fill the entire target and the isometry is invertible."
+          },
+          "action": "Use unit lengths and all cross inner products to recognize or complete an orthonormal family, read coordinates and distinguish inversion for a square matrix from a rectangular isometry."
+        },
+        {
+          "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+          "firstUse": {
+            "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "The coordinate inner products are independent weights and the Gram matrix of the basis is the identity.",
+            "96f30cd1-5100-538d-8afb-34ce59bd8221": "Identify the operator that fixes the range and discards the perpendicular residual for arbitrary inputs."
+          },
+          "action": "Build the projector from orthonormal columns and use component weights to recover projected vectors, their lengths and columns of the operator."
+        },
+        {
+          "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+          "firstUse": {
+            "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "Check the orthonormal basis after normalization and explain why it gives coordinates in each generated span.",
+            "f650ceda-a170-571f-9c78-655ab9821d96": "Subtract the actual component along each previous direction when forming the next perpendicular remainder."
+          },
+          "action": "Remove projections on preceding directions and normalize nonzero remainders. Check intermediate spans and recognize exactly when a zero remainder makes normalization impossible."
+        },
+        {
+          "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+          "firstUse": {
+            "00c5180c-f41a-5a3e-84fa-65035cc042df": "Each column decomposes in its own and preceding normalized directions, giving an upper triangular coefficient matrix.",
+            "228639dc-0c39-5266-a6ea-7ac250441d83": "The residual has to be orthogonal to the column space. This identifies the triangular system for the minimizing coefficients even when the exact system is inconsistent."
+          },
+          "action": "Read the factor coefficients in the computed orthonormal frame. Use the resulting triangular matrix to solve a least squares problem and verify its residual."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "526ab6b8-71d3-51f2-b09e-f6d4fd8d57cb",
+          "firstUse": {
+            "d02a25f0-ee57-5556-b8f5-815566cbaa6a": "Item 2 constructs the two design columns and computes and checks signed vertical errors. The reverse measurement uses the old and extended residual equations.",
+            "d7420c0d-a0b1-547f-aadb-55047cc51350": "Item 3 centers the times to obtain perpendicular directions. It uses the two unit-vector coefficients to project both the measurements and the first coordinate vector."
+          },
+          "omissions": [
+            {
+              "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+              "performance": "Uses only individual numerical comparisons for global optimality and gives no argument for arbitrary coefficients or its equality condition.",
+              "withheldSteps": [
+                "ls-split",
+                "ls-inequality",
+                "ls-minimum",
+                "ls-equality"
+              ],
+              "ceiling": 13,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+              "performance": "States both residual conditions but performs neither on the fitted measurements.",
+              "withheldSteps": [
+                "fit-sums"
+              ],
+              "ceiling": 13.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "fit-sums": 0.25
+              }
+            },
+            {
+              "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+              "performance": "Completely checks one independent residual direction, omitting the other.",
+              "withheldSteps": [
+                "fit-sums"
+              ],
+              "ceiling": 15.25,
+              "requiredToPass": false,
+              "partialCredit": {
+                "fit-sums": 1.75
+              }
+            },
+            {
+              "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+              "performance": "Quotes the projector or first column without any concrete component calculation.",
+              "withheldSteps": [
+                "onp-column"
+              ],
+              "ceiling": 13.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "onp-column": 0.5
+              }
+            },
+            {
+              "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+              "performance": "Derives both concrete component weights, but never combines them into the projected first column.",
+              "withheldSteps": [
+                "onp-column"
+              ],
+              "ceiling": 15.25,
+              "requiredToPass": false,
+              "partialCredit": {
+                "onp-column": 2
+              }
+            },
+            {
+              "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+              "performance": "Omits the length computation and idempotence proof, giving a correct concrete projector action elsewhere.",
+              "withheldSteps": [
+                "onp-length",
+                "onp-matrix"
+              ],
+              "ceiling": 16.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+              "performance": "Omits the entire family for the dependent extension, with the original numerical computation and proof complete.",
+              "withheldSteps": [
+                "ls-dependent"
+              ],
+              "ceiling": 16.25,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Center times to diagonalize the fitting equations. Derive the minimum by completing squares, by the Gram quadratic form with a sign proof, or by the orthogonal residual split. Evaluate the projector by matrix multiplication or by resolving the input along an equivalent orthogonal basis and relating the coefficients to the unit directions.",
+          "alternativeCriteria": [
+            "ls-split",
+            "ls-inequality",
+            "fit-normal",
+            "fit-sums",
+            "onp-column"
+          ],
+          "minorError": "A single sign slip in a fitted height with otherwise valid mathematics loses at most 0.5 points once. Continue with the learner’s own heights and residual; a check that detects the error is mathematical evidence.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
+          "firstUse": {
+            "7c59107d-6dfb-596a-9d7c-9532891b36ed": "Item 3 requires the concrete triangular coefficients of the computed frame, a valid deduction of the least squares system and numerical back substitution. The supplied right-hand side is outside the column space."
+          },
+          "omissions": [
+            {
+              "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+              "performance": "Omits the concrete square completion as well as both uses of its transpose for numerical coordinates. General norm and rectangular rank arguments are still supplied.",
+              "withheldSteps": [
+                "onc-backward",
+                "onc-inverse",
+                "onc-weight"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+              "performance": "Omits the entire two-sign completion criterion but performs the other coordinate tasks with a correct positive-sign column.",
+              "withheldSteps": [
+                "onc-backward"
+              ],
+              "ceiling": 13.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+              "performance": "Omits construction of both successive remainders and their normalization, with abstract span and breakdown results still correct.",
+              "withheldSteps": [
+                "gs-second",
+                "gs-third",
+                "gs-unit"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+              "performance": "Omits the complete equality-of-spans argument and the breakdown parameter.",
+              "withheldSteps": [
+                "gs-span",
+                "gs-backward"
+              ],
+              "ceiling": 14.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+              "performance": "Gives only the factor formula, no concrete factor coefficients and no concrete scaled factor.",
+              "withheldSteps": [
+                "qr-r",
+                "qr-scale"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "qr-r": 0.25
+              }
+            },
+            {
+              "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+              "performance": "Provides no least squares derivation and performs no triangular solve, even with both factors and scaling correct.",
+              "withheldSteps": [
+                "qr-derive",
+                "qr-least"
+              ],
+              "ceiling": 11.25,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+              "performance": "Gives a valid general derivation, without performing any back-substitution step on this input.",
+              "withheldSteps": [
+                "qr-derive",
+                "qr-least"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "qr-derive": 0.5
+              }
+            },
+            {
+              "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+              "performance": "Substitutes and executes triangular arithmetic while never establishing why its solution fits the inconsistent system, including by a residual check.",
+              "withheldSteps": [
+                "qr-derive",
+                "qr-least"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "qr-derive": 0.25,
+                "qr-least": 0.25
+              }
+            },
+            {
+              "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+              "performance": "Derives and solves the numerical triangular system correctly but gives neither the residual nor its orthogonality check.",
+              "withheldSteps": [
+                "qr-least"
+              ],
+              "ceiling": 14.5,
+              "requiredToPass": false,
+              "partialCredit": {
+                "qr-least": 1.75
+              }
+            }
+          ],
+          "validAlternative": "Find a normal by a cross product or by solving the two orthogonality constraints. Classical and modified Gram–Schmidt or equivalent residual equations give the same directions. Read R from the column expansions or Q-transpose times A. Least squares follows either from the normal equations or from the perpendicular residual in the Q coordinates. Checking against the original columns or the Q columns is equivalent.",
+          "alternativeCriteria": [
+            "onc-backward",
+            "gs-third",
+            "qr-r",
+            "qr-derive",
+            "qr-least"
+          ],
+          "minorError": "With the orthogonal projection or triangular procedure visibly correct, deduct at most 0.5 for one arithmetic slip. Use the learner’s coefficients in downstream steps; a persistent use of the inconsistent exact system as the minimizing model is assessed separately.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:5624b04ebca819ca027e2ed8dbddd232c6401e5c13010e8669713ebfc2ca2a68",
+      "readings": {
+        "readerA": {
+          "file": "u8-review-a.md",
+          "sha256": "sha256:526af1dd998496fc7b253264f5841e0885956c9fe13d2cc149f60720050bd90b"
+        },
+        "readerB": {
+          "file": "u8-review-b.md",
+          "sha256": "sha256:34fc64e79319083974493fdb2d8c524b5635a06776dffe332d3c23ca9a45bb9e"
+        },
+        "synthesis": {
+          "file": "u8-synthesis.md",
+          "sha256": "sha256:db4d5d5dcf281ce5ad6ba6c343fab191b8ab7356441ad5a88f8326ebf575b9bf"
+        },
+        "visuals": {
+          "file": "u8-visuals.md",
+          "sha256": "sha256:35f3664d11fe2f8626f40f72d8956133ac41725ed40078045c7572d017ae6a22"
+        },
+        "profiles": {
+          "file": "u8.jsonl",
+          "sha256": "sha256:19db4099ac2bcff668001e86906f67c6fede53530fb5487dc7dcc2bc6b008e34"
+        }
+      },
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "u8-feedback.json",
+          "sha256": "sha256:1e5d5ee04513fc17944f6bb83268e66070e4cfc477b87243e4ee0fd7b9c0a3fb"
+        },
+        "review": {
+          "file": "u8-feedback-review.json",
+          "sha256": "sha256:90748790f3f735c6a4a00134f53d927828cccf816a5bbf0fa2f322bd1226247a"
+        }
+      }
     }
   ]
 }

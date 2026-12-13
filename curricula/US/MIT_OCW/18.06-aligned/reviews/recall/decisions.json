@@ -124,11 +124,11 @@
       "deckId": "us_skillpilot_linear_algebra_u8",
       "de": {
         "file": "us_skillpilot_linear_algebra_u8_deck.de.json",
-        "sha256": "6d22b6c8c542acc9c82f536b7f30cd8cf1f49ea9bc94abfb83b78af88fc9c1de"
+        "sha256": "56f5d9c94dc822d662c1a56e228a8b03e1a20ae0aeba8a5595ffa1911f7076e7"
       },
       "en": {
         "file": "us_skillpilot_linear_algebra_u8_deck.en.json",
-        "sha256": "d84e09da23e41fbf4ff81c13f8671a4a700745de464204046f05f5c11a770e52"
+        "sha256": "cd9f8dc789af4dc0d6ed63ba7e9f0b21f7bdd778402a50865ffc3782a37a894b"
       }
     },
     {
@@ -911,67 +911,67 @@
       "goal": "linear-algebra-u8-least-squares",
       "id": "228639dc-0c39-5266-a6ea-7ac250441d83",
       "decision": "spaced-recall",
-      "reason": "The minimized quantity is the squared residual, while the fitted output is a projection. Keeping both objects distinct is needed for fitting a model.",
+      "reason": "Retrieve the squared residual objective and the normal equations. All solutions predict the same closest point, even when the coefficients are nonunique. Paper 1 separately requires proving minimality for arbitrary inputs and finding the whole family after adding a dependent column.",
       "cardIds": [
         "313677f9-8e48-5601-afea-6a3cc4166b5b"
       ],
       "assessmentId": "526ab6b8-71d3-51f2-b09e-f6d4fd8d57cb",
-      "sourceSha256": "9ff4eb95ccd196fd07cd64f07199439b83f68d4485bdb45d8a2f6d4b6848064d"
+      "sourceSha256": "5b55719350fae77e35251cd8d4a20d8baee53a4bfbbb69272d02f00e54a556a0"
     },
     {
       "goal": "linear-algebra-u8-fit-line",
       "id": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
       "decision": "spaced-recall",
-      "reason": "The two scalar normal equations attach the data to the constant and time columns. Learners still need to construct and solve an actual fit.",
+      "reason": "The two normal equations for ones and observation times recur in line fitting; two distinct times make the coefficients unique. A fitted line can miss observations. Paper 1 asks for fitted heights and checks on the actual residual against the two columns, followed by a fifth-point condition.",
       "cardIds": [
         "c9664d77-7515-594c-b000-50682e550ad2"
       ],
       "assessmentId": "526ab6b8-71d3-51f2-b09e-f6d4fd8d57cb",
-      "sourceSha256": "49241ab3ceaf0dd3dad45213430b84e78c84277ff964e7b18f880e7ddbdbb2fa"
+      "sourceSha256": "378040b90256d3fb4f9c5b8d34e7b670291fd71a53fbd8e43b5c3c9b2a4fd085"
     },
     {
       "goal": "linear-algebra-u8-orthonormal-columns",
       "id": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
       "decision": "spaced-recall",
-      "reason": "Orthonormal columns ensure a left inverse. The extra square-matrix condition matters before treating the transpose as a two-sided inverse.",
+      "reason": "Q transpose Q is the identity for any orthonormal columns; the reverse product is the identity when the matrix is square. The card tests that distinction. Paper 2 requires both completions of a real square orthogonal matrix and uses a particular completion to solve an equation without elimination.",
       "cardIds": [
         "c85b3664-17f1-54da-9a65-fdb145f747e7"
       ],
       "assessmentId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
-      "sourceSha256": "05d15ccc260578a8010dbd38606a0fd0f9e6a5434e4dab3fea09deebf4cc3d74"
+      "sourceSha256": "77e92136c07aa4023a2bb8d4ac5b3f80874096a419e63d14bcec0224382a8cd7"
     },
     {
       "goal": "linear-algebra-u8-orthonormal-projection",
       "id": "d7420c0d-a0b1-547f-aadb-55047cc51350",
       "decision": "spaced-recall",
-      "reason": "The coefficient vector, fit and projection matrix have different shapes. Orthonormal columns yield a separate expression for each.",
+      "reason": "Dot-product weights, the reconstructed vector and QQ transpose give a short rule for orthonormal directions. Paper 1 requires using normalized columns for the measurements and computing an actual projector column. The general rule also applies before a learner chooses the separate line-fitting goal.",
       "cardIds": [
         "9c405eec-4bbb-5550-8c1c-f4db9b129890"
       ],
       "assessmentId": "526ab6b8-71d3-51f2-b09e-f6d4fd8d57cb",
-      "sourceSha256": "e14f4376f79b2940b2ce8f75ec683e4f7dca2299eeda36aa071b1abedad3be22"
+      "sourceSha256": "e527232a2e368a1bdce4e5a804c1fb69277afd9e06b8e3a8ca5d1392647ce50f"
     },
     {
       "goal": "linear-algebra-u8-gram-schmidt",
       "id": "00c5180c-f41a-5a3e-84fa-65035cc042df",
       "decision": "spaced-recall",
-      "reason": "Subtracting the component along the earlier vector explains the second Gram–Schmidt step also for a non-unit direction.",
+      "reason": "Subtract the projection onto the first direction to obtain the second residual. A unit direction permits immediate normalization; the unnormalized formula can postpone it. The card exercises the same projection in either convention. Paper 2 requires a third residual, orthogonality checks and a reason for breakdown.",
       "cardIds": [
         "3466c469-a404-54d9-b2d4-a301bb686559"
       ],
       "assessmentId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
-      "sourceSha256": "ad294ebeeff6409b8f6bf0b0423f8a0febd9d0489382d8ac06df9e665cef066a"
+      "sourceSha256": "05b50493b3d428efba6313bb573c3a789e8f8441d908c3bba7f33dd985a5bc23"
     },
     {
       "goal": "linear-algebra-u8-qr",
       "id": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
       "decision": "spaced-recall",
-      "reason": "Orthogonality to earlier columns makes the entries below R's diagonal vanish. This supplies a reason for triangular structure beyond its diagram.",
+      "reason": "Retrieve why q_i dotted with an earlier input column vanishes, giving the zeros below the diagonal of R. The paper requires the actual factor coefficients, then a justified triangular least-squares system, back substitution and a residual check. Recalling triangularity supplies none of those numerical steps.",
       "cardIds": [
         "9da4f64b-2599-5e3a-90b7-9ca7c5bcc043"
       ],
       "assessmentId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
-      "sourceSha256": "3ff3051477f5bf6ec9fdd051e616598b37a6dfdf796e1b57de1a66f822366fef"
+      "sourceSha256": "98e3de5382fc0d3a302848143c211161979a710467eff2547cdd979da5a33407"
     },
     {
       "goal": "linear-algebra-u9-properties",
