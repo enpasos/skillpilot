@@ -8,6 +8,12 @@ Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [f
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
+## 13. Dezember 2026, 23:47 MEZ – Was passiert zwischen zwei Messungen?
+
+In Bayern führt die erste Bilanz am Mehlsilo in Jahrgang 12 zum Akku in Jahrgang 13. Obwohl die Reserve zu jeder vollen Stunde reicht, fehlen zwischendurch 0,125 kWh. Wer nur den größten Abstand der Leistungskurven sucht, verwechselt Laden und Entladen. Gelingt anschließend der Wechsel von der Mindestreserve zur Kapazitätsgrenze der Zisterne? Können Lernende nach einer Pause im Chat weiterarbeiten?
+
+Der [fachliche Vergleich](https://github.com/enpasos/skillpilot/blob/160723818e25168f92999b3c173ee183296022dc/curricula/DE/Gymnasium/quality/learning-units/applications/cistern_chat.md) und vier lokale Coach-Tests mit simulierten Antworten decken Grund- und Leistungskurs mit und ohne AutoPilot ab. Die Prüfung bleibt unverändert. Die [Lieferung](https://github.com/enpasos/skillpilot/pull/504) ist offen. Die Erprobung mit Lernenden steht aus. Bleibt die Richtung unklar, greifen wir sie in der Übung vor der Zisterne nochmals auf.
+
 ## 13. Dezember 2026, 21:58 MEZ – Wie kommen Lernende bis zur Aufgabe?
 
 Der [bestätigte Sprint](http://127.0.0.1:8770/#sprint) beginnt am Tag des vorigen Abschlusses. Die zwei Aufgaben sind auf main. Für die folgenden Lernwege stehen die Nachweise noch aus.
