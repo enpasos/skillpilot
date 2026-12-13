@@ -12,6 +12,8 @@ On 13 December 2026 the standalone course reached **M8**. The central review cov
 
 The integrated publication contains 325 German pages and 302 English pages. The reviewer compared every rendered page with the reviewed Part III print, checked all 150 goal and assessment entries per language, and verified the destinations of 5,803 PDF links. [Bilingual publication review and edition fingerprints](reviews/understanding/integrated-course-books.md)
 
+In U0 both coaches described the gap as closed after showing all three numerical answers and receiving a prepared correct retry. In U6b both supplied the tree and its independence argument before the retry. These sessions document the correction, the grade, the saved pass and continuation. Evidence of unaided transfer would require learners to work on a fresh task. [U0 feedback review](reviews/units/u0-openai-feedback-review.json) · [U6b feedback review](reviews/units/u6b-feedback-review.json)
+
 ### What changed in the course
 
 - **U0.** The opening names the entry knowledge and the use of vectors in U1. Each lesson demonstrates the reverse calculation before asking learners to make it independently. The four skill groups are each worth three points on the 12-point self-test, which requires ten to pass. [U0 review](reviews/understanding/README.md)
