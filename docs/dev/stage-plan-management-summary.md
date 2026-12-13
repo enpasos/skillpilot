@@ -19,25 +19,25 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
-## 13. Dezember 2026, 11:11 MEZ – Was verrät die Richtung einer Änderung?
+## 13. Dezember 2026, 11:36 MEZ – Was verrät die Richtung einer Änderung?
 
-Der erste Sprint endete am 13. Dezember mit zwei erreichten Zielen. Der [bestätigte Folgesprint](https://github.com/enpasos/skillpilot/pull/477) läuft bis zum 20. Dezember. Liegen alle Nachweise auf `main` vor, kann der nächste bestätigte Sprint sofort beginnen.
+Am 13. Dezember erreichte der erste Sprint beide Ziele. Der [bestätigte Folgesprint](https://github.com/enpasos/skillpilot/pull/477) begann am selben Tag und läuft bis längstens 20. Dezember. Sobald alle Ziele auf `main` belegt sind, kann der nächste bestätigte Sprint beginnen.
 
 **0 von 2 auf main.** In der [gemeinsamen Änderung in PR #481](https://github.com/enpasos/skillpilot/pull/481) müssen Lernende zweimal erklären, was eine Änderung bedeutet. Der [Wagen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/092df3f3-a556-547b-a9cc-3c50e9bbedc2.md) fährt 22 m und endet nur 10 m weiter rechts. Die [Zisterne](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/9cad015d-6dad-5658-bf0e-84529d49dab4.md) fasst 32 m³. Am Ende wären nur 22 m³ darin, zwischendurch braucht man aber 32,5 m³ Platz. Die erste Aufgabe bereitet das Rechnen mit Änderungen vor. Die zweite prüft einen Teil der Bestandsrechnung aus dem Abitur.
 
 **Kontrollfragen.** Reicht trotz ausgelassener Rückfahrt oder fehlender Höchstmenge die übrige Rechnung zum Bestehen? Dann ändern wir die Bewertung. Erscheint eine Prüfung vor ihrer Vorbereitung, korrigieren wir den Lernort. So wandert die sächsische Flächenaufgabe von den Farben in Klasse 6 zu den Bewegungsgesetzen in Klasse 9.
 
-**Prüfstand.** Unabhängige KI-Fachreviews und lokale Kurstests in Hessen, Bayern und Berlin liegen vor. Beide Fächer halten M7. Die Integration steht aus. Bei einer ausgelassenen Kernleistung bleiben höchstens 8 von 12 bzw. 16 von 20 Punkten. Zum Bestehen braucht man 10 bzw. 17. Ein einzelner Rechenfehler bei richtigem Ansatz lässt das Bestehen zu. Der vollständige Weg im Coach und die Erprobung mit Lernenden bleiben offen.
+**Prüfstand.** Unabhängige KI-Fachreviews und lokale Kurstests in Hessen, Bayern und Berlin liegen vor. Beide Fächer halten M7. Die Integration von [Wagen und Zisterne](https://github.com/enpasos/skillpilot/pull/481) steht aus. Bei einer ausgelassenen Kernleistung bleiben höchstens 8 von 12 bzw. 16 von 20 Punkten. Zum Bestehen braucht man 10 bzw. 17. Ein einzelner Rechenfehler bei richtigem Ansatz lässt das Bestehen zu. Der vollständige Weg im Coach und die Erprobung mit Lernenden bleiben offen.
 
 **Lernkarte.** In 350 Kurskombinationen gibt es 35.827 statt 35.777 Tafeln. Alle 757 bisherigen Rückpfeile bleiben, keiner kommt hinzu. Keine zusätzlichen Abschlüsse bei K1–K13 oder F1–F7 und keine neuen realen Stufenpläne. Als Nächstes prüfen wir, warum die Optik noch zu früh Teile der Bewegungslehre verlangt.
 
-## 13. Dezember 2026, 09:58 MEZ – Welche Lernwege sind durchgängig geprüft?
+## 13. Dezember 2026, 11:33 MEZ – Welche Lernwege sind durchgängig geprüft?
 
 Der [Fortschritt auf main](http://127.0.0.1:8770/) zeigt die beiden erreichten Ziele des ersten Sprints. Für die 89 Mathematik- und 85 Physikeinheiten gibt es bisher keinen vollständigen Nachweis. Die Liste der Abiturleistungen ist offen. Einen Termin schätzen wir erst aus abgeschlossenen Einheiten.
 
 **Kontrollfall Bewegungslehre.** Wer aus der Geschwindigkeit eines Wagens den Endort und die gefahrene Strecke bestimmt, zeigt eine Anwendung der Bestandsrechnung. Der [Vergleich der Kursangebote](https://github.com/enpasos/skillpilot/blob/main/app/scripts/testLearningFlowInventory.ts) findet den Messversuch im hessischen Grundkurs. In den bisherigen Ansichten für Sachsen und Sachsen-Anhalt zählt die Ortsmessung in der Sek I nur als Vorbereitung. Wir prüfen diese Zuordnung am Lehrplan. Braucht ein Kurs nur einen Teil der Leistungen, teilen wir die Aufgabe im Fachkatalog auf.
 
-**Prüfstand.** Die [automatischen Gegenproben](https://github.com/enpasos/skillpilot/blob/main/app/scripts/testLearningFlowQuality.ts) prüfen, wann ein Nachweis ungültig wird. [PR #476](https://github.com/enpasos/skillpilot/pull/476) ändert keine Schüleraufgabe. Fachliche Abnahme der ganzen Einheit, Coach-Durchlauf, Erprobung mit Lernenden und Integration stehen aus. Keine zusätzlichen Abschlüsse bei K1–K13 oder F1–F7, keine neuen Stufenpläne und keine geänderten Rückpfeile.
+**Prüfstand.** Die [automatischen Gegenproben](https://github.com/enpasos/skillpilot/blob/main/app/scripts/testLearningFlowQuality.ts) prüfen, wann ein Nachweis ungültig wird. Die [Fortschrittsanzeige](https://github.com/enpasos/skillpilot/actions/runs/49090022699) und der [Sprintwechsel](https://github.com/enpasos/skillpilot/actions/runs/49091457853) sind nach grüner PR-CI auf [main](https://github.com/enpasos/skillpilot/commit/ac5f739aa1e02d2073c0d3fbb83734707c67526f). Die [Prüfung auf main](https://github.com/enpasos/skillpilot/actions/runs/49098811527) läuft. Fachliche Abnahme der ganzen Einheit, Coach-Durchlauf und Erprobung mit Lernenden stehen aus. Keine zusätzlichen Abschlüsse bei K1–K13 oder F1–F7, keine neuen Stufenpläne und keine geänderten Rückpfeile.
 
 **Buchbau.** Der [Fehler auf main](https://github.com/enpasos/skillpilot/actions/runs/49084128641/job/150985690072) betraf beide Sprachfassungen der Linearen Algebra. Der Buchbau prüft historische Voraussetzungen jetzt nur für die 21 zugehörigen Kataloge. Beide US-Buchmodelle stimmen lokal mit dem Einzelbau überein. Ein veralteter US-Beleg wird weiter abgewiesen. Den Profilabgleich korrigiert auch der inzwischen integrierte [PR #478](https://github.com/enpasos/skillpilot/pull/478). Beide Korrekturen zusammen ergeben lokal in beiden Sprachen dieselben 150 Seiten.
 
