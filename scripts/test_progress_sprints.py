@@ -90,6 +90,16 @@ class WeeklySprints(unittest.TestCase):
         for goals in ([GOAL, dict(GOAL, kind="missing")], [dict(GOAL, withdrawn="2026-12-15")]):
             self.assertEqual(active(dict(first, goals=goals), second, 16), "2026-12-14")
 
+    def test_owner_can_withdraw_on_the_actual_first_day_of_an_early_sprint(self):
+        first = dict(KICKOFF, end="2026-12-13")
+        second = dict(SPRINT, goals=[GOAL, dict(GOAL, kind="missing", withdrawn="2026-12-13")])
+        log = [state(at(13, 8), 10)]
+        report = sprints({"sprints": [first, second]}, log, at(13, 9))["current"]
+        self.assertEqual((report["start"], report["total"]), ("2026-12-13", 1))
+        self.assertEqual(report["goals"][1]["withdrawn"], "2026-12-13")
+        with self.assertRaises(ValueError):
+            sprints({"sprints": [first, dict(second, confirmed="2026-12-14")]}, log, at(14))
+
     def test_completed_start_and_withdrawal_need_no_new_commit(self):
         second = dict(SPRINT, start="2026-12-21", end="2026-12-27", confirmed="2026-12-14")
         log = [state(at(13), 10)]

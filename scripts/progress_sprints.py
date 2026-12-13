@@ -39,6 +39,8 @@ def validate(config):
             raise ValueError("Die Entscheidung muss als Text vorliegen.")
         if not 1 <= len(row["goals"]) <= 5:
             raise ValueError("Ein Sprint braucht ein bis fünf Ziele.")
+        # A successor may already run on the day it was confirmed.
+        earliest = min(start, confirmed) if result and confirmed else start
         for goal in row["goals"]:
             if not isinstance(goal.get("acceptance"), str) or not goal["acceptance"].strip():
                 raise ValueError("Jedes Ziel braucht ein Abnahmekriterium.")
@@ -50,7 +52,7 @@ def validate(config):
             value = goal.get("target")
             if value != "alle" and not (type(value) is int and value > 0):
                 raise ValueError("Zielwert muss eine positive ganze Zahl oder „alle“ sein.")
-            if goal.get("withdrawn") and not start <= date.fromisoformat(goal["withdrawn"]) <= end:
+            if goal.get("withdrawn") and not earliest <= date.fromisoformat(goal["withdrawn"]) <= end:
                 raise ValueError("Das Datum der Streichung muss im Sprint liegen.")
         result.append(dict(row, start=start, end=end, confirmed=confirmed))
     return result
