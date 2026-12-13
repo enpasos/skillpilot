@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:596c8b4c960b9e72362c556a2ba51b92d9eed5b29e89f2758057f3ff44ffbe90");
+                .isEqualTo("sha256:76b3846d7b131876ad7fd06066cce77dfe882b8bc221f8dc5b8dfc60eeef6e98");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -63,11 +63,11 @@ class ProvisionedCurriculumPackageConformanceTest {
                 throw new AssertionError("real package deck is not readable JSON", error);
             }
         }).sum();
-        assertThat(cardCount).isEqualTo(140);
+        assertThat(cardCount).isEqualTo(144);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
                 .hasSize(872);
-        // The three complex-number diagrams replace one JPEG with three PNGs.
+        // The three complex-number diagrams and the introductory game board are embedded PNGs.
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
@@ -83,13 +83,13 @@ class ProvisionedCurriculumPackageConformanceTest {
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(307);
+                .isEqualTo(308);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
                         .count())
                 .isEqualTo(18);
-        assertThat(snapshot.artifactsByKey()).hasSize(1134);
+        assertThat(snapshot.artifactsByKey()).hasSize(1135);
         assertThat(snapshot.artifactsByRole().get("mapping"))
                 .singleElement()
                 .satisfies(artifact -> {
@@ -99,7 +99,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.artifactsByRole().get("quality-evidence"))
                 .singleElement()
                 .satisfies(artifact -> assertThat(artifact.runtimeRequired()).isFalse());
-        assertThat(snapshot.definitionCount()).isEqualTo(2892);
+        assertThat(snapshot.definitionCount()).isEqualTo(2897);
 
         PackageCompositionViewState compositionViews = PackageCompositionViewState.load(snapshot, mapper);
         assertThat(compositionViews.generationSha256()).isEqualTo(snapshot.generationSha256());
@@ -133,7 +133,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 mapper);
         assertThat(domainState.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(domainState.landscapes()).hasSize(1);
-        assertThat(domainState.landscapeIdByGoalId()).hasSize(1324);
+        assertThat(domainState.landscapeIdByGoalId()).hasSize(1325);
         // Reading coordinates precedes arithmetic. Interpreting a translation is a separate goal.
         String coordinates = "b2fab23f-4b80-5f94-97a8-4e821a1bb642";
         String arithmetic = "22b66c1e-50b1-505f-a388-c39131a4e1c3";
@@ -149,6 +149,23 @@ class ProvisionedCurriculumPackageConformanceTest {
                     assertThat(exam.getCoveredGoalIds()).containsExactly(translation);
                     assertThat(exam.getScoring().getMaxPoints()).isEqualTo(8.0);
                     assertThat(exam.getScoring().getPassingPoints()).isEqualTo(6.0);
+                });
+        // A rate intersection is needed to find the peak. The task only certifies the two stock skills.
+        String stock = "ece68088-71a8-466b-874c-09e6baac19fc";
+        String netRate = "23c8b5f9-ab35-4071-a3d4-b76a669a0995";
+        String intersection = "0b23413e-a334-5dd3-98e5-de067208819e";
+        assertThat(goals).filteredOn(goal -> "9cad015d-6dad-5658-bf0e-84529d49dab4".equals(goal.getId()))
+                .singleElement().satisfies(goal -> {
+                    assertThat(goal.getRequires()).containsExactlyInAnyOrder(stock, netRate, intersection);
+                    var exam = goal.getExamData();
+                    assertThat(exam.getCoveredGoalIds()).containsExactlyInAnyOrder(stock, netRate);
+                    assertThat(exam.getCoveredStrands()).containsExactlyInAnyOrder("L2", "L4");
+                    assertThat(exam.getDemandLevels()).containsExactlyInAnyOrder("AB1", "AB2");
+                    var scoring = exam.getScoring();
+                    assertThat(scoring.getMaxPoints()).isEqualTo(20.0);
+                    assertThat(scoring.getPassingPoints()).isEqualTo(17.0);
+                    assertThat(scoring.getSteps()).hasSize(5)
+                            .allSatisfy(step -> assertThat(step.getPoints()).isEqualTo(4.0));
                 });
         String roots = "8e18154d-41d6-592e-ba98-537edad338e8";
         assertThat(goals).filteredOn(goal -> "d4c44697-d842-4346-be8f-38c3b9a305a4".equals(goal.getId()))
@@ -305,6 +322,18 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.resourceKind().equals("assessment-material"))
                 .hasSize(28);
+        String opening = "d21d3651-bec2-5511-a63b-379438f8d648";
+        var board = snapshot.resourcesByPublicUrl().get(
+                "/assets/goal-visualizations/mathematik/" + opening + "/" + opening + ".png");
+        assertThat(board).isNotNull();
+        assertThat(board.ownerGoalId()).isEqualTo(opening);
+        assertThat(board.mediaType()).isEqualTo("image/png");
+        assertThat(board.delivery()).isEqualTo("embedded");
+        assertThat(board.resourceKind()).isEqualTo("goal-visualization");
+        var openingImage = resources.resolveResource(PACKAGE_ID, PACKAGE_VERSION, board.resourceId()).orElseThrow();
+        assertThat(CurriculumPackageFileReader.sha256(openingImage.bytes()))
+                .isEqualTo("8f795c6838a20e7285f37e02e7ae9f79ee3423c2c9547c50d895ff9c265632c4");
+
         String diagramGoal = "22842d80-de9d-5dad-9819-6ae6e9ca61be";
         var diagram = snapshot.resourcesByPublicUrl().get(
                 "/assets/assessment-materials/mathematik/" + diagramGoal + "/graph-a-antiderivative.svg");

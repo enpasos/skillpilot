@@ -1196,6 +1196,7 @@ def forecast(log, plan, now, *, include_points=True):
 def report(plan, head, now=None):
     """No working tree or pull request can enter these measurements."""
     from progress_flow_products import flow_products
+    from progress_learning_goals import learning_goals
     from progress_products import history_trees, walk
     from progress_sprint_evidence import attach_checks
     from progress_sprints import sprints, sunday_report
@@ -1209,9 +1210,11 @@ def report(plan, head, now=None):
     objects = Objects()
     try:
         attach_checks(timeline, objects)
+        goals = learning_goals(log, objects.read, git, now, BERLIN)
+        schedule_source = objects.read(f"{head}:{SPRINTS.relative_to(ROOT).as_posix()}")
     finally:
         objects.close()
-    schedule = sprints(json.loads(SPRINTS.read_text(encoding="utf-8")), timeline, now)
+    schedule = sprints(json.loads(schedule_source) if schedule_source else {"sprints": []}, timeline, now)
     root = timeline[-1]["root"]
     for item in walk(root):
         for key in ("_share", "_changed", "mean", "reasons", "checks"):
@@ -1220,7 +1223,8 @@ def report(plan, head, now=None):
                         for r in item["rows"]]
     measured = datetime.fromtimestamp(now, BERLIN)
     return {"measuredAt": measured.isoformat(timespec="seconds"),
-            "sunday": sunday_report(schedule) if measured.weekday() == 6 else None,
+            "learningGoals": goals,
+            "sunday": sunday_report(schedule, goals) if measured.weekday() == 6 else None,
             "root": root, "sprints": schedule, "refreshing": False, "stale": False}
 
 

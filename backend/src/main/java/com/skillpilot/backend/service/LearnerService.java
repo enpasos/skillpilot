@@ -80,6 +80,7 @@ import com.skillpilot.backend.api.ClientStateSnapshot;
 import com.skillpilot.backend.api.PortableSrsData;
 import com.skillpilot.backend.service.srs.SrsCard;
 import com.skillpilot.backend.service.srs.SrsCardRelease;
+import com.skillpilot.backend.service.srs.SrsCardScope;
 import com.skillpilot.backend.service.srs.SrsCardSelection;
 import com.skillpilot.backend.service.srs.SrsCardStateStore;
 import com.skillpilot.backend.service.srs.SrsCardStateSummary;
@@ -2273,6 +2274,12 @@ public class LearnerService {
         return new SrsCardRelease(countedCardOriginGoals(projection), passed);
     }
 
+    private SrsCardScope reviewedCardScope(GoalProjection projection, String deck) {
+        return SrsCardScope.forDeck(deck, projection.compositionViewIds(),
+                () -> countedCardOriginGoals(projection),
+                projection.learningScope() == null ? Set.of() : projection.learningScope().requiredByPaths().keySet());
+    }
+
     private Set<String> countedCardOriginGoals(GoalProjection projection) {
         Set<String> counted = new HashSet<>(projection.targetGoalIds());
         counted.removeAll(projection.prerequisiteOnlyGoalIds());
@@ -2303,6 +2310,7 @@ public class LearnerService {
             if (removed != null) excludedOrigins = removed;
         }
         SrsCardRelease result = excludedOrigins.isEmpty() ? release : release.excludingRemovedOrigins(excludedOrigins);
+        result = result.within(reviewedCardScope(projection, deck.getId()));
         return projection.courseExcludedGoalIds().isEmpty() ? result
                 : result.excludingCourseLeftOrigins(projection.courseExcludedGoalIds(), countedOrigins);
     }
@@ -3304,6 +3312,8 @@ public class LearnerService {
             selectedCards.addAll(selected);
             List<SrsCard> cards = selected.size() == deck.cards(false).size() ? byGoal
                     : byGoal.stream().filter(selectedCards::contains).toList();
+            // Unit practice and issued unit checks must use the same subset as the full deck.
+            cards = SrsCardRelease.all().within(reviewedCardScope(projection, deckId)).countedCards(cards);
             if (!cards.isEmpty()) result.put(deckId, cards);
         }
         return result;

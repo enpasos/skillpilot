@@ -67,6 +67,8 @@ const examId = 'c6e2942d-1ff4-5e86-a52a-4ca4c8568291'
 const linkedMaterial = { ...practiceMaterial, unit: { ...practiceMaterial.unit, assessmentGoalId: examId } }
 assert(memoryId && examId)
 const horizontalThrowId = '89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2'
+const displacementGoalId = '1e459a1b-4159-5049-84eb-9928129c1610'
+const displacementCardIds = ['physics_motion_signed_area', 'physics_motion_velocity_triangle']
 const horizontalThrowAssessmentIds = ['39f52dcb-ff1d-5cad-9ccb-30da803cfa85', 'bcc56921-7107-5f5f-b721-3d5e0d7e1cd9']
 // Since the E.1 cut (23 Nov 2026) both throw assessments require the throw goal, so
 // their order follows from requires; the former study recommendations were removed.
@@ -181,13 +183,15 @@ for (const scope of ['', '-g8', '-g9', '-sekii']) for (const course of ['gk', 'l
     for (const language of ['de', 'en'] as const) {
       const deck = await read<{ deckId: string; cards: { id: string; tags?: string[]; originGoalIds?: string[] }[] }>(`memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.${language}.json`)
       assert.equal(deck.deckId, 'de_gymnasium_physics_mechanics_ephase')
-      // 94 cards, and since the pilot integration of 1 Dec 2026 one card for each of the nine E.1 to E.3 goals without one.
-      assert.equal(deck.cards.length, 103)
+      // 94 original cards, nine pilot cards and two for signed displacement.
+      assert.equal(deck.cards.length, 105)
       assert.deepEqual(deck.cards.slice(94).map(card => card.originGoalIds), [
         ['ce431132-dfc4-42c2-aff6-bd72035190f8'], ['bf8517a9-142b-5789-826a-767f3b277998'], ['e0004439-ed34-5caf-858a-6107918224eb'],
         ['f6b1d812-ce8b-5852-b417-e6c29b533c7a'], ['d9a6ea85-f7e8-5cbd-afe9-62596e22040d'], ['5f289cdc-fda1-4058-b44f-041ba1398e79'],
         ['2eecd0e2-a7ca-4568-9b12-3d47706c65fb'], ['d30fd37b-1f05-44e3-a40a-4c5a88fa28c2'], ['0fee53f2-1c02-5b12-9b6c-aa9fa462d921'],
+        [displacementGoalId], [displacementGoalId],
       ])
+      assert.deepEqual(deck.cards.slice(103).map(card => card.id), displacementCardIds)
       assert.deepEqual(deck.cards.filter(card => card.id.startsWith('physics_e2_forces_')).map(card => card.id),
         ['physics_e2_forces_b', 'physics_e2_forces_g'],
         'W1 activates only B/G cards; T/F cards wait outside the deck for the voluntary role')
@@ -252,7 +256,8 @@ for (const scope of ['', '-g8', '-g9', '-sekii']) for (const course of ['gk', 'l
         // integration of 1 Dec 2026 added one card for each of five E.1 goals that had none.
         assert.deepEqual(selectedCards.map(card => card.id).sort(), [
           'physics_e1_ball_feather_vacuum', 'physics_e1_drop_log', 'physics_e1_secant_tangent', 'physics_e1_ts_diagram_reading',
-          'physics_e1_uncertainty_notation', ...['001', '007', '008', '009', '010', '011', '036'].map(number => 'physics_e_cov_' + number)])
+          'physics_e1_uncertainty_notation', ...['001', '007', '008', '009', '010', '011', '036'].map(number => 'physics_e_cov_' + number),
+          ...displacementCardIds])
         const traffic = '4a2bf015-052b-4af0-aed7-324259fa1a8a'
         const friction = '5fd45dbc-0eb1-591b-99a9-7386336f1456'
         const referenceFrames = '68c90ba6-c438-463c-9a53-cf61062d416a'
@@ -321,6 +326,13 @@ for (const scope of ['', '-g8', '-g9', '-sekii']) for (const course of ['gk', 'l
         const nestedAction = actions.get(nested)
         assert(nestedAction?.goalIds?.length, 'a nested unit offers the cards of its own goals')
         assert(nestedAction.goalIds.every(goalId => e1.goalIds!.includes(goalId)), 'the nested cards are part of E.1')
+        assert(nestedAction.goalIds.includes(displacementGoalId), filename + ': the area goal belongs to this child unit')
+        const tags = getSrsFilterTagsForGoal(value.goalIndexAll.get(memoryId)!)
+        const displacementCards = (goals: string[]) => selectPracticeCards(deck.cards, tags, goals)
+          .filter(card => displacementCardIds.includes(card.id)).map(card => card.id)
+        assert.deepEqual(displacementCards(nestedAction.goalIds), displacementCardIds)
+        assert.deepEqual(displacementCards(nestedAction.goalIds.filter(id => id !== displacementGoalId)), [],
+          'the two area cards need their own origin even if other motion goals remain')
         nestedUnitsWithCards++
       }
       const placedEverywhere = placeUnitLearningResources(original, unitResourcePlacements({ scopes: new Set(actions.keys()),
