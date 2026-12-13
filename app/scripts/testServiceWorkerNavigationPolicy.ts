@@ -104,6 +104,10 @@ assert.ok(
   serviceWorkerPrecacheGlobIgnores.includes('lernzielbuch/**'),
   'large learning-goal publications must stay outside the application-shell precache',
 )
+assert.ok(
+  serviceWorkerPrecacheGlobIgnores.includes('comics/**'),
+  '2K learning-comic PNG assets must stay outside the application-shell precache',
+)
 
 assert.ok(serviceWorkerPrecacheGlobIgnores.includes('assets/LearnerGoalNavigationMap-*.{js,css}'),
   'optional native map chunks must not download through the shell precache')

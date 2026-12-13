@@ -40,6 +40,7 @@ export const serviceWorkerNavigationFallbackDenylist = [
  */
 export const serviceWorkerPrecacheGlobIgnores = [
   '**/version.json',
+  'comics/**',
   'lernzielbuch/**',
   // The optional cockpit map and its layout worker load only after switching
   // navigation modes. Precaching would otherwise fetch them on classic startup.
