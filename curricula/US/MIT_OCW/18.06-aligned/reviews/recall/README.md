@@ -24,6 +24,8 @@ The U6 review revisits eight goals and the Part I reconstruction after moving pr
 
 In U6b all six existing cards still have one origin each. The two graph editions now specify distinct endpoints for an incidence row, the full span of balanced cycle currents and the dimension counted by Euler’s relation. A backend replay of previously verified cards preserved their stored results and practice intervals after the wording change. The two closing papers supply the independent work on new matrices and graphs. [U6b learning and assessment review](../understanding/u6b-synthesis.md)
 
+In Part I two existing reconstruction cards distinguish a solution sent to the prescribed right-hand side from a difference sent to zero. The number of independent directions gives nullity even when a formula uses redundant parameters. All five cards retain their previous identifiers and origins. [Part I assessment and transfer](../understanding/part-1-synthesis.md)
+
 ## Course visibility
 
 The 16 units U1–U15, counting U6b separately, and the three part reviews each own one memory goal. U0 and the course root have none. The catalog points those goals to one German and one English file. The course manifest, exact source filenames, unit ownership, card order, bilingual identity, reviewed bytes and origin tags are checked by the local verifier. The six cards with two origins combine the permutation expansion and cofactors in U9, the adjugate and Cramer's rule in U9, missing eigenvectors and diagonalization in U10, powers and sequences in U10, the eigenvalue 1 and Markov convergence in U11, and the Fourier matrix and FFT in U15. In each case the complete question can wait for both origins.

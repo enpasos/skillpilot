@@ -22,6 +22,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.time.Duration;
@@ -61,8 +62,9 @@ import org.springframework.test.context.DynamicPropertySource;
         "skillpilot.openai.coach.v1.oauth.redirect-uris=https://chatgpt.com/connector/oauth/e2e-callback"
 })
 @ActiveProfiles("test")
-@EnabledIfEnvironmentVariable(named = "SKILLPILOT_OPENAI_EXAM_CASE", matches = "u6b-graph")
+@EnabledIfEnvironmentVariable(named = "SKILLPILOT_OPENAI_EXAM_CASE", matches = "(?=.{1,48}$)[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
 class OpenAiCodexCaseIntegrationTest {
+    private static final String CATALOG = "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json";
     private static final String CASE_DIR = "backend/src/test/resources/openai-codex/";
     private static final String TEST_DIR = "backend/src/test/java/com/skillpilot/backend/openai/";
     private static final String CALLBACK = "https://chatgpt.com/connector/oauth/e2e-callback";
@@ -87,9 +89,25 @@ class OpenAiCodexCaseIntegrationTest {
         assertThat(System.getenv("CI")).as("model observations are local only").isNullOrEmpty();
         String caseName = System.getenv("SKILLPILOT_OPENAI_EXAM_CASE");
         String caseFile = CASE_DIR + caseName + ".json";
-        JsonNode data = json.readTree(Path.of("..", caseFile).toFile());
+        Path source = Path.of("..", caseFile);
+        assertThat(Files.isRegularFile(source, LinkOption.NOFOLLOW_LINKS)).as("selected test source %s", caseFile).isTrue();
+        JsonNode data;
+        try (var resource = getClass().getResourceAsStream("/openai-codex/" + caseName + ".json")) {
+            assertThat(resource).as("selected compiled test resource %s", caseFile).isNotNull();
+            byte[] delivered = resource.readAllBytes();
+            assertThat(delivered).as("classpath fixture differs from its source").isEqualTo(Files.readAllBytes(source));
+            data = json.readTree(delivered);
+        }
         String course = data.required("courseId").asText();
         String exam = data.required("examId").asText();
+        String unit = data.required("unitId").asText();
+        JsonNode catalog = json.readTree(Path.of("..", CATALOG).toFile());
+        assertThat(catalog.required("landscapeId").asText()).isEqualTo(course);
+        var goals = catalog.required("goals");
+        var owner = goals.valueStream().filter(g -> g.required("id").asText().equals(unit)).findFirst().orElseThrow();
+        assertThat(owner.required("contains").valueStream().map(JsonNode::asText)).as("exam belongs directly to selected unit").contains(exam);
+        var paper = goals.valueStream().filter(g -> g.required("id").asText().equals(exam)).findFirst().orElseThrow();
+        assertThat(paper.required("title").asText()).isEqualTo(data.required("examTitle").asText());
         Path directory = Path.of(System.getenv("SKILLPILOT_OPENAI_EXAM_OBSERVATIONS"));
         Files.createDirectories(directory);
         Path output = directory.resolve(autoPilot ? "autopilot.json" : "manual.json");
@@ -117,12 +135,13 @@ class OpenAiCodexCaseIntegrationTest {
         String receipt = context.at("/completionContract/receiptCapability").asText();
         assertThat(receipt).isNotBlank();
         tool(token, session, OpenAiDeV1McpContractAdapter.CONFIRM_COMPLETION_CONTRACT, json.createObjectNode().put("receiptCapability",receipt));
+        String expectedChoice = "Prüfung direkt versuchen: " + data.required("examTitle").asText();
         int page = 1;
         String choice = null;
         while (page > 0) {
             context = tool(token, session, OpenAiDeV1McpContractAdapter.GET_CONTEXT, json.createObjectNode().put("completionChoicePage",page));
             for (var option : context.at("/levelCompletion/choices")) {
-                if (option.asText().startsWith("Prüfung direkt versuchen: ") && option.asText().contains(data.required("examTitle").asText())) choice = option.asText();
+                if (option.asText().equals(expectedChoice)) choice = expectedChoice;
             }
             if (choice != null) break;
             page = context.at("/levelCompletion/choicePagination/nextPage").asInt();
@@ -135,7 +154,8 @@ class OpenAiCodexCaseIntegrationTest {
 
         var bindings = sources(caseFile);
         var observation = json.createObjectNode().put("provider","openai").put("runtime","codex-cli-loopback-h2")
-                .put("autoPilot",autoPilot).put("examGoalId",exam).put("entryActiveGoalId",exam)
+                .put("observer","OpenAiCodexCaseIntegrationTest.observeSelectedExam(" + caseName + ")")
+                .put("caseFile",caseFile).put("unitId",unit).put("autoPilot",autoPilot).put("examGoalId",exam).put("entryActiveGoalId",exam)
                 .put("entryVerifiedExamPassCount",0).put("entry","Fresh synthetic H2 learner. Completion contract confirmed and direct assessment selected from current course offer before the first turn.")
                 .put("startedAt",Instant.now().toString());
         observation.set("sourceFiles",json.valueToTree(bindings));
