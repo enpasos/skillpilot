@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import { realpathSync } from 'node:fs'
-import { isAbsolute, resolve, sep } from 'node:path'
-import type { SkillLandscape } from '../../src/landscapeTypes'
+import { createHash } from 'node:crypto'
+import { basename, dirname, isAbsolute, resolve, sep } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
+import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
 import { UnitGraph } from './learningUnitContracts'
 import { evaluateLearningFlowQuality, type ExpectedUnit, type LearningFlowInput,
   type ProjectionInput, type TaskRow, type UnitInput } from './learningFlowQuality'
@@ -54,6 +56,57 @@ function verifiedMaterials(directory: string, inputs: VerificationInputReader) {
   return readUnitMapMaterials(root)
 }
 
+/** Only the parts actually checked in the two independent reviews. The superseded
+ * combined measurement and the E.1 cart are not substitutes for these four tasks. */
+const motionClaims = [
+  ['cd182a3c', 'ce431132', 'measurement/messung', ['own-measurement', 'position-graph', 'slope-and-precision']],
+  ['74cc92a7', '971beafa', 'measurement/gleichfoermig', ['uniformity', 'measurement-ranges', 'measured-speed']],
+  ['092df3f3', '1e459a1b', 'flaechen', ['interval-means', 'signed-areas', 'displacement-and-distance']],
+  ['235a6d5f', 'bf8517a9', 'momentan', ['secant', 'tangent-and-comparison']],
+] as const
+
+const digest = (text: string) => createHash('sha256').update(text).digest('hex')
+
+function motionTasks(root: string, inputs: VerificationInputReader, catalog: SkillLandscape) {
+  const dir = resolve(root, gym, 'quality/learning-units/math-physics-learning-flow-20261213-motion-v1/assessment')
+  const rows = new Map<string, TaskRow>()
+  for (const [prefix, target, file, performances] of motionClaims) {
+    const id = fullId(catalog, prefix)
+    const goal = fullId(catalog, target)
+    const row = catalog.goals.find(g => g.id === id)!
+    const exam = row.examData
+    if (!exam) throw new Error(`Missing exam data for ${id}`)
+    const reviewed = inputs.readText(resolve(dir, file + '.json'))
+    const report = inputs.readText(resolve(dir, dirname(file), 'review.de.md'))
+    const snapshot = JSON.parse(reviewed) as LearningGoal
+    const checked = snapshot.examData
+    if (!checked?.sourceArtifactPath?.startsWith(gym + '/assessments/physik/motion-graphs-20261213-v1/')) {
+      throw new Error(`Missing reviewed motion source for ${id}`)
+    }
+    const source = inputs.readText(resolve(root, checked.sourceArtifactPath))
+    // Review status/note were added on release. The assignment, aids, answers, scores,
+    // target and DE/EN source text must still be the ones the reviewer saw.
+    // Old hashes can also be quoted in the discussion of a rejected draft.
+    const attested = (name: string, text: string) => {
+      const entries = report.split('\n').map(line => line.split('|').map(cell => cell.trim()))
+        .filter(cells => cells[1] === name)
+      return entries.length === 1 && entries[0][2] === digest(text)
+    }
+    const current = attested(basename(file) + '.json', reviewed)
+      && (dirname(file) !== 'measurement' || attested(basename(checked.sourceArtifactPath), source))
+      && snapshot.id === id && isDeepStrictEqual(row.requires, [goal]) && isDeepStrictEqual(snapshot.requires, row.requires)
+      && isDeepStrictEqual(exam.coveredGoalIds, [goal])
+      && isDeepStrictEqual(checked, { ...exam, reviewStatus: checked.reviewStatus, reviewNote: checked.reviewNote })
+      && [exam.taskContent, exam.taskContentEn, exam.solutionContent, exam.solutionContentEn,
+        ...exam.scoring.steps.flatMap(s => [s.description, s.descriptionEn])].every(t => t && source.includes(t))
+    rows.set(id, { ...row, examData: { ...exam, reviewStatus: exam.reviewStatus ?? '' },
+      sourceRevision: digest(source), assessmentReviewRevision: digest(report),
+      performanceIds: current ? [...performances] : [], demonstratedGoalIds: current ? [goal] : [],
+      ...(current ? { minorSlipCredit: checked.scoring.maxPoints - 0.5 } : {}) })
+  }
+  return rows
+}
+
 /**
  * S1.06 is the first real comparison. Derive roles and placements from the learner's tree
  * (including merged courses, stored course differences and the catalog fallback).
@@ -64,7 +117,8 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   const dir = resolve(root, gym, 'composition-views/physik')
   const views = inputs.readDirectory(dir).map(entry => entry.name).filter(name => name.endsWith('.view.json')).sort()
     .map(name => JSON.parse(inputs.readText(resolve(dir, name))) as {
-      viewId: string; landscapeId: string; scope: { jurisdiction?: string; courseProfile?: string }
+      viewId: string; landscapeId: string
+      scope: { jurisdiction?: string; courseProfile?: string; stage?: string; durationModel?: string; schoolForm?: string }
     })
   const { landscapeId } = catalog
   const scopes = new Map(views.map(view => [view.viewId, view.scope]))
@@ -73,8 +127,18 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     materials, catalogs: [{ subject: 'physik', landscape: catalog }],
   })
   type Deck = { deckId: string; landscapeId: string; cards: ProjectionInput['cards'] }
-  const deck = (language: 'de' | 'en'): Deck => JSON.parse(inputs.readText(resolve(root, gym,
-    `memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.${language}.json`)))
+  const deck = (language: 'de' | 'en'): Deck => {
+    const file = `de_gymnasium_physics_flashcards_mechanics_ephase.${language}.json`
+    const selected = (path: string) => {
+      const { deckId, landscapeId, cards } = JSON.parse(inputs.readText(path)) as Deck
+      return { deckId, landscapeId, cards: cards.filter(c => c.originGoalIds?.some(id => plan.goalIds.includes(id))) }
+    }
+    const source = selected(resolve(root, gym, 'memory-decks', file))
+    if (!isDeepStrictEqual(source, selected(resolve(root, 'app/public/data', file)))) {
+      throw new Error(`Published mechanics cards differ from source: ${file}`)
+    }
+    return source
+  }
   const german = deck('de')
   const english = deck('en')
   // The deck keeps its source landscape ID. The canonical catalog binds it via the deck tag.
@@ -82,16 +146,28 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   if (bindings.length !== 1 || german.deckId !== english.deckId || german.landscapeId !== english.landscapeId) {
     throw new Error('Different mechanics decks in the two languages')
   }
-  const translated = german.cards.filter(card => card.originGoalIds?.some(id => plan.goalIds.includes(id))).map(card => {
+  if (german.cards.length !== english.cards.length) throw new Error('Different mechanics card counts')
+  const translated = german.cards.map(card => {
     const matches = english.cards.filter(other => other.id === card.id)
     const en = matches[0]
-    if (matches.length !== 1 || !en.front?.trim() || !en.back?.trim()
+    if (matches.length !== 1 || !en.front?.trim() || !en.back?.trim() || !card.front?.trim() || !card.back?.trim()
       || JSON.stringify(en.originGoalIds?.toSorted()) !== JSON.stringify(card.originGoalIds.toSorted())) {
       throw new Error(`Missing or inconsistent mechanics card translation: ${card.id}`)
     }
     return { ...card, deckId: german.deckId, deckGoalId: bindings[0].id, en }
   })
-  const candidates = ['cd182a3c', 'ee7d5f3d'].map(prefix => fullId(catalog, prefix))
+  const candidates = motionTasks(root, inputs, catalog)
+  const opening = fullId(catalog, 'd848a3f7')
+  const cartId = fullId(catalog, 'ee7d5f3d')
+  const cart = catalog.goals.find(g => g.id === cartId)!
+  if (!cart.examData) throw new Error('Missing E.1 cart task')
+  candidates.set(cart.id, { ...cart, examData: { ...cart.examData, reviewStatus: cart.examData.reviewStatus ?? '' },
+    performanceIds: [], demonstratedGoalIds: [] })
+  // The map omits assessment contracts. Bind only the cart part of E.1 when its actual view uses it.
+  const e1 = JSON.parse(inputs.readText(resolve(root, gym, 'materials/physics/he-e1-motion-practice.json'))).unit
+  const contract = e1.assessmentContract as { revision: string; viewIds: string[]; parts: { goalId: string }[] }
+  const cartParts = contract.parts.filter(p => p.goalId === cart.id)
+  if (cartParts.length !== 1) throw new Error('Missing or ambiguous E.1 cart part')
   const projections: ProjectionInput[] = []
   for (const { label: key, viewIds, projection } of check.configurations) {
     const catalogOnly = check.catalogs.some(c => c.label === key)
@@ -103,13 +179,17 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const preparation = new Set(projection.units.flatMap(u => u.preparationGoalIds))
     const requiredGoalIds = plan.goalIds.filter(id => regular.has(id) || preparation.has(id))
     if (!requiredGoalIds.length) continue
-    const expected = { key, jurisdiction, requiredGoalIds }
+    const expected = { key, jurisdiction, requiredGoalIds: [...requiredGoalIds] }
     plan.projections.push(expected)
     const preparationIds = requiredGoalIds.filter(id => !regular.has(id))
-    const tasks = candidates.filter(id => regular.has(id))
-    const selected = new Set([...requiredGoalIds, ...tasks])
+    const mandatory = requiredGoalIds.filter(id => regular.has(id))
+    const assessments = [...candidates.values()].filter(task => regular.has(task.id))
+    const selected = new Set([...requiredGoalIds, ...assessments.map(t => t.id)])
+    if (regular.has(opening)) selected.add(opening)
+    const deckOffered = regular.has(bindings[0].id)
+    if (deckOffered) selected.add(bindings[0].id)
     const placements = projection.units.map(u => ({
-      id: u.id, ancestry: u.ancestry, after: u.after ?? [], opening: u.openingGoalId ?? null,
+      id: u.id, ancestry: u.ancestry, order: u.order, after: u.after ?? [], opening: u.openingGoalId ?? null,
       own: u.ownGoalIds.filter(id => selected.has(id)),
       prepared: u.preparationGoalIds.filter(id => selected.has(id)),
       closing: (u.closingTaskIds ?? []).filter(id => selected.has(id)),
@@ -125,31 +205,41 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       const row = graph.goal(key)
       return { ...row, requires: row.requires ?? [], landscapeId: graph.landscapeId(key) }
     })
-    // Neither the measurement nor the red-line task attests the entire promise.
-    // Leave performance claims empty until the independent task review supplies them.
-    const assessments = tasks.map((id): TaskRow => {
-      const row = catalog.goals.find(g => g.id === id)
-      if (!row?.examData) throw new Error(`Missing exam data for ${id}`)
-      return { ...row, examData: { ...row.examData, reviewStatus: row.examData.reviewStatus ?? '' },
-        performanceIds: [], demonstratedGoalIds: [] }
-    })
-    const cards = translated.filter(c => c.originGoalIds?.some(id => requiredGoalIds.includes(id)))
+    // SrsCardScope reserves the geometric tangent for the full extension.
+    // Other preparations can still have a counted origin in the learning basis.
+    const cards = deckOffered ? translated.filter(c => c.originGoalIds.some(id => requiredGoalIds.includes(id))
+      && (c.id !== 'physics_e1_secant_tangent' || c.originGoalIds.every(id => mandatory.includes(id)))) : []
     const localMaterials = materials.filter(m => m.unit.landscapeId === landscapeId
       && placements.some(u => u.id === m.unit.compositionNodeId)
       && m.unit.viewIds.some(id => viewIds.includes(id)))
-    projections.push({ ...expected, preparationIds, goals, assessments, cards,
+    const cartContract = viewIds.some(id => contract.viewIds.includes(id))
+      ? [{ unitId: e1.compositionNodeId, revision: contract.revision, part: cartParts[0] }] : []
+    const demand = catalogOnly ? 'catalog' : JSON.stringify({
+      scope: viewIds.map(id => {
+        const { schoolForm, stage, durationModel, courseProfile } = scopes.get(id)!
+        return { schoolForm, stage, durationModel, courseProfile }
+      }),
+      stored: key.match(/:stored (GK|LK)$/u)?.[1],
+    })
+    projections.push({ ...expected, requiredGoalIds, preparationIds, goals, assessments, cards,
       // The map adapter adds undefined optional fields for bindings absent in source JSON.
-      materials: JSON.parse(JSON.stringify(localMaterials)),
-      placements, demand: catalogOnly ? 'catalog' : viewIds.map(id => scopes.get(id)?.courseProfile ?? 'common').join('+'),
+      materials: JSON.parse(JSON.stringify([...localMaterials, ...cartContract])),
+      placements, demand,
       blockers: [
-        ...(!placements.length ? ['missing-learning-place'] : []),
+        ...([...selected].some(id => !placements.some(u => u.own.includes(id) || u.prepared.includes(id)))
+          ? ['missing-learning-place'] : []),
+        ...(mandatory.length && !placements.some(u => u.opening === opening) ? ['missing-opening'] : []),
+        ...(mandatory.some(id => !cards.some(c => c.originGoalIds.includes(id))) ? ['missing-practice-cards'] : []),
+        ...(cards.some(c => c.originGoalIds.every(id => preparationIds.includes(id))) ? ['check-preparation-card'] : []),
+        ...(cartContract.length && !regular.has(cart.id) ? ['missing-cart-task'] : []),
+        ...(assessments.some(t => t.id === cart.id) ? ['unconfirmed-cart-performance'] : []),
         ...(assessments.some(row => row.examData.reviewStatus !== 'released') ? ['unreleased-task'] : []),
-        ...(requiredGoalIds.some(id => regular.has(id) && !assessments.some(t => t.demonstratedGoalIds.includes(id)))
+        ...(mandatory.some(id => !assessments.some(t => t.demonstratedGoalIds.includes(id)))
           ? ['unconfirmed-performance'] : []),
       ] })
   }
   return { id: plan.id, goalIds: [...plan.goalIds],
-    promise: 'Messwerte auswerten, Momentan- und Durchschnittsgeschwindigkeit unterscheiden und bei Richtungswechsel Ortsänderung und Strecke aus Flächen begründen.',
+    promise: 'Eine Bewegung messen, Gleichförmigkeit prüfen und nach der Umkehr Ortsänderung und Strecke aus Flächen begründen. Die Erweiterung vergleicht mittlere und momentane Geschwindigkeit.',
     projections }
 }
 

@@ -213,8 +213,8 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         String exam = "f13ca187-b680-5f47-b4ad-76bd474bd8a2";
         selectHessianMotionUnit(duration);
         completeHessianOpeningFixtures();
-        // Issue #85: a card enters the box only once its understanding goal is passed. Of the
-        // unit's seven cards only the one for the recorded goal is released here.
+        // Issue #85: only the card for the recorded goal is released here.
+        // The other cards still need their own understanding goals.
         masteryRepository.saveAndFlush(new Mastery(learnerRepository.findById(learnerId).orElseThrow(), recorded, 1.0));
         session = sessions.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start")).learningSessionId();
         authenticate();

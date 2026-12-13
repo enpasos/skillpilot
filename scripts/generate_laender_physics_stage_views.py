@@ -346,7 +346,7 @@ def momentum_source_plan(view, topics, candidates):
 def generate_bavaria(view):
     if view["scope"].get("jurisdiction") != "DE-BY":
         raise ValueError("Bavaria Physics authoring needs a DE-BY scope")
-    view = graph.admit_reviewed_own_tasks(view)
+    view = graph.admit_reviewed_own_tasks(graph.motion_generation_input(view))
     view = admit_momentum_targets(view)
     source, mapping = load_pinned(BY_EXTRACTION), load_pinned(BY_MAPPING)
     author = Author(view)
@@ -923,7 +923,7 @@ def generate_source_land(view):
         for atom in (goal_id, task_id, deck_id):
             if atom not in selected:
                 view["rootNodes"].append({"kind": "goalEntry", "goalId": atom})
-    view = graph.admit_reviewed_own_tasks(view)
+    view = graph.admit_reviewed_own_tasks(graph.motion_generation_input(view))
     view = admit_momentum_targets(view)
     view = admit_energy_derivation_targets(view)
     view, own_new_tasks = reviewed_cross_stage_tasks(view, state)
@@ -1531,7 +1531,7 @@ def bundle_large_canonical_units(view, learning=None):
 
 def generate_canonical(view, stabilize=True):
     """Retain the accepted canonical default; it asserts no Land timetable."""
-    view, own_new_tasks = reviewed_cross_stage_tasks(graph.admit_reviewed_own_tasks(view), "DE")
+    view, own_new_tasks = reviewed_cross_stage_tasks(graph.admit_reviewed_own_tasks(graph.motion_generation_input(view)), "DE")
     author = Author(view)
     root = author.find("physics-root")[2]
     def has_opaque_target(node):
@@ -2041,7 +2041,8 @@ def main():
         path = DIRECTORY / f"de-{state.lower()}-seki.view.json"
         outputs.append((path, lower))
         report.append({"file": path.name, "changed": not path.exists() or json.loads(path.read_text()) != lower, **evidence})
-    outputs = [(path, complete_authoring(apply_arrow_places(generated, graph.GOALS))) for path, generated in outputs]
+    outputs = [(path, graph.author_motion_tasks(complete_authoring(apply_arrow_places(generated, graph.GOALS))))
+               for path, generated in outputs]
     for path, generated in outputs:
         if args.write:
             path.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n")

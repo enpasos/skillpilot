@@ -51,7 +51,7 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
   }
   const he = profile('de-he-gym-sekii-physics-gk')
   const by = profile('de-by-gym-seki-physics')
-  profile('de-be-gym-sekii-physics-gk')
+  const be = profile('de-be-gym-sekii-physics-gk')
   const motion = (prefix: string) => unit.goalIds.find(id => id.startsWith(prefix))!
   const measured = motion('ce431132')
   const tangent = motion('bf8517a9')
@@ -65,8 +65,83 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
   }
   assert(he.assessments.some(row => row.id.startsWith('cd182a3c')))
   assert(he.materials.length && he.cards.length)
+  // Preserve the live role (also in merged courses) and never transfer a pass or
+  // a review to a different capability. A preparation has no own exam.
+  const bindings = [
+    ['cd182a3c', measured, 12, 10], ['74cc92a7', motion('971beafa'), 12, 10],
+    ['092df3f3', motion('1e459a1b'), 12, 10], ['235a6d5f', tangent, 8, 6],
+  ] as const
+  const offered = (p: typeof he) => p.assessments.map(t => t.id.slice(0, 8)).sort()
+  const byUpper = profile('de-by-gym-sekii-physics-gk')
+  const national = profiles.find(p => p.key === 'catalog:physik')!
+  assert.deepEqual(offered(byUpper), [])
+  assert.deepEqual(offered(by), ['092df3f3', '74cc92a7', 'cd182a3c'])
+  assert.deepEqual(offered(be), offered(by))
+  assert(be.preparationIds.includes(tangent))
+  assert.deepEqual(offered(he), ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'ee7d5f3d'])
+  assert.deepEqual(offered(national), offered(he))
+  assert(he.materials.some(m => 'part' in m && (m.part as { goalId: string }).goalId.startsWith('ee7d5f3d')))
+  assert.equal(he.cards.length, 5)
+  assert.equal(he.cards.filter(c => c.originGoalIds.includes(tangent)).length, 1)
+  for (const p of [by, be]) {
+    assert.deepEqual(p.cards.map(c => c.id).sort(), [
+      'physics_e1_ts_diagram_reading', 'physics_e_cov_008', 'physics_motion_signed_area', 'physics_motion_velocity_triangle',
+    ])
+    assert(!p.cards.some(c => c.originGoalIds.includes(tangent)))
+    assert(!p.blockers.includes('check-preparation-card'))
+    assert(!p.blockers.includes('missing-practice-cards'))
+    assert(!p.blockers.includes('missing-opening'))
+    assert(p.materials.length > 0)
+  }
+  assert(!byUpper.blockers.includes('missing-practice-cards'))
+  for (const p of profiles) {
+    for (const [prefix, goal, maximum, threshold] of bindings) {
+      const tasks = p.assessments.filter(t => t.id.startsWith(prefix))
+      const regular = p.requiredGoalIds.includes(goal) && !p.preparationIds.includes(goal)
+      assert.equal(tasks.length, regular ? 1 : 0, p.key + ' ' + prefix)
+      if (!regular) continue
+      const [task] = tasks
+      assert.deepEqual(task.requires, [goal])
+      assert.deepEqual(task.examData.coveredGoalIds, [goal])
+      assert.deepEqual(task.demonstratedGoalIds, [goal])
+      assert.equal(task.performanceIds.length, maximum / 4)
+      assert.equal(task.examData.scoring.maxPoints, maximum)
+      assert.equal(task.examData.scoring.passingPoints, threshold)
+      assert.equal(task.minorSlipCredit, maximum - 0.5)
+      assert.equal(task.examData.reviewStatus, 'released')
+      const places = p.placements.filter(m => 'own' in m && (m.own as string[]).includes(task.id))
+      assert.equal(places.length, 1, p.key)
+      // An earlier preparation for optics must not make a sixth grader take the mechanics exam.
+      if (prefix !== 'cd182a3c' && (p.jurisdiction === 'DE-SN' || p.jurisdiction === 'DE-SL')) {
+        const expected = p.jurisdiction === 'DE-SL' ? 'physics-sl-e-topic-a23348c3fbeb'
+          : p.key.includes('-sekii-') || prefix === '235a6d5f' ? 'physics-sn-unit-q11' : 'physics-sn-j9-topic-52c60cfb944b'
+        assert('id' in places[0] && places[0].id === expected, p.key + ' ' + prefix)
+      }
+    }
+    const cart = p.assessments.find(t => t.id.startsWith('ee7d5f3d'))
+    if (cart) {
+      assert.deepEqual(cart.demonstratedGoalIds, [])
+      assert.deepEqual(cart.examData.coveredGoalIds, [])
+      assert(p.blockers.includes('unconfirmed-cart-performance'))
+    }
+    assert(!p.blockers.includes('unconfirmed-performance'), p.key)
+  }
   const revision = () => projectionRevision(input.landscapeId, unit, he)
   const before = revision()
+  const changed = (edit: (p: typeof he) => void) => {
+    const copy = structuredClone(he)
+    edit(copy)
+    assert.notEqual(before, projectionRevision(input.landscapeId, unit, copy))
+  }
+  for (const task of he.assessments) {
+    changed(p => { p.assessments.find(t => t.id === task.id)!.examData.solutionContentEn = 'Different solution' })
+    changed(p => { p.assessments.find(t => t.id === task.id)!.examData.scoring.passingPoints -= 0.5 })
+  }
+  changed(p => { p.preparationIds.push(tangent) })
+  changed(p => { p.materials = p.materials.filter(m => !('part' in m)) })
+  changed(p => { p.placements.pop() })
+  changed(p => { p.demand = 'different course' })
+  changed(p => { p.cards.pop() })
   const translation = he.cards[0].en as { back: string }
   const original = translation.back
   translation.back = 'A changed answer'
@@ -80,4 +155,25 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
   assert(!report.eligible)
   assert(!report.units.some(u => u.accepted))
   assert(!report.units.flatMap(u => u.projections).some(p => p.accepted))
+})
+
+test('Released tasks still require the current bilingual text and an attestation, not just a quoted historical hash', () => {
+  const physics = all.find(c => c.subject === 'Physik')!
+  const input = learningFlowInput(root, {
+    ...liveVerificationInputs,
+    // Catalog fallback only. Keep the actual course, reviewed tasks and both card languages.
+    readDirectory: () => [],
+    readText: path => {
+      if (path.endsWith('/displacement.md')) return 'obsolete material'
+      const text = liveVerificationInputs.readText(path)
+      return path.endsWith('/measurement/review.de.md')
+        ? text.replace('| gleichfoermig.json |', 'Rejected earlier draft of gleichfoermig.json') : text
+    },
+  }, 'physik', physics, all, true)
+  const catalog = input.actual.units[0].projections.find(p => p.key === 'catalog:physik')!
+  assert(catalog.blockers.includes('unconfirmed-performance'))
+  assert.deepEqual(catalog.assessments.find(t => t.id.startsWith('092df3f3'))!.demonstratedGoalIds, [])
+  assert.deepEqual(catalog.assessments.find(t => t.id.startsWith('74cc92a7'))!.demonstratedGoalIds, [])
+  assert.equal(catalog.assessments.find(t => t.id.startsWith('cd182a3c'))!.demonstratedGoalIds.length, 1)
+  assert(!evaluateLearningFlowQuality(input).eligible)
 })

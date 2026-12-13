@@ -14,14 +14,37 @@ const physicsOffered = new Set(projectSourceViewUnits(physics, view, { coursePro
 const algebraOffered = new Set(projectCatalogLearningUnits(algebra).units.flatMap(unit => unit.ownGoalIds))
 const { physicsSignedArea, algebraCompression } = evaluateM8PilotControls(physics, algebra, physicsOffered, algebraOffered)
 
-const practice = physicsSignedArea.practice
-assert.equal(practice.reviewStatus, 'needs_review')
-assert.deepEqual(practice.displacementsMetres, [4, 0, -3])
-assert.deepEqual(practice.positionsMetres, [8, 8, 5])
-assert.equal(practice.earnedForCompleteCriterion, 4)
-assert.equal(practice.earnedWhenCriterionOmitted, 0)
-assert.deepEqual(practice.demonstratedWhenCompleted, ['signed areas and position marks on the direction-changing journey'])
-assert.deepEqual(practice.demonstratedWhenOmitted, [])
+const { historicalPractice, measurement, practice } = physicsSignedArea
+assert.equal(historicalPractice.historical, true)
+assert.equal(historicalPractice.materialSha256, '512a49343ded5ba8659205f8fb6df19ca682833a5e5765ed4e87d76986ee53c0')
+assert.equal(historicalPractice.reviewStatus, 'needs_review')
+assert.deepEqual(historicalPractice.displacementsMetres, [4, 0, -3])
+assert.deepEqual(historicalPractice.positionsMetres, [8, 8, 5])
+assert.equal(historicalPractice.earnedForCompleteCriterion, 4)
+assert.equal(historicalPractice.earnedWhenCriterionOmitted, 0)
+assert.deepEqual(historicalPractice.demonstratedWhenCompleted, ['signed areas and position marks on the direction-changing journey'])
+assert.deepEqual(historicalPractice.demonstratedWhenOmitted, [])
+
+// Current cd182a3c has no velocity-time area item. Its old results cannot be reused for the slider.
+assert.equal(measurement.assessmentId, historicalPractice.assessmentId)
+assert.notEqual(measurement.materialSha256, historicalPractice.materialSha256)
+assert.equal(measurement.reviewStatus, 'released')
+assert.deepEqual(measurement.demonstratedGoalIds, ['ce431132-dfc4-42c2-aff6-bd72035190f8'])
+assert(!measurement.demonstratedGoalIds.includes(physicsSignedArea.goalId))
+assert.equal(measurement.demonstratedSignedArea, false)
+assert.equal(measurement.ceilingWithoutOwnLog, 8)
+assert.deepEqual([measurement.stopSeconds, measurement.steeper, measurement.possibleChangeCm], [[3, 5], 'return', 1])
+assert.deepEqual([measurement.omissionCeilings, measurement.passingPoints], [[8, 8, 8], 10])
+assert.equal(practice.assessmentId, '092df3f3-a556-547b-a9cc-3c50e9bbedc2')
+assert.equal(practice.reviewStatus, 'released')
+assert.deepEqual(practice.meanVelocitiesMetresPerSecond, [2, 0, -3])
+assert.deepEqual(practice.signedAreasMetres, [8, 8, -2, -4])
+assert.deepEqual([practice.reversalSeconds, practice.reversalPositionMetres, practice.finalPositionMetres], [8, 11, 5])
+assert.deepEqual([practice.displacementMetres, practice.distanceMetres], [10, 22])
+assert.deepEqual([practice.omissionCeilings, practice.passingPoints], [[8, 8, 8], 10])
+assert.equal(practice.ceilingWithoutAreaBalance, 8)
+assert.equal(practice.counterexample.claimedDistanceMetres, 10)
+assert.equal(practice.ceilingConfusingDistanceWithDisplacement, 8)
 const released = physicsSignedArea.releasedAssessment
 assert.equal(released.reviewStatus, 'released')
 assert.deepEqual(released.signedAreasMetres, [-0.25, 2.25])
@@ -31,9 +54,11 @@ assert.deepEqual([representation.earnedForMatrix, compression.pairSquaredError, 
 assert.deepEqual([compression.omissionCeiling, compression.maxPoints, compression.passingPoints], [14, 20, 17])
 
 // Content in the full catalog does not make an assessment available in a particular offering.
-const hiddenPhysics = new Set(physicsOffered)
-hiddenPhysics.delete(released.assessmentId)
-assert.throws(() => evaluateM8PilotControls(physics, algebra, hiddenPhysics, algebraOffered), /missing from the offering/)
+for (const id of [measurement.assessmentId, practice.assessmentId, released.assessmentId]) {
+  const hiddenPhysics = new Set(physicsOffered)
+  hiddenPhysics.delete(id)
+  assert.throws(() => evaluateM8PilotControls(physics, algebra, hiddenPhysics, algebraOffered), /missing from the offering/)
+}
 const hiddenCompression = new Set(algebraOffered)
 hiddenCompression.delete(compression.assessmentId)
 assert.throws(() => evaluateM8PilotControls(physics, algebra, physicsOffered, hiddenCompression), /missing from the offering/)
@@ -42,6 +67,12 @@ assert.throws(() => evaluateM8PilotControls(physics, algebra, physicsOffered, hi
 const changedPhysics = structuredClone(physics)
 changedPhysics.goals.find(x => x.id === practice.assessmentId)!.examData!.taskContentEn = 'Find an antiderivative.'
 assert.throws(() => evaluateM8PilotControls(changedPhysics, algebra, physicsOffered, algebraOffered), /Stale pilot reading/)
+const falseAreaCredit = structuredClone(physics)
+falseAreaCredit.goals.find(x => x.id === measurement.assessmentId)!.examData!.coveredGoalIds!.push(physicsSignedArea.goalId)
+assert.throws(() => evaluateM8PilotControls(falseAreaCredit, algebra, physicsOffered, algebraOffered), /Stale pilot reading/)
+const obsoleteMeasurement = structuredClone(physics)
+obsoleteMeasurement.goals[obsoleteMeasurement.goals.findIndex(g => g.id === measurement.assessmentId)] = read(historicalPractice.source)
+assert.throws(() => evaluateM8PilotControls(obsoleteMeasurement, algebra, physicsOffered, algebraOffered), /Stale pilot reading/)
 const changedAlgebra = structuredClone(algebra)
 const score = changedAlgebra.goals.find(x => x.id === compression.assessmentId)!.examData!.scoring
 score.steps.find(x => x.id === 'comp-pair')!.points -= 1

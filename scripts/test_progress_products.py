@@ -18,20 +18,24 @@ from progress_sprint_evidence import QUESTION, RUBRIC, UNIT, needs_every_part, o
 
 class AcceptanceTest(unittest.TestCase):
     def test_application_needs_both_course_profiles_and_the_exact_reviewed_inputs(self):
-        from progress_sprint_evidence import APPLICATIONS, CATALOG, GYM, UNITS, application_cases, exam_digest
+        from progress_sprint_evidence import (APPLICATIONS, CATALOG, GYM, UNITS, REVIEWED_APPLICATIONS,
+                                              application_cases, exam_digest, review_digest)
+        approved = patch.dict(REVIEWED_APPLICATIONS)
+        approved.start()
+        self.addCleanup(approved.stop)
 
         for _, _, subject, key in APPLICATIONS:
             def results():
                 return [result for _, result, _ in application_cases(files.get, subject, key)]
-            task = {"id": key, "requires": ["a"], "examData": {"reviewStatus": "released",
+            material = f"{GYM}/assessments/{subject}/material.md"
+            task = {"id": key, "requires": ["a"], "examData": {"reviewStatus": "released", "sourceArtifactPath": material,
                     "scoring": {"steps": [{"points": 4}] * 5, "maxPoints": 20, "passingPoints": 17}}}
-            goals = [task, {"id": "a"}, {"id": "unrelated"}]
+            goals = [task, {"id": "a", "requires": ["m"] if subject == "physik" else []}, {"id": "unrelated"}]
             catalog = CATALOG + subject.upper() + ".de.json"
             files = {catalog: json.dumps({"goals": goals})}
             self.assertEqual(results(), [False] * 3)
             proof = f"{UNITS}/applications/{key}"
             files[proof + ".md"] = b"review"
-            material = f"{GYM}/assessments/{subject}/material.md"
             files[material] = b"task"
             foreign = {}
             if subject == "physik":
@@ -46,7 +50,22 @@ class AcceptanceTest(unittest.TestCase):
                 "files": {material: hashlib.sha256(b"task").hexdigest()}, "foreignGoals": foreign,
                 "goals": {g["id"]: exam_digest(g) for g in goals[:2]},
                 "offers": {v: hashlib.sha256(v.encode()).hexdigest() for v in views}})
+            receipt = json.loads(files[proof + ".actual.json"])
+            REVIEWED_APPLICATIONS[key] = review_digest(exam_digest(task), receipt["review"], receipt["files"])
             self.assertEqual(results(), [True, subject == "physik", False])
+            # Re-hashing a negative review or a different material cannot confer approval.
+            invalid = b"NO APPROVAL"
+            for change in ({"review": hashlib.sha256(invalid).hexdigest()},
+                           {"files": {material: hashlib.sha256(invalid).hexdigest()}}):
+                with patch.dict(files, {proof + ".actual.json": json.dumps({**receipt, **change}),
+                                        (material if "files" in change else proof + ".md"): invalid}):
+                    self.assertFalse(any(results()))
+            if foreign:
+                decoy = {"id": "decoy"}
+                wrong = {"mathematik": {"decoy": exam_digest(decoy)}}
+                with patch.dict(files, {CATALOG + "MATHEMATIK.de.json": json.dumps({"goals": [math, decoy]}),
+                                        proof + ".actual.json": json.dumps({**receipt, "foreignGoals": wrong})}):
+                    self.assertFalse(any(results()))
             goals[-1]["title"] = "Unrelated change"
             files[catalog] = json.dumps({"goals": goals})
             self.assertTrue(results()[0])

@@ -177,6 +177,16 @@ seven cards. The LK counts eight and the eighth waits for its origin.
 This decision refines the default release rule below. It gives no credit
 for an omitted card or its origin.
 
+**Wagen and Zisterne (13 December 2026).** Before offering an existing
+deck in another course, check the actual learning basis, including required
+preparations. Check both the deck and the unit. The Bavarian mechanics and
+analysis decks use [the reviewed scope](backend/src/main/java/com/skillpilot/backend/service/srs/SrsCardScope.java).
+A card needs a counted origin that teaches its content. A joint question
+needs every part. A preparation about speed changes alone does not include
+the geometric tangent. The same check applies to the individually reviewed
+cards in other courses. Preserve the existing release checks and the learner's
+schedule and results. See the [course comparison](curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1/projections/README.md#karten).
+
 ## Product decision of 9 December 2026: the extremum criterion with the second derivative has its own goal
 
 The Product Owner reported a gross error in Hessian G9 E.3: no goal text of

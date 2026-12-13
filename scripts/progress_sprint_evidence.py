@@ -55,6 +55,39 @@ APPLICATIONS = (
 )
 
 
+# Bind the two positive reviews to the exact task, handout and independent
+# evidence. The course tests can regenerate placement receipts, not an approval.
+REVIEWED_APPLICATIONS = {
+    "092df3f3-a556-547b-a9cc-3c50e9bbedc2": "f916b2bdbe59f9866ce1fab7b4f31073b9ff085d9f31fe9bc586bda35a2689a5",
+    "9cad015d-6dad-5658-bf0e-84529d49dab4": "cdbb8208588a8c0f15d783a35b541ee8eb482c1cd5fbb97e295b113e7200cf8f"
+}
+
+
+def review_digest(task, review, files):
+    content = json.dumps([task, review, files], sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(content.encode()).hexdigest()
+
+
+def covers_path(task_id, catalogs, bindings):
+    """Check all actual prerequisites in their own subject, including cross-subject steps."""
+    remaining, visited = [task_id], set()
+    while remaining:
+        key = remaining.pop()
+        if key in visited:
+            continue
+        visited.add(key)
+        for subject, catalog in catalogs.items():
+            if key in catalog:
+                goal = catalog[key]
+                if bindings.get(subject, {}).get(key) != exam_digest(goal):
+                    return False
+                remaining.extend(goal.get("requires", []))
+                break
+        else:
+            return False
+    return True
+
+
 def application_cases(read, subject, task_id):
     """Match the course test's inputs to this revision. Do not infer a projected role from a raw goal entry."""
     path = f"{UNITS}/applications/{task_id}.actual.json"
@@ -81,19 +114,21 @@ def application_cases(read, subject, task_id):
         inputs = receipt.get("goals", {})
         files = receipt.get("files", {})
         other = receipt.get("foreignGoals", {})
-        if subject == "physik" and set(other) == {"mathematik"} and other["mathematik"]:
-            goals.update(catalog("mathematik"))
-            inputs = {**inputs, **other["mathematik"]}
-        elif subject == "physik" or other:
-            inputs = {}
+        catalogs = {subject: goals}
+        bindings = {subject: inputs}
+        if subject == "physik":
+            catalogs["mathematik"] = catalog("mathematik")
+            bindings["mathematik"] = other.get("mathematik", {})
         review = read(f"{UNITS}/applications/{task_id}.md")
         valid = (exam.get("reviewStatus") == "released" and bool(task.get("requires"))
                  and bool(points) and sum(points) == score.get("maxPoints")
                  and sum(points) - min(points) < score.get("passingPoints", 0) <= sum(points)
                  and bool(review) and receipt.get("review") == hashlib.sha256(review).hexdigest()
-                 and bool(files) and all(current_source(source, digest) for source, digest in files.items())
-                 and {task_id, *task["requires"]} <= inputs.keys()
-                 and all(key in goals and exam_digest(goals[key]) == sha for key, sha in inputs.items()))
+                 and exam.get("sourceArtifactPath") in files
+                 and REVIEWED_APPLICATIONS.get(task_id) == review_digest(exam_digest(task), receipt["review"], files)
+                 and all(current_source(source, digest) for source, digest in files.items())
+                 and set(other) == set(catalogs) - {subject}
+                 and covers_path(task_id, catalogs, bindings))
 
     def checked(view):
         return current_source(f"{GYM}/composition-views/{subject}/{view}.view.json", offers.get(view))
