@@ -67,6 +67,12 @@ try {
     decisions: exchanges.map(e => ({ mode: e.mode, decision: 'supported', scoreRationale: 'method', individualCorrection: 'specific missed step', nextAction: 'completion' })) })
   writeCases([{ ...record, feedback: { exchange: inflated, review: newReview } }])
   assert.match(check().learnerFeedback.reason ?? '', /Retry score outside/)
+  const unbound = put(cases, exchange.file, { unitId: 'unit', contextSha256, observer: 'fixture host', source: 'headless connector',
+    records: exchanges.map(e => ({ ...e, loadedPlugin: { name: 'changed', version: '0' } })) })
+  const unboundReview = put(cases, review.file, { unitId: 'unit', exchangeSha256: unbound.sha256, reviewer: 'second fixture reader', authority: 'AI',
+    decisions: exchanges.map(e => ({ mode: e.mode, decision: 'supported', scoreRationale: 'method', individualCorrection: 'specific missed step', nextAction: 'completion' })) })
+  writeCases([{ ...record, feedback: { exchange: unbound, review: unboundReview } }])
+  assert.match(check().learnerFeedback.reason ?? '', /Missing the backend sources for the headless exchange/)
   put(cases, review.file, 'replaced judgment')
   assert.equal(check().learnerFeedback.state, 'open')
   writeCases([{ ...record, actions: [record.actions[0], { ...record.actions[1], firstUse: {} }] }])

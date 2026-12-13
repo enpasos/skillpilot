@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { createRequire } from 'node:module'
+import { join, resolve } from 'node:path'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
 import type { ProjectedCatalogUnit } from '../../src/utils/catalogLearningUnits'
 import { fingerprintCurrentCurriculumDocument as digest } from '../currentCurriculumCatalog'
@@ -12,7 +13,7 @@ type Evidence = { file: string; sha256: string }
 type Readings = Record<'readerA' | 'readerB' | 'synthesis' | 'visuals' | 'profiles', Evidence>
 type FirstUse = { goalId: string; firstUse: Record<string, string> }
 interface Claim { goalId: string; performance: string; withheldSteps: string[]; partialCredit?: Record<string, number>; ceiling: number; requiredToPass: boolean }
-interface Case { unitId: string; contextSha256: string; readings: Readings; feedback?: { exchange: Evidence; review: Evidence }; entryAndOutcome: string; coreAndExtensions: string
+interface Case { unitId: string; contextSha256: string; readings: Readings; feedback?: { exchange: Evidence; review: Evidence; backendSources?: Record<string, string> }; entryAndOutcome: string; coreAndExtensions: string
   actions: (FirstUse & { action: string })[]; assessments: (FirstUse & { omissions: Claim[]; validAlternative: string; alternativeCriteria: string[]; minorError: string; minorSlipMaximumDeduction: number })[] }
 interface Run { schemaVersion: number; autoPilot: boolean; completedAt: string; sourceFiles: Record<string, string>
   goalBindings: Record<string, string>; goalOrder: string[]; assessments: Record<string, {
@@ -163,10 +164,42 @@ interface FeedbackRecord { mode: 'manual' | 'autopilot'; assessmentId: string; m
   submittedWork: string; feedback: string; retryWork: string; firstScore: number; retryScore: number; observedNextGoalId: string | null; nextFrontierGoalIds: string[] }
 interface FeedbackReview { unitId: string; exchangeSha256: string; reviewer: string; authority: 'AI' | 'human'
   decisions: { mode: string; decision: string; scoreRationale: string; individualCorrection: string; nextAction: string }[] }
-interface FeedbackFile { unitId: string; contextSha256: string; source: string; observer: string; records: FeedbackRecord[] }
+interface HeadlessExchange extends FeedbackRecord {
+  loadedPlugin: { name: string; version: string }; candidateSha256: string; localConnectorConnected: boolean
+  savedPass: { earnedPoints: number; passingPoints: number; maxPoints: number; fingerprint: string }
+}
+interface FeedbackFile { unitId: string; contextSha256: string; source: string; observer: string; records: FeedbackRecord[]
+  hostHarnessSha256?: string }
+
+/** The model host and the published plugin must still correspond to the observed conversations. */
+function checkHeadlessBinding(record: FeedbackFile, courseDir: string, goals: Map<string, LearningGoal>, backendSources?: Record<string, string>) {
+  const repository = resolve(courseDir, '../../../..')
+  const sourceNames = ['connectors/claude/v1/mcp/ClaudeV1CoachContextProjector.java', 'connectors/claude/v1/mcp/ClaudeV1McpContractAdapter.java',
+    'connectors/claude/v1/mcp/ClaudeV1SessionCoordinator.java', 'service/LearnerService.java', 'service/VerifiedExamPassService.java']
+  sameIds(Object.keys(backendSources ?? {}), sourceNames, 'Missing the backend sources for the headless exchange')
+  for (const name of sourceNames) {
+    const current = readFileSync(join(repository, 'backend/src/main/java/com/skillpilot/backend', name))
+    assert.equal(sha(current), backendSources![name], 'The observed coach or grading code changed: ' + name)
+  }
+  const harness = join(repository, 'scripts/claude_plugin_e2e.mjs')
+  assert.equal(sha(readFileSync(harness)), record.hostHarnessSha256, 'The headless observation harness changed')
+  const { readCandidate } = createRequire(import.meta.url)(harness) as {
+    readCandidate(root: string): { name: string; version: string; packageSha256: string }
+  }
+  const candidate = readCandidate(repository)
+  for (const exchange of record.records as HeadlessExchange[]) {
+    assert(exchange.localConnectorConnected && exchange.loadedPlugin.name === candidate.name &&
+      exchange.loadedPlugin.version === candidate.version, 'The observed host did not load the current connected plugin')
+    assert.equal(exchange.candidateSha256, 'sha256:' + candidate.packageSha256, 'The observed plugin material changed')
+    const scoring = goals.get(exchange.assessmentId)?.examData?.scoring
+    assert(scoring && exchange.savedPass.earnedPoints === exchange.retryScore && exchange.savedPass.maxPoints === scoring.maxPoints
+      && exchange.savedPass.passingPoints === scoring.passingPoints && exchange.savedPass.fingerprint === exchange.materialFingerprint,
+      'The issued exam pass does not support the recorded retry')
+  }
+}
 
 /** An actual exchange has its own source. A rubric instruction, suggested wording or a test-driver score cannot stand in for it. */
-function checkFeedback(file: Case, directory: string, prefix: string, walks: ReturnType<typeof checkUnitWalk>[], goals: Map<string, LearningGoal>) {
+function checkFeedback(file: Case, directory: string, prefix: string, walks: ReturnType<typeof checkUnitWalk>[], goals: Map<string, LearningGoal>, courseDir: string) {
   assert(file.feedback, 'Individual explanatory feedback delivered to a learner was not observed.')
   const record: FeedbackFile = JSON.parse(checkedFile(directory, file.feedback.exchange, prefix + '-feedback.json'))
   const review: FeedbackReview = JSON.parse(checkedFile(directory, file.feedback.review, prefix + '-feedback-review.json'))
@@ -180,6 +213,7 @@ function checkFeedback(file: Case, directory: string, prefix: string, walks: Ret
   assert.equal(record.contextSha256, file.contextSha256, 'Feedback belongs to a different edition')
   assert(record.source?.trim() && record.observer?.trim(), 'Missing source or observer of the exchange')
   sameIds(record.records.map(s => s.mode), ['manual', 'autopilot'], 'Both AutoPilot settings need an observed exchange')
+  if ('hostHarnessSha256' in record || record.records.some(r => 'loadedPlugin' in r)) checkHeadlessBinding(record, courseDir, goals, file.feedback.backendSources)
   for (const exchange of record.records) {
     const walk = unique(walks.filter(w => w.autoPilot === (exchange.mode === 'autopilot')), 'verified walk in feedback mode')
     const graded = unique(walk.steps.filter(s => s.goalId === exchange.assessmentId && s.assessment), 'assessment in the unit walk')
@@ -264,7 +298,7 @@ export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatal
       return checkUnitWalk(unit, goals, result.evidence, courseDir)
     }) }))
     const learnerFeedback = inspect(() => checkFeedback(read(), directory, goals.get(unit.id)!.shortKey!.replace('linear-algebra-', ''),
-      walks.flatMap(w => w.evidence ? [w.evidence] : []), goals))
+      walks.flatMap(w => w.evidence ? [w.evidence] : []), goals, courseDir))
     const documented = reviewed.state === 'verified' && firstUse.state === 'verified' && assessments.state === 'verified'
       && walks.every(w => w.state === 'verified')
     const purelyStructural = unit.childUnitIds.length > 0 && unit.ownGoalIds.every(id => ['orientation', 'memory'].includes(goals.get(id)!.semanticKind ?? ''))
