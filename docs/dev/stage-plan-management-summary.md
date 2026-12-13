@@ -1,35 +1,24 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 13. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) zeigt auf einen Blick das Ziel, den Ansatz und wann wir umsteuern sollten: Der kanonische Katalog bildet die fachlich geordnete Obermenge einmal geschnittener Einheiten (`Kern + Erweiterung`, Ziel `M8`), jedes Land eine zeitlich geordnete Projektion daraus. Der [aktuelle Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse jetzt zählen. Die drei ersten Lernwege wurden mit Aufgaben und simulierten Coach-Gesprächen geprüft. Die folgenden Einträge unterscheiden Änderungen am Lernangebot, offene Entwürfe und die noch ausstehende Erprobung mit Lernenden.
+**Stand vom 13. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) beschreibt das Ziel. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse auf main belegt sind. Der Product Owner bestätigt die Ziele. Sind sie erreicht, kann der nächste bestätigte Sprint sofort beginnen.
 
-Seit dem 12. und 13. Dezember 2026 lösen das [Lernfluss-Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) (174 kanonische Mathematik- und Physikeinheiten entlang durchgängiger Lernwege) und die bestätigten Wochen-Sprints die frühere Reihenfolge aus **K1–K13 und F1–F7** ([PR #156](https://github.com/enpasos/skillpilot/pull/156), [Übergabe](stage-plan-units-handover-2026-11-15.md)) als primäre Arbeitssteuerung ab. Die Qualitäts-, Evidenz- und Integrationsregeln (`main` mit frischer erfolgreicher CI, Schutz gespeicherter Lernstände) sowie die protokollierten Abschlüsse unten bleiben unverändert gültig. Die Agenten verantworten Recherche, Entscheidungen und Umsetzung; der Product Owner kontrolliert die Ergebnisse.
+Für jede der 174 Einheiten entwickeln wir den Kern und seine Erweiterungen einmal. Danach prüfen wir den Lernweg in jedem Kurs. Einzelne Aufgaben und simulierte Gespräche belegen nur Teile davon. Erprobungen mit Lernenden weisen wir gesondert aus.
 
-Jedes Paket erhält einen datierten Eintrag mit Uhrzeit und Zeitzone, Fortschritt,
-Ergebnis und Entscheidungen, Kontrollstellen, Nachweisen, Integrationsstand
-und nächstem Schritt. Die Fortschrittszahlen zählen vollständig abgeschlossene
-Arbeiten, keine gewichteten Prozentwerte. Entwürfe und Teilreparaturen bleiben
-offen. Der neueste Paketeintrag steht oben; sein Zeitstempel wird bis zum
-Abschluss aktualisiert. Frühere Abschlüsse bleiben erhalten.
+Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [frühere Planung K1–K13 und F1–F7](stage-plan-units-handover-2026-11-15.md), die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) und der Schutz gespeicherter Lernstände bleiben erhalten. Die Agenten verantworten Recherche und Umsetzung. Der Product Owner prüft die Ergebnisse.
 
-Offene Einträge verweisen auf den PR. Erst der Abschluss nennt den geprüften
-Implementierungscommit und den erfolgreichen Main-CI-Lauf. Dessen Jobzahl
-wird getrennt von zusätzlichen oder zeitgesteuerten Commit-Checks angegeben.
-Ein kleiner Doku-Abschlusscommit oder kurzlebiger Doku-PR ist danach erlaubt;
-er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
-`AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
-CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
+Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
-## 13. Dezember 2026, 15:14 MEZ – Was verrät die Richtung einer Änderung?
+## 13. Dezember 2026, 19:06 MEZ – Was verrät die Richtung einer Änderung?
 
-**Beide Sprintziele auf main.** Hessen, Bayern und Berlin führen jeweils bis zur selbstständigen Aufgabe. Der [Wagen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/092df3f3-a556-547b-a9cc-3c50e9bbedc2.md) fährt 22 m und endet nur 10 m weiter rechts. Die [Zisterne](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/9cad015d-6dad-5658-bf0e-84529d49dab4.md) fasst 32 m³. Am Ende wären nur 22 m³ darin, zwischendurch braucht man aber 32,5 m³ Platz. Die erste Aufgabe bereitet das Rechnen mit Änderungen vor. Die zweite prüft einen Teil der Bestandsrechnung aus dem Abitur.
+**Beide Sprintziele auf main.** In Hessen, Bayern und Berlin müssen Lernende die Richtung einer Änderung berücksichtigen. Der [Wagen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/092df3f3-a556-547b-a9cc-3c50e9bbedc2.md) fährt 22 m und endet nur 10 m weiter rechts. Die geplante [Zisterne](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/9cad015d-6dad-5658-bf0e-84529d49dab4.md) mit 32 m³ wäre zu klein. Nach 3,5 Stunden sind 32,5 m³ Wasser im bisherigen Behälter, am Ende nur 22 m³. Die erste Aufgabe bereitet das Rechnen mit Änderungen vor. Die zweite prüft einen Teil der Bestandsrechnung aus dem Abitur.
 
-**Was entscheidet über das Bestehen?** Lässt man eine Kernleistung aus, bleiben laut unabhängigen KI-Fachreviews höchstens 8 von 12 bzw. 16 von 20 Punkten. Nötig sind 10 bzw. 17. Ein einzelner Rechenfehler bei richtigem Ansatz lässt das Bestehen zu. Lässt sich die Rückfahrt oder der Höchststand doch umgehen, ändern wir die Bewertung.
+**Was entscheidet über das Bestehen?** Lässt man eine Kernleistung aus, bleiben laut unabhängigen KI-Fachreviews höchstens 8 von 12 bzw. 16 von 20 Punkten. Nötig sind 10 bzw. 17. Ein kleiner Rechenfehler bei richtigem Ansatz lässt das Bestehen zu. Lässt sich die Rückfahrt oder der Höchststand doch umgehen, ändern wir die Bewertung.
 
 **Was passiert nach einer Pause?** [Automatisierte Coach-Tests](https://github.com/enpasos/skillpilot/pull/491) prüfen an 24 Kursfällen mit und ohne AutoPilot, dass die Aufgabe auf die letzte Vorbereitung wartet und nach einem Fehlversuch offen bleibt. Acht weitere Fälle verfolgen den Wagen in Bayern und Berlin vom Einstieg über die Kartenprüfung bis zur Fortsetzung. Punkte und Antworten sind simuliert. Der vollständige Weg zur Zisterne im Chat und die Erprobung mit Lernenden bleiben offen.
 
-**Lieferstand.** [Wagen und Zisterne](https://github.com/enpasos/skillpilot/pull/481) sind nach [grüner PR-CI](https://github.com/enpasos/skillpilot/actions/runs/49108484062) integriert. Der [Export auf main](https://github.com/enpasos/skillpilot/actions/runs/49117672991/job/151091617686) fand zwei veraltete Kartenberichte. [PR #490](https://github.com/enpasos/skillpilot/pull/490) erneuert sie und prüft sie vor der nächsten Integration. Eine erfolgreiche Prüfung auf main steht noch aus.
+**Integriert und geprüft.** Nach [PR #481](https://github.com/enpasos/skillpilot/pull/481) mit [grüner PR-CI](https://github.com/enpasos/skillpilot/actions/runs/49108484062) fand der [Export auf main](https://github.com/enpasos/skillpilot/actions/runs/49117672991/job/151091617686) zwei veraltete Kartenberichte. [PR #490](https://github.com/enpasos/skillpilot/pull/490) korrigiert sie und prüft die Berichte schon im PR. Der [gemeinsame Stand mit den Coach-Tests](https://github.com/enpasos/skillpilot/commit/baeb78b07386cb1524db36a45a519f66d9eaf6ae) bestand den [CI-Lauf auf main](https://github.com/enpasos/skillpilot/actions/runs/49133539572). 41 von 46 Jobs waren erfolgreich, darunter der [vollständige Fachexport](https://github.com/enpasos/skillpilot/actions/runs/49133539572/job/151142161445). Fünf Jobs wurden übersprungen.
 
-**Nächste Lücke.** Warum verlangt die Optik schon Teile der Bewegungslehre? Wir prüfen, welche Messung dort tatsächlich gebraucht wird. Die Lernkarte hat in 350 Kurskombinationen 35.827 statt 35.777 Tafeln. Alle 757 bisherigen Rückpfeile bleiben, keiner kommt hinzu. Beide Fächer halten M7. Keine neuen Abschlüsse bei K1–K13 oder F1–F7 und keine neuen realen Stufenpläne.
+**Nächste Lücke.** Die Optik verlangt im Saarland schon in Klasse 9 Teile der späteren Bewegungslehre. Wir prüfen, ob die frühe Messung und die spätere Berechnung getrennt unterrichtet werden können. Die Lernkarte hat in 350 Kurskombinationen 35.827 statt 35.777 Tafeln. Alle 757 bisherigen Rückpfeile bleiben, keiner kommt hinzu. Beide Fächer halten M7. Keine neuen Abschlüsse bei K1–K13 oder F1–F7 und keine neuen realen Stufenpläne.
 
 ## 13. Dezember 2026, 15:14 MEZ – Welche Lernwege sind durchgängig geprüft?
 
