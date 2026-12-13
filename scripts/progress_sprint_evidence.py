@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Two content checks for the first sprint. Read only the same main revision as the product tree."""
+"""Sprint checks for specific learning outcomes. Read only the same main revision as the product tree."""
 
+import hashlib
 import json
 
-from learning_flow_progress import FROZEN, GYM, W1, check_physics
+from learning_flow_progress import FROZEN, GYM, W1, check_physics, exam_digest
 from progress_products import walk
 
 UNITS = f"{GYM}/quality/learning-units"
@@ -46,6 +47,44 @@ def needs_every_part(scoring):
             and sum(points) - min(points) < scoring.get("passingPoints", 0) <= sum(points))
 
 
+# Only an independently reviewed task in the actual course can count. A catalog
+# entry or a successful attempt in a different jurisdiction is insufficient.
+APPLICATIONS = (
+    ("2.1", "motion_displacement", "physik", "092df3f3-a556-547b-a9cc-3c50e9bbedc2"),
+    ("2.2", "cistern_peak", "mathematik", "9cad015d-6dad-5658-bf0e-84529d49dab4"),
+)
+
+
+def application_cases(read, subject, task_id):
+    """Match the course test's inputs to this revision. Do not infer a projected role from a raw goal entry."""
+    path = f"{UNITS}/applications/{task_id}.actual.json"
+    receipt = json.loads(read(path) or b"{}")
+    offers = receipt.get("offers", {})
+    valid = False
+    if offers:
+        goals = {g["id"]: g for g in json.loads(read(CATALOG + subject.upper() + ".de.json") or b"{}").get("goals", [])}
+        task = goals.get(task_id, {})
+        exam = task.get("examData", {})
+        score = exam.get("scoring", {})
+        points = [step["points"] for step in score.get("steps", [])]
+        inputs = receipt.get("goals", {})
+        review = read(f"{UNITS}/applications/{task_id}.md")
+        valid = (exam.get("reviewStatus") == "released" and bool(task.get("requires"))
+                 and bool(points) and sum(points) == score.get("maxPoints")
+                 and sum(points) - min(points) < score.get("passingPoints", 0) <= sum(points)
+                 and bool(review) and receipt.get("review") == hashlib.sha256(review).hexdigest()
+                 and {task_id, *task["requires"]} <= inputs.keys()
+                 and all(key in goals and exam_digest(goals[key]) == sha for key, sha in inputs.items()))
+
+    def checked(view):
+        data = read(f"{GYM}/composition-views/{subject}/{view}.view.json")
+        return bool(data) and offers.get(view) == hashlib.sha256(data).hexdigest()
+
+    for land, label in (("he", "Hessen"), ("by", "Bayern"), ("be", "Berlin")):
+        courses = ("seki",) if subject == "physik" and land == "by" else ("sekii-gk", "sekii-lk")
+        yield label, valid and all(checked(f"de-{land}-{course}") for course in courses), path
+
+
 def evidence(read):
     def document(path):
         return json.loads(read(path) or b"{}")
@@ -80,7 +119,9 @@ def evidence(read):
     tasks = [(label, code in verified, (SLIT if code == "e1abfda1" else PILOTS) + "/README.md")
              for code, label in EXAMS.items()]
     return [("1.2.Q4", "complex_entry", "Kursansichten mit Einstieg", entries),
-            ("2.1", "physics_reasoning", "Aufgaben mit erforderlicher Begründung", tasks)]
+            ("2.1", "physics_reasoning", "Aufgaben mit erforderlicher Begründung", tasks),
+            *((node, kind, "Länder mit geprüftem Lernweg und Bewertung", list(application_cases(read, subject, task)))
+              for node, kind, subject, task in APPLICATIONS)]
 
 
 def attach_checks(history, objects):

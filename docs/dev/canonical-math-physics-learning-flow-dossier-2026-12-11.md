@@ -210,7 +210,7 @@ Bei einem positiven Bestand $y$ mit $y'=ky$ und $y(0)=y_0>0$ führt die Trennung
 
 ## 3. Umsetzung in sechs Phasen
 
-**So wählen wir die nächste Arbeit.** Vorrang hat die Lücke, die eine selbstständige Leistung verhindert oder mehrere Lernwege gleichzeitig aufhält. Ein Sprint dauert höchstens sieben Tage. Der Product Owner legt bis zu fünf messbare Ergebnisse fest. Ein Satz erklärt ihren Beitrag zum Ziel. Ein weiterer nennt bei Bedarf die Alternative, falls der Ansatz nicht trägt.
+**So wählen wir die nächste Arbeit.** Vorrang hat die Lücke, die eine selbstständige Leistung verhindert oder mehrere Lernwege gleichzeitig aufhält. Der Product Owner bestätigt bis zu fünf messbare Ergebnisse pro Planungswoche. Sobald alle aktiven Ziele auf `main` belegt sind, beginnt der nächste bestätigte Sprint, auch vor dem geplanten Startdatum. Der vorgesehene Endtermin bleibt bestehen. Ein Satz erklärt ihren Beitrag zum Ziel. Ein weiterer nennt bei Bedarf die Alternative, falls der Ansatz nicht trägt.
 
 **Was bringt uns schneller voran?** Wir können alle Einstiege eines Halbjahrs gemeinsam entwickeln oder erst eine Einheit abschließen und ihren Aufbau auf die nächste übertragen. Bei vergleichbarem Umfang und Anspruch zählt, wie viele Einheiten pro Woche die [vier fachlichen und praktischen Prüfungen](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) bestehen und wo wir nacharbeiten müssen. Fehlen vergleichbare Fälle, bleibt offen, welches Vorgehen schneller ist.
 
