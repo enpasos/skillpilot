@@ -90,9 +90,7 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             // Task placement has emptied the block's old section; the retained exercise starts
             // under its own focus (4 December 2026, PR #373).
             assertThat(offered).isEqualTo(exercise);
-            var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
-            assertThat(resumed.activeGoalId()).isEqualTo(offered);
-            assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
+            assertHistoricalHessianResume(offered);
         }
     }
 
@@ -140,7 +138,7 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         // Also the retained task whose section task placement has emptied ("single") starts
         // under its own focus (4 December 2026, PR #373).
         assertThat(offered).isEqualTo(target);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     @ParameterizedTest
@@ -206,11 +204,11 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         }
         if (waived) {
             assertThat(historicalTargetCreditedInTheCourse(block, target)).as("only the course rule credits it").isTrue();
-            assertContinuationBeyondTheBlock(block, target, offered, today);
+            assertContinuationBeyondTheBlock(block, target, offered);
             return;
         }
         assertThat(offered).isEqualTo(target);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
@@ -259,13 +257,13 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             String upper = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
             boolean lowerOpen = learners.getMastery(learnerId).getOrDefault(lower, 0.0) < 1.0;
             assertThat(offered).isEqualTo("CrossStage".equals(stage) && lowerOpen ? lower : upper);
-            assertContinuationBeyondTheBlock(block, target, offered, today);
+            assertContinuationBeyondTheBlock(block, target, offered);
             return;
         }
         // Every stored block continues with the goal left open, also a retained task whose section task
         // placement has emptied (PR #373; the capture of two such blocks records the earlier fallback).
         assertThat(offered).isEqualTo(target);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalQ4PlanSelections()
@@ -288,7 +286,7 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalE5E7PlanSelections()
@@ -313,7 +311,7 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalLowerStagePlanSelections()
@@ -409,7 +407,7 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
                 HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
         assertHistoricalPlanProgress(physics, block, target, hidden, today);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
         // A task the section no longer holds is offered under its own focus; every other block keeps its section.
         assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
                 .containsExactly(semiconductor ? target : block.focusGoalIds().getFirst());
@@ -470,7 +468,7 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
                 HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
         assertHistoricalPlanProgress(physics, block, target, java.util.Set.of(), today);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
         assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId).containsExactly(target);
         var plan = learningPlans.getPlan(learnerId, physics, today);
         assertThat(plan.stale()).isFalse();

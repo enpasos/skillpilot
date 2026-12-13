@@ -203,10 +203,16 @@ function render() {
   const cardInfo = cards ? `<p id="course-cards"><strong>Lernkarten · ${basis}</strong> · In ${cards.profiles} simulierten Kursprofilen waren zunächst ${cards.before.cards} verschiedene Karten sofort frei, obwohl alle ihre Lernziele dem anderen Kurs zugeordnet waren. Jetzt sind es ${cards.after.cards}.</p>
     <p>Eine Karte kann in mehreren Profilen vorkommen. Die Zahl der Kombinationen aus Karte und Profil sank von ${cards.before.total} auf ${cards.after.total}. Zu prüfen sind ${cards.after.mathematik || 0} in Mathematik und ${cards.after.physik || 0} in Physik. Je nach Lernweg braucht es eine Vorbereitung oder eine andere Kurszuordnung.</p>` : ''
   const moves = boards?.representations
-  const measured = [[m.boards || data.mainComparison,'main'],[p?.boards,prName],[data.working?.boards,'Arbeitskopie']].filter(([b])=>b)
+  const entry = boards?.entry
+  const intro = entry ? `<p id="complex-entry"><strong>Hessen · Mathematik Q4.3 · ${basis}</strong><br>
+    „Von eins zu minus eins in zwei Zügen“ eröffnet die Einheit zu komplexen Zahlen in ${entry.single} Einzelansichten. Zusätzlich wurden ${entry.combined} kombinierte Ansichten (GK+LK) geprüft.
+    Die Aufgabe zur Verschiebung bleibt in beiden Kursen. Matrizen und die LK-Klausur erscheinen nur mit LK.</p>` : ''
+  const measured = [[m.boards || data.mainComparison,'main'],[p?.boards,prName],[data.working?.boards,'Arbeitskopie']].filter(([b])=>b && Boolean(b.entry)===Boolean(entry))
   const boardInfo = boards ? `<p><strong>Lernkarte · ${basis}</strong> · ${boards.combinations} Kurskombinationen mit ${boards.boards.toLocaleString('de-DE')} Teilansichten. ${boards.diagnostics} weitere Hinweise sind gesondert zu prüfen.</p>
-    <p>Rückpfeile in den verfügbaren Messungen · ${measured.map(([b,name])=>name+' '+b.backflows).join(' · ')}</p>
-    ${data.mainComparison ? `<p class="small">Der Wert für main stammt aus der ${link('blob/'+p.sha+'/'+plan.phase1+'/boards.actual.json','Vergleichsmessung im PR')}. Die Kataloge, Kursansichten und der App-Quellcode auf main stimmen mit der damaligen Ausgangsfassung überein.</p>` : ''}
+    ${entry ? `<p>Über alle ${boards.combinations} Kurskombinationen sind vor und nach dem Einbau des Einstiegs jeweils ${boards.backflows} Rückpfeile sichtbar.
+      Die frühere Messung mit ${entry.historical} Rückpfeilen erfasste auch ausgeblendete Aufgaben. Die Differenz entsteht allein durch die korrigierte Messung.</p>`
+      : `<p>Rückpfeile in den verfügbaren Messungen · ${measured.map(([b,name])=>name+' '+b.backflows).join(' · ')}</p>`}
+    ${!entry && data.mainComparison ? `<p class="small">Der Wert für main stammt aus der ${link('blob/'+p.sha+'/'+plan.phase1+'/boards.actual.json','Vergleichsmessung im PR')}. Die Kataloge, Kursansichten und der App-Quellcode auf main stimmen mit der damaligen Ausgangsfassung überein.</p>` : ''}
     ${boards.locationChanges ? `<p>Einzelspalt · In ${boards.locationChanges} Kurskombinationen ändert sich, wo die Lernenden das Vorwissen erwerben. In Baden-Württemberg und Bayern entfallen einzelne Vorbereitungen. In Hessen und den bundesweiten Kursen stehen die Vektoren jetzt beim Quanteninterferometer. Alle Teilansichten und Rückpfeile bleiben erhalten.</p>` : ''}
     ${moves ? `<p>Jahrgang 8 und 10 · Der Darstellungswechsel kommt vor dem Kostenvergleich, das Zählen vor der Simulation. ${moves.placements} Vorbereitungen rücken in ${moves.single} Mathematiksichten nach vorn. Mit ${moves.combined} weiteren Fächerkombinationen entfallen ${moves.arrows} Rückpfeile (${moves.prior} → ${boards.backflows}).</p>` : ''}
     ${!moves && boards.prior!==boards.backflows ? `<p>Im letzten Vergleich ändert sich die Zahl der Rückpfeile von ${boards.prior} auf ${boards.backflows}.</p>` : ''}
@@ -337,7 +343,7 @@ function render() {
     phase(3,'Länder und Kurse abgleichen',`${Object.keys(lands).length} Länder · ${size(v.mathematik)} Mathematik- und ${size(v.physik)} Physiksichten auf main`,boards ? `${basis} · ${boards.backflows} Rückpfeile` : 'Bestand',
       `<p>Die Tabelle zählt die vorhandenen Sichten nach Land, Stufe und Kurs. Für die Abnahme muss jede Einheit auch mit den persönlichen Kursfiltern und Vorbereitungen erreichbar sein.</p>
       ${work && !work.boards ? '<p class="caution">Für die lokalen Kataloge und Kursansichten fehlt eine passende Messung der Rückpfeile.</p>' : ''}
-      ${cardInfo}
+      ${intro}${cardInfo}
       ${boardInfo}${arrowInfo}<div class="table-wrap" tabindex="0" aria-label="Kursangebote und Lernkarte">
       <table id="regions"><thead><tr><th>Land</th><th>Mathe<span class="long">matik</span></th><th>Physik</th>${boards ? '<th aria-label="Rückpfeile"><span class="long">Rückpfeile</span><span class="short">Pfeile</span></th>' : ''}</tr></thead>
       <tbody>${viewTable}</tbody></table></div>`) +

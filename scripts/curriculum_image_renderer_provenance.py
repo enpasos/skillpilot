@@ -36,6 +36,7 @@ TRUSTED_MANIFESTS = {
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-components-20261212-renderer-v1/manifest.json": "sha256:19f5c0111c995a7170302a865614a5087f0ace66971c7071d600c199c97922ed",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-coordinate-20261212-renderer-v1/manifest.json": "sha256:f7f85e547917f3ab2496581fbb8827a97280a49ce606bca0398aeb240cb1452b",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-translation-20261212-renderer-v1/manifest.json": "sha256:1879950096d28f9b49ddb2cf3bee65ff495621b884b7b28dee7edfd7975711fe",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-entry-20261212-renderer-v1/manifest.json": "sha256:ccbee24ab0811895440bc4d1c418e148d1d9676f2ccf17e5c55e95f332ad8eca",
 }
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,
@@ -133,14 +134,17 @@ def load_records(root: Path, *, replay: bool = False, subject: str = "mathematik
                 key = resource_id
             else:
                 valid_id = resource_id == f"goal-resource:{goal}:0"
-                valid_name = re.fullmatch(re.escape(goal) + r"\.[a-z0-9-]+\.png", name)
+                valid_name = name == f"{goal}.png" or re.fullmatch(re.escape(goal) + r"\.[a-z0-9-]+\.png", name)
                 key = goal
+            expected_prompt = (PurePosixPath(out["path"]).with_name("prompt.de.md")
+                               if name == f"{goal}.png"
+                               else PurePosixPath(out["path"]).with_suffix(".prompt.md"))
             if (
                 not valid_id or not valid_name
                 or artifact != expected_prefix + name
                 or out["publicPath"] != "app/public/" + artifact
                 or out["path"] != f"curricula/DE/Gymnasium/visualizations/{subject}/{goal}/{name}"
-                or prompt["path"] != str(PurePosixPath(out["path"]).with_suffix(".prompt.md"))
+                or prompt["path"] != str(expected_prompt)
                 or key in result
             ):
                 raise ValueError("Renderer output/prompt/owner binding differs")
