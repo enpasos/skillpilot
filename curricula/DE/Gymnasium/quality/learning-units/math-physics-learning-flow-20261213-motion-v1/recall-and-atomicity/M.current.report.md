@@ -39,10 +39,10 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 
 | Scope | View | Visible goals | Visible memory goals | Checked memory-required goals | Missing visible memory goals |
 | --- | --- | --- | --- | --- | --- |
-| Physik Gymnasium GK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-gk.view.json` | 570 | 5 | 123 | 0 |
-| Physik Gymnasium LK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-lk.view.json` | 661 | 5 | 142 | 0 |
-| Physik Gymnasium LK (DE-SN) | `curricula/DE/Gymnasium/composition-views/physik/de-sn-lk.view.json` | 607 | 5 | 143 | 0 |
-| Physik Gymnasium LK (DE-MV) | `curricula/DE/Gymnasium/composition-views/physik/de-mv-lk.view.json` | 596 | 6 | 141 | 0 |
+| Physik Gymnasium GK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-gk.view.json` | 571 | 5 | 123 | 0 |
+| Physik Gymnasium LK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-lk.view.json` | 662 | 5 | 142 | 0 |
+| Physik Gymnasium LK (DE-SN) | `curricula/DE/Gymnasium/composition-views/physik/de-sn-lk.view.json` | 608 | 5 | 143 | 0 |
+| Physik Gymnasium LK (DE-MV) | `curricula/DE/Gymnasium/composition-views/physik/de-mv-lk.view.json` | 597 | 6 | 141 | 0 |
 
 ## Memory-Required Goals
 
@@ -395,3 +395,4 @@ Entfernte Karten bleiben im Card-Ledger als negative Entscheidung erhalten. Sie 
 ## Blocking Issues
 
 Keine.
+
