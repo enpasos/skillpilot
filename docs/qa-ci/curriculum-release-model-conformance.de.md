@@ -19,13 +19,13 @@ Der Compiler übersetzt den Mathematikkatalog in ein entpacktes Release-Modell. 
 <a id="sec-qal-release-inputs"></a>
 ### 5.1. Überblick und vertrauenswürdige Eingaben
 
-[run_curriculum_release_model_conformance.sh](https://github.com/enpasos/skillpilot/blob/main/scripts/run_curriculum_release_model_conformance.sh) wählt das [Build-Profil 1.5](https://github.com/enpasos/skillpilot/blob/main/contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). Am 12. Dezember 2026 verlangt es eine Landschaft mit **1.323 Zielen**, 16 Programmeinheiten, 334 Platzierungen, sechs Kompetenzachsen-Einträgen, **100 Sichten** sowie zwölf Deckdateien mit 140 Kartenzeilen. Zu den 947 Ressourcenlinks gehören 871 eingebettete Dateien mit 1.549.992.771 Byte und 76 externe Ressourcen. Für Lerneinheiten nennt das Profil zwei Einheiten, neun eigene Platzierungen und drei Deckungsprüfungen.
+[run_curriculum_release_model_conformance.sh](https://github.com/enpasos/skillpilot/blob/main/scripts/run_curriculum_release_model_conformance.sh) wählt das [Build-Profil 1.5](https://github.com/enpasos/skillpilot/blob/main/contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). Am 12. Dezember 2026 verlangt es eine Landschaft mit **1.324 Zielen**, 16 Programmeinheiten, 334 Platzierungen, sechs Kompetenzachsen-Einträgen, **100 Sichten** sowie zwölf Deckdateien mit 140 Kartenzeilen. Zu den 948 Ressourcenlinks gehören 872 eingebettete Dateien mit 1.550.054.128 Byte und 76 externe Ressourcen. Für Lerneinheiten nennt das Profil zwei Einheiten, neun eigene Platzierungen und drei Deckungsprüfungen.
 
 Vier Eingaben bestimmen, was der Compiler erzeugt.
 
 1. Das Build-Profil bindet Quellpfade, Ausgabe, Paketidentität, Ressourcen, Pfadänderungen und exakte Anzahlen.
 2. Das Ontologie-Profil bindet das FWU-Core-Repository, Commit, Datei, IRI und Prüfsumme.
-3. Das [Register der Zielarten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) ordnet jedem Ziel eine Art zu. Es enthält 814 `curricularAtomic`, 241 `curricularArea`, 242 `practiceAssessment`, sieben `programStructure`, sechs `memory`, elf `runtimeSupport` und zwei `orientation`.
+3. Das [Register der Zielarten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) ordnet jedem Ziel eine Art zu. Es enthält 814 `curricularAtomic`, 241 `curricularArea`, 242 `practiceAssessment`, sieben `programStructure`, sechs `memory`, elf `runtimeSupport` und drei `orientation`.
 4. Das Feldregister, das Normalisierungsprofil und die geschlossenen Schemata legen die Felder fest. `field-coverage.json` unterscheidet belegte Felder von Feldern, die nur das Schema vorsieht.
 
 <a id="sec-qal-release-structure"></a>
@@ -33,7 +33,7 @@ Vier Eingaben bestimmen, was der Compiler erzeugt.
 
 Der Compiler baut das Modell in einem temporären Verzeichnis unter `tmp/` und übernimmt es als Ganzes. Es enthält Katalog, Sichten, Karten, Ressourcenindex, Laufzeitkatalog, transitive Abhängigkeiten, Migrationsaliase, Quell- und Zuordnungsnachweise sowie Qualitäts- und Bauberichte. Zu `learningUnitsV1` und `assessmentMaterialsV1` kommt `localizedResourceLinksAndRubricsV1` hinzu. Jeder englische Bewertungsschritt bleibt an seine ID, Reihenfolge und Punktzahl gebunden. Die lokale Teilordnung `childOrder.after`, die Prüfungen der Lerneinheiten und die Bytes der Prüfungsmedien bleiben erhalten.
 
-`semantic-content-index.json` identifiziert den Modellinhalt unabhängig vom lokalen Pfad. Bei Änderungen an Zielen, Aufgaben, Sichten oder Medien prüfen wir die betroffenen Nachweise und binden den neuen Inhalt. Der optionale Paketlauf erwartet **1.135 ZIP-Einträge mit 1.133 Dateieinträgen im Manifest**. Die drei zusätzlichen Schemata beschreiben Landschaft, Ressourcenindex und Laufzeitkatalog in Version 1.5. Ein OWL-Rückimport braucht einen eigenen Nachweis.
+`semantic-content-index.json` identifiziert den Modellinhalt unabhängig vom lokalen Pfad. Bei Änderungen an Zielen, Aufgaben, Sichten oder Medien prüfen wir die betroffenen Nachweise und binden den neuen Inhalt. Der optionale Paketlauf erwartet **1.136 ZIP-Einträge mit 1.134 Dateieinträgen im Manifest**. Die drei zusätzlichen Schemata beschreiben Landschaft, Ressourcenindex und Laufzeitkatalog in Version 1.5. Ein OWL-Rückimport braucht einen eigenen Nachweis.
 
 Zuordnungen, amtlicher Quellenindex, Quellzielverweise und Qualitätsnachweise bleiben getrennt. `requires` benennt die Vorbereitung. Ob eine Prüfung ein Ziel abdeckt, ergibt sich aus Aufgabe, Bewertungsraster und `examData.coveredGoalIds`. Quellen- und Rechtefreigaben sowie Erprobung mit Lernenden bleiben gesonderte Schritte.
 

@@ -75,7 +75,7 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
                 HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(next).isEqualTo(CURRENT);
         assertHistoricalPlanProgress(PHYSICS, block, CURRENT, Set.of(), today);
-        assertHistoricalHessianResume(next, today);
+        assertHistoricalHessianResume(next);
         assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
                 .containsExactly(CURRENT);
         var plan = learningPlans.getPlan(learnerId, PHYSICS, today);

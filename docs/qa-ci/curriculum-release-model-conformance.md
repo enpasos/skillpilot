@@ -19,13 +19,13 @@ The compiler turns the Mathematics catalog into an unpacked release model. The p
 <a id="sec-qal-release-inputs"></a>
 ### 5.1. Overview and trusted inputs
 
-[run_curriculum_release_model_conformance.sh](https://github.com/enpasos/skillpilot/blob/main/scripts/run_curriculum_release_model_conformance.sh) selects the [1.5 build profile](https://github.com/enpasos/skillpilot/blob/main/contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). On 12 December 2026 it requires one landscape with **1,323 goals**, 16 program units, 334 placements, six competency axis entries, **100 views** and twelve deck files with 140 card rows. The 947 resource links comprise 871 embedded files totaling 1,549,992,771 bytes and 76 external resources. The learning unit inventory calls for two units, nine own placements and three coverage reviews.
+[run_curriculum_release_model_conformance.sh](https://github.com/enpasos/skillpilot/blob/main/scripts/run_curriculum_release_model_conformance.sh) selects the [1.5 build profile](https://github.com/enpasos/skillpilot/blob/main/contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json). On 12 December 2026 it requires one landscape with **1,324 goals**, 16 program units, 334 placements, six competency axis entries, **100 views** and twelve deck files with 140 card rows. The 948 resource links comprise 872 embedded files totaling 1,550,054,128 bytes and 76 external resources. The learning unit inventory calls for two units, nine own placements and three coverage reviews.
 
 Four inputs determine what the compiler produces.
 
 1. The build profile pins source paths, output, package identity, resources, path relocations and exact counts.
 2. The ontology profile binds the FWU Core repository, commit, file, IRI and digest.
-3. The [semantic kind ledger](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) assigns a kind to every goal. It records 814 `curricularAtomic`, 241 `curricularArea`, 242 `practiceAssessment`, seven `programStructure`, six `memory`, eleven `runtimeSupport` and two `orientation`.
+3. The [semantic kind ledger](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json) assigns a kind to every goal. It records 814 `curricularAtomic`, 241 `curricularArea`, 242 `practiceAssessment`, seven `programStructure`, six `memory`, eleven `runtimeSupport` and three `orientation`.
 4. The field registry, normalization profile and closed schemas define the fields. `field-coverage.json` distinguishes fields present in the model from those available only in the schema.
 
 <a id="sec-qal-release-structure"></a>
@@ -33,7 +33,7 @@ Four inputs determine what the compiler produces.
 
 The compiler builds the model in a temporary directory under `tmp/` and promotes it as a whole. It contains the catalog, views, cards, resource index, runtime catalog, transitive dependencies, migration aliases, source and mapping evidence, quality reports and build reports. The runtime declares `learningUnitsV1`, `assessmentMaterialsV1` and the new `localizedResourceLinksAndRubricsV1`. Each English scoring step retains its ID, order and points. The local partial order `childOrder.after`, learning unit reviews and exact assessment media bytes are preserved.
 
-`semantic-content-index.json` identifies model content independently of local paths. Changes to goals, tasks, views or media require us to review affected evidence and bind the new content. The optional package run expects **1,135 ZIP entries with 1,133 manifest file records**. Three additional schemas describe the landscape, resource index and runtime catalog in version 1.5. An OWL round trip requires separate evidence.
+`semantic-content-index.json` identifies model content independently of local paths. Changes to goals, tasks, views or media require us to review affected evidence and bind the new content. The optional package run expects **1,136 ZIP entries with 1,134 manifest file records**. Three additional schemas describe the landscape, resource index and runtime catalog in version 1.5. An OWL round trip requires separate evidence.
 
 Mappings, the official source index, source goal references and quality evidence remain distinct. `requires` identifies preparation. Coverage depends on the task, scoring rubric and `examData.coveredGoalIds`. Source and rights clearance and trials with learners each require separate review.
 

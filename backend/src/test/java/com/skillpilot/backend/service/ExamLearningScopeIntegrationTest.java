@@ -276,6 +276,10 @@ class ExamLearningScopeIntegrationTest {
         assertThat(plans.getTodayStatus(id(), "de").resumeAvailable()).isTrue();
         assertThat(plans.getTodayStatus(id(), "de").automaticResumeAvailable()).isFalse();
 
+        assertThat(learners.getPersonalCurriculumSubjectFrontier(id(), PHYSICS))
+                .as("A subject request keeps the opening of the exam unit available within the followed plan")
+                .extracting(FrontierGoal::id).contains(UNIT_INTRO);
+
         var resumed = coachTools.resumeLearningPlan(id(), "de");
         assertThat(resumed.activeGoalId()).isEqualTo(UNIT_INTRO);
         assertThat(storedFocus()).containsExactlyInAnyOrderElementsOf(targets);
