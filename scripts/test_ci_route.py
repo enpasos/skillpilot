@@ -34,6 +34,16 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(ci_route.select([ci_route.AWARD_STATUS]), {"legacy-ci", ci_route.AWARD_PROOF, ci_route.AWARD_MARKER})
         self.assertIn("openai-mcp-app-ci", ci_route.select([award, "ai/openai app/package.json"], {award}))
 
+    def test_award_consumers_protect_the_real_backend_read_even_for_shadow_drafts(self):
+        for path in ci_route.AWARD_CONSUMERS:
+            with self.subTest(path=path):
+                selected = ci_route.select([path])
+                self.assertIn(ci_route.AWARD_MARKER, selected)
+                self.assertIn(ci_route.AWARD_PROOF, selected)
+                self.assertIn("backend-ci", selected)
+        other = "backend/src/main/java/com/skillpilot/backend/service/OtherService.java"
+        self.assertNotIn(ci_route.AWARD_MARKER, ci_route.select([other]))
+
     def test_outside_changes_add_their_own_jobs(self):
         for path, required in [
             (VIEWS + "physik/de-sh-gk.view.json", "graph-validation"),

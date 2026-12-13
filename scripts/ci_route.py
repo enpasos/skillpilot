@@ -29,6 +29,16 @@ FOCUS_PLATFORM = {
 AWARD_STATUS = "docs/qa-ci/status/learning-unit-quality-status.json"
 AWARD_PROOF = "curriculum-assessment-proofs"
 AWARD_MARKER = "learning-unit-award-input"
+AWARD_CONSUMERS = {
+    "backend/src/main/java/com/skillpilot/backend/" + path for path in (
+        "api/CourseQualityProfile.java", "controller/CurriculaController.java", "service/CurriculaService.java",
+        "service/CourseQualityProfileService.java", "service/LearningUnitQualityAward.java",
+        "service/RepositoryCurriculumQualitySnapshotProvider.java", "service/RepositoryLearningUnitQualityAwards.java",
+    )
+} | {
+    "backend/src/test/java/com/skillpilot/backend/service/" + name
+    for name in ("CourseQualityProfileServiceTest.java", "RepositoryLearningUnitQualityAwardsTest.java")
+}
 PROTECTED_DOCS = ("docs/qa-ci/status/", "docs/concept/skill-graph/examples/")
 
 
@@ -92,7 +102,7 @@ def select(paths, award_inputs=()):
         if not path or path.startswith("/") or ".." in PurePosixPath(path).parts:
             return ALL | {"legacy-ci", "*"}
         selected.update(jobs_for(path))
-        if path == AWARD_STATUS or path in award_inputs:
+        if path == AWARD_STATUS or path in award_inputs or path in AWARD_CONSUMERS:
             selected.update((AWARD_PROOF, AWARD_MARKER))
         if legacy_ci(path):
             selected.add("legacy-ci")
