@@ -593,6 +593,30 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 15.25;
                 }
             }
+            case "linear-algebra-u13-closing-task-similar" -> {
+                if (autoPilot) {
+                    // Partial setup for P and R, without a justified invertible change of basis.
+                    missing = Set.of("sim-connect", "sim-check");
+                    partialCredits = Map.of("sim-connect", 0.25, "sim-check", 0.25);
+                    expected = 11.75;
+                } else {
+                    // The G-to-Jordan computation and its two-column product check are blank.
+                    missing = Set.of("jor-chain", "jor-check");
+                    expected = 11.25;
+                }
+            }
+            case "linear-algebra-u13-closing-task-svd" -> {
+                if (autoPilot) {
+                    // The positive direction and shapes do not constitute a full numerical SVD of R.
+                    missing = Set.of("fs-shapes");
+                    partialCredits = Map.of("fs-shapes", 0.25);
+                    expected = 11.75;
+                } else {
+                    // All work on A, S, G and R is right; the reverse rank-two C problem is blank.
+                    missing = Set.of("fs-build", "fs-free");
+                    expected = 11;
+                }
+            }
             case "linear-algebra-part-2-exam" -> {
                 if (autoPilot) {
                     // The initial values and qualitative growth are right, but the corner-dependent weights are missing.

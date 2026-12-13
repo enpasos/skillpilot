@@ -238,6 +238,18 @@ const omissionTrials: Array<{
   { assessment: 'u12-closing-task-positive-definite', omitted: ['ell-axes'], partialCredit: 0.5 },
   { assessment: 'u12-closing-task-positive-definite', omitted: ['ell-axes', 'ell-ends', 'ell-scale'] },
   { assessment: 'u12-closing-task-positive-definite', omitted: ['ell-backward'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-similar', omitted: ['sim-connect', 'sim-check'], partialCredit: 0.5 },
+  { assessment: 'u13-closing-task-similar', omitted: ['sim-connect', 'sim-check'] },
+  { assessment: 'u13-closing-task-similar', omitted: ['jor-blocks'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-similar', omitted: ['jor-blocks', 'jor-similar'] },
+  { assessment: 'u13-closing-task-similar', omitted: ['jor-chain', 'jor-check'], partialCredit: 0.5 },
+  { assessment: 'u13-closing-task-similar', omitted: ['jor-chain', 'jor-check'] },
+  { assessment: 'u13-closing-task-svd', omitted: ['sv-factor'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-svd', omitted: ['sv-sigma', 'sv-u', 'sv-factor'] },
+  { assessment: 'u13-closing-task-svd', omitted: ['fs-shapes'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-svd', omitted: ['fs-rank-one', 'fs-complete', 'fs-shapes'] },
+  { assessment: 'u13-closing-task-svd', omitted: ['fs-build'], partialCredit: 0.25 },
+  { assessment: 'u13-closing-task-svd', omitted: ['fs-build', 'fs-free'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['comp-pair', 'comp-single'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-left', 'pinv-other'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-right', 'pinv-row'] },
@@ -292,6 +304,11 @@ assert.deepEqual(goal('u12-symmetric-eigenvalues').requires, [goal('u10-trace-de
   'the symmetric eigenspace argument starts from characteristic roots, trace and shifted kernels')
 assert.deepEqual(goal('u12-positive-definite').requires, [goal('u12-pivot-signs').id],
   'the energy test uses pivot signs and proves the reciprocal action locally')
+assert.deepEqual(goal('u13-singular-values').requires, [goal('u12-spectral-theorem').id],
+  'an orthonormal eigenbasis of the Gram matrix supplies the singular directions')
+assert.deepEqual(new Set(goal('part-3-eigenvalues-singular-values').requires),
+  new Set([goal('u13-svd-four-subspaces').id, goal('u10-shift').id]),
+  'the integrated spectral comparison shifts eigenvalues when adding a scalar multiple of the identity')
 assert.deepEqual(goal('u15-fourier-matrix').requires, [goal('u15-complex-vectors').id],
   'the discrete Fourier matrix can be learned before continuous Fourier projection')
 assert.deepEqual(new Set(goal('u15-closing-task-fourier').requires),
