@@ -102,6 +102,7 @@ export function courseUnitAwardInputs(repositoryRoot: string, courseDirectory: s
     for (const name of Object.keys(trace.backendSources)) { assert.match(name, /^(?:connectors|service)\/[\w/]+\.java$/); read(backend + name) }
     for (const name of Object.keys(trace.sourceFiles)) { assert.match(name, /^(?:curriculum_manifest\.json|json\/[\w.-]+\.json)$/); read(course + '/' + name) }
   }
+  read(understanding + '/integrated-course-books.md')
   const groups = json<{ groups: { readings: { readerA: Reference; readerB: Reference; followupB?: Reference } }[] }>(units + '/groups.json')
   assert(groups.groups.length, 'Missing structural group evidence')
   for (const { readings } of groups.groups) {
