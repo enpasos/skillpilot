@@ -470,6 +470,29 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16.75;
                 }
             }
+            case "linear-algebra-u8-closing-task-least-squares" -> {
+                if (autoPilot) {
+                    // Gives a projector formula and a candidate first column without computing the components.
+                    missing = Set.of("onp-column");
+                    partialCredits = Map.of("onp-column", 0.5);
+                } else {
+                    // States the residual conditions without checking either on the fitted data.
+                    missing = Set.of("fit-sums");
+                    partialCredits = Map.of("fit-sums", 0.25);
+                }
+                expected = 13.75;
+            }
+            case "linear-algebra-u8-closing-task-gram-schmidt" -> {
+                missing = Set.of("qr-derive", "qr-least");
+                if (autoPilot) {
+                    // Derives the symbolic system but never carries out a triangular step on the data.
+                    partialCredits = Map.of("qr-derive", 0.5);
+                    expected = 11.75;
+                } else {
+                    // Correct factors and scaling, with no least squares derivation or solve.
+                    expected = 11.25;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
