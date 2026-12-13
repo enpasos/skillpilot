@@ -229,6 +229,24 @@ const checkNestedHeadings = async (executablePath: string) => {
       ['Before'], ['Covered goals', 'First goal', 'Second goal'],
       ['Before', 'Covered goals', 'First goal'], ['Second goal'],
     ], 'a nested heading shares a sheet with its first reference, including when a container has already split')
+    await page.setContent(`<style>
+      * { margin: 0; padding: 0; }
+      .sheet-body { height: 100px; overflow: hidden; }
+      ol { font: 10px/20px sans-serif; }
+      .katex-display { display: block; height: 45px; }
+    </style>
+    ${flow('formula', nested('<ol><li>First</li><li style="height:55px">Second</li><li>\n<p><a href="#eq">Let</a></p>\n<span class="katex-display" id="eq">K</span><p>Prove it.</p></li></ol>'))}
+    ${flow('prose', '<div style="height:55px">Before</div><ol><li><p>First line.<br>Second line.</p><span class="katex-display">L</span></li></ol>')}
+    ${flow('tall', '<ol><li><p>Given</p><span class="katex-display" style="height:95px">M</span></li></ol>')}`)
+    assert.deepEqual((await paginateGoalBookUnitPage(page)).overflows, [])
+    const pages = (id: string) => page.locator(`[data-flow-anchor="${id}"] .sheet-body`)
+    assert.deepEqual(await pages('formula').allTextContents(), ['FirstSecond', '\nLet\nKProve it.'])
+    const third = pages('formula').nth(1)
+    assert.equal(await third.locator('ol').getAttribute('start'), '3')
+    assert.equal(await third.locator('li:not(.continued) a[href="#eq"]').count(), 1)
+    assert.equal(await third.locator('#eq').count(), 1)
+    assert.deepEqual(await pages('prose').allTextContents(), ['BeforeFirst line.Second line.', 'L'])
+    assert.deepEqual(await pages('tall').allTextContents(), ['Given', 'M'])
   } finally {
     await browser.close()
   }

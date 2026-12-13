@@ -780,7 +780,7 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
     }
     return tokens
   }
-  const fit = (block: Element, parent: Element, body: Element): { placed: boolean; rest: Element | null } => {
+  const fit = (block: Element, parent: Element, body: Element, hasEarlierContent: boolean): { placed: boolean; rest: Element | null } => {
     parent.appendChild(block)
     if (!overflows(body)) return { placed: true, rest: null }
     block.remove()
@@ -803,10 +803,21 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
     let partial: { placed: boolean; rest: Element | null } | null = null
     if (kind === 'children' && low < tokens.length && tokens[low].nodeType === Node.ELEMENT_NODE) {
       const next = tokens[low].cloneNode(true) as Element
-      partial = fit(next, head, body)
+      partial = fit(next, head, body, hasEarlierContent || head.childElementCount > 0 || Boolean(head.textContent?.trim()))
       if (!partial.placed) partial = null
     }
     if (kind === 'children' && !partial) {
+      // Keep a one-line numbered introduction with its displayed formula. On an empty sheet
+      // allow the ordinary split so even a formula as tall as the page can still be placed.
+      if (hasEarlierContent && head.matches('li') && parent.matches('ol') && head.childElementCount === 1) {
+        const lead = head.firstElementChild!
+        const next = tokens[low]
+        if (lead.matches('p') && next instanceof Element && next.matches('.katex-display')
+          && lead.getBoundingClientRect().height <= parseFloat(getComputedStyle(lead).lineHeight) + 1) {
+          head.remove()
+          return { placed: false, rest: block }
+        }
+      }
       // Nothing from the next child fits. Move any trailing headings into the continuation.
       while (low > 0 && head.lastChild instanceof Element && head.lastChild.classList.contains('keep-with-next')) {
         head.lastChild.remove()
@@ -860,7 +871,7 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
     for (const block of [...flow.querySelector(':scope > .flow-blocks')!.children]) {
       let rest: Element | null = block
       while (rest) {
-        const outcome = fit(rest, body, body)
+        const outcome = fit(rest, body, body, body.childElementCount > 0)
         if (outcome.placed) {
           rest = outcome.rest
           if (rest) body = newSheet()
