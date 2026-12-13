@@ -6,6 +6,9 @@ import {
 } from '../utils/curriculumQualityPresentation'
 import { getVerifiedCourseMaturity, type CourseQualityProfile } from '../utils/curriculumQualityStatus'
 
+const maturityBadgeClass = (level: keyof typeof maturityClass) =>
+  `inline-flex shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold ${maturityClass[level]}`
+
 export const MaturityBadge = ({ level, language = 'de', scope = 'curriculum' }: {
   level: unknown; language?: 'de' | 'en'; scope?: 'curriculum' | 'route'
 }): React.ReactElement => {
@@ -14,7 +17,7 @@ export const MaturityBadge = ({ level, language = 'de', scope = 'curriculum' }: 
   const description = scope === 'route' ? `${copy.routeLabel}: ${level}`
     : `${copy.label} ${level}: ${copy.legend[level]}`
   return <span data-maturity={level}
-    className={`inline-flex shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold ${maturityClass[level]}`}
+    className={maturityBadgeClass(level)}
     aria-label={description} title={description}>{level}</span>
 }
 
@@ -39,9 +42,9 @@ export const QualityLegend = ({ language = 'de' }: { language?: 'de' | 'en' }): 
       </div>)}
       <div className="flex min-w-0 items-start gap-2" data-maturity-target="M8">
         <dt className="shrink-0">
-          <span className="inline-flex rounded-full border border-dashed border-border-color px-2 py-0.5 text-xs font-semibold">M8</span>
+          <span className={maturityBadgeClass('M8')}>M8</span>
         </dt>
-        <dd><span className="font-semibold">{maturityCopy[language].planned}: </span>{maturityCopy[language].legend.M8}</dd>
+        <dd><span className="font-semibold">{maturityCopy[language].planned} · </span>{maturityCopy[language].legend.M8}</dd>
       </div>
     </dl>
     <p className="mt-3 text-xs text-text-secondary">{getCurriculumQualityCopy(language).trialExplanation}</p>
@@ -55,9 +58,9 @@ export const CourseMaturityBadge = ({ profile, language = 'de' }: {
   if (!level) return null
   const copy = courseMaturityCopy[language]
   const scope = profile.scope === 'partial' ? copy.partialScope : copy.fullScope
-  const description = `${copy.label} ${level} · ${scope}: ${copy.stages[level].description}`
+  const description = `${copy.label} ${level} · ${scope}: ${copy.legend[level]}`
   return <span data-course-maturity={level}
-    className={`inline-flex shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold ${maturityClass[level]}`}
+    className={maturityBadgeClass(level)}
     aria-label={description} title={description}>{level}{profile.scope === 'partial' ? ` · ${copy.partialScope}` : ''}</span>
 }
 
@@ -85,10 +88,6 @@ export const CourseQualityLadder = ({ profile, language = 'de' }: {
         const state = effectiveStatus === 'verified' ? copy.verified
           : effectiveStatus === 'partial' ? copy.partial
             : effectiveStatus === 'planned' ? copy.planned : copy.notEvidenced
-        const badgeClass = effectiveStatus === 'verified' ? maturityClass[level]
-          : effectiveStatus === 'partial'
-            ? 'border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-200'
-            : 'border-border-color text-text-secondary'
         const links = [...new Set(evidence)].filter((link) => {
           try {
             const url = new URL(link)
@@ -97,16 +96,16 @@ export const CourseQualityLadder = ({ profile, language = 'de' }: {
             return false
           }
         })
-        const evidenceName = (index: number) => `${level}: ${copy.stages[level].title} · ${copy.evidence} ${index + 1}/${links.length}`
+        const evidenceName = (index: number) => `${level}: ${copy.titles[level]} · ${copy.evidence} ${index + 1}/${links.length}`
         return <div key={level} data-course-milestone={level} data-evidence-status={effectiveStatus}
-          className="min-w-0">
-          <dt className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
-            <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-semibold ${effectiveStatus === 'planned' ? 'border-dashed' : ''} ${badgeClass}`}>{level}</span>
-            <span className="font-medium text-text-primary">{copy.stages[level].title}</span>
+          className="flex min-w-0 flex-col">
+          <dt className="flex items-center gap-1.5">
+            <span className={maturityBadgeClass(level)}>{level}</span>
+            <span className="font-medium text-text-primary">{copy.titles[level]}</span>
           </dt>
-          <dd className="mt-1 min-w-0 text-text-secondary">
-            <span>{copy.stages[level].description}</span>
-            <div className={`mt-0.5 flex flex-wrap items-start gap-x-2 gap-y-1 ${effectiveStatus === 'partial' ? 'text-amber-800 dark:text-amber-300' : ''}`}>
+          <dd className="mt-1 flex min-w-0 flex-1 flex-col text-text-secondary">
+            <span>{copy.legend[level]}</span>
+            <div className={`mt-auto flex flex-wrap items-start gap-x-2 gap-y-1 pt-0.5 font-medium ${effectiveStatus === 'partial' ? 'text-amber-800 dark:text-amber-300' : ''}`}>
               {links.length > 0 ? <a href={links[0]} target="_blank" rel="noopener noreferrer"
                 aria-label={`${evidenceName(0)} · ${state}`}
                 className="underline underline-offset-2">{state}</a> : <span>{state}</span>}
