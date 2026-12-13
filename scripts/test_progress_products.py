@@ -31,18 +31,29 @@ class AcceptanceTest(unittest.TestCase):
             self.assertEqual(results(), [False] * 3)
             proof = f"{UNITS}/applications/{key}"
             files[proof + ".md"] = b"review"
+            material = f"{GYM}/assessments/{subject}/material.md"
+            files[material] = b"task"
+            foreign = {}
+            if subject == "physik":
+                math = {"id": "m", "title": "Geradensteigung"}
+                files[CATALOG + "MATHEMATIK.de.json"] = json.dumps({"goals": [math]})
+                foreign = {"mathematik": {"m": exam_digest(math)}}
             views = ["de-he-sekii-gk", "de-he-sekii-lk", "de-by-seki", "de-be-sekii-gk"]
             for view in views:
                 files[f"{GYM}/composition-views/{subject}/{view}.view.json"] = view.encode()
             files[proof + ".actual.json"] = json.dumps({
                 "review": hashlib.sha256(b"review").hexdigest(),
+                "files": {material: hashlib.sha256(b"task").hexdigest()}, "foreignGoals": foreign,
                 "goals": {g["id"]: exam_digest(g) for g in goals[:2]},
                 "offers": {v: hashlib.sha256(v.encode()).hexdigest() for v in views}})
             self.assertEqual(results(), [True, subject == "physik", False])
             goals[-1]["title"] = "Unrelated change"
             files[catalog] = json.dumps({"goals": goals})
             self.assertTrue(results()[0])
-            for path in (proof + ".md", f"{GYM}/composition-views/{subject}/de-he-sekii-lk.view.json"):
+            if foreign:
+                with patch.dict(files, {CATALOG + "MATHEMATIK.de.json": b"{}"}):
+                    self.assertFalse(any(results()))
+            for path in (proof + ".md", material, f"{GYM}/composition-views/{subject}/de-he-sekii-lk.view.json"):
                 with patch.dict(files, {path: b"changed"}):
                     self.assertFalse(results()[0])
             goals[1]["title"] = "Changed prerequisite"

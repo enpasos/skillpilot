@@ -61,28 +61,46 @@ def application_cases(read, subject, task_id):
     receipt = json.loads(read(path) or b"{}")
     offers = receipt.get("offers", {})
     valid = False
+
+    def catalog(name):
+        data = json.loads(read(CATALOG + name.upper() + ".de.json") or b"{}")
+        return {g["id"]: g for g in data.get("goals", [])}
+
+    def current_source(source, digest):
+        if not source.startswith(GYM + "/") or ".." in source.split("/") or not source.isprintable():
+            return False
+        data = read(source)
+        return bool(data) and hashlib.sha256(data).hexdigest() == digest
+
     if offers:
-        goals = {g["id"]: g for g in json.loads(read(CATALOG + subject.upper() + ".de.json") or b"{}").get("goals", [])}
+        goals = catalog(subject)
         task = goals.get(task_id, {})
         exam = task.get("examData", {})
         score = exam.get("scoring", {})
         points = [step["points"] for step in score.get("steps", [])]
         inputs = receipt.get("goals", {})
+        files = receipt.get("files", {})
+        other = receipt.get("foreignGoals", {})
+        if subject == "physik" and set(other) == {"mathematik"} and other["mathematik"]:
+            goals.update(catalog("mathematik"))
+            inputs = {**inputs, **other["mathematik"]}
+        elif subject == "physik" or other:
+            inputs = {}
         review = read(f"{UNITS}/applications/{task_id}.md")
         valid = (exam.get("reviewStatus") == "released" and bool(task.get("requires"))
                  and bool(points) and sum(points) == score.get("maxPoints")
                  and sum(points) - min(points) < score.get("passingPoints", 0) <= sum(points)
                  and bool(review) and receipt.get("review") == hashlib.sha256(review).hexdigest()
+                 and bool(files) and all(current_source(source, digest) for source, digest in files.items())
                  and {task_id, *task["requires"]} <= inputs.keys()
                  and all(key in goals and exam_digest(goals[key]) == sha for key, sha in inputs.items()))
 
     def checked(view):
-        data = read(f"{GYM}/composition-views/{subject}/{view}.view.json")
-        return bool(data) and offers.get(view) == hashlib.sha256(data).hexdigest()
+        return current_source(f"{GYM}/composition-views/{subject}/{view}.view.json", offers.get(view))
 
     for land, label in (("he", "Hessen"), ("by", "Bayern"), ("be", "Berlin")):
         courses = ("seki",) if subject == "physik" and land == "by" else ("sekii-gk", "sekii-lk")
-        yield label, valid and all(checked(f"de-{land}-{course}") for course in courses), path
+        yield label, valid and all(checked(f"de-{land}-{course}") for course in courses), f"{UNITS}/applications/{task_id}.md"
 
 
 def evidence(read):
