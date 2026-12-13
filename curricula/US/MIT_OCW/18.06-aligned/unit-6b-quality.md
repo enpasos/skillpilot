@@ -1,6 +1,13 @@
 # U6b quality card · Matrix spaces, rank one, graphs and networks
 
-> Scoring update · 13 December 2026. Using the graph-count relation on the given graph and in reverse carries 2.5 points. Omitting both leaves at most 9.5 of 12 points, below the pass mark of 10. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
+## Current scoring · 13 December 2026
+
+Both released papers pass at 10 of 12. On the matrix paper, reporting only the dimension of the trace-zero space and an isolated matrix with nonzero trace earns at most 9.75 in total without a substantiated basis or extension. Omitting both dimension-relation calculations leaves 9.5. Giving only the value of the parameter and the two nullities for $K$ leaves at most 9.75. An arbitrary summand for $G$ without a reasoned approach to its two-term decomposition also leaves at most 9.75. Valid rescalings, equivalent bases, a constructive trace split and row-based outer products are accepted.
+
+On the graph paper a separate four-edge guess without any case-specific tree evidence earns zero for `tree-choose`, even when correct. The highest total is then 9.75. Counting the original and extended networks separately without deriving the change leaves at most 9.75. Full comparative work explains three extra tree edges and two extra independent loops, hence five more edges and eleven altogether. A connected four-edge set on five nodes suffices to establish the tree property. An isolated node suffices to reject a candidate. An explicit two-parameter solution to the node balances also proves that the two loop currents span.
+
+Leaving both numerical reverse tasks empty permits 9.75. Partial work in either can increase that total. The grounded-independence proof alone can be omitted at 10 and the prescribed-current calculation alone at 10.25. One total therefore establishes a limited combination of performances. The catalog retains both goal IDs and the 10/12 thresholds. The original November trials below refer to their own edition. In the later edition at commit `1fd6934efe`, omitting the complete Euler item left 9.5. In this edition the same omission leaves 9.25. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
+
 
 | Question | State on 29 November 2026 |
 |---|---|
@@ -12,7 +19,7 @@
 | Have learners tried it? | Not yet. The adult learner trial on Claude is pending. |
 | Can a learner complete it in coach chat? | Not tested for U6b. The platform observations of the [U1 quality card](unit-1-quality.md) apply to the course as a whole. A local connector run with U6b is pending. |
 
-## Scoring trials
+## Scoring trials · 29 November 2026 edition
 
 The step ids of each rubric start with the prefix of the goal they assess, so the weight of a goal is the sum of its steps. Every goal of both tasks carries four points, and both pass marks are 10 of 12 (83.3 %). Leaving out a goal leaves at most 8. A learner without one goal who still earns one of its steps reaches 9 and fails; each goal has at most one such step.
 
