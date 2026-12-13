@@ -568,6 +568,31 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 9.75;
                 }
             }
+            case "linear-algebra-u12-closing-task-symmetric" -> {
+                if (autoPilot) {
+                    // There is no complete concrete orthonormal basis with its associated two projectors.
+                    missing = Set.of("spec-pieces");
+                    partialCredits = Map.of("spec-pieces", 0.5);
+                    expected = 11.75;
+                } else {
+                    // One threshold or a bare interval result lacks the data-based comparison of both inertias.
+                    missing = Set.of("piv-between");
+                    partialCredits = Map.of("piv-between", 0.25);
+                    expected = 11.75;
+                }
+            }
+            case "linear-algebra-u12-closing-task-positive-definite" -> {
+                if (autoPilot) {
+                    // Two semidefinite terms are stated but the intersection of the actual two kernels is never proved trivial.
+                    missing = Set.of("build-two");
+                    partialCredits = Map.of("build-two", 0.25);
+                    expected = 16.75;
+                } else {
+                    // The forward numerical geometry is entirely blank; the reverse ellipse and general answers are correct.
+                    missing = Set.of("ell-axes", "ell-ends", "ell-scale");
+                    expected = 15.25;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
