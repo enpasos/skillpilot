@@ -31,8 +31,8 @@ const criteria = {
     M4: 'Sind alle Lernwege bis zu den Übungen und Abschlussaufgaben geprüft?',
     M5: 'Sind alle fachlichen Kernprüfungen bestanden?',
     M6: 'Ist je Lernziel klar, welche Karten nötig sind und wo sie erscheinen?',
-    M7: 'Ist jedes Ziel klar abgegrenzt? Passen Erklärung, Verständnisnachweis, Karten und Bilder dazu?',
-    M8: 'Führt der Coach-Chat in jeder Einheit vom Vorwissen bis zur selbstständigen Lösung der Abschlussaufgabe?',
+    M7: 'Ist jedes fachliche Lernziel klar abgegrenzt? Passen Erklärung, Verständnisnachweis, Karten und Bilder dazu?',
+    M8: 'Führt der Coach-Chat in jeder Einheit vom nötigen Vorwissen zum selbstständigen Lösen der Aufgaben?',
   },
   en: {
     M1: 'Is the scope defined and are the sources traceable?',
@@ -41,8 +41,8 @@ const criteria = {
     M4: 'Has every learning path been reviewed through to practice and final assessments?',
     M5: 'Have all mandatory subject checks passed?',
     M6: 'Is it clear which recall cards each goal needs and where learners can see them?',
-    M7: 'Is each goal clearly defined? Have its explanation, checks for understanding, recall cards and images been reviewed?',
-    M8: 'Can learners work through each unit in coach chat, from prerequisites to completing the final task independently?',
+    M7: 'Is each subject learning goal clearly defined? Have its explanation, checks for understanding, recall cards and images been reviewed?',
+    M8: 'Can learners work through each unit in coach chat, from prerequisites to solving the tasks independently?',
   },
 } as const
 
