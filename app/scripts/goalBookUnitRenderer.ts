@@ -612,7 +612,7 @@ const renderGoalFlow = (
     ${passages}
     <div class="relations split-children">
       ${referenceSection(c.directPrerequisites, page.requires, c)}
-      ${referenceSection(c.requiredBy, page.reverseRequires, c)}
+      ${assessment && page.reverseRequires.length === 0 ? '' : referenceSection(c.requiredBy, page.reverseRequires, c)}
       ${externalSection(c.externalPrerequisites, page.externalPrerequisites)}
       ${externalSection(c.externalDependants, page.externalReverseRequires)}
     </div>
