@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync, realpathSync, statSync } from 'node:fs'
-import { isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { isAbsolute, join, relative, sep } from 'node:path'
 
 type Reference = { file: string }
 type Readings = Record<'readerA' | 'readerB' | 'synthesis' | 'visuals' | 'profiles', Reference>
@@ -40,7 +40,7 @@ const readingRoles = ['readerA', 'readerB', 'synthesis', 'visuals', 'profiles'] 
 const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
 
 function safe(path: string) {
-  assert(typeof path === 'string' && !/[\\:\x00-\x1f]/.test(path) &&
+  assert(typeof path === 'string' && !/[\\:]/.test(path) && [...path].every(char => char.charCodeAt(0) >= 0x20) &&
     path.split('/').every(part => part && part !== '.' && part !== '..' && part !== '.git'),
   'Unsafe award input path: ' + path)
   return path

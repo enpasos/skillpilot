@@ -16,9 +16,9 @@ export function schoolMaterialBindings(landscapeId: string, viewId: string, sour
     const { viewIds, assessmentContract, sectionAssessmentPolicy, ...unit } = document.unit
     if (unit.landscapeId !== landscapeId || !viewIds.includes(viewId)) return []
     const selected: Record<string, unknown> = { ...unit }
-    if (assessmentContract?.viewIds.includes(viewId)) {
-      const { viewIds: _views, ...contract } = assessmentContract
-      selected.assessmentContract = contract
+    if (assessmentContract) {
+      const { viewIds: contractViews, ...contract } = assessmentContract
+      if (contractViews.includes(viewId)) selected.assessmentContract = contract
     }
     if (sectionAssessmentPolicy) {
       const { additionalVoluntaryAssessmentGoalIdsByView, ...policy } = sectionAssessmentPolicy
