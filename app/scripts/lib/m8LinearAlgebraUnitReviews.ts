@@ -395,8 +395,12 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<
 /** An actual exchange has its own source. A rubric instruction, suggested wording or a test-driver score cannot stand in for it. */
 function checkFeedback(file: Case, currentContext: string, directory: string, prefix: string, walks: ReturnType<typeof checkUnitWalk>[], goals: Map<string, LearningGoal>, courseDir: string) {
   assert(file.feedback, 'Individual explanatory feedback delivered to a learner was not observed.')
-  const record: FeedbackFile = JSON.parse(checkedFile(directory, file.feedback.exchange, prefix + '-feedback.json'))
-  const review: FeedbackReview = JSON.parse(checkedFile(directory, file.feedback.review, prefix + '-feedback-review.json'))
+  // A second host can publish a new pair while the first host's replay keeps its original files.
+  const openAiPrefix = prefix + '-openai'
+  const pairPrefix = file.feedback.provider === 'openai-codex' && file.feedback.exchange.file === openAiPrefix + '-feedback.json'
+    ? openAiPrefix : prefix
+  const record: FeedbackFile = JSON.parse(checkedFile(directory, file.feedback.exchange, pairPrefix + '-feedback.json'))
+  const review: FeedbackReview = JSON.parse(checkedFile(directory, file.feedback.review, pairPrefix + '-feedback-review.json'))
   assert.equal(review.unitId, file.unitId, 'Feedback review belongs to another unit')
   assert.equal(review.exchangeSha256, file.feedback.exchange.sha256, 'Feedback review covers another exchange')
   assert(review.reviewer?.trim() && review.reviewer !== record.observer && ['AI', 'human'].includes(review.authority), 'Independent reviewer missing')

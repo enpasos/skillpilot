@@ -4,6 +4,8 @@ The 13 December 2026 review covers the German and English editions of the standa
 
 [Goal-by-goal decisions, edition hashes and card IDs](decisions.json)
 
+In U7 seven card identities cover seven of the eight goals. The other goal asks learners to test all pairs of generators from two spans and justify extension by bilinearity in the first paper. The four-subspace card now expresses orthogonality using a zero dot product in both languages. The line-projection card also handles an input on the line. An H2 learner who had verified all seven cards kept the seven results and their review schedules after both deck editions and the goal prerequisites changed. [U7 decisions and stored-state check](../understanding/u7-review-a.md)
+
 ## What changes during learning
 
 | Unit | Newly recalled decision | Where it is needed again |
