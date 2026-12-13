@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { access } from 'node:fs/promises'
 import { test } from 'node:test'
-import { runCodexJourneyTurn } from './openai_codex_journey_actor.mjs'
+import { runCodexJourneyTurn, runCodexAssessmentTurn } from './openai_codex_journey_actor.mjs'
 
 const phases = [
   ['context', 'get_skillpilot_context'],
@@ -118,7 +118,7 @@ function fakeJourney(scenario, { phasesUnderTest = phases, environment = { PATH:
     }
     return { status: 'passed', actorDecisions: decisions.length, result }
   }
-  return { decisions, scratch: () => scratch,
+  return { decisions, scratch: () => scratch, options: { environment, checkLogin, spawnProcess },
     run: () => runCodexJourneyTurn(fixture, {}, { environment, checkLogin, spawnProcess, runTurn }) }
 }
 
@@ -173,4 +173,29 @@ test('requires a local run and a ChatGPT login', async () => {
     environment: {}, checkLogin: () => ({ status: 0, stdout: 'Logged in using an API key' }),
     spawnProcess: () => assert.fail('Must not start the actor without a ChatGPT login'),
   }), /requires an active ChatGPT login/)
+})
+
+
+test('assessment exchanges forward model-selected calls and retain the actual coach text', async () => {
+  const journey = fakeJourney('no-pause', { phasesUnderTest: [phases[0], phases[3]] })
+  const calls = []
+  const observation = await runCodexAssessmentTurn({ tools, instructions: packageInstructions,
+    input: [{ role: 'user', content: 'Public learner prompt' }] }, async (name, args) => {
+    calls.push(name)
+    assert.deepEqual(args, { fixtureAlias: 'public-value' })
+    return { structuredContent: { index: calls.length - 1 } }
+  }, journey.options)
+  assert.deepEqual(observation.calls, calls)
+  assert.deepEqual(observation.coachMessages, ['Ich habe deine Auswahl gespeichert.'])
+  await assert.rejects(access(journey.scratch()))
+})
+
+test('assessment evidence rejects an interrupted, unacknowledged or non-MCP model action', async () => {
+  for (const [scenario, message] of [['shell', /outside the isolated MCP tools/],
+    ['early-exit', /did not complete the local assessment turn/], ['bad-transcript', /did not acknowledge precisely/]]) {
+    const journey = fakeJourney(scenario, { phasesUnderTest: [phases[0]] })
+    await assert.rejects(runCodexAssessmentTurn({ tools, instructions: packageInstructions,
+      input: [{ role: 'user', content: 'Public learner prompt' }] }, async () => ({ structuredContent: { index: 0 } }), journey.options), message)
+    await assert.rejects(access(journey.scratch()))
+  }
 })
