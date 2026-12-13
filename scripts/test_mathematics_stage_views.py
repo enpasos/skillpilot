@@ -540,6 +540,69 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertIsNotNone(find(view['rootNodes'],
             'shared-vector-operations-q2-6b3e75b2-fbfd-51c1-9e02-e9b9f7080d44-sekii-q1'))
 
+    def test_cistern_is_a_single_upper_stage_target_after_the_local_stock_skills(self):
+        task = '9cad015d-6dad-5658-bf0e-84529d49dab4'
+        after = {
+            'DE-BY': 'ece68088-71a8-466b-874c-09e6baac19fc',
+            'DE-NW': '23c8b5f9-ab35-4071-a3d4-b76a669a0995',
+        }
+
+        def entries(nodes, path=()):
+            for index, node in enumerate(nodes):
+                if node['kind'] == 'structure':
+                    yield from entries(node['children'], (*path, node['label']))
+                elif node.get('projectionRole', 'target') == 'target':
+                    atoms = self.normalizer.atoms(node['goalId']) if node['kind'] == 'canonicalSubtree' else {node['goalId']}
+                    yield nodes, index, path, atoms
+
+        for file in VIEW_DIR.glob('*.view.json'):
+            view = read(file)
+            scope = view['scope']
+            with self.subTest(view=view['viewId']):
+                roles = self.normalizer.atomic_roles(view['rootNodes'])
+                places, prior = [], set()
+                for nodes, i, path, atoms in entries(view['rootNodes']):
+                    if task in atoms:
+                        places.append((nodes, i, path))
+                    elif not places:
+                        prior.update(atoms)
+                if scope.get('jurisdiction') == 'DE-BY':
+                    deck = 'ca708087-71f8-5fae-91c5-b80721a4208f'
+                    deck_places = [(nodes, i, path) for nodes, i, path, atoms in entries(view['rootNodes'])
+                                   if deck in atoms]
+                    if scope['stage'] == 'SekI':
+                        self.assertEqual(deck_places, [])
+                        self.assertEqual(roles.get(deck), 'prerequisiteOnly')
+                    else:
+                        self.assertEqual(roles.get(deck), 'target')
+                        self.assertEqual(len(deck_places), 1)
+                        nodes, i, path = deck_places[0]
+                        self.assertTrue(any('11' in part for part in path), path)
+                        self.assertIn('858113c5-e53b-57bb-b01f-ba95c3ddcb6f',
+                                      [node.get('goalId') for node in nodes[:i]])
+                if scope['stage'] == 'SekI':
+                    # Source excerpts retain dormant references from full views.
+                    # They must never create a target or learning demand.
+                    self.assertIn(roles.get(task), (None, 'prerequisiteOnly'))
+                    self.assertEqual(places, [])
+                    self.assertFalse(any(task in self.normalizer.prerequisite_closure(goal)
+                                         for goal, role in roles.items() if role == 'target'))
+                    continue
+                self.assertEqual(roles.get(task), 'target')
+                self.assertEqual(len(places), 1)
+                for goal in self.normalizer.goals[task]['requires']:
+                    self.assertEqual(roles.get(goal), 'target')
+                    self.assertIn(goal, prior)
+                nodes, i, path = places[0]
+                state = scope.get('jurisdiction')
+                if state in after:
+                    self.assertGreater(i, 0)
+                    self.assertEqual(nodes[i - 1].get('goalId'), after[state])
+                    self.assertEqual(path[-1], 'Bestände und Mittelwerte' if state == 'DE-BY'
+                                     else 'Anwendungen der Integralrechnung')
+                    if state == 'DE-BY':
+                        self.assertTrue(any('13' in part for part in path), path)
+
     def test_complex_applications_follow_their_own_goal_only_in_the_reviewed_courses(self):
         translation = 'f198e1c7-2c58-4c41-a444-7b3b4040b07e'
         roots = '8e18154d-41d6-592e-ba98-537edad338e8'

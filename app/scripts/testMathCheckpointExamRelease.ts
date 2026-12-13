@@ -2,10 +2,16 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import './testMathDiagramAssessmentRelease'
+import { checkCisternCourses } from './testCisternCourses'
 
 type ScoringStep = { id: string; points: number; description: string }
 type ExamGoal = {
   id: string
+  title: string
+  titleEn?: string
+  description: string
+  descriptionEn?: string
+  tags: string[]
   requires: string[]
   applicability?: { jurisdiction?: string[] }
   examData?: {
@@ -147,6 +153,49 @@ for (const id of [
     `Assessment ${id} must retain its materialized backend jurisdiction scope`)
 }
 
+// The cistern needs linear intersections as preparation. Only the two stock
+// skills have independent evidence. The mean-value extension has its own task.
+const cisternReview = resolve(root,
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-cistern-v1')
+const cases = JSON.parse(readFileSync(resolve(cisternReview, 'cases.json'), 'utf8')) as {
+  goalId: string
+  examples: { response: string; points: number[]; passed: boolean }[]
+}
+checkCisternCourses(root)
+const cistern = goals.get(cases.goalId)!
+const balance = cistern.examData!
+const reviewed = JSON.parse(readFileSync(resolve(root, balance.sourceArtifactPath), 'utf8')) as ExamGoal
+for (const field of ['id', 'title', 'titleEn', 'description', 'descriptionEn', 'tags', 'requires'] as const) {
+  assert.ok(cistern[field])
+  assert.deepEqual(cistern[field], reviewed[field], 'Cistern review drift in ' + field)
+}
+assert.deepEqual(cistern.tags, ['GK', 'LK', 'Practice', 'Assessment'])
+assert.deepEqual(cistern.applicability?.jurisdiction, allGermanJurisdictions)
+assert.deepEqual(balance.coveredGoalIds, reviewed.examData!.coveredGoalIds)
+const mean = 'c1c80b80-733f-599d-a2fc-f4dc50eabde2'
+const basin = '0f18f4e2-efd9-58b8-9b7e-f26aa2fbf43b'
+assert.deepEqual(new Set(goals.get(basin)!.requires), new Set([...balance.coveredGoalIds, mean]))
+const preparation = new Set(cistern.requires)
+for (const id of preparation) {
+  for (const required of goals.get(id)!.requires) preparation.add(required)
+}
+assert(!preparation.has(mean) && !preparation.has(basin))
+const { maxPoints, passingPoints, steps } = balance.scoring
+assert.deepEqual(steps.map(step => step.id), ['cistern_1', 'cistern_2', 'cistern_3', 'cistern_4', 'cistern_5'])
+assert.equal(steps.reduce((sum, step) => sum + step.points, 0), maxPoints)
+for (const omitted of steps) {
+  const best = steps.map(step => step === omitted ? 0 : step.points)
+  assert(cases.examples.some(example => !example.passed &&
+    best.every((points, index) => example.points[index] === points)), 'Missing omission case for ' + omitted.id)
+}
+assert(cases.examples.some(example => example.passed && example.points.every(points => points === 4)))
+assert(cases.examples.some(example => example.passed && example.points.includes(3.5)))
+for (const example of cases.examples) {
+  assert.equal(example.points.length, steps.length)
+  assert(example.points.every((points, index) => points >= 0 && points <= steps[index].points))
+  assert.equal(example.points.reduce((sum, points) => sum + points, 0) >= passingPoints, example.passed, example.response)
+}
+
 const bilingualSourceSections = [
   {
     id: '728fd537-40d3-5fdf-8b08-925cba0b2004',
@@ -192,4 +241,4 @@ for (const incompleteCaseMaximum of [5 + 6 + 6, 8 + 3 + 6, 8 + 6 + 3]) {
   assert.ok(incompleteCaseMaximum < 18)
 }
 
-console.log(`Mathematics checkpoint assessment contracts passed (${expected.length} general checkpoints plus 4 diagram assessments). Content release is not a real-host or human trial.`)
+console.log(`Mathematics checkpoint assessment contracts passed (${expected.length} general checkpoints plus the cistern and 4 diagram assessments). Content release is not a real-host or human trial.`)

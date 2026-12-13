@@ -5,7 +5,7 @@ Der CI-Bericht erfasst den eigenständigen Kurs Lineare Algebra und das Angebot 
 | Umfang am 13. Dezember 2026 | Katalog- oder Sichtwurzel der Einheiten | Inventarisierte Einheiten | Unter einer Einheit platzierte atomare Ziele | Prüfungsziele mit Material für den harten Prüfmodus | Didaktisch vollständig abgenommen |
 |---|---|---:|---:|---:|---:|
 | Lineare Algebra | `a8a56fa9-3f55-57fc-ab16-963750ebce0e` | 21 | 190 | 36 von 36 | 0 |
-| Hessen Gymnasium Physik Sek II GK | `physics-root` | 95 | 401 | 91 von 93 | 0 |
+| Hessen Gymnasium Physik Sek II GK | `physics-root` | 95 | 404 | 95 von 96 | 0 |
 
 Die Kurskennung der Linearen Algebra ist die im globalen und lokalen Manifest registrierte Landschaft `3bdc6a37-9468-50ab-aee4-0a6180db477b`. Im Schulangebot verwendet der Bericht den Schlüssel der vorhandenen Inventarisierung der auswählbaren Kurse, `7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a|DE-HE|SekII|-|GK`. Die Repository-Angebotsdaten und die Kursfilter bestimmen die zulässigen Schulwahlen. Die Abgleichregel der Lernersicht ermittelt aus den registrierten Physiksichten die Sicht `de-he-gym-sekii-physics-gk`. Bei gemeinsamer Auswahl von Sek I und Sek II gibt es für den hessischen Grundkurs eigene Angebote mit G8 und G9. Der Pilot umfasst die ausschließliche Sek-II-Wahl ohne Dauermodell. [Angebotsinventar](https://github.com/enpasos/skillpilot/blob/main/app/scripts/reportMathPhysicsNativeInventory.ts) · [Lernersicht](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/composition-views/physik/de-he-sekii-gk.view.json)
 
@@ -13,16 +13,27 @@ Im JSON stehen Eltern, Kinder, eigener Zielbestand, Einstieg und die 63 in der S
 
 Die Prüfrouten der hessischen E.1 weisen zusätzlich die vier Pflichtteile des Einheitenabschlusses, zwei freiwillige Aufgaben und das im Kindabschnitt bedingt verfügbare individuelle Angebot aus. Die vier Pflichtteile werden mit den hinterlegten deutschen und englischen Materialfassungen verglichen. In Lineare Algebra lassen sich die 36 Prüfungen anhand ihrer IDs bei den zugehörigen Einheiten verfolgen.
 
-## Ergebnisse der fachlichen Kontrollen
+## Was eine bestandene Aufgabe belegt
 
 Für Lineare Algebra werden die Einheitenkennungen mit den Deklarationen im Kurskatalog abgeglichen. In einer Schulsicht bestimmt der tatsächliche Pfad zu jedem angebotenen Ziel die erwarteten Abschnitte und die Einheit, der das Ziel gehört. Gegenproben in den Physik-Grundkursen von Hessen und Berlin tauschen zwei Ziele zwischen Einheiten und lösen einen verschachtelten Abschnitt auf. Beide Fehler werden erkannt, auch wenn weiterhin dieselben Ziele erreichbar sind.
 
-- Die platzierte hessische Bewegungsübung `cd182a3c` liefert bei vorzeichenbehafteten Rechteckflächen +4, 0 und −3 m die Ortsmarken 8, 8 und 5 m. Die Übung steht auf `needs_review`. In der freigegebenen Aufgabe `f13ca187` liefert die Geschwindigkeitsfläche über den Richtungswechsel −0,25 m + 2,25 m = 2 m Ortsänderung bei 2,5 m Strecke. Ohne diese Flächenbilanz bleiben selbst mit allen anderen Punkten höchstens 16 von 20, benötigt werden 17. Für symbolische Integration liegt in dieser Abgabe kein Leistungsnachweis vor. [Kontrollrechnungen](https://github.com/enpasos/skillpilot/blob/main/app/scripts/lib/m8PilotControls.ts)
-- Im Kurs Lineare Algebra zeigt eine gelöste Darstellungsmatrixaufgabe die Darstellungsmatrix. Für Signalkompression gibt es im separaten U14-Abschluss sieben Kriterien. Bei vollständigen Pseudoinversen und ausgelassener Kompression bleiben dort 14 von 20 bei einer Schwelle von 17. Die Kontrollrechnung vergleicht auch zwei tatsächlich rekonstruierte Signale und deren quadrierte Fehler 272 und 1379. [Kontrollrechnungen](https://github.com/enpasos/skillpilot/blob/main/app/scripts/lib/m8PilotControls.ts)
+### Physik im hessischen Grundkurs
+
+Die **Messung** `cd182a3c` verlangt ein eigenes Protokoll und ein Zeit-Ort-Diagramm. Wer Pause, Fahrtrichtung und den steileren Abschnitt mit Rücksicht auf die Messgenauigkeit erklärt, kann diese Aufgabe vollständig lösen, ohne eine Geschwindigkeitsfläche auszuwerten. Für die Fläche entsteht dabei kein Nachweis. Die [Probe mit gespeichertem Lernstand](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1/stored-state/README.md) prüft auch den Wechsel von Kurs und Land.
+
+Die **Fahrt des Kameraschlittens** `092df3f3` prüft die Fläche gesondert. Bei 8 s wechselt die Richtung. Die Beiträge +8, +8, −2 und −4 m ergeben vom Startort −5 m aus den Umkehrort 11 m und den Endort 5 m. Der Ort hat sich um 10 m geändert, der Zähler zeigt 22 m Strecke. Wer trotz richtigem Endort auf einem Zählerstand von 10 m besteht, erreicht höchstens 8 von 12 Punkten. Dasselbe gilt beim Auslassen der gerichteten Flächenbilanz. Zum Bestehen braucht es 10 Punkte.
+
+Die [frühere Fassung der Messung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1/m8-pilot/measurement-before-split.json) bleibt als historische Kontrolle erhalten. Damals enthielt sie eine Teilaufgabe mit den Rechteckflächen +4, 0 und −3 m und den Ortsmarken 8, 8 und 5 m. Der Status war `needs_review`. Der Bericht trennt diese Fassung unter `historicalPractice` vom heutigen Angebot. Nur die aktuelle Fassung zählt im Inventar. [Geprüfte Fassungen und Ergebnisse](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1/m8-pilot/signed-area.successor.actual.json)
+
+Die zusätzliche Kontrolle an `f13ca187` bleibt bestehen. Dort liefern −0,25 m und +2,25 m zusammen 2 m Ortsänderung bei einer Strecke von 2,5 m. Ohne Flächenbilanz bleiben höchstens 16 von 20 Punkten bei einer Bestehensgrenze von 17. Die geometrischen Lösungen belegen keine symbolische Integration.
+
+### Lineare Algebra
+
+Im Kurs Lineare Algebra zeigt eine gelöste Darstellungsmatrixaufgabe die Darstellungsmatrix. Für Signalkompression gibt es im separaten U14-Abschluss sieben Kriterien. Bei vollständigen Pseudoinversen und ausgelassener Kompression bleiben dort 14 von 20 bei einer Schwelle von 17. Die Kontrollrechnung vergleicht auch zwei tatsächlich rekonstruierte Signale und deren quadrierte Fehler 272 und 1379. [Kontrollrechnungen](https://github.com/enpasos/skillpilot/blob/main/app/scripts/lib/m8PilotControls.ts)
 
 ## Bericht erzeugen
 
-Im Verzeichnis `app/` ausführen:
+Im Verzeichnis `app/` erzeugen die folgenden Befehle den geprüften Bericht.
 
 ```bash
 npm run test:m8-pilot
