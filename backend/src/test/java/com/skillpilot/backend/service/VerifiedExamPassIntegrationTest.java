@@ -8,9 +8,14 @@ import com.skillpilot.backend.completion.AssessmentMaterialRevision;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
 import com.skillpilot.backend.domain.MasteryId;
+import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CyclicBarrier;
@@ -38,6 +43,7 @@ class VerifiedExamPassIntegrationTest {
     @Autowired private VerifiedExamPassService passes;
     @Autowired private LearnerRepository learners;
     @Autowired private MasteryRepository mastery;
+    @Autowired private LandscapeService landscapes;
     @Autowired private PlatformTransactionManager transactionManager;
     private TransactionTemplate transactions;
 
@@ -78,6 +84,9 @@ class VerifiedExamPassIntegrationTest {
 
     @AfterEach
     void removeLearners() {
+        for (String id : List.of(learnerId, otherLearnerId)) {
+            mastery.deleteAllInBatch(mastery.findByLearner_SkillpilotId(id));
+        }
         learners.deleteAllById(List.of(learnerId, otherLearnerId));
     }
 
@@ -106,6 +115,44 @@ class VerifiedExamPassIntegrationTest {
                     assertThat(pass.rubricRevision()).isEqualTo(REVISED.rubricRevision());
                 });
         assertThat(mastery.findById(new MasteryId(learnerId, EXAM))).isEmpty();
+    }
+
+    @Test
+    void linearAlgebraKeepsTheOriginalReceiptWhenAnAssessmentRubricChanges() throws Exception {
+        List<String> historicalEditions;
+        try (var source = new BufferedReader(new InputStreamReader(Objects.requireNonNull(
+                getClass().getResourceAsStream("/linear-algebra-assessments-604cefa02b.csv")), StandardCharsets.UTF_8))) {
+            historicalEditions = source.lines().skip(1).toList();
+        }
+        assertThat(historicalEditions).hasSize(8);
+        var learner = learners.findById(learnerId).orElseThrow();
+        for (String line : historicalEditions) {
+            var fields = line.split(",");
+            var examId = fields[0];
+            var historical = new AssessmentMaterialRevision(fields[1], fields[2], fields[3]);
+            double priorPassMark = Double.parseDouble(fields[4]);
+            double maximum = Double.parseDouble(fields[5]);
+            mastery.saveAndFlush(new Mastery(learner, examId, 1.0));
+            transactions.executeWithoutResult(status ->
+                    passes.record(learnerId, examId, historical, priorPassMark, maximum, priorPassMark));
+            var originalReceipt = passes.findForGoal(learnerId, examId).getFirst();
+
+            var material = landscapes.getGoalDefinition(examId).getExamData();
+            var current = AssessmentMaterialRevision.of(material);
+            assertThat(current.rubricRevision()).isNotEqualTo(historical.rubricRevision());
+            assertThat(current.fingerprint()).isNotEqualTo(historical.fingerprint());
+            assertThat(material.getScoring().getMaxPoints()).isEqualTo(maximum);
+            assertThat(material.getScoring().getPassingPoints()).isEqualTo(priorPassMark);
+            assertThat(passes.findForGoal(learnerId, examId)).containsExactly(originalReceipt);
+
+            transactions.executeWithoutResult(status ->
+                    passes.record(learnerId, examId, current, maximum - 0.5, maximum, priorPassMark));
+            var receipts = passes.findForGoal(learnerId, examId);
+            assertThat(receipts).hasSize(2).contains(originalReceipt);
+            assertThat(receipts).filteredOn(pass -> pass.fingerprint().equals(current.fingerprint()))
+                    .singleElement().satisfies(pass -> assertThat(pass.earnedPoints()).isEqualTo(maximum - 0.5));
+            assertThat(mastery.findById(new MasteryId(learnerId, examId)).orElseThrow().getValue()).isEqualTo(1.0);
+        }
     }
 
     @Test

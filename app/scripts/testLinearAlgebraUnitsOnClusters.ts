@@ -24,7 +24,7 @@ import { withCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
 import { buildLearnerUnitMapProjection, type LearnerUnitMapFixture } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
 import { deriveLearnerUnitMapPreview, learnerUnitMapSubjectIds } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
-import { buildGoalBookUnitChaptersModel, type GoalBookUnitChaptersModel } from './goalBookModel'
+import { buildGoalBookUnitChaptersModel, loadGoalBookUnitChaptersBuildInputs, type GoalBookUnitChaptersModel } from './goalBookModel'
 import { convertCourseUnitsToClusters, type OldFormCourse } from './lib/courseUnitsOnClusters'
 import { reviewCandidateCourseQa } from './testGoalBookUnitChaptersModel'
 
@@ -33,7 +33,7 @@ const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT
 const SNAPSHOT_PATH = 'app/scripts/fixtures/linear-algebra-units-before-s2.json'
 
 type RawGoal = { id: string; shortKey?: string; title: string; titleEn?: string; type?: string; tags?: string[]; contains?: string[]
-  examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { points: number }[] } };
+  examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { id: string; points: number }[] } };
   requires?: string[]; nodeKind?: UiGoal['nodeKind']; semanticKind?: string; extendedData?: Record<string, unknown>; learningUnit?: unknown }
 type Course = { landscapeId: string; goals: RawGoal[]; programUnits?: Array<{ id: string }> }
 
@@ -138,7 +138,59 @@ for (const exam of course.goals.filter(entry => entry.nodeKind === 'exam')) {
   assert.equal(steps.reduce((total, step) => total + step.points, 0), maxPoints, exam.shortKey)
   assert.ok(passingPoints > 0 && passingPoints <= 0.85 * maxPoints, exam.shortKey)
 }
+// A passing total must require concrete work on these independent performances.
+// Give full credit for every unlisted step, including unrelated transfer answers.
+const omissionTrials: Array<{
+  assessment: string
+  omitted: string[]
+  partialCredit?: number
+}> = [
+  { assessment: 'u3-closing-task-lu', omitted: ['lu-ldu'] },
+  { assessment: 'u3-closing-task-lu', omitted: ['lu-lower', 'lu-check', 'lu-ldu'], partialCredit: 1 },
+  { assessment: 'u4-closing-task-nullspace', omitted: ['nullspace-proof'] },
+  { assessment: 'u6b-closing-task-graph', omitted: ['tree-euler'] },
+  { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-values', 'shift-vectors'] },
+  { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-pair', 'shift-reason'] },
+  { assessment: 'u11-closing-task-markov', omitted: ['chain-uk'] },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['comp-pair', 'comp-single'] },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-left', 'pinv-other'] },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-right', 'pinv-row'] },
+  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-matrix', 'pinv-solve', 'pinv-diag'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['un-backward'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['un-inverse'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['cn-divide', 'cn-conj', 'cn-roots', 'cn-roots-why'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['cv-orth', 'cv-backward', 'cv-project', 'un-eigen'] },
+  { assessment: 'u15-closing-task-complex', omitted: ['he-eigen', 'he-orth', 'he-skew', 'he-skew-orth'] },
+  { assessment: 'u15-closing-task-fourier', omitted: ['fm-coeff'] },
+]
+for (const trial of omissionTrials) {
+  const scoring = goal(trial.assessment).examData?.scoring
+  assert.ok(scoring, trial.assessment)
+  const omitted = scoring.steps.filter(step => trial.omitted.includes(step.id))
+  assert.equal(omitted.length, trial.omitted.length, trial.assessment)
+  const lostPoints = omitted.reduce((total, step) => total + step.points, 0) - (trial.partialCredit ?? 0)
+  assert.ok(scoring.maxPoints - lostPoints < scoring.passingPoints,
+    [trial.assessment, ...trial.omitted].join(' '))
+}
+
 const compression = goal('u14-signal-compression')
+const fourierSeries = goal('u15-fourier-series').id
+assert.deepEqual(goal('u15-fourier-matrix').requires, [goal('u15-complex-vectors').id],
+  'the discrete Fourier matrix can be learned before continuous Fourier projection')
+assert.deepEqual(new Set(goal('u15-closing-task-fourier').requires),
+  new Set([fourierSeries, goal('u15-fast-fourier-transform').id]),
+  'the Fourier assessment requires both the continuous and the discrete work')
+const refresherGoals = course.goals.filter(entry => goal('u0').contains?.includes(entry.id)
+  && entry.semanticKind === 'curricularAtomic')
+assert.equal(refresherGoals.length, 4)
+for (const edition of ['us-linear-algebra-mit-1806-aligned-de', 'us-linear-algebra-mit-1806-aligned']) {
+  const { model } = await loadGoalBookUnitChaptersBuildInputs(`app/scripts/config/goal-books/${edition}.json`, root)
+  for (const entry of refresherGoals) {
+    const review = model.pages.find(page => page.goalId === entry.id)?.evidenceReview
+    assert.ok(review && review.status !== 'rejected', `${edition}: missing current understanding review for ${entry.shortKey}`)
+  }
+}
 const matrix = goal('u14-transformation-matrix')
 assert.deepEqual(goal('u14-closing-task-transformations').examData?.coveredGoalIds,
   [goal('u14-linear-transformations').id, matrix.id])

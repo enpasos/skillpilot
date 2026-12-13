@@ -1,6 +1,8 @@
 # U10 quality card · Eigenvalues and diagonalization
 
-> Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
+The scalar shift preserves each eigenspace even for a defective matrix. The lesson now uses such a matrix to show why the rule needs no eigenbasis. [Current course review](course-quality.md#what-changed-in-the-course)
+
+> Scoring update · 13 December 2026. Computing a scalar shift and explaining a counterexample to the general sum rule now have separate omission trials. Either complete omission leaves at most 16.5 of 20 points, below the pass mark of 17. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
 
 | Question | State on 30 November 2026 |
 |---|---|

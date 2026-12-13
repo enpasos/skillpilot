@@ -1,6 +1,6 @@
 # U3 quality card · Factorization, permutations and transposes
 
-> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+> Scoring update · 13 December 2026. The diagonal split alone and the construction of the lower factor now have separate partial-credit trials. Skipping the split leaves at most 12.5 of 16 points, below the pass mark of 13. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
 
 | Question | State on 27 November 2026 |
 |---|---|

@@ -61,7 +61,7 @@
     },
     {
       "id": "a2b79042-a7e3-58d8-b1c6-22ecc985a35b",
-      "front": "Warum hat eine Markov-Matrix $A$ den Eigenwert $1$, und was ist die stationäre Verteilung von $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$?",
+      "front": "Warum hat eine Markov-Matrix $A$ den Eigenwert $1$? Nenne hinreichende Bedingungen, unter denen $\\mathbf{u}_{k+1}=A\\mathbf{u}_k$ gegen eine durch den Gesamtbestand festgelegte stationäre Verteilung konvergiert.",
       "back": "Ihre Spalten haben jeweils die Summe $1$. Die Zeilen von $A - I$ addieren sich deshalb zur Nullzeile, und $A - I$ ist singulär. Ist $1$ ein einfacher Eigenwert, sind alle übrigen Eigenwerte betragsmäßig kleiner als $1$ und hat $A$ genau $n$ linear unabhängige Eigenvektoren, oder sind alle Einträge positiv, so nähert sich $\\mathbf{u}_k$ dem Eigenvektor zum Eigenwert $1$, skaliert auf den Gesamtbestand von $\\mathbf{u}_0$.",
       "originGoalIds": [
         "570b3dce-c660-5ec6-8304-1440db235f70",
@@ -69,6 +69,17 @@
       ],
       "tags": [
         "goal:570b3dce-c660-5ec6-8304-1440db235f70",
+        "goal:f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ]
+    },
+    {
+      "id": "77738142-a362-584e-9fad-c487304ac465",
+      "front": "Was macht eine Wahrscheinlichkeitsverteilung $\\mathbf{p}$ stationär? Was geschieht mit $(1/2,1/2)$ und mit $(1,0)$ bei einer Markov-Matrix, die zwei Zustände vertauscht?",
+      "back": "Eine stationäre Verteilung hat nichtnegative Komponenten mit Summe $1$ und erfüllt $A\\mathbf{p}=\\mathbf{p}$. Beim Vertauschen bleibt $(1/2,1/2)$ fest, während $(1,0)$ bei jedem Schritt den Zustand wechselt. Eine stationäre Verteilung kann also auch dann existieren, wenn die Kette vom gewählten Startwert aus nicht konvergiert.",
+      "originGoalIds": [
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ],
+      "tags": [
         "goal:f9aa65c8-7221-53d4-b9be-56419fe71eb1"
       ]
     }

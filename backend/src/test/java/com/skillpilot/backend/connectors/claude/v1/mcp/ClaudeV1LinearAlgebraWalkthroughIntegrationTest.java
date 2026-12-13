@@ -1,0 +1,410 @@
+package com.skillpilot.backend.connectors.claude.v1.mcp;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
+import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
+import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
+import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.domain.Learner;
+import com.skillpilot.backend.domain.Mastery;
+import com.skillpilot.backend.landscape.LandscapeService;
+import com.skillpilot.backend.landscape.LearningGoal;
+import com.skillpilot.backend.repository.LearnerRepository;
+import com.skillpilot.backend.repository.MasteryRepository;
+import com.skillpilot.backend.service.DeckResourceService;
+import com.skillpilot.backend.service.LearnerService;
+import com.skillpilot.backend.service.VerifiedExamPassService;
+import com.skillpilot.backend.service.srs.SrsCard;
+import com.skillpilot.backend.service.srs.SrsCardSelection;
+import com.skillpilot.backend.service.srs.SrsCardStateStore;
+import com.skillpilot.backend.service.srs.SrsDeckCatalog;
+import io.modelcontextprotocol.common.McpTransportContext;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+
+/** A local test of the served course and published Claude tool handlers, using H2 and no external coach account. */
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:linear-algebra-walkthrough;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE",
+        "logging.level.com.skillpilot.backend=WARN", "spring.jpa.show-sql=false",
+        "skillpilot.claude.connector.v1.max-tool-calls-per-connection-per-minute=600",
+        ClaudeV1TestProperties.ENABLED, ClaudeV1TestProperties.SIGNING_SECRET,
+        ClaudeV1TestProperties.CAPABILITY_SECRET, ClaudeV1TestProperties.BETA_DISABLED })
+@ActiveProfiles("test")
+class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
+    private static final String COURSE = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
+    @TempDir static Path edition;
+
+    @DynamicPropertySource
+    static void pinCourseEdition(DynamicPropertyRegistry properties) throws IOException {
+        // A running backend deliberately invalidates its generation after a repository edit. Each run
+        // exercises one copy of the actual course files even when an author is working on the next edition.
+        Path source = Path.of("../curricula/US/MIT_OCW/18.06-aligned");
+        Files.copy(source.resolve("curriculum_manifest.json"), edition.resolve("curriculum_manifest.json"));
+        Files.createDirectory(edition.resolve("json"));
+        try (var files = Files.newDirectoryStream(source.resolve("json"), "*.json")) {
+            for (Path path : files) Files.copy(path, edition.resolve("json").resolve(path.getFileName()));
+        }
+        properties.add("skillpilot.landscapes.directory", () -> edition.toAbsolutePath().toString());
+    }
+
+    @Autowired ClaudeV1McpContractAdapter adapter;
+    @Autowired ClaudeV1LearningSessionService sessions;
+    @Autowired LearnerRepository learnerRepository;
+    @Autowired MasteryRepository masteries;
+    @Autowired VerifiedExamPassService passes;
+    @Autowired CoachStateProjection chatText;
+    @Autowired LearnerService learners;
+    @Autowired SrsCardStateStore cardStates;
+    @Autowired LandscapeService landscapes;
+    @Autowired DeckResourceService resources;
+    @Autowired ObjectMapper mapper;
+    private Learner learner;
+    private String session;
+
+    @AfterEach void close() { SecurityContextHolder.clearContext(); }
+
+    @Test
+    void bothDeckEditionsReleaseEachCardOnlyAfterEveryOriginIsMastered() throws Exception {
+        configureLearner(false);
+        var catalog = new SrsDeckCatalog(mapper);
+        int decks = 0;
+        Set<String> allCards = new HashSet<>();
+        for (LearningGoal goal : landscapes.getById(COURSE).getGoals()) {
+            var data = goal.getExtendedData();
+            if (data == null || !data.containsKey("vocabularySource")) continue;
+            ++decks;
+            var de = catalog.deck(resources.resolveDeckResource(goal.getId(), data.get("vocabularySource").toString()), null).cards(true);
+            var en = catalog.deck(resources.resolveDeckResource(goal.getId(), data.get("vocabularySourceEn").toString()), null).cards(true);
+            assertThat(en).extracting(SrsCard::id).containsExactlyElementsOf(de.stream().map(SrsCard::id).toList());
+            Set<String> origins = new LinkedHashSet<>();
+            for (int i = 0; i < de.size(); i++) {
+                var german = de.get(i);
+                var english = en.get(i);
+                assertThat(allCards.add(german.id())).as("unique card %s", german.id()).isTrue();
+                assertThat(english.understandingGoalIds()).isNotEmpty().isEqualTo(german.understandingGoalIds());
+                assertThat(List.of(english.front(), english.back(), german.front(), german.back())).allSatisfy(text -> assertThat(text).isNotBlank());
+                for (String id : german.understandingGoalIds()) {
+                    assertThat(landscapes.getGoalDefinition(id)).isNotNull();
+                    origins.add(id);
+                }
+            }
+            // Every deck starts with exactly its own origins open, even if a future deck shares one.
+            setOriginMastery(origins, 0.0);
+            assertLocks(goal, de.stream().map(SrsCard::id).toList());
+            setOriginMastery(origins, 1.0);
+            assertLocks(goal, List.of());
+            for (String missing : origins) {
+                setOriginMastery(Set.of(missing), 0.0);
+                assertLocks(goal, de.stream().filter(card -> card.understandingGoalIds().contains(missing)).map(SrsCard::id).toList());
+                setOriginMastery(Set.of(missing), 1.0);
+            }
+        }
+        assertThat(decks).isEqualTo(19);
+        assertThat(allCards).hasSize(117);
+    }
+
+    @Test
+    void previousRecallAndPracticeSurviveTheFiveExtendedDecks() throws Exception {
+        configureLearner(false);
+        Set<String> additions = Set.of("18e90fce-646f-5a38-a87e-03d274639534", "2778e155-ba16-5dd9-a66d-5dcd02cd1f78",
+                "569027c7-1c57-57b1-a02a-025c34a3f084", "73eeef96-a044-502b-81d4-fb96d65221f8", "77738142-a362-584e-9fad-c487304ac465");
+        Set<String> visited = new HashSet<>();
+        var catalog = new SrsDeckCatalog(mapper);
+        var reviewedAt = Instant.parse("2026-12-10T12:00:00Z");
+        String learnerId = learner.getSkillpilotId();
+        for (var deck : landscapes.getById(COURSE).getGoals()) {
+            var data = deck.getExtendedData();
+            if (data == null || !data.containsKey("vocabularySource")) continue;
+            var cards = catalog.deck(resources.resolveDeckResource(deck.getId(), data.get("vocabularySource").toString()), null).cards(true);
+            List<SrsCard> newCards = cards.stream().filter(card -> additions.contains(card.id())).toList();
+            if (newCards.isEmpty()) continue;
+            assertThat(newCards).hasSize(1);
+            visited.add(newCards.getFirst().id());
+            var oldCards = cards.stream().filter(card -> !additions.contains(card.id())).toList();
+            assertThat(oldCards).hasSize(6);
+            Map<String, Object> prior = new LinkedHashMap<>();
+            for (var card : oldCards) {
+                Instant at = reviewedAt.plusSeconds(prior.size());
+                prior.put(card.id(), Map.of("nextReview", at.plusSeconds(86400).toEpochMilli(), "repetition", 2,
+                        "interval", 3, "efactor", 2.6, "verifiedRecall", Map.of("status", "passed", "passedAt", at.toString(), "lastTestedAt", at.toString())));
+            }
+            // Construct a historical checkpoint in H2; use the current runtime for every subsequent read.
+            cardStates.replaceNode(learnerId, deck.getId(), prior, reviewedAt);
+            var before = cardStates.loadNode(learnerId, deck.getId());
+            assertThat(before.readable()).containsExactlyInAnyOrderEntriesOf(prior);
+            var summaries = cardStates.summaries(learnerId, List.of(deck.getId())).get(deck.getId()).cards();
+            assertThat(SrsCardSelection.deckMastered(oldCards, summaries)).as("previous six cards").isTrue();
+            assertThat(learners.resolveSrsMasterySnapshot(learnerId, List.of(deck))).containsEntry(deck.getId(), false);
+            assertThat(summaries).hasSize(6).doesNotContainKey(newCards.getFirst().id());
+            assertThat(cardStates.loadNode(learnerId, deck.getId())).isEqualTo(before);
+            assertThat(passes.findForGoal(learnerId, deck.getId())).isEmpty();
+        }
+        assertThat(visited).isEqualTo(additions);
+    }
+
+    @ParameterizedTest(name = "AutoPilot {0}")
+    @ValueSource(booleans = {false, true})
+    void courseCanBeStudiedAndAssessedThroughThePublishedTools(boolean autoPilot) throws Exception {
+        configureLearner(autoPilot);
+        newChat();
+        var catalog = landscapes.getById(COURSE).getGoals();
+        var goals = catalog.stream().collect(Collectors.toMap(LearningGoal::getId, goal -> goal));
+        var expected = catalog.stream().filter(goal -> "atomic".equals(goal.getType()) && !"memory".equals(goal.getNodeKind()))
+                .map(LearningGoal::getId).collect(Collectors.toSet());
+        Set<String> learned = new LinkedHashSet<>();
+        Set<String> recalled = new HashSet<>();
+        Set<String> practiced = new HashSet<>();
+        int examCount = 0;
+        int openings = 0;
+        JsonNode state = context();
+        while (learned.size() < expected.size() || recalled.size() < 117) {
+            if (takeOfferedCardStep(state, practiced, recalled)) {
+                state = context();
+                continue;
+            }
+            state = activateOfferedGoal(state, autoPilot);
+            var active = state.path("activeGoal");
+            String id = active.path("id").asText();
+            LearningGoal goal = goals.get(id);
+            assertThat(goal).as("all active goals belong to this course").isNotNull();
+            if ("memory".equals(goal.getNodeKind())) {
+                verifyRecall(state, ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of(), recalled);
+                state = context();
+                continue;
+            }
+            assertThat(learned.add(id)).as("ordinary goal %s is offered only once", goal.getTitle()).isTrue();
+            assertThat(active.path("description").asText()).as("teaching material for %s", goal.getShortKey()).isEqualTo(chatText.projectReleasedEvaluationContent(goal.getDescription()));
+            if (learned.size() == 1) assertThat(goal.getShortKey()).isEqualTo("linear-algebra-course-opening");
+            if ("orientation".equals(goal.getSemanticKind())) ++openings;
+            if (goal.getExamData() != null) {
+                ++examCount;
+                pauseEvaluateAndRetry(state, goal);
+            } else {
+                var saved = read(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(state, Map.of("goalId", id)));
+                assertThat(saved.path("savedGoalId").asText()).isEqualTo(id);
+            }
+            state = context();
+        }
+        assertThat(learned).containsExactlyInAnyOrderElementsOf(expected);
+        assertThat(examCount).isEqualTo(36);
+        assertThat(openings).isEqualTo(21);
+        assertThat(recalled).hasSize(117);
+        assertThat(state.path("levelCompletion").path("complete").asBoolean()).as("whole course completion").isTrue();
+        assertThat(state.path("progress").path("masteredGoals").asInt()).isEqualTo(190);
+    }
+
+    private boolean takeOfferedCardStep(JsonNode state, Set<String> practiced, Set<String> recalled) throws Exception {
+        var step = state.path("cardStep");
+        var practice = step.path("practiceAction");
+        if (practice.isObject()) {
+            var args = mapper.convertValue(practice.path("arguments"), new TypeReference<Map<String, Object>>() {});
+            var response = call(practice.path("tool").asText(), args);
+            assertThat(response.isError()).as("open the offered card batch %s", response.content()).isFalse();
+            var cards = mapper.valueToTree(response.meta().get("skillpilotMemoryCard")).path("cardBatch").path("cards");
+            assertThat(cards.size()).as("the offered card practice supplies a question").isPositive();
+            var card = cards.get(0);
+            String id = card.path("id").asText();
+            assertThat(practiced.add(id)).as("the known card %s leaves today's due cards", id).isTrue();
+            read(ClaudeV1Contract.TOOL_REVIEW_MEMORY_PRACTICE_CARD, writeArgs(state, Map.of(
+                    "goalId", args.get("goalId"), "cardId", id, "rating", "known",
+                    "reviewCapability", card.path("reviewCapability").asText())));
+            return true;
+        }
+        var check = step.path("checkAction");
+        if (!check.isObject()) return false;
+        // The modeled learner requests a same-day check explicitly. The connector also supports accepting
+        // its own proposal after successful practice on multiple days.
+        if (!step.path("proposeCheck").asBoolean()) {
+            assertThat(step.path("instruction").asText()).contains("learner explicitly asks");
+        }
+        verifyRecall(state, check.path("tool").asText(), mapper.convertValue(check.path("arguments"), new TypeReference<>() {}), recalled);
+        return true;
+    }
+
+    private JsonNode activateOfferedGoal(JsonNode state, boolean autoPilot) throws Exception {
+        if (state.path("activeGoal").isObject()) return state;
+        var offered = new ArrayList<JsonNode>();
+        state.path("frontier").forEach(offered::add);
+        assertThat(offered).as("unfinished course, current progress %s", state.path("progress")).isNotEmpty();
+        var choice = autoPilot ? offered.stream().filter(option -> option.path("autopilotChoice").asBoolean()).findFirst()
+                .orElseThrow(() -> new AssertionError("AutoPilot choice missing: " + stateSummary(offered))) : offered.getFirst();
+        String id = choice.path("id").asText();
+        read(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, writeArgs(state, Map.of("goalId", id)));
+        var activated = context();
+        assertThat(activated.path("activeGoal").path("id").asText()).isEqualTo(id);
+        return activated;
+    }
+
+    private void pauseEvaluateAndRetry(JsonNode state, LearningGoal goal) throws Exception {
+        String id = goal.getId();
+        var exam = state.path("activeGoal").path("examData");
+        assertThat(exam.path("task").asText())
+                .isEqualToIgnoringWhitespace(chatText.projectReleasedEvaluationContent(goal.getExamData().getTaskContent()));
+        assertThat(exam.has("solutionContent")).isFalse();
+        String previousSession = session;
+        newChat();
+        assertThat(session).isNotEqualTo(previousSession);
+        state = context();
+        assertThat(state.path("activeGoal").path("id").asText()).isEqualTo(id);
+        assertThat(state.path("activeGoal").path("examData").path("task")).isEqualTo(exam.path("task"));
+        var evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
+        assertThat(evaluation.path("solutionContent").asText())
+                .isEqualTo(chatText.projectReleasedEvaluationContent(goal.getExamData().getSolutionContent()));
+        assertThat(evaluation.path("instruction").asText()).contains("begründe jeden Abzug konkret", "fehlende Belege");
+        var scores = evaluation.path("scoring");
+        assertThat(scores.path("steps").size()).isPositive();
+        var submission = new LinkedHashMap<String, Object>();
+        submission.put("goalId", id);
+        submission.put("evaluationCapability", evaluation.path("evaluationCapability").asText());
+        submission.put("earnedPoints", incompleteSubmissionScore(goal, scores));
+        // A failed attempt receives conversational feedback without a write. This negative probe
+        // separately verifies that an accidental below-threshold write cannot create a pass.
+        var rejection = call(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(state, submission));
+        assertThat(rejection.isError()).as("under-threshold score for %s", goal.getShortKey()).isTrue();
+        assertThat(((McpSchema.TextContent) rejection.content().getFirst()).text())
+                .contains("not been passed", "same exam goal remains active");
+        assertThat(passes.findForGoal(learner.getSkillpilotId(), id)).isEmpty();
+        assertThat(context().path("activeGoal").path("id").asText()).isEqualTo(id);
+        submission.put("earnedPoints", scores.path("passingPoints").asDouble());
+        var saved = read(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(state, submission));
+        assertThat(saved.path("savedGoalId").asText()).isEqualTo(id);
+        assertThat(passes.findForGoal(learner.getSkillpilotId(), id)).singleElement().satisfies(pass -> {
+            assertThat(pass.earnedPoints()).isEqualTo(pass.passingPoints());
+            assertThat(pass.fingerprint()).isNotBlank();
+        });
+    }
+
+    /** Score concrete response states against the released step IDs, independently of the threshold. */
+    private double incompleteSubmissionScore(LearningGoal goal, JsonNode scoring) {
+        final Set<String> missing;
+        final double expected;
+        switch (goal.getShortKey()) {
+            case "linear-algebra-u0-check" -> {
+                // The first three tasks are completely correct. The learner leaves the dot product blank.
+                missing = Set.of("coordinate-products", "dot-product-sum", "dot-product-unknown");
+                expected = 9;
+            }
+            case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
+                // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
+                missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
+                expected = 14;
+            }
+            default -> { return scoring.path("passingPoints").asDouble() - 1; }
+        }
+        double score = 0;
+        Set<String> omitted = new HashSet<>();
+        for (var step : scoring.path("steps")) {
+            String id = step.path("id").asText();
+            if (missing.contains(id)) omitted.add(id);
+            else score += step.path("points").asDouble();
+        }
+        assertThat(omitted).isEqualTo(missing);
+        assertThat(score).as("score for the specific omitted performance").isEqualTo(expected);
+        assertThat(score).isLessThan(scoring.path("passingPoints").asDouble());
+        return score;
+    }
+
+    private static String stateSummary(List<JsonNode> goals) {
+        return goals.stream().map(entry -> entry.path("title").asText()).collect(Collectors.joining(", "));
+    }
+
+    private void verifyRecall(JsonNode state, String tool, Map<String, ?> args, Set<String> recalled) throws Exception {
+        var batch = read(tool, args);
+        var cards = batch.path("cards");
+        assertThat(cards.size()).as("offered recall batch %s", batch.path("status")).isPositive();
+        var answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS, Map.of("batchCapability", batch.path("batchCapability").asText()));
+        var results = new ArrayList<Map<String, Object>>();
+        for (var card : cards) {
+            String id = card.path("cardId").asText();
+            assertThat(recalled.add(id)).as("one verified result per distinct card %s", id).isTrue();
+            results.add(Map.of("cardId", id, "passed", true));
+        }
+        read(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS, writeArgs(state, Map.of(
+                "gradingCapability", answers.path("gradingCapability").asText(), "results", results)));
+    }
+
+    private void setOriginMastery(Set<String> ids, double value) {
+        masteries.saveAllAndFlush(ids.stream().map(id -> new Mastery(learner, id, value)).toList());
+    }
+
+    private void assertLocks(LearningGoal deck, List<String> expected) {
+        var state = learners.getClientState(learner.getSkillpilotId(), deck.getId());
+        assertThat(state.excludedCardIds()).as(deck.getTitle()).isEmpty();
+        assertThat(state.lockedCardIds()).as(deck.getTitle()).containsExactlyElementsOf(expected);
+    }
+
+    private void configureLearner(boolean autoPilot) throws Exception {
+        learner = new Learner();
+        learner.setSkillpilotId("linear-algebra-walk-" + UUID.randomUUID());
+        learner.setSelectedCurriculum(COURSE);
+        learner.setStrictMode(true);
+        learner.setAutoPilot(autoPilot);
+        learner.setFollowLearningPlans(false);
+        learner.setLearningStrategy("SEQUENTIAL");
+        learner.setPersonalCurriculum(mapper.writeValueAsString(Map.of(COURSE, Map.of("selected", true),
+                "__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", COURSE, "completedOptionIds", List.of(), "migrationCompleted", true))));
+        learner = learnerRepository.saveAndFlush(learner);
+    }
+
+    private void newChat() throws Exception {
+        session = sessions.createFirstPartyLaunch(learner.getSkillpilotId(), new ClaudeV1CoachStartRequest("de", "web-start")).learningSessionId();
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, "unused", List.of(
+                new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ), new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
+        var pending = context().path("completionContract").path("receiptCapability");
+        if (pending.isTextual()) read(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));
+    }
+
+    private JsonNode context() throws Exception { return read(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of()); }
+
+    private JsonNode read(String tool, Map<String, ?> args) throws Exception {
+        var response = call(tool, args);
+        assertThat(response.isError()).as("%s: %s", tool, response.content()).isFalse();
+        if (response.structuredContent() != null) return mapper.valueToTree(response.structuredContent());
+        return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
+    }
+
+    private McpSchema.CallToolResult call(String tool, Map<String, ?> args) {
+        var request = new LinkedHashMap<String, Object>(args);
+        request.put("learningSessionId", session);
+        request.put("language", "de");
+        var spec = adapter.toolSpecifications().stream().filter(entry -> entry.tool().name().equals(tool)).findFirst().orElseThrow();
+        return spec.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(tool, request));
+    }
+
+    private Map<String, Object> writeArgs(JsonNode context, Map<String, ?> args) {
+        var request = new LinkedHashMap<String, Object>(args);
+        request.put("expectedStateVersion", context.path("stateVersion").asLong());
+        request.put("clientRequestId", UUID.randomUUID().toString());
+        return request;
+    }
+}

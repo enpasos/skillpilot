@@ -13,7 +13,26 @@
 | Can a learner complete it in coach chat? | Not tested for U15. The platform observations of the [U1 quality card](unit-1-quality.md) apply to the course as a whole. A local connector run with U15 is pending. |
 
 
-## Scoring trials
+## Current scoring and independent work · 13 December 2026
+
+Both tasks pass at 17/20. In the first task the learner completes the complex matrix $V$, constructs a second unitary matrix $W$ from the specified entry, and applies its inverse to actual data. The distinct off-diagonal entries of $W$ distinguish conjugation from conjugate transposition. Its inverse maps $(7,7i)$ to $(6-i,-6-5i)$. A multiplication by $W$ checks both components. The numerical data of the other items are the same in both editions.
+
+| Evidence in the first task | Maximum with that work wholly absent | Pass |
+|---|---:|---|
+| Complex arithmetic (all six criteria) | 15.5 | No |
+| Construction of a concrete unitary matrix, including the column conditions | 16.5 | No |
+| Determination and application of a concrete unitary inverse | 16.5 | No |
+| Both unitary performances | 13 | No |
+| Hermitian matrices (all seven criteria) | 15.5 | No |
+| The earlier substitute routes for complex numbers, complex vectors and Hermitian matrices, considered one at a time | 16.5, 16.5 and 16.25 respectively | No |
+| Both general Hermitian proofs omitted, all transfer arguments on the skew-Hermitian example accepted | 16.75 | No |
+| Complete work with two independent minor slips | At least 19 | Yes |
+
+Construction and inversion each carry 3.5 points. Partial credit requires a concrete, mathematically meaningful step. A guessed entry, naming $U^{\mathrm H}U=I$ alone or verifying a solution found by elimination does not earn those construction or inverse points. A pass establishes some independent work on both performances. The result alone does not distinguish a complete solution of the second matrix from partial work on the two examples. The earlier substitution trial for complex vectors was replayed generously: it can obtain both constructions and inverses, and still loses the three concrete complex inner-product criteria and the half point for the unitary eigenvalue proof.
+
+In the second task, applying the inverse Fourier matrix to recover given coefficients now carries 3.5 points. Leaving both the concrete inverse calculation and coefficient recovery blank gives at most 16.5. The general formula on its own earns no credit for this work. The original task already asked for three specific coefficients. Both tasks retain their assessment and goal identities and historical results retain their edition. The [course-wide omission review](reviews/assessment-omissions.md) records the remaining limits of a pass.
+
+## Historical scoring trials · 30 November 2026
 
 The step ids of each rubric start with the prefix of the goal they assess: `cn-` complex numbers, `cv-` and `un-` complex vectors and unitary matrices, `he-` Hermitian matrices, `fs-` Fourier series, `fm-` the Fourier matrix and `fft-` the fast Fourier transform. Both tasks have 20 points with the pass mark 17 (85 %); task 1 has the weights 6, 7 and 7, task 2 the weights 6, 7 and 7. A learner without a goal is taken to know every other goal and the tasks of earlier units; the trials below count as earnable every step that another goal of U15, an earlier unit or an earlier closing task gives a route to, also where that route only imitates the worked examples of another goal, as the independent review did. Task 1 asks why each solution of $z^6 = -64$ is one without six sixth powers, and forbids a second elimination for the conjugate eigenvector, elimination for $V^{-1}$, computing the eigenvalues of $V$, $K$ and $B$ and the eigenvectors of $B$, and adding $\mathbf{x}$ and $\mathbf{y}$; it prints neither the definition of a Hermitian matrix nor a theorem about it, and it asks the learner to choose and build the factorization of $G$. Task 2 forbids solving equations for $d_0$, $d_1$, $d_3$, multiplying out $F_6^2$ and the direct product with $F_6$; it asks for the orthogonality of the columns for every $n$, prints no squared length of a basis function, and does not name the order or the kinds of the factors of $F_6$.
 
