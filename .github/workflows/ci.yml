@@ -914,6 +914,10 @@ jobs:
         run: |
           npm run test:m8-pilot
           npm run report:m8-pilot
+      - name: Verify the published learning-unit quality status against current evidence
+        run: |
+          npm run test:learning-unit-quality
+          npm run check:learning-unit-quality
       - name: Upload the checked M8 pilot inventory
         uses: actions/upload-artifact@v6
         with:

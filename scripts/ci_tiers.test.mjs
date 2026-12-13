@@ -40,6 +40,16 @@ test('focus contracts runs both M8 pilot checks after installing the application
   }
 })
 
+test('assessment proofs test learning-unit awards and check the published status without writing it', () => {
+  const proofs = commands('curriculum-assessment-proofs').split('\n')
+  for (const command of ['npm run test:learning-unit-quality', 'npm run check:learning-unit-quality']) {
+    assert.ok(proofs.includes(command), command)
+  }
+  assert.ok(!proofs.includes('npm run report:learning-unit-quality'))
+  const pkg = JSON.parse(read('app/package.json'))
+  assert.match(pkg.scripts['check:learning-unit-quality'], /generateLearningUnitQualityStatus\.ts --check$/u)
+})
+
 test('marking a draft ready starts the complete check for that head', () => {
   assert.deepEqual(workflow.on.pull_request.types, ['opened', 'synchronize', 'reopened', 'ready_for_review', 'edited'])
   assert.deepEqual(workflow.on.pull_request.branches, ['main'])
