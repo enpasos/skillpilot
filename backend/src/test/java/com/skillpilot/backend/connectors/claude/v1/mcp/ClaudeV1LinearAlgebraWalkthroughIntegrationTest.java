@@ -593,6 +593,18 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 15.25;
                 }
             }
+            case "linear-algebra-part-2-exam" -> {
+                if (autoPilot) {
+                    // The initial values and qualitative growth are right, but the corner-dependent weights are missing.
+                    missing = Set.of("rec-corner-split");
+                    partialCredits = Map.of("rec-corner-split", 0.25);
+                    expected = 16.75;
+                } else {
+                    // The plane and its Gram area are solved; the entire three-dimensional paragraph is blank.
+                    missing = Set.of("vol-height", "vol-qr");
+                    expected = 16;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.

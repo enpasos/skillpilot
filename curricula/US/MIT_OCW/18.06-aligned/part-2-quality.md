@@ -1,6 +1,12 @@
 # Part II quality card · Orthogonality, determinants and the eigenvalues of a matrix
 
-> Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
+## Current assessment, 13 December 2026
+
+The single Part II exam still passes at 17/20. It awards 7.5 points for projection and reflection, 6.25 for the determinant families and 6.25 for area and volume. Omitting the entire three-dimensional construction and cross-check leaves 16/20. Giving a determinant and a general QR argument without constructing the third height leaves at most 16.75/20. The substantive general idempotency argument linked to the concrete subspaces, and the changed-corner cofactor calculation linked to its modal weights, each carry a separate 16.75 ceiling. A missing inverse alone can still leave 19/20. A single minor slip costs at most 0.5 points once across the paper when the method is evident. [Detailed grading limits and edition](reviews/understanding/part-2-review-b.md)
+
+## Earlier course review
+
+The profile, weights and simulated scores below describe the 30 November edition. The [12 December scoring review](scoring-review-2026-12-12.md) superseded the original deductions for minor slips. A further rubric revision on 13 December produced the current assessment above.
 
 | Question | State on 30 November 2026 |
 |---|---|
@@ -12,7 +18,7 @@
 | Have learners tried it? | Not yet. The adult learner trial on Claude is pending. |
 | Can a learner complete it in coach chat? | Not tested for the part. A backend probe on the nested catalog (30 November 2026) offers the openings of U0 and of the three parts as the first steps; since the course became a learning unit of its own on the same day, a backend test offers the course opening first and these four openings after it. The probe starts the focus of the part at its own opening, lists every unit as a navigation option and starts a direct entry into one of its units at that unit's opening. The learner map draws the nesting only with the platform package of issue #234. The platform observations of the [U1 quality card](unit-1-quality.md) apply to the course as a whole. A local connector run with the review is pending. |
 
-## Rubric weights
+## Rubric weights on 30 November 2026
 
 The exam has 20 points with the pass mark 17 (85 %). Each step is worth one point, and its id starts with the prefix of the goal it assesses.
 
@@ -24,7 +30,7 @@ The exam has 20 points with the pass mark 17 (85 %). Each step is worth one poin
 
 What a learner without one goal can still earn is counted as the review of 29 November 2026 counts it, with every performance that earlier goals teach. In item 1 these are `proj-vectors` (the two eigenspaces of an orthogonal projection, U7 and the U10 goal on eigenvectors), `proj-count` (four independent eigenvectors give the multiplicities, the trace and the determinant, U10) and `proj-singular` (a projection with a proper range is singular, U7 and U9). The four other points need the reasoning from $P^2 = P$ and its consequences: the possible eigenvalues (`proj-eigen`), the inverse of $aP + bI$ as a combination of $P$ and $I$ (`proj-inverse`), the orthogonal members (`proj-orthogonal`) and the determinant of the reflection by the dimension (`proj-reflection`); no unit from U7 to U10 treats reflections or these combinations. In item 2 the U9 goal on cofactors teaches a family recursion in its worked example, so `rec-cofactor`, `rec-minor` and `rec-corner` count as earnable. The five other points connect the derived recursions to the spectrum: the closed form (`rec-solve`), the growth (`rec-growth`), the backward value through the eigenvalues of $A_c$ (`rec-backward`), and for the corner the split of the start into eigenvectors (`rec-corner-split`) and the bounded case with the growth of all others (`rec-corner-growth`). In item 3 every point needs the link of the Gram–Schmidt lengths or of $A = QR$ to area and volume; the determinant of $K$ alone earns nothing. Counting these steps, a learner without one goal reaches at most 16, 15 and 15, and fails. The exam needs real divisions in `rec-solve` (the weights $\frac{9}{2}$ and $-\frac{1}{2}$), `rec-backward` (the weight $\frac{25}{6}$), `rec-corner-split` (the weights $\frac{3(x - 1)}{2}$ and $\frac{3 - x}{2}$) and `vol-height` (the coefficient $\frac{6}{41}$), and free choices in `proj-vectors` (any bases of the two eigenspaces) and `rec-solve` (the order of $\mathbf{u}_n$, and the powers $n - 1$ or the start with $D_0 = 1$).
 
-## Scoring trials
+## Scoring trials on 30 November 2026
 
 Recomputed from the rubric in the catalog with a script.
 
