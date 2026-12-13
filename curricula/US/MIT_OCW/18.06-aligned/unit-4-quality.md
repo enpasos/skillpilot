@@ -1,6 +1,12 @@
 # U4 quality card · Vector spaces, column space and nullspace
 
-> Scoring update · 13 December 2026. A numerical nullspace calculation alone cannot earn the 2.5 points for a general subspace proof. Omitting that proof leaves at most 9.5 of 12 points, below the pass mark of 10. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
+## Review of 13 December 2026
+
+Five understanding goals now have two fresh transfer cases each, with independent readings of the bilingual material. The column-space goal needs the U1 column picture and the U4 geometric classification. If a candidate assigns zero weights to every column, the origin is in the image. When weights remain free, rejecting a right-hand side requires a contradiction for every possible choice. The two papers retain their pass marks of 12/15 and 10/12. [Learning route and ten cases](reviews/understanding/u4-synthesis.md) · [Visual review of the ten language placements](reviews/understanding/u4-visuals.md)
+
+On the first paper a student who only checks nonemptiness of the homogeneous plane can earn at most 11.75/15. On the second paper omitting the complete-kernel criterion together with the concrete null-vector criterion leaves 8.75/12. The general kernel subspace proof is now worth 2.75 points. Omitting it entirely leaves 9.25/12. Giving only the zero-vector argument raises the ceiling to 9.5/12. The grading criteria credit equivalent row orders, direct plane conditions and different valid generators. [Current omission trials](reviews/assessment-omissions.md) · [Both reviewed editions](reviews/understanding/u4-review-b.md)
+
+## Original design and assessment edition, 28 November 2026
 
 | Question | State on 28 November 2026 |
 |---|---|
@@ -12,7 +18,7 @@
 | Have learners tried it? | Not yet. The adult learner trial on Claude is pending. |
 | Can a learner complete it in coach chat? | Not tested for U4. The platform observations of the [U1 quality card](unit-1-quality.md) apply to the course as a whole. A local connector run with U4 is pending. |
 
-## Scoring trials
+## Scoring trials on the original edition
 
 The step ids of each rubric start with the prefix of the goal they assess, so the weight of a goal is the sum of its steps. Every goal of task 1 carries five points and every goal of task 2 six points.
 
