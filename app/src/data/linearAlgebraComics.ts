@@ -681,6 +681,23 @@ export const findLinearAlgebraComic = (
   )
 }
 
+export const findLinearAlgebraComicByGoalId = (
+  goalId: string | undefined,
+): LinearAlgebraComicEntry | undefined => {
+  if (!goalId) return undefined
+  const normalized = goalId.includes(':') ? goalId.split(':', 2)[1] : goalId
+  return LINEAR_ALGEBRA_U1_COMICS.find((entry) => entry.goalId === normalized)
+}
+
+export const isLinearAlgebraU1OverviewGoalId = (goalId: string | undefined): boolean => {
+  if (!goalId) return false
+  const normalized = goalId.includes(':') ? goalId.split(':', 2)[1] : goalId
+  return normalized === LINEAR_ALGEBRA_U1_UNIT_ID
+}
+
+export const isFirstPartyLinearAlgebraComicUrl = (url: string): boolean =>
+  url.startsWith('https://skillpilot.com/comics/linear-algebra/u1/')
+
 export const buildComicRoutePath = (
   entry: Pick<LinearAlgebraComicEntry, 'courseSlug' | 'unitSlug' | 'routeSlug'>,
   lang: ComicLanguage,

@@ -3,6 +3,7 @@ import type { UiGoal as Goal, ExternalRequirement } from '../goalTypes'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { NeighborSection } from '../components/NeighborSection'
 import { GoalCard } from '../components/GoalCard'
+import { GoalFirstPartyComicAction } from '../components/GoalFirstPartyComicAction'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { LogoutButton } from '../components/LogoutButton'
 
@@ -317,6 +318,10 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
               showLearnerTools={showLearnerTools}
               showDetails={true}
               activeFilter={activeFilter}
+            />
+            <GoalFirstPartyComicAction
+              goalId={currentGoal.id}
+              language={language === 'en' ? 'en' : 'de'}
             />
             {children}
             <div className="text-[11px] text-text-secondary">

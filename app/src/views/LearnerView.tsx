@@ -34,6 +34,7 @@ import { requestUnitIntroductionGate, unitIntroductionForSelection } from '../ut
 import { clearUnitStudyIntent, readUnitStudyIntent, saveUnitStudyIntent, unitStudyIntentDecision } from '../utils/unitStudyIntent'
 import { findUnitPracticeExercise, isUnitMaterialSource, UNIT_MAP_LEARNING_MATERIALS } from '../utils/unitLearningMaterial'
 import { GoalAdditionalMaterials } from '../components/GoalAdditionalMaterials'
+import { GoalFirstPartyComicAction } from '../components/GoalFirstPartyComicAction'
 import { LearnerGoalFeedbackAction } from '../components/LearnerGoalFeedbackAction'
 import { LearnerFeedbackLink } from '../components/LearnerFeedbackLink'
 import { FlashcardDrill } from '../components/srs/FlashcardDrill'
@@ -4331,6 +4332,10 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                 ) : null}
                 {goalExercise && !currentGoalHasOpenIntroduction && <GoalExerciseMaterial
                   key={currentGoal.id} exercise={goalExercise} language={localizedLanguage} />}
+                <GoalFirstPartyComicAction
+                  goalId={currentGoal.id}
+                  language={localizedLanguage}
+                />
                 <GoalAdditionalMaterials
                   skillpilotId={skillpilotId}
                   goalId={currentGoal.id}

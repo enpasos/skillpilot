@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BookOpen, Link as LinkIcon, SlidersHorizontal } from 'lucide-react'
+import { isFirstPartyLinearAlgebraComicUrl } from '../data/linearAlgebraComics'
 import { getGoalAdditionalMaterials, type MaterialLanguage, type ResolvedMaterial } from '../utils/contentMaterialsApi'
 
 interface Props {
@@ -23,12 +24,15 @@ const ScopedGoalAdditionalMaterials = ({ skillpilotId, goalId, language }: Props
       .catch(() => { /* Supplementary links must never prevent ordinary learning. */ })
     return () => controller.abort()
   }, [skillpilotId, goalId, language])
-  if (!materials.length) return null
+  const visibleMaterials = materials.filter(
+    (item) => import.meta.env.MODE === 'package-consumer' || !isFirstPartyLinearAlgebraComicUrl(item.url),
+  )
+  if (!visibleMaterials.length) return null
 
   return (
     <section aria-label={de ? 'Materialien zu diesem Lernziel' : 'Materials for this learning goal'} className="mt-4">
       <ul>
-        {materials.map((item) => {
+        {visibleMaterials.map((item) => {
           const Icon = item.resourceType === 'article' ? BookOpen
             : item.resourceType === 'simulation' ? SlidersHorizontal : LinkIcon
           const typeLabel = item.resourceType === 'article' ? (de ? 'Artikel' : 'Article')
