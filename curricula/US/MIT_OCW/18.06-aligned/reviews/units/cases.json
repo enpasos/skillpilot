@@ -4432,6 +4432,343 @@
           "sha256": "sha256:de581005c11ed84806a2b1a3327e071f87bdbc6176a6a95d4c064466dfe0b269"
         }
       }
+    },
+    {
+      "unitId": "37a275b6-7e31-5396-9e53-fe45ab88edc7",
+      "entryAndOutcome": "Four goals connect invertible coordinate changes and defective eigenstructures with singular directions, rectangular orthogonal completions and the reduced rank-one expansion. The two papers separately test Jordan and SVD work.",
+      "coreAndExtensions": "The standalone catalog includes all four lessons, six cards and two individually scored examinations. Alternative bases, starting Gram matrices and rank tests are permissible solution methods. The two receipts and the individual omission ceilings delimit the actual evidence for each paper.",
+      "actions": [
+        {
+          "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+          "firstUse": {
+            "c5edbcd4-7568-569a-9981-682d356c0f13": "Read diagonalization as a change of basis to corresponding eigendirections. Align eigenvalues and map their basis vectors to build an invertible intertwiner."
+          },
+          "action": "Classify candidate maps by AM=MB and invertibility, construct a coordinate bridge and test it on an eigendirection. Decide impossible cases from eigenspace dimensions."
+        },
+        {
+          "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+          "firstUse": {
+            "f68f1b8d-60e7-555a-bb34-580c7b49fd15": "Use the equivalence LS=SJ with an invertible S. Generalized eigenvectors become the columns of the bridge when an ordinary eigenbasis does not exist."
+          },
+          "action": "Determine small real Jordan block sizes from ranks, powers or eigenspace dimensions; build a concrete two-vector chain for a defective matrix and check the basis and its two transformation equations."
+        },
+        {
+          "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+          "firstUse": {
+            "68878913-a88e-5ff2-84ff-290d47629067": "Diagonalize the real symmetric Gram matrix in an orthonormal basis. The squared length identity gives nonnegative eigenvalues locally. For positive eigenvalues, normalize the image to construct the matching directions."
+          },
+          "action": "Choose paired orthonormal directions with Av=σu, distinguish the unit-circle image from the quadratic-form ellipse, and infer extremal stretches or reconstruct all compatible sensors."
+        },
+        {
+          "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+          "firstUse": {
+            "dc750adf-de41-529b-8eb0-cd96d85253dc": "Pair the positive right and left directions using Av=σu and retain their relative signs. These pairs determine every nonzero term of the factorization.",
+            "00c5180c-f41a-5a3e-84fa-65035cc042df": "Orthonormalize independent kernel directions when completing a rectangular factorization. Their scale and mutual perpendicularity matter in a full orthogonal factor.",
+            "bd1ef377-6c4c-5364-afff-c2c8abc1821b": "Identify the orthogonal complements of the row and column spaces as the right and left nullspaces. Use domain and codomain dimensions to complete V and U separately."
+          },
+          "action": "Recover a full rectangular factorization from positive singular pairs and complementary bases. Assign all four spaces, form and check the reduced sum, and explain which paired changes preserve the map."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
+          "firstUse": {
+            "9e355811-8844-5b31-a4a7-f79d88dadf5b": "Item 1 uses the prerequisite similarity construction and eigenvector transport directly. In item 2 the learner turns ranks into Jordan blocks, constructs a chain for G, verifies its basis and builds a new two-by-two example."
+          },
+          "omissions": [
+            {
+              "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+              "performance": "No substantively justified concrete invertible connection between P and R or no evidence tying the claimed connection to its actions. Isolated compatible data, guessed columns or a singular intertwiner do not establish it.",
+              "withheldSteps": [
+                "sim-connect",
+                "sim-check"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "sim-connect": 0.25,
+                "sim-check": 0.25
+              }
+            },
+            {
+              "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+              "performance": "Omits the complete concrete P/R connection and its check, although both later parameter cases and eigenvector transport can be correct.",
+              "withheldSteps": [
+                "sim-connect",
+                "sim-check"
+              ],
+              "ceiling": 11.25,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+              "performance": "Omits all W eigenvalues and transported vectors and both parameter criteria after constructing the P/R change of basis.",
+              "withheldSteps": [
+                "sim-values",
+                "sim-vectors",
+                "sim-values-c",
+                "sim-reason-c"
+              ],
+              "ceiling": 13.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
+              "performance": "Omits the separate T1 and T2 comparison, while the constructed witness and other work are complete.",
+              "withheldSteps": [
+                "sim-refuse",
+                "sim-accept"
+              ],
+              "ceiling": 14.0,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "performance": "Does not substantiate any data-based rank or chain evidence linked to the block sizes of the K matrices; mere lists or guesses can earn at most 0.25 in jor-blocks.",
+              "withheldSteps": [
+                "jor-blocks"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "jor-blocks": 0.25
+              }
+            },
+            {
+              "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "performance": "Omits both explicit classifications for the three K matrices and the comparison between them.",
+              "withheldSteps": [
+                "jor-blocks",
+                "jor-similar"
+              ],
+              "ceiling": 11.25,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "performance": "No substantive construction of an actual usable full chain for G and no concrete evidence tying the connection to the matrix action. Correct Jordan form and preliminary work alone receive bounded partial credit.",
+              "withheldSteps": [
+                "jor-chain",
+                "jor-check"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "jor-chain": 0.25,
+                "jor-check": 0.25
+              }
+            },
+            {
+              "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "performance": "Omits the entire G chain and certificate, including its Jordan matrix.",
+              "withheldSteps": [
+                "jor-chain",
+                "jor-check"
+              ],
+              "ceiling": 11.25,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "performance": "Omits both parameter outcomes for L and the separate example similar to J2(7).",
+              "withheldSteps": [
+                "jor-diag",
+                "jor-block-t",
+                "jor-build"
+              ],
+              "ceiling": 13.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
+              "performance": "Omits only the independently invented fully nonzero matrix similar to J2(7).",
+              "withheldSteps": [
+                "jor-build"
+              ],
+              "ceiling": 14,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Any properly matched eigenbases or a directly solved intertwining system are valid. A determinant, a proved basis, pivots or an expression as a product of invertible eigenbases can establish invertibility. Either mapping direction is valid when the equation is adjusted. For the chain N=G+3I one may fix a nonzero eigenvector and solve for its preimage, or take z with Nz nonzero. The two chain equations are already the product check. Reordering Jordan blocks or consistently reversing the chain convention is acceptable. A checked nonzero square-zero perturbation of 7I gives another dense Jordan example.",
+          "alternativeCriteria": [
+            "sim-connect",
+            "sim-check",
+            "sim-vectors",
+            "sim-accept",
+            "jor-blocks",
+            "jor-chain",
+            "jor-check",
+            "jor-build"
+          ],
+          "minorError": "A single visibly minor product, determinant or coordinate slip costs at most 0.5 points across the paper. Reuse the learner’s own candidate in subsequent checks. A singular matrix knowingly used as a coordinate change is a mathematical error.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
+          "firstUse": {
+            "099771da-10b1-57e1-9948-019c9341be2f": "Item 1 derives the concrete two-dimensional singular directions, paired images, stretches and reverse calibration. Item 2 uses these methods on a rectangular map, completes both nullspaces and constructs a new rank-two map with a prescribed left kernel, in full and reduced forms."
+          },
+          "omissions": [
+            {
+              "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+              "performance": "No concrete numerical square factorization with matched input and output directions and positive stretches for A. Individual stretches or a generic expression alone receive limited credit.",
+              "withheldSteps": [
+                "sv-factor"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "sv-factor": 0.25
+              }
+            },
+            {
+              "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+              "performance": "Skips both positive singular values/directions and all matched left directions and the actual A factorization.",
+              "withheldSteps": [
+                "sv-sigma",
+                "sv-u",
+                "sv-factor"
+              ],
+              "ceiling": 10.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+              "performance": "Omits the separate symmetric S and reverse calibration G after deriving the A factorization.",
+              "withheldSteps": [
+                "sv-symmetric",
+                "sv-build"
+              ],
+              "ceiling": 14.0,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
+              "performance": "Omits determinant argument, directional extrema and the ellipse description.",
+              "withheldSteps": [
+                "sv-det",
+                "sv-stretch",
+                "sv-curve"
+              ],
+              "ceiling": 14.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+              "performance": "No complete numerical R factorization connecting the positive mode to actual orthonormal complements in both nullspaces. Shapes or one direction alone do not suffice.",
+              "withheldSteps": [
+                "fs-shapes"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "fs-shapes": 0.25
+              }
+            },
+            {
+              "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+              "performance": "Leaves the positive rank-one term, both orthonormal completions and the full R factors blank.",
+              "withheldSteps": [
+                "fs-rank-one",
+                "fs-complete",
+                "fs-shapes"
+              ],
+              "ceiling": 10.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+              "performance": "Offers only a general construction idea, or an unfinished proposal lacking verified singular stretches and the entire prescribed null line; C-factors never substantiate a complete construction.",
+              "withheldSteps": [
+                "fs-build"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "fs-build": 0.25
+              }
+            },
+            {
+              "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+              "performance": "Omits the whole reverse C task including the freedom of its last column, with all earlier work complete.",
+              "withheldSteps": [
+                "fs-build",
+                "fs-free"
+              ],
+              "ceiling": 11.0,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+              "performance": "Omits the separate list of the dimensions and the transpose factorization, after explicitly constructing the full R SVD and its two complements.",
+              "withheldSteps": [
+                "fs-subspaces",
+                "fs-transpose"
+              ],
+              "ceiling": 14.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
+              "performance": "Omits only the explanation of both possible last U columns after a verified construction of C.",
+              "withheldSteps": [
+                "fs-free"
+              ],
+              "ceiling": 14.5,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Either Gram matrix may be used for A with signs coupled by Av=σu. Use any orthonormal basis of the right null plane for R; a normal-equation or orthogonal-projection construction is as valid as Gram–Schmidt. The full factors, reduced factors and weighted outer products can share already given vectors. For C one may choose any orthonormal left basis of the prescribed plane and any right orthonormal basis, including swapped or sign-adjusted columns when the pairing is preserved. The nonzero modes prove rank two and a one-dimensional left kernel; the normalized normal and its negative are the only allowable completions.",
+          "alternativeCriteria": [
+            "sv-u",
+            "sv-factor",
+            "sv-stretch",
+            "sv-symmetric",
+            "sv-build",
+            "fs-rank-one",
+            "fs-complete",
+            "fs-shapes",
+            "fs-build",
+            "fs-free"
+          ],
+          "minorError": "Propagate a small normalization or entry error once with at most 0.5 total deduction across the paper if the construction is evident. A paired sign change on a positive mode or an arbitrary orthonormal nullspace completion is exactly valid.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:4dec451b79e8ccfeee1a2d5ad6e29db23c2045e7e6808f50916b1aab142167fd",
+      "readings": {
+        "readerA": {
+          "file": "u13-review-a.md",
+          "sha256": "sha256:54f091e301fa2f300b566f5af5f65ab83f7e0cde451b66f840f1f538b2da9c58"
+        },
+        "readerB": {
+          "file": "u13-review-b.md",
+          "sha256": "sha256:adfe02e189f5c11a967426580ae4005e768e9169d35cea272337600bdc5121d0"
+        },
+        "synthesis": {
+          "file": "u13-synthesis.md",
+          "sha256": "sha256:103f798d3fdae61dfccdce7d288b02bc13e54d0509c0c509bfcc3f7669cb5a16"
+        },
+        "visuals": {
+          "file": "u13-visuals.md",
+          "sha256": "sha256:5f044573eb8fc63783e002e9c233e48e87673046583369933648ec71bc0b5db1"
+        },
+        "profiles": {
+          "file": "u13.jsonl",
+          "sha256": "sha256:a5cc7480a299f5ec722d8a205f9a66e6563408846f3dd81c8c0715638c202e5a"
+        }
+      },
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "u13-feedback.json",
+          "sha256": "sha256:e4c3eb14164f6829aba0a5f81a579a1140efe89b142443a40481d658cb6eca3e"
+        },
+        "review": {
+          "file": "u13-feedback-review.json",
+          "sha256": "sha256:a1c132ba1d9fb261c5447324b4b49dc1150beeda22614fe2c509c2e76391d9ab"
+        }
+      }
     }
   ]
 }
