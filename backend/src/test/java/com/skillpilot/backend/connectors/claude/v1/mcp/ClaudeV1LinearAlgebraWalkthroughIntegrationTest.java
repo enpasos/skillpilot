@@ -410,6 +410,29 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 partialCredits = Map.of("nullspace-proof", 0.25);
                 expected = 9.5;
             }
+            case "linear-algebra-u5-closing-task-special-solutions" -> {
+                // Gives the reverse example but omits the forward reduction and free-column calculation.
+                missing = Set.of("reduced-divide", "reduced-r", "reduced-nullspace");
+                expected = 11.25;
+            }
+            case "linear-algebra-u5-closing-task-complete-solution" -> {
+                // Tests a supplied right-hand side without deriving a condition for arbitrary b.
+                missing = Set.of("complete-condition");
+                partialCredits = Map.of("complete-condition", 0.25);
+                expected = 10.75;
+            }
+            case "linear-algebra-u6-closing-task-independence" -> {
+                // Gives a valid independent original pair and asserts that it spans the column space.
+                missing = Set.of("colbasis-spanning");
+                partialCredits = Map.of("colbasis-spanning", 0.5);
+                expected = 16.5;
+            }
+            case "linear-algebra-u6-closing-task-four-subspaces" -> {
+                // Deduces the necessary condition from the left kernel and omits the converse.
+                missing = Set.of("left-condition");
+                partialCredits = Map.of("left-condition", 1.25);
+                expected = 16.75;
+            }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
                 // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
                 missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");

@@ -7,7 +7,7 @@ import { startViteTestServer } from './viteTestServer'
 import type { GoalBookOriginalSourcesPayload } from '../src/utils/goalBookOriginalSources'
 import { parseGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
 import { buildGoalBookUnitChaptersModel } from './goalBookModel'
-import { UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureInput } from './testGoalBookUnitChaptersModel'
+import { addFormulaMaterialTitles, UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureInput } from './testGoalBookUnitChaptersModel'
 
 const FIRST_GOAL_ID = '11111111-1111-4111-8111-111111111111'
 const SECOND_GOAL_ID = '22222222-2222-4222-8222-222222222222'
@@ -355,6 +355,7 @@ const COURSE_SOLUTION = 'The secret solution: x = 7.'
 const courseInput = unitChaptersFixtureInput()
 const courseLandscape = courseInput.landscape as { landscapeId: string; title: string; programUnits: Array<Record<string, unknown>>;
   goals: Array<Record<string, unknown>> }
+addFormulaMaterialTitles(courseLandscape.goals)
 courseLandscape.landscapeId = COURSE_LANDSCAPE_ID
 courseLandscape.title = 'Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)'
 courseLandscape.programUnits.find(({ id }) => id === 'u1')!.labelEn = 'Solving $A\\mathbf{x} = \\mathbf{0}$'
@@ -1392,7 +1393,10 @@ try {
   await coursePage.getByTestId('goal-book-description').locator('ol > li').nth(1).waitFor()
   assert(await coursePage.getByTestId('goal-book-description').locator('.katex-display').count() === 1,
     'a displayed formula of a course goal is rendered by KaTeX')
-  await coursePage.getByTestId('goal-book-linked-material').getByText('Lecture 1 · lecture page').waitFor()
+  const lectureLink = coursePage.getByTestId('goal-book-linked-material').locator('a[href="https://ocw.mit.edu/lecture-1/"]')
+  await lectureLink.locator('.katex').waitFor()
+  assert((await lectureLink.innerText()).includes('& comparing <rows> for $5') && await lectureLink.locator('rows').count() === 0,
+    'a source link typesets its formula and keeps surrounding punctuation, markup-like text and a lone dollar literal')
   await coursePage.getByTestId('goal-book-linked-material').getByRole('heading', { name: 'Vorlesungsabschnitte (englisch)', exact: true }).waitFor()
   assert((await page.getByTestId('goal-book-license-linked-material').innerText()).includes('MIT OpenCourseWare (CC BY-NC-SA 4.0)'),
     'the licence notice names the linked material and its own licence')
@@ -1406,7 +1410,10 @@ try {
   await introduction.getByTestId('goal-book-chapter-promise').getByText('Combine.').waitFor()
   const review = page.getByTestId('goal-book-chapter-practice')
   await review.getByRole('heading', { name: 'Schlussrückblick' }).waitFor()
-  await review.getByRole('link', { name: 'Lecture 9 · Part review' }).waitFor()
+  const reviewLink = review.locator('a[href="https://ocw.mit.edu/lecture-9/"]')
+  await reviewLink.locator('.katex').waitFor()
+  assert((await reviewLink.innerText()).includes('*Practice*') && (await reviewLink.innerText()).includes('<review>'),
+    'the chapter material link preserves literal prose around its formula')
   assert(!/exam-key|exam_answers|ocw\.mit\.edu\/key\//u.test(await page.content()), 'no solution link reaches the web view')
   await page.goto(`${fixtureUrl}?book=${COURSE_BOOK_ID}#goal-task`)
   const assessment = page.getByTestId('goal-book-assessment')
