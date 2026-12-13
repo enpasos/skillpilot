@@ -1001,9 +1001,9 @@ new form (the level of the linear algebra course).
   confirmed goals. A direct Product Owner request and a production incident
   take precedence. Only the Product Owner sets, changes or withdraws goals.
   A sprint has at most five measurable goals in at most seven days. The
-  opening sprint runs from 12 through 14 December 2026 at his request.
-  Resume the Monday-to-Sunday rhythm in Europe/Berlin with a short week
-  from 15 through 20 December. Record his decision with its date. Until then
+  Product Owner brought the end of the opening sprint forward to 13 December
+  2026 on that day after both goals were reached. The Monday-to-Sunday rhythm
+  in Europe/Berlin starts on 14 December. Record each decision with its date. Until then
   the goals are proposals. Retain dated withdrawals. Submit each new sprint
   in a small separate PR. On Sundays give him a review and a proposal for the
   next week in at most ten lines altogether. State briefly what improves for

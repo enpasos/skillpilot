@@ -56,6 +56,17 @@ class WeeklySprints(unittest.TestCase):
         path = Path(__file__).parent / "config/progress-dashboard-sprints.json"
         sprints(json.loads(path.read_text()), [], at(12))
 
+    def test_early_sunday_finish_keeps_monday_changes_out_of_the_review(self):
+        opening = dict(KICKOFF, end="2026-12-13")
+        log = [state(at(11), 0), state(at(13, 23), 10), state(at(14), 7)]
+        config = {"sprints": [opening, SPRINT]}
+        sunday = sprints(config, log, at(13, 23))
+        self.assertEqual((sunday["current"]["days"], sunday["current"]["reached"]), (2, 1))
+        self.assertEqual((sunday["proposal"]["start"], sunday["proposal"]["days"]), ("2026-12-14", 7))
+        monday = sprints(config, log, at(14))
+        self.assertEqual((monday["review"][0]["end"], monday["review"][0]["reached"]), ("2026-12-13", 1))
+        self.assertEqual((monday["current"]["day"], monday["current"]["reached"]), (1, 0))
+
     def test_owner_kickoff_bridges_sunday_once_then_resumes_weekly_cadence(self):
         log = [state(at(11, 23), 2), state(at(12), 3), state(at(14, 23), 7), state(at(15), 8)]
         for day in (12, 13, 14):
