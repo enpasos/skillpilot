@@ -1941,6 +1941,161 @@
           "sha256": "sha256:553a17f83d4574acc1c7270e8cf42502c97e949e42d736017e965c6ba85e9d85"
         }
       }
+    },
+    {
+      "unitId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "entryAndOutcome": "Part I comprises seven child units, U1 through U6b, and three integrating goals of its own. Its own paper assesses reconstruction from a complete affine fibre, solving through factors, and justifying matrix claims on new data. The graph and matrix-space performances belong to the separate U6b papers.",
+      "coreAndExtensions": "The offered part includes its seven child units as well as an opening, three integrating goals, a five-card deck and one part examination. The block transfer and the all-even-order construction are separately scored applications. Completion of the three integrating goals alone does not establish completion of all seven child units.",
+      "actions": [
+        {
+          "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+          "firstUse": {
+            "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "A candidate matrix must have exactly the stated kernel. Determine its dimension from a basis of independent directions, checking redundant parameters first.",
+            "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "Separate the particular solution sent to b from differences sent to zero. This supplies distinct constraints on the same columns."
+          },
+          "action": "Recover the action on the affine base point and on all independent kernel directions. Decide whether the given solution fibre fixes the matrix or still allows a family. Verify sufficiency on the full fibre."
+        },
+        {
+          "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+          "firstUse": {
+            "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "A triangular left factor lets the learner transform the right-hand side by forward substitution while retaining the right factor for the homogeneous and inhomogeneous solves.",
+            "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "The intermediate target must be in the image of the right factor. Find its particular solution and add the entire kernel.",
+            "2110ccc4-c980-5557-8ed4-ae8c058f107d": "In the block item the learner applies a lower block shear to the two block rows. The order and dimensions determine both diagonal blocks and the lower-right update."
+          },
+          "action": "Undo the invertible factor, solve the remaining rectangular system, obtain necessary and sufficient conditions on a general right-hand side, and use the same left operation on a block system."
+        },
+        {
+          "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+          "firstUse": {
+            "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Compare rank and nullity in their actual ambient spaces to decide whether image and kernel could coincide. Equality of dimensions is only a necessary condition."
+          },
+          "action": "Prove claims with the right quantifiers or produce a concrete counterexample, checking both the hypothesis and the failed conclusion. A parity claim calls for comparing actual image and kernel spaces."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+          "firstUse": {
+            "68515080-0b1c-5a80-9da0-45254a211c8c": "Find A and distinguish all admissible third columns of B. Verify a concrete second matrix against the entire fibre.",
+            "0203cfa6-afc4-5a18-9ca3-362f85c727c1": "Use the left factor to recover the intermediate target, establish general consistency on b and carry out the block operation.",
+            "dac07628-86fb-5280-8764-a414cc136b59": "For the matrix claims choose a proof or a specific checked counterexample. Compare the spaces themselves in the even-dimensional example."
+          },
+          "omissions": [
+            {
+              "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+              "performance": "Never uses the three given vectors to reconstruct and verify A.",
+              "withheldSteps": [
+                "rebuild-relations",
+                "rebuild-columns",
+                "rebuild-check"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+              "performance": "Offers candidate columns but no concrete B with verified right-hand side and exact solution line.",
+              "withheldSteps": [
+                "rebuild-choose"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "rebuild-choose": 0.5
+              }
+            },
+            {
+              "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+              "performance": "Omits the general intermediate vector and states only an unsupported consistency equation.",
+              "withheldSteps": [
+                "factor-general",
+                "factor-condition"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "factor-condition": 0.25
+              }
+            },
+            {
+              "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+              "performance": "Offers two incomplete examples but never verifies both the premise and the failed conclusion for either.",
+              "withheldSteps": [
+                "judge-column",
+                "judge-four"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "judge-column": 0.75,
+                "judge-four": 0.75
+              }
+            },
+            {
+              "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+              "performance": "Omits both numerical counterexamples and the even-order generalization.",
+              "withheldSteps": [
+                "judge-column",
+                "judge-four",
+                "judge-even"
+              ],
+              "ceiling": 14.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+              "performance": "Omits the entire block elimination and the singular diagonal-block transfer.",
+              "withheldSteps": [
+                "factor-block",
+                "factor-block-special"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+              "performance": "Omits the all-even-order construction after giving a verified concrete example.",
+              "withheldSteps": [
+                "judge-even"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "A common rank argument may prove completeness for both of the learner’s reconstructed matrices. For the factor task, invertible left operations, forward substitution or an equivalent image constraint earn method credit. A checked 1-by-1 example can separate equal column spaces from equal solution sets. An explicit action on coordinate pairs specifies a four-dimensional matrix as fully as writing its entries.",
+          "alternativeCriteria": [
+            "rebuild-choose",
+            "factor-condition",
+            "judge-column",
+            "judge-four"
+          ],
+          "minorError": "Propagate a small arithmetic slip through the later matrix or condition and deduct once when the reasoning remains sound. Equality of dimensions alone cannot certify equality of two spaces.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:2897dbea67e112da3c94be30c133fa54d59bdb8bda6d1c066d867a7261a04f48",
+      "readings": {
+        "readerA": {
+          "file": "part-1-review-a.md",
+          "sha256": "sha256:6353b853078edec99bdd8e121db0dd2d02b0b0945d16cc30d0f7c42928590136"
+        },
+        "readerB": {
+          "file": "part-1-review-b.md",
+          "sha256": "sha256:8c079acb2862d0b8ed3d99a9f0eddfd1b16747ac334b709f1e8bba58b19edc2e"
+        },
+        "synthesis": {
+          "file": "part-1-synthesis.md",
+          "sha256": "sha256:dcc7aac2ccba966873547a1f75321ba6afc0b93c54539e0f97127ebcd5bf4094"
+        },
+        "visuals": {
+          "file": "part-1-visuals.md",
+          "sha256": "sha256:468209b2afccf41bde630449c53354150447ac45b4bf612b3853f6aa15d60b60"
+        },
+        "profiles": {
+          "file": "part-1.jsonl",
+          "sha256": "sha256:25fbaab26b8d96a12d9667c11c0c757f37bb523cd98ac611876d06dca95099d9"
+        }
+      }
     }
   ]
 }
