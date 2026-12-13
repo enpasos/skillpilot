@@ -42,6 +42,7 @@ const model = unitChaptersFixtureModel((landscape) => {
   const goal = landscape.goals.find(({ id }) => id === 'a-2')!
   goal.description = LONG_TEXT
   const exam = landscape.goals.find(({ id }) => id === 'exam')!
+  ;(exam.requires as string[]).push('task')
   ;(exam.examData as Record<string, unknown>).taskContent = NESTED_TASK
   // A text link to a passage the book prints counts in the notice.
   const first = landscape.goals.find(({ id }) => id === 'a-1')!
@@ -195,6 +196,13 @@ const checkNestedHeadings = async (executablePath: string) => {
   const browser = await launchGoalBookBrowser({ chromiumExecutablePath: executablePath })
   try {
     const page = await browser.newPage()
+    await page.setContent(html)
+    const prerequisiteTask = page.locator('.flow[data-id="task"] .relations section')
+      .filter({ has: page.getByText('Directly required by', { exact: true }) })
+    assert.equal(await prerequisiteTask.locator('a[href="#goal-exam"]').count(), 1, 'a real dependant on an assessment remains navigable')
+    const terminalExam = page.locator('.flow[data-id="exam"]')
+    assert.equal(await terminalExam.locator('.relations a[href="#goal-task"]').count(), 1, 'the terminal assessment still links to its prerequisite')
+    assert.equal(await terminalExam.getByText('Directly required by', { exact: true }).count(), 0, 'an empty reverse list generates no terminal print section')
     const heading = '<p class="keep-with-next">Covered goals</p>'
     const list = '<ul><li><a>First goal</a></li><li><a>Second goal</a></li></ul>'
     const nested = (children: string) => `<section class="split-children">${children}</section>`
@@ -254,6 +262,8 @@ const runChromiumChecks = async (required: boolean, renderPdf: boolean) => {
     assert.ok(exam.physicalPageCount >= 2, 'the nested list breaks the exam onto a second page')
     const examText = (await import('node:child_process').then(({ execFileSync }) => execFileSync('pdftotext', ['-f', String(exam.firstPhysicalPage),
       '-l', String(exam.firstPhysicalPage + exam.physicalPageCount - 1), join(directory, 'book.pdf'), '-'], { encoding: 'utf8' }))).replace(/\s+/gu, ' ')
+    assert.doesNotMatch(examText, /Directly required by/u, 'a terminal exam has no empty reverse-reference section in the printed PDF')
+    assert.match(examText, /Direct prerequisites/u, 'the printed exam still shows its prerequisite navigation')
     assert.equal(examText.split('Submit both answers, the value and its check:').length - 1, 1, 'the parent line of a split list item survives exactly once')
     for (const words of ['Answer in order.', 'Last nested words.', 'Name the pivot columns.', 'State the rank.']) {
       assert.ok(examText.includes(words), `the split task keeps "${words}"`)

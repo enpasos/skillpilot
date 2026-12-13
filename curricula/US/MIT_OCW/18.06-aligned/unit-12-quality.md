@@ -1,5 +1,8 @@
 # U12 quality card · Symmetric and positive definite matrices
 
+In the revised symmetric-matrix paper the two pivot lists and a justified count in the requested interval determine whether the inertia calculation passes. The second paper uses a direct and an inverse ellipse calculation. With the whole forward calculation missing, the previous 17/20 has become 15.25/20. Learners can recover the eigendirections by recognizing a rank-one term and a scalar multiple of the identity. Both directions must be matched to the correct semiaxis lengths. [Reviewed omissions and alternatives](reviews/understanding/u12-review-b.md)
+
+
 > Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
 
 | Question | State on 30 November 2026 |

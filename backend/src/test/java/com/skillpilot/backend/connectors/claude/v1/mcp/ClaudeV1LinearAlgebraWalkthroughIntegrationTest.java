@@ -568,6 +568,67 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 9.75;
                 }
             }
+            case "linear-algebra-u12-closing-task-symmetric" -> {
+                if (autoPilot) {
+                    // There is no complete concrete orthonormal basis with its associated two projectors.
+                    missing = Set.of("spec-pieces");
+                    partialCredits = Map.of("spec-pieces", 0.5);
+                    expected = 11.75;
+                } else {
+                    // One threshold or a bare interval result lacks the data-based comparison of both inertias.
+                    missing = Set.of("piv-between");
+                    partialCredits = Map.of("piv-between", 0.25);
+                    expected = 11.75;
+                }
+            }
+            case "linear-algebra-u12-closing-task-positive-definite" -> {
+                if (autoPilot) {
+                    // Two semidefinite terms are stated but the intersection of the actual two kernels is never proved trivial.
+                    missing = Set.of("build-two");
+                    partialCredits = Map.of("build-two", 0.25);
+                    expected = 16.75;
+                } else {
+                    // The forward numerical geometry is entirely blank; the reverse ellipse and general answers are correct.
+                    missing = Set.of("ell-axes", "ell-ends", "ell-scale");
+                    expected = 15.25;
+                }
+            }
+            case "linear-algebra-u13-closing-task-similar" -> {
+                if (autoPilot) {
+                    // Partial setup for P and R, without a justified invertible change of basis.
+                    missing = Set.of("sim-connect", "sim-check");
+                    partialCredits = Map.of("sim-connect", 0.25, "sim-check", 0.25);
+                    expected = 11.75;
+                } else {
+                    // The G-to-Jordan computation and its two-column product check are blank.
+                    missing = Set.of("jor-chain", "jor-check");
+                    expected = 11.25;
+                }
+            }
+            case "linear-algebra-u13-closing-task-svd" -> {
+                if (autoPilot) {
+                    // The positive direction and shapes do not constitute a full numerical SVD of R.
+                    missing = Set.of("fs-shapes");
+                    partialCredits = Map.of("fs-shapes", 0.25);
+                    expected = 11.75;
+                } else {
+                    // All work on A, S, G and R is right; the reverse rank-two C problem is blank.
+                    missing = Set.of("fs-build", "fs-free");
+                    expected = 11;
+                }
+            }
+            case "linear-algebra-part-2-exam" -> {
+                if (autoPilot) {
+                    // The initial values and qualitative growth are right, but the corner-dependent weights are missing.
+                    missing = Set.of("rec-corner-split");
+                    partialCredits = Map.of("rec-corner-split", 0.25);
+                    expected = 16.75;
+                } else {
+                    // The plane and its Gram area are solved; the entire three-dimensional paragraph is blank.
+                    missing = Set.of("vol-height", "vol-qr");
+                    expected = 16;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.

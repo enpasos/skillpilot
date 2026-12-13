@@ -122,8 +122,8 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   // 38 connections link sibling units, 19 link a unit to its part's own goals and 39 cross part boundaries.
   // U6 draws on special solutions, invertibility, reduced form and complete solutions at their first use.
   // Part I uses complete solutions when reconstructing a matrix. U6b uses the four dimensions for loop currents.
-  assert.deepEqual([needing.length, needed.length, crossEdges], [68, 55, 96],
-    `linear algebra (${leaves.length} goals): 68 with prerequisites from other units, 55 needed in other units, 96 connections between units`)
+  assert.deepEqual([needing.length, needed.length, crossEdges], [67, 54, 96],
+    `linear algebra (${leaves.length} goals): 67 with prerequisites from other units, 54 needed in other units, 96 connections between units`)
   // The Part II projection and the Part III long-term comparison each use four external prerequisites.
   assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [4, 5],
     'no side of a rail in the course needs bundling')
@@ -153,4 +153,4 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 }
 
 console.log('Learner map outside connections passed: nested unit paths, backward mark, not-on-map goals, '
-  + 'bundling above six, reverse index once per fixture, linear algebra 68/55/96 and exact authored connections.')
+  + 'bundling above six, reverse index once per fixture, linear algebra 67/54/96 and exact authored connections.')

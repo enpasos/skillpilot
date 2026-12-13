@@ -14,6 +14,12 @@ The U10 trace card counts roots with algebraic multiplicity. The diagonalization
 
 The U11 Markov prompt distinguishes the normalized stationary distribution from the stationary expected counts for a given total. Its identity and both origins are preserved. The seven U11 cards retain their previous verified results and schedules. The two Part III stability cards still require the discrete matrix-power calculation at its first independent use. [U11 recall and prerequisites](../understanding/u11-review-a.md)
 
+The U12 spectral prompt now specifies an orthonormal eigenbasis. The quadratic-form card names the nonzero leading coefficient needed for its square completion. The six old IDs keep their scheduling and verified recall state. [U12 recall and stored progress](../understanding/u12-review-a.md)
+
+U13 retains six German/English cards. Two recall the invertible coordinate change and transport of directions, two connect block structure to an actual Jordan chain, one checks how positive singular directions are paired and one identifies the four subspaces and the reduced rank-one expansion. The two revised papers exercise those computations. In Part III the two cards on spectral bounds and coincident bases still belong to the comparison goal. Its shifted-matrix calculation now draws directly on the earlier eigenvalue-shift lesson. The reviewed origins and release conditions for all eight cards carry over. [U13 assessment and learning review](../understanding/u13-synthesis.md)
+
+Part II retains six cards on its three integrating goals. The height card now distinguishes positive Gram–Schmidt normalization from an arbitrary QR sign choice. The replay retained all six schedules and verified results. [Part II retrieval and group entry](../understanding/part-2-review-a.md)
+
 ## What changes during learning
 
 | Unit | Newly recalled decision | Where it is needed again |
