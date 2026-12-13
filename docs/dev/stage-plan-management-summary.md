@@ -19,6 +19,12 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 13. Dezember 2026, 10:13 MEZ – Was verrät die Richtung einer Änderung?
+
+Der erste Sprint endet am 13. Dezember mit zwei erreichten Zielen. Der [bestätigte Folgesprint](https://github.com/enpasos/skillpilot/pull/477) läuft vom 13. bis 20. Dezember. Sobald alle Ziele auf `main` belegt sind, kann jeder bestätigte Folgesprint sofort beginnen.
+
+**0 von 2 auf main.** Nach einer Umkehr soll ein Schüler erklären können, warum der Wagen weiter gefahren ist, als sein Endort vermuten lässt. Bei der Zisterne soll er begründen, warum es für die Kapazität auf den höchsten Füllstand ankommt. Wir prüfen Lernweg und Bewertung in Hessen, Bayern und Berlin. Wer mit der Endmenge allein besteht, hat eine Lücke in der Bewertung aufgedeckt. Die [Sprintanzeige](http://127.0.0.1:8770/#sprint) zählt nur aktuelle Nachweise auf `main`. Beide Aufgaben sind in Arbeit. Eine Erprobung mit Lernenden steht aus.
+
 ## 13. Dezember 2026, 09:58 MEZ – Welche Lernwege sind durchgängig geprüft?
 
 Der [Fortschritt auf main](http://127.0.0.1:8770/) zeigt die beiden erreichten Ziele des ersten Sprints. Für die 89 Mathematik- und 85 Physikeinheiten gibt es bisher keinen vollständigen Nachweis. Die Liste der Abiturleistungen ist offen. Einen Termin schätzen wir erst aus abgeschlossenen Einheiten.

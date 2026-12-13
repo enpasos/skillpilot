@@ -22,6 +22,8 @@ def validate(config):
     """Only dated decisions and targets can be entered. A result always comes from the history."""
     result = []
     for row in config["sprints"]:
+        if {"since", "until", "plannedStart"} & row.keys():
+            raise ValueError("Der tatsächliche Sprintwechsel wird aus den Messungen ermittelt.")
         start, end = date.fromisoformat(row["start"]), date.fromisoformat(row["end"])
         confirmed = date.fromisoformat(row["confirmed"]) if row.get("confirmed") else None
         kickoff = not result and (start, end) == KICKOFF
@@ -37,6 +39,8 @@ def validate(config):
             raise ValueError("Die Entscheidung muss als Text vorliegen.")
         if not 1 <= len(row["goals"]) <= 5:
             raise ValueError("Ein Sprint braucht ein bis fünf Ziele.")
+        # A successor may already run on the day it was confirmed.
+        earliest = min(start, confirmed) if result and confirmed else start
         for goal in row["goals"]:
             if not isinstance(goal.get("acceptance"), str) or not goal["acceptance"].strip():
                 raise ValueError("Jedes Ziel braucht ein Abnahmekriterium.")
@@ -48,7 +52,7 @@ def validate(config):
             value = goal.get("target")
             if value != "alle" and not (type(value) is int and value > 0):
                 raise ValueError("Zielwert muss eine positive ganze Zahl oder „alle“ sein.")
-            if goal.get("withdrawn") and not start <= date.fromisoformat(goal["withdrawn"]) <= end:
+            if goal.get("withdrawn") and not earliest <= date.fromisoformat(goal["withdrawn"]) <= end:
                 raise ValueError("Das Datum der Streichung muss im Sprint liegen.")
         result.append(dict(row, start=start, end=end, confirmed=confirmed))
     return result
@@ -265,24 +269,61 @@ def snapshot(history, before):
     return next((item["root"] for item in reversed(history) if item["time"] < before), None)
 
 
+def start_after_completion(specs, history, today):
+    """Keep the plan. A confirmed successor can use the first successful main snapshot as its baseline."""
+    for current, following in zip(specs, specs[1:]):
+        if current["start"] > today or not all(s["confirmed"] and s["confirmed"] <= today for s in (current, following)):
+            continue
+        start = max(current.get("since", midnight(current["start"])), midnight(current["confirmed"]))
+        end = midnight(current["end"] + DAY)
+        # The baseline can already meet the goals. A dated withdrawal can also
+        # complete a sprint without a new commit. Include each Git second just once.
+        checkpoints = {(start, start): snapshot(history, start)}
+        for goal in current["goals"]:
+            if goal.get("withdrawn"):
+                withdrawn = date.fromisoformat(goal["withdrawn"])
+                if withdrawn <= today and midnight(withdrawn) >= start:
+                    when = midnight(withdrawn)
+                    checkpoints[when, when] = snapshot(history, when)
+        for point in history:
+            when = point["time"]
+            if start <= when < end:
+                checkpoints[when, when + 1] = point["root"]
+        for (when, stop), root in sorted(checkpoints.items()):
+            day = datetime.fromtimestamp(when, BERLIN).date()
+            active = [g for g in current["goals"] if not g.get("withdrawn") or date.fromisoformat(g["withdrawn"]) > day]
+            if not active or not all(remaining(selected(root, g), g["target"]) == 0 for g in active):
+                continue
+            since = max(stop, midnight(following["confirmed"]))
+            if since < midnight(following["start"]):
+                current.update(until=stop, end=day)
+                following.update(plannedStart=following["start"].isoformat(), since=since,
+                                 start=datetime.fromtimestamp(since, BERLIN).date())
+            break
+
+
 def sprint_report(spec, history, now, review=False):
     today = datetime.fromtimestamp(now, BERLIN).date()
     first, last = spec["start"], spec["end"]
-    start, stop = midnight(first), midnight(last + DAY)
+    start = spec.get("since", midnight(first))
+    stop = spec.get("until", midnight(last + DAY))
+    closed = "until" in spec or today > last
     baseline = snapshot(history, start)
     latest = snapshot(history, stop)
     days = (last-first).days + 1
     day = min(days, max(0, (today-first).days + 1))
-    elapsed = min(1, max(0, (now-start)/(stop-start)))
+    elapsed = 1 if closed else min(1, max(0, (now-start)/(stop-start)))
     confirmed = spec["confirmed"] if spec["confirmed"] and spec["confirmed"] <= today else None
     prior_week = next((h["root"] for h in reversed(history) if h["time"] <= now - 7 * 86400), None)
-    goals = [measure(g, baseline, latest, prior_week, day, days, today, today > last, confirmed, elapsed)
+    goals = [measure(g, baseline, latest, prior_week, day, days, min(today, last), closed, confirmed, elapsed)
              for g in spec["goals"]]
     active = [g for g in goals if not g["withdrawn"]]
-    result = {"start": first.isoformat(), "end": last.isoformat(), "closed": last < today,
+    result = {"start": first.isoformat(), "end": last.isoformat(), "closed": closed,
               "days": days, "day": day, "confirmed": confirmed.isoformat() if confirmed else None,
               "contribution": spec.get("contribution"),
               "reached": sum(g["status"] == "erreicht" for g in active), "total": len(active), "goals": goals}
+    if "plannedStart" in spec:
+        result["plannedStart"] = spec["plannedStart"]
     if "decision" in spec:
         result["decision"] = spec["decision"]
     if review:
@@ -410,10 +451,11 @@ def sprints(config, history, now):
         start = first - 7 * weeks * DAY
         if start <= today:
             reviews.append({"start": start, "end": start + 6 * DAY, "goals": [], "confirmed": None})
+    start_after_completion(specs, history, today)
     current = proposal = None
     for spec in specs:
         approved = spec["confirmed"] and spec["confirmed"] <= today
-        if spec["end"] < today:
+        if "until" in spec or spec["end"] < today:
             if approved:
                 reviews.append(spec)
         elif approved and spec["start"] <= today:
@@ -425,11 +467,11 @@ def sprints(config, history, now):
     if root and (not proposal or (not current and not proposal["confirmed"])):
         previous = current or next((item for item in reversed(reviews) if item["confirmed"]), None)
         before = previous["goals"] if previous else []
-        cutoff = snapshot(history, midnight(previous["end"] + DAY)) if previous else None
+        cutoff = snapshot(history, previous.get("until", midnight(previous["end"] + DAY))) if previous else None
         carried = carry_over(before, cutoff, root, current is not None)
         if proposal and previous:
             proposal = prioritize(proposal, before, carried, root)
-        elif not proposal:
+        elif not proposal and not (current and current.get("plannedStart", "") > today.isoformat()):
             start = monday + 7 * DAY if current or today.weekday() > 0 else monday
             if (previous and (previous["start"], previous["end"]) == KICKOFF
                     and today <= date(2026, 12, 20)):
@@ -459,7 +501,10 @@ def sunday_report(schedule, learning_goals=None):
     def difference(value):
         return "nicht messbar" if value is None else f"{value:+.2f}".replace(".", ",") + " Prozentpunkte"
 
-    week = schedule["current"] or next(iter(schedule["review"]), None)
+    active = schedule["current"]
+    previous = next(iter(schedule["review"]), None)
+    transition = active and active.get("plannedStart") and active["day"] == 1 and previous
+    week = previous if transition else active or previous
     lines = []
     if week:
         plural = "Ziel" if week["total"] == 1 else "Zielen"
@@ -496,7 +541,7 @@ def sunday_report(schedule, learning_goals=None):
             lines.append(label + " · " + " · ".join(pending))
     else:
         lines.append("Rückblick · Noch keine gemessene Woche.")
-    proposal = schedule["proposal"]
+    proposal = active if transition else schedule["proposal"]
     if proposal:
         label = "Bestätigter Sprint" if proposal["confirmed"] else "Vorschlag, noch nicht bestätigt"
         lines.append(f"{label} · {period(proposal)} · {proposal['contribution']}")

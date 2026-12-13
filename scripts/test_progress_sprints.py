@@ -67,6 +67,66 @@ class WeeklySprints(unittest.TestCase):
         path = Path(__file__).parent / "config/progress-dashboard-sprints.json"
         sprints(json.loads(path.read_text()), [], at(12))
 
+    def test_confirmed_successor_starts_at_success_and_freezes_the_same_day_review(self):
+        opening = dict(KICKOFF, end="2026-12-13", goals=[dict(GOAL, target=5)])
+        log = [state(at(11), 0), state(at(13, 8), 5), state(at(13, 10), 3), state(at(14), 7)]
+        config = {"sprints": [opening, SPRINT]}
+        self.assertEqual(sprints(config, log, at(13, 7))["current"]["start"], "2026-12-12")
+        sunday = sprints(config, log, at(13, 11))
+        done, active = sunday["review"][0], sunday["current"]
+        self.assertTrue(done["closed"])
+        self.assertEqual((done["end"], done["reached"], done["goals"][0]["current"]), ("2026-12-13", 1, 5))
+        self.assertEqual((active["start"], active["plannedStart"], active["end"]),
+                         ("2026-12-13", "2026-12-14", "2026-12-20"))
+        self.assertEqual((active["goals"][0]["start"], active["goals"][0]["current"]), (5, 3))
+        self.assertEqual((len(done["deliveries"]), len(active["deliveries"])), (1, 1))
+        self.assertIsNone(sunday["proposal"])
+        text = sunday_report(sunday)
+        self.assertIn("12. bis 13. Dezember 2026 · 1 von 1 Ziel erreicht", text)
+        self.assertIn("Bestätigter Sprint · 13. bis 20. Dezember 2026", text)
+        self.assertNotIn("Bestätigter Sprint · 13. bis 20.", sunday_report(sprints(config, log, at(20))))
+        monday = sprints(config, log, at(14))
+        self.assertEqual(monday["review"][0]["goals"][0]["current"], 5)
+        self.assertEqual((monday["current"]["day"], monday["current"]["reached"]), (2, 0))
+
+    def test_early_start_requires_real_evidence_and_the_owners_confirmation(self):
+        first = dict(SPRINT, confirmed="2026-12-14")
+        second = dict(SPRINT, start="2026-12-21", end="2026-12-27", confirmed="2026-12-16")
+        log = [state(at(15), 10)]
+        def active(left, right, day):
+            return sprints({"sprints": [left, right]}, log, at(day))["current"]["start"]
+        self.assertEqual(active(first, second, 15), "2026-12-14")
+        self.assertEqual(active(first, second, 16), "2026-12-16")
+        self.assertEqual(active(first, dict(second, confirmed=None), 16), "2026-12-14")
+        for goals in ([GOAL, dict(GOAL, kind="missing")], [dict(GOAL, withdrawn="2026-12-15")]):
+            self.assertEqual(active(dict(first, goals=goals), second, 16), "2026-12-14")
+
+    def test_owner_can_withdraw_on_the_actual_first_day_of_an_early_sprint(self):
+        first = dict(KICKOFF, end="2026-12-13")
+        second = dict(SPRINT, goals=[GOAL, dict(GOAL, kind="missing", withdrawn="2026-12-13")])
+        log = [state(at(13, 8), 10)]
+        report = sprints({"sprints": [first, second]}, log, at(13, 9))["current"]
+        self.assertEqual((report["start"], report["total"]), ("2026-12-13", 1))
+        self.assertEqual(report["goals"][1]["withdrawn"], "2026-12-13")
+        with self.assertRaises(ValueError):
+            sprints({"sprints": [first, dict(second, confirmed="2026-12-14")]}, log, at(14))
+
+    def test_completed_start_and_withdrawal_need_no_new_commit(self):
+        second = dict(SPRINT, start="2026-12-21", end="2026-12-27", confirmed="2026-12-14")
+        log = [state(at(13), 10)]
+        third = dict(SPRINT, start="2026-12-28", end="2026-12-31", confirmed="2026-12-14")
+        result = sprints({"sprints": [SPRINT, second, third]}, log, at(14, 8))
+        self.assertEqual(result["current"]["plannedStart"], "2026-12-28")
+        self.assertEqual([item["reached"] for item in result["review"][:2]], [1, 1])
+        removed = dict(GOAL, kind="missing", withdrawn="2026-12-16")
+        first = dict(SPRINT, goals=[dict(GOAL, withdrawn="2026-12-18"), removed])
+        config = {"sprints": [first, second]}
+        self.assertNotIn("plannedStart", sprints(config, log, at(15))["current"])
+        result = sprints(config, log, at(19))
+        self.assertEqual(result["current"]["start"], "2026-12-16")
+        self.assertEqual((result["review"][0]["total"], result["review"][0]["reached"]), (1, 1))
+        self.assertIsNone(result["review"][0]["goals"][0]["withdrawn"])
+
     def test_owner_kickoff_bridges_sunday_once_then_resumes_weekly_cadence(self):
         log = [state(at(11, 23), 2), state(at(12), 3), state(at(14, 23), 7), state(at(15), 8)]
         for day in (12, 13, 14):
