@@ -518,6 +518,31 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 13;
                 }
             }
+            case "linear-algebra-u10-closing-task-eigenvalues" -> {
+                if (autoPilot) {
+                    // Only the shared-direction argument is given; two equal-input spectra with distinct sums are never verified.
+                    missing = Set.of("shift-reason");
+                    partialCredits = Map.of("shift-reason", 0.25);
+                    expected = 16.75;
+                } else {
+                    // The characteristic equation is found, but no nonzero direction in a shifted nullspace is substantiated.
+                    missing = Set.of("char-poly", "char-vectors");
+                    partialCredits = Map.of("char-poly", 0.25);
+                    expected = 16.75;
+                }
+            }
+            case "linear-algebra-u10-closing-task-diagonalization" -> {
+                if (autoPilot) {
+                    // A recurrence term or setup alone never connects the two initial modes to the general solution.
+                    missing = Set.of("de-formula");
+                    partialCredits = Map.of("de-formula", 0.25);
+                    expected = 16.75;
+                } else {
+                    // Gives the eigenvalues and decay threshold but no general concrete power, fifth entry or boundary matrix.
+                    missing = Set.of("pow-formula", "pow-entry", "pow-steady");
+                    expected = 15.75;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
