@@ -267,4 +267,53 @@ class SrsCardRulesTest {
         assertThat(SrsCardSelection.tally(List.of(), Map.of(), release, NOW))
                 .isEqualTo(new SrsCardSelection.BoxTally(0, 0, false));
     }
+
+    @Test
+    void reviewedDeckBindingsUseCountedOriginsAndShareNeitherAnOfferNorCreditAcrossCourses() {
+        String physics = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
+        var mixed = card("physics_e_cov_020", "n1", "n2", "n3");
+        var area = card("physics_motion_signed_area", "area");
+        var slope = card("physics_e1_secant_tangent", "tangent");
+        var other = card("existing", "other");
+        var cards = List.of(mixed, area, slope, other);
+        var counted = Set.of("n1", "n2", "area");
+        var base = new SrsCardRelease(counted, Set.of("n1", "n2"));
+        var rotation = card("physics_e_cov_089", "rotation", "torque");
+        var onePhysicsGoal = SrsCardScope.forDeck(physics, Set.of("de-by-gym-seki-physics"), () -> Set.of("rotation"));
+        assertThat(SrsCardRelease.all().within(onePhysicsGoal).countsCard(rotation)).isFalse();
+        var both = SrsCardScope.forDeck(physics, Set.of("de-by-gym-seki-physics"), () -> Set.of("rotation", "torque"));
+        assertThat(SrsCardRelease.all().within(both).countsCard(rotation)).isTrue();
+        // Mastery survives a course change but a mere preparation is not a new obligation.
+        var prep = SrsCardScope.forDeck(physics, Set.of("de-by-gym-sekii-physics-gk"), Set::of);
+        assertThat(new SrsCardRelease(Set.of(), counted).within(prep)
+                .countedCards(List.of(area, card("physics_motion_velocity_triangle", "area")))).isEmpty();
+        var scoped = SrsCardScope.forDeck(physics,
+                Set.of("merged:de-by-gym-physics-lk+de-by-gym-physics-gk"), () -> counted);
+        var checked = base.within(scoped);
+        assertThat(checked.countedCards(cards)).containsExactly(area);
+        assertThat(checked.isReleased(area)).isFalse();
+        assertThat(new SrsCardRelease(counted, counted).within(scoped).isReleased(area)).isTrue();
+        assertThat(SrsCardRelease.all().within(scoped).countedCards(cards)).containsExactly(area);
+        assertThat(checked.excludingRemovedOrigins(Set.of("area")).countedCards(cards)).isEmpty();
+        assertThat(checked.excludingCourseLeftOrigins(Set.of("area"), Set.of()).countedCards(cards)).isEmpty();
+        var later = Set.of("area", "n1", "n2", "n3", "tangent");
+        var offer = SrsCardScope.forDeck(physics, Set.of("de-he-gym-physics-gk"), () -> later);
+        assertThat(new SrsCardRelease(later, later).within(offer).countedCards(cards)).containsExactlyElementsOf(cards);
+        assertThat(base.within(SrsCardScope.forDeck(physics, Set.of("de-be-gym-physics-gk"), () -> counted))
+                .countedCards(cards)).containsExactly(mixed, area, other);
+        assertThat(base.within(SrsCardScope.forDeck("unrelated", Set.of("de-by-gym-physics-gk"), Set::of))
+                .countedCards(cards)).isSameAs(cards);
+    }
+
+    @Test
+    void sharedAnalysisRemindersAcceptOneCountedOriginAndOtherDecksRetainTheirSelection() {
+        String analysis = "ca708087-71f8-5fae-91c5-b80721a4208f";
+        var origins = Set.of("gk");
+        var reviewed = SrsCardScope.forDeck(analysis, Set.of("de-by-gym-sekii-math-gk"), () -> origins);
+        var cards = List.of(card("math_analysis_c02", "gk", "lk"), card("math_analysis_c20", "outside"),
+                card("existing", "outside"));
+        assertThat(SrsCardRelease.all().within(reviewed).countedCards(cards)).containsExactly(cards.getFirst());
+        var earlier = SrsCardScope.forDeck(analysis, Set.of("de-hh-gym-seki-math"), () -> origins);
+        assertThat(SrsCardRelease.all().within(earlier).countedCards(cards)).containsExactly(cards.getFirst(), cards.getLast());
+    }
 }

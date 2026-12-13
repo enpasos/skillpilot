@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "physik-bewegung-20261213-v1-current",
+  "reviewedAt": "2026-12-13T06:32:07Z",
+  "reviewer": "Codex (GPT-6) · messung_abnahme",
+  "goals": [
+    {
+      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+      "reason": "Beide Aufgaben verlangen die Übersetzung von Ortsmessungen in Intervallmittel und den Abgleich gerichteter Flächen mit der Ortsänderung. Im zweiten Fall liegt die Umkehr innerhalb eines Intervalls. Der verschwindende Mittelwert belegt den Stillstand nicht. Die vorhandene Abbildung führt den Rechteckfall ein und wird in beiden Aufgaben durch eigenständige Konstruktionen ergänzt.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "intervals",
+            "essentialUnderstandingDe": "Der Ortsunterschied geteilt durch die verstrichene Zeit ergibt die mittlere Geschwindigkeit eines Intervalls. Ein Rechteck mit diesem Wert als Höhe und der Dauer als Breite hat die jeweilige Ortsänderung als vorzeichenbehaftete Fläche.",
+            "essentialUnderstandingEn": "The change in position divided by elapsed time gives the average velocity over an interval. A rectangle with this height and the duration as its width has a signed area equal to the displacement over that interval.",
+            "observablePerformanceDe": "Die lernende Person berechnet aus Zeit-Ort-Paaren mittlere Geschwindigkeiten mit Einheit und Vorzeichen, zeichnet jeden Wert über dem passenden Zeitintervall ein und erklärt, warum der genaue Verlauf dazwischen offenbleibt.",
+            "observablePerformanceEn": "The learner calculates signed average velocities with units from time and position readings, plots each value over its own interval and explains why the exact motion between readings remains undetermined."
+          },
+          {
+            "id": "area",
+            "essentialUnderstandingDe": "Eine Fläche zwischen Geschwindigkeitsgraph und Nulllinie zählt oberhalb positiv und unterhalb negativ. Ihre Einheit ist bei Sekunden und Metern pro Sekunde der Meter. Die Summe der Beiträge ergibt die Ortsänderung.",
+            "essentialUnderstandingEn": "An area between the velocity graph and the zero line counts positively above it and negatively below it. With seconds and metres per second the area is in metres. The contributions sum to the displacement.",
+            "observablePerformanceDe": "Die lernende Person zerlegt einen gegebenen Geschwindigkeitsverlauf an der Nulllinie in Rechtecke und Dreiecke, begründet deren Vorzeichen und ermittelt aus der Summe und dem Anfangsort den Endort.",
+            "observablePerformanceEn": "The learner splits a given velocity graph at the zero line into rectangles and triangles, explains their signs and uses their sum and the initial position to find the final position."
+          },
+          {
+            "id": "reversal",
+            "essentialUnderstandingDe": "Bei einem Richtungswechsel können einander Teilverschiebungen aufheben. Für die Strecke zählt jeder ohne Richtungswechsel zurückgelegte Abschnitt mit seinem Betrag.",
+            "essentialUnderstandingEn": "When the direction changes, displacements can cancel. Each leg travelled in one direction contributes its absolute displacement to the distance travelled.",
+            "observablePerformanceDe": "Die lernende Person bestimmt zu einem gegebenen Geschwindigkeitsverlauf die zurückgelegte Strecke und erklärt an der Umkehr, warum diese größer als der Betrag der Ortsänderung sein kann.",
+            "observablePerformanceEn": "For a given velocity graph the learner determines the distance travelled and uses the reversal to explain why it can exceed the magnitude of the displacement."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "intervals",
+            "area",
+            "reversal"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "representation",
+            "textDe": "Zu denselben Zeit-Ort-Daten einen Graphen der Intervallmittel und einen stückweise linearen Geschwindigkeitsverlauf vergleichen.",
+            "textEn": "Compare an interval-average graph and a piecewise linear velocity graph for the same position readings."
+          },
+          {
+            "id": "turn",
+            "textDe": "Die Umkehr von einer Intervallgrenze ins Innere eines Messintervalls verschieben. Prüfen, was ein Mittelwert von null aussagt.",
+            "textEn": "Move the reversal from a boundary into the interior of a measurement interval. Examine what an average velocity of zero tells us."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "same-displacements",
+            "taskDemandDe": "Ein Wagen fährt auf einer Geraden. Zu den Zeiten 0 s, 2 s und 5 s werden die Orte 1 m, 5 m und 2 m gemessen. Zeichne die mittleren Geschwindigkeiten über den Messintervallen. Eine zweite Aufzeichnung zeigt eine Geschwindigkeit, die von +4 m/s bei 0 s geradlinig auf 0 m/s bei 2 s fällt und dann geradlinig auf −2 m/s bei 5 s. Können beide Aufzeichnungen dieselbe Fahrt zeigen? Begründe das mit den Flächen. Bestimme Endort und Strecke für die zweite Aufzeichnung.",
+            "taskDemandEn": "A cart moves along a straight line. Its positions at 0 s, 2 s and 5 s are 1 m, 5 m and 2 m. Plot the average velocities over the measurement intervals. A second record shows velocity falling linearly from +4 m/s at 0 s to zero at 2 s and then linearly to −2 m/s at 5 s. Could both records describe the same journey? Justify your answer using areas. Find the final position and distance travelled for the second record.",
+            "expectedPerformanceDe": "Die Mittelwerte +2 und −1 m/s ergeben Rechtecke mit den Beiträgen +4 m und −3 m. Die Dreiecke der zweiten Aufzeichnung haben dieselben vorzeichenbehafteten Flächen. Die Aufzeichnungen sind vereinbar. Die Ortsmessungen allein legen den Verlauf nicht fest. Nach der Umkehr zählen für die Ortsänderung +4 m − 3 m = +1 m, für die Strecke 4 m + 3 m = 7 m. Der Endort liegt bei 1 m + 1 m = 2 m.",
+            "expectedPerformanceEn": "The averages +2 and −1 m/s give rectangles contributing +4 m and −3 m. The triangles in the second record have the same signed areas. The records are consistent. The position readings alone do not fix the motion between them. With the reversal, displacement is +4 m − 3 m = +1 m and distance is 4 m + 3 m = 7 m. The final position is 1 m + 1 m = 2 m.",
+            "understandingFocusDe": "Verschiedene Geschwindigkeitsverläufe mit gleicher Ortsänderung erkennen und den Endort von der Strecke unterscheiden.",
+            "understandingFocusEn": "Recognise different velocity graphs with equal displacements and distinguish final position from distance travelled."
+          },
+          {
+            "id": "hidden-turn",
+            "taskDemandDe": "Ein Schlitten fährt auf einer geraden Schiene. Ein Sensor meldet bei 0 s, 2 s und 6 s die Orte −2 m, −6 m und −6 m. Zeichne das Diagramm der Intervallmittel. Stand der Schlitten ab 2 s still? Prüfe dazu eine zweite Aufzeichnung. Bis 2 s beträgt die Geschwindigkeit −2 m/s, dann steigt sie geradlinig auf +2 m/s bei 6 s. Zeichne auch diesen Verlauf und prüfe ihn mit den Flächen. Bestimme Endort und Strecke für diesen Verlauf.",
+            "taskDemandEn": "A sled moves on a straight track. A sensor reports positions of −2 m, −6 m and −6 m at 0 s, 2 s and 6 s. Plot the interval averages. Was the sled stationary from 2 s onwards? Check a second record. Its velocity is −2 m/s until 2 s, then rises linearly to +2 m/s at 6 s. Plot this graph too and check it using areas. Find the final position and distance travelled for this motion.",
+            "expectedPerformanceDe": "Die Intervallmittel sind −2 und 0 m/s. In der zweiten Aufzeichnung trägt das Rechteck −4 m bei. Die Gerade schneidet die Nulllinie bei 4 s. Die Dreiecke liefern −2 m und +2 m. Der Endort ist −2 m − 4 m − 2 m + 2 m = −6 m. Die Strecke beträgt 4 m + 2 m + 2 m = 8 m. Die Positionen passen zu dieser Fahrt mit Umkehr. Der Mittelwert null ab 2 s beweist keinen Stillstand.",
+            "expectedPerformanceEn": "The interval averages are −2 and 0 m/s. In the second record the rectangle contributes −4 m. The line crosses zero at 4 s. The triangles contribute −2 m and +2 m. The final position is −2 m − 4 m − 2 m + 2 m = −6 m. The distance is 4 m + 2 m + 2 m = 8 m. The positions are consistent with this reversal. A zero average from 2 s onwards does not prove that the sled was stationary.",
+            "understandingFocusDe": "Gleiche Orte vor und nach einer Umkehr bedeuten, dass sich die gerichteten Flächen aufheben. Die Beträge der Flächen addieren sich für die Strecke.",
+            "understandingFocusEn": "Equal positions before and after a reversal mean that the signed areas cancel. Their magnitudes add to give the distance travelled."
+          }
+        ]
+      }
+    }
+  ]
+}

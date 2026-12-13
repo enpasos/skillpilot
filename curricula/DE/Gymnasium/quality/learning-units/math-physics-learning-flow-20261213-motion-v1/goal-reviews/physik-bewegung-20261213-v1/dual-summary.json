@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:b752d861f71054802a0352c9a4d95ecc482ee20d3de731ccab715c467e05ea8b",
+  "reviewInputFingerprint": "sha256:0db5c746495e8959a50de47253527b210d4c420beffbebb13683e64d803c7651",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physik-bewegung-20261213-v1-a",
+      "roundId": "physik-bewegung-20261213-v1-first-pass-a",
+      "independenceGroupId": "physik-bewegung-20261213-v1-independent-a",
+      "runIds": [
+        "physik-bewegung-20261213-v1-first-pass-a.run-001"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physik-bewegung-20261213-v1-b",
+      "roundId": "physik-bewegung-20261213-v1-first-pass-b",
+      "independenceGroupId": "physik-bewegung-20261213-v1-independent-b",
+      "runIds": [
+        "physik-bewegung-20261213-v1-first-pass-b.run-001"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI::GPT-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+      "firstRecordId": "physik-bewegung-20261213-v1-first-pass-a.record-001",
+      "secondRecordId": "physik-bewegung-20261213-v1-first-pass-b.record-001",
+      "firstRunId": "physik-bewegung-20261213-v1-first-pass-a.run-001",
+      "secondRunId": "physik-bewegung-20261213-v1-first-pass-b.run-001",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

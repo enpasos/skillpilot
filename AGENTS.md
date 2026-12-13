@@ -177,6 +177,16 @@ seven cards. The LK counts eight and the eighth waits for its origin.
 This decision refines the default release rule below. It gives no credit
 for an omitted card or its origin.
 
+**Wagen and Zisterne (13 December 2026).** Before offering an existing
+deck in another course, check the actual learning basis, including required
+preparations. Check both the deck and the unit. The Bavarian mechanics and
+analysis decks use [the reviewed scope](backend/src/main/java/com/skillpilot/backend/service/srs/SrsCardScope.java).
+A card needs a counted origin that teaches its content. A joint question
+needs every part. A preparation about speed changes alone does not include
+the geometric tangent. The same check applies to the individually reviewed
+cards in other courses. Preserve the existing release checks and the learner's
+schedule and results. See the [course comparison](curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1/projections/README.md#karten).
+
 ## Product decision of 9 December 2026: the extremum criterion with the second derivative has its own goal
 
 The Product Owner reported a gross error in Hessian G9 E.3: no goal text of
@@ -1000,19 +1010,22 @@ new form (the level of the linear algebra course).
   2026). Check `scripts/config/progress-dashboard-sprints.json`. Prioritize its
   confirmed goals. A direct Product Owner request and a production incident
   take precedence. Only the Product Owner sets, changes or withdraws goals.
-  A sprint has at most five measurable goals in at most seven days. The
-  opening sprint runs from 12 through 14 December 2026 at his request.
-  Resume the Monday-to-Sunday rhythm in Europe/Berlin with a short week
-  from 15 through 20 December. Record his decision with its date. Until then
+  Plan up to five measurable goals per Monday-to-Sunday week in Europe/Berlin.
+  **Early start (Product Owner, 13 December 2026).** Once all active goals are
+  evidenced on `main`, start the next confirmed sprint immediately, even before
+  its planned date. Keep the planned deadline. A proposal needs confirmation
+  before it can start. Record each decision with its date. Until then
   the goals are proposals. Retain dated withdrawals. Submit each new sprint
   in a small separate PR. On Sundays give him a review and a proposal for the
   next week in at most ten lines altogether. State briefly what improves for
   learners, what would disprove it and when to change approach. Use the
   [dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung)
   and existing evidence. Avoid a second reporting process.
-- The last measurement on `main` before the sprint starts establishes the
-  baseline. The last one before it ends determines achievement. Later work
-  cannot change that result. Never tick off a goal by hand. The counting plan
+- Use the first successful `main` measurement at an early handover as the
+  outgoing result. The successor starts from this baseline or the latest
+  measurement before its confirmation if confirmed later. Otherwise use the
+  last measurements before the scheduled start and end. Later work cannot
+  change a closed result. Never tick off a goal by hand. The counting plan
   in `scripts/config/progress-dashboard-plan.json` retains its three phases
   for forecasting. Phase 1 ends with one package for all views and has no
   pace. Phase 2 uses only movement after phase 1 finished. A kind without
