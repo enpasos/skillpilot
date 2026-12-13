@@ -1,5 +1,7 @@
 # U6 quality card · Independence, basis, dimension and the four subspaces
 
+The 13 December edition revises both closing papers, the prerequisites at first use and the German and English lessons. Both papers still require 17/20. Learners now have to justify their selected original columns and establish the solvability equivalence using their own elimination matrix. The historical trials below document the 29 November edition. [Current U6 evidence](reviews/understanding/u6-synthesis.md)
+
 > Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
 
 | Question | State on 29 November 2026 |

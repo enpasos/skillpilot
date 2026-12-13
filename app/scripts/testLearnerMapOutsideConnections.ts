@@ -119,13 +119,13 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   const needing = all.filter(item => item.needs.length)
   const needed = all.filter(item => item.neededBy.length)
   const crossEdges = all.reduce((sum, item) => sum + item.needs.length, 0)
-  // The reviewed prerequisites and separate compression goal (12 December 2026) give 34 connections
-  // between sibling units, 17 between a unit and its part's own goals, and 31 across part boundaries.
-  // Block multiplication and orthogonal columns now connect to the performances that actually use them.
-  assert.deepEqual([needing.length, needed.length, crossEdges], [67, 52, 82],
-    `linear algebra (${leaves.length} goals): 67 with prerequisites from other units, 52 needed in other units, 82 connections between units`)
-  // The goal of Part III on the long run needs three goals of other units (U11, U13 and U15), the most of any goal.
-  assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [3, 4],
+  // 38 connections link sibling units, 18 link a unit to its part's own goals and 31 cross part boundaries.
+  // U6 draws on special solutions, invertibility, reduced form and complete solutions at their first use.
+  // Part I also uses complete solutions when reconstructing a matrix.
+  assert.deepEqual([needing.length, needed.length, crossEdges], [69, 54, 87],
+    `linear algebra (${leaves.length} goals): 69 with prerequisites from other units, 54 needed in other units, 87 connections between units`)
+  // At most three external prerequisites are needed by one goal; U2 invertibility serves five goals in other units.
+  assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [3, 5],
     'no side of a rail in the course needs bundling')
   assert(all.every(item => [...item.needs, ...item.neededBy].every(connection => connection.onMap && connection.unitPath.length > 0)),
     'every connection of the course lies on the map, in a unit')
@@ -153,4 +153,4 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 }
 
 console.log('Learner map outside connections passed: nested unit paths, backward mark, not-on-map goals, '
-  + 'bundling above six, reverse index once per fixture, linear algebra 67/52/82 and exact authored connections.')
+  + 'bundling above six, reverse index once per fixture, linear algebra 69/54/87 and exact authored connections.')

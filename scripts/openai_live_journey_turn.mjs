@@ -56,7 +56,7 @@ function publicJson(value, fixture, alias, apiKey = '', receiptCapability, recei
     .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+\b/gu, '[REDACTED]')
 }
 
-function loopbackMcp(fixture) {
+export function loopbackMcp(fixture) {
   // A source-provided URL could send test tokens outside the isolated JVM.
   const url = `http://127.0.0.1:${fixture.port}/internal/openai/v1/mcp`
   let id = 0

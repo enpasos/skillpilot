@@ -21,7 +21,7 @@ assert.equal(initial.expected, scope.length)
 assert.deepEqual([...initial.complete, ...initial.open].sort(), scope.map(goal => goal.id).sort())
 assert.equal(initial.gates.M, scope.length)
 const u1 = course.goals.find(goal => goal.shortKey === 'linear-algebra-u1')!
-for (const shortKey of ['linear-algebra-u0', 'linear-algebra-u1', 'linear-algebra-u2', 'linear-algebra-u3']) {
+for (const shortKey of ['linear-algebra-u0', 'linear-algebra-u1', 'linear-algebra-u2', 'linear-algebra-u3', 'linear-algebra-u4', 'linear-algebra-u5']) {
   const unit = course.goals.find(goal => goal.shortKey === shortKey)!
   const own = scope.filter(goal => unit.contains.includes(goal.id))
   assert.ok(own.length > 0 && own.every(goal => initial.complete.includes(goal.id)),

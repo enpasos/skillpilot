@@ -5,7 +5,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import { projectCatalogLearningUnits, type ProjectedCatalogUnit } from '../src/utils/catalogLearningUnits'
-import type { ProjectedViewUnit } from '../src/utils/compositionViewUnits'
+import type { ProjectedViewUnit, ViewUnitProjection } from '../src/utils/compositionViewUnits'
 import { collectCompositionProjectionRoleGoalIds, type CompositionView } from '../src/utils/authoring/compositionViewAuthoring'
 import { compareLearnerCompositionScopeMatches, scoreLearnerCompositionScope } from '../src/utils/learnerCompositionScopeMatching'
 import { atomicGoalKind } from '../src/utils/taskUnitPlacement'
@@ -14,6 +14,7 @@ import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from '.
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { projectSourceViewUnits } from './lib/viewLearningUnits'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
+import { reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
 import { evaluateM8PilotControls } from './lib/m8PilotControls'
 import { listRepositorySchoolOfferings } from './reportMathPhysicsNativeInventory'
 
@@ -48,10 +49,12 @@ function viewOfSchoolOffering(physics: SkillLandscape) {
 
 type Unit = ProjectedCatalogUnit | ProjectedViewUnit
 
-export function inventoryUnits(units: Unit[], allGoals: ReadonlyMap<string, LearningGoal>, outsideUnitIds: string[]) {
+export function inventoryUnits(units: Unit[], allGoals: ReadonlyMap<string, LearningGoal>, outsideUnitIds: string[],
+  expectedUnitIds: ReadonlySet<string>) {
   assert(units.length, 'Empty unit inventory')
   const unitById = new Map(units.map(unit => [unit.id, unit]))
   assert.equal(unitById.size, units.length, 'Duplicate unit ID')
+  assert.deepEqual(new Set(unitById.keys()), expectedUnitIds, 'Inventory differs from the units in the offering')
   const childIds = units.flatMap(unit => unit.childUnitIds)
   assert.equal(childIds.length, new Set(childIds).size, 'A child belongs to more than one unit')
   const goal = (id: string) => {
@@ -90,7 +93,8 @@ export function inventoryUnits(units: Unit[], allGoals: ReadonlyMap<string, Lear
     const preparationGoalIds = 'preparationGoalIds' in unit ? unit.preparationGoalIds : []
     const closingTaskIds = 'closingTaskIds' in unit ? unit.closingTaskIds ?? [] : undefined
     const ownedAssessments = assessmentsOf(unit.ownGoalIds)
-    const row = { unitId: unit.id, label: unit.label, parentUnitId: unit.parentUnitId ?? null, childUnitIds: unit.childUnitIds,
+    const row = { unitId: unit.id, label: unit.label, labelEn: unit.labelEn ?? null, declaration: unit.declaration ?? null,
+      order: unit.order, parentUnitId: unit.parentUnitId ?? null, childUnitIds: unit.childUnitIds,
       openingGoalId: unit.openingGoalId ?? null, after: unit.after ?? [], ownGoalIds: unit.ownGoalIds,
       directRequires: Object.fromEntries(unit.ownGoalIds.map(id => [id, goal(id).requires ?? []])),
       preparationGoalIds, ...(closingTaskIds && { projectedClosingTaskIds: closingTaskIds }), assessments: ownedAssessments }
@@ -98,11 +102,32 @@ export function inventoryUnits(units: Unit[], allGoals: ReadonlyMap<string, Lear
       didacticReview: 'unverified' as const }
   })
   const allAssessments = [...rows.flatMap(row => row.assessments), ...assessmentsOf(outsideUnitIds)]
-  return { expectedUnitCount: units.length, inventoriedUnitCount: rows.length, didacticallyAcceptedUnitCount: 0,
+  return { expectedUnitCount: expectedUnitIds.size, inventoriedUnitCount: rows.length, didacticallyAcceptedUnitCount: 0,
     rootUnitIds: roots.map(unit => unit.id), placedAtomicGoals: offered.length - outsideUnitIds.length,
     preparationPlacements: rows.reduce((sum, row) => sum + row.preparationGoalIds.length, 0),
     assessmentCount: allAssessments.length, hardCheckReadyAssessments: allAssessments.filter(a => a.readyForHardCheck).length,
     outsideUnitGoalIds: outsideUnitIds, outsideUnitAssessments: assessmentsOf(outsideUnitIds), units: rows }
+}
+
+export function inventorySchoolUnits(projection: ViewUnitProjection, goals: ReadonlyMap<string, LearningGoal>) {
+  const { units, goalIdsOutsideUnits, targetNodeIds } = projection
+  const paths = Object.entries(targetNodeIds)
+  const expectedUnits = new Set(paths.flatMap(([, path]) => path))
+  const result = inventoryUnits(units, goals, goalIdsOutsideUnits, expectedUnits)
+  const byId = new Map(units.map(unit => [unit.id, unit]))
+  const outside = new Set(goalIdsOutsideUnits)
+  const offered = new Set([...units.flatMap(unit => unit.ownGoalIds), ...outside])
+  assert.deepEqual(offered, new Set(projection.targetOrder), 'Missing offered school goals')
+  assert.deepEqual(offered, new Set(Object.keys(targetNodeIds)), 'Missing learner target paths')
+  for (const [goalId, path] of paths) {
+    for (const [index, unitId] of path.entries()) {
+      assert.equal(byId.get(unitId)!.parentUnitId, path[index - 1], `Wrong parent on learner path to ${goalId}`)
+    }
+    const owner = path.at(-1)
+    assert(owner ? byId.get(owner)!.ownGoalIds.includes(goalId) : outside.has(goalId),
+      `Wrong placement on learner path to ${goalId}`)
+  }
+  return result
 }
 
 interface SchoolMaterial {
@@ -173,7 +198,10 @@ export function buildM8PilotInventory() {
   assert.deepEqual(algebraProjection.findings, [])
   assert.deepEqual(algebraProjection.goalIdsOutsideUnits, [], 'Standalone curriculum contains unplaced goals')
   const algebraGoals = new Map(algebra.goals.map(g => [g.id, g]))
-  const algebraInventory = inventoryUnits(algebraProjection.units, algebraGoals, [])
+  const declaredUnits = new Set(algebra.goals.filter(goal => goal.learningUnit).map(goal => goal.id))
+  const algebraInventory = inventoryUnits(algebraProjection.units, algebraGoals, [], declaredUnits)
+  const unitReviews = reviewAlgebraUnits(algebra, algebraProjection.units, join(root, algebraDirectory), join(root,
+    'backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1LinearAlgebraWalkthroughIntegrationTest.java'))
   const algebraOffered = new Set(algebraProjection.units.flatMap(u => u.ownGoalIds))
   assert.deepEqual(algebraOffered, new Set(algebra.goals.filter(g => g.type === 'atomic').map(g => g.id)), 'Missing standalone goals')
 
@@ -186,8 +214,7 @@ export function buildM8PilotInventory() {
   assert.deepEqual(schoolProjection.findings.filter(f => f.level === 1), [], 'Invalid learner projection')
   const allGoals = new Map((schools.flatMap(entry => entry.landscape.goals) as unknown as LearningGoal[]).map(g => [g.id, g]))
   const physicsOffered = new Set([...schoolProjection.units.flatMap(u => u.ownGoalIds), ...schoolProjection.goalIdsOutsideUnits])
-  const physicsInventory = inventoryUnits(schoolProjection.units, allGoals, schoolProjection.goalIdsOutsideUnits)
-  assert.deepEqual(physicsOffered, new Set(schoolProjection.targetOrder), 'Missing offered school goals')
+  const physicsInventory = inventorySchoolUnits(schoolProjection, allGoals)
   const roles = collectCompositionProjectionRoleGoalIds(view.rootNodes, allGoals)
   const { materials: unitMaterials, routes: assessmentRoutes } = schoolAssessmentRoutes(view.viewId, physicsOffered, allGoals, new Set(schoolProjection.units.map(u => u.id)))
   const statusPath = 'docs/qa-ci/status/curriculum-quality-status.json'
@@ -200,7 +227,10 @@ export function buildM8PilotInventory() {
     offerings: [
       { offeringId: standalone.id, mode: 'standaloneCatalog', landscapeId: algebraId, catalog: algebraPath,
         binding: digest({ manifest, catalog: algebra }), courseQualityLevels: profile.levels.map(({ level, status }) => ({ level, status })),
-        ...algebraInventory },
+        ...algebraInventory, didacticCaseCount: unitReviews.filter(r => r.teaching.state === 'verified').length,
+        unitsWithBothWalks: unitReviews.filter(r => r.walks.every(w => w.state === 'verified')).length,
+        didacticallyAcceptedUnitCount: unitReviews.filter(r => r.didacticReview === 'accepted').length,
+        units: algebraInventory.units.map((unit, i) => ({ ...unit, didacticReview: unitReviews[i].didacticReview, review: unitReviews[i] })) },
       { offeringId: offering.key, mode: 'repositorySchoolOffering', landscapeId: physicsId, scope: offering.scope,
         catalog: school.path, selectedViewId: view.viewId, selectedView: viewPath, subjectMaturity: schoolStatus.maturity,
         binding: digest({ offering, view, unitMaterials, assessmentRoutes, catalog: physics, unitBindings: physicsInventory.units.map(u => u.contentBinding) }),
@@ -215,6 +245,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const output = args.length ? resolve(process.cwd(), args[1]) : join(root, 'tmp/m8-pilot/inventory.json')
   mkdirSync(dirname(output), { recursive: true })
   writeFileSync(output, JSON.stringify(report, null, 2) + '\n')
-  for (const row of report.offerings) console.log(`${row.offeringId}: ${row.inventoriedUnitCount} units, ${row.hardCheckReadyAssessments}/${row.assessmentCount} assessments ready, ${row.didacticallyAcceptedUnitCount} didactically accepted`)
+  for (const row of report.offerings) {
+    console.log(`${row.offeringId}: ${row.inventoriedUnitCount} units, ${row.hardCheckReadyAssessments}/${row.assessmentCount} assessments ready, ${row.didacticallyAcceptedUnitCount} didactically accepted`)
+    if ('didacticCaseCount' in row) console.log(`  ${row.didacticCaseCount}/${row.inventoriedUnitCount} current teaching case files; ${row.unitsWithBothWalks}/${row.inventoriedUnitCount} verified in both AutoPilot modes.`)
+  }
   console.log(`Pilot; M8 not awarded. ${relative(root, output)}`)
 }

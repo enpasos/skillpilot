@@ -13,6 +13,7 @@ import { promisify } from 'node:util'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ReactMarkdown from 'react-markdown'
+import { MathText } from '../src/components/MathText'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
@@ -509,9 +510,14 @@ const materialSection = (heading: string, materials: GoalBookUnitChaptersPage['l
   return materialList(language ? `${heading} (${c.materialLanguage(language)})` : heading, materials)
 }
 
+// Keep source titles literal outside formulas, including Markdown punctuation and HTML-like text.
+const materialTitle = (title: string) => title.includes('$')
+  ? renderToStaticMarkup(React.createElement(MathText, { text: title }))
+  : escapeHtml(title)
+
 const materialList = (heading: string, materials: GoalBookUnitChaptersPage['linkedMaterial']) => (materials.length ? `
     <section class="split-children"><p class="unit-heading keep-with-next">${escapeHtml(heading)}</p><ul class="passages">${materials.map((material) => (
-      `<li><a href="${escapeHtml(material.url)}">${escapeHtml(material.title)}</a> <span class="passage-meta">· ${escapeHtml(material.sections.join(', '))} · ${escapeHtml(material.provider)} · ${escapeHtml(material.license)}</span><span class="passage-url">${escapeHtml(material.url)}</span></li>`
+      `<li><a href="${escapeHtml(material.url)}">${materialTitle(material.title)}</a> <span class="passage-meta">· ${escapeHtml(material.sections.join(', '))} · ${escapeHtml(material.provider)} · ${escapeHtml(material.license)}</span><span class="passage-url">${escapeHtml(material.url)}</span></li>`
     )).join('')}</ul></section>` : '')
 
 const markdownBlocks = (text: string, label: string, className = '') => (

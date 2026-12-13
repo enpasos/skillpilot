@@ -14,7 +14,7 @@ import {
   type GoalBookUnitRenderOptions,
 } from './goalBookUnitRenderer'
 import { buildGoalBookUnitChaptersModel } from './goalBookModel'
-import { UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureInput, unitChaptersFixtureModel } from './testGoalBookUnitChaptersModel'
+import { addFormulaMaterialTitles, UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureInput, unitChaptersFixtureModel } from './testGoalBookUnitChaptersModel'
 
 const sha256 = (value: string | Buffer) => `sha256:${createHash('sha256').update(value).digest('hex')}`
 const SOLUTION = 'The secret solution: x = 7.'
@@ -92,6 +92,18 @@ assert.deepEqual(goalBookUnitThirdPartyNotices(model), [{ provider: 'MIT OpenCou
   'the notice counts every printed link: the passage, the final review and the link in a goal text')
 assert.match(html, /Lecture passages and review material link to MIT OpenCourseWare \(CC BY-NC-SA 4\.0\)\. The linked material is not part of this book and not covered by its licence; it keeps its own terms\. SkillPilot is not affiliated with or endorsed by MIT OpenCourseWare\./u)
 assert.match(html, /<img src="\/assets\/goal-visualizations\/fixture-course\/a-1\.svg" alt="A line\.">/u)
+
+const mathLinksModel = unitChaptersFixtureModel(landscape => addFormulaMaterialTitles(landscape.goals))
+const mathLinksHtml = renderGoalBookUnitHtml(mathLinksModel, options)
+for (const [url, literalStart, literalEnd] of [
+  ['https://ocw.mit.edu/lecture-1/', 'Lecture 1 · Solving', '&amp; comparing &lt;rows&gt; for $5'],
+  ['https://ocw.mit.edu/lecture-9/', 'Lecture 9 · *Practice* with', '&lt;review&gt;'],
+]) {
+  const labels = [...mathLinksHtml.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/gu)]
+    .filter(match => match[1] === url).map(match => match[2])
+  assert.ok(labels.some(label => label.includes(literalStart) && label.includes('class="katex"') && label.includes(literalEnd)),
+    'the complete typeset source label remains inside its original link: ' + url)
+}
 
 // The German edition: the same book with German words; the MIT links say that they are English.
 const germanInput = unitChaptersFixtureInput()

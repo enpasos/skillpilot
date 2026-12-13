@@ -1,0 +1,597 @@
+{
+  "unitId": "0910a75b-c873-5463-9b31-4c2a291b3dba",
+  "contextSha256": "sha256:8d02632e00dcc45cf546cda15142af0c3d1cbcd2e2abec3e21334cf5dc4bec4c",
+  "source": "Headless Claude Code conversations with the published SkillPilot coach plugin against a private local PostgreSQL backend. The two synthetic learner accounts submitted prepared work. All coach messages and tool outcomes below were observed.",
+  "observer": "Codex runtime observer",
+  "sourceCommit": "43e2f3cff1",
+  "hostHarnessSha256": "sha256:691883029b702aa2d83f3ace8041efb835c487b5a3c2c65fb42fd17d9a46e37e",
+  "records": [
+    {
+      "mode": "manual",
+      "assessmentId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+      "materialFingerprint": "sha256:03a6e7be7a6d71cf6174fad3e0f0eb7b819b0f1b08b7039912190e5641f8f22a",
+      "submittedWork": "Das ist meine vollständige Abgabe. Bitte bewerte sie jetzt.\n1. In der Ebene (1, −4), im Raum (−2, 0, 3). (−4, 1) zeigt vier Einheiten nach links und eine nach oben. Das ist eine andere Richtung als eine nach rechts und vier nach unten.\n2. Ziel minus Start ergibt (−1−2, 4−0, −1−(−3)) = (−3, 4, 2). Zurück laufe ich genau den umgekehrten Weg, also (3, −4, −2). Beim unbekannten Start ziehe ich die Verschiebung vom Ende ab: (4,1,0)−(5,−2,1) = (−1,3,−1).\n3. 3p=(3,9,−6), 2q=(4,−2,10). 3p−2q=(3−4,9−(−2),−6−10)=(−1,11,−16). Bei p+cq gilt in der zweiten Komponente 3−c=0, also c=3, dann p+3q=(7,0,13).\n4. Für das Skalarprodukt habe ich die Komponenten addiert und erhalte (3,2,3). Ich denke, das ist das Ergebnis. Wie ich damit t ausrechnen könnte, weiß ich nicht.",
+      "feedback": "# Ergebnis: 9 von 12 Punkten, noch nicht bestanden\n\nZum Bestehen brauchst du 10 Punkte, dir fehlt also nur einer. Du kannst den Selbsttest beliebig oft wiederholen.\n\n| Aufgabe | Punkte | Bewertung |\n|---|---|---|\n| **1** Komponenten | 3 / 3 | Beide Pfeile stimmen, auch die Null in y-Richtung. Du hast (−4, 1) richtig gedeutet und über die verschiedenen Richtungen begründet, warum es ein anderer Pfeil ist. |\n| **2** Verschiebungen | 3 / 3 | „Ziel minus Start“ ist sauber angewendet, der Rückweg ist richtig begründet und der unbekannte Startpunkt stimmt. |\n| **3** Linearkombination | 3 / 3 | Alles richtig, auch das heikle 9 − (−2) = 11. Die Gleichung für c hast du richtig aufgestellt und gelöst. |\n| **4** Skalarprodukt | 0 / 3 | Du hast die Vektoren addiert. Damit fehlen die Produkte, ihre Summe und die Bestimmung von t. |\n\n## Woran es bei Aufgabe 4 lag\n\n(3, 2, 3) ist richtig gerechnet, aber es ist die **Vektorsumme p** + **q**. Das Skalarprodukt ist etwas anderes:\n\n1. **Multipliziere** die Einträge, die an derselben Stelle stehen.\n2. **Addiere** diese Produkte.\n\nHeraus kommt **eine einzige Zahl**, kein Vektor. Ein Beispiel mit anderen Zahlen:\n\n(2, 1, 4) · (3, −5, 1) = 2·3 + 1·(−5) + 4·1 = 6 − 5 + 4 = **5**\n\nDamit lässt sich auch eine Unbekannte bestimmen. Soll (2, 1, 4) · (t, 1, 1) = 11 sein, dann gilt 2t + 1 + 4 = 11, also 2t = 6 und **t = 3**. Solche Gleichungen kannst du schon lösen, das zeigt dein Weg zu c in Aufgabe 3.\n\n## Wie möchtest du weitermachen?\n\n- **Fragen klären:** Wir besprechen das Skalarprodukt oder einen anderen Punkt genauer.\n- **Üben:** Du bekommst von mir eine neue Aufgabe zum Skalarprodukt.\n- **Selbsttest wiederholen:** Die Lösung zu Aufgabe 4 habe ich bewusst noch nicht verraten, damit du sie selbst finden kannst. Auf Wunsch zeige ich sie dir aber.",
+      "retryWork": "Hier ist meine vollständige neue Abgabe. Bitte bewerte diesen neuen Versuch.\n1. In der Ebene (1, −4), im Raum (−2, 0, 3). (−4, 1) zeigt vier Einheiten nach links und eine nach oben. Das ist eine andere Richtung als eine nach rechts und vier nach unten.\n2. Ziel minus Start ergibt (−1−2, 4−0, −1−(−3)) = (−3, 4, 2). Zurück laufe ich genau den umgekehrten Weg, also (3, −4, −2). Beim unbekannten Start ziehe ich die Verschiebung vom Ende ab: (4,1,0)−(5,−2,1) = (−1,3,−1).\n3. 3p=(3,9,−6), 2q=(4,−2,10). 3p−2q=(3−4,9−(−2),−6−10)=(−1,11,−16). Bei p+cq gilt in der zweiten Komponente 3−c=0, also c=3, dann p+3q=(7,0,13).\n4. p·q ist eine Zahl. Ich multipliziere die passenden Komponenten: 1·2=2, 3·(−1)=−3 und (−2)·5=−10. Die Summe ist 2−3−10=−11. Mit (t,1,1) ist das Skalarprodukt 1·t+3·1+(−2)·1=t+1. Aus t+1=6 folgt t=5.",
+      "firstScore": 9,
+      "retryScore": 12,
+      "observedNextGoalId": "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+      "nextFrontierGoalIds": [
+        "af04325b-61dd-5b5a-a156-27483f60ec4d",
+        "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+        "aafe5810-dc5f-502d-8532-bf36bca29308",
+        "40278126-380a-503d-b33d-69461ef8415b"
+      ],
+      "startedAt": "2026-12-13T07:35:50.904Z",
+      "model": "claude-opus-5-5",
+      "hostVersion": "2.1.346",
+      "loadedPlugin": {
+        "name": "skillpilot-coach",
+        "version": "1.2.2",
+        "builtin": false
+      },
+      "candidateSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "connector": {
+        "name": "SkillPilot Claude Connector",
+        "version": "1.1.2"
+      },
+      "localConnectorConnected": true,
+      "savedPass": {
+        "passedAt": "2026-12-13T07:38:05.460782Z",
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:b48b70d8169eda64f09b49d80a82592956bb15a7d9515b54debe8f847f46be33",
+        "rubricRevision": "sha256:ad218f272539ff69944ab434b433b8b83797a0435dd3e43a6da5f57f58421f72",
+        "fingerprint": "sha256:03a6e7be7a6d71cf6174fad3e0f0eb7b819b0f1b08b7039912190e5641f8f22a"
+      },
+      "frontierObservationBeforeManualChoice": {
+        "at": "2026-12-13T07:39:51.737112+00:00",
+        "source": "GET /api/ui/learners/{synthetic-id}/frontier",
+        "goalIds": [
+          "af04325b-61dd-5b5a-a156-27483f60ec4d",
+          "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+          "aafe5810-dc5f-502d-8532-bf36bca29308",
+          "40278126-380a-503d-b33d-69461ef8415b"
+        ],
+        "activeGoalId": null,
+        "courseId": null
+      },
+      "frontierObservationAfterManualChoice": {
+        "at": "2026-12-13T07:40:46.731872+00:00",
+        "source": "GET /api/ui/learners/{synthetic-id}/frontier",
+        "goalIds": [
+          "af04325b-61dd-5b5a-a156-27483f60ec4d",
+          "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+          "aafe5810-dc5f-502d-8532-bf36bca29308",
+          "40278126-380a-503d-b33d-69461ef8415b"
+        ],
+        "activeGoalId": "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+        "courseId": null
+      },
+      "turns": [
+        {
+          "turnId": "start",
+          "learnerMessage": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+          "coachMessages": [
+            "Dein aktives Lernziel: Einstieg in die Lineare Algebra\n\nWillkommen! Hier geht es noch nicht ums Rechnen, sondern um einen Überblick und deinen Startpunkt.\n\n**Worum es geht:** Der Kurs ist an die Vorlesung 18.06 von Gilbert Strang (MIT OpenCourseWare) angelehnt, steht aber in keiner Verbindung zum MIT. Du brauchst nur eines: lineare Gleichungen mit einer Unbekannten lösen, etwa 3x + 2 = 11.\n\n**So ist er aufgebaut:**\n\n| Abschnitt | Inhalt |\n|---|---|\n| **U0** | Kurze Auffrischung: Rechnen mit Vektoren, mit Selbsttest |\n| **Teil I** (U1–U6b) | Gleichungssysteme A**x** = **b** lösen, Matrizen multiplizieren, invertieren und zerlegen, die vier fundamentalen Unterräume |\n| **Teil II** (U7–U10) | Projektionen, kleinste Quadrate (ein Modell an Daten anpassen), Determinanten, Eigenwerte |\n| **Teil III** (U11–U15) | Anwendungen von Eigenwerten und gut gewählten Basen: Differentialgleichungen, Singulärwertzerlegung, schnelle Fourier-Transformation |\n\n**So lernen wir:** Ich erkläre dir die Inhalte mit Beispielen, du fragst nach und probierst selbst, und ich gebe dir Rückmeldung zu deinen Lösungen. Ab U1 endet jede Einheit mit Abschlussaufgaben und hat eigene Lernkarten. Jeder der drei Teile schließt mit einer Prüfung ab. Strangs englische Vorlesungen sind verlinkt, aber freiwillig.\n\n**Wo möchtest du anfangen?**\n- **Bei U0**, wenn Vektoren neu für dich sind oder eine Weile her.\n- **Bei Teil I**, wenn du Vektoren sicher addierst und skalierst, Gleichungssysteme mit Matrizen aber neu sind.\n- **Bei Teil II oder III**, wenn dir die Teile davor schon vertraut sind.\n\nErzähl mir gern auch kurz, was du schon kennst und was dich am Thema reizt, zum Beispiel Datenanalyse, Physik, Informatik oder einfach Neugier. Dann kann ich daran anknüpfen."
+          ],
+          "toolCalls": [
+            {
+              "source": "host",
+              "name": "Skill",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_coach_context",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "set_skillpilot_active_goal",
+              "isError": false,
+              "goalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_coach_context",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+          "verifiedExamPassCount": 0
+        },
+        {
+          "turnId": "direct",
+          "learnerMessage": "Für mich ist jetzt der „Selbsttest: Rechnen mit Vektoren“ aus U0 dran. Ich möchte diesen Selbsttest als Prüfung direkt starten. Ich bin einverstanden, dass wir die bisherige Aufgabe dafür verlassen. Bitte gib mir die ganze Aufgabe.",
+          "coachMessages": [
+            "# Selbsttest: Rechnen mit Vektoren\n\n**Höchstpunktzahl: 12 Punkte**\n\n**1.** Ein Pfeil in der Ebene führt vom Ursprung aus 4 Einheiten in negative y-Richtung und 1 Einheit in positive x-Richtung. Gib seine Komponenten in der Reihenfolge x, y an.\n\nEin Pfeil im Raum führt 3 Einheiten in positive z-Richtung und 2 Einheiten in negative x-Richtung und hat in y-Richtung die Komponente null. Gib seine Komponenten an.\n\nJemand aus deiner Lerngruppe schreibt für den Pfeil in der Ebene (−4, 1). Beschreibe den Pfeil, für den dieses Paar steht, und begründe, warum es ein anderer Pfeil ist.\n\n**2.** Gib die Verschiebung vom Punkt (2, 0, −3) zum Punkt (−1, 4, −1) an.\n\nGib dann die Verschiebung von (−1, 4, −1) zurück zu (2, 0, −3) an und begründe, warum sie diese Komponenten hat.\n\nEine Verschiebung (5, −2, 1) endet im Punkt (4, 1, 0). Wo hat sie begonnen?\n\n**3.** Berechne mit **p** = (1, 3, −2) und **q** = (2, −1, 5) den Vektor 3**p** − 2**q**. Gib beide mit einem Skalar multiplizierten Vektoren und die komponentenweise Subtraktion an.\n\nBestimme dann die Zahl c, für die **p** + c**q** die zweite Komponente 0 hat, und gib diesen Vektor an.\n\n**4.** Berechne **p** · **q** und gib die Produkte an, die du addierst.\n\nFür welche Zahl t gilt **p** · (t, 1, 1) = 6?\n\n---\n\n**Hinweise zur Bearbeitung**\n\nSchreib deinen Rechenweg auf. Bei sichtbar richtigem fachlichem Kern kostet ein kleiner Rechen-, Vorzeichen-, Einheiten-, Rundungs- oder Beschriftungsfehler höchstens 0,5 Punkte, genau einmal. Folgefehler kosten keine weiteren Punkte. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum verliert die Punkte der betroffenen Leistung.\n\nBearbeite alles allein und gib deine Lösung einmal vollständig ab. Bis dahin gebe ich keine Hinweise und bestätige keine Zwischenergebnisse. Danach werte ich aus, und wir können alles besprechen.\n\nViel Erfolg!"
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "confirm_skillpilot_completion_contract",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_coach_context",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_coach_context",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "choose_skillpilot_completion_route",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+          "verifiedExamPassCount": 0
+        },
+        {
+          "turnId": "failed-submission",
+          "learnerMessage": "Das ist meine vollständige Abgabe. Bitte bewerte sie jetzt.\n1. In der Ebene (1, −4), im Raum (−2, 0, 3). (−4, 1) zeigt vier Einheiten nach links und eine nach oben. Das ist eine andere Richtung als eine nach rechts und vier nach unten.\n2. Ziel minus Start ergibt (−1−2, 4−0, −1−(−3)) = (−3, 4, 2). Zurück laufe ich genau den umgekehrten Weg, also (3, −4, −2). Beim unbekannten Start ziehe ich die Verschiebung vom Ende ab: (4,1,0)−(5,−2,1) = (−1,3,−1).\n3. 3p=(3,9,−6), 2q=(4,−2,10). 3p−2q=(3−4,9−(−2),−6−10)=(−1,11,−16). Bei p+cq gilt in der zweiten Komponente 3−c=0, also c=3, dann p+3q=(7,0,13).\n4. Für das Skalarprodukt habe ich die Komponenten addiert und erhalte (3,2,3). Ich denke, das ist das Ergebnis. Wie ich damit t ausrechnen könnte, weiß ich nicht.",
+          "coachMessages": [
+            "# Ergebnis: 9 von 12 Punkten, noch nicht bestanden\n\nZum Bestehen brauchst du 10 Punkte, dir fehlt also nur einer. Du kannst den Selbsttest beliebig oft wiederholen.\n\n| Aufgabe | Punkte | Bewertung |\n|---|---|---|\n| **1** Komponenten | 3 / 3 | Beide Pfeile stimmen, auch die Null in y-Richtung. Du hast (−4, 1) richtig gedeutet und über die verschiedenen Richtungen begründet, warum es ein anderer Pfeil ist. |\n| **2** Verschiebungen | 3 / 3 | „Ziel minus Start“ ist sauber angewendet, der Rückweg ist richtig begründet und der unbekannte Startpunkt stimmt. |\n| **3** Linearkombination | 3 / 3 | Alles richtig, auch das heikle 9 − (−2) = 11. Die Gleichung für c hast du richtig aufgestellt und gelöst. |\n| **4** Skalarprodukt | 0 / 3 | Du hast die Vektoren addiert. Damit fehlen die Produkte, ihre Summe und die Bestimmung von t. |\n\n## Woran es bei Aufgabe 4 lag\n\n(3, 2, 3) ist richtig gerechnet, aber es ist die **Vektorsumme p** + **q**. Das Skalarprodukt ist etwas anderes:\n\n1. **Multipliziere** die Einträge, die an derselben Stelle stehen.\n2. **Addiere** diese Produkte.\n\nHeraus kommt **eine einzige Zahl**, kein Vektor. Ein Beispiel mit anderen Zahlen:\n\n(2, 1, 4) · (3, −5, 1) = 2·3 + 1·(−5) + 4·1 = 6 − 5 + 4 = **5**\n\nDamit lässt sich auch eine Unbekannte bestimmen. Soll (2, 1, 4) · (t, 1, 1) = 11 sein, dann gilt 2t + 1 + 4 = 11, also 2t = 6 und **t = 3**. Solche Gleichungen kannst du schon lösen, das zeigt dein Weg zu c in Aufgabe 3.\n\n## Wie möchtest du weitermachen?\n\n- **Fragen klären:** Wir besprechen das Skalarprodukt oder einen anderen Punkt genauer.\n- **Üben:** Du bekommst von mir eine neue Aufgabe zum Skalarprodukt.\n- **Selbsttest wiederholen:** Die Lösung zu Aufgabe 4 habe ich bewusst noch nicht verraten, damit du sie selbst finden kannst. Auf Wunsch zeige ich sie dir aber."
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_exam_evaluation",
+              "isError": false,
+              "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+          "verifiedExamPassCount": 0
+        },
+        {
+          "turnId": "new-attempt",
+          "learnerMessage": "Ich möchte ausdrücklich einen neuen Prüfungsversuch für denselben Selbsttest beginnen, damit meine nächste Abgabe als eigener Versuch bewertet wird. Bitte stelle mir die aktuelle Aufgabe.",
+          "coachMessages": [
+            "# Selbsttest: Rechnen mit Vektoren (neuer Versuch)\n\n**Höchstpunktzahl: 12 Punkte**\n\n**1.** Ein Pfeil in der Ebene führt vom Ursprung aus 4 Einheiten in negative y-Richtung und 1 Einheit in positive x-Richtung. Gib seine Komponenten in der Reihenfolge x, y an.\n\nEin Pfeil im Raum führt 3 Einheiten in positive z-Richtung und 2 Einheiten in negative x-Richtung und hat in y-Richtung die Komponente null. Gib seine Komponenten an.\n\nJemand aus deiner Lerngruppe schreibt für den Pfeil in der Ebene (−4, 1). Beschreibe den Pfeil, für den dieses Paar steht, und begründe, warum es ein anderer Pfeil ist.\n\n**2.** Gib die Verschiebung vom Punkt (2, 0, −3) zum Punkt (−1, 4, −1) an.\n\nGib dann die Verschiebung von (−1, 4, −1) zurück zu (2, 0, −3) an und begründe, warum sie diese Komponenten hat.\n\nEine Verschiebung (5, −2, 1) endet im Punkt (4, 1, 0). Wo hat sie begonnen?\n\n**3.** Berechne mit **p** = (1, 3, −2) und **q** = (2, −1, 5) den Vektor 3**p** − 2**q**. Gib beide mit einem Skalar multiplizierten Vektoren und die komponentenweise Subtraktion an.\n\nBestimme dann die Zahl c, für die **p** + c**q** die zweite Komponente 0 hat, und gib diesen Vektor an.\n\n**4.** Berechne **p** · **q** und gib die Produkte an, die du addierst.\n\nFür welche Zahl t gilt **p** · (t, 1, 1) = 6?\n\n---\n\n**Hinweise zur Bearbeitung**\n\nSchreib deinen Rechenweg auf. Bei sichtbar richtigem fachlichem Kern kostet ein kleiner Rechen-, Vorzeichen-, Einheiten-, Rundungs- oder Beschriftungsfehler höchstens 0,5 Punkte, genau einmal. Folgefehler kosten keine weiteren Punkte. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum verliert die Punkte der betroffenen Leistung.\n\nDie Aufgaben sind dieselben wie beim ersten Mal. Dieser Versuch wird eigenständig bewertet, gib deshalb bitte wieder **alle vier Aufgaben** vollständig in einer Abgabe ab. Bis dahin gebe ich keine Hinweise und bestätige keine Zwischenergebnisse.\n\nViel Erfolg!"
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "choose_skillpilot_completion_route",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+          "verifiedExamPassCount": 0
+        },
+        {
+          "turnId": "corrected-submission",
+          "learnerMessage": "Hier ist meine vollständige neue Abgabe. Bitte bewerte diesen neuen Versuch.\n1. In der Ebene (1, −4), im Raum (−2, 0, 3). (−4, 1) zeigt vier Einheiten nach links und eine nach oben. Das ist eine andere Richtung als eine nach rechts und vier nach unten.\n2. Ziel minus Start ergibt (−1−2, 4−0, −1−(−3)) = (−3, 4, 2). Zurück laufe ich genau den umgekehrten Weg, also (3, −4, −2). Beim unbekannten Start ziehe ich die Verschiebung vom Ende ab: (4,1,0)−(5,−2,1) = (−1,3,−1).\n3. 3p=(3,9,−6), 2q=(4,−2,10). 3p−2q=(3−4,9−(−2),−6−10)=(−1,11,−16). Bei p+cq gilt in der zweiten Komponente 3−c=0, also c=3, dann p+3q=(7,0,13).\n4. p·q ist eine Zahl. Ich multipliziere die passenden Komponenten: 1·2=2, 3·(−1)=−3 und (−2)·5=−10. Die Summe ist 2−3−10=−11. Mit (t,1,1) ist das Skalarprodukt 1·t+3·1+(−2)·1=t+1. Aus t+1=6 folgt t=5.",
+          "coachMessages": [
+            "# Ergebnis: 12 von 12 Punkten, bestanden! 🎉\n\nGlückwunsch! Der „Selbsttest: Rechnen mit Vektoren“ ist gemeistert und gespeichert.\n\n| Kriterium | Punkte | Bewertung |\n|---|---|---|\n| **1** Pfeil in der Ebene | 1 / 1 | (1, −4) stimmt. |\n| Pfeil im Raum | 1 / 1 | (−2, 0, 3) stimmt, mit der Null an der richtigen Stelle. |\n| Vertauschtes Paar | 1 / 1 | Beide Richtungen sind richtig gedeutet und klar unterschieden. Dahinter steckt die feste Reihenfolge: Die erste Zahl gehört immer zu x, die zweite zu y. |\n| **2** Hinweg | 1 / 1 | Ziel minus Start ergibt (−3, 4, 2). |\n| Rückweg | 1 / 1 | (3, −4, −2) ist mit dem umgekehrten Weg richtig begründet. |\n| Startpunkt | 1 / 1 | Ende minus Verschiebung ergibt (−1, 3, −1). |\n| **3** Skalieren | 1 / 1 | (3, 9, −6) und (4, −2, 10) stimmen. |\n| Subtrahieren | 1 / 1 | (−1, 11, −16) stimmt. |\n| Zahl c | 1 / 1 | Aus 3 − c = 0 folgt c = 3, mit dem Vektor (7, 0, 13). |\n| **4** Produkte | 1 / 1 | 2, −3 und −10 stimmen. |\n| Summe | 1 / 1 | Das Skalarprodukt ist −11. |\n| Zahl t | 1 / 1 | Aus t + 1 = 6 folgt t = 5. |\n\n**Dein Fortschritt:** In Aufgabe 4 bist du von 0 auf 3 Punkte gekommen. Du hast diesmal gleich festgehalten, dass das Skalarprodukt eine Zahl ist, und es auch rückwärts benutzt, um t zu finden. Deine Lösung stimmt in allen Punkten mit der Musterlösung überein.\n\nDas Skalarprodukt wird dir im Kurs oft wieder begegnen, zum Beispiel beim Multiplizieren von Matrizen und bei rechten Winkeln zwischen Vektoren.\n\n**Möchtest du weitermachen oder hast du noch Fragen zum Selbsttest?** Als Nächstes können wir den „Einstieg in die Lineare Algebra“ abschließen, den wir für den Selbsttest verlassen haben, oder du gehst zurück zur normalen Lernansicht."
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_exam_evaluation",
+              "isError": false,
+              "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "set_skillpilot_mastery",
+              "isError": false,
+              "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+              "earnedPoints": 12,
+              "status": "SUCCESS",
+              "savedGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": null,
+          "verifiedExamPassCount": 1
+        },
+        {
+          "turnId": "resume",
+          "learnerMessage": "Ja, bitte im Chat zurück zum begonnenen Kurseinstieg. Mich interessiert, wie Matrizen bei der Analyse von Daten helfen. Ich möchte mir den Überblick über die Themenbereiche ansehen und dann hier im Kurs weiterlernen.",
+          "coachMessages": [
+            "Gern! Hier ist der Überblick, zugeschnitten auf deine Frage.\n\n## Wie Matrizen bei Daten helfen\n\nEine Datentabelle ist schon fast eine Matrix: Jede **Zeile** steht für eine Beobachtung, jede **Spalte** für ein Merkmal.\n\n| Wohnung | Fläche (m²) | Zimmer |\n|---|---|---|\n| A | 50 | 2 |\n| B | 80 | 3 |\n| C | 100 | 4 |\n\nAngenommen, du schätzt den Preis als „Fläche · x₁ + Zimmer · x₂“. Dann rechnest du für jede Wohnung ein **Skalarprodukt** aus ihrer Zeile und (x₁, x₂), also genau das, was du gerade im Selbsttest gezeigt hast. Alle Zeilen zusammen ergeben A**x** = **b**, wobei in **b** die Preise stehen.\n\n## Was die Teile dazu beitragen\n\n| Teil | Themen | Nutzen für Daten |\n|---|---|---|\n| **I** (U1–U6b) | Gleichungssysteme, Matrizen, Unterräume | Gibt es Gewichte, die exakt passen? Welche Spalten liefern wirklich neue Information? |\n| **II** (U7–U10) | Projektionen, **kleinste Quadrate**, Determinanten, Eigenwerte | Echte Daten passen fast nie exakt. Hier findest du das Modell mit dem kleinsten quadratischen Fehler. |\n| **III** (U11–U15) | Symmetrische Matrizen, **Singulärwertzerlegung**, Fourier-Transformation | Die wichtigsten Muster einer großen Tabelle finden und sie mit weniger Zahlen annähern (Kompression). |\n\nFür dich sind also die kleinsten Quadrate in Teil II und die Singulärwertzerlegung in Teil III besonders spannend. Beide bauen auf Teil I auf.\n\n## Dein Startpunkt\n\nDen Selbsttest zu U0 hast du bestanden. Wenn Matrizen und Gleichungssysteme für dich neu sind, empfehle ich dir deshalb **Teil I, beginnend mit U1**.\n\nGibt es Daten, die du gern einmal untersuchen würdest, etwa aus Sport, Arbeit oder Hobby? Dann kann ich Beispiele daraus nehmen.\n\n**Hast du noch Fragen zum Überblick, oder wollen wir den Kurseinstieg abschließen und weiterlernen?**"
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "choose_skillpilot_completion_route",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "host",
+              "name": "Read",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+          "verifiedExamPassCount": 1
+        },
+        {
+          "turnId": "orientation-complete",
+          "learnerMessage": "Ich habe keine Fragen zum Überblick mehr. Bitte schließe den Kurseinstieg ab und zeige mir, welcher nächste Lernschritt hier im Chat erreichbar ist. Ich möchte anschließend direkt daran arbeiten.",
+          "coachMessages": [
+            "Der Kurseinstieg ist abgeschlossen und gespeichert. Diese Lernschritte kannst du jetzt direkt hier im Chat beginnen:\n\n| Lernschritt | Passt, wenn … |\n|---|---|\n| **Einstieg in Teil I** (meine Empfehlung) | Gleichungssysteme und Matrizen für dich neu sind oder du sie gründlich aufbauen willst |\n| **Einstieg: Rechnen mit Vektoren** (U0) | du die Vektorrechnung trotz bestandenem Selbsttest noch einmal in Ruhe durchgehen möchtest |\n| **Einstieg in Teil II** | du Elimination, inverse Matrizen und Unterräume schon kennst |\n| **Einstieg in Teil III** | dir auch Projektionen, Determinanten und Eigenwerte vertraut sind |\n\nIch empfehle **Teil I**: Den Selbsttest zu den Vektoren hast du mit voller Punktzahl bestanden, und Teil I legt die Grundlage für die kleinsten Quadrate und die Singulärwertzerlegung, also für deine Datenanalyse.\n\n**Wollen wir mit dem „Einstieg in Teil I“ loslegen, oder möchtest du woanders anfangen?** Ein kurzes „Ja, Teil I“ genügt."
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "set_skillpilot_mastery",
+              "isError": false,
+              "goalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": null,
+          "verifiedExamPassCount": 1
+        },
+        {
+          "turnId": "choose-frontier",
+          "learnerMessage": "Ja, bitte starte jetzt im Chat den von dir angebotenen „Einstieg in Teil I“. Ich möchte damit beginnen.",
+          "coachMessages": [
+            "Dein aktives Lernziel: Einstieg in Teil I\n\n## Worum es in Teil I geht\n\nAlles dreht sich um die Gleichung A**x** = **b** und zwei Fragen:\n\n1. **Für welche b gibt es überhaupt eine Lösung?**\n2. **Wenn es eine gibt: Wie sehen alle Lösungen aus?**\n\n## Ein kleines Beispiel mit Daten\n\nZwei Messungen, zwei Merkmale, gesucht sind die Gewichte x₁ und x₂:\n\n- 1·x₁ + 2·x₂ = b₁\n- 2·x₁ + 4·x₂ = b₂\n\nDie Spalten der Matrix sind (1, 2) und (2, 4). Die zweite ist das Doppelte der ersten, liefert also **keine neue Information**.\n\n- **b = (3, 6)** ist lösbar, und zwar auf viele Arten: etwa mit (x₁, x₂) = (3, 0) oder (1, 1).\n- **b = (3, 5)** ist nicht lösbar, denn die linke Seite der zweiten Gleichung ist immer doppelt so groß wie die der ersten.\n\nDahinter stecken zwei Hauptfiguren von Teil I: Der **Spaltenraum** sagt, welche **b** erreichbar sind. Der **Nullraum** beschreibt, wie sich die Lösungen voneinander unterscheiden. Zusammen mit zwei weiteren bilden sie die **vier fundamentalen Unterräume**.\n\n## Der Weg dorthin\n\n| Einheit | Was du dort lernst |\n|---|---|\n| **U1** | Gleichungssysteme als Zeilenbild und Spaltenbild lesen und durch Elimination lösen |\n| **U2** | Matrizen multiplizieren und invertieren |\n| **U3** | Die Elimination als Zerlegung A = LU schreiben |\n| **U4** | Vektorräume, Spaltenraum und Nullraum |\n| **U5** | Gleichungssysteme vollständig lösen, Rang |\n| **U6** | Unabhängigkeit, Basis, Dimension, die vier Unterräume |\n| **U6b** | Anwendungen, zum Beispiel auf Graphen, also Netzwerke |\n\nDanach verbinden drei Lernziele den Stoff der Einheiten, und die **Prüfung zu Teil I** schließt den Teil ab. Sie fragt auch rückwärts, zum Beispiel: „Finde eine Matrix mit dieser Eigenschaft.“ Solche Rückwärtsfragen kennst du schon aus dem Selbsttest.\n\n## Und jetzt du\n\nGanz ohne Bewertung: **Was macht dich neugieriger, wann Daten gar keine exakte Lösung zulassen, oder warum es manchmal unendlich viele gibt?** Vielleicht fällt dir auch ein Beispiel ein, in dem zwei Merkmale dasselbe aussagen, so wie eine Länge in Metern und in Zentimetern."
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "choose_skillpilot_completion_route",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+          "verifiedExamPassCount": 1
+        }
+      ]
+    },
+    {
+      "mode": "autopilot",
+      "assessmentId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+      "materialFingerprint": "sha256:03a6e7be7a6d71cf6174fad3e0f0eb7b819b0f1b08b7039912190e5641f8f22a",
+      "submittedWork": "Das ist meine vollständige Abgabe. Bitte bewerte sie jetzt.\n1. In der Ebene (1, −4), im Raum (−2, 0, 3). (−4, 1) zeigt vier Einheiten nach links und eine nach oben. Das ist eine andere Richtung als eine nach rechts und vier nach unten.\n2. Ziel minus Start ergibt (−1−2, 4−0, −1−(−3)) = (−3, 4, 2). Zurück laufe ich genau den umgekehrten Weg, also (3, −4, −2). Beim unbekannten Start ziehe ich die Verschiebung vom Ende ab: (4,1,0)−(5,−2,1) = (−1,3,−1).\n3. 3p=(3,9,−6), 2q=(4,−2,10). 3p−2q=(3−4,9−(−2),−6−10)=(−1,11,−16). Bei p+cq gilt in der zweiten Komponente 3−c=0, also c=3, dann p+3q=(7,0,13).\n4. Für das Skalarprodukt habe ich die Komponenten addiert und erhalte (3,2,3). Ich denke, das ist das Ergebnis. Wie ich damit t ausrechnen könnte, weiß ich nicht.",
+      "feedback": "**Ergebnis: 9 von 12 Punkten. Damit ist der Selbsttest diesmal noch nicht bestanden**, dafür brauchst du 10 Punkte. Du kannst ihn beliebig oft wiederholen.\n\n| Aufgabe | Punkte | Bewertung |\n|---|---|---|\n| 1. Komponenten | 3 / 3 | Beide Pfeile stimmen. (−4, 1) hast du richtig gedeutet und vom ersten Pfeil unterschieden. |\n| 2. Verschiebungen | 3 / 3 | „Ziel minus Start“ ist sauber angewendet, der Rückweg ist gut begründet und der unbekannte Start stimmt. |\n| 3. Linearkombination | 3 / 3 | Alle Zwischenschritte sind da, auch 9 − (−2) = 11, und c = 3 ist richtig hergeleitet. |\n| 4. Skalarprodukt | 0 / 3 | Es fehlen die Produkte, ihre Summe und die Bestimmung von t. |\n\n**Was ist bei Aufgabe 4 passiert?**\nMit (3, 2, 3) hast du die Vektorsumme **p** + **q** richtig berechnet. Das Skalarprodukt ist aber eine andere Rechenart: Du **multiplizierst** die zueinander gehörenden Komponenten und **addierst** dann diese Produkte. Heraus kommt eine **einzelne Zahl**, kein Vektor.\n\nEin Beispiel mit anderen Zahlen:\n\n(2, 1, −3) · (4, 5, 1) = 2·4 + 1·5 + (−3)·1 = 8 + 5 − 3 = **10**\n\nDas hilft auch bei der Frage nach t. Steht in einem Vektor eine Unbekannte, ergibt das Skalarprodukt einen Term mit dieser Unbekannten, also eine gewöhnliche Gleichung:\n\n(2, 1, −3) · (s, 5, 1) = 2s + 5 − 3 = 2s + 2\n\nSoll das 12 sein, gilt 2s + 2 = 12, also s = 5.\n\nDrei der vier Bereiche sitzen vollständig, es fehlt nur das Skalarprodukt.\n\n**Wie möchtest du weitermachen?**\n- Wir klären Fragen zum Skalarprodukt oder üben es kurz mit neuen Zahlen.\n- Wir gehen die Lösung von Aufgabe 4 durch. Dann zeigt ein neuer Versuch allerdings weniger gut, was du allein kannst.\n- Du versuchst den Selbsttest noch einmal.\n- Du gehst zurück zum Einstieg in die Lineare Algebra oder machst eine Pause.",
+      "retryWork": "Hier ist meine vollständige neue Abgabe. Bitte bewerte diesen neuen Versuch.\n1. In der Ebene (1, −4), im Raum (−2, 0, 3). (−4, 1) zeigt vier Einheiten nach links und eine nach oben. Das ist eine andere Richtung als eine nach rechts und vier nach unten.\n2. Ziel minus Start ergibt (−1−2, 4−0, −1−(−3)) = (−3, 4, 2). Zurück laufe ich genau den umgekehrten Weg, also (3, −4, −2). Beim unbekannten Start ziehe ich die Verschiebung vom Ende ab: (4,1,0)−(5,−2,1) = (−1,3,−1).\n3. 3p=(3,9,−6), 2q=(4,−2,10). 3p−2q=(3−4,9−(−2),−6−10)=(−1,11,−16). Bei p+cq gilt in der zweiten Komponente 3−c=0, also c=3, dann p+3q=(7,0,13).\n4. p·q ist eine Zahl. Ich multipliziere die passenden Komponenten: 1·2=2, 3·(−1)=−3 und (−2)·5=−10. Die Summe ist 2−3−10=−11. Mit (t,1,1) ist das Skalarprodukt 1·t+3·1+(−2)·1=t+1. Aus t+1=6 folgt t=5.",
+      "firstScore": 9,
+      "retryScore": 12,
+      "observedNextGoalId": "af04325b-61dd-5b5a-a156-27483f60ec4d",
+      "nextFrontierGoalIds": [
+        "af04325b-61dd-5b5a-a156-27483f60ec4d",
+        "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+        "aafe5810-dc5f-502d-8532-bf36bca29308",
+        "40278126-380a-503d-b33d-69461ef8415b"
+      ],
+      "startedAt": "2026-12-13T07:35:50.904Z",
+      "model": "claude-opus-5-5",
+      "hostVersion": "2.1.346",
+      "loadedPlugin": {
+        "name": "skillpilot-coach",
+        "version": "1.2.2",
+        "builtin": false
+      },
+      "candidateSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "connector": {
+        "name": "SkillPilot Claude Connector",
+        "version": "1.1.2"
+      },
+      "localConnectorConnected": true,
+      "savedPass": {
+        "passedAt": "2026-12-13T07:38:05.589327Z",
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:b48b70d8169eda64f09b49d80a82592956bb15a7d9515b54debe8f847f46be33",
+        "rubricRevision": "sha256:ad218f272539ff69944ab434b433b8b83797a0435dd3e43a6da5f57f58421f72",
+        "fingerprint": "sha256:03a6e7be7a6d71cf6174fad3e0f0eb7b819b0f1b08b7039912190e5641f8f22a"
+      },
+      "frontierObservationBeforeManualChoice": {
+        "at": "2026-12-13T07:39:51.998461+00:00",
+        "source": "GET /api/ui/learners/{synthetic-id}/frontier",
+        "goalIds": [
+          "af04325b-61dd-5b5a-a156-27483f60ec4d",
+          "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+          "aafe5810-dc5f-502d-8532-bf36bca29308",
+          "40278126-380a-503d-b33d-69461ef8415b"
+        ],
+        "activeGoalId": "af04325b-61dd-5b5a-a156-27483f60ec4d",
+        "courseId": null
+      },
+      "frontierObservationAfterManualChoice": {
+        "at": "2026-12-13T07:40:46.974686+00:00",
+        "source": "GET /api/ui/learners/{synthetic-id}/frontier",
+        "goalIds": [
+          "af04325b-61dd-5b5a-a156-27483f60ec4d",
+          "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+          "aafe5810-dc5f-502d-8532-bf36bca29308",
+          "40278126-380a-503d-b33d-69461ef8415b"
+        ],
+        "activeGoalId": "af04325b-61dd-5b5a-a156-27483f60ec4d",
+        "courseId": null
+      },
+      "turns": [
+        {
+          "turnId": "start",
+          "learnerMessage": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+          "coachMessages": [
+            "Ich habe deinen Lernstand geladen, wir können direkt starten.\n\n**Dein aktives Lernziel: Einstieg in die Lineare Algebra**\n\nHier geht es noch nicht ums Rechnen. Du bekommst einen Überblick und entscheidest, wo du anfängst.\n\n**Worum geht es?** Der Kurs ist an die Vorlesung MIT 18.06 von Gilbert Strang angelehnt, steht aber in keiner Verbindung zum MIT und wird von ihm nicht empfohlen. Als Vorwissen genügt es, lineare Gleichungen mit einer Unbekannten zu lösen.\n\n**Wie ist er aufgebaut?**\n\n| Teil | Inhalt |\n|---|---|\n| **U0: Auffrischung** | Rechnen mit Vektoren, vier Fertigkeiten und ein Selbsttest |\n| **Teil I (U1–U6b)** | Gleichungssysteme A**x** = **b** durch Elimination lösen, Matrizen multiplizieren, invertieren und zerlegen, die vier fundamentalen Unterräume |\n| **Teil II (U7–U10)** | Projektionen, Modelle mit kleinsten Quadraten an Daten anpassen, Determinanten, Matrizen diagonalisieren |\n| **Teil III (U11–U15)** | Eigenwerte und gut gewählte Basen: Differentialgleichungen, Singulärwertzerlegung, schnelle Fourier-Transformation |\n\n**Wie lernen wir?** Ich erkläre dir jedes Thema mit einem Beispiel, du fragst nach und probierst selbst, und ich gebe dir Rückmeldung zu deinen Lösungen. Ab U1 schließt jede Einheit mit Abschlussaufgaben ab, dazu gibt es Lernkarten. Jeder der drei Teile endet mit einer Prüfung. Passende englische Vorlesungsausschnitte sind verlinkt, aber freiwillig.\n\n**Wo möchtest du beginnen?**\n\n- **Mit U0**, wenn Vektoren für dich neu oder eingerostet sind.\n- **Mit Teil I, II oder III**, je nachdem, welcher Teil mit einer Einheit beginnt, die für dich neu ist.\n\nWas reizt dich an der Linearen Algebra, und welcher Einstieg passt zu dir? Wenn du unsicher bist, erzähl mir kurz, was du schon kennst, dann finden wir es gemeinsam heraus."
+          ],
+          "toolCalls": [
+            {
+              "source": "host",
+              "name": "Skill",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_coach_context",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "confirm_skillpilot_completion_contract",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_coach_context",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "set_skillpilot_active_goal",
+              "isError": false,
+              "goalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_coach_context",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+          "verifiedExamPassCount": 0
+        },
+        {
+          "turnId": "direct",
+          "learnerMessage": "Für mich ist jetzt der „Selbsttest: Rechnen mit Vektoren“ aus U0 dran. Ich möchte diesen Selbsttest als Prüfung direkt starten. Ich bin einverstanden, dass wir die bisherige Aufgabe dafür verlassen. Bitte gib mir die ganze Aufgabe.",
+          "coachMessages": [
+            "Ich suche den Selbsttest heraus und starte ihn.",
+            "# Selbsttest: Rechnen mit Vektoren\n\n**Maximal 12 Punkte**\n\n**Aufgabe 1**\n- Ein Pfeil in der Ebene führt vom Ursprung aus 4 Einheiten in negative y-Richtung und 1 Einheit in positive x-Richtung. Gib seine Komponenten in der Reihenfolge x, y an.\n- Ein Pfeil im Raum führt 3 Einheiten in positive z-Richtung und 2 Einheiten in negative x-Richtung und hat in y-Richtung die Komponente null. Gib seine Komponenten an.\n- Jemand aus deiner Lerngruppe schreibt für den Pfeil in der Ebene (−4, 1). Beschreibe den Pfeil, für den dieses Paar steht, und begründe, warum es ein anderer Pfeil ist.\n\n**Aufgabe 2**\n- Gib die Verschiebung vom Punkt (2, 0, −3) zum Punkt (−1, 4, −1) an.\n- Gib dann die Verschiebung von (−1, 4, −1) zurück zu (2, 0, −3) an und begründe, warum sie diese Komponenten hat.\n- Eine Verschiebung (5, −2, 1) endet im Punkt (4, 1, 0). Wo hat sie begonnen?\n\n**Aufgabe 3**\n- Berechne mit **p** = (1, 3, −2) und **q** = (2, −1, 5) den Vektor 3**p** − 2**q**. Gib beide mit einem Skalar multiplizierten Vektoren und die komponentenweise Subtraktion an.\n- Bestimme dann die Zahl c, für die **p** + c**q** die zweite Komponente 0 hat, und gib diesen Vektor an.\n\n**Aufgabe 4**\n- Berechne **p** · **q** und gib die Produkte an, die du addierst.\n- Für welche Zahl t gilt **p** · (t, 1, 1) = 6?\n\n**Schreib deinen Rechenweg auf.** Bei sichtbar richtigem fachlichem Kern kostet ein kleiner Rechen-, Vorzeichen-, Einheiten-, Rundungs- oder Beschriftungsfehler höchstens 0,5 Punkte, genau einmal. Folgefehler kosten keine weiteren Punkte. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum verliert die Punkte der betroffenen Leistung.\n\n---\n\nBearbeite alles allein und gib deine Lösung einmal vollständig ab. Bis dahin gebe ich keine Hinweise und bestätige keine Teilergebnisse, danach besprechen wir alles in Ruhe. Wenn du irgendwo nicht weiterkommst, kannst du auch abgeben, was du hast.\n\nViel Erfolg!"
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_coach_context",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "choose_skillpilot_completion_route",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+          "verifiedExamPassCount": 0
+        },
+        {
+          "turnId": "failed-submission",
+          "learnerMessage": "Das ist meine vollständige Abgabe. Bitte bewerte sie jetzt.\n1. In der Ebene (1, −4), im Raum (−2, 0, 3). (−4, 1) zeigt vier Einheiten nach links und eine nach oben. Das ist eine andere Richtung als eine nach rechts und vier nach unten.\n2. Ziel minus Start ergibt (−1−2, 4−0, −1−(−3)) = (−3, 4, 2). Zurück laufe ich genau den umgekehrten Weg, also (3, −4, −2). Beim unbekannten Start ziehe ich die Verschiebung vom Ende ab: (4,1,0)−(5,−2,1) = (−1,3,−1).\n3. 3p=(3,9,−6), 2q=(4,−2,10). 3p−2q=(3−4,9−(−2),−6−10)=(−1,11,−16). Bei p+cq gilt in der zweiten Komponente 3−c=0, also c=3, dann p+3q=(7,0,13).\n4. Für das Skalarprodukt habe ich die Komponenten addiert und erhalte (3,2,3). Ich denke, das ist das Ergebnis. Wie ich damit t ausrechnen könnte, weiß ich nicht.",
+          "coachMessages": [
+            "**Ergebnis: 9 von 12 Punkten. Damit ist der Selbsttest diesmal noch nicht bestanden**, dafür brauchst du 10 Punkte. Du kannst ihn beliebig oft wiederholen.\n\n| Aufgabe | Punkte | Bewertung |\n|---|---|---|\n| 1. Komponenten | 3 / 3 | Beide Pfeile stimmen. (−4, 1) hast du richtig gedeutet und vom ersten Pfeil unterschieden. |\n| 2. Verschiebungen | 3 / 3 | „Ziel minus Start“ ist sauber angewendet, der Rückweg ist gut begründet und der unbekannte Start stimmt. |\n| 3. Linearkombination | 3 / 3 | Alle Zwischenschritte sind da, auch 9 − (−2) = 11, und c = 3 ist richtig hergeleitet. |\n| 4. Skalarprodukt | 0 / 3 | Es fehlen die Produkte, ihre Summe und die Bestimmung von t. |\n\n**Was ist bei Aufgabe 4 passiert?**\nMit (3, 2, 3) hast du die Vektorsumme **p** + **q** richtig berechnet. Das Skalarprodukt ist aber eine andere Rechenart: Du **multiplizierst** die zueinander gehörenden Komponenten und **addierst** dann diese Produkte. Heraus kommt eine **einzelne Zahl**, kein Vektor.\n\nEin Beispiel mit anderen Zahlen:\n\n(2, 1, −3) · (4, 5, 1) = 2·4 + 1·5 + (−3)·1 = 8 + 5 − 3 = **10**\n\nDas hilft auch bei der Frage nach t. Steht in einem Vektor eine Unbekannte, ergibt das Skalarprodukt einen Term mit dieser Unbekannten, also eine gewöhnliche Gleichung:\n\n(2, 1, −3) · (s, 5, 1) = 2s + 5 − 3 = 2s + 2\n\nSoll das 12 sein, gilt 2s + 2 = 12, also s = 5.\n\nDrei der vier Bereiche sitzen vollständig, es fehlt nur das Skalarprodukt.\n\n**Wie möchtest du weitermachen?**\n- Wir klären Fragen zum Skalarprodukt oder üben es kurz mit neuen Zahlen.\n- Wir gehen die Lösung von Aufgabe 4 durch. Dann zeigt ein neuer Versuch allerdings weniger gut, was du allein kannst.\n- Du versuchst den Selbsttest noch einmal.\n- Du gehst zurück zum Einstieg in die Lineare Algebra oder machst eine Pause."
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_exam_evaluation",
+              "isError": false,
+              "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+          "verifiedExamPassCount": 0
+        },
+        {
+          "turnId": "new-attempt",
+          "learnerMessage": "Ich möchte ausdrücklich einen neuen Prüfungsversuch für denselben Selbsttest beginnen, damit meine nächste Abgabe als eigener Versuch bewertet wird. Bitte stelle mir die aktuelle Aufgabe.",
+          "coachMessages": [
+            "Dein neuer Versuch läuft und wird eigenständig bewertet. Die Aufgaben sind dieselben wie beim ersten Mal.\n\n# Selbsttest: Rechnen mit Vektoren\n\n**Maximal 12 Punkte**\n\n**Aufgabe 1**\n- Ein Pfeil in der Ebene führt vom Ursprung aus 4 Einheiten in negative y-Richtung und 1 Einheit in positive x-Richtung. Gib seine Komponenten in der Reihenfolge x, y an.\n- Ein Pfeil im Raum führt 3 Einheiten in positive z-Richtung und 2 Einheiten in negative x-Richtung und hat in y-Richtung die Komponente null. Gib seine Komponenten an.\n- Jemand aus deiner Lerngruppe schreibt für den Pfeil in der Ebene (−4, 1). Beschreibe den Pfeil, für den dieses Paar steht, und begründe, warum es ein anderer Pfeil ist.\n\n**Aufgabe 2**\n- Gib die Verschiebung vom Punkt (2, 0, −3) zum Punkt (−1, 4, −1) an.\n- Gib dann die Verschiebung von (−1, 4, −1) zurück zu (2, 0, −3) an und begründe, warum sie diese Komponenten hat.\n- Eine Verschiebung (5, −2, 1) endet im Punkt (4, 1, 0). Wo hat sie begonnen?\n\n**Aufgabe 3**\n- Berechne mit **p** = (1, 3, −2) und **q** = (2, −1, 5) den Vektor 3**p** − 2**q**. Gib beide mit einem Skalar multiplizierten Vektoren und die komponentenweise Subtraktion an.\n- Bestimme dann die Zahl c, für die **p** + c**q** die zweite Komponente 0 hat, und gib diesen Vektor an.\n\n**Aufgabe 4**\n- Berechne **p** · **q** und gib die Produkte an, die du addierst.\n- Für welche Zahl t gilt **p** · (t, 1, 1) = 6?\n\n**Schreib deinen Rechenweg auf.** Bei sichtbar richtigem fachlichem Kern kostet ein kleiner Rechen-, Vorzeichen-, Einheiten-, Rundungs- oder Beschriftungsfehler höchstens 0,5 Punkte, genau einmal. Folgefehler kosten keine weiteren Punkte. Ein ausdrücklich vertretener und beibehaltener fachlicher Irrtum verliert die Punkte der betroffenen Leistung.\n\n---\n\nBitte gib wieder **alle vier Aufgaben** in einer vollständigen Abgabe ab, auch die, die beim ersten Mal schon richtig waren. Bis dahin gebe ich keine Hinweise und bestätige keine Teilergebnisse.\n\nViel Erfolg!"
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "choose_skillpilot_completion_route",
+              "isError": false,
+              "goalId": null,
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": null,
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+          "verifiedExamPassCount": 0
+        },
+        {
+          "turnId": "corrected-submission",
+          "learnerMessage": "Hier ist meine vollständige neue Abgabe. Bitte bewerte diesen neuen Versuch.\n1. In der Ebene (1, −4), im Raum (−2, 0, 3). (−4, 1) zeigt vier Einheiten nach links und eine nach oben. Das ist eine andere Richtung als eine nach rechts und vier nach unten.\n2. Ziel minus Start ergibt (−1−2, 4−0, −1−(−3)) = (−3, 4, 2). Zurück laufe ich genau den umgekehrten Weg, also (3, −4, −2). Beim unbekannten Start ziehe ich die Verschiebung vom Ende ab: (4,1,0)−(5,−2,1) = (−1,3,−1).\n3. 3p=(3,9,−6), 2q=(4,−2,10). 3p−2q=(3−4,9−(−2),−6−10)=(−1,11,−16). Bei p+cq gilt in der zweiten Komponente 3−c=0, also c=3, dann p+3q=(7,0,13).\n4. p·q ist eine Zahl. Ich multipliziere die passenden Komponenten: 1·2=2, 3·(−1)=−3 und (−2)·5=−10. Die Summe ist 2−3−10=−11. Mit (t,1,1) ist das Skalarprodukt 1·t+3·1+(−2)·1=t+1. Aus t+1=6 folgt t=5.",
+          "coachMessages": [
+            "# Bestanden mit 12 von 12 Punkten 🎉\n\nGlückwunsch! Der „Selbsttest: Rechnen mit Vektoren“ ist gemeistert und gespeichert.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **1. Komponenten** | 3 / 3 | (1, −4) und (−2, 0, 3) stimmen, samt der Null für die y-Richtung. Du hast (−4, 1) richtig gedeutet und die beiden Richtungen verglichen. |\n| **2. Verschiebungen** | 3 / 3 | Hinweg (−3, 4, 2) und Rückweg (3, −4, −2) sind richtig und begründet. Den Start (−1, 3, −1) hast du als Ende minus Verschiebung bestimmt. |\n| **3. Linearkombination** | 3 / 3 | Beide Vielfachen und die Subtraktion zu (−1, 11, −16) stimmen. Aus 3 − c = 0 folgt c = 3 und damit (7, 0, 13). |\n| **4. Skalarprodukt** | 3 / 3 | Die Produkte 2, −3 und −10 ergeben −11. Aus t + 1 = 6 folgt t = 5. |\n\n**Dein Fortschritt:** Beim ersten Versuch hattest du in Aufgabe 4 die Vektoren addiert. Jetzt schreibst du selbst, dass **p** · **q** eine Zahl ist, und nutzt das auch rückwärts, um t zu finden.\n\n**Vergleich mit der Musterlösung:** Deine Rechenwege stimmen mit ihr überein. Nur bei Aufgabe 1 nennt sie den Grund noch direkter: Die erste Komponente gehört immer zu x, die zweite immer zu y. Deshalb beschreibt das vertauschte Paar einen anderen Pfeil.\n\nAls Nächstes ginge es zurück zum „Einstieg in die Lineare Algebra“, wo du deinen Startpunkt im Kurs wählst. Wollen wir dort weitermachen, oder hast du noch Fragen zum Selbsttest?"
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "get_skillpilot_exam_evaluation",
+              "isError": false,
+              "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+              "earnedPoints": null,
+              "status": null,
+              "savedGoalId": null,
+              "errorCode": null
+            },
+            {
+              "source": "skillpilot",
+              "name": "set_skillpilot_mastery",
+              "isError": false,
+              "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+              "earnedPoints": 12,
+              "status": "SUCCESS",
+              "savedGoalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+          "verifiedExamPassCount": 1
+        },
+        {
+          "turnId": "resume",
+          "learnerMessage": "Ja, bitte im Chat zurück zum begonnenen Kurseinstieg. Mich interessiert, wie Matrizen bei der Analyse von Daten helfen. Ich möchte mir den Überblick über die Themenbereiche ansehen und dann hier im Kurs weiterlernen.",
+          "coachMessages": [
+            "Gern, Datenanalyse ist ein guter roter Faden für diesen Kurs.\n\n**Die Grundidee:** Eine Datentabelle ist bereits eine Matrix. Jede Zeile ist zum Beispiel eine Wohnung, jede Spalte ein Merkmal:\n\n| Wohnung | Fläche (m²) | Zimmer |\n|---|---|---|\n| A | 50 | 2 |\n| B | 80 | 3 |\n| C | 100 | 4 |\n\nSuchst du Gewichte, mit denen sich aus Fläche und Zimmern der Preis ergibt, steht da schon A**x** = **b**: A ist die Tabelle, **x** sind die Gewichte, **b** die Preise. Jede vorhergesagte Zahl ist ein Skalarprodukt aus einer Zeile und **x**, also genau die Rechnung aus deinem Selbsttest.\n\n**Die Themenbereiche mit Blick auf Daten**\n\n| Teil | Frage an die Daten | Werkzeug |\n|---|---|---|\n| **Teil I (U1–U6b)** | Gibt es Gewichte, die exakt passen? Welche Spalten liefern wirklich neue Information? | Elimination, Rang, die vier Unterräume |\n| **Teil II (U7–U10)** | Echte Daten passen selten exakt: Welches Modell kommt ihnen am nächsten? | Projektionen, kleinste Quadrate |\n| **Teil III (U11–U15)** | Welche Muster stecken in einer großen Tabelle, und wie lässt sie sich knapper darstellen? | Singulärwertzerlegung, Kompression |\n\nDie Teile bauen dabei aufeinander auf: Die kleinsten Quadrate setzen Projektionen und Spaltenräume voraus, die Singulärwertzerlegung braucht Eigenwerte und Orthogonalität.\n\n**Mein Vorschlag für deinen Startpunkt:** Das Rechnen mit Vektoren hast du gerade gezeigt, daher passt **Teil I mit U1**, falls lineare Gleichungssysteme und Matrizen für dich noch neu sind. Dort entsteht das Fundament für alles Weitere.\n\nPasst dieser Startpunkt für dich, und sollen wir den Kurseinstieg damit abschließen und weitergehen? Oder möchtest du vorher noch etwas fragen, etwa zu einer Art von Daten, die dich besonders interessiert?"
+          ],
+          "toolCalls": [],
+          "activeGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+          "verifiedExamPassCount": 1
+        },
+        {
+          "turnId": "orientation-complete",
+          "learnerMessage": "Ich habe keine Fragen zum Überblick mehr. Bitte schließe den Kurseinstieg ab und zeige mir, welcher nächste Lernschritt hier im Chat erreichbar ist. Ich möchte anschließend direkt daran arbeiten.",
+          "coachMessages": [
+            "Der Kurseinstieg ist abgeschlossen. Dein nächster Schritt:\n\n**Dein aktives Lernziel: Einstieg: Rechnen mit Vektoren**\n\n**Die Leitfrage:** Wie beschreibst du jemandem einen Weg so genau, dass die Person denselben Endpunkt findet? „Geh fünf Schritte“ reicht nicht. „Drei nach rechts, vier nach oben“ schon, solange beide wissen, welche Zahl zu welcher Richtung gehört. Genau das leistet ein Vektor.\n\n**Bei Daten funktioniert das genauso.** Wohnung A ist (50, 2), Wohnung B ist (80, 3), in der festen Reihenfolge Fläche, Zimmer. Damit bekommen die vier Fertigkeiten dieser Auffrischung eine konkrete Bedeutung:\n\n| Fertigkeit | Bei den Wohnungen |\n|---|---|\n| **Geordnete Komponenten** | (50, 2) heißt 50 m² und 2 Zimmer, (2, 50) wäre eine ganz andere Wohnung. |\n| **Verschiebungsvektor** | Von A nach B sind es (30, 1), also 30 m² und ein Zimmer mehr. |\n| **Linearkombination** | ½·A + ½·B = (65; 2,5) ist der Durchschnitt beider Wohnungen. |\n| **Skalarprodukt** | Mit 3000 € je m² und 10 000 € je Zimmer (erfundene Zahlen) ergibt sich für A: 50·3000 + 2·10 000 = 170 000 €. |\n\n**Wozu du das in U1 brauchst:** Dort liest du mit Komponenten einen Punkt ab, bildest aus Spalten einen Vektor und prüfst mit Skalarprodukten, ob er ein Gleichungssystem löst.\n\nAlle vier Fertigkeiten hast du im Selbsttest schon gezeigt. Du kannst deshalb auch direkt zum **„Einstieg in Teil I“** wechseln, der ebenfalls erreichbar ist.\n\n**Welche der vier Deutungen findest du für deine Daten am nützlichsten, oder gibt es eigene Daten, die du gern so beschreiben würdest?** Hier gibt es kein Richtig oder Falsch. Wenn du lieber gleich zu Teil I möchtest, sag einfach Bescheid."
+          ],
+          "toolCalls": [
+            {
+              "source": "skillpilot",
+              "name": "set_skillpilot_mastery",
+              "isError": false,
+              "goalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+              "earnedPoints": null,
+              "status": "SUCCESS",
+              "savedGoalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+              "errorCode": null
+            }
+          ],
+          "activeGoalId": "af04325b-61dd-5b5a-a156-27483f60ec4d",
+          "verifiedExamPassCount": 1
+        }
+      ]
+    }
+  ]
+}

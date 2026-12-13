@@ -56,11 +56,13 @@ function codexArgs(endpoint, instructions) {
     ...disabledFeatures.flatMap(feature => ['--disable', feature]), '-']
 }
 
-function createBridge() {
+function createBridge(forward) {
   const path = `/${randomUUID()}`
   const expectedCalls = []
   let acknowledgedCalls = 0
   let tools, child, childDone, pending, replyToCall, fault, finalMessage, usage
+  const coachMessages = []
+  const completedTools = []
   let completedTurns = 0
 
   function fail(message) {
@@ -100,6 +102,13 @@ function createBridge() {
         case 'resources/templates/list': answer({ resourceTemplates: [] }); return
         case 'tools/call': {
           const { name, arguments: args } = params ?? {}
+          if (forward) {
+            assert.ok(tools.some(tool => tool.name === name) && expectedCalls.length < 16 && !fault,
+              'Unexpected or excessive call in a local assessment turn')
+            expectedCalls.push(name)
+            answer(await forward(name, args))
+            return
+          }
           if (fault || !pending || name !== pending.name || !args || typeof args !== 'object' || Array.isArray(args)) {
             reply(response, id, { error: { code: -32602, message: 'Call outside the isolated test turn' } })
             fail('Codex made an unexpected MCP tool call')
@@ -140,15 +149,18 @@ function createBridge() {
       fail('Codex attempted an action outside the isolated MCP tools')
       return
     }
-    if (item.type === 'mcp_tool_call' && (item.server !== serverName || item.tool !== expectedCalls[acknowledgedCalls])) {
+    if (item.type === 'mcp_tool_call' && (item.server !== serverName || (!forward && item.tool !== expectedCalls[acknowledgedCalls]))) {
       fail('Codex did not acknowledge precisely the learner turn MCP calls')
       return
     }
     if (event.type === 'item.completed' && item.type === 'mcp_tool_call') {
       if (item.status !== 'completed') fail('Codex did not acknowledge precisely the learner turn MCP calls')
-      else acknowledgedCalls++
+      else { completedTools.push(item.tool); acknowledgedCalls++ }
     }
-    if (event.type === 'item.completed' && item.type === 'agent_message') finalMessage = item.text
+    if (event.type === 'item.completed' && item.type === 'agent_message') {
+      finalMessage = item.text
+      coachMessages.push(item.text)
+    }
   }
 
   return {
@@ -186,6 +198,13 @@ function createBridge() {
       assert.ok(replyToCall, 'Codex was not waiting for an MCP result')
       replyToCall(result)
       replyToCall = undefined
+    },
+    async finishChat() {
+      const success = await childDone
+      if (fault) throw fault
+      assert.ok(success && completedTurns === 1 && coachMessages.length, 'Codex did not complete the local assessment turn')
+      assert.deepEqual(completedTools, expectedCalls, 'Completed tools differ from the forwarded assessment calls')
+      return { coachMessages, calls: completedTools }
     },
     async finish(result) {
       this.reply(result)
@@ -228,6 +247,25 @@ export async function runCodexJourneyTurn(fixture, options,
     const usage = await bridge.finish(receipt.result)
     return { ...receipt, mode: 'codex', modelRequests: null, pauseAcknowledged: true, saveAcknowledged: true,
       ...(Object.keys(usage).length ? { usage } : {}) }
+  } finally {
+    await bridge.close()
+    await rm(scratch, { recursive: true, force: true })
+  }
+}
+
+/** Conduct one unscripted local learner turn with only the package's model-visible tools. */
+export async function runCodexAssessmentTurn(payload, forward,
+  { environment = process.env, spawnProcess = spawn, checkLogin = spawnSync } = {}) {
+  assert.ok(!environment.CI, 'The opt-in Codex assessment runs locally')
+  const env = Object.fromEntries(localAuthEnvironment.filter(key => environment[key]).map(key => [key, environment[key]]))
+  const scratch = await mkdtemp(join('/tmp', 'skillpilot-codex-assessment-'))
+  const bridge = createBridge(forward)
+  try {
+    const login = checkLogin('codex', ['login', 'status'], { cwd: scratch, env, timeout: 10_000, encoding: 'utf8' })
+    assert.ok(login.status === 0 && /Logged in using ChatGPT/u.test(`${login.stdout}\n${login.stderr}`), 'Codex requires a ChatGPT login')
+    await bridge.listen()
+    bridge.start(payload, scratch, env, spawnProcess)
+    return await bridge.finishChat()
   } finally {
     await bridge.close()
     await rm(scratch, { recursive: true, force: true })

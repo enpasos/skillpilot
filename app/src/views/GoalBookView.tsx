@@ -19,6 +19,7 @@ import {
 import { LanguageToggle } from '../components/LanguageToggle'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { InlineMathText } from '../components/InlineMathText'
+import { MathText } from '../components/MathText'
 import { GoalBookMarkdown } from '../components/GoalBookMarkdown'
 import { GoalBookChapterTree } from '../components/GoalBookChapterTree'
 import { GoalBookOriginalSources } from '../components/GoalBookOriginalSources'
@@ -539,7 +540,7 @@ const ChapterIntroduction: React.FC<{
           <ul className="mt-2 space-y-2 text-sm text-text-primary">
             {introduction.practiceMaterial.map((material) => (
               <li key={`${material.url}|${material.sections.join(',')}`}>
-                <a href={material.url} rel="noreferrer noopener" className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300">{material.title}</a>
+                <a href={material.url} rel="noreferrer noopener" className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300"><MathText text={material.title} /></a>
                 <span className="text-text-secondary"> · {material.sections.join(', ')} · {material.provider} · {material.license}</span>
               </li>
             ))}
@@ -675,7 +676,7 @@ const GoalPage: React.FC<{
           <ul className="mt-2 space-y-2 text-sm text-text-primary">
             {page.linkedMaterial.map((material) => (
               <li key={`${material.url}|${material.sections.join(',')}`}>
-                <a href={material.url} rel="noreferrer noopener" className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300">{material.title}</a>
+                <a href={material.url} rel="noreferrer noopener" className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300"><MathText text={material.title} /></a>
                 <span className="text-text-secondary"> · {material.sections.join(', ')} · {material.provider} · {material.license}</span>
               </li>
             ))}
