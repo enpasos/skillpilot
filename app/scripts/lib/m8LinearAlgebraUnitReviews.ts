@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, lstatSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
@@ -254,7 +254,7 @@ function checkHeadlessBinding(record: FeedbackFile, courseDir: string, goals: Ma
 interface CodexObservation extends FeedbackRecord {
   provider: string; runtime: string; autoPilot: boolean; examGoalId: string; archiveSha256: string; hostVersion: string
   startedAt: string; completedAt: string; entryActiveGoalId: string; entryVerifiedExamPassCount: number
-  sourceFiles: Record<string, string>; savedPass: HeadlessExchange['savedPass'] & { taskRevision: string; rubricRevision: string }
+  observer?: string; caseFile?: string; unitId?: string; sourceFiles: Record<string, string>; savedPass: HeadlessExchange['savedPass'] & { taskRevision: string; rubricRevision: string }
   turns: (FeedbackTurn & { phase: string; calls: string[]; verifiedExamPassCountBefore: number; storedScores: number[]; completionChoices: string[] | null })[]
 }
 const openAiCatalog = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
@@ -265,16 +265,20 @@ const openAiSharedHarness = ['scripts/openai_codex_journey_actor.mjs', 'scripts/
   'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java']
 
 /** The historical U1 observation and the independently selected case bind their own executed fixtures. */
-export function openAiExamHarnessSources(unitId: string, observer: string) {
+export function openAiExamHarnessSources(repo: string, unitId: string, observer: string) {
   if (unitId === '7306eed2-7efa-5f27-a91f-af2443aa26ca' && observer === 'OpenAiDeCoachEndToEndIntegrationTest.codexAlgebraU1ExamFeedback') {
     return [...openAiSharedHarness, 'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java']
   }
-  assert(unitId === '0913a6db-1ef8-5a3b-964c-cb8079928ab2' && observer === 'OpenAiCodexCaseIntegrationTest.observeSelectedExam(u6b-graph)',
-    'The OpenAI observer is not bound to this unit and assessment fixture')
+  const match = /^OpenAiCodexCaseIntegrationTest\.observeSelectedExam\(([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\)$/.exec(observer)
+  assert(match && match[0] === observer && match[1].length <= 48, 'The OpenAI observer is not bound to a local exam fixture')
+  const fixture = 'backend/src/test/resources/openai-codex/' + match[1] + '.json'
+  const source = join(repo, fixture)
+  assert(existsSync(source) && lstatSync(source).isFile(), 'Missing or indirect prepared exam fixture')
+  const data = JSON.parse(readFileSync(source, 'utf8')) as PreparedExamCase
+  assert.equal(unitId, data.unitId, 'Prepared case belongs to another unit')
   return [...openAiSharedHarness, 'scripts/lib/openai_plugin_config.mjs',
     'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexCaseIntegrationTest.java',
-    'backend/src/test/java/com/skillpilot/backend/openai/de/oauth/OpenAiDeSecureOAuthTestServer.java',
-    'backend/src/test/resources/openai-codex/u6b-graph.json']
+    'backend/src/test/java/com/skillpilot/backend/openai/de/oauth/OpenAiDeSecureOAuthTestServer.java', fixture]
 }
 
 interface PreparedExamCase { unitId: string; examId: string; phaseMessages: Record<string, string> }
@@ -285,6 +289,15 @@ export function checkPreparedExamTurns(unitId: string, goalId: string, turns: { 
   assert.equal(goalId, fixture.examId, 'Prepared case belongs to another exam')
   assert.deepEqual(turns.map(turn => [turn.phase, turn.learnerMessage]),
     Object.entries(fixture.phaseMessages), 'Observed learner turns differ from the selected prepared exam case')
+}
+
+/** The executed observer supplies these fields independently of the assembled file. */
+export function checkSelectedExamSource(exchange: Pick<CodexObservation, 'observer' | 'caseFile' | 'unitId' | 'assessmentId' | 'turns'>,
+  observer: string, unitId: string, fixture: string, data: PreparedExamCase) {
+  assert.equal(exchange.observer, observer, 'The recorded OpenAI observer differs from the selected runner')
+  assert.equal(exchange.caseFile, fixture, 'The recorded OpenAI case source differs from the selected fixture')
+  assert.equal(exchange.unitId, unitId, 'The recorded OpenAI case belongs to another unit')
+  checkPreparedExamTurns(unitId, exchange.assessmentId, exchange.turns, data)
 }
 
 /** The credential-free exam turns and their independent database reads share one local, authed, model-driven session. */
@@ -330,7 +343,7 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<
   const module = join(repo, 'scripts/openai_dialog_eval.mjs')
   const { bindDialogSubmissionPackage } = createRequire(import.meta.url)(module) as { bindDialogSubmissionPackage(): { report: { archiveSha256: string } } }
   const archive = bindDialogSubmissionPackage().report.archiveSha256
-  const sourceNames = [...openAiSources.map(n => 'backend/src/main/java/com/skillpilot/backend/' + n), ...openAiExamHarnessSources(record.unitId, record.observer)]
+  const sourceNames = [...openAiSources.map(n => 'backend/src/main/java/com/skillpilot/backend/' + n), ...openAiExamHarnessSources(repo, record.unitId, record.observer)]
   for (const exchange of record.records as CodexObservation[]) {
     sameIds(Object.keys(exchange.sourceFiles), [openAiCatalog, ...sourceNames], 'Incomplete OpenAI exam source bindings')
     assert.match(exchange.sourceFiles[openAiCatalog], /^sha256:[a-f0-9]{64}$/, 'Missing original full-course digest')
@@ -341,7 +354,14 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<
       }
     }
     const fixture = sourceNames.find(path => path.startsWith('backend/src/test/resources/openai-codex/'))
-    if (fixture) checkPreparedExamTurns(record.unitId, exchange.assessmentId, exchange.turns, JSON.parse(readFileSync(join(repo, fixture), 'utf8')))
+    if (fixture) {
+      const prepared = JSON.parse(readFileSync(join(repo, fixture), 'utf8'))
+      const unit = goals.get(record.unitId)
+      assert(unit?.contains?.includes(exchange.assessmentId), 'The current unit does not contain the observed exam')
+      assert.equal(prepared.courseId, JSON.parse(readFileSync(join(repo, openAiCatalog), 'utf8')).landscapeId, 'Prepared case belongs to another course')
+      assert.equal(prepared.examTitle, goals.get(exchange.assessmentId)?.title, 'Prepared case names a different exam title')
+      checkSelectedExamSource(exchange, record.observer, record.unitId, fixture, prepared)
+    }
     const goal = goals.get(exchange.assessmentId), next = goals.get(exchange.observedNextGoalId ?? '')
     assert(goal?.examData && next, 'Missing the observed OpenAI exam or its real continuation')
     checkCodexExamObservation(exchange, goal, next, archive)
