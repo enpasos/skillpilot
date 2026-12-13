@@ -349,6 +349,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
     /** Score concrete response states against the released step IDs, independently of the threshold. */
     private double incompleteSubmissionScore(LearningGoal goal, JsonNode scoring) {
         final Set<String> missing;
+        Map<String, Double> partialCredits = Map.of();
         final double expected;
         switch (goal.getShortKey()) {
             case "linear-algebra-u0-check" -> {
@@ -382,6 +383,18 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 missing = Set.of("palu-upper");
                 expected = 12.75;
             }
+            case "linear-algebra-u4-closing-task-subspaces" -> {
+                // Both columns are stated, but the submission proves neither inclusion for the proposed plane.
+                missing = Set.of("column-construct");
+                partialCredits = Map.of("column-construct", 0.25);
+                expected = 11.75;
+            }
+            case "linear-algebra-u4-closing-task-nullspace" -> {
+                // For an arbitrary M the submission checks only M0=0, without proving closure.
+                missing = Set.of("nullspace-proof");
+                partialCredits = Map.of("nullspace-proof", 0.25);
+                expected = 9.5;
+            }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
                 // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
                 missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
@@ -393,10 +406,16 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         Set<String> omitted = new HashSet<>();
         for (var step : scoring.path("steps")) {
             String id = step.path("id").asText();
-            if (missing.contains(id)) omitted.add(id);
-            else score += step.path("points").asDouble();
+            if (missing.contains(id)) {
+                omitted.add(id);
+                double retained = partialCredits.getOrDefault(id, 0.0);
+                assertThat(retained).isGreaterThanOrEqualTo(0.0).isLessThan(step.path("points").asDouble());
+                score += retained;
+            } else {
+                score += step.path("points").asDouble();
+            }
         }
-        assertThat(omitted).isEqualTo(missing);
+        assertThat(omitted).containsAll(partialCredits.keySet()).isEqualTo(missing);
         assertThat(score).as("score for the specific omitted performance").isEqualTo(expected);
         assertThat(score).isLessThan(scoring.path("passingPoints").asDouble());
         return score;
