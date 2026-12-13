@@ -103,6 +103,9 @@ function checkAssessments(file: Case, goals: Map<string, LearningGoal>, ids: str
 export const coachBackendSources = ['connectors/claude/v1/mcp/ClaudeV1CoachContextProjector.java', 'connectors/claude/v1/mcp/ClaudeV1McpContractAdapter.java',
     'connectors/claude/v1/mcp/ClaudeV1SessionCoordinator.java', 'service/LearnerService.java', 'service/VerifiedExamPassService.java']
 
+const cardSources = ['service/srs/SrsCardScope.java', 'service/srs/SrsCardRelease.java']
+const walkSources = [...coachBackendSources, ...cardSources]
+
 function backendSource(courseDir: string, name: string) {
   return sha(readFileSync(resolve(courseDir, '../../../..', 'backend/src/main/java/com/skillpilot/backend', name)))
 }
@@ -112,8 +115,8 @@ function checkedRun(directory: string, runner: string, courseDir: string, mode: 
   assert.equal(sha(readFileSync(runner)), index.runnerSha256, 'Walkthrough implementation changed')
   const trace: Run = JSON.parse(checkedFile(directory, index[mode], mode + '.json'))
   assert.equal(trace.schemaVersion, 2, 'The walkthrough predates backend source binding')
-  sameIds(Object.keys(trace.backendSources ?? {}), coachBackendSources, 'Incomplete walkthrough backend binding')
-  for (const name of coachBackendSources) {
+  sameIds(Object.keys(trace.backendSources ?? {}), walkSources, 'Incomplete walkthrough backend binding')
+  for (const name of walkSources) {
     assert.equal(backendSource(courseDir, name), trace.backendSources[name], 'Walkthrough backend changed: ' + name)
   }
   assert.equal(trace.autoPilot, mode === 'autopilot', 'Wrong AutoPilot mode')
@@ -198,7 +201,7 @@ interface HeadlessExchange extends FeedbackRecord {
   savedPass: { earnedPoints: number; passingPoints: number; maxPoints: number; fingerprint: string }
 }
 interface FeedbackFile { provider?: string; syntheticLearnerInput?: boolean; unitId: string; contextSha256: string; source: string; observer: string; records: FeedbackRecord[]
-  hostHarnessSha256?: string; sourceCommit?: string }
+  hostHarnessSha256?: string; sourceCommit?: string; runtimeDependencies?: Record<string, string> }
 
 function checkFeedbackTurns(exchange: FeedbackRecord) {
   const { turns, assessmentId } = exchange
@@ -389,6 +392,13 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<
     const goal = goals.get(exchange.assessmentId), next = goals.get(exchange.observedNextGoalId ?? '')
     assert(goal?.examData && next, 'Missing the observed OpenAI exam or its real continuation')
     checkCodexExamObservation(exchange, goal, next, archive)
+  }
+  for (const name of cardSources) {
+    const path = 'backend/src/main/java/com/skillpilot/backend/' + name
+    if (record.runtimeDependencies?.[path] !== backendSource(courseDir, name)) {
+      throw new HistoricalFeedbackError('Card release differs from the observed backend: ' + name, {
+        sourceCommit: record.sourceCommit, exchange: reference.exchange, independentReview: reference.review, changedBackendSource: path })
+    }
   }
 }
 

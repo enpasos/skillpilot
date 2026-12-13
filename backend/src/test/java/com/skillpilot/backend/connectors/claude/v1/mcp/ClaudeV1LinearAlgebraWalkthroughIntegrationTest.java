@@ -20,6 +20,8 @@ import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.service.DeckResourceService;
 import com.skillpilot.backend.service.LearnerService;
 import com.skillpilot.backend.service.VerifiedExamPassService;
+import com.skillpilot.backend.service.srs.SrsCardRelease;
+import com.skillpilot.backend.service.srs.SrsCardScope;
 import com.skillpilot.backend.service.srs.SrsCard;
 import com.skillpilot.backend.service.srs.SrsCardSelection;
 import com.skillpilot.backend.service.srs.SrsCardStateStore;
@@ -264,7 +266,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
     private static Map<String, String> backendSources() throws Exception {
         var result = new TreeMap<String, String>();
         for (Class<?> type : List.of(ClaudeV1CoachContextProjector.class, ClaudeV1McpContractAdapter.class,
-                ClaudeV1SessionCoordinator.class, LearnerService.class, VerifiedExamPassService.class)) {
+                ClaudeV1SessionCoordinator.class, LearnerService.class, VerifiedExamPassService.class,
+                SrsCardScope.class, SrsCardRelease.class)) {
             String name = type.getName().substring("com.skillpilot.backend.".length()).replace('.', '/') + ".java";
             byte[] bytes = Files.readAllBytes(Path.of("src/main/java/com/skillpilot/backend").resolve(name));
             result.put(name, "sha256:" + HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)));
