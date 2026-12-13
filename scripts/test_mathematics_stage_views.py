@@ -1143,6 +1143,22 @@ class MathematicsStageViewsTest(unittest.TestCase):
         finally:
             n.he_q3_groups = configured
 
+    def test_q4_opening_is_only_a_hessian_target(self):
+        n = self.normalizer
+        opening = 'd21d3651-bec2-5511-a63b-379438f8d648'
+        targets = set()
+        for path in VIEW_DIR.glob('*.view.json'):
+            view = read(path)
+            role = n.atomic_roles(view['rootNodes']).get(opening)
+            if role == 'target' and (not view['scope'].get('jurisdiction') or n.goal_applies(opening, view['scope'])):
+                targets.add(view['viewId'])
+            if path.name in ('de-de-sekii-gk.view.json', 'de-de-sekii-lk.view.json'):
+                # The national course has no jurisdiction filter. Its whole catalog subtree
+                # otherwise presents the regional opening as its own target.
+                self.assertEqual(role, 'prerequisiteOnly')
+                self.assertIn(dict(kind='goalEntry', goalId=opening, projectionRole='prerequisiteOnly'), view['rootNodes'])
+        self.assertEqual(targets, set(n.he_q4_groups['viewIds']))
+
     def test_hessian_q4_groups_move_goals_and_recover_replays(self):
         def sections(nodes):
             for node in nodes:
@@ -1197,6 +1213,26 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     # A section or leaf exists exactly where it holds a regular target of the course: the Grundkurs has
                     # 25 of the 34 leaves of Q4.2, no number-theory section and no Q4.3-2.
                     expected = [key for key in children if not (course == 'gk' and key in lk_only)]
+                    complex_leaf = 'he-upper-4-q4-3-forms-arithmetic-equations'
+                    opening = 'd21d3651-bec2-5511-a63b-379438f8d648'
+                    closing = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+                    self.assertEqual(children[complex_leaf]['goalIds'][-1], closing)
+                    self.assertEqual(by_id[complex_leaf]['labelEn'], children[complex_leaf]['labelEn'])
+                    coordinates = dict(kind='goalEntry', goalId='b2fab23f-4b80-5f94-97a8-4e821a1bb642',
+                                       projectionRole='prerequisiteOnly', acquisitionPlacement=True)
+                    sequence = loose(complex_leaf)
+                    self.assertEqual(sequence[1], coordinates)
+                    ordered = [entry['goalId'] for entry in sequence if entry != coordinates]
+                    self.assertEqual(ordered[:2], [opening, '22b66c1e-50b1-505f-a388-c39131a4e1c3'])
+                    self.assertEqual(ordered, children[complex_leaf]['goalIds'])
+                    self.assertEqual([e for e in entries(by_id['q4']) if e.get('goalId') == coordinates['goalId']],
+                                     [coordinates])
+                    self.assertEqual([entry['goalId'] for entry in loose(exercises)].count(closing), 0)
+                    self.assertEqual(n.goals[opening].get('semanticKind'), 'orientation')
+                    self.assertEqual(n.goals[opening]['requires'], [])
+                    self.assertFalse(any(opening in goal.get('requires', []) for goal in n.goals.values()))
+
+
                     expected_groups = [key for key in groups if not (course == 'gk' and key in lk_only)]
                     self.assertEqual({key for key in by_id if key in children}, set(expected))
                     self.assertEqual({key for key in by_id if key in groups}, set(expected_groups))
@@ -1214,13 +1250,16 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         self.assertEqual(by_id[key]['label'], children[key]['label'])
                         self.assertEqual(structures(key), [])
                         held = atoms_under(key)
+                        if key == complex_leaf:
+                            held.remove(coordinates['goalId'])  # preparation, not a regular unit target
                         self.assertLessEqual(held, set(children[key]['goalIds']))
                         understanding = {goal for goal in held if n.goal_applies(goal, scope)
+                                         and n.goals[goal].get('semanticKind') != 'orientation'
                                          and not n.goals[goal].get('examData') and not n.goals[goal].get('nodeKind')}
                         self.assertTrue(understanding, key)
                         self.assertLessEqual(len(understanding), 8, key)
                     # Source and destination sets: each Themenfeld holds the configured goals of its leaves and nothing
-                    # else besides its preparations, which stay directly in it (W2 and the rules of the build order).
+                    # else besides its preparations. The coordinate pair is learned in the unit that uses it.
                     q4_targets = set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id['q4'])
                                                if entry.get('projectionRole') != 'prerequisiteOnly'))
                     for field in fields:
@@ -1230,7 +1269,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         targets = set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id[field])
                                                 if entry.get('projectionRole') != 'prerequisiteOnly'))
                         self.assertEqual(targets, configured & q4_targets, field)
-                        self.assertTrue(all(entry in by_id[field]['children'] for entry in entries(by_id[field])
+                        self.assertTrue(all(entry in by_id[field]['children'] or (field == q43 and entry == coordinates)
+                                            for entry in entries(by_id[field])
                                             if entry.get('projectionRole') == 'prerequisiteOnly'), field)
                     preparations = {entry['goalId'][:8] for entry in loose(q42) if entry.get('projectionRole') == 'prerequisiteOnly'}
                     self.assertEqual(preparations, {'9b339361'} if course == 'lk' else
@@ -1239,31 +1279,26 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     # in the Grundkurs their course-filtered references lie directly under Q4.3.
                     self.assertLessEqual(moves, atoms_under(q43))
                     self.assertFalse(moves & atoms_under(q42))
-                    # As in Q4.2, preparations stay directly under their field.
-                    # Keep the existing course-specific regular entries intact.
-                    coordinates = dict(kind='goalEntry', goalId='b2fab23f-4b80-5f94-97a8-4e821a1bb642',
-                                       projectionRole='prerequisiteOnly', acquisitionPlacement=True)
-                    self.assertEqual(by_id[q43]['children'][0], coordinates)
-                    self.assertEqual([entry for entry in loose(q43) if entry.get('projectionRole') == 'prerequisiteOnly'],
-                                     [coordinates])
+                    self.assertEqual([entry for entry in loose(q43) if entry.get('projectionRole') == 'prerequisiteOnly'], [])
                     if course == 'lk':
                         self.assertEqual(atoms_under(further), moves)
-                        self.assertEqual(loose(q43), [coordinates])
+                        self.assertEqual(loose(q43), [])
                     else:
-                        self.assertEqual({entry['goalId'] for entry in loose(q43)[1:]}, moves)
+                        self.assertEqual({entry['goalId'] for entry in loose(q43)}, moves)
                     # W8: the number-theory section holds only its leaves and their goals.
                     if course == 'lk':
                         self.assertEqual(loose(number_theory), [])
                         self.assertEqual(atoms_under(number_theory), {goal for key in structures(number_theory)
                                                                        for goal in children[key]['goalIds']})
                     # W2: no reference to the opened cluster stays in Q4; the deck stays directly under Q4, and the
-                    # exercises keep their fifteen references (AO moved two of the seventeen in de-he-sekii-gk).
+                    # bound unit holds the closing task of complex arithmetic. All other exercises stay put.
                     self.assertNotIn(cluster, [entry['goalId'] for entry in entries(by_id['q4'])])
                     self.assertIn(deck, [entry.get('goalId') for entry in by_id['q4']['children']])
-                    self.assertEqual(len(by_id[exercises]['children']), 15)
+                    self.assertEqual(len(by_id[exercises]['children']), 14)
                     # W13: order from the actual demand only; B5 follows B4, C6 has no edge to C5.
+                    # Only the LK still has an exercise outside the bound unit that needs Q4.3.
                     self.assertEqual({(edge['after'], edge['unit']) for edge in by_id['q4']['childOrder']['after']},
-                                     {(q41, q42), (q43, exercises), (q42, exercises)})
+                                     {(q41, q42), (q42, exercises)} | ({(q43, exercises)} if course == 'lk' else set()))
                     self.assertEqual({(edge['after'], edge['unit']) for edge in by_id[q42]['childOrder']['after']},
                                      {(a, b), (a, f), (b, c), (d, e), (d, f)} | ({(a, g)} if course == 'lk' else set()))
                     leaf_edges = {(edge['after'], edge['unit']) for key in expected_groups

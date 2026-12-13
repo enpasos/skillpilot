@@ -70,7 +70,8 @@ V15_TANGENT_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-tang
 V15_TABLE_PLACEMENT_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-table-placement-20261212.review.json")
 V15_PREPARATIONS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-preparations-20261212.review.json")
 V15_COMPLEX_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-complex-20261212.review.json")
-V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-card-origins-20261212.review.json")
+V15_CARD_ORIGINS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-card-origins-20261212.review.json")
+V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-complex-entry-20261212.review.json")
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
 REVIEW_SCHEMA_VERSION = 1
@@ -489,16 +490,22 @@ def visualization_version(owner_goal_id: str, artifact_path: str) -> str | None:
     return match.group(1)
 
 
+# First images have no edition suffix. Keep the v1 guard independent of
+# renderer manifests in historical catalogues that predate these goals.
+PRIMARY_RENDERER_OWNERS = frozenset({"d21d3651-bec2-5511-a63b-379438f8d648"})
+
+
 def reject_registered_renderer_downgrade(resources: list[dict[str, Any]]) -> None:
     """Old format may still read its historical unversioned images, never a
-    currently registered renderer's exact versioned artifact as generic AI."""
+    currently registered renderer's exact artifact as generic AI."""
     candidates = {
         (item["ownerGoalId"], item["artifactPath"])
         for item in resources
         if isinstance(item.get("ownerGoalId"), str)
         and isinstance(item.get("artifactPath"), str)
         and item.get("resourceKind") != "assessment-material"
-        and visualization_version(item["ownerGoalId"], item["artifactPath"]) is not None
+        and (visualization_version(item["ownerGoalId"], item["artifactPath"]) is not None
+             or item["ownerGoalId"] in PRIMARY_RENDERER_OWNERS)
     }
     if not candidates:
         # In a genuine old checkout, do not import the new module or touch any
@@ -510,7 +517,7 @@ def reject_registered_renderer_downgrade(resources: list[dict[str, Any]]) -> Non
         registered = {(row["ownerGoalId"], row["artifactPath"]) for row in manifest["records"]}
         overlap = candidates & registered
         if overlap:
-            raise ReviewError(f"Registered versioned renderer provenance requires review schema v2: {sorted(overlap)!r}")
+            raise ReviewError(f"Registered renderer provenance requires review schema v2: {sorted(overlap)!r}")
 
 
 def versioned_visualization_prompt(
@@ -2438,17 +2445,23 @@ def run_self_test(
                                if row["provenanceSource"] == GENERAL_DRAWING_PROVENANCE_SOURCE]
             if not general_indexes:
                 raise ReviewError("V2 self-test has no hash-bound general drawing")
-            gi = general_indexes[0]
+            gi = next(i for i in general_indexes if review["assetDecisions"][i]["ownerGoalId"]
+                      not in PRIMARY_RENDERER_OWNERS)
+            # Exercise the guard for both first images and later editions.
+            for renderer_index in general_indexes:
+                registered_row = review["assetDecisions"][renderer_index]
+                registered_resource = {"ownerGoalId": registered_row["ownerGoalId"],
+                                       "artifactPath": registered_row["artifactPath"]}
+                try:
+                    reject_registered_renderer_downgrade([registered_resource])
+                except ReviewError as error:
+                    if "requires review schema v2" not in str(error):
+                        raise
+                else:
+                    raise ReviewError("Self-test accepted registered current renderer in review format v1")
             registered_row = review["assetDecisions"][gi]
             registered_resource = {"ownerGoalId": registered_row["ownerGoalId"],
                                    "artifactPath": registered_row["artifactPath"]}
-            try:
-                reject_registered_renderer_downgrade([registered_resource])
-            except ReviewError as error:
-                if "requires review schema v2" not in str(error):
-                    raise
-            else:
-                raise ReviewError("Self-test accepted registered current renderer in review format v1")
             historical_resource = {**registered_resource, "artifactPath":
                 registered_resource["artifactPath"].rsplit("/", 1)[0] + "/"
                 + registered_resource["ownerGoalId"] + ".png"}
@@ -2645,7 +2658,7 @@ def main() -> int:
     if args.generate and args.ledger is not None and args.ledger.resolve() in {
         V13_ACTIVE_LEDGER.resolve(), V15_PREVIOUS_LEDGER.resolve(),
         V15_TANGENT_LEDGER.resolve(), V15_TABLE_PLACEMENT_LEDGER.resolve(),
-        V15_PREPARATIONS_LEDGER.resolve(), V15_COMPLEX_LEDGER.resolve(),
+        V15_PREPARATIONS_LEDGER.resolve(), V15_COMPLEX_LEDGER.resolve(), V15_CARD_ORIGINS_LEDGER.resolve(),
     }:
         parser.error("The earlier 1.3 and 1.5 ledgers are immutable. Use the current language-edition candidate.")
     if args.generate and args.runtime_v13_candidate and args.ledger is None:
@@ -2749,7 +2762,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v15_candidate:
-                previous = read_json(V15_COMPLEX_LEDGER)
+                previous = read_json(V15_CARD_ORIGINS_LEDGER)
             if previous is None and args.runtime_v13_candidate:
                 previous = read_json(V13_FEEDBACK_LEDGER)
             review = build_review(source, previous)

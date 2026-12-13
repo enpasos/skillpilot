@@ -52,7 +52,7 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
         assertHistoricalPlanProgress(MATH, block, target, hidden, today);
-        assertHistoricalHessianResume(offered, today);
+        assertHistoricalHessianResume(offered);
     }
 
     /** The goals the Sek I cut moved out of (key) and into (value) a fresh selection of the captured focus. */
