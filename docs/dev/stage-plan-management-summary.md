@@ -19,13 +19,15 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
-## 13. Dezember 2026, 09:18 MEZ – Welche Lernwege sind durchgängig geprüft?
+## 13. Dezember 2026, 09:23 MEZ – Welche Lernwege sind durchgängig geprüft?
 
 Der [Fortschritt auf main](http://127.0.0.1:8770/) zeigt beide erreichten Sprintziele. Für die 89 Mathematik- und 85 Physikeinheiten gibt es bisher keinen vollständigen Nachweis. Die Liste der Abiturleistungen ist offen. Einen Termin schätzen wir erst aus abgeschlossenen Einheiten.
 
 **Kontrollfall Bewegungslehre.** Wer aus der Geschwindigkeit eines Wagens den Endort und die gefahrene Strecke bestimmt, zeigt eine Anwendung der Bestandsrechnung. Der [Vergleich der Kursangebote](https://github.com/enpasos/skillpilot/blob/main/app/scripts/testLearningFlowInventory.ts) findet den Messversuch im hessischen Grundkurs. In den bisherigen Ansichten für Sachsen und Sachsen-Anhalt zählt die Ortsmessung in der Sek I nur als Vorbereitung. Wir prüfen diese Zuordnung am Lehrplan. Braucht ein Kurs nur einen Teil der Leistungen, teilen wir die Aufgabe im Fachkatalog auf.
 
 **Prüfstand.** Die [automatischen Gegenproben](https://github.com/enpasos/skillpilot/blob/main/app/scripts/testLearningFlowQuality.ts) prüfen, wann ein Nachweis ungültig wird. [PR #476](https://github.com/enpasos/skillpilot/pull/476) ändert keine Schüleraufgabe. Fachliche Abnahme der ganzen Einheit, Coach-Durchlauf, Erprobung mit Lernenden und Integration stehen aus. Keine zusätzlichen Abschlüsse bei K1–K13 oder F1–F7, keine neuen Stufenpläne und keine geänderten Rückpfeile.
+
+**Buchbau.** Der [Fehler auf main](https://github.com/enpasos/skillpilot/actions/runs/49084128641/job/150985690072) betraf beide Sprachfassungen der Linearen Algebra. Der Buchbau prüft historische Voraussetzungen jetzt nur für die 21 zugehörigen Kataloge. Beide US-Buchmodelle stimmen lokal mit dem Einzelbau überein. Ein veralteter US-Beleg wird weiter abgewiesen. Die vollständige PDF-Prüfung läuft in der CI.
 
 ## 13. Dezember 2026, 09:03 MEZ – Wozu brauchen wir komplexe Zahlen?
 
