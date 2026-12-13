@@ -19,9 +19,11 @@ import {
 } from '../src/utils/authoring/compositionViewAuthoring'
 import {
   buildGoalBookModel,
+  buildGoalBookUnitChaptersModel,
   canonicalGoalMatchesDeclaredCourseProfile,
   fingerprintSemanticKindSourceGoal,
   loadGoalBookBuildInputs,
+  loadGoalBookUnitChaptersBuildInputs,
   parseAndValidateGoalBookModel,
   parseSubjectDurationModelPolicy,
   stableGoalBookJson,
@@ -37,6 +39,33 @@ import { parseGoalBookPublicationIndex } from './checkGoalBookPublication'
 // Edition unit-chapters-v1 (model 1.2) needs no published book; it runs first.
 await testGoalBookUnitChaptersModel()
 const prerequisiteReductionContext = await loadVerifiedPrerequisiteReductionContext()
+// The batch gives all editions one verified context. Both course books must still
+// validate their current positive-evidence records exactly as standalone builds do.
+for (const suffix of ['', '-de']) {
+  const path = fileURLToPath(new URL(`./config/goal-books/us-linear-algebra-mit-1806-aligned${suffix}.json`, import.meta.url))
+  const standalone = await loadGoalBookUnitChaptersBuildInputs(path)
+  const batch = await loadGoalBookUnitChaptersBuildInputs(path, undefined, prerequisiteReductionContext)
+  assert.deepEqual(batch.model, standalone.model)
+  if (suffix === '') {
+    const { config } = batch
+    const read = (file: string) => readFile(new URL(`../../${file}`, import.meta.url), 'utf8')
+    const qa = JSON.parse(await read(config.goalVisualizationQaPath)) as {
+      records: Array<{ imageUrl: string; assetSha256: string }>
+    }
+    const evidenceReviewSources = await Promise.all(config.evidenceReviewPaths.map(async (path) => ({
+      path, text: await read(path),
+    })))
+    const first = evidenceReviewSources[0]
+    const rows = first.text.trim().split('\n')
+    rows[0] = JSON.stringify({ ...JSON.parse(rows[0]), reviewInputFingerprint: `sha256:${'0'.repeat(64)}` })
+    first.text = rows.join('\n')
+    const landscape = JSON.parse(await read(config.landscapePath))
+    assert.throws(() => buildGoalBookUnitChaptersModel({
+      config, landscape, prerequisiteReductionContext, evidenceReviewSources, goalVisualizationQa: qa,
+      goalVisualizationAssetDigests: Object.fromEntries(qa.records.map(row => [row.imageUrl, row.assetSha256])),
+    }), /stale reviewInputFingerprint/u, 'A course outside the verified catalog still requires current evidence.')
+  }
+}
 await testGoalBookInputIsolation(prerequisiteReductionContext)
 
 const PILOT_GOAL_ID = '8dd9f210-2683-5902-acab-e3be22725232'

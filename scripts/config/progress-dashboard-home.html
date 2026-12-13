@@ -230,6 +230,53 @@ footer {padding:18px 0 32px}
   .metric h3 {min-height:0}
   .metric .track {grid-row:3; margin-top:3px}
 }
+/* Main result for the two subjects. Old snapshots keep their original tree. */
+#metrics.goal-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.goal-summary .panel {padding:16px 19px}
+.goal-summary h3 {font-size:15px}
+.goal-summary p {font-size:13px;color:var(--muted)}
+.goal-summary .score {display:flex;align-items:baseline;gap:8px;margin:6px 0 4px;color:var(--body)}
+.score strong {color:var(--teal);font-size:32px;line-height:1.13;letter-spacing:-.9px}
+#basis {display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin-top:12px}
+#basis>span {flex:1 1 540px;font-size:13px}
+#basis a,.goals-view .intro a,#barriers a {font-weight:600;font-size:13px}
+#basis details {flex:1 0 100%}
+#basis summary {font-weight:650;color:var(--blue)}
+#basis ul {padding:6px 16px 4px;font-size:13px}
+#basis li+li {margin-top:5px}
+.goals-view .intro {display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;margin:22px 0 14px;gap:6px}
+.goals-view .intro p {margin:0;color:var(--muted);font-size:13px}
+.goals-view .week {padding:15px 19px}
+.goals-view .week p+.sprint-points,.goals-view .sprint-points+.small {margin-top:12px}
+.goals-view details[open]>summary {margin-bottom:6px}
+.sprint-points>details {border-top:1px solid var(--line);padding:10px 0}
+.sprint-points>details:last-child {padding-bottom:0}
+.sprint-points>details>summary {font-size:14px;color:var(--ink);font-weight:610;gap:10px}
+.sprint-points>details>summary .pill {margin-left:auto;white-space:nowrap;flex-shrink:0}
+.sprint-points>details p {margin:8px 22px 6px}
+.sprint-points .criteria {margin-left:22px}
+.sprint-points .chevron {flex-shrink:0}
+#barriers .panel {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#barriers article {padding:16px 19px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#barriers article+article {border-left:1px solid var(--line)}
+#barriers article p {font-size:13px}
+#barriers article a {margin-top:auto}
+#barriers article span {font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.25px}
+#barriers svg {width:13px;height:13px;vertical-align:middle}
+#barriers .next {color:var(--muted)}
+#extras {font-size:13px}
+@media (max-width:760px) {
+  #metrics.goal-summary,#barriers .panel {grid-template-columns:1fr;gap:0}
+  #metrics.goal-summary {gap:8px}
+  .goal-summary .panel {display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 6px;padding:12px 14px}
+  .goal-summary p:last-child {grid-column:1/-1}
+  .goal-summary .score {margin:0;gap:4px}
+  .score strong {font-size:23px}
+  #barriers article+article {border-left:none;border-top:1px solid var(--line)}
+  #barriers article,.goals-view .week {padding:13px 15px}
+  .sprint-points>details>summary {align-items:baseline;display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .sprint-points>details>summary .pill {margin:0;grid-column:2;justify-self:start}
+}
 </style>
 </head>
 <body>
@@ -240,7 +287,7 @@ footer {padding:18px 0 32px}
       SkillPilot <span>Fortschritt</span>
     </div>
     <nav aria-label="Direkt zu">
-      <a href="#sprint">Sprint</a><a href="#products">Produktbaum</a><a href="#review">Rückblick</a>
+      <a href="#sprint">Sprint</a><a href="#barriers" id="route-link" hidden>Engpässe</a><a href="#products" id="product-link">Produktbaum</a><a href="#review">Rückblick</a>
     </nav>
   </div>
 </header>
@@ -253,7 +300,9 @@ footer {padding:18px 0 32px}
   <p id="message" class="notice" role="status">Die erste Messung läuft. Der Stand erscheint hier automatisch.</p>
   <div id="report" hidden>
     <section id="metrics" class="topics" aria-label="Umsetzungsgrad"></section>
+    <div id="basis" hidden></div>
     <section id="sprint" aria-label="Wochensprint"></section>
+    <section id="barriers" hidden></section>
     <section id="products" aria-labelledby="product-heading">
       <div class="section-title"><h2 id="product-heading">Produktbaum</h2></div>
       <p class="rule small">Für „Gesamt“ zählen die Bereiche 1, 3 und 4, gewichtet nach Lerneinheiten. Der Lernfluss und die Gliederung der übrigen Fächer haben einen eigenen Maßstab.</p>
@@ -274,6 +323,9 @@ footer {padding:18px 0 32px}
         <ul class="coming" id="outlook"></ul>
       </details>
     </section>
+    <details class="outlook panel" id="extras" hidden>
+      <summary>Weitere Fächer</summary><div id="more-subjects"></div>
+    </details>
   </div>
   <footer>
     <span>Für den Fortschritt zählt allein das gemessene Ergebnis auf <b>main</b>.</span>
@@ -444,7 +496,7 @@ function deliveryTitle(text) {
     .replace(/\b(?:CI(?:[- ](?:checks?|builds?|stände?))?|Vorschau|Arbeitskopie|Gegenproben?|Rückpfeile?|W1|Prüffälle?|Prüffall|Phasen?(?: \d+)?)(?![\p{L}\d])/giu,'')
     .replace(/\(\s*\)|\[\s*\]/g,'').replace(/^\s*[-:·–\s]+|[-:·–\s]+$/g,'').trim() || 'Weitere Lieferung')
 }
-function week(sprint) {
+function week(sprint,compact=false) {
   const deliveries = sprint.deliveries || []
   const count = deliveries.length
   const goals = sprint.goals.length > 0 && sprint.confirmed
@@ -459,11 +511,11 @@ function week(sprint) {
       ${goals ? `<strong>${caption(sprint)}</strong>` : '<span class="small">Ohne Sprintziele</span>'}
     </div>
     ${goals ? goalRows(sprint,false,true) : ''}
-    <div class="changes">
+    ${compact ? '' : `<div class="changes">
       <span>Hessen · ${change(sprint.delta1)}</span>
       <span>Lernfluss · ${change(sprint.delta2)}</span>
       <span>Hessen · ${scope}</span>
-    </div>
+    </div>`}
     ${count ? `<details id="deliveries-${html(sprint.start)}"><summary>${arrow}${summary}</summary>
       <ul class="delivery">${deliveries.map(item=>{
         const title = deliveryTitle(item.title)
@@ -562,9 +614,94 @@ $('sprint').addEventListener('click',event=>{
   location.hash = link.hash
   focusProduct(link.dataset.node)
 })
+function goalSummary(g) {
+  const box = (title,done,total,text) => `<article class="panel"><h3>${title}</h3>
+    <p class="score"><strong>${num(done)}</strong> ${total == null ? 'belegt' : 'von '+num(total)}</p>
+    <p>${text}</p></article>`
+  return box('Lernwege bis zum Abitur',g.pathCount,g.pathTotal,
+    g.pathTotal == null ? 'Die vollständige Liste der Abschlussleistungen ist noch offen.' : 'Neue Aufgaben auf Abiturniveau selbstständig lösen und begründen.') +
+    box('Vollständig geprüfte Einheiten',g.done,g.total,g.subjects.map(s=>
+      `${html(s.subject)} ${num(s.done.length)}/${num(s.total)}`).join(' · ')) +
+    box('Geprüfte Kursangebote',g.places.length,g.placesTotal,
+      '16 Länder und der Fachkurs ohne Landeswahl. ' + (g.placesKnown ? 'Es zählen jeweils beide Fächer.' : 'Die Erfassung läuft noch.'))
+}
+function basis(g) {
+  const status = g.subjects.map(s=>{
+    const paths = s.paths.map(p=>`${html(p.label)} (${p.passed?'geprüft':'offen'})`)
+    return `<li><strong>${html(s.subject)} · ${html(s.maturity || 'Stand offen')}</strong>
+      · ${s.done.map(html).join(', ') || 'Noch keine vollständig geprüfte Einheit'}
+      · ${s.places.map(code=>code==='DE'?'ohne Landeswahl':html(code)).join(', ') || 'Kein vollständig geprüftes Angebot'}
+      ${paths.length ? '<br>'+paths.join(' · ') : ''}</li>`
+  }).join('')
+  return `<span><strong>${html(g.forecast.label)}</strong> · ${html(g.forecast.reason)}</span>
+    ${githubLink(g.dossier,'Dossier')}<a href="./lernfluss/">Prüfungen und CI</a>
+    <details id="evidence"><summary>${arrow}Wie wird gezählt?</summary>
+      <ul><li>Ein Lernweg zählt, wenn die Vorbereitung bis zur selbstständigen Anwendung auf Abiturniveau geprüft ist. Jede Einheit hat ihr eigenes Lernziel.</li>
+      <li>Eine Einheit zählt einmal, wenn Lernversprechen, Lernweg, Abschluss und Coach-Chat für alle zugehörigen Angebote geprüft sind. Der Meilenstein M8 setzt für das ganze Fach gültiges M7 und vollständige Nachweise voraus.</li>
+      <li>Ein Land zählt, wenn in beiden Fächern alle angebotenen Stufen und Kursvarianten geprüft sind. Für den Fachkurs ohne Landeswahl gilt dasselbe.</li>
+      ${!g.known || !g.placesKnown || g.pathTotal == null ? '<li>Die zentrale Auswertung erfasst den Umfang noch nicht vollständig. Angezeigt werden nur belegte Abschlüsse.</li>' : ''}
+      ${status}</ul></details>`
+}
+function barriers(items) {
+  if (!items.length) return '<p class="empty panel">Für diesen Stand liegen keine aktuellen Einzelbefunde vor.</p>'
+  return `<div class="section-title"><h2>Was den Lernweg noch aufhält</h2></div>
+    <div class="panel">${items.map(item=>`<article><span>${html(item.subject)}</span>
+      <h3>${html(item.title)}</h3><p>${html(item.problem)}</p>
+      <p class="next"><b>Nächster Schritt</b> · ${html(item.action)}</p>
+      ${githubLink(item.url,'Im Katalog prüfen')}</article>`).join('')}</div>`
+}
+function sprintPoints(sprint,proposal=false) {
+  const points = sprint.goals.map((goal,index)=>{
+    const total = goal.target === 'alle' ? goal.total : goal.target
+    const amount = goal.current == null || total == null ? 'offen' : num(goal.current)+' von '+num(total)
+    const result = goal.withdrawn ? 'gestrichen' : proposal ? '' : amount
+    const passed = !goal.withdrawn && goal.status === 'erreicht'
+    return `<details id="accept-${html(sprint.start)}-${index}"><summary>${arrow}<span>${html(goal.title)}</span>
+        ${result ? pill(result,passed?'fine':'caution') : ''}</summary>
+      <p>${html(goal.acceptance)}${goal.withdrawn ? ' · zurückgezogen am '+date(goal.withdrawn) : ''}</p>
+      ${criteria(goal.criteria)}${githubLink(goal.evidence,'Nachweis')}</details>`
+  }).join('')
+  return `<p>${html(sprint.contribution)}</p><div class="sprint-points">${points}</div>`
+}
+function goalSprint({current,proposal}) {
+  const header = current ? `<h2>Sprint ${range(current)}</h2><strong>${caption(current)}</strong>` : '<h2>Aktueller Sprint</h2>'
+  const plan = proposal ? `<details id="proposal" class="outlook panel"><summary>${arrow}${range(proposal)} ·
+    ${proposal.confirmed?'bestätigt':'Vorschlag, noch nicht bestätigt'}</summary>${sprintPoints(proposal,true)}</details>` : ''
+  return `<div class="section-title">${header}</div>
+    <article class="week panel">${current ? sprintPoints(current) : 'Aktuell ist kein Sprint bestätigt.'}
+    ${current?.decision ? `<p class="small">${html(current.decision)}</p>` : ''}</article>${plan}`
+}
+function renderGoals(data, sprints) {
+  const g = data.learningGoals
+  document.body.classList.toggle('goals-view',Boolean(g))
+  $('products').hidden = Boolean(g)
+  $('basis').hidden = $('barriers').hidden = $('extras').hidden = $('route-link').hidden = !g
+  $('product-link').hidden = $('outlook').parentElement.hidden = Boolean(g)
+  $('metrics').classList.toggle('goal-summary',Boolean(g))
+  const intro = document.querySelector('.intro')
+  intro.querySelector('h1').textContent = g ? 'Mathematik und Physik' : 'Gymnasium in neuer Form'
+  intro.querySelector('p').innerHTML = g
+    ? githubLink('https://github.com/enpasos/skillpilot/commit/'+g.head,'main · '+html(g.head.slice(0,10)))
+    : 'Jede Lerneinheit soll das Niveau des Kurses Lineare Algebra erreichen.'
+  if (g) {
+    $('metrics').innerHTML = goalSummary(g)
+    $('basis').innerHTML = basis(g)
+    $('sprint').innerHTML = goalSprint(sprints)
+    $('barriers').innerHTML = barriers(g.obstacles)
+    $('tree').replaceChildren()
+    const others = data.root.children.filter(item=>item.id==='4'||item.id==='5')
+    $('more-subjects').innerHTML = others.map(item=>`<p>${heading(item.label)} · ${html(item.stand)}</p>`).join('')
+  } else {
+    $('metrics').innerHTML = metric(nodes.get('1'),false)+metric(data.root,true)
+    $('sprint').innerHTML = sprintView(sprints)
+    $('tree').innerHTML = data.root.children.map(node=>product(node,1)).join('')
+  }
+}
+
 function render(data) {
   const first = $('report').hidden
-  const focused = document.activeElement?.id
+  const focused = document.activeElement
+  const summary = focused?.matches('details[id] > summary') && focused.parentElement.id
   const open = Array.from(document.querySelectorAll('details[open][id]'),item=>item.id)
   nodes.clear()
   parents.clear()
@@ -576,10 +713,8 @@ function render(data) {
     sprints.current = null
   }
   targets = new Set((sprints.current?.goals || []).filter(goal=>!goal.withdrawn).map(goal=>goal.node))
-  $('metrics').innerHTML = metric(nodes.get('1'),false)+metric(data.root,true)
-  $('sprint').innerHTML = sprintView(sprints)
-  $('tree').innerHTML = data.root.children.map(node=>product(node,1)).join('')
-  $('weeks').innerHTML = (sprints.review || []).map(week).join('') || '<p class="empty">Noch keine abgeschlossene Woche.</p>'
+  renderGoals(data,sprints)
+  $('weeks').innerHTML = (sprints.review || []).map(s=>week(s,Boolean(data.learningGoals))).join('') || '<p class="empty">Noch keine abgeschlossene Woche.</p>'
   const message = (data.sunday || '').trim().split(/\r?\n/).slice(0,10).join('\n')
   $('sunday-message').textContent = message
   $('sunday').hidden = !message
@@ -589,13 +724,14 @@ function render(data) {
   $('timestamp').textContent = 'Gemessen am ' + date(data.measuredAt,{dateStyle:'long',timeStyle:'short'}) + '\u00a0Uhr'
   $('report').hidden = false
   for (const id of open) if ($(id)) $(id).open = true
-  if (focused) $(focused)?.focus({preventScroll:true})
-  if (first && location.hash.startsWith('#produkt-')) focusProduct(decodeURIComponent(location.hash.slice(9)))
+  if (summary) $(summary)?.querySelector(':scope > summary')?.focus({preventScroll:true})
+  else if (focused?.id) $(focused.id)?.focus({preventScroll:true})
+  if (first && !data.learningGoals && location.hash.startsWith('#produkt-')) focusProduct(decodeURIComponent(location.hash.slice(9)))
 }
 let revision = ''
 function update(data) {
   if (data?.root) {
-    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday])
+    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday,data.learningGoals])
     if (revision !== key) {
       render(data)
       revision = key
