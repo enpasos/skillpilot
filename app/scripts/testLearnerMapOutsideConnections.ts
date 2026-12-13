@@ -119,14 +119,28 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   const needing = all.filter(item => item.needs.length)
   const needed = all.filter(item => item.neededBy.length)
   const crossEdges = all.reduce((sum, item) => sum + item.needs.length, 0)
-  // 38 connections link sibling units, 18 link a unit to its part's own goals and 31 cross part boundaries.
-  // U6 draws on special solutions, invertibility, reduced form and complete solutions at their first use.
-  // Part I uses complete solutions when reconstructing a matrix. U6b uses the four dimensions for loop currents.
-  assert.deepEqual([needing.length, needed.length, crossEdges], [69, 53, 87],
-    `linear algebra (${leaves.length} goals): 69 with prerequisites from other units, 53 needed in other units, 87 connections between units`)
-  // At most three external prerequisites are needed by one goal; U2 invertibility serves five goals in other units.
-  assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [3, 5],
+  assert.deepEqual([needing.length, needed.length, crossEdges], [67, 54, 95],
+    `linear algebra (${leaves.length} goals): external prerequisites, externally needed goals and distinct connections`)
+  const crossings = { siblings: 0, parentAndChild: 0, acrossParts: 0 }
+  for (const { id, board, needs } of all) for (const prerequisite of needs) {
+    const sourceBoard = boardOf(fixture, prerequisite.goalId)
+    if (fixture.entryPaths![id].includes(sourceBoard) || fixture.entryPaths![prerequisite.goalId].includes(board)) {
+      crossings.parentAndChild++
+    } else if (boardOf(fixture, sourceBoard) === boardOf(fixture, board)) {
+      crossings.siblings++
+    } else {
+      crossings.acrossParts++
+    }
+  }
+  assert.deepEqual(crossings, { siblings: 38, parentAndChild: 19, acrossParts: 38 })
+  assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [4, 5],
     'no side of a rail in the course needs bundling')
+  // Part III combines the continuous system solution, complex vectors, similarity and discrete matrix powers.
+  const longRun = all.find(item => item.id === 'd2e4d5bd-9885-594f-9668-14a93ce7a592')!
+  assert.deepEqual(longRun.needs.map(connection => connection.goalId).sort(), [
+    'c8f5b75c-f131-59d1-9ab7-19293ceb0310', '382c60b6-1f7e-51ce-b7d8-b999fd4288c2',
+    'f68f1b8d-60e7-555a-bb34-580c7b49fd15', 'c2835cd9-1fa9-572f-b063-16375517c62b',
+  ].sort())
   assert(all.every(item => [...item.needs, ...item.neededBy].every(connection => connection.onMap && connection.unitPath.length > 0)),
     'every connection of the course lies on the map, in a unit')
   // Both rails show the same connections from their two ends.
@@ -153,4 +167,4 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 }
 
 console.log('Learner map outside connections passed: nested unit paths, backward mark, not-on-map goals, '
-  + 'bundling above six, reverse index once per fixture, linear algebra 69/53/87 and exact authored connections.')
+  + 'bundling above six, reverse index once per fixture, linear algebra 67/54/95 and exact authored connections.')
