@@ -135,12 +135,13 @@ class OpenAiCodexCaseIntegrationTest {
         String receipt = context.at("/completionContract/receiptCapability").asText();
         assertThat(receipt).isNotBlank();
         tool(token, session, OpenAiDeV1McpContractAdapter.CONFIRM_COMPLETION_CONTRACT, json.createObjectNode().put("receiptCapability",receipt));
+        String expectedChoice = "Prüfung direkt versuchen: " + data.required("examTitle").asText();
         int page = 1;
         String choice = null;
         while (page > 0) {
             context = tool(token, session, OpenAiDeV1McpContractAdapter.GET_CONTEXT, json.createObjectNode().put("completionChoicePage",page));
             for (var option : context.at("/levelCompletion/choices")) {
-                if (option.asText().startsWith("Prüfung direkt versuchen: ") && option.asText().contains(data.required("examTitle").asText())) choice = option.asText();
+                if (option.asText().equals(expectedChoice)) choice = expectedChoice;
             }
             if (choice != null) break;
             page = context.at("/levelCompletion/choicePagination/nextPage").asInt();
