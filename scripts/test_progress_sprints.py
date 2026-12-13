@@ -52,6 +52,17 @@ def example():
 
 
 class WeeklySprints(unittest.TestCase):
+    def test_goal_view_keeps_an_active_sunday_report_short(self):
+        data = report([state(at(11), 0), state(at(13), 1)], at(13, 12), KICKOFF)
+        text = sunday_report(data, {"pathCount": 0, "done": 1, "total": 174,
+                                    "places": [], "placesTotal": 17})
+        self.assertIn("Zwischenstand", text)
+        self.assertIn("1 von 174", text)
+        self.assertIn("0 von 17", text)
+        self.assertNotIn("Prozentpunkte", text)
+        self.assertNotIn("je Arbeitstag", text)
+        self.assertLessEqual(len(text.splitlines()), 5)
+
     def test_live_sprint_file_has_a_valid_structure_without_pinning_owner_decisions(self):
         path = Path(__file__).parent / "config/progress-dashboard-sprints.json"
         sprints(json.loads(path.read_text()), [], at(12))
