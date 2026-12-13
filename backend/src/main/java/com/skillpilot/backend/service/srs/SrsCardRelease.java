@@ -20,11 +20,13 @@ import java.util.Set;
  * written for an exclusion.</p>
  */
 public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalIds,
-        Set<String> removedOriginGoalIds, Set<String> courseLeftGoalIds, Set<String> courseCountedGoalIds) {
+        Set<String> removedOriginGoalIds, Set<String> courseLeftGoalIds, Set<String> courseCountedGoalIds,
+        SrsCardScope scope) {
 
     private static final SrsCardRelease ALL = new SrsCardRelease(Set.of(), Set.of());
 
     public SrsCardRelease {
+        scope = scope == null ? SrsCardScope.UNCHANGED : scope;
         countedGoalIds = countedGoalIds == null ? Set.of() : countedGoalIds;
         passedGoalIds = passedGoalIds == null ? Set.of() : passedGoalIds;
         removedOriginGoalIds = removedOriginGoalIds == null ? Set.of() : removedOriginGoalIds;
@@ -40,13 +42,23 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
         this(countedGoalIds, passedGoalIds, removedOriginGoalIds, Set.of(), Set.of());
     }
 
+    public SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalIds,
+            Set<String> removedOriginGoalIds, Set<String> courseLeftGoalIds, Set<String> courseCountedGoalIds) {
+        this(countedGoalIds, passedGoalIds, removedOriginGoalIds, courseLeftGoalIds, courseCountedGoalIds, SrsCardScope.UNCHANGED);
+    }
+
+    public SrsCardRelease within(SrsCardScope offer) {
+        return offer == SrsCardScope.UNCHANGED ? this : new SrsCardRelease(countedGoalIds, passedGoalIds,
+                removedOriginGoalIds, courseLeftGoalIds, courseCountedGoalIds, offer);
+    }
+
     /** Releases every card; used where the learner has no curriculum projection. */
     public static SrsCardRelease all() {
         return ALL;
     }
 
     public SrsCardRelease excludingRemovedOrigins(Set<String> removedGoalIds) {
-        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedGoalIds, courseLeftGoalIds, courseCountedGoalIds);
+        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedGoalIds, courseLeftGoalIds, courseCountedGoalIds, scope);
     }
 
     /**
@@ -54,11 +66,11 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
      * {@code leftGoalIds} are the goals the rule took out, {@code countedWithRule} the goals that count with it.
      */
     public SrsCardRelease excludingCourseLeftOrigins(Set<String> leftGoalIds, Set<String> countedWithRule) {
-        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedOriginGoalIds, leftGoalIds, countedWithRule);
+        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedOriginGoalIds, leftGoalIds, countedWithRule, scope);
     }
 
     public boolean countsCard(SrsCard card) {
-        if (card == null) return false;
+        if (card == null || !scope.includes(card)) return false;
         List<String> origins = card.understandingGoalIds();
         if (origins.isEmpty()) return true;
         if (removedOriginGoalIds.containsAll(origins)) return false;
@@ -68,7 +80,7 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
 
     /** Deck order is retained for practice, recall and the derived mastery outcome. */
     public List<SrsCard> countedCards(List<SrsCard> cards) {
-        return removedOriginGoalIds.isEmpty() && courseLeftGoalIds.isEmpty() ? cards
+        return scope == SrsCardScope.UNCHANGED && removedOriginGoalIds.isEmpty() && courseLeftGoalIds.isEmpty() ? cards
                 : cards.stream().filter(this::countsCard).toList();
     }
 

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import './testCurriculumQualityStatus'
+import { checkMotionAssessmentReview } from './testMotionLearningFlow'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
@@ -29,6 +30,7 @@ const routeProfiles = createRouteProfiles()
 const root = resolve(import.meta.dirname, '../..')
 const canonicalLandscape = JSON.parse(readFileSync(resolve(root,
   'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'), 'utf8')) as SkillLandscape
+checkMotionAssessmentReview(root, canonicalLandscape)
 const canonical = normalizeLandscape(canonicalLandscape)
 assert(canonical, 'Canonical Physics must be loadable.')
 const canonicalById = new Map(canonical.goals.map((goal) => [goal.id, goal]))

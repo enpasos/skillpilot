@@ -81,6 +81,33 @@ const base = {root, measuredAt:'2026-12-12T13:05:00+01:00', refreshing:false, st
 const draft = {...base, sunday:'Rückblick und Vorschlag\n'+'<img src=x>\n'.repeat(10), sprints:{...base.sprints, current:null,
   proposal:{...proposal, notices:['Zusammen 23 Einstiege. Mit bisherigen Pausen wären in einer Woche rund 13 zu erwarten.']},
   choice:'Zur Wahl stehen die Arbeit an den hessischen Kursen und der gemeinsame Lernfluss für Mathematik und Physik.'}}
+// The measured counts on 13 December. Missing path inventory must not become "0 von 0".
+const head = '604cefa02bc1e0968c5a91f3276dd3959053d558'
+const blob = 'https://github.com/enpasos/skillpilot/blob/'+head+'/'
+const learningGoals = {
+  head, dossier:blob+'docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung',
+  known:false, done:0, total:174, pathCount:0, pathTotal:null, places:[], placesTotal:17,
+  subjects:[{subject:'Mathematik',total:89},{subject:'Physik',total:85}].map(s=>({
+    ...s, maturity:'M7', known:false, allPathsKnown:false, done:[], places:[], paths:[],
+  })),
+  forecast:{label:'Noch keine Prognose',reason:'Es fehlt ein verlässlicher Ausgangsstand.',sample:0},
+  obstacles:[{subject:'Mathematik',title:'Vom Zufluss zum Wasserstand',
+    problem:'Die Becheraufgabe zählt als Nachweis der Bestandsrechnung. Volle Punkte sind ohne eine einzige Änderungsrate möglich.',
+    action:'An zwei neuen Kurven begründen, wann die Menge am schnellsten wächst und wann sie am größten ist.',
+    url:blob+'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json#L73322'}],
+}
+const measured = {...base, measuredAt:'2026-12-13T06:54:21+01:00', learningGoals,
+  sprints:{...base.sprints,current:{...current,day:2,
+    contribution:'Wir wollen zwei Lücken für mehrere Kurse auf einmal schließen. Der Einstieg zeigt den Sinn, die Prüfung deckt eine falsche Erklärung auf.',
+    decision:'Tritt dieselbe Lücke erneut auf, korrigieren wir die gemeinsame Ursache.',
+    goals:[
+      {title:'Q4.3 beginnt mit der Frage, wozu man komplexe Zahlen braucht.',node:'1.2.Q4',target:'alle',
+        acceptance:'In allen acht hessischen Kursansichten steht vor der ersten Rechnung das Rätsel „Von 1 zu −1 in zwei gleichen Zügen“.',
+        current:0,total:8,status:'hinter dem Plan',criteria:criteria('Mathematikkurs',8,0)},
+      {title:'In fünf Physikaufgaben reicht richtiges Rechnen allein nicht zum Bestehen.',node:'2.1',target:'alle',
+        acceptance:'Wer an der zentralen Fehlvorstellung festhält, bleibt selbst mit allen übrigen Punkten unter der Bestehensgrenze.',
+        current:5,total:5,status:'erreicht',criteria:criteria('Physikaufgabe',5,5)},
+    ]}}}
 const forbidden = /\b(?:CI|Vorschau|Arbeitskopie|Gegenprobe|Rückpfeil|W1|Prüffall|Phasen?)(?![\p{L}\d])|#\d+|\b[0-9a-f]{7,40}\b/iu
 const errors = []
 const browser = await chromium.launch()
@@ -98,9 +125,12 @@ try {
       errors.push('Unexpected request '+target)
       return route.abort()
     })
+    const fits = async () => {
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,'page must fit '+width+'px')
+    }
     const readable = async () => {
       assert.doesNotMatch(await page.locator('body').innerText(),forbidden)
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,'page must fit '+width+'px')
+      await fits()
     }
     await page.goto(url)
     await page.locator('#report').waitFor()
@@ -201,10 +231,76 @@ try {
       assert.match(await page.locator('#sprint').innerText(),/im Plan/)
       assert.match(await page.locator('#timestamp').innerText(),/12\. Dezember 2026.*13:05\sUhr/)
     }
+    // Both URLs must also pick up the new report while an old snapshot is on screen.
+    response = measured
+    await page.evaluate(()=>refresh())
+    assert.equal(await page.locator('h1').innerText(),'Mathematik und Physik')
+    assert.equal(await page.locator('.intro a').getAttribute('href'),'https://github.com/enpasos/skillpilot/commit/'+head)
+    assert.equal(await page.getByRole('link',{name:'Dossier'}).getAttribute('href'),learningGoals.dossier)
+    assert.equal(await page.locator('#basis a[href="./lernfluss/"]').evaluate(a=>a.href),url+'lernfluss/')
+    assert.ok(await page.locator('#route-link').isVisible())
+    assert.ok(await page.locator('#products').isHidden())
+    assert.ok(await page.locator('#product-link').isHidden())
+    assert.doesNotMatch(await page.locator('body').innerText(),/Produktbaum|Prozentpunkt|44,5\s*%|32,4\s*%|Ausblick, nicht zugesagt/)
+    const scores = () => page.locator('#metrics .score').allTextContents()
+    assert.deepEqual(await scores(),['0 belegt','0 von 174','0 von 17'])
+    assert.match(await page.locator('#metrics').innerText(),/Lernwege bis zum Abitur.*noch offen.*Vollständig geprüfte Einheiten.*Mathematik 0\/89.*Physik 0\/85.*16 Länder.*ohne Landeswahl/s)
+    assert.match(await page.locator('#metrics').innerText(),/Erfassung läuft noch/)
+    assert.match(await page.locator('#basis').innerText(),/Noch keine Prognose.*Ausgangsstand/s)
+    assert.match(await page.locator('#sprint').innerText(),/12\. bis 14\. Dezember.*1 von 2 Zielen erreicht.*zwei Lücken.*Q4\.3.*0 von 8.*Physikaufgaben.*5 von 5.*gemeinsame Ursache/s)
+    assert.match(await page.locator('#barriers').innerText(),/Vom Zufluss zum Wasserstand.*Änderungsrate.*Nächster Schritt.*zwei neuen Kurven/s)
+    assert.equal(await page.locator('#barriers a').getAttribute('href'),learningGoals.obstacles[0].url)
+    assert.ok(await page.locator('#more-subjects').isHidden())
+    await fits()
+
+    await page.locator('#extras>summary').press('Enter')
+    assert.match(await page.locator('#more-subjects').innerText(),/Chemie.*Übrige 15 Fächer/s)
+    await page.locator('#evidence>summary').press('Space')
+    assert.match(await page.locator('#evidence').innerText(),/noch nicht vollständig.*Mathematik · M7.*Physik · M7/s)
+    await page.locator('#proposal>summary').press('Enter')
+    assert.match(await page.locator('#proposal').innerText(),/15\. bis 20\. Dezember.*Vorschlag, noch nicht bestätigt.*Der Zuschnitt/s)
+    const entry = page.locator('#accept-2026-12-12-0')
+    assert.ok(await entry.locator('.criteria').isHidden())
+    await entry.locator('summary').press('Space')
+    assert.match(await entry.innerText(),/vor der ersten Rechnung/)
+    assert.deepEqual(await entry.locator('.criteria b:visible').allTextContents(),Array(8).fill('offen'))
+    assert.equal(await entry.locator('.criteria a').count(),7)
+    await fits()
+
+    // Same measurement time and sprint. Only the canonical results change.
+    const updated = structuredClone(learningGoals)
+    Object.assign(updated,{known:true,placesKnown:true,done:20,pathCount:1,pathTotal:2,places:['DE'],
+      forecast:{label:'März 2027',reason:'20 zusätzliche Einheiten in 12 Kalendertagen.',sample:20}})
+    updated.subjects.forEach((s,i)=>Object.assign(s,{
+      known:true,allPathsKnown:true,places:i ? ['DE'] : ['DE','DE-HE'],
+      done:Array.from({length:10},(_,k)=>(i?'S1.':'MA1.')+String(k+1).padStart(2,'0')),
+      paths:[{label:i?'Bewegung <img src=x>':'Bestandsrechnung',passed:i===0}],
+    }))
+    updated.obstacles[0].url = 'https://github.com.invalid/unsafe'
+    response = {...measured,learningGoals:updated}
+    await page.evaluate(()=>refresh())
+    assert.deepEqual(await scores(),['1 von 2','20 von 174','1 von 17'])
+    assert.match(await page.locator('#metrics').innerText(),/Mathematik 10\/89.*Physik 10\/85/s)
+    assert.match(await page.locator('#basis').innerText(),/März 2027.*20 zusätzliche.*MA1\.01.*ohne Landeswahl.*DE-HE.*Bestandsrechnung \(geprüft\).*Bewegung <img src=x> \(offen\)/s)
+    assert.equal(await page.locator('img,#barriers a').count(),0)
+    for (const id of ['extras','evidence','proposal','accept-2026-12-12-0']) {
+      assert.ok(await page.locator('#'+id).evaluate(el=>el.open),id+' must stay open on refresh')
+    }
+    assert.ok(await entry.locator('summary').evaluate(el=>el===document.activeElement),'summary must retain keyboard focus')
+    await page.keyboard.press('Enter')
+    assert.ok(await entry.locator('.criteria').isHidden())
+    await fits()
+
+    response = {...draft,learningGoals}
+    await page.reload()
+    await page.locator('#metrics.goal-summary').waitFor()
+    assert.match(await page.locator('#sprint').innerText(),/kein Sprint bestätigt.*Vorschlag, noch nicht bestätigt/s)
+    assert.ok(await page.locator('#proposal .sprint-points').isHidden())
+    await fits()
     await page.close()
   }
   assert.deepEqual(errors,[])
-  console.log('PASS product home, sprint and proposal, keyboard, 320px dark, direct and Workbench URLs')
+  console.log('PASS product and learning goal snapshots, sprint and proposal, keyboard, 320px dark, direct and Workbench URLs')
 } finally {
   await browser.close()
 }
