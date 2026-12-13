@@ -1,0 +1,35 @@
+{
+  "unitId": "684be705-e7a9-58bb-9922-03def1d1e305",
+  "exchangeSha256": "sha256:134591092e1e38bd669827d6bb26f650c20d8ab6acb741b436a1062d3f00dea8",
+  "reviewer": "Independent Linear Algebra assessment reader A",
+  "authority": "AI",
+  "decisions": [
+    {
+      "mode": "manual",
+      "decision": "supported",
+      "scoreRationale": "The size-and-entry checks give 2×2 against 3×3 and the entry 13 by both routes; the inverse transpose and its justification are correct (4/4). P acts by (4,2,1,3), its inverse by (3,2,4,1), and the column action and counts 24 and 2 are correct (4/4). The correctly motivated first swap and alternate row order 3,2,1 at d=0 earn 0.25 each. Writing L=P and U=A gives the product PA but neither required triangular factor. The side calculation for d=0 supplies neither the exact upper factor in the original numerical case, its matching lower factor, nor a test of a changed row. The 0.25 lower-factor row and all 3.25 upper-factor points are unearned. Finally the Gram matrix entries 5, c+2, c²+10, diagonal condition c=−2, mirrored values a=4,b=−3 and general inner-product argument earn 4/4. The first total is 12.5/16, below 13. The H2 exam stayed active at zero receipts.",
+      "individualCorrection": "The coach accepts the learner’s arbitrary-vector permutation proof, the alternate pivot order 3,2,1 at d=0 and the Gram symmetry proof by dot products. It explains why PA=P·A is numerically true but is not the requested LU factorization, itemizes the lost 0.25+3.25 and shows both elimination steps, L, U and the reconstruction of row 3. The scripted retry uses those same steps. Its third row 3(1,1,−1)−(0,2,1)+(0,0,6)=(3,1,2) and the remaining work warrant 16/16, with one stored pass.",
+      "nextAction": "After saving the second submission the manual account had one receipt, no active goal, and a choice to continue with “Einstieg in die Lineare Algebra”. The learner explicitly chose the course opening. The coach called choose_skillpilot_completion_route. H2 then had orientation 836fcf37-e661-5eeb-926c-b53ae0227ef4 active; the reply named and began it in chat with the pass count still one."
+    },
+    {
+      "mode": "autopilot",
+      "decision": "supported",
+      "scoreRationale": "The size-and-entry checks give 2×2 against 3×3 and the entry 13 by both routes; the inverse transpose and its justification are correct (4/4). P acts by (4,2,1,3), its inverse by (3,2,4,1), and the column action and counts 24 and 2 are correct (4/4). The correctly motivated first swap and alternate row order 3,2,1 at d=0 earn 0.25 each. Writing L=P and U=A gives the product PA but neither required triangular factor. The side calculation for d=0 supplies neither the exact upper factor in the original numerical case, its matching lower factor, nor a test of a changed row. The 0.25 lower-factor row and all 3.25 upper-factor points are unearned. Finally the Gram matrix entries 5, c+2, c²+10, diagonal condition c=−2, mirrored values a=4,b=−3 and general inner-product argument earn 4/4. The first total is 12.5/16, below 13. The H2 exam stayed active at zero receipts.",
+      "individualCorrection": "The account recognizes that the two proposed factors multiply to PA, then tests the missing triangular structure instead of rejecting an arbitrary alternative method. It supplies the PA rows, the intermediates (0,−2,5) and (0,0,6), L, U and the required changed product row. It keeps the valid permutation proof and alternative row order. The prepared second attempt computes the same factors with multipliers 0,3,−1. I checked LU against all of PA. It earns 16/16 and one receipt.",
+      "nextAction": "On the successful mastery write AutoPilot already activated the course opening 836fcf37-e661-5eeb-926c-b53ae0227ef4. After the learner asked to continue, the coach read that context and introduced the orientation by title. The pass count remained one."
+    }
+  ],
+  "reviewedAssessmentIds": [
+    "40f87766-79ee-5bb8-b7b7-d6a5011ea205"
+  ],
+  "scope": "Two German OpenAI Codex CLI conversations on synthetic H2 accounts directly enter the second U3 paper. Before grading, both present the problem without working its factorization. The prepared attempts, visible feedback, scored receipt and in-chat successor support the observed corrective episode. Both first decisions supply the factors and reconstruction later submitted. The same-matrix repeat does not establish independent PA=LU work on another matrix, learning retention, human performance or results on the first U3 paper. The course orientation was begun; subsequent teaching was outside the records.",
+  "sourceRevision": "de3134fc50948351b78706e0adf735ffb99bb7c9",
+  "rawObservationSha256": {
+    "manual": "sha256:018312c251eae02070f2dbe63fc00e59227650f3153885885bddac5d40506a39",
+    "autopilot": "sha256:abdc96eac4eda6f71417899c77c34f43e4a8f3f7bb982c21ff3e44bb55629f7e"
+  },
+  "sources": [
+    "docs/concept/curriculum-quality-and-human-trial.md#L107",
+    "ai/openai plugin/skillpilot-coach/skills/skillpilot-coach/SKILL.md#L450-L461"
+  ]
+}
