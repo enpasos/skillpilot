@@ -39,8 +39,11 @@ const graph = new UnitGraph(schools as unknown as UnitGraphLandscape[])
 const national = listRepositorySchoolOfferings([physics])
 const status = await generateLearningUnitQualityStatus()
 const profile = read(catalogPath).courseQualityProfile
-assert(hasVerifiedCourseBaseline(course, profile))
-assert(!hasVerifiedCourseBaseline({ ...course, learningUnitCoverage: 'partial' }, profile))
+const measuredMaterial = ['manual', 'autopilot'].map(mode => read(courseDir + '/reviews/units/' + mode + '.json').courseContentSha256)
+assert(hasVerifiedCourseBaseline(course, profile, measuredMaterial))
+assert(!hasVerifiedCourseBaseline(course, { ...profile, contentSha256: 'sha256:' + 'b'.repeat(64) }, measuredMaterial))
+assert(!hasVerifiedCourseBaseline(course, profile, measuredMaterial.slice(0, 1)))
+assert(!hasVerifiedCourseBaseline({ ...course, learningUnitCoverage: 'partial' }, profile, measuredMaterial))
 for (const invalid of [
   null, { ...profile, schemaVersion: 2 }, { ...profile, profileId: 'other-course' }, { ...profile, scope: 'partial' },
   { ...profile, contentSha256: 'unbound' }, { ...profile, levels: profile.levels.slice(0, 1) },
@@ -48,7 +51,7 @@ for (const invalid of [
   { ...profile, levels: profile.levels.map((row: object, i: number) => i === 6 ? { ...row, status: 'partial' } : row) },
   { ...profile, levels: profile.levels.map((row: object, i: number) => i === 2 ? { ...row, evidence: [] } : row) },
   { ...profile, levels: profile.levels.map((row: object, i: number) => i === 4 ? { ...row, evidence: ['unverified'] } : row) },
-]) assert(!hasVerifiedCourseBaseline(course, invalid))
+]) assert(!hasVerifiedCourseBaseline(course, invalid, measuredMaterial))
 const [published] = status.courses
 const [school] = status.schoolControls
 assert.equal(school.landscapeId, physicsId)
@@ -121,8 +124,11 @@ assert.equal(route.requiredAssessmentParts.length, 4)
 assert(route.voluntaryGoalIds.every(id => !route.requiredAssessmentParts.includes(id)))
 const control = pilot.controls.physicsSignedArea
 assert(route.requiredAssessmentParts.includes(control.releasedAssessment.assessmentId))
-assert.deepEqual(control.practice.demonstratedWhenOmitted, [])
-assert.deepEqual(control.practice.demonstratedWhenCompleted, ['signed areas and position marks on the direction-changing journey'])
+assert.deepEqual(control.historicalPractice.demonstratedWhenOmitted, [])
+assert.deepEqual(control.historicalPractice.demonstratedWhenCompleted, ['signed areas and position marks on the direction-changing journey'])
+assert.equal(control.measurement.demonstratedSignedArea, false)
+assert.equal(control.practice.ceilingWithoutAreaBalance, 8)
+assert.equal(control.practice.passingPoints, 10)
 assert.equal(control.releasedAssessment.ceilingWithoutAreaBalance, 16)
 assert.equal(control.releasedAssessment.passingPoints, 17)
 

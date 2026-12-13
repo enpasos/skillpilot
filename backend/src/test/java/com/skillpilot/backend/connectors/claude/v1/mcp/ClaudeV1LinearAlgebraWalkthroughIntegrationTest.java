@@ -17,6 +17,8 @@ import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
+import com.skillpilot.backend.service.ChampionPracticeFingerprint;
+import com.skillpilot.backend.service.CourseQualityProfileService;
 import com.skillpilot.backend.service.DeckResourceService;
 import com.skillpilot.backend.service.LearnerService;
 import com.skillpilot.backend.service.VerifiedExamPassService;
@@ -53,6 +55,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.core.io.DefaultResourceLoader;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -184,6 +189,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         String destination = System.getenv("SKILLPILOT_M8_WALKTHROUGH_OUTPUT");
         boolean record = destination != null && !destination.isBlank();
         var backendAtStart = record ? backendSources() : Map.of();
+        String materialAtStart = record ? measuredCourseMaterial() : null;
         configureLearner(autoPilot);
         newChat();
         var catalog = landscapes.getById(COURSE).getGoals();
@@ -248,6 +254,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             }
             var evidence = new LinkedHashMap<String, Object>();
             evidence.put("schemaVersion", 2);
+            assertThat(measuredCourseMaterial()).isEqualTo(materialAtStart);
+            evidence.put("courseContentSha256", materialAtStart);
             evidence.put("backendSources", backendAtStart);
             evidence.put("autoPilot", autoPilot);
             evidence.put("completedAt", Instant.now().toString());
@@ -261,6 +269,23 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             evidence.put("courseComplete", state.path("levelCompletion").path("complete").asBoolean());
             mapper.writerWithDefaultPrettyPrinter().writeValue(directory.resolve(autoPilot ? "autopilot.json" : "manual.json").toFile(), evidence);
         }
+    }
+
+    private String measuredCourseMaterial() {
+        var images = new DefaultResourceLoader() {
+            @Override public Resource getResource(String location) {
+                if (location.startsWith("classpath:static/assets/")) {
+                    return new FileSystemResource(Path.of("../curricula/US/MIT_OCW/18.06-aligned")
+                            .resolve(location.substring("classpath:".length())));
+                }
+                return super.getResource(location);
+            }
+        };
+        var service = new CourseQualityProfileService(mapper,
+                new ChampionPracticeFingerprint(mapper, resources, images), resources, landscapes);
+        var actual = service.contentSha256(landscapes.getById(COURSE));
+        assertThat(actual).as("The typed course, its decks and its published illustrations").matches("sha256:[0-9a-f]{64}");
+        return actual;
     }
 
     private static Map<String, String> backendSources() throws Exception {

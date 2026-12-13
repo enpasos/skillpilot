@@ -30,10 +30,11 @@ const read = (file: string) => JSON.parse(readFileSync(join(root, file), 'utf8')
 const object = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
 
-export function hasVerifiedCourseBaseline(course: SkillLandscape, profile: unknown): boolean {
+export function hasVerifiedCourseBaseline(course: SkillLandscape, profile: unknown, measuredMaterial: readonly string[]): boolean {
   if (course.learningUnitCoverage !== 'complete' || !object(profile) || profile.schemaVersion !== 1
       || profile.profileId !== 'unit-course-v1' || profile.scope !== 'full'
       || typeof profile.contentSha256 !== 'string' || !/^sha256:[0-9a-f]{64}$/.test(profile.contentSha256)
+      || measuredMaterial.length !== 2 || !measuredMaterial.every(sha => sha === profile.contentSha256)
       || !Array.isArray(profile.levels) || profile.levels.length !== 8) return false
   return profile.levels.every((level, index) => object(level) && level.level === 'M' + (index + 1)
     && level.status === (index === 7 ? 'planned' : 'verified') && Array.isArray(level.evidence)
@@ -110,7 +111,9 @@ export async function generateLearningUnitQualityStatus() {
   const expected = expectedCourse(course)
   const understanding = await reportUnderstanding()
   assert.equal(understanding.landscapeId, expected.landscapeId)
-  const baseline = { currentM7: hasVerifiedCourseBaseline(course, profile),
+  const measuredMaterial = ['manual', 'autopilot'].map(mode =>
+    read(courseDirectory + '/reviews/units/' + mode + '.json').courseContentSha256)
+  const baseline = { currentM7: hasVerifiedCourseBaseline(course, profile, measuredMaterial),
     expectedGoalIds: course.goals.filter(g => g.semanticKind === 'curricularAtomic').map(g => g.id),
     verifiedGoalIds: understanding.complete }
   const byId = new Map(course.goals.map(g => [g.id, g]))
