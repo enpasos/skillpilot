@@ -119,11 +119,11 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   const needing = all.filter(item => item.needs.length)
   const needed = all.filter(item => item.neededBy.length)
   const crossEdges = all.reduce((sum, item) => sum + item.needs.length, 0)
-  // The reviewed prerequisites and separate compression goal (12 December 2026) give 34 connections
-  // between sibling units, 17 between a unit and its part's own goals, and 31 across part boundaries.
-  // The column-space goal uses the column picture from U1. Matrix-vector multiplication still serves other units.
-  assert.deepEqual([needing.length, needed.length, crossEdges], [67, 53, 82],
-    `linear algebra (${leaves.length} goals): 67 with prerequisites from other units, 53 needed in other units, 82 connections between units`)
+  // 35 connections link sibling units, 17 link a unit to its part's own goals and 31 cross part boundaries.
+  // The left-nullspace construction in U6 uses Gauss–Jordan elimination from U2. The U5 rank cases
+  // require deciding invertibility, while reading reduced form uses the row interpretation.
+  assert.deepEqual([needing.length, needed.length, crossEdges], [67, 53, 83],
+    `linear algebra (${leaves.length} goals): 67 with prerequisites from other units, 53 needed in other units, 83 connections between units`)
   // The goal of Part III on the long run needs three goals of other units (U11, U13 and U15), the most of any goal.
   assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [3, 4],
     'no side of a rail in the course needs bundling')
@@ -153,4 +153,4 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 }
 
 console.log('Learner map outside connections passed: nested unit paths, backward mark, not-on-map goals, '
-  + 'bundling above six, reverse index once per fixture, linear algebra 67/53/82 and exact authored connections.')
+  + 'bundling above six, reverse index once per fixture, linear algebra 67/53/83 and exact authored connections.')
