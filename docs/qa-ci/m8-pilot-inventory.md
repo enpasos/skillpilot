@@ -15,6 +15,8 @@ Die Prüfrouten der hessischen E.1 weisen zusätzlich die vier Pflichtteile des 
 
 ## Ergebnisse der fachlichen Kontrollen
 
+Für Lineare Algebra werden die Einheitenkennungen mit den Deklarationen im Kurskatalog abgeglichen. In einer Schulsicht bestimmt der tatsächliche Pfad zu jedem angebotenen Ziel die erwarteten Abschnitte und die Einheit, der das Ziel gehört. Gegenproben in den Physik-Grundkursen von Hessen und Berlin tauschen zwei Ziele zwischen Einheiten und lösen einen verschachtelten Abschnitt auf. Beide Fehler werden erkannt, auch wenn weiterhin dieselben Ziele erreichbar sind.
+
 - Die platzierte hessische Bewegungsübung `cd182a3c` liefert bei vorzeichenbehafteten Rechteckflächen +4, 0 und −3 m die Ortsmarken 8, 8 und 5 m. Die Übung steht auf `needs_review`. In der freigegebenen Aufgabe `f13ca187` liefert die Geschwindigkeitsfläche über den Richtungswechsel −0,25 m + 2,25 m = 2 m Ortsänderung bei 2,5 m Strecke. Ohne diese Flächenbilanz bleiben selbst mit allen anderen Punkten höchstens 16 von 20, benötigt werden 17. Für symbolische Integration liegt in dieser Abgabe kein Leistungsnachweis vor. [Kontrollrechnungen](https://github.com/enpasos/skillpilot/blob/main/app/scripts/lib/m8PilotControls.ts)
 - Im Kurs Lineare Algebra zeigt eine gelöste Darstellungsmatrixaufgabe die Darstellungsmatrix. Für Signalkompression gibt es im separaten U14-Abschluss sieben Kriterien. Bei vollständigen Pseudoinversen und ausgelassener Kompression bleiben dort 14 von 20 bei einer Schwelle von 17. Die Kontrollrechnung vergleicht auch zwei tatsächlich rekonstruierte Signale und deren quadrierte Fehler 272 und 1379. [Kontrollrechnungen](https://github.com/enpasos/skillpilot/blob/main/app/scripts/lib/m8PilotControls.ts)
 
