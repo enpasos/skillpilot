@@ -3533,6 +3533,317 @@
           "sha256": "sha256:1b274031ba25d1aad5a1cebc5a6bcc4972d19bbc8a8bd2588779f428d9b7f9bb"
         }
       }
+    },
+    {
+      "unitId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+      "entryAndOutcome": "Six understanding goals lead from scalar exponential rates to solving an initial-value system, constructing its evolution matrix and recovering scalar motion of second order. The discrete track models transition probabilities and propagates expected counts from the given start.",
+      "coreAndExtensions": "Both assessments, all six understanding goals and the unit deck belong to this standalone offering. Each paper has its own pass mark. The worked comparisons and the omission bounds distinguish what a pass requires from optional solution methods and individually scored extensions.",
+      "actions": [
+        {
+          "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+          "firstUse": {},
+          "action": "Differentiate a scalar exponential or superposition, infer a signed growth rate from a measurement and its derivative, and interpret the rate in the stated time unit."
+        },
+        {
+          "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+          "firstUse": {
+            "afffbbf4-e144-5585-a4d7-1ad9d4d094be": "Differentiate the scalar factor of each proposed mode and match its rate to the system.",
+            "c5edbcd4-7568-569a-9981-682d356c0f13": "Express the given state in a full matched eigenbasis, determining both coefficients before using their different rates."
+          },
+          "action": "Resolve the given initial or observed state into independent modes, propagate it and determine which initial conditions give a bounded or decaying trajectory."
+        },
+        {
+          "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+          "firstUse": {
+            "c8f5b75c-f131-59d1-9ab7-19293ceb0310": "Solve both independent basis starts with their initial conditions to obtain the columns of the operator. Check the proposed family by differentiation and its initial value."
+          },
+          "action": "Build and check the full time-dependent solution operator. Apply it to a new start and explain why it can have an inverse even for a singular generator."
+        },
+        {
+          "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+          "firstUse": {
+            "c8f5b75c-f131-59d1-9ab7-19293ceb0310": "Expand the two-component initial state into eigenmodes, solve for both coefficients and read out the scalar solution and its derivative."
+          },
+          "action": "Translate a scalar equation of order two into a first-order vector system with an explicit coordinate order. Recover its time evolution from both initial values and determine which coefficient yields a specified limiting behavior."
+        },
+        {
+          "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+          "firstUse": {
+            "28654f60-be3f-51e6-aeec-0d35aa63bb07": "In the two-state reading determine the second eigenvalue from the trace and the known root one, then check it on the zero-total direction."
+          },
+          "action": "Build the column transition matrix, test mass preservation and justify its eigenvalue and size constraints. Distinguish a left conservation law from a right stationary distribution."
+        },
+        {
+          "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+          "firstUse": {
+            "570b3dce-c660-5ec6-8304-1440db235f70": "Build and repeatedly apply the transition matrix in its column convention. Use conservation to normalize the stationary state and interpret noninteger entries as expectations.",
+            "c4be0896-3ff0-5d8e-b851-c8146ff8435c": "Use an initial condition to fix the transient coefficient of the recurrence. The fixed state alone cannot determine the time path."
+          },
+          "action": "From transition probabilities and a given start, determine the complete sequence of expected counts. Use stationary balance, transient modes or an affine recurrence to explain convergence, oscillation, or dependence on the start."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
+          "firstUse": {
+            "4e903d7a-e396-59e6-9de0-4f45f1349fdd": "Item 3 requires the concrete evolution matrix with four entries, a numerical time sample and an explanation valid for arbitrary starts. Its first-order-system prerequisite is independently used to solve the specified start in item 2.",
+            "350ff224-daf5-5e61-89ca-733917cf3659": "Item 4 constructs the two-component state and applies both scalar initial conditions to the two real modes. It also recovers the scalar solution and handles a separate companion parameter."
+          },
+          "omissions": [
+            {
+              "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+              "performance": "Only the initial value, sign boundary and general derivative identity are completed; no actual combination is differentiated and no exponent is fitted to the specified initial rate.",
+              "withheldSteps": [
+                "exp-rate",
+                "exp-backward"
+              ],
+              "ceiling": 16.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+              "performance": "Omits the parameter sign boundary and general derivative identity after working the concrete derivative and initial rate.",
+              "withheldSteps": [
+                "exp-sign",
+                "exp-reason"
+              ],
+              "ceiling": 18.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+              "performance": "Sets up pure modes or initial equations but never derives a time-dependent vector from the actual nonstationary start.",
+              "withheldSteps": [
+                "sys-solution"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "sys-solution": 0.25
+              }
+            },
+            {
+              "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+              "performance": "Omits the invariant-line parameter, independent steady-state system and stability parameter.",
+              "withheldSteps": [
+                "sys-line",
+                "sys-steady",
+                "sys-decay"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+              "performance": "No concrete full matrix as a function of time is obtained: an abstract or unevaluated factor setup, a single column or a single numerical time sample alone receives limited preliminary credit.",
+              "withheldSteps": [
+                "mexp-build"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "mexp-build": 0.5
+              }
+            },
+            {
+              "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+              "performance": "Omits the derivation, all concrete exponential entries and the action on the supplied eigenvector, while the inverse and the other generator are determined.",
+              "withheldSteps": [
+                "mexp-derive",
+                "mexp-build",
+                "mexp-eigen"
+              ],
+              "ceiling": 15.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+              "performance": "All four time-dependent entries are justified, but the additional evaluation at the specified time is missing.",
+              "withheldSteps": [
+                "mexp-build"
+              ],
+              "ceiling": 19.75,
+              "requiredToPass": false,
+              "partialCredit": {
+                "mexp-build": 3.5
+              }
+            },
+            {
+              "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+              "performance": "Omits the separate inverse and reverse generator construction.",
+              "withheldSteps": [
+                "mexp-inverse",
+                "mexp-backward"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+              "performance": "Does not derive a time evolution using both initial conditions, or never connects the scalar solution to the concrete state system; permits credit for an identifiable preliminary step.",
+              "withheldSteps": [
+                "ode-solution"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "ode-solution": 0.25
+              }
+            },
+            {
+              "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+              "performance": "Completes the parameter and general identity questions, but leaves the concrete second-order initial-value problem entirely blank.",
+              "withheldSteps": [
+                "ode-system",
+                "ode-eigen",
+                "ode-solution"
+              ],
+              "ceiling": 15.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+              "performance": "Leaves the reverse parameter question and the general characteristic identity blank after solving the concrete initial-value problem.",
+              "withheldSteps": [
+                "ode-backward",
+                "ode-reason"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "A vector identity with both actual components checks a pure solution in both equations. An invariant initial direction can be derived by the parallel initial derivative and then verified. The fundamental matrix can be obtained from two solved basis starts, explicit spectral projectors, or a change of basis; to obtain the matrix-calculation credit, supply the time-dependent entries or the two explicitly determined coefficient matrices. A different state ordering or scalar-first solution is valid when translated to the specified state with both initial conditions.",
+          "alternativeCriteria": [
+            "sys-pure",
+            "sys-line",
+            "sys-steady",
+            "mexp-derive",
+            "mexp-build",
+            "ode-system",
+            "ode-eigen",
+            "ode-solution"
+          ],
+          "minorError": "A single incorrect sign in a projector entry, initial weight or time sample with the correct underlying work costs at most 0.5 points overall. Follow the learner’s rescaled directions and carried weights without a second loss.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
+          "firstUse": {
+            "f9aa65c8-7221-53d4-b9be-56419fe71eb1": "Item 2 constructs the probability matrix, balances expected station flows and derives the entire vector of expected counts for a given start. The stochastic-matrix prerequisite also supplies the column structure and eigenvalue evidence in item 1."
+          },
+          "omissions": [
+            {
+              "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+              "performance": "No justified bound on the magnitude of the real eigenvalues or no determined, substantiated right fixed vector witnessing attainment for this matrix. Even an explained partial argument has a ceiling.",
+              "withheldSteps": [
+                "markov-size"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "markov-size": 0.5
+              }
+            },
+            {
+              "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+              "performance": "Omits the three classifications, the general nonunit-eigenvalue sum condition and the separate two-state eigenvector example.",
+              "withheldSteps": [
+                "markov-test",
+                "markov-sum",
+                "markov-second"
+              ],
+              "ceiling": 11.0,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+              "performance": "No actual expected-flow balance matching the given transitions for the stationary vector; a justified partial setup may remain.",
+              "withheldSteps": [
+                "chain-balance"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "chain-balance": 0.25
+              }
+            },
+            {
+              "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+              "performance": "No general expected-count vector derived from this initial state. Even the stationary vector, correct initial deviation, nightly factor and some finite iterates are insufficient.",
+              "withheldSteps": [
+                "chain-uk"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "chain-uk": 1.25
+              }
+            },
+            {
+              "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+              "performance": "The complete time-dependent trajectory is left blank, although all stationary and inverse-flow answers are correct.",
+              "withheldSteps": [
+                "chain-uk"
+              ],
+              "ceiling": 8.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+              "performance": "Omits only the last reverse transition probability, with the original expected-flow balance and trajectory correct.",
+              "withheldSteps": [
+                "chain-fbalance"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Direct substitution of a nonzero right fixed vector establishes eigenvalue one. A contraction in the one-norm or a maximal absolute component for the transpose eigenvector bounds its magnitude. On the chain, eigenmode propagation and the solved affine recurrence for one station plus conservation give the same entire expected-count vector. Neither an independence assumption about different bicycles nor rounding the fractional expectations is needed.",
+          "alternativeCriteria": [
+            "markov-one",
+            "markov-size",
+            "chain-balance",
+            "chain-uk",
+            "chain-fbalance"
+          ],
+          "minorError": "A single arithmetic slip in a direction, transition fraction or coefficient incurs at most 0.5 once when the probability model and its use remain visible. Carry through on the learner’s column-stochastic matrix. A noninteger expected count is correct and is not a rounding error.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:b1f1b672e398d8dac7df5d70a07cd69671114471d309cb898967c38ee2c091c0",
+      "readings": {
+        "readerA": {
+          "file": "u11-review-a.md",
+          "sha256": "sha256:9ed5de920f401efad22f955ecde74e9c827094a5f25fbea04f118eeb31eec1f0"
+        },
+        "readerB": {
+          "file": "u11-review-b.md",
+          "sha256": "sha256:aa67990c860e6c7f652755c0a14874028d112d2f748dc8d73fabe8f18b3d1b3c"
+        },
+        "synthesis": {
+          "file": "u11-synthesis.md",
+          "sha256": "sha256:f8d9214b889d5d57686d3230298013202d5de85915c4cbe06a478ff075766d45"
+        },
+        "visuals": {
+          "file": "u11-visuals.md",
+          "sha256": "sha256:5c89c1872f7cda526fecff6cca428502e0f0138a4f8e15d5cf9223298dd50640"
+        },
+        "profiles": {
+          "file": "u11.jsonl",
+          "sha256": "sha256:11ac69f868ea72d20f9b0c0c9044407bf945dd554e858cafb12b32246fe9e4b0"
+        }
+      },
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "u11-feedback.json",
+          "sha256": "sha256:10f35749cfdba003ea12d3a5cd7e5c447115c9b6671651240f85663c3b263745"
+        },
+        "review": {
+          "file": "u11-feedback-review.json",
+          "sha256": "sha256:3636af2fe1517526ec060c5596595299de29dc7eb91ada425589e63cf8364c0d"
+        }
+      }
     }
   ]
 }

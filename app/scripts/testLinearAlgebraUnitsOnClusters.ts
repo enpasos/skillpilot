@@ -210,6 +210,15 @@ const omissionTrials: Array<{
   { assessment: 'u10-closing-task-diagonalization', omitted: ['de-formula'], partialCredit: 0.25 },
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-pair', 'shift-reason'] },
   { assessment: 'u11-closing-task-markov', omitted: ['chain-uk'] },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['exp-rate', 'exp-backward'] },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['sys-solution'], partialCredit: 0.25 },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['mexp-build'], partialCredit: 0.5 },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['mexp-derive', 'mexp-build', 'mexp-eigen'] },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['ode-solution'], partialCredit: 0.25 },
+  { assessment: 'u11-closing-task-differential-equations', omitted: ['ode-system', 'ode-eigen', 'ode-solution'] },
+  { assessment: 'u11-closing-task-markov', omitted: ['markov-size'], partialCredit: 0.5 },
+  { assessment: 'u11-closing-task-markov', omitted: ['chain-balance'], partialCredit: 0.25 },
+  { assessment: 'u11-closing-task-markov', omitted: ['chain-uk'], partialCredit: 1.25 },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['comp-pair', 'comp-single'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-left', 'pinv-other'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-right', 'pinv-row'] },
@@ -234,6 +243,14 @@ for (const trial of omissionTrials) {
 
 const compression = goal('u14-signal-compression')
 const fourierSeries = goal('u15-fourier-series').id
+assert.deepEqual(new Set(goal('u11-solve-system').requires),
+  new Set([goal('u11-exponential').id, goal('u10-diagonalization').id]),
+  'continuous initial-value problems use scalar differentiation and an eigenbasis')
+assert.deepEqual(new Set(goal('u11-markov-steady-state').requires),
+  new Set([goal('u11-markov-matrices').id, goal('u10-difference-equations').id]),
+  'Markov trajectories retain the discrete initial-value method')
+assert.ok(goal('part-3-long-run').requires?.includes(goal('u10-powers').id),
+  'the integrated long-run comparison uses discrete matrix powers')
 assert.deepEqual(goal('u15-fourier-matrix').requires, [goal('u15-complex-vectors').id],
   'the discrete Fourier matrix can be learned before continuous Fourier projection')
 assert.deepEqual(new Set(goal('u15-closing-task-fourier').requires),

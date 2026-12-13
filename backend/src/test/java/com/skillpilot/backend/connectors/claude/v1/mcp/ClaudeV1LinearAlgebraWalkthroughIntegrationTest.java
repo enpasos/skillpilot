@@ -543,6 +543,31 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 15.75;
                 }
             }
+            case "linear-algebra-u11-closing-task-differential-equations" -> {
+                if (autoPilot) {
+                    // A particular time sample or one column does not determine the full time-dependent matrix.
+                    missing = Set.of("mexp-build");
+                    partialCredits = Map.of("mexp-build", 0.5);
+                    expected = 16.75;
+                } else {
+                    // Only the symbolic and parameter follow-ups are supplied for the second-order equation.
+                    missing = Set.of("ode-system", "ode-eigen", "ode-solution");
+                    expected = 15.5;
+                }
+            }
+            case "linear-algebra-u11-closing-task-markov" -> {
+                if (autoPilot) {
+                    // The upper bound and its attainment on a determined right fixed direction are not both shown.
+                    missing = Set.of("markov-size");
+                    partialCredits = Map.of("markov-size", 0.5);
+                    expected = 9.75;
+                } else {
+                    // The initial deviation and finite iterates are worked, but no trajectory for general k is derived.
+                    missing = Set.of("chain-uk");
+                    partialCredits = Map.of("chain-uk", 1.25);
+                    expected = 9.75;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
