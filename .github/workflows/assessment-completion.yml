@@ -207,9 +207,25 @@ jobs:
           SKILLPILOT_TEST_POSTGRES_USER: completion_test
           SKILLPILOT_TEST_POSTGRES_PASSWORD: completion-test-only
           SKILLPILOT_COMPLETION_BACKEND_BROWSER: 'true'
-        run: >-
-          ./gradlew test --console=plain --rerun-tasks
-          -PbackendTestPartition="${BACKEND_TEST_PARTITION}"
+        run: |
+          # A rate-limited marker lookup can fail before Gradle tries the restored plugin cache.
+          # Check configuration first so a test failure can never trigger a second test run.
+          probe="${RUNNER_TEMP}/assessment-gradle-plugin-resolution.log"
+          resolution=()
+          if ./gradlew help --console=plain --info >"${probe}" 2>&1; then
+            echo "Gradle configured the backend online."
+          else
+            status=$?
+            cat "${probe}"
+            if grep -Eq 'HTTP 429: https://repo\.maven\.apache\.org/maven2/[^ )]+\.gradle\.plugin/[^ )]+\.pom' "${probe}" &&
+               grep -Fq 'Plugin Repositories (could not resolve plugin artifact' "${probe}"; then
+              echo "Maven Central rate-limited a Gradle plugin marker. Using the restored dependency cache."
+              resolution=(--offline)
+            else
+              exit "${status}"
+            fi
+          fi
+          ./gradlew test "${resolution[@]}" --console=plain --rerun-tasks -PbackendTestPartition="${BACKEND_TEST_PARTITION}"
       - name: Require executed integration evidence, including every PostgreSQL contract
         if: always()
         run: >-
