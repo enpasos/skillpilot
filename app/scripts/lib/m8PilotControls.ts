@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import type { ExamData, SkillLandscape } from '../../src/landscapeTypes'
+import { readFileSync } from 'node:fs'
+import type { ExamData, LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
 import { stableGoalEvidenceJson } from '../goalEvidenceProfileModel'
 
-const rectangleTask = 'cd182a3c-be23-5f5a-87f6-0898ea16cb74'
+const measurementTask = 'cd182a3c-be23-5f5a-87f6-0898ea16cb74'
+const measurementGoal = 'ce431132-dfc4-42c2-aff6-bd72035190f8'
+const sliderTask = '092df3f3-a556-547b-a9cc-3c50e9bbedc2'
+const historicalSource = 'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1/m8-pilot/measurement-before-split.json'
+const historicalMaterial = '512a49343ded5ba8659205f8fb6df19ca682833a5e5765ed4e87d76986ee53c0'
 const accelerationTask = 'f13ca187-b680-5f47-b4ad-76bd474bd8a2'
 const matrixTask = '4ed1678a-bca3-59e1-931a-6d1588057100'
 const compressionTask = '3781448c-9a53-5143-92fe-7d20005d204d'
@@ -15,7 +20,8 @@ const compressionGoal = 'f462f7d5-2221-5de3-a0f2-fd7ad66dcff6'
 // Bind both language editions and the scored steps to the readings below.
 // These are pilot-review hashes. They have no effect on a learner's receipt.
 const reviewedMaterials: Record<string, string> = {
-  [rectangleTask]: '512a49343ded5ba8659205f8fb6df19ca682833a5e5765ed4e87d76986ee53c0',
+  [measurementTask]: 'c003439d399175690007f36f44584e774eff90fc965153d4dbdde9df4ac56021',
+  [sliderTask]: '22685dd80eb6a255912897aae3e1509ac06c2fb52bd1355c69ed03b66baab8db',
   [accelerationTask]: 'ee8df70c6cc77906c88ae1132385c545e139f7ac967467eb3f6b7bc873bec097',
   [matrixTask]: '8a761a699800032dae34e811757e576d5f7ff0d2905517443180029f642cee5c',
   [compressionTask]: '81a7a79fa455e4e050a07995b1971f9a8505e2f7b0da04d568b87331777d469e',
@@ -25,13 +31,17 @@ function reviewedTask(catalog: SkillLandscape, offered: ReadonlySet<string>, id:
   assert(offered.has(id), `Pilot assessment is missing from the offering: ${id}`)
   const goals = catalog.goals.filter(goal => goal.id === id)
   assert.equal(goals.length, 1, `Pilot assessment must resolve uniquely: ${id}`)
-  const goal = goals[0]
+  return reviewedMaterial(catalog.landscapeId, goals[0], reviewedMaterials[id])
+}
+
+function reviewedMaterial(landscapeId: string, goal: LearningGoal, expected: string) {
+  const id = goal.id
   assert(goal.examData, `Missing assessment material: ${id}`)
   const { reviewStatus, taskContent, taskContentEn, solutionContent, solutionContentEn, coveredGoalIds, scoring } = goal.examData
   const material = { reviewStatus, taskContent, taskContentEn, solutionContent, solutionContentEn, coveredGoalIds, scoring, requires: goal.requires }
   const materialSha256 = createHash('sha256').update(stableGoalEvidenceJson(material)).digest('hex')
-  assert.equal(materialSha256, reviewedMaterials[id], `Stale pilot reading for ${id}: compare the revised tasks, solutions, rubric and scope`)
-  return { data: goal.examData, binding: { landscapeId: catalog.landscapeId, assessmentId: id, reviewStatus, materialSha256 } }
+  assert.equal(materialSha256, expected, `Stale pilot reading for ${id}: compare the revised tasks, solutions, rubric and scope`)
+  return { data: goal.examData, binding: { landscapeId, assessmentId: id, reviewStatus, materialSha256 } }
 }
 
 function pointsFor(data: ExamData, id: string) {
@@ -43,18 +53,11 @@ function pointsFor(data: ExamData, id: string) {
 const total = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0)
 const squaredNorm = (vector: number[]) => total(vector.map(value => value * value))
 
-/** Desk-scored responses to actual items in the supplied offering; no learner records are read. */
-export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillLandscape,
-  physicsOffered: ReadonlySet<string>, algebraOffered: ReadonlySet<string>) {
-  assert.equal(physics.landscapeId, '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a')
-  assert.equal(algebra.landscapeId, '3bdc6a37-9468-50ab-aee4-0a6180db477b')
-  assert(physicsOffered.has(areaGoal), 'Velocity-time area goal missing from the physics offering')
-  for (const id of [matrixGoal, compressionGoal]) assert(algebraOffered.has(id), `Missing U14 goal: ${id}`)
-  const rectangle = reviewedTask(physics, physicsOffered, rectangleTask)
-  const acceleration = reviewedTask(physics, physicsOffered, accelerationTask)
-  const matrix = reviewedTask(algebra, algebraOffered, matrixTask)
-  const compression = reviewedTask(algebra, algebraOffered, compressionTask)
-
+// Never resolve the archived reading by its ID in the live catalog. Both editions have that ID.
+function archivedRectangle(landscapeId: string) {
+  const archived: LearningGoal = JSON.parse(readFileSync(new URL('../../../' + historicalSource, import.meta.url), 'utf8'))
+  assert.equal(archived.id, measurementTask)
+  const rectangle = reviewedMaterial(landscapeId, archived, historicalMaterial)
   // Item 2 of the practice task. A response to this item supplies no experimental log for item 1.
   const intervals = [[2, 4, 2], [4, 5, 0], [5, 8, -1]]
   const displacements = intervals.map(([start, end, velocity]) => (end - start) * velocity)
@@ -66,7 +69,7 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
   assert.deepEqual(graphSegments, ['rising', 'constant', 'falling'])
   const rectangleCriterion = 'position-and-velocity_4'
   const rectanglePoints = pointsFor(rectangle.data, rectangleCriterion)
-  // Two explicit submissions to the same offered part. Correct marks and an oriented t-s
+  // Two explicit submissions to the archived part. Correct marks and an oriented t-s
   // sketch satisfy its combined criterion; no work on this part supplies none of that evidence.
   const signedAreaPerformance = 'signed areas and position marks on the direction-changing journey'
   const rectangleSubmissions = [
@@ -77,6 +80,87 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
     assert.deepEqual(submitted, { displacements, positions, graphSegments })
     return { earned: rectanglePoints, demonstrated: [signedAreaPerformance] }
   })
+
+  return { ...rectangle.binding, historical: true, source: historicalSource, criterion: rectangleCriterion,
+    displacementsMetres: displacements, positionsMetres: positions, graphSegments,
+    earnedForCompleteCriterion: rectangleSubmissions[0].earned,
+    earnedWhenCriterionOmitted: rectangleSubmissions[1].earned, demonstratedWhenCompleted: rectangleSubmissions[0].demonstrated,
+    demonstratedWhenOmitted: rectangleSubmissions[1].demonstrated }
+}
+
+type ReviewedTask = ReturnType<typeof reviewedTask>
+
+function omissionCeilings(data: ExamData, criteria: string[]) {
+  const points = criteria.map(id => pointsFor(data, id))
+  assert.equal(total(points), data.scoring.maxPoints)
+  const ceilings = points.map(value => data.scoring.maxPoints - value)
+  assert(ceilings.every(value => value < data.scoring.passingPoints))
+  return ceilings
+}
+
+function checkMeasurement({ binding, data }: ReviewedTask) {
+  assert.deepEqual(data.coveredGoalIds, [measurementGoal])
+  // Constructed marking example only. A candidate must provide their own raw log.
+  // Read a marker against a fixed scale once a second, right positive, to the nearest cm.
+  const positionsCm = [0, 10, 20, 30, 30, 30, 15, 0]
+  const changes = positionsCm.slice(1).map((value, i) => value - positionsCm[i])
+  assert.deepEqual(changes, [10, 10, 10, 0, 0, -15, -15])
+  const outward = positionsCm[2] - positionsCm[0], back = positionsCm[7] - positionsCm[5]
+  assert(back < 0 && Math.abs(back) > outward && outward > 0)
+  const readingLimitCm = 0.5
+  const possibleChangeCm = positionsCm[5] - positionsCm[3] + 2 * readingLimitCm
+  assert.equal(possibleChangeCm, 1)
+  const criteria = ['position-and-velocity_1', 'position-and-velocity_2', 'position-and-velocity_3']
+  // A full position–time log and interpretation needs no signed velocity–time area.
+  // Removing the original log loses A even if B and C receive all their marks.
+  const ceilings = omissionCeilings(data, criteria)
+  return { ...binding, goalId: measurementGoal, criteria, positionsCm, intervalSeconds: 1,
+    stopSeconds: [3, 5], steeper: 'return', possibleChangeCm, omissionCeilings: ceilings,
+    ceilingWithoutOwnLog: ceilings[0], passingPoints: data.scoring.passingPoints,
+    demonstratedGoalIds: [measurementGoal], demonstratedSignedArea: false }
+}
+
+function checkSlider({ binding, data }: ReviewedTask) {
+  assert.deepEqual(data.coveredGoalIds, [areaGoal])
+  // A. The zero interval mean also permits a journey out and back between readings.
+  const times = [1, 3, 6, 7], marks = [-1, 3, 3, 0]
+  const means = times.slice(1).map((time, i) => (marks[i + 1] - marks[i]) / (time - times[i]))
+  assert.deepEqual(means, [2, 0, -3])
+  // B and C describe a different journey. Split the sloping segment at v=0.
+  const reversal = 4 + (10 - 4) * 4 / (4 - (-2))
+  const changes = [(4 - 2) * 4, (reversal - 4) * 4 / 2, (10 - reversal) * -2 / 2, (12 - 10) * -2]
+  let position = -5
+  const positions = changes.map(change => (position += change))
+  const displacement = total(changes), distance = total(changes.map(Math.abs))
+  assert.deepEqual([reversal, ...changes], [8, 8, 8, -2, -4])
+  assert.deepEqual([positions[1], position, displacement, distance], [11, 5, 10, 22])
+  const criteria = ['displacement_1', 'displacement_2', 'displacement_3']
+  const ceilings = omissionCeilings(data, criteria)
+  // Even a correct final position and displacement are insufficient if the candidate
+  // insists that the distance counter also reads 10 m. This loses the core of C.
+  const counterexample = { finalPositionMetres: 5, displacementMetres: 10, claimedDistanceMetres: 10 }
+  assert.equal(counterexample.finalPositionMetres, position)
+  assert.equal(counterexample.displacementMetres, displacement)
+  assert.notEqual(counterexample.claimedDistanceMetres, distance)
+  return { ...binding, criteria, meanVelocitiesMetresPerSecond: means, reversalSeconds: reversal,
+    signedAreasMetres: changes, reversalPositionMetres: positions[1], finalPositionMetres: position,
+    displacementMetres: displacement, distanceMetres: distance, omissionCeilings: ceilings, counterexample,
+    ceilingWithoutAreaBalance: ceilings[1], ceilingConfusingDistanceWithDisplacement: ceilings[2],
+    passingPoints: data.scoring.passingPoints }
+}
+
+/** Desk-scored responses to actual items in the supplied offering; no learner records are read. */
+export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillLandscape,
+  physicsOffered: ReadonlySet<string>, algebraOffered: ReadonlySet<string>) {
+  assert.equal(physics.landscapeId, '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a')
+  assert.equal(algebra.landscapeId, '3bdc6a37-9468-50ab-aee4-0a6180db477b')
+  for (const id of [measurementGoal, areaGoal]) assert(physicsOffered.has(id), `Missing physics goal: ${id}`)
+  for (const id of [matrixGoal, compressionGoal]) assert(algebraOffered.has(id), `Missing U14 goal: ${id}`)
+  const measurement = reviewedTask(physics, physicsOffered, measurementTask)
+  const slider = reviewedTask(physics, physicsOffered, sliderTask)
+  const acceleration = reviewedTask(physics, physicsOffered, accelerationTask)
+  const matrix = reviewedTask(algebra, algebraOffered, matrixTask)
+  const compression = reviewedTask(algebra, algebraOffered, compressionTask)
 
   // On the released D2 task the reversal splits the graph into two triangles.
   // Full geometry covers the row; showing only the acceleration-area conversion reaches level 1.
@@ -129,14 +213,13 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
   return {
     physicsSignedArea: {
       goalId: areaGoal,
-      practice: { ...rectangle.binding, criterion: rectangleCriterion, displacementsMetres: displacements, positionsMetres: positions,
-        graphSegments, earnedForCompleteCriterion: rectangleSubmissions[0].earned,
-        earnedWhenCriterionOmitted: rectangleSubmissions[1].earned, demonstratedWhenCompleted: rectangleSubmissions[0].demonstrated,
-        demonstratedWhenOmitted: rectangleSubmissions[1].demonstrated },
+      historicalPractice: archivedRectangle(physics.landscapeId),
+      measurement: checkMeasurement(measurement),
+      practice: checkSlider(slider),
       releasedAssessment: { ...acceleration.binding, criterion: 'D2', signedAreasMetres: areas, velocityChangeMetresPerSecond: velocityChange,
         displacementMetres: displacement, distanceMetres: distance, predictedPositionMetres: predictedPosition, earnedForCompleteCriterion: d2Points,
         earnedForAccelerationAreaAlone: 1, ceilingWithoutAreaBalance, passingPoints: acceleration.data.scoring.passingPoints },
-      scope: 'Geometric signed areas show displacement across a change of direction. An omitted item supplies no such response. The rectangle practice has no released exam status. The released D2 criterion accepts a geometric construction. Neither response uses a symbolic antiderivative.',
+      scope: 'Only the archived task included the old rectangle item. The current measurement assesses a position–time experiment. The separate slider task and D2 assess signed areas. These responses provide no evidence of symbolic integration.',
     },
     algebraCompression: {
       representation: { ...matrix.binding, goalId: matrixGoal, criterion: 'mat-matrix', matrixColumns, earnedForMatrix: pointsFor(matrix.data, 'mat-matrix') },

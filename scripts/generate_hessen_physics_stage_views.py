@@ -107,8 +107,8 @@ HESSEN_E1_CHILD_UNITS = (
     ("physics-e1-uniform-motion", "Gleichförmige Bewegung", "Uniform motion", (
         "d848a3f7-b4a8-51f4-8488-709ed645a82e",
         "ce431132-dfc4-42c2-aff6-bd72035190f8", "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
-        # "Eigene Bewegungsmessung und unabhängiges Geschwindigkeitsprotokoll" stays in
-        # the E-phase methods: it is not released, so it cannot be offered in E.1.
+        # The existing measurement assessment stays in the E-phase methods.
+        # Its revised task still asks only for the measurement and its interpretation.
         "bf8517a9-142b-5789-826a-767f3b277998")),
     # Part A also asks for measurement deviations and reading limits of this
     # child unit, so it stands at its end beside part D (record, U1 card).
@@ -270,6 +270,154 @@ def role_atoms(view):
 
 def structure(identifier, label, children):
     return {"kind": "structure", "id": identifier, "label": label, "children": children}
+
+
+# S1.06: the canonical unit owns its core and optional tangent assessment. Read their
+# bindings from the catalog. A prerequisite-only placement must never create a task.
+MOTION_UNIT = "7b025a5d-2fac-5a6c-9713-2ecb7c854c86"
+
+
+MOTION_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+MOTION_SECTION = "physics-motion-cart"
+MOTION_CORE = ("ce431132-dfc4-42c2-aff6-bd72035190f8",
+               "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+               "1e459a1b-4159-5049-84eb-9928129c1610")
+MOTION_TANGENT = "bf8517a9-142b-5789-826a-767f3b277998"
+MOTION_MEASUREMENT = "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+MOTION_DECK = "9f2f5ab8-0ae4-5792-b831-82a05af5895c"
+MOTION_PRACTICE = {"DE-BY": "physics-by-practice-8", "DE-BE": "physics-be-unit-q-practice"}
+
+
+def motion_practice(view):
+    key = MOTION_PRACTICE[view["scope"]["jurisdiction"]]
+    parent, = (n for n in walk(view["rootNodes"]) if n.get("id") == key)
+    return parent["children"]
+
+
+def place_motion_opening(view, targets):
+    """One local opening for the motion core. Other introductions keep their own parent."""
+    if view["scope"].get("jurisdiction") not in MOTION_PRACTICE or not targets.intersection(MOTION_CORE):
+        return
+    if not set(MOTION_CORE) <= targets or MOTION_OPENING in targets:
+        raise ValueError("Unexpected motion core in " + view["viewId"])
+    parent, = (n for n in walk(view["rootNodes"])
+               if any(c.get("goalId") == MOTION_CORE[0] for c in n.get("children", [])))
+    children = parent["children"]
+    index = next(i for i, c in enumerate(children) if c.get("goalId") == MOTION_CORE[0])
+    source = children[index:index + 4]
+    # The published precursor places the preparation for acceleration before
+    # displacement. Keep the preparation in the parent and teach the core first.
+    if ([n.get("goalId") for n in source] != [*MOTION_CORE[:2], MOTION_TANGENT, MOTION_CORE[2]]
+            or source[2].get("projectionRole") != "prerequisiteOnly"):
+        raise ValueError("Review motion placement in " + view["viewId"])
+    opening = {"kind": "goalEntry", "goalId": MOTION_OPENING}
+    # A section with its own material does not take tasks from the practice
+    # group at read time. Bring the existing measurement task with its goal.
+    practice = motion_practice(view)
+    task, = (n for n in practice if n.get("goalId") == MOTION_MEASUREMENT)
+    practice.remove(task)
+    if view["scope"]["jurisdiction"] == "DE-BY":
+        if MOTION_DECK in targets:
+            raise ValueError("The Bavarian mechanics deck already has a placement")
+        at = next(i for i, c in enumerate(practice) if c.get("projectionRole") != "prerequisiteOnly"
+                  and c.get("goalId", "") > MOTION_DECK)
+        practice.insert(at, {"kind": "goalEntry", "goalId": MOTION_DECK})
+    group = structure(MOTION_SECTION, "Ort, Geschwindigkeit und Strecke", [opening, source[0], task, source[1], source[3]])
+    group["labelEn"] = "Position, velocity and distance"
+    children[index:index + 4] = [group, source[2]]
+
+
+def motion_tasks():
+    tasks = {}
+    for child in GOALS[MOTION_UNIT]["contains"]:
+        task = GOALS[child]
+        exam = task.get("examData")
+        if not exam:
+            continue
+        required = task["requires"]
+        if (len(required) != 1 or required[0] not in GOALS[MOTION_UNIT]["contains"]
+                or required[0] in tasks or exam.get("coveredGoalIds") != required
+                or exam.get("reviewStatus") != "released" or not exam.get("taskContent")
+                or not {"GK", "LK"} <= set(task["tags"])):
+            raise ValueError("Invalid S1.06 assessment binding: " + child)
+        # The measurement assessment already has a course-specific place in the
+        # methods unit. Its second catalog reference must not duplicate or move it.
+        if child == "cd182a3c-be23-5f5a-87f6-0898ea16cb74":
+            if (required != ["ce431132-dfc4-42c2-aff6-bd72035190f8"]
+                    or child not in GOALS["1e9ec823-384b-5e5f-974c-4ce224d05c19"]["contains"]):
+                raise ValueError("S1.06 must preserve the existing measurement assessment")
+            continue
+        tasks[required[0]] = child
+    return tasks
+
+
+def motion_generation_input(view):
+    """The source-year planners see the original references. Rebuild the unit's own tasks after selection."""
+    own = set(motion_tasks().values())
+    if not any(n.get("goalId") in own for n in walk(view["rootNodes"])):
+        return view
+    result = copy.deepcopy(view)
+
+    def remove(nodes):
+        nodes[:] = [n for n in nodes if n.get("goalId") not in own]
+        for node in nodes:
+            if "children" in node:
+                remove(node["children"])
+
+    remove(result["rootNodes"])
+    if view["scope"].get("jurisdiction") in MOTION_PRACTICE:
+        for parent in walk(result["rootNodes"]):
+            children = parent.get("children", [])
+            for index, group in enumerate(children):
+                if group.get("id") != MOTION_SECTION:
+                    continue
+                entries = group["children"]
+                if ([c.get("goalId") for c in entries] != [MOTION_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT, *MOTION_CORE[1:]]
+                        or index + 1 >= len(children) or children[index + 1].get("goalId") != MOTION_TANGENT):
+                    raise ValueError("Unexpected motion section in " + view["viewId"])
+                # Restore the previous four entries verbatim for the source planners.
+                children[index:index + 2] = [entries[1], entries[3], children[index + 1], entries[4]]
+                practice = motion_practice(result)
+                if view["scope"]["jurisdiction"] == "DE-BY":
+                    practice.remove({"kind": "goalEntry", "goalId": MOTION_DECK})
+                place = next(i for i, c in enumerate(practice) if c.get("projectionRole") != "prerequisiteOnly"
+                             and c.get("goalId", "") > MOTION_MEASUREMENT)
+                practice.insert(place, entries[2])
+    return result
+
+
+def author_motion_tasks(view):
+    """Only the offered variant determines the tasks. No new curriculum seed or prerequisite."""
+    result = copy.deepcopy(motion_generation_input(view))
+    tasks = motion_tasks()
+    targets = role_atoms(result)["target"]
+    place_motion_opening(result, targets)
+    # Where the year-specific and combined views give a goal different sections, use the
+    # established task placement rule: the task follows the goal's actual section at read time.
+    automatic = result["scope"].get("jurisdiction", "DE") in {"DE", "DE-SL", "DE-SN", "DE-ST"}
+    pending = {goal: task for goal, task in tasks.items() if goal in targets}
+
+    def place(nodes):
+        for index, node in reversed(list(enumerate(nodes))):
+            if "children" in node:
+                place(node["children"])
+            goal = node.get("goalId")
+            if goal in pending and node.get("projectionRole") != "prerequisiteOnly":
+                nodes.insert(index + 1, {"kind": "goalEntry", "goalId": pending.pop(goal)})
+
+    if result["scope"].get("jurisdiction") == "DE-HE" and pending:
+        # E.1 is an existing released unit with a fixed set of part assessments. Follow
+        # it in the E phase without rewriting that release or any of its stored plans.
+        phase, = (n for n in walk(result["rootNodes"]) if n.get("id") == "physics-e-phase")
+        index = next(i for i, n in enumerate(phase["children"]) if n.get("id") == "physics-e1-motion")
+        phase["children"][index + 1:index + 1] = [{"kind": "goalEntry", "goalId": task} for task in pending.values()]
+    elif automatic:
+        result["rootNodes"].extend({"kind": "goalEntry", "goalId": task} for task in pending.values())
+    else:
+        place(result["rootNodes"])
+        if pending:
+            raise ValueError(f"{view['viewId']}: S1.06 goal without an explicit learning place: {sorted(pending)}")
+    return result
 
 
 # A reviewed own task becomes a regular target of exactly the views of its courses in which every goal it requires
@@ -2066,7 +2214,7 @@ def duration_outputs():
             outputs.append((DIRECTORY / f"de-he-{profile}-{duration}.view.json", generated,
                             report if duration == "g8" else {}))
             if profile == "gk":
-                excerpt, excerpt_report = seki_excerpt(generated, duration)
+                excerpt, excerpt_report = seki_excerpt(motion_generation_input(generated), duration)
                 outputs.append((DIRECTORY / f"de-he-seki-{duration}.view.json", complete_authoring(excerpt), excerpt_report))
     return outputs
 
@@ -2398,7 +2546,7 @@ def diode_generation_input(view):
 def with_diode_generation_input(step):
     @wraps(step)
     def wrapped(view, *args, **kwargs):
-        return step(diode_generation_input(view), *args, **kwargs)
+        return step(diode_generation_input(motion_generation_input(view)), *args, **kwargs)
     return wrapped
 
 
@@ -2408,9 +2556,11 @@ generate_g8 = with_diode_generation_input(generate_g8)
 
 def complete_authoring(view):
     """Public final source/role/acquisition/order completion used by main."""
+    view = motion_generation_input(view)
     diode_places(view)
-    return author_diode_task_places(author_ps_structure(author_q3_structure(order_unit_entries(
+    result = author_diode_task_places(author_ps_structure(author_q3_structure(order_unit_entries(
         complete_force_authoring(q3_generation_input(view), GOALS)))))
+    return author_motion_tasks(result)
 
 
 def generate_complete(view):
