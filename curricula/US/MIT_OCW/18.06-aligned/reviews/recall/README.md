@@ -14,6 +14,8 @@ The U10 trace card counts roots with algebraic multiplicity. The diagonalization
 
 The U11 Markov prompt distinguishes the normalized stationary distribution from the stationary expected counts for a given total. Its identity and both origins are preserved. The seven U11 cards retain their previous verified results and schedules. The two Part III stability cards still require the discrete matrix-power calculation at its first independent use. [U11 recall and prerequisites](../understanding/u11-review-a.md)
 
+The U12 spectral prompt now specifies an orthonormal eigenbasis. The quadratic-form card names the nonzero leading coefficient needed for its square completion. The six old IDs keep their scheduling and verified recall state. [U12 recall and stored progress](../understanding/u12-review-a.md)
+
 ## What changes during learning
 
 | Unit | Newly recalled decision | Where it is needed again |

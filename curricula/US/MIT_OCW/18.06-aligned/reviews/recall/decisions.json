@@ -189,11 +189,11 @@
       "deckId": "us_skillpilot_linear_algebra_u12",
       "de": {
         "file": "us_skillpilot_linear_algebra_u12_deck.de.json",
-        "sha256": "fa2120875e70ea3178129fc8ad38533443d76b9c76638fbb9c3530f582368497"
+        "sha256": "a8613c9e4d284b9c16f10900b1d3fba37540b754867b1f816642953f6ffea266"
       },
       "en": {
         "file": "us_skillpilot_linear_algebra_u12_deck.en.json",
-        "sha256": "838a0af4fddfc2669488b77eaf3a51f16a6ccbe89834badea0ab9b0f052f820c"
+        "sha256": "4b45dd52e022fb39fa090d305a62464663eb47561329024e562ebff56d18a3aa"
       }
     },
     {
@@ -1257,57 +1257,57 @@
       "goal": "linear-algebra-u12-symmetric-eigenvalues",
       "id": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
       "decision": "spaced-recall",
-      "reason": "The transpose identity implies perpendicular eigenvectors for distinct eigenvalues. The proof uses symmetry and the difference of the two eigenvalues.",
+      "reason": "The card retrieves real eigenvalues and the symmetry step in the inner-product proof for distinct eigenvalues. The paper requires the general two-dimensional reality and double-root arguments and the full orthonormal-basis conclusion. The numerical third direction or a choice within a repeated eigenspace has to be worked separately; the card does not provide it.",
       "cardIds": [
         "a1ea2eaf-ab64-58a4-8e67-9e0d035d98ee"
       ],
       "assessmentId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
-      "sourceSha256": "02c7941ff8f79418e773320eefeb55f65ddf32e197531edc99b69b20f8bcac29"
+      "sourceSha256": "8b350557d2063767109ebb88f544e1316f641aeeae4555743430aa848b92eeb3"
     },
     {
       "goal": "linear-algebra-u12-spectral-theorem",
       "id": "68878913-a88e-5ff2-84ff-290d47629067",
       "decision": "spaced-recall",
-      "reason": "An orthonormal eigenbasis converts the inverse to a transpose. The sum of rank-one projections is useful again in the SVD.",
+      "reason": "The same existing prompt now specifies a real symmetric operator and an orthonormal eigenbasis. It retrieves both the factorization and the projector expansion. Paper 1 uses the two assigned, independently normalized directions of its actual matrix, verifies complementary projectors, builds an inverse and reconstructs another operator. A bare formula cannot supply the specific pair of projectors.",
       "cardIds": [
         "3d77b3c3-687e-5234-85e6-b5f2537f6a54"
       ],
       "assessmentId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
-      "sourceSha256": "50087089d6732d3c0dbb08967f15375c68707d42010fcff6819185c7049b56b9"
+      "sourceSha256": "6cdc761188e2d6490bbb594fb98d76cb6788e2b9833b027635e4b3c56e0cb2f8"
     },
     {
       "goal": "linear-algebra-u12-pivot-signs",
       "id": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
       "decision": "spaced-recall",
-      "reason": "The pivot-sign count depends on elimination without swaps and nonzero pivots. A shifted matrix needs its own check before counting eigenvalues above a cutoff.",
+      "reason": "Retrieve the inertia count and the restrictions on ordinary scalar pivots in both the original and the shifted matrix. In paper 1 the learner must actually compute both pivot triples, connect their sign counts at the specified endpoints and exclude those endpoints. An accidental initial zero pivot neither proves an eigenvalue nor permits silently changing the requested threshold.",
       "cardIds": [
         "2c12015c-7d0a-5fb5-92ca-6394ef8b4b5d"
       ],
       "assessmentId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
-      "sourceSha256": "d2db8e503b8ab7381579e2c3bf3b0b09b8040dfa42675093af85d0c6b5c45405"
+      "sourceSha256": "4a98bae4acf8831f36354686c26b1e88a1b9804f7795db8914b7aa15a0e29c05"
     },
     {
       "goal": "linear-algebra-u12-positive-definite",
       "id": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
       "decision": "spaced-recall",
-      "reason": "The equivalent positivity tests and the independent-column condition for a positive definite Gram matrix are frequent choices in later factorizations.",
+      "reason": "The pivot and energy prompt explicitly restricts division by the first coefficient to a nonzero pivot. The second card retrieves the squared-norm criterion for full column rank. Paper 2 requires both the concrete weighted squares with their nullspaces at and above the boundary and a verified trivial common kernel for two singular Gram terms. Retrieving the rules cannot stand in for these computations.",
       "cardIds": [
         "dcb4ddbc-45ce-5a75-b9e7-c64faf76c977",
         "65d8bb41-b1a2-5d7e-a576-207b72a0e792"
       ],
       "assessmentId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
-      "sourceSha256": "a34f1cb12cf6926401bda0b258f7ce22010ab23c85c307833ce00164281dee01"
+      "sourceSha256": "1acf581b2d1b0b4649d13e80af7f0a8f75d57d9616d5da6f4d995debe8e584f0"
     },
     {
       "goal": "linear-algebra-u12-ellipse",
       "id": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
       "decision": "spaced-recall",
-      "reason": "Eigenvectors give axis directions and inverse square roots give semiaxis lengths. Confusing eigenvalue and length reverses the geometry.",
+      "reason": "The card retrieves which eigenlines carry which semiaxes, measured along unit eigenvectors. Paper 2 requires deriving both numerical axes and lengths and recovering another symmetric operator from prescribed axes. The duplicate-eigenvalue circle and the level change have their own arguments; the single card supplies no evidence for a constructed matrix or a verified endpoint.",
       "cardIds": [
         "3b01f391-a697-5b9a-a87b-2d10309df546"
       ],
       "assessmentId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
-      "sourceSha256": "fd9d7804d704c7a6699099e8cc95a24541dce6894f777240cf453bc8f513efc3"
+      "sourceSha256": "a6688147ccc9101e875b45548f437de86893b0622a64514de68433545b676828"
     },
     {
       "goal": "linear-algebra-u13-similar-matrices",

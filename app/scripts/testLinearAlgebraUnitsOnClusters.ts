@@ -263,6 +263,10 @@ assert.deepEqual(new Set(goal('u11-markov-steady-state').requires),
   'Markov trajectories retain the discrete initial-value method')
 assert.ok(goal('part-3-long-run').requires?.includes(goal('u10-powers').id),
   'the integrated long-run comparison uses discrete matrix powers')
+assert.deepEqual(goal('u12-symmetric-eigenvalues').requires, [goal('u10-trace-determinant').id],
+  'the symmetric eigenspace argument starts from characteristic roots, trace and shifted kernels')
+assert.deepEqual(goal('u12-positive-definite').requires, [goal('u12-pivot-signs').id],
+  'the energy test uses pivot signs and proves the reciprocal action locally')
 assert.deepEqual(goal('u15-fourier-matrix').requires, [goal('u15-complex-vectors').id],
   'the discrete Fourier matrix can be learned before continuous Fourier projection')
 assert.deepEqual(new Set(goal('u15-closing-task-fourier').requires),
