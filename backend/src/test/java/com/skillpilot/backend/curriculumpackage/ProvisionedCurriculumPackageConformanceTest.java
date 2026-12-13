@@ -67,7 +67,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
                 .hasSize(872);
-        // The three complex-number diagrams replace one JPEG with three PNGs.
+        // The three complex-number diagrams and the introductory game board are embedded PNGs.
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
@@ -83,7 +83,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(307);
+                .isEqualTo(308);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
@@ -305,6 +305,18 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.resourceKind().equals("assessment-material"))
                 .hasSize(28);
+        String opening = "d21d3651-bec2-5511-a63b-379438f8d648";
+        var board = snapshot.resourcesByPublicUrl().get(
+                "/assets/goal-visualizations/mathematik/" + opening + "/" + opening + ".png");
+        assertThat(board).isNotNull();
+        assertThat(board.ownerGoalId()).isEqualTo(opening);
+        assertThat(board.mediaType()).isEqualTo("image/png");
+        assertThat(board.delivery()).isEqualTo("embedded");
+        assertThat(board.resourceKind()).isEqualTo("goal-visualization");
+        var openingImage = resources.resolveResource(PACKAGE_ID, PACKAGE_VERSION, board.resourceId()).orElseThrow();
+        assertThat(CurriculumPackageFileReader.sha256(openingImage.bytes()))
+                .isEqualTo("8f795c6838a20e7285f37e02e7ae9f79ee3423c2c9547c50d895ff9c265632c4");
+
         String diagramGoal = "22842d80-de9d-5dad-9819-6ae6e9ca61be";
         var diagram = snapshot.resourcesByPublicUrl().get(
                 "/assets/assessment-materials/mathematik/" + diagramGoal + "/graph-a-antiderivative.svg");
