@@ -281,6 +281,17 @@ try {
   assert.throws(() => checkSelected({ ...selected, observer: observer('second-exam') }), /observer differs/)
   const verify = (r = codex, archive = codex.archiveSha256) => checkCodexExamObservation(r, nativeExam, next, archive)
   verify()
+  const scoredTable = (headline: string, total: string) => {
+    const sample = structuredClone(codex)
+    sample.turns[1].coachMessages = [headline + '\n|---|---:|---:|\n' + total]
+    return sample
+  }
+  const header = '| Aufgabe | Erreicht | Möglich |'
+  const total = '| **Gesamt** | **12** | **20** |'
+  verify(scoredTable(header, total))
+  assert.throws(() => verify(scoredTable('| Aufgabe | Möglich | Erreicht |', total)), /reported verdict/)
+  assert.throws(() => verify(scoredTable(header, '| Kriterium 1 | 12 | 20 |')), /reported verdict/)
+  assert.throws(() => verify(scoredTable(header, '| Gesamt | 12 | 19 |')), /reported verdict/)
   assert.throws(() => verify(codex, 'b'.repeat(64)), /verified ZIP/)
   assert.throws(() => verify({ ...codex, completedAt: '' }), /Incomplete/)
   assert.throws(() => verify({ ...codex, firstScore: 2 }), /reported verdict/)

@@ -300,6 +300,23 @@ export function checkSelectedExamSource(exchange: Pick<CodexObservation, 'observ
   checkPreparedExamTurns(unitId, exchange.assessmentId, exchange.turns, data)
 }
 
+function reportsExamScore(message: string, score: number, maximum: number) {
+  const number = String(score).replace('.', '[.,]')
+  if (new RegExp(`(?<![\\d.,])${number}\\s*(?:von|/|out of)\\s*${maximum}(?!\\d)`, 'i').test(message)) return true
+  let earnedAndPossible = false
+  for (const line of message.split('\n')) {
+    if (!line.trim().startsWith('|') || !line.trim().endsWith('|')) {
+      earnedAndPossible = false
+      continue
+    }
+    const cells = line.trim().slice(1, -1).split('|').map(cell => cell.trim().replace(/^\*\*(.+)\*\*$/, '$1'))
+    if (cells[0] === 'Aufgabe') earnedAndPossible = cells.length === 3 && cells[1] === 'Erreicht' && cells[2] === 'Möglich'
+    if (earnedAndPossible && cells[0] === 'Gesamt' && cells.length === 3 &&
+      cells[1].replace(',', '.') === String(score) && cells[2] === String(maximum)) return true
+  }
+  return false
+}
+
 /** The credential-free exam turns and their independent database reads share one local, authed, model-driven session. */
 export function checkCodexExamObservation(exchange: CodexObservation, goal: LearningGoal, next: LearningGoal, archiveSha256: string) {
   assert(exchange.provider === 'openai' && exchange.runtime === 'codex-cli-loopback-h2', 'Missing the native local OpenAI observation')
@@ -329,8 +346,7 @@ export function checkCodexExamObservation(exchange: CodexObservation, goal: Lear
   'The successor was neither already active nor selected from the observed completion offer')
   assert.deepEqual(exchange.nextFrontierGoalIds, [next.id], 'This direct assessment records only its observed offered continuation')
   for (const [turn, score] of [[failed, exchange.firstScore], [retried, exchange.retryScore]] as const) {
-    const number = String(score).replace('.', '[.,]')
-    assert(new RegExp(`(?<![\\d.,])${number}\\s*(?:von|/|out of)\\s*${scoring.maxPoints}(?!\\d)`, 'i').test(turn.coachMessages.join('\n')),
+    assert(turn.coachMessages.some(message => reportsExamScore(message, score, scoring.maxPoints)),
       'The reported verdict was not found in the delivered grading text')
   }
 }
