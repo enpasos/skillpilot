@@ -127,11 +127,11 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
   assert(omissionCeiling < compression.data.scoring.passingPoints)
 
   // The prediction and shortest input live in different spaces. Check the actual rank-one measurement.
-  const imageDirection = [4, 4, -7], rowDirection = [6, -7, 6], measurement = [5, 3, -7]
+  const imageDirection = [4, 4, -7], rowDirection = [6, -7, 6], observedVector = [5, 3, -7]
   const dot = (a: number[], b: number[]) => total(a.map((value, i) => value * b[i]))
-  const scale = dot(imageDirection, measurement) / squaredNorm(imageDirection)
+  const scale = dot(imageDirection, observedVector) / squaredNorm(imageDirection)
   const prediction = imageDirection.map(value => scale * value)
-  const residual = measurement.map((value, i) => value - prediction[i])
+  const residual = observedVector.map((value, i) => value - prediction[i])
   const shortestFit = rowDirection.map(value => value * scale / squaredNorm(rowDirection))
   const otherDifference = [1, 0, -1]
   assert.equal(dot(imageDirection, residual), 0)
