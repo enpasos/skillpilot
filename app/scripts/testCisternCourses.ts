@@ -53,6 +53,8 @@ function checkMaterial(task: LearningGoal, read: (path: string) => string) {
   assert.deepEqual(bilingual(task), bilingual(checked))
   assert.deepEqual(task.requires, required)
   assert.deepEqual(exam.coveredGoalIds, stocks)
+  assert.deepEqual(exam.coveredStrands, ['L2', 'L4'])
+  assert.deepEqual(exam.demandLevels, ['AB1', 'AB2'])
   for (const field of ['taskContent', 'taskContentEn', 'solutionContent', 'solutionContentEn', 'scoring'] as const) {
     assert(exam[field])
     assert.deepEqual(exam[field], checked.examData![field], field)

@@ -44,6 +44,7 @@ V2_ASSESSMENT_SOURCES = (
     "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json",
     "data/assessment-sources/complex-translation-20261212-v1/author-assessments.json",
     "data/assessment-sources/roots-of-unity-20261212-v1/author-assessments.json",
+    "data/assessment-sources/cistern-20261213-v1/author-assessment.json",
 )
 PUBLICATION_EXTREMUM_SUCCESSIONS = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/math-extremum-p1-AM/successions.actual.json"

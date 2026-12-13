@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:e6357e90436816ad547f0f9eea631975cf62b8379c187ab4d27c35218eab3ccb");
+                .isEqualTo("sha256:76b3846d7b131876ad7fd06066cce77dfe882b8bc221f8dc5b8dfc60eeef6e98");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -89,7 +89,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
                         .count())
                 .isEqualTo(18);
-        assertThat(snapshot.artifactsByKey()).hasSize(1134);
+        assertThat(snapshot.artifactsByKey()).hasSize(1135);
         assertThat(snapshot.artifactsByRole().get("mapping"))
                 .singleElement()
                 .satisfies(artifact -> {
@@ -159,6 +159,8 @@ class ProvisionedCurriculumPackageConformanceTest {
                     assertThat(goal.getRequires()).containsExactlyInAnyOrder(stock, netRate, intersection);
                     var exam = goal.getExamData();
                     assertThat(exam.getCoveredGoalIds()).containsExactlyInAnyOrder(stock, netRate);
+                    assertThat(exam.getCoveredStrands()).containsExactlyInAnyOrder("L2", "L4");
+                    assertThat(exam.getDemandLevels()).containsExactlyInAnyOrder("AB1", "AB2");
                     var scoring = exam.getScoring();
                     assertThat(scoring.getMaxPoints()).isEqualTo(20.0);
                     assertThat(scoring.getPassingPoints()).isEqualTo(17.0);

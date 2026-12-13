@@ -59,7 +59,7 @@ APPLICATIONS = (
 # evidence. The course tests can regenerate placement receipts, not an approval.
 REVIEWED_APPLICATIONS = {
     "092df3f3-a556-547b-a9cc-3c50e9bbedc2": "aa5c3fdc37c7325a2f5af3bce80ad2bab39f5bf5912a3a2fb12a467d71f2eab9",
-    "9cad015d-6dad-5658-bf0e-84529d49dab4": "7b3505e446cd938f31fbfafd83fc509e45adade7e7777c9285481a84db5e142d"
+    "9cad015d-6dad-5658-bf0e-84529d49dab4": "cdbb8208588a8c0f15d783a35b541ee8eb482c1cd5fbb97e295b113e7200cf8f"
 }
 
 

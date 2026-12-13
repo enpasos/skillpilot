@@ -72,7 +72,8 @@ V15_PREPARATIONS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5
 V15_COMPLEX_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-complex-20261212.review.json")
 V15_CARD_ORIGINS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-card-origins-20261212.review.json")
 V15_COMPLEX_ENTRY_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-complex-entry-20261212.review.json")
-V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-cistern-20261213.review.json")
+V15_CISTERN_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-cistern-20261213.review.json")
+V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-cistern-coverage-20261213.review.json")
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
 REVIEW_SCHEMA_VERSION = 1
@@ -141,6 +142,7 @@ STRUCTURED_ASSESSMENT_SOURCES = (
     ("extremum", "data/assessment-sources/extremum-second-derivative-20261209-v1/author-assessments.json"),
     ("complex-translation", "data/assessment-sources/complex-translation-20261212-v1/author-assessments.json"),
     ("roots-of-unity", "data/assessment-sources/roots-of-unity-20261212-v1/author-assessments.json"),
+    ("cistern", "data/assessment-sources/cistern-20261213-v1/author-assessment.json"),
 )
 
 USER_PROVIDED_RE = re.compile(r"user-provided", re.IGNORECASE)
@@ -2660,7 +2662,7 @@ def main() -> int:
         V13_ACTIVE_LEDGER.resolve(), V15_PREVIOUS_LEDGER.resolve(),
         V15_TANGENT_LEDGER.resolve(), V15_TABLE_PLACEMENT_LEDGER.resolve(),
         V15_PREPARATIONS_LEDGER.resolve(), V15_COMPLEX_LEDGER.resolve(), V15_CARD_ORIGINS_LEDGER.resolve(),
-        V15_COMPLEX_ENTRY_LEDGER.resolve(),
+        V15_COMPLEX_ENTRY_LEDGER.resolve(), V15_CISTERN_LEDGER.resolve(),
     }:
         parser.error("The earlier 1.3 and 1.5 ledgers are immutable. Use the current language-edition candidate.")
     if args.generate and args.runtime_v13_candidate and args.ledger is None:
@@ -2764,7 +2766,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v15_candidate:
-                previous = read_json(V15_COMPLEX_ENTRY_LEDGER)
+                previous = read_json(V15_CISTERN_LEDGER)
             if previous is None and args.runtime_v13_candidate:
                 previous = read_json(V13_FEEDBACK_LEDGER)
             review = build_review(source, previous)

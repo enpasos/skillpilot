@@ -33,7 +33,7 @@ Four inputs determine what the compiler produces.
 
 The compiler builds the model in a temporary directory under `tmp/` and promotes it as a whole. It contains the catalog, views, cards, resource index, runtime catalog, transitive dependencies, migration aliases, source and mapping evidence, quality reports and build reports. The runtime declares `learningUnitsV1`, `assessmentMaterialsV1` and the new `localizedResourceLinksAndRubricsV1`. Each English scoring step retains its ID, order and points. The local partial order `childOrder.after`, learning unit reviews and exact assessment media bytes are preserved.
 
-`semantic-content-index.json` identifies model content independently of local paths. Changes to goals, tasks, views or media require us to review affected evidence and bind the new content. The optional package run expects **1,136 ZIP entries with 1,134 manifest file records**. Three additional schemas describe the landscape, resource index and runtime catalog in version 1.5. An OWL round trip requires separate evidence.
+`semantic-content-index.json` identifies model content independently of local paths. Changes to goals, tasks, views or media require us to review affected evidence and bind the new content. The optional package run expects **1,137 ZIP entries with 1,135 manifest file records**. Three additional schemas describe the landscape, resource index and runtime catalog in version 1.5. An OWL round trip requires separate evidence.
 
 Mappings, the official source index, source goal references and quality evidence remain distinct. `requires` identifies preparation. Coverage depends on the task, scoring rubric and `examData.coveredGoalIds`. Source and rights clearance and trials with learners each require separate review.
 
