@@ -73,9 +73,9 @@ Everyday learning brings four steps together: **choose a reachable goal, work on
 
 The official curriculum sets the requirements. SkillPilot translates them into specific learning goals and prerequisites. This learning map, the selected personal scope, and recorded progress determine which goals are reachable next.
 
-![Current Cockpit view with focus, active learning goal, and progress](current-cockpit.png)
+![The Physics Cockpit shows four completed goals. The highlighted introduction shows a blue cart beside a tape measure and the “Start Learning” button.](current-cockpit.en.png)
 
-*From the application: the Cockpit shows the learning map alongside the current goal. A large task becomes a concrete next step. German curriculum shown.*
+*Four goals are complete. The next question is how far the cart could have travelled even though it is back where it started.*
 
 #### From Curriculum to Learning Map
 

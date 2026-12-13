@@ -32,6 +32,7 @@ export interface PublicLandingCopy {
     mapVideoAction: string
     explorerAction: string
     goalBookAction: string
+    comicsAction: string
     championsAction: string
   }
   oer: {
@@ -79,6 +80,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       mapVideoAction: 'Physik-Lernkarte ansehen · 1 Min.',
       explorerAction: 'SkillGraph erkunden',
       goalBookAction: 'Lernzielbuch',
+      comicsAction: 'Ideen-Comics',
       championsAction: 'Curriculum-Champion werden',
     },
     oer: {
@@ -124,6 +126,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       mapVideoAction: 'Watch the physics map tour · 1 min',
       explorerAction: 'Explore SkillGraph',
       goalBookAction: 'Learning goal book',
+      comicsAction: 'Idea comics',
       championsAction: 'Become a Curriculum Champion',
     },
     oer: {
