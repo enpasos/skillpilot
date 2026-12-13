@@ -122,6 +122,26 @@ try {
       assert.equal(await target.count(), 1)
       assert((await target.innerText()).includes(language === 'de' ? 'Geplant' : 'Planned'))
       assert((await overview.innerText()).includes('M0–M8'))
+      const readScale = (items: Element[]) => items.map(item => ({
+        level: item.textContent, fill: getComputedStyle(item).backgroundColor, ink: getComputedStyle(item).color,
+      }))
+      const legendBadges = overview.locator('dt > span')
+      const courseBadges = ladder.locator('dt > span:first-child')
+      const scale = await courseBadges.evaluateAll(readScale)
+      assert.deepEqual(scale.map(item => item.level), levels)
+      assert.deepEqual(scale, (await legendBadges.evaluateAll(readScale)).slice(1),
+        'verified, partial and planned levels use the same scale as the legend')
+      assert.equal(new Set(scale.map(item => item.fill)).size, 8)
+      const subjects = await overview.locator('dd').allTextContents()
+      const courses = await ladder.locator('dd > span:first-child').allTextContents()
+      for (const [index, level] of levels.entries()) {
+        const subject = subjects[index + 1]
+        const course = courses[index]
+        if (level === 'M2') assert(subject.startsWith(course), 'school M2 adds the state and course check')
+        else if (level === 'M5') assert(course.startsWith(subject), 'course M5 adds the independent review')
+        else if (level === 'M8') assert(subject.endsWith(course), 'school M8 also shows the planned label')
+        else assert.equal(subject, course, `${level} shares its criterion across views`)
+      }
       const math = page.getByTestId('curriculum-quality-row').filter({ hasText: language === 'de' ? 'Mathematik' : 'Mathematics' })
       const physics = page.getByTestId('curriculum-quality-row').filter({ hasText: language === 'de' ? 'Physik' : 'Physics' })
       assert.equal(await math.locator('[data-maturity="M7"]').count(), 1)
@@ -140,6 +160,13 @@ try {
       if (shots) {
         await overview.screenshot({ path: `${shots}/${language}-${size}-gymnasium.png` })
         await ladder.screenshot({ path: `${shots}/${language}-${size}-linear-algebra.png` })
+      }
+      if (size === 'desktop') {
+        await page.evaluate(() => document.documentElement.classList.replace('light', 'dark'))
+        assert.deepEqual(await courseBadges.evaluateAll(readScale), scale, 'course keeps the green scale in dark mode')
+        assert.deepEqual((await legendBadges.evaluateAll(readScale)).slice(1), scale, 'legend keeps the green scale in dark mode')
+        if (shots) await ladder.screenshot({ path: `${shots}/${language}-desktop-dark-linear-algebra.png` })
+        await page.evaluate(() => document.documentElement.classList.replace('dark', 'light'))
       }
       const evidence = ladder.locator('[data-course-milestone="M1"]')
       assert.deepEqual(await evidence.getByRole('link').evaluateAll((links) => links.map((link) => link.getAttribute('href'))),

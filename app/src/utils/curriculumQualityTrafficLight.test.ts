@@ -11,7 +11,7 @@ import {
 } from './curriculumQualityTrafficLight'
 import * as packageQuality from '../packageConsumer/curriculumQualityTrafficLight'
 import {
-  curriculumQualityStatuses, getCurriculumQualityCopy, maturityClass, maturityCopy, maturityOrder,
+  courseMaturityOrder, curriculumQualityStatuses, getCurriculumQualityCopy, maturityClass, maturityCopy, maturityOrder,
 } from './curriculumQualityPresentation'
 
 for (const qualityStatus of curriculumQualityStatuses) {
@@ -59,16 +59,25 @@ const luminance = (hex: string): number => {
 }
 for (const theme of ['', 'dark:']) {
   const backgrounds = new Set<string>()
-  for (const level of maturityOrder) {
-    const color = (kind: string) => maturityClass[level].split(' ')
-      .find((value) => value.startsWith(`${theme}${kind}-[#`))!.match(/#[a-f\d]{6}/i)![0]
+  let previous = 1
+  for (const level of ['M0', ...courseMaturityOrder] as const) {
+    const classes = maturityClass[level].split(' ')
+    const color = (kind: string) => {
+      const match = (prefix: string) => classes.find(value => value.startsWith(`${prefix}${kind}-[#`))
+      return (match(theme) ?? match(''))!.match(/#[a-f\d]{6}/i)![0]
+    }
     const bg = color('bg'); const fg = color('text')
     backgrounds.add(bg)
+    if (level !== 'M0') {
+      const [red, green, blue] = bg.match(/[a-f\d]{2}/gi)!.map(part => parseInt(part, 16))
+      assert(green > red && green > blue && luminance(bg) < previous, `${level} is a progressively darker green`)
+      previous = luminance(bg)
+    }
     const lighter = Math.max(luminance(bg), luminance(fg))
     const darker = Math.min(luminance(bg), luminance(fg))
     assert((lighter + 0.05) / (darker + 0.05) >= 4.5, `${level} ${theme || 'light'} normal text contrast`)
   }
-  assert.equal(backgrounds.size, 8, 'all eight steps have distinct fixed styles in each theme')
+  assert.equal(backgrounds.size, 9, 'M0 and all eight steps have distinct fixed styles in each theme')
 }
 for (const language of ['de', 'en'] as const) {
   const legend = renderToStaticMarkup(createElement(QualityLegend, { language }))

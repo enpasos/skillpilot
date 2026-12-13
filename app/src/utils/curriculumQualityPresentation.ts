@@ -10,18 +10,42 @@ export type MaturityLevel = typeof maturityOrder[number]
 export const isMaturityLevel = (value: unknown): value is MaturityLevel =>
   maturityOrder.includes(value as MaturityLevel)
 
-// Fixed grey-to-green styles, with literal classes for Tailwind's scanner.
+// The colour identifies the level in both themes. Evidence is shown separately.
 export const maturityClass: Record<MaturityLevel | 'M8', string> = {
   M0: 'border-[#cbd5d0] bg-[#f1f4f2] text-[#33413a] dark:border-[#57635d] dark:bg-[#242b27] dark:text-[#e2e9e5]',
-  M1: 'border-[#bdcec2] bg-[#e8efea] text-[#304539] dark:border-[#526f5e] dark:bg-[#26392e] dark:text-[#e0ece4]',
-  M2: 'border-[#a6c3b0] bg-[#dceadf] text-[#294733] dark:border-[#547e63] dark:bg-[#294632] dark:text-[#e5f2e9]',
-  M3: 'border-[#87b497] bg-[#c5dfce] text-[#254831] dark:border-[#58916c] dark:bg-[#2b5339] dark:text-[#ebf7ee]',
-  M4: 'border-[#65a37a] bg-[#a4ceb2] text-[#203d2a] dark:border-[#6da980] dark:bg-[#2d603e] dark:text-[#f1fbf4]',
-  M5: 'border-[#4e8f63] bg-[#7fb58f] text-[#183423] dark:border-[#80bd92] dark:bg-[#2f6b44] dark:text-[#f6fff8]',
-  M6: 'border-[#2d7247] bg-[#367d4f] text-[#ffffff] dark:border-[#96d2a6] dark:bg-[#317648] dark:text-[#ffffff]',
-  M7: 'border-[#164b2a] bg-[#1d5f35] text-[#ffffff] dark:border-[#b0ebbd] dark:bg-[#227b40] dark:text-[#ffffff]',
-  M8: 'border-[#153f29] bg-[#15482d] text-white dark:border-[#c0efd0] dark:bg-[#174c2f] dark:text-white',
+  M1: 'border-[#a7d7b6] bg-[#e2f6e8] text-[#123d27]',
+  M2: 'border-[#89c99e] bg-[#c4edcf] text-[#123d27]',
+  M3: 'border-[#6fbd8b] bg-[#a1dfb5] text-[#103620]',
+  M4: 'border-[#51a972] bg-[#79cd97] text-[#0b301c]',
+  M5: 'border-[#338854] bg-[#50b478] text-[#082819]',
+  M6: 'border-[#16683b] bg-[#21804b] text-[#ffffff] dark:border-[#70be8e]',
+  M7: 'border-[#0f5132] bg-[#16633c] text-[#ffffff] dark:border-[#60ac7e]',
+  M8: 'border-[#083923] bg-[#0b442b] text-[#ffffff] dark:border-[#52966e]',
 }
+
+const criteria = {
+  de: {
+    M1: 'Ist der Umfang festgelegt und sind die Quellen nachvollziehbar?',
+    M2: 'Decken die Lernziele den Stoff ab und sind sie ihren Quellen zugeordnet?',
+    M3: 'Können Lernende das nötige Vorwissen vor der ersten Anwendung erwerben?',
+    M4: 'Sind alle Lernwege bis zu den Übungen und Abschlussaufgaben geprüft?',
+    M5: 'Sind alle fachlichen Kernprüfungen bestanden?',
+    M6: 'Ist je Lernziel klar, welche Karten nötig sind und wo sie erscheinen?',
+    M7: 'Ist jedes fachliche Lernziel klar abgegrenzt? Passen Erklärung, Verständnisnachweis, Karten und Bilder dazu?',
+    M8: 'Führt der Coach-Chat in jeder Einheit vom nötigen Vorwissen zum selbstständigen Lösen der Aufgaben?',
+  },
+  en: {
+    M1: 'Is the scope defined and are the sources traceable?',
+    M2: 'Do the learning goals cover the material and link back to their sources?',
+    M3: 'Can learners acquire the knowledge they need before they first use it?',
+    M4: 'Has every learning path been reviewed through to practice and final assessments?',
+    M5: 'Have all mandatory subject checks passed?',
+    M6: 'Is it clear which recall cards each goal needs and where learners can see them?',
+    M7: 'Is each subject learning goal clearly defined? Have its explanation, checks for understanding, recall cards and images been reviewed?',
+    M8: 'Can learners work through each unit in coach chat, from prerequisites to solving the tasks independently?',
+  },
+} as const
+
 export const maturityCopy = {
   de: {
     label: 'QS-Reifegrad', routeLabel: 'Routenprüfung', subjectStatusTitle: 'Qualität pro Fach',
@@ -29,15 +53,9 @@ export const maturityCopy = {
     legendTitle: 'Was bedeuten M0–M8?', unknown: 'Prüfstand nicht verfügbar',
     planned: 'Geplant',
     legend: {
-      M0: 'Noch kein belastbarer QS-Grundstand.',
-      M1: 'Quellen und extrahierte Lehrplanziele sind erfasst und rückverfolgbar.',
-      M2: 'Quellenabdeckung, Bundesland-Sichten und relevante Kurszuordnungen sind konsistent.',
-      M3: 'Die erforderlichen Lernwege sind geschlossen und auf atomarer Ebene sauber modelliert.',
-      M4: 'Die erforderlichen Lernwege einschließlich ihrer terminalen Übungs- und Prüfungsziele sind geprüft.',
-      M5: 'Schulgeeigneter Kern-QS-Stand: Die verbindlichen Kernprüfungen sind bestanden.',
-      M6: 'M5 einschließlich geprüfter Memory-Entscheidungen, Zuordnungen und Sichtbarkeit.',
-      M7: 'M6 einschließlich vollständig abgeschlossener vertiefter Curriculum-QS aller aktuellen fachlichen Einzellernziele im ausgewiesenen Umfang.',
-      M8: 'M7 mit geprüften Lerneinheiten: Erarbeitung, Vorwissen, Abschlussleistungen und Lernfluss im tatsächlichen Kurs.',
+      M0: 'Ein verlässlicher Prüfstand liegt noch nicht vor.',
+      ...criteria.de,
+      M2: `${criteria.de.M2} Stimmt die Zuordnung für jedes Bundesland und jeden Kurs?`,
     },
   },
   en: {
@@ -46,15 +64,9 @@ export const maturityCopy = {
     legendTitle: 'What do M0–M8 mean?', unknown: 'Quality evidence unavailable',
     planned: 'Planned',
     legend: {
-      M0: 'No reliable QA baseline yet.',
-      M1: 'Sources and extracted curriculum goals are recorded and traceable.',
-      M2: 'Source coverage, jurisdiction views and relevant course assignments are consistent.',
-      M3: 'The required learning routes are complete and properly modelled at atomic level.',
-      M4: 'The required learning routes, including their terminal practice and assessment goals, have been reviewed.',
-      M5: 'School-ready core QA: all mandatory core checks have passed.',
-      M6: 'M5 including reviewed memory decisions, mappings and visibility.',
-      M7: 'M6 including completed in-depth curriculum QA for all current atomic subject-learning goals in the stated scope.',
-      M8: 'M7 plus reviewed learning units: instruction, prerequisites, completion evidence and learning flow in the actual course.',
+      M0: 'No reliable QA baseline is available yet.',
+      ...criteria.en,
+      M2: `${criteria.en.M2} Are the assignments correct for each state and course?`,
     },
   },
 } as const
@@ -69,15 +81,19 @@ export const courseMaturityCopy = {
     fullScope: 'Ganzer Kurs', partialScope: 'Teilumfang',
     evidence: 'Nachweis', moreEvidence: 'Weitere Nachweise',
     noAward: 'Ein Meilenstein wird erst mit vollständigen, aktuellen Nachweisen erreicht.',
-    stages: {
-      M1: { title: 'Umfang und Quellen', description: 'Festgelegter Kursumfang und rückverfolgbare Quellen.' },
-      M2: { title: 'Ziele und Quellen', description: 'Vollständige Zuordnung der Lernziele zum Kursumfang und seinen Quellen.' },
-      M3: { title: 'Vorwissen', description: 'Geschlossene Lernwege und verfügbares Vorwissen vor der ersten Anwendung.' },
-      M4: { title: 'Lernwege und Abschlüsse', description: 'Prüfung der Lernwege einschließlich ihrer Übungs- und Prüfungsziele.' },
-      M5: { title: 'Fachlicher Kern', description: 'Fachprüfung von Inhalten und Lösungen mit unabhängigem Aufgaben- und Bewertungsreview.' },
-      M6: { title: 'Lernkarten', description: 'Begründete Kartenentscheidung je Lernziel, Zuordnung und Sichtbarkeit im Kurs.' },
-      M7: { title: 'Vertiefte Zielprüfung', description: 'Prüfung jedes fachlichen Lernziels: Erklärung, Verständnis, Atomizität, Lernkarten und Bilder.' },
-      M8: { title: 'Lerneinheiten', description: 'Erarbeitung, Vorwissen, Abschlussleistung und Lernfluss jeder Einheit im Coach-Chat.' },
+    legend: {
+      ...criteria.de,
+      M5: `${criteria.de.M5} Wurden Aufgaben, Lösungen und Bewertung unabhängig geprüft?`,
+    },
+    titles: {
+      M1: 'Umfang und Quellen',
+      M2: 'Ziele und Quellen',
+      M3: 'Vorwissen',
+      M4: 'Üben und Prüfen',
+      M5: 'Fachlicher Kern',
+      M6: 'Lernkarten',
+      M7: 'Vertiefte Zielprüfung',
+      M8: 'Lerneinheiten',
     },
   },
   en: {
@@ -89,15 +105,19 @@ export const courseMaturityCopy = {
     fullScope: 'Full course', partialScope: 'Partial scope',
     evidence: 'Evidence', moreEvidence: 'More evidence',
     noAward: 'A milestone requires complete, current evidence.',
-    stages: {
-      M1: { title: 'Scope and sources', description: 'Defined course scope and traceable sources.' },
-      M2: { title: 'Goals and sources', description: 'Complete assignment of learning goals to the course scope and its sources.' },
-      M3: { title: 'Prerequisites', description: 'Complete learning routes and prior knowledge available before its first use.' },
-      M4: { title: 'Routes and assessments', description: 'Review of learning routes, including their practice and assessment goals.' },
-      M5: { title: 'Subject core', description: 'Subject review of content and solutions with independent task and scoring review.' },
-      M6: { title: 'Recall cards', description: 'Justified card decisions per goal, assignments and visibility in the course.' },
-      M7: { title: 'In-depth goal review', description: 'Review of every subject goal: explanation, understanding, atomicity, recall cards and images.' },
-      M8: { title: 'Learning units', description: 'Instruction, prerequisites, completion evidence and learning flow of every unit in coach chat.' },
+    legend: {
+      ...criteria.en,
+      M5: `${criteria.en.M5} Were tasks, solutions and scoring independently reviewed?`,
+    },
+    titles: {
+      M1: 'Scope and sources',
+      M2: 'Goals and sources',
+      M3: 'Prerequisites',
+      M4: 'Practice and assessment',
+      M5: 'Subject core',
+      M6: 'Recall cards',
+      M7: 'In-depth goal review',
+      M8: 'Learning units',
     },
   },
 } as const
@@ -138,8 +158,8 @@ export const getCurriculumQualityCopy = (language: 'de' | 'en') => {
     statusTitle: (status: CurriculumQualityStatus | null) => status == null ? unknownLabel
       : `${language === 'de' ? 'QS-Status' : 'QA status'}: ${statusLabels[status]}`,
     trialExplanation: language === 'de'
-      ? 'Der Reifegrad beschreibt den Prüfstand. Die menschliche Erprobung ist ein eigener Nachweis und kein Fehlerfreiheitssiegel.'
-      : 'Maturity describes the QA baseline. Human trial is separate evidence and does not guarantee freedom from errors.',
+      ? 'Der Grünton zeigt die Stufe. Die Erprobung durch Menschen wird separat belegt und garantiert keine Fehlerfreiheit.'
+      : 'The shade of green indicates the level. Human testing is documented separately and cannot guarantee an error-free course.',
     partialScope: language === 'de' ? 'Teilumfang' : 'Partial scope',
   }
 }
