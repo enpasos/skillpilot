@@ -121,9 +121,9 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   const crossEdges = all.reduce((sum, item) => sum + item.needs.length, 0)
   // The reviewed prerequisites and separate compression goal (12 December 2026) give 34 connections
   // between sibling units, 17 between a unit and its part's own goals, and 31 across part boundaries.
-  // Block multiplication and orthogonal columns now connect to the performances that actually use them.
-  assert.deepEqual([needing.length, needed.length, crossEdges], [67, 52, 82],
-    `linear algebra (${leaves.length} goals): 67 with prerequisites from other units, 52 needed in other units, 82 connections between units`)
+  // The column-space goal uses the column picture from U1. Matrix-vector multiplication still serves other units.
+  assert.deepEqual([needing.length, needed.length, crossEdges], [67, 53, 82],
+    `linear algebra (${leaves.length} goals): 67 with prerequisites from other units, 53 needed in other units, 82 connections between units`)
   // The goal of Part III on the long run needs three goals of other units (U11, U13 and U15), the most of any goal.
   assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [3, 4],
     'no side of a rail in the course needs bundling')
@@ -153,4 +153,4 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 }
 
 console.log('Learner map outside connections passed: nested unit paths, backward mark, not-on-map goals, '
-  + 'bundling above six, reverse index once per fixture, linear algebra 67/52/82 and exact authored connections.')
+  + 'bundling above six, reverse index once per fixture, linear algebra 67/53/82 and exact authored connections.')
