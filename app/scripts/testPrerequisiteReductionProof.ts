@@ -1232,6 +1232,22 @@ try {
   }
   const validate = (candidate = record, resources = { '/asset.png': 'sha256:old' }) =>
     validatePositiveGoalEvidenceRecordSemantics(candidate, currentQ as unknown as LearningGoal, resources, kind, context)
+  const currentReviewInput = fingerprintPositiveGoalEvidenceReviewInput(currentQ as unknown as LearningGoal,
+    sample.reviewCriteriaFingerprint, { '/asset.png': 'sha256:old' }, kind)
+  // A standalone course can reuse a local goal ID without belonging to this canonical proof.
+  const standalone = { ...record, landscapeId: 'independent-course', reviewInputFingerprint: currentReviewInput }
+  assert.deepEqual(validate(standalone), [])
+  assert.match(validate({ ...standalone, reviewInputFingerprint: record.reviewInputFingerprint }).join('\n'),
+    /stale reviewInputFingerprint/u, 'another landscape cannot borrow the certified historical prerequisites')
+  assert.match(validate(standalone, { '/asset.png': 'sha256:changed' }).join('\n'), /stale reviewInputFingerprint/u)
+  assert.throws(() => validatePositiveGoalEvidenceRecordSemantics(standalone, currentQ as unknown as LearningGoal,
+    {}, kind, {} as VerifiedPrerequisiteReductionContext), /forged/u)
+  const changedRaw = { ...currentQ, requires: [] }
+  const changedInputs = fingerprintPositiveGoalEvidenceReviewInput(changedRaw as unknown as LearningGoal,
+    sample.reviewCriteriaFingerprint, { '/asset.png': 'sha256:old' }, kind)
+  assert.throws(() => validatePositiveGoalEvidenceRecordSemantics({ ...record, reviewInputFingerprint: changedInputs },
+    changedRaw as unknown as LearningGoal, { '/asset.png': 'sha256:old' }, kind, context, changedRaw),
+  /verified snapshot/u, 'a matching recalculated fingerprint cannot bypass the canonical raw snapshot')
   assert.match(validatePositiveGoalEvidenceRecordSemantics(record, currentQ as unknown as LearningGoal,
     { '/asset.png': 'sha256:old' }, kind).join('\n'), /stale reviewInputFingerprint/u)
   assert.match(validatePositiveGoalEvidenceRecordSemantics({ ...record,
