@@ -5855,22 +5855,18 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
   assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), withMotion(bellMvSamples.baseline.cqr104))
   assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutMv), withMotion(bellMvSamples.bell.cqr104))
 
-  // Replay the historical tag controls at their original counts with the new Bell task out of the route.
-  const changedBetween = (before: Record<string, number>, after: Record<string, number>) => {
-    assert.deepEqual(Object.keys(after).sort(compareCodePoints), Object.keys(before).sort(compareCodePoints))
-    return Object.keys(after).filter(metric => after[metric] !== before[metric])
-      .map(metric => ({ metric, before: before[metric], after: after[metric] }))
-  }
+  // Replay both historical tag controls without Bell. Each must reproduce
+  // its entire predecessor measurement plus the same S1.06 exposure delta.
   const withoutOwnTask = structuredClone(currentPhysics)
   const ownTask = withoutOwnTask.goals.find(goal => goal.id === kk3aRoute.cause.goalId)!
   ownTask.tags = ownTask.tags!.map(tag => tag === 'LK' ? 'GK' : tag)
-  const measuredWithoutOwnTask = measure(withoutOwnTask, 'CQR-104', withoutBell).metrics
-  assert.deepEqual(changedBetween(measuredWithoutOwnTask, withMotion(bellMvSamples.baseline.cqr104).metrics), kk3aRoute.changedMetrics)
+  assert.deepEqual(measure(withoutOwnTask, 'CQR-104', withoutBell),
+    withMotion({ status: 'pass', metrics: kk3aRoute.metricsBefore }))
   const withGrundkurs = structuredClone(withoutOwnTask)
   const quantumTask = withGrundkurs.goals.find(goal => goal.id === k428Route.cause.goalId)!
   quantumTask.tags = [...k428Route.cause.tagsBefore]
-  assert.deepEqual(changedBetween(measure(withGrundkurs, 'CQR-104', withoutBell).metrics, measuredWithoutOwnTask),
-    k428Route.changedMetrics)
+  assert.deepEqual(measure(withGrundkurs, 'CQR-104', withoutBell),
+    withMotion({ status: 'pass', metrics: k428Route.metricsBefore }))
 
   // Removing just the named terminal memberships isolates the two new released assessments.
   assert.deepEqual(measure(currentPhysics, 'CQR-203'), bellMvSamples.bellAndMv.cqr203)
