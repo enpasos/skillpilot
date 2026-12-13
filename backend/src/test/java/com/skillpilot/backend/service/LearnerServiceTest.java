@@ -3980,7 +3980,7 @@ public class LearnerServiceTest {
 
     @Test
     @Transactional
-    void unitPracticeUsesOnlyTheSevenMotionCardsAndKeepsTheActiveGoalAndMastery() {
+    void unitPracticeUsesOnlyTheNineMotionCardsAndKeepsTheActiveGoalAndMastery() {
         String unit = "physics-e1-motion";
         String opening = "a4d4efe1-7d30-526b-ac9c-806113da4363";
         String deck = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
@@ -4018,7 +4018,7 @@ public class LearnerServiceTest {
         assertThat(locked.cards()).isEmpty();
         assertThat(locked.progress().totalCards()).isZero();
         assertThat(locked.progress().dueCards()).isZero();
-        // Card 007 needs both diagram competencies; card 009 now belongs to the motion laws.
+        // Card 007 belongs to accelerated motion. Signed area and triangular profiles have their own cards.
         for (String understanding : List.of("8aff7aac-321b-5172-ac55-877876bfd2cd", "e4b38061-1f28-43ad-8371-a3e7c0e81856",
                 PHYSICS_TV_AREA_ID, PHYSICS_MOTION_LAWS_ID,
                 "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd", "09029573-864f-40ca-bf8a-cee7bf6dcb73",
@@ -4032,19 +4032,20 @@ public class LearnerServiceTest {
         // are no longer E.1 goals: their released cards stay outside this unit's practice.
         assertThat(partial.cards()).extracting(card -> card.cardId()).containsExactly(
                 "physics_e_cov_001", "physics_e_cov_007", "physics_e_cov_008", "physics_e_cov_009",
-                "physics_e_cov_010", "physics_e_cov_011");
-        assertThat(partial.progress().totalCards()).isEqualTo(6);
+                "physics_e_cov_010", "physics_e_cov_011", "physics_motion_signed_area", "physics_motion_velocity_triangle");
+        assertThat(partial.progress().totalCards()).isEqualTo(8);
         masteryRepository.saveAndFlush(new Mastery(learner, active, 1.0));
         var practice = learnerService.startMemoryPractice(learnerId, "de", start);
         assertThat(practice.cards()).extracting(card -> card.cardId()).containsExactly(
                 "physics_e_cov_001", "physics_e_cov_007", "physics_e_cov_008", "physics_e_cov_009",
-                "physics_e_cov_010", "physics_e_cov_011", "physics_e_cov_036");
-        assertThat(practice.progress().totalCards()).isEqualTo(7);
+                "physics_e_cov_010", "physics_e_cov_011", "physics_e_cov_036",
+                "physics_motion_signed_area", "physics_motion_velocity_triangle");
+        assertThat(practice.progress().totalCards()).isEqualTo(9);
         assertThat(practice.goalTitle()).contains("E.1");
         // Issue #85: following learning plans no longer blocks unit practice without an active goal.
         learner.setFollowLearningPlans(true);
         learnerRepository.saveAndFlush(learner);
-        assertThat(learnerService.startMemoryPractice(learnerId, "de", start).cards()).hasSize(7);
+        assertThat(learnerService.startMemoryPractice(learnerId, "de", start).cards()).hasSize(9);
         learner.setActiveGoalId(active);
         learner.setLearningState(LearningState.TEACHING);
         learnerRepository.saveAndFlush(learner);
@@ -4068,7 +4069,7 @@ public class LearnerServiceTest {
         assertThat(practice.progress().dueCards()).isZero();
         assertThat(learner.getActiveGoalId()).isEqualTo(active);
         assertThat(learnerService.getMastery(learnerId)).isEqualTo(mastery);
-        assertThat(learnerService.getClientState(learnerId, deck).srsState()).hasSize(7);
+        assertThat(learnerService.getClientState(learnerId, deck).srsState()).hasSize(9);
         // An active exam (of the cross-topic section) owns the learner's work: no unit practice starts
         // while an exam is active (Product Owner, 1 December 2026, issue #230).
         learner.setActiveGoalId("5773ccbe-cd20-5ba0-99a5-7ccd5f42be51");
@@ -4079,7 +4080,7 @@ public class LearnerServiceTest {
         // 25 Nov 2026) does not block the practice of the focused unit.
         learner.setActiveGoalId("a9562b05-c54d-5635-9244-3f7dd24a8642");
         learnerRepository.saveAndFlush(learner);
-        assertThat(learnerService.startMemoryPractice(learnerId, "de", start).progress().totalCards()).isEqualTo(7);
+        assertThat(learnerService.startMemoryPractice(learnerId, "de", start).progress().totalCards()).isEqualTo(9);
     }
 
     private static final String PHYSICS_E_PHASE_DECK_ID = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
@@ -4124,9 +4125,10 @@ public class LearnerServiceTest {
 
         var practice = learnerService.startMemoryPractice(learnerId, "de", start);
         assertThat(practice.cards()).extracting(card -> card.cardId())
-                .containsExactly("physics_e_cov_007", "physics_e_cov_009", "physics_e_cov_010");
-        assertThat(practice.progress()).isEqualTo(new com.skillpilot.backend.api.MemoryPracticeProgress(3, 3, 0));
-        assertCardStep(learnerService.getCardStepFacts(learnerId, "de"), unit, 3, 3, false);
+                .containsExactly("physics_e_cov_007", "physics_e_cov_009", "physics_e_cov_010",
+                        "physics_motion_signed_area", "physics_motion_velocity_triangle");
+        assertThat(practice.progress()).isEqualTo(new com.skillpilot.backend.api.MemoryPracticeProgress(5, 5, 0));
+        assertCardStep(learnerService.getCardStepFacts(learnerId, "de"), unit, 5, 5, false);
         assertThat(learnerService.getCardStepFacts(learnerId, "de").practiceGoalId()).isEqualTo(PHYSICS_E_PHASE_DECK_ID);
         long version = learnerRepository.findById(learnerId).orElseThrow().getCoachStateRevision();
         var coachContext = learnerService.getCoachActiveGoalContext(
@@ -4147,6 +4149,10 @@ public class LearnerServiceTest {
         assertThat(after.keySet()).containsExactlyInAnyOrder("physics_e_cov_007", "physics_e_cov_009");
         assertThat(after.get("physics_e_cov_007")).isEqualTo(before.get("physics_e_cov_007"));
 
+        for (String id : List.of("physics_motion_signed_area", "physics_motion_velocity_triangle")) {
+            learnerService.reviewMemoryPracticeCard(learnerId, "de",
+                    new MemoryPracticeReviewRequest(PHYSICS_E_PHASE_DECK_ID, id, "known", unit));
+        }
         // A card passed in Verified Recall leaves the box for good.
         cardStateStore.updateCards(learnerId, PHYSICS_E_PHASE_DECK_ID, List.of("physics_e_cov_010"), (id, state) -> {
             state.put("id", id);
@@ -4157,10 +4163,10 @@ public class LearnerServiceTest {
             return state;
         }, Instant.now());
         var afterRemoval = learnerService.startMemoryPractice(learnerId, "de", start);
-        // Both remaining cards are scheduled for tomorrow; the removed card no longer counts.
+        // All four remaining cards are scheduled for tomorrow; the removed card no longer counts.
         assertThat(afterRemoval.status()).isEqualTo("complete");
         assertThat(afterRemoval.cards()).isEmpty();
-        assertThat(afterRemoval.progress()).isEqualTo(new com.skillpilot.backend.api.MemoryPracticeProgress(2, 0, 2));
+        assertThat(afterRemoval.progress()).isEqualTo(new com.skillpilot.backend.api.MemoryPracticeProgress(4, 0, 4));
         assertThatThrownBy(() -> learnerService.reviewMemoryPracticeCard(learnerId, "de",
                 new MemoryPracticeReviewRequest(PHYSICS_E_PHASE_DECK_ID, "physics_e_cov_010", "known", unit)))
                 .isInstanceOfSatisfying(ResponseStatusException.class, failure ->
@@ -4168,7 +4174,8 @@ public class LearnerServiceTest {
         assertThat(learnerService.getMastery(learnerId).getOrDefault(PHYSICS_E_PHASE_DECK_ID, 0.0)).isZero();
 
         // The check is proposed only once every open card of the context was known twice.
-        for (String cardId : List.of("physics_e_cov_007", "physics_e_cov_009")) {
+        for (String cardId : List.of("physics_e_cov_007", "physics_e_cov_009",
+                "physics_motion_signed_area", "physics_motion_velocity_triangle")) {
             cardStateStore.updateCards(learnerId, PHYSICS_E_PHASE_DECK_ID, List.of(cardId), (id, state) -> {
                 state.put("repetition", 2);
                 state.put("interval", 6);
@@ -4177,7 +4184,7 @@ public class LearnerServiceTest {
             }, Instant.now());
         }
         var ready = learnerService.getCardStepFacts(learnerId, "de");
-        assertCardStep(ready, unit, 0, 2, true);
+        assertCardStep(ready, unit, 0, 4, true);
         assertThat(ready.practiceGoalId()).as("nothing is due").isNull();
         assertThat(ready.checkGoalId()).isEqualTo(PHYSICS_E_PHASE_DECK_ID);
         assertThat(ready.offerKey()).as("the proposal of the check is a step of its own").isNotBlank();
@@ -4444,8 +4451,8 @@ public class LearnerServiceTest {
         learner.setLearningState(LearningState.TEACHING);
         learnerRepository.saveAndFlush(learner);
         var before = learnerService.getCardStepFacts(learnerId, "de");
-        assertThat(before.boxCards()).as("LAWS and FALL are understood; joint BES/TV card 007 is still locked")
-                .isEqualTo(2);
+        assertThat(before.boxCards()).as("Motion laws, free fall and both area cards are ready. Acceleration card 007 is locked.")
+                .isEqualTo(4);
 
         // Completing the goal releases its cards and clears the active goal (Autopilot off).
         learnerService.setMastery(learnerId, new MasteryUpdateRequest(
@@ -4454,8 +4461,8 @@ public class LearnerServiceTest {
         var boundary = learnerService.getCardStepFacts(learnerId, "de");
         assertThat(boundary.practiceScopeId()).isEqualTo("physics-e1-accelerated-and-free-fall");
         assertThat(boundary.practiceGoalId()).isEqualTo(PHYSICS_E_PHASE_DECK_ID);
-        assertThat(boundary.dueCards()).isEqualTo(3);
-        assertThat(boundary.boxCards()).isEqualTo(3);
+        assertThat(boundary.dueCards()).isEqualTo(5);
+        assertThat(boundary.boxCards()).isEqualTo(5);
         assertThat(boundary.backendChooses()).isFalse();
         assertThat(boundary.offerKey()).isNotBlank().isNotEqualTo(before.offerKey());
         // A repeated read of the same boundary keeps the key: the coach offers the step once.
@@ -4465,14 +4472,15 @@ public class LearnerServiceTest {
         var practice = learnerService.startMemoryPractice(learnerId, "de",
                 new MemoryPracticeStartRequest(boundary.practiceGoalId(), boundary.practiceScopeId()));
         assertThat(practice.cards()).extracting(card -> card.cardId())
-                .containsExactly("physics_e_cov_007", "physics_e_cov_009", "physics_e_cov_010");
+                .containsExactly("physics_e_cov_007", "physics_e_cov_009", "physics_e_cov_010",
+                        "physics_motion_signed_area", "physics_motion_velocity_triangle");
         assertThatThrownBy(() -> learnerService.startMemoryPractice(learnerId, "de",
                 new MemoryPracticeStartRequest(PHYSICS_E_PHASE_DECK_ID, PHYSICS_E1_MOTION_UNIT)))
                 .isInstanceOf(ResponseStatusException.class).hasMessageContaining("No flashcard practice");
         learnerService.reviewMemoryPracticeCard(learnerId, "de", new MemoryPracticeReviewRequest(
                 PHYSICS_E_PHASE_DECK_ID, "physics_e_cov_007", "known", boundary.practiceScopeId()));
         var afterRating = learnerService.getCardStepFacts(learnerId, "de");
-        assertThat(afterRating.dueCards()).isEqualTo(2);
+        assertThat(afterRating.dueCards()).isEqualTo(4);
         assertThat(afterRating.offerKey()).as("a rating is no goal boundary").isEqualTo(boundary.offerKey());
 
         // The deck goal or an exam as active goal owns its own card workflow: no card step.
@@ -4491,14 +4499,16 @@ public class LearnerServiceTest {
     @Test
     void theCockpitReceivesLockedCardsAndItsSyncCannotCreateStateForThem() {
         Learner learner = activeOrdinaryGoalInEOne();
-        // BES and FALL alone release card 010. Joint card 007 also needs TV, and 009 needs LAWS.
+        // A stored acceleration result still counts for 007. It cannot unlock either new area card.
         assertThat(learnerService.getClientState(learnerId, PHYSICS_E_PHASE_DECK_ID).lockedCardIds())
-                .contains("physics_e_cov_007", "physics_e_cov_009", "physics_e_cov_036")
-                .doesNotContain("physics_e_cov_010");
+                .contains("physics_e_cov_009", "physics_e_cov_036",
+                        "physics_motion_signed_area", "physics_motion_velocity_triangle")
+                .doesNotContain("physics_e_cov_007", "physics_e_cov_010");
         masteryRepository.saveAndFlush(new Mastery(learner, PHYSICS_TV_AREA_ID, 1.0));
         assertThat(learnerService.getClientState(learnerId, PHYSICS_E_PHASE_DECK_ID).lockedCardIds())
                 .contains("physics_e_cov_009", "physics_e_cov_036")
-                .doesNotContain("physics_e_cov_007", "physics_e_cov_010");
+                .doesNotContain("physics_e_cov_007", "physics_e_cov_010",
+                        "physics_motion_signed_area", "physics_motion_velocity_triangle");
         masteryRepository.saveAndFlush(new Mastery(learner, PHYSICS_MOTION_LAWS_ID, 1.0));
         var snapshot = learnerService.getClientState(learnerId, PHYSICS_E_PHASE_DECK_ID);
         // Card 036 belongs to the still open active goal; cards 007, 009 and 010 are released.

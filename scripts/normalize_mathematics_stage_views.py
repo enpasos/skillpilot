@@ -26,6 +26,13 @@ COMPLEX_TRANSLATION = 'f198e1c7-2c58-4c41-a444-7b3b4040b07e'
 TRANSLATION_EXAM = '0908a10d-9b8c-4c09-8e8f-04e236bd2af8'
 ROOTS_OF_UNITY = '8e18154d-41d6-592e-ba98-537edad338e8'
 ROOTS_OF_UNITY_EXAM = 'd4c44697-d842-4346-be8f-38c3b9a305a4'
+CISTERN_TASK = '9cad015d-6dad-5658-bf0e-84529d49dab4'
+# Only the two courses without an offered shared Q1 exercise section need
+# an explicit place. Each anchor is the last of the two stock skills there.
+CISTERN_AFTER = {
+    'DE-BY': 'ece68088-71a8-466b-874c-09e6baac19fc',
+    'DE-NW': '23c8b5f9-ab35-4071-a3d4-b76a669a0995',
+}
 VIEW_DIR = ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik'
 SCHEMA = 'https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json'
 
@@ -3111,11 +3118,40 @@ class Normalizer:
         self.declare_orders(view)
         return view
 
+    def place_cistern_task(self, view):
+        """Keep the one canonical task with the later stock skill in Bavaria and NRW."""
+        scope = view['scope']
+        after = CISTERN_AFTER.get(scope.get('jurisdiction'))
+        if not after or scope.get('stage') == 'SekI':
+            return
+        roots = view['rootNodes']
+        anchors = []
+
+        def collect(nodes):
+            # NRW expands the Q1 task collection. Move its child, leaving
+            # the published section and every other assessment intact.
+            nodes[:] = [node for node in nodes if node.get('goalId') != CISTERN_TASK]
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    collect(node['children'])
+                elif node.get('goalId') == after and node.get('projectionRole', 'target') == 'target':
+                    anchors.append((nodes, node))
+
+        collect(roots)
+        roles = self.atomic_roles(roots)
+        if (len(anchors) != 1 or CISTERN_TASK in roles or not self.goal_applies(CISTERN_TASK, scope)
+                or any(roles.get(goal) != 'target' for goal in self.goals[CISTERN_TASK]['requires'])):
+            raise ValueError(f"{view['viewId']}: expected a single place for the cistern after both stock skills")
+        nodes, anchor = anchors[0]
+        nodes.insert(nodes.index(anchor) + 1, dict(kind='goalEntry', goalId=CISTERN_TASK))
+        self.declare_orders(view)
+
     def normalize(self, value):
         self.current_view_id = value['viewId']
         try:
             base = self.place_complex_applications(self.normalize_base_view(value))
             normalized = self.group_he_seki(self.group_he_analysis(self.apply_planar_vector_places(base)))
+            self.place_cistern_task(normalized)
             return self.place_complex_coordinates(normalized)
         finally:
             self.current_view_id = None

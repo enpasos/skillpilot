@@ -2216,20 +2216,49 @@ public class LearnerControllerIntegrationTest {
         fixture.set(field, objectMapper.valueToTree(currentIds));
     }
 
+    // 13 December 2026. Every prerequisite of these additions was already in the learning set.
+    // The exact same identities therefore extend both the reviewed seeds and their closure.
+    private static Set<String> reviewedMotionAndCisternAdditions(String landscapeId, String jurisdiction, String stage) {
+        if (CANONICAL_MATH_ID.equals(landscapeId) && "CrossStage".equals(stage)
+                && Set.of("DE-HE", "DE-RP", "DE-SH").contains(jurisdiction)) {
+            return Set.of("9cad015d-6dad-5658-bf0e-84529d49dab4"); // cistern in GK and LK
+        }
+        if (!CANONICAL_PHYSICS_ID.equals(landscapeId) || !"SekI".equals(stage)) return Set.of();
+        String areaTask = "092df3f3-a556-547b-a9cc-3c50e9bbedc2";
+        String uniformMotionTask = "74cc92a7-129c-5ba0-a4cc-96d89b68b458";
+        return switch (jurisdiction) {
+            case "DE-SN", "DE-ST" -> Set.of(areaTask);
+            case "DE-BW" -> Set.of(areaTask, uniformMotionTask);
+            case "DE-BY" -> Set.of(areaTask, uniformMotionTask,
+                    "d848a3f7-b4a8-51f4-8488-709ed645a82e", // rolling cart opening
+                    "cd182a3c-be23-5f5a-87f6-0898ea16cb74", // position measurement
+                    "9f2f5ab8-0ae4-5792-b831-82a05af5895c"); // course-filtered mechanics deck
+            default -> Set.of();
+        };
+    }
+
     private void assertReviewedSeedFixture(SoftAssertions softly, JsonNode fixtures, String landscapeId,
             String jurisdiction, String stage, String duration, String course, RequiredLearningProjection projection)
             throws NoSuchAlgorithmException {
         String key = String.join("|", landscapeId, jurisdiction, stage, duration, course);
         assertThat(fixtures.has(key)).as("reviewed seed fixture exists for %s", key).isTrue();
         JsonNode fixture = fixtures.path(key);
+        Set<String> additions = reviewedMotionAndCisternAdditions(landscapeId, jurisdiction, stage);
+        List<String> seeds = new ArrayList<>(jsonTextValues(fixture.path("currentSeedAtomicGoalIds")));
+        seeds.addAll(additions);
         softly.assertThat(projection.seedAtomicGoalIds()).as(key + " exact reviewed seed identities")
-                .containsExactlyInAnyOrderElementsOf(jsonTextValues(fixture.path("currentSeedAtomicGoalIds")));
+                .containsExactlyInAnyOrderElementsOf(seeds);
         if (fixture.has("currentLearningAtomicGoalIds")) {
+            List<String> learning = new ArrayList<>(jsonTextValues(fixture.path("currentLearningAtomicGoalIds")));
+            learning.addAll(additions);
             softly.assertThat(projection.targetGoalIds()).as(key + " exact independently closed learning identities")
-                    .containsExactlyInAnyOrderElementsOf(jsonTextValues(fixture.path("currentLearningAtomicGoalIds")));
+                    .containsExactlyInAnyOrderElementsOf(learning);
         }
         if (fixture.has("currentLearningAtomicGoalIdsSha256")) {
-            List<String> ids = projection.targetGoalIds().stream().sorted().toList();
+            // These fixtures retain a digest only. Require every addition, then verify every old identity.
+            softly.assertThat(projection.targetGoalIds()).as(key + " reviewed additions to the closed learning set")
+                    .containsAll(additions).hasSize(fixture.required("currentLearningCount").asInt() + additions.size());
+            List<String> ids = projection.targetGoalIds().stream().filter(id -> !additions.contains(id)).sorted().toList();
             byte[] canonical = (String.join("\n", ids) + "\n").getBytes(StandardCharsets.UTF_8);
             String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical));
             softly.assertThat(ids).as(key + " independently closed learning set").hasSize(fixture.get("currentLearningCount").asInt());
@@ -2347,13 +2376,14 @@ public class LearnerControllerIntegrationTest {
         // requires a Leistungskurs goal (HE 18, RP 15, SH 5 tasks; LK loses none).
         // Extremum package 1 (9 December 2026) adds the goal d2b8f4e7 and its exam 65cfab82 to every scope here.
         // The separate translation goal, exercise and unit opening are targets in the four Hessian scopes.
+        // The cistern task adds one target in each sampled cross-stage course.
         String[][] scopes = {
-                { "DE-HE", "GK", "767", "781" },
-                { "DE-HE", "LK", "925", "939" },
-                { "DE-RP", "GK", "703", "713" },
-                { "DE-RP", "LK", "832", "842" },
-                { "DE-SH", "GK", "708", "712" },
-                { "DE-SH", "LK", "811", "815" }
+                { "DE-HE", "GK", "768", "782" },
+                { "DE-HE", "LK", "926", "940" },
+                { "DE-RP", "GK", "704", "714" },
+                { "DE-RP", "LK", "833", "843" },
+                { "DE-SH", "GK", "709", "713" },
+                { "DE-SH", "LK", "812", "816" }
         };
         SoftAssertions softly = new SoftAssertions();
         JsonNode reviewedFixtures = reviewedSeedFixtureScopes();
@@ -2478,8 +2508,8 @@ public class LearnerControllerIntegrationTest {
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "65", "65" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "63", "63" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "67", "67" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "164", "164" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "163", "163" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "166", "166" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "168", "168" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HB", "128", "128" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HE", "132", "132" },
                 // New LAWS source-link activation is deferred; source corrections remain.
@@ -2487,8 +2517,8 @@ public class LearnerControllerIntegrationTest {
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-MV", "130", "130" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-SL", "156", "156" },
                 // The two source-supported new goals await real preparation repair.
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "159", "159" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "140", "140" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "160", "160" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "141", "141" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-TH", "142", "142" }
         };
         // The verified applicability-cache refresh exposes these already-authored

@@ -119,13 +119,13 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   const needing = all.filter(item => item.needs.length)
   const needed = all.filter(item => item.neededBy.length)
   const crossEdges = all.reduce((sum, item) => sum + item.needs.length, 0)
-  // 38 connections link sibling units, 18 link a unit to its part's own goals and 31 cross part boundaries.
+  // 38 connections link sibling units, 19 link a unit to its part's own goals and 39 cross part boundaries.
   // U6 draws on special solutions, invertibility, reduced form and complete solutions at their first use.
   // Part I uses complete solutions when reconstructing a matrix. U6b uses the four dimensions for loop currents.
-  assert.deepEqual([needing.length, needed.length, crossEdges], [69, 53, 87],
-    `linear algebra (${leaves.length} goals): 69 with prerequisites from other units, 53 needed in other units, 87 connections between units`)
-  // At most three external prerequisites are needed by one goal; U2 invertibility serves five goals in other units.
-  assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [3, 5],
+  assert.deepEqual([needing.length, needed.length, crossEdges], [67, 54, 96],
+    `linear algebra (${leaves.length} goals): 67 with prerequisites from other units, 54 needed in other units, 96 connections between units`)
+  // The Part II projection and the Part III long-term comparison each use four external prerequisites.
+  assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [4, 5],
     'no side of a rail in the course needs bundling')
   assert(all.every(item => [...item.needs, ...item.neededBy].every(connection => connection.onMap && connection.unitPath.length > 0)),
     'every connection of the course lies on the map, in a unit')
@@ -153,4 +153,4 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 }
 
 console.log('Learner map outside connections passed: nested unit paths, backward mark, not-on-map goals, '
-  + 'bundling above six, reverse index once per fixture, linear algebra 69/53/87 and exact authored connections.')
+  + 'bundling above six, reverse index once per fixture, linear algebra 67/54/96 and exact authored connections.')

@@ -209,6 +209,146 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         }
     }
 
+    private static final String CART_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
+    private static final Set<String> CART_CARDS = Set.of("physics_e_cov_008", "physics_e1_ts_diagram_reading",
+            "physics_motion_signed_area", "physics_motion_velocity_triangle");
+
+    static Stream<Arguments> cartCourses() {
+        return Stream.of(
+                new Walk("BY 8", PHYSICS, "DE-BY", "SekI", null, "physik/de-by-seki.view.json",
+                        "physics-motion-cart", CART_OPENING),
+                new Walk("BE GK", PHYSICS, "DE-BE", "SekII", "GK", "physik/de-be-sekii-gk.view.json",
+                        "physics-motion-cart", CART_OPENING),
+                new Walk("BE LK", PHYSICS, "DE-BE", "SekII", "LK", "physik/de-be-sekii-lk.view.json",
+                        "physics-motion-cart", CART_OPENING),
+                new Walk("BE GK+LK", PHYSICS, "DE-BE", "SekII", "GK+LK", "physik/de-be-sekii-gk.view.json",
+                        "physics-motion-cart", CART_OPENING))
+                .flatMap(walk -> Stream.of(Arguments.of(walk, false), Arguments.of(walk, true)));
+    }
+
+    /** Test the published tools with simulated explanations, marks and recall. No client or provider is involved. */
+    @ParameterizedTest(name = "{0}, AutoPilot {1}")
+    @MethodSource("cartCourses")
+    void finishCartUnitAndContinueInChat(Walk walk, boolean autoPilot) throws Exception {
+        createLearner(walk, autoPilot);
+        List<String> chain = chain(walk);
+        Set<String> own = placedUnder(walk);
+        assertThat(own).hasSize(7).contains(CART_OPENING);
+        var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+        var deps = new com.skillpilot.backend.completion.CompletionProfileCompiler().normalizePrerequisites(graph);
+        Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
+        Set<String> prior = new LinkedHashSet<>();
+        for (String id : own) prior.addAll(deps.transitivePrerequisites(id));
+        prior.removeAll(own);
+        prior.retainAll(visible.keySet());
+        var learner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+
+        newChat();
+        assertThat(descend(chain)).isTrue();
+        List<String> expected = List.of("d848a3f7", "ce431132", "cd182a3c", "971beafa", "74cc92a7", "1e459a1b", "092df3f3");
+        Set<String> reviewed = new LinkedHashSet<>();
+        for (int step = 0; step < expected.size(); step++) {
+            JsonNode offer = practiseDueCards(context(), reviewed);
+            String id = chooseGoal(offer, autoPilot);
+            assertThat(id).as("step %d", step).isIn(own).startsWith(expected.get(step));
+            JsonNode active = practiseDueCards(activate(offer, id), reviewed);
+            assertThat(activeId(active)).isEqualTo(id);
+            assertThat(active.at("/progress/masteredGoals").asInt(-1)).isEqualTo(step);
+            if (step == 0) {
+                JsonNode intro = active.at("/activeGoalContext/unitIntroduction");
+                assertThat(intro.required("orientationGoalId").asText()).isEqualTo(CART_OPENING);
+                assertThat(intro.required("question").asText()).isNotBlank();
+                assertThat(intro.required("promise").asText()).isNotBlank();
+                complete(active);
+            } else if (step % 2 == 1) {
+                JsonNode practice = active.at("/activeGoalContext/practiceExercise");
+                assertThat(practice.required("prompt").asText()).isNotBlank();
+                assertThat(practice.required("evidenceCriteria").isEmpty()).isFalse();
+                // Only cards for already completed skills may be offered at this point.
+                if (step == 1) assertThat(reviewed).isEmpty();
+                if (step == 3) assertThat(reviewed).containsExactly("physics_e1_ts_diagram_reading");
+                if (step == 5) assertThat(reviewed).containsExactlyInAnyOrder(
+                        "physics_e1_ts_diagram_reading", "physics_e_cov_008");
+                complete(active);
+            } else {
+                assertThat(active.at("/activeGoal/examData/task").asText()).isNotBlank();
+                newChat();
+                JsonNode back = context();
+                assertThat(activeId(back)).isEqualTo(id);
+                assertThat(back.required("stateVersion")).isEqualTo(active.required("stateVersion"));
+                assertThat(back.at("/activeGoal/examData/task")).isEqualTo(active.at("/activeGoal/examData/task"));
+                JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
+                write(ClaudeV1Contract.TOOL_SET_MASTERY, back, Map.of("goalId", id, "earnedPoints", 10,
+                        "evaluationCapability", evaluation.required("evaluationCapability").asText()));
+            }
+        }
+        JsonNode ready = practiseDueCards(context(), reviewed);
+        assertThat(reviewed).containsExactlyInAnyOrderElementsOf(CART_CARDS);
+        assertThat(ready.at("/cardStep/boxCards").asInt(-1)).isEqualTo(CART_CARDS.size());
+        assertThat(ready.required("cardStep").required("proposeCheck").asBoolean(true)).isFalse();
+        // The learner explicitly asks to verify recall after today's practice.
+        checkCartCards(ready);
+        newChat();
+        JsonNode end = context();
+        assertThat(end.at("/progress/totalGoals").asInt(-1)).isEqualTo(own.size());
+        assertThat(end.at("/progress/masteredGoals").asInt(-1)).isEqualTo(own.size());
+        assertThat(end.at("/cardStep/dueCards").asInt(-1)).isZero();
+        assertThat(end.at("/cardStep/boxCards").asInt(-1)).isZero();
+        assertThat(end.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
+        String parent = chain.get(chain.size() - 2);
+        JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+        List<String> broader = StreamSupport.stream(navigation.required("navigationOptions").spliterator(), false)
+                .map(item -> StreamSupport.stream(item.required("goalIds").spliterator(), false).map(JsonNode::asText).toList())
+                .filter(ids -> ids.stream().anyMatch(id -> id.endsWith(":structure:" + parent))).findFirst().orElseThrow();
+        write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", broader));
+        JsonNode outside = context();
+        String next = chooseGoal(outside, autoPilot);
+        assertThat(next).isNotBlank().isNotIn(own);
+        activate(outside, next);
+    }
+
+    private static String chooseGoal(JsonNode offer, boolean autoPilot) {
+        if (!activeId(offer).isBlank()) return activeId(offer);
+        return autoPilot ? autopilotChoice(offer) : learnable(offer).getFirst();
+    }
+
+    private JsonNode practiseDueCards(JsonNode offer, Set<String> reviewed) throws Exception {
+        while (offer.at("/cardStep/practiceAction").isObject()) {
+            JsonNode action = offer.at("/cardStep/practiceAction");
+            assertThat(action.required("tool").asText()).isEqualTo(ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE);
+            var args = mapper.convertValue(action.required("arguments"), new TypeReference<Map<String, Object>>() {});
+            var response = toolResult(ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE, args);
+            JsonNode cards = mapper.<JsonNode>valueToTree(response.meta()).at("/skillpilotMemoryCard/cardBatch/cards");
+            assertThat(cards.size()).isPositive();
+            for (JsonNode card : cards) {
+                String id = card.required("id").asText();
+                assertThat(id).isIn(CART_CARDS);
+                assertThat(reviewed.add(id)).isTrue();
+                write(ClaudeV1Contract.TOOL_REVIEW_MEMORY_PRACTICE_CARD, offer, Map.of("goalId", args.get("goalId"),
+                        "cardId", id, "reviewCapability", card.required("reviewCapability").asText(), "rating", "known"));
+                offer = context();
+            }
+        }
+        return offer;
+    }
+
+    private void checkCartCards(JsonNode offer) throws Exception {
+        JsonNode check = offer.at("/cardStep/checkAction");
+        assertThat(check.required("tool").asText()).isEqualTo(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL);
+        JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL,
+                mapper.convertValue(check.required("arguments"), new TypeReference<Map<String, Object>>() {}));
+        JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch.required("batchCapability").asText()));
+        List<String> ids = StreamSupport.stream(batch.required("cards").spliterator(), false)
+                .map(card -> card.required("cardId").asText()).toList();
+        assertThat(ids).containsExactlyInAnyOrderElementsOf(CART_CARDS);
+        JsonNode recorded = write(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS, offer,
+                Map.of("gradingCapability", answers.required("gradingCapability").asText(),
+                        "results", ids.stream().map(id -> Map.of("cardId", id, "passed", true)).toList()));
+        assertThat(recorded.required("verifiedCards").asInt(-1)).isEqualTo(CART_CARDS.size());
+    }
+
     /**
      * The real catalog loads with the rule: every authored view (all subjects) loads, no view has a target under two
      * units (level 1 would refuse it), and rules 2 and 4 are findings with counts. Prints the counts for the report.
@@ -504,13 +644,18 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         return read(name, args);
     }
 
-    private JsonNode read(String name, Map<String, ?> args) throws Exception {
+    private McpSchema.CallToolResult toolResult(String name, Map<String, ?> args) throws Exception {
         Map<String, Object> request = new LinkedHashMap<>(args);
         request.put("learningSessionId", session);
         request.put("language", "de");
         var tool = adapter.toolSpecifications().stream().filter(spec -> name.equals(spec.tool().name())).findFirst().orElseThrow();
         var response = tool.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(name, request));
         assertThat(response.isError()).as("%s returned %s", name, response.content()).isFalse();
+        return response;
+    }
+
+    private JsonNode read(String name, Map<String, ?> args) throws Exception {
+        var response = toolResult(name, args);
         if (response.structuredContent() != null) return mapper.valueToTree(response.structuredContent());
         return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
     }

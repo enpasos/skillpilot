@@ -677,15 +677,16 @@ const HESSE_E1_ASSESSMENT_IDS = new Set([
 // E.2 and E.3 enter with their release (then practiceAssessment 267, total 901). The curricular atoms are unchanged.
 // KK3 (a) of 9 Dec 2026 adds the own Leistungskurs task 28c24066 (practiceAssessment 255, total 889).
 // The Bell assessment adds one practice task for the existing quantum goal.
+// The motion unit adds one area and three assessments. Its four curricular goals already exist.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
   curricularAtomic: 498,
-  curricularArea: 112,
-  practiceAssessment: 257,
+  curricularArea: 113,
+  practiceAssessment: 260,
   programStructure: 1,
   memory: 6,
   runtimeSupport: 4,
   orientation: 15,
-  total: 893,
+  total: 897,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
@@ -934,7 +935,7 @@ const STAGE_PLAN_PRACTICE_GOAL_IDS = new Set([
   'a6f40821-695f-5c38-a572-3bc912e3d8e7', // Prüfungsaufgabe: Brechung und scheinbare Lage in drei Anordnungen
   '2437c7ee-3d59-544a-b9a0-8c5de0af54ad', // Prüfungsaufgabe: Reelle und virtuelle Linsenbilder selbst konstruieren
   'a344295c-c346-58ea-8c69-f3e9caa9c7b6', // Messwerte: Änderungen im passenden Zeitintervall
-  'cd182a3c-be23-5f5a-87f6-0898ea16cb74', // Eigene Bewegungsmessung und unabhängiges Geschwindigkeitsprotokoll
+  'cd182a3c-be23-5f5a-87f6-0898ea16cb74', // Eine Bewegung messen und im Zeit-Ort-Diagramm deuten
   'a8dc0290-9f80-5763-8943-e16b8d2aa860', // Beschleunigungsprotokoll: Geschwindigkeit, Ort und Modellgrenzen
   '28884133-b448-5eb2-a589-8907a78d7687', // Stromstärke: Nettoänderung, Puls und Zyklus
   '6345871e-eab4-59c1-a3b6-8456ab9bd7df', // Videoanalyse: eigene Kalibrierung und unabhängiger Wurftransfer
@@ -1259,6 +1260,29 @@ landscape.goals.forEach((goal) => goal.contains.forEach((childId) => {
 }))
 const rawGoalById = new Map(rawLandscape.goals.map((goal) => [String(goal.id), goal]))
 assert.equal(goalById.size, EXPECTED_COUNTS.total, 'canonical Physics goal IDs must be unique')
+const motionEvidence = 'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1'
+// The measurement task keeps its identity. Only its three neighbours are new assessments.
+const motionReview = readJson<{
+  rows: Array<{ goalId: string; currentExamDataSha256: string; directRequires: string[] }>
+  additions: Array<{ goalId: string; currentExamDataSha256: string; requires: string[] }>
+}>(`${motionEvidence}/assessment/measurement.successor.actual.json`)
+assert.deepEqual(motionReview.rows.map(row => row.goalId), ['cd182a3c-be23-5f5a-87f6-0898ea16cb74'])
+assert.deepEqual(motionReview.rows[0].directRequires, ['ce431132-dfc4-42c2-aff6-bd72035190f8'])
+assert.deepEqual(motionReview.additions.map(row => [row.goalId, row.requires]), [
+  ['74cc92a7-129c-5ba0-a4cc-96d89b68b458', ['971beafa-6ba5-4c82-ac8b-7ebf66eec3dd']],
+  ['092df3f3-a556-547b-a9cc-3c50e9bbedc2', ['1e459a1b-4159-5049-84eb-9928129c1610']],
+  ['235a6d5f-efc1-5c67-8cf4-c7301c82f6de', ['bf8517a9-142b-5789-826a-767f3b277998']],
+])
+for (const row of [...motionReview.rows, ...motionReview.additions]) {
+  const task = rawGoalById.get(row.goalId)!
+  assert.equal(sha256(JSON.stringify(task.examData)), row.currentExamDataSha256, row.goalId)
+  assert.deepEqual(task.requires, 'requires' in row ? row.requires : row.directRequires)
+  assert.deepEqual((task.examData as ExamData).coveredGoalIds, task.requires)
+}
+assert.deepEqual(goalById.get('7b025a5d-2fac-5a6c-9713-2ecb7c854c86')?.contains, [
+  'd848a3f7-b4a8-51f4-8488-709ed645a82e', 'ce431132-dfc4-42c2-aff6-bd72035190f8', motionReview.rows[0].goalId,
+  ...motionReview.additions.flatMap(row => [...row.requires, row.goalId]),
+])
 // Actual blind review receipts bind exact scored payloads. A useful prerequisite
 // or directly graded domain never implies a whole-goal or planning credit.
 const currentExamEvidenceRoot = 'curricula/DE/Gymnasium/quality/assessment-review/physik/e1-current-assessments-20261124-v1/'
@@ -2134,8 +2158,15 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   assert.deepEqual(q43.before, pilot.after)
   assert.deepEqual(q43.allowedDelta.appended, ['DE/Gymnasium/materials/mathematik/he-q4-complex-numbers.json'])
   const raw = readFileSync(resolve(repoRoot, q43.after.path), 'utf8')
-  assert.equal(sha256(raw), q43.after.sha256)
   const registry = JSON.parse(raw) as { materials: string[]; reviewedPlanningReleases: Record<string, string> }
+  // The cart material was inserted beside its Hessian counterpart. Reverse just that insertion.
+  assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
+  const cart = 'DE/Gymnasium/materials/physics/motion-cart.json'
+  assert.deepEqual(registry.materials.splice(3, 1), [cart])
+  const cartUnit = readJson<{ unit: { orientationGoalId: string; compositionNodeId: string } }>(`curricula/${cart}`).unit
+  assert.equal(cartUnit.compositionNodeId, 'physics-motion-cart')
+  assert.equal(cartUnit.orientationGoalId, 'd848a3f7-b4a8-51f4-8488-709ed645a82e')
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'), q43.after.sha256)
   // Peel off each append in reverse order. Reproduce the full, byte-exact registry at every review.
   for (const change of [q43, pilot, materialRegistrySuccessor]) {
     const { path, operation, appended } = change.allowedDelta
@@ -4774,6 +4805,31 @@ function currentReferences(path: string, topic: string): H2Ref[] {
     goalId: 'bbee4c52-4e95-5529-990f-706aa99316a3'}})
   return refs
 }
+// Check the delivered S1.06 placements, then reverse only that generator step.
+// Its input must reproduce the existing single-slit, C14, C2 and Bell receipts byte for byte.
+const motionBindings = readJson<{ viewBindings: EvidenceFile[] }>(
+  `${motionEvidence}/assessment/k4-current-offer.successor.actual.json`).viewBindings
+assert.deepEqual(motionBindings.map(row => row.path).sort(compareCodePoints), allPhysicsViewPaths)
+for (const row of motionBindings) {
+  assert.equal(sha256(readFileSync(resolve(repoRoot, row.path), 'utf8')), row.sha256, row.path)
+}
+const beforeMotion = JSON.parse(execFileSync('python3', ['-B', '-c', `
+import json
+from generate_hessen_physics_stage_views import DIRECTORY, ROOT, motion_generation_input, author_motion_tasks
+changed = {}
+for path in sorted(DIRECTORY.glob('*.view.json')):
+    current = path.read_bytes()
+    view = json.loads(current)
+    prior = motion_generation_input(view)
+    if prior != view:
+        restored = json.dumps(author_motion_tasks(prior), ensure_ascii=False, indent=2) + '\\n'
+        if restored.encode('utf-8') != current:
+            raise ValueError(f'Unreviewed motion placement in {path.name}')
+        changed[path.relative_to(ROOT).as_posix()] = json.dumps(prior, ensure_ascii=False, indent=2) + '\\n'
+print(json.dumps(changed, ensure_ascii=False))
+`], { cwd: resolve(repoRoot, 'scripts'), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })) as Record<string, string>
+assert.equal(Object.keys(beforeMotion).length, 72)
+const rawAtSlit = (path: string) => beforeMotion[path] ?? readFileSync(resolve(repoRoot, path), 'utf8')
 // Single slit (#232). Undo placement changes before reading the exact C14, C2 and Bell bytes.
 const slitPlaces = readJson<HessenRelocationReceipt>(
   'curricula/DE/Gymnasium/quality/learning-units/math-physics-single-slit-232-20261212-v1/reference-place-successor.actual.json')
@@ -4789,7 +4845,7 @@ const atC14 = new Map([...c14Receipt.views, ...c2Receipt.views].map(row => [row.
 const beforeSlit = new Map<string, string>()
 for (const row of slitPlaces.views) {
   const priorSha = atC14.get(row.path) ?? bellRuntimeByFile.get(row.path.split('/').at(-1)!)!.viewSha256
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'), priorSha)
+  const {priorRaw, before, after} = replayHessenRelocation(row, rawAtSlit(row.path), priorSha)
   assert.deepEqual(row.admittedTargetGoalIds, [], row.path)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
@@ -4806,7 +4862,7 @@ for (const row of slitPlaces.views) {
   }
   beforeSlit.set(row.path, priorRaw)
 }
-const rawAtC14 = (path: string) => beforeSlit.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
+const rawAtC14 = (path: string) => beforeSlit.get(path) ?? rawAtSlit(path)
 const beforeC2 = new Map<string, string>()
 for (const row of [...c14Receipt.views, ...c2Receipt.views]) {
   assert.ok(!beforeC2.has(row.path), row.path)
@@ -5039,6 +5095,13 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
   assert.equal(view.viewId, row.viewId)
   const liveRoles = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalsById)
   const roles = { targetGoalIds: w1FrozenOnly(liveRoles.targetGoalIds), prerequisiteOnlyGoalIds: w1FrozenOnly(liveRoles.prerequisiteOnlyGoalIds) }
+  // S1.06 offers the existing E-phase deck in Bavaria from year 8. Its old
+  // identity is in W1, but only the two combined-stage courses gain it here.
+  if (row.viewId === 'de-by-gym-physics-gk' || row.viewId === 'de-by-gym-physics-lk') {
+    const deck = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
+    assert(roles.targetGoalIds.delete(deck), `${row.viewId}: missing motion deck`)
+    assert(!roles.prerequisiteOnlyGoalIds.has(deck))
+  }
   // Restore only the exact opened Q1 non-atomic group IDs for the W1 raw
   // membership comparison. All live atom roles and witness edges remain checked.
   for (const id of q1OpenedTargetGroupsByView.get(row.viewId) ?? []) {
@@ -5648,7 +5711,43 @@ assert.deepEqual(bellMvSamples.bell.cqr104.metrics, {
   ...kk3aRoute.metricsAfter, nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority: 13749,
 })
 assert.deepEqual(bellMvSamples.bellAndMv.cqr104, bellMvSamples.bell.cqr104)
-assert.deepEqual(routeMetrics, bellMvSamples.bellAndMv.cqr104.metrics)
+// S1.06 changes only the two national exposure diagnostics. The 17 lower-stage
+// authorities include both Hessian durations. Check exactly which new tasks
+// survive their stage cut, and where the existing measurement and deck occur.
+const [steadyTask, areaTask, tangentTask] = motionReview.additions.map(row => row.goalId)
+const measurementTask = motionReview.rows[0].goalId
+const mechanicsDeck = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
+const motionTargets = [measurementTask, steadyTask, areaTask, tangentTask, mechanicsDeck]
+const lowerAuthorities = allPhysicsViewPaths.filter(path => /\/de-[a-z]{2}-seki(?:-g[89])?\.view\.json$/u.test(path))
+assert.equal(lowerAuthorities.length, 17)
+function motionTargetsIn(path: string) {
+  const view = normalizeCompositionView(readJson(path))
+  const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, physicsAndMathGoalById)
+  return motionTargets.filter(id => targetGoalIds.has(id))
+}
+assert.deepEqual(lowerAuthorities.map(path => [path.split('/').at(-1), motionTargetsIn(path)] as const)
+  .filter(([, ids]) => ids.length > 0), [
+  ['de-bw-seki.view.json', [measurementTask, steadyTask, areaTask]],
+  ['de-by-seki.view.json', [measurementTask, steadyTask, areaTask, mechanicsDeck]],
+  ['de-sn-seki.view.json', [areaTask]],
+  ['de-st-seki.view.json', [areaTask]],
+])
+for (const course of ['gk', 'lk']) {
+  assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-physics-${course}.view.json`), motionTargets)
+}
+assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-seki-physics.view.json`), [])
+// Six new task occurrences reach Sek I. Bavaria also gains the measurement
+// through applicability and the deck through placement. Only the deck was
+// previously exposed nationally in Bavaria and excluded by its stage authority.
+function withMotion(rule: BellMvRouteRule): BellMvRouteRule {
+  const excluded = 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority'
+  const imported = 'nationalStageTargetGoalOccurrencesMaterializedFromFullExposure'
+  return { ...rule, metrics: { ...rule.metrics,
+    [excluded]: rule.metrics[excluded] + 2 * (17 * 3 - 6 - 1),
+    [imported]: rule.metrics[imported] + 6 + 2,
+  } }
+}
+assert.deepEqual(routeMetrics, withMotion(bellMvSamples.bellAndMv.cqr104).metrics)
 
 const w1VectorContexts = new Map(w1VectorMeasured.authorityContexts.map(row => [row.scope, row]))
 assert.equal(w1VectorContexts.size, 51)
@@ -5752,26 +5851,22 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
   }
   const withoutBell = excludeFromJurisdictions([ids.bell])
   const withoutMv = excludeFromJurisdictions([ids.mvUnderstanding, ids.mv])
-  assert.deepEqual(measure(currentPhysics, 'CQR-104'), bellMvSamples.bellAndMv.cqr104)
-  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), bellMvSamples.baseline.cqr104)
-  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutMv), bellMvSamples.bell.cqr104)
+  assert.deepEqual(measure(currentPhysics, 'CQR-104'), withMotion(bellMvSamples.bellAndMv.cqr104))
+  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), withMotion(bellMvSamples.baseline.cqr104))
+  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutMv), withMotion(bellMvSamples.bell.cqr104))
 
-  // Replay the historical tag controls at their original counts with the new Bell task out of the route.
-  const changedBetween = (before: Record<string, number>, after: Record<string, number>) => {
-    assert.deepEqual(Object.keys(after).sort(compareCodePoints), Object.keys(before).sort(compareCodePoints))
-    return Object.keys(after).filter(metric => after[metric] !== before[metric])
-      .map(metric => ({ metric, before: before[metric], after: after[metric] }))
-  }
+  // Replay both historical tag controls without Bell. Each must reproduce
+  // its entire predecessor measurement plus the same S1.06 exposure delta.
   const withoutOwnTask = structuredClone(currentPhysics)
   const ownTask = withoutOwnTask.goals.find(goal => goal.id === kk3aRoute.cause.goalId)!
   ownTask.tags = ownTask.tags!.map(tag => tag === 'LK' ? 'GK' : tag)
-  const measuredWithoutOwnTask = measure(withoutOwnTask, 'CQR-104', withoutBell).metrics
-  assert.deepEqual(changedBetween(measuredWithoutOwnTask, bellMvSamples.baseline.cqr104.metrics), kk3aRoute.changedMetrics)
+  assert.deepEqual(measure(withoutOwnTask, 'CQR-104', withoutBell),
+    withMotion({ status: 'pass', metrics: kk3aRoute.metricsBefore }))
   const withGrundkurs = structuredClone(withoutOwnTask)
   const quantumTask = withGrundkurs.goals.find(goal => goal.id === k428Route.cause.goalId)!
   quantumTask.tags = [...k428Route.cause.tagsBefore]
-  assert.deepEqual(changedBetween(measure(withGrundkurs, 'CQR-104', withoutBell).metrics, measuredWithoutOwnTask),
-    k428Route.changedMetrics)
+  assert.deepEqual(measure(withGrundkurs, 'CQR-104', withoutBell),
+    withMotion({ status: 'pass', metrics: k428Route.metricsBefore }))
 
   // Removing just the named terminal memberships isolates the two new released assessments.
   assert.deepEqual(measure(currentPhysics, 'CQR-203'), bellMvSamples.bellAndMv.cqr203)
