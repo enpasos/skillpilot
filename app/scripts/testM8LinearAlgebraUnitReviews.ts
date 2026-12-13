@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
@@ -74,6 +74,16 @@ try {
     decisions: exchanges.map(e => ({ mode: e.mode, decision: 'supported', scoreRationale: 'method originally absent', individualCorrection: 'specific missed step', nextAction: 'course completion' })) })
   writeCases([{ ...record, feedback: { exchange, review } }])
   assert.equal(check().didacticReview, 'accepted')
+  const secondHostExchange = { ...exchange, file: 'unit-openai-feedback.json' }
+  const secondHostReview = { ...review, file: 'unit-openai-feedback-review.json' }
+  copyFileSync(join(cases, exchange.file), join(cases, secondHostExchange.file))
+  copyFileSync(join(cases, review.file), join(cases, secondHostReview.file))
+  writeCases([{ ...record, feedback: { provider: 'openai-codex', exchange: secondHostExchange, review: secondHostReview } }])
+  assert.match(check().learnerFeedback.reason ?? '', /Missing OpenAI source attribution/)
+  writeCases([{ ...record, feedback: { provider: 'openai-codex', exchange: secondHostExchange, review } }])
+  assert.match(check().learnerFeedback.reason ?? '', /Unexpected evidence role or filename/)
+  writeCases([{ ...record, feedback: { exchange: secondHostExchange, review: secondHostReview } }])
+  assert.match(check().learnerFeedback.reason ?? '', /Unexpected evidence role or filename/)
   const inconsistentObservations = [
     { turn: 1, changes: { coachMessages: ['the recorded feedback was never delivered'] }, error: /delivered coach message/ },
     { turn: 1, changes: { verifiedExamPassCount: 1 }, error: /pass was recorded before/ },
