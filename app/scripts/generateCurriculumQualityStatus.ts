@@ -1,4 +1,6 @@
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
+import { learningFlowStatus } from './lib/learningFlowInventory'
+import type { LearningFlowQuality } from './lib/learningFlowQuality'
 import { validateSemanticAtomicityRecordShape } from './lib/semanticAtomicityRecordValidation'
 import { evaluateDirectAtomicRouteCoverage } from './lib/directAtomicRouteCoverage'
 import { explicitAtomicEndpointApplies, resolveExplicitAtomicRouteEndpoints } from './lib/explicitAtomicRouteEndpoints'
@@ -626,6 +628,7 @@ interface CurriculumStatus {
   frameworkId?: string
   path: string
   maturity: MaturityLevel
+  learningFlow?: LearningFlowQuality
   humanTrialBlockingFindings: number
   goals: number
   atomicGoals: number
@@ -6283,6 +6286,21 @@ function pushGeneratedMarkdownNotice(lines: string[]): void {
   lines.push('')
 }
 
+function appendLearningFlow(lines: string[], status: StatusDocument, de: boolean) {
+  const subjects = status.curricula.filter(c => c.learningFlow)
+  if (!subjects.length) return
+  lines.push(de ? '## Didaktisch geprüfte Einheiten' : '## Reviewed learning units', '')
+  for (const { subject, learningFlow } of subjects) {
+    const { units, paths, pathsComplete } = learningFlow!
+    const accepted = units.filter(u => u.accepted).length
+    const routes = pathsComplete ? paths.filter(p => p.accepted).length + '/' + paths.length : de ? 'Umfang offen' : 'scope open'
+    lines.push(de ? `- ${subject} · ${accepted}/${units.length} Einheiten · Abiturlernwege · ${routes}`
+      : `- ${subject} · ${accepted}/${units.length} units · Abitur learning paths · ${routes}`)
+  }
+  lines.push('', de ? 'Die Erfassung der Kursangebote läuft. M8 bleibt offen.'
+    : 'Course coverage is still being established. M8 remains open.', '')
+}
+
 function renderMarkdown(status: StatusDocument): string {
   const lines: string[] = []
   const sourceEvidenceLabel = (source: MappingPipelineSourceStatus): string => {
@@ -6323,6 +6341,7 @@ function renderMarkdown(status: StatusDocument): string {
     lines.push(`| ${level} | ${count} |`)
   })
   lines.push('')
+  appendLearningFlow(lines, status, false)
   lines.push('## Curricula')
   lines.push('')
   lines.push('| Curriculum | Maturity | Goals | Atomic | Passage extraction | Bundeslaender | QA scopes | Warn | Fail |')
@@ -6447,6 +6466,7 @@ function renderMarkdownDe(status: StatusDocument): string {
     lines.push(`| ${level} | ${count} |`)
   })
   lines.push('')
+  appendLearningFlow(lines, status, true)
   lines.push('## Curricula')
   lines.push('')
   lines.push('| Curriculum | Reifegrad | Ziele | Atomar | Passagenextraktion | Bundesländer | QS-Scopes | Warnungen | Fehler |')
@@ -6504,6 +6524,8 @@ function renderMarkdownDe(status: StatusDocument): string {
 
 async function generateStatus(inputs: VerificationInputReader, assertCurrent: () => void) {
   const shouldCheck = process.argv.includes('--check')
+  inputs.readText(resolve(repoRoot, 'app/scripts/lib/learningFlowInventory.ts'))
+  inputs.readText(resolve(repoRoot, 'app/scripts/lib/learningFlowQuality.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/nationalStageProjection.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/explicitAtomicRouteEndpoints.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/compositionStageRouteMembership.ts'))
@@ -6569,13 +6591,19 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
         ))
       }
 
+      const maturity = deriveCurriculumMaturity(curriculumRules, scopes)
+      const subject = landscape.landscapeId === CANONICAL_GYM_MATH_LANDSCAPE_ID ? 'mathematik'
+        : landscape.landscapeId === CANONICAL_GYM_PHYSICS_LANDSCAPE_ID ? 'physik' : undefined
+      const learningFlow = subject && learningFlowStatus(repoRoot, inputs, subject, landscape,
+        loadedLandscapes.map(entry => entry.landscape), maturity === 'M7')
       return {
         landscapeId: landscape.landscapeId,
         title: landscape.title,
         subject: landscape.subject,
         frameworkId: landscape.frameworkId,
         path: toRepoPath(file),
-        maturity: deriveCurriculumMaturity(curriculumRules, scopes),
+        maturity,
+        ...(learningFlow ? { learningFlow } : {}),
         humanTrialBlockingFindings: countHumanTrialBlockingFindings(landscape, goalVisualizationQaLedgers),
         goals: landscape.goals.length,
         atomicGoals,

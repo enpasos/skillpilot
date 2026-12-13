@@ -448,7 +448,7 @@ def sprints(config, history, now):
     }
 
 
-def sunday_report(schedule):
+def sunday_report(schedule, learning_goals=None):
     """Render the Sunday snapshot, including the week before the first approved sprint."""
     def period(item):
         first, last = (date.fromisoformat(item[key]) for key in ("start", "end"))
@@ -467,11 +467,21 @@ def sunday_report(schedule):
         count = len(week["deliveries"])
         shipped = f"{count} " + ("Lieferung" if count == 1 else "Lieferungen")
         contribution = " · " + week["contribution"] if week.get("contribution") else ""
-        lines.append(f"Rückblick {period(week)} · {status} · {shipped}{contribution}")
-        added = week["unitsAdded"]
-        scope = "" if added is None else f" · {added:+d} Einheiten in Hessen"
-        lines.append(f"Stand {'am Ende' if week['closed'] else 'bis heute'} · Hessen {difference(week['delta1'])}"
-                     f" · Lernfluss {difference(week['delta2'])}{scope}")
+        shipped = " · " + shipped if learning_goals is None else ""
+        heading = "Zwischenstand" if learning_goals is not None and not week["closed"] else "Rückblick"
+        lines.append(f"{heading} {period(week)} · {status}{shipped}{contribution}")
+        if learning_goals is not None:
+            goals = learning_goals
+            lines.append(f"Auf main · {goals['pathCount']} abgesicherte Lernwege bis zum Abitur"
+                         f" · {goals['done']} von {goals['total']} Einheiten geprüft"
+                         f" · {len(goals['places'])} von {goals['placesTotal']} Angeboten für beide Fächer geprüft")
+            if week.get("decision"):
+                lines.append(week["decision"])
+        else:
+            added = week["unitsAdded"]
+            scope = "" if added is None else f" · {added:+d} Einheiten in Hessen"
+            lines.append(f"Stand {'am Ende' if week['closed'] else 'bis heute'} · Hessen {difference(week['delta1'])}"
+                         f" · Lernfluss {difference(week['delta2'])}{scope}")
         pending = []
         for goal in week["goals"]:
             if goal["withdrawn"] or goal["status"] == "erreicht":
@@ -479,7 +489,8 @@ def sunday_report(schedule):
             name = goal.get("checkLabel") or NAMES.get(goal["kind"]) or GROUPS.get(goal["kind"], ("Lernfluss",))[0]
             target = goal["total"] if goal["target"] == "alle" else goal["target"]
             amount = "ohne Messwert" if goal["current"] is None else f"{goal['current']} von {target}"
-            pending.append(f"{goal['node']} {name} {amount}")
+            label = f"{goal['node']} {name}" if learning_goals is None else goal['title']
+            pending.append(f"{label} {amount}")
         if pending:
             label = "Am Sprintende offen" if week["closed"] else "Noch offen"
             lines.append(label + " · " + " · ".join(pending))
@@ -489,6 +500,8 @@ def sunday_report(schedule):
     if proposal:
         label = "Bestätigter Sprint" if proposal["confirmed"] else "Vorschlag, noch nicht bestätigt"
         lines.append(f"{label} · {period(proposal)} · {proposal['contribution']}")
+        if learning_goals is not None:
+            return "\n".join(" ".join(line.split()) for line in lines)
         for goal in proposal["goals"]:
             if goal["withdrawn"]:
                 lines.append(f"– {goal['title']} · gestrichen am {goal['withdrawn']}")
