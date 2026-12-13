@@ -1339,6 +1339,317 @@
           "minorSlipMaximumDeduction": 0.5
         }
       ]
+    },
+    {
+      "unitId": "e96ffbb9-7d54-5276-b036-addc69c6d974",
+      "contextSha256": "sha256:32fcd780a78103e645e5256ec4a7c80c854b3721cc782243efb85007b906ad5e",
+      "readings": {
+        "readerA": {
+          "file": "u6-review-a.md",
+          "sha256": "sha256:81caa72ecbe0d72c48c6360c2d8df485628bbd7a597db46505b09220c53bd37b"
+        },
+        "readerB": {
+          "file": "u6-review-b.md",
+          "sha256": "sha256:3f1b24b22a7523d2ef44924c8d5210539130e092ebf1f99be58de148711185b0"
+        },
+        "synthesis": {
+          "file": "u6-synthesis.md",
+          "sha256": "sha256:aba4bef4beda9df1019e8154bcd1e455f60104c069fb365d4802dfffcd1dcfee"
+        },
+        "visuals": {
+          "file": "u6-visuals.md",
+          "sha256": "sha256:95259dcfa5db2fda41adc85210477d2198178abebd11b38ed6139775bbd839f7"
+        }
+      },
+      "entryAndOutcome": "The Part I and U6 openings lead from special solutions of homogeneous systems to independence. The conceptual invertibility test enters at the basis goal. Learners can follow the column-space and kernel branches after dimension, and the final row and left-kernel branches have distinct first-use prerequisites. The closing papers require justified bases of actual matrix spaces and a two-way solvability condition.",
+      "coreAndExtensions": "Eight ordinary understanding goals, two closing papers and seven recall cards belong to this unit. The joint image/kernel construction is taught and individually scored. It can be omitted from a passing second paper. The four-space count and the two-dimensional/one-dimensional arguments apply to the given matrix; the learner has not thereby exhibited a full left-kernel basis for every possible nullity.",
+      "actions": [
+        {
+          "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+          "firstUse": {
+            "6cd0f3be-960f-57c8-9385-676b2cae65e9": "The coefficients of a nonzero dependence form a nonzero kernel vector. A pivot/free-variable argument shows exactly when such a vector exists."
+          },
+          "action": "Set up the homogeneous equation on the coefficients. For exceptional parameters produce a nonzero relation; for the remaining parameters prove that the zero vector is the only solution."
+        },
+        {
+          "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+          "firstUse": {
+            "0d15a74e-b8ec-5613-8f6d-371e9ef7229a": "Subtract two candidate coordinate representations and use the absence of a nontrivial zero combination to prove uniqueness.",
+            "abab02f7-cb47-594a-b28c-ba6186ffbd77": "After a candidate outside the plane has given three independent columns, use invertibility to establish existence of coordinates for every right-hand side."
+          },
+          "action": "Decide whether an added vector extends a plane basis, prove spanning and independence and use the square matrix of the three vectors to justify uniqueness of coordinates."
+        },
+        {
+          "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+          "firstUse": {
+            "d0f11a75-a3a3-59e8-96ee-25af8818b5a2": "Counting vectors only gives dimension after independence and spanning have been established. The zero space has the empty basis."
+          },
+          "action": "Compare different bases of the same plane. Detect when changed generators collapse to a line, recover the original basis when they do not, and justify the dimension bounds on independent and spanning families."
+        },
+        {
+          "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+          "firstUse": {
+            "5f240566-e802-56df-8a49-cb317cf5b360": "Once the selected original columns span independently, their number is the dimension. The rank alone does not identify their geometric span."
+          },
+          "action": "Read the pivot positions after elimination and select independent columns of the original matrix that span its image. Determine the dimension and check what row operations can do to the image."
+        },
+        {
+          "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+          "firstUse": {
+            "5f240566-e802-56df-8a49-cb317cf5b360": "Relate the number of independent free directions to nullity, and distinguish a basis from a family with the right count that still fails to span."
+          },
+          "action": "Derive normalized kernel directions from pivot equations. Prove independence using the free coordinates and prove spanning by reconstructing a general kernel vector. Change the basis and verify a chosen representation."
+        },
+        {
+          "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+          "firstUse": {
+            "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "Identify which outputs span the image and how many independent original columns are available for a prescribed rank.",
+            "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Use the free coefficients to determine all kernel directions and test a construction against the entire prescribed kernel.",
+            "1f688a50-a204-52e7-97df-f402b10830e5": "Read the row space as the image of the transpose and the left nullspace as its kernel, exchanging input and output dimensions."
+          },
+          "action": "Place the column, row, right null and left null spaces in the appropriate ambient spaces, apply rank and nullity on each side, and combine a required image direction with coefficient constraints to construct a map."
+        },
+        {
+          "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+          "firstUse": {
+            "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "The object being reconstructed lives in the input-coordinate space, has dimension r and must be distinguished from the output column space.",
+            "4e361263-14a5-5100-a819-7607d88a0f1f": "Carry out the row reduction before using its nonzero rows and their pivot coordinates to test membership."
+          },
+          "action": "Use nonzero reduced rows as a basis of the original row space. Reconstruct or reject a candidate from coordinates, verify the conclusion in the remaining coordinates, and distinguish row- from column-space behavior."
+        },
+        {
+          "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+          "firstUse": {
+            "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Use the left ambient dimension and the measured rank to decide how many independent zero-row relations are required.",
+            "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd": "Left multiplication records the same operations on the rows, so a zero row of EA records a row relation of the original matrix.",
+            "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da": "Apply whole-row operations to the identity block as well as A to obtain the complete E for the chosen elimination route.",
+            "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "After reduction apply the same E to b; establish sufficiency from consistency of every zero row and solvability of the pivot equations."
+          },
+          "action": "Track a full invertible row operation matrix alongside a reduction, read a left-kernel direction from its paired zero row, prove completeness and derive both directions of the solvability condition."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
+          "firstUse": {
+            "69f6c0a5-d2e5-5be5-81ba-f621c47ad040": "The paper asks for actual columns of B. Their positions in an echelon form identify the original vectors, whose independence and spanning must be justified."
+          },
+          "omissions": [
+            {
+              "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+              "performance": "Leaves the entire independence and dependence item unanswered.",
+              "withheldSteps": [
+                "independence-dependent",
+                "independence-other",
+                "independence-four",
+                "independence-zero",
+                "independence-construct"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+              "performance": "Omits the plane basis, extension, its two defining properties and the choice of a valid basis.",
+              "withheldSteps": [
+                "basis-plane",
+                "basis-outside",
+                "basis-complete",
+                "basis-properties",
+                "basis-choose"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+              "performance": "Leaves all dimension, span and cardinality decisions unanswered.",
+              "withheldSteps": [
+                "dimension-plane",
+                "dimension-basis",
+                "dimension-three",
+                "dimension-span",
+                "dimension-counts"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+              "performance": "Chooses original columns and can justify their spanning, but only asserts independence.",
+              "withheldSteps": [
+                "colbasis-independent"
+              ],
+              "ceiling": 16.5,
+              "requiredToPass": true,
+              "partialCredit": {
+                "colbasis-independent": 0.5
+              }
+            },
+            {
+              "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+              "performance": "Identifies independent original columns but only asserts that their span equals the image.",
+              "withheldSteps": [
+                "colbasis-spanning"
+              ],
+              "ceiling": 16.5,
+              "requiredToPass": true,
+              "partialCredit": {
+                "colbasis-spanning": 0.5
+              }
+            },
+            {
+              "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+              "performance": "Never selects an original pair for either proof. Even granting the stated caps in both criteria and all other points leaves the response short.",
+              "withheldSteps": [
+                "colbasis-independent",
+                "colbasis-spanning"
+              ],
+              "ceiling": 13,
+              "requiredToPass": true,
+              "partialCredit": {
+                "colbasis-independent": 0.5,
+                "colbasis-spanning": 0.5
+              }
+            },
+            {
+              "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+              "performance": "Omits the transfer to the parameter-dependent matrix while solving all original-matrix parts.",
+              "withheldSteps": [
+                "colbasis-backward"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Any of columns 1, 2 and 3 together with column 4 is valid. Identifying indices, a nonzero minor or a justified pivot argument may establish independence. Original column relations or an independent pair in a rank-two image establish spanning. A single correct argument may establish both.",
+          "alternativeCriteria": [
+            "colbasis-pivots",
+            "colbasis-independent",
+            "colbasis-spanning"
+          ],
+          "minorError": "Follow a consistent arithmetic slip through a valid elimination route and the selected original pair. Apply the small-error cap once; omission of an independence or spanning argument is scored by its own criterion.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
+          "firstUse": {
+            "9b60e5d2-d49f-5eaf-81e3-9753b05683f3": "Compute the reduced row basis and use it to reconstruct or reject the offered rows; the original column space requires a separate basis.",
+            "8ceef420-8235-525a-9f7c-35ed503b83af": "Track the chosen elimination on the identity, identify a spanning left-kernel row and derive the exact condition on the right-hand side."
+          },
+          "omissions": [
+            {
+              "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+              "performance": "Omits the whole right-kernel item, including the free-coordinate proof and basis change.",
+              "withheldSteps": [
+                "null-basis",
+                "null-dimension",
+                "null-other",
+                "null-backward",
+                "null-construct"
+              ],
+              "ceiling": 16.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+              "performance": "Omits the four spaces item, including dimensions, rank cases and the infeasible dimensions.",
+              "withheldSteps": [
+                "four-spaces",
+                "four-dimensions",
+                "four-backward",
+                "four-invertible",
+                "four-refuse"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+              "performance": "Omits reduction, invariance and both row-membership decisions.",
+              "withheldSteps": [
+                "row-reduce",
+                "row-same",
+                "row-combination",
+                "row-columns",
+                "row-backward"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+              "performance": "Gives a correct fragment of the identity reduction and a valid direction but no complete E; the partial-credit caps apply to the reduction and to reading the basis from it.",
+              "withheldSteps": [
+                "left-e",
+                "left-basis"
+              ],
+              "ceiling": 16.5,
+              "requiredToPass": true,
+              "partialCredit": {
+                "left-e": 0.5,
+                "left-basis": 1
+              }
+            },
+            {
+              "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+              "performance": "Completes the reduction but fails to link the direction to the paired zero row or to justify completeness.",
+              "withheldSteps": [
+                "left-basis"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "left-basis": 0.5
+              }
+            },
+            {
+              "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+              "performance": "Proves necessity of the condition but does not prove that every b satisfying it has a solution.",
+              "withheldSteps": [
+                "left-condition"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "left-condition": 1.25
+              }
+            },
+            {
+              "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+              "performance": "Proves sufficiency but never proves the orthogonality condition for every attainable right-hand side.",
+              "withheldSteps": [
+                "left-condition"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "left-condition": 1.25
+              }
+            },
+            {
+              "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+              "performance": "Leaves out the joint image/kernel construction and the infeasibility argument while solving the remaining items.",
+              "withheldSteps": [
+                "null-construct",
+                "four-refuse"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "A valid alternative row operation sequence may give the negative of the reference zero-row direction. Verify its pairing through EA=R and completeness by left nullity one. Sufficiency may be proved by the pivot equations, a solution for general b, or inclusion and equal dimensions. Coordinates in either of the learner’s justified kernel bases are eligible.",
+          "alternativeCriteria": [
+            "null-other",
+            "null-backward",
+            "left-e",
+            "left-basis",
+            "left-condition"
+          ],
+          "minorError": "A consistent arithmetic slip in a row of E or in coordinates of a new basis is assessed once when the mathematical method still shows the requested work. A different valid scaling or convention earns full method credit.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ]
     }
   ]
 }
