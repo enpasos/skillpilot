@@ -15,7 +15,7 @@ type FirstUse = { goalId: string; firstUse: Record<string, string> }
 interface Claim { goalId: string; performance: string; withheldSteps: string[]; partialCredit?: Record<string, number>; ceiling: number; requiredToPass: boolean }
 interface Case { unitId: string; contextSha256: string; readings: Readings; feedback?: { exchange: Evidence; review: Evidence; backendSources?: Record<string, string> }; entryAndOutcome: string; coreAndExtensions: string
   actions: (FirstUse & { action: string })[]; assessments: (FirstUse & { omissions: Claim[]; validAlternative: string; alternativeCriteria: string[]; minorError: string; minorSlipMaximumDeduction: number })[] }
-interface Run { schemaVersion: number; autoPilot: boolean; completedAt: string; sourceFiles: Record<string, string>
+interface Run { schemaVersion: number; backendSources: Record<string, string>; autoPilot: boolean; completedAt: string; sourceFiles: Record<string, string>
   goalBindings: Record<string, string>; goalOrder: string[]; assessments: Record<string, {
     resumedGoalId: string; incompleteScore: number; retryGoalId: string; feedbackGuidanceReturned: boolean
     savedGoalId: string; earnedPoints: number; passingPoints: number; fingerprint: string }>
@@ -37,9 +37,19 @@ function checkedFile(directory: string, evidence: Evidence, expectedName: string
   assert.equal(sha(value), evidence.sha256, 'Stale evidence: ' + expectedName)
   return value.toString('utf8')
 }
-function inspect<T>(operation: () => T) {
+class HistoricalFeedbackError extends Error {
+  readonly historicalEvidence: { sourceCommit: string; exchange: Evidence; independentReview: Evidence; changedBackendSource: string }
+  constructor(message: string, evidence: HistoricalFeedbackError['historicalEvidence']) {
+    super(message)
+    this.historicalEvidence = evidence
+  }
+}
+type Inspection<T> = { state: 'verified'; evidence: T; reason?: undefined; historicalEvidence?: undefined }
+  | { state: 'open'; evidence?: undefined; reason: string; historicalEvidence?: HistoricalFeedbackError['historicalEvidence'] }
+function inspect<T>(operation: () => T): Inspection<T> {
   try { return { state: 'verified' as const, evidence: operation() } }
-  catch (error) { return { state: 'open' as const, reason: error instanceof Error ? error.message.split('\n')[0] : String(error) } }
+  catch (error) { return { state: 'open' as const, reason: error instanceof Error ? error.message.split('\n')[0] : String(error),
+    ...(error instanceof HistoricalFeedbackError && { historicalEvidence: error.historicalEvidence }) } }
 }
 
 function checkAssessments(file: Case, goals: Map<string, LearningGoal>, ids: string[]) {
@@ -84,11 +94,22 @@ function checkAssessments(file: Case, goals: Map<string, LearningGoal>, ids: str
   })
 }
 
-function checkedRun(directory: string, runner: string, mode: 'manual' | 'autopilot', landscape: SkillLandscape) {
+export const coachBackendSources = ['connectors/claude/v1/mcp/ClaudeV1CoachContextProjector.java', 'connectors/claude/v1/mcp/ClaudeV1McpContractAdapter.java',
+    'connectors/claude/v1/mcp/ClaudeV1SessionCoordinator.java', 'service/LearnerService.java', 'service/VerifiedExamPassService.java']
+
+function backendSource(courseDir: string, name: string) {
+  return sha(readFileSync(resolve(courseDir, '../../../..', 'backend/src/main/java/com/skillpilot/backend', name)))
+}
+
+function checkedRun(directory: string, runner: string, courseDir: string, mode: 'manual' | 'autopilot', landscape: SkillLandscape) {
   const index = json(join(directory, 'runs.json')) as RunIndex
   assert.equal(sha(readFileSync(runner)), index.runnerSha256, 'Walkthrough implementation changed')
   const trace: Run = JSON.parse(checkedFile(directory, index[mode], mode + '.json'))
-  assert.equal(trace.schemaVersion, 1)
+  assert.equal(trace.schemaVersion, 2, 'The walkthrough predates backend source binding')
+  sameIds(Object.keys(trace.backendSources ?? {}), coachBackendSources, 'Incomplete walkthrough backend binding')
+  for (const name of coachBackendSources) {
+    assert.equal(backendSource(courseDir, name), trace.backendSources[name], 'Walkthrough backend changed: ' + name)
+  }
   assert.equal(trace.autoPilot, mode === 'autopilot', 'Wrong AutoPilot mode')
   assert(Number.isFinite(Date.parse(trace.completedAt)), 'Missing run date')
   assert.equal(trace.courseComplete, true, 'Course did not finish')
@@ -169,17 +190,22 @@ interface HeadlessExchange extends FeedbackRecord {
   savedPass: { earnedPoints: number; passingPoints: number; maxPoints: number; fingerprint: string }
 }
 interface FeedbackFile { unitId: string; contextSha256: string; source: string; observer: string; records: FeedbackRecord[]
-  hostHarnessSha256?: string }
+  hostHarnessSha256?: string; sourceCommit?: string }
 
 /** The model host and the published plugin must still correspond to the observed conversations. */
-function checkHeadlessBinding(record: FeedbackFile, courseDir: string, goals: Map<string, LearningGoal>, backendSources?: Record<string, string>) {
+function checkHeadlessBinding(record: FeedbackFile, courseDir: string, goals: Map<string, LearningGoal>, reference: NonNullable<Case['feedback']>) {
+  const backendSources = reference.backendSources
   const repository = resolve(courseDir, '../../../..')
-  const sourceNames = ['connectors/claude/v1/mcp/ClaudeV1CoachContextProjector.java', 'connectors/claude/v1/mcp/ClaudeV1McpContractAdapter.java',
-    'connectors/claude/v1/mcp/ClaudeV1SessionCoordinator.java', 'service/LearnerService.java', 'service/VerifiedExamPassService.java']
-  sameIds(Object.keys(backendSources ?? {}), sourceNames, 'Missing the backend sources for the headless exchange')
-  for (const name of sourceNames) {
-    const current = readFileSync(join(repository, 'backend/src/main/java/com/skillpilot/backend', name))
-    assert.equal(sha(current), backendSources![name], 'The observed coach or grading code changed: ' + name)
+  sameIds(Object.keys(backendSources ?? {}), coachBackendSources, 'Missing the backend sources for the headless exchange')
+  for (const name of coachBackendSources) {
+    const current = backendSource(courseDir, name)
+    const pinned = backendSources![name]
+    assert.match(pinned, /^sha256:[a-f0-9]{64}$/, 'Missing backend source digest')
+    if (current !== pinned) {
+      assert(record.sourceCommit && /^[a-f0-9]{7,40}$/.test(record.sourceCommit), 'Missing original backend revision')
+      throw new HistoricalFeedbackError('The observed coach or grading code changed: ' + name, {
+        sourceCommit: record.sourceCommit, exchange: reference.exchange, independentReview: reference.review, changedBackendSource: name })
+    }
   }
   const harness = join(repository, 'scripts/claude_plugin_e2e.mjs')
   assert.equal(sha(readFileSync(harness)), record.hostHarnessSha256, 'The headless observation harness changed')
@@ -213,7 +239,7 @@ function checkFeedback(file: Case, directory: string, prefix: string, walks: Ret
   assert.equal(record.contextSha256, file.contextSha256, 'Feedback belongs to a different edition')
   assert(record.source?.trim() && record.observer?.trim(), 'Missing source or observer of the exchange')
   sameIds(record.records.map(s => s.mode), ['manual', 'autopilot'], 'Both AutoPilot settings need an observed exchange')
-  if ('hostHarnessSha256' in record || record.records.some(r => 'loadedPlugin' in r)) checkHeadlessBinding(record, courseDir, goals, file.feedback.backendSources)
+  if ('hostHarnessSha256' in record || record.records.some(r => 'loadedPlugin' in r)) checkHeadlessBinding(record, courseDir, goals, file.feedback)
   for (const exchange of record.records) {
     const walk = unique(walks.filter(w => w.autoPilot === (exchange.mode === 'autopilot')), 'verified walk in feedback mode')
     const graded = unique(walk.steps.filter(s => s.goalId === exchange.assessmentId && s.assessment), 'assessment in the unit walk')
@@ -244,8 +270,8 @@ export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatal
     assert(file.cases.every(c => units.some(u => u.id === c.unitId)), 'Case outside the actual unit inventory')
     return file
   })
-  const run = { manual: inspect(() => checkedRun(directory, runner, 'manual', course)),
-    autopilot: inspect(() => checkedRun(directory, runner, 'autopilot', course)) }
+  const run = { manual: inspect(() => checkedRun(directory, runner, courseDir, 'manual', course)),
+    autopilot: inspect(() => checkedRun(directory, runner, courseDir, 'autopilot', course)) }
   const understanding = join(courseDir, 'reviews/understanding')
   const results = units.map(unit => {
     const reviewed = inspect(() => {
