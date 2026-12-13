@@ -1,25 +1,29 @@
 #!/usr/bin/env python3
 """Generate 1-page DIN-A4 OER classroom & study handout PDFs for SkillPilot Idea Comics.
 
-Each generated PDF page (DIN A4 portrait, 595.28 x 841.89 pt) combines:
+Implemented using 100% Python 3 standard library (zero third-party packages such as PyMuPDF or Pillow)
+so `npm run prepare:runtime-assets` and `deploy_skillpilot.sh` run identically on bare CI runners,
+developer machines, and production servers.
+
+Each generated PDF page (DIN A4 portrait, 595.28 x 841.89 pt, PDF 1.4) combines:
 1. A toner-friendly curriculum & learning-path header (course, unit, goal, prerequisite -> current -> next,
    and school/university curriculum anchoring).
-2. The lossless 2K (1512 x 2688, ~282 DPI on A4) Gate-V-verified comic PNG with its intact
-   'Gemini Notebook' provenance badge.
+2. The lossless 2K (1512 x 2688, ~282 DPI on A4) Gate-V-verified comic PNG stream embedded directly as a
+   PDF `/FlateDecode` `/DeviceRGB` XObject without recompression, preserving the 'Gemini Notebook' badge.
 3. A CC BY 4.0 + EU AI Act Art. 50 transparency footer with clickable SkillPilot URL and an
    ISO/IEC 18004 vector QR code linking directly to the interactive public comic & coach entry page.
-4. Full searchable PDF document metadata (Title, Author, Subject, Keywords) plus an invisible
-   searchable text layer so search engines and Ctrl+F index every formula and concept.
+4. Full UTF-16BE PDF document metadata (Title, Author, Subject, Keywords) plus an invisible
+   searchable text layer (`3 Tr`) so search engines, screen readers, and Ctrl+F index every concept.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import struct
+import zlib
 from pathlib import Path
 from typing import Sequence
-
-import pymupdf
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
@@ -28,21 +32,16 @@ HANDOUTS_JSON = U1_COMICS_DIR / "oer-handouts.json"
 QA_LEDGER_JSON = U1_COMICS_DIR / "comic-qa.json"
 DEFAULT_OUT_DIR = PROJECT_ROOT / "app" / "public" / "comics" / "linear-algebra" / "u1"
 
-FONT_REGULAR = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-FONT_BOLD = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
-
 # ---------------------------------------------------------------------------
 # Minimal Pure-Python ISO/IEC 18004 QR Code Encoder (Byte Mode, ECC Level L)
-# Supports single-block versions V3-L (<=53 B), V4-L (<=78 B), V5-L (<=106 B)
+# Supports single-block versions V2-L (<=32 B), V3-L (<=53 B), V4-L (<=78 B), V5-L (<=106 B)
 # ---------------------------------------------------------------------------
 
 _QR_VERSION_SPECS: dict[int, tuple[int, int, int, tuple[int, ...]]] = {
-    # version: (size, data_codewords, ec_codewords, alignment_centers)
     2: (25, 34, 10, (6, 18)),
     3: (29, 55, 15, (6, 22)),
     4: (33, 80, 20, (6, 26)),
     5: (37, 108, 26, (6, 30)),
-    6: (41, 136, 36, (6, 34)),  # note: V6-L has 2 blocks; stick to V2..V5 (all 1 block!)
 }
 
 _GF_EXP = [0] * 512
@@ -79,7 +78,7 @@ def _rs_generator_poly(ec_len: int) -> list[int]:
             next_poly[j] ^= coeff
             next_poly[j + 1] ^= _gf_mul(coeff, root)
         poly = next_poly
-    return poly  # degree ec_len, leading coeff 1
+    return poly
 
 
 def _rs_remainder(data: Sequence[int], ec_len: int) -> list[int]:
@@ -100,8 +99,7 @@ def _bch_format_bits(ecl_bits: int, mask_id: int) -> int:
     for bit in range(14, 9, -1):
         if rem & (1 << bit):
             rem ^= 0x537 << (bit - 10)
-    raw = ((data << 10) | (rem & 0x3FF)) ^ 0x5412
-    return raw
+    return ((data << 10) | (rem & 0x3FF)) ^ 0x5412
 
 
 def encode_qr_matrix(url: str) -> list[list[bool]]:
@@ -115,7 +113,6 @@ def encode_qr_matrix(url: str) -> list[list[bool]]:
     else:
         raise ValueError(f"QR payload too long ({n} bytes; max 106 bytes for V5-L): {url}")
 
-    # 1. Build Byte-mode bit stream: mode 0100 (4b) + count (8b) + payload + terminator + pad
     bits: list[int] = [0, 1, 0, 0]
     for shift in range(7, -1, -1):
         bits.append((n >> shift) & 1)
@@ -145,7 +142,6 @@ def encode_qr_matrix(url: str) -> list[list[bool]]:
     ec_codewords = _rs_remainder(codewords, ec_cw)
     all_codewords = codewords + ec_codewords
 
-    # 2. Initialize grid & reserved map
     grid = [[False] * size for _ in range(size)]
     reserved = [[False] * size for _ in range(size)]
 
@@ -154,7 +150,6 @@ def encode_qr_matrix(url: str) -> list[list[bool]]:
             grid[r][c] = dark
             reserved[r][c] = True
 
-    # Finder patterns + 1-module white separators
     for fr, fc in ((0, 0), (0, size - 7), (size - 7, 0)):
         for dr in range(-1, 8):
             for dc in range(-1, 8):
@@ -167,7 +162,6 @@ def encode_qr_matrix(url: str) -> list[list[bool]]:
                     dark = False
                 set_function_module(r, c, dark)
 
-    # Alignment patterns (skip corners overlapping finders)
     for ar in align_coords:
         for ac in align_coords:
             if (ar == 6 and ac == 6) or (ar == 6 and ac == size - 7) or (ar == size - 7 and ac == 6):
@@ -177,14 +171,12 @@ def encode_qr_matrix(url: str) -> list[list[bool]]:
                     dist = max(abs(dr), abs(dc))
                     set_function_module(ar + dr, ac + dc, dist in (0, 2))
 
-    # Timing patterns
     for i in range(8, size - 8):
         if not reserved[6][i]:
             set_function_module(6, i, i % 2 == 0)
         if not reserved[i][6]:
             set_function_module(i, 6, i % 2 == 0)
 
-    # Dark module & reserve format information slots
     set_function_module(size - 8, 8, True)
     for i in range(9):
         if i != 6:
@@ -195,12 +187,10 @@ def encode_qr_matrix(url: str) -> list[list[bool]]:
     for i in range(7):
         reserved[size - 1 - i][8] = True
 
-    # 3. Place data + EC bits in standard upward/downward 2-column zigzag
     stream_bits: list[int] = []
     for cw in all_codewords:
         for shift in range(7, -1, -1):
             stream_bits.append((cw >> shift) & 1)
-    # Remainder bits (7 for V2..V5)
     stream_bits.extend([0] * 7)
 
     bit_idx = 0
@@ -216,21 +206,17 @@ def encode_qr_matrix(url: str) -> list[list[bool]]:
                 if not reserved[r][c]:
                     dark = bool(stream_bits[bit_idx]) if bit_idx < len(stream_bits) else False
                     bit_idx += 1
-                    # Apply Mask 0: (r + c) % 2 == 0
                     if (r + c) % 2 == 0:
                         dark = not dark
                     grid[r][c] = dark
         upward = not upward
         col -= 2
 
-    # 4. Write Format Information for ECC Level L (01) and Mask 0 (000)
-    # ISO/IEC 18004 Fig. 25: bit 14 is MSB (first data bit), bit 0 is LSB (last BCH bit)
     fmt = _bch_format_bits(0b01, 0)
 
     def fmt_bit(pos: int) -> bool:
         return bool((fmt >> pos) & 1)
 
-    # Top-left copy (MSB bit 14 at (8,0) .. LSB bit 0 at (0,8))
     tl_coords = [
         (8, 0), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (8, 7), (8, 8),
         (7, 8), (5, 8), (4, 8), (3, 8), (2, 8), (1, 8), (0, 8),
@@ -238,7 +224,6 @@ def encode_qr_matrix(url: str) -> list[list[bool]]:
     for idx, (r, c) in enumerate(tl_coords):
         grid[r][c] = fmt_bit(14 - idx)
 
-    # Bottom-left (bits 14..8 going up col 8) & top-right (bits 7..0 going right row 8)
     for i in range(7):
         grid[size - 1 - i][8] = fmt_bit(14 - i)
     for i in range(8):
@@ -248,34 +233,341 @@ def encode_qr_matrix(url: str) -> list[list[bool]]:
 
 
 # ---------------------------------------------------------------------------
-# DIN-A4 1-Page OER Handout PDF Renderer (PyMuPDF)
+# Pure-Stdlib DIN-A4 1-Page OER Handout PDF 1.4 Writer
 # ---------------------------------------------------------------------------
 
 A4_W = 595.28
 A4_H = 841.89
 
+_WINANSI_TRANSLATION = str.maketrans(
+    {
+        "→": "->",
+        "←": "<-",
+        "↔": "<->",
+        "⇒": "=>",
+        "−": "-",
+        "₀": "0",
+        "₁": "1",
+        "₂": "2",
+        "₃": "3",
+        "₄": "4",
+        "₅": "5",
+        "₆": "6",
+        "₇": "7",
+        "₈": "8",
+        "₉": "9",
+        "⁰": "0",
+        "¹": "1",
+        "⁴": "4",
+        "⁵": "5",
+        "⁶": "6",
+        "⁷": "7",
+        "⁸": "8",
+        "⁹": "9",
+        "≠": "!=",
+        "≤": "<=",
+        "≥": ">=",
+        "∞": "inf",
+        "ℝ": "R",
+        "∈": "in",
+    }
+)
 
-def _draw_qr_vector(page: pymupdf.Page, rect: pymupdf.Rect, url: str) -> None:
+_NARROW_CHARS = set("ilI!.,:;|'‘’")
+_SEMI_NARROW_CHARS = set("fjtr()[]-–·/ ")
+_WIDE_LOWER_CHARS = set("mw")
+_WIDE_UPPER_CHARS = set("MWÖÜÄGOQCDHNU")
+
+
+def _normalize_winansi_text(text: str) -> str:
+    return text.translate(_WINANSI_TRANSLATION)
+
+
+def _pdf_escape_winansi(text: str) -> str:
+    norm = _normalize_winansi_text(text)
+    raw = norm.encode("cp1252", errors="replace")
+    parts: list[str] = []
+    for b in raw:
+        if b == 0x5C:  # backslash
+            parts.append("\\\\")
+        elif b == 0x28:  # (
+            parts.append("\\(")
+        elif b == 0x29:  # )
+            parts.append("\\)")
+        elif 32 <= b <= 126:
+            parts.append(chr(b))
+        else:
+            parts.append(f"\\{b:03o}")
+    return "".join(parts)
+
+
+def _pdf_utf16be_hex(text: str) -> str:
+    encoded = b"\xfe\xff" + text.encode("utf-16-be")
+    return "<" + encoded.hex().upper() + ">"
+
+
+def _estimate_text_width(text: str, fontsize: float, *, bold: bool = False) -> float:
+    norm = _normalize_winansi_text(text)
+    total = 0.0
+    extra = 0.035 if bold else 0.0
+    for ch in norm:
+        if ch in _NARROW_CHARS:
+            w = 0.278 + extra * 0.6
+        elif ch in _SEMI_NARROW_CHARS:
+            w = 0.333 + extra * 0.7
+        elif ch in _WIDE_LOWER_CHARS:
+            w = 0.785 + extra
+        elif ch in _WIDE_UPPER_CHARS:
+            w = 0.745 + extra
+        elif "A" <= ch <= "Z":
+            w = 0.675 + extra
+        elif ("a" <= ch <= "z") or ("0" <= ch <= "9") or ch in "äöüß":
+            w = 0.560 + extra
+        else:
+            w = 0.660 + extra
+        total += w
+    return total * fontsize * 1.025
+
+
+def _wrap_text(text: str, max_width: float, fontsize: float, *, bold: bool = False) -> list[str]:
+    words = _normalize_winansi_text(text).split()
+    if not words:
+        return []
+    lines: list[str] = []
+    cur = words[0]
+    for word in words[1:]:
+        candidate = f"{cur} {word}"
+        if _estimate_text_width(candidate, fontsize, bold=bold) <= max_width:
+            cur = candidate
+        else:
+            lines.append(cur)
+            cur = word
+    lines.append(cur)
+    return lines
+
+
+def _extract_png_rgb_flate(png_path: Path) -> tuple[int, int, bytes, bool]:
+    """Read an 8-bit non-interlaced DeviceRGB PNG and return (width, height, flate_stream, uses_png_predictor)."""
+    data = png_path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError(f"Invalid PNG signature in {png_path}")
+
+    pos = 8
+    ihdr: tuple[int, int, int, int, int, int, int] | None = None
+    idats: list[bytes] = []
+    while pos < len(data):
+        length, tag = struct.unpack(">I4s", data[pos : pos + 8])
+        chunk = data[pos + 8 : pos + 8 + length]
+        pos += 12 + length
+        if tag == b"IHDR":
+            ihdr = struct.unpack(">IIBBBBB", chunk)
+        elif tag == b"IDAT":
+            idats.append(chunk)
+        elif tag == b"IEND":
+            break
+
+    if ihdr is None or not idats:
+        raise ValueError(f"Incomplete PNG chunks in {png_path}")
+
+    width, height, bit_depth, color_type, compression, filter_method, interlace = ihdr
+    if bit_depth != 8 or color_type != 2 or compression != 0 or filter_method != 0 or interlace != 0:
+        raise ValueError(
+            f"Unsupported PNG format in {png_path}: expected 8-bit non-interlaced RGB (got {ihdr})"
+        )
+
+    flate_stream = b"".join(idats)
+    decompressed_len = len(zlib.decompress(flate_stream))
+    if decompressed_len == height * (1 + width * 3):
+        return width, height, flate_stream, True
+    if decompressed_len == height * width * 3:
+        return width, height, flate_stream, False
+    raise ValueError(
+        f"Unexpected decompressed IDAT byte count ({decompressed_len}) in {png_path} for {width}x{height} RGB"
+    )
+
+
+def _rect_cmd(
+    x0: float,
+    y_top0: float,
+    x1: float,
+    y_top1: float,
+    *,
+    stroke: tuple[float, float, float] | None = None,
+    fill: tuple[float, float, float] | None = None,
+    line_width: float = 0.6,
+) -> str:
+    w = x1 - x0
+    h = y_top1 - y_top0
+    pdf_y = A4_H - y_top1
+    ops = ["q"]
+    if fill is not None:
+        ops.append(f"{fill[0]:.3f} {fill[1]:.3f} {fill[2]:.3f} rg")
+    if stroke is not None:
+        ops.append(f"{stroke[0]:.3f} {stroke[1]:.3f} {stroke[2]:.3f} RG {line_width:.2f} w")
+    ops.append(f"{x0:.2f} {pdf_y:.2f} {w:.2f} {h:.2f} re")
+    if fill is not None and stroke is not None:
+        ops.append("B")
+    elif fill is not None:
+        ops.append("f")
+    elif stroke is not None:
+        ops.append("S")
+    ops.append("Q")
+    return " ".join(ops)
+
+
+def _text_cmd(
+    x: float,
+    y_top_baseline: float,
+    text: str,
+    *,
+    font_key: str,
+    fontsize: float,
+    color: tuple[float, float, float] = (0.0, 0.0, 0.0),
+    invisible: bool = False,
+) -> str:
+    pdf_y = A4_H - y_top_baseline
+    escaped = _pdf_escape_winansi(text)
+    if invisible:
+        return f"BT /{font_key} {fontsize:.2f} Tf 3 Tr 1 0 0 1 {x:.2f} {pdf_y:.2f} Tm ({escaped}) Tj ET"
+    return (
+        f"BT /{font_key} {fontsize:.2f} Tf 0 Tr "
+        f"{color[0]:.3f} {color[1]:.3f} {color[2]:.3f} rg "
+        f"1 0 0 1 {x:.2f} {pdf_y:.2f} Tm ({escaped}) Tj ET"
+    )
+
+
+def _qr_vector_cmds(x0: float, y_top0: float, x1: float, y_top1: float, url: str) -> list[str]:
+    cmds = [
+        _rect_cmd(
+            x0,
+            y_top0,
+            x1,
+            y_top1,
+            stroke=(0.79, 0.84, 0.89),
+            fill=(1.0, 1.0, 1.0),
+            line_width=0.5,
+        )
+    ]
     matrix = encode_qr_matrix(url)
     n = len(matrix)
     quiet = 2
     total = n + 2 * quiet
-    cell = min(rect.width, rect.height) / total
-    ox = rect.x0 + (rect.width - cell * total) / 2.0
-    oy = rect.y0 + (rect.height - cell * total) / 2.0
+    box_w = x1 - x0
+    box_h = y_top1 - y_top0
+    cell = min(box_w, box_h) / total
+    ox = x0 + (box_w - cell * total) / 2.0
+    oy_top = y_top0 + (box_h - cell * total) / 2.0
 
-    shape = page.new_shape()
-    shape.draw_rect(rect)
-    shape.finish(color=(0.79, 0.84, 0.89), fill=(1.0, 1.0, 1.0), width=0.5)
-
+    rects: list[str] = ["q 0.060 0.090 0.160 rg"]
+    draw_size = cell + 0.08
     for r, row in enumerate(matrix):
         for c, dark in enumerate(row):
             if dark:
-                x0 = ox + (c + quiet) * cell
-                y0 = oy + (r + quiet) * cell
-                shape.draw_rect(pymupdf.Rect(x0, y0, x0 + cell + 0.08, y0 + cell + 0.08))
-    shape.finish(color=None, fill=(0.06, 0.09, 0.16), width=0)
-    shape.commit()
+                mx = ox + (c + quiet) * cell
+                my_top1 = oy_top + (r + quiet) * cell + draw_size
+                pdf_y = A4_H - my_top1
+                rects.append(f"{mx:.3f} {pdf_y:.3f} {draw_size:.3f} {draw_size:.3f} re")
+    rects.append("f Q")
+    cmds.append(" ".join(rects))
+    return cmds
+
+
+def _assemble_pdf_document(
+    *,
+    content_stream: bytes,
+    img_w_px: int,
+    img_h_px: int,
+    img_flate: bytes,
+    img_predictor: bool,
+    link_rects_topdown: Sequence[tuple[float, float, float, float]],
+    web_url: str,
+    metadata: dict[str, str],
+) -> bytes:
+    compressed_content = zlib.compress(content_stream, level=9)
+    decode_parms = (
+        f" /DecodeParms << /Predictor 15 /Colors 3 /BitsPerComponent 8 /Columns {img_w_px} >>"
+        if img_predictor
+        else ""
+    )
+
+    first_annot_id = 8
+    annot_refs = " ".join(f"{first_annot_id + i} 0 R" for i in range(len(link_rects_topdown)))
+    info_id = first_annot_id + len(link_rects_topdown)
+
+    objects: list[bytes] = []
+    # 1: Catalog
+    objects.append(b"<< /Type /Catalog /Pages 2 0 R >>")
+    # 2: Pages
+    objects.append(b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>")
+    # 3: Page
+    page_dict = (
+        f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {A4_W:.2f} {A4_H:.2f}] "
+        f"/Resources << /Font << /F1 4 0 R /F2 5 0 R >> /XObject << /Im1 6 0 R >> >> "
+        f"/Contents 7 0 R /Annots [{annot_refs}] >>"
+    ).encode("ascii")
+    objects.append(page_dict)
+    # 4: Regular Font (Helvetica WinAnsi)
+    objects.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
+    # 5: Bold Font (Helvetica-Bold WinAnsi)
+    objects.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")
+    # 6: Lossless 2K Comic Image XObject
+    img_header = (
+        f"<< /Type /XObject /Subtype /Image /Width {img_w_px} /Height {img_h_px} "
+        f"/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode{decode_parms} "
+        f"/Length {len(img_flate)} >>\nstream\n"
+    ).encode("ascii")
+    objects.append(img_header + img_flate + b"\nendstream")
+    # 7: Page Content Stream
+    content_header = f"<< /Filter /FlateDecode /Length {len(compressed_content)} >>\nstream\n".encode("ascii")
+    objects.append(content_header + compressed_content + b"\nendstream")
+
+    # 8..N: Clickable URI Link Annotations
+    escaped_uri = _pdf_escape_winansi(web_url)
+    for lx0, ly_top0, lx1, ly_top1 in link_rects_topdown:
+        pdf_y0 = A4_H - ly_top1
+        pdf_y1 = A4_H - ly_top0
+        annot = (
+            f"<< /Type /Annot /Subtype /Link /Rect [{lx0:.2f} {pdf_y0:.2f} {lx1:.2f} {pdf_y1:.2f}] "
+            f"/Border [0 0 0] /A << /Type /Action /S /URI /URI ({escaped_uri}) >> >>"
+        ).encode("ascii")
+        objects.append(annot)
+
+    # Info dictionary (UTF-16BE BOM hex strings for full Unicode metadata fidelity)
+    info_entries = " ".join(
+        f"/{key} {_pdf_utf16be_hex(val)}"
+        for key, val in (
+            ("Title", metadata["title"]),
+            ("Author", metadata["author"]),
+            ("Subject", metadata["subject"]),
+            ("Keywords", metadata["keywords"]),
+            ("Creator", metadata["creator"]),
+            ("Producer", metadata["producer"]),
+        )
+    )
+    objects.append(f"<< {info_entries} >>".encode("ascii"))
+
+    # Assemble binary PDF 1.4 with exact xref byte offsets
+    buf = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
+    offsets = [0]
+    for obj_idx, obj_body in enumerate(objects, start=1):
+        offsets.append(len(buf))
+        buf.extend(f"{obj_idx} 0 obj\n".encode("ascii"))
+        buf.extend(obj_body)
+        buf.extend(b"\nendobj\n")
+
+    xref_offset = len(buf)
+    total_objs = len(objects) + 1
+    buf.extend(f"xref\n0 {total_objs}\n".encode("ascii"))
+    buf.extend(b"0000000000 65535 f \n")
+    for off in offsets[1:]:
+        buf.extend(f"{off:010d} 00000 n \n".encode("ascii"))
+
+    trailer = (
+        f"trailer\n<< /Size {total_objs} /Root 1 0 R /Info {info_id} 0 R >>\n"
+        f"startxref\n{xref_offset}\n%%EOF\n"
+    ).encode("ascii")
+    buf.extend(trailer)
+    return bytes(buf)
 
 
 def render_oer_handout_pdf(
@@ -290,110 +582,187 @@ def render_oer_handout_pdf(
     transcript_panels: Sequence[str],
 ) -> None:
     de = lang == "de"
-    doc = pymupdf.open()
-    page = doc.new_page(width=A4_W, height=A4_H)
-
-    font_reg = pymupdf.Font(fontfile=str(FONT_REGULAR))
-    font_bold = pymupdf.Font(fontfile=str(FONT_BOLD))
-    page.insert_font(fontname="dv-reg", fontbuffer=font_reg.buffer)
-    page.insert_font(fontname="dv-bold", fontbuffer=font_bold.buffer)
+    img_w_px, img_h_px, img_flate, img_predictor = _extract_png_rgb_flate(png_path)
 
     margin_x = 22.0
-    content_w = A4_W - 2 * margin_x
+    cmds: list[str] = []
 
-    # 1. Top Curriculum & Learning-Path Header Card (y = 14 .. 84)
-    header_rect = pymupdf.Rect(margin_x, 14.0, A4_W - margin_x, 84.0)
-    shape = page.new_shape()
-    shape.draw_rect(header_rect)
-    shape.finish(color=(0.79, 0.84, 0.90), fill=(0.96, 0.98, 1.0), width=0.7)
+    # 1. Top Curriculum & Learning-Path Header Card (y_top = 14 .. 84)
+    cmds.append(
+        _rect_cmd(
+            margin_x,
+            14.0,
+            A4_W - margin_x,
+            84.0,
+            stroke=(0.79, 0.84, 0.90),
+            fill=(0.96, 0.98, 1.0),
+            line_width=0.7,
+        )
+    )
     # Left sky-blue accent bar
-    shape.draw_rect(pymupdf.Rect(margin_x, 14.0, margin_x + 4.0, 84.0))
-    shape.finish(color=None, fill=(0.01, 0.52, 0.78), width=0)
-    # OER Badge pill top-right
-    pill_rect = pymupdf.Rect(A4_W - margin_x - 104.0, 17.5, A4_W - margin_x - 6.0, 31.5)
-    shape.draw_rect(pill_rect)
-    shape.finish(color=(0.01, 0.52, 0.78), fill=(0.88, 0.95, 0.99), width=0.5)
-    shape.commit()
+    cmds.append(_rect_cmd(margin_x, 14.0, margin_x + 4.0, 84.0, fill=(0.01, 0.52, 0.78)))
 
+    # OER Badge pill top-right
+    pill_x0 = A4_W - margin_x - 104.0
+    pill_x1 = A4_W - margin_x - 6.0
+    pill_rect = (pill_x0, 17.5, pill_x1, 31.5)
+    cmds.append(
+        _rect_cmd(
+            *pill_rect,
+            stroke=(0.01, 0.52, 0.78),
+            fill=(0.88, 0.95, 0.99),
+            line_width=0.5,
+        )
+    )
     pill_text = "OER · CC BY 4.0 · DE" if de else "OER · CC BY 4.0 · EN"
-    pill_w = font_bold.text_length(pill_text, fontsize=6.9)
-    page.insert_text(
-        pymupdf.Point(pill_rect.x0 + (pill_rect.width - pill_w) / 2.0, 26.8),
-        pill_text,
-        fontname="dv-bold",
-        fontsize=6.9,
-        color=(0.01, 0.41, 0.63),
+    pill_text_w = _estimate_text_width(pill_text, 6.8, bold=True)
+    cmds.append(
+        _text_cmd(
+            pill_x0 + max(4.0, ((pill_x1 - pill_x0) - pill_text_w) / 2.0),
+            26.8,
+            pill_text,
+            font_key="F2",
+            fontsize=6.8,
+            color=(0.01, 0.41, 0.63),
+        )
     )
 
     # Line 1: Course & Unit (sized cleanly left of pill_rect)
-    max_course_w = pill_rect.x0 - (margin_x + 16.0)
+    max_course_w = pill_x0 - (margin_x + 16.0)
     course_fs = 7.0
-    while course_fs > 5.6 and font_bold.text_length(course_label, fontsize=course_fs) > max_course_w:
+    while course_fs > 5.4 and _estimate_text_width(course_label, course_fs, bold=True) > max_course_w:
         course_fs -= 0.2
-    page.insert_text(
-        pymupdf.Point(margin_x + 10.0, 26.8),
-        course_label,
-        fontname="dv-bold",
-        fontsize=course_fs,
-        color=(0.01, 0.41, 0.63),
+    cmds.append(
+        _text_cmd(
+            margin_x + 10.0,
+            26.8,
+            course_label,
+            font_key="F2",
+            fontsize=course_fs,
+            color=(0.01, 0.41, 0.63),
+        )
     )
 
     # Line 2: Learning Goal Title
     goal_prefix = f"Lernziel U1-{order:02d}: " if de else f"Learning Goal U1-{order:02d}: "
-    page.insert_text(
-        pymupdf.Point(margin_x + 10.0, 41.5),
-        f"{goal_prefix}{edition['goalTitle']}",
-        fontname="dv-bold",
-        fontsize=9.4,
-        color=(0.06, 0.09, 0.16),
+    goal_line = f"{goal_prefix}{edition['goalTitle']}"
+    goal_fs = 9.3
+    max_header_inner_w = (A4_W - margin_x - 8.0) - (margin_x + 10.0)
+    while goal_fs > 7.2 and _estimate_text_width(goal_line, goal_fs, bold=True) > max_header_inner_w:
+        goal_fs -= 0.2
+    cmds.append(
+        _text_cmd(
+            margin_x + 10.0,
+            41.2,
+            goal_line,
+            font_key="F2",
+            fontsize=goal_fs,
+            color=(0.06, 0.09, 0.16),
+        )
     )
 
     # Line 3: Learning-Path Sequence (Before -> Current -> Next)
     lp = edition["learningPath"]
     lp_prefix = "Lernpfad: " if de else "Learning path: "
-    lp_line = f"{lp_prefix}{lp['before']}   →   {lp['current']}   →   {lp['next']}"
-    page.insert_text(
-        pymupdf.Point(margin_x + 10.0, 54.0),
-        lp_line,
-        fontname="dv-reg",
-        fontsize=7.3,
-        color=(0.18, 0.23, 0.31),
+    lp_line = f"{lp_prefix}{lp['before']}   ->   {lp['current']}   ->   {lp['next']}"
+    lp_fs = 7.2
+    while lp_fs > 5.8 and _estimate_text_width(lp_line, lp_fs) > max_header_inner_w:
+        lp_fs -= 0.2
+    cmds.append(
+        _text_cmd(
+            margin_x + 10.0,
+            53.8,
+            lp_line,
+            font_key="F1",
+            fontsize=lp_fs,
+            color=(0.18, 0.23, 0.31),
+        )
     )
 
-    # Line 4: School & University Curriculum Anchoring
+    # Line 4..5: School & University Curriculum Anchoring (wrapped cleanly to <= 2 lines)
     anchor_prefix = "Lehrplan-Einordnung: " if de else "Curriculum fit: "
-    page.insert_textbox(
-        pymupdf.Rect(margin_x + 10.0, 58.0, A4_W - margin_x - 8.0, 82.5),
-        f"{anchor_prefix}{edition['curriculumAnchor']}",
-        fontname="dv-reg",
-        fontsize=6.6,
-        color=(0.30, 0.36, 0.45),
+    anchor_text = f"{anchor_prefix}{edition['curriculumAnchor']}"
+    anchor_fs = 6.5
+    anchor_lines = _wrap_text(anchor_text, max_header_inner_w, anchor_fs)
+    while anchor_fs > 5.4 and len(anchor_lines) > 2:
+        anchor_fs -= 0.2
+        anchor_lines = _wrap_text(anchor_text, max_header_inner_w, anchor_fs)
+    for idx, aline in enumerate(anchor_lines[:2]):
+        cmds.append(
+            _text_cmd(
+                margin_x + 10.0,
+                66.2 + idx * 9.0,
+                aline,
+                font_key="F1",
+                fontsize=anchor_fs,
+                color=(0.30, 0.36, 0.45),
+            )
+        )
+
+    # 2. Invisible Searchable Text Layer (`3 Tr`, placed inside comic region for Google Search / Ctrl+F)
+    img_h = 680.0
+    img_w = img_h * (img_w_px / float(img_h_px))
+    img_x0 = (A4_W - img_w) / 2.0
+    img_y_top0 = 89.0
+
+    searchable_paragraphs = [
+        edition["title"],
+        edition["goalTitle"],
+        edition["summary"],
+        edition["openQuestion"],
+        edition["curriculumAnchor"],
+        ", ".join(edition.get("keywords", [])),
+        *transcript_panels,
+    ]
+    search_y = img_y_top0 + 14.0
+    for paragraph in searchable_paragraphs:
+        for sline in _wrap_text(paragraph, img_w - 16.0, 7.0):
+            if search_y > img_y_top0 + img_h - 8.0:
+                break
+            cmds.append(
+                _text_cmd(
+                    img_x0 + 8.0,
+                    search_y,
+                    sline,
+                    font_key="F1",
+                    fontsize=7.0,
+                    invisible=True,
+                )
+            )
+            search_y += 9.5
+
+    # 3. Center Hero 2K Comic Image (y_top = 89 .. 769 -> height 680 pt, 9:16 width = 382.5 pt)
+    img_pdf_y = A4_H - (img_y_top0 + img_h)
+    cmds.append(f"q {img_w:.3f} 0 0 {img_h:.3f} {img_x0:.3f} {img_pdf_y:.3f} cm /Im1 Do Q")
+    cmds.append(
+        _rect_cmd(
+            img_x0,
+            img_y_top0,
+            img_x0 + img_w,
+            img_y_top0 + img_h,
+            stroke=(0.78, 0.83, 0.88),
+            line_width=0.6,
+        )
     )
 
-    # 2. Center Hero 2K Comic Image (y = 89 .. 769 -> height 680 pt, 9:16 width = 382.5 pt)
-    img_h = 680.0
-    img_w = img_h * (1512.0 / 2688.0)
-    img_x0 = (A4_W - img_w) / 2.0
-    img_rect = pymupdf.Rect(img_x0, 89.0, img_x0 + img_w, 89.0 + img_h)
-    page.insert_image(img_rect, filename=str(png_path), keep_proportion=True)
+    # 4. Bottom OER Attribution, AI Transparency & QR Code Footer (y_top = 774 .. 828)
+    cmds.append(
+        _rect_cmd(
+            margin_x,
+            774.0,
+            A4_W - margin_x,
+            828.0,
+            stroke=(0.79, 0.84, 0.90),
+            fill=(0.97, 0.98, 0.99),
+            line_width=0.6,
+        )
+    )
 
-    border_shape = page.new_shape()
-    border_shape.draw_rect(img_rect)
-    border_shape.finish(color=(0.78, 0.83, 0.88), fill=None, width=0.6)
-    border_shape.commit()
-
-    # 3. Bottom OER Attribution, AI Transparency & QR Code Footer (y = 774 .. 828)
-    footer_rect = pymupdf.Rect(margin_x, 774.0, A4_W - margin_x, 828.0)
-    fshape = page.new_shape()
-    fshape.draw_rect(footer_rect)
-    fshape.finish(color=(0.79, 0.84, 0.90), fill=(0.97, 0.98, 0.99), width=0.6)
-    fshape.commit()
-
-    qr_rect = pymupdf.Rect(A4_W - margin_x - 51.0, 777.0, A4_W - margin_x - 3.0, 825.0)
-    _draw_qr_vector(page, qr_rect, web_url)
+    qr_rect = (A4_W - margin_x - 51.0, 777.0, A4_W - margin_x - 3.0, 825.0)
+    cmds.extend(_qr_vector_cmds(*qr_rect, web_url))
 
     short_url = web_url.removeprefix("https://")
-    text_right = qr_rect.x0 - 8.0
+    text_right = qr_rect[0] - 8.0
 
     if de:
         f_line1 = f"Kostenloses OER-Lernblatt aus SkillPilot · Interaktiv im KI-Coach: {short_url}"
@@ -418,83 +787,73 @@ def render_oer_handout_pdf(
 
     max_footer_w = text_right - (margin_x + 8.0)
     f1_fs = 7.1
-    while f1_fs > 5.6 and font_bold.text_length(f_line1, fontsize=f1_fs) > max_footer_w:
+    while f1_fs > 5.4 and _estimate_text_width(f_line1, f1_fs, bold=True) > max_footer_w:
         f1_fs -= 0.2
-    page.insert_text(
-        pymupdf.Point(margin_x + 8.0, 787.0),
-        f_line1,
-        fontname="dv-bold",
-        fontsize=f1_fs,
-        color=(0.01, 0.41, 0.63),
-    )
-    f2_fs = 6.5
-    while f2_fs > 5.4 and font_reg.text_length(f_line2, fontsize=f2_fs) > max_footer_w:
-        f2_fs -= 0.2
-    page.insert_text(
-        pymupdf.Point(margin_x + 8.0, 802.0),
-        f_line2,
-        fontname="dv-reg",
-        fontsize=f2_fs,
-        color=(0.18, 0.23, 0.31),
-    )
-    f3_fs = 6.2
-    while f3_fs > 5.2 and font_reg.text_length(f_line3, fontsize=f3_fs) > max_footer_w:
-        f3_fs -= 0.2
-    page.insert_text(
-        pymupdf.Point(margin_x + 8.0, 816.5),
-        f_line3,
-        fontname="dv-reg",
-        fontsize=f3_fs,
-        color=(0.38, 0.45, 0.54),
-    )
-
-    # Clickable hyperlinks on header pill, footer URL line, and QR code
-    for link_rect in (
-        pill_rect,
-        pymupdf.Rect(margin_x + 8.0, 777.0, text_right, 792.0),
-        qr_rect,
-    ):
-        page.insert_link(
-            {
-                "kind": pymupdf.LINK_URI,
-                "from": link_rect,
-                "uri": web_url,
-            }
+    cmds.append(
+        _text_cmd(
+            margin_x + 8.0,
+            787.0,
+            f_line1,
+            font_key="F2",
+            fontsize=f1_fs,
+            color=(0.01, 0.41, 0.63),
         )
-
-    # 4. Invisible Searchable Text Layer (render_mode=3) for Google Search / Ctrl+F / Accessibility
-    searchable_lines = [
-        edition["title"],
-        edition["goalTitle"],
-        edition["summary"],
-        edition["openQuestion"],
-        edition["curriculumAnchor"],
-        ", ".join(edition.get("keywords", [])),
-        *transcript_panels,
-    ]
-    page.insert_textbox(
-        img_rect,
-        "\n".join(searchable_lines),
-        fontname="dv-reg",
-        fontsize=7.0,
-        render_mode=3,
     )
 
-    # 5. Structured PDF Metadata
-    doc.set_metadata(
-        {
-            "title": f"{edition['title']} — SkillPilot OER ({lang.upper()}, CC BY 4.0)",
-            "author": "SkillPilot (https://skillpilot.com) — CC BY 4.0",
-            "subject": f"{course_label} | {edition['goalTitle']} | {edition['curriculumAnchor']}",
-            "keywords": ", ".join(edition.get("keywords", [])),
-            "creator": "SkillPilot OER Handout Generator (CC BY 4.0)",
-            "producer": "SkillPilot / PyMuPDF",
-        }
+    f2_fs = 6.5
+    while f2_fs > 5.2 and _estimate_text_width(f_line2, f2_fs) > max_footer_w:
+        f2_fs -= 0.2
+    cmds.append(
+        _text_cmd(
+            margin_x + 8.0,
+            802.0,
+            f_line2,
+            font_key="F1",
+            fontsize=f2_fs,
+            color=(0.18, 0.23, 0.31),
+        )
     )
 
+    f3_fs = 6.2
+    while f3_fs > 5.0 and _estimate_text_width(f_line3, f3_fs) > max_footer_w:
+        f3_fs -= 0.2
+    cmds.append(
+        _text_cmd(
+            margin_x + 8.0,
+            816.5,
+            f_line3,
+            font_key="F1",
+            fontsize=f3_fs,
+            color=(0.38, 0.45, 0.54),
+        )
+    )
+
+    link_rects = (
+        pill_rect,
+        (margin_x + 8.0, 777.0, text_right, 792.0),
+        qr_rect,
+    )
+    metadata = {
+        "title": f"{edition['title']} — SkillPilot OER ({lang.upper()}, CC BY 4.0)",
+        "author": "SkillPilot (https://skillpilot.com) — CC BY 4.0",
+        "subject": f"{course_label} | {edition['goalTitle']} | {edition['curriculumAnchor']}",
+        "keywords": ", ".join(edition.get("keywords", [])),
+        "creator": "SkillPilot OER Handout Generator (CC BY 4.0)",
+        "producer": "SkillPilot Pure-Python PDF 1.4 Writer",
+    }
+
+    pdf_bytes = _assemble_pdf_document(
+        content_stream="\n".join(cmds).encode("ascii"),
+        img_w_px=img_w_px,
+        img_h_px=img_h_px,
+        img_flate=img_flate,
+        img_predictor=img_predictor,
+        link_rects_topdown=link_rects,
+        web_url=web_url,
+        metadata=metadata,
+    )
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
-    doc.save(str(out_pdf), garbage=4, deflate=True)
-    doc.close()
+    out_pdf.write_bytes(pdf_bytes)
 
 
 def generate_all_u1_oer_pdfs(out_dir: Path = DEFAULT_OUT_DIR) -> int:

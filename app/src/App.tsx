@@ -50,7 +50,6 @@ const REPOSITORY_AUTHORING_PATHS = [
   '/curriculum-mapping-workbench',
 ]
 const PUBLIC_PATHS = new Set([
-  '/comics',
   '/curricula',
   '/faq',
   '/faq/coach-setup',
@@ -64,7 +63,7 @@ const PUBLIC_PATHS = new Set([
   '/successes',
   '/start',
   ...VIDEO_PATHS.keys(),
-  ...(IS_PACKAGE_CONSUMER_BUILD ? [] : ['/lernzielbuch', '/lernziel-feedback', ...REPOSITORY_AUTHORING_PATHS]),
+  ...(IS_PACKAGE_CONSUMER_BUILD ? [] : ['/comics', '/lernzielbuch', '/lernziel-feedback', ...REPOSITORY_AUTHORING_PATHS]),
 ])
 const GOAL_VIEWS = new Set(['learner', 'trainer', 'explorer'])
 const MAX_DESCRIPTION_LENGTH = 160
@@ -82,7 +81,9 @@ const ImprintView = lazy(() => import('./views/ImprintView').then((module) => ({
 const CurriculaView = lazy(() => import('./views/CurriculaView').then((module) => ({ default: module.CurriculaView })))
 const WhitepaperView = lazy(() => import('./views/WhitepaperView').then((module) => ({ default: module.WhitepaperView })))
 const StoryView = lazy(() => import('./views/StoryView').then((module) => ({ default: module.StoryView })))
-const ComicView = lazy(() => import('./views/ComicView').then((module) => ({ default: module.ComicView })))
+const ComicView = IS_PACKAGE_CONSUMER_BUILD
+  ? () => null
+  : lazy(() => import('./views/ComicView').then((module) => ({ default: module.ComicView })))
 const PublicVideoView = lazy(() => import('./views/PublicVideoView').then((module) => ({ default: module.PublicVideoView })))
 const UsersView = IS_PACKAGE_CONSUMER_BUILD ? () => null : lazy(() => import('./views/UsersView').then((module) => ({ default: module.UsersView })))
 const StatsView = lazy(() => import('./views/StatsView').then((module) => ({ default: module.StatsView })))
@@ -232,8 +233,10 @@ const App: React.FC = () => {
     normalizedActualPath === '/quickstart' || normalizedActualPath.startsWith('/quickstart/')
   const isStartRoute = normalizedPath === '/start' || normalizedPath.startsWith('/start/') ||
     normalizedActualPath === '/start' || normalizedActualPath.startsWith('/start/')
-  const isComicsRoute = normalizedPath === '/comics' || normalizedPath.startsWith('/comics/') ||
+  const isComicsRoute = !IS_PACKAGE_CONSUMER_BUILD && (
+    normalizedPath === '/comics' || normalizedPath.startsWith('/comics/') ||
     normalizedActualPath === '/comics' || normalizedActualPath.startsWith('/comics/')
+  )
 
   // Allow public routes to render without session
   // Check both React Router location AND actual window.location for reliability after OAuth redirects
@@ -445,10 +448,10 @@ const App: React.FC = () => {
       path === '/whitepaper' || path.startsWith('/whitepaper/') ||
       path === '/quickstart' || path.startsWith('/quickstart/') ||
       path === '/start' || path.startsWith('/start/') ||
-      path === '/comics' || path.startsWith('/comics/')
+      (!IS_PACKAGE_CONSUMER_BUILD && (path === '/comics' || path.startsWith('/comics/')))
     const isQuickstartPath = path === '/quickstart' || path.startsWith('/quickstart/')
     const isWhitepaperPath = path === '/whitepaper' || path.startsWith('/whitepaper/')
-    const isComicsPath = path === '/comics' || path.startsWith('/comics/')
+    const isComicsPath = !IS_PACKAGE_CONSUMER_BUILD && (path === '/comics' || path.startsWith('/comics/'))
     const comicSegments = isComicsPath ? path.split('/').filter(Boolean) : []
     const comicRouteLanguage = comicSegments[4]?.toLowerCase()
     const publicDocumentRouteLanguage = path.split('/')[2]?.toLowerCase()
@@ -746,10 +749,14 @@ const App: React.FC = () => {
             <Route path="/stats" element={<StatsView />} />
             <Route path="/successes" element={<SuccessView />} />
             <Route path="/quickstart/:lang?" element={<StoryView />} />
-            <Route path="/comics" element={<ComicView />} />
-            <Route path="/comics/:courseId" element={<ComicView />} />
-            <Route path="/comics/:courseId/:unitId" element={<ComicView />} />
-            <Route path="/comics/:courseId/:unitId/:slug/:lang?" element={<ComicView />} />
+            {!IS_PACKAGE_CONSUMER_BUILD && (
+              <>
+                <Route path="/comics" element={<ComicView />} />
+                <Route path="/comics/:courseId" element={<ComicView />} />
+                <Route path="/comics/:courseId/:unitId" element={<ComicView />} />
+                <Route path="/comics/:courseId/:unitId/:slug/:lang?" element={<ComicView />} />
+              </>
+            )}
             {!IS_PACKAGE_CONSUMER_BUILD && (
               <>
                 <Route path="/users" element={<UsersView />} />
@@ -997,10 +1004,14 @@ const App: React.FC = () => {
         <Route path="/imprint" element={<ImprintView />} />
         <Route path="/quickstart/:lang?" element={<StoryView />} />
         <Route path="/whitepaper/:lang?" element={<WhitepaperView />} />
-        <Route path="/comics" element={<ComicView />} />
-        <Route path="/comics/:courseId" element={<ComicView />} />
-        <Route path="/comics/:courseId/:unitId" element={<ComicView />} />
-        <Route path="/comics/:courseId/:unitId/:slug/:lang?" element={<ComicView />} />
+        {!IS_PACKAGE_CONSUMER_BUILD && (
+          <>
+            <Route path="/comics" element={<ComicView />} />
+            <Route path="/comics/:courseId" element={<ComicView />} />
+            <Route path="/comics/:courseId/:unitId" element={<ComicView />} />
+            <Route path="/comics/:courseId/:unitId/:slug/:lang?" element={<ComicView />} />
+          </>
+        )}
         {!IS_PACKAGE_CONSUMER_BUILD && (
           <Route path="/start/abi26-he-mathe-k1" element={<Abi26MatheStartView />} />
         )}

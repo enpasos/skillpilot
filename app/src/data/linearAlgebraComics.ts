@@ -37,8 +37,15 @@ export interface LinearAlgebraComicEntry {
   en: ComicEdition
 }
 
-export const LINEAR_ALGEBRA_LANDSCAPE_ID = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
-export const LINEAR_ALGEBRA_U1_UNIT_ID = '7306eed2-7efa-5f27-a91f-af2443aa26ca'
+const IS_PACKAGE_CONSUMER_BUILD =
+  typeof import.meta.env !== 'undefined' && import.meta.env.MODE === 'package-consumer'
+
+export const LINEAR_ALGEBRA_LANDSCAPE_ID = IS_PACKAGE_CONSUMER_BUILD
+  ? ''
+  : '3bdc6a37-9468-50ab-aee4-0a6180db477b'
+export const LINEAR_ALGEBRA_U1_UNIT_ID = IS_PACKAGE_CONSUMER_BUILD
+  ? ''
+  : '7306eed2-7efa-5f27-a91f-af2443aa26ca'
 
 export const LINEAR_ALGEBRA_U1_META = {
   courseSlug: 'linear-algebra' as const,
@@ -57,7 +64,7 @@ export const LINEAR_ALGEBRA_U1_META = {
   },
 }
 
-export const LINEAR_ALGEBRA_U1_COMICS: readonly LinearAlgebraComicEntry[] = [
+const REPOSITORY_LINEAR_ALGEBRA_U1_COMICS: readonly LinearAlgebraComicEntry[] = [
   {
     order: 1,
     courseSlug: 'linear-algebra',
@@ -666,6 +673,9 @@ export const LINEAR_ALGEBRA_U1_COMICS: readonly LinearAlgebraComicEntry[] = [
     },
   },
 ]
+
+export const LINEAR_ALGEBRA_U1_COMICS: readonly LinearAlgebraComicEntry[] =
+  IS_PACKAGE_CONSUMER_BUILD ? [] : REPOSITORY_LINEAR_ALGEBRA_U1_COMICS
 
 export const findLinearAlgebraComic = (
   courseSlug: string | undefined,
