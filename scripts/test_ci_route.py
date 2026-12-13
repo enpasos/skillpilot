@@ -26,6 +26,14 @@ class RoutingTests(unittest.TestCase):
             self.assertEqual(ci_route.select([path]), {"legacy-ci"})
             self.assertIn("openai-mcp-app-ci", ci_route.select([path, "ai/openai app/package.json"]))
 
+    def test_award_inputs_add_only_the_proof_to_the_existing_scope(self):
+        award = "curricula/US/MIT_OCW/18.06-aligned/reviews/units/u15-openai-feedback-review.json"
+        historical = award.replace("-openai", "")
+        self.assertEqual(ci_route.select([award], {award}), {"legacy-ci", ci_route.AWARD_PROOF, ci_route.AWARD_MARKER})
+        self.assertEqual(ci_route.select([historical], {award}), {"legacy-ci"})
+        self.assertEqual(ci_route.select([ci_route.AWARD_STATUS]), {"legacy-ci", ci_route.AWARD_PROOF, ci_route.AWARD_MARKER})
+        self.assertIn("openai-mcp-app-ci", ci_route.select([award, "ai/openai app/package.json"], {award}))
+
     def test_outside_changes_add_their_own_jobs(self):
         for path, required in [
             (VIEWS + "physik/de-sh-gk.view.json", "graph-validation"),
@@ -68,6 +76,9 @@ class RoutingTests(unittest.TestCase):
             b = VIEWS + "physik/de-he-gk.view.json"
             (root / a).parent.mkdir(parents=True)
             (root / a).write_text("{}\n")
+            status = root / ci_route.AWARD_STATUS
+            status.parent.mkdir(parents=True)
+            status.write_text(json.dumps({"schemaVersion": 1, "courses": [{"inputs": {b: "sha256:" + "a" * 64}}]}))
             git("add", ".")
             git("commit", "-m", "base")
             base = git("rev-parse", "HEAD")
@@ -78,7 +89,17 @@ class RoutingTests(unittest.TestCase):
             git("switch", "main")
             git("merge", "--no-ff", "topic", "-m", "integration")
             merge = git("rev-parse", "HEAD")
-            self.assertEqual(classify(base, head, merge), ci_route.select([a, b]))
+            # The real route checkout contains only ci_route.py. The register must come from the Git object.
+            status.unlink()
+            self.assertEqual(classify(base, head, merge), ci_route.select([a, b], {b}))
+            git("switch", "-c", "broken-register", head)
+            status.write_text('{"schemaVersion":1,"courses":[{"inputs":{"../outside":"bad"}}]}')
+            git("add", ci_route.AWARD_STATUS)
+            git("commit", "-m", "invalid award register")
+            broken_head = git("rev-parse", "HEAD")
+            git("switch", "main")
+            git("merge", "--no-ff", "broken-register", "-m", "broken integration")
+            self.assertEqual(classify(merge, broken_head, git("rev-parse", "HEAD")), ci_route.ALL | {"legacy-ci", "*"})
             for args in [(head, base, merge), (base, head, head), ("invalid", head, merge)]:
                 self.assertEqual(classify(*args), ci_route.ALL | {"legacy-ci", "*"})
 

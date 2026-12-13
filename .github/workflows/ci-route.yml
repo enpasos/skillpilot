@@ -66,8 +66,12 @@ jobs:
           fallback = active and '*' in jobs
           quick = not pr or fallback or (not active and ('*' in jobs or 'legacy-ci' in jobs))
           complete = not pr or fallback or (quick and os.environ['DRAFT'] != 'true')
+          # Award inputs require their proof even for draft PRs in shadow mode.
+          award_proof = 'learning-unit-award-input' in jobs or '*' in jobs
+          extras = ([job for job in jobs if job != 'learning-unit-award-input'] if active
+                    else ['curriculum-assessment-proofs'] if pr and award_proof else [])
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               print('quick=' + str(quick).lower(), file=output)
               print('complete=' + str(complete).lower(), file=output)
               print('all_extras=' + str(fallback).lower(), file=output)
-              print('extras=' + json.dumps(jobs if active else [], separators=(',', ':')), file=output)
+              print('extras=' + json.dumps(extras, separators=(',', ':')), file=output)

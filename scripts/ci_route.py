@@ -26,6 +26,9 @@ FOCUS_PLATFORM = {
     "app/src/views/GoalBookView.tsx", "app/src/components/LearnerMapBoundary.tsx",
     "app/src/components/PersonalCurriculumEditor.tsx", "app/src/components/PersonalCurriculumSetup.tsx",
 }
+AWARD_STATUS = "docs/qa-ci/status/learning-unit-quality-status.json"
+AWARD_PROOF = "curriculum-assessment-proofs"
+AWARD_MARKER = "learning-unit-award-input"
 PROTECTED_DOCS = ("docs/qa-ci/status/", "docs/concept/skill-graph/examples/")
 
 
@@ -37,6 +40,8 @@ def legacy_ci(path):
 
 def jobs_for(path):
     # The focus runs on every PR, also for the empty set of supplemental jobs.
+    if path == AWARD_STATUS:
+        return {AWARD_PROOF}
     if path in FOCUS_PLATFORM or FOCUS_VIEW.fullmatch(path) or FOCUS_CATALOG.fullmatch(path):
         return set()
     if path.startswith("curricula/US/MIT_OCW/18.06-aligned/"):
@@ -79,7 +84,7 @@ def jobs_for(path):
     return ALL
 
 
-def select(paths):
+def select(paths, award_inputs=()):
     if not paths:
         return ALL | {"legacy-ci", "*"}
     selected = set()
@@ -87,6 +92,8 @@ def select(paths):
         if not path or path.startswith("/") or ".." in PurePosixPath(path).parts:
             return ALL | {"legacy-ci", "*"}
         selected.update(jobs_for(path))
+        if path == AWARD_STATUS or path in award_inputs:
+            selected.update((AWARD_PROOF, AWARD_MARKER))
         if legacy_ci(path):
             selected.add("legacy-ci")
     if selected & {"frontend-ci", "goal-book-contracts", "curriculum-integrated-build"}:
@@ -96,6 +103,28 @@ def select(paths):
 
 def git(*args):
     return subprocess.check_output(["git", *args])
+
+
+def registered_award_inputs(merge):
+    # The route checkout is sparse. Read the register from the actual tested merge.
+    # A branch predating the register has no registered inputs; a deletion still changes AWARD_STATUS.
+    if not git("ls-tree", "-z", merge, "--", AWARD_STATUS):
+        return set()
+    status = json.loads(git("show", merge + ":" + AWARD_STATUS))
+    if not isinstance(status, dict) or status.get("schemaVersion") != 1 or not isinstance(status.get("courses"), list) or not status["courses"]:
+        raise ValueError("unrecognized learning-unit award register")
+    paths = set()
+    for course in status["courses"]:
+        inputs = course.get("inputs") if isinstance(course, dict) else None
+        if not isinstance(inputs, dict) or not inputs:
+            raise ValueError("missing course award inputs")
+        for path, digest in inputs.items():
+            if (not path or path.startswith("/") or "\\" in path or path != str(PurePosixPath(path))
+                    or ".." in PurePosixPath(path).parts or not isinstance(digest, str)
+                    or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest)):
+                raise ValueError("invalid course award input")
+        paths.update(inputs)
+    return paths
 
 
 def committed_paths(base, head, merge):
@@ -114,7 +143,8 @@ if __name__ == "__main__":
     try:
         if len(sys.argv) != 4:
             raise ValueError("expected base, head and tested merge")
-        jobs = select(committed_paths(*sys.argv[1:]))
+        changed = committed_paths(*sys.argv[1:])
+        jobs = select(changed, registered_award_inputs(sys.argv[3]))
     except (ValueError, subprocess.CalledProcessError) as error:
         print(f"Using full CI because the changed paths could not be verified ({error}).", file=sys.stderr)
         jobs = ALL | {"legacy-ci", "*"}
