@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -234,9 +235,10 @@ try {
   for (const goal of [u1, u9]) assert.equal(originals.find(r => r.unitId === goal.unitId)?.didacticReview, 'accepted')
 
   delete u1.feedback
-  const archived = currentU9.previousObservation
-  u9.feedback = { provider: 'openai-codex', exchange: { file: 'u9-feedback.json', sha256: archived.exchange.sha256 },
-    review: { file: 'u9-feedback-review.json', sha256: archived.review.sha256 } }
+  const archiveRef = (file: string) => ({ file,
+    sha256: 'sha256:' + createHash('sha256').update(readFileSync(join(root, unitsDir, file))).digest('hex') })
+  u9.feedback = { provider: 'openai-codex', exchange: archiveRef('u9-feedback.json'), review: archiveRef('u9-feedback-review.json') }
+  assert.equal(read(join(unitsDir, u9.feedback.review.file)).exchangeSha256, u9.feedback.exchange.sha256)
   publishCases()
   const mutatedReviews = run()
   const missing = mutatedReviews.find(r => r.unitId === u1.unitId)!.learnerFeedback

@@ -27,6 +27,10 @@ try {
     mkdirSync(dirname(join(backend, name)), { recursive: true })
     return [name, put(backend, name, 'recorded ' + name).sha256]
   }))
+  const cardSources = Object.fromEntries(['service/srs/SrsCardScope.java', 'service/srs/SrsCardRelease.java'].map(name => {
+    mkdirSync(dirname(join(backend, name)), { recursive: true })
+    return [name, put(backend, name, 'recorded ' + name).sha256]
+  }))
   const manifest = put(fixture, 'curriculum_manifest.json', { curricula: [{ id: 'course' }] })
   const runner = put(fixture, 'runner.java', 'synthetic runner identity')
   const exam = { reviewStatus: 'released', coveredGoalIds: ['b'], taskContent: '0,5', taskContentEn: '0.5', solutionContent: 'result', scoring: {
@@ -51,7 +55,7 @@ try {
   writeCases([record])
   const fingerprint = digest({ taskRevision: digest({ taskContent: exam.taskContent, solutionContent: exam.solutionContent }),
     rubricRevision: digest(exam.scoring), taskContentEn: exam.taskContentEn })
-  const trace = { schemaVersion: 2, backendSources, autoPilot: false, completedAt: '2026-12-13T00:00:00Z', sourceFiles: { 'curriculum_manifest.json': manifest.sha256.slice(7) },
+  const trace = { schemaVersion: 2, backendSources: { ...backendSources, ...cardSources }, autoPilot: false, completedAt: '2026-12-13T00:00:00Z', sourceFiles: { 'curriculum_manifest.json': manifest.sha256.slice(7) },
     goalBindings: Object.fromEntries(goals.map(g => [g.id, digest(g)])), goalOrder: ['open','a','b','exam'], assessments: { exam: {
       resumedGoalId: 'exam', retryGoalId: 'exam', savedGoalId: 'exam', feedbackGuidanceReturned: true,
       incompleteScore: 0, earnedPoints: 1.5, passingPoints: 1.5, fingerprint } }, practicedCards: [], verifiedCards: [], masteredGoals: 4, courseComplete: true }
