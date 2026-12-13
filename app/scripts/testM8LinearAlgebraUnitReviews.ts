@@ -3,15 +3,18 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import type { ProjectedCatalogUnit } from '../src/utils/catalogLearningUnits'
 import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
 import { linearAlgebraUnitContext } from './lib/linearAlgebraUnitContext'
-import { reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
+import { coachBackendSources, reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
 
 // A small, isolated edition keeps the regression executable when a real package rightfully stales its evidence.
-const fixture = mkdtempSync(join(tmpdir(), 'm8-algebra-units-')), cases = join(fixture, 'reviews/units'), readings = join(fixture, 'reviews/understanding')
+const repository = mkdtempSync(join(tmpdir(), 'm8-algebra-units-'))
+const fixture = join(repository, 'curricula/US/MIT_OCW/18.06-aligned')
+const cases = join(fixture, 'reviews/units'), readings = join(fixture, 'reviews/understanding')
+const backend = join(repository, 'backend/src/main/java/com/skillpilot/backend')
 const sha = (text: string) => 'sha256:' + createHash('sha256').update(text).digest('hex')
 const put = (dir: string, name: string, value: unknown) => {
   const serialized = typeof value === 'string' ? value : JSON.stringify(value)
@@ -20,6 +23,10 @@ const put = (dir: string, name: string, value: unknown) => {
 }
 try {
   mkdirSync(cases, { recursive: true }); mkdirSync(readings)
+  const backendSources = Object.fromEntries(coachBackendSources.map(name => {
+    mkdirSync(dirname(join(backend, name)), { recursive: true })
+    return [name, put(backend, name, 'recorded ' + name).sha256]
+  }))
   const manifest = put(fixture, 'curriculum_manifest.json', { curricula: [{ id: 'course' }] })
   const runner = put(fixture, 'runner.java', 'synthetic runner identity')
   const exam = { reviewStatus: 'released', coveredGoalIds: ['b'], taskContent: '0,5', taskContentEn: '0.5', solutionContent: 'result', scoring: {
@@ -44,7 +51,7 @@ try {
   writeCases([record])
   const fingerprint = digest({ taskRevision: digest({ taskContent: exam.taskContent, solutionContent: exam.solutionContent }),
     rubricRevision: digest(exam.scoring), taskContentEn: exam.taskContentEn })
-  const trace = { schemaVersion: 1, autoPilot: false, completedAt: '2026-12-13T00:00:00Z', sourceFiles: { 'curriculum_manifest.json': manifest.sha256.slice(7) },
+  const trace = { schemaVersion: 2, backendSources, autoPilot: false, completedAt: '2026-12-13T00:00:00Z', sourceFiles: { 'curriculum_manifest.json': manifest.sha256.slice(7) },
     goalBindings: Object.fromEntries(goals.map(g => [g.id, digest(g)])), goalOrder: ['open','a','b','exam'], assessments: { exam: {
       resumedGoalId: 'exam', retryGoalId: 'exam', savedGoalId: 'exam', feedbackGuidanceReturned: true,
       incompleteScore: 0, earnedPoints: 1.5, passingPoints: 1.5, fingerprint } }, practicedCards: [], verifiedCards: [], masteredGoals: 4, courseComplete: true }
@@ -88,12 +95,18 @@ try {
     decisions: exchanges.map(e => ({ mode: e.mode, decision: 'supported', scoreRationale: 'method', individualCorrection: 'specific missed step', nextAction: 'completion' })) })
   writeCases([{ ...record, feedback: { exchange: inflated, review: newReview } }])
   assert.match(check().learnerFeedback.reason ?? '', /Retry score outside/)
-  const unbound = put(cases, exchange.file, { unitId: 'unit', contextSha256, observer: 'fixture host', source: 'headless connector',
+  const unbound = put(cases, exchange.file, { unitId: 'unit', contextSha256, observer: 'fixture host', source: 'headless connector', sourceCommit: 'd34db33f',
     records: exchanges.map(e => ({ ...e, loadedPlugin: { name: 'changed', version: '0' } })) })
   const unboundReview = put(cases, review.file, { unitId: 'unit', exchangeSha256: unbound.sha256, reviewer: 'second fixture reader', authority: 'AI',
     decisions: exchanges.map(e => ({ mode: e.mode, decision: 'supported', scoreRationale: 'method', individualCorrection: 'specific missed step', nextAction: 'completion' })) })
   writeCases([{ ...record, feedback: { exchange: unbound, review: unboundReview } }])
   assert.match(check().learnerFeedback.reason ?? '', /Missing the backend sources for the headless exchange/)
+  const historicalSources = { ...backendSources, 'service/LearnerService.java': sha('previous backend source') }
+  writeCases([{ ...record, feedback: { exchange: unbound, review: unboundReview, backendSources: historicalSources } }])
+  const archived = check().learnerFeedback
+  assert.equal(archived.state, 'open')
+  assert.deepEqual(archived.historicalEvidence, { sourceCommit: 'd34db33f', exchange: unbound, independentReview: unboundReview,
+    changedBackendSource: 'service/LearnerService.java' })
   put(cases, review.file, 'replaced judgment')
   assert.equal(check().learnerFeedback.state, 'open')
   writeCases([{ ...record, actions: [record.actions[0], { ...record.actions[1], firstUse: {} }] }])
@@ -104,6 +117,11 @@ try {
   writeCases([record])
   const changed = structuredClone(course); changed.goals[2].description = 'changed'
   assert.equal(check(changed).teaching.state, 'open'); assert.equal(check(changed).walks[0].state, 'open')
+  const routeSource = 'service/LearnerService.java'
+  put(backend, routeSource, 'changed implementation of subject continuation')
+  assert(check().walks.every(w => w.state === 'open' && w.reason?.includes('Walkthrough backend changed')))
+  put(backend, routeSource, 'recorded ' + routeSource)
+  assert(check().walks.every(w => w.state === 'verified'))
   index.manual = put(cases, 'manual.json', { ...trace, goalOrder: ['open','b','a','exam'] }); writeIndex()
   assert.match(check().walks[0].reason ?? '', /Preparation not shown/); assert.equal(check().walks[1].state, 'verified')
   index.manual = put(cases, 'manual.json', { ...trace, autoPilot: true }); writeIndex()
@@ -111,4 +129,4 @@ try {
   rmSync(join(cases, 'autopilot.json')); assert.equal(check().walks[1].state, 'open')
   assert.notEqual(check().didacticReview, 'accepted')
   console.log('Unit-level decisions require distinct current readings, complete first-use explanations, two ordered coach visits and individually reviewed feedback.')
-} finally { rmSync(fixture, { recursive: true, force: true }) }
+} finally { rmSync(repository, { recursive: true, force: true }) }

@@ -179,6 +179,9 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
     @ParameterizedTest(name = "AutoPilot {0}")
     @ValueSource(booleans = {false, true})
     void courseCanBeStudiedAndAssessedThroughThePublishedTools(boolean autoPilot) throws Exception {
+        String destination = System.getenv("SKILLPILOT_M8_WALKTHROUGH_OUTPUT");
+        boolean record = destination != null && !destination.isBlank();
+        var backendAtStart = record ? backendSources() : Map.of();
         configureLearner(autoPilot);
         newChat();
         var catalog = landscapes.getById(COURSE).getGoals();
@@ -226,8 +229,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         assertThat(recalled).hasSize(117);
         assertThat(state.path("levelCompletion").path("complete").asBoolean()).as("whole course completion").isTrue();
         assertThat(state.path("progress").path("masteredGoals").asInt()).isEqualTo(190);
-        String destination = System.getenv("SKILLPILOT_M8_WALKTHROUGH_OUTPUT");
-        if (destination != null && !destination.isBlank()) {
+        if (record) {
+            assertThat(backendSources()).as("same backend sources throughout the run").isEqualTo(backendAtStart);
             var files = new TreeMap<String, String>();
             try (var paths = Files.walk(edition)) {
                 for (Path file : paths.filter(Files::isRegularFile).toList()) {
@@ -242,7 +245,8 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 goalBindings.put(goal.path("id").asText(), CompletionReviewBindings.canonicalHash(goal, mapper));
             }
             var evidence = new LinkedHashMap<String, Object>();
-            evidence.put("schemaVersion", 1);
+            evidence.put("schemaVersion", 2);
+            evidence.put("backendSources", backendAtStart);
             evidence.put("autoPilot", autoPilot);
             evidence.put("completedAt", Instant.now().toString());
             evidence.put("sourceFiles", files);
@@ -255,6 +259,17 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             evidence.put("courseComplete", state.path("levelCompletion").path("complete").asBoolean());
             mapper.writerWithDefaultPrettyPrinter().writeValue(directory.resolve(autoPilot ? "autopilot.json" : "manual.json").toFile(), evidence);
         }
+    }
+
+    private static Map<String, String> backendSources() throws Exception {
+        var result = new TreeMap<String, String>();
+        for (Class<?> type : List.of(ClaudeV1CoachContextProjector.class, ClaudeV1McpContractAdapter.class,
+                ClaudeV1SessionCoordinator.class, LearnerService.class, VerifiedExamPassService.class)) {
+            String name = type.getName().substring("com.skillpilot.backend.".length()).replace('.', '/') + ".java";
+            byte[] bytes = Files.readAllBytes(Path.of("src/main/java/com/skillpilot/backend").resolve(name));
+            result.put(name, "sha256:" + HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)));
+        }
+        return result;
     }
 
     private boolean takeOfferedCardStep(JsonNode state, Set<String> practiced, Set<String> recalled) throws Exception {
