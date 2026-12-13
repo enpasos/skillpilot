@@ -19,11 +19,17 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
-## 13. Dezember 2026, 10:13 MEZ – Was verrät die Richtung einer Änderung?
+## 13. Dezember 2026, 11:11 MEZ – Was verrät die Richtung einer Änderung?
 
-Der erste Sprint endet am 13. Dezember mit zwei erreichten Zielen. Der [bestätigte Folgesprint](https://github.com/enpasos/skillpilot/pull/477) läuft vom 13. bis 20. Dezember. Sobald alle Ziele auf `main` belegt sind, kann jeder bestätigte Folgesprint sofort beginnen.
+Der erste Sprint endete am 13. Dezember mit zwei erreichten Zielen. Der [bestätigte Folgesprint](https://github.com/enpasos/skillpilot/pull/477) läuft bis zum 20. Dezember. Liegen alle Nachweise auf `main` vor, kann der nächste bestätigte Sprint sofort beginnen.
 
-**0 von 2 auf main.** Nach einer Umkehr soll ein Schüler erklären können, warum der Wagen weiter gefahren ist, als sein Endort vermuten lässt. Bei der Zisterne soll er begründen, warum es für die Kapazität auf den höchsten Füllstand ankommt. Wir prüfen Lernweg und Bewertung in Hessen, Bayern und Berlin. Wer mit der Endmenge allein besteht, hat eine Lücke in der Bewertung aufgedeckt. Die [Sprintanzeige](http://127.0.0.1:8770/#sprint) zählt nur aktuelle Nachweise auf `main`. Beide Aufgaben sind in Arbeit. Eine Erprobung mit Lernenden steht aus.
+**0 von 2 auf main.** In der [gemeinsamen Änderung in PR #481](https://github.com/enpasos/skillpilot/pull/481) müssen Lernende zweimal erklären, was eine Änderung bedeutet. Der [Wagen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/092df3f3-a556-547b-a9cc-3c50e9bbedc2.md) fährt 22 m und endet nur 10 m weiter rechts. Die [Zisterne](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/9cad015d-6dad-5658-bf0e-84529d49dab4.md) fasst 32 m³. Am Ende wären nur 22 m³ darin, zwischendurch braucht man aber 32,5 m³ Platz. Die erste Aufgabe bereitet das Rechnen mit Änderungen vor. Die zweite prüft einen Teil der Bestandsrechnung aus dem Abitur.
+
+**Kontrollfragen.** Reicht trotz ausgelassener Rückfahrt oder fehlender Höchstmenge die übrige Rechnung zum Bestehen? Dann ändern wir die Bewertung. Erscheint eine Prüfung vor ihrer Vorbereitung, korrigieren wir den Lernort. So wandert die sächsische Flächenaufgabe von den Farben in Klasse 6 zu den Bewegungsgesetzen in Klasse 9.
+
+**Prüfstand.** Unabhängige KI-Fachreviews und lokale Kurstests in Hessen, Bayern und Berlin liegen vor. Beide Fächer halten M7. Die Integration steht aus. Bei einer ausgelassenen Kernleistung bleiben höchstens 8 von 12 bzw. 16 von 20 Punkten. Zum Bestehen braucht man 10 bzw. 17. Ein einzelner Rechenfehler bei richtigem Ansatz lässt das Bestehen zu. Der vollständige Weg im Coach und die Erprobung mit Lernenden bleiben offen.
+
+**Lernkarte.** In 350 Kurskombinationen gibt es 35.827 statt 35.777 Tafeln. Alle 757 bisherigen Rückpfeile bleiben, keiner kommt hinzu. Keine zusätzlichen Abschlüsse bei K1–K13 oder F1–F7 und keine neuen realen Stufenpläne. Als Nächstes prüfen wir, warum die Optik noch zu früh Teile der Bewegungslehre verlangt.
 
 ## 13. Dezember 2026, 09:58 MEZ – Welche Lernwege sind durchgängig geprüft?
 
@@ -33,7 +39,7 @@ Der [Fortschritt auf main](http://127.0.0.1:8770/) zeigt die beiden erreichten Z
 
 **Prüfstand.** Die [automatischen Gegenproben](https://github.com/enpasos/skillpilot/blob/main/app/scripts/testLearningFlowQuality.ts) prüfen, wann ein Nachweis ungültig wird. [PR #476](https://github.com/enpasos/skillpilot/pull/476) ändert keine Schüleraufgabe. Fachliche Abnahme der ganzen Einheit, Coach-Durchlauf, Erprobung mit Lernenden und Integration stehen aus. Keine zusätzlichen Abschlüsse bei K1–K13 oder F1–F7, keine neuen Stufenpläne und keine geänderten Rückpfeile.
 
-**Buchbau.** Der [Fehler auf main](https://github.com/enpasos/skillpilot/actions/runs/49084128641/job/150985690072) betraf beide Sprachfassungen der Linearen Algebra. Der Buchbau prüft historische Voraussetzungen jetzt nur für die 21 zugehörigen Kataloge. Beide US-Buchmodelle stimmen lokal mit dem Einzelbau überein. Ein veralteter US-Beleg wird weiter abgewiesen. Die vollständige PDF-Prüfung läuft in der CI.
+**Buchbau.** Der [Fehler auf main](https://github.com/enpasos/skillpilot/actions/runs/49084128641/job/150985690072) betraf beide Sprachfassungen der Linearen Algebra. Der Buchbau prüft historische Voraussetzungen jetzt nur für die 21 zugehörigen Kataloge. Beide US-Buchmodelle stimmen lokal mit dem Einzelbau überein. Ein veralteter US-Beleg wird weiter abgewiesen. Den Profilabgleich korrigiert auch der inzwischen integrierte [PR #478](https://github.com/enpasos/skillpilot/pull/478). Beide Korrekturen zusammen ergeben lokal in beiden Sprachen dieselben 150 Seiten.
 
 **Mathematikpaket.** Mit dem [Spielbrett zum Einstieg](https://github.com/enpasos/skillpilot/actions/runs/49084128641/job/150985690457) enthält das Paket 308 PNG-Bilder. Der Test erwartete noch 307. Er prüft jetzt zusätzlich, ob der Einstieg auf das richtige Bild zugreift und dessen Inhalt unverändert ist.
 
