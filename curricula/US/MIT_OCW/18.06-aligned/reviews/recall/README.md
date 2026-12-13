@@ -1,5 +1,10 @@
 # Recall decisions for Linear Algebra
 
+## U15 · 13 December 2026
+
+Six bilingual recall cards serve six goals. The Hermitian card now distinguishes the two short arguments it displays from the orthonormal-eigenbasis existence theorem it assumes. The last card serves both the Fourier matrix and the fast transform. The revised papers separately demand a root-family argument, a concrete unitary inverse action, two general Hermitian proof steps, a justified fitted signal, general column orthogonality, nontrivial coefficient recovery and numerical FFT work. The ledger binds each decision to its actual lesson and closing task, and the deck to both complete language editions.
+
+
 ## U14 · 13 December 2026
 
 The six bilingual U14 cards still retrieve the linearity test and basis rule, the representation and coordinate changes, the compression-energy rule, and the two inverse/projection rules. The four decisions were checked against the actual cards, current prerequisites and two revised papers. Deriving an operator on all inputs, choosing coefficients and reconstructing the shortest fit for measured data are required applications in the papers. They are separate from recall of the rules.
