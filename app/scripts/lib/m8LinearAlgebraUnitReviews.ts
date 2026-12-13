@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, lstatSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
@@ -254,16 +254,76 @@ function checkHeadlessBinding(record: FeedbackFile, courseDir: string, goals: Ma
 interface CodexObservation extends FeedbackRecord {
   provider: string; runtime: string; autoPilot: boolean; examGoalId: string; archiveSha256: string; hostVersion: string
   startedAt: string; completedAt: string; entryActiveGoalId: string; entryVerifiedExamPassCount: number
-  sourceFiles: Record<string, string>; savedPass: HeadlessExchange['savedPass'] & { taskRevision: string; rubricRevision: string }
+  observer?: string; caseFile?: string; unitId?: string; sourceFiles: Record<string, string>; savedPass: HeadlessExchange['savedPass'] & { taskRevision: string; rubricRevision: string }
   turns: (FeedbackTurn & { phase: string; calls: string[]; verifiedExamPassCountBefore: number; storedScores: number[]; completionChoices: string[] | null })[]
 }
 const openAiCatalog = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
 const openAiSources = ['openai/mcp/de/OpenAiDeCoachContextProjector.java', 'openai/mcp/de/v1/OpenAiDeV1McpContractAdapter.java',
   'openai/mcp/de/v1/OpenAiDeV1McpSessionCoordinator.java', 'service/LearnerService.java', 'service/VerifiedExamPassService.java']
-const openAiHarness = ['scripts/openai_codex_journey_actor.mjs', 'scripts/openai_live_exam_turn.mjs', 'scripts/openai_live_journey_turn.mjs',
+const openAiSharedHarness = ['scripts/openai_codex_journey_actor.mjs', 'scripts/openai_live_exam_turn.mjs', 'scripts/openai_live_journey_turn.mjs',
   'scripts/openai_dialog_eval.mjs', 'scripts/openai_plugin_submission.mjs',
-  'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java',
-  'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java']
+  'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java']
+
+/** The historical U1 observation and the independently selected case bind their own executed fixtures. */
+export function openAiExamHarnessSources(repo: string, unitId: string, observer: string) {
+  if (unitId === '7306eed2-7efa-5f27-a91f-af2443aa26ca' && observer === 'OpenAiDeCoachEndToEndIntegrationTest.codexAlgebraU1ExamFeedback') {
+    return [...openAiSharedHarness, 'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java']
+  }
+  const match = /^OpenAiCodexCaseIntegrationTest\.observeSelectedExam\(([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\)$/.exec(observer)
+  assert(match && match[0] === observer && match[1].length <= 48, 'The OpenAI observer is not bound to a local exam fixture')
+  const fixture = 'backend/src/test/resources/openai-codex/' + match[1] + '.json'
+  const source = join(repo, fixture)
+  assert(existsSync(source) && lstatSync(source).isFile(), 'Missing or indirect prepared exam fixture')
+  const data = JSON.parse(readFileSync(source, 'utf8')) as PreparedExamCase
+  assert.equal(unitId, data.unitId, 'Prepared case belongs to another unit')
+  return [...openAiSharedHarness, 'scripts/lib/openai_plugin_config.mjs',
+    'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexCaseIntegrationTest.java',
+    'backend/src/test/java/com/skillpilot/backend/openai/de/oauth/OpenAiDeSecureOAuthTestServer.java', fixture]
+}
+
+interface PreparedExamCase { unitId: string; examId: string; phaseMessages: Record<string, string> }
+
+/** Bind each delivered synthetic learner turn to the actual case selected by the local runner. */
+export function checkPreparedExamTurns(unitId: string, goalId: string, turns: { phase: string; learnerMessage: string }[], fixture: PreparedExamCase) {
+  assert.equal(unitId, fixture.unitId, 'Prepared case belongs to another unit')
+  assert.equal(goalId, fixture.examId, 'Prepared case belongs to another exam')
+  assert.deepEqual(turns.map(turn => [turn.phase, turn.learnerMessage]),
+    Object.entries(fixture.phaseMessages), 'Observed learner turns differ from the selected prepared exam case')
+}
+
+/** The executed observer supplies these fields independently of the assembled file. */
+export function checkSelectedExamSource(exchange: Pick<CodexObservation, 'observer' | 'caseFile' | 'unitId' | 'assessmentId' | 'turns'>,
+  observer: string, unitId: string, fixture: string, data: PreparedExamCase) {
+  assert.equal(exchange.observer, observer, 'The recorded OpenAI observer differs from the selected runner')
+  assert.equal(exchange.caseFile, fixture, 'The recorded OpenAI case source differs from the selected fixture')
+  assert.equal(exchange.unitId, unitId, 'The recorded OpenAI case belongs to another unit')
+  checkPreparedExamTurns(unitId, exchange.assessmentId, exchange.turns, data)
+}
+
+function scoreDecimal(text: string) {
+  if (!/^\d+(?:[.,]\d+)?$/.test(text)) return undefined
+  const parsed = Number(text.replace(',', '.'))
+  return Number.isFinite(parsed) ? parsed : undefined
+}
+
+function reportsExamScore(message: string, score: number, maximum: number) {
+  const stated = /(?<![\d.,+−-])(\d+(?:[.,]\d+)?)\s*(?:von|\/|out of)\s*(\d+(?:[.,]\d+)?)(?!\d|[.,]\d)/gi
+  for (const pair of message.matchAll(stated)) {
+    if (scoreDecimal(pair[1]) === score && scoreDecimal(pair[2]) === maximum) return true
+  }
+  let earnedAndPossible = false
+  for (const line of message.split('\n')) {
+    if (!line.trim().startsWith('|') || !line.trim().endsWith('|')) {
+      earnedAndPossible = false
+      continue
+    }
+    const cells = line.trim().slice(1, -1).split('|').map(cell => cell.trim().replace(/^\*\*(.+)\*\*$/, '$1'))
+    if (cells[0] === 'Aufgabe') earnedAndPossible = cells.length === 3 && cells[1] === 'Erreicht' && cells[2] === 'Möglich'
+    if (earnedAndPossible && cells[0] === 'Gesamt' && cells.length === 3 &&
+      scoreDecimal(cells[1]) === score && scoreDecimal(cells[2]) === maximum) return true
+  }
+  return false
+}
 
 /** The credential-free exam turns and their independent database reads share one local, authed, model-driven session. */
 export function checkCodexExamObservation(exchange: CodexObservation, goal: LearningGoal, next: LearningGoal, archiveSha256: string) {
@@ -294,8 +354,7 @@ export function checkCodexExamObservation(exchange: CodexObservation, goal: Lear
   'The successor was neither already active nor selected from the observed completion offer')
   assert.deepEqual(exchange.nextFrontierGoalIds, [next.id], 'This direct assessment records only its observed offered continuation')
   for (const [turn, score] of [[failed, exchange.firstScore], [retried, exchange.retryScore]] as const) {
-    const number = String(score).replace('.', '[.,]')
-    assert(new RegExp(`(?<![\\d.,])${number}\\s*(?:von|/|out of)\\s*${scoring.maxPoints}(?!\\d)`, 'i').test(turn.coachMessages.join('\n')),
+    assert(turn.coachMessages.some(message => reportsExamScore(message, score, scoring.maxPoints)),
       'The reported verdict was not found in the delivered grading text')
   }
 }
@@ -308,7 +367,7 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<
   const module = join(repo, 'scripts/openai_dialog_eval.mjs')
   const { bindDialogSubmissionPackage } = createRequire(import.meta.url)(module) as { bindDialogSubmissionPackage(): { report: { archiveSha256: string } } }
   const archive = bindDialogSubmissionPackage().report.archiveSha256
-  const sourceNames = [...openAiSources.map(n => 'backend/src/main/java/com/skillpilot/backend/' + n), ...openAiHarness]
+  const sourceNames = [...openAiSources.map(n => 'backend/src/main/java/com/skillpilot/backend/' + n), ...openAiExamHarnessSources(repo, record.unitId, record.observer)]
   for (const exchange of record.records as CodexObservation[]) {
     sameIds(Object.keys(exchange.sourceFiles), [openAiCatalog, ...sourceNames], 'Incomplete OpenAI exam source bindings')
     assert.match(exchange.sourceFiles[openAiCatalog], /^sha256:[a-f0-9]{64}$/, 'Missing original full-course digest')
@@ -317,6 +376,15 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, goals: Map<
         throw new HistoricalFeedbackError('The observed OpenAI source changed: ' + path, {sourceCommit: record.sourceCommit,
           exchange: reference.exchange, independentReview: reference.review, changedBackendSource: path})
       }
+    }
+    const fixture = sourceNames.find(path => path.startsWith('backend/src/test/resources/openai-codex/'))
+    if (fixture) {
+      const prepared = JSON.parse(readFileSync(join(repo, fixture), 'utf8'))
+      const unit = goals.get(record.unitId)
+      assert(unit?.contains?.includes(exchange.assessmentId), 'The current unit does not contain the observed exam')
+      assert.equal(prepared.courseId, JSON.parse(readFileSync(join(repo, openAiCatalog), 'utf8')).landscapeId, 'Prepared case belongs to another course')
+      assert.equal(prepared.examTitle, goals.get(exchange.assessmentId)?.title, 'Prepared case names a different exam title')
+      checkSelectedExamSource(exchange, record.observer, record.unitId, fixture, prepared)
     }
     const goal = goals.get(exchange.assessmentId), next = goals.get(exchange.observedNextGoalId ?? '')
     assert(goal?.examData && next, 'Missing the observed OpenAI exam or its real continuation')

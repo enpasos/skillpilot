@@ -595,7 +595,18 @@
           ],
           "minorSlipMaximumDeduction": 0.5
         }
-      ]
+      ],
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "u2-feedback.json",
+          "sha256": "sha256:8fa8fe3372c51c692fffaa5d76d2ab68eb4b91e4bb9d6270a70680ac8533c554"
+        },
+        "review": {
+          "file": "u2-feedback-review.json",
+          "sha256": "sha256:55280bbbaf20367a96b0697f383d109778690a174bbf3d482c6fe775d252c4e2"
+        }
+      }
     },
     {
       "unitId": "684be705-e7a9-58bb-9922-03def1d1e305",
@@ -1654,6 +1665,459 @@
           "minorSlipMaximumDeduction": 0.5
         }
       ]
+    },
+    {
+      "unitId": "0913a6db-1ef8-5a3b-964c-cb8079928ab2",
+      "entryAndOutcome": "The U6b opening within Part I introduces two strands. Matrix spaces lead to sums and rank-one factors. The graph strand starts with node potentials and progresses from oriented currents to spanning trees and cycle counts. The two closing papers assess these strands separately.",
+      "coreAndExtensions": "The offered U6b core includes six understanding goals, six recall cards and both papers. Matrix-space multiplication and general electrical network modeling lie outside these two performance claims. The optional links to MIT material provide context. A passing paper can omit individual steps identified below.",
+      "actions": [
+        {
+          "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+          "firstUse": {
+            "5f240566-e802-56df-8a49-cb317cf5b360": "Once the free entries have given independent spanning matrices, count them to determine the dimension of that matrix space.",
+            "e239cd87-daf7-5096-bddd-a97544f91fb7": "Symmetry couples two matrix entries into a single direction. Writing them as two independent coordinates would give a false basis."
+          },
+          "action": "Represent constrained matrices by independent entry directions, verify closure including the zero matrix, and decide whether an added direction extends the basis."
+        },
+        {
+          "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+          "firstUse": {
+            "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "The first comparison uses the bases of symmetric and triangular matrices. Their simultaneous entry constraints determine the common diagonal directions."
+          },
+          "action": "Solve both sets of constraints to find the common directions. Decompose a target into one vector from each space and count the shared basis directions once."
+        },
+        {
+          "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+          "firstUse": {
+            "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "The dimensions and ambient spaces distinguish the conditions imposed by the row and column factors on different kernels.",
+            "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4": "Within the space of matrices test whether the set of rank-one matrices contains zero and is closed under addition, with actual matrices as witnesses.",
+            "1e5dd502-17e1-515f-b70a-635c2bbe0f1c": "Use an outer product to assemble the columns from their weights. The given rank-two example combines two such outer products."
+          },
+          "action": "Find a compatible column factor and row factor of a given nonzero matrix, including a parameter condition. Derive the two image lines and the two kernel equations. The worked rank-two decomposition applies the factorization to individual summands."
+        },
+        {
+          "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+          "firstUse": {
+            "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "Identify the entire homogeneous solution set from equal adjacent potentials. A basis of constant vectors gives nullity one, the rank and the independence of grounded columns."
+          },
+          "action": "Build an oriented edge-by-node matrix. Recover potentials from consistent differences, reject incompatible measurements and characterize the full family through the connected kernel."
+        },
+        {
+          "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+          "firstUse": {
+            "4980bdc0-004f-595e-bfec-fd8cc9d04514": "An oriented incidence row tells which edges enter a node and which leave it. These signs fix both the node balance and the cycle vectors.",
+            "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Identify the balanced currents with the left kernel and compute its dimension m−rank(A) to certify a complete family."
+          },
+          "action": "Derive signed loop currents from edge directions, justify a basis of balanced currents and recover the uniquely determined combination from two edge readings."
+        },
+        {
+          "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+          "firstUse": {
+            "872326b4-4e60-59d5-be6e-7e46dd40c95c": "A signed loop current gives a zero combination of the associated rows. In a fundamental cycle its own extra edge distinguishes its current from all other basis currents."
+          },
+          "action": "Choose and verify a spanning tree on an unmarked graph. Relate its rows to rank and its remaining edges to independent fundamental cycles. Use both counts when comparing two networks."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
+          "firstUse": {
+            "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c": "The paper requires two dimension calculations and an actual split into members of the named spaces.",
+            "42c9307e-3f57-5a10-adb2-056a04d1263d": "The paper requires a parameter giving a genuine nonzero factor pair, spaces derived from its factors and a concrete rank-two decomposition."
+          },
+          "omissions": [
+            {
+              "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+              "performance": "Offers only the dimension and an isolated outside matrix, with no substantiated basis and extension.",
+              "withheldSteps": [
+                "matrix-basis",
+                "matrix-extend"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "matrix-basis": 0.25,
+                "matrix-extend": 0.25
+              }
+            },
+            {
+              "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+              "performance": "Supplies concrete splits but neither of the two dimension calculations or equivalent shared-direction counts.",
+              "withheldSteps": [
+                "sum-dimension",
+                "sum-diagonal"
+              ],
+              "ceiling": 9.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+              "performance": "Offers a parameter value and dimension numbers only, without a substantiated rank decision, factors or a derivation of the spaces.",
+              "withheldSteps": [
+                "rank-backward",
+                "rank-spaces"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "rank-backward": 0.25,
+                "rank-spaces": 0.25
+              }
+            },
+            {
+              "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+              "performance": "Gives only a general product template without a reasoned start on a decomposition of G.",
+              "withheldSteps": [
+                "rank-split"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "rank-split": 0.25
+              }
+            },
+            {
+              "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+              "performance": "Omits the explicit numerical split while providing both dimension arguments.",
+              "withheldSteps": [
+                "sum-split"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+              "performance": "Omits only the counterexample to closure.",
+              "withheldSteps": [
+                "rank-not"
+              ],
+              "ceiling": 11.5,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "The unique trace decomposition using (tr X/2)I proves an extension or a valid sum decomposition when its membership and coordinates are justified. A common-basis count proves the dimension formula. Rescaling any factor pair or exchanging the two rank-one summands gives an equivalent solution.",
+          "alternativeCriteria": [
+            "matrix-extend",
+            "sum-dimension",
+            "sum-split",
+            "rank-backward",
+            "rank-split"
+          ],
+          "minorError": "Follow the consequences of a single arithmetic mistake when computing a trace, a scalar weight or a later dimension. A new unsupported basis claim or an absent matrix decomposition has its own criterion.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
+          "firstUse": {
+            "079e5e62-0525-5a8c-96cb-4c7de9dd08d1": "Construct an original spanning tree, justify its incidence rows, and derive how a connected extension changes the counts of independent loops and tree edges."
+          },
+          "omissions": [
+            {
+              "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+              "performance": "Omits the actual incidence matrix and its differences together with the argument for independence after grounding.",
+              "withheldSteps": [
+                "inc-matrix",
+                "inc-ground"
+              ],
+              "ceiling": 9.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+              "performance": "Omits both the constant-kernel proof and the grounded-column justification.",
+              "withheldSteps": [
+                "inc-nullspace",
+                "inc-ground"
+              ],
+              "ceiling": 9.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+              "performance": "Provides neither the backwards reconstruction of the potentials nor the edge-current solution.",
+              "withheldSteps": [
+                "inc-backward",
+                "kcl-backward"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+              "performance": "Gives neither a proof that the two loop currents span independently nor a reconstruction with the two specified edge readings.",
+              "withheldSteps": [
+                "kcl-basis",
+                "kcl-backward"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+              "performance": "Leaves out both directed loop currents and their basis justification, and offers only an unsupported numerical edge-current vector.",
+              "withheldSteps": [
+                "kcl-loops",
+                "kcl-basis",
+                "kcl-backward"
+              ],
+              "ceiling": 9.5,
+              "requiredToPass": true,
+              "partialCredit": {
+                "kcl-backward": 0.25
+              }
+            },
+            {
+              "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+              "performance": "Uses only the supplied candidate trees or guesses a separate four-edge set without any case-specific justification that it forms a tree.",
+              "withheldSteps": [
+                "tree-choose"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+              "performance": "Reports two individual counts but supplies no mathematical comparison of the two networks.",
+              "withheldSteps": [
+                "tree-euler"
+              ],
+              "ceiling": 9.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "tree-euler": 0.5
+              }
+            },
+            {
+              "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+              "performance": "Omits only the separate classifications of the two candidate edge sets.",
+              "withheldSteps": [
+                "tree-test"
+              ],
+              "ceiling": 11.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+              "performance": "Omits only the numerical potential reconstruction.",
+              "withheldSteps": [
+                "inc-backward"
+              ],
+              "ceiling": 11.5,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "A connected four-edge set on five nodes is a tree. The isolated fourth node alone disproves the second candidate. A unique parametrization of the node balances proves that the loop currents span and are independent. Changing a loop orientation changes its coordinates consistently. Euler can be established by the tree and chord counts in each graph.",
+          "alternativeCriteria": [
+            "tree-choose",
+            "tree-test",
+            "tree-euler",
+            "kcl-basis",
+            "kcl-backward"
+          ],
+          "minorError": "A consistent sign error in a potential or a current incurs the small-error deduction once. A different valid loop orientation or an alternative justified tree earns the corresponding method credit.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:40c629c29c3d571a5c69f7ed1dcbf28f15c152a33ab41a2114cca9f4ff73e38f",
+      "readings": {
+        "readerA": {
+          "file": "u6b-review-a.md",
+          "sha256": "sha256:87bec44ed1f42126988253b814b6b3902ee339e243760cb8407154b441ebc0bb"
+        },
+        "readerB": {
+          "file": "u6b-review-b.md",
+          "sha256": "sha256:28015c5f3707d74763b9a5de009118794b0c76c604f6d476f9b2ba86190c626d"
+        },
+        "synthesis": {
+          "file": "u6b-synthesis.md",
+          "sha256": "sha256:6669631804b42be8d7ef1753d1b0bad1f1e90b765ae8615fedc86dfbf561f0ec"
+        },
+        "visuals": {
+          "file": "u6b-visuals.md",
+          "sha256": "sha256:ca46c344665b6bb5e5fd44c2f27cce45ccfec1c291ed0d616c704af33d5434bd"
+        },
+        "profiles": {
+          "file": "u6b.jsonl",
+          "sha256": "sha256:65d5c5bf227e8ab9e6ab6f83540d0f210339d98f3c2555282915e72d36ddda7b"
+        }
+      },
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "u6b-feedback.json",
+          "sha256": "sha256:a3d3d0448b35232bd246ba1e1e28c3d786f80c20b30231150131f0ad711a20ae"
+        },
+        "review": {
+          "file": "u6b-feedback-review.json",
+          "sha256": "sha256:09add273376d254fde326a24b96f468268aa8c1d0d7e29fe2b6041e5ce77e9e0"
+        }
+      }
+    },
+    {
+      "unitId": "93009908-73e0-50ad-823b-4ba5ed0d465c",
+      "entryAndOutcome": "Part I comprises seven child units, U1 through U6b, and three integrating goals of its own. Its own paper assesses reconstruction from a complete affine fibre, solving through factors, and justifying matrix claims on new data. The graph and matrix-space performances belong to the separate U6b papers.",
+      "coreAndExtensions": "The offered part includes its seven child units as well as an opening, three integrating goals, a five-card deck and one part examination. The block transfer and the all-even-order construction are separately scored applications. Completion of the three integrating goals alone does not establish completion of all seven child units.",
+      "actions": [
+        {
+          "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+          "firstUse": {
+            "4913d74a-0d6a-585d-9cfa-156828bd6d0c": "A candidate matrix must have exactly the stated kernel. Determine its dimension from a basis of independent directions, checking redundant parameters first.",
+            "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "Separate the particular solution sent to b from differences sent to zero. This supplies distinct constraints on the same columns."
+          },
+          "action": "Recover the action on the affine base point and on all independent kernel directions. Decide whether the given solution fibre fixes the matrix or still allows a family. Verify sufficiency on the full fibre."
+        },
+        {
+          "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+          "firstUse": {
+            "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089": "A triangular left factor lets the learner transform the right-hand side by forward substitution while retaining the right factor for the homogeneous and inhomogeneous solves.",
+            "0340b3b5-2b1c-5663-86b5-0ae8033eb626": "The intermediate target must be in the image of the right factor. Find its particular solution and add the entire kernel.",
+            "2110ccc4-c980-5557-8ed4-ae8c058f107d": "In the block item the learner applies a lower block shear to the two block rows. The order and dimensions determine both diagonal blocks and the lower-right update."
+          },
+          "action": "Undo the invertible factor, solve the remaining rectangular system, obtain necessary and sufficient conditions on a general right-hand side, and use the same left operation on a block system."
+        },
+        {
+          "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+          "firstUse": {
+            "eea0eb22-f4bf-5795-becc-3bc6f0a08609": "Compare rank and nullity in their actual ambient spaces to decide whether image and kernel could coincide. Equality of dimensions is only a necessary condition."
+          },
+          "action": "Prove claims with the right quantifiers or produce a concrete counterexample, checking both the hypothesis and the failed conclusion. A parity claim calls for comparing actual image and kernel spaces."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
+          "firstUse": {
+            "68515080-0b1c-5a80-9da0-45254a211c8c": "Find A and distinguish all admissible third columns of B. Verify a concrete second matrix against the entire fibre.",
+            "0203cfa6-afc4-5a18-9ca3-362f85c727c1": "Use the left factor to recover the intermediate target, establish general consistency on b and carry out the block operation.",
+            "dac07628-86fb-5280-8764-a414cc136b59": "For the matrix claims choose a proof or a specific checked counterexample. Compare the spaces themselves in the even-dimensional example."
+          },
+          "omissions": [
+            {
+              "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+              "performance": "Never uses the three given vectors to reconstruct and verify A.",
+              "withheldSteps": [
+                "rebuild-relations",
+                "rebuild-columns",
+                "rebuild-check"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
+              "performance": "Offers candidate columns but no concrete B with verified right-hand side and exact solution line.",
+              "withheldSteps": [
+                "rebuild-choose"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "rebuild-choose": 0.5
+              }
+            },
+            {
+              "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+              "performance": "Omits the general intermediate vector and states only an unsupported consistency equation.",
+              "withheldSteps": [
+                "factor-general",
+                "factor-condition"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "factor-condition": 0.25
+              }
+            },
+            {
+              "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+              "performance": "Offers two incomplete examples but never verifies both the premise and the failed conclusion for either.",
+              "withheldSteps": [
+                "judge-column",
+                "judge-four"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "judge-column": 0.75,
+                "judge-four": 0.75
+              }
+            },
+            {
+              "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+              "performance": "Omits both numerical counterexamples and the even-order generalization.",
+              "withheldSteps": [
+                "judge-column",
+                "judge-four",
+                "judge-even"
+              ],
+              "ceiling": 14.5,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
+              "performance": "Omits the entire block elimination and the singular diagonal-block transfer.",
+              "withheldSteps": [
+                "factor-block",
+                "factor-block-special"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
+              "performance": "Omits the all-even-order construction after giving a verified concrete example.",
+              "withheldSteps": [
+                "judge-even"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "A common rank argument may prove completeness for both of the learner’s reconstructed matrices. For the factor task, invertible left operations, forward substitution or an equivalent image constraint earn method credit. A checked 1-by-1 example can separate equal column spaces from equal solution sets. An explicit action on coordinate pairs specifies a four-dimensional matrix as fully as writing its entries.",
+          "alternativeCriteria": [
+            "rebuild-choose",
+            "factor-condition",
+            "judge-column",
+            "judge-four"
+          ],
+          "minorError": "Propagate a small arithmetic slip through the later matrix or condition and deduct once when the reasoning remains sound. Equality of dimensions alone cannot certify equality of two spaces.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:2897dbea67e112da3c94be30c133fa54d59bdb8bda6d1c066d867a7261a04f48",
+      "readings": {
+        "readerA": {
+          "file": "part-1-review-a.md",
+          "sha256": "sha256:6353b853078edec99bdd8e121db0dd2d02b0b0945d16cc30d0f7c42928590136"
+        },
+        "readerB": {
+          "file": "part-1-review-b.md",
+          "sha256": "sha256:8c079acb2862d0b8ed3d99a9f0eddfd1b16747ac334b709f1e8bba58b19edc2e"
+        },
+        "synthesis": {
+          "file": "part-1-synthesis.md",
+          "sha256": "sha256:dcc7aac2ccba966873547a1f75321ba6afc0b93c54539e0f97127ebcd5bf4094"
+        },
+        "visuals": {
+          "file": "part-1-visuals.md",
+          "sha256": "sha256:468209b2afccf41bde630449c53354150447ac45b4bf612b3853f6aa15d60b60"
+        },
+        "profiles": {
+          "file": "part-1.jsonl",
+          "sha256": "sha256:25fbaab26b8d96a12d9667c11c0c757f37bb523cd98ac611876d06dca95099d9"
+        }
+      },
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "part-1-feedback.json",
+          "sha256": "sha256:2335617560e2a32e3f7ba561b42210c67a833a3bdac88accbef41e7fee8644ee"
+        },
+        "review": {
+          "file": "part-1-feedback-review.json",
+          "sha256": "sha256:634b45d29c33554571897f243970cf0b7d679c8ac61f8cd251ac40b7fd7fdd93"
+        }
+      }
     }
   ]
 }

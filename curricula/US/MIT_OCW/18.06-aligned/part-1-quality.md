@@ -1,6 +1,20 @@
 # Part I quality card · Linear systems, from elimination to the four subspaces
 
-> Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
+## Current assessment edition · 13 December 2026
+
+The Part I paper passes at 17/20. Its three own goals concern reconstructing a matrix from a complete affine solution, solving through invertible factors, and proving or refuting matrix statements. The groups now carry 7.75, 5.75 and 6.5 points respectively. A pass requires evidence from all three. The paper exercises no U6b-specific network or matrix-space skill. Those performances have their own closing tasks.
+
+| Response with all unrelated work correct | Highest total out of 20 |
+| --- | ---: |
+| Leaves the complete reconstruction and check of $A$ blank | 16.75 |
+| Gives plausible directions or models for $B$ without one concrete admissible matrix for which the affine right-hand side and completeness are substantiated | 16.75 |
+| Omits the derivation for general right-hand sides and gives only a guessed consistency equation | 16.75 |
+| Offers two incomplete counterexamples without a checked numerical refutation of either false claim, even with 0.75 partial credit each | 16.75 |
+| Omits both concrete counterexamples and the even-order generalization | 14.5 |
+| Omits only the two block criteria | 19.25 |
+
+A checked numerical linear map, direct parametrization of the entire solution set, a different admissible third column or particular solution, a nonzero rescaling of the consistency condition, and a single proof applied explicitly in several parts are valid. A small isolated slip with a correct mathematical core costs at most 0.5 once. One fully checked $B$ can earn partial credit without a second example. The attainable scores also permit omission of one of the false claims, of the particular block transfer, or of the general even-order construction individually. The earlier trials below refer to their original edition. [Historical revisions](reviews/assessment-omissions.md)
+
 
 | Question | State on 30 November 2026 |
 |---|---|
@@ -12,7 +26,7 @@
 | Have learners tried it? | Not yet. The adult learner trial on Claude is pending. |
 | Can a learner complete it in coach chat? | Not tested for the part. A backend probe on the nested catalog (30 November 2026) offers the openings of U0 and of the three parts as the first steps; since the course became a learning unit of its own on the same day, a backend test offers the course opening first and these four openings after it. The probe starts the focus of the part at its own opening, lists every unit as a navigation option and starts a direct entry into one of its units at that unit's opening. The learner map draws the nesting only with the platform package of issue #234. The platform observations of the [U1 quality card](unit-1-quality.md) apply to the course as a whole. A local connector run with the review is pending. |
 
-## Rubric weights
+## Rubric weights of the November 2026 edition
 
 The exam has 20 points with the pass mark 17 (85 %). Each step is worth one point, and its id starts with the prefix of the goal it assesses.
 
@@ -24,7 +38,7 @@ The exam has 20 points with the pass mark 17 (85 %). Each step is worth one poin
 
 Item 2 weighs more because it has two parts, the factor $C$ with its right-hand side and the block row operation. The transfer of $\mathbf{b}$ through $C$, which U5 does not hold, has four steps (`factor-substitute`, `factor-complete`, `factor-general`, `factor-condition`), so a learner who multiplies $C$ and $D$ for the right-hand side fails. Two steps of each goal rest on earlier closing tasks, so a learner without the goal can still earn them: `rebuild-relations` (the column relations that U6 task 2 scores in `null-construct`) and `rebuild-check` (the check and the rank, U5 and U6); `factor-reason` (the idea of U5 task 1, why $A$ and $U$ share the nullspace) and `factor-block` (the block product of U2 with the same idea); `judge-two` (the U5 fact that two solutions differ by a vector of the nullspace) and `judge-three` (the count of dimensions of U6 step `four-refuse`). Counting them, a learner without one goal reaches at most 16, 14 and 16, and fails. Statement (e) asks for a construction of the U6 kind, but only after (d) has shown that the common space must be a plane; it is counted to goal 3. The exam needs real divisions in `rebuild-columns` (by $3$), `factor-substitute` (by the pivot $2$) and `factor-general` (by the pivot $2$), and free choices in `rebuild-choose`, `judge-column` and `judge-four`.
 
-## Scoring trials
+## Scoring trials of the November 2026 edition
 
 | Submitted work | Part I exam, pass at 17/20 |
 |---|---|

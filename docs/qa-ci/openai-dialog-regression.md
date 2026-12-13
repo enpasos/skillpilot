@@ -73,6 +73,16 @@ node scripts/openai_dialog_eval.mjs check --zip "$SKILLPILOT_OPENAI_TEST_ZIP"
 
 `manual.json` und `autopilot.json` enthalten die tatsächlich ausgegebenen Nachrichten, aufgerufenen Werkzeugnamen, das nach jeder Nachricht gelesene aktive Ziel und die aus H2 gelesenen Prüfungsbelege. Der vollständige Lauf trägt `completedAt`. Der Revisionsnachweis für die bestandene Aufgabe enthält Punkte, Schwelle sowie Aufgaben-, Raster- und Materialfingerprints. Die vollständigen Quellbindungen stehen in `sourceFiles`. Ein unabhängiger Leser prüft die fachliche Bewertung von Fehlversuch und Wiederholung anhand des Wortlauts und den im Chat erreichten Folgeschritt. Eine Aufnahme mit vorformulierter Wiederholung erlaubt keine Aussage über spontanen Lernerfolg oder andere Einheiten.
 
+Ein ausgewählter Prüfungsfall startet pro AutoPilot-Modus ein eigenes synthetisches H2-Konto. Die Ressourcen in `backend/src/test/resources/openai-codex/` legen Einheit, Prüfung und vier vorbereitete Lernbeiträge fest. Der Name vor `.json` dient als Fallname (1 bis 48 Kleinbuchstaben, Ziffern und einzelne Bindestriche, beginnend mit einem Buchstaben). Nach dem Paketbau und der ZIP-Prüfung lässt sich etwa die Graphprüfung so starten.
+
+```bash
+export SKILLPILOT_OPENAI_EXAM_CASE=u6b-graph
+export SKILLPILOT_OPENAI_EXAM_OBSERVATIONS="$(mktemp -d)"
+(cd backend && ./gradlew test --rerun --tests '*.OpenAiCodexCaseIntegrationTest.observeSelectedExam')
+```
+
+Mit `u2-inverse` prüft derselbe Aufruf einen vorzeitig abgebrochenen und einen vollständigen Gauß-Jordan-Weg. `teil-i-affine` verwendet eine zuerst ausgelassene und dann konkret konstruierte Matrix. `u6b-graph` verwendet die beiden vorgelegten Kantenmengen und einen nachgereichten eigenen Spannbaum mit einem Nachweis für die Zeilenbasis. Das Harness prüft die Klassenpfad-Ressource gegen die Quelldatei und deren Kurs, Einheit und Prüfungs-ID gegen den Katalogordner. Die Protokolle binden diese Quellen, das Harness, die verwendeten Backend- und Modellquellen und das lokale Paket. Die Rückmeldung kann nach Festsetzung der Note einen ausdrücklich gesuchten Lösungsweg offenlegen. Die Lesung prüft, welche Schritte vor der vorbereiteten Wiederholung bereits im Chat standen.
+
 ## Zweck und Grenzen
 
 Die 19 Fälle aus der aktuellen `review-cases.json` können zusätzlich zu den

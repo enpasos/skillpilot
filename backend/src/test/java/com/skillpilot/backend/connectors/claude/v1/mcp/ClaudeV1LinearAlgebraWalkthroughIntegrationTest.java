@@ -216,7 +216,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             if ("orientation".equals(goal.getSemanticKind())) ++openings;
             if (goal.getExamData() != null) {
                 ++examCount;
-                observedExams.put(id, pauseEvaluateAndRetry(state, goal));
+                observedExams.put(id, pauseEvaluateAndRetry(state, goal, autoPilot));
             } else {
                 var saved = read(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(state, Map.of("goalId", id)));
                 assertThat(saved.path("savedGoalId").asText()).isEqualTo(id);
@@ -314,7 +314,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         return activated;
     }
 
-    private Map<String, Object> pauseEvaluateAndRetry(JsonNode state, LearningGoal goal) throws Exception {
+    private Map<String, Object> pauseEvaluateAndRetry(JsonNode state, LearningGoal goal, boolean autoPilot) throws Exception {
         String id = goal.getId();
         var exam = state.path("activeGoal").path("examData");
         assertThat(exam.path("task").asText())
@@ -335,7 +335,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
         var submission = new LinkedHashMap<String, Object>();
         submission.put("goalId", id);
         submission.put("evaluationCapability", evaluation.path("evaluationCapability").asText());
-        double incompleteScore = incompleteSubmissionScore(goal, scores);
+        double incompleteScore = incompleteSubmissionScore(goal, scores, autoPilot);
         submission.put("earnedPoints", incompleteScore);
         // A failed attempt receives conversational feedback without a write. This negative probe
         // separately verifies that an accidental below-threshold write cannot create a pass.
@@ -362,7 +362,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
     }
 
     /** Score concrete response states against the released step IDs, independently of the threshold. */
-    private double incompleteSubmissionScore(LearningGoal goal, JsonNode scoring) {
+    private double incompleteSubmissionScore(LearningGoal goal, JsonNode scoring, boolean autoPilot) {
         final Set<String> missing;
         Map<String, Double> partialCredits = Map.of();
         final double expected;
@@ -432,6 +432,30 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 missing = Set.of("left-condition");
                 partialCredits = Map.of("left-condition", 1.25);
                 expected = 16.75;
+            }
+            case "linear-algebra-u6b-closing-task-matrix-spaces" -> {
+                // Only the guessed value of t and the two nullities are given for K.
+                missing = Set.of("rank-backward", "rank-spaces");
+                partialCredits = Map.of("rank-backward", 0.25, "rank-spaces", 0.25);
+                expected = 9.75;
+            }
+            case "linear-algebra-u6b-closing-task-graph" -> {
+                // Counts both networks separately but gives no derivation of the added edges.
+                missing = Set.of("tree-euler");
+                partialCredits = Map.of("tree-euler", 0.5);
+                expected = 9.75;
+            }
+            case "linear-algebra-part-1-exam" -> {
+                if (autoPilot) {
+                    // The learner proves the true claims and omits both counterexamples and the even-order construction.
+                    missing = Set.of("judge-column", "judge-four", "judge-even");
+                    expected = 14.5;
+                } else {
+                    // The admissible third columns are described, but no concrete matrix B is constructed.
+                    missing = Set.of("rebuild-choose");
+                    partialCredits = Map.of("rebuild-choose", 0.5);
+                    expected = 16.75;
+                }
             }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
                 // Both pseudoinverses and their applications are correct; the signal was never reconstructed.

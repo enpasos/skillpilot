@@ -8,7 +8,7 @@ import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import type { ProjectedCatalogUnit } from '../src/utils/catalogLearningUnits'
 import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
 import { linearAlgebraUnitContext } from './lib/linearAlgebraUnitContext'
-import { checkCodexExamObservation, coachBackendSources, reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
+import { checkCodexExamObservation, checkPreparedExamTurns, checkSelectedExamSource, openAiExamHarnessSources, coachBackendSources, reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
 
 // A small, isolated edition keeps the regression executable when a real package rightfully stales its evidence.
 const repository = mkdtempSync(join(tmpdir(), 'm8-algebra-units-'))
@@ -243,8 +243,61 @@ try {
       sampleTurn('continue',1,1,'next',['choose_skillpilot_completion_route'],'next lesson')] }
   const nativeExam = { id: 'exam', examData: { scoring: { maxPoints: 20, passingPoints: 17 } } } as LearningGoal
   const next = { id: 'next', title: 'Next' } as LearningGoal
+  const u1Observer = 'OpenAiDeCoachEndToEndIntegrationTest.codexAlgebraU1ExamFeedback'
+  const u6bObserver = 'OpenAiCodexCaseIntegrationTest.observeSelectedExam(u6b-graph)'
+  const u6bId = '0913a6db-1ef8-5a3b-964c-cb8079928ab2'
+  const caseDir = join(repository, 'backend/src/test/resources/openai-codex')
+  mkdirSync(caseDir, { recursive: true })
+  writeFileSync(join(caseDir,'u6b-graph.json'), JSON.stringify({unitId: u6bId}))
+  writeFileSync(join(caseDir,'second-exam.json'), JSON.stringify({unitId: 'other-unit'}))
+  const observer = (slug: string) => 'OpenAiCodexCaseIntegrationTest.observeSelectedExam(' + slug + ')'
+  const harness = (unit: string, name: string) => openAiExamHarnessSources(repository, unit, name)
+  assert.throws(() => harness(u6bId, u1Observer), /observer is not bound/)
+  for (const slug of ['../u6b-graph', '/u6b-graph', 'wrong.json', 'x'.repeat(49), 'x--y', 'a\nb']) {
+    assert.throws(() => harness(u6bId, observer(slug)), /observer is not bound/)
+  }
+  assert.throws(() => harness(u6bId, observer('missing-case')), /Missing or indirect/)
+  assert.throws(() => harness(u6bId, observer('second-exam')), /another unit/)
+  assert(harness('other-unit', observer('second-exam')).includes('backend/src/test/resources/openai-codex/second-exam.json'))
+  const u6bHarness = harness(u6bId, u6bObserver)
+  assert(u6bHarness.includes('backend/src/test/resources/openai-codex/u6b-graph.json'))
+  assert(!u6bHarness.some(path => path.endsWith('OpenAiDeCoachEndToEndIntegrationTest.java')))
+  const u1Harness = harness('7306eed2-7efa-5f27-a91f-af2443aa26ca', u1Observer)
+  assert(u1Harness.some(path => path.endsWith('OpenAiDeCoachEndToEndIntegrationTest.java')))
+  assert(!u1Harness.some(path => path.endsWith('u6b-graph.json')))
+  const prepared = { unitId: u6bId, examId: 'exam', phaseMessages: { present: 'entry', fail: 'first', retry: 'corrected', continue: 'next' } }
+  const caseTurns = Object.entries(prepared.phaseMessages).map(([phase, learnerMessage]) => ({ phase, learnerMessage }))
+  checkPreparedExamTurns(u6bId, 'exam', caseTurns, prepared)
+  assert.throws(() => checkPreparedExamTurns(u6bId, 'another', caseTurns, prepared), /another exam/)
+  assert.throws(() => checkPreparedExamTurns(u6bId, 'exam', caseTurns, { ...prepared, phaseMessages: { ...prepared.phaseMessages, fail: 'different work' } }), /learner turns differ/)
+  const sourcePath = 'backend/src/test/resources/openai-codex/u6b-graph.json'
+  const selected = { ...codex, assessmentId: 'exam', caseFile: sourcePath, observer: u6bObserver, unitId: u6bId,
+    turns: codex.turns.map((t, i) => ({...t, learnerMessage: caseTurns[i].learnerMessage})) }
+  const checkSelected = (x = selected) => checkSelectedExamSource(x, u6bObserver, u6bId, sourcePath, prepared)
+  checkSelected()
+  assert.throws(() => checkSelected({ ...selected, caseFile: 'backend/src/test/resources/openai-codex/second-exam.json' }), /case source differs/)
+  assert.throws(() => checkSelected({ ...selected, unitId: 'other-unit' }), /another unit/)
+  assert.throws(() => checkSelected({ ...selected, assessmentId: 'other-exam' }), /another exam/)
+  assert.throws(() => checkSelected({ ...selected, observer: observer('second-exam') }), /observer differs/)
   const verify = (r = codex, archive = codex.archiveSha256) => checkCodexExamObservation(r, nativeExam, next, archive)
   verify()
+  const scoredTable = (headline: string, total: string) => {
+    const sample = structuredClone(codex)
+    sample.turns[1].coachMessages = [headline + '\n|---|---:|---:|\n' + total]
+    return sample
+  }
+  const header = '| Aufgabe | Erreicht | Möglich |'
+  const total = '| **Gesamt** | **12** | **20** |'
+  verify(scoredTable(header, total))
+  verify(scoredTable(header, '| Gesamt | 12,000 | 20,00 |'))
+  assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,001 | 20,00 |')), /reported verdict/)
+  assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,00 Punkte | 20,00 |')), /reported verdict/)
+  const wrongDenominator = structuredClone(codex)
+  wrongDenominator.turns[1].coachMessages = ['12/20,5']
+  assert.throws(() => verify(wrongDenominator), /reported verdict/)
+  assert.throws(() => verify(scoredTable('| Aufgabe | Möglich | Erreicht |', total)), /reported verdict/)
+  assert.throws(() => verify(scoredTable(header, '| Kriterium 1 | 12 | 20 |')), /reported verdict/)
+  assert.throws(() => verify(scoredTable(header, '| Gesamt | 12 | 19 |')), /reported verdict/)
   assert.throws(() => verify(codex, 'b'.repeat(64)), /verified ZIP/)
   assert.throws(() => verify({ ...codex, completedAt: '' }), /Incomplete/)
   assert.throws(() => verify({ ...codex, firstScore: 2 }), /reported verdict/)

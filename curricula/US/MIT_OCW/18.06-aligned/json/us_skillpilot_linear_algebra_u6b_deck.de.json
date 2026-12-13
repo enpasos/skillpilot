@@ -39,7 +39,7 @@
     },
     {
       "id": "55ba41cb-31a3-5d07-a20c-dea73ee63637",
-      "front": "Wie lautet die Zeile der Inzidenzmatrix für eine Kante von Knoten $i$ zu Knoten $j$?",
+      "front": "Wie lautet die Zeile der Inzidenzmatrix für eine Kante von Knoten $i$ zu Knoten $j$ mit $i\\ne j$?",
       "back": "$-1$ in Spalte $i$, $+1$ in Spalte $j$ und $0$ in jeder anderen Spalte.",
       "originGoalIds": [
         "4980bdc0-004f-595e-bfec-fd8cc9d04514"
@@ -51,7 +51,7 @@
     {
       "id": "f39481a2-03fc-5411-a1e9-053b3e69e9d9",
       "front": "Was besagt $A^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$ für die Inzidenzmatrix eines Graphen, und welche Ströme lösen die Gleichung?",
-      "back": "Die kirchhoffsche Knotenregel: An jedem Knoten gleichen die hineinfließenden Ströme die hinausfließenden aus. Ströme, die Kreise des Graphen umlaufen (Maschenströme), lösen sie.",
+      "back": "Die kirchhoffsche Knotenregel: An jedem Knoten gleichen die hineinfließenden Ströme die hinausfließenden aus. Alle Lösungen sind Linearkombinationen orientierter Kreisströme, einschließlich des Nullstroms.",
       "originGoalIds": [
         "872326b4-4e60-59d5-be6e-7e46dd40c95c"
       ],
@@ -61,8 +61,8 @@
     },
     {
       "id": "8af25f62-47a1-5f7c-9f5e-d4ddfd415377",
-      "front": "Was sagt die eulersche Formel für einen zusammenhängenden Graphen mit $n$ Knoten, $m$ Kanten und $\\ell$ linear unabhängigen Kreisen?",
-      "back": "$n - m + \\ell = 1$, denn es gibt $\\ell = m - n + 1$ linear unabhängige Kreise: Das ist die Dimension des Kreisraums, also von $N(A^{\\mathrm T})$.",
+      "front": "Wie hängen bei einem zusammenhängenden Graphen die Zahl $n$ der Knoten, die Zahl $m$ der Kanten und die Dimension $\\ell$ des Kreisraums nach der eulerschen Formel zusammen?",
+      "back": "$n-m+\\ell=1$. Ein Spannbaum hat $n-1$ Kanten. Jede der $m-(n-1)$ weiteren Kanten liefert einen Fundamentalkreis; deren Stromvektoren bilden eine Basis von $N(A^{\\mathrm T})$.",
       "originGoalIds": [
         "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
       ],

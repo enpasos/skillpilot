@@ -39,7 +39,7 @@
     },
     {
       "id": "55ba41cb-31a3-5d07-a20c-dea73ee63637",
-      "front": "What is the row of the incidence matrix for an edge from node $i$ to node $j$?",
+      "front": "What is the row of the incidence matrix for an edge from node $i$ to node $j$ with $i\\ne j$?",
       "back": "$-1$ in column $i$, $+1$ in column $j$, and $0$ in every other column.",
       "originGoalIds": [
         "4980bdc0-004f-595e-bfec-fd8cc9d04514"
@@ -51,7 +51,7 @@
     {
       "id": "f39481a2-03fc-5411-a1e9-053b3e69e9d9",
       "front": "What does $A^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$ say for the incidence matrix of a graph, and which currents solve it?",
-      "back": "Kirchhoff's current law: at every node the currents in balance the currents out. Currents around loops solve it.",
+      "back": "Kirchhoff's current law: the current into every node equals the current out. All solutions are linear combinations of oriented loop currents, including the zero current.",
       "originGoalIds": [
         "872326b4-4e60-59d5-be6e-7e46dd40c95c"
       ],
@@ -61,8 +61,8 @@
     },
     {
       "id": "8af25f62-47a1-5f7c-9f5e-d4ddfd415377",
-      "front": "What does Euler's formula say for a connected graph with $n$ nodes, $m$ edges and $\\ell$ independent loops?",
-      "back": "$n - m + \\ell = 1$, because there are $\\ell = m - n + 1$ independent loops: that is the dimension of the cycle space, $N(A^{\\mathrm T})$.",
+      "front": "For a connected graph, how does Euler's formula relate the number of nodes $n$, the number of edges $m$ and the cycle-space dimension $\\ell$?",
+      "back": "$n-m+\\ell=1$. A spanning tree has $n-1$ edges. Each of the $m-(n-1)$ remaining edges gives a fundamental loop; their current vectors form a basis of $N(A^{\\mathrm T})$.",
       "originGoalIds": [
         "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
       ],
