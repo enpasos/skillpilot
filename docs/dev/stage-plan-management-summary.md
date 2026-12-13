@@ -8,6 +8,15 @@ Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [f
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
+## 13. Dezember 2026, 21:58 MEZ – Wie kommen Lernende bis zur Aufgabe?
+
+Der [bestätigte Sprint](http://127.0.0.1:8770/#sprint) beginnt am Tag des vorigen Abschlusses. Die zwei Aufgaben sind auf main. Für die folgenden Lernwege stehen die Nachweise noch aus.
+
+- **Physik.** Können Lernende in Sachsen (Klasse 6) und im Saarland (Klasse 7) eine Fahrt messen und erklären, bevor sie mit Flächen rechnen? Im Saarland müssen vier Rückwärtspfeile entfallen, ohne dass nötiges Vorwissen verloren geht.
+- **Mathematik.** Können Lernende in Bayern von der ersten Bilanz bis zur Zisternenaufgabe auch nach einer Pause im Chat weiterlernen? Das prüfen wir in Grund- und Leistungskurs mit und ohne AutoPilot.
+
+Fehlt ein Schritt, schließen wir die Lücke vor dem ersten Einsatz. Die [Sprintplanung](https://github.com/enpasos/skillpilot/pull/501) ändert keine Lernziele, Stufenpläne oder bisherigen Abschlüsse.
+
 ## 13. Dezember 2026, 19:06 MEZ – Was verrät die Richtung einer Änderung?
 
 **Beide Sprintziele auf main.** In Hessen, Bayern und Berlin müssen Lernende die Richtung einer Änderung berücksichtigen. Der [Wagen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/092df3f3-a556-547b-a9cc-3c50e9bbedc2.md) fährt 22 m und endet nur 10 m weiter rechts. Die geplante [Zisterne](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/9cad015d-6dad-5658-bf0e-84529d49dab4.md) mit 32 m³ wäre zu klein. Nach 3,5 Stunden sind 32,5 m³ Wasser im bisherigen Behälter, am Ende nur 22 m³. Die erste Aufgabe bereitet das Rechnen mit Änderungen vor. Die zweite prüft einen Teil der Bestandsrechnung aus dem Abitur.
