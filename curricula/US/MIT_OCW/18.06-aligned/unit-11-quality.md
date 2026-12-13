@@ -2,7 +2,7 @@
 
 The two-state swap keeps the normalized vector $(\tfrac12,\tfrac12)$ fixed while an initial vector $(1,0)$ alternates. The lesson teaches both facts before recall. The earlier conditional-convergence card retains its identity and the new counterexample has its own card. [Review of 13 December 2026](course-quality.md#what-changed-in-the-course)
 
-> Scoring update · 13 December 2026. Finding the equilibrium alone does not determine the trajectory for the given initial distribution. Omitting that calculation leaves at most 9.5 of 12 points, below the pass mark of 10. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
+In the revised differential-equations paper a learner who skips the second-order initial-value problem can earn at most 15.5/20. Passing requires 17. The Markov paper asks for the expected counts at both locations after an arbitrary number of nights. Giving the equilibrium and a partial start without the time-dependent distribution caps the score at 9.75/12. Passing requires 10. Either eigenmode propagation or a solved scalar recurrence with conservation can establish the full evolution. [Current scoring review](reviews/understanding/u11-review-b.md) · [Dated omission trials](reviews/assessment-omissions.md)
 
 | Question | State on 30 November 2026 |
 |---|---|
