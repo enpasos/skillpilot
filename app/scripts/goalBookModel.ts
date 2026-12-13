@@ -7,7 +7,7 @@ import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import type { GoalPlacement, LearningGoal, ProgramUnit } from '../src/landscapeTypes'
 import { withCatalogLearningUnits, type CatalogUnitLandscape } from '../src/utils/catalogLearningUnits'
-import { reviewBindingGoal, type VerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
+import { reviewBindingGoal, verifiedPrerequisiteReductionCatalogSources, type VerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
 import {
   buildCanonicalGraphIndex,
   normalizeCanonicalLandscape,
@@ -3302,9 +3302,14 @@ export const buildGoalBookUnitChaptersModel = ({
   if (language !== 'de' && language !== 'en') fail('config.language must be de or en.')
   const locale = landscapeLanguage === language ? landscapeLocale : GOAL_BOOK_LANGUAGE_LOCALES[language]
   const landscapeId = nonEmptyString(landscape.landscapeId, 'landscape.landscapeId')
+  // The publication batch includes courses outside the prerequisite proof. Their reviews
+  // must match the current course alone. Keep the proof on either match to fail closed on a renamed source.
+  const courseProof = verifiedPrerequisiteReductionCatalogSources(prerequisiteReductionContext)
+    ?.some(source => source.landscapeId === landscapeId || source.path === landscapePath)
+    ? prerequisiteReductionContext : undefined
   const semanticKindByGoalId = semanticKindLedgerPath
     ? parseSemanticKindLedger(rawSemanticKindLedger, rawLandscape, landscapeId, landscapePath,
-      prerequisiteReductionContext).semanticKindByGoalId
+      courseProof).semanticKindByGoalId
     : inlineSemanticKinds(rawLandscape)
   const graph = buildCanonicalGraphIndex(landscape)
   const primaryGoals = landscape.goals.filter(({ id }) => primaryGoalIds.has(id))
@@ -3358,7 +3363,7 @@ export const buildGoalBookUnitChaptersModel = ({
 
   const goalVisualizationQaRecords = parseGoalVisualizationQa(rawGoalVisualizationQa, landscapeId, goalVisualizationAssetDigests)
   const evidenceReviews = parseEvidenceReviewSources(rawEvidenceReviewSources, evidenceReviewPaths, landscape,
-    semanticKindByGoalId, goalVisualizationQaRecords, rawLandscape, prerequisiteReductionContext)
+    semanticKindByGoalId, goalVisualizationQaRecords, rawLandscape, courseProof)
   const orderedGoalIds = projection.placements.map(({ goalId }) => goalId)
   const pageNumberById = new Map(orderedGoalIds.map((goalId, index) => [goalId, index + 1]))
   const placementById = new Map(projection.placements.map((placement) => [placement.goalId, placement]))
