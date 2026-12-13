@@ -2,7 +2,13 @@
 
 > Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
 
-## Current evidence · 13 December 2026
+## Revised U14 assessment edition · 13 December 2026
+
+The first paper assigns 9.75 points to the linearity criteria and 10.25 to the representation criteria. It tests a general linearity argument and an actual refutation, the reconstruction of T from two images, G in the specified output basis, and the same planar transformation in new coordinates. For each of these core tasks, a response limited to the specified isolated or unsupported work reaches at most 16.75/20. Other individual requests, such as a kernel basis or the separate diagonalization, can still be compensated.
+
+The second paper retains 6 points for compression and 14 for pseudoinverses. It requires a justified reconstruction for the rank-one sensor, the orthogonal projection of the actual measurement and the unique shortest input among all fits. Without the entire application and second fit, the score is 16/20, formerly 18.5. Orthogonal projection and decomposition into row-space and kernel components are valid; no specific sequence of matrix products is required. Earlier verified passes keep the edition originally taken. [Detailed omissions](reviews/assessment-omissions.md) · [Both papers and worked alternatives](reviews/understanding/u14-review-b.md)
+
+## Earlier edition · 13 December 2026
 
 The second task passes at 17/20. Its signal comparison and selection now carry 6 points in total. The left-inverse construction, right-inverse construction and application, and use of a pseudoinverse for rank-deficient matrices have separate omission trials. With all unrelated points awarded, the ceilings are respectively 16.5, 16.5 and 16. Earlier passes remain bound to the task edition used. [Current rubric review](reviews/assessment-omissions.md)
 

@@ -26,9 +26,11 @@ In these counterfactual submissions all unrelated work earns full marks. A misse
 | U11 finds equilibrium and leaves the trajectory for the specified initial counts completely blank | 11 originally, 9.5 at `bc1a77e971` | 8.5 | 10 |
 | U12 omits both numerical pivot counts and their interval interpretation but solves the two independent follow-ups | 12 | 10.75 | 12 |
 | U12 leaves the direct ellipse example entirely blank, including the endpoints and level rescaling, with complete inverse and general work | 17 | 15.25 | 17 |
-| U14 omits both concrete coefficient-selection problems while answering the surrounding questions | 18 | 16.5 | 17 |
-| U14 omits concrete left inverses, or omits constructing and applying the right inverse | 18 in either case | 16.5 in either case | 17 |
-| U14 omits the construction and use of the pseudoinverses in the three explicit criteria `pinv-matrix`, `pinv-solve`, `pinv-diag` | 17 | 16 | 17 |
+| U14 omits both actual coefficient selections | 18 originally; 16.5 in the first 13 December edition | 16.5 if both are blank, 16.75 with the allowed partial cross term | 17 |
+| U14 omits both `pinv-left` and `pinv-other`, or both `pinv-right` and `pinv-row` | 18 originally; 16.5 in the first 13 December edition | 16.25 in either case | 17 |
+| U14 leaves `pinv-matrix`, `pinv-solve` and `pinv-diag` blank | 17 originally; 16 in the first 13 December edition | 15 | 17 |
+| U14 reconstructs the general pseudoinverse and states both projectors, but gives no application to the measurement and no second fit | 18.5 | 16 | 17 |
+| U14 solves a single input of T without any derivation of the general standard matrix | 19 if the standard criterion alone was blank | 16 with this criterion blank; at most 16.75 with isolated work | 17 |
 | U15 omits all concrete unitary construction and inverse work, but supplies the eigenvalue argument | 19 | 13 | 17 |
 | U15 omits a unitary construction alone, or concrete use of a unitary inverse alone | At least 19 for either single omission | 16.5 in either case | 17 |
 | U15 quotes the Hermitian spectral results and applies them to $iB$ without either general proof for $K$ | 18 | 16.75 | 17 |

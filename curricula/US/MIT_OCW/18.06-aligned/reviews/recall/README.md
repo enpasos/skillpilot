@@ -1,5 +1,10 @@
 # Recall decisions for Linear Algebra
 
+## U14 · 13 December 2026
+
+The six bilingual U14 cards still retrieve the linearity test and basis rule, the representation and coordinate changes, the compression-energy rule, and the two inverse/projection rules. The four decisions were checked against the actual cards, current prerequisites and two revised papers. Deriving an operator on all inputs, choosing coefficients and reconstructing the shortest fit for measured data are required applications in the papers. They are separate from recall of the rules.
+
+
 The 13 December 2026 review covers the German and English editions of the standalone course. All 114 understanding goals have an individual decision. For 105 goals a short rule, distinction or interpretation merits spaced recall. For nine goals a specific piece of independent work gives the practice needed. Each record names the released assessment that elicits the skill. The 19 deck pairs deliver 117 card identities. Six cards have two origin goals.
 
 [Goal-by-goal decisions, edition hashes and card IDs](decisions.json)

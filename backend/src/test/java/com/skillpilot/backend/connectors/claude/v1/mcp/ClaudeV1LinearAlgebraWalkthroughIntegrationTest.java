@@ -641,10 +641,28 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16.75;
                 }
             }
+            case "linear-algebra-u14-closing-task-transformations" -> {
+                if (autoPilot) {
+                    // A representation without evidence for all four columns earns bounded setup credit.
+                    missing = Set.of("mat-matrix");
+                    partialCredits = Map.of("mat-matrix", 0.75);
+                    expected = 16.75;
+                } else {
+                    // The single input is evaluated correctly but the full operator T is absent.
+                    missing = Set.of("lin-standard");
+                    expected = 16;
+                }
+            }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
-                // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
-                missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
-                expected = 14;
+                if (autoPilot) {
+                    // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
+                    missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
+                    expected = 14;
+                } else {
+                    // The operator and its two projectors are given, but the measured fit and minimum norm are blank.
+                    missing = Set.of("pinv-solve", "pinv-shortest");
+                    expected = 16;
+                }
             }
             default -> { return scoring.path("passingPoints").asDouble() - 1; }
         }

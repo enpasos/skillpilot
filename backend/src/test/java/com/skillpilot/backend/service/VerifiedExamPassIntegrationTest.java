@@ -133,8 +133,8 @@ class VerifiedExamPassIntegrationTest {
                         new HistoricalEdition(fields[0], revision, Double.parseDouble(fields[5]), Double.parseDouble(fields[6])));
             }
         }
-        assertThat(histories).hasSize(33);
-        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(39);
+        assertThat(histories).hasSize(34);
+        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(41);
         var learner = learners.findById(learnerId).orElseThrow();
         for (var entry : histories.entrySet()) {
             var examId = entry.getKey();
