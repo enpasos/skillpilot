@@ -14,6 +14,7 @@ import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from '.
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { projectSourceViewUnits } from './lib/viewLearningUnits'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
+import { reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
 import { evaluateM8PilotControls } from './lib/m8PilotControls'
 import { listRepositorySchoolOfferings } from './reportMathPhysicsNativeInventory'
 
@@ -199,6 +200,8 @@ export function buildM8PilotInventory() {
   const algebraGoals = new Map(algebra.goals.map(g => [g.id, g]))
   const declaredUnits = new Set(algebra.goals.filter(goal => goal.learningUnit).map(goal => goal.id))
   const algebraInventory = inventoryUnits(algebraProjection.units, algebraGoals, [], declaredUnits)
+  const unitReviews = reviewAlgebraUnits(algebra, algebraProjection.units, join(root, algebraDirectory), join(root,
+    'backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1LinearAlgebraWalkthroughIntegrationTest.java'))
   const algebraOffered = new Set(algebraProjection.units.flatMap(u => u.ownGoalIds))
   assert.deepEqual(algebraOffered, new Set(algebra.goals.filter(g => g.type === 'atomic').map(g => g.id)), 'Missing standalone goals')
 
@@ -224,7 +227,10 @@ export function buildM8PilotInventory() {
     offerings: [
       { offeringId: standalone.id, mode: 'standaloneCatalog', landscapeId: algebraId, catalog: algebraPath,
         binding: digest({ manifest, catalog: algebra }), courseQualityLevels: profile.levels.map(({ level, status }) => ({ level, status })),
-        ...algebraInventory },
+        ...algebraInventory, didacticCaseCount: unitReviews.filter(r => r.teaching.state === 'verified').length,
+        unitsWithBothWalks: unitReviews.filter(r => r.walks.every(w => w.state === 'verified')).length,
+        didacticallyAcceptedUnitCount: unitReviews.filter(r => r.didacticReview === 'accepted').length,
+        units: algebraInventory.units.map((unit, i) => ({ ...unit, didacticReview: unitReviews[i].didacticReview, review: unitReviews[i] })) },
       { offeringId: offering.key, mode: 'repositorySchoolOffering', landscapeId: physicsId, scope: offering.scope,
         catalog: school.path, selectedViewId: view.viewId, selectedView: viewPath, subjectMaturity: schoolStatus.maturity,
         binding: digest({ offering, view, unitMaterials, assessmentRoutes, catalog: physics, unitBindings: physicsInventory.units.map(u => u.contentBinding) }),
@@ -239,6 +245,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const output = args.length ? resolve(process.cwd(), args[1]) : join(root, 'tmp/m8-pilot/inventory.json')
   mkdirSync(dirname(output), { recursive: true })
   writeFileSync(output, JSON.stringify(report, null, 2) + '\n')
-  for (const row of report.offerings) console.log(`${row.offeringId}: ${row.inventoriedUnitCount} units, ${row.hardCheckReadyAssessments}/${row.assessmentCount} assessments ready, ${row.didacticallyAcceptedUnitCount} didactically accepted`)
+  for (const row of report.offerings) {
+    console.log(`${row.offeringId}: ${row.inventoriedUnitCount} units, ${row.hardCheckReadyAssessments}/${row.assessmentCount} assessments ready, ${row.didacticallyAcceptedUnitCount} didactically accepted`)
+    if ('didacticCaseCount' in row) console.log(`  ${row.didacticCaseCount}/${row.inventoriedUnitCount} current teaching case files; ${row.unitsWithBothWalks}/${row.inventoriedUnitCount} verified in both AutoPilot modes.`)
+  }
   console.log(`Pilot; M8 not awarded. ${relative(root, output)}`)
 }
