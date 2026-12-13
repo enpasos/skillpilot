@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-import { resolve } from 'node:path'
+import { realpathSync } from 'node:fs'
+import { isAbsolute, resolve, sep } from 'node:path'
 import type { SkillLandscape } from '../../src/landscapeTypes'
 import { UnitGraph } from './learningUnitContracts'
 import { evaluateLearningFlowQuality, type ExpectedUnit, type LearningFlowInput,
@@ -38,6 +39,21 @@ export function expectedUnits(text: string, subject: Subject, catalog: SkillLand
   return units
 }
 
+/** Register all inputs before the pinned package reader runs. The status generator
+ * verifies these exact bytes again before publishing the report. */
+function verifiedMaterials(directory: string, inputs: VerificationInputReader) {
+  const root = realpathSync(directory)
+  const manifest = JSON.parse(inputs.readText(resolve(root, 'unit-learning-materials.json')))
+  if (manifest.schemaVersion !== 1 || !Array.isArray(manifest.materials)) throw new Error('Invalid material catalog')
+  for (const entry of manifest.materials) {
+    if (typeof entry !== 'string' || !entry || isAbsolute(entry)) throw new Error('Invalid material path')
+    const source = realpathSync(resolve(root, entry))
+    if (!source.startsWith(root + sep)) throw new Error('Unit material outside curriculum')
+    inputs.readText(source)
+  }
+  return readUnitMapMaterials(root)
+}
+
 /**
  * S1.06 is the first real comparison. Derive roles and placements from the learner's tree
  * (including merged courses, stored course differences and the catalog fallback).
@@ -52,7 +68,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     })
   const { landscapeId } = catalog
   const scopes = new Map(views.map(view => [view.viewId, view.scope]))
-  const materials = readUnitMapMaterials(resolve(root, 'curricula'), inputs)
+  const materials = verifiedMaterials(resolve(root, 'curricula'), inputs)
   const check = checkViewLearningUnits(views, new Map([[landscapeId, catalog]]), graph, undefined, {
     materials, catalogs: [{ subject: 'physik', landscape: catalog }],
   })

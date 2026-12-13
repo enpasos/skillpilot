@@ -26,7 +26,17 @@ test('Proposed mergers do not erase either endpoint from the baseline', () => {
 
 test('Motion is read in the actual learner projections. The missing end-to-end review prevents acceptance.', () => {
   const physics = all.find(c => c.subject === 'Physik')!
-  const input = learningFlowInput(root, liveVerificationInputs, 'physik', physics, all, true)
+  const files = new Set<string>()
+  const inputs = { ...liveVerificationInputs, readText(file: string) {
+    files.add(file)
+    return liveVerificationInputs.readText(file)
+  } }
+  const input = learningFlowInput(root, inputs, 'physik', physics, all, true)
+  const manifest = resolve(root, 'curricula/unit-learning-materials.json')
+  assert(files.has(manifest))
+  for (const entry of JSON.parse(liveVerificationInputs.readText(manifest)).materials) {
+    assert(files.has(resolve(root, 'curricula', entry)), entry)
+  }
   assert.equal(input.expected.units.length, 85)
   assert.equal(new Set(input.expected.units.flatMap(u => u.goalIds)).size, 498)
   const unit = input.actual.units.find(u => u.id === 'S1.06')!
