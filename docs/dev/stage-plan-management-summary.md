@@ -1,12 +1,8 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 13. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) zeigt auf einen Blick das Ziel, den Ansatz und wann wir umsteuern sollten. Der [aktuelle Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse jetzt zählen. Die drei ersten Lernwege wurden mit Aufgaben und simulierten Coach-Gesprächen geprüft. Die folgenden Einträge unterscheiden Änderungen am Lernangebot, offene Entwürfe und die noch ausstehende Erprobung mit Lernenden.
+**Stand vom 13. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) zeigt auf einen Blick das Ziel, den Ansatz und wann wir umsteuern sollten: Der kanonische Katalog bildet die fachlich geordnete Obermenge einmal geschnittener Einheiten (`Kern + Erweiterung`, Ziel `M8`), jedes Land eine zeitlich geordnete Projektion daraus. Der [aktuelle Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse jetzt zählen. Die drei ersten Lernwege wurden mit Aufgaben und simulierten Coach-Gesprächen geprüft. Die folgenden Einträge unterscheiden Änderungen am Lernangebot, offene Entwürfe und die noch ausstehende Erprobung mit Lernenden.
 
-Ziel ist die vollständige Umsetzung von **K1–K13 und F1–F7** aus
-[PR #156](https://github.com/enpasos/skillpilot/pull/156), integriert auf
-`main` mit frischer erfolgreicher CI. Die Agenten verantworten Recherche,
-Entscheidungen und Umsetzung; der Product Owner kontrolliert die Ergebnisse.
-Der verbindliche Umfang steht in der [Übergabe](stage-plan-units-handover-2026-11-15.md).
+Seit dem 12. und 13. Dezember 2026 lösen das [Lernfluss-Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) (174 kanonische Mathematik- und Physikeinheiten entlang durchgängiger Lernwege) und die bestätigten Wochen-Sprints die frühere Reihenfolge aus **K1–K13 und F1–F7** ([PR #156](https://github.com/enpasos/skillpilot/pull/156), [Übergabe](stage-plan-units-handover-2026-11-15.md)) als primäre Arbeitssteuerung ab. Die Qualitäts-, Evidenz- und Integrationsregeln (`main` mit frischer erfolgreicher CI, Schutz gespeicherter Lernstände) sowie die protokollierten Abschlüsse unten bleiben unverändert gültig. Die Agenten verantworten Recherche, Entscheidungen und Umsetzung; der Product Owner kontrolliert die Ergebnisse.
 
 Jedes Paket erhält einen datierten Eintrag mit Uhrzeit und Zeitzone, Fortschritt,
 Ergebnis und Entscheidungen, Kontrollstellen, Nachweisen, Integrationsstand
@@ -23,7 +19,7 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
-## 13. Dezember 2026, 05:43 MEZ – Wozu brauchen wir komplexe Zahlen?
+## 13. Dezember 2026, 06:44 MEZ – Wozu brauchen wir komplexe Zahlen?
 
 [PR #472](https://github.com/enpasos/skillpilot/pull/472) öffnet Q4.3 mit der Frage, wie man von 1 zu −1 gelangt, wenn man zweimal mit demselben Faktor multipliziert. Ein Einstieg und zwei freiwillige Übungen sind umgesetzt. Bei K1–K13 und F1–F7 kommen 0 von 13 und 0 von 7 Abschlüssen sowie 0 neue reale Stufenpläne hinzu.
 
