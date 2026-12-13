@@ -1,6 +1,6 @@
 # U11 quality card · Differential equations and Markov matrices
 
-The two-state swap keeps the normalized vector (1/2, 1/2) fixed while an initial vector (1, 0) alternates. The lesson teaches both facts before recall. The earlier conditional-convergence card retains its identity and the new counterexample has its own card. [Review of 13 December 2026](course-quality.md#what-changed-in-the-course)
+The two-state swap keeps the normalized vector $(\tfrac12,\tfrac12)$ fixed while an initial vector $(1,0)$ alternates. The lesson teaches both facts before recall. The earlier conditional-convergence card retains its identity and the new counterexample has its own card. [Review of 13 December 2026](course-quality.md#what-changed-in-the-course)
 
 > Scoring update · 13 December 2026. Finding the equilibrium alone does not determine the trajectory for the given initial distribution. Omitting that calculation leaves at most 9.5 of 12 points, below the pass mark of 10. Small, isolated slips with the mathematical core intact still cost at most 0.5 points once. [Current omission trials](reviews/assessment-omissions.md) · [Earlier rubric review](scoring-review-2026-12-12.md)
 
