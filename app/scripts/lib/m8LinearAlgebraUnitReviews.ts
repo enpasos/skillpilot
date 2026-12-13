@@ -311,21 +311,42 @@ function scoreDecimal(text: string) {
 
 function reportsExamScore(message: string, score: number, maximum: number) {
   const stated = /(?<![\d.,+−-])(\d+(?:[.,]\d+)?)\s*(?:von|\/|out of)\s*(\d+(?:[.,]\d+)?)(?!\d|[.,]\d)/gi
-  for (const pair of message.matchAll(stated)) {
-    if (scoreDecimal(pair[1]) === score && scoreDecimal(pair[2]) === maximum) return true
-  }
-  let earnedAndPossible = false
+  let statedScore = false
+  const tableTotals = new Set<number>()
+  let columns: 'earnedAndPossible' | 'pointsPair' | undefined
+  let previousCells: string[] = []
   for (const line of message.split('\n')) {
     if (!line.trim().startsWith('|') || !line.trim().endsWith('|')) {
-      earnedAndPossible = false
+      columns = undefined
+      previousCells = []
+      for (const pair of line.matchAll(stated)) {
+        const prefix = line.slice(0, pair.index).replace(/[*_]/g, '').trim()
+        if (/(?:Bestehensgrenze|Grenzwert|Schwelle|Teilpunkte|(?:Teil)?aufgabe \d+)\s*[:=–-]?$/i.test(prefix)) continue
+        if (scoreDecimal(pair[1]) === score && scoreDecimal(pair[2]) === maximum) statedScore = true
+      }
       continue
     }
     const cells = line.trim().slice(1, -1).split('|').map(cell => cell.trim().replace(/^\*\*(.+)\*\*$/, '$1'))
-    if (cells[0] === 'Aufgabe') earnedAndPossible = cells.length === 3 && cells[1] === 'Erreicht' && cells[2] === 'Möglich'
-    if (earnedAndPossible && cells[0] === 'Gesamt' && cells.length === 3 &&
-      scoreDecimal(cells[1]) === score && scoreDecimal(cells[2]) === maximum) return true
+    if (cells.every(cell => /^:?-{3,}:?$/.test(cell))) {
+      const [task, earned, possible] = previousCells
+      columns = undefined
+      if (cells.length === 3 && previousCells.length === 3 && earned === 'Erreicht' &&
+        ((task === 'Aufgabe' && (possible === 'Möglich' || possible === 'Maximal')) ||
+          (task === 'Teilaufgabe' && possible === 'Möglich'))) columns = 'earnedAndPossible'
+      if (cells.length === 2 && previousCells.length === 2 && task === 'Bewertung' && earned === 'Punkte') columns = 'pointsPair'
+    }
+    let points: string[] | undefined
+    if (columns === 'earnedAndPossible' && cells.length === 3 && cells[0] === 'Gesamt') points = cells.slice(1)
+    if (columns === 'pointsPair' && cells.length === 2 && cells[0] === 'Gesamtergebnis') {
+      points = cells[1].split('/').map(value => value.trim())
+    }
+    if (points?.length === 2 && scoreDecimal(points[1]) === maximum) {
+      const earned = scoreDecimal(points[0])
+      if (earned !== undefined) tableTotals.add(earned)
+    }
+    previousCells = cells
   }
-  return false
+  return tableTotals.size ? tableTotals.size === 1 && tableTotals.has(score) : statedScore
 }
 
 /** The credential-free exam turns and their independent database reads share one local, authed, model-driven session. */

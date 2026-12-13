@@ -303,6 +303,31 @@ try {
   const header = '| Aufgabe | Erreicht | Möglich |'
   const total = '| **Gesamt** | **12** | **20** |'
   verify(scoredTable(header, total))
+  for (const observed of ['| Aufgabe | Erreicht | Maximal |', '| Teilaufgabe | Erreicht | Möglich |']) {
+    verify(scoredTable(observed, total))
+    for (const wrongRow of ['| Bestehensgrenze | 12 | 20 |', '| Teilaufgabe 1 | 12/20 | 20 |', '| Gesamt | 12 | 20 | 12 |']) {
+      assert.throws(() => verify(scoredTable(observed, wrongRow)), /reported verdict/)
+    }
+  }
+  for (const unsupported of ['| Aufgabe | Maximal | Erreicht |', '| Teilaufgabe | Möglich | Erreicht |', '| Aufgabe | Grenze | Maximal |']) {
+    assert.throws(() => verify(scoredTable(unsupported, total)), /reported verdict/)
+  }
+  const adjacent = scoredTable(header, '| Kriterium 1 | 5 | 7 |\n| Sonstiges | Grenze | Maximal |\n|---|---:|---:|\n' + total)
+  assert.throws(() => verify(adjacent), /reported verdict/)
+  assert.throws(() => verify(scoredTable(header, total + '\n| Gesamt | 13 | 20 |')), /reported verdict/)
+  const pointsTable = (row: string) => {
+    const sample = structuredClone(codex)
+    sample.turns[1].coachMessages = ['| Bewertung | Punkte |\n|---|---:|\n' + row]
+    return sample
+  }
+  verify(pointsTable('| **Gesamtergebnis** | **12 / 20** |\n| Bestehensgrenze | 17 / 20 |'))
+  for (const wrong of ['| Bestehensgrenze | 12 / 20 |', '| Aufgabe 1 | 12 / 20 |', '| Gesamtergebnis | 12 / 20,5 |',
+    '| Gesamtergebnis | 12 / 20 / 1 |']) {
+    assert.throws(() => verify(pointsTable(wrong)), /reported verdict/)
+  }
+  const threshold = structuredClone(codex)
+  threshold.turns[1].coachMessages = ['Bestehensgrenze: **12 von 20 Punkten**']
+  assert.throws(() => verify(threshold), /reported verdict/)
   verify(scoredTable(header, '| Gesamt | 12,000 | 20,00 |'))
   assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,001 | 20,00 |')), /reported verdict/)
   assert.throws(() => verify(scoredTable(header, '| Gesamt | 12,00 Punkte | 20,00 |')), /reported verdict/)
