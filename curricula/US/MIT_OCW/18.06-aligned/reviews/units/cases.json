@@ -2783,6 +2783,391 @@
           "sha256": "sha256:90748790f3f735c6a4a00134f53d927828cccf816a5bbf0fa2f322bd1226247a"
         }
       }
+    },
+    {
+      "unitId": "d59125b9-4788-55fd-9835-8b60fa0c25e4",
+      "entryAndOutcome": "Eight understanding goals connect row rules and signed permutation terms to cofactor computations, inverse matrices, coordinate quotients and geometric measures. The two offered assessments combine these performances in new numerical and parameterized settings.",
+      "coreAndExtensions": "Both assessments, all eight understanding goals and the six-card deck belong to this standalone offering. Each paper has its own passing score. Optional solution methods and the reverse, scaling and orientation questions have separate scoring criteria. Individual claims are limited by the actual omission bounds.",
+      "actions": [
+        {
+          "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+          "firstUse": {
+            "8d30c055-e9cc-5242-bf1c-163a5c334e95": "Represent a rearrangement of the coordinate rows by exchanges and recover the original order; the lesson introduces their determinant sign."
+          },
+          "action": "Apply multilinearity to each row that changes, and use alternation to discard repeated-row terms. Track how a row permutation changes the sign."
+        },
+        {
+          "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+          "firstUse": {
+            "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Alternation supplies the sign of a swap. Linearity and the zero determinant of repeated rows explain why adding another row multiple preserves the determinant and why a nonunit scaling changes it."
+          },
+          "action": "Reduce a parameterized matrix to triangular form, account for each row operation, and decide whether the last pivot exists at each exceptional parameter."
+        },
+        {
+          "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+          "firstUse": {
+            "7ace2a94-4e1c-5263-bd4e-0fac768a3b93": "Use the equivalence between a zero determinant and a missing pivot. It settles the singular case and gives the determinants of the triangular factors.",
+            "eeefb5a0-a3c1-5b74-b040-be4a591c2a99": "Factor a row-permuted matrix into lower and upper triangular factors and transpose that factorization. The triangular diagonals and permutation sign give the same determinant."
+          },
+          "action": "Establish the product and transpose rules, then apply them to rearranged, inverted, scaled and orthogonal factors."
+        },
+        {
+          "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+          "firstUse": {
+            "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084": "Expand one row at a time in coordinate rows. Repeated coordinate rows vanish, and the remaining permutations contribute their alternating signs."
+          },
+          "action": "Enumerate admissible permutations of the columns, determine their signs, multiply the selected entries and combine the signed products."
+        },
+        {
+          "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+          "firstUse": {
+            "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Group terms by the column selected in one row. The remaining products make the determinant of the minor with its cofactor sign.",
+            "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "Transpose to turn the row expansion into an expansion down any column without changing the determinant."
+          },
+          "action": "Replace the permutation sum by a signed expansion along a selected row or column and compare expansions or recover an unknown entry."
+        },
+        {
+          "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+          "firstUse": {
+            "dbad4786-edc2-5056-a590-97dda2f80606": "Compute cofactor minors and sum along the replaced row. Its deleted-row minors stay fixed even when that row is replaced by a duplicate."
+          },
+          "action": "Construct the adjugate, explain the full matrix product by row replacement and use the domain of the rational formula for inverse entries."
+        },
+        {
+          "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+          "firstUse": {
+            "dbad4786-edc2-5056-a590-97dda2f80606": "Expanding along the replaced column uses exactly the original cofactors of that column. It yields the numerator and, with column linearity, explains why all other coefficients vanish."
+          },
+          "action": "Derive the determinant quotient for a chosen coordinate and use it to identify when prescribed solutions coincide or vanish."
+        },
+        {
+          "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+          "firstUse": {
+            "dbad4786-edc2-5056-a590-97dda2f80606": "Evaluate the three-edge determinant by a row or column expansion, then take its magnitude. The planar subdeterminants also give the signed two-edge area."
+          },
+          "action": "Use directed differences from a common vertex to calculate the triangle area or the three-dimensional parallelepiped volume and predict the result of a shear or a scaling."
+        }
+      ],
+      "assessments": [
+        {
+          "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
+          "firstUse": {
+            "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85": "Item 3 requires the mixed determinants of products with a transposed or inverse factor. The square-root and orthogonal-matrix decisions use the same determinant laws. The elimination prerequisite is used directly in item 2.",
+            "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34": "Item 4 constructs each potentially nonzero product from a permutation and requires its signed contribution to the determinant polynomial.",
+            "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312": "In item 3 the square matrix with orthonormal columns satisfies Q-transpose times Q equal to the identity. Its determinant and the two concrete example matrices require that relationship."
+          },
+          "omissions": [
+            {
+              "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+              "performance": "States only a number or the general distinction between row linearity and matrix additivity without expanding the changed rows of A+W.",
+              "withheldSteps": [
+                "prop-sum"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "prop-sum": 0.25
+              }
+            },
+            {
+              "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+              "performance": "Provides only one traceable triangular reduction, so the two actual sign corrections cannot be compared. Even granting all other criteria, the comparison has limited setup credit.",
+              "withheldSteps": [
+                "elim-value"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "elim-value": 0.25
+              }
+            },
+            {
+              "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+              "performance": "Gives only the first numerical elimination, leaving the independent second reduction completely blank.",
+              "withheldSteps": [
+                "elim-value",
+                "elim-second"
+              ],
+              "ceiling": 16.5,
+              "requiredToPass": true,
+              "partialCredit": {
+                "elim-value": 0.25
+              }
+            },
+            {
+              "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+              "performance": "Computes AB and the isolated inverse factor but does not evaluate either mixed determinant with a transpose.",
+              "withheldSteps": [
+                "prod-product",
+                "prod-inverse"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "prod-product": 0.25,
+                "prod-inverse": 0.25
+              }
+            },
+            {
+              "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+              "performance": "Lists or counts the products or quotes the value without actually assembling the signed determinant polynomial. Even crediting every other criterion, this leaves at most the setup allowance.",
+              "withheldSteps": [
+                "big-value"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "big-value": 0.5
+              }
+            },
+            {
+              "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+              "performance": "Identifies every permutation and its parity but never assembles the determinant polynomial or derives its root.",
+              "withheldSteps": [
+                "big-value",
+                "big-backward"
+              ],
+              "ceiling": 16.25,
+              "requiredToPass": true,
+              "partialCredit": {
+                "big-value": 0.5
+              }
+            },
+            {
+              "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+              "performance": "Omits the isolated parameter and cyclic permutation questions, with the other row calculations complete.",
+              "withheldSteps": [
+                "prop-backward",
+                "prop-exchange"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+              "performance": "Omits the singular parameter and the final follow-up pair of operations.",
+              "withheldSteps": [
+                "elim-backward",
+                "elim-ops"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+              "performance": "Omits the real square-root obstruction and the signs with orthogonal examples.",
+              "withheldSteps": [
+                "prod-square",
+                "prod-orthogonal"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+              "performance": "Omits both the final root and the general count with reversed-column parity.",
+              "withheldSteps": [
+                "big-backward",
+                "big-count"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "In the matrix sum, pull factors from the unchanged directions after doubling them or use a multilinear expansion. Accept different elimination pivot choices when the first route uses a suitable exchange and the second starts with the specified addition and avoids exchanges. Track all signs and any scale factors. For Leibniz, count inversions or transpositions; regrouping the signed terms is valid with the permutation correspondence shown. The two products involving the parameter also vanish at zero.",
+          "alternativeCriteria": [
+            "prop-sum",
+            "elim-value",
+            "prod-product",
+            "big-value"
+          ],
+          "minorError": "A single sign slip in a swap, a permutation or the final polynomial costs at most 0.5 points once with correct mathematics visible. Use the learner’s own signed determinant for the subsequent singularity calculation. An explicitly maintained rule that ignores all swap signs is a separate conceptual error.",
+          "minorSlipMaximumDeduction": 0.5
+        },
+        {
+          "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
+          "firstUse": {
+            "549c406b-7dfc-547f-b9d7-1aaae650706c": "Item 2 constructs the complete numerical cofactor inverse, verifies two specific product entries, and then proves the adjugate identity for arbitrary entries of a square invertible matrix.",
+            "7436cd38-d45c-556a-a5f2-232db16f5dc4": "Item 3 takes determinants after replacing two columns of the original system, identifies singular numerator conditions and proves why the appropriate solution coordinate is selected.",
+            "1e83de1e-9574-5e17-8e49-45a9adb7225a": "Item 4 converts the actual edge determinants for a triangle and a three-dimensional parallelepiped to measures, and predicts the effects of shear and scaling."
+          },
+          "omissions": [
+            {
+              "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+              "performance": "Finds individual signs and minors and may check a special row at zero, without assembling any concrete general column expansion or obtaining its root from that expansion.",
+              "withheldSteps": [
+                "cof-value",
+                "cof-backward"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+              "performance": "Offers just the formal numerical-inverse rule or its separate scalar parameter entry with no independently determined numerical inverse entries. Other partial work could receive separate credit.",
+              "withheldSteps": [
+                "inv-inverse"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+              "performance": "Checks both specific product entries but provides no general proof covering all diagonal and off-diagonal positions.",
+              "withheldSteps": [
+                "inv-offdiag"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "inv-offdiag": 0.25
+              }
+            },
+            {
+              "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+              "performance": "Completes only the perturbed inverse entry, its domain and its zero in item 2. Omits the whole numerical inverse, both checked entries and the general identity.",
+              "withheldSteps": [
+                "inv-inverse",
+                "inv-diagonal",
+                "inv-offdiag"
+              ],
+              "ceiling": 13.0,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+              "performance": "Computes the requested coordinate quotients but gives no justification for the determinant replacement rule.",
+              "withheldSteps": [
+                "cramer-reason"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+              "performance": "Gives a general proof and even calculates numerator and denominator for the third replacement, but never uses a ratio for any concrete coordinate or parameter.",
+              "withheldSteps": [
+                "cramer-x3",
+                "cramer-x1",
+                "cramer-backward",
+                "cramer-reason"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true,
+              "partialCredit": {
+                "cramer-reason": 0.75
+              }
+            },
+            {
+              "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+              "performance": "Gives no actual edge-determinant calculation for at least one of the planar or spatial figures. A correct shear or rescaling of an assumed initial volume and an independently determined measure in the other dimension retain their separate credit.",
+              "withheldSteps": [
+                "vol-box"
+              ],
+              "ceiling": 16.75,
+              "requiredToPass": true
+            },
+            {
+              "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+              "performance": "Correctly computes both measures but gives no explanation of the geometric factors.",
+              "withheldSteps": [
+                "vol-box"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false,
+              "partialCredit": {
+                "vol-box": 2.5
+              }
+            },
+            {
+              "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+              "performance": "Omits the second expansion at the numerical parameter, with the original signed expansion correct.",
+              "withheldSteps": [
+                "cof-row"
+              ],
+              "ceiling": 19.75,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+              "performance": "Omits the entire perturbed inverse-entry example.",
+              "withheldSteps": [
+                "inv-entry",
+                "inv-backward"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+              "performance": "Correctly uses and justifies the third-coordinate formula, but omits the first coordinate and the parameter comparing the two.",
+              "withheldSteps": [
+                "cramer-x1",
+                "cramer-backward"
+              ],
+              "ceiling": 19.5,
+              "requiredToPass": false
+            },
+            {
+              "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+              "performance": "Omits the two reverse area heights, shear and scaling, with both numerical measures correctly explained.",
+              "withheldSteps": [
+                "vol-backward",
+                "vol-shear",
+                "vol-stretch"
+              ],
+              "ceiling": 19.25,
+              "requiredToPass": false
+            }
+          ],
+          "validAlternative": "Compute the minors by any correct route and combine the signed contributions along the assigned column. The numerical inverse may be a fully computed cofactor table with an explicit instruction to transpose and divide. General row replacement, or its equivalent transposed column argument, establishes the adjugate identity. Cramer can be justified by multilinearity, the modified identity matrix, or expansion using the adjugate. For measure, choose any vertex and consistently oriented row or column edges; an augmented planar determinant is equivalent.",
+          "alternativeCriteria": [
+            "cof-minors",
+            "cof-value",
+            "inv-inverse",
+            "inv-offdiag",
+            "cramer-reason",
+            "vol-triangle",
+            "vol-box"
+          ],
+          "minorError": "A single arithmetic or sign slip with the correct cofactor positions, orientation and formulas costs at most 0.5 once. Follow through on the learner’s cofactors, parameter fraction, or signed edge determinant. Consistent reversal of an edge order with the matching orientation or absolute value is mathematically exact.",
+          "minorSlipMaximumDeduction": 0.5
+        }
+      ],
+      "contextSha256": "sha256:fcaaea4edcc3b5b199ae5af54c4330171cd80c6afe62b8c0749a08ac1f902019",
+      "readings": {
+        "readerA": {
+          "file": "u9-review-a.md",
+          "sha256": "sha256:7b40b39305dc9128ad58f66f999589f608ab11d027e7ccb0b5db36b071e7df0b"
+        },
+        "readerB": {
+          "file": "u9-review-b.md",
+          "sha256": "sha256:9be2364df74b02dec7a020fa4008f53c35c79b65af983380583c4abac6fae0f1"
+        },
+        "synthesis": {
+          "file": "u9-synthesis.md",
+          "sha256": "sha256:8b6ce12f35e0c1d1b1e8e3edf853445c6a608ec299fabc498dd61865db8cb627"
+        },
+        "visuals": {
+          "file": "u9-visuals.md",
+          "sha256": "sha256:f5c4e67f34e06bf853da18742b800672bda5b879b4835dbaf8648fec82f69eae"
+        },
+        "profiles": {
+          "file": "u9.jsonl",
+          "sha256": "sha256:aaab76a1546e334f42f544a0645a250b654844abd048c881894e16714cc61c6d"
+        }
+      },
+      "feedback": {
+        "provider": "openai-codex",
+        "exchange": {
+          "file": "u9-feedback.json",
+          "sha256": "sha256:24ca8ddfc1dffa03206817086c868da908a5d9fcd99d3b23ace6412839485b16"
+        },
+        "review": {
+          "file": "u9-feedback-review.json",
+          "sha256": "sha256:ad3d7a747c4038f477bbd801a91d72512ecbdcbc9e6df8724844a273b0c28f49"
+        }
+      }
     }
   ]
 }
