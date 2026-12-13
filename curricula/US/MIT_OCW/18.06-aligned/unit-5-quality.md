@@ -2,6 +2,14 @@
 
 > Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.
 
+## Reviewed edition of 13 December 2026
+
+A learner who has derived a complete kernel in U4 can start the rectangular pivot staircase. After working with free coordinates and special solutions, they learn to normalize pivots and clear the entries above them in U5. This route reaches the first paper before any U2 lesson. The second paper additionally draws on attainable right-hand sides from U4 and conceptual invertibility from U2. In U6 the calculation of the left nullspace applies row operations to an augmented identity, after the corresponding U2 Gauss–Jordan preparation. Fresh local coach accounts verified the change of entry. [Learning path and prerequisites](reviews/understanding/u5-review-a.md)
+
+Both papers accept equivalent row operations and parameterizations. Omitting the entire forward derivation of reduced form and its kernel leaves 11.25 of the 15 points. In the second paper, checking one given target while omitting the general consistency condition and its proof leaves 10.75 of the 13 points. A pass can include a partial answer on either paper. Two new bilingual transfer tasks per goal extend the evidence beyond the common exam. [Scoring boundaries](reviews/understanding/u5-synthesis.md) · [Independent second reading](reviews/understanding/u5-review-b.md) · [Sources, figures and accessibility](reviews/understanding/u5-visuals.md)
+
+## Original review
+
 | Question | State on 28 November 2026 |
 |---|---|
 | What is the source? | Lectures 7 and 8 of 18.06 (Spring 2010). The course calendar names session 7 "The nullspace: Solving $A\mathbf{x} = \mathbf{0}$" with the reading 3.2, session 8 "Rectangular $PA = LU$ and $A\mathbf{x} = \mathbf{b}$" and session 9 "Row reduced echelon form", both with the readings 3.3 and 3.4. The [lecture map](lecture-map.md) gives the caption intervals and the links. Every worked example and task uses SkillPilot's own matrices, right-hand sides and sizes. |
@@ -12,7 +20,7 @@
 | Have learners tried it? | Not yet. The adult learner trial on Claude is pending. |
 | Can a learner complete it in coach chat? | Not tested for U5. The platform observations of the [U1 quality card](unit-1-quality.md) apply to the course as a whole. A local connector run with U5 is pending. |
 
-## Scoring trials
+## Scoring trials on the original edition
 
 The step ids of each rubric start with the prefix of the goal they assess, so the weight of a goal is the sum of its steps. Every goal of task 1 carries five points and every goal of task 2 six points.
 
