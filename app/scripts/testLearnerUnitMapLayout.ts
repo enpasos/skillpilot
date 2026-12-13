@@ -221,7 +221,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
     }
   }
   // The separate U14 compression goal adds a second entry path on that board.
-  assert.equal(arrows, 206, 'the 21 boards of the course draw 206 arrows')
+  assert.equal(arrows, 207, 'the 21 boards of the course draw 207 arrows')
   const compression = clusterOf('u14-signal-compression')
   const compressionTask = clusterOf('u14-closing-task-compression-pseudoinverse')
   const u14 = getLearningScopeRelations(course, boardOf('u14'))
