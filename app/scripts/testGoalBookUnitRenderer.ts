@@ -8,11 +8,13 @@ import {
   goalBookPlainText,
   goalBookUnitThirdPartyNotices,
   loadGoalBookUnitVisualizations,
+  paginateGoalBookUnitPage,
   renderGoalBookMarkdown,
   renderGoalBookUnitHtml,
   writeGoalBookUnitPdf,
   type GoalBookUnitRenderOptions,
 } from './goalBookUnitRenderer'
+import { launchGoalBookBrowser } from './goalBookRenderer'
 import { buildGoalBookUnitChaptersModel } from './goalBookModel'
 import { addFormulaMaterialTitles, UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureInput, unitChaptersFixtureModel } from './testGoalBookUnitChaptersModel'
 
@@ -188,14 +190,52 @@ try {
   rmSync(root, { recursive: true, force: true })
 }
 
+// Fix the available height so the heading fits but the first unsplittable reference may not.
+const checkNestedHeadings = async (executablePath: string) => {
+  const browser = await launchGoalBookBrowser({ chromiumExecutablePath: executablePath })
+  try {
+    const page = await browser.newPage()
+    const heading = '<p class="keep-with-next">Covered goals</p>'
+    const list = '<ul><li><a>First goal</a></li><li><a>Second goal</a></li></ul>'
+    const nested = (children: string) => `<section class="split-children">${children}</section>`
+    const flow = (id: string, blocks: string) => `<section class="flow" data-id="${id}" data-flow="goal" data-anchor="${id}">
+      <template class="first-header"></template><template class="running-header"></template><template class="sheet-footer"></template>
+      <div class="flow-blocks">${blocks}</div></section>`
+    await page.setContent(`<style>
+      * { margin: 0; padding: 0; }
+      .sheet-body { height: 100px; overflow: hidden; }
+      .lead { height: 75px; }
+      .keep-with-next { height: 20px; }
+      li { list-style: none; }
+      li a { display: block; height: 25px; }
+    </style>
+    ${flow('whole', '<div class="lead">Before</div>' + nested(heading + list))}
+    ${flow('prefix', nested('<div class="lead">Before</div>' + heading + list))}
+    ${flow('partial', '<div style="height:50px">Before</div>' + nested(heading + list))}`)
+    const layout = await paginateGoalBookUnitPage(page)
+    assert.deepEqual(layout.overflows, [])
+    const sheets = await page.locator('.sheet-body').evaluateAll(elements => elements.map(element =>
+      [...element.querySelectorAll('div, p, a')].map(node => node.textContent)))
+    assert.deepEqual(sheets, [
+      ['Before'], ['Covered goals', 'First goal', 'Second goal'],
+      ['Before'], ['Covered goals', 'First goal', 'Second goal'],
+      ['Before', 'Covered goals', 'First goal'], ['Second goal'],
+    ], 'a nested heading shares a sheet with its first reference, including when a container has already split')
+  } finally {
+    await browser.close()
+  }
+}
+
 // Chromium smoke: the long goal continues onto further pages with its running header.
-const runChromiumSmoke = async (required: boolean) => {
+const runChromiumChecks = async (required: boolean, renderPdf: boolean) => {
   const { chromium } = await import('playwright')
   if (!existsSync(chromium.executablePath())) {
     if (required) throw new Error(`Chromium is not installed at ${chromium.executablePath()}`)
     console.log('Unit goal-book Chromium smoke skipped: no browser')
     return
   }
+  await checkNestedHeadings(chromium.executablePath())
+  if (!renderPdf) return
   const directory = mkdtempSync(join(tmpdir(), 'skillpilot-unit-goal-book-pdf.'))
   try {
     const manifest = await writeGoalBookUnitPdf(model, join(directory, 'book.pdf'), options)
@@ -223,7 +263,6 @@ const runChromiumSmoke = async (required: boolean) => {
     rmSync(directory, { recursive: true, force: true })
   }
 }
-if (process.argv.includes('--chromium') || process.argv.includes('--chromium-if-installed')) {
-  await runChromiumSmoke(process.argv.includes('--chromium'))
-}
+const requireChromium = process.argv.includes('--chromium')
+await runChromiumChecks(requireChromium, requireChromium || process.argv.includes('--chromium-if-installed'))
 console.log('Goal-book unit renderer tests passed (plain outline text, Markdown and TeX, chapter introductions with their final review, assessment block without solution, lecture passages and notice, bound inert figures, the German words of a German edition).')

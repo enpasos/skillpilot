@@ -6,6 +6,10 @@ The 13 December 2026 review covers the German and English editions of the standa
 
 In U7 seven card identities cover seven of the eight goals. The other goal asks learners to test all pairs of generators from two spans and justify extension by bilinearity in the first paper. The four-subspace card now expresses orthogonality using a zero dot product in both languages. The line-projection card also handles an input on the line. An H2 learner who had verified all seven cards kept the seven results and their review schedules after both deck editions and the goal prerequisites changed. [U7 decisions and stored-state check](../understanding/u7-review-a.md)
 
+U8 has a separate card for each of its six goals. The revised cards describe what a least squares solution minimizes, how a line is fitted to measurements, and how Gram–Schmidt removes the component along an already normalized direction. The exercises carry the independent calculations and proofs. A learner with all six old U8 card results and review dates retained all six after the revision. [Current U8 retrieval and history check](../understanding/u8-review-a.md)
+
+The six U9 cards retain their original identities. The pivot card now states how to account for a row scaling, and the geometric card specifies the three edges of a parallelepiped. The H2 replay retained the six verified results and their review dates. The inverse and Cramer card is released after both origins have been learned. [U9 recall and stored progress](../understanding/u9-review-a.md)
+
 ## What changes during learning
 
 | Unit | Newly recalled decision | Where it is needed again |

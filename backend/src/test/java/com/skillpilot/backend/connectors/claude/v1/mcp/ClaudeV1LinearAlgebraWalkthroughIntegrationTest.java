@@ -470,6 +470,54 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16.75;
                 }
             }
+            case "linear-algebra-u8-closing-task-least-squares" -> {
+                if (autoPilot) {
+                    // Gives a projector formula and a candidate first column without computing the components.
+                    missing = Set.of("onp-column");
+                    partialCredits = Map.of("onp-column", 0.5);
+                } else {
+                    // States the residual conditions without checking either on the fitted data.
+                    missing = Set.of("fit-sums");
+                    partialCredits = Map.of("fit-sums", 0.25);
+                }
+                expected = 13.75;
+            }
+            case "linear-algebra-u8-closing-task-gram-schmidt" -> {
+                missing = Set.of("qr-derive", "qr-least");
+                if (autoPilot) {
+                    // Derives the symbolic system but never carries out a triangular step on the data.
+                    partialCredits = Map.of("qr-derive", 0.5);
+                    expected = 11.75;
+                } else {
+                    // Correct factors and scaling, with no least squares derivation or solve.
+                    expected = 11.25;
+                }
+            }
+            case "linear-algebra-u9-closing-task-properties" -> {
+                if (autoPilot) {
+                    // Constructs only one triangular form and has no independent second pivot product to compare.
+                    missing = Set.of("elim-value", "elim-second");
+                    partialCredits = Map.of("elim-value", 0.25);
+                    expected = 16.5;
+                } else {
+                    // Gives the permutations and their signs but never assembles the determinant polynomial or obtains its root.
+                    missing = Set.of("big-value", "big-backward");
+                    partialCredits = Map.of("big-value", 0.5);
+                    expected = 16.25;
+                }
+            }
+            case "linear-algebra-u9-closing-task-cofactors" -> {
+                if (autoPilot) {
+                    // Correct cofactors and both sample checks, but no argument for all entries of the product.
+                    missing = Set.of("inv-offdiag");
+                    partialCredits = Map.of("inv-offdiag", 0.25);
+                    expected = 16.75;
+                } else {
+                    // Only the perturbed inverse entry, its domain and zero are determined.
+                    missing = Set.of("inv-inverse", "inv-diagonal", "inv-offdiag");
+                    expected = 13;
+                }
+            }
             case "linear-algebra-part-1-exam" -> {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
