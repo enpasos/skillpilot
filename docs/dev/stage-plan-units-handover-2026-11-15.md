@@ -1,6 +1,6 @@
 # Stufen als Planeinheiten: Übergabe an die Fachprüfung, 15. November 2026
 
-**Anschluss an die Einheitenplanung vom 11. Dezember 2026.** Die Übergabe beschreibt den Auftrag für die Stufenpläne. Für die Frage, welche Ziele in Mathematik und Physik an einem Stück lernbar sind, führt das [Dossier zum Lernfluss](canonical-math-physics-learning-flow-dossier-2026-12-11.md#module) die Arbeit mit konkreten Gegenproben fort. Die Ergebnisse zu K1–K13 und F1–F7 stehen im [Lieferstand](stage-plan-management-summary.md).
+**Anschluss an die Einheitenplanung vom 11. bis 13. Dezember 2026.** Diese Übergabe hält den historischen Auftrag vom 15. November für die Stufenpläne fest. Seit der Produktentscheidung vom 13. Dezember 2026 werden Lerneinheiten einmal mit Kern und Erweiterungen in der kanonischen Katalog-Obermenge geschnitten und in die 16 Länder projiziert; das [Dossier zum Lernfluss](canonical-math-physics-learning-flow-dossier-2026-12-11.md#module) und die Wochen-Sprints steuern die weitere Arbeit entlang durchgängiger Lernwege bis `M8`. Die bisherigen Ergebnisse zu K1–K13 und F1–F7 stehen im [Lieferstand](stage-plan-management-summary.md).
 
 **Stand: 15. November 2026.** Dieses Dokument übergibt den ersten Schritt der
 Einführung von Einheiten, die Stufen als Planeinheiten, an die Fachprüfung für

@@ -17,7 +17,10 @@ mehr in der Liste der alten Form. Der Golden-Vergleich vorher/nachher
 (`app/scripts/testLinearAlgebraUnitsOnClusters.ts`) zeigt dieselben 21
 Bretter der Lernkarte und beide Ausgaben des Lernzielbuchs mit derselben
 Reihenfolge und demselben Übungsmaterial; nur Schlüssel und Namen der
-Einheiten haben sich geändert. Offen ist S3.
+Einheiten haben sich geändert. Offen ist S3 (seit der Produktentscheidung vom
+13. Dezember 2026: Umstellung der drei Gymnasial-Einheiten auf `learningUnit`
+am kanonischen Katalog-Knoten mit Kern und Erweiterungen, kein Umzug in die
+hessischen Ansichten).
 
 ## 1. Anlass
 
@@ -170,11 +173,13 @@ Kursmodell projiziert, das `viewLearningUnits.ts` heute für Ansichten baut.
   `coverageReviews`. Das Lernmaterial `he-e1-motion-practice.json` bindet
   die Revision der Physik-Einheit für sechs Ansichten, und die
   Planungsfreigabe (`UnitPlanningRelease.java`) prüft ihre Kennung und
-  Revision. Nach der Entscheidung vom 30. November 2026 gehören sie in die
-  hessischen Ansichten. Bis dahin bleibt ein Leser der alten Form, aber nur
-  für genau diese drei Paare aus Landschaft und Einheit; jede andere alte
-  Erklärung lehnt der Validator ab. Vor dem Umzug brauchen sie Regel 4 der
-  Ansichten für die hessischen GK/LK-Paare. Die beiden
+  Revision. Nach der am 13. Dezember 2026 aufgehobenen Zwischenentscheidung vom
+  30. November 2026 sollten sie in die hessischen Ansichten umziehen; seit dem
+  13. Dezember 2026 gilt: Gymnasialeinheiten bleiben als fachliche Obermenge im
+  kanonischen Katalog und wechseln dort in Schritt S3 direkt auf `learningUnit`
+  am Katalog-Knoten (mit Kern und Erweiterungen). Bis dahin bleibt ein Leser
+  der alten Form, aber nur für genau diese drei Paare aus Landschaft und
+  Einheit; jede andere alte Erklärung lehnt der Validator ab. Die beiden
   Mathematik-Einheiten brauchen dafür außerdem einen Einstieg und einen
   verlustfreien Pakettransport.
 - **Veröffentlichte Pakete** bleiben lesbar. Neue Pakete lehnen das neue
@@ -226,10 +231,12 @@ Zwei Fallen nennt das Review ausdrücklich:
        die Kapitelanker wechseln von `unit:u0` zur Knoten-ID);
      - der Kurs-Validator.
    - Sichtbare Änderung: die Namen mit Nummer und der volle Titel von U15.
-3. **S3:** Die drei Gymnasial-Einheiten ziehen in die hessischen Ansichten
-   um, sobald die Bedingungen aus Abschnitt 5 erfüllt sind. Danach bekommt
-   der Product Owner die konkrete Liste zum Entfernen der alten Form; erst
-   nach seiner Zusage wird sie entfernt.
+3. **S3 (aktualisiert am 13. Dezember 2026):** Die drei Gymnasial-Einheiten
+   werden im kanonischen Katalog auf `learningUnit` am Katalog-Knoten (mit Kern
+   und Erweiterungen) umgestellt, statt wie am 1. Dezember vorgesehen in die
+   hessischen Ansichten umzuziehen. Danach bekommt der Product Owner die
+   konkrete Liste zum Entfernen der alten Form; erst nach seiner Zusage wird
+   sie entfernt.
 
 ## 8. Review
 

@@ -142,7 +142,9 @@ Not built: no text of the old chain changed, no goal is retired, and
 packages 2 to 4 are open. See the decision at the top of `AGENTS.md`.
 
 **Quality status outside the maturity ladder (Product Owner, 3 December
-2026).** A curriculum the ladder M0–M7 does not cover is experimental, except
+2026; M8 added 12 December 2026).** A curriculum the ladder M0–M7 (with
+planned M8 for didactically reviewed learning units) does not cover is
+experimental, except
 a course built with units that states `learningUnitCoverage: "complete"`: its
 unit gates make it machine-checked (today Linear Algebra, the only university
 offer the preset of the learning start shows). Compatibility and legacy views
@@ -161,7 +163,13 @@ neither the coach nor the Cockpit does. Card state is one row per learner,
 deck goal and card (`learner_card_state`). See the product decision on card
 memorization at the top of `AGENTS.md`, §7.2 and §13.
 
-**Current execution mandate (15 November 2026):** agents own the resolution
+**Current execution mandate (15 November 2026; steering updated 12–13 December
+2026):** subject and unit work now follows the confirmed weekly sprint goals in
+`scripts/config/progress-dashboard-sprints.json` and the 174 canonical units
+of `docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md`
+toward `M8`, superseding `K1–K13/F1–F7` as the primary work queue while
+keeping all quality, evidence, learner-state and `main`-CI rules below binding.
+Under the 15 November delegation, agents own the resolution
 and implementation of the model, stage-plan and pedagogical findings in
 `docs/dev/stage-plan-units-handover-2026-11-15.md`; the Product Owner reviews
 concrete results. Its earlier owner-approval reservations do not block the
@@ -215,7 +223,9 @@ catalog and their units only when released after review (N1 to N3 of the E.1
 children wait for the E.1 section assessment policy). Since 30 November
 2026 such units are declared in the Hessian view, not in the canonical catalog
 (composition view 1.4; no Hessian view declares one yet, its rule 4 refuses the
-Hessian GK/LK pairs and the Sek I placement of the E.2 force goal). Reference frames
+Hessian GK/LK pairs and the Sek I placement of the E.2 force goal; lifted as
+the target on 13 December 2026 in favour of canonical catalog units with core
+and extensions — decided, not built). Reference frames
 and the velocity vector of the throw belong to E.3, road traffic follows
 friction in E.2. Voluntary E.1 exams are the
 horizontal-throw exam and the own task with two free-fall series; the
@@ -360,12 +370,16 @@ and angle preparations only. Plan blocks with
 several sections keep the outer opening first. See the product decisions of
 26 November at the top of `AGENTS.md`.
 
-**Strategy (Product Owner, 27 November 2026).** Providers: Claude now,
-Claude and ChatGPT mid term, local AI on the learner's own machine long term;
+**Strategy (Product Owner, 27 November 2026; refined 12–13 December 2026).**
+Providers: Claude now,
+Claude and ChatGPT mid term (ChatGPT 1.2.2/1.2.3 actively aligned in December
+2026), local AI on the learner's own machine long term;
 no work on Gemini; the coach's logic belongs in the server, not in a plugin.
-Complexity must go down. Content: Physics and Mathematics first, Hesse first
-and there the upper stage first; then one further Land as a cost probe, then
-all Länder, Chemistry, Biology. The work on Hesse is never paused. Early and
+Complexity must go down. Content: Physics and Mathematics first — since 12–13
+December 2026 cut once as canonical units (`core + extensions`) along coherent
+vertical learning paths (pulling in Sek I foundations and method bridges at
+first use), with Hesse as the reference projection and early cross-Land
+checks before scaling to all Länder, Chemistry, Biology and Economics. Early and
 done properly: MIT 18.06 Linear Algebra, set up anew with units, written in
 English first and since 1 December 2026 one course in two languages the
 Gymnasium way, German first (main fields, `locale: de-DE`, catalog
@@ -457,7 +471,8 @@ work. Decided and not built yet: only the checks of the focus block a pull
 request (target under 15 minutes), the rest runs nightly as a report and may
 lag behind; a quality card per unit with seven questions (source, scope,
 graph, unit, human acceptance, trial with learners, path in chat) replaces
-the maturity ladder in the focus. Until that exists the present gates and
+the maturity ladder in the focus (integrated into the ladder on 12 December
+2026 as planned milestone `M8 · Didaktisch geprüfte Lerneinheiten`). Until that exists the present gates and
 floors apply unchanged. Prefer the smaller solution: each package says what
 it removes, a new concept is tried on a small example with numbers first, at
 most one independent review round. Nothing is deleted and no gate stops
@@ -540,8 +555,11 @@ target on 13 December 2026 (the canonical superset near the top of this
 file); what is built is unchanged. Old package formats
 refuse views with units or extensions for now (the transport question of
 E1b); a lossless successor comes when a package consumer needs it. After the
-pilot Physics E.1 to E.3 the Qualifikationsphase of both subjects comes next
-(Q1 to Q3, then Q4), the lower stage last. G8 gets no unit work of its own.
+pilot Physics E.1 to E.3 the Qualifikationsphase of both subjects originally
+came next (Q1 to Q3, then Q4) and the lower stage last (superseded on 12–13
+December 2026 by vertical learning paths that secure Sek I foundations and
+method bridges at first use and verify canonical projections across multiple
+Länder early). G8 gets no unit work of its own.
 The Hessian focus plan is the level of the linear algebra course in every
 respect; measured that day, the course has 21 declared units, 21 openings and
 36 closing tasks inside its units, while the Hessian views show no declared

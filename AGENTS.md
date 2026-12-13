@@ -1530,12 +1530,16 @@ without an expiry date, so stored foci, plan blocks, issued card checks and
 learner backups stay valid. The form with `programUnits`/`goalPlacements`
 stays readable only for the three Gymnasium catalog units
 (`math-natural-numbers`, `math-dot-product-projection`,
-`physics-constant-acceleration`) until they move into the Hessian views.
+`physics-constant-acceleration`) until step S3 converts them. (On 1 December
+2026 S3 meant moving them into the Hessian views; under the directive of
+13 December 2026 at the top, Gymnasium units stay in the canonical catalog
+and S3 converts them to `learningUnit` declarations on canonical clusters
+with a core and extensions; decided, not built.)
 Cause: the production fault of 1 December 2026, when every unit focus of the
 Linear Algebra course vanished from the tree (fixed by #306). Steps S1
 (readers accept both forms), S2 (the course is converted, with a before and
-after comparison of its 21 boards and both goal-book editions) and S3 (the
-three Gymnasium units move); concept and reader list in
+after comparison of its 21 boards and both goal-book editions) and S3
+(conversion of the three Gymnasium units); concept and reader list in
 `docs/dev/course-units-on-clusters-concept-2026-12-01.md`.
 
 ## Product decisions of 30 November 2026: units of the Hessian course, order of work, goal-scoped W1 receipts
@@ -1572,9 +1576,16 @@ proposed by the agents with the measurement of the Hessian gap that day.
    (the legacy subject ZIP, the standalone package and FWU-OWL already reject
    1.3 extension declarations at their boundaries); a lossless successor of
    the package format is built when a package consumer needs it.
-3. **Order after the pilot (Physics E.1 to E.3):** the Qualifikationsphase of
-   both subjects next (Q1 to Q3, then Q4), the lower stage last.
-4. **G8 gets no unit work of its own;** its views take what shared nodes give.
+3. **Order after the pilot (Physics E.1 to E.3):** originally the
+   Qualifikationsphase of both subjects next (Q1 to Q3, then Q4) and the
+   lower stage last. **Superseded on 12 and 13 December 2026:** work follows
+   coherent vertical learning paths up to the Abitur standard, pulling in
+   lower-stage foundations and Mathematics-to-Physics method bridges at first
+   use and checking canonical core/extension projections across multiple
+   Länder early (decisions at the top and
+   [dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md)).
+4. **G8 gets no unit work of its own;** its views take what shared nodes and
+   the canonical unit projection give.
 5. **The W1 receipts are read goal by goal,** like registry V9 (§2.2). The
    four W1 receipts of the planar vector ladder (catalog and semantic ledger,
    atlas, `CQR-104`, applicability) and their technical successor bound whole
@@ -1800,7 +1811,10 @@ Mathematics and Physics first, working together, Hesse first.
   guarantee, review and trial is given for the focus first. Everything else
   (19 subjects, 15 Länder) is kept and stays visible but gets no new work.
   Chemistry and Biology are next and follow quickly, so every method built
-  for the focus must be repeatable for them at low cost.
+  for the focus must be repeatable for them at low cost. *(Refined on 12 and
+  13 December 2026: canonical units are cut once in the subject superset for
+  all 16 Länder, with Hesse as the reference projection and early cross-Land
+  checks where roles or course scopes differ; see the decisions at the top.)*
 - **CI in two tiers.** Only the checks of the focus block a pull request,
   with a target under 15 minutes; the rest runs nightly and on its own
   changes, as a report. The canonical catalog of a subject is shared by all
@@ -1817,7 +1831,10 @@ Mathematics and Physics first, working together, Hesse first.
   task tried on sample answers (unit); has a human accepted it didactically
   (acceptance); have real learners gone through it (trial); does the path
   through the unit work in chat from start to end (technology). The ladder
-  M0 to M7 is not developed further. Not built yet.
+  M0 to M7 is not developed further. Not built yet. *(Superseded on
+  12 December 2026 by milestone `M8 · Didaktisch geprüfte Lerneinheiten` in
+  [curriculum-quality-and-human-trial.md](docs/concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8),
+  which integrates these unit-quality checks into the maturity ladder.)*
 - **Less to maintain.** Scripts no CI reaches (139 of 304 npm scripts on
   27 November), old evidence in the working tree (33 GB in 192,252 files
   under `quality/`), pinned counts, the size of this file (3,783 lines) and
@@ -1830,7 +1847,10 @@ Mathematics and Physics first, working together, Hesse first.
   cover a specific deletion, and published releases, learner results and
   hash-bound evidence stay protected until he releases them by name.
 - **Providers.** The trial runs with Claude. The ChatGPT and Gemini lanes
-  stay as they are, without new work and without deletion.
+  stay as they are, without new work and without deletion. *(Updated in
+  December 2026: ChatGPT Coach 1.2.2/1.2.3 resumed active alignment and
+  portal preparation; only Gemini remains parked without new work — see the
+  decisions of 1, 8 and 9 December above.)*
 - **Source tracing.** The first conversion of an edition is Hesse, not Lower
   Saxony (this changes the start named on 26 November).
 - **Two hurdles for learners, and three steps.** The providers' age limits
@@ -2110,6 +2130,16 @@ personalization".
   entry into the child for a block with several sections is not wanted.
 
 ## Current execution mandate: stage plans and pedagogical repairs
+
+**Steering update (12 and 13 December 2026).** Subject and unit work now
+follows the confirmed weekly sprint goals in
+`scripts/config/progress-dashboard-sprints.json` and the
+[canonical learning-flow dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md)
+(174 canonical Mathematics and Physics units cut once with core and
+extensions, projected into the Länder and verified along vertical learning
+paths toward `M8`), superseding the earlier `K1–K13/F1–F7` sequence as the
+primary work queue. The quality, evidence, learner-state and `main`-CI rules
+of the 15 November mandate below remain binding.
 
 On **15 November 2026**, the Product Owner delegated the resolution and
 implementation of the model, stage-plan and pedagogical findings recorded in
@@ -3671,7 +3701,10 @@ like the free fall by a learning material of `curricula/unit-learning-materials.
 tasks of E.2 and E.3 are declared in `app/scripts/applyLearningUnitAssessments.mjs`
 and enter the catalog and their units only when released after review. N1 to N3
 of the E.1 children wait for the E.1 section assessment policy. Since the decision of 30 November 2026
-such units are declared in the Hessian view, not in the canonical catalog;
+such units are declared in the Hessian view, not in the canonical catalog
+(lifted as the target on 13 December 2026: units are cut once in the
+canonical catalog with core and extensions, and a Land is a projection of it;
+decided, not built, see the decision at the top);
 composition view 1.4 carries that declaration, and no Hessian view uses it
 yet: its rule 4 refuses the Hessian Grundkurs and Leistungskurs pairs, whose
 stage wrappers differ by the profile token, and the force goal of the fourth
@@ -5395,9 +5428,11 @@ reads strictly, so `levelCompletion` reports such a curriculum as unavailable.
 
 ---
 
-## 6. Mapping curricula into the graph (example: Hessian KC)
+## 6. Mapping curricula into the graph (canonical superset vs. Land projection)
 
-Any curriculum or skill framework can be mapped by following the same blueprint.  
+> **Directive of 13 December 2026 (canonical Gymnasium subjects):** Separate the **subject-ordered canonical catalog** strictly from each **Land's time-ordered projection** (decision at the top). In the canonical catalog under `curricula/DE/Gymnasium/canonical/`, organize goals and learning units (`core + extensions`) by subject progression and coherent learning steps using stable UUIDs — **never** by one Land's school years or semesters (`E`, `Q1–Q4`, `TF_E2`). School years (`5–10`) and semesters (`E`, `Q1–Q4`) belong in the Land's `.view.json` projection (and retained state-scoped sources under `input/<STATE>/`). Read the Hessian example below as how an official Land syllabus is extracted and mapped onto its Land timeline (or into a standalone single-framework graph), not as a semester template for the shared canonical catalog.
+
+Any curriculum or skill framework can be mapped by following a clear source-to-graph discipline.  
 For the Hessian *Kerncurriculum Mathematik gymnasiale Oberstufe* this means:
 
 1. **Process competencies (K1–K6)** – argumentieren, modellieren, Darstellungen verwenden, …
@@ -5521,10 +5556,10 @@ When adding new goals (especially atomic ones), follow these conventions:
      successors, goals of the frozen registry V9 last, because a changed goal
      needs a new strict review of its prerequisites.
 
-2. **IDs reflect structure**
+2. **Stable IDs (UUIDs in canonical catalogs, no semester prefixes)**
 
-   * Pick a convention that mirrors the native curriculum (semester, module, etc.).
-   * Example (Hessen math): `E2_01_...`, `Q3_2_03_BERNOULLI_KETTEN`, cluster IDs starting with `TF_`.
+   * Canonical Gymnasium landscapes and composition views use stable UUIDs for atomic goals and clusters. Do **not** encode a single Land's semester or table number (such as `E2_01_...`, `Q3_2_03_...` or `TF_...`) into canonical goal IDs or canonical unit structure.
+   * Human-readable structural slugs apply only in standalone non-canonical fixtures or legacy archives that explicitly use them.
 
 3. **Keep goals atomic**
 
@@ -5538,12 +5573,8 @@ When adding new goals (especially atomic ones), follow these conventions:
 
 5. **Core vs Extension**
 
-   * Use `core: true` for what every student (GK) must be able to do.
-   * Use `core: false` for:
-
-     * LK-only extensions,
-     * enrichment topics,
-     * deeper applications.
+   * In canonical Gymnasium catalogs (decisions of 5 and 13 December 2026), course scope (`GK` vs. `LK`) is carried by course tags and `release.courseLevel` (with tasks filtered per stored course by `CourseTaskScope`), not by a legacy boolean `core` field.
+   * Every canonical unit is cut into a **core** (with its own closing task requiring only core goals, and cards bound only to core goals) and optional **extensions** (LK-only deepenings or single-Land topics, each with its own task and cards), so leaving an extension out always leaves a complete, assessable unit.
 
 6. **Separate local autonomy from global exam layers**
 
