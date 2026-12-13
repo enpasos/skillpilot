@@ -18,11 +18,11 @@ Im Chat genügt statt einer Zeichnung eine eindeutige Beschreibung von Achsen, E
 
 ## Lösung und Bewertung
 
-A. Zeit in Sekunden waagerecht, Ort in Zentimetern senkrecht. Trage die vier Punkte (2 | 78), (3 | 60), (5 | 28) und (6 | 10) ein. In gleichen Zeitspannen ändert sich der Ort bei gleichförmiger Bewegung immer um denselben gerichteten Betrag. Im Diagramm entspricht das einer Geraden mit konstanter Steigung.
+A. Zeit in Sekunden waagerecht, Ort in Zentimetern senkrecht. Trage die vier Punkte $(2\mid 78)$, $(3\mid 60)$, $(5\mid 28)$ und $(6\mid 10)$ ein. In gleichen Zeitspannen ändert sich der Ort bei gleichförmiger Bewegung immer um denselben gerichteten Betrag. Im Diagramm entspricht das einer Geraden mit konstanter Steigung.
 
 B. Die Gerade durch den ersten und letzten Punkt liefert bei 2, 3, 5 und 6 s die Orte 78, 61, 27 und 10 cm. Die Abweichungen betragen 0, 1, 1 und 0 cm. Damit trifft die Gerade alle vier Messbereiche. Eine gleichförmige Bewegung ist möglich. Die vier Ablesungen schließen zwischenzeitliche Änderungen nicht aus.
 
-Eine andere passende Gerade durch die Punkte (2 | 77) und (6 | 11) liefert 77, 60,5, 27,5 und 11 cm. Auch dieses Modell gilt voll. Bei eigenen Messungen entscheidet die eingereichte Reihe. Sind die Zeiten ungenau, berücksichtige auch die waagerechten Messgrenzen. Um eine gleichförmige Bewegung auszuschließen, muss jede gemeinsame Gerade ausscheiden. Das lässt sich zum Beispiel mit unvereinbaren Steigungsbereichen zweier Abschnitte begründen. Ein einzelnes Punktepaar trägt nur eine Schätzung für diesen Abschnitt.
+Eine andere passende Gerade durch die Punkte $(2\mid 77)$ und $(6\mid 11)$ liefert 77, 60,5, 27,5 und 11 cm. Auch dieses Modell gilt voll. Bei eigenen Messungen entscheidet die eingereichte Reihe. Sind die Zeiten ungenau, berücksichtige auch die waagerechten Messgrenzen. Um eine gleichförmige Bewegung auszuschließen, muss jede gemeinsame Gerade ausscheiden. Das lässt sich zum Beispiel mit unvereinbaren Steigungsbereichen zweier Abschnitte begründen. Ein einzelnes Punktepaar trägt nur eine Schätzung für diesen Abschnitt.
 
 C. Bei gleichförmiger Bewegung ist die gerichtete Geschwindigkeit die konstante Ortsänderung pro Zeiteinheit. Aus den eigenen Messungen ergibt sich die mittlere Geschwindigkeit als Quotient aus der Ortsänderung (zweiter Ort minus erster Ort) und der verstrichenen Zeit. Der Betrag ist der nichtnegative Wert ohne Richtungszeichen. Ein negatives Ergebnis bedeutet Bewegung entgegen der eigenen positiven Richtung. Messwerte und Rechnung an der eingereichten Messung prüfen. Zwei Punkte allein belegen keine konstante Geschwindigkeit. Die vorgegebene Tabelle liefert keinen eigenen Messnachweis.
 
@@ -52,11 +52,11 @@ In chat you may specify the axes, units, points and shape of your graph unambigu
 
 ## Solution and scoring
 
-A. Plot time in seconds horizontally and position in centimetres vertically. Mark (2, 78), (3, 60), (5, 28) and (6, 10). In uniform motion equal time intervals give the same signed change of position. This corresponds to a straight line with constant slope.
+A. Plot time in seconds horizontally and position in centimetres vertically. Mark $(2\mid 78)$, $(3\mid 60)$, $(5\mid 28)$ and $(6\mid 10)$. In uniform motion equal time intervals give the same signed change of position. This corresponds to a straight line with constant slope.
 
 B. The line through the first and last points gives positions of 78, 61, 27 and 10 cm at 2, 3, 5 and 6 s. The absolute discrepancies are 0, 1, 1 and 0 cm. The line therefore meets all four reading intervals. Uniform motion is possible. The four readings cannot rule out changes in between.
 
-Another possible line through (2, 77) and (6, 11) gives positions of 77, 60.5, 27.5 and 11 cm. This model also earns full marks. Assess a learner’s own data on their merits. Include horizontal uncertainty if times are uncertain. To rule out uniform motion, exclude every common straight line. Disjoint ranges of possible slopes for two sections can establish this. A single pair of readings supports only an estimate for that section.
+Another possible line through $(2\mid 77)$ and $(6\mid 11)$ gives positions of 77, 60.5, 27.5 and 11 cm. This model also earns full marks. Assess a learner’s own data on their merits. Include horizontal uncertainty if times are uncertain. To rule out uniform motion, exclude every common straight line. Disjoint ranges of possible slopes for two sections can establish this. A single pair of readings supports only an estimate for that section.
 
 C. For uniform motion, signed velocity is the constant displacement per unit time. For the learner’s own readings, divide the change from the first to the second position by the elapsed time to obtain the average velocity. Its magnitude is the non-negative value without the direction sign. A negative result indicates motion opposite to the chosen positive direction. Check the calculation against the submitted readings. Two points alone cannot establish constant velocity. The supplied table cannot serve as the learner’s own measurement.
 

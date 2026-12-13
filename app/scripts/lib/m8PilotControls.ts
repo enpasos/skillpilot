@@ -21,7 +21,7 @@ const compressionGoal = 'f462f7d5-2221-5de3-a0f2-fd7ad66dcff6'
 // These are pilot-review hashes. They have no effect on a learner's receipt.
 const reviewedMaterials: Record<string, string> = {
   [measurementTask]: 'c003439d399175690007f36f44584e774eff90fc965153d4dbdde9df4ac56021',
-  [sliderTask]: '22685dd80eb6a255912897aae3e1509ac06c2fb52bd1355c69ed03b66baab8db',
+  [sliderTask]: 'a3c5842e3cbb8adba4a6ec2d9bbb3d0d7b817e7c64d757aeae2e0f2976beaa6e',
   [accelerationTask]: 'ee8df70c6cc77906c88ae1132385c545e139f7ac967467eb3f6b7bc873bec097',
   [matrixTask]: '8a761a699800032dae34e811757e576d5f7ff0d2905517443180029f642cee5c',
   [compressionTask]: '81a7a79fa455e4e050a07995b1971f9a8505e2f7b0da04d568b87331777d469e',

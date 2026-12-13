@@ -58,7 +58,7 @@ APPLICATIONS = (
 # Bind the two positive reviews to the exact task, handout and independent
 # evidence. The course tests can regenerate placement receipts, not an approval.
 REVIEWED_APPLICATIONS = {
-    "092df3f3-a556-547b-a9cc-3c50e9bbedc2": "aa5c3fdc37c7325a2f5af3bce80ad2bab39f5bf5912a3a2fb12a467d71f2eab9",
+    "092df3f3-a556-547b-a9cc-3c50e9bbedc2": "f916b2bdbe59f9866ce1fab7b4f31073b9ff085d9f31fe9bc586bda35a2689a5",
     "9cad015d-6dad-5658-bf0e-84529d49dab4": "cdbb8208588a8c0f15d783a35b541ee8eb482c1cd5fbb97e295b113e7200cf8f"
 }
 

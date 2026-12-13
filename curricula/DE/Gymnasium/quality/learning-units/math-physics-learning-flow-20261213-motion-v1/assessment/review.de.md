@@ -6,8 +6,8 @@ Ich habe zuerst die deutschen und englischen Aufgaben und die Zielaussagen geles
 
 | Datei | SHA-256 der geprüften Bytes |
 |---|---|
-| flaechen.json | 17ea15cc0a19e3c367cece83ebe57ea9fd72634ec0a77dd89fef652c07bcb8d5 |
-| momentan.json | ebed3a4632848ce53b791f8c7181e5555d47e7621d70ccd63e69a13db1d73acd |
+| Vorfassung `flaechen.json` | 17ea15cc0a19e3c367cece83ebe57ea9fd72634ec0a77dd89fef652c07bcb8d5 |
+| Vorfassung `momentan.json` | ebed3a4632848ce53b791f8c7181e5555d47e7621d70ccd63e69a13db1d73acd |
 | messung.json | bd6a9aeb52e4001f721a5fe7b845dc349ebc1a1c0b5a48cd9ef81849ee02e1ab |
 | ziele.json | f81eb202fa21c26e18f47dc47b91ad5772adc54d339cfd2011586ef6d04be356 |
 
@@ -76,3 +76,14 @@ Fehlt die konkrete Messgrenze im Zeit-Ort-Diagramm und auch sonst in der Abgabe,
 Die Halbpunktraster wurden zusätzlich vollständig durchgezählt. Bei den Flächen bestehen 35 von 729 Vektoren, beim Tacho 15 von 81 und bei der Messung 462 von 59 049. Keiner enthält einen Nullteil. Die Schwellen betragen 83⅓ %, 75 % und 85 %. Diese Rechnung prüft die Gewichtung. Die Gegenfälle oben prüfen die fachliche Notwendigkeit.
 
 Die Messung verwendet nur Rechteckflächen und beansprucht keine eigene vollständige Abdeckung der Dreiecksflächen aus 1e459a1b. Dafür steht die eigene Schlittenaufgabe. Im bisherigen Katalog trägt cd182a3c dieselbe ID, erfordert direkt ce431132 und nennt nur ce431132 als geprüft. Die neue Messung verlangt direkt 1e459a1b und beansprucht zusätzlich 971beafa. Ein altes Ergebnis von 20/20 stellt keinen Beleg der neuen Leistung dar. Vor Auslieferung braucht der geänderte Anspruch gemäß R5 eine neue Prüfungsidentität oder eine ausdrücklich geprüfte Migration, welche die historische Bedeutung erhält. Die hier geprüfte fachliche Fassung allein erbringt diesen Nachweis nicht.
+
+## Formelsatz vom 13. Dezember 2026
+
+Ein unabhängiges KI-Fachreview hat die neu gesetzten Koordinaten und Rechnungen in beiden Sprachen mit der Fassung `efbe837c12` verglichen und nachgerechnet. Die vier Flächen ergeben zusammen +10 m Ortsänderung und 22 m Strecke. Die Steigungen der Sekante und der Tangente betragen −2 und −4 m/s. Der Tacho zeigt 4 m/s. Aufgabenblatt, Entwurf und Katalog stimmen überein. Die Bewertung und die Ergebnisse der Auslassungsproben bleiben gleich. Für die neu gesetzten Fassungen gelten diese Prüfsummen.
+
+| Datei | SHA-256 |
+|---|---|
+| displacement.md | 38f9a0fa21569214fe7ca101868185209169ed49bc13b263db368969691e8bae |
+| flaechen.json | 5ab5c1bdb8d6d4a09ae4308ad77918446bd881394faccda74e59c4a52ea9df4a |
+| instant.md | c2e039ae9b002d4fd8b267522a2886e3391571187631b1b88aaf885bf6b4f66c |
+| momentan.json | eddfc96880991564ac85d546dedbf8f5de8a9d93b178ba3189adf28342ee55be |

@@ -6,8 +6,8 @@ Unabhängiges KI-Fachreview vom 13. Dezember 2026 für die vier unten aufgeführ
 |---|---|
 | messung.json | 0da6d6289586c1eb0fb16fab9d6e7e6b6c2b6b7a73e2f0a997e6dfa6f58b254f |
 | position-and-velocity.md | 46b068822c5df67912918908280c63db8504d985acb469b511aaa70768abbc84 |
-| gleichfoermig.json | 73d1afe4b286470caaa44c2c105d4eb979dc182d091c4548181a9b7350dec4de |
-| uniform.md | d6f507b142f528eced68a56f24491f261a2abdda63a470ae5b4c01d797e9d491 |
+| Vorfassung `gleichfoermig.json` | 73d1afe4b286470caaa44c2c105d4eb979dc182d091c4548181a9b7350dec4de |
+| Vorfassung `uniform.md` | d6f507b142f528eced68a56f24491f261a2abdda63a470ae5b4c01d797e9d491 |
 
 Ich habe die Aufgaben zunächst unabhängig von den Lösungen gerechnet. Dann habe ich in beiden Sprachen nach zulässigen Lösungen und Gegenbeispielen zum Raster gesucht. Die Markdown-Dateien enthalten in beiden Sprachen die vollständigen Titel, Aufgaben, Lösungen und alle drei Bewertungsanweisungen der entsprechenden JSON-Datei. Alle folgenden Messreihen sind konstruierte Bewertungsfälle. Eine echte Versuchsdurchführung, eine Erprobung mit Lernenden und die automatische Bewertung im Coach bleiben eigene Fragen.
 
@@ -43,3 +43,12 @@ Beide Aufgaben haben drei Teile mit je 4 BE und eine Grenze von 10/12. Gleichwer
 In der ersten Fassung von 74cc92a7 mit SHA-256 `c509202c85c44c13c680711b23cbba9009bbf2c8c8a11b5d438b11e64fa0a0dd` konnten die gelieferten vier Messwerte 12/12 ermöglichen. In der geprüften Fassung müssen zwei eigene Ablesungen vorliegen und ausgewertet werden. Das vorhandene eigene Protokoll kann dafür erneut dienen. Wer es nicht mehr hat, kann zwei neue Werte erheben, ohne die Messaufgabe zu wiederholen.
 
 Bei jeweils tragfähiger Idee bleibt eine falsche Einheit oder ein einmaliger Übertragungsfehler bei mindestens 11,5/12 ohne Folgeabzug. Je eine fehlende Detailangabe pro Teil kostet insgesamt 1,5 BE und lässt 10,5/12. Vier unabhängige kleine Fehler mit jeweils 0,5 BE Abzug lassen genau 10/12. Wer trotz korrekter Rechnung am negativen Betrag einer Geschwindigkeit festhält, zeigt eine inhaltliche Fehlvorstellung.
+
+## Formelsatz vom 13. Dezember 2026
+
+Ein unabhängiges KI-Fachreview hat die neu gesetzten Koordinaten und Rechnungen in beiden Sprachen mit der Fassung `efbe837c12` verglichen und nachgerechnet. Die Geraden mit −17 und −16,5 cm/s treffen jeweils alle vier Messbereiche. Teil C verlangt weiterhin eigene Messdaten. Aufgabenblatt, Entwurf und Katalog stimmen überein. Die Bewertung und die Ergebnisse der Auslassungsproben bleiben gleich. Für die neu gesetzten Fassungen gelten diese Prüfsummen.
+
+| Datei | SHA-256 |
+|---|---|
+| uniform.md | c0eaa9c3815244a611b61acaa0d8fc7cedd54ce7843f5bdfea5d0e865d9bfe76 |
+| gleichfoermig.json | f4dc0f932c291023a6941a0d127ecb65c78d261468236ad07fa5e39b61b8b86c |
