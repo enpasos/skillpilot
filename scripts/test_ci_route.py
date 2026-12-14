@@ -14,6 +14,14 @@ VIEWS = "curricula/DE/Gymnasium/composition-views/"
 
 
 class RoutingTests(unittest.TestCase):
+    def test_whitepaper_image_alone_runs_the_inventory_check(self):
+        for name in ("architecture.de.png", "architecture.en.JPG", "figure.jpeg", "map.webp"):
+            jobs = ci_route.select([f"docs/whitepaper/{name}"])
+            self.assertIn("frontend-ci", jobs)
+            self.assertIn("legacy-ci", jobs)
+        self.assertNotIn("frontend-ci", ci_route.select(["docs/whitepaper/whitepaper.en.md"]))
+        self.assertIn("openai-mcp-app-ci", ci_route.select(["docs/whitepaper/openai.png"]))
+
     def test_hessian_subjects_and_linear_algebra(self):
         for subject in ("physik", "mathematik"):
             for profile in ("gk", "lk", "gk-g8", "gk-g9", "lk-g8", "lk-g9", "seki-g8", "seki-g9", "sekii-gk", "sekii-lk"):

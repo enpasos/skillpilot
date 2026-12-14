@@ -42,7 +42,14 @@ AWARD_CONSUMERS = {
 PROTECTED_DOCS = ("docs/qa-ci/status/", "docs/concept/skill-graph/examples/")
 
 
+def whitepaper_raster(path):
+    file = PurePosixPath(path)
+    return file.parent == PurePosixPath("docs/whitepaper") and file.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+
+
 def legacy_ci(path):
+    if whitepaper_raster(path):
+        return True
     if path.startswith(PROTECTED_DOCS) or path in {"docs/legal/ai-transparency-inventory.json", "docs/dev/assessment-gated-completion-implementation-plan.md"}:
         return True
     return path not in {"README.md", "AGENTS.md"} and not path.startswith(("docs/", "tmp/", "sandbox/"))
@@ -84,10 +91,10 @@ def jobs_for(path):
         return {"claude-connector-v1-ci"}
     if path.startswith(("app/scripts/config/goal-books/", "app/scripts/config/goal-book")):
         return BOOK | FRONTEND
-    if path.startswith(("app/src/", "app/public/")):
-        return FRONTEND
     if path.startswith("docs/") and any(k in lower for k in ("openai", "custom-gpt", "gemini", "claude")):
         return ALL
+    if path.startswith(("app/src/", "app/public/")) or whitepaper_raster(path):
+        return FRONTEND
     if not legacy_ci(path):
         return set()
     # CI definitions, shared tools, lockfiles and unrecognized inputs can span lanes.

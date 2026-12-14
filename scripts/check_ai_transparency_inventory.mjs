@@ -329,15 +329,16 @@ if (whitepaperSourceFiles.length > 0) {
     ),
     whitepaperInventory.sourceDigestSha256,
   )
-  expectEqual(
-    'whitepaperRasterFigures.runtimeDigestSha256',
-    aggregateDigest(
-      whitepaperRuntimeFiles.map(
-        (fileName) => `${whitepaperInventory.runtimeDir}/${fileName}`,
-      ),
-    ),
-    whitepaperInventory.runtimeDigestSha256,
-  )
+  // deploy_whitepaper.py copies these files verbatim. Only the originals are
+  // reviewed. A separately pinned public copy could pass CI and fail on deploy.
+  for (const name of whitepaperSourceFiles) {
+    if (!whitepaperRuntimeFiles.includes(name)) continue // Reported by the file lists above.
+    const source = `${whitepaperInventory.sourceDir}/${name}`
+    const published = `${whitepaperInventory.runtimeDir}/${name}`
+    if (!fs.readFileSync(repoPath(source)).equals(fs.readFileSync(repoPath(published)))) {
+      failures.push(`${published} differs from ${source}. Run python3 scripts/deploy_whitepaper.py to refresh the web copies.`)
+    }
+  }
 }
 
 for (const audio of inventory.artifactClasses.podcastAudio.files) {

@@ -75,6 +75,12 @@ try {
   const narrativePath = 'docs/comic/fixed.png'
   const narrativeBytes = 'unchanged non-Layer-A illustration'
   write(narrativePath, narrativeBytes)
+  const figure = 'architecture.de.png'
+  const original = `docs/whitepaper/${figure}`
+  const published = `app/public/whitepaper/${figure}`
+  const figureBytes = 'reviewed diagram'
+  write(original, figureBytes)
+  write(published, figureBytes)
   const inventory = {
     schemaVersion: 1,
     snapshot: { asOf: 'fixed-date', sourceRevision: 'fixed-revision', policy: 'Intentional update only' },
@@ -97,12 +103,31 @@ try {
         sourceDigestSha256: sha(`${narrativePath}\0${sha(narrativeBytes)}\n`),
         runtimeFiles: [], runtimeDigestSha256: sha(''),
       }] },
-      whitepaperRasterFigures: { sourceDir: 'docs/whitepaper', runtimeDir: 'app/public/whitepaper', sourceFiles: [] },
+      whitepaperRasterFigures: {
+        sourceDir: 'docs/whitepaper', runtimeDir: 'app/public/whitepaper', sourceFiles: [figure],
+        sourceDigestSha256: sha(`${original}\0${sha(figureBytes)}\n`),
+      },
       podcastAudio: { provenanceStatus: 'Unchanged audio claim', files: [] },
       providerHostedCoach: { currentProductionReference: 'Frozen provider contract value' },
     },
   }
   json(inventoryPath, inventory)
+  assertPass(check())
+
+  // Deployment copies the reviewed source verbatim. A stale public copy must fail
+  // before deployment, even if an old inventory independently pinned those bytes.
+  write(published, 'previous diagram')
+  const staleCopy = structuredClone(inventory)
+  staleCopy.artifactClasses.whitepaperRasterFigures.runtimeDigestSha256 =
+    sha(`${published}\0${sha('previous diagram')}\n`)
+  json(inventoryPath, staleCopy)
+  assertBlocked(check(), published)
+  assertBlocked(check('--emit-layer-a-patch'), published)
+  json(inventoryPath, inventory)
+  write(original, 'previous diagram')
+  assertBlocked(check(), 'whitepaperRasterFigures.sourceDigestSha256')
+  write(original, figureBytes)
+  write(published, figureBytes)
   assertPass(check())
 
   // Same active link count, but JPG -> PNG, provider and marker changes: the
