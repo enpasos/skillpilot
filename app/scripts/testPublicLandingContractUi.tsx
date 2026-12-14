@@ -156,7 +156,7 @@ const routeActions = (language: Language) => ([
   ['skillpilot-overview-format-video', `/presentation/${language}`],
   ['skillpilot-overview-format-whitepaper', `/whitepaper/${language}#whitepaper`],
   ['public-landing-action-goal-book', '/lernzielbuch'],
-  ['public-landing-action-comics', '/comics'],
+  ['public-landing-action-comics', language === 'de' ? '/comics/de' : '/comics'],
   ['public-landing-action-curriculum-champions', '/curricula'],
 ] as const)
 

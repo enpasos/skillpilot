@@ -1,3 +1,9 @@
+"""Deploy the idea comics into the web application's public folder.
+
+The comic sets are read from their manifests (`comic_sets.py`). `--extract-pdf` is the separate
+developer step that takes the lossless image out of a downloaded comic PDF.
+"""
+
 import argparse
 import hashlib
 import re
@@ -6,10 +12,11 @@ import struct
 import zlib
 from pathlib import Path
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent
-SOURCE_DIR = PROJECT_ROOT / "curricula" / "US" / "MIT_OCW" / "18.06-aligned" / "comics" / "u1"
-DEST_DIR = PROJECT_ROOT / "app" / "public" / "comics" / "linear-algebra" / "u1"
+from comic_sets import load_comic_sets
+from generate_comic_oer_pdfs import generate_all_oer_pdfs
+from generate_comic_pages import generate_all_pages
+
+WEB_IMAGE_SUFFIXES = (".webp", ".jpg")
 
 
 def _png_chunk(tag: bytes, data: bytes) -> bytes:
@@ -53,29 +60,39 @@ def extract_lossless_2k_png(pdf_path: Path, out_png: Path) -> str:
     return digest
 
 
-def deploy_comics() -> None:
-    if not SOURCE_DIR.exists():
-        print(f"No comic source directory at {SOURCE_DIR}; skipping.")
-        return
-
-    DEST_DIR.mkdir(parents=True, exist_ok=True)
-    source_pngs = sorted(p for p in SOURCE_DIR.glob("*.png") if p.is_file() and ":Zone.Identifier" not in p.name)
-    expected_names = {p.name for p in source_pngs}
-
+def _mirror(sources: list[Path], dest_dir: Path, patterns: tuple[str, ...]) -> int:
+    """Copy `sources` into `dest_dir` and remove what matches `patterns` there and is no source any more."""
+    expected = {src.name for src in sources}
     removed = 0
-    for existing in DEST_DIR.glob("*.png"):
-        if existing.name not in expected_names:
-            existing.unlink()
-            removed += 1
+    for pattern in patterns:
+        for existing in dest_dir.glob(pattern):
+            if existing.name not in expected:
+                existing.unlink()
+                removed += 1
+    for src in sources:
+        shutil.copy2(src, dest_dir / src.name)
+    return removed
 
-    for src in source_pngs:
-        shutil.copy2(src, DEST_DIR / src.name)
 
-    print(f"Deployed {len(source_pngs)} U1 comic PNG(s) to {DEST_DIR} ({removed} stale removed).")
-
-    from generate_comic_oer_pdfs import generate_all_u1_oer_pdfs
-
-    generate_all_u1_oer_pdfs(DEST_DIR)
+def deploy_comics() -> None:
+    """Put every comic set into `app/public/comics`: originals, web images, sheets, pages, sitemap."""
+    for comic_set in load_comic_sets():
+        dest_dir = comic_set.public_dir
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        originals = sorted(
+            p for p in comic_set.source_dir.glob("*.png") if p.is_file() and ":Zone.Identifier" not in p.name
+        )
+        web_images = sorted(
+            p for p in (comic_set.source_dir / "web").iterdir() if p.suffix in WEB_IMAGE_SUFFIXES
+        )
+        removed = _mirror(originals, dest_dir, ("*.png",))
+        removed += _mirror(web_images, dest_dir, tuple(f"*{suffix}" for suffix in WEB_IMAGE_SUFFIXES))
+        print(
+            f"Deployed {len(originals)} comic original(s) and {len(web_images)} web image(s) "
+            f"to {dest_dir} ({removed} stale removed)."
+        )
+    generate_all_oer_pdfs()
+    generate_all_pages()
 
 
 def main() -> None:

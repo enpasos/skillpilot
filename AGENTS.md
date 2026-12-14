@@ -49,6 +49,56 @@ outdated). The proposed canonical cut is the one of the
 85 Physics and 89 Mathematics units. Open: how the sections of the existing
 Land views map onto these units.
 
+## Product decision of 14 December 2026: idea comics lead teachers to SkillPilot
+
+An idea comic shows the one idea a learning goal turns on, as a conversation
+between Mia and Pilot. Each comic is published as a static page and a
+printable sheet (PDF, CC BY 4.0). Teachers find them through search engines,
+directories of open educational resources and AI assistants and use them
+without an account. The Product Owner decided on 14 December 2026 what
+matters: **the sheets lead to SkillPilot and make that step attractive.**
+Distribution is thought worldwide, with English where a visitor's language is
+unknown. A course keeps its vocabulary (Linear Algebra keeps the wording of
+the lecture it is aligned with). The age limits of the AI services do not
+hold this work back.
+
+Rules for every agent that adds or changes comics:
+
+- **One manifest per unit.** `oer-handouts.json` beside the comic images is
+  the only source of pages, sheets, sitemap, catalog and the application's
+  index; `scripts/config/comic-sets.json` lists the manifests. A further unit,
+  course or language is a manifest entry. Never write a comic page by hand and
+  never add a comic to application code.
+- **Addresses scale and stay.** `/comics/<course>/<unit>/<comic>`; the first
+  language of a course has the bare address and every other language appends
+  its two-letter code; no course, unit or comic has a two-letter name; a
+  published address never changes.
+- **The page stays small.** Title, one sentence, the sheet, the comic, Pilot's
+  question with its answer, the way on. What machines need goes into the head
+  (JSON-LD `LearningResource`, `hreflang`, licence, Open Graph) and into the
+  files (XMP), not onto the page.
+- **The sheet pulls.** Page 1 is the comic and the invitation with the QR code
+  that resolves Pilot's closing question; page 2 holds the notes for teachers.
+  All content lies inside the area A4 and US Letter share.
+- **Originals stay as reviewed.** Published images are derived by hand with
+  `scripts/derive_comic_web_images.py` (needs Pillow) and show the frame
+  signature `skillpilot.com` where the original carries the mark of the image
+  service; the visible disclosure still names that service. A comic is made
+  only from SkillPilot's own teaching texts.
+- **A claim needs its source.** A curriculum alignment enters a manifest or
+  the structured data only after it was checked against the official text.
+
+`python3 scripts/deploy_comics.py` generates everything as part of each
+application build, `python3 scripts/preview_comic_site.py` shows the result
+locally and `npm --prefix app run test:comic-site` checks it. The pages are
+static files the backend delivers complete (`ComicPagesController`); the
+application has no route for them and links with plain anchors. Open:
+embedding in other sites, counting the visitors who come from a sheet, a
+start page that greets them, and the review of the AI-written teacher notes
+of the first unit by a person. Entries in directories and communities are the
+Product Owner's steps. See
+[the concept](docs/concept/idea-comics.md).
+
 ## Product decision of 12 December 2026: curriculum scope, timing and a coherent learning path
 
 This is a **general directive for every subject and course**. The official

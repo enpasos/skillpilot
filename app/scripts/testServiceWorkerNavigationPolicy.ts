@@ -39,6 +39,13 @@ const networkOnlyNavigations = [
   '/whitepaper',
   '/whitepaper/de',
   '/whitepaper/en',
+  '/comics',
+  '/comics/de',
+  '/comics?via=qr',
+  '/comics/linear-algebra/u1',
+  '/comics/linear-algebra/u1/row-picture',
+  '/comics/linear-algebra/u1/row-picture/en?via=qr',
+  '/comics/linear-algebra/u1/no-such-comic',
   '/privacy',
   '/privacy?lang=en',
   '/privacy/',
@@ -64,6 +71,7 @@ const applicationNavigations = [
   '/plugins',
   '/plugins/gemini',
   '/privacy/archive',
+  '/comicsandmore',
 ]
 
 for (const urlPath of applicationNavigations) {
@@ -106,7 +114,7 @@ assert.ok(
 )
 assert.ok(
   serviceWorkerPrecacheGlobIgnores.includes('comics/**'),
-  '2K learning-comic PNG assets must stay outside the application-shell precache',
+  'comic pages, images and printable sheets must stay outside the application-shell precache',
 )
 
 assert.ok(serviceWorkerPrecacheGlobIgnores.includes('assets/LearnerGoalNavigationMap-*.{js,css}'),

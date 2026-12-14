@@ -182,6 +182,9 @@ run_application_frontend_ci() {
   echo "--> Testing Root Route Policy"
   npm run test:root-route-policy
 
+  echo "--> Testing the Idea Comics as They Are Published"
+  npm run test:comic-site
+
   echo "--> Testing Service-Worker Navigation Policy"
   npm run test:service-worker-navigation-policy
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BookOpen, Link as LinkIcon, SlidersHorizontal } from 'lucide-react'
-import { isFirstPartyLinearAlgebraComicUrl } from '../data/linearAlgebraComics'
+import { isFirstPartyComicUrl } from '../utils/comicLinks'
 import { getGoalAdditionalMaterials, type MaterialLanguage, type ResolvedMaterial } from '../utils/contentMaterialsApi'
 
 interface Props {
@@ -25,7 +25,7 @@ const ScopedGoalAdditionalMaterials = ({ skillpilotId, goalId, language }: Props
     return () => controller.abort()
   }, [skillpilotId, goalId, language])
   const visibleMaterials = materials.filter(
-    (item) => import.meta.env.MODE === 'package-consumer' || !isFirstPartyLinearAlgebraComicUrl(item.url),
+    (item) => import.meta.env.MODE === 'package-consumer' || !isFirstPartyComicUrl(item.url),
   )
   if (!visibleMaterials.length) return null
 
