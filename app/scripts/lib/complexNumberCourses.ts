@@ -82,6 +82,12 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
   assert(!prior(extension).includes('4f64f771-20ba-581a-86ba-bcdb1759e4d2'))
   const covered = goal(core).examData!.coveredGoalIds!
   assert.deepEqual(new Set([...covered, matrix]), new Set(goal(previous).examData!.coveredGoalIds))
+  // A canonicalSubtree entry can lose a task or lesson without a change to the view
+  // or its prerequisites. Include the sections that place this unit in the catalog.
+  const placements = new Set([core, extension, previous, deck, matrix, ...covered])
+  for (const section of math.goals) {
+    if (section.contains?.some(id => placements.has(id))) goals[section.id] = sha(JSON.stringify(section))
+  }
   const practice = gym + '/materials/mathematik/complex-multiplication.json'
   input(practice)
   const exercises = shared.filter(item => item.landscapeId === math.landscapeId && item.goalId === matrix)

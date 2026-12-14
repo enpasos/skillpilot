@@ -8,13 +8,13 @@ Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [f
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
-## 14. Dezember 2026, 15:57 MEZ – Was schafft der Grundkurs ohne Matrizen?
+## 14. Dezember 2026, 16:01 MEZ – Was schafft der Grundkurs ohne Matrizen?
 
 Bisher fiel in 14 Grundkursansichten die ganze Abschlussaufgabe zu komplexen Zahlen weg, weil ein Teil nur zum Leistungskurs gehört. Jetzt prüfen wir in beiden Kursen dieselben [vier Leistungen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/complex_credit.md). Wer eine davon auslässt, erreicht höchstens 12 der nötigen 13 Punkte. Im Leistungskurs kommt der eigene Nachweis hinzu, welche Matrizen eine komplexe Multiplikation beschreiben.
 
 Wie erkennt man eine passende Matrix? Das [unabhängige KI-Fachreview](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-complex-v1/review.de.md) prüft auch alternative Lösungen. Bleiben die Pläne beim Kurswechsel lesbar? Die automatisierte [Kursprüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-complex-v1/README.md) umfasst 42 Ansichten mit komplexen Zahlen. Die 126 gespeicherten Testpläne bleiben lesbar. Die Erprobung mit Lernenden und der Vergleich mit Abiturleistungen stehen aus.
 
-**Lieferstand.** Im [PR zu komplexen Zahlen](https://github.com/enpasos/skillpilot/pulls?q=is%3Apr+head%3Afix%2Fkomplexe-zahlen-kern-und-matrix) ändert sich in 84 von 350 Kurskombinationen das Prüfungsangebot. Die 753 Rückwärtspfeile bleiben erhalten. Keine neuen formalen Abnahmen für K1–K13 oder F1–F7 und keine neu aktivierten realen Pläne. Als Nächstes prüfen wir, wo Lernende vor der ersten Bewegungsaufgabe selbst eine Fahrt messen.
+**Lieferstand.** Im [PR #514](https://github.com/enpasos/skillpilot/pull/514) ändert sich in 84 von 350 Kurskombinationen das Prüfungsangebot. Die 753 Rückwärtspfeile bleiben erhalten. Keine neuen formalen Abnahmen für K1–K13 oder F1–F7 und keine neu aktivierten realen Pläne. Als Nächstes prüfen wir, wo Lernende vor der ersten Bewegungsaufgabe selbst eine Fahrt messen.
 
 ## 14. Dezember 2026, 13:43 MEZ – Wann ist die Zisterne am vollsten?
 

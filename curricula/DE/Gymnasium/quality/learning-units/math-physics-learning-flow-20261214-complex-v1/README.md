@@ -45,4 +45,4 @@ npm --prefix app run test:math-checkpoint-exams
 npm --prefix app run check:math-duration-composition-views
 ```
 
-Der [Kursbeleg](../applications/complex_credit.actual.json) bindet beide Prüfungen, ihre Voraussetzungen, Übung, Karten und 28 Einzelansichten. Der [K4-Vergleich](k4-current-offer.successor.actual.json) ändert nur den Bezug zum Mathematikkatalog. Die Bewertung der Physikangebote bleibt gleich.
+Der [Kursbeleg](../applications/complex_credit.actual.json) bindet beide Prüfungen, ihre Voraussetzungen, Übung, Karten und 28 Einzelansichten. Neun Kurspaare übernehmen die Prüfungen über den Abschnitt „Übungen Q4“. Die [Gegenprobe](../../../../../../scripts/test_progress_sprint_evidence.py) entfernt jede Prüfung einzeln aus diesem Abschnitt. Selbst bei unveränderten Aufgabentexten und Kursdateien verliert der gemeinsame Beleg dann seine Gültigkeit. Der [K4-Vergleich](k4-current-offer.successor.actual.json) ändert nur den Bezug zum Mathematikkatalog. Die Bewertung der Physikangebote bleibt gleich.

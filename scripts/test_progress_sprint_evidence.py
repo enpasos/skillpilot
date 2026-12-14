@@ -2,6 +2,7 @@
 """A complete application is not evidence that a learner can reach it."""
 import hashlib
 import json
+from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -10,6 +11,30 @@ from progress_sprint_evidence import (CATALOG, GYM, REVIEWS, ROUTES, UNITS,
 
 
 class SprintEvidenceTest(TestCase):
+    def test_complex_credit_requires_the_assessments_in_the_reviewed_subtree(self):
+        root = Path(__file__).resolve().parents[1]
+        path = CATALOG + "MATHEMATIK.de.json"
+        catalog = json.loads((root / path).read_bytes())
+        _, route, subject, core, _, profiles = next(row for row in ROUTES if row[1] == "complex_credit")
+        exercises = next(g for g in catalog["goals"] if g["id"] == "57f07e66-800c-5f7e-99ab-11dd6e520eb1")
+
+        def read(name):
+            if name == path:
+                return json.dumps(catalog)
+            return (root / name).read_bytes()
+
+        def matches_review():
+            return [ok for _, ok, _ in application_cases(read, subject, core, route=route, profiles=profiles)]
+
+        self.assertEqual(matches_review(), [True, True])
+        # These courses import the Q4 exercises via canonicalSubtree. Both task texts
+        # and all authored view files stay unchanged when a task leaves its parent.
+        for task in (core, "29a3514b-f2fa-577f-8888-f0bd6f408194"):
+            with self.subTest(task=task), patch.dict(exercises):
+                self.assertIn(task, exercises["contains"])
+                exercises["contains"] = [i for i in exercises["contains"] if i != task]
+                self.assertEqual(matches_review(), [False, False])
+
     def test_routes_need_a_separate_review_of_the_actual_course_profiles(self):
         for _, name, subject, task_id, _, profiles in ROUTES:
             with self.subTest(route=name):
