@@ -322,20 +322,30 @@ class SrsCardRulesTest {
                     .cards(true);
             assertThat(cards).hasSize(105);
             var all = cards.stream().flatMap(c -> c.understandingGoalIds().stream()).collect(java.util.stream.Collectors.toSet());
-            var sn = Set.of("de-sn-gym-seki-physics");
-            var offer = SrsCardScope.forDeck(deck, sn, () -> all);
-            var first = new SrsCardRelease(all, Set.of(measurement)).within(offer);
-            assertThat(first.countedCards(cards)).extracting(SrsCard::id).containsExactlyInAnyOrderElementsOf(expected.keySet());
-            for (var card : first.countedCards(cards)) {
-                assertThat(card.understandingGoalIds()).containsExactly(expected.get(card.id()));
+            for (String state : List.of("sn", "st")) {
+                var view = Set.of("de-" + state + "-gym-seki-physics");
+                var offer = SrsCardScope.forDeck(deck, view, () -> all);
+                var locked = new SrsCardRelease(all, Set.of()).within(offer);
+                assertThat(cards.stream().filter(locked::isReleased)).isEmpty();
+                var first = new SrsCardRelease(all, Set.of(measurement)).within(offer);
+                assertThat(first.countedCards(cards)).extracting(SrsCard::id).containsExactlyInAnyOrderElementsOf(expected.keySet());
+                for (var card : first.countedCards(cards)) {
+                    assertThat(card.understandingGoalIds()).containsExactly(expected.get(card.id()));
+                }
+                assertThat(cards.stream().filter(first::isReleased)).extracting(SrsCard::id).containsExactly(graph);
+                var speed = new SrsCardRelease(all, Set.of(measurement, uniform)).within(offer);
+                assertThat(cards.stream().filter(speed::isReleased)).extracting(SrsCard::id)
+                        .containsExactlyInAnyOrder(graph, "physics_e_cov_008");
+                var complete = new SrsCardRelease(all, Set.of(measurement, uniform, area)).within(offer);
+                assertThat(cards.stream().filter(complete::isReleased)).extracting(SrsCard::id)
+                        .containsExactlyInAnyOrderElementsOf(expected.keySet());
+                assertThat(new SrsCardRelease(all, all).within(SrsCardScope.forDeck(deck, view, () -> all, Set.of(area)))
+                        .countedCards(cards)).extracting(SrsCard::id).containsExactlyInAnyOrder(graph, "physics_e_cov_008");
+                assertThat(SrsCardRelease.all().within(SrsCardScope.forDeck(deck, view, Set::of)).countedCards(cards)).isEmpty();
             }
-            assertThat(cards.stream().filter(first::isReleased)).extracting(SrsCard::id).containsExactly(graph);
-            assertThat(new SrsCardRelease(all, all).within(SrsCardScope.forDeck(deck, sn, () -> all, Set.of(area)))
-                    .countedCards(cards)).extracting(SrsCard::id).containsExactlyInAnyOrder(graph, "physics_e_cov_008");
-            assertThat(SrsCardRelease.all().within(SrsCardScope.forDeck(deck, sn, Set::of)).countedCards(cards)).isEmpty();
             assertThat(SrsCardRelease.all().within(SrsCardScope.forDeck(deck, Set.of("de-sl-gym-seki-physics"), () -> all))
                     .countedCards(cards)).extracting(SrsCard::id).containsExactly(graph);
-            for (String state : List.of("sl", "sn")) {
+            for (String state : List.of("sl", "sn", "st")) {
                 String view = "de-" + state + "-gym-physics-";
                 for (String id : List.of(view + "gk", view + "lk", "merged:" + view + "lk+" + view + "gk")) {
                     assertThat(SrsCardRelease.all().within(SrsCardScope.forDeck(deck, Set.of(id), () -> all))

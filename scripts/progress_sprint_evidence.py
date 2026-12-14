@@ -62,6 +62,12 @@ APPLICATIONS = (
 ROUTES = (
     ("2.1", "early_motion", "physik", "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
      "Frühe Bewegungsmessung", (("Sachsen · Klasse 6", "de-sn-seki"), ("Saarland · Klasse 7", "de-sl-seki"))),
+    ("2.1", "motion_st", "physik", "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+     "Bewegungsmessung und Vorhersage in Sachsen-Anhalt",
+     (("Sek I", "de-st-seki"), ("Gesamtkurs · GK", "de-st-gk"), ("Gesamtkurs · LK", "de-st-lk"))),
+    ("2.2", "axes_st", "mathematik", "f4fda40d-dca5-510b-bd6d-f7874b3d7b9b",
+     "Achsen und Funktionswerte vor der Anwendung in Sachsen-Anhalt",
+     (("Sek I", "de-st-seki"), ("Gesamtkurs · GK", "de-st-gk"), ("Gesamtkurs · LK", "de-st-lk"))),
     ("2.2", "cistern_chat", "mathematik", "9cad015d-6dad-5658-bf0e-84529d49dab4",
      "Zisterne im Coach-Chat", (("Grundkurs", "de-by-sekii-gk"), ("Leistungskurs", "de-by-sekii-lk"))),
     ("2.2", "balance_credit", "mathematik", "9cad015d-6dad-5658-bf0e-84529d49dab4",

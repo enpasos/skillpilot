@@ -126,7 +126,7 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
   course: SkillLandscape, recordedCatalogs: readonly string[]): boolean {
   if (name !== 'service/srs/SrsCardScope.java' || course.landscapeId !== '3bdc6a37-9468-50ab-aee4-0a6180db477b'
     || recorded !== 'sha256:c5057da09613c790e981ff1ff8932d0ec9fb446b7d285ec4d2f12d743f32c44c'
-    || sha(source) !== 'sha256:ad001e6e12839415aa83f16ae6af787ef1aa09ed305e0c3de19567fdaf1802e8') return false
+    || sha(source) !== 'sha256:f8bf3180c66b6f4a46d99f2e306275da362af19d00ac607ed01b6e104d3b63f6') return false
   // Historical catalogs at 9f3e30ba and 1e4a4b6d. Current content still has to pass every per-unit check.
   if (!recordedCatalogs.length || !recordedCatalogs.every(id =>
     id === firstAlgebraCatalog || id === currentAlgebraCatalog)) return false
@@ -135,9 +135,10 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
     || domain(course.goals.filter(g => g.semanticKind === 'memory')) !==
       'sha256:e81f125738b0ac2bd37f7f3a482849b5d7e88fdf7076f5f975432181ee2b86c5') return false
 
-  // Check all three keys before undoing the two school additions. Both intermediate
-  // source hashes are required, as is the hash of the recorded original.
-  const current = source.toString('utf8')
+  // The added Saxony-Anhalt view shares Saxony's branch, after the deck guard.
+  // Recover the exact prior implementation before checking all earlier editions.
+  const current = source.toString('utf8').replace('\n                        || views.contains("de-st-gym-seki-physics")', '')
+  if (sha(Buffer.from(current)) !== 'sha256:ad001e6e12839415aa83f16ae6af787ef1aa09ed305e0c3de19567fdaf1802e8') return false
   const reviewed = [...current.matchAll(/"([0-9a-f-]{36})", new Review\(/g)].map(m => m[1])
   if (reviewed.length !== 3 || course.goals.some(g => reviewed.includes(g.id))) return false
   const previous = current.replace('            "1eb0b286-2dac-5164-8d39-cd36c5704bc4", new Review(\n'

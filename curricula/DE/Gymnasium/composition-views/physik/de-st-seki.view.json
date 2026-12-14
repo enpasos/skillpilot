@@ -23,6 +23,11 @@
               "label": "Schuljahrgang 6",
               "children": [
                 {
+                  "kind": "goalEntry",
+                  "goalId": "5c44b9ba-9b05-4774-95d5-073230d3fc4f",
+                  "projectionRole": "target"
+                },
+                {
                   "kind": "structure",
                   "id": "physics-required-preparation-physics-st-unit-j6",
                   "label": "Notwendige Grundlagen",
@@ -425,11 +430,6 @@
                         },
                         {
                           "kind": "goalEntry",
-                          "goalId": "5c44b9ba-9b05-4774-95d5-073230d3fc4f",
-                          "projectionRole": "target"
-                        },
-                        {
-                          "kind": "goalEntry",
                           "goalId": "f92b5b8a-327f-50d2-8313-6a142399ebf0",
                           "projectionRole": "target"
                         },
@@ -719,6 +719,28 @@
                       "kind": "goalEntry",
                       "goalId": "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76",
                       "projectionRole": "target"
+                    },
+                    {
+                      "kind": "structure",
+                      "id": "physics-motion-measurement",
+                      "label": "Eine Fahrt messen und darstellen",
+                      "labelEn": "Measuring and plotting a trip",
+                      "children": [
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "156708d0-605f-5f94-8996-8ffa96e3ad13"
+                        },
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+                          "projectionRole": "target"
+                        },
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+                          "projectionRole": "target"
+                        }
+                      ]
                     },
                     {
                       "kind": "goalEntry",
@@ -1320,27 +1342,47 @@
                   "label": "Mechanik der Punktmasse",
                   "children": [
                     {
-                      "kind": "goalEntry",
-                      "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
-                      "projectionRole": "prerequisiteOnly",
-                      "acquisitionPlacement": true
+                      "kind": "structure",
+                      "id": "physics-motion-cart",
+                      "label": "Ort, Geschwindigkeit und Strecke",
+                      "labelEn": "Position, velocity and distance",
+                      "children": [
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+                        },
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+                          "projectionRole": "target"
+                        },
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "74cc92a7-129c-5ba0-a4cc-96d89b68b458"
+                        },
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+                          "projectionRole": "target"
+                        },
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "092df3f3-a556-547b-a9cc-3c50e9bbedc2"
+                        }
+                      ]
                     },
                     {
-                      "kind": "goalEntry",
-                      "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
-                      "projectionRole": "prerequisiteOnly",
-                      "acquisitionPlacement": true
-                    },
-                    {
-                      "kind": "goalEntry",
-                      "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
-                      "projectionRole": "prerequisiteOnly",
-                      "acquisitionPlacement": true
-                    },
-                    {
-                      "kind": "goalEntry",
-                      "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-                      "projectionRole": "target"
+                      "kind": "structure",
+                      "id": "physics-required-preparation-physics-st-j9-topic-c3f9e8323c3a",
+                      "label": "Notwendige Grundlagen",
+                      "children": [
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+                          "projectionRole": "prerequisiteOnly",
+                          "acquisitionPlacement": true
+                        }
+                      ]
                     },
                     {
                       "kind": "goalEntry",
@@ -1352,10 +1394,6 @@
                       "kind": "goalEntry",
                       "goalId": "262f807a-30d0-503e-986f-856cbd048e8e",
                       "projectionRole": "target"
-                    },
-                    {
-                      "kind": "goalEntry",
-                      "goalId": "092df3f3-a556-547b-a9cc-3c50e9bbedc2"
                     },
                     {
                       "kind": "goalEntry",
@@ -1375,7 +1413,15 @@
                       "kind": "goalEntry",
                       "goalId": "4af06e7e-c566-566d-bc99-53ada98fbf0e"
                     }
-                  ]
+                  ],
+                  "childOrder": {
+                    "after": [
+                      {
+                        "unit": "physics-required-preparation-physics-st-j9-topic-c3f9e8323c3a",
+                        "after": "physics-motion-cart"
+                      }
+                    ]
+                  }
                 },
                 {
                   "kind": "structure",
@@ -1394,6 +1440,10 @@
                   "id": "physics-st-unit-j9-practice",
                   "label": "Übungen und Prüfungsaufgaben",
                   "children": [
+                    {
+                      "kind": "goalEntry",
+                      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c"
+                    },
                     {
                       "kind": "goalEntry",
                       "goalId": "a8dc0290-9f80-5763-8943-e16b8d2aa860",

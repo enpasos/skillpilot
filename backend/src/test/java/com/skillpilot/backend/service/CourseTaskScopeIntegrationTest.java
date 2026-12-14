@@ -946,18 +946,20 @@ class CourseTaskScopeIntegrationTest {
         String speed = "physics_e_cov_008";
         String signed = "physics_motion_signed_area";
         String triangle = "physics_motion_velocity_triangle";
-        String forces = "physics_e2_forces_b";
         var target = AopTestUtils.getUltimateTargetObject(learnerService);
         var deck = landscapes.getGoalDefinition(deckId);
         var cards = deckCards(target, deck);
         Instant time = Instant.parse("2026-12-01T10:00:00Z");
-        for (String land : List.of("DE-SL", "DE-SN")) {
+        for (String land : List.of("DE-SL", "DE-SN", "DE-ST")) {
+            String forces = land.equals("DE-ST") ? "physics_e2_forces_g" : "physics_e2_forces_b";
             String id = courseChangingLearner(PHYSICS, land, "CrossStage", "LK");
             var before = learnerService.getClientState(id, deckId);
             assertThat(before.excludedCardIds()).doesNotContain(graph, speed, signed, triangle, forces);
+            String tangent = "physics_e1_secant_tangent";
+            if ("DE-ST".equals(land)) assertThat(before.excludedCardIds()).doesNotContain(tangent);
             var expected = land.equals("DE-SL") ? Set.of(graph) : Set.of(graph, speed, signed, triangle);
             Map<String, Object> stored = new LinkedHashMap<>();
-            for (String card : List.of(graph, speed, signed, triangle, forces)) {
+            for (String card : List.of(graph, speed, signed, triangle, forces, tangent)) {
                 stored.put(card, Map.of("id", card, "nextReview", time.toEpochMilli(), "verifiedRecall",
                         Map.of("status", "passed", "passedAt", time.toString())));
             }
@@ -983,6 +985,11 @@ class CourseTaskScopeIntegrationTest {
 
             learnerService.setPersonalCurriculum(id, full, null, null);
             changeCourse(id, PHYSICS, "GK");
+            if ("DE-ST".equals(land)) {
+                var basic = learnerService.getClientState(id, deckId);
+                assertThat(basic.excludedCardIds()).doesNotContain(graph, speed, signed, triangle, tangent);
+                assertThat(basic.srsState()).isEqualTo(stored);
+            }
             changeCourse(id, PHYSICS, "GK+LK");
             var after = learnerService.getClientState(id, deckId);
             assertThat(after.excludedCardIds()).isEqualTo(before.excludedCardIds());

@@ -2059,7 +2059,7 @@ def preserve_saarland_preparation(view):
 def place_early_motion(view):
     """The Saarland mechanics lesson has to precede the first consumer, not nuclear energy."""
     scope = view["scope"]
-    if scope.get("jurisdiction") not in graph.MEASUREMENT_TOPICS or scope["stage"] == "SekII":
+    if scope.get("jurisdiction") not in ("DE-SL", "DE-SN") or scope["stage"] == "SekII":
         return
     sections = {n["id"]: n for n in graph.walk(view["rootNodes"]) if "id" in n}
 
@@ -2097,7 +2097,7 @@ def place_early_motion(view):
             goals = (graph.MOTION_CORE[1], graph.MOTION_TANGENT, graph.MOTION_CORE[2],
                      "e4b38061-1f28-43ad-8371-a3e7c0e81856", "262f807a-30d0-503e-986f-856cbd048e8e",
                      "31a2ef52-114b-4d2c-a720-6ef5a390b6dc")
-            insert("physics-sl-unit-e", graph.SL_KINEMATICS, "Kinematik und Trägheit", first,
+            insert("physics-sl-unit-e", graph.MOTION_PLACEMENTS["DE-SL"].cart_topic, "Kinematik und Trägheit", first,
                    [take(key) for key in goals], "Kinematics and inertia")
             # Leave the time laws before the related wave work in the following lesson.
             siblings = sections[first]["children"]

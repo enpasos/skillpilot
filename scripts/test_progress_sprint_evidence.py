@@ -49,7 +49,7 @@ class SprintEvidenceTest(TestCase):
                     "scoring": {"steps": [{"points": 4}] * 3, "maxPoints": 12, "passingPoints": 10}}}]
                 files = {CATALOG + subject.upper() + ".de.json": json.dumps({"goals": goals}),
                          material: b"task", base + ".md": b"route review"}
-                self.assertEqual(results(), [False, False])
+                self.assertEqual(results(), [False] * len(profiles))
                 views = [view for _, view in profiles]
                 if name == "complex_credit":
                     views.extend(["de-hh-gk", "de-he-lk-g8"])
@@ -77,9 +77,9 @@ class SprintEvidenceTest(TestCase):
                 entry = lesson.removeprefix("curricula/")
                 files[registry] = json.dumps({"materials": [entry]})
                 files[REVIEWS] = json.dumps({task_id: digest})
-                self.assertEqual(results(), [False, False])
+                self.assertEqual(results(), [False] * len(profiles))
                 files[REVIEWS] = json.dumps({name: digest})
-                self.assertEqual(results(), [True, True])
+                self.assertEqual(results(), [True] * len(profiles))
                 if name == "complex_credit":
                     for view, expected in (("de-hh-gk", [False, True]), ("de-he-lk-g8", [True, False])):
                         with patch.dict(files, {f"{GYM}/composition-views/{subject}/{view}.view.json": b"changed"}):
@@ -90,34 +90,34 @@ class SprintEvidenceTest(TestCase):
                 files[lesson] = b"updated lesson"
                 receipt["files"][lesson] = hashlib.sha256(files[lesson]).hexdigest()
                 files[base + ".actual.json"] = json.dumps(receipt)
-                self.assertEqual(results(), [False, False])
+                self.assertEqual(results(), [False] * len(profiles))
                 updated = review_digest(exam_digest(goals[1]), receipt["review"], receipt)
                 files[REVIEWS] = json.dumps({name: updated})
-                self.assertEqual(results(), [True, True])
+                self.assertEqual(results(), [True] * len(profiles))
                 with patch.dict(files, old, clear=True):
-                    self.assertEqual(results(), [True, True])
+                    self.assertEqual(results(), [True] * len(profiles))
                     del files[REVIEWS]
-                    self.assertEqual(results(), [False, False])
+                    self.assertEqual(results(), [False] * len(profiles))
                     files["scripts/progress_sprint_evidence.py"] = (
                         f"raise RuntimeError()\nREVIEWED_APPLICATIONS = {{'{name}': '{digest}'}}".encode())
-                    self.assertEqual(results(), [True, True])
+                    self.assertEqual(results(), [True] * len(profiles))
                     files[REVIEWS] = b"{}"
-                    self.assertEqual(results(), [False, False])
+                    self.assertEqual(results(), [False] * len(profiles))
                 with patch.dict(files, {CATALOG + "MATHEMATIK.de.json": json.dumps({"goals": goals})}):
-                    self.assertEqual(results(), [False, False])
+                    self.assertEqual(results(), [False] * len(profiles))
                 alternate = {**receipt, "goalExercises": [entry]}
                 with patch.dict(files, {base + ".actual.json": json.dumps(alternate),
                                         REVIEWS: json.dumps({name: review_digest(exam_digest(goals[1]), receipt["review"], alternate)})}):
-                    self.assertEqual(results(), [False, False])
+                    self.assertEqual(results(), [False] * len(profiles))
                     files[registry] = json.dumps({"goalExercises": [entry]})
-                    self.assertEqual(results(), [True, True])
+                    self.assertEqual(results(), [True] * len(profiles))
                     files[registry] = json.dumps({"goalExercises": [entry], "materials": [entry]})
-                    self.assertEqual(results(), [False, False])
+                    self.assertEqual(results(), [False] * len(profiles))
                 for count in (0, 2):
                     with patch.dict(files, {registry: json.dumps({"materials": [entry] * count})}):
-                        self.assertEqual(results(), [False, False])
+                        self.assertEqual(results(), [False] * len(profiles))
                 files[f"{GYM}/composition-views/{subject}/{views[0]}.view.json"] = b"changed"
-                self.assertEqual(results(), [False, True])
+                self.assertEqual(results(), [False] + [True] * (len(profiles) - 1))
                 receipt["offers"][views[0]] = hashlib.sha256(b"changed").hexdigest()
                 files[base + ".actual.json"] = json.dumps(receipt)
-                self.assertEqual(results(), [False, False])
+                self.assertEqual(results(), [False] * len(profiles))

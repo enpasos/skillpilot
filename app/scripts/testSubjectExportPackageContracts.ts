@@ -464,12 +464,14 @@ assert.deepEqual(validateExternalCompositionGoalReferences(physicsViewReferences
     ...physics.goals.map(goal => [goal.id, goal] as const),
   ])).issues, [], 'finished package payloads retain every declared foreign acquisition contract')
 // The first child opens each regular section. In Saarland the cart follows in upper secondary.
-const earlyMotionViews = partialOrderViews.filter(({ path }) => /\/de-(sl|sn)-(seki|gk|lk)\.view\.json$/u.test(path))
-assert.equal(earlyMotionViews.length, 6, 'all early measurement views use the 1.2 export route')
+const earlyMotionViews = partialOrderViews.filter(({ path }) => /\/de-(sl|sn|st)-(seki|gk|lk)\.view\.json$/u.test(path))
+assert.equal(earlyMotionViews.length, 9, 'all early measurement views use the 1.2 export route')
 for (const { path, data } of earlyMotionViews) {
   const packaged = packagedPhysicsViews.find(view => view.path === path)
-  assert.deepEqual(packaged?.data.rootNodes, data.rootNodes, `${path}: retain every placement and its order`)
-  const sections = viewNodes(data.rootNodes).flatMap(node => {
+  assert(packaged, path)
+  assert.deepEqual(packaged.data.rootNodes, data.rootNodes, `${path}: retain every placement and its order`)
+  const nodes = viewNodes(packaged.data.rootNodes)
+  const sections = nodes.flatMap(node => {
     if (node.kind !== 'structure' || !node.id.startsWith('physics-motion-')) return []
     assert.equal(node.children[0]?.kind, 'goalEntry', `${path}: ${node.id} opening`)
     return [[node.id, ...node.children.map(child => {
@@ -482,6 +484,20 @@ for (const { path, data } of earlyMotionViews) {
     expected.push(['physics-motion-cart', 'd848a3f7', '971beafa', '74cc92a7', '1e459a1b', '092df3f3'])
   }
   assert.deepEqual(sections, expected, path)
+  if (path.includes('/de-st-')) {
+    const lower = path.endsWith('/de-st-seki.view.json')
+    const parents = (id: string) => nodes.flatMap(node => node.kind === 'structure'
+      && node.children.some(child => child.kind === 'structure' ? child.id === id : child.goalId === id)
+      ? [node.id] : [])
+    assert.deepEqual(parents('physics-motion-measurement'), ['physics-st-j6-topic-dc91c82d464d'], path)
+    assert.deepEqual(parents('physics-motion-cart'), ['physics-st-j9-topic-c3f9e8323c3a'], path)
+    const deck = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
+    assert.deepEqual(nodes.filter(node => node.goalId === deck).map(node => node.projectionRole ?? 'target'), ['target'], path)
+    if (lower) assert.deepEqual(parents(deck), ['physics-st-unit-j9-practice'], path)
+    const tangent = nodes.filter(node => node.goalId === 'bf8517a9-142b-5789-826a-767f3b277998')
+    assert.deepEqual(tangent.map(node => node.projectionRole ?? 'target'), [lower ? 'prerequisiteOnly' : 'target'], path)
+    if (lower) assert.equal(tangent[0].acquisitionPlacement, true, path)
+  }
   // An acquisition place and a prerequisite can refer to the same goal. Count both occurrences.
   const externalIds = unresolvedCompositionGoalReferences(data, physicsIds, new Set())
   assert(externalIds.length > 0, path)

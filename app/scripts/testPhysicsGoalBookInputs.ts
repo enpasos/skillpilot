@@ -773,11 +773,13 @@ const FINAL_SPLIT_ASSESSMENT_COVERAGE = new Map([
 // E.2 adds twelve system-momentum and three mean-force occurrences in the actual source views.
 // A2 adds 84 selected curricular occurrences. K4 adds one explicit closing endpoint.
 // W1 adds 52 source-supported force-balance/graphical-resolution occurrences.
-// Six views each add the measurement in SL and the measurement and steady motion in SN.
-// These 18 are checked along the route, outside the legacy profile selector.
-const EXPECTED_PHYSICS_SEKI_PROJECTED_ROUTE_TARGET_OCCURRENCES = 9233 + 12 + 3 + 84 + 52 + 18
+// Six projections per Land (local and national Sek I, GK and LK) count the
+// measurement in SL and both measurement and steady motion in SN and ST.
+// The two promoted ST goals already occur in SN, so the unique count stays fixed.
+const EARLY_MOTION_OCCURRENCES = 6 * (1 + 2 + 2)
+const EXPECTED_PHYSICS_SEKI_PROJECTED_ROUTE_TARGET_OCCURRENCES = 9233 + 12 + 3 + 84 + 52 + EARLY_MOTION_OCCURRENCES
 const EXPECTED_PHYSICS_SEKI_PROFILE_SELECTED_TARGET_OCCURRENCES = 8739 + 84 + 52
-const EXPECTED_PHYSICS_SEKI_PROFILE_SELECTOR_EXCLUDED_OCCURRENCES = 494 + 12 + 3 + 18
+const EXPECTED_PHYSICS_SEKI_PROFILE_SELECTOR_EXCLUDED_OCCURRENCES = 494 + 12 + 3 + EARLY_MOTION_OCCURRENCES
 const EXPECTED_PHYSICS_SEKI_PROFILE_SELECTOR_EXCLUDED_UNIQUE_GOALS = 61 + 2
 const EXPECTED_PHYSICS_SEKI_ADDED_TARGET_OCCURRENCES = new Map([
   [FINAL_SPLIT_CHILD_IDS[0], 30], // p-n model: 25 prior + 5 new lower-view occurrences
@@ -2192,6 +2194,7 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   assert.deepEqual(registry.goalExercises, [
     'DE/Gymnasium/materials/mathematik/solids-of-revolution.json',
     'DE/Gymnasium/materials/mathematik/complex-multiplication.json',
+    'DE/Gymnasium/materials/physics/motion-tangent.json',
   ])
   delete registry.goalExercises
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
@@ -4847,7 +4850,7 @@ function currentReferences(path: string, topic: string): H2Ref[] {
     goalId: 'bbee4c52-4e95-5529-990f-706aa99316a3'}})
   return refs
 }
-// Replay the eight measurement deltas first, then reverse S1.06. The same
+// Reverse the three ST placements, the eight earlier deltas and S1.06. The same
 // byte-level checks protect the single-slit, C14, C2 and Bell predecessors.
 const motionBindings = readJson<{ viewBindings: EvidenceFile[] }>(
   readJson<{ k4CurrentOffer: string }>('scripts/config/physics-arrow-current-receipts.json').k4CurrentOffer).viewBindings
@@ -4857,12 +4860,14 @@ for (const row of motionBindings) {
 }
 const beforeMotion = JSON.parse(execFileSync('python3', ['-B', '-c', `
 from generate_hessen_physics_stage_views import DIRECTORY, ROOT
-from test_generate_laender_physics_stage_views import early_prior_bytes, motion_prior_bytes
+from test_generate_laender_physics_stage_views import st_prior_bytes, early_prior_bytes, motion_prior_bytes
 import json
-changed, early, motion = {}, set(), set()
+changed, st, early, motion = {}, set(), set(), set()
 for path in sorted(DIRECTORY.glob('*.view.json')):
     name = path.relative_to(ROOT).as_posix()
-    current = path.read_bytes()
+    current = st_prior_bytes(name)
+    if path.read_bytes() != current:
+        st.add(path.name)
     previous = early_prior_bytes(name)
     prior = motion_prior_bytes(name)
     if current != previous:
@@ -4871,6 +4876,8 @@ for path in sorted(DIRECTORY.glob('*.view.json')):
         motion.add(path.name)
     if current != prior:
         changed[name] = prior.decode('utf-8')
+assert st == {'de-st-seki.view.json', 'de-st-gk.view.json', 'de-st-lk.view.json'}
+assert st <= motion and st.isdisjoint(early)
 assert len(early) == 8 and len(motion) == 72
 assert early - motion == {'de-rp-seki.view.json', 'de-sl-seki.view.json'}
 print(json.dumps(changed, ensure_ascii=False))
@@ -5796,9 +5803,8 @@ assert.deepEqual(bellMvSamples.bell.cqr104.metrics, {
   ...kk3aRoute.metricsAfter, nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority: 13749,
 })
 assert.deepEqual(bellMvSamples.bellAndMv.cqr104, bellMvSamples.bell.cqr104)
-// S1.06 changes only the two national exposure diagnostics. The 17 lower-stage
-// authorities include both Hessian durations. Check exactly which new tasks
-// survive their stage cut, and where the existing measurement and deck occur.
+// The 17 lower-stage authorities include both Hessian durations. Check which
+// tasks survive their stage cut, and where the existing measurement and deck occur.
 const [steadyTask, areaTask, tangentTask] = motionReview.additions.map(row => row.goalId)
 const measurementTask = motionReview.rows[0].goalId
 const mechanicsDeck = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
@@ -5816,26 +5822,35 @@ assert.deepEqual(lowerAuthorities.map(path => [path.split('/').at(-1), motionTar
   ['de-by-seki.view.json', [measurementTask, steadyTask, areaTask, mechanicsDeck]],
   ['de-sl-seki.view.json', [measurementTask, mechanicsDeck]],
   ['de-sn-seki.view.json', [measurementTask, steadyTask, areaTask, mechanicsDeck]],
-  ['de-st-seki.view.json', [areaTask]],
+  ['de-st-seki.view.json', [measurementTask, steadyTask, areaTask, mechanicsDeck]],
 ])
 for (const course of ['gk', 'lk']) {
   assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-physics-${course}.view.json`), motionTargets)
 }
 assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-seki-physics.view.json`), [])
-// Seven new task occurrences reach Sek I. The original measurement task and
-// the mechanics deck now occur in Bavaria, Saxony and Saarland as well.
+// The two ST promotions used to enter the national Sek I projection as
+// preparations. The tangent and acceleration still have that role locally.
+const stLower = normalizeCompositionView(readJson(`${COMPOSITION_VIEW_DIRECTORY}/de-st-seki.view.json`))
+const stRoles = collectCompositionProjectionRoleGoalIds(stLower.rootNodes, physicsAndMathGoalById)
+const stPromotions = [motionReview.rows[0].directRequires[0], motionReview.additions[0].requires[0]]
+for (const id of stPromotions) {
+  assert(stRoles.targetGoalIds.has(id) && !stRoles.prerequisiteOnlyGoalIds.has(id), id)
+}
+for (const id of [motionReview.additions[2].requires[0], 'e4b38061-1f28-43ad-8371-a3e7c0e81856']) {
+  assert(stRoles.prerequisiteOnlyGoalIds.has(id) && !stRoles.targetGoalIds.has(id), id)
+}
 function withMotion(rule: BellMvRouteRule): BellMvRouteRule {
   const excluded = 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority'
   const imported = 'nationalStageTargetGoalOccurrencesMaterializedFromFullExposure'
   const preparations = 'nationalPrerequisiteOnlyGoalOccurrencesImportedByJurisdictionStageAuthority'
-  // SL adds three targets and SN five relative to the prior motion package.
-  // National GK/LK both lose the exclusions. National Sek I imports each target once.
-  const early = 3 + 5
-  const projected = 6 * (1 + 2)
+  // SL adds three targets and SN five. ST adds two promotions, both tasks
+  // and the deck. The local openings are outside national GK/LK exposure.
+  const early = 3 + 5 + stPromotions.length + 2 + 1
+  const projected = EARLY_MOTION_OCCURRENCES
   return { ...rule, metrics: { ...rule.metrics,
     [excluded]: rule.metrics[excluded] + 2 * (17 * 3 - 6 - 1 - early),
     [imported]: rule.metrics[imported] + 6 + 2 + early,
-    [preparations]: rule.metrics[preparations] - (7 + 5 + 19 + 9),
+    [preparations]: rule.metrics[preparations] - (7 + 5 + 19 + 9 + stPromotions.length),
     visibleSelectedAtomicGoalOccurrences: rule.metrics.visibleSelectedAtomicGoalOccurrences + projected,
     visibleProjectedRouteTargetGoalOccurrences: rule.metrics.visibleProjectedRouteTargetGoalOccurrences + projected,
     visibleProjectedRouteTargetGoalOccurrencesExcludedByProfileSelector:

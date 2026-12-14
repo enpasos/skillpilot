@@ -10,13 +10,15 @@ export const UNIT_MAP_PREVIEW_SUBJECT_IDS: readonly string[] = [MATHEMATICS_LAND
  * without an entry in the list above. */
 export const UNIT_MAP_INCLUDES_DECLARED_UNIT_COURSES: boolean = true
 
-// Match the two partial mechanics-deck offers in SrsCardScope. The server
+// Match the partial mechanics-deck offers in SrsCardScope. The server
 // checks the learner's actual release and recall state when practice starts.
 const mechanicsDeck = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
 const measurePosition = 'ce431132-dfc4-42c2-aff6-bd72035190f8'
+const motionGoals = [
+  measurePosition, '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd', '1e459a1b-4159-5049-84eb-9928129c1610',
+]
 export const UNIT_MAP_DECK_ORIGINS = [
   { deckId: mechanicsDeck, viewId: 'de-sl-gym-seki-physics', goalIds: [measurePosition] },
-  { deckId: mechanicsDeck, viewId: 'de-sn-gym-seki-physics', goalIds: [
-    measurePosition, '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd', '1e459a1b-4159-5049-84eb-9928129c1610',
-  ] },
+  { deckId: mechanicsDeck, viewId: 'de-sn-gym-seki-physics', goalIds: motionGoals },
+  { deckId: mechanicsDeck, viewId: 'de-st-gym-seki-physics', goalIds: motionGoals },
 ]
