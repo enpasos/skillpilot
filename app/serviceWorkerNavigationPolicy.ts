@@ -20,6 +20,8 @@ export const serviceWorkerNavigationFallbackDenylist = [
   /^\/coaching(?:\/|\?|$)/,
   /^\/presentation(?:\/|\?|$)/,
   /^\/whitepaper(?:\/|\?|$)/,
+  // The idea comics are complete static pages; the application shell has no route for them.
+  /^\/comics(?:\/|\?|$)/,
   /^\/privacy(?:\/index\.html|\/)?(?:\?|$)/,
   /^\/.*\.pdf$/,
   /^\/.*\.mp4$/,

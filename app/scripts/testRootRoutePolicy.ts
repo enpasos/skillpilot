@@ -78,22 +78,6 @@ assert.equal(
   false,
   'the public teacher-supervision invitation must not synchronize stored learner state into its URL',
 )
-for (const comicPath of [
-  '/comics',
-  '/comics/linear-algebra/u1/row-picture',
-  '/comics/linear-algebra/u1/row-picture/en',
-]) {
-  assert.equal(
-    shouldRunApplicationCore(comicPath),
-    false,
-    `the public idea-comic route ${comicPath} must open without learner or catalog API requests`,
-  )
-  assert.equal(
-    shouldSyncRouteStateToUrl(comicPath),
-    false,
-    `the public idea-comic route ${comicPath} must keep its clean public URL`,
-  )
-}
 assert.equal(
   shouldRenderSessionSetup({
     pathname: '/learner',

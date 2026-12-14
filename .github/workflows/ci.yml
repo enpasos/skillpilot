@@ -434,6 +434,8 @@ jobs:
           python -B ../scripts/test_ci_checkout_disk_reserve.py
       - name: Validate Schemas
         run: cd .. && python scripts/validate_schemas.py
+      - name: Test the idea comics as they are published
+        run: python -B ../scripts/test_comic_site.py
 
   backend-quick-checks:
     needs: route
@@ -595,6 +597,8 @@ jobs:
         run: npm run test:runtime-curriculum-catalog
       - name: Test root route policy
         run: npm run test:root-route-policy
+      - name: Test the idea comics as they are published
+        run: npm run test:comic-site
       - name: Test Claude v1 first-party start flow
         run: npm run test:claude-v1-start
       - name: Test Claude plugin publication consumer

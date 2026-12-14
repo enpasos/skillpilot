@@ -14,6 +14,7 @@ import {
 import { useFilmLinkProps } from '../hooks/useFilmLinkProps'
 import { Link } from 'react-router-dom'
 import type { LabelLanguage } from '../utils/filterLabels'
+import { comicCollectionPath } from '../utils/comicLinks'
 import { getPublicLandingCopy } from '../utils/publicLandingCopy'
 import { SkillPilotOverviewCard } from './SkillPilotOverviewCard'
 import { PublicLandingLearningScenes } from './PublicLandingLearningScenes'
@@ -258,14 +259,14 @@ export const PublicLandingPanels = ({
             )}
             {import.meta.env.MODE !== 'package-consumer' && (
               <li>
-                <Link
-                  to="/comics"
+                <a
+                  href={comicCollectionPath(language)}
                   data-testid="public-landing-action-comics"
                   className={curriculaActionClassName}
                 >
                   <BookOpen size={14} className="shrink-0 text-sky-600 dark:text-sky-300" aria-hidden="true" />
                   <span>{copy.curricula.comicsAction}</span>
-                </Link>
+                </a>
               </li>
             )}
             <li>

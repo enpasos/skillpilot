@@ -1,36 +1,31 @@
 #!/usr/bin/env python3
-"""Generate 1-page DIN-A4 OER classroom & study handout PDFs for SkillPilot Idea Comics.
+"""Generate the printable sheet (PDF) of every SkillPilot idea comic.
 
-Implemented using 100% Python 3 standard library (zero third-party packages such as PyMuPDF or Pillow)
-so `npm run prepare:runtime-assets` and `deploy_skillpilot.sh` run identically on bare CI runners,
-developer machines, and production servers.
+Python standard library only, so `npm run deploy:assets` and the deployment run the same on a bare
+CI runner, a developer machine and the production server.
 
-Each generated PDF page (DIN A4 portrait, 595.28 x 841.89 pt, PDF 1.4) combines:
-1. A toner-friendly curriculum & learning-path header (course, unit, goal, prerequisite -> current -> next,
-   and school/university curriculum anchoring).
-2. The lossless 2K (1512 x 2688, ~282 DPI on A4) Gate-V-verified comic PNG stream embedded directly as a
-   PDF `/FlateDecode` `/DeviceRGB` XObject without recompression, preserving the 'Gemini Notebook' badge.
-3. A CC BY 4.0 + EU AI Act Art. 50 transparency footer with clickable SkillPilot URL and an
-   ISO/IEC 18004 vector QR code linking directly to the interactive public comic & coach entry page.
-4. Full UTF-16BE PDF document metadata (Title, Author, Subject, Keywords) plus an invisible
-   searchable text layer (`3 Tr`) so search engines, screen readers, and Ctrl+F index every concept.
+A sheet has two pages. Both keep their content inside the area that DIN A4 and US Letter share, so
+the sheet prints unscaled in either format.
+
+1. The comic, as large as the page allows, with the frame signature of its manifest, and below it
+   the invitation that continues the comic's last panel: the QR code and the address of the comic's
+   page, where the closing question is resolved and the next comic waits.
+2. Notes for teachers: goal, idea, what students should know, a ten-minute routine, the closing
+   question with its answer, where the comic fits and where it goes on.
+
+The reviewed image is embedded without recompression. The file carries an XMP record (title,
+language, licence, attribution, source) and the text of the comic as an invisible layer.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import struct
 import zlib
 from pathlib import Path
 from typing import Sequence
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent
-U1_COMICS_DIR = PROJECT_ROOT / "curricula" / "US" / "MIT_OCW" / "18.06-aligned" / "comics" / "u1"
-HANDOUTS_JSON = U1_COMICS_DIR / "oer-handouts.json"
-QA_LEDGER_JSON = U1_COMICS_DIR / "comic-qa.json"
-DEFAULT_OUT_DIR = PROJECT_ROOT / "app" / "public" / "comics" / "linear-algebra" / "u1"
+from comic_sets import ComicSet, load_comic_sets
 
 # ---------------------------------------------------------------------------
 # Minimal Pure-Python ISO/IEC 18004 QR Code Encoder (Byte Mode, ECC Level L)
@@ -273,12 +268,6 @@ _WINANSI_TRANSLATION = str.maketrans(
     }
 )
 
-_NARROW_CHARS = set("ilI!.,:;|'‘’")
-_SEMI_NARROW_CHARS = set("fjtr()[]-–·/ ")
-_WIDE_LOWER_CHARS = set("mw")
-_WIDE_UPPER_CHARS = set("MWÖÜÄGOQCDHNU")
-
-
 def _normalize_winansi_text(text: str) -> str:
     return text.translate(_WINANSI_TRANSLATION)
 
@@ -306,27 +295,39 @@ def _pdf_utf16be_hex(text: str) -> str:
     return "<" + encoded.hex().upper() + ">"
 
 
+def _widths(ascii_widths: str, extra: dict[str, int]) -> dict[str, int]:
+    table = {chr(32 + index): int(width) for index, width in enumerate(ascii_widths.split())}
+    table.update(extra)
+    return table
+
+
+# Advance widths of the two standard fonts (Adobe font metrics, per 1000 units of the font size),
+# for the characters from space to tilde and the further ones the sheets use.
+_HELVETICA = _widths(
+    "278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 "
+    "556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 "
+    "1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 "
+    "667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 "
+    "333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 "
+    "556 556 333 500 278 556 500 722 500 500 500 334 260 334 584",
+    {"ä": 556, "ö": 556, "ü": 556, "Ä": 667, "Ö": 778, "Ü": 722, "ß": 611, "é": 556, "·": 278, "–": 556,
+     "—": 1000, "„": 333, "“": 333, "”": 333, "‘": 222, "’": 222, "‚": 222, "×": 584, "…": 1000},
+)
+_HELVETICA_BOLD = _widths(
+    "278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 "
+    "556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 "
+    "975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 "
+    "667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 "
+    "333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 "
+    "611 611 389 556 333 611 556 778 556 556 500 389 280 389 584",
+    {"ä": 556, "ö": 611, "ü": 611, "Ä": 722, "Ö": 778, "Ü": 722, "ß": 611, "é": 556, "·": 278, "–": 556,
+     "—": 1000, "„": 500, "“": 500, "”": 500, "‘": 278, "’": 278, "‚": 278, "×": 584, "…": 1000},
+)
+
+
 def _estimate_text_width(text: str, fontsize: float, *, bold: bool = False) -> float:
-    norm = _normalize_winansi_text(text)
-    total = 0.0
-    extra = 0.035 if bold else 0.0
-    for ch in norm:
-        if ch in _NARROW_CHARS:
-            w = 0.278 + extra * 0.6
-        elif ch in _SEMI_NARROW_CHARS:
-            w = 0.333 + extra * 0.7
-        elif ch in _WIDE_LOWER_CHARS:
-            w = 0.785 + extra
-        elif ch in _WIDE_UPPER_CHARS:
-            w = 0.745 + extra
-        elif "A" <= ch <= "Z":
-            w = 0.675 + extra
-        elif ("a" <= ch <= "z") or ("0" <= ch <= "9") or ch in "äöüß":
-            w = 0.560 + extra
-        else:
-            w = 0.660 + extra
-        total += w
-    return total * fontsize * 1.025
+    table = _HELVETICA_BOLD if bold else _HELVETICA
+    return sum(table.get(ch, 600) for ch in _normalize_winansi_text(text)) * fontsize / 1000.0
 
 
 def _wrap_text(text: str, max_width: float, fontsize: float, *, bold: bool = False) -> list[str]:
@@ -472,463 +473,507 @@ def _qr_vector_cmds(x0: float, y_top0: float, x1: float, y_top1: float, url: str
     return cmds
 
 
-def _assemble_pdf_document(
-    *,
-    content_stream: bytes,
-    img_w_px: int,
-    img_h_px: int,
-    img_flate: bytes,
-    img_predictor: bool,
-    link_rects_topdown: Sequence[tuple[float, float, float, float]],
-    web_url: str,
-    metadata: dict[str, str],
-) -> bytes:
-    compressed_content = zlib.compress(content_stream, level=9)
-    decode_parms = (
-        f" /DecodeParms << /Predictor 15 /Colors 3 /BitsPerComponent 8 /Columns {img_w_px} >>"
-        if img_predictor
-        else ""
+
+# ---------------------------------------------------------------------------
+# Page layout. Everything sits inside the area that DIN A4 and US Letter share,
+# so the sheet prints unscaled on both: A4 page, content within 43 pt of the top
+# and bottom edge and 36 pt of the sides.
+# ---------------------------------------------------------------------------
+
+SAFE_X0 = 36.0
+SAFE_X1 = A4_W - 36.0
+SAFE_TOP = 43.0
+SAFE_BOTTOM = A4_H - 43.0
+
+COMIC_H = 640.0
+CARD_TOP = SAFE_TOP + COMIC_H + 12.0
+
+INK = (0.06, 0.09, 0.16)
+MUTED = (0.30, 0.36, 0.45)
+FAINT = (0.42, 0.48, 0.56)
+ACCENT = (0.01, 0.41, 0.63)
+CARD_FILL = (0.96, 0.98, 1.0)
+CARD_STROKE = (0.79, 0.84, 0.90)
+
+TEXTS = {
+    "de": {
+        "ctaHead": "Deine Antwort auf Pilots Frage?",
+        "ctaNext": "Hier prüfen – und sehen, was Mia als Nächstes fragt.",
+        "ctaLast": "Hier prüfen – und mit Pilot weiterlernen.",
+        "ctaPilot": "Pilot erklärt es Mia. Auf SkillPilot erklärt er es dir.",
+        "series": "Comic {index} von {total}",
+        "page2Hint": "Seite 2: Hinweise für Lehrkräfte",
+        "sheetLicense": "Dieses Blatt: CC BY 4.0 SkillPilot (skillpilot.com)",
+        "teacherKicker": "Für Lehrkräfte",
+        "goal": "Lernziel",
+        "idea": "Die Idee in einem Satz",
+        "prerequisites": "Vorwissen",
+        "use": "Einsatz in zehn Minuten",
+        "use1": "1. Panel 1 und 2 zeigen und bei Mias Frage anhalten: {question} Zwei Minuten zu zweit überlegen lassen.",
+        "use2": "2. Panel 3 zeigen und die Rechnung gemeinsam prüfen.",
+        "use3": "3. Pilots Schlussfrage als Arbeitsauftrag stellen. Die Lösung steht unten.",
+        "closing": "Pilots Schlussfrage",
+        "answer": "Lösung",
+        "fit": "Einordnung",
+        "more": "Weiter",
+        "nextComic": "Nächster Comic: {title}",
+        "allComics": "Alle Comics dieser Einheit:",
+        "course": "Der ganze Kurs mit KI-Coach:",
+        "reuse": "Dieses Blatt ist frei nutzbar (CC BY 4.0). Namensnennung: „{title}“ von SkillPilot, {url}, CC BY 4.0.",
+        "notesDisclosure": "Die Hinweise auf dieser Seite sind mit KI-Unterstützung entstanden.",
+    },
+    "en": {
+        "ctaHead": "Your answer to Pilot's question?",
+        "ctaNext": "Check it here – and see what Mia asks next.",
+        "ctaLast": "Check it here – and keep learning with Pilot.",
+        "ctaPilot": "Pilot explains it to Mia. On SkillPilot he explains it to you.",
+        "series": "Comic {index} of {total}",
+        "page2Hint": "Page 2: notes for teachers",
+        "sheetLicense": "This sheet: CC BY 4.0 SkillPilot (skillpilot.com)",
+        "teacherKicker": "For teachers",
+        "goal": "Learning goal",
+        "idea": "The idea in one sentence",
+        "prerequisites": "What students should know",
+        "use": "Use it in ten minutes",
+        "use1": "1. Show panels 1 and 2 and stop at Mia's question: {question} Give pairs two minutes to think.",
+        "use2": "2. Show panel 3 and check the calculation together.",
+        "use3": "3. Set Pilot's closing question as the task. The answer is below.",
+        "closing": "Pilot's closing question",
+        "answer": "Answer",
+        "fit": "Where it fits",
+        "more": "Next",
+        "nextComic": "Next comic: {title}",
+        "allComics": "All comics of this unit:",
+        "course": "The whole course with an AI coach:",
+        "reuse": "This sheet is free to use (CC BY 4.0). Attribution: “{title}” by SkillPilot, {url}, CC BY 4.0.",
+        "notesDisclosure": "The notes on this page were written with AI assistance.",
+    },
+}
+
+DIGITAL_SOURCE_TYPE = "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"
+
+
+class _Page:
+    def __init__(self) -> None:
+        self.cmds: list[str] = []
+        self.links: list[tuple[tuple[float, float, float, float], str]] = []
+
+    def rect(self, x0: float, y0: float, x1: float, y1: float, **kwargs) -> None:
+        self.cmds.append(_rect_cmd(x0, y0, x1, y1, **kwargs))
+
+    def text(self, x: float, y: float, text: str, *, size: float, bold: bool = False,
+             color: tuple[float, float, float] = INK, invisible: bool = False) -> None:
+        self.cmds.append(
+            _text_cmd(x, y, text, font_key="F2" if bold else "F1", fontsize=size, color=color, invisible=invisible)
+        )
+
+    def fit(self, x: float, y: float, text: str, *, size: float, min_size: float, max_width: float,
+            bold: bool = False, color: tuple[float, float, float] = INK) -> float:
+        """Draw one line, reduced in size until it fits. Returns the width it takes."""
+        while size > min_size and _estimate_text_width(text, size, bold=bold) > max_width:
+            size -= 0.2
+        self.text(x, y, text, size=size, bold=bold, color=color)
+        return _estimate_text_width(text, size, bold=bold)
+
+    def paragraph(self, x: float, y: float, text: str, *, size: float, leading: float, max_width: float,
+                  bold: bool = False, color: tuple[float, float, float] = INK) -> float:
+        """Draw wrapped text from baseline y on. Returns the baseline after the last line."""
+        for line in _wrap_text(text, max_width, size, bold=bold):
+            self.text(x, y, line, size=size, bold=bold, color=color)
+            y += leading
+        return y
+
+    def link(self, rect: tuple[float, float, float, float], url: str) -> None:
+        self.links.append((rect, url))
+
+    def image(self, x0: float, y_top: float, width: float, height: float) -> None:
+        self.cmds.append(f"q {width:.3f} 0 0 {height:.3f} {x0:.3f} {A4_H - (y_top + height):.3f} cm /Im1 Do Q")
+
+    def stream(self) -> bytes:
+        return "\n".join(self.cmds).encode("ascii")
+
+
+def _xml(text: str) -> str:
+    return (
+        text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
     )
 
-    first_annot_id = 8
-    annot_refs = " ".join(f"{first_annot_id + i} 0 R" for i in range(len(link_rects_topdown)))
-    info_id = first_annot_id + len(link_rects_topdown)
 
-    objects: list[bytes] = []
-    # 1: Catalog
-    objects.append(b"<< /Type /Catalog /Pages 2 0 R >>")
-    # 2: Pages
-    objects.append(b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>")
-    # 3: Page
-    page_dict = (
-        f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {A4_W:.2f} {A4_H:.2f}] "
-        f"/Resources << /Font << /F1 4 0 R /F2 5 0 R >> /XObject << /Im1 6 0 R >> >> "
-        f"/Contents 7 0 R /Annots [{annot_refs}] >>"
-    ).encode("ascii")
-    objects.append(page_dict)
-    # 4: Regular Font (Helvetica WinAnsi)
-    objects.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
-    # 5: Bold Font (Helvetica-Bold WinAnsi)
-    objects.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")
-    # 6: Lossless 2K Comic Image XObject
-    img_header = (
+def build_xmp_packet(*, title: str, description: str, keywords: Sequence[str], lang: str,
+                     page_url: str, license_url: str, rights: str, producer: str) -> bytes:
+    """The machine-readable record of the sheet: what it is, whose it is and how it may be used."""
+    subjects = "".join(f"<rdf:li>{_xml(word)}</rdf:li>" for word in keywords)
+    packet = (
+        '<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>\n'
+        '<x:xmpmeta xmlns:x="adobe:ns:meta/">\n'
+        ' <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n'
+        '  <rdf:Description rdf:about=""\n'
+        '    xmlns:dc="http://purl.org/dc/elements/1.1/"\n'
+        '    xmlns:xmp="http://ns.adobe.com/xap/1.0/"\n'
+        '    xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/"\n'
+        '    xmlns:cc="http://creativecommons.org/ns#"\n'
+        '    xmlns:pdf="http://ns.adobe.com/pdf/1.3/"\n'
+        '    xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/">\n'
+        "   <dc:format>application/pdf</dc:format>\n"
+        f'   <dc:title><rdf:Alt><rdf:li xml:lang="x-default">{_xml(title)}</rdf:li></rdf:Alt></dc:title>\n'
+        "   <dc:creator><rdf:Seq><rdf:li>SkillPilot</rdf:li></rdf:Seq></dc:creator>\n"
+        f'   <dc:description><rdf:Alt><rdf:li xml:lang="x-default">{_xml(description)}</rdf:li></rdf:Alt></dc:description>\n'
+        f"   <dc:subject><rdf:Bag>{subjects}</rdf:Bag></dc:subject>\n"
+        f"   <dc:language><rdf:Bag><rdf:li>{_xml(lang)}</rdf:li></rdf:Bag></dc:language>\n"
+        f'   <dc:rights><rdf:Alt><rdf:li xml:lang="x-default">{_xml(rights)}</rdf:li></rdf:Alt></dc:rights>\n'
+        f"   <dc:identifier>{_xml(page_url)}</dc:identifier>\n"
+        "   <xmpRights:Marked>True</xmpRights:Marked>\n"
+        f"   <xmpRights:WebStatement>{_xml(license_url)}</xmpRights:WebStatement>\n"
+        f'   <cc:license rdf:resource="{_xml(license_url)}"/>\n'
+        "   <cc:attributionName>SkillPilot</cc:attributionName>\n"
+        f'   <cc:attributionURL rdf:resource="{_xml(page_url)}"/>\n'
+        f"   <Iptc4xmpExt:DigitalSourceType>{DIGITAL_SOURCE_TYPE}</Iptc4xmpExt:DigitalSourceType>\n"
+        f"   <pdf:Keywords>{_xml(', '.join(keywords))}</pdf:Keywords>\n"
+        f"   <pdf:Producer>{_xml(producer)}</pdf:Producer>\n"
+        f"   <xmp:CreatorTool>{_xml(producer)}</xmp:CreatorTool>\n"
+        "  </rdf:Description>\n"
+        " </rdf:RDF>\n"
+        "</x:xmpmeta>\n"
+        '<?xpacket end="w"?>'
+    )
+    return packet.encode("utf-8")
+
+
+def _assemble_pdf_document(*, pages: Sequence[_Page], img_w_px: int, img_h_px: int, img_flate: bytes,
+                           img_predictor: bool, info: dict[str, str], xmp: bytes, lang: str) -> bytes:
+    objects: dict[int, bytes] = {}
+    next_id = [1]
+
+    def allocate() -> int:
+        next_id[0] += 1
+        return next_id[0] - 1
+
+    catalog_id, pages_id, font_regular_id, font_bold_id, image_id = (allocate() for _ in range(5))
+    metadata_id, info_id = allocate(), allocate()
+
+    objects[font_regular_id] = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"
+    objects[font_bold_id] = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"
+    decode_parms = (
+        f" /DecodeParms << /Predictor 15 /Colors 3 /BitsPerComponent 8 /Columns {img_w_px} >>" if img_predictor else ""
+    )
+    image_header = (
         f"<< /Type /XObject /Subtype /Image /Width {img_w_px} /Height {img_h_px} "
         f"/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode{decode_parms} "
         f"/Length {len(img_flate)} >>\nstream\n"
     ).encode("ascii")
-    objects.append(img_header + img_flate + b"\nendstream")
-    # 7: Page Content Stream
-    content_header = f"<< /Filter /FlateDecode /Length {len(compressed_content)} >>\nstream\n".encode("ascii")
-    objects.append(content_header + compressed_content + b"\nendstream")
+    objects[image_id] = image_header + img_flate + b"\nendstream"
 
-    # 8..N: Clickable URI Link Annotations
-    escaped_uri = _pdf_escape_winansi(web_url)
-    for lx0, ly_top0, lx1, ly_top1 in link_rects_topdown:
-        pdf_y0 = A4_H - ly_top1
-        pdf_y1 = A4_H - ly_top0
-        annot = (
-            f"<< /Type /Annot /Subtype /Link /Rect [{lx0:.2f} {pdf_y0:.2f} {lx1:.2f} {pdf_y1:.2f}] "
-            f"/Border [0 0 0] /A << /Type /Action /S /URI /URI ({escaped_uri}) >> >>"
+    page_ids: list[int] = []
+    for page in pages:
+        page_id, content_id = allocate(), allocate()
+        annot_ids: list[int] = []
+        for (x0, y0, x1, y1), url in page.links:
+            annot_id = allocate()
+            annot_ids.append(annot_id)
+            objects[annot_id] = (
+                f"<< /Type /Annot /Subtype /Link /Rect [{x0:.2f} {A4_H - y1:.2f} {x1:.2f} {A4_H - y0:.2f}] "
+                f"/Border [0 0 0] /A << /Type /Action /S /URI /URI ({_pdf_escape_winansi(url)}) >> >>"
+            ).encode("ascii")
+        compressed = zlib.compress(page.stream(), level=9)
+        objects[content_id] = (
+            f"<< /Filter /FlateDecode /Length {len(compressed)} >>\nstream\n".encode("ascii")
+            + compressed
+            + b"\nendstream"
+        )
+        annots = " ".join(f"{annot_id} 0 R" for annot_id in annot_ids)
+        objects[page_id] = (
+            f"<< /Type /Page /Parent {pages_id} 0 R /MediaBox [0 0 {A4_W:.2f} {A4_H:.2f}] "
+            f"/Resources << /Font << /F1 {font_regular_id} 0 R /F2 {font_bold_id} 0 R >> "
+            f"/XObject << /Im1 {image_id} 0 R >> >> /Contents {content_id} 0 R /Annots [{annots}] >>"
         ).encode("ascii")
-        objects.append(annot)
+        page_ids.append(page_id)
 
-    # Info dictionary (UTF-16BE BOM hex strings for full Unicode metadata fidelity)
+    kids = " ".join(f"{page_id} 0 R" for page_id in page_ids)
+    objects[pages_id] = f"<< /Type /Pages /Kids [{kids}] /Count {len(page_ids)} >>".encode("ascii")
+    objects[catalog_id] = (
+        f"<< /Type /Catalog /Pages {pages_id} 0 R /Metadata {metadata_id} 0 R /Lang ({lang}) "
+        f"/ViewerPreferences << /DisplayDocTitle true >> >>"
+    ).encode("ascii")
+    objects[metadata_id] = (
+        f"<< /Type /Metadata /Subtype /XML /Length {len(xmp)} >>\nstream\n".encode("ascii") + xmp + b"\nendstream"
+    )
     info_entries = " ".join(
-        f"/{key} {_pdf_utf16be_hex(val)}"
-        for key, val in (
-            ("Title", metadata["title"]),
-            ("Author", metadata["author"]),
-            ("Subject", metadata["subject"]),
-            ("Keywords", metadata["keywords"]),
-            ("Creator", metadata["creator"]),
-            ("Producer", metadata["producer"]),
+        f"/{key} {_pdf_utf16be_hex(info[key.lower()])}"
+        for key in ("Title", "Author", "Subject", "Keywords", "Creator", "Producer")
+    )
+    objects[info_id] = f"<< {info_entries} >>".encode("ascii")
+
+    buf = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
+    total = next_id[0]
+    offsets = [0] * total
+    for obj_id in range(1, total):
+        offsets[obj_id] = len(buf)
+        buf.extend(f"{obj_id} 0 obj\n".encode("ascii"))
+        buf.extend(objects[obj_id])
+        buf.extend(b"\nendobj\n")
+    xref_offset = len(buf)
+    buf.extend(f"xref\n0 {total}\n".encode("ascii"))
+    buf.extend(b"0000000000 65535 f \n")
+    for obj_id in range(1, total):
+        buf.extend(f"{offsets[obj_id]:010d} 00000 n \n".encode("ascii"))
+    buf.extend(
+        f"trailer\n<< /Size {total} /Root {catalog_id} 0 R /Info {info_id} 0 R >>\nstartxref\n{xref_offset}\n%%EOF\n".encode(
+            "ascii"
         )
     )
-    objects.append(f"<< {info_entries} >>".encode("ascii"))
-
-    # Assemble binary PDF 1.4 with exact xref byte offsets
-    buf = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
-    offsets = [0]
-    for obj_idx, obj_body in enumerate(objects, start=1):
-        offsets.append(len(buf))
-        buf.extend(f"{obj_idx} 0 obj\n".encode("ascii"))
-        buf.extend(obj_body)
-        buf.extend(b"\nendobj\n")
-
-    xref_offset = len(buf)
-    total_objs = len(objects) + 1
-    buf.extend(f"xref\n0 {total_objs}\n".encode("ascii"))
-    buf.extend(b"0000000000 65535 f \n")
-    for off in offsets[1:]:
-        buf.extend(f"{off:010d} 00000 n \n".encode("ascii"))
-
-    trailer = (
-        f"trailer\n<< /Size {total_objs} /Root 1 0 R /Info {info_id} 0 R >>\n"
-        f"startxref\n{xref_offset}\n%%EOF\n"
-    ).encode("ascii")
-    buf.extend(trailer)
     return bytes(buf)
 
 
-def render_oer_handout_pdf(
-    *,
-    png_path: Path,
-    out_pdf: Path,
-    lang: str,
-    course_label: str,
-    order: int,
-    web_url: str,
-    edition: dict,
-    transcript_panels: Sequence[str],
-) -> None:
-    de = lang == "de"
+def _plain(text: str) -> str:
+    """Teaching texts are written in Markdown; the sheet shows them as plain text."""
+    return text.replace("**", "").replace("`", "")
+
+
+def _comic_page(*, page: _Page, lang: str, texts: dict[str, str], edition: dict, transcript: Sequence[str],
+                signature: str | None, signature_box: tuple[int, int, int, int] | None, img_w_px: int, img_h_px: int,
+                short_url: str, qr_url: str, link_url: str, series_line: str, has_next: bool,
+                image_disclosure: str) -> None:
+    comic_w = COMIC_H * img_w_px / float(img_h_px)
+    comic_x0 = (A4_W - comic_w) / 2.0
+    scale = COMIC_H / float(img_h_px)
+
+    # The text of the comic as an invisible layer under the image, for search and for copying.
+    text_y = SAFE_TOP + 14.0
+    for paragraph in transcript:
+        for line in _wrap_text(_plain(paragraph), comic_w - 16.0, 7.0):
+            if text_y > SAFE_TOP + COMIC_H - 8.0:
+                break
+            page.text(comic_x0 + 8.0, text_y, line, size=7.0, invisible=True)
+            text_y += 9.5
+
+    page.image(comic_x0, SAFE_TOP, comic_w, COMIC_H)
+
+    # Frame signature in the white strip under the last panel, where the original carries the
+    # mark of the image service. The reviewed image itself is embedded unchanged.
+    if signature and signature_box:
+        box_x0, box_y0, box_x1, box_y1 = signature_box
+        strip = (
+            comic_x0 + box_x0 * scale,
+            SAFE_TOP + box_y0 * scale,
+            comic_x0 + box_x1 * scale,
+            SAFE_TOP + box_y1 * scale,
+        )
+        page.rect(*strip, fill=(1.0, 1.0, 1.0))
+        signature_size = 6.4
+        signature_w = _estimate_text_width(signature, signature_size, bold=True)
+        page.text(strip[2] - 4.0 - signature_w, strip[3] - 3.0, signature, size=signature_size, bold=True, color=INK)
+        page.link(strip, link_url)
+    page.rect(comic_x0, SAFE_TOP, comic_x0 + comic_w, SAFE_TOP + COMIC_H, stroke=CARD_STROKE, line_width=0.6)
+
+    # The invitation, as the continuation of the comic's last panel.
+    page.rect(SAFE_X0, CARD_TOP, SAFE_X1, SAFE_BOTTOM, stroke=CARD_STROKE, fill=CARD_FILL, line_width=0.7)
+    qr_size = SAFE_BOTTOM - CARD_TOP - 16.0
+    qr_rect = (SAFE_X0 + 10.0, CARD_TOP + 8.0, SAFE_X0 + 10.0 + qr_size, CARD_TOP + 8.0 + qr_size)
+    page.cmds.extend(_qr_vector_cmds(*qr_rect, qr_url))
+    page.link(qr_rect, qr_url)
+
+    text_x = qr_rect[2] + 16.0
+    text_w = SAFE_X1 - 12.0 - text_x
+    page.fit(text_x, CARD_TOP + 24.0, texts["ctaHead"], size=15.0, min_size=11.0, max_width=text_w, bold=True)
+    page.fit(text_x, CARD_TOP + 40.0, texts["ctaNext"] if has_next else texts["ctaLast"],
+             size=10.6, min_size=8.0, max_width=text_w)
+    page.fit(text_x, CARD_TOP + 55.0, texts["ctaPilot"], size=9.4, min_size=7.6, max_width=text_w, color=MUTED)
+    page.fit(text_x, CARD_TOP + 70.0, short_url, size=9.6, min_size=7.0, max_width=text_w, bold=True, color=ACCENT)
+    page.fit(text_x, CARD_TOP + 83.0, f"{series_line} · {texts['page2Hint']}",
+             size=6.4, min_size=5.4, max_width=text_w, color=FAINT)
+    page.fit(text_x, CARD_TOP + 91.5, f"{texts['sheetLicense']} · {image_disclosure}",
+             size=6.4, min_size=4.8, max_width=text_w, color=FAINT)
+    page.link((text_x - 4.0, CARD_TOP + 8.0, SAFE_X1 - 6.0, CARD_TOP + 76.0), link_url)
+
+
+def _teacher_page(*, page: _Page, texts: dict[str, str], edition: dict, kicker: str, course_note: str,
+                  signature_box: tuple[int, int, int, int] | None, img_w_px: int, img_h_px: int, short_url: str,
+                  link_url: str, next_comic: tuple[str, str, str] | None, unit_link: tuple[str, str],
+                  course_link: tuple[str, str], image_disclosure: str) -> None:
+    # A small copy of the comic says which sheet these notes belong to.
+    thumb_h = 150.0
+    thumb_w = thumb_h * img_w_px / float(img_h_px)
+    thumb_x0 = SAFE_X1 - thumb_w
+    thumb_scale = thumb_h / float(img_h_px)
+    page.image(thumb_x0, SAFE_TOP, thumb_w, thumb_h)
+    if signature_box:
+        box_x0, box_y0, box_x1, box_y1 = signature_box
+        page.rect(thumb_x0 + box_x0 * thumb_scale, SAFE_TOP + box_y0 * thumb_scale,
+                  thumb_x0 + box_x1 * thumb_scale, SAFE_TOP + box_y1 * thumb_scale, fill=(1.0, 1.0, 1.0))
+    page.rect(thumb_x0, SAFE_TOP, thumb_x0 + thumb_w, SAFE_TOP + thumb_h, stroke=CARD_STROKE, line_width=0.5)
+    page.link((thumb_x0, SAFE_TOP, thumb_x0 + thumb_w, SAFE_TOP + thumb_h), link_url)
+
+    head_w = thumb_x0 - 16.0 - SAFE_X0
+    page.fit(SAFE_X0, SAFE_TOP + 9.0, kicker, size=8.4, min_size=6.4, max_width=head_w, bold=True, color=ACCENT)
+    y = SAFE_TOP + 31.0
+    for line in _wrap_text(edition["title"], head_w, 17.0, bold=True):
+        page.text(SAFE_X0, y, line, size=17.0, bold=True)
+        y += 20.0
+    y = page.paragraph(SAFE_X0, y - 4.0, course_note, size=8.2, leading=10.5, max_width=head_w, color=MUTED)
+
+    def section(label: str, paragraphs: Sequence[str], top: float, width: float) -> float:
+        page.text(SAFE_X0, top, label, size=9.2, bold=True, color=ACCENT)
+        cursor = top + 13.5
+        for paragraph in paragraphs:
+            cursor = page.paragraph(SAFE_X0, cursor, paragraph, size=10.0, leading=13.2, max_width=width)
+            cursor += 1.5
+        return cursor + 9.0
+
+    full_w = SAFE_X1 - SAFE_X0
+    y = max(y + 12.0, SAFE_TOP + 78.0)
+    y = section(texts["goal"], [edition["goalTitle"]], y, head_w)
+    y = section(texts["idea"], [edition["summary"]], y, head_w)
+    y = max(y, SAFE_TOP + thumb_h + 20.0)
+    y = section(texts["prerequisites"], [edition["prerequisites"]], y, full_w)
+    y = section(
+        texts["use"],
+        [texts["use1"].format(question=edition["stumblingBlock"]), texts["use2"], texts["use3"]],
+        y,
+        full_w,
+    )
+    y = section(texts["closing"], [edition["openQuestion"]], y, full_w)
+    y = section(texts["answer"], [edition["openQuestionAnswer"]], y, full_w)
+    y = section(texts["fit"], [edition["curriculumAnchor"]], y, full_w)
+
+    page.text(SAFE_X0, y, texts["more"], size=9.2, bold=True, color=ACCENT)
+    y += 13.5
+    rows: list[tuple[str, str, str]] = []
+    if next_comic is not None:
+        rows.append((texts["nextComic"].format(title=next_comic[0]), next_comic[1], next_comic[2]))
+    rows.append((texts["allComics"], unit_link[0], unit_link[1]))
+    rows.append((texts["course"], course_link[0], course_link[1]))
+    for label, shown, url in rows:
+        label_w = page.fit(SAFE_X0, y, label, size=10.0, min_size=8.0, max_width=full_w)
+        shown_x = SAFE_X0 + label_w + 6.0
+        if shown_x + _estimate_text_width(shown, 10.0, bold=True) > SAFE_X1:
+            # A long address gets its own line instead of small print.
+            shown_x = SAFE_X0
+            y += 13.0
+        shown_w = page.fit(shown_x, y, shown, size=10.0, min_size=7.0, max_width=SAFE_X1 - shown_x,
+                           bold=True, color=ACCENT)
+        page.link((shown_x - 2.0, y - 9.5, shown_x + shown_w + 2.0, y + 3.0), url)
+        y += 15.0
+
+    footer = [
+        texts["reuse"].format(title=edition["title"], url=short_url),
+        f"{image_disclosure} {texts['notesDisclosure']}",
+    ]
+    footer_lines = [line for text in footer for line in _wrap_text(text, full_w, 6.8)]
+    footer_y = SAFE_BOTTOM - 8.5 * (len(footer_lines) - 1)
+    page.rect(SAFE_X0, footer_y - 14.0, SAFE_X1, footer_y - 13.4, fill=CARD_STROKE)
+    for line in footer_lines:
+        page.text(SAFE_X0, footer_y, line, size=6.8, color=FAINT)
+        footer_y += 8.5
+    if y > SAFE_BOTTOM - 8.5 * len(footer_lines) - 18.0:
+        raise ValueError(f"teacher notes of '{edition['title']}' do not fit on one page")
+
+
+def render_oer_handout_pdf(*, comic_set: ComicSet, comic: dict, lang: str, out_pdf: Path,
+                           transcript: Sequence[str]) -> None:
+    edition = comic[lang]
+    texts = TEXTS[lang]
+    manifest = comic_set.manifest
+    png_path = comic_set.source_dir / f"{comic['assetSlug']}.{lang}.png"
     img_w_px, img_h_px, img_flate, img_predictor = _extract_png_rgb_flate(png_path)
 
-    margin_x = 22.0
-    cmds: list[str] = []
-
-    # 1. Top Curriculum & Learning-Path Header Card (y_top = 14 .. 84)
-    cmds.append(
-        _rect_cmd(
-            margin_x,
-            14.0,
-            A4_W - margin_x,
-            84.0,
-            stroke=(0.79, 0.84, 0.90),
-            fill=(0.96, 0.98, 1.0),
-            line_width=0.7,
-        )
+    editions = [item for item in comic_set.comics if comic_set.has_edition(item, lang)]
+    position = editions.index(comic)
+    following = editions[position + 1] if position + 1 < len(editions) else None
+    page_url = comic_set.origin + comic_set.comic_page_path(comic, lang)
+    short_url = page_url.removeprefix("https://")
+    # A scan of the printed code and a click in the file are told apart from a visit in the web.
+    qr_url = f"{page_url}?via=qr"
+    link_url = f"{page_url}?via=pdf"
+    series_line = (
+        f"{texts['series'].format(index=position + 1, total=len(editions))} · "
+        f"{manifest['courseTitle'][lang]} · {manifest['unitTitle'][lang]}"
     )
-    # Left sky-blue accent bar
-    cmds.append(_rect_cmd(margin_x, 14.0, margin_x + 4.0, 84.0, fill=(0.01, 0.52, 0.78)))
+    image_disclosure = manifest["imageDisclosure"][lang]
 
-    # OER Badge pill top-right
-    pill_x0 = A4_W - margin_x - 104.0
-    pill_x1 = A4_W - margin_x - 6.0
-    pill_rect = (pill_x0, 17.5, pill_x1, 31.5)
-    cmds.append(
-        _rect_cmd(
-            *pill_rect,
-            stroke=(0.01, 0.52, 0.78),
-            fill=(0.88, 0.95, 0.99),
-            line_width=0.5,
-        )
-    )
-    pill_text = "OER · CC BY 4.0 · DE" if de else "OER · CC BY 4.0 · EN"
-    pill_text_w = _estimate_text_width(pill_text, 6.8, bold=True)
-    cmds.append(
-        _text_cmd(
-            pill_x0 + max(4.0, ((pill_x1 - pill_x0) - pill_text_w) / 2.0),
-            26.8,
-            pill_text,
-            font_key="F2",
-            fontsize=6.8,
-            color=(0.01, 0.41, 0.63),
-        )
+    first = _Page()
+    _comic_page(
+        page=first, lang=lang, texts=texts, edition=edition, transcript=transcript,
+        signature=comic_set.signature, signature_box=comic_set.signature_box,
+        img_w_px=img_w_px, img_h_px=img_h_px, short_url=short_url, qr_url=qr_url, link_url=link_url,
+        series_line=series_line, has_next=following is not None, image_disclosure=image_disclosure,
     )
 
-    # Line 1: Course & Unit (sized cleanly left of pill_rect)
-    max_course_w = pill_x0 - (margin_x + 16.0)
-    course_fs = 7.0
-    while course_fs > 5.4 and _estimate_text_width(course_label, course_fs, bold=True) > max_course_w:
-        course_fs -= 0.2
-    cmds.append(
-        _text_cmd(
-            margin_x + 10.0,
-            26.8,
-            course_label,
-            font_key="F2",
-            fontsize=course_fs,
-            color=(0.01, 0.41, 0.63),
-        )
+    second = _Page()
+    next_comic = None
+    if following is not None:
+        next_url = comic_set.origin + comic_set.comic_page_path(following, lang)
+        next_comic = (following[lang]["title"], next_url.removeprefix("https://"), f"{next_url}?via=pdf")
+    unit_url = comic_set.origin + comic_set.unit_page_path(lang)
+    _teacher_page(
+        page=second, texts=texts, edition=edition,
+        kicker=f"{texts['teacherKicker']} · {series_line}",
+        course_note=f"{manifest['courseTitle'][lang]} · {manifest['courseNote'][lang]}",
+        signature_box=comic_set.signature_box, img_w_px=img_w_px, img_h_px=img_h_px,
+        short_url=short_url, link_url=link_url, next_comic=next_comic,
+        unit_link=(unit_url.removeprefix("https://"), f"{unit_url}?via=pdf"),
+        course_link=(comic_set.origin.removeprefix("https://"), f"{comic_set.origin}/?via=pdf"),
+        image_disclosure=image_disclosure,
     )
 
-    # Line 2: Learning Goal Title
-    goal_prefix = f"Lernziel U1-{order:02d}: " if de else f"Learning Goal U1-{order:02d}: "
-    goal_line = f"{goal_prefix}{edition['goalTitle']}"
-    goal_fs = 9.3
-    max_header_inner_w = (A4_W - margin_x - 8.0) - (margin_x + 10.0)
-    while goal_fs > 7.2 and _estimate_text_width(goal_line, goal_fs, bold=True) > max_header_inner_w:
-        goal_fs -= 0.2
-    cmds.append(
-        _text_cmd(
-            margin_x + 10.0,
-            41.2,
-            goal_line,
-            font_key="F2",
-            fontsize=goal_fs,
-            color=(0.06, 0.09, 0.16),
-        )
-    )
-
-    # Line 3: Learning-Path Sequence (Before -> Current -> Next)
-    lp = edition["learningPath"]
-    lp_prefix = "Lernpfad: " if de else "Learning path: "
-    lp_line = f"{lp_prefix}{lp['before']}   ->   {lp['current']}   ->   {lp['next']}"
-    lp_fs = 7.2
-    while lp_fs > 5.8 and _estimate_text_width(lp_line, lp_fs) > max_header_inner_w:
-        lp_fs -= 0.2
-    cmds.append(
-        _text_cmd(
-            margin_x + 10.0,
-            53.8,
-            lp_line,
-            font_key="F1",
-            fontsize=lp_fs,
-            color=(0.18, 0.23, 0.31),
-        )
-    )
-
-    # Line 4..5: School & University Curriculum Anchoring (wrapped cleanly to <= 2 lines)
-    anchor_prefix = "Lehrplan-Einordnung: " if de else "Curriculum fit: "
-    anchor_text = f"{anchor_prefix}{edition['curriculumAnchor']}"
-    anchor_fs = 6.5
-    anchor_lines = _wrap_text(anchor_text, max_header_inner_w, anchor_fs)
-    while anchor_fs > 5.4 and len(anchor_lines) > 2:
-        anchor_fs -= 0.2
-        anchor_lines = _wrap_text(anchor_text, max_header_inner_w, anchor_fs)
-    for idx, aline in enumerate(anchor_lines[:2]):
-        cmds.append(
-            _text_cmd(
-                margin_x + 10.0,
-                66.2 + idx * 9.0,
-                aline,
-                font_key="F1",
-                fontsize=anchor_fs,
-                color=(0.30, 0.36, 0.45),
-            )
-        )
-
-    # 2. Invisible Searchable Text Layer (`3 Tr`, placed inside comic region for Google Search / Ctrl+F)
-    img_h = 680.0
-    img_w = img_h * (img_w_px / float(img_h_px))
-    img_x0 = (A4_W - img_w) / 2.0
-    img_y_top0 = 89.0
-
-    searchable_paragraphs = [
-        edition["title"],
-        edition["goalTitle"],
-        edition["summary"],
-        edition["openQuestion"],
-        edition["curriculumAnchor"],
-        ", ".join(edition.get("keywords", [])),
-        *transcript_panels,
-    ]
-    search_y = img_y_top0 + 14.0
-    for paragraph in searchable_paragraphs:
-        for sline in _wrap_text(paragraph, img_w - 16.0, 7.0):
-            if search_y > img_y_top0 + img_h - 8.0:
-                break
-            cmds.append(
-                _text_cmd(
-                    img_x0 + 8.0,
-                    search_y,
-                    sline,
-                    font_key="F1",
-                    fontsize=7.0,
-                    invisible=True,
-                )
-            )
-            search_y += 9.5
-
-    # 3. Center Hero 2K Comic Image (y_top = 89 .. 769 -> height 680 pt, 9:16 width = 382.5 pt)
-    img_pdf_y = A4_H - (img_y_top0 + img_h)
-    cmds.append(f"q {img_w:.3f} 0 0 {img_h:.3f} {img_x0:.3f} {img_pdf_y:.3f} cm /Im1 Do Q")
-    cmds.append(
-        _rect_cmd(
-            img_x0,
-            img_y_top0,
-            img_x0 + img_w,
-            img_y_top0 + img_h,
-            stroke=(0.78, 0.83, 0.88),
-            line_width=0.6,
-        )
-    )
-
-    # 4. Bottom OER Attribution, AI Transparency & QR Code Footer (y_top = 774 .. 828)
-    cmds.append(
-        _rect_cmd(
-            margin_x,
-            774.0,
-            A4_W - margin_x,
-            828.0,
-            stroke=(0.79, 0.84, 0.90),
-            fill=(0.97, 0.98, 0.99),
-            line_width=0.6,
-        )
-    )
-
-    qr_rect = (A4_W - margin_x - 51.0, 777.0, A4_W - margin_x - 3.0, 825.0)
-    cmds.extend(_qr_vector_cmds(*qr_rect, web_url))
-
-    short_url = web_url.removeprefix("https://")
-    text_right = qr_rect[0] - 8.0
-
-    if de:
-        f_line1 = f"Kostenloses OER-Lernblatt aus SkillPilot · Interaktiv im KI-Coach: {short_url}"
-        f_line2 = (
-            "Freie Lizenz CC BY 4.0 (Namensnennung: SkillPilot · skillpilot.com) – "
-            "frei nutzbar für Unterricht, Arbeitsblätter, Moodle/IServ & Selbststudium."
-        )
-        f_line3 = (
-            "KI-Transparenz (Art. 50 KI-VO): Erstellt mit Google Gemini Notebook (Nano Banana 3) "
-            "aus eigenen SkillPilot-Lehrtexten, mehrstufig fachlich geprüft."
-        )
-    else:
-        f_line1 = f"Free OER Classroom & Study Sheet from SkillPilot · Interactive AI Coach: {short_url}"
-        f_line2 = (
-            "Open License CC BY 4.0 (Attribution: SkillPilot · skillpilot.com) – "
-            "free to print, share, and embed in classrooms, LMS courses & self-study."
-        )
-        f_line3 = (
-            "AI Transparency (EU AI Act Art. 50): Generated with Google Gemini Notebook (Nano Banana 3) "
-            "from SkillPilot teaching texts, math-QA verified."
-        )
-
-    max_footer_w = text_right - (margin_x + 8.0)
-    f1_fs = 7.1
-    while f1_fs > 5.4 and _estimate_text_width(f_line1, f1_fs, bold=True) > max_footer_w:
-        f1_fs -= 0.2
-    cmds.append(
-        _text_cmd(
-            margin_x + 8.0,
-            787.0,
-            f_line1,
-            font_key="F2",
-            fontsize=f1_fs,
-            color=(0.01, 0.41, 0.63),
-        )
-    )
-
-    f2_fs = 6.5
-    while f2_fs > 5.2 and _estimate_text_width(f_line2, f2_fs) > max_footer_w:
-        f2_fs -= 0.2
-    cmds.append(
-        _text_cmd(
-            margin_x + 8.0,
-            802.0,
-            f_line2,
-            font_key="F1",
-            fontsize=f2_fs,
-            color=(0.18, 0.23, 0.31),
-        )
-    )
-
-    f3_fs = 6.2
-    while f3_fs > 5.0 and _estimate_text_width(f_line3, f3_fs) > max_footer_w:
-        f3_fs -= 0.2
-    cmds.append(
-        _text_cmd(
-            margin_x + 8.0,
-            816.5,
-            f_line3,
-            font_key="F1",
-            fontsize=f3_fs,
-            color=(0.38, 0.45, 0.54),
-        )
-    )
-
-    link_rects = (
-        pill_rect,
-        (margin_x + 8.0, 777.0, text_right, 792.0),
-        qr_rect,
-    )
-    metadata = {
-        "title": f"{edition['title']} — SkillPilot OER ({lang.upper()}, CC BY 4.0)",
-        "author": "SkillPilot (https://skillpilot.com) — CC BY 4.0",
-        "subject": f"{course_label} | {edition['goalTitle']} | {edition['curriculumAnchor']}",
+    title = f"{edition['title']} – SkillPilot"
+    producer = "SkillPilot comic sheet generator"
+    info = {
+        "title": title,
+        "author": "SkillPilot (https://skillpilot.com)",
+        "subject": f"{edition['goalTitle']} | {manifest['courseTitle'][lang]} · {manifest['unitTitle'][lang]}",
         "keywords": ", ".join(edition.get("keywords", [])),
-        "creator": "SkillPilot OER Handout Generator (CC BY 4.0)",
-        "producer": "SkillPilot Pure-Python PDF 1.4 Writer",
+        "creator": producer,
+        "producer": producer,
     }
-
+    xmp = build_xmp_packet(
+        title=title, description=edition["summary"], keywords=edition.get("keywords", []), lang=lang,
+        page_url=page_url, license_url=manifest["licenseUrl"],
+        rights="CC BY 4.0 SkillPilot (https://skillpilot.com)", producer=producer,
+    )
     pdf_bytes = _assemble_pdf_document(
-        content_stream="\n".join(cmds).encode("ascii"),
-        img_w_px=img_w_px,
-        img_h_px=img_h_px,
-        img_flate=img_flate,
-        img_predictor=img_predictor,
-        link_rects_topdown=link_rects,
-        web_url=web_url,
-        metadata=metadata,
+        pages=(first, second), img_w_px=img_w_px, img_h_px=img_h_px, img_flate=img_flate,
+        img_predictor=img_predictor, info=info, xmp=xmp, lang=lang,
     )
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     out_pdf.write_bytes(pdf_bytes)
 
 
-def generate_all_u1_oer_pdfs(out_dir: Path = DEFAULT_OUT_DIR) -> int:
-    if not HANDOUTS_JSON.exists():
-        print(f"No OER handout manifest at {HANDOUTS_JSON}; skipping PDF generation.")
-        return 0
+def _transcript(comic_set: ComicSet, comic: dict, lang: str) -> list[str]:
+    return [str(panel) for panel in comic[lang].get("panels", [])]
 
-    manifest = json.loads(HANDOUTS_JSON.read_text(encoding="utf-8"))
-    storyboards_by_slug = {}
-    storyboards_path = U1_COMICS_DIR / "storyboards.json"
-    if storyboards_path.exists():
-        for sb in json.loads(storyboards_path.read_text(encoding="utf-8")):
-            storyboards_by_slug[sb["slug"]] = sb
 
-    base_origin = manifest["baseWebOrigin"].rstrip("/")
-    course_slug = manifest["courseSlug"]
-    unit_slug = manifest["unitSlug"]
-
-    out_dir.mkdir(parents=True, exist_ok=True)
-    generated_names: set[str] = set()
+def generate_all_oer_pdfs(out_root: Path | None = None) -> int:
+    """Write the printable sheet of every comic edition. `out_root` replaces `app/public/comics`."""
     count = 0
-
-    for item in manifest["handouts"]:
-        asset_slug = item["assetSlug"]
-        route_slug = item["routeSlug"]
-        order = int(item["order"])
-        sb = storyboards_by_slug.get(asset_slug, {})
-
-        for lang in ("de", "en"):
-            png_path = U1_COMICS_DIR / f"{asset_slug}.{lang}.png"
-            if not png_path.exists():
-                continue
-
-            web_url = (
-                f"{base_origin}/comics/{course_slug}/{unit_slug}/{route_slug}"
-                if lang == "de"
-                else f"{base_origin}/comics/{course_slug}/{unit_slug}/{route_slug}/en"
-            )
-            pdf_name = f"{asset_slug}.{lang}.oer.pdf"
-            out_pdf = out_dir / pdf_name
-
-            sb_lang = sb.get(lang, {})
-            source_excerpt = [
-                line.strip()
-                for line in str(sb_lang.get("source", "")).splitlines()
-                if line.strip() and not line.startswith("#")
-            ]
-
-            render_oer_handout_pdf(
-                png_path=png_path,
-                out_pdf=out_pdf,
-                lang=lang,
-                course_label=manifest["courseLabel"][lang],
-                order=order,
-                web_url=web_url,
-                edition=item[lang],
-                transcript_panels=source_excerpt,
-            )
-            generated_names.add(pdf_name)
-            count += 1
-
-    # Remove stale OER PDFs whose source PNG is absent
-    for existing_pdf in out_dir.glob("*.oer.pdf"):
-        if existing_pdf.name not in generated_names:
-            existing_pdf.unlink()
-
-    print(f"Generated {count} 1-page DIN-A4 OER handout PDF(s) in {out_dir}.")
+    for comic_set in load_comic_sets():
+        out_dir = (
+            comic_set.public_dir if out_root is None else out_root / comic_set.course_slug / comic_set.unit_slug
+        )
+        out_dir.mkdir(parents=True, exist_ok=True)
+        generated: set[str] = set()
+        for comic in comic_set.comics:
+            for lang in comic_set.languages:
+                if not comic_set.has_edition(comic, lang):
+                    continue
+                name = f"{comic['assetSlug']}.{lang}.oer.pdf"
+                render_oer_handout_pdf(
+                    comic_set=comic_set, comic=comic, lang=lang, out_pdf=out_dir / name,
+                    transcript=_transcript(comic_set, comic, lang),
+                )
+                generated.add(name)
+                count += 1
+        for existing in out_dir.glob("*.oer.pdf"):
+            if existing.name not in generated:
+                existing.unlink()
+    print(f"Generated {count} printable comic sheet(s).")
     return count
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate 1-page DIN-A4 OER PDFs for verified SkillPilot comics.")
-    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Target directory for .oer.pdf files")
+    parser = argparse.ArgumentParser(description="Generate the printable sheets (PDF) of the idea comics.")
+    parser.add_argument("--out-root", type=Path, default=None, help="Write below this folder instead of app/public/comics")
     args = parser.parse_args()
-    generate_all_u1_oer_pdfs(args.out_dir)
+    generate_all_oer_pdfs(args.out_root)
 
 
 if __name__ == "__main__":

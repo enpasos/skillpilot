@@ -8,7 +8,7 @@ import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
 import { BadgeCheck, BookOpen } from 'lucide-react'
-import { LINEAR_ALGEBRA_LANDSCAPE_ID } from '../data/linearAlgebraComics'
+import { comicCoursePathForLandscape } from '../utils/comicLinks'
 import { QualityStatusBadge, MaturityBadge, QualityLegend, CourseQualityLadder } from '../components/CurriculumQualityBadge'
 import { CurriculumQualityFilter as QualityFilterControls } from '../components/CurriculumQualityFilter'
 import { ChampionRoleManager, type ChampionRole } from '../components/ChampionRoleManager'
@@ -589,19 +589,19 @@ export const CurriculaView: React.FC = () => {
                       <span className="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-text-secondary">
                         {t.curriculaPage.stats.goals}: {curriculum.totalAtomicGoals}
                       </span>
-                      {import.meta.env.MODE !== 'package-consumer' && curriculum.curriculumId === LINEAR_ALGEBRA_LANDSCAPE_ID && (
-                        <Link
-                          to="/comics"
+                      {comicCoursePathForLandscape(curriculum.curriculumId, localizedLanguage) && (
+                        <a
+                          href={comicCoursePathForLandscape(curriculum.curriculumId, localizedLanguage)}
                           data-testid="curriculum-comics-link"
                           className="inline-flex items-center gap-1.5 rounded-full border border-sky-500/40 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-700 hover:bg-sky-500/20 dark:text-sky-300 transition-colors"
                         >
                           <BookOpen aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                           <span>
                             {localizedLanguage === 'en'
-                              ? 'Idea Comics & A4 OER Sheets (U1)'
-                              : 'Ideen-Comics & A4-OER-Blätter (U1)'}
+                              ? 'Idea comics with printable sheets'
+                              : 'Ideen-Comics mit Blättern zum Ausdrucken'}
                           </span>
-                        </Link>
+                        </a>
                       )}
                     </div>
 

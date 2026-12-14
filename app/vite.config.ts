@@ -64,6 +64,10 @@ const PACKAGE_CONSUMER_SOURCE_REPLACEMENTS = new Map([
     path.resolve(APP_ROOT, 'src', 'packageConsumer', 'gymnasiumDurationOfferings.ts'),
   ],
   [
+    path.resolve(APP_ROOT, 'src', 'generated', 'comicIndex'),
+    path.resolve(APP_ROOT, 'src', 'packageConsumer', 'comicIndex.ts'),
+  ],
+  [
     path.resolve(APP_ROOT, 'src', 'utils', 'curriculumDisplay'),
     path.resolve(APP_ROOT, 'src', 'packageConsumer', 'curriculumDisplay.ts'),
   ],
