@@ -10,6 +10,11 @@
 // The first worker that carries the allowlist therefore does not wait: it takes over at once and
 // reloads the open SkillPilot windows, so that each of them shows one coherent version. It leaves
 // a mark in Cache Storage. A worker that finds the mark waits for the old tabs as before.
+//
+// Limits. The mark says that a worker with the allowlist was active once: after a rollback to a
+// build without the allowlist the takeover does not repeat. A window is loaded anew at the
+// address the browser reports for it. Chromium reports the address the application last set,
+// other browsers may report the address the document was opened with.
 (() => {
   const POLICY_CACHE = 'skillpilot-navigation-policy'
   const ALLOWLIST_MARK = '/__skillpilot/navigation-allowlist'
@@ -53,7 +58,8 @@
     // a fragment only jumps to it and keeps its version until its next navigation.
     takeover.then((windows) => {
       for (const client of windows) {
-        client.navigate(client.url).catch(() => undefined)
+        // A browser without WindowClient.navigate keeps the window as it is.
+        Promise.resolve().then(() => client.navigate(client.url)).catch(() => undefined)
       }
     })
   })

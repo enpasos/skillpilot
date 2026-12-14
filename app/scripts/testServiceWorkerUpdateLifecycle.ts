@@ -344,6 +344,9 @@ try {
   }
 
   // Once per browser: a worker from before the allowlist is replaced without waiting.
+  // The visitor here has no learning session, so the earlier application leaves the comic address
+  // as it is. With a session it rewrites the address to the cockpit, and the takeover then loads
+  // the cockpit anew; the comic shows on the next visit of its address.
   const takeoverContext = await browser.newContext({ locale: 'de-DE', serviceWorkers: 'allow' })
   try {
     currentVersion = versions.beforeAllowlist

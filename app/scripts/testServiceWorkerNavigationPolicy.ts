@@ -11,6 +11,7 @@ import {
 } from '../serviceWorkerLifecyclePolicy'
 import {
   serviceWorkerAnswersWithShell,
+  serviceWorkerAuthoringPages,
   serviceWorkerPrecacheGlobIgnores,
   serviceWorkerShellPages,
   serviceWorkerShellSections,
@@ -71,6 +72,9 @@ const networkOnlyNavigations = [
   '/comicsandmore',
   '/some-page-of-tomorrow',
   '/some-page-of-tomorrow/de?via=qr',
+  '/workbench/below',
+  '/statsx',
+  '/startsomething',
 ]
 
 for (const urlPath of networkOnlyNavigations) {
@@ -100,6 +104,8 @@ const applicationNavigations = [
   '/legal',
   '/lernzielbuch',
   '/lernziel-feedback?book=example',
+  '/workbench',
+  '/quality-dashboard?subject=example',
 ]
 
 for (const urlPath of applicationNavigations) {
@@ -110,13 +116,22 @@ for (const urlPath of applicationNavigations) {
   )
 }
 
-// The worker answers with the shell only where the server does: every allowed address is one
-// SpaController forwards to index.html.
+// The worker answers with the shell only where the server does: every allowed section and page
+// is one SpaController forwards to index.html.
 const spaController = readFileSync(
   new URL('../../backend/src/main/java/com/skillpilot/backend/controller/SpaController.java', import.meta.url),
   'utf8',
 )
-const forwarded = new Set(Array.from(spaController.matchAll(/"(\/[^"]*)"/gu), match => match[1]))
+const forwardMethod = spaController.indexOf('public String redirect()')
+const forwardMapping = spaController.lastIndexOf('@RequestMapping(value = {', forwardMethod)
+assert.ok(
+  forwardMethod > 0 && forwardMapping > 0,
+  'SpaController must list the addresses it forwards to the application shell',
+)
+const forwarded = new Set(Array.from(
+  spaController.slice(forwardMapping, forwardMethod).matchAll(/"(\/[^"]*)"/gu),
+  match => match[1],
+))
 for (const section of serviceWorkerShellSections) {
   assert.ok(
     forwarded.has(`/${section}`) && forwarded.has(`/${section}/**`),
@@ -127,6 +142,17 @@ for (const page of serviceWorkerShellPages) {
   assert.ok(forwarded.has(`/${page}`), `the server must hand /${page} to the application shell`)
   assert.ok(!forwarded.has(`/${page}/**`), `/${page} has no shell address below it`)
 }
+
+// The one group the server does not hand out: the authoring pages the application draws.
+const application = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
+const authoringList = /const REPOSITORY_AUTHORING_PATHS = \[([^\]]*)\]/u.exec(application)?.[1]
+assert.ok(authoringList, 'App.tsx must list its authoring pages')
+const authoringPaths = Array.from(authoringList.matchAll(/'(\/[^']*)'/gu), match => match[1])
+assert.deepEqual(
+  authoringPaths.filter(pagePath => !forwarded.has(pagePath)).sort(),
+  serviceWorkerAuthoringPages.map(page => `/${page}`).sort(),
+  'the authoring pages the server does not forward must be exactly the ones the worker answers',
+)
 
 assert.equal(
   serviceWorkerRegisterType,
@@ -192,6 +218,8 @@ const runTakeoverWorker = async (state: { activeWorker: boolean; marked: boolean
     }
     return client
   }
+  // A browser without WindowClient.navigate must not stop the reload of the other windows.
+  const windowWithoutNavigate = { url: 'https://skillpilot.example/faq', frameType: 'top-level' }
   const windows = [
     fakeClient('https://skillpilot.example/comics/linear-algebra/u1/row-picture?via=qr', 'top-level'),
     fakeClient('https://skillpilot.example/learner?l=example', 'auxiliary'),
@@ -210,7 +238,7 @@ const runTakeoverWorker = async (state: { activeWorker: boolean; marked: boolean
     skipWaiting: async () => { calls.skipWaiting += 1 },
     clients: {
       claim: async () => { calls.claim += 1 },
-      matchAll: async () => windows,
+      matchAll: async () => [windowWithoutNavigate, ...windows],
     },
   }
   vm.runInNewContext(takeoverSource, {

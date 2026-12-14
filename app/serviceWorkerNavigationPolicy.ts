@@ -1,7 +1,8 @@
 /**
  * The stored application shell answers a browser navigation only where the
  * server answers with the shell as well (`SpaController`) and where an
- * outdated shell does no harm. Every other address reaches the network.
+ * outdated shell does no harm, and for the authoring pages below. Every other
+ * address reaches the network.
  *
  * An installed worker therefore never hides a page the server gains later.
  * Workers built before the allowlist did the opposite: they answered every
@@ -39,10 +40,29 @@ export const serviceWorkerShellSections = [
  */
 export const serviceWorkerShellPages = ['lernzielbuch', 'lernziel-feedback'] as const
 
+/**
+ * The authoring pages of the repository build (`REPOSITORY_AUTHORING_PATHS` in
+ * `src/App.tsx`, without `/users`, which is a section above). The server hands
+ * none of them to the application, so a direct entry works only in a browser
+ * with an installed worker. People who work with these pages rely on that; it
+ * stays as it was.
+ */
+export const serviceWorkerAuthoringPages = [
+  'workbench',
+  'flashcard-editor',
+  'graph-editor',
+  'canonical-cluster-editor',
+  'composition-view-editor',
+  'semantic-atomicity-review',
+  'goal-visualization-qa',
+  'quality-dashboard',
+  'curriculum-mapping-workbench',
+] as const
+
 export const serviceWorkerNavigationFallbackAllowlist = [
   /^\/(?:\?|$)/,
   new RegExp(`^/(?:${serviceWorkerShellSections.join('|')})(?:/|\\?|$)`),
-  new RegExp(`^/(?:${serviceWorkerShellPages.join('|')})(?:\\?|$)`),
+  new RegExp(`^/(?:${[...serviceWorkerShellPages, ...serviceWorkerAuthoringPages].join('|')})(?:\\?|$)`),
 ]
 
 /** Exceptions inside the allowed sections: downloads and the return from the sign-in. */

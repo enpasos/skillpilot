@@ -7,9 +7,10 @@ import { serviceWorkerImportScripts } from './serviceWorkerLifecyclePolicy'
 /**
  * Writes the scripts the generated worker imports into every build.
  *
- * A worker that imports a missing file never installs. The scripts therefore
- * do not live in `public/`, which the package-consumer build does not copy:
- * the build that names them in the worker also writes them.
+ * A worker whose import fails registers no handler at all: it stores nothing
+ * and answers nothing. The scripts therefore do not live in `public/`, which
+ * the package-consumer build does not copy: the build that names them in the
+ * worker also writes them.
  */
 export const serviceWorkerImportScriptsPlugin = (): Plugin => ({
   name: 'skillpilot-service-worker-import-scripts',
