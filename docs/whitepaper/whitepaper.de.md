@@ -1,5 +1,5 @@
 # SkillPilot Whitepaper (DE)
-**Version:** 1.0.28 · **Projekt:** SkillPilot · *Ein Teil der Illustrationen ist KI-generiert.*
+**Version:** 1.0.29 · **Projekt:** SkillPilot · *Ein Teil der Illustrationen ist KI-generiert.*
 
 ---
 
@@ -19,7 +19,7 @@ Grundlage sind die **geltenden Curricula**, etwa staatliche Lehrpläne, Modulhan
 
 **Der Coach begleitet die Arbeit am nächsten Ziel; SkillPilot hält den Fortschritt fest.** Die KI erklärt, gibt Hinweise und bespricht eigene Lösungsversuche. SkillPilot verwaltet den Lernstand und bestimmt die erreichbaren nächsten Ziele. Ein **Lernplan** ergänzt diesen Weg um das Tages- oder Wochenpensum. Er zeigt Rückstand oder Vorarbeit für jedes Fach getrennt, damit aus dem Lehrplan ein überschaubarer Lernalltag wird (Abschnitte 3.2–3.4).
 
-**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben für ihre aktuell geprüften Gymnasialcurricula M7 erreicht**, den vollständig abgeschlossenen maschinellen QS-Stand. Die menschliche Erprobung durch Curriculum Champions wird separat ausgewiesen; M7 bescheinigt keine menschliche Freigabe oder Unterrichtswirksamkeit (Abschnitt 5.1).
+**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben für ihre aktuell geprüften Gymnasialcurricula M7 erreicht**, den vollständig abgeschlossenen maschinellen QS-Stand. Die menschliche Erprobung durch Curriculum Champions wird separat ausgewiesen; M7 bescheinigt keine menschliche Freigabe oder Unterrichtswirksamkeit. Der Ausbau zu didaktisch geprüften Lerneinheiten beginnt in Mathematik und Physik (Abschnitt 5.1).
 
 Als nächster Ausbau sollen **passende Lernmaterialien** wie Bücher, Videos und Übungen an diese Ziele und Lernpläne angebunden werden. Lehrkräfte und Lernende sollen geeignete Angebote selbst auswählen können. Wir beginnen mit Physik Libre (Abschnitt 5.2).
 
@@ -59,7 +59,7 @@ Für verlässliche Lernführung braucht es daneben eine eindeutige Grundlage: We
 
 **Gemeinsame Vorarbeit, individuelle Lernbegleitung:** Die Skill-Landschaft wird vor ihrer Nutzung aufgebaut, nach festgelegten Qualitätsverfahren geprüft und fortlaufend gepflegt (Abschnitt 5.1). Besonders leistungsfähige KI-Systeme können bei der anspruchsvollen Erschließung der Lehrpläne helfen. Diese wiederverwendbare Arbeit kommt allen Lernenden zugute. Die KI für den späteren Lerndialog muss dafür nicht dieselbe sein; sie muss die fachlichen, didaktischen und technischen Anforderungen der Lernbegleitung erfüllen.
 
-Die **Plugin- und Adapterarchitektur entkoppelt den fachlichen Kern vom konkreten KI-Anbieter**. Die Provideradapter stellen die Werkzeuge über das **Model Context Protocol (MCP)** bereit. Eine neue KI-Anbindung muss unter anderem Coach-Anweisungen laden, Werkzeuge zuverlässig aufrufen, Authentisierung und Lernsession sicher handhaben sowie die benötigten Bilder und Lernkarten darstellen können. MCP standardisiert den Werkzeugzugriff, garantiert diese Fähigkeiten aber nicht. Verbindliche Entscheidungen über Lernzustand, Berechtigungen und Navigation bleiben im gemeinsamen SkillPilot-Kern; jede konkrete Anbindung wird gesondert geprüft.
+Die **Plugin- und Adapterarchitektur entkoppelt den fachlichen Kern vom konkreten KI-Anbieter**. Die Provideradapter stellen die Werkzeuge über das **Model Context Protocol (MCP)** bereit. Eine neue KI-Anbindung muss unter anderem Coach-Anweisungen laden, Werkzeuge zuverlässig aufrufen, Authentisierung und Lernsession sicher handhaben sowie die benötigten Bilder und Karteikarten darstellen können. MCP standardisiert den Werkzeugzugriff, garantiert diese Fähigkeiten aber nicht. Verbindliche Entscheidungen über Lernzustand, Berechtigungen und Navigation bleiben im gemeinsamen SkillPilot-Kern; jede konkrete Anbindung wird gesondert geprüft.
 
 **Ziel ist die Wahlfreiheit unter geeigneten KI-Umgebungen.** Perspektivisch kann dazu auch eine lokal auf dem eigenen Gerät betriebene KI gehören, sofern die erforderlichen Fähigkeiten und eine geprüfte Anbindung vorhanden sind. Der heutige Claude-Zugang ist ein konkreter Einstieg, keine dauerhafte Festlegung der Architektur auf diesen Anbieter. Eine bereits verfügbare lokale Lerncoach-Anbindung wird damit nicht behauptet.
 
@@ -87,13 +87,23 @@ Lehrpläne, Modulhandbücher und Standards liefern die verbindlichen Anforderung
 
 So entstehen mehrere mögliche Lernwege statt einer einzigen starren Reihenfolge. Formale Prüfungen sichern die Struktur ab, etwa gegen Zirkelbezüge. Die inhaltliche Qualitätssicherung prüft darüber hinaus, ob die Ziele fachlich richtig und ihre Voraussetzungen didaktisch sinnvoll sind (Abschnitt 5.1). Die [Graph-Definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition.de/) erläutert das formale Modell; Änderungen werden versioniert und geprüft (Abschnitt 6).
 
+Eine **Lerneinheit** bündelt Ziele, die fachlich zusammengehören. Die **Lernkarte** im Cockpit zeigt die Lernlandkarte Einheit für Einheit: Ein Einstieg zeigt, worum es geht und wozu es gut ist. Darauf folgen die Lernziele und die Aufgaben, in denen das Gelernte selbstständig angewendet wird. Die Pfeile führen von der Vorbereitung zur Anwendung. Größere Einheiten enthalten weitere Einheiten; so führt die Karte vom Fach über Schulstufe, Jahrgang und Themenbereich bis zum einzelnen Ziel.
+
+![Lernkarte der Einheit „Ort, Geschwindigkeit und Strecke“: ein Einstieg, drei Lernziele und drei Prüfungen, mit Pfeilen verbunden. Einstieg, erstes Lernziel und seine Prüfung sind abgehakt, ein Lernziel ist aktiv.](learning-map-unit.de.png)
+
+*Die Lerneinheit „Ort, Geschwindigkeit und Strecke“ auf der Lernkarte, mit Beispieldaten einige Lernschritte nach dem Cockpit oben: Einstieg, erstes Lernziel und seine Prüfung sind geschafft, „Gleichförmige Bewegung und Geschwindigkeit“ ist das aktive Ziel, die übrigen sind offen.*
+
+Stufenpläne ordnen die Einheiten für das jeweilige Bundesland und Dauermodell ein. Innerhalb eines Plans kann »after« eine sinnvolle Reihenfolge unter erreichbaren Einheiten angeben. Ob für ein einzelnes Ziel noch eine Grundlage fehlt, ergibt sich aus seinen fachlichen Voraussetzungen.
+
 #### Fachübergreifende Voraussetzungen: Mathematik und Physik
 
-**Die Lernlandkarte verbindet bereits Mathematik und Physik durch konkrete `requires`-Verknüpfungen.** So setzt „Bewegungen mit Weg-Zeit-Diagrammen beschreiben“ unter anderem „Achsen, Skalen und Einheiten lesen“ voraus. Bei „Bewegungen mit Diagrammen untersuchen“ kommt eine weitere Grundlage hinzu. Lernende bestimmen aus zwei Messwerten und dem Zeitintervall die Änderung pro Zeiteinheit.
+**Die Lernlandkarte verbindet bereits Mathematik und Physik durch konkrete `requires`-Verknüpfungen.** So setzt das Physikziel „Gleichförmige Bewegung und Geschwindigkeit“ neben „Bewegungen messen und im t-s-Diagramm darstellen“ auch das Mathematikziel „Lineare Funktionen beschreiben“ voraus. Wer ein Ziel auf der Lernkarte auswählt, sieht am Rand, was es aus anderen Einheiten braucht und wo es später gebraucht wird.
+
+![Dieselbe Lernkarte mit dem ausgewählten Ziel „Gleichförmige Bewegung und Geschwindigkeit“. Links steht unter „Braucht aus anderen Einheiten“ das Ziel „Lineare Funktionen beschreiben“, rechts unter „Wird gebraucht in anderen Einheiten“ das Ziel „Bezugssysteme und Geschwindigkeitsüberlagerung“.](learning-map-connections.de.png)
+
+*Dieselbe Einheit mit ausgewähltem Ziel: Hervorgehoben sind seine Voraussetzung in der Einheit und die Schritte, die darauf aufbauen. Links steht die Voraussetzung aus der Mathematik, rechts ein Ziel einer anderen Physikeinheit, das dieses Ziel braucht.*
 
 Die mathematischen Grundlagen behalten ihre eigenen Lernziel-IDs und den bereits gespeicherten Lernstand. SkillPilot kann diesen Stand dadurch auch beim Lernen in Physik berücksichtigen. Die persönliche Auswahl umfasst auch die dafür notwendigen Voraussetzungen. Eine mathematische Grundlage kann so zum Lernen in Physik gehören, ohne dass zugleich das gesamte Mathematikcurriculum ausgewählt wird.
-
-Eine **Lerneinheit** bündelt Ziele, die fachlich zusammengehören. Stufenpläne ordnen sie für das jeweilige Bundesland und Dauermodell ein. Innerhalb eines Plans kann »after« eine sinnvolle Reihenfolge unter erreichbaren Einheiten angeben. Ob für ein einzelnes Ziel noch eine Grundlage fehlt, ergibt sich aus seinen fachlichen Voraussetzungen.
 
 #### Vier Ebenen der Personalisierung
 
@@ -152,17 +162,17 @@ Der Weg zum Lernziel hängt davon ab, was gelernt werden soll. SkillPilot verbin
 - **Sich merken:** Vokabeln, Notation oder ausgewählte Formeln werden bei Bedarf gezielt wiederholt.
 - **Selbstständig Anwenden:** Übungs- und Prüfungsaufgaben verlangen eine eigenständige Bearbeitung, etwa auf Papier mit anschließendem Foto-Upload. Der Coach bespricht und bewertet Lösungen nach den jeweiligen Aufgabenvorgaben.
 
-In einem Kontext wie „Mathematik, Jahrgangsstufe 7“ oder „Leistungskurs Physik, Hessen, Abiturvorbereitung“ verbinden **modellierte Lernrouten** diese Lernformen. Eine mögliche Route führt von Orientierung über angeleitetes Verstehen zur selbstständigen Anwendung. Notwendiges Memorieren kann parallel laufen. Die Voraussetzungen und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt; es gibt keinen starren Vier-Schritte-Ablauf. Ein schematisches Beispiel zeigt der Anhang.
+Eine **Lerneinheit** verbindet diese Lernformen, wie die Lernkarte in Abschnitt 3.1 zeigt: Der Einstieg gibt Orientierung, die Lernziele werden im Gespräch mit dem Coach erarbeitet, und die Aufgaben verlangen die selbstständige Anwendung. Karteikarten zu einem Lernziel kommen hinzu, sobald dieses Ziel geschafft ist. Die Voraussetzungen und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt; es gibt keinen starren Ablauf.
 
-**Orientierung** macht den Sinn eines Themas und seine konkreten Möglichkeiten erfahrbar. Sie lädt zur persönlichen Auseinandersetzung ein und prüft kein Fachwissen. Die bloße Auswahl eines vorgeschlagenen Interesses startet zunächst die dazu passende Vertiefung. Der vorhandene Mastery-Zustand bedeutet bei diesem Zieltyp abgeschlossene Orientierung, keine fachliche Beherrschung; ein zusätzlicher Abschlussmarker wird nicht gespeichert.
+**Orientierung** eröffnet eine Lerneinheit. Der Einstieg zeigt, worum es in diesem Teil des Lehrplans geht und wozu er gut ist, und er soll neugierig machen. Im Cockpit in Abschnitt 3.1 fragt er, wie weit ein Wagen gefahren sein kann, der wieder an derselben Marke steht. Ein Einstieg prüft kein Fachwissen und legt keine Richtung fest: Die Themenbereiche, die er nennt, werden alle gelernt. Der vorhandene Mastery-Zustand bedeutet bei diesem Zieltyp abgeschlossene Orientierung, keine fachliche Beherrschung; ein zusätzlicher Abschlussmarker wird nicht gespeichert.
 
 Für notwendige Merkinhalte ergänzt **Spaced Repetition** die Arbeit mit Erklärungen und Aufgaben: Das Karteikartensystem (SRS) plant, wann Karten wiederholt werden, während der Skill-Graph die nächsten Lernziele bestimmt. Gewöhnliches Karteikartenüben verändert nur den Wiederholungsplan. Die Beherrschung eines Memorierziels wird aus dem serverseitigen Kartenstatus und dem gesonderten **Verified Recall**, einem Abruf ohne Hilfen, abgeleitet. Diese Trennung bleibt auch im Cockpit sichtbar.
 
-**Übungs- und Prüfungsknoten** führen zur eigenständigen Anwendung. In Mathematik Sek I sind Jahrgangsprüfungen unter „Prüfungen Jahrgangsstufe …“ eingeordnet; in Sek II kommen passende Klausur- und Abituraufgaben hinzu. Ihr Prüfstand gehört zur jeweiligen Curriculum-QS. Weitere Aufgabenformate, etwa für Programmieren, Schreiben oder Sprechen, bleiben ausbaubar.
+**Übungs- und Prüfungsaufgaben** führen zur eigenständigen Anwendung. Eine Aufgabe steht in der Einheit der Lernziele, die sie prüft; in der Sek II kommen passende Klausur- und Abituraufgaben hinzu. Ihr Prüfstand gehört zur jeweiligen Curriculum-QS. Weitere Aufgabenformate, etwa für Programmieren, Schreiben oder Sprechen, bleiben ausbaubar.
 
 Wer das Thema bereits kennt, kann am Prüfungsziel der Einheit eine angebotene Prüfung direkt beginnen. Ein Ergebnis wird erst durch die gezeigte Leistung belegt. Was eine bestandene Prüfung belegt, bestimmen die tatsächlich geforderte Leistung und ihr Bewertungsmaßstab. Eine schriftliche Auswertung belegt beispielsweise keinen selbst durchgeführten Versuch.
 
-Für fachliche Einheiten wird ein [neuer Abschlussentwurf](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) beraten: Erarbeiten und direkter Nachweis sollen zum selben ausgewiesenen Anspruch führen. Ein repräsentativer Einheitenabschluss wäre dabei von nachgewiesenen Einzelzielen und einer ausdrücklich geprüften Freigabe für spätere Lernschritte zu unterscheiden. **Die Produktentscheidung und die entsprechende Umstellung stehen aus.** Die hier beschriebene heutige Anrechnung ist kein Beleg für diesen neuen Einheitenabschluss.
+Für den Abschluss ganzer Lerneinheiten wird ein [neuer Entwurf](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) beraten; die Produktentscheidung steht aus, und bis dahin gilt die hier beschriebene Anrechnung.
 
 ### 3.4 Vom Lehrplan zum Lernalltag: Lernplan und geführter Coach
 
@@ -289,7 +299,7 @@ Geschützte Daten und nachvollziehbarer Fortschritt sind eine Seite des Vertraue
 
 Der aktuelle Entwicklungs- und Inhaltsschwerpunkt von SkillPilot liegt auf dem **Gymnasium in Deutschland – für alle 16 Bundesländer**. Der gemeinsame Einstieg „Gymnasium (DE)“ erschließt fachliche Skill-Graphen über länderspezifische Zuordnungen und Ansichten. Gemeinsame Kompetenzen werden dabei fachlich gebündelt; Unterschiede der Landeslehrpläne, Schulstufen und Kursprofile bleiben berücksichtigt. Gemeinsame Lernziele werden dadurch einmal gepflegt statt für jedes Bundesland erneut; fachliche Verbesserungen können allen darauf aufbauenden Ländersichten zugutekommen.
 
-**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben M7 erreicht**, den höchsten maschinellen Reifegrad. Die maschinelle Qualitätssicherung ist für die jeweils aktuelle fachliche Zielmenge abgeschlossen. Alle fünf sind als gemeinsame Fachcurricula mit Bundesland-Zuordnungen angelegt. Weitere Gymnasialfächer haben unterschiedliche Ausbaustände und werden schrittweise weiterentwickelt.
+**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben M7 erreicht.** Die maschinelle Qualitätssicherung ist für die jeweils aktuelle fachliche Zielmenge abgeschlossen. Alle fünf sind als gemeinsame Fachcurricula mit Bundesland-Zuordnungen angelegt. Weitere Gymnasialfächer haben unterschiedliche Ausbaustände und werden schrittweise weiterentwickelt.
 
 Umfang und Qualität werden je Fach, Jahrgangsstufe und Bundesland ausgewiesen. Der jeweils aktuelle fachliche Umfang und die Qualitätsnachweise des konkret gewählten Bereichs sind im [Curriculum-Verzeichnis](https://skillpilot.com/curricula) und im generierten Qualitätsstatus ausgewiesen.
 
@@ -307,6 +317,8 @@ Maßgeblich ist die **Schnittmenge aller fünf Gates für die aktuelle Zielmenge
 
 100 % steht für die vollständige Abdeckung dieses QS-Verfahrens, nicht für garantierte Fehlerfreiheit oder nachgewiesene Unterrichtswirksamkeit. Die verbindlichen Regeln erläutert das [Qualitäts- und Erprobungskonzept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial/).
 
+**Auf M7 folgt der Meilenstein M8 für didaktisch geprüfte Lerneinheiten.** Für jede Einheit wird geprüft, ob Lernende sie mit ihrem Vorwissen erarbeiten und die versprochene Leistung danach selbstständig zeigen können. Als erstes Angebot hat der Kurs Lineare Algebra M8 erreicht (Abschnitt 5.3). Für die Gymnasialfächer ist M8 das Ausbauziel; ihre Lerneinheiten werden zuerst in Mathematik und Physik ausgearbeitet.
+
 **Wie sich die geprüften Ziele beim tatsächlichen Lernen bewähren, wird separat erprobt.** Dafür bringen **Curriculum Champions** ihre fachliche Erfahrung ein:
 
 - Champions übernehmen Verantwortung für ein Curriculum oder einen **klaren Themen-Scope**.
@@ -315,7 +327,7 @@ Maßgeblich ist die **Schnittmenge aller fünf Gates für die aktuelle Zielmenge
 - Die Champion-Rolle ist freiwillig. Öffentliches Lernziel-Feedback ist auch ohne Champion-Registrierung und GitHub-Konto möglich.
 - Champion-Profile zeigen Lernfortschritt und verfügbare Qualitätsstände, keine Rangliste nach Feedbackmenge oder Issues/PRs.
 
-**Menschliche Erprobung ist ein eigenes Merkmal, kein M8.** Sie kann ab dem Kern-QS-Stand M5 beginnen und muss nicht auf M7 warten. Vorhandener Lernfortschritt einer aktiven Champion-Rolle im zugeordneten Umfang oder ein ausdrücklich bestätigter Beginn zählt als „Menschliche QS läuft“, sofern die Erprobung nicht pausiert ist; das Registrierungsdatum ist dafür unerheblich. „Menschlich erprobt“ setzt dagegen einen belegten vollständigen Durchlauf, keine offenen blockierenden Befunde und eine ausdrückliche Abschlussbestätigung voraus. M7 allein erfüllt diese Bedingungen nicht.
+**Menschliche Erprobung ist ein eigenes Merkmal und kein Reifegrad.** Sie kann ab dem Kern-QS-Stand M5 beginnen und muss nicht auf M7 warten. Vorhandener Lernfortschritt einer aktiven Champion-Rolle im zugeordneten Umfang oder ein ausdrücklich bestätigter Beginn zählt als „Menschliche QS läuft“, sofern die Erprobung nicht pausiert ist; das Registrierungsdatum ist dafür unerheblich. „Menschlich erprobt“ setzt dagegen einen belegten vollständigen Durchlauf, keine offenen blockierenden Befunde und eine ausdrückliche Abschlussbestätigung voraus. Ein Reifegrad allein erfüllt diese Bedingungen nicht.
 
 Der QS-Prozess bezieht sich nicht nur auf Curricula: Der SkillPilot KI-Lerncoach wird im laufenden Betrieb kontinuierlich qualifiziert, damit die Nutzung über reale Curricula hinweg zuverlässig und didaktisch sinnvoll bleibt.
 
@@ -345,7 +357,9 @@ Den Architekturrahmen haben wir festgelegt. Die konkrete Ausgestaltung von Zuord
 
 ### 5.3 Ausblick: Übertragbarkeit auf Hochschulen
 
-Das Repository enthält auch Inhalte für weitere Schulformen, Hochschulcurricula und Sprachlernen nach CEFR. Sie zeigen die Übertragbarkeit des Ansatzes, stehen derzeit aber nicht im Zentrum der Entwicklung.
+Ein erster Hochschulkurs ist vollständig in Lerneinheiten aufgebaut: **Lineare Algebra, angelehnt an MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), auf Deutsch und Englisch. Der Kurs umfasst 21 Lerneinheiten mit 114 Lernzielen und 36 Prüfungen und hat als erstes Angebot M8 erreicht (Abschnitt 5.1). Seine Texte sind eigenständig formuliert und verweisen auf die Vorlesungen, ohne deren Material zu übernehmen.
+
+Das Repository enthält außerdem Inhalte für weitere Schulformen, andere Hochschulcurricula und Sprachlernen nach CEFR. Sie zeigen die Übertragbarkeit des Ansatzes, stehen derzeit aber nicht im Zentrum der Entwicklung.
 
 Für die Hochschule setzt Bologna/EHEA den Rahmen für **Outcomes, Transparenz, Anerkennung und Qualität**. SkillPilot kann diese Ziele unterstützen – ersetzt aber keine institutionellen Entscheidungen.
 
@@ -364,7 +378,7 @@ Selbst ausprobieren, Stolperstellen finden, gemeinsam verbessern: Feedback im Co
 
 **Eine Idee aus der offenen Bildungsbewegung.** Die Grundidee von SkillPilot wurde bereits 2013 auf der OER-Konferenz in Berlin unter dem Leitgedanken „Bildung in einer Landschaft aus Fähigkeiten“ vorgestellt und diskutiert. Im Mittelpunkt standen schon damals individuelle Ziele, der eigene Wissensstand und aufeinander aufbauende Fähigkeiten. Der heutige Ansatz greift diese Idee mit den Möglichkeiten moderner KI neu auf: eine gemeinsam nutzbare Wissensgrundlage mit individueller Lernbegleitung verbinden. Die [Präsentation von 2013](https://de.slideshare.net/slideshow/oer-2013-skillpilot/26948355) dokumentiert den damaligen Ansatz.
 
-Offen ist nicht nur die Software: Sie und die technische Infrastruktur stehen unter **[Apache 2.0](https://github.com/enpasos/skillpilot/blob/main/LICENSE)**. Unsere eigenen Skill-Landschaften, Aufgaben, Lernkarten, kuratierten Linkbeschreibungen, didaktischen Medien und dieses Whitepaper veröffentlichen wir unter **[CC BY 4.0](https://github.com/enpasos/skillpilot/blob/main/LICENSES/CC-BY-4.0.txt)**, soweit entsprechende Rechte bestehen und wir sie einräumen können. Drittinhalte und private Nutzerdaten gehören nicht zu diesen Freigaben; die [Abgrenzung des Lizenzumfangs](https://github.com/enpasos/skillpilot/blob/main/LICENSING.md) erläutert die Einzelheiten. Ziel ist eine offen überprüfbare und gemeinsam weiterentwickelbare Bildungsinfrastruktur, auf der Schulen, Fachleute und öffentliche Institutionen aufbauen können.
+Offen ist nicht nur die Software: Sie und die technische Infrastruktur stehen unter **[Apache 2.0](https://github.com/enpasos/skillpilot/blob/main/LICENSE)**. Unsere eigenen Skill-Landschaften, Aufgaben, Karteikarten, kuratierten Linkbeschreibungen, didaktischen Medien und dieses Whitepaper veröffentlichen wir unter **[CC BY 4.0](https://github.com/enpasos/skillpilot/blob/main/LICENSES/CC-BY-4.0.txt)**, soweit entsprechende Rechte bestehen und wir sie einräumen können. Drittinhalte und private Nutzerdaten gehören nicht zu diesen Freigaben; die [Abgrenzung des Lizenzumfangs](https://github.com/enpasos/skillpilot/blob/main/LICENSING.md) erläutert die Einzelheiten. Ziel ist eine offen überprüfbare und gemeinsam weiterentwickelbare Bildungsinfrastruktur, auf der Schulen, Fachleute und öffentliche Institutionen aufbauen können.
 
 - Institutionen behalten **Souveränität** über Curricula und Inhalte.
 - Geprüfte Visualisierungen, Aufgaben und Memory-Decks können bereits direkt an Lernziele gebunden werden; weitere Content-Formate bleiben ausbaubar.
@@ -386,20 +400,12 @@ Ein schulisch verantworteter Einsatz bleibt ein wichtiges Anwendungsfeld und ben
 
 **Schon heute funktioniert das Lernen im Claude-Chat auch auf dem Handy – einschließlich Voice Mode.** Wer eine Aufgabe selbst mit Papier und Stift bearbeitet, kann den Lösungsweg mit der Handykamera fotografieren, im Chat mit dem SkillPilot-Coach teilen und besprechen. Tippen, sprechen und eigene Arbeit zeigen ergänzen sich dabei.
 
-Der Claude-Einstieg erfolgt über den SkillPilot-Marketplace; die Einrichtung zeigt der [5-Minuten-Kurzstart](https://skillpilot.com/quickstart/de). In der responsiven SkillPilot-Weboberfläche wählen Sie Ihr persönliches Curriculum, sehen den Fortschritt und starten die Lernsession. **[Jetzt ausprobieren](https://skillpilot.com/quickstart/de)** und den Beta-Test mitgestalten.
+Die Einrichtung des Claude-Coachs zeigt der [5-Minuten-Kurzstart](https://skillpilot.com/quickstart/de). In der responsiven SkillPilot-Weboberfläche wählen Sie Ihr persönliches Curriculum, sehen den Fortschritt und starten die Lernsession. **[Jetzt ausprobieren](https://skillpilot.com/quickstart/de)** und den Beta-Test mitgestalten.
 
 **SkillPilot ist nicht auf eine bestimmte KI festgelegt.** Plugins und eigene Provideradapter verbinden den unabhängigen fachlichen Kern mit dem jeweiligen KI-Chat. Zusätzlich zur Claude-Beta ist **ChatGPT Desktop (Beta)** über den [SkillPilot-Git-Marketplace](https://github.com/enpasos/skillpilot-chatgpt-marketplace) verfügbar. Installation und Lernstart sind unter Windows bestätigt. Wählen Sie in SkillPilot **ChatGPT Desktop**, bereiten Sie seine Startnachricht vor und senden Sie sie in einem neuen Desktop-Chat. Die [Plugin-Anleitung](https://skillpilot.com/plugins#chatgpt-desktop) erklärt Einrichtung und Updates. Browser und mobile ChatGPT-App sind für diesen Weg noch nicht bestätigt. Weitere Anbindungen setzen geeignete Schnittstellen und zuverlässig unterstützte Funktionen beim jeweiligen Anbieter voraus.
-
-Für **Gemini (Beta)** gibt es einen kontrollierten Webtest mit einem privat eingerichteten Konto. Dort wurden Lernstart, gespeicherter Fortschritt und Fortsetzung in einem neuen Chat erprobt. Der Zugang für weitere Konten ist noch offen.
 
 **Initiator:** Träger ist die **enpasos GmbH**. Wir laden Partner ein, SkillPilot gemeinsam weiterzuentwickeln – fachlich, didaktisch und technisch.
 
 **Mehr Transparenz:** [GitHub](https://github.com/enpasos/skillpilot) · [Dokumentation](https://enpasos.github.io/skillpilot/) · [Graph-Definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition.de/)
 
 ---
-
-## Anhang: Eine modellierte Lernroute
-
-![Schematische Lernroute: von der Orientierung über Grundlagen zur selbstständigen Anwendung](requires-flow.de.svg "width=560")
-
-*Schematische Vertiefung zu Abschnitt 3.3: Orientierung, Verstehen und selbstständige Anwendung sind über Voraussetzungen verbunden; notwendiges Memorieren läuft parallel. Der Graph und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt, nicht ein starrer Ablauf.*

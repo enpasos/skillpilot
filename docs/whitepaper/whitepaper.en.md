@@ -1,5 +1,5 @@
 # SkillPilot Whitepaper (EN)
-**Version:** 1.0.28 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
+**Version:** 1.0.29 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
 
 ---
 
@@ -19,7 +19,7 @@ The foundation is the **applicable curricula**, such as state curricula, module 
 
 **The coach supports work on the next goal; SkillPilot records progress.** The AI explains, offers hints, and discusses learners’ own attempts at a solution. SkillPilot manages learning state and determines which goals are reachable next. A **learning plan** adds a daily or weekly workload. It shows backlog or work ahead separately for each subject, turning the curriculum into manageable everyday learning (sections 3.2–3.4).
 
-**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7 for their currently reviewed Gymnasium curricula**, meaning fully completed machine quality assurance. Human trials by Curriculum Champions are reported separately; M7 does not certify human approval or classroom effectiveness (section 5.1).
+**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7 for their currently reviewed Gymnasium curricula**, meaning fully completed machine quality assurance. Human trials by Curriculum Champions are reported separately; M7 does not certify human approval or classroom effectiveness. Work on didactically reviewed learning units starts with Mathematics and Physics (section 5.1).
 
 The next area of development is to connect **suitable learning materials**, such as books, videos, and exercises, to these goals and learning plans. Teachers and learners should be able to choose suitable resources themselves. We are starting with Physik Libre (section 5.2).
 
@@ -59,7 +59,7 @@ The learning coach accesses these **authoritative backend rules** through define
 
 **Shared preparation, individual learning support:** The skill landscape is built before use, reviewed under defined quality procedures, and maintained continuously (section 5.1). Particularly capable AI systems can help with the demanding work of interpreting curricula. This reusable work benefits all learners. The AI used for the subsequent learning dialogue need not be the same; it must meet the subject-matter, pedagogical, and technical requirements for learning guidance.
 
-The **plugin and adapter architecture decouples the subject-matter core from any particular AI provider**. Provider adapters expose tools through the **Model Context Protocol (MCP)**. A new AI integration must, among other things, load coach instructions, call tools reliably, handle authentication and learning sessions securely, and display the required images and learning cards. MCP standardizes tool access but does not guarantee these capabilities. Authoritative decisions about learning state, permissions, and navigation remain in the shared SkillPilot core; each specific integration is tested separately.
+The **plugin and adapter architecture decouples the subject-matter core from any particular AI provider**. Provider adapters expose tools through the **Model Context Protocol (MCP)**. A new AI integration must, among other things, load coach instructions, call tools reliably, handle authentication and learning sessions securely, and display the required images and flashcards. MCP standardizes tool access but does not guarantee these capabilities. Authoritative decisions about learning state, permissions, and navigation remain in the shared SkillPilot core; each specific integration is tested separately.
 
 **The goal is freedom to choose among suitable AI environments.** In the future, this could include AI running locally on a learner’s own device, provided it has the required capabilities and a validated integration. Today’s Claude access is a concrete starting point, not a permanent architectural commitment to that provider. This does not imply that a local learning-coach integration is already available.
 
@@ -87,13 +87,23 @@ Curricula, module handbooks, and standards provide the authoritative requirement
 
 This creates several possible learning paths rather than one fixed sequence. Formal checks safeguard the structure, for example against cycles. Content quality assurance also checks whether goals are correct in their subject and their prerequisites make educational sense (section 5.1). The [graph definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition/) explains the formal model; changes are versioned and reviewed (section 6).
 
+A **learning unit** groups goals that belong together. The **learning map** in the Cockpit shows them unit by unit: an introduction shows what the unit is about and what it is good for. The learning goals follow, with the tasks in which learners apply on their own what they have learned. Arrows lead from preparation to application. Larger units contain further units, so the map leads from the subject through school stage, year and topic area to the individual goal.
+
+![Learning map of the unit “Position, velocity and distance”: an introduction, three learning goals and three assessments, connected by arrows. The introduction, the first learning goal and its assessment are checked off, and one learning goal is active.](learning-map-unit.en.png)
+
+*The learning unit “Position, velocity and distance” on the learning map, with example data a few learning steps after the Cockpit above: the introduction, the first learning goal and its assessment are complete, “Uniform Motion and Velocity” is the active goal, and the others are open. The path at the top keeps the section names of the Bavarian curriculum.*
+
+Stage plans place the units for the relevant state and programme duration. Within a plan, “after” can suggest an order among reachable units. The prerequisites of an individual goal determine which foundations the learner still needs.
+
 #### Cross-Subject Prerequisites: Mathematics and Physics
 
-**The learning map already connects Mathematics and Physics through specific `requires` links.** For example, “Describe motions using distance-time diagrams” requires “Read axes, scales and units,” among other foundations. For “Investigate Motions with Diagrams”, learners also need to determine the change per unit of time from two measurements and the interval between them.
+**The learning map already connects Mathematics and Physics through specific `requires` links.** For example, the Physics goal “Uniform Motion and Velocity” requires “Measure Motions and Represent Them in a Time-Position Graph” and also the Mathematics goal “Describe linear functions”. Selecting a goal on the learning map shows at the edges what it needs from other units and where it is needed later.
+
+![The same learning map with the goal “Uniform Motion and Velocity” selected. On the left, “Needs from other units” lists “Describe linear functions”; on the right, “Needed in other units” lists “Reference Frames and Velocity Superposition”.](learning-map-connections.en.png)
+
+*The same unit with one goal selected: its prerequisite within the unit and the steps that build on it are highlighted. On the left is the prerequisite from Mathematics, on the right a goal of another Physics unit that needs this goal.*
 
 The mathematical foundations retain their own learning-goal IDs and previously recorded progress. SkillPilot can therefore take that progress into account when learning Physics too. The personal selection also includes the prerequisites it needs. A mathematical foundation can therefore belong to learning Physics without selecting the entire Mathematics curriculum.
-
-A **learning unit** groups related goals. Stage plans place them for the relevant state and programme duration. Within a plan, “after” can suggest an order among reachable units. The prerequisites of an individual goal determine which foundations the learner still needs.
 
 #### Four Levels of Personalization
 
@@ -152,17 +162,17 @@ The path to a learning goal depends on what needs to be learned. SkillPilot comb
 - **Memorization:** Vocabulary, notation, or selected formulas are reviewed as needed.
 - **Independent application:** Practice and assessment tasks require independent work, for example on paper followed by a photo upload. The coach discusses and assesses solutions according to the requirements of each task.
 
-Within a context such as “Mathematics, Year 7” or “Advanced Physics Course, Hesse, Abitur Preparation,” **modeled learning routes** connect these forms of learning. One possible route leads from orientation through guided understanding to independent application. Necessary memorization can run in parallel. Prerequisites and the current learning state determine the next permitted step; there is no rigid four-step sequence. The appendix provides a schematic example.
+A **learning unit** connects these forms of learning, as the learning map in section 3.1 shows: the introduction provides orientation, learners work through the learning goals in conversation with the coach, and the tasks require independent application. Flashcards for a learning goal are added once that goal is complete. Prerequisites and the current learning state determine the next permitted step; there is no rigid sequence.
 
-**Orientation** helps learners experience the purpose of a topic and the concrete possibilities it offers. It invites personal engagement and does not test subject knowledge. Merely selecting a suggested interest first starts the corresponding follow-up. For this goal type, the existing mastery state means completed orientation, not subject mastery; no additional completion marker is stored.
+**Orientation** opens a learning unit. The introduction shows what this part of the curriculum is about and what it is good for, and it is meant to spark curiosity. In the Cockpit in section 3.1 it asks how far a cart could have travelled when it is back at the same mark. An introduction does not test subject knowledge and fixes no direction: all the topic areas it names are learned. For this goal type, the existing mastery state means completed orientation, not subject mastery; no additional completion marker is stored.
 
 For content that needs to be memorized, **spaced repetition** complements work with explanations and tasks: the flashcard system (SRS) schedules when cards are reviewed, while the skill graph determines the next learning goals. Ordinary flashcard practice changes only the review schedule. Mastery of a memorization goal is derived from server-side card state and the separate **Verified Recall**, an unaided recall check. This distinction also remains visible in the Cockpit.
 
-**Practice and assessment nodes** lead to independent application. In lower-secondary mathematics, year-level exams are organized under “Exams for Year …”; upper-secondary education adds appropriate course and Abitur exam tasks. Their review status is part of the respective curriculum’s quality assurance. Further task formats, for example for programming, writing, or speaking, can be added.
+**Practice and assessment tasks** lead to independent application. A task belongs to the unit of the learning goals it examines; upper-secondary education adds appropriate course and Abitur exam tasks. Their review status is part of the respective curriculum’s quality assurance. Further task formats, for example for programming, writing, or speaking, can be added.
 
 Learners who already know the topic can go to the unit’s assessment goal and start an available assessment directly. Their performance provides the evidence. What a passed assessment establishes depends on the performance actually required and its assessment criteria. A written analysis, for example, does not establish that the learner carried out an experiment.
 
-A [new completion proposal](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) for subject-specific units is under discussion: learning a unit and demonstrating it directly would lead to the same stated standard. A representative unit pass would be distinct from demonstrated individual goals and an explicitly reviewed release for later learning steps. **The product decision and the corresponding migration are pending.** The current credit described here does not establish this new unit pass.
+A [new proposal](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) for completing whole learning units is under discussion; the product decision is pending, and until then the credit described here applies.
 
 ### 3.4 From Curriculum to Everyday Learning: Learning Plans and Coach Guidance
 
@@ -289,7 +299,7 @@ Protected data and traceable progress are one side of trust. Equally important i
 
 SkillPilot’s current development and content focus is **Gymnasium, Germany’s academic secondary school track, across all 16 federal states**. The shared “Gymnasium (DE)” entry provides access to subject-level skill graphs through state-specific mappings and views. Shared competencies are grouped by subject, while differences between state curricula, school stages, and course profiles remain represented. Shared learning goals are therefore maintained once rather than separately for every federal state; subject-specific improvements can benefit all state views built on those goals.
 
-**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7**, the highest machine-assessed maturity level. Machine quality assurance is complete for each subject’s current set of content goals. All five are maintained as shared subject curricula with state-specific mappings. Other Gymnasium subjects are at varying stages of development and are being expanded gradually.
+**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7.** Machine quality assurance is complete for each subject’s current set of content goals. All five are maintained as shared subject curricula with state-specific mappings. Other Gymnasium subjects are at varying stages of development and are being expanded gradually.
 
 Coverage and quality are reported by subject, year group, and federal state. The current subject coverage and quality evidence for the specific area selected are reported in the [Curriculum Directory](https://skillpilot.com/curricula) and the generated quality status.
 
@@ -307,6 +317,8 @@ What counts is the **intersection of all five gates across the current goal set*
 
 100% means complete coverage by this QA process, not guaranteed freedom from errors or demonstrated classroom effectiveness. The [quality and human-trial concept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial.en/) explains the binding rules.
 
+**M7 is followed by milestone M8 for didactically reviewed learning units.** For each unit, the review checks whether learners can work through it with their prior knowledge and then demonstrate the promised performance independently. The Linear Algebra course is the first offering to reach M8 (section 5.3). For the Gymnasium subjects, M8 is the development goal; their learning units are being worked out first in Mathematics and Physics.
+
 **How the reviewed goals work in actual learning is tested separately.** **Curriculum Champions** contribute their subject expertise to this process:
 
 - Champions take responsibility for a curriculum or a **clearly scoped topic area**.
@@ -315,7 +327,7 @@ What counts is the **intersection of all five gates across the current goal set*
 - The Champion role is voluntary. Public goal feedback does not require Champion registration or a GitHub account.
 - Champion profiles show learning progress and available quality status, not rankings by feedback volume or Issues/PRs.
 
-**Human trials are a separate attribute, not M8.** They can start at the core QA level M5 and do not have to wait for M7. Existing learning progress by an active Champion in the assigned scope, or an explicitly confirmed start, counts as “Human QA in progress,” provided the trial is not paused; the registration date is irrelevant. “Human-tested,” by contrast, requires evidence of a complete run-through, no open blocking findings, and explicit confirmation of completion. M7 alone does not meet these conditions.
+**Human trials are a separate attribute, not a maturity level.** They can start at the core QA level M5 and do not have to wait for M7. Existing learning progress by an active Champion in the assigned scope, or an explicitly confirmed start, counts as “Human QA in progress,” provided the trial is not paused; the registration date is irrelevant. “Human-tested,” by contrast, requires evidence of a complete run-through, no open blocking findings, and explicit confirmation of completion. A maturity level alone does not meet these conditions.
 
 The QA process covers more than curricula: the SkillPilot AI learning coach is continuously evaluated and improved in ongoing use to keep learning reliable and educationally meaningful across real curricula.
 
@@ -345,7 +357,9 @@ The architectural framework is defined. The details of mappings and exchange for
 
 ### 5.3 Outlook: Applying the Approach to Higher Education
 
-The repository also contains content for other school types, higher education, and CEFR-based language learning. These illustrate how the approach transfers to other settings, but they are not the current development focus.
+A first higher-education course is built entirely with learning units: **Linear Algebra, aligned with MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), in German and English. The course comprises 21 learning units with 114 learning goals and 36 assessments and is the first offering to reach M8 (section 5.1). Its texts are written independently and link to the lectures without reproducing their material.
+
+The repository also contains content for other school types, further higher-education curricula, and CEFR-based language learning. These illustrate how the approach transfers to other settings, but they are not the current development focus.
 
 Bologna/EHEA sets the framework for **outcomes, transparency, recognition, and quality** in higher education. SkillPilot can support these goals, but it does not replace institutional decisions.
 
@@ -364,7 +378,7 @@ Try it yourself, find the stumbling blocks, improve it together: feedback in the
 
 **An idea rooted in the open education movement.** SkillPilot’s original idea was presented and discussed at the OER conference in Berlin in 2013 under the theme “Education in a Landscape of Skills” (German: “Bildung in einer Landschaft aus Fähigkeiten”). Individual goals, existing knowledge, and skills that build on one another were already central to that approach. Today’s project revisits the idea using modern AI: connecting a shared knowledge foundation with individual learning support. The [2013 presentation](https://de.slideshare.net/slideshow/oer-2013-skillpilot/26948355) documents the original approach.
 
-Openness extends beyond software: it and the technical infrastructure are available under **[Apache 2.0](https://github.com/enpasos/skillpilot/blob/main/LICENSE)**. We release our own skill landscapes, tasks, learning cards, curated link descriptions, educational media, and this whitepaper under **[CC BY 4.0](https://github.com/enpasos/skillpilot/blob/main/LICENSES/CC-BY-4.0.txt)**, to the extent the relevant rights exist and we can grant them. Third-party content and private user data are not covered by these grants; the [licensing scope](https://github.com/enpasos/skillpilot/blob/main/LICENSING.md) explains the boundaries. The aim is an openly inspectable educational infrastructure that can be developed collaboratively and that schools, specialists, and public institutions can build on.
+Openness extends beyond software: it and the technical infrastructure are available under **[Apache 2.0](https://github.com/enpasos/skillpilot/blob/main/LICENSE)**. We release our own skill landscapes, tasks, flashcards, curated link descriptions, educational media, and this whitepaper under **[CC BY 4.0](https://github.com/enpasos/skillpilot/blob/main/LICENSES/CC-BY-4.0.txt)**, to the extent the relevant rights exist and we can grant them. Third-party content and private user data are not covered by these grants; the [licensing scope](https://github.com/enpasos/skillpilot/blob/main/LICENSING.md) explains the boundaries. The aim is an openly inspectable educational infrastructure that can be developed collaboratively and that schools, specialists, and public institutions can build on.
 
 - Institutions retain **sovereignty** over curricula and content.
 - Reviewed visualizations, tasks, and memory decks can already be linked directly to learning goals; further content formats can be added.
@@ -386,20 +400,12 @@ School-led use remains an important application and requires suitable access, in
 
 **Learning in Claude chat already works on your phone — including Voice Mode.** After working independently with pen and paper, you can photograph your solution with your phone, share it with the SkillPilot coach in chat, and discuss it. Typing, speaking, and showing your own work complement each other.
 
-Claude access is through the SkillPilot marketplace; the [5-minute Quickstart](https://skillpilot.com/quickstart/en) explains the setup. In SkillPilot’s responsive web interface, you select your Personal Curriculum, view your progress, and start the learning session. **[Try it now](https://skillpilot.com/quickstart/en)** and help shape the beta.
+The [5-minute Quickstart](https://skillpilot.com/quickstart/en) explains how to set up the Claude coach. In SkillPilot’s responsive web interface, you select your Personal Curriculum, view your progress, and start the learning session. **[Try it now](https://skillpilot.com/quickstart/en)** and help shape the beta.
 
 **SkillPilot is not tied to one particular AI.** Plugins and dedicated provider adapters connect the independent subject-matter core to each AI chat. Alongside the Claude beta, **ChatGPT Desktop (Beta)** is available through the [SkillPilot Git marketplace](https://github.com/enpasos/skillpilot-chatgpt-marketplace). Installation and learning start have been confirmed on Windows. Choose **ChatGPT Desktop** in SkillPilot, prepare its start message and send it in a new desktop chat. The [plugin guide](https://skillpilot.com/plugins#chatgpt-desktop) explains setup and updates. Browser and mobile ChatGPT access have not been confirmed for this route. Further integrations depend on suitable interfaces and reliably supported capabilities at the provider.
-
-A controlled **Gemini (Beta)** web trial with one privately configured account covered learning start, saved progress and continuation in a new chat. Access for other accounts still needs verification.
 
 **Initiator:** The organization behind SkillPilot is **enpasos GmbH**. We invite partners to develop SkillPilot further together — in subject content, teaching, and technology.
 
 **More transparency:** [GitHub](https://github.com/enpasos/skillpilot) · [Documentation](https://enpasos.github.io/skillpilot/) · [Graph definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition/)
 
 ---
-
-## Appendix: A Modeled Learning Route
-
-![Schematic learning route: from orientation through foundations to independent application](requires-flow.en.svg "width=560")
-
-*A schematic detail for section 3.3: orientation, understanding, and independent application are connected by prerequisites; necessary memorization runs in parallel. The graph and current learning state determine the next permitted step, not a rigid sequence.*

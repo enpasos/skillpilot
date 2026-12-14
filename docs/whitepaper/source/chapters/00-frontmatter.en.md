@@ -1,4 +1,4 @@
-**Version:** 1.0.28 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
+**Version:** 1.0.29 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
 
 ---
 
@@ -18,7 +18,7 @@ The foundation is the **applicable curricula**, such as state curricula, module 
 
 **The coach supports work on the next goal; SkillPilot records progress.** The AI explains, offers hints, and discusses learners’ own attempts at a solution. SkillPilot manages learning state and determines which goals are reachable next. A **learning plan** adds a daily or weekly workload. It shows backlog or work ahead separately for each subject, turning the curriculum into manageable everyday learning (sections 3.2–3.4).
 
-**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7 for their currently reviewed Gymnasium curricula**, meaning fully completed machine quality assurance. Human trials by Curriculum Champions are reported separately; M7 does not certify human approval or classroom effectiveness (section 5.1).
+**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7 for their currently reviewed Gymnasium curricula**, meaning fully completed machine quality assurance. Human trials by Curriculum Champions are reported separately; M7 does not certify human approval or classroom effectiveness. Work on didactically reviewed learning units starts with Mathematics and Physics (section 5.1).
 
 The next area of development is to connect **suitable learning materials**, such as books, videos, and exercises, to these goals and learning plans. Teachers and learners should be able to choose suitable resources themselves. We are starting with Physik Libre (section 5.2).
 

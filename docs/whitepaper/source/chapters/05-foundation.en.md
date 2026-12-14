@@ -6,7 +6,7 @@ Protected data and traceable progress are one side of trust. Equally important i
 
 SkillPilot’s current development and content focus is **Gymnasium, Germany’s academic secondary school track, across all 16 federal states**. The shared “Gymnasium (DE)” entry provides access to subject-level skill graphs through state-specific mappings and views. Shared competencies are grouped by subject, while differences between state curricula, school stages, and course profiles remain represented. Shared learning goals are therefore maintained once rather than separately for every federal state; subject-specific improvements can benefit all state views built on those goals.
 
-**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7**, the highest machine-assessed maturity level. Machine quality assurance is complete for each subject’s current set of content goals. All five are maintained as shared subject curricula with state-specific mappings. Other Gymnasium subjects are at varying stages of development and are being expanded gradually.
+**Mathematics, Physics, Chemistry, Biology, and Economics have reached M7.** Machine quality assurance is complete for each subject’s current set of content goals. All five are maintained as shared subject curricula with state-specific mappings. Other Gymnasium subjects are at varying stages of development and are being expanded gradually.
 
 Coverage and quality are reported by subject, year group, and federal state. The current subject coverage and quality evidence for the specific area selected are reported in the [Curriculum Directory](https://skillpilot.com/curricula) and the generated quality status.
 
@@ -24,6 +24,8 @@ What counts is the **intersection of all five gates across the current goal set*
 
 100% means complete coverage by this QA process, not guaranteed freedom from errors or demonstrated classroom effectiveness. The [quality and human-trial concept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial.en/) explains the binding rules.
 
+**M7 is followed by milestone M8 for didactically reviewed learning units.** For each unit, the review checks whether learners can work through it with their prior knowledge and then demonstrate the promised performance independently. The Linear Algebra course is the first offering to reach M8 (section 5.3). For the Gymnasium subjects, M8 is the development goal; their learning units are being worked out first in Mathematics and Physics.
+
 **How the reviewed goals work in actual learning is tested separately.** **Curriculum Champions** contribute their subject expertise to this process:
 
 - Champions take responsibility for a curriculum or a **clearly scoped topic area**.
@@ -32,7 +34,7 @@ What counts is the **intersection of all five gates across the current goal set*
 - The Champion role is voluntary. Public goal feedback does not require Champion registration or a GitHub account.
 - Champion profiles show learning progress and available quality status, not rankings by feedback volume or Issues/PRs.
 
-**Human trials are a separate attribute, not M8.** They can start at the core QA level M5 and do not have to wait for M7. Existing learning progress by an active Champion in the assigned scope, or an explicitly confirmed start, counts as “Human QA in progress,” provided the trial is not paused; the registration date is irrelevant. “Human-tested,” by contrast, requires evidence of a complete run-through, no open blocking findings, and explicit confirmation of completion. M7 alone does not meet these conditions.
+**Human trials are a separate attribute, not a maturity level.** They can start at the core QA level M5 and do not have to wait for M7. Existing learning progress by an active Champion in the assigned scope, or an explicitly confirmed start, counts as “Human QA in progress,” provided the trial is not paused; the registration date is irrelevant. “Human-tested,” by contrast, requires evidence of a complete run-through, no open blocking findings, and explicit confirmation of completion. A maturity level alone does not meet these conditions.
 
 The QA process covers more than curricula: the SkillPilot AI learning coach is continuously evaluated and improved in ongoing use to keep learning reliable and educationally meaningful across real curricula.
 
@@ -62,7 +64,9 @@ The architectural framework is defined. The details of mappings and exchange for
 
 ### Outlook: Applying the Approach to Higher Education {#sec:higher-education}
 
-The repository also contains content for other school types, higher education, and CEFR-based language learning. These illustrate how the approach transfers to other settings, but they are not the current development focus.
+A first higher-education course is built entirely with learning units: **Linear Algebra, aligned with MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), in German and English. The course comprises 21 learning units with 114 learning goals and 36 assessments and is the first offering to reach M8 (section 5.1). Its texts are written independently and link to the lectures without reproducing their material.
+
+The repository also contains content for other school types, further higher-education curricula, and CEFR-based language learning. These illustrate how the approach transfers to other settings, but they are not the current development focus.
 
 Bologna/EHEA sets the framework for **outcomes, transparency, recognition, and quality** in higher education. SkillPilot can support these goals, but it does not replace institutional decisions.
 
