@@ -540,6 +540,27 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertIsNotNone(find(view['rootNodes'],
             'shared-vector-operations-q2-6b3e75b2-fbfd-51c1-9e02-e9b9f7080d44-sekii-q1'))
 
+    def test_hamburg_function_mean_and_its_application_in_both_upper_courses(self):
+        n = self.normalizer
+        mean = 'c1c80b80-733f-599d-a2fc-f4dc50eabde2'
+        basin = '0f18f4e2-efd9-58b8-9b7e-f26aa2fbf43b'
+        cistern = '9cad015d-6dad-5658-bf0e-84529d49dab4'
+        evidence = n.source_evidence('HH', 'SekII', mean, None)
+        self.assertEqual({row['unit'] for row in evidence}, {'Q1_Q2'})
+        self.assertIn(mean, n.goals[basin]['examData']['coveredGoalIds'])
+        self.assertTrue({mean, basin}.isdisjoint(n.prerequisite_closure(cistern)))
+        for suffix in ('gk', 'lk', 'sekii-gk', 'sekii-lk', 'seki'):
+            with self.subTest(suffix=suffix):
+                view = read(VIEW_DIR / f'de-hh-{suffix}.view.json')
+                places = authored_places(view, n)
+                if suffix == 'seki':
+                    self.assertTrue({mean, basin}.isdisjoint(places))
+                    continue
+                for goal in (mean, basin):
+                    self.assertIn('math-layout-sekii-q1-q2', places[goal]['path'])
+                    for prior in n.goals[goal]['requires']:
+                        self.assertLess(list(places).index(prior), list(places).index(goal))
+
     def test_cistern_is_a_single_upper_stage_target_after_the_local_stock_skills(self):
         task = '9cad015d-6dad-5658-bf0e-84529d49dab4'
         after = {

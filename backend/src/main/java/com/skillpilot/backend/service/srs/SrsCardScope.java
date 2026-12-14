@@ -18,7 +18,7 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
                     Set.of("physics_e_cov_020", "physics_e_cov_089")),
             "ca708087-71f8-5fae-91c5-b80721a4208f", new Review(
                     Set.of("de-by-gym-math-gk", "de-by-gym-math-lk", "de-by-gym-sekii-math-gk", "de-by-gym-sekii-math-lk"),
-                    Set.of("math_analysis_c20", "math_analysis_c21"), Set.of()));
+                    Set.of("math_analysis_c16", "math_analysis_c20", "math_analysis_c21"), Set.of()));
 
     static final SrsCardScope UNCHANGED = new SrsCardScope(false, Set.of(), Set.of(), Set.of(), Set.of());
 

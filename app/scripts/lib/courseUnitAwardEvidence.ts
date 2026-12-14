@@ -17,6 +17,7 @@ const generated = plugin + '/submission/generated'
 const validationSources = [
   'app/scripts/reportLinearAlgebraUnderstanding.ts', 'app/scripts/reportM8PilotInventory.ts',
   'app/scripts/lib/m8LinearAlgebraUnitReviews.ts', 'app/scripts/lib/m8PilotControls.ts',
+  'app/scripts/lib/unitLearningMaterialCatalog.ts', backend + 'service/UnitLearningMaterialService.java',
   'app/scripts/lib/linearAlgebraUnitContext.ts', 'app/scripts/currentCurriculumCatalog.ts',
   'app/src/utils/catalogLearningUnits.ts', 'app/scripts/generateCurriculumQualityStatus.ts',
   'app/scripts/lib/semanticAtomicityRecordValidation.ts', 'app/scripts/reportDeepUnderstandingRollout.ts',
@@ -57,7 +58,8 @@ export function courseUnitAwardInputs(repositoryRoot: string, courseDirectory: s
   const tracked = new Set(execFileSync('git', ['--literal-pathspecs', '-C', root, 'ls-files', '-z', '--',
     course, 'app/scripts', 'app/src/utils', 'app/src/components/MathText.tsx', 'app/package-lock.json',
     'contracts/goal-book', 'backend/src', 'scripts', plugin, 'contracts/drafts/openai/skillpilot-coach', 'ai/openai app/test',
-    'curricula/DE/Gymnasium/quality/goal-evidence/prompts', 'LICENSE'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }).split('\0'))
+    'curricula/DE/Gymnasium/quality/goal-evidence/prompts', 'curricula/unit-learning-materials.json',
+    'curricula/DE/Gymnasium/materials', 'LICENSE'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }).split('\0'))
   const files = new Map<string, Buffer>()
   function read(path: string) {
     safe(path)
@@ -88,6 +90,11 @@ export function courseUnitAwardInputs(repositoryRoot: string, courseDirectory: s
   }
 
   for (const path of validationSources) read(path)
+  // The recorded course has no shared exercise. A new matching exercise would
+  // invalidate the comparison with the archived coach conversations.
+  for (const exercise of json<{ goalExercises?: string[] }>('curricula/unit-learning-materials.json').goalExercises ?? []) {
+    read('curricula/' + exercise)
+  }
   read(course + '/curriculum_manifest.json')
   const catalog = course + '/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
   read(catalog)

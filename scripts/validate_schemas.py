@@ -715,15 +715,29 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
             schema = json.loads(Path(path).read_text(encoding="utf-8"))
             jsonschema.Draft202012Validator.check_schema(schema)
             validators[version] = jsonschema.Draft202012Validator(schema)
+        # Shared practice reuses the bilingual v1 exercise contract. It cannot
+        # declare an opening, an assessment, a planning credit or a course role.
+        base = validators[1].schema
+        shared = jsonschema.Draft202012Validator({
+            "$defs": base["$defs"], "type": "object", "additionalProperties": False,
+            "required": ["schemaVersion", "landscapeId", "exercises"],
+            "properties": {"schemaVersion": {"const": 1}, "landscapeId": {"$ref": "#/$defs/text"},
+                           "exercises": {**base["properties"]["exercises"], "minItems": 1}},
+        })
         inventory = json.loads(catalog.read_text(encoding="utf-8"))
         paths = inventory.get("materials") if isinstance(inventory, dict) else None
         if not isinstance(paths, list) or type(inventory.get("schemaVersion")) is not int or inventory["schemaVersion"] != 1:
             return [f"{catalog}: unsupported unit learning material inventory"]
+        shared_paths = inventory.get("goalExercises", [])
+        if not isinstance(shared_paths, list):
+            return [f"{catalog}: expected an array of goal exercise paths"]
     except (OSError, ValueError, jsonschema.SchemaError) as error:
         return [str(error)]
 
     errors = []
-    for entry in paths:
+    goal_keys = set()
+    for i, entry in enumerate(paths + shared_paths):
+        is_shared = i >= len(paths)
         if not isinstance(entry, str) or not entry.strip() or Path(entry).is_absolute() or PureWindowsPath(entry).drive:
             errors.append(f"{catalog}: invalid relative material path {entry!r}")
             continue
@@ -738,10 +752,19 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
             continue
         version = material.get("schemaVersion") if isinstance(material, dict) else None
         selected = validators.get(version, validators[1]) if type(version) is int else validators[1]
+        if is_shared:
+            selected = shared
         file_errors = list(selected.iter_errors(material))
         for error in file_errors:
             errors.append(f"{path} {error.json_path}: {error.message}")
         if file_errors:
+            continue
+        if is_shared:
+            for row in material["exercises"]:
+                key = material["landscapeId"], row["goalId"]
+                if key in goal_keys:
+                    errors.append(f"{path}: duplicate goal exercise {key}")
+                goal_keys.add(key)
             continue
         if version in (3, 4) and "guidedStudyOrder" in material:
             order = material["guidedStudyOrder"]
@@ -750,7 +773,7 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
         if version == 4:
             errors.extend(study_recommendation_errors(path, material.get("studyRecommendations", [])))
     if not errors:
-        print(f"Validated {len(paths)} declared unit learning material file(s) against their versioned schemas.")
+        print(f"Validated {len(paths)} unit material file(s) and {len(goal_keys)} shared goal exercise(s).")
     return errors
 
 

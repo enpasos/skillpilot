@@ -163,10 +163,18 @@ def application_cases(read, subject, task_id, *, route=None, profiles=()):
 
         # A route includes teaching and later transfer beyond the first task's closure.
         if valid and route:
-            materials = json.loads(read("curricula/unit-learning-materials.json") or b"{}").get("materials", [])
+            registry = json.loads(read("curricula/unit-learning-materials.json") or b"{}")
+            materials = registry.get("materials", [])
+            shared = registry.get("goalExercises", [])
+            def registered(path):
+                entry = path.removeprefix("curricula/")
+                if entry in receipt.get("goalExercises", []):
+                    return shared.count(entry) == 1 and entry not in materials
+                return materials.count(entry) == 1 and entry not in shared
+
             valid = (all(name in catalogs[owner] and exam_digest(catalogs[owner][name]) == digest
                          for owner, entries in bindings.items() for name, digest in entries.items())
-                     and all(materials.count(path.removeprefix("curricula/")) == 1
+                     and all(registered(path)
                              for path in files if path.startswith(GYM + "/materials/")))
 
     def checked(view):

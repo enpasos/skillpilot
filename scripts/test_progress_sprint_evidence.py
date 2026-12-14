@@ -74,6 +74,14 @@ class SprintEvidenceTest(TestCase):
                     self.assertEqual(results(), [False, False])
                 with patch.dict(files, {CATALOG + "MATHEMATIK.de.json": json.dumps({"goals": goals})}):
                     self.assertEqual(results(), [False, False])
+                alternate = {**receipt, "goalExercises": [entry]}
+                with patch.dict(files, {base + ".actual.json": json.dumps(alternate),
+                                        REVIEWS: json.dumps({name: review_digest(exam_digest(goals[1]), receipt["review"], alternate)})}):
+                    self.assertEqual(results(), [False, False])
+                    files[registry] = json.dumps({"goalExercises": [entry]})
+                    self.assertEqual(results(), [True, True])
+                    files[registry] = json.dumps({"goalExercises": [entry], "materials": [entry]})
+                    self.assertEqual(results(), [False, False])
                 for count in (0, 2):
                     with patch.dict(files, {registry: json.dumps({"materials": [entry] * count})}):
                         self.assertEqual(results(), [False, False])

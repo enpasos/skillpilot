@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { prepareLandscapeEntries, type LandscapeEntry } from '../src/hooks/useLandscapes'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import type { CompositionView, CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 import { viewUnitPreparationPlacements } from '../src/utils/authoring/compositionViewLearningUnits'
-import { isUnitMaterialSource } from '../src/utils/unitLearningMaterial'
+import { readGoalExercises } from './lib/unitLearningMaterialCatalog'
+import { findUnitPracticeExercise, isUnitMaterialSource } from '../src/utils/unitLearningMaterial'
 import { deriveBoardOrder } from '../src/utils/boardOrder'
 import { applyCompositionViewProjection, applyPersonalCurriculumProjection } from '../src/utils/compositionViewRuntime'
 import type { ViewUnitProjection } from '../src/utils/compositionViewUnits'
@@ -73,7 +74,8 @@ function checkMaterial(task: LearningGoal, read: (path: string) => string) {
 
 /** Target order is the flattened source tree. In Berlin the order within a
  * section follows its dependency graph. Check the actual board demand as well. */
-function checkPriorKnowledge(view: CompositionView, p: ViewUnitProjection, graph: UnitGraph, prior: string[]) {
+function checkPriorKnowledge(view: CompositionView, p: ViewUnitProjection, graph: UnitGraph, prior: string[],
+  exam = taskId, steps = required) {
   const order = p.targetOrder!
   const key = (id: string) => graph.resolve(id, view.landscapeId)
   const regular = new Set(order)
@@ -95,12 +97,12 @@ function checkPriorKnowledge(view: CompositionView, p: ViewUnitProjection, graph
     }
   }
   visit(view.rootNodes)
-  for (const id of required) {
-    assert(regular.has(id) && order.indexOf(id) < order.indexOf(taskId), view.viewId + ':' + id)
+  for (const id of steps) {
+    assert(regular.has(id) && order.indexOf(id) < order.indexOf(exam), view.viewId + ':' + id)
   }
   for (const before of prior.filter(id => !regular.has(id))) {
     assert.equal([...placements.values()].filter(list => list.includes(before)).length, 1, before)
-    for (const id of [taskId, ...prior]) {
+    for (const id of [exam, ...prior]) {
       if (regular.has(id) && graph.reach(key(id)).has(key(before))) {
         assert(positions.get(before)! < positions.get(id)!, view.viewId + ': ' + before + ' before ' + id)
       }
@@ -126,7 +128,8 @@ function checkPriorKnowledge(view: CompositionView, p: ViewUnitProjection, graph
 }
 
 /** The map receives a computed fixture of the prerequisite closure, never a learner record. */
-function checkMap(math: SkillLandscape, view: CompositionView, graph: UnitGraph, order: string[], prior: string[]) {
+function checkMap(math: SkillLandscape, view: CompositionView, graph: UnitGraph, order: string[], prior: string[],
+  exam = taskId) {
   const source = prepareLandscapeEntries([structuredClone(math)])
   const paths = new Map<string, string[]>()
   const pending = order.map(id => [id])
@@ -153,7 +156,8 @@ function checkMap(math: SkillLandscape, view: CompositionView, graph: UnitGraph,
     visibleChildrenByParent: nav.childrenByParent, landscapeSources: placed, materials: repositoryUnitMaterials() }
   const { units, after, memberUnits } = deriveLearnerUnitMapPreview(input)
   const map = buildLearnerUnitMapProjection({ ...input, units, after, memberUnits })
-  for (const id of [taskId, ...prior]) assert(visibleGoalIds.has(id) && map.entries[id], view.viewId + ':' + id)
+  for (const id of [exam, ...prior]) assert(visibleGoalIds.has(id) && map.entries[id], view.viewId + ':' + id)
+  return goals
 }
 
 /** The teaching material is shared. Each course has its own exact section, including merged views. */
@@ -217,6 +221,93 @@ function checkBavarianPractice(read: (path: string) => string, math: SkillLandsc
   return files
 }
 
+/** A solid of revolution can be computed without using either stock skill.
+ * Every offering of that task must retain a separate assessment of both. */
+function checkStockCredit(root: string, read: (path: string) => string, math: SkillLandscape, context: KnowledgeContextIndex) {
+  const { graph } = context
+  const beaker = '6420e4be-fcb1-537a-8367-206431e5b14e'
+  const key = graph.resolve(beaker, math.landscapeId)
+  const task = math.goals.find(g => g.id === beaker)!
+  const prior = new Set(context.securedKeys(key).map(k => graph.goal(k).id))
+  const { coveredGoalIds, ...material } = task.examData!
+  assert(Array.isArray(coveredGoalIds))
+  assert.equal(sha(JSON.stringify(material)), '62d65eb3bd13d70ab2a90ad6685be6b30249f1768b040c5a3d0aba4d4813123e',
+    'The retained beaker task, scoring and material must not change in a coverage correction')
+  for (const id of stocks) {
+    assert(!prior.has(id), 'A volume problem may not require a stock calculation')
+    assert(!coveredGoalIds.includes(id), 'A volume problem may not certify a stock calculation')
+  }
+  const model = '281e0c6e-d06d-580f-8443-4369f0ea524b'
+  const mean = 'c1c80b80-733f-599d-a2fc-f4dc50eabde2'
+  const pool = '0f18f4e2-efd9-58b8-9b7e-f26aa2fbf43b'
+  assert(prior.has(model) && !prior.has(mean), 'Average cross section needs a local model, not the general mean theorem')
+  const shared = readGoalExercises(resolve(root, 'curricula'))
+  const exercise = shared.find(item => item.landscapeId === math.landscapeId && item.goalId === model)!
+  assert(exercise)
+  const path = gym + '/materials/mathematik/solids-of-revolution.json'
+  const sources: Record<string, string> = { [path]: sha(read(path)) }
+  const poolBasis = context.securedKeys(graph.resolve(pool, math.landscapeId)).map(k => graph.goal(k).id)
+  assert(poolBasis.includes(mean))
+  const dir = gym + '/composition-views/mathematik'
+  const views = readdirSync(resolve(root, dir)).filter(file => file.endsWith('.view.json')).sort().map(file => {
+    const path = dir + '/' + file
+    const raw = read(path)
+    sources[path] = sha(raw)
+    return JSON.parse(raw) as CompositionView
+  })
+  const { configurations, report } = checkViewLearningUnits(views, new Map([[math.landscapeId, math]]), graph)
+  assert.deepEqual(report.filter(row => row.level === 1), [])
+  const counts = [0, 0]
+  const hamburg = [0, 0]
+  for (const { viewIds, projection } of configurations) {
+    const owners = (id: string) => projection.units.filter(u =>
+      u.ownGoalIds.includes(id) && !u.preparationGoalIds.includes(id))
+    const view = views.find(v => v.viewId === viewIds[0])!
+    const order = projection.targetOrder!
+    if (view.scope.jurisdiction === 'DE-HH') {
+      const upper = view.scope.stage !== 'SekI'
+      for (const id of [mean, pool]) assert.equal(owners(id).length, Number(upper), id)
+      if (upper && viewIds.length === 1) {
+        checkPriorKnowledge(view, projection, graph, poolBasis, pool, [...stocks, mean])
+        checkMap(math, view, graph, order, poolBasis, pool)
+      }
+      if (upper) hamburg[viewIds.length - 1]++
+    }
+    // Swapping two course profiles would leave the totals unchanged. The Bavarian
+    // courses include the cistern and omit this beaker task.
+    const expectedBeaker = view.scope.jurisdiction !== 'DE-BY' && viewIds.some(id =>
+      views.find(candidate => candidate.viewId === id)!.scope.courseProfile === 'LK')
+    assert.equal(owners(beaker).length > 0, expectedBeaker, viewIds.join(' + '))
+    if (!expectedBeaker) continue
+    for (const id of [taskId, ...stocks, model]) {
+      // A joint projection keeps both source locations until the backend
+      // chooses one of them for a shared goal. Count the course only once.
+      const places = owners(id)
+      assert(places.length > 0 && places.length <= viewIds.length, viewIds.join(' + ') + ' · ' + id)
+    }
+    if (viewIds.length === 1) {
+      assert(order.indexOf(model) < order.indexOf(beaker))
+      const goals = checkMap(math, view, graph, order, [model], beaker)
+      for (const language of ['de', 'en'] as const) {
+        const practice = findUnitPracticeExercise(goals.get(model), [], () => undefined, language, shared)
+        assert.deepEqual(practice, exercise[language])
+        assert(practice?.evidenceCriteria?.length && practice.prompt.includes('10 cm²'))
+        assert(!practice.prompt.includes('8 cm²'))
+        assert(practice.solution.includes('48 cm³') && practice.solution.includes('8 cm²'))
+        assert.equal(findUnitPracticeExercise(goals.get(beaker), [], () => undefined, language, shared), undefined)
+        assert.equal(findUnitPracticeExercise({ ...goals.get(model)!, landscapeId: 'other' },
+          [], () => undefined, language, shared), undefined)
+      }
+    }
+    counts[viewIds.length - 1]++
+  }
+  assert.deepEqual(hamburg, [4, 2])
+  assert.deepEqual(counts, [38, 38], 'Individual and combined courses offering the beaker')
+  const bindings = Object.fromEntries([beaker, model, mean, pool].map(id =>
+    [id, sha(JSON.stringify(math.goals.find(g => g.id === id)))]))
+  return { sources, bindings, goalExercises: [path.slice('curricula/'.length)] }
+}
+
 export function checkCisternCourses(root: string, write = false) {
   const read = (file: string) => readFileSync(resolve(root, file), 'utf8')
   const math = JSON.parse(read(gym + '/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')) as SkillLandscape
@@ -262,15 +353,19 @@ export function checkCisternCourses(root: string, write = false) {
     checkMap(math, view, graph, order, prior)
     offers[name] = sha(raw[i])
   }
-  function checkReceipt(key: string, sources: Record<string, string>, selected: Record<string, string>) {
+  function checkReceipt(key: string, sources: Record<string, string>, selected: Record<string, string>,
+    bindings = goals, goalExercises?: string[]) {
     const base = `${proof}/applications/${key}`
-    const receipt = JSON.stringify({ review: sha(read(base + '.md')), goals, foreignGoals: {}, files: sources, offers: selected }, null, 2) + '\n'
+    const receipt = JSON.stringify({ review: sha(read(base + '.md')), goals: bindings, foreignGoals: {}, files: sources, offers: selected, goalExercises }, null, 2) + '\n'
     if (write) writeFileSync(resolve(root, base + '.actual.json'), receipt)
     else assert.equal(read(base + '.actual.json'), receipt, 'Stale cistern evidence for ' + key)
   }
   checkReceipt(taskId, files, offers)
   checkReceipt('cistern_chat', { ...files, ...checkBavarianPractice(read, math, graph) },
     Object.fromEntries(Object.entries(offers).filter(([name]) => name.startsWith('de-by-'))))
+  const { sources, bindings, goalExercises } = checkStockCredit(root, read, math, context)
+  checkReceipt('balance_credit', { ...files, ...sources }, offers,
+    { ...goals, ...bindings }, goalExercises)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

@@ -46,6 +46,23 @@ class UnitLearningMaterialSchemaTests(unittest.TestCase):
         ]
         return document
 
+    def test_shared_exercises_are_optional_unique_and_cannot_grant_credit(self):
+        def catalog(paths):
+            self.catalog.write_text(json.dumps({"schemaVersion": 1, "materials": ["one.json"], "goalExercises": paths}))
+
+        text = {"title": "Study", "prompt": "Find the height.", "hint": "Draw it.", "solution": "3 cm"}
+        exercise = {"goalId": "cylinder", "de": text, "en": text}
+        data = {"schemaVersion": 1, "landscapeId": "geometry", "exercises": [exercise]}
+        catalog(["two.json"])
+        self.assertEqual([], self.validate_second(data))
+        for bad in (dict(data, exercises=[]), dict(data, exercises=[exercise, exercise]),
+                    dict(data, exercises=[dict(exercise, requiredForRegularLearning=True)]),
+                    dict(data, exercises=[dict(exercise, en={})]), dict(data, assessmentContract={})):
+            self.assertTrue(self.validate_second(bad))
+        for paths in ("two.json", ["../outside.json"], ["two.json", "two.json"]):
+            catalog(paths)
+            self.assertTrue(self.validate_second(data))
+
     def test_intro_only_and_bilingual_practice(self):
         text = {"title": "Study", "prompt": "Compare two cases.", "hint": "Draw them.", "solution": "They differ."}
         practice = {"goalId": "comparison", "de": text, "en": {**text, "evidenceCriteria": ["Describe both."]}}

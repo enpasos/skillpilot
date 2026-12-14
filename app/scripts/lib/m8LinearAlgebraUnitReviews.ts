@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
+import { readGoalExercises } from './unitLearningMaterialCatalog'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
 import type { ProjectedCatalogUnit } from '../../src/utils/catalogLearningUnits'
 import { fingerprintCurrentCurriculumDocument as digest } from '../currentCurriculumCatalog'
@@ -110,8 +112,12 @@ function backendSource(courseDir: string, name: string) {
   return sha(readFileSync(resolve(courseDir, '../../../..', 'backend/src/main/java/com/skillpilot/backend', name)))
 }
 
+const learnerSource = 'service/LearnerService.java'
+const currentAlgebraCatalog = 'sha256:c359359ad4ea5e26824dcfae8520cc3805ea78b99dfa76449fe76794b186c220'
+const firstAlgebraCatalog = 'sha256:f3c2f71e6ae9f2b03a7b4ae0de491b67c452dd8dc9ed31bea5f4f3caa7981b6d'
+
 /**
- * Only this insertion in SrsCardScope is unreachable for the recorded Linear Algebra course.
+ * The Sek I motion branch and the Analysis card addition cannot affect the recorded Linear Algebra course.
  * Both observed editions have the same 211 goal IDs and 19 decks. The caller passes a goal ID.
  * No ID belongs to REVIEWED, so forDeck returns UNCHANGED before it can read views or origins.
  * Neither a new observation nor a replacement for any of the archived source hashes.
@@ -120,17 +126,19 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
   course: SkillLandscape, recordedCatalogs: readonly string[]): boolean {
   if (name !== 'service/srs/SrsCardScope.java' || course.landscapeId !== '3bdc6a37-9468-50ab-aee4-0a6180db477b'
     || recorded !== 'sha256:c5057da09613c790e981ff1ff8932d0ec9fb446b7d285ec4d2f12d743f32c44c'
-    || sha(source) !== 'sha256:fbe079553acd125c3ec3e67e507c7842c2846ca1944fac0bd247b3e281274130') return false
+    || sha(source) !== 'sha256:effc028585e982d1a6134d8dda800c3755bd22cca3be7f948a4ca32290309d7b') return false
   // Historical catalogs at 9f3e30ba and 1e4a4b6d. Current content still has to pass every per-unit check.
   if (!recordedCatalogs.length || !recordedCatalogs.every(id =>
-    id === 'sha256:f3c2f71e6ae9f2b03a7b4ae0de491b67c452dd8dc9ed31bea5f4f3caa7981b6d'
-    || id === 'sha256:c359359ad4ea5e26824dcfae8520cc3805ea78b99dfa76449fe76794b186c220')) return false
+    id === firstAlgebraCatalog || id === currentAlgebraCatalog)) return false
   const domain = (goals: LearningGoal[]) => sha(Buffer.from(JSON.stringify(goals.map(g => g.id).sort())))
   if (domain(course.goals) !== 'sha256:ac4900a3d179aa470ef875d3e14d7276f2d27aa4e656a2de6b1a7d552022b137'
     || domain(course.goals.filter(g => g.semanticKind === 'memory')) !==
       'sha256:e81f125738b0ac2bd37f7f3a482849b5d7e88fdf7076f5f975432181ee2b86c5') return false
 
-  const text = source.toString('utf8')
+  // Reverse exactly the reviewed Analysis addition before checking the earlier motion change.
+  const text = source.toString('utf8').replace('Set.of("math_analysis_c16", "math_analysis_c20", "math_analysis_c21")',
+    'Set.of("math_analysis_c20", "math_analysis_c21")')
+  if (sha(Buffer.from(text)) !== 'sha256:fbe079553acd125c3ec3e67e507c7842c2846ca1944fac0bd247b3e281274130') return false
   const reviewed = [...text.matchAll(/"([0-9a-f-]{36})", new Review\(/g)].map(m => m[1])
   if (reviewed.length !== 2 || course.goals.some(g => reviewed.includes(g.id))) return false
   const start = text.indexOf('        // The new Sek I references')
@@ -142,12 +150,45 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
     && sha(Buffer.from(text.slice(0, start) + text.slice(end))) === recorded
 }
 
-function sameRecordedBackend(courseDir: string, name: string, recorded: string | undefined, course: SkillLandscape,
-  recordedCatalogs: string[]) {
+/** Only the two recorded course editions and the two walks can use this proof.
+ * The reviewed fallback returns null for every active goal in the course. Its
+ * lookup uses the exact landscape and goal IDs. Re-evaluate the live materials
+ * on every check, including the independent feedback for each assessment. */
+function unchangedAlgebraPractice(courseDir: string, recorded: string | undefined, source: Buffer, course: SkillLandscape,
+  catalogs: string[], revision?: string): boolean {
+  if (recorded !== 'sha256:62d677e61bb007e77cb5c8af93e37fbf706b68ac1fe79bb0fec9b891b2e7130b'
+    || sha(source) !== 'sha256:34bb302f3a99fbb5e55b293881137930ad06ff549f9b766234891de8a311e1c1'
+    || course.landscapeId !== '3bdc6a37-9468-50ab-aee4-0a6180db477b' || catalogs.length !== 1) return false
+  // Walks bind the current course directly. Each exchange also binds its commit.
+  const observed = revision === undefined || revision === '1e4a4b6d7d4713e65f8849df2f6ea1cde1aa3a7c' ? currentAlgebraCatalog
+    : revision === '9f3e30ba1b42d9ebfc9ab9f72441b82f0712bda9' ? firstAlgebraCatalog : undefined
+  if (!observed || catalogs[0] !== observed) return false
+  const addition = [
+    '            if (includeActivities && practiceExercise == null && goal != null && !isSrsGoal(goal)',
+    '                    && !isOrientationGoal(goal) && !CompletionProfileCompiler.isAssessment(goal)) {',
+    '                practiceExercise = unitLearningMaterialService.goalExercise(landscapeId, activeId, language).orElse(null);',
+    '            }',
+  ].join('\n') + '\n'
+  if (sha(Buffer.from(source.toString('utf8').replace(addition, ''))) !== recorded
+    || backendSource(courseDir, 'service/UnitLearningMaterialService.java') !==
+      'sha256:354c4c38f41f071c9fca4686cf881e0b875fb1f44a6ea535b0904765f7b1857b') return false
+  const repository = resolve(courseDir, '../../../..')
+  const bytes = readFileSync(join(repository, openAiCatalog))
+  if (sha(bytes) !== currentAlgebraCatalog || !isDeepStrictEqual(course, JSON.parse(bytes.toString('utf8')))) return false
+  const ids = new Set(course.goals.map(g => g.id))
+  return readGoalExercises(join(repository, 'curricula')).every(exercise =>
+    exercise.landscapeId !== course.landscapeId && !ids.has(exercise.goalId))
+}
+
+export function sameRecordedBackend(courseDir: string, name: string, recorded: string | undefined, course: SkillLandscape,
+  recordedCatalogs: string[], revision?: string) {
   const repository = resolve(courseDir, '../../../..')
   const source = readFileSync(resolve(repository, 'backend/src/main/java/com/skillpilot/backend', name))
-  return sha(source) === recorded || (resolve(courseDir) === resolve(repository, 'curricula/US/MIT_OCW/18.06-aligned')
-    && unchangedAlgebraCardBranch(name, recorded, source, course, recordedCatalogs))
+  if (sha(source) === recorded) return true
+  if (resolve(courseDir) !== resolve(repository, 'curricula/US/MIT_OCW/18.06-aligned')) return false
+  return name === learnerSource
+    ? unchangedAlgebraPractice(courseDir, recorded, source, course, recordedCatalogs, revision)
+    : unchangedAlgebraCardBranch(name, recorded, source, course, recordedCatalogs)
 }
 
 function checkedRun(directory: string, runner: string, courseDir: string, mode: 'manual' | 'autopilot', landscape: SkillLandscape) {
@@ -438,7 +479,10 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, course: Ski
     sameIds(Object.keys(exchange.sourceFiles), [openAiCatalog, ...sourceNames], 'Incomplete OpenAI exam source bindings')
     assert.match(exchange.sourceFiles[openAiCatalog], /^sha256:[a-f0-9]{64}$/, 'Missing original full-course digest')
     for (const path of sourceNames) {
-      if (sha(readFileSync(join(repo, path))) !== exchange.sourceFiles[path]) {
+      const matches = path === 'backend/src/main/java/com/skillpilot/backend/' + learnerSource
+        ? sameRecordedBackend(courseDir, learnerSource, exchange.sourceFiles[path], course, [exchange.sourceFiles[openAiCatalog]], record.sourceCommit)
+        : sha(readFileSync(join(repo, path))) === exchange.sourceFiles[path]
+      if (!matches) {
         throw new HistoricalFeedbackError('The observed OpenAI source changed: ' + path, {sourceCommit: record.sourceCommit,
           exchange: reference.exchange, independentReview: reference.review, changedBackendSource: path})
       }

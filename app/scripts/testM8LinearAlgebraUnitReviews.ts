@@ -131,11 +131,12 @@ try {
   writeCases([record])
   const changed = structuredClone(course); changed.goals[2].description = 'changed'
   assert.equal(check(changed).teaching.state, 'open'); assert.equal(check(changed).walks[0].state, 'open')
-  const routeSource = 'service/LearnerService.java'
-  put(backend, routeSource, 'changed implementation of subject continuation')
-  assert(check().walks.every(w => w.state === 'open' && w.reason?.includes('Walkthrough backend changed')))
-  put(backend, routeSource, 'recorded ' + routeSource)
-  assert(check().walks.every(w => w.state === 'verified'))
+  for (const name of [...coachBackendSources, ...Object.keys(cardSources)]) {
+    put(backend, name, 'changed ' + name)
+    assert(check().walks.every(w => w.state === 'open' && w.reason?.includes('Walkthrough backend changed: ' + name)))
+    put(backend, name, 'recorded ' + name)
+    assert(check().walks.every(w => w.state === 'verified'))
+  }
   index.manual = put(cases, 'manual.json', { ...trace, goalOrder: ['open','b','a','exam'] }); writeIndex()
   assert.match(check().walks[0].reason ?? '', /Preparation not shown/); assert.equal(check().walks[1].state, 'verified')
   index.manual = put(cases, 'manual.json', { ...trace, autoPilot: true }); writeIndex()

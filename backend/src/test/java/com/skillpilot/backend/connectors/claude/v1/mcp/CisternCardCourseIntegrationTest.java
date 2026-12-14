@@ -5,22 +5,30 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.skillpilot.backend.api.MemoryPracticeStartRequest;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
+import com.skillpilot.backend.service.srs.SrsCardStateStore;
+import java.time.Instant;
+import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.factory.annotation.Autowired;
 
 /** The learner resumes an existing Analysis deck. Test both the client and the practice feed. */
 class CisternCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSupport {
     private static final String DECK = "ca708087-71f8-5fae-91c5-b80721a4208f";
     private static final String POWER = "a9ed219d-d497-55e5-a4e0-4d45d2554f6b";
     private static final String ANTIDERIVATIVE = "dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9";
+    private static final String MEAN = "c1c80b80-733f-599d-a2fc-f4dc50eabde2";
     private static final String STOCK = "ece68088-71a8-466b-874c-09e6baac19fc";
     private static final String BALANCE = "23c8b5f9-ab35-4071-a3d4-b76a669a0995";
     private static final String POWER_CARD = "math_analysis_c13";
+    private static final String MEAN_CARD = "math_analysis_c16";
     private static final String STOCK_CARD = "math_analysis_c20";
     private static final String BALANCE_CARD = "math_analysis_c21";
+
+    @Autowired SrsCardStateStore cardStore;
 
     @Override @BeforeEach
     void launchSupportedProfileSession() {
@@ -56,7 +64,7 @@ class CisternCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSuppor
         assertThat(scope.canonicalGoals().get(ANTIDERIVATIVE).getRequires()).contains(POWER);
         var initial = learners.getClientState(learnerId, DECK);
         assertThat(initial.excludedCardIds()).containsExactlyInAnyOrder(
-                "math_analysis_c05", "math_analysis_c14", "math_analysis_c16");
+                "math_analysis_c05", "math_analysis_c14", MEAN_CARD);
         assertThat(initial.lockedCardIds()).contains(POWER_CARD, STOCK_CARD, BALANCE_CARD);
         due();
 
@@ -71,21 +79,79 @@ class CisternCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSuppor
         due(POWER_CARD, STOCK_CARD, BALANCE_CARD);
     }
 
+    private void checkMeanPractice(boolean expected) {
+        for (String language : new String[] {"de", "en"}) {
+            var practice = learners.startMemoryPractice(learnerId, language, new MemoryPracticeStartRequest(DECK));
+            assertThat(practice.cards().stream().anyMatch(card -> MEAN_CARD.equals(card.cardId())))
+                    .as("mean card available for practice in %s", language).isEqualTo(expected);
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"GK", "LK"})
+    void meanCardFollowsItsOwnGoalAndKeepsTheVerifiedResultAcrossCourses(String course) throws Exception {
+        for (String land : new String[] {"DE-BE", "DE-BB"}) {
+            configureSubjectTestCurriculum(null, "SekII", course, land, MATH);
+            assertThat(learners.getLearningPlanCompletionContext(learnerId).level2TargetGoalIds())
+                    .contains(DECK).doesNotContain(MEAN);
+            assertThat(learners.getClientState(learnerId, DECK).excludedCardIds()).contains(MEAN_CARD);
+            checkMeanPractice(false);
+        }
+
+        for (String land : new String[] {"DE-HE", "DE-HH"}) {
+            configureSubjectTestCurriculum(land.equals("DE-HE") ? "G9" : null, "SekII", course, land, MATH);
+            assertThat(learners.getLearningPlanCompletionContext(learnerId).level2TargetGoalIds()).contains(DECK, MEAN);
+            var initial = learners.getClientState(learnerId, DECK);
+            assertThat(initial.excludedCardIds()).doesNotContain(MEAN_CARD);
+            assertThat(initial.lockedCardIds()).contains(MEAN_CARD);
+            checkMeanPractice(false);
+        }
+
+        learned(MEAN);
+        for (String land : new String[] {"DE-HH", "DE-HE"}) {
+            configureSubjectTestCurriculum(land.equals("DE-HE") ? "G9" : null, "SekII", course, land, MATH);
+            assertThat(learners.getClientState(learnerId, DECK).lockedCardIds()).doesNotContain(MEAN_CARD);
+            checkMeanPractice(true);
+        }
+
+        var at = Instant.parse("2026-10-10T12:00:00Z");
+        var old = Map.of("id", MEAN_CARD, "nextReview", at.toEpochMilli(),
+                "verifiedRecall", Map.of("status", "passed", "passedAt", at.toString()));
+        transactions.executeWithoutResult(ignored -> cardStore.replaceNode(learnerId, DECK, Map.of(MEAN_CARD, old), at));
+        var stored = learners.getClientState(learnerId, DECK).srsState();
+        assertThat(stored).isEqualTo(Map.of(MEAN_CARD, old));
+        String otherCourse = course.equals("GK") ? "LK" : "GK";
+        for (String land : new String[] {"DE-BE", "DE-BB", "DE-BW"}) {
+            configureSubjectTestCurriculum(null, land.equals("DE-BW") ? "SekI" : "SekII", otherCourse, land, MATH);
+            var restricted = learners.getClientState(learnerId, DECK);
+            assertThat(restricted.excludedCardIds()).contains(MEAN_CARD);
+            assertThat(restricted.srsState()).isEqualTo(stored);
+        }
+
+        configureSubjectTestCurriculum("G9", "SekII", course, "DE-HE", MATH);
+        var back = learners.getClientState(learnerId, DECK);
+        assertThat(back.srsState()).isEqualTo(stored);
+        assertThat(back.excludedCardIds()).doesNotContain(MEAN_CARD);
+        assertThat(back.lockedCardIds()).doesNotContain(MEAN_CARD);
+        checkMeanPractice(false);
+    }
+
     @Test
-    void lowerStageInBadenWuerttembergExcludesOnlyTheTwoNewCardsEvenWithEarlierMastery() throws Exception {
+    void lowerStageInBadenWuerttembergExcludesMeanAndStockCardsEvenWithEarlierMastery() throws Exception {
         configureSubjectTestCurriculum(null, "SekI", "GK", "DE-BW", MATH);
         var targets = learners.getLearningPlanCompletionContext(learnerId).level2TargetGoalIds();
-        assertThat(targets).contains(DECK).doesNotContain(STOCK, BALANCE);
+        assertThat(targets).contains(DECK).doesNotContain(MEAN, STOCK, BALANCE);
         var initial = learners.getClientState(learnerId, DECK);
-        assertThat(initial.excludedCardIds()).containsExactlyInAnyOrder(STOCK_CARD, BALANCE_CARD);
-        assertThat(initial.lockedCardIds()).contains(STOCK_CARD, BALANCE_CARD);
+        assertThat(initial.excludedCardIds()).containsExactlyInAnyOrder(MEAN_CARD, STOCK_CARD, BALANCE_CARD);
+        assertThat(initial.lockedCardIds()).contains(MEAN_CARD, STOCK_CARD, BALANCE_CARD);
 
+        learned(MEAN);
         learned(STOCK);
         learned(BALANCE);
         assertThat(learners.getClientState(learnerId, DECK).excludedCardIds())
-                .containsExactlyInAnyOrder(STOCK_CARD, BALANCE_CARD);
+                .containsExactlyInAnyOrder(MEAN_CARD, STOCK_CARD, BALANCE_CARD);
         var practice = learners.startMemoryPractice(learnerId, "de", new MemoryPracticeStartRequest(DECK));
-        assertThat(practice.progress().totalCards()).isEqualTo(10);
-        assertThat(practice.cards()).extracting(c -> c.cardId()).doesNotContain(STOCK_CARD, BALANCE_CARD);
+        assertThat(practice.progress().totalCards()).isEqualTo(9);
+        assertThat(practice.cards()).extracting(c -> c.cardId()).doesNotContain(MEAN_CARD, STOCK_CARD, BALANCE_CARD);
     }
 }

@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.SignedLearnerDataDTO;
 import com.skillpilot.backend.completion.AssessmentMaterialRevision;
 import com.skillpilot.backend.completion.CompletionProfileCompiler;
@@ -20,6 +21,7 @@ import com.skillpilot.backend.service.srs.SrsDeckCatalog;
 import io.modelcontextprotocol.spec.McpSchema;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -30,6 +32,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -57,6 +60,8 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
     private static final String POLAR = "4f64f771-20ba-581a-86ba-bcdb1759e4d2";
     private static final String ROOTS = "8e18154d-41d6-592e-ba98-537edad338e8";
     private static final String MANDELBROT = "34dc8c9b-f61b-50ca-8daa-0d46277c7b32";
+    private static final String MODELLING = "281e0c6e-d06d-580f-8443-4369f0ea524b";
+    private static final String CUP = "6420e4be-fcb1-537a-8367-206431e5b14e";
     private static final String DECK = "1eb0b286-2dac-5164-8d39-cd36c5704bc4";
     private static final Set<String> MATRIX_SKILLS = Set.of(
             "304111dd-426b-520b-a275-3fa37da1b0e0", "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
@@ -398,6 +403,119 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         for (String id : outside) if (!id.equals(first)) assertThat(results).doesNotContainKey(id);
     }
 
+    private static Stream<Arguments> cylinderPracticeCases() {
+        return Stream.of("DE-HE", "DE-BE").flatMap(land -> Stream.of(
+                Arguments.of(land, "LK", MODELLING),
+                Arguments.of(land, "LK", CUP),
+                Arguments.of(land, "LK", "19481f5d-94de-4a74-b765-cbebd1525994"), // solids of revolution
+                Arguments.of(land, "GK", "23c8b5f9-ab35-4071-a3d4-b76a669a0995"))); // net change
+    }
+
+    @ParameterizedTest(name = "{0}, {1}, goal {2}")
+    @MethodSource("cylinderPracticeCases")
+    void practiseMeanCrossSectionOnlyWhileModelling(String land, String course, String goal) throws Exception {
+        configureSubjectTestCurriculum(null, "SekII", course, land, MATH);
+        var targets = learners.getLearningPlanCompletionContext(learnerId).level2TargetGoalIds();
+        assertThat(targets).contains(goal);
+        assertThat(targets.contains(MODELLING)).isEqualTo(course.equals("LK"));
+        assertThat(targets.contains(CUP)).isEqualTo(course.equals("LK"));
+        // The modelling step must work in Berlin without the separate goal for general function means.
+        assertThat(targets.contains("c1c80b80-733f-599d-a2fc-f4dc50eabde2")).isEqualTo(land.equals("DE-HE"));
+        transactions.executeWithoutResult(ignored -> prepare(goal, false));
+        var before = recorded();
+        assertThat(before).doesNotContainKey(goal);
+        var offer = openSession("de");
+        assertThat(offer.required("frontier").findValuesAsText("id")).contains(goal);
+        assertThat(offer.toString()).doesNotContain("Ein Zylinder mit demselben Volumen");
+        if (course.equals("GK")) {
+            assertThat(call(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, Map.of("goalId", MODELLING,
+                    "expectedStateVersion", version(), "clientRequestId", UUID.randomUUID().toString())).isError()).isTrue();
+        }
+        successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, Map.of("goalId", goal,
+                "expectedStateVersion", offer.required("stateVersion").asLong(),
+                "clientRequestId", UUID.randomUUID().toString()));
+        JsonNode start = mapper.valueToTree(context());
+        checkCylinderPractice(start, goal, false);
+        var resumed = openSession("en");
+        assertThat(resumed.required("stateVersion")).isEqualTo(start.required("stateVersion"));
+        checkCylinderPractice(resumed, goal, true);
+        assertThat(recorded()).isEqualTo(before).doesNotContainKey(goal);
+    }
+
+    private static void checkCylinderPractice(JsonNode chat, String goal, boolean english) {
+        assertThat(chat.at("/activeGoal/id").asText()).isEqualTo(goal);
+        JsonNode practice = chat.at("/activeGoalContext/practiceExercise");
+        if (MODELLING.equals(goal)) {
+            assertThat(practice.path("title").asText())
+                    .isEqualTo(english ? "A cylinder with the same volume" : "Ein Zylinder mit demselben Volumen");
+            assertThat(practice.path("prompt").asText())
+                    .contains("2 cm", "4 cm²", english ? "4 cm high" : "4 cm hoch", "10 cm²");
+            assertThat(practice.path("evidenceCriteria").size()).isEqualTo(2);
+            assertThat(practice.toString()).doesNotContain("solution", "hint", "48 cm³", "8 cm²");
+        } else {
+            assertThat(chat.toString()).doesNotContain("Ein Zylinder mit demselben Volumen", "A cylinder with the same volume");
+            if (CUP.equals(goal)) {
+                assertThat(chat.at("/activeGoal/examData/task").asText()).isNotBlank();
+                assertThat(chat.toString()).doesNotContain("practiceExercise", "solutionContent", "passingPoints");
+            }
+        }
+    }
+
+    @Test
+    void savedCupPassLeavesTheCisternAndItsTwoSkillsOpenAcrossCourseChanges() throws Exception {
+        String cup = CUP;
+        String balance = "23c8b5f9-ab35-4071-a3d4-b76a669a0995";
+        String stock = "ece68088-71a8-466b-874c-09e6baac19fc";
+        String cistern = "9cad015d-6dad-5658-bf0e-84529d49dab4";
+        var task = landscapeDefinitions.getGoalDefinition(cup);
+        var revision = AssessmentMaterialRevision.of(task.getExamData());
+        // The old 10/20 receipt binds the scored material. A change of coverage must not change its identity.
+        assertThat(revision.fingerprint()).isEqualTo("sha256:285a6d13991289599a7d44d63680393bb252de9f6f955e740d1004885e62ecdd");
+        assertThat(task.getExamData().getCoveredGoalIds()).doesNotContain(balance, stock);
+        var water = landscapeDefinitions.getGoalDefinition(cistern);
+        assertThat(water.getRequires()).contains(balance, stock);
+        assertThat(water.getExamData().getCoveredGoalIds()).containsExactlyInAnyOrder(balance, stock);
+
+        // A saved scope choice keeps personalization complete through a course change.
+        var root = Map.of("selected", true, "filterId", "DE-HE", "stage", "SekII");
+        var learner = learnerRepository.findById(learnerId).orElseThrow();
+        learner.setPersonalCurriculum(mapper.writeValueAsString(Map.of(ROOT, root,
+                MATH, Map.of("selected", true, "filterId", "LK", "extensionSelection", "maximum"),
+                "__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", ROOT,
+                        "completedOptionIds", List.of(), "migrationCompleted", true))));
+        learnerRepository.saveAndFlush(learner);
+        var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+        assertThat(new CompletionProfileCompiler().normalizePrerequisites(graph).transitivePrerequisites(cup))
+                .doesNotContain(balance, stock);
+        var day = LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        var block = new LearnerLearningPlanApi.Block("water", "learning", null, "Integral", day, day.plusDays(6),
+                null, List.of(balance, stock, cup, cistern));
+        var saved = learningPlans.upsert(learnerId, MATH, new LearnerLearningPlanApi.UpsertRequest(
+                0L, "Integral", List.of(block)), day);
+        // All other work, including cards and the basin exam, is complete. Only the cistern needs both skills.
+        fillOtherResults(learner, Set.of(balance, stock, cistern), Instant.parse("2026-12-01T10:00:00Z"));
+        transactions.executeWithoutResult(ignored -> examPasses.record(learnerId, cup, revision, 10., 20., 10.));
+        var previous = recorded();
+        var receipt = examPasses.findForGoal(learnerId, cup).getFirst();
+        assertThat(previous).containsEntry(cup, 1.).doesNotContainKeys(balance, stock, cistern);
+        for (String course : List.of("LK", "GK", "LK")) {
+            learners.setPersonalCurriculum(learnerId, Map.of(ROOT, root, MATH, Map.of("selected", true, "filterId", course)),
+                    null, null);
+            var plan = learningPlans.getPlan(learnerId, MATH, day);
+            assertThat(plan.stale()).isFalse();
+            assertThat(plan.planId()).isEqualTo(saved.planId());
+            assertThat(plan.revision()).isEqualTo(saved.revision());
+            assertThat(plan.blocks().getFirst().atomicGoalIds().contains(cup)).isEqualTo(course.equals("LK"));
+            assertThat(plan.nextEligibleGoal().goalId()).isIn(balance, stock);
+            var level = learners.getCoachLearnerState(learnerId).levelCompletion();
+            assertThat(level.waivedTargetGoalIds()).doesNotContain(balance, stock, cistern);
+            assertThat(level.planningCreditGoalIds()).isEmpty();
+            assertThat(learners.getPlanningScope(learnerId, MATH).openAtomicGoalIds()).contains(balance, stock, cistern);
+            assertThat(recorded()).isEqualTo(previous);
+            assertThat(examPasses.findForGoal(learnerId, cup)).containsExactly(receipt);
+        }
+    }
+
     static Stream<Arguments> exams() {
         return Stream.of(Exam.values()).flatMap(exam -> Stream.of(false, true).map(auto -> Arguments.of(exam, auto)));
     }
@@ -441,7 +559,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
     }
 
     private void resumeAndGrade(CurrentExam exam, boolean autoPilot, AssessmentMaterialRevision old) throws Exception {
-        transactions.executeWithoutResult(ignored -> prepare(exam, autoPilot));
+        transactions.executeWithoutResult(ignored -> prepare(exam.id, autoPilot));
         var before = recorded();
         assertThat(before).doesNotContainKey(exam.id);
         var material = landscapeDefinitions.getGoalDefinition(exam.id).getExamData();
@@ -597,17 +715,17 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         return AssessmentMaterialRevision.of(prior);
     }
 
-    private void prepare(CurrentExam exam, boolean autoPilot) {
+    private void prepare(String goal, boolean autoPilot) {
         var learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setAutoPilot(autoPilot);
         learnerRepository.saveAndFlush(learner);
         var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         var prior = new LinkedHashSet<>(new CompletionProfileCompiler().normalizePrerequisites(graph)
-                .transitivePrerequisites(exam.id));
+                .transitivePrerequisites(goal));
         masteryRepository.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
-        learners.setPlannedGoals(learnerId, Set.of(exam.id));
+        learners.setPlannedGoals(learnerId, Set.of(goal));
         String opening;
-        while ((opening = learners.getRequiredUnitOrientationGoalId(learnerId, exam.id)) != null) {
+        while ((opening = learners.getRequiredUnitOrientationGoalId(learnerId, goal)) != null) {
             assertThat(prior.add(opening)).isTrue();
             masteryRepository.saveAndFlush(new Mastery(learner, opening, 1.0));
         }
