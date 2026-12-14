@@ -106,6 +106,7 @@ import {
   isActiveGoalRevealEventType,
   shouldAutoRevealActiveGoal,
 } from '../utils/learnerGoalSelection'
+import { anchoredSubjectSectionId } from '../utils/catalogUnitsByRule'
 import { getNextSingleLearnerFocus } from '../utils/learnerFocus'
 import { buildCanonicalFocusScope, buildRenderedScopeMarkerGoalIds } from '../utils/plannedScope'
 import { buildFocusRegions, focusRegionOf, type FocusRegionMap } from '../utils/focusRegion'
@@ -748,7 +749,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     && rootLandscapeId === ABI26_ROOT_CURRICULUM_ID
 
   const currentRouteGoalId = routeGoalId ?? ''
-  const selectedId = currentRouteGoalId || currentGoal?.id || rootGoals[0]?.id || ''
+  const shownRouteId = currentGoal && anchoredSubjectSectionId(currentGoal) === currentRouteGoalId
+    ? currentGoal.id : currentRouteGoalId
+  const selectedId = shownRouteId || currentGoal?.id || rootGoals[0]?.id || ''
   const effectiveActiveGoalId = stateActiveGoalId
   const activeLearningPlanLandscapeId = effectiveActiveGoalId
     ? goalIndexAll.get(effectiveActiveGoalId)?.landscapeId
@@ -1052,9 +1055,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   }, [effectiveLearnerParentMap, goalIndexAll, learnerVisibleChildrenByParent, targetByAlias, visibleRootGoals])
 
   const learnerTreeRevealPathKey = useMemo(() => {
-    const targetId = currentRouteGoalId || effectiveActiveGoalId || selectedId
+    const targetId = shownRouteId || effectiveActiveGoalId || selectedId
     return JSON.stringify(targetId ? Array.from(buildCollapsedFocusPath(targetId)).sort() : [])
-  }, [buildCollapsedFocusPath, currentRouteGoalId, effectiveActiveGoalId, selectedId])
+  }, [buildCollapsedFocusPath, shownRouteId, effectiveActiveGoalId, selectedId])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -1318,8 +1321,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
       return new Set<string>()
     }
 
-    return buildCanonicalFocusScope(shownPlannedGoals, goalIndexAll, canonicalGoalSources)
-  }, [goalIndexAll, shownPlannedGoals, canonicalGoalSources])
+    return buildCanonicalFocusScope(shownPlannedGoals, goalIndexAll, canonicalGoalSources, plannedGoals)
+  }, [goalIndexAll, shownPlannedGoals, canonicalGoalSources, plannedGoals])
 
   // One focus region for the tree, the map and the goal card, over the goals and children the tree shows; the rows
   // that stand in for a focus the view does not show (the tree's sky dot) count as its root (display only).
@@ -2508,6 +2511,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     // Single-focus mode: a completed personal curriculum always keeps one
     // focus. Re-selecting the current focus is therefore idempotent; selecting
     // another row replaces it.
+    const selected = goalIndexAll.get(id)
+    const alias = selected && anchoredSubjectSectionId(selected)
+    if (alias && plannedGoals.size === 1 && plannedGoals.has(alias)) return
     const previousPlannedGoals = new Set(plannedGoals)
     const next = getNextSingleLearnerFocus(plannedGoals, id)
     if (next.size === plannedGoals.size
@@ -2566,6 +2572,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     applyLearnerStatePayload,
     buildCollapsedFocusPath,
     currentRouteGoalId,
+    goalIndexAll,
     learnerStateScopeKey,
     onNotify,
     onSelectGoal,

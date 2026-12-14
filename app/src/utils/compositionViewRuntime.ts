@@ -1041,6 +1041,7 @@ export const applyMatchedCompositionRouteGoalProjection = (
 export const applyCompositionViewProjection = (
   entries: LandscapeEntry[],
   rawView: unknown,
+  learnerLanguage = 'de',
 ): LandscapeEntry[] => {
   if (!rawView) return entries
 
@@ -1140,6 +1141,20 @@ export const applyCompositionViewProjection = (
       .filter(([goalId]) => !prerequisiteOnlyGoalIds.has(goalId)))
     strippedGoalById.forEach((goal, goalId) => projectedGoalById.set(goalId, goal))
 
+    // The catalog localizes titles, but its subject and the view's main labels stay in the source language.
+    // Keep that identity separate from presentation, including when two different sections translate alike.
+    const english = learnerLanguage === 'en'
+    const subjectTitle = (english && entry.meta.subject?.trim()) || authoredRootGoal?.title
+    const presentSection = (goal: UiGoal): UiGoal => {
+      if (!english) return goal
+      if (goal.id === authoredRootGoal?.id && subjectTitle && goal.title !== subjectTitle) {
+        return { ...goal, extendedData: { ...goal.extendedData, compositionMainTitle: subjectTitle } }
+      }
+      const label = goal.extendedData?.compositionLabelEn
+      if (goal.extendedData?.syntheticStructureKind !== 'compositionView' || typeof label !== 'string' || !label.trim()) return goal
+      return { ...goal, title: label, description: label, extendedData: { ...goal.extendedData, compositionMainTitle: goal.title } }
+    }
+
     const withPreparationPlacements = (projected: LandscapeEntry, nodes: CompositionViewNode[], anchorGoalId?: string): LandscapeEntry => {
       const placements: NonNullable<LandscapeEntry['compositionPreparationPlacements']> = []
       // Scope exclusions are not learning places. Only an explicit acquisition
@@ -1163,11 +1178,13 @@ export const applyCompositionViewProjection = (
             && parent?.childOrder && !parent.childOrder.after.some(pair => pair.unit === node.id || pair.after === node.id)) {
             template.extendedData = { ...template.extendedData, compositionSinglePreparationGoalId: onlyChild.goalId }
           }
-          node.children.forEach((child, index) => visit(child, index, [...ancestors, template], node))
+          const localizedTemplate = presentSection(template)
+          node.children.forEach((child, index) => visit(child, index, [...ancestors, localizedTemplate], node))
         }
         nodes.forEach((node, index) => visit(node, index, []))
       }
-      return { ...projected, compositionPreparationPlacements: placements }
+      const goals = english ? projected.goals.map(presentSection) : projected.goals
+      return { ...projected, goals, compositionPreparationPlacements: placements }
     }
 
     // A declared root (view format 1.4) keeps its node and focus id: it is never unwrapped into the canonical root.
@@ -1175,7 +1192,7 @@ export const applyCompositionViewProjection = (
     if (authoredRootGoal) {
       const rootProjectionNodes = view.rootNodes.length === 1
         && view.rootNodes[0]?.kind === 'structure' && !declaredRoot
-        && normalizeComparableToken(view.rootNodes[0].label) === normalizeComparableToken(authoredRootGoal.title)
+        && normalizeComparableToken(view.rootNodes[0].label) === normalizeComparableToken(subjectTitle)
         ? view.rootNodes[0].children
         : view.rootNodes
       const anchoredRootEntry = applyAnchoredProjection({

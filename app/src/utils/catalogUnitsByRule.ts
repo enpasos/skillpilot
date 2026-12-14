@@ -308,6 +308,14 @@ export function selectCatalogUnitLandscapeIds(entries: readonly { meta: CatalogM
     .map(meta => meta.landscapeId as string)
 }
 
+/** Old English links and focus selections can address the structure now represented by the subject itself. */
+export function anchoredSubjectSectionId(goal: UiGoal): string | undefined {
+  if (isCatalogUnitByRule(goal) || !goal.tags?.includes('root')) return undefined
+  const { compositionViewId, compositionAnchorNodeId } = goal.extendedData ?? {}
+  return typeof compositionViewId === 'string' && typeof compositionAnchorNodeId === 'string'
+    ? `composition:${compositionViewId}:structure:${compositionAnchorNodeId}` : undefined
+}
+
 /** The learner's tree after the last steps of the Cockpit (`placeLearnerTreeUnits`). */
 export interface LearnerTreeUnits<T> {
   entries: T[]
@@ -334,6 +342,12 @@ export function placeLearnerTreeUnits(entries: LandscapeEntry[], options: { cata
     entry => catalogUnitLandscapeIds.includes(entry.meta.landscapeId)), { landscapeIds: catalogUnitLandscapeIds })
   const placed = placeTasksInLearnerTree(applyPersonalCurriculumProjection(catalogUnits.entries, learnerSourceEntries, language),
     { canonicalGoals: learnerSourceEntries.flatMap(entry => entry.goals), materials: options.materials })
-  return { entries: placed.entries, catalogs: catalogUnits.catalogs,
-    shownSectionAbove: shownCatalogClustersAbove(catalogUnits.catalogs, shownSectionsAbove(placed)) }
+  const shownSectionAbove = shownCatalogClustersAbove(catalogUnits.catalogs, shownSectionsAbove(placed))
+  for (const entry of placed.entries) {
+    const subject = entry.goals.find(goal => goal.tags?.includes('root'))
+    if (!subject) continue
+    const alias = anchoredSubjectSectionId(subject)
+    if (alias) shownSectionAbove.set(alias, subject.id)
+  }
+  return { entries: placed.entries, catalogs: catalogUnits.catalogs, shownSectionAbove }
 }

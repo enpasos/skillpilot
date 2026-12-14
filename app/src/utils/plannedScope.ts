@@ -1,5 +1,5 @@
 import type { UiGoal } from '../goalTypes'
-import { isCatalogUnitByRule } from './catalogUnitsByRule'
+import { anchoredSubjectSectionId, isCatalogUnitByRule } from './catalogUnitsByRule'
 import { isCompositionStructureNode, isSyntheticProgramUnit } from './treeProjectionRuntime'
 
 export const buildGoalContainsClosure = (
@@ -34,6 +34,7 @@ export const buildCanonicalFocusScope = (
   rootGoalIds: Iterable<string>,
   presentedGoals: Map<string, UiGoal>,
   canonicalSources: readonly { goals: readonly UiGoal[] }[] = [],
+  storedFocus?: ReadonlySet<string>,
 ) => {
   const focusGoals = new Map(presentedGoals)
   const canonicalIds = new Set<string>()
@@ -47,7 +48,11 @@ export const buildCanonicalFocusScope = (
   // not a change to the visible tree, enrollment, prerequisites or mastery.
   const scope = new Set<string>()
   for (const rootId of rootGoalIds) {
-    const goals = canonicalIds.has(rootId) && !isCatalogUnitByRule(presentedGoals.get(rootId)) ? focusGoals : presentedGoals
+    // A stored view section still covers its projected children even when its visible row is the catalog root.
+    const root = presentedGoals.get(rootId)
+    const alias = root && anchoredSubjectSectionId(root)
+    const sectionFocus = alias && storedFocus?.has(alias) && !storedFocus.has(rootId)
+    const goals = canonicalIds.has(rootId) && !isCatalogUnitByRule(root) && !sectionFocus ? focusGoals : presentedGoals
     for (const id of buildGoalContainsClosure([rootId], goals)) scope.add(id)
   }
   return scope
