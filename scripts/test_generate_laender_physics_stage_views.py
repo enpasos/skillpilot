@@ -235,13 +235,42 @@ def early_records():
 
 
 @functools.cache
-def early_prior_bytes(path):
-    """Replay only the eight child-list deltas. Both byte boundaries are pinned."""
+def published_measurement_bytes(path):
+    """Prove that the six current sections have the exact children and order published in 1.4."""
     raw = (authoring.ROOT / path).read_bytes()
     row = early_records().get(path.split("/")[-1])
     if not row:
         return raw
+    if row["viewId"] in EARLY_MEASUREMENT_VIEWS:
+        view = json.loads(raw)
+        assert raw == (json.dumps(view, ensure_ascii=False, indent=2) + "\n").encode()
+        assert view["$schema"] == authoring.graph.PARTIAL_ORDER_SCHEMA and view["viewFormatVersion"] == "1.2"
+        assert "learningUnitCoverage" not in view and "electionGroups" not in view
+        nodes = list(authoring.graph.walk(view["rootNodes"]))
+        assert not any("learningUnit" in node for node in nodes)
+        view["$schema"] = "https://skillpilot.com/schemas/composition-view/v1.4/composition-view.schema.json"
+        view["viewFormatVersion"] = "1.4"
+        view["learningUnitCoverage"] = "partial"
+        view["electionGroups"] = []
+        if row["viewId"] in SPLIT_CART_VIEWS:
+            cart, = [node for node in nodes if node.get("id") == "physics-motion-cart"]
+            cart["learningUnit"] = {
+                "promise": "Du prüfst, ob der Wagen gleichförmig fährt. Du erklärst am Geschwindigkeitsdiagramm, wo der Wagen nach einer Umkehr ankommt und wie weit er gefahren ist.",
+                "promiseEn": "You check whether the cart moves uniformly. You use a velocity–time graph to explain where the cart ends up after reversing direction and how far it travels.",
+                "revision": "2026-12-13-v1",
+            }
+        raw = (json.dumps(view, ensure_ascii=False, indent=2) + "\n").encode()
     assert hashlib.sha256(raw).hexdigest() == row["currentSha256"], path
+    return raw
+
+
+@functools.cache
+def early_prior_bytes(path):
+    """Replay only the eight child-list deltas. Both byte boundaries are pinned."""
+    raw = published_measurement_bytes(path)
+    row = early_records().get(path.split("/")[-1])
+    if not row:
+        return raw
     view = json.loads(raw)
     assert view["viewId"] == row["viewId"]
     if view["viewId"] in EARLY_MEASUREMENT_VIEWS:
@@ -923,6 +952,17 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 self.assertEqual(authoring.apply_arrow_places(copy.deepcopy(view), authoring.graph.GOALS), view)
                 self.assertEqual(authoring.complete_force_authoring(copy.deepcopy(view), authoring.graph.GOALS), view)
                 self.assertEqual(authoring.complete_authoring(copy.deepcopy(view)), view)
+
+    def test_early_measurement_never_discards_view_declarations(self):
+        for field, value in (("learningUnitCoverage", "partial"), ("learningUnit", {}),
+                             ("viewFormatVersion", "1.4"), ("electionGroups", [])):
+            view = copy.deepcopy(self.views["de-sn-seki.view.json"])
+            target = view
+            if field == "learningUnit":
+                target, = [n for n in authoring.graph.walk(view["rootNodes"]) if n.get("id") == "physics-motion-cart"]
+            target[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Review motion view scope"):
+                authoring.graph.motion_generation_input(view)
 
     def test_early_measurement_rejects_a_missing_task_or_a_regular_tangent(self):
         view = self.views["de-sn-seki.view.json"]
