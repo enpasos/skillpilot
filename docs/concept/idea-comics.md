@@ -39,7 +39,7 @@ Everything published about the comics of a unit is read from one file, `oer-hand
 
 `scripts/deploy_comics.py` runs all of it except the image derivation as part of every application build. The generators use the Python standard library only. The image derivation needs Pillow and therefore runs by hand whenever an original is added or replaced; a test binds every derived image to its original by SHA-256.
 
-The pages are static files. The server delivers each one complete, so title, description, licence and structured data are in the first response and no script has to run. An address that names no comic answers 404. The application has no route for the comics and links to them with plain anchors.
+The pages are static files. The server delivers each one complete, so title, description, licence and structured data are in the first response and no script has to run. An address that names no comic answers 404. The application has no route for the comics and links to them with plain anchors. A package-consumer build of the application carries no comics: it gets the empty index `app/src/packageConsumer/comicIndex.ts` in place of the generated one, because the index names goals of the repository's curricula.
 
 ## Addresses
 

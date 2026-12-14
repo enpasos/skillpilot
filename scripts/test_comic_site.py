@@ -380,6 +380,22 @@ class ComicSiteTest(unittest.TestCase):
             "app/src/generated/comicIndex.ts is outdated: run python3 scripts/deploy_comics.py",
         )
 
+    def test_a_package_build_gets_an_empty_index_in_its_place(self) -> None:
+        # The index names goals of the repository's curricula, which a package-consumer build must not carry.
+        constants = re.compile(r"^export const (\w+)", re.MULTILINE)
+        stand_in = (PROJECT_ROOT / "app/src/packageConsumer/comicIndex.ts").read_text(encoding="utf-8")
+        self.assertEqual(
+            sorted(constants.findall(stand_in)),
+            sorted(constants.findall(pages.APP_INDEX.read_text(encoding="utf-8"))),
+            "app/src/packageConsumer/comicIndex.ts must export the constants of the generated index",
+        )
+        self.assertNotRegex(stand_in, r"[0-9a-f]{8}-[0-9a-f]{4}-|/comics")
+        self.assertRegex(
+            (PROJECT_ROOT / "app/vite.config.ts").read_text(encoding="utf-8"),
+            r"'src', 'generated', 'comicIndex'\),\s*path\.resolve\(APP_ROOT, 'src', 'packageConsumer', 'comicIndex\.ts'\)",
+            "app/vite.config.ts must replace the generated comic index in a package-consumer build",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
