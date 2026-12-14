@@ -144,6 +144,7 @@ export function deriveSemanticRouteProfiles(
       terminalGoalClusterIds: profile.terminalAutonomyClusterIds,
       terminalGoalIds: profile.terminalAutonomyGoalIds,
       explicitTerminalGoalSelector: ownGoal,
+      terminalCoursePaths: profile.terminalCoursePaths,
       // Preserve Mathematics' established explicit stage boundary. Other scopes
       // use the validator's canonical-node convention: common prerequisite atoms
       // may prove paths, while the selected curricular goals stay QA-scope local.

@@ -2180,7 +2180,59 @@ public class LearnerControllerIntegrationTest {
                 applyReviewedLearningDelta((com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key), key, delta);
             }
         }
+        applyReviewedMeasurementChanges(scopes);
         return scopes;
+    }
+
+    // 14 December. Measurement becomes a course target in SN and SL. A former
+    // preparation promoted to a target counts only once in the learning set.
+    private void applyReviewedMeasurementChanges(JsonNode scopes) {
+        List<String> measurement = List.of(
+                "156708d0-605f-5f94-8996-8ffa96e3ad13", // opening
+                "cd182a3c-be23-5f5a-87f6-0898ea16cb74", // measurement task
+                "9f2f5ab8-0ae4-5792-b831-82a05af5895c"); // mechanics cards
+        // Comparing wavelengths no longer imports the harmonic-wave chain.
+        List<String> waves = List.of(
+                "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8", "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+                "d03f1cb6-c224-53db-ad91-76cc7827978d", "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+                "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11", "1dd0266c-41b4-5481-b64b-7b718cfe799b",
+                "8a691345-3216-522c-a898-d65e8e94db28");
+        for (String land : List.of("DE-BY", "DE-SL", "DE-SN")) {
+            List<String> added = new ArrayList<>();
+            List<String> promoted = new ArrayList<>();
+            List<String> removed = new ArrayList<>(waves);
+            if ("DE-BY".equals(land)) {
+                // Sound propagation and sound sources were only needed for waves here.
+                removed.addAll(List.of("3c82510a-1f12-4eaa-81c2-8599437a5b85", "c1006f55-0406-48cc-92d4-0d8345897cf4"));
+            } else {
+                added.addAll(measurement);
+                promoted.add("ce431132-dfc4-42c2-aff6-bd72035190f8");
+                if ("DE-SN".equals(land)) {
+                    added.addAll(List.of("d848a3f7-b4a8-51f4-8488-709ed645a82e", "74cc92a7-129c-5ba0-a4cc-96d89b68b458"));
+                    promoted.add("971beafa-6ba5-4c82-ac8b-7ebf66eec3dd");
+                } else {
+                    // In SL acceleration, graph areas and their prerequisites belong later.
+                    removed.addAll(List.of(
+                            "e4b38061-1f28-43ad-8371-a3e7c0e81856", "1e459a1b-4159-5049-84eb-9928129c1610",
+                            "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd", "bf8517a9-142b-5789-826a-767f3b277998",
+                            "13b338eb-f761-5817-9058-11043b9cb253", "09f47964-2cd0-410e-93ee-9632b582fc91",
+                            "c65ecabf-d00b-4e2d-99ae-b64692325ffb", "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186",
+                            "f3167cab-bb23-4bb9-8a27-22e3c5015d44", "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2",
+                            "87c55be5-06a9-41e2-a0d4-c60f7c8b8078", "d6c3fb37-ece6-5b56-9221-1eeb21845877"));
+                }
+            }
+            List<String> seeds = new ArrayList<>(added);
+            seeds.addAll(promoted);
+            JsonNode delta = objectMapper.valueToTree(Map.of("addedSeedAtomicGoalIds", seeds,
+                    "removedSeedAtomicGoalIds", List.of(), "addedLearningAtomicGoalIds", added,
+                    "removedLearningAtomicGoalIds", removed));
+            for (String duration : List.of("G8", "G9")) {
+                String key = String.join("|", CANONICAL_PHYSICS_ID, land, "SekI", duration, "GK");
+                var fixture = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
+                assertThat(jsonTextValues(fixture.required("currentLearningAtomicGoalIds"))).containsAll(promoted);
+                applyReviewedLearningDelta(fixture, key, delta);
+            }
+        }
     }
 
     private void applyReviewedLearningDelta(com.fasterxml.jackson.databind.node.ObjectNode fixture,
@@ -2515,9 +2567,8 @@ public class LearnerControllerIntegrationTest {
                 // New LAWS source-link activation is deferred; source corrections remain.
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HH", "130", "130" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-MV", "130", "130" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-SL", "156", "156" },
-                // The two source-supported new goals await real preparation repair.
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "160", "160" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-SL", "160", "160" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "167", "167" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "141", "141" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-TH", "142", "142" }
         };

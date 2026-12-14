@@ -23,7 +23,8 @@ function fixture(repositoryRoot: string, suffix = '') {
   ])
   for (const source of PHYSICS_QA_STAGE_VIEWS) files.set(resolve(repositoryRoot, source.path), {
     viewId: source.viewId, landscapeId: PHYSICS_QA_LANDSCAPE_ID,
-    scope: { schoolForm: 'Gymnasium', stage: source.stage, ...('courseProfile' in source ? { courseProfile: source.courseProfile } : {}) },
+    scope: { schoolForm: 'Gymnasium', stage: source.stage, ...('jurisdiction' in source ? { jurisdiction: source.jurisdiction } : {}),
+      ...('courseProfile' in source ? { courseProfile: source.courseProfile } : {}) },
     rootNodes: [
       { kind: 'canonicalSubtree', goalId: 'support-parent' + suffix, projectionRole: 'prerequisiteOnly' },
       { kind: 'goalEntry', goalId: target.id },

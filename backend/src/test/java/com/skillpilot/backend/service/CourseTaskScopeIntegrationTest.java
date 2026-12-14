@@ -935,6 +935,58 @@ class CourseTaskScopeIntegrationTest {
         assertThat(deckCardRelease(target, advanced, deck, SrsCardRelease.all()).countsCard(card)).isTrue();
     }
 
+    @Test
+    void earlyMotionDeckKeepsRecallWhenSwitchingStagesAndCourses() throws Exception {
+        String deckId = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
+        String graph = "physics_e1_ts_diagram_reading";
+        String speed = "physics_e_cov_008";
+        String signed = "physics_motion_signed_area";
+        String triangle = "physics_motion_velocity_triangle";
+        String forces = "physics_e2_forces_b";
+        var target = AopTestUtils.getUltimateTargetObject(learnerService);
+        var deck = landscapes.getGoalDefinition(deckId);
+        var cards = deckCards(target, deck);
+        Instant time = Instant.parse("2026-12-01T10:00:00Z");
+        for (String land : List.of("DE-SL", "DE-SN")) {
+            String id = courseChangingLearner(PHYSICS, land, "CrossStage", "LK");
+            var before = learnerService.getClientState(id, deckId);
+            assertThat(before.excludedCardIds()).doesNotContain(graph, speed, signed, triangle, forces);
+            var expected = land.equals("DE-SL") ? Set.of(graph) : Set.of(graph, speed, signed, triangle);
+            Map<String, Object> stored = new LinkedHashMap<>();
+            for (String card : List.of(graph, speed, signed, triangle, forces)) {
+                stored.put(card, Map.of("id", card, "nextReview", time.toEpochMilli(), "verifiedRecall",
+                        Map.of("status", "passed", "passedAt", time.toString())));
+            }
+            transactions.executeWithoutResult(status -> cardStates.replaceNode(id, deckId, stored, time));
+            assertThat(learnerService.getMastery(id).get(deckId)).isZero();
+
+            Map<String, Object> full = mapper.readValue(learners.findById(id).orElseThrow().getPersonalCurriculum(),
+                    new TypeReference<>() { });
+            full.remove(CurriculumPersonalizationPlanner.FLOW_STATE_CONFIG_KEY);
+            learnerService.setPersonalCurriculum(id, Map.of(ROOT, Map.of("selected", true, "filterId", land, "stage", "SekI"),
+                    PHYSICS, Map.of("selected", true, SubjectExtensionScope.KEY,
+                            SubjectExtensionScope.storedValue(SubjectExtensionScope.MAXIMUM))), null, null);
+            var first = learnerService.getClientState(id, deckId);
+            assertThat(deckCardRelease(target, projection(id), deck, SrsCardRelease.all()).countedCards(cards))
+                    .extracting(SrsCard::id).containsExactlyInAnyOrderElementsOf(expected);
+            assertThat(cards.stream().map(SrsCard::id).filter(card -> !first.excludedCardIds().contains(card)))
+                    .containsExactlyInAnyOrderElementsOf(expected);
+            assertThat(first.srsState()).isEqualTo(stored);
+            assertThat(learnerService.getMastery(id).get(deckId)).isEqualTo(1.0);
+            Map<String, Object> practice = new LinkedHashMap<>(stored);
+            practice.keySet().retainAll(expected);
+            learnerService.upsertClientState(id, deckId, new ClientStateRequest(time, practice, first.updatedAt()));
+
+            learnerService.setPersonalCurriculum(id, full, null, null);
+            changeCourse(id, PHYSICS, "GK");
+            changeCourse(id, PHYSICS, "GK+LK");
+            var after = learnerService.getClientState(id, deckId);
+            assertThat(after.excludedCardIds()).isEqualTo(before.excludedCardIds());
+            assertThat(after.srsState()).isEqualTo(stored);
+            assertThat(learnerService.getMastery(id).get(deckId)).isZero();
+        }
+    }
+
     private static final String COMPLEX_DECK = "1eb0b286-2dac-5164-8d39-cd36c5704bc4";
     private static final String ROOTS_OF_UNITY = "8e18154d-41d6-592e-ba98-537edad338e8";
     private static final String ROOTS_CARD = "math_complex_c10";

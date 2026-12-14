@@ -594,8 +594,12 @@ def source_topic_title(state, passage, pdf_pages, extraction_path):
     title = passage["title"]
     if state == "SL":
         path = ROOT / passage["sourcePath"]
-        if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() != SOURCE_PINS[passage["sourcePath"]]:
-            raise ValueError("Supplied SL source working copy changed")
+        # A single plan reads hundreds of passages from the same PDF. Pin each
+        # complete PDF once per call to retained_source_plan, before using it.
+        if path.exists() and path not in pdf_pages:
+            if hashlib.sha256(path.read_bytes()).hexdigest() != SOURCE_PINS[passage["sourcePath"]]:
+                raise ValueError("Supplied SL source working copy changed")
+            pdf_pages[path] = True
         return SOURCE_PLAN["sourceTopicTitleOverrides"][extraction_path + "::" + passage["topicCode"]]
     title = re.sub(r"^.*?(?:Klassenstufe \d+|Schuljahrg(?:ang|änge) \d+(?:/\d+)?(?: Einführungsphase)?|Jahrgangsstufe \d+ (?:Grundkurs|Leistungskurs)):\s*", "", title)
     title = re.sub(r"^.*?(?:Einführungsphase|Qualifikationsphase(?: (?:Grundkurs|Leistungskurs))?):\s*", "", title)
@@ -609,11 +613,12 @@ def source_topic_title(state, passage, pdf_pages, extraction_path):
 def retained_source_plan(state, profile):
     topics, candidates, sources, pdf_pages = {}, {}, [], {}
     for path in sorted((ROOT / "curricula/DE/Gymnasium/input" / state).glob("**/*PHYSIK*.source-extraction.json")):
-        extraction = load_pinned(str(path.relative_to(ROOT)))
+        extraction_path = str(path.relative_to(ROOT))
+        extraction = load_pinned(extraction_path)
         if extraction.get("stage") not in ("SekI", "SekII"):
             continue
         mapping_paths = [mapping for mapping in (ROOT / "curricula/DE/Gymnasium/mapping" / ("DE-" + state)).glob("**/*source_extraction*.review.json")
-                         if json.loads(mapping.read_text()).get("sourceExtractionPath") == str(path.relative_to(ROOT))]
+                         if json.loads(mapping.read_text()).get("sourceExtractionPath") == extraction_path]
         if len(mapping_paths) != 1:
             raise ValueError("Missing or ambiguous Physics source review for " + str(path))
         mapping = load_pinned(str(mapping_paths[0].relative_to(ROOT)))
@@ -629,11 +634,11 @@ def retained_source_plan(state, profile):
             unit = source_unit(state, extraction["stage"], passage)
             if unit is None:
                 continue
-            title = source_topic_title(state, passage, pdf_pages, str(path.relative_to(ROOT)))
+            title = source_topic_title(state, passage, pdf_pages, extraction_path)
             unit_stage, unit_id, unit_label, ordinal = unit
             topic_key = (unit_id, title)
             topics.setdefault(topic_key, {"unit": unit, "label": title, "sourcePassages": []})["sourcePassages"].append({
-                "sourceExtraction": str(path.relative_to(ROOT)), "topicCode": passage["topicCode"], "page": passage.get("page"),
+                "sourceExtraction": extraction_path, "topicCode": passage["topicCode"], "page": passage.get("page"),
                 "sourceGoalId": source_goal["id"], "matchType": record.get("matchType")})
             identifier = record["canonicalGoalId"]
             if identifier not in graph.GOALS:
@@ -643,6 +648,32 @@ def retained_source_plan(state, profile):
                 continue  # A root-level partial bridge cannot assign every atom to one source field.
             for atom in expanded:
                 candidates.setdefault(atom, []).append((len(expanded), ordinal, topic_key))
+    # A partial mention in an earlier year need not establish the whole assessed skill.
+    # Preserve the reviewed mapping and use an explicit teaching place in the existing plan.
+    motion = SOURCE_PLAN.get("reviewedMotionSourceBindings", {}).get(state)
+    if motion:
+        if hashlib.sha256((ROOT / motion["sourcePath"]).read_bytes()).hexdigest() != motion["sourceSha256"]:
+            raise ValueError("Changed Physics primary source for motion in " + state)
+        for goal, row in motion["placements"].items():
+            matches = [(key, topic) for key, topic in topics.items()
+                       if any(p["sourceGoalId"] == row["sourceGoalId"] for p in topic["sourcePassages"])]
+            if len(matches) != 1 or goal not in graph.GOALS:
+                raise ValueError("Unresolved motion placement: " + goal)
+            key, topic = matches[0]
+            if topic["unit"][0] != "SekI":
+                raise ValueError("Motion placement outside the lower stage: " + goal)
+            upper = [choice for choice in candidates.get(goal, []) if topics[choice[2]]["unit"][0] != "SekI"]
+            candidates[goal] = [*upper, (1, topic["unit"][3], key)]
+        if motion.get("upperPlacements"):
+            pdf = motion["upperSourcePath"]
+            if hashlib.sha256((ROOT / pdf).read_bytes()).hexdigest() != SOURCE_PINS[pdf]:
+                raise ValueError("Changed Physics primary source for introductory motion in " + state)
+        for goal, source_id in motion.get("upperPlacements", {}).items():
+            # The retained lower placement and all previous mapping records stay intact.
+            key, = [k for k, topic in topics.items() if topic["unit"][0] == "SekII"
+                    and any(p["sourceGoalId"] == source_id for p in topic["sourcePassages"])]
+            lower = [choice for choice in candidates[goal] if topics[choice[2]]["unit"][0] == "SekI"]
+            candidates[goal] = [*lower, (1, topics[key]["unit"][3], key)]
     return topics, candidates, sources
 
 
@@ -1967,6 +1998,223 @@ def complete_authoring(view):
     return result
 
 
+# Retain the former lower-stage preparation references without an acquisition
+# placement. A reference at the root cannot create a learning obligation.
+RETAINED_MOTION_REFERENCES = {
+    "de-sl-gym-seki-physics": (
+        "ce431132-dfc4-42c2-aff6-bd72035190f8",
+        "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+        "bf8517a9-142b-5789-826a-767f3b277998",
+        "1e459a1b-4159-5049-84eb-9928129c1610",
+        "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+        "d03f1cb6-c224-53db-ad91-76cc7827978d",
+        "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+        "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8",
+    ),
+    "de-sn-gym-seki-physics": (
+        "bf8517a9-142b-5789-826a-767f3b277998",
+        "d03f1cb6-c224-53db-ad91-76cc7827978d",
+        "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+        "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8",
+    ),
+}
+
+
+def retain_motion_references(view):
+    refs = RETAINED_MOTION_REFERENCES.get(view["viewId"], ())
+    if not refs:
+        return
+    if view["viewId"] == "de-sl-gym-seki-physics":
+        if graph.MOTION_CORE[0] not in graph.role_atoms(view)["target"]:
+            raise ValueError("Missing reviewed Saarland measurement")
+        refs = tuple(k for k in refs if k != graph.MOTION_CORE[0])
+    named = {n.get("goalId") for n in graph.walk(view["rootNodes"]) if not n.get("acquisitionPlacement")}
+    if named.intersection(refs):
+        raise ValueError("Check retained preparation references in " + view["viewId"])
+    root = next(n for n in view["rootNodes"] if n.get("id") == "physics-root")
+    for identifier in refs:
+        root["children"].append({"kind": "goalEntry", "goalId": identifier, "projectionRole": "prerequisiteOnly"})
+
+
+def preserve_saarland_preparation(view):
+    """Keep the original focus id on the surviving mathematical foundations."""
+    if view["scope"].get("jurisdiction") != "DE-SL" or view["scope"]["stage"] == "SekII":
+        return
+    original = "physics-required-preparation-physics-sl-unit-j9"
+    replacement = "physics-required-preparation-physics-sl-unit-j10"
+    sections = {n["id"]: n for n in graph.walk(view["rootNodes"]) if "id" in n}
+    if original in sections or replacement not in sections:
+        raise ValueError("Review the movement of Saarland's mathematics foundations")
+    group = sections[replacement]
+    if not group["children"] or not all(c.get("acquisitionPlacement") and c.get("projectionRole") == "prerequisiteOnly"
+                                        for c in group["children"]):
+        raise ValueError("The previous preparation id cannot absorb new obligations")
+    group["id"] = original
+    for pair in sections["physics-sl-unit-j10"].get("childOrder", {}).get("after", []):
+        for endpoint in ("unit", "after"):
+            if pair[endpoint] == replacement:
+                pair[endpoint] = original
+
+
+def place_early_motion(view):
+    """The Saarland mechanics lesson has to precede the first consumer, not nuclear energy."""
+    scope = view["scope"]
+    if scope.get("jurisdiction") not in graph.MEASUREMENT_TOPICS or scope["stage"] == "SekII":
+        return
+    sections = {n["id"]: n for n in graph.walk(view["rootNodes"]) if "id" in n}
+
+    def take(identifier):
+        (siblings, ref), = [(n["children"], c) for n in sections.values() for c in n["children"]
+                            if c.get("goalId") == identifier and c.get("projectionRole") != "prerequisiteOnly"]
+        siblings.remove(ref)
+        return ref
+
+    def insert(parent, key, label, before, children, english=None):
+        target = sections[parent]
+        pos = target["children"].index(sections[before])
+        group = graph.structure(key, label, children)
+        if english:
+            group = {"kind": "structure", "id": key, "label": label, "labelEn": english, "children": children}
+        target["children"].insert(pos, group)
+        # Split one existing calendar step. Preserve all earlier orders transitively.
+        pairs = target["childOrder"]["after"]
+        for pair in pairs:
+            if pair["unit"] == before:
+                pair["unit"] = key
+        pair = {"unit": before, "after": key}
+        if english:
+            pairs.append(pair)
+        else:
+            pairs.insert(1, pair)
+
+    wave = "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8"
+    if scope["jurisdiction"] == "DE-SL":
+        inertia = "5ea765ac-c279-551a-8a94-a07da2381e5b"
+        insert("physics-sl-unit-j7", "physics-acquisition-" + inertia, "Grundlagen: " + graph.GOALS[inertia]["title"],
+               "physics-sl-j7-topic-c887e70ccda3", [take("ae67bcf1-f3ee-50d6-9a12-25a159dff659"), take(inertia)])
+        if scope["stage"] != "SekI":
+            first = "physics-sl-e-topic-c929bd3f033c"
+            goals = (graph.MOTION_CORE[1], graph.MOTION_TANGENT, graph.MOTION_CORE[2],
+                     "e4b38061-1f28-43ad-8371-a3e7c0e81856", "262f807a-30d0-503e-986f-856cbd048e8e",
+                     "31a2ef52-114b-4d2c-a720-6ef5a390b6dc")
+            insert("physics-sl-unit-e", graph.SL_KINEMATICS, "Kinematik und Trägheit", first,
+                   [take(key) for key in goals], "Kinematics and inertia")
+            # Leave the time laws before the related wave work in the following lesson.
+            siblings = sections[first]["children"]
+            at, = [i for i, n in enumerate(siblings) if n.get("goalId") == "d03f1cb6-c224-53db-ad91-76cc7827978d"]
+            block = siblings[at:at + 4]
+            del siblings[at:at + 4]
+            after, = [i for i, n in enumerate(siblings) if n.get("goalId") == "09029573-864f-40ca-bf8a-cee7bf6dcb73"]
+            siblings[after + 1:after + 1] = [*block, take(wave)]
+    elif scope["stage"] != "SekI":
+        # The existing wave lesson in Q11 is independent of the lower-stage spectrum.
+        entry = take(wave)
+        siblings = sections["physics-sn-q11-topic-c4407de522ff"]["children"]
+        at, = [i for i, n in enumerate(siblings) if n.get("goalId") == "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec"]
+        siblings.insert(at, entry)
+
+
+# Removing the harmonic-wave prerequisite from the spectrum must not split
+# established sections in the other courses. Preserve only the reviewed
+# differences in arrangement. The new planner still supplies every reference,
+# including its role, display metadata and actual acquisition marker.
+SPECTRUM_LAYOUT_DELTAS = {
+    "de-by-gym-physics-gk": "fa59e6708f9ea471bae2367bac71412ef7147b0bb0800e781a7dac0fcad62739",
+    "de-by-gym-physics-lk": "a1aad1b68dc92e7080f43db6534be9a4cd07af3207ac8a035ab94e24b38243e6",
+    "de-by-gym-seki-physics": "efa7c1fa360cea15ae6ecc866b1e59385072bcea0a69b1cfaf6ac0b5e7e95f51",
+    "de-by-gym-sekii-physics-gk": "a879648d4767893ab7f7d4e35f291361dba86469131e21094f4e03d4f26372b9",
+    "de-by-gym-sekii-physics-lk": "d63b4e40dbd423d95e81d56e060e09e599f4092c9d263b8a7df673b378341480",
+    "de-hb-gym-physics-gk": "8c986a74d9bd8c6926fd2c21d225b766075ae12495bf3fce9b44a908342441d5",
+    "de-hb-gym-physics-lk": "32c3e99e6be5f93ab426e7b9b99cde3958567c9a439df701a2f1acc7e4f2fef3",
+    "de-hb-gym-seki-physics": "635433f4645fcbdff64f5f9e64b385e5431ef443900b185c01eac6ed017054bb",
+    "de-hb-gym-sekii-physics-gk": "9eae8861b194fddceee850ba3c39978875887bfc10ae59236ed827775abc937f",
+    "de-hb-gym-sekii-physics-lk": "4c3f69b147b1ecae0633242fa1a6374ccb8ce19336c48b183c497591b3ef4979",
+    "de-mv-gym-physics-gk": "ecf8ac682a9c82e2af6d76c9eebb6e42bd8576dfd9b8ea45afa8a17580d41721",
+    "de-mv-gym-physics-lk": "704fbb41620049e631081a831f44234bfffd9d8355ce0a98648fa9e24823d0a9",
+    "de-mv-gym-seki-physics": "d22f5647e724ef1765c684161b160fb71b8fbce632d63f0e53652f2ebde95ee6",
+    "de-mv-gym-sekii-physics-gk": "1dda27cc020a50ad1d9e3d04d56560107f160fdc5ec5397934dfd9a7393eb069",
+    "de-mv-gym-sekii-physics-lk": "f8670ff21fd8a459a74fc5f1a42d989667a4755d2e1c80951aaaf85595ce9e56",
+    "de-ni-gym-physics-gk": "d52ec849195c6240f1a7c3df749bfe76925a5a685b8c0c87fd164d04b5df62dd",
+    "de-ni-gym-physics-lk": "20508bf316c0d7d40e4f2b13fa3192ee164d8a98042ffff8d1439557ca7abed9",
+    "de-ni-gym-seki-physics": "9be281f495dd5c6eb93d898c5dcfcb5cb1d12787b8d9741db771343f208cae28",
+    "de-ni-gym-sekii-physics-gk": "4436ba9b03bf4dc74e7ab86c1ec627f630bda66dd9d16cfac7e20823bdf1e4cb",
+    "de-ni-gym-sekii-physics-lk": "82fbfbf7e73a1fe9da48653bda5ee685e4fe5ce69e8e6f56be1e7cf0d606f68d",
+    "de-nw-gym-physics-gk": "79855258c5344b9cd89d7142c82c1654bb9070152f49483891a33de4807f30db",
+    "de-nw-gym-physics-lk": "2d557533e4d830128cf1bc13d88c520502c1faa73761e87d81ae76e0166e9232",
+    "de-nw-gym-seki-physics": "070a0a109e95056eef615fbfdb62663d19b415e03b87c6a3cd82ab064534b381",
+    "de-nw-gym-sekii-physics-gk": "7229dbcf7a5b2d4f28b29ff6ac42059faf95cc5c8a07811afa1d5efcf431811a",
+    "de-nw-gym-sekii-physics-lk": "ae12f6481aca83101636459bca624381a8b94da87ce1090099d868f1e9e63881",
+    "de-rp-gym-physics-gk": "6786e6271beb8f419d7f682d2d11296844a6610b6c2c4e5b464bc70c9093bfef",
+    "de-rp-gym-physics-lk": "2b4d2d8cf84820b7270553c347c6feaaec6bfef81630ec943b2a18452d1182eb",
+    "de-rp-gym-sekii-physics-gk": "1b1dcaeb72006c776ed15a3a1b5c8e9770193526ba624b23eaaea02f3bc8b589",
+    "de-rp-gym-sekii-physics-lk": "f280e5e8a8b09820c60988cc26a80c38e0a3cabb6ce5a5eca1fc98f1b3d374dd",
+    "de-sh-gym-physics-gk": "08ccb9d09753ab380e95747c5db3cc93b42c9051c8a6f4055957394c80e33143",
+    "de-sh-gym-physics-lk": "66fe881d38da23e0412989a7cdc1ad30f7fd5b6755998cf2fe3c90648bcb80c4",
+    "de-sh-gym-seki-physics": "cb7e87ecf288f4c9e94ac39c8929e956489b9f31d6854cb6256277b09ce1ed3f",
+    "de-sh-gym-sekii-physics-gk": "ca658514c1704a23f3cd94743b5bd1038d6b924023a601d54fece55c9d38cffb",
+    "de-sh-gym-sekii-physics-lk": "00d722bfc635fb971e2f4ec827c4539e6f5746b6e02e292769ae4b957e4ae4b8",
+    "de-sl-gym-sekii-physics-gk": "2ec7845bd414f2130acdb0b6ff717f61e90cba6415ed718b05f71dfb1017a454",
+    "de-sl-gym-sekii-physics-lk": "e579df747cfad47a83f6e9bdc2de15175a8967c6cd3bf10ac0f059ed95f9c20e",
+    "de-sn-gym-sekii-physics-gk": "61c670af76b23d06f0b4d0ec39437c41ac73db59bcb9ae31df83dff85333b66b",
+    "de-sn-gym-sekii-physics-lk": "e08ca0db5e45c4f8ab865690e475ef80adbd3703e99dc98d926db3708991b85e",
+    "de-st-gym-physics-gk": "1458e9bb3d162c015cbe50061bdd4e1a9abba5692dc1e494a703014f872869de",
+    "de-st-gym-physics-lk": "a0cdcc3681694f88c1efc07a6a8c40d43b2b0340ae37eabfce3654d1de2901fe",
+    "de-st-gym-seki-physics": "c32cc6248c352845965137f5b7888e7feabdaabf8888ebeb16876316950de92b",
+    "de-st-gym-sekii-physics-gk": "60f7c7825a21e23c290722fbcad089c40890b984e89b8ec380fce11225a5aebd",
+    "de-st-gym-sekii-physics-lk": "2981fae9e5a25064307cf04a78da541f24be23a9d8c87de04d6285347bb0764e"
+}
+
+
+def reviewed_spectrum_layout(view, previous):
+    expected = SPECTRUM_LAYOUT_DELTAS.get(view["viewId"])
+    if not expected:
+        return view
+    if view["viewId"] == "de-by-gym-seki-physics":
+        # The previous edition had nine now unused preparations. Neither these
+        # nor their removal can author a regular target in the new course.
+        previous = copy.deepcopy(previous)
+        raw = graph.role_atoms(view)["target"]
+        seeds = course_seeds(raw, graph.GOALS, view["scope"])
+        needs = {p for goal in seeds for p in graph.prerequisites(goal)} - raw
+        for parent in graph.walk(previous["rootNodes"]):
+            if "children" in parent:
+                parent["children"] = [c for c in parent["children"] if not c.get("acquisitionPlacement")
+                                      or c["goalId"] in needs]
+        if not any(n.get("id") == "physics-required-preparation-physics-by-ph8-3"
+                   for n in graph.walk(previous["rootNodes"])):
+            previous = graph.author_motion_tasks(previous)
+
+    def layout(plan):
+        return {n["id"]: dict(n, children=[c.get("id", c) for c in n["children"]])
+                for n in graph.walk(plan["rootNodes"]) if "id" in n}
+
+    old, new = map(layout, (previous, view))
+    delta = {key: [new.get(key), old.get(key)] for key in old.keys() | new.keys()
+             if old.get(key) != new.get(key)}
+    if not delta:
+        return view
+    actual = hashlib.sha256(json.dumps(delta, sort_keys=True).encode()).hexdigest()
+    if actual != expected:
+        raise ValueError("Check revised spectrum placement in " + view["viewId"])
+
+    # Use a multiset, since an unmarked inventory reference and an acquisition
+    # can name the same goal. Do not copy any goal reference from a prior plan.
+    refs = {}
+    for node in graph.walk(view["rootNodes"]):
+        if "goalId" in node:
+            refs.setdefault(json.dumps(node, sort_keys=True), []).append(node)
+
+    def rebuild(node):
+        if "goalId" in node:
+            return refs[json.dumps(node, sort_keys=True)].pop()
+        return dict(node, children=[rebuild(c) for c in node["children"]])
+
+    result = dict(view, rootNodes=[rebuild(n) for n in previous["rootNodes"]])
+    if any(refs.values()) or graph.role_atoms(result) != graph.role_atoms(view):
+        raise ValueError("Spectrum layout changed a reference or role in " + view["viewId"])
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -2024,7 +2272,10 @@ def main():
             generated, momentum_preparation_places = momentum_preparation_sibling(Author(generated), state)
             path = outputs[index][0]
             generated = apply_arrow_places(generated, graph.GOALS)
-            generated = preserve_unchanged_sibling_presentation_order(generated, json.loads(path.read_text()))
+            previous = json.loads(path.read_text())
+            if state in ("SN", "SL") and stage == "CrossStage":
+                previous = graph.motion_generation_input(previous)
+            generated = preserve_unchanged_sibling_presentation_order(generated, previous)
             outputs[index] = (path, generated)
             report[index].update({"changed": json.loads(path.read_text()) != generated,
                 "reviewedNewMomentumPreparationPlaces": momentum_preparation_places,
@@ -2041,9 +2292,16 @@ def main():
         path = DIRECTORY / f"de-{state.lower()}-seki.view.json"
         outputs.append((path, lower))
         report.append({"file": path.name, "changed": not path.exists() or json.loads(path.read_text()) != lower, **evidence})
-    outputs = [(path, graph.author_motion_tasks(complete_authoring(apply_arrow_places(generated, graph.GOALS))))
-               for path, generated in outputs]
-    for path, generated in outputs:
+    for index, (path, plan) in enumerate(outputs):
+        generated = complete_authoring(apply_arrow_places(plan, graph.GOALS))
+        preserve_saarland_preparation(generated)
+        retain_motion_references(generated)
+        place_early_motion(generated)
+        generated = graph.author_motion_tasks(generated)
+        previous = json.loads(path.read_text())
+        generated = reviewed_spectrum_layout(generated, previous)
+        report[index]["changed"] = previous != generated
+        outputs[index] = path, generated
         if args.write:
             path.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n")
         elif json.loads(path.read_text()) != generated:

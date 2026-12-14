@@ -1,3 +1,4 @@
+import { UNIT_MAP_DECK_ORIGINS } from '../../utils/learnerNavigation/learnerUnitMapPreviewSubjects'
 import { isUnitMaterialSource } from '../../utils/unitLearningMaterial'
 import type { UiGoal } from '../../goalTypes'
 import { getSrsFilterTagsForGoal, isFlashcardDeckGoal } from '../../utils/srsTags'
@@ -69,6 +70,8 @@ export function buildUnitFlashcardActions(
   if (!cards || !memoryGoal || !visibleGoalIds.has(memoryId) || memoryEntry?.kind !== 'memory' || memoryEntry.preparation
     || !homePath || !deckHome || !fixture.entries[deckHome]?.children?.includes(memoryId)) return new Map()
   const filterTags = getSrsFilterTagsForGoal(memoryGoal)
+  const allowedOrigins = UNIT_MAP_DECK_ORIGINS.find(rule =>
+    rule.deckId === memoryId && rule.viewId === memoryGoal.extendedData?.compositionViewId)?.goalIds
   const deckBoards = new Set(homePath.slice(0, -1))
   const contentGoals = new Map<string, string[]>()
   // Atomic content goals of the deck's subject; assessments, decks, orientations and preparation entries are none.
@@ -77,6 +80,7 @@ export function buildUnitFlashcardActions(
     if (known) return known
     const entry = fixture.entries[id]
     const own = entry?.kind === 'goal' && !entry.preparation && visibleGoalIds.has(id)
+      && (!allowedOrigins || allowedOrigins.includes(id))
       && goalIndex.get(id)?.landscapeId === memoryGoal.landscapeId ? [id] : []
     const goalIds = [...own, ...(entry?.children ?? []).flatMap(collect)]
     contentGoals.set(id, goalIds)

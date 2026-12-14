@@ -322,6 +322,28 @@ class CourseProfileCompositionViewMergerTest {
     }
 
     @Test
+    void unitViewsKeepTheRegularLearningPlaceWhenNoChoiceCanRemoveIt() {
+        var preparation = Map.<String, Object>of("kind", "goalEntry", "goalId", "shared",
+                "projectionRole", "prerequisiteOnly", "acquisitionPlacement", true);
+        var hint = Map.<String, Object>of("kind", "structure", "id", "hint", "label", "Hint",
+                "children", List.of(preparation));
+        var target = Map.<String, Object>of("kind", "structure", "id", "regular", "label", "Regular",
+                "children", List.of(reference("goalEntry", "shared", "target")));
+        for (var sources : List.of(List.of(List.of(hint), List.of(target)), List.of(List.of(target), List.of(hint)))) {
+            var merged = CourseProfileCompositionViewMerger.mergeExtensionViews(sources, ROLE_GRAPH);
+            assertThat(merged).containsExactlyInAnyOrder(target,
+                    Map.of("kind", "structure", "id", "hint", "label", "Hint", "children", List.of()));
+            assertThat(CourseProfileCompositionViewMerger.mergeExtensionViews(sources, null)).isEqualTo(merged);
+        }
+        assertThat(CourseProfileCompositionViewMerger.mergeExtensionViews(List.of(List.of(hint)), ROLE_GRAPH))
+                .containsExactly(hint);
+        var elective = new LinkedHashMap<>(target);
+        elective.put("extension", Map.of("id", "optional"));
+        assertThat(CourseProfileCompositionViewMerger.mergeExtensionViews(
+                List.of(List.of(hint), List.of(elective)), ROLE_GRAPH)).containsExactly(hint, elective);
+    }
+
+    @Test
     void duplicateTrueTargetsKeepTheirExistingAuthoredPrecedence() {
         var early = Map.<String, Object>of("kind", "structure", "id", "true-early", "label", "Early",
                 "children", List.of(reference("goalEntry", "shared", "target")));

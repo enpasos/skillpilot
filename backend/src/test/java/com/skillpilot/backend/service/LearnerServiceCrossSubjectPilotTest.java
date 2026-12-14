@@ -1365,7 +1365,7 @@ class LearnerServiceCrossSubjectPilotTest {
     }
 
     @Test
-    void canonicalPhysicsPilotElectromagneticSpectrumEntryDependsOnlyOnReviewedHarmonicWaves() {
+    void canonicalPhysicsPilotSpectrumComparisonNeedsUnitsWithoutRequiringHarmonicWaves() {
         SkillLandscape landscape = landscapeService.getById(CANONICAL_PHYSICS_ID);
         LearningGoal electromagneticSpectrumGoal = landscape.getGoals().stream()
                 .filter(goal -> CANONICAL_PHYSICS_EM_SPECTRUM_ID.equals(goal.getId()))
@@ -1373,7 +1373,13 @@ class LearnerServiceCrossSubjectPilotTest {
                 .orElseThrow();
 
         assertThat(electromagneticSpectrumGoal.getRequires())
-                .containsExactly(CANONICAL_PHYSICS_HARMONIC_WAVES_ID);
+                .containsExactly(CANONICAL_PHYSICS_WHY_ID, "f2e42af5-67a6-477e-82ea-e65b09cc6cb3");
+        var graph = new CompletionCanonicalGraphResolver(landscapeService, objectMapper)
+                .load(CANONICAL_GYMNASIUM_ROOT_ID);
+        var topology = new CompletionProfileCompiler().normalizePrerequisites(graph);
+        topology.validateContext(Set.of(CANONICAL_PHYSICS_EM_SPECTRUM_ID));
+        assertThat(topology.transitivePrerequisites(CANONICAL_PHYSICS_EM_SPECTRUM_ID))
+                .doesNotContain(CANONICAL_PHYSICS_HARMONIC_WAVES_ID);
     }
 
     @Test

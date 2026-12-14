@@ -199,6 +199,73 @@ CART_INTRODUCTION_VIEWS = {
 }
 
 
+EARLY_MEASUREMENT_VIEWS = {
+    "de-sl-gym-seki-physics", "de-sl-gym-physics-gk", "de-sl-gym-physics-lk",
+    "de-sn-gym-seki-physics", "de-sn-gym-physics-gk", "de-sn-gym-physics-lk",
+}
+SPLIT_CART_VIEWS = EARLY_MEASUREMENT_VIEWS - {"de-sl-gym-seki-physics"}
+CART_INTRODUCTION_VIEWS |= SPLIT_CART_VIEWS
+EARLY_OPENING = "156708d0-605f-5f94-8996-8ffa96e3ad13"
+EARLY_MEASUREMENT = "ce431132-dfc4-42c2-aff6-bd72035190f8"
+MEASUREMENT_TASK = "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
+
+
+def early_delta(view):
+    key = view["viewId"]
+    if key not in EARLY_MEASUREMENT_VIEWS:
+        return set()
+    added = {EARLY_OPENING}
+    if key in SPLIT_CART_VIEWS:
+        added.add("d848a3f7-b4a8-51f4-8488-709ed645a82e")
+    if view["scope"]["stage"] == "SekI":
+        added.update({EARLY_MEASUREMENT, MEASUREMENT_TASK, "9f2f5ab8-0ae4-5792-b831-82a05af5895c"})
+        if key == "de-sn-gym-seki-physics":
+            added.add("971beafa-6ba5-4c82-ac8b-7ebf66eec3dd")
+    return added
+
+
+@functools.cache
+def early_records():
+    raw = (authoring.ROOT / "scripts/test_generate_laender_physics_stage_views.early-measurement.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "15d1aea5ed5c22bec6f75013c2dfbd0f76b04a162891907030d3b99d98f383e0":
+        raise AssertionError("Changed early measurement predecessor receipt")
+    records = json.loads(raw)
+    assert len(records) == 8
+    return records
+
+
+@functools.cache
+def early_prior_bytes(path):
+    """Replay only the eight child-list deltas. Both byte boundaries are pinned."""
+    raw = (authoring.ROOT / path).read_bytes()
+    row = early_records().get(path.split("/")[-1])
+    if not row:
+        return raw
+    assert hashlib.sha256(raw).hexdigest() == row["currentSha256"], path
+    view = json.loads(raw)
+    assert view["viewId"] == row["viewId"]
+    if view["viewId"] in EARLY_MEASUREMENT_VIEWS:
+        assert view.pop("learningUnitCoverage") == "partial" and view.pop("electionGroups") == []
+        view["$schema"] = authoring.graph.PARTIAL_ORDER_SCHEMA
+        view["viewFormatVersion"] = "1.2"
+    sections = {n["id"]: n for n in authoring.graph.walk(view["rootNodes"]) if "id" in n}
+    sections["$view"] = {"children": view["rootNodes"]}
+    for key, delta in row["changedSections"].items():
+        node = sections[key]
+        for hunk in reversed(delta.get("reverseChildren", [])):
+            start = hunk["start"]
+            node["children"][start:start + hunk["count"]] = [
+                sections[value] if isinstance(value, str) else value for value in hunk["previous"]]
+        if "previousOrder" in delta:
+            if delta["previousOrder"] is None:
+                node.pop("childOrder")
+            else:
+                node["childOrder"] = delta["previousOrder"]
+    prior = (json.dumps(view, ensure_ascii=False, indent=2) + "\n").encode()
+    assert hashlib.sha256(prior).hexdigest() == row["previousSha256"], path
+    return prior
+
+
 def motion_delta(view, roles):
     expected = {task for goal, task in MOTION_TASKS.items() if goal in roles["target"]}
     own = set(MOTION_TASKS.values())
@@ -225,7 +292,7 @@ def motion_delta(view, roles):
 @functools.cache
 def motion_prior_bytes(path):
     """Reconstruct the original placements before the three tasks and local motion opening."""
-    raw = (authoring.ROOT / path).read_bytes()
+    raw = early_prior_bytes(path)
     view = json.loads(raw)
     expected = motion_delta(view, authoring.graph.role_atoms(view))
     if not expected:
@@ -234,7 +301,7 @@ def motion_prior_bytes(path):
     prior = authoring.graph.motion_generation_input(view)
     references = [n for n in authoring.graph.walk(view["rootNodes"]) if n.get("goalId") in expected]
     assert len(references) == len(expected) and all(n == {"kind": "goalEntry", "goalId": n["goalId"]} for n in references), path
-    assert raw == encode(authoring.graph.author_motion_tasks(prior)), path
+    assert raw == encode(authoring.graph.author_motion_assessments(prior)), path
     return encode(prior)
 
 
@@ -722,6 +789,7 @@ def retained_authority_seeds(view, roles, baseline):
     allowed_new_task.update(energy_derivation_delta(view, roles))
     allowed_new_task.update(own_task_delta(view, roles))
     allowed_new_task.update(motion_delta(view, roles))
+    allowed_new_task.update(early_delta(view))
     allowed_new_task.update(quantum_pairs_delta(view, roles))
     allowed_new_task.update(arrow_delta(view, roles))
     allowed_new_task.update(force_balance_delta(view, roles))
@@ -787,15 +855,100 @@ class PhysicsStageAuthoring(unittest.TestCase):
             path = "curricula/DE/Gymnasium/composition-views/physik/" + filename
             with self.subTest(view=view["viewId"]):
                 prior = json.loads(motion_prior_bytes(path))
+                view = json.loads(early_prior_bytes(path))
                 before, after = map(authoring.graph.role_atoms, (prior, view))
                 added = motion_delta(view, after)
                 self.assertEqual(before["prerequisiteOnly"], after["prerequisiteOnly"])
                 self.assertEqual(before["target"] | added, after["target"])
                 self.assertFalse(before["target"] & set(MOTION_TASKS.values()))
-                self.assertEqual(authoring.graph.author_motion_tasks(prior), view)
-                self.assertEqual(authoring.graph.author_motion_tasks(view), view)
+                self.assertEqual(authoring.graph.author_motion_assessments(prior), view)
+                self.assertEqual(authoring.graph.author_motion_assessments(view), view)
                 counts.update(added)
         self.assertEqual(list(map(counts.get, MOTION_TASKS.values())), [70, 72, 32])
+
+    def test_early_measurement_preserves_targets_and_source_plan(self):
+        material = json.loads((authoring.ROOT / "curricula/DE/Gymnasium/materials/physics/motion-measurement.json").read_text())
+        self.assertEqual(set(material["unit"]["viewIds"]), EARLY_MEASUREMENT_VIEWS)
+        self.assertEqual(material["unit"]["orientationGoalId"], EARLY_OPENING)
+        self.assertEqual([x["goalId"] for x in material["exercises"]], [EARLY_MEASUREMENT])
+        counts = collections.Counter()
+        for filename, view in self.views.items():
+            with self.subTest(view=filename):
+                path = "curricula/DE/Gymnasium/composition-views/physik/" + filename
+                old = json.loads(early_prior_bytes(path))
+                before, after = map(authoring.graph.role_atoms, (old, view))
+                tasks = motion_delta(view, after)
+                counts.update(tasks)
+                added = early_delta(view)
+                self.assertEqual(after["target"], before["target"] | added | tasks)
+                self.assertFalse(before["target"] & added)
+                removed = added.copy()
+                if filename == "de-rp-seki.view.json":
+                    removed.update({"d03f1cb6-c224-53db-ad91-76cc7827978d", "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+                                    "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8"})
+                self.assertEqual(before["prerequisiteOnly"] - removed, after["prerequisiteOnly"])
+                old_ids = {n["id"] for n in authoring.graph.walk(old["rootNodes"]) if "id" in n}
+                sections = {n["id"]: n for n in authoring.graph.walk(view["rootNodes"]) if "id" in n}
+                self.assertTrue(old_ids <= sections.keys())
+                clean = authoring.graph.motion_generation_input(view)
+                self.assertEqual(authoring.graph.motion_generation_input(clean), clean)
+                self.assertEqual(authoring.graph.author_motion_tasks(clean), view)
+                self.assertEqual(authoring.graph.author_motion_tasks(view), view)
+                first = sections.get("physics-motion-measurement")
+                self.assertEqual(first is not None, view["viewId"] in EARLY_MEASUREMENT_VIEWS)
+                self.assertEqual(EARLY_OPENING in after["target"], first is not None)
+                self.assertNotIn(EARLY_OPENING, after["prerequisiteOnly"])
+                if first:
+                    sn = filename.startswith("de-sn-")
+                    parent = "physics-sn-j6-topic-68bc216f3e39" if sn else "physics-sl-j7-topic-30ba574e8f63"
+                    self.assertIn(first, sections[parent]["children"])
+                    if view["scope"]["stage"] == "SekI":
+                        deck_parent = "physics-sn-unit-j9-practice" if sn else "physics-sl-unit-j7-practice"
+                        self.assertIn({"kind": "goalEntry", "goalId": authoring.graph.MOTION_DECK},
+                                      sections[deck_parent]["children"])
+                        if sn:
+                            self.assertNotIn(authoring.graph.MOTION_DECK, {
+                                n.get("goalId") for n in authoring.graph.walk([sections["physics-sn-unit-j6"]])})
+                    self.assertEqual([n["goalId"] for n in first["children"]], [EARLY_OPENING, EARLY_MEASUREMENT, MEASUREMENT_TASK])
+                    self.assertTrue(all(c["goalId"] in after["target"] for c in first["children"]))
+                    self.assertFalse({EARLY_OPENING, authoring.graph.MOTION_OPENING} & authoring.graph.role_atoms(clean)["target"])
+                    self.assertEqual(authoring.graph.MOTION_DECK in authoring.graph.role_atoms(clean)["target"],
+                                     view["scope"]["stage"] != "SekI")
+        self.assertEqual(list(map(counts.get, MOTION_TASKS.values())), [71, 72, 32])
+
+    def test_repair_steps_keep_the_published_measurement_format_and_order(self):
+        for filename in early_records():
+            view = self.views[filename]
+            with self.subTest(view=filename):
+                self.assertEqual(authoring.apply_arrow_places(copy.deepcopy(view), authoring.graph.GOALS), view)
+                self.assertEqual(authoring.complete_force_authoring(copy.deepcopy(view), authoring.graph.GOALS), view)
+                self.assertEqual(authoring.complete_authoring(copy.deepcopy(view)), view)
+
+    def test_early_measurement_rejects_a_missing_task_or_a_regular_tangent(self):
+        view = self.views["de-sn-seki.view.json"]
+        for key in ("physics-motion-measurement", "physics-motion-cart",
+                    "physics-required-preparation-physics-sn-j9-topic-52c60cfb944b"):
+            changed = copy.deepcopy(view)
+            section, = [n for n in authoring.graph.walk(changed["rootNodes"]) if n.get("id") == key]
+            if key.startswith("physics-required"):
+                section["children"][0].pop("projectionRole")
+            else:
+                section["children"].pop()
+            with self.subTest(section=key), self.assertRaises(ValueError):
+                authoring.graph.motion_generation_input(changed)
+
+    def test_spectrum_layout_cannot_mask_an_altered_reference_or_an_extra_order(self):
+        view = self.views["de-by-seki.view.json"]
+        for mutation in ("marker", "order"):
+            corrupted = copy.deepcopy(view)
+            sections = {n["id"]: n for n in authoring.graph.walk(corrupted["rootNodes"]) if "id" in n}
+            if mutation == "marker":
+                entry, = sections["physics-required-preparation-physics-by-ph8-3"]["children"]
+                entry.pop("acquisitionPlacement")
+            else:
+                sections["physics-by-ph8-3"]["childOrder"]["after"].clear()
+            with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "spectrum placement"):
+                authoring.reviewed_spectrum_layout(corrupted, view)
 
     def test_rolling_cart_opens_only_the_local_motion_core(self):
         intro = "d848a3f7-b4a8-51f4-8488-709ed645a82e"
@@ -812,7 +965,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 continue
             with self.subTest(view=filename):
                 group, = groups
-                self.assertEqual([c["goalId"] for c in group["children"]], own)
+                split = view["viewId"] in SPLIT_CART_VIEWS
+                self.assertEqual([c["goalId"] for c in group["children"]], [intro, *own[3:]] if split else own)
                 self.assertTrue(all(c.get("projectionRole") != "prerequisiteOnly" for c in group["children"]))
                 self.assertEqual(sum(c.get("goalId") == intro for c in current), 1)
                 for goal in own:
@@ -820,12 +974,23 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 parent, = [n for n in current if group in n.get("children", [])]
                 children = parent["children"]
                 next_entry = children[children.index(group) + 1]
+                if split:
+                    expected = "physics-sn-j9-topic-52c60cfb944b" if filename.startswith("de-sn-") else "physics-sl-e-motion"
+                    self.assertEqual(parent["id"], expected)
+                    self.assertEqual(children[children.index(group) + 2]["goalId"], "e4b38061-1f28-43ad-8371-a3e7c0e81856")
+                if filename in {"de-by-seki.view.json", "de-sn-seki.view.json"}:
+                    self.assertEqual(next_entry["id"], "physics-required-preparation-" + parent["id"])
+                    self.assertEqual(parent["childOrder"]["after"], [{"unit": next_entry["id"], "after": group["id"]}])
+                    next_entry, = next_entry["children"]
+                    self.assertIs(next_entry["acquisitionPlacement"], True)
                 self.assertEqual(next_entry.get("goalId"), tangent)
-                self.assertEqual(next_entry.get("projectionRole"), "prerequisiteOnly")
+                regular = split and view["scope"]["stage"] == "CrossStage"
+                self.assertEqual(next_entry.get("projectionRole", "target"), "target" if regular else "prerequisiteOnly")
                 entry = "9f2f5ab8-0ae4-5792-b831-82a05af5895c"
                 owner, = [p for p in current if any(c.get("goalId") == entry for c in p.get("children", []))]
-                self.assertEqual(owner["id"], "physics-by-practice-8" if filename.startswith("de-by-")
-                                 else "physics-be-q-supplements-d145ce4f")
+                if not split:
+                    self.assertEqual(owner["id"], "physics-by-practice-8" if filename.startswith("de-by-")
+                                     else "physics-be-q-supplements-d145ce4f")
                 offered.add(view["viewId"])
         material = json.loads((authoring.ROOT / "curricula/DE/Gymnasium/materials/physics/motion-cart.json").read_text())
         self.assertEqual(offered, CART_INTRODUCTION_VIEWS)
@@ -1520,6 +1685,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     if authoring.graph.prerequisites(task) <= learning
                     and set(authoring.graph.GOALS[task]["examData"]["coveredGoalIds"]) <= learning}
                 expected |= motion_delta(lower, authoring.graph.role_atoms(lower))
+                expected |= early_delta(lower)
                 expected |= arrow_delta(lower, authoring.graph.role_atoms(lower))
                 expected |= force_balance_delta(lower, authoring.graph.role_atoms(lower))
                 self.assertEqual(authoring.graph.role_atoms(lower)["target"], expected)

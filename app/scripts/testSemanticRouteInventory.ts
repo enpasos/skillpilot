@@ -6,8 +6,10 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { createRouteProfiles } from './generateCurriculumQualityStatus'
 import { fingerprintSemanticKindSourceGoal, parseSemanticKindLedger } from './goalBookModel'
+import { loadGraphValidationLandscapes } from './lib/graphValidationInventory'
+import { validateHardDirectAtomicRoutes } from './lib/hardLearningRouteValidation'
 import { auditSemanticLearningRoutes } from './auditSemanticLearningRoutes'
-import { checkSemanticRoutePolicyMonotonicity, deriveSemanticRouteProfiles, legacySemanticRoutePolicy, semanticRoutePolicyBaseRef, validateSemanticRoutePolicy, type SemanticRoutePolicy } from './lib/semanticRouteInventory'
+import { checkSemanticRoutePolicyMonotonicity, deriveSemanticRouteProfiles, legacySemanticRoutePolicy, loadSemanticRouteInventory, semanticRoutePolicyBaseRef, validateSemanticRoutePolicy, type SemanticRoutePolicy } from './lib/semanticRouteInventory'
 
 const routeProfiles = createRouteProfiles()
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -122,6 +124,46 @@ test('the actual audit validates current ledgers and records pending routes with
       [terminal, 'b77a7e93-22f9-5722-a4cc-f18a149ab030'])
   }
   assert.equal(report.inputBindings.filter(binding => binding.path.endsWith('.semantic-kinds.json')).length, 4)
-  assert.equal(report.inputBindings.filter(binding => binding.path.includes('/composition-views/physik/')).length, 3)
+  assert.deepEqual(report.inputBindings.filter(binding => binding.path.includes('/composition-views/physik/')).map(binding => binding.path).sort(),
+    ['de-by-seki', 'de-de-gym-seki-physics', 'de-de-gym-sekii-physics-gk', 'de-de-gym-sekii-physics-lk']
+      .map(name => `curricula/DE/Gymnasium/composition-views/physik/${name}.view.json`))
   assert.deepEqual(report.scopeAlignmentDebt.map(debt => [debt.profileId, debt.additionalInheritedTargetGoalIds.length, debt.findings.length]), [['canonical-physics-sek2', 43, 42]])
+})
+
+test('the Bavarian Ph9.2 path proves only its own assessed terminal and requires every explicit placement and edge', async () => {
+  const { goals, semanticKindByGoalId, ownerByGoalId, profiles } = await loadSemanticRouteInventory(repositoryRoot,
+    loadGraphValidationLandscapes(resolve(repositoryRoot, 'curricula')))
+  const scope = 'canonical-physics-sek1'
+  const profile = profiles.find(row => row.profileId === scope)!
+  const terminal = '93cdaa49-88e8-5e26-8506-656366d9ce3c'
+  const path = profile.terminalCoursePaths!.get(terminal)!
+  assert.deepEqual(path.map(id => id.slice(0, 8)), ['93cdaa49', '904670af', 'd2860d7f', '4a7cbe83', '5c44b9ba'])
+  const ids = (current = profile, graph = goals, kinds = semanticKindByGoalId) =>
+    validateHardDirectAtomicRoutes(graph, kinds, current).map(finding => finding.goalId).sort()
+  const pending = ids()
+  assert(!pending.includes(terminal))
+  const missing = [...pending, terminal].sort()
+  const by = 'curricula/DE/Gymnasium/composition-views/physik/de-by-seki.view.json'
+  for (const id of path) {
+    const qa = createRouteProfiles(repositoryRoot, { readText(file) {
+      const text = readFileSync(file, 'utf8')
+      if (file !== resolve(repositoryRoot, by)) return text
+      return JSON.stringify(JSON.parse(text, (_, node) => node?.goalId === id && node.kind === 'goalEntry'
+        ? { ...node, projectionRole: 'prerequisiteOnly' } : node))
+    } })
+    const removed = deriveSemanticRouteProfiles(policy, semanticKindByGoalId, ownerByGoalId, qa).find(row => row.profileId === scope)!
+    assert.deepEqual(goals.filter(removed.goalSelector), goals.filter(profile.goalSelector))
+    assert.deepEqual(ids(removed), missing, id)
+  }
+  for (const [index, id] of path.slice(1).entries()) {
+    const cut = goals.map(goal => goal.id === path[index] ? { ...goal, requires: goal.requires.filter(req => req !== id) } : goal)
+    assert(ids(profile, cut).includes(terminal), id)
+  }
+  const task = goals.find(goal => goal.id === terminal)!
+  const noCredit = goals.map(goal => goal.id === terminal
+    ? { ...task, examData: { ...task.examData!, coveredGoalIds: [] } } : goal)
+  assert.deepEqual(ids(profile, noCredit), missing)
+  const copy = { ...task, id: 'another-terminal' }
+  assert.deepEqual(ids({ ...profile, terminalGoalClusterIds: [...profile.terminalGoalClusterIds, copy.id] },
+    [...goals, copy], new Map(semanticKindByGoalId).set(copy.id, 'practiceAssessment')), [...pending, copy.id].sort())
 })

@@ -327,15 +327,148 @@ def place_motion_opening(view, targets):
     children[index:index + 4] = [group, source[2]]
 
 
+# The first experiment and the later interpretation of diagrams have distinct
+# assessed outcomes. Other Länder can still teach both in one session.
+MEASUREMENT_UNIT = "8343c3eb-db9f-585f-b8a8-3bf721ad6f10"
+MEASUREMENT_OPENING = "156708d0-605f-5f94-8996-8ffa96e3ad13"
+MEASUREMENT_SECTION = "physics-motion-measurement"
+MEASUREMENT_TOPICS = {
+    "DE-SL": ("physics-sl-unit-j7", "physics-sl-j7-topic-30ba574e8f63"),
+    "DE-SN": ("physics-sn-unit-j6", "physics-sn-j6-topic-68bc216f3e39"),
+}
+# The deck is a single completion obligation. The measurement card is
+# available from the experiment even where the other cards come years later.
+MOTION_DECK_PLACES = {"DE-SL": "physics-sl-unit-j7-practice", "DE-SN": "physics-sn-unit-j9-practice"}
+SN_LAWS = "physics-sn-j9-topic-52c60cfb944b"
+SL_KINEMATICS = "physics-sl-e-motion"
+
+
+def tangent_preparation(parent, entry):
+    """A loose support entry would be shown after acceleration on the learning map."""
+    if entry != {"kind": "goalEntry", "goalId": MOTION_TANGENT,
+                 "projectionRole": "prerequisiteOnly", "acquisitionPlacement": True} or "childOrder" in parent:
+        raise ValueError("Check tangent preparation in " + parent["id"])
+    group = structure("physics-required-preparation-" + parent["id"], "Notwendige Grundlagen", [entry])
+    parent["childOrder"] = {"after": [{"unit": group["id"], "after": MOTION_SECTION}]}
+    return group
+
+
+def undo_measurement_sections(view):
+    """Give the source planner the lesson's own references, without local opening, deck or tasks."""
+    state = view["scope"].get("jurisdiction")
+    early = any(n.get("id") == MEASUREMENT_SECTION for n in walk(view["rootNodes"]))
+    if not early and view["viewId"] != "de-by-gym-seki-physics":
+        return view
+    result = copy.deepcopy(view)
+    sections = {n["id"]: n for n in walk(result["rootNodes"]) if "id" in n}
+    if early:
+        _, topic = MEASUREMENT_TOPICS[state]
+        groups = [(topic, MEASUREMENT_SECTION, [MEASUREMENT_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT])]
+        if state == "DE-SN" or result["scope"]["stage"] != "SekI":
+            tasks = motion_tasks()
+            groups.append((SN_LAWS if state == "DE-SN" else SL_KINEMATICS, MOTION_SECTION,
+                           [MOTION_OPENING, MOTION_CORE[1], tasks[MOTION_CORE[1]], MOTION_CORE[2], tasks[MOTION_CORE[2]]]))
+        for parent, key, expected in groups:
+            siblings = sections[parent]["children"]
+            at = siblings.index(sections[key])
+            children = siblings[at]["children"]
+            if ([c["goalId"] for c in children] != expected
+                    or any(c.get("projectionRole") == "prerequisiteOnly" for c in children)):
+                raise ValueError("Unexpected motion references in " + view["viewId"])
+            siblings[at:at + 1] = children[1:]
+        if result["scope"]["stage"] == "SekI":
+            sections[MOTION_DECK_PLACES[state]]["children"].remove({"kind": "goalEntry", "goalId": MOTION_DECK})
+        result["$schema"] = PARTIAL_ORDER_SCHEMA
+        result["viewFormatVersion"] = "1.2"
+        if result.pop("electionGroups") or result.pop("learningUnitCoverage") != "partial":
+            raise ValueError("Review motion view scope " + view["viewId"])
+    for key in ("physics-by-ph8-3", SN_LAWS):
+        group = sections.get("physics-required-preparation-" + key)
+        if group:
+            parent = sections[key]
+            reference, = group["children"]
+            expected = {"id": key}
+            if (group != tangent_preparation(expected, reference)
+                    or parent.pop("childOrder") != expected["childOrder"]):
+                raise ValueError("Unexpected motion preparation in " + key)
+            siblings = parent["children"]
+            siblings[siblings.index(group)] = reference
+    return result
+
+
+def author_measurement_sections(view, tasks):
+    """Teach speed by measurement first. Assess the signed model only in the later section."""
+    state = view["scope"].get("jurisdiction")
+    lower = view["scope"]["stage"] == "SekI"
+    if state not in MEASUREMENT_TOPICS or view["scope"]["stage"] == "SekII":
+        return
+    sections = {n["id"]: n for n in walk(view["rootNodes"]) if "id" in n}
+    grade, topic = MEASUREMENT_TOPICS[state]
+    targets = role_atoms(view)["target"]
+
+    def take(goal):
+        (siblings, ref), = [(n["children"], c) for n in sections.values() for c in n["children"]
+                         if c.get("goalId") == goal and c.get("projectionRole") != "prerequisiteOnly"]
+        siblings.remove(ref)
+        return ref
+
+    def unit(key, de, en, children):
+        return {"kind": "structure", "id": key, "label": de, "labelEn": en, "children": children}
+
+    first = sections[grade]["children"]
+    first.insert(0, take("5c44b9ba-9b05-4774-95d5-073230d3fc4f"))
+    if state == "DE-SL":
+        sections[topic]["labelEn"] = "Fundamentals of mechanics"
+    early = sections[topic]["children"]
+    at, = [i for i, n in enumerate(early) if n.get("goalId") == MOTION_CORE[0]]
+    group = GOALS[MEASUREMENT_UNIT]
+    early.insert(at, unit(MEASUREMENT_SECTION, group["title"], group["titleEn"], [
+        {"kind": "goalEntry", "goalId": MEASUREMENT_OPENING}, take(MOTION_CORE[0]), take(MOTION_MEASUREMENT)]))
+    if lower:
+        if MOTION_DECK in targets:
+            raise ValueError("Unexpected existing deck " + view["viewId"])
+        practice = sections[MOTION_DECK_PLACES[state]]["children"]
+        at = next((i for i, n in enumerate(practice) if state == "DE-SN" and n.get("projectionRole") != "prerequisiteOnly"
+                   and n.get("goalId", "") > MOTION_DECK), len(practice))
+        practice.insert(at, {"kind": "goalEntry", "goalId": MOTION_DECK})
+    view["$schema"] = "https://skillpilot.com/schemas/composition-view/v1.4/composition-view.schema.json"
+    view["viewFormatVersion"] = "1.4"
+    view["learningUnitCoverage"] = "partial"
+    view.setdefault("electionGroups", [])
+    if state == "DE-SL" and lower:
+        return
+    parent = sections[SN_LAWS if state == "DE-SN" else SL_KINEMATICS]
+    laws = parent["children"]
+    at, = [i for i, n in enumerate(laws) if n.get("goalId") == MOTION_CORE[1]]
+    children = [{"kind": "goalEntry", "goalId": MOTION_OPENING}]
+    for goal in MOTION_CORE[1:]:
+        children.extend([take(goal), take(tasks[goal])])
+    cart = unit(MOTION_SECTION, "Ort, Geschwindigkeit und Strecke", "Position, velocity and distance", children)
+    cart["learningUnit"] = {
+        "promise": "Du prüfst, ob der Wagen gleichförmig fährt. Du erklärst am Geschwindigkeitsdiagramm, wo der Wagen nach einer Umkehr ankommt und wie weit er gefahren ist.",
+        "promiseEn": "You check whether the cart moves uniformly. You use a velocity–time graph to explain where the cart ends up after reversing direction and how far it travels.",
+        "revision": "2026-12-13-v1",
+    }
+    laws.insert(at, cart)
+    if lower:
+        laws[at + 1] = tangent_preparation(parent, laws[at + 1])
+
+
 def motion_tasks():
     tasks = {}
-    for child in GOALS[MOTION_UNIT]["contains"]:
+    members = list(GOALS[MOTION_UNIT]["contains"])
+    measured = GOALS[MEASUREMENT_UNIT]["contains"]
+    if measured != [MEASUREMENT_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT] or members.count(MEASUREMENT_UNIT) != 1:
+        raise ValueError("Check the canonical measurement unit and task")
+    index = members.index(MEASUREMENT_UNIT)
+    members[index:index + 1] = measured
+    for child in members:
         task = GOALS[child]
         exam = task.get("examData")
         if not exam:
             continue
         required = task["requires"]
-        if (len(required) != 1 or required[0] not in GOALS[MOTION_UNIT]["contains"]
+        if (len(required) != 1 or required[0] not in members
                 or required[0] in tasks or exam.get("coveredGoalIds") != required
                 or exam.get("reviewStatus") != "released" or not exam.get("taskContent")
                 or not {"GK", "LK"} <= set(task["tags"])):
@@ -353,6 +486,7 @@ def motion_tasks():
 
 def motion_generation_input(view):
     """The source-year planners see the original references. Rebuild the unit's own tasks after selection."""
+    view = undo_measurement_sections(view)
     own = set(motion_tasks().values())
     if not any(n.get("goalId") in own for n in walk(view["rootNodes"])):
         return view
@@ -387,6 +521,17 @@ def motion_generation_input(view):
 
 
 def author_motion_tasks(view):
+    result = author_motion_assessments(view)
+    author_measurement_sections(result, motion_tasks())
+    if view["viewId"] == "de-by-gym-seki-physics":
+        topic, = (n for n in walk(result["rootNodes"]) if n.get("id") == "physics-by-ph8-3")
+        siblings = topic["children"]
+        at, = [i for i, n in enumerate(siblings) if n.get("goalId") == MOTION_TANGENT]
+        siblings[at] = tangent_preparation(topic, siblings[at])
+    return result
+
+
+def author_motion_assessments(view):
     """Only the offered variant determines the tasks. No new curriculum seed or prerequisite."""
     result = copy.deepcopy(motion_generation_input(view))
     tasks = motion_tasks()

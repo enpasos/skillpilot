@@ -10,7 +10,14 @@ import { viewUnitPreparationPlacements } from '../src/utils/authoring/compositio
 import { applyCompositionViewProjection, applyPersonalCurriculumProjection } from '../src/utils/compositionViewRuntime'
 import { courseOfTaskRule, tasksOutsideCourse } from '../src/utils/courseTaskScope'
 import { deriveLearnerUnitMapPreview } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
-import { buildLearnerUnitMapProjection } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
+import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
+import { buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
+  placeUnitLearningResources, unitResourcePlacements } from '../src/components/learningUnitMap/unitLearningMaterialActions'
+import { selectPracticeCards } from '../src/utils/flashcardPractice'
+import { getSrsFilterTagsForGoal } from '../src/utils/srsTags'
+import { getLearningScopeRelations } from '../src/components/learningUnitMap/scopeRelations'
+import { placeLearnerTreeUnits } from '../src/utils/catalogUnitsByRule'
+import { buildLearnerUnitMapProjection, filterLearnerUnitMapToSubjects } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
 import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { loadCanonicalCatalog } from './deriveKnowledgeContext'
@@ -55,7 +62,9 @@ export function checkMotionAssessmentReview(root: string, physics: SkillLandscap
     const exam = live.examData!
     assert.equal(exam.reviewStatus, 'released')
     assert(exam.reviewNote?.trim())
+    if (prefix === 'cd182a3c') assert.deepEqual(draft.examData!.coveredStrands, [])
     assert.deepEqual(live, { ...draft, examData: { ...draft.examData,
+      ...(prefix === 'cd182a3c' ? { coveredStrands: ['LI_BEWEGUNG'] } : {}),
       reviewStatus: exam.reviewStatus, reviewNote: exam.reviewNote } }, file)
     assert.deepEqual(checkTwoLanguages({ goals: [live] }, () => null).findings, [])
     assert.deepEqual(live.requires, [find(origin).id])
@@ -95,7 +104,12 @@ export function checkMotionAssessmentReview(root: string, physics: SkillLandscap
       assert(Math.abs(x0 + speed * (t - 2) - x) <= 1)
     }
   }
-  checkDisplacementOffers(root, physics, find('092df3f3'), find('1e459a1b'), write)
+  const catalog = loadCanonicalCatalog(resolve(root, gym, 'canonical')) as unknown as SkillLandscape[]
+  const context = new KnowledgeContextIndex(catalog.map(c => ({
+    landscapeId: c.landscapeId, subject: c.subject, goals: c.landscapeId === physics.landscapeId ? physics.goals : c.goals,
+  })))
+  checkDisplacementOffers(root, catalog, context, physics, find('092df3f3'), find('1e459a1b'), write)
+  checkEarlyMotion(root, catalog, context.graph, physics, find, write)
 }
 
 const gym = 'curricula/DE/Gymnasium'
@@ -103,13 +117,10 @@ const evidence = gym + '/quality/learning-units'
 const motion = evidence + '/math-physics-learning-flow-20261213-motion-v1/assessment'
 const sha = (text: string) => createHash('sha256').update(text).digest('hex')
 
-/** A preparation-only section is absent from the regular units. Exercise the real map
- * with the prerequisite closure of these seeds as a fixture, without any learner state. */
-function checkPreparationMap(catalog: SkillLandscape[], graph: UnitGraph, view: CompositionView,
-  order: string[], ids: string[], rate: string, section: string) {
+function motionScope(catalog: SkillLandscape[], graph: UnitGraph, landscapeId: string, order: string[]) {
   const seeds = new Set(order)
   const paths = new Map<string, string[]>()
-  const pending = order.map(id => ({ key: graph.resolve(id, view.landscapeId), path: [id] }))
+  const pending = order.map(id => ({ key: graph.resolve(id, landscapeId), path: [id] }))
   for (const { key, path } of pending) {
     if (paths.has(key)) continue
     paths.set(key, path)
@@ -124,28 +135,65 @@ function checkPreparationMap(catalog: SkillLandscape[], graph: UnitGraph, view: 
     const requiredByPaths = Object.fromEntries(own.filter(key => !seeds.has(graph.goal(key).id))
       .map(key => [graph.goal(key).id, paths.get(key)!]))
     return { ...entry, meta: { ...entry.meta, personalCurriculumProjection: {
-      revision: 'atomic-prerequisite-learning-v1', rootLandscapeId: view.landscapeId, scopeRevision: 'motion-test',
+      revision: 'atomic-prerequisite-learning-v1', rootLandscapeId: landscapeId, scopeRevision: 'motion-test',
       seedAtomicGoalIds: targetGoalIds.filter(id => seeds.has(id)), targetGoalIds, requiredByPaths,
     } } }
   })
-  const authored = normalizeLearnerProjectedEntries(applyCompositionViewProjection(source, view))
-  const placed = applyPersonalCurriculumProjection(authored, personal)
+  return { source, personal, seeds, paths }
+}
+
+function motionMap(source: LandscapeEntry[], tree: LandscapeEntry[], landscapeSources: LandscapeEntry[], subject?: string) {
   const all = (entries: LandscapeEntry[]) => new Map(entries.flatMap(e => e.goals.map(g => [g.id, g] as const)))
-  const goals = all(placed)
+  const goals = all(tree)
   const nav = buildLearnerNavigationProjection(goals, buildDirectChildrenMap(goals))
-  const rootGoals = [...nav.navigationGoals.values()].filter(g => g.tags?.includes('root') && g.landscapeId === view.landscapeId)
+  const rootGoals = [...nav.navigationGoals.values()].filter(g => g.tags?.includes('root') && (!subject || g.landscapeId === subject))
   const visibleGoalIds = new Set(rootGoals.map(g => g.id))
   for (const id of visibleGoalIds) for (const child of nav.childrenByParent.get(id) ?? []) visibleGoalIds.add(child)
   const input = { rootGoals, goalIndexAll: nav.navigationGoals, canonicalGoalIndexAll: all(source), visibleGoalIds,
-    visibleChildrenByParent: nav.childrenByParent, landscapeSources: placed, materials: repositoryUnitMaterials() }
+    visibleChildrenByParent: nav.childrenByParent, landscapeSources, materials: repositoryUnitMaterials() }
   const { units, after, memberUnits } = deriveLearnerUnitMapPreview(input)
   const map = buildLearnerUnitMapProjection({ ...input, units, after, memberUnits })
+  return { map, visibleGoalIds, navigationGoals: nav.navigationGoals }
+}
+
+/** A preparation-only section is absent from the regular units. Exercise the real map
+ * with the prerequisite closure of these seeds as a fixture, without any learner state. */
+function checkPreparationMap(catalog: SkillLandscape[], graph: UnitGraph, view: CompositionView,
+  order: string[], ids: string[], rate: string, section: string) {
+  const { source, personal, seeds } = motionScope(catalog, graph, view.landscapeId, order)
+  const authored = normalizeLearnerProjectedEntries(applyCompositionViewProjection(source, view))
+  const placed = applyPersonalCurriculumProjection(authored, personal)
+  const { map, visibleGoalIds } = motionMap(source, placed, placed, view.landscapeId)
   for (const id of [...ids, rate]) assert(visibleGoalIds.has(id) && map.entries[id], view.viewId + ':' + id)
   assert(!seeds.has(rate))
   assert(map.entryPaths?.[rate]?.includes(`composition:${view.viewId}:structure:${section}`), view.viewId)
 }
 
-function checkDisplacementOffers(root: string, physics: SkillLandscape, task: LearningGoal, area: LearningGoal, write: boolean) {
+function acquisitionPositions(view: CompositionView, graph: UnitGraph, seeds: Set<string>) {
+  // Only explicit acquisition placements count. A mention as prerequisiteOnly at
+  // the end of the source tree is not a teaching place before the first consumer.
+  const positions = new Map<string, number>()
+  let index = 0
+  function visit(nodes: CompositionViewNode[]) {
+    for (const n of nodes) {
+      if (n.kind === 'structure') visit(n.children)
+      else if (n.kind !== 'landscapeEntry') {
+        index++
+        if (n.projectionRole === 'prerequisiteOnly') {
+          if (n.acquisitionPlacement) positions.set(n.goalId, index)
+        } else for (const atom of graph.atoms(graph.resolve(n.goalId, view.landscapeId))) {
+          const id = graph.goal(atom).id
+          if (seeds.has(id) && !positions.has(id)) positions.set(id, index)
+        }
+      }
+    }
+  }
+  visit(view.rootNodes)
+  return positions
+}
+
+function checkDisplacementOffers(root: string, catalog: SkillLandscape[], context: KnowledgeContextIndex,
+  physics: SkillLandscape, task: LearningGoal, area: LearningGoal, write: boolean) {
   const read = (file: string) => readFileSync(resolve(root, file), 'utf8')
   const base = `${evidence}/applications/${task.id}`
   const review = read(base + '.md')
@@ -155,11 +203,7 @@ function checkDisplacementOffers(root: string, physics: SkillLandscape, task: Le
   assert(review.includes(files[source]), 'The bilingual handout needs a matching review')
   assert.deepEqual(concreteExamReadinessIssues(task), [])
 
-  const catalog = loadCanonicalCatalog(resolve(root, gym, 'canonical')) as unknown as SkillLandscape[]
   const { landscapeId } = physics
-  const context = new KnowledgeContextIndex(catalog.map(c => ({
-    landscapeId: c.landscapeId, subject: c.subject, goals: c.landscapeId === landscapeId ? physics.goals : c.goals,
-  })))
   const { graph } = context
   const key = graph.resolve(task.id, landscapeId)
   const prerequisite = graph.resolve(area.id, landscapeId)
@@ -169,15 +213,6 @@ function checkDisplacementOffers(root: string, physics: SkillLandscape, task: Le
     new Set([rate, '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd', 'd6c3fb37-ece6-5b56-9221-1eeb21845877']))
   const prior = context.securedKeys(key)
   assert.equal(prior.length, 43)
-  const goals: Record<string, string> = {}
-  const foreignGoals: Record<string, Record<string, string>> = {}
-  for (const id of [key, ...graph.reach(key)].sort()) {
-    const row = graph.goal(id)
-    const owner = catalog.find(c => c.landscapeId === graph.landscapeId(id))!
-    const bindings = owner.landscapeId === landscapeId ? goals : (foreignGoals[owner.subject!.toLowerCase()] ??= {})
-    bindings[row.id] = sha(JSON.stringify(row))
-  }
-
   const names = ['de-he-sekii-gk', 'de-he-sekii-lk', 'de-by-seki', 'de-be-sekii-gk', 'de-be-sekii-lk']
   const raw = names.map(name => read(`${gym}/composition-views/physik/${name}.view.json`))
   const views: CompositionView[] = raw.map(text => JSON.parse(text))
@@ -205,26 +240,8 @@ function checkDisplacementOffers(root: string, physics: SkillLandscape, task: Le
       }
     }
 
-    // Only explicit acquisition placements count. A mention as prerequisiteOnly at
-    // the end of the source tree is not a teaching place before the first consumer.
     const placements = viewUnitPreparationPlacements(view)
-    const positions = new Map<string, number>()
-    let index = 0
-    function visit(nodes: CompositionViewNode[]) {
-      for (const n of nodes) {
-        if (n.kind === 'structure') visit(n.children)
-        else if (n.kind !== 'landscapeEntry') {
-          index++
-          if (n.projectionRole === 'prerequisiteOnly') {
-            if (n.acquisitionPlacement) positions.set(n.goalId, index)
-          } else for (const atom of graph.atoms(graph.resolve(n.goalId, landscapeId))) {
-            const id = graph.goal(atom).id
-            if (order.includes(id) && !positions.has(id)) positions.set(id, index)
-          }
-        }
-      }
-    }
-    visit(view.rootNodes)
+    const positions = acquisitionPositions(view, graph, new Set(order))
     for (const id of prior) {
       const required = graph.goal(id).id
       const regular = order.includes(required)
@@ -241,9 +258,229 @@ function checkDisplacementOffers(root: string, physics: SkillLandscape, task: Le
     checkPreparationMap(catalog, graph, view, order, [area.id, task.id], rate, section)
     offers[name] = sha(raw[i])
   }
+  checkReceipt(root, catalog, graph, landscapeId, base, [task.id], files, offers, write)
+}
+
+function checkReceipt(root: string, catalog: SkillLandscape[], graph: UnitGraph, landscapeId: string,
+  base: string, ids: string[], files: Record<string, string>, offers: Record<string, string>, write: boolean) {
+  const keys = new Set(ids.flatMap(id => {
+    const key = graph.resolve(id, landscapeId)
+    return [key, ...graph.reach(key)]
+  }))
+  const goals: Record<string, string> = {}
+  const foreignGoals: Record<string, Record<string, string>> = {}
+  for (const id of [...keys].sort()) {
+    const row = graph.goal(id)
+    const owner = catalog.find(c => c.landscapeId === graph.landscapeId(id))!
+    const bindings = owner.landscapeId === landscapeId ? goals : (foreignGoals[owner.subject!.toLowerCase()] ??= {})
+    bindings[row.id] = sha(JSON.stringify(row))
+  }
+
+  const read = (file: string) => readFileSync(resolve(root, file), 'utf8')
+  const review = read(base + '.md')
   const receipt = JSON.stringify({ review: sha(review), goals, foreignGoals, files, offers }, null, 2) + '\n'
   if (write) writeFileSync(resolve(root, base + '.actual.json'), receipt)
-  else assert.equal(read(base + '.actual.json'), receipt, 'Stale displacement application evidence')
+  else assert.equal(read(base + '.actual.json'), receipt, 'Stale evidence for ' + base)
+}
+
+/** The same target sets feed the learner tree and map, including the combined subject board.
+ * Retain the full index for edge resolution, but offer only targets and their prerequisites. */
+function earlyMap(catalog: SkillLandscape[], graph: UnitGraph, selected: CompositionView[], order: string[]) {
+  const subjects = new Set(selected.map(view => view.landscapeId))
+  const { source, personal, paths, seeds } = motionScope(catalog, graph, CANONICAL_GYMNASIUM_ROOT_ID, order)
+  const visible = new Set([...paths.keys()].map(k => graph.goal(k).id))
+  for (const entry of source) if (subjects.has(entry.meta.landscapeId)) {
+    for (const g of entry.goals) if (g.type === 'cluster' || g.contains.length) visible.add(g.id)
+  }
+  const keep = (ref: string) => visible.has(ref.split(':').at(-1)!)
+  const clipped = personal.map(entry => ({ ...entry, goals: entry.goals.filter(g => visible.has(g.id))
+    .map(g => ({ ...g, requires: g.requires.filter(keep), contains: g.contains.filter(keep) })) }))
+  const composed = selected.reduce<LandscapeEntry[]>((entries, view) => applyCompositionViewProjection(entries, view), clipped)
+  const materials = repositoryUnitMaterials()
+  const tree = placeLearnerTreeUnits(composed, { catalogUnitLandscapeIds: [], learnerSourceEntries: clipped, language: 'de', materials })
+  const { map: full, visibleGoalIds, navigationGoals } = motionMap(source, tree.entries, clipped)
+  const map = filterLearnerUnitMapToSubjects(full, subjects)
+  const trail = new Map<string, string[]>()
+  function visit(id: string, parents: string[]) {
+    if (trail.has(id)) return
+    trail.set(id, parents)
+    for (const child of map.entries[id].children ?? []) visit(child, [...parents, id])
+  }
+  visit(map.rootId, [])
+  const regular = (id: string) => assert(seeds.has(id) && visibleGoalIds.has(id) && trail.has(id),
+    selected.map(v => v.viewId).join('|') + ': missing regular goal ' + id)
+  return { map, regular, trail, seeds, visibleGoalIds, navigationGoals }
+}
+
+function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGraph, physics: SkillLandscape,
+  find: (prefix: string) => LearningGoal, write: boolean) {
+  const math = catalog.find(c => c.subject === 'Mathematik')!
+  const [diagram, opening, measure, task, cards, cart, uniform, area, tangent, accel, tangentExam] =
+    ['ae67bcf1', '156708d0', 'ce431132', 'cd182a3c', '9f2f5ab8', 'd848a3f7', '971beafa', '1e459a1b',
+      'bf8517a9', 'e4b38061', '235a6d5f'].map(find)
+  const areaExam = find('092df3f3')
+  const functionValues = 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'
+  const early = [opening.id, measure.id, task.id]
+  assert.deepEqual(find('8343c3eb').contains, early)
+  assert.deepEqual(concreteExamReadinessIssues(task), [])
+  const prior = graph.reach(graph.resolve(task.id, physics.landscapeId))
+  assert(prior.has(graph.resolve('80c232f1-8f72-5829-9dbe-5a610ccab3be', physics.landscapeId)))
+  assert(!prior.has(graph.resolve(area.id, physics.landscapeId)))
+  const files: Record<string, string> = {}
+  const offers: Record<string, string> = {}
+  const bind = (file: string) => {
+    const text = readFileSync(resolve(root, file), 'utf8')
+    files[file] = sha(text)
+    return text
+  }
+  for (const exam of [task, areaExam]) bind(exam.examData!.sourceArtifactPath!)
+  for (const file of ['measurement/messung.json', 'measurement/review.de.md', 'flaechen.json', 'review.de.md', 'ziele.json']) {
+    bind(motion + '/' + file)
+  }
+  for (const name of ['measurement', 'cart']) bind(gym + '/materials/physics/motion-' + name + '.json')
+  type Card = { id: string; originGoalIds: string[]; front: string; back: string }
+  const decks = (['de', 'en'] as const).map(lang => {
+    const deck: { deckId: string; cards: Card[] } = JSON.parse(bind(gym + '/memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.' + lang + '.json'))
+    assert(cards.tags?.includes('srs-deck:' + deck.deckId))
+    for (const [id, origin] of [['physics_e1_ts_diagram_reading', measure.id], ['physics_e_cov_008', uniform.id],
+      ['physics_motion_signed_area', area.id], ['physics_motion_velocity_triangle', area.id]]) {
+      const match = deck.cards.filter(card => card.id === id)
+      assert.equal(match.length, 1, id)
+      assert.deepEqual(match[0].originGoalIds, [origin], id)
+      assert(match[0].front.trim() && match[0].back.trim(), id)
+    }
+    return { lang, deck }
+  })
+
+  // The actual learner map attaches both the opening and the local practice action to the board.
+  function checkResources(viewId: string, reading: ReturnType<typeof earlyMap>, start: string, section: string, required: string[]) {
+    const { map, trail, navigationGoals, visibleGoalIds } = reading
+    const board = trail.get(start)!.at(-1)!
+    assert(mapDeckGoalIds(map, visibleGoalIds, navigationGoals).includes(cards.id), viewId)
+    const matches = repositoryUnitMaterials().filter(m => m.unit.viewIds.includes(viewId) && m.unit.compositionNodeId === section)
+    assert.equal(matches.length, 1, viewId)
+    const material = matches[0]
+    assert.equal(material.unit.orientationGoalId, start)
+    const scopes = findUnitMaterialScopes(material, map, navigationGoals, visibleGoalIds)
+    assert.deepEqual(scopes, new Set([board]), viewId)
+    for (const { lang, deck } of decks) {
+      const actions = buildUnitFlashcardActions(cards.id, map, navigationGoals, visibleGoalIds, deck.cards, lang)
+      const cardDeckIds = cardDeckIdsByScope(new Map([[cards.id, actions]]))
+      const shown = placeUnitLearningResources(map, unitResourcePlacements({ material, scopes, cardDeckIds, assessments: new Map() }))
+      assert.equal(shown.entries[board].orientationGoalId, start, viewId)
+      assert(shown.entries[board].children?.includes(cards.id), viewId)
+      const filter = getSrsFilterTagsForGoal(navigationGoals.get(cards.id)!)
+      const offered = selectPracticeCards(deck.cards, filter, actions.get(board)!.goalIds).map(c => c.id)
+      if (start === opening.id) assert.deepEqual(offered, ['physics_e1_ts_diagram_reading'], viewId)
+      else for (const id of ['physics_e_cov_008', 'physics_motion_signed_area', 'physics_motion_velocity_triangle']) {
+        assert(offered.includes(id), viewId + ': missing ' + id)
+      }
+      const intro = material.intro[lang]
+      assert(intro.scene?.trim() && intro.question.trim() && intro.promise.trim() && intro.topics?.length)
+      for (const id of required) {
+        const ex = material.exercises.find(exercise => exercise.goalId === id)?.[lang]
+        assert(ex?.prompt.trim() && ex.solution.trim() && ex.hint.trim() && ex.evidenceCriteria?.length, viewId + ':' + id)
+      }
+    }
+  }
+
+  const readView = (subject: 'physik' | 'mathematik', name: string): CompositionView => {
+    const path = gym + '/composition-views/' + subject + '/' + name + '.view.json'
+    const seki = name.endsWith('-seki')
+    const text = seki ? readFileSync(resolve(root, path), 'utf8') : bind(path)
+    if (seki) offers[name] = sha(text)
+    const view: CompositionView = JSON.parse(text)
+    assert.equal(view.scope.jurisdiction, name.slice(0, 5).toUpperCase())
+    assert.equal(view.scope.stage, seki ? 'SekI' : 'CrossStage')
+    assert.equal(view.scope.courseProfile, seki ? undefined : name.slice(-2).toUpperCase())
+    assert.equal(view.landscapeId, subject === 'physik' ? physics.landscapeId : math.landscapeId)
+    return view
+  }
+  const single = ['sn', 'sl'].flatMap(land => ['seki', 'gk', 'lk'].map(course => readView('physik', 'de-' + land + '-' + course)))
+  const paired = ['gk', 'lk'].map(course => readView('mathematik', 'de-sl-' + course))
+  const result = checkViewLearningUnits([...single, ...paired],
+    new Map([physics, math].map(c => [c.landscapeId, c])), graph)
+  assert.deepEqual(result.report.filter(f => f.level === 1), [])
+  function project(...selected: CompositionView[]) {
+    const seeds = selected.flatMap(view => {
+      const matches = result.configurations.filter(c => c.viewIds.length === 1 && c.viewIds[0] === view.viewId)
+      assert.equal(matches.length, 1, view.viewId)
+      return matches[0].projection.targetOrder!
+    })
+    return earlyMap(catalog, graph, selected, seeds)
+  }
+
+  for (const view of single) {
+    const reading = project(view)
+    const { map, regular, trail, seeds, visibleGoalIds } = reading
+    const { viewId, scope: { jurisdiction, stage } } = view
+    const sn = jurisdiction === 'DE-SN'
+    const later = sn || stage !== 'SekI'
+    const first = sn ? 'physics-sn-unit-j6' : 'physics-sl-unit-j7'
+    const second = sn ? 'physics-sn-unit-j9' : 'physics-sl-unit-e'
+    const order = [...trail.keys()]
+    const under = (id: string, unit: string) => assert(trail.get(id)?.some(p => p.endsWith(':' + unit)), viewId + ':' + id)
+    const route = [diagram.id, ...early, ...(later ? [cart.id, uniform.id, area.id, areaExam.id] : [])]
+    for (const [i, id] of route.entries()) {
+      regular(id)
+      under(id, i < 4 ? first : second)
+      if (i) assert(order.indexOf(route[i - 1]) < order.indexOf(id), viewId + ': order ' + id)
+    }
+    if (stage === 'SekI') {
+      regular(cards.id)
+      // A whole-year focus must not demand cards only unlocked three years later.
+      under(cards.id, sn ? second : first)
+      assert.equal(map.entries[cards.id].kind, 'memory')
+    }
+    const unit = trail.get(opening.id)!.at(-1)!
+    assert(unit.endsWith(':physics-motion-measurement'), viewId)
+    assert.deepEqual(map.entries[unit].children, early, viewId)
+    assert.equal(map.entries[opening.id].kind, 'motivation', viewId)
+    assert.equal(map.entries[task.id].kind, 'assessment', viewId)
+    checkResources(viewId, reading, opening.id, 'physics-motion-measurement', [measure.id])
+    if (later) checkResources(viewId, reading, cart.id, 'physics-motion-cart', [uniform.id, area.id])
+
+    const positions = acquisitionPositions(view, graph, seeds)
+    const closure = new Set(later ? [task.id, areaExam.id, accel.id] : [task.id])
+    for (const id of closure) {
+      assert(positions.has(id) && visibleGoalIds.has(id), viewId + ': missing ' + id)
+      for (const key of graph.directAtomicRequires(graph.resolve(id, physics.landscapeId))) {
+        const need = graph.goal(key).id
+        assert(positions.get(need)! < positions.get(id)!, viewId + ': ' + need + ' before ' + id)
+        closure.add(need)
+      }
+    }
+    if (later) {
+      regular(accel.id)
+      assert.equal(map.entries[areaExam.id].kind, 'assessment', viewId)
+      assert(!seeds.has(functionValues) && visibleGoalIds.has(functionValues) && positions.get(functionValues)! < positions.get(accel.id)!, viewId)
+      assert(order.indexOf(uniform.id) < order.indexOf(tangent.id) && order.indexOf(tangent.id) < order.indexOf(accel.id), viewId)
+      if (stage === 'SekI') assert(!seeds.has(tangent.id) && !seeds.has(tangentExam.id), viewId)
+      else {
+        regular(tangent.id)
+        regular(tangentExam.id)
+        assert(order.indexOf(tangentExam.id) > order.indexOf(tangent.id), viewId)
+      }
+    } else for (const id of [area.id, areaExam.id]) assert(!seeds.has(id), viewId + ': premature ' + id)
+  }
+
+  // Verify the exact original edge, even if a different edge on the same board points forward.
+  const partners = single.filter(v => v.scope.jurisdiction === 'DE-SL' && v.scope.courseProfile)
+  assert.equal(partners.length * paired.length, 4)
+  for (const m of paired) for (const p of partners) {
+    const { regular, map, trail } = project(m, p)
+    regular(functionValues)
+    regular(accel.id)
+    const edges = [...trail.keys()].flatMap(id => getLearningScopeRelations(map, id).flatMap(edge =>
+      edge.provenance.filter(f => f.requiredGoalId === functionValues && f.dependentGoalId === accel.id).map(f => ({ id, edge, f }))))
+    assert.equal(edges.length, 1, m.viewId + '|' + p.viewId)
+    const { id, edge, f } = edges[0]
+    assert(!f.inherited && !f.unresolved && !edge.backward)
+    assert.equal(id, '__unit__:sek2')
+    assert(edge.source.endsWith(':math-layout-sekii-e') && edge.target.endsWith(':physics-sl-unit-e'))
+  }
+  checkReceipt(root, catalog, graph, physics.landscapeId, evidence + '/applications/early_motion',
+    [find('8343c3eb').id, ...early, cards.id, cart.id, areaExam.id, accel.id, tangentExam.id], files, offers, write)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

@@ -30,6 +30,17 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
             Set<String> preparations) {
         Review review = deckId == null ? null : REVIEWED.get(deckId);
         if (review == null) return UNCHANGED;
+        // The new Sek I references share the existing deck and its results. Only the
+        // regular origins of the reviewed motion unit count, never a later preparation.
+        if ("9f2f5ab8-0ae4-5792-b831-82a05af5895c".equals(deckId)
+                && (views.contains("de-sl-gym-seki-physics") || views.contains("de-sn-gym-seki-physics"))) {
+            var motion = new java.util.HashSet<>(origins.get());
+            String measurement = "ce431132-dfc4-42c2-aff6-bd72035190f8";
+            motion.retainAll(views.contains("de-sl-gym-seki-physics") ? Set.of(measurement)
+                    : Set.of(measurement, "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd", "1e459a1b-4159-5049-84eb-9928129c1610"));
+            motion.removeAll(preparations);
+            return new SrsCardScope(true, Set.of(), review.jointOrigins(), Set.copyOf(motion), preparations);
+        }
         boolean whole = views.stream().anyMatch(id -> id.startsWith("merged:")
                 ? Arrays.stream(id.substring(7).split("\\+", -1)).allMatch(review.views()::contains)
                 : review.views().contains(id));

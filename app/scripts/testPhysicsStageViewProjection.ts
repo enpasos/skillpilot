@@ -39,7 +39,7 @@ const canonical = documents.map(document => {
 const canonicalById = new Map(canonical.map(landscape => [landscape.landscapeId, landscape]))
 const goalUniverse = { landscapeId: 'physics-validation-complete-canonical-universe', title: 'Complete canonical Gymnasium catalog', goals: canonical.flatMap(landscape => landscape.goals) }
 const ajv = new Ajv2020({ allErrors: true, strict: false })
-const schemas = new Map<string, ReturnType<typeof ajv.compile>>(['1.2', '1.3'].map(version => {
+const schemas = new Map<string, ReturnType<typeof ajv.compile>>(['1.2', '1.3', '1.4'].map(version => {
   const suffix = `composition-view/v${version}/composition-view.schema.json`
   return [`https://skillpilot.com/schemas/${suffix}`,
     ajv.compile(load(fileURLToPath(new URL(`../../contracts/${suffix}`, import.meta.url))))] as const

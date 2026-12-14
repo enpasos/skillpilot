@@ -14,6 +14,20 @@ export const PHYSICS_QA_STAGE_VIEWS = [
   { path: 'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-seki-physics.view.json', viewId: 'de-de-gym-seki-physics', stage: 'SekI' },
   { path: 'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-sekii-physics-gk.view.json', viewId: 'de-de-gym-sekii-physics-gk', stage: 'SekII', courseProfile: 'GK' },
   { path: 'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-sekii-physics-lk.view.json', viewId: 'de-de-gym-sekii-physics-lk', stage: 'SekII', courseProfile: 'LK' },
+  // The Bavarian Ph9.2 assessment is a Sek-I endpoint, although the national
+  // stage uses the underlying quantum physics only for preparation. The entire
+  // course path must be present. No goal here expands the national selector.
+  {
+    path: 'curricula/DE/Gymnasium/composition-views/physik/de-by-seki.view.json',
+    viewId: 'de-by-gym-seki-physics', stage: 'SekI', jurisdiction: 'DE-BY',
+    terminalPath: [
+      '93cdaa49-88e8-5e26-8506-656366d9ce3c', // assessment
+      '904670af-8e4c-543e-bc9b-e6248d87a10d', // line spectra
+      'd2860d7f-32ff-5d74-b2f8-b7bfc8d75aec', // photon energy and momentum
+      '4a7cbe83-b694-57d3-85ce-1eeca418daaf', // electromagnetic spectrum
+      '5c44b9ba-9b05-4774-95d5-073230d3fc4f', // subject opening
+    ],
+  },
 ] as const
 
 /** Every runtime source of this selector, including the role resolver's dependency. */
@@ -51,6 +65,7 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
   }
   const explicitTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])
   const allTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])
+  const coursePathsByStage = new Map<PhysicsQaStage, Map<string, readonly string[]>>()
   for (const source of PHYSICS_QA_STAGE_VIEWS) {
     const raw = JSON.parse(readText(resolve(repositoryRoot, source.path))) as unknown
     ensure(record(raw) && raw.viewId === source.viewId && raw.landscapeId === PHYSICS_QA_LANDSCAPE_ID,
@@ -58,7 +73,8 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
     const scope = raw.scope
     ensure(record(scope) && scope.schoolForm === 'Gymnasium' && scope.stage === source.stage
       && scope.courseProfile === ('courseProfile' in source ? source.courseProfile : undefined)
-      && (scope.jurisdiction === undefined || scope.jurisdiction === 'DE') && scope.durationModel === undefined,
+      && ('jurisdiction' in source ? scope.jurisdiction === source.jurisdiction
+        : scope.jurisdiction === undefined || scope.jurisdiction === 'DE') && scope.durationModel === undefined,
     `view stage/scope mismatch: ${source.path}`)
     ensure(Array.isArray(raw.rootNodes) && raw.rootNodes.length > 0, `missing view roots: ${source.path}`)
     const explicitTargets = new Set<string>()
@@ -82,6 +98,15 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
     visit(raw.rootNodes)
     const view = normalizeCompositionView(raw)
     const roles = collectCompositionProjectionRoleGoalIds(view.rootNodes, goals)
+    if ('terminalPath' in source) {
+      const path = source.terminalPath
+      if (path.every(id => explicitTargets.has(id) && roles.targetGoalIds.has(id))) {
+        const paths = coursePathsByStage.get(source.stage) ?? new Map<string, readonly string[]>()
+        paths.set(path[0], path)
+        coursePathsByStage.set(source.stage, paths)
+      }
+      continue
+    }
     for (const id of roles.targetGoalIds) {
       ensure(ownerByGoalId.get(id) === PHYSICS_QA_LANDSCAPE_ID, `foreign resolved target owner: ${id}`)
       allTargetIdsByStage.get(source.stage)!.add(id)
@@ -90,5 +115,5 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
       if (explicitTargets.has(id)) explicitTargetIdsByStage.get(source.stage)!.add(id)
     }
   }
-  return { physics, explicitTargetIdsByStage, allTargetIdsByStage }
+  return { physics, explicitTargetIdsByStage, allTargetIdsByStage, coursePathsByStage }
 }

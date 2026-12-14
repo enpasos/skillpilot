@@ -33,6 +33,8 @@ export interface HardRouteProfile<TGoal extends HardRouteGoal> {
   terminalGoalClusterIds: string[]
   terminalGoalIds?: string[]
   explicitTerminalGoalSelector?: (goal: TGoal) => boolean
+  /** Explicit course targets for this assessment alone, from terminal to anchor. */
+  terminalCoursePaths?: ReadonlyMap<string, readonly string[]>
   /**
    * Selects every semantic route node that is allowed to prove this scoped
    * route. This is deliberately separate from goalSelector: a stage profile
@@ -323,7 +325,17 @@ export const validateHardDirectAtomicRoutes = <TGoal extends HardRouteGoal>(
     .map((goal) => goal.id)
 
   terminalIds.forEach((terminalId) => {
-    const hasCurricularRoute = selectedCurricularGoalIds.some((goalId) =>
+    // A course may teach a goal that the national stage only uses as support.
+    // Check each direct edge and the assessed origin, without making any other
+    // assessment, memory or selected curricular goal eligible through it.
+    const path = profile.terminalCoursePaths?.get(terminalId)
+    const exam = goalById.get(terminalId)?.examData as { reviewStatus?: string; coveredGoalIds?: unknown } | undefined
+    const hasCurricularRoute = path
+      ? path.length >= 3 && path[0] === terminalId && profile.motivationAnchorGoalIds.includes(path.at(-1)!)
+        && exam?.reviewStatus === 'released' && Array.isArray(exam.coveredGoalIds) && exam.coveredGoalIds.includes(path[1])
+        && path.slice(1, -1).every(id => semanticKindByGoalId.get(id) === 'curricularAtomic')
+        && path.slice(1).every((id, index) => directAtomicEdges.get(path[index]!)?.includes(id))
+      : selectedCurricularGoalIds.some((goalId) =>
       profile.motivationAnchorGoalIds.some((anchorId) =>
         hasPathToTarget(terminalId, goalId, directAtomicEdges)
         && hasPathToTarget(goalId, anchorId, directAtomicEdges)))

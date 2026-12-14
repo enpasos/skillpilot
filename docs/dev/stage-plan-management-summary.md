@@ -1,6 +1,6 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 13. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) beschreibt das Ziel. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse auf main belegt sind. Der Product Owner bestätigt die Ziele. Sind sie erreicht, kann der nächste bestätigte Sprint sofort beginnen.
+**Stand vom 14. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) beschreibt das Ziel. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse auf main belegt sind. Der Product Owner bestätigt die Ziele. Sind sie erreicht, kann der nächste bestätigte Sprint sofort beginnen.
 
 Für jede der 174 Einheiten entwickeln wir den Kern und seine Erweiterungen einmal. Danach prüfen wir den Lernweg in jedem Kurs. Einzelne Aufgaben und simulierte Gespräche belegen nur Teile davon. Erprobungen mit Lernenden weisen wir gesondert aus.
 
@@ -8,11 +8,17 @@ Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [f
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
+## 14. Dezember 2026, 02:34 MEZ – Was verrät die fallende Linie?
+
+Der Wagen fährt zurück. Ob er dabei schneller ist als auf dem Hinweg, entscheiden die Kinder anhand eigener Messwerte. [In Sachsen beginnt das in Klasse 6, im Saarland in Klasse 7](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/early_motion.md). Das Rechnen mit Flächen folgt in Klasse 9 bzw. in der Einführungsphase. In Sachsen lässt sich die Messkarte gleich üben. Der ganze Stapel zählt erst, wenn alle vier Karten lernbar sind.
+
+Der [Vergleich von 350 Kurskombinationen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-measurement-v1/README.md) zeigt 753 statt 757 Rückwärtspfeile. In allen vier saarländischen Kurspaaren lernen die Jugendlichen rechtzeitig, Funktionswerte zu berechnen. So können sie später die Geschwindigkeit eines beschleunigten Wagens zu einem bestimmten Zeitpunkt bestimmen. Die [Lieferung](https://github.com/enpasos/skillpilot/pull/506) ist offen. Die Coach-Tests nutzen simulierte Antworten und Bewertungen. In der Erprobung interessiert uns, ob Lernende Richtung und Tempo auch bei ungenauen Messwerten unterscheiden.
+
 ## 13. Dezember 2026, 23:47 MEZ – Was passiert zwischen zwei Messungen?
 
 In Bayern führt die erste Bilanz am Mehlsilo in Jahrgang 12 zum Akku in Jahrgang 13. Obwohl die Reserve zu jeder vollen Stunde reicht, fehlen zwischendurch 0,125 kWh. Wer nur den größten Abstand der Leistungskurven sucht, verwechselt Laden und Entladen. Gelingt anschließend der Wechsel von der Mindestreserve zur Kapazitätsgrenze der Zisterne? Können Lernende nach einer Pause im Chat weiterarbeiten?
 
-Der [fachliche Vergleich](https://github.com/enpasos/skillpilot/blob/160723818e25168f92999b3c173ee183296022dc/curricula/DE/Gymnasium/quality/learning-units/applications/cistern_chat.md) und vier lokale Coach-Tests mit simulierten Antworten decken Grund- und Leistungskurs mit und ohne AutoPilot ab. Die Prüfung bleibt unverändert. Die [Lieferung](https://github.com/enpasos/skillpilot/pull/504) ist offen. Die Erprobung mit Lernenden steht aus. Bleibt die Richtung unklar, greifen wir sie in der Übung vor der Zisterne nochmals auf.
+Der [fachliche Vergleich](https://github.com/enpasos/skillpilot/blob/160723818e25168f92999b3c173ee183296022dc/curricula/DE/Gymnasium/quality/learning-units/applications/cistern_chat.md) und vier lokale Coach-Tests mit simulierten Antworten decken Grund- und Leistungskurs mit und ohne AutoPilot ab. Die Prüfung bleibt unverändert. [PR #504](https://github.com/enpasos/skillpilot/pull/504) kam am 14. Dezember um 02:34 MEZ auf [main](https://github.com/enpasos/skillpilot/commit/9652cdf19b08265dea7ff565323366a9b9fdf8bb). Die [CI dieses Stands](https://github.com/enpasos/skillpilot/actions/runs/49192586219) war um 04:03 MEZ grün. 41 Jobs bestanden, fünf wurden übersprungen. Die Erprobung mit Lernenden steht aus. Bleibt die Richtung unklar, greifen wir sie in der Übung vor der Zisterne nochmals auf.
 
 ## 13. Dezember 2026, 21:58 MEZ – Wie kommen Lernende bis zur Aufgabe?
 

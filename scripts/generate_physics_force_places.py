@@ -281,10 +281,11 @@ def apply_force_places(view, goals):
         raise ValueError(
             "W1 changed an existing reference place or order: " + result["viewId"]
         )
-    result["$schema"] = (
-        "https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json"
-    )
-    result["viewFormatVersion"] = "1.2"
+    if view.get("viewFormatVersion") != "1.4":
+        result["$schema"] = (
+            "https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json"
+        )
+        result["viewFormatVersion"] = "1.2"
     result.setdefault("language", "de")
     return result
 
@@ -666,12 +667,18 @@ def complete_force_authoring(view, goals):
             for p in n.get("childOrder", {}).get("after", [])
             if p["unit"] in known and p["after"] in known
         ]
-        n["childOrder"], _ = partial_order(
+        order, _ = partial_order(
             groups,
             learning_atoms,
             lambda a: {r.split(":")[-1] for r in goals[a].get("requires", [])},
             fixed,
         )
+
+        # Rechecking an authored 1.4 view must not reorder equal calendar pairs.
+        # A new or missing edge still replaces the previously declared order.
+        if (result.get("viewFormatVersion") != "1.4" or len(fixed) != len(n.get("childOrder", {}).get("after", []))
+                or sorted(fixed) != sorted((p["unit"], p["after"]) for p in order["after"])):
+            n["childOrder"] = order
 
     for n in result["rootNodes"]:
         finish(n)

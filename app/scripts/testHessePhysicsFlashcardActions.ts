@@ -22,7 +22,7 @@ import { buildUnitAssessmentActions, buildUnitFlashcardActions, cardDeckIdsBySco
   placeUnitLearningResources, unitResourcePlacements } from '../src/components/learningUnitMap/unitLearningMaterialActions'
 import { getLearningScopeRelations } from '../src/components/learningUnitMap/scopeRelations'
 import { mapEntryPath } from '../src/components/learningUnitMap/mapEntryPath'
-import { UNIT_MAP_LEARNING_MATERIALS as packageMaterials } from '../src/packageConsumer/learnerUnitMapPreviewSubjects'
+import { UNIT_MAP_DECK_ORIGINS as packageOrigins, UNIT_MAP_LEARNING_MATERIALS as packageMaterials } from '../src/packageConsumer/learnerUnitMapPreviewSubjects'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import { fileURLToPath } from 'node:url'
 
@@ -134,6 +134,44 @@ const deckFor = async (source: string) => {
   if (!deckFiles.has(source)) deckFiles.set(source, await read<DeckFile>(`memory-decks/${source.replace(/^\/data\//u, '')}`))
   return deckFiles.get(source)!
 }
+// A full mechanics deck also has cards for forces. A Sek I motion-only offer
+// must not create empty practice actions in other units that share the deck.
+for (const state of ['sl', 'sn']) {
+  for (const profile of ['seki', 'gk', 'lk']) {
+    const view = await read<CompositionView>(`composition-views/physik/de-${state}-${profile}.view.json`)
+    const value = input([view])
+    const fixture = physicsFixture(value)
+    const origins = new Set(['ce431132-dfc4-42c2-aff6-bd72035190f8'])
+    if (state === 'sn') origins.add('971beafa-6ba5-4c82-ac8b-7ebf66eec3dd').add('1e459a1b-4159-5049-84eb-9928129c1610')
+    for (const language of ['de', 'en'] as const) {
+      const { cards } = await deckFor(`de_gymnasium_physics_flashcards_mechanics_ephase.${language}.json`)
+      const actions = buildUnitFlashcardActions(memoryId, fixture, value.goalIndexAll, value.visibleGoalIds, cards, language)
+      const offered = new Set([...actions.values()].flatMap(action => action.goalIds
+        ? selectPracticeCards(cards, [], action.goalIds).map(card => card.id) : []))
+      if (profile === 'seki') {
+        const supported = selectPracticeCards(cards, [], [...origins])
+        assert.equal(supported.length, state === 'sl' ? 1 : 4)
+        // The entire deck belongs with the last year it covers. The first
+        // experiment still has its own action with exactly one usable card.
+        const homes = mapEntryPath(fixture, memoryId) ?? []
+        const lastYear = state === 'sn' ? 'physics-sn-unit-j9' : 'physics-sl-unit-j7'
+        assert(homes.some(key => key.endsWith(':' + lastYear)), view.viewId)
+        const measurement = [...actions].filter(([key]) => key.endsWith(':physics-motion-measurement'))
+        assert.equal(measurement.length, 1, view.viewId)
+        const goalIds = measurement[0][1].goalIds
+        assert(goalIds?.length, view.viewId)
+        assert.deepEqual(selectPracticeCards(cards, [], goalIds).map(c => c.id), ['physics_e1_ts_diagram_reading'])
+
+        assert.deepEqual(offered, new Set(supported.map(card => card.id)), view.viewId)
+        const valid = buildUnitFlashcardActions(memoryId, fixture, value.goalIndexAll, value.visibleGoalIds, supported, language)
+        assert.deepEqual([...actions.keys()], [...valid.keys()], 'each displayed action leads to available practice')
+      } else {
+        assert(offered.has('physics_e2_forces_b'), 'cross-stage courses keep their existing forces card')
+      }
+    }
+  }
+}
+
 let checkedRecommendationViews = 0
 for (const scope of ['', '-g8', '-g9', '-sekii']) for (const course of ['gk', 'lk'] as const) {
   const filename = scope === '-sekii' ? `de-he-sekii-${course}` : `de-he-${course}${scope}`
@@ -450,6 +488,7 @@ for (const duration of ['g8', 'g9']) {
   assert(!buildUnitFlashcardActions(memory.id, fixture, value.goalIndexAll, hiddenGoals, unboundCards, 'de').has(unbound.id),
     'a card of a goal outside the learner scope offers nothing')
 }
+assert.deepEqual(packageOrigins, [], 'an installed package has no repository-specific deck overrides')
 assert.deepEqual(packageMaterials, [], 'the package-consumer edition supplies no repository-specific E.1 materials')
 assert.deepEqual(selectPracticeCards([{ tags: ['GK', 'goal:a'] }, { tags: ['LK', 'goal:b'] }], ['GK'], ['b']), [], 'course and topic selection are intersected')
 assert.deepEqual(selectPracticeCards([{ tags: ['goal:a'] }], undefined, []), [], 'an empty topic cannot accidentally open the full deck')

@@ -6,6 +6,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.api.ClientStateSnapshot;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.List;
@@ -303,6 +305,44 @@ class SrsCardRulesTest {
                 .countedCards(cards)).containsExactly(mixed, area, other);
         assertThat(base.within(SrsCardScope.forDeck("unrelated", Set.of("de-by-gym-physics-gk"), Set::of))
                 .countedCards(cards)).isSameAs(cards);
+    }
+
+    @Test
+    void earlyMotionOffersOnlyTheReviewedCardsInBothLanguages() throws Exception {
+        String deck = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
+        String measurement = "ce431132-dfc4-42c2-aff6-bd72035190f8";
+        String uniform = "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd";
+        String area = "1e459a1b-4159-5049-84eb-9928129c1610";
+        String graph = "physics_e1_ts_diagram_reading";
+        var expected = Map.of(graph, measurement, "physics_e_cov_008", uniform,
+                "physics_motion_signed_area", area, "physics_motion_velocity_triangle", area);
+        for (String language : List.of("de", "en")) {
+            String name = "de_gymnasium_physics_flashcards_mechanics_ephase." + language + ".json";
+            var cards = SrsDeck.parse(Files.readAllBytes(Path.of("../curricula/DE/Gymnasium/memory-decks", name)), MAPPER)
+                    .cards(true);
+            assertThat(cards).hasSize(105);
+            var all = cards.stream().flatMap(c -> c.understandingGoalIds().stream()).collect(java.util.stream.Collectors.toSet());
+            var sn = Set.of("de-sn-gym-seki-physics");
+            var offer = SrsCardScope.forDeck(deck, sn, () -> all);
+            var first = new SrsCardRelease(all, Set.of(measurement)).within(offer);
+            assertThat(first.countedCards(cards)).extracting(SrsCard::id).containsExactlyInAnyOrderElementsOf(expected.keySet());
+            for (var card : first.countedCards(cards)) {
+                assertThat(card.understandingGoalIds()).containsExactly(expected.get(card.id()));
+            }
+            assertThat(cards.stream().filter(first::isReleased)).extracting(SrsCard::id).containsExactly(graph);
+            assertThat(new SrsCardRelease(all, all).within(SrsCardScope.forDeck(deck, sn, () -> all, Set.of(area)))
+                    .countedCards(cards)).extracting(SrsCard::id).containsExactlyInAnyOrder(graph, "physics_e_cov_008");
+            assertThat(SrsCardRelease.all().within(SrsCardScope.forDeck(deck, sn, Set::of)).countedCards(cards)).isEmpty();
+            assertThat(SrsCardRelease.all().within(SrsCardScope.forDeck(deck, Set.of("de-sl-gym-seki-physics"), () -> all))
+                    .countedCards(cards)).extracting(SrsCard::id).containsExactly(graph);
+            for (String state : List.of("sl", "sn")) {
+                String view = "de-" + state + "-gym-physics-";
+                for (String id : List.of(view + "gk", view + "lk", "merged:" + view + "lk+" + view + "gk")) {
+                    assertThat(SrsCardRelease.all().within(SrsCardScope.forDeck(deck, Set.of(id), () -> all))
+                            .countedCards(cards)).containsExactlyElementsOf(cards);
+                }
+            }
+        }
     }
 
     @Test

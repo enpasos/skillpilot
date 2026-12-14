@@ -900,6 +900,7 @@ export interface RouteProfile {
   clusterSelector: (goal: LearningGoal) => boolean
   /** Broader inherited placement targets remain visible as scope-alignment debt. */
   inheritedStageTargetSelector?: (goal: LearningGoal) => boolean
+  terminalCoursePaths?: ReadonlyMap<string, readonly string[]>
 }
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
@@ -1238,6 +1239,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
     // every projection still checks its actual source scope and whole demand.
     terminalAutonomyGoalIds: [
       // Own lower-stage closing tasks: current reviewed offering remains source-scope bounded.
+      // The cart experiment closes the measurement itself, including where mechanics continues only in Sek II.
+      'cd182a3c-be23-5f5a-87f6-0898ea16cb74',
       'd8fc6295-d0db-59e5-bd90-080bbc508c3a',
       'b50e9903-58b3-520d-96bf-d5bc1fe51ebf',
       '2569d84a-5bf1-542b-bc43-6ade1df971c4',
@@ -1445,6 +1448,7 @@ export function createRouteProfiles(
     const allTargets = placements.allTargetIdsByStage.get(stage)!
     return {
       ...profile,
+      terminalCoursePaths: placements.coursePathsByStage.get(stage),
       // Explicit reviewed goalEntry placements supplement the existing lane;
       // inherited subtree targets do not silently redefine that global lane.
       goalSelector: goal => profile.goalSelector(goal) || (explicitTargets.has(goal.id) && isProjectedRouteTargetGoal(goal)),

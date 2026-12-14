@@ -33,12 +33,31 @@ class SprintEvidenceTest(TestCase):
                            "foreignGoals": {"mathematik": {}} if subject == "physik" else {},
                            "files": {material: hashlib.sha256(files[material]).hexdigest()},
                            "offers": {v: hashlib.sha256(v.encode()).hexdigest() for v in views}}
+                # This lesson is part of the reviewed route, outside the exam's own prerequisites.
+                lesson = f"{GYM}/materials/{subject}/lesson.json"
+                registry = "curricula/unit-learning-materials.json"
+                files[lesson] = b"lesson"
+                receipt["files"][lesson] = hashlib.sha256(files[lesson]).hexdigest()
+                transfer = {"id": "later", "title": "Transfer"}
+                if subject == "physik":
+                    receipt["foreignGoals"]["mathematik"][transfer["id"]] = exam_digest(transfer)
+                    files[CATALOG + "MATHEMATIK.de.json"] = json.dumps({"goals": [transfer]})
+                else:
+                    receipt["goals"][transfer["id"]] = exam_digest(transfer)
+                    files[CATALOG + "MATHEMATIK.de.json"] = json.dumps({"goals": goals + [transfer]})
                 files[base + ".actual.json"] = json.dumps(receipt)
                 digest = review_digest(exam_digest(goals[1]), receipt["review"], receipt)
+                entry = lesson.removeprefix("curricula/")
+                files[registry] = json.dumps({"materials": [entry]})
                 REVIEWED_APPLICATIONS[task_id] = digest
                 self.assertEqual(results(), [False, False])
                 REVIEWED_APPLICATIONS[name] = digest
                 self.assertEqual(results(), [True, True])
+                with patch.dict(files, {CATALOG + "MATHEMATIK.de.json": json.dumps({"goals": goals})}):
+                    self.assertEqual(results(), [False, False])
+                for count in (0, 2):
+                    with patch.dict(files, {registry: json.dumps({"materials": [entry] * count})}):
+                        self.assertEqual(results(), [False, False])
                 files[f"{GYM}/composition-views/{subject}/{views[0]}.view.json"] = b"changed"
                 self.assertEqual(results(), [False, True])
                 receipt["offers"][views[0]] = hashlib.sha256(b"changed").hexdigest()

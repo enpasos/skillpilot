@@ -68,7 +68,20 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
 
         // The task follows current. In the combined stages charge keeps its place in year 6.
         var moved = stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE) : Set.of(CURRENT, CURRENT_TASK);
-        assertNewSelections(PHYSICS, capture, moved);
+        // The combined stages now teach oscillations and waves here, after the colour comparison.
+        Set<String> added = new LinkedHashSet<>();
+        if (stage.equals("CrossStage")) {
+            added.addAll(List.of("d03f1cb6-c224-53db-ad91-76cc7827978d",
+                    "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e", "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8"));
+            assertThat(block.atomicGoalIds()).doesNotContainAnyElementsOf(added);
+            if (course.equals("GK+LK")) {
+                String momentum = capture.required("block").required("goalId").asText()
+                        .replace("physics-sn-q11-topic-c4407de522ff", "physics-sn-q11-momentum-preparation");
+                assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(momentum)))
+                        .containsExactly("53afbda1-5776-502b-8867-471975d7b766");
+            }
+        }
+        assertNewSelections(PHYSICS, capture, moved, added);
 
         var today = LocalDate.now(ZoneId.of("Europe/Berlin"));
         var next = offerHistoricalHessianGoal(PHYSICS, block, CURRENT,
@@ -96,7 +109,7 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         var block = replayHistoricalHessianBlock(MATH, capture, open);
         assertThat(learners.getPlannedGoals(learnerId)).containsExactlyElementsOf(block.focusGoalIds());
         assertThat(learners.getMastery(learnerId)).containsEntry(preparation, 1.0);
-        assertNewSelections(MATH, capture, Set.of(preparation));
+        assertNewSelections(MATH, capture, Set.of(preparation), Set.of());
 
         var plan = learningPlans.getPlan(learnerId, MATH, block.startDate());
         assertThat(plan.stale()).isFalse();
@@ -113,13 +126,14 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         }
     }
 
-    private void assertNewSelections(String subject, JsonNode capture, Set<String> moved) throws Exception {
+    private void assertNewSelections(String subject, JsonNode capture, Set<String> moved, Set<String> added) throws Exception {
         var block = capture.required("block");
         var former = new LinkedHashSet<>(List.of(mapper.treeToValue(block.required("atomicGoalIds"), String[].class)));
         var destination = new LinkedHashSet<>(List.of(mapper.treeToValue(capture.required("destinationIds"), String[].class)));
         assertThat(former).containsAll(moved);
         assertThat(destination).doesNotContainAnyElementsOf(moved);
         former.removeAll(moved);
+        former.addAll(added);
         destination.addAll(moved);
         assertThat(learners.resolveLearningPlanGoalIds(learnerId, subject, List.of(block.required("goalId").asText())))
                 .containsExactlyInAnyOrderElementsOf(former);
