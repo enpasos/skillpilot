@@ -19,6 +19,12 @@ Beim Rechnen mit Beschleunigungen müssen Lernende weiterhin Funktionswerte best
 
 In [Bayern, Klasse 9](../../../composition-views/physik/de-by-seki.view.json) sollen Lernende Spektrallinien durch die Abgabe und Aufnahme von Energie erklären. Davor werden Energie und Impuls von Photonen sowie das elektromagnetische Spektrum erarbeitet. Bisher führte die automatische Prüfung über den Umweg der harmonischen Welle zum Physikeinstieg. Jetzt verfolgt sie für diese Aufgabe die tatsächlich in Bayern unterrichteten Schritte. Die [Gegenprobe](../../../../../../app/scripts/testSemanticRouteInventory.ts) nimmt jeden Schritt einzeln aus den regulären Zielen heraus und unterbricht jede Verbindung einzeln. Dann muss der Nachweis scheitern. Die bundesweite Zuordnung bleibt gleich.
 
+## Was passiert mit bestehenden Plänen?
+
+In Sachsen lernen die Jugendlichen die drei Ziele zu Schwingungen und Wellen im stufenübergreifenden Kurs jetzt in Jahrgang 11. Ein [Test mit gespeicherten Plänen](../../../../../../backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsPlanReplayIntegrationTest.java) prüft, dass alte Pläne ihre Auswahl, die erreichten Ziele und den Wiedereinstieg behalten. Nur neu gewählte Abschnitte folgen der neuen Zuordnung.
+
+Im Grundkurs dient der Impuls als Vorbereitung. Im Leistungskurs hat er einen eigenen Lernort. Wer beide Kurse zusammen auswählt, findet ihn dort genau einmal. Die [Gegenprobe](../../../../../../backend/src/test/java/com/skillpilot/backend/composition/CourseProfileCompositionViewMergerTest.java) vertauscht die Reihenfolge der Kurse und prüft auch den Fall, dass der zweite Lernort abwählbar ist. Dann muss die Vorbereitung erhalten bleiben.
+
 ## Was belegen die Prüfungen?
 
 - Die [Kursprüfung](../applications/early_motion.actual.json) prüft in beiden Ländern die Sek I und die beiden stufenübergreifenden Kurse. Sie verfolgt die ursprüngliche Abhängigkeit von der Änderungsrate bis zur Beschleunigung. Der [Vergleich der Lernkarten](boards.actual.json) erfasst zusätzlich alle 350 Einzel- und Fächerkombinationen. Vier Rückwärtspfeile entfallen, keiner kommt hinzu.

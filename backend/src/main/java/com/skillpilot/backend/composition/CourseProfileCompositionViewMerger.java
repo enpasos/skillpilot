@@ -89,10 +89,32 @@ public final class CourseProfileCompositionViewMerger {
             return renamedIds.computeIfAbsent(Map.entry(extension, id), ignored -> nextPlacementId(id, reservedIds));
         })).toList();
         if (canonicalChildren == null) {
-            return freezeExtensionPlacements(singleParents(mergeSiblings(
-                    sourceRoots.stream().flatMap(List::stream).toList(), new MergeState(true)), sourceRoots, true));
+            var merged = singleParents(mergeSiblings(
+                    sourceRoots.stream().flatMap(List::stream).toList(), new MergeState(true)), sourceRoots, true);
+            return freezeExtensionPlacements(withoutDuplicateAcquisitions(merged));
         }
         return mergeViews(sourceRoots, canonicalChildren, false, true);
+    }
+
+    // A view with learning units can use the extension format without offering a choice.
+    // In that case a direct target has its own learning place. Keep the section IDs,
+    // and keep all placements if an elective could be dropped by the learner.
+    private static List<Map<String, Object>> withoutDuplicateAcquisitions(List<Map<String, Object>> roots) {
+        Set<String> targets = new HashSet<>();
+        Set<Map<String, Object>> preparations = new HashSet<>();
+        var pending = new ArrayDeque<>(roots);
+        while (!pending.isEmpty()) {
+            var node = pending.removeFirst();
+            if (node.containsKey("extension")) return roots;
+            if ("structure".equals(node.get("kind"))) {
+                pending.addAll(nodeMaps(node.get("children")));
+            } else if ("goalEntry".equals(node.get("kind"))) {
+                if (isTarget(node)) targets.add(text(node.get("goalId")));
+                else if (Boolean.TRUE.equals(node.get("acquisitionPlacement"))) preparations.add(node);
+            }
+        }
+        preparations.removeIf(node -> !targets.contains(text(node.get("goalId"))));
+        return preparations.isEmpty() ? roots : withoutNodes(roots, preparations);
     }
 
     /**
@@ -381,7 +403,9 @@ public final class CourseProfileCompositionViewMerger {
         MergeState state = new MergeState(preserveOccurrences);
         List<Map<String, Object>> merged = singleParents(mergeSiblings(
                 sourceRoots.stream().flatMap(List::stream).toList(), state), sourceRoots, preserveOccurrences);
-        if (!preserveOccurrences) {
+        if (preserveOccurrences) {
+            merged = withoutDuplicateAcquisitions(merged);
+        } else {
             // A support reference has no placement authority. When its actual
             // target is encountered later, keep that authored target's position.
             merged = withoutRedundantReferences(merged, state.discardedLeaves);
