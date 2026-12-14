@@ -4850,7 +4850,7 @@ function currentReferences(path: string, topic: string): H2Ref[] {
     goalId: 'bbee4c52-4e95-5529-990f-706aa99316a3'}})
   return refs
 }
-// Reverse the three ST placements, the eight earlier deltas and S1.06. The same
+// Reverse the four upper courses, three ST placements, eight earlier deltas and S1.06. The same
 // byte-level checks protect the single-slit, C14, C2 and Bell predecessors.
 const motionBindings = readJson<{ viewBindings: EvidenceFile[] }>(
   readJson<{ k4CurrentOffer: string }>('scripts/config/physics-arrow-current-receipts.json').k4CurrentOffer).viewBindings
@@ -4860,13 +4860,16 @@ for (const row of motionBindings) {
 }
 const beforeMotion = JSON.parse(execFileSync('python3', ['-B', '-c', `
 from generate_hessen_physics_stage_views import DIRECTORY, ROOT
-from test_generate_laender_physics_stage_views import st_prior_bytes, early_prior_bytes, motion_prior_bytes
+from test_generate_laender_physics_stage_views import upper_cart_prior_bytes, st_prior_bytes, early_prior_bytes, motion_prior_bytes
 import json
-changed, st, early, motion = {}, set(), set(), set()
+changed, upper, st, early, motion = {}, set(), set(), set(), set()
 for path in sorted(DIRECTORY.glob('*.view.json')):
     name = path.relative_to(ROOT).as_posix()
+    at_st = upper_cart_prior_bytes(name)
+    if path.read_bytes() != at_st:
+        upper.add(path.name)
     current = st_prior_bytes(name)
-    if path.read_bytes() != current:
+    if at_st != current:
         st.add(path.name)
     previous = early_prior_bytes(name)
     prior = motion_prior_bytes(name)
@@ -4876,6 +4879,8 @@ for path in sorted(DIRECTORY.glob('*.view.json')):
         motion.add(path.name)
     if current != prior:
         changed[name] = prior.decode('utf-8')
+assert upper == {f'de-{state}-sekii-{level}.view.json' for state in ('bb', 'st') for level in ('gk', 'lk')}
+assert upper <= motion and upper.isdisjoint(st | early)
 assert st == {'de-st-seki.view.json', 'de-st-gk.view.json', 'de-st-lk.view.json'}
 assert st <= motion and st.isdisjoint(early)
 assert len(early) == 8 and len(motion) == 72

@@ -117,7 +117,15 @@ for (const deck of inventory.decks) for (const reference of deck.references) {
 }
 assert.equal(inventory.decks.length, inventory.summary.memoryGoals)
 assert.equal(deckReferences, inventory.summary.deckReferences)
-assert.equal(inventory.summary.memoryGoals, 11)
-assert.equal(inventory.summary.deckReferences, 18)
+// The MV entanglement goal adds one bilingual deck to the original 11 goals and 18 references.
+assert.equal(inventory.summary.memoryGoals, 12)
+assert.equal(inventory.summary.deckReferences, 20)
+const mv = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === '39eb74b9-41fa-5980-87d9-aaf819d9fc8b')
+assert.equal(mv.length, 1)
+assert.deepEqual(mv[0].references.map((r: { field: string; deckId: string; reference: string }) =>
+  [r.field, r.deckId, r.reference]), [
+  ['vocabularySource', 'de_gymnasium_physics_mv_q4', '/data/de_gymnasium_physics_flashcards_entanglement_mv.de.json'],
+  ['vocabularySourceEn', 'de_gymnasium_physics_mv_q4', '/data/de_gymnasium_physics_flashcards_entanglement_mv.en.json'],
+])
 console.log(`Native inventory integrity passed: ${rows.length} configurations, ${Object.keys(classes).length} membership classes, `
   + `${checkedMembers} classified members, ${deckReferences} exact deck references.`)

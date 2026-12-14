@@ -5,8 +5,11 @@ gradle.projectsEvaluated {
         def javaHome = System.getenv('JAVA_HOME')
         if (!javaHome) throw new GradleException('JAVA_HOME must point to the pinned Java 25 Corretto JDK')
         def sourceSets = rootProject.extensions.getByName('sourceSets')
+        // compileJava leaves the resource output empty on a clean checkout. Read the
+        // frozen unit IDs from source even when an older build left a copy behind.
+        def classpath = rootProject.files(sourceSets.main.resources.srcDirs, sourceSets.main.runtimeClasspath)
         commandLine new File(javaHome, 'bin/java').absolutePath,
-            '-Xmx768m', '--class-path', sourceSets.main.runtimeClasspath.asPath,
+            '-Xmx768m', '--class-path', classpath.asPath,
             new File(rootProject.projectDir, '../app/scripts/MathPhysicsNativeProjectionInventory.java').absolutePath,
             rootProject.projectDir.parentFile.absolutePath,
             rootProject.property('inventoryRequests'), rootProject.property('inventoryResults')

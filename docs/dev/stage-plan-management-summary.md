@@ -8,6 +8,14 @@ Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [f
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
+## 14. Dezember 2026, 20:45 MEZ – Was müssen beide Kurse können?
+
+Seit [#515](https://github.com/enpasos/skillpilot/pull/515) sind beide Lernwege des fünften Sprints auf [main](https://github.com/enpasos/skillpilot/commit/21539542aa9e4b4fc3d43df5e6e48267befa4d8b). Für die drei geänderten Mathematikansichten fehlte der aktuelle Paketnachweis. [#516](https://github.com/enpasos/skillpilot/pull/516) hat ihn nach [grüner PR-CI](https://github.com/enpasos/skillpilot/actions/runs/49390712519) um 23:31 Uhr [ergänzt](https://github.com/enpasos/skillpilot/commit/6bd1df3dc3b36e3ab9802dea975f1b549e1d30bd). Die [Prüfung auf main](https://github.com/enpasos/skillpilot/actions/runs/49409580465) läuft gesondert.
+
+Im [sechsten Sprint](https://github.com/enpasos/skillpilot/blob/main/scripts/config/progress-dashboard-sprints.json) erklären Lernende, warum 16 m hin und 6 m zurück den Ort um 10 m ändern, die Strecke aber 22 m beträgt. In [Brandenburg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_bb.md) bereitet die Tangente danach auf die Beschleunigung vor. In [Sachsen-Anhalt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_st.md) begründen sie die Tachoanzeige an einer neuen Fahrt. AutoPilot bietet die fällige Karte vor der Prüfung an, auch nach einem Lernstand-Import.
+
+Die [fachliche Gegenprobe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-upper-motion-v1/assessment.md) und zwölf automatisierte Chatläufe mit vorgegebenem Vorwissen decken sechs weitere Kursvarianten von S1.06 ab. Damit sind lokal sieben von 115 Varianten geprüft. Die ganze Einheit und die Erprobung mit Lernenden bleiben offen. Wir übernehmen den Einstieg nur dort, wo der Versuch alle geforderten Leistungen abdeckt.
+
 ## 14. Dezember 2026, 20:29 MEZ – Was zeigt der Tacho?
 
 Mit [#514](https://github.com/enpasos/skillpilot/pull/514) stehen beide Ergebnisse des vierten Sprints auf [main](https://github.com/enpasos/skillpilot/commit/cb58a66879ba48a7cdc546a0a5bf6cb165d76699). Der fünfte Sprint beginnt am selben Tag. In Sachsen-Anhalt messen Kinder in Klasse 6 eine Fahrt. In Klasse 9 prüfen sie, ob ein Wagen gleichförmig fährt. Wie kann der Tacho 2 m/s anzeigen, obwohl der Wagen im Mittel 3 m/s fährt?

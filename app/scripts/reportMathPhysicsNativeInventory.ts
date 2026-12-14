@@ -185,7 +185,8 @@ export function buildInventory() {
     'app/src/generated/gymnasiumDurationOfferings.ts', 'app/src/utils/durationModel.ts',
     'app/src/utils/filterLabels.ts', 'app/scripts/reportMathPhysicsNativeInventory.ts',
     'app/scripts/MathPhysicsNativeProjectionInventory.java', 'app/scripts/mathPhysicsNativeInventory.init.gradle',
-    ...['service/CompositionViewService', 'service/LearnerService', 'landscape/LandscapeService',
+    'backend/src/main/resources/declared-course-units/computed-unit-ids-2026-12-01.json',
+    ...['service/CompositionViewService', 'service/LearnerService', 'service/StoredUnitIds', 'landscape/LandscapeService',
       'landscape/GoalMappingService', 'composition/CourseProfileCompositionViewMerger',
       'completion/CompletionCanonicalGraphResolver', 'completion/PersonalCurriculumLearningScope'].map((name) =>
       `backend/src/main/java/com/skillpilot/backend/${name}.java`),

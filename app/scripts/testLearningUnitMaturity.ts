@@ -263,6 +263,11 @@ try {
     mkdirSync(dirname(join(scratch, file)), { recursive: true })
     copyFileSync(join(root, file), join(scratch, file))
   }
+  // Model the repository index in the isolated tree. Keep the real school file untouched.
+  const viewPath = 'curricula/DE/Gymnasium/composition-views/physik/de-st-sekii-gk.view.json'
+  const view = join(scratch, viewPath)
+  mkdirSync(dirname(view), { recursive: true })
+  copyFileSync(join(root, viewPath), view)
   const casePath = join(unitsDir, 'cases.json')
   const cases: { cases: { unitId: string; feedback?: { provider: string; exchange: {file: string; sha256: string}; review: {file: string; sha256: string} } }[] } = read(casePath)
   const oldU9 = read(join(unitsDir, 'u9-feedback.json'))
@@ -294,6 +299,22 @@ try {
   assert(earlier.startsWith('sha256:b9f10b') && !compare(scratch, earlier))
   assert(!compare(scratch, observed, { ...course, landscapeId: physicsId }))
   assert(!compare(scratch, observed, { ...course, title: 'changed' }))
+  assert.equal(course.goals.length, 211)
+  assert.equal(course.goals.filter(goal => goal.learningUnit).length, 21)
+  assert(!compare(scratch, observed, { ...course, goals: course.goals.slice(1) }))
+  const missingUnit = structuredClone(course)
+  delete missingUnit.goals.find(goal => goal.learningUnit)!.learningUnit
+  assert(!compare(scratch, observed, missingUnit))
+
+  // A matching view would remove this catalog from DeclaredCourseUnits, even under a nested path.
+  // Both walks and the independently bound OpenAI feedback must reject the restored source.
+  writeFileSync(view, JSON.stringify({ ...read(viewPath), landscapeId: ' ' + course.landscapeId.toUpperCase() + ' ' }))
+  assert(!compare(scratch))
+  const withView = run()
+  assert(withView.every(row => row.walks.every(w => w.state === 'open' && w.reason?.includes(service))))
+  assert.equal(withView.find(row => row.unitId === u9.unitId)!.learnerFeedback.historicalEvidence?.changedBackendSource, sourcePath)
+  copyFileSync(join(root, viewPath), view)
+  assert(compare(scratch))
   assert(!sameRecordedBackend(join(scratch, courseDir), service, observed, course, [], currentU9.sourceCommit))
   assert(!sameRecordedBackend(join(scratch, courseDir), service, observed, course, [catalog], oldU9.sourceCommit))
   assert(!sameRecordedBackend(join(scratch, courseDir), service, observed, course, [catalog, catalog], currentU9.sourceCommit))
@@ -303,9 +324,12 @@ try {
   const materialSource = join(dirname(sourcePath), 'UnitLearningMaterialService.java')
   mkdirSync(join(probe, dirname(sourcePath)), { recursive: true })
   symlinkSync(join(scratch, 'curricula'), join(probe, 'curricula'))
-  for (const path of [sourcePath, materialSource]) copyFileSync(join(root, path), join(probe, path))
+  const projectionSources = ['CompositionViewService', 'DeclaredCourseUnits', 'CatalogUnitsByRule', 'CatalogLearningUnits']
+    .map(name => join(dirname(sourcePath), name + '.java'))
+  const serviceFiles = [sourcePath, materialSource, ...projectionSources]
+  for (const path of serviceFiles) copyFileSync(join(root, path), join(probe, path))
   assert(compare(probe))
-  for (const path of [sourcePath, materialSource]) {
+  for (const path of serviceFiles) {
     const original = readFileSync(join(root, path))
     writeFileSync(join(probe, path), Buffer.concat([original, Buffer.from('\n')]))
     assert(!compare(probe), path)
@@ -318,7 +342,16 @@ try {
     writeFileSync(join(probe, sourcePath), guarded.replace(token, '&& true'))
     assert(!compare(probe), token)
   }
+  for (const token of ['|| !projection.compositionViewIds().isEmpty()', 'box.tallies().values().stream().anyMatch(tally -> tally.dueCards() > 0)',
+    'box.context().section().landscapeId().equals(landscapeService.getLandscapeIdForGoal(nextId))',
+    'id == null || projection.compositionViewIds().isEmpty()', 'mastery.getOrDefault(id, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD',
+    'hasDueUnitCards(coachChoiceCardBox(learner, projection, request), nextId)']) {
+    assert(guarded.includes(token))
+    writeFileSync(join(probe, sourcePath), guarded.replace(token, token.startsWith('||') ? '|| true' : 'true'))
+    assert(!compare(probe), token)
+  }
   writeFileSync(join(probe, sourcePath), guarded)
+  assert(compare(probe))
 
   // Register practice for a real algebra goal in this scratch tree only.
   // It must invalidate both the runs and the independently observed feedback.

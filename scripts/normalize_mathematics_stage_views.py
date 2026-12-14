@@ -1206,6 +1206,17 @@ class Normalizer:
             visit(root)
         self.repair_preparation_topics(view)
 
+    def open_topic_reference(self, parent_id, reference):
+        """Expose one level of a selected subtree, retaining the canonical source and its role."""
+        goal_id = reference['goalId']
+        goal = self.goals[goal_id]
+        children = [dict(kind='canonicalSubtree', goalId=child.split(':')[-1],
+                         **({'projectionRole': reference['projectionRole']} if 'projectionRole' in reference else {}))
+                    for child in goal['contains']]
+        opened = structure(parent_id + '-source-' + goal_id, goal['title'], children)
+        opened.update(canonicalSourceGoalId=goal_id, originalCanonicalSubtree=deepcopy(reference))
+        return opened
+
     def repair_reviewed_stage_topic_refs(self, view):
         """Apply exact independently reviewed cuts inside their source year/phase."""
         def walk(node):
@@ -1245,13 +1256,7 @@ class Normalizer:
                     for index, reference in enumerate(list(container['children'])):
                         if reference.get('kind') != 'canonicalSubtree' or reference['goalId'] not in rule.get('materializeGoalIds', []):
                             continue
-                        goal = self.goals[reference['goalId']]
-                        opened = structure(container['id'] + '-source-' + reference['goalId'], goal['title'],
-                            [dict(kind='canonicalSubtree', goalId=child.split(':')[-1],
-                                **({'projectionRole': reference['projectionRole']} if 'projectionRole' in reference else {}))
-                             for child in goal['contains']])
-                        opened.update(canonicalSourceGoalId=reference['goalId'], originalCanonicalSubtree=deepcopy(reference))
-                        container['children'][index] = opened
+                        container['children'][index] = self.open_topic_reference(container['id'], reference)
                 matches = [node for node in walk(parent) if node is not parent and node['kind'] == 'structure'
                     and (node['id'] == rule['destinationId'] if 'destinationId' in rule else direct(node, rule['anchorGoalId']))]
                 if not matches:
@@ -3154,25 +3159,32 @@ class Normalizer:
 
     def place_motion_math(self, view):
         """Use the existing goals at first use, keeping the later source labels and their section IDs."""
-        if view['scope'].get('jurisdiction') != 'DE-ST' or view['scope']['stage'] != 'CrossStage':
+        state, stage = view['scope'].get('jurisdiction'), view['scope']['stage']
+        upper = stage == 'SekII' and state in ('DE-BB', 'DE-ST')
+        if not upper and (state, stage) != ('DE-ST', 'CrossStage'):
             return
         roots = view['rootNodes']
-        # Math ST pp. 31, 35–36 and 39–45. Physics pupils read axes in grade 6 and
-        # substitute times into a motion model in grade 9. The outlook adds no subject matter.
         axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
         functions = '09f47964-2cd0-410e-93ee-9632b582fc91'
         values = 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'
         sections = {}
         places = defaultdict(list)
 
-        def visit(nodes):
-            for node in nodes:
+        def visit(nodes, parent_id=None):
+            for index, node in enumerate(nodes):
+                # The upper excerpts still hold the axis skill inside a larger
+                # subtree. Open only its ancestry. The siblings stay in place.
+                if (upper and node['kind'] == 'canonicalSubtree' and node.get('projectionRole', 'target') == 'target'
+                        and node['goalId'] != axes and axes in self.atoms(node['goalId'])):
+                    node = nodes[index] = self.open_topic_reference(parent_id, node)
                 if node['kind'] == 'structure':
                     sections[node['id']] = node['children']
-                    visit(node['children'])
+                    visit(node['children'], node['id'])
                 elif node.get('projectionRole', 'target') == 'target':
                     places[node['goalId']].append((nodes, node))
 
+        if upper:
+            before = self.atomic_roles(roots)
         visit(roots)
 
         def move(goal, target, at):
@@ -3182,6 +3194,27 @@ class Normalizer:
             if not current:
                 raise ValueError(f"{view['viewId']}: emptied the previous section of {goal}")
 
+        if upper:
+            # Preserve the Sek II target and match the actual learning year of
+            # the full course. A Physics-only placement cannot move a Maths target.
+            year = 'j7' if state == 'DE-BB' else 'j5-6'
+            topic = 'math-acquisition-seki-' + year + '-required-foundations-content-8e68f24a-8b0e-4ce6-9567-a49e706f83be'
+            move(axes, sections[topic], 0)
+            if state == 'DE-ST':
+                # Acceleration in year 10 already needs substitution. The existing
+                # function topic follows the one teaching mappings in years 7/8.
+                # Brandenburg covers this in E before the qualifying phase.
+                topic = sections['math-acquisition-seki-j7-8-required-foundations-content-3babad6e-d860-40e9-8f69-0060bdeb4cb3']
+                move(MATH_ORIENTATION, topic, 0)
+                for goal in (functions, values):
+                    move(goal, topic, len(topic))
+            if self.atomic_roles(roots) != before:
+                raise ValueError(f"{view['viewId']}: moving motion prerequisites changed a course role")
+            self.declare_orders(view)
+            return
+
+        # Math ST pp. 31, 35–36 and 39–45. Physics pupils read axes in grade 6 and
+        # substitute times into a motion model in grade 9. The outlook adds no subject matter.
         move(axes, sections['math-layout-seki-j5-6-topic-ca834a7d-5a66-4876-b24c-143b1464d937'], 0)
         linear = sections['math-layout-seki-j7-8-topic-4fb3444d-1299-4ac2-bf3d-6ef238427f6a']
         for index, goal in enumerate((MATH_ORIENTATION, functions, values)):

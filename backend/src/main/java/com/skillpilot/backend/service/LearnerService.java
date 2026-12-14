@@ -3211,8 +3211,8 @@ public class LearnerService {
         if (learner == null || projection == null || !hasCompletedPersonalCurriculum(learner)
                 || (projection.compositionViewIds().isEmpty() && projection.declaredUnits().units().isEmpty())) return null;
         String focusId = inputs == null ? explicitUnitFocusId(learner, projection) : inputs.focusId();
-        String activeId = resolveGoalIdInVisibleGoals(inputs == null ? learner.getActiveGoalId() : inputs.activeGoalId(),
-                projection.visibleGoals(), false);
+        String activeId = inputs == null ? activeGoalIdForUnitCards(learner, projection)
+                : resolveGoalIdInVisibleGoals(inputs.activeGoalId(), projection.visibleGoals(), false);
         var focus = projectedCardUnit(focusId, projection, language);
         if (activeId == null && focus == null) {
             LearnerGoalCompletion anchor = latestCompletion.get();
@@ -3450,8 +3450,20 @@ public class LearnerService {
                 getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum()));
     }
 
+    // An import can complete the exam at the stored cursor. Match the frontier's read without
+    // changing the saved goal. An unfinished exam or deck still owns its entire workflow.
+    private String activeGoalIdForUnitCards(Learner learner, GoalProjection projection) {
+        String id = resolveGoalIdInVisibleGoals(learner.getActiveGoalId(), projection.visibleGoals(), false);
+        if (id == null || projection.compositionViewIds().isEmpty()) return id;
+        LearningGoal active = projection.visibleGoals().get(id);
+        if (!isExamGoal(active) && !isSrsGoal(active)) return id;
+        Map<String, Double> mastery = isSrsGoal(active)
+                ? getMastery(learner.getSkillpilotId()) : ordinaryGoalMastery(learner);
+        return mastery.getOrDefault(id, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD ? null : id;
+    }
+
     private boolean activeGoalOwnsCardWork(Learner learner, GoalProjection projection) {
-        String activeId = resolveGoalIdInVisibleGoals(learner.getActiveGoalId(), projection.visibleGoals(), false);
+        String activeId = activeGoalIdForUnitCards(learner, projection);
         LearningGoal active = activeId == null ? null : projection.visibleGoals().get(activeId);
         return active != null && (isSrsGoal(active) || isExamGoal(active));
     }
@@ -12306,7 +12318,7 @@ public class LearnerService {
             boolean publishEvent) {
         FrontierGoal nextGoal = autopilotFrontierChoice(learner, activeGoalId, frontierAtomic,
                 sequentialAutopilotSearchAtomic, personalizationRequired, sequentialAutopilotAnchorGoalId, projection,
-                nextId -> dueDeclaredUnitCards(learner, projection, nextId));
+                nextId -> hasDueUnitCards(learner, projection, nextId));
         if (nextGoal == null) {
             return activeGoalId;
         }
@@ -12358,7 +12370,8 @@ public class LearnerService {
         }
 
         // An active exam or deck owns the chat. Let newly released unit cards be offered at this boundary first.
-        if (projection != null && !projection.declaredUnits().units().isEmpty()) {
+        if (projection != null && (!projection.declaredUnits().units().isEmpty()
+                || !projection.compositionViewIds().isEmpty())) {
             LearningGoal next = projection.visibleGoals().get(nextGoal.id());
             if ((isSrsGoal(next) || isExamGoal(next)) && dueUnitCards.test(nextGoal.id())) return null;
         }
@@ -12366,17 +12379,17 @@ public class LearnerService {
     }
 
     /** The Cockpit's card gate: the learner's stored focus and active goal, which its read has just normalized. */
-    private boolean dueDeclaredUnitCards(Learner learner, GoalProjection projection, String nextId) {
+    private boolean hasDueUnitCards(Learner learner, GoalProjection projection, String nextId) {
         try {
-            return dueDeclaredUnitCards(unitCardBox(learner, projection, null, ordinaryGoalMastery(learner),
+            return hasDueUnitCards(unitCardBox(learner, projection, null, ordinaryGoalMastery(learner),
                     unitEntryPlanningCredits(learner, projection)), nextId);
         } catch (SrsStateUnavailableException unavailable) {
             return false;
         }
     }
 
-    private boolean dueDeclaredUnitCards(UnitCardBox box, String nextId) {
-        return box != null && box.context().section().declaration() != null
+    private boolean hasDueUnitCards(UnitCardBox box, String nextId) {
+        return box != null
                 && box.context().section().landscapeId().equals(landscapeService.getLandscapeIdForGoal(nextId))
                 && box.tallies().values().stream().anyMatch(tally -> tally.dueCards() > 0);
     }
@@ -12401,7 +12414,7 @@ public class LearnerService {
         try {
             FrontierGoal choice = autopilotFrontierChoice(learner, activeGoalId, frontierAtomic,
                     sequentialAutopilotSearchAtomic, personalizationRequired, sequentialAutopilotAnchorGoalId, projection,
-                    nextId -> dueDeclaredUnitCards(coachChoiceCardBox(learner, projection, request), nextId));
+                    nextId -> hasDueUnitCards(coachChoiceCardBox(learner, projection, request), nextId));
             return choice == null ? null : choice.id();
         } catch (RuntimeException failure) {
             LOGGER.warn("AutoPilot choice of the coach read skipped: its supplementary data is unavailable ({}).",

@@ -13,6 +13,7 @@ import { deriveLearnerUnitMapPreview } from '../src/utils/learnerNavigation/lear
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 import { buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
   placeUnitLearningResources, unitResourcePlacements } from '../src/components/learningUnitMap/unitLearningMaterialActions'
+import { isUnitMaterialSource } from '../src/utils/unitLearningMaterial'
 import { selectPracticeCards } from '../src/utils/flashcardPractice'
 import { getSrsFilterTagsForGoal } from '../src/utils/srsTags'
 import { getLearningScopeRelations } from '../src/components/learningUnitMap/scopeRelations'
@@ -355,12 +356,17 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     return { lang, deck }
   })
 
+  // Snapshot the shared cart inputs before adding the earlier courses and their views.
+  const cartFiles = Object.fromEntries(Object.entries(files).filter(([path]) => !path.endsWith('/motion-measurement.json')))
+
   // The actual learner map attaches both the opening and the local practice action to the board.
   function checkResources(viewId: string, reading: ReturnType<typeof earlyMap>, start: string, section: string, required: string[]) {
     const { map, trail, navigationGoals, visibleGoalIds } = reading
     const board = trail.get(start)!.at(-1)!
     assert(mapDeckGoalIds(map, visibleGoalIds, navigationGoals).includes(cards.id), viewId)
-    const matches = repositoryUnitMaterials().filter(m => m.unit.viewIds.includes(viewId) && m.unit.compositionNodeId === section)
+    const matches = repositoryUnitMaterials().filter(m => isUnitMaterialSource(m, {
+      landscapeId: physics.landscapeId, extendedData: { compositionViewId: viewId, compositionNodeId: section },
+    }))
     assert.equal(matches.length, 1, viewId)
     const material = matches[0]
     assert.equal(material.unit.orientationGoalId, start)
@@ -569,6 +575,127 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
   }
   checkReceipt(root, catalog, graph, math.landscapeId, evidence + '/applications/axes_st',
     [axesExam.id, functionValues], axesFiles, mathOffers, write)
+
+  // Keep the experiment, the two predictions and the feedback together on the learner's map.
+  // The comparison of average and instantaneous velocity follows in a distinct section.
+  for (const land of ['bb', 'st']) {
+    const preparation = land === 'bb'
+    const upperOffers: Record<string, string> = {}
+    const upperFiles: Record<string, string> = { ...cartFiles, [tangentPractice]: stFiles[tangentPractice],
+      [uniformSource]: stFiles[uniformSource] }
+    if (!preparation) {
+      const file = tangentExam.examData!.sourceArtifactPath!
+      upperFiles[file] = sha(readFileSync(resolve(root, file), 'utf8'))
+    }
+    const views = ['gk', 'lk'].map(level => {
+      const key = 'de-' + land + '-sekii-' + level
+      const text = readFileSync(resolve(root, gym + '/composition-views/physik/' + key + '.view.json'), 'utf8')
+      upperOffers[key] = sha(text)
+      const view: CompositionView = JSON.parse(text)
+      assert.equal(view.viewId, 'de-' + land + '-gym-sekii-physics-' + level)
+      assert.equal(view.scope.stage, 'SekII')
+      assert.equal(view.scope.courseProfile, level.toUpperCase())
+      assert.equal(view.scope.jurisdiction, 'DE-' + land.toUpperCase())
+      return view
+    })
+    const upper = checkViewLearningUnits(views, new Map([[physics.landscapeId, physics]]), graph)
+    assert.deepEqual(upper.report.filter(f => f.level === 1), [])
+    assert.equal(upper.configurations.length, 3)
+    for (const { viewIds, projection } of upper.configurations) {
+      const label = viewIds.join('+')
+      const core = [cart, measure, task, uniform, uniformExam, area, areaExam].map(g => g.id)
+      const speed = [tangent.id, preparation ? accel.id : tangentExam.id]
+      const unit = projection.units.find(u => u.id === 'physics-motion-cart')!
+      assert.deepEqual(unit.ownGoalIds.toSorted(), core.toSorted(), label)
+      assert.deepEqual(unit.preparationGoalIds, [])
+      const follow = projection.units.find(u => u.id === 'physics-motion-speed')!
+      assert.deepEqual(follow.after, [unit.id], label)
+      assert.deepEqual(follow.preparationGoalIds, preparation ? [tangent.id] : [])
+      assert.deepEqual(follow.ownGoalIds.toSorted(), preparation ? [accel.id] : speed.toSorted())
+      const regularIds = new Set(projection.units.flatMap(u => u.ownGoalIds.filter(id => !u.preparationGoalIds.includes(id))))
+      assert.equal(regularIds.has(tangent.id), !preparation)
+      assert.equal(regularIds.has(tangentExam.id), !preparation)
+      // GK and LK share this entire section. Render it with the merged target set
+      // and the merged identity that the backend sends for a joint course selection.
+      const first = views.find(v => v.viewId === viewIds[0])!
+      const view = viewIds.length === 1 ? first : { ...first, viewId: 'merged:' + label }
+      if (viewIds.length > 1) {
+        const sections = (nodes: CompositionViewNode[]): CompositionViewNode[] => nodes.flatMap(node =>
+          node.kind !== 'structure' ? [] : node.id === 'physics-motion-and-acceleration' ? [node] : sections(node.children))
+        const coreSection = sections(first.rootNodes)
+        assert.equal(coreSection.length, 1)
+        for (const profile of views) assert.deepEqual(sections(profile.rootNodes), coreSection)
+      }
+      // A task relocation clears targetOrder. The learner projection still lists every regular seed.
+      const targets = projection.targetOrder ?? [...regularIds, ...projection.goalIdsOutsideUnits]
+      const reading = earlyMap(catalog, graph, [view], targets)
+      const { regular, trail, visibleGoalIds } = reading
+      const order = [...trail.keys()]
+      for (const exam of [task, uniformExam, areaExam, ...(preparation ? [] : [tangentExam])]) {
+        assert.equal(reading.map.entries[exam.id].kind, 'assessment', label + ': ' + exam.id)
+      }
+      const positions = acquisitionPositions(view, graph, reading.seeds)
+      const route = [...core, ...speed]
+      for (const [i, id] of route.entries()) {
+        if (id !== tangent.id || !preparation) regular(id)
+        const section = i < core.length ? unit : follow
+        assert(trail.get(id)?.some(p => p.endsWith(':' + section.id)), label + ': ' + id)
+        if (i) assert(positions.get(route[i - 1])! < positions.get(id)!, label + ': order ' + id)
+        if (i < core.length && i) assert(order.indexOf(core[i - 1]) < order.indexOf(id), label + ': cart ' + id)
+      }
+      // The tree stores a preparation after the regular entries. Check the directed
+      // edges of the rendered board, including its first actual consumer.
+      const edges = order.flatMap(id => getLearningScopeRelations(reading.map, id))
+      for (const [from, to] of [[uniform.id, tangent.id], [tangent.id, speed[1]]]) {
+        const links = edges.filter(edge => edge.provenance.some(f => f.requiredGoalId === from
+          && f.dependentGoalId === to && !f.inherited && !f.unresolved))
+        assert.equal(links.length, 1, label + ': ' + from + ' → ' + to)
+        assert(!links[0].backward)
+        if (from === tangent.id) assert.deepEqual([links[0].source, links[0].target], speed)
+      }
+      assert.equal(visibleGoalIds.has(tangentExam.id), !preparation)
+      checkResources(view.viewId, reading, cart.id, unit.id, [measure.id, uniform.id, area.id])
+    }
+    const partners = ['gk', 'lk'].map(level => {
+      const file = gym + '/composition-views/mathematik/de-' + land + '-sekii-' + level + '.view.json'
+      const text = readFileSync(resolve(root, file), 'utf8')
+      upperFiles[file] = sha(text)
+      return JSON.parse(text) as CompositionView
+    })
+    const both = checkViewLearningUnits([...partners, ...views], new Map([physics, math].map(c => [c.landscapeId, c])), graph)
+    assert.deepEqual(both.report.filter(f => f.level === 1), [])
+    const targets = (view: CompositionView) => both.configurations.find(c =>
+      c.viewIds.length === 1 && c.viewIds[0] === view.viewId)!.projection.targetOrder!
+    const mapping = '2bb4bb91-7929-483a-b735-44275f6b5cdc'
+    const introduction = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
+    const concept = '09f47964-2cd0-410e-93ee-9632b582fc91'
+    for (const m of partners) for (const p of views) {
+      const { regular, trail, map } = earlyMap(catalog, graph, [m, p], [...targets(m), ...targets(p)])
+      for (const id of [axes, introduction, concept, functionValues, measure.id, accel.id]) regular(id)
+      const edges = [...trail.keys()].flatMap(id => getLearningScopeRelations(map, id))
+      const context = m.viewId + '/' + p.viewId
+      for (const [from, to] of [[axes, diagram.id], [axes, find('13b338eb').id],
+        [mapping, concept], [introduction, concept], [concept, functionValues], [functionValues, accel.id]]) {
+        const links = edges.filter(edge => edge.provenance.some(f => f.requiredGoalId === from
+          && f.dependentGoalId === to && !f.inherited && !f.unresolved))
+        assert.equal(links.length, 1, context + ': ' + from + ' → ' + to)
+        assert(!links[0].backward, context)
+      }
+      const year = preparation ? 'math-acquisition-seki-j7' : 'math-acquisition-seki-j5-6'
+      const model = preparation ? 'math-layout-sekii-e' : 'math-acquisition-seki-j7-8'
+      assert(trail.get(axes)?.some(section => section.endsWith(':' + year)), context + ': ' + trail.get(axes))
+      assert(trail.get(functionValues)?.some(section => section.endsWith(':' + model)), context + ': ' + trail.get(functionValues))
+    }
+    const upperFolder = evidence + '/math-physics-learning-flow-20261214-upper-motion-v1'
+    for (const file of ['assessment.md', 'sources.md', 'chat-' + land + '.json', 'review-' + land + '.json']) {
+      const path = upperFolder + '/' + file
+      upperFiles[path] = sha(readFileSync(resolve(root, path), 'utf8'))
+    }
+    checkReceipt(root, catalog, graph, physics.landscapeId, evidence + '/applications/upper_' + land,
+      [cart.id, task.id, uniformExam.id, areaExam.id, cards.id, accel.id, ...(preparation ? [] : [tangentExam.id])],
+      upperFiles, upperOffers, write, [tangentPractice.slice('curricula/'.length)])
+  }
+
   const shared = [find('8343c3eb').id, ...early, cards.id, cart.id, areaExam.id, accel.id, tangentExam.id]
   checkReceipt(root, catalog, graph, physics.landscapeId, evidence + '/applications/early_motion',
     shared, files, offers, write)

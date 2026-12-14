@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.completion.PersonalCurriculumLearningScope;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
@@ -245,8 +246,183 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
     @MethodSource("cartCourses")
     void finishCartUnitAndContinueInChat(Walk walk, boolean autoPilot) throws Exception {
         prepareMotionWalk(walk, autoPilot);
-        finishMotionSection(walk, autoPilot, false);
+        finishMotionSection(walk, autoPilot, false, MEASUREMENT_OPENING.equals(walk.opening()));
         continueAfterCart(walk, autoPilot);
+    }
+
+    private static final String TANGENT = "bf8517a9-142b-5789-826a-767f3b277998";
+    private static final String TANGENT_EXAM = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de";
+    private static final String TANGENT_CARD = "physics_e1_secant_tangent";
+    private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
+
+    static Stream<Arguments> upperMotionCourses() {
+        return Stream.of("ST", "BB").flatMap(land -> Stream.of("GK", "LK", "GK+LK").map(course -> {
+            String view = "physik/de-" + land.toLowerCase(java.util.Locale.ROOT) + "-sekii-"
+                    + ("LK".equals(course) ? "lk" : "gk") + ".view.json";
+            return new Walk(land + " " + course, PHYSICS, "DE-" + land, "SekII", course, view,
+                    "physics-motion-cart", CART_OPENING);
+        })).flatMap(walk -> Stream.of(Arguments.of(walk, true), Arguments.of(walk, false)));
+    }
+
+    /** The same seven steps lead to a preparation in Brandenburg and an assessed goal in Saxony-Anhalt. */
+    @ParameterizedTest(name = "{0}, AutoPilot {1}")
+    @MethodSource("upperMotionCourses")
+    void finishUpperCartAndFollowTangent(Walk walk, boolean autoPilot) throws Exception {
+        boolean preparation = "DE-BB".equals(walk.jurisdiction());
+        Walk unit = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
+                "physics-motion-and-acceleration", null);
+        Walk speed = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
+                "physics-motion-speed", null);
+        assertThat(chain(walk)).endsWith(unit.node(), walk.node());
+        assertThat(chain(speed)).endsWith(unit.node(), speed.node());
+        createLearner(walk, autoPilot);
+        // Include the mathematics for acceleration up front. The learner earns the preparation in chat.
+        creditExternalPrerequisites(unit, Set.of(TANGENT));
+        newChat();
+        assertThat(placedUnder(speed)).containsExactlyInAnyOrderElementsOf(
+                preparation ? Set.of(ACCELERATION) : Set.of(TANGENT, TANGENT_EXAM));
+        assertThat(placedUnder(speed, true)).contains(TANGENT);
+        Object projection = projection();
+        Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
+        PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
+        assertThat(visible).containsKeys(TANGENT, MECHANICS_DECK);
+        // A necessary preparation is in the learning basis. Its path to a course goal distinguishes it from a seed.
+        assertThat(scope.requiredByPaths().containsKey(TANGENT)).isEqualTo(preparation);
+        assertThat(scope.seedAtomicGoalIds().contains(TANGENT)).isEqualTo(!preparation);
+        if (preparation) assertThat(scope.requiredByPaths().get(TANGENT)).containsExactly(ACCELERATION, TANGENT);
+        assertThat(scope.learningAtomicGoalIds().contains(TANGENT_EXAM)).isEqualTo(!preparation);
+        var before = learnerService.getClientState(learnerId, MECHANICS_DECK);
+        assertThat(before.excludedCardIds()).doesNotContainAnyElementsOf(CART_CARDS);
+        assertThat(before.lockedCardIds()).containsAll(CART_CARDS);
+        finishMotionSection(walk, autoPilot, false, true);
+
+        assertThat(learnerService.getMastery(learnerId).getOrDefault(TANGENT, 0.0)).isZero();
+        assertThat(continueAfterCart(walk, autoPilot)).isEqualTo(TANGENT);
+        newChat();
+        JsonNode tangent = context();
+        assertTangentExercise(tangent);
+        motionTrace.add(Map.of("step", "continue", "goal", activeId(tangent), "preparation", preparation));
+        motionTrace.add(Map.of("step", "learning", "goal", activeId(tangent)));
+        String description = tangent.at("/activeGoal/description").asText();
+        if (preparation) {
+            assertThat(description).containsOnlyOnce("Diese Vorbereitung hilft dir")
+                    .contains("Gleichmäßig beschleunigte Bewegung und Beschleunigung");
+        } else {
+            assertThat(description).isNotBlank().doesNotContain("Diese Vorbereitung hilft dir");
+        }
+        var pending = learnerService.getClientState(learnerId, MECHANICS_DECK);
+        assertThat(pending.excludedCardIds().contains(TANGENT_CARD)).isEqualTo(preparation);
+        assertThat(pending.lockedCardIds()).contains(TANGENT_CARD);
+        complete(tangent);
+        newChat();
+        assertThat(learnerService.getMastery(learnerId).get(TANGENT)).isEqualTo(1.0);
+        var after = learnerService.getClientState(learnerId, MECHANICS_DECK);
+        assertThat(after.excludedCardIds().contains(TANGENT_CARD)).isEqualTo(preparation);
+        assertThat(after.lockedCardIds().contains(TANGENT_CARD)).isEqualTo(preparation);
+        if (preparation) {
+            JsonNode offer = context();
+            assertThat(frontierIds(offer)).doesNotContain(TANGENT_EXAM);
+            assertThat(offer.at("/cardStep/dueCards").asInt(0)).isZero();
+            String next = chooseGoal(offer, autoPilot);
+            assertThat(next).isEqualTo(ACCELERATION);
+            JsonNode accelerated = activate(offer, next);
+            assertThat(activeId(accelerated)).isEqualTo(ACCELERATION);
+            motionTrace.add(Map.of("step", "continue", "goal", activeId(accelerated)));
+            checkUpperTrace("bb");
+            return;
+        }
+
+        Set<String> reviewed = new LinkedHashSet<>();
+        // The next exam would hide the card step. Even with AutoPilot its activation waits for practice.
+        JsonNode boundary = context();
+        assertThat(activeId(boundary)).isBlank();
+        assertThat(autopilotChoice(boundary)).isNull();
+        assertThat(boundary.at("/cardStep/dueCards").asInt(-1)).isEqualTo(1);
+        assertThat(boundary.at("/cardStep/practiceAction").isObject()).isTrue();
+        JsonNode ready = practiseDueCards(boundary, reviewed, Set.of(TANGENT_CARD));
+        assertThat(reviewed).containsExactly(TANGENT_CARD);
+        checkCards(ready, reviewed, CART_CARDS.size());
+        motionTrace.add(Map.of("step", "cards", "checked", reviewed.stream().sorted().toList()));
+        newChat();
+        JsonNode offer = context();
+        String next = chooseGoal(offer, autoPilot);
+        assertThat(next).isEqualTo(TANGENT_EXAM);
+        JsonNode exam = activate(offer, next);
+        assertThat(exam.at("/activeGoal/examData/task").asText()).contains("Messwagen", "Tangente", "Tacho");
+        JsonNode retry = retryMotionAssessment(exam, TANGENT_EXAM);
+        passMotionAssessment(retry, TANGENT_EXAM, 6);
+        newChat();
+        assertThat(learnerService.getMastery(learnerId).get(TANGENT_EXAM)).isEqualTo(1.0);
+        JsonNode closed = context();
+        assertThat(closed.at("/progress/totalGoals").asInt(-1)).isEqualTo(9);
+        assertThat(closed.at("/progress/masteredGoals").asInt(-1)).isEqualTo(9);
+        assertThat(closed.at("/cardStep/dueCards").asInt(-1)).isZero();
+        assertThat(closed.at("/cardStep/boxCards").asInt(-1)).isZero();
+        assertThat(closed.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
+        String successor = continueAfterCart(unit, autoPilot);
+        assertThat(activeId(context())).isEqualTo(successor);
+        checkUpperTrace("st");
+    }
+
+    /** A signed import can complete the still-visible exam at the recipient's cursor. No Cockpit read follows. */
+    @Test
+    void importedPassAtActiveExamAllowsDueUnitPracticeInAutoPilotChat() throws Exception {
+        String exam = "092df3f3-a556-547b-a9cc-3c50e9bbedc2";
+        Walk cart = new Walk("ST GK", PHYSICS, "DE-ST", "SekII", "GK", "physik/de-st-sekii-gk.view.json",
+                "physics-motion-cart", CART_OPENING);
+        Walk unit = new Walk(cart.name(), PHYSICS, cart.jurisdiction(), cart.stage(), cart.course(), cart.viewFile(),
+                "physics-motion-and-acceleration", null);
+
+        // The source passed the cart exam and its cards in chat and just released the tangent card.
+        createLearner(cart, true);
+        creditExternalPrerequisites(unit, Set.of(TANGENT));
+        newChat();
+        finishMotionSection(cart, true, false, false);
+        assertThat(continueAfterCart(cart, true)).isEqualTo(TANGENT);
+        complete(context());
+        var archive = learnerService.exportLearner(learnerId);
+        assertThat(archive.data().mastery().get(exam).value()).isEqualTo(1.0);
+        assertThat(archive.data().plannedGoals()).singleElement().asString().endsWith(":structure:" + unit.node());
+
+        // The recipient is still taking that exam. Activate it through the real frontier before the import.
+        createLearner(cart, true);
+        creditExternalPrerequisites(unit, Set.of(TANGENT));
+        var recipient = learners.findById(learnerId).orElseThrow();
+        masteries.saveAllAndFlush(placedUnder(cart).stream().filter(id -> !exam.equals(id))
+                .map(id -> new Mastery(recipient, id, 1.0)).toList());
+        learnerService.setPlannedGoals(learnerId, Set.copyOf(archive.data().plannedGoals()));
+        newChat();
+        JsonNode taking = activate(context(), exam);
+        assertThat(taking.at("/activeGoal/examData/task").asText()).isNotBlank();
+        assertThat(taking.at("/cardStep/practiceAction").isObject()).isFalse();
+        learnerService.importLearner(learnerId, archive);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(exam);
+
+        // A read leaves the stored cursor untouched. The published practice must also be startable.
+        JsonNode boundary = context();
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(exam);
+        assertThat(activeId(boundary)).isBlank();
+        assertThat(frontierIds(boundary)).contains(TANGENT_EXAM);
+        assertThat(autopilotChoice(boundary)).isNull();
+        assertThat(boundary.at("/cardStep/dueCards").asInt(-1)).isEqualTo(1);
+        assertThat(boundary.at("/cardStep/practiceAction").isObject()).isTrue();
+        Set<String> reviewed = new LinkedHashSet<>();
+        JsonNode ready = practiseDueCards(boundary, reviewed, Set.of(TANGENT_CARD));
+        assertThat(reviewed).containsExactly(TANGENT_CARD);
+        assertThat(chooseGoal(ready, true)).isEqualTo(TANGENT_EXAM);
+    }
+
+    private void checkUpperTrace(String land) throws Exception {
+        Path trace = VIEWS.resolveSibling("quality/learning-units/math-physics-learning-flow-20261214-upper-motion-v1")
+                .resolve("chat-" + land + ".json");
+        assertThat(mapper.<JsonNode>valueToTree(motionTrace)).isEqualTo(mapper.readTree(trace.toFile()));
+    }
+
+    private static void assertTangentExercise(JsonNode active) {
+        assertThat(activeId(active)).isEqualTo(TANGENT);
+        JsonNode practice = active.at("/activeGoalContext/practiceExercise");
+        assertThat(practice.required("prompt").asText()).contains("Sekante", "Tangente", "H (2 | 3)");
+        assertThat(practice.required("evidenceCriteria").toString()).contains("Zeit-Geschwindigkeits-Diagramm");
     }
 
     private String continueAfterCart(Walk walk, boolean autoPilot) throws Exception {
@@ -287,22 +463,19 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         assertThat(chain(measurement)).endsWith("physics-st-unit-j6", "physics-st-j6-topic-dc91c82d464d", measurement.node());
         assertThat(chain(laws)).endsWith("physics-st-unit-j9", "physics-st-j9-topic-c3f9e8323c3a", laws.node());
         prepareMotionWalk(measurement, autoPilot);
-        finishMotionSection(measurement, autoPilot, false);
+        finishMotionSection(measurement, autoPilot, false, true);
         assertThat(learnerService.getMastery(learnerId).get(MECHANICS_DECK)).isZero();
         // Linear functions belong to the intervening years. The first experiment must work without them.
         assertThat(learnerService.getMastery(learnerId).getOrDefault("af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186", 0.0)).isZero();
         creditExternalPrerequisites(laws, placedUnder(measurement));
         newChat();
-        finishMotionSection(laws, autoPilot, true);
+        finishMotionSection(laws, autoPilot, true, true);
         assertThat(learnerService.getMastery(learnerId).get(MECHANICS_DECK)).isEqualTo(lower ? 1.0 : 0.0);
         String next = continueAfterCart(laws, autoPilot);
-        assertThat(next).as("Compare average and instantaneous speed after the model").isEqualTo("bf8517a9-142b-5789-826a-767f3b277998");
+        assertThat(next).as("Compare average and instantaneous speed after the model").isEqualTo(TANGENT);
         newChat();
         JsonNode continued = context();
-        assertThat(activeId(continued)).isEqualTo(next);
-        JsonNode practice = continued.at("/activeGoalContext/practiceExercise");
-        assertThat(practice.required("prompt").asText()).contains("Sekante", "Tangente", "H (2 | 3)");
-        assertThat(practice.required("evidenceCriteria").toString()).contains("Zeit-Geschwindigkeits-Diagramm");
+        assertTangentExercise(continued);
         String description = continued.at("/activeGoal/description").asText();
         if (lower) {
             assertThat(description).containsOnlyOnce("Diese Vorbereitung hilft dir")
@@ -326,7 +499,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         newChat();
     }
 
-    private void creditExternalPrerequisites(Walk walk, Set<String> previousSection) throws Exception {
+    private void creditExternalPrerequisites(Walk walk, Set<String> learnedInChat) throws Exception {
         Set<String> own = placedUnder(walk);
         var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         var deps = new com.skillpilot.backend.completion.CompletionProfileCompiler().normalizePrerequisites(graph);
@@ -338,12 +511,13 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         if (MEASUREMENT_OPENING.equals(walk.opening())) assertThat(prior).contains("ae67bcf1-f3ee-50d6-9a12-25a159dff659",
                 "80c232f1-8f72-5829-9dbe-5a610ccab3be", "25593605-5e13-55cc-9a05-8f3d737e15e9");
         var learner = learners.findById(learnerId).orElseThrow();
-        prior.removeAll(previousSection);
+        prior.removeAll(learnedInChat);
         prior.removeAll(learnerService.getMastery(learnerId).keySet());
         masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
     }
 
-    private void finishMotionSection(Walk walk, boolean autoPilot, boolean afterMeasurement) throws Exception {
+    private void finishMotionSection(Walk walk, boolean autoPilot, boolean afterMeasurement, boolean retryAssessments)
+            throws Exception {
         assertThat(descend(chain(walk))).as("enter %s in chat", walk).isTrue();
         Set<String> own = placedUnder(walk);
         boolean early = MEASUREMENT_OPENING.equals(walk.opening());
@@ -397,11 +571,8 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
                 assertThat(back.required("stateVersion")).isEqualTo(active.required("stateVersion"));
                 assertThat(back.at("/activeGoal/examData/task")).isEqualTo(active.at("/activeGoal/examData/task"));
                 motionTrace.add(Map.of("step", "resume", "goal", activeId(back)));
-                if (early || afterMeasurement) back = retryMotionAssessment(back, id);
-                JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
-                write(ClaudeV1Contract.TOOL_SET_MASTERY, back, Map.of("goalId", id, "earnedPoints", 10,
-                        "evaluationCapability", evaluation.required("evaluationCapability").asText()));
-                motionTrace.add(Map.of("step", "assessment", "goal", id, "acceptedPoints", 10));
+                if (retryAssessments) back = retryMotionAssessment(back, id);
+                passMotionAssessment(back, id, 10);
             }
         }
         JsonNode ready = practiseDueCards(context(), reviewed, cards);
@@ -420,15 +591,23 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         assertThat(end.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
     }
 
+    private void passMotionAssessment(JsonNode attempt, String id, int points) throws Exception {
+        JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
+        write(ClaudeV1Contract.TOOL_SET_MASTERY, attempt, Map.of("goalId", id, "earnedPoints", points,
+                "evaluationCapability", evaluation.required("evaluationCapability").asText()));
+        motionTrace.add(Map.of("step", "assessment", "goal", id, "acceptedPoints", points));
+    }
+
     private JsonNode retryMotionAssessment(JsonNode attempt, String id) throws Exception {
         JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
         assertThat(evaluation.required("instruction").asText()).contains("begründe jeden Abzug konkret", "fehlende Belege");
         assertThat(evaluation.required("solutionContent").asText()).isNotBlank();
         JsonNode scoring = evaluation.required("scoring");
-        assertThat(scoring.required("passingPoints").asInt()).isEqualTo(10);
-        assertThat(scoring.required("maxPoints").asInt()).isEqualTo(12);
+        boolean tangent = TANGENT_EXAM.equals(id);
+        assertThat(scoring.required("passingPoints").asInt()).isEqualTo(tangent ? 6 : 10);
+        assertThat(scoring.required("maxPoints").asInt()).isEqualTo(tangent ? 8 : 12);
         JsonNode steps = scoring.required("steps");
-        assertThat(steps.size()).isEqualTo(3);
+        assertThat(steps.size()).isEqualTo(tangent ? 2 : 3);
         for (JsonNode part : steps) {
             assertThat(part.required("points").asInt()).isEqualTo(4);
             assertThat(part.required("description").asText()).isNotBlank();
@@ -439,12 +618,15 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
             case "cd182a3c" -> "Steilheit";
             case "74cc92a7" -> "gerichtete Ortsänderung";
             case "092df3f3" -> "Endort";
+            case "235a6d5f" -> "Tangentensteigung";
             default -> throw new AssertionError(id);
         };
-        assertThat(steps.get(2).required("description").asText()).contains(missing);
-        motionTrace.add(Map.of("step", "feedback", "goal", id, "missingCriterion", steps.get(2).required("id").asText()));
+        JsonNode last = steps.get(steps.size() - 1);
+        assertThat(last.required("description").asText()).contains(missing);
+        motionTrace.add(Map.of("step", "feedback", "goal", id, "missingCriterion", last.required("id").asText()));
         // One missing performance and the nearest half point below the pass mark must both leave the task open.
-        for (double points : new double[] { 8, 9.5 }) {
+        List<Number> rejected = tangent ? List.of(4, 5.5) : List.of(8, 9.5);
+        for (Number points : rejected) {
             var failure = callTool(ClaudeV1Contract.TOOL_SET_MASTERY, Map.of("goalId", id, "earnedPoints", points,
                     "evaluationCapability", evaluation.required("evaluationCapability").asText(),
                     "expectedStateVersion", attempt.required("stateVersion").asLong(),
@@ -458,7 +640,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         assertThat(activeId(retry)).isEqualTo(id);
         assertThat(retry.required("stateVersion")).isEqualTo(attempt.required("stateVersion"));
         assertThat(retry.at("/activeGoal/examData/task")).isEqualTo(attempt.at("/activeGoal/examData/task"));
-        motionTrace.add(Map.of("step", "openAttempt", "goal", activeId(retry), "rejectedPoints", List.of(8, 9.5)));
+        motionTrace.add(Map.of("step", "openAttempt", "goal", activeId(retry), "rejectedPoints", rejected));
         return retry;
     }
 

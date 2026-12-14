@@ -135,6 +135,23 @@ function motionPreparationPlaces(view: CompositionView, goals: string[]) {
   return result
 }
 
+// A new Land can reuse an opening without changing its content in existing courses.
+// Keep the full goal, including the actual course membership and any national rule.
+function localGoal<T extends object>(row: T, jurisdiction: string): T {
+  if (jurisdiction === 'DE') return row
+  function localRule(rule: unknown) {
+    if (!rule || typeof rule !== 'object' || !('jurisdiction' in rule) || !Array.isArray(rule.jurisdiction)) return rule
+    return { ...rule, jurisdiction: rule.jurisdiction.filter(id => id === jurisdiction || !/^DE-[A-Z]{2}$/u.test(id)) }
+  }
+  const extended = 'extendedData' in row ? row.extendedData : null
+  return { ...row,
+    ...('applicability' in row && { applicability: localRule(row.applicability) }),
+    ...(extended && typeof extended === 'object' && 'applicabilityOverrides' in extended && {
+      extendedData: { ...extended, applicabilityOverrides: localRule(extended.applicabilityOverrides) },
+    }),
+  }
+}
+
 /**
  * S1.06 is the first real comparison. Derive roles and placements from the learner's tree
  * (including merged courses, stored course differences and the catalog fallback).
@@ -184,6 +201,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   })
   const candidates = motionTasks(root, inputs, catalog)
   const opening = fullId(catalog, 'd848a3f7')
+  const acceleration = fullId(catalog, 'e4b38061')
   const earlyOpening = fullId(catalog, '156708d0')
   const measurement = fullId(catalog, 'ce431132')
   const cartId = fullId(catalog, 'ee7d5f3d')
@@ -198,6 +216,10 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   if (cartParts.length !== 1) throw new Error('Missing or ambiguous E.1 cart part')
   plan.projections.push({ key: stLower, jurisdiction: 'DE-ST',
     requiredGoalIds: ['ce431132', '971beafa', '1e459a1b', 'bf8517a9'].map(id => fullId(catalog, id)) })
+  for (const land of upperLands) {
+    for (const key of upperKeys(land)) plan.projections.push({ key, jurisdiction: 'DE-' + land.toUpperCase(),
+      requiredGoalIds: ['ce431132', '971beafa', '1e459a1b', 'bf8517a9'].map(id => fullId(catalog, id)) })
+  }
   const projections: ProjectionInput[] = []
   for (const { label: key, viewIds, projection } of check.configurations) {
     const catalogOnly = check.catalogs.some(c => c.label === key)
@@ -218,11 +240,15 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const requiredGoalIds = plan.goalIds.filter(id => regular.has(id) || preparation.has(id))
     if (!requiredGoalIds.length) continue
     const expected = { key, jurisdiction, requiredGoalIds: [...requiredGoalIds] }
-    if (key !== stLower) plan.projections.push(expected)
+    if (!reviewedKeys.has(key)) plan.projections.push(expected)
     const preparationIds = requiredGoalIds.filter(id => !regular.has(id))
     const mandatory = requiredGoalIds.filter(id => regular.has(id))
     const assessments = [...candidates.values()].filter(task => regular.has(task.id))
+      .map(row => localGoal(row, jurisdiction))
     const selected = new Set([...requiredGoalIds, ...assessments.map(t => t.id)])
+    // The upper-course review follows the transfer to acceleration. Bind its placement
+    // and prerequisites without adding it to this unit's required or assessed goals.
+    if (upperProfiles.has(key) && regular.has(acceleration)) selected.add(acceleration)
     if (regular.has(opening)) selected.add(opening)
     if (regular.has(earlyOpening)) selected.add(earlyOpening)
     const deckOffered = regular.has(bindings[0].id)
@@ -245,7 +271,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       for (const dependency of graph.reach(goal)) keys.add(dependency)
     }
     const goals = [...keys].sort().map(key => {
-      const row = graph.goal(key)
+      const row = localGoal(graph.goal(key), jurisdiction)
       return { ...row, requires: row.requires ?? [], landscapeId: graph.landscapeId(key) }
     })
     // SrsCardScope reserves the geometric tangent for the full extension.
@@ -255,6 +281,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const localMaterials = materials.filter(m => m.unit.landscapeId === landscapeId
       && placements.some(u => u.id === m.unit.compositionNodeId)
       && m.unit.viewIds.some(id => viewIds.includes(id)))
+      .map(m => ({ ...m, unit: { ...m.unit, viewIds: m.unit.viewIds.filter(id => viewIds.includes(id)) } }))
     // The Coach uses a shared exercise only when the local material has none for this goal.
     const practice = shared.filter(ex => ex.landscapeId === landscapeId && requiredGoalIds.includes(ex.goalId)
       && !localMaterials.some(m => m.exercises?.some(e => e.goalId === ex.goalId)))
@@ -292,6 +319,13 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
 // Independent of discovery. A missing view or dropped requirement must stay visible as a gap.
 // All other observed configurations are provisional until checked against their own curriculum.
 const stLower = 'de-st-gym-seki-physics:absent+basis+maximum'
+const upperLands = ['bb', 'st']
+function upperKeys(land: string) {
+  const view = 'de-' + land + '-gym-sekii-physics-'
+  return [view + 'gk', view + 'lk', view + 'gk+' + view + 'lk'].map(ids => ids + ':absent+basis+maximum')
+}
+const upperProfiles = new Set(upperLands.flatMap(upperKeys))
+const reviewedKeys = new Set([stLower, ...upperProfiles])
 const evidence = gym + '/quality/learning-units'
 const stMotion = evidence + '/math-physics-learning-flow-20261214-st-motion-v1'
 
@@ -303,44 +337,108 @@ type MotionReview = Pick<ReviewRow, 'landscapeId' | 'id' | 'projectionKeys' | 'i
   })[]
 }
 
-// Only the mathematical learning places used in the review, in their relative order.
-// Moving the axes from years 5/6 to 7/8 is late even if both years share one Sek I board.
-function motionMathPlaces(view: CompositionView) {
-  const anchors = new Set(['80c232f1', 'f3167cab', '71cec9fb', '09f47964', 'c65ecabf', 'af3d6bff'])
+// Follow the prerequisite closure in both subjects. Physics-only learners use the
+// preparations in the physics view. A regular mathematics target can take precedence
+// when both subjects are selected. Keep the order and location of just these goals.
+function motionMathPlaces(view: CompositionView, goals: Set<string>, later: string[] = []) {
   const places: object[] = []
-  function visit(nodes: CompositionViewNode[], ancestry: string[]) {
+  function visit(nodes: CompositionViewNode[], ancestry: string[], after: object[],
+    order: { unit: string; after: string }[] = []) {
     for (const node of nodes) {
-      if (node.kind === 'structure') visit(node.children, [...ancestry, node.id])
-      if (node.kind === 'goalEntry' && anchors.has(node.goalId.slice(0, 8))) places.push({ ancestry, node })
+      if (node.kind === 'structure') {
+        const edges = order.filter(pair => pair.unit === node.id || pair.after === node.id)
+        visit(node.children, [...ancestry, node.id], [...after, ...edges], node.childOrder?.after)
+      } else if ((node.kind === 'goalEntry' || node.kind === 'canonicalSubtree') && (goals.has(node.goalId) || later.includes(node.goalId.slice(0, 8)))) {
+        places.push({ ancestry, after, node })
+      }
     }
   }
-  visit(view.rootNodes, [])
-  return { viewId: view.viewId, places }
+  visit(view.rootNodes, [], [])
+  return { viewId: view.viewId, scope: view.scope, places }
 }
 
 /** The review pins the observed input revision, the independent finding and its sources.
  * The two Coach runs replay the same trace in the backend test. Read the actual steps here. */
-export function motionReviews(root: string, inputs: VerificationInputReader): Review[] {
+function lowerReviews(root: string, inputs: VerificationInputReader, unit: UnitInput): Review[] {
+  const profile = unit.projections.find(p => p.key === stLower)
+  if (!profile) return []
   const reference = stMotion + '/review-seki.json'
   const trace = stMotion + '/chat-seki.json'
   const files = [reference, evidence + '/applications/motion_st.md', evidence + '/applications/axes_st.md', trace,
-    gym + '/composition-views/mathematik/de-st-seki.view.json']
+    ...['mathematik', 'physik'].map(subject => gym + '/composition-views/' + subject + '/de-st-seki.view.json')]
   if (!files.every(file => inputs.exists(resolve(root, file)))) return []
-  const [report, motion, axes, chat, math] = files.map(file => inputs.readText(resolve(root, file)))
+  const [report, motion, axes, chat, math, physics] = files.map(file => inputs.readText(resolve(root, file)))
   const { findings, landscapeId, id, projectionKeys, inputRevision, author } = JSON.parse(report) as MotionReview
   if (id !== 'S1.06' || !isDeepStrictEqual(projectionKeys, [stLower]) || findings.length !== 4) return []
+  const goals = new Set(profile.goals.filter(g => g.landscapeId !== landscapeId).map(g => g.id))
+  // The earlier review also follows the later use of functions for acceleration.
+  const view: CompositionView = JSON.parse(math)
   const runs = findings.find(f => f.criterion === 'chat')?.chatRuns
   if (runs?.length !== 2 || !runs.every(run => run.automated === true)) return []
   const steps = (JSON.parse(chat) as { step: string }[]).map(event => event.step)
   return findings.map(({ revision, chatRuns, ...finding }) => {
     const row = { ...finding, landscapeId, id, projectionKeys, inputRevision, author, motionRevision: digest(motion),
-      ...(finding.criterion === 'path' && { axesRevision: digest(axes), mathPlaces: motionMathPlaces(JSON.parse(math)) }),
+      ...(finding.criterion === 'path' && { axesRevision: digest(axes), mathPlaces: [
+        motionMathPlaces(view, goals, ['71cec9fb', '09f47964', 'c65ecabf']), motionMathPlaces(JSON.parse(physics), goals),
+      ] }),
       ...(finding.criterion === 'chat' && {
         traceRevision: digest(chat),
         chatRuns: chatRuns?.map(run => ({ ...run, steps: run.trace === trace ? steps : [] })) ?? [],
       }) }
     return { reference, revision, row }
   })
+}
+
+const upperMotion = evidence + '/math-physics-learning-flow-20261214-upper-motion-v1'
+
+type UpperReview = Pick<MotionReview, 'landscapeId' | 'id' | 'author'> & {
+  findings: Omit<MotionReview['findings'][number], 'revision'>[]
+  profiles: { key: string; inputRevision: string; revisions: Record<ReviewRow['criterion'], string> }[]
+}
+
+// GK, LK and the combined course each have their own input revision and four independently
+// checked findings. They can share wording and a trace only when every run reproduces it.
+function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitInput, land: string): Review[] {
+  const reference = upperMotion + '/review-' + land + '.json'
+  const trace = upperMotion + '/chat-' + land + '.json'
+  const files = [reference, evidence + '/applications/upper_' + land + '.md', trace,
+    upperMotion + '/assessment.md', upperMotion + '/sources.md']
+  if (!files.every(file => inputs.exists(resolve(root, file)))) return []
+  const [report, motion, chat, assessment, sources] = files.map(file => inputs.readText(resolve(root, file)))
+  const { findings, landscapeId, id, profiles, author } = JSON.parse(report) as UpperReview
+  const keys = upperKeys(land)
+  if (id !== 'S1.06' || findings.length !== 4 || !isDeepStrictEqual(profiles.map(p => p.key), keys)) return []
+  const runs = findings.find(f => f.criterion === 'chat')?.chatRuns
+  if (runs?.length !== 2 || !runs.every(run => run.automated === true && run.trace === trace)) return []
+  const steps = (JSON.parse(chat) as { step: string }[]).map(event => event.step)
+  // Either mathematics course can be selected alongside this Physics profile.
+  const views = ['gk', 'lk'].flatMap(level => ['mathematik', 'physik'].map(subject => {
+    const file = resolve(root, gym, 'composition-views', subject, 'de-' + land + '-sekii-' + level + '.view.json')
+    const view: CompositionView | null = inputs.exists(file) ? JSON.parse(inputs.readText(file)) : null
+    return { level, subject, view }
+  }))
+  return profiles.flatMap(({ key, inputRevision, revisions }) => {
+    const profile = unit.projections.find(p => p.key === key)
+    if (!profile) return []
+    const goals = new Set(profile.goals.filter(g => g.landscapeId !== landscapeId).map(g => g.id))
+    const places = views.filter(v => v.subject === 'mathematik' || key.includes('physics-' + v.level))
+      .map(v => v.view && motionMathPlaces(v.view, goals))
+    if (places.some(item => !item)) return []
+    return findings.map(({ chatRuns, ...finding }) => {
+      const row = { ...finding, landscapeId, id, projectionKeys: [key], inputRevision, author,
+        motionRevision: digest(motion),
+        ...(finding.criterion === 'path' && { sourcesRevision: digest(sources), mathPlaces: places }),
+        ...(finding.criterion === 'assessment' && { assessmentRevision: digest(assessment) }),
+        ...(finding.criterion === 'chat' && {
+          traceRevision: digest(chat), chatRuns: chatRuns?.map(run => ({ ...run, steps })) ?? [],
+        }) }
+      return { reference, revision: revisions[finding.criterion], row }
+    })
+  })
+}
+
+export function motionReviews(root: string, unit: UnitInput, inputs: VerificationInputReader): Review[] {
+  return [...lowerReviews(root, inputs, unit), ...upperLands.flatMap(land => upperReviews(root, inputs, unit, land))]
 }
 
 export function learningFlowInput(root: string, inputs: VerificationInputReader, subject: Subject,
@@ -350,7 +448,7 @@ export function learningFlowInput(root: string, inputs: VerificationInputReader,
     units.find(unit => unit.id === 'S1.06')!)] : []
   // Still missing the canonical cuts and an independently enumerated set of Abitur routes.
   return { landscapeId: catalog.landscapeId, m7, expected: { unitsComplete: false, pathsComplete: false, units, paths: [] },
-    actual: { units: actual, paths: [] }, reviews: subject === 'physik' ? motionReviews(root, inputs) : [] }
+    actual: { units: actual, paths: [] }, reviews: subject === 'physik' ? motionReviews(root, actual[0], inputs) : [] }
 }
 
 export function learningFlowStatus(...args: Parameters<typeof learningFlowInput>) {
