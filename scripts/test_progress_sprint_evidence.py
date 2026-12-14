@@ -5,14 +5,14 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 
-from progress_sprint_evidence import (CATALOG, GYM, REVIEWED_APPLICATIONS, ROUTES, UNITS,
+from progress_sprint_evidence import (CATALOG, GYM, REVIEWS, ROUTES, UNITS,
                                       application_cases, exam_digest, review_digest)
 
 
 class SprintEvidenceTest(TestCase):
     def test_routes_need_a_separate_review_of_the_actual_course_profiles(self):
         for _, name, subject, task_id, _, profiles in ROUTES:
-            with self.subTest(route=name), patch.dict(REVIEWED_APPLICATIONS):
+            with self.subTest(route=name):
                 def results():
                     return [ok for _, ok, _ in application_cases(
                         files.get, subject, task_id, route=name, profiles=profiles)]
@@ -49,10 +49,29 @@ class SprintEvidenceTest(TestCase):
                 digest = review_digest(exam_digest(goals[1]), receipt["review"], receipt)
                 entry = lesson.removeprefix("curricula/")
                 files[registry] = json.dumps({"materials": [entry]})
-                REVIEWED_APPLICATIONS[task_id] = digest
+                files[REVIEWS] = json.dumps({task_id: digest})
                 self.assertEqual(results(), [False, False])
-                REVIEWED_APPLICATIONS[name] = digest
+                files[REVIEWS] = json.dumps({name: digest})
                 self.assertEqual(results(), [True, True])
+                # One process reads successively both sides of a merge. The same
+                # positive review now binds a revised teaching input and receipt.
+                old = dict(files)
+                files[lesson] = b"updated lesson"
+                receipt["files"][lesson] = hashlib.sha256(files[lesson]).hexdigest()
+                files[base + ".actual.json"] = json.dumps(receipt)
+                self.assertEqual(results(), [False, False])
+                updated = review_digest(exam_digest(goals[1]), receipt["review"], receipt)
+                files[REVIEWS] = json.dumps({name: updated})
+                self.assertEqual(results(), [True, True])
+                with patch.dict(files, old, clear=True):
+                    self.assertEqual(results(), [True, True])
+                    del files[REVIEWS]
+                    self.assertEqual(results(), [False, False])
+                    files["scripts/progress_sprint_evidence.py"] = (
+                        f"raise RuntimeError()\nREVIEWED_APPLICATIONS = {{'{name}': '{digest}'}}".encode())
+                    self.assertEqual(results(), [True, True])
+                    files[REVIEWS] = b"{}"
+                    self.assertEqual(results(), [False, False])
                 with patch.dict(files, {CATALOG + "MATHEMATIK.de.json": json.dumps({"goals": goals})}):
                     self.assertEqual(results(), [False, False])
                 for count in (0, 2):
