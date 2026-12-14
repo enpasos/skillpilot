@@ -2191,7 +2191,7 @@ public class LearnerControllerIntegrationTest {
         return scopes;
     }
 
-    // 14 December. Measurement becomes a course target in SN and SL. A former
+    // 14 December. Measurement becomes a course target in SN, SL and ST. A former
     // preparation promoted to a target counts only once in the learning set.
     private void applyReviewedMeasurementChanges(JsonNode scopes) {
         List<String> measurement = List.of(
@@ -2204,17 +2204,19 @@ public class LearnerControllerIntegrationTest {
                 "d03f1cb6-c224-53db-ad91-76cc7827978d", "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
                 "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11", "1dd0266c-41b4-5481-b64b-7b718cfe799b",
                 "8a691345-3216-522c-a898-d65e8e94db28");
-        for (String land : List.of("DE-BY", "DE-SL", "DE-SN")) {
+        for (String land : List.of("DE-BY", "DE-SL", "DE-SN", "DE-ST")) {
             List<String> added = new ArrayList<>();
             List<String> promoted = new ArrayList<>();
-            List<String> removed = new ArrayList<>(waves);
+            // The Saxony-Anhalt measurement changes no other learning demand.
+            List<String> removed = new ArrayList<>();
+            if (!"DE-ST".equals(land)) removed.addAll(waves);
             if ("DE-BY".equals(land)) {
                 // Sound propagation and sound sources were only needed for waves here.
                 removed.addAll(List.of("3c82510a-1f12-4eaa-81c2-8599437a5b85", "c1006f55-0406-48cc-92d4-0d8345897cf4"));
             } else {
                 added.addAll(measurement);
                 promoted.add("ce431132-dfc4-42c2-aff6-bd72035190f8");
-                if ("DE-SN".equals(land)) {
+                if (Set.of("DE-SN", "DE-ST").contains(land)) {
                     added.addAll(List.of("d848a3f7-b4a8-51f4-8488-709ed645a82e", "74cc92a7-129c-5ba0-a4cc-96d89b68b458"));
                     promoted.add("971beafa-6ba5-4c82-ac8b-7ebf66eec3dd");
                 } else {
@@ -2593,7 +2595,7 @@ public class LearnerControllerIntegrationTest {
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-MV", "130", "130" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-SL", "160", "160" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "167", "167" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "141", "141" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "148", "148" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-TH", "142", "142" }
         };
         // The verified applicability-cache refresh exposes these already-authored

@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { KNOWN_JURISDICTIONS } from '../src/utils/jurisdictionMetadata'
 import { loadCanonicalCatalog } from './deriveKnowledgeContext'
-import { learningFlowInput } from './lib/learningFlowInventory'
+import { learningFlowInput, motionReviews } from './lib/learningFlowInventory'
 import { evaluateLearningFlowQuality, projectionRevision } from './lib/learningFlowQuality'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 
@@ -24,7 +24,7 @@ test('Proposed mergers do not erase either endpoint from the baseline', () => {
   assert(!evaluateLearningFlowQuality(input).eligible)
 })
 
-test('Motion is read in the actual learner projections. The missing end-to-end review prevents acceptance.', () => {
+test('Motion evidence applies only to the independently reviewed learner projection.', () => {
   const physics = all.find(c => c.subject === 'Physik')!
   const files = new Set<string>()
   const inputs = { ...liveVerificationInputs, readText(file: string) {
@@ -34,7 +34,8 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
   const input = learningFlowInput(root, inputs, 'physik', physics, all, true)
   const manifest = resolve(root, 'curricula/unit-learning-materials.json')
   assert(files.has(manifest))
-  for (const entry of JSON.parse(liveVerificationInputs.readText(manifest)).materials) {
+  const registry = JSON.parse(liveVerificationInputs.readText(manifest))
+  for (const entry of [...registry.materials, ...registry.goalExercises]) {
     assert(files.has(resolve(root, 'curricula', entry)), entry)
   }
   assert.equal(input.expected.units.length, 85)
@@ -60,9 +61,14 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
   const tangent = motion('bf8517a9')
   assert(he.requiredGoalIds.includes(tangent) && !he.preparationIds.includes(tangent))
   assert(by.preparationIds.includes(tangent))
-  assert(st.preparationIds.includes(measured))
+  const tangentExercise = (m: object) => 'goalId' in m && m.goalId === tangent
+  for (const p of profiles) {
+    // The exercise follows the role. It can teach a preparation without adding a card or exam.
+    assert.equal(p.materials.filter(tangentExercise).length, p.requiredGoalIds.includes(tangent) ? 1 : 0, p.key)
+  }
+  assert(!st.preparationIds.includes(measured))
   assert(!st.preparationIds.includes(motion('1e459a1b')))
-  assert(!st.assessments.some(row => row.id.startsWith('cd182a3c')))
+  assert(st.assessments.some(row => row.id.startsWith('cd182a3c')))
   assert(he.assessments.some(row => row.id.startsWith('cd182a3c')))
   assert(he.materials.length && he.cards.length)
   // Preserve the live role (also in merged courses) and never transfer a pass or
@@ -78,12 +84,13 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
   assert.deepEqual(offered(by), ['092df3f3', '74cc92a7', 'cd182a3c'])
   assert.deepEqual(offered(be), offered(by))
   assert.deepEqual(offered(sn), offered(by))
+  assert.deepEqual(offered(st), offered(by))
   assert.deepEqual(offered(sl), ['cd182a3c'])
   assert.deepEqual(sl.requiredGoalIds, [measured])
   assert.deepEqual(sl.preparationIds, [])
   assert.deepEqual(sl.cards.map(c => c.id), ['physics_e1_ts_diagram_reading'])
   assert.deepEqual(sl.blockers, [])
-  for (const p of [by, sn]) {
+  for (const p of [by, sn, st]) {
     assert.deepEqual(p.preparationIds, [tangent])
     const places = p.placements.filter(u => 'prepared' in u && (u.prepared as string[]).includes(tangent))
     assert.equal(places.length, 1)
@@ -96,7 +103,7 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
   assert(he.materials.some(m => 'part' in m && (m.part as { goalId: string }).goalId.startsWith('ee7d5f3d')))
   assert.equal(he.cards.length, 5)
   assert.equal(he.cards.filter(c => c.originGoalIds.includes(tangent)).length, 1)
-  for (const p of [by, be, sn]) {
+  for (const p of [by, be, sn, st]) {
     assert.deepEqual(p.cards.map(c => c.id).sort(), [
       'physics_e1_ts_diagram_reading', 'physics_e_cov_008', 'physics_motion_signed_area', 'physics_motion_velocity_triangle',
     ])
@@ -107,7 +114,7 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
     assert(p.materials.length > 0)
   }
   assert(!byUpper.blockers.includes('missing-practice-cards'))
-  for (const state of ['sn', 'sl']) {
+  for (const state of ['sn', 'sl', 'st']) {
     const course = `de-${state}-gym-physics-`
     for (const view of [course + 'gk', course + 'lk', course + 'gk+' + course + 'lk']) {
       const p = profile(view)
@@ -135,19 +142,24 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
       if (prefix === 'cd182a3c') assert.deepEqual(task.examData.coveredStrands, ['LI_BEWEGUNG'])
       const places = p.placements.filter(m => 'own' in m && (m.own as string[]).includes(task.id))
       assert.equal(places.length, 1, p.key)
-      if (p.jurisdiction === 'DE-SN' || p.jurisdiction === 'DE-SL') {
-        const saxony = p.jurisdiction === 'DE-SN'
+      if (['DE-SN', 'DE-SL', 'DE-ST'].includes(p.jurisdiction)) {
+        const state = p.jurisdiction.slice(3).toLowerCase()
         const upper = p.key.includes('-sekii-')
+        const early = prefix === 'cd182a3c'
         const place = places[0] as { id: string; ancestry: string[]; opening: string; own: string[] }
         if (upper || prefix === '235a6d5f') {
-          const expected = prefix === 'cd182a3c'
-            ? saxony ? 'physics-sn-q11-topic-ab144bb3aa87' : 'physics-sl-e-topic-c929bd3f033c'
-            : saxony ? 'physics-sn-unit-q11' : 'physics-sl-e-topic-a23348c3fbeb'
-          assert.equal(place.id, expected, p.key + ' ' + prefix)
+          const locations = {
+            sn: ['physics-sn-q11-topic-ab144bb3aa87', 'physics-sn-unit-q11'],
+            sl: ['physics-sl-e-topic-c929bd3f033c', 'physics-sl-e-topic-a23348c3fbeb'],
+            st: ['physics-acquisition-ea2d5085-4ec1-5e33-87e0-15edcad635bf', upper
+              ? 'physics-acquisition-262f807a-30d0-503e-986f-856cbd048e8e' : 'physics-st-j9-topic-c3f9e8323c3a'],
+          } as const
+          assert(state === 'sn' || state === 'sl' || state === 'st')
+          assert.equal(place.id, locations[state][early ? 0 : 1], p.key + ' ' + prefix)
+          if (state === 'st' && !upper) assert(place.ancestry.includes('physics-st-unit-j9'))
         } else {
-          const early = prefix === 'cd182a3c'
-          const grade = early ? saxony ? 'physics-sn-unit-j6' : 'physics-sl-unit-j7'
-            : saxony ? 'physics-sn-unit-j9' : 'physics-sl-unit-e'
+          const year = state === 'sl' ? (early ? 'j7' : 'e') : (early ? 'j6' : 'j9')
+          const grade = `physics-${state}-unit-${year}`
           assert(place.ancestry.includes(grade), p.key + ' ' + prefix)
           assert.equal(place.id, early ? 'physics-motion-measurement' : 'physics-motion-cart')
           assert(place.opening.startsWith(early ? '156708d0' : 'd848a3f7'))
@@ -192,7 +204,33 @@ test('Motion is read in the actual learner projections. The missing end-to-end r
   const report = evaluateLearningFlowQuality(input)
   assert(!report.eligible)
   assert(!report.units.some(u => u.accepted))
-  assert(!report.units.flatMap(u => u.projections).some(p => p.accepted))
+  const accepted = (result: typeof report) => result.units.flatMap(u => u.projections)
+    .filter(p => p.accepted).map(p => p.key)
+  assert.deepEqual(accepted(report), [st.key])
+  const without = unit.projections.filter(p => p !== st)
+  const replace = (courses: typeof profiles) => evaluateLearningFlowQuality({ ...input,
+    actual: { ...input.actual, units: [{ ...unit, projections: courses }] } })
+  // Losing the whole view still leaves the independently declared scope in the denominator.
+  const lost = replace(without)
+  assert(lost.units.find(u => u.id === unit.id)!.blockers.includes(st.key + ':inventory'))
+  assert.deepEqual(accepted(replace([...without, { ...st, materials: st.materials.filter(m => !tangentExercise(m)) }])), [])
+  assert.deepEqual(accepted(replace([...without, { ...st, preparationIds: [] }])), [])
+  for (const suffix of ['/motion_st.md', '/axes_st.md', '/chat-seki.json', '/review-seki.json']) {
+    const missing = motionReviews(root, { ...inputs,
+      exists: file => !file.endsWith(suffix) && inputs.exists(file) })
+    assert.deepEqual(missing, [], suffix)
+  }
+  for (const [fileName, from, to] of [
+    ['/chat-seki.json', 'displacement_3', 'displacement_1'],
+    ['/de-st-seki.view.json', '"id": "math-layout-seki-j5-6"', '"id": "later"'],
+    ['/review-seki.json', '"automated": true', '"automated": false'],
+  ]) {
+    const altered = motionReviews(root, { ...inputs, readText(file) {
+      const text = inputs.readText(file)
+      return file.endsWith(fileName) ? text.replace(from, to) : text
+    } })
+    assert.deepEqual(accepted(evaluateLearningFlowQuality({ ...input, reviews: altered })), [], fileName)
+  }
 })
 
 test('Only the movement strand can be added to the independently reviewed measurement', () => {

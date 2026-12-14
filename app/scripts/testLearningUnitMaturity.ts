@@ -188,6 +188,7 @@ assert.deepEqual(published.openUnitIds, [])
     assert(!matches(source, collision))
   }
   for (const [before, after] of [['review == null', 'review != null'], ['de-sl-gym-seki-physics', 'de-sn-gym-seki-physics'],
+    ['de-st-gym-seki-physics', 'de-st-gym-sekii-physics'], ['\n                        || views.contains("de-st-gym-seki-physics")', ''],
     ['math_complex_c11', 'math_complex_c10'], ['math_analysis_c16', 'math_analysis_c15'], ['"math_analysis_c16", ', ''], ['origins.isEmpty()', 'false']]) {
     const changed = Buffer.from(source.toString().replace(before, after))
     assert(!source.equals(changed), before)

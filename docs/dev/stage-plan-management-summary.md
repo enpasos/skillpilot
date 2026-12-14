@@ -8,6 +8,14 @@ Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [f
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
+## 14. Dezember 2026, 20:29 MEZ – Was zeigt der Tacho?
+
+Mit [#514](https://github.com/enpasos/skillpilot/pull/514) stehen beide Ergebnisse des vierten Sprints auf [main](https://github.com/enpasos/skillpilot/commit/cb58a66879ba48a7cdc546a0a5bf6cb165d76699). Der fünfte Sprint beginnt am selben Tag. In Sachsen-Anhalt messen Kinder in Klasse 6 eine Fahrt. In Klasse 9 prüfen sie, ob ein Wagen gleichförmig fährt. Wie kann der Tacho 2 m/s anzeigen, obwohl der Wagen im Mittel 3 m/s fährt?
+
+Die [Gegenprobe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-st-motion-v1/README.md) verbindet beide Fächer. Die Achsen müssen vor der Messung und die Funktionswerte vor der Beschleunigung kommen. Fehlt bei einer Abschlussaufgabe eine Kernleistung, bleiben höchstens 8 von 12 Punkten. Zum Bestehen braucht man 10.
+
+**Prüfstand.** Die unabhängige KI-Fachprüfung und die automatisierten Chatläufe mit und ohne AutoPilot belegen zusammen eine Kursvariante von S1.06, die Sek I in Sachsen-Anhalt. Die Erprobung mit Lernenden und die übrigen Kursvarianten bleiben offen. In der reinen Oberstufe prüfen wir als Nächstes, ob derselbe Einstieg mit und ohne eigene Tangentenprüfung trägt.
+
 ## 14. Dezember 2026, 16:52 MEZ – Was schafft der Grundkurs ohne Matrizen?
 
 Bisher fiel in 14 Grundkursansichten die ganze Abschlussaufgabe zu komplexen Zahlen weg, weil ein Teil nur zum Leistungskurs gehört. Jetzt prüfen wir in beiden Kursen dieselben [vier Leistungen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/complex_credit.md). Wer eine davon auslässt, erreicht höchstens 12 der nötigen 13 Punkte. Im Leistungskurs kommt der eigene Nachweis hinzu, welche Matrizen eine komplexe Multiplikation beschreiben.

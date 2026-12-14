@@ -69,6 +69,40 @@ class MathematicsStageViewsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.normalizer = Normalizer()
 
+    def test_saxony_anhalt_motion_has_its_mathematics_at_first_use(self):
+        n = self.normalizer
+        axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
+        opening = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
+        functions = '09f47964-2cd0-410e-93ee-9632b582fc91'
+        values = 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'
+
+        def preparations(nodes, path=()):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield from preparations(node['children'], path + (node['id'],))
+                elif node.get('acquisitionPlacement'):
+                    yield node['goalId'], path
+
+        for profile in ('seki', 'gk', 'lk'):
+            with self.subTest(profile=profile):
+                name = f'de-st-{profile}.view.json'
+                math = read(VIEW_DIR / name)
+                places = authored_places(math, n)
+                self.assertEqual(places[axes]['place'], ('SekI', 'J5_6'))
+                if profile != 'seki':
+                    for goal in (opening, functions, values):
+                        self.assertEqual(places[goal]['place'], ('SekI', 'J7_8'))
+                    continue
+                # A passive reference in year 7/8 cannot override a real Mathematics
+                # place in 11/12. The combined map prefers the goal's own subject.
+                self.assertTrue({opening, functions, values}.isdisjoint(places))
+                [path] = [p for goal, p in preparations(math['rootNodes']) if goal == opening]
+                self.assertIn('math-layout-seki-j7-8', path)
+                physics = read(VIEW_DIR.parent / 'physik' / name)
+                for atom in (functions, values):
+                    [path] = [p for goal, p in preparations(physics['rootNodes']) if goal == atom]
+                    self.assertIn('physics-st-unit-j9', path)
+
     def test_table_acquisition_precedes_the_regular_anchor_of_its_j6_task(self):
         n = self.normalizer
         table = 'f39c49c7-003b-471a-a33e-6cfea1d7b7b1'

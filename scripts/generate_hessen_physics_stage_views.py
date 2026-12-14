@@ -13,6 +13,7 @@ import argparse
 import copy
 import hashlib
 import json
+from dataclasses import dataclass
 from functools import cache, wraps
 from pathlib import Path
 from generate_physics_partial_orders import (
@@ -332,15 +333,26 @@ def place_motion_opening(view, targets):
 MEASUREMENT_UNIT = "8343c3eb-db9f-585f-b8a8-3bf721ad6f10"
 MEASUREMENT_OPENING = "156708d0-605f-5f94-8996-8ffa96e3ad13"
 MEASUREMENT_SECTION = "physics-motion-measurement"
-MEASUREMENT_TOPICS = {
-    "DE-SL": ("physics-sl-unit-j7", "physics-sl-j7-topic-30ba574e8f63"),
-    "DE-SN": ("physics-sn-unit-j6", "physics-sn-j6-topic-68bc216f3e39"),
+
+
+@dataclass(frozen=True)
+class MotionPlacement:
+    measurement_year: str
+    measurement_topic: str
+    cart_topic: str
+    # In Sek I count the shared deck only in the last year it covers.
+    deck_section: str
+    cart_in_seki: bool = True
+
+
+MOTION_PLACEMENTS = {
+    "DE-SL": MotionPlacement("physics-sl-unit-j7", "physics-sl-j7-topic-30ba574e8f63",
+                             "physics-sl-e-motion", "physics-sl-unit-j7-practice", cart_in_seki=False),
+    "DE-SN": MotionPlacement("physics-sn-unit-j6", "physics-sn-j6-topic-68bc216f3e39",
+                             "physics-sn-j9-topic-52c60cfb944b", "physics-sn-unit-j9-practice"),
+    "DE-ST": MotionPlacement("physics-st-unit-j6", "physics-st-j6-topic-dc91c82d464d",
+                             "physics-st-j9-topic-c3f9e8323c3a", "physics-st-unit-j9-practice"),
 }
-# The deck is a single completion obligation. The measurement card is
-# available from the experiment even where the other cards come years later.
-MOTION_DECK_PLACES = {"DE-SL": "physics-sl-unit-j7-practice", "DE-SN": "physics-sn-unit-j9-practice"}
-SN_LAWS = "physics-sn-j9-topic-52c60cfb944b"
-SL_KINEMATICS = "physics-sl-e-motion"
 
 
 def tangent_preparation(parent, entry):
@@ -368,11 +380,11 @@ def undo_measurement_sections(view):
                 or "learningUnitCoverage" in result or "electionGroups" in result
                 or any("learningUnit" in node for node in walk(result["rootNodes"]))):
             raise ValueError("Review motion view scope " + view["viewId"])
-        _, topic = MEASUREMENT_TOPICS[state]
-        groups = [(topic, MEASUREMENT_SECTION, [MEASUREMENT_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT])]
-        if state == "DE-SN" or result["scope"]["stage"] != "SekI":
+        placement = MOTION_PLACEMENTS[state]
+        groups = [(placement.measurement_topic, MEASUREMENT_SECTION, [MEASUREMENT_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT])]
+        if placement.cart_in_seki or result["scope"]["stage"] != "SekI":
             tasks = motion_tasks()
-            groups.append((SN_LAWS if state == "DE-SN" else SL_KINEMATICS, MOTION_SECTION,
+            groups.append((placement.cart_topic, MOTION_SECTION,
                            [MOTION_OPENING, MOTION_CORE[1], tasks[MOTION_CORE[1]], MOTION_CORE[2], tasks[MOTION_CORE[2]]]))
         for parent, key, expected in groups:
             siblings = sections[parent]["children"]
@@ -383,8 +395,8 @@ def undo_measurement_sections(view):
                 raise ValueError("Unexpected motion references in " + view["viewId"])
             siblings[at:at + 1] = children[1:]
         if result["scope"]["stage"] == "SekI":
-            sections[MOTION_DECK_PLACES[state]]["children"].remove({"kind": "goalEntry", "goalId": MOTION_DECK})
-    for key in ("physics-by-ph8-3", SN_LAWS):
+            sections[placement.deck_section]["children"].remove({"kind": "goalEntry", "goalId": MOTION_DECK})
+    for key in ("physics-by-ph8-3", *(p.cart_topic for p in MOTION_PLACEMENTS.values() if p.cart_in_seki)):
         group = sections.get("physics-required-preparation-" + key)
         if group:
             parent = sections[key]
@@ -402,10 +414,11 @@ def author_measurement_sections(view, tasks):
     """Teach speed by measurement first. Assess the signed model only in the later section."""
     state = view["scope"].get("jurisdiction")
     lower = view["scope"]["stage"] == "SekI"
-    if state not in MEASUREMENT_TOPICS or view["scope"]["stage"] == "SekII":
+    if state not in MOTION_PLACEMENTS or view["scope"]["stage"] == "SekII":
         return
     sections = {n["id"]: n for n in walk(view["rootNodes"]) if "id" in n}
-    grade, topic = MEASUREMENT_TOPICS[state]
+    placement = MOTION_PLACEMENTS[state]
+    grade, topic = placement.measurement_year, placement.measurement_topic
     targets = role_atoms(view)["target"]
 
     def take(goal):
@@ -429,13 +442,13 @@ def author_measurement_sections(view, tasks):
     if lower:
         if MOTION_DECK in targets:
             raise ValueError("Unexpected existing deck " + view["viewId"])
-        practice = sections[MOTION_DECK_PLACES[state]]["children"]
-        at = next((i for i, n in enumerate(practice) if state == "DE-SN" and n.get("projectionRole") != "prerequisiteOnly"
+        practice = sections[placement.deck_section]["children"]
+        at = next((i for i, n in enumerate(practice) if placement.cart_in_seki and n.get("projectionRole") != "prerequisiteOnly"
                    and n.get("goalId", "") > MOTION_DECK), len(practice))
         practice.insert(at, {"kind": "goalEntry", "goalId": MOTION_DECK})
-    if state == "DE-SL" and lower:
+    if lower and not placement.cart_in_seki:
         return
-    parent = sections[SN_LAWS if state == "DE-SN" else SL_KINEMATICS]
+    parent = sections[placement.cart_topic]
     laws = parent["children"]
     at, = [i for i, n in enumerate(laws) if n.get("goalId") == MOTION_CORE[1]]
     children = [{"kind": "goalEntry", "goalId": MOTION_OPENING}]
@@ -555,9 +568,9 @@ def author_motion_assessments(view):
         target = {
             "DE": "physics-e1-motion",
             "DE-SL": "physics-sl-e-topic-a23348c3fbeb",
-            "DE-SN": "physics-sn-j9-topic-52c60cfb944b",
+            "DE-SN": MOTION_PLACEMENTS["DE-SN"].cart_topic,
             "DE-ST": ("physics-acquisition-262f807a-30d0-503e-986f-856cbd048e8e" if upper
-                      else "physics-st-j9-topic-c3f9e8323c3a"),
+                      else MOTION_PLACEMENTS["DE-ST"].cart_topic),
             "DE-RP": "physics-rp-e-topic-561eabe2b4a1",
         }[state]
         for goal, task in pending.items():

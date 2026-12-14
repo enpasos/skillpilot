@@ -136,37 +136,46 @@ const deckFor = async (source: string) => {
 }
 // A full mechanics deck also has cards for forces. A Sek I motion-only offer
 // must not create empty practice actions in other units that share the deck.
-for (const state of ['sl', 'sn']) {
+for (const state of ['sl', 'sn', 'st']) {
   for (const profile of ['seki', 'gk', 'lk']) {
     const view = await read<CompositionView>(`composition-views/physik/de-${state}-${profile}.view.json`)
     const value = input([view])
     const fixture = physicsFixture(value)
     const origins = new Set(['ce431132-dfc4-42c2-aff6-bd72035190f8'])
-    if (state === 'sn') origins.add('971beafa-6ba5-4c82-ac8b-7ebf66eec3dd').add('1e459a1b-4159-5049-84eb-9928129c1610')
+    if (state !== 'sl') origins.add('971beafa-6ba5-4c82-ac8b-7ebf66eec3dd').add('1e459a1b-4159-5049-84eb-9928129c1610')
     for (const language of ['de', 'en'] as const) {
       const { cards } = await deckFor(`de_gymnasium_physics_flashcards_mechanics_ephase.${language}.json`)
       const actions = buildUnitFlashcardActions(memoryId, fixture, value.goalIndexAll, value.visibleGoalIds, cards, language)
       const offered = new Set([...actions.values()].flatMap(action => action.goalIds
         ? selectPracticeCards(cards, [], action.goalIds).map(card => card.id) : []))
+      const sectionCards = (section: string) => {
+        const matches = [...actions].filter(([key]) => key.endsWith(':' + section))
+        assert.equal(matches.length, 1, view.viewId + ':' + section)
+        const goalIds = matches[0][1].goalIds
+        assert(goalIds?.length, view.viewId)
+        return selectPracticeCards(cards, [], goalIds).map(c => c.id).sort()
+      }
+      assert.deepEqual(sectionCards('physics-motion-measurement'), ['physics_e1_ts_diagram_reading'])
+      if (state !== 'sl' || profile !== 'seki') {
+        assert.deepEqual(sectionCards('physics-motion-cart'), [
+          'physics_e_cov_008', 'physics_motion_signed_area', 'physics_motion_velocity_triangle',
+        ])
+      }
       if (profile === 'seki') {
         const supported = selectPracticeCards(cards, [], [...origins])
         assert.equal(supported.length, state === 'sl' ? 1 : 4)
         // The entire deck belongs with the last year it covers. The first
         // experiment still has its own action with exactly one usable card.
         const homes = mapEntryPath(fixture, memoryId) ?? []
-        const lastYear = state === 'sn' ? 'physics-sn-unit-j9' : 'physics-sl-unit-j7'
+        const lastYear = state === 'sl' ? 'physics-sl-unit-j7' : `physics-${state}-unit-j9`
         assert(homes.some(key => key.endsWith(':' + lastYear)), view.viewId)
-        const measurement = [...actions].filter(([key]) => key.endsWith(':physics-motion-measurement'))
-        assert.equal(measurement.length, 1, view.viewId)
-        const goalIds = measurement[0][1].goalIds
-        assert(goalIds?.length, view.viewId)
-        assert.deepEqual(selectPracticeCards(cards, [], goalIds).map(c => c.id), ['physics_e1_ts_diagram_reading'])
-
         assert.deepEqual(offered, new Set(supported.map(card => card.id)), view.viewId)
         const valid = buildUnitFlashcardActions(memoryId, fixture, value.goalIndexAll, value.visibleGoalIds, supported, language)
         assert.deepEqual([...actions.keys()], [...valid.keys()], 'each displayed action leads to available practice')
       } else {
-        assert(offered.has('physics_e2_forces_b'), 'cross-stage courses keep their existing forces card')
+        const forces = state === 'st' ? 'physics_e2_forces_g' : 'physics_e2_forces_b'
+        assert(offered.has(forces), view.viewId + ': missing ' + forces)
+        if (state === 'st') assert(offered.has('physics_e1_secant_tangent'), view.viewId)
       }
     }
   }

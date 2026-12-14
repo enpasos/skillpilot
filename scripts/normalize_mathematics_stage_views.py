@@ -19,6 +19,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+MATH_ORIENTATION = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
 COMPLEX_COORDINATES = 'b2fab23f-4b80-5f94-97a8-4e821a1bb642'
 COMPLEX_MIXED_TASK = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
 COMPLEX_CLOSING_TASKS = ('95445a98-d6c5-53e5-b4d9-b11e8a0ea962', '29a3514b-f2fa-577f-8888-f0bd6f408194')
@@ -1848,6 +1849,10 @@ class Normalizer:
             phase = self.phase(atom)
             stage = 'SekI' if phase.startswith('J') and self.rank(phase) <= 10 else 'SekII'
             place = retained_he_places.get(atom, self.nominal_place(atom, state, stage, duration))
+            # The combined map prefers the maths location over physics support in year 9.
+            # Keep the outlook with the first functions, as in the two full courses.
+            if view['viewId'] == 'de-st-gym-seki-math' and atom == MATH_ORIENTATION:
+                place = ('SekI', 'J7_8')
             if state == 'HE' and duration == 'G8' and place[0] == 'SekI' and self.rank(place[1]) > 9:
                 # G8 has no lower-secondary year 10. Unmapped canonical J10
                 # preparation starts in E unless an actual earlier need bounds it.
@@ -3147,12 +3152,49 @@ class Normalizer:
         nodes.insert(nodes.index(anchor) + 1, dict(kind='goalEntry', goalId=CISTERN_TASK))
         self.declare_orders(view)
 
+    def place_motion_math(self, view):
+        """Use the existing goals at first use, keeping the later source labels and their section IDs."""
+        if view['scope'].get('jurisdiction') != 'DE-ST' or view['scope']['stage'] != 'CrossStage':
+            return
+        roots = view['rootNodes']
+        # Math ST pp. 31, 35–36 and 39–45. Physics pupils read axes in grade 6 and
+        # substitute times into a motion model in grade 9. The outlook adds no subject matter.
+        axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
+        functions = '09f47964-2cd0-410e-93ee-9632b582fc91'
+        values = 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'
+        sections = {}
+        places = defaultdict(list)
+
+        def visit(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    sections[node['id']] = node['children']
+                    visit(node['children'])
+                elif node.get('projectionRole', 'target') == 'target':
+                    places[node['goalId']].append((nodes, node))
+
+        visit(roots)
+
+        def move(goal, target, at):
+            (current, ref), = places[goal]
+            current.remove(ref)
+            target.insert(at, ref)
+            if not current:
+                raise ValueError(f"{view['viewId']}: emptied the previous section of {goal}")
+
+        move(axes, sections['math-layout-seki-j5-6-topic-ca834a7d-5a66-4876-b24c-143b1464d937'], 0)
+        linear = sections['math-layout-seki-j7-8-topic-4fb3444d-1299-4ac2-bf3d-6ef238427f6a']
+        for index, goal in enumerate((MATH_ORIENTATION, functions, values)):
+            move(goal, linear, index)
+        self.declare_orders(view)
+
     def normalize(self, value):
         self.current_view_id = value['viewId']
         try:
             base = self.place_complex_applications(self.normalize_base_view(value))
             normalized = self.group_he_seki(self.group_he_analysis(self.apply_planar_vector_places(base)))
             self.place_cistern_task(normalized)
+            self.place_motion_math(normalized)
             return self.place_complex_coordinates(normalized)
         finally:
             self.current_view_id = None

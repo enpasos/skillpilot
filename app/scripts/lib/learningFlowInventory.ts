@@ -8,8 +8,8 @@ import type { CompositionView, CompositionViewNode } from '../../src/utils/autho
 import { viewUnitPreparationPlacements } from '../../src/utils/authoring/compositionViewLearningUnits'
 import { UnitGraph } from './learningUnitContracts'
 import { evaluateLearningFlowQuality, type ExpectedUnit, type LearningFlowInput,
-  type ProjectionInput, type TaskRow, type UnitInput } from './learningFlowQuality'
-import { readUnitMapMaterials } from './unitLearningMaterialCatalog'
+  type ProjectionInput, type Review, type TaskRow, type UnitInput } from './learningFlowQuality'
+import { readGoalExercises, readUnitMapMaterials } from './unitLearningMaterialCatalog'
 import type { VerificationInputReader } from './verificationInputSnapshot'
 import { checkViewLearningUnits } from './viewLearningUnits'
 
@@ -49,13 +49,16 @@ function verifiedMaterials(directory: string, inputs: VerificationInputReader) {
   const root = realpathSync(directory)
   const manifest = JSON.parse(inputs.readText(resolve(root, 'unit-learning-materials.json')))
   if (manifest.schemaVersion !== 1 || !Array.isArray(manifest.materials)) throw new Error('Invalid material catalog')
-  for (const entry of manifest.materials) {
+  if (manifest.goalExercises !== undefined && !Array.isArray(manifest.goalExercises)) {
+    throw new Error('Invalid goal exercise catalog')
+  }
+  for (const entry of [...manifest.materials, ...(manifest.goalExercises ?? [])]) {
     if (typeof entry !== 'string' || !entry || isAbsolute(entry)) throw new Error('Invalid material path')
     const source = realpathSync(resolve(root, entry))
     if (!source.startsWith(root + sep)) throw new Error('Unit material outside curriculum')
     inputs.readText(source)
   }
-  return readUnitMapMaterials(root)
+  return { materials: readUnitMapMaterials(root), shared: readGoalExercises(root) }
 }
 
 /** Only the parts actually checked in the two independent reviews. The superseded
@@ -145,7 +148,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   const { landscapeId } = catalog
   const scopes = new Map(views.map(view => [view.viewId, view.scope]))
   const preparationPlaces = new Map(views.map(view => [view.viewId, motionPreparationPlaces(view, plan.goalIds)]))
-  const materials = verifiedMaterials(resolve(root, 'curricula'), inputs)
+  const { materials, shared } = verifiedMaterials(resolve(root, 'curricula'), inputs)
   const check = checkViewLearningUnits(views, new Map([[landscapeId, catalog]]), graph, undefined, {
     materials, catalogs: [{ subject: 'physik', landscape: catalog }],
   })
@@ -193,6 +196,8 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   const contract = e1.assessmentContract as { revision: string; viewIds: string[]; parts: { goalId: string }[] }
   const cartParts = contract.parts.filter(p => p.goalId === cart.id)
   if (cartParts.length !== 1) throw new Error('Missing or ambiguous E.1 cart part')
+  plan.projections.push({ key: stLower, jurisdiction: 'DE-ST',
+    requiredGoalIds: ['ce431132', '971beafa', '1e459a1b', 'bf8517a9'].map(id => fullId(catalog, id)) })
   const projections: ProjectionInput[] = []
   for (const { label: key, viewIds, projection } of check.configurations) {
     const catalogOnly = check.catalogs.some(c => c.label === key)
@@ -213,7 +218,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const requiredGoalIds = plan.goalIds.filter(id => regular.has(id) || preparation.has(id))
     if (!requiredGoalIds.length) continue
     const expected = { key, jurisdiction, requiredGoalIds: [...requiredGoalIds] }
-    plan.projections.push(expected)
+    if (key !== stLower) plan.projections.push(expected)
     const preparationIds = requiredGoalIds.filter(id => !regular.has(id))
     const mandatory = requiredGoalIds.filter(id => regular.has(id))
     const assessments = [...candidates.values()].filter(task => regular.has(task.id))
@@ -250,6 +255,9 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const localMaterials = materials.filter(m => m.unit.landscapeId === landscapeId
       && placements.some(u => u.id === m.unit.compositionNodeId)
       && m.unit.viewIds.some(id => viewIds.includes(id)))
+    // The Coach uses a shared exercise only when the local material has none for this goal.
+    const practice = shared.filter(ex => ex.landscapeId === landscapeId && requiredGoalIds.includes(ex.goalId)
+      && !localMaterials.some(m => m.exercises?.some(e => e.goalId === ex.goalId)))
     const cartContract = viewIds.some(id => contract.viewIds.includes(id))
       ? [{ unitId: e1.compositionNodeId, revision: contract.revision, part: cartParts[0] }] : []
     const demand = catalogOnly ? 'catalog' : JSON.stringify({
@@ -261,7 +269,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     })
     projections.push({ ...expected, requiredGoalIds, preparationIds, goals, assessments, cards,
       // The map adapter adds undefined optional fields for bindings absent in source JSON.
-      materials: JSON.parse(JSON.stringify([...localMaterials, ...cartContract])),
+      materials: JSON.parse(JSON.stringify([...localMaterials, ...practice, ...cartContract])),
       placements, demand,
       blockers: [
         ...([...selected].some(id => !placements.some(u => u.own.includes(id) || u.prepared.includes(id)))
@@ -281,6 +289,60 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     projections }
 }
 
+// Independent of discovery. A missing view or dropped requirement must stay visible as a gap.
+// All other observed configurations are provisional until checked against their own curriculum.
+const stLower = 'de-st-gym-seki-physics:absent+basis+maximum'
+const evidence = gym + '/quality/learning-units'
+const stMotion = evidence + '/math-physics-learning-flow-20261214-st-motion-v1'
+
+type ReviewRow = Review['row']
+type MotionReview = Pick<ReviewRow, 'landscapeId' | 'id' | 'projectionKeys' | 'inputRevision' | 'author'> & {
+  findings: (Pick<ReviewRow, 'criterion' | 'reviewer' | 'outcome' | 'blockers' | 'finding' | 'scoringProbes'> & {
+    revision: string
+    chatRuns?: Omit<NonNullable<ReviewRow['chatRuns']>[number], 'steps'>[]
+  })[]
+}
+
+// Only the mathematical learning places used in the review, in their relative order.
+// Moving the axes from years 5/6 to 7/8 is late even if both years share one Sek I board.
+function motionMathPlaces(view: CompositionView) {
+  const anchors = new Set(['80c232f1', 'f3167cab', '71cec9fb', '09f47964', 'c65ecabf', 'af3d6bff'])
+  const places: object[] = []
+  function visit(nodes: CompositionViewNode[], ancestry: string[]) {
+    for (const node of nodes) {
+      if (node.kind === 'structure') visit(node.children, [...ancestry, node.id])
+      if (node.kind === 'goalEntry' && anchors.has(node.goalId.slice(0, 8))) places.push({ ancestry, node })
+    }
+  }
+  visit(view.rootNodes, [])
+  return { viewId: view.viewId, places }
+}
+
+/** The review pins the observed input revision, the independent finding and its sources.
+ * The two Coach runs replay the same trace in the backend test. Read the actual steps here. */
+export function motionReviews(root: string, inputs: VerificationInputReader): Review[] {
+  const reference = stMotion + '/review-seki.json'
+  const trace = stMotion + '/chat-seki.json'
+  const files = [reference, evidence + '/applications/motion_st.md', evidence + '/applications/axes_st.md', trace,
+    gym + '/composition-views/mathematik/de-st-seki.view.json']
+  if (!files.every(file => inputs.exists(resolve(root, file)))) return []
+  const [report, motion, axes, chat, math] = files.map(file => inputs.readText(resolve(root, file)))
+  const { findings, landscapeId, id, projectionKeys, inputRevision, author } = JSON.parse(report) as MotionReview
+  if (id !== 'S1.06' || !isDeepStrictEqual(projectionKeys, [stLower]) || findings.length !== 4) return []
+  const runs = findings.find(f => f.criterion === 'chat')?.chatRuns
+  if (runs?.length !== 2 || !runs.every(run => run.automated === true)) return []
+  const steps = (JSON.parse(chat) as { step: string }[]).map(event => event.step)
+  return findings.map(({ revision, chatRuns, ...finding }) => {
+    const row = { ...finding, landscapeId, id, projectionKeys, inputRevision, author, motionRevision: digest(motion),
+      ...(finding.criterion === 'path' && { axesRevision: digest(axes), mathPlaces: motionMathPlaces(JSON.parse(math)) }),
+      ...(finding.criterion === 'chat' && {
+        traceRevision: digest(chat),
+        chatRuns: chatRuns?.map(run => ({ ...run, steps: run.trace === trace ? steps : [] })) ?? [],
+      }) }
+    return { reference, revision, row }
+  })
+}
+
 export function learningFlowInput(root: string, inputs: VerificationInputReader, subject: Subject,
   catalog: SkillLandscape, all: SkillLandscape[], m7: boolean): LearningFlowInput {
   const units = expectedUnits(inputs.readText(resolve(root, dossier)), subject, catalog)
@@ -288,7 +350,7 @@ export function learningFlowInput(root: string, inputs: VerificationInputReader,
     units.find(unit => unit.id === 'S1.06')!)] : []
   // Still missing the canonical cuts and an independently enumerated set of Abitur routes.
   return { landscapeId: catalog.landscapeId, m7, expected: { unitsComplete: false, pathsComplete: false, units, paths: [] },
-    actual: { units: actual, paths: [] }, reviews: [] }
+    actual: { units: actual, paths: [] }, reviews: subject === 'physik' ? motionReviews(root, inputs) : [] }
 }
 
 export function learningFlowStatus(...args: Parameters<typeof learningFlowInput>) {
