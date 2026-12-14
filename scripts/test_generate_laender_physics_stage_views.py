@@ -795,6 +795,13 @@ def h1_promoted_goals(view):
     return set()
 
 
+# The Physics views import the maths catalog as possible preparation. Only the
+# historical comparison replays its former Q4 assessment. Neither successor is
+# a Physics target or an alias for an earlier learner result.
+FORMER_COMPLEX_EXAM = "a8525adc-fad3-53f5-953f-213bd37b09e8"
+COMPLEX_EXAMS = {"95445a98-d6c5-53e5-b4d9-b11e8a0ea962", "29a3514b-f2fa-577f-8888-f0bd6f408194"}
+
+
 def retained_authority_seeds(view, roles, baseline):
     """Remove only explicit reviewed additions, then enforce the old authority."""
     allowed_new_task = set()
@@ -866,7 +873,14 @@ def retained_authority_seeds(view, roles, baseline):
         raise AssertionError("Retained source-seed fingerprint changed")
     if len(retained) != baseline["selectedAtomicCount"]:
         raise AssertionError("Retained source-seed count changed")
-    if not set(baseline["prerequisiteOnlyAtomicGoalIds"]) <= roles["prerequisiteOnly"] | h1_promoted_goals(view):
+    original = set(baseline["prerequisiteOnlyAtomicGoalIds"])
+    support = roles["prerequisiteOnly"]
+    if FORMER_COMPLEX_EXAM not in original or original & COMPLEX_EXAMS:
+        raise AssertionError("Unexpected historical Q4 support")
+    if FORMER_COMPLEX_EXAM in support or not COMPLEX_EXAMS <= support:
+        raise AssertionError("Changed split Q4 support")
+    replayed = (support - COMPLEX_EXAMS) | {FORMER_COMPLEX_EXAM}
+    if not original <= replayed | h1_promoted_goals(view):
         raise AssertionError("Historical support role lost")
     return retained
 
@@ -1656,6 +1670,17 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 roles = authoring.graph.role_atoms(view)
                 retained_authority_seeds(view, roles, baseline)
 
+    def test_complex_exam_split_preserves_both_math_support_roles(self):
+        view = self.views["de-he-gk.view.json"]
+        baseline = self.authorities[view["viewId"]]
+        roles = authoring.graph.role_atoms(view)
+        retained_authority_seeds(view, roles, baseline)
+        for task in COMPLEX_EXAMS | {FORMER_COMPLEX_EXAM}:
+            changed = copy.deepcopy(roles)
+            changed["prerequisiteOnly"].symmetric_difference_update({task})
+            with self.subTest(task=task), self.assertRaisesRegex(AssertionError, "split Q4 support"):
+                retained_authority_seeds(view, changed, baseline)
+
     def test_measurement_delta_is_exactly_two_targets_in_eight_full_hessian_views(self):
         self.assertEqual(len(HESSEN_MEASUREMENT_GOALS), 2)
         self.assertEqual(len(HESSEN_MEASUREMENT_VIEWS), 8)
@@ -1702,7 +1727,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
         changed["target"].remove(next(iter(retained & roles["target"])))
         with self.assertRaisesRegex(AssertionError, "source-seed fingerprint"):
             retained_authority_seeds(view, changed, baseline)
-        support = next(iter(set(baseline["prerequisiteOnlyAtomicGoalIds"]) - roles["target"]))
+        support = min(set(baseline["prerequisiteOnlyAtomicGoalIds"]) & roles["prerequisiteOnly"])
         for promote in (False, True):
             changed = copy.deepcopy(roles)
             changed["prerequisiteOnly"].remove(support)

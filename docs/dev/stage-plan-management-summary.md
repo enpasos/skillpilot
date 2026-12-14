@@ -8,7 +8,7 @@ Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [f
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
-## 14. Dezember 2026, 16:01 MEZ – Was schafft der Grundkurs ohne Matrizen?
+## 14. Dezember 2026, 16:52 MEZ – Was schafft der Grundkurs ohne Matrizen?
 
 Bisher fiel in 14 Grundkursansichten die ganze Abschlussaufgabe zu komplexen Zahlen weg, weil ein Teil nur zum Leistungskurs gehört. Jetzt prüfen wir in beiden Kursen dieselben [vier Leistungen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/complex_credit.md). Wer eine davon auslässt, erreicht höchstens 12 der nötigen 13 Punkte. Im Leistungskurs kommt der eigene Nachweis hinzu, welche Matrizen eine komplexe Multiplikation beschreiben.
 
@@ -16,13 +16,13 @@ Wie erkennt man eine passende Matrix? Das [unabhängige KI-Fachreview](https://g
 
 **Lieferstand.** Im [PR #514](https://github.com/enpasos/skillpilot/pull/514) ändert sich in 84 von 350 Kurskombinationen das Prüfungsangebot. Die 753 Rückwärtspfeile bleiben erhalten. Keine neuen formalen Abnahmen für K1–K13 oder F1–F7 und keine neu aktivierten realen Pläne. Als Nächstes prüfen wir, wo Lernende vor der ersten Bewegungsaufgabe selbst eine Fahrt messen.
 
-## 14. Dezember 2026, 13:43 MEZ – Wann ist die Zisterne am vollsten?
+## 14. Dezember 2026, 16:52 MEZ – Wann ist die Zisterne am vollsten?
 
 Der Vorrat wächst nach einer Stunde am schnellsten. Der Zufluss ist nach zwei Stunden am stärksten. Erst nach dreieinhalb Stunden ist am meisten Wasser in der Zisterne. [Woran erkennt man die drei Zeitpunkte?](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/balance_credit.md) Und welche Rechnung genügt, um den Becher ganz ohne Zu- und Abfluss zu bestehen?
 
 Beim Becher entfallen zwei falsche Zuordnungen. Wer ihn modelliert, übt den mittleren Querschnitt. In Hamburg lernen beide Kurse den Funktionsmittelwert vor der Beckenaufgabe. Die [Gegenprobe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-balance-v1/README.md) umfasst 350 Kurskombinationen und 30 lokale Backend-Tests. Die Bewertung der Zisterne wurde unabhängig fachlich geprüft. Die Gespräche nutzen vorbereitete Lernstände. Eine Erprobung mit Lernenden steht aus.
 
-**Lieferstand.** Die [Sprintplanung](https://github.com/enpasos/skillpilot/pull/509) und [beide Korrekturen zur Bestandsrechnung](https://github.com/enpasos/skillpilot/pull/511) stehen auf [main](https://github.com/enpasos/skillpilot/commit/b217fd27439f5c555bf1bb86a15926098edd112d). Die [PR-Prüfung](https://github.com/enpasos/skillpilot/actions/runs/49289113382) bestand einschließlich des Hamburger G8/G9-Berichts und des isolierten Mathematikpakets. Die [Prüfung auf main](https://github.com/enpasos/skillpilot/actions/runs/49309011452) läuft.
+**Lieferstand.** Die [Sprintplanung](https://github.com/enpasos/skillpilot/pull/509) und [beide Korrekturen zur Bestandsrechnung](https://github.com/enpasos/skillpilot/pull/511) stehen auf [main](https://github.com/enpasos/skillpilot/commit/b217fd27439f5c555bf1bb86a15926098edd112d). Die [PR-Prüfung](https://github.com/enpasos/skillpilot/actions/runs/49289113382) bestand einschließlich des Hamburger G8/G9-Berichts und des isolierten Mathematikpakets. Die [Prüfung auf main](https://github.com/enpasos/skillpilot/actions/runs/49309011452) bestand mit 41 erfolgreichen und fünf übersprungenen Jobs. Keine neuen formalen Abnahmen für K1–K13 oder F1–F7 und keine neu aktivierten realen Pläne. Als Nächstes folgt der Abschluss zu komplexen Zahlen.
 
 ## 14. Dezember 2026, 11:20 MEZ – Was beweist eine bestandene Aufgabe?
 
