@@ -249,10 +249,10 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         List<String> expected = List.of("d848a3f7", "ce431132", "cd182a3c", "971beafa", "74cc92a7", "1e459a1b", "092df3f3");
         Set<String> reviewed = new LinkedHashSet<>();
         for (int step = 0; step < expected.size(); step++) {
-            JsonNode offer = practiseDueCards(context(), reviewed);
+            JsonNode offer = practiseDueCards(context(), reviewed, CART_CARDS);
             String id = chooseGoal(offer, autoPilot);
             assertThat(id).as("step %d", step).isIn(own).startsWith(expected.get(step));
-            JsonNode active = practiseDueCards(activate(offer, id), reviewed);
+            JsonNode active = practiseDueCards(activate(offer, id), reviewed, CART_CARDS);
             assertThat(activeId(active)).isEqualTo(id);
             assertThat(active.at("/progress/masteredGoals").asInt(-1)).isEqualTo(step);
             if (step == 0) {
@@ -283,12 +283,12 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
                         "evaluationCapability", evaluation.required("evaluationCapability").asText()));
             }
         }
-        JsonNode ready = practiseDueCards(context(), reviewed);
+        JsonNode ready = practiseDueCards(context(), reviewed, CART_CARDS);
         assertThat(reviewed).containsExactlyInAnyOrderElementsOf(CART_CARDS);
         assertThat(ready.at("/cardStep/boxCards").asInt(-1)).isEqualTo(CART_CARDS.size());
         assertThat(ready.required("cardStep").required("proposeCheck").asBoolean(true)).isFalse();
         // The learner explicitly asks to verify recall after today's practice.
-        checkCartCards(ready);
+        checkCards(ready, CART_CARDS, 0);
         newChat();
         JsonNode end = context();
         assertThat(end.at("/progress/totalGoals").asInt(-1)).isEqualTo(own.size());
@@ -308,12 +308,100 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         activate(outside, next);
     }
 
+    private static final String NET_RATE = "23c8b5f9-ab35-4071-a3d4-b76a669a0995";
+    private static final String STORED_AMOUNT = "ece68088-71a8-466b-874c-09e6baac19fc";
+    private static final String CISTERN = "9cad015d-6dad-5658-bf0e-84529d49dab4";
+
+    private static Walk balanceSection(String course, int year) {
+        String level = course.toLowerCase(java.util.Locale.ROOT);
+        return new Walk("BY J" + year + " " + course, MATHEMATICS, "DE-BY", "SekII", course,
+                "mathematik/de-by-sekii-" + level + ".view.json", level + "-sek-ii-only-q1-weitere-kompetenzen-sekii-j"
+                + year + "-subject-content-809ef78a-f282-5593-89be-0f2cb95570ac", null);
+    }
+
+    static Stream<Arguments> byCourses() {
+        return Stream.of("GK", "LK").flatMap(course -> Stream.of(false, true).map(auto -> Arguments.of(course, auto)));
+    }
+
+    /** One learner crosses the year boundary using only coach tools. Explanations and scores are simulated. */
+    @ParameterizedTest(name = "BY {0}, AutoPilot {1}")
+    @MethodSource("byCourses")
+    void followWater(String course, boolean autoPilot) throws Exception {
+        Walk first = balanceSection(course, 12);
+        Walk second = balanceSection(course, 13);
+        createLearner(first, autoPilot);
+        assertThat(placedUnder(first)).containsExactly(NET_RATE);
+        assertThat(placedUnder(second)).containsExactlyInAnyOrder(STORED_AMOUNT, CISTERN);
+        var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+        var deps = new com.skillpilot.backend.completion.CompletionProfileCompiler().normalizePrerequisites(graph);
+        Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
+        Set<String> prior = new LinkedHashSet<>(deps.transitivePrerequisites(CISTERN));
+        assertThat(prior).contains(NET_RATE, STORED_AMOUNT, "0b23413e-a334-5dd3-98e5-de067208819e");
+        prior.removeAll(Set.of(NET_RATE, STORED_AMOUNT, CISTERN));
+        prior.retainAll(visible.keySet());
+        var learner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+
+        newChat();
+        Set<String> reviewed = new LinkedHashSet<>();
+        for (Walk section : List.of(first, second)) {
+            boolean start = section == first;
+            String goal = start ? NET_RATE : STORED_AMOUNT;
+            String card = start ? "math_analysis_c21" : "math_analysis_c20";
+            assertThat(descend(chain(section))).as("enter %s in chat", section).isTrue();
+            JsonNode offer = context();
+            assertThat(chooseGoal(offer, autoPilot)).isEqualTo(goal);
+            assertThat(frontierIds(offer)).doesNotContain(CISTERN);
+            assertThat(offer.at("/cardStep/practiceAction").isObject()).isFalse();
+            JsonNode active = activate(offer, goal);
+            JsonNode intro = active.at("/activeGoalContext/unitIntroduction");
+            assertThat(intro.required("question").asText()).contains(start ? "Mehlsilo" : "Akku");
+            assertThat(intro.required("promise").asText()).isNotBlank();
+            JsonNode practice = active.at("/activeGoalContext/practiceExercise");
+            assertThat(practice.required("prompt").asText()).contains(start ? "Mehl" : "Akku");
+            assertThat(practice.required("evidenceCriteria").isEmpty()).isFalse();
+            newChat();
+            JsonNode back = context();
+            assertThat(activeId(back)).isEqualTo(goal);
+            assertThat(back.required("stateVersion")).isEqualTo(active.required("stateVersion"));
+            assertThat(back.at("/activeGoalContext/practiceExercise")).isEqualTo(practice);
+            complete(back);
+            JsonNode ready = practiseDueCards(context(), reviewed, Set.of(card));
+            if (!start) {
+                // A started assessment owns navigation. Finish it before practising any newly due card.
+                assertThat(chooseGoal(ready, autoPilot)).isEqualTo(CISTERN);
+                JsonNode problem = activate(ready, CISTERN);
+                assertThat(problem.at("/activeGoal/examData/task").asText()).containsIgnoringCase("Zisterne");
+                newChat();
+                JsonNode resumed = context();
+                assertThat(activeId(resumed)).isEqualTo(CISTERN);
+                assertThat(resumed.required("stateVersion")).isEqualTo(problem.required("stateVersion"));
+                assertThat(resumed.at("/activeGoal/examData/task")).isEqualTo(problem.at("/activeGoal/examData/task"));
+                JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", CISTERN));
+                write(ClaudeV1Contract.TOOL_SET_MASTERY, resumed, Map.of("goalId", CISTERN, "earnedPoints", 17,
+                        "evaluationCapability", evaluation.required("evaluationCapability").asText()));
+                ready = practiseDueCards(context(), reviewed, Set.of(card));
+            }
+            assertThat(reviewed).contains(card);
+            assertThat(ready.at("/cardStep/boxCards").asInt(-1)).isEqualTo(1);
+            // The verification counter is for the shared deck across the two years, the batch for this section.
+            checkCards(ready, Set.of(card), start ? 0 : 1);
+            newChat();
+            JsonNode end = context();
+            assertThat(end.at("/progress/masteredGoals").asInt(-1)).isEqualTo(start ? 1 : 2);
+            assertThat(end.at("/cardStep/boxCards").asInt(-1)).isZero();
+            assertThat(end.at("/cardStep/dueCards").asInt(-1)).isZero();
+            assertThat(end.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
+        }
+        assertThat(reviewed).containsExactly("math_analysis_c21", "math_analysis_c20");
+    }
+
     private static String chooseGoal(JsonNode offer, boolean autoPilot) {
         if (!activeId(offer).isBlank()) return activeId(offer);
         return autoPilot ? autopilotChoice(offer) : learnable(offer).getFirst();
     }
 
-    private JsonNode practiseDueCards(JsonNode offer, Set<String> reviewed) throws Exception {
+    private JsonNode practiseDueCards(JsonNode offer, Set<String> reviewed, Set<String> allowed) throws Exception {
         while (offer.at("/cardStep/practiceAction").isObject()) {
             JsonNode action = offer.at("/cardStep/practiceAction");
             assertThat(action.required("tool").asText()).isEqualTo(ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE);
@@ -323,7 +411,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
             assertThat(cards.size()).isPositive();
             for (JsonNode card : cards) {
                 String id = card.required("id").asText();
-                assertThat(id).isIn(CART_CARDS);
+                assertThat(id).isIn(allowed);
                 assertThat(reviewed.add(id)).isTrue();
                 write(ClaudeV1Contract.TOOL_REVIEW_MEMORY_PRACTICE_CARD, offer, Map.of("goalId", args.get("goalId"),
                         "cardId", id, "reviewCapability", card.required("reviewCapability").asText(), "rating", "known"));
@@ -333,7 +421,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         return offer;
     }
 
-    private void checkCartCards(JsonNode offer) throws Exception {
+    private void checkCards(JsonNode offer, Set<String> expected, int previous) throws Exception {
         JsonNode check = offer.at("/cardStep/checkAction");
         assertThat(check.required("tool").asText()).isEqualTo(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL);
         JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL,
@@ -342,11 +430,12 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
                 Map.of("batchCapability", batch.required("batchCapability").asText()));
         List<String> ids = StreamSupport.stream(batch.required("cards").spliterator(), false)
                 .map(card -> card.required("cardId").asText()).toList();
-        assertThat(ids).containsExactlyInAnyOrderElementsOf(CART_CARDS);
+        assertThat(ids).containsExactlyInAnyOrderElementsOf(expected);
+        assertThat(batch.required("verifiedCards").asInt(-1)).isEqualTo(previous);
         JsonNode recorded = write(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS, offer,
                 Map.of("gradingCapability", answers.required("gradingCapability").asText(),
                         "results", ids.stream().map(id -> Map.of("cardId", id, "passed", true)).toList()));
-        assertThat(recorded.required("verifiedCards").asInt(-1)).isEqualTo(CART_CARDS.size());
+        assertThat(recorded.required("verifiedCards").asInt(-1)).isEqualTo(previous + expected.size());
     }
 
     /**

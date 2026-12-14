@@ -97,17 +97,23 @@ public final class UnitLearningMaterialService {
     private final Map<Key, Material> materials;
     private final Map<String, String> reviewedPlanningReleases;
 
-    private UnitLearningMaterialService(Map<Key, Material> materials, Map<String, String> reviewedPlanningReleases) {
+    // Explicit locations never participate in the implicit same-node fallback of older materials.
+    private final Map<Key, Material> placed;
+
+    private UnitLearningMaterialService(Map<Key, Material> materials, Map<Key, Material> placed,
+            Map<String, String> reviewedPlanningReleases) {
         this.materials = Map.copyOf(materials);
+        this.placed = Map.copyOf(placed);
         this.reviewedPlanningReleases = Map.copyOf(reviewedPlanningReleases);
     }
 
     public static UnitLearningMaterialService empty() {
-        return new UnitLearningMaterialService(Map.of(), Map.of());
+        return new UnitLearningMaterialService(Map.of(), Map.of(), Map.of());
     }
 
     public static UnitLearningMaterialService fromRepository(Path directory, ObjectMapper mapper) throws IOException {
         Map<Key, Material> materials = new HashMap<>();
+        Map<Key, Material> placed = new HashMap<>();
         try (Stream<Path> files = materialFiles(directory, mapper)) {
             for (Path file : files.toList()) {
                 JsonNode data = mapper.readTree(file.toFile());
@@ -154,12 +160,13 @@ public final class UnitLearningMaterialService {
                         readIndividualOffers(data, materialVersion, exercises, file),
                         readStudyRecommendations(data, materialVersion, file));
                 String landscape = unit.required("landscapeId").asText();
-                String node = unit.required("compositionNodeId").asText();
-                for (JsonNode view : unit.required("viewIds")) {
-                    Key key = new Key(landscape, view.asText(), node);
-                    if (materials.putIfAbsent(key, material) != null) {
+                var index = unit.has("additionalPlacements") ? placed : materials;
+                for (var entry : placements(unit, version == null ? 0 : materialVersion, file).entrySet()) {
+                    Key key = new Key(landscape, entry.getKey(), entry.getValue());
+                    if (materials.containsKey(key) || placed.containsKey(key)) {
                         throw new IllegalArgumentException("Duplicate unit material for " + key + " in " + file);
                     }
+                    index.put(key, material);
                 }
             }
         }
@@ -171,7 +178,14 @@ public final class UnitLearningMaterialService {
                 if (entry.getValue().isTextual()) reviewed.put(entry.getKey(), entry.getValue().asText());
             });
         }
-        return new UnitLearningMaterialService(materials, reviewed);
+        // An explicit merged location must not shadow a contract already provided by both source views.
+        for (Key key : placed.keySet()) {
+            if (key.view().startsWith("merged:") && Stream.of(viewComponents(key.view()))
+                    .allMatch(view -> materials.containsKey(new Key(key.landscape(), view, key.node())))) {
+                throw new IOException("Overlapping merged material at " + key);
+            }
+        }
+        return new UnitLearningMaterialService(materials, placed, reviewed);
     }
 
     public boolean isReviewedPlanningRelease(com.skillpilot.backend.completion.UnitPlanningRelease release) {
@@ -350,6 +364,38 @@ public final class UnitLearningMaterialService {
         }
     }
 
+    private static Map<String, String> placements(JsonNode unit, int version, Path file) throws IOException {
+        var result = new HashMap<String, String>();
+        String node = unit.required("compositionNodeId").asText();
+        for (JsonNode view : unit.required("viewIds")) {
+            if (result.put(view.asText(), node) != null) {
+                throw new IllegalArgumentException("Duplicate unit material for " + view + " in " + file);
+            }
+        }
+        JsonNode extra = unit.get("additionalPlacements");
+        if (extra == null) return result;
+        // Only a plain v1 introduction and exercises can be shared. No assessment or deck binding.
+        if (version != 1 || unit.size() != 4 || result.size() != 1 || !extra.isObject() || extra.isEmpty()) {
+            throw new IOException("Additional placements require plain v1 material in " + file);
+        }
+        var entries = extra.fieldNames();
+        while (entries.hasNext()) {
+            String id = entries.next();
+            if (result.put(id, requiredText(extra, id, file)) != null) {
+                throw new IOException("Repeated material placement " + id + " in " + file);
+            }
+        }
+        for (String id : result.keySet()) {
+            if (!id.startsWith("merged:")) continue;
+            String[] sources = viewComponents(id);
+            if (sources.length != 2 || sources[0].compareTo(sources[1]) >= 0
+                    || !result.keySet().containsAll(List.of(sources))) {
+                throw new IOException("Expected two sorted source placements for " + id + " in " + file);
+            }
+        }
+        return result;
+    }
+
     private static String[] viewComponents(String viewId) {
         return viewId.startsWith("merged:") ? viewId.substring(7).split("\\+", -1) : new String[] {viewId};
     }
@@ -357,6 +403,10 @@ public final class UnitLearningMaterialService {
     public Optional<Material> find(String landscapeId, String viewId, String compositionNodeId) {
         if (viewId == null || viewId.isBlank()) return Optional.empty();
         String[] views = viewComponents(viewId);
+        String exact = views.length == 2 && views[0].compareTo(views[1]) > 0
+                ? "merged:" + views[1] + "+" + views[0] : viewId;
+        Material explicit = placed.get(new Key(landscapeId, exact, compositionNodeId));
+        if (explicit != null) return Optional.of(explicit);
         Material selected = materials.get(new Key(landscapeId, views[0], compositionNodeId));
         for (String view : views) {
             if (selected == null || !selected.equals(materials.get(new Key(landscapeId, view, compositionNodeId)))) {

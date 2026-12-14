@@ -8,10 +8,16 @@ export const UNIT_MAP_LEARNING_MATERIALS: readonly MapPracticeMaterial[] =
 const matchesView = (viewIds: readonly string[], value: unknown) => typeof value === 'string'
   && (viewIds.includes(value) || value.startsWith('merged:') && value.slice(7).split('+').every(id => viewIds.includes(id)))
 
-export function isUnitMaterialSource(material: MapPracticeMaterial, goal: UiGoal): boolean {
-  return goal.landscapeId === material.unit.landscapeId
-    && goal.extendedData?.compositionNodeId === material.unit.compositionNodeId
-    && matchesView(material.unit.viewIds, goal.extendedData.compositionViewId)
+export function isUnitMaterialSource(material: MapPracticeMaterial, goal: Pick<UiGoal, 'landscapeId' | 'extendedData'>): boolean {
+  const { unit } = material
+  const view = goal.extendedData?.compositionViewId
+  const node = goal.extendedData?.compositionNodeId
+  if (goal.landscapeId !== unit.landscapeId || typeof view !== 'string' || typeof node !== 'string') return false
+  if (unit.additionalPlacements) {
+    const key = view.startsWith('merged:') ? 'merged:' + view.slice(7).split('+').sort().join('+') : view
+    return unit.viewIds.includes(key) ? node === unit.compositionNodeId : unit.additionalPlacements[key] === node
+  }
+  return node === unit.compositionNodeId && matchesView(unit.viewIds, view)
 }
 
 /** Use the material of the nearest bound unit on the displayed path, just as the coach does. */

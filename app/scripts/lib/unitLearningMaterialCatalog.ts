@@ -7,7 +7,9 @@ export function readUnitMapMaterials(curriculaRoot: string): MapPracticeMaterial
   const root = realpathSync(curriculaRoot)
   const catalog = JSON.parse(readFileSync(path.join(root, 'unit-learning-materials.json'), 'utf8'))
   if (catalog.schemaVersion !== 1 || !Array.isArray(catalog.materials)) throw new Error('Invalid unit learning material catalog')
-  return catalog.materials.map((entry: unknown) => {
+  const locations = new Map<string, boolean>()
+  const merged: [string, string, string][] = []
+  const materials = catalog.materials.map((entry: unknown) => {
     if (typeof entry !== 'string' || !entry || path.isAbsolute(entry)) throw new Error('Expected a relative unit material path')
     const source = realpathSync(path.join(root, entry))
     if (!source.startsWith(root + path.sep)) throw new Error('Unit material outside curriculum')
@@ -17,8 +19,40 @@ export function readUnitMapMaterials(curriculaRoot: string): MapPracticeMaterial
     }
     const { unit, intro, guidedStudyOrder, studyRecommendations, individualAssessmentOffers, exercises = [] } = material
     const { landscapeId, compositionNodeId, viewIds, flashcardGoalId, assessmentGoalId, orientationGoalId } = unit
+    if (Object.hasOwn(unit, 'additionalPlacements')) {
+      const extra = unit.additionalPlacements
+      if (material.schemaVersion !== 1 || Object.keys(unit).length !== 4 || viewIds.length !== 1
+        || !extra || typeof extra !== 'object' || Array.isArray(extra) || !Object.keys(extra).length
+        || Object.hasOwn(extra, viewIds[0])) throw new Error('Invalid v1 material placements in ' + entry)
+      const views = new Set<string>([...viewIds, ...Object.keys(extra)])
+      for (const id of views) {
+        if (!id.startsWith('merged:')) continue
+        const pair = id.slice(7).split('+')
+        if (pair.length !== 2 || pair[0] >= pair[1] || !pair.every(v => views.has(v))) {
+          throw new Error('Expected two sorted source placements for ' + id + ' in ' + entry)
+        }
+      }
+    }
+    const add = (view: string, node: string) => {
+      const key = JSON.stringify([landscapeId, view, node])
+      if (locations.has(key)) throw new Error('Duplicate unit material at ' + key)
+      locations.set(key, !unit.additionalPlacements)
+      if (unit.additionalPlacements && view.startsWith('merged:')) merged.push([landscapeId, view, node])
+    }
+    for (const view of viewIds) add(view, compositionNodeId)
+    for (const [view, node] of Object.entries(unit.additionalPlacements ?? {})) {
+      if (typeof node !== 'string' || !node.trim()) throw new Error('Missing material location in ' + entry)
+      add(view, node)
+    }
     return { unit: { landscapeId, compositionNodeId, viewIds, flashcardGoalId, assessmentGoalId,
+      ...(unit.additionalPlacements && { additionalPlacements: unit.additionalPlacements }),
       ...(orientationGoalId ? { orientationGoalId } : {}) }, intro, exercises, ...(guidedStudyOrder && { guidedStudyOrder }),
       ...(studyRecommendations && { studyRecommendations }), ...(individualAssessmentOffers && { individualAssessmentOffers }) }
   })
+  for (const [landscape, view, node] of merged) {
+    if (view.slice(7).split('+').every(source => locations.get(JSON.stringify([landscape, source, node])))) {
+      throw new Error('Overlapping merged material at ' + view + '/' + node)
+    }
+  }
+  return materials
 }

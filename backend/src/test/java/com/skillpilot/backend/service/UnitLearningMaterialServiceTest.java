@@ -55,6 +55,39 @@ class UnitLearningMaterialServiceTest {
     }
 
     @Test
+    void explicitMergedLocationIsExactAndCannotHideAnExistingUnit(@TempDir Path repository) throws IOException {
+        var mapper = new ObjectMapper();
+        String gk = "de-he-gym-sekii-physics-gk";
+        String lk = "de-he-gym-sekii-physics-lk";
+        String merged = "merged:" + gk + "+" + lk;
+        var catalog = repository.resolve("unit-learning-materials.json").toFile();
+        mapper.writeValue(catalog, Map.of("schemaVersion", 1, "materials", List.of("shared.json")));
+        mapper.writeValue(repository.resolve("shared.json").toFile(), Map.of(
+                "schemaVersion", 1,
+                "unit", Map.of("landscapeId", PHYSICS, "compositionNodeId", MOTION, "viewIds", List.of(merged),
+                        "additionalPlacements", Map.of(gk, "single", lk, "single")),
+                "intro", Map.of("de", Map.of("question", "Wie weit?", "promise", "Strecken bestimmen."),
+                        "en", Map.of("question", "How far?", "promise", "Find distances."))));
+        var service = UnitLearningMaterialService.fromRepository(repository, mapper);
+        var material = service.find(PHYSICS, merged, MOTION).orElseThrow();
+        assertThat(service.find(PHYSICS, "merged:" + lk + "+" + gk, MOTION)).contains(material);
+        assertThat(service.find(PHYSICS, gk, "single")).contains(material);
+        assertThat(service.find(PHYSICS, lk, "single")).contains(material);
+        assertThat(service.find(PHYSICS, merged, "single")).isEmpty();
+        assertThat(service.find(PHYSICS, gk, MOTION)).isEmpty();
+
+        // Both existing source views implicitly bind the opening, deck and assessment at MOTION.
+        Files.copy(Path.of("../curricula/DE/Gymnasium/materials/physics/he-e1-motion-practice.json"),
+                repository.resolve("motion.json"));
+        var files = List.of("motion.json", "shared.json");
+        for (var order : List.of(files, files.reversed())) {
+            mapper.writeValue(catalog, Map.of("schemaVersion", 1, "materials", order));
+            assertThatThrownBy(() -> UnitLearningMaterialService.fromRepository(repository, mapper))
+                    .isInstanceOf(IOException.class).hasMessageContaining("Overlapping merged material").hasMessageContaining(MOTION);
+        }
+    }
+
+    @Test
     void versionTwoBindsTheExactOpeningAndSharedSceneForActualViews(@TempDir Path repository) throws IOException {
         Files.writeString(repository.resolve("unit-learning-materials.json"), """
                 {"schemaVersion":1,"materials":["unit.json"]}

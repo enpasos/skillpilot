@@ -2161,6 +2161,10 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   const registry = JSON.parse(raw) as { materials: string[]; reviewedPlanningReleases: Record<string, string> }
   // The cart material was inserted beside its Hessian counterpart. Reverse just that insertion.
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
+  assert.deepEqual(registry.materials.splice(-2), [
+    'DE/Gymnasium/materials/mathematik/by-j12-balance.json',
+    'DE/Gymnasium/materials/mathematik/by-j13-stored-energy.json',
+  ])
   const cart = 'DE/Gymnasium/materials/physics/motion-cart.json'
   assert.deepEqual(registry.materials.splice(3, 1), [cart])
   const cartUnit = readJson<{ unit: { orientationGoalId: string; compositionNodeId: string } }>(`curricula/${cart}`).unit
