@@ -1144,7 +1144,9 @@ export const applyCompositionViewProjection = (
     // The catalog localizes titles, but its subject and the view's main labels stay in the source language.
     // Keep that identity separate from presentation, including when two different sections translate alike.
     const english = learnerLanguage === 'en'
-    const subjectTitle = (english && entry.meta.subject?.trim()) || authoredRootGoal?.title
+    // The Gymnasium overview groups subjects. Its own heading is the catalog root in both languages.
+    const subjectTitle = (english && view.landscapeId !== CANONICAL_GYMNASIUM_ROOT_ID && entry.meta.subject?.trim())
+      || authoredRootGoal?.title
     const presentSection = (goal: UiGoal): UiGoal => {
       if (!english) return goal
       if (goal.id === authoredRootGoal?.id && subjectTitle && goal.title !== subjectTitle) {

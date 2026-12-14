@@ -4,6 +4,7 @@ import { prepareLandscapeEntries } from '../src/hooks/useLandscapes'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import { placeLearnerTreeUnits } from '../src/utils/catalogUnitsByRule'
 import { applyCompositionViewProjection } from '../src/utils/compositionViewRuntime'
+import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 import { buildLearnerUnitMapProjection } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
 import { buildLearnerNavigationProjection } from '../src/utils/learnerTreeProjection'
 import { buildCanonicalFocusScope } from '../src/utils/plannedScope'
@@ -77,4 +78,11 @@ assert.equal(declared.goals.get(section('subject'))?.title, 'Physics course')
 assert.equal(declared.targetByAlias.get(section('subject')), 'root')
 assert(!declared.shownSectionAbove.has(section('subject')))
 assert.deepEqual(declared.childrenByParent.get('root'), [section('upper')])
+
+// The overview groups subjects. Its catalog field "subject" is not a subject heading.
+const overview = { ...catalog('Gymnasium (DE)'), landscapeId: CANONICAL_GYMNASIUM_ROOT_ID, subject: 'Gymnasium (Deutschland)' }
+const overviewView = { ...view, landscapeId: overview.landscapeId, rootNodes: [{ ...subject, label: overview.title }] }
+const overviewEntries = prepareLandscapeEntries([overview])
+assert.deepEqual(applyCompositionViewProjection(overviewEntries, overviewView, 'en'),
+  applyCompositionViewProjection(overviewEntries, overviewView, 'de'))
 console.log('Cockpit section titles, subject rows and focus scopes passed.')
