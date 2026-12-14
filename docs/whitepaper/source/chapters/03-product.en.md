@@ -18,13 +18,19 @@ Curricula, module handbooks, and standards provide the authoritative requirement
 
 This creates several possible learning paths rather than one fixed sequence. Formal checks safeguard the structure, for example against cycles. Content quality assurance also checks whether goals are correct in their subject and their prerequisites make educational sense (section 5.1). The [graph definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition/) explains the formal model; changes are versioned and reviewed (section 6).
 
+A **learning unit** groups goals that belong together. The **learning map** in the Cockpit shows them unit by unit: an introduction shows what the unit is about and what it is good for. The learning goals follow, with the tasks in which learners apply on their own what they have learned. Arrows lead from preparation to application. Larger units contain further units, so the map leads from the subject through school stage, year and topic area to the individual goal.
+
+::figure{#fig:learning-map-unit}
+
+Stage plans place the units for the relevant state and programme duration. Within a plan, “after” can suggest an order among reachable units. The prerequisites of an individual goal determine which foundations the learner still needs.
+
 #### Cross-Subject Prerequisites: Mathematics and Physics
 
-**The learning map already connects Mathematics and Physics through specific `requires` links.** For example, “Describe motions using distance-time diagrams” requires “Read axes, scales and units,” among other foundations. For “Investigate Motions with Diagrams”, learners also need to determine the change per unit of time from two measurements and the interval between them.
+**The learning map already connects Mathematics and Physics through specific `requires` links.** For example, the Physics goal “Uniform Motion and Velocity” requires “Measure Motions and Represent Them in a Time-Position Graph” and also the Mathematics goal “Describe linear functions”. Selecting a goal on the learning map shows at the edges what it needs from other units and where it is needed later.
+
+::figure{#fig:learning-map-connections}
 
 The mathematical foundations retain their own learning-goal IDs and previously recorded progress. SkillPilot can therefore take that progress into account when learning Physics too. The personal selection also includes the prerequisites it needs. A mathematical foundation can therefore belong to learning Physics without selecting the entire Mathematics curriculum.
-
-A **learning unit** groups related goals. Stage plans place them for the relevant state and programme duration. Within a plan, “after” can suggest an order among reachable units. The prerequisites of an individual goal determine which foundations the learner still needs.
 
 #### Four Levels of Personalization
 
@@ -83,13 +89,13 @@ The path to a learning goal depends on what needs to be learned. SkillPilot comb
 - **Memorization:** Vocabulary, notation, or selected formulas are reviewed as needed.
 - **Independent application:** Practice and assessment tasks require independent work, for example on paper followed by a photo upload. The coach discusses and assesses solutions according to the requirements of each task.
 
-Within a context such as “Mathematics, Year 7” or “Advanced Physics Course, Hesse, Abitur Preparation,” **modeled learning routes** connect these forms of learning. One possible route leads from orientation through guided understanding to independent application. Necessary memorization can run in parallel. Prerequisites and the current learning state determine the next permitted step; there is no rigid four-step sequence. The appendix provides a schematic example.
+A **learning unit** connects these forms of learning, as the learning map in section 3.1 shows: the introduction provides orientation, learners work through the learning goals in conversation with the coach, and the tasks require independent application. Flashcards for a learning goal are added once that goal is complete. Prerequisites and the current learning state determine the next permitted step; there is no rigid sequence.
 
-**Orientation** helps learners experience the purpose of a topic and the concrete possibilities it offers. It invites personal engagement and does not test subject knowledge. Merely selecting a suggested interest first starts the corresponding follow-up. For this goal type, the existing mastery state means completed orientation, not subject mastery; no additional completion marker is stored.
+**Orientation** opens a learning unit. The introduction shows what this part of the curriculum is about and what it is good for, and it is meant to spark curiosity. In the Cockpit in section 3.1 it asks how far a cart could have travelled when it is back at the same mark. An introduction does not test subject knowledge and fixes no direction: all the topic areas it names are learned. For this goal type, the existing mastery state means completed orientation, not subject mastery; no additional completion marker is stored.
 
 For content that needs to be memorized, **spaced repetition** complements work with explanations and tasks: the flashcard system (SRS) schedules when cards are reviewed, while the skill graph determines the next learning goals. Ordinary flashcard practice changes only the review schedule. Mastery of a memorization goal is derived from server-side card state and the separate **Verified Recall**, an unaided recall check. This distinction also remains visible in the Cockpit.
 
-**Practice and assessment nodes** lead to independent application. In lower-secondary mathematics, year-level exams are organized under “Exams for Year …”; upper-secondary education adds appropriate course and Abitur exam tasks. Their review status is part of the respective curriculum’s quality assurance. Further task formats, for example for programming, writing, or speaking, can be added.
+**Practice and assessment tasks** lead to independent application. A task belongs to the unit of the learning goals it examines; upper-secondary education adds appropriate course and Abitur exam tasks. Their review status is part of the respective curriculum’s quality assurance. Further task formats, for example for programming, writing, or speaking, can be added.
 
 Learners who already know the topic can go to the unit’s assessment goal and start an available assessment directly. Their performance provides the evidence. What a passed assessment establishes depends on the performance actually required and its assessment criteria. A written analysis, for example, does not establish that the learner carried out an experiment.
 

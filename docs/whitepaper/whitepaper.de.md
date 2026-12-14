@@ -1,5 +1,5 @@
 # SkillPilot Whitepaper (DE)
-**Version:** 1.0.28 · **Projekt:** SkillPilot · *Ein Teil der Illustrationen ist KI-generiert.*
+**Version:** 1.0.29 · **Projekt:** SkillPilot · *Ein Teil der Illustrationen ist KI-generiert.*
 
 ---
 
@@ -87,13 +87,23 @@ Lehrpläne, Modulhandbücher und Standards liefern die verbindlichen Anforderung
 
 So entstehen mehrere mögliche Lernwege statt einer einzigen starren Reihenfolge. Formale Prüfungen sichern die Struktur ab, etwa gegen Zirkelbezüge. Die inhaltliche Qualitätssicherung prüft darüber hinaus, ob die Ziele fachlich richtig und ihre Voraussetzungen didaktisch sinnvoll sind (Abschnitt 5.1). Die [Graph-Definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition.de/) erläutert das formale Modell; Änderungen werden versioniert und geprüft (Abschnitt 6).
 
+Eine **Lerneinheit** bündelt Ziele, die fachlich zusammengehören. Die **Lernkarte** im Cockpit zeigt die Lernlandkarte Einheit für Einheit: Ein Einstieg zeigt, worum es geht und wozu es gut ist. Darauf folgen die Lernziele und die Aufgaben, in denen das Gelernte selbstständig angewendet wird. Die Pfeile führen von der Vorbereitung zur Anwendung. Größere Einheiten enthalten weitere Einheiten; so führt die Karte vom Fach über Schulstufe, Jahrgang und Themenbereich bis zum einzelnen Ziel.
+
+![Lernkarte der Einheit „Ort, Geschwindigkeit und Strecke“: ein Einstieg, drei Lernziele und drei Prüfungen, mit Pfeilen verbunden. Einstieg, erstes Lernziel und seine Prüfung sind abgehakt, ein Lernziel ist aktiv.](learning-map-unit.de.png)
+
+*Die Lerneinheit „Ort, Geschwindigkeit und Strecke“ auf der Lernkarte, mit Beispieldaten einige Lernschritte nach dem Cockpit oben: Einstieg, erstes Lernziel und seine Prüfung sind geschafft, „Gleichförmige Bewegung und Geschwindigkeit“ ist das aktive Ziel, die übrigen sind offen.*
+
+Stufenpläne ordnen die Einheiten für das jeweilige Bundesland und Dauermodell ein. Innerhalb eines Plans kann »after« eine sinnvolle Reihenfolge unter erreichbaren Einheiten angeben. Ob für ein einzelnes Ziel noch eine Grundlage fehlt, ergibt sich aus seinen fachlichen Voraussetzungen.
+
 #### Fachübergreifende Voraussetzungen: Mathematik und Physik
 
-**Die Lernlandkarte verbindet bereits Mathematik und Physik durch konkrete `requires`-Verknüpfungen.** So setzt „Bewegungen mit Weg-Zeit-Diagrammen beschreiben“ unter anderem „Achsen, Skalen und Einheiten lesen“ voraus. Bei „Bewegungen mit Diagrammen untersuchen“ kommt eine weitere Grundlage hinzu. Lernende bestimmen aus zwei Messwerten und dem Zeitintervall die Änderung pro Zeiteinheit.
+**Die Lernlandkarte verbindet bereits Mathematik und Physik durch konkrete `requires`-Verknüpfungen.** So setzt das Physikziel „Gleichförmige Bewegung und Geschwindigkeit“ neben „Bewegungen messen und im t-s-Diagramm darstellen“ auch das Mathematikziel „Lineare Funktionen beschreiben“ voraus. Wer ein Ziel auf der Lernkarte auswählt, sieht am Rand, was es aus anderen Einheiten braucht und wo es später gebraucht wird.
+
+![Dieselbe Lernkarte mit dem ausgewählten Ziel „Gleichförmige Bewegung und Geschwindigkeit“. Links steht unter „Braucht aus anderen Einheiten“ das Ziel „Lineare Funktionen beschreiben“, rechts unter „Wird gebraucht in anderen Einheiten“ das Ziel „Bezugssysteme und Geschwindigkeitsüberlagerung“.](learning-map-connections.de.png)
+
+*Dieselbe Einheit mit ausgewähltem Ziel: Hervorgehoben sind seine Voraussetzung in der Einheit und die Schritte, die darauf aufbauen. Links steht die Voraussetzung aus der Mathematik, rechts ein Ziel einer anderen Physikeinheit, das dieses Ziel braucht.*
 
 Die mathematischen Grundlagen behalten ihre eigenen Lernziel-IDs und den bereits gespeicherten Lernstand. SkillPilot kann diesen Stand dadurch auch beim Lernen in Physik berücksichtigen. Die persönliche Auswahl umfasst auch die dafür notwendigen Voraussetzungen. Eine mathematische Grundlage kann so zum Lernen in Physik gehören, ohne dass zugleich das gesamte Mathematikcurriculum ausgewählt wird.
-
-Eine **Lerneinheit** bündelt Ziele, die fachlich zusammengehören. Stufenpläne ordnen sie für das jeweilige Bundesland und Dauermodell ein. Innerhalb eines Plans kann »after« eine sinnvolle Reihenfolge unter erreichbaren Einheiten angeben. Ob für ein einzelnes Ziel noch eine Grundlage fehlt, ergibt sich aus seinen fachlichen Voraussetzungen.
 
 #### Vier Ebenen der Personalisierung
 
@@ -152,13 +162,13 @@ Der Weg zum Lernziel hängt davon ab, was gelernt werden soll. SkillPilot verbin
 - **Sich merken:** Vokabeln, Notation oder ausgewählte Formeln werden bei Bedarf gezielt wiederholt.
 - **Selbstständig Anwenden:** Übungs- und Prüfungsaufgaben verlangen eine eigenständige Bearbeitung, etwa auf Papier mit anschließendem Foto-Upload. Der Coach bespricht und bewertet Lösungen nach den jeweiligen Aufgabenvorgaben.
 
-In einem Kontext wie „Mathematik, Jahrgangsstufe 7“ oder „Leistungskurs Physik, Hessen, Abiturvorbereitung“ verbinden **modellierte Lernrouten** diese Lernformen. Eine mögliche Route führt von Orientierung über angeleitetes Verstehen zur selbstständigen Anwendung. Notwendiges Memorieren kann parallel laufen. Die Voraussetzungen und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt; es gibt keinen starren Vier-Schritte-Ablauf. Ein schematisches Beispiel zeigt der Anhang.
+Eine **Lerneinheit** verbindet diese Lernformen, wie die Lernkarte in Abschnitt 3.1 zeigt: Der Einstieg gibt Orientierung, die Lernziele werden im Gespräch mit dem Coach erarbeitet, und die Aufgaben verlangen die selbstständige Anwendung. Karteikarten zu einem Lernziel kommen hinzu, sobald dieses Ziel geschafft ist. Die Voraussetzungen und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt; es gibt keinen starren Ablauf.
 
-**Orientierung** macht den Sinn eines Themas und seine konkreten Möglichkeiten erfahrbar. Sie lädt zur persönlichen Auseinandersetzung ein und prüft kein Fachwissen. Die bloße Auswahl eines vorgeschlagenen Interesses startet zunächst die dazu passende Vertiefung. Der vorhandene Mastery-Zustand bedeutet bei diesem Zieltyp abgeschlossene Orientierung, keine fachliche Beherrschung; ein zusätzlicher Abschlussmarker wird nicht gespeichert.
+**Orientierung** eröffnet eine Lerneinheit. Der Einstieg zeigt, worum es in diesem Teil des Lehrplans geht und wozu er gut ist, und er soll neugierig machen. Im Cockpit in Abschnitt 3.1 fragt er, wie weit ein Wagen gefahren sein kann, der wieder an derselben Marke steht. Ein Einstieg prüft kein Fachwissen und legt keine Richtung fest: Die Themenbereiche, die er nennt, werden alle gelernt. Der vorhandene Mastery-Zustand bedeutet bei diesem Zieltyp abgeschlossene Orientierung, keine fachliche Beherrschung; ein zusätzlicher Abschlussmarker wird nicht gespeichert.
 
 Für notwendige Merkinhalte ergänzt **Spaced Repetition** die Arbeit mit Erklärungen und Aufgaben: Das Karteikartensystem (SRS) plant, wann Karten wiederholt werden, während der Skill-Graph die nächsten Lernziele bestimmt. Gewöhnliches Karteikartenüben verändert nur den Wiederholungsplan. Die Beherrschung eines Memorierziels wird aus dem serverseitigen Kartenstatus und dem gesonderten **Verified Recall**, einem Abruf ohne Hilfen, abgeleitet. Diese Trennung bleibt auch im Cockpit sichtbar.
 
-**Übungs- und Prüfungsknoten** führen zur eigenständigen Anwendung. In Mathematik Sek I sind Jahrgangsprüfungen unter „Prüfungen Jahrgangsstufe …“ eingeordnet; in Sek II kommen passende Klausur- und Abituraufgaben hinzu. Ihr Prüfstand gehört zur jeweiligen Curriculum-QS. Weitere Aufgabenformate, etwa für Programmieren, Schreiben oder Sprechen, bleiben ausbaubar.
+**Übungs- und Prüfungsaufgaben** führen zur eigenständigen Anwendung. Eine Aufgabe steht in der Einheit der Lernziele, die sie prüft; in der Sek II kommen passende Klausur- und Abituraufgaben hinzu. Ihr Prüfstand gehört zur jeweiligen Curriculum-QS. Weitere Aufgabenformate, etwa für Programmieren, Schreiben oder Sprechen, bleiben ausbaubar.
 
 Wer das Thema bereits kennt, kann am Prüfungsziel der Einheit eine angebotene Prüfung direkt beginnen. Ein Ergebnis wird erst durch die gezeigte Leistung belegt. Was eine bestandene Prüfung belegt, bestimmen die tatsächlich geforderte Leistung und ihr Bewertungsmaßstab. Eine schriftliche Auswertung belegt beispielsweise keinen selbst durchgeführten Versuch.
 
@@ -397,9 +407,3 @@ Für **Gemini (Beta)** gibt es einen kontrollierten Webtest mit einem privat ein
 **Mehr Transparenz:** [GitHub](https://github.com/enpasos/skillpilot) · [Dokumentation](https://enpasos.github.io/skillpilot/) · [Graph-Definition](https://enpasos.github.io/skillpilot/concept/skill-graph/graph-definition.de/)
 
 ---
-
-## Anhang: Eine modellierte Lernroute
-
-![Schematische Lernroute: von der Orientierung über Grundlagen zur selbstständigen Anwendung](requires-flow.de.svg "width=560")
-
-*Schematische Vertiefung zu Abschnitt 3.3: Orientierung, Verstehen und selbstständige Anwendung sind über Voraussetzungen verbunden; notwendiges Memorieren läuft parallel. Der Graph und der aktuelle Lernstand bestimmen den nächsten zulässigen Schritt, nicht ein starrer Ablauf.*
