@@ -18,12 +18,8 @@ from progress_sprint_evidence import QUESTION, RUBRIC, UNIT, needs_every_part, o
 
 class AcceptanceTest(unittest.TestCase):
     def test_application_needs_both_course_profiles_and_the_exact_reviewed_inputs(self):
-        from progress_sprint_evidence import (APPLICATIONS, CATALOG, GYM, UNITS, REVIEWED_APPLICATIONS,
+        from progress_sprint_evidence import (APPLICATIONS, CATALOG, GYM, UNITS, REVIEWS,
                                               application_cases, exam_digest, review_digest)
-        approved = patch.dict(REVIEWED_APPLICATIONS)
-        approved.start()
-        self.addCleanup(approved.stop)
-
         for _, _, subject, key in APPLICATIONS:
             def results():
                 return [result for _, result, _ in application_cases(files.get, subject, key)]
@@ -51,7 +47,7 @@ class AcceptanceTest(unittest.TestCase):
                 "goals": {g["id"]: exam_digest(g) for g in goals[:2]},
                 "offers": {v: hashlib.sha256(v.encode()).hexdigest() for v in views}})
             receipt = json.loads(files[proof + ".actual.json"])
-            REVIEWED_APPLICATIONS[key] = review_digest(exam_digest(task), receipt["review"], receipt["files"])
+            files[REVIEWS] = json.dumps({key: review_digest(exam_digest(task), receipt["review"], receipt["files"])})
             self.assertEqual(results(), [True, subject == "physik", False])
             # Re-hashing a negative review or a different material cannot confer approval.
             invalid = b"NO APPROVAL"

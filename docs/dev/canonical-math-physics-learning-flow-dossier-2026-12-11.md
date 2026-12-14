@@ -210,7 +210,7 @@ Bei einem positiven Bestand $y$ mit $y'=ky$ und $y(0)=y_0>0$ führt die Trennung
 
 ## 3. Umsetzung in sechs Phasen
 
-**So wählen wir die nächste Arbeit.** Vorrang hat die Lücke, die eine selbstständige Leistung verhindert oder mehrere Lernwege gleichzeitig aufhält. Der Product Owner bestätigt bis zu fünf messbare Ergebnisse pro Planungswoche. Sobald alle aktiven Ziele auf `main` belegt sind, beginnt der nächste bestätigte Sprint, auch vor dem geplanten Startdatum. Der vorgesehene Endtermin bleibt bestehen. Für jeden Sprint erklären wir in einem Satz, was Lernende danach besser können. Ein zweiter Satz nennt bei Bedarf den Anlass zum Umsteuern.
+**So wählen wir die nächste Arbeit.** Vorrang hat die Lücke, die eine selbstständige Leistung verhindert oder mehrere Lernwege gleichzeitig aufhält. Seit dem 14. Dezember 2026 hat der Product Owner den Start der Folgesprints bis auf Weiteres freigegeben. Sobald alle aktiven Ziele auf `main` belegt sind, wählt Codex bis zu fünf messbare Ergebnisse für den nächsten Sprint und beginnt sofort. Der vorgesehene Endtermin bleibt bestehen. Für jeden Sprint erklären wir in einem Satz, was Lernende danach besser können. Ein zweiter Satz nennt bei Bedarf den Anlass zum Umsteuern.
 
 **Was bringt uns schneller voran?** Wir können alle Einstiege eines Halbjahrs gemeinsam entwickeln oder erst eine Einheit abschließen und ihren Aufbau auf die nächste übertragen. Bei vergleichbarem Umfang und Anspruch zählt, wie viele Einheiten pro Woche die [vier fachlichen und praktischen Prüfungen](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) bestehen und wo wir nacharbeiten müssen. Fehlen vergleichbare Fälle, bleibt offen, welches Vorgehen schneller ist.
 

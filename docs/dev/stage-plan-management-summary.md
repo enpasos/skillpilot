@@ -1,6 +1,6 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 14. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) beschreibt das Ziel. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse auf main belegt sind. Der Product Owner bestätigt die Ziele. Sind sie erreicht, kann der nächste bestätigte Sprint sofort beginnen.
+**Stand vom 14. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) beschreibt das Ziel. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse auf main belegt sind. Sobald die Ziele erreicht sind, startet Codex den nächsten Sprint. Der Product Owner hat das am 14. Dezember bis auf Weiteres freigegeben.
 
 Für jede der 174 Einheiten entwickeln wir den Kern und seine Erweiterungen einmal. Danach prüfen wir den Lernweg in jedem Kurs. Einzelne Aufgaben und simulierte Gespräche belegen nur Teile davon. Erprobungen mit Lernenden weisen wir gesondert aus.
 
@@ -8,13 +8,19 @@ Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [f
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
+## 14. Dezember 2026, 11:20 MEZ – Was beweist eine bestandene Aufgabe?
+
+**Zwei offene Ziele im [vierten Sprint](https://github.com/enpasos/skillpilot/blob/main/scripts/config/progress-dashboard-sprints.json).** Kann jemand den Becher richtig ausmessen und trotzdem die Bestandsrechnung überspringen? Erreicht der Grundkurs bei komplexen Zahlen einen eigenen Abschluss, wenn die Matrixaufgabe entfällt? Wir prüfen beides zuerst an den Aufgaben und dann in den betroffenen Kursen.
+
+**Dashboard.** Nach [#507](https://github.com/enpasos/skillpilot/pull/507) verglich der laufende Server den neuen Kursbeleg mit der alten Prüfsumme. Die [Gegenprobe](https://github.com/enpasos/skillpilot/blob/main/scripts/test_progress_sprint_evidence.py) liest die Freigabe und das Material aus demselben Stand. Lokal bleiben die vier Kursfälle vor und nach dem Merge erfüllt. Geänderte Inhalte ohne neue Freigabe zählen weiterhin als offen. Keine neuen Abschlüsse bei K1–K13 oder F1–F7, keine neuen realen Stufenpläne und keine Änderung der Rückwärtspfeile.
+
 ## 14. Dezember 2026, 08:47 MEZ – Was verrät die fallende Linie?
 
 Der Wagen fährt zurück. Ob er dabei schneller ist als auf dem Hinweg, entscheiden die Kinder anhand eigener Messwerte. [In Sachsen beginnt das in Klasse 6, im Saarland in Klasse 7](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/early_motion.md). Das Rechnen mit Flächen folgt in Klasse 9 bzw. in der Einführungsphase. In Sachsen lässt sich die Messkarte gleich üben. Der ganze Stapel zählt erst, wenn alle vier Karten lernbar sind.
 
 Der [Vergleich von 350 Kurskombinationen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-measurement-v1/README.md) zeigt 753 statt 757 Rückwärtspfeile. In allen vier saarländischen Kurspaaren lernen die Jugendlichen rechtzeitig, Funktionswerte zu berechnen. So können sie später die Geschwindigkeit eines beschleunigten Wagens zu einem bestimmten Zeitpunkt bestimmen. Fünf lokale Coach-Tests mit simulierten Antworten und Bewertungen verliefen vor und nach der Exportkorrektur gleich. In der Erprobung interessiert uns, ob Lernende Richtung und Tempo auch bei ungenauen Messwerten unterscheiden.
 
-**Lieferstand.** Beide Sprintziele sind auf main belegt. Nach [PR #506](https://github.com/enpasos/skillpilot/pull/506) scheiterte der [Gesamtexport](https://github.com/enpasos/skillpilot/actions/runs/49234138703/job/151464903373) am Format von sechs Physikansichten. [PR #507](https://github.com/enpasos/skillpilot/pull/507) erhält alle 90 Ansichten und prüft das Format schon vor dem Merge. Das Physikpaket besteht die lokale Prüfung. Der Abschluss bleibt bis zur erfolgreichen CI auf main offen. Beide Fächer bleiben auf M7. Keine neuen Abschlüsse bei K1–K13 oder F1–F7 und keine neuen realen Stufenpläne.
+**Lieferstand.** Beide Sprintziele sind auf main belegt. Nach [PR #506](https://github.com/enpasos/skillpilot/pull/506) scheiterte der [Gesamtexport](https://github.com/enpasos/skillpilot/actions/runs/49234138703/job/151464903373) am Format von sechs Physikansichten. [PR #507](https://github.com/enpasos/skillpilot/pull/507) erhält alle 90 Ansichten und prüft das Format schon vor dem Merge. Der [Gesamtexport auf main](https://github.com/enpasos/skillpilot/actions/runs/49254726531/job/151533438951) besteht. Der Abschluss bleibt bis zum Ende der [gesamten CI](https://github.com/enpasos/skillpilot/actions/runs/49254726531) offen. Beide Fächer bleiben auf M7. Keine neuen Abschlüsse bei K1–K13 oder F1–F7 und keine neuen realen Stufenpläne.
 
 ## 13. Dezember 2026, 23:47 MEZ – Was passiert zwischen zwei Messungen?
 

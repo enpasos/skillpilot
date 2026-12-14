@@ -665,7 +665,8 @@ function sprintPoints(sprint,proposal=false) {
 }
 function goalSprint({current,proposal}) {
   const header = current ? `<h2>Sprint ${range(current)}</h2><strong>${caption(current)}</strong>` : '<h2>Aktueller Sprint</h2>'
-  const plan = proposal ? `<details id="proposal" class="outlook panel"><summary>${arrow}${range(proposal)} ·
+  const ready = current?.total > 0 && current.reached === current.total && !proposal?.confirmed
+  const plan = proposal ? `<details id="proposal" class="outlook panel" ${ready ? 'open' : ''}><summary>${arrow}${ready ? 'Nächster Sprint' : range(proposal)} ·
     ${proposal.confirmed?'bestätigt':'Vorschlag, noch nicht bestätigt'}</summary>${sprintPoints(proposal,true)}</details>` : ''
   return `<div class="section-title">${header}</div>
     <article class="week panel">${current ? sprintPoints(current) : 'Aktuell ist kein Sprint bestätigt.'}

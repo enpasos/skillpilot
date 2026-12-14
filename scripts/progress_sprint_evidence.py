@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Sprint checks for specific learning outcomes. Read only the same main revision as the product tree."""
 
+import ast
 import hashlib
 import json
 
@@ -63,17 +64,31 @@ ROUTES = (
      "Frühe Bewegungsmessung", (("Sachsen · Klasse 6", "de-sn-seki"), ("Saarland · Klasse 7", "de-sl-seki"))),
     ("2.2", "cistern_chat", "mathematik", "9cad015d-6dad-5658-bf0e-84529d49dab4",
      "Zisterne im Coach-Chat", (("Grundkurs", "de-by-sekii-gk"), ("Leistungskurs", "de-by-sekii-lk"))),
+    ("2.2", "balance_credit", "mathematik", "9cad015d-6dad-5658-bf0e-84529d49dab4",
+     "Bestandsrechnung getrennt nachweisen", (("Hessen · Leistungskurs", "de-he-sekii-lk"), ("Berlin · Leistungskurs", "de-be-sekii-lk"))),
+    ("1.2.Q4", "complex_credit", "mathematik", "95445a98-d6c5-53e5-b4d9-b11e8a0ea962",
+     "Gemeinsamer Abschluss und Matrixdarstellung", (("Grundkurs", "de-he-sekii-gk"), ("Leistungskurs", "de-he-sekii-lk"))),
 )
 
 
 # Bind the positive reviews to the exact task, handout and independent
 # evidence. The course tests can regenerate placement receipts, not an approval.
-REVIEWED_APPLICATIONS = {
-    "092df3f3-a556-547b-a9cc-3c50e9bbedc2": "f916b2bdbe59f9866ce1fab7b4f31073b9ff085d9f31fe9bc586bda35a2689a5",
-    "9cad015d-6dad-5658-bf0e-84529d49dab4": "cdbb8208588a8c0f15d783a35b541ee8eb482c1cd5fbb97e295b113e7200cf8f",
-    "early_motion": "7a5c21632921fdbb7dbe20ee0259ac4be802b8a011d91df2e10c470b5e7a5357",
-    "cistern_chat": "6ff07a4732fa0e9d93a400c35a561fbd53ee319dc93dca2e814145dbf4984cd2",
-}
+REVIEWS = "scripts/config/progress-dashboard-reviews.json"
+
+
+def reviewed_applications(read):
+    """Use the pins of the measured revision, even if the server started before a merge."""
+    data = read(REVIEWS)
+    if data is not None:
+        return json.loads(data)
+    # Older commits stored the pins in a literal. Never run code from the measured tree.
+    legacy = read("scripts/progress_sprint_evidence.py")
+    if legacy:
+        for node in ast.parse(legacy).body:
+            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "REVIEWED_APPLICATIONS"
+                                                   for t in node.targets):
+                return ast.literal_eval(node.value)
+    return {}
 
 
 def review_digest(task, review, files):
@@ -140,7 +155,7 @@ def application_cases(read, subject, task_id, *, route=None, profiles=()):
                  and sum(points) - min(points) < score.get("passingPoints", 0) <= sum(points)
                  and bool(review) and receipt.get("review") == hashlib.sha256(review).hexdigest()
                  and exam.get("sourceArtifactPath") in files
-                 and REVIEWED_APPLICATIONS.get(key) == review_digest(
+                 and reviewed_applications(read).get(key) == review_digest(
                      exam_digest(task), receipt["review"], receipt if route else files)
                  and all(current_source(source, digest) for source, digest in files.items())
                  and set(other) == set(catalogs) - {subject}

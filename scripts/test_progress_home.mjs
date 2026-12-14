@@ -291,6 +291,16 @@ try {
     assert.ok(await entry.locator('.criteria').isHidden())
     await fits()
 
+    response = structuredClone(measured)
+    const finished = response.sprints.current
+    finished.reached = finished.total
+    Object.assign(finished.goals[0],{current:8,status:'erreicht',criteria:criteria('Mathematikkurs',8,8)})
+    await page.reload()
+    await page.locator('#metrics.goal-summary').waitFor()
+    assert.match(await page.locator('#sprint').innerText(),/2 von 2 Zielen erreicht.*Nächster Sprint.*Vorschlag, noch nicht bestätigt.*Der Zuschnitt/s)
+    assert.ok(await page.locator('#proposal .sprint-points').isVisible())
+    await fits()
+
     response = {...draft,learningGoals}
     await page.reload()
     await page.locator('#metrics.goal-summary').waitFor()
