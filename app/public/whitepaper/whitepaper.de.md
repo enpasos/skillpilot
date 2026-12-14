@@ -73,9 +73,9 @@ Im Lernalltag greifen vier Schritte ineinander: **ein erreichbares Ziel auswähl
 
 Der offizielle Lehrplan bestimmt die Anforderungen. SkillPilot übersetzt sie in konkrete Lernziele und ihre Voraussetzungen. Aus dieser Lernlandkarte, dem gewählten persönlichen Umfang und dem gespeicherten Lernstand ergibt sich, welche Ziele als Nächstes erreichbar sind.
 
-![Aktuelle Cockpit-Ansicht mit Fokus, aktivem Lernziel und Lernfortschritt](current-cockpit.png)
+![Im Physik-Cockpit sind vier Ziele abgehakt. Der markierte Einstieg zeigt einen blauen Wagen neben einem Maßband und die Schaltfläche „Lernen starten“.](current-cockpit.de.png)
 
-*Aus der Anwendung: Im Cockpit stehen Lernlandkarte und aktuelles Ziel nebeneinander. Eine große Aufgabe wird zu einem konkreten nächsten Schritt.*
+*Vier Lernziele sind schon erreicht. Jetzt geht es darum, wie weit der Wagen gefahren sein kann, obwohl er wieder am Ausgangspunkt steht.*
 
 #### Vom Lehrplan zur Lernlandkarte
 
