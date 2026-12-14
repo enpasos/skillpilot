@@ -18,7 +18,7 @@ Grundlage sind die **geltenden Curricula**, etwa staatliche Lehrpläne, Modulhan
 
 **Der Coach begleitet die Arbeit am nächsten Ziel; SkillPilot hält den Fortschritt fest.** Die KI erklärt, gibt Hinweise und bespricht eigene Lösungsversuche. SkillPilot verwaltet den Lernstand und bestimmt die erreichbaren nächsten Ziele. Ein **Lernplan** ergänzt diesen Weg um das Tages- oder Wochenpensum. Er zeigt Rückstand oder Vorarbeit für jedes Fach getrennt, damit aus dem Lehrplan ein überschaubarer Lernalltag wird (Abschnitte 3.2–3.4).
 
-**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben für ihre aktuell geprüften Gymnasialcurricula M7 erreicht**, den vollständig abgeschlossenen maschinellen QS-Stand. Die menschliche Erprobung durch Curriculum Champions wird separat ausgewiesen; M7 bescheinigt keine menschliche Freigabe oder Unterrichtswirksamkeit (Abschnitt 5.1).
+**Mathematik, Physik, Chemie, Biologie und Wirtschaftswissenschaften haben für ihre aktuell geprüften Gymnasialcurricula M7 erreicht**, den vollständig abgeschlossenen maschinellen QS-Stand. Die menschliche Erprobung durch Curriculum Champions wird separat ausgewiesen; M7 bescheinigt keine menschliche Freigabe oder Unterrichtswirksamkeit. Der Ausbau zu didaktisch geprüften Lerneinheiten beginnt in Mathematik und Physik (Abschnitt 5.1).
 
 Als nächster Ausbau sollen **passende Lernmaterialien** wie Bücher, Videos und Übungen an diese Ziele und Lernpläne angebunden werden. Lehrkräfte und Lernende sollen geeignete Angebote selbst auswählen können. Wir beginnen mit Physik Libre (Abschnitt 5.2).
 

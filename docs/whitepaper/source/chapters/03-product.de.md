@@ -99,7 +99,7 @@ Für notwendige Merkinhalte ergänzt **Spaced Repetition** die Arbeit mit Erklä
 
 Wer das Thema bereits kennt, kann am Prüfungsziel der Einheit eine angebotene Prüfung direkt beginnen. Ein Ergebnis wird erst durch die gezeigte Leistung belegt. Was eine bestandene Prüfung belegt, bestimmen die tatsächlich geforderte Leistung und ihr Bewertungsmaßstab. Eine schriftliche Auswertung belegt beispielsweise keinen selbst durchgeführten Versuch.
 
-Für fachliche Einheiten wird ein [neuer Abschlussentwurf](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) beraten: Erarbeiten und direkter Nachweis sollen zum selben ausgewiesenen Anspruch führen. Ein repräsentativer Einheitenabschluss wäre dabei von nachgewiesenen Einzelzielen und einer ausdrücklich geprüften Freigabe für spätere Lernschritte zu unterscheiden. **Die Produktentscheidung und die entsprechende Umstellung stehen aus.** Die hier beschriebene heutige Anrechnung ist kein Beleg für diesen neuen Einheitenabschluss.
+Für den Abschluss ganzer Lerneinheiten wird ein [neuer Entwurf](https://github.com/enpasos/skillpilot/blob/main/docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md) beraten; die Produktentscheidung steht aus, und bis dahin gilt die hier beschriebene Anrechnung.
 
 ### Vom Lehrplan zum Lernalltag: Lernplan und geführter Coach {#sec:learning-plan}
 
