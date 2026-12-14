@@ -10,7 +10,6 @@ export const isRootRoute = (pathname: string) => pathname === '/'
 
 const CORELESS_PUBLIC_PATHS = new Set([
   '/betreuung',
-  '/comics',
   '/lernzielbuch',
   '/lernziel-feedback',
   '/plugins',
@@ -19,7 +18,7 @@ const CORELESS_PUBLIC_PATHS = new Set([
 
 const isCorelessPublicPath = (pathname: string) => {
   const normalized = pathname.replace(/\/+$/u, '')
-  return CORELESS_PUBLIC_PATHS.has(normalized) || normalized.startsWith('/comics/')
+  return CORELESS_PUBLIC_PATHS.has(normalized)
 }
 
 export const shouldRunApplicationCore = (pathname: string) => (

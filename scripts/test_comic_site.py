@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+"""Tests of the idea comics as they are published: pages, printable sheets, images, addresses.
+
+Everything is generated into a temporary folder from the manifests and checked there, so the test
+needs no build. Python standard library only.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import struct
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+import zlib
+from html.parser import HTMLParser
+from pathlib import Path
+
+import comic_sets
+import generate_comic_pages as pages
+from comic_sets import PROJECT_ROOT, ComicSet, load_comic_sets
+from generate_comic_oer_pdfs import encode_qr_matrix, generate_all_oer_pdfs
+
+CONTENT_PACKAGES = [PROJECT_ROOT / "content" / "skillpilot-comics-linalg" / "1.0.0" / "package.json"]
+CC_BY = "https://creativecommons.org/licenses/by/4.0/"
+IPTC_AI = b"http://cv.iptc.org/newscodes/digitalsourcetype/"
+A4 = rb"/MediaBox\s+\[0(?:\.00)?\s+0(?:\.00)?\s+595\.28\s+841\.89\]"
+
+
+def sha256(path: Path) -> str:
+    return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def png_size(data: bytes) -> tuple[int, int]:
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        raise ValueError("no PNG with a leading IHDR chunk")
+    return struct.unpack(">II", data[16:24])
+
+
+def pdf_text(pdf: bytes) -> str:
+    """The page content streams of a sheet, decompressed."""
+    chunks: list[str] = []
+    for match in re.finditer(rb"<<(.*?)>>\s*stream\r?\n", pdf, re.S):
+        header = match.group(1)
+        if b"/Subtype /Image" in header or b"/Filter /FlateDecode" not in header:
+            continue
+        length = int(re.search(rb"/Length\s+(\d+)", header).group(1))
+        chunks.append(zlib.decompress(pdf[match.end():match.end() + length]).decode("latin-1"))
+    return "\n".join(chunks)
+
+
+class Page(HTMLParser):
+    """What a reader without scripts gets from one generated page."""
+
+    def __init__(self, text: str) -> None:
+        super().__init__(convert_charrefs=True)
+        self.lang = ""
+        self.title = ""
+        self.meta: dict[str, str] = {}
+        self.links: list[dict[str, str]] = []
+        self.references: list[str] = []
+        self.images: list[dict[str, str]] = []
+        self.structured: list[dict] = []
+        self.visible: list[str] = []
+        self._stack: list[str] = []
+        self._ld = False
+        self.feed(text)
+        self.close()
+        self.text = " ".join(" ".join(self.visible).split())
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = {name: value or "" for name, value in attrs}
+        if tag == "html":
+            self.lang = values.get("lang", "")
+        elif tag == "meta":
+            key = values.get("name") or values.get("property")
+            if key:
+                self.meta[key] = values.get("content", "")
+        elif tag == "link":
+            self.links.append(values)
+        elif tag == "a":
+            self.references.append(values.get("href", ""))
+        elif tag == "img":
+            self.images.append(values)
+            self.references.append(values.get("src", ""))
+        elif tag == "script":
+            self._ld = values.get("type") == "application/ld+json"
+        if tag not in ("meta", "link", "img", "br"):
+            self._stack.append(tag)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script":
+            self._ld = False
+        if tag in self._stack:
+            while self._stack.pop() != tag:
+                pass
+
+    def handle_data(self, data: str) -> None:
+        if self._ld:
+            self.structured.append(json.loads(data))
+        elif "title" in self._stack and "svg" not in self._stack:
+            self.title += data
+        elif "body" in self._stack and not {"script", "style"} & set(self._stack):
+            self.visible.append(data)
+
+
+class ComicSiteTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.sets = load_comic_sets()
+        cls.site = pages.build_site(cls.sets)
+        cls.origin = cls.sets[0].origin
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls._tmp.name)
+        cls.sheet_count = generate_all_oer_pdfs(cls.out)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls._tmp.cleanup()
+
+    def editions(self):
+        for comic_set in self.sets:
+            for comic in comic_set.comics:
+                for lang in comic_set.languages:
+                    if comic_set.has_edition(comic, lang):
+                        yield comic_set, comic, lang
+
+    def page(self, path: str) -> Page:
+        relative = path.removeprefix("/comics").strip("/")
+        return Page(self.site[f"{relative}/index.html" if relative else "index.html"])
+
+    def test_every_original_is_the_reviewed_image_and_has_its_runtime_copy(self) -> None:
+        for comic_set in self.sets:
+            ledger = json.loads((comic_set.source_dir / "comic-qa.json").read_text(encoding="utf-8"))
+            reviewed = {(record["slug"], record["language"]): record for record in ledger["records"]}
+            editions = [(comic["assetSlug"], lang) for s, comic, lang in self.editions() if s is comic_set]
+            self.assertEqual(sorted(reviewed), sorted(editions), "every edition has exactly one review record")
+            for key, record in reviewed.items():
+                source = PROJECT_ROOT / record["sourceAssetPath"]
+                data = source.read_bytes()
+                self.assertEqual(png_size(data), tuple(record["dimensions"]), source.name)
+                self.assertEqual(record["assetSha256"], sha256(source), f"{source.name} changed after its review")
+                self.assertEqual(record["gateSApproved"], "yes")
+                self.assertEqual(record["gateVApproved"], "yes")
+                self.assertEqual(record["gateVApprovedAssetSha256"], record["assetSha256"])
+                runtime = comic_set.public_dir / source.name
+                self.assertEqual(data, runtime.read_bytes(), f"{runtime} is no copy of its original")
+
+    def test_every_web_image_is_derived_from_the_current_original_and_describes_itself(self) -> None:
+        for comic_set in self.sets:
+            web = comic_set.source_dir / "web"
+            sidecar = json.loads((web / "web-images.json").read_text(encoding="utf-8"))
+            self.assertEqual(sidecar["signature"], comic_set.signature)
+            box = comic_set.signature_box
+            self.assertEqual(sidecar["signatureBoxPx"], list(box) if box else None)
+            records = {(record["assetSlug"], record["language"]): record for record in sidecar["records"]}
+            expected = {(comic["assetSlug"], lang) for s, comic, lang in self.editions() if s is comic_set}
+            self.assertEqual(set(records), expected)
+            named: set[str] = set()
+            for (asset, lang), record in records.items():
+                source = comic_set.source_dir / f"{asset}.{lang}.png"
+                self.assertEqual(
+                    record["sourceSha256"], sha256(source),
+                    f"{asset}.{lang}: run python3 scripts/derive_comic_web_images.py after replacing an original",
+                )
+                self.assertEqual(set(record["files"]), {"page", "thumb", "og"})
+                for kind, entry in record["files"].items():
+                    file = web / entry["name"]
+                    self.assertEqual(entry["sha256"], sha256(file), f"{file.name} is not the derived file")
+                    data = file.read_bytes()
+                    # The description travels with the file: made with a trained model, and where it belongs.
+                    self.assertIn(IPTC_AI, data, f"{file.name} lacks its digital source type")
+                    self.assertIn(f"{self.origin}/comics/".encode(), data, f"{file.name} lacks its page address")
+                    self.assertLess(len(data), 400_000, f"{file.name} is too heavy for a page")
+                    named.add(file.name)
+            on_disk = {p.name for p in web.iterdir() if p.suffix in (".webp", ".jpg")}
+            self.assertEqual(on_disk, named, "the web folder holds exactly the derived images")
+
+    def test_every_sheet_has_two_a4_pages_metadata_and_links_that_lead_to_its_comic(self) -> None:
+        self.assertEqual(self.sheet_count, len(list(self.editions())))
+        for comic_set, comic, lang in self.editions():
+            name = f"{comic['assetSlug']}.{lang}.oer.pdf"
+            pdf = (self.out / comic_set.course_slug / comic_set.unit_slug / name).read_bytes()
+            self.assertTrue(pdf.startswith(b"%PDF-1."), name)
+            self.assertEqual(len(re.findall(rb"/Type\s+/Page\b", pdf)), 2, f"{name}: comic page and teacher page")
+            self.assertEqual(len(re.findall(A4, pdf)), 2, f"{name}: both pages are A4")
+            self.assertRegex(pdf, rb"/Subtype\s+/Image\s+/Width\s+1512\s+/Height\s+2688", name)
+
+            # Machine-readable: the licence of the sheet, who to credit, where it lives, how the image was made.
+            self.assertRegex(pdf, rb"/Type\s+/Metadata\s+/Subtype\s+/XML", name)
+            page_url = comic_set.origin + comic_set.comic_page_path(comic, lang)
+            for needle in (CC_BY, page_url, "xmpRights:Marked", "cc:license", "DigitalSourceType", "SkillPilot"):
+                self.assertIn(needle.encode(), pdf, f"{name}: metadata lacks {needle}")
+
+            links = [m.group(1).decode("ascii") for m in re.finditer(rb"/URI\s+\(([^)]+)\)", pdf)]
+            self.assertTrue(all(link.startswith(f"{comic_set.origin}/") for link in links), f"{name}: {links}")
+            self.assertIn(f"{page_url}?via=pdf", links, f"{name}: the sheet leads to its comic page")
+            for link in links:
+                path = link.removeprefix(comic_set.origin).split("?")[0]
+                if path.startswith("/comics"):
+                    relative = path.removeprefix("/comics").strip("/")
+                    self.assertIn(f"{relative}/index.html" if relative else "index.html", self.site,
+                                  f"{name}: {link} names no generated page")
+
+            text = pdf_text(pdf)
+            self.assertIn("CC BY 4.0", text, name)
+            self.assertIn("skillpilot.com", text, name)
+            self.assertNotIn("**", text, f"{name}: raw markup in the sheet")
+
+    def test_the_qr_code_carries_the_address_that_opens_the_answer(self) -> None:
+        for comic_set, comic, lang in self.editions():
+            url = f"{comic_set.origin}{comic_set.comic_page_path(comic, lang)}?via=qr"
+            grid = encode_qr_matrix(url)
+            size = len(grid)
+            self.assertIn(size, (25, 29, 33, 37), url)
+            for row, column in ((0, 0), (0, size - 7), (size - 7, 0)):
+                self.assertTrue(grid[row][column])
+                self.assertTrue(grid[row + 3][column + 3])
+                self.assertFalse(grid[row + 1][column + 1])
+        self.assertIn("via=qr", pages.QR_SCRIPT)
+        self.assertIn("'answer'", pages.QR_SCRIPT)
+
+    def test_a_comic_page_is_complete_without_scripts(self) -> None:
+        for comic_set, comic, lang in self.editions():
+            edition = comic[lang]
+            path = comic_set.comic_page_path(comic, lang)
+            url = comic_set.origin + path
+            page = self.page(path)
+            self.assertEqual(page.lang, lang, path)
+            self.assertTrue(page.title.startswith(edition["title"]), page.title)
+            self.assertTrue(page.meta["description"].startswith(edition["summary"]), path)
+            self.assertIn("index", page.meta["robots"])
+
+            canonical = [link["href"] for link in page.links if link.get("rel") == "canonical"]
+            self.assertEqual(canonical, [url])
+            alternates = {link["hreflang"]: link["href"] for link in page.links if link.get("hreflang")}
+            for other in comic_set.languages:
+                if comic_set.has_edition(comic, other):
+                    self.assertEqual(alternates[other], comic_set.origin + comic_set.comic_page_path(comic, other))
+            default = pages.DEFAULT_LANGUAGE if pages.DEFAULT_LANGUAGE in alternates else comic_set.first_language
+            self.assertEqual(alternates["x-default"], alternates[default], f"{path}: address for an unknown language")
+            self.assertIn(CC_BY, [link["href"] for link in page.links if link.get("rel") == "license"])
+            self.assertTrue(page.meta["og:image"].endswith(".og.jpg"))
+            self.assertEqual(page.meta["og:url"], url)
+
+            # What a visitor reads: the idea, the sheet, the comic, the question with its answer, the way on.
+            for needle in (edition["title"], edition["summary"], edition["openQuestion"],
+                           edition["openQuestionAnswer"], *edition["panels"]):
+                self.assertIn(" ".join(needle.split()), page.text, f"{path}: missing text")
+            pdf_path = comic_set.asset_path(comic, lang, "oer.pdf")
+            self.assertIn(pdf_path, page.references, f"{path}: no printable sheet")
+            self.assertIn(f"/learner/{comic['goalId']}?l={comic_set.manifest['landscapeId']}", page.references)
+            comic_image = page.images[0]
+            self.assertEqual(comic_image["alt"], edition["altText"])
+            self.assertTrue(comic_image["src"].endswith(f".{lang}.page.webp"))
+            # The page shows the derived image, never the 3.9 MB original.
+            self.assertFalse([ref for ref in page.references if ref.endswith(".png")], path)
+
+            graph = page.structured[0]["@graph"]
+            resource = next(node for node in graph if node["@type"] == "LearningResource")
+            self.assertEqual(resource["url"], url)
+            self.assertEqual(resource["name"], edition["title"])
+            self.assertEqual(resource["inLanguage"], lang)
+            self.assertEqual(resource["license"], CC_BY)
+            self.assertIs(resource["isAccessibleForFree"], True)
+            self.assertEqual(resource["teaches"], edition["goalTitle"])
+            self.assertEqual(resource["encoding"]["contentUrl"], comic_set.origin + pdf_path)
+            self.assertEqual(resource["encoding"]["encodingFormat"], "application/pdf")
+            self.assertIn("TrainedAlgorithmicMedia", resource["image"]["digitalSourceType"])
+            crumbs = next(node for node in graph if node["@type"] == "BreadcrumbList")
+            self.assertEqual(crumbs["itemListElement"][-1]["item"], url)
+
+    def test_every_reference_on_every_page_leads_somewhere(self) -> None:
+        assets = set()
+        for comic_set, comic, lang in self.editions():
+            assets.add(comic_set.asset_path(comic, lang, "oer.pdf"))
+            for image in (comic_set.source_dir / "web").iterdir():
+                assets.add(f"{comic_set.unit_path}/{image.name}")
+        html_pages = [name for name in self.site if name.endswith(".html")]
+        self.assertGreater(len(html_pages), 4)
+        for name in html_pages:
+            page = Page(self.site[name])
+            self.assertTrue(page.references, name)
+            for reference in page.references:
+                path = reference.split("?")[0].split("#")[0]
+                if not path.startswith("/comics"):
+                    self.assertTrue(path == "/" or path.startswith(("/learner/", "/imprint", "/privacy")),
+                                    f"{name}: unexpected reference {reference}")
+                    continue
+                if "." in path.rsplit("/", 1)[-1]:
+                    self.assertIn(path, assets, f"{name}: {reference} names no file")
+                else:
+                    relative = path.removeprefix("/comics").strip("/")
+                    self.assertIn(f"{relative}/index.html" if relative else "index.html", self.site,
+                                  f"{name}: {reference} names no page")
+
+    def test_overviews_list_every_comic_of_their_scope(self) -> None:
+        for comic_set in self.sets:
+            for lang in comic_set.languages:
+                comics = [c for c in comic_set.comics if comic_set.has_edition(c, lang)]
+                expected = [comic_set.comic_page_path(c, lang) for c in comics]
+                for path in (comic_set.unit_page_path(lang), pages.course_page_path(comic_set, lang),
+                             pages.root_page_path(lang)):
+                    page = self.page(path)
+                    self.assertEqual(page.lang, lang, path)
+                    listed = [ref for ref in page.references if ref in expected]
+                    self.assertEqual(listed, expected, f"{path}: comics in their order")
+                    items = page.structured[0]["mainEntity"]["itemListElement"]
+                    self.assertTrue({comic_set.origin + p for p in expected} <= {item["url"] for item in items})
+
+    def test_the_sitemap_names_every_page_once_with_its_languages(self) -> None:
+        namespaces = {
+            "s": "http://www.sitemaps.org/schemas/sitemap/0.9",
+            "x": "http://www.w3.org/1999/xhtml",
+            "i": "http://www.google.com/schemas/sitemap-image/1.1",
+        }
+        root = ET.fromstring(self.site["sitemap.xml"].encode("utf-8"))
+        locations = [url.find("s:loc", namespaces).text for url in root.findall("s:url", namespaces)]
+        expected = []
+        for name in self.site:
+            if name.endswith("index.html"):
+                relative = name.removesuffix("index.html").strip("/")
+                expected.append(f"{self.origin}/comics" + (f"/{relative}" if relative else ""))
+        self.assertEqual(sorted(locations), sorted(expected))
+        for url in root.findall("s:url", namespaces):
+            alternates = [link.get("href") for link in url.findall("x:link", namespaces)]
+            self.assertIn(url.find("s:loc", namespaces).text, alternates)
+        self.assertEqual(len(root.findall("s:url/i:image", namespaces)), len(list(self.editions())))
+        robots = (PROJECT_ROOT / "app" / "public" / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn(f"Sitemap: {self.origin}/comics/sitemap.xml", robots)
+
+    def test_the_catalog_lists_every_edition_with_sheet_and_licence(self) -> None:
+        catalog = json.loads(self.site["catalog.json"])
+        items = [entry["item"] for entry in catalog["itemListElement"]]
+        self.assertEqual(len(items), len(list(self.editions())))
+        for item in items:
+            self.assertEqual(item["license"], CC_BY)
+            self.assertTrue(item["encoding"]["contentUrl"].endswith(".oer.pdf"))
+
+    def test_the_not_found_page_is_never_indexed(self) -> None:
+        page = Page(self.site["404.html"])
+        self.assertEqual(page.meta["robots"], "noindex")
+        self.assertFalse([link for link in page.links if link.get("rel") == "canonical"])
+
+    def test_a_two_letter_last_segment_is_always_a_language(self) -> None:
+        original = self.sets[0]
+
+        def variant(**changes) -> ComicSet:
+            manifest = json.loads(json.dumps(original.manifest))
+            for key, value in changes.items():
+                if key == "comicSlug":
+                    manifest["handouts"][0]["routeSlug"] = value
+                else:
+                    manifest[key] = value
+            return ComicSet(original.manifest_path, manifest)
+
+        comic_sets._check(variant())
+        for broken in (
+            variant(comicSlug="en"), variant(comicSlug="Row"), variant(comicSlug="row_picture"),
+            variant(comicSlug=original.comics[1]["routeSlug"]), variant(unitSlug="de"), variant(courseSlug="fr"),
+            variant(firstLanguage="fr"), variant(languages=["de", "english"]), variant(schemaVersion=1),
+        ):
+            with self.assertRaises(ValueError):
+                comic_sets._check(broken)
+
+    def test_published_material_links_still_lead_to_a_comic_page(self) -> None:
+        addresses = {
+            self.origin + comic_set.comic_page_path(comic, lang) for comic_set, comic, lang in self.editions()
+        }
+        for package in CONTENT_PACKAGES:
+            for material in json.loads(package.read_text(encoding="utf-8"))["materials"]:
+                for url in [material["url"], *[t["url"] for t in material.get("translations", [])]]:
+                    self.assertIn(url, addresses, f"{package.parent.parent.name}: {url} leads to no comic page")
+
+    def test_the_app_links_through_an_index_that_equals_the_manifests(self) -> None:
+        self.assertEqual(
+            pages.APP_INDEX.read_text(encoding="utf-8"), pages.build_app_index(self.sets),
+            "app/src/generated/comicIndex.ts is outdated: run python3 scripts/deploy_comics.py",
+        )
+
+    def test_a_package_build_gets_an_empty_index_in_its_place(self) -> None:
+        # The index names goals of the repository's curricula, which a package-consumer build must not carry.
+        constants = re.compile(r"^export const (\w+)", re.MULTILINE)
+        stand_in = (PROJECT_ROOT / "app/src/packageConsumer/comicIndex.ts").read_text(encoding="utf-8")
+        self.assertEqual(
+            sorted(constants.findall(stand_in)),
+            sorted(constants.findall(pages.APP_INDEX.read_text(encoding="utf-8"))),
+            "app/src/packageConsumer/comicIndex.ts must export the constants of the generated index",
+        )
+        self.assertNotRegex(stand_in, r"[0-9a-f]{8}-[0-9a-f]{4}-|/comics")
+        self.assertRegex(
+            (PROJECT_ROOT / "app/vite.config.ts").read_text(encoding="utf-8"),
+            r"'src', 'generated', 'comicIndex'\),\s*path\.resolve\(APP_ROOT, 'src', 'packageConsumer', 'comicIndex\.ts'\)",
+            "app/vite.config.ts must replace the generated comic index in a package-consumer build",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

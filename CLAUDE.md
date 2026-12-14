@@ -921,6 +921,28 @@ and validate timing against actual combined-map demand. Unmarked support
 references do not imply acquisition placement; this
 flag never changes seeds, prerequisites, mastery or public-view visibility.
 
+**Idea comics lead teachers to SkillPilot (Product Owner, 14 December
+2026).** An idea comic shows the one idea of a learning goal; each has a
+static page and a printable sheet (PDF, CC BY 4.0) that teachers find through
+search engines, OER directories and AI assistants and use without an account.
+What matters is that the sheets lead to SkillPilot and make that step
+attractive; distribution is thought worldwide. One manifest per unit
+(`oer-handouts.json`, listed in `scripts/config/comic-sets.json`) is the only
+source of pages, sheets, sitemap, catalog and the app's index: a further
+unit, course or language is a manifest entry, never a hand-written page or
+application code. Addresses are `/comics/<course>/<unit>/<comic>`, the first
+language of a course bare and every other one with its two-letter code
+appended, and never change once published. The page stays small (title, one
+sentence, sheet, comic, Pilot's question with its answer, the way on);
+what machines need goes into the head and into the files. Reviewed originals
+stay unchanged; published images are derived by hand
+(`scripts/derive_comic_web_images.py`, needs Pillow) and show the frame
+signature `skillpilot.com`. A curriculum alignment is published only after a
+check against its official text. `python3 scripts/deploy_comics.py`
+generates, `python3 scripts/preview_comic_site.py` shows the result locally,
+`npm --prefix app run test:comic-site` checks it. See the decision near the
+top of `AGENTS.md` and `docs/concept/idea-comics.md`.
+
 ## What SkillPilot is
 
 Open-source learning platform that models curricula as **skill graphs** (DAG of
@@ -982,6 +1004,9 @@ npm --prefix app run check:transitive-minimality
 npm --prefix app run validate:learning-units            # learning units in the canonical landscapes (R1, R3, R4, E2)
 npm --prefix app run report:board-order                 # board order rule on the Gymnasium maps (report, no gate)
 python3 scripts/progress_dashboard.py                   # local dashboard: tasks, measured progress, ETA (port 8770)
+python3 scripts/deploy_comics.py                        # idea comics: pages, printable sheets, sitemap, catalog, app index from the manifests
+python3 scripts/preview_comic_site.py                   # look at the generated comic pages and sheets locally (port 8791)
+npm --prefix app run test:comic-site                    # pages, sheets, images and addresses of the idea comics
 python3 scripts/unit_review_report.py --view <viewId> [--section <id or label>]   # read-only review of a view's sections before a cut: official rows per goal, findings, first cut
 npm --prefix app run check:learning-unit-assessments    # unit assessments in the catalog equal their source files
 npm --prefix app run check:memory-deck-origins          # card `originGoalIds` equal the kept card-review records
