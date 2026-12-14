@@ -68,6 +68,8 @@ interface LearningGoal {
   examData?: { coveredGoalIds?: string[]; [key: string]: unknown }
   extendedData?: {
     applicabilityFromRequires?: boolean
+    applicabilityProjection?: string
+    applicabilityMappingInheritance?: string
   }
   tags?: string[]
   phase?: string
@@ -524,6 +526,49 @@ if (!Array.isArray(cup?.requires) || !Array.isArray(cup.examData?.coveredGoalIds
   || sha256WithoutLearningUnitLayer(canonicalMathBytes) !== replayMathDigest()) {
   throw new Error('Invalid Mathematics cup assessment or catalog serialization')
 }
+// Recover the mixed-task layout on the replay copy. Keep the two new
+// assessment identities in the live catalog used for the final compilation.
+const mixedTask = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+const splitTasks = ['95445a98-d6c5-53e5-b4d9-b11e8a0ea962', '29a3514b-f2fa-577f-8888-f0bd6f408194']
+const archivedTask = predecessorGoals.get(mixedTask)
+const sharedApplicability = predecessorGoals.get(splitTasks[0])?.applicability
+const complexExercises = predecessorGoals.get('57f07e66-800c-5f7e-99ab-11dd6e520eb1')
+const retainedExercises = predecessorGoals.get('72c22362-17b9-5b6a-804e-286819e380ef')
+const complexMatrix = predecessorGoals.get('eda8580e-1f10-5dbd-9aaf-92367f40a6bd')
+const matrixPrerequisites = ['9a0987cd-1e6e-5c09-a602-9fda43b8f655', '8dc2c87a-cfc6-5f15-89e5-634107f5c9c7']
+const taskIndex = complexExercises?.contains?.indexOf(splitTasks[0]) ?? -1
+if (!canonicalMath.goals || splitTasks.some(id => canonicalMath.goals?.filter(goal => goal.id === id).length !== 1)
+  || !sharedApplicability?.jurisdiction || !archivedTask || archivedTask.applicability
+  || archivedTask.extendedData?.applicabilityProjection !== 'excluded'
+  || archivedTask.extendedData.applicabilityMappingInheritance !== 'boundary'
+  || Object.keys(archivedTask.extendedData).length !== 2
+  || !complexExercises?.contains || complexExercises.weight !== 16 || taskIndex < 0
+  || complexExercises.contains[taskIndex + 1] !== splitTasks[1]
+  || retainedExercises?.contains?.at(-1) !== mixedTask || !complexMatrix?.requires
+  || JSON.stringify(complexMatrix.requires) !== JSON.stringify(matrixPrerequisites)) {
+  throw new Error('Changed Mathematics complex-number assessment split')
+}
+complexExercises.contains.splice(taskIndex, 2, mixedTask)
+complexExercises.weight -= 1
+retainedExercises.contains.pop()
+complexMatrix.requires[0] = '4f64f771-20ba-581a-86ba-bcdb1759e4d2'
+const matrixReplay = readJson<{
+  currentSha256: string
+  previous: Pick<LearningGoal, 'description' | 'descriptionEn' | 'resourceLinks'>
+}>(resolve(repoRoot, 'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-complex-v1/matrix-replay.json'))
+const matrixTeaching = [complexMatrix.description, complexMatrix.descriptionEn, complexMatrix.resourceLinks]
+if (createHash('sha256').update(JSON.stringify(matrixTeaching)).digest('hex') !== matrixReplay.currentSha256) {
+  throw new Error('Unreviewed change to Mathematics matrix explanation or image')
+}
+Object.assign(complexMatrix, matrixReplay.previous)
+// The predecessor digest also binds the field order. The shared assessment
+// inherited the original jurisdiction list, now absent from the archived goal.
+const earlierTask = Object.fromEntries(Object.entries(archivedTask).map(([field, value]) =>
+  field === 'extendedData' ? ['applicability', structuredClone(sharedApplicability)] : [field, value])) as LearningGoal
+predecessorGoals.set(mixedTask, earlierTask)
+canonicalMath.goals = canonicalMath.goals.filter(goal => !splitTasks.includes(goal.id ?? ''))
+  .map(goal => goal.id === mixedTask ? earlierTask : goal)
+for (const id of splitTasks) predecessorGoals.delete(id)
 // Hamburg, S1/S2: the function mean and its exercise are offered at
 // both levels. Only undo this addition on the layout replay copy. The
 // previous digest still verifies every other goal and placement below.

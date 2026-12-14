@@ -50,6 +50,27 @@ test('upper-stage mathematics checks the stage anchor and every subject route, i
   assert(evaluateDirectAtomicRouteCoverage(broken, scope).missingDirectMotivation.some(item => item.id === first.id))
 })
 
+test('Q4.3 checks both current exams independently and only retains the original as history', () => {
+  const landscape = JSON.parse(readFileSync(resolve(root,
+    'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), 'utf8')) as SkillLandscape
+  const scope = routeProfiles.find(item => item.profileId === 'canonical-math-sek2')!
+  const byId = new Map(landscape.goals.map(item => [item.id, item]))
+  const old = byId.get('a8525adc-fad3-53f5-953f-213bd37b09e8')!
+  assert(old.examData && scope.clusterSelector(old) && !scope.goalSelector(old))
+  assert(scope.goalSelector({ ...old, extendedData: undefined }))
+  assert(scope.goalSelector({ ...old, requires: [] }))
+  assert(!landscape.goals.some(g => g.requires?.some(ref => ref.split(':').at(-1) === old.id)))
+  const terminals = scope.terminalAutonomyClusterIds.flatMap(id => byId.get(id)!.contains)
+  assert(!terminals.includes(old.id) && !scope.terminalAutonomyGoalIds?.includes(old.id))
+  for (const id of ['95445a98-d6c5-53e5-b4d9-b11e8a0ea962', '29a3514b-f2fa-577f-8888-f0bd6f408194']) {
+    const current = byId.get(id)!
+    assert(current.examData && terminals.includes(id) && scope.goalSelector(current))
+    assert(scope.goalSelector({ ...current, extendedData: old.extendedData }))
+    const missing = { ...landscape, goals: landscape.goals.map(g => g === current ? { ...g, requires: [] } : g) }
+    assert(evaluateDirectAtomicRouteCoverage(missing, scope).missingDirectMotivation.some(g => g.id === id))
+  }
+})
+
 test('a G8 upper-stage assessment is not a lower-stage endpoint, but a wrong early placement remains visible', () => {
   const landscape = JSON.parse(readFileSync(resolve(root, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), 'utf8')) as SkillLandscape
   const path = resolve(root, 'curricula/DE/Gymnasium/composition-views/mathematik/de-sh-gk-g8.view.json')

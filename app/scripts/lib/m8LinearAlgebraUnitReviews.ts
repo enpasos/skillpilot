@@ -117,7 +117,7 @@ const currentAlgebraCatalog = 'sha256:c359359ad4ea5e26824dcfae8520cc3805ea78b99d
 const firstAlgebraCatalog = 'sha256:f3c2f71e6ae9f2b03a7b4ae0de491b67c452dd8dc9ed31bea5f4f3caa7981b6d'
 
 /**
- * The Sek I motion branch and the Analysis card addition cannot affect the recorded Linear Algebra course.
+ * The school-only deck rules for motion, analysis and complex numbers cannot affect the recorded Linear Algebra course.
  * Both observed editions have the same 211 goal IDs and 19 decks. The caller passes a goal ID.
  * No ID belongs to REVIEWED, so forDeck returns UNCHANGED before it can read views or origins.
  * Neither a new observation nor a replacement for any of the archived source hashes.
@@ -126,7 +126,7 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
   course: SkillLandscape, recordedCatalogs: readonly string[]): boolean {
   if (name !== 'service/srs/SrsCardScope.java' || course.landscapeId !== '3bdc6a37-9468-50ab-aee4-0a6180db477b'
     || recorded !== 'sha256:c5057da09613c790e981ff1ff8932d0ec9fb446b7d285ec4d2f12d743f32c44c'
-    || sha(source) !== 'sha256:effc028585e982d1a6134d8dda800c3755bd22cca3be7f948a4ca32290309d7b') return false
+    || sha(source) !== 'sha256:ad001e6e12839415aa83f16ae6af787ef1aa09ed305e0c3de19567fdaf1802e8') return false
   // Historical catalogs at 9f3e30ba and 1e4a4b6d. Current content still has to pass every per-unit check.
   if (!recordedCatalogs.length || !recordedCatalogs.every(id =>
     id === firstAlgebraCatalog || id === currentAlgebraCatalog)) return false
@@ -135,12 +135,17 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
     || domain(course.goals.filter(g => g.semanticKind === 'memory')) !==
       'sha256:e81f125738b0ac2bd37f7f3a482849b5d7e88fdf7076f5f975432181ee2b86c5') return false
 
-  // Reverse exactly the reviewed Analysis addition before checking the earlier motion change.
-  const text = source.toString('utf8').replace('Set.of("math_analysis_c16", "math_analysis_c20", "math_analysis_c21")',
+  // Check all three keys before undoing the two school additions. Both intermediate
+  // source hashes are required, as is the hash of the recorded original.
+  const current = source.toString('utf8')
+  const reviewed = [...current.matchAll(/"([0-9a-f-]{36})", new Review\(/g)].map(m => m[1])
+  if (reviewed.length !== 3 || course.goals.some(g => reviewed.includes(g.id))) return false
+  const previous = current.replace('            "1eb0b286-2dac-5164-8d39-cd36c5704bc4", new Review(\n'
+    + '                    Set.of(), Set.of("math_complex_c11"), Set.of()),\n', '')
+  if (sha(Buffer.from(previous)) !== 'sha256:effc028585e982d1a6134d8dda800c3755bd22cca3be7f948a4ca32290309d7b') return false
+  const text = previous.replace('Set.of("math_analysis_c16", "math_analysis_c20", "math_analysis_c21")',
     'Set.of("math_analysis_c20", "math_analysis_c21")')
   if (sha(Buffer.from(text)) !== 'sha256:fbe079553acd125c3ec3e67e507c7842c2846ca1944fac0bd247b3e281274130') return false
-  const reviewed = [...text.matchAll(/"([0-9a-f-]{36})", new Review\(/g)].map(m => m[1])
-  if (reviewed.length !== 2 || course.goals.some(g => reviewed.includes(g.id))) return false
   const start = text.indexOf('        // The new Sek I references')
   const end = text.indexOf('        boolean whole = views.stream()', start)
   const guard = '        Review review = deckId == null ? null : REVIEWED.get(deckId);\n'
@@ -157,19 +162,35 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
 function unchangedAlgebraPractice(courseDir: string, recorded: string | undefined, source: Buffer, course: SkillLandscape,
   catalogs: string[], revision?: string): boolean {
   if (recorded !== 'sha256:62d677e61bb007e77cb5c8af93e37fbf706b68ac1fe79bb0fec9b891b2e7130b'
-    || sha(source) !== 'sha256:34bb302f3a99fbb5e55b293881137930ad06ff549f9b766234891de8a311e1c1'
+    || sha(source) !== 'sha256:ccd04d6feb93b829527a551508c120c2378ee92c46c08fe48f2d9de12577e03a'
     || course.landscapeId !== '3bdc6a37-9468-50ab-aee4-0a6180db477b' || catalogs.length !== 1) return false
   // Walks bind the current course directly. Each exchange also binds its commit.
   const observed = revision === undefined || revision === '1e4a4b6d7d4713e65f8849df2f6ea1cde1aa3a7c' ? currentAlgebraCatalog
     : revision === '9f3e30ba1b42d9ebfc9ab9f72441b82f0712bda9' ? firstAlgebraCatalog : undefined
   if (!observed || catalogs[0] !== observed) return false
+  // The only new branch excludes the former combined school exam and, if empty,
+  // its archive. It shares the existing retirement check with stored plans. Confirm the
+  // exact preceding implementation before checking the shared exercise change.
+  const current = source.toString('utf8')
+  const exam = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+  if (course.goals.some(g => g.id === exam)
+    || !current.includes('CANONICAL_GYMNASIUM_MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";')
+    || !current.includes('&& CANONICAL_GYMNASIUM_MATH_ID.equals(landscape.getLandscapeId())')) return false
+  const before = current
+    .replace('if (catalogRetiredAtom(goal)) {', 'if (goal != null && "atomic".equals(goal.getType()) && goal.getExtendedData() != null\n'
+      + '                        && "excluded".equals(goal.getExtendedData().get("applicabilityProjection"))) {')
+    .replace('                LearningGoal historical = null;\n', '')
+    .replace(/ {20}if \(!ignoreCourseFilters && historicalComplexAssessment\(l, g\)\) \{[\s\S]*?\n {20}\}\n/, '')
+    .replace(/ {16}\/\/ A Land may have filtered out every other child[\s\S]*?\n {16}\}\n/, '')
+    .replace(/ {4}\/\/ A catalog without a matching view offers every filtered atom[\s\S]*?private static boolean catalogRetiredAtom\(LearningGoal goal\) \{[\s\S]*?\n {4}\}\n\n/, '')
+  if (sha(Buffer.from(before)) !== 'sha256:34bb302f3a99fbb5e55b293881137930ad06ff549f9b766234891de8a311e1c1') return false
   const addition = [
     '            if (includeActivities && practiceExercise == null && goal != null && !isSrsGoal(goal)',
     '                    && !isOrientationGoal(goal) && !CompletionProfileCompiler.isAssessment(goal)) {',
     '                practiceExercise = unitLearningMaterialService.goalExercise(landscapeId, activeId, language).orElse(null);',
     '            }',
   ].join('\n') + '\n'
-  if (sha(Buffer.from(source.toString('utf8').replace(addition, ''))) !== recorded
+  if (sha(Buffer.from(before.replace(addition, ''))) !== recorded
     || backendSource(courseDir, 'service/UnitLearningMaterialService.java') !==
       'sha256:354c4c38f41f071c9fca4686cf881e0b875fb1f44a6ea535b0904765f7b1857b') return false
   const repository = resolve(courseDir, '../../../..')

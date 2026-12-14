@@ -30,12 +30,14 @@ const slitReview = process.argv.includes('--single-slit')
 const entryReview = process.argv.includes('--complex-entry')
 const measurementReview = process.argv.includes('--early-measurement')
 const balanceReview = process.argv.includes('--balance')
-const withMaterials = balanceReview || pilotReview || slitReview || entryReview || measurementReview
-assert([balanceReview, measurementReview, entryReview, slitReview, pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
+const complexCreditReview = process.argv.includes('--complex-credit')
+const withMaterials = complexCreditReview || balanceReview || pilotReview || slitReview || entryReview || measurementReview
+assert([complexCreditReview, balanceReview, measurementReview, entryReview, slitReview, pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
   .filter(Boolean).length <= 1, 'Choose one successor')
-const projection = (entryReview || measurementReview || balanceReview) ? await import('../math-physics-learning-flow-20261212-complex-entry-v1/board-check.mts') : undefined
+const projection = (entryReview || measurementReview || balanceReview || complexCreditReview) ? await import('../math-physics-learning-flow-20261212-complex-entry-v1/board-check.mts') : undefined
 const entry = entryReview ? projection : undefined
-const base = balanceReview ? '45f3b6a700774ae9111e39b49be414639603bf9a'
+const base = complexCreditReview ? 'b217fd27439f5c555bf1bb86a15926098edd112d'
+  : balanceReview ? '45f3b6a700774ae9111e39b49be414639603bf9a'
   : measurementReview ? '4c7c6467b41867fcb333577e4607a19be11347bd'
   : entryReview ? '2ed13266f157a6ad918ccf72d8ea6089475b45da'
   : slitReview ? '6531d5371c22afbf8b5d83ced12bc068d5dbfecc'
@@ -416,8 +418,55 @@ if (balanceReview) {
     assert.deepEqual(inserted.sort(), [pool, mean], view)
   }
 }
-const evidence = balanceReview
-  ? new URL('../math-physics-learning-flow-20261214-balance-v1/boards.actual.json', import.meta.url)
+const balanceEvidence = new URL('../math-physics-learning-flow-20261214-balance-v1/boards.actual.json', import.meta.url)
+if (complexCreditReview) {
+  // Compare every board and every reason for a backward arrow, even if the counts match.
+  assert.deepEqual(result.before, JSON.parse(readFileSync(balanceEvidence, 'utf8')).after)
+  assert.deepEqual(after, before)
+  assert.equal(locations.size, 350)
+  const affected = before.filter(row => /^de-(bb|be|de|hb|he|hh)-gym-(sekii-)?math-(gk|lk)/.test(row.view))
+  assert.equal(affected.length, 84)
+  const nw = before.filter(row => /^de-nw-gym-(sekii-)?math-lk(\||$)/.test(row.view))
+  assert.equal(nw.length, 6)
+  assert.deepEqual(locationChanges.map(row => row.view).sort(), [...affected, ...nw].map(row => row.view).sort())
+  const old = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+  const core = '95445a98-d6c5-53e5-b4d9-b11e8a0ea962'
+  const matrix = '29a3514b-f2fa-577f-8888-f0bd6f408194'
+  const equations = '5922affd-b1f9-5ad9-963e-25d3734c3b72'
+  for (const { view, parents } of locationChanges) {
+    const [math] = view.split('|')
+    if (math.startsWith('de-nw-')) {
+      // The product replaces polar form as a prerequisite. Only the two
+      // independent LK goals swap places within their existing section.
+      const [section] = parents
+      assert.equal(parents.length, 1, view)
+      assert.equal(section.id, 'composition:' + math + ':structure:math-layout-sekii-q-topic-248d7dc3-6d85-55b3-8859-584c79869d75')
+      const expected = [...section.before]
+      const at = expected.indexOf('eda8580e-1f10-5dbd-9aaf-92367f40a6bd')
+      assert(at > expected.indexOf(equations) && expected.includes(equations), view)
+      assert.equal(expected[at + 1], '8e18154d-41d6-592e-ba98-537edad338e8', view)
+      expected.splice(at, 2, expected[at + 1], expected[at])
+      assert.deepEqual(section.after, expected, view)
+      continue
+    }
+    // The catalog group and the learner's section reference the same tasks.
+    const lk = math.includes('-lk')
+    const [group, section] = parents
+    assert.equal(parents.length, 2, view)
+    assert.equal(group.id, '57f07e66-800c-5f7e-99ab-11dd6e520eb1', view)
+    assert(section.id.startsWith('composition:' + math + ':') && section.before.includes(equations), view)
+    for (const parent of parents) {
+      const expected = [...parent.before]
+      const at = lk ? expected.indexOf(old) : parent.after.indexOf(core)
+      assert(at >= 0 && (parent === group || at > expected.indexOf(equations)), view)
+      expected.splice(at, lk ? 1 : 0, ...(lk ? [core, matrix] : [core]))
+      assert.deepEqual(parent.after, expected, view)
+    }
+  }
+}
+const evidence = complexCreditReview
+  ? new URL('../math-physics-learning-flow-20261214-complex-v1/boards.actual.json', import.meta.url)
+  : balanceReview ? balanceEvidence
   : measurementReview ? measurementEvidence
   : entryReview
   ? new URL('../math-physics-learning-flow-20261212-complex-entry-v1/boards.actual.json', import.meta.url)
@@ -428,7 +477,7 @@ const evidence = balanceReview
   : representationReview ? representationEvidence
   : tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
 // The motion receipt records the projections and the exact changed arrows.
-const receipt = balanceReview ? { schemaVersion: 1, base, before: result.before, after: result.after,
+const receipt = complexCreditReview || balanceReview ? { schemaVersion: 1, base, before: result.before, after: result.after,
   checkedLocations: locations.size, changedLocations: locationChanges.map(row => row.view) }
   : measurementReview ? { schemaVersion: 1, base, before: result.before, after: result.after, diff } : result
 if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(receipt, null, 2) + '\n')

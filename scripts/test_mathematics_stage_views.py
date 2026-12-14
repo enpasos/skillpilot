@@ -1361,8 +1361,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     expected = [key for key in children if not (course == 'gk' and key in lk_only)]
                     complex_leaf = 'he-upper-4-q4-3-forms-arithmetic-equations'
                     opening = 'd21d3651-bec2-5511-a63b-379438f8d648'
-                    closing = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
-                    self.assertEqual(children[complex_leaf]['goalIds'][-1], closing)
+                    closing = ['95445a98-d6c5-53e5-b4d9-b11e8a0ea962', '29a3514b-f2fa-577f-8888-f0bd6f408194']
+                    self.assertEqual(children[complex_leaf]['goalIds'][-2:], closing)
+                    self.assertNotIn('a8525adc-fad3-53f5-953f-213bd37b09e8', atoms_under('q4'))
                     self.assertEqual(by_id[complex_leaf]['labelEn'], children[complex_leaf]['labelEn'])
                     coordinates = dict(kind='goalEntry', goalId='b2fab23f-4b80-5f94-97a8-4e821a1bb642',
                                        projectionRole='prerequisiteOnly', acquisitionPlacement=True)
@@ -1373,7 +1374,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     self.assertEqual(ordered, children[complex_leaf]['goalIds'])
                     self.assertEqual([e for e in entries(by_id['q4']) if e.get('goalId') == coordinates['goalId']],
                                      [coordinates])
-                    self.assertEqual([entry['goalId'] for entry in loose(exercises)].count(closing), 0)
+                    for task in closing:
+                        self.assertNotIn(task, [entry['goalId'] for entry in loose(exercises)])
                     self.assertEqual(n.goals[opening].get('semanticKind'), 'orientation')
                     self.assertEqual(n.goals[opening]['requires'], [])
                     self.assertFalse(any(opening in goal.get('requires', []) for goal in n.goals.values()))

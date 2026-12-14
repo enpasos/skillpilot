@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "eda8580e-1f10-5dbd-9aaf-92367f40a6bd",
+      "de": {
+        "title": "Die fehlende erste Spalte",
+        "prompt": "Eine reelle $2\\times 2$-Matrix stellt in der Basis $(1,i)$ die Multiplikation mit einer festen komplexen Zahl dar. Du kennst nur die zweite Spalte. Sie sagt dir, dass $i$ auf $3-2i$ abgebildet wird. Wohin wird $1$ abgebildet? Stelle die Matrix auf. Begründe, warum sie jedes $x+yi$ mit demselben Faktor multipliziert.",
+        "hint": "Wie kannst du die Multiplikation mit $i$ rückgängig machen? Überlege anschließend, wie die beiden Spalten zum Bild von $x+yi$ beitragen.",
+        "solution": "Nenne den Faktor $d$. Die zweite Spalte liefert $di=3-2i$. Wegen $i(-i)=1$ folgt $d=(3-2i)(-i)=-2-3i$. Das ist zugleich das Bild von $1$. Die Matrix ist also $\\begin{pmatrix}-2&3\\\\-3&-2\\end{pmatrix}$. Für reelle $x$ und $y$ ergibt das Matrixprodukt das $x$-Fache der ersten plus das $y$-Fache der zweiten Spalte. Als komplexe Zahl geschrieben ist das $xd+y(di)=d(x+yi)$. Damit stimmt die Wirkung für jede Eingabe.",
+        "evidenceCriteria": [
+          "Die erste Spalte ist aus dem Bild von $i$ hergeleitet und beide Spalten stehen in der Reihenfolge der Basis.",
+          "Die Begründung zeigt für beliebige reelle $x$ und $y$, warum die Matrix der Multiplikation mit dem gefundenen Faktor entspricht."
+        ]
+      },
+      "en": {
+        "title": "The missing first column",
+        "prompt": "A real $2\\times 2$ matrix represents multiplication by a fixed complex number in the basis $(1,i)$. You know only the second column. It tells you that the matrix maps $i$ to $3-2i$. Where does it map $1$? Write down the matrix. Explain why it multiplies every $x+yi$ by the same factor.",
+        "hint": "How can you undo multiplication by $i$? Then think about how each column contributes to the image of $x+yi$.",
+        "solution": "Call the factor $d$. The second column gives $di=3-2i$. Since $i(-i)=1$, we get $d=(3-2i)(-i)=-2-3i$. This is also the image of $1$. The matrix is therefore $\\begin{pmatrix}-2&3\\\\-3&-2\\end{pmatrix}$. For real $x$ and $y$, the matrix product is $x$ times the first column plus $y$ times the second. Written as a complex number, this is $xd+y(di)=d(x+yi)$. So the matrix acts as required on every input.",
+        "evidenceCriteria": [
+          "The first column is derived from the image of $i$ and both columns follow the order of the basis.",
+          "The explanation shows why the matrix acts as multiplication by the identified factor for arbitrary real $x$ and $y$."
+        ]
+      }
+    }
+  ]
+}

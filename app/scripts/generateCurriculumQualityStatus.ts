@@ -1219,6 +1219,9 @@ export const routeProfileDefinitions: RouteProfile[] = [
     // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
     // Keep the stage anchor and the complete route check for subject goals and assessments.
     goalSelector: (goal) => isAtomicGoal(goal) && isCanonicalGymMathSek2Goal(goal) && !isMemoryGoal(goal)
+      // The mixed Q4.3 exam survives solely for historical results. It cannot provide
+      // any terminal route. Only this exact archived edition leaves the active scope.
+      && !isArchivedComplexExam(goal)
       && !(goal.semanticKind === 'orientation' && goal.id !== CANONICAL_GYM_MATH_SEK2_MOTIVATION_GOAL_ID
         && !goal.requires.length && !goal.examData),
     clusterSelector: isCanonicalGymMathSek2Goal,
@@ -1595,6 +1598,14 @@ function isCanonicalGymMathSek1Goal(goal: LearningGoal): boolean {
 
   const topicCode = goal.dimensionTags?.topicCode ?? goal.themenfeld ?? ''
   return topicCode.includes('SEK1')
+}
+
+function isArchivedComplexExam(goal: LearningGoal): boolean {
+  return goal.id === 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+    && goal.extendedData?.applicabilityProjection === 'excluded'
+    && goal.extendedData?.applicabilityMappingInheritance === 'boundary'
+    && createHash('sha256').update(JSON.stringify(goal)).digest('hex') ===
+      '3446fc891a82e6a5e0d0d47c00d29bf234947a30528ccd99949b4e3df0d0cf8f'
 }
 
 function isCanonicalGymMathSek2Goal(goal: LearningGoal): boolean {

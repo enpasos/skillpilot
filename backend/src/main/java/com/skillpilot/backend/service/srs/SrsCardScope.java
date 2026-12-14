@@ -16,6 +16,8 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
                     Set.of("de-by-gym-seki-physics", "de-by-gym-physics-gk", "de-by-gym-physics-lk"),
                     Set.of("physics_motion_signed_area", "physics_motion_velocity_triangle", "physics_e1_secant_tangent"),
                     Set.of("physics_e_cov_020", "physics_e_cov_089")),
+            "1eb0b286-2dac-5164-8d39-cd36c5704bc4", new Review(
+                    Set.of(), Set.of("math_complex_c11"), Set.of()),
             "ca708087-71f8-5fae-91c5-b80721a4208f", new Review(
                     Set.of("de-by-gym-math-gk", "de-by-gym-math-lk", "de-by-gym-sekii-math-gk", "de-by-gym-sekii-math-lk"),
                     Set.of("math_analysis_c16", "math_analysis_c20", "math_analysis_c21"), Set.of()));

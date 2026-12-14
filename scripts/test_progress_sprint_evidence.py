@@ -26,6 +26,8 @@ class SprintEvidenceTest(TestCase):
                          material: b"task", base + ".md": b"route review"}
                 self.assertEqual(results(), [False, False])
                 views = [view for _, view in profiles]
+                if name == "complex_credit":
+                    views.extend(["de-hh-gk", "de-he-lk-g8"])
                 for view in views:
                     files[f"{GYM}/composition-views/{subject}/{view}.view.json"] = view.encode()
                 receipt = {"review": hashlib.sha256(files[base + ".md"]).hexdigest(),
@@ -53,6 +55,10 @@ class SprintEvidenceTest(TestCase):
                 self.assertEqual(results(), [False, False])
                 files[REVIEWS] = json.dumps({name: digest})
                 self.assertEqual(results(), [True, True])
+                if name == "complex_credit":
+                    for view, expected in (("de-hh-gk", [False, True]), ("de-he-lk-g8", [True, False])):
+                        with patch.dict(files, {f"{GYM}/composition-views/{subject}/{view}.view.json": b"changed"}):
+                            self.assertEqual(results(), expected)
                 # One process reads successively both sides of a merge. The same
                 # positive review now binds a revised teaching input and receipt.
                 old = dict(files)

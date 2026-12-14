@@ -14,7 +14,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 /** Plan blocks stored before the cuts of Hessian upper-stage Mathematics, read today. */
 class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySupport {
     private static final String Q43_OPENING = "d21d3651-bec2-5511-a63b-379438f8d648";
-    private static final String Q43_EXAM = "a8525adc-fad3-53f5-953f-213bd37b09e8";
+    private static final String ARCHIVED_Q43_EXAM =
+            com.skillpilot.backend.service.CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK;
+    private static final String Q43_CORE = "95445a98-d6c5-53e5-b4d9-b11e8a0ea962";
+    private static final String Q43_MATRIX = "29a3514b-f2fa-577f-8888-f0bd6f408194";
 
     @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
     @org.junit.jupiter.params.provider.MethodSource("historicalMathEPlanSelections")
@@ -222,30 +225,29 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         // de-he-sekii-gk and de-he-sekii-lk, the E-phase sections AO touches.
         learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
         configureSubjectTestCurriculum(duration, stage, course, "DE-HE", MATH);
-        var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91");
+        var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91", ARCHIVED_Q43_EXAM);
         // The course rule of tasks (Product Owner, 5 December 2026): the Grundkurs does not offer the Q4 tasks 1969d4dc,
-        // 4c319dfd, 7337049a, 99b3435a, a8525adc, b9a501c4, e45a39e5 and f77b9b40 (each directly requires a goal of the
+        // 4c319dfd, 7337049a, 99b3435a, b9a501c4, e45a39e5 and f77b9b40 (each directly requires a goal of the
         // Leistungskurs only), and the goals that only they brought into the learning basis leave it with them, among
         // them, in the E.4 blocks of de-he-sekii-gk, 49f9059a (brought in only by 1969d4dc).
         // The stored block is unchanged; its reading leaves exactly these entries out, as computed here independently.
-        // The Leistungskurs and both courses read exactly as before.
+        // In every course a8525adc stays on file only. Neither replacement enters a stored block.
+        assertThat(block.atomicGoalIds()).doesNotContain(Q43_CORE, Q43_MATRIX);
         var hidden = hiddenByTheHessianGrundkurs(course,
                 com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
         assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
                 .as("the entries the course rule hides").isEqualTo(
                         block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
-        // Until issue #437 (9 December 2026) the Leistungskurs goal 8e18154d was one of these entries, brought in only
-        // by a8525adc. That task no longer requires it, and nothing else brings it into the Grundkurs basis: the course
-        // rule no longer hides it, it is outside the Grundkurs basis altogether. A stored block of the Grundkurs that
-        // captured it reads it away as a goal outside the learning scope within the widest scope of the Land and stage
-        // (7 December 2026); the plan stays valid, as replayHistoricalHessianBlock has asserted.
+        // A historical GK block may have captured the roots-of-unity or matrix goal through
+        // the former combined exam. Both are now outside the GK basis, but still taught in LK.
         var outsideTheGrundkurs = course.equals("GK")
-                ? java.util.Set.of("8e18154d-41d6-592e-ba98-537edad338e8") : java.util.Set.<String>of();
-        if (outsideTheGrundkurs.stream().anyMatch(block.atomicGoalIds()::contains)) {
-            assertThat(goalsOutsideLearningScope(MATH)).containsAll(outsideTheGrundkurs);
-        }
+                ? java.util.Set.of("8e18154d-41d6-592e-ba98-537edad338e8", "eda8580e-1f10-5dbd-9aaf-92367f40a6bd")
+                : java.util.Set.<String>of();
+        var omitted = block.atomicGoalIds().stream().filter(outsideTheGrundkurs::contains).toList();
+        if (!omitted.isEmpty()) assertThat(goalsOutsideLearningScope(MATH)).containsAll(omitted);
         var leftOut = new java.util.TreeSet<>(hidden);
         leftOut.addAll(outsideTheGrundkurs);
+        leftOut.add(ARCHIVED_Q43_EXAM);
         // A stored block keeps every goal it captured; a new selection of the same focus differs exactly by the goals
         // the cut moved out of it or into it and, in the Grundkurs, by the entries left out there. The moved goal
         // 8e18154d is one of them, so a new Q4.2 or Q4.3 selection of the Grundkurs shows its move no longer.
@@ -260,7 +262,9 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
         String target = capture.required("target").asText();
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
-        if (hidden.contains(target)) {
+        if (hidden.contains(target) || ARCHIVED_Q43_EXAM.equals(target)) {
+            // In LK and the combined course eight exercise blocks targeted the old assessment.
+            // When all other entries are done, the plan must continue beyond these blocks too.
             // Grundkurs, in all four configurations: the target of the semester (learner and authored reading) and of
             // the exercises (learner and authored reading) is 7337049a, which directly requires d0475ed5 of the
             // Leistungskurs only.
@@ -288,7 +292,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             return;
         }
         prepareHistoricalHessianGoal(block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN);
-        boolean entersQ43 = section.endsWith("/he-upper-4-q4-3") || target.equals(Q43_EXAM);
+        boolean entersQ43 = section.endsWith("/he-upper-4-q4-3");
         if (entersQ43) {
             // An unfinished goal of the old block keeps its place. The new opening comes first on
             // resume, contributes no credit for the goal and never becomes a historical plan target.
@@ -318,7 +322,7 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
                 "8e18154d-41d6-592e-ba98-537edad338e8", "a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0", "e105bad8-b4e5-53fc-b02e-604f1df5b503");
         boolean learner = section.startsWith("learner/");
         boolean lk = !course.equals("GK");
-        // The learner reading places 1ff9d055 in Q4.3-2. Both readings now place the LK exam inside the unit.
+        // The learner reading places 1ff9d055 in Q4.3-2. Both readings place the new exams in the unit.
         var tasksToQ43 = learner && lk ? List.of("1ff9d055-70cd-52d7-98b1-4338bc1ee59a") : List.<String>of();
         String exponential = "9634bfe1-39ea-5428-a042-c3f970f811a3";
         String vertex = "0b2c68f9-f9d4-57c1-af56-3b7d639f1631";
@@ -331,6 +335,8 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         // the independent translation task. The historical block retains its original IDs.
         if (focus.equals("q4") || focus.equals("he-upper-4-q4-3")) {
             in.add(Q43_OPENING);
+            in.add(Q43_CORE);
+            if (lk) in.add(Q43_MATRIX);
             in.add("b2fab23f-4b80-5f94-97a8-4e821a1bb642");
             in.add("f198e1c7-2c58-4c41-a444-7b3b4040b07e");
             in.add("0908a10d-9b8c-4c09-8e8f-04e236bd2af8");
@@ -340,10 +346,8 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             case "he-upper-4-q4-3" -> {
                 in.addAll(toQ43);
                 in.addAll(tasksToQ43);
-                if (lk) in.add(Q43_EXAM);
             }
             case "he-upper-4-exercises" -> {
-                if (lk) out.add(Q43_EXAM);
                 if (upperGk) out.add(vertex);
                 if (upperGk && !learner) out.add(exponential);
             }

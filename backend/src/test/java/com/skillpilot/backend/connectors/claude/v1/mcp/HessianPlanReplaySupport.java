@@ -23,7 +23,7 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
     }
 
     LearnerLearningPlanApi.Block replayHistoricalHessianBlock(
-            String subject, com.fasterxml.jackson.databind.JsonNode capture, String rowSeed) throws Exception {
+            String subject, com.fasterxml.jackson.databind.JsonNode capture, String rowSeed, String... archivedTaskIds) throws Exception {
         var block = mapper.treeToValue(capture.required("block"), LearnerLearningPlanApi.Block.class);
         var captured = List.of(block);
         var day = block.startDate();
@@ -49,13 +49,13 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
         // widest scope of the Land and stage (both courses, every extension); a goal outside it, which a catalog
         // correction took out of every course, keeps the plan outdated as before.
         replayCourseExcluded = courseExcludedGoalIds(subject);
-        var readAway = goalsOutsideLearningScope(subject);
+        var readAway = new java.util.HashSet<>(goalsOutsideLearningScope(subject));
+        // Explicit expectations from the fixture's test, independent of the runtime retirement check.
+        replayArchivedTasks = java.util.Set.of(archivedTaskIds);
+        readAway.addAll(replayArchivedTasks);
         var planningScope = java.util.Set.copyOf(learners.getPlanningScope(learnerId, subject).scopeAtomicGoalIds());
-        var expected = captured.stream().map(entry -> new LearnerLearningPlanApi.Block(entry.id(), entry.kind(),
-                entry.goalId(), entry.title(), entry.startDate(), entry.endDate(), entry.date(),
-                entry.atomicGoalIds().stream().filter(id -> !replayCourseExcluded.contains(id)
-                        && !readAway.contains(id)).toList(),
-                entry.goalIds(), entry.active(), entry.unitAssignment())).toList();
+        assertThat(java.util.Collections.disjoint(planningScope, replayArchivedTasks)).isTrue();
+        var expected = withoutTasks(block, id -> replayCourseExcluded.contains(id) || readAway.contains(id));
         boolean nothingLeft = expected.stream().allMatch(entry -> entry.atomicGoalIds().isEmpty());
         boolean outdated = nothingLeft || expected.stream()
                 .anyMatch(entry -> !planningScope.containsAll(entry.atomicGoalIds()));
@@ -68,14 +68,17 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
         String storedFocus = block.focusGoalIds().getFirst();
         boolean focusResolves = learningPlanFocusResolves(subject, storedFocus);
 
+        assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, subject)
+                .orElseThrow().getBlocksJson()).as("reading a stored block preserves every original ID")
+                .isEqualTo(mapper.writeValueAsString(captured));
         learners.importLearner(learnerId, learners.exportLearner(learnerId));
         var restored = learningPlans.getPlan(learnerId, subject, day);
         assertThat(restored.stale()).isEqualTo(outdated);
         if (!outdated) assertThat(restored.blocks()).isEqualTo(expected);
         assertThat(mapper.readValue(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, subject)
                 .orElseThrow().getBlocksJson(), new com.fasterxml.jackson.core.type.TypeReference<
-                        List<LearnerLearningPlanApi.Block>>() {})).as("the restored row holds the block as captured")
-                .isEqualTo(captured);
+                        List<LearnerLearningPlanApi.Block>>() {})).as("only catalog retirements leave a restored row")
+                .isEqualTo(withoutTasks(block, replayArchivedTasks::contains));
         if (focusResolves) {
             assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
                     .containsExactly(storedFocus);
@@ -91,6 +94,17 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
         assertThat(edited.blocks()).isEqualTo(expected);
         return block;
     }
+
+    // A read leaves the stored row intact. Import applies permanent catalog retirements, while
+    // course-specific omissions remain reversible. Neither operation inserts a replacement exam.
+    private static List<LearnerLearningPlanApi.Block> withoutTasks(LearnerLearningPlanApi.Block entry,
+            java.util.function.Predicate<String> omit) {
+        return List.of(new LearnerLearningPlanApi.Block(entry.id(), entry.kind(), entry.goalId(), entry.title(),
+                entry.startDate(), entry.endDate(), entry.date(), entry.atomicGoalIds().stream()
+                        .filter(omit.negate()).toList(), entry.goalIds(), entry.active(), entry.unitAssignment()));
+    }
+
+    private java.util.Set<String> replayArchivedTasks = java.util.Set.of();
 
     /** What the course rule takes out for the replay's learner (empty for both courses and no course). */
     java.util.Set<String> replayCourseExcluded = java.util.Set.of();
@@ -119,11 +133,11 @@ abstract class HessianPlanReplaySupport extends ClaudeV1CompletionRouteTestSuppo
     }
 
     /**
-     * Whether the replay's course takes out the replay's target (course rule for tasks, 5 December 2026). Then no path
+     * Whether the course omits the replay target or the catalog has archived it. Then no path
      * offers it, neither the frontier, nor the plan's next goal, nor an explicit resume, and its replay ends here.
      */
     boolean historicalTargetLeftTheCourse(String subject, String target, java.time.LocalDate today) {
-        if (!replayCourseExcluded.contains(target)) return false;
+        if (!replayCourseExcluded.contains(target) && !replayArchivedTasks.contains(target)) return false;
         assertThat(learners.getUncompactedRichFrontier(learnerId)).noneSatisfy(goal -> assertThat(goal.id()).isEqualTo(target));
         var plan = learningPlans.getPlan(learnerId, subject, today);
         if (plan.nextEligibleGoal() != null) assertThat(plan.nextEligibleGoal().goalId()).isNotEqualTo(target);

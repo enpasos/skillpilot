@@ -2191,6 +2191,7 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   // Shared practice adds no unit or placement. Recover the reviewed unit registry byte for byte.
   assert.deepEqual(registry.goalExercises, [
     'DE/Gymnasium/materials/mathematik/solids-of-revolution.json',
+    'DE/Gymnasium/materials/mathematik/complex-multiplication.json',
   ])
   delete registry.goalExercises
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
@@ -5132,6 +5133,14 @@ for (const row of h1RoleReceipt.views) {
   assert.equal(sha256(h2PriorRawByPath.get(row.path) ?? kkPriorOrCurrentRaw(row.path)), row.currentSha256)
 }
 type W1AtlasViewRow = (typeof w1VectorAtlas.views)[number]
+// The Physics views include the maths subtree as possible preparation. W1 saw one
+// combined exam there. Replay its slot only after checking both current roles.
+const w1ComplexSplit = {
+  former: 'a8525adc-fad3-53f5-953f-213bd37b09e8',
+  core: '95445a98-d6c5-53e5-b4d9-b11e8a0ea962',
+  matrix: '29a3514b-f2fa-577f-8888-f0bd6f408194',
+  group: '57f07e66-800c-5f7e-99ab-11dd6e520eb1',
+}
 // Per frozen view: target and support sets on the goals of the index; each
 // added support goal is a claim whose witness path is checked on the live
 // graph. A missing witness edge takes that claim out of the proof, by name.
@@ -5140,7 +5149,26 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
   const view = normalizeCompositionView(viewSource as Parameters<typeof normalizeCompositionView>[0])
   assert.equal(view.viewId, row.viewId)
   const liveRoles = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalsById)
-  const roles = { targetGoalIds: w1FrozenOnly(liveRoles.targetGoalIds), prerequisiteOnlyGoalIds: w1FrozenOnly(liveRoles.prerequisiteOnlyGoalIds) }
+  const { former, core, matrix, group } = w1ComplexSplit
+  assert([former, core, matrix].every(id => goalsById.has(id)), row.viewId)
+  const children = goalsById.get(group)?.contains ?? []
+  const slot = children.indexOf(core)
+  assert(slot >= 0 && children[slot + 1] === matrix && !children.includes(former), row.viewId)
+  assert(goalsById.get('72c22362-17b9-5b6a-804e-286819e380ef')?.contains?.includes(former))
+  assert(!liveRoles.prerequisiteOnlyGoalIds.has(former) && !liveRoles.targetGoalIds.has(former), row.viewId)
+  for (const id of [core, matrix]) {
+    assert(liveRoles.prerequisiteOnlyGoalIds.has(id) && !liveRoles.targetGoalIds.has(id), row.viewId)
+  }
+  const prior = new Map(goalsById)
+  prior.set(group, { contains: [...children.slice(0, slot), former, ...children.slice(slot + 2)] })
+  const replay = collectCompositionProjectionRoleGoalIds(view.rootNodes, prior)
+  assert.deepEqual(replay.targetGoalIds, liveRoles.targetGoalIds, row.viewId)
+  const expected = new Set(liveRoles.prerequisiteOnlyGoalIds)
+  expected.delete(core)
+  expected.delete(matrix)
+  expected.add(former)
+  assert.deepEqual(replay.prerequisiteOnlyGoalIds, expected, row.viewId)
+  const roles = { targetGoalIds: w1FrozenOnly(liveRoles.targetGoalIds), prerequisiteOnlyGoalIds: w1FrozenOnly(replay.prerequisiteOnlyGoalIds) }
   // S1.06 offers the existing E-phase deck in Bavaria from year 8. Its old
   // identity is in W1, but only the two combined-stage courses gain it here.
   if (row.viewId === 'de-by-gym-physics-gk' || row.viewId === 'de-by-gym-physics-lk') {
@@ -5185,6 +5213,17 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
     }
   }
   return claimsLeft
+}
+for (const missing of [w1ComplexSplit.core, w1ComplexSplit.matrix]) {
+  const { group } = w1ComplexSplit
+  const incomplete = new Map(rawStagePreparationById)
+  const entry = incomplete.get(group)!
+  incomplete.set(group, { ...entry, contains: entry.contains!.filter(id => id !== missing) })
+  const row = w1VectorAtlas.views[0]
+  assert.throws(() => checkW1AtlasView(row, readJson(row.path), incomplete), { message: row.viewId })
+  incomplete.set(group, entry)
+  incomplete.delete(missing)
+  assert.throws(() => checkW1AtlasView(row, readJson(row.path), incomplete), { message: row.viewId })
 }
 for (const row of w1VectorAtlas.views) {
   w1WitnessClaimsLeft.push(...checkW1AtlasView(row, JSON.parse(readFileSync(resolve(repoRoot, row.path), 'utf8')),
