@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto'
 import { basename, dirname, isAbsolute, resolve, sep } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
+import type { CompositionView, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
+import { viewUnitPreparationPlacements } from '../../src/utils/authoring/compositionViewLearningUnits'
 import { UnitGraph } from './learningUnitContracts'
 import { evaluateLearningFlowQuality, type ExpectedUnit, type LearningFlowInput,
   type ProjectionInput, type TaskRow, type UnitInput } from './learningFlowQuality'
@@ -92,11 +94,16 @@ function motionTasks(root: string, inputs: VerificationInputReader, catalog: Ski
         .filter(cells => cells[1] === name)
       return entries.length === 1 && entries[0][2] === digest(text)
     }
+    // The released measurement adds just the movement strand to the reviewed draft.
+    // Keep the draft intact and check all other tasks against their original strands.
+    const measurement = prefix === 'cd182a3c'
+    const expected = measurement ? { ...checked, coveredStrands: ['LI_BEWEGUNG'] } : checked
     const current = attested(basename(file) + '.json', reviewed)
       && (dirname(file) !== 'measurement' || attested(basename(checked.sourceArtifactPath), source))
       && snapshot.id === id && isDeepStrictEqual(row.requires, [goal]) && isDeepStrictEqual(snapshot.requires, row.requires)
       && isDeepStrictEqual(exam.coveredGoalIds, [goal])
-      && isDeepStrictEqual(checked, { ...exam, reviewStatus: checked.reviewStatus, reviewNote: checked.reviewNote })
+      && (!measurement || isDeepStrictEqual(checked.coveredStrands, []))
+      && isDeepStrictEqual(expected, { ...exam, reviewStatus: checked.reviewStatus, reviewNote: checked.reviewNote })
       && [exam.taskContent, exam.taskContentEn, exam.solutionContent, exam.solutionContentEn,
         ...exam.scoring.steps.flatMap(s => [s.description, s.descriptionEn])].every(t => t && source.includes(t))
     rows.set(id, { ...row, examData: { ...exam, reviewStatus: exam.reviewStatus ?? '' },
@@ -105,6 +112,24 @@ function motionTasks(root: string, inputs: VerificationInputReader, catalog: Ski
       ...(current ? { minorSlipCredit: checked.scoring.maxPoints - 0.5 } : {}) })
   }
   return rows
+}
+
+// A section with only preparations has no regular unit in the projected tree. Retain
+// its teaching place and order separately, including the tangent after the cart.
+function motionPreparationPlaces(view: CompositionView, goals: string[]) {
+  const places = viewUnitPreparationPlacements(view)
+  const result: { id: string; ancestry: string[]; order: number; after: string[]; prepared: string[] }[] = []
+  function visit(nodes: CompositionViewNode[], ancestry: string[], pairs: { unit: string; after: string }[]) {
+    const sections = nodes.filter(node => node.kind === 'structure')
+    for (const [order, node] of sections.entries()) {
+      const prepared = (places.get(node.id) ?? []).filter(id => goals.includes(id))
+      if (prepared.length) result.push({ id: node.id, ancestry, order, prepared,
+        after: pairs.filter(p => p.unit === node.id).map(p => p.after) })
+      visit(node.children, [...ancestry, node.id], node.childOrder?.after ?? [])
+    }
+  }
+  visit(view.rootNodes, [], [])
+  return result
 }
 
 /**
@@ -116,12 +141,10 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   graph: UnitGraph, plan: ExpectedUnit): UnitInput {
   const dir = resolve(root, gym, 'composition-views/physik')
   const views = inputs.readDirectory(dir).map(entry => entry.name).filter(name => name.endsWith('.view.json')).sort()
-    .map(name => JSON.parse(inputs.readText(resolve(dir, name))) as {
-      viewId: string; landscapeId: string
-      scope: { jurisdiction?: string; courseProfile?: string; stage?: string; durationModel?: string; schoolForm?: string }
-    })
+    .map(name => JSON.parse(inputs.readText(resolve(dir, name))) as CompositionView)
   const { landscapeId } = catalog
   const scopes = new Map(views.map(view => [view.viewId, view.scope]))
+  const preparationPlaces = new Map(views.map(view => [view.viewId, motionPreparationPlaces(view, plan.goalIds)]))
   const materials = verifiedMaterials(resolve(root, 'curricula'), inputs)
   const check = checkViewLearningUnits(views, new Map([[landscapeId, catalog]]), graph, undefined, {
     materials, catalogs: [{ subject: 'physik', landscape: catalog }],
@@ -158,6 +181,8 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   })
   const candidates = motionTasks(root, inputs, catalog)
   const opening = fullId(catalog, 'd848a3f7')
+  const earlyOpening = fullId(catalog, '156708d0')
+  const measurement = fullId(catalog, 'ce431132')
   const cartId = fullId(catalog, 'ee7d5f3d')
   const cart = catalog.goals.find(g => g.id === cartId)!
   if (!cart.examData) throw new Error('Missing E.1 cart task')
@@ -177,6 +202,14 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const regular = new Set(projection.targetOrder ?? [...projection.units.flatMap(u =>
       u.ownGoalIds.filter(id => !u.preparationGoalIds.includes(id))), ...projection.goalIdsOutsideUnits])
     const preparation = new Set(projection.units.flatMap(u => u.preparationGoalIds))
+    // A reference alone creates no demand. Require an actual dependency of a
+    // surviving target, and never turn a regular goal into a preparation.
+    const separate = viewIds.flatMap(viewId => preparationPlaces.get(viewId) ?? []).flatMap(place => {
+      const prepared = place.prepared.filter(id => !regular.has(id) && !preparation.has(id)
+        && [...regular].some(target => graph.reach(graph.resolve(target, landscapeId)).has(graph.resolve(id, landscapeId))))
+      prepared.forEach(id => preparation.add(id))
+      return prepared.length ? [{ ...place, prepared, own: [], closing: [], opening: null }] : []
+    })
     const requiredGoalIds = plan.goalIds.filter(id => regular.has(id) || preparation.has(id))
     if (!requiredGoalIds.length) continue
     const expected = { key, jurisdiction, requiredGoalIds: [...requiredGoalIds] }
@@ -186,6 +219,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const assessments = [...candidates.values()].filter(task => regular.has(task.id))
     const selected = new Set([...requiredGoalIds, ...assessments.map(t => t.id)])
     if (regular.has(opening)) selected.add(opening)
+    if (regular.has(earlyOpening)) selected.add(earlyOpening)
     const deckOffered = regular.has(bindings[0].id)
     if (deckOffered) selected.add(bindings[0].id)
     const placements = projection.units.map(u => ({
@@ -194,6 +228,10 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       prepared: u.preparationGoalIds.filter(id => selected.has(id)),
       closing: (u.closingTaskIds ?? []).filter(id => selected.has(id)),
     })).filter(u => u.own.length || u.prepared.length || u.closing.length)
+    placements.push(...separate)
+    const missingOpening = (mandatory.some(id => id !== measurement) && !placements.some(u => u.opening === opening))
+      || (mandatory.includes(measurement) && !placements.some(u => u.own.includes(measurement)
+        && (u.opening === opening || u.opening === earlyOpening)))
     const keys = new Set<string>()
     for (const id of [...selected, ...placements.map(u => u.opening)]) {
       if (!id) continue
@@ -228,7 +266,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       blockers: [
         ...([...selected].some(id => !placements.some(u => u.own.includes(id) || u.prepared.includes(id)))
           ? ['missing-learning-place'] : []),
-        ...(mandatory.length && !placements.some(u => u.opening === opening) ? ['missing-opening'] : []),
+        ...(missingOpening ? ['missing-opening'] : []),
         ...(mandatory.some(id => !cards.some(c => c.originGoalIds.includes(id))) ? ['missing-practice-cards'] : []),
         ...(cards.some(c => c.originGoalIds.every(id => preparationIds.includes(id))) ? ['check-preparation-card'] : []),
         ...(cartContract.length && !regular.has(cart.id) ? ['missing-cart-task'] : []),

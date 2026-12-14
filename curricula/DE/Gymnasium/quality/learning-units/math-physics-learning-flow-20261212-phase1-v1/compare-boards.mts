@@ -28,11 +28,14 @@ const complexReview = process.argv.includes('--complex')
 const pilotReview = process.argv.includes('--pilot-exams')
 const slitReview = process.argv.includes('--single-slit')
 const entryReview = process.argv.includes('--complex-entry')
-const withMaterials = pilotReview || slitReview || entryReview
-assert([entryReview, slitReview, pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
+const measurementReview = process.argv.includes('--early-measurement')
+const withMaterials = pilotReview || slitReview || entryReview || measurementReview
+assert([measurementReview, entryReview, slitReview, pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
   .filter(Boolean).length <= 1, 'Choose one successor')
-const entry = entryReview ? await import('../math-physics-learning-flow-20261212-complex-entry-v1/board-check.mts') : undefined
-const base = entryReview ? '2ed13266f157a6ad918ccf72d8ea6089475b45da'
+const projection = (entryReview || measurementReview) ? await import('../math-physics-learning-flow-20261212-complex-entry-v1/board-check.mts') : undefined
+const entry = entryReview ? projection : undefined
+const base = measurementReview ? '4c7c6467b41867fcb333577e4607a19be11347bd'
+  : entryReview ? '2ed13266f157a6ad918ccf72d8ea6089475b45da'
   : slitReview ? '6531d5371c22afbf8b5d83ced12bc068d5dbfecc'
   : pilotReview ? '75fe7e40dd7569714f05efdedf8710e0d8ee003e'
   : complexReview ? 'ec0e240b4018601c7e8d73826123b2a5b744892f'
@@ -112,7 +115,7 @@ function project(sources: LandscapeEntry[], selected: Offering[], current: boole
   }
   const subjects = new Set(selected.map(item => item.doc.landscapeId))
   // Earlier receipts retain the original input. The new comparison clips both sides at the same boundary.
-  const visible = entry?.effectiveGoals(sources, subjects, paths)
+  const visible = projection?.effectiveGoals(sources, subjects, paths)
   const source = sources.map(entry => {
     const matched = entry.goals.map(goal => goal.id).filter(id => paths.has(id))
     const goals = visible ? visible(entry)
@@ -371,7 +374,28 @@ if (slitReview) {
   }
   assert.deepEqual(after, before)
 }
-const evidence = entryReview
+if (measurementReview) {
+  // All four course combinations must lose the same backward arrow. The
+  // learner map test separately proves the direct requirement still exists.
+  assert.equal(before.length, 350)
+  assert.equal(locations.size, before.length)
+  assert.deepEqual(diff.flatMap(row => row.added), [])
+  const levels = ['gk', 'lk']
+  const changes = diff.flatMap(row => row.removed.map(([, source, target, reasons]) => {
+    assert.equal(source, '__unit__:sek2')
+    assert.equal(target, '__unit__:sek1')
+    assert.equal(reasons.length, 1)
+    const [reason] = reasons
+    assert(!reason.inherited && !reason.unresolved)
+    assert.equal(reason.requiredGoalId, 'c65ecabf-d00b-4e2d-99ae-b64692325ffb')
+    assert.equal(reason.dependentGoalId, 'e4b38061-1f28-43ad-8371-a3e7c0e81856')
+    return row.view
+  }))
+  assert.deepEqual(changes.sort(), levels.flatMap(m => levels.map(p => `de-sl-gym-math-${m}|de-sl-gym-physics-${p}`)))
+}
+const evidence = measurementReview
+  ? new URL('../math-physics-learning-flow-20261214-measurement-v1/boards.actual.json', import.meta.url)
+  : entryReview
   ? new URL('../math-physics-learning-flow-20261212-complex-entry-v1/boards.actual.json', import.meta.url)
   : slitReview ? new URL('../math-physics-single-slit-232-20261212-v1/boards.actual.json', import.meta.url)
   : pilotReview ? pilotEvidence
@@ -379,6 +403,8 @@ const evidence = entryReview
   : conductorReview ? conductorEvidence
   : representationReview ? representationEvidence
   : tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
-if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(result, null, 2) + '\n')
-else assert.deepEqual(result, JSON.parse(readFileSync(evidence, 'utf8')))
+// The motion receipt records the projections and the exact changed arrows.
+const receipt = measurementReview ? { schemaVersion: 1, base, before: result.before, after: result.after, diff } : result
+if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(receipt, null, 2) + '\n')
+else assert.deepEqual(receipt, JSON.parse(readFileSync(evidence, 'utf8')))
 console.log(result.before, result.after, 'changed combinations', diff.length)

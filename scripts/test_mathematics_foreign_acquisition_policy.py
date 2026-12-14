@@ -57,6 +57,22 @@ class ForeignDemandRetirementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'no longer has source authority'):
             self.run_build({'current-target': ['preparation'], 'preparation': []}, places)
 
+    def test_predecessor_refresh_requires_explicit_audit_and_preserves_contexts(self):
+        previous = self.root / 'before.json'
+        planar = self.root / 'planar.json'
+        contexts = ['actual-gk', 'actual-lk']
+        self.write(previous, {'policy': 'conditional', 'views': {'math': [
+            {'physicsViewId': 'physics', 'goalId': 'math-atom', 'actualContexts': contexts}]}})
+        self.write(planar, {'views': {}})
+        args = previous, planar, self.physics
+        with patch.object(policy, 'Normalizer'), patch.object(policy, 'authored_places', return_value={}):
+            with self.assertRaisesRegex(ValueError, 'no longer has source authority'):
+                policy.refresh_for_planar_vector_placements(*args)
+            retired = []
+            result = policy.refresh_for_planar_vector_placements(*args, retired)
+        self.assertEqual(result['views']['math'], [])
+        self.assertEqual([row['actualContexts'] for row in retired], [contexts])
+
     def test_explicit_retirement_binds_full_current_seed_and_learning_sets(self):
         places = {'current-target': {'place': ('SekI', 'J7'), 'path': ['j7']}}
         retired = []

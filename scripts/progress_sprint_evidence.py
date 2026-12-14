@@ -71,6 +71,7 @@ ROUTES = (
 REVIEWED_APPLICATIONS = {
     "092df3f3-a556-547b-a9cc-3c50e9bbedc2": "f916b2bdbe59f9866ce1fab7b4f31073b9ff085d9f31fe9bc586bda35a2689a5",
     "9cad015d-6dad-5658-bf0e-84529d49dab4": "cdbb8208588a8c0f15d783a35b541ee8eb482c1cd5fbb97e295b113e7200cf8f",
+    "early_motion": "9b74c4a96cdac03b3603600add3bd768bc5cea7dfc7c649ef2327238b43a9184",
     "cistern_chat": "6ff07a4732fa0e9d93a400c35a561fbd53ee319dc93dca2e814145dbf4984cd2",
 }
 
@@ -144,6 +145,14 @@ def application_cases(read, subject, task_id, *, route=None, profiles=()):
                  and all(current_source(source, digest) for source, digest in files.items())
                  and set(other) == set(catalogs) - {subject}
                  and covers_path(task_id, catalogs, bindings))
+
+        # A route includes teaching and later transfer beyond the first task's closure.
+        if valid and route:
+            materials = json.loads(read("curricula/unit-learning-materials.json") or b"{}").get("materials", [])
+            valid = (all(name in catalogs[owner] and exam_digest(catalogs[owner][name]) == digest
+                         for owner, entries in bindings.items() for name, digest in entries.items())
+                     and all(materials.count(path.removeprefix("curricula/")) == 1
+                             for path in files if path.startswith(GYM + "/materials/")))
 
     def checked(view):
         return current_source(f"{GYM}/composition-views/{subject}/{view}.view.json", offers.get(view))

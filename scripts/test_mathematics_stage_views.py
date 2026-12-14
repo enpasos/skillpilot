@@ -669,6 +669,30 @@ class MathematicsStageViewsTest(unittest.TestCase):
             [dict(kind='goalEntry', goalId='c65ecabf-d00b-4e2d-99ae-b64692325ffb',
                   projectionRole='prerequisiteOnly', acquisitionPlacement=True)])])
 
+    def test_function_support_preserves_section_ids_and_follows_current_demand(self):
+        members = ['09f47964-2cd0-410e-93ee-9632b582fc91', 'c65ecabf-d00b-4e2d-99ae-b64692325ffb',
+                   '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2']
+        def walk(nodes, parent=None):
+            for node in nodes:
+                yield parent, node
+                if node['kind'] == 'structure':
+                    yield from walk(node['children'], node['id'])
+        for state, original_year in [('sn', 6), ('sl', 9)]:
+            view = self.normalizer.normalize(read(VIEW_DIR / f'de-{state}-seki.view.json'))
+            published = f'math-layout-seki-j{original_year}-physics-needed-content-c9d92f32-167a-4006-a940-b8063a6ed434'
+            nodes = list(walk(view['rootNodes']))
+            (year, section), = [(parent, node) for parent, node in nodes if node.get('id') == published]
+            self.assertEqual(year, 'math-layout-seki-j9')
+            self.assertEqual([node['goalId'] for node in section['children']], members)
+            acquisitions = []
+            for parent, node in nodes:
+                if node.get('goalId') in members:
+                    self.assertEqual(node['projectionRole'], 'prerequisiteOnly')
+                    if node.get('acquisitionPlacement'):
+                        acquisitions.append((parent, node['goalId']))
+            self.assertEqual(acquisitions, [(published, atom) for atom in members] if state == 'sn'
+                             else [('math-layout-sekii-e', members[-1])])
+
     def test_shared_editorial_topic_identity_is_not_course_array_index(self):
         n = self.normalizer
         views = [dict(rootNodes=[structure('analysis-basics', 'Analysis',
@@ -688,10 +712,48 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(policy['schemaVersion'], 2)
         self.assertEqual(policy['predecessorSha256'], hashlib.sha256(predecessor_path.read_bytes()).hexdigest())
         self.assertEqual(policy['planarPlacementPolicySha256'], hashlib.sha256(placement_path.read_bytes()).hexdigest())
-        for view_id, old_rows in previous['views'].items():
-            new_rows = {(row['physicsViewId'], row['goalId']): row for row in policy['views'][view_id]}
-            for row in old_rows:
-                self.assertEqual(new_rows[(row['physicsViewId'], row['goalId'])]['actualContexts'], row['actualContexts'])
+        # The old spectrum path reached acceleration through harmonic waves.
+        # Audit both lost demands against *all* applicable Physics targets,
+        # including their prerequisites, and retain every observed context.
+        report = read(ROOT / 'curricula/DE/Gymnasium/quality/learning-units/'
+                      'math-physics-learning-flow-20261214-measurement-v1/math-foreign-demand-retirements.actual.json')
+        self.assertEqual(report['policySha256'], hashlib.sha256(successor_path.read_bytes()).hexdigest())
+        for key in ('predecessorSha256', 'planarPlacementPolicySha256'):
+            self.assertEqual(report[key], policy[key])
+        functions = {'09f47964-2cd0-410e-93ee-9632b582fc91', 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'}
+        retired = report['retiredDemands']
+        sl = 'de-sl-gym-seki-math'
+        self.assertCountEqual([(r['mathViewId'], r['physicsViewId'], r['goalId']) for r in retired],
+                              [(sl, 'de-sl-gym-seki-physics', goal) for goal in functions])
+        def request(math, row):
+            return math, row['physicsViewId'], row['goalId']
+        expected = {request(math, row): row['actualContexts']
+                    for math, old_rows in previous['views'].items() for row in old_rows}
+        for math, plan in read(placement_path)['views'].items():
+            for row in plan.get('foreignRequests', []):
+                expected.setdefault(request(math, row), [])
+        observed = [(request(math, row), row['actualContexts'])
+                    for math, items in policy['views'].items() for row in items]
+        observed.extend((request(row['mathViewId'], row), row['actualContexts']) for row in retired)
+        self.assertEqual(len(observed), len(expected))
+        for key, contexts in observed:
+            self.assertEqual(expected[key], contexts, key)
+        self.assertEqual(len(dict(observed)), len(expected))
+        source = 'curricula/DE/Gymnasium/composition-views/physik/de-sl-seki.view.json'
+        view = read(ROOT / source)
+        self.assertEqual(view['viewId'], 'de-sl-gym-seki-physics')
+        targets = {atom for atom, role in n.atomic_roles(view['rootNodes']).items()
+                   if role == 'target' and n.goal_applies(atom, view['scope'])}
+        learning = targets | {atom for goal in targets for atom in n.prerequisite_closure(goal)}
+        self.assertTrue(functions.isdisjoint(learning))
+        for row in retired:
+            self.assertEqual(row['currentPhysicsSourcePath'], source)
+            self.assertEqual(row['currentPhysicsSourceSha256'], policy['currentPhysicsSourcePins'][source])
+            self.assertEqual(row['currentAtomicTargets'], sorted(targets))
+            self.assertEqual(row['currentLearningClosure'], sorted(learning))
+        # The same two skills are still needed in Sachsen, first in year 9.
+        self.assertEqual({r['goalId']: r['demandPlace'] for r in policy['views']['de-sn-gym-seki-math']
+                          if r['goalId'] in functions}, {g: ['SekI', 'J9'] for g in functions})
         places_by_view = {}
         for path, digest in policy['currentPhysicsSourcePins'].items():
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest, path)

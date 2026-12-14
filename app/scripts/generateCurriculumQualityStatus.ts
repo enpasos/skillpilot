@@ -1238,6 +1238,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
     // every projection still checks its actual source scope and whole demand.
     terminalAutonomyGoalIds: [
       // Own lower-stage closing tasks: current reviewed offering remains source-scope bounded.
+      // The cart experiment closes the measurement itself, including where mechanics continues only in Sek II.
+      'cd182a3c-be23-5f5a-87f6-0898ea16cb74',
       'd8fc6295-d0db-59e5-bd90-080bbc508c3a',
       'b50e9903-58b3-520d-96bf-d5bc1fe51ebf',
       '2569d84a-5bf1-542b-bc43-6ade1df971c4',

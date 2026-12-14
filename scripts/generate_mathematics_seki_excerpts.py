@@ -106,6 +106,19 @@ def build_excerpt(full_view, membership, normalizer):
     # The full normalization pipeline also owns reviewed cuts, hierarchy and
     # presentation cleanup. A private shortened copy would drift on replay.
     excerpt = normalizer.normalize(excerpt)
+    if excerpt['viewId'] == 'de-sl-gym-seki-math':
+        # The spectrum no longer needs functions. Keep the published section
+        # and its references for saved plans, without an acquisition mandate.
+        # Geometry still needs the orientation in the introductory phase.
+        family = 'c9d92f32-167a-4006-a940-b8063a6ed434'
+        members = ['09f47964-2cd0-410e-93ee-9632b582fc91', 'c65ecabf-d00b-4e2d-99ae-b64692325ffb',
+                   '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2']
+        year = next(node for root in excerpt['rootNodes'] for stage in root.get('children', [])
+                    for node in stage.get('children', []) if node.get('id') == 'math-layout-seki-j9')
+        section_id = year['id'] + '-physics-needed-content-' + family
+        if not any(child.get('id') == section_id for child in year['children']):
+            year['children'].insert(0, structure(section_id, normalizer.goals[family]['title'], [
+                dict(kind='goalEntry', goalId=atom, projectionRole='prerequisiteOnly') for atom in members]))
     seeds |= normalizer.planar_vector_targets(excerpt['viewId'])
     actual = {g for g, role in normalizer.atomic_roles(excerpt['rootNodes']).items() if role == 'target'}
     if actual != seeds:

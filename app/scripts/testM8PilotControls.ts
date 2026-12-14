@@ -28,6 +28,10 @@ assert.deepEqual(historicalPractice.demonstratedWhenOmitted, [])
 // Current cd182a3c has no velocity-time area item. Its old results cannot be reused for the slider.
 assert.equal(measurement.assessmentId, historicalPractice.assessmentId)
 assert.notEqual(measurement.materialSha256, historicalPractice.materialSha256)
+assert.equal(measurement.materialSha256, 'c003439d399175690007f36f44584e774eff90fc965153d4dbdde9df4ac56021')
+// The strand is release metadata, separate from the unchanged, scored material.
+const currentMeasurement = physics.goals.find(x => x.id === measurement.assessmentId)!
+assert.deepEqual(currentMeasurement.examData!.coveredStrands, ['LI_BEWEGUNG'])
 assert.equal(measurement.reviewStatus, 'released')
 assert.deepEqual(measurement.demonstratedGoalIds, ['ce431132-dfc4-42c2-aff6-bd72035190f8'])
 assert(!measurement.demonstratedGoalIds.includes(physicsSignedArea.goalId))

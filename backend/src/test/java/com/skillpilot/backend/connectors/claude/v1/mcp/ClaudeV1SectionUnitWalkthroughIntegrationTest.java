@@ -30,6 +30,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -209,12 +210,17 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         }
     }
 
+    private static final String MEASUREMENT_OPENING = "156708d0-605f-5f94-8996-8ffa96e3ad13";
     private static final String CART_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
     private static final Set<String> CART_CARDS = Set.of("physics_e_cov_008", "physics_e1_ts_diagram_reading",
             "physics_motion_signed_area", "physics_motion_velocity_triangle");
 
     static Stream<Arguments> cartCourses() {
         return Stream.of(
+                new Walk("SL 7", PHYSICS, "DE-SL", "SekI", null, "physik/de-sl-seki.view.json",
+                        "physics-motion-measurement", MEASUREMENT_OPENING),
+                new Walk("SN 6", PHYSICS, "DE-SN", "SekI", null, "physik/de-sn-seki.view.json",
+                        "physics-motion-measurement", MEASUREMENT_OPENING),
                 new Walk("BY 8", PHYSICS, "DE-BY", "SekI", null, "physik/de-by-seki.view.json",
                         "physics-motion-cart", CART_OPENING),
                 new Walk("BE GK", PHYSICS, "DE-BE", "SekII", "GK", "physik/de-be-sekii-gk.view.json",
@@ -233,7 +239,9 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         createLearner(walk, autoPilot);
         List<String> chain = chain(walk);
         Set<String> own = placedUnder(walk);
-        assertThat(own).hasSize(7).contains(CART_OPENING);
+        boolean early = MEASUREMENT_OPENING.equals(walk.opening());
+        Set<String> cards = early ? Set.of("physics_e1_ts_diagram_reading") : CART_CARDS;
+        assertThat(own).hasSize(early ? 3 : 7).contains(walk.opening());
         var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         var deps = new com.skillpilot.backend.completion.CompletionProfileCompiler().normalizePrerequisites(graph);
         Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
@@ -241,23 +249,26 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         for (String id : own) prior.addAll(deps.transitivePrerequisites(id));
         prior.removeAll(own);
         prior.retainAll(visible.keySet());
+        if (early) assertThat(prior).contains("ae67bcf1-f3ee-50d6-9a12-25a159dff659",
+                "80c232f1-8f72-5829-9dbe-5a610ccab3be", "25593605-5e13-55cc-9a05-8f3d737e15e9");
         var learner = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
 
         newChat();
         assertThat(descend(chain)).isTrue();
-        List<String> expected = List.of("d848a3f7", "ce431132", "cd182a3c", "971beafa", "74cc92a7", "1e459a1b", "092df3f3");
+        List<String> expected = early ? List.of("156708d0", "ce431132", "cd182a3c")
+                : List.of("d848a3f7", "ce431132", "cd182a3c", "971beafa", "74cc92a7", "1e459a1b", "092df3f3");
         Set<String> reviewed = new LinkedHashSet<>();
         for (int step = 0; step < expected.size(); step++) {
-            JsonNode offer = practiseDueCards(context(), reviewed, CART_CARDS);
+            JsonNode offer = practiseDueCards(context(), reviewed, cards);
             String id = chooseGoal(offer, autoPilot);
             assertThat(id).as("step %d", step).isIn(own).startsWith(expected.get(step));
-            JsonNode active = practiseDueCards(activate(offer, id), reviewed, CART_CARDS);
+            JsonNode active = practiseDueCards(activate(offer, id), reviewed, cards);
             assertThat(activeId(active)).isEqualTo(id);
             assertThat(active.at("/progress/masteredGoals").asInt(-1)).isEqualTo(step);
             if (step == 0) {
                 JsonNode intro = active.at("/activeGoalContext/unitIntroduction");
-                assertThat(intro.required("orientationGoalId").asText()).isEqualTo(CART_OPENING);
+                assertThat(intro.required("orientationGoalId").asText()).isEqualTo(walk.opening());
                 assertThat(intro.required("question").asText()).isNotBlank();
                 assertThat(intro.required("promise").asText()).isNotBlank();
                 complete(active);
@@ -283,12 +294,12 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
                         "evaluationCapability", evaluation.required("evaluationCapability").asText()));
             }
         }
-        JsonNode ready = practiseDueCards(context(), reviewed, CART_CARDS);
-        assertThat(reviewed).containsExactlyInAnyOrderElementsOf(CART_CARDS);
-        assertThat(ready.at("/cardStep/boxCards").asInt(-1)).isEqualTo(CART_CARDS.size());
+        JsonNode ready = practiseDueCards(context(), reviewed, cards);
+        assertThat(reviewed).containsExactlyInAnyOrderElementsOf(cards);
+        assertThat(ready.at("/cardStep/boxCards").asInt(-1)).isEqualTo(cards.size());
         assertThat(ready.required("cardStep").required("proposeCheck").asBoolean(true)).isFalse();
         // The learner explicitly asks to verify recall after today's practice.
-        checkCards(ready, CART_CARDS, 0);
+        checkCards(ready, cards, 0);
         newChat();
         JsonNode end = context();
         assertThat(end.at("/progress/totalGoals").asInt(-1)).isEqualTo(own.size());
@@ -296,7 +307,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         assertThat(end.at("/cardStep/dueCards").asInt(-1)).isZero();
         assertThat(end.at("/cardStep/boxCards").asInt(-1)).isZero();
         assertThat(end.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
-        String parent = chain.get(chain.size() - 2);
+        String parent = walk.jurisdiction().equals("DE-SL") ? "physics-sl-unit-j7" : chain.get(chain.size() - 2);
         JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
         List<String> broader = StreamSupport.stream(navigation.required("navigationOptions").spliterator(), false)
                 .map(item -> StreamSupport.stream(item.required("goalIds").spliterator(), false).map(JsonNode::asText).toList())
@@ -306,6 +317,47 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         String next = chooseGoal(outside, autoPilot);
         assertThat(next).isNotBlank().isNotIn(own);
         activate(outside, next);
+    }
+
+    @Test
+    void saxonyYearSixClosesAfterItsOwnRecallWithoutYearNine() throws Exception {
+        Walk grade = new Walk("SN 6", PHYSICS, "DE-SN", "SekI", null, "physik/de-sn-seki.view.json",
+                "physics-sn-unit-j6", null);
+        String diagram = "physics_e1_ts_diagram_reading";
+        String mechanics = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
+        String measurement = "ce431132-dfc4-42c2-aff6-bd72035190f8";
+        String uniform = "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd";
+        String area = "1e459a1b-4159-5049-84eb-9928129c1610";
+        createLearner(grade, false);
+        newChat();
+        assertThat(descend(chain(grade))).isTrue();
+        // The entire year includes preparation taught here. The other three cards are first taught in year nine.
+        Set<String> own = placedUnder(grade, true);
+        Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
+        own.retainAll(visible.keySet());
+        assertThat(own).contains(MEASUREMENT_OPENING, measurement, "cd182a3c-be23-5f5a-87f6-0898ea16cb74")
+                .doesNotContain(uniform, area);
+        Set<String> earned = new LinkedHashSet<>(own);
+        earned.remove(mechanics);
+        var learner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAllAndFlush(earned.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        newChat();
+        Set<String> reviewed = new LinkedHashSet<>();
+        JsonNode before = context();
+        JsonNode ready = practiseDueCards(before, reviewed, Set.of(diagram));
+        assertThat(reviewed).containsExactly(diagram);
+        checkCards(ready, Set.of(diagram), 0);
+        newChat();
+        JsonNode end = context();
+        var mastery = learnerService.getMastery(learnerId);
+        assertThat(mastery.getOrDefault(uniform, 0.0)).isZero();
+        assertThat(mastery.getOrDefault(area, 0.0)).isZero();
+        assertThat(mastery.get(mechanics)).isZero();
+        assertThat(end.at("/cardStep/boxCards").asInt(-1)).isZero();
+        assertThat(end.at("/cardStep/dueCards").asInt(-1)).isZero();
+        assertThat(end.at("/progress/masteredGoals").asInt(-1))
+                .isEqualTo(end.at("/progress/totalGoals").asInt(-2));
+        assertThat(end.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
     }
 
     private static final String NET_RATE = "23c8b5f9-ab35-4071-a3d4-b76a669a0995";
@@ -534,8 +586,12 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
     }
 
     /** The atomic targets placed under the section in the authored view, canonical subtrees expanded. */
-    @SuppressWarnings("unchecked")
     private Set<String> placedUnder(Walk walk) throws Exception {
+        return placedUnder(walk, false);
+    }
+
+    @SuppressWarnings("unchecked")
+    private Set<String> placedUnder(Walk walk, boolean withPreparation) throws Exception {
         Map<String, Object> view = JSON.readValue(VIEWS.resolve(walk.viewFile()).toFile(), new TypeReference<>() {});
         Map<String, LearningGoal> goals = invoke(projection(), "structuralGoals");
         List<Map<String, Object>> pending = new ArrayList<>((List<Map<String, Object>>) view.get("rootNodes"));
@@ -551,7 +607,8 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
             Map<String, Object> node = below.removeLast();
             if ("structure".equals(node.get("kind"))) {
                 below.addAll((List<Map<String, Object>>) node.get("children"));
-            } else if (node.get("goalId") instanceof String goal && !"prerequisiteOnly".equals(node.get("projectionRole"))) {
+            } else if (node.get("goalId") instanceof String goal
+                    && (withPreparation || !"prerequisiteOnly".equals(node.get("projectionRole")))) {
                 List<String> stack = new ArrayList<>(List.of(goal));
                 while (!stack.isEmpty()) {
                     LearningGoal current = goals.get(stack.removeLast());

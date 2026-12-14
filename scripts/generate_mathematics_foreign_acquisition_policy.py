@@ -144,7 +144,7 @@ def bind_current_requests(n, requests, physics_dir, retired_demands=None):
     return views, source_pins
 
 
-def refresh_for_planar_vector_placements(predecessor, placement_policy, physics_dir):
+def refresh_for_planar_vector_placements(predecessor, placement_policy, physics_dir, retired_demands=None):
     """Rebind retained requests and reviewed new scope pairs to current views."""
     previous = read(predecessor)
     planar = read(placement_policy)
@@ -160,7 +160,7 @@ def refresh_for_planar_vector_placements(predecessor, placement_policy, physics_
             # A checked authored counterpart supplies the new request; no
             # historical backend context ID is invented for this relation.
             requests[math].setdefault((row['physicsViewId'], row['goalId']), set())
-    views, source_pins = bind_current_requests(n, requests, physics_dir)
+    views, source_pins = bind_current_requests(n, requests, physics_dir, retired_demands)
     return dict(schemaVersion=2, policy=previous['policy'],
         predecessorSha256=digest(predecessor), planarPlacementPolicySha256=digest(placement_policy),
         currentPhysicsSourcePins=source_pins, views=views)
@@ -181,19 +181,19 @@ def main():
     args = p.parse_args()
     retired = [] if args.retirement_report else None
     if args.refresh_predecessor:
-        if args.witnesses or args.native_views or args.retirement_report:
-            p.error('A predecessor refresh cannot use a historical witness input or retirement report.')
-        value = refresh_for_planar_vector_placements(args.refresh_predecessor, args.planar_placement_policy, args.physics_dir)
+        if args.witnesses or args.native_views:
+            p.error('A predecessor refresh cannot use a historical witness input.')
+        value = refresh_for_planar_vector_placements(
+            args.refresh_predecessor, args.planar_placement_policy, args.physics_dir, retired)
     else:
         if not args.witnesses or not args.native_views:
             p.error('Historical generation requires --witnesses and --native-views.')
         value = build(args.witnesses, args.native_views, args.physics_dir, retired)
     args.output.write_text(encode(value))
     if args.retirement_report:
+        inputs = {key: sha for key, sha in value.items() if key.endswith('Sha256')}
         args.retirement_report.write_text(encode(dict(
-            actualWitnessSha256=digest(args.witnesses),
-            actualNativeViewsSha256=digest(args.native_views),
-            policySha256=digest(args.output), retiredDemands=retired)))
+            **inputs, policySha256=digest(args.output), retiredDemands=retired)))
     print(f"Foreign acquisition policy: {len(value['views'])} Mathematics views; "
           f"{sum(len(rows) for rows in value['views'].values())} witnessed demands")
 

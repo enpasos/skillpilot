@@ -12,7 +12,7 @@ import { loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
 import { expectedCourse, generateLearningUnitQualityStatus, hasVerifiedCourseBaseline, projectSchoolOffering } from './generateLearningUnitQualityStatus'
 import { UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { evaluateUnitMaturity, type AuditedOffering, type ExpectedOffering, type ScopeBaseline } from './lib/learningUnitMaturity'
-import { reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
+import { reviewAlgebraUnits, unchangedAlgebraCardBranch } from './lib/m8LinearAlgebraUnitReviews'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { projectSourceViewUnits } from './lib/viewLearningUnits'
 import { buildM8PilotInventory, inventorySchoolUnits, readSchoolMaterialSources } from './reportM8PilotInventory'
@@ -167,6 +167,31 @@ assert.deepEqual([published.acceptedUnits, published.expectedUnits, published.ve
 assert.deepEqual([published.assessments, published.hardCheckReadyAssessments, published.unitsWithBothWalks], [36, 36, 21])
 assert.deepEqual(published.verifiedCardsPerWalk, { manual: 117, autopilot: 117 })
 assert.deepEqual(published.openUnitIds, [])
+// The sole backend change outside the recorded course reaches neither of its card paths.
+// Keep the original trace and every observed exchange intact, including their dates and hashes.
+{
+  const path = 'service/srs/SrsCardScope.java'
+  const source = readFileSync(join(root, 'backend/src/main/java/com/skillpilot/backend', path))
+  const trace = read(join(courseDir, 'reviews/units/manual.json'))
+  const recorded = trace.backendSources[path]
+  const catalogs = ['sha256:' + trace.sourceFiles['json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json']]
+  const matches = (bytes: Buffer, catalog = course) => unchangedAlgebraCardBranch(path, recorded, bytes, catalog, catalogs)
+  assert(matches(source))
+  assert(!unchangedAlgebraCardBranch('service/srs/SrsCardRelease.java', recorded, source, course, catalogs))
+  assert(!unchangedAlgebraCardBranch(path, 'sha256:' + '0'.repeat(64), source, course, catalogs))
+  assert(!unchangedAlgebraCardBranch(path, recorded, source, course, [...catalogs, 'sha256:' + '0'.repeat(64)]))
+  assert(!matches(source, { ...course, landscapeId: physicsId }))
+  const collision = structuredClone(course)
+  collision.goals.find(g => g.semanticKind === 'memory')!.id = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
+  assert(!matches(source, collision))
+  for (const [before, after] of [['review == null', 'review != null'], ['de-sl-gym-seki-physics', 'de-sn-gym-seki-physics'],
+    ['origins.isEmpty()', 'false']]) {
+    const changed = Buffer.from(source.toString().replace(before, after))
+    assert(!matches(changed), before)
+  }
+  assert(!matches(Buffer.concat([source, Buffer.from('\n')])))
+}
+
 const staleProjection = evaluated({ ...native, projectionSha256: 'sha256:' + '0'.repeat(64) })
 assert(staleProjection.baselineReady && !staleProjection.fullScope && !staleProjection.awardedM8)
 for (const basis of [

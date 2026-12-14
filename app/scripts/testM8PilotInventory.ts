@@ -59,7 +59,7 @@ for (const viewName of ['de-he-sekii-gk', 'de-be-sekii-gk']) {
 // measurement, slider and acceleration tasks may appear in the live school rows.
 const { offerings, controls } = buildM8PilotInventory()
 const school = offerings.find(row => row.mode === 'repositorySchoolOffering')
-assert(school?.selectedViewId)
+assert(school && 'selectedViewId' in school && school.selectedViewId)
 const area = controls.physicsSignedArea
 const ids = new Set([area.measurement.assessmentId, area.practice.assessmentId, area.releasedAssessment.assessmentId])
 const placements = school.units.flatMap(unit => unit.assessments.filter(task => ids.has(task.goalId))
@@ -69,4 +69,26 @@ assert(placements.every(task => task.reviewStatus === 'released' && task.readyFo
 const evidence = new URL('../../curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1/m8-pilot/signed-area.successor.actual.json', import.meta.url)
 assert.deepEqual({ schemaVersion: 1, offeringId: school.offeringId, selectedViewId: school.selectedViewId,
   placements, controls: area }, JSON.parse(readFileSync(evidence, 'utf8')), 'Stale S1.06 pilot evidence')
+
+// Verify the two live lower-stage offerings independently of the archived Hessian pilot.
+const current = school.units.flatMap(unit => unit.assessments).find(task => task.goalId === area.measurement.assessmentId)!
+for (const [state, grade] of [['sn', 'j6'], ['sl', 'j7']]) {
+  const view = read(`composition-views/physik/de-${state}-seki.view.json`)
+  const physics = landscapes.find(subject => subject.landscapeId === view.landscapeId)!
+  const projection = projectSourceViewUnits(physics, view, { graph })
+  const inventory = inventorySchoolUnits(projection, goalsById)
+  const early = inventory.units.find(unit => unit.unitId === 'physics-motion-measurement')!
+  assert(early.openingGoalId?.startsWith('156708d0'))
+  assert.deepEqual(new Set(early.ownGoalIds), new Set([early.openingGoalId, area.measurement.goalId, current.goalId]))
+  assert.deepEqual(early.assessments, [current])
+  assert(projection.targetNodeIds[current.goalId].includes(`physics-${state}-unit-${grade}`))
+  const slider = projection.targetNodeIds[area.practice.assessmentId]
+  if (state === 'sn') {
+    assert(slider.includes('physics-sn-unit-j9'))
+    assert.equal(slider.at(-1), 'physics-motion-cart')
+  } else {
+    assert.equal(slider, undefined)
+    assert.equal(projection.targetNodeIds[area.goalId], undefined)
+  }
+}
 console.log('M8 pilot inventory rejects invalid scope and placement and matches the current motion assessments')

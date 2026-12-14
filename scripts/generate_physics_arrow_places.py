@@ -109,8 +109,9 @@ def apply_arrow_places(view, goals, intermediate_preparation=False):
     if row['assessmentOffered']:
         nodes.insert(1, {'kind': 'goalEntry', 'goalId': ASSESSMENT,
             'displayLabel': task['title'] + ' (eigene Aufgabe von SkillPilot)'})
-    result['$schema'] = 'https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json'
-    result['viewFormatVersion'] = '1.2'
+    if view.get("viewFormatVersion") != "1.4":
+        result['$schema'] = 'https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json'
+        result['viewFormatVersion'] = '1.2'
     result.setdefault('language', 'de')
     return result
 
