@@ -54,7 +54,7 @@ The important distinction is source evidence vs. runtime readiness: the source m
 | Subject | Stage bucket | Sources | Reviewed decisions | Dual differentiated | Duration-neutral | Single-duration | Open source review | Source duration evidence |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Mathematik | SekI | 15 | 15 | 3 | 3 | 9 | 0 | dual: 1; G8 only: 0; G9 only: 2; none: 12 |
-| Mathematik | SekII | 15 | 0 | 0 | 0 | 0 | 15 | dual: 0; G8 only: 0; G9 only: 0; none: 15 |
+| Mathematik | SekII | 16 | 0 | 0 | 0 | 0 | 16 | dual: 0; G8 only: 0; G9 only: 0; none: 16 |
 | Mathematik | SekI+SekII | 1 | 1 | 0 | 0 | 1 | 0 | dual: 0; G8 only: 0; G9 only: 0; none: 1 |
 | Biologie | SekI | 25 | 25 | 0 | 10 | 15 | 0 | dual: 0; G8 only: 0; G9 only: 1; none: 24 |
 | Biologie | SekII | 13 | 0 | 0 | 0 | 0 | 13 | dual: 0; G8 only: 0; G9 only: 0; none: 13 |
@@ -108,6 +108,7 @@ The important distinction is source evidence vs. runtime readiness: the source m
 | `DE-BW` | SekII | - | - | - | 221 | DE-BW - Mathematik Kursstufe (Baden-Wuerttemberg, BP2016 Source-Extraction) | `curricula/DE/Gymnasium/input/BW/upper-secondary/source-extraction/DE_BW_MATHEMATIK_SEKII_BP2016.source-extraction.json` | - | - |
 | `DE-HB` | SekII | - | - | - | 275 | Mathematik Gymnasiale Oberstufe (Bremen, Bildungsplan 2022 Source-Extraction) | `curricula/DE/Gymnasium/input/HB/upper-secondary/source-extraction/DE_HB_MATHEMATIK_SEKII_BILDUNGSPLAN_2022.source-extraction.json` | - | - |
 | `DE-HE` | SekII | - | - | - | 316 | Kerncurriculum gymnasiale Oberstufe - Mathematik | `curricula/DE/Gymnasium/input/HE/upper-secondary/source-extraction/DE_HE_MATHEMATIK_SEKII_KC2024.source-extraction.json` | - | - |
+| `DE-HH` | SekII | - | - | - | 1 | Hamburg, Studienstufe Mathematik 2022, Mittelwert von Funktionen | `curricula/DE/Gymnasium/input/HH/source-components/DE_HH_MATHEMATIK_SEKII_MITTELWERT_2022.source-extraction.json` | - | - |
 | `DE-HH` | SekII | - | - | - | 189 | Mathematik Studienstufe (Hamburg, Bildungsplan 2022 Source-Extraction) | `curricula/DE/Gymnasium/input/HH/upper-secondary/source-extraction/DE_HH_MATHEMATIK_SEKII_BILDUNGSPLAN_2022.source-extraction.json` | - | - |
 | `DE-MV` | SekII | - | - | 11/12 | 219 | DE-MV - Mathematik Qualifikationsphase (Mecklenburg-Vorpommern, Rahmenplan 2019 Source-Extraction) | `curricula/DE/Gymnasium/input/MV/upper-secondary/source-extraction/DE_MV_MATHEMATIK_SEKII_RAHMENPLAN_2019.source-extraction.json` | - | - |
 | `DE-NI` | SekII | - | - | - | 220 | DE-NI - Mathematik Gymnasiale Oberstufe (Niedersachsen, Kerncurriculum 2019 Source-Extraction) | `curricula/DE/Gymnasium/input/NI/upper-secondary/source-extraction/DE_NI_MATHEMATIK_SEKII_KERNCURRICULUM_2019.source-extraction.json` | - | - |

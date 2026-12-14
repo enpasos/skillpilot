@@ -8,13 +8,13 @@ Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [f
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
 
-## 14. Dezember 2026, 12:49 MEZ – Wann ist die Zisterne am vollsten?
+## 14. Dezember 2026, 13:31 MEZ – Wann ist die Zisterne am vollsten?
 
 Der Vorrat wächst nach einer Stunde am schnellsten. Der Zufluss ist nach zwei Stunden am stärksten. Erst nach dreieinhalb Stunden ist am meisten Wasser in der Zisterne. [Woran erkennt man die drei Zeitpunkte?](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/balance_credit.md) Und welche Rechnung genügt, um den Becher ganz ohne Zu- und Abfluss zu bestehen?
 
 Beim Becher entfallen zwei falsche Zuordnungen. Wer ihn modelliert, übt den mittleren Querschnitt. In Hamburg lernen beide Kurse den Funktionsmittelwert vor der Beckenaufgabe. Die [Gegenprobe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-balance-v1/README.md) umfasst 350 Kurskombinationen und 30 lokale Backend-Tests. Die Bewertung der Zisterne wurde unabhängig fachlich geprüft. Die Gespräche nutzen vorbereitete Lernstände. Eine Erprobung mit Lernenden steht aus.
 
-**Lieferstand.** Die [Sprintplanung](https://github.com/enpasos/skillpilot/pull/509) ist nach [grüner PR-Prüfung](https://github.com/enpasos/skillpilot/actions/runs/49264166841) auf main. Die [Prüfung auf main](https://github.com/enpasos/skillpilot/actions/runs/49278635053) läuft. Die Korrektur ist in Prüfung. Keine neuen Abschlüsse bei K1–K13 oder F1–F7, keine neuen realen Stufenpläne, weiterhin 753 Rückwärtspfeile. Als Nächstes prüfen wir, ob im Grundkurs der Abschluss zu komplexen Zahlen ohne Matrizen gelingt.
+**Lieferstand.** Die [Sprintplanung](https://github.com/enpasos/skillpilot/pull/509) ist nach [grüner PR-Prüfung](https://github.com/enpasos/skillpilot/actions/runs/49264166841) auf main. Die [Prüfung auf main](https://github.com/enpasos/skillpilot/actions/runs/49278635053) läuft. Für [PR #511](https://github.com/enpasos/skillpilot/pull/511) prüfen wir auch den G8/G9-Bericht mit der Hamburger Ergänzung und den getrennten Betrieb der Paketversion. Keine neuen Abschlüsse bei K1–K13 oder F1–F7, keine neuen realen Stufenpläne, weiterhin 753 Rückwärtspfeile. Als Nächstes prüfen wir, ob im Grundkurs der Abschluss zu komplexen Zahlen ohne Matrizen gelingt.
 
 ## 14. Dezember 2026, 11:20 MEZ – Was beweist eine bestandene Aufgabe?
 
