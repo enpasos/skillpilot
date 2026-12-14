@@ -1,6 +1,37 @@
 import { readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
-import type { MapPracticeMaterial } from '../../src/components/learningUnitMap/types'
+import type { GoalExercise, MapPracticeMaterial } from '../../src/components/learningUnitMap/types'
+
+function readMaterial(root: string, entry: unknown) {
+  if (typeof entry !== 'string' || !entry || path.isAbsolute(entry)) throw new Error('Expected a relative unit material path')
+  const source = realpathSync(path.join(root, entry))
+  if (!source.startsWith(root + path.sep)) throw new Error('Unit material outside curriculum')
+  return JSON.parse(readFileSync(source, 'utf8'))
+}
+
+/** Optional exercises follow an existing goal wherever it is taught. Never create a placement. */
+export function readGoalExercises(curriculaRoot: string): GoalExercise[] {
+  const root = realpathSync(curriculaRoot)
+  const catalog = JSON.parse(readFileSync(path.join(root, 'unit-learning-materials.json'), 'utf8'))
+  if (catalog.schemaVersion !== 1 || (catalog.goalExercises !== undefined && !Array.isArray(catalog.goalExercises))) {
+    throw new Error('Invalid goal exercise catalog')
+  }
+  const seen = new Set<string>()
+  const results: GoalExercise[] = []
+  for (const entry of catalog.goalExercises ?? []) {
+    const data = readMaterial(root, entry)
+    const { landscapeId, exercises } = data
+    if (data.schemaVersion !== 1 || Object.keys(data).length !== 3 || !landscapeId?.trim()
+      || !Array.isArray(exercises) || !exercises.length) throw new Error('Invalid goal exercises in ' + entry)
+    for (const { goalId, de, en } of exercises) {
+      const key = JSON.stringify([landscapeId, goalId])
+      if (!goalId?.trim() || !de || !en || seen.has(key)) throw new Error('Missing or duplicate goal exercise ' + key)
+      seen.add(key)
+      results.push({ landscapeId, goalId, de, en })
+    }
+  }
+  return results
+}
 
 /** Only declared learning material is bundled. Unit assessment receipts are resolved by the backend. */
 export function readUnitMapMaterials(curriculaRoot: string): MapPracticeMaterial[] {
@@ -10,10 +41,7 @@ export function readUnitMapMaterials(curriculaRoot: string): MapPracticeMaterial
   const locations = new Map<string, boolean>()
   const merged: [string, string, string][] = []
   const materials = catalog.materials.map((entry: unknown) => {
-    if (typeof entry !== 'string' || !entry || path.isAbsolute(entry)) throw new Error('Expected a relative unit material path')
-    const source = realpathSync(path.join(root, entry))
-    if (!source.startsWith(root + path.sep)) throw new Error('Unit material outside curriculum')
-    const material = JSON.parse(readFileSync(source, 'utf8'))
+    const material = readMaterial(root, entry)
     if (Object.hasOwn(material, 'schemaVersion') && ![1, 2, 3, 4].includes(material.schemaVersion)) {
       throw new Error('Unsupported unit learning material version in ' + entry)
     }

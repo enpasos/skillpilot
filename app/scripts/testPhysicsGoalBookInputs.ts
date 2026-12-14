@@ -2184,9 +2184,17 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   assert.deepEqual(q43.before, pilot.after)
   assert.deepEqual(q43.allowedDelta.appended, ['DE/Gymnasium/materials/mathematik/he-q4-complex-numbers.json'])
   const raw = readFileSync(resolve(repoRoot, q43.after.path), 'utf8')
-  const registry = JSON.parse(raw) as { materials: string[]; reviewedPlanningReleases: Record<string, string> }
-  // The cart material was inserted beside its Hessian counterpart. Reverse just that insertion.
+  const registry = JSON.parse(raw) as {
+    materials: string[]; goalExercises?: string[]; reviewedPlanningReleases: Record<string, string>
+  }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
+  // Shared practice adds no unit or placement. Recover the reviewed unit registry byte for byte.
+  assert.deepEqual(registry.goalExercises, [
+    'DE/Gymnasium/materials/mathematik/solids-of-revolution.json',
+  ])
+  delete registry.goalExercises
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    '7990a3b68706cbddb85c6a9f66ddd7ca3d8880acee04937d248639efd922485c')
   assert.deepEqual(registry.materials.splice(-3), [
     'DE/Gymnasium/materials/mathematik/by-j12-balance.json',
     'DE/Gymnasium/materials/mathematik/by-j13-stored-energy.json',

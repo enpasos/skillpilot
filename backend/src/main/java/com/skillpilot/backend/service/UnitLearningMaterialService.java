@@ -94,6 +94,8 @@ public final class UnitLearningMaterialService {
         }
     }
 
+    private record GoalKey(String landscape, String goal) {}
+    private final Map<GoalKey, Exercise> goalExercises;
     private final Map<Key, Material> materials;
     private final Map<String, String> reviewedPlanningReleases;
 
@@ -101,14 +103,15 @@ public final class UnitLearningMaterialService {
     private final Map<Key, Material> placed;
 
     private UnitLearningMaterialService(Map<Key, Material> materials, Map<Key, Material> placed,
-            Map<String, String> reviewedPlanningReleases) {
+            Map<String, String> reviewedPlanningReleases, Map<GoalKey, Exercise> goalExercises) {
+        this.goalExercises = Map.copyOf(goalExercises);
         this.materials = Map.copyOf(materials);
         this.placed = Map.copyOf(placed);
         this.reviewedPlanningReleases = Map.copyOf(reviewedPlanningReleases);
     }
 
     public static UnitLearningMaterialService empty() {
-        return new UnitLearningMaterialService(Map.of(), Map.of(), Map.of());
+        return new UnitLearningMaterialService(Map.of(), Map.of(), Map.of(), Map.of());
     }
 
     public static UnitLearningMaterialService fromRepository(Path directory, ObjectMapper mapper) throws IOException {
@@ -170,10 +173,30 @@ public final class UnitLearningMaterialService {
                 }
             }
         }
+        Map<GoalKey, Exercise> shared = new HashMap<>();
         Map<String, String> reviewed = new HashMap<>();
         Path catalog = directory.resolve("unit-learning-materials.json");
         if (Files.isRegularFile(catalog)) {
-            var releases = mapper.readTree(catalog.toFile()).path("reviewedPlanningReleases");
+            JsonNode inventory = mapper.readTree(catalog.toFile());
+            if (inventory.has("goalExercises")) {
+                for (Path file : materialPaths(directory, inventory.required("goalExercises"), catalog)) {
+                    JsonNode data = mapper.readTree(file.toFile());
+                    if (data.size() != 3 || !data.path("schemaVersion").isIntegralNumber()
+                            || data.path("schemaVersion").intValue() != 1) {
+                        throw new IOException("Invalid goal exercise file " + file);
+                    }
+                    String landscape = requiredText(data, "landscapeId", file);
+                    var exercises = readExercises(data.required("exercises"), 1, file);
+                    if (exercises.isEmpty()) throw new IOException("Missing goal exercises in " + file);
+                    for (var entry : exercises.entrySet()) {
+                        GoalKey key = new GoalKey(landscape, entry.getKey());
+                        if (shared.putIfAbsent(key, entry.getValue()) != null) {
+                            throw new IOException("Duplicate goal exercise for " + key);
+                        }
+                    }
+                }
+            }
+            var releases = inventory.path("reviewedPlanningReleases");
             if (releases.isObject()) releases.fields().forEachRemaining(entry -> {
                 if (entry.getValue().isTextual()) reviewed.put(entry.getKey(), entry.getValue().asText());
             });
@@ -185,7 +208,13 @@ public final class UnitLearningMaterialService {
                 throw new IOException("Overlapping merged material at " + key);
             }
         }
-        return new UnitLearningMaterialService(materials, placed, reviewed);
+        return new UnitLearningMaterialService(materials, placed, reviewed, shared);
+    }
+
+    /** Optional practice follows the active goal. It never adds a target or grants credit. */
+    public Optional<PracticeExercise> goalExercise(String landscapeId, String goalId, String language) {
+        return Optional.ofNullable(goalExercises.get(new GoalKey(landscapeId, goalId)))
+                .map(exercise -> "en".equalsIgnoreCase(language) ? exercise.english() : exercise.german());
     }
 
     public boolean isReviewedPlanningRelease(com.skillpilot.backend.completion.UnitPlanningRelease release) {
@@ -205,9 +234,14 @@ public final class UnitLearningMaterialService {
         if (data.path("schemaVersion").asInt() != 1 || !data.path("materials").isArray()) {
             throw new IOException("Invalid unit material catalog " + catalog);
         }
+        return materialPaths(directory, data.required("materials"), catalog).stream();
+    }
+
+    private static List<Path> materialPaths(Path directory, JsonNode paths, Path catalog) throws IOException {
+        if (!paths.isArray()) throw new IOException("Expected an array of material paths in " + catalog);
         Path root = directory.toRealPath();
         var files = new ArrayList<Path>();
-        for (JsonNode entry : data.required("materials")) {
+        for (JsonNode entry : paths) {
             if (!entry.isTextual() || entry.asText().isBlank() || Path.of(entry.asText()).isAbsolute()) {
                 throw new IOException("Expected a repository-relative unit material path in " + catalog);
             }
@@ -217,7 +251,7 @@ public final class UnitLearningMaterialService {
             }
             files.add(file);
         }
-        return files.stream();
+        return files;
     }
 
     private static List<IndividualAssessmentOffer> readIndividualOffers(JsonNode data, int version,

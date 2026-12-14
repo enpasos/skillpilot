@@ -11075,6 +11075,10 @@ public class LearnerService {
                 }
                 break;
             }
+            if (includeActivities && practiceExercise == null && goal != null && !isSrsGoal(goal)
+                    && !isOrientationGoal(goal) && !CompletionProfileCompiler.isAssessment(goal)) {
+                practiceExercise = unitLearningMaterialService.goalExercise(landscapeId, activeId, language).orElse(null);
+            }
         }
         return new ActiveGoalContext(activeId, phase, unitPaths, prerequisites, introduction,
                 activities.values().stream().limit(4).toList(), practiceExercise);

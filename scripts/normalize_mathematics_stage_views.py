@@ -3162,6 +3162,21 @@ class Normalizer:
         value = getattr(self, 'authority_views', {}).get(value['viewId'], value)
         if getattr(self, 'planar_goals', set()):
             value = {**value, 'rootNodes': self.without_planar_vector_places(value['rootNodes'])}
+        # Hamburg 2022, module 1.1, p. 28. Both levels calculate function
+        # means. The canonical subtrees already contain the skill and the
+        # exercise. Lift just their two old masks on a copy of the input.
+        if value['scope'].get('jurisdiction') == 'DE-HH' and value['scope'].get('stage') in ('CrossStage', 'SekII'):
+            value = {**value, 'rootNodes': list(value['rootNodes'])}
+            mean = 'c1c80b80-733f-599d-a2fc-f4dc50eabde2'
+            basin = '0f18f4e2-efd9-58b8-9b7e-f26aa2fbf43b'
+            if not any(row['unit'] == 'Q1_Q2' for row in self.source_evidence('HH', 'SekII', mean, None)):
+                raise ValueError('Missing Hamburg S1/S2 source for function means')
+            for goal in (mean, basin):
+                value['rootNodes'].remove(dict(kind='goalEntry', goalId=goal, projectionRole='prerequisiteOnly'))
+            roles = self.atomic_roles(value['rootNodes'])
+            if any(roles.get(g) != 'target' or not self.goal_applies(g, value['scope'])
+                   for g in [basin, *self.goals[basin]['requires']]):
+                raise ValueError('Incomplete Hamburg function mean exercise')
         view = deepcopy(value)
         self.repair_fraction_topic(view)
         self.repair_he_probability_place(view)

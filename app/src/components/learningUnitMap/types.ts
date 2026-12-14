@@ -8,6 +8,8 @@ export interface MapPracticeExercise {
   evidenceCriteria?: readonly string[]
 }
 
+export type GoalExercise = { landscapeId: string; goalId: string } & Record<'de' | 'en', MapPracticeExercise>
+
 export interface UnitStudyRecommendation {
   beforeGoalId: string
   afterGoalId: string

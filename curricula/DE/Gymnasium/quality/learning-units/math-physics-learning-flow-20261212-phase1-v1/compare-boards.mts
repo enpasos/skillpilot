@@ -29,12 +29,14 @@ const pilotReview = process.argv.includes('--pilot-exams')
 const slitReview = process.argv.includes('--single-slit')
 const entryReview = process.argv.includes('--complex-entry')
 const measurementReview = process.argv.includes('--early-measurement')
-const withMaterials = pilotReview || slitReview || entryReview || measurementReview
-assert([measurementReview, entryReview, slitReview, pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
+const balanceReview = process.argv.includes('--balance')
+const withMaterials = balanceReview || pilotReview || slitReview || entryReview || measurementReview
+assert([balanceReview, measurementReview, entryReview, slitReview, pilotReview, physicsReview, methodReview, tableReview, representationReview, conductorReview, complexReview]
   .filter(Boolean).length <= 1, 'Choose one successor')
-const projection = (entryReview || measurementReview) ? await import('../math-physics-learning-flow-20261212-complex-entry-v1/board-check.mts') : undefined
+const projection = (entryReview || measurementReview || balanceReview) ? await import('../math-physics-learning-flow-20261212-complex-entry-v1/board-check.mts') : undefined
 const entry = entryReview ? projection : undefined
-const base = measurementReview ? '4c7c6467b41867fcb333577e4607a19be11347bd'
+const base = balanceReview ? '45f3b6a700774ae9111e39b49be414639603bf9a'
+  : measurementReview ? '4c7c6467b41867fcb333577e4607a19be11347bd'
   : entryReview ? '2ed13266f157a6ad918ccf72d8ea6089475b45da'
   : slitReview ? '6531d5371c22afbf8b5d83ced12bc068d5dbfecc'
   : pilotReview ? '75fe7e40dd7569714f05efdedf8710e0d8ee003e'
@@ -393,8 +395,30 @@ if (measurementReview) {
   }))
   assert.deepEqual(changes.sort(), levels.flatMap(m => levels.map(p => `de-sl-gym-math-${m}|de-sl-gym-physics-${p}`)))
 }
-const evidence = measurementReview
-  ? new URL('../math-physics-learning-flow-20261214-measurement-v1/boards.actual.json', import.meta.url)
+const measurementEvidence = new URL('../math-physics-learning-flow-20261214-measurement-v1/boards.actual.json', import.meta.url)
+if (balanceReview) {
+  // The new Hamburg targets change child lists even though all board identities,
+  // backward arrows (including their reasons) and map diagnostics remain unchanged.
+  assert.deepEqual(result.before, JSON.parse(readFileSync(measurementEvidence, 'utf8')).after)
+  assert.deepEqual(after, before)
+  assert.equal(locations.size, 350)
+  const mean = 'c1c80b80-733f-599d-a2fc-f4dc50eabde2'
+  const pool = '0f18f4e2-efd9-58b8-9b7e-f26aa2fbf43b'
+  const hamburg = before.filter(row => /^de-hh-gym-(sekii-)?math-(gk|lk)(\||$)/.test(row.view))
+  assert.equal(hamburg.length, 12)
+  assert.deepEqual(locationChanges.map(row => row.view), hamburg.map(row => row.view))
+  for (const { view, parents } of locationChanges) {
+    const inserted = parents.flatMap(parent => {
+      const additions = parent.after.filter(id => id === mean || id === pool)
+      assert.deepEqual(parent.after.filter(id => id !== mean && id !== pool), parent.before, view)
+      return parent.id.startsWith('composition:') ? additions : []
+    })
+    assert.deepEqual(inserted.sort(), [pool, mean], view)
+  }
+}
+const evidence = balanceReview
+  ? new URL('../math-physics-learning-flow-20261214-balance-v1/boards.actual.json', import.meta.url)
+  : measurementReview ? measurementEvidence
   : entryReview
   ? new URL('../math-physics-learning-flow-20261212-complex-entry-v1/boards.actual.json', import.meta.url)
   : slitReview ? new URL('../math-physics-single-slit-232-20261212-v1/boards.actual.json', import.meta.url)
@@ -404,7 +428,9 @@ const evidence = measurementReview
   : representationReview ? representationEvidence
   : tableReview ? tableEvidence : methodReview ? methodEvidence : physicsReview ? physicsEvidence : priorEvidence
 // The motion receipt records the projections and the exact changed arrows.
-const receipt = measurementReview ? { schemaVersion: 1, base, before: result.before, after: result.after, diff } : result
+const receipt = balanceReview ? { schemaVersion: 1, base, before: result.before, after: result.after,
+  checkedLocations: locations.size, changedLocations: locationChanges.map(row => row.view) }
+  : measurementReview ? { schemaVersion: 1, base, before: result.before, after: result.after, diff } : result
 if (process.argv.includes('--write')) writeFileSync(evidence, JSON.stringify(receipt, null, 2) + '\n')
 else assert.deepEqual(receipt, JSON.parse(readFileSync(evidence, 'utf8')))
 console.log(result.before, result.after, 'changed combinations', diff.length)

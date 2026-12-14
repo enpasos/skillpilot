@@ -513,6 +513,40 @@ const derivativeReview = readJson<{
   'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261211-v1/math/mathematik-katalogaenderung.actual.json',
 ))
 const replayMathDigest = () => createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+// The cup problem neither requires nor assesses the two stock goals.
+// Restore their former positions on the replay copy only. The existing
+// cistern digest below checks every byte of the recovered predecessor.
+const cup = predecessorGoals.get('6420e4be-fcb1-537a-8367-206431e5b14e')
+const stockGoals = ['ece68088-71a8-466b-874c-09e6baac19fc', '23c8b5f9-ab35-4071-a3d4-b76a669a0995']
+if (!Array.isArray(cup?.requires) || !Array.isArray(cup.examData?.coveredGoalIds)
+  || cup.title !== 'Das Fassungsvermögen eines Trinkbechers bestimmen'
+  || cup.description !== 'Die lernende Person kann aus dem Innenprofil eines Bechers sein Volumen und die mittlere Querschnittsfläche berechnen, den Integralansatz begründen und prüfen, ob eine vorgegebene Getränkemenge hineinpasst.'
+  || sha256WithoutLearningUnitLayer(canonicalMathBytes) !== replayMathDigest()) {
+  throw new Error('Invalid Mathematics cup assessment or catalog serialization')
+}
+// Hamburg, S1/S2: the function mean and its exercise are offered at
+// both levels. Only undo this addition on the layout replay copy. The
+// previous digest still verifies every other goal and placement below.
+const hamburgMean = 'c1c80b80-733f-599d-a2fc-f4dc50eabde2'
+const hamburgMeanPlacement = canonicalMath.goalPlacements?.findIndex(p =>
+  p.goalId === hamburgMean && p.unitId === 'de-gym-math-sek2' && p.relation === 'primary'
+  && JSON.stringify(p.context) === JSON.stringify({ schoolForm: 'Gymnasium', jurisdiction: 'DE-HH', stage: 'SekII' }))
+if (hamburgMeanPlacement === undefined || hamburgMeanPlacement < 0) throw new Error('Missing Hamburg function mean placement')
+canonicalMath.goalPlacements!.splice(hamburgMeanPlacement, 1)
+for (const id of [hamburgMean, '0f18f4e2-efd9-58b8-9b7e-f26aa2fbf43b']) {
+  const regions = predecessorGoals.get(id)?.applicability?.jurisdiction
+  if (regions?.[3] !== 'DE-HH') throw new Error('Missing Hamburg function mean or exercise')
+  regions.splice(3, 1)
+}
+cup.title = 'Integralmodelle in Sachkontexten anwenden'
+cup.description = 'Die lernende Person kann eine Q1-Klausuraufgabe zu Mittelwerten, Beständen, Rotationskörpern oder parametrischen Integraltermen selbstständig bearbeiten und den Kontext korrekt deuten.'
+for (const ids of [cup.requires, cup.examData.coveredGoalIds]) {
+  const productSums = ids.indexOf('269675a9-13cd-4a3a-ab75-63794f5c9710')
+  if (productSums < 0 || stockGoals.some(id => ids.includes(id))) {
+    throw new Error('Changed Mathematics cup assessment prerequisites or coverage')
+  }
+  ids.splice(productSums + 1, 0, ...stockGoals)
+}
 // Replay the old layouts without the new stock assessment. Its only parent
 // gained one child and one unit of weight. Check both versions before continuing.
 const cistern = '9cad015d-6dad-5658-bf0e-84529d49dab4'
@@ -527,7 +561,7 @@ const cisternReview = readJson<{
 ))
 const cisternChange = cisternReview.changes[0]
 const stockAssessments = predecessorGoals.get(cisternParent)
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== cisternReview.currentCatalogSha256WithoutLearningUnits
+if (replayMathDigest() !== cisternReview.currentCatalogSha256WithoutLearningUnits
   || cisternReview.addedGoalIds.join(',') !== cistern
   || canonicalMath.goals?.filter(goal => goal.id === cistern).length !== 1
   || !stockAssessments || cisternReview.changes.length !== 1

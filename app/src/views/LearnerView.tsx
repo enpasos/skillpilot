@@ -32,7 +32,7 @@ import { GoalExerciseMaterial } from '../components/GoalExerciseMaterial'
 import { UnitIntroduction } from '../components/UnitIntroduction'
 import { requestUnitIntroductionGate, unitIntroductionForSelection } from '../utils/unitIntroduction'
 import { clearUnitStudyIntent, readUnitStudyIntent, saveUnitStudyIntent, unitStudyIntentDecision } from '../utils/unitStudyIntent'
-import { findUnitPracticeExercise, isUnitMaterialSource, UNIT_MAP_LEARNING_MATERIALS } from '../utils/unitLearningMaterial'
+import { findUnitPracticeExercise, GOAL_EXERCISES, isUnitMaterialSource, UNIT_MAP_LEARNING_MATERIALS } from '../utils/unitLearningMaterial'
 import { GoalAdditionalMaterials } from '../components/GoalAdditionalMaterials'
 import { GoalFirstPartyComicAction } from '../components/GoalFirstPartyComicAction'
 import { LearnerGoalFeedbackAction } from '../components/LearnerGoalFeedbackAction'
@@ -1261,8 +1261,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   }, [localizedLanguage])
 
   const goalExercise = useMemo(() => {
-    if (!currentGoal || !visibleGoals.has(currentGoal.id)
-      || !UNIT_MAP_LEARNING_MATERIALS.some(material => material.exercises.some(exercise => exercise.goalId === currentGoal.id))) return
+    if (!currentGoal || !visibleGoals.has(currentGoal.id)) return
+    if (!GOAL_EXERCISES.some(item => item.landscapeId === currentGoal.landscapeId && item.goalId === currentGoal.id)
+      && !UNIT_MAP_LEARNING_MATERIALS.some(material => material.exercises.some(exercise => exercise.goalId === currentGoal.id))) return
     return findUnitPracticeExercise(currentGoal, buildCollapsedFocusPath(currentGoal.id), id => {
       const scope = navigationGoals.get(id)
       return scope && UNIT_MAP_LEARNING_MATERIALS.find(material => isUnitMaterialSource(material, scope))
