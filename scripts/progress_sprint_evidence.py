@@ -182,7 +182,12 @@ def application_cases(read, subject, task_id, *, route=None, profiles=()):
 
     if route:
         for label, view in profiles:
-            yield label, valid and checked(view), base + ".md"
+            required = {view}
+            if route == "complex_credit":
+                # Both milestones cover every reviewed view at that level, including G8/G9.
+                course = view.rsplit("-", 1)[-1]
+                required.update(name for name in offers if course in name.split("-"))
+            yield label, valid and all(checked(name) for name in required), base + ".md"
         return
     for land, label in (("he", "Hessen"), ("by", "Bayern"), ("be", "Berlin")):
         courses = ("seki",) if subject == "physik" and land == "by" else ("sekii-gk", "sekii-lk")

@@ -7,6 +7,9 @@ import java.util.List;
  * does not take its expectation from the code it checks.
  */
 public final class CourseTaskScopeTestData {
+    /** The combined task is historical. Its absence is independent of the course filter. */
+    public static final String HISTORICAL_COMPLEX_TASK = "a8525adc-fad3-53f5-953f-213bd37b09e8";
+
     /**
      * The Hessian Mathematics tasks the Grundkurs does not offer: each directly requires a goal of the Leistungskurs
      * only. The Q3 tasks among them are 9cf020ee, 99e45593, 3c8c4a64 and c83dc2d1.
@@ -18,7 +21,7 @@ public final class CourseTaskScopeTestData {
             "6420e4be-fcb1-537a-8367-206431e5b14e", "7337049a-c85c-5b94-adaa-81dc93528bf8",
             "81823f27-0c92-5444-ac4e-32b83169f318", "97fb270f-9ede-5fe0-9a1f-600ffbd65610",
             "99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd", "99e45593-8509-5f51-832e-39ed2a9c10d9",
-            "9cf020ee-4f6b-554e-97d6-eca3e2aabe99", "a8525adc-fad3-53f5-953f-213bd37b09e8",
+            "9cf020ee-4f6b-554e-97d6-eca3e2aabe99",
             "b9a501c4-9d74-5514-b77b-895980b89b1b", "c83dc2d1-f44f-5fae-86ce-280c68c3c55e",
             "e45a39e5-cc9b-577e-a28d-691319410b9a", "f77b9b40-6afc-5d9e-821e-79903bbbcb94");
 

@@ -5178,8 +5178,7 @@ public class LearnerService {
         Set<String> globallyRetired = retiredGoalIdsByLandscape.computeIfAbsent(landscape, loaded -> {
             Set<String> ids = new HashSet<>();
             for (LearningGoal goal : loaded.getGoals()) {
-                if (goal != null && "atomic".equals(goal.getType()) && goal.getExtendedData() != null
-                        && "excluded".equals(goal.getExtendedData().get("applicabilityProjection"))) {
+                if (catalogRetiredAtom(goal)) {
                     ids.add(goal.getId());
                 }
             }
@@ -14792,8 +14791,13 @@ public class LearnerService {
                     }
                 }
                 List<LearningGoal> kept = new ArrayList<>();
+                LearningGoal historical = null;
                 for (LearningGoal g : l.getGoals()) {
                     structuralGoals.put(g.getId(), g);
+                    if (!ignoreCourseFilters && historicalComplexAssessment(l, g)) {
+                        historical = g;
+                        continue;
+                    }
                     if (!matchesAllEffectiveFilters(g, l, effectiveFilterIds, ignoreCourseFilters, mappedCanonicalGoalIdsByState,
                             canonicalStateCoverageCache)) {
                         continue;
@@ -14809,6 +14813,17 @@ public class LearnerService {
                         courseExcludedTaskIds.add(g.getId());
                     } else {
                         allGoals.put(g.getId(), g);
+                    }
+                }
+                // A Land may have filtered out every other child. An empty archive is no completion target.
+                if (historical != null) {
+                    for (LearningGoal group : kept) {
+                        if (group.getContains() != null && group.getContains().contains(historical.getId())
+                                && group.getExtendedData() != null
+                                && "excluded".equals(group.getExtendedData().get("applicabilityProjection"))
+                                && group.getContains().stream().noneMatch(allGoals::containsKey)) {
+                            allGoals.remove(group.getId());
+                        }
                     }
                 }
             }
@@ -14850,6 +14865,20 @@ public class LearnerService {
                 projection.extensionPreparationTopology(), projection.excludedCardOriginsByLandscape(), Map.copyOf(taskPlacements),
                 projection.catalogUnitLandscapeIds(), CatalogUnitsByRule.Trees.of(placedCatalogTrees.values()),
                 projection.courseExcludedGoalIds(), projection.placedFrontierOrder());
+    }
+
+    // A catalog without a matching view offers every filtered atom, including those under a retained
+    // cluster. Keep the former combined exam in the structural catalog for saved results and imports.
+    // Older catalogs still offer their unmarked exam. Missing replacements cannot reopen a retired one.
+    private static boolean historicalComplexAssessment(SkillLandscape landscape, LearningGoal goal) {
+        return "a8525adc-fad3-53f5-953f-213bd37b09e8".equals(goal.getId())
+                && CANONICAL_GYMNASIUM_MATH_ID.equals(landscape.getLandscapeId())
+                && catalogRetiredAtom(goal);
+    }
+
+    private static boolean catalogRetiredAtom(LearningGoal goal) {
+        return goal != null && "atomic".equals(goal.getType()) && goal.getExtendedData() != null
+                && "excluded".equals(goal.getExtendedData().get("applicabilityProjection"));
     }
 
     /**

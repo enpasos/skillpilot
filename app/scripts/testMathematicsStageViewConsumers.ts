@@ -33,16 +33,36 @@ const catalog = JSON.parse(readFileSync(resolve(root,
   'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), 'utf8'))
 const entries = prepareLandscapeEntries([catalog])
 const byId = new Map(entries[0].goals.map(goal => [goal.id, goal]))
-// The old complex-number task still examines multiplication by i. Neither
-// its prerequisite closure nor its explicit assessment claims include translation.
-const task = byId.get('a8525adc-fad3-53f5-953f-213bd37b09e8')!
-const dependencies = new Set(task.requires)
-for (const id of dependencies) {
-  const goal = byId.get(id)!
-  for (const next of [...goal.contains, ...goal.requires]) dependencies.add(next)
+// Historical results stay bound to the mixed task. Neither new task needs
+// the other one, and together they account for the original five claims.
+const historical = byId.get('a8525adc-fad3-53f5-953f-213bd37b09e8')!
+assert.deepEqual(catalog.goals.find((goal: { id: string }) => goal.id === historical.id).extendedData, {
+  applicabilityProjection: 'excluded', applicabilityMappingInheritance: 'boundary',
+})
+const core = byId.get('95445a98-d6c5-53e5-b4d9-b11e8a0ea962')!
+const extension = byId.get('29a3514b-f2fa-577f-8888-f0bd6f408194')!
+const matrix = byId.get('eda8580e-1f10-5dbd-9aaf-92367f40a6bd')!
+const product = '9a0987cd-1e6e-5c09-a602-9fda43b8f655'
+const basis = '8dc2c87a-cfc6-5f15-89e5-634107f5c9c7'
+assert.deepEqual(new Set(matrix.requires), new Set([product, basis]))
+assert.deepEqual(extension.requires, [matrix.id])
+assert.deepEqual(extension.examData!.coveredGoalIds, [matrix.id])
+assert.deepEqual(core.requires, historical.requires.filter(id => id !== matrix.id))
+assert.deepEqual(core.examData!.coveredGoalIds, historical.examData!.coveredGoalIds?.filter(id => id !== matrix.id))
+for (const task of [historical, core, extension]) {
+  const dependencies = new Set(task.requires)
+  for (const id of dependencies) {
+    const goal = byId.get(id)!
+    for (const next of [...goal.contains, ...goal.requires]) dependencies.add(next)
+  }
+  assert(!dependencies.has(translation))
+  assert(!task.examData!.coveredGoalIds?.includes(translation))
+  assert(![historical, core, extension].some(other => dependencies.has(other.id)))
+  if (task === core) {
+    assert(!dependencies.has(matrix.id) && !dependencies.has(basis))
+    assert(dependencies.has(product))
+  }
 }
-assert(!dependencies.has(translation))
-assert(!task.examData!.coveredGoalIds?.includes(translation))
 assert.deepEqual(new Set(byId.get(translation)!.requires), new Set([addition, vector]))
 let preparations = 0
 let stages = 0
@@ -82,6 +102,8 @@ for (const filename of files) {
     }
     for (const child of children) reachable.add(child)
   }
+  assert(!roles.targetGoalIds.has(historical.id) && !roles.prerequisiteOnlyGoalIds.has(historical.id), filename)
+  assert(!reachable.has(historical.id), filename)
   assert.equal(reachable.has(translation), included, filename)
   if (included) {
     assert.equal(view.scope.jurisdiction, filename.startsWith('de-he-') ? 'DE-HE' : 'DE-BY', filename)

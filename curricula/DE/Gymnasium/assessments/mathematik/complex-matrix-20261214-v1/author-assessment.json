@@ -1,0 +1,91 @@
+{
+  "id": "29a3514b-f2fa-577f-8888-f0bd6f408194",
+  "title": "Matrizen für komplexe Multiplikationen erkennen und begründen (LK)",
+  "description": "Die lernende Person leitet die reelle $2\\times2$-Matrix einer komplexen Multiplikation her und begründet anhand beider Spalten, wann eine Matrix eine solche Multiplikation darstellt.",
+  "weight": 1,
+  "tags": [
+    "LK",
+    "Practice",
+    "Assessment"
+  ],
+  "dimensionTags": {
+    "framework": "hessen-kc-2024",
+    "demandLevel": "AB3",
+    "processCompetencies": [
+      "K1",
+      "K4",
+      "K5"
+    ],
+    "guidingIdeas": [
+      "L1",
+      "L3"
+    ],
+    "phase": "Q4"
+  },
+  "requires": [
+    "eda8580e-1f10-5dbd-9aaf-92367f40a6bd"
+  ],
+  "contains": [],
+  "examples": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "examData": {
+    "reviewStatus": "needs_review",
+    "coveredGoalIds": [
+      "eda8580e-1f10-5dbd-9aaf-92367f40a6bd"
+    ],
+    "coveredStrands": [
+      "L1",
+      "L3"
+    ],
+    "demandLevels": [
+      "AB1",
+      "AB2",
+      "AB3"
+    ],
+    "taskContent": "Ordnen Sie der komplexen Zahl $x+iy$ mit $x,y\\in\\mathbb R$ den Spaltenvektor $\\binom{x}{y}$ zu.\n\n1. Leiten Sie für $d=-2+3i$ die reelle $2\\times2$-Matrix der Abbildung $z\\mapsto dz$ her. Erklären Sie die Bedeutung beider Spalten. Berechnen Sie mit Ihrer Matrix das Bild von $1-2i$. (2 BE)\n2. Von einer reellen $2\\times2$-Matrix ist nur die erste Spalte $\\binom{a}{b}$ bekannt. Welche zweite Spalte muss sie haben, damit sie die Multiplikation mit einer festen komplexen Zahl darstellt? Begründen Sie für beliebige $a,b\\in\\mathbb R$, warum Ihre Bedingung notwendig ist und warum sie für jedes $x+iy$ genügt. (2 BE)",
+    "taskContentEn": "Represent the complex number $x+iy$, where $x,y\\in\\mathbb R$, by the column vector $\\binom{x}{y}$.\n\n1. For $d=-2+3i$, derive the real $2\\times2$ matrix of the map $z\\mapsto dz$. Explain what each column represents. Use your matrix to find the image of $1-2i$. (2 points)\n2. Only the first column $\\binom{a}{b}$ of a real $2\\times2$ matrix is known. What must its second column be for the matrix to represent multiplication by a fixed complex number? For arbitrary $a,b\\in\\mathbb R$, justify why your condition is necessary and why it suffices for every $x+iy$. (2 points)",
+    "solutionContent": "1. Die Standardbasisvektoren entsprechen in dieser Reihenfolge $1$ und $i$. Ihre Bilder sind die Spalten der Matrix. Aus $d\\cdot 1=-2+3i$ und $d\\cdot i=-2i+3i^2=-3-2i$ folgt\n$$\nA=\\begin{pmatrix}-2&-3\\\\3&-2\\end{pmatrix},\\qquad A\\binom{1}{-2}=\\binom{4}{7}.\n$$\nDas Bild ist $4+7i$.\n\n2. Die erste Spalte gibt das Bild von $1$ an. Der Faktor kann also nur $a+bi$ sein. Die zweite Spalte muss das Bild von $i$ angeben. Wegen $(a+bi)i=-b+ai$ ist sie zwingend $\\binom{-b}{a}$.\n\n   Umgekehrt gilt für jede Matrix mit diesen beiden Spalten\n$$\n\\begin{pmatrix}a&-b\\\\ b&a\\end{pmatrix}\\binom{x}{y}=\\binom{ax-by}{bx+ay}.\n$$\nDieser Vektor entspricht $(ax-by)+i(bx+ay)=(a+bi)(x+iy)$. Damit genügt die Bedingung für jeden Punkt, auch wenn $a=b=0$ gilt.",
+    "solutionContentEn": "1. The standard basis vectors correspond to $1$ and $i$ in that order. Their images form the columns of the matrix. Since $d\\cdot 1=-2+3i$ and $d\\cdot i=-2i+3i^2=-3-2i$, we obtain\n$$\nA=\\begin{pmatrix}-2&-3\\\\3&-2\\end{pmatrix},\\qquad A\\binom{1}{-2}=\\binom{4}{7}.\n$$\nThe image is $4+7i$.\n\n2. The first column gives the image of $1$. The factor can therefore only be $a+bi$. The second column must give the image of $i$. Since $(a+bi)i=-b+ai$, this column must be $\\binom{-b}{a}$.\n\n   Conversely, every matrix with these two columns satisfies\n$$\n\\begin{pmatrix}a&-b\\\\ b&a\\end{pmatrix}\\binom{x}{y}=\\binom{ax-by}{bx+ay}.\n$$\nThis vector represents $(ax-by)+i(bx+ay)=(a+bi)(x+iy)$. The condition therefore suffices for every point, including the case $a=b=0$.",
+    "scoring": {
+      "maxPoints": 4,
+      "passingPoints": 3,
+      "steps": [
+        {
+          "id": "matrix_columns",
+          "points": 2,
+          "description": "1,5 BE für die Herleitung der Matrix zu $d$ und die Deutung beider Spalten als Bilder von $1$ und $i$. Auch die Herleitung über allgemeine Koordinaten oder eine begründete Vierteldrehung von $d$ gegen den Uhrzeigersinn für die zweite Spalte zählt. Eine bloße Formel oder die anhaltende Deutung der Zeilen als Basisbilder genügt nicht. Fehlt diese Kernleistung oder hält die Person an einer fachlichen Fehlvorstellung dazu fest, erhält der gesamte Teil 0 BE. Bei nachgewiesener Kernleistung gibt es weitere 0,5 BE für die Anwendung der eigenen Matrix auf den gegebenen Punkt. Gleichwertige Belege in der gesamten Abgabe zählen. Bei erkennbarem Verständnis kostet jeder kleine Rechen-, Vorzeichen-, Rundungs-, Einheiten- oder Beschriftungsfehler höchstens einmal 0,5 BE. Keine Folgeabzüge oder negativen Punktzahlen.",
+          "descriptionEn": "Award 1.5 points for deriving the matrix for $d$ and interpreting both columns as the images of $1$ and $i$. Equally valid methods include using general coordinates or justifying an anticlockwise quarter turn of $d$ for the second column. A formula alone or a persistent interpretation of the rows as basis images is insufficient. If this core evidence is missing or the learner maintains a misconception about it, award zero for the whole part. If the core evidence is present, award a further 0.5 points for applying the learner’s own matrix to the given point. Accept equivalent evidence anywhere in the submission. Where understanding is clear, deduct at most 0.5 points once per minor arithmetic, sign, rounding, unit or labelling slip. Do not penalise consequential errors or give negative scores."
+        },
+        {
+          "id": "matrix_criterion",
+          "points": 2,
+          "description": "2 BE für die Begründung, dass bei erster Spalte $\\binom{a}{b}$ genau die zweite Spalte $\\binom{-b}{a}$ eine komplexe Multiplikation ergibt. Beide Richtungen müssen für beliebige reelle $a,b$ gelten. Ein einziger schlüssiger Koeffizientenvergleich genügt ebenso wie die Begründung über die Bilder einer Basis und reelle Linearität. Der Nullfall braucht keine gesonderte Rechnung, wenn der Beweis ihn einschließt. Ist nur eine der beiden Richtungen begründet, gibt es dafür 0,5 BE. Bei einem bloßen Zahlenbeispiel, der Spaltenregel ohne Begründung oder einer beibehaltenen fachlichen Fehlvorstellung zur Bedingung gibt es 0 BE. Gleichwertige Belege in der gesamten Abgabe zählen. Bei erkennbarem Verständnis kostet jeder kleine Rechen-, Vorzeichen-, Rundungs-, Einheiten- oder Beschriftungsfehler höchstens einmal 0,5 BE. Keine Folgeabzüge oder negativen Punktzahlen.",
+          "descriptionEn": "Award 2 points for proving that, given the first column $\\binom{a}{b}$, exactly the second column $\\binom{-b}{a}$ yields a complex multiplication. Both directions must hold for arbitrary real $a,b$. A single sound comparison of coefficients is as valid as an argument using the images of a basis and real linearity. The zero case need not be worked out separately if the proof covers it. If only one direction is justified, award 0.5 points for that direction. Award zero for a numerical example alone, the column rule without justification or a persistent misconception about the condition. Accept equivalent evidence anywhere in the submission. Where understanding is clear, deduct at most 0.5 points once per minor arithmetic, sign, rounding, unit or labelling slip. Do not penalise consequential errors or give negative scores."
+        }
+      ]
+    },
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/complex-matrix-20261214-v1/author-assessment.json"
+  },
+  "phase": "Q4",
+  "type": "atomic",
+  "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/complex-matrix-20261214-v1/author-assessment.json",
+  "titleEn": "Identify matrices for complex multiplication and justify the criterion (advanced course)",
+  "descriptionEn": "The learner derives the real $2\\times2$ matrix for multiplication by a complex number and uses both columns to justify when a matrix represents such a multiplication."
+}

@@ -19,6 +19,7 @@ import { buildLearnerUnitMapProjection } from '../src/utils/learnerNavigation/le
 import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
+import { checkComplexNumberCourses } from './lib/complexNumberCourses'
 import { KnowledgeContextIndex } from './lib/knowledgeContext'
 import type { UnitGraph } from './lib/learningUnitContracts'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
@@ -157,7 +158,9 @@ function checkMap(math: SkillLandscape, view: CompositionView, graph: UnitGraph,
   const { units, after, memberUnits } = deriveLearnerUnitMapPreview(input)
   const map = buildLearnerUnitMapProjection({ ...input, units, after, memberUnits })
   for (const id of [exam, ...prior]) assert(visibleGoalIds.has(id) && map.entries[id], view.viewId + ':' + id)
-  return goals
+  // The lookup retains historical goals for stored results. Only the reachable tree
+  // and its rendered map tell us which tasks a learner can actually see.
+  return { goals, visibleGoalIds, entries: map.entries }
 }
 
 /** The teaching material is shared. Each course has its own exact section, including merged views. */
@@ -287,7 +290,7 @@ function checkStockCredit(root: string, read: (path: string) => string, math: Sk
     }
     if (viewIds.length === 1) {
       assert(order.indexOf(model) < order.indexOf(beaker))
-      const goals = checkMap(math, view, graph, order, [model], beaker)
+      const { goals } = checkMap(math, view, graph, order, [model], beaker)
       for (const language of ['de', 'en'] as const) {
         const practice = findUnitPracticeExercise(goals.get(model), [], () => undefined, language, shared)
         assert.deepEqual(practice, exercise[language])
@@ -305,7 +308,7 @@ function checkStockCredit(root: string, read: (path: string) => string, math: Sk
   assert.deepEqual(counts, [38, 38], 'Individual and combined courses offering the beaker')
   const bindings = Object.fromEntries([beaker, model, mean, pool].map(id =>
     [id, sha(JSON.stringify(math.goals.find(g => g.id === id)))]))
-  return { sources, bindings, goalExercises: [path.slice('curricula/'.length)] }
+  return { sources, bindings, configurations, views, shared, goalExercises: [path.slice('curricula/'.length)] }
 }
 
 export function checkCisternCourses(root: string, write = false) {
@@ -358,14 +361,18 @@ export function checkCisternCourses(root: string, write = false) {
     const base = `${proof}/applications/${key}`
     const receipt = JSON.stringify({ review: sha(read(base + '.md')), goals: bindings, foreignGoals: {}, files: sources, offers: selected, goalExercises }, null, 2) + '\n'
     if (write) writeFileSync(resolve(root, base + '.actual.json'), receipt)
-    else assert.equal(read(base + '.actual.json'), receipt, 'Stale cistern evidence for ' + key)
+    else assert.equal(read(base + '.actual.json'), receipt, 'Stale course evidence for ' + key)
   }
   checkReceipt(taskId, files, offers)
   checkReceipt('cistern_chat', { ...files, ...checkBavarianPractice(read, math, graph) },
     Object.fromEntries(Object.entries(offers).filter(([name]) => name.startsWith('de-by-'))))
-  const { sources, bindings, goalExercises } = checkStockCredit(root, read, math, context)
+  const stock = checkStockCredit(root, read, math, context)
+  const { sources, bindings, goalExercises } = stock
   checkReceipt('balance_credit', { ...files, ...sources }, offers,
     { ...goals, ...bindings }, goalExercises)
+  const complex = checkComplexNumberCourses(math, context, stock, read,
+    (view, order, expected, exam) => checkMap(math, view, graph, order, expected, exam))
+  checkReceipt('complex_credit', complex.files, complex.offers, complex.goals, complex.goalExercises)
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

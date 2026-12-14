@@ -9,6 +9,7 @@ import com.skillpilot.backend.api.ClientStateRequest;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
+import com.skillpilot.backend.completion.AssessmentMaterialRevision;
 import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.completion.PersonalCurriculumLearningScope;
 import com.skillpilot.backend.domain.Learner;
@@ -36,6 +37,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -129,6 +132,7 @@ class CourseTaskScopeIntegrationTest {
 
     @Autowired LearnerService learnerService;
     @Autowired SrsCardStateStore cardStates;
+    @Autowired VerifiedExamPassService examPasses;
     @Autowired TransactionTemplate transactions;
     @Autowired LearnerLearningPlanService learningPlans;
     @Autowired LearnerLearningPlanRepository planRepository;
@@ -988,17 +992,26 @@ class CourseTaskScopeIntegrationTest {
     }
 
     private static final String COMPLEX_DECK = "1eb0b286-2dac-5164-8d39-cd36c5704bc4";
+    private static final String COMPLEX_CORE = "95445a98-d6c5-53e5-b4d9-b11e8a0ea962";
+    private static final String COMPLEX_MATRIX = "eda8580e-1f10-5dbd-9aaf-92367f40a6bd";
+    private static final String COMPLEX_MATRIX_TASK = "29a3514b-f2fa-577f-8888-f0bd6f408194";
     private static final String ROOTS_OF_UNITY = "8e18154d-41d6-592e-ba98-537edad338e8";
+    private static final String ROOTS_TASK = "d4c44697-d842-4346-be8f-38c3b9a305a4";
     private static final String ROOTS_CARD = "math_complex_c10";
+    private static final String MATRIX_CARD = "math_complex_c11";
+    private static final List<String> COMPLEX_CORE_CARDS = List.of("math_complex_c01", "math_complex_c02",
+            "math_complex_c03", "math_complex_c04", "math_complex_c05", "math_complex_c06", "math_complex_c07");
 
     @Test
-    void theReviewedRootsCardIsOutsideTheGrundkursAndWaitsForItsOriginInTheLeistungskurs() throws Exception {
+    void theReviewedExtensionCardsWaitForTheirOwnOriginAndStayOutsideTheGrundkurs() throws Exception {
         Object target = AopTestUtils.getUltimateTargetObject(learnerService);
         LearningGoal deck = landscapes.getGoalDefinition(COMPLEX_DECK);
         List<SrsCard> cards = deckCards(target, deck);
-        assertThat(cards).hasSize(8);
-        SrsCard roots = cards.stream().filter(card -> ROOTS_CARD.equals(card.id())).findFirst().orElseThrow();
-        assertThat(roots.understandingGoalIds()).containsExactly(ROOTS_OF_UNITY);
+        assertThat(cards).hasSize(9);
+        assertThat(cards).filteredOn(card -> ROOTS_CARD.equals(card.id())).singleElement()
+                .satisfies(card -> assertThat(card.understandingGoalIds()).containsExactly(ROOTS_OF_UNITY));
+        assertThat(cards).filteredOn(card -> MATRIX_CARD.equals(card.id())).singleElement()
+                .satisfies(card -> assertThat(card.understandingGoalIds()).containsExactly(COMPLEX_MATRIX));
         for (String course : List.of("GK", "LK", "GK+LK")) {
             String id = learner(MATHEMATICS, "DE-HE", "SekII", null, course);
             Object projection = projection(id);
@@ -1007,13 +1020,22 @@ class CourseTaskScopeIntegrationTest {
             assertThat(removedTasks).doesNotContain(ROOTS_OF_UNITY);
             var counting = deckCardRelease(target, projection, deck, SrsCardRelease.all());
             boolean basic = "GK".equals(course);
-            assertThat(counting.countedCards(cards)).hasSize(basic ? 7 : 8);
+            assertThat(counting.countedCards(cards)).extracting(SrsCard::id).hasSize(basic ? 7 : 9)
+                    .containsAll(COMPLEX_CORE_CARDS);
             var initial = learnerService.getClientState(id, COMPLEX_DECK);
-            assertThat(initial.excludedCardIds()).isEqualTo(basic ? List.of(ROOTS_CARD) : List.of());
-            assertThat(initial.lockedCardIds()).contains(ROOTS_CARD);
-            masteries.saveAndFlush(new Mastery(learners.findById(id).orElseThrow(), ROOTS_OF_UNITY, 1.0));
-            assertThat(learnerService.getClientState(id, COMPLEX_DECK).lockedCardIds().contains(ROOTS_CARD))
-                    .as("a stored result does not enlarge the selected course").isEqualTo(basic);
+            assertThat(initial.excludedCardIds()).containsExactlyInAnyOrderElementsOf(
+                    basic ? List.of(ROOTS_CARD, MATRIX_CARD) : List.of());
+            assertThat(initial.lockedCardIds()).contains(ROOTS_CARD, MATRIX_CARD);
+            Learner owner = learners.findById(id).orElseThrow();
+            masteries.saveAndFlush(new Mastery(owner, ROOTS_OF_UNITY, 1.0));
+            var rootsOnly = learnerService.getClientState(id, COMPLEX_DECK);
+            assertThat(rootsOnly.lockedCardIds()).contains(MATRIX_CARD);
+            assertThat(rootsOnly.lockedCardIds().contains(ROOTS_CARD)).isEqualTo(basic);
+            masteries.saveAndFlush(new Mastery(owner, COMPLEX_MATRIX, 1.0));
+            var both = learnerService.getClientState(id, COMPLEX_DECK);
+            assertThat(both.lockedCardIds().contains(MATRIX_CARD)).isEqualTo(basic);
+            assertThat(both.lockedCardIds().contains(ROOTS_CARD)).isEqualTo(basic);
+            assertThat(both.excludedCardIds()).isEqualTo(initial.excludedCardIds());
         }
     }
 
@@ -1035,33 +1057,162 @@ class CourseTaskScopeIntegrationTest {
         assertThat(learnerService.getMastery(id)).containsEntry(criterion, 1.0).doesNotContainKey(exam);
     }
 
-    @Test
-    void switchingCourseRecountsTheDeckAndKeepsTheExcludedRecallAndSchedule() throws Exception {
-        String id = courseChangingLearner(MATHEMATICS, "DE-HE", "SekII", "LK");
+    @ParameterizedTest
+    @CsvSource({"DE-HE,GK", "DE-HE,LK", ",GK", ",LK", "DE-BE,GK", "DE-BE,LK"})
+    void switchingCourseRecountsTheDeckAndKeepsTheExcludedRecallAndSchedule(String land, String first)
+            throws Exception {
+        String id = courseChangingLearner(MATHEMATICS, land, "SekII", first);
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        List<String> captured = first.equals("GK") ? List.of(COMPLEX_CORE) : List.of(COMPLEX_CORE, COMPLEX_MATRIX_TASK);
+        learningPlans.upsert(id, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q4", List.of(
+                unfocusedBlock("complex", day.with(DayOfWeek.MONDAY), captured))), day);
+        List<Object> row = storedRow(id, MATHEMATICS);
+        String old = CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK;
+        var revision = AssessmentMaterialRevision.of(landscapes.getGoalDefinition(old).getExamData());
+        masteries.saveAndFlush(new Mastery(learners.findById(id).orElseThrow(), old, 1.0));
+        // Fail just one extension card. Each must prevent an LK pass even when all other eight cards passed.
+        String failed = first.equals("GK") ? MATRIX_CARD : ROOTS_CARD;
         Instant time = Instant.parse("2026-12-01T10:00:00Z");
         var target = AopTestUtils.getUltimateTargetObject(learnerService);
-        var cards = deckCards(target, landscapes.getGoalDefinition(COMPLEX_DECK));
+        var deck = landscapes.getGoalDefinition(COMPLEX_DECK);
+        var cards = deckCards(target, deck);
         Map<String, Object> stored = new LinkedHashMap<>();
         for (SrsCard card : cards) {
-            stored.put(card.id(), ROOTS_CARD.equals(card.id())
-                    ? Map.of("due", time.toString(), "verifiedRecall", Map.of("status", "failed", "lastTestedAt", time.toString()))
-                    : Map.of("verifiedRecall", Map.of("status", "passed", "passedAt", time.toString())));
+            stored.put(card.id(), Map.of("id", card.id(), "nextReview", time.toEpochMilli(), "verifiedRecall",
+                    failed.equals(card.id()) ? Map.of("status", "failed", "lastTestedAt", time.toString())
+                            : Map.of("status", "passed", "passedAt", time.toString())));
         }
-        transactions.executeWithoutResult(status -> cardStates.replaceNode(id, COMPLEX_DECK, stored, time));
+        transactions.executeWithoutResult(status -> {
+            examPasses.record(id, old, revision, 17., 20., 17.);
+            cardStates.replaceNode(id, COMPLEX_DECK, stored, time);
+        });
+        var receipt = examPasses.findForGoal(id, old).getFirst();
+        List<String> courses = List.of(first, first.equals("GK") ? "LK" : "GK", first);
+        for (int step = 0; step < courses.size(); step++) {
+            String course = courses.get(step);
+            if (step > 0) changeCourse(id, MATHEMATICS, course);
+            boolean basic = course.equals("GK");
+            transactions.executeWithoutResult(status -> {
+                var open = learnerService.getPlanningScope(id, MATHEMATICS).openAtomicGoalIds();
+                assertThat(open).contains(COMPLEX_CORE).doesNotContain(old);
+                assertThat(targets(id)).contains(COMPLEX_CORE, COMPLEX_DECK).doesNotContain(old);
+                assertThat(learningScope(id).learningAtomicGoalIds()).doesNotContain(old);
+                if (basic) {
+                    assertThat(open).doesNotContain(COMPLEX_MATRIX_TASK, COMPLEX_MATRIX, ROOTS_OF_UNITY, ROOTS_TASK);
+                } else {
+                    assertThat(open).contains(COMPLEX_MATRIX_TASK, COMPLEX_MATRIX, ROOTS_OF_UNITY);
+                }
+                var read = learningPlans.getPlan(id, MATHEMATICS, day);
+                assertThat(read.stale()).isFalse();
+                assertThat(read.blocks()).singleElement().satisfies(block ->
+                        assertThat(block.atomicGoalIds()).containsExactlyInAnyOrderElementsOf(
+                                basic ? List.of(COMPLEX_CORE) : captured));
+                assertThat(storedRow(id, MATHEMATICS)).isEqualTo(row);
+                assertThat(learnerService.getMastery(id)).containsEntry(old, 1.0)
+                        .containsEntry(COMPLEX_DECK, basic ? 1.0 : 0.0).doesNotContainKeys(COMPLEX_CORE, COMPLEX_MATRIX_TASK);
+                assertThat(examPasses.findForGoal(id, old)).containsExactly(receipt);
+                assertThat(examPasses.findForGoal(id, COMPLEX_CORE)).isEmpty();
+                assertThat(examPasses.findForGoal(id, COMPLEX_MATRIX_TASK)).isEmpty();
+                var counted = deckCardRelease(target, projection(id), deck, SrsCardRelease.all()).countedCards(cards);
+                assertThat(counted).extracting(SrsCard::id).hasSize(basic ? 7 : 9).containsAll(COMPLEX_CORE_CARDS);
+                var state = learnerService.getClientState(id, COMPLEX_DECK);
+                assertThat(state.srsState()).isEqualTo(stored);
+                assertThat(state.lockedCardIds()).contains(ROOTS_CARD, MATRIX_CARD);
+                assertThat(state.excludedCardIds()).containsExactlyInAnyOrderElementsOf(
+                        basic ? List.of(ROOTS_CARD, MATRIX_CARD) : List.of());
+                if (basic) {
+                    Map<String, Object> practice = new LinkedHashMap<>(stored);
+                    practice.keySet().retainAll(COMPLEX_CORE_CARDS);
+                    learnerService.upsertClientState(id, COMPLEX_DECK, new ClientStateRequest(time, practice, state.updatedAt()));
+                }
+            });
+        }
+        assertThat(learnerService.getClientState(id, COMPLEX_DECK).srsState()).isEqualTo(stored);
+    }
+
+    @Test
+    void theEightFormerVerifiedCardsDoNotProveTheNewMatrixCard() throws Exception {
+        String id = courseChangingLearner(MATHEMATICS, "DE-HE", "SekII", "LK");
+        Instant time = Instant.parse("2026-12-01T10:00:00Z");
+        var old = new LinkedHashMap<String, Object>();
+        var former = new java.util.ArrayList<>(COMPLEX_CORE_CARDS);
+        former.add(ROOTS_CARD);
+        for (String card : former) {
+            old.put(card, Map.of("id", card, "nextReview", time.toEpochMilli(), "verifiedRecall",
+                    Map.of("status", "passed", "passedAt", time.toString())));
+        }
+        transactions.executeWithoutResult(status -> cardStates.replaceNode(id, COMPLEX_DECK, old, time));
+        masteries.saveAndFlush(new Mastery(learners.findById(id).orElseThrow(), COMPLEX_DECK, 1.0));
         assertThat(learnerService.getMastery(id).get(COMPLEX_DECK)).isZero();
         changeCourse(id, MATHEMATICS, "GK");
         assertThat(learnerService.getMastery(id).get(COMPLEX_DECK)).isEqualTo(1.0);
-        var basic = learnerService.getClientState(id, COMPLEX_DECK);
-        assertThat(basic.excludedCardIds()).containsExactly(ROOTS_CARD);
-        assertThat(basic.srsState()).isEqualTo(stored);
-        Map<String, Object> practice = new LinkedHashMap<>(stored);
-        practice.remove(ROOTS_CARD);
-        learnerService.upsertClientState(id, COMPLEX_DECK, new ClientStateRequest(time, practice, basic.updatedAt()));
         changeCourse(id, MATHEMATICS, "LK");
-        var advanced = learnerService.getClientState(id, COMPLEX_DECK);
-        assertThat(advanced.excludedCardIds()).isEmpty();
-        assertThat(advanced.srsState().get(ROOTS_CARD)).isEqualTo(stored.get(ROOTS_CARD));
         assertThat(learnerService.getMastery(id).get(COMPLEX_DECK)).isZero();
+        var locked = learnerService.getClientState(id, COMPLEX_DECK);
+        assertThat(locked.srsState()).isEqualTo(old);
+        assertThat(locked.lockedCardIds()).contains(MATRIX_CARD);
+        masteries.saveAndFlush(new Mastery(learners.findById(id).orElseThrow(), COMPLEX_MATRIX, 1.0));
+        var unlocked = learnerService.getClientState(id, COMPLEX_DECK);
+        assertThat(unlocked.lockedCardIds()).doesNotContain(MATRIX_CARD);
+        assertThat(unlocked.srsState()).isEqualTo(old);
+        assertThat(learnerService.getMastery(id).get(COMPLEX_DECK)).isZero();
+        var all = new LinkedHashMap<>(old);
+        all.put(MATRIX_CARD, Map.of("id", MATRIX_CARD, "verifiedRecall",
+                Map.of("status", "passed", "passedAt", time.plusSeconds(60).toString())));
+        transactions.executeWithoutResult(status -> cardStates.replaceNode(id, COMPLEX_DECK, all, time.plusSeconds(60)));
+        assertThat(learnerService.getMastery(id).get(COMPLEX_DECK)).isEqualTo(1.0);
+    }
+
+    @Test
+    void theCatalogFallbackOffersTheSplitTasksAndKeepsTheOldDefinitionOnlyForHistory() throws Exception {
+        String old = CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK;
+        assertThat(landscapes.getGoalDefinition(old).getExamData()).isNotNull();
+        for (String land : java.util.Arrays.asList(null, "DE-HE", "DE-BE")) {
+            String id = learner(MATHEMATICS, land, "SekII", null, null);
+            Object p = projection(id);
+            Set<String> views = invoke(p, "compositionViewIds");
+            Set<String> offered = invoke(p, "targetGoalIds");
+            PersonalCurriculumLearningScope scope = invoke(p, "learningScope");
+            assertThat(views).as("catalog fallback for %s", land).isEmpty();
+            assertThat(offered).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContain(old);
+            assertThat(scope.learningAtomicGoalIds()).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContain(old);
+            String archive = "72c22362-17b9-5b6a-804e-286819e380ef";
+            if ("DE-HE".equals(land)) assertThat(offered).doesNotContain(archive);
+            if (land == null) assertThat(offered).contains(archive, "567e352a-af31-53b0-ac9d-cbcafa0622b7");
+        }
+    }
+
+    @ParameterizedTest
+    @CsvSource({"DE-HE,LK", ",GK", "DE-BE,LK"})
+    void historicalComplexPlansRetainTheCapturedTaskWithoutOfferingOrSubstitutingIt(String land, String first)
+            throws Exception {
+        String old = CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK;
+        String division = "5ba7b5aa-7ad5-5605-bcb5-f4aa4b4c6b2d";
+        String id = courseChangingLearner(MATHEMATICS, land, "SekII", first);
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = day.with(DayOfWeek.MONDAY);
+        learningPlans.upsert(id, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q4", List.of(
+                unfocusedBlock("q4", monday, List.of(division)))), day);
+        storeCapturedBlocks(id, MATHEMATICS, List.of(unfocusedBlock("q4", monday, List.of(division, old))));
+        List<Object> mixed = storedRow(id, MATHEMATICS);
+        for (String course : List.of(first, first.equals("GK") ? "LK" : "GK", first)) {
+            changeCourse(id, MATHEMATICS, course);
+            var read = learningPlans.getPlan(id, MATHEMATICS, day);
+            assertThat(read.stale()).isFalse();
+            assertThat(read.blocks()).singleElement().satisfies(block ->
+                    assertThat(block.atomicGoalIds()).containsExactly(division));
+            assertThat(storedRow(id, MATHEMATICS)).isEqualTo(mixed);
+        }
+        // Without any usable objective the plan cannot continue. Its saved block is still intact.
+        storeCapturedBlocks(id, MATHEMATICS, List.of(unfocusedBlock("q4", monday, List.of(old))));
+        List<Object> single = storedRow(id, MATHEMATICS);
+        var read = learningPlans.getPlan(id, MATHEMATICS, day);
+        assertThat(read.stale()).isTrue();
+        assertThat(read.canContinue()).isFalse();
+        assertThat(read.nextEligibleGoal()).isNull();
+        assertThat(storedRow(id, MATHEMATICS)).isEqualTo(single);
+        assertThat(learnerService.getPlanningScope(id, MATHEMATICS).openAtomicGoalIds())
+                .contains(COMPLEX_CORE, division).doesNotContain(old);
     }
 
     // Case 9 of Mathematics (8 December 2026): the Leistungskurs goal NORMAL_FORM is no longer a direct prerequisite of

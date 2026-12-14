@@ -53,6 +53,7 @@ V13_20261209_EXTREMUM_FLAG = "--publication-candidate-v13-20261209-extremum"
 V13_20261211_DERIVATIVE_FLAG = "--publication-candidate-v13-20261211-derivative"
 V13_20261212_TANGENT_FLAG = "--publication-candidate-v13-20261212-tangent"
 V13_20261212_COMPLEX_FLAG = "--publication-candidate-v13-20261212-complex"
+V13_20261213_CISTERN_FLAG = "--publication-candidate-v13-20261213-cistern"
 
 
 @dataclass(frozen=True)
@@ -103,7 +104,8 @@ V13_CANDIDATE_20261209_EXTREMUM = VerificationBinding("v1.3", "v1.3-candidate-20
 V13_CANDIDATE_20261211_DERIVATIVE = VerificationBinding("v1.3", "v1.3-candidate-20261211-derivative", "source-verification-review-20261211-derivative.schema.json")
 V13_CANDIDATE_20261212_TANGENT = VerificationBinding("v1.3", "v1.3-candidate-20261212-tangent", "source-verification-review-20261212-tangent.schema.json")
 V13_CANDIDATE_20261212_COMPLEX = VerificationBinding("v1.3", "v1.3-candidate-20261212-complex", "source-verification-review-20261212-complex.schema.json")
-V13_CANDIDATE = VerificationBinding("v1.3", "v1.3-candidate-20261213-cistern", "source-verification-review-20261213-cistern.schema.json")
+V13_CANDIDATE_20261213_CISTERN = VerificationBinding("v1.3", "v1.3-candidate-20261213-cistern", "source-verification-review-20261213-cistern.schema.json")
+V13_CANDIDATE = VerificationBinding("v1.3", "v1.3-candidate-20261214-matrix", "source-verification-review-20261214-matrix.schema.json")
 PACKAGE_ID = "org.skillpilot.curriculum.de.gymnasium.mathematik"
 SOURCE_GOAL_IDENTITY = "mappingCollectionId+sourceGoalId"
 PASSAGE_CARRIER_FIELDS = ("text", "rawText", "extractedText", "title")
@@ -1210,7 +1212,7 @@ def render_report(
     summary = review["summary"]
     scope = review["scope"]
     status = "Menschliche Reviews offen" if summary["humanReviewRequired"] else "Vollständig geprüft"
-    candidate_flag = f" {V13_FLAG}" if binding in (V13_CANDIDATE, V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202, V13_CANDIDATE_20261203, V13_CANDIDATE_20261204, V13_CANDIDATE_20261204_H3, V13_CANDIDATE_20261204_H5, V13_CANDIDATE_20261204_H6, V13_CANDIDATE_20261208_CASE9, V13_CANDIDATE_20261209_EXTREMUM, V13_CANDIDATE_20261211_DERIVATIVE, V13_CANDIDATE_20261212_TANGENT, V13_CANDIDATE_20261212_COMPLEX) else ""
+    candidate_flag = f" {V13_FLAG}" if binding in (V13_CANDIDATE, V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202, V13_CANDIDATE_20261203, V13_CANDIDATE_20261204, V13_CANDIDATE_20261204_H3, V13_CANDIDATE_20261204_H5, V13_CANDIDATE_20261204_H6, V13_CANDIDATE_20261208_CASE9, V13_CANDIDATE_20261209_EXTREMUM, V13_CANDIDATE_20261211_DERIVATIVE, V13_CANDIDATE_20261212_TANGENT, V13_CANDIDATE_20261212_COMPLEX, V13_CANDIDATE_20261213_CISTERN) else ""
     lines = [
         "# Source-Verification Mathematik-Pilot",
         "",
@@ -1589,6 +1591,7 @@ def parse_args() -> argparse.Namespace:
     candidate.add_argument(V13_20261211_DERIVATIVE_FLAG, action="store_true", help="verify the immutable 11 December derivative 1.3 candidate")
     candidate.add_argument(V13_20261212_TANGENT_FLAG, action="store_true", help="verify the immutable 12 December tangent 1.3 candidate")
     candidate.add_argument(V13_20261212_COMPLEX_FLAG, action="store_true", help="verify the immutable 12 December complex 1.3 candidate")
+    candidate.add_argument(V13_20261213_CISTERN_FLAG, action="store_true", help="verify the immutable 13 December cistern 1.3 candidate")
     parser.add_argument(
         "--replay-pdf-evidence",
         action="store_true",
@@ -1633,8 +1636,8 @@ def verify_immutable_predecessor(review: dict[str, Any], predecessor: dict[str, 
 
 
 def read_publication_predecessor() -> dict[str, Any]:
-    predecessor = require_object(read_json(repo_file(V13_CANDIDATE_20261212_COMPLEX.ledger_path)), "previous 1.3 source verification ledger")
-    diagnostics = schema_diagnostics(predecessor, V13_CANDIDATE_20261212_COMPLEX) + validate_unique_ledger_keys(predecessor)
+    predecessor = require_object(read_json(repo_file(V13_CANDIDATE_20261213_CISTERN.ledger_path)), "previous 1.3 source verification ledger")
+    diagnostics = schema_diagnostics(predecessor, V13_CANDIDATE_20261213_CISTERN) + validate_unique_ledger_keys(predecessor)
     if diagnostics:
         raise VerificationError("Published predecessor is invalid:\n" + "\n".join(diagnostics))
     return predecessor
@@ -1648,6 +1651,7 @@ def main() -> int:
             "--replay-pdf-evidence; both require the real PDFs"
         )
     binding = (V13_CANDIDATE if args.publication_candidate_v13 else
+               V13_CANDIDATE_20261213_CISTERN if args.publication_candidate_v13_20261213_cistern else
                V13_CANDIDATE_20261212_COMPLEX if args.publication_candidate_v13_20261212_complex else
                V13_CANDIDATE_20261212_TANGENT if args.publication_candidate_v13_20261212_tangent else
                V13_CANDIDATE_20261211_DERIVATIVE if args.publication_candidate_v13_20261211_derivative else
@@ -1660,7 +1664,7 @@ def main() -> int:
                V13_CANDIDATE_20261203 if args.publication_candidate_v13_20261203 else
                V13_CANDIDATE_20261202 if args.publication_candidate_v13_20261202 else
                V13_CANDIDATE_PREDECESSOR if args.publication_candidate_v13_predecessor else PUBLISHED)
-    if binding in (V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202, V13_CANDIDATE_20261203, V13_CANDIDATE_20261204, V13_CANDIDATE_20261204_H3, V13_CANDIDATE_20261204_H5, V13_CANDIDATE_20261204_H6, V13_CANDIDATE_20261208_CASE9, V13_CANDIDATE_20261209_EXTREMUM, V13_CANDIDATE_20261211_DERIVATIVE, V13_CANDIDATE_20261212_TANGENT, V13_CANDIDATE_20261212_COMPLEX) and args.update:
+    if binding in (V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202, V13_CANDIDATE_20261203, V13_CANDIDATE_20261204, V13_CANDIDATE_20261204_H3, V13_CANDIDATE_20261204_H5, V13_CANDIDATE_20261204_H6, V13_CANDIDATE_20261208_CASE9, V13_CANDIDATE_20261209_EXTREMUM, V13_CANDIDATE_20261211_DERIVATIVE, V13_CANDIDATE_20261212_TANGENT, V13_CANDIDATE_20261212_COMPLEX, V13_CANDIDATE_20261213_CISTERN) and args.update:
         raise VerificationError("The predecessor publication source-verification candidate is immutable")
     ledger_relative = binding.ledger_path if args.ledger is None else args.ledger
     report_relative = binding.report_path if args.report is None else args.report

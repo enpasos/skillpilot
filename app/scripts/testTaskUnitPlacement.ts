@@ -921,9 +921,8 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       // tasks are absent from the Grundkurs. Without a duration (de-he-gk, de-he-lk) 4c319dfd and 7337049a also examine a
       // lower-stage goal (647ec09d of Jahrgang 8, d668c22d of Jahrgang 7) and close the subject root (decision W6).
       // Since the course rule of 5 December 2026 the Grundkurs does not offer 1969d4dc, 4c319dfd, 7337049a, 99b3435a,
-      // a8525adc, b9a501c4, e45a39e5 and f77b9b40 either: each directly requires a goal of the Leistungskurs only
-      // (HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS in CourseTaskScopeTestData), so in the Grundkurs they have no place and
-      // Q4 has no closing task; the Leistungskurs is unchanged.
+      // b9a501c4, e45a39e5 and f77b9b40 either. The matrix task belongs to the Leistungskurs.
+      // Both courses offer the common assessment for complex numbers.
       const q4 = (taskId: string) => {
         const place = learner.taskPlacement!.tasks.get(taskId)
         return place ? [place.rule, place.sectionId, place.unitId] : null
@@ -935,10 +934,12 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       assert.deepEqual(q4('74e9a588-cd05-5007-a715-f360fdea9989'), lk ? moves('he-upper-4-q4-1-calculus') : null, view.viewId)
       const lkOnlyQ4 = (place: string[]) => lk ? place : null
       assert.deepEqual(q4('1969d4dc-2ba6-5c26-ad7c-6e0114ab1fdf'), lkOnlyQ4(closes('sek2-lk')), view.viewId)
-      // The material-bound unit keeps its LK closing task and the translation task at their own learning place.
+      // The material-bound unit keeps the shared task, the LK matrix task and the translation task.
       const forms = 'he-upper-4-q4-3-forms-arithmetic-equations'
       assert.equal(learner.units.find(unit => unit.id === forms)?.openingGoalId, 'd21d3651-bec2-5511-a63b-379438f8d648', view.viewId)
-      assert.deepEqual(q4('a8525adc-fad3-53f5-953f-213bd37b09e8'), lkOnlyQ4(['stays', forms, forms]), view.viewId)
+      assert.equal(q4('a8525adc-fad3-53f5-953f-213bd37b09e8'), null, view.viewId)
+      assert.deepEqual(q4('95445a98-d6c5-53e5-b4d9-b11e8a0ea962'), ['stays', forms, forms], view.viewId)
+      assert.deepEqual(q4('29a3514b-f2fa-577f-8888-f0bd6f408194'), lkOnlyQ4(['stays', forms, forms]), view.viewId)
       assert.deepEqual(q4('0908a10d-9b8c-4c09-8e8f-04e236bd2af8'), ['stays', forms, forms], view.viewId)
       assert.deepEqual(q4('1ff9d055-70cd-52d7-98b1-4338bc1ee59a'), lk ? moves('he-upper-4-q4-3-further-topics') : null, view.viewId)
       assert.deepEqual(q4('99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd'), lkOnlyQ4(moves('he-upper-4-q4-2-problem-solving')), view.viewId)

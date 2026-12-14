@@ -20,7 +20,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPLEX_COORDINATES = 'b2fab23f-4b80-5f94-97a8-4e821a1bb642'
-COMPLEX_CLOSING_TASK = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+COMPLEX_MIXED_TASK = 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+COMPLEX_CLOSING_TASKS = ('95445a98-d6c5-53e5-b4d9-b11e8a0ea962', '29a3514b-f2fa-577f-8888-f0bd6f408194')
 COMPLEX_OPENING = 'd21d3651-bec2-5511-a63b-379438f8d648'
 COMPLEX_TRANSLATION = 'f198e1c7-2c58-4c41-a444-7b3b4040b07e'
 TRANSLATION_EXAM = '0908a10d-9b8c-4c09-8e8f-04e236bd2af8'
@@ -2655,16 +2656,16 @@ class Normalizer:
 
         before = Counter(self.q4_entries(sections[semester]))
         roles = self.atomic_roles(view['rootNodes'])
-        # The opening material binds the complex-numbers unit, so task placement
-        # can no longer move the LK closing task into it. Keep one authored place
-        # across the pair. The course rule still excludes the task in the GK.
+        # Both authored courses keep the same section. The stored course
+        # filters out the matrix task in the Grundkurs.
         source = direct[exercises]['children']
-        reference = dict(kind='goalEntry', goalId=COMPLEX_CLOSING_TASK)
-        if before[COMPLEX_CLOSING_TASK, 'target', False] != 1:
-            raise ValueError(f"{self.current_view_id}: expected one regular complex closing task")
-        if reference in source:
-            source.remove(reference)
-            sections[field_of[owners[COMPLEX_CLOSING_TASK]]]['children'].append(reference)
+        for goal in COMPLEX_CLOSING_TASKS:
+            reference = dict(kind='goalEntry', goalId=goal)
+            if before[goal, 'target', False] != 1:
+                raise ValueError(f"{self.current_view_id}: expected one regular complex closing task {goal}")
+            if reference in source:
+                source.remove(reference)
+                sections[field_of[owners[goal]]]['children'].append(reference)
 
         already_cut = any(node['id'] in known for field_id in fields for node in below(sections[field_id]))
         present = {field_id: held(sections[field_id]) for field_id in fields}
@@ -3178,6 +3179,18 @@ class Normalizer:
                    for g in [basin, *self.goals[basin]['requires']]):
                 raise ValueError('Incomplete Hamburg function mean exercise')
         view = deepcopy(value)
+        # The pinned base and duration inputs can still name the mixed task
+        # directly. Replace that reference on this copy, preserving its role.
+        # Whole Q4 subtrees already inherit the two new tasks from the catalog.
+        def split_mixed_task(nodes):
+            for i in reversed(range(len(nodes))):
+                node = nodes[i]
+                if node['kind'] == 'structure':
+                    split_mixed_task(node['children'])
+                elif node.get('goalId') == COMPLEX_MIXED_TASK:
+                    nodes[i:i+1] = [dict(node, goalId=g) for g in COMPLEX_CLOSING_TASKS]
+
+        split_mixed_task(view['rootNodes'])
         self.repair_fraction_topic(view)
         self.repair_he_probability_place(view)
         self.repair_he_lower_stage_targets(view)

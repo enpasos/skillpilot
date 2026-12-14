@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:53e4741862d48d7b4d5b62a47b7f55f1240de7bafdaf25cabcdb728ba82689a0");
+                .isEqualTo("sha256:31df18dd371c6c13eaa1530f7f79e1866423d17568d3fddba30978a6f0bba643");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -63,33 +63,33 @@ class ProvisionedCurriculumPackageConformanceTest {
                 throw new AssertionError("real package deck is not readable JSON", error);
             }
         }).sum();
-        assertThat(cardCount).isEqualTo(144);
+        assertThat(cardCount).isEqualTo(146);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
                 .hasSize(872);
-        // The three complex-number diagrams and the introductory game board are embedded PNGs.
+        // The new matrix diagram replaces one JPEG with an embedded PNG.
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
                         .mapToLong(CurriculumRuntimeSnapshot.Artifact::bytes)
                         .sum())
-                .isEqualTo(1_550_054_128L);
+                .isEqualTo(1_547_448_024L);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/jpeg"))
                         .count())
-                .isEqualTo(546);
+                .isEqualTo(545);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(308);
+                .isEqualTo(309);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
                         .count())
                 .isEqualTo(18);
-        assertThat(snapshot.artifactsByKey()).hasSize(1135);
+        assertThat(snapshot.artifactsByKey()).hasSize(1137);
         assertThat(snapshot.artifactsByRole().get("mapping"))
                 .singleElement()
                 .satisfies(artifact -> {
@@ -99,7 +99,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.artifactsByRole().get("quality-evidence"))
                 .singleElement()
                 .satisfies(artifact -> assertThat(artifact.runtimeRequired()).isFalse());
-        assertThat(snapshot.definitionCount()).isEqualTo(2898);
+        assertThat(snapshot.definitionCount()).isEqualTo(2902);
 
         PackageCompositionViewState compositionViews = PackageCompositionViewState.load(snapshot, mapper);
         assertThat(compositionViews.generationSha256()).isEqualTo(snapshot.generationSha256());
@@ -133,7 +133,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 mapper);
         assertThat(domainState.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(domainState.landscapes()).hasSize(1);
-        assertThat(domainState.landscapeIdByGoalId()).hasSize(1325);
+        assertThat(domainState.landscapeIdByGoalId()).hasSize(1327);
         // Reading coordinates precedes arithmetic. Interpreting a translation is a separate goal.
         String coordinates = "b2fab23f-4b80-5f94-97a8-4e821a1bb642";
         String arithmetic = "22b66c1e-50b1-505f-a388-c39131a4e1c3";
@@ -149,6 +149,23 @@ class ProvisionedCurriculumPackageConformanceTest {
                     assertThat(exam.getCoveredGoalIds()).containsExactly(translation);
                     assertThat(exam.getScoring().getMaxPoints()).isEqualTo(8.0);
                     assertThat(exam.getScoring().getPassingPoints()).isEqualTo(6.0);
+                });
+        String matrixGoal = "eda8580e-1f10-5dbd-9aaf-92367f40a6bd";
+        assertThat(goals).filteredOn(goal -> "95445a98-d6c5-53e5-b4d9-b11e8a0ea962".equals(goal.getId()))
+                .singleElement().satisfies(goal -> {
+                    assertThat(goal.getRequires()).hasSize(3).doesNotContain(matrixGoal);
+                    var exam = goal.getExamData();
+                    assertThat(exam.getCoveredGoalIds()).hasSize(4).doesNotContain(matrixGoal);
+                    assertThat(exam.getScoring().getMaxPoints()).isEqualTo(16.0);
+                    assertThat(exam.getScoring().getPassingPoints()).isEqualTo(13.0);
+                });
+        assertThat(goals).filteredOn(goal -> "29a3514b-f2fa-577f-8888-f0bd6f408194".equals(goal.getId()))
+                .singleElement().satisfies(goal -> {
+                    assertThat(goal.getRequires()).containsExactly(matrixGoal);
+                    var exam = goal.getExamData();
+                    assertThat(exam.getCoveredGoalIds()).containsExactly(matrixGoal);
+                    assertThat(exam.getScoring().getMaxPoints()).isEqualTo(4.0);
+                    assertThat(exam.getScoring().getPassingPoints()).isEqualTo(3.0);
                 });
         // A rate intersection is needed to find the peak. The task only certifies the two stock skills.
         String stock = "ece68088-71a8-466b-874c-09e6baac19fc";

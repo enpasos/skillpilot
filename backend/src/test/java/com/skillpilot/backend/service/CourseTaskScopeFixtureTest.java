@@ -2,6 +2,7 @@ package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -11,6 +12,7 @@ import com.skillpilot.backend.landscape.GoalMappingService;
 import com.skillpilot.backend.landscape.LandscapeProperties;
 import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LearningGoal;
+import com.skillpilot.backend.landscape.SkillLandscape;
 import com.skillpilot.backend.repository.LearnerClientStateRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
@@ -148,6 +150,52 @@ class CourseTaskScopeFixtureTest {
         // Without a course every goal is offered, a task included.
         LearningGoal task = landscapes.getGoalDefinition(idOf.get("aufgabeMitLk"));
         assertThat(CourseTaskScope.offers(task, null, landscapes::getGoalDefinition, goal -> true, (goal, course) -> false)).isTrue();
+    }
+
+    @Test
+    void catalogAndStoredPlansAgreeOnTheCombinedExamEvenWithoutBothReplacements() {
+        String old = CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK;
+        String core = "95445a98-d6c5-53e5-b4d9-b11e8a0ea962";
+        String matrix = "29a3514b-f2fa-577f-8888-f0bd6f408194";
+        var combined = assessment(old);
+        var first = assessment(core);
+        var second = assessment(matrix);
+        assertThat(fallback(combined)).containsExactly(old);
+        assertThat(fallback(combined, first, second)).containsExactlyInAnyOrder(old, core, matrix);
+        combined.setExtendedData(Map.of("applicabilityProjection", "excluded",
+                "applicabilityMappingInheritance", "boundary"));
+        assertThat(fallback(combined)).isEmpty();
+        assertThat(fallback(combined, first)).containsExactly(core);
+        assertThat(fallback(combined, second)).containsExactly(matrix);
+        assertThat(fallback(combined, first, second)).containsExactlyInAnyOrder(core, matrix);
+    }
+
+    private Set<String> fallback(LearningGoal... goals) {
+        var math = new SkillLandscape();
+        math.setLandscapeId("68a8ac50-f5f5-4e24-8aa9-5e408ca01ced");
+        math.setGoals(List.of(goals));
+        var source = mock(LandscapeService.class);
+        when(source.getById(math.getLandscapeId())).thenReturn(math);
+        var service = new LearnerService(mock(LearnerRepository.class), mock(LearnerClientStateRepository.class),
+                mock(MasteryRepository.class), mock(PlannedGoalRepository.class), source,
+                mock(GoalMappingService.class), mock(DeckResourceService.class), mapper,
+                mock(ApplicationEventPublisher.class));
+        Object projection = ReflectionTestUtils.invokeMethod(service, "computeSeedGoalProjection",
+                math.getLandscapeId(), "{}", false);
+        Set<String> offered = invoke(projection, "targetGoalIds");
+        var retired = service.retiredGoalIds(null, math.getLandscapeId());
+        for (var goal : goals) {
+            assertThat(offered.contains(goal.getId())).as(goal.getId()).isEqualTo(!retired.contains(goal.getId()));
+        }
+        return offered;
+    }
+
+    private static LearningGoal assessment(String id) {
+        var goal = new LearningGoal();
+        goal.setId(id);
+        goal.setType("atomic");
+        goal.setSemanticKind("practiceAssessment");
+        return goal;
     }
 
     private boolean courseFilter(LearnerService service, LearningGoal goal, String course) {

@@ -167,7 +167,7 @@ assert.deepEqual([published.acceptedUnits, published.expectedUnits, published.ve
 assert.deepEqual([published.assessments, published.hardCheckReadyAssessments, published.unitsWithBothWalks], [36, 36, 21])
 assert.deepEqual(published.verifiedCardsPerWalk, { manual: 117, autopilot: 117 })
 assert.deepEqual(published.openUnitIds, [])
-// Neither change to school deck selection reaches the recorded course.
+// None of the changes to school deck selection reach the recorded course.
 // Keep the original trace and every observed exchange intact, including their dates and hashes.
 {
   const path = 'service/srs/SrsCardScope.java'
@@ -181,13 +181,14 @@ assert.deepEqual(published.openUnitIds, [])
   assert(!unchangedAlgebraCardBranch(path, 'sha256:' + '0'.repeat(64), source, course, catalogs))
   assert(!unchangedAlgebraCardBranch(path, recorded, source, course, [...catalogs, 'sha256:' + '0'.repeat(64)]))
   assert(!matches(source, { ...course, landscapeId: physicsId }))
-  for (const deckId of ['9f2f5ab8-0ae4-5792-b831-82a05af5895c', 'ca708087-71f8-5fae-91c5-b80721a4208f']) {
+  for (const deckId of ['9f2f5ab8-0ae4-5792-b831-82a05af5895c', 'ca708087-71f8-5fae-91c5-b80721a4208f',
+    '1eb0b286-2dac-5164-8d39-cd36c5704bc4']) {
     const collision = structuredClone(course)
     collision.goals.find(g => g.semanticKind === 'memory')!.id = deckId
     assert(!matches(source, collision))
   }
   for (const [before, after] of [['review == null', 'review != null'], ['de-sl-gym-seki-physics', 'de-sn-gym-seki-physics'],
-    ['math_analysis_c16', 'math_analysis_c15'], ['"math_analysis_c16", ', ''], ['origins.isEmpty()', 'false']]) {
+    ['math_complex_c11', 'math_complex_c10'], ['math_analysis_c16', 'math_analysis_c15'], ['"math_analysis_c16", ', ''], ['origins.isEmpty()', 'false']]) {
     const changed = Buffer.from(source.toString().replace(before, after))
     assert(!source.equals(changed), before)
     assert(!matches(changed), before)
@@ -309,6 +310,14 @@ try {
     assert(!compare(probe), path)
     writeFileSync(join(probe, path), original)
   }
+
+  const guarded = readFileSync(join(root, sourcePath), 'utf8')
+  for (const token of ['&& CANONICAL_GYMNASIUM_MATH_ID.equals(landscape.getLandscapeId())', '&& catalogRetiredAtom(goal)']) {
+    assert(guarded.includes(token))
+    writeFileSync(join(probe, sourcePath), guarded.replace(token, '&& true'))
+    assert(!compare(probe), token)
+  }
+  writeFileSync(join(probe, sourcePath), guarded)
 
   // Register practice for a real algebra goal in this scratch tree only.
   // It must invalidate both the runs and the independently observed feedback.
