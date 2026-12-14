@@ -6,6 +6,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
+import { serviceWorkerImportScripts, serviceWorkerTakeoverMarks } from '../serviceWorkerLifecyclePolicy'
+
 const configuredBuildRoot = process.env.SKILLPILOT_SERVICE_WORKER_BUILD_ROOT?.trim()
 const buildRoot = configuredBuildRoot
   ? path.resolve(configuredBuildRoot)
@@ -63,11 +65,46 @@ const createFixtureVersion = (buildId: string): FixtureVersion => {
   }
 }
 
+/**
+ * Stands for a worker from before the navigation allowlist: the built worker without the
+ * takeover script, answering every navigation with its stored application shell.
+ */
+const asWorkerBeforeAllowlist = (version: FixtureVersion): FixtureVersion => ({
+  ...version,
+  serviceWorker: Buffer.concat([
+    Buffer.from(`
+const importScriptsOfBuild = self.importScripts.bind(self)
+self.importScripts = (...urls) => importScriptsOfBuild(
+  ...urls.filter(url => !${JSON.stringify([...serviceWorkerImportScripts])}.includes(String(url))),
+)
+self.addEventListener('fetch', (event) => {
+  if (event.request.mode !== 'navigate') return
+  event.respondWith(
+    caches.match(new URL('/index.html', self.location.href).href, { ignoreSearch: true })
+      .then(storedShell => storedShell ?? fetch(event.request)),
+  )
+})
+`),
+    version.serviceWorker,
+  ]),
+})
+
 const versions = {
   a: createFixtureVersion('service-worker-silent-a'),
   b: createFixtureVersion('service-worker-silent-b'),
+  beforeAllowlist: asWorkerBeforeAllowlist(createFixtureVersion('service-worker-before-allowlist')),
+  takeover: createFixtureVersion('service-worker-takeover'),
+  afterTakeover: createFixtureVersion('service-worker-after-takeover'),
 }
 let currentVersion = versions.a
+
+const comicAddress = '/comics/linear-algebra/u1/row-picture?via=qr'
+const comicFixture = Buffer.from(
+  '<!doctype html><html lang="de"><head><meta charset="utf-8">'
+  + '<meta name="skillpilot-comic-fixture" content="static"><title>Comic</title></head>'
+  + '<body><h1>Comic</h1></body></html>',
+)
+let comicRequests = 0
 
 const server = createServer(async (request, response) => {
   try {
@@ -88,6 +125,15 @@ const server = createServer(async (request, response) => {
         'content-type': 'text/html; charset=utf-8',
       })
       response.end(currentVersion.index)
+      return
+    }
+    if (pathname.startsWith('/comics/')) {
+      comicRequests += 1
+      response.writeHead(200, {
+        'cache-control': 'no-store',
+        'content-type': 'text/html; charset=utf-8',
+      })
+      response.end(comicFixture)
       return
     }
     if (pathname === '/sw.js') {
@@ -148,8 +194,35 @@ const browser = await chromium.launch({
   args: ['--disable-dev-shm-usage', '--disable-gpu', '--no-sandbox'],
 })
 
-const readBuildId = (page: import('playwright').Page) =>
+type Page = import('playwright').Page
+
+const readBuildId = (page: Page) =>
   page.locator('meta[name="skillpilot-build-id"]').getAttribute('content')
+
+const showsComicFixture = async (page: Page) =>
+  await page.locator('meta[name="skillpilot-comic-fixture"]').count() === 1
+
+/** Polls through reloads: a page the worker reloads loses its script context in between. */
+const eventually = async (condition: () => Promise<boolean>, message: string) => {
+  const deadline = Date.now() + 20_000
+  while (Date.now() < deadline) {
+    try {
+      if (await condition()) return
+    } catch {
+      // The page is between two documents.
+    }
+    await new Promise(resolve => globalThis.setTimeout(resolve, 100))
+  }
+  assert.fail(message)
+}
+
+const startWorkerUpdate = (page: Page) => page.evaluate(() => {
+  void navigator.serviceWorker.getRegistration().then(registration => registration?.update())
+})
+
+const hasWaitingWorker = (page: Page) => page.evaluate(
+  async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting),
+)
 
 try {
   const context = await browser.newContext({ locale: 'de-DE', serviceWorkers: 'allow' })
@@ -268,6 +341,89 @@ try {
     )
   } finally {
     await context.close()
+  }
+
+  // Once per browser: a worker from before the allowlist is replaced without waiting.
+  // The visitor here has no learning session, so the earlier application leaves the comic address
+  // as it is. With a session it rewrites the address to the cockpit, and the takeover then loads
+  // the cockpit anew; the comic shows on the next visit of its address.
+  const takeoverContext = await browser.newContext({ locale: 'de-DE', serviceWorkers: 'allow' })
+  try {
+    currentVersion = versions.beforeAllowlist
+    const startPage = await takeoverContext.newPage()
+    await startPage.goto(origin, { waitUntil: 'domcontentloaded' })
+    await startPage.evaluate(async () => { await navigator.serviceWorker.ready })
+    await startPage.reload({ waitUntil: 'domcontentloaded' })
+    await startPage.waitForFunction(() => navigator.serviceWorker.controller !== null)
+
+    const comicPage = await takeoverContext.newPage()
+    await comicPage.goto(`${origin}${comicAddress}`, { waitUntil: 'domcontentloaded' })
+    assert.equal(
+      await readBuildId(comicPage),
+      versions.beforeAllowlist.buildId,
+      'the fixture must reproduce the fault: the earlier worker answers a comic address with its stored application',
+    )
+    assert.equal(comicRequests, 0, 'the earlier worker must not have asked the server for the comic page')
+
+    currentVersion = versions.takeover
+    await startWorkerUpdate(startPage)
+    await eventually(
+      () => showsComicFixture(comicPage),
+      'after the takeover the open comic address must show the page of the server',
+    )
+    await eventually(
+      async () => await readBuildId(startPage) === versions.takeover.buildId,
+      'after the takeover every open window must show the new application',
+    )
+    assert.equal(comicRequests, 1, 'the takeover must reload an open window exactly once')
+    assert.equal(await hasWaitingWorker(startPage), false)
+    assert.deepEqual(
+      await startPage.evaluate(async (marks) => {
+        const cache = await caches.open(marks.cache)
+        return {
+          allowlist: Boolean(await cache.match(marks.allowlist)),
+          pending: Boolean(await cache.match(marks.pending)),
+        }
+      }, serviceWorkerTakeoverMarks),
+      { allowlist: true, pending: false },
+      'the new worker must leave the mark that ends the takeover',
+    )
+
+    // The next version waits again, and the allowlist decides what the active worker answers.
+    currentVersion = versions.afterTakeover
+    await startWorkerUpdate(startPage)
+    await eventually(() => hasWaitingWorker(startPage), 'the version after the takeover must wait')
+    await new Promise(resolve => globalThis.setTimeout(resolve, 1_000))
+    assert.equal(
+      await readBuildId(startPage),
+      versions.takeover.buildId,
+      'a worker with the allowlist must not be replaced under an open window',
+    )
+    assert.equal(comicRequests, 1, 'no window may be reloaded a second time')
+    assert.equal(await showsComicFixture(comicPage), true)
+
+    const shellPage = await takeoverContext.newPage()
+    await shellPage.goto(`${origin}/explorer`, { waitUntil: 'domcontentloaded' })
+    assert.equal(
+      await readBuildId(shellPage),
+      versions.takeover.buildId,
+      'an address on the allowlist must be answered with the stored application of the active worker',
+    )
+    await shellPage.close()
+
+    const laterPage = await takeoverContext.newPage()
+    const laterResponse = await laterPage.goto(
+      `${origin}/some-page-of-tomorrow`,
+      { waitUntil: 'domcontentloaded' },
+    )
+    assert.equal(
+      laterResponse?.status(),
+      404,
+      'an address outside the allowlist must get the answer of the server, here that no such page exists',
+    )
+    await laterPage.close()
+  } finally {
+    await takeoverContext.close()
   }
 } finally {
   await browser.close()

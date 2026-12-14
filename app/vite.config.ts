@@ -11,14 +11,17 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { readGoalExercises, readUnitMapMaterials } from './scripts/lib/unitLearningMaterialCatalog'
 import tailwindcss from '@tailwindcss/vite'
 import {
+  serviceWorkerNavigationFallbackAllowlist,
   serviceWorkerNavigationFallbackDenylist,
   serviceWorkerPrecacheGlobIgnores,
 } from './serviceWorkerNavigationPolicy'
 import {
+  serviceWorkerImportScripts,
   serviceWorkerInjectRegister,
   serviceWorkerLifecyclePolicy,
   serviceWorkerRegisterType,
 } from './serviceWorkerLifecyclePolicy'
+import { serviceWorkerImportScriptsPlugin } from './serviceWorkerImportScriptsPlugin'
 import {
   compareLearnerCompositionScopeMatches,
   normalizeLearnerCompositionScope,
@@ -3205,6 +3208,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       deckEditorDevPlugin(useLocalApiProxy),
+      serviceWorkerImportScriptsPlugin(),
       VitePWA({
         registerType: serviceWorkerRegisterType,
         injectRegister: serviceWorkerInjectRegister,
@@ -3213,9 +3217,12 @@ export default defineConfig(({ mode }) => {
           ...serviceWorkerLifecyclePolicy,
           maximumFileSizeToCacheInBytes: 5000000,
           globIgnores: [...serviceWorkerPrecacheGlobIgnores],
-          // Machine endpoints and OAuth redirects must make real network
-          // requests instead of falling back to the cached React application.
+          // The worker answers a navigation with the stored application only
+          // for the addresses on the allowlist. Every other address, a page
+          // the server gains later included, is a real network request.
+          navigateFallbackAllowlist: serviceWorkerNavigationFallbackAllowlist,
           navigateFallbackDenylist: serviceWorkerNavigationFallbackDenylist,
+          importScripts: [...serviceWorkerImportScripts],
         },
         manifest: {
           name: 'SkillPilot',

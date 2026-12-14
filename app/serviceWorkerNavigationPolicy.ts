@@ -1,39 +1,82 @@
 /**
- * Browser navigations to machine endpoints, learner cockpits, and public
- * documents that can change independently of an open app shell must always
- * reach the network.
+ * The stored application shell answers a browser navigation only where the
+ * server answers with the shell as well (`SpaController`) and where an
+ * outdated shell does no harm, and for the authoring pages below. Every other
+ * address reaches the network.
  *
- * Workbox otherwise serves the cached SPA shell for navigation requests. That
- * would turn OAuth, MCP, and discovery endpoints into React routes whenever an
- * installed SkillPilot service worker controls the browser tab. For learner
- * routes it would also keep a newly opened cockpit on an outdated frontend
- * while another tab still uses the previous application version.
+ * An installed worker therefore never hides a page the server gains later.
+ * Workers built before the allowlist did the opposite: they answered every
+ * address outside their own exclusion list, so a comic address showed the
+ * cockpit of an outdated application until every tab had been closed.
+ *
+ * Addresses the server hands to the shell that stay network-only on purpose:
+ * learner cockpits, the review entrance, quickstart, whitepaper and the video
+ * pages, because a newly opened one must not run on an outdated frontend while
+ * another tab keeps the previous worker alive; and the privacy notice, a
+ * static document. Machine endpoints (OAuth, MCP, discovery, `/api`) are no
+ * shell addresses at all.
  */
+export const serviceWorkerShellSections = [
+  'curricula',
+  'directory',
+  'explorer',
+  'faq',
+  'halloffame',
+  'imprint',
+  'legal',
+  'mobi',
+  'plugins',
+  'start',
+  'statistics',
+  'stats',
+  'successes',
+  'trainer',
+  'users',
+] as const
+
+/**
+ * Shell addresses with nothing below them: the folder of the same name holds
+ * published files, which always come from the network.
+ */
+export const serviceWorkerShellPages = ['lernzielbuch', 'lernziel-feedback'] as const
+
+/**
+ * The authoring pages of the repository build (`REPOSITORY_AUTHORING_PATHS` in
+ * `src/App.tsx`, without `/users`, which is a section above). The server hands
+ * none of them to the application, so a direct entry works only in a browser
+ * with an installed worker. People who work with these pages rely on that; it
+ * stays as it was.
+ */
+export const serviceWorkerAuthoringPages = [
+  'workbench',
+  'flashcard-editor',
+  'graph-editor',
+  'canonical-cluster-editor',
+  'composition-view-editor',
+  'semantic-atomicity-review',
+  'goal-visualization-qa',
+  'quality-dashboard',
+  'curriculum-mapping-workbench',
+] as const
+
+export const serviceWorkerNavigationFallbackAllowlist = [
+  /^\/(?:\?|$)/,
+  new RegExp(`^/(?:${serviceWorkerShellSections.join('|')})(?:/|\\?|$)`),
+  new RegExp(`^/(?:${[...serviceWorkerShellPages, ...serviceWorkerAuthoringPages].join('|')})(?:\\?|$)`),
+]
+
+/** Exceptions inside the allowed sections: downloads and the return from the sign-in. */
 export const serviceWorkerNavigationFallbackDenylist = [
-  /^\/\.well-known(?:\/|$)/,
-  /^\/api(?:\/|$)/,
-  /^\/internal(?:\/|$)/,
-  /^\/learner(?:\/|\?|$)/,
-  /^\/review(?:\/|\?|$)/,
-  /^\/quickstart(?:\/|\?|$)/,
-  /^\/learning-map(?:\/|\?|$)/,
-  /^\/coaching(?:\/|\?|$)/,
-  /^\/presentation(?:\/|\?|$)/,
-  /^\/whitepaper(?:\/|\?|$)/,
-  // The idea comics are complete static pages; the application shell has no route for them.
-  /^\/comics(?:\/|\?|$)/,
-  /^\/privacy(?:\/index\.html|\/)?(?:\?|$)/,
   /^\/.*\.pdf$/,
   /^\/.*\.mp4$/,
   /^\/plugins\/gemini\/[^/?]+\.zip(?:\?|$)/,
-  /^\/openai\/custom-gpt-action-regression(?:\/|$)/,
-  /^\/claude\/mcp-regression(?:\/|$)/,
   /^\/curricula\?auth_success/,
-  /^\/oauth2/,
-  /^\/login/,
-  /^\/robots\.txt$/,
-  /^\/sitemap\.xml$/,
 ]
+
+/** Workbox's rule for a navigation: no exception matches and an allowed address does. */
+export const serviceWorkerAnswersWithShell = (pathAndSearch: string) =>
+  !serviceWorkerNavigationFallbackDenylist.some(pattern => pattern.test(pathAndSearch))
+  && serviceWorkerNavigationFallbackAllowlist.some(pattern => pattern.test(pathAndSearch))
 
 /**
  * Large, immutable publication downloads stay network-only. In particular,
