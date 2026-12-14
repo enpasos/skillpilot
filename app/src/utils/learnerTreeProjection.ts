@@ -130,6 +130,11 @@ const dedupePreservingOrder = (ids: string[]) => {
   })
 }
 
+const mainTitle = (goal: UiGoal) => {
+  const title = goal.extendedData?.compositionMainTitle
+  return normalizeComparableText(typeof title === 'string' ? title : goal.title)
+}
+
 export function collapseLearnerSubjectRoots(
   allGoals: Map<string, UiGoal>,
   visibleChildrenByParent: Map<string, string[]>,
@@ -142,7 +147,7 @@ export function collapseLearnerSubjectRoots(
 
   allGoals.forEach((root) => {
     if (!root.tags?.includes('root') || !root.landscapeId?.trim()) return
-    const rootTitle = normalizeComparableText(root.title)
+    const rootTitle = mainTitle(root)
     if (!rootTitle) return
 
     const childIds = visibleChildrenByParent.get(root.id)
@@ -155,7 +160,7 @@ export function collapseLearnerSubjectRoots(
         || childId === root.id
         || !isCompositionStructureNode(child)
         || child.landscapeId !== root.landscapeId
-        || normalizeComparableText(child.title) !== rootTitle
+        || mainTitle(child) !== rootTitle
         || aliasChildren.length === 0
       ) {
         return [childId]

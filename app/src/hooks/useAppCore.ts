@@ -740,7 +740,7 @@ export function useAppCore({
       .filter((entry): entry is (typeof graphSourceLandscapeEntries)[number] => !!entry)
 
     const compositionProjectedEntries = Object.values(effectiveMatchedCompositionViewsByLandscapeId).reduce(
-      (currentEntries, view) => applyCompositionViewProjection(currentEntries, view),
+      (currentEntries, view) => applyCompositionViewProjection(currentEntries, view, role === 'learner' ? language : undefined),
       orderedProjectedEntries,
     )
     if (role !== 'learner') {
