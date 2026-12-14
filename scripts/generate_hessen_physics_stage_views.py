@@ -362,6 +362,12 @@ def undo_measurement_sections(view):
     result = copy.deepcopy(view)
     sections = {n["id"]: n for n in walk(result["rootNodes"]) if "id" in n}
     if early:
+        # The two material-bound sections use the same source format as the
+        # Bavarian cart. Never discard an added declaration while unpacking.
+        if (result.get("$schema") != PARTIAL_ORDER_SCHEMA or result.get("viewFormatVersion") != "1.2"
+                or "learningUnitCoverage" in result or "electionGroups" in result
+                or any("learningUnit" in node for node in walk(result["rootNodes"]))):
+            raise ValueError("Review motion view scope " + view["viewId"])
         _, topic = MEASUREMENT_TOPICS[state]
         groups = [(topic, MEASUREMENT_SECTION, [MEASUREMENT_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT])]
         if state == "DE-SN" or result["scope"]["stage"] != "SekI":
@@ -378,10 +384,6 @@ def undo_measurement_sections(view):
             siblings[at:at + 1] = children[1:]
         if result["scope"]["stage"] == "SekI":
             sections[MOTION_DECK_PLACES[state]]["children"].remove({"kind": "goalEntry", "goalId": MOTION_DECK})
-        result["$schema"] = PARTIAL_ORDER_SCHEMA
-        result["viewFormatVersion"] = "1.2"
-        if result.pop("electionGroups") or result.pop("learningUnitCoverage") != "partial":
-            raise ValueError("Review motion view scope " + view["viewId"])
     for key in ("physics-by-ph8-3", SN_LAWS):
         group = sections.get("physics-required-preparation-" + key)
         if group:
@@ -431,10 +433,6 @@ def author_measurement_sections(view, tasks):
         at = next((i for i, n in enumerate(practice) if state == "DE-SN" and n.get("projectionRole") != "prerequisiteOnly"
                    and n.get("goalId", "") > MOTION_DECK), len(practice))
         practice.insert(at, {"kind": "goalEntry", "goalId": MOTION_DECK})
-    view["$schema"] = "https://skillpilot.com/schemas/composition-view/v1.4/composition-view.schema.json"
-    view["viewFormatVersion"] = "1.4"
-    view["learningUnitCoverage"] = "partial"
-    view.setdefault("electionGroups", [])
     if state == "DE-SL" and lower:
         return
     parent = sections[SN_LAWS if state == "DE-SN" else SL_KINEMATICS]
@@ -444,11 +442,6 @@ def author_measurement_sections(view, tasks):
     for goal in MOTION_CORE[1:]:
         children.extend([take(goal), take(tasks[goal])])
     cart = unit(MOTION_SECTION, "Ort, Geschwindigkeit und Strecke", "Position, velocity and distance", children)
-    cart["learningUnit"] = {
-        "promise": "Du prüfst, ob der Wagen gleichförmig fährt. Du erklärst am Geschwindigkeitsdiagramm, wo der Wagen nach einer Umkehr ankommt und wie weit er gefahren ist.",
-        "promiseEn": "You check whether the cart moves uniformly. You use a velocity–time graph to explain where the cart ends up after reversing direction and how far it travels.",
-        "revision": "2026-12-13-v1",
-    }
     laws.insert(at, cart)
     if lower:
         laws[at + 1] = tangent_preparation(parent, laws[at + 1])

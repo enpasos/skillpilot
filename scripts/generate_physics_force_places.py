@@ -643,6 +643,11 @@ def complete_force_authoring(view, goals):
             return {a for c in n["children"] for a in learning_atoms(c)}
         return atoms(n) & raw & learning
 
+    # The published calendar of the split measurement sections is unchanged
+    # when their introductions come from the material in a 1.2 view.
+    preserve_pairs = (result.get("viewFormatVersion") == "1.4"
+                      or any("physics-motion-measurement" in path for path in containers))
+
     def finish(n):
         if n["kind"] != "structure":
             return
@@ -674,9 +679,8 @@ def complete_force_authoring(view, goals):
             fixed,
         )
 
-        # Rechecking an authored 1.4 view must not reorder equal calendar pairs.
-        # A new or missing edge still replaces the previously declared order.
-        if (result.get("viewFormatVersion") != "1.4" or len(fixed) != len(n.get("childOrder", {}).get("after", []))
+        # New, removed or invalid edges still trigger repair.
+        if (not preserve_pairs or len(fixed) != len(n.get("childOrder", {}).get("after", []))
                 or sorted(fixed) != sorted((p["unit"], p["after"]) for p in order["after"])):
             n["childOrder"] = order
 

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 import {
   SKILLPILOT_DATA_LICENSE_CATEGORY,
   SKILLPILOT_LICENSE_SCOPE_PATH,
@@ -426,10 +427,10 @@ const partialOrderSchema = 'https://skillpilot.com/schemas/composition-view/v1.2
 const partialOrderViews = physicsViews.filter(({ data }) => data.$schema === partialOrderSchema)
 assert.equal(partialOrderViews.filter(({ path }) => /\/de-he-/.test(path)).length, 10,
   'all ten Hessen stage and duration views exercise the source-format 1.2 export route')
-const structureOrders = (nodes: Array<Record<string, unknown>>): Array<{ id: unknown; order: unknown }> => nodes.flatMap(node => [
-  ...(Object.hasOwn(node, 'childOrder') ? [{ id: node.id, order: node.childOrder }] : []),
-  ...structureOrders(Array.isArray(node.children) ? node.children as Array<Record<string, unknown>> : []),
-])
+const viewNodes = (nodes: CompositionViewNode[]): CompositionViewNode[] =>
+  nodes.flatMap(node => [node, ...viewNodes(Array.isArray(node.children) ? node.children : [])])
+const structureOrders = (nodes: CompositionViewNode[]) => viewNodes(nodes).flatMap(node =>
+  Object.hasOwn(node, 'childOrder') ? [{ id: node.id, order: node.childOrder }] : [])
 for (const { path, data } of partialOrderViews) {
   const original = JSON.stringify(data)
   const payload = packageContentForRepoSource(resolve(repoRoot, physicsViewDir, basename(path)), 'composition-view')
@@ -462,6 +463,32 @@ assert.deepEqual(validateExternalCompositionGoalReferences(physicsViewReferences
     ...readPreparationCanonicalGraphs(collectPreparationCanonicalGraphs(physicsViewReferences, physicsIds), physicsIds).graph,
     ...physics.goals.map(goal => [goal.id, goal] as const),
   ])).issues, [], 'finished package payloads retain every declared foreign acquisition contract')
+// The first child opens each regular section. In Saarland the cart follows in upper secondary.
+const earlyMotionViews = partialOrderViews.filter(({ path }) => /\/de-(sl|sn)-(seki|gk|lk)\.view\.json$/u.test(path))
+assert.equal(earlyMotionViews.length, 6, 'all early measurement views use the 1.2 export route')
+for (const { path, data } of earlyMotionViews) {
+  const packaged = packagedPhysicsViews.find(view => view.path === path)
+  assert.deepEqual(packaged?.data.rootNodes, data.rootNodes, `${path}: retain every placement and its order`)
+  const sections = viewNodes(data.rootNodes).flatMap(node => {
+    if (node.kind !== 'structure' || !node.id.startsWith('physics-motion-')) return []
+    assert.equal(node.children[0]?.kind, 'goalEntry', `${path}: ${node.id} opening`)
+    return [[node.id, ...node.children.map(child => {
+      assert(typeof child.goalId === 'string' && physicsIds.has(child.goalId) && child.projectionRole !== 'prerequisiteOnly', node.id)
+      return child.goalId.slice(0, 8)
+    })]]
+  })
+  const expected = [['physics-motion-measurement', '156708d0', 'ce431132', 'cd182a3c']]
+  if (!path.endsWith('/de-sl-seki.view.json')) {
+    expected.push(['physics-motion-cart', 'd848a3f7', '971beafa', '74cc92a7', '1e459a1b', '092df3f3'])
+  }
+  assert.deepEqual(sections, expected, path)
+  // An acquisition place and a prerequisite can refer to the same goal. Count both occurrences.
+  const externalIds = unresolvedCompositionGoalReferences(data, physicsIds, new Set())
+  assert(externalIds.length > 0, path)
+  const declaredIds = physicsViewReferences.flatMap(ref =>
+    ref && typeof ref === 'object' && !Array.isArray(ref) && ref.fromViewPath === path ? [ref.targetGoalId] : [])
+  assert.deepEqual(declaredIds, externalIds, `${path}: declare every external occurrence`)
+}
 const bbViewPrerequisites = validatedPhysicsViewReferences.byViewPath.get('data/views/de-bb-gk.view.json')
 assert(bbViewPrerequisites?.has('09f47964-2cd0-410e-93ee-9632b582fc91'),
   'the source-bound Mathematics function concept is retained even without a direct Physics prerequisite edge')

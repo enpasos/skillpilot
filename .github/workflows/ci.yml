@@ -1076,6 +1076,9 @@ jobs:
           bash -n \
             scripts/provision_pinned_fwu_ontology.sh \
             scripts/run_curriculum_release_model_conformance.sh
+      # PRs can run the package job without building every subject ZIP.
+      - name: Check that the subject export preserves the authored views
+        run: npx --no-install tsx scripts/testSubjectExportPackageContracts.ts
       - name: Validate Curriculum Package Contracts
         env:
           SKILLPILOT_SOURCE_PDF_MODE: committed-bindings
