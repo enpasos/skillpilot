@@ -19,6 +19,7 @@ import com.skillpilot.backend.repository.LearnerClientStateRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.repository.PlannedGoalRepository;
+import com.skillpilot.backend.service.CourseTaskScopeTestData;
 import com.skillpilot.backend.service.CurriculaService;
 import com.skillpilot.backend.service.CompositionViewService;
 import com.skillpilot.backend.service.CanonicalPrerequisiteTestContext;
@@ -61,15 +62,15 @@ public class LearnerControllerIntegrationTest {
     private static final String CANONICAL_GYMNASIUM_ROOT_ID = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String CANONICAL_MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String CANONICAL_MATH_ROOT_ID = "c01b1ce9-a667-4a46-b251-ec33ae602b15";
-    // Preserve the reviewed HE-GK seed count with exact legacy equivalence.
-    // The reviewed 809ef split and the HE-GK prerequisite-only Q2 Spatprodukt
-    // leave 289 such atoms; new Q2 assessment endpoints have no legacy equivalent.
-    // The course rule of 5 December 2026 takes out the eighteen Q-phase tasks the
-    // Grundkurs no longer offers, each with an exact legacy equivalent: 271 remain.
+    // The historical combined exam has a legacy equivalent but no current learning place.
+    // Of the 288 remaining exact equivalents, 17 are outside the Grundkurs. Neither new
+    // complex-number exam inherits evidence of the combined performance.
+    private static final String COMPLEX_CORE = "95445a98-d6c5-53e5-b4d9-b11e8a0ea962";
+    private static final String COMPLEX_MATRIX = "29a3514b-f2fa-577f-8888-f0bd6f408194";
     private static final long HESSEN_GK_MATH_CHAMPION_SEED_GOALS = 271;
     /** The Hessian Mathematics tasks the Grundkurs does not offer (course rule of 5 December 2026). */
     private static final List<String> HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS =
-            com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS;
+            CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS;
     private static final String CANONICAL_PHYSICS_ID = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final String CANONICAL_PHYSICS_ROOT_ID = "bf980fff-b62b-4ea4-a20d-31681a7ad785";
     private static final String CANONICAL_CHEMISTRY_ID = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
@@ -722,7 +723,13 @@ public class LearnerControllerIntegrationTest {
         assertThat(projection.seedAtomicGoalIds()).doesNotContainAnyElementsOf(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
         Set<String> withTasksOutsideCourse = new LinkedHashSet<>(projection.seedAtomicGoalIds());
         withTasksOutsideCourse.addAll(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
-        assertThat(hessenLegacyEquivalentTopicIds(withTasksOutsideCourse, CANONICAL_MATH_ROOT_ID)).hasSize(289);
+        assertThat(projection.seedAtomicGoalIds()).contains(COMPLEX_CORE)
+                .doesNotContain(COMPLEX_MATRIX, CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+        assertThat(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS).hasSize(17);
+        withTasksOutsideCourse.add(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+        assertThat(hessenLegacyEquivalentTopicIds(withTasksOutsideCourse, CANONICAL_MATH_ROOT_ID))
+                .hasSize(288).containsAll(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS)
+                .doesNotContain(COMPLEX_CORE, CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
         long expectedTopicGoals = hessenLegacyEquivalentTopicIds(projection.expectedLearningGoalIds(), CANONICAL_MATH_ROOT_ID).size();
 
         masteryRepository.saveAll(List.of(
@@ -2295,22 +2302,38 @@ public class LearnerControllerIntegrationTest {
         String key = String.join("|", landscapeId, jurisdiction, stage, duration, course);
         assertThat(fixtures.has(key)).as("reviewed seed fixture exists for %s", key).isTrue();
         JsonNode fixture = fixtures.path(key);
-        Set<String> additions = reviewedMotionAndCisternAdditions(landscapeId, jurisdiction, stage);
+        Set<String> additions = new LinkedHashSet<>(reviewedMotionAndCisternAdditions(landscapeId, jurisdiction, stage));
+        Set<String> removals = Set.of();
+        if (CANONICAL_MATH_ID.equals(landscapeId) && "DE-HE".equals(jurisdiction) && "CrossStage".equals(stage)) {
+            additions.add(COMPLEX_CORE);
+            // The old combined task was already filtered out of the Grundkurs.
+            if ("LK".equals(course)) {
+                additions.add(COMPLEX_MATRIX);
+                removals = Set.of(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+            }
+        }
         List<String> seeds = new ArrayList<>(jsonTextValues(fixture.path("currentSeedAtomicGoalIds")));
+        if (!removals.isEmpty()) assertThat(seeds).as(key).containsAll(removals);
+        seeds.removeAll(removals);
         seeds.addAll(additions);
         softly.assertThat(projection.seedAtomicGoalIds()).as(key + " exact reviewed seed identities")
                 .containsExactlyInAnyOrderElementsOf(seeds);
         if (fixture.has("currentLearningAtomicGoalIds")) {
             List<String> learning = new ArrayList<>(jsonTextValues(fixture.path("currentLearningAtomicGoalIds")));
+            learning.removeAll(removals);
             learning.addAll(additions);
             softly.assertThat(projection.targetGoalIds()).as(key + " exact independently closed learning identities")
                     .containsExactlyInAnyOrderElementsOf(learning);
         }
         if (fixture.has("currentLearningAtomicGoalIdsSha256")) {
-            // These fixtures retain a digest only. Require every addition, then verify every old identity.
+            // Check the exact change before reconstructing the previously reviewed set for its original digest.
             softly.assertThat(projection.targetGoalIds()).as(key + " reviewed additions to the closed learning set")
-                    .containsAll(additions).hasSize(fixture.required("currentLearningCount").asInt() + additions.size());
-            List<String> ids = projection.targetGoalIds().stream().filter(id -> !additions.contains(id)).sorted().toList();
+                    .containsAll(additions).hasSize(fixture.required("currentLearningCount").asInt() + additions.size() - removals.size());
+            if (!removals.isEmpty()) softly.assertThat(projection.targetGoalIds()).as(key).doesNotContainAnyElementsOf(removals);
+            Set<String> previous = new LinkedHashSet<>(projection.targetGoalIds());
+            previous.removeAll(additions);
+            previous.addAll(removals);
+            List<String> ids = previous.stream().sorted().toList();
             byte[] canonical = (String.join("\n", ids) + "\n").getBytes(StandardCharsets.UTF_8);
             String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical));
             softly.assertThat(ids).as(key + " independently closed learning set").hasSize(fixture.get("currentLearningCount").asInt());
@@ -2425,13 +2448,14 @@ public class LearnerControllerIntegrationTest {
         // H1 restores the officially taught polynomial-function goal in HE.
         // LK also gains the inverse-function task previously offered only in GK.
         // Since the course rule of 5 December 2026 a GK scope offers no task that directly
-        // requires a Leistungskurs goal (HE 18, RP 15, SH 5 tasks; LK loses none).
+        // requires a Leistungskurs goal (now HE 17, RP 15, SH 5 tasks; LK loses none).
         // Extremum package 1 (9 December 2026) adds the goal d2b8f4e7 and its exam 65cfab82 to every scope here.
         // The separate translation goal, exercise and unit opening are targets in the four Hessian scopes.
         // The cistern task adds one target in each sampled cross-stage course.
+        // In HE, GK gains the core exam and LK replaces one combined exam with two.
         String[][] scopes = {
-                { "DE-HE", "GK", "768", "782" },
-                { "DE-HE", "LK", "926", "940" },
+                { "DE-HE", "GK", "769", "783" },
+                { "DE-HE", "LK", "927", "941" },
                 { "DE-RP", "GK", "704", "714" },
                 { "DE-RP", "LK", "833", "843" },
                 { "DE-SH", "GK", "709", "713" },
