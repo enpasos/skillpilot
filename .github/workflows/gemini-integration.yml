@@ -169,7 +169,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          # Keep every frontend source and exact import-package input. The
+          # Keep every frontend source and exact import-package input, and the
+          # server's forward list, which the navigation policy test reads. The
           # curriculum raster library is checked by the main curriculum jobs;
           # fetching it here can exhaust the job before these tests even start.
           sparse-checkout-cone-mode: false
@@ -180,6 +181,7 @@ jobs:
             /ai/gemini/coach/
             /app/
             !/app/public/assets/goal-visualizations/
+            /backend/src/main/java/com/skillpilot/backend/controller/SpaController.java
             /curricula/unit-learning-materials.json
             /curricula/**/materials/
             /scripts/
