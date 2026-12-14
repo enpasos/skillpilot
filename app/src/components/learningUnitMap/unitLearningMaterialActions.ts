@@ -1,3 +1,4 @@
+import { UNIT_MAP_DECK_ORIGINS } from '../../utils/learnerNavigation/learnerUnitMapPreviewSubjects'
 import { isUnitMaterialSource } from '../../utils/unitLearningMaterial'
 import type { UiGoal } from '../../goalTypes'
 import { getSrsFilterTagsForGoal, isFlashcardDeckGoal } from '../../utils/srsTags'
@@ -45,16 +46,6 @@ export function mapDeckGoalIds(fixture: LearningMapFixture, visibleGoalIds: Read
     && visibleGoalIds.has(entry.id) && isFlashcardDeckGoal(goalIndex.get(entry.id)) ? [entry.id] : [])
 }
 
-// Keep the map's practice actions aligned with SrsCardScope. The drill still
-// checks the learner's actual release and recall state on the server.
-function motionOrigins(memoryId: string, view: unknown): readonly string[] | undefined {
-  if (memoryId !== '9f2f5ab8-0ae4-5792-b831-82a05af5895c') return
-  const measurement = 'ce431132-dfc4-42c2-aff6-bd72035190f8'
-  if (view === 'de-sl-gym-seki-physics') return [measurement]
-  if (view === 'de-sn-gym-seki-physics') return [measurement,
-    '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd', '1e459a1b-4159-5049-84eb-9928129c1610']
-}
-
 /**
  * Card practice of one deck goal on the learner map (#85), derived like the
  * backend's unit cards: a unit offers the deck's cards whose understanding
@@ -79,7 +70,8 @@ export function buildUnitFlashcardActions(
   if (!cards || !memoryGoal || !visibleGoalIds.has(memoryId) || memoryEntry?.kind !== 'memory' || memoryEntry.preparation
     || !homePath || !deckHome || !fixture.entries[deckHome]?.children?.includes(memoryId)) return new Map()
   const filterTags = getSrsFilterTagsForGoal(memoryGoal)
-  const allowedOrigins = motionOrigins(memoryId, memoryGoal.extendedData?.compositionViewId)
+  const allowedOrigins = UNIT_MAP_DECK_ORIGINS.find(rule =>
+    rule.deckId === memoryId && rule.viewId === memoryGoal.extendedData?.compositionViewId)?.goalIds
   const deckBoards = new Set(homePath.slice(0, -1))
   const contentGoals = new Map<string, string[]>()
   // Atomic content goals of the deck's subject; assessments, decks, orientations and preparation entries are none.

@@ -22,7 +22,7 @@ import { buildUnitAssessmentActions, buildUnitFlashcardActions, cardDeckIdsBySco
   placeUnitLearningResources, unitResourcePlacements } from '../src/components/learningUnitMap/unitLearningMaterialActions'
 import { getLearningScopeRelations } from '../src/components/learningUnitMap/scopeRelations'
 import { mapEntryPath } from '../src/components/learningUnitMap/mapEntryPath'
-import { UNIT_MAP_LEARNING_MATERIALS as packageMaterials } from '../src/packageConsumer/learnerUnitMapPreviewSubjects'
+import { UNIT_MAP_DECK_ORIGINS as packageOrigins, UNIT_MAP_LEARNING_MATERIALS as packageMaterials } from '../src/packageConsumer/learnerUnitMapPreviewSubjects'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import { fileURLToPath } from 'node:url'
 
@@ -488,6 +488,7 @@ for (const duration of ['g8', 'g9']) {
   assert(!buildUnitFlashcardActions(memory.id, fixture, value.goalIndexAll, hiddenGoals, unboundCards, 'de').has(unbound.id),
     'a card of a goal outside the learner scope offers nothing')
 }
+assert.deepEqual(packageOrigins, [], 'an installed package has no repository-specific deck overrides')
 assert.deepEqual(packageMaterials, [], 'the package-consumer edition supplies no repository-specific E.1 materials')
 assert.deepEqual(selectPracticeCards([{ tags: ['GK', 'goal:a'] }, { tags: ['LK', 'goal:b'] }], ['GK'], ['b']), [], 'course and topic selection are intersected')
 assert.deepEqual(selectPracticeCards([{ tags: ['goal:a'] }], undefined, []), [], 'an empty topic cannot accidentally open the full deck')

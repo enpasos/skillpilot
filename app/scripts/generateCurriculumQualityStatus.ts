@@ -900,6 +900,7 @@ export interface RouteProfile {
   clusterSelector: (goal: LearningGoal) => boolean
   /** Broader inherited placement targets remain visible as scope-alignment debt. */
   inheritedStageTargetSelector?: (goal: LearningGoal) => boolean
+  terminalCoursePaths?: ReadonlyMap<string, readonly string[]>
 }
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
@@ -1447,6 +1448,7 @@ export function createRouteProfiles(
     const allTargets = placements.allTargetIdsByStage.get(stage)!
     return {
       ...profile,
+      terminalCoursePaths: placements.coursePathsByStage.get(stage),
       // Explicit reviewed goalEntry placements supplement the existing lane;
       // inherited subtree targets do not silently redefine that global lane.
       goalSelector: goal => profile.goalSelector(goal) || (explicitTargets.has(goal.id) && isProjectedRouteTargetGoal(goal)),

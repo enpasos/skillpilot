@@ -15,6 +15,10 @@ Im Fachkatalog gehört der Einstieg zur Messung. Diesen Inhalt kann der Kurs in 
 
 Beim Rechnen mit Beschleunigungen müssen Lernende weiterhin Funktionswerte bestimmen können. Die Lernkarte zeigt diese Voraussetzung in allen vier saarländischen Kombinationen von Grund- und Leistungskurs innerhalb der Oberstufe. [Zwei bisherige Anforderungen an Mathematik in der Sek I](math-foreign-demand-retirements.actual.json) entfallen dort. In Sachsen werden dieselben beiden Fähigkeiten zur Untersuchung des freien Falls in Klasse 9 gebraucht. Der Funktionsbegriff und das Berechnen von Funktionswerten bleiben im Mathematikangebot. Die bisherigen Abschnittskennungen bleiben erhalten. In Bayern und Rheinland-Pfalz entfallen ausschließlich überflüssig gewordene Vorbereitungen. Die Prüfung zur Momentangeschwindigkeit bleibt dort, wo die eigene Leistung verlangt wird.
 
+## Bleibt der Weg zu den Spektrallinien erhalten?
+
+In [Bayern, Klasse 9](../../../composition-views/physik/de-by-seki.view.json) sollen Lernende Spektrallinien durch die Abgabe und Aufnahme von Energie erklären. Davor werden Energie und Impuls von Photonen sowie das elektromagnetische Spektrum erarbeitet. Bisher führte die automatische Prüfung über den Umweg der harmonischen Welle zum Physikeinstieg. Jetzt verfolgt sie für diese Aufgabe die tatsächlich in Bayern unterrichteten Schritte. Die [Gegenprobe](../../../../../../app/scripts/testSemanticRouteInventory.ts) nimmt jeden Schritt einzeln aus den regulären Zielen heraus und unterbricht jede Verbindung einzeln. Dann muss der Nachweis scheitern. Die bundesweite Zuordnung bleibt gleich.
+
 ## Was belegen die Prüfungen?
 
 - Die [Kursprüfung](../applications/early_motion.actual.json) prüft in beiden Ländern die Sek I und die beiden stufenübergreifenden Kurse. Sie verfolgt die ursprüngliche Abhängigkeit von der Änderungsrate bis zur Beschleunigung. Der [Vergleich der Lernkarten](boards.actual.json) erfasst zusätzlich alle 350 Einzel- und Fächerkombinationen. Vier Rückwärtspfeile entfallen, keiner kommt hinzu.
