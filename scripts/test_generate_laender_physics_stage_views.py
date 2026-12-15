@@ -225,6 +225,20 @@ UPPER_CART_FILES = {
     f"de-{state}-sekii-{course}.view.json": f"de-{state}-gym-sekii-physics-{course}"
     for state in UPPER_CART_HOSTS for course in ("gk", "lk")
 }
+# Expected additions are independent of the generator and the catalog's applicability.
+PREDICTION = "physics-motion-prediction"
+LIMITS = "physics-motion-limits"
+ROUNDING = "b615830a-e8b0-5754-81e0-99da98343a8d"
+EXTENSION_MEMBERS = {
+    PREDICTION: ("ec183d9d-9d14-534c-a106-b788f3c8844a", "c1812ded-4ed2-50af-80ae-7f3e52af9b1a",
+                 "13f07a51-71a4-5d5e-aa41-f50efa800590"),
+    LIMITS: ("fb45c7a0-61e2-553b-aeac-5c815b1870b7", "3bf7cf08-daa9-556b-9f02-7c83914be8f6",
+             "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91"),
+}
+EXTENSION_VIEWS = {
+    f"de-{state}-gym-sekii-physics-{course}": (PREDICTION, LIMITS) if state == "hb" else (PREDICTION,)
+    for state in ("hb", "ni", "nw") for course in ("gk", "lk")
+}
 CART_INTRODUCTION_VIEWS |= SPLIT_CART_VIEWS | set(UPPER_CART_FILES.values())
 CART_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e"
 EARLY_OPENING = "156708d0-605f-5f94-8996-8ffa96e3ad13"
@@ -232,10 +246,14 @@ EARLY_MEASUREMENT = "ce431132-dfc4-42c2-aff6-bd72035190f8"
 MEASUREMENT_TASK = "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
 
 
+def extension_targets(units):
+    return {goal for unit in units for goal in EXTENSION_MEMBERS[unit]}
+
+
 def motion_placement_delta(view):
     key = view["viewId"]
     if key in UPPER_CART_FILES.values():
-        return {CART_OPENING}
+        return {CART_OPENING} | extension_targets(EXTENSION_VIEWS.get(key, ()))
     if key not in EARLY_MEASUREMENT_VIEWS:
         return set()
     added = {EARLY_OPENING}
@@ -1086,17 +1104,110 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 before = json.loads(upper_cart_prior_bytes(path))
                 after = self.views[filename]
                 previous = view_sections(before).keys()
-                self.assertTrue(new_sections.isdisjoint(previous))
-                self.assertEqual(view_sections(after).keys(), previous | new_sections)
+                added_sections = new_sections | set(EXTENSION_VIEWS.get(key, ()))
+                self.assertTrue(added_sections.isdisjoint(previous))
+                self.assertEqual(view_sections(after).keys(), previous | added_sections)
                 roles = authoring.graph.role_atoms(before)
-                self.assertNotIn(CART_OPENING, roles["target"] | roles["prerequisiteOnly"])
+                added = motion_placement_delta(after)
+                self.assertTrue(added.isdisjoint(roles["target"] | roles["prerequisiteOnly"]))
                 self.assertEqual(authoring.graph.role_atoms(after), {
-                    "target": roles["target"] | {CART_OPENING}, "prerequisiteOnly": roles["prerequisiteOnly"]})
+                    "target": roles["target"] | added, "prerequisiteOnly": roles["prerequisiteOnly"]})
                 old, new = (collections.Counter(encoded(r["reference"]) for r in ordered_reference_places(v))
                             for v in (before, after))
-                old[encoded({"kind": "goalEntry", "goalId": CART_OPENING})] += 1
+                old.update(encoded({"kind": "goalEntry", "goalId": goal}) for goal in added)
                 self.assertEqual(new, old)
                 self.assertEqual(encoded(authoring.graph.author_motion_tasks(before)), (authoring.ROOT / path).read_bytes())
+
+    def test_measurement_extensions_have_only_the_six_reviewed_offers(self):
+        all_targets = extension_targets(EXTENSION_MEMBERS)
+        self.assertTrue(EXTENSION_VIEWS.keys() <= {v["viewId"] for v in self.views.values()})
+        for view in self.views.values():
+            with self.subTest(view=view["viewId"]):
+                units = EXTENSION_VIEWS.get(view["viewId"], ())
+                self.assertEqual(view_sections(view).keys() & EXTENSION_MEMBERS.keys(), set(units))
+                roles = authoring.graph.role_atoms(view)
+                self.assertFalse(roles["prerequisiteOnly"] & all_targets)
+                self.assertEqual(roles["target"] & all_targets, extension_targets(units))
+                seeds = course_seeds(roles["target"], authoring.graph.GOALS, view["scope"])
+                self.assertEqual(seeds & all_targets, extension_targets(units))
+                unavailable = all_targets - extension_targets(units)
+                for goal in seeds | roles["prerequisiteOnly"]:
+                    self.assertFalse(authoring.graph.prerequisites(goal) & unavailable, goal)
+
+    def test_measurement_extensions_replay_the_pinned_cart_and_each_subset(self):
+        receipt = (QUALITY_LEARNING_UNITS / "math-physics-learning-flow-20261215-measurement-uncertainty-v1"
+                   / "k4-current-offer.successor.actual.json").read_bytes()
+        self.assertEqual(hashlib.sha256(receipt).hexdigest(),
+                         "934ac9df9bdf5bf5ff7094b254782f1e01bb61515edd85b1fa7f4bdf4ec00b95")
+        graph = authoring.graph
+
+        def without(units):
+            disabled = {graph.MEASUREMENT_EXTENSIONS[unit] for unit in units} | extension_targets(units)
+            return patch.dict(graph.GOALS, {goal: dict(graph.GOALS[goal], applicability={"jurisdiction": []})
+                                           for goal in disabled})
+
+        for filename, key in UPPER_CART_FILES.items():
+            if key not in EXTENSION_VIEWS:
+                continue
+            path = "curricula/DE/Gymnasium/composition-views/physik/" + filename
+            pin, = [r["sha256"] for r in json.loads(receipt)["viewBindings"] if r["path"] == path]
+            before = json.loads(upper_cart_prior_bytes(path))
+            units = EXTENSION_VIEWS[key]
+            with without(units):
+                cart = graph.author_motion_tasks(before)
+            self.assertEqual(hashlib.sha256(encoded(cart)).hexdigest(), pin, key)
+            old = graph.role_atoms(cart)
+            # Change only the jurisdiction selection. Exercise the real projector even
+            # when Bremen keeps just the limits task and rounding stays in methods.
+            for mask in range(1 << len(units)):
+                active = [unit for i, unit in enumerate(units) if mask & (1 << i)]
+                omitted = set(units) - set(active)
+                with self.subTest(view=key, active=active), without(omitted):
+                    result = graph.author_motion_tasks(copy.deepcopy(cart))
+                    self.assertEqual(encoded(graph.author_motion_tasks(copy.deepcopy(result))), encoded(result))
+                    self.assertEqual(encoded(graph.author_motion_assessments(result)), encoded(before))
+                    if not omitted:
+                        self.assertEqual(encoded(result), (authoring.ROOT / path).read_bytes())
+                        self.assertEqual(authoring.complete_authoring(copy.deepcopy(result)), result)
+                    roles = graph.role_atoms(result)
+                    self.assertEqual(roles, {"target": old["target"] | extension_targets(active),
+                                             "prerequisiteOnly": old["prerequisiteOnly"]})
+                    for goal in roles["target"] | roles["prerequisiteOnly"]:
+                        self.assertFalse(graph.prerequisites(goal) & extension_targets(omitted), goal)
+
+                    # Build the only allowed delta on the pinned cart. Everything else,
+                    # including the previous deck, methods test and all orders, stays byte-exact.
+                    expected = copy.deepcopy(cart)
+                    group = view_sections(expected)["physics-motion-and-acceleration"]
+                    for unit in active:
+                        rows = [{"kind": "goalEntry", "goalId": goal} for goal in EXTENSION_MEMBERS[unit]]
+                        if unit == PREDICTION:
+                            digits = {"kind": "canonicalSubtree", "goalId": ROUNDING}
+                            host, = [s for s in view_sections(expected).values() if digits in s["children"]]
+                            host["children"].remove(digits)
+                            rows.insert(0, digits)
+                        cluster = graph.GOALS[graph.MEASUREMENT_EXTENSIONS[unit]]
+                        group["children"].insert(-1, {"kind": "structure", "id": unit, "label": cluster["title"],
+                                                      "children": rows, "labelEn": cluster["titleEn"]})
+                    order = ["physics-motion-cart", *active, "physics-motion-speed"]
+                    group["childOrder"] = {"after": [{"unit": b, "after": a} for a, b in zip(order, order[1:])]}
+                    self.assertEqual(encoded(result), encoded(expected))
+
+    def test_measurement_extensions_reject_a_changed_role_foreign_card_or_broken_order(self):
+        for change in ("role", "deck", "partial", "order"):
+            with self.subTest(change=change):
+                view = copy.deepcopy(self.views["de-hb-sekii-gk.view.json"])
+                sections = view_sections(view)
+                if change == "role":
+                    sections[LIMITS]["children"][0]["projectionRole"] = "prerequisiteOnly"
+                elif change == "deck":
+                    sections[PREDICTION]["children"][2]["goalId"] = EXTENSION_MEMBERS[LIMITS][1]
+                elif change == "partial":
+                    sections["physics-motion-and-acceleration"]["children"].remove(sections[LIMITS])
+                else:
+                    sections["physics-motion-and-acceleration"]["childOrder"]["after"].pop()
+                with self.assertRaisesRegex(ValueError, "Unexpected (measurement extensions|upper motion section)"):
+                    authoring.graph.motion_generation_input(view)
 
     def test_upper_cart_replay_rejects_replaced_or_swapped_tasks(self):
         for filename in UPPER_CART_FILES:
@@ -1142,10 +1253,12 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     container, = [n for n in current if parent in n.get("children", [])]
                     self.assertEqual(container["id"], expected_parent)
                     self.assertEqual(parent["id"], "physics-motion-and-acceleration")
-                    cart, speed = children
-                    self.assertIs(cart, group)
-                    self.assertEqual(speed["id"], "physics-motion-speed")
-                    self.assertEqual(parent["childOrder"]["after"], [{"unit": speed["id"], "after": cart["id"]}])
+                    order = ["physics-motion-cart", *EXTENSION_VIEWS.get(view["viewId"], ()), "physics-motion-speed"]
+                    self.assertEqual([n["id"] for n in children], order)
+                    self.assertIs(children[0], group)
+                    self.assertEqual(parent["childOrder"], {"after": [
+                        {"unit": unit, "after": previous} for previous, unit in zip(order, order[1:])]})
+                    speed = children[-1]
                     next_entry, following = speed["children"]
                     self.assertEqual(following["goalId"], MOTION_TASKS[tangent] if st_upper
                                      else "e4b38061-1f28-43ad-8371-a3e7c0e81856")

@@ -91,6 +91,16 @@ try {
     import.meta.url,
   ))
   const physicsBook = (await loadGoalBookBuildInputs(physicsConfigPath, undefined, prerequisiteReductionContext)).model
+  // Only the standalone upper-stage views contribute Sek II applicability.
+  // CrossStage contributes the remaining lower-stage scope.
+  const measurementScopes = (durationModel: 'G8' | 'G9' | null) =>
+    ['GK', 'LK'].map(courseProfile => ({ stage: 'SekII', durationModel, courseProfile }))
+  const bremen = { jurisdiction: 'DE-HB', scopes: measurementScopes(null) }
+  assert.deepEqual(physicsBook.pages.find(page => page.goalId === 'ec183d9d-9d14-534c-a106-b788f3c8844a')?.applicability,
+    [bremen, { jurisdiction: 'DE-NI', scopes: measurementScopes('G9') },
+      { jurisdiction: 'DE-NW', scopes: [...measurementScopes('G8'), ...measurementScopes('G9')] }])
+  assert.deepEqual(physicsBook.pages.find(page => page.goalId === 'fb45c7a0-61e2-553b-aeac-5c815b1870b7')?.applicability,
+    [bremen])
   const restingPotentialPage = physicsBook.pages.find(
     (page) => page.goalId === 'db47ac91-7bb0-5ba3-b39d-e2d6fc98396e',
   )

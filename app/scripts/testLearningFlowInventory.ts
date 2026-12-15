@@ -39,7 +39,7 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert(files.has(resolve(root, 'curricula', entry)), entry)
   }
   assert.equal(input.expected.units.length, 85)
-  assert.equal(new Set(input.expected.units.flatMap(u => u.goalIds)).size, 498)
+  assert.equal(new Set(input.expected.units.flatMap(u => u.goalIds)).size, 500)
   const unit = input.actual.units.find(u => u.id === 'S1.06')!
   const profiles = unit.projections
   assert.deepEqual(new Set(profiles.map(p => p.jurisdiction)), new Set(['DE', ...KNOWN_JURISDICTIONS]))
@@ -76,6 +76,7 @@ test('Motion evidence applies only to the independently reviewed learner project
   const bindings = [
     ['cd182a3c', measured, 12, 10], ['74cc92a7', motion('971beafa'), 12, 10],
     ['092df3f3', motion('1e459a1b'), 12, 10], ['235a6d5f', tangent, 8, 6],
+    ['13f07a51', motion('ec183d9d'), 20, 17], ['7837d03e', motion('fb45c7a0'), 12, 10],
   ] as const
   const offered = (p: typeof he) => p.assessments.map(t => t.id.slice(0, 8)).sort()
   const byUpper = profile('de-by-gym-sekii-physics-gk')
@@ -99,7 +100,7 @@ test('Motion evidence applies only to the independently reviewed learner project
   }
   assert(be.preparationIds.includes(tangent))
   assert.deepEqual(offered(he), ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'ee7d5f3d'])
-  assert.deepEqual(offered(national), offered(he))
+  assert.deepEqual(offered(national), [...offered(he), '13f07a51', '7837d03e'].sort())
   assert(he.materials.some(m => 'part' in m && (m.part as { goalId: string }).goalId.startsWith('ee7d5f3d')))
   assert.equal(he.cards.length, 5)
   assert.equal(he.cards.filter(c => c.originGoalIds.includes(tangent)).length, 1)
@@ -116,18 +117,33 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert(!byUpper.blockers.includes('missing-practice-cards'))
   const upperMotion = profiles.filter(p => /^de-(bb|st|hb|ni|nw)-gym-sekii-physics-/u.test(p.key))
   assert.equal(upperMotion.length, 15)
+  // Establish scope independently of the derived goals. An unintended extra goal
+  // with a matching exam and card must fail even when internally consistent.
+  const extensionScope = (p: typeof he) => ({
+    prediction: p === national || (upperMotion.includes(p) && ['DE-NW', 'DE-NI', 'DE-HB'].includes(p.jurisdiction)),
+    limits: p === national || (upperMotion.includes(p) && p.jurisdiction === 'DE-HB'),
+  })
   for (const p of upperMotion) {
     const preparation = p.jurisdiction !== 'DE-ST'
     assert.deepEqual(p.blockers, [], p.key)
     assert.deepEqual(p.preparationIds, preparation ? [tangent] : [])
-    assert.deepEqual(offered(p), preparation ? offered(be) : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c'])
-    assert.equal(p.cards.length, preparation ? 4 : 5)
+    const { prediction, limits } = extensionScope(p)
+    const extra = [...(prediction ? ['13f07a51'] : []), ...(limits ? ['7837d03e'] : [])]
+    assert.deepEqual(offered(p), preparation ? [...offered(be), ...extra].sort() : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c'])
+    assert.equal(p.cards.length, (preparation ? 4 : 5) + extra.length)
     assert.equal(p.cards.some(c => c.id === 'physics_e1_secant_tangent'), !preparation)
+    if (prediction) {
+      const rounding = p.goals.find(g => g.id.startsWith('b615830a'))!
+      const section = p.placements.find(m => 'id' in m && m.id === 'physics-motion-prediction')
+      assert(section && 'own' in section && (section.own as string[]).includes(rounding.id), p.key)
+      const uncertainty = p.goals.find(g => g.id.startsWith('f6b1d812'))!
+      assert(p.placements.some(m => 'own' in m && (m.own as string[]).includes(uncertainty.id)), p.key)
+    }
     const cart = p.placements.find(m => 'id' in m && m.id === 'physics-motion-cart')
     assert(cart && 'opening' in cart && String(cart.opening).startsWith('d848a3f7'))
     const speed = p.placements.find(m => 'id' in m && m.id === 'physics-motion-speed')
     assert(speed && 'after' in speed)
-    assert.deepEqual(speed.after, ['physics-motion-cart'])
+    assert.deepEqual(speed.after, [limits ? 'physics-motion-limits' : prediction ? 'physics-motion-prediction' : 'physics-motion-cart'])
     const exercise = p.materials.find(m => 'unit' in m && (m.unit as { compositionNodeId: string })
       .compositionNodeId === 'physics-motion-cart')
     assert(exercise && 'unit' in exercise)
@@ -144,6 +160,14 @@ test('Motion evidence applies only to the independently reviewed learner project
     }
   }
   for (const p of profiles) {
+    const { prediction, limits } = extensionScope(p)
+    for (const [id, present] of [['ec183d9d', prediction], ['fb45c7a0', limits]] as const) {
+      const goal = motion(id)
+      assert.equal(p.requiredGoalIds.includes(goal), present, p.key + ' ' + id)
+      assert(!p.preparationIds.includes(goal), p.key + ' ' + id)
+      assert.equal(p.cards.filter(c => c.originGoalIds.includes(goal)).length, Number(present), p.key)
+      assert.equal(p.materials.filter(m => 'goalId' in m && m.goalId === goal).length, Number(present), p.key)
+    }
     for (const [prefix, goal, maximum, threshold] of bindings) {
       const tasks = p.assessments.filter(t => t.id.startsWith(prefix))
       const regular = p.requiredGoalIds.includes(goal) && !p.preparationIds.includes(goal)
@@ -153,7 +177,7 @@ test('Motion evidence applies only to the independently reviewed learner project
       assert.deepEqual(task.requires, [goal])
       assert.deepEqual(task.examData.coveredGoalIds, [goal])
       assert.deepEqual(task.demonstratedGoalIds, [goal])
-      assert.equal(task.performanceIds.length, maximum / 4)
+      assert.equal(task.performanceIds.length, prefix === '7837d03e' ? 4 : maximum / 4)
       assert.equal(task.examData.scoring.maxPoints, maximum)
       assert.equal(task.examData.scoring.passingPoints, threshold)
       assert.equal(task.minorSlipCredit, maximum - 0.5)
@@ -163,7 +187,9 @@ test('Motion evidence applies only to the independently reviewed learner project
       assert.equal(places.length, 1, p.key)
       if (upperMotion.includes(p)) {
         const place = places[0] as { id: string; ancestry: string[] }
-        assert.equal(place.id, prefix === '235a6d5f' ? 'physics-motion-speed' : 'physics-motion-cart')
+        const section = prefix === '235a6d5f' ? 'speed'
+          : prefix === '13f07a51' ? 'prediction' : prefix === '7837d03e' ? 'limits' : 'cart'
+        assert.equal(place.id, 'physics-motion-' + section)
         assert(place.ancestry.includes('physics-motion-and-acceleration'))
       } else if (['DE-SN', 'DE-SL', 'DE-ST'].includes(p.jurisdiction)) {
         const state = p.jurisdiction.slice(3).toLowerCase()
@@ -228,10 +254,7 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert(!report.units.some(u => u.accepted))
   const accepted = (result: typeof report) => result.units.flatMap(u => u.projections)
     .filter(p => p.accepted).map(p => p.key)
-  // The new courses share the experiment. Their uncertainty tasks still need a separate review.
-  const reviewedUpper = upperMotion.filter(p => ['DE-BB', 'DE-ST'].includes(p.jurisdiction))
-  assert.equal(reviewedUpper.length, 6)
-  const upperKeys = reviewedUpper.map(p => p.key).sort()
+  const upperKeys = upperMotion.map(p => p.key).sort()
   const reviewed = [st.key, ...upperKeys].sort()
   assert.deepEqual(accepted(report).sort(), reviewed)
   const otherThan = (key: string) => reviewed.filter(id => id !== key)
@@ -261,7 +284,7 @@ test('Motion evidence applies only to the independently reviewed learner project
     } })
     assert.deepEqual(surviving(altered), upperKeys, fileName)
   }
-  for (const p of reviewedUpper) {
+  for (const p of upperMotion) {
     // Removing a course, its own card or its local term leaves the other signatures intact.
     const missing = profiles.filter(row => row !== p)
     const result = replace(missing)
@@ -281,34 +304,44 @@ test('Motion evidence applies only to the independently reviewed learner project
     moved.goals.find(g => g.id === opening.id)!.applicability = { jurisdiction: [] }
     assert.deepEqual(accepted(replace([...missing, moved])).sort(), otherThan(p.key))
   }
-  for (const land of ['bb', 'st']) {
+  for (const land of ['bb', 'st', 'ni', 'nw', 'hb']) {
     const unaffected = reviewed.filter(key => !key.startsWith('de-' + land + '-gym-sekii-'))
-    for (const suffix of ['/upper_' + land + '.md', '/chat-' + land + '.json', '/review-' + land + '.json']) {
+    const shared = land === 'ni' || land === 'nw'
+    const chat = '/chat-' + (shared ? 'ni-nw' : land) + '.json'
+    const withoutTrace = shared ? reviewed.filter(key => !/^de-(ni|nw)-gym-sekii-/.test(key)) : unaffected
+    for (const suffix of ['/upper_' + land + '.md', chat, '/review-' + land + '.json']) {
       const missing = motionReviews(root, unit, { ...inputs,
         exists: file => !file.endsWith(suffix) && inputs.exists(file) })
-      assert.deepEqual(surviving(missing), unaffected, suffix)
+      assert.deepEqual(surviving(missing), suffix === chat ? withoutTrace : unaffected, suffix)
     }
     // Moving a prerequisite of acceleration is relevant even though the cart can be solved without it.
     const areas = '87c55be5-06a9-41e2-a0d4-c60f7c8b8078'
     const lk = '/de-' + land + '-sekii-lk.view.json'
-    const changed = motionReviews(root, unit, { ...inputs, readText(file) {
-      const original = inputs.readText(file)
-      return file.endsWith('/physik' + lk) ? original.replace(areas, 'missing-area-placement') : original
-    } })
-    assert.deepEqual(surviving(changed), reviewed.filter(key => !key.includes('de-' + land + '-gym-sekii-physics-lk')))
-    const early = land === 'st' ? 'math-acquisition-seki-j5-6' : 'math-acquisition-seki-j7'
+    const required = [areas]
+    if (shared || land === 'hb') {
+      required.push('b615830a-e8b0-5754-81e0-99da98343a8d', 'f6b1d812-ce8b-5852-b417-e6c29b533c7a')
+    }
+    for (const prerequisite of required) {
+      const changed = motionReviews(root, unit, { ...inputs, readText(file) {
+        const original = inputs.readText(file)
+        return file.endsWith('/physik' + lk) ? original.replace(prerequisite, 'missing-placement') : original
+      } })
+      assert.deepEqual(surviving(changed), reviewed.filter(key => !key.includes('de-' + land + '-gym-sekii-physics-lk')),
+        land + ':' + prerequisite)
+    }
+    const early = 'math-acquisition-seki-' + (land === 'st' ? 'j5-6' : land === 'nw' ? 'j7-8' : 'j7')
     for (const [fileName, from, to] of [
       ['/de-' + land + '-sekii-gk.view.json', '"id": "' + early + '"', '"id": "later"'],
       ['/de-' + land + '-sekii-lk.view.json', '2bb4bb91-7929-483a-b735-44275f6b5cdc', 'other-preparation'],
       ['/mathematik' + lk, areas, 'missing-area-placement'],
-      ['/chat-' + land + '.json', 'displacement_3', 'displacement_1'],
+      [chat, 'displacement_3', 'displacement_1'],
       ['/review-' + land + '.json', '"automated": true', '"automated": false'],
     ]) {
       const stale = motionReviews(root, unit, { ...inputs, readText(file) {
         const original = inputs.readText(file)
         return file.endsWith(fileName) ? original.replace(from, to) : original
       } })
-      assert.deepEqual(surviving(stale), unaffected, fileName)
+      assert.deepEqual(surviving(stale), fileName === chat ? withoutTrace : unaffected, land + fileName)
     }
   }
 })

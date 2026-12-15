@@ -1,0 +1,100 @@
+# Mathematik und Physik · Merkliste je Einheit
+
+Die [Arbeitsgrundlage](kern-vertiefung-erweiterung.md) bestimmt die Reihenfolge. Die zweite Prüfung vom 15. Dezember 2026 lieferte diese Arbeitsaufträge. Wir prüfen und erledigen jeden Befund beim Bau des betreffenden Bausteins. Kein Eintrag erteilt eine Löschfreigabe. Vor Änderungen prüfen wir die aktuelle Fassung, die erste selbstständige Anwendung und die Folgen für die Angebote.
+
+C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfung des Verfassers der damaligen Merkliste anhand von Katalog, Code oder amtlichem Text. Die übrigen Einträge sind Prüfhypothesen. Die Zahlen beziehen sich auf die damalige Stichprobe.
+
+## Mathematik
+
+| Einheit | Was zu tun ist | Quelle |
+| --- | --- | --- |
+| `MA2.07`, `MA2.22` | Umkehrfunktion (`c15fe32d`, `dbc13bb0`) vom Logarithmus (`06ce2b1b`, `04fe49bf`) trennen. `5dabf0b3` Wurzelfunktionen nach `MA2.07`, denn `dd6c5e08` verlangt es dort. Nachgeprüft. | G |
+| `MA2.22` | `6517427b` (Ableitung von $1/x^n$ und $\sqrt{x}$) zurück in den Kern. Nachgeprüft für NRW und Hessen. | G |
+| `MA2.21` | Produktregel `cf48c918` und Kettenregel bei Sinus und Kosinus `58d2f963` sind zwei Bausteine. Das „(LK)“ im Titel von `cf48c918` ist falsch, NRW verlangt die Produktregel im Grundkurs. Nachgeprüft. | C, G |
+| `MA2.09b`, `MA2.22` | Zwei Zusätze verlangen einander: `3773bd34` → `911f3200` und `315093d4` → `1b664036`. Eine Kante entfällt. Nachgeprüft. | C, G |
+| `MA2.15b` | `2411b2e9` braucht das grafische Ableiten `845440ce`. Nachgeprüft. | C |
+| `MA2.23`, `MA2.23b` | Scharen integrieren und Ortskurven sind zwei Zusätze. Hessen verlangt das erste in beiden Kursen, das zweite nur im Leistungskurs. Nachgeprüft. `6ca8ad6b` mit `71683f37` abgleichen. | C, G |
+| `MA3.06` | Katheten- und Höhensatz abtrennen. | Stichprobe |
+| `MA3.11` | Vektorprodukt und Spatprodukt trennen. Nachgeprüft für Baden-Württemberg. | G |
+| `MA3.14` | Lage zweier Ebenen erkennen und Schnittgerade berechnen trennen. | G |
+| `MA4.02`, `MA4.03b` | `3d8f5e4c` gehört zum Zählen. | Stichprobe |
+| `MA4.04`, `MA4.06` | Abschlussaufgaben fehlen, die nur den Kern verlangen: `9cf020ee`, `c83dc2d1` und `14e40ac8` mischen Zusätze ein. Nachgeprüft. | G |
+| `MA4.05` | Schwankung vorhersagen und Testidee `d1910e24` trennen. `77d607e0` als eigener Zusatz, `410221ed` verlangt dann `5f328147`. | C, G |
+| `MA4.05b` | Ein- und zweiseitigen Test trennen. `677be619` ohne `9de07e13` und `8ad2c9c4`, weil Bayern den Test vor der Normalverteilung behandelt. Nachgeprüft. Die einzige Testaufgabe `99e45593` verlangt die Teststärke `03357e70`. Nachgeprüft. | C, G |
+| `MA4.06` | Dichteterm `fd13605e` in den Zusatz, `8c32d941` verlangt dafür `7d9c565c`. `5dbf149c` ohne `8ad2c9c4`. Nachgeprüft. | C, G |
+| mehrere | 38 Rückverweise zwischen Bausteinen. Bei 11 die Pflicht prüfen, bei 16 den Lernort und bei 11 die Aufteilung in Etappen. Siehe [Einzelfälle](#kanten). | C |
+
+## Physik
+
+| Einheit | Was zu tun ist | Quelle |
+| --- | --- | --- |
+| `S1.06` | Bestehende Länderfassungen auf dieselbe Fahrt zurückführen. Ortsänderung, Strecke und Momentangeschwindigkeit auseinanderhalten. Die Messvorhersage `ec183d9d` und die Grenzgeraden `fb45c7a0` separat entfernbar halten. Gleiche Nachweise nur bei gleichem Weg und Anspruch übernehmen. | Sprint 7 und Weg A |
+| `S3.02`, `S3.09` | Für die Zitteraal-Aufgabe Widerstand aus Spannung und Anfangsstrom sowie die Grenze der Messzeit klären. Der letzte Messwert ist noch positiv. | [Weg A](weg-a-aenderung-und-bestand.md) |
+| `M0.04` | Die Karte `physics_e_cov_005` zeigt den Zeitschritt mit Beschleunigung, gehört also hinter `S1.07`. Nachgeprüft. | G |
+| `S1.02`, `S4.07`, `S5.06`, `S5.12` | Je einen Teil abtrennen: mittlere Beschleunigung und Pfeile, Anwendungen in der Medizin, Energieberechnung, Potenzialtopf des Kerns. | Stichprobe |
+| `S3.08`, `S3.09` | `0b4f2020` um den exponentiellen Verlauf und die Ladung aus der Fläche ergänzen. Die Karte zur Differenzialgleichung `physics_q1_c07` gehört zu `330808f6`. Nachgeprüft. | C, G |
+| `S3.14` | `692db5b6` rechnet mit $\tau = L/R$ und ist Vertiefung. Nachgeprüft. | C, G |
+| `S4.08` | `215f5558` bleibt Kern, wenn es den Phasensprung erklärt, ohne abzuleiten. | C, G |
+| `S5.03` | Bohr’sche Postulate `ce89fa04` als Vertiefung. `d7244ce4` verlangt dafür `904670af` und `cf340ce4`. Der Lehrplan von NRW nennt Bohr nicht. Nachgeprüft. | C, G |
+| `S6.01` | Lichtuhr und Zeitdilatation von Michelson-Versuch, Synchronisation, Längenkontraktion und GPS trennen. | G |
+| `S6.03` | `bfea7a23` Masse und Energie braucht die Zeitdilatation `19aef2ed` nicht als Voraussetzung. | G |
+| `S2.08`, `S5.11`, `MA5.05` | Bei `18058384`, `64b30d2e` und `01217f4a` reicht es nicht, eine Voraussetzung zu streichen. Die verlangte Leistung muss mit angepasst werden. | C |
+
+## Karten
+
+| Befund | Stand |
+| --- | --- |
+| Karten ohne Ursprungsziel im Kurs gelten als freigegeben (`SrsCardRelease.isReleased`). In den Grundkurs-Angeboten über beide Stufen sind das 193 von 1.424 in Mathematik und 401 von 2.682 in Physik. Gezählt je Karte und Angebot, ohne die Karten, die das Backend schon heute ausschließt. | Nachgeprüft. Die Regel ist in `AGENTS.md` §7.2 so beschrieben, für drei Kartensätze gibt es seit Dezember geprüfte Ausnahmen. |
+| Eine abgewählte Erweiterung schließt ihre Karten dagegen schon heute aus. | Nachgeprüft |
+| `math_stoch_c10` und `c11` (Fehler 1. und 2. Art) hängen an der Testidee `d1910e24` und gehören zu `4b58b855`. | Nachgeprüft |
+
+## Quellen
+
+Für Physik in NRW gilt der neue [Kernlehrplan vom 24. August 2026](https://lehrplannavigator.nrw.de/system/files/media/document/file/gost_klp_ph_2026_08_24.pdf#page=5) laut Einführungserlass Nr. 1 ab dem 1. August 2027 aufsteigend ab der Einführungsphase. Beim Vergleich den Jahrgang der bisherigen Fassung von 2022 zuordnen, solange der neue Plan für ihn noch nicht gilt.
+
+<a id="kanten"></a>
+
+## Die 38 Rückverweise in Mathematik
+
+Die Gruppierung aus Fassung 2 erzeugt Kreise zwischen ganzen Bausteinen. Die Einzelziele bilden im untersuchten Stand keinen Kreis. Der Pfeil bedeutet „benötigt“. **F** markiert eine vermutlich fachlich unnötige Pflichtkante, **O** den zu prüfenden Lernort und **E** Unterricht in Etappen. Das sind Vorschläge aus der zweiten Prüfung. Bei jeder Änderung muss die erste betroffene Aufgabe mit dem verbliebenen Vorwissen gelingen.
+
+| Nr. | Ziel → Voraussetzung | Urteil | Konsequenz für die erste Anwendung |
+| ---: | --- | :---: | --- |
+| 1 | `1e77bb2f → 79c4cd21` | E | Prisma mit bekannter Höhe zuerst. Den Lotfuß für die Höhe aus schrägen Raumkoordinaten nachholen. |
+| 2 | `1e77bb2f → d8e56cfc` | E | Prisma mit vorgegebener Grundfläche zuerst. Eine räumlich aufgespannte Grundfläche erst später berechnen. |
+| 3 | `302a857d → 53b47494` | O | Sinus- und Kosinuswerte in allen Quadranten vor dem Aufbau der Graphen sichern. |
+| 4 | `492463cf → 265af6af` | F | Für die geradlinige Bewegung genügen Startpunkt, Zeit und Geschwindigkeitsvektor. Kein Winkel ist nötig. |
+| 5 | `4cba85d3 → 674baaa8` | F | Der Quotient aus Sinus und Kosinus folgt direkt aus den Seitenverhältnissen. |
+| 6 | `50eb5156 → 9460c3ff` | E | Längen und Winkel zuerst im rechtwinkligen Schnitt, später mit vektorieller Orthogonalität begründen. |
+| 7 | `5390691d → 4af3dfb9` | O | Figuren erkennen und beschreiben, bevor ihre Eigenschaften in Flächenrechnungen eingehen. |
+| 8 | `58f613da → a9fde754` | E | Achsparallele Richtung direkt ablesen. Durchstoßpunkte erst bei konkreten Schnittfragen bestimmen. |
+| 9 | `5d9c156b → 9f9c7ece` | F | Teilverhältnisse von Strecken brauchen keine Körperoberflächen. |
+| 10 | `6c122f0e → e663cc67` | E | Einfache Körper zuerst mit rechtwinkligen Hilfsdreiecken bearbeiten. Allgemeine Dreieckssätze bei schiefen Schnitten ergänzen. |
+| 11 | `9cc650e0 → 66a96282` | O | Die Punkt-Normalen-Form vor dem Ausmultiplizieren zur Koordinatenform einführen. |
+| 12 | `bea0e5a0 → 571793bd` | O | Der ausdrücklich verlangte Vektormittelwert braucht die Multiplikation mit ½. |
+| 13 | `bea0e5a0 → c63bbffd` | O | Zum selben Nachweis gehört die Addition der Ortsvektoren. |
+| 14 | `d9725eb6 → 5d17ebb4` | F | Die Identität sin² α + cos² α = 1 folgt aus Pythagoras ohne Periodizität. |
+| 15 | `d9725eb6 → c8818eae` | O | Die Koordinaten am Einheitskreis vor der Begründung der allgemeinen Identität lesen. |
+| 16 | `e8237315 → 79c4cd21` | E | Beim Kegel zuerst Radius und Höhe nutzen. Den Lotfuß erst für schiefe Koordinatenlagen bestimmen. |
+| 17 | `ea4bd128 → 66a96282` | O | Den Ansatz mit Punkt und Normalenvektor vor die gemischte Wahl der Ebenengleichung legen. |
+| 18 | `eda3a298 → ea8e3dfb` | O | Verschiebung und Streckung vor dem Bestimmen charakteristischer Punkte transformierter Graphen einführen. |
+| 19 | `f613634b → d785943c` | O | Die Parameterdarstellung der Ebene einführen, dann die Parameter auf Dreieck oder Parallelogramm einschränken. |
+| 20 | `0b23413e → 29ce4053` | E | Achsenschnitt und Schnitt zweier Geraden früh, quadratische Fälle nach Einführung der Parabel. |
+| 21 | `546bf0b3 → 2f598bc7` | F | Den Geradenschnitt als Anwendung des Lösens eines Gleichungssystems erarbeiten. Eine zweite fertige Rechenmethode ist entbehrlich. |
+| 22 | `546bf0b3 → e09072f9` | O | Geraden aus Funktionswerten zeichnen, bevor das grafische Lösen beginnt. |
+| 23 | `797ee047 → bc6e4c14` | E | Bruchgleichungen zuerst algebraisch lösen und erst nach Einführung der Hyperbel als Schnitt deuten. |
+| 24 | `e42c208d → 2f598bc7` | F | Die Schnittpunktdeutung im Gleichungssystem aufbauen. Rechnerische Schnittbestimmung vorab würde den Lösungsweg vorwegnehmen. |
+| 25 | `e42c208d → e09072f9` | O | Für die grafische Begründung der Lösungsfälle zuerst lineare Funktionswerte eintragen. |
+| 26 | `f7dcf8c8 → 6c26a00a` | O | Das Ablesen von Achsenschnitten vor die Verbindung mit berechneten quadratischen Nullstellen legen. |
+| 27 | `75efcc7c → e402f330` | E | Stichprobe und Darstellung früh beurteilen. Aussagen über Streuung erst nach deren Einführung verlangen. |
+| 28 | `83a5546e → e02976ad` | F | Vorgegebene Daten lassen sich ohne eigenes Zufallsexperiment darstellen. |
+| 29 | `0408ac7f → 1b67aeb4` | O | Für genau k Treffer mit Zurücklegen braucht dieses Ziel ausdrücklich den Binomialkoeffizienten. |
+| 30 | `122ab909 → c3b9c561` | F | Möglichkeiten lassen sich mit der Produktregel der Kombinatorik zählen, bevor bedingte Wahrscheinlichkeiten vorkommen. |
+| 31 | `4ac925cf → 759485a9` | O | Vereinigung und Schnitt anhand der Vierfeldertafel klären, bevor die Additionsregel begründet wird. |
+| 32 | `bd63c0fc → 1462c189` | O | Das Ziehen ohne Zurücklegen vor dem quantitativen Vergleich beider Modelle behandeln. |
+| 33 | `11e3cf89 → 3fde4db5` | E | Additive Gleichungen zunächst in natürlichen Zahlen durch Umkehren lösen. Negative Differenzen später ergänzen. |
+| 34 | `191c67db → 3fde4db5` | F | Rechenvorteile in Summen und Produkten benötigen keine Subtraktion ganzer Zahlen. |
+| 35 | `cafd6520 → 8d1bb6ce` | F | Vorzeichen und Umkehroperation genügen. Eine allgemeine Aussagenprüfung muss nicht vorausgehen. |
+| 36 | `8da730f1 → 2331caf2` | F | Symmetrieachsen lassen sich durch Falten oder Spiegeln ohne Winkelmessung erkennen. |
+| 37 | `c19d1f8f → 3c1d6ce7` | E | Faktorzeiten zuerst aus Tabelle oder Graph ablesen, dann für beliebige Faktoren mit Logarithmen berechnen. |
+| 38 | `6acd79f5 → 58d2f963` | O | Die lokale Rate eines skalierten Sinusmodells erst nach der Ableitung mit innerem linearem Faktor deuten. |

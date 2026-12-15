@@ -19,7 +19,7 @@ Durable curriculum semantics belong in `docs/concept/`, QA contracts in `docs/qa
 
 ## Mathematics and physics · next implementation steps
 
-Start with the [learning flow dossier of 11 December (German)](canonical-math-physics-learning-flow-dossier-2026-12-11.md). [Phase 0](canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) tests nine units on three learning paths. The tables record the proposed structure. The [skill graph](../concept/skill-graph/index.md) defines the rules in force.
+Start with [the common subject design](kern-vertiefung-erweiterung.md) and [path A](weg-a-aenderung-und-bestand.md). The [dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) and [unit notes](merkliste.md) give the inventory and open findings (German). The [skill graph](../concept/skill-graph/index.md) defines the rules in force.
 
 ## Stage plans and delivery
 
@@ -172,7 +172,7 @@ Dauerhafte Fachkonzepte liegen unter `docs/concept/`, QS-Verträge unter `docs/q
 
 ## Mathematik und Physik · nächste Umsetzungsschritte
 
-Einstieg ist das [Dossier zum kanonischen Lernfluss vom 11. Dezember](canonical-math-physics-learning-flow-dossier-2026-12-11.md). [Phase 0](canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) prüft neun Einheiten an drei Lernwegen. Die Tabellen beschreiben den vorgeschlagenen Zuschnitt. Die geltenden Regeln stehen im [Skill-Graph-Konzept](../concept/skill-graph/index.md).
+[Mathematik und Physik als stimmiges Ganzes](kern-vertiefung-erweiterung.md) beschreibt das Vorgehen. [Weg A](weg-a-aenderung-und-bestand.md) führt vom Wagen bis zum Kondensator. Das [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) enthält den Bestand und die Prüfungen, die [Merkliste](merkliste.md) die offenen Einzelfälle. Die geltenden Regeln stehen im [Skill-Graph-Konzept](../concept/skill-graph/index.md).
 
 ## Stufenpläne und Lieferstand
 

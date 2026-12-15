@@ -1,16 +1,18 @@
 # Kanonischer Lernfluss für Mathematik und Physik am Gymnasium
 
-**Fachlicher Entwurf vom 11. Dezember 2026 · Fassung 1.6 · Vorgehen aktualisiert am 13. Dezember 2026**
+**Fachlicher Entwurf vom 11. Dezember 2026 · Fassung 1.6 · Vorgehen und Physik ergänzt am 15. Dezember 2026**
 
 <a id="steuerung"></a>
 
 ## Auf einen Blick · Was wir erreichen und wie wir steuern
 
-**Ziel.** Lernende können am Ende jeder Einheit eine neue Aufgabe selbstständig lösen und ihre Lösung erklären. Der Einstieg zeigt, wozu sie das brauchen. Alles nötige Vorwissen ist rechtzeitig erreichbar. Das gilt für Mathematik und Physik in allen 16 Ländern, auch beim Lernen allein im Coach-Chat.
+**Ziel.** Lernende können unbekannte Probleme selbst lösen und begründen, am Ende vollständige Abiturprüfungen. Wir bauen beide Fächer so auf, dass jede neue Idee eine offene Frage beantwortet. Das gilt für alle 16 Länder und den Fachkurs ohne Landeswahl, auch beim Lernen allein im Coach-Chat.
+
+**Vorgehen ab 15. Dezember 2026.** [Mathematik und Physik als stimmiges Ganzes, Fassung 3](kern-vertiefung-erweiterung.md) hat für die Reihenfolge Vorrang. Nach Sprint 7 folgen [Weg A](weg-a-aenderung-und-bestand.md) ab `S1.06`, Weg B und dann Bogen für Bogen. Vor dem Bau legen wir dem Product Owner die Geschichte und zwei bis drei echte Abituraufgaben vor. Seine Freigabe für Weg A gilt bis auf Weiteres auch für die künftigen Empfehlungen. Die Phasen, Fälle und Anhänge dieses Dossiers liefern die fachlichen und technischen Prüfungen dazu.
 
 **Welches Niveau streben wir an?** Wer zum Studium das Bundesland wechselt, soll auf gemeinsamem Vorwissen aufbauen können. Für dieselbe Fähigkeit orientieren wir uns in allen Ländern an der [höchsten vergleichbaren Anforderung aus echten Abiturprüfungen](#abiturniveau), getrennt nach grundlegendem und erhöhtem Niveau. Eine komplette SkillPilot-Abiturprüfung bildet Niveau und Charakter des jeweiligen Landesabiturs ab.
 
-**Wie wir schneller werden.** Wir entwerfen die Einheit von der Abschlussaufgabe her. Welche Idee muss man verstehen, welche Schritte muss man vorher lernen? Wir entwickeln den Lernweg einmal, prüfen ihn im konkreten Kursangebot und übertragen ihn auf vergleichbare Kurse. Wiederkehrende Abläufe im Chat prüfen wir automatisch. Der Product Owner kann gezielt neue oder strittige Beispiele ausprobieren. Die übrige Arbeit läuft weiter.
+**Wie wir schneller werden.** Wir entwickeln jeden Baustein einmal und teilen den fachlichen Nachweis bei gleichem Inhalt, Weg und Anspruch. Für die Pflicht zählt der amtliche Beleg des Bausteins im jeweiligen Kurs. Alle Angebote prüfen wir automatisch auf vollständiges Vorwissen, richtige Reihenfolge und passende Karten. Auffälligkeiten sehen wir einzeln an.
 
 **Einmal schneiden, in 16 Ländern einbetten.** Seit dem 13. Dezember 2026 gilt als Vorgabe des Product Owners: Der kanonische Katalog ist die fachlich geordnete Obermenge. Ein Land ist eine zeitlich geordnete Teilmenge daraus. Jede Einheit erhält dafür einen Kern mit eigener Abschlussaufgabe und eigenen Lernkarten sowie Erweiterungen mit eigener Zusatzaufgabe. Was ein Land nicht nennt, aber braucht, bleibt als Vorbereitung ohne eigene Prüfung im Lernweg. Als Voraussetzung halten wir nur fest, was der nächste Schritt wirklich braucht. So passt die Obermenge zu jeder zulässigen Reihenfolge eines Landes.
 
@@ -30,7 +32,7 @@
 | Gegenstand | Einordnung |
 | --- | --- |
 | Geltende Regeln | Die [Graph-Definition](../concept/skill-graph/index.md) regelt Voraussetzungen, Reihenfolge und Anerkennung. Der [Lernablauf](../concept/runtime-workflows/learning-workflow.de.md) beschreibt den Weg im Coach-Chat. |
-| Geprüfter Bestand | Am [Ausgangsstand `245d888b52`](https://github.com/enpasos/skillpilot/commit/245d888b522edd931b983db93230519e175687d8) umfassen die beiden Kataloge 498 Inhaltsziele in Physik und 812 in Mathematik. Die Kurz-IDs in A und B lassen sich in ihrem Fach eindeutig auflösen. |
+| Geprüfter Bestand | Am [Ausgangsstand `245d888b52`](https://github.com/enpasos/skillpilot/commit/245d888b522edd931b983db93230519e175687d8) umfassten die Kataloge 498 Inhaltsziele in Physik und 812 in Mathematik. Die beiden Erweiterungen von `S1.06` erhöhen die Zahl der [Physikziele](#physik) auf 500. Es bleibt bei 85 Einheiten. |
 | Entwurf aus Fassung 1.5 | 85 Physik- und 89 Mathematikeinheiten, je 14 vorgeschlagene Module, zehn fachübergreifende Methoden, 38 Übergänge und 13 Vorschläge zur Zusammenführung von 16 Alt-IDs. Die Modulzahl darf sich aus fachlichen Gründen ändern. |
 | Noch offen | Der vollständige Lernweg mit allen Voraussetzungen und Prüfungen, die Einbettung je Land und Kurs, die Erhaltung alter Ergebnisse und die Erprobung im Chat. Zwei konkrete Konflikte stehen in [Abschnitt 2](#module). |
 | Bisherige Arbeiten | Der [Plan vom 15. November](mathematics-physics-learning-units-plan.md) dokumentiert die damaligen Entscheidungen und Pilotarbeiten. Der [Stufenplan-Auftrag](stage-plan-units-handover-2026-11-15.md) und seine [Liefernachweise](stage-plan-management-summary.md) bleiben separat nachvollziehbar. |
@@ -119,7 +121,7 @@ Die folgenden Zahlen unterscheiden die Kataloge von der geplanten Gliederung. Al
 
 ### 1.1 Physik
 
-Der [Physikkatalog](https://github.com/enpasos/skillpilot/blob/245d888b522edd931b983db93230519e175687d8/curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json) enthält neben 498 Inhaltszielen 242 Aufgaben, 15 Orientierungen, sechs Kartendecks und 132 Cluster. Die frühere Auswertung nennt 50 direkte Kinder der Wurzel, 15 Mehrfachzuordnungen und fünf Konflikte mit `LU-E2`.
+Der [Physikkatalog am Ausgangsstand](https://github.com/enpasos/skillpilot/blob/245d888b522edd931b983db93230519e175687d8/curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json) enthielt neben 498 Inhaltszielen 242 Aufgaben, 15 Orientierungen, sechs Kartendecks und 132 Cluster. Die frühere Auswertung nennt 50 direkte Kinder der Wurzel, 15 Mehrfachzuordnungen und fünf Konflikte mit `LU-E2`.
 
 - **Lernkarte.** Für `de-de-gym-sekii-physics-gk` meldet die frühere Auswertung 219 automatisch erzeugte Abschnitte neben 47 regulären Knoten. Ein Beispiel ist eine Überschrift zum Fotoeffekt über der Kinematik. Vor dem Ersetzen solcher Abschnitte den tatsächlichen Lernplatz der Vorbereitungen mit der Kurssicht und dem [nationalen Atlas](https://github.com/enpasos/skillpilot/blob/245d888b522edd931b983db93230519e175687d8/app/scripts/config/goal-books/navigation/de-gym-physics-national-atlas.view.json) vergleichen.
 - **Vorwissen.** Die Arbeitsfassung nennt 70 von 375 Oberstufenzielen ohne erkennbaren Pfad zu früheren Stufen, darunter Impuls (`53afbda1`) und Bändermodell (`658cf33d`). Wo ein Pfad fehlt, prüfen wir zuerst die benötigte Handlung. Umgekehrt ist zu klären, warum etwa ein früher Versuch zur Beschleunigung (`677a192d`) schon das Methodenziel `13b338eb` verlangt.
@@ -145,7 +147,7 @@ Die Tabellen geben für beide Fächer eine mögliche Folge von je 14 Modulen an.
 
 Die Spalte „Vorlauf“ in A und B nennt die beabsichtigte Folge. 55 Verweise in Physik und 50 in Mathematik führen über Modulgrenzen. Für solche Paare prüfen wir die Reihenfolge der beiden Geschwister am kleinsten gemeinsamen Vorfahren. Ist die Folge dort bereits abgedeckt, entfällt ein weiterer Eintrag. Der [Aufbau der Lernkarte](https://github.com/enpasos/skillpilot/blob/245d888b522edd931b983db93230519e175687d8/app/src/utils/boardOrder.ts) ist davon getrennt zu prüfen.
 
-### 2.1 Physik · 85 Einheiten mit 498 Inhaltszielen
+### 2.1 Physik · 85 Einheiten mit 500 Inhaltszielen
 
 | Modul | Stufe | Titel des Kursmoduls (Makro-Navigation für Lernende) | Einh. | Ziele | Geplantes `after` | Enthaltene Katalog-Einheiten |
 | --- | --- | --- | ---: | ---: | --- | --- |
@@ -153,7 +155,7 @@ Die Spalte „Vorlauf“ in A und B nennt die beabsichtigte Folge. 55 Verweise i
 | `PM02` | `Grundstufe` | **Temperatur, Teilchenmodell, Wärme und Phasenübergänge** | 2 | 10 | `PM01` | `S2.01`, `S2.02` |
 | `PM03` | `Grundstufe` | **Stromkreise, Widerstand, elektrische Leistung, Dioden und Magnete** | 6 | 29 | `PM01` | `S3.01`, `S3.02`, `S3.03`, `S3.04`, `S3.05`, `S3.06` |
 | `PM04` | `Grundstufe` | **Strahlenoptik, Linsen, Farben, Schall und Radioaktivität** | 5 | 37 | `PM02`, `PM03` | `S4.01`, `S4.02`, `S4.03`, `S4.04`, `S5.01` |
-| `PM05` | `Aufbaustufe` | **Messunsicherheit, digitale Sensorik, Kinematik und Newtonsche Dynamik** | 7 | 39 | `PM01` | `M0.03`, `M0.04`, `S1.06`, `S1.07`, `S1.08`, `S1.09`, `S1.10` |
+| `PM05` | `Aufbaustufe` | **Messunsicherheit, digitale Sensorik, Kinematik und Newtonsche Dynamik** | 7 | 41 | `PM01` | `M0.03`, `M0.04`, `S1.06`, `S1.07`, `S1.08`, `S1.09`, `S1.10` |
 | `PM06` | `Aufbaustufe` | **Arbeit, Energieerhaltung, Δt-Simulation, Impuls, Rotation und Gravitation** | 9 | 50 | `PM05` | `S1.11`, `S1.12`, `S1.13`, `S1.14`, `S1.15`, `S1.16`, `S1.17`, `S1.18`, `S1.19` |
 | `PM07` | `Aufbaustufe` | **Hauptsätze der Thermodynamik, Entropie, Mikrozustände und Wärmekraftmaschinen** | 6 | 33 | `PM02`, `PM03`, `PM06` | `S2.03`, `S2.04`, `S2.05`, `S2.06`, `S2.07`, `S2.08` |
 | `PM08` | `Aufbaustufe` | **Elektrisches und magnetisches Feld, Kondensator und Teilchenbahnen** | 6 | 38 | `PM03`, `PM06` | `S3.07`, `S3.08`, `S3.09`, `S3.10`, `S3.11`, `S3.12` |
@@ -210,11 +212,11 @@ Bei einem positiven Bestand $y$ mit $y'=ky$ und $y(0)=y_0>0$ führt die Trennung
 
 ## 3. Umsetzung in sechs Phasen
 
-**So wählen wir die nächste Arbeit.** Vorrang hat die Lücke, die eine selbstständige Leistung verhindert oder mehrere Lernwege gleichzeitig aufhält. Seit dem 14. Dezember 2026 hat der Product Owner den Start der Folgesprints bis auf Weiteres freigegeben. Sobald alle aktiven Ziele auf `main` belegt sind, wählt Codex bis zu fünf messbare Ergebnisse für den nächsten Sprint und beginnt sofort. Der vorgesehene Endtermin bleibt bestehen. Für jeden Sprint erklären wir in einem Satz, was Lernende danach besser können. Ein zweiter Satz nennt bei Bedarf den Anlass zum Umsteuern.
+**So wählen wir die nächste Arbeit.** Sobald der laufende Sprint auf `main` abgeschlossen ist, beginnt der nächste. Jedes Ziel dient dem aktuellen Weg. Einzelfälle kommen in die [Merkliste](merkliste.md) und werden am gemeinsamen Baustein gelöst. Die Fälle A–C aus Phase 0 bleiben Gegenproben. Sie sind von den fachübergreifenden Wegen A und B der Fassung 3 zu unterscheiden.
 
-**Was bringt uns schneller voran?** Wir können alle Einstiege eines Halbjahrs gemeinsam entwickeln oder erst eine Einheit abschließen und ihren Aufbau auf die nächste übertragen. Bei vergleichbarem Umfang und Anspruch zählt, wie viele Einheiten pro Woche die [vier fachlichen und praktischen Prüfungen](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) bestehen und wo wir nacharbeiten müssen. Fehlen vergleichbare Fälle, bleibt offen, welches Vorgehen schneller ist.
+**Was bringt uns schneller voran?** Wir messen den Aufwand für einen fachlich abgenommenen Baustein und für seine Übernahme in weitere Angebote. Zusätzliche Kursbelege allein zeigen noch keinen vollständigen Weg.
 
-**Wer prüft was?** Die fachliche Prüfung stellt eine typische falsche Erklärung einer tragfähigen Lösung gegenüber. Automatisierte Coach-Tests prüfen den Weg im tatsächlichen Angebot mit und ohne AutoPilot, einschließlich Pause, Wiedereinstieg, Prüfung, Rückmeldung und Fortsetzung. Bei identischen Inhalten, Anforderungen und Lernwegen können mehrere Kurse denselben Nachweis nutzen. Nach einer Änderung prüfen wir die betroffenen Wege erneut. Für einen neuen oder strittigen Fall kann der Product Owner selbst einen kurzen Durchlauf übernehmen. Seine Beobachtung ergänzen wir beim Beispiel. Die Umsetzung anderer Einheiten wartet darauf nicht. Fehlt ein Nachweis, bleibt genau dieser Punkt offen.
+**Wer prüft was?** Ein unabhängiger Prüfer geht den ganzen Weg und löst die Bogenaufgabe allein mit dem Gelernten. Wir prüfen den vollständigen Ablauf im Coach-Chat mit und ohne AutoPilot. Der Product Owner organisiert die Erprobung mit einer erwachsenen Person. Bis dahin bleibt diese Erprobung ausdrücklich offen und die Arbeit geht weiter.
 
 **Was dafür genügt.** Der [Rückblick im Dashboard](http://127.0.0.1:8770/#review) zieht Ergebnisse und Änderungen des Umfangs aus `main`. Für die Entscheidung genügt ein prüfbares Beispiel mit dem bisherigen Hindernis, der Änderung und dem noch offenen Punkt. Vorhandene Aufgaben, Kursansichten und Chatverläufe liefern die Belege. Ein besserer Zähler für Bilder oder Einstiege allein belegt weder eine vollständige Einheit noch eine Lernwirkung.
 
@@ -260,7 +262,7 @@ Vor jeder Übertragung gleichen wir die geplante Lieferfolge mit den fachlichen 
 
 ## Anhang A · 85 vorgeschlagene Physikeinheiten
 
-Alle 498 Inhaltsziele stehen jeweils einmal in der letzten Spalte. Die Kurz-ID bezeichnet die ersten acht Zeichen der Katalog-ID. „Vorlauf“ ist die didaktische Absicht aus [Abschnitt 2](#module).
+Alle 500 Inhaltsziele stehen jeweils einmal in der letzten Spalte. Die Kurz-ID bezeichnet die ersten acht Zeichen der Katalog-ID. „Vorlauf“ ist die didaktische Absicht aus [Abschnitt 2](#module).
 
 | Einheit | Modul / Strang | Titel der Lerneinheit (`revisits` & `inSituTools`) | Ziele | Vorlauf | Schnittstelle (`Eingang → Ausgang`) | Zugeordnete Bestands-Ziel-IDs (8-stellig) |
 | --- | --- | --- | ---: | --- | --- | --- |
@@ -274,7 +276,7 @@ Alle 498 Inhaltsziele stehen jeweils einmal in der letzten Spalte. Die Kurz-ID b
 | `S1.03` | `PM01` / `S1` | **Kräfte, Verformung und Kräftegleichgewicht** — *`inSituTools` (`D5`):* Kraftpfeile maßstäblich zeichnen, verschieben und grafisch zum Kräfteparallelogramm ergänzen | 8 | `S1.01`, `S1.02` | Masse m, Bewegungsänderung, Pfeildarstellung → Kraftbegriff, Trägheit qualitativ, Hooke, Masse vs. Gewichtskraft F_G, Kontakt-/Reibungskraft, Kräftebilanz 1D & zeichnerische Zerlegung 2D | `5ea765ac`, `45bbdf6b`, `9c328f68`, `581c0766`, `67ffd0f0`, `6ba20688`, `41d35667`, `77b44d13` |
 | `S1.04` | `PM01` / `S1` | **Druck, Auftrieb und Strömung** | 4 | `S1.03` | Dichte ρ, Kraft F & Gewichtskraft F_G, Fläche A → Druck p = F/A, Schweredruck, Archimedischer Auftrieb, dynamischer Auftrieb & Strömungsmodelle (LK) | `5308de76`, `e11b2ee9`, `24b4686a`, `333ca92b` |
 | `S1.05` | `PM01` / `S1` | **Arbeit, mechanische Energieformen, Leistung und Wirkungsgrad** | 5 | `S1.03` | Kraft F, Weg s, Prozentrechnung → Arbeit & einfache Maschinen, Höhen-/Bewegungs-/Spannenergie qualitativ, Energieketten, Leistung P = ΔE/Δt, Wirkungsgrad η | `327302e3`, `722857cf`, `30a936ec`, `b92827a7`, `f7f2c254` |
-| `S1.06` | `PM05` / `S1` | **Geradlinige Kinematik: t-s- und t-v-Diagramme** — *Rückblick auf* S1.02 (Vom qualitativen Weg-Zeit-Bild zur Änderungsrate und t-v-Fläche); *`inSituTools` (`D5`):* Rechtecks- und Dreiecksflächen im t-v-Diagramm geometrisch als Ortsänderung Δs deuten | 4 | `M0.03`, `S1.02` | Weg-Zeit-Diagramm, Änderungsraten Δs/Δt, lineare Funktionen & Steigung → Gleichförmige Bewegung s(t)=v·t, Durchschnitts- vs. Momentangeschwindigkeit, t-v-Diagramm & Ortsänderung als Fläche | `ce431132`, `971beafa`, `bf8517a9`, `1e459a1b` |
+| `S1.06` | `PM05` / `S1` | **Geradlinige Kinematik: t-s- und t-v-Diagramme** — *Rückblick auf* S1.02 (Vom qualitativen Weg-Zeit-Bild zur Änderungsrate und t-v-Fläche); *`inSituTools` (`D5`):* Rechtecks- und Dreiecksflächen im t-v-Diagramm geometrisch als Ortsänderung Δs deuten | 6 | `M0.03`, `S1.02` | Weg-Zeit-Diagramm, Änderungsraten Δs/Δt, lineare Funktionen & Steigung → Gleichförmige Bewegung s(t)=v·t, Durchschnitts- vs. Momentangeschwindigkeit, t-v-Diagramm & Ortsänderung als Fläche. Erweiterungen für Vorhersagen und Grenzgeraden. | `ce431132`, `971beafa`, `bf8517a9`, `1e459a1b`, `ec183d9d`, `fb45c7a0` |
 | `S1.07` | `PM05` / `S1` | **Gleichmäßig beschleunigte Bewegung und freier Fall** | 8 | `M0.04`, `S1.06` | t-s- und t-v-Diagramm, Momentangeschwindigkeit, Messunsicherheiten & digitale Video-/Sensorerfassung → Beschleunigung a, Gesetze s=½at² & v=at, Freier Fall (Vakuum vs. Luft), Videoanalyse, Modellgrenzen & Bremswege | `e0004439`, `e4b38061`, `262f807a`, `09029573`, `d67502e3`, `d9a6ea85`, `d6dc0e02`, `4a2bf015` |
 | `S1.08` | `PM05` / `S1` | **Bezugssysteme und Würfe in zwei Dimensionen** | 4 | `S1.07` | Gleichförmige & gleichmäßig beschleunigte Bewegung, Vektoraddition → Bezugssystemwechsel & Geschwindigkeitsüberlagerung, Unabhängigkeitsprinzip, waagerechter & schiefer Wurf | `68c90ba6`, `89a8cf15`, `0fee53f2`, `fbecbd60` |
 | `S1.09` | `PM05` / `S1` | **Newtons Axiome und Inertialsysteme** — *Rückblick auf* S1.03 (Vom statischen Kräftegleichgewicht zu F_res = m·a und Inertialsystemen) | 8 | `S1.03`, `S1.07` | Kräftebilanz, Beschleunigung a, Bezugssysteme → Inertialsystem, Trägheitsprinzip (Newton 1), Grundgleichung F_res = m·a (Newton 2), Wechselwirkungsprinzip (Newton 3), Reibungsgesetze | `00245a43`, `31a2ef52`, `32b896b9`, `a94cfe1c`, `5f289cdc`, `ad984bb6`, `a0aaedcb`, `5fd45dbc` |
@@ -614,6 +616,7 @@ Die Zuordnungen in den Tabellen A und B liefern den vollständigen Zielbestand d
 
 - **`S1.02`.** Nach `M0.02` lesen Lernende Achsenwerte ab und bilden $\Delta s/\Delta t$. Für `ae67bcf1`, `d61ea362` und `677a192d` prüfen wir `fbaeed34` und `7c2a3450`. Welchen Schritt aus `13b338eb` braucht der frühe Versuch? `677a192d` nennt im Katalog Bayern. Den Lernplatz und die Rolle auch in Hessen und Berlin anhand der jeweiligen Sicht klären.
 - **`S1.06`.** Mit `M0.03` und `S1.02` als Vorlauf sollen Lernende im Geschwindigkeitsdiagramm Rechtecks- und Dreiecksflächen deuten. Nach einem Richtungswechsel zählen sie für die Ortsänderung mit Vorzeichen und für die Strecke mit ihren Beträgen. Für `ce431132`, `971beafa`, `bf8517a9` und `1e459a1b` die Aufgaben `ee7d5f3d` und `cd182a3c` prüfen. `ee7d5f3d` ist zugleich Teil A des [hessischen E.1-Piloten](hessen-physik-e1-vorschau.md). Seine Anforderungen an Messgrenzen und Abweichungen sowie sein heutiger Platz beim freien Fall sind zu berücksichtigen. Die allgemeine Integralrechnung aus `MA2.18` bleibt ein eigener Lernschritt.
+- **Erweiterungen von `S1.06`.** In Bremen, Niedersachsen und Nordrhein-Westfalen sagen Lernende Ort oder Ankunftszeit voraus und beurteilen die Abweichung (`ec183d9d`, Aufgabe `13f07a51`). In Bremen grenzen sie zudem mit Grenzgeraden die möglichen Geschwindigkeiten ein (`fb45c7a0`, Aufgabe `7837d03e`). Beide Erweiterungen haben eigene Lernkarten.
 
 **Elektrizität von `S3.01` über `S3.07` zu `S3.13`**
 

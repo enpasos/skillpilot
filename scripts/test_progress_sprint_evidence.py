@@ -35,6 +35,46 @@ class SprintEvidenceTest(TestCase):
                 exercises["contains"] = [i for i in exercises["contains"] if i != task]
                 self.assertEqual(matches_review(), [False, False])
 
+    def test_measurement_routes_bind_their_own_tasks_cards_and_chat(self):
+        root = Path(__file__).resolve().parents[1]
+        folder = f"{UNITS}/math-physics-learning-flow-20261215-measurement-uncertainty-v1"
+        for land in ("ni", "nw", "hb"):
+            route = "upper_" + land
+            _, _, subject, core, _, profiles = next(row for row in ROUTES if row[1] == route)
+            self.assertEqual(core, "092df3f3-a556-547b-a9cc-3c50e9bbedc2")
+            receipt = json.loads((root / UNITS / "applications" / (route + ".actual.json")).read_bytes())
+            names = ["prediction", "limits"] if land == "hb" else ["prediction"]
+            exercises = ["motion-tangent.json", *("motion-" + name + ".json" for name in names)]
+            self.assertEqual(receipt["goalExercises"], ["DE/Gymnasium/materials/physics/" + f for f in exercises])
+            for name in ("prediction", "limits"):
+                required = name in names
+                for path in (f"{GYM}/assessments/physik/motion-uncertainty-20261215-v1/{name}.md",
+                             f"{GYM}/materials/physics/motion-{name}.json",
+                             *(f"{GYM}/memory-decks/de_gymnasium_physics_flashcards_motion_{name}.{lang}.json"
+                               for lang in ("de", "en"))):
+                    self.assertEqual(path in receipt["files"], required, (route, path))
+            expected = {"ec183d9d", "13f07a51", "c1812ded", "b615830a", "f6b1d812"}
+            limits = {"fb45c7a0", "7837d03e", "3bf7cf08"}
+            present = {key[:8] for key in receipt["goals"]}
+            self.assertEqual(present & (expected | limits), expected | (limits if land == "hb" else set()))
+            self.assertNotIn("235a6d5f", present)  # A preparation has no own assessment.
+
+            def results(stale=None):
+                def read(path):
+                    data = (root / path).read_bytes()
+                    return data + b"\n" if path == stale else data
+                return [ok for _, ok, _ in application_cases(read, subject, core, route=route, profiles=profiles)]
+
+            with self.subTest(route=route):
+                self.assertEqual(results(), [True] * 3)
+                for trace in ("hb", "ni-nw"):
+                    self.assertEqual(results(f"{folder}/chat-{trace}.json"), [(trace == "hb") != (land == "hb")] * 3)
+                self.assertEqual(results(f"{folder}/review-{land}.json"), [False] * 3)
+                self.assertEqual(results(f"{GYM}/memory-decks/de_gymnasium_physics_flashcards_motion_limits.en.json"),
+                                 [land != "hb"] * 3)
+                self.assertEqual(results(f"{GYM}/composition-views/physik/de-{land}-sekii-gk.view.json"),
+                                 [False, True, False])
+
     def test_routes_need_a_separate_review_of_the_actual_course_profiles(self):
         for _, name, subject, task_id, _, profiles in ROUTES:
             with self.subTest(route=name):

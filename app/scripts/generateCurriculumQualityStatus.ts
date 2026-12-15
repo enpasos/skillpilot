@@ -1279,6 +1279,11 @@ export const routeProfileDefinitions: RouteProfile[] = [
     label: 'Sekundarstufe II',
     motivationAnchorGoalIds: [CANONICAL_GYM_PHYSICS_MOTIVATION_GOAL_ID],
     terminalAutonomyClusterIds: CANONICAL_GYM_PHYSICS_SEK2_PRACTICE_CLUSTER_IDS,
+    // Each S1.06 extension ends in its own assessment. Neither the lesson nor the deck is an endpoint.
+    terminalAutonomyGoalIds: [
+      '13f07a51-71a4-5d5e-aa41-f50efa800590',
+      '7837d03e-8ab8-5b59-bb0b-db4eb3f83e91',
+    ],
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymPhysicsSek2Goal(goal)
       && !isMemoryGoal(goal)

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+  "exercises": [
+    {
+      "goalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+      "de": {
+        "title": "Wie steil darf die Gerade sein?",
+        "prompt": "Die Uhr liefert genaue Zeitmarken. Jeder abgelesene Ort kann um höchstens 1 cm vom wirklichen Ort abweichen. Zeichne bei jeder Zeit einen senkrechten Strich vom kleinsten bis zum größten möglichen Ort. Im Chat genügen die Zahlenbereiche. Eine gleichförmige Fahrt passt, wenn eine Gerade alle Striche trifft. Berühren zählt.\n\nBei 0, 2 und 4 s liest du zum Beispiel 2, 8 und 14 cm ab. Von 3 bis 13 cm in 4 s ergibt sich die flachste mögliche Gerade. Von 1 bis 15 cm ergibt sich die steilste. Beide gehen durch 8 cm bei 2 s. Eine andere mittlere Ablesung könnte eine der Geraden ausschließen. Solange beide passen, passt auch die Gerade genau in der Mitte. An jeder Zeit liegt ihr Ort zwischen zwei schon zulässigen Orten.\n\nPrüfe eine neue Fahrt. Bei 0, 2, 3 und 4 s liest du 4, 6, 9 und 11 cm ab. Schätze die kleinste und größte mögliche Steigung. Zeige, dass jede Grenzgerade alle vier Bereiche trifft. Passt eine gleichförmige Fahrt mit 1,75 cm/s in positiver Richtung? Und mit 2,2 cm/s? Begründe, warum jede Geschwindigkeit zwischen den Grenzen möglich ist.",
+        "hint": "Du darfst die Gerade verschieben und drehen. Wie weit muss der Wagen zwischen 2 s und 4 s mindestens fahren? Wie weit kann er von 0 bis 2 s höchstens kommen? Prüfe die entstehenden Geraden an den übrigen Zeitmarken. Wo läge die Gerade, wenn du an jeder Zeit ein Viertel des Weges von der ersten zur zweiten Gerade gehst?",
+        "solution": "Die Bereiche sind 3 bis 5, 5 bis 7, 8 bis 10 und 10 bis 12 cm. In den letzten 2 s muss der Wagen mindestens von 7 auf 10 cm kommen. Das verlangt mindestens 1,5 cm/s. Diese Gerade trifft die vier Bereiche bei 4, 7, 8,5 und 10 cm.\n\nIn den ersten 2 s kann er höchstens von 3 auf 7 cm kommen. Das erlaubt höchstens 2 cm/s. Die zweite Gerade trifft die Bereiche bei 3, 7, 9 und 11 cm.\n\nDie Mittelpunkte liegen bei 3,5 cm, 7 cm, 8,75 cm und 10,5 cm. Sie bilden eine Gerade mit der Steigung 1,75 cm/s. Nimmst du statt der Hälfte an jeder Zeit ein Viertel des Abstands von der ersten zur zweiten Geraden, mischen sich auch die Ortsänderungen im selben Verhältnis. Die Steigung beträgt dann 1,5 cm/s plus ein Viertel von 0,5 cm/s, also 1,625 cm/s. Das geht mit jedem festen Anteil. Jeder Ort bleibt im jeweiligen Messbereich. So erreichst du jede Geschwindigkeit von 1,5 bis 2 cm/s. Für 2,2 cm/s bräuchte der Wagen in den ersten 2 s bereits 4,4 cm. Das ist ausgeschlossen.",
+        "evidenceCriteria": [
+          "Beide Grenzgeraden treffen alle vier Ortsbereiche. Die entscheidenden Kontakte oder die Grenzen der Ortsänderungen begründen die kleinste und größte Steigung.",
+          "Das Urteil prüft beide Geschwindigkeiten. Eine Konstruktion oder Rechnung begründet, warum bei gleichförmiger Fahrt der ganze Geschwindigkeitsbereich einschließlich aller Zwischenwerte möglich ist."
+        ]
+      },
+      "en": {
+        "title": "How steep can the line be?",
+        "prompt": "The times are exact. Each position reading is at most 1 cm from the true position. At each time, draw a vertical bar from the smallest to the largest possible position. In chat, you can give the ranges as numbers. Constant velocity is consistent with the readings if a straight line meets every bar. Touching an endpoint counts.\n\nFor example, at 0, 2 and 4 s you read 2, 8 and 14 cm. Going from 3 to 13 cm in 4 s gives the shallowest possible line. Going from 1 to 15 cm gives the steepest. Both pass through 8 cm at 2 s. A different middle reading could rule out a line. As long as both lines fit, the line halfway between them fits too. At each time its position lies between two positions already within the bar.\n\nCheck another run. At 0, 2, 3 and 4 s you read 4, 6, 9 and 11 cm. Estimate the smallest and largest possible slopes. Show that each limiting line meets all four bars. Could the cart have travelled at a constant 1.75 cm/s in the positive direction? What about 2.2 cm/s? Explain why every velocity between the limits is possible.",
+        "hint": "You can shift and rotate the line. How far must the cart travel between 2 s and 4 s? How far can it get from 0 to 2 s at most? Check both lines at the remaining times. Where would the line be if you went a quarter of the way from the first line to the second at each time?",
+        "solution": "The four ranges are 3 to 5, 5 to 7, 8 to 10 and 10 to 12 cm. In the last 2 s the cart must go from at most 7 to at least 10 cm. That takes at least 1.5 cm/s. This line meets the bars at 4, 7, 8.5 and 10 cm.\n\nIn the first 2 s it can go from as little as 3 to at most 7 cm. That allows at most 2 cm/s. This line meets the bars at 3, 7, 9 and 11 cm.\n\nThe midpoints are at 3.5, 7, 8.75 and 10.5 cm. They form a line of slope 1.75 cm/s. Any other fixed fraction works too. For example, going a quarter of the way from the first line to the second at each time gives another straight line. Its slope is a quarter of the way from 1.5 to 2 cm/s, or 1.625 cm/s. Using the same fraction at every time combines the displacements and hence the slopes in the same proportion. Every position stays in its own range. This covers all velocities from 1.5 to 2 cm/s. At 2.2 cm/s the cart would need to travel 4.4 cm in the first 2 s alone. That is impossible.",
+        "evidenceCriteria": [
+          "Both limiting lines meet all four bars. The contact points or bounds on displacement justify the two extreme slopes.",
+          "The learner checks both speeds and uses a construction or calculation to explain why the full range of constant velocities, including every intermediate value, is possible."
+        ]
+      }
+    }
+  ]
+}

@@ -9,10 +9,15 @@ const FINAL_CHILD_IDS = [
   '3a4b2f86-5c59-5429-8fb4-75d9b2589cb5',
   '946ecf7b-0fcf-5776-9fb6-d397423c2f12',
 ] as const
+const REQUIRED_ATLAS_TARGETS = [
+  ...FINAL_CHILD_IDS,
+  'ec183d9d-9d14-534c-a106-b788f3c8844a',
+  'fb45c7a0-61e2-553b-aeac-5c815b1870b7',
+] as const
 
 export function assertFinalPhysicsAtlasPublishedTargets(ids: ReadonlySet<string>): void {
-  for (const id of FINAL_CHILD_IDS) {
-    if (!ids.has(id)) throw new Error(`Physics atlas stale published model omits approved final child ${id}; rebuild the model before preparing navigation`)
+  for (const id of REQUIRED_ATLAS_TARGETS) {
+    if (!ids.has(id)) throw new Error(`Physics atlas stale published model omits required target ${id}; rebuild the model before preparing navigation`)
   }
 }
 
@@ -26,7 +31,7 @@ export function assertFinalPhysicsAtlasDraftTargets(nodes: readonly Node[]): voi
     walk(node.children ?? [])
   })
   walk(nodes)
-  for (const id of FINAL_CHILD_IDS) {
-    if (counts.get(id) !== 1) throw new Error(`Physics atlas must retain exactly one explicit target for approved final child ${id}`)
+  for (const id of REQUIRED_ATLAS_TARGETS) {
+    if (counts.get(id) !== 1) throw new Error(`Physics atlas must retain exactly one explicit target for required target ${id}`)
   }
 }

@@ -30,6 +30,10 @@ const MATH_DECK_FILES = [
 const PHYSICS_DECK_FILES = [
   'de_gymnasium_physics_flashcards_mechanics_ephase.de.json',
   'de_gymnasium_physics_flashcards_mechanics_ephase.en.json',
+  'de_gymnasium_physics_flashcards_motion_prediction.de.json',
+  'de_gymnasium_physics_flashcards_motion_prediction.en.json',
+  'de_gymnasium_physics_flashcards_motion_limits.de.json',
+  'de_gymnasium_physics_flashcards_motion_limits.en.json',
   'de_gymnasium_physics_flashcards_fields_q1.de.json',
   'de_gymnasium_physics_flashcards_waves_q2.de.json',
   'de_gymnasium_physics_flashcards_quantum_q3.de.json',
