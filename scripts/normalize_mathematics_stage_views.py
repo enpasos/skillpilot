@@ -3160,9 +3160,12 @@ class Normalizer:
     def place_motion_math(self, view):
         """Use the existing goals at first use, keeping the later source labels and their section IDs."""
         state, stage = view['scope'].get('jurisdiction'), view['scope']['stage']
-        learning_year = {'DE-BB': 'j7', 'DE-ST': 'j5-6', 'DE-HB': 'j7', 'DE-NI': 'j7', 'DE-NW': 'j7-8'}
+        # A regular Maths target takes precedence over a Physics preparation.
+        # The Sek I excerpts inherit the placement from the full Grundkurs.
+        early_axes = {'DE-NI': 'j5', 'DE-NW': 'j5-6', 'DE-SN': 'j5'}
+        learning_year = {'DE-BB': 'j7', 'DE-ST': 'j5-6', 'DE-HB': 'j7', **early_axes}
         upper = stage == 'SekII' and state in learning_year
-        if not upper and (state, stage) != ('DE-ST', 'CrossStage'):
+        if not upper and not (stage == 'CrossStage' and (state in early_axes or state == 'DE-ST')):
             return
         roots = view['rootNodes']
         axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
@@ -3184,16 +3187,35 @@ class Normalizer:
                 elif node.get('projectionRole', 'target') == 'target':
                     places[node['goalId']].append((nodes, node))
 
-        if upper:
-            before = self.atomic_roles(roots)
+        before = self.atomic_roles(roots)
         visit(roots)
 
         def move(goal, target, at):
-            (current, ref), = places[goal]
+            if len(places[goal]) != 1:
+                raise ValueError(f"{view['viewId']}: expected one target for {goal}, found {len(places[goal])}")
+            current, ref = places[goal][0]
             current.remove(ref)
             target.insert(at, ref)
             if not current:
                 raise ValueError(f"{view['viewId']}: emptied the previous section of {goal}")
+
+        if state in early_axes:
+            # Use the existing geometry section. In NW Sek II the point-plotting
+            # preparation has a separate section in the same year. The diagram
+            # assessment retains its source place and follows its goal in the learner tree.
+            prefix = ('math-acquisition-seki-' + early_axes[state] + '-required-foundations-content-'
+                      if upper else 'math-layout-seki-' + early_axes[state] + '-topic-')
+            move(axes, sections[prefix + 'ca834a7d-5a66-4876-b24c-143b1464d937'], 0)
+            # Saxony, Mathematics 8 LB 3: connect functions to the position law.
+            # Physics needs substitution in year 9. The upper-only course first uses it in 11.
+            if state == 'DE-SN' and not upper:
+                linear = sections['math-source-4fb3444d-1299-4ac2-bf3d-6ef238427f6a-seki-j8']
+                for index, goal in enumerate((MATH_ORIENTATION, functions, values)):
+                    move(goal, linear, index)
+            if self.atomic_roles(roots) != before:
+                raise ValueError(f"{view['viewId']}: moving motion prerequisites changed a course role")
+            self.declare_orders(view)
+            return
 
         if upper:
             # Preserve the Sek II target and match the actual learning year of

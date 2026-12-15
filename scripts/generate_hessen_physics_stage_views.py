@@ -538,7 +538,13 @@ SPECTRUM_FOUNDATIONS = "physics-acquisition-ea2d5085-4ec1-5e33-87e0-15edcad635bf
 
 
 def upper_motion(view):
-    return view["scope"]["stage"] == "SekII" and view["scope"].get("jurisdiction") in UPPER_PRACTICE
+    scope = view["scope"]
+    state = scope.get("jurisdiction")
+    # These four courses first teach the cart in the upper stage, even when
+    # earlier years are visible. Saxony-Anhalt already has it in year 9.
+    if scope["stage"] == "CrossStage":
+        return state in {"DE-BB", "DE-HB", "DE-NI", "DE-NW"}
+    return scope["stage"] == "SekII" and state in UPPER_PRACTICE
 
 
 def upper_practice(view):

@@ -7,7 +7,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from progress_sprint_evidence import (CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, TANGENT, UNITS,
-                                      application_cases, exam_digest, motion_checks, review_digest)
+                                      application_cases, exam_digest, motion_checks, review_digest, route_checks)
 
 
 class SprintEvidenceTest(TestCase):
@@ -115,6 +115,39 @@ class SprintEvidenceTest(TestCase):
                                  [land != "hb"] * 3)
                 self.assertEqual(results(f"{GYM}/composition-views/physik/de-{land}-sekii-gk.view.json"),
                                  [False, True, False])
+                for course in ("gk", "lk"):
+                    self.assertEqual(results(f"{GYM}/composition-views/mathematik/de-{land}-sekii-{course}.view.json"),
+                                     [False] * 3)
+
+    def test_combined_course_needs_both_stages_and_actual_joint_enrolment(self):
+        root = Path(__file__).resolve().parents[1]
+        status = json.loads((root / STATUS).read_bytes())
+        courses = [p for c in status["curricula"] for u in c.get("learningFlow", {}).get("units", [])
+                   if u["id"] == "S1.06" for p in u["projections"]]
+        joint, = [p for p in courses if any(k.endswith("|DE-HB|CrossStage|G8|GK+LK") for k in p.get("offeringIds", []))]
+
+        def results(stale=None):
+            def read(path):
+                data = (root / path).read_bytes()
+                return data + b" " if path == stale else data
+
+            def document(path):
+                return status if path == STATUS else json.loads(read(path))
+
+            return {kind: {label: ok for label, ok, _ in cases}
+                    for _, kind, _, cases in route_checks(read, document)}
+
+        valid = results()
+        self.assertEqual(valid["axes_first"], dict.fromkeys(["Niedersachsen", "Nordrhein-Westfalen", "Sachsen"], True))
+        self.assertEqual(valid["cart_both"], dict.fromkeys(
+            ["Brandenburg", "Bremen", "Niedersachsen", "Nordrhein-Westfalen"], True))
+        with patch.dict(joint, accepted=False):
+            self.assertEqual(results()["cart_both"], {**valid["cart_both"], "Bremen": False})
+        stale = results(f"{GYM}/composition-views/physik/de-bb-lk.view.json")
+        self.assertEqual(stale["cart_both"], {**valid["cart_both"], "Brandenburg": False})
+        self.assertEqual(stale["upper_bb"], valid["upper_bb"])
+        stale = results(f"{GYM}/composition-views/mathematik/de-sn-seki.view.json")
+        self.assertFalse(stale["axes_first"]["Sachsen"])
 
     def test_routes_need_a_separate_review_of_the_actual_course_profiles(self):
         for _, name, subject, task_id, _, profiles in ROUTES:

@@ -191,23 +191,23 @@ for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
     assert.deepEqual(JSON.parse(readFileSync(resolve(root, 'app/public' + path), 'utf8')), file)
   }
 
-  // Check each actual upper-stage course. A prerequisite alone must never expose an extra deck.
+  // The extensions follow the first upper-stage cart even when lower years are selected too.
   const offered: string[] = []
   for (const row of rows) {
     const { jurisdiction, stage, courseProfile } = row.scope
-    if (row.landscapeId !== physics || stage !== 'SekII' || !jurisdiction) continue
+    if (row.landscapeId !== physics) continue
     const group = classes[row.membershipClass]
     const targets = decodeGoalSetBits(pool, group.targetBits)
     const direct = decodeGoalSetBits(pool, group.seedTargetBits)
-    const expected = lands.includes(jurisdiction)
+    const expected = stage !== 'SekI' && lands.includes(jurisdiction ?? 'DE')
     assert.equal(direct.includes(origin), expected, row.key)
     assert.equal(direct.includes(deckGoal), expected, row.key)
     assert.equal(targets.includes(deckGoal), expected, row.key)
     assert(!decodeGoalSetBits(pool, group.prerequisiteOnlyBits).includes(deckGoal), row.key)
-    if (expected) offered.push(jurisdiction + '/' + courseProfile)
+    if (expected) offered.push(stage + '/' + jurisdiction + '/' + courseProfile)
   }
-  assert.deepEqual(offered.sort(), lands.flatMap(land =>
-    ['GK', 'LK', 'GK+LK'].map(course => land + '/' + course)).sort())
+  assert.deepEqual(offered.sort(), ['SekII', 'CrossStage'].flatMap(stage => lands.flatMap(land =>
+    ['GK', 'LK', 'GK+LK'].map(course => stage + '/' + land + '/' + course))).sort())
 }
 console.log(`Native inventory integrity passed: ${rows.length} configurations, ${Object.keys(classes).length} membership classes, `
   + `${checkedMembers} classified members, ${deckReferences} exact deck references.`)

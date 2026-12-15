@@ -22,13 +22,13 @@ Die Reihenfolge im Fachkatalog führt vom Wagenversuch über die jeweils angebot
 
 ## Wann werden die Achsen gebraucht?
 
-Die Klassenangaben bezeichnen die Wiederaufnahme von Achsen, Skalen und Einheiten (`80c232f1`) im bestehenden SkillPilot-Kurs. Einfache Diagramme stehen bereits früher im Lehrplan.
+Die Klassenangaben bezeichnen die Wiederaufnahme von Achsen, Skalen und Einheiten (`80c232f1`) im bestehenden SkillPilot-Kurs. Niedersachsen und Nordrhein-Westfalen brauchen sie bereits in 5/6 für den [ersten Diagrammvergleich](../../../../../../docs/dev/momentangeschwindigkeit.md#achsenlesen).
 
 - **Bremen, Klasse 7.** Der [Bildungsplan Mathematik](https://www.lis.bremen.de/sixcms/media.php/13/06-12-06_mathe_gy.pdf) nennt Tabellen und Diagramme bis Ende 6 und die Deutung linearer Parameter bis Ende 8 (S. 15, 19). Die [Einschränkung auf 5–9](https://www.lis.bremen.de/sixcms/media.php/13/Gy_Mathe_2006_inhalt_Einschr%C3%A4nkungen.pdf) lässt diese Standards bestehen.
-- **Niedersachsen, Klasse 7.** Im [Kerncurriculum Mathematik](https://cuvo.nibis.de/index.php?p=download&upload=63) stehen Säulendiagramme in 5/6 und lineare Zusammenhänge mit Steigung als Änderungsrate in 7/8 (S. 30–32, 34, 43, 51).
-- **Nordrhein-Westfalen, Klasse 7/8.** Der [Kernlehrplan Mathematik](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_m_klp_3401_2019_06_23_0.pdf) führt von Diagrammen und Maßstäben in der Erprobungsstufe zu Steigungsdreieck und Parametern mit Einheiten in der ersten Stufe (S. 25–30).
+- **Niedersachsen, Klasse 5.** Im [Kerncurriculum Mathematik](https://cuvo.nibis.de/index.php?p=download&upload=63) stehen Säulendiagramme in 5/6 und lineare Zusammenhänge mit Steigung als Änderungsrate in 7/8 (S. 30–32, 34, 43, 51).
+- **Nordrhein-Westfalen, Klasse 5/6.** Der [Kernlehrplan Mathematik](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_m_klp_3401_2019_06_23_0.pdf) führt von Diagrammen und Maßstäben in der Erprobungsstufe zu Steigungsdreieck und Parametern mit Einheiten in der ersten Stufe (S. 25–30).
 
-Bei gemeinsamer Fachwahl verdrängte das reguläre Mathematikziel im Diagrammabschnitt `5da9f264` der Qualifikationsphase die frühere Physikvorbereitung. Aus diesem Abschnitt rückt nur das Achsenlesen vor, weil Weg-Zeit-Diagramme (`ae67bcf1`) und Änderungen je Zeit (`13b338eb`) es brauchen. In der Einführungsphase führt der Weg vom Funktionsbegriff zu Funktionswerten (`c65ecabf`) und von dort zur Beschleunigung (`e4b38061`). In Niedersachsen und Nordrhein-Westfalen führt die Lernkarte über einen Zwischenabschnitt. Die direkte Voraussetzung bleibt erhalten, auch wenn der kürzere Pfeil dadurch entfällt.
+Bei gemeinsamer Fachwahl verdrängte das reguläre Mathematikziel im Diagrammabschnitt `5da9f264` der Qualifikationsphase die frühere Physikvorbereitung. Aus diesem Abschnitt rückt nur das Achsenlesen vor, weil Weg-Zeit-Diagramme (`ae67bcf1`) und Änderungen je Zeit (`13b338eb`) es brauchen. In der Einführungsphase führt der Weg vom Funktionsbegriff zu Funktionswerten (`c65ecabf`) und von dort zur Beschleunigung (`e4b38061`). Bei direktem Einstieg in die Oberstufe führt die Lernkarte in Niedersachsen und Nordrhein-Westfalen über einen Zwischenabschnitt. Die direkte Voraussetzung bleibt erhalten, auch wenn der kürzere Pfeil dadurch entfällt.
 
 ## Was belegt der Lehrplan unmittelbar?
 

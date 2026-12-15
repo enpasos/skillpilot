@@ -18,19 +18,21 @@ In der [Übung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gym
 
 ## Was heute belegt ist
 
-In den 34 einzelnen Ansichten für GK und LK liegt das Ziel `bf8517a9` vor der gleichmäßig beschleunigten Bewegung (`e4b38061`). Auch wer beide Kurse wählt, erhält den Vergleich und die gemeinsame Übung genau einmal. Das prüfen wir für alle 51 Oberstufenangebote einschließlich des Fachkurses ohne Landeswahl. Die 38 stufenübergreifenden Einzelkursansichten einschließlich beider hessischer Zeitmodelle hatten schon in [#522](https://github.com/enpasos/skillpilot/pull/522) einen Lernort für dieses Ziel.
+Sowohl beim direkten Einstieg in die Oberstufe als auch im Gesamtkurs liegt der Vergleich (`bf8517a9`) vor der gleichmäßig beschleunigten Bewegung (`e4b38061`). Das prüfen wir in 34 Oberstufenansichten und 38 stufenübergreifenden Ansichten. Die Lernenden finden die Übung in allen 51 Oberstufenangeboten und allen 57 Gesamtkursen jeweils einmal, einschließlich der gemeinsamen Wahl von GK und LK und des Fachkurses ohne Landeswahl.
 
 In sechs Ländern und im landesfreien Kurs gibt es die Tachoaufgabe `235a6d5f` zusätzlich als eigene Prüfung. In den übrigen zehn Ländern dient das Ziel bisher als Vorbereitung. In Bayern steht es bei direktem Einstieg in die Oberstufe in Klasse 11, in Berlin unter den Grundlagen der Qualifikationsphase. Die Übung ist freiwillig. Diese Rollen beschreiben den heutigen Katalog. Sie entscheiden weder über den gemeinsamen Kern noch belegen sie, was jemand gelernt hat.
 
-**Offen** ist vor allem, ob der Unterschied rechtzeitig und selbstständig angewendet wird. In Berlin und Brandenburg fehlen in den eigenständigen Sek-I-Ansichten das ausdrückliche Vergleichsziel und seine Übung. Die vorhandene Arbeit mit kurzen Videoabschnitten (`d61ea362`) bietet einen Einstieg. In der Oberstufe liegt der Vergleich derzeit erst als Vorbereitung. In Sachsen-Anhalt ersetzt das Arbeiten mit einer vorgegebenen Tangente keine eigene Messreihe.
+**Wo der Einstieg früher gelingen könnte.** Teil 3 der Videoaufgabe `fbaeed34` fragt, warum die aus zwei Bildern berechnete Geschwindigkeit den Wert in der Intervallmitte nur annähert. Das Ziel `d61ea362` und die Aufgabe sind in Bayern und im Kurs ohne Landeswahl in der Sekundarstufe I sichtbar. In den Dateien für Berlin und Brandenburg stehen beide zwar als Ziele, die Beschränkung auf Bayern im Fachkatalog blendet sie auf der Lernkarte jedoch aus. Für den frühen Einstieg dort genügt eine kurze Messfolge. Die gesamte Videoaufgabe mit zwei echten Aufnahmen wäre eine zusätzliche Anforderung.
+
+**Offen** bleibt, ob Lernende den Vergleich selbstständig auf eine neue Situation übertragen. In Sachsen-Anhalt ersetzt das Arbeiten mit einer vorgegebenen Tangente keine eigene Messreihe.
 
 ## Wie sich das Verständnis beim nächsten Schritt zeigt
 
-Die Bremsung im [Beschleunigungsprotokoll, Teil B](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/assessments/physik/k6-measurement-rate-20261115-v3/acceleration-log.md) liefert eine Gegenprobe. Der Wagen fährt zunächst mit 6 m/s und bremst gleichmäßig mit 2 m/s² bis zum Stillstand. Wieder legt er neun Meter in drei Sekunden zurück.
+Teil B des Beschleunigungsprotokolls (`a8dc0290`) eignet sich für eine Gegenprobe. Der Wagen fährt zunächst mit 6 m/s und bremst gleichmäßig mit 2 m/s² bis zum Stillstand. Wieder legt er neun Meter in drei Sekunden zurück.
 
-> Jemand behauptet, am Ende müsse der Tacho 3 m/s zeigen. Hat die Person richtig gerechnet? Was zeigt der Tacho dann tatsächlich? Begründe beides.
+> Was zeigt der Tacho eine Sekunde nach Bremsbeginn? Vergleiche mit dem Durchschnittstempo der gesamten Bremsung. Begründe beide Werte.
 
-Die Rechnung 9 m geteilt durch 3 s ergibt den Mittelwert. Am Ende steht der Wagen, also zeigt der Tacho 0 m/s. Eine Begründung aus dem Bewegungsverlauf zählt ebenso wie eine aus dem Diagramm. Die beiden Zahlen allein reichen nicht.
+Nach einer Sekunde ist das Tempo von 6 auf 4 m/s gesunken. Über die ganzen drei Sekunden sind es im Mittel 3 m/s. Das lässt sich mit dem Bremsweg oder der gleichmäßigen Abnahme im Diagramm begründen. Die beiden Zahlen allein reichen nicht. Wer nur den Stillstand am Ende erkennt, kann die Frage nach der ersten Sekunde noch nicht beantworten.
 
 **Vorschlag für `S1.07`.** In Berlin, Brandenburg, Bremen, Hamburg, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz und Thüringen ist das Protokoll `a8dc0290` in beiden Kursen vorgesehen. Es verlangt den ausdrücklichen Vergleich bisher nicht. Die Gegenprobe kann dort in die bestehende Anwendung eingehen. Sie darf beim Bestehen nicht umgehbar sein. In Bayern und Baden-Württemberg gehört auch die Beschleunigung zur Vorbereitung.
 
@@ -44,7 +46,7 @@ Die Kurswahl für Physik liefert 127 Kombinationen. Die Wagenfahrt wird in 51 Ob
 
 Diese 115 Auswahlen nutzen 111 verschiedene Projektionen. In Baden-Württemberg teilen sich G8 und G9 vier davon. Der Katalog und drei hessische Varianten ohne Wahl von G8 oder G9 bleiben zusätzliche Prüffälle. Sie zählen im Dashboard nicht als eigene Kursangebote. Eine fachliche Idee zählt einmal, wenn ein tatsächlich wählbares Angebot mit passender Aufgabe, Übung, Karte und vollständiger Prüfung des Lernwegs vorliegt.
 
-### Was sich für Lernende ändert
+### Was die gemeinsame Übung bei ihrer Einführung verändert hat
 
 Wer den Wagen an einer anderen Stelle im Kurs kennenlernt, findet jetzt die passende [Übung aus der gemeinsamen Einheit](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/materials/physics/motion-cart.json) beim jeweiligen Lernziel. Eine vor Ort angepasste Übung geht vor. So bleibt etwa beim frühen Einstieg die Messung mit Pause und Umkehr erhalten.
 
@@ -54,17 +56,31 @@ Wer den Wagen an einer anderen Stelle im Kurs kennenlernt, findet jetzt die pass
 | Die Messwerte auf Gleichförmigkeit prüfen | 45 | 69 | 114 |
 | Nach der Umkehr Strecke und Ortsänderung unterscheiden | 36 | 78 | 114 |
 
-Die Zahlen stammen aus dem Vergleich der Übungsauswahl auf der Lernkarte in beiden Sprachen. Im Saarland enthält die eigenständige Sekundarstufe I nur die Messung. Die übrigen Schritte folgen später. Für sieben Auswahlen sind alle drei Übungen Vorbereitung. Die Zuordnung verändert weder Lernstände noch Prüfungen. Der Durchgang im Coach-Chat bleibt ein eigener Nachweis.
+Die Zahlen beziehen sich auf [die Einführung der gemeinsamen Übung](https://github.com/enpasos/skillpilot/pull/525). Sie stammen aus dem Vergleich der Übungsauswahl auf der Lernkarte in beiden Sprachen. Im Saarland enthält die eigenständige Sekundarstufe I nur die Messung. Die übrigen Schritte folgen später. Für sieben Auswahlen sind alle drei Übungen Vorbereitung. Die Zuordnung verändert weder Lernstände noch Prüfungen. Der Durchgang im Coach-Chat bleibt ein eigener Nachweis.
+
+## Zwei Einstiege
+
+In Brandenburg, Bremen, Niedersachsen und Nordrhein-Westfalen führt die Wagenfahrt bei beiden Einstiegen durch denselben Abschnitt. Wer ab Klasse 5 lernt, findet ihn zum selben Zeitpunkt wie jemand, der erst in der Oberstufe einsteigt. In Brandenburg beginnt er bei den Grundlagen der Qualifikationsphase, in den drei anderen Ländern in der Einführungsphase.
+
+Der Wagen fährt in drei Sekunden von der Markierung 80 cm zur Markierung 20 cm zurück. Das Durchschnittstempo ist 20 cm/s. Die gerichtete mittlere Geschwindigkeit beträgt −20 cm/s, wenn die positive Achse zu den größeren Markierungen zeigt. Der Vergleich sagt noch nichts darüber aus, wie schnell der Wagen in einem bestimmten Augenblick war.
+
+Die [Messung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/materials/physics/motion-cart.json), die Prüfung der Gleichförmigkeit und die Fahrt mit Umkehr nutzen vier Karten und drei Aufgaben. Bremen, Niedersachsen und Nordrhein-Westfalen ergänzen die Vorhersage, Bremen zusätzlich die Grenzgeraden. Jeder Zusatz hat eine Aufgabe und eine Karte. Die Tachoübung folgt in allen vier Ländern als Vorbereitung auf die Beschleunigung.
+
+Je Land vergleichen wir beide Einstiege im GK, im LK und bei gemeinsamer Wahl. Die fachliche Prüfung gilt für den gemeinsamen Abschnitt. Für jede der sechs Auswahlen prüfen wir die tatsächlichen Lernorte und den automatisierten Ablauf im Coach mit und ohne AutoPilot. Die Tests setzen das Vorwissen außerhalb des Abschnitts voraus und simulieren Antworten und Bewertungen. Sie enden beim Einstieg in die Beschleunigung.
 
 ## Achsenlesen
 
-Wer auf der Lernkarte in Niedersachsen oder Nordrhein-Westfalen beide Fächer im Grundkurs von Klasse 5 bis zum Abitur wählt, braucht für das erste Weg-Zeit-Diagramm in 5/6 das Lesen der Achsen. In Mathematik steht es in Niedersachsen erst in 7 und in Nordrhein-Westfalen in 7/8. In Sachsen steht der Versuch in Klasse 6 und das Achsenlesen in Klasse 7. Das betrifft sowohl die reine Sekundarstufe I als auch alle vier Kombinationen aus Grund- und Leistungskurs. Die Karte kennzeichnet den Pfeil zwischen den Fächern als vorwärts gerichtet. Erst der Vergleich der Jahrgänge zeigt die Lücke.
+Wer in Niedersachsen oder Nordrhein-Westfalen beide Fächer wählt, braucht für das erste Weg-Zeit-Diagramm in 5/6 das Lesen der Achsen. In Sachsen gehört es zum Versuch in Klasse 6. Der Pfeil zwischen den Fächern zeigte zwar nach vorn, führte aber zum Mathematikstoff aus Klasse 7 oder 7/8. Die Lernenden lesen die Achsen deshalb jetzt schon am Koordinatensystem in Klasse 5 in Niedersachsen und Sachsen sowie in 5/6 in Nordrhein-Westfalen. Die Steigung kann später folgen.
 
 Das Lesen von Diagrammen passt bereits zu 5/6. In Niedersachsen zeigen das die [Mathematikvorgaben, S. 21 und 32](https://cuvo.nibis.de/index.php?p=download&upload=63#page=32). In Nordrhein-Westfalen lesen Lernende zum Beispiel schon in der Erprobungsstufe Temperaturdaten ab ([Physik, S. 23](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_ph_klp_3411_2019_06_23.pdf#page=23)). In Sachsen findet die [Geschwindigkeitsmessung in Klasse 6, Lernbereich 2, S. 9](https://www.schulportal.sachsen.de/lplandb/lehrplan/file/125/vo3eXMDs8Ua4hqbRxPxG#page=21) statt. Im [Mathematiklehrplan](https://www.schulportal.sachsen.de/lplandb/lehrplan/file/121/galmOUYkLcTVJh8Sk6g9#page=20) wird bereits in Klasse 5 mit dem Koordinatensystem gearbeitet.
 
 In Niedersachsen und NRW ist die erste Platzierung in der Stromlehre eine Entscheidung von SkillPilot. Die eigentliche Bewegungslehre folgt in [Niedersachsen, S. 36](https://cuvo.nibis.de/index.php?p=download&upload=18#page=36) in 7/8 und in [Nordrhein-Westfalen, S. 36–37](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_ph_klp_3411_2019_06_23.pdf#page=36) nach der Erprobungsstufe.
 
-Bei der Korrektur müssen wir auch den Ort der zugehörigen Aufgabe auf der Lernkarte prüfen. In [Sachsen-Anhalt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-st-motion-v1/README.md) steht diese Aufgabe in der Datei in 7/8, erscheint auf der Karte aber beim Achsenlesen in 5/6. Die Fahrt verlangt die Fähigkeit, eine Skala zu lesen. Für die Mathematikaufgabe genügt das Halbieren von Skalenabschnitten. Zwischen 200 und 300 Euro liegt die Mitte bei 250 Euro. Eine Rechnung mit Dezimalzahlen ist dafür entbehrlich.
+**Von der Messung zur Vorhersage in Sachsen.** Wenn der Wagen beim Start schon zwei Meter vor der Nullmarke ist und in jeder Sekunde drei Meter weiterfährt, wo ist er nach vier Sekunden? Wer die Zeit in das Weg-Zeit-Gesetz einsetzt, erhält 14 Meter. Der [sächsische Mathematiklehrplan, Klasse 8, Lernbereich 3, S. 21](https://www.schulportal.sachsen.de/lplandb/lehrplan/file/121/galmOUYkLcTVJh8Sk6g9#page=33) verbindet den Funktionsbegriff ausdrücklich mit dem Weg-Zeit-Gesetz. In Klasse 9 braucht die Physik diese Idee erneut, wenn sich die Geschwindigkeit ändert.
+
+In der gemeinsamen Lernkarte hatte der reguläre Mathematikstoff in 11/12 Vorrang vor der Vorbereitung in Physik. Wir verankern daher den Einstieg, den Funktionsbegriff und das Berechnen von Funktionswerten in Klasse 8 bei den linearen Funktionen. In allen vier Kombinationen aus Grund- und Leistungskurs führt der Pfeil von dort zur Beschleunigung in Klasse 9. Wer nur Physik wählt, erhält die Vorbereitung weiterhin dort. Prüfungsumfang und bestehende Abschnittskennungen bleiben erhalten.
+
+Wie in [Sachsen-Anhalt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-st-motion-v1/README.md) bleibt die Aufgabe zu Wasserstand und Budget in der Zuordnung bei 7 bzw. 7/8. Auf der Lernkarte erscheint sie beim Achsenlesen. Das Bestehen der Aufgabe ist keine Voraussetzung für die Fahrt. Die Fahrt verlangt die Fähigkeit, eine Skala zu lesen. Für die Mathematikaufgabe genügt das Halbieren von Skalenabschnitten. Zwischen 200 und 300 Euro liegt die Mitte bei 250 Euro. Eine Rechnung mit Dezimalzahlen ist dafür entbehrlich.
 
 ## Woran wir die Leistung erkennen
 

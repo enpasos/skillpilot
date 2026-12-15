@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 15. Dezember 2026 – Vom ersten Diagramm bis zur Beschleunigung
+
+**Was gelingt?** In Niedersachsen, Nordrhein-Westfalen und Sachsen lernen Kinder, Skalen zu lesen, bevor sie das erste Bewegungsdiagramm deuten. In Sachsen setzen sie in Klasse 8 Zeiten in ein Bewegungsgesetz ein und nutzen das in Klasse 9 bei der Beschleunigung. In Brandenburg, Bremen, Niedersachsen und Nordrhein-Westfalen führt dieselbe [Wagenfahrt](momentangeschwindigkeit.md#zwei-einstiege) zur Beschleunigung, ob man die ganze Schulzeit oder nur die Oberstufe wählt.
+
+**Wo hakt es?** Das Vorwissen aus anderen Einheiten ist beim Chat-Test bereits vorhanden. Für eine ganze Strecke ohne diese Starthilfe fehlt der Nachweis.
+
+**Was bleibt offen?** In `S1.06` sind 28 von 115 Angeboten geprüft, zwölf mehr als [zuvor](https://github.com/enpasos/skillpilot/pull/525). Die sechs fachlichen Ideen zählen weiter je einmal. Der vollständige Weg und die Erprobung mit einer erwachsenen Person bleiben offen.
+
 ## 15. Dezember 2026 – Warum zeigt der Tacho nur 2 m/s?
 
 **Was gelingt?** Zwei Wagen legen in drei Sekunden neun Meter zurück. An kurzen Messabschnitten schätzen Lernende, wie schnell der erste Wagen nach einer Sekunde ist. Am Graphen erklären sie, warum die Anzeige vom Durchschnitt abweicht. [Eine Übung](momentangeschwindigkeit.md) erreicht alle 51 Oberstufenangebote.
