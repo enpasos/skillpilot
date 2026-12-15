@@ -42,7 +42,7 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 | Physik Gymnasium GK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-gk.view.json` | 571 | 5 | 123 | 0 |
 | Physik Gymnasium LK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-lk.view.json` | 662 | 5 | 142 | 0 |
 | Physik Gymnasium LK (DE-SN) | `curricula/DE/Gymnasium/composition-views/physik/de-sn-lk.view.json` | 610 | 5 | 143 | 0 |
-| Physik Gymnasium LK (DE-MV) | `curricula/DE/Gymnasium/composition-views/physik/de-mv-lk.view.json` | 597 | 6 | 141 | 0 |
+| Physik Gymnasium LK (DE-MV) | `curricula/DE/Gymnasium/composition-views/physik/de-mv-lk.view.json` | 598 | 6 | 141 | 0 |
 | Physik Gymnasium Sek II GK (DE-HB) | `curricula/DE/Gymnasium/composition-views/physik/de-hb-sekii-gk.view.json` | 385 | 7 | 123 | 0 |
 | Physik Gymnasium Sek II LK (DE-HB) | `curricula/DE/Gymnasium/composition-views/physik/de-hb-sekii-lk.view.json` | 471 | 7 | 140 | 0 |
 | Physik Gymnasium Sek II GK (DE-NI) | `curricula/DE/Gymnasium/composition-views/physik/de-ni-sekii-gk.view.json` | 381 | 6 | 119 | 0 |

@@ -678,8 +678,24 @@ def separate_motion(view, parent, group, *, restore=False):
     host = siblings[index + 1 + bool(successor)] if restore else parent
     rows = host["children"]
     edge = {"unit": host["id"], "after": UPPER_MOTION}
+    # In a standalone upper course the cart needs the diagram preparation.
+    # In Saxony the old host now reaches that preparation through the cart.
+    standalone = view["scope"]["stage"] == "SekII" and state in {"DE-SN", "DE-SL"}
+    preparation = "physics-required-preparation-" + container["id"]
+    entry = {"unit": UPPER_MOTION, "after": preparation}
+    former = {"unit": host["id"], "after": preparation}
     if restore:
-        if links.pop() != edge:
+        if standalone and state == "DE-SN":
+            at = links.index(entry)
+            if links[at + 1] != edge:
+                raise ValueError("Check Saxon cart order in " + view["viewId"])
+            links[at:at + 2] = [former]
+        elif standalone:
+            at = links.index(entry)
+            if links[at + 1]["unit"] != host["id"] or links[at + 2] != edge:
+                raise ValueError("Check Saarland cart order in " + view["viewId"])
+            del links[at + 2], links[at]
+        elif links.pop() != edge:
             raise ValueError("Check cart order in " + view["viewId"])
         intro = siblings[index-len(prefix):index]
         if successor:
@@ -703,7 +719,15 @@ def separate_motion(view, parent, group, *, restore=False):
             acceleration = rows.pop(reference_index(rows, successor) - 1)
             insertion.append(acceleration)
         siblings[index:index] = insertion
-        links.append(edge)
+        if standalone and state == "DE-SN":
+            at = links.index(former)
+            links[at:at + 1] = [entry, edge]
+        elif standalone:
+            at = next(i for i, link in enumerate(links) if link["unit"] == host["id"])
+            links.insert(at + 1, edge)
+            links.insert(at, entry)
+        else:
+            links.append(edge)
     if (tuple(n.get("goalId") for n in intro) != prefix
             or (successor and acceleration.get("goalId") != ACCELERATION)):
         raise ValueError("Check motion entry and transfer in " + view["viewId"])
@@ -729,10 +753,16 @@ def national_motion(view, *, restore=False):
     lower = sections["physics-seki"]
     upper = sections["physics-e-phase"]
     source = {"unit": lesson["id"], "after": "physics-seki-mechanics"}
-    link = {"unit": "physics-required-preparation-physics-e-phase", "after": lesson["id"]}
+    # Both branches use the moved lesson independently.
+    links = [{"unit": unit, "after": lesson["id"]} for unit in (
+        "physics-required-preparation-physics-e-phase",
+        "physics-canonical-board-topic-physics-e-phase-04d1d2df-a94b-5db4-8d07-cbb512c2e0b9",
+    )]
+    order = upper["childOrder"]["after"]
     if restore:
-        if upper["childOrder"]["after"].pop(0) != link or upper["children"].pop(0) != lesson:
+        if order[:len(links)] != links or upper["children"].pop(0) != lesson:
             raise ValueError("Changed national motion unit in " + view["viewId"])
+        del order[:len(links)]
         lower["children"].append(lesson)
         lower["childOrder"]["after"].append(source)
         lesson["label"] = GOALS[original]["title"]
@@ -742,7 +772,7 @@ def national_motion(view, *, restore=False):
         if lower["childOrder"]["after"].pop() != source or lower["children"].pop() != lesson:
             raise ValueError("Changed national motion source in " + view["viewId"])
         upper["children"].insert(0, lesson)
-        upper["childOrder"]["after"].insert(0, link)
+        order[:0] = links
         lesson.update(label="Bewegung, Kräfte und mechanische Arbeit", labelEn="Motion, forces and mechanical work")
         part.update(label="Ort, Geschwindigkeit und Beschleunigung", labelEn="Position, velocity and acceleration")
 

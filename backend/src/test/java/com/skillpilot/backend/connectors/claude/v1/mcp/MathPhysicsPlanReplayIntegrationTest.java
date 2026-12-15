@@ -70,18 +70,43 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         var moved = stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE) : Set.of(CURRENT, CURRENT_TASK);
         // The combined stages now teach oscillations and waves here, after the colour comparison.
         Set<String> added = new LinkedHashSet<>();
+        Set<String> leftDestination = new LinkedHashSet<>();
         if (stage.equals("CrossStage")) {
             added.addAll(List.of("d03f1cb6-c224-53db-ad91-76cc7827978d",
                     "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e", "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8"));
-            assertThat(block.atomicGoalIds()).doesNotContainAnyElementsOf(added);
             if (course.equals("GK+LK")) {
                 String momentum = capture.required("block").required("goalId").asText()
                         .replace("physics-sn-q11-topic-c4407de522ff", "physics-sn-q11-momentum-preparation");
                 assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(momentum)))
                         .containsExactly("53afbda1-5776-502b-8867-471975d7b766");
             }
+        } else {
+            // In Sek II the preparation on directed arrows comes after induction. Both field
+            // tasks therefore stay in the Q11 exercises, where the learner can use it.
+            String exercises = capture.required("destination").asText()
+                    .replace("physics-sn-q11-topic-ab144bb3aa87", "physics-sn-unit-q11-practice");
+            var fieldTasks = Set.of("b4175564-4397-5c08-90ba-4f13231a75ec", "cb45d084-4e0f-5926-958c-f1d0ce456906");
+            assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(exercises)))
+                    .containsAll(fieldTasks);
+            leftDestination.addAll(fieldTasks);
+
+            // The cart now has its own unit. The subject opening, reading diagrams and the
+            // subsequent acceleration goal belong directly to Q11, outside induction as well.
+            var formerCart = Set.of("ce431132-dfc4-42c2-aff6-bd72035190f8", "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+                    "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd", "1e459a1b-4159-5049-84eb-9928129c1610",
+                    "bf8517a9-142b-5789-826a-767f3b277998");
+            var cart = new LinkedHashSet<>(formerCart);
+            cart.addAll(List.of("d848a3f7-b4a8-51f4-8488-709ed645a82e", "74cc92a7-129c-5ba0-a4cc-96d89b68b458",
+                    "092df3f3-a556-547b-a9cc-3c50e9bbedc2", "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"));
+            String motion = capture.required("destination").asText()
+                    .replace("physics-sn-q11-topic-ab144bb3aa87", "physics-motion-and-acceleration");
+            assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(motion)))
+                    .containsExactlyInAnyOrderElementsOf(cart);
+            leftDestination.addAll(formerCart);
+            leftDestination.addAll(List.of("5c44b9ba-9b05-4774-95d5-073230d3fc4f", "ae67bcf1-f3ee-50d6-9a12-25a159dff659",
+                    "e4b38061-1f28-43ad-8371-a3e7c0e81856"));
         }
-        assertNewSelections(PHYSICS, capture, moved, added);
+        assertNewSelections(PHYSICS, capture, moved, added, leftDestination);
 
         var today = LocalDate.now(ZoneId.of("Europe/Berlin"));
         var next = offerHistoricalHessianGoal(PHYSICS, block, CURRENT,
@@ -109,7 +134,9 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         var block = replayHistoricalHessianBlock(MATH, capture, open);
         assertThat(learners.getPlannedGoals(learnerId)).containsExactlyElementsOf(block.focusGoalIds());
         assertThat(learners.getMastery(learnerId)).containsEntry(preparation, 1.0);
-        assertNewSelections(MATH, capture, Set.of(preparation), Set.of());
+        // The year 8 assessment waits for the cylinder and tangent preparations in the exam section.
+        Set<String> added = year.equals("J8") ? Set.of("3045f00d-a5b9-547c-b568-593aeac9ffa3") : Set.of();
+        assertNewSelections(MATH, capture, Set.of(preparation), added, Set.of());
 
         var plan = learningPlans.getPlan(learnerId, MATH, block.startDate());
         assertThat(plan.stale()).isFalse();
@@ -126,12 +153,16 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         }
     }
 
-    private void assertNewSelections(String subject, JsonNode capture, Set<String> moved, Set<String> added) throws Exception {
+    private void assertNewSelections(String subject, JsonNode capture, Set<String> moved, Set<String> added,
+                                     Set<String> leftDestination) throws Exception {
         var block = capture.required("block");
         var former = new LinkedHashSet<>(List.of(mapper.treeToValue(block.required("atomicGoalIds"), String[].class)));
         var destination = new LinkedHashSet<>(List.of(mapper.treeToValue(capture.required("destinationIds"), String[].class)));
         assertThat(former).containsAll(moved);
         assertThat(destination).doesNotContainAnyElementsOf(moved);
+        if (!added.isEmpty()) assertThat(former).doesNotContainAnyElementsOf(added);
+        if (!leftDestination.isEmpty()) assertThat(destination).containsAll(leftDestination);
+        destination.removeAll(leftDestination);
         former.removeAll(moved);
         former.addAll(added);
         destination.addAll(moved);
