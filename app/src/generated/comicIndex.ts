@@ -381,6 +381,86 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u3/u3-08-symmetric-matrices.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vektorräume & Unterräume: Bleibt jede Kombination im Raum?",
+        "path": "/comics/linear-algebra/u4/vector-spaces",
+        "pdfPath": "/comics/linear-algebra/u4/u4-01-vector-spaces.de.oer.pdf"
+      },
+      "en": {
+        "title": "Vector Spaces & Subspaces: Does Every Combination Stay Inside?",
+        "path": "/comics/linear-algebra/u4/vector-spaces/en",
+        "pdfPath": "/comics/linear-algebra/u4/u4-01-vector-spaces.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Unterräume in R² & R³: Durchschnitt klappt immer – Vereinigung fast nie!",
+        "path": "/comics/linear-algebra/u4/subspaces-r2-r3",
+        "pdfPath": "/comics/linear-algebra/u4/u4-02-subspaces-r2-r3.de.oer.pdf"
+      },
+      "en": {
+        "title": "Subspaces of R² & R³: Intersections Always Work—Unions Almost Never!",
+        "path": "/comics/linear-algebra/u4/subspaces-r2-r3/en",
+        "pdfPath": "/comics/linear-algebra/u4/u4-02-subspaces-r2-r3.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Der Spaltenraum C(A): Welchen Raum spannen die Spalten auf?",
+        "path": "/comics/linear-algebra/u4/column-space",
+        "pdfPath": "/comics/linear-algebra/u4/u4-03-column-space.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Column Space C(A): What Space Do the Columns Span?",
+        "path": "/comics/linear-algebra/u4/column-space/en",
+        "pdfPath": "/comics/linear-algebra/u4/u4-03-column-space.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wann ist A · x = b lösbar? Genau dann, wenn b in C(A) liegt!",
+        "path": "/comics/linear-algebra/u4/solvability-column-space",
+        "pdfPath": "/comics/linear-algebra/u4/u4-04-solvability-column-space.de.oer.pdf"
+      },
+      "en": {
+        "title": "When Is A · x = b Solvable? Exactly When b Lies in C(A)!",
+        "path": "/comics/linear-algebra/u4/solvability-column-space/en",
+        "pdfPath": "/comics/linear-algebra/u4/u4-04-solvability-column-space.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Der Nullraum N(A): Alle Lösungen von A · x = 0 bilden einen Unterraum!",
+        "path": "/comics/linear-algebra/u4/nullspace",
+        "pdfPath": "/comics/linear-algebra/u4/u4-05-nullspace.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Nullspace N(A): Why All Solutions of A · x = 0 Form a Subspace!",
+        "path": "/comics/linear-algebra/u4/nullspace/en",
+        "pdfPath": "/comics/linear-algebra/u4/u4-05-nullspace.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -421,6 +501,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u3",
       "en": "/comics/linear-algebra/u3/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "93c6400b-bb83-5885-b7cb-648f5ca0e365",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 5,
+    "paths": {
+      "de": "/comics/linear-algebra/u4",
+      "en": "/comics/linear-algebra/u4/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
