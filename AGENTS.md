@@ -901,7 +901,15 @@ the task's section, the task stays in its labelled group and closes that unit
 end of that unit, after the unit's goals and child units. Several tasks moved
 into one unit keep the order in which the learner's tree listed them before
 the rule (depth first in document order, inside a catalog subtree the order of
-`contains`), with no tie-break by title. A declared unit (a section with a
+`contains`), with no tie-break by title. Before a move, check every
+directly required preparation with an explicit learning place. If the
+destination precedes that place by the sibling order (`after`, including
+indirect edges between ancestors), keep the task in its authored section.
+For example, the task on a bend in the road needs centripetal force. It
+stays in Sek II even when the introduction to forces belongs to Sek I.
+The preparation confers no additional assessment credit.
+
+A declared unit (a section with a
 `learningUnit` declaration) and a unit that a learning material binds (the
 reviewed Hessian E.1 to E.3 units of `curricula/unit-learning-materials.json`)
 take no moved task, because their cut and opening gate are reviewed and a

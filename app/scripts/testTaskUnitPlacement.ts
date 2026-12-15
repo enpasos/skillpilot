@@ -274,6 +274,18 @@ assert.equal(gateFindings.filter(finding => finding.level === 1).length, 0, 'gat
   const facts: TaskUnitGraph = { kindOf: id => kinds[id] ?? 'ordinary', requiredAtomsOf: id => id === 't' || id === 'u' ? ['g', 'h'] : [] }
   const unit = (id: string, parentUnitId: string | undefined, ownGoalIds: string[], childUnitIds: string[] = []) =>
     ({ id, parentUnitId, ownGoalIds, childUnitIds, preparationGoalIds: [] })
+  // A curve needs forces from the lower stage and circular motion taught only in the upper stage.
+  // The preparation affects the task's place, never the list of goals it examines.
+  const stages = (after: string[], preparationGoalIds = ['h']) => decideTaskUnitPlacement({ units: [
+    unit('course', undefined, [], ['lower', 'middle', 'upper']),
+    unit('lower', 'course', [], ['forces']), unit('forces', 'lower', ['g']),
+    { ...unit('middle', 'course', []), after: ['lower'] },
+    { ...unit('upper', 'course', [], ['motion', 'tasks']), after },
+    { ...unit('motion', 'upper', []), preparationGoalIds }, unit('tasks', 'upper', ['t']),
+  ], goalIdsOutsideUnits: [] }, facts).tasks.get('t')
+  assert.deepEqual(stages(['middle']), { rule: 'stays', sectionId: 'tasks', unitId: 'tasks', examinedGoalIds: ['g'] })
+  assert.equal(stages([])?.unitId, 'forces', 'display order alone imposes no constraint')
+  assert.equal(stages(['middle'], [])?.unitId, 'forces', 'no learning place for this preparation')
   const cyclic = decideTaskUnitPlacement({ units: [unit('a', 'b', ['g']), unit('b', 'a', ['h']), unit('c', undefined, ['t'])], goalIdsOutsideUnits: [] }, facts)
   assert.deepEqual([cyclic.tasks.get('t')!.rule, cyclic.tasks.get('t')!.unitId], ['moves', 'a'], 'a cycle of parents ends each chain')
   const apart = decideTaskUnitPlacement({ units: [unit('a', undefined, ['g']), unit('b', undefined, ['h']), unit('c', undefined, ['t'])],
@@ -408,6 +420,36 @@ assert(compared > 5000, `goal facts compared on every atomic goal of the catalog
 // "Übungen Q2" to "Übungen Q4" move into the topic whose goals they examine and close the phase where they examine several.
 const physicsView = read('curricula/DE/Gymnasium/composition-views/physik/de-he-sekii-gk.view.json') as View
 const physics = landscapes.find(landscape => landscape.landscapeId === physicsView.landscapeId)!
+// The national courses share the stage boundary. An earlier introduction to forces cannot pull a
+// curve, an air resistance model or a video calibration into Sek I ahead of its own prerequisites.
+for (const profile of ['gk', 'lk']) {
+  const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-${profile}.view.json`) as View
+  const projected = projectSourceViewUnitsBoth(physics, view, { graph: catalog, materials })
+  const byId = new Map(projected.learner.units.map(unit => [unit.id, unit]))
+  const placements = projected.learner.taskPlacement!.tasks
+  const tasks = {
+    ['physics-sekii-' + profile]: [
+      '6345871e-eab4-59c1-a3b6-8456ab9bd7df', // Video calibration
+      'b7e366e2-8323-5171-83a1-1f536c2062d8', // Air resistance
+      'b1808b4c-5e02-5e1f-831f-47ee126e00ee', // Centripetal force
+      '0cf2a5b0-8660-578d-8316-2b8a50fbdff7', // Potential and kinetic energy
+      'b4175564-4397-5c08-90ba-4f13231a75ec', // Magnetic field models
+    ],
+    'physics-seki-practice-assessments': [
+      '924e1187-a067-5eb6-8d8d-85525ee6c837', // Conductivity
+      '77257ded-ccf0-521f-8a8c-38c8f85fd3ca', // Presenting electrical safety
+    ],
+  }
+  for (const [branch, ids] of Object.entries(tasks)) for (const taskId of ids) {
+    const place = placements.get(taskId)!
+    assert.equal(place.rule, 'stays', view.viewId + '/' + taskId)
+    assert.equal(place.unitId, place.sectionId)
+    let current = place.unitId
+    while (current && current !== branch) current = byId.get(current)?.parentUnitId ?? null
+    assert.equal(current, branch)
+  }
+}
+
 const he = projectSourceViewUnitsBoth(physics, physicsView, { graph: catalog, materials })
 const hePlacement = he.learner.taskPlacement!
 const heUnits = new Map(he.authored.units.map(unit => [unit.id, unit]))
@@ -508,12 +550,15 @@ for (const profile of ['gk', 'lk'] as const) {
     // The Q4 exercise collection supplies the Bell assessment to the quantum worldview unit in all eight Hessian upper-stage views.
     const upperOnly = stem.startsWith('sekii-')
     const q4Source = upperOnly ? 'physics-b034-assessments' : 'he-physics-topic-85bbad98-2f48-5d64-85c4-ab6cf67f24c2'
-    const nuclear = upperOnly ? 'b034-preserved-rootNodes-0-children-13-children-3' : 'b034-preserved-rootNodes-0-children-11-children-4-children-3'
-    // Since #428 (8 December 2026) the radioactivity task 4daef009 examines only goals of the radioactive decay and moves
-    // there; the nuclear task 5a5bc118 still examines goals of both nuclear children and moves to their parent.
+    // The Q4 nuclear task needs the explicit preparation on the reactor, taught in the task section.
+    // Moving it to the earlier unit would invert that requirement. The preparation gets no credit.
     for (const taskId of ['5a5bc118-4420-5bb7-94c3-67837f2ce0dd'].filter(offered)) {
       const place = placement.tasks.get(taskId)!
-      assert.deepEqual([place.rule, place.sectionId, place.unitId], ['moves', q4Source, nuclear], view.viewId + '/' + taskId)
+      const reactor = '68034218-8f3e-5f7f-ae4e-ed057dd4e44e'
+      assert(projected.authored.units.find(unit => unit.id === q4Source)?.preparationGoalIds.includes(reactor))
+      assert(physics.goals.find(goal => goal.id === taskId)?.requires?.includes(reactor))
+      assert(!place.examinedGoalIds.includes(reactor))
+      assert.deepEqual([place.rule, place.sectionId, place.unitId], ['stays', q4Source, q4Source], view.viewId + '/' + taskId)
     }
     if (offered('b585ff81-6332-5d11-ae63-ee6a9928c00d')) {
       const quanta = placement.tasks.get('b585ff81-6332-5d11-ae63-ee6a9928c00d')!
@@ -877,9 +922,12 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       for (const taskId of ['be48054d-48f7-54c0-8248-d0a462ad6dc9', 'e98672c6-871a-5d0b-889c-5afc51040f0d']) {
         assert.deepEqual(q2(taskId), lkOnly('he-upper-2-q2-2-vectors-dot-product'), view.viewId)
       }
-      // The pyramid task closes Q2 where the volume goals are regular targets and the solids child where they are not.
+      // In the upper-only LK the pyramid needs the volume preparation from Q2.3. Keep it
+      // in the Q2 exercises so it follows the solids topic in Q2.2.
+      if (lk && upperOnly) assert(learner.units.some(unit => unit.id.startsWith('he-upper-2-q2-3')
+        && unit.preparationGoalIds.includes('288633c1-f61c-5b48-af7e-a80357f96cad')))
       assert.deepEqual(q2('1878f680-095c-511d-aaed-e98393f7fde9'),
-        lk && upperOnly ? ['moves', 'he-upper-2-q2-2-solids'] : ['closesUnitAbove', 'q2'], view.viewId)
+        lk && upperOnly ? ['stays', 'he-upper-2-exercises'] : ['closesUnitAbove', 'q2'], view.viewId)
       assert.deepEqual(q2('338135aa-d5bb-5b53-8413-90fa8f1e4fb6'), ['moves', 'he-upper-2-q2-3-lines'], view.viewId)
       for (const taskId of ['240f7716-7c6f-5705-876e-8046fd8a6720', '60dbe2ed-55fb-5352-8829-1ea23fbee024']) {
         assert.deepEqual(q2(taskId), lkOnly('he-upper-2-q2-3-distances-reflection'), view.viewId)
