@@ -12318,7 +12318,7 @@ public class LearnerService {
             boolean publishEvent) {
         FrontierGoal nextGoal = autopilotFrontierChoice(learner, activeGoalId, frontierAtomic,
                 sequentialAutopilotSearchAtomic, personalizationRequired, sequentialAutopilotAnchorGoalId, projection,
-                nextId -> hasDueUnitCards(learner, projection, nextId));
+                () -> autopilotCardBox(learner, projection));
         if (nextGoal == null) {
             return activeGoalId;
         }
@@ -12346,7 +12346,7 @@ public class LearnerService {
             boolean personalizationRequired,
             String sequentialAutopilotAnchorGoalId,
             GoalProjection projection,
-            java.util.function.Predicate<String> dueUnitCards) {
+            Supplier<UnitCardBox> cardBox) {
         CompletionWorkflowState workflow = completionWorkflow(learner);
         if (workflow != null && "paused".equals(workflow.navigationIntent())) return null;
         if (!Boolean.TRUE.equals(learner.getAutoPilot())) {
@@ -12372,19 +12372,54 @@ public class LearnerService {
         // An active exam or deck owns the chat. Let newly released unit cards be offered at this boundary first.
         if (projection != null && (!projection.declaredUnits().units().isEmpty()
                 || !projection.compositionViewIds().isEmpty())) {
-            LearningGoal next = projection.visibleGoals().get(nextGoal.id());
-            if ((isSrsGoal(next) || isExamGoal(next)) && dueUnitCards.test(nextGoal.id())) return null;
+            boolean resume = !projection.compositionViewIds().isEmpty() && sequentialAutopilotAnchorGoalId == null
+                    && isSequentialLearningStrategy(learner) && !completionRouteOwnsNavigation(learner)
+                    && frontierAtomic.size() > 1 && frontierAtomic.stream().anyMatch(goal ->
+                            !goal.voluntaryStudy() && ownsCardWork(projection.visibleGoals().get(goal.id())));
+            if (!resume && !ownsCardWork(projection.visibleGoals().get(nextGoal.id()))) return nextGoal;
+            UnitCardBox box = cardBox.get();
+            if (resume) nextGoal = resumeUnitTask(learner, projection, frontierAtomic, box, nextGoal);
+            if (ownsCardWork(projection.visibleGoals().get(nextGoal.id())) && hasDueUnitCards(box, nextGoal.id())) {
+                return null;
+            }
         }
         return nextGoal;
     }
 
+    private boolean ownsCardWork(LearningGoal goal) {
+        return isSrsGoal(goal) || isExamGoal(goal);
+    }
+
+    // A card pause ends the completion request. Rebuild its sequential choice only for a task
+    // still offered in this unit, with a released card from the last observed completion.
+    private FrontierGoal resumeUnitTask(Learner learner, GoalProjection projection, List<FrontierGoal> frontier,
+            UnitCardBox box, FrontierGoal fallback) {
+        if (box == null || box.context().section().declaration() != null) return fallback;
+        LearnerGoalCompletion boundary = CoachAutopilotChoiceRequest.current() == null
+                ? latestGoalCompletion(learner) : coachChoiceTransaction.execute(status -> latestGoalCompletion(learner));
+        if (boundary == null || !boundary.isObservedTransition()) return fallback;
+        String anchor = boundary.getGoalId();
+        // Only readable decks count. A card already verified before this boundary had left the box.
+        boolean hasPractice = box.states().entrySet().stream().anyMatch(deck ->
+                box.context().cardsByDeckGoal().get(deck.getKey()).stream().anyMatch(card -> {
+                    if (!card.understandingGoalIds().contains(anchor) || !box.release().isReleased(card)) return false;
+                    SrsCardStateSummary state = deck.getValue().get(card.id());
+                    return state == null || !state.recallPassed() || state.testedAfter(boundary.getOccurredAt());
+                }));
+        if (!hasPractice) return fallback;
+        FrontierGoal choice = chooseAutopilotFrontierGoal(learner, frontier, frontier, anchor, projection.structuralGoals());
+        if (choice == null || !ownsCardWork(projection.visibleGoals().get(choice.id()))) return fallback;
+        var unit = projectedAtomicTargetIds(List.of(box.context().section().focusId()), projection);
+        return unit.contains(anchor) && unit.contains(choice.id()) ? choice : fallback;
+    }
+
     /** The Cockpit's card gate: the learner's stored focus and active goal, which its read has just normalized. */
-    private boolean hasDueUnitCards(Learner learner, GoalProjection projection, String nextId) {
+    private UnitCardBox autopilotCardBox(Learner learner, GoalProjection projection) {
         try {
-            return hasDueUnitCards(unitCardBox(learner, projection, null, ordinaryGoalMastery(learner),
-                    unitEntryPlanningCredits(learner, projection)), nextId);
+            return unitCardBox(learner, projection, null, ordinaryGoalMastery(learner),
+                    unitEntryPlanningCredits(learner, projection));
         } catch (SrsStateUnavailableException unavailable) {
-            return false;
+            return null;
         }
     }
 
@@ -12414,7 +12449,7 @@ public class LearnerService {
         try {
             FrontierGoal choice = autopilotFrontierChoice(learner, activeGoalId, frontierAtomic,
                     sequentialAutopilotSearchAtomic, personalizationRequired, sequentialAutopilotAnchorGoalId, projection,
-                    nextId -> hasDueUnitCards(coachChoiceCardBox(learner, projection, request), nextId));
+                    () -> coachChoiceCardBox(learner, projection, request));
             return choice == null ? null : choice.id();
         } catch (RuntimeException failure) {
             LOGGER.warn("AutoPilot choice of the coach read skipped: its supplementary data is unavailable ({}).",

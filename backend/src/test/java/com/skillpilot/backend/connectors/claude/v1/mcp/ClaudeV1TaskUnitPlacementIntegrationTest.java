@@ -81,6 +81,8 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
     private static final String HE_PHYSICS_VIEW = "de-he-gym-sekii-physics-gk";
+    private static final String SCALING_CARD = "math_linalg_planar_scaling";
+    private static final String VECTOR_TASK = "4f85d29a-bd52-5f21-8b57-55def4440e1b";
     /** "Übungen Q2" of the Hessian Physics Grundkurs (Sek II view): its tasks move into the Q2 topics, one closes Q2. */
     private static final String EXERCISES_Q2 = "he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5";
     /**
@@ -213,8 +215,19 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
 
         List<String> learned = new ArrayList<>();
         Set<String> offeredTasks = new LinkedHashSet<>();
+        Set<String> practised = new LinkedHashSet<>();
         for (int step = 0; step < work.size() + 6 && !learned.containsAll(work); step++) {
             JsonNode context = context();
+            if (autoPilot && activeId(context).isBlank()) {
+                var practice = ClaudeV1PublishedActions.practiseDueCards(mapper, this::call, context);
+                if (practice.reviewed().contains(SCALING_CARD)) {
+                    assertThat(frontierIds(context)).contains(VECTOR_TASK);
+                    assertThat(autoPilotChoices(context)).isEmpty();
+                    assertThat(autoPilotChoices(practice.context())).containsExactly(VECTOR_TASK);
+                }
+                practised.addAll(practice.reviewed());
+                context = practice.context();
+            }
             String active = activeId(context);
             List<String> frontier = frontierIds(context);
             // A moved task is offered only when what it examines is passed.
@@ -227,7 +240,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
             }
             List<String> open = frontier.stream().filter(work::contains).filter(goal -> !learned.contains(goal)).toList();
             List<String> goals = open.stream().filter(understanding::contains).toList();
-            String goal = autoPilot && !active.isBlank() ? active
+            String goal = autoPilot ? autoPilotGoal(context)
                     : work.contains(active) && !learned.contains(active) ? active
                     : !goals.isEmpty() ? goals.getFirst() : open.isEmpty() ? null : open.getFirst();
             assertThat(goal).as("step %d of %s offers a goal of the unit (frontier %s, active %s)", step, walk, frontier, active)
@@ -248,6 +261,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
             assertThat(firstTask).as("first moved task after the unit's goals in %s", learned).isGreaterThan(lastGoal);
         } else {
             assertThat(firstTask).as("a moved task before the unit's last goal in %s", learned).isLessThan(lastGoal);
+            if ("DE-BE".equals(walk.jurisdiction())) assertThat(practised).contains(SCALING_CARD);
         }
         assertThat(focusIds()).containsExactly(focus);
     }
@@ -1138,6 +1152,19 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
 
     private List<String> focusIds() {
         return plannedGoals.findByLearner_SkillpilotId(learnerId).stream().map(PlannedGoal::getGoalId).toList();
+    }
+
+    private static List<String> autoPilotChoices(JsonNode context) {
+        return StreamSupport.stream(context.required("frontier").spliterator(), false)
+                .filter(entry -> entry.path("autopilotChoice").asBoolean())
+                .map(entry -> entry.required("id").asText()).toList();
+    }
+
+    private static String autoPilotGoal(JsonNode context) {
+        if (!activeId(context).isBlank()) return activeId(context);
+        List<String> selected = autoPilotChoices(context);
+        assertThat(selected).as("AutoPilot chooses after unit practice").hasSize(1);
+        return selected.getFirst();
     }
 
     private JsonNode activate(JsonNode context, String goalId) throws Exception {

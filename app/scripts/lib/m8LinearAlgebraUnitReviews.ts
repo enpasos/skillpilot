@@ -207,6 +207,8 @@ function unchangedAlgebraPractice(courseDir: string, recorded: string | undefine
  * view, DeclaredCourseUnits builds the 21 catalog units. CatalogUnitsByRule excludes this
  * course. Every possible card box in resolveCardContext therefore has a declaration,
  * even at the default focus or after an old focus is cleared. A missing box stays null.
+ * Only a view can resume a deferred task. Without a view the same exam or deck triggers
+ * one lookup of the same box and the same due check. A missing box cannot hold a goal.
  * With no view, activeGoalIdForUnitCards returns the same resolved ID before checking mastery.
  * This proof covers only the standalone repository runs, never a package or a mixed scope.
  */
@@ -235,7 +237,7 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
 
 /** Restore only this card gate. The existing practice proof checks the previous source byte for byte. */
 function beforeViewCardGate(source: Buffer): Buffer | undefined {
-  if (sha(source) !== 'sha256:2b4ce7a241d8330655373dfd92d615e60fb7f0c024410f57056ffe5bf7d57701') return undefined
+  if (sha(source) !== 'sha256:9a15a7b840acd6b88d1e7713948e67ba634358846ca9aabb4697d728e12a5844') return undefined
   return Buffer.from(source.toString('utf8')
     .replace(/ {4}\/\/ An import can complete the exam.*?(?= {4}private boolean activeGoalOwnsCardWork\(Learner learner, GoalProjection projection\))/su, '')
     .replace('String activeId = activeGoalIdForUnitCards(learner, projection);',
@@ -244,6 +246,25 @@ function beforeViewCardGate(source: Buffer): Buffer | undefined {
       + '                : resolveGoalIdInVisibleGoals(inputs.activeGoalId(), projection.visibleGoals(), false);',
       'String activeId = resolveGoalIdInVisibleGoals(inputs == null ? learner.getActiveGoalId() : inputs.activeGoalId(),\n'
         + '                projection.visibleGoals(), false);')
+    .replace('() -> autopilotCardBox(learner, projection)', 'nextId -> hasDueUnitCards(learner, projection, nextId)')
+    .replace('() -> coachChoiceCardBox(learner, projection, request)',
+      'nextId -> hasDueUnitCards(coachChoiceCardBox(learner, projection, request), nextId)')
+    .replace('Supplier<UnitCardBox> cardBox)', 'java.util.function.Predicate<String> dueUnitCards)')
+    .replace(/ {12}boolean resume = !projection\.compositionViewIds\(\).*?(?=\n {8}\}\n {8}return nextGoal;)/su,
+      '            LearningGoal next = projection.visibleGoals().get(nextGoal.id());\n'
+        + '            if ((isSrsGoal(next) || isExamGoal(next)) && dueUnitCards.test(nextGoal.id())) return null;')
+    .replace(/ {4}private boolean ownsCardWork\(LearningGoal goal\).*?(?= {4}\/\*\* The Cockpit's card gate)/su, '')
+    .replace(/ {4}private UnitCardBox autopilotCardBox\(Learner learner, GoalProjection projection\).*?\n {4}\}/su,
+      [
+        '    private boolean hasDueUnitCards(Learner learner, GoalProjection projection, String nextId) {',
+        '        try {',
+        '            return hasDueUnitCards(unitCardBox(learner, projection, null, ordinaryGoalMastery(learner),',
+        '                    unitEntryPlanningCredits(learner, projection)), nextId);',
+        '        } catch (SrsStateUnavailableException unavailable) {',
+        '            return false;',
+        '        }',
+        '    }',
+      ].join('\n'))
     .replaceAll('hasDueUnitCards(', 'dueDeclaredUnitCards(')
     .replace('if (projection != null && (!projection.declaredUnits().units().isEmpty()\n'
       + '                || !projection.compositionViewIds().isEmpty())) {',

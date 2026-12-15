@@ -345,7 +345,10 @@ try {
   for (const token of ['|| !projection.compositionViewIds().isEmpty()', 'box.tallies().values().stream().anyMatch(tally -> tally.dueCards() > 0)',
     'box.context().section().landscapeId().equals(landscapeService.getLandscapeIdForGoal(nextId))',
     'id == null || projection.compositionViewIds().isEmpty()', 'mastery.getOrDefault(id, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD',
-    'hasDueUnitCards(coachChoiceCardBox(learner, projection, request), nextId)']) {
+    '() -> coachChoiceCardBox(learner, projection, request)', 'hasDueUnitCards(box, nextGoal.id())',
+    '!projection.compositionViewIds().isEmpty() && sequentialAutopilotAnchorGoalId == null',
+    'unit.contains(anchor) && unit.contains(choice.id())', 'card.understandingGoalIds().contains(anchor)',
+    'state.testedAfter(boundary.getOccurredAt())']) {
     assert(guarded.includes(token))
     writeFileSync(join(probe, sourcePath), guarded.replace(token, token.startsWith('||') ? '|| true' : 'true'))
     assert(!compare(probe), token)
