@@ -1,6 +1,6 @@
 # Idea comics
 
-An idea comic shows the one idea a learning goal turns on, as a short conversation between the learner Mia and the robot Pilot. Each comic has a public page and a printable sheet. Teachers find them through search engines, directories of open educational resources and AI assistants, and use them in class without an account and without knowing SkillPilot.
+An idea comic shows the one idea a learning goal turns on, as a short conversation between a student learner (such as Mia, Leo, Amina or Noah) and the robot Pilot. Each comic has a public page and a printable sheet. Teachers find them through search engines, directories of open educational resources and AI assistants, and use them in class without an account and without knowing SkillPilot.
 
 The comics are outreach. The sheet a teacher prints carries SkillPilot into the classroom, and its one job beyond the lesson is to lead back to SkillPilot and to make that step attractive (Product Owner, 14 December 2026).
 

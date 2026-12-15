@@ -119,6 +119,9 @@ def _check(comic_set: ComicSet) -> None:
         if not SLUG.match(slug) or LANGUAGE.match(slug) or slug in seen:
             raise ValueError(f"{where}: '{slug}' is no valid or no unique comic slug")
         seen.add(slug)
+        learner = comic.get("learner", "Mia")
+        if not isinstance(learner, str) or not learner.strip():
+            raise ValueError(f"{where}: '{slug}' learner must be a non-empty name")
 
 
 def load_comic_sets() -> list[ComicSet]:

@@ -269,6 +269,14 @@ _WINANSI_TRANSLATION = str.maketrans(
 )
 
 def _normalize_winansi_text(text: str) -> str:
+    text = (
+        text.replace("⁻¹", "^-1")
+        .replace("⁻", "^-")
+        .replace("ᵀ", "^T")
+        .replace("ℓ", "l")
+        .replace("≈", "~")
+        .replace("✓", "OK")
+    )
     return text.translate(_WINANSI_TRANSLATION)
 
 
@@ -498,9 +506,9 @@ CARD_STROKE = (0.79, 0.84, 0.90)
 TEXTS = {
     "de": {
         "ctaHead": "Deine Antwort auf Pilots Frage?",
-        "ctaNext": "Hier prüfen – und sehen, was Mia als Nächstes fragt.",
+        "ctaNext": "Hier prüfen – und sehen, was {next_learner} als Nächstes fragt.",
         "ctaLast": "Hier prüfen – und mit Pilot weiterlernen.",
-        "ctaPilot": "Pilot erklärt es Mia. Auf SkillPilot erklärt er es dir.",
+        "ctaPilot": "Pilot erklärt es {learner}. Auf SkillPilot erklärt er es dir.",
         "series": "Comic {index} von {total}",
         "page2Hint": "Seite 2: Hinweise für Lehrkräfte",
         "sheetLicense": "Dieses Blatt: CC BY 4.0 SkillPilot (skillpilot.com)",
@@ -509,7 +517,7 @@ TEXTS = {
         "idea": "Die Idee in einem Satz",
         "prerequisites": "Vorwissen",
         "use": "Einsatz in zehn Minuten",
-        "use1": "1. Panel 1 und 2 zeigen und bei Mias Frage anhalten: {question} Zwei Minuten zu zweit überlegen lassen.",
+        "use1": "1. Panel 1 und 2 zeigen und bei {learner_possessive} Frage anhalten: {question} Zwei Minuten zu zweit überlegen lassen.",
         "use2": "2. Panel 3 zeigen und die Rechnung gemeinsam prüfen.",
         "use3": "3. Pilots Schlussfrage als Arbeitsauftrag stellen. Die Lösung steht unten.",
         "closing": "Pilots Schlussfrage",
@@ -524,9 +532,9 @@ TEXTS = {
     },
     "en": {
         "ctaHead": "Your answer to Pilot's question?",
-        "ctaNext": "Check it here – and see what Mia asks next.",
+        "ctaNext": "Check it here – and see what {next_learner} asks next.",
         "ctaLast": "Check it here – and keep learning with Pilot.",
-        "ctaPilot": "Pilot explains it to Mia. On SkillPilot he explains it to you.",
+        "ctaPilot": "Pilot explains it to {learner}. On SkillPilot he explains it to you.",
         "series": "Comic {index} of {total}",
         "page2Hint": "Page 2: notes for teachers",
         "sheetLicense": "This sheet: CC BY 4.0 SkillPilot (skillpilot.com)",
@@ -535,7 +543,7 @@ TEXTS = {
         "idea": "The idea in one sentence",
         "prerequisites": "What students should know",
         "use": "Use it in ten minutes",
-        "use1": "1. Show panels 1 and 2 and stop at Mia's question: {question} Give pairs two minutes to think.",
+        "use1": "1. Show panels 1 and 2 and stop at {learner_possessive} question: {question} Give pairs two minutes to think.",
         "use2": "2. Show panel 3 and check the calculation together.",
         "use3": "3. Set Pilot's closing question as the task. The answer is below.",
         "closing": "Pilot's closing question",
@@ -729,10 +737,16 @@ def _plain(text: str) -> str:
     return text.replace("**", "").replace("`", "")
 
 
+def _possessive(name: str, lang: str) -> str:
+    if lang == "de":
+        return f"{name}'" if name.endswith(("s", "ß", "x", "z")) else f"{name}s"
+    return f"{name}'" if name.endswith("s") else f"{name}'s"
+
+
 def _comic_page(*, page: _Page, lang: str, texts: dict[str, str], edition: dict, transcript: Sequence[str],
                 signature: str | None, signature_box: tuple[int, int, int, int] | None, img_w_px: int, img_h_px: int,
                 short_url: str, qr_url: str, link_url: str, series_line: str, has_next: bool,
-                image_disclosure: str) -> None:
+                image_disclosure: str, learner: str = "Mia", next_learner: str = "Mia") -> None:
     comic_w = COMIC_H * img_w_px / float(img_h_px)
     comic_x0 = (A4_W - comic_w) / 2.0
     scale = COMIC_H / float(img_h_px)
@@ -775,9 +789,11 @@ def _comic_page(*, page: _Page, lang: str, texts: dict[str, str], edition: dict,
     text_x = qr_rect[2] + 16.0
     text_w = SAFE_X1 - 12.0 - text_x
     page.fit(text_x, CARD_TOP + 24.0, texts["ctaHead"], size=15.0, min_size=11.0, max_width=text_w, bold=True)
-    page.fit(text_x, CARD_TOP + 40.0, texts["ctaNext"] if has_next else texts["ctaLast"],
+    next_line = texts["ctaNext"].format(next_learner=next_learner) if has_next else texts["ctaLast"]
+    page.fit(text_x, CARD_TOP + 40.0, next_line,
              size=10.6, min_size=8.0, max_width=text_w)
-    page.fit(text_x, CARD_TOP + 55.0, texts["ctaPilot"], size=9.4, min_size=7.6, max_width=text_w, color=MUTED)
+    page.fit(text_x, CARD_TOP + 55.0, texts["ctaPilot"].format(learner=learner),
+             size=9.4, min_size=7.6, max_width=text_w, color=MUTED)
     page.fit(text_x, CARD_TOP + 70.0, short_url, size=9.6, min_size=7.0, max_width=text_w, bold=True, color=ACCENT)
     page.fit(text_x, CARD_TOP + 83.0, f"{series_line} · {texts['page2Hint']}",
              size=6.4, min_size=5.4, max_width=text_w, color=FAINT)
@@ -786,10 +802,10 @@ def _comic_page(*, page: _Page, lang: str, texts: dict[str, str], edition: dict,
     page.link((text_x - 4.0, CARD_TOP + 8.0, SAFE_X1 - 6.0, CARD_TOP + 76.0), link_url)
 
 
-def _teacher_page(*, page: _Page, texts: dict[str, str], edition: dict, kicker: str, course_note: str,
+def _teacher_page(*, page: _Page, lang: str, texts: dict[str, str], edition: dict, kicker: str, course_note: str,
                   signature_box: tuple[int, int, int, int] | None, img_w_px: int, img_h_px: int, short_url: str,
                   link_url: str, next_comic: tuple[str, str, str] | None, unit_link: tuple[str, str],
-                  course_link: tuple[str, str], image_disclosure: str) -> None:
+                  course_link: tuple[str, str], image_disclosure: str, learner: str = "Mia") -> None:
     # A small copy of the comic says which sheet these notes belong to.
     thumb_h = 150.0
     thumb_w = thumb_h * img_w_px / float(img_h_px)
@@ -827,7 +843,14 @@ def _teacher_page(*, page: _Page, texts: dict[str, str], edition: dict, kicker: 
     y = section(texts["prerequisites"], [edition["prerequisites"]], y, full_w)
     y = section(
         texts["use"],
-        [texts["use1"].format(question=edition["stumblingBlock"]), texts["use2"], texts["use3"]],
+        [
+            texts["use1"].format(
+                learner_possessive=_possessive(learner, lang),
+                question=edition["stumblingBlock"],
+            ),
+            texts["use2"],
+            texts["use3"],
+        ],
         y,
         full_w,
     )
@@ -890,12 +913,15 @@ def render_oer_handout_pdf(*, comic_set: ComicSet, comic: dict, lang: str, out_p
     )
     image_disclosure = manifest["imageDisclosure"][lang]
 
+    learner = comic.get("learner", "Mia")
+    next_learner = following.get("learner", "Mia") if following is not None else learner
     first = _Page()
     _comic_page(
         page=first, lang=lang, texts=texts, edition=edition, transcript=transcript,
         signature=comic_set.signature, signature_box=comic_set.signature_box,
         img_w_px=img_w_px, img_h_px=img_h_px, short_url=short_url, qr_url=qr_url, link_url=link_url,
         series_line=series_line, has_next=following is not None, image_disclosure=image_disclosure,
+        learner=learner, next_learner=next_learner,
     )
 
     second = _Page()
@@ -905,14 +931,14 @@ def render_oer_handout_pdf(*, comic_set: ComicSet, comic: dict, lang: str, out_p
         next_comic = (following[lang]["title"], next_url.removeprefix("https://"), f"{next_url}?via=pdf")
     unit_url = comic_set.origin + comic_set.unit_page_path(lang)
     _teacher_page(
-        page=second, texts=texts, edition=edition,
+        page=second, lang=lang, texts=texts, edition=edition,
         kicker=f"{texts['teacherKicker']} · {series_line}",
         course_note=f"{manifest['courseTitle'][lang]} · {manifest['courseNote'][lang]}",
         signature_box=comic_set.signature_box, img_w_px=img_w_px, img_h_px=img_h_px,
         short_url=short_url, link_url=link_url, next_comic=next_comic,
         unit_link=(unit_url.removeprefix("https://"), f"{unit_url}?via=pdf"),
         course_link=(comic_set.origin.removeprefix("https://"), f"{comic_set.origin}/?via=pdf"),
-        image_disclosure=image_disclosure,
+        image_disclosure=image_disclosure, learner=learner,
     )
 
     title = f"{edition['title']} – SkillPilot"

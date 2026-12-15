@@ -40,7 +40,7 @@ TEXTS = {
         "pdfNote": "2 Seiten: Comic und Hinweise für Lehrkräfte · A4 und US Letter · frei nutzbar (CC BY 4.0)",
         "question": "Pilots Frage",
         "showAnswer": "Antwort zeigen",
-        "pilot": "Pilot erklärt es Mia. Auf SkillPilot erklärt er es dir.",
+        "pilot": "Pilot erklärt es {learner}. Auf SkillPilot erklärt er es dir.",
         "learn": "Mit Pilot weiterlernen",
         "nextComic": "Nächster Comic",
         "allComics": "Alle Comics",
@@ -65,7 +65,7 @@ TEXTS = {
         "pdfNote": "2 pages: comic and notes for teachers · A4 and US Letter · free to use (CC BY 4.0)",
         "question": "Pilot's question",
         "showAnswer": "Show the answer",
-        "pilot": "Pilot explains it to Mia. On SkillPilot he explains it to you.",
+        "pilot": "Pilot explains it to {learner}. On SkillPilot he explains it to you.",
         "learn": "Keep learning with Pilot",
         "nextComic": "Next comic",
         "allComics": "All comics",
@@ -365,7 +365,7 @@ def render_comic_page(comic_set: ComicSet, comic: dict, lang: str, images: dict)
         f'<section class="box"><h2>{esc(texts["question"])}</h2><p>{esc(edition["openQuestion"])}</p>'
         f'<details id="answer"><summary>{esc(texts["showAnswer"])}</summary>'
         f'<p>{esc(edition["openQuestionAnswer"])}</p></details></section>',
-        f'<div class="go"><p>{esc(texts["pilot"])}</p>'
+        f'<div class="go"><p>{esc(texts["pilot"].format(learner=comic.get("learner", "Mia")))}</p>'
         f'<a class="button" href="{esc(learn_path)}">{esc(texts["learn"])}</a>'
         + (
             f'<a class="button quiet" href="{esc(comic_set.comic_page_path(next_comic, lang))}">'
