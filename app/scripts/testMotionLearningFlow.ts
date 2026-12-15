@@ -698,17 +698,17 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
   // The comparison of average and instantaneous velocity follows in a distinct section.
   function checkCourse(land: string, stage: 'sekii-' | '', activeExtensions: typeof extensions,
     upperFiles: Record<string, string>, upperOffers: Record<string, string>) {
-    const preparation = land !== 'st'
+    const preparation = !['st', 'de', 'sl', 'sn', 'mv', 'sh'].includes(land)
     const fullCourse = stage === ''
     const views = ['gk', 'lk'].map(level => {
-      const key = 'de-' + land + '-' + stage + level
+      const key = land === 'de' ? 'de-de-gym-' + stage + 'physics-' + level : 'de-' + land + '-' + stage + level
       const text = readFileSync(resolve(root, gym + '/composition-views/physik/' + key + '.view.json'), 'utf8')
       upperOffers[key] = sha(text)
       const view: CompositionView = JSON.parse(text)
       assert.equal(view.viewId, 'de-' + land + '-gym-' + stage + 'physics-' + level)
       assert.equal(view.scope.stage, fullCourse ? 'CrossStage' : 'SekII')
       assert.equal(view.scope.courseProfile, level.toUpperCase())
-      assert.equal(view.scope.jurisdiction, 'DE-' + land.toUpperCase())
+      assert.equal(view.scope.jurisdiction, land === 'de' ? undefined : 'DE-' + land.toUpperCase())
       return view
     })
     const upper = checkViewLearningUnits(views, new Map([[physics.landscapeId, physics]]), graph)
@@ -895,20 +895,30 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert(!links[0].backward, context)
       }
       const prefix = fullCourse ? 'math-layout-seki-' : 'math-acquisition-seki-'
-      const year = prefix + (land === 'st' || land === 'nw' ? 'j5-6' : land === 'ni' ? 'j5' : 'j7')
+      const periods: Record<string, string> = {
+        st: 'j5-6', nw: 'j5-6', ni: 'j5', sn: 'j5', bb: 'j7', hb: 'j7', sl: 'j7', mv: 'j7',
+        th: 'j7-8', hh: 'j7-8', rp: 'j7-8', sh: 'j7-8-9',
+      }
+      const year = land === 'de' ? (fullCourse ? 'j7' : 'math-layout-sekii-e') : prefix + periods[land]
       if (fullCourse) {
         regular(axesExam.id)
         assert.deepEqual(trail.get(axesExam.id), trail.get(axes), context)
       }
-      const model = preparation ? 'math-layout-sekii-e' : 'math-acquisition-seki-j7-8'
+      const models: Record<string, string> = {
+        st: 'math-acquisition-seki-j7-8', sn: 'math-layout-sekii-j11-12', hh: 'math-layout-sekii-q1-q2',
+        de: fullCourse ? 'analysis-basics' : 'math-layout-sekii-e',
+      }
+      const model = models[land] ?? 'math-layout-sekii-e'
       assert(trail.get(axes)?.some(section => section.endsWith(':' + year)), context + ': ' + trail.get(axes))
       assert(trail.get(functionValues)?.some(section => section.endsWith(':' + model)), context + ': ' + trail.get(functionValues))
     }
     return upper.configurations.map(c => c.label)
   }
 
-  for (const land of ['bb', 'st', 'hb', 'ni', 'nw']) {
-    const preparation = land !== 'st'
+  // One receipt per identical lesson and assessment, with the original learner choices as inputs.
+  const groups = { tacho: ['de', 'mv', 'sh', 'sl', 'sn'], acceleration: ['hh', 'rp', 'th'] }
+  for (const land of ['bb', 'st', 'hb', 'ni', 'nw', 'tacho', 'acceleration']) {
+    const preparation = land !== 'st' && land !== 'tacho'
     const activeExtensions = extensions.filter(ext => land === 'hb' || (ext.name === 'prediction' && ['ni', 'nw'].includes(land)))
     const upperOffers: Record<string, string> = {}
     const upperFiles: Record<string, string> = { ...cartFiles, [tangentPractice]: stFiles[tangentPractice],
@@ -917,8 +927,12 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       const file = tangentExam.examData!.sourceArtifactPath!
       upperFiles[file] = sha(readFileSync(resolve(root, file), 'utf8'))
     }
-    const labels = checkCourse(land, 'sekii-', activeExtensions, upperFiles, upperOffers)
-    if (land !== 'st') labels.push(...checkCourse(land, '', activeExtensions, upperFiles, upperOffers))
+    const members = land === 'tacho' || land === 'acceleration' ? groups[land] : [land]
+    const labels = members.flatMap(code => {
+      const keys = checkCourse(code, 'sekii-', activeExtensions, upperFiles, upperOffers)
+      if (!['st', 'sl', 'sn'].includes(code)) keys.push(...checkCourse(code, '', activeExtensions, upperFiles, upperOffers))
+      return keys
+    })
     // Keep the cart and the shared tangent exercise bound in every course.
     // The local measurement tasks add only their own goals, handouts, decks and practice.
     const upperFolder = evidence + (activeExtensions.length
@@ -929,13 +943,14 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       upperFiles[path] = sha(text)
       return text
     }
-    const traceKey = land === 'ni' || land === 'nw' ? 'ni-nw' : land
+    const traceKey = land === 'tacho' ? 'st' : land === 'acceleration' ? 'bb'
+      : land === 'ni' || land === 'nw' ? 'ni-nw' : land
     const tracePath = upperFolder + '/chat-' + traceKey + '.json'
     for (const file of ['assessment.md', 'sources.md']) bindUpper(upperFolder + '/' + file)
     const trace = bindUpper(tracePath)
     const review = bindUpper(upperFolder + '/review-' + land + '.json')
     const goalExercises = [tangentPractice]
-    if (activeExtensions.length) {
+    if (activeExtensions.length || members.length > 1) {
       // Validate which evidence belongs to this course before making a receipt.
       // The central S1.06 check recomputes the four review revisions for each profile.
       type Run = { autoPilot: boolean; automated: boolean; chatOnly: boolean; trace: string }
@@ -950,14 +965,17 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       assert.deepEqual(runs.map(r => r.autoPilot).sort(), [false, true], land)
       assert(runs.every(r => r.automated === true && r.chatOnly === true && r.trace === tracePath), land)
       const steps: { step: string; goal?: string; acceptedPoints?: number; deck?: string; checked?: string[] }[] = JSON.parse(trace)
-      const tests = [task, uniformExam, areaExam, ...activeExtensions.map(ext => ext.exam)]
+      const tests = [task, uniformExam, areaExam, ...activeExtensions.map(ext => ext.exam),
+        ...(preparation ? [] : [tangentExam])]
       assert.deepEqual(steps.filter(s => s.step === 'assessment').map(s => [s.goal, s.acceptedPoints]),
         tests.map(exam => [exam.id, exam.examData!.scoring.passingPoints]), land)
       assert.deepEqual(steps.filter(s => s.step === 'cards').map(s => [s.deck ?? cards.id, s.checked]), [
         [cards.id, ['physics_e1_ts_diagram_reading', 'physics_e_cov_008', 'physics_motion_signed_area', 'physics_motion_velocity_triangle']],
         ...activeExtensions.map(ext => [ext.deck.id, [ext.card]]),
+        ...(preparation ? [] : [[cards.id, ['physics_e1_secant_tangent']]]),
       ], land)
-
+    }
+    if (activeExtensions.length) {
       bindUpper(motion + '/measurement/gleichfoermig.json')
       type Binding = { path: string; sha256: string }
       const grading: { reviewAuthority: string; additions: { goalId: string; releasedGoalSha256: string

@@ -113,10 +113,10 @@ abstract class ClaudeV1SectionWalkSupport {
             "physics_motion_limits_fit_all", LIMITS_EXAM);
 
     static Stream<Arguments> upperMotionCourses(String... states) {
-        // In these four Länder the full course first teaches the cart in Sek II.
-        // Saxony-Anhalt links years six and nine in followMeasurementIntoYearNine.
+        // Saxony, Saarland and Saxony-Anhalt introduce the measurement in Sek I.
+        // Their full courses have a different route through these lessons.
         var upper = Stream.of(states).flatMap(land -> motionWalks(land, "SekII"));
-        var crossStage = Stream.of(states).filter(Set.of("BB", "HB", "NI", "NW")::contains)
+        var crossStage = Stream.of(states).filter(land -> !Set.of("ST", "SL", "SN").contains(land))
                 .flatMap(land -> motionWalks(land, "CrossStage"));
         return Stream.concat(upper, crossStage)
                 .flatMap(walk -> Stream.of(Arguments.of(walk, true), Arguments.of(walk, false)));
@@ -125,16 +125,23 @@ abstract class ClaudeV1SectionWalkSupport {
     private static Stream<Walk> motionWalks(String land, String stage) {
         boolean crossStage = "CrossStage".equals(stage);
         return Stream.of("GK", "LK", "GK+LK").map(course -> {
-            String view = "physik/de-" + land.toLowerCase(java.util.Locale.ROOT) + (crossStage ? "-" : "-sekii-")
+            boolean national = "DE".equals(land);
+            String stagePrefix = crossStage ? "" : "sekii-";
+            String view = (national ? "physik/de-de-gym-" + stagePrefix + "physics-"
+                    : "physik/de-" + land.toLowerCase(java.util.Locale.ROOT) + "-" + stagePrefix)
                     + ("LK".equals(course) ? "lk" : "gk") + ".view.json";
             String name = land + (crossStage ? " CrossStage " : " ") + course;
-            return new Walk(name, PHYSICS, "DE-" + land, stage, course, view, "physics-motion-cart", CART_OPENING);
+            return new Walk(name, PHYSICS, national ? "DE" : "DE-" + land, stage, course, view, "physics-motion-cart", CART_OPENING);
         });
     }
 
-    /** Only Saxony-Anhalt assesses the tangent in this set of courses. */
+    /** Each course must follow one of the two independently reviewed routes. */
     void walkUpperMotion(Walk walk, boolean autoPilot) throws Exception {
-        boolean preparation = !"DE-ST".equals(walk.jurisdiction());
+        boolean preparation = switch (walk.jurisdiction()) {
+            case "DE", "DE-ST", "DE-SL", "DE-SN", "DE-MV", "DE-SH" -> false;
+            case "DE-BB", "DE-HB", "DE-NI", "DE-NW", "DE-RP", "DE-HH", "DE-TH" -> true;
+            default -> throw new IllegalArgumentException(walk.name());
+        };
         Walk unit = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
                 "physics-motion-and-acceleration", null);
         Walk speed = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
@@ -145,6 +152,10 @@ abstract class ClaudeV1SectionWalkSupport {
         // Include the mathematics for acceleration up front. The learner earns the preparation in chat.
         creditExternalPrerequisites(unit, Set.of(TANGENT));
         newChat();
+        var openingMastery = learnerService.getMastery(learnerId);
+        for (String id : placedUnder(unit)) assertThat(openingMastery.getOrDefault(id, 0.0)).as(id).isZero();
+        assertThat(openingMastery.getOrDefault(TANGENT, 0.0)).isZero();
+        assertThat(openingMastery.getOrDefault(ACCELERATION, 0.0)).isZero();
         assertThat(placedUnder(speed)).containsExactlyInAnyOrderElementsOf(
                 preparation ? Set.of(ACCELERATION) : Set.of(TANGENT, TANGENT_EXAM));
         assertThat(placedUnder(speed, true)).contains(TANGENT);
@@ -152,7 +163,7 @@ abstract class ClaudeV1SectionWalkSupport {
         Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
         PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
         // The cart is shared across stages and levels. Check the actual selection, including both views for GK+LK.
-        String prefix = walk.jurisdiction().toLowerCase(java.util.Locale.ROOT)
+        String prefix = ("DE".equals(walk.jurisdiction()) ? "de-de" : walk.jurisdiction().toLowerCase(java.util.Locale.ROOT))
                 + ("CrossStage".equals(walk.stage()) ? "-gym-physics-" : "-gym-sekii-physics-");
         Set<String> resolvedViews = invoke(projection, "compositionViewIds");
         var physicsViews = resolvedViews.stream()
@@ -384,7 +395,12 @@ abstract class ClaudeV1SectionWalkSupport {
     String continueAfterCart(Walk walk, boolean autoPilot) throws Exception {
         List<String> chain = chain(walk);
         Set<String> own = placedUnder(walk);
-        String parent = walk.jurisdiction().equals("DE-SL") ? "physics-sl-unit-j7" : chain.get(chain.size() - 2);
+        // In the national full course an intermediate board contains only this unit.
+        // Continue in the chapter with the next goal, as on the actual learner map.
+        boolean chapter = "DE".equals(walk.jurisdiction()) && "CrossStage".equals(walk.stage())
+                && "physics-motion-and-acceleration".equals(walk.node());
+        String parent = "DE-SL".equals(walk.jurisdiction()) && "SekI".equals(walk.stage())
+                ? "physics-sl-unit-j7" : chain.get(chain.size() - (chapter ? 3 : 2));
         JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
         List<String> broader = StreamSupport.stream(navigation.required("navigationOptions").spliterator(), false)
                 .map(item -> StreamSupport.stream(item.required("goalIds").spliterator(), false).map(JsonNode::asText).toList())
@@ -392,6 +408,12 @@ abstract class ClaudeV1SectionWalkSupport {
         write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", broader));
         JsonNode outside = context();
         String next = chooseGoal(outside, autoPilot);
+        if ("physics-motion-and-acceleration".equals(walk.node()) && !"DE-ST".equals(walk.jurisdiction())) {
+            // After the independent speed task the next lesson must be reachable.
+            // Let AutoPilot make its own choice from that same offer.
+            if (!ACCELERATION.equals(activeId(outside))) assertThat(frontierIds(outside)).contains(ACCELERATION);
+            if (!autoPilot) next = ACCELERATION;
+        }
         assertThat(next).isNotBlank().isNotIn(own);
         activate(outside, next);
         return next;
@@ -413,6 +435,12 @@ abstract class ClaudeV1SectionWalkSupport {
         Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
         Set<String> prior = new LinkedHashSet<>();
         for (String id : own) prior.addAll(deps.transitivePrerequisites(id));
+        if ("physics-motion-and-acceleration".equals(walk.node()) && !own.contains(ACCELERATION)
+                && !"DE-ST".equals(walk.jurisdiction())) {
+            // The acceleration lesson is outside these nine goals. Supply its
+            // external mathematics, never the cart, the tangent or its exam.
+            prior.addAll(deps.transitivePrerequisites(ACCELERATION));
+        }
         prior.removeAll(own);
         prior.retainAll(visible.keySet());
         if (MEASUREMENT_OPENING.equals(walk.opening())) assertThat(prior).contains("ae67bcf1-f3ee-50d6-9a12-25a159dff659",
@@ -703,7 +731,8 @@ abstract class ClaudeV1SectionWalkSupport {
         learner.setAutoPilot(autoPilot);
         learner.setStrictMode(true);
         learner.setLearningStrategy("SEQUENTIAL");
-        Map<String, Object> root = new LinkedHashMap<>(Map.of("selected", true, "filterId", walk.jurisdiction(), "stage", walk.stage()));
+        Map<String, Object> root = new LinkedHashMap<>(Map.of("selected", true, "stage", walk.stage()));
+        if (!"DE".equals(walk.jurisdiction())) root.put("filterId", walk.jurisdiction());
         Map<String, Object> config = new LinkedHashMap<>();
         config.put(ROOT, root);
         if ("CrossStage".equals(walk.stage())) {

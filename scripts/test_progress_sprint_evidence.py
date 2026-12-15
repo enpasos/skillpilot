@@ -7,7 +7,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from progress_sprint_evidence import (CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, TANGENT, UNITS,
-                                      application_cases, exam_digest, motion_checks, review_digest, route_checks)
+                                      application_cases, exam_digest, motion_checks, review_digest, route_checks, shared_motion_checks)
 
 
 class SprintEvidenceTest(TestCase):
@@ -148,6 +148,43 @@ class SprintEvidenceTest(TestCase):
         self.assertEqual(stale["upper_bb"], valid["upper_bb"])
         stale = results(f"{GYM}/composition-views/mathematik/de-sn-seki.view.json")
         self.assertFalse(stale["axes_first"]["Sachsen"])
+
+    def test_tacho_and_acceleration_need_the_projected_choices_and_the_actual_lesson(self):
+        root = Path(__file__).resolve().parents[1]
+        status = json.loads((root / STATUS).read_bytes())
+        courses = [p for c in status["curricula"] for u in c.get("learningFlow", {}).get("units", [])
+                   if u["id"] == "S1.06" for p in u["projections"]]
+
+        def results(stale=None):
+            def read(path):
+                data = (root / path).read_bytes()
+                return data + b" " if path == stale else data
+
+            return {kind: {label: ok for label, ok, _ in cases}
+                    for _, kind, _, cases in shared_motion_checks(read, lambda path: status)}
+
+        tacho, acceleration = "upper_tacho", "upper_acceleration"
+        valid = results()
+        self.assertEqual(valid[tacho], dict.fromkeys(["Ohne Landeswahl", "Mecklenburg-Vorpommern",
+                         "Schleswig-Holstein", "Saarland · Oberstufe", "Sachsen · Oberstufe"], True))
+        self.assertEqual(valid[acceleration], dict.fromkeys(["Hamburg", "Rheinland-Pfalz", "Thüringen"], True))
+        for suffix, kind, name in (("DE-default|CrossStage|-|GK+LK", tacho, "Ohne Landeswahl"),
+                                   ("DE-SL|SekII|-|LK", tacho, "Saarland · Oberstufe"),
+                                   ("DE-TH|CrossStage|G8|GK+LK", acceleration, "Thüringen")):
+            joint, = [p for p in courses if any(k.endswith("|" + suffix) for k in p.get("offeringIds", []))]
+            with patch.dict(joint, accepted=False):
+                self.assertEqual(results()[kind], {**valid[kind], name: False})
+        stale = results(f"{GYM}/composition-views/physik/de-rp-lk.view.json")
+        self.assertEqual(stale[acceleration], {**valid[acceleration], "Rheinland-Pfalz": False})
+        stale = results(f"{GYM}/composition-views/physik/de-de-gym-physics-gk.view.json")
+        self.assertEqual(stale[tacho], {**valid[tacho], "Ohne Landeswahl": False})
+        stale = results(f"{GYM}/composition-views/mathematik/de-mv-gk.view.json")
+        self.assertEqual(stale[tacho], {**valid[tacho], "Mecklenburg-Vorpommern": False})
+        self.assertEqual(stale[acceleration], valid[acceleration])
+        stale = results(f"{GYM}/composition-views/mathematik/de-de-sekii-lk.view.json")
+        self.assertEqual(stale[tacho], {**valid[tacho], "Ohne Landeswahl": False})
+        stale = results(f"{GYM}/materials/physics/motion-tangent.json")
+        self.assertFalse(any(stale[tacho].values()) or any(stale[acceleration].values()))
 
     def test_routes_need_a_separate_review_of_the_actual_course_profiles(self):
         for _, name, subject, task_id, _, profiles in ROUTES:

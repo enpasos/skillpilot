@@ -5024,10 +5024,13 @@ for path in sorted(DIRECTORY.glob('*.view.json')):
         motion.add(path.name)
     if current != prior:
         changed[name] = prior.decode('utf-8')
-# Both sets replay to the pinned pre-cart bytes. The full ST course keeps its year 9 placement.
-excerpts = {f'de-{state}-sekii-{level}.view.json' for state in ('bb', 'st', 'hb', 'ni', 'nw') for level in ('gk', 'lk')}
-full = {f'de-{state}-{level}.view.json' for state in ('bb', 'hb', 'ni', 'nw') for level in ('gk', 'lk')}
-assert upper == excerpts | full
+# Keep every predecessor pinned, including the national chapter now shown in E.
+excerpts = {f'de-{state}-sekii-{level}.view.json' for state in
+            ('bb', 'st', 'hb', 'ni', 'nw', 'mv', 'sh', 'sl', 'sn', 'th', 'hh', 'rp') for level in ('gk', 'lk')}
+full = {f'de-{state}-{level}.view.json' for state in
+        ('bb', 'hb', 'ni', 'nw', 'mv', 'sh', 'th', 'hh', 'rp') for level in ('gk', 'lk')}
+national = {f'de-de-gym-{stage}physics-{level}.view.json' for stage in ('', 'sekii-') for level in ('gk', 'lk')}
+assert upper == excerpts | full | national
 assert upper <= motion and upper.isdisjoint(st | early)
 assert st == {'de-st-seki.view.json', 'de-st-gk.view.json', 'de-st-lk.view.json'}
 assert st <= motion and st.isdisjoint(early)
