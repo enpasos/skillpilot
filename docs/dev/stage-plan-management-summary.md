@@ -4,13 +4,21 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 15. Dezember 2026 – Warum zeigt der Tacho nur 2 m/s?
+
+**Was gelingt?** Zwei Wagen legen in drei Sekunden neun Meter zurück. An kurzen Messabschnitten schätzen Lernende, wie schnell der erste Wagen nach einer Sekunde ist. Am Graphen erklären sie, warum die Anzeige vom Durchschnitt abweicht. [Eine Übung](momentangeschwindigkeit.md) erreicht alle 51 Oberstufenangebote.
+
+**Wo hakt es?** In zehn Ländern steht der Vergleich als Vorbereitung im Lernweg. Ob Lernende ihn bei einer neuen Aufgabe selbst nutzen, ist dort noch offen.
+
+**Was bleibt offen?** Die gemeinsame Wagenfahrt bringt die Messübung in 78 weitere Angebote. Sechs Ideen sind fachlich geprüft, 16 von 115 Angeboten in `S1.06` abgenommen. Der ganze Weg bis zum [Lichtblitz](weg-a-lichtblitz.md) und die Erprobung mit einer erwachsenen Person stehen aus.
+
 ## 15. Dezember 2026, 09:12 MEZ – Hat der Wagen gebremst?
 
 **Was gelingt?** In Niedersachsen, Nordrhein-Westfalen und Bremen prüfen Lernende eine Vorhersage an ihrer eigenen Messung. 3,2 statt 3,0 Sekunden belegen für sich noch kein Bremsen. In Bremen schränken auch die beiden inneren Messpunkte die möglichen Geschwindigkeiten ein.
 
 **Wo hakt es?** [Die beiden Aufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261215-measurement-uncertainty-v1/assessment.md) verlangen ein begründetes Urteil. Ob die Toleranz vor der Messung feststand, lässt sich an einer fertigen Textantwort nur bedingt erkennen.
 
-**Was bleibt offen?** Der [PR #522](https://github.com/enpasos/skillpilot/pull/522) bringt `S1.06` lokal von 7 auf 16 der 115 Angebote. Die 18 neuen simulierten Chatdurchläufe starten mit Vorwissen. Die Erprobung mit einer erwachsenen Person steht aus. Für [Weg A](weg-a-aenderung-und-bestand.md) sind Geschichte und drei Originalaufgaben freigegeben. Als Nächstes führen wir die Länderfassungen zusammen.
+**Was bleibt offen?** Mit [#522](https://github.com/enpasos/skillpilot/pull/522) stehen alle drei Sprintziele auf `main`. In `S1.06` haben 16 statt 7 der 115 Angebote einen Nachweis. Die 18 neuen simulierten Chatdurchläufe starten mit Vorwissen. Die Erprobung mit einer erwachsenen Person steht aus. Für [Weg A](weg-a-aenderung-und-bestand.md) sind Geschichte und drei Originalaufgaben freigegeben. Als Nächstes führen wir die Länderfassungen zusammen.
 
 ## 15. Dezember 2026, 05:00 MEZ – Was lässt sich aus einer Messung schließen?
 

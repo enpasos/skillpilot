@@ -13,7 +13,8 @@ import { deriveLearnerUnitMapPreview } from '../src/utils/learnerNavigation/lear
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 import { buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
   placeUnitLearningResources, unitResourcePlacements } from '../src/components/learningUnitMap/unitLearningMaterialActions'
-import { isUnitMaterialSource } from '../src/utils/unitLearningMaterial'
+import { convertLearningGoal } from '../src/goalTypes'
+import { findUnitPracticeExercise, isUnitMaterialSource } from '../src/utils/unitLearningMaterial'
 import { selectPracticeCards } from '../src/utils/flashcardPractice'
 import { getSrsFilterTagsForGoal } from '../src/utils/srsTags'
 import { getLearningScopeRelations } from '../src/components/learningUnitMap/scopeRelations'
@@ -401,12 +402,37 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
   const tangentPractice = gym + '/materials/physics/motion-tangent.json'
   const stFiles: Record<string, string> = { ...files, [tangentPractice]: sha(readFileSync(resolve(root, tangentPractice), 'utf8')) }
   const practice = readGoalExercises(resolve(root, 'curricula')).filter(ex => ex.landscapeId === physics.landscapeId)
+  const localMaterials = repositoryUnitMaterials()
+  const common = localMaterials.find(m => m.unit.compositionNodeId === 'physics-motion-cart')!
+  const earlyPractice = localMaterials.find(m => m.unit.compositionNodeId === 'physics-motion-measurement')!
+  const goal = (g: LearningGoal) => convertLearningGoal(g, { landscapeId: physics.landscapeId })
+  for (const lang of ['de', 'en'] as const) {
+    for (const g of [measure, uniform, area]) {
+      const exercise = common.exercises.find(ex => ex.goalId === g.id)!
+      assert.deepEqual(findUnitPracticeExercise(goal(g), [], () => undefined, lang, practice), exercise[lang])
+    }
+    const selected = findUnitPracticeExercise(goal(measure), [earlyPractice.unit.compositionNodeId], () => earlyPractice, lang, practice)
+    assert.deepEqual(selected, earlyPractice.exercises.find(ex => ex.goalId === measure.id)![lang])
+    assert.notDeepEqual(selected, common.exercises.find(ex => ex.goalId === measure.id)![lang])
+    assert.equal(findUnitPracticeExercise({ ...goal(measure), landscapeId: math.landscapeId },
+      [], () => undefined, lang, practice), undefined)
+  }
   const exercises = practice.filter(ex => ex.goalId === tangent.id)
   assert.equal(exercises.length, 1)
   for (const lang of ['de', 'en'] as const) {
     const exercise = exercises[0][lang]
     assert(exercise.prompt.includes('H (2') && exercise.solution.includes('3 m/s') && exercise.solution.includes('2 m/s'))
-    assert(exercise.hint.trim() && (exercise.evidenceCriteria?.length ?? 0) >= 2)
+    assert(exercise.hint.trim() && (exercise.evidenceCriteria?.length ?? 0) >= 3)
+    const decimal = (n: number) => lang === 'de' ? String(n).replace('.', ',') : String(n)
+    for (const n of [0.9, 0.81, 1.1, 1.21]) assert(exercise.prompt.includes(decimal(n)))
+    for (const n of [1.9, 2.1]) assert(exercise.solution.includes(decimal(n) + ' m/s'))
+    for (const segment of ['AP', 'PB', 'AB', 'PH']) {
+      assert(exercise.prompt.includes(segment) && exercise.solution.includes(segment))
+    }
+    assert(exercise.solution.includes('4 m/s') && exercise.solution.includes('−2 m/s'))
+    const distinction = exercise.evidenceCriteria![0]
+    assert(distinction.includes(lang === 'de' ? 'Zeitspanne' : 'interval'))
+    assert(distinction.includes(lang === 'de' ? 'Beweis' : 'proof'))
   }
   const stOffers: Record<string, string> = {}
   const mathOffers: Record<string, string> = {}
@@ -527,7 +553,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       assert.equal(id, board, context)
       assert(edge.source.endsWith(':' + source) && edge.target.endsWith(':' + target), context)
     }
-    return { regular, check, seeds }
+    return { regular, check, seeds, trail }
   }
   const partners = single.filter(v => v.scope.jurisdiction === 'DE-SL' && v.scope.courseProfile)
   assert.equal(partners.length * paired.length, 4)
@@ -553,9 +579,14 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     const lower = m.scope.stage === 'SekI'
     assert.equal(partners.length, lower ? 1 : 2)
     for (const p of partners) {
-      const { regular, check, seeds } = bridges(m, p)
+      const { regular, check, seeds, trail } = bridges(m, p)
       regular(axes)
       regular(axesExam.id)
+      // The authored exam remains in 7/8. The learner map places this single-skill
+      // assessment with its goal in 5/6. It is not a prerequisite of the cart.
+      const axesPath = trail.get(axes)!
+      assert(axesPath.some(id => id.endsWith(':math-layout-seki-j5-6')), m.viewId)
+      assert.deepEqual(trail.get(axesExam.id), axesPath, m.viewId)
       regular(measure.id)
       for (const target of [diagram.id, find('13b338eb').id]) {
         check(axes, target, '__unit__:sek1', 'math-layout-seki-j5-6', 'physics-st-unit-j6')

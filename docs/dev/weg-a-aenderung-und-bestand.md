@@ -4,7 +4,7 @@
 
 Ein Wagen fährt los, bremst und kehrt um. Am Ende steht er wieder am Start. Hat er sich also gar nicht bewegt? Wer nur Anfang und Ende vergleicht, übersieht die ganze Fahrt.
 
-**Was verrät die Messung?** Wir markieren die Orte des Wagens in gleichen Zeitabständen. Je steiler der Graph des Ortes über der Zeit steigt, desto schneller fährt der Wagen vorwärts. Auf dem Rückweg fällt die Linie. Aus zwei Messpunkten kennen wir die mittlere Geschwindigkeit dazwischen. Für eine Aussage über einen bestimmten Augenblick brauchen wir engere Messungen und müssen wissen, wie genau sie sind.
+**Was verrät die Messung?** Wir markieren die Orte des Wagens in gleichen Zeitabständen. Je steiler der Graph des Ortes über der Zeit steigt, desto schneller fährt der Wagen vorwärts. Auf dem Rückweg fällt die Linie. Aus zwei Messpunkten kennen wir die mittlere Geschwindigkeit dazwischen. Was zeigt der Tacho genau jetzt? [Engere Messungen](momentangeschwindigkeit.md) helfen bei der Schätzung. Auch bei einer sehr kurzen Messung bleibt ein Zeitintervall.
 
 **Lässt sich die Fahrt zurückgewinnen?** Nun zeigt das Gerät nur noch die Geschwindigkeit mit Vorzeichen. Der Wagen fährt drei Sekunden mit 2 m/s vorwärts, dann zwei Sekunden mit 3 m/s zurück. Die beiden Rechtecke im Diagramm erklären beides. Die Ortsänderungen heben sich auf, die Strecken addieren sich zu zwölf Metern. Für den genauen Ort fehlt uns noch der Startpunkt.
 
@@ -24,4 +24,4 @@ Ein Wagen fährt los, bremst und kehrt um. Am Ende steht er wieder am Start. Hat
 
 Beide Mathematikaufgaben stammen aus Teil B auf erhöhtem Niveau, einmal mit wissenschaftlichem Taschenrechner und einmal zusätzlich mit modularem Mathematiksystem. Die Physikaufgabe stammt aus dem G8 ohne diese Niveauteilung. Die Deckblätter regeln die Auswahl durch den Fachausschuss und die Gesamtzeit (300 bzw. 180 Minuten). Die Bewertungseinheiten (BE) gelten je Ausschnitt. Die Aufgaben sind getrennte Vergleichsfälle.
 
-**Nächster Schritt** · Wir führen zuerst die bisherigen Fassungen von `S1.06` zusammen. Die neue [Bogenaufgabe](kern-vertiefung-erweiterung.md) soll zeigen, ob Lernende den Zusammenhang in einer unbekannten Situation selbst erkennen.
+**Wie wir den Weg prüfen** · Die neue [Bogenaufgabe „Ein Lichtblitz für die Solarzelle“](weg-a-lichtblitz.md) verbindet die Bewegung einer Solarzelle mit der Ladung eines Blitzgeräts. Wer die Zusammenhänge verstanden hat, kann dem Labor eine funktionierende Einstellung empfehlen. Der vollständige Durchgang mit dem bis dahin verfügbaren Wissen steht noch aus.

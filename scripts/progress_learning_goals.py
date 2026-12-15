@@ -35,6 +35,7 @@ def _passed(row):
 def subject_result(name, expected, status):
     """Count complete units, complete routes and complete offerings separately."""
     result = {"subject": name, "total": len(expected), "done": [], "paths": [], "places": [],
+              "blocks": [], "offers": [],
               "maturity": status.get("maturity"), "known": False, "placesKnown": False, "allPathsKnown": False}
     scope = status.get("learningFlow")
     if not scope or scope.get("schemaVersion") != 1:
@@ -46,10 +47,26 @@ def subject_result(name, expected, status):
     by_unit = {}
     for key, unit in units.items():
         projections = _index(unit["projections"], "key")
+        # A course selection may reuse a projection. QA also checks internal
+        # variants that cannot be chosen. Never count either by the view ID.
+        choices = {}
         for p in projections.values():
             if p["jurisdiction"] not in COUNTRIES:
                 raise ValueError("Unbekannte Landeszuordnung in der Einheitenprüfung.")
-            by_place[p["jurisdiction"]].append(p["accepted"] is True)
+            ids = p.get("offeringIds", [])
+            if not isinstance(ids, list):
+                raise ValueError("Unklare Kursauswahl in der Einheitenprüfung.")
+            for identifier in ids:
+                if not isinstance(identifier, str) or not identifier or identifier in choices:
+                    raise ValueError("Unklare oder doppelte Kursauswahl in der Einheitenprüfung.")
+                choices[identifier] = p["accepted"] is True
+                by_place[p["jurisdiction"]].append(choices[identifier])
+        passed = {code for code, p in projections.items() if p["accepted"] is True and p.get("offeringIds")}
+        if choices:
+            result["offers"].append({"unit": key, "checked": sum(choices.values()), "total": len(choices)})
+        for block in _index(unit.get("reviewedBlocks", []), "goalId").values():
+            if block["projectionKey"] in passed and block["taskId"] and block["title"]:
+                result["blocks"].append({"unit": key, **block})
         by_unit[key] = (bool(projections) and _passed(unit) and
                         all(p["accepted"] is True for p in projections.values()))
     result["known"] = True
@@ -75,7 +92,11 @@ def summarize(units, quality):
         subjects.append(subject_result(name, expected, records.get(landscape, {})))
     places = [place for place in COUNTRIES if all(place in s["places"] for s in subjects)]
     paths = [p for subject in subjects for p in subject["paths"]]
-    return {"subjects": subjects, "total": len(units), "done": sum(len(s["done"]) for s in subjects),
+    offers = [o for s in subjects for o in s["offers"]]
+    return {"blockCount": sum(len(_index(s["blocks"], "goalId")) for s in subjects),
+            "offerCount": sum(o["checked"] for o in offers), "offerTotal": sum(o["total"] for o in offers),
+            "offerUnits": [o["unit"] for o in offers],
+            "subjects": subjects, "total": len(units), "done": sum(len(s["done"]) for s in subjects),
             "places": places, "placesTotal": len(COUNTRIES), "pathCount": sum(p["passed"] for p in paths),
             "pathTotal": len(paths) if all(s["allPathsKnown"] for s in subjects) else None,
             "placesKnown": all(s["placesKnown"] for s in subjects),

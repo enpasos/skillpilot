@@ -6545,6 +6545,9 @@ function renderMarkdownDe(status: StatusDocument): string {
 async function generateStatus(inputs: VerificationInputReader, assertCurrent: () => void) {
   const shouldCheck = process.argv.includes('--check')
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/learningFlowInventory.ts'))
+  inputs.readText(resolve(repoRoot, 'app/scripts/reportMathPhysicsNativeInventory.ts'))
+  inputs.readText(resolve(repoRoot, 'app/src/utils/unitLearningMaterial.ts'))
+  inputs.readText(resolve(repoRoot, 'app/src/goalTypes.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/learningFlowQuality.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/nationalStageProjection.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/explicitAtomicRouteEndpoints.ts'))

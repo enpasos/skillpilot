@@ -75,7 +75,7 @@ Die Selbstständigkeit wächst in drei Stufen.
 - **Kern** ist, was ein Bogen braucht, um seine Idee zu Ende zu erzählen. Bayern ist unser fachlicher Vergleich. Ein wichtiges Thema fällt nicht weg, weil einzelne Länder es nicht führen.
 - **Tiefe** ist dieselbe Frage, strenger gestellt: eine Herleitung, ein Beweis, ein allgemeiner Fall. **Umfang** ist eine weitere Frage. Beides sind Zusätze mit eigener Aufgabe und eigenen Karten.
 - **Ein Baustein trägt genau eine Idee.** Stecken zwei darin, wird er geteilt, für alle Länder gleich. Beispiele: Umkehrfunktion und Logarithmus, Vektorprodukt und Spatprodukt, einseitiger und zweiseitiger Test. Ein Satz mehr oder weniger in einem Lehrplan ist kein Grund zu teilen.
-- **Pflicht** wird ein Baustein, wenn der Lehrplan sein Thema für den Kurs verlangt. Eine amtliche Fundstelle je Baustein und Geltungsbereich genügt. Wir halten Niveau, Zeitpunkt und ausdrücklich ausgeschlossene Verfahren fest. Eine solche Methode darf das Bestehen dort nicht bestimmen. Die Zuordnung zu den einzelnen Lernzielen bleibt nachvollziehbar.
+- **Pflicht** wird ein Baustein, wenn der Lehrplan sein Thema für den Kurs verlangt. Wir prüfen, welche Leistung unter welcher Bezeichnung verlangt wird, was frühere Jahrgänge vorbereiten und welche späteren Anwendungen sie brauchen. Eine amtliche Fundstelle je Baustein und Geltungsbereich genügt. Wir halten Niveau, Zeitpunkt und ausdrücklich ausgeschlossene Verfahren fest. Eine solche Methode darf das Bestehen dort nicht bestimmen. Die Zuordnung zu den einzelnen Lernzielen bleibt nachvollziehbar.
 - **Der Kern kommt ohne Zusätze aus.** Wir nehmen jeden Zusatz testweise heraus und prüfen, ob der Abschluss weiterhin erreichbar und lösbar ist. Fehlt im Kurs ein nötiger Schritt, vermitteln wir ihn vor der ersten Anwendung. Eine eigenständige Vorbereitung heißt `prerequisiteOnly` und hat keine Pflichtprüfung.
 - **Karten gehören zu ihrem Baustein.** Wer ihn nicht im Kurs hat, bekommt seine Karten nicht.
 
@@ -104,7 +104,7 @@ Nach dem siebten Sprint bauen wir zuerst Weg A, dann Weg B, danach Bogen für Bo
 | Station | Einheit | Was dazukommt |
 | ---: | --- | --- |
 | 1 | `MA2.04`, `S1.02` | Steigung einer Geraden, Weg-Zeit-Diagramm |
-| 2 | **`S1.06`**, hier beginnen wir | Geschwindigkeit als Steigung, Ortsänderung als vorzeichenbehaftete Fläche, Strecke als Fläche unter dem Betrag der Geschwindigkeit |
+| 2 | **`S1.06`**, hier beginnen wir | [Mittlere und momentane Geschwindigkeit](momentangeschwindigkeit.md) in allen Kursen, Ortsänderung als vorzeichenbehaftete Fläche, Strecke als Fläche unter dem Betrag der Geschwindigkeit |
 | 3 | `S1.07` | Beschleunigung |
 | 4 | `MA2.13`, `MA2.14`, `MA2.16` | Momentanrate, Ableitung, größter Wert und schnellste Änderung |
 | 5 | `MA2.18`, `MA2.18b` | Integral und Hauptsatz |

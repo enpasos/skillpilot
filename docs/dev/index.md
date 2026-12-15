@@ -19,7 +19,7 @@ Durable curriculum semantics belong in `docs/concept/`, QA contracts in `docs/qa
 
 ## Mathematics and physics · next implementation steps
 
-Start with [the common subject design](kern-vertiefung-erweiterung.md) and [path A](weg-a-aenderung-und-bestand.md). The [dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) and [unit notes](merkliste.md) give the inventory and open findings (German). The [skill graph](../concept/skill-graph/index.md) defines the rules in force.
+Start with [the common subject design](kern-vertiefung-erweiterung.md) and [path A](weg-a-aenderung-und-bestand.md). The [draft problem](weg-a-lichtblitz.md) brings the two subjects together. The [velocity example](momentangeschwindigkeit.md) compares all 16 Länder. The [dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) and [unit notes](merkliste.md) give the inventory and open findings (German). The [skill graph](../concept/skill-graph/index.md) defines the rules in force.
 
 ## Stage plans and delivery
 
@@ -172,7 +172,7 @@ Dauerhafte Fachkonzepte liegen unter `docs/concept/`, QS-Verträge unter `docs/q
 
 ## Mathematik und Physik · nächste Umsetzungsschritte
 
-[Mathematik und Physik als stimmiges Ganzes](kern-vertiefung-erweiterung.md) beschreibt das Vorgehen. [Weg A](weg-a-aenderung-und-bestand.md) führt vom Wagen bis zum Kondensator. Das [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) enthält den Bestand und die Prüfungen, die [Merkliste](merkliste.md) die offenen Einzelfälle. Die geltenden Regeln stehen im [Skill-Graph-Konzept](../concept/skill-graph/index.md).
+[Mathematik und Physik als stimmiges Ganzes](kern-vertiefung-erweiterung.md) beschreibt das Vorgehen. [Weg A](weg-a-aenderung-und-bestand.md) führt vom Wagen bis zum Kondensator. Die [Bogenaufgabe](weg-a-lichtblitz.md) verbindet beide Fächer. Das [Tachobeispiel](momentangeschwindigkeit.md) zeigt den gemeinsamen Kern in allen 16 Ländern. Das [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) enthält den Bestand und die Prüfungen, die [Merkliste](merkliste.md) die offenen Einzelfälle. Die geltenden Regeln stehen im [Skill-Graph-Konzept](../concept/skill-graph/index.md).
 
 ## Stufenpläne und Lieferstand
 

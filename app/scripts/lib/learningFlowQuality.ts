@@ -6,6 +6,8 @@ import { KNOWN_JURISDICTIONS } from '../../src/utils/jurisdictionMetadata.ts'
 export interface ExpectedProjection {
   key: string
   jurisdiction: string
+  /** Setup choices sharing this exact projection. No effect on the review decision. */
+  offeringIds?: string[]
   /** The part of this unit required here, including preparations but excluding omitted extensions. */
   requiredGoalIds: string[]
 }
@@ -117,7 +119,17 @@ export interface LearningFlowQuality {
   inventoryComplete: boolean
   projectionsComplete: boolean
   pathsComplete: boolean
-  units: (Verdict & { id: string; projections: { key: string; jurisdiction: string; accepted: boolean }[] })[]
+  units: (Verdict & {
+    id: string
+    projections: {
+      key: string; jurisdiction: string; accepted: boolean
+      offeringIds?: string[]
+      /** Bilingual exercises at a learning place, including preparation. No credit for mastery. */
+      practiceGoalIds?: string[]
+    }[]
+    /** Reporting only. One accepted example per idea, never an input to another course or to M8. */
+    reviewedBlocks?: { goalId: string; title: string; taskId: string; projectionKey: string }[]
+  })[]
   paths: (ExpectedPath & Verdict)[]
   eligible: boolean
 }

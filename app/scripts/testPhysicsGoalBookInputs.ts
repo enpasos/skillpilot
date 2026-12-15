@@ -2254,9 +2254,18 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   assert.deepEqual(q43.allowedDelta.appended, ['DE/Gymnasium/materials/mathematik/he-q4-complex-numbers.json'])
   const raw = readFileSync(resolve(repoRoot, q43.after.path), 'utf8')
   const registry = JSON.parse(raw) as {
-    materials: string[]; goalExercises?: string[]; reviewedPlanningReleases: Record<string, string>
+    materials: string[]; goalExercises?: string[]; sharedUnitExercises?: unknown; reviewedPlanningReleases: Record<string, string>
   }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
+  // Explicit optional reuse changes no source unit or planning release.
+  assert.deepEqual(registry.sharedUnitExercises, [{
+    material: 'DE/Gymnasium/materials/physics/motion-cart.json',
+    goalIds: ['ce431132-dfc4-42c2-aff6-bd72035190f8', '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd',
+      '1e459a1b-4159-5049-84eb-9928129c1610'],
+  }])
+  delete registry.sharedUnitExercises
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    'bd662e0f39cefb2c3b4e09b0d574339532fe711d9af208acc2329b707b91ab13')
   // The two new standalone exercises extend only goalExercises.
   assert(registry.goalExercises)
   const addedPractice = registry.goalExercises.splice(-motionExtensions.length)

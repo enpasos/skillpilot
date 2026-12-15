@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { isAbsolute, resolve } from 'node:path'
-import { decodeGoalSetBits, goalSetBits } from './reportMathPhysicsNativeInventory'
+import type { LearningFlowQuality } from './lib/learningFlowQuality'
+import { decodeGoalSetBits, goalSetBits, listRepositorySchoolOfferings } from './reportMathPhysicsNativeInventory'
 
 const root = resolve(import.meta.dirname, '../..')
 
@@ -134,6 +135,44 @@ const motionExtensions = [
     origin: 'fb45c7a0-61e2-553b-aeac-5c815b1870b7', lands: ['DE-HB'] },
 ]
 const physics = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
+// A matching total could hide a missing setup choice behind an internal QA
+// configuration. Compare the exact backend selections and their actual views.
+const catalog = JSON.parse(readFileSync(resolve(root,
+  'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'), 'utf8'))
+const courseRows = rows.filter(r => r.landscapeId === physics)
+assert.deepEqual(courseRows.map(r => r.key).sort(), listRepositorySchoolOfferings([catalog]).map(r => r.key).sort())
+const status = JSON.parse(readFileSync(resolve(root, 'docs/qa-ci/status/curriculum-quality-status.json'), 'utf8'))
+const flow: LearningFlowQuality = status.curricula.find((c: { landscapeId: string }) => c.landscapeId === physics).learningFlow
+const motion = flow.units.find(u => u.id === 'S1.06')!
+const byOffer = new Map<string, string>()
+for (const p of motion.projections) for (const key of p.offeringIds!) {
+  assert(!byOffer.has(key), key)
+  byOffer.set(key, p.key.split(':')[0])
+}
+const measurement = 'ce431132-dfc4-42c2-aff6-bd72035190f8'
+const instant = 'bf8517a9-142b-5789-826a-767f3b277998'
+const speedExam = '235a6d5f-efc1-5c67-8cf4-c7301c82f6de'
+// Fixture for the current extra exam, independent of the common learning goal.
+// A change of both roles together must be visible to the reviewer as well.
+const speedExamLands = new Set(['DE', 'DE-HE', 'DE-MV', 'DE-SH', 'DE-SL', 'DE-SN', 'DE-ST'])
+for (const row of courseRows) {
+  const group = classes[row.membershipClass]
+  const targets = new Set(decodeGoalSetBits(pool, group.targetBits))
+  const seeds = new Set(decodeGoalSetBits(pool, group.seedTargetBits))
+  const upper = row.scope.stage !== 'SekI'
+  const ownExam = upper && speedExamLands.has(row.scope.jurisdiction ?? 'DE')
+  if (upper) assert(targets.has(instant), row.key)
+  assert.equal(seeds.has(instant), ownExam, row.key)
+  assert.equal(seeds.has(speedExam), ownExam, row.key)
+  assert.equal(targets.has(speedExam), ownExam, row.key)
+  if (targets.has(measurement)) {
+    const ids = row.mergedFromViewIds.length ? row.mergedFromViewIds : [row.viewId]
+    assert.equal(byOffer.get(row.key), ids.join('+'), row.key)
+    byOffer.delete(row.key)
+  }
+}
+assert.deepEqual([...byOffer.keys()], [], 'S1.06 reports courses without a measurement in the backend')
+
 for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
   const decks = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === deckGoal)
   assert.equal(decks.length, 1)

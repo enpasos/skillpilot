@@ -92,9 +92,10 @@ export function courseUnitAwardInputs(repositoryRoot: string, courseDirectory: s
   for (const path of validationSources) read(path)
   // The recorded course has no shared exercise. A new matching exercise would
   // invalidate the comparison with the archived coach conversations.
-  for (const exercise of json<{ goalExercises?: string[] }>('curricula/unit-learning-materials.json').goalExercises ?? []) {
-    read('curricula/' + exercise)
-  }
+  const exercises = json<{ goalExercises?: string[]; sharedUnitExercises?: { material: string }[] }>(
+    'curricula/unit-learning-materials.json')
+  for (const exercise of exercises.goalExercises ?? []) read('curricula/' + exercise)
+  for (const { material } of exercises.sharedUnitExercises ?? []) read('curricula/' + material)
   read(course + '/curriculum_manifest.json')
   const catalog = course + '/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
   read(catalog)

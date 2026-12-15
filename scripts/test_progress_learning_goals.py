@@ -17,6 +17,8 @@ def record(name, unit):
     projections = [{"key": code + ":GK", "jurisdiction": code, "accepted": True}
                    for code in goals.COUNTRIES]
     projections.append({"key": "DE-HE:LK", "jurisdiction": "DE-HE", "accepted": True})
+    for p in projections:
+        p["offeringIds"] = [p["key"]]
     return {"landscapeId": goals.SUBJECTS[name][1], "maturity": "M7", "learningFlow": {
         "schemaVersion": 1, "pathsComplete": True, "projectionsComplete": True,
         "units": [{"id": unit, "projections": projections, "accepted": True, "blockers": []}],
@@ -47,6 +49,38 @@ class LearningProgress(unittest.TestCase):
         result = self.summary()
         self.assertEqual((result["done"], result["pathCount"], result["pathTotal"]), (1, 1, 2))
         self.assertEqual(set(result["places"]), set(goals.COUNTRIES) - {"DE-HE"})
+
+    def test_one_reviewed_idea_does_not_count_once_per_course_or_require_a_complete_unit(self):
+        profile = self.unit["projections"][0]
+        block = {"goalId": "g", "taskId": "t", "title": "Die Fahrt messen", "projectionKey": profile["key"]}
+        self.unit.update(accepted=False, blockers=["another-offer:chat"], reviewedBlocks=[block])
+        self.unit["projections"][-1]["accepted"] = False
+        result = self.summary()
+        self.assertEqual((result["blockCount"], result["offerCount"], result["offerTotal"]), (1, 35, 36))
+        self.assertEqual((result["done"], result["pathCount"]), (1, 1))
+        profile["accepted"] = False
+        self.assertEqual(self.summary()["blockCount"], 0)
+        profile["accepted"] = True
+        self.unit["reviewedBlocks"].append(dict(block))
+        with self.assertRaises(ValueError):
+            self.summary()
+
+    def test_offers_count_selectable_durations_and_never_count_internal_controls(self):
+        shared, internal = self.unit["projections"][:2]
+        shared.update(offeringIds=["G8", "G9"], accepted=False)
+        internal.update(offeringIds=[], accepted=True)
+        result = self.summary()
+        self.assertEqual((result["offerCount"], result["offerTotal"]), (34, 36))
+        internal["offeringIds"] = ["G9"]
+        with self.assertRaises(ValueError):
+            self.summary()
+
+    def test_a_legacy_report_does_not_invent_offered_courses(self):
+        for row in self.rows:
+            for p in row["learningFlow"]["units"][0]["projections"]:
+                del p["offeringIds"]
+        result = self.summary()
+        self.assertEqual((result["offerCount"], result["offerTotal"]), (0, 0))
 
     def test_partial_inventory_and_missing_or_obsolete_proof(self):
         self.flow.update(pathsComplete=False, projectionsComplete=False)

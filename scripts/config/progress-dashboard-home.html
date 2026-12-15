@@ -632,14 +632,19 @@ $('sprint').addEventListener('click',event=>{
 })
 function goalSummary(g) {
   const box = (title,done,total,text) => `<article class="panel"><h3>${title}</h3>
-    <p class="score"><strong>${num(done)}</strong> ${total == null ? 'belegt' : 'von '+num(total)}</p>
+    <p class="score">${done == null ? 'Noch nicht erfasst' :
+      `<strong>${num(done)}</strong> ${total == null ? 'belegt' : 'von '+num(total)}`}</p>
     <p>${text}</p></article>`
+  const scope = g.offerUnits || []
+  const covered = scope.length === 1 ? 'Einheit ' + html(scope[0]) : num(scope.length) + ' erfasste Einheiten'
   return box('Lernwege bis zum Abitur',g.pathCount,g.pathTotal,
     g.pathTotal == null ? 'Die vollständige Liste der Abschlussleistungen ist noch offen.' : 'Neue Aufgaben auf Abiturniveau selbstständig lösen und begründen.') +
-    box('Vollständig geprüfte Einheiten',g.done,g.total,g.subjects.map(s=>
-      `${html(s.subject)} ${num(s.done.length)}/${num(s.total)}`).join(' · ')) +
-    box('Geprüfte Kursangebote',g.places.length,g.placesTotal,
-      '16 Länder und der Fachkurs ohne Landeswahl. ' + (g.placesKnown ? 'Es zählen jeweils beide Fächer.' : 'Die Erfassung läuft noch.'))
+    box('Fachlich geprüfte Bausteine',g.offerTotal ? g.blockCount : null,null,
+      'Vollständig geprüfte Einheiten · ' + num(g.done) + ' von ' + num(g.total) + '. ' +
+      g.subjects.map(s=>html(s.subject)+' '+num(s.done.length)+'/'+num(s.total)).join(' · ')) +
+    box('Geprüfte Kursangebote',g.offerTotal ? g.offerCount : null,g.offerTotal || null,
+      (scope.length ? covered + '. ' : '') + (g.placesKnown ? 'Alle Angebote erfasst.' : 'Die Erfassung läuft noch.') +
+      ' 16 Länder und der Fachkurs ohne Landeswahl.')
 }
 function programForecast(g) {
   const p = g.planning
@@ -660,18 +665,21 @@ function programForecast(g) {
 }
 function basis(g) {
   const status = g.subjects.map(s=>{
+    const blocks = (s.blocks || []).map(b=>html(b.unit)+' · '+html(b.title))
     const paths = s.paths.map(p=>`${html(p.label)} (${p.passed?'geprüft':'offen'})`)
     return `<li><strong>${html(s.subject)} · ${html(s.maturity || 'Stand offen')}</strong>
       · ${s.done.map(html).join(', ') || 'Noch keine vollständig geprüfte Einheit'}
       · ${s.places.map(code=>code==='DE'?'ohne Landeswahl':html(code)).join(', ') || 'Kein vollständig geprüftes Angebot'}
+      ${blocks.length ? '<ul>'+blocks.map(title=>'<li>'+title+'</li>').join('')+'</ul>' : ''}
       ${paths.length ? '<br>'+paths.join(' · ') : ''}</li>`
   }).join('')
   return `${programForecast(g)}
     ${githubLink(g.dossier,'Dossier')}<a href="./lernfluss/">Prüfungen und CI</a>
     <details id="evidence"><summary>${arrow}Wie wird gezählt?</summary>
       <ul><li>Ein Lernweg zählt, wenn die Vorbereitung bis zur selbstständigen Anwendung auf Abiturniveau geprüft ist. Jede Einheit hat ihr eigenes Lernziel.</li>
+      <li>Ein Baustein zählt einmal, sobald seine Idee in einem geprüften Angebot mit eigener Aufgabe, Übung und Lernkarte belegt ist. Weitere Angebote derselben Einheit zählen jeweils für sich.</li>
       <li>Eine Einheit zählt einmal, wenn Lernversprechen, Lernweg, Abschluss und Coach-Chat für alle zugehörigen Angebote geprüft sind. Der Meilenstein M8 setzt für das ganze Fach gültiges M7 und vollständige Nachweise voraus.</li>
-      <li>Ein Land zählt, wenn in beiden Fächern alle angebotenen Stufen und Kursvarianten geprüft sind. Für den Fachkurs ohne Landeswahl gilt dasselbe.</li>
+      <li>${num(g.places.length)} von ${num(g.placesTotal)} vollständig geprüft. Ein Land zählt, wenn in beiden Fächern alle angebotenen Stufen und Kursvarianten geprüft sind. Für den Fachkurs ohne Landeswahl gilt dasselbe.</li>
       ${!g.known || !g.placesKnown || g.pathTotal == null ? '<li>Die zentrale Auswertung erfasst den Umfang noch nicht vollständig. Angezeigt werden nur belegte Abschlüsse.</li>' : ''}
       ${status}</ul></details>`
 }

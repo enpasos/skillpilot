@@ -731,11 +731,31 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
         shared_paths = inventory.get("goalExercises", [])
         if not isinstance(shared_paths, list):
             return [f"{catalog}: expected an array of goal exercise paths"]
+        releases = inventory.get("sharedUnitExercises", [])
+        if not isinstance(releases, list):
+            return [f"{catalog}: sharedUnitExercises must be an array"]
     except (OSError, ValueError, jsonschema.SchemaError) as error:
         return [str(error)]
 
     errors = []
     goal_keys = set()
+    # A release selects exercises from a registered unit. It never opens another file.
+    shared_units = {}
+    for i, release in enumerate(releases):
+        location = f"{catalog} $.sharedUnitExercises[{i}]"
+        if not isinstance(release, dict) or set(release) != {"material", "goalIds"}:
+            errors.append(f"{location}: expected exactly material and goalIds")
+            continue
+        source, ids = release["material"], release["goalIds"]
+        if not isinstance(source, str) or not source.strip() or paths.count(source) != 1 or source in shared_units:
+            errors.append(f"{location}: expected a unique registered material")
+            continue
+        if (not isinstance(ids, list) or not ids or not all(isinstance(g, str) and g.strip() for g in ids)
+                or len(set(ids)) != len(ids)):
+            errors.append(f"{location}: expected unique nonempty goalIds")
+            continue
+        shared_units[source] = set(ids)
+
     for i, entry in enumerate(paths + shared_paths):
         is_shared = i >= len(paths)
         if not isinstance(entry, str) or not entry.strip() or Path(entry).is_absolute() or PureWindowsPath(entry).drive:
@@ -759,12 +779,23 @@ def validate_unit_learning_materials(curricula_dir, schema_path=UNIT_MATERIAL_SC
             errors.append(f"{path} {error.json_path}: {error.message}")
         if file_errors:
             continue
-        if is_shared:
-            for row in material["exercises"]:
-                key = material["landscapeId"], row["goalId"]
+        if is_shared or entry in shared_units:
+            landscape = material["landscapeId"] if is_shared else material["unit"]["landscapeId"]
+            selected_ids = None if is_shared else shared_units[entry]
+            exercises = material.get("exercises", [])
+            if selected_ids is not None:
+                for missing in sorted(selected_ids.difference(row["goalId"] for row in exercises)):
+                    errors.append(f"{path}: missing unit exercise for {missing}")
+            for row in exercises:
+                if selected_ids is not None and row["goalId"] not in selected_ids:
+                    continue
+                key = landscape, row["goalId"]
+                if row.get("requiredForRegularLearning"):
+                    errors.append(f"{path}: cannot share required exercise {key}")
                 if key in goal_keys:
                     errors.append(f"{path}: duplicate goal exercise {key}")
                 goal_keys.add(key)
+        if is_shared:
             continue
         if version in (3, 4) and "guidedStudyOrder" in material:
             order = material["guidedStudyOrder"]

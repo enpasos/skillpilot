@@ -4,8 +4,13 @@ import { createHash } from 'node:crypto'
 import { basename, dirname, isAbsolute, resolve, sep } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
+import type { GoalExercise, MapPracticeExercise, MapPracticeMaterial } from '../../src/components/learningUnitMap/types'
+import { convertLearningGoal } from '../../src/goalTypes'
+import { findUnitPracticeExercise, isUnitMaterialSource } from '../../src/utils/unitLearningMaterial'
 import type { CompositionView, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
 import { viewUnitPreparationPlacements } from '../../src/utils/authoring/compositionViewLearningUnits'
+import { compareLearnerCompositionScopeMatches, scoreLearnerCompositionScope } from '../../src/utils/learnerCompositionScopeMatching'
+import { listRepositorySchoolOfferings } from '../reportMathPhysicsNativeInventory'
 import { UnitGraph } from './learningUnitContracts'
 import { evaluateLearningFlowQuality, type ExpectedUnit, type LearningFlowInput,
   type ProjectionInput, type Review, type TaskRow, type UnitInput } from './learningFlowQuality'
@@ -223,6 +228,21 @@ function motionCards(root: string, inputs: VerificationInputReader, catalog: Ski
   })
 }
 
+type MotionPlace = { id: string; ancestry: string[]; own: string[]; prepared: string[] }
+
+function practiceScopes(places: MotionPlace[], id: string) {
+  return places.filter(p => p.own.includes(id) || p.prepared.includes(id))
+    .map(p => [p.id, ...p.ancestry.slice().reverse()])
+}
+
+/** Bind the nearest material on this path. A later unit can repeat a goal. */
+function materialAt(viewIds: string[], landscapeId: string, compositionNodeId: string) {
+  const compositionViewId = viewIds.length === 1 ? viewIds[0] : 'merged:' + viewIds.join('+')
+  return (material: MapPracticeMaterial) => isUnitMaterialSource(material, {
+    landscapeId, extendedData: { compositionViewId, compositionNodeId },
+  })
+}
+
 /**
  * S1.06 is the first real comparison. Derive roles and placements from the learner's tree
  * (including merged courses, stored course differences and the catalog fallback).
@@ -327,17 +347,21 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       const row = localGoal(graph.goal(key), jurisdiction)
       return { ...row, requires: row.requires ?? [], landscapeId: graph.landscapeId(key) }
     })
-    // SrsCardScope reserves the geometric tangent for the full extension.
+    // SrsCardScope offers the geometric tangent card only with a regular origin.
     // Other preparations can still have a counted origin in the learning basis.
     const cards = offeredCards.filter(c => c.originGoalIds.some(id => requiredGoalIds.includes(id))
       && (c.id !== 'physics_e1_secant_tangent' || c.originGoalIds.every(id => mandatory.includes(id))))
-    const localMaterials = materials.filter(m => m.unit.landscapeId === landscapeId
-      && placements.some(u => u.id === m.unit.compositionNodeId)
-      && m.unit.viewIds.some(id => viewIds.includes(id)))
+    const placementIds = new Set(placements.flatMap(u => [u.id, ...u.ancestry]))
+    const localMaterials = materials.filter(m => viewIds.length
+      && [...placementIds].some(id => materialAt(viewIds, landscapeId, id)(m)))
       .map(m => ({ ...m, unit: { ...m.unit, viewIds: m.unit.viewIds.filter(id => viewIds.includes(id)) } }))
-    // The Coach uses a shared exercise only when the local material has none for this goal.
-    const practice = shared.filter(ex => ex.landscapeId === landscapeId && requiredGoalIds.includes(ex.goalId)
-      && !localMaterials.some(m => m.exercises?.some(e => e.goalId === ex.goalId)))
+    const byScope = (id: string) => localMaterials.find(materialAt(viewIds, landscapeId, id))
+    const practice = shared.filter(ex => {
+      if (ex.landscapeId !== landscapeId || !requiredGoalIds.includes(ex.goalId)) return false
+      const goal = convertLearningGoal(catalog.goals.find(g => g.id === ex.goalId)!, { landscapeId })
+      const paths = practiceScopes(placements, ex.goalId)
+      return !paths.length || paths.some(path => findUnitPracticeExercise(goal, path, byScope, 'de', shared) === ex.de)
+    })
     const cartContract = viewIds.some(id => contract.viewIds.includes(id))
       ? [{ unitId: e1.compositionNodeId, revision: contract.revision, part: cartParts[0] }] : []
     const demand = catalogOnly ? 'catalog' : JSON.stringify({
@@ -369,8 +393,34 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
           ? ['unconfirmed-performance'] : []),
       ] })
   }
+  // Setup can reuse one projection for G8 and G9. Internal checks (e.g. the
+  // catalog) still count towards QA but are never selectable school courses.
+  const overview = JSON.parse(inputs.readText(resolve(root, gym, 'canonical/DE_DEU_S_GYM_CANONICAL_OVERVIEW.de.json')))
+  const choices = new Map<string, string[]>()
+  const offerings = views.length ? listRepositorySchoolOfferings([catalog], overview) : []
+  for (const { key, scope } of offerings) {
+    const courses = scope.courseProfile === 'GK+LK' ? ['GK', 'LK'] : [scope.courseProfile]
+    const ids = courses.map(courseProfile => {
+      const ranked = views.flatMap(view => {
+        const match = scoreLearnerCompositionScope(view.scope, { ...scope, courseProfile })
+        return match && view.landscapeId === landscapeId ? [{ view, match }] : []
+      }).sort((a, b) => compareLearnerCompositionScopeMatches(a.match, b.match))
+      if (!ranked.length || (ranked[1] && !compareLearnerCompositionScopeMatches(ranked[0].match, ranked[1].match))) {
+        throw new Error('Unresolved learning flow offering ' + key)
+      }
+      return ranked[0].view.viewId
+    })
+    // A stored GK on a course-neutral view is another QA case, not a setup choice.
+    const viewKey = [...new Set(ids)].sort().join('+')
+    const configs = check.configurations.filter(c => c.selections.includes('absent')
+      && c.label === viewKey + ':' + c.selections.join('+'))
+    if (configs.length !== 1) throw new Error('Ambiguous learning flow projection for ' + key)
+    const label = configs[0].label
+    choices.set(label, [...(choices.get(label) ?? []), key])
+  }
+  for (const p of plan.projections) p.offeringIds = choices.get(p.key) ?? []
   return { id: plan.id, goalIds: [...plan.goalIds],
-    promise: 'Eine Bewegung messen, Gleichförmigkeit prüfen und nach der Umkehr Ortsänderung und Strecke aus Flächen begründen. Die Erweiterung vergleicht mittlere und momentane Geschwindigkeit.',
+    promise: 'Eine Bewegung messen, Gleichförmigkeit prüfen und nach der Umkehr Ortsänderung und Strecke aus Flächen begründen. Mittlere und momentane Geschwindigkeit unterscheiden. Zur Vorbereitung gibt es dafür eine Übung, bei einem regulären Lernziel zusätzlich eine eigene Prüfung.',
     projections }
 }
 
@@ -513,6 +563,59 @@ export function learningFlowInput(root: string, inputs: VerificationInputReader,
     actual: { units: actual, paths: [] }, reviews: subject === 'physik' ? motionReviews(root, actual[0], inputs) : [] }
 }
 
+/** Report a reviewed idea once. Only the explicit goal/task pairs have a one-idea review.
+ * An accepted example earns no credit for any other placement, year or course. */
+export function learningFlowReport(input: LearningFlowInput) {
+  const report = evaluateLearningFlowQuality(input)
+  const unit = input.actual.units.find(u => u.id === 'S1.06')
+  const result = report.units.find(u => u.id === unit?.id)
+  if (!unit || !result) return report
+  const plan = input.expected.units.find(u => u.id === unit.id)!
+  const choices = new Map(plan.projections.map(p => [p.key, p.offeringIds]))
+  const complete = (exercise?: MapPracticeExercise) => exercise
+    && [exercise.title, exercise.prompt, exercise.hint, exercise.solution].every(text => typeof text === 'string' && text.trim())
+  const practice = new Map(unit.projections.map(p => {
+    const local = p.materials.filter((m): m is MapPracticeMaterial => 'unit' in m && 'exercises' in m)
+    const shared = p.materials.filter((m): m is GoalExercise => 'landscapeId' in m && 'goalId' in m)
+    const viewIds = p.key.split(':')[0].split('+')
+    const ids = p.requiredGoalIds.filter(id => {
+      const row = p.goals.find(g => g.id === id)
+      if (!row || typeof row.landscapeId !== 'string') return false
+      const landscapeId = row.landscapeId
+      const goal = convertLearningGoal(row as unknown as LearningGoal, { landscapeId })
+      const paths = practiceScopes(p.placements as MotionPlace[], id)
+      const byScope = (scope: string) => local.find(materialAt(viewIds, landscapeId, scope))
+      return paths.length && paths.every(path => (['de', 'en'] as const).every(language =>
+        complete(findUnitPracticeExercise(goal, path, byScope, language, shared))))
+    })
+    return [p.key, ids] as const
+  }))
+  for (const p of result.projections) {
+    p.offeringIds = choices.get(p.key) ?? []
+    p.practiceGoalIds = practice.get(p.key) ?? []
+  }
+  const offered = new Set(result.projections.filter(p => p.accepted && p.offeringIds?.length).map(p => p.key))
+  const profiles = unit.projections.filter(p => offered.has(p.key))
+    .sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0)
+  result.reviewedBlocks = [...motionClaims, ...estimateClaims].flatMap(([taskPrefix, goalPrefix]) => {
+    for (const p of profiles) {
+      const goal = p.goals.find(g => g.id.startsWith(goalPrefix))
+      if (!goal || typeof goal.title !== 'string' || !goal.title.trim() || p.preparationIds.includes(goal.id)) continue
+      const task = p.assessments.find(t => t.id.startsWith(taskPrefix)
+        && isDeepStrictEqual(t.demonstratedGoalIds, [goal.id]))
+      if (!task) continue
+      const own = p.placements.some(part => 'own' in part && Array.isArray(part.own)
+        && part.own.includes(goal.id) && part.own.includes(task.id))
+      if (own && practice.get(p.key)?.includes(goal.id)
+        && p.cards.some(card => isDeepStrictEqual(card.originGoalIds, [goal.id]))) {
+        return [{ goalId: goal.id, title: goal.title, taskId: task.id, projectionKey: p.key }]
+      }
+    }
+    return []
+  })
+  return report
+}
+
 export function learningFlowStatus(...args: Parameters<typeof learningFlowInput>) {
-  return evaluateLearningFlowQuality(learningFlowInput(...args))
+  return learningFlowReport(learningFlowInput(...args))
 }
