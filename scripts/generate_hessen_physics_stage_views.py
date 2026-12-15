@@ -744,7 +744,7 @@ def national_motion(view, *, restore=False):
         upper["children"].insert(0, lesson)
         upper["childOrder"]["after"].insert(0, link)
         lesson.update(label="Bewegung, Kräfte und mechanische Arbeit", labelEn="Motion, forces and mechanical work")
-        part.update(label="Bewegungen messen und erklären", labelEn="Measuring and explaining motion")
+        part.update(label="Ort, Geschwindigkeit und Beschleunigung", labelEn="Position, velocity and acceleration")
 
 
 def place_upper_motion(view):
