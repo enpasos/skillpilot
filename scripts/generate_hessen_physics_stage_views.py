@@ -490,9 +490,110 @@ def motion_tasks():
     return tasks
 
 
+# Upper-stage courses revisit the experiment before introducing instantaneous
+# velocity. The latter is a preparation in Brandenburg and assessed separately
+# in Saxony-Anhalt. Neither role changes the core or the source calendar.
+UPPER_MOTION = "physics-motion-and-acceleration"
+UPPER_SPEED = "physics-motion-speed"
+ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856"
+UPPER_PRACTICE = {"DE-BB": "physics-bb-unit-q-practice", "DE-ST": "physics-st-unit-e10-practice"}
+SPECTRUM_FOUNDATIONS = "physics-acquisition-ea2d5085-4ec1-5e33-87e0-15edcad635bf"
+
+
+def upper_motion(view):
+    return view["scope"]["stage"] == "SekII" and view["scope"].get("jurisdiction") in UPPER_PRACTICE
+
+
+def upper_practice(view):
+    key = UPPER_PRACTICE[view["scope"]["jurisdiction"]]
+    parent, = (n for n in walk(view["rootNodes"]) if n.get("id") == key)
+    return parent["children"]
+
+
+def place_upper_motion(view):
+    state = view["scope"]["jurisdiction"]
+    preparation = state == "DE-BB"
+    parent, = (n for n in walk(view["rootNodes"])
+               if any(c.get("goalId") == MOTION_CORE[0] for c in n.get("children", [])))
+    children = parent["children"]
+    start = next(i for i, c in enumerate(children) if c.get("goalId") == MOTION_CORE[0])
+    tasks = motion_tasks()
+    take = {MOTION_MEASUREMENT, *tasks.values()}
+    entries = {}
+    for node in walk(view["rootNodes"]):
+        for child in list(node.get("children", [])):
+            goal = child.get("goalId")
+            if goal in take:
+                if goal in entries:
+                    raise ValueError("Duplicate motion task in " + view["viewId"])
+                entries[goal] = child
+                node["children"].remove(child)
+    source = children[start:start + 4]
+    if ([c.get("goalId") for c in source] != [*MOTION_CORE[:2], MOTION_TANGENT, MOTION_CORE[2]]
+            or (source[2].get("projectionRole") == "prerequisiteOnly") != preparation
+            or set(entries) != take - ({tasks[MOTION_TANGENT]} if preparation else set())):
+        raise ValueError("Review upper motion in " + view["viewId"])
+    measurement, uniform, tangent, displacement = source
+    cart = structure(MOTION_SECTION, "Ort, Geschwindigkeit und Strecke", [
+        {"kind": "goalEntry", "goalId": MOTION_OPENING}, measurement, entries[MOTION_MEASUREMENT],
+        uniform, entries[tasks[MOTION_CORE[1]]], displacement, entries[tasks[MOTION_CORE[2]]]])
+    cart["labelEn"] = "Position, velocity and distance"
+    if preparation:
+        follow, = (n for n in children if n.get("goalId") == ACCELERATION)
+        children.remove(follow)
+    else:
+        follow = entries[tasks[MOTION_TANGENT]]
+        if parent["id"] != SPECTRUM_FOUNDATIONS or parent["label"] != "Grundlagen: Spektrallinien deuten":
+            raise ValueError("Review spectrum foundations in " + view["viewId"])
+        parent["label"] = "Grundlagen von der Bewegung bis zu den Spektrallinien"
+        parent["labelEn"] = "Foundations from motion to spectral lines"
+    speed = structure(UPPER_SPEED, "Momentangeschwindigkeit", [tangent, follow])
+    speed["labelEn"] = "Instantaneous velocity"
+    group = structure(UPPER_MOTION, "Bewegungen messen und erklären", [cart, speed])
+    group["labelEn"] = "Measuring and explaining motion"
+    group["childOrder"] = {"after": [{"unit": UPPER_SPEED, "after": MOTION_SECTION}]}
+    children[start:start + 4] = [group]
+
+
+def undo_upper_motion(view):
+    """Restore the original references before replaying the source and spectrum layouts."""
+    if not upper_motion(view) or not any(n.get("id") == UPPER_MOTION for n in walk(view["rootNodes"])):
+        return view
+    result = copy.deepcopy(view)
+    parent, = (n for n in walk(result["rootNodes"])
+               if any(c.get("id") == UPPER_MOTION for c in n.get("children", [])))
+    children = parent["children"]
+    start = next(i for i, c in enumerate(children) if c.get("id") == UPPER_MOTION)
+    cart, speed = children[start]["children"]
+    tasks = motion_tasks()
+    if (cart["id"] != MOTION_SECTION or speed["id"] != UPPER_SPEED
+            or children[start].get("childOrder") != {"after": [{"unit": UPPER_SPEED, "after": MOTION_SECTION}]}
+            or [n.get("goalId") for n in cart["children"]] != [
+                MOTION_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT, MOTION_CORE[1], tasks[MOTION_CORE[1]],
+                MOTION_CORE[2], tasks[MOTION_CORE[2]]]
+            or [n.get("goalId") for n in speed["children"]] != [
+                MOTION_TANGENT, ACCELERATION if view["scope"]["jurisdiction"] == "DE-BB" else tasks[MOTION_TANGENT]]):
+        raise ValueError("Unexpected upper motion section in " + view["viewId"])
+    _, measurement, task, uniform, _, displacement, _ = cart["children"]
+    tangent, follow = speed["children"]
+    children[start:start + 1] = [measurement, uniform, tangent, displacement]
+    if view["scope"]["jurisdiction"] == "DE-BB":
+        # Before the local grouping, acceleration immediately preceded oscillations.
+        at, = (i for i, n in enumerate(children) if n.get("goalId") == "d03f1cb6-c224-53db-ad91-76cc7827978d")
+        children.insert(at, follow)
+    else:
+        parent["label"] = "Grundlagen: Spektrallinien deuten"
+        del parent["labelEn"]
+    practice = upper_practice(result)
+    at = next(i for i, c in enumerate(practice) if c.get("projectionRole") != "prerequisiteOnly"
+              and c.get("goalId", "") > MOTION_MEASUREMENT)
+    practice.insert(at, task)
+    return result
+
+
 def motion_generation_input(view):
     """The source-year planners see the original references. Rebuild the unit's own tasks after selection."""
-    view = undo_measurement_sections(view)
+    view = undo_measurement_sections(undo_upper_motion(view))
     own = set(motion_tasks().values())
     if not any(n.get("goalId") in own for n in walk(view["rootNodes"])):
         return view
@@ -528,6 +629,8 @@ def motion_generation_input(view):
 
 def author_motion_tasks(view):
     result = author_motion_assessments(view)
+    if upper_motion(result):
+        place_upper_motion(result)
     author_measurement_sections(result, motion_tasks())
     if view["viewId"] == "de-by-gym-seki-physics":
         topic, = (n for n in walk(result["rootNodes"]) if n.get("id") == "physics-by-ph8-3")

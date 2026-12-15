@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import patch
 
 import generate_laender_physics_stage_views as authoring
-from physics_view_delta import apply_sections, restore
+from physics_view_delta import apply_sections, encoded, restore, sections as view_sections
 from generate_physics_partial_orders import acquisition_placements, partial_order, course_seeds, contextual_targets
 
 QUALITY_LEARNING_UNITS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units"
@@ -213,19 +213,26 @@ EARLY_TOPICS = {
     "DE-ST": ("physics-st-j6-topic-dc91c82d464d", "physics-st-j9-topic-c3f9e8323c3a", "physics-st-unit-j9-practice"),
 }
 SPLIT_CART_VIEWS = EARLY_MEASUREMENT_VIEWS - {"de-sl-gym-seki-physics"}
-CART_INTRODUCTION_VIEWS |= SPLIT_CART_VIEWS
+UPPER_CART_FILES = {
+    f"de-{state}-sekii-{course}.view.json": f"de-{state}-gym-sekii-physics-{course}"
+    for state in ("bb", "st") for course in ("gk", "lk")
+}
+CART_INTRODUCTION_VIEWS |= SPLIT_CART_VIEWS | set(UPPER_CART_FILES.values())
+CART_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e"
 EARLY_OPENING = "156708d0-605f-5f94-8996-8ffa96e3ad13"
 EARLY_MEASUREMENT = "ce431132-dfc4-42c2-aff6-bd72035190f8"
 MEASUREMENT_TASK = "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
 
 
-def early_delta(view):
+def motion_placement_delta(view):
     key = view["viewId"]
+    if key in UPPER_CART_FILES.values():
+        return {CART_OPENING}
     if key not in EARLY_MEASUREMENT_VIEWS:
         return set()
     added = {EARLY_OPENING}
     if key in SPLIT_CART_VIEWS:
-        added.add("d848a3f7-b4a8-51f4-8488-709ed645a82e")
+        added.add(CART_OPENING)
     if view["scope"]["stage"] == "SekI":
         added.update({EARLY_MEASUREMENT, MEASUREMENT_TASK, "9f2f5ab8-0ae4-5792-b831-82a05af5895c"})
         if key in SPLIT_CART_VIEWS:
@@ -248,8 +255,27 @@ def st_records():
 
 
 @functools.cache
-def st_prior_bytes(path):
+def upper_cart_prior_bytes(path):
+    """The four upper courses still had the S1.06 layout in the ST release."""
     raw = (authoring.ROOT / path).read_bytes()
+    name = path.rsplit("/", 1)[-1]
+    if name not in UPPER_CART_FILES:
+        return raw
+    receipt = (QUALITY_LEARNING_UNITS / "math-physics-learning-flow-20261214-st-motion-v1"
+               / "k4-current-offer.successor.actual.json").read_bytes()
+    if hashlib.sha256(receipt).hexdigest() != "a4185a612212bf6122d26174fbf42913d963ab9dd2bb34769ff60f2c27963b8c":
+        raise AssertionError("Changed ST predecessor binding")
+    pin, = [r["sha256"] for r in json.loads(receipt)["viewBindings"] if r["path"] == path]
+    view = json.loads(raw)
+    previous = encoded(authoring.graph.author_motion_assessments(view))
+    if view["viewId"] != UPPER_CART_FILES[name] or hashlib.sha256(previous).hexdigest() != pin:
+        raise AssertionError("Changed upper motion predecessor: " + name)
+    return previous
+
+
+@functools.cache
+def st_prior_bytes(path):
+    raw = upper_cart_prior_bytes(path)
     name = path.rsplit("/", 1)[-1]
     if name not in ST_FILES:
         return raw
@@ -792,14 +818,14 @@ def hesse_unit_delta(view, roles):
 
     They are reviewed additions of the eight Hessian E-phase views only (N14 where its
     Leistungskurs goal is a target), a closing task only once released. Only the reviewed
-    local cart introduction is shared with the seven specified Bavarian and Berlin views.
+    local cart introduction is shared with the specified non-Hessian views.
     """
     goals = authoring.graph.placed_unit_goals()
     if (set(authoring.graph.HESSEN_UNIT_GOALS) - goals) & (roles["target"] | roles["prerequisiteOnly"]):
         raise AssertionError("An unreleased Hessian closing task is offered: " + view["viewId"])
     stage = view["scope"]["stage"]
     if view["scope"].get("jurisdiction") != "DE-HE" or stage not in ("CrossStage", "SekII"):
-        shared = {"d848a3f7-b4a8-51f4-8488-709ed645a82e"} if view["viewId"] in CART_INTRODUCTION_VIEWS else set()
+        shared = {CART_OPENING} if view["viewId"] in CART_INTRODUCTION_VIEWS else set()
         if goals & roles["target"] != shared or goals & roles["prerequisiteOnly"]:
             raise AssertionError("A Hessian unit opening or closing task left Hesse: " + view["viewId"])
         return set()
@@ -847,7 +873,7 @@ def retained_authority_seeds(view, roles, baseline):
     allowed_new_task.update(energy_derivation_delta(view, roles))
     allowed_new_task.update(own_task_delta(view, roles))
     allowed_new_task.update(motion_delta(view, roles))
-    allowed_new_task.update(early_delta(view))
+    allowed_new_task.update(motion_placement_delta(view))
     allowed_new_task.update(quantum_pairs_delta(view, roles))
     allowed_new_task.update(arrow_delta(view, roles))
     allowed_new_task.update(force_balance_delta(view, roles))
@@ -944,7 +970,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 before, after = map(authoring.graph.role_atoms, (old, view))
                 tasks = motion_delta(view, after)
                 counts.update(tasks)
-                added = early_delta(view)
+                added = motion_placement_delta(view)
                 self.assertEqual(after["target"], before["target"] | added | tasks)
                 self.assertFalse(before["target"] & added)
                 if filename == "de-st-seki.view.json":
@@ -1044,8 +1070,41 @@ class PhysicsStageAuthoring(unittest.TestCase):
             with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "spectrum placement"):
                 authoring.reviewed_spectrum_layout(corrupted, view)
 
+    def test_upper_cart_keeps_all_old_sections_roles_and_references(self):
+        new_sections = {"physics-motion-and-acceleration", "physics-motion-cart", "physics-motion-speed"}
+        for filename, key in UPPER_CART_FILES.items():
+            with self.subTest(view=key):
+                path = "curricula/DE/Gymnasium/composition-views/physik/" + filename
+                before = json.loads(upper_cart_prior_bytes(path))
+                after = self.views[filename]
+                previous = view_sections(before).keys()
+                self.assertTrue(new_sections.isdisjoint(previous))
+                self.assertEqual(view_sections(after).keys(), previous | new_sections)
+                roles = authoring.graph.role_atoms(before)
+                self.assertNotIn(CART_OPENING, roles["target"] | roles["prerequisiteOnly"])
+                self.assertEqual(authoring.graph.role_atoms(after), {
+                    "target": roles["target"] | {CART_OPENING}, "prerequisiteOnly": roles["prerequisiteOnly"]})
+                old, new = (collections.Counter(encoded(r["reference"]) for r in ordered_reference_places(v))
+                            for v in (before, after))
+                old[encoded({"kind": "goalEntry", "goalId": CART_OPENING})] += 1
+                self.assertEqual(new, old)
+                self.assertEqual(encoded(authoring.graph.author_motion_tasks(before)), (authoring.ROOT / path).read_bytes())
+
+    def test_upper_cart_replay_rejects_replaced_or_swapped_tasks(self):
+        for filename in UPPER_CART_FILES:
+            for change in ("replace", "swap"):
+                with self.subTest(view=filename, change=change):
+                    view = copy.deepcopy(self.views[filename])
+                    children = view_sections(view)["physics-motion-cart"]["children"]
+                    if change == "replace":
+                        children[4]["goalId"] = MEASUREMENT_TASK
+                    else:
+                        children[4], children[6] = children[6], children[4]
+                    with self.assertRaisesRegex(ValueError, "Unexpected upper motion section"):
+                        authoring.graph.motion_generation_input(view)
+
     def test_rolling_cart_opens_only_the_local_motion_core(self):
-        intro = "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+        intro = CART_OPENING
         tangent = "bf8517a9-142b-5789-826a-767f3b277998"
         own = [intro, "ce431132-dfc4-42c2-aff6-bd72035190f8", "cd182a3c-be23-5f5a-87f6-0898ea16cb74", "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
                "74cc92a7-129c-5ba0-a4cc-96d89b68b458", "1e459a1b-4159-5049-84eb-9928129c1610", "092df3f3-a556-547b-a9cc-3c50e9bbedc2"]
@@ -1054,7 +1113,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
             current = list(authoring.graph.walk(view["rootNodes"]))
             groups = [n for n in current if n.get("id") == "physics-motion-cart"]
             if not groups:
-                if filename.startswith(("de-by-", "de-be-", "de-st-")):
+                if filename.startswith(("de-by-", "de-be-", "de-st-", "de-bb-")):
                     self.assertFalse(any(c.get("goalId") == intro for c in current))
                 continue
             with self.subTest(view=filename):
@@ -1067,7 +1126,25 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     self.assertNotIn(tangent, authoring.graph.prerequisites(goal))
                 parent, = [n for n in current if group in n.get("children", [])]
                 children = parent["children"]
-                next_entry = children[children.index(group) + 1]
+                upper = filename in UPPER_CART_FILES
+                st_upper = upper and filename.startswith("de-st-")
+                if upper:
+                    expected_parent = ("physics-acquisition-ea2d5085-4ec1-5e33-87e0-15edcad635bf" if st_upper
+                                       else "physics-bb-q-supplements-d145ce4f")
+                    container, = [n for n in current if parent in n.get("children", [])]
+                    self.assertEqual(container["id"], expected_parent)
+                    self.assertEqual(parent["id"], "physics-motion-and-acceleration")
+                    cart, speed = children
+                    self.assertIs(cart, group)
+                    self.assertEqual(speed["id"], "physics-motion-speed")
+                    self.assertEqual(parent["childOrder"]["after"], [{"unit": speed["id"], "after": cart["id"]}])
+                    next_entry, following = speed["children"]
+                    self.assertEqual(following["goalId"], MOTION_TASKS[tangent] if st_upper
+                                     else "e4b38061-1f28-43ad-8371-a3e7c0e81856")
+                    if not st_upper:
+                        self.assertIs(next_entry["acquisitionPlacement"], True)
+                else:
+                    next_entry = children[children.index(group) + 1]
                 if split:
                     self.assertEqual(parent["id"], EARLY_TOPICS[view["scope"]["jurisdiction"]][1])
                     acceleration = children[children.index(group) + 2]
@@ -1081,16 +1158,19 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     next_entry, = next_entry["children"]
                     self.assertIs(next_entry["acquisitionPlacement"], True)
                 self.assertEqual(next_entry.get("goalId"), tangent)
-                regular = split and view["scope"]["stage"] == "CrossStage"
+                regular = st_upper or (split and view["scope"]["stage"] == "CrossStage")
                 self.assertEqual(next_entry.get("projectionRole", "target"), "target" if regular else "prerequisiteOnly")
                 entry = "9f2f5ab8-0ae4-5792-b831-82a05af5895c"
                 owner, = [p for p in current if any(c.get("goalId") == entry for c in p.get("children", []))]
-                if view["scope"].get("jurisdiction") == "DE-ST":
+                if upper:
+                    self.assertEqual(owner["id"], "physics-st-e10-supplements-d145ce4f" if st_upper
+                                     else "physics-bb-q-supplements-d145ce4f")
+                elif view["scope"].get("jurisdiction") == "DE-ST":
                     year, = [n for n in current if n.get("id") == "physics-st-unit-j9"]
                     self.assertIn(parent, year["children"])
                     self.assertEqual(owner["id"], "physics-st-e10-supplements-d145ce4f" if regular
                                      else "physics-st-unit-j9-practice")
-                if not split:
+                elif not split:
                     self.assertEqual(owner["id"], "physics-by-practice-8" if filename.startswith("de-by-")
                                      else "physics-be-q-supplements-d145ce4f")
                 offered.add(view["viewId"])
@@ -1804,7 +1884,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     if authoring.graph.prerequisites(task) <= learning
                     and set(authoring.graph.GOALS[task]["examData"]["coveredGoalIds"]) <= learning}
                 expected |= motion_delta(lower, authoring.graph.role_atoms(lower))
-                expected |= early_delta(lower)
+                expected |= motion_placement_delta(lower)
                 expected |= arrow_delta(lower, authoring.graph.role_atoms(lower))
                 expected |= force_balance_delta(lower, authoring.graph.role_atoms(lower))
                 self.assertEqual(authoring.graph.role_atoms(lower)["target"], expected)

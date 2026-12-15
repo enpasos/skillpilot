@@ -5,6 +5,7 @@ import copy
 import hashlib
 from collections import defaultdict
 import unittest
+from unittest.mock import patch
 
 from generate_mathematics_foreign_acquisition_policy import authored_places, earliest_consumer
 from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR, read, structure
@@ -102,6 +103,55 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 for atom in (functions, values):
                     [path] = [p for goal, p in preparations(physics['rootNodes']) if goal == atom]
                     self.assertIn('physics-st-unit-j9', path)
+
+    def test_upper_courses_prepare_motion_before_the_first_diagram_and_acceleration(self):
+        n = self.normalizer
+        axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
+
+        opening = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
+        functions = '09f47964-2cd0-410e-93ee-9632b582fc91'
+        values = 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'
+        acceleration = 'e4b38061-1f28-43ad-8371-a3e7c0e81856'
+        demand = n.prerequisite_closure(acceleration)
+        self.assertIn(values, {r.split(':')[-1] for r in n.goals[acceleration]['requires']})
+
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node['id']
+                    yield from sections(node['children'])
+
+        for state, year, former in [('bb', 'J7', 'Q1'), ('st', 'J5_6', 'J11_12')]:
+            for profile in ('gk', 'lk'):
+                with self.subTest(state=state, profile=profile):
+                    upper = read(VIEW_DIR / f'de-{state}-sekii-{profile}.view.json')
+                    full = read(VIEW_DIR / f'de-{state}-{profile}.view.json')
+                    # Recover the uncut source tree using all the same authoring steps
+                    # except this one. No second set of view files is needed.
+                    with patch.object(n, 'place_motion_math'):
+                        original = n.normalize(upper)
+                    roles = n.atomic_roles(upper['rootNodes'])
+                    self.assertEqual({atom for atom in demand if roles.get(atom) == 'target'},
+                                     {axes, opening, functions, values})
+                    self.assertEqual(roles, n.atomic_roles(original['rootNodes']))
+                    old_ids = set(sections(original['rootNodes']))
+                    self.assertTrue(old_ids <= set(sections(upper['rootNodes'])))
+                    before, after = authored_places(original, n), authored_places(upper, n)
+                    full_places = authored_places(full, n)
+                    moved = {axes: year}
+                    for goal in (opening, functions, values):
+                        if state == 'st':
+                            moved[goal] = 'J7_8'
+                        else:
+                            self.assertEqual(after[goal]['place'], ('SekII', 'E'))
+                    for goal, destination in moved.items():
+                        self.assertEqual(before.pop(goal)['place'], ('SekII', former))
+                        self.assertEqual(after[goal]['place'], full_places[goal]['place'])
+                        self.assertEqual(after.pop(goal)['place'], ('SekI', destination))
+                    # An opened source subtree may add structure IDs. Every other
+                    # skill keeps its original path and year, including assessments.
+                    self.assertEqual(before, {goal: dict(place=location['place'],
+                        path=[key for key in location['path'] if key in old_ids]) for goal, location in after.items()})
 
     def test_table_acquisition_precedes_the_regular_anchor_of_its_j6_task(self):
         n = self.normalizer

@@ -439,7 +439,23 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
                         .extracting(com.skillpilot.backend.api.FrontierGoal::id).contains(steps.get(1));
             }
             if (!parentFocus) {
-                assertThat(map(context(), "activeGoal")).containsEntry("id", step);
+                var current = context();
+                if (step.equals(steps.getLast())) {
+                    // Starting the exam would hide unit practice. Follow the published cards before the marked choice.
+                    assertThat(current.get("activeGoal")).isNull();
+                    var practice = ClaudeV1PublishedActions.practiseDueCards(mapper, this::call, mapper.valueToTree(current));
+                    assertThat(practice.reviewed()).contains("physics_e1_drop_log", "physics_e_cov_007", "physics_e_cov_010");
+                    var ready = practice.context();
+                    assertThat(ready.at("/cardStep/dueCards").asInt(-1)).isZero();
+                    var marked = java.util.stream.StreamSupport.stream(ready.required("frontier").spliterator(), false)
+                            .filter(entry -> entry.path("autopilotChoice").asBoolean())
+                            .map(entry -> entry.required("id").asText()).toList();
+                    assertThat(marked).containsExactly(step);
+                    successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, writeArgs("start-experimental-exam",
+                            ready.required("stateVersion").asLong(), Map.of("goalId", marked.getFirst())));
+                    current = context();
+                }
+                assertThat(map(current, "activeGoal")).containsEntry("id", step);
             }
             if (!step.equals(steps.getLast())) {
                 if (parentFocus) masteryRepository.saveAndFlush(new Mastery(learner, step, 1.0));

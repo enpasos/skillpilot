@@ -188,7 +188,19 @@ class MathPhysicsChatIntegrationTest extends ClaudeV1CompletionRouteTestSupport 
         assertThat(back.required("stateVersion")).isEqualTo(work.required("stateVersion"));
 
         var next = writeGoal(back, ClaudeV1Contract.TOOL_SET_MASTERY, start);
-        if (!autoPilot) {
+        if (autoPilot && (cart || !"DE-BE".equals(land))) {
+            // The final preparation releases practice before the exam. Berlin's intersection
+            // goal for the cistern has no such pause in this focus.
+            JsonNode boundary = mapper.valueToTree(context());
+            assertThat(active(next)).isEmpty();
+            assertThat(active(boundary)).isEmpty();
+            assertThat(ids(boundary, false)).contains(exam);
+            assertThat(ids(boundary, true)).isEmpty();
+            var practice = ClaudeV1PublishedActions.practiseDueCards(mapper, this::call, boundary);
+            assertThat(practice.reviewed()).isNotEmpty();
+            assertThat(ids(practice.context(), true)).containsExactly(exam);
+            next = writeGoal(practice.context(), ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, exam);
+        } else if (!autoPilot) {
             assertThat(ids(next, false)).contains(exam);
             next = writeGoal(next, ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, exam);
         }

@@ -50,7 +50,7 @@ class SprintEvidenceTest(TestCase):
                 files = {CATALOG + subject.upper() + ".de.json": json.dumps({"goals": goals}),
                          material: b"task", base + ".md": b"route review"}
                 self.assertEqual(results(), [False] * len(profiles))
-                views = [view for _, view in profiles]
+                views = [view for _, view in profiles if isinstance(view, str)]
                 if name == "complex_credit":
                     views.extend(["de-hh-gk", "de-he-lk-g8"])
                 for view in views:
@@ -117,7 +117,13 @@ class SprintEvidenceTest(TestCase):
                     with patch.dict(files, {registry: json.dumps({"materials": [entry] * count})}):
                         self.assertEqual(results(), [False] * len(profiles))
                 files[f"{GYM}/composition-views/{subject}/{views[0]}.view.json"] = b"changed"
-                self.assertEqual(results(), [False] + [True] * (len(profiles) - 1))
+                if name in ("upper_bb", "upper_st"):
+                    self.assertEqual(results(), [False, True, False])
+                    with patch.dict(files, {f"{GYM}/composition-views/{subject}/{views[0]}.view.json": views[0].encode(),
+                                            f"{GYM}/composition-views/{subject}/{views[1]}.view.json": b"changed"}):
+                        self.assertEqual(results(), [True, False, False])
+                else:
+                    self.assertEqual(results(), [False] + [True] * (len(profiles) - 1))
                 receipt["offers"][views[0]] = hashlib.sha256(b"changed").hexdigest()
                 files[base + ".actual.json"] = json.dumps(receipt)
                 self.assertEqual(results(), [False] * len(profiles))

@@ -65,6 +65,14 @@ ROUTES = (
     ("2.1", "motion_st", "physik", "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
      "Bewegungsmessung und Vorhersage in Sachsen-Anhalt",
      (("Sek I", "de-st-seki"), ("Gesamtkurs · GK", "de-st-gk"), ("Gesamtkurs · LK", "de-st-lk"))),
+    ("2.1", "upper_bb", "physik", "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
+     "Vom Messversuch zur Beschleunigung in Brandenburg",
+     (("Grundkurs", "de-bb-sekii-gk"), ("Leistungskurs", "de-bb-sekii-lk"),
+      ("GK und LK gemeinsam", ("de-bb-sekii-gk", "de-bb-sekii-lk")))),
+    ("2.1", "upper_st", "physik", "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
+     "Durchschnitt und Tachoanzeige in Sachsen-Anhalt",
+     (("Grundkurs", "de-st-sekii-gk"), ("Leistungskurs", "de-st-sekii-lk"),
+      ("GK und LK gemeinsam", ("de-st-sekii-gk", "de-st-sekii-lk")))),
     ("2.2", "axes_st", "mathematik", "f4fda40d-dca5-510b-bd6d-f7874b3d7b9b",
      "Achsen und Funktionswerte vor der Anwendung in Sachsen-Anhalt",
      (("Sek I", "de-st-seki"), ("Gesamtkurs · GK", "de-st-gk"), ("Gesamtkurs · LK", "de-st-lk"))),
@@ -188,7 +196,8 @@ def application_cases(read, subject, task_id, *, route=None, profiles=()):
 
     if route:
         for label, view in profiles:
-            required = {view}
+            # The signed joint review covers the merged tree. Either input can invalidate it.
+            required = {view} if isinstance(view, str) else set(view)
             if route == "complex_credit":
                 # Both milestones cover every reviewed view at that level, including G8/G9.
                 course = view.rsplit("-", 1)[-1]

@@ -2297,9 +2297,15 @@ def main():
         preserve_saarland_preparation(generated)
         retain_motion_references(generated)
         place_early_motion(generated)
-        generated = graph.author_motion_tasks(generated)
         previous = json.loads(path.read_text())
-        generated = reviewed_spectrum_layout(generated, previous)
+        if graph.upper_motion(generated):
+            # Apply the recorded spectrum delta to the same references as before
+            # the local motion grouping. The planner still owns every goal.
+            generated = reviewed_spectrum_layout(graph.author_motion_assessments(generated),
+                                                 graph.author_motion_assessments(previous))
+            generated = graph.author_motion_tasks(generated)
+        else:
+            generated = reviewed_spectrum_layout(graph.author_motion_tasks(generated), previous)
         report[index]["changed"] = previous != generated
         outputs[index] = path, generated
         if args.write:

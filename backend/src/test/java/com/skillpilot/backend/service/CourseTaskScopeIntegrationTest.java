@@ -940,6 +940,55 @@ class CourseTaskScopeIntegrationTest {
     }
 
     @Test
+    void savedMotionPlansKeepTheirCapturedTasksWhenTheMeasurementMoves() throws Exception {
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        String measurement = "cd182a3c-be23-5f5a-87f6-0898ea16cb74";
+        String uniform = "74cc92a7-129c-5ba0-a4cc-96d89b68b458";
+        String displacement = "092df3f3-a556-547b-a9cc-3c50e9bbedc2";
+        String instant = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de";
+        String tangentCard = "physics_e1_secant_tangent";
+        String deck = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
+        Instant time = Instant.parse("2026-12-01T10:00:00Z");
+        for (String land : List.of("DE-BB", "DE-ST")) {
+            boolean preparation = land.equals("DE-BB");
+            String id = courseChangingLearner(PHYSICS, land, "SekII", "LK");
+            String view = preparation ? "de-bb-gym-sekii-physics-lk" : "de-st-gym-sekii-physics-lk";
+            String base = "composition:" + view + ":structure:";
+            String previous = base + (preparation ? "physics-bb-unit-q-practice"
+                    : "physics-acquisition-262f807a-30d0-503e-986f-856cbd048e8e");
+            List<String> moved = preparation ? List.of(measurement) : List.of(uniform, displacement, instant);
+            List<String> section = learnerService.resolveLearningPlanGoalIds(id, PHYSICS, List.of(previous));
+            assertThat(section).isNotEmpty().doesNotContainAnyElementsOf(moved);
+            assertThat(learnerService.resolveLearningPlanGoalIds(id, PHYSICS, List.of(base + "physics-motion-cart")))
+                    .contains(measurement, uniform, displacement).doesNotContain(instant);
+            learningPlans.upsert(id, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Fahrt", List.of(
+                    block("fahrt", monday, previous, section))), today);
+            var captured = new java.util.ArrayList<>(section);
+            captured.addAll(moved);
+            storeCapturedBlocks(id, PHYSICS, List.of(block("fahrt", monday, previous, captured)));
+            var stored = storedRow(id, PHYSICS);
+            Map<String, Object> recall = Map.of(tangentCard, Map.of("id", tangentCard, "nextReview", time.toEpochMilli(),
+                    "verifiedRecall", Map.of("status", "passed", "passedAt", time.toString())));
+            transactions.executeWithoutResult(status -> cardStates.replaceNode(id, deck, recall, time));
+            for (String course : List.of("GK", "LK")) {
+                changeCourse(id, PHYSICS, course);
+                var state = learnerService.getClientState(id, deck);
+                assertThat(state.excludedCardIds().contains(tangentCard)).isEqualTo(preparation);
+                assertThat(state.srsState()).isEqualTo(recall);
+                assertThat(storedRow(id, PHYSICS)).isEqualTo(stored);
+            }
+            var restored = learningPlans.getPlan(id, PHYSICS, today);
+            assertThat(restored.stale()).isFalse();
+            assertThat(restored.blocks()).singleElement().satisfies(block -> {
+                assertThat(block.focusGoalIds()).containsExactly(previous);
+                assertThat(block.atomicGoalIds()).containsExactlyElementsOf(captured);
+            });
+            assertThat(storedRow(id, PHYSICS)).isEqualTo(stored);
+        }
+    }
+
+    @Test
     void earlyMotionDeckKeepsRecallWhenSwitchingStagesAndCourses() throws Exception {
         String deckId = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
         String graph = "physics_e1_ts_diagram_reading";

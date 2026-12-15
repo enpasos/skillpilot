@@ -1,12 +1,20 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 14. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) beschreibt das Ziel. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse auf main belegt sind. Sobald die Ziele erreicht sind, startet Codex den nächsten Sprint. Der Product Owner hat das am 14. Dezember bis auf Weiteres freigegeben.
+**Stand vom 15. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) beschreibt das Ziel. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse auf main belegt sind. Sobald die Ziele erreicht sind, startet Codex den nächsten Sprint. Der Product Owner hat das am 14. Dezember bis auf Weiteres freigegeben.
 
 Für jede der 174 Einheiten entwickeln wir den Kern und seine Erweiterungen einmal. Danach prüfen wir den Lernweg in jedem Kurs. Einzelne Aufgaben und simulierte Gespräche belegen nur Teile davon. Erprobungen mit Lernenden weisen wir gesondert aus.
 
 Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [frühere Planung K1–K13 und F1–F7](stage-plan-units-handover-2026-11-15.md), die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) und der Schutz gespeicherter Lernstände bleiben erhalten. Die Agenten verantworten Recherche und Umsetzung. Der Product Owner prüft die Ergebnisse.
 
 Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
+
+## 15. Dezember 2026, 00:57 MEZ – Was müssen beide Kurse können?
+
+Beide Lernwege des fünften Sprints stehen seit [#515](https://github.com/enpasos/skillpilot/pull/515) auf [main](https://github.com/enpasos/skillpilot/commit/21539542aa9e4b4fc3d43df5e6e48267befa4d8b). [#516](https://github.com/enpasos/skillpilot/pull/516) hat den fehlenden Paketnachweis für drei Mathematikansichten [ergänzt](https://github.com/enpasos/skillpilot/commit/6bd1df3dc3b36e3ab9802dea975f1b549e1d30bd). Im [neuen Lauf auf main](https://github.com/enpasos/skillpilot/actions/runs/49409580465) bestanden 41 Prüfungen, darunter beide Paketprüfungen. Fünf wurden übersprungen.
+
+Im sechsten Sprint ([#517](https://github.com/enpasos/skillpilot/pull/517)) erklären Lernende, warum 16 m hin und 6 m zurück den Ort um 10 m ändern, die Strecke aber 22 m beträgt. In [Brandenburg](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_bb.md) bereitet die Tangente danach auf die Beschleunigung vor. In [Sachsen-Anhalt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_st.md) begründen sie die Tachoanzeige an einer neuen Fahrt. Auch nach einem Lernstand-Import bietet AutoPilot zuerst fällige Karten an. Danach folgt die anstehende Prüfung.
+
+Die [fachliche Gegenprobe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261214-upper-motion-v1/assessment.md) und zwölf automatisierte Chatläufe mit vorgegebenem Vorwissen decken sechs weitere Kursvarianten von S1.06 ab. Damit sind lokal sieben von 115 Varianten geprüft. Die ganze Einheit und die Erprobung mit Lernenden bleiben offen. Wir übernehmen den Einstieg nur dort, wo der Versuch alle geforderten Leistungen abdeckt.
 
 ## 14. Dezember 2026, 20:29 MEZ – Was zeigt der Tacho?
 

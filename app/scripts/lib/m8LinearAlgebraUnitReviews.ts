@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync, lstatSync, readFileSync } from 'node:fs'
+import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
@@ -202,25 +202,107 @@ function unchangedAlgebraPractice(courseDir: string, recorded: string | undefine
     exercise.landscapeId !== course.landscapeId && !ids.has(exercise.goalId))
 }
 
-export function sameRecordedBackend(courseDir: string, name: string, recorded: string | undefined, course: SkillLandscape,
-  recordedCatalogs: string[], revision?: string) {
-  const repository = resolve(courseDir, '../../../..')
-  const source = readFileSync(resolve(repository, 'backend/src/main/java/com/skillpilot/backend', name))
-  if (sha(source) === recorded) return true
-  if (resolve(courseDir) !== resolve(repository, 'curricula/US/MIT_OCW/18.06-aligned')) return false
-  return name === learnerSource
-    ? unchangedAlgebraPractice(courseDir, recorded, source, course, recordedCatalogs, revision)
-    : unchangedAlgebraCardBranch(name, recorded, source, course, recordedCatalogs)
+/**
+ * The two recorded editions have the same closed catalog. Without a matching repository
+ * view, DeclaredCourseUnits builds the 21 catalog units. CatalogUnitsByRule excludes this
+ * course. Every possible card box in resolveCardContext therefore has a declaration,
+ * even at the default focus or after an old focus is cleared. A missing box stays null.
+ * Only a view can resume a deferred task. Without a view the same exam or deck triggers
+ * one lookup of the same box and the same due check. A missing box cannot hold a goal.
+ * With no view, activeGoalIdForUnitCards returns the same resolved ID before checking mastery.
+ * This proof covers only the standalone repository runs, never a package or a mixed scope.
+ */
+function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
+  const ids = new Set(course.goals.map(goal => goal.id))
+  const units = course.goals.filter(goal => goal.learningUnit)
+  if (course.learningUnitCoverage !== 'complete' || ids.size !== 211 || units.length !== 21
+    || sha(Buffer.from(JSON.stringify(units.map(goal => goal.id).sort()))) !==
+      'sha256:1468ad11f7beb94fbf894d4e17a96ff9bb31a4e64ce653265f68a9884acc9dd7'
+    || course.goals.some(goal => [...goal.contains, ...goal.requires].some(id => !ids.has(id)))) return false
+  // These four sources are identical in both recording commits and in the reviewed revision.
+  for (const [file, hash] of Object.entries({
+    CompositionViewService: '9dc8d015b239dcc8a62c081a77da17e7dada5d0b6bb9bfecfefef36a6724059b',
+    DeclaredCourseUnits: '0e695d3db9fdd824aed48d6875595b40d6b78cb786f294c414e30dece06be6b7',
+    CatalogUnitsByRule: '844725a5f7ac864279671c38894f55774afd64be45d3e6a5b2f8e0f773d65b7f',
+    CatalogLearningUnits: '14dd29fbece8701c7ead3a577baec45ae8120ffdffacc0ff6e27ec45e562e155',
+  })) if (backendSource(courseDir, 'service/' + file + '.java') !== 'sha256:' + hash) return false
+  // Follow CompositionViewService.loadRepositoryViewIndex, including nested files and ID normalization.
+  const noView = (directory: string): boolean => readdirSync(directory, { withFileTypes: true }).every(entry => {
+    const file = join(directory, entry.name)
+    if (entry.isDirectory()) return noView(file)
+    return !entry.name.endsWith('.view.json') || json(file).landscapeId.trim().toUpperCase() !== course.landscapeId.toUpperCase()
+  })
+  return noView(resolve(courseDir, '../../../..', 'curricula/DE/Gymnasium/composition-views'))
 }
 
-function checkedRun(directory: string, runner: string, courseDir: string, mode: 'manual' | 'autopilot', landscape: SkillLandscape) {
+/** Restore only this card gate. The existing practice proof checks the previous source byte for byte. */
+function beforeViewCardGate(source: Buffer): Buffer | undefined {
+  if (sha(source) !== 'sha256:9a15a7b840acd6b88d1e7713948e67ba634358846ca9aabb4697d728e12a5844') return undefined
+  return Buffer.from(source.toString('utf8')
+    .replace(/ {4}\/\/ An import can complete the exam.*?(?= {4}private boolean activeGoalOwnsCardWork\(Learner learner, GoalProjection projection\))/su, '')
+    .replace('String activeId = activeGoalIdForUnitCards(learner, projection);',
+      'String activeId = resolveGoalIdInVisibleGoals(learner.getActiveGoalId(), projection.visibleGoals(), false);')
+    .replace('String activeId = inputs == null ? activeGoalIdForUnitCards(learner, projection)\n'
+      + '                : resolveGoalIdInVisibleGoals(inputs.activeGoalId(), projection.visibleGoals(), false);',
+      'String activeId = resolveGoalIdInVisibleGoals(inputs == null ? learner.getActiveGoalId() : inputs.activeGoalId(),\n'
+        + '                projection.visibleGoals(), false);')
+    .replace('() -> autopilotCardBox(learner, projection)', 'nextId -> hasDueUnitCards(learner, projection, nextId)')
+    .replace('() -> coachChoiceCardBox(learner, projection, request)',
+      'nextId -> hasDueUnitCards(coachChoiceCardBox(learner, projection, request), nextId)')
+    .replace('Supplier<UnitCardBox> cardBox)', 'java.util.function.Predicate<String> dueUnitCards)')
+    .replace(/ {12}boolean resume = !projection\.compositionViewIds\(\).*?(?=\n {8}\}\n {8}return nextGoal;)/su,
+      '            LearningGoal next = projection.visibleGoals().get(nextGoal.id());\n'
+        + '            if ((isSrsGoal(next) || isExamGoal(next)) && dueUnitCards.test(nextGoal.id())) return null;')
+    .replace(/ {4}private boolean ownsCardWork\(LearningGoal goal\).*?(?= {4}\/\*\* The Cockpit's card gate)/su, '')
+    .replace(/ {4}private UnitCardBox autopilotCardBox\(Learner learner, GoalProjection projection\).*?\n {4}\}/su,
+      [
+        '    private boolean hasDueUnitCards(Learner learner, GoalProjection projection, String nextId) {',
+        '        try {',
+        '            return hasDueUnitCards(unitCardBox(learner, projection, null, ordinaryGoalMastery(learner),',
+        '                    unitEntryPlanningCredits(learner, projection)), nextId);',
+        '        } catch (SrsStateUnavailableException unavailable) {',
+        '            return false;',
+        '        }',
+        '    }',
+      ].join('\n'))
+    .replaceAll('hasDueUnitCards(', 'dueDeclaredUnitCards(')
+    .replace('if (projection != null && (!projection.declaredUnits().units().isEmpty()\n'
+      + '                || !projection.compositionViewIds().isEmpty())) {',
+      'if (projection != null && !projection.declaredUnits().units().isEmpty()) {')
+    .replace('return box != null\n                && box.context().section().landscapeId()',
+      'return box != null && box.context().section().declaration() != null\n                && box.context().section().landscapeId()'))
+}
+
+// Scan the view index once per synchronous review. A new review always reads the current repository.
+function backendForCourse(courseDir: string, course: SkillLandscape) {
+  const repository = resolve(courseDir, '../../../..')
+  let standalone: boolean | undefined
+  return (name: string, recorded: string | undefined, recordedCatalogs: string[], revision?: string): boolean => {
+    const source = readFileSync(resolve(repository, 'backend/src/main/java/com/skillpilot/backend', name))
+    if (sha(source) === recorded) return true
+    if (resolve(courseDir) !== resolve(repository, 'curricula/US/MIT_OCW/18.06-aligned')) return false
+    if (name !== learnerSource) return unchangedAlgebraCardBranch(name, recorded, source, course, recordedCatalogs)
+    const previous = beforeViewCardGate(source)
+    return previous !== undefined && unchangedAlgebraPractice(courseDir, recorded, previous, course, recordedCatalogs, revision)
+      && (standalone ??= standaloneAlgebra(courseDir, course))
+  }
+}
+
+type BackendCheck = ReturnType<typeof backendForCourse>
+
+export function sameRecordedBackend(courseDir: string, name: string, recorded: string | undefined, course: SkillLandscape,
+  recordedCatalogs: string[], revision?: string) {
+  return backendForCourse(courseDir, course)(name, recorded, recordedCatalogs, revision)
+}
+
+function checkedRun(directory: string, runner: string, backend: BackendCheck, mode: 'manual' | 'autopilot', landscape: SkillLandscape) {
   const index = json(join(directory, 'runs.json')) as RunIndex
   assert.equal(sha(readFileSync(runner)), index.runnerSha256, 'Walkthrough implementation changed')
   const trace: Run = JSON.parse(checkedFile(directory, index[mode], mode + '.json'))
   assert.equal(trace.schemaVersion, 2, 'The walkthrough predates backend source binding')
   sameIds(Object.keys(trace.backendSources ?? {}), walkSources, 'Incomplete walkthrough backend binding')
   for (const name of walkSources) {
-    assert(sameRecordedBackend(courseDir, name, trace.backendSources[name], landscape,
+    assert(backend(name, trace.backendSources[name],
       ['sha256:' + trace.sourceFiles['json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json']]), 'Walkthrough backend changed: ' + name)
   }
   assert.equal(trace.autoPilot, mode === 'autopilot', 'Wrong AutoPilot mode')
@@ -488,7 +570,7 @@ export function checkCodexExamObservation(exchange: CodexObservation, goal: Lear
   }
 }
 
-function checkOpenAiBinding(record: FeedbackFile, courseDir: string, course: SkillLandscape, goals: Map<string, LearningGoal>, reference: NonNullable<Case['feedback']>) {
+function checkOpenAiBinding(record: FeedbackFile, courseDir: string, backend: BackendCheck, goals: Map<string, LearningGoal>, reference: NonNullable<Case['feedback']>) {
   assert(record.provider === 'openai-codex' && reference.provider === 'openai-codex' && record.syntheticLearnerInput === true,
     'Missing OpenAI source attribution or identification of the prepared learner work')
   assert(record.sourceCommit && /^[a-f0-9]{40}$/.test(record.sourceCommit), 'Missing the observed curriculum revision')
@@ -502,7 +584,7 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, course: Ski
     assert.match(exchange.sourceFiles[openAiCatalog], /^sha256:[a-f0-9]{64}$/, 'Missing original full-course digest')
     for (const path of sourceNames) {
       const matches = path === 'backend/src/main/java/com/skillpilot/backend/' + learnerSource
-        ? sameRecordedBackend(courseDir, learnerSource, exchange.sourceFiles[path], course, [exchange.sourceFiles[openAiCatalog]], record.sourceCommit)
+        ? backend(learnerSource, exchange.sourceFiles[path], [exchange.sourceFiles[openAiCatalog]], record.sourceCommit)
         : sha(readFileSync(join(repo, path))) === exchange.sourceFiles[path]
       if (!matches) {
         throw new HistoricalFeedbackError('The observed OpenAI source changed: ' + path, {sourceCommit: record.sourceCommit,
@@ -527,7 +609,7 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, course: Ski
     'backend/src/main/java/com/skillpilot/backend/' + n), 'Incomplete card runtime binding')
   for (const name of cardSources) {
     const path = 'backend/src/main/java/com/skillpilot/backend/' + name
-    if (!sameRecordedBackend(courseDir, name, record.runtimeDependencies?.[path], course, recordedCatalogs)) {
+    if (!backend(name, record.runtimeDependencies?.[path], recordedCatalogs)) {
       throw new HistoricalFeedbackError('Card release differs from the observed backend: ' + name, {
         sourceCommit: record.sourceCommit, exchange: reference.exchange, independentReview: reference.review, changedBackendSource: path })
     }
@@ -535,7 +617,7 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, course: Ski
 }
 
 /** An actual exchange has its own source. A rubric instruction, suggested wording or a test-driver score cannot stand in for it. */
-function checkFeedback(file: Case, currentContext: string, directory: string, prefix: string, course: SkillLandscape,
+function checkFeedback(file: Case, currentContext: string, directory: string, prefix: string, backend: BackendCheck,
   walks: ReturnType<typeof checkUnitWalk>[], goals: Map<string, LearningGoal>, courseDir: string) {
   assert(file.feedback, 'Individual explanatory feedback delivered to a learner was not observed.')
   // A second host can publish a new pair while the first host's replay keeps its original files.
@@ -564,7 +646,7 @@ function checkFeedback(file: Case, currentContext: string, directory: string, pr
   }
   assert.equal(record.contextSha256, file.contextSha256, 'Feedback belongs to a different case edition')
   if (file.feedback.provider || record.provider || record.records.some(r => 'sourceFiles' in r || 'archiveSha256' in r)) {
-    checkOpenAiBinding(record, courseDir, course, goals, file.feedback)
+    checkOpenAiBinding(record, courseDir, backend, goals, file.feedback)
   } else if (file.feedback.backendSources || 'hostHarnessSha256' in record || record.records.some(r => 'loadedPlugin' in r)) {
     checkHeadlessBinding(record, courseDir, goals, file.feedback)
   }
@@ -661,8 +743,9 @@ export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatal
     assert(file.cases.every(c => units.some(u => u.id === c.unitId)), 'Case outside the actual unit inventory')
     return file
   })
-  const run = { manual: inspect(() => checkedRun(directory, runner, courseDir, 'manual', course)),
-    autopilot: inspect(() => checkedRun(directory, runner, courseDir, 'autopilot', course)) }
+  const backend = backendForCourse(courseDir, course)
+  const run = { manual: inspect(() => checkedRun(directory, runner, backend, 'manual', course)),
+    autopilot: inspect(() => checkedRun(directory, runner, backend, 'autopilot', course)) }
   const understanding = join(courseDir, 'reviews/understanding')
   const projectedUnits = new Map(units.map(unit => [unit.id, unit]))
   const results = units.map(unit => {
@@ -744,7 +827,7 @@ export function reviewAlgebraUnits(course: SkillLandscape, units: ProjectedCatal
       const file = unique(caseFile.evidence.cases.filter(c => c.unitId === unit.id), 'didactic case file')
       const context = linearAlgebraUnitContext(goals, goals.get(unit.id)!, courseDir)
       const feedback = checkFeedback(file, context, directory, goals.get(unit.id)!.shortKey!.replace('linear-algebra-', ''),
-        course, walks.flatMap(w => w.evidence ? [w.evidence] : []), goals, courseDir)
+        backend, walks.flatMap(w => w.evidence ? [w.evidence] : []), goals, courseDir)
       read()
       return feedback
     })

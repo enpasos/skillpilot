@@ -26,6 +26,38 @@ import org.springframework.transaction.support.TransactionTemplate;
 final class ClaudeV1PublishedActions {
     record Action(String tool, Map<String, Object> arguments, String description) { }
 
+    record Practice(JsonNode context, Set<String> reviewed) { }
+
+    /** Follow each published practice action in chat and read AutoPilot's choice after the last card. */
+    static Practice practiseDueCards(ObjectMapper mapper,
+            BiFunction<String, Map<String, Object>, McpSchema.CallToolResult> caller, JsonNode context) throws Exception {
+        Set<String> reviewed = new java.util.LinkedHashSet<>();
+        while (context.at("/cardStep/practiceAction").isObject()) {
+            JsonNode action = context.at("/cardStep/practiceAction");
+            assertThat(action.required("tool").asText()).isEqualTo(ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE);
+            var args = mapper.convertValue(action.required("arguments"), new TypeReference<Map<String, Object>>() {});
+            var response = caller.apply(ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE, args);
+            assertThat(response.isError()).as("%s", response.content()).isFalse();
+            JsonNode cards = mapper.<JsonNode>valueToTree(response.meta()).at("/skillpilotMemoryCard/cardBatch/cards");
+            assertThat(cards.size()).isPositive();
+            for (JsonNode card : cards) {
+                String id = card.required("id").asText();
+                assertThat(reviewed.add(id)).as("newly due card %s", id).isTrue();
+                var review = caller.apply(ClaudeV1Contract.TOOL_REVIEW_MEMORY_PRACTICE_CARD, Map.of(
+                        "goalId", args.get("goalId"), "cardId", id, "rating", "known",
+                        "reviewCapability", card.required("reviewCapability").asText(),
+                        "expectedStateVersion", context.required("stateVersion").asLong(),
+                        "clientRequestId", UUID.randomUUID().toString()));
+                assertThat(review.isError()).as("%s", review.content()).isFalse();
+                var read = caller.apply(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of());
+                assertThat(read.isError()).as("%s", read.content()).isFalse();
+                context = mapper.readTree(((McpSchema.TextContent) read.content().getFirst()).text());
+            }
+        }
+        assertThat(context.at("/cardStep/dueCards").asInt(0)).isZero();
+        return new Practice(context, Set.copyOf(reviewed));
+    }
+
     private static final Set<String> WRITES_WITH_REQUEST_ID = Set.of(
             ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, ClaudeV1Contract.TOOL_SET_FOCUS,
             ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, ClaudeV1Contract.TOOL_SWITCH_LEARNING_PLAN_SUBJECT,
