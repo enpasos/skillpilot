@@ -117,9 +117,9 @@ for (const deck of inventory.decks) for (const reference of deck.references) {
 }
 assert.equal(inventory.decks.length, inventory.summary.memoryGoals)
 assert.equal(deckReferences, inventory.summary.deckReferences)
-// The MV entanglement goal adds one bilingual deck to the original 11 goals and 18 references.
-assert.equal(inventory.summary.memoryGoals, 12)
-assert.equal(inventory.summary.deckReferences, 20)
+// MV entanglement and two independent motion extensions add three bilingual decks.
+assert.equal(inventory.summary.memoryGoals, 14)
+assert.equal(inventory.summary.deckReferences, 24)
 const mv = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === '39eb74b9-41fa-5980-87d9-aaf819d9fc8b')
 assert.equal(mv.length, 1)
 assert.deepEqual(mv[0].references.map((r: { field: string; deckId: string; reference: string }) =>
@@ -127,5 +127,48 @@ assert.deepEqual(mv[0].references.map((r: { field: string; deckId: string; refer
   ['vocabularySource', 'de_gymnasium_physics_mv_q4', '/data/de_gymnasium_physics_flashcards_entanglement_mv.de.json'],
   ['vocabularySourceEn', 'de_gymnasium_physics_mv_q4', '/data/de_gymnasium_physics_flashcards_entanglement_mv.en.json'],
 ])
+const motionExtensions = [
+  { name: 'prediction', cardId: 'physics_motion_prediction_check', deckGoal: 'c1812ded-4ed2-50af-80ae-7f3e52af9b1a',
+    origin: 'ec183d9d-9d14-534c-a106-b788f3c8844a', lands: ['DE-HB', 'DE-NI', 'DE-NW'] },
+  { name: 'limits', cardId: 'physics_motion_limits_fit_all', deckGoal: '3bf7cf08-daa9-556b-9f02-7c83914be8f6',
+    origin: 'fb45c7a0-61e2-553b-aeac-5c815b1870b7', lands: ['DE-HB'] },
+]
+const physics = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
+for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
+  const decks = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === deckGoal)
+  assert.equal(decks.length, 1)
+  assert.equal(decks[0].landscapeId, physics)
+  const references = decks[0].references
+  assert.equal(references.length, 2)
+  for (const [index, lang] of ['de', 'en'].entries()) {
+    const reference = references[index]
+    const path = '/data/de_gymnasium_physics_flashcards_motion_' + name + '.' + lang + '.json'
+    assert.equal(reference.field, index === 0 ? 'vocabularySource' : 'vocabularySourceEn')
+    assert.equal(reference.reference, path)
+    assert.equal(reference.deckId, 'de_gymnasium_physics_motion_' + name)
+    assert.deepEqual(reference.cardIds, [cardId])
+    const file = JSON.parse(readFileSync(resolve(root, reference.path), 'utf8'))
+    assert.deepEqual(file.cards[0].originGoalIds, [origin])
+    assert.deepEqual(JSON.parse(readFileSync(resolve(root, 'app/public' + path), 'utf8')), file)
+  }
+
+  // Check each actual upper-stage course. A prerequisite alone must never expose an extra deck.
+  const offered: string[] = []
+  for (const row of rows) {
+    const { jurisdiction, stage, courseProfile } = row.scope
+    if (row.landscapeId !== physics || stage !== 'SekII' || !jurisdiction) continue
+    const group = classes[row.membershipClass]
+    const targets = decodeGoalSetBits(pool, group.targetBits)
+    const direct = decodeGoalSetBits(pool, group.seedTargetBits)
+    const expected = lands.includes(jurisdiction)
+    assert.equal(direct.includes(origin), expected, row.key)
+    assert.equal(direct.includes(deckGoal), expected, row.key)
+    assert.equal(targets.includes(deckGoal), expected, row.key)
+    assert(!decodeGoalSetBits(pool, group.prerequisiteOnlyBits).includes(deckGoal), row.key)
+    if (expected) offered.push(jurisdiction + '/' + courseProfile)
+  }
+  assert.deepEqual(offered.sort(), lands.flatMap(land =>
+    ['GK', 'LK', 'GK+LK'].map(course => land + '/' + course)).sort())
+}
 console.log(`Native inventory integrity passed: ${rows.length} configurations, ${Object.keys(classes).length} membership classes, `
   + `${checkedMembers} classified members, ${deckReferences} exact deck references.`)

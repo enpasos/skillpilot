@@ -114,7 +114,45 @@ function motionTasks(root: string, inputs: VerificationInputReader, catalog: Ski
       performanceIds: current ? [...performances] : [], demonstratedGoalIds: current ? [goal] : [],
       ...(current ? { minorSlipCredit: checked.scoring.maxPoints - 0.5 } : {}) })
   }
+  addMeasurementTasks(root, inputs, catalog, rows)
   return rows
+}
+
+const estimateClaims = [
+  ['13f07a51', 'ec183d9d', ['plan', 'own-readings', 'model', 'sensitivity', 'judgement']],
+  ['7837d03e', 'fb45c7a0', ['estimate', 'minimum', 'maximum', 'judgement']],
+] as const
+
+// This review attests to the two new tasks only. A changed exercise, source or
+// grading rubric must invalidate the claim even when the goal IDs stay the same.
+function addMeasurementTasks(root: string, inputs: VerificationInputReader, catalog: SkillLandscape, rows: Map<string, TaskRow>) {
+  type Binding = { path: string; sha256: string }
+  const report = inputs.readText(resolve(root, estimates, 'assessment/graded-additions.actual.json'))
+  const review = JSON.parse(report) as { reviewAuthority: string; additions: {
+    goalId: string; skillGoalId: string; currentExamDataSha256: string
+    sourceArtifact: Binding; exercise: Binding; pointsByStep: number[]
+  }[] }
+  for (const [prefix, target, performances] of estimateClaims) {
+    const id = fullId(catalog, prefix)
+    const goal = fullId(catalog, target)
+    const row = catalog.goals.find(g => g.id === id)!
+    const exam = row.examData
+    const entries = review.additions.filter(item => item.goalId === id)
+    if (!exam || entries.length !== 1) throw new Error('Missing or ambiguous measurement review for ' + id)
+    const [entry] = entries
+    const source = digest(inputs.readText(resolve(root, entry.sourceArtifact.path)))
+    const exercise = digest(inputs.readText(resolve(root, entry.exercise.path)))
+    const current = review.reviewAuthority === 'independent-ai-review' && entry.skillGoalId === goal
+      && source === entry.sourceArtifact.sha256 && exercise === entry.exercise.sha256
+      && digest(JSON.stringify(exam)) === entry.currentExamDataSha256
+      && isDeepStrictEqual(row.requires, [goal]) && isDeepStrictEqual(exam.coveredGoalIds, [goal])
+      && entry.pointsByStep.length === performances.length
+      && isDeepStrictEqual(entry.pointsByStep, exam.scoring.steps.map(s => s.points))
+    rows.set(id, { ...row, examData: { ...exam, reviewStatus: exam.reviewStatus ?? '' },
+      sourceRevision: source, assessmentReviewRevision: digest(JSON.stringify(entry)),
+      performanceIds: current ? [...performances] : [], demonstratedGoalIds: current ? [goal] : [],
+      ...(current ? { minorSlipCredit: exam.scoring.maxPoints - 0.5 } : {}) })
+  }
 }
 
 // A section with only preparations has no regular unit in the projected tree. Retain
@@ -152,26 +190,10 @@ function localGoal<T extends object>(row: T, jurisdiction: string): T {
   }
 }
 
-/**
- * S1.06 is the first real comparison. Derive roles and placements from the learner's tree
- * (including merged courses, stored course differences and the catalog fallback).
- * A section that merely contains a goal is not proof of an assessed canonical unit.
- */
-function motion(root: string, inputs: VerificationInputReader, catalog: SkillLandscape,
-  graph: UnitGraph, plan: ExpectedUnit): UnitInput {
-  const dir = resolve(root, gym, 'composition-views/physik')
-  const views = inputs.readDirectory(dir).map(entry => entry.name).filter(name => name.endsWith('.view.json')).sort()
-    .map(name => JSON.parse(inputs.readText(resolve(dir, name))) as CompositionView)
-  const { landscapeId } = catalog
-  const scopes = new Map(views.map(view => [view.viewId, view.scope]))
-  const preparationPlaces = new Map(views.map(view => [view.viewId, motionPreparationPlaces(view, plan.goalIds)]))
-  const { materials, shared } = verifiedMaterials(resolve(root, 'curricula'), inputs)
-  const check = checkViewLearningUnits(views, new Map([[landscapeId, catalog]]), graph, undefined, {
-    materials, catalogs: [{ subject: 'physik', landscape: catalog }],
-  })
+function motionCards(root: string, inputs: VerificationInputReader, catalog: SkillLandscape, plan: ExpectedUnit, name: string) {
   type Deck = { deckId: string; landscapeId: string; cards: ProjectionInput['cards'] }
   const deck = (language: 'de' | 'en'): Deck => {
-    const file = `de_gymnasium_physics_flashcards_mechanics_ephase.${language}.json`
+    const file = `de_gymnasium_physics_flashcards_${name}.${language}.json`
     const selected = (path: string) => {
       const { deckId, landscapeId, cards } = JSON.parse(inputs.readText(path)) as Deck
       return { deckId, landscapeId, cards: cards.filter(c => c.originGoalIds?.some(id => plan.goalIds.includes(id))) }
@@ -190,7 +212,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     throw new Error('Different mechanics decks in the two languages')
   }
   if (german.cards.length !== english.cards.length) throw new Error('Different mechanics card counts')
-  const translated = german.cards.map(card => {
+  return german.cards.map(card => {
     const matches = english.cards.filter(other => other.id === card.id)
     const en = matches[0]
     if (matches.length !== 1 || !en.front?.trim() || !en.back?.trim() || !card.front?.trim() || !card.back?.trim()
@@ -199,9 +221,34 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     }
     return { ...card, deckId: german.deckId, deckGoalId: bindings[0].id, en }
   })
+}
+
+/**
+ * S1.06 is the first real comparison. Derive roles and placements from the learner's tree
+ * (including merged courses, stored course differences and the catalog fallback).
+ * A section that merely contains a goal is not proof of an assessed canonical unit.
+ */
+function motion(root: string, inputs: VerificationInputReader, catalog: SkillLandscape,
+  graph: UnitGraph, plan: ExpectedUnit): UnitInput {
+  const dir = resolve(root, gym, 'composition-views/physik')
+  const views = inputs.readDirectory(dir).map(entry => entry.name).filter(name => name.endsWith('.view.json')).sort()
+    .map(name => JSON.parse(inputs.readText(resolve(dir, name))) as CompositionView)
+  const { landscapeId } = catalog
+  const scopes = new Map(views.map(view => [view.viewId, view.scope]))
+  const preparationPlaces = new Map(views.map(view => [view.viewId, motionPreparationPlaces(view, plan.goalIds)]))
+  const { materials, shared } = verifiedMaterials(resolve(root, 'curricula'), inputs)
+  const check = checkViewLearningUnits(views, new Map([[landscapeId, catalog]]), graph, undefined, {
+    materials, catalogs: [{ subject: 'physik', landscape: catalog }],
+  })
+  const translated = ['mechanics_ephase', 'motion_prediction', 'motion_limits'].flatMap(name =>
+    motionCards(root, inputs, catalog, plan, name))
   const candidates = motionTasks(root, inputs, catalog)
   const opening = fullId(catalog, 'd848a3f7')
   const acceleration = fullId(catalog, 'e4b38061')
+  const prediction = fullId(catalog, 'ec183d9d')
+  const limits = fullId(catalog, 'fb45c7a0')
+  const rounding = fullId(catalog, 'b615830a')
+  const uncertainty = fullId(catalog, 'f6b1d812')
   const earlyOpening = fullId(catalog, '156708d0')
   const measurement = fullId(catalog, 'ce431132')
   const cartId = fullId(catalog, 'ee7d5f3d')
@@ -217,8 +264,11 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   plan.projections.push({ key: stLower, jurisdiction: 'DE-ST',
     requiredGoalIds: ['ce431132', '971beafa', '1e459a1b', 'bf8517a9'].map(id => fullId(catalog, id)) })
   for (const land of upperLands) {
+    const expectedAtoms = ['ce431132', '971beafa', '1e459a1b', 'bf8517a9']
+    if (estimateLands.includes(land)) expectedAtoms.push('ec183d9d')
+    if (land === 'hb') expectedAtoms.push('fb45c7a0')
     for (const key of upperKeys(land)) plan.projections.push({ key, jurisdiction: 'DE-' + land.toUpperCase(),
-      requiredGoalIds: ['ce431132', '971beafa', '1e459a1b', 'bf8517a9'].map(id => fullId(catalog, id)) })
+      requiredGoalIds: expectedAtoms.map(id => fullId(catalog, id)) })
   }
   const projections: ProjectionInput[] = []
   for (const { label: key, viewIds, projection } of check.configurations) {
@@ -249,10 +299,13 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     // The upper-course review follows the transfer to acceleration. Bind its placement
     // and prerequisites without adding it to this unit's required or assessed goals.
     if (upperProfiles.has(key) && regular.has(acceleration)) selected.add(acceleration)
+    // The time of first use matters as much as the presence of a prerequisite in the closure.
+    if (regular.has(prediction)) selected.add(rounding)
+    if (regular.has(prediction) || regular.has(limits)) selected.add(uncertainty)
     if (regular.has(opening)) selected.add(opening)
     if (regular.has(earlyOpening)) selected.add(earlyOpening)
-    const deckOffered = regular.has(bindings[0].id)
-    if (deckOffered) selected.add(bindings[0].id)
+    const offeredCards = translated.filter(card => regular.has(card.deckGoalId))
+    for (const card of offeredCards) selected.add(card.deckGoalId)
     const placements = projection.units.map(u => ({
       id: u.id, ancestry: u.ancestry, order: u.order, after: u.after ?? [], opening: u.openingGoalId ?? null,
       own: u.ownGoalIds.filter(id => selected.has(id)),
@@ -276,8 +329,8 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     })
     // SrsCardScope reserves the geometric tangent for the full extension.
     // Other preparations can still have a counted origin in the learning basis.
-    const cards = deckOffered ? translated.filter(c => c.originGoalIds.some(id => requiredGoalIds.includes(id))
-      && (c.id !== 'physics_e1_secant_tangent' || c.originGoalIds.every(id => mandatory.includes(id)))) : []
+    const cards = offeredCards.filter(c => c.originGoalIds.some(id => requiredGoalIds.includes(id))
+      && (c.id !== 'physics_e1_secant_tangent' || c.originGoalIds.every(id => mandatory.includes(id))))
     const localMaterials = materials.filter(m => m.unit.landscapeId === landscapeId
       && placements.some(u => u.id === m.unit.compositionNodeId)
       && m.unit.viewIds.some(id => viewIds.includes(id)))
@@ -294,7 +347,12 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       }),
       stored: key.match(/:stored (GK|LK)$/u)?.[1],
     })
+    const extensions = [
+      ...(regular.has(prediction) ? ['Eine Vorhersage an einer digitalen Messung prüfen und ihre Genauigkeit beurteilen.'] : []),
+      ...(regular.has(limits) ? ['Den Bereich möglicher Geschwindigkeiten mit Grenzgeraden begründen.'] : []),
+    ]
     projections.push({ ...expected, requiredGoalIds, preparationIds, goals, assessments, cards,
+      ...(extensions.length ? { extensions } : {}),
       // The map adapter adds undefined optional fields for bindings absent in source JSON.
       materials: JSON.parse(JSON.stringify([...localMaterials, ...practice, ...cartContract])),
       placements, demand,
@@ -319,7 +377,8 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
 // Independent of discovery. A missing view or dropped requirement must stay visible as a gap.
 // All other observed configurations are provisional until checked against their own curriculum.
 const stLower = 'de-st-gym-seki-physics:absent+basis+maximum'
-const upperLands = ['bb', 'st']
+const estimateLands = ['ni', 'nw', 'hb']
+const upperLands = ['bb', 'st', ...estimateLands]
 function upperKeys(land: string) {
   const view = 'de-' + land + '-gym-sekii-physics-'
   return [view + 'gk', view + 'lk', view + 'gk+' + view + 'lk'].map(ids => ids + ':absent+basis+maximum')
@@ -389,7 +448,7 @@ function lowerReviews(root: string, inputs: VerificationInputReader, unit: UnitI
   })
 }
 
-const upperMotion = evidence + '/math-physics-learning-flow-20261214-upper-motion-v1'
+const estimates = evidence + '/math-physics-learning-flow-20261215-measurement-uncertainty-v1'
 
 type UpperReview = Pick<MotionReview, 'landscapeId' | 'id' | 'author'> & {
   findings: Omit<MotionReview['findings'][number], 'revision'>[]
@@ -399,8 +458,10 @@ type UpperReview = Pick<MotionReview, 'landscapeId' | 'id' | 'author'> & {
 // GK, LK and the combined course each have their own input revision and four independently
 // checked findings. They can share wording and a trace only when every run reproduces it.
 function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitInput, land: string): Review[] {
+  const upperMotion = estimateLands.includes(land) ? estimates : evidence + '/math-physics-learning-flow-20261214-upper-motion-v1'
   const reference = upperMotion + '/review-' + land + '.json'
-  const trace = upperMotion + '/chat-' + land + '.json'
+  const traceKey = land === 'ni' || land === 'nw' ? 'ni-nw' : land
+  const trace = upperMotion + '/chat-' + traceKey + '.json'
   const files = [reference, evidence + '/applications/upper_' + land + '.md', trace,
     upperMotion + '/assessment.md', upperMotion + '/sources.md']
   if (!files.every(file => inputs.exists(resolve(root, file)))) return []
@@ -422,7 +483,8 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
     if (!profile) return []
     const goals = new Set(profile.goals.filter(g => g.landscapeId !== landscapeId).map(g => g.id))
     const places = views.filter(v => v.subject === 'mathematik' || key.includes('physics-' + v.level))
-      .map(v => v.view && motionMathPlaces(v.view, goals))
+      .map(v => v.view && motionMathPlaces(v.view, goals, v.subject === 'physik' && estimateLands.includes(land)
+        ? ['f6b1d812', 'b615830a', 'ec183d9d', 'fb45c7a0'] : []))
     if (places.some(item => !item)) return []
     return findings.map(({ chatRuns, ...finding }) => {
       const row = { ...finding, landscapeId, id, projectionKeys: [key], inputRevision, author,

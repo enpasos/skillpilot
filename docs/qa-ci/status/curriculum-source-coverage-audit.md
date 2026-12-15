@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/`
 > Source of truth: `curricula/DE/Gymnasium/provenance/canonical-goal-surrogate-evidence-registry.json`
 
-Generated: 2026-12-12T06:23:35.501Z
+Generated: 2026-12-15T06:33:04.998Z
 
 This audit separates inhaltliche Abdeckung from passgenaue Zuordnung. `provenance`, reviewed `mapping` entries including `partial`, and explicitly reviewed requires-closure surrogate entries count as Lehrplan evidence; `partial` mappings remain visible as quality warnings. `override`, `child-union`, automatic `requires-closure`, and `assessment-requires` do not count as source coverage.
 
@@ -23,7 +23,7 @@ The Applicability compiler supplies source evidence and projection findings; lea
 Source-coverage atomic goals: 814
 Global status: 0/16 covered, 16 partial, 0 error.
 View status: 16/16 covered, 0 partial, 0 error.
-Unsupported visible atomic goals: 0. Non-visible missing source-backed atomic goals: 641.
+Unsupported visible atomic goals: 0. Non-visible missing source-backed atomic goals: 640.
 
 | Bundesland | Status | View status | Covered | Direct | Surrogate-only | Missing | Visible | Visible covered | Unsupported visible | Partial source links | Warnings | Errors |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -36,7 +36,7 @@ Unsupported visible atomic goals: 0. Non-visible missing source-backed atomic go
 | DE-NW | partial | covered | 786/814 (96.6%) | 783 | 3 | 28 | 679 | 679 | 0 | 555 | 0 | 0 |
 | DE-SH | partial | covered | 741/814 (91%) | 741 | 0 | 73 | 717 | 717 | 0 | 483 | 0 | 0 |
 | DE-HB | partial | covered | 765/814 (94%) | 753 | 12 | 49 | 654 | 654 | 0 | 587 | 0 | 0 |
-| DE-HH | partial | covered | 785/814 (96.4%) | 783 | 2 | 29 | 681 | 681 | 0 | 567 | 0 | 0 |
+| DE-HH | partial | covered | 786/814 (96.6%) | 784 | 2 | 28 | 682 | 682 | 0 | 568 | 0 | 0 |
 | DE-MV | partial | covered | 786/814 (96.6%) | 783 | 3 | 28 | 629 | 629 | 0 | 573 | 0 | 0 |
 | DE-RP | partial | covered | 789/814 (96.9%) | 786 | 3 | 25 | 736 | 736 | 0 | 692 | 0 | 0 |
 | DE-SL | partial | covered | 794/814 (97.5%) | 791 | 3 | 20 | 692 | 692 | 0 | 650 | 0 | 0 |
@@ -46,27 +46,27 @@ Unsupported visible atomic goals: 0. Non-visible missing source-backed atomic go
 
 ## Physik (Gymnasium, DE)
 
-Source-coverage atomic goals: 498
+Source-coverage atomic goals: 500
 Global status: 0/16 covered, 16 partial, 0 error.
 View status: 16/16 covered, 0 partial, 0 error.
-Unsupported visible atomic goals: 0. Non-visible missing source-backed atomic goals: 616.
+Unsupported visible atomic goals: 0. Non-visible missing source-backed atomic goals: 644.
 
 | Bundesland | Status | View status | Covered | Direct | Surrogate-only | Missing | Visible | Visible covered | Unsupported visible | Partial source links | Warnings | Errors |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| DE-BW | partial | covered | 471/498 (94.6%) | 471 | 0 | 27 | 232 | 232 | 0 | 145 | 0 | 0 |
-| DE-HE | partial | covered | 478/498 (96%) | 478 | 0 | 20 | 441 | 441 | 0 | 12 | 0 | 0 |
-| DE-BY | partial | covered | 401/498 (80.5%) | 370 | 31 | 97 | 337 | 337 | 0 | 272 | 0 | 0 |
-| DE-BB | partial | covered | 458/498 (92%) | 458 | 0 | 40 | 423 | 423 | 0 | 421 | 0 | 0 |
-| DE-BE | partial | covered | 458/498 (92%) | 458 | 0 | 40 | 423 | 423 | 0 | 421 | 0 | 0 |
-| DE-NI | partial | covered | 458/498 (92%) | 458 | 0 | 40 | 425 | 425 | 0 | 205 | 0 | 0 |
-| DE-NW | partial | covered | 458/498 (92%) | 458 | 0 | 40 | 424 | 424 | 0 | 368 | 0 | 0 |
-| DE-SH | partial | covered | 459/498 (92.2%) | 459 | 0 | 39 | 425 | 425 | 0 | 252 | 0 | 0 |
-| DE-HB | partial | covered | 459/498 (92.2%) | 459 | 0 | 39 | 425 | 425 | 0 | 149 | 0 | 0 |
-| DE-HH | partial | covered | 458/498 (92%) | 458 | 0 | 40 | 423 | 423 | 0 | 220 | 0 | 0 |
-| DE-MV | partial | covered | 465/498 (93.4%) | 465 | 0 | 33 | 430 | 430 | 0 | 404 | 0 | 0 |
-| DE-RP | partial | covered | 466/498 (93.6%) | 466 | 0 | 32 | 430 | 430 | 0 | 429 | 0 | 0 |
-| DE-SL | partial | covered | 468/498 (94%) | 468 | 0 | 30 | 436 | 436 | 0 | 410 | 0 | 0 |
-| DE-SN | partial | covered | 468/498 (94%) | 468 | 0 | 30 | 439 | 439 | 0 | 343 | 0 | 0 |
-| DE-ST | partial | covered | 465/498 (93.4%) | 465 | 0 | 33 | 433 | 433 | 0 | 420 | 0 | 0 |
-| DE-TH | partial | covered | 462/498 (92.8%) | 462 | 0 | 36 | 430 | 430 | 0 | 417 | 0 | 0 |
+| DE-BW | partial | covered | 471/500 (94.2%) | 471 | 0 | 29 | 232 | 232 | 0 | 145 | 0 | 0 |
+| DE-HE | partial | covered | 478/500 (95.6%) | 478 | 0 | 22 | 441 | 441 | 0 | 12 | 0 | 0 |
+| DE-BY | partial | covered | 401/500 (80.2%) | 370 | 31 | 99 | 337 | 337 | 0 | 272 | 0 | 0 |
+| DE-BB | partial | covered | 458/500 (91.6%) | 458 | 0 | 42 | 423 | 423 | 0 | 421 | 0 | 0 |
+| DE-BE | partial | covered | 458/500 (91.6%) | 458 | 0 | 42 | 423 | 423 | 0 | 421 | 0 | 0 |
+| DE-NI | partial | covered | 459/500 (91.8%) | 459 | 0 | 41 | 426 | 426 | 0 | 206 | 0 | 0 |
+| DE-NW | partial | covered | 459/500 (91.8%) | 459 | 0 | 41 | 425 | 425 | 0 | 369 | 0 | 0 |
+| DE-SH | partial | covered | 459/500 (91.8%) | 459 | 0 | 41 | 425 | 425 | 0 | 252 | 0 | 0 |
+| DE-HB | partial | covered | 461/500 (92.2%) | 461 | 0 | 39 | 427 | 427 | 0 | 151 | 0 | 0 |
+| DE-HH | partial | covered | 458/500 (91.6%) | 458 | 0 | 42 | 423 | 423 | 0 | 220 | 0 | 0 |
+| DE-MV | partial | covered | 465/500 (93%) | 465 | 0 | 35 | 430 | 430 | 0 | 404 | 0 | 0 |
+| DE-RP | partial | covered | 466/500 (93.2%) | 466 | 0 | 34 | 430 | 430 | 0 | 429 | 0 | 0 |
+| DE-SL | partial | covered | 468/500 (93.6%) | 468 | 0 | 32 | 436 | 436 | 0 | 410 | 0 | 0 |
+| DE-SN | partial | covered | 468/500 (93.6%) | 468 | 0 | 32 | 439 | 439 | 0 | 343 | 0 | 0 |
+| DE-ST | partial | covered | 465/500 (93%) | 465 | 0 | 35 | 433 | 433 | 0 | 420 | 0 | 0 |
+| DE-TH | partial | covered | 462/500 (92.4%) | 462 | 0 | 38 | 430 | 430 | 0 | 417 | 0 | 0 |
 

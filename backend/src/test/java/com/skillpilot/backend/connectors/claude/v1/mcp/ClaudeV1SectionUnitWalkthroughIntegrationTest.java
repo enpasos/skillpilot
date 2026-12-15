@@ -4,22 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.skillpilot.backend.completion.PersonalCurriculumLearningScope;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
-import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
-import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
-import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
-import com.skillpilot.backend.domain.PlannedGoal;
 import com.skillpilot.backend.landscape.LearningGoal;
-import com.skillpilot.backend.repository.LearnerRepository;
-import com.skillpilot.backend.repository.MasteryRepository;
-import com.skillpilot.backend.repository.PlannedGoalRepository;
-import com.skillpilot.backend.service.LearnerService;
-import io.modelcontextprotocol.common.McpTransportContext;
-import io.modelcontextprotocol.spec.McpSchema;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -27,22 +15,12 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.util.ReflectionTestUtils;
 
 /**
  * Walkthroughs in coach chat on the real catalog for the rule of 3 December 2026 (every section of a view is a learning
@@ -54,33 +32,7 @@ import org.springframework.test.util.ReflectionTestUtils;
  * offers its goals at once: nothing waits for an opening. A merged Grundkurs and Leistungskurs learner and a cross-stage
  * learner are among them. The focus stays the section's own id, {@code composition:<view>:structure:<node>}.
  */
-@SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:section-unit-walkthrough;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
-        "spring.jpa.show-sql=false",
-        "logging.level.com.skillpilot.backend=WARN",
-        ClaudeV1TestProperties.ENABLED,
-        ClaudeV1TestProperties.SIGNING_SECRET,
-        ClaudeV1TestProperties.CAPABILITY_SECRET,
-        ClaudeV1TestProperties.BETA_DISABLED
-})
-@ActiveProfiles("test")
-class ClaudeV1SectionUnitWalkthroughIntegrationTest {
-    private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
-    private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
-    private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
-    private static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
-    private static final Path VIEWS = Path.of("../curricula/DE/Gymnasium/composition-views");
-    private static final ObjectMapper JSON = new ObjectMapper();
-
-    /** One walkthrough: the learner's scope, the authored view that names the section, and the section's opening (null: none). */
-    record Walk(String name, String subject, String jurisdiction, String stage, String course, String viewFile, String node,
-            String opening) {
-        @Override
-        public String toString() {
-            return name;
-        }
-    }
-
+class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkSupport {
     static Stream<Arguments> walks() {
         List<Walk> walks = List.of(
                 // A unit with an opening: the learning material of E.2 binds it; the Hessian view is cross-stage.
@@ -104,22 +56,6 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         String only = System.getenv().getOrDefault("SKILLPILOT_SECTION_WALK_ONLY", ".*");
         return walks.stream().filter(walk -> walk.name().matches(only))
                 .flatMap(walk -> Stream.of(Arguments.of(walk, false), Arguments.of(walk, true)));
-    }
-
-    @Autowired ClaudeV1McpContractAdapter adapter;
-    @Autowired ClaudeV1LearningSessionService sessions;
-    @Autowired LearnerRepository learners;
-    @Autowired MasteryRepository masteries;
-    @Autowired PlannedGoalRepository plannedGoals;
-    @Autowired LearnerService learnerService;
-    @Autowired com.skillpilot.backend.service.CompositionViewService compositionViews;
-    @Autowired ObjectMapper mapper;
-    private String learnerId;
-    private String session;
-
-    @AfterEach
-    void clearAuthentication() {
-        SecurityContextHolder.clearContext();
     }
 
     @ParameterizedTest(name = "{0}, AutoPilot {1}")
@@ -212,16 +148,6 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         }
     }
 
-    private static final String MEASUREMENT_OPENING = "156708d0-605f-5f94-8996-8ffa96e3ad13";
-    private static final String CART_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
-    private static final Set<String> CART_CARDS = Set.of("physics_e_cov_008", "physics_e1_ts_diagram_reading",
-            "physics_motion_signed_area", "physics_motion_velocity_triangle");
-
-    private static final String MECHANICS_DECK = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
-    private static final String DIAGRAM_CARD = "physics_e1_ts_diagram_reading";
-    private static final Set<String> YEAR_NINE_CARDS = Set.of("physics_e_cov_008", "physics_motion_signed_area",
-            "physics_motion_velocity_triangle");
-
     static Stream<Arguments> cartCourses() {
         return Stream.of(
                 new Walk("SL 7", PHYSICS, "DE-SL", "SekI", null, "physik/de-sl-seki.view.json",
@@ -248,121 +174,6 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         prepareMotionWalk(walk, autoPilot);
         finishMotionSection(walk, autoPilot, false, MEASUREMENT_OPENING.equals(walk.opening()));
         continueAfterCart(walk, autoPilot);
-    }
-
-    private static final String TANGENT = "bf8517a9-142b-5789-826a-767f3b277998";
-    private static final String TANGENT_EXAM = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de";
-    private static final String TANGENT_CARD = "physics_e1_secant_tangent";
-    private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
-
-    static Stream<Arguments> upperMotionCourses() {
-        return Stream.of("ST", "BB", "NI", "NW", "HB").flatMap(land -> Stream.of("GK", "LK", "GK+LK").map(course -> {
-            String view = "physik/de-" + land.toLowerCase(java.util.Locale.ROOT) + "-sekii-"
-                    + ("LK".equals(course) ? "lk" : "gk") + ".view.json";
-            return new Walk(land + " " + course, PHYSICS, "DE-" + land, "SekII", course, view,
-                    "physics-motion-cart", CART_OPENING);
-        })).flatMap(walk -> Stream.of(Arguments.of(walk, true), Arguments.of(walk, false)));
-    }
-
-    /** Only Saxony-Anhalt assesses the tangent in this set of courses. */
-    @ParameterizedTest(name = "{0}, AutoPilot {1}")
-    @MethodSource("upperMotionCourses")
-    void finishUpperCartAndFollowTangent(Walk walk, boolean autoPilot) throws Exception {
-        boolean preparation = !"DE-ST".equals(walk.jurisdiction());
-        Walk unit = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
-                "physics-motion-and-acceleration", null);
-        Walk speed = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
-                "physics-motion-speed", null);
-        assertThat(chain(walk)).endsWith(unit.node(), walk.node());
-        assertThat(chain(speed)).endsWith(unit.node(), speed.node());
-        createLearner(walk, autoPilot);
-        // Include the mathematics for acceleration up front. The learner earns the preparation in chat.
-        creditExternalPrerequisites(unit, Set.of(TANGENT));
-        newChat();
-        assertThat(placedUnder(speed)).containsExactlyInAnyOrderElementsOf(
-                preparation ? Set.of(ACCELERATION) : Set.of(TANGENT, TANGENT_EXAM));
-        assertThat(placedUnder(speed, true)).contains(TANGENT);
-        Object projection = projection();
-        Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
-        PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
-        assertThat(visible).containsKeys(TANGENT, MECHANICS_DECK);
-        // A necessary preparation is in the learning basis. Its path to a course goal distinguishes it from a seed.
-        assertThat(scope.requiredByPaths().containsKey(TANGENT)).isEqualTo(preparation);
-        assertThat(scope.seedAtomicGoalIds().contains(TANGENT)).isEqualTo(!preparation);
-        if (preparation) assertThat(scope.requiredByPaths().get(TANGENT)).containsExactly(ACCELERATION, TANGENT);
-        assertThat(scope.learningAtomicGoalIds().contains(TANGENT_EXAM)).isEqualTo(!preparation);
-        var before = learnerService.getClientState(learnerId, MECHANICS_DECK);
-        assertThat(before.excludedCardIds()).doesNotContainAnyElementsOf(CART_CARDS);
-        assertThat(before.lockedCardIds()).containsAll(CART_CARDS);
-        finishMotionSection(walk, autoPilot, false, true);
-
-        assertThat(learnerService.getMastery(learnerId).getOrDefault(TANGENT, 0.0)).isZero();
-        assertThat(continueAfterCart(walk, autoPilot)).isEqualTo(TANGENT);
-        newChat();
-        JsonNode tangent = context();
-        assertTangentExercise(tangent);
-        motionTrace.add(Map.of("step", "continue", "goal", activeId(tangent), "preparation", preparation));
-        motionTrace.add(Map.of("step", "learning", "goal", activeId(tangent)));
-        String description = tangent.at("/activeGoal/description").asText();
-        if (preparation) {
-            assertThat(description).containsOnlyOnce("Diese Vorbereitung hilft dir")
-                    .contains("Gleichmäßig beschleunigte Bewegung und Beschleunigung");
-        } else {
-            assertThat(description).isNotBlank().doesNotContain("Diese Vorbereitung hilft dir");
-        }
-        var pending = learnerService.getClientState(learnerId, MECHANICS_DECK);
-        assertThat(pending.excludedCardIds().contains(TANGENT_CARD)).isEqualTo(preparation);
-        assertThat(pending.lockedCardIds()).contains(TANGENT_CARD);
-        complete(tangent);
-        newChat();
-        assertThat(learnerService.getMastery(learnerId).get(TANGENT)).isEqualTo(1.0);
-        var after = learnerService.getClientState(learnerId, MECHANICS_DECK);
-        assertThat(after.excludedCardIds().contains(TANGENT_CARD)).isEqualTo(preparation);
-        assertThat(after.lockedCardIds().contains(TANGENT_CARD)).isEqualTo(preparation);
-        if (preparation) {
-            JsonNode offer = context();
-            assertThat(frontierIds(offer)).doesNotContain(TANGENT_EXAM);
-            assertThat(offer.at("/cardStep/dueCards").asInt(0)).isZero();
-            String next = chooseGoal(offer, autoPilot);
-            assertThat(next).isEqualTo(ACCELERATION);
-            JsonNode accelerated = activate(offer, next);
-            assertThat(activeId(accelerated)).isEqualTo(ACCELERATION);
-            motionTrace.add(Map.of("step", "continue", "goal", activeId(accelerated)));
-            // All four courses must reproduce the reviewed preparation sequence exactly.
-            checkUpperTrace("bb");
-            return;
-        }
-
-        Set<String> reviewed = new LinkedHashSet<>();
-        // The next exam would hide the card step. Even with AutoPilot its activation waits for practice.
-        JsonNode boundary = context();
-        assertThat(activeId(boundary)).isBlank();
-        assertThat(autopilotChoice(boundary)).isNull();
-        assertThat(boundary.at("/cardStep/dueCards").asInt(-1)).isEqualTo(1);
-        assertThat(boundary.at("/cardStep/practiceAction").isObject()).isTrue();
-        JsonNode ready = practiseDueCards(boundary, reviewed, Set.of(TANGENT_CARD));
-        assertThat(reviewed).containsExactly(TANGENT_CARD);
-        checkCards(ready, reviewed, CART_CARDS.size());
-        motionTrace.add(Map.of("step", "cards", "checked", reviewed.stream().sorted().toList()));
-        newChat();
-        JsonNode offer = context();
-        String next = chooseGoal(offer, autoPilot);
-        assertThat(next).isEqualTo(TANGENT_EXAM);
-        JsonNode exam = activate(offer, next);
-        assertThat(exam.at("/activeGoal/examData/task").asText()).contains("Messwagen", "Tangente", "Tacho");
-        JsonNode retry = retryMotionAssessment(exam, TANGENT_EXAM);
-        passMotionAssessment(retry, TANGENT_EXAM, 6);
-        newChat();
-        assertThat(learnerService.getMastery(learnerId).get(TANGENT_EXAM)).isEqualTo(1.0);
-        JsonNode closed = context();
-        assertThat(closed.at("/progress/totalGoals").asInt(-1)).isEqualTo(9);
-        assertThat(closed.at("/progress/masteredGoals").asInt(-1)).isEqualTo(9);
-        assertThat(closed.at("/cardStep/dueCards").asInt(-1)).isZero();
-        assertThat(closed.at("/cardStep/boxCards").asInt(-1)).isZero();
-        assertThat(closed.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
-        String successor = continueAfterCart(unit, autoPilot);
-        assertThat(activeId(context())).isEqualTo(successor);
-        checkUpperTrace("st");
     }
 
     /** A signed import can complete the still-visible exam at the recipient's cursor. No Cockpit read follows. */
@@ -413,38 +224,6 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         assertThat(chooseGoal(ready, true)).isEqualTo(TANGENT_EXAM);
     }
 
-    private void checkUpperTrace(String land) throws Exception {
-        Path trace = VIEWS.resolveSibling("quality/learning-units/math-physics-learning-flow-20261214-upper-motion-v1")
-                .resolve("chat-" + land + ".json");
-        assertThat(mapper.<JsonNode>valueToTree(motionTrace)).isEqualTo(mapper.readTree(trace.toFile()));
-    }
-
-    private static void assertTangentExercise(JsonNode active) {
-        assertThat(activeId(active)).isEqualTo(TANGENT);
-        JsonNode practice = active.at("/activeGoalContext/practiceExercise");
-        assertThat(practice.required("prompt").asText()).contains("Sekante", "Tangente", "H (2 | 3)");
-        assertThat(practice.required("evidenceCriteria").toString()).contains("Zeit-Geschwindigkeits-Diagramm");
-    }
-
-    private String continueAfterCart(Walk walk, boolean autoPilot) throws Exception {
-        List<String> chain = chain(walk);
-        Set<String> own = placedUnder(walk);
-        String parent = walk.jurisdiction().equals("DE-SL") ? "physics-sl-unit-j7" : chain.get(chain.size() - 2);
-        JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
-        List<String> broader = StreamSupport.stream(navigation.required("navigationOptions").spliterator(), false)
-                .map(item -> StreamSupport.stream(item.required("goalIds").spliterator(), false).map(JsonNode::asText).toList())
-                .filter(ids -> ids.stream().anyMatch(id -> id.endsWith(":structure:" + parent))).findFirst().orElseThrow();
-        write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", broader));
-        JsonNode outside = context();
-        String next = chooseGoal(outside, autoPilot);
-        assertThat(next).isNotBlank().isNotIn(own);
-        activate(outside, next);
-        return next;
-    }
-
-    // A trace contains only public curriculum identifiers and the checked transitions.
-    private final List<Map<String, Object>> motionTrace = new ArrayList<>();
-
     static Stream<Arguments> saxonyAnhaltCourses() {
         return Stream.of("seki", "gk", "lk")
                 .flatMap(view -> Stream.of(Arguments.of(view, false), Arguments.of(view, true)));
@@ -492,157 +271,6 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         } else {
             assertThat(description).isNotBlank().doesNotContain("Diese Vorbereitung hilft dir");
         }
-    }
-
-    private void prepareMotionWalk(Walk walk, boolean autoPilot) throws Exception {
-        createLearner(walk, autoPilot);
-        creditExternalPrerequisites(walk, Set.of());
-        newChat();
-    }
-
-    private void creditExternalPrerequisites(Walk walk, Set<String> learnedInChat) throws Exception {
-        Set<String> own = placedUnder(walk);
-        var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
-        var deps = new com.skillpilot.backend.completion.CompletionProfileCompiler().normalizePrerequisites(graph);
-        Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
-        Set<String> prior = new LinkedHashSet<>();
-        for (String id : own) prior.addAll(deps.transitivePrerequisites(id));
-        prior.removeAll(own);
-        prior.retainAll(visible.keySet());
-        if (MEASUREMENT_OPENING.equals(walk.opening())) assertThat(prior).contains("ae67bcf1-f3ee-50d6-9a12-25a159dff659",
-                "80c232f1-8f72-5829-9dbe-5a610ccab3be", "25593605-5e13-55cc-9a05-8f3d737e15e9");
-        var learner = learners.findById(learnerId).orElseThrow();
-        prior.removeAll(learnedInChat);
-        prior.removeAll(learnerService.getMastery(learnerId).keySet());
-        masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
-    }
-
-    private void finishMotionSection(Walk walk, boolean autoPilot, boolean afterMeasurement, boolean retryAssessments)
-            throws Exception {
-        assertThat(descend(chain(walk))).as("enter %s in chat", walk).isTrue();
-        Set<String> own = placedUnder(walk);
-        boolean early = MEASUREMENT_OPENING.equals(walk.opening());
-        Set<String> cards = early ? Set.of(DIAGRAM_CARD) : afterMeasurement ? YEAR_NINE_CARDS : CART_CARDS;
-        List<String> expected = early ? List.of("156708d0", "ce431132", "cd182a3c")
-                : afterMeasurement ? List.of("d848a3f7", "971beafa", "74cc92a7", "1e459a1b", "092df3f3")
-                : List.of("d848a3f7", "ce431132", "cd182a3c", "971beafa", "74cc92a7", "1e459a1b", "092df3f3");
-        assertThat(own).hasSize(expected.size()).contains(walk.opening());
-        Set<String> reviewed = new LinkedHashSet<>();
-        for (int step = 0; step < expected.size(); step++) {
-            JsonNode offer = practiseDueCards(context(), reviewed, cards);
-            String id = chooseGoal(offer, autoPilot);
-            assertThat(id).as("step %d", step).isIn(own).startsWith(expected.get(step));
-            if (activeId(offer).isBlank()) {
-                var marked = StreamSupport.stream(offer.path("frontier").spliterator(), false)
-                        .filter(entry -> entry.path("autopilotChoice").asBoolean())
-                        .map(entry -> entry.path("id").asText()).toList();
-                assertThat(marked).isEqualTo(autoPilot ? List.of(id) : List.of());
-            }
-            JsonNode active = practiseDueCards(activate(offer, id), reviewed, cards);
-            assertThat(activeId(active)).isEqualTo(id);
-            assertThat(active.at("/progress/masteredGoals").asInt(-1)).isEqualTo(step);
-            if (step == 0) {
-                JsonNode intro = active.at("/activeGoalContext/unitIntroduction");
-                assertThat(intro.required("orientationGoalId").asText()).isEqualTo(walk.opening());
-                assertThat(intro.required("question").asText()).isNotBlank();
-                assertThat(intro.required("promise").asText()).isNotBlank();
-                motionTrace.add(Map.of("step", "entry", "goal", activeId(active), "section", walk.node()));
-                complete(active);
-            } else if (step % 2 == 1) {
-                JsonNode practice = active.at("/activeGoalContext/practiceExercise");
-                assertThat(practice.required("prompt").asText()).isNotBlank();
-                assertThat(practice.required("evidenceCriteria").isEmpty()).isFalse();
-                if (early) {
-                    assertThat(practice.required("prompt").asText()).contains("Fahrtbeginn", "Fahrtende", "XY-Punktdiagramm");
-                    assertThat(practice.required("evidenceCriteria").toString())
-                            .contains("Durchschnittstempo der gesamten Fahrt mit Pause", "Zeitabstände");
-                }
-                // Only cards for already completed skills may be offered at this point.
-                motionTrace.add(Map.of("step", "learning", "goal", activeId(active)));
-                if (step == 1) assertThat(reviewed).isEmpty();
-                if (step == 3) assertThat(reviewed).containsExactly(afterMeasurement ? "physics_e_cov_008" : DIAGRAM_CARD);
-                if (step == 5) assertThat(reviewed).containsExactlyInAnyOrder(DIAGRAM_CARD, "physics_e_cov_008");
-                complete(active);
-            } else {
-                assertThat(active.at("/activeGoal/examData/task").asText()).isNotBlank();
-                motionTrace.add(Map.of("step", "pause", "goal", activeId(active)));
-                newChat();
-                JsonNode back = context();
-                assertThat(activeId(back)).isEqualTo(id);
-                assertThat(back.required("stateVersion")).isEqualTo(active.required("stateVersion"));
-                assertThat(back.at("/activeGoal/examData/task")).isEqualTo(active.at("/activeGoal/examData/task"));
-                motionTrace.add(Map.of("step", "resume", "goal", activeId(back)));
-                if (retryAssessments) back = retryMotionAssessment(back, id);
-                passMotionAssessment(back, id, 10);
-            }
-        }
-        JsonNode ready = practiseDueCards(context(), reviewed, cards);
-        assertThat(reviewed).containsExactlyInAnyOrderElementsOf(cards);
-        assertThat(ready.at("/cardStep/boxCards").asInt(-1)).isEqualTo(cards.size());
-        assertThat(ready.required("cardStep").required("proposeCheck").asBoolean(true)).isFalse();
-        // The learner explicitly asks to verify recall after today's practice.
-        checkCards(ready, cards, afterMeasurement ? 1 : 0);
-        motionTrace.add(Map.of("step", "cards", "checked", reviewed.stream().sorted().toList()));
-        newChat();
-        JsonNode end = context();
-        assertThat(end.at("/progress/totalGoals").asInt(-1)).isEqualTo(own.size());
-        assertThat(end.at("/progress/masteredGoals").asInt(-1)).isEqualTo(own.size());
-        assertThat(end.at("/cardStep/dueCards").asInt(-1)).isZero();
-        assertThat(end.at("/cardStep/boxCards").asInt(-1)).isZero();
-        assertThat(end.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
-    }
-
-    private void passMotionAssessment(JsonNode attempt, String id, int points) throws Exception {
-        JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
-        write(ClaudeV1Contract.TOOL_SET_MASTERY, attempt, Map.of("goalId", id, "earnedPoints", points,
-                "evaluationCapability", evaluation.required("evaluationCapability").asText()));
-        motionTrace.add(Map.of("step", "assessment", "goal", id, "acceptedPoints", points));
-    }
-
-    private JsonNode retryMotionAssessment(JsonNode attempt, String id) throws Exception {
-        JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
-        assertThat(evaluation.required("instruction").asText()).contains("begründe jeden Abzug konkret", "fehlende Belege");
-        assertThat(evaluation.required("solutionContent").asText()).isNotBlank();
-        JsonNode scoring = evaluation.required("scoring");
-        boolean tangent = TANGENT_EXAM.equals(id);
-        assertThat(scoring.required("passingPoints").asInt()).isEqualTo(tangent ? 6 : 10);
-        assertThat(scoring.required("maxPoints").asInt()).isEqualTo(tangent ? 8 : 12);
-        JsonNode steps = scoring.required("steps");
-        assertThat(steps.size()).isEqualTo(tangent ? 2 : 3);
-        for (JsonNode part : steps) {
-            assertThat(part.required("points").asInt()).isEqualTo(4);
-            assertThat(part.required("description").asText()).isNotBlank();
-        }
-        // The learner omits the last part. The coach must be able to identify what is missing
-        // from the delivered rubric. The conversation itself stays outside the write tool.
-        String missing = switch (id.substring(0, 8)) {
-            case "cd182a3c" -> "Steilheit";
-            case "74cc92a7" -> "gerichtete Ortsänderung";
-            case "092df3f3" -> "Endort";
-            case "235a6d5f" -> "Tangentensteigung";
-            default -> throw new AssertionError(id);
-        };
-        JsonNode last = steps.get(steps.size() - 1);
-        assertThat(last.required("description").asText()).contains(missing);
-        motionTrace.add(Map.of("step", "feedback", "goal", id, "missingCriterion", last.required("id").asText()));
-        // One missing performance and the nearest half point below the pass mark must both leave the task open.
-        List<Number> rejected = tangent ? List.of(4, 5.5) : List.of(8, 9.5);
-        for (Number points : rejected) {
-            var failure = callTool(ClaudeV1Contract.TOOL_SET_MASTERY, Map.of("goalId", id, "earnedPoints", points,
-                    "evaluationCapability", evaluation.required("evaluationCapability").asText(),
-                    "expectedStateVersion", attempt.required("stateVersion").asLong(),
-                    "clientRequestId", UUID.randomUUID().toString()));
-            assertThat(failure.isError()).isTrue();
-            assertThat(failure.content().toString()).contains("not been passed", "same exam goal remains active");
-            assertThat(learnerService.getMastery(learnerId).getOrDefault(id, 0.0)).isZero();
-        }
-        newChat();
-        JsonNode retry = context();
-        assertThat(activeId(retry)).isEqualTo(id);
-        assertThat(retry.required("stateVersion")).isEqualTo(attempt.required("stateVersion"));
-        assertThat(retry.at("/activeGoal/examData/task")).isEqualTo(attempt.at("/activeGoal/examData/task"));
-        motionTrace.add(Map.of("step", "openAttempt", "goal", activeId(retry), "rejectedPoints", rejected));
-        return retry;
     }
 
     @ParameterizedTest(name = "{0} 6 closes without year nine")
@@ -774,48 +402,6 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         assertThat(reviewed).containsExactly("math_analysis_c21", "math_analysis_c20");
     }
 
-    private static String chooseGoal(JsonNode offer, boolean autoPilot) {
-        if (!activeId(offer).isBlank()) return activeId(offer);
-        return autoPilot ? autopilotChoice(offer) : learnable(offer).getFirst();
-    }
-
-    private JsonNode practiseDueCards(JsonNode offer, Set<String> reviewed, Set<String> allowed) throws Exception {
-        while (offer.at("/cardStep/practiceAction").isObject()) {
-            JsonNode action = offer.at("/cardStep/practiceAction");
-            assertThat(action.required("tool").asText()).isEqualTo(ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE);
-            var args = mapper.convertValue(action.required("arguments"), new TypeReference<Map<String, Object>>() {});
-            var response = toolResult(ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE, args);
-            JsonNode cards = mapper.<JsonNode>valueToTree(response.meta()).at("/skillpilotMemoryCard/cardBatch/cards");
-            assertThat(cards.size()).isPositive();
-            for (JsonNode card : cards) {
-                String id = card.required("id").asText();
-                assertThat(id).isIn(allowed);
-                assertThat(reviewed.add(id)).isTrue();
-                write(ClaudeV1Contract.TOOL_REVIEW_MEMORY_PRACTICE_CARD, offer, Map.of("goalId", args.get("goalId"),
-                        "cardId", id, "reviewCapability", card.required("reviewCapability").asText(), "rating", "known"));
-                offer = context();
-            }
-        }
-        return offer;
-    }
-
-    private void checkCards(JsonNode offer, Set<String> expected, int previous) throws Exception {
-        JsonNode check = offer.at("/cardStep/checkAction");
-        assertThat(check.required("tool").asText()).isEqualTo(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL);
-        JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL,
-                mapper.convertValue(check.required("arguments"), new TypeReference<Map<String, Object>>() {}));
-        JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
-                Map.of("batchCapability", batch.required("batchCapability").asText()));
-        List<String> ids = StreamSupport.stream(batch.required("cards").spliterator(), false)
-                .map(card -> card.required("cardId").asText()).toList();
-        assertThat(ids).containsExactlyInAnyOrderElementsOf(expected);
-        assertThat(batch.required("verifiedCards").asInt(-1)).isEqualTo(previous);
-        JsonNode recorded = write(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS, offer,
-                Map.of("gradingCapability", answers.required("gradingCapability").asText(),
-                        "results", ids.stream().map(id -> Map.of("cardId", id, "passed", true)).toList()));
-        assertThat(recorded.required("verifiedCards").asInt(-1)).isEqualTo(previous + expected.size());
-    }
-
     /**
      * The real catalog loads with the rule: every authored view (all subjects) loads, no view has a target under two
      * units (level 1 would refuse it), and rules 2 and 4 are findings with counts. Prints the counts for the report.
@@ -861,90 +447,6 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         Path directory = java.nio.file.Files.createDirectories(Path.of("build/section-walk"));
         mapper.writerWithDefaultPrettyPrinter().writeValue(directory.resolve(walk.name().replaceAll("[^A-Za-z0-9]+", "-")
                 + "-" + autoPilot + "-" + step + ".json").toFile(), context);
-    }
-
-    /** The structure nodes from the view root down to the walk's section, from the authored view. */
-    @SuppressWarnings("unchecked")
-    private static List<String> chain(Walk walk) throws Exception {
-        Map<String, Object> view = JSON.readValue(VIEWS.resolve(walk.viewFile()).toFile(), new TypeReference<>() {});
-        List<String> path = new ArrayList<>();
-        if (!find((List<Map<String, Object>>) view.get("rootNodes"), walk.node(), path)) throw new AssertionError("no node " + walk.node());
-        return path;
-    }
-
-    @SuppressWarnings("unchecked")
-    private static boolean find(List<Map<String, Object>> nodes, String id, List<String> path) {
-        for (Map<String, Object> node : nodes == null ? List.<Map<String, Object>>of() : nodes) {
-            if (!"structure".equals(node.get("kind"))) continue;
-            path.add((String) node.get("id"));
-            if (id.equals(node.get("id")) || find((List<Map<String, Object>>) node.get("children"), id, path)) return true;
-            path.removeLast();
-        }
-        return false;
-    }
-
-    /**
-     * Follows the navigation options toward the deepest offered node of the chain until the section is the focus;
-     * false when no published option leads further.
-     */
-    private boolean descend(List<String> chain) throws Exception {
-        String target = chain.getLast();
-        for (int round = 0; round <= chain.size(); round++) {
-            if (focusIds().stream().anyMatch(id -> id.endsWith(":structure:" + target))) return true;
-            JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
-            JsonNode best = null;
-            int depth = -1;
-            for (JsonNode option : navigation.path("navigationOptions")) {
-                for (JsonNode goal : option.path("goalIds")) {
-                    for (int index = chain.size() - 1; index > depth; index--) {
-                        if (goal.asText().endsWith(":structure:" + chain.get(index))) {
-                            best = option;
-                            depth = index;
-                        }
-                    }
-                }
-            }
-            if (best == null) return false;
-            List<String> goalIds = StreamSupport.stream(best.path("goalIds").spliterator(), false).map(JsonNode::asText).toList();
-            write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", goalIds));
-        }
-        throw new AssertionError("The focus did not reach " + target + ": " + focusIds());
-    }
-
-    /** The atomic targets placed under the section in the authored view, canonical subtrees expanded. */
-    private Set<String> placedUnder(Walk walk) throws Exception {
-        return placedUnder(walk, false);
-    }
-
-    @SuppressWarnings("unchecked")
-    private Set<String> placedUnder(Walk walk, boolean withPreparation) throws Exception {
-        Map<String, Object> view = JSON.readValue(VIEWS.resolve(walk.viewFile()).toFile(), new TypeReference<>() {});
-        Map<String, LearningGoal> goals = invoke(projection(), "structuralGoals");
-        List<Map<String, Object>> pending = new ArrayList<>((List<Map<String, Object>>) view.get("rootNodes"));
-        Map<String, Object> section = null;
-        while (!pending.isEmpty() && section == null) {
-            Map<String, Object> node = pending.removeLast();
-            if ("structure".equals(node.get("kind")) && walk.node().equals(node.get("id"))) section = node;
-            else if (node.get("children") instanceof List<?> children) pending.addAll((List<Map<String, Object>>) children);
-        }
-        Set<String> atoms = new LinkedHashSet<>();
-        List<Map<String, Object>> below = new ArrayList<>((List<Map<String, Object>>) section.get("children"));
-        while (!below.isEmpty()) {
-            Map<String, Object> node = below.removeLast();
-            if ("structure".equals(node.get("kind"))) {
-                below.addAll((List<Map<String, Object>>) node.get("children"));
-            } else if (node.get("goalId") instanceof String goal
-                    && (withPreparation || !"prerequisiteOnly".equals(node.get("projectionRole")))) {
-                List<String> stack = new ArrayList<>(List.of(goal));
-                while (!stack.isEmpty()) {
-                    LearningGoal current = goals.get(stack.removeLast());
-                    if (current == null) continue;
-                    if (current.getContains() == null || current.getContains().isEmpty()) atoms.add(current.getId());
-                    else if ("canonicalSubtree".equals(node.get("kind"))) stack.addAll(current.getContains());
-                }
-            }
-        }
-        return atoms;
     }
 
     /** The complete selection of the section in the learner's resolved view (its focus id names that view). */
@@ -1042,117 +544,5 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
             else pending.addAll(goal.getContains());
         }
         return result;
-    }
-
-    private Object projection() {
-        Learner learner = learners.findById(learnerId).orElseThrow();
-        Object target = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learnerService);
-        return ReflectionTestUtils.invokeMethod(target, "getGoalProjection", learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <T> T invoke(Object target, String method) {
-        return (T) ReflectionTestUtils.invokeMethod(target, method);
-    }
-
-    private void createLearner(Walk walk, boolean autoPilot) throws Exception {
-        learnerId = "section-walk-" + UUID.randomUUID();
-        Learner learner = new Learner();
-        learner.setSkillpilotId(learnerId);
-        learner.setSelectedCurriculum(ROOT);
-        learner.setAutoPilot(autoPilot);
-        learner.setStrictMode(true);
-        learner.setLearningStrategy("SEQUENTIAL");
-        Map<String, Object> root = new LinkedHashMap<>(Map.of("selected", true, "filterId", walk.jurisdiction(), "stage", walk.stage()));
-        Map<String, Object> config = new LinkedHashMap<>();
-        config.put(ROOT, root);
-        if ("CrossStage".equals(walk.stage())) {
-            config.put("__skillpilot_stage_scope_sek1__", Map.of("selected", true));
-            config.put("__skillpilot_stage_scope_sek2__", Map.of("selected", true));
-        }
-        Map<String, Object> entry = new LinkedHashMap<>(Map.of("selected", true));
-        if (walk.course() != null) entry.put("filterId", walk.course());
-        config.put(walk.subject(), entry);
-        config.put("__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", ROOT, "completedOptionIds", List.of(), "migrationCompleted", true));
-        learner.setPersonalCurriculum(mapper.writeValueAsString(config));
-        learners.saveAndFlush(learner);
-    }
-
-    private void newChat() throws Exception {
-        session = sessions.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start")).learningSessionId();
-        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, "unused",
-                List.of(new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ),
-                        new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
-        JsonNode pending = context().path("completionContract").path("receiptCapability");
-        if (pending.isTextual()) read(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));
-    }
-
-    private List<String> focusIds() {
-        return plannedGoals.findByLearner_SkillpilotId(learnerId).stream().map(PlannedGoal::getGoalId).toList();
-    }
-
-    private JsonNode activate(JsonNode context, String goalId) throws Exception {
-        if (!goalId.equals(activeId(context))) {
-            assertThat(frontierIds(context)).contains(goalId);
-            write(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, context, Map.of("goalId", goalId));
-            context = context();
-        }
-        assertThat(activeId(context)).isEqualTo(goalId);
-        return context;
-    }
-
-    private void complete(JsonNode context) throws Exception {
-        write(ClaudeV1Contract.TOOL_SET_MASTERY, context, Map.of("goalId", activeId(context)));
-    }
-
-    private JsonNode context() throws Exception {
-        return read(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of());
-    }
-
-    private JsonNode write(String name, JsonNode context, Map<String, ?> extra) throws Exception {
-        Map<String, Object> args = new LinkedHashMap<>(extra);
-        args.put("expectedStateVersion", context.path("stateVersion").asLong(-1));
-        args.put("clientRequestId", UUID.randomUUID().toString());
-        return read(name, args);
-    }
-
-    private McpSchema.CallToolResult callTool(String name, Map<String, ?> args) throws Exception {
-        Map<String, Object> request = new LinkedHashMap<>(args);
-        request.put("learningSessionId", session);
-        request.put("language", "de");
-        var tool = adapter.toolSpecifications().stream().filter(spec -> name.equals(spec.tool().name())).findFirst().orElseThrow();
-        return tool.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(name, request));
-    }
-
-    private McpSchema.CallToolResult toolResult(String name, Map<String, ?> args) throws Exception {
-        var response = callTool(name, args);
-        assertThat(response.isError()).as("%s returned %s", name, response.content()).isFalse();
-        return response;
-    }
-
-    private JsonNode read(String name, Map<String, ?> args) throws Exception {
-        var response = toolResult(name, args);
-        if (response.structuredContent() != null) return mapper.valueToTree(response.structuredContent());
-        return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
-    }
-
-    private static String activeId(JsonNode context) {
-        return context.path("activeGoal").path("id").asText();
-    }
-
-    /** The frontier goal the backend marked as its AutoPilot choice, or null. */
-    private static String autopilotChoice(JsonNode context) {
-        return StreamSupport.stream(context.path("frontier").spliterator(), false)
-                .filter(entry -> entry.path("autopilotChoice").asBoolean()).map(entry -> entry.path("id").asText())
-                .findFirst().orElse(null);
-    }
-
-    private static List<String> learnable(JsonNode context) {
-        return StreamSupport.stream(context.path("frontier").spliterator(), false)
-                .filter(entry -> !"memory".equals(entry.path("nodeKind").asText())).map(entry -> entry.path("id").asText()).toList();
-    }
-
-    private static List<String> frontierIds(JsonNode context) {
-        return StreamSupport.stream(context.path("frontier").spliterator(), false).map(entry -> entry.path("id").asText()).toList();
     }
 }

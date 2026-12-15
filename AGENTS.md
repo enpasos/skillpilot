@@ -1,5 +1,45 @@
 # AGENTS.md – Skill Graph Memory & Design Guide
 
+## Product decision of 15 December 2026 · Mathematics and physics at the Gymnasium
+
+[Edition 3](docs/dev/kern-vertiefung-erweiterung.md#entscheidungen) takes
+precedence over earlier work plans. The [dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md)
+and existing quality checks still apply.
+
+- Build a coherent subject once. Quality comes first. Learners must solve
+  unfamiliar problems independently, ultimately in full Abitur papers.
+  Reuse saves time only when the content, path and demand are the same.
+- The subject determines the core, with Bavaria as a reference. A Land's
+  curriculum determines which topics its course requires and when. We
+  design the teaching and close gaps by first use. Check the official
+  source once per building block and applicable course scope. This refines
+  the witness rule of 26 November. Keep goal traceability. A method
+  explicitly excluded in that course cannot decide whether a learner passes.
+- One block teaches one idea. Greater depth asks the same question more
+  rigorously. Greater breadth adds a question. Give each addition its own
+  assessment and cards. The core works without them. The idea of testing a
+  hypothesis belongs to the core. A full test is an addition, compulsory
+  wherever the course requires it.
+
+Finish sprint 7, then follow A (change and accumulation, consolidating
+`S1.06` first), B (reasoning from chance), then one arc at a time.
+Before building each path, obtain the Product Owner's approval of its
+one-page story and two or three published Abitur problems actually set.
+Prepare meanwhile. Design a new unguided problem combining ideas. An
+independent reviewer follows the path and solves it using only what was
+taught. Check indispensable performances, fair alternatives and small errors.
+Verify the whole path in coach chat with AutoPilot both on and off.
+Review a block once, check all Land and national offerings automatically
+for prerequisites, timing and card scope. Investigate discrepancies.
+The Product Owner arranges an adult trial. Keep it open until observed.
+Simulations are separate. Continue work in the meantime.
+
+The proposed arcs are open to revision. Record findings in the
+[unit notes](docs/dev/merkliste.md). Preserve IDs, saved plans, results
+and evidence across course changes. Keep runtime changes additive and
+all checks, pins and maturity floors intact. Only delete an explicitly
+approved list of items.
+
 ## Product decision of 13 December 2026: the canonical catalog is the superset, a Land is a projection of it
 
 The canonical catalog of a subject is the **subject-ordered superset**. Its
@@ -2098,6 +2138,8 @@ personalization".
   compatible today, also one whose exam topic would still resolve. The rule
   and the places that apply it are in §10.2.
 - **A goal without an official witness of a Land is no regular target there.**
+  For Gymnasium mathematics and physics the 15 December 2026 decision
+  establishes this witness for the whole block within its supported scope.
   It is never dropped for that reason. It is a preparation where an official
   target of the Land needs it; otherwise it belongs to an elective extension
   of SkillPilot's own (decision of 27 November 2026, which replaced the

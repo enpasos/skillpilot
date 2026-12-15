@@ -12,6 +12,23 @@ file: §0 provider/release decisions (dated log), §2 graph model and Personal
 Curriculum, §3 `Goal` fields, §4 mastery, §5 frontier, §7 conventions for new
 goals, §10 layers A/B/C, §11 ID and privacy, §12 AI adapters.
 
+**Gymnasium mathematics and physics (15 December 2026).**
+Follow [edition 3](docs/dev/kern-vertiefung-erweiterung.md#entscheidungen)
+before older plans. A coherent subject and independent solutions of new
+problems through full Abitur papers come before speed. Subject content
+determines the core, using Bavaria as a reference. Each Land determines its
+compulsory topics. Check official coverage per block, keeping goal traceability.
+Depth extends the same idea. Breadth adds a new one. Both have separate tasks
+and cards. Keep the idea of hypothesis testing in the core and full tests as
+additions, compulsory where required.
+
+After sprint 7 consolidate the variants of `S1.06` in path A, then follow B
+and the remaining arcs. Before building any path get the Product Owner's
+approval of its one-page story and two or three real published Abitur problems.
+Follow the independent review, automated checks of every offering, chat and
+adult trial rules in [AGENTS.md](AGENTS.md). Keep [unit findings](docs/dev/merkliste.md)
+with their blocks.
+
 **Binding learning rule (23 November 2026).** After Personal Curriculum setup,
 every learning step must be possible in coach chat with zero required Cockpit
 visits. Autopilot determines only who chooses the next frontier goal. With it

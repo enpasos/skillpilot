@@ -1005,6 +1005,50 @@
                         },
                         {
                           "kind": "structure",
+                          "id": "physics-motion-prediction",
+                          "label": "Wie genau ist die Vorhersage?",
+                          "children": [
+                            {
+                              "kind": "canonicalSubtree",
+                              "goalId": "b615830a-e8b0-5754-81e0-99da98343a8d"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "ec183d9d-9d14-534c-a106-b788f3c8844a"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "c1812ded-4ed2-50af-80ae-7f3e52af9b1a"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "13f07a51-71a4-5d5e-aa41-f50efa800590"
+                            }
+                          ],
+                          "labelEn": "How accurate is the prediction?"
+                        },
+                        {
+                          "kind": "structure",
+                          "id": "physics-motion-limits",
+                          "label": "Welche Geschwindigkeiten sind möglich?",
+                          "children": [
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "3bf7cf08-daa9-556b-9f02-7c83914be8f6"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91"
+                            }
+                          ],
+                          "labelEn": "Which velocities are possible?"
+                        },
+                        {
+                          "kind": "structure",
                           "id": "physics-motion-speed",
                           "label": "Momentangeschwindigkeit",
                           "children": [
@@ -1026,8 +1070,16 @@
                       "childOrder": {
                         "after": [
                           {
-                            "unit": "physics-motion-speed",
+                            "unit": "physics-motion-prediction",
                             "after": "physics-motion-cart"
+                          },
+                          {
+                            "unit": "physics-motion-limits",
+                            "after": "physics-motion-prediction"
+                          },
+                          {
+                            "unit": "physics-motion-speed",
+                            "after": "physics-motion-limits"
                           }
                         ]
                       }
@@ -2125,10 +2177,6 @@
                     {
                       "kind": "canonicalSubtree",
                       "goalId": "e2da5eec-45de-5527-9ad7-16f41cacbe58"
-                    },
-                    {
-                      "kind": "canonicalSubtree",
-                      "goalId": "b615830a-e8b0-5754-81e0-99da98343a8d"
                     },
                     {
                       "kind": "canonicalSubtree",

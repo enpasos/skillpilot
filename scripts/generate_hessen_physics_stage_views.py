@@ -517,6 +517,65 @@ def upper_practice(view):
     return parent["children"]
 
 
+# The required precision is first used in the prediction. Keep the existing
+# skill and the later methods assessment, moving only the skill itself.
+SIGNIFICANT_DIGITS = "b615830a-e8b0-5754-81e0-99da98343a8d"
+DIGITS_SOURCE = {
+    "DE-HB": ("physics-hb-e-topic-689c81a85c3a", "72effc66-87f4-5f5e-8d36-1547677365fb"),
+    "DE-NI": ("physics-ni-q-topic-7f8c67b320b5", None),
+    "DE-NW": ("physics-nw-e-topic-30ba574e8f63", "f23fdfa9-38b6-5157-8301-ed302476c456"),
+}
+MEASUREMENT_EXTENSIONS = {
+    "physics-motion-prediction": "d07d62b2-9163-57de-a488-3bb403258e9e",
+    "physics-motion-limits": "c1e5b264-8328-517b-81c4-8fae95962784",
+}
+
+
+def measurement_extensions(state):
+    """Project whole catalog extensions, each with its own exercise, cards and test."""
+    result = []
+    for section, identifier in MEASUREMENT_EXTENSIONS.items():
+        cluster = GOALS[identifier]
+        if state not in cluster["applicability"]["jurisdiction"]:
+            continue
+        skill, cards, test = cluster["contains"]
+        if (identifier not in GOALS[MOTION_UNIT]["contains"]
+                or any(GOALS[goal]["applicability"] != cluster["applicability"] for goal in cluster["contains"])
+                or GOALS[cards]["requires"] != [skill] or GOALS[test]["requires"] != [skill]
+                or GOALS[test]["examData"]["coveredGoalIds"] != [skill]):
+            raise ValueError(f"Review measurement extension {section}")
+        entries = [{"kind": "goalEntry", "goalId": goal} for goal in cluster["contains"]]
+        if SIGNIFICANT_DIGITS in GOALS[skill]["requires"]:
+            entries.insert(0, {"kind": "canonicalSubtree", "goalId": SIGNIFICANT_DIGITS})
+        unit = structure(section, cluster["title"], entries)
+        unit["labelEn"] = cluster["titleEn"]
+        result.append(unit)
+    return result
+
+
+def rounding_entry(extensions):
+    entries = [child for unit in extensions for child in unit["children"]
+               if child.get("goalId") == SIGNIFICANT_DIGITS]
+    if len(entries) > 1:
+        raise ValueError("Duplicate rounding placement in measurement extensions")
+    return entries[0] if entries else None
+
+
+def digits_place(view):
+    section, successor = DIGITS_SOURCE[view["scope"]["jurisdiction"]]
+    parent, = (n for n in walk(view["rootNodes"]) if n.get("id") == section)
+    rows = parent["children"]
+    if successor is None:
+        return rows, len(rows)
+    at, = (i for i, n in enumerate(rows) if n.get("goalId") == successor)
+    return rows, at
+
+
+def motion_order(sections):
+    return {"after": [{"unit": second["id"], "after": first["id"]}
+                      for first, second in zip(sections, sections[1:])]}
+
+
 def place_upper_motion(view):
     state = view["scope"]["jurisdiction"]
     preparation = UPPER_PRACTICE[state][1] is not None
@@ -556,9 +615,16 @@ def place_upper_motion(view):
         parent["labelEn"] = "Foundations from motion to spectral lines"
     speed = structure(UPPER_SPEED, "Momentangeschwindigkeit", [tangent, follow])
     speed["labelEn"] = "Instantaneous velocity"
-    group = structure(UPPER_MOTION, "Bewegungen messen und erklären", [cart, speed])
+    extensions = measurement_extensions(state)
+    rounding = rounding_entry(extensions)
+    if rounding is not None:
+        rows, at = digits_place(view)
+        if at < 1 or rows[at - 1] != rounding:
+            raise ValueError("Review the original rounding placement in " + view["viewId"])
+        rows.pop(at - 1)
+    group = structure(UPPER_MOTION, "Bewegungen messen und erklären", [cart, *extensions, speed])
     group["labelEn"] = "Measuring and explaining motion"
-    group["childOrder"] = {"after": [{"unit": UPPER_SPEED, "after": MOTION_SECTION}]}
+    group["childOrder"] = motion_order(group["children"])
     children[start:start + 4] = [group]
 
 
@@ -571,11 +637,18 @@ def undo_upper_motion(view):
                if any(c.get("id") == UPPER_MOTION for c in n.get("children", [])))
     children = parent["children"]
     start = next(i for i, c in enumerate(children) if c.get("id") == UPPER_MOTION)
-    cart, speed = children[start]["children"]
+    cart, *extensions, speed = children[start]["children"]
+    if extensions:
+        if extensions != measurement_extensions(view["scope"]["jurisdiction"]):
+            raise ValueError("Unexpected measurement extensions in " + view["viewId"])
+    rounding = rounding_entry(extensions)
+    if rounding is not None:
+        rows, at = digits_place(result)
+        rows.insert(at, rounding)
     _, successor = UPPER_PRACTICE[view["scope"]["jurisdiction"]]
     tasks = motion_tasks()
     if (cart["id"] != MOTION_SECTION or speed["id"] != UPPER_SPEED
-            or children[start].get("childOrder") != {"after": [{"unit": UPPER_SPEED, "after": MOTION_SECTION}]}
+            or children[start].get("childOrder") != motion_order(children[start]["children"])
             or [n.get("goalId") for n in cart["children"]] != [
                 MOTION_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT, MOTION_CORE[1], tasks[MOTION_CORE[1]],
                 MOTION_CORE[2], tasks[MOTION_CORE[2]]]

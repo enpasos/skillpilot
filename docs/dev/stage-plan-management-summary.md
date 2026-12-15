@@ -1,12 +1,16 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 15. Dezember 2026.** Das [Dossier zu Mathematik und Physik](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) beschreibt das Ziel. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt, welche Ergebnisse auf main belegt sind. Sobald die Ziele erreicht sind, startet Codex den nächsten Sprint. Der Product Owner hat das am 14. Dezember bis auf Weiteres freigegeben.
+**Stand vom 15. Dezember 2026.** [Fassung 3](kern-vertiefung-erweiterung.md) gibt die Reihenfolge vor. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
-Für jede der 174 Einheiten entwickeln wir den Kern und seine Erweiterungen einmal. Danach prüfen wir den Lernweg in jedem Kurs. Einzelne Aufgaben und simulierte Gespräche belegen nur Teile davon. Erprobungen mit Lernenden weisen wir gesondert aus.
+Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
-Seit dem 13. Dezember 2026 bestimmen Dossier und Sprints die Reihenfolge. Die [frühere Planung K1–K13 und F1–F7](stage-plan-units-handover-2026-11-15.md), die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) und der Schutz gespeicherter Lernstände bleiben erhalten. Die Agenten verantworten Recherche und Umsetzung. Der Product Owner prüft die Ergebnisse.
+## 15. Dezember 2026, 09:12 MEZ – Hat der Wagen gebremst?
 
-Jeder Eintrag nennt Zeitpunkt, Ergebnis, Entscheidungen, Kontrollfragen, Nachweise und nächsten Schritt. Wir zählen abgeschlossene Arbeiten. Offene Einträge stehen oben und verlinken den PR. Beim Abschluss verlinken wir den geprüften Commit auf main und zählen nur die Jobs seines eigenen erfolgreichen CI-Laufs. Spätere Änderungen der Dokumentation werden getrennt geprüft.
+**Was gelingt?** In Niedersachsen, Nordrhein-Westfalen und Bremen prüfen Lernende eine Vorhersage an ihrer eigenen Messung. 3,2 statt 3,0 Sekunden belegen für sich noch kein Bremsen. In Bremen schränken auch die beiden inneren Messpunkte die möglichen Geschwindigkeiten ein.
+
+**Wo hakt es?** [Die beiden Aufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261215-measurement-uncertainty-v1/assessment.md) verlangen ein begründetes Urteil. Ob die Toleranz vor der Messung feststand, lässt sich an einer fertigen Textantwort nur bedingt erkennen.
+
+**Was bleibt offen?** Der [Änderungsvorschlag](https://github.com/enpasos/skillpilot/pulls?q=is%3Apr+head%3Afeat/messunsicherheit-bei-der-wagenfahrt) bringt `S1.06` lokal von 7 auf 16 der 115 Angebote. Die 18 neuen simulierten Chatdurchläufe starten mit Vorwissen. Die Erprobung mit einer erwachsenen Person steht aus. [Weg A](weg-a-aenderung-und-bestand.md) soll die Länderfassungen zusammenführen und bis zur Entladung eines Kondensators reichen.
 
 ## 15. Dezember 2026, 05:00 MEZ – Was lässt sich aus einer Messung schließen?
 
