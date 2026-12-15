@@ -4156,13 +4156,15 @@ const mvAtlasSources = new Map(mvAtlas.sourceViews.map(row => [row.viewId, row])
 assert.equal(mvAtlasSources.size, sourceManifest.sourcePaths.length)
 assert.deepEqual(mvAtlas.sourceViews.filter(row => row.withMvGoal).map(row => row.viewId).sort(compareCodePoints),
   ['de-mv-gym-physics-lk', 'de-mv-gym-sekii-physics-lk'])
-// The six reviewed upper-stage sources gain these direct targets. Check
-// all 70 current sets before replaying the complete 497-page MV inventory.
+// The extensions are the same in the full course and the upper-stage excerpt.
+// Check all 70 sources before replaying the complete 497-page MV inventory.
 const motionAtlasAdditions = new Map<string, string[]>()
-for (const course of ['gk', 'lk']) {
-  motionAtlasAdditions.set(`de-hb-gym-sekii-physics-${course}`, MOTION_ATLAS_TARGETS)
-  for (const state of ['ni', 'nw']) {
-    motionAtlasAdditions.set(`de-${state}-gym-sekii-physics-${course}`, [MOTION_PREDICTION_TARGET])
+for (const stagePrefix of ['', 'sekii-']) {
+  for (const course of ['gk', 'lk']) {
+    motionAtlasAdditions.set(`de-hb-gym-${stagePrefix}physics-${course}`, MOTION_ATLAS_TARGETS)
+    for (const state of ['ni', 'nw']) {
+      motionAtlasAdditions.set(`de-${state}-gym-${stagePrefix}physics-${course}`, [MOTION_PREDICTION_TARGET])
+    }
   }
 }
 function checkMotionAtlasDelta(viewId: string, nodes: CompositionViewNode[], ids: Set<string>): Set<string> {
@@ -4993,8 +4995,8 @@ function currentReferences(path: string, topic: string): H2Ref[] {
     goalId: 'bbee4c52-4e95-5529-990f-706aa99316a3'}})
   return refs
 }
-// Reverse the four upper courses, three ST placements, eight earlier deltas and S1.06. The same
-// byte-level checks protect the single-slit, C14, C2 and Bell predecessors.
+// Reverse the cart in both stages before replaying ST, the earlier placements and S1.06.
+// The same byte-level checks protect the single-slit, C14, C2 and Bell predecessors.
 const motionBindings = readJson<{ viewBindings: EvidenceFile[] }>(
   readJson<{ k4CurrentOffer: string }>('scripts/config/physics-arrow-current-receipts.json').k4CurrentOffer).viewBindings
 assert.deepEqual(motionBindings.map(row => row.path).sort(compareCodePoints), allPhysicsViewPaths)
@@ -5022,7 +5024,10 @@ for path in sorted(DIRECTORY.glob('*.view.json')):
         motion.add(path.name)
     if current != prior:
         changed[name] = prior.decode('utf-8')
-assert upper == {f'de-{state}-sekii-{level}.view.json' for state in ('bb', 'st', 'hb', 'ni', 'nw') for level in ('gk', 'lk')}
+# Both sets replay to the pinned pre-cart bytes. The full ST course keeps its year 9 placement.
+excerpts = {f'de-{state}-sekii-{level}.view.json' for state in ('bb', 'st', 'hb', 'ni', 'nw') for level in ('gk', 'lk')}
+full = {f'de-{state}-{level}.view.json' for state in ('bb', 'hb', 'ni', 'nw') for level in ('gk', 'lk')}
+assert upper == excerpts | full
 assert upper <= motion and upper.isdisjoint(st | early)
 assert st == {'de-st-seki.view.json', 'de-st-gk.view.json', 'de-st-lk.view.json'}
 assert st <= motion and st.isdisjoint(early)

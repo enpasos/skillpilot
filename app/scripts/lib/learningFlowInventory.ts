@@ -430,8 +430,11 @@ const stLower = 'de-st-gym-seki-physics:absent+basis+maximum'
 const estimateLands = ['ni', 'nw', 'hb']
 const upperLands = ['bb', 'st', ...estimateLands]
 function upperKeys(land: string) {
-  const view = 'de-' + land + '-gym-sekii-physics-'
-  return [view + 'gk', view + 'lk', view + 'gk+' + view + 'lk'].map(ids => ids + ':absent+basis+maximum')
+  // In Saxony-Anhalt the full course has its own earlier split between years 6 and 9.
+  return (land === 'st' ? ['sekii-'] : ['sekii-', '']).flatMap(stage => {
+    const view = 'de-' + land + '-gym-' + stage + 'physics-'
+    return [view + 'gk', view + 'lk', view + 'gk+' + view + 'lk'].map(ids => ids + ':absent+basis+maximum')
+  })
 }
 const upperProfiles = new Set(upperLands.flatMap(upperKeys))
 const reviewedKeys = new Set([stLower, ...upperProfiles])
@@ -523,18 +526,21 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
   if (runs?.length !== 2 || !runs.every(run => run.automated === true && run.trace === trace)) return []
   const steps = (JSON.parse(chat) as { step: string }[]).map(event => event.step)
   // Either mathematics course can be selected alongside this Physics profile.
-  const views = ['gk', 'lk'].flatMap(level => ['mathematik', 'physik'].map(subject => {
-    const file = resolve(root, gym, 'composition-views', subject, 'de-' + land + '-sekii-' + level + '.view.json')
-    const view: CompositionView | null = inputs.exists(file) ? JSON.parse(inputs.readText(file)) : null
-    return { level, subject, view }
-  }))
+  const views = [...new Set(keys.map(key => key.includes('-sekii-') ? 'sekii-' : ''))].flatMap(stage =>
+    ['gk', 'lk'].flatMap(level => ['mathematik', 'physik'].map(subject => {
+      const file = resolve(root, gym, 'composition-views', subject, 'de-' + land + '-' + stage + level + '.view.json')
+      const view: CompositionView | null = inputs.exists(file) ? JSON.parse(inputs.readText(file)) : null
+      return { stage, level, subject, view }
+    })))
   return profiles.flatMap(({ key, inputRevision, revisions }) => {
     const profile = unit.projections.find(p => p.key === key)
     if (!profile) return []
     const goals = new Set(profile.goals.filter(g => g.landscapeId !== landscapeId).map(g => g.id))
-    const places = views.filter(v => v.subject === 'mathematik' || key.includes('physics-' + v.level))
-      .map(v => v.view && motionMathPlaces(v.view, goals, v.subject === 'physik' && estimateLands.includes(land)
-        ? ['f6b1d812', 'b615830a', 'ec183d9d', 'fb45c7a0'] : []))
+    const stage = key.includes('-sekii-') ? 'sekii-' : ''
+    const transfer = ['bf8517a9', 'e4b38061']
+    if (estimateLands.includes(land)) transfer.push('f6b1d812', 'b615830a', 'ec183d9d', 'fb45c7a0')
+    const places = views.filter(v => v.stage === stage && (v.subject === 'mathematik' || key.includes('physics-' + v.level)))
+      .map(v => v.view && motionMathPlaces(v.view, goals, v.subject === 'physik' ? transfer : []))
     if (places.some(item => !item)) return []
     return findings.map(({ chatRuns, ...finding }) => {
       const row = { ...finding, landscapeId, id, projectionKeys: [key], inputRevision, author,

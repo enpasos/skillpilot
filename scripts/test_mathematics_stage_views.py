@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from generate_mathematics_foreign_acquisition_policy import authored_places, earliest_consumer
+from generate_mathematics_seki_excerpts import POLICY as SEKI_POLICY, build_excerpt
 from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR, read, structure
 
 
@@ -104,6 +105,90 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     [path] = [p for goal, p in preparations(physics['rootNodes']) if goal == atom]
                     self.assertIn('physics-st-unit-j9', path)
 
+    def test_axes_are_taught_at_first_use_without_moving_the_source_exam(self):
+        n = self.normalizer
+        axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
+        exam = 'f4fda40d-dca5-510b-bd6d-f7874b3d7b9b'
+        geometry = 'ca834a7d-5a66-4876-b24c-143b1464d937'
+        membership = {row['state'].lower(): row for row in read(SEKI_POLICY)['views']}
+
+        def references(nodes):
+            # authored_places keeps only the first occurrence of an atom.
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield from references(node['children'])
+                elif node.get('projectionRole', 'target') == 'target' or node.get('acquisitionPlacement'):
+                    yield from n.atoms(node['goalId']) if node['kind'] == 'canonicalSubtree' else [node['goalId']]
+
+        def without_axes(nodes):
+            return [dict(node, children=without_axes(node['children'])) if node['kind'] == 'structure' else node
+                    for node in nodes if node.get('goalId') != axes]
+
+        def advance_functions(view):
+            # Keep all IDs, roles, assessment locations and sibling order. Only
+            # these three original targets move to the existing year 8 section.
+            groups = {}
+            def visit(nodes):
+                for node in nodes:
+                    if node['kind'] == 'structure':
+                        groups[node['id']] = node['children']
+                        visit(node['children'])
+            visit(view['rootNodes'])
+            linear = groups['math-source-4fb3444d-1299-4ac2-bf3d-6ef238427f6a-seki-j8']
+            before = authored_places(view, n)
+            for i, goal in enumerate(('71cec9fb-3751-4d61-8b34-c5adbbf6e5f2',
+                                      '09f47964-2cd0-410e-93ee-9632b582fc91',
+                                      'c65ecabf-d00b-4e2d-99ae-b64692325ffb')):
+                self.assertEqual(before[goal]['place'], ('SekII', 'J11_12'))
+                source = groups[before[goal]['path'][-1]]
+                row, = [c for c in source if c.get('goalId') == goal]
+                source.remove(row)
+                self.assertTrue(source)
+                linear.insert(i, row)
+                self.assertEqual(authored_places(view, n)[goal]['place'], ('SekI', 'J8'))
+
+        for state, year, exam_year in [('ni', 'J5', 'J7'), ('nw', 'J5_6', 'J7_8'), ('sn', 'J5', 'J7')]:
+            # Reconstruct the previous full courses and the excerpt derived from GK.
+            # Reproduce the intended substitutions independently in the source tree.
+            with patch.object(n, 'place_motion_math'):
+                original = {level: n.normalize(read(VIEW_DIR / f'de-{state}-{level}.view.json'))
+                            for level in ('gk', 'lk')}
+                if state == 'sn':
+                    for full in original.values():
+                        advance_functions(full)
+                original['seki'] = build_excerpt(original['gk'], membership[state], n)
+            for course in ('seki', 'gk', 'lk', 'sekii-gk', 'sekii-lk'):
+                with self.subTest(state=state, course=course):
+                    view = read(VIEW_DIR / f'de-{state}-{course}.view.json')
+                    places = authored_places(view, n)
+                    refs = list(references(view['rootNodes']))
+                    self.assertEqual(refs.count(axes), 1)
+                    self.assertEqual(places[axes]['place'], ('SekI', year))
+                    term = year.lower().replace('_', '-')
+                    topic = (f'math-acquisition-seki-{term}-required-foundations-content-' if course.startswith('sekii')
+                             else f'math-layout-seki-{term}-topic-')
+                    self.assertEqual(places[axes]['path'][-1], topic + geometry)
+                    if course.startswith('sekii'):
+                        self.assertNotIn(exam, refs)
+                    else:
+                        self.assertEqual(refs.count(exam), 1)
+                        self.assertEqual(places[exam]['place'], ('SekI', exam_year))
+                        self.assertEqual(authored_places(original[course], n)[axes]['place'], ('SekI', exam_year))
+                        self.assertEqual(without_axes(original[course]['rootNodes']), without_axes(view['rootNodes']))
+
+    def test_motion_axes_reject_a_missing_geometry_section_in_the_canonical_course(self):
+        view = read(VIEW_DIR / 'de-sn-gk.view.json')
+        view['rootNodes'] = []
+        with self.assertRaisesRegex(ValueError, 'de-sn-gym-math-gk: missing geometry section math-layout-seki-j5-'):
+            self.normalizer.place_motion_math(view)
+
+    def test_motion_axes_reject_a_second_target(self):
+        axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
+        view = read(VIEW_DIR / 'de-sn-sekii-gk.view.json')
+        view['rootNodes'].append(dict(kind='goalEntry', goalId=axes))
+        with self.assertRaisesRegex(ValueError, f'expected one target for {axes}, found 2'):
+            self.normalizer.place_motion_math(view)
+
     def test_upper_courses_prepare_motion_before_the_first_diagram_and_acceleration(self):
         n = self.normalizer
         axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
@@ -118,12 +203,12 @@ class MathematicsStageViewsTest(unittest.TestCase):
         def sections(nodes):
             for node in nodes:
                 if node['kind'] == 'structure':
-                    yield node['id']
+                    yield node
                     yield from sections(node['children'])
 
         for state, year, former in [
                 ('bb', 'J7', 'Q1'), ('st', 'J5_6', 'J11_12'),
-                ('hb', 'J7', 'Q'), ('ni', 'J7', 'Q'), ('nw', 'J7_8', 'Q')]:
+                ('hb', 'J7', 'Q'), ('ni', 'J5', 'Q'), ('nw', 'J5_6', 'Q'), ('sn', 'J5', 'J11_12')]:
             for profile in ('gk', 'lk'):
                 with self.subTest(state=state, profile=profile):
                     upper = read(VIEW_DIR / f'de-{state}-sekii-{profile}.view.json')
@@ -136,8 +221,23 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     self.assertEqual({atom for atom in demand if roles.get(atom) == 'target'},
                                      {axes, opening, functions, values})
                     self.assertEqual(roles, n.atomic_roles(original['rootNodes']))
-                    old_ids = set(sections(original['rootNodes']))
-                    self.assertTrue(old_ids <= set(sections(upper['rootNodes'])))
+                    old_ids = {node['id'] for node in sections(original['rootNodes'])}
+                    nodes = list(sections(upper['rootNodes']))
+                    current = {node['id']: node for node in nodes}
+                    self.assertEqual(len(current), len(nodes))
+                    self.assertTrue(old_ids <= current.keys())
+                    if state == 'sn':
+                        # The two original canonical references enclose the axes.
+                        # Open only this chain and keep both source identities.
+                        parent = 'analysis-basics-sekii-j11-12'
+                        added = set()
+                        for source in ('c9d92f32-167a-4006-a940-b8063a6ed434', '5da9f264-25d1-54c7-a4d3-709c1b9b287a'):
+                            parent += '-source-' + source
+                            added.add(parent)
+                            self.assertEqual(current[parent]['canonicalSourceGoalId'], source)
+                            self.assertEqual(current[parent]['originalCanonicalSubtree'],
+                                             dict(kind='canonicalSubtree', goalId=source))
+                        self.assertEqual(current.keys() - old_ids, added)
                     before, after = authored_places(original, n), authored_places(upper, n)
                     full_places = authored_places(full, n)
                     moved = {axes: year}
@@ -145,7 +245,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         if state == 'st':
                             moved[goal] = 'J7_8'
                         else:
-                            self.assertEqual(after[goal]['place'], ('SekII', 'E'))
+                            self.assertEqual(after[goal]['place'], ('SekII', 'J11_12' if state == 'sn' else 'E'))
                     for goal, destination in moved.items():
                         self.assertEqual(before.pop(goal)['place'], ('SekII', former))
                         self.assertEqual(after[goal]['place'], full_places[goal]['place'])

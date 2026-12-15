@@ -278,6 +278,46 @@ def motion_checks(document):
             ("2.1", "motion_instant", "Momentan- und Durchschnittsgeschwindigkeit in der Oberstufe", instant)]
 
 
+def route_checks(read, document):
+    """Reuse the existing signed course checks and keep both stage choices distinguishable."""
+    full_courses = {"upper_bb": "Brandenburg", "upper_hb": "Bremen", "upper_ni": "Niedersachsen",
+                    "upper_nw": "Nordrhein-Westfalen"}
+    axes = []
+    cart = {}
+    for node, kind, subject, task, label, profiles in ROUTES:
+        extra = ()
+        if kind in full_courses:
+            land = kind.removeprefix("upper_")
+            extra = (("Beide Stufen", (f"de-{land}-gk", f"de-{land}-lk")),)
+        cases = list(application_cases(read, subject, task, route=kind, profiles=profiles + extra))
+        yield node, kind, label, cases[:len(profiles)]
+        if kind == "early_motion":
+            files = document(f"{UNITS}/applications/early_motion.actual.json").get("files", {})
+            # Older receipts checked the early experiment in Physics alone.
+            for code, name in (("ni", "Niedersachsen"), ("nw", "Nordrhein-Westfalen"), ("sn", "Sachsen")):
+                bound = all(f"{GYM}/composition-views/{course}/de-{code}-{level}.view.json" in files
+                            for course in ("mathematik", "physik") for level in ("seki", "gk", "lk"))
+                axes.append((name, bound and cases[0][1], cases[0][2]))
+        if kind in full_courses:
+            cart[kind] = (full_courses[kind], all(ok for _, ok, _ in cases), cases[0][2])
+
+    # The source views alone cannot prove GK+LK. Check all six exact choices.
+    if any(ok for _, ok, _ in cart.values()):
+        physics = SUBJECTS["Physik"][1]
+        units = [u for c in document(STATUS).get("curricula", []) if c["landscapeId"] == physics
+                 for u in c.get("learningFlow", {}).get("units", []) if u["id"] == "S1.06"]
+        checked = [key for p in (units[0]["projections"] if len(units) == 1 else [])
+                   if p.get("accepted") is True for key in p.get("offeringIds", [])]
+        for kind, (name, ok, link) in cart.items():
+            code = kind.removeprefix("upper_").upper()
+            expected = (f"{physics}|DE-{code}|{stage}|{duration}|{course}"
+                        for stage, duration in (("SekII", "-"), ("CrossStage", "G8" if code == "HB" else "-"))
+                        for course in ("GK", "LK", "GK+LK"))
+            cart[kind] = (name, ok and all(checked.count(key) == 1 for key in expected), link)
+    yield "2.1", "axes_first", "Achsen vor dem ersten Weg-Zeit-Diagramm", axes
+    yield "2.1", "cart_both", "Dieselbe Wagenfahrt bei beiden Einstiegen", list(cart.values())
+
+
 def evidence(read):
     def document(path):
         return json.loads(read(path) or b"{}")
@@ -316,8 +356,7 @@ def evidence(read):
             *motion_checks(document),
             *((node, kind, "Länder mit geprüftem Lernweg und Bewertung", list(application_cases(read, subject, task)))
               for node, kind, subject, task in APPLICATIONS),
-            *((node, kind, label, list(application_cases(read, subject, task, route=kind, profiles=profiles)))
-              for node, kind, subject, task, label, profiles in ROUTES)]
+            *route_checks(read, document)]
 
 
 def attach_checks(history, objects):

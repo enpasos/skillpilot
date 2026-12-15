@@ -113,12 +113,23 @@ abstract class ClaudeV1SectionWalkSupport {
             "physics_motion_limits_fit_all", LIMITS_EXAM);
 
     static Stream<Arguments> upperMotionCourses(String... states) {
-        return Stream.of(states).flatMap(land -> Stream.of("GK", "LK", "GK+LK").map(course -> {
-            String view = "physik/de-" + land.toLowerCase(java.util.Locale.ROOT) + "-sekii-"
+        // In these four Länder the full course first teaches the cart in Sek II.
+        // Saxony-Anhalt links years six and nine in followMeasurementIntoYearNine.
+        var upper = Stream.of(states).flatMap(land -> motionWalks(land, "SekII"));
+        var crossStage = Stream.of(states).filter(Set.of("BB", "HB", "NI", "NW")::contains)
+                .flatMap(land -> motionWalks(land, "CrossStage"));
+        return Stream.concat(upper, crossStage)
+                .flatMap(walk -> Stream.of(Arguments.of(walk, true), Arguments.of(walk, false)));
+    }
+
+    private static Stream<Walk> motionWalks(String land, String stage) {
+        boolean crossStage = "CrossStage".equals(stage);
+        return Stream.of("GK", "LK", "GK+LK").map(course -> {
+            String view = "physik/de-" + land.toLowerCase(java.util.Locale.ROOT) + (crossStage ? "-" : "-sekii-")
                     + ("LK".equals(course) ? "lk" : "gk") + ".view.json";
-            return new Walk(land + " " + course, PHYSICS, "DE-" + land, "SekII", course, view,
-                    "physics-motion-cart", CART_OPENING);
-        })).flatMap(walk -> Stream.of(Arguments.of(walk, true), Arguments.of(walk, false)));
+            String name = land + (crossStage ? " CrossStage " : " ") + course;
+            return new Walk(name, PHYSICS, "DE-" + land, stage, course, view, "physics-motion-cart", CART_OPENING);
+        });
     }
 
     /** Only Saxony-Anhalt assesses the tangent in this set of courses. */
@@ -140,12 +151,13 @@ abstract class ClaudeV1SectionWalkSupport {
         Object projection = projection();
         Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
         PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
-        // A shared cart section alone cannot distinguish the combined selection from GK.
-        String prefix = walk.jurisdiction().toLowerCase(java.util.Locale.ROOT) + "-gym-sekii-physics-";
+        // The cart is shared across stages and levels. Check the actual selection, including both views for GK+LK.
+        String prefix = walk.jurisdiction().toLowerCase(java.util.Locale.ROOT)
+                + ("CrossStage".equals(walk.stage()) ? "-gym-physics-" : "-gym-sekii-physics-");
         Set<String> resolvedViews = invoke(projection, "compositionViewIds");
         var physicsViews = resolvedViews.stream()
                 .flatMap(id -> Stream.of(id.replaceFirst("^merged:", "").split("[+]")))
-                .filter(id -> id.startsWith(prefix)).toList();
+                .filter(id -> id.contains("-physics-")).toList();
         var expectedViews = Stream.of(walk.course().split("[+]"))
                 .map(level -> prefix + level.toLowerCase(java.util.Locale.ROOT)).toList();
         assertThat(physicsViews).containsExactlyInAnyOrderElementsOf(expectedViews);

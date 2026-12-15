@@ -221,7 +221,11 @@ UPPER_CART_HOSTS = {
     "ni": ("physics-ni-e-topic-21d60c22e6a5", "physics-ni-e-supplements-d145ce4f"),
     "nw": ("physics-nw-e-topic-1115347b608c", "physics-nw-e-supplements-d145ce4f"),
 }
-UPPER_CART_FILES = {
+CROSS_STAGE_CART_FILES = {
+    f"de-{state}-{course}.view.json": f"de-{state}-gym-physics-{course}"
+    for state in ("bb", "hb", "ni", "nw") for course in ("gk", "lk")
+}
+UPPER_CART_FILES = CROSS_STAGE_CART_FILES | {
     f"de-{state}-sekii-{course}.view.json": f"de-{state}-gym-sekii-physics-{course}"
     for state in UPPER_CART_HOSTS for course in ("gk", "lk")
 }
@@ -236,8 +240,8 @@ EXTENSION_MEMBERS = {
              "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91"),
 }
 EXTENSION_VIEWS = {
-    f"de-{state}-gym-sekii-physics-{course}": (PREDICTION, LIMITS) if state == "hb" else (PREDICTION,)
-    for state in ("hb", "ni", "nw") for course in ("gk", "lk")
+    f"de-{state}-gym-{stage}physics-{course}": (PREDICTION, LIMITS) if state == "hb" else (PREDICTION,)
+    for state in ("hb", "ni", "nw") for stage in ("", "sekii-") for course in ("gk", "lk")
 }
 CART_INTRODUCTION_VIEWS |= SPLIT_CART_VIEWS | set(UPPER_CART_FILES.values())
 CART_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e"
@@ -977,7 +981,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
 
     def test_cart_never_promotes_a_preparation(self):
         graph = authoring.graph
-        for filename in ("de-by-seki.view.json", "de-st-seki.view.json", "de-ni-sekii-gk.view.json"):
+        for filename in ("de-by-seki.view.json", "de-st-seki.view.json", "de-ni-sekii-gk.view.json", "de-ni-gk.view.json"):
             for prefix in ("971beafa", "74cc92a7"):
                 with self.subTest(filename=filename, prefix=prefix):
                     view = copy.deepcopy(self.views[filename])
@@ -1139,7 +1143,44 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 self.assertEqual(new, old)
                 self.assertEqual(encoded(authoring.graph.author_motion_tasks(before)), (authoring.ROOT / path).read_bytes())
 
-    def test_measurement_extensions_have_only_the_six_reviewed_offers(self):
+    def test_cross_stage_cart_matches_the_upper_course_and_keeps_earlier_learning(self):
+        graph = authoring.graph
+        methods = "0521c3ce-999b-5b35-bb3c-7042f24a30ce"
+        for filename, key in CROSS_STAGE_CART_FILES.items():
+            with self.subTest(view=key):
+                path = "curricula/DE/Gymnasium/composition-views/physik/" + filename
+                before = json.loads(upper_cart_prior_bytes(path))
+                after = self.views[filename]
+                state, course = filename.removesuffix(".view.json").split("-")[1:]
+                upper = self.views[f"de-{state}-sekii-{course}.view.json"]
+                self.assertEqual(after["scope"]["stage"], "CrossStage")
+                self.assertEqual(after["viewId"], key)
+                roles = graph.role_atoms(after)
+                retained_authority_seeds(after, roles, self.authorities[key])
+                self.assertTrue(motion_placement_delta(after) <= course_seeds(roles["target"], graph.GOALS, after["scope"]))
+                self.assertEqual(graph.motion_generation_input(after), graph.motion_generation_input(before))
+                self.assertEqual(encoded(graph.author_motion_tasks(after)), encoded(after))
+                old, new = map(view_sections, (before, after))
+                self.assertEqual(encoded(new["physics-seki"]), encoded(old["physics-seki"]))
+                group = "physics-motion-and-acceleration"
+                self.assertEqual(encoded(new[group]), encoded(view_sections(upper)[group]))
+                for section, node in old.items():
+                    self.assertTrue(new[section]["children"], section)
+                    self.assertEqual(dict(node, children=[]), dict(new[section], children=[]), section)
+
+                def location(view, goal):
+                    place, = (r["path"] for r in ordered_reference_places(view) if r["reference"].get("goalId") == goal)
+                    return place
+
+                self.assertEqual(location(before, methods), location(after, methods))
+                self.assertIn(ROUNDING, graph.GOALS[methods]["requires"])
+                self.assertEqual(location(after, MEASUREMENT_TASK)[-1], "physics-motion-cart")
+                if state == "ni":
+                    self.assertIn("physics-ni-unit-q", location(before, ROUNDING))
+                    self.assertIn("physics-ni-unit-e", location(after, ROUNDING))
+                    self.assertIn("physics-ni-unit-q", location(after, methods))
+
+    def test_measurement_extensions_follow_the_reviewed_courses_in_both_stages(self):
         all_targets = extension_targets(EXTENSION_MEMBERS)
         self.assertTrue(EXTENSION_VIEWS.keys() <= {v["viewId"] for v in self.views.values()})
         for view in self.views.values():
@@ -1176,7 +1217,10 @@ class PhysicsStageAuthoring(unittest.TestCase):
             units = EXTENSION_VIEWS[key]
             with without(units):
                 cart = graph.author_motion_tasks(before)
-            self.assertEqual(hashlib.sha256(encoded(cart)).hexdigest(), pin, key)
+            # At this release only SekII had the cart. The full course still
+            # had the original references, before both the cart and additions.
+            historical = before if filename in CROSS_STAGE_CART_FILES else cart
+            self.assertEqual(hashlib.sha256(encoded(historical)).hexdigest(), pin, key)
             old = graph.role_atoms(cart)
             # Change only the jurisdiction selection. Exercise the real projector even
             # when Bremen keeps just the limits task and rounding stays in methods.
