@@ -176,6 +176,12 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         self.assertEqual(authored_places(original[course], n)[axes]['place'], ('SekI', exam_year))
                         self.assertEqual(without_axes(original[course]['rootNodes']), without_axes(view['rootNodes']))
 
+    def test_motion_axes_reject_a_missing_geometry_section_in_the_canonical_course(self):
+        view = read(VIEW_DIR / 'de-sn-gk.view.json')
+        view['rootNodes'] = []
+        with self.assertRaisesRegex(ValueError, 'de-sn-gym-math-gk: missing geometry section math-layout-seki-j5-'):
+            self.normalizer.place_motion_math(view)
+
     def test_motion_axes_reject_a_second_target(self):
         axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
         view = read(VIEW_DIR / 'de-sn-sekii-gk.view.json')

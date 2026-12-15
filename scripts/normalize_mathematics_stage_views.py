@@ -3160,6 +3160,10 @@ class Normalizer:
     def place_motion_math(self, view):
         """Use the existing goals at first use, keeping the later source labels and their section IDs."""
         state, stage = view['scope'].get('jurisdiction'), view['scope']['stage']
+        # Only the canonical Gymnasium catalogue has these goals and topic IDs.
+        # Jurisdiction and stage alone also match independent subtrees.
+        if view.get('landscapeId') != '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced':
+            return
         # A regular Maths target takes precedence over a Physics preparation.
         # The Sek I excerpts inherit the placement from the full Grundkurs.
         early_axes = {'DE-NI': 'j5', 'DE-NW': 'j5-6', 'DE-SN': 'j5'}
@@ -3205,7 +3209,10 @@ class Normalizer:
             # assessment retains its source place and follows its goal in the learner tree.
             prefix = ('math-acquisition-seki-' + early_axes[state] + '-required-foundations-content-'
                       if upper else 'math-layout-seki-' + early_axes[state] + '-topic-')
-            move(axes, sections[prefix + 'ca834a7d-5a66-4876-b24c-143b1464d937'], 0)
+            geometry = prefix + 'ca834a7d-5a66-4876-b24c-143b1464d937'
+            if geometry not in sections:
+                raise ValueError(f"{view['viewId']}: missing geometry section {geometry} for the first diagram")
+            move(axes, sections[geometry], 0)
             # Saxony, Mathematics 8 LB 3: connect functions to the position law.
             # Physics needs substitution in year 9. The upper-only course first uses it in 11.
             if state == 'DE-SN' and not upper:
