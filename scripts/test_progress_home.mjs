@@ -292,6 +292,22 @@ try {
     await fits()
 
     response = structuredClone(measured)
+    response.learningGoals.planning = {since:'2026-12-12', sprints:6, days:4, remaining:174, daysPerExtraSprint:116,
+      scenarios:[{effort:3,label:'November 2027'},{effort:6,label:'November 2028'},{effort:12,label:'Oktober 2030'}]}
+    await page.evaluate(()=>refresh())
+    assert.match(await page.locator('#program').innerText(),/Gesamtprognose.*6 Sprints in 4 Kalendertagen/s)
+    assert.deepEqual(await page.locator('#program dd').allTextContents(),['November 2027','November 2028','Oktober 2030'])
+    await page.locator('#calculation summary').press('Enter')
+    assert.match(await page.locator('#calculation').innerText(),/174 offene Einheiten.*Abitur.*M8.*116 Tage/s)
+    assert.match(await page.locator('#calculation').innerText(),/522.*1.044.*2.088 Sprints/s)
+    await fits()
+    response.learningGoals.planning = null
+    response.learningGoals.forecast = {measured:true,label:'Mai 2028',reason:'Tempo aus 20 Abschlüssen.'}
+    await page.evaluate(()=>refresh())
+    assert.equal(await page.locator('#program').count(),0)
+    assert.match(await page.locator('#basis').innerText(),/Einheiten voraussichtlich bis Mai 2028/)
+
+    response = structuredClone(measured)
     const finished = response.sprints.current
     finished.reached = finished.total
     Object.assign(finished.goals[0],{current:8,status:'erreicht',criteria:criteria('Mathematikkurs',8,8)})
