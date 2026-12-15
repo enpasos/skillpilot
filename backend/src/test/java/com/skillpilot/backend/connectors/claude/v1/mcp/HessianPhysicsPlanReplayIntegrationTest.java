@@ -32,8 +32,14 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         var day = block.startDate();
         var current = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
         if ("exercises".equals(topic)) {
-            // Task placement empties the section for new selections. Its historical block still names it.
-            assertThat(current).isEmpty();
+            // Only the LK field-vector task must wait here for the conversion to a direction angle.
+            if ("LK".equals(course)) {
+                String vectors = "5307fc57-f913-5e44-893d-b9130f656cf5";
+                assertThat(block.atomicGoalIds()).contains(vectors);
+                assertThat(current).containsExactly(vectors);
+            } else {
+                assertThat(current).isEmpty();
+            }
         } else {
             String moved = "magnet".equals(topic) ? "1a037489-3c95-540b-8cae-0acd360358ee"
                     : "0b4f2020-8486-5372-9cb9-6e59f698ac2d";
@@ -87,8 +93,8 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             assertThat(offer.canContinue()).isTrue();
             assertThat(offer.nextEligibleGoal()).isNotNull();
             String offered = offer.nextEligibleGoal().goalId();
-            // Task placement has emptied the block's old section; the retained exercise starts
-            // under its own focus (4 December 2026, PR #373).
+            // The retained exercise now starts under its own focus, even when the old section
+            // still contains a different task (LK).
             assertThat(offered).isEqualTo(exercise);
             assertHistoricalHessianResume(offered);
         }

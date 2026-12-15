@@ -70,18 +70,27 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         var moved = stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE) : Set.of(CURRENT, CURRENT_TASK);
         // The combined stages now teach oscillations and waves here, after the colour comparison.
         Set<String> added = new LinkedHashSet<>();
+        Set<String> leftDestination = new LinkedHashSet<>();
         if (stage.equals("CrossStage")) {
             added.addAll(List.of("d03f1cb6-c224-53db-ad91-76cc7827978d",
                     "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e", "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8"));
-            assertThat(block.atomicGoalIds()).doesNotContainAnyElementsOf(added);
             if (course.equals("GK+LK")) {
                 String momentum = capture.required("block").required("goalId").asText()
                         .replace("physics-sn-q11-topic-c4407de522ff", "physics-sn-q11-momentum-preparation");
                 assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(momentum)))
                         .containsExactly("53afbda1-5776-502b-8867-471975d7b766");
             }
+        } else {
+            // In Sek II the preparation on directed arrows comes after induction. Both field
+            // tasks therefore stay in the Q11 exercises, where the learner can use it.
+            String exercises = capture.required("destination").asText()
+                    .replace("physics-sn-q11-topic-ab144bb3aa87", "physics-sn-unit-q11-practice");
+            var fieldTasks = Set.of("b4175564-4397-5c08-90ba-4f13231a75ec", "cb45d084-4e0f-5926-958c-f1d0ce456906");
+            assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(exercises)))
+                    .containsAll(fieldTasks);
+            leftDestination.addAll(fieldTasks);
         }
-        assertNewSelections(PHYSICS, capture, moved, added);
+        assertNewSelections(PHYSICS, capture, moved, added, leftDestination);
 
         var today = LocalDate.now(ZoneId.of("Europe/Berlin"));
         var next = offerHistoricalHessianGoal(PHYSICS, block, CURRENT,
@@ -109,7 +118,9 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         var block = replayHistoricalHessianBlock(MATH, capture, open);
         assertThat(learners.getPlannedGoals(learnerId)).containsExactlyElementsOf(block.focusGoalIds());
         assertThat(learners.getMastery(learnerId)).containsEntry(preparation, 1.0);
-        assertNewSelections(MATH, capture, Set.of(preparation), Set.of());
+        // The year 8 assessment waits for the cylinder and tangent preparations in the exam section.
+        Set<String> added = year.equals("J8") ? Set.of("3045f00d-a5b9-547c-b568-593aeac9ffa3") : Set.of();
+        assertNewSelections(MATH, capture, Set.of(preparation), added, Set.of());
 
         var plan = learningPlans.getPlan(learnerId, MATH, block.startDate());
         assertThat(plan.stale()).isFalse();
@@ -126,12 +137,16 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         }
     }
 
-    private void assertNewSelections(String subject, JsonNode capture, Set<String> moved, Set<String> added) throws Exception {
+    private void assertNewSelections(String subject, JsonNode capture, Set<String> moved, Set<String> added,
+                                     Set<String> leftDestination) throws Exception {
         var block = capture.required("block");
         var former = new LinkedHashSet<>(List.of(mapper.treeToValue(block.required("atomicGoalIds"), String[].class)));
         var destination = new LinkedHashSet<>(List.of(mapper.treeToValue(capture.required("destinationIds"), String[].class)));
         assertThat(former).containsAll(moved);
         assertThat(destination).doesNotContainAnyElementsOf(moved);
+        if (!added.isEmpty()) assertThat(former).doesNotContainAnyElementsOf(added);
+        if (!leftDestination.isEmpty()) assertThat(destination).containsAll(leftDestination);
+        destination.removeAll(leftDestination);
         former.removeAll(moved);
         former.addAll(added);
         destination.addAll(moved);
