@@ -13,6 +13,7 @@ import { expectedCourse, generateLearningUnitQualityStatus, hasVerifiedCourseBas
 import { UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { evaluateUnitMaturity, type AuditedOffering, type ExpectedOffering, type ScopeBaseline } from './lib/learningUnitMaturity'
 import { reviewAlgebraUnits, sameRecordedBackend, unchangedAlgebraCardBranch } from './lib/m8LinearAlgebraUnitReviews'
+import { readGoalExercises } from './lib/unitLearningMaterialCatalog'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { projectSourceViewUnits } from './lib/viewLearningUnits'
 import { buildM8PilotInventory, inventorySchoolUnits, readSchoolMaterialSources } from './reportM8PilotInventory'
@@ -256,13 +257,37 @@ try {
   // A symlink to a school file would leave this fixture's curriculum root.
   // Keep the manifest and its declared exercise files inside the private copy.
   const manifest = 'curricula/unit-learning-materials.json'
-  const exercisePaths: string[] = read(manifest).goalExercises
+  const registry = read(manifest)
+  const exercisePaths: string[] = [...registry.goalExercises,
+    ...registry.sharedUnitExercises.map(({ material }: { material: string }) => material)]
   copyFileSync(join(root, manifest), join(scratch, manifest))
   for (const path of exercisePaths) {
     const file = join('curricula', path)
     mkdirSync(dirname(join(scratch, file)), { recursive: true })
     copyFileSync(join(root, file), join(scratch, file))
   }
+  // The fallback can reference only registered, optional exercises. The local
+  // material keeps its other exercises and its completion policy.
+  const source = registry.sharedUnitExercises[0]
+  const localFile = join(scratch, 'curricula', source.material)
+  const local = JSON.parse(readFileSync(localFile, 'utf8'))
+  const readShared = () => readGoalExercises(join(scratch, 'curricula'))
+  const select = (...grants: unknown[]) => writeFileSync(join(scratch, manifest),
+    JSON.stringify({ ...registry, sharedUnitExercises: grants }))
+  assert(readShared().some(ex => ex.goalId === source.goalIds[0]))
+  select(source, source)
+  assert.throws(readShared, /source/u)
+  select({ ...source, material: registry.goalExercises[0] })
+  assert.throws(readShared, /source/u)
+  select({ ...source, goalIds: ['missing'] })
+  assert.throws(readShared, /optional exercise/u)
+  select({ ...source, goalIds: [source.goalIds[0], source.goalIds[0]] })
+  assert.throws(readShared, /duplicate goal exercise/u)
+  copyFileSync(join(root, manifest), join(scratch, manifest))
+  local.exercises[0].requiredForRegularLearning = true
+  writeFileSync(localFile, JSON.stringify(local))
+  assert.throws(readShared, /optional exercise/u)
+  copyFileSync(join(root, 'curricula', source.material), localFile)
   // Model the repository index in the isolated tree. Keep the real school file untouched.
   const viewPath = 'curricula/DE/Gymnasium/composition-views/physik/de-st-sekii-gk.view.json'
   const view = join(scratch, viewPath)

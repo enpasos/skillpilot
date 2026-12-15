@@ -6,11 +6,52 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from progress_sprint_evidence import (CATALOG, GYM, REVIEWS, ROUTES, UNITS,
-                                      application_cases, exam_digest, review_digest)
+from progress_sprint_evidence import (CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, TANGENT, UNITS,
+                                      application_cases, exam_digest, motion_checks, review_digest)
 
 
 class SprintEvidenceTest(TestCase):
+    def test_motion_practice_needs_registered_material_and_each_selectable_course(self):
+        root = Path(__file__).resolve().parents[1]
+        registry = "curricula/unit-learning-materials.json"
+        files = {path: json.loads((root / path).read_bytes())
+                 for path in (registry, "curricula/" + CART, "curricula/" + TANGENT, STATUS)}
+        physics = next(s for s in files[STATUS]["curricula"] if s["subject"] == "Physik")
+        unit = next(u for u in physics["learningFlow"]["units"] if u["id"] == "S1.06")
+        projections = unit["projections"]
+
+        def result():
+            return {kind: [ok for _, ok, _ in cases] for _, kind, _, cases in motion_checks(files.__getitem__)}
+
+        # Optional practice says nothing about acceptance of the unit or a course.
+        for row in [unit, *projections]:
+            row["accepted"] = False
+        self.assertEqual(result(), {"motion_common": [True] * 3, "motion_instant": [True] * 3})
+        with patch.dict(files[registry], sharedUnitExercises=[]):
+            self.assertEqual(result()["motion_common"], [False] * 3)
+        with patch.dict(files["curricula/" + CART]["exercises"][0], en={}):
+            self.assertEqual(result()["motion_common"], [False, True, True])
+        with patch.dict(files["curricula/" + TANGENT]["exercises"][0], de={}):
+            self.assertEqual(result()["motion_instant"], [False] * 3)
+        joint = next(p for p in projections if any(k.endswith("|DE-default|SekII|-|GK+LK")
+                                                  for k in p.get("offeringIds", [])))
+        with patch.dict(joint, practiceGoalIds=[g for g in joint["practiceGoalIds"] if g != INSTANT]):
+            self.assertEqual(result()["motion_instant"], [True, True, False])
+        early = next(p for p in projections if any(k.endswith("|DE-SL|SekI|G9|-") for k in p.get("offeringIds", [])))
+        for i in (1, 2):
+            with patch.dict(early, practiceGoalIds=[*early["practiceGoalIds"], MOTION[i][1]]):
+                self.assertEqual(result()["motion_common"], [j != i for j in range(3)])
+        reused = next(p for p in projections if len(p.get("offeringIds", [])) == 2)
+        with patch.dict(reused, practiceGoalIds=[g for g in reused["practiceGoalIds"] if g != MOTION[2][1]]):
+            self.assertEqual(result()["motion_common"], [True, True, False])
+        with patch.dict(reused, offeringIds=reused["offeringIds"][:1] * 2):
+            self.assertEqual(result()["motion_common"], [False] * 3)
+        with patch.dict(files, {STATUS: {}}):
+            self.assertEqual(result(), {"motion_common": [False] * 3, "motion_instant": [False] * 3})
+        # A previous revision with the tangent exercise needs no read of the large QA report.
+        del files[registry]["sharedUnitExercises"], files[STATUS]
+        self.assertEqual(result(), {"motion_common": [False] * 3, "motion_instant": [False] * 3})
+
     def test_complex_credit_requires_the_assessments_in_the_reviewed_subtree(self):
         root = Path(__file__).resolve().parents[1]
         path = CATALOG + "MATHEMATIK.de.json"

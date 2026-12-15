@@ -4,9 +4,11 @@ In Sachsen-Anhalt soll ein Kind einen Wagen hinfahren, anhalten und zurückfahre
 
 | Wann? | Was können die Lernenden zeigen? | Woran prüfen wir das? |
 | --- | --- | --- |
-| Klasse 5/6 | Die Achsen erklären und Größen mit der richtigen Einheit ablesen. | [Mathematik](../applications/axes_st.md). Die spätere Prüfung mit Wasserstand und Budget bleibt in 7/8. |
+| Klasse 5/6 | Die Achsen erklären und Größen mit der richtigen Einheit ablesen. | [Mathematik](../applications/axes_st.md). Die Lernkarte zeigt die Aufgabe zu Wasserstand und Budget beim Achsenlesen. |
 | Klasse 6 | Eine eigene Fahrt messen und im Diagramm erklären. | [Physik](../applications/motion_st.md). Der Abschluss verlangt die Messung. Die Übung vergleicht zusätzlich Durchschnittstempo und Tachoanzeige. |
 | Klasse 7/8 bis 9 | Einen Zeitpunkt einsetzen, eine gleichförmige Fahrt prüfen und nach einer Umkehr Ort und Strecke unterscheiden. | [Modell und Flächen](../applications/motion_st.md#klasse-9--modell-und-vorhersage). Ein eigener Beschleunigungsversuch bleibt eine weitere Leistung. |
+
+**Korrektur vom 15. Dezember 2026.** Die Angabe 7/8 im ursprünglichen [Prüfbericht](../applications/axes_st.md) gilt für die Zuordnung in der Mathematikdatei. Die [Lernkarte](../../../../../../app/src/utils/taskUnitPlacement.ts) ordnet die Aufgabe dem geprüften Ziel zu. In der reinen Sekundarstufe I und in allen vier Kombinationen aus Grund- und Leistungskurs stehen damit beide in 5/6. Wer in Physik die Fahrt messen will, braucht das Achsenlesen. Die Mathematikprüfung ist dafür keine Voraussetzung.
 
 ## Warum der Blick auf beide Fächer zählt
 

@@ -63,6 +63,33 @@ class UnitLearningMaterialSchemaTests(unittest.TestCase):
             catalog(paths)
             self.assertTrue(self.validate_second(data))
 
+    def test_only_named_optional_unit_exercises_can_be_shared(self):
+        unit = json.loads(HESSE_E1_MATERIAL.read_text())
+        text = {"title": "Measure", "prompt": "Find the time.", "hint": "Read the clock.", "solution": "3 s"}
+        exercise = {"goalId": "time", "de": text, "en": text}
+        unit["exercises"] = [exercise, dict(exercise, goalId="speed", requiredForRegularLearning=True)]
+        release = {"material": "two.json", "goalIds": ["time"]}
+
+        def validate(releases, **changes):
+            catalog = dict(schemaVersion=1, materials=["two.json"], sharedUnitExercises=releases)
+            self.catalog.write_text(json.dumps({**catalog, **changes}))
+            return self.validate_second(unit)
+
+        self.assertEqual([], validate([release]))
+        for bad in (None, release, [None], [{}], [dict(release, extra=True)], [release, release],
+                    [dict(release, material="one.json")], [dict(release, material="")]):
+            with self.subTest(releases=bad):
+                self.assertTrue(validate(bad))
+        for ids in ([], "time", [" "], [None], ["time", "time"], ["time", "missing"], ["speed"]):
+            with self.subTest(ids=ids):
+                self.assertTrue(validate([dict(release, goalIds=ids)]))
+        self.assertTrue(validate([release], materials=["two.json", "two.json"]))
+        shared = {"schemaVersion": 1, "landscapeId": unit["unit"]["landscapeId"], "exercises": [exercise]}
+        (self.root / "shared.json").write_text(json.dumps(shared))
+        self.assertTrue(validate([release], goalExercises=["shared.json"]))
+        unit["exercises"].append(exercise)
+        self.assertTrue(validate([release]))
+
     def test_intro_only_and_bilingual_practice(self):
         text = {"title": "Study", "prompt": "Compare two cases.", "hint": "Draw them.", "solution": "They differ."}
         practice = {"goalId": "comparison", "de": text, "en": {**text, "evidenceCriteria": ["Describe both."]}}

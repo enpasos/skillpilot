@@ -243,8 +243,8 @@ try {
     assert.ok(await page.locator('#product-link').isHidden())
     assert.doesNotMatch(await page.locator('body').innerText(),/Produktbaum|Prozentpunkt|44,5\s*%|32,4\s*%|Ausblick, nicht zugesagt/)
     const scores = () => page.locator('#metrics .score').allTextContents()
-    assert.deepEqual(await scores(),['0 belegt','0 von 174','0 von 17'])
-    assert.match(await page.locator('#metrics').innerText(),/Lernwege bis zum Abitur.*noch offen.*Vollständig geprüfte Einheiten.*Mathematik 0\/89.*Physik 0\/85.*16 Länder.*ohne Landeswahl/s)
+    assert.deepEqual(await scores(),['0 belegt','Noch nicht erfasst','Noch nicht erfasst'])
+    assert.match(await page.locator('#metrics').innerText(),/Lernwege bis zum Abitur.*noch offen.*Fachlich geprüfte Bausteine.*Vollständig geprüfte Einheiten.*0 von 174.*Mathematik 0\/89.*Physik 0\/85.*16 Länder.*ohne Landeswahl/s)
     assert.match(await page.locator('#metrics').innerText(),/Erfassung läuft noch/)
     assert.match(await page.locator('#basis').innerText(),/Noch keine Prognose.*Ausgangsstand/s)
     assert.match(await page.locator('#sprint').innerText(),/12\. bis 14\. Dezember.*1 von 2 Zielen erreicht.*zwei Lücken.*Q4\.3.*0 von 8.*Physikaufgaben.*5 von 5.*gemeinsame Ursache/s)
@@ -276,10 +276,14 @@ try {
       done:Array.from({length:10},(_,k)=>(i?'S1.':'MA1.')+String(k+1).padStart(2,'0')),
       paths:[{label:i?'Bewegung <img src=x>':'Bestandsrechnung',passed:i===0}],
     }))
+    Object.assign(updated,{blockCount:1,offerCount:16,offerTotal:115,offerUnits:['S1.06']})
+    updated.subjects[1].blocks=[{unit:'S1.06',title:'Die Fahrt messen <img src=x>'}]
     updated.obstacles[0].url = 'https://github.com.invalid/unsafe'
     response = {...measured,learningGoals:updated}
     await page.evaluate(()=>refresh())
-    assert.deepEqual(await scores(),['1 von 2','20 von 174','1 von 17'])
+    assert.deepEqual(await scores(),['1 von 2','1 belegt','16 von 115'])
+    assert.match(await page.locator('#metrics').innerText(),/20 von 174.*Geprüfte Kursangebote.*Einheit S1\.06/s)
+    assert.match(await page.locator('#basis').innerText(),/1 von 17.*Die Fahrt messen <img src=x>/s)
     assert.match(await page.locator('#metrics').innerText(),/Mathematik 10\/89.*Physik 10\/85/s)
     assert.match(await page.locator('#basis').innerText(),/März 2027.*20 zusätzliche.*MA1\.01.*ohne Landeswahl.*DE-HE.*Bestandsrechnung \(geprüft\).*Bewegung <img src=x> \(offen\)/s)
     assert.equal(await page.locator('img,#barriers a').count(),0)

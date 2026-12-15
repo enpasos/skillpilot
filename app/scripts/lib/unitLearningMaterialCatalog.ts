@@ -18,16 +18,42 @@ export function readGoalExercises(curriculaRoot: string): GoalExercise[] {
   }
   const seen = new Set<string>()
   const results: GoalExercise[] = []
+  const add = (landscapeId: string, { goalId, de, en }: Omit<GoalExercise, 'landscapeId'>) => {
+    const key = JSON.stringify([landscapeId, goalId])
+    if (!landscapeId?.trim() || !goalId?.trim() || !de || !en || seen.has(key)) {
+      throw new Error('Missing or duplicate goal exercise ' + key)
+    }
+    seen.add(key)
+    results.push({ landscapeId, goalId, de, en })
+  }
   for (const entry of catalog.goalExercises ?? []) {
     const data = readMaterial(root, entry)
     const { landscapeId, exercises } = data
     if (data.schemaVersion !== 1 || Object.keys(data).length !== 3 || !landscapeId?.trim()
       || !Array.isArray(exercises) || !exercises.length) throw new Error('Invalid goal exercises in ' + entry)
-    for (const { goalId, de, en } of exercises) {
-      const key = JSON.stringify([landscapeId, goalId])
-      if (!goalId?.trim() || !de || !en || seen.has(key)) throw new Error('Missing or duplicate goal exercise ' + key)
-      seen.add(key)
-      results.push({ landscapeId, goalId, de, en })
+    for (const exercise of exercises) add(landscapeId, exercise)
+  }
+  // Reuse only explicitly selected exercises. An introduction, a planning
+  // release or a required learning activity never travels with an exercise.
+  const grants = catalog.sharedUnitExercises
+  if (grants === undefined) return results
+  if (!Array.isArray(grants) || !Array.isArray(catalog.materials)) throw new Error('Invalid shared unit exercises')
+  const sources = new Set<string>()
+  for (const grant of grants) {
+    const { material, goalIds } = grant ?? {}
+    if (typeof material !== 'string' || !material.trim() || Object.keys(grant).length !== 2
+      || catalog.materials.filter((entry: unknown) => entry === material).length !== 1
+      || sources.has(material) || !Array.isArray(goalIds) || !goalIds.length) {
+      throw new Error('Invalid shared unit exercise source ' + material)
+    }
+    sources.add(material)
+    const source: MapPracticeMaterial = readMaterial(root, material)
+    for (const id of goalIds) {
+      const matches = source.exercises.filter(row => row.goalId === id)
+      if (matches.length !== 1 || matches[0].requiredForRegularLearning) {
+        throw new Error('Expected a unique optional exercise for ' + id)
+      }
+      add(source.unit.landscapeId, matches[0])
     }
   }
   return results

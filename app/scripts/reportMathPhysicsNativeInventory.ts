@@ -55,8 +55,8 @@ const roleCounts = (goals: LearningGoal[], ids: ReadonlySet<string>) => Object.f
   roles.map((kind) => [kind, goals.filter((goal) => ids.has(goal.id) && role(goal) === kind).length]),
 )
 
-export function listRepositorySchoolOfferings(landscapes: SkillLandscape[]): Request[] {
-  const overview = json('curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_OVERVIEW.de.json') as SkillLandscape
+export function listRepositorySchoolOfferings(landscapes: SkillLandscape[],
+  overview = json('curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_OVERVIEW.de.json') as SkillLandscape): Request[] {
   const jurisdictions = sorted((overview.filters ?? []).map(({ id }) => id).filter((id) => /^DE-[A-Z]{2}$/u.test(id)))
   const requests: Request[] = []
   for (const landscape of landscapes) {

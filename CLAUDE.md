@@ -18,12 +18,16 @@ before older plans. A coherent subject and independent solutions of new
 problems through full Abitur papers come before speed. Subject content
 determines the core, using Bavaria as a reference. Each Land determines its
 compulsory topics. Check official coverage per block, keeping goal traceability.
+Check the performance even where the wording differs. Every upper secondary
+Physics course needs instantaneous and average velocity. See the [course
+comparison](docs/dev/momentangeschwindigkeit.md) for methods and timing.
 Depth extends the same idea. Breadth adds a new one. Both have separate tasks
 and cards. Keep the idea of hypothesis testing in the core and full tests as
 additions, compulsory where required.
 
-After sprint 7 consolidate the variants of `S1.06` in path A, then follow B
-and the remaining arcs. Before building each path present its one-page
+Consolidate the variants of `S1.06` in path A, then follow B and the remaining
+arcs. The Product Owner authorised starting the next sprint once its predecessor's
+goals are evidenced on `main`. Before building each path present its one-page
 story with two or three real published Abitur problems. The Product Owner
 approved path A and its examples on 15 December 2026. Until further notice,
 recommended paths have standing approval. Keep separate deletion approval.

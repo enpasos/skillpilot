@@ -54,6 +54,64 @@ class UnitLearningMaterialServiceTest {
                 .isInstanceOf(IOException.class).hasMessageContaining("Unsupported unit learning material version");
     }
 
+    private static ObjectNode cart(ObjectMapper mapper) throws IOException {
+        return (ObjectNode) mapper.readTree(Path.of("../curricula/DE/Gymnasium/materials/physics/motion-cart.json").toFile());
+    }
+
+    @Test
+    void onlySelectedOptionalExercisesFollowTheGoalAcrossViews(@TempDir Path repository) throws IOException {
+        var mapper = new ObjectMapper();
+        var source = cart(mapper);
+        String goal = source.at("/exercises/0/goalId").asText();
+        String other = source.at("/exercises/1/goalId").asText();
+        mapper.writeValue(repository.resolve("cart.json").toFile(), source);
+        mapper.writeValue(repository.resolve("unit-learning-materials.json").toFile(), Map.of(
+                "schemaVersion", 1, "materials", List.of("cart.json"),
+                "sharedUnitExercises", List.of(Map.of("material", "cart.json", "goalIds", List.of(goal)))));
+
+        var service = UnitLearningMaterialService.fromRepository(repository, mapper);
+        String node = source.at("/unit/compositionNodeId").asText();
+        var local = service.find(PHYSICS, source.at("/unit/viewIds/0").asText(), node).orElseThrow();
+        for (String language : List.of("de", "en")) {
+            assertThat(service.goalExercise(PHYSICS, goal, language).orElseThrow())
+                    .isSameAs(local.exercise(goal, language).orElseThrow());
+        }
+        assertThat(local.exercise(other, "de")).isPresent();
+        assertThat(service.goalExercise(PHYSICS, other, "de")).isEmpty();
+        assertThat(service.goalExercise("other-landscape", goal, "de")).isEmpty();
+        assertThat(service.find(PHYSICS, "other-view", node)).isEmpty();
+    }
+
+    @Test
+    void sharedExerciseSelectionsRejectUnknownRequiredOrAmbiguousGoals(@TempDir Path repository) throws IOException {
+        var mapper = new ObjectMapper();
+        var source = cart(mapper);
+        String goal = source.at("/exercises/0/goalId").asText();
+        String other = source.at("/exercises/1/goalId").asText();
+        ((ObjectNode) source.at("/exercises/1")).put("requiredForRegularLearning", true);
+        mapper.writeValue(repository.resolve("cart.json").toFile(), source);
+        var catalog = repository.resolve("unit-learning-materials.json").toFile();
+        var valid = Map.of("material", "cart.json", "goalIds", List.of(goal));
+        for (Object selection : List.of(valid, List.of(valid, valid),
+                List.of(Map.of("material", "./cart.json", "goalIds", List.of(goal))),
+                List.of(Map.of("material", "cart.json", "goalIds", List.of())),
+                List.of(Map.of("material", "cart.json", "goalIds", List.of("unknown"))),
+                List.of(Map.of("material", "cart.json", "goalIds", List.of(other))),
+                List.of(Map.of("material", "cart.json", "goalIds", List.of(goal, goal))),
+                List.of(Map.of("material", "cart.json", "goalIds", List.of(goal), "credit", true)))) {
+            mapper.writeValue(catalog, Map.of("schemaVersion", 1, "materials", List.of("cart.json"),
+                    "sharedUnitExercises", selection));
+            assertThatThrownBy(() -> UnitLearningMaterialService.fromRepository(repository, mapper))
+                    .as("selection %s", selection).isInstanceOf(IOException.class);
+        }
+        mapper.writeValue(repository.resolve("shared.json").toFile(), Map.of("schemaVersion", 1,
+                "landscapeId", PHYSICS, "exercises", List.of(source.at("/exercises/0"))));
+        mapper.writeValue(catalog, Map.of("schemaVersion", 1, "materials", List.of("cart.json"),
+                "sharedUnitExercises", List.of(valid), "goalExercises", List.of("shared.json")));
+        assertThatThrownBy(() -> UnitLearningMaterialService.fromRepository(repository, mapper))
+                .isInstanceOf(IOException.class).hasMessageContaining("Duplicate goal exercise");
+    }
+
     @Test
     void explicitMergedLocationIsExactAndCannotHideAnExistingUnit(@TempDir Path repository) throws IOException {
         var mapper = new ObjectMapper();
@@ -329,6 +387,30 @@ class UnitLearningMaterialServiceTest {
         var mapper = new ObjectMapper();
         var curricula = Path.of("../curricula");
         var service = UnitLearningMaterialService.fromRepository(curricula, mapper);
+        String cart = "DE/Gymnasium/materials/physics/motion-cart.json";
+        var selected = new java.util.ArrayList<String>();
+        var manifest = mapper.readTree(curricula.resolve("unit-learning-materials.json").toFile());
+        for (JsonNode selection : manifest.required("sharedUnitExercises")) {
+            if (cart.equals(selection.required("material").asText())) {
+                selection.required("goalIds").forEach(id -> selected.add(id.asText()));
+            }
+        }
+        assertThat(selected).containsExactlyInAnyOrder(
+                "ce431132-dfc4-42c2-aff6-bd72035190f8",
+                "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+                "1e459a1b-4159-5049-84eb-9928129c1610");
+        for (String file : List.of(cart, "DE/Gymnasium/materials/physics/motion-tangent.json")) {
+            var source = mapper.readTree(curricula.resolve(file).toFile());
+            for (JsonNode exercise : source.required("exercises")) {
+                String goalId = exercise.required("goalId").asText();
+                if (cart.equals(file) && !selected.remove(goalId)) continue;
+                for (String language : List.of("de", "en")) {
+                    var projected = service.goalExercise(PHYSICS, goalId, language).orElseThrow();
+                    assertCoachExercise(mapper, exercise.required(language), projected);
+                }
+            }
+        }
+        assertThat(selected).isEmpty();
         var actualSource = mapper.readTree(curricula.resolve("DE/Gymnasium/materials/physics/he-e1-motion-practice.json").toFile());
         for (String view : new String[] {"de-he-gym-physics-gk-g8", "de-he-gym-physics-gk-g9"}) {
             var material = service.find(PHYSICS, view, MOTION).orElseThrow();
@@ -337,15 +419,19 @@ class UnitLearningMaterialServiceTest {
                 for (String language : new String[] {"de", "en"}) {
                     var localized = exercise.required(language);
                     var projected = material.exercise(goalId, language).orElseThrow();
-                    var expected = mapper.createObjectNode();
-                    expected.set("title", localized.required("title"));
-                    expected.set("prompt", localized.required("prompt"));
-                    if (localized.has("evidenceCriteria")) expected.set("evidenceCriteria", localized.get("evidenceCriteria"));
-                    assertThat(mapper.<JsonNode>valueToTree(projected)).isEqualTo(expected);
+                    assertCoachExercise(mapper, localized, projected);
                 }
             }
             assertThat(material.exercise(material.assessmentGoalId(), "de")).isEmpty();
             assertThat(material.exercise(null, "de")).isEmpty();
         }
+    }
+
+    private static void assertCoachExercise(ObjectMapper mapper, JsonNode localized, Object projected) {
+        var expected = mapper.createObjectNode();
+        expected.set("title", localized.required("title"));
+        expected.set("prompt", localized.required("prompt"));
+        if (localized.has("evidenceCriteria")) expected.set("evidenceCriteria", localized.get("evidenceCriteria"));
+        assertThat(mapper.<JsonNode>valueToTree(projected)).isEqualTo(expected);
     }
 }

@@ -4,9 +4,11 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import type { SkillLandscape } from '../src/landscapeTypes'
+import type { MapPracticeMaterial } from '../src/components/learningUnitMap/types'
+import type { CompositionView, CompositionViewNode } from '../src/utils/authoring/compositionViewAuthoring'
 import { KNOWN_JURISDICTIONS } from '../src/utils/jurisdictionMetadata'
 import { loadCanonicalCatalog } from './deriveKnowledgeContext'
-import { learningFlowInput, motionReviews } from './lib/learningFlowInventory'
+import { learningFlowInput, learningFlowReport, motionReviews } from './lib/learningFlowInventory'
 import { evaluateLearningFlowQuality, projectionRevision } from './lib/learningFlowQuality'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 
@@ -65,6 +67,62 @@ test('Motion evidence applies only to the independently reviewed learner project
   for (const p of profiles) {
     // The exercise follows the role. It can teach a preparation without adding a card or exam.
     assert.equal(p.materials.filter(tangentExercise).length, p.requiredGoalIds.includes(tangent) ? 1 : 0, p.key)
+  }
+  // The same exercise follows the skill, even when it is preparation only.
+  // Local practice (including the earlier measurement) must win exactly once.
+  const core = [measured, motion('971beafa'), motion('1e459a1b')]
+  for (const p of profiles) for (const id of core) {
+    const place = p.placements.find(m => 'own' in m && 'prepared' in m
+      && [...m.own as string[], ...m.prepared as string[]].includes(id)) as
+      { id: string; ancestry: string[] } | undefined
+    const sources = p.materials.filter((m): m is MapPracticeMaterial => 'unit' in m && 'exercises' in m)
+    const nearest = place && [place.id, ...place.ancestry.slice().reverse()]
+      .map(scope => sources.find(m => m.unit.compositionNodeId === scope)).find(Boolean)
+    const local = nearest?.exercises.some(row => row.goalId === id)
+    const shared = p.materials.filter(m => 'goalId' in m && m.goalId === id)
+    assert.equal(shared.length, p.requiredGoalIds.includes(id) && !local ? 1 : 0, p.key + ':' + id)
+  }
+  // A mention in the prerequisite appendix is not a teaching place. Check the
+  // authored sequence in each constituent course as well as the projected offer.
+  const firstAcceleration = physics.goals.find(g => g.id.startsWith('e4b38061'))!
+  assert(firstAcceleration.requires?.includes(tangent))
+  const firstUse = (nodes: CompositionViewNode[]): string[] => nodes.flatMap(node => {
+    if (node.kind === 'structure') return firstUse(node.children)
+    if (node.kind !== 'goalEntry' && node.kind !== 'canonicalSubtree') return []
+    if (node.projectionRole === 'prerequisiteOnly' && !node.acquisitionPlacement) return []
+    return node.goalId === tangent || node.goalId === firstAcceleration.id ? [node.goalId] : []
+  })
+  const upperViews = new Set<string>()
+  const viewDirectory = resolve(root, 'curricula/DE/Gymnasium/composition-views/physik')
+  for (const file of files) {
+    if (dirname(file) !== viewDirectory || !file.endsWith('.view.json')) continue
+    const view: CompositionView = JSON.parse(liveVerificationInputs.readText(file))
+    if (view.scope.stage !== 'SekII') continue
+    assert.deepEqual(firstUse(view.rootNodes), [tangent, firstAcceleration.id], view.viewId)
+    upperViews.add(view.viewId)
+  }
+
+  // The distinction is common to every upper course. The extra examination depends on its role.
+  // Enumerate the expected courses independently so a missing view cannot silently drop out.
+  for (const jurisdiction of ['DE', ...KNOWN_JURISDICTIONS]) {
+    const prefix = (jurisdiction === 'DE' ? 'de-de' : jurisdiction.toLowerCase()) + '-gym-sekii-physics-'
+    for (const name of [prefix + 'gk', prefix + 'lk', prefix + 'gk+' + prefix + 'lk']) {
+      for (const viewId of name.split('+')) assert(upperViews.has(viewId), viewId)
+      const courses = profiles.filter(p => p.key.startsWith(name + ':'))
+      assert(courses.length, name)
+      for (const p of courses) {
+        assert.equal(p.jurisdiction, jurisdiction, p.key)
+        assert(p.requiredGoalIds.includes(tangent), p.key)
+        const prepared = p.preparationIds.includes(tangent)
+        const places = p.placements.filter(m => {
+          const ids = (m as { own: string[]; prepared: string[] })[prepared ? 'prepared' : 'own']
+          return ids.includes(tangent)
+        })
+        assert.equal(places.length, 1, p.key)
+        assert.equal(p.materials.filter(tangentExercise).length, 1, p.key)
+        assert.equal(p.assessments.some(t => t.id.startsWith('235a6d5f')), !prepared, p.key)
+      }
+    }
   }
   assert(!st.preparationIds.includes(measured))
   assert(!st.preparationIds.includes(motion('1e459a1b')))
@@ -257,10 +315,64 @@ test('Motion evidence applies only to the independently reviewed learner project
   const upperKeys = upperMotion.map(p => p.key).sort()
   const reviewed = [st.key, ...upperKeys].sort()
   assert.deepEqual(accepted(report).sort(), reviewed)
+  // Each idea has a reviewed example. The report still requires every single course proof.
+  const blocks = (reviews: typeof input.reviews) => learningFlowReport({ ...input, reviews })
+    .units.find(u => u.id === unit.id)!.reviewedBlocks!
+  const counted = learningFlowReport(input).units.find(u => u.id === unit.id)!.projections
+  const offers = counted.flatMap(p => p.offeringIds!)
+  const withPractice = (id: string) => counted.filter(p => p.practiceGoalIds!.includes(id)).flatMap(p => p.offeringIds!)
+  assert.deepEqual(core.map(id => withPractice(id).length), [115, 114, 114])
+  assert.deepEqual(withPractice(tangent).filter(key => key.split('|')[2] === 'SekII').sort(),
+    offers.filter(key => key.split('|')[2] === 'SekII').sort())
+  assert.equal(new Set(offers).size, offers.length)
+  for (const stage of ['SekII', 'CrossStage']) {
+    const choices = offers.filter(key => key.split('|')[2] === stage)
+    assert.equal(choices.length, stage === 'SekII' ? 51 : 57, stage)
+  }
+  for (const profile of [by, sn, sl, st]) {
+    assert(counted.find(p => p.key === profile.key)?.offeringIds?.length, profile.key)
+  }
+  const durations = counted.find(p => p.key.startsWith('de-bw-gym-seki-physics:'))!.offeringIds!
+  assert.deepEqual(durations.map(id => id.split('|')[3]).sort(), ['G8', 'G9'])
+  assert.deepEqual(counted.find(p => p.key === 'catalog:physik')!.offeringIds, [])
+  assert.deepEqual(counted.find(p => p.key.startsWith('de-he-gym-physics-gk:'))!.offeringIds, [])
+  assert.equal(counted.filter(p => p.accepted).flatMap(p => p.offeringIds!).length, 16)
+
+  const claims = blocks(input.reviews)
+  assert.deepEqual(claims.map(b => b.goalId.slice(0, 8)), ['ce431132', '971beafa', '1e459a1b', 'bf8517a9', 'ec183d9d', 'fb45c7a0'])
+  assert(claims.every(b => reviewed.includes(b.projectionKey)))
+  assert(claims.find(b => b.goalId === tangent)!.projectionKey.startsWith('de-st-gym-sekii-'))
+  assert.deepEqual(blocks(input.reviews.filter(r => r.row.projectionKeys.includes(st.key)))
+    .map(b => b.goalId.slice(0, 8)), ['ce431132', '971beafa', '1e459a1b'])
+  assert.deepEqual(blocks(input.reviews.filter(r => r.row.criterion !== 'assessment')), [])
+  assert.deepEqual(accepted(learningFlowReport(input)).sort(), reviewed)
   const otherThan = (key: string) => reviewed.filter(id => id !== key)
   const surviving = (reviews: typeof input.reviews) =>
     accepted(evaluateLearningFlowQuality({ ...input, reviews })).sort()
   const without = unit.projections.filter(p => p !== st)
+  // A stale exercise link, an incomplete translation or a missing placement earns no sprint credit.
+  for (const partial of [
+    { ...st, placements: [] },
+    { ...st, materials: st.materials.filter(m => !tangentExercise(m)) },
+    { ...st, materials: st.materials.map(m => tangentExercise(m) ? { ...m, en: { prompt: 'Only a prompt' } } : m) },
+  ]) {
+    const checked = learningFlowReport({ ...input, actual: { ...input.actual,
+      units: [{ ...unit, projections: [...without, partial] }] } })
+    const changed = checked.units.find(u => u.id === unit.id)!.projections.find(p => p.key === st.key)!
+    assert(!changed.practiceGoalIds!.includes(tangent))
+  }
+  // The later cart task in grade 9 must not hide a missing solution in grade 6.
+  const earlyGap = structuredClone(st)
+  const localMeasurement = (scope: string) => earlyGap.materials
+    .find((m): m is MapPracticeMaterial => 'unit' in m
+      && (m.unit as MapPracticeMaterial['unit']).compositionNodeId === scope)!
+    .exercises.find(e => e.goalId === measured)!
+  localMeasurement('physics-motion-measurement').en.solution = ''
+  assert(localMeasurement('physics-motion-cart').en.solution)
+  const checkedGap = learningFlowReport({ ...input, actual: { ...input.actual,
+    units: [{ ...unit, projections: [...without, earlyGap] }] } })
+  assert(!checkedGap.units.find(u => u.id === unit.id)!.projections.find(p => p.key === st.key)!
+    .practiceGoalIds!.includes(measured))
   const replace = (courses: typeof profiles) => evaluateLearningFlowQuality({ ...input,
     actual: { ...input.actual, units: [{ ...unit, projections: courses }] } })
   // Losing the whole view still leaves the independently declared scope in the denominator.

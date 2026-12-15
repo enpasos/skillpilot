@@ -363,7 +363,9 @@ abstract class ClaudeV1SectionWalkSupport {
     static void assertTangentExercise(JsonNode active) {
         assertThat(activeId(active)).isEqualTo(TANGENT);
         JsonNode practice = active.at("/activeGoalContext/practiceExercise");
-        assertThat(practice.required("prompt").asText()).contains("Sekante", "Tangente", "H (2 | 3)");
+        assertThat(practice.required("prompt").asText()).contains("Sekante", "Tangente", "H (2 | 3)",
+                "0,81 m", "1,21 m", "Schätzung");
+        assertThat(practice.at("/evidenceCriteria/0").asText()).contains("Zeitspanne", "Beweis");
         assertThat(practice.required("evidenceCriteria").toString()).contains("Zeit-Geschwindigkeits-Diagramm");
     }
 

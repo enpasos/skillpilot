@@ -965,6 +965,27 @@ class PhysicsStageAuthoring(unittest.TestCase):
         cls.views = {path.name: json.loads(path.read_text()) for path in authoring.DIRECTORY.glob("*.view.json")}
         cls.authorities = json.loads((authoring.ROOT / "scripts/generate_laender_physics_stage_views.memberships.json").read_text())["authorities"]
 
+    def test_shared_cart_replays_each_published_offer_byte_for_byte(self):
+        graph = authoring.graph
+        expected = CART_INTRODUCTION_VIEWS | EARLY_MEASUREMENT_VIEWS
+        offers = {name: v for name, v in self.views.items() if v["viewId"] in expected}
+        self.assertCountEqual([v["viewId"] for v in offers.values()], expected)
+        for filename, view in offers.items():
+            with self.subTest(view=view["viewId"]):
+                actual = graph.author_motion_tasks(view)
+                self.assertEqual(encoded(actual), (authoring.DIRECTORY / filename).read_bytes())
+
+    def test_cart_never_promotes_a_preparation(self):
+        graph = authoring.graph
+        for filename in ("de-by-seki.view.json", "de-st-seki.view.json", "de-ni-sekii-gk.view.json"):
+            for prefix in ("971beafa", "74cc92a7"):
+                with self.subTest(filename=filename, prefix=prefix):
+                    view = copy.deepcopy(self.views[filename])
+                    entry, = (n for n in graph.walk(view["rootNodes"]) if n.get("goalId", "").startswith(prefix))
+                    entry["projectionRole"] = "prerequisiteOnly"
+                    with self.assertRaisesRegex(ValueError, "S1.06 needs regular references"):
+                        graph.author_motion_tasks(view)
+
     def test_motion_tasks_match_regular_goals_without_new_source_claims(self):
         self.assertEqual(authoring.graph.motion_tasks(), MOTION_TASKS)
         counts = collections.Counter()

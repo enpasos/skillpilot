@@ -156,6 +156,21 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
     && sha(Buffer.from(text.slice(0, start) + text.slice(end))) === recorded
 }
 
+/** Only the opt-in exercise lookup was added. Verify the exact implementation,
+ * reconstruct the reviewed reader, then check every live exercise below. */
+function unchangedUnitReader(courseDir: string): boolean {
+  const source = readFileSync(resolve(courseDir, '../../../..',
+    'backend/src/main/java/com/skillpilot/backend/service/UnitLearningMaterialService.java'))
+  if (sha(source) !== 'sha256:63502078a7b3c2c8b1e9037604dedb3a8ca7400d48a135dc4b327ba04226e3e6') return false
+  const previous = source.toString('utf8')
+    .replace('    private record UnitExercises(String landscape, Map<String, Exercise> exercises) {}\n', '')
+    .replace('        Map<Path, UnitExercises> loaded = new HashMap<>();\n', '')
+    .replace('                loaded.put(file, new UnitExercises(landscape, material.exercises()));\n', '')
+    .replace(/ {12}if \(inventory.has\("sharedUnitExercises"\)\) \{[\s\S]*?\n {12}\}\n/u, '')
+    .replace(/ {4}\/\*\* References select exercises[\s\S]*?\n {4}\}\n\n/u, '')
+  return sha(Buffer.from(previous)) === 'sha256:354c4c38f41f071c9fca4686cf881e0b875fb1f44a6ea535b0904765f7b1857b'
+}
+
 /** Only the two recorded course editions and the two walks can use this proof.
  * The reviewed fallback returns null for every active goal in the course. Its
  * lookup uses the exact landscape and goal IDs. Re-evaluate the live materials
@@ -192,8 +207,7 @@ function unchangedAlgebraPractice(courseDir: string, recorded: string | undefine
     '            }',
   ].join('\n') + '\n'
   if (sha(Buffer.from(before.replace(addition, ''))) !== recorded
-    || backendSource(courseDir, 'service/UnitLearningMaterialService.java') !==
-      'sha256:354c4c38f41f071c9fca4686cf881e0b875fb1f44a6ea535b0904765f7b1857b') return false
+    || !unchangedUnitReader(courseDir)) return false
   const repository = resolve(courseDir, '../../../..')
   const bytes = readFileSync(join(repository, openAiCatalog))
   if (sha(bytes) !== currentAlgebraCatalog || !isDeepStrictEqual(course, JSON.parse(bytes.toString('utf8')))) return false

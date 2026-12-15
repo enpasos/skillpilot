@@ -80,7 +80,7 @@ PINNED_HELPER_SHA256 = {
     "app/scripts/buildPackageConsumerFrontend.ts": "376b6f26df3a502c7b702f8a30761123e9a911862fb49f08cf89109c9e3f630c",
     "app/vite.config.ts": "dca46dfd17d0de02f3eae0a52a439d68b628e3309381e3e12541a2467a2ce207",
     "app/src/utils/legacyCurriculumFormats.ts": "ff4a87643a38fc3a36bfe86cd4e0efb2fc3038a28eba4bf525ca4ed691a6519b",
-    "app/scripts/lib/unitLearningMaterialCatalog.ts": "00a6591b2ef339b2b303f049dab37016baa8f93a6f91d1979b22351a02775aa8",
+    "app/scripts/lib/unitLearningMaterialCatalog.ts": "f8e97028a07f7a14eaf73e4e22d397db953799099a89779ba97df8e4b9ec467c",
     "backend/src/main/resources/action-regression-openapi.yaml": "17f9f7283c13148d3d19fa7c041e56c67938cc3b4ffe3b621a0918d43d805f87",
     "backend/src/main/resources/action-regression-report.html": "a8531a620b3d923cfdc3b9f8839d99d9b60edf01795c33fd84b2572c06ae59fe",
     "backend/src/main/resources/claude-mcp-regression-report.html": "0237929c224ab7cf1e512cfedbb31e2401766d80a4b5e16bc937dcbf5b01addf",

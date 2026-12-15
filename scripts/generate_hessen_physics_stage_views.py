@@ -295,6 +295,41 @@ def motion_practice(view):
     return parent["children"]
 
 
+def motion_cart_ids(tasks, *, measured_earlier=False):
+    """Use the catalog order in the cart, omitting only the already taught measurement.
+
+    The first placement pass has no diagram tasks yet. The assessment pass
+    inserts them alongside the matching goals.
+    """
+    ids = [MOTION_OPENING]
+    for goal in MOTION_CORE:
+        if goal == MOTION_CORE[0]:
+            if not measured_earlier:
+                ids.extend([goal, MOTION_MEASUREMENT])
+        else:
+            ids.append(goal)
+            if tasks is not None:
+                ids.append(tasks[goal])
+    return ids
+
+
+def motion_cart_section(take, tasks, *, measured_earlier=False):
+    """Keep authored references and roles when projecting a cart in one or two visits."""
+    opening, *ids = motion_cart_ids(tasks, measured_earlier=measured_earlier)
+    children = [{"kind": "goalEntry", "goalId": opening}]
+    for identifier in ids:
+        entry = take(identifier)
+        if entry.get("goalId") != identifier or entry.get("projectionRole") == "prerequisiteOnly":
+            raise ValueError(f"S1.06 needs a regular reference for {identifier}")
+        children.append(entry)
+    section = structure(MOTION_SECTION, "Ort, Geschwindigkeit und Strecke", children)
+    section["labelEn"] = "Position, velocity and distance"
+    if measured_earlier:
+        # Keep the byte order of the published two-visit sections.
+        section["children"] = section.pop("children")
+    return section
+
+
 def place_motion_opening(view, targets):
     """One local opening for the motion core. Other introductions keep their own parent."""
     if view["scope"].get("jurisdiction") not in MOTION_PRACTICE or not targets.intersection(MOTION_CORE):
@@ -311,7 +346,6 @@ def place_motion_opening(view, targets):
     if ([n.get("goalId") for n in source] != [*MOTION_CORE[:2], MOTION_TANGENT, MOTION_CORE[2]]
             or source[2].get("projectionRole") != "prerequisiteOnly"):
         raise ValueError("Review motion placement in " + view["viewId"])
-    opening = {"kind": "goalEntry", "goalId": MOTION_OPENING}
     # A section with its own material does not take tasks from the practice
     # group at read time. Bring the existing measurement task with its goal.
     practice = motion_practice(view)
@@ -323,9 +357,8 @@ def place_motion_opening(view, targets):
         at = next(i for i, c in enumerate(practice) if c.get("projectionRole") != "prerequisiteOnly"
                   and c.get("goalId", "") > MOTION_DECK)
         practice.insert(at, {"kind": "goalEntry", "goalId": MOTION_DECK})
-    group = structure(MOTION_SECTION, "Ort, Geschwindigkeit und Strecke", [opening, source[0], task, source[1], source[3]])
-    group["labelEn"] = "Position, velocity and distance"
-    children[index:index + 4] = [group, source[2]]
+    refs = {entry["goalId"]: entry for entry in [*source, task]}
+    children[index:index + 4] = [motion_cart_section(refs.pop, None), source[2]]
 
 
 # The first experiment and the later interpretation of diagrams have distinct
@@ -384,8 +417,7 @@ def undo_measurement_sections(view):
         groups = [(placement.measurement_topic, MEASUREMENT_SECTION, [MEASUREMENT_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT])]
         if placement.cart_in_seki or result["scope"]["stage"] != "SekI":
             tasks = motion_tasks()
-            groups.append((placement.cart_topic, MOTION_SECTION,
-                           [MOTION_OPENING, MOTION_CORE[1], tasks[MOTION_CORE[1]], MOTION_CORE[2], tasks[MOTION_CORE[2]]]))
+            groups.append((placement.cart_topic, MOTION_SECTION, motion_cart_ids(tasks, measured_earlier=True)))
         for parent, key, expected in groups:
             siblings = sections[parent]["children"]
             at = siblings.index(sections[key])
@@ -451,11 +483,7 @@ def author_measurement_sections(view, tasks):
     parent = sections[placement.cart_topic]
     laws = parent["children"]
     at, = [i for i, n in enumerate(laws) if n.get("goalId") == MOTION_CORE[1]]
-    children = [{"kind": "goalEntry", "goalId": MOTION_OPENING}]
-    for goal in MOTION_CORE[1:]:
-        children.extend([take(goal), take(tasks[goal])])
-    cart = unit(MOTION_SECTION, "Ort, Geschwindigkeit und Strecke", "Position, velocity and distance", children)
-    laws.insert(at, cart)
+    laws.insert(at, motion_cart_section(take, tasks, measured_earlier=True))
     if lower:
         laws[at + 1] = tangent_preparation(parent, laws[at + 1])
 
@@ -468,6 +496,8 @@ def motion_tasks():
         raise ValueError("Check the canonical measurement unit and task")
     index = members.index(MEASUREMENT_UNIT)
     members[index:index + 1] = measured
+    if tuple(child for child in members if child in MOTION_CORE) != MOTION_CORE:
+        raise ValueError("Check the membership and order of the S1.06 core")
     for child in members:
         task = GOALS[child]
         exam = task.get("examData")
@@ -599,11 +629,9 @@ def place_upper_motion(view):
             or (source[2].get("projectionRole") == "prerequisiteOnly") != preparation
             or set(entries) != take - ({tasks[MOTION_TANGENT]} if preparation else set())):
         raise ValueError("Review upper motion in " + view["viewId"])
-    measurement, uniform, tangent, displacement = source
-    cart = structure(MOTION_SECTION, "Ort, Geschwindigkeit und Strecke", [
-        {"kind": "goalEntry", "goalId": MOTION_OPENING}, measurement, entries[MOTION_MEASUREMENT],
-        uniform, entries[tasks[MOTION_CORE[1]]], displacement, entries[tasks[MOTION_CORE[2]]]])
-    cart["labelEn"] = "Position, velocity and distance"
+    tangent = source[2]
+    entries.update((node["goalId"], node) for node in source)
+    cart = motion_cart_section(entries.pop, tasks)
     if preparation:
         follow, = (n for n in children if n.get("goalId") == ACCELERATION)
         children.remove(follow)
@@ -649,9 +677,7 @@ def undo_upper_motion(view):
     tasks = motion_tasks()
     if (cart["id"] != MOTION_SECTION or speed["id"] != UPPER_SPEED
             or children[start].get("childOrder") != motion_order(children[start]["children"])
-            or [n.get("goalId") for n in cart["children"]] != [
-                MOTION_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT, MOTION_CORE[1], tasks[MOTION_CORE[1]],
-                MOTION_CORE[2], tasks[MOTION_CORE[2]]]
+            or [n.get("goalId") for n in cart["children"]] != motion_cart_ids(tasks)
             or [n.get("goalId") for n in speed["children"]] != [
                 MOTION_TANGENT, ACCELERATION if successor else tasks[MOTION_TANGENT]]):
         raise ValueError("Unexpected upper motion section in " + view["viewId"])
@@ -673,6 +699,12 @@ def undo_upper_motion(view):
 
 def motion_generation_input(view):
     """The source-year planners see the original references. Rebuild the unit's own tasks after selection."""
+    # Check before unpacking. The planner strips the diagram tasks and
+    # would otherwise silently turn a preparation into a regular assessment.
+    for section in walk(view["rootNodes"]):
+        if section.get("id") == MOTION_SECTION and any(
+                n.get("projectionRole") == "prerequisiteOnly" for n in section["children"]):
+            raise ValueError("S1.06 needs regular references in " + view["viewId"])
     view = undo_measurement_sections(undo_upper_motion(view))
     own = set(motion_tasks().values())
     if not any(n.get("goalId") in own for n in walk(view["rootNodes"])):
@@ -693,7 +725,7 @@ def motion_generation_input(view):
                 if group.get("id") != MOTION_SECTION:
                     continue
                 entries = group["children"]
-                if ([c.get("goalId") for c in entries] != [MOTION_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT, *MOTION_CORE[1:]]
+                if ([c.get("goalId") for c in entries] != motion_cart_ids(None)
                         or index + 1 >= len(children) or children[index + 1].get("goalId") != MOTION_TANGENT):
                     raise ValueError("Unexpected motion section in " + view["viewId"])
                 # Restore the previous four entries verbatim for the source planners.

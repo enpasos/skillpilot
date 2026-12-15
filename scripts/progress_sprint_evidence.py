@@ -6,6 +6,7 @@ import hashlib
 import json
 
 from learning_flow_progress import FROZEN, GYM, W1, check_physics, exam_digest
+from progress_learning_goals import COUNTRIES, STATUS, SUBJECTS
 from progress_products import walk
 
 UNITS = f"{GYM}/quality/learning-units"
@@ -219,6 +220,64 @@ def application_cases(read, subject, task_id, *, route=None, profiles=()):
         yield label, valid and all(checked(f"de-{land}-{course}") for course in courses), base + ".md"
 
 
+CART = "DE/Gymnasium/materials/physics/motion-cart.json"
+TANGENT = "DE/Gymnasium/materials/physics/motion-tangent.json"
+MOTION = (
+    ("Messung", "ce431132-dfc4-42c2-aff6-bd72035190f8", 115),
+    ("Gleichförmigkeit", "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd", 114),
+    ("Umkehr", "1e459a1b-4159-5049-84eb-9928129c1610", 114),
+)
+INSTANT = "bf8517a9-142b-5789-826a-767f3b277998"
+
+
+def motion_checks(document):
+    """Count optional practice in selectable courses, independently of unit acceptance."""
+    registry = document("curricula/unit-learning-materials.json")
+    shared = [row["goalIds"] for row in registry.get("sharedUnitExercises", []) if row["material"] == CART]
+    shared_goals = shared[0] if len(shared) == 1 and registry.get("materials", []).count(CART) == 1 else []
+    cart = document("curricula/" + CART) if shared_goals else {}
+    tangent = document("curricula/" + TANGENT) if registry.get("goalExercises", []).count(TANGENT) == 1 else {}
+    physics = SUBJECTS["Physik"][1]
+
+    def bilingual(source, goal):
+        rows = [ex for ex in source.get("exercises", []) if ex["goalId"] == goal]
+        return (source.get("unit", source).get("landscapeId") == physics and len(rows) == 1
+                and all(rows[0].get(lang, {}).get(field, "").strip()
+                        for lang in ("de", "en") for field in ("prompt", "hint", "solution")))
+
+    # Older revisions already have the tangent exercise but predate both per-offering checks.
+    status = document(STATUS) if "sharedUnitExercises" in registry else {}
+    units = [unit for subject in status.get("curricula", []) if subject["landscapeId"] == physics
+             for unit in (subject.get("learningFlow") or {}).get("units", []) if unit["id"] == "S1.06"]
+    # G8 and G9 can share one projection. Internal QA variants have no offering IDs.
+    pairs = [(key, p.get("practiceGoalIds", [])) for p in (units[0]["projections"] if len(units) == 1 else [])
+             for key in p.get("offeringIds", [])]
+    offers = dict(pairs)
+    if len(offers) != len(pairs) or any(not key.startswith(physics + "|") for key in offers):
+        offers.clear()
+
+    def covered(goal, keys, excluded=()):
+        return all(isinstance(offers.get(key), list) and offers[key].count(goal) == (0 if key in excluded else 1)
+                   for key in keys)
+
+    # In the Saarland lower stage the cart stops after the measurement.
+    early = physics + "|DE-SL|SekI|G9|-"
+    common = []
+    for label, goal, total in MOTION:
+        excluded = {early} if total == 114 else set()
+        valid = (shared_goals.count(goal) == 1 and bilingual(cart, goal)
+                 and len(offers) == 115 and early in offers and covered(goal, offers, excluded))
+        common.append((f"{label} · {total} Angebote", valid, "curricula/" + CART))
+
+    instant = []
+    for profile in ("GK", "LK", "GK+LK"):
+        keys = {f"{physics}|{country if country != 'DE' else 'DE-default'}|SekII|-|{profile}" for country in COUNTRIES}
+        valid = bilingual(tangent, INSTANT) and covered(INSTANT, keys)
+        instant.append((f"{profile} · 17 Angebote", valid, "curricula/" + TANGENT))
+    return [("2.1", "motion_common", "Freiwillige Wagenübungen auf Deutsch und Englisch", common),
+            ("2.1", "motion_instant", "Momentan- und Durchschnittsgeschwindigkeit in der Oberstufe", instant)]
+
+
 def evidence(read):
     def document(path):
         return json.loads(read(path) or b"{}")
@@ -254,6 +313,7 @@ def evidence(read):
              for code, label in EXAMS.items()]
     return [("1.2.Q4", "complex_entry", "Kursansichten mit Einstieg", entries),
             ("2.1", "physics_reasoning", "Aufgaben mit erforderlicher Begründung", tasks),
+            *motion_checks(document),
             *((node, kind, "Länder mit geprüftem Lernweg und Bewertung", list(application_cases(read, subject, task)))
               for node, kind, subject, task in APPLICATIONS),
             *((node, kind, label, list(application_cases(read, subject, task, route=kind, profiles=profiles)))

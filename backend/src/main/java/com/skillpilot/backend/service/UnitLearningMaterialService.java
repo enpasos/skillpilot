@@ -95,6 +95,7 @@ public final class UnitLearningMaterialService {
     }
 
     private record GoalKey(String landscape, String goal) {}
+    private record UnitExercises(String landscape, Map<String, Exercise> exercises) {}
     private final Map<GoalKey, Exercise> goalExercises;
     private final Map<Key, Material> materials;
     private final Map<String, String> reviewedPlanningReleases;
@@ -117,6 +118,7 @@ public final class UnitLearningMaterialService {
     public static UnitLearningMaterialService fromRepository(Path directory, ObjectMapper mapper) throws IOException {
         Map<Key, Material> materials = new HashMap<>();
         Map<Key, Material> placed = new HashMap<>();
+        Map<Path, UnitExercises> loaded = new HashMap<>();
         try (Stream<Path> files = materialFiles(directory, mapper)) {
             for (Path file : files.toList()) {
                 JsonNode data = mapper.readTree(file.toFile());
@@ -163,6 +165,7 @@ public final class UnitLearningMaterialService {
                         readIndividualOffers(data, materialVersion, exercises, file),
                         readStudyRecommendations(data, materialVersion, file));
                 String landscape = unit.required("landscapeId").asText();
+                loaded.put(file, new UnitExercises(landscape, material.exercises()));
                 var index = unit.has("additionalPlacements") ? placed : materials;
                 for (var entry : placements(unit, version == null ? 0 : materialVersion, file).entrySet()) {
                     Key key = new Key(landscape, entry.getKey(), entry.getValue());
@@ -178,6 +181,9 @@ public final class UnitLearningMaterialService {
         Path catalog = directory.resolve("unit-learning-materials.json");
         if (Files.isRegularFile(catalog)) {
             JsonNode inventory = mapper.readTree(catalog.toFile());
+            if (inventory.has("sharedUnitExercises")) {
+                shareUnitExercises(directory, catalog, inventory, loaded, shared);
+            }
             if (inventory.has("goalExercises")) {
                 for (Path file : materialPaths(directory, inventory.required("goalExercises"), catalog)) {
                     JsonNode data = mapper.readTree(file.toFile());
@@ -209,6 +215,46 @@ public final class UnitLearningMaterialService {
             }
         }
         return new UnitLearningMaterialService(materials, placed, reviewed, shared);
+    }
+
+    /** References select exercises from already loaded units, never additional files or unit policies. */
+    private static void shareUnitExercises(Path directory, Path catalog, JsonNode inventory,
+            Map<Path, UnitExercises> loaded, Map<GoalKey, Exercise> shared) throws IOException {
+        JsonNode entries = inventory.required("sharedUnitExercises");
+        if (!entries.isArray()) throw new IOException("Expected an array of shared unit exercises");
+        JsonNode names = inventory.required("materials");
+        var paths = materialPaths(directory, names, catalog);
+        Map<String, UnitExercises> sources = new HashMap<>();
+        for (int i = 0; i < paths.size(); i++) {
+            String name = names.get(i).textValue();
+            UnitExercises source = loaded.get(paths.get(i));
+            if (source == null || sources.putIfAbsent(name, source) != null) {
+                throw new IOException("Missing or repeated unit material " + name);
+            }
+        }
+        for (JsonNode entry : entries) {
+            String name = entry.path("material").textValue();
+            JsonNode ids = entry.path("goalIds");
+            if (!entry.isObject() || entry.size() != 2 || name == null || name.isBlank()
+                    || !ids.isArray() || ids.isEmpty()) {
+                throw new IOException("Invalid shared unit exercise selection");
+            }
+            UnitExercises source = sources.remove(name);
+            if (source == null || source.landscape().isBlank()) {
+                throw new IOException("Unknown or repeated unit exercise source " + name);
+            }
+            for (JsonNode id : ids) {
+                String goal = id.textValue();
+                Exercise exercise = goal == null ? null : source.exercises().get(goal);
+                if (exercise == null || exercise.requiredForRegularLearning()) {
+                    throw new IOException("Expected an optional exercise for " + id + " in " + name);
+                }
+                GoalKey key = new GoalKey(source.landscape(), goal);
+                if (shared.putIfAbsent(key, exercise) != null) {
+                    throw new IOException("Duplicate goal exercise for " + key);
+                }
+            }
+        }
     }
 
     /** Optional practice follows the active goal. It never adds a target or grants credit. */

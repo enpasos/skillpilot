@@ -15,14 +15,23 @@ and existing quality checks still apply.
   source once per building block and applicable course scope. This refines
   the witness rule of 26 November. Keep goal traceability. A method
   explicitly excluded in that course cannot decide whether a learner passes.
+- Read the performance a course calls for, including prior years, equivalent
+  terms and later applications. Keep explicit requirements, teaching choices
+  and inferred preparation distinct. For example, every upper secondary
+  Physics course needs the distinction between instantaneous and average
+  velocity. Teach it by first use and apply it again in the upper course.
+  A particular tangent construction or a separate exam needs its own reason.
 - One block teaches one idea. Greater depth asks the same question more
   rigorously. Greater breadth adds a question. Give each addition its own
   assessment and cards. The core works without them. The idea of testing a
   hypothesis belongs to the core. A full test is an addition, compulsory
   wherever the course requires it.
 
-Finish sprint 7, then follow A (change and accumulation, consolidating
-`S1.06` first), B (reasoning from chance), then one arc at a time.
+Sprint 7 met its goals on 15 December 2026. Follow A (change and accumulation,
+consolidating `S1.06` first), B (reasoning from chance), then one arc at a time.
+For this work the Product Owner has authorised agents to derive and start the
+next sprint as soon as the current goals are evidenced on `main`. Record the
+date in the schedule. Verify the fresh main CI separately for delivery.
 The Product Owner approved path A and its three exams on 15 December 2026.
 He also granted standing approval for recommended paths until further
 notice. Before building each path, present its one-page story with two
