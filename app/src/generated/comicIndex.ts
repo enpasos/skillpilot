@@ -141,6 +141,118 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u1/u1-07-singular-cases.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eintrag für Eintrag: Wann passt A · B?",
+        "path": "/comics/linear-algebra/u2/product-entry",
+        "pdfPath": "/comics/linear-algebra/u2/u2-01-product-entry.de.oer.pdf"
+      },
+      "en": {
+        "title": "Entry by Entry: When Does A · B Fit?",
+        "path": "/comics/linear-algebra/u2/product-entry/en",
+        "pdfPath": "/comics/linear-algebra/u2/u2-01-product-entry.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ganze Spalten und Zeilen: Wer gewichtet wen?",
+        "path": "/comics/linear-algebra/u2/columns-and-rows",
+        "pdfPath": "/comics/linear-algebra/u2/u2-02-columns-and-rows.de.oer.pdf"
+      },
+      "en": {
+        "title": "Whole Columns and Rows: Who Weights Whom?",
+        "path": "/comics/linear-algebra/u2/columns-and-rows/en",
+        "pdfPath": "/comics/linear-algebra/u2/u2-02-columns-and-rows.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Spalte mal Zeile: Matrizen aus Schichten bauen",
+        "path": "/comics/linear-algebra/u2/columns-times-rows",
+        "pdfPath": "/comics/linear-algebra/u2/u2-03-columns-times-rows.de.oer.pdf"
+      },
+      "en": {
+        "title": "Columns Times Rows: Building a Product in Layers",
+        "path": "/comics/linear-algebra/u2/columns-times-rows/en",
+        "pdfPath": "/comics/linear-algebra/u2/u2-03-columns-times-rows.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Blockmultiplikation: Große Matrizen schlau teilen",
+        "path": "/comics/linear-algebra/u2/block-multiplication",
+        "pdfPath": "/comics/linear-algebra/u2/u2-04-block-multiplication.de.oer.pdf"
+      },
+      "en": {
+        "title": "Block Multiplication: Smart Cuts for Big Matrices",
+        "path": "/comics/linear-algebra/u2/block-multiplication/en",
+        "pdfPath": "/comics/linear-algebra/u2/u2-04-block-multiplication.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Rechengesetze: Klammern frei, Reihenfolge fest!",
+        "path": "/comics/linear-algebra/u2/order-rules",
+        "pdfPath": "/comics/linear-algebra/u2/u2-05-order-rules.de.oer.pdf"
+      },
+      "en": {
+        "title": "Matrix Laws: Parentheses Move, Order Stays!",
+        "path": "/comics/linear-algebra/u2/order-rules/en",
+        "pdfPath": "/comics/linear-algebra/u2/u2-05-order-rules.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Invertierbar oder nicht? Pivots und die Null-Falle",
+        "path": "/comics/linear-algebra/u2/invertibility",
+        "pdfPath": "/comics/linear-algebra/u2/u2-06-invertibility.de.oer.pdf"
+      },
+      "en": {
+        "title": "Invertible or Not? Pivots and the Zero Trap",
+        "path": "/comics/linear-algebra/u2/invertibility/en",
+        "pdfPath": "/comics/linear-algebra/u2/u2-06-invertibility.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gauß-Jordan: Von [A | I] direkt zu [I | A⁻¹]",
+        "path": "/comics/linear-algebra/u2/gauss-jordan",
+        "pdfPath": "/comics/linear-algebra/u2/u2-07-gauss-jordan.de.oer.pdf"
+      },
+      "en": {
+        "title": "Gauss–Jordan: Turning [A | I] into [I | A⁻¹]",
+        "path": "/comics/linear-algebra/u2/gauss-jordan/en",
+        "pdfPath": "/comics/linear-algebra/u2/u2-07-gauss-jordan.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -153,6 +265,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u1",
       "en": "/comics/linear-algebra/u1/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 7,
+    "paths": {
+      "de": "/comics/linear-algebra/u2",
+      "en": "/comics/linear-algebra/u2/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
