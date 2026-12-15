@@ -124,6 +124,48 @@ class WeeklySprints(unittest.TestCase):
         self.assertEqual([len(s["deliveries"]) for s in [active, *report["review"][:2]]], [1, 1, 1])
         self.assertIn("Rückblick 13. Dezember 2026 · 1 von 1 Ziel erreicht", sunday_report(report))
 
+    def test_estimate_starts_at_actual_handoff_and_missing_work_stays_visible(self):
+        weekly = dict(SPRINT, start="2027-01-11", end="2027-01-17", goals=[dict(GOAL, target=5)])
+        opening = dict(KICKOFF, end="2026-12-13", goals=[dict(GOAL, target=2)])
+        rolling = dict(confirmed="2026-12-15", estimateDays=2, goals=[dict(GOAL, target=8)],
+                       contribution="Eine Fahrt messen.")
+        successor = dict(rolling, goals=[GOAL])
+        config = {"sprints": [opening, weekly, rolling, successor]}
+        log = [state(at(13, 9), 2), state(at(15, 3), 5), state(at(17, 8), 7), state(at(17, 10), 8)]
+        data = sprints(config, log, at(15, 7))
+        active = data["current"]
+        self.assertEqual((active["start"], active["end"], active["days"]), ("2026-12-15", "2026-12-16", 2))
+        self.assertTrue(active["estimated"])
+        self.assertFalse(active["overdue"])
+        self.assertIn("Rückblick 13. bis 15. Dezember 2026 · 1 von 1 Ziel erreicht", sunday_report(data))
+        self.assertIn("Bestätigter Sprint · seit 15.12.2026 · Abschluss geschätzt 16.12.2026", sunday_report(data))
+        late = sprints(config, log, at(17, 9))["current"]
+        self.assertTrue(late["overdue"])
+        self.assertFalse(late["closed"])
+        self.assertEqual((late["end"], late["goals"][0]["current"]), ("2026-12-16", 7))
+        after = sprints(config, log, at(17, 11))
+        self.assertEqual(after["review"][0]["end"], "2026-12-17")
+        self.assertNotIn("estimated", after["review"][0])
+        self.assertEqual((after["current"]["start"], after["current"]["end"]), ("2026-12-17", "2026-12-18"))
+        self.assertEqual(after["current"]["goals"][0]["start"], 8)
+
+    def test_final_result_is_frozen_until_a_successor_is_confirmed(self):
+        spec = dict(confirmed="2026-12-15", estimateDays=2, goals=[GOAL], contribution="Kurzer Weg.")
+        history = [state(at(15), 4), state(at(16), 10), state(at(17), 8)]
+        done = report(history, at(18), spec)["current"]
+        self.assertTrue(done["closed"])
+        self.assertEqual((done["end"], done["reached"]), ("2026-12-16", 1))
+        self.assertNotIn("overdue", done)
+        self.assertEqual(done["goals"][0]["current"], 10)
+
+    def test_estimate_is_separate_from_a_fixed_week(self):
+        estimate = dict(confirmed="2026-12-20", estimateDays=2, goals=[GOAL], contribution="Kurzer Weg.")
+        self.assertEqual(report([], at(20), estimate)["current"]["end"], "2026-12-21")
+        for bad in (dict(estimateDays=0), dict(estimateDays=True), dict(estimateDays=1.5),
+                    dict(start="2026-12-15"), dict(end="2027-01-24"), dict(confirmed=None)):
+            with self.assertRaises(ValueError):
+                report([], at(20), dict(estimate, **bad))
+
     def test_completed_start_and_withdrawal_need_no_new_commit(self):
         second = dict(SPRINT, start="2026-12-21", end="2026-12-27", confirmed="2026-12-14")
         log = [state(at(13), 10)]

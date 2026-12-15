@@ -496,7 +496,14 @@ def motion_tasks():
 UPPER_MOTION = "physics-motion-and-acceleration"
 UPPER_SPEED = "physics-motion-speed"
 ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856"
-UPPER_PRACTICE = {"DE-BB": "physics-bb-unit-q-practice", "DE-ST": "physics-st-unit-e10-practice"}
+# Section receiving the measurement, then the original successor of
+# acceleration. An absent successor denotes a separate speed assessment.
+UPPER_PRACTICE = {
+    "DE-BB": ("physics-bb-unit-q-practice", "d03f1cb6-c224-53db-ad91-76cc7827978d"),
+    "DE-ST": ("physics-st-unit-e10-practice", None),
+    **{"DE-" + land.upper(): (f"physics-{land}-unit-e-practice", "262f807a-30d0-503e-986f-856cbd048e8e")
+       for land in ("hb", "ni", "nw")},
+}
 SPECTRUM_FOUNDATIONS = "physics-acquisition-ea2d5085-4ec1-5e33-87e0-15edcad635bf"
 
 
@@ -505,14 +512,14 @@ def upper_motion(view):
 
 
 def upper_practice(view):
-    key = UPPER_PRACTICE[view["scope"]["jurisdiction"]]
+    key, _ = UPPER_PRACTICE[view["scope"]["jurisdiction"]]
     parent, = (n for n in walk(view["rootNodes"]) if n.get("id") == key)
     return parent["children"]
 
 
 def place_upper_motion(view):
     state = view["scope"]["jurisdiction"]
-    preparation = state == "DE-BB"
+    preparation = UPPER_PRACTICE[state][1] is not None
     parent, = (n for n in walk(view["rootNodes"])
                if any(c.get("goalId") == MOTION_CORE[0] for c in n.get("children", [])))
     children = parent["children"]
@@ -565,6 +572,7 @@ def undo_upper_motion(view):
     children = parent["children"]
     start = next(i for i, c in enumerate(children) if c.get("id") == UPPER_MOTION)
     cart, speed = children[start]["children"]
+    _, successor = UPPER_PRACTICE[view["scope"]["jurisdiction"]]
     tasks = motion_tasks()
     if (cart["id"] != MOTION_SECTION or speed["id"] != UPPER_SPEED
             or children[start].get("childOrder") != {"after": [{"unit": UPPER_SPEED, "after": MOTION_SECTION}]}
@@ -572,14 +580,13 @@ def undo_upper_motion(view):
                 MOTION_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT, MOTION_CORE[1], tasks[MOTION_CORE[1]],
                 MOTION_CORE[2], tasks[MOTION_CORE[2]]]
             or [n.get("goalId") for n in speed["children"]] != [
-                MOTION_TANGENT, ACCELERATION if view["scope"]["jurisdiction"] == "DE-BB" else tasks[MOTION_TANGENT]]):
+                MOTION_TANGENT, ACCELERATION if successor else tasks[MOTION_TANGENT]]):
         raise ValueError("Unexpected upper motion section in " + view["viewId"])
     _, measurement, task, uniform, _, displacement, _ = cart["children"]
     tangent, follow = speed["children"]
     children[start:start + 1] = [measurement, uniform, tangent, displacement]
-    if view["scope"]["jurisdiction"] == "DE-BB":
-        # Before the local grouping, acceleration immediately preceded oscillations.
-        at, = (i for i, n in enumerate(children) if n.get("goalId") == "d03f1cb6-c224-53db-ad91-76cc7827978d")
+    if successor:
+        at, = (i for i, n in enumerate(children) if n.get("goalId") == successor)
         children.insert(at, follow)
     else:
         parent["label"] = "Grundlagen: Spektrallinien deuten"

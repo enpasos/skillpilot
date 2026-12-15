@@ -950,13 +950,17 @@ class CourseTaskScopeIntegrationTest {
         String tangentCard = "physics_e1_secant_tangent";
         String deck = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
         Instant time = Instant.parse("2026-12-01T10:00:00Z");
-        for (String land : List.of("DE-BB", "DE-ST")) {
-            boolean preparation = land.equals("DE-BB");
+        for (String land : List.of("DE-BB", "DE-ST", "DE-HB", "DE-NI", "DE-NW")) {
+            boolean preparation = !land.equals("DE-ST");
             String id = courseChangingLearner(PHYSICS, land, "SekII", "LK");
-            String view = preparation ? "de-bb-gym-sekii-physics-lk" : "de-st-gym-sekii-physics-lk";
+            String code = land.substring(3).toLowerCase(java.util.Locale.ROOT);
+            String view = "de-" + code + "-gym-sekii-physics-lk";
             String base = "composition:" + view + ":structure:";
-            String previous = base + (preparation ? "physics-bb-unit-q-practice"
-                    : "physics-acquisition-262f807a-30d0-503e-986f-856cbd048e8e");
+            String previous = base + switch (land) {
+                case "DE-ST" -> "physics-acquisition-262f807a-30d0-503e-986f-856cbd048e8e";
+                case "DE-BB" -> "physics-bb-unit-q-practice";
+                default -> "physics-" + code + "-unit-e-practice";
+            };
             List<String> moved = preparation ? List.of(measurement) : List.of(uniform, displacement, instant);
             List<String> section = learnerService.resolveLearningPlanGoalIds(id, PHYSICS, List.of(previous));
             assertThat(section).isNotEmpty().doesNotContainAnyElementsOf(moved);

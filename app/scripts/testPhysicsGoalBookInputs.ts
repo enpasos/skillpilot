@@ -4879,7 +4879,7 @@ for path in sorted(DIRECTORY.glob('*.view.json')):
         motion.add(path.name)
     if current != prior:
         changed[name] = prior.decode('utf-8')
-assert upper == {f'de-{state}-sekii-{level}.view.json' for state in ('bb', 'st') for level in ('gk', 'lk')}
+assert upper == {f'de-{state}-sekii-{level}.view.json' for state in ('bb', 'st', 'hb', 'ni', 'nw') for level in ('gk', 'lk')}
 assert upper <= motion and upper.isdisjoint(st | early)
 assert st == {'de-st-seki.view.json', 'de-st-gk.view.json', 'de-st-lk.view.json'}
 assert st <= motion and st.isdisjoint(early)

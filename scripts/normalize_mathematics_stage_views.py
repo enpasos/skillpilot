@@ -3160,7 +3160,8 @@ class Normalizer:
     def place_motion_math(self, view):
         """Use the existing goals at first use, keeping the later source labels and their section IDs."""
         state, stage = view['scope'].get('jurisdiction'), view['scope']['stage']
-        upper = stage == 'SekII' and state in ('DE-BB', 'DE-ST')
+        learning_year = {'DE-BB': 'j7', 'DE-ST': 'j5-6', 'DE-HB': 'j7', 'DE-NI': 'j7', 'DE-NW': 'j7-8'}
+        upper = stage == 'SekII' and state in learning_year
         if not upper and (state, stage) != ('DE-ST', 'CrossStage'):
             return
         roots = view['rootNodes']
@@ -3197,7 +3198,7 @@ class Normalizer:
         if upper:
             # Preserve the Sek II target and match the actual learning year of
             # the full course. A Physics-only placement cannot move a Maths target.
-            year = 'j7' if state == 'DE-BB' else 'j5-6'
+            year = learning_year[state]
             topic = 'math-acquisition-seki-' + year + '-required-foundations-content-8e68f24a-8b0e-4ce6-9567-a49e706f83be'
             move(axes, sections[topic], 0)
             if state == 'DE-ST':

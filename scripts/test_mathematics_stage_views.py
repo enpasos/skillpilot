@@ -121,7 +121,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     yield node['id']
                     yield from sections(node['children'])
 
-        for state, year, former in [('bb', 'J7', 'Q1'), ('st', 'J5_6', 'J11_12')]:
+        for state, year, former in [
+                ('bb', 'J7', 'Q1'), ('st', 'J5_6', 'J11_12'),
+                ('hb', 'J7', 'Q'), ('ni', 'J7', 'Q'), ('nw', 'J7_8', 'Q')]:
             for profile in ('gk', 'lk'):
                 with self.subTest(state=state, profile=profile):
                     upper = read(VIEW_DIR / f'de-{state}-sekii-{profile}.view.json')
