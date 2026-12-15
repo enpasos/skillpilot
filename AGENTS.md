@@ -6319,6 +6319,10 @@ When an LLM/agent works on this repo, it should:
   * `nginx -t` proves syntax only: an empty file passes. After installing and before the reload, `nginx -T` must show the host and the changed line, chained with `&&`, so that a wrong file is never loaded. The step prints one word for its outcome and names the command that puts the kept copy back.
   * The agent checks the result itself from outside (status, certificate, headers) and does not rely on the pasted output. In an incident the kept copy goes back first; the cause is looked for afterwards. The commands are in `docs/deploy/claude-connector-v1-release.md`, section 4.
 
+* **Spare the local machine** (Product Owner, 15 December 2026):
+  * Several agent sessions share one development machine, and it already runs close to its limit. On 4 December 2026 it overheated and switched itself off while several sessions loaded all cores.
+  * Do not run heavy local jobs side by side, and do not spread them over subagents: `run_ci.sh`, Gradle test suites, browser batches and validations of the whole catalog. Look at the load first (`uptime`). When it is already high, push and let the CI of the pull request do the run, and say so.
+
 * **Use the two CI tiers** (Product Owner decision of 11 November 2026):
   * Remote CI is the final quality control, not a step after every intermediate change.
     A draft pull request receives only the quick tier. Marking it ready for review starts
