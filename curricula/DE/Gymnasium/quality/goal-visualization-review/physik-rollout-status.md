@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-14T00:01:25.286Z
+Generated: 2026-12-15T09:44:34.236Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 899 |
-| Atomare Ziele im Visualisierungs-Scope | 498 |
-| Ziele mit primaerem Visualisierungslink | 498 |
+| Alle Ziele in der Landschaft | 907 |
+| Atomare Ziele im Visualisierungs-Scope | 500 |
+| Ziele mit primaerem Visualisierungslink | 500 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 498 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 500 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,7 +30,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 31 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 33 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -38,7 +38,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Status | Count |
 | --- | --- |
 | `accepted` | 102 |
-| `pilot` | 396 |
+| `pilot` | 398 |
 
 ## Ledger Decisions
 
@@ -158,18 +158,18 @@ Keine Eintraege.
 | `16b94a12-ecc5-5b5c-85b6-87b4290bebf8` | Halbwertszeit radioaktiver Stoffe deuten | `pilot` | `deferred_provider_limitation` |
 | `25d91cc0-d84c-5522-86b5-fdff73264f08` | Ionisierende Strahlung mit geeigneten Detektoren nachweisen | `pilot` | `deferred_provider_limitation` |
 | `13b338eb-f761-5817-9058-11043b9cb253` | Messwertänderungen pro Zeitintervall bestimmen | `accepted` | - |
+| `fb45c7a0-61e2-553b-aeac-5c815b1870b7` | Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen | `pilot` | - |
 | `f74c691b-0b76-54e0-8fd6-a22211994e0a` | Nuklidschreibweise deuten und Isotope unterscheiden | `pilot` | `deferred_provider_limitation` |
 | `71b51afd-c71b-506f-8128-d6de36b509d1` | Optische Risiken und Lasersicherheit beurteilen | `pilot` | `deferred_provider_limitation` |
+| `ec183d9d-9d14-534c-a106-b788f3c8844a` | Ort oder Ankunftszeit vorhersagen und die Abweichung beurteilen | `pilot` | - |
 | `b77a7e93-22f9-5722-a4cc-f18a149ab030` | Pfeile für gerichtete Größen lesen und zeichnen | `pilot` | - |
 | `9678afc1-44ca-54fb-b280-29336d45a928` | Richtungshören mit spektralen und binauralen Hinweisen untersuchen | `pilot` | `deferred_provider_limitation` |
 | `db47ac91-7bb0-5ba3-b39d-e2d6fc98396e` | Ruhepotenzial an einer selektiv permeablen Membran modellieren | `pilot` | `deferred_provider_limitation` |
 | `8fbae050-c5c9-52b6-9983-2c366e9c8ade` | Saltatorische Signalleitung aus aktiver Regeneration und Membraneigenschaften erklären | `pilot` | `deferred_provider_limitation` |
 | `0dd1e39c-8557-5a4e-b467-caae964fff67` | Solarmodule in Schaltungen experimentell untersuchen | `pilot` | `deferred_provider_limitation` |
 | `69280706-5af6-5788-85b7-93287c2ffe74` | Stern-Endstadien aus Anfangsmasse und Massenverlust prognostizieren | `accepted` | - |
-| `77ab31a9-8961-511c-8637-06e98023d869` | Transistorschaltung selbst aufbauen und untersuchen | `accepted` | - |
-| `d8b2b349-b83a-5225-a180-1afe205750cd` | Transistorstromverstärkung selbst experimentell untersuchen | `accepted` | - |
 
-Weitere 1 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 3 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
