@@ -165,6 +165,32 @@ const onlyB = filterLearnerUnitMapToSubjects(mergedMap, new Set([subjectB]))
 assert.deepEqual(rootChildren(onlyB), [stage, 'Y2'])
 assert.deepEqual(children(onlyB, stage), ['x2'])
 
+// A shared stage can reference a deck from another stage. Keep all topical actions
+// and the full deck, and keep the overview shortcut if any card needs it.
+for (const language of ['de', 'en'] as const) for (const [overview, home] of [['sek1', 'sek2'], ['sek2', 'sek1']]) {
+  const input = tree([
+    goal('one', ['overview', 'home']), goal('overview', ['topic', 'other', 'direct']),
+    goal('topic', ['subtopic']), goal('subtopic', ['mass']), goal('mass'),
+    goal('other', ['force']), goal('force'), goal('direct'),
+    goal('home', ['deck']), { ...goal('deck'), nodeKind: 'memory', extendedData: { vocabularySource: '/data/cards.json' } },
+    goal('two', ['shared'], [], subjectB), goal('shared', ['extra'], [], subjectB), goal('extra', [], [], subjectB),
+  ], ['one', 'two'])
+  const map = project({ ...input, units: unitsOf({
+    overview, shared: overview, topic: 'topic', subtopic: 'subtopic', other: 'other', home,
+  }) })
+  for (const fixture of [map, filterLearnerUnitMapToSubjects(map, new Set([subjectA]))]) {
+    const actions = (...ids: string[]) => buildUnitFlashcardActions('deck', fixture, input.goalIndexAll,
+      input.visibleGoalIds, ids.map(id => ({ originGoalIds: [id] })), language)
+    const topics = actions('mass', 'force')
+    assert(!topics.has(fixture.unitEntryIds[overview]))
+    assert.deepEqual(topics.get('topic')?.goalIds, ['mass'])
+    assert.deepEqual(topics.get('subtopic')?.goalIds, ['mass'])
+    assert.deepEqual(topics.get('other')?.goalIds, ['force'])
+    assert.equal(topics.get('home')?.title, language === 'de' ? 'Gesamten Lernkartenstapel üben' : 'Practice the full deck')
+    assert(actions('mass', 'force', 'direct').get(fixture.unitEntryIds[overview])?.goalIds?.includes('direct'))
+  }
+}
+
 // Declared sibling calendars survive a subject filter through hidden units.
 // Derived/backward demand and another board never supply calendar bridges.
 {

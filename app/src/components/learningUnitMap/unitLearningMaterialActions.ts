@@ -1,3 +1,4 @@
+import { PROVISIONAL_STAGE_PLAN_UNITS } from '../../utils/learnerNavigation/learnerUnitMapPreview'
 import { UNIT_MAP_DECK_ORIGINS } from '../../utils/learnerNavigation/learnerUnitMapPreviewSubjects'
 import { isUnitMaterialSource } from '../../utils/unitLearningMaterial'
 import type { UiGoal } from '../../goalTypes'
@@ -60,7 +61,8 @@ export function mapDeckGoalIds(fixture: LearningMapFixture, visibleGoalIds: Read
  * Presentation only: goals, prerequisite demand and completion continue to use the original fixture.
  */
 export function buildUnitFlashcardActions(
-  memoryId: string, fixture: LearningMapFixture, goalIndex: ReadonlyMap<string, UiGoal>, visibleGoalIds: ReadonlySet<string>,
+  memoryId: string, fixture: LearningMapFixture & { unitEntryIds?: Readonly<Record<string, string>> },
+  goalIndex: ReadonlyMap<string, UiGoal>, visibleGoalIds: ReadonlySet<string>,
   cards: readonly MemoryCardOriginFields[] | undefined, language: 'de' | 'en',
 ): ReadonlyMap<string, FlashcardPracticeRequest> {
   const memoryGoal = goalIndex.get(memoryId)
@@ -101,6 +103,17 @@ export function buildUnitFlashcardActions(
     for (const child of entry.children ?? []) visit(child)
   }
   visit(fixture.rootId)
+  // A stage overview needs a shortcut only for cards that its visible topics cannot offer.
+  // Check this deck's actual topic actions after subject filtering. The full deck keeps its home.
+  for (const { key } of PROVISIONAL_STAGE_PLAN_UNITS) {
+    const stage = fixture.unitEntryIds?.[key]
+    if (!stage) continue
+    const origins = units.get(stage)?.goalIds
+    if (!origins) continue
+    const covered = new Set((fixture.entries[stage].children ?? []).flatMap(child => units.get(child)?.goalIds ?? []))
+    const remaining = origins.filter(goalId => !covered.has(goalId))
+    if (!selectPracticeCards(cards, filterTags, remaining).length) units.delete(stage)
+  }
   // A deck that lies in the unit of its own goals offers the full deck there (issue #234).
   const ownUnitCards = fixture.entries[deckHome].kind === 'unit' && selectPracticeCards(cards, filterTags, collect(deckHome)).length > 0
   if (!units.size && !ownUnitCards) return units

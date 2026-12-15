@@ -39,7 +39,9 @@ import java.util.function.Predicate;
  *       two sections (a level 1 finding), as the app's rule decides it.</li>
  *   <li>Otherwise its unit is the lowest section that holds every goal it examines. When that unit lies above the
  *       task's section (a task group of the unit), the task stays and closes it; otherwise it moves to the end of that
- *       unit, after its goals and child units. Several moved tasks keep the order in which the tree lists them before
+ *       unit, after its goals and child units. It stays in its original section if the move would put it before
+ *       an explicit learning place of a directly required preparation in the sibling order.
+ *       Several moved tasks keep the order in which the tree lists them before
  *       the rule (depth first in document order, inside one catalog subtree the order of {@code contains}). A unit that a
  *       learning material binds or that a {@code learningUnit} declaration names takes no moved task: its cut and its
  *       opening gate are reviewed, so the rule passes over it to the next common section above (decisions of
@@ -253,7 +255,8 @@ public final class TaskUnitPlacement {
                 continue;
             }
             List<List<String>> chains = new ArrayList<>();
-            for (String required : catalog.directAtomicRequires(task)) {
+            Set<String> requirements = catalog.directAtomicRequires(task);
+            for (String required : requirements) {
                 String place = sectionOf.get(required);
                 if (place != null && examinable(catalog.kind(required))) chains.add(tree.chain(place));
             }
@@ -267,7 +270,10 @@ public final class TaskUnitPlacement {
             Outcome outcome;
             if (unit == null) outcome = Outcome.STAYS_NO_COMMON_UNIT;
             else if (own.contains(unit)) outcome = Outcome.CLOSES_UNIT_ABOVE;
-            else outcome = Outcome.MOVES;
+            else if (section != null && tree.precedesPreparation(unit, requirements, sectionOf)) {
+                placements.add(new Placement(task, section, Outcome.PLACED, null));
+                continue;
+            } else outcome = Outcome.MOVES;
             placements.add(new Placement(task, section, outcome, unit));
         }
         List<Placement> moves = placements.stream().filter(placement -> placement.outcome() == Outcome.MOVES).toList();
@@ -423,6 +429,9 @@ public final class TaskUnitPlacement {
 
         final Map<String, Section> sections = new LinkedHashMap<>();
 
+        final Map<String, List<String>> preparations = new HashMap<>();
+        final Map<String, List<String>> after = new HashMap<>();
+
         static Tree of(List<Map<String, Object>> roots) {
             Tree tree = new Tree();
             tree.walk(roots, null);
@@ -431,11 +440,45 @@ public final class TaskUnitPlacement {
 
         private void walk(List<Map<String, Object>> nodes, String parent) {
             for (Map<String, Object> node : nodes) {
+                if (parent != null && "goalEntry".equals(node.get("kind"))
+                        && "prerequisiteOnly".equals(node.get("projectionRole"))
+                        && Boolean.TRUE.equals(node.get("acquisitionPlacement")) && node.get("goalId") instanceof String goal) {
+                    preparations.computeIfAbsent(goal, ignored -> new ArrayList<>()).add(parent);
+                }
                 if (!"structure".equals(node.get("kind"))) continue;
+                if (node.get("childOrder") instanceof Map<?, ?> order) {
+                    for (var edge : nodes(order.get("after"))) {
+                        if (edge.get("unit") instanceof String unit && edge.get("after") instanceof String earlier) {
+                            after.computeIfAbsent(unit, ignored -> new ArrayList<>()).add(earlier);
+                        }
+                    }
+                }
                 String id = String.valueOf(node.get("id"));
                 sections.putIfAbsent(id, new Section(id, parent, node));
                 walk(nodes(node.get("children")), id);
             }
+        }
+
+        // A preparation can constrain the timing of a task without becoming an examined target.
+        // Follow explicit sibling edges at every ancestor, never the display order of independent units.
+        boolean precedesPreparation(String destination, Set<String> requirements, Map<String, String> targets) {
+            List<String> pending = new ArrayList<>();
+            for (String goal : requirements) {
+                if (targets.containsKey(goal)) continue;
+                for (String section : preparations.getOrDefault(goal, List.of())) pending.addAll(chain(section));
+            }
+            if (pending.isEmpty()) return false;
+            List<String> earlier = chain(destination);
+            Set<String> seen = new HashSet<>();
+            while (!pending.isEmpty()) {
+                String current = pending.removeLast();
+                if (!seen.add(current)) continue;
+                for (String previous : after.getOrDefault(current, List.of())) {
+                    if (earlier.contains(previous)) return true;
+                    pending.add(previous);
+                }
+            }
+            return false;
         }
 
         /** The section and every section above it, nearest first. */
