@@ -23,8 +23,10 @@ and cards. Keep the idea of hypothesis testing in the core and full tests as
 additions, compulsory where required.
 
 After sprint 7 consolidate the variants of `S1.06` in path A, then follow B
-and the remaining arcs. Before building any path get the Product Owner's
-approval of its one-page story and two or three real published Abitur problems.
+and the remaining arcs. Before building each path present its one-page
+story with two or three real published Abitur problems. The Product Owner
+approved path A and its examples on 15 December 2026. Until further notice,
+recommended paths have standing approval. Keep separate deletion approval.
 Follow the independent review, automated checks of every offering, chat and
 adult trial rules in [AGENTS.md](AGENTS.md). Keep [unit findings](docs/dev/merkliste.md)
 with their blocks.

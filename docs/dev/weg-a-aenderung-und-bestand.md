@@ -1,6 +1,6 @@
 # Weg A · Wie viel hat sich verändert?
 
-**Zur Entscheidung vor dem Bau** · Mathematik und Physik am Gymnasium · 15. Dezember 2026
+**Geschichte und drei Vergleichsaufgaben freigegeben** · Mathematik und Physik am Gymnasium · 15. Dezember 2026
 
 Ein Wagen fährt los, bremst und kehrt um. Am Ende steht er wieder am Start. Hat er sich also gar nicht bewegt? Wer nur Anfang und Ende vergleicht, übersieht die ganze Fahrt.
 
@@ -24,4 +24,4 @@ Ein Wagen fährt los, bremst und kehrt um. Am Ende steht er wieder am Start. Hat
 
 Beide Mathematikaufgaben stammen aus Teil B auf erhöhtem Niveau, einmal mit wissenschaftlichem Taschenrechner und einmal zusätzlich mit modularem Mathematiksystem. Die Physikaufgabe stammt aus dem G8 ohne diese Niveauteilung. Die Deckblätter regeln die Auswahl durch den Fachausschuss und die Gesamtzeit (300 bzw. 180 Minuten). Die Bewertungseinheiten (BE) gelten je Ausschnitt. Die Aufgaben sind getrennte Vergleichsfälle.
 
-**Entscheidung** · Trägt diese Geschichte bis zu diesen drei Aufgaben? Nach Zustimmung führen wir zuerst die bisherigen Fassungen von `S1.06` zusammen. Die neue [Bogenaufgabe](kern-vertiefung-erweiterung.md) soll zeigen, ob Lernende den Zusammenhang in einer unbekannten Situation selbst erkennen.
+**Nächster Schritt** · Wir führen zuerst die bisherigen Fassungen von `S1.06` zusammen. Die neue [Bogenaufgabe](kern-vertiefung-erweiterung.md) soll zeigen, ob Lernende den Zusammenhang in einer unbekannten Situation selbst erkennen.

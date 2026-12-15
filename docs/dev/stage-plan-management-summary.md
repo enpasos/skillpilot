@@ -10,7 +10,7 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 **Wo hakt es?** [Die beiden Aufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261215-measurement-uncertainty-v1/assessment.md) verlangen ein begründetes Urteil. Ob die Toleranz vor der Messung feststand, lässt sich an einer fertigen Textantwort nur bedingt erkennen.
 
-**Was bleibt offen?** Der [Änderungsvorschlag](https://github.com/enpasos/skillpilot/pulls?q=is%3Apr+head%3Afeat/messunsicherheit-bei-der-wagenfahrt) bringt `S1.06` lokal von 7 auf 16 der 115 Angebote. Die 18 neuen simulierten Chatdurchläufe starten mit Vorwissen. Die Erprobung mit einer erwachsenen Person steht aus. [Weg A](weg-a-aenderung-und-bestand.md) soll die Länderfassungen zusammenführen und bis zur Entladung eines Kondensators reichen.
+**Was bleibt offen?** Der [PR #522](https://github.com/enpasos/skillpilot/pull/522) bringt `S1.06` lokal von 7 auf 16 der 115 Angebote. Die 18 neuen simulierten Chatdurchläufe starten mit Vorwissen. Die Erprobung mit einer erwachsenen Person steht aus. Für [Weg A](weg-a-aenderung-und-bestand.md) sind Geschichte und drei Originalaufgaben freigegeben. Als Nächstes führen wir die Länderfassungen zusammen.
 
 ## 15. Dezember 2026, 05:00 MEZ – Was lässt sich aus einer Messung schließen?
 

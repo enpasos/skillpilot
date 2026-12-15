@@ -66,7 +66,7 @@ Die Selbstständigkeit wächst in drei Stufen.
 2. **Am Ende jedes Bogens.** Eine **Bogenaufgabe** verbindet mehrere Ideen. Den Ansatz findet man selbst, kein Hinweis verrät ihn.
 3. **Am Ende des Kurses.** Vollständige Abiturprüfungen, mit den Hilfsmitteln, der Zeit und der Auswahl des Landes.
 
-**Wir entwerfen vom Ende her.** Vor dem Bau jedes Weges bekommt der Product Owner seine Geschichte auf einer Seite und zwei oder drei tatsächlich gestellte, veröffentlichte Abituraufgaben. Erst nach seinem Ja entwerfen wir die neue Bogenaufgabe und bauen die Bausteine. Bis dahin klären wir Quellen, Vorwissen und vorhandenes Material. Es gilt das [höchste belegte vergleichbare Niveau](canonical-math-physics-learning-flow-dossier-2026-12-11.md#abiturniveau) unter den jeweiligen Bedingungen. Wir vergleichen die Anforderungsniveaus getrennt.
+**Wir entwerfen vom Ende her.** Vor dem Bau jedes Weges bekommt der Product Owner seine Geschichte auf einer Seite und zwei oder drei tatsächlich gestellte, veröffentlichte Abituraufgaben. Der Product Owner hat Weg A mit den drei Aufgaben am 15. Dezember 2026 freigegeben. Bis auf Weiteres gilt seine Freigabe auch für künftige Empfehlungen. Nach der Vorlage entwerfen wir die neue Bogenaufgabe und bauen die Bausteine ohne erneute Rückfrage. Es gilt das [höchste belegte vergleichbare Niveau](canonical-math-physics-learning-flow-dossier-2026-12-11.md#abiturniveau) unter den jeweiligen Bedingungen. Wir vergleichen die Anforderungsniveaus getrennt.
 
 **Ein Bogen ist erst fertig, wenn man nach den Bausteinen auch die Bogenaufgabe allein lösen kann.** Gelingt das nicht, fehlt etwas im Weg, auch wenn jeder Baustein für sich bestanden ist.
 
@@ -130,7 +130,7 @@ An Weg B zeigt sich, ob derselbe Stoff in Kursen mit und ohne Test stimmig bleib
 
 ### Wie wir einen Weg prüfen
 
-1. **Der Product Owner** liest die Geschichte des Weges auf einer Seite.
+1. **Der Product Owner** erhält die Geschichte des Weges auf einer Seite mit den Vergleichsaufgaben zur Prüfung. Die pauschale Freigabe gilt bis auf Widerruf.
 2. **Ein unabhängiger Prüfer** geht ihn von vorn bis hinten wie ein Lernender und löst die Bogenaufgabe nur mit dem, was der Weg vermittelt hat.
 3. **Eine erwachsene Person** lernt ihn mit dem Coach und löst danach eine unbekannte Aufgabe allein.
 

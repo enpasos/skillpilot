@@ -8,7 +8,7 @@
 
 **Ziel.** Lernende können unbekannte Probleme selbst lösen und begründen, am Ende vollständige Abiturprüfungen. Wir bauen beide Fächer so auf, dass jede neue Idee eine offene Frage beantwortet. Das gilt für alle 16 Länder und den Fachkurs ohne Landeswahl, auch beim Lernen allein im Coach-Chat.
 
-**Vorgehen ab 15. Dezember 2026.** [Mathematik und Physik als stimmiges Ganzes, Fassung 3](kern-vertiefung-erweiterung.md) hat für die Reihenfolge Vorrang. Nach Sprint 7 folgen [Weg A](weg-a-aenderung-und-bestand.md) ab `S1.06`, Weg B und dann Bogen für Bogen. Vor dem Bau gibt der Product Owner die Geschichte des jeweiligen Weges und zwei bis drei echte Abituraufgaben frei. Die Phasen, Fälle und Anhänge dieses Dossiers liefern die fachlichen und technischen Prüfungen dazu.
+**Vorgehen ab 15. Dezember 2026.** [Mathematik und Physik als stimmiges Ganzes, Fassung 3](kern-vertiefung-erweiterung.md) hat für die Reihenfolge Vorrang. Nach Sprint 7 folgen [Weg A](weg-a-aenderung-und-bestand.md) ab `S1.06`, Weg B und dann Bogen für Bogen. Vor dem Bau legen wir dem Product Owner die Geschichte und zwei bis drei echte Abituraufgaben vor. Seine Freigabe für Weg A gilt bis auf Weiteres auch für die künftigen Empfehlungen. Die Phasen, Fälle und Anhänge dieses Dossiers liefern die fachlichen und technischen Prüfungen dazu.
 
 **Welches Niveau streben wir an?** Wer zum Studium das Bundesland wechselt, soll auf gemeinsamem Vorwissen aufbauen können. Für dieselbe Fähigkeit orientieren wir uns in allen Ländern an der [höchsten vergleichbaren Anforderung aus echten Abiturprüfungen](#abiturniveau), getrennt nach grundlegendem und erhöhtem Niveau. Eine komplette SkillPilot-Abiturprüfung bildet Niveau und Charakter des jeweiligen Landesabiturs ab.
 

@@ -23,9 +23,12 @@ and existing quality checks still apply.
 
 Finish sprint 7, then follow A (change and accumulation, consolidating
 `S1.06` first), B (reasoning from chance), then one arc at a time.
-Before building each path, obtain the Product Owner's approval of its
-one-page story and two or three published Abitur problems actually set.
-Prepare meanwhile. Design a new unguided problem combining ideas. An
+The Product Owner approved path A and its three exams on 15 December 2026.
+He also granted standing approval for recommended paths until further
+notice. Before building each path, present its one-page story with two
+or three published Abitur problems actually set. Record the recommendation
+and proceed under this approval. This leaves deletion approval separate.
+Design a new unguided problem combining ideas. An
 independent reviewer follows the path and solves it using only what was
 taught. Check indispensable performances, fair alternatives and small errors.
 Verify the whole path in coach chat with AutoPilot both on and off.
