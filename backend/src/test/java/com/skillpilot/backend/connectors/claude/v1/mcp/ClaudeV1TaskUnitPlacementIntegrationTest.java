@@ -384,15 +384,16 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     static Stream<Arguments> emptiedBlocks() {
         return Stream.of(
                 Arguments.of("GK", HE_PHYSICS_VIEW, EMPTIED_Q2, 1),
-                // "Weitere Übungen und Anwendungen" (Q1, Leistungskurs): its 27 tasks move into the Q1 topics; the
-                // section keeps the preparation b954088f, which is no goal of its own.
-                Arguments.of("LK", "de-he-gym-sekii-physics-lk", "physics-he-practice-physics-q1", 27));
+                // Q1 LK keeps the field-vector task near the angle preparation. The other 26 move.
+                Arguments.of("LK", "de-he-gym-sekii-physics-lk", PRACTICE_Q1, 27),
+                Arguments.of("LK", "de-he-gym-sekii-physics-lk", EMPTIED_Q2, 1),
+                Arguments.of("GK", HE_PHYSICS_VIEW, PRACTICE_Q1, 15));
     }
 
     /**
      * Finding 2 (decision R1): a plan block that names an emptied section keeps its captured task through the existing
      * rule for goals a regrouping moved, alike in the plan's detail, in the check the continuation and the handoff read
-     * on the stored blocks, and after a backup restore. Also for an emptied section that keeps a preparation.
+     * on the stored blocks, and after a backup restore. Also for an LK section that retains one task.
      */
     @ParameterizedTest(name = "{1} {2}")
     @MethodSource("emptiedBlocks")
@@ -426,7 +427,11 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         assertThat(atomic(restored)).isEqualTo(atomic(captured));
         assertThat(planRepository.findByLearner_SkillpilotIdOrderByLandscapeIdAsc(learnerId)).singleElement()
                 .satisfies(plan -> assertThat(plan.getCurriculumId()).isEqualTo(ROOT));
-        assertThat(select(emptied)).as("a new complete selection of the emptied section").isEmpty();
+        if (PRACTICE_Q1.equals(node)) {
+            assertCurrentPracticeSelection(course, capturedEmptied, select(emptied));
+        } else {
+            assertThat(select(emptied)).as("a new complete selection of the emptied section").isEmpty();
+        }
     }
 
     /**
@@ -505,10 +510,21 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     // rule for goals a regrouping moved requires (Product Owner, 24 and 25 November 2026), instead of the subject's first
     // goal. On the base 086884aed1 the plan offered the subject's first goal instead and activation dropped the task.
 
-    /** "Weitere Übungen und Anwendungen" (Q1) of both Hessian courses: the rule moves all its tasks into the Q1 units. */
+    /** New Q1 selections are empty in GK. In LK the direction angle must precede the field-vector task. */
     private static final String PRACTICE_Q1 = "physics-he-practice-physics-q1";
     /** "Prüfungsaufgabe: Radialfelder zeichnen und überlagern": a task a block on PRACTICE_Q1 captured, in both courses. */
     private static final String RADIAL_TASK = "908a7f3d-0e2e-56e3-b04e-bff50c899309";
+
+    private static void assertCurrentPracticeSelection(String course, List<String> captured, List<String> current) {
+        if ("LK".equals(course)) {
+            String fieldVectors = "5307fc57-f913-5e44-893d-b9130f656cf5";
+            assertThat(captured).contains(fieldVectors);
+            assertThat(current).containsExactly(fieldVectors);
+        } else {
+            assertThat(course).isEqualTo("GK");
+            assertThat(current).isEmpty();
+        }
+    }
 
     /** A block on PRACTICE_Q1 saved while the section held its tasks (before the rule), read with the rule. */
     private record HistoricBlock(String section, List<String> captured, LocalDate today) { }
@@ -840,9 +856,11 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
             assertThat(block.focusGoalIds()).containsExactly(section);
             assertThat(block.atomicGoalIds()).containsExactlyInAnyOrderElementsOf(captured);
         });
-        // The rule emptied the section: it stays valid with an empty complete selection.
-        assertThat(select(section)).isEmpty();
-        assertThat(learnerService.getLearningPlanFocusAtomicGoalIds(learnerId, PHYSICS, List.of(section))).isNotNull().isEmpty();
+        // A new selection and its focus agree, while the stored block keeps all the original tasks.
+        var current = select(section);
+        assertCurrentPracticeSelection(course, captured, current);
+        assertThat(learnerService.getLearningPlanFocusAtomicGoalIds(learnerId, PHYSICS, List.of(section)))
+                .containsExactlyElementsOf(current);
         assertThat(focusIds()).containsExactly(section);
         return new HistoricBlock(section, read.blocks().getFirst().atomicGoalIds(), today);
     }
