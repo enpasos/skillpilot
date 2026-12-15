@@ -207,7 +207,9 @@ class ComicSiteTest(unittest.TestCase):
             text = pdf_text(pdf)
             self.assertIn("CC BY 4.0", text, name)
             self.assertIn("skillpilot.com", text, name)
+            self.assertIn(comic.get("learner", "Mia"), text, name)
             self.assertNotIn("**", text, f"{name}: raw markup in the sheet")
+            self.assertNotRegex(text, r"\b[ABEPRT]\?[1T\b]", f"{name}: unmapped WinAnsi superscript in the sheet")
 
     def test_the_qr_code_carries_the_address_that_opens_the_answer(self) -> None:
         for comic_set, comic, lang in self.editions():
@@ -247,7 +249,7 @@ class ComicSiteTest(unittest.TestCase):
 
             # What a visitor reads: the idea, the sheet, the comic, the question with its answer, the way on.
             for needle in (edition["title"], edition["summary"], edition["openQuestion"],
-                           edition["openQuestionAnswer"], *edition["panels"]):
+                           edition["openQuestionAnswer"], comic.get("learner", "Mia"), *edition["panels"]):
                 self.assertIn(" ".join(needle.split()), page.text, f"{path}: missing text")
             pdf_path = comic_set.asset_path(comic, lang, "oer.pdf")
             self.assertIn(pdf_path, page.references, f"{path}: no printable sheet")

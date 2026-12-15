@@ -253,6 +253,134 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u2/u2-07-gauss-jordan.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eliminationsmatrizen: Zeilenschritte als Matrixprodukt",
+        "path": "/comics/linear-algebra/u3/elimination-matrices",
+        "pdfPath": "/comics/linear-algebra/u3/u3-01-elimination-matrices.de.oer.pdf"
+      },
+      "en": {
+        "title": "Elimination Matrices: Row Steps as a Matrix Product",
+        "path": "/comics/linear-algebra/u3/elimination-matrices/en",
+        "pdfPath": "/comics/linear-algebra/u3/u3-01-elimination-matrices.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Produkt invertieren: Warum (A · B)⁻¹ = B⁻¹ · A⁻¹ die Plätze tauscht",
+        "path": "/comics/linear-algebra/u3/product-inverse",
+        "pdfPath": "/comics/linear-algebra/u3/u3-02-product-inverse.de.oer.pdf"
+      },
+      "en": {
+        "title": "Inverting a Product: Why (A · B)⁻¹ = B⁻¹ · A⁻¹ Reverses Order",
+        "path": "/comics/linear-algebra/u3/product-inverse/en",
+        "pdfPath": "/comics/linear-algebra/u3/u3-02-product-inverse.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "A = L · U und L · D · U: Multiplikatoren sauber in L speichern",
+        "path": "/comics/linear-algebra/u3/lu-factorization",
+        "pdfPath": "/comics/linear-algebra/u3/u3-03-lu-factorization.de.oer.pdf"
+      },
+      "en": {
+        "title": "A = L · U and L · D · U: Why L Stores Every Multiplier Cleanly",
+        "path": "/comics/linear-algebra/u3/lu-factorization/en",
+        "pdfPath": "/comics/linear-algebra/u3/u3-03-lu-factorization.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Rechenaufwand: Einmal n³/3 für A – danach nur n² pro rechter Seite!",
+        "path": "/comics/linear-algebra/u3/elimination-cost",
+        "pdfPath": "/comics/linear-algebra/u3/u3-04-elimination-cost.de.oer.pdf"
+      },
+      "en": {
+        "title": "Cost of Elimination: Pay n³/3 Once, Then Only n² per Right-Hand Side!",
+        "path": "/comics/linear-algebra/u3/elimination-cost/en",
+        "pdfPath": "/comics/linear-algebra/u3/u3-04-elimination-cost.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Transponierte: Zeilen werden Spalten – und (S · T)ᵀ = Tᵀ · Sᵀ dreht um!",
+        "path": "/comics/linear-algebra/u3/transposes",
+        "pdfPath": "/comics/linear-algebra/u3/u3-05-transposes.de.oer.pdf"
+      },
+      "en": {
+        "title": "Transposes: Rows Become Columns—and (S · T)ᵀ = Tᵀ · Sᵀ Reverses!",
+        "path": "/comics/linear-algebra/u3/transposes/en",
+        "pdfPath": "/comics/linear-algebra/u3/u3-05-transposes.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Permutationsmatrizen: Zeilen ordnen mit P – kostenlos umkehren mit Pᵀ!",
+        "path": "/comics/linear-algebra/u3/permutations",
+        "pdfPath": "/comics/linear-algebra/u3/u3-06-permutations.de.oer.pdf"
+      },
+      "en": {
+        "title": "Permutation Matrices: Reorder Rows with P—Undo for Free with Pᵀ!",
+        "path": "/comics/linear-algebra/u3/permutations/en",
+        "pdfPath": "/comics/linear-algebra/u3/u3-06-permutations.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "P · A = L · U: Wenn eine Null auf dem Pivotplatz den Weg versperrt",
+        "path": "/comics/linear-algebra/u3/pa-lu",
+        "pdfPath": "/comics/linear-algebra/u3/u3-07-pa-lu.de.oer.pdf"
+      },
+      "en": {
+        "title": "P · A = L · U: When a Zero in the Pivot Slot Blocks the Way",
+        "path": "/comics/linear-algebra/u3/pa-lu/en",
+        "pdfPath": "/comics/linear-algebra/u3/u3-07-pa-lu.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Symmetrische Matrizen: Warum Rᵀ · R für JEDE Matrix R symmetrisch ist!",
+        "path": "/comics/linear-algebra/u3/symmetric-matrices",
+        "pdfPath": "/comics/linear-algebra/u3/u3-08-symmetric-matrices.de.oer.pdf"
+      },
+      "en": {
+        "title": "Symmetric Matrices: Why Rᵀ · R Is Symmetric for EVERY Matrix R!",
+        "path": "/comics/linear-algebra/u3/symmetric-matrices/en",
+        "pdfPath": "/comics/linear-algebra/u3/u3-08-symmetric-matrices.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -279,6 +407,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u2",
       "en": "/comics/linear-algebra/u2/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "684be705-e7a9-58bb-9922-03def1d1e305",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 8,
+    "paths": {
+      "de": "/comics/linear-algebra/u3",
+      "en": "/comics/linear-algebra/u3/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
