@@ -114,15 +114,15 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert(p.materials.length > 0)
   }
   assert(!byUpper.blockers.includes('missing-practice-cards'))
-  const upperMotion = profiles.filter(p => /^de-(bb|st)-gym-sekii-physics-/u.test(p.key))
-  assert.equal(upperMotion.length, 6)
+  const upperMotion = profiles.filter(p => /^de-(bb|st|hb|ni|nw)-gym-sekii-physics-/u.test(p.key))
+  assert.equal(upperMotion.length, 15)
   for (const p of upperMotion) {
-    const bb = p.jurisdiction === 'DE-BB'
+    const preparation = p.jurisdiction !== 'DE-ST'
     assert.deepEqual(p.blockers, [], p.key)
-    assert.deepEqual(p.preparationIds, bb ? [tangent] : [])
-    assert.deepEqual(offered(p), bb ? offered(be) : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c'])
-    assert.equal(p.cards.length, bb ? 4 : 5)
-    assert.equal(p.cards.some(c => c.id === 'physics_e1_secant_tangent'), !bb)
+    assert.deepEqual(p.preparationIds, preparation ? [tangent] : [])
+    assert.deepEqual(offered(p), preparation ? offered(be) : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c'])
+    assert.equal(p.cards.length, preparation ? 4 : 5)
+    assert.equal(p.cards.some(c => c.id === 'physics_e1_secant_tangent'), !preparation)
     const cart = p.placements.find(m => 'id' in m && m.id === 'physics-motion-cart')
     assert(cart && 'opening' in cart && String(cart.opening).startsWith('d848a3f7'))
     const speed = p.placements.find(m => 'id' in m && m.id === 'physics-motion-speed')
@@ -228,7 +228,10 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert(!report.units.some(u => u.accepted))
   const accepted = (result: typeof report) => result.units.flatMap(u => u.projections)
     .filter(p => p.accepted).map(p => p.key)
-  const upperKeys = upperMotion.map(p => p.key).sort()
+  // The new courses share the experiment. Their uncertainty tasks still need a separate review.
+  const reviewedUpper = upperMotion.filter(p => ['DE-BB', 'DE-ST'].includes(p.jurisdiction))
+  assert.equal(reviewedUpper.length, 6)
+  const upperKeys = reviewedUpper.map(p => p.key).sort()
   const reviewed = [st.key, ...upperKeys].sort()
   assert.deepEqual(accepted(report).sort(), reviewed)
   const otherThan = (key: string) => reviewed.filter(id => id !== key)
@@ -258,7 +261,7 @@ test('Motion evidence applies only to the independently reviewed learner project
     } })
     assert.deepEqual(surviving(altered), upperKeys, fileName)
   }
-  for (const p of upperMotion) {
+  for (const p of reviewedUpper) {
     // Removing a course, its own card or its local term leaves the other signatures intact.
     const missing = profiles.filter(row => row !== p)
     const result = replace(missing)

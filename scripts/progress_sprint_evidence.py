@@ -56,6 +56,12 @@ APPLICATIONS = (
 )
 
 
+def upper_profiles(land):
+    """The joint enrolment needs both independently current source views."""
+    gk, lk = (f"de-{land}-sekii-{level}" for level in ("gk", "lk"))
+    return (("Grundkurs", gk), ("Leistungskurs", lk), ("GK und LK gemeinsam", (gk, lk)))
+
+
 # A reviewed end-to-end route is independent of the earlier application review.
 # Each route uses the existing course receipt format and its own review. For
 # these reviews the binding includes the measured profiles as well as the inputs.
@@ -67,12 +73,16 @@ ROUTES = (
      (("Sek I", "de-st-seki"), ("Gesamtkurs · GK", "de-st-gk"), ("Gesamtkurs · LK", "de-st-lk"))),
     ("2.1", "upper_bb", "physik", "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
      "Vom Messversuch zur Beschleunigung in Brandenburg",
-     (("Grundkurs", "de-bb-sekii-gk"), ("Leistungskurs", "de-bb-sekii-lk"),
-      ("GK und LK gemeinsam", ("de-bb-sekii-gk", "de-bb-sekii-lk")))),
+     upper_profiles("bb")),
     ("2.1", "upper_st", "physik", "235a6d5f-efc1-5c67-8cf4-c7301c82f6de",
      "Durchschnitt und Tachoanzeige in Sachsen-Anhalt",
-     (("Grundkurs", "de-st-sekii-gk"), ("Leistungskurs", "de-st-sekii-lk"),
-      ("GK und LK gemeinsam", ("de-st-sekii-gk", "de-st-sekii-lk")))),
+     upper_profiles("st")),
+    ("2.1", "upper_ni", "physik", "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
+     "Messunsicherheit in Niedersachsen", upper_profiles("ni")),
+    ("2.1", "upper_nw", "physik", "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
+     "Digitale Messung in Nordrhein-Westfalen", upper_profiles("nw")),
+    ("2.1", "upper_hb", "physik", "092df3f3-a556-547b-a9cc-3c50e9bbedc2",
+     "Geschwindigkeitsbereich in Bremen", upper_profiles("hb")),
     ("2.2", "axes_st", "mathematik", "f4fda40d-dca5-510b-bd6d-f7874b3d7b9b",
      "Achsen und Funktionswerte vor der Anwendung in Sachsen-Anhalt",
      (("Sek I", "de-st-seki"), ("Gesamtkurs · GK", "de-st-gk"), ("Gesamtkurs · LK", "de-st-lk"))),

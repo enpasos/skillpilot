@@ -213,9 +213,17 @@ EARLY_TOPICS = {
     "DE-ST": ("physics-st-j6-topic-dc91c82d464d", "physics-st-j9-topic-c3f9e8323c3a", "physics-st-unit-j9-practice"),
 }
 SPLIT_CART_VIEWS = EARLY_MEASUREMENT_VIEWS - {"de-sl-gym-seki-physics"}
+# Original course sections for the motion experiment and the mechanics deck.
+UPPER_CART_HOSTS = {
+    "bb": ("physics-bb-q-supplements-d145ce4f", "physics-bb-q-supplements-d145ce4f"),
+    "st": ("physics-acquisition-ea2d5085-4ec1-5e33-87e0-15edcad635bf", "physics-st-e10-supplements-d145ce4f"),
+    "hb": ("physics-hb-e-topic-39a31692360d", "physics-hb-e-supplements-d145ce4f"),
+    "ni": ("physics-ni-e-topic-21d60c22e6a5", "physics-ni-e-supplements-d145ce4f"),
+    "nw": ("physics-nw-e-topic-1115347b608c", "physics-nw-e-supplements-d145ce4f"),
+}
 UPPER_CART_FILES = {
     f"de-{state}-sekii-{course}.view.json": f"de-{state}-gym-sekii-physics-{course}"
-    for state in ("bb", "st") for course in ("gk", "lk")
+    for state in UPPER_CART_HOSTS for course in ("gk", "lk")
 }
 CART_INTRODUCTION_VIEWS |= SPLIT_CART_VIEWS | set(UPPER_CART_FILES.values())
 CART_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e"
@@ -256,7 +264,7 @@ def st_records():
 
 @functools.cache
 def upper_cart_prior_bytes(path):
-    """The four upper courses still had the S1.06 layout in the ST release."""
+    """Recover only the pre-cart references bound by the ST release."""
     raw = (authoring.ROOT / path).read_bytes()
     name = path.rsplit("/", 1)[-1]
     if name not in UPPER_CART_FILES:
@@ -1113,7 +1121,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
             current = list(authoring.graph.walk(view["rootNodes"]))
             groups = [n for n in current if n.get("id") == "physics-motion-cart"]
             if not groups:
-                if filename.startswith(("de-by-", "de-be-", "de-st-", "de-bb-")):
+                if filename.startswith(("de-by-", "de-be-", "de-st-", "de-bb-", "de-hb-", "de-ni-", "de-nw-")):
                     self.assertFalse(any(c.get("goalId") == intro for c in current))
                 continue
             with self.subTest(view=filename):
@@ -1129,8 +1137,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 upper = filename in UPPER_CART_FILES
                 st_upper = upper and filename.startswith("de-st-")
                 if upper:
-                    expected_parent = ("physics-acquisition-ea2d5085-4ec1-5e33-87e0-15edcad635bf" if st_upper
-                                       else "physics-bb-q-supplements-d145ce4f")
+                    state = filename.split("-")[1]
+                    expected_parent, expected_deck = UPPER_CART_HOSTS[state]
                     container, = [n for n in current if parent in n.get("children", [])]
                     self.assertEqual(container["id"], expected_parent)
                     self.assertEqual(parent["id"], "physics-motion-and-acceleration")
@@ -1163,8 +1171,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 entry = "9f2f5ab8-0ae4-5792-b831-82a05af5895c"
                 owner, = [p for p in current if any(c.get("goalId") == entry for c in p.get("children", []))]
                 if upper:
-                    self.assertEqual(owner["id"], "physics-st-e10-supplements-d145ce4f" if st_upper
-                                     else "physics-bb-q-supplements-d145ce4f")
+                    self.assertEqual(owner["id"], expected_deck)
                 elif view["scope"].get("jurisdiction") == "DE-ST":
                     year, = [n for n in current if n.get("id") == "physics-st-unit-j9"]
                     self.assertIn(parent, year["children"])

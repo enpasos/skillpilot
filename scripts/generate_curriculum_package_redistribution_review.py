@@ -77,7 +77,8 @@ V15_CISTERN_COVERAGE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-
 V15_BALANCE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-balance-20261214.review.json")
 V15_MATRIX_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-matrix-20261214.review.json")
 V15_ST_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-st-20261214.review.json")
-V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-upper-20261214.review.json")
+V15_UPPER_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-upper-20261214.review.json")
+V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-motion-20261215.review.json")
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
 REVIEW_SCHEMA_VERSION = 1
@@ -2670,7 +2671,7 @@ def main() -> int:
         V15_PREPARATIONS_LEDGER.resolve(), V15_COMPLEX_LEDGER.resolve(), V15_CARD_ORIGINS_LEDGER.resolve(),
         V15_COMPLEX_ENTRY_LEDGER.resolve(), V15_CISTERN_LEDGER.resolve(), V15_CISTERN_COVERAGE_LEDGER.resolve(),
         V15_BALANCE_LEDGER.resolve(),
-        V15_MATRIX_LEDGER.resolve(), V15_ST_LEDGER.resolve(),
+        V15_MATRIX_LEDGER.resolve(), V15_ST_LEDGER.resolve(), V15_UPPER_LEDGER.resolve(),
     }:
         parser.error("The earlier 1.3 and 1.5 ledgers are immutable. Use the current language-edition candidate.")
     if args.generate and args.runtime_v13_candidate and args.ledger is None:
@@ -2774,7 +2775,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v15_candidate:
-                previous = read_json(V15_ST_LEDGER)
+                previous = read_json(V15_UPPER_LEDGER)
             if previous is None and args.runtime_v13_candidate:
                 previous = read_json(V13_FEEDBACK_LEDGER)
             review = build_review(source, previous)

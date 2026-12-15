@@ -301,6 +301,17 @@ try {
     assert.ok(await page.locator('#proposal .sprint-points').isVisible())
     await fits()
 
+    response = structuredClone(measured)
+    Object.assign(response.sprints.current, {start:'2026-12-15', end:'2026-12-16', estimated:true})
+    await page.reload()
+    await page.locator('#metrics.goal-summary').waitFor()
+    assert.equal(await page.locator('#sprint h2').innerText(),'Sprint seit 15. Dezember · voraussichtlich bis 16. Dezember')
+    await fits()
+    response.sprints.current.overdue = true
+    await page.evaluate(()=>refresh())
+    assert.match(await page.locator('#sprint h2').innerText(),/Schätzung für 16. Dezember überschritten/)
+    await fits()
+
     response = {...draft,learningGoals}
     await page.reload()
     await page.locator('#metrics.goal-summary').waitFor()

@@ -343,7 +343,11 @@ const num = (n, decimals = 0) => Number.isFinite(n)
   ? n.toLocaleString('de-DE', {minimumFractionDigits:decimals, maximumFractionDigits:decimals}) : '–'
 const date = (iso, options = {day:'numeric', month:'long'}) =>
   new Intl.DateTimeFormat('de-DE', {...options, timeZone:'Europe/Berlin'}).format(new Date(iso))
-function range({start, end}) {
+function range({start, end, estimated, overdue}) {
+  if (estimated) {
+    const target = overdue ? 'Schätzung für '+date(end)+' überschritten' : 'voraussichtlich bis '+date(end)
+    return 'seit '+date(start)+' · '+target
+  }
   const year = start.slice(0,4) === end.slice(0,4) ? undefined : 'numeric'
   const month = start.slice(0,7) === end.slice(0,7) ? undefined : 'long'
   const left = month ? date(start,{day:'numeric',month,year}) : Number(start.slice(8)) + '.'
@@ -483,7 +487,7 @@ function sprintView({current, proposal, choice}) {
   const sprint = current || proposal
   return `<div class="section-title">
     <h2>Sprint ${range(sprint)}</h2>
-    ${current ? `<b>Tag ${num(current.day)} von ${num(current.days)} · ${caption(current)}</b>` : approval}
+    ${current ? `<b>Tag ${num(current.day)}${current.overdue ? '' : ' von '+num(current.days)} · ${caption(current)}</b>` : approval}
   </div>
   <article class="panel">
     ${current ? goalRows(current) : plan}

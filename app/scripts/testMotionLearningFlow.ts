@@ -578,8 +578,8 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
 
   // Keep the experiment, the two predictions and the feedback together on the learner's map.
   // The comparison of average and instantaneous velocity follows in a distinct section.
-  for (const land of ['bb', 'st']) {
-    const preparation = land === 'bb'
+  for (const land of ['bb', 'st', 'hb', 'ni', 'nw']) {
+    const preparation = land !== 'st'
     const upperOffers: Record<string, string> = {}
     const upperFiles: Record<string, string> = { ...cartFiles, [tangentPractice]: stFiles[tangentPractice],
       [uniformSource]: stFiles[uniformSource] }
@@ -678,14 +678,29 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         [mapping, concept], [introduction, concept], [concept, functionValues], [functionValues, accel.id]]) {
         const links = edges.filter(edge => edge.provenance.some(f => f.requiredGoalId === from
           && f.dependentGoalId === to && !f.inherited && !f.unresolved))
+        if (from === introduction && (land === 'ni' || land === 'nw')) {
+          // The E board reduces this direct prerequisite to two drawn arrows via
+          // the polynomial section. Both the requirement and its visible order must survive.
+          assert(map.entries[to].requires.includes(from), context)
+          const board = trail.get(from)!.at(-1)!
+          const first = trail.get(to)![trail.get(to)!.indexOf(board) + 1]
+          const order = getLearningScopeRelations(map, board)
+          const bridge = order.find(e => e.source === from && e.target.includes('7a28dc26') && !e.backward)
+          assert(bridge && order.some(e => e.source === bridge.target && e.target === first && !e.backward), context)
+          assert.equal(links.length, 0, context)
+          continue
+        }
         assert.equal(links.length, 1, context + ': ' + from + ' → ' + to)
         assert(!links[0].backward, context)
       }
-      const year = preparation ? 'math-acquisition-seki-j7' : 'math-acquisition-seki-j5-6'
+      const year = 'math-acquisition-seki-' + (land === 'st' ? 'j5-6' : land === 'nw' ? 'j7-8' : 'j7')
       const model = preparation ? 'math-layout-sekii-e' : 'math-acquisition-seki-j7-8'
       assert(trail.get(axes)?.some(section => section.endsWith(':' + year)), context + ': ' + trail.get(axes))
       assert(trail.get(functionValues)?.some(section => section.endsWith(':' + model)), context + ': ' + trail.get(functionValues))
     }
+    // The cart alone does not demonstrate a judgement about uncertainty.
+    // Only the two courses with a complete review have an application receipt here.
+    if (land !== 'st' && land !== 'bb') continue
     const upperFolder = evidence + '/math-physics-learning-flow-20261214-upper-motion-v1'
     for (const file of ['assessment.md', 'sources.md', 'chat-' + land + '.json', 'review-' + land + '.json']) {
       const path = upperFolder + '/' + file

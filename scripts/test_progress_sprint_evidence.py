@@ -117,7 +117,7 @@ class SprintEvidenceTest(TestCase):
                     with patch.dict(files, {registry: json.dumps({"materials": [entry] * count})}):
                         self.assertEqual(results(), [False] * len(profiles))
                 files[f"{GYM}/composition-views/{subject}/{views[0]}.view.json"] = b"changed"
-                if name in ("upper_bb", "upper_st"):
+                if any(isinstance(view, tuple) for _, view in profiles):
                     self.assertEqual(results(), [False, True, False])
                     with patch.dict(files, {f"{GYM}/composition-views/{subject}/{views[0]}.view.json": views[0].encode(),
                                             f"{GYM}/composition-views/{subject}/{views[1]}.view.json": b"changed"}):

@@ -256,7 +256,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
     private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
 
     static Stream<Arguments> upperMotionCourses() {
-        return Stream.of("ST", "BB").flatMap(land -> Stream.of("GK", "LK", "GK+LK").map(course -> {
+        return Stream.of("ST", "BB", "NI", "NW", "HB").flatMap(land -> Stream.of("GK", "LK", "GK+LK").map(course -> {
             String view = "physik/de-" + land.toLowerCase(java.util.Locale.ROOT) + "-sekii-"
                     + ("LK".equals(course) ? "lk" : "gk") + ".view.json";
             return new Walk(land + " " + course, PHYSICS, "DE-" + land, "SekII", course, view,
@@ -264,11 +264,11 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         })).flatMap(walk -> Stream.of(Arguments.of(walk, true), Arguments.of(walk, false)));
     }
 
-    /** The same seven steps lead to a preparation in Brandenburg and an assessed goal in Saxony-Anhalt. */
+    /** Only Saxony-Anhalt assesses the tangent in this set of courses. */
     @ParameterizedTest(name = "{0}, AutoPilot {1}")
     @MethodSource("upperMotionCourses")
     void finishUpperCartAndFollowTangent(Walk walk, boolean autoPilot) throws Exception {
-        boolean preparation = "DE-BB".equals(walk.jurisdiction());
+        boolean preparation = !"DE-ST".equals(walk.jurisdiction());
         Walk unit = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
                 "physics-motion-and-acceleration", null);
         Walk speed = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
@@ -328,6 +328,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
             JsonNode accelerated = activate(offer, next);
             assertThat(activeId(accelerated)).isEqualTo(ACCELERATION);
             motionTrace.add(Map.of("step", "continue", "goal", activeId(accelerated)));
+            // All four courses must reproduce the reviewed preparation sequence exactly.
             checkUpperTrace("bb");
             return;
         }

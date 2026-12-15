@@ -1,0 +1,37 @@
+# Wie genau lässt sich die Geschwindigkeit bestimmen?
+
+Eine Gerade kann gut zu den Messpunkten passen und trotzdem eine falsche Sicherheit vermitteln. Wie weit darf man sie kippen, bevor die Daten widersprechen?
+
+Im Grundkurs, Leistungskurs und bei gemeinsamer Kurswahl beginnt der Lernweg zur Beschleunigung in allen drei Ländern mit demselben [Wagenversuch](../math-physics-learning-flow-20261214-upper-motion-v1/assessment.md). Lernende messen eine Fahrt, prüfen die Annahme einer gleichförmigen Bewegung und unterscheiden nach einer Umkehr Ortsänderung und Strecke. Die Tangente bereitet anschließend die Beschleunigung vor. Dafür fällt keine zusätzliche Prüfung an.
+
+## Was verlangen die Länder?
+
+**Niedersachsen.** Nach dem [Kerncurriculum Physik](https://cuvo.nibis.de/index.php?p=download&upload=363) schätzen Lernende in der Einführungsphase die absolute Unsicherheit einzelner Messgrößen und erläutern ihren Einfluss an selbst gezeichneten Ausgleichskurven. Die Wahl signifikanter Stellen und die begründete Kurvenwahl stehen in der Spalte für das Ende der Qualifikationsphase (S. 19–20). Für die Wagenfahrt üben wir beides am einfachen Fall einer Geraden schon früher. Grenzen der relativen und absoluten Unsicherheit berechneter Größen folgen erst in der Qualifikationsphase auf erhöhtem Niveau. Anhang A3 schlägt ein Verfahren vor (S. 54–55). Zur Dynamik im ersten Halbjahr gehört die Auswertung eigener Experimente zu Fall und Wurf (S. 27–28).
+
+**Nordrhein-Westfalen.** Nach dem [Kernlehrplan Physik](https://lehrplannavigator.nrw.de/system/files/media/document/file/gost_klp_ph_2022_06_07.pdf) planen Lernende Bewegungsversuche selbst, berücksichtigen Messunsicherheit qualitativ und beurteilen die Güte digitaler Messungen anhand geeigneter Kriterien. Sie bestimmen Geschwindigkeit und Beschleunigung mit mathematischen Verfahren und digitalen Werkzeugen (S. 27).
+
+**Bremen.** Der [Bildungsplan Physik](https://www.lis.bremen.de/sixcms/media.php/13/GyO_Physik_2022.pdf) verlangt eine Ausgleichsgerade im Zeit-Ort-Diagramm und die mittlere Geschwindigkeit samt Unsicherheit. Das Schätzen der höchsten und niedrigsten plausiblen Steigung gehört zu den Kompetenzen der Mechanik E1, Abschnitt 1.2 (S. 16). Abschnitt 1.3 nennt mögliche Anwendungskontexte.
+
+## Was bleibt nach dem Wagenversuch offen?
+
+Bei der Aufgabe `74cc92a7` genügt eine passende Gerade. Wer sie findet, hat damit noch kein Urteil über die Genauigkeit abgegeben. Für den nächsten Schritt planen wir eine eigene digitale Wagenmessung. Lernende begründen ihre Gerade und prüfen die Vorhersage an einem zurückgehaltenen Messpunkt. In Bremen sollen sie zusätzlich an einer neuen Messreihe beide Grenzgeraden schätzen und begründen, ob sich eine vorgegebene Geschwindigkeit ausschließen lässt. Diese Aufgaben und die neun zugehörigen Kursnachweise stehen aus.
+
+**Sinnvolle Stellen in Niedersachsen.** Wer die Genauigkeit beurteilt, muss auch die Geschwindigkeit sinnvoll runden können (`b615830a`). Der bisherige Lernort beim Atomkern liegt zu spät. Messunsicherheit (`f6b1d812`) und Rechnen mit rationalen Zahlen (`0a6dab2e`) müssen vorausgehen. Die spätere Anwendung und die Prüfung zu Messreihen und Gerätewahl (`0521c3ce`) können an ihrem Platz bleiben.
+
+## Wann werden die Achsen gebraucht?
+
+Die Klassenangaben bezeichnen die Wiederaufnahme von Achsen, Skalen und Einheiten (`80c232f1`) im bestehenden SkillPilot-Kurs. Einfache Diagramme stehen bereits früher im Lehrplan.
+
+- **Bremen, Klasse 7.** Der [Bildungsplan Mathematik](https://www.lis.bremen.de/sixcms/media.php/13/06-12-06_mathe_gy.pdf) nennt Tabellen und Diagramme bis Ende 6 und die Deutung linearer Parameter bis Ende 8 (S. 15, 19). Die [Einschränkung auf 5–9](https://www.lis.bremen.de/sixcms/media.php/13/Gy_Mathe_2006_inhalt_Einschr%C3%A4nkungen.pdf) lässt diese Standards bestehen.
+- **Niedersachsen, Klasse 7.** Im [Kerncurriculum Mathematik](https://cuvo.nibis.de/index.php?p=download&upload=63) stehen Säulendiagramme in 5/6 und lineare Zusammenhänge mit Steigung als Änderungsrate in 7/8 (S. 30–32, 34, 43, 51).
+- **Nordrhein-Westfalen, Klasse 7/8.** Der [Kernlehrplan Mathematik](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_m_klp_3401_2019_06_23_0.pdf) führt von Diagrammen und Maßstäben in der Erprobungsstufe zu Steigungsdreieck und Parametern mit Einheiten in der ersten Stufe (S. 25–30).
+
+Bei gemeinsamer Fachwahl verdrängte das reguläre Mathematikziel im Diagrammabschnitt `5da9f264` der Qualifikationsphase die frühere Physikvorbereitung. Aus diesem Abschnitt rückt nur das Achsenlesen vor, weil Weg-Zeit-Diagramme (`ae67bcf1`) und Änderungen je Zeit (`13b338eb`) es brauchen. In der Einführungsphase führt der Weg vom Funktionsbegriff zu Funktionswerten (`c65ecabf`) und von dort zur Beschleunigung (`e4b38061`). In Niedersachsen und Nordrhein-Westfalen führt die Lernkarte über einen Zwischenabschnitt. Die direkte Voraussetzung bleibt erhalten, auch wenn der kürzere Pfeil dadurch entfällt.
+
+## Prüfspur
+
+Unter `curricula/DE/Gymnasium` verbinden die ID-Endungen die Quellziele in `input/{HB,NI,NW}/*/source-extraction` mit `mapping/DE-{HB,NI,NW}/*/*.review.json`. Seiten nach den lokalen Originalen. Die Zuordnungen zu Sammelzielen belegen den Themenbezug. Die konkrete Leistung ist an der Aufgabe zu prüfen.
+
+- **NI** · Physik `exp-112-2bd7b4cb` und `math-114-c12eccd3` führen zu `0dd6d3f9`, `dyn-010-e46d699d` zum Wurf. Mathematik `004-fc79fa1a91` führt direkt zu `80c232f1` (Original S. 43, Extraktion S. 42), `009-6304f4598d` zur Steigung.
+- **NW** · Physik `001-34fc2de6`, `002-7541249b`, `006-acbbff40` und `001-8e2fe983` betreffen Planung, Unsicherheit, digitale Bestimmung und Güteurteil. Mathematik `002-c0d0e7bf70` und `002-1fe909d84e` betreffen Diagramme und lineare Funktionen.
+- **HB** · Physik E1 `020-b0a05050` führt zu Bewegung (`65ddd780`) und Messunsicherheit (`0dd6d3f9`), 021–023 zur Messgenauigkeit. Mathematik `027-49689a49ac` und `026-fb44dae9cf` betreffen Diagramme und Parameter.
