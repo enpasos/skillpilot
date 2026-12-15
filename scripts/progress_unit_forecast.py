@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Forecast from distinct, still valid canonical unit completions on main."""
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from math import ceil
 
 from progress_products import MONTHS
@@ -41,8 +41,10 @@ def unit_forecast(history, now, zone):
         return {"label": "Alle Einheiten geprüft", "sample": sample,
                 "reason": "Für die Lernwege und Kursangebote gelten eigene Nachweise."}
     if sample < MINIMUM_ITEMS or len(set(dates)) < MINIMUM_DAYS:
-        return pending(f"Für eine Schätzung brauchen wir bei gleichem Umfang mindestens {MINIMUM_ITEMS} "
-                       f"neue Abschlüsse an mindestens {MINIMUM_DAYS} Tagen.", sample)
+        # Even with no losses, the remaining work must fit within REACH times the sample.
+        minimum = max(MINIMUM_ITEMS, ceil((len(scope) - baseline) / (REACH + 1)))
+        return pending(f"Die Prognose aus vollständigen Einheiten braucht bei gleichem Umfang mindestens "
+                       f"{minimum} neue Abschlüsse an mindestens {MINIMUM_DAYS} Tagen.", sample)
     if remaining > REACH * sample:
         return pending(f"Das Tempo aus {sample} Abschlüssen reicht für eine Schätzung der "
                        f"{remaining} offenen Einheiten noch nicht aus.", sample)
@@ -50,6 +52,32 @@ def unit_forecast(history, now, zone):
     today = datetime.fromtimestamp(now, zone).date()
     elapsed = (today - min(dates)).days + 1
     finish = today + timedelta(days=ceil(remaining * elapsed / sample))
-    return {"label": f"{MONTHS[finish.month - 1]} {finish.year}", "sample": sample,
+    return {"label": f"{MONTHS[finish.month - 1]} {finish.year}", "sample": sample, "measured": True,
             "reason": f"{sample} zusätzliche Einheiten in {elapsed} Kalendertagen einschließlich Pausen. "
                       f"Noch {remaining} offen."}
+
+
+def sprint_scenarios(goals, schedule, now, zone):
+    """What-if dates only. Sprint completions never create unit, path or M8 credit."""
+    remaining = goals["total"] - goals["done"]
+    if not goals["known"] or remaining <= 0 or goals["forecast"].get("measured"):
+        return None
+    today = datetime.fromtimestamp(now, zone).date()
+    # The first success stays visible as current until a successor takes over.
+    # Shared handoff days count once. Include pauses and the open sprint in elapsed time.
+    started = [s for s in [*schedule["review"], schedule["current"]]
+               if s and s["confirmed"] and s["total"] and date.fromisoformat(s["start"]) <= today]
+    count = sum(1 for s in started if s["closed"] and s["reached"] == s["total"]
+                and date.fromisoformat(s["end"]) <= today)
+    if not count:
+        return None
+    first = min(date.fromisoformat(s["start"]) for s in started)
+    days = (today - first).days + 1
+    scenarios = []
+    # Comparable-sized sprints per fully verified unit are an assumption, not an observed rate.
+    for effort in (3, 6, 12):
+        duration = ceil(remaining * effort * days / count)
+        finish = today + timedelta(days=duration)
+        scenarios.append({"effort": effort, "days": duration, "label": f"{MONTHS[finish.month - 1]} {finish.year}"})
+    return {"sprints": count, "days": days, "since": first.isoformat(), "remaining": remaining,
+            "scenarios": scenarios, "daysPerExtraSprint": round(remaining * days / count)}

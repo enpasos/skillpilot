@@ -238,6 +238,14 @@ footer {padding:18px 0 32px}
 .goal-summary .score {display:flex;align-items:baseline;gap:8px;margin:6px 0 4px;color:var(--body)}
 .score strong {color:var(--teal);font-size:32px;line-height:1.13;letter-spacing:-.9px}
 #basis {display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap;margin-top:12px}
+#program {flex:1 0 100%;min-width:0;padding:14px 18px;font-size:13px}
+#program h3 {font-size:15px;margin-bottom:3px}
+#program p {color:var(--muted)}
+#program dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 9px}
+#program dl div {padding-left:14px;border-left:3px solid var(--line)}
+#program dt {font-size:13px}
+#program dd {margin:1px 0 0;font-size:19px;color:var(--ink);font-weight:680}
+#program details p {margin-top:5px}
 #basis>span {flex:1 1 540px;font-size:13px}
 #basis a,.goals-view .intro a,#barriers a {font-weight:600;font-size:13px}
 #basis details {flex:1 0 100%}
@@ -272,6 +280,10 @@ footer {padding:18px 0 32px}
   .goal-summary p:last-child {grid-column:1/-1}
   .goal-summary .score {margin:0;gap:4px}
   .score strong {font-size:23px}
+  #program {padding:12px 14px}
+  #program dl {grid-template-columns:1fr;gap:6px}
+  #program dl div {display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:0 0 0 8px}
+  #program dd {font-size:15px}
   #barriers article+article {border-left:none;border-top:1px solid var(--line)}
   #barriers article,.goals-view .week {padding:13px 15px}
   .sprint-points>details>summary {align-items:baseline;display:grid;grid-template-columns:auto minmax(0,1fr)}
@@ -625,6 +637,23 @@ function goalSummary(g) {
     box('Geprüfte Kursangebote',g.places.length,g.placesTotal,
       '16 Länder und der Fachkurs ohne Landeswahl. ' + (g.placesKnown ? 'Es zählen jeweils beide Fächer.' : 'Die Erfassung läuft noch.'))
 }
+function programForecast(g) {
+  const p = g.planning
+  if (!p) return `<span><strong>${g.forecast.measured ? 'Einheiten voraussichtlich bis ' : ''}${html(g.forecast.label)}</strong> · ${html(g.forecast.reason)}</span>`
+  const sprints = num(p.sprints) + (p.sprints === 1 ? ' Sprint' : ' Sprints')
+  const days = num(p.days) + (p.days === 1 ? ' Kalendertag' : ' Kalendertagen')
+  const effort = p.scenarios.map(row=>num(p.remaining * row.effort)).join(' / ')
+  const items = p.scenarios.map(row=>`<div><dt>${num(row.effort)} Sprints je Einheit</dt><dd>${html(row.label)}</dd></div>`).join('')
+  return `<section class="panel" id="program" aria-labelledby="program-title">
+    <h3 id="program-title">Gesamtprognose · drei Szenarien</h3>
+    <p>Seit ${date(p.since)} haben wir ${sprints} in ${days} abgeschlossen. Der Aufwand je Einheit ist bislang eine Annahme.</p>
+    <dl>${items}</dl>
+    <details id="calculation"><summary>${arrow}Wie entstehen die Termine?</summary>
+      <p>Für ${num(p.remaining)} offene Einheiten ergeben sich je nach Annahme noch ${effort} Sprints. Wir rechnen mit gleich großen Sprints im bisherigen Tempo, einschließlich Pausen. Darin müssten alle Kurse, die Lernwege bis zum Abitur, die Prüfungen und M8 enthalten sein.</p>
+      <p>Ein zusätzlicher Sprint pro Einheit verlängert die Arbeit rechnerisch um rund ${num(p.daysPerExtraSprint)} Tage. ${html(g.forecast.reason)}</p>
+    </details>
+  </section>`
+}
 function basis(g) {
   const status = g.subjects.map(s=>{
     const paths = s.paths.map(p=>`${html(p.label)} (${p.passed?'geprüft':'offen'})`)
@@ -633,7 +662,7 @@ function basis(g) {
       · ${s.places.map(code=>code==='DE'?'ohne Landeswahl':html(code)).join(', ') || 'Kein vollständig geprüftes Angebot'}
       ${paths.length ? '<br>'+paths.join(' · ') : ''}</li>`
   }).join('')
-  return `<span><strong>${html(g.forecast.label)}</strong> · ${html(g.forecast.reason)}</span>
+  return `${programForecast(g)}
     ${githubLink(g.dossier,'Dossier')}<a href="./lernfluss/">Prüfungen und CI</a>
     <details id="evidence"><summary>${arrow}Wie wird gezählt?</summary>
       <ul><li>Ein Lernweg zählt, wenn die Vorbereitung bis zur selbstständigen Anwendung auf Abiturniveau geprüft ist. Jede Einheit hat ihr eigenes Lernziel.</li>

@@ -1203,6 +1203,7 @@ def report(plan, head, now=None):
     from progress_products import history_trees, walk
     from progress_sprint_evidence import attach_checks
     from progress_sprints import sprints, sunday_report
+    from progress_unit_forecast import sprint_scenarios
 
     log = history(plan, head)
     if not log:
@@ -1218,6 +1219,7 @@ def report(plan, head, now=None):
     finally:
         objects.close()
     schedule = sprints(json.loads(schedule_source) if schedule_source else {"sprints": []}, timeline, now)
+    goals["planning"] = sprint_scenarios(goals, schedule, now, BERLIN)
     root = timeline[-1]["root"]
     for item in walk(root):
         for key in ("_share", "_changed", "mean", "reasons", "checks"):

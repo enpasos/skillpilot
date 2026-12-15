@@ -85,5 +85,56 @@ class UnitForecastTests(unittest.TestCase):
             self.assertEqual(unit_forecast(history, at(3), BERLIN)["label"], label)
 
 
+class SprintPlanningTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 15, 6, tzinfo=BERLIN).timestamp()
+        self.goals = {"total": 174, "known": True, "done": 0, "forecast": {"sample": 0}}
+
+        def sprint(start, end):
+            return {"confirmed": f"2026-12-{start}", "start": f"2026-12-{start}", "end": f"2026-12-{end}",
+                    "reached": 2, "total": 2, "closed": True}
+
+        self.review = [sprint(14, 15), sprint(14, 14), sprint(14, 14), sprint(13, 14), sprint(13, 13), sprint(12, 13)]
+        self.schedule = {"review": self.review, "current": dict(sprint(15, 16), closed=False, reached=0)}
+
+    def model(self):
+        return forecast.sprint_scenarios(self.goals, self.schedule, self.now, BERLIN)
+
+    def test_calendar_days_include_pauses_and_each_handoff_day_once(self):
+        planning = self.model()
+        self.assertEqual((planning["sprints"], planning["days"], planning["remaining"]), (6, 4, 174))
+        self.assertEqual([row["label"] for row in planning["scenarios"]],
+                         ["November 2027", "November 2028", "Oktober 2030"])
+        self.assertEqual([row["days"] for row in planning["scenarios"]], [348, 696, 1392])
+        self.assertEqual(planning["daysPerExtraSprint"], 116)
+        self.assertEqual(self.goals["forecast"], {"sample": 0})
+        self.assertEqual(self.goals["done"], 0)
+        self.now += 2 * 86400
+        self.goals["done"] = 2
+        self.assertEqual(self.model()["scenarios"][0]["days"], 516)
+
+    def test_only_confirmed_closed_achievements_and_no_double_count_at_handoff(self):
+        self.schedule["current"] = self.review.pop(0)
+        self.assertEqual(self.model()["sprints"], 6)
+        self.review.extend([dict(self.review[0], confirmed=None), dict(self.review[0], reached=1),
+                            dict(self.review[0], end="2026-12-17"), dict(self.review[0], reached=0, total=0)])
+        self.assertEqual(self.model()["sprints"], 6)
+        self.schedule = {"review": [], "current": None}
+        self.assertIsNone(self.model())
+
+    def test_measured_unit_forecast_has_priority_and_unknown_or_finished_scope_has_no_scenario(self):
+        self.goals["known"] = False
+        self.assertIsNone(self.model())
+        self.goals.update(known=True, done=174)
+        self.assertIsNone(self.model())
+        scope = frozenset(range(174))
+        baseline = [(at(1), scope, EMPTY), (at(2), scope, frozenset(range(8)))]
+        self.assertIn("16 neue Abschlüsse", unit_forecast(baseline, at(2), BERLIN)["reason"])
+        for n in (15, 16):
+            raw = unit_forecast(baseline + [(at(3), scope, frozenset(range(n)))], at(3), BERLIN)
+            self.goals.update(done=n, forecast=raw)
+            self.assertEqual(self.model() is None, n == 16)
+
+
 if __name__ == "__main__":
     unittest.main()
