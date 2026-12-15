@@ -14,7 +14,7 @@ import { prepareLandscapeEntries, type LandscapeEntry } from '../src/hooks/useLa
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { selectCompositionViewExtensions, type ExtensionSelection } from '../src/utils/authoring/compositionViewLearningUnits'
 import { applyCompositionViewProjection } from '../src/utils/compositionViewRuntime'
-import { deriveLearnerUnitMapPreview, learnerUnitMapSubjectIds } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
+import { deriveLearnerUnitMapPreview, learnerMapSubjectFilter, learnerUnitMapSubjectIds } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
 import { buildLearnerUnitMapProjection, filterLearnerUnitMapToSubjects, type LearnerUnitMapFixture } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
 import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
@@ -36,6 +36,27 @@ const expected = read(`${FIXTURE}/expected-units.json`) as {
 }
 const G = expected.goals
 const PHYSICS = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
+
+// With only Physics selected, a Mathematics filter by itself would show Physics
+// headings over the mathematical prerequisites placed in those units.
+{
+  const subjects = [PHYSICS, 'math']
+  const source = (landscapeId: string, seedAtomicGoalIds: string[]) => ({ meta: { landscapeId, personalCurriculumProjection: {
+    revision: 'atomic-prerequisite-learning-v1' as const, rootLandscapeId: 'root', scopeRevision: '1',
+    seedAtomicGoalIds, targetGoalIds: [landscapeId + '-goal'], requiredByPaths: {},
+  } } })
+  const physics = source(PHYSICS, [PHYSICS + '-goal'])
+  const alone = [physics, source('math', [])]
+  assert.deepEqual(learnerMapSubjectFilter(subjects, [], alone),
+    { shown: subjects, preparation: new Set(['math']), locked: PHYSICS })
+  assert.deepEqual(learnerMapSubjectFilter(subjects, ['math'], alone).shown, [PHYSICS])
+  assert.deepEqual(learnerMapSubjectFilter(subjects, [PHYSICS], alone).shown, subjects, 'stale filter after course change')
+  for (const sources of [undefined, [physics, source('math', ['math-goal'])]]) {
+    assert.deepEqual(learnerMapSubjectFilter(subjects, [PHYSICS], sources),
+      { shown: ['math'], preparation: new Set(), locked: 'math' })
+  }
+}
+
 const selectionValue: Record<string, ExtensionSelection> = { absent: undefined, basis: [], maximum: 'maximum' }
 
 /** The learner map of one view, as the Cockpit builds it. */

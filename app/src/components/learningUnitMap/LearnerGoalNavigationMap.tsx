@@ -7,7 +7,7 @@ import { completionLabel } from '../../utils/levelCompletionApi'
 import { LearningUnitMap } from './LearningUnitMap'
 import { UNIT_MAP_LEARNING_MATERIALS } from '../../utils/learnerNavigation/learnerUnitMapPreviewSubjects'
 import { filterLearnerUnitMapToSubjects } from '../../utils/learnerNavigation/learnerUnitMapProjection'
-import { learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAPE_ID, PHYSICS_LANDSCAPE_ID,
+import { learnerMapSubjectFilter, learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAPE_ID, PHYSICS_LANDSCAPE_ID,
   UNIT_MAP_PREVIEW_SUBJECT_IDS } from '../../utils/learnerNavigation/learnerUnitMapPreview'
 import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerUnitFixture'
 import type { LearningEntryProgress } from './types'
@@ -40,10 +40,9 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     const covered = new Set(coveredKey.split('\u0000'))
     return baseFixture.subjectIds.filter(id => covered.has(id))
   }, [baseFixture, coveredKey])
-  const shownSubjects = useMemo(() => {
-    const shown = mapSubjects.filter(id => !hiddenSubjects.includes(id))
-    return shown.length ? shown : mapSubjects
-  }, [mapSubjects, hiddenSubjects])
+  const { shown: shownSubjects, preparation, locked } = useMemo(
+    () => learnerMapSubjectFilter(mapSubjects, hiddenSubjects, props.canonicalGoalSources),
+    [mapSubjects, hiddenSubjects, props.canonicalGoalSources])
   const progressFixture = useMemo(() => filterLearnerUnitMapToSubjects(baseFixture, new Set(shownSubjects)), [baseFixture, shownSubjects])
   const language = props.language ?? 'de'
   const canPracticeFlashcards = Boolean(onPracticeFlashcards)
@@ -171,11 +170,12 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     data-testid="learner-map-subject-filter">
     {mapSubjects.map(subject => {
       const pressed = shownSubjects.includes(subject)
+      const label = subjectLabel(subject, english, courseTitles)
       return <button key={subject} type="button" aria-pressed={pressed} data-subject-id={subject}
-        disabled={pressed && shownSubjects.length === 1}
-        title={pressed && shownSubjects.length === 1 ? english ? 'At least one subject stays visible.' : 'Mindestens ein Fach bleibt sichtbar.' : undefined}
+        disabled={subject === locked}
+        title={subject === locked ? english ? 'At least one selected course stays visible.' : 'Mindestens ein gewählter Kurs bleibt sichtbar.' : undefined}
         onClick={() => setHiddenSubjects(current => pressed ? [...current, subject] : current.filter(id => id !== subject))}>
-        {subjectLabel(subject, english, courseTitles)}
+        {preparation.has(subject) ? english ? `Prerequisites from ${label}` : `Vorwissen aus ${label}` : label}
       </button>
     })}
   </div> : undefined
