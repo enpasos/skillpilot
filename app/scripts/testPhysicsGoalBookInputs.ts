@@ -4443,19 +4443,30 @@ function checkMotionAtlasDelta(viewId: string, nodes: CompositionViewNode[], ids
   const expected = early ? [MEAN_ACCELERATION_TARGET] : motionAtlasAdditions.get(viewId) ?? []
   const additions = [...MOTION_ATLAS_TARGETS, MEAN_ACCELERATION_TARGET]
   const explicit: string[] = []
-  const visit = (node: CompositionViewNode) => {
-    if (node.kind === 'structure') node.children.forEach(visit)
+  const accelerationSupport: string[] = []
+  const visit = (node: CompositionViewNode, parent?: string) => {
+    if (node.kind === 'structure') node.children.forEach(child => visit(child, node.id))
     else if (node.kind !== 'landscapeEntry' && additions.includes(node.goalId)) {
-      assert.equal(node.kind, 'goalEntry', viewId)
+      assert(node.kind === 'goalEntry', viewId)
       if (node.goalId === MEAN_ACCELERATION_TARGET && !early && node.projectionRole === 'prerequisiteOnly') {
-        assert(node.kind === 'goalEntry' && node.acquisitionPlacement === true, viewId)
+        // The root alias references the same acquisition. It is not a second learning place.
+        if (parent === 'physics-root') {
+          assert.equal(node.acquisitionPlacement, undefined, viewId)
+          accelerationSupport.push('alias')
+        } else {
+          assert(node.acquisitionPlacement === true, viewId)
+          accelerationSupport.push('acquisition')
+        }
         return
       }
       assert.notEqual(node.projectionRole, 'prerequisiteOnly', viewId)
       explicit.push(node.goalId)
     }
   }
-  nodes.forEach(visit)
+  nodes.forEach(node => visit(node))
+  const expectedSupport = early || viewId.startsWith('de-he-gym-seki-') ? []
+    : viewId.startsWith('de-he-') ? ['acquisition'] : ['acquisition', 'alias']
+  assert.deepEqual(accelerationSupport, expectedSupport, viewId)
   assert.deepEqual(explicit, expected, viewId)
   assert.deepEqual(additions.filter(id => ids.has(id)), expected, viewId)
   const previous = new Set(ids)
