@@ -65,6 +65,28 @@ class TaskUnitPlacementTest {
         return TaskUnitPlacement.apply(view, TaskUnitPlacement.Catalog.of(goals), null, null);
     }
 
+    @Test
+    void aTaskCannotMoveAheadOfAnExplicitPreparationEvenAcrossStages() {
+        goal("force", "Force", "ordinary", List.of(), List.of());
+        goal("circle", "Circular motion", "ordinary", List.of(), List.of());
+        goal("curve", "Curve", "exam", List.of("force", "circle"), List.of());
+        var place = new LinkedHashMap<>(preparation("circle"));
+        place.put("acquisitionPlacement", true);
+        var order = Map.<String, Object>of("childOrder", Map.of("after", List.of(
+                Map.of("unit", "middle", "after", "lower"), Map.of("unit", "upper", "after", "middle"))));
+        var lower = section("lower", section("forces", entry("force")));
+        var upper = section("upper", section("motion", place), section("tasks", entry("curve")));
+        var ordered = view(sectionWith("course", order, lower, section("middle"), upper));
+        var result = apply(ordered);
+        assertThat(result.view()).isSameAs(ordered);
+        assertThat(result.placements()).containsExactly(new TaskUnitPlacement.Placement("curve", "tasks", Outcome.PLACED, null));
+
+        // Neither the display order nor an exclusion without a learning place constrains a move.
+        assertThat(apply(view(section("course", lower, upper))).moves()).hasSize(1);
+        place.remove("acquisitionPlacement");
+        assertThat(apply(ordered).moves()).hasSize(1);
+    }
+
     /** A stage with topic A (opening, two goals) and topic B (two goals), used by most cases. */
     private void topics() {
         goal("OA", "Einstieg A", "orientation", List.of(), List.of());

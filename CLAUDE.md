@@ -675,7 +675,15 @@ its section holds an ordinary or orientation goal; otherwise
 its unit is the lowest section holding every examined goal: above the task's
 section the task stays and closes that unit ("Abiturprüfung"), otherwise it
 moves to the end of that unit, several moved tasks in the order the learner's
-tree listed them before the rule (no title tie-break). A declared unit and a
+tree listed them before the rule (no title tie-break). Before a move, check every
+directly required preparation with an explicit learning place. If the
+destination precedes that place by the sibling order (`after`, including
+indirect edges between ancestors), keep the task in its authored section.
+For example, the task on a bend in the road needs centripetal force. It
+stays in Sek II even when the introduction to forces belongs to Sek I.
+The preparation confers no additional assessment credit.
+
+A declared unit and a
 unit a learning material binds (Hessian E.1 to E.3) take no moved task, so no
 E.1 task moves. A task that examines nothing or has no common section stays
 (level 2 `taskOutsideUnits`). The backend removes no section: that a section

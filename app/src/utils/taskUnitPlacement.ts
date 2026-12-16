@@ -13,7 +13,9 @@
  *   1. A task whose section holds an understanding goal (its own or below it) stays where the view puts it.
  *   2. Otherwise its unit is the lowest section that holds every goal it examines. If that unit lies above the task's
  *      own section, the task stays and closes that unit in its labelled group; otherwise it moves to the end of that
- *      unit, after the unit's goals and child units. Several moved tasks keep the order in which the learner's tree
+ *      unit, after the unit's goals and child units. It stays in its original section if the move would put it
+ *      before an explicit learning place of a directly required preparation in the projected sibling order.
+ *      Several moved tasks keep the order in which the learner's tree
  *      lists them before the rule (depth first in document order, inside one catalog subtree the order of
  *      `contains`; `ViewUnitProjection.targetOrder`), never a title order. A unit that takes no moved task is passed
  *      over to the section above: a declared unit (a section with a `learningUnit` object, view format 1.4), whose
@@ -111,6 +113,7 @@ export function materialBindsUnit(materials: readonly MapPracticeMaterial[], lan
 }
 
 type PlacementUnit = Pick<ProjectedViewUnit, 'id' | 'parentUnitId' | 'ownGoalIds' | 'childUnitIds' | 'preparationGoalIds' | 'declaration'>
+  & { after?: readonly string[] }
 
 /**
  * The rule on one view's units (in tree order, parents before their children). Pure: reads, never changes the units.
@@ -136,6 +139,27 @@ export function decideTaskUnitPlacement(projection: { units: readonly PlacementU
   }
   const owners = new Map<string, string[]>()
   for (const unit of units) for (const goalId of regularOwn(unit)) owners.set(goalId, [...owners.get(goalId) ?? [], unit.id])
+  // A preparation constrains when a task can be taken. It gives no extra credit.
+  // Check only the explicit sibling order at each level, including indirect links.
+  const preparedIn = new Map<string, string[]>()
+  for (const unit of units) for (const goalId of unit.preparationGoalIds) {
+    if (!owners.has(goalId)) preparedIn.set(goalId, [...preparedIn.get(goalId) ?? [], unit.id])
+  }
+  const precedes = (destination: string, preparation: string) => {
+    const earlier = new Set(chainOf(destination))
+    const pending = chainOf(preparation)
+    const seen = new Set<string>()
+    while (pending.length) {
+      const current = pending.pop()!
+      if (seen.has(current)) continue
+      seen.add(current)
+      for (const previous of byId.get(current)?.after ?? []) {
+        if (earlier.has(previous)) return true
+        pending.push(previous)
+      }
+    }
+    return false
+  }
   // The units whose total scope holds an understanding goal: bottom-up over the list in tree order.
   const holdsUnderstanding = new Set<string>()
   for (const unit of [...units].reverse()) {
@@ -157,7 +181,8 @@ export function decideTaskUnitPlacement(projection: { units: readonly PlacementU
   const movedInto = new Map<string, string[]>()
   for (const taskId of [...candidates.keys()].sort(treeOrder)) {
     const sectionId = candidates.get(taskId)!
-    const examinedGoalIds = [...new Set(graph.requiredAtomsOf(taskId))]
+    const required = [...new Set(graph.requiredAtomsOf(taskId))]
+    const examinedGoalIds = required
       .filter(goalId => goalId !== taskId && owners.has(goalId) && examinable(graph.kindOf(goalId))).sort()
     const place = (rule: TaskUnitRule, unitId: string | null) => { tasks.set(taskId, { rule, sectionId, unitId, examinedGoalIds }) }
     if ((sectionId !== null && holdsUnderstanding.has(sectionId)) || (owners.get(taskId)?.length ?? 0) > 1 || graph.placedMoreThanOnce?.(taskId)) {
@@ -172,7 +197,9 @@ export function decideTaskUnitPlacement(projection: { units: readonly PlacementU
     const unitId = chains[0].find(candidate => !takesNoMovedTask(candidate) && chains.every(chain => chain.includes(candidate)))
     if (unitId === undefined) place('staysNoCommonUnit', null)
     else if (sectionId !== null && chainOf(sectionId).includes(unitId)) place('closesUnitAbove', unitId)
-    else {
+    else if (sectionId !== null && required.some(id => preparedIn.get(id)?.some(section => precedes(unitId, section)))) {
+      place('stays', sectionId)
+    } else {
       place('moves', unitId)
       movedInto.set(unitId, [...movedInto.get(unitId) ?? [], taskId])
     }
