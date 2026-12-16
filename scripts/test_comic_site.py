@@ -21,7 +21,7 @@ from pathlib import Path
 import comic_sets
 import generate_comic_pages as pages
 from comic_sets import PROJECT_ROOT, ComicSet, load_comic_sets
-from generate_comic_oer_pdfs import encode_qr_matrix, generate_all_oer_pdfs
+from generate_comic_oer_pdfs import _normalize_winansi_text, encode_qr_matrix, generate_all_oer_pdfs
 
 CONTENT_PACKAGES = [PROJECT_ROOT / "content" / "skillpilot-comics-linalg" / "1.0.0" / "package.json"]
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
@@ -210,6 +210,10 @@ class ComicSiteTest(unittest.TestCase):
             self.assertIn(comic.get("learner", "Mia"), text, name)
             self.assertNotIn("**", text, f"{name}: raw markup in the sheet")
             self.assertNotRegex(text, r"\b[ABEPRT]\?[1T\b]", f"{name}: unmapped WinAnsi superscript in the sheet")
+            edition = comic[lang]
+            for field_name in ("title", "goalTitle", "coreIdea", "stumblingBlock", "openQuestion",
+                               "openQuestionAnswer", "prerequisites", "curriculumAnchor"):
+                _normalize_winansi_text(edition[field_name]).encode("cp1252")
 
     def test_the_qr_code_carries_the_address_that_opens_the_answer(self) -> None:
         for comic_set, comic, lang in self.editions():
