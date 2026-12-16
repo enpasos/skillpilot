@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 16. Dezember 2026 – Trägt Mathematik in sechs Halbjahren?
+
+**Was gelingt?** Der [Versuch](kanonischer-kurs-mathematik-versuch.md) ordnet alle 811 regulären Länderziele je einmal ein. Die lineare Verkettung steht vor der Entladung. Für Lernende gilt weiterhin die bisherige Karte.
+
+**Wo hakt es?** 28 Aufgaben der heutigen GK-Sicht verlangen ein künftiges LK-Ziel. 15 davon mischen beide Niveaus. Q3 im LK enthält 35 Bausteine.
+
+**Was prüfen wir jetzt?** Am Weg von der Änderungsrate zum Bestand prüfen wir, ob der GK allein trägt. Vor dem Umbau bleiben die Prüfung der Karte und die Erprobung im Coach offen.
+
 ## 16. Dezember 2026 – Wie bereitet Mathematik auf Physik vor?
 
 **Was gelingt?** In 70 von 115 Angeboten ist der Weg zur Momentangeschwindigkeit geprüft. Die Kursentscheidung ändert für Lernende noch keine Karte.

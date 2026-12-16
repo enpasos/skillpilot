@@ -6,8 +6,12 @@ C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfu
 
 ## Mathematik
 
+Der [Versuch mit sechs Halbjahren](kanonischer-kurs-mathematik-versuch.md) ergänzt die Einträge vom 15. Dezember. Beim Bau die [betroffenen Aufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/mathematik-g9-versuch-20261216/aufgaben.tsv) und die [Vorschläge zum Vorwissen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/mathematik-g9-versuch-20261216/vorwissen.tsv) je Einheit heranziehen. Die IDs bleiben erhalten.
+
 | Einheit | Was zu tun ist | Quelle |
 | --- | --- | --- |
+| `MA2.03` | `e02c58a2` und `09f47964` sowie `f9d284a3` und `b04d65dc` auf gleiche Leistung prüfen. Je Paar einen gemeinsamen Lernplatz sichern. | C |
+| `MA4.05b` | Einfachen Stichprobenschluss vor der Testidee `d1910e24` eigenständig prüfen. `5f328147` mit der Intervallrechnung im LK lassen. | C |
 | `MA2.07`, `MA2.22` | Umkehrfunktion (`c15fe32d`, `dbc13bb0`) vom Logarithmus (`06ce2b1b`, `04fe49bf`) trennen. `5dabf0b3` Wurzelfunktionen nach `MA2.07`, denn `dd6c5e08` verlangt es dort. Nachgeprüft. | G |
 | `MA2.22` | `6517427b` (Ableitung von $1/x^n$ und $\sqrt{x}$) zurück in den Kern. Nachgeprüft für NRW und Hessen. | G |
 | `MA2.21` | Produktregel `cf48c918` und Kettenregel bei Sinus und Kosinus `58d2f963` sind zwei Bausteine. Das „(LK)“ im Titel von `cf48c918` ist falsch, NRW verlangt die Produktregel im Grundkurs. Nachgeprüft. | C, G |
