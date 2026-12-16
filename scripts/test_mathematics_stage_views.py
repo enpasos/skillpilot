@@ -874,17 +874,24 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertIn(dict(unit=section['id'], after=f'{prefix}-q4-weitere-kompetenzen-sekii-j12-subject-content-'
                                    '248d7dc3-6d85-55b3-8859-584c79869d75'), parent['childOrder']['after'])
 
-    def test_bw_function_values_keep_the_published_section_id_in_year_9_10(self):
+    def test_bw_function_values_keep_the_published_section_id_after_functions_in_year_7_8(self):
         view = self.normalizer.normalize(read(VIEW_DIR / 'de-bw-seki.view.json'))
         published = 'math-layout-sekii-q-required-foundations-content-c9d92f32-167a-4006-a940-b8063a6ed434'
+        linear = 'math-layout-seki-j7-8-domain-linear'
+        concept = 'jg7_8_funktionen-seki-j7-8'
+
         def paths(nodes, parents=()):
             for node in nodes:
                 if node['kind'] == 'structure':
+                    if node['id'] == linear:
+                        self.assertIn(dict(unit=published, after=concept), node['childOrder']['after'])
+                        children = [child.get('id') for child in node['children']]
+                        self.assertEqual(children.index(published), children.index(concept) + 1)
                     if node['id'] == published:
                         yield parents, node['children']
                     yield from paths(node['children'], parents + (node['id'],))
         self.assertEqual(list(paths(view['rootNodes'])), [(
-            ('math-layout-root', 'sek1', 'math-layout-seki-j9-10'),
+            ('math-layout-root', 'sek1', 'math-layout-seki-j7-8', linear),
             [dict(kind='goalEntry', goalId='c65ecabf-d00b-4e2d-99ae-b64692325ffb',
                   projectionRole='prerequisiteOnly', acquisitionPlacement=True)])])
 
