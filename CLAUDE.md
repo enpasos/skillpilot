@@ -12,25 +12,39 @@ file: §0 provider/release decisions (dated log), §2 graph model and Personal
 Curriculum, §3 `Goal` fields, §4 mastery, §5 frontier, §7 conventions for new
 goals, §10 layers A/B/C, §11 ID and privacy, §12 AI adapters.
 
-**Gymnasium mathematics and physics (15 December 2026).**
-Follow [edition 3](docs/dev/kern-vertiefung-erweiterung.md#entscheidungen)
-before older plans. A coherent subject and independent solutions of new
-problems through full Abitur papers come before speed. Subject content
-determines the core, using Bavaria as a reference. Each Land determines its
+**Gymnasium mathematics and physics (16 December 2026).**
+The [canonical course](docs/dev/kanonischer-kurs-konzept.md) governs structure
+and GK scope. Follow [edition 3](docs/dev/kern-vertiefung-erweiterung.md#entscheidungen)
+for arcs and paths. A coherent subject and independent solutions of new
+problems through full Abitur papers come before speed. Each Land determines its
 compulsory topics. Check official coverage per block, keeping goal traceability.
 Check the performance even where the wording differs. Every upper secondary
 Physics course needs instantaneous and average velocity. See the [course
 comparison](docs/dev/momentangeschwindigkeit.md) for methods and timing.
-Depth extends the same idea. Breadth adds a new one. Both have separate tasks
-and cards. Keep the idea of hypothesis testing in the core and full tests as
-additions, compulsory where required.
+Without a Land, use G9. Keep grades 5–10 together without course labels or
+a core/addition split. Give topics of individual Länder separate blocks.
+Both introductory semesters are common. Choose GK or LK at Q1. Map every
+basic-level KMK and IQB pool requirement to a GK goal and justify further GK
+goals. Include both matrices and vector geometry. In Sek II, additions have
+their own tasks and cards. GK includes the test idea. LK includes GK, full
+tests, deeper work and every regular topic of the Länder. A Land may require
+any such topic in its GK.
 
-Consolidate the variants of `S1.06` in path A, then follow B and the remaining
+Each level of a topic has its own goals, task and one place per course.
+Use topics as attributes. Split distinct demands at stage boundaries.
+Teach prerequisites before first use across both subjects, starting with
+the intuitive mathematics physics needs. Then prefer the most frequent year
+across Länder and justify deviations and choices within ranges. Present the
+[mathematics trial](docs/dev/kanonischer-kurs-konzept.md#versuch) on a branch
+to the Product Owner before changing the views without a Land.
+
+After the trial consolidate the variants of `S1.06` in path A, then follow B and the remaining
 arcs. The Product Owner authorised starting the next sprint once its predecessor's
 goals are evidenced on `main`. Before building each path present its one-page
 story with two or three real published Abitur problems. The Product Owner
-approved path A and its examples on 15 December 2026. Until further notice,
-recommended paths have standing approval. Keep separate deletion approval.
+approved path A and its examples on 15 December 2026. Prepare new paths
+while awaiting approval and build their blocks only after it arrives.
+Keep separate deletion approval.
 Follow the independent review, automated checks of every offering, chat and
 adult trial rules in [AGENTS.md](AGENTS.md). Keep [unit findings](docs/dev/merkliste.md)
 with their blocks.
@@ -47,15 +61,15 @@ catalog of the subject. A Land or course is a time-ordered subset of it, and
 a learner without a Land gets the subject course directly. This lifts
 decision 1 of 30 November 2026 (units belong to the Hessian course), which
 was an intermediate step. Three rules make the projection work. Every
-canonical unit is cut into a core, with its own closing task and cards that
+upper secondary unit follows the core rule of 16 December, with its own closing task and cards that
 need only core goals, and optional extensions (Leistungskurs or a topic of
 single Länder) with their own task and cards, so that leaving an extension
 out leaves a complete, assessable unit. A goal a Land does not name but needs
 stays as a preparation (`prerequisiteOnly`) without its exam. A `requires`
 holds only what the next action needs and softer order is `after`, so the
 superset contradicts no admissible timeline of a Land. Every unit an agent
-touches in a sprint, Codex included, gets this cut in the canonical catalog;
-build no second cut of the same content for one Land. Decided, not built: the
+touches in a sprint, Codex included, gets the cut for its stage in the canonical catalog.
+Build no second cut of the same content for one Land. Decided, not built: the
 runtime still reads a unit as a section of the view or a catalog cluster
 (3 December 2026), and the decision changes no view, validator, stored plan
 or section ID. Open: how the sections of the existing Land views map onto the

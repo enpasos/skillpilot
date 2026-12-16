@@ -1,8 +1,16 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 15. Dezember 2026.** [Fassung 3](kern-vertiefung-erweiterung.md) gibt die Reihenfolge vor. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
+**Stand vom 16. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
+
+## 16. Dezember 2026 – Wie bereitet Mathematik auf Physik vor?
+
+**Was gelingt?** In 70 von 115 Angeboten ist der Weg zur Momentangeschwindigkeit geprüft. Die Kursentscheidung ändert für Lernende noch keine Karte.
+
+**Wo hakt es?** Dem heutigen LK ohne Landeswahl fehlen gegenüber den Ländersichten 92 Mathematik- und 83 Physikziele. Für den Kondensator muss die e-Funktion rechtzeitig zur Verfügung stehen.
+
+**Was prüfen wir jetzt?** Im [Versuch mit sechs Halbjahren](kanonischer-kurs-konzept.md#versuch) vergleichen wir GK-Anforderungen, den Bedarf der Physik und die Arbeitslast. Vor dem Umbau prüft der Product Owner das Ergebnis. Die Erprobung mit einer erwachsenen Person bleibt offen.
 
 ## 15. Dezember 2026 – Was zeigt der Tacho beim Rückwärtsfahren?
 

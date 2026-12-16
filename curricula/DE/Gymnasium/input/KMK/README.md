@@ -1,0 +1,26 @@
+# Länderübergreifende Quellen für Mathematik und Physik
+
+Für den kanonischen Grundkurs zählen die Bildungsstandards der Kultusministerkonferenz
+(KMK) für die Allgemeine Hochschulreife und die inhaltlichen Vereinbarungen des
+Instituts zur Qualitätsentwicklung im Bildungswesen (IQB) für die gemeinsamen
+Abituraufgabenpools der Länder.
+
+| Dokument | Beschluss oder Stand | PDF-Seiten | Fundstelle |
+| --- | --- | ---: | --- |
+| KMK · [Bildungsstandards im Fach Mathematik für die Allgemeine Hochschulreife](mathe_ahr_2012.pdf) | 18.10.2012 | 73 | [Abschnitt 2.2, mathematische Leitideen](mathe_ahr_2012.pdf#page=15) |
+| IQB · [Mathematik, inhaltliche Vereinbarungen zur Gestaltung der Aufgaben](iqb_M_inhaltliche_vereinbarungen.pdf) | 17.01.2022 | 3 | Abschnitte 1–4 einschließlich der allgemeinen Voraussetzungen |
+| KMK · [Bildungsstandards im Fach Physik für die Allgemeine Hochschulreife](physik_ahr_2020.pdf) | 18.06.2020 | 30 | [Abschnitt 2.6, Inhalte](physik_ahr_2020.pdf#page=20) |
+| IQB · [Physik, inhaltliche Vereinbarungen zur Gestaltung der Aufgaben](iqb_N_inhaltliche_vereinbarungen_physik.pdf) | 20.01.2022 | 7 | Abschnitte 1–3 |
+
+## Ergänzende Quellen
+
+| Dokument | Beschluss oder Stand | PDF-Seiten | Bezug |
+| --- | --- | ---: | --- |
+| KMK · [Eckpunkte für die curricularen Vorgaben der gymnasialen Oberstufe in den Fächern Biologie, Chemie, Physik](curriculare_vorgaben_2020.pdf) | 18.06.2020 | 16 | [Physik, Seiten 12–16](curriculare_vorgaben_2020.pdf#page=12) |
+| IQB · [Mathematik, Beschreibung der Struktur](iqb_M_struktur.pdf) | 19.06.2024 | 3 | Prüfungsteile, Arbeitszeit und Bewertung |
+| KMK · [Bildungsstandards für das Fach Mathematik für den Ersten und Mittleren Schulabschluss](msa_mathe_2022.pdf) | Fassung vom 23.06.2022 | 22 | Sekundarstufe I, mit [Korrektur vom 18.06.2026](msa_mathe_2022.pdf#page=16) |
+| KMK · [Politische Vorhaben zur Ländervereinbarung vom 15.10.2020, Bericht über die Umsetzung der Vorhaben](kmk_bericht_politische_vorhaben_2024.pdf) | 13.12.2024 | 44 | [Verzeichnis der Bildungsstandards, Seiten 41–42](kmk_bericht_politische_vorhaben_2024.pdf#page=41) |
+
+Die Links verwenden die Seitenzählung der PDF-Dateien. Die gedruckte Seitenzahl
+kann abweichen. Die acht archivierten Fassungen lassen sich in diesem Verzeichnis
+mit `sha256sum --check mathematik-physik.sha256` prüfen.
