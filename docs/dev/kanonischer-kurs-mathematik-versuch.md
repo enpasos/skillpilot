@@ -4,7 +4,7 @@
 
 **Mein Vorschlag ist, die sechs Halbjahre beizubehalten und die heutige Kursansicht vorerst unverändert zu lassen.** Die Reihenfolge funktioniert in der Rechnung mit den vorgeschlagenen Korrekturen. Bei einzelnen heutigen Grundkursaufgaben würde künftig LK-Wissen fehlen. Das größte Risiko im LK ist der Umfang von Q3.
 
-Eine Fahrt verbindet die ersten vier Halbjahre. Aus Messpunkten entsteht ein Modell. Die Steigung erklärt, wie schnell der Wagen gerade fährt. Ändert sich der Zeittakt, verändert sich auch die Geschwindigkeit. Aus dem Geschwindigkeitsverlauf lässt sich schließlich bestimmen, wo der Wagen ankommt. In der Physik lässt sich dieselbe Idee auf Strom und Ladung übertragen.
+Eine Fahrt verbindet die ersten vier Halbjahre. Aus Messpunkten entsteht ein Modell für den Ort des Wagens. Die Steigung des Ortsgraphen gibt die Geschwindigkeit mit ihrer Richtung an. Nimmt die Kamera doppelt so viele Bilder pro Sekunde auf, halbiert sich bei gleichförmiger Fahrt die Strecke zwischen zwei Aufnahmen. Die Geschwindigkeit bleibt gleich. Kennt man den Startort und den Geschwindigkeitsverlauf, lässt sich der Endort bestimmen. Dieselbe Idee verbindet Stromstärke und Ladung.
 
 ## Was Lernende in jedem Halbjahr neu können
 
