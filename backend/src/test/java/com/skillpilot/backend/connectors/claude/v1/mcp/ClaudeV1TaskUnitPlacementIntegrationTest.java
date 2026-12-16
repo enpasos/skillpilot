@@ -805,27 +805,28 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
                 new LearnerLearningPlanApi.ReconcileRequest(today))))).isEqualTo(Started.of(RADIAL_TASK));
     }
 
-    /**
-     * Measured, not changed: while the task's own prerequisites are open, it is not startable under its own focus, and
-     * continuation takes the subject's first goal, on the base as after the fix.
-     */
+    /** A stored task with open prerequisites resumes at its first eligible preparation, even
+     * when another preparation comes first in the subject. The task itself stays closed. */
     @ParameterizedTest(name = "{0}")
     @ValueSource(strings = {"GK", "LK"})
     void planContinuation_measured_aBlockOnAnEmptiedSectionWhoseTaskIsNotYetStartable(String course) throws Exception {
         HistoricBlock historic = historicBlock(course, false, false);
         pass(historic, Set.of(RADIAL_TASK), false);
         List<String> taskFrontier = atomicIds(learnerService.getUncompactedRichFrontierForFocus(learnerId, List.of(RADIAL_TASK)));
-        String subjectFirst = learnerService.getPersonalCurriculumSubjectFrontier(learnerId, PHYSICS).stream()
+        var available = learnerService.getPersonalCurriculumSubjectFrontier(learnerId, PHYSICS).stream()
                 .filter(entry -> "atomic".equals(entry.type()) && !entry.voluntaryStudy()).map(FrontierGoal::id)
-                .findFirst().orElseThrow();
+                .toList();
+        String lower = "65365dce-f33f-49d8-9516-42f75883aa86";
+        String upper = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
+        var prerequisites = topology().transitivePrerequisites(RADIAL_TASK);
+        assertThat(prerequisites).contains(lower).doesNotContain(upper);
+        assertThat(available.stream().filter(prerequisites::contains).findFirst()).contains(lower);
         var plan = learningPlans.getPlan(learnerId, PHYSICS, historic.today());
         Started resumed = rolledBack(() -> transition(learningPlans.resumeExplicitly(learnerId,
                 new LearnerLearningPlanApi.ReconcileRequest(historic.today()))));
-        System.out.println("PlanContinuationMeasure unprepared " + course + ": task frontier " + taskFrontier
-                + ", subject first " + subjectFirst + ", next " + plan.nextEligibleGoal() + ", resumed " + resumed);
         assertThat(taskFrontier).doesNotContain(RADIAL_TASK);
-        assertThat(plan.nextEligibleGoal().goalId()).isEqualTo(subjectFirst);
-        assertThat(resumed).isEqualTo(Started.of(subjectFirst));
+        assertThat(plan.nextEligibleGoal().goalId()).isEqualTo(lower);
+        assertThat(resumed).isEqualTo(Started.of(lower));
     }
 
     /**

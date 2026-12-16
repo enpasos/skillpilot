@@ -1089,8 +1089,12 @@ public class LearnerControllerIntegrationTest {
                 CANONICAL_PHYSICS_CROSS_STAGE_GK_PERSONAL_CONFIG);
 
         String cartOpening = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
+        // The qualitative comparison of falling bodies needs only the subject opening.
+        // It is independent of the cart. Uniform motion still waits for the cart opening.
+        String fallingBodies = "d9a6ea85-f7e8-5cbd-afe9-62596e22040d";
         JsonNode before = objectMapper.readTree(responseBody);
-        assertThat(jsonIds(before.path("stateMachine").path("goalOptions"))).containsExactly(cartOpening);
+        assertThat(jsonIds(before.path("stateMachine").path("goalOptions")))
+                .containsExactly(cartOpening, fallingBodies);
         // Keep the original plan and the projected results. Complete only the new opening.
         masteryRepository.saveAndFlush(new Mastery(learnerRepository.findById(learnerId).orElseThrow(), cartOpening, 1.0));
         JsonNode root = objectMapper.readTree(fetchLearnerStateBody());
