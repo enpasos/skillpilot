@@ -19,7 +19,7 @@ Durable curriculum semantics belong in `docs/concept/`, QA contracts in `docs/qa
 
 ## Mathematics and physics · next implementation steps
 
-The [canonical course](kanonischer-kurs-konzept.md) defines the sequence and course levels. See [the common subject design](kern-vertiefung-erweiterung.md) and [path A](weg-a-aenderung-und-bestand.md). The [draft problem](weg-a-lichtblitz.md) brings the two subjects together. The [velocity example](momentangeschwindigkeit.md) compares all 16 Länder. The [dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) and [unit notes](merkliste.md) give the inventory and open findings (German). The [skill graph](../concept/skill-graph/index.md) defines the rules in force.
+The [canonical course](kanonischer-kurs-konzept.md) defines the sequence and course levels. The [six-term mathematics trial](kanonischer-kurs-mathematik-versuch.md) checks that sequence against basic requirements and physics. See [the common subject design](kern-vertiefung-erweiterung.md) and [path A](weg-a-aenderung-und-bestand.md). The [draft problem](weg-a-lichtblitz.md) brings the two subjects together. The [velocity example](momentangeschwindigkeit.md) compares all 16 Länder. The [dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) and [unit notes](merkliste.md) give the inventory and open findings (German). The [skill graph](../concept/skill-graph/index.md) defines the rules in force.
 
 ## Stage plans and delivery
 
