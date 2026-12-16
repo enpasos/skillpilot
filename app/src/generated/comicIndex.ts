@@ -669,6 +669,102 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u6/u6-08-left-nullspace.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Matrizen als Vektoren: Warum dim M = m · n ist – und Unterräume eigene Basen brauchen!",
+        "path": "/comics/linear-algebra/u6b/matrix-spaces",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-01-matrix-spaces.de.oer.pdf"
+      },
+      "en": {
+        "title": "Matrices as Vectors: Why dim M = m · n — and Why Subspaces Need Their Own Bases!",
+        "path": "/comics/linear-algebra/u6b/matrix-spaces/en",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-01-matrix-spaces.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Schnitt & Summe zweier Unterräume: Warum man gemeinsame Richtungen nur einmal zählt!",
+        "path": "/comics/linear-algebra/u6b/intersection-sum",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-02-intersection-sum.de.oer.pdf"
+      },
+      "en": {
+        "title": "Intersection & Sum of Subspaces: Why Shared Directions Count Only Once!",
+        "path": "/comics/linear-algebra/u6b/intersection-sum/en",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-02-intersection-sum.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Matrizen vom Rang eins: Eine Spalte mal eine Zeile verrät alle vier Unterräume!",
+        "path": "/comics/linear-algebra/u6b/rank-one",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-03-rank-one.de.oer.pdf"
+      },
+      "en": {
+        "title": "Rank-One Matrices: One Column Times One Row Reveals All Four Subspaces!",
+        "path": "/comics/linear-algebra/u6b/rank-one/en",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-03-rank-one.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Inzidenzmatrix eines Graphen: Warum konstante Potentiale unsichtbar sind – bis man erdet!",
+        "path": "/comics/linear-algebra/u6b/incidence-matrix",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-04-incidence-matrix.de.oer.pdf"
+      },
+      "en": {
+        "title": "Incidence Matrix of a Graph: Why Constant Potentials Stay Invisible — Until You Ground a Node!",
+        "path": "/comics/linear-algebra/u6b/incidence-matrix/en",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-04-incidence-matrix.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kirchhoffsche Knotenregel Aᵀ · y = 0: Warum unabhängige Kreise den linken Nullraum aufspannen!",
+        "path": "/comics/linear-algebra/u6b/kirchhoff-loops",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-05-kirchhoff-loops.de.oer.pdf"
+      },
+      "en": {
+        "title": "Kirchhoff's Current Law Aᵀ · y = 0: Why Independent Loops Span the Left Nullspace!",
+        "path": "/comics/linear-algebra/u6b/kirchhoff-loops/en",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-05-kirchhoff-loops.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Spannbäume & eulersche Formel: Wie n − 1 kreisfreie Kanten alle unabhängigen Kreise zählen!",
+        "path": "/comics/linear-algebra/u6b/trees-euler",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-06-trees-euler.de.oer.pdf"
+      },
+      "en": {
+        "title": "Spanning Trees & Euler's Formula: How n − 1 Loop-Free Edges Count Every Independent Loop!",
+        "path": "/comics/linear-algebra/u6b/trees-euler/en",
+        "pdfPath": "/comics/linear-algebra/u6b/u6b-06-trees-euler.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -751,6 +847,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u6",
       "en": "/comics/linear-algebra/u6/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "0913a6db-1ef8-5a3b-964c-cb8079928ab2",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/linear-algebra/u6b",
+      "en": "/comics/linear-algebra/u6b/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",

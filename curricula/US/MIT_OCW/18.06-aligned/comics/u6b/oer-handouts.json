@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "linear-algebra",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitSlug": "u6b",
+  "unitId": "0913a6db-1ef8-5a3b-964c-cb8079928ab2",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Lineare Algebra",
+    "en": "Linear Algebra"
+  },
+  "courseNote": {
+    "de": "angelehnt an MIT 18.06 (MIT OpenCourseWare)",
+    "en": "aligned with MIT 18.06 (MIT OpenCourseWare)"
+  },
+  "unitTitle": {
+    "de": "Räume von Matrizen, Rang eins, Graphen und Netzwerke",
+    "en": "Matrix Spaces, Rank One, Graphs and Networks"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Lineare Algebra · Einheit U6b: Matrizenräume, Rang eins, Graphen & Netzwerke (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Unit U6b: Matrix Spaces, Rank One, Graphs & Networks (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-16",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-16",
+  "educationalLevel": {
+    "de": "Oberstufe Vertiefung und erstes Semester MINT",
+    "en": "Upper secondary enrichment and first-year university STEM"
+  },
+  "about": {
+    "de": [
+      "Lineare Algebra",
+      "Räume von Matrizen sowie Schnitt und Summe von Unterräumen",
+      "Matrizen vom Rang eins als Spalte mal Zeile",
+      "Inzidenzmatrix, kirchhoffsche Knotenregel, Spannbäume und eulersche Formel"
+    ],
+    "en": [
+      "Linear algebra",
+      "Matrix spaces and intersection and sum of subspaces",
+      "Rank-one matrices as a column times a row",
+      "Incidence matrices, Kirchhoff's current law, spanning trees and Euler's formula"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "matrix-spaces",
+      "assetSlug": "u6b-01-matrix-spaces",
+      "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+        "4fb40e58-58c1-5964-b58e-3347a8022b97"
+      ],
+      "de": {
+        "title": "Matrizen als Vektoren: Warum dim M = m · n ist – und Unterräume eigene Basen brauchen!",
+        "goalTitle": "Matrizen als Vektoren behandeln und eine Basis sowie die Dimension eines Matrizenraums bestimmen",
+        "summary": "Alle m×n-Matrizen bilden unter Addition und skalarer Multiplikation einen Vektorraum M der Dimension m·n; ein Unterraum wie die symmetrischen Matrizen benötigt oft eigene gekoppelte Basismatrizen.",
+        "coreIdea": "Matrizen desselben Formats m × n lassen sich Eintrag für Eintrag addieren und mit Zahlen skalieren (Nullvektor = Nullmatrix; das Matrixprodukt spielt hier keine Rolle): Sie bilden einen Vektorraum M der Dimension m · n mit den m · n Standardmatrizen (je eine 1, sonst 0) als Basis. Ein Unterraum von M muss keine Teilmenge dieser Standardbasis als Basis besitzen – bei symmetrischen 2×2-Matrizen sind die Nebendiagonalen gekoppelt, sodass [[0, 1], [1, 0]] als gemeinsame Basismatrix auftritt (dim = 3)!",
+        "stumblingBlock": "„Der Raum M aller 2×2-Matrizen hat die vier Standard-Basismatrizen E₁₁, E₁₂, E₂₁, E₂₂ – für obere Dreiecksmatrizen streiche ich einfach E₂₁ weg (dim = 3). Aber welche der vier streiche ich für die symmetrischen 2×2-Matrizen weg?!“",
+        "openQuestion": "Welche Dimension hat der Raum M aller 2×3-Matrizen – und warum bilden die invertierbaren 2×2-Matrizen KEINEN Unterraum des 2×2-Matrizenraums?",
+        "openQuestionAnswer": "Der Raum aller 2×3-Matrizen hat die Dimension 2 · 3 = 6 (sechs Standardmatrizen mit jeweils einer einzigen 1 und fünf Nullen). Die invertierbaren 2×2-Matrizen bilden keinen Unterraum, weil schon der Nullvektor – die 2×2-Nullmatrix – nicht invertierbar ist (und z. B. auch I + (−I) = 0 aus der Menge herausfällt).",
+        "prerequisites": "Vektorräume und Unterräume (U4-01), symmetrische Matrizen (U3-08) sowie Basis und Dimension (U6-02, U6-03).",
+        "learningPath": {
+          "before": "Symmetrische Matrizen (U3-08) & Dimension d (U6-03)",
+          "current": "U6b-01 · Matrizenräume M & gekoppelte Unterraumbasen",
+          "next": "Durchschnitt und Summe zweier Unterräume (U6b-02)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6b: Matrizenräume) · Brücke zur Sek II (eintragsweise Addition, Subtraktion und skalare Multiplikation von Matrizen, z. B. KCGO Hessen Q2.4 & Q2.5)",
+        "keywords": [
+          "Raum von Matrizen",
+          "Dimension Matrizenraum m mal n",
+          "Basis symmetrischer Matrizen",
+          "obere Dreiecksmatrizen Unterraum",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Matrizenräumen am Raum M aller 2×2-Matrizen (dim = 4): Obere Dreiecksmatrizen U nutzen drei Standardmatrizen E₁₁, E₁₂, E₂₂ (dim = 3), während symmetrische Matrizen S wegen a₂₁ = a₁₂ die gekoppelte Basismatrix [[0, 1], [1, 0]] zusammen mit E₁₁ und E₂₂ benötigen (ebenfalls dim = 3).",
+        "panels": [
+          "Panel 1 – Matrizen als Vektoren: Alle m×n-Matrizen bilden unter + und c·A einen Vektorraum M mit Nullmatrix als Nullvektor und dim M = m · n!",
+          "Panel 2 – Aminas Denkanstoß: Für obere 2×2-Dreiecksmatrizen streicht man aus {E₁₁, E₁₂, E₂₁, E₂₂} einfach E₂₁ weg – warum klappt bloßes Wegstreichen bei symmetrischen 2×2-Matrizen nicht?",
+          "Panel 3 – Standard-Teilmenge vs. gekoppelte Basis in M(2×2): Links hat U = [[a, b], [0, d]] die Basis {E₁₁, E₁₂, E₂₂} (dim U = 3). Rechts sind in S = [[a, b], [b, c]] beide Nebendiagonalstellen gleich: Weder E₁₂ noch E₂₁ liegt in S, sondern E₁₂ + E₂₁ = [[0, 1], [1, 0]] → Basis {E₁₁, E₁₂ + E₂₁, E₂₂} mit dim S = 3!",
+          "Panel 4 – Transfer auf 2×3-Matrizen & invertierbare 2×2-Matrizen: Wie groß ist dim M(2×3), und warum sind invertierbare 2×2-Matrizen kein Unterraum?"
+        ]
+      },
+      "en": {
+        "title": "Matrices as Vectors: Why dim M = m · n — and Why Subspaces Need Their Own Bases!",
+        "goalTitle": "Treat matrices as vectors and find a basis and the dimension of a matrix space",
+        "summary": "All m×n matrices under entrywise addition and scalar multiplication form a vector space M of dimension m·n; a subspace such as symmetric matrices often requires coupled basis matrices of its own.",
+        "coreIdea": "Matrices of the same m × n shape add and scale entry by entry (zero vector = zero matrix; matrix multiplication plays no part here): they form a vector space M of dimension m · n whose standard basis holds the m · n single-entry matrices (one 1, all else 0). A basis for M need not contain a basis for a subspace—symmetric 2×2 matrices couple both off-diagonal entries into the single basis matrix [[0, 1], [1, 0]], giving dimension 3!",
+        "stumblingBlock": "“The space M of all 2×2 matrices has the four standard basis matrices E₁₁, E₁₂, E₂₁, E₂₂—for upper triangular matrices I just drop E₂₁ (dim = 3). Which of the four do I drop for symmetric 2×2 matrices?!”",
+        "openQuestion": "What is the dimension of the space M of all 2×3 matrices—and why do the invertible 2×2 matrices NOT form a subspace of the 2×2 matrix space?",
+        "openQuestionAnswer": "The space of all 2×3 matrices has dimension 2 · 3 = 6 (six standard matrices, each holding a single 1 and five 0s). The invertible 2×2 matrices do not form a subspace because the zero vector—the 2×2 zero matrix—is not invertible (and sums such as I + (−I) = 0 also leave the set).",
+        "prerequisites": "Vector spaces and subspaces (U4-01), symmetric matrices (U3-08), and basis and dimension (U6-02, U6-03).",
+        "learningPath": {
+          "before": "Symmetric Matrices (U3-08) & Dimension d (U6-03)",
+          "current": "U6b-01 · Matrix Spaces M & Coupled Subspace Bases",
+          "next": "Intersection and Sum of Two Subspaces (U6b-02)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U6b: Matrix Spaces) · Upper Secondary Bridge (entrywise matrix addition and scalar multiplication)",
+        "keywords": [
+          "matrix space dimension mn",
+          "matrices as vectors",
+          "symmetric 2x2 basis",
+          "upper triangular matrix subspace",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on matrix spaces in M(2×2) (dim = 4): upper triangular matrices U take three standard matrices E₁₁, E₁₂, E₂₂ (dim = 3), whereas symmetric matrices S couple off-diagonal slots into [[0, 1], [1, 0]] alongside E₁₁ and E₂₂ (also dim = 3).",
+        "panels": [
+          "Panel 1 – Matrices as vectors: All m×n matrices under + and c·A form a vector space M with the zero matrix as 0 and dim M = m · n!",
+          "Panel 2 – Amina’s question: Dropping E₂₁ from {E₁₁, E₁₂, E₂₁, E₂₂} gives a basis for upper triangular 2×2 matrices—why can’t we just drop one for symmetric 2×2 matrices?",
+          "Panel 3 – Standard subset vs. coupled basis in M(2×2): Left card gives U = [[a, b], [0, d]] basis {E₁₁, E₁₂, E₂₂} (dim U = 3). Right card shows S = [[a, b], [b, c]] ties both off-diagonal slots together: neither E₁₂ nor E₂₁ lies in S, so E₁₂ + E₂₁ = [[0, 1], [1, 0]] joins E₁₁ and E₂₂ → dim S = 3!",
+          "Panel 4 – Quick check on 2×3 matrices & invertible 2×2 matrices: What is dim M(2×3), and why aren’t invertible 2×2 matrices a subspace?"
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "intersection-sum",
+      "assetSlug": "u6b-02-intersection-sum",
+      "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+        "857c1c46-5d94-5dfb-9697-9a9fd04103c3"
+      ],
+      "de": {
+        "title": "Schnitt & Summe zweier Unterräume: Warum man gemeinsame Richtungen nur einmal zählt!",
+        "goalTitle": "Den Durchschnitt und die Summe zweier Unterräume bestimmen und ihre vier Dimensionen verknüpfen",
+        "summary": "Die Vereinigung zweier Unterräume ist fast nie abgeschlossen unter Addition – erst ihre Summe S + T bildet wieder einen Unterraum, und es gilt dim S + dim T = dim(Schnitt) + dim(S + T).",
+        "coreIdea": "Der Durchschnitt zweier Unterräume S und T (alle Vektoren, die in beiden liegen) ist stets ein Unterraum. Ihre Vereinigung ist dagegen kein Unterraum, sobald keiner den anderen enthält, weil Summen s + t herausfallen. Die Summe S + T aller Vektoren s + t schließt diese Lücke zum kleinsten gemeinsamen Unterraum – und weil gemeinsame Basisrichtungen des Schnitts in dim S + dim T doppelt gezählt würden, gilt dim S + dim T = dim(Schnitt von S und T) + dim(S + T)!",
+        "stumblingBlock": "„Im 4D-Raum M aller 2×2-Matrizen haben die symmetrischen Matrizen S die Dimension 3 und die oberen Dreiecksmatrizen U ebenfalls die Dimension 3! Wieso ist ihre Vereinigung kein Unterraum – und wieso hat S + U nicht Dimension 3 + 3 = 6?!“",
+        "openQuestion": "Zwei verschiedene Ursprungsebenen P und Q in R³ (jeweils dim = 2) haben als Summe P + Q = R³ (dim = 3): Welche Dimension hat ihr Durchschnitt – und was für ein geometrisches Objekt in R³ ist er?",
+        "openQuestionAnswer": "Aus dim P + dim Q = dim(Durchschnitt) + dim(P + Q) folgt 2 + 2 = dim(Durchschnitt) + 3, also hat der Durchschnitt von P und Q die Dimension 1: Zwei verschiedene Ebenen durch (0, 0, 0) in R³ schneiden sich in einer Ursprungsgeraden!",
+        "prerequisites": "Unterräume in R² und R³ (U4-02), Dimension eines Vektorraums (U6-03) und Matrizenräume (U6b-01).",
+        "learningPath": {
+          "before": "Matrizenräume M & Unterraumbasen (U6b-01)",
+          "current": "U6b-02 · Durchschnitt, Summe S + T & Dimensionsformel",
+          "next": "Matrizen vom Rang eins als Spalte mal Zeile (U6b-03)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6b: Schnitt & Summe von Unterräumen) · Brücke zur Sek II (Lagebeziehungen und Schnittgeraden zweier Ebenen im Raum, z. B. KCGO Hessen Q2.3 LK)",
+        "keywords": [
+          "Durchschnitt und Summe von Unterräumen",
+          "Dimensionsformel Unterräume",
+          "Vereinigung kein Unterraum",
+          "Schnittgerade zweier Ebenen",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Durchschnitt und Summe für symmetrische 2×2-Matrizen S (dim 3) und obere Dreiecksmatrizen U (dim 3): [[0, 1], [1, 0]] + [[0, 1], [0, 0]] = [[0, 2], [1, 0]] sprengt die Vereinigung, während S + U = M (dim 4) und der Schnitt D (Diagonalmatrizen, dim 2) die Bilanz 3 + 3 = 2 + 4 erfüllen.",
+        "panels": [
+          "Panel 1 – Summe statt Vereinigung & Dimensionsbilanz: S + T = {s + t} ist immer ein Unterraum, und dim S + dim T = dim(Schnitt) + dim(S + T)!",
+          "Panel 2 – Noahs Denkanstoß: Symmetrische Matrizen S (dim 3) und obere Dreiecksmatrizen U (dim 3) leben beide in M(2×2) (dim 4) – wieso scheitert die Vereinigung, und wohin verschwinden 2 Dimensionen bei 3 + 3?",
+          "Panel 3 – Lücke schließen & Schnitt abziehen in M(2×2): Links fällt [[0, 1], [1, 0]] + [[0, 1], [0, 0]] = [[0, 2], [1, 0]] aus der Vereinigung heraus, aber [[a, b], [c, d]] = [[a, c], [c, d]] + [[0, b−c], [0, 0]] zeigt S + U = M (dim = 4)! Rechts sind Matrizen in S und U zugleich Diagonalmatrizen D (dim = 2) → 3 + 3 − 2 = 4!",
+          "Panel 4 – Geometrie-Check in R³ an zwei verschiedenen Ursprungsebenen P und Q (je dim = 2, P + Q = R³): Welche Dimension und Form hat ihr Schnitt?"
+        ]
+      },
+      "en": {
+        "title": "Intersection & Sum of Subspaces: Why Shared Directions Count Only Once!",
+        "goalTitle": "Find the intersection and sum of two subspaces and relate all four dimensions",
+        "summary": "The union of two subspaces almost never stays closed under addition—their sum S + T forms the smallest subspace containing both, with dim S + dim T = dim(intersection) + dim(S + T).",
+        "coreIdea": "The intersection of two subspaces S and T (vectors lying in both) is always a subspace. Their union fails to be a subspace whenever neither contains the other, because sums s + t escape the union. The sum S + T of all vectors s + t closes that gap into a true subspace—and because basis directions in the intersection would be counted twice in dim S + dim T, the four dimensions always satisfy dim S + dim T = dim(intersection of S and T) + dim(S + T)!",
+        "stumblingBlock": "“Inside the 4D space M of all 2×2 matrices, symmetric matrices S have dimension 3 and upper triangular matrices U also have dimension 3! Why isn’t their union a subspace—and why doesn’t S + U have dimension 3 + 3 = 6?!”",
+        "openQuestion": "Two distinct origin planes P and Q in R³ (each of dim = 2) have sum P + Q = R³ (dim = 3): what is the dimension of their intersection—and what geometric object in R³ is it?",
+        "openQuestionAnswer": "From dim P + dim Q = dim(intersection) + dim(P + Q) we get 2 + 2 = dim(intersection) + 3, so the intersection of P and Q has dimension 1: two distinct planes through (0, 0, 0) in R³ meet along an origin line!",
+        "prerequisites": "Subspaces of R² and R³ (U4-02), dimension of a vector space (U6-03), and matrix spaces (U6b-01).",
+        "learningPath": {
+          "before": "Matrix Spaces M & Subspace Bases (U6b-01)",
+          "current": "U6b-02 · Intersection, Sum S + T & Dimension Formula",
+          "next": "Rank-One Matrices as Column Times Row (U6b-03)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U6b: Intersection & Sum of Subspaces) · Upper Secondary Bridge (intersection line of two planes in R³)",
+        "keywords": [
+          "intersection and sum of subspaces",
+          "subspace dimension formula",
+          "union of subspaces not closed",
+          "intersection of two planes",
+          "MIT 18.06",
+          "OER linear algebra worksheet",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on subspace intersection and sum for symmetric 2×2 matrices S (dim 3) and upper triangular matrices U (dim 3): [[0, 1], [1, 0]] + [[0, 1], [0, 0]] = [[0, 2], [1, 0]] leaves the union, while S + U = M (dim 4) and intersection D (diagonal matrices, dim 2) satisfy 3 + 3 = 2 + 4.",
+        "panels": [
+          "Panel 1 – Sum beats union & dimension balance: S + T = {s + t} is always a subspace, with dim S + dim T = dim(intersection) + dim(S + T)!",
+          "Panel 2 – Noah’s question: Symmetric S (dim 3) and upper triangular U (dim 3) both sit inside M(2×2) (dim 4)—why does their union fail, and why isn’t dim(S + U) = 6?",
+          "Panel 3 – Closing the union & subtracting overlap in M(2×2): Left card shows [[0, 1], [1, 0]] + [[0, 1], [0, 0]] = [[0, 2], [1, 0]] escapes the union, while [[a, b], [c, d]] = [[a, c], [c, d]] + [[0, b−c], [0, 0]] proves S + U = M (dim = 4)! Right card shows S and U overlap in diagonal matrices D (dim = 2) → 3 + 3 − 2 = 4!",
+          "Panel 4 – Geometry check in R³ on two distinct origin planes P and Q (each dim = 2, P + Q = R³): What dimension and shape does their intersection have?"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "rank-one",
+      "assetSlug": "u6b-03-rank-one",
+      "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "304111dd-426b-520b-a275-3fa37da1b0e0",
+        "54cfe5ce-693e-5d4a-ac1b-009570fbbc11"
+      ],
+      "de": {
+        "title": "Matrizen vom Rang eins: Eine Spalte mal eine Zeile verrät alle vier Unterräume!",
+        "goalTitle": "Eine Matrix vom Rang eins als Spalte mal Zeile u · vᵀ zerlegen und ihre vier Unterräume ablesen",
+        "summary": "Jede Matrix vom Rang 1 ist ein äußeres Produkt A = u · vᵀ (Spalte mal Zeile); u spannt C(A) auf, v spannt C(Aᵀ) auf, vᵀ·x = 0 beschreibt N(A) und uᵀ·y = 0 beschreibt N(Aᵀ).",
+        "coreIdea": "Bei einer m×n-Matrix A vom Rang 1 ist jede Spalte ein Vielfaches einer Nichtnullspalte u und jede Zeile ein Vielfaches einer Nichtnullzeile vᵀ: Darum lässt sich A immer als A = u · vᵀ (m×1 mal 1×n) schreiben! Ohne Elimination liest man sofort ab: C(A) ist die Gerade durch u, C(Aᵀ) die Gerade durch v, N(A) wird durch die eine Gleichung vᵀ·x = 0 (dim = n − 1) und N(Aᵀ) durch uᵀ·y = 0 (dim = m − 1) beschrieben. Weil r solcher Rang-1-Bausteine sich zu Rang r addieren können (und 0 Rang 0 hat), bilden Rang-1-Matrizen keinen Unterraum!",
+        "stumblingBlock": "„Eine 3×3-Matrix hat doch 9 Einträge! Wieso stecken bei Rang r = 1 alle 9 Zahlen – und auf einen Blick alle vier Unterräume – in einer einzigen Spalte u mal einer einzigen Zeile vᵀ?!“",
+        "openQuestion": "Die 3×2-Matrix H hat als erste Spalte (0, 0, 0) und als zweite Spalte (4, −2, 6): Wie lautet H als Spalte mal Zeile u · vᵀ – und welche Vektoren liegen im Nullraum N(H)?",
+        "openQuestionAnswer": "Wähle die Nichtnullspalte u = (4, −2, 6) (oder (2, −1, 3)) und die Spaltengewichte vᵀ = [0, 1] (bzw. [0, 2]): H = [4, −2, 6]ᵀ · [0, 1]. Aus vᵀ · x = 0·x₁ + 1·x₂ = 0 folgt x₂ = 0; N(H) ist also die Gerade aller Vielfachen von (1, 0) mit dim N(H) = 2 − 1 = 1.",
+        "prerequisites": "Spalte-mal-Zeile-Multiplikation (U2-03), die vier Unterräume (U6-06) und Matrizenräume (U6b-01).",
+        "learningPath": {
+          "before": "Vier Unterräume (U6-06) & Matrizenräume (U6b-01)",
+          "current": "U6b-03 · Rang-eins-Zerlegung A = u · vᵀ & Rang-r-Bausteine",
+          "next": "Abschlussaufgabe 1 & Inzidenzmatrix eines Graphen (U6b-04)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6b: Matrizen vom Rang eins) · Brücke zur Sek II (Matrizenmultiplikation und kollineare Vektoren, z. B. KCGO Hessen Q2.2, Q2.4 & Q2.5)",
+        "keywords": [
+          "Matrix vom Rang eins",
+          "Spalte mal Zeile äußeres Produkt",
+          "vier Unterräume aus Faktoren ablesen",
+          "Rang eins kein Unterraum",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Rang-eins-Matrizen an A = [[2, −4, 6], [−1, 2, −3], [3, −6, 9]] = [2, −1, 3]ᵀ · [1, −2, 3]: C(A) = Vielfache von (2, −1, 3), C(Aᵀ) = Vielfache von (1, −2, 3), N(A) : x₁ − 2x₂ + 3x₃ = 0 (dim 2), N(Aᵀ) : 2y₁ − y₂ + 3y₃ = 0 (dim 2); Summen aus Rang-1-Bausteinen erzeugen höheren Rang, daher kein Unterraum.",
+        "panels": [
+          "Panel 1 – Rezept für Rang 1: Nimm eine Nichtnullspalte u und schreibe die Spaltenfaktoren in vᵀ → A = u · vᵀ (m×1 mal 1×n)!",
+          "Panel 2 – Mias Denkanstoß: Wieso genügen bei Rang 1 eine Spalte u und eine Zeile vᵀ für alle 9 Einträge einer 3×3-Matrix und sofort alle vier Unterräume?",
+          "Panel 3 – Alle vier Räume ohne Elimination & Baustein-Prinzip: Links liefert A = [[2, −4, 6], [−1, 2, −3], [3, −6, 9]] = [2, −1, 3]ᵀ · [1, −2, 3] direkt C(A) durch u, C(Aᵀ) durch v, N(A) über x₁ − 2x₂ + 3x₃ = 0 (dim 2) und N(Aᵀ) über 2y₁ − y₂ + 3y₃ = 0 (dim 2). Rechts bauen r Rang-1-Produkte Rang r auf – deshalb bilden Rang-1-Matrizen keinen Unterraum (0 hat Rang 0, Summen können Rang 2 haben)!",
+          "Panel 4 – Start bei Nullspalte an der 3×2-Matrix H mit Spalten (0, 0, 0) und (4, −2, 6): Wie lautet u · vᵀ, und was ist N(H)?"
+        ]
+      },
+      "en": {
+        "title": "Rank-One Matrices: One Column Times One Row Reveals All Four Subspaces!",
+        "goalTitle": "Factor a rank-one matrix as a column times a row u · vᵀ and read off its four subspaces",
+        "summary": "Every rank-1 matrix is an outer product A = u · vᵀ (column times row); u spans C(A), v spans C(Aᵀ), vᵀ·x = 0 defines N(A), and uᵀ·y = 0 defines N(Aᵀ).",
+        "coreIdea": "In an m×n matrix A of rank 1, every column is a multiple of one nonzero column u and every row is a multiple of one nonzero row vᵀ: thus A always factors as A = u · vᵀ (m×1 times 1×n)! With zero elimination you read off all four subspaces: C(A) is the line through u, C(Aᵀ) is the line through v, N(A) is given by the single equation vᵀ·x = 0 (dim = n − 1), and N(Aᵀ) by uᵀ·y = 0 (dim = m − 1). Because r rank-1 building blocks can add up to rank r (and 0 has rank 0), rank-1 matrices do not form a subspace!",
+        "stumblingBlock": "“A 3×3 matrix has 9 entries! When rank r = 1, how can one single column u times one single row vᵀ capture all 9 numbers—and reveal all four subspaces on sight?!”",
+        "openQuestion": "The 3×2 matrix H has first column (0, 0, 0) and second column (4, −2, 6): how do you write H as a column times a row u · vᵀ—and which vectors lie in the nullspace N(H)?",
+        "openQuestionAnswer": "Pick nonzero column u = (4, −2, 6) (or (2, −1, 3)) with column weights vᵀ = [0, 1] (or [0, 2]): H = [4, −2, 6]ᵀ · [0, 1]. Then vᵀ · x = 0·x₁ + 1·x₂ = 0 forces x₂ = 0, so N(H) is the line of all multiples of (1, 0) with dim N(H) = 2 − 1 = 1.",
+        "prerequisites": "Column-times-row multiplication (U2-03), the four subspaces (U6-06), and matrix spaces (U6b-01).",
+        "learningPath": {
+          "before": "Four Subspaces (U6-06) & Matrix Spaces (U6b-01)",
+          "current": "U6b-03 · Rank-One Factorization A = u · vᵀ & Rank-r Blocks",
+          "next": "Closing Task 1 & Incidence Matrix of a Graph (U6b-04)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U6b: Rank-One Matrices) · Upper Secondary Bridge (matrix multiplication and collinear column/row vectors)",
+        "keywords": [
+          "rank one matrix",
+          "column times row outer product",
+          "four subspaces of rank one matrix",
+          "rank one matrices not a subspace",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on rank-one matrices for A = [[2, −4, 6], [−1, 2, −3], [3, −6, 9]] = [2, −1, 3]ᵀ · [1, −2, 3]: C(A) = multiples of (2, −1, 3), C(Aᵀ) = multiples of (1, −2, 3), N(A) : x₁ − 2x₂ + 3x₃ = 0 (dim 2), N(Aᵀ) : 2y₁ − y₂ + 3y₃ = 0 (dim 2); sums of rank-1 blocks build higher rank, so not a subspace.",
+        "panels": [
+          "Panel 1 – Rank-1 recipe: Pick one nonzero column u and put the column multipliers into row vᵀ → A = u · vᵀ (m×1 times 1×n)!",
+          "Panel 2 – Mia’s question: How can one column u and one row vᵀ determine all 9 entries of a rank-1 3×3 matrix and expose all four subspaces at once?",
+          "Panel 3 – Four subspaces without elimination & building-block rule: Left card factors A = [[2, −4, 6], [−1, 2, −3], [3, −6, 9]] = [2, −1, 3]ᵀ · [1, −2, 3] to read C(A) from u, C(Aᵀ) from v, N(A) : x₁ − 2x₂ + 3x₃ = 0 (dim 2), and N(Aᵀ) : 2y₁ − y₂ + 3y₃ = 0 (dim 2). Right card notes r rank-1 blocks add to rank r—so rank-1 matrices are no subspace (0 has rank 0, sums can jump to rank 2)!",
+          "Panel 4 – Zero first column on 3×2 matrix H with columns (0, 0, 0) and (4, −2, 6): How does H factor as u · vᵀ, and what is N(H)?"
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "incidence-matrix",
+      "assetSlug": "u6b-04-incidence-matrix",
+      "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "5e893892-393e-5df0-b705-fb3b3458122f",
+        "6f09c97e-779b-500b-8092-3fb9696aa5bb"
+      ],
+      "de": {
+        "title": "Inzidenzmatrix eines Graphen: Warum konstante Potentiale unsichtbar sind – bis man erdet!",
+        "goalTitle": "Die Inzidenzmatrix eines gerichteten Graphen aufstellen, N(A) und Rang bestimmen und Erdung deuten",
+        "summary": "In der m×n-Inzidenzmatrix A trägt Kante i → j bei i eine −1 und bei j eine +1, sodass A·x alle Potentialdifferenzen x_j − x_i liefert; im zusammenhängenden Netz ist N(A) = c·(1,…,1), r = n − 1, und Erdung macht n − 1 Spalten unabhängig.",
+        "coreIdea": "Für einen gerichteten Graphen mit n Knoten (Spalten) und m Kanten (Zeilen) steht in Zeile k einer Kante i → j genau −1 in Spalte i, +1 in Spalte j und sonst 0. Für Knotenpotentiale x = (x₁, …, xₙ) listet A · x die Potentialdifferenzen x_j − x_i längs aller Kanten auf. Im zusammenhängenden Graphen verschwinden alle Differenzen genau bei gleichen Potentialen x₁ = … = xₙ: N(A) ist die Gerade aller Vielfachen von (1, …, 1), also dim N(A) = 1 und Rang r = n − 1! Erdet man einen Knoten (Potential = 0), entfällt seine Spalte und die übrigen n − 1 Spalten sind linear unabhängig.",
+        "stumblingBlock": "„Unser zusammenhängendes Netz hat 5 Kanten für nur 4 Knoten – trotzdem sind die 4 Spalten seiner 5×4-Inzidenzmatrix A linear abhängig! Wieso verschwindet der Vektor (1, 1, 1, 1) auf jeder einzelnen Kante?!“",
+        "openQuestion": "Ein zusammenhängender gerichteter Graph besitzt n = 7 Knoten und m = 10 Kanten: Wie groß sind dim N(A) und der Rang r seiner 10×7-Inzidenzmatrix A – und wie viele linear unabhängige Spalten bleiben übrig, wenn man Knoten 1 erdet?",
+        "openQuestionAnswer": "Weil der Graph zusammenhängt, besteht N(A) nur aus den Vielfachen des konstanten Potentialvektors (1, 1, 1, 1, 1, 1, 1): dim N(A) = 1 und Rang r = n − 1 = 7 − 1 = 6. Erdet man Knoten 1 (x₁ = 0), streicht man Spalte 1 und erzwingt den Versatz 0 – alle 6 verbleibenden Spalten sind linear unabhängig!",
+        "prerequisites": "Matrix-Vektor-Produkt A · x (U1-04), lineare Unabhängigkeit (U6-01) sowie Basis und Dimension des Nullraums dim N(A) = n − r (U6-05).",
+        "learningPath": {
+          "before": "Basis & Dimension des Nullraums dim N(A) = n − r (U6-05)",
+          "current": "U6b-04 · Inzidenzmatrix A, Potentialdifferenzen & Erdung",
+          "next": "Kirchhoffsche Knotenregel Aᵀ · y = 0 & Maschenströme (U6b-05)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6b: Graphen & Inzidenzmatrizen) · Brücke zur Sek II (Zustands- und Übergangsgraphen sowie Matrix-Vektor-Multiplikation, z. B. KCGO Hessen Q2.4 & Q2.5)",
+        "keywords": [
+          "Inzidenzmatrix gerichteter Graph",
+          "Potentialdifferenzen Nullraum",
+          "Rang n minus 1 zusammenhängender Graph",
+          "Knoten erden Spalten unabhängig",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur 5×4-Inzidenzmatrix A eines zusammenhängenden Netzes mit 4 Knoten und 5 Kanten (1→2, 2→3, 1→3, 3→4, 2→4): A·x bildet alle Differenzen x_j − x_i, sodass A·x = 0 genau x₁ = x₂ = x₃ = x₄ = c erzwingt (Basis (1,1,1,1), dim N(A) = 1, Rang r = 3); Erdung x₄ = 0 macht Spalten 1 bis 3 unabhängig.",
+        "panels": [
+          "Panel 1 – Aufbau von A (m Kanten × n Knoten): Kante i → j setzt −1 bei Start i und +1 bei Ziel j → A · x listet alle Potentialdifferenzen x_j − x_i!",
+          "Panel 2 – Leos Denkanstoß: Trotz 5 Kanten auf nur 4 Knoten sind die 4 Spalten von A abhängig – warum bemerkt keine einzige Kante einen gemeinsamen Versatz c · (1, 1, 1, 1)?",
+          "Panel 3 – Differenzen lesen ohne Elimination (Netz mit n = 4 Knoten, m = 5 Kanten 1→2, 2→3, 1→3, 3→4, 2→4): Links zeigt die 5×4-Matrix A alle Differenzen x₂−x₁ bis x₄−x₂. Rechts erzwingt A·x = 0 im zusammenhängenden Netz x₁ = x₂ = x₃ = x₄ = c → Basis {(1, 1, 1, 1)} von N(A), dim N(A) = 1, Rang r = 4 − 1 = 3; Erdung x₄ = 0 macht Spalten 1, 2, 3 unabhängig!",
+          "Panel 4 – Netz-Check bei n = 7 Knoten und m = 10 Kanten: Wie groß sind dim N(A) und Rang r, und wie viele unabhängige Spalten bleiben nach Erdung von Knoten 1?"
+        ]
+      },
+      "en": {
+        "title": "Incidence Matrix of a Graph: Why Constant Potentials Stay Invisible — Until You Ground a Node!",
+        "goalTitle": "Build the incidence matrix of a directed graph, find N(A) and its rank, and interpret grounding",
+        "summary": "In the m×n incidence matrix A, edge i → j places −1 in column i and +1 in column j so A·x lists all potential differences x_j − x_i; on a connected graph N(A) = c·(1,…,1), r = n − 1, and grounding leaves n − 1 independent columns.",
+        "coreIdea": "For a directed graph with n nodes (columns) and m edges (rows), the row of edge i → j holds −1 in column i, +1 in column j, and 0 elsewhere. Acting on node potentials x = (x₁, …, xₙ), A · x lists the potential differences x_j − x_i across all edges. On a connected graph, all differences vanish precisely when x₁ = … = xₙ: N(A) is the line of multiples of (1, …, 1), giving dim N(A) = 1 and rank r = n − 1! Grounding one node (setting its potential to 0) removes its column and leaves n − 1 linearly independent columns.",
+        "stumblingBlock": "“Our connected network has 5 edges across only 4 nodes—yet the 4 columns of its 5×4 incidence matrix A are still dependent! Why does the vector (1, 1, 1, 1) vanish across every single edge?!”",
+        "openQuestion": "A connected directed graph has n = 7 nodes and m = 10 edges: what are dim N(A) and the rank r of its 10×7 incidence matrix A—and how many independent columns remain once Node 1 is grounded?",
+        "openQuestionAnswer": "Because the graph is connected, N(A) consists strictly of multiples of the constant potential vector (1, 1, 1, 1, 1, 1, 1): dim N(A) = 1 and rank r = n − 1 = 7 − 1 = 6. Grounding Node 1 (x₁ = 0) removes Column 1 and forces the shift to 0—leaving all 6 remaining columns independent!",
+        "prerequisites": "Matrix-vector product A · x (U1-04), linear independence (U6-01), and nullspace basis and dimension dim N(A) = n − r (U6-05).",
+        "learningPath": {
+          "before": "Nullspace Basis & Dimension dim N(A) = n − r (U6-05)",
+          "current": "U6b-04 · Incidence Matrix A, Potential Differences & Grounding",
+          "next": "Kirchhoff's Current Law Aᵀ · y = 0 & Loop Currents (U6b-05)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U6b: Graphs & Incidence Matrices) · Upper Secondary Bridge (state and transition graphs and matrix-vector products)",
+        "keywords": [
+          "incidence matrix directed graph",
+          "potential differences nullspace",
+          "connected graph rank n minus 1",
+          "grounding a node independent columns",
+          "MIT 18.06",
+          "OER linear algebra worksheet",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the 5×4 incidence matrix A of a connected 4-node, 5-edge network (1→2, 2→3, 1→3, 3→4, 2→4): A·x lists differences x_j − x_i so A·x = 0 forces x₁ = x₂ = x₃ = x₄ = c (basis (1,1,1,1), dim N(A) = 1, rank r = 3); grounding x₄ = 0 makes Columns 1 to 3 independent.",
+        "panels": [
+          "Panel 1 – Building A (m edges × n nodes): Edge i → j puts −1 at start i and +1 at end j → A · x lists every potential difference x_j − x_i!",
+          "Panel 2 – Leo’s question: Even with 5 edges on just 4 nodes, A’s 4 columns are dependent—why does every edge miss a uniform shift c · (1, 1, 1, 1)?",
+          "Panel 3 – Nullspace & rank without elimination (n = 4 nodes, m = 5 edges 1→2, 2→3, 1→3, 3→4, 2→4): Left card displays 5×4 matrix A and differences x₂−x₁ through x₄−x₂. Right card shows A·x = 0 on a connected graph forces x₁ = x₂ = x₃ = x₄ = c → basis {(1, 1, 1, 1)}, dim N(A) = 1, rank r = 4 − 1 = 3; grounding x₄ = 0 makes Columns 1, 2, 3 independent!",
+          "Panel 4 – Network check for n = 7 nodes and m = 10 edges: What are dim N(A) and rank r, and how many independent columns stay after grounding Node 1?"
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "kirchhoff-loops",
+      "assetSlug": "u6b-05-kirchhoff-loops",
+      "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+        "436532fe-cee6-5a13-a4be-05522435937b"
+      ],
+      "de": {
+        "title": "Kirchhoffsche Knotenregel Aᵀ · y = 0: Warum unabhängige Kreise den linken Nullraum aufspannen!",
+        "goalTitle": "Die kirchhoffsche Knotenregel als Aᵀ · y = 0 schreiben und aus Kreisen eine Basis von N(Aᵀ) bestimmen",
+        "summary": "Aᵀ · y = 0 gleicht an jedem Knoten zu- und abfließende Kantenströme aus; jeder Kreisstrom (+1 mit Pfeil, −1 gegen Pfeil) liegt in N(Aᵀ), und im zusammenhängenden Netz bilden m − n + 1 unabhängige Kreise eine Basis!",
+        "coreIdea": "Tragen die m Kanten die Ströme y = (y₁, …, y_m), hat Zeile j von Aᵀ genau +1 für jede in Knoten j hineinführende Kante und −1 für jede hinausführende Kante: Aᵀ · y = 0 ist exakt die kirchhoffsche Knotenregel! Ein Umlaufstrom um einen geschlossenen Kreis (+1 in Pfeilrichtung, −1 gegen Pfeilrichtung) gleicht sich an jedem Knoten aus und liegt in N(Aᵀ). Im zusammenhängenden Netz gilt dim N(Aᵀ) = m − r = m − n + 1: Genau so viele unabhängige Maschenströme bilden eine Basis, während jeder weitere Kreis eine Linearkombination von ihnen ist!",
+        "stumblingBlock": "„Unser Netz mit 4 Knoten und 5 Kanten hat doch DREI sichtbare Kreise – Dreieck links, Dreieck rechts UND das große Außen-Viereck! Wieso hat der linke Nullraum N(Aᵀ) dann nur Dimension m − r = 5 − 3 = 2 statt 3?!“",
+        "openQuestion": "Ein zusammenhängendes Stromnetz mit n = 4 Knoten und m = 3 Kanten besitzt gar keinen geschlossenen Kreis (ein Baum): Welche Dimension hat sein linker Nullraum N(Aᵀ) – und welcher einzige Stromvektor y erfüllt dann Aᵀ · y = 0?",
+        "openQuestionAnswer": "Wegen r = n − 1 = 3 gilt dim N(Aᵀ) = m − r = 3 − 3 = 0! Ohne geschlossenen Kreis kann nirgends ein Kreisstrom fließen – der einzige ausgeglichene Stromvektor mit Aᵀ · y = 0 ist der Nullstrom y = (0, 0, 0).",
+        "prerequisites": "Die vier Unterräume mit dim N(Aᵀ) = m − r (U6-06) sowie Inzidenzmatrix A und ihr Rang r = n − 1 (U6b-04).",
+        "learningPath": {
+          "before": "Inzidenzmatrix A & Rang r = n − 1 (U6b-04) & Vier Unterräume (U6-06)",
+          "current": "U6b-05 · Kirchhoffsche Knotenregel Aᵀ · y = 0 & Maschenbasis",
+          "next": "Spannbäume & eulersche Formel n − m + l = 1 (U6b-06)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6b: Kirchhoffsche Knotenregel & linker Nullraum) · Brücke zur Sek II (systematisches Lösen unterbestimmter linearer Gleichungssysteme und Deutung ihrer Lösungsmengen, z. B. KCGO Hessen Q2.3)",
+        "keywords": [
+          "kirchhoffsche Knotenregel Matrix",
+          "linker Nullraum Inzidenzmatrix",
+          "Maschenströme Basis Kreisraum",
+          "Außenkreis Summe innerer Kreise",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur kirchhoffschen Knotenregel Aᵀ·y = 0 am Netz mit 4 Knoten und 5 Kanten (1→2, 2→3, 1→3, 3→4, 2→4): Maschenstrom u₁ = (1, 1, −1, 0, 0) um Dreieck 1–2–3 und u₂ = (0, 1, 0, 1, −1) um Dreieck 2–3–4 bilden eine Basis von N(Aᵀ) (dim = 5 − 3 = 2); der Außenkreis ist u₁ − u₂ = (1, 0, −1, −1, 1), auf Mittelkante e₂ heben sie sich auf.",
+        "panels": [
+          "Panel 1 – Knotenbilanz Aᵀ · y = 0: +1 für Strom in den Knoten, −1 für Strom hinaus → jeder Kreisstrom liegt in N(Aᵀ), und dim N(Aᵀ) = m − n + 1!",
+          "Panel 2 – Aminas Denkanstoß: Im Netz aus 4 Knoten und 5 Kanten sieht man drei Kreise (linkes Dreieck, rechtes Dreieck, Außen-Viereck) – warum ist dim N(Aᵀ) = 5 − 3 = 2 statt 3?",
+          "Panel 3 – Zwei unabhängige Maschenströme & Auslöschung auf der Mittelkante: Links liefern Kreis 1 (1→2→3→1) den Vektor u₁ = (1, 1, −1, 0, 0) und Kreis 2 (2→3→4→2) den Vektor u₂ = (0, 1, 0, 1, −1) (unabhängig dank Kante 1 bzw. Kante 5 → Basis von N(Aᵀ), dim = 2!). Rechts ist der Außenkreis 1→2→4→3→1 einfach u₁ − u₂ = (1, 0, −1, −1, 1) – auf der gemeinsamen Mittelkante e₂ heben sich +1 und −1 zu 0 auf!",
+          "Panel 4 – Kreisfreies Netz (n = 4 Knoten, m = 3 Kanten): Wie groß ist dim N(Aᵀ), und welcher einzige Stromvektor y erfüllt Aᵀ · y = 0?"
+        ]
+      },
+      "en": {
+        "title": "Kirchhoff's Current Law Aᵀ · y = 0: Why Independent Loops Span the Left Nullspace!",
+        "goalTitle": "Write Kirchhoff's current law as Aᵀ · y = 0 and build a basis for N(Aᵀ) from graph loops",
+        "summary": "Aᵀ · y = 0 balances incoming and outgoing edge currents at every node; each loop current (+1 with arrow, −1 against arrow) lies in N(Aᵀ), and on a connected graph, m − n + 1 independent loops form a basis!",
+        "coreIdea": "With edge currents y = (y₁, …, y_m), row j of Aᵀ holds +1 for each edge entering node j and −1 for each edge leaving node j: Aᵀ · y = 0 is Kirchhoff’s current law at every node! Sending 1 unit of current around any closed loop (+1 along edge arrows, −1 against edge arrows) balances every node and therefore belongs to N(Aᵀ). On a connected graph, dim N(Aᵀ) = m − r = m − n + 1: that many independent loop currents form a basis, while every further loop current is a linear combination of them!",
+        "stumblingBlock": "“Our network of 4 nodes and 5 edges clearly has THREE loops—left triangle, right triangle, AND the outer 4-edge boundary! Why does the left nullspace N(Aᵀ) have dimension m − r = 5 − 3 = 2 instead of 3?!”",
+        "openQuestion": "A connected current network with n = 4 nodes and m = 3 edges has no closed loop at all (a tree): what is the dimension of its left nullspace N(Aᵀ)—and which single current vector y satisfies Aᵀ · y = 0?",
+        "openQuestionAnswer": "Since r = n − 1 = 3, dim N(Aᵀ) = m − r = 3 − 3 = 0! With no closed loop anywhere in the tree, no nonzero current can circulate—the only balanced current vector solving Aᵀ · y = 0 is the zero current y = (0, 0, 0).",
+        "prerequisites": "The four subspaces with dim N(Aᵀ) = m − r (U6-06) together with incidence matrix A and its rank r = n − 1 (U6b-04).",
+        "learningPath": {
+          "before": "Incidence Matrix A & Rank r = n − 1 (U6b-04) & Four Subspaces (U6-06)",
+          "current": "U6b-05 · Kirchhoff's Current Law Aᵀ · y = 0 & Loop Basis",
+          "next": "Spanning Trees & Euler's Formula n − m + l = 1 (U6b-06)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U6b: Kirchhoff's Current Law & Left Nullspace) · Upper Secondary Bridge (systematically solving underdetermined linear systems and interpreting multi-parameter solution sets)",
+        "keywords": [
+          "Kirchhoff current law matrix",
+          "left nullspace incidence matrix",
+          "loop currents cycle basis",
+          "outer loop sum of inner loops",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on Kirchhoff's current law Aᵀ·y = 0 for a 4-node, 5-edge network (1→2, 2→3, 1→3, 3→4, 2→4): loop current u₁ = (1, 1, −1, 0, 0) around triangle 1–2–3 and u₂ = (0, 1, 0, 1, −1) around triangle 2–3–4 form a basis for N(Aᵀ) (dim = 5 − 3 = 2); the outer loop is u₁ − u₂ = (1, 0, −1, −1, 1), canceling on shared edge e₂.",
+        "panels": [
+          "Panel 1 – Node balance Aᵀ · y = 0: +1 for current entering a node, −1 for current leaving → every loop current lies in N(Aᵀ), and dim N(Aᵀ) = m − n + 1!",
+          "Panel 2 – Amina’s question: On 4 nodes and 5 edges we see three loops (left triangle, right triangle, outer 4-cycle)—why is dim N(Aᵀ) = 5 − 3 = 2 instead of 3?",
+          "Panel 3 – Two independent loop currents & shared-edge cancellation: Left card gives Loop 1 (1→2→3→1) vector u₁ = (1, 1, −1, 0, 0) and Loop 2 (2→3→4→2) vector u₂ = (0, 1, 0, 1, −1) (independent via Edge 1 and Edge 5 → basis for N(Aᵀ), dim = 2!). Right card shows the outer loop 1→2→4→3→1 equals u₁ − u₂ = (1, 0, −1, −1, 1)—canceling +1 and −1 to 0 on shared middle edge e₂!",
+          "Panel 4 – Loop-free tree check (n = 4 nodes, m = 3 edges): What is dim N(Aᵀ), and which single current vector y satisfies Aᵀ · y = 0?"
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "trees-euler",
+      "assetSlug": "u6b-06-trees-euler",
+      "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "5e893892-393e-5df0-b705-fb3b3458122f",
+        "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6"
+      ],
+      "de": {
+        "title": "Spannbäume & eulersche Formel: Wie n − 1 kreisfreie Kanten alle unabhängigen Kreise zählen!",
+        "goalTitle": "Mit einem Spannbaum eine Zeilenraumbasis von A finden und unabhängige Kreise über n − m + ℓ = 1 zählen",
+        "summary": "Kantenzeilen sind genau ohne Kreis linear unabhängig; ein Spannbaum hat n − 1 Kanten (Basis von C(Aᵀ)), jede der m − (n − 1) übrigen Kanten schließt einen Fundamentalkreis, also gilt n − m + ℓ = 1!",
+        "coreIdea": "Die Zeilen der Kanten eines Kreises sind linear abhängig, weil der Kreisstrom sie zur Nullzeile kombiniert. Genau kreisfreie Kantenmengen (Wälder) liefern unabhängige Zeilen (Blatt-Argument!). Im zusammenhängenden Graphen mit n Knoten verbindet ein Spannbaum alle Knoten mit n − 1 kreisfreien Kanten – seine Zeilen bilden eine Basis von C(Aᵀ) (dim = r = n − 1). Jede der m − (n − 1) Nichtbaumkanten schließt mit dem Baum genau einen unabhängigen Fundamentalkreis (ℓ = m − n + 1), woraus die eulersche Formel n − m + ℓ = 1 folgt!",
+        "stumblingBlock": "„Unser zusammenhängendes Netz mit n = 4 Knoten und m = 5 Kanten hat Rang r = 3! Bildet dann JEDE Auswahl aus 3 der 5 Kanten automatisch einen Spannbaum und eine Basis des Zeilenraums C(Aᵀ)?!“",
+        "openQuestion": "Ein zusammenhängender Graph besitzt n = 6 Knoten und m = 9 Kanten: Wie viele Kanten hat jeder Spannbaum dieses Graphen – und wie viele linear unabhängige Kreise ℓ hat er nach der eulerschen Formel n − m + ℓ = 1?",
+        "openQuestionAnswer": "Jeder Spannbaum verbindet alle 6 Knoten kreisfrei mit n − 1 = 5 Kanten (deren 5 Inzidenzzeilen eine Basis von C(Aᵀ) bilden). Jede der 9 − 5 = 4 übrigen Kanten schließt einen Fundamentalkreis, also liefert 6 − 9 + ℓ = 1 genau ℓ = 4 unabhängige Kreise!",
+        "prerequisites": "Zeilenraum C(Aᵀ) und seine Dimension r (U6-06), Inzidenzmatrix und Rang r = n − 1 (U6b-04) sowie Maschenströme in N(Aᵀ) (U6b-05).",
+        "learningPath": {
+          "before": "Kirchhoffsche Knotenregel & Kreisströme (U6b-05)",
+          "current": "U6b-06 · Spannbäume, Fundamentalkreise & eulersche Formel",
+          "next": "Abschlussaufgabe 2 · Ein Graph und seine Inzidenzmatrix"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6b: Spannbäume & eulersche Formel) · Brücke zur Sek II (Zustands- und Übergangsgraphen sowie systematisches Lösen über- und unterbestimmter linearer Gleichungssysteme, z. B. KCGO Hessen Q2.3 & Q2.4)",
+        "keywords": [
+          "Spannbaum Zeilenraum Inzidenzmatrix",
+          "eulersche Formel Graph n minus m plus l",
+          "Fundamentalkreise Nichtbaumkanten",
+          "kreisfrei linear unabhängig Blattargument",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Spannbäumen und eulerscher Formel am Netz mit 4 Knoten und 5 Kanten (1→2, 2→3, 1→3, 3→4, 2→4): {e₁, e₂, e₃} schließt ein Dreieck (Zeile 1 + Zeile 2 − Zeile 3 = 0, Knoten 4 fehlt); {e₁, e₂, e₄} ist ein Spannbaum (Basis von C(Aᵀ)), Nichtbaumkanten e₃ und e₅ schließen ℓ = 2 Fundamentalkreise mit 4 − 5 + 2 = 1.",
+        "panels": [
+          "Panel 1 – Baum & eulersche Formel: Kreisfreie Kanten ↔ unabhängige Zeilen! Ein Spannbaum hat n − 1 Kanten (Basis von C(Aᵀ)), und n − m + ℓ = 1 zählt die ℓ unabhängigen Kreise.",
+          "Panel 2 – Noahs Denkanstoß: Bei n = 4 Knoten ist der Rang r = 3 – reichen beliebige 3 Kanten des Netzes immer für einen Spannbaum und eine Zeilenraum-Basis?",
+          "Panel 3 – Dreiecksfalle vs. Spannbaum + Fundamentalkreise (n = 4, m = 5): Links scheitern {e₁, e₂, e₃}, weil sie Dreieck 1–2–3 schließen (Zeile 1 + Zeile 2 − Zeile 3 = 0) und Knoten 4 auslassen; {e₁, e₂, e₄} erreicht alle 4 Knoten ohne Kreis → Zeilen 1, 2, 4 bilden eine Basis von C(Aᵀ)! Rechts schließen die 5 − 3 = 2 Nichtbaumkanten e₃ und e₅ genau ℓ = 2 Fundamentalkreise → 4 − 5 + 2 = 1!",
+          "Panel 4 – Bilanz an einem zusammenhängenden Graphen mit n = 6 Knoten und m = 9 Kanten: Wie viele Baumkanten und wie viele unabhängige Kreise ℓ hat er?"
+        ]
+      },
+      "en": {
+        "title": "Spanning Trees & Euler's Formula: How n − 1 Loop-Free Edges Count Every Independent Loop!",
+        "goalTitle": "Use a spanning tree to find a row-space basis of A and count independent loops via n − m + ℓ = 1",
+        "summary": "Edge rows of A are independent if and only if they contain no loop; a spanning tree has n − 1 edges (basis for C(Aᵀ)), each of the m − (n − 1) remaining edges closes one fundamental loop, so n − m + ℓ = 1!",
+        "coreIdea": "The incidence rows around any loop are dependent because the loop current combines them into the zero row. Sets of edges with no loop (forests) have independent rows (leaf argument!). On a connected graph with n nodes, a spanning tree reaches all nodes using n − 1 loop-free edges—its rows form a basis for C(Aᵀ) (dim = r = n − 1). Each of the m − (n − 1) non-tree edges closes one independent fundamental loop with the tree (ℓ = m − n + 1), giving Euler’s formula n − m + ℓ = 1!",
+        "stumblingBlock": "“Our connected network with n = 4 nodes and m = 5 edges has rank r = 3! Does EVERY subset of 3 edges automatically form a spanning tree and a basis for the row space C(Aᵀ)?!”",
+        "openQuestion": "A connected graph has n = 6 nodes and m = 9 edges: how many edges are in every spanning tree of this graph—and how many independent loops ℓ does it have by Euler’s formula n − m + ℓ = 1?",
+        "openQuestionAnswer": "Every spanning tree connects all 6 nodes without loops using n − 1 = 5 edges (whose 5 incidence rows form a basis for C(Aᵀ)). Each of the 9 − 5 = 4 non-tree edges closes one fundamental loop, so 6 − 9 + ℓ = 1 gives ℓ = 4 independent loops!",
+        "prerequisites": "Row space C(Aᵀ) and its dimension r (U6-06), incidence matrix and rank r = n − 1 (U6b-04), and loop currents in N(Aᵀ) (U6b-05).",
+        "learningPath": {
+          "before": "Kirchhoff's Current Law & Loop Currents (U6b-05)",
+          "current": "U6b-06 · Spanning Trees, Fundamental Loops & Euler's Formula",
+          "next": "Closing Task 2 · A Graph and Its Incidence Matrix"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U6b: Spanning Trees & Euler's Formula) · Upper Secondary Bridge (state and transition graphs and solving over- or underdetermined linear systems)",
+        "keywords": [
+          "spanning tree row space basis",
+          "Euler formula graph n minus m plus l",
+          "fundamental loops non-tree edges",
+          "acyclic edges linearly independent rows",
+          "MIT 18.06",
+          "OER linear algebra worksheet",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on spanning trees and Euler's formula for a 4-node, 5-edge network (1→2, 2→3, 1→3, 3→4, 2→4): {e₁, e₂, e₃} closes a triangle (Row 1 + Row 2 − Row 3 = 0, missing Node 4); {e₁, e₂, e₄} is a spanning tree (basis for C(Aᵀ)), non-tree edges e₃ and e₅ close ℓ = 2 fundamental loops with 4 − 5 + 2 = 1.",
+        "panels": [
+          "Panel 1 – Trees & Euler’s formula: Loop-free edges ↔ independent rows! A spanning tree has n − 1 edges (basis for C(Aᵀ)), and n − m + ℓ = 1 counts the ℓ independent loops.",
+          "Panel 2 – Noah’s question: With n = 4 nodes the rank is r = 3—do ANY 3 edges of the network automatically form a spanning tree and a row-space basis?",
+          "Panel 3 – Triangle trap vs. spanning tree + fundamental loops (n = 4, m = 5): Left card shows {e₁, e₂, e₃} fails by closing triangle 1–2–3 (Row 1 + Row 2 − Row 3 = 0) and missing Node 4, whereas {e₁, e₂, e₄} reaches all 4 nodes with no loop → Rows 1, 2, 4 form a basis for C(Aᵀ)! Right card adds the 5 − 3 = 2 non-tree edges e₃ and e₅ to close ℓ = 2 fundamental loops → 4 − 5 + 2 = 1!",
+          "Panel 4 – Count check on a connected graph with n = 6 nodes and m = 9 edges: How many tree edges and how many independent loops ℓ does it have?"
+        ]
+      }
+    }
+  ]
+}
