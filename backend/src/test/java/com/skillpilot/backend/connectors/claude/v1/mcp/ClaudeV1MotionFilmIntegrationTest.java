@@ -62,7 +62,7 @@ class ClaudeV1MotionFilmIntegrationTest extends ClaudeV1SectionWalkSupport {
 
         JsonNode film = next(context(), autoPilot, FILM);
         assertThat(film.at("/activeGoal/examData/task").asText())
-                .contains("2,5 s", "fehlende Anzeige", "0 m/s");
+                .contains("\\(2{,}5\\,\\mathrm{s}\\)", "fehlende Anzeige", "= 0\\,\\mathrm{m/s}\\)");
         JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", FILM));
         assertThat(evaluation.required("solutionContent").asText()).isNotBlank();
         var scoring = evaluation.required("scoring");

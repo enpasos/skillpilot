@@ -105,11 +105,11 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
         JsonNode attempt = context();
         assertThat(activeId(attempt)).isEqualTo(HANDOVER);
         assertThat(attempt.at("/activeGoal/examData/task").asText())
-                .contains("Päckchens", "Filmzeit 3 s", "zwei Ortsmessungen", "zweier möglicher Fahrten")
+                .contains("Päckchens", "Filmzeit \\(3\\,\\mathrm{s}\\)", "zwei Ortsmessungen", "zweier möglicher Fahrten")
                 .contains("Zeit-Ort-Diagramm");
         assertNoAnswers(attempt);
         JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", HANDOVER));
-        assertThat(evaluation.required("solutionContent").asText()).contains("−0,5 m", "−4 m");
+        assertThat(evaluation.required("solutionContent").asText()).contains("\\(-0{,}5\\,\\mathrm{m}\\)", "\\(-4\\,\\mathrm{m}\\)");
         JsonNode scoring = evaluation.required("scoring");
         assertThat(scoring.required("maxPoints").asDouble()).isEqualTo(20);
         assertThat(scoring.required("passingPoints").asDouble()).isEqualTo(17);
@@ -136,6 +136,7 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
 
     private static void assertNoAnswers(JsonNode context) {
         assertThat(context.toString()).doesNotContain("solutionContent", "passingPoints", "evaluationCapability",
-                "practiceExercise", "handover_1", "−0,5 m", "−4 m", "v_B = −1");
+                "practiceExercise", "handover_1", "−0,5 m", "−4 m", "v_B = −1",
+                "-0{,}5\\\\,\\\\mathrm{m}", "-4\\\\,\\\\mathrm{m}", "v_B=-1");
     }
 }

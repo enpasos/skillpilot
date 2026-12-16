@@ -1385,19 +1385,38 @@ for (const row of motionExtensions) {
 // S1.07 has two new task identities. The earlier attempts and their reviews keep their own editions.
 const accelerationReviewPath = 'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-acceleration-v1/assessment/graded-additions.actual.json'
 assert.equal(w1Digest(readFileSync(resolve(repoRoot, accelerationReviewPath))),
-  '4502a869d74464b7ac2a25c3389161113a18b39dc0fe0f72ad255f3662dde74a')
+  'fbaab7a17cbfa2235daf297a63d8a8c762b107f2047f6634015273ee894c8399')
 type AccelerationTask = Omit<(typeof motionExtensions)[number], 'sectionGoalId' | 'deckGoalId'> & {
   reviewedFileSha256: string; independentReview: EvidenceFile; performances: string[]
   inverseStep: string; interpretationStep: string
+  beforeTypesetting: Pick<(typeof motionExtensions)[number],
+    'releasedGoalSha256' | 'currentExamDataSha256' | 'currentReviewRevisions' | 'sourceArtifact'> & { decks?: EvidenceFile[] }
 }
 const accelerationReview = readJson<{
   schemaVersion: number; reviewAuthority: string; humanApproval: boolean
   previousMaterialRegistrySha256: string; goalExercises: EvidenceFile[]
   additions: [AccelerationTask & { clusterGoalId: string; deckGoalId: string; cardId: string; decks: EvidenceFile[] }, AccelerationTask]
+  typesetting: { reviewedTextByFormula: Record<string, string> }
 }>(accelerationReviewPath)
 assert.equal(accelerationReview.schemaVersion, 1)
 assert.equal(accelerationReview.reviewAuthority, 'independent-ai-review')
 assert.equal(accelerationReview.humanApproval, false)
+// Replay the entire original receipt, including its independent reviews and source bindings.
+const { typesetting, ...originalAccelerationReview } = accelerationReview
+const originalAdditions = accelerationReview.additions.map(({ beforeTypesetting, ...row }) => ({ ...row, ...beforeTypesetting }))
+assert.equal(sha256(JSON.stringify({ ...originalAccelerationReview, additions: originalAdditions }, null, 2) + '\n'),
+  '4502a869d74464b7ac2a25c3389161113a18b39dc0fe0f72ad255f3662dde74a')
+const usedAccelerationFormulas = new Set<string>()
+function beforeAccelerationTypesetting(text: string): string {
+  const original = text.replace(/\$\$[^$\n]+\$\$|\$[^$\n]+\$/gu, formula => {
+    const reviewed = typesetting.reviewedTextByFormula[formula]
+    assert(reviewed, formula)
+    usedAccelerationFormulas.add(formula)
+    return reviewed
+  })
+  assert(!original.includes('$'), text)
+  return original
+}
 const [film, handover] = accelerationReview.additions
 assert.deepEqual(accelerationReview.additions.map(row => [row.goalId, row.skillGoalId, row.performances]), [
   ['3c5bfda6-7bce-5857-ba47-51e2f367a034', '19872eeb-cfb0-5251-9a54-faaccb780fe1',
@@ -1426,8 +1445,21 @@ for (const [i, row] of accelerationReview.additions.entries()) {
   assert.deepEqual(task.extendedData, { applicabilityMappingInheritance: 'boundary', applicabilityFromRequires: true })
   assert.deepEqual(task.applicability, rawGoalById.get(skillGoalId)?.applicability)
   assert.equal(exam.reviewStatus, 'released')
-  // Only release status and note may differ from the independently solved draft.
-  const draft = { ...task, examData: { ...exam, reviewStatus: 'draft', reviewNote: row.reviewedNote } }
+  // Undo the documented formula substitutions in both languages. From this release
+  // back to the independently solved draft only status and note may differ.
+  const prior = row.beforeTypesetting
+  const original = structuredClone(exam)
+  for (const key of ['taskContent', 'taskContentEn', 'solutionContent', 'solutionContentEn'] as const) {
+    original[key] = beforeAccelerationTypesetting(exam[key]!)
+  }
+  for (const step of original.scoring.steps) {
+    step.description = beforeAccelerationTypesetting(step.description)
+    step.descriptionEn = beforeAccelerationTypesetting(step.descriptionEn!)
+  }
+  assert.equal(w1RowDigest({ ...task, examData: original }), prior.releasedGoalSha256, goalId)
+  assert.equal(w1RowDigest(original), prior.currentExamDataSha256, goalId)
+  assert.deepEqual(assessmentReviewRevisions({ id: goalId, examData: original }), prior.currentReviewRevisions)
+  const draft = { ...task, examData: { ...original, reviewStatus: 'draft', reviewNote: row.reviewedNote } }
   assert.equal(w1RowDigest(draft), row.reviewedGoalSha256, goalId)
   assert.equal(sha256(JSON.stringify(draft, null, 2) + '\n'), row.reviewedFileSha256, goalId)
   assert.equal(w1RowDigest(task), row.releasedGoalSha256, goalId)
@@ -1446,12 +1478,20 @@ for (const [i, row] of accelerationReview.additions.entries()) {
     assert.equal(film.decks.length, 2)
     for (const file of film.decks) {
       const deck = JSON.parse(readAccelerationEvidence(file))
-      assert(receipt.some(line => line.startsWith(file.sha256 + '  ') && line.endsWith('/' + file.path)), file.path)
+      const earlier = film.beforeTypesetting.decks?.find(old => old.path === file.path)
+      assert(earlier)
+      const originalDeck = structuredClone(deck)
+      const [card] = originalDeck.cards
+      card.front = beforeAccelerationTypesetting(card.front)
+      // The earlier wording shared one unit between the two speeds.
+      card.back = beforeAccelerationTypesetting(card.back).replace(/8 m\/s (auf|to) 3 m\/s/u, '8 $1 3 m/s')
+      assert.equal(sha256(JSON.stringify(originalDeck, null, 2) + '\n'), earlier.sha256)
+      assert(receipt.some(line => line.startsWith(earlier.sha256 + '  ') && line.endsWith('/' + file.path)), file.path)
       assert.deepEqual(deck.cards.map(({ id, originGoalIds }: { id: string; originGoalIds: string[] }) =>
         [id, originGoalIds]), [[film.cardId, [skillGoalId]]])
     }
   } else {
-    assert(receipt.includes(`${row.sourceArtifact.sha256}  handover.md`), goalId)
+    assert(receipt.includes(`${prior.sourceArtifact.sha256}  handover.md`), goalId)
     // The handover review also covers both existing versions of the preceding exercise.
     for (const file of ['motion-acceleration.json', 'he-e1-accelerated-and-free-fall.json']) {
       const digest = w1Digest(readFileSync(resolve(repoRoot, 'curricula/DE/Gymnasium/materials/physics', file)))
@@ -1469,7 +1509,10 @@ for (const [i, row] of accelerationReview.additions.entries()) {
 
   // Both blind sheets must match. In the source the common rule appears once per
   // language, while each criterion delivered to the coach carries its own copy.
-  const editions = readAccelerationEvidence(row.sourceArtifact).trimEnd().split(/\n\n(?=# )/u)
+  const source = readAccelerationEvidence(row.sourceArtifact)
+  assert.equal(row.sourceArtifact.path, prior.sourceArtifact.path)
+  assert.equal(sha256(beforeAccelerationTypesetting(source)), prior.sourceArtifact.sha256, goalId)
+  const editions = source.trimEnd().split(/\n\n(?=# )/u)
   assert.equal(editions.length, 2)
   for (const [lang, suffix, heading, edition] of [
     ['de', '', 'Lösung und Bewertung', editions[0]], ['en', 'En', 'Solution and scoring', editions[1]],
@@ -1479,7 +1522,7 @@ for (const [i, row] of accelerationReview.additions.entries()) {
     assert(prompt && solution, `${goalId} ${lang}`)
     assert.deepEqual(prompt.match(/\*\*[A-C]\.\*\*/gu), ['**A.**', '**B.**', '**C.**'])
     const sheet = `# ${task[`title${suffix}`]}\n\n${prompt}\n`
-    assert(receipt.includes(`${sha256(sheet)}  ${name}-${lang}.md`), goalId)
+    assert(receipt.includes(`${sha256(beforeAccelerationTypesetting(sheet))}  ${name}-${lang}.md`), goalId)
     const prefix = `${sheet}\n## ${heading}\n\n${solution}\n\n`
     assert(edition.startsWith(prefix), `${goalId} ${lang}`)
     const [rule, ...criteria] = edition.slice(prefix.length).split('\n\n')
@@ -1491,6 +1534,7 @@ for (const [i, row] of accelerationReview.additions.entries()) {
     }).join('\n')], `${goalId} ${lang}`)
   }
 }
+assert.deepEqual(usedAccelerationFormulas, new Set(Object.keys(typesetting.reviewedTextByFormula)))
 const reviewedMotionTasks = [...motionExtensions, ...accelerationReview.additions]
 // Actual blind review receipts bind exact scored payloads. A useful prerequisite
 // or directly graded domain never implies a whole-goal or planning credit.
