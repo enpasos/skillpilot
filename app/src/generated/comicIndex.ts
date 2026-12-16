@@ -765,6 +765,134 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u6b/u6b-06-trees-euler.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Orthogonale Vektoren: Warum xᵀy = 0 genau den Satz des Pythagoras einschaltet!",
+        "path": "/comics/linear-algebra/u7/orthogonal-vectors",
+        "pdfPath": "/comics/linear-algebra/u7/u7-01-orthogonal-vectors.de.oer.pdf"
+      },
+      "en": {
+        "title": "Orthogonal Vectors: Why xᵀy = 0 Unlocks the Law of Pythagoras!",
+        "path": "/comics/linear-algebra/u7/orthogonal-vectors/en",
+        "pdfPath": "/comics/linear-algebra/u7/u7-01-orthogonal-vectors.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Orthogonale Unterräume: Warum Boden und Wand im R³ KEINE orthogonalen Unterräume sind!",
+        "path": "/comics/linear-algebra/u7/orthogonal-subspaces",
+        "pdfPath": "/comics/linear-algebra/u7/u7-02-orthogonal-subspaces.de.oer.pdf"
+      },
+      "en": {
+        "title": "Orthogonal Subspaces: Why the Floor and a Wall in R³ Are NOT Orthogonal Subspaces!",
+        "path": "/comics/linear-algebra/u7/orthogonal-subspaces/en",
+        "pdfPath": "/comics/linear-algebra/u7/u7-02-orthogonal-subspaces.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zwei rechte Winkel im Vier-Räume-Bild: Warum A · x = 0 sofort Orthogonalität beweist!",
+        "path": "/comics/linear-algebra/u7/four-subspaces-orthogonal",
+        "pdfPath": "/comics/linear-algebra/u7/u7-03-four-subspaces-orthogonal.de.oer.pdf"
+      },
+      "en": {
+        "title": "Two Right Angles in the Four Subspaces: Why A · x = 0 Proves Orthogonality on Sight!",
+        "path": "/comics/linear-algebra/u7/four-subspaces-orthogonal/en",
+        "pdfPath": "/comics/linear-algebra/u7/u7-03-four-subspaces-orthogonal.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Das orthogonale Komplement V⊥: Nicht nur orthogonal – sondern ALLE orthogonalen Vektoren!",
+        "path": "/comics/linear-algebra/u7/orthogonal-complements",
+        "pdfPath": "/comics/linear-algebra/u7/u7-04-orthogonal-complements.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Orthogonal Complement V⊥: Not Just Orthogonal — EVERY Orthogonal Vector!",
+        "path": "/comics/linear-algebra/u7/orthogonal-complements/en",
+        "pdfPath": "/comics/linear-algebra/u7/u7-04-orthogonal-complements.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wann ist AᵀA invertierbar? Der Längentrick beweist N(AᵀA) = N(A)!",
+        "path": "/comics/linear-algebra/u7/ata",
+        "pdfPath": "/comics/linear-algebra/u7/u7-05-ata.de.oer.pdf"
+      },
+      "en": {
+        "title": "When Is AᵀA Invertible? The Length Trick Proves N(AᵀA) = N(A)!",
+        "path": "/comics/linear-algebra/u7/ata/en",
+        "pdfPath": "/comics/linear-algebra/u7/u7-05-ata.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Projektion auf eine Gerade: Warum im Nenner aᵀa steht – und warum P² = P gilt!",
+        "path": "/comics/linear-algebra/u7/projection-line",
+        "pdfPath": "/comics/linear-algebra/u7/u7-06-projection-line.de.oer.pdf"
+      },
+      "en": {
+        "title": "Projecting onto a Line: Why the Denominator Is aᵀa — and Why P² = P!",
+        "path": "/comics/linear-algebra/u7/projection-line/en",
+        "pdfPath": "/comics/linear-algebra/u7/u7-06-projection-line.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Normalgleichungen AᵀA · x̂ = Aᵀb: Der Fehler steht senkrecht im linken Nullraum!",
+        "path": "/comics/linear-algebra/u7/projection-subspace",
+        "pdfPath": "/comics/linear-algebra/u7/u7-07-projection-subspace.de.oer.pdf"
+      },
+      "en": {
+        "title": "Normal Equations AᵀA · x̂ = Aᵀb: The Error Stands Orthogonal in the Left Nullspace!",
+        "path": "/comics/linear-algebra/u7/projection-subspace/en",
+        "pdfPath": "/comics/linear-algebra/u7/u7-07-projection-subspace.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Projektionsmatrix P = A(AᵀA)⁻¹Aᵀ: Warum sich hier NICHTS zu I wegkürzt!",
+        "path": "/comics/linear-algebra/u7/projection-matrix",
+        "pdfPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.de.oer.pdf"
+      },
+      "en": {
+        "title": "Projection Matrix P = A(AᵀA)⁻¹Aᵀ: Why You Can NEVER Cancel It Down to I!",
+        "path": "/comics/linear-algebra/u7/projection-matrix/en",
+        "pdfPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -861,6 +989,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u6b",
       "en": "/comics/linear-algebra/u6b/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "073299b6-59a3-596e-83b0-338a771d4480",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 8,
+    "paths": {
+      "de": "/comics/linear-algebra/u7",
+      "en": "/comics/linear-algebra/u7/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
