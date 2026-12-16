@@ -66,8 +66,9 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             assertThat(context.ownDemand().rootGoalIds()).doesNotContainAnyElementsOf(preparations);
         }
 
-        // The task follows current. In the combined stages charge keeps its place in year 6.
-        var moved = stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE) : Set.of(CURRENT, CURRENT_TASK);
+        // In the combined stages charge and directed arrows already have their own earlier places.
+        var moved = stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE,
+                "b77a7e93-22f9-5722-a4cc-f18a149ab030") : Set.of(CURRENT, CURRENT_TASK);
         // The combined stages now teach oscillations and waves here, after the colour comparison.
         Set<String> added = new LinkedHashSet<>();
         Set<String> leftDestination = new LinkedHashSet<>();
@@ -81,14 +82,16 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
                         .containsExactly("53afbda1-5776-502b-8867-471975d7b766");
             }
         } else {
-            // In Sek II the preparation on directed arrows comes after induction. Both field
-            // tasks therefore stay in the Q11 exercises, where the learner can use it.
-            String exercises = capture.required("destination").asText()
-                    .replace("physics-sn-q11-topic-ab144bb3aa87", "physics-sn-unit-q11-practice");
+            // Directed arrows are now taught in induction. Both field tasks return to their
+            // captured destination and the new handover follows the motion laws in the old section.
+            String destination = capture.required("destination").asText();
+            String exercises = destination.replace("physics-sn-q11-topic-ab144bb3aa87", "physics-sn-unit-q11-practice");
             var fieldTasks = Set.of("b4175564-4397-5c08-90ba-4f13231a75ec", "cb45d084-4e0f-5926-958c-f1d0ce456906");
-            assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(exercises)))
+            assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(destination)))
                     .containsAll(fieldTasks);
-            leftDestination.addAll(fieldTasks);
+            assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(exercises)))
+                    .doesNotContainAnyElementsOf(fieldTasks);
+            added.add("627f0953-1c61-5215-922e-158b39b78428");
 
             // The cart now has its own unit. The subject opening, reading diagrams and the
             // subsequent acceleration goal belong directly to Q11, outside induction as well.
@@ -98,8 +101,7 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             var cart = new LinkedHashSet<>(formerCart);
             cart.addAll(List.of("d848a3f7-b4a8-51f4-8488-709ed645a82e", "74cc92a7-129c-5ba0-a4cc-96d89b68b458",
                     "092df3f3-a556-547b-a9cc-3c50e9bbedc2", "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"));
-            String motion = capture.required("destination").asText()
-                    .replace("physics-sn-q11-topic-ab144bb3aa87", "physics-motion-and-acceleration");
+            String motion = destination.replace("physics-sn-q11-topic-ab144bb3aa87", "physics-motion-and-acceleration");
             assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(motion)))
                     .containsExactlyInAnyOrderElementsOf(cart);
             leftDestination.addAll(formerCart);
