@@ -62,7 +62,7 @@ In Mathematik verlangen weitere 23 Aufgaben kein zugeordnetes Ziel direkt. Darun
 
 Die Selbstständigkeit wächst in drei Stufen.
 
-1. **Im Baustein.** Einstieg und Übung dürfen führen. Die Abschlussaufgabe zeigt eine neue Situation und nennt das Verfahren nicht.
+1. **Im Baustein.** Einstieg und Übung dürfen führen. Die Abschlussaufgabe zeigt eine neue Situation und lässt die Wahl des Verfahrens offen. Sie enthält eine [Rückwärtsfrage und die Deutung eines vorgegebenen Ansatzes](kanonischer-kurs-konzept.md#was-die-abschlussaufgabe-eines-bausteins-zeigen-muss). Der vorgegebene Ansatz darf die selbstständige Lösung nicht verraten.
 2. **Am Ende jedes Bogens.** Eine **Bogenaufgabe** verbindet mehrere Ideen. Den Ansatz findet man selbst, kein Hinweis verrät ihn.
 3. **Am Ende des Kurses.** Vollständige Abiturprüfungen, mit den Hilfsmitteln, der Zeit und der Auswahl des Landes.
 
@@ -74,6 +74,7 @@ Die Selbstständigkeit wächst in drei Stufen.
 
 - **Sek I** ist ein gemeinsamer Weg ohne Unterteilung in Kern und Zusatz. Inhalte einzelner Länder erhalten eigene Bausteine.
 - **Kern der Sek II.** Die [GK-Regel](kanonischer-kurs-konzept.md#grundkurs) verbindet alle Anforderungen des grundlegenden Niveaus mit den fachlich begründeten Ergänzungen. Die Einführungsphase ist gemeinsam. Die Kurswahl beginnt mit Q1.
+- **LK-Kern und Erweiterungen.** Der LK-Kern umfasst den GK, das erhöhte Niveau und begründete Ergänzungen. Weitere Themen der Länder gehören als Erweiterungen zum vollständigen LK. Sie haben ohne Landeswahl kein festes Halbjahr. In einem Land mit entsprechender Pflicht erhalten sie dort ihren Platz.
 - **Tiefe** verlangt für dieselbe Frage etwa eine Herleitung oder einen Beweis. Mehr **Umfang** bringt eine weitere Frage hinzu. In der Sek II erhalten solche Zusätze eigene Aufgaben und Karten.
 - **Ein Baustein trägt genau eine Idee.** Stecken zwei darin, wird er geteilt, für alle Länder gleich. Beispiele: Umkehrfunktion und Logarithmus, Vektorprodukt und Spatprodukt, einseitiger und zweiseitiger Test. Ein Satz mehr oder weniger in einem Lehrplan ist kein Grund zu teilen.
 - **Pflicht** wird ein Baustein, wenn der Lehrplan sein Thema für den Kurs verlangt. Wir prüfen, welche Leistung unter welcher Bezeichnung verlangt wird, was frühere Jahrgänge vorbereiten und welche späteren Anwendungen sie brauchen. Eine amtliche Fundstelle je Baustein und Geltungsbereich genügt. Wir halten Niveau, Zeitpunkt und ausdrücklich ausgeschlossene Verfahren fest. Eine solche Methode darf das Bestehen dort nicht bestimmen. Die Zuordnung zu den einzelnen Lernzielen bleibt nachvollziehbar.

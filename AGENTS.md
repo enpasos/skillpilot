@@ -17,8 +17,20 @@ and all existing quality checks still apply.
   of the introductory phase are common. Choose GK or LK only at Q1.
 - Map every basic-level KMK and IQB pool content requirement to a GK goal,
   including both matrix processes and vector geometry. Justify each extra
-  GK goal. LK includes GK, deeper work and the other topics of all Länder.
-  A Land can require a canonical LK topic in its GK.
+  GK goal. Plan the GK and the LK core on the common timeline. The LK core
+  includes GK, elevated-level KMK and IQB requirements and justified
+  additions such as families of functions. The full LK also includes the
+  remaining topics of all Länder as extensions with their own tasks and cards.
+  Give extensions no fixed national semester. Each Land places its required
+  extensions on its timeline, even where it requires one in its GK.
+- In both stages every new block closing task includes a reverse question
+  (infer a condition, parameter or input from a result) and interpretation
+  of a supplied calculation, expression or diagram. Keep the independent
+  solution free of hints from the second part. Identify both parts in the
+  assessment evidence. Place cross-cutting goals at first use and practise
+  them in closing tasks. Apply this to existing tasks
+  when building the block. Give revised editions new IDs and retain prior
+  editions and their evidence.
 - Each new level of an idea has its own goals, closing task and one learning
   place per course. A topic is a property of a block. Keep it out of the
   hierarchy. Split distinct demands where Länder draw the stage boundary

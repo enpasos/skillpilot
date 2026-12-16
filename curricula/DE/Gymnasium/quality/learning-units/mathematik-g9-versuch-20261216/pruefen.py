@@ -13,7 +13,7 @@ GYM = HERE.parents[2]
 sys.path.insert(0, str(GYM.parents[2] / "scripts"))
 import progress_dashboard as dashboard  # noqa: E402
 
-TERMS = ("I", "E1", "E2", "Q1", "Q2", "Q3", "Q4")
+TERMS = ("I", "E1", "E2", "Q1", "Q2", "Q3", "Q4", "frei")
 NEW = "SCHAETZEN"
 
 
@@ -66,10 +66,16 @@ def views(catalog):
 def timetable(goals, atoms, needs):
     slots, levels, order, labels = {}, {}, {}, set()
     blocks = list(rows("bausteine"))
-    for time, level, _, title, keys, _, _ in blocks:
+    for time, level, _, title, keys, _, _, topic in blocks:
+        assert topic.strip() and topic != "-", title
         assert title not in labels
         labels.add(title)
-        assert level in ({"I"} if time == "I" else {"G"} if time.startswith("E") else {"G", "L"})
+        if time == "frei":
+            assert level == "X", title
+        elif time in {"Q1", "Q2", "Q3"}:
+            assert level in {"G", "L"}, title
+        else:
+            assert time in {"I", "E1", "E2"} and level == ("I" if time == "I" else "G"), title
         for key in keys.split():
             assert key not in slots, key
             slots[key] = TERMS.index(time)
@@ -91,24 +97,41 @@ def timetable(goals, atoms, needs):
                 assert source != "71cec9fb" or slots[target] > 0, target
                 continue
             assert order[source] < order[target], (source, target)
-            assert levels[source] != "L" or levels[target] == "L", (source, target)
+            assert "IGLX".index(levels[source]) <= "IGLX".index(levels[target]), (source, target)
+    # Extensions move as whole blocks. Pass on the latest required core block,
+    # including dependencies through other extensions. Q1 opens the LK.
+    prior, counts = {}, Counter()
+    for time, level, _, title, keys, *_ in blocks:
+        members = keys.split()
+        if level == "X":
+            parents = {k for target in members for k in work[target] if k in slots and k not in members}
+            anchor = max((prior[k] for k in parents), default=(0, -1, "–"))
+            first = TERMS[max(TERMS.index("Q1"), anchor[0])]
+            counts[first, "blocks"] += 1
+            counts[first, "goals"] += len(members)
+            print("Erweiterung", title, "frühestens", first, "nach", anchor[2])
+        else:
+            anchor = (TERMS.index(time), order[members[-1]], title)
+        prior.update(dict.fromkeys(members, anchor))
+    for term in ("Q1", "Q2", "Q3"):
+        print("Frühestens", term, counts[term, "blocks"], "Erweiterungen mit", counts[term, "goals"], "Zielen")
     processes = list(rows("prozesse"))
     assert len({k for k, _, _ in processes}) == len(processes) == 91
     for key, anchor, _ in processes:
         assert slots[key] == slots[anchor], (key, anchor)
     for t, time in enumerate(TERMS):
         ids = [k for k in slots if slots[k] == t]
-        gk = sum(levels[k] != "L" for k in ids)
-        count = sum(b[0] == time and b[1] != "L" for b in blocks)
+        gk = sum(levels[k] in {"I", "G"} for k in ids)
+        count = sum(b[0] == time and b[1] in {"I", "G"} for b in blocks)
         print(time, "Ziele", gk, len(ids), "Bausteine", count, sum(b[0] == time for b in blocks))
-    return slots, levels
+    return slots, levels, order
 
 
 def references(slots, levels, regular):
     standards = list(rows("grundniveau"))
     assert len({r[0] for r in standards}) == len(standards) == 144
     for code, _, _, current, fit, _, planned, detail in standards:
-        assert current in slots and levels[planned] != "L", code
+        assert current in slots and levels[planned] in {"I", "G"}, code
         assert fit == "passt" or detail != "–", code
     print("Zieltexte", Counter(r[4] for r in standards))
     assert {k for k, _, _ in rows("prozesse")} <= regular
@@ -131,28 +154,42 @@ def references(slots, levels, regular):
         print(key, *votes)
 
 
-def physics(slots, levels, needs, physical):
+def physics(slots, levels, order, needs, physical):
     actual = {(p, k) for p in physical for k in needs[p] if k in slots}
-    declared, times, cross = set(), {}, {}
-    for p, time, old, new, mode, _ in rows("physik"):
-        assert p in physical and times.setdefault(p, TERMS.index(time)) == TERMS.index(time), p
+    declared, times, anchors, cross = set(), {}, {}, {}
+    for p, time, old, new, mode, _, anchor in rows("physik"):
+        term = TERMS.index(time)
+        assert p in physical and times.setdefault(p, term) == term, p
+        assert anchors.setdefault(p, anchor) == anchor, p
+        if anchor != "-":
+            assert slots[anchor] == term and levels[anchor] in {"I", "G"}, (p, anchor)
         if old != "-":
             assert (p, old) not in declared
             declared.add((p, old))
         if new == "-":
             assert mode == "lokal" and old != "-"
         else:
-            assert slots[new] <= times[p], (new, p)
+            assert slots[new] <= term, (new, p)
+            if slots[new] == term:
+                assert anchor != "-", (p, new, "Anwendungszeit fehlt")
             assert mode == ("Vorbereitung" if levels[new] == "L" else "beide"), p
             cross.setdefault(p, set()).add(new)
     assert actual == declared, actual ^ declared
-    # Carry the earliest possible time through *all* intermediate physics goals.
+    # Math steps occupy even positions. A named use follows its anchor directly.
+    # A missing anchor sets only the earliest possible date within that semester.
     lower = {}
     for p in TopologicalSorter({k: needs[k] & physical for k in physical}).static_order():
-        first = max([lower[k] for k in needs[p] & physical] +
-                    [slots[m] for m in cross.get(p, set())], default=0)
-        lower[p] = times.get(p, first)
-        assert first <= lower[p], p
+        first = max([(times.get(p, 0), 0)]
+                    + [lower[k] for k in needs[p] & physical]
+                    + [(slots[m], 2 * order[m] + 1) for m in cross.get(p, set())])
+        if p in times:
+            assert first[0] == times[p], (p, first)
+            if anchors[p] != "-":
+                assigned = (times[p], 2 * order[anchors[p]] + 1)
+                assert first <= assigned, (p, first, assigned)
+                first = assigned
+        lower[p] = first
+    print("Physik mit festem Einsatz", sum(a != "-" for a in anchors.values()))
     print("Physik", len(actual), "Bezüge an", len({p for p, _ in actual}), "Zielen/Aufgaben, mit Ergänzungen", len(times))
 
 
@@ -161,18 +198,20 @@ def main():
         sys.exit("Ohne -O starten, damit die Prüfungen aktiv sind.")
     catalog, atoms, needs, goals, physical = load()
     regular, national = views(catalog)
-    slots, levels = timetable(goals, atoms, needs)
+    slots, levels, order = timetable(goals, atoms, needs)
     assert regular & goals <= slots.keys()
     print("Regulär in Ländern", len(regular & goals), "davon heute außerhalb des nationalen LK", len((regular & goals) - national["LK"]))
     references(slots, levels, regular)
-    physics(slots, levels, needs, physical)
+    physics(slots, levels, order, needs, physical)
     tasks = {k for k, g in atoms.items() if g["id"] in catalog and dashboard.kind_of(g) == "task"}
-    extra = {k for k in goals if levels[k] == "L"}
+    extra = {k for k in goals if levels[k] in {"L", "X"}}
     affected = {k for k in tasks & national["GK"] if needs[k] & extra}
     mixed = {k for k in affected if needs[k] & (goals - extra)}
     print("Aufgaben", len(tasks), "davon im heutigen GK mit LK-Bedarf", len(affected), "gemischt", len(mixed))
     print("Betroffene IDs", *sorted(affected))
-    for k, m, _, _ in rows("aufgaben"):
+    decisions = list(rows("aufgaben"))
+    assert affected <= {r[0] for r in decisions}, affected - {r[0] for r in decisions}
+    for k, m, _, _ in decisions:
         assert k in tasks and (m == "–" or m in goals), (k, m)
 
 

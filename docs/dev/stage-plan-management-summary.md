@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 16. Dezember 2026 – Wann bleibt Zeit für ganze Prüfungen?
+
+**Was gelingt?** Im [zweiten Versuch](kanonischer-kurs-mathematik-versuch.md) führt Mathematik vom Deuten einer Stichprobe bis zur eigenen Entscheidung in Q3. Die Lernkarte bleibt unverändert.
+
+**Wo hakt es?** Fünf der 35 Erweiterungen können erst in Q3 beginnen. Wer bis dahin den gesamten LK abschließen will, hätte dort erneut mindestens 35 Bausteine. Eine Entlastung ist damit noch offen.
+
+**Was prüfen wir jetzt?** Wir prüfen den Zeitbedarf mit den jeweils verbindlichen Erweiterungen. In 28 heutigen GK-Aufgaben müssen wir den künftigen LK-Anteil abgrenzen. Die Erprobung im Coach steht aus.
+
 ## 16. Dezember 2026 – Vom ersten Foto bis zum Tacho
 
 **Was gelingt?** Zwei Bilder zeigen den Wagen bei 30 cm. [Stand er still?](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/first_diagram.md) Lernende planen eine Messung und erklären später im selben Konto, [was der Tacho auf der Rückfahrt zeigt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_two_visits.md). Auf der [Rampe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_ramp.md) erklären sie, warum der Wagen bei der Umkehr kurz ruht und trotzdem beschleunigt.
