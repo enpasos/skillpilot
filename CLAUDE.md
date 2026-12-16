@@ -26,9 +26,15 @@ a core/addition split. Give topics of individual Länder separate blocks.
 Both introductory semesters are common. Choose GK or LK at Q1. Map every
 basic-level KMK and IQB pool requirement to a GK goal and justify further GK
 goals. Include both matrices and vector geometry. In Sek II, additions have
-their own tasks and cards. GK includes the test idea. LK includes GK, full
-tests, deeper work and every regular topic of the Länder. A Land may require
-any such topic in its GK.
+their own tasks and cards. GK includes the test idea. The LK core includes
+GK, full tests, elevated KMK and IQB requirements and justified additions.
+Each further Land topic belongs to the full LK as an extension without a
+fixed national semester. Each Land schedules its required extensions, even
+in its GK. In both stages include a reverse question and interpretation of
+a given approach in each new block closing task. Identify both parts in the
+assessment evidence. Preserve independent work.
+Apply this to existing tasks when building their block, retaining old IDs
+and evidence and issuing a new ID for a revised edition.
 
 Each level of a topic has its own goals, task and one place per course.
 Use topics as attributes. Split distinct demands at stage boundaries.

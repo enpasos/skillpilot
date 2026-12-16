@@ -11,9 +11,9 @@ Dieses Konzept bestimmt den Kursaufbau und die Grenze zwischen Kern und Zusatz. 
 **Aufbau.** Nur für G9 schlagen wir eine Jahrgangsfolge vor. Jedes Land darf anders verteilen.
 
 - **Sek I.** Die Klassen 5 bis 10 sind ein Weg für alle. Es gibt keine Kurswahl, keine Aufteilung in Kern und Zusatz und keine Kennzeichnung als Zusatz. Was nur einzelne Länder in der Sek I unterrichten, ist ein eigener Baustein, damit ein Land es weglassen kann.
-- **Sek II.** Die Einführungsphase (E) ist gemeinsam. Mit Q1 trennen sich Grundkurs (GK) und Leistungskurs (LK). Der GK vermittelt die gemeinsame Abiturgrundlage und ergänzt, was das Fach für einen stimmigen Aufbau braucht. Der LK umfasst den GK, vertieft ihn und nimmt bis Q4 die weiteren Themen aller Länder auf.
+- **Sek II.** Die Einführungsphase (E) ist gemeinsam. Mit Q1 trennen sich Grundkurs (GK) und Leistungskurs (LK). Der GK vermittelt die gemeinsame Abiturgrundlage und ergänzt, was das Fach für einen stimmigen Aufbau braucht. Der LK umfasst den GK, vertieft ihn und enthält die weiteren Themen aller Länder. Die gemeinsame Zeitleiste ordnet den GK und den LK-Kern ein. Erweiterungen haben ohne Landeswahl kein festes Halbjahr.
 
-**Bausteine.** Ein Thema kehrt in Stufen wieder, jedes Mal mit neuem Anspruch. Jede Stufe ist ein Baustein mit eigenen Zielen und eigener Abschlussaufgabe.
+**Bausteine.** Ein Thema kehrt in Stufen wieder, jedes Mal mit neuem Anspruch. Jede Stufe ist ein Baustein mit eigenen Zielen und eigener Abschlussaufgabe. In beiden Schulstufen lösen Lernende darin auch eine Rückwärtsfrage und deuten einen vorgegebenen Ansatz.
 
 **Drei Regeln für die Reihenfolge.** Vorwissen kommt vor dem ersten Gebrauch. Wo Spielraum bleibt, zählt der häufigste Jahrgang. Jede Stufe hat genau einen Platz.
 
@@ -24,15 +24,15 @@ Dieses Konzept bestimmt den Kursaufbau und die Grenze zwischen Kern und Zusatz. 
 Die Karte zeigt die Lernreihenfolge. Das Thema ist ein Merkmal des Bausteins und bildet keine eigene Ebene im Baum. So lässt sich „Daten und Zufall“ über die Jahre hervorheben.
 
 ```text
-Mathematik · G9 in Auszügen
+Mathematik · Beispiel aus dem zweiten G9-Versuch
 ├─ Sek I
 │  ├─ Klasse 5   → Häufigkeiten vergleichen
 │  ├─ Klasse 9   → Vierfeldertafeln lesen
 │  └─ Klasse 10  → Wachstum beschreiben
 └─ Sek II
-   ├─ E          → Änderungsraten untersuchen
-   ├─ Q2         → Bedingte Wahrscheinlichkeiten berechnen
-   └─ Q4         → Aus einer Stichprobe schließen
+   ├─ E1         → Änderungsraten untersuchen
+   ├─ Q1         → Bedingte Wahrscheinlichkeiten berechnen
+   └─ Q3         → Aus einer Stichprobe schließen
 ```
 
 1. **Nichts verweist nach hinten.** Vorwissen kommt zuerst, auch im selben Halbjahr und über Fachgrenzen hinweg. Für den Einstieg braucht die Physik nur die anschauliche Stufe. Für Kräftebilder genügen ebene Pfeile. Die räumliche Vektorrechnung folgt später.
@@ -41,48 +41,43 @@ Mathematik · G9 in Auszügen
 
 <a id="grundkurs"></a>
 
-## 3. Was in den Grundkurs gehört
+## 3. Was in den Grundkurs und den Leistungskurs gehört
 
 **Prüfregel.** Jede Anforderung des grundlegenden Niveaus aus den KMK-Bildungsstandards und den inhaltlichen Vereinbarungen des IQB-Abiturpools gehört in den GK. Für jedes weitere GK-Ziel nennen wir den fachlichen Grund. Wir unterscheiden dabei ausdrücklich geforderte Leistungen, fachliche Ergänzungen und notwendige Vorbereitungen. Den Nachweis führt eine Liste aller Anforderungen des grundlegenden Niveaus, in der jede Anforderung einem GK-Ziel zugeordnet ist.
+
+**LK-Kern.** Auf dem GK bauen die Anforderungen des erhöhten Niveaus aus den KMK-Standards und den Vereinbarungen des IQB-Pools auf. Auch hier begründen wir jede fachliche Ergänzung. Funktionenscharen etwa zeigen, wie ein Parameter den Verlauf einer ganzen Familie von Graphen verändert. So lernen Schülerinnen und Schüler, Aussagen für alle zulässigen Parameterwerte zu begründen.
+
+**Erweiterungen.** Der vollständige LK enthält auch die weiteren Themen der Länder. Dazu zählen in Mathematik etwa komplexe Zahlen, Folgen und Reihen, Differentialgleichungen, Poisson-Verteilung, Zahlentheorie und affine Abbildungen. In Physik gehören Entropie und Kreisprozesse, Astrophysik und Relativitätstheorie dazu. Jede Erweiterung hat eine eigene Abschlussaufgabe und eigene Karten. Ohne Landeswahl entscheidet das Vorwissen, ab wann sie möglich ist. Wo ein Land sie verlangt, bekommt sie ihren Platz nach dessen Vorgaben, auch im GK. Fehlt vor der ersten Nutzung ein Schritt, bereiten wir ihn rechtzeitig vor. Der GK ist ohne LK-Zusätze und der LK-Kern ohne Erweiterungen abschließbar.
 
 **Mathematik.** Die Länder können den Schwerpunkt auf Prozesse mit Matrizen oder auf vektorielle Geometrie legen. Der kanonische GK enthält **beides**. Zur Grundlage zählen auch die e-Funktion, bedingte Wahrscheinlichkeit, Binomialverteilung und einfache Schlüsse von der Stichprobe auf die Gesamtheit. Ebenso gehören dazu die Ableitungen der Funktionen der Sek I einschließlich Sinus und Kosinus, einfache Verkettungen wie $e^{kx}$ und $\sin(\omega t)$ sowie Umkehrfunktionen.
 
 Im GK ergänzen wir die **Idee des Testens**, damit Lernende beurteilen können, wann eine Stichprobe gegen eine Annahme spricht. Wie ungewöhnlich wäre es, wenn eine faire Münze bei 100 Würfen 80-mal Kopf zeigt? Im LK folgen vollständige Hypothesentests, Konfidenzintervalle, die Normalverteilung und in der Analysis die ln-Funktion.
 
-**Physik.** Der GK umfasst Felder, Schwingungen und Wellen sowie Quantenphysik und Materie. Im GK berechnen Lernende die mittlere Induktionsspannung aus der Änderung des magnetischen Flusses pro Zeit. Im LK bestimmen sie mit der Ableitung die momentane Spannung. Der kanonische LK ergänzt auch Entropie und Kreisprozesse, Astrophysik und Relativitätstheorie. Die KMK erlaubt Ländern im GK eine Lehrplanalternative, etwa Klimaphysik mit Grundlagen der Thermodynamik anstelle einzelner Inhalte der Quantenphysik. Der kanonische GK behält alle drei Inhaltsbereiche. Ein Land kann seine Alternative wählen, sofern es die betroffenen Inhalte gleichwertig ersetzt und alle Standards erreichbar bleiben.
+**Physik.** Der GK umfasst Felder, Schwingungen und Wellen sowie Quantenphysik und Materie. Im GK berechnen Lernende die mittlere Induktionsspannung aus der Änderung des magnetischen Flusses pro Zeit. Im LK bestimmen sie mit der Ableitung die momentane Spannung. Die KMK erlaubt Ländern im GK eine Lehrplanalternative, etwa Klimaphysik mit Grundlagen der Thermodynamik anstelle einzelner Inhalte der Quantenphysik. Der kanonische GK behält alle drei Inhaltsbereiche. Ein Land kann seine Alternative wählen, sofern es die betroffenen Inhalte gleichwertig ersetzt und alle Standards erreichbar bleiben.
+
+### Was die Abschlussaufgabe eines Bausteins zeigen muss
+
+Für Mathematik und Physik ab Klasse 5 gelten zwei Anforderungen innerhalb jeder neuen Abschlussaufgabe.
+
+1. **Rückwärts schließen.** Aus einem Ergebnis einen Ausgangswert, eine Bedingung oder einen Parameter ermitteln. Ein Sensor löst nach einer Sekunde aus. An welcher Stelle der Bahn steht er?
+2. **Einen Ansatz deuten.** Erklären, welche Größe eine vorgegebene Rechnung, ein Term oder ein Diagramm beschreibt. Jemand multipliziert eine konstante Beschleunigung mit der Dauer. Wann ist das Ergebnis zugleich die Endgeschwindigkeit?
+
+Die Deutung darf den Ansatz für die selbstständige Lösung nicht verraten. Dafür eignet sich ein zweiter Fall innerhalb derselben Aufgabe. Der Aufgabenbeleg nennt für beide Anforderungen die zugehörigen Teilaufgaben. Die Teile bleiben dem Anspruch der jeweiligen Stufe angemessen. Bei bestehenden Aufgaben gilt die Regel, sobald wir den Baustein bearbeiten. Eine überarbeitete Aufgabe bekommt als neue Ausgabe eine eigene ID. Die frühere Ausgabe und ihre Nachweise bleiben erhalten.
 
 ## 4. Was vor dem Bau zu klären ist
 
 - **Wiederkehrende Themen in Stufen teilen.** Wir beginnen mit allen Einheiten beider Fächer, die von Sek I bis Sek II reichen. Jede Abschlussaufgabe zeigt den neuen Anspruch.
 - **Kern und Zusatz in der gesamten Sek II an der GK-Regel prüfen.** Der GK muss ohne Zusätze abschließbar sein. Jeder Zusatz erhält eigene Aufgaben und Karten.
-- **Rund 90 Mathematikziele einzeln zuordnen.** Fähigkeiten wie Modellieren und Begründen erhalten ihren Lernplatz am ersten passenden Problem.
+- **Rund 90 Mathematikziele einzeln zuordnen.** Fähigkeiten wie Modellieren und Begründen erhalten ihren Lernplatz am ersten passenden Problem. So formulieren Lernende zu einem Wahrscheinlichkeitsterm ein passendes Ereignis (`21fa0c22`). In späteren Abschlussaufgaben üben sie diese Deutung erneut.
 - **Drei Tests für alle Kurse vorbereiten.** Jedes Ziel hat je Kurs genau einen Lernplatz. Der vollständige Weg bis zum LK enthält alle regulären Lernziele der Länder und des kanonischen GK. Jede Voraussetzung liegt vor ihrer ersten Nutzung, auch zwischen den Fächern.
 
 <a id="versuch"></a>
 
-## 5. Erster Versuch für Mathematik in der Sek II
+## 5. Mathematik in sechs Halbjahren prüfen
 
-Der [Versuch mit sechs Halbjahren](kanonischer-kurs-mathematik-versuch.md) prüft die folgende Ausgangsskizze. Er zieht unter anderem die e-Funktion in E2 und die Ebenen in Q2 vor. Die Lernkarte bleibt bis zur Prüfung des Vorschlags unverändert.
+Der [erste Versuch](https://github.com/enpasos/skillpilot/blob/f4780d5160db72ac477666236185207755bdf021/docs/dev/kanonischer-kurs-mathematik-versuch.md) ordnete alle Inhalte bis Q4 ein. Die [Gegenprobe](kanonischer-kurs-mathematik-versuch.md) trennt die Erweiterungen vom LK-Kern. Wir prüfen, ob der GK und der LK-Kern bis Ende Q3 aufgebaut sein können und Q4 für unbekannte Probleme und vollständige Prüfungen bleibt. Die Verteilung ist ein Vorschlag. Die Tabelle steht im Versuch.
 
-| Zeit | Vorschlag für E, danach für GK und LK | Zusätzlich im LK |
-|---|---|---|
-| E | Ganzrationale Funktionen, Ableitung, Extrempunkte | – |
-| Q1 | e-Funktion, Produktregel, lineare Gleichungssysteme und Prozesse mit Matrizen | Allgemeine Kettenregel, ln-Funktion, Matrixpotenzen |
-| Q2 | Integral und Bestand, bedingte Wahrscheinlichkeit, Zufallsgrößen und Binomialverteilung | Rotationsvolumen, Folgen und Reihen |
-| Q3 | Vektoren, Geraden, Ebenen und Winkel im Raum | Abstände im Raum, komplexe Zahlen, Normalverteilung |
-| Q4 | Stichproben beurteilen, Testidee, unbekannte Probleme und vollständige Abiturprüfungen | Hypothesentests, Konfidenzintervalle |
-
-**Die Tabelle ist eine Skizze.** Einige Lücken sind bereits bekannt.
-
-- Die gemeinsame Einführungsphase braucht zwei Zeilen, E1 und E2.
-- Sinus und Kosinus mit ihren Ableitungen und einfache Verkettungen gehören in den GK, rechtzeitig vor den Schwingungen der Physik in Q2.
-- Wurzel-, Kehrwert- und allgemeine Exponentialfunktionen, Umkehrfunktionen, die Statistik mit Lage- und Streumaßen, Erhebungen und Simulationen sowie die Spiegelung eines Punktes an einer Ebene gehören zum grundlegenden Niveau und fehlen in der Skizze.
-- Die Physik braucht in Zusätzen einzelne Werkzeuge früher, etwa Vektoren im Raum in Q1 und das Integral in der Mechanik der Einführungsphase. Entweder kommen diese Grundlagen früher, oder die Physik-Zusätze rücken nach hinten.
-- Die ln-Funktion als Stammfunktion von $1/x$ setzt das Integral voraus und kommt frühestens in Q2.
-
-Der erste Versuch führt deshalb jede Zeile gegen die Liste des grundlegenden Niveaus und gegen den Bedarf der Physik. Wenn ein Werkzeug erst später formal eingeführt wird, benennen wir die früher verfügbare anschauliche Stufe und prüfen die erste Anwendung damit. Das Ergebnis samt Antworten auf die Prüffragen geht vor dem Umbau der Sicht ohne Land an den Product Owner.
-
-**Warum diese Reihenfolge?** Im Vorschlag kommt die e-Funktion früh in Q1, bevor die Physik sie für den Entladestrom am Kondensator braucht. In Q2 lernen beide Kurse, wie Trefferzahlen streuen. In Q4 beurteilen sie damit, ob die Daten gegen die Annahme einer fairen Münze sprechen.
+Beide Versuche vergleichen die Zeilen mit der Liste des grundlegenden Niveaus und dem Bedarf der Physik. Lernt die Klasse ein Werkzeug erst später formal kennen, benennen wir die früher verfügbare anschauliche Stufe und prüfen die erste Anwendung damit. Rechtecke und Dreiecke genügen für die Ortsänderung bei einer gleichmäßig beschleunigten Fahrt in E1. Der allgemeine Zusammenhang von Ableitung und Integral folgt in Q2. Das Ergebnis samt Antworten auf die Prüffragen geht vor dem Umbau der Sicht ohne Land an den Product Owner.
 
 **Prüffragen.** Der Abgleich aller Bausteine mit den Lehrplänen steht noch aus. Wo weichen wir vom häufigsten Jahrgang ab und warum? Kommt eine Voraussetzung zu spät, auch für die Physik? Wie viele Ziele stehen doppelt oder fehlen? Wie groß ist der Arbeitsumfang je Halbjahr im GK und im LK?
 
