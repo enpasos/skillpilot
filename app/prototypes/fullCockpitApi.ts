@@ -4,6 +4,7 @@ import type { LevelCompletion } from '../src/utils/levelCompletionApi'
 import type { LearnerLearningPlansResponse, LearnerLearningPlanSummary, LearnerPlanSubjectStatus } from '../src/learnerLearningPlanTypes'
 import type { ReviewItem } from '../src/components/srs/srsLogic'
 import { learnerPlanStatus } from '../scripts/fixtures/learnerPlanStatus'
+import { addCoursePlanDays } from '../src/utils/localTeacherCoursePlan'
 import { fullCockpitData, type FullCockpitData } from './fullCockpitData'
 
 export type FullCockpitScenario = 'ordinary' | 'exam' | 'memory' | 'completed'
@@ -184,6 +185,9 @@ export function createFullCockpitApi(data: FullCockpitData = fullCockpitData): F
 
   const plans = (language: string): LearnerLearningPlansResponse => {
     const asOf = day()
+    const blockEnd = addCoursePlanDays(asOf, 7)
+    const planEnd = addCoursePlanDays(asOf, 28)
+    if (!blockEnd || !planEnd) throw new Error(`Invalid fixture plan start: ${asOf}`)
     const week = snapshot.profile.learningPlanPeriodBasis === 'WEEK'
     const subject = (physics: boolean): LearnerPlanSubjectStatus => {
       const ids = physics ? [data.physicsGoalId] : data.targetGoalIds
@@ -209,10 +213,10 @@ export function createFullCockpitApi(data: FullCockpitData = fullCockpitData): F
     const makePlan = (physics: boolean): LearnerLearningPlanSummary => ({
       planId: physics ? 'fixture-physics-plan' : 'fixture-math-plan', revision: version,
       landscapeId: physics ? data.physicsLandscapeId : data.mathLandscapeId, planLabel: physics ? 'Physik · fiktiver Zeitplan' : 'Mathematik · fiktiver Zeitplan', stale: false,
-      period: { startDate: asOf, endDate: '2027-06-30' },
+      period: { startDate: asOf, endDate: planEnd },
       currentBlock: { blockId: physics ? 'fixture-physics-block' : 'fixture-math-block', kind: 'learning', title: 'Aktueller Lernabschnitt',
-        goalIds: physics ? [data.physicsGoalId] : data.targetGoalIds, startDate: asOf, endDate: '2026-12-15' },
-      nextMilestone: { blockId: physics ? 'fixture-physics-milestone' : 'fixture-math-milestone', title: 'Nächster geplanter Abschluss', date: '2026-12-15',
+        goalIds: physics ? [data.physicsGoalId] : data.targetGoalIds, startDate: asOf, endDate: blockEnd },
+      nextMilestone: { blockId: physics ? 'fixture-physics-milestone' : 'fixture-math-milestone', title: 'Nächster geplanter Abschluss', date: blockEnd,
         goalIds: physics ? [data.physicsGoalId] : data.targetGoalIds },
       buffer: { totalWorkdays: 5, remainingWorkdays: 3 }, nextEligibleGoal: { goalId: physics ? data.physicsGoalId : snapshot.mastery[data.ordinaryId] ? data.assessmentId : data.ordinaryId },
       continueReason: null, canContinue: true,
