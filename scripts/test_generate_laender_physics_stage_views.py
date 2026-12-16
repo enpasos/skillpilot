@@ -310,7 +310,7 @@ def acceleration_records():
         raise AssertionError("Changed S1.06 authority")
     pins = {r["path"]: r["sha256"] for r in json.loads(prior)["viewBindings"]}
     raw = (authoring.ROOT / "scripts/test_generate_laender_physics_stage_views.acceleration.json").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != "126dada9054485bdd2ea29e08841961af4b160e4321eccf3de5acac11c39e3f8":
+    if hashlib.sha256(raw).hexdigest() != "13288ac471a7d46bcd4a3971e1bc615375df157650c06067778cf6e69d0259d7":
         raise AssertionError("Changed acceleration predecessor receipt")
     records = json.loads(raw)
     if {str(p.relative_to(authoring.ROOT)) for p in authoring.DIRECTORY.glob("*.view.json")} != pins.keys():

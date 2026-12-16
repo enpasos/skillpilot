@@ -1908,6 +1908,16 @@ def generate(view):
     shifts.extend(contextual_shifts)
     acquisition_placements(result, GOALS, selected, prerequisites, structure,
                            consumer_seeds=selected & applicable_learning)
+    # Falling with drag (E.4) and gravitation (E.5) both use weight. In the
+    # upper-only course prepare it with force and mass after the introduction
+    # to forces. Neither optional topic then depends on taking the other.
+    if scope["stage"] == "SekII":
+        weight = take("9c328f68-41ed-55dd-9e02-34414a6246f2")
+        if weight.get("projectionRole") != "prerequisiteOnly" or not weight.get("acquisitionPlacement"):
+            raise ValueError(f"{view['viewId']}: expected a preparation for weight in E.2")
+        unit = find("physics-e2-force-mass-acceleration")[2]
+        rows, at, _ = find("5f289cdc-fda1-4058-b44f-041ba1398e79", unit["children"])
+        rows.insert(at, weight)
     # Guided-entry bindings are authored in the shared material catalog. Keep
     # each orientation at its own learning place, including before a generated
     # preparation group; an orientation is not a subject-matter prerequisite.
@@ -3038,7 +3048,7 @@ def check_g8_working_copy(path, expected_digest):
     return True
 
 
-def generate_g8(view):
+def _generate_g8(view):
     """Use the official G8 topic/year placement, retaining the reviewed scope.
 
     This is deliberately independent of the G9 regrouping. The input is a
@@ -3052,8 +3062,6 @@ def generate_g8(view):
     source = json.loads(G8_SOURCE.read_text())
     pdf = ROOT / source["sourceDocument"]["path"]
     check_g8_working_copy(pdf, source["sourceDocument"]["sha256"])
-    if view["scope"].get("stage") != "CrossStage" or view["scope"].get("jurisdiction") != "DE-HE":
-        raise ValueError("G8 Physics authoring requires a reviewed HE CrossStage view")
     result = copy.deepcopy(view)
     result["viewId"] = "de-he-gym-physics-" + view["scope"]["courseProfile"].lower() + "-g8"
     result["scope"]["durationModel"] = "G8"
@@ -3252,10 +3260,10 @@ def duration_outputs():
 
 # A2 remains own preparation in every Hessen view, with its own reviewed place.
 generate = with_arrow_places(generate, GOALS)
-generate_g8 = with_arrow_places(generate_g8, GOALS)
+_generate_g8 = with_arrow_places(_generate_g8, GOALS)
 seki_excerpt = with_arrow_places(seki_excerpt, GOALS)
 generate = with_clean_force_input(generate)
-generate_g8 = with_clean_force_input(generate_g8)
+_generate_g8 = with_clean_force_input(_generate_g8)
 seki_excerpt = with_clean_force_input(seki_excerpt)
 
 
@@ -3582,7 +3590,14 @@ def with_diode_generation_input(step):
 
 
 generate = with_diode_generation_input(generate)
-generate_g8 = with_diode_generation_input(generate_g8)
+_generate_g8 = with_diode_generation_input(_generate_g8)
+
+
+def generate_g8(view):
+    """Check the input scope before unpacking subject-specific lesson references."""
+    if view["scope"].get("stage") != "CrossStage" or view["scope"].get("jurisdiction") != "DE-HE":
+        raise ValueError("G8 Physics authoring requires a reviewed HE CrossStage view")
+    return _generate_g8(view)
 
 
 def complete_authoring(view):
