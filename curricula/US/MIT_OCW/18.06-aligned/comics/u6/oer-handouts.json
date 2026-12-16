@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "linear-algebra",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitSlug": "u6",
+  "unitId": "e96ffbb9-7d54-5276-b036-addc69c6d974",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Lineare Algebra",
+    "en": "Linear Algebra"
+  },
+  "courseNote": {
+    "de": "angelehnt an MIT 18.06 (MIT OpenCourseWare)",
+    "en": "aligned with MIT 18.06 (MIT OpenCourseWare)"
+  },
+  "unitTitle": {
+    "de": "Lineare Unabhängigkeit, Basis, Dimension und die vier Unterräume",
+    "en": "Independence, Basis, Dimension and the Four Subspaces"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Lineare Algebra · Einheit U6: Lineare Unabhängigkeit, Basis, Dimension & vier Unterräume (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Unit U6: Independence, Basis, Dimension & the Four Subspaces (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-16",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-16",
+  "educationalLevel": {
+    "de": "Oberstufe Vertiefung und erstes Semester MINT",
+    "en": "Upper secondary enrichment and first-year university STEM"
+  },
+  "about": {
+    "de": [
+      "Lineare Algebra",
+      "Lineare Unabhängigkeit, Basis und Dimension",
+      "Basis von Spaltenraum und Nullraum",
+      "Die vier fundamentalen Unterräume einer Matrix"
+    ],
+    "en": [
+      "Linear algebra",
+      "Linear independence, basis and dimension",
+      "Basis of column space and nullspace",
+      "The four fundamental subspaces of a matrix"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "independence",
+      "assetSlug": "u6-01-independence",
+      "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "54cfe5ce-693e-5d4a-ac1b-009570fbbc11",
+        "6fc9246a-9448-4cdb-b627-cf20ea1c65d3"
+      ],
+      "de": {
+        "title": "Lineare Unabhängigkeit: Trifft nur die Nullkombination die Null?",
+        "goalTitle": "Mit dem Nullraum entscheiden, ob eine Menge von Vektoren linear unabhängig ist",
+        "summary": "Vektoren v₁, …, vₙ als Spalten von A sind genau dann linear unabhängig, wenn N(A) = {0} (Rang r = n, keine freie Variable) gilt; jeder Vektor c ≠ 0 in N(A) liefert eine Abhängigkeit.",
+        "coreIdea": "Vektoren v₁, …, vₙ heißen linear unabhängig, wenn aus c₁·v₁ + … + cₙ·vₙ = 0 zwingend c₁ = … = cₙ = 0 folgt. Schreibt man sie als Spalten in eine m×n-Matrix A, bedeutet das A · c = 0: Die Spalten sind genau dann linear unabhängig, wenn N(A) nur den Nullvektor enthält (Rang r = n, keine freie Variable). Schon eine einzige freie Variable liefert einen Vektor c ≠ 0 in N(A) – und damit eine nichttriviale Nullkombination!",
+        "stumblingBlock": "„Von meinen drei Vektoren v₁ = (1, 2, 0, 1), v₂ = (0, 1, 1, −1) und v₃ = (2, 5, 1, 1) in R⁴ ist KEINER ein Vielfaches eines anderen! Wieso sollen die drei zusammen trotzdem linear abhängig sein?!“",
+        "openQuestion": "Für welche Zahl h sind die beiden Vektoren (2, −6) und (−1, h) in R² linear abhängig – und welcher Vektor c ≠ 0 liegt dann im Nullraum ihrer 2×2-Spaltenmatrix?",
+        "openQuestionAnswer": "Für h = 3: Dann gilt 1 · (2, −6) + 2 · (−1, 3) = (0, 0). Im Nullraum der 2×2-Matrix [[2, −1], [−6, 3]] liegt also der Koeffizientenvektor c = (1, 2) ≠ (0, 0) (und jedes Vielfache ungleich null davon als c ≠ 0).",
+        "prerequisites": "Spaltenbild A · c (U1-03), Nullraum N(A) (U4-05) und Basislösungen aus freien Variablen (U5-02).",
+        "learningPath": {
+          "before": "Nullraum N(A) (U4-05) & Basislösungen (U5-02)",
+          "current": "U6-01 · Lineare Unabhängigkeit über N(A) = {0}",
+          "next": "Aufspannen & Basis eines Vektorraums (U6-02)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6: Lineare Unabhängigkeit) · Brücke zur Sek II (Kollinearität von Vektoren im Raum & Prüfung linearer Abhängigkeit, z. B. KCGO Hessen Q2.2 / Fachanforderungen SH Sek II)",
+        "keywords": [
+          "lineare Unabhängigkeit prüfen",
+          "linear abhängig Nullraum",
+          "Rang gleich Spaltenzahl",
+          "nichttriviale Linearkombination",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur linearen Unabhängigkeit über A·c = 0 in R⁴: Bei w₁ = (1, 2, 0, 1), w₂ = (0, 1, 1, −1), w₃ = (0, 0, 2, 3) erzwingen 3 Pivots N(A) = {0} (unabhängig), während bei v₃ = (2, 5, 1, 1) eine freie Spalte c = (−2, −1, 1) mit −2v₁ − v₂ + v₃ = 0 liefert (abhängig trotz paarweiser Nicht-Kollinearität).",
+        "panels": [
+          "Panel 1 – Spaltentest A · c = 0: Schreibe v₁, …, vₙ als Spalten von A. Genau dann linear unabhängig, wenn N(A) = {0} (Rang r = n, 0 freie Variablen)!",
+          "Panel 2 – Aminas Denkanstoß: Bei v₁ = (1, 2, 0, 1), v₂ = (0, 1, 1, −1), v₃ = (2, 5, 1, 1) ist kein Vektor ein Vielfaches eines anderen – wieso sind alle drei zusammen trotzdem linear abhängig?",
+          "Panel 3 – Paarweise nicht kollinear reicht ab drei Vektoren nicht: Links liefern w₁, w₂, w₃ = (0, 0, 2, 3) drei Pivots (r = n = 3) → N(A) = {0} → unabhängig! Rechts hat [v₁ v₂ v₃] nur 2 Pivots; freie Spalte 3 liefert c = (−2, −1, 1) in N(A), also −2·v₁ − 1·v₂ + 1·v₃ = 0 → abhängig!",
+          "Panel 4 – Parameter-Test in R² an (2, −6) und (−1, h): Für welches h sind sie abhängig, und welches c ≠ 0 liegt dann in N(A)?"
+        ]
+      },
+      "en": {
+        "title": "Linear Independence: Does Only the Zero Combination Hit Zero?",
+        "goalTitle": "Decide with the nullspace whether a set of vectors is linearly independent",
+        "summary": "Placed as columns of A, vectors v₁, …, vₙ are independent if and only if N(A) = {0} (rank r = n, zero free variables); any nonzero c in N(A) gives the weights of a dependence.",
+        "coreIdea": "Vectors v₁, …, vₙ are independent when c₁·v₁ + … + cₙ·vₙ = 0 forces c₁ = … = cₙ = 0. Placed into the columns of an m×n matrix A, a combination is A · c: the columns are independent if and only if N(A) = {0} (rank r = n, no free variables). Even a single free variable produces a nonzero vector c in N(A)—supplying the exact weights of a dependence!",
+        "stumblingBlock": "“Among my three vectors v₁ = (1, 2, 0, 1), v₂ = (0, 1, 1, −1), and v₃ = (2, 5, 1, 1) in R⁴, NO vector is a scalar multiple of another! How can all three still be dependent?!”",
+        "openQuestion": "For which number h are the two vectors (2, −6) and (−1, h) in R² dependent—and which nonzero vector c lies in the nullspace of their 2×2 column matrix?",
+        "openQuestionAnswer": "For h = 3: then 1 · (2, −6) + 2 · (−1, 3) = (0, 0). Thus the weight vector c = (1, 2) ≠ (0, 0) (and every nonzero scalar multiple of it as c ≠ 0) lies in the nullspace of [[2, −1], [−6, 3]].",
+        "prerequisites": "Column picture A · c (U1-03), nullspace N(A) (U4-05), and special solutions from free variables (U5-02).",
+        "learningPath": {
+          "before": "Nullspace N(A) (U4-05) & Special Solutions (U5-02)",
+          "current": "U6-01 · Linear Independence via N(A) = {0}",
+          "next": "Spanning & Basis of a Vector Space (U6-02)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 6: Linear Independence) · Upper Secondary Bridge (collinearity of vectors vs. linear dependence of three or more vectors)",
+        "keywords": [
+          "linear independence test",
+          "dependent vectors nullspace",
+          "full column rank r equals n",
+          "nontrivial combination",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on linear independence via A·c = 0 in R⁴: w₁ = (1, 2, 0, 1), w₂ = (0, 1, 1, −1), w₃ = (0, 0, 2, 3) have 3 pivots so N(A) = {0} (independent), whereas v₃ = (2, 5, 1, 1) leaves a free column yielding c = (−2, −1, 1) with −2v₁ − v₂ + v₃ = 0 (dependent).",
+        "panels": [
+          "Panel 1 – Column test A · c = 0: Put v₁, …, vₙ as columns of A. Independent iff N(A) = {0} (rank r = n, 0 free variables)!",
+          "Panel 2 – Amina’s question: Among v₁ = (1, 2, 0, 1), v₂ = (0, 1, 1, −1), and v₃ = (2, 5, 1, 1), no vector is a multiple of another—how can all three still be dependent?",
+          "Panel 3 – Pairwise non-multiples isn’t enough for three vectors: Left card shows [w₁ w₂ w₃] with w₃ = (0, 0, 2, 3) has 3 pivots (r = n = 3) → N(A) = {0} → independent! Right card shows [v₁ v₂ v₃] has only 2 pivots; free Col 3 gives c = (−2, −1, 1) in N(A), so −2·v₁ − 1·v₂ + 1·v₃ = 0 → dependent!",
+          "Panel 4 – Parameter check in R² on (2, −6) and (−1, h): Which h makes them dependent, and which nonzero c lies in N(A)?"
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "basis",
+      "assetSlug": "u6-02-basis",
+      "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "d785943c-d61b-51a1-a9c2-c36a9e0cc97d",
+        "8dc2c87a-cfc6-5f15-89e5-634107f5c9c7"
+      ],
+      "de": {
+        "title": "Was macht eine Basis aus? Nicht zu viel – und nicht zu wenig!",
+        "goalTitle": "Entscheiden, ob Vektoren einen Raum aufspannen und eine Basis bilden",
+        "summary": "Eine Basis eines Raums ist zugleich linear unabhängig (kein Ballast) und spannt den Raum auf (keine Lücke); in Rⁿ bilden n Vektoren genau bei invertierbarer Spaltenmatrix eine Basis.",
+        "coreIdea": "Vektoren spannen einen Raum auf, wenn ihre Linearkombinationen den gesamten Raum füllen. Eine Basis muss beide Bedingungen gleichzeitig erfüllen: 1. linear unabhängig (kein Vektor ist überflüssig) und 2. den Raum aufspannen (jeder Vektor wird erreicht). In Rⁿ bilden n Vektoren genau dann eine Basis, wenn die n×n-Matrix mit diesen Spalten invertierbar ist (n Pivots).",
+        "stumblingBlock": "„Die drei Vektoren (1, 0), (0, 1), (2, 3) erreichen jeden Punkt in R² – und (1, 2), (2, 4) hat genau zwei Vektoren für R²! Warum ist trotzdem KEINE der beiden Mengen eine Basis von R²?!“",
+        "openQuestion": "Für welche einzige Zahl t bilden die zwei Vektoren (1, 3) und (2, t) KEINE Basis von R² – und welchen Unterraum von R² spannen sie für dieses t nur auf?",
+        "openQuestionAnswer": "Nur für t = 6: In der 2×2-Spaltenmatrix [[1, 2], [3, t]] verschwindet das zweite Pivot t − 6 genau bei t = 6. Dann ist (2, 6) = 2 · (1, 3), und beide Vektoren spannen nur die Ursprungsgerade aller Vielfachen von (1, 3) auf.",
+        "prerequisites": "Lineare Unabhängigkeit (U6-01), Spaltenraum C(A) (U4-03) und Invertierbarkeit quadratischer Matrizen (U2-06).",
+        "learningPath": {
+          "before": "Lineare Unabhängigkeit (U6-01) & Invertierbarkeit (U2-06)",
+          "current": "U6-02 · Aufspannen & Basis eines Vektorraums",
+          "next": "Dimension eines Vektorraums (U6-03)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6: Erzeugendensystem & Basis) · Brücke zur Sek II (Ebenen durch zwei Spannvektoren in Parameterform & Basisbilder linearer Abbildungen, z. B. KCGO Hessen Q2.3 & Q2.5)",
+        "keywords": [
+          "Basis eines Vektorraums",
+          "Erzeugendensystem aufspannen",
+          "linear unabhängig und aufspannend",
+          "invertierbare Spaltenmatrix Basis",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zum Basisbegriff in R²: {(1, 0), (0, 1), (2, 3)} spannt R² auf, ist aber abhängig; {(1, 2), (2, 4)} ist kollinear und spannt nur eine Gerade auf; {(1, 2), (3, 1)} liefert die invertierbare Matrix [[1, 3], [2, 1]] mit Pivots 1 und −5 und bildet eine Basis von R².",
+        "panels": [
+          "Panel 1 – Zwei Pflichtregeln für eine Basis: 1. Linear unabhängig (keiner zu viel) UND 2. spannt den Raum auf (keiner fehlt). In Rⁿ: n Spalten ↔ n×n-Matrix invertierbar!",
+          "Panel 2 – Noahs Denkanstoß: {(1, 0), (0, 1), (2, 3)} erreicht ganz R², und {(1, 2), (2, 4)} hat genau 2 Vektoren – warum scheitern beide als Basis von R²?",
+          "Panel 3 – Überfüllt oder zu flach vs. Punktlandung in R²: Links scheitert {(1, 0), (0, 1), (2, 3)} an 2·(1,0) + 3·(0,1) − (2,3) = (0,0) (abhängig!) und {(1, 2), (2, 4)} an (2,4) = 2·(1,2) (nur eine Gerade!). Rechts liefert A = [[1, 3], [2, 1]] die 2 Pivots 1 und −5 (invertierbar!) → unabhängig UND C(A) = R² → Basis!",
+          "Panel 4 – Parameter-Check an (1, 3) und (2, t): Welches t zerstört die Basis von R², und was wird dann nur aufgespannt?"
+        ]
+      },
+      "en": {
+        "title": "What Makes a Basis? Neither Too Many — Nor Too Few!",
+        "goalTitle": "Decide whether vectors span a space and form a basis for it",
+        "summary": "A basis for a space is both independent (no redundancy) and spans the space (no gap); in Rⁿ, n vectors form a basis if and only if their n×n column matrix is invertible.",
+        "coreIdea": "Vectors span a space when their combinations fill the entire space. A basis must satisfy two properties together: 1. independent (no vector is redundant) and 2. spanning the space (every vector is reached). Inside Rⁿ, n vectors form a basis if and only if the n×n matrix holding them as columns is invertible (n pivots).",
+        "stumblingBlock": "“Three vectors (1, 0), (0, 1), (2, 3) reach every point in R²—and (1, 2), (2, 4) has the right count of two vectors for R²! Why does NEITHER set form a basis for R²?!”",
+        "openQuestion": "For which single number t do the two vectors (1, 3) and (2, t) FAIL to form a basis for R²—and which subspace of R² do they span for that t?",
+        "openQuestionAnswer": "Only for t = 6: in the 2×2 column matrix [[1, 2], [3, t]], the second pivot t − 6 vanishes at t = 6. Then (2, 6) = 2 · (1, 3), so the two vectors span only the origin line of multiples of (1, 3).",
+        "prerequisites": "Linear independence (U6-01), column space C(A) (U4-03), and invertibility of square matrices (U2-06).",
+        "learningPath": {
+          "before": "Linear Independence (U6-01) & Invertibility (U2-06)",
+          "current": "U6-02 · Spanning & Basis of a Vector Space",
+          "next": "Dimension of a Vector Space (U6-03)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 6: Spanning Sets & Basis) · Upper Secondary Bridge (spanning lines and planes in R²/R³ with non-collinear direction vectors)",
+        "keywords": [
+          "basis of a vector space",
+          "spanning set and independence",
+          "invertible column matrix basis",
+          "too many vs too few vectors",
+          "MIT 18.06",
+          "OER linear algebra worksheet",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on basis in R²: {(1, 0), (0, 1), (2, 3)} spans R² but is dependent; {(1, 2), (2, 4)} is collinear and spans only a line; {(1, 2), (3, 1)} gives invertible matrix [[1, 3], [2, 1]] with pivots 1 and −5, forming a basis for R².",
+        "panels": [
+          "Panel 1 – Two requirements for a basis: 1. Independent (none redundant) AND 2. spans the space (none missing). In Rⁿ: n columns ↔ invertible n×n matrix!",
+          "Panel 2 – Noah’s question: {(1, 0), (0, 1), (2, 3)} reaches all of R², and {(1, 2), (2, 4)} has 2 vectors—why do both fail as a basis for R²?",
+          "Panel 3 – Overcrowded or collapsed vs. exact basis in R²: Left card shows {(1, 0), (0, 1), (2, 3)} fails independence via 2·(1,0) + 3·(0,1) − (2,3) = (0,0), while {(1, 2), (2, 4)} collapses onto one line. Right card shows A = [[1, 3], [2, 1]] has 2 pivots 1 and −5 (invertible!) → independent AND C(A) = R² → basis!",
+          "Panel 4 – Parameter check on (1, 3) and (2, t): Which t breaks the basis of R², and what subspace is left?"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "dimension",
+      "assetSlug": "u6-03-dimension",
+      "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "d785943c-d61b-51a1-a9c2-c36a9e0cc97d",
+        "525b1da9-7fdd-4a70-9f30-ff01d7511b04"
+      ],
+      "de": {
+        "title": "Dimension eines Raums: Wie viele Basisvektoren – nicht wie viele Einträge!",
+        "goalTitle": "Die Dimension eines Vektorraums bestimmen und mit ihr Basen schnell prüfen",
+        "summary": "Alle Basen eines Raums haben gleich viele Vektoren – das ist seine Dimension d; in einem Raum der Dimension d bildet jede Menge aus genau d unabhängigen Vektoren automatisch eine Basis.",
+        "coreIdea": "Ein Vektorraum besitzt viele verschiedene Basen, doch jede Basis desselben Raums besteht aus exakt gleich vielen Vektoren: Diese Anzahl heißt Dimension d des Raums (Z = {0} hat d = 0, Ursprungsgerade d = 1, Ursprungsebene d = 2, Rⁿ hat d = n). Kennt man d bereits, halbiert sich der Basistest: In einem Raum der Dimension d bilden genau d linear unabhängige Vektoren automatisch eine Basis (und ebenso d aufspannende Vektoren)!",
+        "stumblingBlock": "„Der Vektor (1, 2, 0, 5) hat doch VIER Einträge! Hat die Ursprungsgerade L aller Vielfachen t · (1, 2, 0, 5) in R⁴ dann Dimension 4 – oder Dimension 1?!“",
+        "openQuestion": "Welche Dimension hat der Nullvektorraum Z = {(0, 0, 0)} in R³ – und warum bildet {(0, 0, 0)} selbst KEINE Basis von Z?",
+        "openQuestionAnswer": "dim Z = 0 (die einzige Basis von Z ist die leere Menge mit 0 Vektoren)! Die Menge {(0, 0, 0)} ist keine Basis, weil 1 · (0, 0, 0) = (0, 0, 0) eine nichttriviale Nullkombination mit Koeffizient 1 ≠ 0 ist – {(0, 0, 0)} ist linear abhängig.",
+        "prerequisites": "Basis eines Vektorraums (U6-02) sowie Unterräume wie Geraden, Ebenen und Z = {0} (U4-02).",
+        "learningPath": {
+          "before": "Aufspannen & Basis (U6-02) & Unterräume (U4-02)",
+          "current": "U6-03 · Dimension d & d-Vektoren-Kurztest",
+          "next": "Basis & Dimension des Spaltenraums C(A) (U6-04)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6: Dimension eines Vektorraums) · Brücke zur Sek II (ein Richtungsvektor bei Geraden vs. zwei nicht kollineare Spannvektoren bei Ebenen im Raum, z. B. KCGO Hessen Q2.3)",
+        "keywords": [
+          "Dimension eines Vektorraums",
+          "Anzahl der Basisvektoren",
+          "Komponenten vs Dimension",
+          "Basistest mit bekannter Dimension",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Dimension d eines Vektorraums: Die Gerade L = t·(1, 2, 0, 5) in R⁴ hat 4 Komponenten pro Vektor, aber nur 1 Basisvektor (dim L = 1); in der Ebene E : x₁ + x₂ + x₃ = 0 (dim E = 2) genügen 2 unabhängige Vektoren wie (2, −1, −1) und (0, 1, −1) ohne Aufspann-Rechnung als Basis.",
+        "panels": [
+          "Panel 1 – Alle Basen gleich groß: Jede Basis eines Raums hat dieselbe Anzahl d an Vektoren → Dimension d (Z : 0, Gerade : 1, Ebene : 2, Rⁿ : n).",
+          "Panel 2 – Mias Denkanstoß: (1, 2, 0, 5) hat vier Komponenten – hat die Gerade t · (1, 2, 0, 5) in R⁴ deshalb Dimension 4 oder Dimension 1?",
+          "Panel 3 – Basisvektoren zählen statt Komponenten & d-Kurztest: Links hat L = t·(1, 2, 0, 5) in R⁴ die 1-Vektor-Basis {(1, 2, 0, 5)} → dim L = 1 (4 Einträge zeigen nur den Umgebungsraum R⁴!). Rechts hat Ebene E : x₁ + x₂ + x₃ = 0 wegen Basis {(1, −1, 0), (1, 0, −1)} die Dimension d = 2 → je 2 unabhängige Vektoren in E wie (2, −1, −1) und (0, 1, −1) sind sofort eine Basis!",
+          "Panel 4 – Sonderfall Z = {(0, 0, 0)}: Wie groß ist dim Z, und warum ist {(0, 0, 0)} keine Basis?"
+        ]
+      },
+      "en": {
+        "title": "Dimension of a Space: Count Basis Vectors — Not Vector Entries!",
+        "goalTitle": "Find the dimension of a space and use it as a shortcut to verify a basis",
+        "summary": "Every basis of a space holds the exact same number of vectors—its dimension d; inside a space of dimension d, any d independent vectors automatically form a basis.",
+        "coreIdea": "A vector space has many different bases, yet every basis for that space contains the exact same number of vectors: that count is the dimension d of the space (Z = {0} has d = 0, origin line d = 1, origin plane d = 2, Rⁿ has d = n). Once d is known, checking a basis takes half the work: inside a space of dimension d, any d independent vectors automatically span it (and any d spanning vectors are automatically independent)!",
+        "stumblingBlock": "“Vector (1, 2, 0, 5) has FOUR entries! Does the origin line L of all multiples t · (1, 2, 0, 5) inside R⁴ have dimension 4—or dimension 1?!”",
+        "openQuestion": "What is the dimension of the zero subspace Z = {(0, 0, 0)} in R³—and why isn’t {(0, 0, 0)} itself a basis for Z?",
+        "openQuestionAnswer": "dim Z = 0 (the only basis for Z is the empty set containing 0 vectors)! The set {(0, 0, 0)} cannot be a basis because 1 · (0, 0, 0) = (0, 0, 0) has nonzero weight 1, making {(0, 0, 0)} dependent.",
+        "prerequisites": "Basis of a vector space (U6-02) together with lines, planes, and Z = {0} as subspaces (U4-02).",
+        "learningPath": {
+          "before": "Spanning & Basis (U6-02) & Subspaces (U4-02)",
+          "current": "U6-03 · Dimension d & the d-Vector Shortcut",
+          "next": "Basis & Dimension of Column Space C(A) (U6-04)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 6: Dimension of a Vector Space) · Upper Secondary Bridge (1 direction vector for lines vs. 2 independent direction vectors for planes in space)",
+        "keywords": [
+          "dimension of a vector space",
+          "number of basis vectors",
+          "components vs dimension",
+          "d independent vectors basis shortcut",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on dimension d: line L = t·(1, 2, 0, 5) in R⁴ has 4 entries per vector but 1 basis vector (dim L = 1); in plane E : x₁ + x₂ + x₃ = 0 (dim E = 2), any 2 independent vectors in E such as (2, −1, −1) and (0, 1, −1) automatically form a basis.",
+        "panels": [
+          "Panel 1 – Every basis has the same size: Every basis of a space holds the same count d of vectors → dimension d (Z : 0, line : 1, plane : 2, Rⁿ : n).",
+          "Panel 2 – Mia’s question: (1, 2, 0, 5) has four entries—does the line t · (1, 2, 0, 5) inside R⁴ have dimension 4 or dimension 1?",
+          "Panel 3 – Count basis vectors, not entries + d-vector shortcut: Left card shows L = t·(1, 2, 0, 5) in R⁴ has 1-vector basis {(1, 2, 0, 5)} → dim L = 1 (4 entries only name ambient R⁴!). Right card shows plane E : x₁ + x₂ + x₃ = 0 has basis {(1, −1, 0), (1, 0, −1)} so d = 2 → any 2 independent vectors in E like (2, −1, −1) and (0, 1, −1) form a basis right away!",
+          "Panel 4 – Edge case Z = {(0, 0, 0)}: What is dim Z, and why isn’t {(0, 0, 0)} a basis?"
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "column-space-basis",
+      "assetSlug": "u6-04-column-space-basis",
+      "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "d785943c-d61b-51a1-a9c2-c36a9e0cc97d",
+        "54cfe5ce-693e-5d4a-ac1b-009570fbbc11"
+      ],
+      "de": {
+        "title": "Basis des Spaltenraums C(A): Indizes aus U – Vektoren aus Original-A!",
+        "goalTitle": "Unter den Originalspalten von A eine Basis von C(A) auswählen und dim C(A) = r angeben",
+        "summary": "Elimination A → U verrät die r Pivotspalten-Nummern (dim C(A) = r); weil Zeilenumformungen C(A) verändern können, muss man als Basis die zugehörigen Originalspalten aus A nehmen!",
+        "coreIdea": "Um eine Basis des Spaltenraums C(A) zu finden, bringt man A auf Stufenform U und liest die Positionen der r Pivotspalten ab. Weil Zeilenumformungen die linearen Abhängigkeiten zwischen den Spalten erhalten, aber den Spaltenraum selbst verändern können (im Allgemeinen C(U) ≠ C(A)), bilden die r Pivotspalten der ORIGINALMATRIX A eine Basis von C(A) – und die Dimension von C(A) ist gleich dem Rang r!",
+        "stumblingBlock": "„In U = [[1, 2, 1], [0, 0, 3], [0, 0, 0]] stehen die Pivots glasklar in Spalte 1 und Spalte 3! Warum darf ich NICHT einfach die bequemen Spalten (1, 0, 0) und (1, 3, 0) aus U als Basis von C(A) nehmen?!“",
+        "openQuestion": "Welche Dimension hat der Spaltenraum C(M) der 2×3-Matrix M = [[1, 3, −2], [2, 6, −4]] – und welche Pivotspalte aus Original-M bildet eine Basis von C(M)?",
+        "openQuestionAnswer": "Zeile 2 ist das 2-Fache von Zeile 1, also hat U = [[1, 3, −2], [0, 0, 0]] genau r = 1 Pivot in Spalte 1: dim C(M) = 1, und die Pivotspalte 1 aus Original-M – also {(1, 2)} – bildet nach dem Pivotrezept eine Basis von C(M) (auch jede andere Nichtnullspalte {(3, 6)} oder {(−2, −4)} spannt dieselbe Gerade auf – nur (1, 0) aus U ist falsch!).",
+        "prerequisites": "Spaltenraum C(A) (U4-03), Pivotspalten und Rang r (U5-01) sowie Basis und Dimension (U6-02, U6-03).",
+        "learningPath": {
+          "before": "Spaltenraum (U4-03), Rang r (U5-01) & Dimension (U6-03)",
+          "current": "U6-04 · Basis & Dimension dim C(A) = r",
+          "next": "Basis & Dimension des Nullraums N(A) (U6-05) & Abschlussaufgabe 1"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6: Basis & Dimension des Spaltenraums) · Brücke zur Sek II (Spannvektoren von Ursprungsgeraden und Ursprungsebenen auswählen, z. B. KCGO Hessen Q2.2 & Q2.3)",
+        "keywords": [
+          "Basis des Spaltenraums",
+          "Originalspalten von A",
+          "Dimension Spaltenraum gleich Rang",
+          "Zeilenumformungen ändern Spaltenraum",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Basis des Spaltenraums C(A) für A = [[1, 2, 1], [2, 4, 5], [3, 6, 6]] → U = [[1, 2, 1], [0, 0, 3], [0, 0, 0]]: Spalten (1, 0, 0) und (1, 3, 0) aus U haben unten 0 und liegen nicht in C(A) (wo x₃ = x₁ + x₂ gilt); Originalspalten 1 und 3 aus A liefern die Basis {(1, 2, 3), (1, 5, 6)} mit dim C(A) = r = 2.",
+        "panels": [
+          "Panel 1 – Zweistufiges Rezept für C(A): 1. Eliminiere A → U und merke dir die Nummern der r Pivotspalten. 2. Greife genau diese Spalten aus der ORIGINALMATRIX A → dim C(A) = r!",
+          "Panel 2 – Leos Denkanstoß: In U stehen die Pivots in Spalte 1 und 3 – warum dürfen wir nicht einfach (1, 0, 0) und (1, 3, 0) direkt aus U als Basis von C(A) nehmen?",
+          "Panel 3 – C(U) ≠ C(A) an A = [[1, 2, 1], [2, 4, 5], [3, 6, 6]] → U = [[1, 2, 1], [0, 0, 3], [0, 0, 0]]: Links haben alle Spalten von U unten 0, während in A stets Eintrag 3 = Eintrag 1 + Eintrag 2 gilt → (1, 0, 0) liegt gar nicht in C(A)! Rechts liefern die Pivotspalten 1 & 3 aus Original-A die Basis {(1, 2, 3), (1, 5, 6)} (Spalte 2 = 2·Spalte 1 entfällt), dim C(A) = r = 2!",
+          "Panel 4 – Kurzcheck an M = [[1, 3, −2], [2, 6, −4]]: Wie groß ist dim C(M), und welche Pivotspalte aus Original-M bildet eine Basis?"
+        ]
+      },
+      "en": {
+        "title": "Basis for Column Space C(A): Indices from U — Vectors from Original A!",
+        "goalTitle": "Select a basis for C(A) from the original columns of A and state dim C(A) = r",
+        "summary": "Elimination A → U reveals the r pivot-column indices (dim C(A) = r); because row operations can change C(A), you must take those pivot columns from the ORIGINAL matrix A!",
+        "coreIdea": "To find a basis for the column space C(A), eliminate A to echelon form U and locate the r pivot columns. Row operations preserve linear dependence relations among columns, yet they can change the column space itself (in general C(U) ≠ C(A)). Therefore, the r pivot columns of the ORIGINAL matrix A form a basis for C(A), and the dimension of C(A) equals the rank r!",
+        "stumblingBlock": "“In U = [[1, 2, 1], [0, 0, 3], [0, 0, 0]], the pivots sit right in Columns 1 and 3! Why can’t I just grab the simple columns (1, 0, 0) and (1, 3, 0) from U as my basis for C(A)?!”",
+        "openQuestion": "What is the dimension of the column space C(M) of the 2×3 matrix M = [[1, 3, −2], [2, 6, −4]]—and which pivot column of original M forms a basis for C(M)?",
+        "openQuestionAnswer": "Row 2 is twice Row 1, so U = [[1, 3, −2], [0, 0, 0]] has r = 1 pivot in Column 1: dim C(M) = 1, and Pivot Column 1 of original M—namely {(1, 2)}—forms our pivot-column basis for C(M) (any other nonzero column {(3, 6)} or {(−2, −4)} also spans that line—only (1, 0) from U is wrong!).",
+        "prerequisites": "Column space C(A) (U4-03), pivot columns and rank r (U5-01), and basis and dimension (U6-02, U6-03).",
+        "learningPath": {
+          "before": "Column Space (U4-03), Rank r (U5-01) & Dimension (U6-03)",
+          "current": "U6-04 · Basis & Dimension dim C(A) = r",
+          "next": "Basis & Dimension of Nullspace N(A) (U6-05) & Closing Task 1"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 6: Basis & Dimension of the Column Space) · Upper Secondary Bridge (selecting independent spanning vectors for lines and planes)",
+        "keywords": [
+          "basis for column space",
+          "pivot columns of original A",
+          "dimension of column space equals rank",
+          "row operations change column space",
+          "MIT 18.06",
+          "OER linear algebra worksheet",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on column-space basis for A = [[1, 2, 1], [2, 4, 5], [3, 6, 6]] → U = [[1, 2, 1], [0, 0, 3], [0, 0, 0]]: U’s columns (1, 0, 0) and (1, 3, 0) end in 0 and miss C(A) (where entry 3 = entry 1 + entry 2), while original Columns 1 and 3 of A give basis {(1, 2, 3), (1, 5, 6)} with dim C(A) = r = 2.",
+        "panels": [
+          "Panel 1 – Two-step recipe for C(A): 1. Eliminate A → U to find the r pivot-column positions. 2. Take those columns from ORIGINAL matrix A → dim C(A) = r!",
+          "Panel 2 – Leo’s question: In U, pivots sit in Columns 1 and 3—why can’t we just take (1, 0, 0) and (1, 3, 0) straight out of U as a basis for C(A)?",
+          "Panel 3 – C(U) ≠ C(A) on A = [[1, 2, 1], [2, 4, 5], [3, 6, 6]] → U = [[1, 2, 1], [0, 0, 3], [0, 0, 0]]: Left card shows U’s columns end in 0 whereas every column of A satisfies entry 3 = entry 1 + entry 2 → (1, 0, 0) isn’t even in C(A)! Right card takes Original Columns 1 & 3 of A → basis {(1, 2, 3), (1, 5, 6)} (Col 2 = 2·Col 1 dropped), dim C(A) = r = 2!",
+          "Panel 4 – Quick check on M = [[1, 3, −2], [2, 6, −4]]: What is dim C(M), and which pivot column of original M is a basis?"
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "nullspace-basis",
+      "assetSlug": "u6-05-nullspace-basis",
+      "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+        "436532fe-cee6-5a13-a4be-05522435937b"
+      ],
+      "de": {
+        "title": "Basis des Nullraums N(A): Warum Spaltenzahl minus Rang zählt!",
+        "goalTitle": "Die Basislösungen als Basis von N(A) nachweisen und dim N(A) = n − r bestimmen",
+        "summary": "Die n − r Basislösungen aus U5 sind wegen ihrer 1-0-Einträge in den freien Variablen immer unabhängig und spannen N(A) auf: Sie bilden eine Basis von N(A) mit dim N(A) = n − r!",
+        "coreIdea": "Die n − r Basislösungen aus U5 heißen nicht zufällig so: Weil jede in ihrer eigenen freien Variablen eine 1 und in allen anderen freien Variablen 0 trägt, sind sie garantiert linear unabhängig und erzeugen jeden Vektor in N(A). Damit bilden sie immer eine Basis von N(A), und es gilt dim N(A) = n − r (Spaltenzahl n minus Rang r, sodass r Pivotspalten und n − r freie Spalten zusammen r + (n − r) = n ergeben!).",
+        "stumblingBlock": "„Unsere Matrix hat m = 2 Zeilen, n = 4 Spalten und Rang r = 2. Ist die Dimension des Nullraums dim N(A) jetzt m − r = 2 − 2 = 0 (Zeilen minus Rang) – oder n − r = 4 − 2 = 2 (Spalten minus Rang)?!“",
+        "openQuestion": "Eine 5×3-Matrix A hat Rang r = 3 (alle 3 Spalten sind Pivotspalten): Wie groß ist dim N(A), und wie viele Vektoren enthält die Basis von N(A)?",
+        "openQuestionAnswer": "dim N(A) = n − r = 3 − 3 = 0! Es gibt 0 freie Variablen, also ist N(A) = {(0, 0, 0)} der Nullunterraum in R³, dessen Basis die leere Menge mit 0 Vektoren ist.",
+        "prerequisites": "Basislösungen von A · x = 0 (U5-02) sowie Basis und Dimension eines Vektorraums (U6-02, U6-03).",
+        "learningPath": {
+          "before": "Basislösungen (U5-02) & Dimension (U6-03)",
+          "current": "U6-05 · Basis & Dimension dim N(A) = n − r",
+          "next": "Die vier fundamentalen Unterräume einer Matrix (U6-06)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6: Basis & Dimension des Nullraums) · Brücke zur Sek II (Lösungsmengen unterbestimmter homogener Gleichungssysteme als Geraden oder Ebenen durch 0, z. B. KCGO Hessen Q2.3)",
+        "keywords": [
+          "Basis des Nullraums",
+          "Dimension Nullraum n minus r",
+          "Basislösungen linear unabhängig",
+          "Rang plus Defekt gleich n",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Basis und Dimension von N(A) an der 2×4-Matrix U = [[1, 2, 0, −3], [0, 0, 1, 4]] (m = 2, n = 4, r = 2): x liegt in R⁴ mit n = 4 Spalten, daher bleiben n − r = 4 − 2 = 2 freie Variablen (x₂, x₄); s₁ = (−2, 1, 0, 0) und s₂ = (3, 0, −4, 1) bilden eine Basis mit dim N(U) = 2.",
+        "panels": [
+          "Panel 1 – Basislösungen SIND eine Basis von N(A): Zu n Spalten und r Pivots gibt es n − r Basislösungen → dim N(A) = n − r, und r + (n − r) = n!",
+          "Panel 2 – Aminas Denkanstoß: Bei einer 2×4-Matrix mit Rang r = 2 ist m − r = 0, aber n − r = 2 – zählt für dim N(A) die Zeilenzahl m oder die Spaltenzahl n?",
+          "Panel 3 – x hat n Einträge (Spalten zählen!) an U = [[1, 2, 0, −3], [0, 0, 1, 4]] (2 × 4, r = 2): Links hat x = (x₁, x₂, x₃, x₄) vier Variablen (Pivot: x₁, x₃; frei: x₂, x₄) → n − r = 4 − 2 = 2! Rechts liefern (1, 0) und (0, 1) die Basis s₁ = (−2, 1, 0, 0) und s₂ = (3, 0, −4, 1): unabhängig an Stelle 2 & 4 und aufspannend → dim N(U) = 2!",
+          "Panel 4 – Voller Spaltenrang an einer 5×3-Matrix mit r = 3: Wie groß ist dim N(A), und wie viele Basisvektoren hat N(A)?"
+        ]
+      },
+      "en": {
+        "title": "Basis for Nullspace N(A): Why Columns Minus Rank Is What Counts!",
+        "goalTitle": "Prove that the special solutions form a basis for N(A) and find dim N(A) = n − r",
+        "summary": "Because each of the n − r special solutions from U5 holds 1 in its own free variable and 0 in the others, they are independent and span N(A)—forming a basis of dimension n − r!",
+        "coreIdea": "The n − r special solutions from U5 always form a basis for N(A): holding 1 in one free variable and 0 in every other free variable makes them automatically independent, and weighting them by any nullspace vector’s free entries spans all of N(A). Therefore dim N(A) = n − r (columns n minus rank r, so r pivot columns plus n − r free columns add up to r + (n − r) = n!).",
+        "stumblingBlock": "“Our matrix has m = 2 rows, n = 4 columns, and rank r = 2. Is dim N(A) equal to m − r = 2 − 2 = 0 (rows minus rank)—or n − r = 4 − 2 = 2 (columns minus rank)?!”",
+        "openQuestion": "A 5×3 matrix A has rank r = 3 (all 3 columns are pivot columns): what is dim N(A), and how many vectors are in a basis for N(A)?",
+        "openQuestionAnswer": "dim N(A) = n − r = 3 − 3 = 0! With 0 free variables, N(A) = {(0, 0, 0)} is the zero subspace of R³, whose basis is the empty set containing 0 vectors.",
+        "prerequisites": "Special solutions of A · x = 0 (U5-02) together with basis and dimension of a vector space (U6-02, U6-03).",
+        "learningPath": {
+          "before": "Special Solutions (U5-02) & Dimension (U6-03)",
+          "current": "U6-05 · Basis & Dimension dim N(A) = n − r",
+          "next": "The Four Fundamental Subspaces of a Matrix (U6-06)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 6: Basis & Dimension of the Nullspace) · Upper Secondary Bridge (counting independent direction vectors in homogeneous solution sets)",
+        "keywords": [
+          "basis for nullspace",
+          "dimension of nullspace n minus r",
+          "special solutions form a basis",
+          "rank plus nullity equals n",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on nullspace basis and dimension for 2×4 matrix U = [[1, 2, 0, −3], [0, 0, 1, 4]] (m = 2, n = 4, r = 2): x lives in R⁴ with n = 4 columns, leaving n − r = 4 − 2 = 2 free variables (x₂, x₄); s₁ = (−2, 1, 0, 0) and s₂ = (3, 0, −4, 1) form a basis with dim N(U) = 2.",
+        "panels": [
+          "Panel 1 – Special solutions ARE a basis for N(A): With n columns and r pivots, n − r special solutions give dim N(A) = n − r, so r + (n − r) = n!",
+          "Panel 2 – Amina’s question: For a 2×4 matrix of rank r = 2, m − r = 0 while n − r = 2—does dim N(A) count rows m or columns n?",
+          "Panel 3 – x has n entries (columns count!) on U = [[1, 2, 0, −3], [0, 0, 1, 4]] (2 × 4, r = 2): Left card shows x = (x₁, x₂, x₃, x₄) has 4 variables (pivot: x₁, x₃; free: x₂, x₄) → n − r = 4 − 2 = 2! Right card reads basis s₁ = (−2, 1, 0, 0) and s₂ = (3, 0, −4, 1): independent via (1, 0)/(0, 1) in slots 2 & 4 and spanning → dim N(U) = 2!",
+          "Panel 4 – Full column rank on a 5×3 matrix of rank r = 3: What is dim N(A), and how many basis vectors does N(A) have?"
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "four-subspaces",
+      "assetSlug": "u6-06-four-subspaces",
+      "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "d785943c-d61b-51a1-a9c2-c36a9e0cc97d",
+        "436532fe-cee6-5a13-a4be-05522435937b"
+      ],
+      "de": {
+        "title": "Die vier Unterräume einer m×n-Matrix: Zwei in Rⁿ und zwei in Rᵐ!",
+        "goalTitle": "Die vier fundamentalen Unterräume einer Matrix, ihre Umgebungsräume und ihre Dimensionen angeben",
+        "summary": "Jede m×n-Matrix vom Rang r verbindet Zeilenraum C(Aᵀ) (dim r) und Nullraum N(A) (dim n − r) in Rⁿ mit Spaltenraum C(A) (dim r) und linkem Nullraum N(Aᵀ) (dim m − r) in Rᵐ.",
+        "coreIdea": "Zu jeder m×n-Matrix A vom Rang r gehören vier fundamentale Unterräume: Im Raum Rⁿ (Länge einer Zeile = n) liegen der Zeilenraum C(Aᵀ) mit Dimension r und der Nullraum N(A) mit Dimension n − r (Summe: r + (n − r) = n). Im Raum Rᵐ (Länge einer Spalte = m) liegen der Spaltenraum C(A) mit Dimension r und der linke Nullraum N(Aᵀ) mit Dimension m − r (Summe: r + (m − r) = m). Zeilenrang und Spaltenrang sind immer gleich r!",
+        "stumblingBlock": "„Eine 3×5-Matrix A hat nur 3 Zeilen, aber 5 Spalten! Wieso haben ihr Spaltenraum C(A) in R³ und ihr Zeilenraum C(Aᵀ) in R⁵ trotzdem IMMER exakt dieselbe Dimension r?!“",
+        "openQuestion": "Eine 6×4-Matrix A hat den Rang r = 3: In welchem Raum (R⁴ oder R⁶) liegen ihre vier Unterräume jeweils – und welche vier Dimensionen haben sie?",
+        "openQuestionAnswer": "Bei m = 6, n = 4, r = 3 liegen in R⁴ der Zeilenraum C(Aᵀ) (dim = 3) und der Nullraum N(A) (dim = 4 − 3 = 1; Summe 3 + 1 = 4). In R⁶ liegen der Spaltenraum C(A) (dim = 3) und der linke Nullraum N(Aᵀ) (dim = 6 − 3 = 3; Summe 3 + 3 = 6).",
+        "prerequisites": "Transponierte Matrix Aᵀ (U3-05) sowie Basis und Dimension von Spaltenraum C(A) (U6-04) und Nullraum N(A) (U6-05).",
+        "learningPath": {
+          "before": "Transponierte Aᵀ (U3-05), dim C(A) (U6-04) & dim N(A) (U6-05)",
+          "current": "U6-06 · Die vier Unterräume & ihre Dimensionen",
+          "next": "Basis des Zeilenraums aus R (U6-07) & linker Nullraum (U6-08)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6: Die vier fundamentalen Unterräume) · Brücke zur Sek II (Unterräume in R²/R³ und Zusammenhang zwischen Gleichungsanzahl, Variablenzahl und Lösungsmenge, z. B. KCGO Hessen Q2.3)",
+        "keywords": [
+          "vier fundamentale Unterräume",
+          "Zeilenraum Spaltenraum Nullraum linker Nullraum",
+          "Zeilenrang gleich Spaltenrang",
+          "Dimensionssummen r plus n minus r",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu den vier Unterräumen einer 3×5-Matrix vom Rang r = 2: Jedes der r = 2 Pivots markiert zugleich eine Pivotzeile und eine Pivotspalte; in R⁵ addieren sich dim C(Aᵀ) = 2 und dim N(A) = 3 zu 5, in R³ addieren sich dim C(A) = 2 und dim N(Aᵀ) = 1 zu 3.",
+        "panels": [
+          "Panel 1 – Vier Räume einer m×n-Matrix: C(Aᵀ) und N(A) leben in Rⁿ; C(A) und N(Aᵀ) leben in Rᵐ.",
+          "Panel 2 – Noahs Denkanstoß: Eine 3×5-Matrix hat 3 kurze Spalten, aber 5 Einträge pro Zeile – wieso ist dim C(A) immer exakt gleich dim C(Aᵀ) = r?",
+          "Panel 3 – Ein Pivot = eine Pivotzeile + eine Pivotspalte (Beispiel 3 × 5 mit Rang r = 2): Links in Rⁿ = R⁵ (Summe = 5): Zeilenraum C(Aᵀ) hat dim = r = 2, Nullraum N(A) hat dim = n − r = 3 (2 + 3 = 5). Rechts in Rᵐ = R³ (Summe = 3): Spaltenraum C(A) hat dim = r = 2, linker Nullraum N(Aᵀ) hat dim = m − r = 1 (2 + 1 = 3)!",
+          "Panel 4 – Bilanz-Check an einer 6×4-Matrix mit Rang r = 3: Wo liegen die vier Räume, und wie lauten ihre vier Dimensionen?"
+        ]
+      },
+      "en": {
+        "title": "The Four Subspaces of an m×n Matrix: Two in Rⁿ and Two in Rᵐ!",
+        "goalTitle": "Name the four fundamental subspaces of a matrix, their ambient spaces, and their dimensions",
+        "summary": "Every m×n matrix of rank r pairs row space C(Aᵀ) (dim r) and nullspace N(A) (dim n − r) inside Rⁿ with column space C(A) (dim r) and left nullspace N(Aᵀ) (dim m − r) inside Rᵐ.",
+        "coreIdea": "Every m×n matrix A of rank r governs four fundamental subspaces: Inside Rⁿ (row length = n) live the row space C(Aᵀ) of dimension r and the nullspace N(A) of dimension n − r (sum: r + (n − r) = n). Inside Rᵐ (column length = m) live the column space C(A) of dimension r and the left nullspace N(Aᵀ) of dimension m − r (sum: r + (m − r) = m). Row rank and column rank always equal the same r!",
+        "stumblingBlock": "“A 3×5 matrix A has only 3 rows, yet 5 columns! Why on earth do its column space C(A) inside R³ and its row space C(Aᵀ) inside R⁵ ALWAYS have the exact same dimension r?!”",
+        "openQuestion": "A 6×4 matrix A has rank r = 3: in which space (R⁴ or R⁶) does each of its four subspaces live—and what are their four dimensions?",
+        "openQuestionAnswer": "With m = 6, n = 4, r = 3: inside R⁴ live row space C(Aᵀ) (dim = 3) and nullspace N(A) (dim = 4 − 3 = 1; sum 3 + 1 = 4). Inside R⁶ live column space C(A) (dim = 3) and left nullspace N(Aᵀ) (dim = 6 − 3 = 3; sum 3 + 3 = 6).",
+        "prerequisites": "Transpose Aᵀ (U3-05) together with basis and dimension of column space C(A) (U6-04) and nullspace N(A) (U6-05).",
+        "learningPath": {
+          "before": "Transpose Aᵀ (U3-05), dim C(A) (U6-04) & dim N(A) (U6-05)",
+          "current": "U6-06 · The Four Subspaces & Their Dimensions",
+          "next": "Row Space Basis from R (U6-07) & Left Nullspace (U6-08)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 6: The Four Fundamental Subspaces) · Upper Secondary Bridge (relating numbers of equations, unknowns, and solution-space dimensions)",
+        "keywords": [
+          "four fundamental subspaces",
+          "row space column space nullspace left nullspace",
+          "row rank equals column rank",
+          "subspace dimension sums",
+          "MIT 18.06",
+          "OER linear algebra worksheet",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the four subspaces of a 3×5 matrix of rank r = 2: each of the r = 2 pivots sits in one pivot row and one pivot column; inside R⁵, dim C(Aᵀ) = 2 and dim N(A) = 3 add to 5, while inside R³, dim C(A) = 2 and dim N(Aᵀ) = 1 add to 3.",
+        "panels": [
+          "Panel 1 – Four spaces of an m×n matrix: C(Aᵀ) and N(A) live inside Rⁿ; C(A) and N(Aᵀ) live inside Rᵐ.",
+          "Panel 2 – Noah’s question: A 3×5 matrix has 3-entry columns and 5-entry rows—why does dim C(A) always equal dim C(Aᵀ) = r?",
+          "Panel 3 – One pivot = one pivot row + one pivot column (3 × 5 example of rank r = 2): Left card in Rⁿ = R⁵ (sum = 5): row space C(Aᵀ) has dim = r = 2, nullspace N(A) has dim = n − r = 3 (2 + 3 = 5). Right card in Rᵐ = R³ (sum = 3): column space C(A) has dim = r = 2, left nullspace N(Aᵀ) has dim = m − r = 1 (2 + 1 = 3)!",
+          "Panel 4 – Dimension check on a 6×4 matrix of rank r = 3: Where do the four spaces live, and what are their four dimensions?"
+        ]
+      }
+    },
+    {
+      "order": 7,
+      "routeSlug": "row-space",
+      "assetSlug": "u6-07-row-space",
+      "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+        "6481fc23-d923-5ffc-ba49-f499328f43b8"
+      ],
+      "de": {
+        "title": "Basis des Zeilenraums C(Aᵀ): Warum die Nichtnullzeilen von R direkt passen!",
+        "goalTitle": "Eine Basis des Zeilenraums C(Aᵀ) an den Nichtnullzeilen von R ablesen",
+        "summary": "Umkehrbare Zeilenumformungen können C(A) verändern, lassen aber den Zeilenraum C(Aᵀ) exakt gleich; die ersten r Zeilen von R bilden dank ihrer 1-0-Pivotstellen direkt eine Basis von C(Aᵀ)!",
+        "coreIdea": "Jede umkehrbare Zeilenumformung bildet nur Linearkombinationen der vorhandenen Zeilen: Deshalb haben A und ihre reduzierte Form R exakt denselben Zeilenraum C(Rᵀ) = C(Aᵀ) (während im Allgemeinen C(R) ≠ C(A) ist!). Die ersten r Nichtnullzeilen von R spannen diesen Raum auf und sind linear unabhängig, weil jede in ihrer Pivotspalte eine 1 trägt, wo alle anderen 0 haben – sie bilden sofort eine saubere Basis von C(Aᵀ).",
+        "stumblingBlock": "„Beim Spaltenraum C(A) war es streng verboten, Spalten aus R zu nehmen – wir mussten zurück zu A! Warum dürfen wir beim Zeilenraum C(Aᵀ) plötzlich DOCH direkt die Nichtnullzeilen aus R als Basis nehmen?!“",
+        "openQuestion": "Eine 3×3-Matrix M besitzt zwei identische Zeilen (Zeile 1 = Zeile 2): Was folgt daraus sofort für die Dimension ihres Zeilenraums – und können ihre drei Spalten dann linear unabhängig sein?",
+        "openQuestionAnswer": "Zeile 2 minus Zeile 1 erzeugt eine Nullzeile, also hat der Zeilenraum höchstens Dimension r ≤ 2 < 3. Weil dim C(M) = dim C(Mᵀ) = r ≤ 2 gilt, hat M weniger als 3 Pivots – ihre drei Spalten sind garantiert linear abhängig!",
+        "prerequisites": "Reduzierte Zeilenstufenform R (U5-03), Basis des Spaltenraums C(A) (U6-04) und die vier Unterräume (U6-06).",
+        "learningPath": {
+          "before": "Reduzierte Form R (U5-03) & Vier Unterräume (U6-06)",
+          "current": "U6-07 · Basis des Zeilenraums C(Aᵀ) aus R",
+          "next": "Basis des linken Nullraums N(Aᵀ) (U6-08) & Abschlussaufgabe 2"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6: Basis des Zeilenraums aus R) · Brücke zur Sek II (Äquivalenzumformungen von Gleichungszeilen beim systematischen Lösen linearer Gleichungssysteme, z. B. KCGO Hessen Q2.3)",
+        "keywords": [
+          "Basis des Zeilenraums",
+          "Nichtnullzeilen von R",
+          "Zeilenumformungen erhalten Zeilenraum",
+          "Zeilenraum vs Spaltenraum",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Basis des Zeilenraums für A = [[1, 2, 5], [2, 5, 13], [3, 7, 18]] → R = [[1, 0, −1], [0, 1, 3], [0, 0, 0]]: Zeilen von R sind umkehrbare Zeilenkombinationen, also bilden {(1, 0, −1), (0, 1, 3)} direkt eine Basis von C(Aᵀ) (z. B. Zeile 3 = 3·r₁ + 7·r₂), während Spalte 1 von A = (1, 2, 3) nicht in C(R) liegt.",
+        "panels": [
+          "Panel 1 – Merksatz R für Zeilen, A für Spalten: Zeilenumformungen kombinieren nur Zeilen → C(Rᵀ) = C(Aᵀ)! Die r Nichtnullzeilen von R sind direkt eine Basis von C(Aᵀ).",
+          "Panel 2 – Mias Denkanstoß: Warum war R beim Spaltenraum verboten, liefert aber beim Zeilenraum direkt die fertige Basis?",
+          "Panel 3 – Vergleich an A = [[1, 2, 5], [2, 5, 13], [3, 7, 18]] → R = [[1, 0, −1], [0, 1, 3], [0, 0, 0]]: Links bleibt C(Rᵀ) = C(Aᵀ); r₁ = (1, 0, −1) und r₂ = (0, 1, 3) bilden eine Basis, und jede Zeile von A liest ihre Gewichte direkt in Pivotspalte 1 & 2 ab (Zeile 3: 3·r₁ + 7·r₂ = (3, 7, 18))! Rechts ist C(R) ≠ C(A), weil (1, 2, 3) unten 3 ≠ 0 hat.",
+          "Panel 4 – Zeilen verraten Spalten: Was folgt bei einer 3×3-Matrix mit zwei gleichen Zeilen sofort für ihre drei Spalten?"
+        ]
+      },
+      "en": {
+        "title": "Basis for Row Space C(Aᵀ): Why the Nonzero Rows of R Work Directly!",
+        "goalTitle": "Read off a basis for the row space C(Aᵀ) from the nonzero rows of R",
+        "summary": "Reversible row operations can change C(A) yet keep the row space C(Aᵀ) identical; thanks to their 1-0 pivot entries, the first r nonzero rows of R form a clean basis for C(Aᵀ)!",
+        "coreIdea": "Every reversible row operation merely takes linear combinations of existing rows: A and its reduced form R therefore share the exact same row space C(Rᵀ) = C(Aᵀ) (even though in general C(R) ≠ C(A)!). The first r nonzero rows of R span that row space and are independent because each holds 1 in its pivot column where the others hold 0—handing you a basis for C(Aᵀ) on sight.",
+        "stumblingBlock": "“For the column space C(A), taking columns from R was strictly forbidden—we had to go back to A! Why ARE we suddenly allowed to take the nonzero rows of R directly as a basis for the row space C(Aᵀ)?!”",
+        "openQuestion": "A 3×3 matrix M has two identical rows (Row 1 = Row 2): what does that tell you immediately about the dimension of its row space—and can its three columns be independent?",
+        "openQuestionAnswer": "Row 2 minus Row 1 creates a zero row, so the row space has dimension r ≤ 2 < 3. Since dim C(M) = dim C(Mᵀ) = r ≤ 2 as well, M has fewer than 3 pivots—its three columns are guaranteed to be dependent!",
+        "prerequisites": "Reduced row echelon form R (U5-03), column-space basis (U6-04), and the four fundamental subspaces (U6-06).",
+        "learningPath": {
+          "before": "Reduced Form R (U5-03) & Four Subspaces (U6-06)",
+          "current": "U6-07 · Row Space Basis C(Aᵀ) from R",
+          "next": "Left Nullspace Basis N(Aᵀ) (U6-08) & Closing Task 2"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 6: Row Space Basis from R) · Upper Secondary Bridge (reversible row operations preserving linear-equation row combinations)",
+        "keywords": [
+          "basis for row space",
+          "nonzero rows of RREF",
+          "row operations preserve row space",
+          "row space vs column space",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on row-space basis for A = [[1, 2, 5], [2, 5, 13], [3, 7, 18]] → R = [[1, 0, −1], [0, 1, 3], [0, 0, 0]]: reversible row operations keep C(Rᵀ) = C(Aᵀ), so {(1, 0, −1), (0, 1, 3)} is a basis (Row 3 = 3·r₁ + 7·r₂), while Col 1 of A = (1, 2, 3) lies outside C(R).",
+        "panels": [
+          "Panel 1 – Rule of thumb (R for rows, A for columns): Row operations combine rows → C(Rᵀ) = C(Aᵀ)! The r nonzero rows of R directly form a basis for C(Aᵀ).",
+          "Panel 2 – Mia’s question: Why was R off-limits for the column space, yet hands us a ready-made basis for the row space?",
+          "Panel 3 – Side-by-side on A = [[1, 2, 5], [2, 5, 13], [3, 7, 18]] → R = [[1, 0, −1], [0, 1, 3], [0, 0, 0]]: Left card keeps C(Rᵀ) = C(Aᵀ); r₁ = (1, 0, −1) and r₂ = (0, 1, 3) form a basis, and each row of A reads its weights right from Pivot Cols 1 & 2 (Row 3: 3·r₁ + 7·r₂ = (3, 7, 18))! Right card notes C(R) ≠ C(A) since (1, 2, 3) ends in 3 ≠ 0.",
+          "Panel 4 – Rows tell on columns: If a 3×3 matrix has two equal rows, can its three columns ever be independent?"
+        ]
+      }
+    },
+    {
+      "order": 8,
+      "routeSlug": "left-nullspace",
+      "assetSlug": "u6-08-left-nullspace",
+      "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6",
+        "304111dd-426b-520b-a275-3fa37da1b0e0"
+      ],
+      "de": {
+        "title": "Der linke Nullraum N(Aᵀ): Was die Nullzeilen in [A | I] → [R | E] verraten!",
+        "goalTitle": "Eine Basis des linken Nullraums N(Aᵀ) aus [A | I] → [R | E] ablesen und deuten",
+        "summary": "Aᵀ·y = 0 bedeutet transponiert yᵀ·A = 0ᵀ (Zeilenkombination zu null von links); in [A | I] → [R | E] bilden die m − r Zeilen von E neben den Nullzeilen von R eine Basis von N(Aᵀ)!",
+        "coreIdea": "Ein Vektor y im linken Nullraum N(Aᵀ) erfüllt Aᵀ · y = 0, transponiert also yᵀ · A = 0ᵀ: Als Zeile von links mit A multipliziert, kombiniert yᵀ die Zeilen von A zur Nullzeile! Führt man wie bei Gauß-Jordan alle Zeilenschritte an [A | I] bis [R | E] mit (E · A = R), stehen in E direkt neben den m − r Nullzeilen von R genau m − r unabhängige Zeilen – eine fertige Basis von N(Aᵀ) samt Lösbarkeitsbedingung yᵀ · b = 0.",
+        "stumblingBlock": "„Warum heißt N(Aᵀ) ausgerechnet ‚linker‘ Nullraum – und wieso können wir seine Basis direkt aus [A | I] → [R | E] ablesen, ganz ohne Aᵀ erst hinzuschreiben?!“",
+        "openQuestion": "Was steht im rechten Block E von [A | I] → [R | E], wenn A eine invertierbare 3×3-Matrix (Rang r = 3, also R = I) ist – und welche Dimension hat dann ihr linker Nullraum N(Aᵀ)?",
+        "openQuestionAnswer": "Bei einer invertierbaren 3×3-Matrix wird R = I ohne jede Nullzeile, und im rechten Block steht E = A⁻¹! Weil es m − r = 3 − 3 = 0 Nullzeilen gibt, ist N(Aᵀ) = {(0, 0, 0)} mit Dimension 0 (leere Basis).",
+        "prerequisites": "Gauß-Jordan an [A | I] (U2-07), Eliminationsmatrizen E·A (U3-01), Lösbarkeit (U5-04) und die vier Unterräume (U6-06).",
+        "learningPath": {
+          "before": "Gauß-Jordan [A | I] (U2-07) & Vier Unterräume (U6-06)",
+          "current": "U6-08 · Linker Nullraum N(Aᵀ) aus E·A = R",
+          "next": "Abschlussaufgabe 2 (Vier Unterräume) & Einheit U6b / U7"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U6: Linker Nullraum N(Aᵀ) & E·A = R) · Brücke zur Sek II (Matrizenmultiplikation & Widerspruchs-/Nullzeilen bei linearen Gleichungssystemen, z. B. KCGO Hessen Q2.3 & Q2.4)",
+        "keywords": [
+          "linker Nullraum Basis",
+          "y transponiert mal A gleich 0",
+          "EA gleich R Nullzeile",
+          "Lösbarkeitsbedingung linker Nullraum",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zum linken Nullraum N(Aᵀ) an A = [[1, 2, 5], [2, 5, 13], [3, 7, 18]]: [A | I] → [R | E] liefert E = [[5, −2, 0], [−2, 1, 0], [−1, −1, 1]]; Zeile 3 von E neben der Nullzeile von R ergibt die Basis y = (−1, −1, 1) mit yᵀ·A = −Z₁ − Z₂ + Z₃ = (0, 0, 0) und Bedingung −b₁ − b₂ + b₃ = 0.",
+        "panels": [
+          "Panel 1 – Warum ‚links‘? Aᵀ·y = 0 ↔ yᵀ·A = 0ᵀ: yᵀ multipliziert A von LINKS und kombiniert die Zeilen von A zur Nullzeile (dim N(Aᵀ) = m − r)!",
+          "Panel 2 – Leos Denkanstoß: Wie finden wir eine Basis von N(Aᵀ) direkt beim Eliminieren von [A | I], ohne A erst zu transponieren?",
+          "Panel 3 – Das Gedächtnis E in [A | I] → [R | E] für A = [[1, 2, 5], [2, 5, 13], [3, 7, 18]]: Links protokolliert E = [[5, −2, 0], [−2, 1, 0], [−1, −1, 1]] alle Schritte mit E·A = R. Rechts steht in Zeile 3 neben [0, 0, 0] von R direkt der Basisvektor y = (−1, −1, 1) von N(Aᵀ): −1·Z₁ − 1·Z₂ + 1·Z₃ = (0, 0, 0) und Bedingung −b₁ − b₂ + b₃ = 0!",
+          "Panel 4 – Grenzfall invertierbare 3×3-Matrix (R = I): Was steht dann in E, und welche Dimension hat N(Aᵀ)?"
+        ]
+      },
+      "en": {
+        "title": "The Left Nullspace N(Aᵀ): What Zero Rows Reveal in [A | I] → [R | E]!",
+        "goalTitle": "Read off a basis for the left nullspace N(Aᵀ) from [A | I] → [R | E] and interpret it",
+        "summary": "Aᵀ·y = 0 transposes to yᵀ·A = 0ᵀ (combining rows to zero from the left); in [A | I] → [R | E], the m − r rows of E beside the zero rows of R form a basis for N(Aᵀ)!",
+        "coreIdea": "A vector y in the left nullspace N(Aᵀ) satisfies Aᵀ · y = 0, or transposed yᵀ · A = 0ᵀ: multiplying A from the left, the row yᵀ combines the rows of A into the zero row! Tracking all row operations on [A | I] → [R | E] (so E · A = R) places m − r independent rows in E right beside the m − r zero rows of R—a ready-made basis for N(Aᵀ) plus the solvability condition yᵀ · b = 0.",
+        "stumblingBlock": "“Why is N(Aᵀ) called the ‘left’ nullspace—and how does [A | I] → [R | E] hand us its basis without ever writing down Aᵀ and starting over?!”",
+        "openQuestion": "What stands in the right block E of [A | I] → [R | E] when A is an invertible 3×3 matrix (rank r = 3, so R = I)—and what is the dimension of its left nullspace N(Aᵀ)?",
+        "openQuestionAnswer": "When A is 3×3 invertible, R = I has zero zero rows and the right block becomes E = A⁻¹! Since m − r = 3 − 3 = 0 zero rows appear, N(Aᵀ) = {(0, 0, 0)} has dimension 0 (empty basis).",
+        "prerequisites": "Gauss-Jordan on [A | I] (U2-07), elimination matrices E·A (U3-01), solvability (U5-04), and the four subspaces (U6-06).",
+        "learningPath": {
+          "before": "Gauss-Jordan [A | I] (U2-07) & Four Subspaces (U6-06)",
+          "current": "U6-08 · Left Nullspace N(Aᵀ) via E·A = R",
+          "next": "Closing Task 2 (Four Subspaces) & Unit U6b / U7"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 6: Left Nullspace N(Aᵀ) & E·A = R) · Upper Secondary Bridge (row combinations producing zero rows and consistency conditions on linear systems)",
+        "keywords": [
+          "left nullspace basis",
+          "y transpose A equals zero",
+          "EA equals R zero row",
+          "solvability condition left nullspace",
+          "MIT 18.06",
+          "OER linear algebra worksheet",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on left nullspace N(Aᵀ) for A = [[1, 2, 5], [2, 5, 13], [3, 7, 18]]: [A | I] → [R | E] gives E = [[5, −2, 0], [−2, 1, 0], [−1, −1, 1]]; Row 3 of E beside R’s zero row gives basis y = (−1, −1, 1) with yᵀ·A = −R₁ − R₂ + R₃ = (0, 0, 0) and condition −b₁ − b₂ + b₃ = 0.",
+        "panels": [
+          "Panel 1 – Why ‘left’? Aᵀ·y = 0 ↔ yᵀ·A = 0ᵀ: yᵀ multiplies A from the LEFT and combines the rows of A into the zero row (dim N(Aᵀ) = m − r)!",
+          "Panel 2 – Leo’s question: How can we read off a basis for N(Aᵀ) directly while reducing [A | I], without transposing A first?",
+          "Panel 3 – Elimination memory E in [A | I] → [R | E] on A = [[1, 2, 5], [2, 5, 13], [3, 7, 18]]: Left card tracks E = [[5, −2, 0], [−2, 1, 0], [−1, −1, 1]] with E·A = R. Right card reads Row 3 of E beside R’s [0, 0, 0] row → basis vector y = (−1, −1, 1) of N(Aᵀ): −1·R₁ − 1·R₂ + 1·R₃ = (0, 0, 0) and condition −b₁ − b₂ + b₃ = 0!",
+          "Panel 4 – Invertible 3×3 edge case (R = I): What stands in E then, and what is dim N(Aᵀ)?"
+        ]
+      }
+    }
+  ]
+}

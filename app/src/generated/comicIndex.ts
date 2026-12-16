@@ -541,6 +541,134 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u5/u5-05-rank-cases.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Lineare Unabhängigkeit: Trifft nur die Nullkombination die Null?",
+        "path": "/comics/linear-algebra/u6/independence",
+        "pdfPath": "/comics/linear-algebra/u6/u6-01-independence.de.oer.pdf"
+      },
+      "en": {
+        "title": "Linear Independence: Does Only the Zero Combination Hit Zero?",
+        "path": "/comics/linear-algebra/u6/independence/en",
+        "pdfPath": "/comics/linear-algebra/u6/u6-01-independence.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Was macht eine Basis aus? Nicht zu viel – und nicht zu wenig!",
+        "path": "/comics/linear-algebra/u6/basis",
+        "pdfPath": "/comics/linear-algebra/u6/u6-02-basis.de.oer.pdf"
+      },
+      "en": {
+        "title": "What Makes a Basis? Neither Too Many — Nor Too Few!",
+        "path": "/comics/linear-algebra/u6/basis/en",
+        "pdfPath": "/comics/linear-algebra/u6/u6-02-basis.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Dimension eines Raums: Wie viele Basisvektoren – nicht wie viele Einträge!",
+        "path": "/comics/linear-algebra/u6/dimension",
+        "pdfPath": "/comics/linear-algebra/u6/u6-03-dimension.de.oer.pdf"
+      },
+      "en": {
+        "title": "Dimension of a Space: Count Basis Vectors — Not Vector Entries!",
+        "path": "/comics/linear-algebra/u6/dimension/en",
+        "pdfPath": "/comics/linear-algebra/u6/u6-03-dimension.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Basis des Spaltenraums C(A): Indizes aus U – Vektoren aus Original-A!",
+        "path": "/comics/linear-algebra/u6/column-space-basis",
+        "pdfPath": "/comics/linear-algebra/u6/u6-04-column-space-basis.de.oer.pdf"
+      },
+      "en": {
+        "title": "Basis for Column Space C(A): Indices from U — Vectors from Original A!",
+        "path": "/comics/linear-algebra/u6/column-space-basis/en",
+        "pdfPath": "/comics/linear-algebra/u6/u6-04-column-space-basis.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Basis des Nullraums N(A): Warum Spaltenzahl minus Rang zählt!",
+        "path": "/comics/linear-algebra/u6/nullspace-basis",
+        "pdfPath": "/comics/linear-algebra/u6/u6-05-nullspace-basis.de.oer.pdf"
+      },
+      "en": {
+        "title": "Basis for Nullspace N(A): Why Columns Minus Rank Is What Counts!",
+        "path": "/comics/linear-algebra/u6/nullspace-basis/en",
+        "pdfPath": "/comics/linear-algebra/u6/u6-05-nullspace-basis.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Die vier Unterräume einer m×n-Matrix: Zwei in Rⁿ und zwei in Rᵐ!",
+        "path": "/comics/linear-algebra/u6/four-subspaces",
+        "pdfPath": "/comics/linear-algebra/u6/u6-06-four-subspaces.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Four Subspaces of an m×n Matrix: Two in Rⁿ and Two in Rᵐ!",
+        "path": "/comics/linear-algebra/u6/four-subspaces/en",
+        "pdfPath": "/comics/linear-algebra/u6/u6-06-four-subspaces.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Basis des Zeilenraums C(Aᵀ): Warum die Nichtnullzeilen von R direkt passen!",
+        "path": "/comics/linear-algebra/u6/row-space",
+        "pdfPath": "/comics/linear-algebra/u6/u6-07-row-space.de.oer.pdf"
+      },
+      "en": {
+        "title": "Basis for Row Space C(Aᵀ): Why the Nonzero Rows of R Work Directly!",
+        "path": "/comics/linear-algebra/u6/row-space/en",
+        "pdfPath": "/comics/linear-algebra/u6/u6-07-row-space.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Der linke Nullraum N(Aᵀ): Was die Nullzeilen in [A | I] → [R | E] verraten!",
+        "path": "/comics/linear-algebra/u6/left-nullspace",
+        "pdfPath": "/comics/linear-algebra/u6/u6-08-left-nullspace.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Left Nullspace N(Aᵀ): What Zero Rows Reveal in [A | I] → [R | E]!",
+        "path": "/comics/linear-algebra/u6/left-nullspace/en",
+        "pdfPath": "/comics/linear-algebra/u6/u6-08-left-nullspace.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -609,6 +737,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u5",
       "en": "/comics/linear-algebra/u5/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "e96ffbb9-7d54-5276-b036-addc69c6d974",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 8,
+    "paths": {
+      "de": "/comics/linear-algebra/u6",
+      "en": "/comics/linear-algebra/u6/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
