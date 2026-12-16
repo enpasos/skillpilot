@@ -2178,6 +2178,9 @@ SPECTRUM_LAYOUT_DELTAS = {
 # spectrum grouping. In upper-only views the velocity arrows are needed
 # for circular motion. The prior course layouts remain pinned above.
 ACCELERATION_LAYOUT_DELTAS = {
+    # The speed lesson is now in grade 10. Only the comparison of falling
+    # bodies moves from the unit into its prerequisites, before idealisation.
+    "de-by-gym-seki-physics": "34e868b02a0ead28fd8f447270fd84f2cee7e74a9de114ccb5db7d66766bcc17",
     "de-hb-gym-physics-gk": "ce2ee294601f5758732f1807e8c1efdbe425b3ea5ce1c8c1fe02294c5ef1ba98",
     "de-hb-gym-physics-lk": "5026ee66ae0bd5c06b38f2dd06cb05b6816d5309e9e49b0068f3e7ecc1c10a7f",
     "de-hb-gym-seki-physics": "a3321b4a67fd529e9849bb78ca07f3a7d759fbead5b068fded971a9ae33a7df8",
@@ -2214,8 +2217,10 @@ ACCELERATION_LAYOUT_DELTAS = {
 
 def reviewed_spectrum_layout(view, previous):
     expected = SPECTRUM_LAYOUT_DELTAS.get(view["viewId"])
-    if view["viewId"] in ACCELERATION_LAYOUT_DELTAS and graph.MEAN in graph.role_atoms(view)["prerequisiteOnly"]:
-        expected = ACCELERATION_LAYOUT_DELTAS[view["viewId"]]
+    if view["viewId"] in ACCELERATION_LAYOUT_DELTAS:
+        roles = graph.role_atoms(view)
+        if graph.MEAN in roles["target"] or graph.MEAN in roles["prerequisiteOnly"]:
+            expected = ACCELERATION_LAYOUT_DELTAS[view["viewId"]]
     if not expected:
         return view
     if view["viewId"] == "de-by-gym-seki-physics":

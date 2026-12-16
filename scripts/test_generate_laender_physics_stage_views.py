@@ -1458,6 +1458,24 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 with self.subTest(state=state, section=key), self.assertRaises(ValueError):
                     authoring.graph.motion_generation_input(changed)
 
+    def test_falling_bodies_stays_a_preparation_before_idealisation(self):
+        # The source planner places the comparison immediately before idealisation.
+        # Grade 10 teaches it in the preparation shared by the year's topics.
+        saved = self.views["de-by-seki.view.json"]
+        generated = copy.deepcopy(saved)
+        sections = view_sections(generated)
+        basis = sections["physics-required-preparation-physics-by-year-10"]["children"]
+        lesson = sections["physics-by-ph10-3"]["children"]
+        fall = basis.pop(0)
+        self.assertEqual(fall, {"kind": "goalEntry", "goalId": "d9a6ea85-f7e8-5cbd-afe9-62596e22040d",
+                                "projectionRole": "prerequisiteOnly", "acquisitionPlacement": True})
+        position = authoring.graph.index(lesson, "d6dc0e02-831d-4894-a61a-852bcc74f147")
+        lesson.insert(position, fall)
+        self.assertEqual(authoring.reviewed_spectrum_layout(generated, saved), saved)
+        lesson.insert(position + 1, lesson.pop(position))
+        with self.assertRaisesRegex(ValueError, "spectrum placement"):
+            authoring.reviewed_spectrum_layout(generated, saved)
+
     def test_spectrum_layout_cannot_mask_an_altered_reference_or_an_extra_order(self):
         for views, next_unit in ((self.cart_views, "physics-motion-speed"), (self.views, "physics-motion-mean-acceleration")):
             with self.subTest(next_unit=next_unit):

@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-15T09:44:34.236Z
+Generated: 2026-12-16T18:51:00.059Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 907 |
-| Atomare Ziele im Visualisierungs-Scope | 500 |
-| Ziele mit primaerem Visualisierungslink | 500 |
+| Alle Ziele in der Landschaft | 912 |
+| Atomare Ziele im Visualisierungs-Scope | 501 |
+| Ziele mit primaerem Visualisierungslink | 501 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 500 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 501 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,7 +30,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 33 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 34 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -38,7 +38,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Status | Count |
 | --- | --- |
 | `accepted` | 102 |
-| `pilot` | 398 |
+| `pilot` | 399 |
 
 ## Ledger Decisions
 
@@ -139,6 +139,7 @@ Keine Eintraege.
 | Goal ID | Title | Link status | Latest ledger decision |
 | --- | --- | --- | --- |
 | `e1b21fe9-ab6f-58c4-a0b6-9895061fbabb` | Argumentationen zur Entstehung schwerer Elemente beurteilen | `accepted` | - |
+| `19872eeb-cfb0-5251-9a54-faaccb780fe1` | Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen | `pilot` | - |
 | `861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd` | Biologische Wirkungen ionisierender Strahlung einordnen | `pilot` | `deferred_provider_limitation` |
 | `68034218-8f3e-5f7f-ae4e-ed057dd4e44e` | Die Funktion eines thermischen Kernreaktors erklären | `accepted` | - |
 | `9f265f49-1342-5ba7-9c5d-54e97fdb2f19` | Dotierung mit einem einfachen Ladungsträgermodell erklären | `accepted` | - |
@@ -167,9 +168,8 @@ Keine Eintraege.
 | `db47ac91-7bb0-5ba3-b39d-e2d6fc98396e` | Ruhepotenzial an einer selektiv permeablen Membran modellieren | `pilot` | `deferred_provider_limitation` |
 | `8fbae050-c5c9-52b6-9983-2c366e9c8ade` | Saltatorische Signalleitung aus aktiver Regeneration und Membraneigenschaften erklären | `pilot` | `deferred_provider_limitation` |
 | `0dd1e39c-8557-5a4e-b467-caae964fff67` | Solarmodule in Schaltungen experimentell untersuchen | `pilot` | `deferred_provider_limitation` |
-| `69280706-5af6-5788-85b7-93287c2ffe74` | Stern-Endstadien aus Anfangsmasse und Massenverlust prognostizieren | `accepted` | - |
 
-Weitere 3 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 4 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
