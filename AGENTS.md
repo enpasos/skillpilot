@@ -23,6 +23,11 @@ and all existing quality checks still apply.
   remaining topics of all Länder as extensions with their own tasks and cards.
   Give extensions no fixed national semester. Each Land places its required
   extensions on its timeline, even where it requires one in its GK.
+- In the canonical course without a Land, introduce all new material for
+  the GK and the LK core by the end of Q3. Reserve Q4 for review, unfamiliar
+  problems and complete Abitur papers. Each Land keeps its own timing.
+  Apply this decision to the separate Physics semester trial as well.
+  Present any proposed departure to the Product Owner with its reason.
 - In both stages every new block closing task includes a reverse question
   (infer a condition, parameter or input from a result) and interpretation
   of a supplied calculation, expression or diagram. Keep the independent

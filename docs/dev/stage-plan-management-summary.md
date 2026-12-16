@@ -10,11 +10,11 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 **Wo hakt es?** In Baden-Württemberg brauchen G8 und G9 beim vollständigen Modell verschiedene Lernorte. Die gemeinsame Sicht legt es noch für beide in 9/10.
 
-**Was ist belegt?** Die [beiden Aufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-acceleration-v1/README.md) haben getrennte Bewertungen und sechs automatisierte Coach-Proben. Für die nächste Etappe fehlt unter anderem der eigene Nachweis zum Fallen in Luft und im Vakuum. Die Erprobung mit einer Person steht aus.
+**Was ist belegt?** Die [beiden Aufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-acceleration-v1/README.md) haben getrennte Bewertungen und sechs automatisierte Coach-Proben. Als Nächstes bündeln wir die vier Leistungen der Wagenfahrt in einer Abschlussaufgabe. Die Erprobung mit einer Person steht aus.
 
 ## 16. Dezember 2026 – Wann bleibt Zeit für ganze Prüfungen?
 
-**Was gelingt?** Im [zweiten Versuch](kanonischer-kurs-mathematik-versuch.md) führt Mathematik vom Deuten einer Stichprobe bis zur eigenen Entscheidung in Q3. Die Lernkarte bleibt unverändert.
+**Was ist beschlossen?** Im kanonischen GK und LK-Kern endet die Einführung neuer Inhalte mit Q3. Q4 bleibt für Wiederholung, unbekannte Probleme und vollständige Abiturprüfungen frei. Das gilt im [Mathematikversuch](kanonischer-kurs-mathematik-versuch.md) und für den eigenen Physikversuch. Die Länder behalten ihre Zeiten.
 
 **Wo hakt es?** Fünf der 35 Erweiterungen können erst in Q3 beginnen. Wer bis dahin den gesamten LK abschließen will, hätte dort erneut mindestens 35 Bausteine. Eine Entlastung ist damit noch offen.
 

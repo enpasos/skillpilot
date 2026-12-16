@@ -2,7 +2,7 @@
 
 *Zweiter Versuch vom 16. Dezember 2026 zum [kanonischen G9-Kurs](kanonischer-kurs-konzept.md#versuch) · Vorschlag vor dem Umbau*
 
-**Vorschlag für die Zeitleiste.** Bis Ende Q3 erarbeiten beide Kurse den Stoff des GK und der Leistungskurs zusätzlich die Vertiefungen des LK-Kerns. Q4 dient dazu, Wissen zu verbinden, Lücken zu schließen und ganze Prüfungen selbstständig zu lösen. Weitere Themen des vollständigen LK werden zugänglich, sobald ihr Vorwissen gesichert ist. Den konkreten Termin setzt das Land. Wer ohne Landeswahl den vollständigen Kurs lernen will, sieht auch diese Bausteine und den dafür noch nötigen Aufwand.
+**Zeitgrenze beschlossen, Verteilung vorgeschlagen.** Bis Ende Q3 erarbeiten beide Kurse den Stoff des GK und der Leistungskurs zusätzlich die Vertiefungen des LK-Kerns. In Q4 wiederholen Lernende, bearbeiten unbekannte Probleme und lösen vollständige Abiturprüfungen selbstständig. Weitere Themen des vollständigen LK werden zugänglich, sobald ihr Vorwissen gesichert ist. Den konkreten Termin setzt das Land. Wer ohne Landeswahl den vollständigen Kurs lernen will, sieht auch diese Bausteine und den dafür noch nötigen Aufwand.
 
 Das ist eine Gegenprobe zum [ersten Versuch](https://github.com/enpasos/skillpilot/blob/f4780d5160db72ac477666236185207755bdf021/docs/dev/kanonischer-kurs-mathematik-versuch.md). Beide Entwürfe verwenden denselben Umfang. Die aktuelle Karte bleibt unverändert. Beschlossen ist die Unterscheidung zwischen LK-Kern und Erweiterungen. Die Verteilung bis Q3 steht zur Prüfung. Auch der vollständige Abgleich des LK-Kerns mit den Anforderungen des erhöhten Niveaus steht aus.
 
