@@ -1179,6 +1179,13 @@ class LearnerServiceCrossSubjectPilotTest {
                 List.of(LEGACY_PHYSICS_WHY_ID, CANONICAL_MATH_FUNCTION_CONCEPT_ID, CANONICAL_MATH_READ_VALUES_ID),
                 Set.of(CANONICAL_PHYSICS_WHY_ID));
 
+        // The migrated preparation leaves the new unit opening to the learner.
+        String cartOpening = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
+        var before = compositionAwareLearnerService().getLearnerState(LEARNER_ID);
+        assertThat(before.stateMachine().goalOptions()).extracting(FrontierGoal::id).containsExactly(cartOpening);
+        var prepared = new java.util.ArrayList<>(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID));
+        prepared.add(new Mastery(learner, cartOpening, 1.0));
+        when(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID)).thenReturn(prepared);
         UnifiedLearnerStateResponse state = compositionAwareLearnerService().getLearnerState(LEARNER_ID);
 
         assertThat(state.curriculum()).isNotNull();
