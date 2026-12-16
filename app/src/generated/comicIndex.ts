@@ -893,6 +893,102 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kleinste Quadrate: Warum x̂ = (2, 1) besser ist als zwei exakt erfüllte Gleichungen!",
+        "path": "/comics/linear-algebra/u8/least-squares",
+        "pdfPath": "/comics/linear-algebra/u8/u8-01-least-squares.de.oer.pdf"
+      },
+      "en": {
+        "title": "Least Squares: Why x̂ = (2, 1) Beats Solving Two Equations Exactly!",
+        "path": "/comics/linear-algebra/u8/least-squares/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-01-least-squares.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ausgleichsgerade b = C + Dt: Zwei Bilder für ein Problem – und warum sich die Fehler zu 0 aufheben!",
+        "path": "/comics/linear-algebra/u8/fit-line",
+        "pdfPath": "/comics/linear-algebra/u8/u8-02-fit-line.de.oer.pdf"
+      },
+      "en": {
+        "title": "Fitting a Line b = C + Dt: Two Pictures of One Problem — and Why the Errors Sum to Zero!",
+        "path": "/comics/linear-algebra/u8/fit-line/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-02-fit-line.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Orthonormale Spalten Q: Wann gilt QᵀQ = I – und wann ist Qᵀ wirklich Q⁻¹?",
+        "path": "/comics/linear-algebra/u8/orthonormal-columns",
+        "pdfPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.de.oer.pdf"
+      },
+      "en": {
+        "title": "Orthonormal Columns Q: When Does QᵀQ = I Hold — and When Is Qᵀ Truly Q⁻¹?",
+        "path": "/comics/linear-algebra/u8/orthonormal-columns/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Projektion ohne Gleichungslösen: Wie QᵀQ = I die Ebenensuche in einzelne Skalarprodukte zerlegt!",
+        "path": "/comics/linear-algebra/u8/orthonormal-projection",
+        "pdfPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.de.oer.pdf"
+      },
+      "en": {
+        "title": "Projecting Without Solving Equations: How QᵀQ = I Decouples a Plane into Dot Products!",
+        "path": "/comics/linear-algebra/u8/orthonormal-projection/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gram-Schmidt-Verfahren: Projektionen auf schon fertige Richtungen abziehen – bis zur Orthonormalbasis!",
+        "path": "/comics/linear-algebra/u8/gram-schmidt",
+        "pdfPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Gram–Schmidt Process: Subtract Projections onto Already-Orthogonal Directions!",
+        "path": "/comics/linear-algebra/u8/gram-schmidt/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gram-Schmidt als Matrixprodukt A = Q · R: Warum R ein Dreieck ist und AᵀA überflüssig macht!",
+        "path": "/comics/linear-algebra/u8/qr-factorization",
+        "pdfPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.de.oer.pdf"
+      },
+      "en": {
+        "title": "Gram–Schmidt as A = Q · R: Why R Is Upper Triangular and Skips AᵀA!",
+        "path": "/comics/linear-algebra/u8/qr-factorization/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -1003,6 +1099,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u7",
       "en": "/comics/linear-algebra/u7/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "454f042d-d860-5ce6-bce2-c7883585301e",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/linear-algebra/u8",
+      "en": "/comics/linear-algebra/u8/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
