@@ -461,6 +461,86 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u4/u4-05-nullspace.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Pivots & Rang: Wenn die Treppe eine Spalte überspringt!",
+        "path": "/comics/linear-algebra/u5/pivots-rank",
+        "pdfPath": "/comics/linear-algebra/u5/u5-01-pivots-rank.de.oer.pdf"
+      },
+      "en": {
+        "title": "Pivots & Rank: When the Staircase Jumps Over a Column!",
+        "path": "/comics/linear-algebra/u5/pivots-rank/en",
+        "pdfPath": "/comics/linear-algebra/u5/u5-01-pivots-rank.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Basislösungen von A · x = 0: Ein 1-0-Schalter pro freier Variable!",
+        "path": "/comics/linear-algebra/u5/special-solutions",
+        "pdfPath": "/comics/linear-algebra/u5/u5-02-special-solutions.de.oer.pdf"
+      },
+      "en": {
+        "title": "Special Solutions of A · x = 0: One 1-0 Switch per Free Variable!",
+        "path": "/comics/linear-algebra/u5/special-solutions/en",
+        "pdfPath": "/comics/linear-algebra/u5/u5-02-special-solutions.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Reduzierte Form R: Basislösungen mit −F auf einen Blick ablesen!",
+        "path": "/comics/linear-algebra/u5/reduced-form",
+        "pdfPath": "/comics/linear-algebra/u5/u5-03-reduced-form.de.oer.pdf"
+      },
+      "en": {
+        "title": "Reduced Form R: Reading Special Solutions at a Glance via −F!",
+        "path": "/comics/linear-algebra/u5/reduced-form/en",
+        "pdfPath": "/comics/linear-algebra/u5/u5-03-reduced-form.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Allgemeine Lösung x = xₚ + xₙ: Der verschobene Nullraum!",
+        "path": "/comics/linear-algebra/u5/complete-solution",
+        "pdfPath": "/comics/linear-algebra/u5/u5-04-complete-solution.de.oer.pdf"
+      },
+      "en": {
+        "title": "Complete Solution x = xₚ + xₙ: Shifting the Nullspace!",
+        "path": "/comics/linear-algebra/u5/complete-solution/en",
+        "pdfPath": "/comics/linear-algebra/u5/u5-04-complete-solution.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Die vier Rangfälle: 0, 1 oder unendlich viele Lösungen auf einen Blick!",
+        "path": "/comics/linear-algebra/u5/rank-cases",
+        "pdfPath": "/comics/linear-algebra/u5/u5-05-rank-cases.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Four Rank Cases: 0, 1, or Infinitely Many Solutions at a Glance!",
+        "path": "/comics/linear-algebra/u5/rank-cases/en",
+        "pdfPath": "/comics/linear-algebra/u5/u5-05-rank-cases.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -515,6 +595,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u4",
       "en": "/comics/linear-algebra/u4/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "c4de9da1-bca0-535c-b913-8aa95bbe4f3c",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 5,
+    "paths": {
+      "de": "/comics/linear-algebra/u5",
+      "en": "/comics/linear-algebra/u5/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",

@@ -271,6 +271,8 @@ _WINANSI_TRANSLATION = str.maketrans(
         "✗": "X",
         "ⁿ": "^n",
         "ᵐ": "^m",
+        "ₚ": "_p",
+        "ₙ": "_n",
     }
 )
 
