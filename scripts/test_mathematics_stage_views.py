@@ -208,7 +208,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
 
         for state, year, former in [
                 ('bb', 'J7', 'Q1'), ('st', 'J5_6', 'J11_12'),
-                ('hb', 'J7', 'Q'), ('ni', 'J5', 'Q'), ('nw', 'J5_6', 'Q'), ('sn', 'J5', 'J11_12')]:
+                ('hb', 'J7', 'Q'), ('ni', 'J5', 'Q'), ('nw', 'J5_6', 'Q'), ('sn', 'J5', 'J11_12'),
+                ('hh', 'J7_8', 'Semester 3/4'), ('mv', 'J7', 'Q'), ('rp', 'J7_8', 'Q'),
+                ('sh', 'J7_8_9', 'Q'), ('sl', 'J7', 'Q'), ('th', 'J7_8', 'J11_12')]:
             for profile in ('gk', 'lk'):
                 with self.subTest(state=state, profile=profile):
                     upper = read(VIEW_DIR / f'de-{state}-sekii-{profile}.view.json')
@@ -245,9 +247,19 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         if state == 'st':
                             moved[goal] = 'J7_8'
                         else:
-                            self.assertEqual(after[goal]['place'], ('SekII', 'J11_12' if state == 'sn' else 'E'))
+                            if state == 'hh':
+                                # The common year reader does not interpret Hamburg's semester names.
+                                self.assertIn('math-layout-sekii-q1-q2', after[goal]['path'])
+                                self.assertEqual(current['math-layout-sekii-q1-q2']['label'], 'Semester 1/2')
+                            else:
+                                self.assertEqual(after[goal]['place'], ('SekII', 'J11_12' if state == 'sn' else 'E'))
                     for goal, destination in moved.items():
-                        self.assertEqual(before.pop(goal)['place'], ('SekII', former))
+                        previous = before.pop(goal)
+                        if state == 'hh':
+                            self.assertIn('math-layout-sekii-q3-q4', previous['path'])
+                            self.assertEqual(current['math-layout-sekii-q3-q4']['label'], former)
+                        else:
+                            self.assertEqual(previous['place'], ('SekII', former))
                         self.assertEqual(after[goal]['place'], full_places[goal]['place'])
                         self.assertEqual(after.pop(goal)['place'], ('SekI', destination))
                     # An opened source subtree may add structure IDs. Every other

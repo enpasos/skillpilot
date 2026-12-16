@@ -38,7 +38,11 @@ Nach einer Sekunde ist das Tempo von 6 auf 4 m/s gesunken. Über die ganzen drei
 
 **Wo die Idee wiederkehrt.** Die Aufgabe `d044ffb0` zum elektrischen Feld liegt in allen 20 einzelnen Oberstufenkursen dieser zehn Länder. In Teil B kehrt ein Teilchen seine Bewegung entlang der x-Achse um und fliegt dabei weiter nach oben. Am Umkehrpunkt ist seine x-Geschwindigkeit null. Im Zeitabschnitt vom Eintritt bis dorthin ist sie im Mittel positiv. Die y-Geschwindigkeit bleibt positiv. Das Teilchen bewegt sich also auch im Augenblick der Umkehr weiter. Eine Skizze mit Pfeilen genügt zur Erklärung.
 
-Die Aufgabe verlangt heute die Umkehr und die Bewegung quer dazu. Die Unterscheidung zwischen Zeitpunkt und Zeitspanne kann man dabei umgehen. Beim Bau von `S3.10` prüfen wir diese kurze Nachfrage am vorhandenen Beispiel. Bis dahin bleibt der selbstständige Transfer offen.
+**Gegenprobe.** Heute sind alle zwölf Punkte erreichbar, ohne den Mittelwert zu erwähnen. Beim Bau von `S3.10` prüfen wir deshalb folgende Ergänzung in Teil B.
+
+> Das Teilchen kehrt noch im Feld in x-Richtung um. Vergleiche seine mittlere x-Geschwindigkeit vom Eintritt bis zur Umkehr mit seiner x-Geschwindigkeit im Augenblick der Umkehr. Steht das Teilchen dann still? Begründe.
+
+Vorher sollen Lernende das Zusammenspiel der Richtungen verstehen. Am höchsten Punkt eines schrägen Wurfs bewegt sich der Ball zum Beispiel waagerecht weiter. In der Feldaufgabe wechselt die andere Komponente ihr Vorzeichen. Wird der begründete Vergleich im zweiten Bewertungsschritt ausdrücklich verlangt, bleiben ohne ihn höchstens 4 + 1 + 4 = 9 der nötigen 10 Punkte. Eine schlüssige Skizze zählt ebenso wie eine Erklärung in Worten. Der Vorschlag ist noch offen. Er prüft das Verständnis, eine Messreihe verlangt er nicht.
 
 ## Wie wir die Angebote zählen
 
@@ -67,6 +71,23 @@ Der Wagen fährt in drei Sekunden von der Markierung 80 cm zur Markierung 20 cm 
 Die [Messung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/materials/physics/motion-cart.json), die Prüfung der Gleichförmigkeit und die Fahrt mit Umkehr nutzen vier Karten und drei Aufgaben. Bremen, Niedersachsen und Nordrhein-Westfalen ergänzen die Vorhersage, Bremen zusätzlich die Grenzgeraden. Jeder Zusatz hat eine Aufgabe und eine Karte. Die Tachoübung folgt in allen vier Ländern als Vorbereitung auf die Beschleunigung.
 
 Je Land vergleichen wir beide Einstiege im GK, im LK und bei gemeinsamer Wahl. Die fachliche Prüfung gilt für den gemeinsamen Abschnitt. Für jede der sechs Auswahlen prüfen wir die tatsächlichen Lernorte und den automatisierten Ablauf im Coach mit und ohne AutoPilot. Die Tests setzen das Vorwissen außerhalb des Abschnitts voraus und simulieren Antworten und Bewertungen. Sie enden beim Einstieg in die Beschleunigung.
+
+## Vom Wagen zur Beschleunigung
+
+Beim Rückwärtsfahren ist die mittlere Geschwindigkeit des Wagens −2 m/s. Kann auf dem Tacho in einem bestimmten Moment 4 m/s stehen? Ja. Das Minuszeichen beschreibt die Richtung. Der Tacho zeigt den Betrag der augenblicklichen Geschwindigkeit an. Wenn der Wagen in diesem Moment schneller rückwärts fährt als im Mittel, passen die Angaben zusammen.
+
+Alle beginnen mit derselben Messung, prüfen die Gleichförmigkeit und unterscheiden nach der Umkehr Strecke und Ortsänderung. Der Vergleich von Zeitpunkt und Zeitspanne gehört in jedem Kurs dazu. Was zum Bestehen nötig ist, sieht man an der Aufgabe, die danach folgt.
+
+| Wo die Fahrt beginnt | Was Lernende selbstständig zeigen müssen | Weitere Angebote |
+| --- | --- | ---: |
+| Mecklenburg-Vorpommern, Schleswig-Holstein und ohne Landeswahl bei beiden Einstiegen, Saarland und Sachsen beim Einstieg in die Oberstufe | Bei einer [neuen Fahrt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_tacho.md) die Anzeige aus der Tangente bestimmen und den Unterschied zum Mittelwert erklären. | 24 |
+| Hamburg, Rheinland-Pfalz und Thüringen bei beiden Einstiegen | Die [Aufgabe zur Umkehr](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_acceleration.md) verlangt Strecke und Ortsänderung. Die anschließende Tachoübung bereitet die Beschleunigung vor. Ob der Vergleich beim Bremsen gelingt, bleibt offen. | 18 |
+
+Die Fahrt ist jetzt bei der Bewegung zu finden. Wer direkt in die Oberstufe einsteigt, musste sie zuvor etwa in Sachsen unter Induktion suchen. Ohne Landeswahl beginnt die Fahrt jetzt auch im Gesamtkurs in der Einführungsphase vor der Kreisbewegung. Die ursprüngliche Abituraufgabe bleibt im Prüfungsteil. In den Gesamtkursen für Sachsen und das Saarland beginnt die Bewegung schon in Klasse 6 beziehungsweise 7. Diese früheren Einstiege brauchen einen eigenen Nachweis.
+
+Wer nur die Oberstufe wählt, braucht die Skalen schon für das erste Diagramm. In zwölf Mathematikansichten steht das Achsenlesen deshalb am selben Lernort wie im Gesamtkurs. Das verschiebt keine Prüfung in einen früheren Jahrgang. Für jede Kombination aus Mathematik und Physik prüfen wir, wann und wo das Vorwissen erreichbar ist.
+
+Die automatisierten Coach-Durchläufe starten mit dem Vorwissen aus den anderen Einheiten. Nach der Fahrt ist die Beschleunigung erreichbar. Ohne AutoPilot wählt die Person sie selbst. Mit AutoPilot kann der Coach ein anderes freies Ziel beginnen. Das belegt den Übergang im System. Die Erprobung mit einer erwachsenen Person steht aus.
 
 ## Achsenlesen
 

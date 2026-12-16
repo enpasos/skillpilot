@@ -5024,10 +5024,13 @@ for path in sorted(DIRECTORY.glob('*.view.json')):
         motion.add(path.name)
     if current != prior:
         changed[name] = prior.decode('utf-8')
-# Both sets replay to the pinned pre-cart bytes. The full ST course keeps its year 9 placement.
-excerpts = {f'de-{state}-sekii-{level}.view.json' for state in ('bb', 'st', 'hb', 'ni', 'nw') for level in ('gk', 'lk')}
-full = {f'de-{state}-{level}.view.json' for state in ('bb', 'hb', 'ni', 'nw') for level in ('gk', 'lk')}
-assert upper == excerpts | full
+# Keep every predecessor pinned, including the national chapter now shown in E.
+excerpts = {f'de-{state}-sekii-{level}.view.json' for state in
+            ('bb', 'st', 'hb', 'ni', 'nw', 'mv', 'sh', 'sl', 'sn', 'th', 'hh', 'rp') for level in ('gk', 'lk')}
+full = {f'de-{state}-{level}.view.json' for state in
+        ('bb', 'hb', 'ni', 'nw', 'mv', 'sh', 'th', 'hh', 'rp') for level in ('gk', 'lk')}
+national = {f'de-de-gym-{stage}physics-{level}.view.json' for stage in ('', 'sekii-') for level in ('gk', 'lk')}
+assert upper == excerpts | full | national
 assert upper <= motion and upper.isdisjoint(st | early)
 assert st == {'de-st-seki.view.json', 'de-st-gk.view.json', 'de-st-lk.view.json'}
 assert st <= motion and st.isdisjoint(early)
@@ -5967,7 +5970,8 @@ assert.deepEqual(bellMvSamples.bellAndMv.cqr104, bellMvSamples.bell.cqr104)
 const [steadyTask, areaTask, tangentTask] = motionReview.additions.map(row => row.goalId)
 const measurementTask = motionReview.rows[0].goalId
 const mechanicsDeck = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
-const motionTargets = [measurementTask, steadyTask, areaTask, tangentTask, mechanicsDeck]
+const motionOpening = 'd848a3f7-b4a8-51f4-8488-709ed645a82e'
+const motionTargets = [motionOpening, measurementTask, steadyTask, areaTask, tangentTask, mechanicsDeck]
 const lowerAuthorities = allPhysicsViewPaths.filter(path => /\/de-[a-z]{2}-seki(?:-g[89])?\.view\.json$/u.test(path))
 assert.equal(lowerAuthorities.length, 17)
 function motionTargetsIn(path: string) {
@@ -5978,10 +5982,10 @@ function motionTargetsIn(path: string) {
 assert.deepEqual(lowerAuthorities.map(path => [path.split('/').at(-1), motionTargetsIn(path)] as const)
   .filter(([, ids]) => ids.length > 0), [
   ['de-bw-seki.view.json', [measurementTask, steadyTask, areaTask]],
-  ['de-by-seki.view.json', [measurementTask, steadyTask, areaTask, mechanicsDeck]],
+  ['de-by-seki.view.json', [motionOpening, measurementTask, steadyTask, areaTask, mechanicsDeck]],
   ['de-sl-seki.view.json', [measurementTask, mechanicsDeck]],
-  ['de-sn-seki.view.json', [measurementTask, steadyTask, areaTask, mechanicsDeck]],
-  ['de-st-seki.view.json', [measurementTask, steadyTask, areaTask, mechanicsDeck]],
+  ['de-sn-seki.view.json', [motionOpening, measurementTask, steadyTask, areaTask, mechanicsDeck]],
+  ['de-st-seki.view.json', [motionOpening, measurementTask, steadyTask, areaTask, mechanicsDeck]],
 ])
 for (const course of ['gk', 'lk']) {
   assert.deepEqual(motionTargetsIn(`${COMPOSITION_VIEW_DIRECTORY}/de-de-gym-physics-${course}.view.json`), motionTargets)
@@ -5998,17 +6002,25 @@ for (const id of stPromotions) {
 for (const id of [motionReview.additions[2].requires[0], 'e4b38061-1f28-43ad-8371-a3e7c0e81856']) {
   assert(stRoles.prerequisiteOnlyGoalIds.has(id) && !stRoles.targetGoalIds.has(id), id)
 }
+// The national cart opening reaches every jurisdiction except BW.
+// HE contributes separate G8 and G9 projections. Only BY, SN and ST
+// keep the opening as a target in the lower stage.
+const openingLands = physicsApplicabilityReport.goals.find(row => row.goalId === motionOpening)!.compiledApplicability.jurisdiction
+assert(openingLands)
+assert.deepEqual([...openingLands].sort(), applicabilityCompilation.summary.supportedValues.filter(id => id !== 'DE-BW').sort())
+const openingContexts = openingLands.length + 1
+const openingImports = 3
 function withMotion(rule: BellMvRouteRule): BellMvRouteRule {
   const excluded = 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority'
   const imported = 'nationalStageTargetGoalOccurrencesMaterializedFromFullExposure'
   const preparations = 'nationalPrerequisiteOnlyGoalOccurrencesImportedByJurisdictionStageAuthority'
   // SL adds three targets and SN five. ST adds two promotions, both tasks
-  // and the deck. The local openings are outside national GK/LK exposure.
+  // and the deck. Count the newly exposed national opening separately.
   const early = 3 + 5 + stPromotions.length + 2 + 1
   const projected = EARLY_MOTION_OCCURRENCES
   return { ...rule, metrics: { ...rule.metrics,
-    [excluded]: rule.metrics[excluded] + 2 * (17 * 3 - 6 - 1 - early),
-    [imported]: rule.metrics[imported] + 6 + 2 + early,
+    [excluded]: rule.metrics[excluded] + 2 * (17 * 3 - 6 - 1 - early + openingContexts - openingImports),
+    [imported]: rule.metrics[imported] + 6 + 2 + early + openingImports,
     [preparations]: rule.metrics[preparations] - (7 + 5 + 19 + 9 + stPromotions.length),
     visibleSelectedAtomicGoalOccurrences: rule.metrics.visibleSelectedAtomicGoalOccurrences + projected,
     visibleProjectedRouteTargetGoalOccurrences: rule.metrics.visibleProjectedRouteTargetGoalOccurrences + projected,

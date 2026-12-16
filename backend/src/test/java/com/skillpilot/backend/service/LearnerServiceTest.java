@@ -3385,10 +3385,11 @@ public class LearnerServiceTest {
         assertThat(plannedGoalRepository.findByLearner_SkillpilotId(learnerId))
                 .extracting(PlannedGoal::getGoalId)
                 .containsExactly(CANONICAL_MATH_ROOT_SCOPE_ID);
-        // The other subject's root, then (since 3 December 2026) the child sections of the Mathematics root focus.
+        // Direct entry into the cart is offered before the Physics root and the children of Mathematics.
         assertThat(learnerService.getScopeNavigationOptions(learnerId))
                 .extracting(FrontierGoal::id)
                 .containsExactly(
+                        "composition:de-de-gym-physics-lk:structure:physics-motion-cart",
                         COMPOSITION_DE_PHYSICS_LK_ROOT_SCOPE_ID,
                         "composition:de-de-gym-math-lk:structure:sek1",
                         "composition:de-de-gym-math-lk:structure:sek2-lk");

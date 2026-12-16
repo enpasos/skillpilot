@@ -7,7 +7,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 class ClaudeV1UpperMotionIntegrationTest extends ClaudeV1SectionWalkSupport {
     static Stream<Arguments> courses() {
-        return upperMotionCourses("ST", "BB");
+        return upperMotionCourses("ST", "BB", "DE");
     }
 
     @ParameterizedTest(name = "{0}, AutoPilot {1}")

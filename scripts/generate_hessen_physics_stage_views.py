@@ -531,6 +531,14 @@ ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856"
 UPPER_PRACTICE = {
     "DE-BB": ("physics-bb-unit-q-practice", "d03f1cb6-c224-53db-ad91-76cc7827978d"),
     "DE-ST": ("physics-st-unit-e10-practice", None),
+    "DE-SL": ("physics-sl-unit-e-practice", None),
+    "DE-SN": ("physics-sn-unit-q11-practice", None),
+    "DE-RP": ("physics-rp-unit-e-practice", "31a2ef52-114b-4d2c-a720-6ef5a390b6dc"),
+    "DE": ("physics-explicit-placement-1e9ec823-384b-5e5f-974c-4ce224d05c19", None),
+    "DE-MV": ("physics-mv-unit-e10-practice", None),
+    "DE-SH": ("physics-sh-unit-e-practice", None),
+    "DE-HH": ("physics-hh-unit-studienstufe-practice", "d03f1cb6-c224-53db-ad91-76cc7827978d"),
+    "DE-TH": ("physics-th-unit-e10-practice", "262f807a-30d0-503e-986f-856cbd048e8e"),
     **{"DE-" + land.upper(): (f"physics-{land}-unit-e-practice", "262f807a-30d0-503e-986f-856cbd048e8e")
        for land in ("hb", "ni", "nw")},
 }
@@ -539,16 +547,15 @@ SPECTRUM_FOUNDATIONS = "physics-acquisition-ea2d5085-4ec1-5e33-87e0-15edcad635bf
 
 def upper_motion(view):
     scope = view["scope"]
-    state = scope.get("jurisdiction")
-    # These four courses first teach the cart in the upper stage, even when
-    # earlier years are visible. Saxony-Anhalt already has it in year 9.
+    state = scope.get("jurisdiction", "DE")
+    # Where the whole course teaches the cart earlier, keep its original timeline.
     if scope["stage"] == "CrossStage":
-        return state in {"DE-BB", "DE-HB", "DE-NI", "DE-NW"}
+        return state in UPPER_PRACTICE and state not in {"DE-ST", "DE-SL", "DE-SN"}
     return scope["stage"] == "SekII" and state in UPPER_PRACTICE
 
 
 def upper_practice(view):
-    key, _ = UPPER_PRACTICE[view["scope"]["jurisdiction"]]
+    key, _ = UPPER_PRACTICE[view["scope"].get("jurisdiction", "DE")]
     parent, = (n for n in walk(view["rootNodes"]) if n.get("id") == key)
     return parent["children"]
 
@@ -598,7 +605,7 @@ def rounding_entry(extensions):
 
 
 def digits_place(view):
-    section, successor = DIGITS_SOURCE[view["scope"]["jurisdiction"]]
+    section, successor = DIGITS_SOURCE[view["scope"].get("jurisdiction", "DE")]
     parent, = (n for n in walk(view["rootNodes"]) if n.get("id") == section)
     rows = parent["children"]
     if successor is None:
@@ -612,8 +619,166 @@ def motion_order(sections):
                       for first, second in zip(sections, sections[1:])]}
 
 
-def place_upper_motion(view):
+def upper_source_order(view):
+    """The source planner keeps applications already interleaved with the four references."""
+    state = view["scope"].get("jurisdiction", "DE")
+    tangent, displacement = MOTION_TANGENT, MOTION_CORE[-1]
+    angular = "ec7a0a68-730b-5c94-ac72-a937508f8303"
+    suffix = {
+        "DE": (displacement, tangent),
+        "DE-SN": (angular, tangent, displacement),
+        "DE-HH": (tangent, "68c90ba6-c438-463c-9a53-cf61062d416a", angular, displacement),
+    }
+    if state == "DE-RP" and view["scope"]["stage"] == "CrossStage":
+        suffix[state] = (tangent, "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+                         "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b", displacement)
+    return (*MOTION_CORE[:2], *suffix.get(state, (tangent, displacement)))
+
+
+# The stage planner still consumes the original references. Keep its anchors
+# here, separate from the order learners see. Each address is checked both ways.
+FIRST_PHYSICS = "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+READ_MOTION = "ae67bcf1-f3ee-50d6-9a12-25a159dff659"
+def cart_source(view):
+    """The diagrams and the cart used to be inside an unrelated topic."""
+    scope = view["scope"]
+    state = scope.get("jurisdiction")
+    temperature = "940978fa-1f2d-4e54-9c28-081a6df9b76f"
+    if state == "DE-SN":
+        return ((FIRST_PHYSICS, READ_MOTION), "7ca44ba0-b77e-52bf-8562-f67b44767172",
+                "ec7a0a68-730b-5c94-ac72-a937508f8303")
+    if state == "DE-SL":
+        return ((READ_MOTION,), temperature, "262f807a-30d0-503e-986f-856cbd048e8e")
+    if state == "DE-RP":
+        if scope["stage"] == "CrossStage":
+            return ((), None, "7eeff2de-6015-49a6-a96e-a488d886dc9f")
+        return ((READ_MOTION,), temperature, "31a2ef52-114b-4d2c-a720-6ef5a390b6dc")
+    return None
+
+
+def reference_index(rows, goal):
+    index, = (i for i, n in enumerate(rows) if n.get("goalId") == goal)
+    return index
+
+
+def separate_motion(view, parent, group, *, restore=False):
+    """Give the cart its own place immediately before the old host, retaining all other branches."""
+    layout = cart_source(view)
+    if not layout:
+        return
+    prefix, diagram_anchor, cart_anchor = layout
     state = view["scope"]["jurisdiction"]
+    successor = {"DE-SL": "262f807a-30d0-503e-986f-856cbd048e8e",
+                 "DE-SN": "dc7dd287-6eac-574d-818d-65cfb23a2d94"}.get(state)
+    child = group if restore else parent
+    container, = (n for n in walk(view["rootNodes"]) if child in n.get("children", []))
+    siblings = container["children"]
+    links = container["childOrder"]["after"]
+    index = siblings.index(child)
+    host = siblings[index + 1 + bool(successor)] if restore else parent
+    rows = host["children"]
+    edge = {"unit": host["id"], "after": UPPER_MOTION}
+    # In a standalone upper course the cart needs the diagram preparation.
+    # In Saxony the old host now reaches that preparation through the cart.
+    standalone = view["scope"]["stage"] == "SekII" and state in {"DE-SN", "DE-SL"}
+    preparation = "physics-required-preparation-" + container["id"]
+    entry = {"unit": UPPER_MOTION, "after": preparation}
+    former = {"unit": host["id"], "after": preparation}
+    if restore:
+        if standalone and state == "DE-SN":
+            at = links.index(entry)
+            if links[at + 1] != edge:
+                raise ValueError("Check Saxon cart order in " + view["viewId"])
+            links[at:at + 2] = [former]
+        elif standalone:
+            at = links.index(entry)
+            if links[at + 1]["unit"] != host["id"] or links[at + 2] != edge:
+                raise ValueError("Check Saarland cart order in " + view["viewId"])
+            del links[at + 2], links[at]
+        elif links.pop() != edge:
+            raise ValueError("Check cart order in " + view["viewId"])
+        intro = siblings[index-len(prefix):index]
+        if successor:
+            acceleration = siblings.pop(index + 1)
+        del siblings[index-len(prefix):index+1]
+        rows.insert(reference_index(rows, cart_anchor), group)
+        if successor:
+            rows.insert(reference_index(rows, successor), acceleration)
+        if prefix:
+            at = reference_index(rows, diagram_anchor)
+            rows[at:at] = intro
+    else:
+        rows.remove(group)
+        intro = []
+        if prefix:
+            at = reference_index(rows, diagram_anchor)
+            intro = rows[at-len(prefix):at]
+            del rows[at-len(prefix):at]
+        insertion = [*intro, group]
+        if successor:
+            acceleration = rows.pop(reference_index(rows, successor) - 1)
+            insertion.append(acceleration)
+        siblings[index:index] = insertion
+        if standalone and state == "DE-SN":
+            at = links.index(former)
+            links[at:at + 1] = [entry, edge]
+        elif standalone:
+            at = next(i for i, link in enumerate(links) if link["unit"] == host["id"])
+            links.insert(at + 1, edge)
+            links.insert(at, entry)
+        else:
+            links.append(edge)
+    if (tuple(n.get("goalId") for n in intro) != prefix
+            or (successor and acceleration.get("goalId") != ACCELERATION)):
+        raise ValueError("Check motion entry and transfer in " + view["viewId"])
+
+
+def national_motion(view, *, restore=False):
+    """Only the national course uses this fallback. The Abitur paper itself stays in the Abitur."""
+    if "jurisdiction" in view["scope"]:
+        return
+    sections = {n["id"]: n for n in walk(view["rootNodes"]) if n.get("kind") == "structure"}
+    if view["scope"]["stage"] == "SekII":
+        intro = sections["physics-acquisition-cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f"]
+        if restore:
+            intro["label"] = "Grundlagen: Fotoeffekt und Einstein-Deutung"
+            del intro["labelEn"]
+        else:
+            intro.update(label="Grundlagen von Bewegung und Beschleunigung",
+                         labelEn="Foundations of motion and acceleration")
+        return
+    original = "26c1e946-e858-57ef-a19b-d6bb295c76f4"
+    lesson = sections["physics-canonical-additional-" + original]
+    part = sections["physics-canonical-board-topic-" + lesson["id"] + "-65ddd780-0323-45d1-8f94-5e31bf28da23"]
+    lower = sections["physics-seki"]
+    upper = sections["physics-e-phase"]
+    source = {"unit": lesson["id"], "after": "physics-seki-mechanics"}
+    # Both branches use the moved lesson independently.
+    links = [{"unit": unit, "after": lesson["id"]} for unit in (
+        "physics-required-preparation-physics-e-phase",
+        "physics-canonical-board-topic-physics-e-phase-04d1d2df-a94b-5db4-8d07-cbb512c2e0b9",
+    )]
+    order = upper["childOrder"]["after"]
+    if restore:
+        if order[:len(links)] != links or upper["children"].pop(0) != lesson:
+            raise ValueError("Changed national motion unit in " + view["viewId"])
+        del order[:len(links)]
+        lower["children"].append(lesson)
+        lower["childOrder"]["after"].append(source)
+        lesson["label"] = GOALS[original]["title"]
+        part["label"] = GOALS["65ddd780-0323-45d1-8f94-5e31bf28da23"]["title"]
+        del lesson["labelEn"], part["labelEn"]
+    else:
+        if lower["childOrder"]["after"].pop() != source or lower["children"].pop() != lesson:
+            raise ValueError("Changed national motion source in " + view["viewId"])
+        upper["children"].insert(0, lesson)
+        order[:0] = links
+        lesson.update(label="Bewegung, Kräfte und mechanische Arbeit", labelEn="Motion, forces and mechanical work")
+        part.update(label="Ort, Geschwindigkeit und Beschleunigung", labelEn="Position, velocity and acceleration")
+
+
+def place_upper_motion(view):
+    state = view["scope"].get("jurisdiction", "DE")
     preparation = UPPER_PRACTICE[state][1] is not None
     parent, = (n for n in walk(view["rootNodes"])
                if any(c.get("goalId") == MOTION_CORE[0] for c in n.get("children", [])))
@@ -630,12 +795,15 @@ def place_upper_motion(view):
                     raise ValueError("Duplicate motion task in " + view["viewId"])
                 entries[goal] = child
                 node["children"].remove(child)
-    source = children[start:start + 4]
-    if ([c.get("goalId") for c in source] != [*MOTION_CORE[:2], MOTION_TANGENT, MOTION_CORE[2]]
-            or (source[2].get("projectionRole") == "prerequisiteOnly") != preparation
+    order = upper_source_order(view)
+    source = children[start:start + len(order)]
+    if tuple(n.get("goalId") for n in source) != order:
+        raise ValueError("Check upper motion source in " + view["viewId"])
+    middle = [n for n in source if n["goalId"] not in (*MOTION_CORE, MOTION_TANGENT)]
+    tangent = source[order.index(MOTION_TANGENT)]
+    if ((tangent.get("projectionRole") == "prerequisiteOnly") != preparation
             or set(entries) != take - ({tasks[MOTION_TANGENT]} if preparation else set())):
         raise ValueError("Review upper motion in " + view["viewId"])
-    tangent = source[2]
     entries.update((node["goalId"], node) for node in source)
     cart = motion_cart_section(entries.pop, tasks)
     if preparation:
@@ -643,6 +811,7 @@ def place_upper_motion(view):
         children.remove(follow)
     else:
         follow = entries[tasks[MOTION_TANGENT]]
+    if state == "DE-ST":
         if parent["id"] != SPECTRUM_FOUNDATIONS or parent["label"] != "Grundlagen: Spektrallinien deuten":
             raise ValueError("Review spectrum foundations in " + view["viewId"])
         parent["label"] = "Grundlagen von der Bewegung bis zu den Spektrallinien"
@@ -659,7 +828,12 @@ def place_upper_motion(view):
     group = structure(UPPER_MOTION, "Bewegungen messen und erklären", [cart, *extensions, speed])
     group["labelEn"] = "Measuring and explaining motion"
     group["childOrder"] = motion_order(group["children"])
-    children[start:start + 4] = [group]
+    children[start:start + len(order)] = [group, *middle]
+    if state in {"DE-RP", "DE-HH", "DE-TH"}:
+        speed.update(label="Von der Momentangeschwindigkeit zur Beschleunigung",
+                     labelEn="From instantaneous velocity to acceleration")
+    separate_motion(view, parent, group)
+    national_motion(view)
 
 
 def undo_upper_motion(view):
@@ -667,19 +841,23 @@ def undo_upper_motion(view):
     if not upper_motion(view) or not any(n.get("id") == UPPER_MOTION for n in walk(view["rootNodes"])):
         return view
     result = copy.deepcopy(view)
+    national_motion(result, restore=True)
+    group, = (n for n in walk(result["rootNodes"]) if n.get("id") == UPPER_MOTION)
+    separate_motion(result, None, group, restore=True)
     parent, = (n for n in walk(result["rootNodes"])
                if any(c.get("id") == UPPER_MOTION for c in n.get("children", [])))
     children = parent["children"]
     start = next(i for i, c in enumerate(children) if c.get("id") == UPPER_MOTION)
     cart, *extensions, speed = children[start]["children"]
+    state = view["scope"].get("jurisdiction", "DE")
     if extensions:
-        if extensions != measurement_extensions(view["scope"]["jurisdiction"]):
+        if extensions != measurement_extensions(state):
             raise ValueError("Unexpected measurement extensions in " + view["viewId"])
     rounding = rounding_entry(extensions)
     if rounding is not None:
         rows, at = digits_place(result)
         rows.insert(at, rounding)
-    _, successor = UPPER_PRACTICE[view["scope"]["jurisdiction"]]
+    _, successor = UPPER_PRACTICE[state]
     tasks = motion_tasks()
     if (cart["id"] != MOTION_SECTION or speed["id"] != UPPER_SPEED
             or children[start].get("childOrder") != motion_order(children[start]["children"])
@@ -689,16 +867,24 @@ def undo_upper_motion(view):
         raise ValueError("Unexpected upper motion section in " + view["viewId"])
     _, measurement, task, uniform, _, displacement, _ = cart["children"]
     tangent, follow = speed["children"]
-    children[start:start + 1] = [measurement, uniform, tangent, displacement]
+    order = upper_source_order(view)
+    middle = [g for g in order if g not in (*MOTION_CORE, MOTION_TANGENT)]
+    following = children[start + 1:start + 1 + len(middle)]
+    if [n.get("goalId") for n in following] != middle:
+        raise ValueError("Unexpected applications after the cart in " + view["viewId"])
+    refs = {n["goalId"]: n for n in (measurement, uniform, tangent, displacement, *following)}
+    children[start:start + 1 + len(middle)] = [refs[g] for g in order]
     if successor:
         at, = (i for i, n in enumerate(children) if n.get("goalId") == successor)
         children.insert(at, follow)
-    else:
+    elif state == "DE-ST":
         parent["label"] = "Grundlagen: Spektrallinien deuten"
         del parent["labelEn"]
     practice = upper_practice(result)
-    at = next(i for i, c in enumerate(practice) if c.get("projectionRole") != "prerequisiteOnly"
-              and c.get("goalId", "") > MOTION_MEASUREMENT)
+    at = next((i for i, c in enumerate(practice) if c.get("projectionRole") != "prerequisiteOnly"
+               and c.get("goalId", "") > MOTION_MEASUREMENT), len(practice))
+    if "jurisdiction" not in view["scope"]:
+        at, = (i for i, n in enumerate(practice) if n.get("id", "").startswith("physics-open-"))
     practice.insert(at, task)
     return result
 

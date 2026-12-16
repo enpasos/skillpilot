@@ -3167,7 +3167,12 @@ class Normalizer:
         # A regular Maths target takes precedence over a Physics preparation.
         # The Sek I excerpts inherit the placement from the full Grundkurs.
         early_axes = {'DE-NI': 'j5', 'DE-NW': 'j5-6', 'DE-SN': 'j5'}
-        learning_year = {'DE-BB': 'j7', 'DE-ST': 'j5-6', 'DE-HB': 'j7', **early_axes}
+        # In these courses the first year of the existing diagram unit
+        # also covers drawing a graph from a table. Retain the full-course
+        # year in the upper excerpt, before interpreting a journey.
+        graph_year = {'DE-HH': 'j7-8', 'DE-MV': 'j7', 'DE-RP': 'j7-8',
+                      'DE-SH': 'j7-8-9', 'DE-SL': 'j7', 'DE-TH': 'j7-8'}
+        learning_year = {'DE-BB': 'j7', 'DE-ST': 'j5-6', 'DE-HB': 'j7', **early_axes, **graph_year}
         upper = stage == 'SekII' and state in learning_year
         if not upper and not (stage == 'CrossStage' and (state in early_axes or state == 'DE-ST')):
             return
@@ -3228,7 +3233,9 @@ class Normalizer:
             # Preserve the Sek II target and match the actual learning year of
             # the full course. A Physics-only placement cannot move a Maths target.
             year = learning_year[state]
-            topic = 'math-acquisition-seki-' + year + '-required-foundations-content-8e68f24a-8b0e-4ce6-9567-a49e706f83be'
+            section = ('3babad6e-d860-40e9-8f69-0060bdeb4cb3' if state in graph_year
+                       else '8e68f24a-8b0e-4ce6-9567-a49e706f83be')
+            topic = 'math-acquisition-seki-' + year + '-required-foundations-content-' + section
             move(axes, sections[topic], 0)
             if state == 'DE-ST':
                 # Acceleration in year 10 already needs substitution. The existing

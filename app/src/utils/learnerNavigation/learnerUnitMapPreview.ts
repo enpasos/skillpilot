@@ -2,7 +2,7 @@ import { isUnitMaterialSource } from '../unitLearningMaterial'
 import type { StagePlan, StagePlanStructureBinding, StagePlanUnit } from '../stagePlan'
 import type { UiGoal } from '../../goalTypes'
 import type { MapPracticeMaterial } from '../../components/learningUnitMap/types'
-import type { GoalPlacement, ProgramUnit } from '../../landscapeTypes'
+import type { GoalPlacement, ProgramUnit, SkillLandscape } from '../../landscapeTypes'
 import { isCompositionStructureNode } from '../treeProjectionRuntime'
 import { isCatalogUnitByRule } from '../catalogUnitsByRule'
 import { declaresEveryAtomInOneLearningUnit, deriveLearningUnitHierarchy } from '../learningUnitHierarchy'
@@ -127,7 +127,28 @@ export interface LearnerUnitMapLandscapeSource {
   /** The delivered goals of the landscape; with them the unit layer is checked goal by goal. */
   goals?: readonly Pick<UiGoal, 'id' | 'type'>[]
   meta?: { landscapeId?: string; title?: string; programUnits?: readonly ProgramUnit[]; goalPlacements?: readonly GoalPlacement[]
-    learningUnitCoverage?: 'partial' | 'complete' }
+    learningUnitCoverage?: 'partial' | 'complete'
+    personalCurriculumProjection?: SkillLandscape['personalCurriculumProjection'] }
+}
+
+/**
+ * A subject supplying prerequisites alone has no course of its own on the map.
+ * Its goals live in the units that need them. Keep at least one course visible,
+ * including after a profile change. Missing scope metadata implies no restriction.
+ */
+export function learnerMapSubjectFilter(subjects: readonly string[], hidden: readonly string[],
+  sources: readonly LearnerUnitMapLandscapeSource[] = []) {
+  const preparation = new Set(sources.flatMap(({ meta }) => {
+    const scope = meta?.personalCurriculumProjection
+    return meta?.landscapeId && scope?.seedAtomicGoalIds?.length === 0 && scope.targetGoalIds?.length
+      ? [meta.landscapeId] : []
+  }))
+  const courses = subjects.filter(id => !preparation.has(id))
+  const selectable = courses.length ? courses : subjects
+  const visible = subjects.filter(id => !hidden.includes(id))
+  const shown = visible.some(id => selectable.includes(id)) ? visible : subjects
+  const active = selectable.filter(id => shown.includes(id))
+  return { shown, preparation, locked: active.length === 1 ? active[0] : undefined }
 }
 
 /**

@@ -4117,10 +4117,12 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
     // The exam of the other subject is judged as it will be once the focus of the continuation is
     // stored. A stored focus that binds a later Mathematics exam must not let a Physics continuation
     // announce a goal that the write then refuses (issue #216, found by the independent review).
-    @Test
-    void continuationUnderASectionJudgesTheOtherSubjectsExamAsTheWriteWill() throws Exception {
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void continuationUnderASectionJudgesTheOtherSubjectsExamAsTheWriteWill(boolean cartOpened) throws Exception {
         String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
         String physicsOpening = "5c44b9ba-9b05-4774-95d5-073230d3fc4f";
+        String cartOpening = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
         String mathOpening = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
         String mathGoal = "2850e8f6-2330-50d3-a577-d519540d9924";
         learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
@@ -4132,6 +4134,7 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         learner.setAutoPilot(false);
         learnerRepository.saveAndFlush(learner);
         masteryRepository.saveAndFlush(new Mastery(learner, physicsOpening, 1.0));
+        if (cartOpened) masteryRepository.saveAndFlush(new Mastery(learner, cartOpening, 1.0));
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
         var monday = today.with(java.time.DayOfWeek.MONDAY);
         var selected = learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(section));
@@ -4155,16 +4158,16 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
             following.setFollowLearningPlans(true);
             learnerRepository.saveAndFlush(following);
         });
-        // What the plan names as its next step is what the continuation starts. Under the section
-        // the stored binding of the later exam is gone: the exam going on in Mathematics is the next
-        // one, its topic is the opening of Mathematics, and that required opening comes first.
+        // The cart opens before it needs mathematics. Once open, continuing the section must use
+        // the nearer mathematics exam, even though the previous focus bound the later exam.
         var plan = learningPlans.getPlan(learnerId, physics, today);
         assertThat(plan.canContinue()).isTrue();
         assertThat(plan.nextEligibleGoal()).isNotNull();
+        assertThat(plan.nextEligibleGoal().goalId()).isEqualTo(cartOpened ? mathOpening : cartOpening);
         var response = learningPlans.continuePlan(learnerId, plan.planId(),
                 new LearnerLearningPlanApi.ContinueRequest(plan.revision(), today));
         assertThat(response.activeGoalId()).isEqualTo(plan.nextEligibleGoal().goalId())
-                .isEqualTo(learners.getLearner(learnerId).getActiveGoalId()).isEqualTo(mathOpening);
+                .isEqualTo(learners.getLearner(learnerId).getActiveGoalId());
     }
 
     @SuppressWarnings("unchecked") private Map<String, Object> map(Map<String, Object> parent, String key) {

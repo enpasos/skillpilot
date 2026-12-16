@@ -160,6 +160,10 @@ def application_cases(read, subject, task_id, *, route=None, profiles=()):
         data = read(source)
         return bool(data) and hashlib.sha256(data).hexdigest() == digest
 
+    # These groups share the lesson but each jurisdiction has its own maths prerequisites.
+    grouped = route in ("upper_tacho", "upper_acceleration")
+    maths = f"{GYM}/composition-views/mathematik/"
+
     if offers:
         goals = catalog(subject)
         task = goals.get(task_id, {})
@@ -182,7 +186,8 @@ def application_cases(read, subject, task_id, *, route=None, profiles=()):
                  and exam.get("sourceArtifactPath") in files
                  and reviewed_applications(read).get(key) == review_digest(
                      exam_digest(task), receipt["review"], receipt if route else files)
-                 and all(current_source(source, digest) for source, digest in files.items())
+                 and all(current_source(source, digest) for source, digest in files.items()
+                         if not (grouped and source.startswith(maths)))
                  and set(other) == set(catalogs) - {subject}
                  and covers_path(task_id, catalogs, bindings))
 
@@ -203,6 +208,11 @@ def application_cases(read, subject, task_id, *, route=None, profiles=()):
                              for path in files if path.startswith(GYM + "/materials/")))
 
     def checked(view):
+        if grouped:
+            name = view.replace("de-de-gym-", "de-de-").replace("-physics-", "-")
+            path = f"{maths}{name}.view.json"
+            if not current_source(path, files.get(path)):
+                return False
         return current_source(f"{GYM}/composition-views/{subject}/{view}.view.json", offers.get(view))
 
     if route:
@@ -318,6 +328,40 @@ def route_checks(read, document):
     yield "2.1", "cart_both", "Dieselbe Wagenfahrt bei beiden Einstiegen", list(cart.values())
 
 
+def shared_motion_checks(read, document):
+    """Report each real course choice once. A common receipt still needs every projected result."""
+    groups = (
+        ("upper_tacho", "235a6d5f-efc1-5c67-8cf4-c7301c82f6de", "Tachoanzeige begründen",
+         (("de", "Ohne Landeswahl"), ("mv", "Mecklenburg-Vorpommern"), ("sh", "Schleswig-Holstein"),
+          ("sl", "Saarland · Oberstufe"), ("sn", "Sachsen · Oberstufe"))),
+        ("upper_acceleration", "092df3f3-a556-547b-a9cc-3c50e9bbedc2", "Von der Geschwindigkeit zur Beschleunigung",
+         (("hh", "Hamburg"), ("rp", "Rheinland-Pfalz"), ("th", "Thüringen"))),
+    )
+    physics = SUBJECTS["Physik"][1]
+    units = [u for c in document(STATUS).get("curricula", []) if c["landscapeId"] == physics
+             for u in (c.get("learningFlow") or {}).get("units", []) if u["id"] == "S1.06"]
+    offers = [key for p in (units[0]["projections"] if len(units) == 1 else [])
+              if p.get("accepted") is True for key in p.get("offeringIds", [])]
+    for route, task, title, countries in groups:
+        profiles = []
+        complete = {}
+        for land, label in countries:
+            stages = ("SekII",) if land in {"sl", "sn"} else ("SekII", "CrossStage")
+            jurisdiction = "DE-default" if land == "de" else "DE-" + land.upper()
+            duration = "G8" if land in {"mv", "hh", "th"} else "-"
+            ids = [f"{physics}|{jurisdiction}|{stage}|{duration if stage == 'CrossStage' else '-'}|{course}"
+                   for stage in stages for course in ("GK", "LK", "GK+LK")]
+            complete[label] = all(offers.count(key) == 1 for key in ids)
+            names = []
+            for stage in stages:
+                term = "sekii-" if stage == "SekII" else ""
+                prefix = "de-de-gym-" + term + "physics-" if land == "de" else "de-" + land + "-" + term
+                names.extend(prefix + level for level in ("gk", "lk"))
+            profiles.append((label, tuple(names)))
+        cases = application_cases(read, "physik", task, route=route, profiles=profiles)
+        yield "2.1", route, title, [(name, ok and complete[name], link) for name, ok, link in cases]
+
+
 def evidence(read):
     def document(path):
         return json.loads(read(path) or b"{}")
@@ -356,7 +400,8 @@ def evidence(read):
             *motion_checks(document),
             *((node, kind, "Länder mit geprüftem Lernweg und Bewertung", list(application_cases(read, subject, task)))
               for node, kind, subject, task in APPLICATIONS),
-            *route_checks(read, document)]
+            *route_checks(read, document),
+            *shared_motion_checks(read, document)]
 
 
 def attach_checks(history, objects):

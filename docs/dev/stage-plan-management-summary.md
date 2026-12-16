@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 15. Dezember 2026 – Was zeigt der Tacho beim Rückwärtsfahren?
+
+**Was gelingt?** Am selben Wagen erklären Lernende, wie ein Tacho 4 m/s anzeigen kann, obwohl die gerichtete Geschwindigkeit im Mittel −2 m/s beträgt. In 24 weiteren Kursangeboten müssen sie den Unterschied bei einer neuen Fahrt begründen. In 18 weiteren lernen sie ihn vor der Beschleunigung. Die [gemeinsame Aufgabe](momentangeschwindigkeit.md#vom-wagen-zur-beschleunigung) prüft in beiden Gruppen dieselben Grundlagen.
+
+**Wo hakt es?** In der zweiten Gruppe bleibt offen, ob die Lernenden den Unterschied selbstständig beim Bremsen nutzen. Der Chat-Test beginnt mit Vorwissen aus anderen Einheiten.
+
+**Was bleibt offen?** Für `S1.06` sind 70 von 115 Angeboten geprüft. Die sechs fachlichen Ideen zählen je einmal. Für 45 Angebote fehlt der vollständige Nachweis. [Weg A](weg-a-aenderung-und-bestand.md) und die Erprobung mit einer erwachsenen Person bleiben offen.
+
 ## 15. Dezember 2026 – Vom ersten Diagramm bis zur Beschleunigung
 
 **Was gelingt?** In Niedersachsen, Nordrhein-Westfalen und Sachsen lernen Kinder, Skalen zu lesen, bevor sie das erste Bewegungsdiagramm deuten. In Sachsen setzen sie in Klasse 8 Zeiten in ein Bewegungsgesetz ein und nutzen das in Klasse 9 bei der Beschleunigung. In Brandenburg, Bremen, Niedersachsen und Nordrhein-Westfalen führt dieselbe [Wagenfahrt](momentangeschwindigkeit.md#zwei-einstiege) zur Beschleunigung, ob man die ganze Schulzeit oder nur die Oberstufe wählt.

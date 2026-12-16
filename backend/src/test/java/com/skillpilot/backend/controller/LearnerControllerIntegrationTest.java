@@ -1088,7 +1088,12 @@ public class LearnerControllerIntegrationTest {
                 Set.of(CANONICAL_PHYSICS_DIAGRAMS_ID),
                 CANONICAL_PHYSICS_CROSS_STAGE_GK_PERSONAL_CONFIG);
 
-        JsonNode root = objectMapper.readTree(responseBody);
+        String cartOpening = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
+        JsonNode before = objectMapper.readTree(responseBody);
+        assertThat(jsonIds(before.path("stateMachine").path("goalOptions"))).containsExactly(cartOpening);
+        // Keep the original plan and the projected results. Complete only the new opening.
+        masteryRepository.saveAndFlush(new Mastery(learnerRepository.findById(learnerId).orElseThrow(), cartOpening, 1.0));
+        JsonNode root = objectMapper.readTree(fetchLearnerStateBody());
         JsonNode planned = root.path("goals").path("planned");
         JsonNode goalOptions = root.path("stateMachine").path("goalOptions");
         JsonNode frontier = root.path("frontier");

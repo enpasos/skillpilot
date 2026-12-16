@@ -89,6 +89,22 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(exercises)))
                     .containsAll(fieldTasks);
             leftDestination.addAll(fieldTasks);
+
+            // The cart now has its own unit. The subject opening, reading diagrams and the
+            // subsequent acceleration goal belong directly to Q11, outside induction as well.
+            var formerCart = Set.of("ce431132-dfc4-42c2-aff6-bd72035190f8", "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+                    "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd", "1e459a1b-4159-5049-84eb-9928129c1610",
+                    "bf8517a9-142b-5789-826a-767f3b277998");
+            var cart = new LinkedHashSet<>(formerCart);
+            cart.addAll(List.of("d848a3f7-b4a8-51f4-8488-709ed645a82e", "74cc92a7-129c-5ba0-a4cc-96d89b68b458",
+                    "092df3f3-a556-547b-a9cc-3c50e9bbedc2", "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"));
+            String motion = capture.required("destination").asText()
+                    .replace("physics-sn-q11-topic-ab144bb3aa87", "physics-motion-and-acceleration");
+            assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(motion)))
+                    .containsExactlyInAnyOrderElementsOf(cart);
+            leftDestination.addAll(formerCart);
+            leftDestination.addAll(List.of("5c44b9ba-9b05-4774-95d5-073230d3fc4f", "ae67bcf1-f3ee-50d6-9a12-25a159dff659",
+                    "e4b38061-1f28-43ad-8371-a3e7c0e81856"));
         }
         assertNewSelections(PHYSICS, capture, moved, added, leftDestination);
 

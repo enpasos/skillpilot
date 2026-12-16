@@ -220,12 +220,25 @@ UPPER_CART_HOSTS = {
     "hb": ("physics-hb-e-topic-39a31692360d", "physics-hb-e-supplements-d145ce4f"),
     "ni": ("physics-ni-e-topic-21d60c22e6a5", "physics-ni-e-supplements-d145ce4f"),
     "nw": ("physics-nw-e-topic-1115347b608c", "physics-nw-e-supplements-d145ce4f"),
+    "hh": ("physics-hh-studienstufe-supplements-d145ce4f", "physics-hh-studienstufe-supplements-d145ce4f"),
+    "mv": ("physics-mv-e10-topic-07f03e73c3c8", "physics-mv-e10-supplements-d145ce4f"),
+    "rp": ("physics-rp-e-supplements", "physics-rp-e-supplements-d145ce4f"),
+    "sh": ("physics-sh-e-topic-050e9dacf9ec", "physics-sh-e-supplements-d145ce4f"),
+    "sl": ("physics-sl-unit-e", "physics-sl-e-supplements-d145ce4f"),
+    "sn": ("physics-sn-unit-q11", "physics-sn-q11-supplements-d145ce4f"),
+    "th": ("physics-th-e10-topic-7dc2a3e41860", "physics-th-q11-12-supplements-d145ce4f"),
 }
 CROSS_STAGE_CART_FILES = {
     f"de-{state}-{course}.view.json": f"de-{state}-gym-physics-{course}"
     for state in ("bb", "hb", "ni", "nw") for course in ("gk", "lk")
 }
 UPPER_CART_FILES = CROSS_STAGE_CART_FILES | {
+    f"de-{state}-{course}.view.json": f"de-{state}-gym-physics-{course}"
+    for state in ("hh", "mv", "rp", "sh", "th") for course in ("gk", "lk")
+} | {
+    f"de-de-gym-{stage}physics-{course}.view.json": f"de-de-gym-{stage}physics-{course}"
+    for stage in ("", "sekii-") for course in ("gk", "lk")
+} | {
     f"de-{state}-sekii-{course}.view.json": f"de-{state}-gym-sekii-physics-{course}"
     for state in UPPER_CART_HOSTS for course in ("gk", "lk")
 }
@@ -1311,10 +1324,17 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 parent, = [n for n in current if group in n.get("children", [])]
                 children = parent["children"]
                 upper = filename in UPPER_CART_FILES
-                st_upper = upper and filename.startswith("de-st-")
+                tangent_exam = upper and filename.split("-")[1] in {"st", "de", "sl", "sn", "sh", "mv"}
                 if upper:
                     state = filename.split("-")[1]
-                    expected_parent, expected_deck = UPPER_CART_HOSTS[state]
+                    if state == "de":
+                        expected_parent = ("physics-acquisition-cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f"
+                                           if view["scope"]["stage"] == "SekII" else
+                                           "physics-canonical-board-topic-physics-canonical-additional-26c1e946-"
+                                           "e858-57ef-a19b-d6bb295c76f4-65ddd780-0323-45d1-8f94-5e31bf28da23")
+                        expected_deck = "physics-acquisition-9f2f5ab8-0ae4-5792-b831-82a05af5895c"
+                    else:
+                        expected_parent, expected_deck = UPPER_CART_HOSTS[state]
                     container, = [n for n in current if parent in n.get("children", [])]
                     self.assertEqual(container["id"], expected_parent)
                     self.assertEqual(parent["id"], "physics-motion-and-acceleration")
@@ -1325,9 +1345,9 @@ class PhysicsStageAuthoring(unittest.TestCase):
                         {"unit": unit, "after": previous} for previous, unit in zip(order, order[1:])]})
                     speed = children[-1]
                     next_entry, following = speed["children"]
-                    self.assertEqual(following["goalId"], MOTION_TASKS[tangent] if st_upper
+                    self.assertEqual(following["goalId"], MOTION_TASKS[tangent] if tangent_exam
                                      else "e4b38061-1f28-43ad-8371-a3e7c0e81856")
-                    if not st_upper:
+                    if not tangent_exam:
                         self.assertIs(next_entry["acquisitionPlacement"], True)
                 else:
                     next_entry = children[children.index(group) + 1]
@@ -1344,7 +1364,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     next_entry, = next_entry["children"]
                     self.assertIs(next_entry["acquisitionPlacement"], True)
                 self.assertEqual(next_entry.get("goalId"), tangent)
-                regular = st_upper or (split and view["scope"]["stage"] == "CrossStage")
+                regular = tangent_exam or (split and view["scope"]["stage"] == "CrossStage")
                 self.assertEqual(next_entry.get("projectionRole", "target"), "target" if regular else "prerequisiteOnly")
                 entry = "9f2f5ab8-0ae4-5792-b831-82a05af5895c"
                 owner, = [p for p in current if any(c.get("goalId") == entry for c in p.get("children", []))]
@@ -1364,7 +1384,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
         opening = authoring.graph.GOALS[intro]
         # The catalogue field is derived. Keep its explicit didactic scope in sync
         # with the actual courses, including the Hessian opening outside these views.
-        expected = {"DE-HE"} | {v["scope"]["jurisdiction"] for v in self.views.values() if v["viewId"] in offered}
+        expected = {"DE-HE"} | {v["scope"]["jurisdiction"] for v in self.views.values() if v["viewId"] in offered and "jurisdiction" in v["scope"]}
         self.assertEqual(set(opening["extendedData"]["applicabilityOverrides"]["jurisdiction"]), expected)
         self.assertEqual(opening["applicability"], opening["extendedData"]["applicabilityOverrides"])
         self.assertEqual(set(material["unit"]["viewIds"]), offered)

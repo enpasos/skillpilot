@@ -79,7 +79,8 @@ V15_MATRIX_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-matri
 V15_ST_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-st-20261214.review.json")
 V15_UPPER_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-upper-20261214.review.json")
 V15_MOTION_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-motion-20261215.review.json")
-V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-cart-axes-20261215.review.json")
+V15_AXES_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-cart-axes-20261215.review.json")
+V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-journey-timing-20261215.review.json")
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
 REVIEW_SCHEMA_VERSION = 1
@@ -2674,6 +2675,7 @@ def main() -> int:
         V15_BALANCE_LEDGER.resolve(),
         V15_MATRIX_LEDGER.resolve(), V15_ST_LEDGER.resolve(), V15_UPPER_LEDGER.resolve(),
         V15_MOTION_LEDGER.resolve(),
+        V15_AXES_LEDGER.resolve(),
     }:
         parser.error("The earlier 1.3 and 1.5 ledgers are immutable. Use the current language-edition candidate.")
     if args.generate and args.runtime_v13_candidate and args.ledger is None:
@@ -2777,7 +2779,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v15_candidate:
-                previous = read_json(V15_MOTION_LEDGER)
+                previous = read_json(V15_AXES_LEDGER)
             if previous is None and args.runtime_v13_candidate:
                 previous = read_json(V13_FEEDBACK_LEDGER)
             review = build_review(source, previous)
