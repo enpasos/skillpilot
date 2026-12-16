@@ -241,7 +241,12 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
                 "physics-motion-measurement", MEASUREMENT_OPENING);
         Walk laws = new Walk("ST 9", PHYSICS, "DE-ST", stage, course, file, "physics-motion-cart", CART_OPENING);
         assertThat(chain(measurement)).endsWith("physics-st-unit-j6", "physics-st-j6-topic-dc91c82d464d", measurement.node());
-        assertThat(chain(laws)).endsWith("physics-st-unit-j9", "physics-st-j9-topic-c3f9e8323c3a", laws.node());
+        if (lower) {
+            assertThat(chain(laws)).endsWith("physics-st-unit-j9", "physics-st-j9-topic-c3f9e8323c3a", laws.node());
+        } else {
+            assertThat(chain(laws)).endsWith("physics-st-unit-j9", "physics-st-j9-topic-c3f9e8323c3a",
+                    "physics-motion-and-acceleration", laws.node());
+        }
         prepareMotionWalk(measurement, autoPilot);
         finishMotionSection(measurement, autoPilot, false, true);
         assertThat(learnerService.getMastery(learnerId).get(MECHANICS_DECK)).isZero();

@@ -595,61 +595,85 @@
                     },
                     {
                       "kind": "structure",
-                      "id": "physics-motion-cart",
-                      "label": "Ort, Geschwindigkeit und Strecke",
+                      "id": "physics-motion-and-acceleration",
+                      "label": "Bewegungen messen und erklären",
                       "children": [
                         {
-                          "kind": "goalEntry",
-                          "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+                          "kind": "structure",
+                          "id": "physics-motion-cart",
+                          "label": "Ort, Geschwindigkeit und Strecke",
+                          "children": [
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
+                              "projectionRole": "target"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+                              "projectionRole": "target"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
+                              "projectionRole": "target"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "74cc92a7-129c-5ba0-a4cc-96d89b68b458"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
+                              "projectionRole": "target"
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "092df3f3-a556-547b-a9cc-3c50e9bbedc2"
+                            }
+                          ],
+                          "labelEn": "Position, velocity and distance"
                         },
                         {
-                          "kind": "goalEntry",
-                          "goalId": "ce431132-dfc4-42c2-aff6-bd72035190f8",
-                          "projectionRole": "target"
-                        },
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
-                          "projectionRole": "target"
-                        },
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
-                          "projectionRole": "target"
-                        },
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "74cc92a7-129c-5ba0-a4cc-96d89b68b458"
-                        },
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "1e459a1b-4159-5049-84eb-9928129c1610",
-                          "projectionRole": "target"
-                        },
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "092df3f3-a556-547b-a9cc-3c50e9bbedc2"
+                          "kind": "structure",
+                          "id": "physics-motion-speed",
+                          "label": "Von der Momentangeschwindigkeit zur Beschleunigung",
+                          "children": [
+                            {
+                              "kind": "structure",
+                              "id": "physics-required-preparation-physics-by-ph8-3",
+                              "label": "Notwendige Grundlagen",
+                              "children": [
+                                {
+                                  "kind": "goalEntry",
+                                  "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
+                                  "projectionRole": "prerequisiteOnly",
+                                  "acquisitionPlacement": true
+                                }
+                              ]
+                            },
+                            {
+                              "kind": "goalEntry",
+                              "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+                              "projectionRole": "target"
+                            }
+                          ],
+                          "labelEn": "From instantaneous velocity to acceleration"
                         }
                       ],
-                      "labelEn": "Position, velocity and distance"
-                    },
-                    {
-                      "kind": "structure",
-                      "id": "physics-required-preparation-physics-by-ph8-3",
-                      "label": "Notwendige Grundlagen",
-                      "children": [
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "bf8517a9-142b-5789-826a-767f3b277998",
-                          "projectionRole": "prerequisiteOnly",
-                          "acquisitionPlacement": true
-                        }
-                      ]
-                    },
-                    {
-                      "kind": "goalEntry",
-                      "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
-                      "projectionRole": "target"
+                      "labelEn": "Measuring and explaining motion",
+                      "childOrder": {
+                        "after": [
+                          {
+                            "unit": "physics-motion-speed",
+                            "after": "physics-motion-cart"
+                          }
+                        ]
+                      }
                     },
                     {
                       "kind": "goalEntry",
@@ -745,15 +769,7 @@
                       "kind": "goalEntry",
                       "goalId": "4af06e7e-c566-566d-bc99-53ada98fbf0e"
                     }
-                  ],
-                  "childOrder": {
-                    "after": [
-                      {
-                        "unit": "physics-required-preparation-physics-by-ph8-3",
-                        "after": "physics-motion-cart"
-                      }
-                    ]
-                  }
+                  ]
                 },
                 {
                   "kind": "structure",

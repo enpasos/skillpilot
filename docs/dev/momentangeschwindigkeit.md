@@ -1,6 +1,6 @@
 # Was zeigt der Tacho jetzt?
 
-**Weg A · S1.06 · Gymnasium · 15. Dezember 2026**
+**Weg A · S1.06 · Gymnasium · 16. Dezember 2026**
 
 Ein Wagen legt in drei Sekunden neun Meter nach vorn zurück. Kann der Tacho nach einer Sekunde 2 m/s gezeigt haben?
 
@@ -83,11 +83,35 @@ Alle beginnen mit derselben Messung, prüfen die Gleichförmigkeit und untersche
 | Mecklenburg-Vorpommern, Schleswig-Holstein und ohne Landeswahl bei beiden Einstiegen, Saarland und Sachsen beim Einstieg in die Oberstufe | Bei einer [neuen Fahrt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_tacho.md) die Anzeige aus der Tangente bestimmen und den Unterschied zum Mittelwert erklären. | 24 |
 | Hamburg, Rheinland-Pfalz und Thüringen bei beiden Einstiegen | Die [Aufgabe zur Umkehr](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_acceleration.md) verlangt Strecke und Ortsänderung. Die anschließende Tachoübung bereitet die Beschleunigung vor. Ob der Vergleich beim Bremsen gelingt, bleibt offen. | 18 |
 
-Die Fahrt ist jetzt bei der Bewegung zu finden. Wer direkt in die Oberstufe einsteigt, musste sie zuvor etwa in Sachsen unter Induktion suchen. Ohne Landeswahl beginnt die Fahrt jetzt auch im Gesamtkurs in der Einführungsphase vor der Kreisbewegung. Die ursprüngliche Abituraufgabe bleibt im Prüfungsteil. In den Gesamtkursen für Sachsen und das Saarland beginnt die Bewegung schon in Klasse 6 beziehungsweise 7. Diese früheren Einstiege brauchen einen eigenen Nachweis.
+Die Fahrt ist jetzt bei der Bewegung zu finden. Wer direkt in die Oberstufe einsteigt, musste sie zuvor etwa in Sachsen unter Induktion suchen. Ohne Landeswahl beginnt die Fahrt jetzt auch im Gesamtkurs in der Einführungsphase vor der Kreisbewegung. Die ursprüngliche Abituraufgabe bleibt im Prüfungsteil.
 
 Wer nur die Oberstufe wählt, braucht die Skalen schon für das erste Diagramm. In zwölf Mathematikansichten steht das Achsenlesen deshalb am selben Lernort wie im Gesamtkurs. Das verschiebt keine Prüfung in einen früheren Jahrgang. Für jede Kombination aus Mathematik und Physik prüfen wir, wann und wo das Vorwissen erreichbar ist.
 
-Die automatisierten Coach-Durchläufe starten mit dem Vorwissen aus den anderen Einheiten. Nach der Fahrt ist die Beschleunigung erreichbar. Ohne AutoPilot wählt die Person sie selbst. Mit AutoPilot kann der Coach ein anderes freies Ziel beginnen. Das belegt den Übergang im System. Die Erprobung mit einer erwachsenen Person steht aus.
+Die automatisierten Coach-Durchläufe für diese Oberstufenaufgaben starten mit dem Vorwissen aus den anderen Einheiten. Nach der Fahrt ist die Beschleunigung erreichbar. Ohne AutoPilot wählt die Person sie selbst. Mit AutoPilot kann der Coach ein anderes freies Ziel beginnen. Das belegt den Übergang im System. Die Erprobung mit einer erwachsenen Person steht aus.
+
+## Was an der Wagenfahrt gleich bleibt
+
+Ein Wagen legt in den ersten zwei Sekunden 2 m zurück und in den nächsten zwei Sekunden 6 m. Für die Abschnitte ergibt das 1 m/s und 3 m/s im Mittel. Die beiden Werte genügen, um gleichförmige Bewegung auszuschließen. Sie verraten weder die Tachoanzeige beim Übergang noch, ob der Wagen gleichmäßig beschleunigt hat.
+
+In Bayern begegnet diese Unterscheidung beim Wagen in Klasse 8, in Baden-Württemberg in 7/8 und in Berlin in der Qualifikationsphase. Das sind die Lernorte im Katalog. Die Vorbereitung führt zur Beschleunigung. Die vier Karten und drei Prüfungen zu Messung, Gleichförmigkeit und Umkehr bleiben dieselben wie in Hamburg. Eine eigene Prüfung zur Tangente gehört hier nicht dazu.
+
+Wählt jemand beide Fächer, muss der Funktionswert schon beim Einsetzen der Zeit in das Bewegungsgesetz erreichbar sein. In Bayern lag das mathematische Ziel im Gesamtkurs erst in Klasse 11, in Baden-Württemberg in der Qualifikationsphase. Es steht jetzt beim Funktionsbegriff in Klasse 8 beziehungsweise 7/8. Die Rolle des Ziels in jedem Kurs bleibt erhalten. Die [Merkliste](merkliste.md) hält fest, warum an dieser Stelle noch eine Einführung aus der Oberstufe erscheint.
+
+Die 18 zusätzlichen Angebote verteilen sich auf Berlin mit sechs, Bayern mit vier und Baden-Württemberg mit acht. In Baden-Württemberg wählen Lernende G8 oder G9 und gelangen inhaltlich zur gleichen Wagenfahrt. Die Chatproben beginnen mit Vorwissen aus anderen Einheiten.
+
+## Was der Tacho beim Umkehren verrät
+
+Bei der Umkehr zeigt der Tacho kurz null an. Darf man daraus schließen, dass auch die Beschleunigung null ist? Auf der [Rampe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_ramp.md) beschreiben Lernende, wie Geschwindigkeit und Beschleunigung zusammenhängen. Sie prüfen dabei eine falsche Vermutung zum Ort des Wagens.
+
+Im Sek-I-Ausschnitt für Rheinland-Pfalz und in den Oberstufenausschnitten für Bayern und Baden-Württemberg dient die Wagenfahrt als Vorbereitung. In diesen sieben Angeboten führt sie später zur Beurteilung einer Verkehrssituation oder zur Bewegung eines Teilchens im elektrischen Feld. Beim direkten Einstieg in die Oberstufe stehen die Skalen der Diagramme in Mathematik dort, wo sie auch der vollständige Kurs einführt. In Rheinland-Pfalz enthält die Physiksicht das nötige Vorwissen bei beiden Schulzeitmodellen. Die Übungen führen zu keiner zusätzlichen Pflichtprüfung. Die automatisierten Chatproben setzen das übrige Wissen für den zweiten Besuch voraus.
+
+## Was zwei Messpunkte verraten
+
+Auf zwei Fotos zeigt der Wagen dieselbe Position. Hat er sich zwischen den Fotos bewegt? Schon wer eine Skala lesen kann, findet mehrere mögliche Fahrten. Die [Übungen zum ersten Diagramm](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/first_diagram.md) führen zum eigenen Versuch in Klasse 6 in Sachsen und Sachsen-Anhalt oder in Klasse 7 im Saarland. Dort genügt ein grafischer Vergleich des Tempos.
+
+Die automatisierten Tests der Chatwerkzeuge beginnen hier mit leerem Lernkonto. Der Coach bietet die fehlenden Grundlagen an. Das Kind kann sie hinzunehmen und danach wieder allein die Fahrt auswählen.
+
+Beim [zweiten Besuch](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_two_visits.md) zählt die Messung weiter. Im Gesamtkurs trifft das Kind den Wagen in Sachsen und Sachsen-Anhalt in Klasse 9 wieder, im Saarland in der Einführungsphase. Die Steigung einer Ursprungsgeraden kennt es inzwischen. Nun soll es aus zwei Messpunkten ermitteln, wo der Wagen beim Start der Uhr war. Auf der Rückfahrt stellt sich eine weitere Frage. Wenn der Wagen wieder am Ausgangsort ankommt, ist die mittlere gerichtete Geschwindigkeit null. Wie schnell er bei seiner Rückkehr gerade fährt, lässt sich daraus noch nicht ablesen.
 
 ## Achsenlesen
 

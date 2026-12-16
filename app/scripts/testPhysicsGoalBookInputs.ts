@@ -2257,6 +2257,16 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
     materials: string[]; goalExercises?: string[]; sharedUnitExercises?: unknown; reviewedPlanningReleases: Record<string, string>
   }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
+  assert.equal(registry.goalExercises?.pop(), 'DE/Gymnasium/materials/physics/motion-acceleration.json')
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    '439c1ecbf54535aea97b2aad9646f1618ec9756041a88a48eb6905dc22eba420')
+  // Coordinates, slope, graph reading and interval change use the optional goal slots.
+  assert.deepEqual(registry.goalExercises?.splice(-2), [
+    'DE/Gymnasium/materials/mathematik/motion-coordinates.json',
+    'DE/Gymnasium/materials/physics/motion-reading.json',
+  ])
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    '773b5fc01b5a8fdd16218a66fcec74baafb66b04c64c043676acd005cbf41aec')
   // Explicit optional reuse changes no source unit or planning release.
   assert.deepEqual(registry.sharedUnitExercises, [{
     material: 'DE/Gymnasium/materials/physics/motion-cart.json',
@@ -5022,7 +5032,7 @@ for path in sorted(DIRECTORY.glob('*.view.json')):
         early.add(path.name)
     if previous != prior:
         motion.add(path.name)
-    if current != prior:
+    if current != prior or path.name == 'de-de-gym-seki-physics.view.json':
         changed[name] = prior.decode('utf-8')
 # Keep every predecessor pinned, including the national chapter now shown in E.
 excerpts = {f'de-{state}-sekii-{level}.view.json' for state in
@@ -5030,15 +5040,24 @@ excerpts = {f'de-{state}-sekii-{level}.view.json' for state in
 full = {f'de-{state}-{level}.view.json' for state in
         ('bb', 'hb', 'ni', 'nw', 'mv', 'sh', 'th', 'hh', 'rp') for level in ('gk', 'lk')}
 national = {f'de-de-gym-{stage}physics-{level}.view.json' for stage in ('', 'sekii-') for level in ('gk', 'lk')}
-assert upper == excerpts | full | national
-assert upper <= motion and upper.isdisjoint(st | early)
+# The lower-only view changes just the measurement placement, with no upper cart tasks.
+upper.remove('de-de-gym-seki-physics.view.json')
+second_visit = {f'de-{land}-{level}.view.json' for land in ('sn', 'sl', 'st') for level in ('gk', 'lk')}
+transfer = {f'de-{state}-{level}.view.json' for state in ('by', 'bw') for level in ('gk', 'lk', 'seki')}
+transfer |= {f'de-be-{stage}{level}.view.json' for stage in ('', 'sekii-') for level in ('gk', 'lk')}
+assert upper == excerpts | full | national | second_visit | transfer
+# BY retains its earlier preparation section inside the speed unit.
+shared_history = second_visit | {'de-by-seki.view.json'}
+assert upper <= motion and upper & (st | early) == shared_history
+assert upper & early & transfer == {'de-by-seki.view.json'}
+assert (upper - shared_history).isdisjoint(st | early)
 assert st == {'de-st-seki.view.json', 'de-st-gk.view.json', 'de-st-lk.view.json'}
 assert st <= motion and st.isdisjoint(early)
 assert len(early) == 8 and len(motion) == 72
 assert early - motion == {'de-rp-seki.view.json', 'de-sl-seki.view.json'}
 print(json.dumps(changed, ensure_ascii=False))
 `], { cwd: resolve(repoRoot, 'scripts'), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })) as Record<string, string>
-assert.equal(Object.keys(beforeMotion).length, 74)
+assert.equal(Object.keys(beforeMotion).length, 74 + 1)
 const rawAtSlit = (path: string) => beforeMotion[path] ?? readFileSync(resolve(repoRoot, path), 'utf8')
 // Single slit (#232). Undo placement changes before reading the exact C14, C2 and Bell bytes.
 const slitPlaces = readJson<HessenRelocationReceipt>(
@@ -5332,9 +5351,9 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
   expected.add(former)
   assert.deepEqual(replay.prerequisiteOnlyGoalIds, expected, row.viewId)
   const roles = { targetGoalIds: w1FrozenOnly(liveRoles.targetGoalIds), prerequisiteOnlyGoalIds: w1FrozenOnly(replay.prerequisiteOnlyGoalIds) }
-  // S1.06 offers the existing E-phase deck in Bavaria from year 8. Its old
-  // identity is in W1, but only the two combined-stage courses gain it here.
-  if (row.viewId === 'de-by-gym-physics-gk' || row.viewId === 'de-by-gym-physics-lk') {
+  // S1.06 now offers the mechanics deck in lower-stage BW and BY. The
+  // frozen W1 inventory includes only their four combined-stage courses.
+  if (['de-bw-gym-physics-gk', 'de-bw-gym-physics-lk', 'de-by-gym-physics-gk', 'de-by-gym-physics-lk'].includes(row.viewId)) {
     const deck = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
     assert(roles.targetGoalIds.delete(deck), `${row.viewId}: missing motion deck`)
     assert(!roles.prerequisiteOnlyGoalIds.has(deck))
@@ -5981,7 +6000,7 @@ function motionTargetsIn(path: string) {
 }
 assert.deepEqual(lowerAuthorities.map(path => [path.split('/').at(-1), motionTargetsIn(path)] as const)
   .filter(([, ids]) => ids.length > 0), [
-  ['de-bw-seki.view.json', [measurementTask, steadyTask, areaTask]],
+  ['de-bw-seki.view.json', [motionOpening, measurementTask, steadyTask, areaTask, mechanicsDeck]],
   ['de-by-seki.view.json', [motionOpening, measurementTask, steadyTask, areaTask, mechanicsDeck]],
   ['de-sl-seki.view.json', [measurementTask, mechanicsDeck]],
   ['de-sn-seki.view.json', [motionOpening, measurementTask, steadyTask, areaTask, mechanicsDeck]],
@@ -6002,21 +6021,21 @@ for (const id of stPromotions) {
 for (const id of [motionReview.additions[2].requires[0], 'e4b38061-1f28-43ad-8371-a3e7c0e81856']) {
   assert(stRoles.prerequisiteOnlyGoalIds.has(id) && !stRoles.targetGoalIds.has(id), id)
 }
-// The national cart opening reaches every jurisdiction except BW.
-// HE contributes separate G8 and G9 projections. Only BY, SN and ST
-// keep the opening as a target in the lower stage.
+// The cart opening reaches every jurisdiction. HE contributes separate G8 and G9
+// projections. BW, BY, SN and ST keep the opening in the lower stage.
 const openingLands = physicsApplicabilityReport.goals.find(row => row.goalId === motionOpening)!.compiledApplicability.jurisdiction
 assert(openingLands)
-assert.deepEqual([...openingLands].sort(), applicabilityCompilation.summary.supportedValues.filter(id => id !== 'DE-BW').sort())
+assert.deepEqual([...openingLands].sort(), applicabilityCompilation.summary.supportedValues.slice().sort())
 const openingContexts = openingLands.length + 1
-const openingImports = 3
+const openingImports = 4
 function withMotion(rule: BellMvRouteRule): BellMvRouteRule {
   const excluded = 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority'
   const imported = 'nationalStageTargetGoalOccurrencesMaterializedFromFullExposure'
   const preparations = 'nationalPrerequisiteOnlyGoalOccurrencesImportedByJurisdictionStageAuthority'
   // SL adds three targets and SN five. ST adds two promotions, both tasks
   // and the deck. Count the newly exposed national opening separately.
-  const early = 3 + 5 + stPromotions.length + 2 + 1
+  // BW now also offers the four motion cards from the mechanics deck.
+  const early = 3 + 5 + stPromotions.length + 2 + 1 + 1
   const projected = EARLY_MOTION_OCCURRENCES
   return { ...rule, metrics: { ...rule.metrics,
     [excluded]: rule.metrics[excluded] + 2 * (17 * 3 - 6 - 1 - early + openingContexts - openingImports),

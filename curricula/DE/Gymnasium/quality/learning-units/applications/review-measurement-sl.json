@@ -1,0 +1,78 @@
+{
+  "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+  "id": "S1.06",
+  "projectionKeys": [
+    "de-sl-gym-seki-physics:absent+basis+maximum"
+  ],
+  "inputRevision": "sha256:cfb829d4676bf9e48809bcc4ee305b4ec0a42780e4a11170fb9c3daad34153f1",
+  "author": "Codex · Lernweg Saarland",
+  "findings": [
+    {
+      "criterion": "promise",
+      "reviewer": "Unabhängige KI-Fachprüfung Bewegung",
+      "outcome": "passed",
+      "blockers": [],
+      "finding": "In Klasse 7 messen Lernende selbst, übertragen die Messwerte in ein Diagramm und begründen, welchen Tempovergleich die Genauigkeit zulässt. Ein grafischer Vergleich genügt.",
+      "revision": "sha256:9fd03eeda9751f3e20ae1ec8ee45e4b21c948dffbc035d1d7d3995bf832b9d70"
+    },
+    {
+      "criterion": "path",
+      "reviewer": "Unabhängige KI-Prüfung der Lernorte und Kursrollen",
+      "outcome": "passed",
+      "blockers": [],
+      "finding": "Die beiden Achsenübungen und das Lesen eines Diagramms liegen vor der eigenen Messung. Die einzige Karte greift diese Deutung auf. Die spätere Berechnung von Flächen gehört zum Weg in der Oberstufe.",
+      "revision": "sha256:9d1edc8a341583f14d11c1d5732f3f83fdee9e9e9f0bbb289946799d12f01128"
+    },
+    {
+      "criterion": "assessment",
+      "reviewer": "Unabhängige KI-Fachprüfung Bewegung",
+      "outcome": "passed",
+      "blockers": [],
+      "finding": "Ohne eigene Messwerte, ohne Ortsdiagramm oder ohne Vergleich mit Blick auf die Ablesegenauigkeit bleiben jeweils höchstens 8 von 12 Punkten, nötig sind 10. Eine umgekehrte Bezugsrichtung ist bei passendem Diagramm gleichwertig.",
+      "scoringProbes": [
+        {
+          "taskId": "cd182a3c-be23-5f5a-87f6-0898ea16cb74",
+          "omissions": [
+            {
+              "performanceId": "own-measurement",
+              "pointsOtherwiseFull": 8
+            },
+            {
+              "performanceId": "position-graph",
+              "pointsOtherwiseFull": 8
+            },
+            {
+              "performanceId": "slope-and-precision",
+              "pointsOtherwiseFull": 8
+            }
+          ],
+          "validAlternative": 12,
+          "minorSlip": 11.5
+        }
+      ],
+      "revision": "sha256:067e91c5b62866768b2e9fa13ff200397910fb7bbe4568adf250a0ad8eece21c"
+    },
+    {
+      "criterion": "chat",
+      "reviewer": "Unabhängige KI-Prüfung der Coach-Schnittstelle",
+      "outcome": "passed",
+      "blockers": [],
+      "finding": "Das leere Konto erhält im Chat die fehlenden Grundlagen. Die Claude-Werkzeuge erlauben die Rückkehr zur Messung, einen Neustart der Sitzung mit derselben Prüfung, die Korrektur des Fehlversuchs, die Diagrammkarte und ein weiteres Ziel in Klasse 7. Ergebnisse sind simuliert, die Erprobung mit einer Person bleibt offen.",
+      "chatRuns": [
+        {
+          "autoPilot": false,
+          "automated": true,
+          "chatOnly": true,
+          "trace": "curricula/DE/Gymnasium/quality/learning-units/applications/chat-measurement-sl.json"
+        },
+        {
+          "autoPilot": true,
+          "automated": true,
+          "chatOnly": true,
+          "trace": "curricula/DE/Gymnasium/quality/learning-units/applications/chat-measurement-sl.json"
+        }
+      ],
+      "revision": "sha256:4d28b9675d9eccdbc15637ff74a9f5d242bad486d9de3e7dce0cd1cf6219984e"
+    }
+  ]
+}

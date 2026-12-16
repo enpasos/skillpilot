@@ -411,6 +411,23 @@ class UnitLearningMaterialServiceTest {
             }
         }
         assertThat(selected).isEmpty();
+        var firstDiagram = new java.util.LinkedHashSet<String>();
+        for (String file : List.of("mathematik/motion-coordinates", "physics/motion-reading")) {
+            var source = mapper.readTree(curricula.resolve("DE/Gymnasium/materials/" + file + ".json").toFile());
+            String subject = source.required("landscapeId").asText();
+            for (JsonNode exercise : source.required("exercises")) {
+                String goal = exercise.required("goalId").asText();
+                assertThat(firstDiagram.add(goal)).isTrue();
+                for (String language : List.of("de", "en")) {
+                    var value = service.goalExercise(subject, goal, language).orElseThrow();
+                    assertCoachExercise(mapper, exercise.required(language), value);
+                    assertThat(service.goalExercise("other", goal, language)).isEmpty();
+                }
+            }
+        }
+        assertThat(firstDiagram).containsExactlyInAnyOrder("80c232f1-8f72-5829-9dbe-5a610ccab3be",
+                "25593605-5e13-55cc-9a05-8f3d737e15e9", "ae67bcf1-f3ee-50d6-9a12-25a159dff659",
+                "13b338eb-f761-5817-9058-11043b9cb253", "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186");
         var actualSource = mapper.readTree(curricula.resolve("DE/Gymnasium/materials/physics/he-e1-motion-practice.json").toFile());
         for (String view : new String[] {"de-he-gym-physics-gk-g8", "de-he-gym-physics-gk-g9"}) {
             var material = service.find(PHYSICS, view, MOTION).orElseThrow();
