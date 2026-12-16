@@ -2282,7 +2282,7 @@ public class LearnerControllerIntegrationTest {
         fixture.set(field, objectMapper.valueToTree(currentIds));
     }
 
-    // 13 December 2026. Every prerequisite of these additions was already in the learning set.
+    // Every prerequisite of these additions was already in the learning set.
     // The exact same identities therefore extend both the reviewed seeds and their closure.
     private static Set<String> reviewedMotionAndCisternAdditions(String landscapeId, String jurisdiction, String stage) {
         if (CANONICAL_MATH_ID.equals(landscapeId) && "CrossStage".equals(stage)
@@ -2292,13 +2292,14 @@ public class LearnerControllerIntegrationTest {
         if (!CANONICAL_PHYSICS_ID.equals(landscapeId) || !"SekI".equals(stage)) return Set.of();
         String areaTask = "092df3f3-a556-547b-a9cc-3c50e9bbedc2";
         String uniformMotionTask = "74cc92a7-129c-5ba0-a4cc-96d89b68b458";
+        String cartOpening = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
+        String mechanicsDeck = "9f2f5ab8-0ae4-5792-b831-82a05af5895c";
         return switch (jurisdiction) {
             case "DE-SN", "DE-ST" -> Set.of(areaTask);
-            case "DE-BW" -> Set.of(areaTask, uniformMotionTask);
-            case "DE-BY" -> Set.of(areaTask, uniformMotionTask,
-                    "d848a3f7-b4a8-51f4-8488-709ed645a82e", // rolling cart opening
-                    "cd182a3c-be23-5f5a-87f6-0898ea16cb74", // position measurement
-                    "9f2f5ab8-0ae4-5792-b831-82a05af5895c"); // course-filtered mechanics deck
+            // BW already includes the position measurement in the retained fixture.
+            case "DE-BW" -> Set.of(areaTask, uniformMotionTask, cartOpening, mechanicsDeck);
+            case "DE-BY" -> Set.of(areaTask, uniformMotionTask, cartOpening, mechanicsDeck,
+                    "cd182a3c-be23-5f5a-87f6-0898ea16cb74"); // position measurement
             default -> Set.of();
         };
     }
@@ -2591,7 +2592,7 @@ public class LearnerControllerIntegrationTest {
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "65", "65" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "63", "63" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "67", "67" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "166", "166" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "168", "168" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "168", "168" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HB", "128", "128" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HE", "132", "132" },
