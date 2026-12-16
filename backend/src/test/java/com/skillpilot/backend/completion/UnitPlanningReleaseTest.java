@@ -85,21 +85,63 @@ class UnitPlanningReleaseTest {
         assertThat(release.calculateFingerprint(unit.required("landscapeId").asText(),
                 unit.required("compositionNodeId").asText(), contract, rule))
                 .isEqualTo("sha256:efb05e6c680bd40abe5a947fcce45e638f41c35909762c7f429b0016b75bb94d");
+        var catalog = mapper.readTree(curricula.resolve("DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json").toFile());
+        var id = rule.goalIds().getFirst();
+        var witnessId = rule.requiredPartIds().getFirst();
+        var lawsId = "262f807a-30d0-503e-986f-856cbd048e8e";
         Map<String, LearningGoal> goals = new LinkedHashMap<>();
-        for (var source : mapper.readTree(curricula.resolve("DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json").toFile()).required("goals")) {
-            if (rule.goalIds().contains(source.required("id").asText())) {
+        for (var source : catalog.required("goals")) {
+            if (List.of(id, witnessId, lawsId).contains(source.required("id").asText())) {
                 var goal = mapper.treeToValue(source, LearningGoal.class);
                 goals.put(goal.getId(), goal);
-                assertThat(UnitPlanningRelease.definitionFingerprint(goal)).as(goal.getId())
-                        .isEqualTo(release.goalDefinitions().get(goal.getId()).definition());
             }
         }
-        assertThat(release.valid(unit.required("landscapeId").asText(), unit.required("compositionNodeId").asText(),
-                contract, rule, "de-he-gym-sekii-physics-gk", goals)).isTrue();
-        assertThat(release.valid(unit.required("landscapeId").asText(), unit.required("compositionNodeId").asText(),
-                contract, rule, "de-by-gym-physics-gk-g9", goals)).isFalse();
-        goals.values().iterator().next().setDescription("Ein zusätzlicher fachlicher Anspruch");
-        assertThat(release.valid(unit.required("landscapeId").asText(), unit.required("compositionNodeId").asText(),
-                contract, rule, "de-he-gym-sekii-physics-gk", goals)).isFalse();
+        var current = goals.get(id);
+        var original = mapper.convertValue(current, LearningGoal.class);
+        try (var stream = getClass().getResourceAsStream("/planning-reviews/he-e1-prerequisites-20261216.json")) {
+            var fields = mapper.readTree(stream).required("previousFields");
+            mapper.readerForUpdating(original).readValue(fields);
+        }
+        assertThat(UnitPlanningRelease.definitionFingerprint(original))
+                .isEqualTo(release.goalDefinitions().get(id).definition());
+        assertThat(UnitPlanningRelease.definitionFingerprint(current)).isEqualTo("sha256:1435461f449077e2affbd70ad76655da061f63778a2505f8d7759aaa20bcb6f1");
+
+        java.util.function.Predicate<String> valid = view -> release.valid(unit.required("landscapeId").asText(),
+                unit.required("compositionNodeId").asText(), contract, rule, view, goals);
+        var hesse = "de-he-gym-sekii-physics-gk";
+        assertThat(release.viewIds()).hasSize(6).allMatch(valid);
+        assertThat(valid.test(hesse)).isTrue();
+        assertThat(valid.test("de-by-gym-physics-gk-g9")).isFalse();
+        assertThat(valid.test("de-he-gym-physics-gk")).isFalse();
+        assertThat(valid.test("merged:" + hesse + "+de-by-gym-physics-gk-g9")).isFalse();
+
+        var laws = goals.get(lawsId);
+        var required = laws.getRequires();
+        laws.setRequires(required.stream().filter(other -> !other.equals(id)).toList());
+        assertThat(valid.test(hesse)).isFalse();
+        laws.setRequires(required);
+        var witness = goals.get(witnessId);
+        witness.setRequires(List.of(id));
+        assertThat(valid.test(hesse)).isFalse();
+        witness.setRequires(List.of(lawsId));
+        witness.getExamData().setCoveredGoalIds(List.of(id, lawsId));
+        assertThat(valid.test(hesse)).isFalse();
+        witness.getExamData().setCoveredGoalIds(List.of(id));
+        assertThat(valid.test(hesse)).isTrue();
+        var prerequisites = current.getRequires();
+        current.setRequires(prerequisites.subList(1, prerequisites.size()));
+        assertThat(valid.test(hesse)).isFalse();
+        current.setRequires(original.getRequires());
+        assertThat(valid.test(hesse)).isFalse();
+        current.setRequires(prerequisites);
+        var english = current.getDescriptionEn();
+        current.setDescriptionEn(original.getDescriptionEn());
+        assertThat(valid.test(hesse)).isFalse();
+        current.setDescriptionEn("An additional claim");
+        assertThat(valid.test(hesse)).isFalse();
+        current.setDescriptionEn(english);
+        assertThat(valid.test(hesse)).isTrue();
+        current.setDescription("Ein zusätzlicher fachlicher Anspruch");
+        assertThat(valid.test(hesse)).isFalse();
     }
 }

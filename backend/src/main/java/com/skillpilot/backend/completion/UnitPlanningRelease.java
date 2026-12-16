@@ -1,9 +1,12 @@
 package com.skillpilot.backend.completion;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.landscape.ProgramUnit;
 import com.skillpilot.backend.landscape.SkillLandscape;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -95,7 +98,11 @@ public record UnitPlanningRelease(int schemaVersion, String revision, String own
                         || !digest(value.definition()) || !digest(value.profileFingerprint()))
                 || !digest(fingerprint)) return false;
         for (String id : rule.goalIds()) {
-            if (!goalDefinitions.get(id).definition().equals(definitionFingerprint(goals.get(id)))) return false;
+            var goal = goals.get(id);
+            var reviewed = goalDefinitions.get(id);
+            String actual = definitionFingerprint(goal);
+            if (!reviewed.definition().equals(actual)
+                    && !DefinitionReview.matches(fingerprint, goal, reviewed, actual, goals)) return false;
         }
         return fingerprint.equals(calculateFingerprint(landscapeId, compositionNodeId, contract, rule));
     }
@@ -118,10 +125,54 @@ public record UnitPlanningRelease(int schemaVersion, String revision, String own
         return hash(payload);
     }
 
+    /**
+     * An independent review binds the original D receipt to one exact clarification
+     * with unchanged evidence requirements. Reconstruct the previous definition
+     * from the three reviewed fields on a copy. Any further edit needs a new review.
+     */
+    private static final class DefinitionReview {
+        private static final JsonNode REVIEW = load();
+
+        private static JsonNode load() {
+            try (var stream = UnitPlanningRelease.class.getResourceAsStream("/planning-reviews/he-e1-prerequisites-20261216.json")) {
+                if (stream == null) return null;
+                JsonNode review = MAPPER.readTree(stream);
+                return "sha256:cfdaefa93558c289622c73a8085f581d6693f08ad6d52ad4120e1b5438255225".equals(hash(review)) ? review : null;
+            } catch (IOException | IllegalArgumentException invalid) {
+                return null;
+            }
+        }
+
+        static boolean matches(String release, LearningGoal goal, GoalDefinition reviewed, String actual,
+                Map<String, LearningGoal> goals) {
+            if (REVIEW == null || goal == null || !release.equals(REVIEW.path("releaseFingerprint").asText())
+                    || !REVIEW.path("goalId").asText().equals(goal.getId())
+                    || !reviewed.profileFingerprint().equals(REVIEW.path("creditedProfile").asText())
+                    || !reviewed.definition().equals(REVIEW.path("previousDefinition").asText())
+                    || !actual.equals(REVIEW.path("currentDefinition").asText())) return false;
+            String witnessId = REVIEW.path("witnessId").asText();
+            String lawsId = REVIEW.path("lawsId").asText();
+            var witness = goals.get(witnessId);
+            var laws = goals.get(lawsId);
+            if (witness == null || !witnessId.equals(witness.getId()) || laws == null || !lawsId.equals(laws.getId())
+                    || !List.of(lawsId).equals(witness.getRequires()) || witness.getExamData() == null
+                    || !List.of(goal.getId()).equals(witness.getExamData().getCoveredGoalIds())
+                    || laws.getRequires() == null || !laws.getRequires().contains(goal.getId())) return false;
+            ObjectNode previous = MAPPER.valueToTree(goal);
+            for (String field : List.of("description", "descriptionEn", "requires")) {
+                previous.set(field, REVIEW.required("previousFields").required(field));
+            }
+            return reviewed.definition().equals(hashDefinition(previous));
+        }
+    }
+
     /** Same semantic-normal-form-v1 field contract as the authoring gate. */
     public static String definitionFingerprint(LearningGoal goal) {
         if (goal == null) return "";
-        var source = MAPPER.valueToTree(goal);
+        return hashDefinition(MAPPER.valueToTree(goal));
+    }
+
+    private static String hashDefinition(JsonNode source) {
         List<Map<String, Object>> fields = new ArrayList<>();
         for (String key : DEFINITION_FIELDS) {
             if (!source.has(key)) fields.add(Map.of("path", "/" + key, "state", "missing"));

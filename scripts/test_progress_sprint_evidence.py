@@ -6,12 +6,58 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from progress_sprint_evidence import (CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, SUBJECTS, TANGENT, UNITS,
+from progress_sprint_evidence import (ACCELERATION, MOTION_CHAT, acceleration_checks,
+                                      CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, SUBJECTS, TANGENT, UNITS,
                                       application_cases, exam_digest, first_measurement_checks, motion_checks,
                                       review_digest, route_checks, shared_motion_checks)
 
 
 class SprintEvidenceTest(TestCase):
+    def test_acceleration_checks_need_current_scope_review_and_chat(self):
+        root = Path(__file__).resolve().parents[1]
+        changed = {}
+
+        def read(path):
+            if path in changed:
+                return changed[path]
+            return (root / path).read_bytes()
+
+        def run():
+            return {key: [ok for _, ok, _ in cases] for _, key, _, cases in
+                    acceleration_checks(read, lambda path: json.loads(read(path)))}
+
+        film, handover = "motion_change", "motion_handover"
+        complete = {film: [True] * 3, handover: [True] * 3}
+        absent = {film: [False] * 3, handover: [False] * 3}
+        with patch.dict(changed, {REVIEWS: b"{}"}):
+            self.assertEqual(run(), absent)
+        self.assertEqual(run(), complete)
+        for file in ("de-de-gym-physics-gk", "de-bw-sekii-lk", "de-he-seki-g9"):
+            path = f"{GYM}/composition-views/physik/{file}.view.json"
+            with self.subTest(view=file), patch.dict(changed, {path: read(path) + b"\n"}):
+                self.assertEqual(run(), {film: [True, False, False], handover: [True, False, False]})
+        for key, name, exercise, deck in ((film, "Film", "windows", "motion_mean_acceleration"),
+                                           (handover, "Handover", "laws", "mechanics_ephase")):
+            registry = "curricula/unit-learning-materials.json"
+            data = json.loads(read(registry))
+            data["goalExercises"].remove(f"DE/Gymnasium/materials/physics/motion-{exercise}.json")
+            with patch.dict(changed, {registry: json.dumps(data).encode()}):
+                self.assertEqual(run(), {**complete, key: [False] * 3})
+            note = f"{ACCELERATION}/{name.lower()}-review.md"
+            with patch.dict(changed, {note: read(note) + b"?"}):
+                self.assertEqual(run(), {**complete, key: [False] * 3})
+            for file in (MOTION_CHAT + "Motion" + name + "IntegrationTest.java",
+                         f"app/public/data/de_gymnasium_physics_flashcards_{deck}.en.json"):
+                with self.subTest(path=file), patch.dict(changed, {file: None}):
+                    self.assertEqual(run(), {**complete, key: [True, True, False]})
+        path = CATALOG + "PHYSIK.de.json"
+        data = json.loads(read(path))
+        task, = [g for g in data["goals"] if g["id"].startswith("627f0953")]
+        task["examData"]["scoring"]["passingPoints"] = 16
+        with patch.dict(changed, {path: json.dumps(data).encode()}):
+            self.assertEqual(run(), {**complete, handover: [False] * 3})
+        self.assertEqual(run(), complete)
+
     def test_first_measurement_needs_each_lesson_and_both_visits_on_one_account(self):
         root = Path(__file__).resolve().parents[1]
         changed = {}

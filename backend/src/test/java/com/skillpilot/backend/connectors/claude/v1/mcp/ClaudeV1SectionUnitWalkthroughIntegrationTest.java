@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.skillpilot.backend.completion.PersonalCurriculumLearningScope;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
@@ -263,8 +264,13 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
         assertTangentExercise(continued);
         String description = continued.at("/activeGoal/description").asText();
         if (lower) {
+            String acceleration = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
+            PersonalCurriculumLearningScope scope = invoke(projection(), "learningScope");
+            assertThat(scope.seedAtomicGoalIds()).contains(acceleration, "262f807a-30d0-503e-986f-856cbd048e8e")
+                    .doesNotContain(TANGENT, TANGENT_EXAM);
+            assertThat(scope.requiredByPaths().get(TANGENT)).containsExactly(acceleration, TANGENT);
             assertThat(description).containsOnlyOnce("Diese Vorbereitung hilft dir")
-                    .contains("Bewegungen mit Zeit-Ort- und Zeit-Geschwindigkeits-Gesetzen beschreiben");
+                    .contains("Gleichmäßig beschleunigte Bewegung und Beschleunigung");
             motionTrace.add(Map.of("step", "continue", "preparation", activeId(continued)));
             motionTrace.add(Map.of("step", "learning", "goal", activeId(continued)));
             complete(continued);

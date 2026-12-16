@@ -126,10 +126,18 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
   course: SkillLandscape, recordedCatalogs: readonly string[]): boolean {
   if (name !== 'service/srs/SrsCardScope.java' || course.landscapeId !== '3bdc6a37-9468-50ab-aee4-0a6180db477b'
     || recorded !== 'sha256:c5057da09613c790e981ff1ff8932d0ec9fb446b7d285ec4d2f12d743f32c44c'
-    || sha(source) !== 'sha256:bb7f58297ccef6ffe9d76305c57c78eb869ef624c1cec06b4f382035ae475368') return false
+    || sha(source) !== 'sha256:4712ac4b0a6c39b99898b38aee4e86a2e9414f3858e08f0db0f96f3d827b5602') return false
+  // The new cards affect only the reviewed mechanics deck. Recover its exact previous scope first.
+  const beforeStopping = source.toString('utf8')
+    .replace(',\n                            "physics_e1_drop_log", "physics_e_cov_012"', '')
+    .replace('        boolean stopping = views.contains("de-bw-gym-seki-physics")\n                || views.contains("de-bw-gym-physics-gk") || views.contains("de-bw-gym-physics-lk")\n                || views.contains("merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk")\n                || views.contains("merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk");\n', '')
+    .replace(' || stopping', ' || views.contains("de-bw-gym-seki-physics")\n                        || views.contains("de-bw-gym-physics-gk") || views.contains("de-bw-gym-physics-lk")\n                        || views.contains("merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk")\n                        || views.contains("merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk")')
+    .replace('            String traffic = "4a2bf015-052b-4af0-aed7-324259fa1a8a";\n            boolean includeTraffic = stopping && motion.contains(traffic);\n', '')
+    .replace('            if (includeTraffic) motion.add(traffic);\n', '')
+  if (sha(Buffer.from(beforeStopping)) !== 'sha256:bb7f58297ccef6ffe9d76305c57c78eb869ef624c1cec06b4f382035ae475368') return false
   // The added BW views use the same school-only branch. Reconstruct the exact
   // reviewed implementation before comparing its unchanged algebra domain.
-  const beforeBW = source.toString('utf8').replace(
+  const beforeBW = beforeStopping.replace(
     ' || views.contains("de-bw-gym-seki-physics")\n'
       + '                        || views.contains("de-bw-gym-physics-gk") || views.contains("de-bw-gym-physics-lk")\n'
       + '                        || views.contains("merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk")\n'
@@ -248,6 +256,12 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
     CatalogUnitsByRule: '844725a5f7ac864279671c38894f55774afd64be45d3e6a5b2f8e0f773d65b7f',
     CatalogLearningUnits: '14dd29fbece8701c7ead3a577baec45ae8120ffdffacc0ff6e27ec45e562e155',
   })) if (backendSource(courseDir, 'service/' + file + '.java') !== 'sha256:' + hash) return false
+  // The recorded learners have no plan and this catalog contributes no placement order.
+  // Guard both the sole caller of the new fallback and the code building that order.
+  if (backendSource(courseDir, 'service/LearnerLearningPlanService.java') !==
+      'sha256:a4e85f0bb94a4b3292e7e425f95840a91e81ae1222b0823affe407bd81b8c7f3') return false
+  if (backendSource(courseDir, 'service/PreparationPlacement.java') !==
+      'sha256:43c63051d76fcf627566d1a991b466478b1576079b6863d7824507e1932ab5b0') return false
   // Follow CompositionViewService.loadRepositoryViewIndex, including nested files and ID normalization.
   const noView = (directory: string): boolean => readdirSync(directory, { withFileTypes: true }).every(entry => {
     const file = join(directory, entry.name)
@@ -255,6 +269,19 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
     return !entry.name.endsWith('.view.json') || json(file).landscapeId.trim().toUpperCase() !== course.landscapeId.toUpperCase()
   })
   return noView(resolve(courseDir, '../../../..', 'curricula/DE/Gymnasium/composition-views'))
+}
+
+// The added method ranks a blocked plan's existing choices. The two recorded
+// walks have no plan. The new explanation requires adjacent entries in a
+// composition view, which standaloneAlgebra rules out for this course.
+// Reconstruct the exact pre-change bytes before applying the older checks.
+function beforePlanRanking(source: Buffer): Buffer | undefined {
+  if (sha(source) !== 'sha256:cc72097f8938232f483c820b2f00fc7639a27a8ff56e1910984ddd021bd1a66a') return undefined
+  return Buffer.from(source.toString('utf8')
+    .replace(/ {4}\/\*\* Rank an already filtered subject frontier\.[\s\S]*?\n {4}\}\n\n/u, '')
+    .replace(/ {8}\/\/ Equal-length witnesses are sorted by ID\.[\s\S]*?\n {8}\}\n/u, '')
+    .replace('Authored order for ranking eligible choices and describing the immediate use of a preparation.',
+      'Authored order including explicit preparations, for ranking eligible choices only.'))
 }
 
 /** A focus in a composition view can now include its missing preparation.
@@ -316,7 +343,8 @@ function backendForCourse(courseDir: string, course: SkillLandscape) {
     if (sha(source) === recorded) return true
     if (resolve(courseDir) !== resolve(repository, 'curricula/US/MIT_OCW/18.06-aligned')) return false
     if (name !== learnerSource) return unchangedAlgebraCardBranch(name, recorded, source, course, recordedCatalogs)
-    const preparation = beforeViewPreparation(source)
+    const ranked = beforePlanRanking(source)
+    const preparation = ranked && beforeViewPreparation(ranked)
     const previous = preparation && beforeViewCardGate(preparation)
     return previous !== undefined && unchangedAlgebraPractice(courseDir, recorded, previous, course, recordedCatalogs, revision)
       && (standalone ??= standaloneAlgebra(courseDir, course))

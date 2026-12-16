@@ -17,13 +17,14 @@ const measurePosition = 'ce431132-dfc4-42c2-aff6-bd72035190f8'
 const motionGoals = [
   measurePosition, '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd', '1e459a1b-4159-5049-84eb-9928129c1610',
 ]
+const stoppingGoals = [...motionGoals, '4a2bf015-052b-4af0-aed7-324259fa1a8a']
 export const UNIT_MAP_DECK_ORIGINS = [
   { deckId: mechanicsDeck, viewId: 'de-sl-gym-seki-physics', goalIds: [measurePosition] },
   { deckId: mechanicsDeck, viewId: 'de-sn-gym-seki-physics', goalIds: motionGoals },
   { deckId: mechanicsDeck, viewId: 'de-st-gym-seki-physics', goalIds: motionGoals },
-  { deckId: mechanicsDeck, viewId: 'de-bw-gym-seki-physics', goalIds: motionGoals },
-  { deckId: mechanicsDeck, viewId: 'de-bw-gym-physics-gk', goalIds: motionGoals },
-  { deckId: mechanicsDeck, viewId: 'de-bw-gym-physics-lk', goalIds: motionGoals },
-  { deckId: mechanicsDeck, viewId: 'merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk', goalIds: motionGoals },
-  { deckId: mechanicsDeck, viewId: 'merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk', goalIds: motionGoals },
+  { deckId: mechanicsDeck, viewId: 'de-bw-gym-seki-physics', goalIds: stoppingGoals },
+  { deckId: mechanicsDeck, viewId: 'de-bw-gym-physics-gk', goalIds: stoppingGoals },
+  { deckId: mechanicsDeck, viewId: 'de-bw-gym-physics-lk', goalIds: stoppingGoals },
+  { deckId: mechanicsDeck, viewId: 'merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk', goalIds: stoppingGoals },
+  { deckId: mechanicsDeck, viewId: 'merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk', goalIds: stoppingGoals },
 ]

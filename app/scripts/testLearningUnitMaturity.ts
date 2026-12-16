@@ -349,7 +349,8 @@ try {
   const materialSource = join(dirname(sourcePath), 'UnitLearningMaterialService.java')
   mkdirSync(join(probe, dirname(sourcePath)), { recursive: true })
   symlinkSync(join(scratch, 'curricula'), join(probe, 'curricula'))
-  const projectionSources = ['CompositionViewService', 'DeclaredCourseUnits', 'CatalogUnitsByRule', 'CatalogLearningUnits']
+  const projectionSources = ['CompositionViewService', 'DeclaredCourseUnits', 'CatalogUnitsByRule', 'CatalogLearningUnits',
+    'LearnerLearningPlanService', 'PreparationPlacement']
     .map(name => join(dirname(sourcePath), name + '.java'))
   const serviceFiles = [sourcePath, materialSource, ...projectionSources]
   for (const path of serviceFiles) copyFileSync(join(root, path), join(probe, path))

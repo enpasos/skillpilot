@@ -32,6 +32,8 @@ const PHYSICS_DECK_FILES = [
   'de_gymnasium_physics_flashcards_mechanics_ephase.en.json',
   'de_gymnasium_physics_flashcards_motion_prediction.de.json',
   'de_gymnasium_physics_flashcards_motion_prediction.en.json',
+  'de_gymnasium_physics_flashcards_motion_mean_acceleration.de.json',
+  'de_gymnasium_physics_flashcards_motion_mean_acceleration.en.json',
   'de_gymnasium_physics_flashcards_motion_limits.de.json',
   'de_gymnasium_physics_flashcards_motion_limits.en.json',
   'de_gymnasium_physics_flashcards_fields_q1.de.json',

@@ -526,6 +526,9 @@ type MotionReview = Pick<ReviewRow, 'landscapeId' | 'id' | 'projectionKeys' | 'i
 // Follow the prerequisite closure in both subjects. Physics-only learners use the
 // preparations in the physics view. A regular mathematics target can take precedence
 // when both subjects are selected. Keep the order and location of just these goals.
+const modelTools = ['87c55be5', 'f08d06dc', 'a6469c01']
+const modelSteps = ['19872eeb', 'bf8517a9', 'e4b38061', '262f807a']
+
 function motionMathPlaces(view: CompositionView, goals: Set<string>, later: string[] = []) {
   const places: object[] = []
   function visit(nodes: CompositionViewNode[], ancestry: string[], after: object[],
@@ -562,8 +565,11 @@ function lowerReviews(root: string, inputs: VerificationInputReader, unit: UnitI
   const { findings, landscapeId, id, projectionKeys, inputRevision, author } = JSON.parse(report) as MotionReview
   if (id !== 'S1.06' || !isDeepStrictEqual(projectionKeys, [key]) || findings.length !== 4) return []
   const goals = new Set(profile.goals.filter(g => g.landscapeId !== landscapeId).map(g => g.id))
-  // The earlier review also follows the later use of functions for acceleration.
+  // Preserve the separate functions check. The model uses areas and the mean change
+  // in velocity, then the laws require reading and evaluating terms.
   const view: CompositionView = JSON.parse(math)
+  const laterMath = land === 'sl' ? [] : ['71cec9fb', '09f47964', 'c65ecabf', ...modelTools]
+  const laterPhysics = land === 'sl' ? [] : [...modelTools, ...modelSteps]
   const runs = findings.find(f => f.criterion === 'chat')?.chatRuns
   if (runs?.length !== 2 || !runs.every(run => run.automated === true)) return []
   const steps = (JSON.parse(chat) as { step: string }[]).map(event => event.step)
@@ -571,7 +577,7 @@ function lowerReviews(root: string, inputs: VerificationInputReader, unit: UnitI
     const row = { ...finding, landscapeId, id, projectionKeys, inputRevision, author, motionRevision: digest(motion),
       ...(finding.criterion === 'path' && { axesRevision: digest(axes),
         ...(!initial && { exerciseRevisions: exercises.map(digest) }), mathPlaces: [
-        motionMathPlaces(view, goals, land === 'sl' ? [] : ['71cec9fb', '09f47964', 'c65ecabf']), motionMathPlaces(JSON.parse(physics), goals),
+        motionMathPlaces(view, goals, laterMath), motionMathPlaces(JSON.parse(physics), goals, laterPhysics),
       ] }),
       ...(finding.criterion === 'chat' && {
         traceRevision: digest(chat),
@@ -637,7 +643,8 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
   const runs = findings.find(f => f.criterion === 'chat')?.chatRuns
   if (runs?.length !== 2 || !runs.every(run => run.automated === true && run.trace === trace)) return []
   const events = JSON.parse(chat)
-  const timeline = ramp ? events[land === 'rp' ? 'traffic' : 'field'] : catalog ? events.manual : events
+  const rampTimeline = land === 'rp' ? 'traffic' : land === 'by' ? 'fieldReturn' : 'field'
+  const timeline = ramp ? events[rampTimeline] : catalog ? events.manual : events
   const automatic = catalog ? events.autoPilot : timeline
   if (!Array.isArray(timeline) || !Array.isArray(automatic)) return []
   // Either mathematics course can be selected alongside this Physics profile.
@@ -661,13 +668,13 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
     const goals = new Set(profile.goals.filter(g => g.landscapeId !== landscapeId).map(g => g.id))
     const stage = viewStage(key)
     const duration = camera ? key.match(/-g[89](?=[:+])/u)?.[0] ?? '' : ''
-    const transfer = ['bf8517a9', 'e4b38061']
+    const transfer = [...modelSteps, ...modelTools]
     if (camera) transfer.push('8aff7aac', 'f6b1d812', 'ee7d5f3d', ...motionClaims.map(([prefix]) => prefix))
     if (ramp) transfer.push(land === 'rp' ? 'dfd2628f' : 'd044ffb0')
     if (estimateLands.includes(land)) transfer.push('f6b1d812', 'b615830a', 'ec183d9d', 'fb45c7a0')
     const places = views.filter(v => v.stage === stage && (!camera || v.duration === duration)
       && (v.subject === 'mathematik' || stage === 'seki-' || key.includes('physics-' + v.level)))
-      .map(v => v.view && motionMathPlaces(v.view, goals, v.subject === 'physik' ? transfer : []))
+      .map(v => v.view && motionMathPlaces(v.view, goals, v.subject === 'physik' ? transfer : modelTools))
     if (places.some(item => !item)) return []
     return findings.map(({ chatRuns, ...finding }) => {
       const row = { ...finding, landscapeId, id, projectionKeys: [key], inputRevision, author,

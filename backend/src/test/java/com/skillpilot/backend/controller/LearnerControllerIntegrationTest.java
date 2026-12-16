@@ -2193,7 +2193,42 @@ public class LearnerControllerIntegrationTest {
             }
         }
         applyReviewedMeasurementChanges(scopes);
+        applyReviewedAccelerationChanges(scopes);
         return scopes;
+    }
+
+    // The handover uses substitution. The general function chain stays in Mathematics.
+    private void applyReviewedAccelerationChanges(JsonNode scopes) {
+        String mean = "19872eeb-cfb0-5251-9a54-faaccb780fe1";
+        String model = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
+        String handover = "627f0953-1c61-5215-922e-158b39b78428";
+        String substitution = "a6469c01-6ca3-5eb2-a82c-94f3d0560b32";
+        List<String> functions = List.of("c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+                "09f47964-2cd0-410e-93ee-9632b582fc91", "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2");
+        // Only BY has a regular goal with its own film and deck in these four Sek I samples.
+        List<String> bavaria = List.of(handover, mean, "3c5bfda6-7bce-5857-ba47-51e2f367a034",
+                "327d1635-b6fe-546d-a779-3c82b57b6f62");
+        for (String land : List.of("DE-BW", "DE-BY", "DE-SN", "DE-ST")) {
+            List<String> seeds = switch (land) {
+                case "DE-BY" -> bavaria;
+                case "DE-ST" -> List.of(handover, model); // promotion of an existing preparation
+                default -> List.of(handover);
+            };
+            List<String> learning = switch (land) {
+                case "DE-BY" -> bavaria;
+                case "DE-BW" -> List.of(handover, mean);
+                default -> List.of(handover, mean, substitution);
+            };
+            JsonNode delta = objectMapper.valueToTree(Map.of("addedSeedAtomicGoalIds", seeds,
+                    "removedSeedAtomicGoalIds", List.of(), "addedLearningAtomicGoalIds", learning,
+                    "removedLearningAtomicGoalIds", functions));
+            for (String duration : List.of("G8", "G9")) {
+                String key = String.join("|", CANONICAL_PHYSICS_ID, land, "SekI", duration, "GK");
+                var fixture = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
+                assertThat(jsonTextValues(fixture.required("currentLearningAtomicGoalIds"))).as(key).contains(model);
+                applyReviewedLearningDelta(fixture, key, delta);
+            }
+        }
     }
 
     // 14 December. Measurement becomes a course target in SN, SL and ST. A former
@@ -2592,16 +2627,16 @@ public class LearnerControllerIntegrationTest {
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "65", "65" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "63", "63" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "67", "67" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "168", "168" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "168", "168" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "169", "169" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "172", "172" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HB", "128", "128" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HE", "132", "132" },
                 // New LAWS source-link activation is deferred; source corrections remain.
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HH", "130", "130" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-MV", "130", "130" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-SL", "160", "160" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "167", "167" },
-                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "148", "148" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-SN", "168", "168" },
+                { "Physik", CANONICAL_PHYSICS_ID, "DE-ST", "150", "150" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-TH", "142", "142" }
         };
         // The verified applicability-cache refresh exposes these already-authored

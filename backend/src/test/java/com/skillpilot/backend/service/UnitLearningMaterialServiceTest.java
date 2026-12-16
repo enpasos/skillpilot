@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.skillpilot.backend.api.ActiveGoalContext.PracticeExercise;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Files;
@@ -441,6 +442,73 @@ class UnitLearningMaterialServiceTest {
             }
             assertThat(material.exercise(material.assessmentGoalId(), "de")).isEmpty();
             assertThat(material.exercise(null, "de")).isEmpty();
+        }
+    }
+
+    @Test
+    void accelerationPracticeKeepsHintsAndSolutionsOutOfTheCoachContext() throws IOException {
+        var mapper = new ObjectMapper();
+        var curricula = Path.of("../curricula");
+        var service = UnitLearningMaterialService.fromRepository(curricula, mapper);
+        var physics = curricula.resolve("DE/Gymnasium/materials/physics");
+        String acceleration = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
+        var goals = Map.of(
+                "mean-acceleration", "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+                "acceleration", acceleration,
+                "laws", "262f807a-30d0-503e-986f-856cbd048e8e",
+                "windows", "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+                "stopping", "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+                "throw", "fbecbd60-5db3-51e8-94be-d66b066ffa06");
+        for (var entry : goals.entrySet()) {
+            var source = mapper.readTree(physics.resolve("motion-" + entry.getKey() + ".json").toFile());
+            assertThat(source.required("exercises").size()).isOne();
+            var exercise = source.required("exercises").required(0);
+            String goal = entry.getValue();
+            assertThat(exercise.required("goalId").asText()).isEqualTo(goal);
+            for (String language : List.of("de", "en")) {
+                var projected = service.goalExercise(PHYSICS, goal, language).orElseThrow();
+                assertAccelerationPrompt(mapper, exercise.required(language), projected, entry.getKey());
+                assertThat(service.goalExercise("other", goal, language)).isEmpty();
+            }
+        }
+
+        // The Hessian unit has its own optional exercise on the same goal as the ramp.
+        var source = mapper.readTree(physics.resolve("he-e1-accelerated-and-free-fall.json").toFile());
+        var fall = source.required("exercises").findParents("goalId").stream()
+                .filter(row -> acceleration.equals(row.required("goalId").asText())).toList();
+        assertThat(fall).hasSize(1);
+        var views = source.required("unit").required("viewIds");
+        assertThat(views.size()).isPositive();
+        for (var view : views) {
+            var material = service.find(PHYSICS, view.asText(), "physics-e1-accelerated-and-free-fall").orElseThrow();
+            assertThat(material.exercises().get(acceleration).requiredForRegularLearning()).isFalse();
+            for (String language : List.of("de", "en")) {
+                var projected = material.exercise(acceleration, language).orElseThrow();
+                assertAccelerationPrompt(mapper, fall.getFirst().required(language), projected, "acceleration");
+                var ramp = service.goalExercise(PHYSICS, acceleration, language).orElseThrow();
+                assertThat(projected.prompt()).isNotEqualTo(ramp.prompt());
+                assertThat(material.exercise(goals.get("laws"), language)).isEmpty();
+                assertThat(material.exercise(material.assessmentGoalId(), language)).isEmpty();
+            }
+        }
+    }
+
+    private static void assertAccelerationPrompt(ObjectMapper mapper, JsonNode localized, PracticeExercise projected,
+            String topic) {
+        assertCoachExercise(mapper, localized, projected);
+        assertThat(projected.evidenceCriteria()).isNotEmpty();
+        String criteria = String.join(" ", projected.evidenceCriteria());
+        assertThat(projected.title() + " " + projected.prompt() + " " + criteria)
+                .doesNotContain(localized.required("hint").asText(), localized.required("solution").asText());
+        // Criteria may refer to a given reading, but must not supply a calculated value.
+        var readings = java.util.regex.Pattern.compile("[+−-]?\\d+(?:[.,]\\d+)?(?: (?:m/s²|m/s|cm|ms|m|s))?");
+        var given = readings.matcher(projected.prompt()).results().map(match -> match.group()).toList();
+        readings.matcher(criteria).results().forEach(match -> assertThat(given).contains(match.group()));
+        if ("acceleration".equals(topic)) {
+            // Earlier criteria revealed the time, the vanishing velocity or the acceleration direction.
+            assertThat(criteria).doesNotContainPattern("(?iu)\\b(null|zero|bergab|downhill|positiv|positive)\\b");
+        } else if ("mean-acceleration".equals(topic)) {
+            assertThat(criteria).doesNotContainPattern("(?iu)\\b(Umkehr|reversal|reverses)\\b");
         }
     }
 

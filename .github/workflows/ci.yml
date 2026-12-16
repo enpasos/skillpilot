@@ -472,7 +472,7 @@ jobs:
           node-version-file: .nvmrc
       - &use_production_corretto
         name: Use production Corretto build
-        run: &install_production_corretto |
+        run: |
           set -euo pipefail
           corretto_version="$(tr -d '[:space:]' < ../.corretto-version)"
           install_dir="${RUNNER_TEMP}/amazon-corretto-${corretto_version}"
@@ -912,6 +912,10 @@ jobs:
         run: npm run test:graph-gate-contracts
       - name: Test learning-unit contract validator
         run: npm run test:learning-unit-contracts
+      - *use_backend_java
+      - *use_production_corretto
+      - name: Check selectable Mathematics and Physics courses against the backend
+        run: npm run test:learning-unit-offerings
       - name: Validate authored learning-unit contracts
         run: npm run validate:learning-units
       - name: Verify the M8 pilot inventory and its assessment controls
@@ -920,12 +924,8 @@ jobs:
           npm run report:m8-pilot
       # Both classes run in the full backend remainder partition. Pure evidence PRs need the
       # real repository reader and both HTTP projections on this job's complete checkout.
-      - name: Use production Corretto for the focused award consumer
-        if: &focused_award_consumer ${{ needs.route.outputs.complete != 'true' && !contains(fromJSON(needs.route.outputs.extras), 'backend-ci') }}
-        working-directory: backend
-        run: *install_production_corretto
       - name: Check the published award through the repository reader and both HTTP endpoints
-        if: *focused_award_consumer
+        if: ${{ needs.route.outputs.complete != 'true' && !contains(fromJSON(needs.route.outputs.extras), 'backend-ci') }}
         working-directory: backend
         run: |
           bash ./gradlew test --rerun --console=plain \

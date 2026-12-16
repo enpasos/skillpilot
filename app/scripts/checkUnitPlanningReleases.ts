@@ -90,6 +90,26 @@ export function planningGoalDefinition(goal: LearningGoal): string {
     ...('examples' in goal && { examples: goal.examples }) })
 }
 
+// Keep the receipt on its original release. Check both versions against the
+// independent review of the bilingual clarification and prerequisite change.
+// This never translates an assessment, profile or learner result.
+export function reviewedPlanningDefinition(goal: LearningGoal, fingerprint: string, goals: LearningGoal[]): string {
+  const actual = planningGoalDefinition(goal)
+  const review = readJson('backend/src/main/resources/planning-reviews/he-e1-prerequisites-20261216.json')
+  assert.equal(digest(review), 'sha256:cfdaefa93558c289622c73a8085f581d6693f08ad6d52ad4120e1b5438255225')
+  if (fingerprint !== review.releaseFingerprint || goal.id !== review.goalId || actual !== review.currentDefinition) return actual
+  assert.equal(digest(goal), review.currentGoalSha256, 'Current goal differs from the reviewed edition')
+  for (const [id, expected] of [[review.witnessId, review.witnessSha256], [review.lawsId, review.lawsSha256]]) {
+    const matches = goals.filter(candidate => candidate.id === id)
+    assert.equal(matches.length, 1, 'Expected one reviewed witness or motion laws goal')
+    assert.equal(digest(matches[0]), expected, 'Changed witness or motion laws goal')
+  }
+  const previous = { ...goal, ...review.previousFields }
+  assert.equal(digest(previous), review.previousGoalSha256)
+  assert.equal(planningGoalDefinition(previous), review.previousDefinition)
+  return review.previousDefinition
+}
+
 interface ReleaseEvidence {
   landscape: SkillLandscape
   graph: UnitGraph
@@ -222,7 +242,8 @@ export function validatePlanningRelease(unit: MaterialUnit, credit: Credit, evid
     assert.deepEqual(placements?.map(row => row.unitId), [release.ownerUnitId], 'Wrong goal owner')
     assert(covered.has(key), 'No required assessment both covers and requires ' + id)
     assert.deepEqual(release.goalDefinitions[id], {
-      definition: planningGoalDefinition(goal), profileFingerprint: evidence.currentProfile(id),
+      definition: reviewedPlanningDefinition(goal, fingerprint, landscape.goals),
+      profileFingerprint: evidence.currentProfile(id),
     }, 'Current goal or performance expectations differ for ' + id)
   }
   if (!orientation) assert.equal(covered.size, goalIds.length, 'Planning goal set differs from the canonical reviews')

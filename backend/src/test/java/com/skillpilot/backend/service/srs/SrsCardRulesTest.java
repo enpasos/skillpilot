@@ -314,7 +314,8 @@ class SrsCardRulesTest {
         String uniform = "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd";
         String area = "1e459a1b-4159-5049-84eb-9928129c1610";
         String graph = "physics_e1_ts_diagram_reading";
-        var expected = Map.of(graph, measurement, "physics_e_cov_008", uniform,
+        String traffic = "4a2bf015-052b-4af0-aed7-324259fa1a8a";
+        var cart = Map.of(graph, measurement, "physics_e_cov_008", uniform,
                 "physics_motion_signed_area", area, "physics_motion_velocity_triangle", area);
         for (String language : List.of("de", "en")) {
             String name = "de_gymnasium_physics_flashcards_mechanics_ephase." + language + ".json";
@@ -326,6 +327,8 @@ class SrsCardRulesTest {
                     "de-bw-gym-physics-gk", "de-bw-gym-physics-lk", "merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk",
                     "merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk")) {
                 var view = Set.of(id);
+                var expected = new java.util.HashMap<>(cart);
+                if (id.contains("de-bw-gym-")) expected.put("physics_e_cov_012", traffic);
                 var offer = SrsCardScope.forDeck(deck, view, () -> all);
                 var locked = new SrsCardRelease(all, Set.of()).within(offer);
                 assertThat(cards.stream().filter(locked::isReleased)).isEmpty();
@@ -338,13 +341,24 @@ class SrsCardRulesTest {
                 var speed = new SrsCardRelease(all, Set.of(measurement, uniform)).within(offer);
                 assertThat(cards.stream().filter(speed::isReleased)).extracting(SrsCard::id)
                         .containsExactlyInAnyOrder(graph, "physics_e_cov_008");
-                var complete = new SrsCardRelease(all, Set.of(measurement, uniform, area)).within(offer);
+                var measured = new SrsCardRelease(all, Set.of(measurement, uniform, area)).within(offer);
+                assertThat(cards.stream().filter(measured::isReleased)).extracting(SrsCard::id)
+                        .containsExactlyInAnyOrderElementsOf(cart.keySet());
+                var complete = new SrsCardRelease(all, Set.of(measurement, uniform, area, traffic)).within(offer);
                 assertThat(cards.stream().filter(complete::isReleased)).extracting(SrsCard::id)
                         .containsExactlyInAnyOrderElementsOf(expected.keySet());
-                assertThat(new SrsCardRelease(all, all).within(SrsCardScope.forDeck(deck, view, () -> all, Set.of(area)))
+                assertThat(new SrsCardRelease(all, all).within(SrsCardScope.forDeck(deck, view, () -> all, Set.of(area, traffic)))
                         .countedCards(cards)).extracting(SrsCard::id).containsExactlyInAnyOrder(graph, "physics_e_cov_008");
                 assertThat(SrsCardRelease.all().within(SrsCardScope.forDeck(deck, view, Set::of)).countedCards(cards)).isEmpty();
             }
+            var drop = cards.stream().filter(c -> "physics_e1_drop_log".equals(c.id())).findFirst().orElseThrow();
+            String protocol = "e0004439-ed34-5caf-858a-6107918224eb";
+            assertThat(drop.understandingGoalIds()).containsExactly(protocol);
+            var berlin = SrsCardScope.forDeck(deck, Set.of("de-be-gym-physics-gk"), () -> Set.of(traffic));
+            assertThat(SrsCardRelease.all().within(berlin).countsCard(drop)).isFalse();
+            var hesse = SrsCardScope.forDeck(deck, Set.of("de-he-gym-physics-gk"), () -> Set.of(protocol));
+            assertThat(new SrsCardRelease(Set.of(protocol), Set.of()).within(hesse).isReleased(drop)).isFalse();
+            assertThat(new SrsCardRelease(Set.of(protocol), Set.of(protocol)).within(hesse).isReleased(drop)).isTrue();
             assertThat(SrsCardRelease.all().within(SrsCardScope.forDeck(deck, Set.of("de-sl-gym-seki-physics"), () -> all))
                     .countedCards(cards)).extracting(SrsCard::id).containsExactly(graph);
             for (String state : List.of("sl", "sn", "st")) {
@@ -354,6 +368,21 @@ class SrsCardRulesTest {
                             .countedCards(cards)).containsExactlyElementsOf(cards);
                 }
             }
+        }
+    }
+
+    @Test
+    void meanAccelerationRequiresItsOwnEvidenceInBothLanguages() throws Exception {
+        String origin = "19872eeb-cfb0-5251-9a54-faaccb780fe1";
+        for (String language : List.of("de", "en")) {
+            String name = "de_gymnasium_physics_flashcards_motion_mean_acceleration." + language + ".json";
+            var cards = SrsDeck.parse(Files.readAllBytes(Path.of("../curricula/DE/Gymnasium/memory-decks", name)), MAPPER)
+                    .cards(true);
+            assertThat(cards).extracting(SrsCard::id).containsExactly("physics_motion_mean_acceleration_sign");
+            assertThat(cards.getFirst().understandingGoalIds()).containsExactly(origin);
+            var counted = Set.of(origin);
+            assertThat(new SrsCardRelease(counted, Set.of()).isReleased(cards.getFirst())).isFalse();
+            assertThat(new SrsCardRelease(counted, counted).isReleased(cards.getFirst())).isTrue();
         }
     }
 

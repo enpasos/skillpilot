@@ -635,6 +635,11 @@ class LearnerLearningPlanServiceTest {
         assertThat(LearnerLearningPlanService.dueAtomicGoalIdsForSchedule(
                         blocks, LocalDate.parse("2026-09-11")))
                 .containsExactly("long-1", "long-2", "short-1", "short-2");
+        assertThat(LearnerLearningPlanService.openGoalsInScheduleOrder(blocks, Map.of(), java.util.Set.of()))
+                .containsExactly("short-1", "short-2", "long-1", "long-2");
+        assertThat(LearnerLearningPlanService.openGoalsInScheduleOrder(
+                blocks, Map.of("short-1", 1.0), java.util.Set.of("long-1")))
+                .containsExactly("short-2", "long-2");
     }
 
     @Test

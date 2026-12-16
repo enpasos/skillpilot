@@ -24,7 +24,7 @@ import { collectRenderedAtomicGoalIdsFromCompositionView, evaluateRouteProfile, 
 import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
-import { checkUnitPlanningReleases, planningGoalDefinition, validateIndividualAssessmentOffers, validateSectionAssessmentPolicy } from './checkUnitPlanningReleases'
+import { checkUnitPlanningReleases, planningGoalDefinition, reviewedPlanningDefinition, validateIndividualAssessmentOffers, validateSectionAssessmentPolicy } from './checkUnitPlanningReleases'
 
 const routeProfiles = createRouteProfiles()
 const root = resolve(import.meta.dirname, '../..')
@@ -282,8 +282,46 @@ assert.equal(credit.release.ownerRevision, '2026-11-23-v4')
 assert.equal(credit.release.review.path, currentPlanningReviewPath)
 assert.deepEqual(credit.release.viewIds, contract.viewIds)
 assert.deepEqual(Object.keys(credit.release.goalDefinitions), credit.goalIds)
-assert.equal(credit.release.goalDefinitions[credit.goalIds[0]].definition,
-  planningGoalDefinition(canonicalLandscape.goals.find(goal => goal.id === credit.goalIds[0])!))
+// Validate the old receipt, its unchanged claim, and the precise clarification.
+// An intermediate draft with just one of these changes has no such review.
+const preparationReview = readRepoJson('backend/src/main/resources/planning-reviews/he-e1-prerequisites-20261216.json')
+const acceleratedMotion = canonicalLandscape.goals.find(goal => goal.id === credit.goalIds[0])!
+const creditedDefinition = credit.release.goalDefinitions[acceleratedMotion.id]
+assert.equal(preparationReview.releaseFingerprint, credit.release.fingerprint)
+assert.equal(preparationReview.goalId, acceleratedMotion.id)
+assert.equal(preparationReview.creditedProfile, creditedDefinition.profileFingerprint)
+assert.equal(preparationReview.witnessId, credit.requiredPartIds[0])
+assert.equal(preparationReview.witnessSha256,
+  fingerprintCurrentCurriculumDocument(canonicalLandscape.goals.find(goal => goal.id === preparationReview.witnessId)))
+assert.equal(preparationReview.lawsSha256,
+  fingerprintCurrentCurriculumDocument(canonicalLandscape.goals.find(goal => goal.id === preparationReview.lawsId)))
+assert.equal(preparationReview.previousGoalSha256, currentPlanningReview.currentBinding.currentFullGoalNormalizedSha256)
+assert.deepEqual(Object.keys(preparationReview.previousFields).sort(), ['description', 'descriptionEn', 'requires'])
+const previousAcceleration = { ...acceleratedMotion, ...preparationReview.previousFields }
+assert.equal(creditedDefinition.definition, planningGoalDefinition(previousAcceleration))
+assert.equal(planningGoalDefinition(acceleratedMotion), preparationReview.currentDefinition)
+assert.notEqual(preparationReview.currentDefinition, creditedDefinition.definition)
+assert.equal(reviewedPlanningDefinition(acceleratedMotion, credit.release.fingerprint, canonicalLandscape.goals), creditedDefinition.definition)
+assert.notEqual(reviewedPlanningDefinition(acceleratedMotion, 'other-release', canonicalLandscape.goals), creditedDefinition.definition)
+for (const patch of [
+  { requires: acceleratedMotion.requires.slice(1) },
+  { requires: previousAcceleration.requires },
+  { description: previousAcceleration.description },
+  { descriptionEn: previousAcceleration.descriptionEn },
+  { description: 'Eine neue Leistung' },
+  { descriptionEn: 'An additional demand' },
+  { examples: ['Changed example'] },
+]) {
+  assert.notEqual(reviewedPlanningDefinition({ ...acceleratedMotion, ...patch }, credit.release.fingerprint, canonicalLandscape.goals),
+    creditedDefinition.definition)
+}
+assert.throws(() => reviewedPlanningDefinition({ ...acceleratedMotion, applicability: {} }, credit.release.fingerprint, canonicalLandscape.goals),
+  /Current goal differs/)
+for (const affected of [preparationReview.lawsId, preparationReview.witnessId]) {
+  const changed = canonicalLandscape.goals.map(goal => goal.id === affected ? { ...goal, requires: [] } : goal)
+  assert.throws(() => reviewedPlanningDefinition(acceleratedMotion, credit.release.fingerprint, changed),
+    /Changed witness or motion laws goal/)
+}
 assert.equal(credit.release.goalDefinitions[credit.goalIds[0]].profileFingerprint, currentPlanningReview.currentBinding.profileFingerprint)
 assert.deepEqual(currentPlanningReview.creditedGoalIds, credit.goalIds)
 assert.deepEqual(currentPlanningReview.uncreditedGoalIds, contract.contentGoalIds.filter((id: string) => !credit.goalIds.includes(id)))
@@ -331,10 +369,11 @@ for (const [id, spec] of hesseChildAssessments) {
   })
   assert.equal(binding.fingerprint, `sha256:${createHash('sha256').update(fingerprint).digest('hex')}`)
   assert.deepEqual(native.applicability?.jurisdiction, ['DE-HE'])
-  // Since the E.1 cut the acceleration log requires the motion laws; the vertical throw
-  // still requires the narrowed modelling goal and closes child unit 3, which is not declared.
+  // Both need the laws. C now requires them directly alongside model limits.
+  // Its assessed goal and D's separate planning credit remain unchanged.
   const closesChildUnitTwo = spec.prefix === 'D'
-  assert.deepEqual(native.requires, closesChildUnitTwo ? ['262f807a-30d0-503e-986f-856cbd048e8e'] : [spec.coverage])
+  const motionLaws = '262f807a-30d0-503e-986f-856cbd048e8e'
+  assert.deepEqual(native.requires, closesChildUnitTwo ? [motionLaws] : [spec.coverage, motionLaws])
   assert.deepEqual(exam.coveredGoalIds, [spec.coverage])
   assert.deepEqual(binding.planningGoalIds, [spec.coverage])
   assert.equal(binding.coverageReview, e1Scope.childAssessmentReview.sourceFile)
@@ -711,6 +750,16 @@ for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith
   }
   const admitsHesseE1Assessments = hesseStageViewIds.has(view.viewId)
   const offersIndividualProtocol = childMaterial.unit.viewIds.includes(view.viewId)
+  if (admitsHesseE1Assessments) {
+    const handover = '627f0953-1c61-5215-922e-158b39b78428'
+    const laws = '262f807a-30d0-503e-986f-856cbd048e8e'
+    assert(visible.has(handover) && targetGoalIds.has(handover) && !prerequisiteOnlyGoalIds.has(handover), view.viewId)
+    assert.deepEqual(byId.get(handover)?.requires, [laws])
+    assert.deepEqual(byId.get(handover)?.examData?.coveredGoalIds, [laws])
+    const path = ancestorsById.get(handover)!.map(id => byId.get(id)?.extendedData?.compositionNodeId)
+    assert.equal(path.at(-1), 'physics-e-phase', view.viewId)
+    assert(!path.includes('physics-e1-motion'), view.viewId)
+  }
   assert.equal(visible.has(protocolOffer.assessmentGoalId), offersIndividualProtocol,
     `${view.viewId}: the individual assessment must be offered only in its eight bound Hessen views`)
   for (const [id, points] of hesseE1Assessments) {

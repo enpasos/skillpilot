@@ -64,6 +64,13 @@ def apply_sections(view, changes):
                 raise ValueError("Overlapping or invalid section edits: " + key)
             items[i:i + count] = [places[v] if isinstance(v, str) else v for v in edit["previous"]]
             limit = i
+        for field, text in delta.get("previousLabels", {}).items():
+            if field not in ("label", "labelEn"):
+                raise ValueError("Unexpected section label: " + field)
+            if text is None:
+                del node[field]
+            else:
+                node[field] = text
         if "previousOrder" in delta:
             if delta["previousOrder"] is None:
                 node.pop("childOrder")
@@ -71,7 +78,7 @@ def apply_sections(view, changes):
                 node["childOrder"] = delta["previousOrder"]
 
 
-def receipt(previous, current):
+def receipt(previous, current, *, relabel=()):
     old, new = map(json.loads, (previous, current))
     before, after = sections(old), sections(new)
     if previous == current or not before.keys() <= after.keys():
@@ -84,11 +91,19 @@ def receipt(previous, current):
         prior_order, order = node.get("childOrder"), other.get("childOrder")
         if prior_order != order:
             delta["previousOrder"] = prior_order
+        # A reviewed heading may change in place without invalidating the
+        # section ID. Reject any other presentation drift at byte comparison.
+        if key in relabel:
+            labels = {field: node.get(field) for field in ("label", "labelEn")
+                      if node.get(field) != other.get(field)}
+            if not labels:
+                raise ValueError("Expected a renamed section: " + key)
+            delta["previousLabels"] = labels
         if delta:
             changes[key] = delta
     row = {"viewId": old["viewId"], "previousSha256": sha256(previous).hexdigest(),
            "currentSha256": sha256(current).hexdigest(), "changedSections": changes}
-    # Reject changes outside children and their ordering, including rendering differences.
+    # Reject all differences outside structural edits and the named headings.
     if restore(current, row) != previous:
         raise ValueError("Different predecessor: " + old["viewId"])
     return row
@@ -100,7 +115,9 @@ if __name__ == "__main__":
     parser.add_argument("previous", type=Path)
     parser.add_argument("current", type=Path)
     parser.add_argument("names", nargs="*", default=["de-st-gk.view.json", "de-st-lk.view.json", "de-st-seki.view.json"])
+    parser.add_argument("--relabel", action="append", default=[], metavar="SECTION_ID")
     args = parser.parse_args()
-    records = {name: receipt((args.previous / name).read_bytes(), (args.current / name).read_bytes())
+    records = {name: receipt((args.previous / name).read_bytes(), (args.current / name).read_bytes(),
+                             relabel=args.relabel)
                for name in args.names}
     print(encoded(records).decode(), end="")

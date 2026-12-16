@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 16. Dezember 2026 – Wann kehrt der Wagen um?
+
+**Was gelingt?** An zwei Messwerten mit entgegengesetzten Vorzeichen erkennen Lernende die Umkehr eines Wagens. Sie erklären, warum der genaue Zeitpunkt offenbleibt. Mit einem begründeten Modell prüfen sie, ob zwei Wagen ein Paket übergeben können.
+
+**Wo hakt es?** In Baden-Württemberg brauchen G8 und G9 beim vollständigen Modell verschiedene Lernorte. Die gemeinsame Sicht legt es noch für beide in 9/10.
+
+**Was ist belegt?** Die [beiden Aufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-acceleration-v1/README.md) haben getrennte Bewertungen und sechs automatisierte Coach-Proben. Für die nächste Etappe fehlt unter anderem der eigene Nachweis zum Fallen in Luft und im Vakuum. Die Erprobung mit einer Person steht aus.
+
 ## 16. Dezember 2026 – Wann bleibt Zeit für ganze Prüfungen?
 
 **Was gelingt?** Im [zweiten Versuch](kanonischer-kurs-mathematik-versuch.md) führt Mathematik vom Deuten einer Stichprobe bis zur eigenen Entscheidung in Q3. Die Lernkarte bleibt unverändert.
