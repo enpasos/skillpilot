@@ -3075,7 +3075,13 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         var learner = learnerRepository.findById(learnerId).orElseThrow();
         var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(
                 learners.getLearningPlanCompletionContext(learnerId).canonicalGoals());
+        // Like the E.2 traffic replay, enter both levels before isolating the
+        // old obligations. Neither guided opening may enter the dated plan.
+        var openings = List.of(TRAFFIC_UNIT_OPENINGS.getFirst(), "7d956a48-cc3f-5edb-80ad-f717d4fdb961");
+        assertThat(currentSection).containsAll(openings);
+        assertThat(captured).doesNotContainAnyElementsOf(openings);
         var finished = new java.util.LinkedHashSet<String>(captured);
+        finished.addAll(openings);
         for (String goal : replay) finished.addAll(prerequisites.transitivePrerequisites(goal));
         finished.removeAll(replay);
         masteryRepository.saveAllAndFlush(finished.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
@@ -3089,6 +3095,7 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
             masteryRepository.saveAndFlush(new Mastery(learner, next.goalId(), 1.0));
         }
         assertThat(offered).containsExactlyInAnyOrderElementsOf(replay);
+        assertThat(learningPlans.getPlan(learnerId, physics, today).blocks()).isEqualTo(stored);
     }
 
     // A kept goal must stay reachable as planned work, not only counted: the plan names it as the
