@@ -798,8 +798,13 @@ assertCompleteScopeMarkers(bavariaScopeMarkerGoalIds, bavariaPlannedJ8ScopeGoalI
 assert.deepEqual(
   [...renderedLeavesBelow(bavariaVisibleJ8StructureId, bavariaMathChildrenByParent)]
     .filter((id) => !bavariaPlannedJ8ScopeGoalIds.has(id)),
-  ['e2174adb-545f-5119-8f23-45f67e358d70'],
-  'The current BY J8 group also contains a new acquisition task outside the persisted legacy J8 selection.',
+  [
+    'c65ecabf-d00b-4e2d-99ae-b64692325ffb', // evaluate functions
+    '09f47964-2cd0-410e-93ee-9632b582fc91', // connect representations
+    '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2', // mathematics orientation
+    'e2174adb-545f-5119-8f23-45f67e358d70', // check domain and solution set
+  ],
+  'The three earlier foundations and the acquisition task in BY J8 must stay outside the saved canonical J8 focus.',
 )
 
 assert.ok(
