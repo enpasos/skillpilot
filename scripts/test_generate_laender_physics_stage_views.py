@@ -1210,14 +1210,21 @@ class PhysicsStageAuthoring(unittest.TestCase):
 
     def test_spectrum_layout_cannot_mask_an_altered_reference_or_an_extra_order(self):
         view = self.views["de-by-seki.view.json"]
-        for mutation in ("marker", "order"):
+        for mutation in ("marker", "order", "extra"):
             corrupted = copy.deepcopy(view)
-            sections = {n["id"]: n for n in authoring.graph.walk(corrupted["rootNodes"]) if "id" in n}
+            sections = view_sections(corrupted)
             if mutation == "marker":
                 entry, = sections["physics-required-preparation-physics-by-ph8-3"]["children"]
                 entry.pop("acquisitionPlacement")
+            elif mutation == "order":
+                # The cart and speed sections now share a parent inside Ph8.3.
+                order = sections["physics-motion-and-acceleration"]["childOrder"]["after"]
+                self.assertEqual(order, [{"unit": "physics-motion-speed", "after": "physics-motion-cart"}])
+                order.clear()
             else:
-                sections["physics-by-ph8-3"]["childOrder"]["after"].clear()
+                sections["physics-by-ph8-3"]["childOrder"] = {"after": [
+                    {"unit": "physics-required-preparation-physics-by-ph8-3", "after": "physics-motion-cart"}
+                ]}
             with self.subTest(mutation=mutation), self.assertRaisesRegex(ValueError, "spectrum placement"):
                 authoring.reviewed_spectrum_layout(corrupted, view)
 
@@ -1917,8 +1924,10 @@ class PhysicsStageAuthoring(unittest.TestCase):
         for row, v1_row in zip(pilot["views"], successor["views"]):
             with self.subTest(view=row["path"]):
                 live_raw = (authoring.ROOT / row["path"]).read_bytes()
+                # H2 never touched national Sek I. Its later measurement regrouping
+                # has its own byte-pinned predecessor. Check live demand below.
                 raw = (frozen_pilot[row["path"]].encode() if row["path"] in frozen_pilot
-                       else h2_prior_view_bytes().get(row["path"], live_raw))
+                       else h2_prior_view_bytes().get(row["path"]) or upper_cart_prior_bytes(row["path"]))
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), row["currentSourceSha256"])
                 view = json.loads(raw)
                 references = ordered_reference_places(view)
