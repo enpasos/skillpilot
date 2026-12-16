@@ -126,7 +126,15 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
   course: SkillLandscape, recordedCatalogs: readonly string[]): boolean {
   if (name !== 'service/srs/SrsCardScope.java' || course.landscapeId !== '3bdc6a37-9468-50ab-aee4-0a6180db477b'
     || recorded !== 'sha256:c5057da09613c790e981ff1ff8932d0ec9fb446b7d285ec4d2f12d743f32c44c'
-    || sha(source) !== 'sha256:f8bf3180c66b6f4a46d99f2e306275da362af19d00ac607ed01b6e104d3b63f6') return false
+    || sha(source) !== 'sha256:bb7f58297ccef6ffe9d76305c57c78eb869ef624c1cec06b4f382035ae475368') return false
+  // The added BW views use the same school-only branch. Reconstruct the exact
+  // reviewed implementation before comparing its unchanged algebra domain.
+  const beforeBW = source.toString('utf8').replace(
+    ' || views.contains("de-bw-gym-seki-physics")\n'
+      + '                        || views.contains("de-bw-gym-physics-gk") || views.contains("de-bw-gym-physics-lk")\n'
+      + '                        || views.contains("merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk")\n'
+      + '                        || views.contains("merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk")', '')
+  if (sha(Buffer.from(beforeBW)) !== 'sha256:f8bf3180c66b6f4a46d99f2e306275da362af19d00ac607ed01b6e104d3b63f6') return false
   // Historical catalogs at 9f3e30ba and 1e4a4b6d. Current content still has to pass every per-unit check.
   if (!recordedCatalogs.length || !recordedCatalogs.every(id =>
     id === firstAlgebraCatalog || id === currentAlgebraCatalog)) return false
@@ -137,7 +145,7 @@ export function unchangedAlgebraCardBranch(name: string, recorded: string | unde
 
   // The added Saxony-Anhalt view shares Saxony's branch, after the deck guard.
   // Recover the exact prior implementation before checking all earlier editions.
-  const current = source.toString('utf8').replace('\n                        || views.contains("de-st-gym-seki-physics")', '')
+  const current = beforeBW.replace('\n                        || views.contains("de-st-gym-seki-physics")', '')
   if (sha(Buffer.from(current)) !== 'sha256:ad001e6e12839415aa83f16ae6af787ef1aa09ed305e0c3de19567fdaf1802e8') return false
   const reviewed = [...current.matchAll(/"([0-9a-f-]{36})", new Review\(/g)].map(m => m[1])
   if (reviewed.length !== 3 || course.goals.some(g => reviewed.includes(g.id))) return false
@@ -249,6 +257,18 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
   return noView(resolve(courseDir, '../../../..', 'curricula/DE/Gymnasium/composition-views'))
 }
 
+/** A focus in a composition view can now include its missing preparation.
+ * Both new calls short-circuit without a view. standaloneAlgebra establishes
+ * this for both recorded courses. Bind today's code and reconstruct exactly
+ * the source at the previous gate, which still checks every earlier revision. */
+function beforeViewPreparation(source: Buffer): Buffer | undefined {
+  if (sha(source) !== 'sha256:374a1adc8ec52b288ff28e405bee4a31a01d0b3566df1495a2f75b052f39254b') return undefined
+  return Buffer.from(source.toString('utf8')
+    .replace(/ {8}if \(!projection\.compositionViewIds\(\)\.isEmpty\(\)\) \{\n {12}addViewPreparationOptions\(.*?\n {8}\}\n/u, '')
+    .replace(/ {12}if \(\(!allowSideEffects \|\| scopeExpansionOptions\.isEmpty\(\)\) && !scopeCompleted\n {20}&& !goalProjection\.compositionViewIds\(\)\.isEmpty\(\)[\s\S]*?\n {12}\}\n/u, '')
+    .replace(/ {4}private void addViewPreparationOptions\([\s\S]*?(?= {4}\/\*\*\n {5}\* A strict focus with nothing to start)/u, ''))
+}
+
 /** Restore only this card gate. The existing practice proof checks the previous source byte for byte. */
 function beforeViewCardGate(source: Buffer): Buffer | undefined {
   if (sha(source) !== 'sha256:9a15a7b840acd6b88d1e7713948e67ba634358846ca9aabb4697d728e12a5844') return undefined
@@ -296,7 +316,8 @@ function backendForCourse(courseDir: string, course: SkillLandscape) {
     if (sha(source) === recorded) return true
     if (resolve(courseDir) !== resolve(repository, 'curricula/US/MIT_OCW/18.06-aligned')) return false
     if (name !== learnerSource) return unchangedAlgebraCardBranch(name, recorded, source, course, recordedCatalogs)
-    const previous = beforeViewCardGate(source)
+    const preparation = beforeViewPreparation(source)
+    const previous = preparation && beforeViewCardGate(preparation)
     return previous !== undefined && unchangedAlgebraPractice(courseDir, recorded, previous, course, recordedCatalogs, revision)
       && (standalone ??= standaloneAlgebra(courseDir, course))
   }

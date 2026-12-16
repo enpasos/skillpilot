@@ -21,4 +21,9 @@ export const UNIT_MAP_DECK_ORIGINS = [
   { deckId: mechanicsDeck, viewId: 'de-sl-gym-seki-physics', goalIds: [measurePosition] },
   { deckId: mechanicsDeck, viewId: 'de-sn-gym-seki-physics', goalIds: motionGoals },
   { deckId: mechanicsDeck, viewId: 'de-st-gym-seki-physics', goalIds: motionGoals },
+  { deckId: mechanicsDeck, viewId: 'de-bw-gym-seki-physics', goalIds: motionGoals },
+  { deckId: mechanicsDeck, viewId: 'de-bw-gym-physics-gk', goalIds: motionGoals },
+  { deckId: mechanicsDeck, viewId: 'de-bw-gym-physics-lk', goalIds: motionGoals },
+  { deckId: mechanicsDeck, viewId: 'merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk', goalIds: motionGoals },
+  { deckId: mechanicsDeck, viewId: 'merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk', goalIds: motionGoals },
 ]

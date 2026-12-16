@@ -26,7 +26,7 @@ import { loadCanonicalCatalog } from './deriveKnowledgeContext'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
 import { KnowledgeContextIndex } from './lib/knowledgeContext'
 import type { UnitGraph } from './lib/learningUnitContracts'
-import { checkViewLearningUnits, projectSourceViewUnits, repositoryUnitMaterials } from './lib/viewLearningUnits'
+import { checkViewLearningUnits, inProfileMergeOrder, projectSourceViewUnits, repositoryUnitMaterials } from './lib/viewLearningUnits'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import { readGoalExercises } from './lib/unitLearningMaterialCatalog'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
@@ -542,6 +542,13 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         regular(tangent.id)
         regular(tangentExam.id)
         assert(order.indexOf(tangentExam.id) > order.indexOf(tangent.id), viewId)
+        assert(order.indexOf(tangentExam.id) < order.indexOf(accel.id), viewId)
+        const speed = trail.get(tangent.id)!.at(-1)!
+        assert(speed.endsWith(':physics-motion-speed'), viewId)
+        assert.deepEqual(map.entries[speed].children, [tangent.id, tangentExam.id], viewId)
+        const parent = trail.get(tangent.id)!.at(-2)!
+        assert(parent.endsWith(':physics-motion-and-acceleration') && map.entries[parent].boardOrder, viewId)
+        assert.deepEqual(map.entries[parent].children, [trail.get(areaExam.id)!.at(-1), speed], viewId)
       }
     } else for (const id of [area.id, areaExam.id]) assert(!seeds.has(id), viewId + ': premature ' + id)
   }
@@ -696,24 +703,27 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
 
   // Keep the experiment, the two predictions and the feedback together on the learner's map.
   // The comparison of average and instantaneous velocity follows in a distinct section.
-  function checkCourse(land: string, stage: 'sekii-' | '', activeExtensions: typeof extensions,
+  function checkCourse(land: string, stage: 'seki-' | 'sekii-' | '', activeExtensions: typeof extensions,
     upperFiles: Record<string, string>, upperOffers: Record<string, string>) {
     const preparation = !['st', 'de', 'sl', 'sn', 'mv', 'sh'].includes(land)
     const fullCourse = stage === ''
-    const views = ['gk', 'lk'].map(level => {
-      const key = land === 'de' ? 'de-de-gym-' + stage + 'physics-' + level : 'de-' + land + '-' + stage + level
+    const lower = stage === 'seki-'
+    const levels = lower ? ['seki'] : ['gk', 'lk']
+    const suffix = (level: string) => lower ? level : stage + level
+    const views = levels.map(level => {
+      const key = land === 'de' ? 'de-de-gym-' + stage + 'physics-' + level : 'de-' + land + '-' + suffix(level)
       const text = readFileSync(resolve(root, gym + '/composition-views/physik/' + key + '.view.json'), 'utf8')
       upperOffers[key] = sha(text)
       const view: CompositionView = JSON.parse(text)
-      assert.equal(view.viewId, 'de-' + land + '-gym-' + stage + 'physics-' + level)
-      assert.equal(view.scope.stage, fullCourse ? 'CrossStage' : 'SekII')
-      assert.equal(view.scope.courseProfile, level.toUpperCase())
+      assert.equal(view.viewId, 'de-' + land + '-gym-' + stage + 'physics' + (lower ? '' : '-' + level))
+      assert.equal(view.scope.stage, lower ? 'SekI' : fullCourse ? 'CrossStage' : 'SekII')
+      assert.equal(view.scope.courseProfile, lower ? undefined : level.toUpperCase())
       assert.equal(view.scope.jurisdiction, land === 'de' ? undefined : 'DE-' + land.toUpperCase())
       return view
     })
     const upper = checkViewLearningUnits(views, new Map([[physics.landscapeId, physics]]), graph)
     assert.deepEqual(upper.report.filter(f => f.level === 1), [])
-    assert.equal(upper.configurations.length, 3)
+    assert.equal(upper.configurations.length, lower ? 1 : 3)
     for (const { viewIds, projection } of upper.configurations) {
       const label = viewIds.join('+')
       const core = [cart, measure, task, uniform, uniformExam, area, areaExam].map(g => g.id)
@@ -731,15 +741,28 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         previous = ext.section
       }
       assert.deepEqual(follow.after, [previous], label)
-      assert.deepEqual(follow.preparationGoalIds, preparation ? [tangent.id] : [])
+      const nested = land === 'by' && lower
+      if (nested) {
+        const node = views[0].rootNodes
+        const groups = (nodes: CompositionViewNode[]): CompositionViewNode[] => nodes.flatMap(n =>
+          n.kind !== 'structure' ? [] : n.id === follow.id ? [n] : groups(n.children))
+        const [speedUnit] = groups(node)
+        assert(speedUnit.kind === 'structure')
+        const firstStep = speedUnit.children[0]
+        assert(firstStep.kind === 'structure' && firstStep.id === 'physics-required-preparation-physics-by-ph8-3')
+        assert.deepEqual(firstStep.children.map(child => child.kind === 'goalEntry'
+          && [child.goalId, child.projectionRole]), [[tangent.id, 'prerequisiteOnly']])
+      }
+      assert.deepEqual(follow.preparationGoalIds, preparation && !nested ? [tangent.id] : [])
       assert.deepEqual(follow.ownGoalIds.toSorted(), preparation ? [accel.id] : speed.toSorted())
       const regularIds = new Set(projection.units.flatMap(u => u.ownGoalIds.filter(id => !u.preparationGoalIds.includes(id))))
       assert.equal(regularIds.has(tangent.id), !preparation)
       assert.equal(regularIds.has(tangentExam.id), !preparation)
-      // GK and LK share this entire section. Render it with the merged target set
-      // and the merged identity that the backend sends for a joint course selection.
-      const first = views.find(v => v.viewId === viewIds[0])!
-      const view = viewIds.length === 1 ? first : { ...first, viewId: 'merged:' + label }
+      // Preview the shared section on the leading profile with the union of targets.
+      // The backend merges LK first, independent of the order in the report label.
+      const ordered = inProfileMergeOrder(views.filter(v => viewIds.includes(v.viewId)))
+      const first = ordered[0]
+      const view = ordered.length === 1 ? first : { ...first, viewId: 'merged:' + ordered.map(v => v.viewId).join('+') }
       if (viewIds.length > 1) {
         const sections = (nodes: CompositionViewNode[]): CompositionViewNode[] => nodes.flatMap(node =>
           node.kind !== 'structure' ? [] : node.id === 'physics-motion-and-acceleration' ? [node] : sections(node.children))
@@ -778,6 +801,22 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       }
       const home = (id: string) => trail.get(id)!.at(-1)!
       arrow(tangent.id, speed[1])
+      if (land === 'de' && fullCourse) {
+        assert.deepEqual(edges.filter(e => e.backward), [], label)
+        const stage = home(find('5c44b9ba').id)
+        assert(stage.endsWith(':physics-seki'), label)
+        assert.equal(map.entries[stage].children?.[0], find('5c44b9ba').id, label)
+        const methods = 'physics-seki-methods'
+        for (const prefix of ['13b338eb', 'da26294f', 'd3c153b9']) {
+          const id = find(prefix).id
+          assert(trail.get(id)?.some(p => p.endsWith(':' + methods)), label + ': ' + id)
+          assert(!reading.seeds.has(id), label + ': preparation only')
+        }
+        for (const unit of ['physics-canonical-lower-electrical', 'physics-seki-mechanics']) {
+          assert(edges.some(e => e.unitOrder === 'declared' && e.source.endsWith(':' + methods)
+            && e.target.endsWith(':' + unit)), label + ': ' + unit)
+        }
+      }
       for (const ext of extensions.filter(e => !activeExtensions.includes(e))) {
         assert(!projection.units.some(u => u.id === ext.section), label)
         for (const id of [ext.goal.id, ext.deck.id, ext.exam.id]) {
@@ -845,8 +884,8 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       assert.equal(visibleGoalIds.has(tangentExam.id), !preparation)
       checkResources(view.viewId, reading, cart.id, unit.id, [measure.id, uniform.id, area.id])
     }
-    const partners = ['gk', 'lk'].map(level => {
-      const file = gym + '/composition-views/mathematik/de-' + land + '-' + stage + level + '.view.json'
+    const partners = levels.map(level => {
+      const file = gym + '/composition-views/mathematik/de-' + land + '-' + suffix(level) + '.view.json'
       const text = readFileSync(resolve(root, file), 'utf8')
       upperFiles[file] = sha(text)
       return JSON.parse(text) as CompositionView
@@ -860,9 +899,14 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     const concept = '09f47964-2cd0-410e-93ee-9632b582fc91'
     for (const m of partners) for (const p of views) {
       const { regular, trail, map, seeds } = earlyMap(catalog, graph, [m, p], [...targets(m), ...targets(p)])
-      for (const id of [axes, introduction, concept, functionValues, measure.id, accel.id]) regular(id)
+      const preparationOnly = lower ? (land === 'bw' ? [introduction, axes, functionValues] : [introduction]) : []
+      for (const id of [axes, introduction, concept, functionValues, measure.id, accel.id]) {
+        if (preparationOnly.includes(id)) assert(!seeds.has(id) && trail.has(id), m.viewId + ': ' + id)
+        else regular(id)
+      }
       const edges = [...trail.keys()].flatMap(id => getLearningScopeRelations(map, id))
       const context = m.viewId + '/' + p.viewId
+      if (land === 'de' && fullCourse) assert.deepEqual(edges.filter(e => e.backward), [], context)
       if (activeExtensions.length) {
         regular(rounding.id)
         const year = land === 'nw' ? 'j5-6' : 'j6'
@@ -894,10 +938,10 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert.equal(links.length, 1, context + ': ' + from + ' → ' + to)
         assert(!links[0].backward, context)
       }
-      const prefix = fullCourse ? 'math-layout-seki-' : 'math-acquisition-seki-'
+      const prefix = fullCourse || lower ? 'math-layout-seki-' : 'math-acquisition-seki-'
       const periods: Record<string, string> = {
         st: 'j5-6', nw: 'j5-6', ni: 'j5', sn: 'j5', bb: 'j7', hb: 'j7', sl: 'j7', mv: 'j7',
-        th: 'j7-8', hh: 'j7-8', rp: 'j7-8', sh: 'j7-8-9',
+        th: 'j7-8', hh: 'j7-8', rp: 'j7-8', sh: 'j7-8-9', be: 'j7', by: 'j7', bw: 'j7-8',
       }
       const year = land === 'de' ? (fullCourse ? 'j7' : 'math-layout-sekii-e') : prefix + periods[land]
       if (fullCourse) {
@@ -906,7 +950,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       }
       const models: Record<string, string> = {
         st: 'math-acquisition-seki-j7-8', sn: 'math-layout-sekii-j11-12', hh: 'math-layout-sekii-q1-q2',
-        de: fullCourse ? 'analysis-basics' : 'math-layout-sekii-e',
+        de: fullCourse ? 'analysis-basics' : 'math-layout-sekii-e', by: 'math-layout-seki-j8', bw: 'math-layout-seki-j7-8',
       }
       const model = models[land] ?? 'math-layout-sekii-e'
       assert(trail.get(axes)?.some(section => section.endsWith(':' + year)), context + ': ' + trail.get(axes))
@@ -916,7 +960,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
   }
 
   // One receipt per identical lesson and assessment, with the original learner choices as inputs.
-  const groups = { tacho: ['de', 'mv', 'sh', 'sl', 'sn'], acceleration: ['hh', 'rp', 'th'] }
+  const groups = { tacho: ['de', 'mv', 'sh', 'sl', 'sn'], acceleration: ['hh', 'rp', 'th', 'be', 'by', 'bw'] }
   for (const land of ['bb', 'st', 'hb', 'ni', 'nw', 'tacho', 'acceleration']) {
     const preparation = land !== 'st' && land !== 'tacho'
     const activeExtensions = extensions.filter(ext => land === 'hb' || (ext.name === 'prediction' && ['ni', 'nw'].includes(land)))
@@ -929,7 +973,8 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     }
     const members = land === 'tacho' || land === 'acceleration' ? groups[land] : [land]
     const labels = members.flatMap(code => {
-      const keys = checkCourse(code, 'sekii-', activeExtensions, upperFiles, upperOffers)
+      const entry = code === 'bw' || code === 'by' ? 'seki-' : 'sekii-'
+      const keys = checkCourse(code, entry, activeExtensions, upperFiles, upperOffers)
       if (!['st', 'sl', 'sn'].includes(code)) keys.push(...checkCourse(code, '', activeExtensions, upperFiles, upperOffers))
       return keys
     })

@@ -6,11 +6,62 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from progress_sprint_evidence import (CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, TANGENT, UNITS,
-                                      application_cases, exam_digest, motion_checks, review_digest, route_checks, shared_motion_checks)
+from progress_sprint_evidence import (CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, SUBJECTS, TANGENT, UNITS,
+                                      application_cases, exam_digest, first_measurement_checks, motion_checks,
+                                      review_digest, route_checks, shared_motion_checks)
 
 
 class SprintEvidenceTest(TestCase):
+    def test_first_measurement_needs_each_lesson_and_both_visits_on_one_account(self):
+        root = Path(__file__).resolve().parents[1]
+        changed = {}
+
+        def read(path):
+            return changed[path] if path in changed else (root / path).read_bytes()
+
+        def run():
+            routes = [("2.1", "early_motion", "", [("Sachsen · Klasse 6", True, ""), ("Saarland · Klasse 7", False, "")]),
+                      ("2.1", "motion_st", "", [("Sek I", True, "")])]
+            return [[ok for _, ok, _ in cases] for _, _, _, cases in
+                    first_measurement_checks(read, lambda path: json.loads(read(path)), routes)]
+
+        self.assertEqual(run(), [[True] * 3, [True, False, True]])
+        status = json.loads(read(STATUS))
+        unit, = [u for c in status["curricula"] if c["landscapeId"] == SUBJECTS["Physik"][1]
+                 for u in c["learningFlow"]["units"] if u["id"] == "S1.06"]
+        for suffix in ("SekI|G8|-", "CrossStage|G8|GK", "CrossStage|G8|LK", "CrossStage|G8|GK+LK"):
+            key = f"{SUBJECTS['Physik'][1]}|DE-SN|{suffix}"
+            profile, = [p for p in unit["projections"] if key in p.get("offeringIds", [])]
+            for mutation in ({"accepted": False}, {"offeringIds": []}, {"offeringIds": [key, key]}):
+                with self.subTest(offer=suffix, mutation=mutation), patch.dict(profile, mutation):
+                    changed[STATUS] = json.dumps(status).encode()
+                    self.assertEqual(run(), [[True] * 3, [False, False, True]])
+        changed.clear()
+        for file in ("first_diagram.md", "upper_two_visits.md"):
+            with self.subTest(file=file):
+                path = f"{UNITS}/applications/{file}"
+                changed[path] = read(path) + b"?"
+                self.assertEqual(run(), [[True] * 3, [False] * 3])
+                changed.clear()
+        trace = f"{UNITS}/applications/chat-two-visits.json"
+        changed[trace] = json.dumps(json.loads(read(trace))[:-1]).encode()
+        self.assertEqual(run(), [[True] * 3, [False] * 3])
+        changed.clear()
+        source = f"{GYM}/materials/physics/motion-reading.json"
+        lesson = json.loads(read(source))
+        del lesson["exercises"][0]["en"]["prompt"]
+        changed[source] = json.dumps(lesson).encode()
+        self.assertEqual(run(), [[True, True, False], [False] * 3])
+
+        for file, goal in (("mathematik/motion-coordinates", "af3d6bff"), ("physics/motion-reading", "13b338eb")):
+            changed.clear()
+            source = f"{GYM}/materials/{file}.json"
+            lesson = json.loads(read(source))
+            exercise, = [e for e in lesson["exercises"] if e["goalId"].startswith(goal)]
+            exercise["de"]["evidenceCriteria"] = []
+            changed[source] = json.dumps(lesson).encode()
+            self.assertEqual(run(), [[True] * 3, [False] * 3])
+
     def test_motion_practice_needs_registered_material_and_each_selectable_course(self):
         root = Path(__file__).resolve().parents[1]
         registry = "curricula/unit-learning-materials.json"
@@ -168,12 +219,34 @@ class SprintEvidenceTest(TestCase):
         self.assertEqual(valid[tacho], dict.fromkeys(["Ohne Landeswahl", "Mecklenburg-Vorpommern",
                          "Schleswig-Holstein", "Saarland · Oberstufe", "Sachsen · Oberstufe"], True))
         self.assertEqual(valid[acceleration], dict.fromkeys(["Hamburg", "Rheinland-Pfalz", "Thüringen"], True))
+        transfer = "cart_transfer"
+        self.assertEqual(valid[transfer], dict.fromkeys(["Berlin", "Bayern", "Baden-Württemberg · G8",
+                                                        "Baden-Württemberg · G9", "Rampe als Vorbereitung · 7 Angebote"], True))
+        ramp = "Rampe als Vorbereitung · 7 Angebote"
+        for item in ("materials/physics/motion-acceleration.json", "composition-views/mathematik/de-rp-seki-g9.view.json",
+                     "composition-views/physik/de-bw-sekii-lk.view.json", "quality/learning-units/applications/chat-ramp.json"):
+            self.assertEqual(results(f"{GYM}/{item}")[transfer], {**valid[transfer], ramp: False})
         for suffix, kind, name in (("DE-default|CrossStage|-|GK+LK", tacho, "Ohne Landeswahl"),
+                                   ("DE-RP|SekI|-|-", transfer, ramp),
+                                   ("DE-BW|SekII|-|GK+LK", transfer, ramp),
+                                   ("DE-BY|SekII|-|LK", transfer, ramp),
+                                   ("DE-BE|SekII|-|LK", transfer, "Berlin"),
+                                   ("DE-BY|CrossStage|G9|GK+LK", transfer, "Bayern"),
                                    ("DE-SL|SekII|-|LK", tacho, "Saarland · Oberstufe"),
                                    ("DE-TH|CrossStage|G8|GK+LK", acceleration, "Thüringen")):
             joint, = [p for p in courses if any(k.endswith("|" + suffix) for k in p.get("offeringIds", []))]
             with patch.dict(joint, accepted=False):
                 self.assertEqual(results()[kind], {**valid[kind], name: False})
+        g9 = "|DE-BW|SekI|G9|-"
+        shared, = [p for p in courses if any(k.endswith(g9) for k in p.get("offeringIds", []))]
+        with patch.dict(shared, offeringIds=[k for k in shared["offeringIds"] if not k.endswith(g9)]):
+            self.assertEqual(results()[transfer], {**valid[transfer], "Baden-Württemberg · G9": False})
+        with patch.dict(shared, accepted=False):
+            self.assertEqual(results()[transfer], {**valid[transfer], "Baden-Württemberg · G8": False,
+                                                    "Baden-Württemberg · G9": False})
+        stale = results(f"{GYM}/composition-views/mathematik/de-by-seki.view.json")
+        self.assertEqual(stale[transfer], {**valid[transfer], "Bayern": False})
+        self.assertEqual(stale[acceleration], valid[acceleration])
         stale = results(f"{GYM}/composition-views/physik/de-rp-lk.view.json")
         self.assertEqual(stale[acceleration], {**valid[acceleration], "Rheinland-Pfalz": False})
         stale = results(f"{GYM}/composition-views/physik/de-de-gym-physics-gk.view.json")

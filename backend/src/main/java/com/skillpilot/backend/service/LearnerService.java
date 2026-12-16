@@ -11429,6 +11429,9 @@ public class LearnerService {
         LinkedHashMap<String, FrontierGoal> options = new LinkedHashMap<>();
         buildBroaderFocusOptions(projection, currentFocusIds, mastery)
                 .forEach(option -> options.putIfAbsent(option.id(), option));
+        if (!projection.compositionViewIds().isEmpty()) {
+            addViewPreparationOptions(learner, projection, currentFocusIds, mastery, options);
+        }
         CatalogUnitsByRule.Trees catalogTrees = projection.catalogTrees();
         for (DeclaredCourseUnits.Unit unit : projection.declaredUnits().units()) {
             if (currentFocusIds.contains(unit.focusId())) continue;
@@ -11944,6 +11947,16 @@ public class LearnerService {
                     plannedIds,
                     mastery,
                     ordinaryWaivers);
+            if ((!allowSideEffects || scopeExpansionOptions.isEmpty()) && !scopeCompleted
+                    && !goalProjection.compositionViewIds().isEmpty()
+                    && enteredStrictUnit(learner, goalProjection, plannedIds, mastery)) {
+                FrontierGoal option = withMissingPreparation(learner, goalProjection, plannedIds.getFirst(),
+                        focusTargetAtoms, mastery, ordinary);
+                if (option != null) {
+                    scopeExpansionOptions = new ArrayList<>(scopeExpansionOptions);
+                    scopeExpansionOptions.add(option);
+                }
+            }
         }
 
         CompletionWorkflowState projectedNavigation = completionWorkflow(learner);
@@ -12832,6 +12845,104 @@ public class LearnerService {
             return false;
         }
         return goal.tags().stream().anyMatch(tag -> "memorization".equals(tag) || tag.startsWith("srs-deck:"));
+    }
+
+    private void addViewPreparationOptions(Learner learner, GoalProjection projection, List<String> currentFocusIds,
+            Map<String, Double> mastery, Map<String, FrontierGoal> options) {
+        // Reoffer the same selection to explicit navigation as to a blocked coach context.
+        String active = learner.getActiveGoalId();
+        if (enteredStrictUnit(learner, projection, currentFocusIds, mastery)
+                && (active == null || mastery.getOrDefault(active, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD
+                    || !projectedAtomicTargetIds(currentFocusIds, projection).contains(active))) {
+            var machine = getCoachLearnerState(learner.getSkillpilotId()).stateMachine();
+            if (machine != null && "setScope".equals(machine.requiredAction())) {
+                for (FrontierGoal option : machine.goalOptions()) {
+                    if (currentFocusIds.getFirst().equals(option.id()) && option.selectionGoalIds().size() > 1) {
+                        options.putIfAbsent(option.id(), option);
+                    }
+                }
+            }
+        }
+        // A learner who selected a unit together with some preparation can narrow
+        // the focus to that unit again. No automatic focus change on completion.
+        if (currentFocusIds.size() > 1) {
+            var units = currentFocusIds.stream()
+                    .filter(id -> !isAtomicGoal(projection.visibleGoals().get(id))).toList();
+            if (enteredStrictUnit(learner, projection, units, mastery) && currentFocusIds.stream()
+                    .filter(id -> !units.contains(id))
+                    .allMatch(id -> mastery.getOrDefault(id, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD)) {
+                FrontierGoal unit = focusNavigationGoal(units.getFirst(), projection, "Module");
+                if (unit != null) options.putIfAbsent(unit.id(), unit);
+            }
+        }
+    }
+
+    private boolean enteredStrictUnit(Learner learner, GoalProjection projection, List<String> focus,
+            Map<String, Double> mastery) {
+        return focus.size() == 1 && isCompositionStructureGoalId(focus.getFirst())
+                && Boolean.TRUE.equals(learner.getStrictMode())
+                && !Boolean.TRUE.equals(learner.getFollowLearningPlans())
+                && !completionRouteOwnsNavigation(learner) && pendingUnitEntry(learner) == null
+                && projectedOpenings(projection).stream().anyMatch(unit -> unit.focusId().equals(focus.getFirst())
+                    && unit.openingId() != null
+                    && mastery.getOrDefault(unit.openingId(), 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD
+                    && projection.targetGoalIds().contains(unit.openingId())
+                    && isAtomicGoal(projection.visibleGoals().get(unit.openingId()))
+                    && isOrientationGoal(projection.visibleGoals().get(unit.openingId()))
+                    && projectedAtomicTargetIds(focus, projection).contains(unit.openingId()));
+    }
+
+    /** Keep an entered unit in view when the strict frontier waits for knowledge taught elsewhere.
+     * Only offer accepted, ordinary learning goals. Existing wider choices stay available for
+     * examinations, decks and plans. No change of focus until the learner selects the option. */
+    private FrontierGoal withMissingPreparation(Learner learner, GoalProjection projection, String unitId,
+            Set<String> focusAtoms, Map<String, Double> mastery, FrontierCompletion completion) {
+        Set<String> missing = new java.util.TreeSet<>();
+        try {
+            var topology = frontierPrerequisiteCompiler.normalizePrerequisites(prerequisiteGraph(learner, projection));
+            for (String id : focusAtoms) {
+                if (!completion.waived().contains(id) && mastery.getOrDefault(id, 0.0) < PLANNING_SCOPE_MASTERY_THRESHOLD
+                        && isAtomicGoal(projection.visibleGoals().get(id))) {
+                    missing.addAll(topology.transitivePrerequisites(id));
+                    // A pending card can depend on origins outside the static deck graph.
+                    for (String origin : completion.pendingCardOrigins().getOrDefault(id, Set.of())) {
+                        if (focusAtoms.contains(origin) || completion.waived().contains(origin)
+                                || mastery.getOrDefault(origin, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD) continue;
+                        missing.add(origin);
+                        missing.addAll(topology.transitivePrerequisites(origin));
+                    }
+                }
+            }
+        } catch (CompletionCompilationException unavailable) {
+            return null;
+        }
+        missing.removeAll(focusAtoms);
+        missing.removeAll(completion.waived());
+        missing.removeIf(id -> mastery.getOrDefault(id, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD);
+        // Keep the focus within the 64-ID limit of the coach tools.
+        if (missing.isEmpty() || missing.size() >= 64) return null;
+        for (String id : missing) {
+            LearningGoal goal = projection.visibleGoals().get(id);
+            if (goal == null || !projection.targetGoalIds().contains(id) || !isProjectedTargetFocus(id, projection)
+                    || !isAtomicGoal(goal) || isSrsGoal(goal) || CompletionProfileCompiler.isAssessment(goal)) return null;
+        }
+        // A mixed focus does not add another unit's opening. Never offer an
+        // entry that would skip one required for the same atoms on their own.
+        Set<String> openings = new HashSet<>();
+        includeGuidedOpeningsInAtomFocus(learner, projection, List.copyOf(missing), openings);
+        if (!openings.isEmpty()) return null;
+        var selected = new ArrayList<>(List.of(unitId));
+        selected.addAll(missing);
+        if (filterAtomicFrontier(getUncompactedRichFrontierForFocus(learner.getSkillpilotId(), selected))
+                .stream().noneMatch(goal -> missing.contains(goal.id()))) return null;
+        FrontierGoal unit = focusNavigationGoal(unitId, projection, "Broader focus");
+        if (unit == null) return null;
+        return new FrontierGoal(unit.id(), "Vorwissen für „" + unit.title() + "“ nachholen",
+                "Erarbeite das fehlende Vorwissen und lerne dann in dieser Einheit weiter.",
+                unit.type(), unit.nodeKind(), unit.semanticKind(), unit.reason(), unit.tags(), unit.resourceLinks(),
+                unit.sourceRef(), unit.sourceLicense(), unit.sourceLicenseUrl(), null, false, selected, null)
+                .withEnglishText("Prerequisites for “" + (unit.titleEn() == null ? unit.title() : unit.titleEn()) + "”",
+                        "Learn the missing prerequisites and continue in this unit.");
     }
 
     /**

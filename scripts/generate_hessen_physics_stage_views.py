@@ -414,6 +414,17 @@ def undo_measurement_sections(view):
                 or any("learningUnit" in node for node in walk(result["rootNodes"]))):
             raise ValueError("Review motion view scope " + view["viewId"])
         placement = MOTION_PLACEMENTS[state]
+        if result["scope"]["stage"] == "CrossStage" and UPPER_MOTION in sections:
+            # The source planner discards the generated exams and restores their
+            # original placement. Keep the two teaching references in order.
+            siblings = sections[placement.cart_topic]["children"]
+            at = siblings.index(sections[UPPER_MOTION])
+            cart = sections[MOTION_SECTION]
+            exam = {"kind": "goalEntry", "goalId": motion_tasks()[MOTION_TANGENT]}
+            expected = motion_with_speed(cart, [], {"kind": "canonicalSubtree", "goalId": MOTION_TANGENT}, exam)
+            if siblings[at] != expected:
+                raise ValueError("Unexpected second visit in " + view["viewId"])
+            siblings[at:at + 1] = [cart, *sections[UPPER_SPEED]["children"]]
         groups = [(placement.measurement_topic, MEASUREMENT_SECTION, [MEASUREMENT_OPENING, MOTION_CORE[0], MOTION_MEASUREMENT])]
         if placement.cart_in_seki or result["scope"]["stage"] != "SekI":
             tasks = motion_tasks()
@@ -442,7 +453,7 @@ def undo_measurement_sections(view):
     return result
 
 
-def author_measurement_sections(view, tasks):
+def author_measurement_sections(view, tasks, *, join_speed=True):
     """Teach speed by measurement first. Assess the signed model only in the later section."""
     state = view["scope"].get("jurisdiction")
     lower = view["scope"]["stage"] == "SekI"
@@ -486,6 +497,16 @@ def author_measurement_sections(view, tasks):
     laws.insert(at, motion_cart_section(take, tasks, measured_earlier=True))
     if lower:
         laws[at + 1] = tangent_preparation(parent, laws[at + 1])
+    elif join_speed:
+        # The experiment is already known. Finish the second visit with the
+        # same independent speed task as in the direct upper-stage course.
+        tangent = take(MOTION_TANGENT)
+        exam = take(tasks[MOTION_TANGENT])
+        if (tangent != {"kind": "canonicalSubtree", "goalId": MOTION_TANGENT}
+                or exam != {"kind": "goalEntry", "goalId": tasks[MOTION_TANGENT]}
+                or laws[at + 1].get("goalId") != ACCELERATION):
+            raise ValueError("Unexpected second visit in " + view["viewId"])
+        laws[at] = motion_with_speed(laws[at], [], tangent, exam)
 
 
 def motion_tasks():
@@ -733,6 +754,95 @@ def separate_motion(view, parent, group, *, restore=False):
         raise ValueError("Check motion entry and transfer in " + view["viewId"])
 
 
+def place_national_rate(sections, *, restore):
+    """The measured change per interval belongs with the measurements in both national layouts."""
+    data = sections["physics-seki-measurement-foundations"]
+    prior = sections["physics-required-preparation-physics-seki"]["children"]
+    rate = "13b338eb-f761-5817-9058-11043b9cb253"
+    if restore:
+        data["label"] = "Messgrundlagen für die bereits vorgesehenen Auswertungen"
+        del data["labelEn"]
+        slot, = (i for i, n in enumerate(prior) if n.get("goalId") == "06194412-59dc-5768-96e0-71ca206b473c")
+        row = data["children"].pop(1)
+        prior.insert(slot, row)
+    else:
+        data.update(label="Messwerte erfassen und auswerten", labelEn="Recording and interpreting measurements")
+        row, = (n for n in prior if n.get("goalId") == rate)
+        prior.remove(row)
+        data["children"].insert(1, row)
+    if row.get("goalId") != rate or not row.get("acquisitionPlacement") or row.get("projectionRole") != "prerequisiteOnly":
+        raise ValueError("Changed role or placement of the national rate preparation")
+
+
+def national_lower_measurements(view, *, restore):
+    """In the lower-only course the measurement unit is a sibling of mechanics."""
+    sections = {n["id"]: n for n in walk(view["rootNodes"]) if n.get("kind") == "structure"}
+    stage = sections["physics-seki"]
+    units, order = stage["children"], stage["childOrder"]["after"]
+    data = sections["physics-seki-measurement-foundations"]
+    mechanics = sections["physics-canonical-lower-topic-9645f0d8-43a3-5f29-873c-daa5ace638db"]
+    if restore and units[-1] == data:
+        return
+    # The two original predecessors still reach mechanics through measurement.
+    prior = [{"unit": mechanics["id"], "after": edge["after"]} for edge in order if edge["unit"] == data["id"]]
+    link = {"unit": mechanics["id"], "after": data["id"]}
+    if restore:
+        if order.pop(0) != link or units.pop(units.index(mechanics) - 1) != data:
+            raise ValueError("Check the national lower-stage measurement order")
+        units.append(data)
+        order[:0] = prior
+    else:
+        if len(prior) != 2 or order[:2] != prior or units.pop() != data:
+            raise ValueError("Check the national lower-stage measurement source")
+        units.insert(units.index(mechanics), data)
+        order[:2] = [link]
+    place_national_rate(sections, restore=restore)
+
+
+def national_measurement_methods(sections, *, restore):
+    """Both the solar cell and the spring need experimental design. Neither needs the other topic."""
+    methods = sections["physics-seki-methods"]
+    basics = sections["physics-methods-k3-preparation"]
+    data = sections["physics-seki-measurement-foundations"]
+    circuit = sections["physics-seki-voltage-circuits-safety-batch-011"]
+    lab = sections["physics-required-preparation-" + circuit["id"]]
+    order = sections["physics-seki"]["childOrder"]["after"]
+    mechanics, = (edge for edge in order if edge["unit"] == "physics-seki-mechanics")
+    electricity = "physics-canonical-lower-electrical"
+    energy = {"unit": "physics-seki-energy", "after": electricity}
+    links = [{"unit": node["id"], "after": basics["id"]} for node in (lab, data)]
+    # The subject outlook introduces every branch, not just the methods chapter.
+    stage = sections["physics-seki"]["children"]
+    opening = {"kind": "canonicalSubtree", "goalId": FIRST_PHYSICS}
+    if restore:
+        if lab in circuit["children"]:  # Published layout before the shared preparation.
+            return
+        if not stage or stage[0] != opening:
+            raise ValueError("Check the national subject introduction")
+        methods["children"].insert(0, stage.pop(0))
+        if (methods["children"].pop(2) != lab or order.pop() != energy
+                or methods["childOrder"]["after"] != links or mechanics["after"] != methods["id"]):
+            raise ValueError("Check the national experiment sequence")
+        methods["childOrder"]["after"] = []
+        mechanics["after"] = electricity
+        circuit["children"].insert(0, lab)
+        lab["label"] = "Notwendige Grundlagen"
+        del lab["labelEn"]
+    else:
+        if (circuit["children"].pop(0) != lab or methods["childOrder"]["after"]
+                or mechanics["after"] != electricity):
+            raise ValueError("Check the national experiment source")
+        if methods["children"][0] != opening:
+            raise ValueError("Check the national subject introduction source")
+        methods["children"].insert(2, lab)
+        stage.insert(0, methods["children"].pop(0))
+        methods["childOrder"]["after"] = links
+        mechanics["after"] = methods["id"]
+        order.append(energy)
+        lab.update(label="Vom Beobachten zum Versuch", labelEn="From observation to experiment")
+    place_national_rate(sections, restore=restore)
+
+
 def national_motion(view, *, restore=False):
     """Only the national course uses this fallback. The Abitur paper itself stays in the Abitur."""
     if "jurisdiction" in view["scope"]:
@@ -760,6 +870,7 @@ def national_motion(view, *, restore=False):
     )]
     order = upper["childOrder"]["after"]
     if restore:
+        national_measurement_methods(sections, restore=True)
         if order[:len(links)] != links or upper["children"].pop(0) != lesson:
             raise ValueError("Changed national motion unit in " + view["viewId"])
         del order[:len(links)]
@@ -771,10 +882,23 @@ def national_motion(view, *, restore=False):
     else:
         if lower["childOrder"]["after"].pop() != source or lower["children"].pop() != lesson:
             raise ValueError("Changed national motion source in " + view["viewId"])
+        national_measurement_methods(sections, restore=False)
         upper["children"].insert(0, lesson)
         order[:0] = links
         lesson.update(label="Bewegung, Kräfte und mechanische Arbeit", labelEn="Motion, forces and mechanical work")
         part.update(label="Ort, Geschwindigkeit und Beschleunigung", labelEn="Position, velocity and acceleration")
+
+
+def motion_with_speed(cart, extensions, tangent, follow, *, include_acceleration=False):
+    speed = structure(UPPER_SPEED, "Momentangeschwindigkeit", [tangent, follow])
+    speed["labelEn"] = "Instantaneous velocity"
+    if include_acceleration:
+        speed.update(label="Von der Momentangeschwindigkeit zur Beschleunigung",
+                     labelEn="From instantaneous velocity to acceleration")
+    group = structure(UPPER_MOTION, "Bewegungen messen und erklären", [cart, *extensions, speed])
+    group["labelEn"] = "Measuring and explaining motion"
+    group["childOrder"] = motion_order(group["children"])
+    return group
 
 
 def place_upper_motion(view):
@@ -816,8 +940,6 @@ def place_upper_motion(view):
             raise ValueError("Review spectrum foundations in " + view["viewId"])
         parent["label"] = "Grundlagen von der Bewegung bis zu den Spektrallinien"
         parent["labelEn"] = "Foundations from motion to spectral lines"
-    speed = structure(UPPER_SPEED, "Momentangeschwindigkeit", [tangent, follow])
-    speed["labelEn"] = "Instantaneous velocity"
     extensions = measurement_extensions(state)
     rounding = rounding_entry(extensions)
     if rounding is not None:
@@ -825,13 +947,9 @@ def place_upper_motion(view):
         if at < 1 or rows[at - 1] != rounding:
             raise ValueError("Review the original rounding placement in " + view["viewId"])
         rows.pop(at - 1)
-    group = structure(UPPER_MOTION, "Bewegungen messen und erklären", [cart, *extensions, speed])
-    group["labelEn"] = "Measuring and explaining motion"
-    group["childOrder"] = motion_order(group["children"])
+    group = motion_with_speed(cart, extensions, tangent, follow,
+                              include_acceleration=state in {"DE-RP", "DE-HH", "DE-TH"})
     children[start:start + len(order)] = [group, *middle]
-    if state in {"DE-RP", "DE-HH", "DE-TH"}:
-        speed.update(label="Von der Momentangeschwindigkeit zur Beschleunigung",
-                     labelEn="From instantaneous velocity to acceleration")
     separate_motion(view, parent, group)
     national_motion(view)
 
@@ -889,6 +1007,102 @@ def undo_upper_motion(view):
     return result
 
 
+# Boundaries in the approved source order. The cart leads to acceleration
+# even where unrelated topics used to separate the two parts of the lesson.
+CART_SUCCESSORS = {
+    "DE-BE": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+    "DE-BW": "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+    "DE-BY": "68c90ba6-c438-463c-9a53-cf61062d416a",
+}
+
+
+def cart_with_acceleration(view, *, restore=False):
+    anchor = CART_SUCCESSORS.get(view["scope"].get("jurisdiction"))
+    if not anchor:
+        return view
+    marker = UPPER_MOTION if restore else MOTION_SECTION
+    if not any(n.get("id") == marker for n in walk(view["rootNodes"])):
+        return view
+    result = copy.deepcopy(view) if restore else view
+    parent, = (n for n in walk(result["rootNodes"]) if any(
+        c.get("id") == marker for c in n.get("children", [])))
+    rows = parent["children"]
+    at, = [i for i, n in enumerate(rows) if n.get("id") == marker]
+    by_lower = result["viewId"] == "de-by-gym-seki-physics"
+    if restore:
+        cart, speed = rows[at]["children"]
+        tangent, follow = speed["children"]
+    else:
+        cart, tangent = rows[at:at + 2]
+        follow = rows.pop(reference_index(rows, anchor) - 1)
+    if by_lower and tangent.get("id") != "physics-required-preparation-physics-by-ph8-3":
+        raise ValueError("Check Bavarian cart preparation")
+    reference = tangent["children"][0] if by_lower else tangent
+    if (cart.get("id") != MOTION_SECTION or reference.get("goalId") != MOTION_TANGENT
+            or reference.get("projectionRole") != "prerequisiteOnly"
+            or follow.get("goalId") != ACCELERATION or follow.get("projectionRole") == "prerequisiteOnly"):
+        raise ValueError("Check cart and acceleration in " + view["viewId"])
+    group = motion_with_speed(cart, [], tangent, follow, include_acceleration=True)
+    if restore:
+        if group != rows[at]:
+            raise ValueError("Changed cart continuation in " + view["viewId"])
+        rows[at:at + 1] = [cart, tangent]
+        pos = reference_index(rows, anchor)
+        rows.insert(pos, follow)
+        if by_lower:
+            parent["childOrder"] = motion_order([cart, tangent])
+    else:
+        if by_lower and parent.pop("childOrder") != motion_order([cart, tangent]):
+            raise ValueError("Unexpected order of the Bavarian preparation")
+        rows[at:at + 2] = [group]
+    return result
+
+
+def bw_cart(view, *, restore=False):
+    """Use the same cart in years 7/8. Keep the methods between tangent and area in the source plan."""
+    if view["viewId"] not in {"de-bw-gym-seki-physics", "de-bw-gym-physics-gk", "de-bw-gym-physics-lk"}:
+        return view
+    if restore and not any(n.get("id") == MOTION_SECTION for n in walk(view["rootNodes"])):
+        return view
+    result = copy.deepcopy(view) if restore else view
+    sections = {n["id"]: n for n in walk(result["rootNodes"]) if "id" in n}
+    lesson = sections["physics-bw-j7-8-topic-050e9dacf9ec"]["children"]
+    practice = sections["physics-bw-unit-j7-8-practice"]["children"]
+    tangent = reference_index(lesson, MOTION_TANGENT)
+    if lesson[tangent].get("projectionRole") != "prerequisiteOnly" or not lesson[tangent].get("acquisitionPlacement"):
+        raise ValueError("Check BW speed preparation in " + view["viewId"])
+    area = reference_index(lesson, ACCELERATION)
+    tasks = motion_tasks()
+    deck = {"kind": "goalEntry", "goalId": MOTION_DECK}
+    if restore:
+        cart = sections[MOTION_SECTION]
+        entries = {node["goalId"]: node for node in cart["children"]}
+        if (lesson[tangent - 1] != cart or cart != motion_cart_section(entries.pop, tasks)
+                or practice.count(deck) != 1):
+            raise ValueError("Changed BW motion unit in " + view["viewId"])
+        _, measurement, task, uniform, uniform_exam, displacement, displacement_exam = cart["children"]
+        lesson[area:area] = [displacement, displacement_exam]
+        lesson[tangent - 1:tangent] = [measurement, uniform, uniform_exam]
+        practice.remove(deck)
+        insert = task
+    else:
+        if any(n.get("goalId") in {MOTION_OPENING, MOTION_DECK} for n in walk(result["rootNodes"])):
+            raise ValueError("Duplicate BW motion opening or deck in " + view["viewId"])
+        task = practice.pop(reference_index(practice, MOTION_MEASUREMENT))
+        refs = {n["goalId"]: n for n in [*lesson[tangent - 3:tangent], *lesson[area - 2:area], task]}
+        cart = motion_cart_section(refs.pop, tasks)
+        if refs or lesson[tangent - 3:tangent] != [cart["children"][i] for i in (1, 3, 4)] or (
+                lesson[area - 2:area] != cart["children"][5:]):
+            raise ValueError("Check BW motion placement in " + view["viewId"])
+        del lesson[area - 2:area]
+        lesson[tangent - 3:tangent] = [cart]
+        insert = deck
+    at = next(i for i, n in enumerate(practice) if n.get("projectionRole") != "prerequisiteOnly"
+              and n.get("goalId", "") > insert["goalId"])
+    practice.insert(at, insert)
+    return result
+
+
 def motion_generation_input(view):
     """The source-year planners see the original references. Rebuild the unit's own tasks after selection."""
     # Check before unpacking. The planner strips the diagram tasks and
@@ -897,7 +1111,11 @@ def motion_generation_input(view):
         if section.get("id") == MOTION_SECTION and any(
                 n.get("projectionRole") == "prerequisiteOnly" for n in section["children"]):
             raise ValueError("S1.06 needs regular references in " + view["viewId"])
-    view = undo_measurement_sections(undo_upper_motion(view))
+    if view["viewId"] == "de-de-gym-seki-physics":
+        view = copy.deepcopy(view)
+        national_lower_measurements(view, restore=True)
+    view = cart_with_acceleration(view, restore=True)
+    view = bw_cart(undo_measurement_sections(undo_upper_motion(view)), restore=True)
     own = set(motion_tasks().values())
     if not any(n.get("goalId") in own for n in walk(view["rootNodes"])):
         return view
@@ -932,16 +1150,18 @@ def motion_generation_input(view):
 
 
 def author_motion_tasks(view):
-    result = author_motion_assessments(view)
+    result = bw_cart(author_motion_assessments(view))
     if upper_motion(result):
         place_upper_motion(result)
     author_measurement_sections(result, motion_tasks())
+    if result["viewId"] == "de-de-gym-seki-physics":
+        national_lower_measurements(result, restore=False)
     if view["viewId"] == "de-by-gym-seki-physics":
         topic, = (n for n in walk(result["rootNodes"]) if n.get("id") == "physics-by-ph8-3")
         siblings = topic["children"]
         at, = [i for i, n in enumerate(siblings) if n.get("goalId") == MOTION_TANGENT]
         siblings[at] = tangent_preparation(topic, siblings[at])
-    return result
+    return cart_with_acceleration(result)
 
 
 def author_motion_assessments(view):

@@ -471,9 +471,20 @@ for (const { path, data } of earlyMotionViews) {
   assert(packaged, path)
   assert.deepEqual(packaged.data.rootNodes, data.rootNodes, `${path}: retain every placement and its order`)
   const nodes = viewNodes(packaged.data.rootNodes)
+  const full = !path.endsWith('-seki.view.json')
+  const groups = nodes.filter(node => node.kind === 'structure' && node.id === 'physics-motion-and-acceleration')
+  assert.equal(groups.length, Number(full), path)
   const sections = nodes.flatMap(node => {
     if (node.kind !== 'structure' || !node.id.startsWith('physics-motion-')) return []
-    assert.equal(node.children[0]?.kind, 'goalEntry', `${path}: ${node.id} opening`)
+    if (node.id === 'physics-motion-and-acceleration') {
+      assert.deepEqual(node.children.map(child => child.kind === 'structure' && child.id),
+        ['physics-motion-cart', 'physics-motion-speed'], path)
+      assert.deepEqual(node.childOrder, { after: [{ unit: 'physics-motion-speed', after: 'physics-motion-cart' }] }, path)
+      return []
+    }
+    if (node.id === 'physics-motion-speed') {
+      assert.deepEqual(node.children.map(child => child.kind), ['canonicalSubtree', 'goalEntry'], path)
+    } else assert.equal(node.children[0]?.kind, 'goalEntry', `${path}: ${node.id} opening`)
     return [[node.id, ...node.children.map(child => {
       assert(typeof child.goalId === 'string' && physicsIds.has(child.goalId) && child.projectionRole !== 'prerequisiteOnly', node.id)
       return child.goalId.slice(0, 8)
@@ -483,6 +494,7 @@ for (const { path, data } of earlyMotionViews) {
   if (!path.endsWith('/de-sl-seki.view.json')) {
     expected.push(['physics-motion-cart', 'd848a3f7', '971beafa', '74cc92a7', '1e459a1b', '092df3f3'])
   }
+  if (full) expected.push(['physics-motion-speed', 'bf8517a9', '235a6d5f'])
   assert.deepEqual(sections, expected, path)
   if (path.includes('/de-st-')) {
     const lower = path.endsWith('/de-st-seki.view.json')
@@ -490,7 +502,8 @@ for (const { path, data } of earlyMotionViews) {
       && node.children.some(child => child.kind === 'structure' ? child.id === id : child.goalId === id)
       ? [node.id] : [])
     assert.deepEqual(parents('physics-motion-measurement'), ['physics-st-j6-topic-dc91c82d464d'], path)
-    assert.deepEqual(parents('physics-motion-cart'), ['physics-st-j9-topic-c3f9e8323c3a'], path)
+    assert.deepEqual(parents(lower ? 'physics-motion-cart' : 'physics-motion-and-acceleration'),
+      ['physics-st-j9-topic-c3f9e8323c3a'], path)
     const deck = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
     assert.deepEqual(nodes.filter(node => node.goalId === deck).map(node => node.projectionRole ?? 'target'), ['target'], path)
     if (lower) assert.deepEqual(parents(deck), ['physics-st-unit-j9-practice'], path)

@@ -18,6 +18,10 @@
           "label": "Sekundarstufe I",
           "children": [
             {
+              "kind": "canonicalSubtree",
+              "goalId": "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+            },
+            {
               "kind": "structure",
               "id": "physics-required-preparation-physics-seki",
               "label": "Notwendige Grundlagen",
@@ -418,12 +422,6 @@
                 },
                 {
                   "kind": "goalEntry",
-                  "goalId": "13b338eb-f761-5817-9058-11043b9cb253",
-                  "projectionRole": "prerequisiteOnly",
-                  "acquisitionPlacement": true
-                },
-                {
-                  "kind": "goalEntry",
                   "goalId": "06194412-59dc-5768-96e0-71ca206b473c",
                   "projectionRole": "prerequisiteOnly",
                   "acquisitionPlacement": true
@@ -538,10 +536,6 @@
               "label": "Denk- und Arbeitsweisen der Physik (Sek I)",
               "children": [
                 {
-                  "kind": "canonicalSubtree",
-                  "goalId": "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
-                },
-                {
                   "kind": "structure",
                   "id": "physics-methods-k3-preparation",
                   "label": "Arbeitsweisen: notwendige Vorbereitung",
@@ -570,12 +564,38 @@
                 },
                 {
                   "kind": "structure",
+                  "id": "physics-required-preparation-physics-seki-voltage-circuits-safety-batch-011",
+                  "label": "Vom Beobachten zum Versuch",
+                  "children": [
+                    {
+                      "kind": "goalEntry",
+                      "goalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+                      "projectionRole": "prerequisiteOnly",
+                      "acquisitionPlacement": true
+                    },
+                    {
+                      "kind": "goalEntry",
+                      "goalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+                      "projectionRole": "prerequisiteOnly",
+                      "acquisitionPlacement": true
+                    }
+                  ],
+                  "labelEn": "From observation to experiment"
+                },
+                {
+                  "kind": "structure",
                   "id": "physics-seki-measurement-foundations",
-                  "label": "Messgrundlagen für die bereits vorgesehenen Auswertungen",
+                  "label": "Messwerte erfassen und auswerten",
                   "children": [
                     {
                       "kind": "goalEntry",
                       "goalId": "8aff7aac-321b-5172-ac55-877876bfd2cd"
+                    },
+                    {
+                      "kind": "goalEntry",
+                      "goalId": "13b338eb-f761-5817-9058-11043b9cb253",
+                      "projectionRole": "prerequisiteOnly",
+                      "acquisitionPlacement": true
                     },
                     {
                       "kind": "goalEntry",
@@ -627,11 +647,21 @@
                       "kind": "goalEntry",
                       "goalId": "16bfb017-53d6-5328-a4e3-2e2b4e4398a9"
                     }
-                  ]
+                  ],
+                  "labelEn": "Recording and interpreting measurements"
                 }
               ],
               "childOrder": {
-                "after": []
+                "after": [
+                  {
+                    "unit": "physics-required-preparation-physics-seki-voltage-circuits-safety-batch-011",
+                    "after": "physics-methods-k3-preparation"
+                  },
+                  {
+                    "unit": "physics-seki-measurement-foundations",
+                    "after": "physics-methods-k3-preparation"
+                  }
+                ]
               }
             },
             {
@@ -824,25 +854,6 @@
                   "id": "physics-seki-voltage-circuits-safety-batch-011",
                   "label": "Spannung, Schaltungen und Sicherheit (Sek I)",
                   "children": [
-                    {
-                      "kind": "structure",
-                      "id": "physics-required-preparation-physics-seki-voltage-circuits-safety-batch-011",
-                      "label": "Notwendige Grundlagen",
-                      "children": [
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
-                          "projectionRole": "prerequisiteOnly",
-                          "acquisitionPlacement": true
-                        },
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
-                          "projectionRole": "prerequisiteOnly",
-                          "acquisitionPlacement": true
-                        }
-                      ]
-                    },
                     {
                       "kind": "structure",
                       "id": "physics-open-32111497-d5ca-453e-906d-d352f885b126",
@@ -1851,7 +1862,7 @@
               },
               {
                 "unit": "physics-seki-mechanics",
-                "after": "physics-canonical-lower-electrical"
+                "after": "physics-seki-methods"
               },
               {
                 "unit": "physics-seki-heat",
@@ -1900,6 +1911,10 @@
               {
                 "unit": "physics-seki-practice-assessments",
                 "after": "b034-preserved-rootNodes-0-children-13-children-9"
+              },
+              {
+                "unit": "physics-seki-energy",
+                "after": "physics-canonical-lower-electrical"
               }
             ]
           }

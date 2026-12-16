@@ -342,6 +342,8 @@ def shared_motion_checks(read, document):
              for u in (c.get("learningFlow") or {}).get("units", []) if u["id"] == "S1.06"]
     offers = [key for p in (units[0]["projections"] if len(units) == 1 else [])
               if p.get("accepted") is True for key in p.get("offeringIds", [])]
+    # The same cart and the same three exams can start before the upper years.
+    # Retain the previous sprint's scope. Every selection needs its actual placement.
     for route, task, title, countries in groups:
         profiles = []
         complete = {}
@@ -360,6 +362,104 @@ def shared_motion_checks(read, document):
             profiles.append((label, tuple(names)))
         cases = application_cases(read, "physik", task, route=route, profiles=profiles)
         yield "2.1", route, title, [(name, ok and complete[name], link) for name, ok, link in cases]
+        if route != "upper_acceleration":
+            continue
+
+        transfer = []
+        for state, duration, label in (("be", "-", "Berlin"), ("by", "G9", "Bayern"),
+                                        ("bw", "G8", "Baden-Württemberg · G8"), ("bw", "G9", "Baden-Württemberg · G9")):
+            prefix = f"{physics}|DE-{state.upper()}|"
+            names = [f"de-{state}-gk", f"de-{state}-lk"]
+            choices = [f"CrossStage|{duration}|{course}" for course in ("GK", "LK", "GK+LK")]
+            if state == "be":
+                names.extend(["de-be-sekii-gk", "de-be-sekii-lk"])
+                choices.extend(f"SekII|-|{course}" for course in ("GK", "LK", "GK+LK"))
+            else:
+                names.append(f"de-{state}-seki")
+                choices.append(f"SekI|{duration}|-")
+            transfer.append((label, tuple(names)))
+            complete[label] = all(offers.count(prefix + key) == 1 for key in choices)
+        cases = application_cases(read, "physik", task, route=route, profiles=transfer)
+        regular = [(name, ok and complete[name], link) for name, ok, link in cases]
+        # The same five skills can serve as preparation without a cart exam or deck.
+        required = [f"{physics}|DE-RP|SekI|-|-", *(
+            f"{physics}|DE-{land}|SekII|-|{level}" for land in ("BY", "BW") for level in ("GK", "LK", "GK+LK"))]
+        report = f"{UNITS}/applications/upper_ramp.md"
+        valid = all(offers.count(key) == 1 for key in required) and (
+            reviewed_applications(read).get("ramp") == ramp_digest(read, report))
+        yield "2.1", "cart_transfer", "Von der Umkehr zur Beschleunigung", [
+            *regular, ("Rampe als Vorbereitung · 7 Angebote", valid, report)]
+
+
+def ramp_digest(read, report):
+    tests = "backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1"
+    reviews = f"{UNITS}/math-physics-learning-flow-20261214-upper-motion-v1"
+    files = [f"{GYM}/materials/physics/motion-acceleration.json", f"{UNITS}/applications/chat-ramp.json",
+             f"{reviews}/assessment-ramp.md", f"{reviews}/review-ramp.json",
+             tests + "MotionPreparationIntegrationTest.java", tests + "SectionWalkSupport.java"]
+    for subject in ("physik", "mathematik"):
+        base = f"{GYM}/composition-views/{subject}/de-"
+        files.extend(base + f"{land}-sekii-{level}.view.json" for land in ("by", "bw") for level in ("gk", "lk"))
+        files.extend(base + f"rp-seki{suffix}.view.json" for suffix in (("",) if subject == "physik" else ("-g8", "-g9")))
+    return review_digest("ramp", hashlib.sha256(read(report) or b"").hexdigest(),
+                         {f: hashlib.sha256(read(f) or b"").hexdigest() for f in files})
+
+
+def first_measurement_checks(read, document, routes):
+    """Check both visits on one account. Test execution is a separate CI result."""
+    registry = document("curricula/unit-learning-materials.json")
+    pins = reviewed_applications(read)
+    lessons = []
+    later = []
+    for subject, file, targets in (
+        ("Mathematik", "mathematik/motion-coordinates", (("Achsen und Einheiten", "80c232f1"),
+                                                         ("Messpunkte und Verbindungen", "25593605"),
+                                                         ("Steigung und Startort", "af3d6bff"))),
+        ("Physik", "physics/motion-reading", (("Bewegung und Messgenauigkeit", "ae67bcf1"),
+                                               ("Mittlere Änderung", "13b338eb"))),
+    ):
+        source = f"{GYM}/materials/{file}.json"
+        registered = registry.get("goalExercises", []).count(source.removeprefix("curricula/")) == 1
+        data = document(source) if registered else {}
+        for label, prefix in targets:
+            matches = [row for row in data.get("exercises", []) if row["goalId"].startswith(prefix)]
+            ok = (len(matches) == 1 and data["landscapeId"] == SUBJECTS[subject][1]
+                  and pins.get(matches[0]["goalId"]) == review_digest(matches[0]["goalId"], data["landscapeId"], matches[0]))
+            section = later if prefix in {"af3d6bff", "13b338eb"} else lessons
+            section.append((label, ok, source))
+    yield "2.1", "first_diagram", "Vom Messpunkt zur Fahrt", lessons
+
+    report = f"{UNITS}/applications/first_diagram.md"
+    continuation = f"{UNITS}/applications/upper_two_visits.md"
+    root = "backend/src/"
+    tests = root + "test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1"
+    files = (root + "main/java/com/skillpilot/backend/service/LearnerService.java",
+             tests + "FirstMeasurementIntegrationTest.java", tests + "SectionWalkSupport.java",
+             f"{UNITS}/math-physics-learning-flow-20261214-st-motion-v1/chat-seki.json",
+             f"{UNITS}/applications/chat-measurement-sl.json",
+             f"{UNITS}/applications/chat-two-visits.json", continuation)
+
+    def checksum(path):
+        return hashlib.sha256(read(path) or b"").hexdigest()
+    valid = (all(ok for _, ok, _ in lessons + later) and pins.get("first_measurement") ==
+             review_digest("first_measurement", checksum(report), {path: checksum(path) for path in files}))
+    physics = SUBJECTS["Physik"][1]
+    units = [u for c in document(STATUS).get("curricula", []) if c["landscapeId"] == physics
+             for u in (c.get("learningFlow") or {}).get("units", []) if u["id"] == "S1.06"]
+    offers = [key for profile in (units[0]["projections"] if len(units) == 1 else [])
+              if profile.get("accepted") is True for key in profile.get("offeringIds", [])]
+    checked = {kind: dict((label, ok) for label, ok, _ in cases) for _, kind, _, cases in routes}
+    courses = []
+    for land, track, route, case, label in (
+        ("SN", "G8", "early_motion", "Sachsen · Klasse 6", "Sachsen · Klasse 6"),
+        ("SL", "G9", "early_motion", "Saarland · Klasse 7", "Saarland · Klasse 7"),
+        ("ST", "G8", "motion_st", "Sek I", "Sachsen-Anhalt · Klasse 6"),
+    ):
+        required = [f"{physics}|DE-{land}|SekI|{track}|-"]
+        required.extend(f"{physics}|DE-{land}|CrossStage|{track}|{course}" for course in ("GK", "LK", "GK+LK"))
+        accepted = all(offers.count(key) == 1 for key in required)
+        courses.append((label, valid and accepted and checked.get(route, {}).get(case, False), continuation))
+    yield "2.1", "first_measurement", "Von der ersten Messung bis zum Tacho im selben Konto", courses
 
 
 def evidence(read):
@@ -395,12 +495,13 @@ def evidence(read):
                 verified.add(key[:8])
     tasks = [(label, code in verified, (SLIT if code == "e1abfda1" else PILOTS) + "/README.md")
              for code, label in EXAMS.items()]
+    routes = list(route_checks(read, document))
     return [("1.2.Q4", "complex_entry", "Kursansichten mit Einstieg", entries),
             ("2.1", "physics_reasoning", "Aufgaben mit erforderlicher Begründung", tasks),
             *motion_checks(document),
             *((node, kind, "Länder mit geprüftem Lernweg und Bewertung", list(application_cases(read, subject, task)))
               for node, kind, subject, task in APPLICATIONS),
-            *route_checks(read, document),
+            *routes, *first_measurement_checks(read, document, routes),
             *shared_motion_checks(read, document)]
 
 

@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 16. Dezember 2026 – Vom ersten Foto bis zum Tacho
+
+**Was gelingt?** Zwei Bilder zeigen den Wagen bei 30 cm. [Stand er still?](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/first_diagram.md) Lernende planen eine Messung und erklären später im selben Konto, [was der Tacho auf der Rückfahrt zeigt](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_two_visits.md). Auf der [Rampe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_ramp.md) erklären sie, warum der Wagen bei der Umkehr kurz ruht und trotzdem beschleunigt.
+
+**Wo hakt es?** In Bayern und Baden-Württemberg zieht das Einsetzen in Terme noch die Oberstufeneinführung in die Sek I. Für das erste Beschleunigungsdiagramm reicht es, Steigungen und Flächen abzulesen. Erst die Vorhersage mit einer Formel braucht das Einsetzen.
+
+**Wie weit sind wir?** Für die erste von 85 Physikeinheiten sind sechs Leistungen und 115 von 115 wählbaren Angeboten geprüft. Sieben nutzen die Fahrt als Vorbereitung. In neun gehört die [Kameraaufgabe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_camera.md) dazu. Im [Fachkatalog für ältere Konten](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_catalog.md) gelingt der Weg mit und ohne AutoPilot bei ausdrücklicher Auswahl einzelner Schritte. Antworten und Punkte sind simuliert. Der ganze Weg bis zum Abitur und die Erprobung mit einer erwachsenen Person bleiben offen.
+
 ## 16. Dezember 2026 – Trägt Mathematik in sechs Halbjahren?
 
 **Was gelingt?** Der [Versuch](kanonischer-kurs-mathematik-versuch.md) ordnet alle 811 regulären Länderziele je einmal ein. Die lineare Verkettung steht vor der Entladung. Für Lernende gilt weiterhin die bisherige Karte.

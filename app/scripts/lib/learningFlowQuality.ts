@@ -10,6 +10,8 @@ export interface ExpectedProjection {
   offeringIds?: string[]
   /** The part of this unit required here, including preparations but excluding omitted extensions. */
   requiredGoalIds: string[]
+  /** Additional assessed applications with no whole-goal credit. Each still needs its own scoring probes. */
+  applicationTaskIds?: string[]
 }
 export interface ExpectedUnit {
   id: string
@@ -187,10 +189,14 @@ function unitInventory(unit: ExpectedUnit): boolean {
 }
 
 function released(task: TaskRow): boolean {
+  return ids(task.demonstratedGoalIds) && releasedRubric(task)
+}
+
+function releasedRubric(task: TaskRow): boolean {
   const exam = task.examData
   const scoring = exam?.scoring
   const points = scoring?.steps?.map(step => (step as {points?: number}).points)
-  return text(task.id) && ids(task.requires) && ids(task.performanceIds) && ids(task.demonstratedGoalIds)
+  return text(task.id) && ids(task.requires) && ids(task.performanceIds)
     && exam?.reviewStatus === 'released' && text(exam.taskContent) && text(exam.solutionContent)
     && populated(scoring?.steps) && points.every(n => typeof n === 'number' && n > 0 && Number.isFinite(n))
     && Math.abs(points.reduce<number>((sum, n) => sum + n!, 0) - scoring.maxPoints) < 1e-9
@@ -220,6 +226,7 @@ function preparation(goals: GoalRow[], starts: string[]): Set<string> | undefine
   return starts.every(visit) ? visited : undefined
 }
 function usable(unit: UnitInput, p: ProjectionInput): boolean {
+  const applications = p.applicationTaskIds ?? []
   const goalIds = names(p.goals)
   const regular = p.requiredGoalIds.filter(id => !p.preparationIds.includes(id))
   const placed = p.placements.flatMap(row => {
@@ -234,9 +241,17 @@ function usable(unit: UnitInput, p: ProjectionInput): boolean {
     && p.preparationIds.every(id => p.requiredGoalIds.includes(id))
     && (p.preparationIds.length === 0 || ids(p.preparationIds))
     && (!regular.length ? clear(p.assessments) : ids(names(p.assessments)) && ids(names(p.cards)))
-    && regular.every(id => p.assessments.some(t => t.demonstratedGoalIds?.includes(id)))
+    && applications.every(id => p.assessments.some(t => t.id === id))
+    && regular.every(id => p.assessments.some(t => !applications.includes(t.id) && t.demonstratedGoalIds?.includes(id)))
     && p.assessments.every(task => {
       const covered = preparation(p.goals, task.requires)
+      if (applications.includes(task.id)) {
+        // An application uses an already assessed skill. It must have a learning place
+        // and pass the same rubric and omission checks as each ordinary task.
+        return releasedRubric(task) && clear(task.demonstratedGoalIds) && clear(task.examData.coveredGoalIds)
+          && regular.some(id => covered?.has(id)) && p.placements.some(row =>
+            'own' in row && Array.isArray(row.own) && row.own.includes(task.id))
+      }
       return released(task) && task.demonstratedGoalIds.every(id => regular.includes(id) && covered?.has(id))
     })
     && p.cards.every(card => text(card.front) && text(card.back)
@@ -273,7 +288,9 @@ function reviewMatches(review: Review, landscapeId: string, availableKeys: strin
 function assessedTransfer(path: PathInput, units: UnitInput[]): boolean {
   const steps = units.filter(unit => path.unitIds.includes(unit.id))
   const taught = new Set(steps.flatMap(unit => unit.goalIds))
+  // A transfer must be new to the learner, even if a different rubric is supplied for the same ID.
   return clear(path.blockers) && released(path.finalTask)
+    && !steps.some(unit => unit.projections.some(p => p.assessments.some(t => t.id === path.finalTask.id)))
     && path.finalTask.requires.every(id => taught.has(id))
     && path.finalTask.demonstratedGoalIds.every(id => taught.has(id))
     && populated(path.comparison)
@@ -311,7 +328,9 @@ export function evaluateLearningFlowQuality(input: LearningFlowInput): LearningF
       let accepted = false
       if (!declared || !p || !jurisdictions.has(jurisdiction) || p.jurisdiction !== jurisdiction
           || !single(plan.projections, entry => entry.key === key) || !same(scope.requiredGoalIds, p.requiredGoalIds)
-          || !scope.requiredGoalIds.every(id => plan.goalIds.includes(id))) {
+          || !scope.requiredGoalIds.every(id => plan.goalIds.includes(id))
+          || (scope.applicationTaskIds === undefined ? p.applicationTaskIds !== undefined
+            : !same(scope.applicationTaskIds, p.applicationTaskIds ?? []))) {
         blockers.add(key + ':inventory')
         matched = false
       } else if (!text(unit.promise) || !usable(unit, p)) {

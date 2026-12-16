@@ -36,7 +36,10 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
         // regular origins of the reviewed motion unit count, never a later preparation.
         if ("9f2f5ab8-0ae4-5792-b831-82a05af5895c".equals(deckId)
                 && (views.contains("de-sl-gym-seki-physics") || views.contains("de-sn-gym-seki-physics")
-                        || views.contains("de-st-gym-seki-physics"))) {
+                        || views.contains("de-st-gym-seki-physics") || views.contains("de-bw-gym-seki-physics")
+                        || views.contains("de-bw-gym-physics-gk") || views.contains("de-bw-gym-physics-lk")
+                        || views.contains("merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk")
+                        || views.contains("merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk"))) {
             var motion = new java.util.HashSet<>(origins.get());
             String measurement = "ce431132-dfc4-42c2-aff6-bd72035190f8";
             motion.retainAll(views.contains("de-sl-gym-seki-physics") ? Set.of(measurement)

@@ -322,8 +322,10 @@ class SrsCardRulesTest {
                     .cards(true);
             assertThat(cards).hasSize(105);
             var all = cards.stream().flatMap(c -> c.understandingGoalIds().stream()).collect(java.util.stream.Collectors.toSet());
-            for (String state : List.of("sn", "st")) {
-                var view = Set.of("de-" + state + "-gym-seki-physics");
+            for (String id : List.of("de-sn-gym-seki-physics", "de-st-gym-seki-physics", "de-bw-gym-seki-physics",
+                    "de-bw-gym-physics-gk", "de-bw-gym-physics-lk", "merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk",
+                    "merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk")) {
+                var view = Set.of(id);
                 var offer = SrsCardScope.forDeck(deck, view, () -> all);
                 var locked = new SrsCardRelease(all, Set.of()).within(offer);
                 assertThat(cards.stream().filter(locked::isReleased)).isEmpty();

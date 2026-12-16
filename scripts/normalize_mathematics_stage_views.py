@@ -3170,11 +3170,13 @@ class Normalizer:
         # In these courses the first year of the existing diagram unit
         # also covers drawing a graph from a table. Retain the full-course
         # year in the upper excerpt, before interpreting a journey.
-        graph_year = {'DE-HH': 'j7-8', 'DE-MV': 'j7', 'DE-RP': 'j7-8',
+        graph_year = {'DE-BW': 'j7-8', 'DE-HH': 'j7-8', 'DE-MV': 'j7', 'DE-RP': 'j7-8',
                       'DE-SH': 'j7-8-9', 'DE-SL': 'j7', 'DE-TH': 'j7-8'}
-        learning_year = {'DE-BB': 'j7', 'DE-ST': 'j5-6', 'DE-HB': 'j7', **early_axes, **graph_year}
+        learning_year = {'DE-BY': 'j7', 'DE-BB': 'j7', 'DE-BE': 'j7', 'DE-ST': 'j5-6', 'DE-HB': 'j7', **early_axes, **graph_year}
         upper = stage == 'SekII' and state in learning_year
-        if not upper and not (stage == 'CrossStage' and (state in early_axes or state == 'DE-ST')):
+        early_functions = stage == 'CrossStage' and state in ('DE-BW', 'DE-BY')
+        excerpt = view['viewId'] == 'de-bw-gym-seki-math'
+        if not (upper or early_functions or excerpt) and not (stage == 'CrossStage' and (state in early_axes or state == 'DE-ST')):
             return
         roots = view['rootNodes']
         axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
@@ -3208,6 +3210,42 @@ class Normalizer:
             if not current:
                 raise ValueError(f"{view['viewId']}: emptied the previous section of {goal}")
 
+        if excerpt:
+            # The excerpt has its own source. Keep the existing support section and
+            # its original ID, as well as both preparation-only roles.
+            linear = sections['math-layout-seki-j7-8-domain-linear']
+            concept = 'jg7_8_funktionen-seki-j7-8'
+            ref = 'math-layout-sekii-q-required-foundations-content-c9d92f32-167a-4006-a940-b8063a6ed434'
+            earlier = sections['math-layout-seki-j9-10']
+            (parent, item), = [(items, entry) for items in (linear, earlier)
+                            for entry in items if entry.get('id') == ref]
+            if [entry.get('goalId') for entry in item['children']] != [values]:
+                raise ValueError(f"{view['viewId']}: check function-value preparation")
+            parent.remove(item)
+            at, = [i for i, n in enumerate(linear) if n.get('id') == concept]
+            linear.insert(at + 1, item)
+            refs = sections[concept]
+            start, = [n for n in refs if n.get('goalId') == MATH_ORIENTATION]
+            refs.remove(start)
+            refs.insert(0, start)
+            if self.atomic_roles(roots) != before:
+                raise ValueError(f"{view['viewId']}: changed mathematics preparation roles")
+            self.declare_orders(view)
+            return
+
+        if early_functions:
+            # BY M8 1, BW 3.2.4 (5), (12). A time is the input, position the output.
+            # Physics already uses this in grade 8 (BW 7/8).
+            target = ('jg7_8_funktionen-seki-j7-8' if state == 'DE-BW' else
+                      view['scope']['courseProfile'].lower() +
+                      '-sek-i-global-seki-j8-subject-content-4fb3444d-1299-4ac2-bf3d-6ef238427f6a')
+            for index, goal in enumerate((MATH_ORIENTATION, functions, values)):
+                move(goal, sections[target], index)
+            if self.atomic_roles(roots) != before:
+                raise ValueError(f"{view['viewId']}: moving the function concept changed a course role")
+            self.declare_orders(view)
+            return
+
         if state in early_axes:
             # Use the existing geometry section. In NW Sek II the point-plotting
             # preparation has a separate section in the same year. The diagram
@@ -3235,6 +3273,10 @@ class Normalizer:
             year = learning_year[state]
             section = ('3babad6e-d860-40e9-8f69-0060bdeb4cb3' if state in graph_year
                        else '8e68f24a-8b0e-4ce6-9567-a49e706f83be')
+            if state == 'DE-BY':
+                # The full course reads diagram scales with data in year 7.
+                # A learner entering Ph11.1 still needs this before using those axes.
+                section = '075ef99c-7f84-48b5-97f1-4e28c7d78f95'
             topic = 'math-acquisition-seki-' + year + '-required-foundations-content-' + section
             move(axes, sections[topic], 0)
             if state == 'DE-ST':
