@@ -14,6 +14,8 @@ import hashlib
 import json
 from pathlib import Path
 
+# The earlier C2/C14 catalogs did not yet teach mean acceleration.
+MEAN_ACCELERATION = "19872eeb-cfb0-5251-9a54-faaccb780fe1"
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = json.loads(
     (ROOT / "scripts/generate_laender_physics_stage_views.sources.json").read_text()
@@ -152,7 +154,7 @@ def apply_force_places(view, goals):
                 )
         nodes = result["rootNodes"]
         place = row["place"]
-        if result["viewId"] == "de-st-gym-physics-lk" and row["goal"] == "G":
+        if MEAN_ACCELERATION in goals and result["viewId"] == "de-st-gym-physics-lk" and row["goal"] == "G":
             # ST Physik (2022), pp. 45–46 and 79–80. The LK applies a grade 9
             # construction again. Give the whole course its first learning place,
             # leaving the upper-only source assignment and both IDs intact.
@@ -642,7 +644,7 @@ def complete_force_authoring(view, goals):
     # The derivation on a circle uses two velocity arrows before the later
     # force balance. Keep the existing support role, in the same school year.
     # In Hamburg a similar first use is weight in the terminal-speed model.
-    if result["scope"]["stage"] == "SekII":
+    if MEAN_ACCELERATION in goals and result["scope"]["stage"] == "SekII":
         land = result["scope"].get("jurisdiction", "DE")
         new_use = None
         if land in {"DE", "DE-NW", "DE-RP", "DE-SN", "DE-ST"}:

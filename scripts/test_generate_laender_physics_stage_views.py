@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Source, scope and partial-order regressions over the real Physics views."""
 import copy
+from contextlib import contextmanager
 import hashlib
 import gzip
 import collections
@@ -300,6 +301,34 @@ HANDOVER = "627f0953-1c61-5215-922e-158b39b78428"
 PROTOCOL = "a8dc0290-9f80-5763-8943-e16b8d2aa860"
 HE_FOLLOW = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"
 MECHANICS_DECK = "9f2f5ab8-0ae4-5792-b831-82a05af5895c"
+
+
+@contextmanager
+def force_replay_graph():
+    """Give the historical C2 and C14 inputs their original prerequisites and placements."""
+    raw = (authoring.ROOT / "scripts/test_generate_laender_physics_stage_views.acceleration-graph.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "f64c3704ef9d1acf82d1d9b5464af979d3783adc36befbba63c6b9460249f3b0":
+        raise AssertionError("Changed prerequisites of the cart predecessor")
+    delta = json.loads(raw)
+    goals = authoring.graph.GOALS
+    added = set(delta["addedGoalIds"])
+    if MEAN not in added or not added <= goals.keys():
+        raise AssertionError("Missing acceleration edition")
+    prior = json.loads((SINGLE_SLIT_PLACEMENTS.parent / "tasks/catalog-delta.actual.json").read_text())
+    requirements = delta["previousRequires"]
+    requirements["f6a3a602-1e45-5018-b0ff-3d49933cf634"] = prior["previousRequires"]
+    restored = {key: dict(goals[key], requires=needs) for key, needs in requirements.items()}
+    for key, goal in goals.items():
+        if added.intersection(goal.get("contains", [])):
+            restored[key] = dict(restored.get(key, goal), contains=[i for i in goal["contains"] if i not in added])
+    with patch.dict(goals, restored):
+        for key in added:
+            del goals[key]
+        authoring.graph.prerequisites.cache_clear()
+        try:
+            yield
+        finally:
+            authoring.graph.prerequisites.cache_clear()
 
 
 @functools.cache
@@ -1860,10 +1889,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 self.assertEqual(authoring.graph.role_atoms(old), authoring.graph.role_atoms(new))
                 # C14 predates the narrower single-slit prerequisites. Reproduce its order
                 # with its own inputs, then independently check the live result and ordering.
-                prior = json.loads((SINGLE_SLIT_PLACEMENTS.parent / "tasks/catalog-delta.actual.json").read_text())
-                slit = "f6a3a602-1e45-5018-b0ff-3d49933cf634"
-                historical = dict(authoring.graph.GOALS[slit], requires=prior["previousRequires"])
-                with patch.dict(authoring.graph.GOALS, {slit: historical}):
+                with force_replay_graph():
                     self.assertEqual(authoring.complete_authoring(old), new)
                     self.assertEqual(authoring.complete_authoring(copy.deepcopy(new)), new)
                 live = self.views[path.name]
@@ -1891,10 +1917,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 children.insert(row["previousIndex"], children.pop(index))
                 raw = (json.dumps(previous, ensure_ascii=False, indent=2) + "\n").encode()
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), row["previousSha256"])
-                prior = json.loads((SINGLE_SLIT_PLACEMENTS.parent / "tasks/catalog-delta.actual.json").read_text())
-                slit = "f6a3a602-1e45-5018-b0ff-3d49933cf634"
-                historical = dict(authoring.graph.GOALS[slit], requires=prior["previousRequires"])
-                with patch.dict(authoring.graph.GOALS, {slit: historical}):
+                with force_replay_graph():
                     self.assertEqual(authoring.complete_authoring(previous), view)
                     self.assertEqual(authoring.complete_authoring(view), view)
                 live = self.views[row["path"].split("/")[-1]]
@@ -2622,7 +2645,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual(len(vectors), 2)
         topic = next(n for n in authoring.graph.walk(restored["rootNodes"]) if n.get("id") == "physics-q4")
         topic["children"].append(authoring.graph.structure("physics-canonical-board-topic-test", "Vektoren", vectors))
-        self.assertEqual(authoring.complete_authoring(restored), view)
+        with force_replay_graph():
+            self.assertEqual(authoring.complete_authoring(restored), view)
         self.assertFalse(any(n["kind"] == "structure" and not n["children"]
                              for n in authoring.graph.walk(view["rootNodes"])))
 
