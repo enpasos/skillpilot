@@ -1,16 +1,43 @@
 # AGENTS.md – Skill Graph Memory & Design Guide
 
-## Product decision of 15 December 2026 · Mathematics and physics at the Gymnasium
+## Product decision of 16 December 2026 · Mathematics and physics at the Gymnasium
 
-[Edition 3](docs/dev/kern-vertiefung-erweiterung.md#entscheidungen) takes
-precedence over earlier work plans. The [dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md)
-and existing quality checks still apply.
+The [canonical course](docs/dev/kanonischer-kurs-konzept.md) governs course
+structure and the boundary between core and additions, including where it
+refines the decisions of 13 and 15 December. [Edition 3](docs/dev/kern-vertiefung-erweiterung.md#entscheidungen)
+governs arcs, paths and their review. The [dossier](docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md)
+and all existing quality checks still apply.
+
+- Teach each subject once. The full route through LK includes all regular
+  targets from every Land and the canonical GK. A preparation alone does
+  not count as a regular target. A Land selects and schedules the same blocks.
+- Without a Land, show one G9 sequence. Grades 5–10 are common to everyone.
+  Sek I has no course choice or core/addition split, even in labels. Give
+  material taught in only some Länder its own movable block. Both semesters
+  of the introductory phase are common. Choose GK or LK only at Q1.
+- Map every basic-level KMK and IQB pool content requirement to a GK goal,
+  including both matrix processes and vector geometry. Justify each extra
+  GK goal. LK includes GK, deeper work and the other topics of all Länder.
+  A Land can require a canonical LK topic in its GK.
+- Each new level of an idea has its own goals, closing task and one learning
+  place per course. A topic is a property of a block. Keep it out of the
+  hierarchy. Split distinct demands where Länder draw the stage boundary
+  differently. Order prerequisites before first use, including within a term
+  and across subjects. Prepare the intuitive mathematics that introductory
+  physics actually needs. Where possible use the most frequent year across
+  Länder. Explain deviations and placements within an open range.
+- First test the [six-semester mathematics proposal](docs/dev/kanonischer-kurs-konzept.md#versuch)
+  on a branch. Check each row against GK requirements and physics, count
+  missing and duplicate goals and show workload by term and course. Present
+  the result to the Product Owner before changing the views without a Land.
+  Keep stored plans valid throughout the transition.
+
+## Building and reviewing paths · 15 December 2026, updated 16 December
 
 - Build a coherent subject once. Quality comes first. Learners must solve
   unfamiliar problems independently, ultimately in full Abitur papers.
   Reuse saves time only when the content, path and demand are the same.
-- The subject determines the core, with Bavaria as a reference. A Land's
-  curriculum determines which topics its course requires and when. We
+- A Land's curriculum determines which topics its course requires and when. We
   design the teaching and close gaps by first use. Check the official
   source once per building block and applicable course scope. This refines
   the witness rule of 26 November. Keep goal traceability. A method
@@ -21,22 +48,22 @@ and existing quality checks still apply.
   Physics course needs the distinction between instantaneous and average
   velocity. Teach it by first use and apply it again in the upper course.
   A particular tangent construction or a separate exam needs its own reason.
-- One block teaches one idea. Greater depth asks the same question more
+- One block teaches one idea. In Sek II, greater depth asks the same question more
   rigorously. Greater breadth adds a question. Give each addition its own
   assessment and cards. The core works without them. The idea of testing a
   hypothesis belongs to the core. A full test is an addition, compulsory
   wherever the course requires it.
 
-Sprint 7 met its goals on 15 December 2026. Follow A (change and accumulation,
+After the mathematics trial, follow A (change and accumulation,
 consolidating `S1.06` first), B (reasoning from chance), then one arc at a time.
 For this work the Product Owner has authorised agents to derive and start the
 next sprint as soon as the current goals are evidenced on `main`. Record the
 date in the schedule. Verify the fresh main CI separately for delivery.
 The Product Owner approved path A and its three exams on 15 December 2026.
-He also granted standing approval for recommended paths until further
-notice. Before building each path, present its one-page story with two
-or three published Abitur problems actually set. Record the recommendation
-and proceed under this approval. This leaves deletion approval separate.
+For each new path, present its one-page story with two or three published
+Abitur problems actually set. Prepare while awaiting the Product Owner's
+approval. Build its blocks only after approval. This supersedes the earlier
+standing approval for paths. Sprint starts and deletions remain separate.
 Design a new unguided problem combining ideas. An
 independent reviewer follows the path and solves it using only what was
 taught. Check indispensable performances, fair alternatives and small errors.
@@ -65,8 +92,8 @@ intermediate step.
 
 Three rules make the projection work. Each is solved in the superset:
 
-- **Core and extension instead of one collective closing task.** Every
-  canonical unit is cut into a core, with a closing task of its own that
+- **Core and extension in Sek II** (scope refined 16 December). Each
+  upper secondary unit has a core, with a closing task of its own that
   requires only core goals and with cards bound to core goals only, and
   optional extensions (Leistungskurs, or a topic of single Länder), each with
   its own additional task and cards. A projection that leaves an extension
@@ -87,8 +114,8 @@ Three rules make the projection work. Each is solved in the superset:
   softer order is `after`. Then the superset contradicts no admissible order
   of a Land.
 
-**For every agent, Codex included:** a unit touched in a sprint gets its core
-and extension cut in the canonical catalog, so that the projection into a
+**For every agent, Codex included:** cut each block in the canonical catalog
+under the stage rules of 16 December, so that the projection into a
 Land is a configuration step and no building site of its own (§9).
 
 **Decided, not built.** Until a package builds it, the runtime reads a unit

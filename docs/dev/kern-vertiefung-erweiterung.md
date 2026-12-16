@@ -2,7 +2,7 @@
 
 **Fassung 3 · 15. Dezember 2026 · Vorgehen des Product Owners für das Gymnasium**
 
-Die [Entscheidungen](#entscheidungen) und die Reihenfolge gelten ab sofort. Die Einteilung in Bögen ist ein Vorschlag. Das [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) bleibt die Grundlage für Lernziele, Prüfungen und technische Abnahmen. Für das Vorgehen hat diese Fassung Vorrang.
+Seit dem 16. Dezember bestimmt der [kanonische Kurs](kanonischer-kurs-konzept.md) Aufbau und Kursgrenzen. Diese Fassung regelt den Bau und die Prüfung der Wege. Die vorgeschlagenen Bögen verbinden Bausteine desselben Themas über die Jahre. Die Lernkarte ordnet die Bausteine zeitlich. Das [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) bleibt die Grundlage für Lernziele, Prüfungen und technische Abnahmen.
 
 ## 1. Was wir wollen
 
@@ -66,20 +66,21 @@ Die Selbstständigkeit wächst in drei Stufen.
 2. **Am Ende jedes Bogens.** Eine **Bogenaufgabe** verbindet mehrere Ideen. Den Ansatz findet man selbst, kein Hinweis verrät ihn.
 3. **Am Ende des Kurses.** Vollständige Abiturprüfungen, mit den Hilfsmitteln, der Zeit und der Auswahl des Landes.
 
-**Wir entwerfen vom Ende her.** Vor dem Bau jedes Weges bekommt der Product Owner seine Geschichte auf einer Seite und zwei oder drei tatsächlich gestellte, veröffentlichte Abituraufgaben. Der Product Owner hat Weg A mit den drei Aufgaben am 15. Dezember 2026 freigegeben. Bis auf Weiteres gilt seine Freigabe auch für künftige Empfehlungen. Nach der Vorlage entwerfen wir die neue Bogenaufgabe und bauen die Bausteine ohne erneute Rückfrage. Es gilt das [höchste belegte vergleichbare Niveau](canonical-math-physics-learning-flow-dossier-2026-12-11.md#abiturniveau) unter den jeweiligen Bedingungen. Wir vergleichen die Anforderungsniveaus getrennt.
+**Wir entwerfen vom Ende her.** Vor dem Bau jedes Weges bekommt der Product Owner seine Geschichte auf einer Seite und zwei oder drei tatsächlich gestellte, veröffentlichte Abituraufgaben. Der Product Owner hat Weg A mit den drei Aufgaben am 15. Dezember 2026 freigegeben. Für jeden weiteren Weg bereiten wir die Arbeit während der Prüfung vor. Wir bauen die Bausteine nach seiner Zustimmung. Es gilt das [höchste belegte vergleichbare Niveau](canonical-math-physics-learning-flow-dossier-2026-12-11.md#abiturniveau) unter den jeweiligen Bedingungen. Wir vergleichen die Anforderungsniveaus getrennt.
 
 **Ein Bogen ist erst fertig, wenn man nach den Bausteinen auch die Bogenaufgabe allein lösen kann.** Gelingt das nicht, fehlt etwas im Weg, auch wenn jeder Baustein für sich bestanden ist.
 
 ## 4. Kern, Tiefe, Umfang und Pflicht
 
-- **Kern** ist, was ein Bogen braucht, um seine Idee zu Ende zu erzählen. Bayern ist unser fachlicher Vergleich. Ein wichtiges Thema fällt nicht weg, weil einzelne Länder es nicht führen.
-- **Tiefe** ist dieselbe Frage, strenger gestellt: eine Herleitung, ein Beweis, ein allgemeiner Fall. **Umfang** ist eine weitere Frage. Beides sind Zusätze mit eigener Aufgabe und eigenen Karten.
+- **Sek I** ist ein gemeinsamer Weg ohne Unterteilung in Kern und Zusatz. Inhalte einzelner Länder erhalten eigene Bausteine.
+- **Kern der Sek II.** Die [GK-Regel](kanonischer-kurs-konzept.md#grundkurs) verbindet alle Anforderungen des grundlegenden Niveaus mit den fachlich begründeten Ergänzungen. Die Einführungsphase ist gemeinsam. Die Kurswahl beginnt mit Q1.
+- **Tiefe** verlangt für dieselbe Frage etwa eine Herleitung oder einen Beweis. Mehr **Umfang** bringt eine weitere Frage hinzu. In der Sek II erhalten solche Zusätze eigene Aufgaben und Karten.
 - **Ein Baustein trägt genau eine Idee.** Stecken zwei darin, wird er geteilt, für alle Länder gleich. Beispiele: Umkehrfunktion und Logarithmus, Vektorprodukt und Spatprodukt, einseitiger und zweiseitiger Test. Ein Satz mehr oder weniger in einem Lehrplan ist kein Grund zu teilen.
 - **Pflicht** wird ein Baustein, wenn der Lehrplan sein Thema für den Kurs verlangt. Wir prüfen, welche Leistung unter welcher Bezeichnung verlangt wird, was frühere Jahrgänge vorbereiten und welche späteren Anwendungen sie brauchen. Eine amtliche Fundstelle je Baustein und Geltungsbereich genügt. Wir halten Niveau, Zeitpunkt und ausdrücklich ausgeschlossene Verfahren fest. Eine solche Methode darf das Bestehen dort nicht bestimmen. Die Zuordnung zu den einzelnen Lernzielen bleibt nachvollziehbar.
 - **Der Kern kommt ohne Zusätze aus.** Wir nehmen jeden Zusatz testweise heraus und prüfen, ob der Abschluss weiterhin erreichbar und lösbar ist. Fehlt im Kurs ein nötiger Schritt, vermitteln wir ihn vor der ersten Anwendung. Eine eigenständige Vorbereitung heißt `prerequisiteOnly` und hat keine Pflichtprüfung.
 - **Karten gehören zu ihrem Baustein.** Wer ihn nicht im Kurs hat, bekommt seine Karten nicht.
 
-**Zielbild für die Auswahl.** Das Minimum umfasst die Pflicht des Kurses samt Vorbereitung. „Pflicht und ganzer Kern“ ergänzt den Fachkern. „Maximum“ behält die bisherige Bedeutung und umfasst alles Angebotene. Einzelne Zusätze können hinzukommen. Ohne Landeswahl gilt der ganze Kern. Diese Festlegung ändert keine gespeicherte Wahl.
+**Auswahl.** Der vollständige Weg ohne Landeswahl bis zum LK umfasst alle regulären Lernziele der Länder und des kanonischen GK. Ein Land kann einen Zusatz des kanonischen LK schon im GK verlangen. Gespeicherte Wahlen bleiben gültig.
 
 Die [Bildungsstandards der Kultusministerkonferenz](https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2012/2012_10_18-Bildungsstandards-Mathe-Abi.pdf) für Mathematik sind ähnlich gebaut: wenige Leitideen, darin jeweils zuerst ein „inhaltlicher Kernbereich“, dann die zusätzlichen Inhalte für das erhöhte Niveau.
 
@@ -97,7 +98,7 @@ Die Zahlen zu Kreisen und losen Enden gelten für die geplanten Voraussetzungen 
 
 ## 6. Wie wir anfangen
 
-Nach dem siebten Sprint bauen wir zuerst Weg A, dann Weg B, danach Bogen für Bogen. Jeder Sprint bringt einen Weg voran. Einen Befund aus einem einzelnen Land bearbeiten wir am gemeinsamen Baustein. Für sich allein begründet er keinen Sprint.
+Nach dem [ersten Versuch für Mathematik](kanonischer-kurs-konzept.md#versuch) setzen wir Weg A fort. Dann folgen Weg B und die weiteren Bögen. Jeder Sprint bringt einen Weg voran. Einen Befund aus einem einzelnen Land bearbeiten wir am gemeinsamen Baustein. Für sich allein begründet er keinen Sprint.
 
 **[Weg A · Änderung und Bestand](weg-a-aenderung-und-bestand.md) in beiden Fächern**
 
@@ -120,7 +121,7 @@ Der Bau beginnt mit dem Zusammenführen der Länderfassungen von `S1.06`. Für L
 | Binomialverteilung | Kern | Bei fester Trefferwahrscheinlichkeit und unabhängigen Versuchen ist die Zahl der Treffer binomialverteilt. |
 | Schwankung vorhersagen | Kern | Ist die Wahrscheinlichkeit bekannt, weiß man, in welchem Bereich eine Stichprobe meist liegt. |
 | Aus einer Stichprobe schließen | Kern | Passt ein Ergebnis schlecht zu einer Annahme, spricht es gegen sie, beweist aber nichts. |
-| Normalverteilung | Kern | Viele Messgrößen streuen annähernd glockenförmig. Wahrscheinlichkeiten sind Flächen. |
+| Normalverteilung | Zusatz | Viele Messgrößen streuen annähernd glockenförmig. Wahrscheinlichkeiten sind Flächen. |
 | Einseitiger Test | Zusatz | Vor dem Versuch wird eine Entscheidungsregel festgelegt. Beide möglichen Fehler werden benannt. |
 | Zweiseitiger Test und Teststärke | Zusatz | Wie Stichprobe und Regel die Fehler beeinflussen. |
 | Konfidenzintervall | Zusatz | Welche Wahrscheinlichkeiten mit der Stichprobe verträglich sind. |
@@ -130,7 +131,7 @@ An Weg B zeigt sich, ob derselbe Stoff in Kursen mit und ohne Test stimmig bleib
 
 ### Wie wir einen Weg prüfen
 
-1. **Der Product Owner** erhält die Geschichte des Weges auf einer Seite mit den Vergleichsaufgaben zur Prüfung. Die pauschale Freigabe gilt bis auf Widerruf.
+1. **Der Product Owner** erhält die Geschichte des Weges auf einer Seite mit den Vergleichsaufgaben zur Prüfung. Er gibt den Weg vor dem Bau frei.
 2. **Ein unabhängiger Prüfer** geht ihn von vorn bis hinten wie ein Lernender und löst die Bogenaufgabe nur mit dem, was der Weg vermittelt hat.
 3. **Eine erwachsene Person** lernt ihn mit dem Coach und löst danach eine unbekannte Aufgabe allein.
 
@@ -154,9 +155,9 @@ Für alle drei gelten dieselben Fragen.
 
 ## 7. Entscheidungen
 
-**Entschieden vom Product Owner am 15. Dezember 2026**
+**Entschieden am 15. Dezember 2026, zum Kursaufbau am 16. Dezember präzisiert**
 
-- Der Kern wird vom Inhalt bestimmt, mit Bayern als fachlichem Vergleich. Die Pflicht je Land ist davon getrennt.
+- Die [GK-Regel](kanonischer-kurs-konzept.md#grundkurs) bestimmt den Kern der Sek II. Die Pflicht je Land bleibt davon getrennt.
 - Umfang und Tiefe sind zwei verschiedene Dinge.
 - Der amtliche Beleg gilt für den Baustein, nicht für jedes Ziel darin.
 - Der vollständige Hypothesentest ist ein Zusatz, die Grundidee des Testens bleibt im Kern.
