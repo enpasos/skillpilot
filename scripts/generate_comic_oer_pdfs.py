@@ -280,6 +280,11 @@ _WINANSI_TRANSLATION = str.maketrans(
         "ⱼ": "_j",
         "∩": "cap",
         "∪": "cup",
+        "⊥": "^perp",
+        "‖": "||",
+        "⇔": "<=>",
+        "⊕": "+",
+        "∑": "sum",
     }
 )
 
@@ -289,6 +294,9 @@ def _normalize_winansi_text(text: str) -> str:
         .replace("⁻", "^-")
         .replace("ᵀ", "^T")
         .replace("ᵢⱼ", "_ij")
+        .replace("x\u0302", "x_hat")
+        .replace("\u0302", "_hat")
+        .replace("√", "sqrt")
         .replace("ℓ", "l")
         .replace("≈", "~")
         .replace("✓", "OK")
