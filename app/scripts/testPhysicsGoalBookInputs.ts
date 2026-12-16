@@ -2257,6 +2257,9 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
     materials: string[]; goalExercises?: string[]; sharedUnitExercises?: unknown; reviewedPlanningReleases: Record<string, string>
   }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
+  assert.equal(registry.goalExercises?.pop(), 'DE/Gymnasium/materials/physics/motion-readings-and-bounds.json')
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    'd12a804073c1f1ab90350de968e8f8bbcc7e79727e5e597c938028ed9bcd674e')
   assert.equal(registry.goalExercises?.pop(), 'DE/Gymnasium/materials/physics/motion-acceleration.json')
   assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
     '439c1ecbf54535aea97b2aad9646f1618ec9756041a88a48eb6905dc22eba420')

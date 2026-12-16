@@ -256,3 +256,44 @@ for (const [label, change] of badReviews) test('cannot grant with ' + label + ' 
   for (const r of f.reviews) r.revision = reviewRevision(r)
   assert(!check(f).eligible)
 })
+
+test('an additional application cannot replace a regular proof, create credit or bypass the rubric', () => {
+  const make = () => {
+    const f = fixture()
+    const p = f.actual.units[0].projections[0]
+    f.expected.units[0].projections[0].applicationTaskIds = ['camera']
+    p.applicationTaskIds = ['camera']
+    const application = task('camera', ['motion'])
+    application.demonstratedGoalIds = []
+    application.examData.coveredGoalIds = []
+    p.assessments.push(application)
+    p.placements.push({ own: ['camera'] })
+    bind(f)
+    return { f, p, application }
+  }
+  assert(check(make().f).eligible)
+  const corruptions: ((t: ReturnType<typeof make>) => void)[] = [
+    ({ f }) => { delete f.expected.units[0].projections[0].applicationTaskIds },
+    ({ p }) => { delete p.applicationTaskIds },
+    ({ p }) => { p.assessments.shift() },
+    ({ p }) => { p.assessments.pop() },
+    ({ p }) => { p.placements.pop() },
+    ({ application: t }) => { t.demonstratedGoalIds.push('motion') },
+    ({ application: t }) => { t.examData.coveredGoalIds = ['motion'] },
+    ({ application: t }) => { delete t.examData.coveredGoalIds },
+    ({ application: t }) => { t.requires = ['slope'] },
+    ({ application: t }) => { t.performanceIds = [] },
+    ({ application: t }) => { t.minorSlipCredit = 14 },
+    ({ application: t }) => { t.examData.reviewStatus = 'draft' },
+    ({ application: t }) => { t.examData.scoring.passingPoints = 11 },
+    ({ f }) => { f.actual.paths[0].finalTask.demonstratedGoalIds = [] },
+    ({ f }) => { f.actual.paths[0].finalTask.id = 'camera' },
+    ({ f, p }) => { f.actual.paths[0].finalTask.id = p.assessments[0].id },
+  ]
+  for (const corrupt of corruptions) {
+    const t = make()
+    corrupt(t)
+    bind(t.f)
+    assert(!check(t.f).eligible, corrupt.toString())
+  }
+})

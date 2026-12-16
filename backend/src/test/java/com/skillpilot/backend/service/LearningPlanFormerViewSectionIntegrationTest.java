@@ -139,6 +139,38 @@ class LearningPlanFormerViewSectionIntegrationTest {
         assertThat(storedBlocks(id)).isEqualTo(captured);
     }
 
+    @Test
+    void aNationalMethodsBlockKeepsTheOpeningNowShownAtTheStartOfLowerPhysics() throws Exception {
+        String id = learner(true);
+        LocalDate day = LocalDate.now(BERLIN);
+        String section = "composition:de-de-gym-physics-gk:structure:physics-seki-methods";
+        String observation = "5355fee0-0477-5570-a234-561477bf77ba";
+        String opening = "5c44b9ba-9b05-4774-95d5-073230d3fc4f";
+        var saved = plans.upsert(id, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Physik", List.of(
+                new LearnerLearningPlanApi.Block("methoden", "learning", section, "Denk- und Arbeitsweisen",
+                        day, day.plusDays(6), null, List.of(observation), List.of(section), true))), day);
+        assertThat(saved.stale()).isFalse();
+        // Recreate the captured selection before the opening moved to the parent section.
+        LearnerLearningPlan stored = planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, PHYSICS).orElseThrow();
+        var former = List.of(opening, observation);
+        String captured = stored.getBlocksJson().replace(
+                json.writeValueAsString(List.of(observation)), json.writeValueAsString(former));
+        assertThat(captured).contains(opening);
+        stored.setBlocksJson(captured);
+        planRepository.saveAndFlush(stored);
+
+        var read = plans.getPlan(id, PHYSICS, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).singleElement().satisfies(block -> {
+            assertThat(block.goalId()).isEqualTo(section);
+            assertThat(block.focusGoalIds()).containsExactly(section);
+            assertThat(block.atomicGoalIds()).containsExactlyElementsOf(former);
+        });
+        assertThat(plans.getPlans(id, day).plans()).singleElement()
+                .satisfies(summary -> assertThat(summary.stale()).isFalse());
+        assertThat(storedBlocks(id)).isEqualTo(captured);
+    }
+
     private LearnerLearningPlanApi.UpsertRequest request(long expectedRevision, String section, LocalDate day) {
         return new LearnerLearningPlanApi.UpsertRequest(expectedRevision, "Physik", List.of(
                 new LearnerLearningPlanApi.Block("oberstufe", "learning", section, "Oberstufe Physik",
@@ -158,13 +190,18 @@ class LearningPlanFormerViewSectionIntegrationTest {
     }
 
     private String learner() throws Exception {
+        return learner(false);
+    }
+
+    private String learner(boolean nationalBasicCourse) throws Exception {
         Learner learner = learners.createLearner();
         learner.setSelectedCurriculum(ROOT);
         Map<String, Object> config = new LinkedHashMap<>();
-        config.put(ROOT, Map.of("selected", true, "filterId", "DE-HE", "stage", "CrossStage", "durationModel", "G9"));
+        config.put(ROOT, nationalBasicCourse ? Map.of("selected", true, "stage", "CrossStage")
+                : Map.of("selected", true, "filterId", "DE-HE", "stage", "CrossStage", "durationModel", "G9"));
         config.put("__skillpilot_stage_scope_sek1__", Map.of("selected", true));
         config.put("__skillpilot_stage_scope_sek2__", Map.of("selected", true));
-        config.put(PHYSICS, Map.of("selected", true, "filterId", "GK+LK"));
+        config.put(PHYSICS, Map.of("selected", true, "filterId", nationalBasicCourse ? "GK" : "GK+LK"));
         config.put("__skillpilotPersonalizationFlow",
                 Map.of("rootLandscapeId", ROOT, "completedOptionIds", List.of(), "migrationCompleted", true));
         learner.setPersonalCurriculum(json.writeValueAsString(config));

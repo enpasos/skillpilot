@@ -10,7 +10,7 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 **Wo hakt es?** Die Steigung einer Ursprungsgeraden gilt beim zweiten Besuch als bekannt. Den Startort ermitteln Lernende jetzt selbst aus zwei Messpunkten. In Bayern und Baden-Württemberg steht der Funktionswert rechtzeitig bereit, zieht aber noch die Einführung der Oberstufe in die Sek I.
 
-**Was bleibt offen?** Bei `S1.06` sind sechs Ideen und 106 von 115 Angeboten geprüft. In sieben davon dient die Fahrt allein der Vorbereitung. In Hessen bleibt die Kameraaufgabe in neun Angeboten zu prüfen. Die Antworten im Chat sind simuliert. Die Erprobung mit einer erwachsenen Person steht aus.
+**Wie weit sind wir?** Für `S1.06` sind sechs Leistungen und 115 von 115 wählbaren Angeboten geprüft. Sieben nutzen die Fahrt nur als Vorbereitung. In neun hessischen Angeboten gehört die [Kameraaufgabe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/applications/upper_camera.md) dazu. Sie prüft eine Vorhersage und lässt alle Einzelprüfungen offen. Für den internen Katalog fehlt noch der eigene Durchlauf. Die Antworten sind simuliert. Die Erprobung mit einer erwachsenen Person steht aus.
 
 ## 16. Dezember 2026 – Trägt Mathematik in sechs Halbjahren?
 

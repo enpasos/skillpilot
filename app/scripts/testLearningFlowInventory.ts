@@ -296,10 +296,26 @@ test('Motion evidence applies only to the independently reviewed learner project
     if (cart) {
       assert.deepEqual(cart.demonstratedGoalIds, [])
       assert.deepEqual(cart.examData.coveredGoalIds, [])
-      assert(p.blockers.includes('unconfirmed-cart-performance'))
+      assert(!p.blockers.includes('unconfirmed-cart-performance'), p.key)
+      assert.deepEqual(p.applicationTaskIds, [cart.id])
+      for (const [task, goal] of [['cd182a3c', 'ce431132'], ['74cc92a7', '971beafa'],
+        ['092df3f3', '1e459a1b'], ['235a6d5f', 'bf8517a9']]) {
+        assert(!p.preparationIds.some(id => id.startsWith(goal)))
+        assert(p.assessments.some(row => row.id.startsWith(task) && row.demonstratedGoalIds.some(id => id.startsWith(goal))))
+      }
+      assert.deepEqual(cart.performanceIds, ['motion-model', 'arrival-with-uncertainty', 'control-reading'])
+      assert.equal(cart.minorSlipCredit, 17)
+      assert.deepEqual(cart.requires.map(id => id.slice(0, 8)), ['971beafa', 'f6b1d812'])
+      for (const goal of ['8aff7aac', 'f6b1d812']) {
+        assert(p.materials.some(m => 'goalId' in m && String(m.goalId).startsWith(goal)))
+        assert(p.materials.some(m => 'originGoalIds' in m && Array.isArray(m.originGoalIds)
+          && m.originGoalIds.length === 1 && m.originGoalIds[0].startsWith(goal)))
+      }
+      assert.equal(p.materials.some(m => 'part' in m), /-sekii-|-g[89]/u.test(p.key))
     }
     assert(!p.blockers.includes('unconfirmed-performance'), p.key)
   }
+  assert.equal(profiles.filter(p => p.applicationTaskIds?.length).length, 13)
   const revision = () => projectionRevision(input.landscapeId, unit, he)
   const before = revision()
   const changed = (edit: (p: typeof he) => void) => {
@@ -322,9 +338,10 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert.notEqual(before, revision())
   translation.back = original
   assert.equal(before, revision())
-  const prerequisite = he.goals.find(g => !unit.goalIds.includes(g.id) && g.description)!
-  prerequisite.description = 'Different preparation'
-  assert.notEqual(before, revision())
+  changed(p => {
+    const prerequisite = p.goals.find(g => !unit.goalIds.includes(g.id) && g.description)!
+    prerequisite.description = 'Different preparation'
+  })
   const report = evaluateLearningFlowQuality(input)
   assert(!report.eligible)
   assert(!report.units.some(u => u.accepted))
@@ -349,7 +366,9 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert(p.placements.some(m => 'own' in m && (m.own as string[]).some(id => id.startsWith(later))))
     assert(p.materials.some(m => 'goalId' in m && String(m.goalId).startsWith('e4b38061')))
   }
-  const reviewed = [sn.key, sl.key, st.key, ...upperKeys, ...secondVisit, ...ramps].sort()
+  const cameraKeys = profiles.filter(p => p.jurisdiction === 'DE-HE' && p.applicationTaskIds?.length).map(p => p.key)
+  assert.equal(cameraKeys.length, 12)
+  const reviewed = [sn.key, sl.key, st.key, ...upperKeys, ...secondVisit, ...ramps, ...cameraKeys].sort()
   assert.deepEqual(accepted(report).sort(), reviewed)
   // Each idea has a reviewed example. The report still requires every single course proof.
   const blocks = (reviews: typeof input.reviews) => learningFlowReport({ ...input, reviews })
@@ -374,9 +393,11 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert.deepEqual(durations.map(id => id.split('|')[3]).sort(), ['G8', 'G9'])
   assert.deepEqual(counted.find(p => p.key === 'catalog:physik')!.offeringIds, [])
   assert.deepEqual(counted.find(p => p.key.startsWith('de-he-gym-physics-gk:'))!.offeringIds, [])
-  assert.equal(counted.filter(p => p.accepted).length, 102)
+  // The catalog is not a course. Its own review stays open without a chat proof.
+  assert.equal(counted.filter(p => p.accepted).length, 114)
+  assert(!counted.find(p => p.key === 'catalog:physik')!.accepted)
   // Each of the four BW courses has G8 and G9 with the same learning basis.
-  assert.equal(counted.filter(p => p.accepted).flatMap(p => p.offeringIds!).length, 106)
+  assert.equal(counted.filter(p => p.accepted).flatMap(p => p.offeringIds!).length, 115)
 
   const claims = blocks(input.reviews)
   assert.deepEqual(claims.map(b => b.goalId.slice(0, 8)), ['ce431132', '971beafa', '1e459a1b', 'bf8517a9', 'ec183d9d', 'fb45c7a0'])
@@ -492,6 +513,7 @@ test('Motion evidence applies only to the independently reviewed learner project
     ['two_visits', /^de-(st|sn|sl)-gym-physics-/, 9],
     ['acceleration', /^de-(th|hh|rp|be|by|bw)-gym-/, 32],
     ['ramp', ramp, 7],
+    ['camera', /^de-he-gym-/, 12],
   ] as const) {
     const unaffected = reviewed.filter(key => !group.test(key) || (route === 'acceleration' && ramp.test(key)))
     assert.equal(unaffected.length, reviewed.length - total)
@@ -514,6 +536,9 @@ test('Motion evidence applies only to the independently reviewed learner project
     ['/physik/de-by-seki.view.json', /^de-by-gym-seki-physics:/, 1],
     ['/mathematik/de-mv-gk.view.json', /^de-mv-gym-physics-/, 3],
     ['/mathematik/de-hh-sekii-lk.view.json', /^de-hh-gym-sekii-physics-/, 3],
+    ['/mathematik/de-he-lk-g8.view.json', /^de-he-gym-physics-.*-g8:/, 3],
+    ['/physik/de-he-lk-g9.view.json', /de-he-gym-physics-lk-g9:/, 2],
+    ['/chat-camera.json', /^de-he-gym-/, 12],
   ] as const) {
     const unaffected = reviewed.filter(key => !affected.test(key))
     assert.equal(unaffected.length, reviewed.length - number)
@@ -603,6 +628,7 @@ test('Released tasks still require the current bilingual text and an attestation
     // Catalog fallback only. Keep the actual course, reviewed tasks and both card languages.
     readDirectory: () => [],
     readText: path => {
+      if (path.endsWith('/independent-d17-successor-b.md')) return 'obsolete application review'
       if (path.endsWith('/displacement.md')) return 'obsolete material'
       const text = liveVerificationInputs.readText(path)
       return path.endsWith('/measurement/review.de.md')
@@ -611,6 +637,8 @@ test('Released tasks still require the current bilingual text and an attestation
   }, 'physik', physics, all, true)
   const catalog = input.actual.units[0].projections.find(p => p.key === 'catalog:physik')!
   assert(catalog.blockers.includes('unconfirmed-performance'))
+  assert(catalog.blockers.includes('unconfirmed-cart-performance'))
+  assert.deepEqual(catalog.assessments.find(t => t.id.startsWith('ee7d5f3d'))!.performanceIds, [])
   assert.deepEqual(catalog.assessments.find(t => t.id.startsWith('092df3f3'))!.demonstratedGoalIds, [])
   assert.deepEqual(catalog.assessments.find(t => t.id.startsWith('74cc92a7'))!.demonstratedGoalIds, [])
   assert.equal(catalog.assessments.find(t => t.id.startsWith('cd182a3c'))!.demonstratedGoalIds.length, 1)

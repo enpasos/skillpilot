@@ -578,7 +578,7 @@ abstract class ClaudeV1SectionWalkSupport {
         motionTrace.add(Map.of("step", "assessment", "goal", id, "acceptedPoints", points));
     }
 
-    private JsonNode retryMotionAssessment(JsonNode attempt, String id) throws Exception {
+    JsonNode retryMotionAssessment(JsonNode attempt, String id) throws Exception {
         JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", id));
         assertThat(evaluation.required("instruction").asText()).contains("begründe jeden Abzug konkret", "fehlende Belege");
         assertThat(evaluation.required("solutionContent").asText()).isNotBlank();

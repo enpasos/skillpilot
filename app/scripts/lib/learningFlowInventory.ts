@@ -195,13 +195,13 @@ function localGoal<T extends object>(row: T, jurisdiction: string): T {
   }
 }
 
-function motionCards(root: string, inputs: VerificationInputReader, catalog: SkillLandscape, plan: ExpectedUnit, name: string) {
+function motionCards(root: string, inputs: VerificationInputReader, catalog: SkillLandscape, origins: string[], name: string) {
   type Deck = { deckId: string; landscapeId: string; cards: ProjectionInput['cards'] }
   const deck = (language: 'de' | 'en'): Deck => {
     const file = `de_gymnasium_physics_flashcards_${name}.${language}.json`
     const selected = (path: string) => {
       const { deckId, landscapeId, cards } = JSON.parse(inputs.readText(path)) as Deck
-      return { deckId, landscapeId, cards: cards.filter(c => c.originGoalIds?.some(id => plan.goalIds.includes(id))) }
+      return { deckId, landscapeId, cards: cards.filter(c => c.originGoalIds?.some(id => origins.includes(id))) }
     }
     const source = selected(resolve(root, gym, 'memory-decks', file))
     if (!isDeepStrictEqual(source, selected(resolve(root, 'app/public/data', file)))) {
@@ -261,7 +261,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     materials, catalogs: [{ subject: 'physik', landscape: catalog }],
   })
   const translated = ['mechanics_ephase', 'motion_prediction', 'motion_limits'].flatMap(name =>
-    motionCards(root, inputs, catalog, plan, name))
+    motionCards(root, inputs, catalog, plan.goalIds, name))
   const candidates = motionTasks(root, inputs, catalog)
   const opening = fullId(catalog, 'd848a3f7')
   const acceleration = fullId(catalog, 'e4b38061')
@@ -274,8 +274,19 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   const cartId = fullId(catalog, 'ee7d5f3d')
   const cart = catalog.goals.find(g => g.id === cartId)!
   if (!cart.examData) throw new Error('Missing E.1 cart task')
+  // The E.1 application can pass without A3 or a complete comparison of the two scales.
+  // Never infer a whole learning goal from a successful prediction or from its prerequisites.
+  const cameraReview = inputs.readText(resolve(root, gym,
+    'quality/learning-units/physics-he-e1-planning-release-2026-11-24/independent-d17-successor-b.md'))
+  const cameraPreparation = [fullId(catalog, '8aff7aac'), uncertainty]
+  const readingCards = motionCards(root, inputs, catalog, cameraPreparation, 'mechanics_ephase')
+  const confirmed = digest(JSON.stringify(cart.examData)) === '150252ea97775385d2206b6a615140f6036c51a56ea61218b222223860c68d08'
+    && digest(cameraReview) === '69b7efd07f548fb230503e4cc40c40c3a92d2f563b132ea843054e918727acac'
+    && isDeepStrictEqual(cart.requires, [fullId(catalog, '971beafa'), uncertainty])
+    && isDeepStrictEqual(cart.examData.coveredGoalIds, [])
   candidates.set(cart.id, { ...cart, examData: { ...cart.examData, reviewStatus: cart.examData.reviewStatus ?? '' },
-    performanceIds: [], demonstratedGoalIds: [] })
+    performanceIds: confirmed ? ['motion-model', 'arrival-with-uncertainty', 'control-reading'] : [],
+    assessmentReviewRevision: digest(cameraReview), demonstratedGoalIds: [], ...(confirmed ? { minorSlipCredit: 17 } : {}) })
   // The map omits assessment contracts. Bind only the cart part of E.1 when its actual view uses it.
   const e1 = JSON.parse(inputs.readText(resolve(root, gym, 'materials/physics/he-e1-motion-practice.json'))).unit
   const contract = e1.assessmentContract as { revision: string; viewIds: string[]; parts: { goalId: string }[] }
@@ -293,6 +304,11 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     if (land === 'hb') expectedAtoms.push('fb45c7a0')
     for (const key of [...transferKeys(land), ...preparationKeys(land)]) plan.projections.push({ key, jurisdiction: land === 'de' ? 'DE' : 'DE-' + land.toUpperCase(),
       requiredGoalIds: expectedAtoms.map(id => fullId(catalog, id)) })
+  }
+  for (const key of cameraProfiles) {
+    const whole = key === 'catalog:physik'
+    plan.projections.push({ key, jurisdiction: whole ? 'DE' : 'DE-HE', applicationTaskIds: [cart.id],
+      requiredGoalIds: whole ? [...plan.goalIds] : motionClaims.map(([, goal]) => fullId(catalog, goal)) })
   }
   const projections: ProjectionInput[] = []
   for (const { label: key, viewIds, projection } of check.configurations) {
@@ -320,9 +336,11 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const assessments = [...candidates.values()].filter(task => regular.has(task.id))
       .map(row => localGoal(row, jurisdiction))
     const selected = new Set([...requiredGoalIds, ...assessments.map(t => t.id)])
+    const camera = regular.has(cart.id)
+    if (camera) cameraPreparation.forEach(id => selected.add(id))
     // The upper-course review follows the transfer to acceleration. Bind its placement
     // and prerequisites without adding it to this unit's required or assessed goals.
-    if (upperProfiles.has(key) && regular.has(acceleration)) selected.add(acceleration)
+    if ((upperProfiles.has(key) || cameraCourses.includes(key)) && regular.has(acceleration)) selected.add(acceleration)
     // These courses need the cart at first use, but have no cart exam or deck.
     // Bind the actual acceleration exercise and the later course task without
     // granting either one assessment credit for the preparation.
@@ -364,13 +382,17 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     // Other preparations can still have a counted origin in the learning basis.
     const cards = offeredCards.filter(c => c.originGoalIds.some(id => requiredGoalIds.includes(id))
       && (c.id !== 'physics_e1_secant_tangent' || c.originGoalIds.every(id => mandatory.includes(id))))
+    // The two measurement cards belong to the preparation for this application.
+    // Bind both languages here without counting them as additional S1.06 cards.
+    const cameraCards = camera ? readingCards.filter(c => regular.has(c.deckGoalId)) : []
     const placementIds = new Set(placements.flatMap(u => [u.id, ...u.ancestry]))
     const localMaterials = materials.filter(m => viewIds.length
       && [...placementIds].some(id => materialAt(viewIds, landscapeId, id)(m)))
       .map(m => ({ ...m, unit: { ...m.unit, viewIds: m.unit.viewIds.filter(id => viewIds.includes(id)) } }))
     const byScope = (id: string) => localMaterials.find(materialAt(viewIds, landscapeId, id))
     const practice = shared.filter(ex => {
-      if (ex.landscapeId !== landscapeId || !(requiredGoalIds.includes(ex.goalId) || (rehearsal && ex.goalId === acceleration))) return false
+      if (ex.landscapeId !== landscapeId || !(requiredGoalIds.includes(ex.goalId)
+        || (rehearsal && ex.goalId === acceleration) || (camera && cameraPreparation.includes(ex.goalId)))) return false
       const goal = convertLearningGoal(catalog.goals.find(g => g.id === ex.goalId)!, { landscapeId })
       const paths = practiceScopes(placements, ex.goalId)
       return !paths.length || paths.some(path => findUnitPracticeExercise(goal, path, byScope, 'de', shared) === ex.de)
@@ -390,8 +412,9 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     ]
     projections.push({ ...expected, requiredGoalIds, preparationIds, goals, assessments, cards,
       ...(extensions.length ? { extensions } : {}),
+      ...(camera ? { applicationTaskIds: [cart.id] } : {}),
       // The map adapter adds undefined optional fields for bindings absent in source JSON.
-      materials: JSON.parse(JSON.stringify([...localMaterials, ...practice, ...cartContract])),
+      materials: JSON.parse(JSON.stringify([...localMaterials, ...practice, ...cartContract, ...cameraCards])),
       placements, demand,
       blockers: [
         ...([...selected].some(id => !placements.some(u => u.own.includes(id) || u.prepared.includes(id)))
@@ -404,7 +427,13 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
         ...(mandatory.some(id => !cards.some(c => c.originGoalIds.includes(id))) ? ['missing-practice-cards'] : []),
         ...(cards.some(c => c.originGoalIds.every(id => preparationIds.includes(id))) ? ['check-preparation-card'] : []),
         ...(cartContract.length && !regular.has(cart.id) ? ['missing-cart-task'] : []),
-        ...(assessments.some(t => t.id === cart.id) ? ['unconfirmed-cart-performance'] : []),
+        ...(camera && (!confirmed || !cameraProfiles.has(key)
+          || !motionClaims.every(([task, goal]) => mandatory.includes(fullId(catalog, goal))
+            && assessments.some(t => t.id === fullId(catalog, task) && t.demonstratedGoalIds.includes(fullId(catalog, goal))))
+          || !cameraPreparation.every(id => practice.some(ex => ex.goalId === id))
+          || !cameraPreparation.every(id => cameraCards.some(c => isDeepStrictEqual(c.originGoalIds, [id])))
+          || cameraContracts.has(key) !== (cartContract.length === 1))
+          ? ['unconfirmed-cart-performance'] : []),
         ...(assessments.some(row => row.examData.reviewStatus !== 'released') ? ['unreleased-task'] : []),
         ...(mandatory.some(id => !assessments.some(t => t.demonstratedGoalIds.includes(id)))
           ? ['unconfirmed-performance'] : []),
@@ -451,9 +480,10 @@ const estimateLands = ['ni', 'nw', 'hb']
 const earlyTransfer = ['by', 'bw']
 const cartGroups = { tacho: ['de', 'mv', 'sh', 'sl', 'sn'], acceleration: ['hh', 'rp', 'th', 'be', ...earlyTransfer] }
 const upperLands = ['bb', 'st', ...estimateLands, ...Object.values(cartGroups).flat()]
-function courseKeys(land: string, stage: '' | 'sekii-') {
+function courseKeys(land: string, stage: '' | 'sekii-', suffix = '') {
   const view = 'de-' + land + '-gym-' + stage + 'physics-'
-  return [view + 'gk', view + 'lk', view + 'gk+' + view + 'lk'].map(ids => ids + ':absent+basis+maximum')
+  const gk = view + 'gk' + suffix, lk = view + 'lk' + suffix
+  return [gk, lk, gk + '+' + lk].map(ids => ids + ':absent+basis+maximum')
 }
 const fullCourseKeys = (land: string) => courseKeys(land, '')
 const allCourseKeys = (land: string) => [...courseKeys(land, 'sekii-'), ...fullCourseKeys(land)]
@@ -465,7 +495,12 @@ const upperProfiles = new Set(upperLands.flatMap(transferKeys))
 // The other stage uses the four skills only as preparation for an existing topic.
 const preparationKeys = (land: string) => land === 'rp' ? [lowerKey(land)] : earlyTransfer.includes(land) ? courseKeys(land, 'sekii-') : []
 const preparationProfiles = new Set(upperLands.flatMap(preparationKeys))
-const reviewedKeys = new Set([...lowerLands.map(lowerKey), ...upperProfiles, ...preparationProfiles])
+// The six school views are bound to E.1. The duration-neutral views and catalog
+// have the same application without that contract. Keep both QA cases explicit.
+const cameraContracts = new Set([...courseKeys('he', 'sekii-'), ...courseKeys('he', '', '-g8'), ...courseKeys('he', '', '-g9')])
+const cameraCourses = [...cameraContracts, ...fullCourseKeys('he')]
+const cameraProfiles = new Set([...cameraCourses, 'catalog:physik'])
+const reviewedKeys = new Set([...lowerLands.map(lowerKey), ...upperProfiles, ...preparationProfiles, ...cameraProfiles])
 const evidence = gym + '/quality/learning-units'
 const stMotion = evidence + '/math-physics-learning-flow-20261214-st-motion-v1'
 
@@ -545,36 +580,37 @@ type UpperReview = Pick<MotionReview, 'landscapeId' | 'id' | 'author'> & {
 // GK, LK and the combined course each have their own input revision and four independently
 // checked findings. They can share wording and a trace only when every run reproduces it.
 function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitInput, land: string,
-  mode: 'regular' | 'two_visits' | 'ramp' = 'regular'): Review[] {
+  mode: 'regular' | 'two_visits' | 'ramp' | 'camera' = 'regular'): Review[] {
   const twoVisits = mode === 'two_visits'
   const ramp = mode === 'ramp'
+  const camera = mode === 'camera'
   const upperMotion = estimateLands.includes(land) ? estimates : evidence + '/math-physics-learning-flow-20261214-upper-motion-v1'
   const shared = Object.entries(cartGroups).find(([, members]) => members.includes(land))
   const route = mode === 'regular' ? shared?.[0] ?? land : mode
   const reference = upperMotion + '/review-' + route + '.json'
   const traceKey = route === 'tacho' ? 'st' : route === 'acceleration' ? 'bb'
     : land === 'ni' || land === 'nw' ? 'ni-nw' : land
-  const trace = ramp ? evidence + '/applications/chat-ramp.json'
-    : twoVisits ? evidence + '/applications/chat-two-visits.json' : upperMotion + '/chat-' + traceKey + '.json'
+  const trace = mode === 'regular' ? upperMotion + '/chat-' + traceKey + '.json'
+    : evidence + '/applications/chat-' + mode.replace('_', '-') + '.json'
   const files = [reference, evidence + '/applications/upper_' + route + '.md', trace,
     upperMotion + (ramp ? '/assessment-ramp.md' : '/assessment.md'), upperMotion + '/sources.md']
   if (!files.every(file => inputs.exists(resolve(root, file)))) return []
   const [report, motion, chat, assessment, sources] = files.map(file => inputs.readText(resolve(root, file)))
   // The shared task has one review. Only the relevant curriculum evidence is local.
   let sourceEvidence = sources
-  if (shared || twoVisits) {
+  if (shared || twoVisits || camera) {
     const file = resolve(root, 'docs/dev/momentangeschwindigkeit.md')
     if (!inputs.exists(file)) return []
     const names: Record<string, string> = { mv: 'Mecklenburg-Vorpommern', sh: 'Schleswig-Holstein',
       sl: 'Saarland', sn: 'Sachsen', st: 'Sachsen-Anhalt', hh: 'Hamburg', rp: 'Rheinland-Pfalz', th: 'Thüringen',
-      be: 'Berlin und Brandenburg', by: 'Bayern', bw: 'Baden-Württemberg' }
+      he: 'Hessen', be: 'Berlin und Brandenburg', by: 'Bayern', bw: 'Baden-Württemberg' }
     const rows = inputs.readText(file).split(/\r?\n/).filter(line => land === 'de'
       ? line.includes('[KMK-Bildungsstandards Physik,') : line.startsWith('| ' + names[land] + ' |'))
     if (rows.length !== 1) return []
     sourceEvidence = JSON.stringify([sources, rows[0]])
   }
   const { findings, landscapeId, id, profiles, author } = JSON.parse(report) as UpperReview
-  const keys = ramp ? preparationKeys(land) : twoVisits ? fullCourseKeys(land) : upperKeys(land)
+  const keys = camera ? cameraCourses : ramp ? preparationKeys(land) : twoVisits ? fullCourseKeys(land) : upperKeys(land)
   const expected = ramp ? [...preparationProfiles] : twoVisits ? lowerLands.flatMap(fullCourseKeys)
     : shared ? shared[1].flatMap(upperKeys) : keys
   const preparation = twoVisits ? [evidence + '/applications/first_diagram.md',
@@ -595,11 +631,12 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
       const prefix = land === 'de' && subject === 'physik' ? 'de-de-gym-' + stage + 'physics-' : 'de-' + land + '-' + stage
       const filename = stage === 'seki-' ? 'de-' + land + '-seki' : prefix + level
       // A single lower physics view in RP can be paired with either mathematics duration.
-      const durations = land === 'rp' && stage === 'seki-' && subject === 'mathematik' ? ['-g8', '-g9'] : ['']
+      const durations = camera && !stage ? ['', '-g8', '-g9']
+        : land === 'rp' && stage === 'seki-' && subject === 'mathematik' ? ['-g8', '-g9'] : ['']
       return durations.map(duration => {
         const file = resolve(root, gym, 'composition-views', subject, filename + duration + '.view.json')
         const view: CompositionView | null = inputs.exists(file) ? JSON.parse(inputs.readText(file)) : null
-        return { stage, level, subject, view }
+        return { stage, level, subject, duration, view }
       })
     })))
   return profiles.filter(p => keys.includes(p.key)).flatMap(({ key, inputRevision, revisions }) => {
@@ -607,10 +644,13 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
     if (!profile) return []
     const goals = new Set(profile.goals.filter(g => g.landscapeId !== landscapeId).map(g => g.id))
     const stage = viewStage(key)
+    const duration = camera ? key.match(/-g[89](?=[:+])/u)?.[0] ?? '' : ''
     const transfer = ['bf8517a9', 'e4b38061']
+    if (camera) transfer.push('8aff7aac', 'f6b1d812', 'ee7d5f3d', ...motionClaims.map(([prefix]) => prefix))
     if (ramp) transfer.push(land === 'rp' ? 'dfd2628f' : 'd044ffb0')
     if (estimateLands.includes(land)) transfer.push('f6b1d812', 'b615830a', 'ec183d9d', 'fb45c7a0')
-    const places = views.filter(v => v.stage === stage && (v.subject === 'mathematik' || stage === 'seki-' || key.includes('physics-' + v.level)))
+    const places = views.filter(v => v.stage === stage && (!camera || v.duration === duration)
+      && (v.subject === 'mathematik' || stage === 'seki-' || key.includes('physics-' + v.level)))
       .map(v => v.view && motionMathPlaces(v.view, goals, v.subject === 'physik' ? transfer : []))
     if (places.some(item => !item)) return []
     return findings.map(({ chatRuns, ...finding }) => {
@@ -631,7 +671,8 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   return [...lowerLands.flatMap(land => lowerReviews(root, inputs, unit, land)),
     ...upperLands.flatMap(land => upperReviews(root, inputs, unit, land)),
     ...lowerLands.flatMap(land => upperReviews(root, inputs, unit, land, 'two_visits')),
-    ...upperLands.filter(land => preparationKeys(land).length).flatMap(land => upperReviews(root, inputs, unit, land, 'ramp'))]
+    ...upperLands.filter(land => preparationKeys(land).length).flatMap(land => upperReviews(root, inputs, unit, land, 'ramp')),
+    ...upperReviews(root, inputs, unit, 'he', 'camera')]
 }
 
 export function learningFlowInput(root: string, inputs: VerificationInputReader, subject: Subject,
