@@ -269,6 +269,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   const limits = fullId(catalog, 'fb45c7a0')
   const rounding = fullId(catalog, 'b615830a')
   const uncertainty = fullId(catalog, 'f6b1d812')
+  const rate = fullId(catalog, '13b338eb')
   const earlyOpening = fullId(catalog, '156708d0')
   const measurement = fullId(catalog, 'ce431132')
   const cartId = fullId(catalog, 'ee7d5f3d')
@@ -308,8 +309,12 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   for (const key of cameraProfiles) {
     const whole = key === 'catalog:physik'
     plan.projections.push({ key, jurisdiction: whole ? 'DE' : 'DE-HE', applicationTaskIds: [cart.id],
-      requiredGoalIds: whole ? [...plan.goalIds] : motionClaims.map(([, goal]) => fullId(catalog, goal)) })
+      requiredGoalIds: (whole ? [...motionClaims, ...estimateClaims] : motionClaims).map(([, goal]) => fullId(catalog, goal)) })
   }
+  // Freeze the independently declared scope before reading any learner projection.
+  // Quality evaluation compares all keys, roles, applications and required goals.
+  // An extra discovered profile must fail the inventory, never author its own expectation.
+  plan.projectionsComplete = isDeepStrictEqual(new Set(plan.projections.map(p => p.key)), reviewedKeys)
   const projections: ProjectionInput[] = []
   for (const { label: key, viewIds, projection } of check.configurations) {
     const catalogOnly = check.catalogs.some(c => c.label === key)
@@ -329,8 +334,6 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     })
     const requiredGoalIds = plan.goalIds.filter(id => regular.has(id) || preparation.has(id))
     if (!requiredGoalIds.length) continue
-    const expected = { key, jurisdiction, requiredGoalIds: [...requiredGoalIds] }
-    if (!reviewedKeys.has(key)) plan.projections.push(expected)
     const preparationIds = requiredGoalIds.filter(id => !regular.has(id))
     const mandatory = requiredGoalIds.filter(id => regular.has(id))
     const assessments = [...candidates.values()].filter(task => regular.has(task.id))
@@ -338,6 +341,11 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const selected = new Set([...requiredGoalIds, ...assessments.map(t => t.id)])
     const camera = regular.has(cart.id)
     if (camera) cameraPreparation.forEach(id => selected.add(id))
+    // The catalog walk also learns the signed rate in Methods and continues to acceleration.
+    if (catalogOnly) {
+      selected.add(rate)
+      selected.add(acceleration)
+    }
     // The upper-course review follows the transfer to acceleration. Bind its placement
     // and prerequisites without adding it to this unit's required or assessed goals.
     if ((upperProfiles.has(key) || cameraCourses.includes(key)) && regular.has(acceleration)) selected.add(acceleration)
@@ -392,7 +400,8 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const byScope = (id: string) => localMaterials.find(materialAt(viewIds, landscapeId, id))
     const practice = shared.filter(ex => {
       if (ex.landscapeId !== landscapeId || !(requiredGoalIds.includes(ex.goalId)
-        || (rehearsal && ex.goalId === acceleration) || (camera && cameraPreparation.includes(ex.goalId)))) return false
+        || (rehearsal && ex.goalId === acceleration) || (camera && cameraPreparation.includes(ex.goalId))
+        || (catalogOnly && (ex.goalId === rate || ex.goalId === acceleration)))) return false
       const goal = convertLearningGoal(catalog.goals.find(g => g.id === ex.goalId)!, { landscapeId })
       const paths = practiceScopes(placements, ex.goalId)
       return !paths.length || paths.some(path => findUnitPracticeExercise(goal, path, byScope, 'de', shared) === ex.de)
@@ -410,7 +419,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       ...(regular.has(prediction) ? ['Eine Vorhersage an einer digitalen Messung prüfen und ihre Genauigkeit beurteilen.'] : []),
       ...(regular.has(limits) ? ['Den Bereich möglicher Geschwindigkeiten mit Grenzgeraden begründen.'] : []),
     ]
-    projections.push({ ...expected, requiredGoalIds, preparationIds, goals, assessments, cards,
+    projections.push({ key, jurisdiction, requiredGoalIds, preparationIds, goals, assessments, cards,
       ...(extensions.length ? { extensions } : {}),
       ...(camera ? { applicationTaskIds: [cart.id] } : {}),
       // The map adapter adds undefined optional fields for bindings absent in source JSON.
@@ -419,6 +428,8 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       blockers: [
         ...([...selected].some(id => !placements.some(u => u.own.includes(id) || u.prepared.includes(id)))
           ? ['missing-learning-place'] : []),
+        ...(catalogOnly && ![rate, acceleration].every(id => regular.has(id) && practice.some(ex => ex.goalId === id))
+          ? ['incomplete-catalog-transfer'] : []),
         ...(laterTask && (mandatory.length || assessments.length || offeredCards.length || !selected.has(acceleration)
           || !selected.has(laterTask) || !graph.reach(graph.resolve(laterTask, landscapeId)).has(graph.resolve(acceleration, landscapeId))
           || ![...requiredGoalIds, acceleration].every(id => practice.some(ex => ex.goalId === id)))
@@ -471,7 +482,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
 }
 
 // Independent of discovery. A missing view or dropped requirement must stay visible as a gap.
-// All other observed configurations are provisional until checked against their own curriculum.
+// Unknown configurations block the unit until checked against their own curriculum.
 const lowerLands = ['st', 'sn', 'sl']
 const lowerKey = (land: string) => 'de-' + land + '-gym-seki-physics:absent+basis+maximum'
 const estimateLands = ['ni', 'nw', 'hb']
@@ -580,12 +591,13 @@ type UpperReview = Pick<MotionReview, 'landscapeId' | 'id' | 'author'> & {
 // GK, LK and the combined course each have their own input revision and four independently
 // checked findings. They can share wording and a trace only when every run reproduces it.
 function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitInput, land: string,
-  mode: 'regular' | 'two_visits' | 'ramp' | 'camera' = 'regular'): Review[] {
+  mode: 'regular' | 'two_visits' | 'ramp' | 'camera' | 'catalog' = 'regular'): Review[] {
   const twoVisits = mode === 'two_visits'
   const ramp = mode === 'ramp'
   const camera = mode === 'camera'
+  const catalog = mode === 'catalog'
   const upperMotion = estimateLands.includes(land) ? estimates : evidence + '/math-physics-learning-flow-20261214-upper-motion-v1'
-  const shared = Object.entries(cartGroups).find(([, members]) => members.includes(land))
+  const shared = catalog ? undefined : Object.entries(cartGroups).find(([, members]) => members.includes(land))
   const route = mode === 'regular' ? shared?.[0] ?? land : mode
   const reference = upperMotion + '/review-' + route + '.json'
   const traceKey = route === 'tacho' ? 'st' : route === 'acceleration' ? 'bb'
@@ -596,6 +608,10 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
     upperMotion + (ramp ? '/assessment-ramp.md' : '/assessment.md'), upperMotion + '/sources.md']
   if (!files.every(file => inputs.exists(resolve(root, file)))) return []
   const [report, motion, chat, assessment, sources] = files.map(file => inputs.readText(resolve(root, file)))
+  const catalogEvidence = catalog ? [estimates + '/assessment.md', evidence + '/applications/upper_camera.md'] : []
+  if (!catalogEvidence.every(file => inputs.exists(resolve(root, file)))) return []
+  const assessmentEvidence = catalog
+    ? JSON.stringify([assessment, ...catalogEvidence.map(file => inputs.readText(resolve(root, file)))]) : assessment
   // The shared task has one review. Only the relevant curriculum evidence is local.
   let sourceEvidence = sources
   if (shared || twoVisits || camera) {
@@ -610,7 +626,7 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
     sourceEvidence = JSON.stringify([sources, rows[0]])
   }
   const { findings, landscapeId, id, profiles, author } = JSON.parse(report) as UpperReview
-  const keys = camera ? cameraCourses : ramp ? preparationKeys(land) : twoVisits ? fullCourseKeys(land) : upperKeys(land)
+  const keys = catalog ? ['catalog:physik'] : camera ? cameraCourses : ramp ? preparationKeys(land) : twoVisits ? fullCourseKeys(land) : upperKeys(land)
   const expected = ramp ? [...preparationProfiles] : twoVisits ? lowerLands.flatMap(fullCourseKeys)
     : shared ? shared[1].flatMap(upperKeys) : keys
   const preparation = twoVisits ? [evidence + '/applications/first_diagram.md',
@@ -621,12 +637,12 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
   const runs = findings.find(f => f.criterion === 'chat')?.chatRuns
   if (runs?.length !== 2 || !runs.every(run => run.automated === true && run.trace === trace)) return []
   const events = JSON.parse(chat)
-  const timeline = ramp ? events[land === 'rp' ? 'traffic' : 'field'] : events
-  if (!Array.isArray(timeline)) return []
-  const steps = timeline.map(event => event.step)
+  const timeline = ramp ? events[land === 'rp' ? 'traffic' : 'field'] : catalog ? events.manual : events
+  const automatic = catalog ? events.autoPilot : timeline
+  if (!Array.isArray(timeline) || !Array.isArray(automatic)) return []
   // Either mathematics course can be selected alongside this Physics profile.
   const viewStage = (key: string) => key.includes('-seki-') ? 'seki-' : key.includes('-sekii-') ? 'sekii-' : ''
-  const views = [...new Set(keys.map(viewStage))].flatMap(stage =>
+  const views = catalog ? [] : [...new Set(keys.map(viewStage))].flatMap(stage =>
     (stage === 'seki-' ? ['seki'] : ['gk', 'lk']).flatMap(level => ['mathematik', 'physik'].flatMap(subject => {
       const prefix = land === 'de' && subject === 'physik' ? 'de-de-gym-' + stage + 'physics-' : 'de-' + land + '-' + stage
       const filename = stage === 'seki-' ? 'de-' + land + '-seki' : prefix + level
@@ -658,9 +674,10 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
         motionRevision: digest(motion),
         ...(finding.criterion === 'path' && { sourcesRevision: digest(sourceEvidence), mathPlaces: places,
           ...(twoVisits && { exerciseRevisions }) }),
-        ...(finding.criterion === 'assessment' && { assessmentRevision: digest(assessment) }),
+        ...(finding.criterion === 'assessment' && { assessmentRevision: digest(assessmentEvidence) }),
         ...(finding.criterion === 'chat' && {
-          traceRevision: digest(chat), chatRuns: chatRuns?.map(run => ({ ...run, steps })) ?? [],
+          traceRevision: digest(chat), chatRuns: chatRuns?.map(run => ({ ...run,
+            steps: (run.autoPilot ? automatic : timeline).map(event => event.step) })) ?? [],
         }) }
       return { reference, revision: revisions[finding.criterion], row }
     })
@@ -672,7 +689,8 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
     ...upperLands.flatMap(land => upperReviews(root, inputs, unit, land)),
     ...lowerLands.flatMap(land => upperReviews(root, inputs, unit, land, 'two_visits')),
     ...upperLands.filter(land => preparationKeys(land).length).flatMap(land => upperReviews(root, inputs, unit, land, 'ramp')),
-    ...upperReviews(root, inputs, unit, 'he', 'camera')]
+    ...upperReviews(root, inputs, unit, 'he', 'camera'),
+    ...upperReviews(root, inputs, unit, 'de', 'catalog')]
 }
 
 export function learningFlowInput(root: string, inputs: VerificationInputReader, subject: Subject,

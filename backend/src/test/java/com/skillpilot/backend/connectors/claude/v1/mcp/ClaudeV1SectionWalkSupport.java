@@ -666,6 +666,10 @@ abstract class ClaudeV1SectionWalkSupport {
         assertThat(check.required("tool").asText()).isEqualTo(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL);
         JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL,
                 mapper.convertValue(check.required("arguments"), new TypeReference<Map<String, Object>>() {}));
+        verifyCardBatch(offer, batch, expected, previous);
+    }
+
+    void verifyCardBatch(JsonNode offer, JsonNode batch, Set<String> expected, int previous) throws Exception {
         JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
                 Map.of("batchCapability", batch.required("batchCapability").asText()));
         List<String> ids = StreamSupport.stream(batch.required("cards").spliterator(), false)

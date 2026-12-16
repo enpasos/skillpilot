@@ -344,7 +344,8 @@ test('Motion evidence applies only to the independently reviewed learner project
   })
   const report = evaluateLearningFlowQuality(input)
   assert(!report.eligible)
-  assert(!report.units.some(u => u.accepted))
+  assert.deepEqual(report.units.filter(u => u.accepted).map(u => u.id), ['S1.06'])
+  assert(!report.inventoryComplete && !report.projectionsComplete && !report.pathsComplete)
   const accepted = (result: typeof report) => result.units.flatMap(u => u.projections)
     .filter(p => p.accepted).map(p => p.key)
   const upperKeys = withCart.map(p => p.key).sort()
@@ -368,7 +369,7 @@ test('Motion evidence applies only to the independently reviewed learner project
   }
   const cameraKeys = profiles.filter(p => p.jurisdiction === 'DE-HE' && p.applicationTaskIds?.length).map(p => p.key)
   assert.equal(cameraKeys.length, 12)
-  const reviewed = [sn.key, sl.key, st.key, ...upperKeys, ...secondVisit, ...ramps, ...cameraKeys].sort()
+  const reviewed = [sn.key, sl.key, st.key, ...upperKeys, ...secondVisit, ...ramps, ...cameraKeys, national.key].sort()
   assert.deepEqual(accepted(report).sort(), reviewed)
   // Each idea has a reviewed example. The report still requires every single course proof.
   const blocks = (reviews: typeof input.reviews) => learningFlowReport({ ...input, reviews })
@@ -393,9 +394,18 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert.deepEqual(durations.map(id => id.split('|')[3]).sort(), ['G8', 'G9'])
   assert.deepEqual(counted.find(p => p.key === 'catalog:physik')!.offeringIds, [])
   assert.deepEqual(counted.find(p => p.key.startsWith('de-he-gym-physics-gk:'))!.offeringIds, [])
-  // The catalog is not a course. Its own review stays open without a chat proof.
-  assert.equal(counted.filter(p => p.accepted).length, 114)
-  assert(!counted.find(p => p.key === 'catalog:physik')!.accepted)
+  // The catalog has its own combined proof but no setup choice.
+  assert.equal(counted.filter(p => p.accepted).length, 115)
+  assert(counted.find(p => p.key === national.key)!.accepted)
+  assert.deepEqual(national.requiredGoalIds.slice().sort(), unit.goalIds.slice().sort())
+  assert.deepEqual(national.preparationIds, [])
+  assert.equal(national.cards.length, 7)
+  assert(!national.materials.some(row => 'part' in row))
+  for (const prefix of ['13b338eb', 'e4b38061']) {
+    const id = national.goals.find(g => g.id.startsWith(prefix))!.id
+    assert(national.materials.some(row => 'goalId' in row && row.goalId === id))
+    assert(national.placements.some(row => 'own' in row && (row.own as string[]).includes(id)))
+  }
   // Each of the four BW courses has G8 and G9 with the same learning basis.
   assert.equal(counted.filter(p => p.accepted).flatMap(p => p.offeringIds!).length, 115)
 
@@ -441,6 +451,25 @@ test('Motion evidence applies only to the independently reviewed learner project
     .practiceGoalIds!.includes(measured))
   const replace = (courses: typeof profiles) => evaluateLearningFlowQuality({ ...input,
     actual: { ...input.actual, units: [{ ...unit, projections: courses }] } })
+  const motionResult = (r: typeof report) => r.units.find(u => u.id === unit.id)!
+  const extra = replace([...profiles, { ...national, key: 'unreviewed:physik' }])
+  assert(motionResult(extra).blockers.includes('unit-inventory'))
+  const missingCatalog = evaluateLearningFlowQuality({ ...input,
+    reviews: input.reviews.filter(r => !r.row.projectionKeys.includes(national.key)) })
+  assert.deepEqual(motionResult(missingCatalog).blockers.slice().sort(),
+    ['assessment', 'chat', 'path', 'promise'].map(part => national.key + ':' + part))
+  assert(!motionResult(missingCatalog).accepted)
+  const withoutCatalog = profiles.filter(p => p !== national)
+  for (const broken of [
+    { ...national, requiredGoalIds: national.requiredGoalIds.filter(id => !id.startsWith('fb45c7a0')) },
+    { ...national, applicationTaskIds: [] },
+    { ...national, assessments: national.assessments.map(t => t.id.startsWith('ee7d5f3d')
+      ? { ...t, demonstratedGoalIds: [measured] } : t) },
+  ]) {
+    const failed = replace([...withoutCatalog, broken])
+    assert(!motionResult(failed).accepted)
+    assert.deepEqual(accepted(failed).sort(), otherThan(national.key))
+  }
   // Losing the whole view still leaves the independently declared scope in the denominator.
   const lost = replace(without)
   assert(lost.units.find(u => u.id === unit.id)!.blockers.includes(st.key + ':inventory'))
@@ -520,7 +549,8 @@ test('Motion evidence applies only to the independently reviewed learner project
     for (const suffix of ['/upper_' + route + '.md', '/review-' + route + '.json']) {
       const missing = motionReviews(root, unit, { ...inputs,
         exists: file => !file.endsWith(suffix) && inputs.exists(file) })
-      assert.deepEqual(surviving(missing), unaffected, suffix)
+      const expected = suffix.endsWith('/upper_camera.md') ? unaffected.filter(k => k !== national.key) : unaffected
+      assert.deepEqual(surviving(missing), expected, suffix)
     }
   }
   const differentSource = motionReviews(root, unit, { ...inputs,
@@ -539,6 +569,9 @@ test('Motion evidence applies only to the independently reviewed learner project
     ['/mathematik/de-he-lk-g8.view.json', /^de-he-gym-physics-.*-g8:/, 3],
     ['/physik/de-he-lk-g9.view.json', /de-he-gym-physics-lk-g9:/, 2],
     ['/chat-camera.json', /^de-he-gym-/, 12],
+    ['/chat-catalog.json', /^catalog:/, 1],
+    ['/upper_catalog.md', /^catalog:/, 1],
+    ['/review-catalog.json', /^catalog:/, 1],
   ] as const) {
     const unaffected = reviewed.filter(key => !affected.test(key))
     assert.equal(unaffected.length, reviewed.length - number)
