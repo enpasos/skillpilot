@@ -19,6 +19,28 @@ type OfferReceipt = {
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex')
 const units = 'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-'
 
+function circuitPredecessor(repoRoot: string) {
+  const basis = readFileSync(resolve(repoRoot, 'scripts/config/physics-circuit-predecessor.json'), 'utf8')
+  assert.equal(sha256(basis), 'f50bf9434fbf5b6d80fb78af13a226134c5d29710a96069601fd818f780fad0e')
+  return JSON.parse(basis) as {
+    earlierGraph: Record<string, { contains?: string[]; requires?: string[] }>
+    views: Record<string, CircuitDelta>
+  }
+}
+
+// A historical canonicalSubtree must expand to the children of that edition.
+// Projection roles follow contains only. Keep the live graph intact for the atlas and its witnesses.
+export function physicsContainmentBeforeCircuits(repoRoot: string, goals: ReadonlyMap<string, { contains?: readonly string[] }>) {
+  const prior = new Map(goals)
+  for (const [id, { contains }] of Object.entries(circuitPredecessor(repoRoot).earlierGraph)) {
+    if (!contains) continue
+    const children = goals.get(id)?.contains
+    assert(children && contains.every(child => children.includes(child)), id)
+    prior.set(id, { contains })
+  }
+  return prior
+}
+
 /** Invert the preorder changes of CircuitProjection.source for an exact Path A view.
  * The two offer receipts bind the input and output separately, including sibling order. */
 export function physicsViewBeforeCircuits(repoRoot: string, raw: string): string {
@@ -38,9 +60,7 @@ export function physicsViewBeforeCircuits(repoRoot: string, raw: string): string
   assert.equal(sha256(camera), '9006ce0fccffce1eb3b503a93689529841d1db1f99e5007d2493e11b9c46c8b5')
   const earlier = JSON.parse(camera) as OfferReceipt
   assert.equal(earlier.viewStates[index].viewId, view.viewId, binding.path)
-  const basis = read('scripts/config/physics-circuit-predecessor.json')
-  assert.equal(sha256(basis), 'f50bf9434fbf5b6d80fb78af13a226134c5d29710a96069601fd818f780fad0e')
-  const delta = (JSON.parse(basis) as { views: Record<string, CircuitDelta> }).views[view.viewId]
+  const delta = circuitPredecessor(repoRoot).views[view.viewId]
   assert(delta, view.viewId)
   assert.deepEqual(earlier.viewBindings[index], { path: binding.path, sha256: delta.beforeSha256 })
 

@@ -1,22 +1,24 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 16. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
+**Stand vom 17. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
-## 16. Dezember 2026 – Wann soll die Solarzelle aufblitzen?
+## 17. Dezember 2026 – Wann soll der Blitz die Solarzelle treffen?
 
 **Was können Lernende zeigen?** Am Stromverlauf unterscheiden sie die schnellste Zunahme von der größten Ladung. Sie verbinden das Ergebnis mit der Bewegung der Zelle und bestimmen selbst, wie weit sie den Startort verschieben müssen.
-**Wo kann der Weg stocken?** Ein Strommessgerät zeigt eine Rate. Die [Laboraufgabe](weg-a-aenderung-und-bestand.md) verlangt auch das Vorzeichen, die Anfangsladung und eine begründete Aussage zur Messlücke. Dafür reichen Messwerte und die spezifische Exponentialregel.
+
+**Wo kann der Weg stocken?** Ein Strommessgerät zeigt, wie schnell sich die Ladung ändert. Die [Laboraufgabe](weg-a-aenderung-und-bestand.md) verlangt auch das Vorzeichen, die Anfangsladung und eine begründete Aussage zur Messlücke. Im Grundkurs reichen Messwerte und die Ableitungsregel für die Exponentialfunktion.
+
 **Was ist belegt?** Zehn Matheaufgaben und zwei Physikaufgaben führen zur [unbekannten Anwendung](weg-a-lichtblitz.md). Im LK kommt die Differenzialgleichung der Entladung dazu. Eine unabhängige KI löste die Anwendung auch mit dem Vorwissen aus dem reinen Physikkurs. Die Erprobung mit einer erwachsenen Person ist offen.
 
-## 16. Dezember 2026 – Wo muss die Kamera starten?
+## 17. Dezember 2026 – Wo muss die Kamera starten?
 
 **Was gelingt?** Wer eine Fahrt misst und eine Umkehr im Diagramm erkennt, kann vom gewünschten Endort auf den Startort zurückrechnen. Die [gemeinsame Aufgabe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-camera-v1/README.md) verlangt zusätzlich die Deutung einer fremden Zeitrechnung.
 
 **Wo gilt das?** 45 der 115 Angebote zur Bewegung enthalten alle vier Lernziele als regulären Stoff. Dort genügt im Gesamtauftrag ein Abschluss. Die übrigen 70 behalten ihren Teilumfang. Alte Aufträge und Ergebnisse bleiben erhalten.
 
-**Was fehlt?** Die Erprobung mit einer Person steht aus. Als Nächstes klären wir am Füllstand, wann eine momentane Rate aus einem Graphen bestimmbar ist und wann die Daten dafür fehlen.
+**Was ist belegt?** Die simulierte Chatprobe gelang mit und ohne AutoPilot. Die Erprobung mit einer Person steht aus. Am Füllstand klären wir als Nächstes, wann sich die momentane Rate aus einem Graphen bestimmen lässt.
 
 ## 16. Dezember 2026 – Wann kehrt der Wagen um?
 

@@ -1104,6 +1104,11 @@ def retained_authority_seeds(view, roles, baseline):
         raise AssertionError("Retained source-seed fingerprint changed")
     if len(retained) != baseline["selectedAtomicCount"]:
         raise AssertionError("Retained source-seed count changed")
+    verify_retained_support(view, roles, baseline)
+    return retained
+
+
+def verify_retained_support(view, roles, baseline):
     original = set(baseline["prerequisiteOnlyAtomicGoalIds"])
     support = roles["prerequisiteOnly"]
     if FORMER_COMPLEX_EXAM not in original or original & COMPLEX_EXAMS:
@@ -1113,7 +1118,6 @@ def retained_authority_seeds(view, roles, baseline):
     replayed = (support - COMPLEX_EXAMS) | {FORMER_COMPLEX_EXAM}
     if not original <= replayed | h1_promoted_goals(view):
         raise AssertionError("Historical support role lost")
-    return retained
 
 
 class PhysicsStageAuthoring(unittest.TestCase):
@@ -2652,15 +2656,24 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 retained_authority_seeds(view, roles, baseline)
 
     def test_complex_exam_split_preserves_both_math_support_roles(self):
+        # The circuit edition adds regular targets. Both replacements must still be
+        # support, and the original exam must stay out of the learner's support set.
+        self.assert_complex_exam_support(verify_retained_support)
+
+    @preceding_source_plan
+    def test_complex_exam_split_preserves_both_support_roles_in_the_source_plan(self):
+        self.assert_complex_exam_support(retained_authority_seeds)
+
+    def assert_complex_exam_support(self, verify):
         view = self.views["de-he-gk.view.json"]
         baseline = self.authorities[view["viewId"]]
         roles = authoring.graph.role_atoms(view)
-        retained_authority_seeds(view, roles, baseline)
+        verify(view, roles, baseline)
         for task in COMPLEX_EXAMS | {FORMER_COMPLEX_EXAM}:
             changed = copy.deepcopy(roles)
             changed["prerequisiteOnly"].symmetric_difference_update({task})
             with self.subTest(task=task), self.assertRaisesRegex(AssertionError, "split Q4 support"):
-                retained_authority_seeds(view, changed, baseline)
+                verify(view, changed, baseline)
 
     def test_measurement_delta_is_exactly_two_targets_in_eight_full_hessian_views(self):
         self.assertEqual(len(HESSEN_MEASUREMENT_GOALS), 2)

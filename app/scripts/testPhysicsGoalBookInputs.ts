@@ -6,7 +6,7 @@ import {
   type W1RegistryRows, type W1RowSection, type W1ScoredSuccessor,
 } from './lib/w1GoalScopedIndex'
 import { w1AccelerationClosureIds } from './lib/w1AccelerationPreparation'
-import { physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
+import { physicsContainmentBeforeCircuits, physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
 import './testHePhysicsQuantumTemplate'
 import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringReviewChain } from './lib/e1AchievableScoringReviews'
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
@@ -5821,12 +5821,15 @@ const q1OpenedTargetGroupIds = [
   'c0634f78-efb9-51cb-ad4f-0e0e4d18bad0', // Technische Anwendungen magnetischer Felder
   'ed6cfd98-38fa-59c3-af0d-0f9f61d52d25', // Grundlagen und Entstehung des Magnetfeldes
 ]
+// Q1 opened the capacitor subtree before it gained its four circuit entries.
+// Resolve both sides of Q1 and its H2 predecessor with the same earlier containment.
+const q1AndH2Goals = physicsContainmentBeforeCircuits(repoRoot, rawStagePreparationById)
 const q1OpenedTargetGroupsByView = new Map<string, string[]>()
 for (const row of q1PlaceReceipt.views) {
   const {priorRaw, before, after} = replayHessenRelocation(row, q2PriorRawByPath.get(row.path)!,
     h2PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
-  const beforeRoles = collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById)
-  const afterRoles = collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById)
+  const beforeRoles = collectCompositionProjectionRoleGoalIds(before.rootNodes, q1AndH2Goals)
+  const afterRoles = collectCompositionProjectionRoleGoalIds(after.rootNodes, q1AndH2Goals)
   const opened = q1OpenedTargetGroupIds.filter(id => beforeRoles.targetGoalIds.has(id))
   assert.equal(opened.length, row.viewId === 'de-he-gym-sekii-physics-gk' ? 6 : 7, row.path)
   for (const id of opened) {
@@ -5870,8 +5873,8 @@ for (const row of h2PlaceReceipt.views) {
   assert.deepEqual(h2Subtract(oldKeys, newKeys), [], row.path)
   const regular = (refs: H2Ref[]) => refs.filter(({reference}) => reference.projectionRole !== 'prerequisiteOnly').map(h2RefKey)
   assert.deepEqual(regular(oldRefs), regular(newRefs), row.path)
-  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
-    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, q1AndH2Goals),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, q1AndH2Goals), row.path)
   h2PriorRawByPath.set(row.path, priorRaw)
 }
 assert.equal(h2MarkedCount, 70)
