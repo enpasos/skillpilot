@@ -69,12 +69,17 @@ try {
     const dialog = page.getByTestId('learner-learning-map-dialog')
     const board = (id: string) => dialog.locator(`.lum-canvas[data-scope-id="${entryId(id)}"][aria-busy="false"]`)
     const box = (id: string) => dialog.locator(`.lum-node[data-entry-id="${entryId(id)}"]`)
-    await board(top.id).waitFor()
+    const openCourse = async () => {
+      await box(top.id).locator('.lum-node-open').click()
+      await board(top.id).waitFor()
+    }
+    await box(top.id).waitFor()
     assert.equal(new URL(page.url()).searchParams.get('map'), '1')
+    assert.equal(await dialog.locator('.lum-node').count(), 1, 'the map starts above the course')
+    assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'nothing is above the start')
+    await openCourse()
     await page.getByRole('button', { name: 'Zurück zu: Lernziele', exact: true }).click()
-    await dialog.locator('.lum-node').first().waitFor()
-    await box(top.id).locator('.lum-node-open').click()
-    await board(top.id).waitFor()
+    await openCourse()
     assert.match(await box(part).locator('.lum-node-meta').innerText(), new RegExp(`${units(part).length} Einheiten`), 'a box says what it holds')
 
     await box(part).locator('.lum-node-open').click()
@@ -121,7 +126,7 @@ try {
 
     if (!phone) {
       await page.goto(`${origin}/explorer?l=${courseId}&map=1`)
-      await board(top.id).waitFor()
+      await openCourse()
       await box(part).locator('.lum-node-open').click()
       await board(part).waitFor()
       await box(unit).locator('.lum-node-open').click()
