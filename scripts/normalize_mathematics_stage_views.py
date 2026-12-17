@@ -3415,6 +3415,8 @@ class Normalizer:
 
     def retain_rc_preparation_reference(self, view):
         """Keep the former Q2 plan address without assigning the LK method in a GK."""
+        if view['scope'].get('stage') == 'SekI':
+            return
         family = '899ed286-0cc2-4d6d-ba46-7d4e40a11f41'
         section_id = 'q2-physics-needed-content-' + family
         chain = 'ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75'
