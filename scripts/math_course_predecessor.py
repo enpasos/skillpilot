@@ -8,7 +8,7 @@ from curriculum_learning_units import project_out_learning_units
 
 
 def catalog_before_math_course(catalog, root):
-    """Keep live placements intact. The same two catalog pins govern the G8/G9 generator."""
+    """Keep live placements intact. The same catalog pins govern the G8/G9 generator."""
     delta = json.loads((root / 'app/scripts/config/math-course-prerequisite-replay-20261217.json').read_text())
 
     def digest(value):
@@ -19,6 +19,21 @@ def catalog_before_math_course(catalog, root):
         raise ValueError('Unreviewed Mathematics course catalog')
     previous = deepcopy(catalog)
     goals = {goal['id']: goal for goal in previous['goals']}
+    # Replay only the changed fields of the Mathematics orientation, preserving path IDs and order.
+    opening = goals['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2']
+    paths = opening.get('extendedData', {}).get('orientationOutlook', {}).get('paths')
+    earlier = delta['previousOrientationByPathId']
+    if (opening.get('semanticKind') != 'orientation' or not isinstance(paths, list) or not paths
+            or len(paths) != len(earlier) or {path['id'] for path in paths} != set(earlier)):
+        raise ValueError('Invalid Mathematics course outlook')
+    fields = {'learningOutlook', 'learningOutlookEn', 'practicalContextsEn', 'entryGoalIds', 'milestoneGoalIds'}
+    for path in paths:
+        change = earlier[path['id']]
+        if set(change) != fields:
+            raise ValueError('Invalid Mathematics course outlook change')
+        path.update(change)
+    if digest(previous) != delta['beforeOutlookSha256WithoutLearningUnits']:
+        raise ValueError('Mathematics course outlook does not restore the previous catalog')
     for goal_id, requires in delta['previousRequiresByGoalId'].items():
         goal = goals[goal_id]
         if (goal['type'] != 'atomic' or goal.get('nodeKind') or goal.get('examData') is not None

@@ -68,6 +68,8 @@ for (const [goal, exam] of Object.entries(exams)) {
   assert.equal(examData.scoring.steps.reduce((sum, step) => sum + step.points, 0), examData.scoring.maxPoints)
   assert.ok(examData.scoring.passingPoints > 0 && examData.scoring.passingPoints <= examData.scoring.maxPoints)
 }
+// The common Sek I course covers all four skills and their assessments before the course split.
+const commonSekIViews = new Set(['de-de-gym-seki-math', 'de-de-gym-math-gk', 'de-de-gym-math-lk'])
 let views = 0
 const viewErrors: Array<{ view: string; findings: unknown[] }> = []
 const dir = 'curricula/DE/Gymnasium/composition-views/mathematik'
@@ -75,8 +77,14 @@ for (const file of readdirSync(resolve(root, dir)).filter(file => file.endsWith(
   const view = normalizeCompositionView(read(`${dir}/${file}`))
   const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, byId)
   const hasCalculation = targetGoalIds.has(calculation)
+  const commonSekI = commonSekIViews.delete(view.viewId)
+  if (commonSekI) {
+    assert.equal(view.scope.jurisdiction, undefined)
+    assert.ok(hasCalculation, `${file} must teach the Pythagoras calculation in Sek I`)
+  }
   for (const [id, states] of Object.entries(scopes)) {
-    const expected = hasCalculation && states.includes(view.scope.jurisdiction ?? '') && view.scope.stage !== 'SekII'
+    const landTarget = hasCalculation && states.includes(view.scope.jurisdiction ?? '') && view.scope.stage !== 'SekII'
+    const expected = commonSekI || landTarget
     assert.equal(targetGoalIds.has(id), expected, `${file}: wrong source scope for ${id}`)
     assert.equal(targetGoalIds.has(exams[id]), expected, `${file}: missing or excess actual assessment for ${id}`)
   }
@@ -84,6 +92,7 @@ for (const file of readdirSync(resolve(root, dir)).filter(file => file.endsWith(
   if (findings.length) viewErrors.push({ view: file, findings })
   views++
 }
+assert.equal(commonSekIViews.size, 0, 'all three views with the common Sek I course must be checked')
 for (const state of ['BB', 'BE']) {
   const mapping = read(`curricula/DE/Gymnasium/mapping/DE-${state}/lower-secondary/${state.toLowerCase()}_math_lower_secondary_source_extraction_to_canonical_math.review.json`)
   const edges = mapping.mappings.filter((edge: MappingEdge) => edge.legacyGoalId === `${state.toLowerCase()}-math-seki-rlp-3-l2-detail-2456a47c03`)

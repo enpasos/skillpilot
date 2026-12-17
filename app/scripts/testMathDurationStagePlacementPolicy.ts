@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {
   mathDurationViewSha256, replayMathCoursePrerequisites, replayMathDurationStagePlacements,
-  type MathDurationStagePlacementPolicy,
+  type MathCoursePrerequisiteDelta, type MathDurationStagePlacementPolicy,
 } from './mathDurationStagePlacementPolicy'
 
 const base = { viewId: 'duration-policy-fixture', rootNodes: [
@@ -51,6 +51,20 @@ const linearAlgebraDeck = { goalId: 'bd55594a-3e06-5097-8324-4f2f1349fd2a',
 const dimensions = 'f4df008d-fcd4-5ba3-821b-2ee8bd8a1180'
 const originalText = { description: 'Prüfen', descriptionEn: 'Check' }
 const busModel = '0c44524c-f617-5076-8acf-729cd5515c14'
+const introId = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
+const outlook = (value: string) => ({
+  learningOutlook: value, learningOutlookEn: value, practicalContextsEn: [value],
+  entryGoalIds: [value], milestoneGoalIds: [value],
+})
+const intro = (prior: boolean) => ({ id: introId, semanticKind: 'orientation', extendedData: {
+  orientationOutlook: { paths: [{ id: 'change', ...outlook(prior ? 'old' : 'new') }] },
+} })
+const coursePins = (catalog: { goals: { id: string }[] }) => ({
+  currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(catalog),
+  beforeOutlookSha256WithoutLearningUnits: mathDurationViewSha256({
+    goals: catalog.goals.map(goal => goal.id === introId ? intro(true) : goal),
+  }),
+})
 const lesson = (requires: string[], jurisdiction = ['DE-BY', 'DE-HE'], deck: string[] = [], prior = false) => ({ goals: [
   { id: 'lesson', type: 'atomic', requires },
   { id: 'prism', type: 'atomic', applicability: { jurisdiction: [...jurisdiction] } },
@@ -61,11 +75,13 @@ const lesson = (requires: string[], jurisdiction = ['DE-BY', 'DE-HE'], deck: str
   { id: linearAlgebraDeck.goalId, type: 'atomic', nodeKind: 'memory',
     requires: prior ? linearAlgebraDeck.previousRequires : [] },
   { id: stochasticsDeck.goalId, type: 'atomic', nodeKind: 'memory', requires: deck },
+  intro(prior),
 ] })
 const live = lesson(['new'])
 const earlier = lesson(['old'], ['DE-HE'], stochasticsDeck.previousRequires, true)
 const delta = {
-  currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(live),
+  ...coursePins(live),
+  previousOrientationByPathId: { change: outlook('old') },
   previousCatalogSha256WithoutLearningUnits: mathDurationViewSha256(earlier),
   previousRequiresByGoalId: { lesson: ['old'] },
   bavarianPrism: { goalId: 'prism', clusterId: 'cluster' },
@@ -75,6 +91,22 @@ const delta = {
 }
 assert.deepEqual(replayMathCoursePrerequisites(live, delta), earlier)
 assert.deepEqual(live, lesson(['new']))
+const foreignIntro = intro(false)
+foreignIntro.extendedData.orientationOutlook.paths[0].entryGoalIds = ['other']
+assert.throws(() => replayMathCoursePrerequisites({
+  goals: [...live.goals.slice(0, -1), foreignIntro],
+}, delta), /Unreviewed/); negatives++
+const invalidOutlooks: MathCoursePrerequisiteDelta['previousOrientationByPathId'][] = [
+  { other: outlook('old') }, { change: { ...outlook('old'), title: 'other' } },
+  { change: { ...outlook('old'), milestoneGoalIds: ['other'] } },
+]
+for (const previousOrientationByPathId of invalidOutlooks) {
+  assert.throws(() => replayMathCoursePrerequisites(live, { ...delta, previousOrientationByPathId }),
+    /course outlook/); negatives++
+}
+assert.throws(() => replayMathCoursePrerequisites(live, {
+  ...delta, beforeOutlookSha256WithoutLearningUnits: 'wrong',
+}), /course outlook does not restore/); negatives++
 for (const change of [{ goalId: 'lesson' }, { previousRequires: ['other'] }]) {
   assert.throws(() => replayMathCoursePrerequisites(live, {
     ...delta, linearAlgebraDeck: { ...linearAlgebraDeck, ...change },
@@ -105,14 +137,14 @@ for (const addedAssessmentRequiresByGoalId of invalidAssessmentChanges) {
 }
 const stillRequired = lesson(['new'], undefined, stochasticsDeck.previousRequires)
 assert.throws(() => replayMathCoursePrerequisites(stillRequired, {
-  ...delta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(stillRequired),
+  ...delta, ...coursePins(stillRequired),
 }), /deck predecessor/); negatives++
 assert.throws(() => replayMathCoursePrerequisites(live, {
   ...delta, bavarianPrism: { ...delta.bavarianPrism, clusterId: 'lesson' },
 }), /prism hierarchy/); negatives++
 const missingBavaria = lesson(['new'], ['DE-HE'])
 assert.throws(() => replayMathCoursePrerequisites(missingBavaria, {
-  ...delta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(missingBavaria),
+  ...delta, ...coursePins(missingBavaria),
 }), /prism applicability/); negatives++
 assert.throws(() => replayMathCoursePrerequisites(lesson(['drift']), delta), /Unreviewed/); negatives++
 const invalidChanges: Record<string, string[]>[] = [{ lesson: ['wrong'] }, { lesson: ['new'] }, { absent: ['old'] }, {}]
@@ -121,9 +153,9 @@ for (const previousRequiresByGoalId of invalidChanges) {
     /Invalid Mathematics course|do not restore/)
   negatives++
 }
-const task = { goals: [{ ...live.goals[0], examData: {} }] }
+const task = { goals: [{ ...live.goals[0], examData: {} }, intro(false)] }
 assert.throws(() => replayMathCoursePrerequisites(task, {
-  ...delta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(task),
+  ...delta, ...coursePins(task),
 }), /Invalid Mathematics course/); negatives++
 // Pinning a changed result cannot bypass the caller's existing strict compiler.
 // This helper only transports authored tree operations; it does not approve goals.
