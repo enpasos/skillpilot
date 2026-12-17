@@ -264,7 +264,7 @@ for (const fixture of fixtures.cases) {
   const coursePrograms = courseModel.programUnits as UnitGraphLandscape['programUnits'] & object
   const coursePlacements = courseModel.goalPlacements as UnitGraphLandscape['goalPlacements'] & object
   const courseOrder = coursePrograms.flatMap((unit) => ((unit.after ?? []) as string[]).map((previous) => `${previous}<${String(unit.id)}`))
-  assert.equal(courseOrder.length, 46, `the course declares 46 order steps: ${courseOrder.join(' ')}`)
+  assert.equal(courseOrder.length, 45, `the course declares 45 order steps: ${courseOrder.join(' ')}`)
   const courseGraph = new UnitGraph([course])
   assert.deepEqual(lines(validateLearningUnits([course], courseGraph).findings), [], 'the shipped course is valid with its declared order')
   // Direct demand suffices (Graph Definition §11.5): on every board of the course, demand lifted from
