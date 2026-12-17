@@ -17,7 +17,7 @@
 - **Each entry gives a short definition.** The linked document sets out the details and the rules that apply.
 - **DE** gives the German term used in the app, in German documentation, and by the learning coach. Field names such as `contains`, `requires`, or `applicability` are code identifiers and stay English in both languages.
 - **The chapters follow the journey from curriculum to practice.** They cover the sources, the skill graph, each learner’s choices, the coaching conversation and quality assurance.
-- **Proposals are labeled.** The [unit completion proposal of 19 November 2026](skill-graph/unit-assessment-discussion-2026-11-19.de.md) remains open as a general rule. A separate decision applies when learners explicitly choose the E.1 unit assignment in Physics in Hesse.
+- **Proposals are labeled.** The [unit completion proposal](skill-graph/unit-assessment-discussion-2026-11-19.de.md) remains open as a general rule. A separate decision applies when learners explicitly choose the E.1 unit assignment in Physics in Hesse.
 
 Two ideas recur throughout the glossary.
 
@@ -53,7 +53,7 @@ Use *skill graph* when the point is the model, *skill landscape* when the point 
 
 *DE: kanonische Landschaft* — see [Canonical Gymnasium Rollout Policy](skill-graph/canonical-gymnasium-rollout.md)
 
-SkillPilot maintains a shared catalog for each subject and school type. It is to unite the content of all Länder, and each Land selects from it (decision of 16 December 2026, not yet built). Different Länder may teach the same goal in different years or courses. Applicability metadata (`applicability`) and composition views express these differences. The goal ID stays the same.
+SkillPilot maintains a shared catalog for each subject and school type. It is to unite the content of all Länder, and each Land selects from it. Different Länder may teach the same goal in different years or courses. Applicability metadata (`applicability`) and composition views express these differences. The goal ID stays the same.
 
 ### Root curriculum and curriculum manifest
 
@@ -181,7 +181,7 @@ Validation checks that goal IDs are unique, references resolve and `contains`, `
 
 *DE: Motivationsanker* — see [Context & Views](skill-graph/context-and-views.en.md)
 
-An orientation goal opens a subject, course or unit, in future only the course and folders with a larger question of their own (decision of 17 December 2026). It uses a concrete question to show why the topic matters. All topic areas in the coach’s overview are part of what lies ahead. A learner’s curiosity can start the conversation without committing them to a direction. Route checks examine which goals connect to this opening.
+An orientation goal opens a course or a folder with a larger question of its own. Many courses today still have an opening for each unit. It uses a concrete question to show why the topic matters. All topic areas in the coach’s overview are part of what lies ahead. A learner’s curiosity can start the conversation without committing them to a direction. Route checks examine which goals connect to this opening.
 
 ### Terminal autonomy goal
 
@@ -201,11 +201,23 @@ The property that every route-relevant atomic goal lies on at least one prerequi
 
 A plan unit organizes content in the shared plan for a Land and a given program duration. Examples include a school year or a term such as Q1. Plan units can span subjects. Their order follows E1–E4. Placement alone confers no credit.
 
+### Building block
+
+*DE: Baustein* — see [From Goal to Course](skill-graph/learning-units.md#sec-building-blocks)
+
+A building block teaches one idea and answers one question. It holds at most eight learning goals and ends with its own closing task, which assesses exactly these goals. A block needs another one if its closing task cannot be solved without the goals of that other block. Building blocks contain no further building blocks.
+
+### Folder
+
+*DE: Ordner* — see [From Goal to Course](skill-graph/learning-units.md#sec-folders)
+
+A folder groups building blocks that answer a larger question together. It starts with an opening and ends with a connecting block. A shared topic alone makes no folder; it is an attribute of the blocks.
+
 ### Subject unit
 
 *DE: Fachliche Einheit* — see [Learning Units](skill-graph/learning-units.md)
 
-A subject unit groups goals around a question learners will be able to answer independently. In the canonical course it is a **building block**: it teaches one idea and ends with its own closing task (decided on 16 December 2026, not yet built). A unit in the shared subject catalog holds together even when different Länder schedule it at different times. It may have goals of its own and child units. Its own goals are those that belong to none of its child units.
+A subject unit groups goals around a question learners will be able to answer independently. Unit is the common term for building block, folder and course. A unit in the shared subject catalog holds together even when different Länder schedule it at different times. It may have goals of its own and child units. Its own goals are those that belong to none of its child units.
 
 ### Learning promise
 
@@ -508,13 +520,13 @@ For each atomic goal, SkillPilot uses the goal’s stable ID to record whether t
 
 Under the current contract, **effective mastery** $M_{\mathrm{eff}} = M \cup I$ combines explicit results $M$ with valid derived credit $I$. Assessments and card decks need their own evidence. The runtime implements revision-bound credit only in part. If an assignment no longer requires a preparation step, that alone gives no basis for inferring global mastery.
 
-### Unit qualification (proposal of 19 November 2026)
+### Unit qualification (proposal for expert review)
 
 *DE: Einheitennachweis (Vorschlag)* — see [Unit completion](skill-graph/learning-units.md#sec-proposal-unit-completion)
 
 The proposal would allow representative work to demonstrate achievement of a named unit at its stated level. Individual results remain a separate question. A limited decision already applies when learners explicitly choose the E.1 assignment in Physics in Hesse. Passing all four parts A to D for the required version ends the compulsory work for that assignment. Separate assignments retain their own requirements.
 
-### Planning release (proposal of 19 November 2026)
+### Planning release (proposal for expert review)
 
 *DE: Planungsfreigabe (Vorschlag)* — see [Planning release](skill-graph/assessment-gated-completion.md#sec-proposal-planning-release)
 
@@ -646,7 +658,7 @@ A *Graph-Validation-Rollout* rule with a stable ID enforced by the CI validator,
 
 *DE: Reifegrad* — see [Curriculum Quality](../qa-ci/curriculum-quality-maturity-and-routes.en.md) and [Quality and Human-Trial Concept](curriculum-quality-and-human-trial.en.md)
 
-A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. For a whole course, M8 “The map stands” and M9 “The learning holds” are added, M9 first for the single building block (decided on 17 December 2026, not yet built). Linear Algebra holds M8 under the criteria of 12 December. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
+A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. For a whole course, M8 “The map stands” and M9 “The learning holds” are added, M9 first for the single building block. Linear Algebra holds M8 under an earlier version of the criteria; the award under the current version is not built yet. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
 
 `M7` reports the status of machine quality assurance. Practical trials by Curriculum Champions are documented separately. Whether learners make greater progress is a further question that requires evidence of effectiveness.
 
@@ -689,7 +701,7 @@ A report, status snapshot, or documentation output produced by a script and carr
 | Learning unit vs goal difficulty | A unit of acquisition and completion vs the demand level of one goal (`level`). |
 | Unit completion and goal availability | Completion follows from meeting the obligations. The frontier determines which goals are within reach next. |
 | Unit and unit with assessments | E1–E4 concern structure and sequence. Recognition requires a valid assessment contract under R1–R5 with complete, current `coverageReviews`. |
-| Unit qualification vs individual result | In the proposal of 19 November, representative performance can demonstrate a unit while individually unassessed details remain open. Required evidence and individual exams actually taken remain visible. |
+| Unit qualification vs individual result | In the proposal for expert review, representative performance can demonstrate a unit while individually unassessed details remain open. Required evidence and individual exams actually taken remain visible. |
 | Planning release vs mastery | Proposed release concerns reviewed whole content goals owned by the passed unit for subsequent planning. It writes neither individual mastery nor new period events; the product decision remains pending. |
 | Carried in vs placed in | Evidenced official source assignment (`officialSource`) vs didactic learning placement inside a plan unit (including justified preparation and derived earliest need in $L$). |
 | Goal tree vs learner map | Full tree including non-unit subject clusters vs `contains`-contracted view showing only units and atomic goals with aggregated child arrows. |

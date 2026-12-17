@@ -112,7 +112,7 @@ Every cluster possesses at least one atomic leaf: in a finite acyclic graph, eve
 
 In $(g,p)\in R$, $g$ is the goal and $p$ its prerequisite. The arrow points from $g$ to something that must first be learned or completed. A content goal can therefore require an orientation goal. Several arrows from $g$ mean that all the listed prerequisites apply. Alternatives need a separate selection rule. $R$ is acyclic. Figure~@ref{fig:requires} shows a goal with four prerequisites.
 
-Under the binding decision of 8 November 2026, the canonical target state satisfies
+The canonical target state satisfies
 
 :::equation {#eq:atomic-target}
 R\subseteq A\times A.
@@ -201,11 +201,11 @@ The DAG condition on $R$ already follows from that on $\Reff$ because $R\subsete
 
 #### On transitive minimality.
 
-In the atomic chain $\nd{Q}\to\nd{B}\to\nd{A}$, an extra direct edge $\nd{Q}\to\nd{A}$ must be removed. The path through $\nd{B}$ still reaches $\nd{A}$, which remains a prerequisite even when $\nd{B}$ has been mastered. The decision of 4 November 2026 requires this transitive minimality and that of 8 November requires atomic normal form.
+In the atomic chain $\nd{Q}\to\nd{B}\to\nd{A}$, an extra direct edge $\nd{Q}\to\nd{A}$ must be removed. The path through $\nd{B}$ still reaches $\nd{A}$, which remains a prerequisite even when $\nd{B}$ has been mastered.
 
 #### G17 as a prerequisite for subject milestones.
 
-Under the decision of 12 November 2026, `G17` checks the subject’s entire current canonical inventory before any subject milestone `M1`--`M7` can pass. This includes the necessary prerequisites from other subjects and every ancestor from which a requirement is inherited.
+`G17` checks the subject’s entire current canonical inventory before any subject milestone `M1`--`M7` can pass. This includes the necessary prerequisites from other subjects and every ancestor from which a requirement is inherited.
 
 The check requires valid identities and references, acyclicity, atomic endpoints for every `requires` edge, consistent explicit types and complete transitive minimality. A violation or incomplete check caps the subject and its scopes at `M0`. An incomplete catalog aborts the status run ([GD-C17](@rule{GD-C17})).
 
@@ -229,13 +229,13 @@ The *edge-removal test* formerly run under `G17` is likewise a diagnostic on tra
 
 #### What current checks establish.
 
-Since 11 November 2026, the [status generator](repo:app/scripts/generateCurriculumQualityStatus.ts) has run the [removal auditor](repo:app/scripts/auditTransitiveMinimality.ts) on every declared canonical Gymnasium root for `CQR-001`. It reports invalid references, cycles in the effective graph, non-atomic endpoints, redundant requirements and contradictory explicit types. Under atomic normal form its removal criterion is exactly @eqref{eq:atomicmin}.
+The [status generator](repo:app/scripts/generateCurriculumQualityStatus.ts) runs the [removal auditor](repo:app/scripts/auditTransitiveMinimality.ts) on every declared canonical Gymnasium root for `CQR-001`. It reports invalid references, cycles in the effective graph, non-atomic endpoints, redundant requirements and contradictory explicit types. Under atomic normal form its removal criterion is exactly @eqref{eq:atomicmin}.
 
-The [catalog inventory](repo:app/scripts/currentCurriculumCatalog.ts) reconciles the curriculum manifest and subject declarations with the canonical directory. `check:transitive-minimality` checks all 21 roots regardless of their required minimum milestone. `check:curriculum-maturity-floors` also checks pinned subject and scope obligations against the Git base selected by `--base-ref`. The reduction registry frozen on 12 November governs only the reuse of earlier reviews for individual goals. Changed goals face strict checks against current review inputs (Appendix~@ref{sec:rule-milestones}).
+The [catalog inventory](repo:app/scripts/currentCurriculumCatalog.ts) reconciles the curriculum manifest and subject declarations with the canonical directory. `check:transitive-minimality` checks all 21 roots regardless of their required minimum milestone. `check:curriculum-maturity-floors` also checks pinned subject and scope obligations against the Git base selected by `--base-ref`. The frozen reduction registry governs only the reuse of earlier reviews for individual goals. Changed goals face strict checks against current review inputs (Appendix~@ref{sec:rule-milestones}).
 
-Initial enforcement on `main` is documented for [PR #131](https://github.com/enpasos/skillpilot/pull/131) on 13 November 2026. After follow-up changes to review evidence and the Mathematics assessment, commit `2129b207f4` passed all 14 jobs of [CI #2315](https://github.com/enpasos/skillpilot/actions/runs/43398052180). The [delivery record](repo:docs/dev/cqr-gvr-hard-gate-plan-2026-11-12.md) identifies the revisions checked by PR and main runs. It supports technical enforcement in the respective domains. Four visibility scopes of `CQR-104` and broader `GVR-012` coverage were still open. Human trials and further runtime contracts require their own evidence.
+The [delivery record](repo:docs/dev/cqr-gvr-hard-gate-plan-2026-11-12.md) identifies the revisions checked by PR and main runs. It supports technical enforcement in the respective domains. Four visibility scopes of `CQR-104` and broader `GVR-012` coverage are still open. Human trials and further runtime contracts require their own evidence.
 
-The Product Owner decision of 13 November 2026 fixes the grading domain of every `GD-*` rule to the 21-root canonical Gymnasium catalog. Obligations from M5, M6, or M7 are assessed against their stated threshold; currently ten subjects are pinned at M6/M7, five of them at M7. Non-canonical landscapes are outside this work programme. A hard grade still requires complete enforcement of every sub-obligation in the row: the domain decision does not close runtime contracts, semantic route gaps, or general assessment-coverage gaps.
+The grading domain of every `GD-*` rule is the 21-root canonical Gymnasium catalog. Obligations from M5, M6, or M7 are assessed against their stated threshold; ten subjects are pinned at M6/M7, five of them at M7 (as measured in November 2026). Non-canonical landscapes are outside this work programme. A hard grade requires complete enforcement of every sub-obligation in the row. Fixing the domain closes neither open runtime contracts nor semantic route gaps nor gaps in general assessment coverage.
 
 Two rule families currently enforce parts of the target state: *Curriculum Quality Review* (CQR) and *graph-validation rollout rules* (GVR). Besides `CQR-001`, direct atomic subject-route coverage is checked by `CQR-102`; hard semantic route validation for Mathematics Sek I/Sek II, Biology Sek II and Physics Sek II is enforced by `GVR-012`. Within their declared scopes, both already require direct atomic routes and reject inherited cluster paths as substitutes. Rule-code prefixes are listed in Appendix~@ref{sec:rule-code-legend}.
 
@@ -290,7 +290,7 @@ A percentage coverage summary additionally requires an explicit denominator. Der
 
 ## Learner State, Satisfaction, and Progress {#sec:state}
 
-**Applicable confirmed contract (4/11 November 2026).** The following formulas using $\Meff$ describe the binding recognition model. Full implementation, especially revision-bound global derivation, requires separate evidence. The proposal of 19 November is discussed only in Section~@ref{sec:proposal-unit-assessment}.
+**Contract in force.** The following formulas using $\Meff$ describe the binding recognition model. Full implementation, especially revision-bound global derivation, requires separate evidence. The proposal for expert review, not yet adopted, follows only in Section~@ref{sec:proposal-unit-assessment}.
 
 The preceding sections describe the skill graph independently of any learner. This section adds learner state: what is persisted, what counts as effectively mastered, which goals are available next, and how progress is aggregated.
 
@@ -400,7 +400,7 @@ Effective prerequisites are computed *before* filtering. Otherwise, a requiremen
 
 #### Complete Prerequisite Chains in Projections. {#par:projection-closure}
 
-For the longer-term scope of the Personal Curriculum (Level 2, Section~@ref{sec:personal-scope}), reviewed subject views select canonical goals (Section~@ref{sec:composition-views}). Within a subject view, a goal may carry the role `target` or the supporting role `prerequisiteOnly` (Section~@ref{sec:projection-roles}). The decision of 9 November 2026 requires the graph underlying a selection $T\subseteq A$ to retain at least the set below:
+For the longer-term scope of the Personal Curriculum (Level 2, Section~@ref{sec:personal-scope}), reviewed subject views select canonical goals (Section~@ref{sec:composition-views}). Within a subject view, a goal may carry the role `target` or the supporting role `prerequisiteOnly` (Section~@ref{sec:projection-roles}). The graph underlying a selection $T\subseteq A$ must retain at least the set below:
 
 $$
 \Closure(T)=T\cup\{p\in A\mid\exists t\in T:(t,p)\in\Rat^+\}
@@ -410,7 +410,7 @@ $\Closure(T)$ (formerly $U(T)$) comprises the selected atoms and their entire tr
 
 Along the path $a\to b\to c$, selecting $a$ and $c$ must retain the intermediate goal $b$ in the underlying graph. This preserves the prerequisite chain even if a view hides $b$. If $b$ is missing from the underlying graph, the projection needs repair. The composition view introduces no substitute edge.
 
-For personal scope, the reviewed jurisdiction and course filters first select atomic seed targets $S$ across the chosen subjects. Under the decision of 10 November 2026, $L=\Closure(S)$ is then computed on the unpruned canonical graph. Every necessary atom stays in scope, including atoms from other courses and subjects. Siblings in the same unit are included only when themselves needed. Outstanding work and demonstrated units are determined within that fixed scope.
+For personal scope, the reviewed jurisdiction and course filters first select atomic seed targets $S$ across the chosen subjects. If a person has chosen exactly one course, every task that directly requires a goal of the other course only drops out. Then $L=\Closure(S)$ is computed on the canonical graph without these tasks. Every necessary atom stays in scope, including atoms from other courses and subjects. Siblings in the same unit are included only when themselves needed. Outstanding work and demonstrated units are determined within that fixed scope.
 
 The personal configuration and the curriculum and projection revision determine $L$. A mastered goal stays satisfied in the denominator and needs no repetition. Closure includes its prerequisites too. Assumed prior knowledge is not evidence of mastery.
 

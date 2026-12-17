@@ -562,6 +562,75 @@ def orientation_outcome(lang="de"):
     return fig
 
 
+def building_blocks(lang="de"):
+    """Two blocks of the Linear Algebra trial cut; block arrows follow from their goals."""
+    a = [t(lang, "Das Zeilenbild deuten", "Interpret the row picture"),
+         t(lang, "Das System als $A\\mathbf{x}=\\mathbf{b}$ schreiben",
+           "Write the system as $A\\mathbf{x}=\\mathbf{b}$"),
+         t(lang, "Das Spaltenbild deuten", "Interpret the column picture"),
+         t(lang, "Eine Matrix mit einem Vektor\nmultiplizieren", "Multiply a matrix by a vector")]
+    b = [t(lang, "Durch Rückwärtseinsetzen lösen", "Solve by back substitution"),
+         t(lang, "Auf Dreiecksgestalt bringen", "Eliminate to triangular form"),
+         t(lang, "Die Lösungen klassifizieren", "Classify the solutions")]
+    demand_between = {(1, 1), (2, 2)}  # (prerequisite in a, dependent goal in b)
+    assert all(i < len(a) and j < len(b) for i, j in demand_between)
+
+    fig, ax = canvas(5.35)
+
+    def goal(x, y, text, *, closing=False):
+        ax.add_patch(FancyBboxPatch((x-2.28, y-.27), 4.56, .54,
+                                    boxstyle="round,pad=.03,rounding_size=.1",
+                                    facecolor=GREEN_FILL if closing else "white",
+                                    edgecolor=GREEN if closing else MUTED,
+                                    linewidth=1.4 if closing else 1, zorder=3))
+        ax.text(x, y, text, ha="center", va="center", fontsize=8.6, linespacing=.95,
+                weight="bold" if closing else "normal", zorder=4)
+
+    closing_task = t(lang, "Abschlussaufgabe", "Closing task")
+    rows = [7.02, 6.28, 5.54, 4.80]
+    for x, title, goals in [
+            (2.85, t(lang, "Zeilenbild, Spaltenbild\nund Matrixform",
+                     "Row picture, column picture\nand matrix form"), a),
+            (9.15, t(lang, "Was die Elimination zeigt", "What elimination reveals"), b)]:
+        ax.add_patch(FancyBboxPatch((x-2.62, 3.50), 5.24, 5.02,
+                                    boxstyle="round,pad=.02,rounding_size=.14",
+                                    facecolor=BLUE_FILL, edgecolor=BLUE, linewidth=1.6, zorder=1))
+        ax.text(x, 7.98, title, ha="center", va="center", weight="bold", fontsize=10,
+                linespacing=1.05, zorder=4)
+        for y, text in zip(rows, goals):
+            goal(x, y, text)
+        goal(x, 4.03, closing_task, closing=True)
+    for i, j in demand_between:
+        arrow(ax, (5.17, rows[i]), (6.83, rows[j]), active=True)
+    ax.text(6, 6.99, t(lang, "wird\ngebraucht", "needed\nfor"), ha="center", va="center",
+            fontsize=7.3, color=ORANGE, linespacing=1.0)
+
+    boundary(ax, .16, .14, 11.68, 2.98,
+             t(lang, "Ordner · Lineare Gleichungssysteme und die vier Unterräume",
+               "Folder · Linear systems and the four subspaces"))
+    ax.text(.34, 2.42, t(lang, "Für welche rechten Seiten gibt es eine Lösung, und wie sehen alle Lösungen aus?",
+                         "Which right-hand sides have a solution, and what do all solutions look like?"),
+            va="center", fontsize=9.2, style="italic")
+    nodes = [(1.32, 1.62, t(lang, "Einstieg", "Opening"), GREY, MUTED),
+             (4.02, 2.34, t(lang, "Zeilenbild,\nSpaltenbild …", "Row picture,\ncolumn picture …"), BLUE_FILL, BLUE),
+             (6.72, 1.94, t(lang, "Was die\nElimination zeigt", "What elimination\nreveals"), BLUE_FILL, BLUE),
+             (10.16, 2.94, t(lang, "Teil I verbinden\n(verbindender Baustein)",
+                             "Connecting Part I\n(connecting block)"), GREEN_FILL, GREEN)]
+    for x, width, text, fill, edge in nodes:
+        ax.add_patch(FancyBboxPatch((x-width/2, .82), width, .82,
+                                    boxstyle="round,pad=.03,rounding_size=.1",
+                                    facecolor=fill, edgecolor=edge, linewidth=1.3, zorder=3))
+        ax.text(x, 1.23, text, ha="center", va="center", fontsize=8.6, linespacing=1.0, zorder=4)
+    arrow(ax, (2.17, 1.23), (2.80, 1.23))
+    arrow(ax, (5.23, 1.23), (5.72, 1.23), active=True)
+    arrow(ax, (7.73, 1.23), (8.64, 1.23), dashed=True)
+    ax.text(8.14, 1.50, "…", ha="center", va="center", fontsize=12, color=MUTED)
+    ax.text(.34, .44, t(lang, "Auf der Karte wird aus den beiden Pfeilen oben ein einziger. Pfeile zeigen hier in Lernrichtung.",
+                        "On the map the two arrows above become one. Arrows here point in the direction of learning."),
+            va="center", fontsize=8.6, color=MUTED)
+    return fig
+
+
 FIGURES = {
     "00-title-skill-graph": title_graph,
     "08-transitive-demand": transitive_demand,
@@ -575,6 +644,7 @@ FIGURES = {
     "16-recursive-learning-unit": recursive_learning_unit,
     "17-unit-entry-paths": unit_entry_paths,
     "18-orientation-outcome": orientation_outcome,
+    "19-building-blocks": building_blocks,
 }
 
 

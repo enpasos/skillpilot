@@ -164,23 +164,11 @@ def render_implementation_appendix(
     im = bundle.extra_json["implementation-status.json"]
     ri = lambda s: render_inline(s, lang, mode, wdoc, ref_map, bundle.repo_root, bundle.bilingual_doc_map)
     c1 = "Bereich" if lang == "de" else "Area"
-    c2 = "Verbindliche Darstellung hier" if lang == "de" else "Binding specification here"
-    c3 = "Geprüfter Repository-Stand" if lang == "de" else "Audited repository status"
+    c2 = "So gilt es" if lang == "de" else "The rule"
+    c3 = "Stand der Software" if lang == "de" else "State of the software"
     if mode == "tex":
         out = [
             rf"\paragraph{{{ri(im['stand']['lead'][lang])}}} {ri(im['stand']['body'][lang])}",
-            "",
-            rf"\paragraph{{{ri(im['poDecisionsLead'][lang])}}}",
-            r"\begin{itemize}",
-            *[rf"\item {ri(it[lang])}" for it in im["poDecisions"]],
-            r"\end{itemize}",
-            "",
-            rf"\paragraph{{{ri(im['auditedCommitsLead'][lang])}}} {ri(im['auditedCommitsIntro'][lang])}",
-            r"\begin{itemize}",
-            *[rf"\item {ri(it[lang])}" for it in im["auditedCommits"]],
-            r"\end{itemize}",
-            "",
-            rf"\paragraph{{{ri(im['nov9Finding']['lead'][lang])}}} {ri(im['nov9Finding']['body'][lang])}",
             "",
             r"\begingroup\small",
             r"\begin{longtable}{@{}P{31mm}P{55mm}P{58mm}@{}}",
@@ -200,16 +188,6 @@ def render_implementation_appendix(
     src_lbl = "Quellen" if lang == "de" else "Sources"
     out = [
         f"**{ri(im['stand']['lead'][lang])}** {ri(im['stand']['body'][lang])}",
-        "",
-        f"**{ri(im['poDecisionsLead'][lang])}**",
-        "",
-        *[f"- {ri(it[lang])}" for it in im["poDecisions"]],
-        "",
-        f"**{ri(im['auditedCommitsLead'][lang])}** {ri(im['auditedCommitsIntro'][lang])}",
-        "",
-        *[f"- {ri(it[lang])}" for it in im["auditedCommits"]],
-        "",
-        f"**{ri(im['nov9Finding']['lead'][lang])}** {ri(im['nov9Finding']['body'][lang])}",
         "",
         f"| {c1} | {c2} | {c3} |",
         "| --- | --- | --- |",

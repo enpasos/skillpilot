@@ -8,13 +8,13 @@
 
 **Language / Sprache:** **English (EN)** · [Deutsch (DE)](content-integration.md) | **PDF:** [English PDF](skillpilot-skill-graph-architecture.en.pdf) · [Deutsches PDF](skillpilot-skill-graph-architecture.de.pdf)
 
-**Compendium:** [§1 General Goal System](general-goal-system-and-migration.md) · [§2 Node Types](node-types.md) · [§3 View Projection](view-projection-and-goal-placement.md) · [§4 Source & Resource Links](source-and-resource-links.md) · **§5 Content Integration** · [§6 Source Rationales](human-readable-source-rationales.md) · [§7 Goal Visualizations](atomic-goal-visualizations.md) · [§8 Learning-Goal Book](learning-goal-book-and-evidence-review-pipeline.md) · [§9 Gymnasium Rollout](canonical-gymnasium-rollout.md) · [§10 MEM/FWU Plan](mem-fwu-roundtrip-plan.md) · [§11 Dual Package Releases](dual-curriculum-package-releases.en.md) · [§12 Unit Design & Examples](learning-unit-design-and-examples.md) · [§13 Knowledge Context](knowledge-context.md)
+**Compendium:** [§1 General Goal System](general-goal-system-and-migration.md) · [§2 Node Types](node-types.md) · [§3 View Projection](view-projection-and-goal-placement.md) · [§4 Source & Resource Links](source-and-resource-links.md) · **§5 Content Integration** · [§6 Source Rationales](human-readable-source-rationales.md) · [§7 Goal Visualizations](atomic-goal-visualizations.md) · [§8 Learning-Goal Book](learning-goal-book-and-evidence-review-pipeline.md) · [§9 Gymnasium Rollout](canonical-gymnasium-rollout.md) · [§10 MEM/FWU Plan](mem-fwu-roundtrip-plan.md) · [§11 Dual Package Releases](dual-curriculum-package-releases.en.md) · [§12 Designing Building Blocks](learning-unit-design-and-examples.md) · [§13 Knowledge Context](knowledge-context.md)
 
 ---
 <a id="sec-sga-content-integration"></a>
 ## 5. Content Integration: Architectural Framework
 
-This chapter establishes the binding v1.1 architectural framework (Product Owner decision of **21 September 2026**, GitHub Issue `#50`; PoC details in [Physik-Libre PoC](../../dev/content-integration-physik-libre-pilot.md), [PoC Operations](../../dev/content-integration-poc.md), and [Issue #54 Content Packages](../../dev/content-packages-issue-54.md)).
+This chapter establishes the binding v1.1 architectural framework (GitHub Issue `#50`; PoC details in [Physik-Libre PoC](../../dev/content-integration-physik-libre-pilot.md), [PoC Operations](../../dev/content-integration-poc.md), and [Issue #54 Content Packages](../../dev/content-packages-issue-54.md)).
 
 <a id="sec-sga-ci-layers"></a>
 ### 5.1. Three-Layer Separation and Personal Selection

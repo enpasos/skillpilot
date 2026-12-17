@@ -99,7 +99,7 @@ Die Champion-Seite zeigt bei den Gymnasialfächern den erreichten Reifegrad und 
 <a id="sec-qa-unit-quality-m8"></a>
 ### 1.5. Meilenstein M8 · Die Karte steht
 
-M0 bis M7 prüfen die Teile eines Fachs: Quellen, Lernwege, Lernziele und Lernkarten. M8 und M9 prüfen das Ganze. Der Product Owner hat beide Stufen am 17. Dezember 2026 beschlossen. Anzeige und automatische Vergabe sind noch nicht umgestellt.
+M0 bis M7 prüfen die Teile eines Fachs: Quellen, Lernwege, Lernziele und Lernkarten. M8 und M9 prüfen das Ganze. Anzeige und automatische Vergabe sind noch nicht umgestellt.
 
 |  | M8 · Die Karte steht | M9 · Das Lernen trägt |
 | --- | --- | --- |

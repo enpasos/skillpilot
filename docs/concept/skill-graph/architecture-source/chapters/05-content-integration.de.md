@@ -1,6 +1,6 @@
 ## Contentanbindung: Architekturrahmen {#sec:sga-content-integration}
 
-Dieses Kapitel definiert den verbindlichen Architekturrahmen v1.1 (Product-Owner-Entscheidung vom **21. September 2026**, GitHub Issue `#50`; PoC- und Ausbaudetails unter [Physik-Libre-PoC](repo:docs/dev/content-integration-physik-libre-pilot.md), [PoC-Betrieb](repo:docs/dev/content-integration-poc.md) und [Content-Pakete zu Issue #54](repo:docs/dev/content-packages-issue-54.md)).
+Dieses Kapitel definiert den verbindlichen Architekturrahmen v1.1 (GitHub Issue `#50`; PoC- und Ausbaudetails unter [Physik-Libre-PoC](repo:docs/dev/content-integration-physik-libre-pilot.md), [PoC-Betrieb](repo:docs/dev/content-integration-poc.md) und [Content-Pakete zu Issue #54](repo:docs/dev/content-packages-issue-54.md)).
 
 ### Dreischichtige Entkopplung und persönliche Auswahl {#sec:sga-ci-layers}
 
