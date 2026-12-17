@@ -1117,6 +1117,134 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u9/u9-08-volume.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eigenvektoren erkennen: Welche Richtungen bleiben unter A auf ihrer Geraden – ganz ohne Formel?",
+        "path": "/comics/linear-algebra/u10/eigenvectors",
+        "pdfPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.de.oer.pdf"
+      },
+      "en": {
+        "title": "Recognizing Eigenvectors: Which Directions Stay on Their Own Line Under A — Without Any Formula?",
+        "path": "/comics/linear-algebra/u10/eigenvectors/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Charakteristische Gleichung det(A − λI) = 0: Warum berechnen wir erst λ und danach x?",
+        "path": "/comics/linear-algebra/u10/characteristic-equation",
+        "pdfPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.de.oer.pdf"
+      },
+      "en": {
+        "title": "Characteristic Equation det(A − λI) = 0: Why Do We Solve for λ First and x Second?",
+        "path": "/comics/linear-algebra/u10/characteristic-equation/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Spur und Determinante: Warum verraten Diagonalsumme und det A Summe und Produkt aller Eigenwerte?",
+        "path": "/comics/linear-algebra/u10/trace-determinant",
+        "pdfPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.de.oer.pdf"
+      },
+      "en": {
+        "title": "Trace and Determinant: Why Do the Diagonal Sum and det A Reveal the Sum and Product of All Eigenvalues?",
+        "path": "/comics/linear-algebra/u10/trace-determinant/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Verschiebung A + cI vs. Summe A + B: Wann addieren sich Eigenwerte – und warum meistens nicht?",
+        "path": "/comics/linear-algebra/u10/shift",
+        "pdfPath": "/comics/linear-algebra/u10/u10-04-shift.de.oer.pdf"
+      },
+      "en": {
+        "title": "Shifting A + cI vs. Adding A + B: When Do Eigenvalues Add — and Why Usually Not?",
+        "path": "/comics/linear-algebra/u10/shift/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-04-shift.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fehlende reelle Eigenvektoren: Drehung ohne reelle Wurzel vs. mehrfaches λ mit zu kleinem Eigenraum!",
+        "path": "/comics/linear-algebra/u10/missing-eigenvectors",
+        "pdfPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.de.oer.pdf"
+      },
+      "en": {
+        "title": "Missing Real Eigenvectors: Rotation With No Real Root vs. Repeated λ With Too Small an Eigenspace!",
+        "path": "/comics/linear-algebra/u10/missing-eigenvectors/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Diagonalisierung A = SΛS⁻¹: Warum muss AS = SΛ heißen – und hat das etwas mit A⁻¹ zu tun?",
+        "path": "/comics/linear-algebra/u10/diagonalization",
+        "pdfPath": "/comics/linear-algebra/u10/u10-06-diagonalization.de.oer.pdf"
+      },
+      "en": {
+        "title": "Diagonalization A = SΛS⁻¹: Why Must It Be AS = SΛ — and Does It Depend on A⁻¹?",
+        "path": "/comics/linear-algebra/u10/diagonalization/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-06-diagonalization.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Matrixpotenzen Aᵏ = SΛᵏS⁻¹: Wie heben sich innere Faktoren auf – und wann gilt Aᵏ → 0?",
+        "path": "/comics/linear-algebra/u10/powers",
+        "pdfPath": "/comics/linear-algebra/u10/u10-07-powers.de.oer.pdf"
+      },
+      "en": {
+        "title": "Matrix Powers Aᵏ = SΛᵏS⁻¹: How Inner Factors Cancel — and When Does Aᵏ → 0?",
+        "path": "/comics/linear-algebra/u10/powers/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-07-powers.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Differenzengleichungen uₖ₊₁ = A·uₖ: Wie entkoppeln Eigenvektoren eine Rekursion in reine Potenzen?",
+        "path": "/comics/linear-algebra/u10/difference-equations",
+        "pdfPath": "/comics/linear-algebra/u10/u10-08-difference-equations.de.oer.pdf"
+      },
+      "en": {
+        "title": "Difference Equations uₖ₊₁ = A·uₖ: How Do Eigenvectors Uncouple a Recursion Into Pure Powers?",
+        "path": "/comics/linear-algebra/u10/difference-equations/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-08-difference-equations.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -1255,6 +1383,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u9",
       "en": "/comics/linear-algebra/u9/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "d344c5d1-365e-5852-84a1-8bab22af31d5",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 8,
+    "paths": {
+      "de": "/comics/linear-algebra/u10",
+      "en": "/comics/linear-algebra/u10/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",

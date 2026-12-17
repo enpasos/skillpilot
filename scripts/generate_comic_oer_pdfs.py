@@ -266,6 +266,8 @@ _WINANSI_TRANSLATION = str.maketrans(
         "≥": ">=",
         "∞": "inf",
         "ℝ": "R",
+        "ℂ": "C",
+        "ℤ": "Z",
         "∈": "in",
         "∉": "not in",
         "⊆": "<=",
@@ -287,16 +289,23 @@ _WINANSI_TRANSLATION = str.maketrans(
         "⇔": "<=>",
         "⊕": "+",
         "∑": "sum",
+        "∏": "prod",
     }
 )
 
 def _normalize_winansi_text(text: str) -> str:
     text = (
         text.replace("⁻¹", "^-1")
+        .replace("ⁿ⁻¹", "^(n-1)")
+        .replace("ⁿ⁻²", "^(n-2)")
         .replace("ⁱ⁺ʲ", "^(i+j)")
         .replace("²⁺³", "^(2+3)")
         .replace("²⁺²", "^(2+2)")
         .replace("³⁺¹", "^(3+1)")
+        .replace("ₙ₋₁", "_(n-1)")
+        .replace("ₙ₋₂", "_(n-2)")
+        .replace("ₖ₊₁", "_(k+1)")
+        .replace("ₖ₊₂", "_(k+2)")
         .replace("⁻", "^-")
         .replace("⁺", "+")
         .replace("ⁱ", "^i")
@@ -320,6 +329,7 @@ def _normalize_winansi_text(text: str) -> str:
         .replace("ω", "omega")
         .replace("λ", "lambda")
         .replace("Λ", "Lambda")
+        .replace("π", "pi")
         .replace("σ", "sigma")
         .replace("Σ", "Sigma")
         .replace("⋯", "...")
