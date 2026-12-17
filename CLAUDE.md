@@ -55,6 +55,16 @@ Follow the independent review, automated checks of every offering, chat and
 adult trial rules in [AGENTS.md](AGENTS.md). Keep [unit findings](docs/dev/merkliste.md)
 with their blocks.
 
+**Folders above blocks, in every course (Product Owner, 17 December 2026).**
+A block teaches one idea and ends with its own closing task. A folder is
+worthwhile only with a larger question of its own and a connecting block at
+its end. Only such a folder has an opening, and the course keeps its own.
+A block needs none. Stages, grades and semesters order a course in time and
+need no question, connecting block or opening. Apply this to new cuts and
+whenever an existing cut is revised. Decided, not built. Existing openings,
+sections, IDs and checks stay. Removals need an approved list. See the
+decision at the top of `AGENTS.md`.
+
 **Binding learning rule (23 November 2026).** After Personal Curriculum setup,
 every learning step must be possible in coach chat with zero required Cockpit
 visits. Autopilot determines only who chooses the next frontier goal. With it
