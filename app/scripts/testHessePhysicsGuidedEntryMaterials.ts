@@ -61,7 +61,27 @@ delete expectedParentCurrent.unit.assessmentGoalId
 assert.deepEqual(parentCurrent, expectedParentCurrent, 'The whole material changes in exactly one removed field')
 assert.deepEqual(parentCurrent.intro, parentBefore.intro, 'Both language introductions retain their exact reviewed content')
 assert.equal(mixedRetirement.material.currentPath, voluntaryScope.currentMaterialPath)
-assert.equal(imageHash(voluntaryScope.currentMaterialPath), mixedRetirement.material.after.sha256)
+// The required practical now includes the canonical warm-up. Keep the exact
+// independently reviewed experiment, both local duties and the entire unit contract.
+const cartId = '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd'
+const sharedCart = read('curricula/DE/Gymnasium/materials/physics/motion-cart.json')
+  .exercises.find((e: Exercise) => e.goalId === cartId)
+const priorCart = parentCurrent.exercises.find((e: Exercise) => e.goalId === cartId)
+assert.equal(priorCart.requiredForRegularLearning, true)
+assert.equal(sharedCart.requiredForRegularLearning, undefined)
+for (const lang of ['de', 'en']) {
+  const prior = priorCart[lang], shared = sharedCart[lang]
+  assert(shared.prompt.endsWith('\n\n' + prior.prompt))
+  assert(shared.solution.endsWith('\n\n' + prior.solution))
+  assert.deepEqual(shared.evidenceCriteria.slice(0, -1), prior.evidenceCriteria)
+  assert.deepEqual({ ...shared, prompt: prior.prompt, solution: prior.solution,
+    evidenceCriteria: prior.evidenceCriteria }, prior)
+}
+const withWarmUp = structuredClone(parentCurrent)
+const requiredCart = withWarmUp.exercises.find((e: Exercise) => e.goalId === cartId)
+Object.assign(requiredCart, { de: sharedCart.de, en: sharedCart.en })
+assert.deepEqual(read(voluntaryScope.currentMaterialPath), withWarmUp)
+assert.equal(imageHash(voluntaryScope.currentMaterialPath), '5b5e2396a5d3ad7dfb1414b5bf81556e9c63c13dd88646ab5279b54fa929ce29')
 assert.equal(hash({ unit: parentBefore.unit, intro: parentBefore.intro }), '975f8ca9da549e21c7ee19d1b6ceffd8a332de3356a5abcaf3101b4e82f5d22a')
 assert.equal(hash({ unit: parentAfter.unit, intro: parentAfter.intro }), '060c8ba5bae89686f2436e01e6b9b56dd06e37d894f35f17ca570ee48b182d99')
 const practicalReview = currentMaterialReview('individual-experiments')
@@ -142,7 +162,6 @@ assert.equal(individualExam.examData.sourceArtifactPath, individualReview.taskPa
 assert.equal(imageHash(individualReview.taskPath), individualReview.taskSha256)
 assert.deepEqual(individualExam.examData.coveredGoalIds, [protocolId])
 assert.deepEqual(individualExam.requires, [protocolId])
-const cartId = '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd'
 // 1 Dec 2026: one reviewed one-field successor per required study goal whose image was replaced after the
 // independent image review. The goal is accepted only if putting the former image link back gives exactly the
 // reviewed bytes, so its text, prerequisites and learning obligation are unchanged.
@@ -200,7 +219,7 @@ for (const opening of review.scope.openings) {
   assert.equal(hash(goal), opening.goalSha256, 'Orientation changed since its independent content review')
   const historicalMaterial = opening.materialPath === voluntaryScope.currentMaterialPath ? parentBefore : material
   if (opening.materialPath === voluntaryScope.currentMaterialPath) {
-    assert.deepEqual(material, parentCurrent, 'Current introduction is bound through the two exact one-field successors')
+    assert.deepEqual(material, withWarmUp, 'Only the common exercise changes after the two one-field successors')
   }
   assert.equal(hash({ unit: historicalMaterial.unit, intro: historicalMaterial.intro }), opening.materialSha256,
     'The immutable introduction review remains bound to its actual input, including its former voluntary identity')
@@ -219,7 +238,8 @@ for (const opening of review.scope.openings) {
   for (const exercise of required as Exercise[]) {
     const approved = exercise.goalId === protocolId ? protocol : exercises.find(row => row.goalId === exercise.goalId)
     assert(approved)
-    assert.equal(hash(exercise), approved.exerciseSha256,
+    if (exercise.goalId === cartId) assert.deepEqual(exercise, requiredCart)
+    assert.equal(hash(exercise.goalId === cartId ? priorCart : exercise), approved.exerciseSha256,
       'The regular study task must retain its independently reviewed bilingual content and learning obligation')
     assert.equal(reviewedStudyGoalSha256(exercise.goalId), approved.goalSha256)
   }

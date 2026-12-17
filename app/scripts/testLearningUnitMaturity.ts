@@ -54,6 +54,8 @@ for (const invalid of [
   { ...profile, levels: profile.levels.map((row: object, i: number) => i === 4 ? { ...row, evidence: ['unverified'] } : row) },
 ]) assert(!hasVerifiedCourseBaseline(course, invalid, measuredMaterial))
 const [published] = status.courses
+const blockSource = 'backend/src/main/java/com/skillpilot/backend/service/BlockAssessment.java'
+assert.equal(published.inputs[blockSource], 'sha256:' + createHash('sha256').update(readFileSync(join(root, blockSource))).digest('hex'))
 const [school] = status.schoolControls
 assert.equal(school.landscapeId, physicsId)
 assert.equal(school.subjectMaturity, 'M7')
@@ -327,6 +329,10 @@ try {
   assert.equal(course.goals.length, 211)
   assert.equal(course.goals.filter(goal => goal.learningUnit).length, 21)
   assert(!compare(scratch, observed, { ...course, goals: course.goals.slice(1) }))
+  const withBlock = structuredClone(course)
+  const closing = withBlock.goals.find(goal => goal.examData)!
+  closing.extendedData = { ...closing.extendedData, individualAssessmentGoalIds: [] }
+  assert(!compare(scratch, observed, withBlock))
   const missingUnit = structuredClone(course)
   delete missingUnit.goals.find(goal => goal.learningUnit)!.learningUnit
   assert(!compare(scratch, observed, missingUnit))
@@ -352,7 +358,7 @@ try {
   const projectionSources = ['CompositionViewService', 'DeclaredCourseUnits', 'CatalogUnitsByRule', 'CatalogLearningUnits',
     'LearnerLearningPlanService', 'PreparationPlacement']
     .map(name => join(dirname(sourcePath), name + '.java'))
-  const serviceFiles = [sourcePath, materialSource, ...projectionSources]
+  const serviceFiles = [sourcePath, materialSource, blockSource, ...projectionSources]
   for (const path of serviceFiles) copyFileSync(join(root, path), join(probe, path))
   assert(compare(probe))
   for (const path of serviceFiles) {
@@ -362,8 +368,21 @@ try {
     writeFileSync(join(probe, path), original)
   }
 
+  // Neither a missing helper nor a relaxed declaration check can inherit the previous observation.
+  const helper = join(probe, blockSource)
+  rmSync(helper)
+  assert(!compare(probe))
+  const block = readFileSync(join(root, blockSource), 'utf8')
+  const field = 'individualAssessmentGoalIds'
+  assert(block.includes(field))
+  writeFileSync(helper, block.replace(field, 'otherField'))
+  assert(!compare(probe))
+  copyFileSync(join(root, blockSource), helper)
+  assert(compare(probe))
+
   const guarded = readFileSync(join(root, sourcePath), 'utf8')
-  for (const token of ['&& CANONICAL_GYMNASIUM_MATH_ID.equals(landscape.getLandscapeId())', '&& catalogRetiredAtom(goal)']) {
+  for (const token of ['&& CANONICAL_GYMNASIUM_MATH_ID.equals(landscape.getLandscapeId())', '&& catalogRetiredAtom(goal)',
+    '&& captured.stream().map(projection.visibleGoals()::get).noneMatch(BlockAssessment::declared)']) {
     assert(guarded.includes(token))
     writeFileSync(join(probe, sourcePath), guarded.replace(token, '&& true'))
     assert(!compare(probe), token)

@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-16T18:51:00.059Z
+Generated: 2026-12-16T18:53:00.221Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -16,7 +16,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 912 |
+| Alle Ziele in der Landschaft | 913 |
 | Atomare Ziele im Visualisierungs-Scope | 501 |
 | Ziele mit primaerem Visualisierungslink | 501 |
 | Coverage | 100.0% |

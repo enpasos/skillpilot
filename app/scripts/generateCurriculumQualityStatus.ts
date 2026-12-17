@@ -1286,6 +1286,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
     terminalAutonomyGoalIds: [
       '13f07a51-71a4-5d5e-aa41-f50efa800590',
       '7837d03e-8ab8-5b59-bb0b-db4eb3f83e91',
+      // A single S1.06 closing task where all four motion skills are regular targets.
+      'eb19a416-1df6-5016-b7ef-1f0b99d42c46',
       // In courses that teach the laws here, the handover closes the modelling step.
       '627f0953-1c61-5215-922e-158b39b78428',
     ],

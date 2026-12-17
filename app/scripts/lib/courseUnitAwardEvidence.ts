@@ -18,6 +18,7 @@ const validationSources = [
   'app/scripts/reportLinearAlgebraUnderstanding.ts', 'app/scripts/reportM8PilotInventory.ts',
   'app/scripts/lib/m8LinearAlgebraUnitReviews.ts', 'app/scripts/lib/m8PilotControls.ts',
   'app/scripts/lib/unitLearningMaterialCatalog.ts', backend + 'service/UnitLearningMaterialService.java',
+  backend + 'service/BlockAssessment.java',
   backend + 'service/LearnerLearningPlanService.java', backend + 'service/PreparationPlacement.java',
   'app/scripts/lib/linearAlgebraUnitContext.ts', 'app/scripts/currentCurriculumCatalog.ts',
   'app/src/utils/catalogLearningUnits.ts', 'app/scripts/generateCurriculumQualityStatus.ts',

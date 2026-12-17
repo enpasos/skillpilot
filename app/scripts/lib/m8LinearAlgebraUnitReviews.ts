@@ -248,7 +248,8 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
   if (course.learningUnitCoverage !== 'complete' || ids.size !== 211 || units.length !== 21
     || sha(Buffer.from(JSON.stringify(units.map(goal => goal.id).sort()))) !==
       'sha256:1468ad11f7beb94fbf894d4e17a96ff9bb31a4e64ce653265f68a9884acc9dd7'
-    || course.goals.some(goal => [...goal.contains, ...goal.requires].some(id => !ids.has(id)))) return false
+    || course.goals.some(goal => Object.hasOwn(goal.extendedData ?? {}, 'individualAssessmentGoalIds')
+      || [...goal.contains, ...goal.requires].some(id => !ids.has(id)))) return false
   // These four sources are identical in both recording commits and in the reviewed revision.
   for (const [file, hash] of Object.entries({
     CompositionViewService: '9dc8d015b239dcc8a62c081a77da17e7dada5d0b6bb9bfecfefef36a6724059b',
@@ -269,6 +270,69 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
     return !entry.name.endsWith('.view.json') || json(file).landscapeId.trim().toUpperCase() !== course.landscapeId.toUpperCase()
   })
   return noView(resolve(courseDir, '../../../..', 'curricula/DE/Gymnasium/composition-views'))
+}
+
+/** Both recorded algebra catalogs (9f3e30ba and 1e4a4b6d) have the same closed set
+ * of 211 goals. Neither declares individualAssessmentGoalIds. standaloneAlgebra
+ * checks that boundary again on the current catalog. With no plan, no view and
+ * no such declaration, neither obligations nor focus waivers can change here.
+ * Bind both Java sources before reversing the exact hunks, last first. The
+ * unmodified beforePlanRanking then verifies the complete previous file. */
+function beforeBlockAssessment(courseDir: string, source: Buffer): Buffer | undefined {
+  const block = resolve(courseDir, '../../../..', 'backend/src/main/java/com/skillpilot/backend/service/BlockAssessment.java')
+  if (sha(source) !== 'sha256:849b9768c2e2dc79bc4d48ce841b27a1a077268e709bd34b5b26d4ff7b76ae03'
+    || !existsSync(block) || !lstatSync(block).isFile()
+    || sha(readFileSync(block)) !== 'sha256:1fd24c7e41b46d03e76c54c46961175db4dd00763fcd37223b5aa733c0354cce') return undefined
+  const lines = source.toString('utf8').split('\n')
+  // Neither algebra course has an additional block exam alongside a subject focus.
+  lines.splice(4678, 1,
+    '                            redundantGoalIds.removeAll(block.voluntary(unit.atoms(), unit.atoms())));')
+  lines.splice(4672, 3,
+    '                if (unit == null) continue;',
+    '                for (String id : unit.atoms()) {')
+  lines.splice(4670, 1,
+    '                if (!trees.cluster(root) || redundantGoalIds.contains(root)) continue;')
+  lines.splice(4663, 4,
+    '        // An explicitly ordered exam is additional work if its catalog unit would otherwise waive it.',
+    '        if (unitLearningMaterialService != null && orderedGoalIds.stream().filter(redundantGoalIds::contains)',
+    '                .map(projection.visibleGoals()::get).anyMatch(CompletionProfileCompiler::isAssessment)) {')
+  lines.splice(4651, 1)
+  lines.splice(4648, 1,
+    '        var trees = projection == null ? CatalogUnitsByRule.Trees.EMPTY : projection.catalogTrees();',
+    '        if (trees.isEmpty() || goalIds == null || goalIds.isEmpty() || goals == null || goals.isEmpty()) {')
+  if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:83cfd95d140ed629781f58f6191cdb1461c815cf36c5ce2d8be5fef1636f4f95') return undefined
+  // Restore the exact previous focus selection before checking the earlier source bindings.
+  lines[9417] = '        if (waived.isEmpty() || projection == null || unitLearningMaterialService == null) return waived;'
+  lines[9418] = '        var closings = projection.visibleGoals().values().stream().filter(BlockAssessment::declared)'
+  lines[9419] = '                .filter(goal -> BlockAssessment.referencesAny(goal, waived)).toList();'
+  lines[9424] = '                .flatMap(Optional::stream).filter(block -> !Collections.disjoint(block.individuals(), waived)).toList();'
+  lines[11911] = '        Set<String> ordinaryWaivers = ordinary == null ? null'
+  if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:a720ee251931b166e8ed624810139acce9c659150ad94b3896f3bdd802fe3684') return undefined
+  // A standalone algebra catalog has no catalog tree by rule. Undo only the explicit exam focus branch.
+  lines.splice(4663, 17)
+  if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:9e75dfab1bee022e5ba69aaa1d765894fdae7bd39bdaf6e5eb1baa22b3e5cf0a') return undefined
+  // One-based coordinates in the reconstructed source, including the moved focus reads.
+  const restore = (first: number, count: number, ...previous: string[]) => lines.splice(first - 1, count, ...previous)
+  restore(11895, 4, '        Set<String> ordinaryWaivers = ordinary == null ? null : ordinary.waived();')
+  restore(9658, 4)
+  restore(9654, 0, '        Set<String> waived = automaticWaivers == null ? Set.of() : automaticWaivers;',
+    '        Set<String> completedWork = requiredRecommendations',
+    '                ? completedFrontierWork(allFilteredGoals, effectiveMastery, waived) : Set.of();', '')
+  restore(9484, 0, '', '        List<String> projectedFocusIds = resolveRuntimeProjectedFocusIds(',
+    '                learner,', '                projection);')
+  restore(9481, 2, '        Set<String> waived = frontierCompletion.waived();')
+  restore(9399, 33) // focusWaivers
+  restore(699, 1, '            var choices = voluntaryAssessments(AUTOMATIC_COMPLETION_PREFIX + root, projection, graph, targets);')
+  restore(694, 0, '        var projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());')
+  restore(692, 1)
+  restore(690, 1)
+  restore(647, 12) // assessmentParts and blockAssessment
+  restore(614, 12, '        if (unitLearningMaterialService == null || !unitLearningMaterialService.hasIndividualOfferIn(targets)) return optional;',
+    '        var bindings = unitLearningMaterialService.assessmentBindings(projection.compositionViewIds());',
+    '        var partIds = bindings.stream().flatMap(binding -> binding.contract().parts().stream())',
+    '                .map(UnitAssessmentContract.Part::goalId).collect(Collectors.toSet());')
+  restore(608, 5) // capture-aware overload
+  return Buffer.from(lines.join('\n'))
 }
 
 // The added method ranks a blocked plan's existing choices. The two recorded
@@ -343,7 +407,8 @@ function backendForCourse(courseDir: string, course: SkillLandscape) {
     if (sha(source) === recorded) return true
     if (resolve(courseDir) !== resolve(repository, 'curricula/US/MIT_OCW/18.06-aligned')) return false
     if (name !== learnerSource) return unchangedAlgebraCardBranch(name, recorded, source, course, recordedCatalogs)
-    const ranked = beforePlanRanking(source)
+    const prior = beforeBlockAssessment(courseDir, source)
+    const ranked = prior && beforePlanRanking(prior)
     const preparation = ranked && beforeViewPreparation(ranked)
     const previous = preparation && beforeViewCardGate(preparation)
     return previous !== undefined && unchangedAlgebraPractice(courseDir, recorded, previous, course, recordedCatalogs, revision)

@@ -173,13 +173,27 @@ class ClaudeV1FirstMeasurementIntegrationTest extends ClaudeV1SectionWalkSupport
         assertThat(continueAfterCart(laws, autoPilot)).isEqualTo(TANGENT);
         newChat();
         learnTangent(false);
-        var closed = assessTangent(autoPilot);
+        // The early measurement is a separate visit. This later focus contains only
+        // three of the four skills, so it already offers the individual speedometer task.
+        var closed = assessTangent(autoPilot, null);
         // AutoPilot stays with the two preparations and the selected unit.
         assertThat(focusIds().contains(RATE)).isEqualTo(autoPilot);
         assertThat(focusIds().contains(LINE)).isEqualTo(autoPilot);
-        int expectedTotal = autoPilot ? 9 : 7;
+        // The voluntary closing is still visible and has no invented result.
+        int expectedTotal = autoPilot ? 10 : 8;
         assertThat(closed.at("/progress/totalGoals").asInt(-1)).isEqualTo(expectedTotal);
-        assertThat(closed.at("/progress/masteredGoals").asInt(-1)).isEqualTo(expectedTotal);
+        assertThat(closed.at("/progress/masteredGoals").asInt(-1)).isEqualTo(expectedTotal - 1);
+        assertThat(learnerService.getMastery(learnerId).getOrDefault(MOTION_CLOSING, 0.0)).isZero();
+        String focus = focusIds().stream().filter(id -> id.endsWith(":structure:" + unit.node())).findFirst().orElseThrow();
+        var later = new LinkedHashSet<>(placedUnder(unit));
+        assertThat(later.remove(MOTION_CLOSING)).isTrue();
+        assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(focus)))
+                .containsExactlyInAnyOrderElementsOf(later);
+        assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(focus, MOTION_CLOSING)))
+                .containsExactlyInAnyOrderElementsOf(placedUnder(unit));
+        String course = focus.substring(0, focus.length() - unit.node().length()) + chain(unit).getFirst();
+        assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(course)))
+                .contains(MOTION_CLOSING).doesNotContain(TANGENT_EXAM, "cd182a3c-be23-5f5a-87f6-0898ea16cb74");
         assertThat(closed.at("/cardStep/dueCards").asInt(-1)).isZero();
         assertThat(closed.at("/cardStep/boxCards").asInt(-1)).isZero();
         assertThat(closed.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");

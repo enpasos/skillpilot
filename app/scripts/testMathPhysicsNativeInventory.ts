@@ -156,6 +156,9 @@ const instant = 'bf8517a9-142b-5789-826a-767f3b277998'
 const speedExam = '235a6d5f-efc1-5c67-8cf4-c7301c82f6de'
 // Fixture for the current extra exam, independent of the common learning goal.
 // A change of both roles together must be visible to the reviewer as well.
+const motionClosing = 'eb19a416-1df6-5016-b7ef-1f0b99d42c46'
+const motionTargets = [measurement, '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd', '1e459a1b-4159-5049-84eb-9928129c1610', instant]
+let closingOffers = 0
 const speedExamLands = new Set(['DE', 'DE-HE', 'DE-MV', 'DE-SH', 'DE-SL', 'DE-SN', 'DE-ST'])
 for (const row of courseRows) {
   const group = classes[row.membershipClass]
@@ -184,7 +187,10 @@ for (const row of courseRows) {
   assert.equal(targets.has(laws), modelUsed, row.key)
   assert.equal(seeds.has(laws), modelRequired, row.key)
   const support = new Set(decodeGoalSetBits(pool, group.prerequisiteOnlyBits))
-  for (const [task, expected] of [[handover, modelRequired], [practical, lab]] as const) {
+  // Use the learner's regular targets. A prerequisite can be present without its own exam.
+  const complete = motionTargets.every(goal => seeds.has(goal))
+  if (complete) closingOffers++
+  for (const [task, expected] of [[motionClosing, complete], [handover, modelRequired], [practical, lab]] as const) {
     assert.equal(targets.has(task), expected, row.key)
     assert.equal(seeds.has(task), expected, row.key)
     assert(!support.has(task), row.key)
@@ -196,6 +202,7 @@ for (const row of courseRows) {
   }
 }
 assert.deepEqual([...byOffer.keys()], [], 'S1.06 reports courses without a measurement in the backend')
+assert.equal(closingOffers, 45, 'S1.06 selectable courses with four regular targets')
 
 for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
   const decks = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === deckGoal)

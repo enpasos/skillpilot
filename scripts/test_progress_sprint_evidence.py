@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from progress_sprint_evidence import (ACCELERATION, MOTION_CHAT, acceleration_checks,
+from progress_sprint_evidence import (ACCELERATION, BLOCK_ASSESSMENT, CAMERA, CAMERA_CHAT, CAMERA_PLANS,
+                                      CAMERA_TASK, CAMERA_TRACE, MOTION_CHAT, acceleration_checks,
                                       CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, SUBJECTS, TANGENT, UNITS,
                                       application_cases, exam_digest, first_measurement_checks, motion_checks,
                                       review_digest, route_checks, shared_motion_checks)
@@ -36,6 +37,16 @@ class SprintEvidenceTest(TestCase):
             path = f"{GYM}/composition-views/physik/{file}.view.json"
             with self.subTest(view=file), patch.dict(changed, {path: read(path) + b"\n"}):
                 self.assertEqual(run(), {film: [True, False, False], handover: [True, False, False]})
+        # A missing, repeated or stale K4 binding invalidates both placements.
+        latest = json.loads(read("scripts/config/physics-arrow-current-receipts.json"))["k4CurrentOffer"]
+        doc = json.loads(read(latest))
+        rows = doc["viewBindings"]
+        for invalid in (rows[:-1], [*rows, rows[0]], [{**rows[0], "sha256": "stale"}, *rows[1:]]):
+            with patch.dict(changed, {latest: json.dumps({**doc, "viewBindings": invalid}).encode()}):
+                self.assertEqual(run(), {film: [True, False, False], handover: [True, False, False]})
+        for altered in (None, read(BLOCK_ASSESSMENT) + b" "):
+            with patch.dict(changed, {BLOCK_ASSESSMENT: altered}):
+                self.assertEqual(run(), {film: [True, True, False], handover: [True, True, False]})
         for key, name, exercise, deck in ((film, "Film", "windows", "motion_mean_acceleration"),
                                            (handover, "Handover", "laws", "mechanics_ephase")):
             registry = "curricula/unit-learning-materials.json"
@@ -58,6 +69,43 @@ class SprintEvidenceTest(TestCase):
             self.assertEqual(run(), {**complete, handover: [False] * 3})
         self.assertEqual(run(), complete)
 
+    def test_camera_distinguishes_own_solution_courses_old_plans_and_chat_cases(self):
+        root = Path(__file__).resolve().parents[1]
+        changed = {}
+
+        def read(path):
+            return changed[path] if path in changed else (root / path).read_bytes()
+
+        def run():
+            checks = acceleration_checks(read, lambda path: json.loads(read(path) or b"{}"), camera=True)
+            return {key: [ok for _, ok, _ in cases] for _, key, _, cases in checks if key.startswith("camera_")}
+
+        task, courses = "camera_task", "camera_courses"
+        complete = {task: [True, True], courses: [True] * 3}
+        absent = {task: [False, False], courses: [False] * 3}
+        self.assertEqual(run(), complete)
+        previous = {k: v for k, v in json.loads(read(REVIEWS)).items() if not k.startswith("camera_")}
+        with patch.dict(changed, {REVIEWS: json.dumps(previous).encode()}):
+            self.assertEqual(run(), absent)
+        with patch.dict(changed, {CAMERA_TASK: read(CAMERA_TASK) + b"?"}):
+            self.assertEqual(run(), absent)
+        report = CAMERA + "/review.json"
+        data = json.loads(read(report))
+        data["closing"]["scoringProbe"]["omissions"][-1]["pointsOtherwiseFull"] = 51
+        with patch.dict(changed, {report: json.dumps(data).encode()}):
+            self.assertEqual(run(), {task: [True, False], courses: [False] * 3})
+        # A stale view, plan contract or simulated trace invalidates only the affected stage and its successors.
+        for path, count in ((f"{GYM}/composition-views/physik/de-de-gym-physics-gk.view.json", 0),
+                            (STATUS, 0), (BLOCK_ASSESSMENT, 1), (CAMERA_PLANS, 1), (CAMERA_CHAT, 2), (CAMERA_TRACE, 2)):
+            with self.subTest(path=path), patch.dict(changed, {path: None}):
+                self.assertEqual(run(), {**complete, courses: [True] * count + [False] * (3 - count)})
+        catalog = CATALOG + "PHYSIK.de.json"
+        data = json.loads(read(catalog))
+        single, = [g for g in data["goals"] if g["id"].startswith("235a6d5f")]
+        single["examData"]["reviewStatus"] = "draft"
+        with patch.dict(changed, {catalog: json.dumps(data).encode()}):
+            self.assertEqual(run(), {**complete, courses: [True, False, False]})
+
     def test_first_measurement_needs_each_lesson_and_both_visits_on_one_account(self):
         root = Path(__file__).resolve().parents[1]
         changed = {}
@@ -72,6 +120,8 @@ class SprintEvidenceTest(TestCase):
                     first_measurement_checks(read, lambda path: json.loads(read(path)), routes)]
 
         self.assertEqual(run(), [[True] * 3, [True, False, True]])
+        with patch.dict(changed, {BLOCK_ASSESSMENT: read(BLOCK_ASSESSMENT) + b" "}):
+            self.assertEqual(run(), [[True] * 3, [False] * 3])
         status = json.loads(read(STATUS))
         unit, = [u for c in status["curricula"] if c["landscapeId"] == SUBJECTS["Physik"][1]
                  for u in c["learningFlow"]["units"] if u["id"] == "S1.06"]

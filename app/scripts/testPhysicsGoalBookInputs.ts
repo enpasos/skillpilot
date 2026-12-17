@@ -687,15 +687,16 @@ const HESSE_E1_ASSESSMENT_IDS = new Set([
 // Early measurement groups the existing experiment and its task with a new opening.
 // Prediction and limiting lines each add one area, one atom, one task and one deck.
 // The first acceleration experiment adds one area, one skill, its deck and a film task. The laws gain their own task.
+// S1.06 adds one combined closing task. All four individual assessments stay available.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
   curricularAtomic: 501,
   curricularArea: 117,
-  practiceAssessment: 264,
+  practiceAssessment: 265,
   programStructure: 1,
   memory: 9,
   runtimeSupport: 4,
   orientation: 16,
-  total: 912,
+  total: 913,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
@@ -1341,12 +1342,73 @@ assert.deepEqual(motionExtensions.map(row => [row.goalId, row.skillGoalId, row.p
   ['13f07a51-71a4-5d5e-aa41-f50efa800590', 'ec183d9d-9d14-534c-a106-b788f3c8844a', 17, 20],
   ['7837d03e-8ab8-5b59-bb0b-db4eb3f83e91', 'fb45c7a0-61e2-553b-aeac-5c815b1870b7', 10, 12],
 ])
+const motionClosingId = 'eb19a416-1df6-5016-b7ef-1f0b99d42c46'
+const individualMotionTaskIds = [...motionReview.rows, ...motionReview.additions].map(row => row.goalId)
+const motionSkillIds = [...motionReview.rows[0].directRequires, ...motionReview.additions.flatMap(row => row.requires)]
 assert.deepEqual(goalById.get('7b025a5d-2fac-5a6c-9713-2ecb7c854c86')?.contains, [
   'd848a3f7-b4a8-51f4-8488-709ed645a82e', measurementSection,
   ...motionReview.additions.slice(0, 2).flatMap(row => [...row.requires, row.goalId]),
   ...motionExtensions.map(row => row.sectionGoalId),
-  ...motionReview.additions[2].requires, motionReview.additions[2].goalId,
+  ...motionReview.additions[2].requires, motionReview.additions[2].goalId, motionClosingId,
 ])
+{
+  // S1.06 assesses all four skills. Only the two ends of the prerequisite chains are direct inputs.
+  assert.deepEqual(parentIdsByChild.get(motionClosingId), ['7b025a5d-2fac-5a6c-9713-2ecb7c854c86'])
+  const task = rawGoalById.get(motionClosingId)!
+  const exam = task.examData as ExamData
+  assert.deepEqual(task.requires, motionSkillIds.slice(2))
+  assert.deepEqual(task.extendedData, { applicabilityMappingInheritance: 'boundary',
+    applicabilityFromRequires: true, individualAssessmentGoalIds: individualMotionTaskIds })
+  assert.deepEqual(exam.coveredGoalIds, motionSkillIds)
+  assert.deepEqual(exam.coveredStrands, ['LI_BEWEGUNG'])
+  assert.deepEqual(task.applicability, { jurisdiction: EXPECTED_JURISDICTIONS })
+  assert.equal(exam.reviewStatus, 'released')
+  assert.equal(w1RowDigest(task), '6efef271c1a8dff73b0ec48f3ce4e783637892bdb32b4fce4b091b0d86b34fdc')
+  assert.deepEqual(assessmentReviewRevisions({ id: motionClosingId, examData: exam }), {
+    taskRevision: 'sha256:202d2b2a353ff7d10a63226f6651d02615f5884ae7c7c218502b5b19f7adf7b3',
+    rubricRevision: 'sha256:2606008a93ec9e21195a8931a3020151d0e628d55f624203543e83aaadb22f7d',
+  })
+  const review = readFileSync(resolve(repoRoot,
+    'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-camera-v1/assessment.md'), 'utf8')
+  assert.equal(w1Digest(review), '06107fbce84de1b54519222d46858482f04cb495c34bc3f30bb81a408fd7efbc')
+  const draft = { ...task, examData: { ...exam, reviewStatus: 'draft', reviewNote: 'Independent scoring review pending.' } }
+  assert(review.includes(`| camera-draft.json | ${w1Digest(JSON.stringify(draft, null, 2) + '\n')} |`))
+  assert.equal(exam.sourceArtifactPath, 'curricula/DE/Gymnasium/assessments/physik/motion-camera-20261216-v1/camera.md')
+  const source = readFileSync(resolve(repoRoot, exam.sourceArtifactPath), 'utf8')
+  assert(review.includes(`| camera.md | ${w1Digest(source)} |`))
+
+  for (const prompt of [exam.taskContent, exam.taskContentEn]) assert.doesNotMatch(String(prompt), /Bestanden ab|pass mark/i)
+  const { maxPoints, passingPoints, steps } = exam.scoring
+  assert.deepEqual([maxPoints, passingPoints], [60, 51])
+  assert.deepEqual(steps.map(step => step.id), ['camera_1', 'camera_2', 'camera_3', 'camera_4', 'camera_5', 'camera_6'])
+  assert(review.includes('**D · Rückwärtsfrage** · `' + steps[4].id + '`'))
+  assert(review.includes('**E · Deutung** · `' + steps[5].id + '`'))
+  assert.equal(steps.reduce((sum, step) => sum + step.points, 0), maxPoints)
+  for (const step of steps) {
+    assert.equal(step.points, 10)
+    assert(maxPoints - step.points < passingPoints, step.id)
+  }
+  assert(steps.length * 9 >= passingPoints, 'all six essentials suffice without any optional evidence')
+  // Six sound essentials, no additions, one independent minor slip in each criterion.
+  assert.equal(steps.length * (9 - 0.5), passingPoints)
+  const editions = source.trimEnd().split(/\n\n(?=# )/u)
+  assert.equal(editions.length, 2)
+  for (const [suffix, heading, edition] of [
+    ['', 'Lösung und Bewertung', editions[0]], ['En', 'Solution and scoring', editions[1]],
+  ] as const) {
+    const prompt = exam[`taskContent${suffix}`]
+    const solution = exam[`solutionContent${suffix}`]
+    assert(prompt && solution)
+    assert.deepEqual(prompt.match(/\*\*[A-E]\./gu), ['**A.', '**B.', '**C.', '**D.', '**E.'])
+    const prefix = `# ${task[`title${suffix}`]}\n\n${prompt}\n\n## ${heading}\n\n${solution}\n\n`
+    assert(edition.startsWith(prefix), heading)
+    const [rule, ...criteria] = edition.slice(prefix.length).split('\n\n')
+    assert.match(rule, suffix === ''
+      ? /9 für den Kern.*entfallen alle 10 BE.*höchstens \$0\{,\}5\$ BE Abzug/u
+      : /9 for the essentials.*award zero.*at most \$0\.5\$ points/u)
+    assert.deepEqual(steps.map(step => step[`description${suffix}`]), criteria.map(text => text + ' ' + rule), heading)
+  }
+}
 for (const row of motionExtensions) {
   const { goalId, sectionGoalId, skillGoalId, deckGoalId } = row
   assert.deepEqual(goalById.get(sectionGoalId)?.contains, [skillGoalId, deckGoalId, goalId])
@@ -2647,11 +2709,13 @@ for (const row of currentStageOffers.assessments) {
   // reconstructs that version through the Q4.3, mathematics pilot and physics additions.
   assert.deepEqual(materialRegistrySuccessor.before, successor.materialRegistry)
   // The offer bound the Hessian parent material in its state before the mixed E.1 exam was retired.
-  // The retirement record continues that state: the current bytes differ only by the removed
-  // closing-exam binding, and the planning parts, credit and fingerprint named below are unchanged.
+  // Bind the retirement first, then the shared exercise change verified in
+  // testHessePhysicsGuidedEntryMaterials. Neither changes the planning contract.
   assert.deepEqual(successor.hessianMaterial, { path: mixedRetirement.material.currentPath, sha256: mixedRetirement.material.before.sha256 })
-  assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, successor.hessianMaterial.path))).digest('hex'),
+  assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, mixedRetirement.material.after.path))).digest('hex'),
     mixedRetirement.material.after.sha256)
+  assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, successor.hessianMaterial.path))).digest('hex'),
+    '5b5e2396a5d3ad7dfb1414b5bf81556e9c63c13dd88646ab5279b54fa929ce29')
   assert.deepEqual(current, readJson(successor.currentGoal.path))
   assert.equal(sha256(JSON.stringify(current)), successor.currentPreparation.rawSha256)
   assert.equal(sha256(JSON.stringify(normalizedBeforeHeadings.get(id))), successor.currentPreparation.normalizedSha256)
@@ -2843,7 +2907,18 @@ assert.equal(materialWithoutClosingExam.unit.assessmentGoalId, retiredMixedExamI
 delete materialWithoutClosingExam.unit.assessmentGoalId
 assert.deepEqual(readJson(mixedRetirement.material.after.path), materialWithoutClosingExam, 'only the closing-exam binding leaves the material')
 assert.equal(mixedRetirement.material.currentPath, dprimePlanning.material.path)
-assert.deepEqual(readFileSync(resolve(repoRoot, dprimePlanning.material.path)), readFileSync(resolve(repoRoot, mixedRetirement.material.after.path)))
+{
+  // Recreate the current bytes from the retired-exam edition and the canonical exercise.
+  type Material = { exercises: { goalId: string; de: unknown; en: unknown; requiredForRegularLearning?: boolean }[] }
+  const expected = readJson<Material>(mixedRetirement.material.after.path)
+  const id = '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd'
+  const exercise = expected.exercises.find(ex => ex.goalId === id)!
+  assert.equal(exercise.requiredForRegularLearning, true)
+  const source = readJson<Material>('curricula/DE/Gymnasium/materials/physics/motion-cart.json')
+    .exercises.find(ex => ex.goalId === id)!
+  Object.assign(exercise, { de: source.de, en: source.en })
+  assert.equal(readFileSync(resolve(repoRoot, dprimePlanning.material.path), 'utf8'), JSON.stringify(expected, null, 2) + '\n')
+}
 assert.deepEqual(mixedRetirement.material.unchangedPlanningFingerprints, [dprimePlanning.credit.release.fingerprint])
 assert.equal(mixedRetirement.storedData.noNewPlanningCredit, true)
 // The retired goal itself: only applicability and the exclusion marker changed; task, rubric and requires are the released bytes.
@@ -3164,6 +3239,9 @@ for (const { goalId, skillGoalId } of reviewedMotionTasks) {
   assert.deepEqual(task.compiledApplicability, rawGoalById.get(skillGoalId)?.applicability, goalId)
   assert(physicsApplicabilityReport.findings.every(f => f.goalId !== goalId || f.code !== 'APV-201'))
 }
+const closingApplicability = physicsApplicabilityReport.goals.find(row => row.goalId === motionClosingId)!
+assert.deepEqual(closingApplicability.compiledApplicability, rawGoalById.get(motionClosingId)?.applicability)
+assert(physicsApplicabilityReport.findings.every(f => f.goalId !== motionClosingId || f.code !== 'APV-201'))
 // An experiment added directly below the subject root must not inherit broad
 // parent mappings as if every Land explicitly required its personal execution.
 const transistorExecutionId = '77ab31a9-8961-511c-8637-06e98023d869'
@@ -4909,7 +4987,7 @@ assert.equal(w1GoalIndex.scoredPhysicsPayloads.length, w1VectorCatalog.physicsPe
 const w1ScoredSuccessors = readJson<{ successors: W1ScoredSuccessor[] }>(W1_SCORED_SUCCESSORS_PATH).successors
 const w1ScoredPayloads = assertW1ScoredPayloads(repoRoot, w1GoalIndex.scoredPhysicsPayloads, rawLandscape.goals, w1ScoredSuccessors)
 // These additions have their own review above. None inherits a frozen W1 claim.
-for (const { goalId } of reviewedMotionTasks) {
+for (const { goalId } of [...reviewedMotionTasks, { goalId: motionClosingId }]) {
   assert(w1PhysicsRows.unbound.includes(goalId) && w1LedgerRows.unbound.includes(goalId), goalId)
   assert(!w1GoalIndex.scoredPhysicsPayloads.some(([id]) => id === goalId), goalId)
   assert(!w1ScoredSuccessors.some(entry => entry.goalId === goalId), goalId)
@@ -5301,9 +5379,51 @@ function currentReferences(path: string, topic: string): H2Ref[] {
 const motionBindings = readJson<{ viewBindings: EvidenceFile[] }>(
   readJson<{ k4CurrentOffer: string }>('scripts/config/physics-arrow-current-receipts.json').k4CurrentOffer).viewBindings
 assert.deepEqual(motionBindings.map(row => row.path).sort(compareCodePoints), allPhysicsViewPaths)
+const beforeClosingPath = 'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-acceleration-v1/k4-current-offer.successor.actual.json'
+assert.equal(w1Digest(readFileSync(resolve(repoRoot, beforeClosingPath))),
+  '4b4d0b398742b81ac204a0ad79b0288b31560397ce69aaa47997eaec09aa7079')
+const beforeClosing = new Map(readJson<{ viewBindings: EvidenceFile[] }>(beforeClosingPath).viewBindings
+  .map(row => [row.path, row.sha256]))
+assert.equal(beforeClosing.size, allPhysicsViewPaths.length)
+let closingOffers = 0
+let parentClosings = 0
 for (const row of motionBindings) {
-  assert.equal(sha256(readFileSync(resolve(repoRoot, row.path), 'utf8')), row.sha256, row.path)
+  const raw = readFileSync(resolve(repoRoot, row.path), 'utf8')
+  assert.equal(sha256(raw), row.sha256, row.path)
+  const authored = JSON.parse(raw) as { rootNodes: CompositionViewNode[] }
+  const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(
+    authored.rootNodes, physicsAndMathGoalById)
+  const offered = motionSkillIds.every(id => targetGoalIds.has(id))
+  assert.equal(individualMotionTaskIds.every(id => targetGoalIds.has(id)), offered, row.path)
+  assert.equal(targetGoalIds.has(motionClosingId), offered, row.path)
+  assert(!prerequisiteOnlyGoalIds.has(motionClosingId), row.path)
+  if (offered) {
+    // Removing only the new entry must reproduce the exact earlier course.
+    closingOffers++
+    const undoClosing = (nodes: CompositionViewNode[], parent?: string) => {
+      nodes.forEach((node, i) => {
+        if (node.kind === 'structure') undoClosing(node.children, node.id)
+        if (node.kind !== 'goalEntry' || node.goalId !== motionClosingId) return
+        assert.deepEqual(node, { kind: 'goalEntry', goalId: motionClosingId }, row.path)
+        const single = { kind: 'goalEntry', goalId: individualMotionTaskIds[3] }
+        const previous = nodes[i - 1]
+        if (parent === 'physics-motion-and-acceleration') {
+          parentClosings++
+          assert(previous.kind === 'structure' && previous.id === 'physics-motion-speed', row.path)
+          assert.deepEqual(previous.children.at(-1), single, row.path)
+        } else {
+          assert.equal(parent, 'physics-e-phase', row.path)
+          assert.deepEqual(previous, single, row.path)
+        }
+        nodes.splice(i, 1)
+      })
+    }
+    undoClosing(authored.rootNodes)
+  }
+  assert.equal(offered ? sha256(JSON.stringify(authored, null, 2) + '\n') : row.sha256, beforeClosing.get(row.path), row.path)
 }
+assert.equal(closingOffers, 32)
+assert.equal(parentClosings, 24)
 const beforeMotion = JSON.parse(execFileSync('python3', ['-B', '-c', `
 from generate_hessen_physics_stage_views import DIRECTORY, ROOT
 from test_generate_laender_physics_stage_views import acceleration_prior_bytes, upper_cart_prior_bytes, st_prior_bytes, early_prior_bytes, motion_prior_bytes
@@ -6289,7 +6409,7 @@ const [steadyTask, areaTask, tangentTask] = motionReview.additions.map(row => ro
 const measurementTask = motionReview.rows[0].goalId
 const mechanicsDeck = '9f2f5ab8-0ae4-5792-b831-82a05af5895c'
 const motionOpening = 'd848a3f7-b4a8-51f4-8488-709ed645a82e'
-const motionTargets = [motionOpening, measurementTask, steadyTask, areaTask, tangentTask, mechanicsDeck]
+const motionTargets = [motionOpening, measurementTask, steadyTask, areaTask, tangentTask, mechanicsDeck, motionClosingId]
 const lowerAuthorities = allPhysicsViewPaths.filter(path => /\/de-[a-z]{2}-seki(?:-g[89])?\.view\.json$/u.test(path))
 assert.equal(lowerAuthorities.length, 17)
 function motionTargetsIn(path: string) {
@@ -6368,7 +6488,9 @@ function withMotion(rule: BellMvRouteRule): BellMvRouteRule {
   const projected = ACCELERATION_OCCURRENCES_PER_LAND
   return { ...rule, metrics: { ...metrics,
     [excluded]: metrics[excluded] + 3 * outsideBY * lowerAccelerationTargets.length
-      + 2 * (lowerAuthorities.length - lowerHandover.length - 1),
+      + 2 * (lowerAuthorities.length - lowerHandover.length - 1)
+      // The combined closing appears in both full courses, never in the lower stage.
+      + 2 * lowerAuthorities.length,
     [selected]: metrics[selected] + 3 * outsideBY,
     [imported]: metrics[imported] + lowerHandover.length + 1,
     [preparations]: metrics[preparations] - 16,
@@ -6533,7 +6655,8 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
 
   // Both S1.06 extensions and the S1.07 handover remain complete in every historical Bell/MV counterexample.
   assert(upperProfile.terminalAutonomyGoalIds?.includes(handover.goalId))
-  const addedTerminals = motionExtensions.length + 1
+  assert(upperProfile.terminalAutonomyGoalIds?.includes(motionClosingId))
+  const addedTerminals = motionExtensions.length + 2
   function withExtensions(rule: BellMvRouteRule): BellMvRouteRule {
     const { terminalAutonomyGoals, releasedCoverageCompleteExamData } = rule.metrics
     return { ...rule, metrics: { ...rule.metrics,

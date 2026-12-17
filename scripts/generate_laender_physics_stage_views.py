@@ -2360,7 +2360,10 @@ def main():
                                                  graph.author_motion_assessments(previous))
             generated = graph.author_motion_tasks(generated)
         else:
-            generated = reviewed_spectrum_layout(graph.author_motion_tasks(generated), previous)
+            # Compare the signed spectrum layout before adding the joint S1.06 task.
+            base = graph.author_acceleration(graph.author_cart_tasks(generated))
+            generated = graph.author_motion_closing(
+                reviewed_spectrum_layout(base, graph.without_motion_closing(previous)))
         report[index]["changed"] = previous != generated
         outputs[index] = path, generated
         if args.write:
