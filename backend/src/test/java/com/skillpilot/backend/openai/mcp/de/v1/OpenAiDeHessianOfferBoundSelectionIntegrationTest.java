@@ -131,7 +131,8 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
                 .as("active successor: %s", successor.path("activeGoal")).isEqualTo(successorId);
         assertThat(successor.at("/activeGoal/title").asText()).isEqualTo("Read and write vector components");
         assertThat(activeGoalId()).isEqualTo(successorId);
-        assertThat(successor.path("goalVisualization").isObject()).isFalse();
+        // Unlike an orientation goal, this goal has its own image.
+        assertThat(successor.path("goalVisualization").isObject()).isTrue();
         assertThat(optionIds(successor)).isEmpty();
     }
 
