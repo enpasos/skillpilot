@@ -464,6 +464,7 @@ assert.deepEqual(validateExternalCompositionGoalReferences(physicsViewReferences
     ...physics.goals.map(goal => [goal.id, goal] as const),
   ])).issues, [], 'finished package payloads retain every declared foreign acquisition contract')
 // The first child opens each regular section. In Saarland the cart follows in upper secondary.
+const motionClosingId = 'eb19a416-1df6-5016-b7ef-1f0b99d42c46'
 const earlyMotionViews = partialOrderViews.filter(({ path }) => /\/de-(sl|sn|st)-(seki|gk|lk)\.view\.json$/u.test(path))
 assert.equal(earlyMotionViews.length, 9, 'all early measurement views use the 1.2 export route')
 for (const { path, data } of earlyMotionViews) {
@@ -472,13 +473,14 @@ for (const { path, data } of earlyMotionViews) {
   assert.deepEqual(packaged.data.rootNodes, data.rootNodes, `${path}: retain every placement and its order`)
   const nodes = viewNodes(packaged.data.rootNodes)
   const full = !path.endsWith('-seki.view.json')
+  assert.equal(nodes.filter(node => node.kind === 'goalEntry' && node.goalId === motionClosingId).length, Number(full), path)
   const groups = nodes.filter(node => node.kind === 'structure' && node.id === 'physics-motion-and-acceleration')
   assert.equal(groups.length, Number(full), path)
   const sections = nodes.flatMap(node => {
     if (node.kind !== 'structure' || !node.id.startsWith('physics-motion-')) return []
     if (node.id === 'physics-motion-and-acceleration') {
-      assert.deepEqual(node.children.map(child => child.kind === 'structure' && child.id),
-        ['physics-motion-cart', 'physics-motion-speed'], path)
+      assert.deepEqual(node.children.map(child => child.kind === 'structure' ? child.id : child),
+        ['physics-motion-cart', 'physics-motion-speed', { kind: 'goalEntry', goalId: motionClosingId }], path)
       assert.deepEqual(node.childOrder, { after: [{ unit: 'physics-motion-speed', after: 'physics-motion-cart' }] }, path)
       return []
     }

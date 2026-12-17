@@ -1,4 +1,4 @@
-**Version:** 1.0.29 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
+**Version:** 1.0.30 · **Project:** SkillPilot · *Some illustrations are AI-generated.*
 
 ---
 

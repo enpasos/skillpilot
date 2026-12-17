@@ -1,5 +1,33 @@
 # AGENTS.md – Skill Graph Memory & Design Guide
 
+## Product decision of 17 December 2026 · M8 for the map, M9 for the learning
+
+M0 to M7 check the parts of a subject. M8 and M9 check the whole. The
+criteria stand in the
+[quality concept](docs/concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8).
+
+- **M8, the map stands.** It is awarded to one course, for example
+  Mathematics, Sek II, Leistungskurs. M7 holds for its goals. The course is
+  cut completely into blocks of at most eight goals with their own closing
+  tasks, its order works, its map is readable on laptop and phone, and a
+  reviewer who took no part in the cut has read it as a whole.
+- **M9, the learning holds.** It is awarded to the single block first: the
+  path can be walked, the closing task proves the ability, its level is
+  compared with real Abitur tasks, the path has been walked through in chat
+  and the review is independent. A course has M9 when all its blocks have it
+  and the whole path has been walked, in Sek II with complete Abitur tasks.
+- **Public map.** A course appears under "Lernkarte erkunden" once it has
+  M8. M9 unlocks and disables nothing. Trials with real learners remain a
+  separate sign outside the ladder.
+- **Länder.** A Land selects from the canonical course. Reviews of unchanged
+  blocks remain valid. Its completeness and order are checked.
+
+Decided and not built. Until display and award follow, the M8 criteria of
+12 December stay in force for the existing award of Linear Algebra. Its new
+rules start together with its new cut in the app. Read an earlier decision
+that names M8 as the target for reviewed units as M9. Confirmed sprint goals
+and the dashboard keep their measure until the Product Owner changes it.
+
 ## Product decision of 17 December 2026 · Folders above blocks, in every course
 
 A block teaches one idea and ends with its own closing task. A folder
@@ -2025,7 +2053,9 @@ Mathematics and Physics first, working together, Hesse first.
   M0 to M7 is not developed further. Not built yet. *(Superseded on
   12 December 2026 by milestone `M8 · Didaktisch geprüfte Lerneinheiten` in
   [curriculum-quality-and-human-trial.md](docs/concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8),
-  which integrates these unit-quality checks into the maturity ladder.)*
+  which integrates these unit-quality checks into the maturity ladder.
+  Since 17 December 2026 M8 covers the cut and the map, and M9 these
+  unit-quality checks.)*
 - **Less to maintain.** Scripts no CI reaches (139 of 304 npm scripts on
   27 November), old evidence in the working tree (33 GB in 192,252 files
   under `quality/`), pinned counts, the size of this file (3,783 lines) and
@@ -3765,6 +3795,9 @@ stages, without a stored course).
 
 **Guided unit entry, Product Owner decision of 22 November 2026.** Each
 pedagogical unit with assessments of its own has one atomic orientation goal.
+For new and revised cuts since 17 December 2026 only a course and a folder
+with its own larger question have one (decided, not built, see the folder rule
+at the top).
 On entering the unit, show its place, an illustrated situation, a short topic
 overview and its learning promise. Browsing changes no learner result. Guided
 study starts with this goal. Content, exercises and flashcard practice follow
@@ -6285,11 +6318,12 @@ Reference:
 ### 7.5 Champion trial start and completion
 
 On **12 December 2026** the Product Owner requested a further curriculum quality
-milestone for whole learning units, including school curricula. The planned
-[M8 criteria](docs/concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8)
-build on current M7 for canonical Gymnasium subjects. Linear Algebra pilots the
-unit criteria for a university course. A future award requires a central gate
-covering the complete unit inventory and its actual offerings. Champion trial
+milestone for whole learning units, including school curricula. On
+**17 December 2026** he divided it into two:
+[M8 for the map of a course and M9 for the learning in its blocks](docs/concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8).
+Both build on current M7 for the goals of the course. Linear Algebra pilots
+the criteria for a university course. A future award requires a central gate
+covering all blocks of the course. Champion trial
 status continues to follow the independent rules below.
 
 Human trial status is independent of machine-only maturity M0–M7. Per the

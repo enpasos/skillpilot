@@ -605,11 +605,24 @@ public class LearnerService {
     /** An individual assessment offer is optional in a broader assignment and required when explicitly selected. */
     private Set<String> voluntaryAssessments(String profileId, GoalProjection projection,
             Map<String, LearningGoal> graph, Set<String> targets) {
+        return voluntaryAssessments(profileId, projection, graph, targets, targets);
+    }
+
+    private Set<String> voluntaryAssessments(String profileId, GoalProjection projection,
+            Map<String, LearningGoal> graph, Set<String> targets, Collection<String> captured) {
         var optional = new HashSet<>(voluntarySectionAssessments(profileId, projection, graph, targets));
-        if (unitLearningMaterialService == null || !unitLearningMaterialService.hasIndividualOfferIn(targets)) return optional;
-        var bindings = unitLearningMaterialService.assessmentBindings(projection.compositionViewIds());
-        var partIds = bindings.stream().flatMap(binding -> binding.contract().parts().stream())
-                .map(UnitAssessmentContract.Part::goalId).collect(Collectors.toSet());
+        if (unitLearningMaterialService == null) return optional;
+        boolean localOffers = unitLearningMaterialService.hasIndividualOfferIn(targets);
+        var closings = targets.stream().map(graph::get).filter(BlockAssessment::declared).toList();
+        if (!localOffers && closings.isEmpty()) return optional;
+        var partIds = assessmentParts(projection);
+        for (var closing : closings) {
+            blockAssessment(closing, projection, graph, partIds).ifPresent(block -> {
+                if (block.individuals().stream().noneMatch(id -> profileId.equals(AUTOMATIC_COMPLETION_PREFIX + id)))
+                    optional.addAll(block.voluntary(targets, captured));
+            });
+        }
+        if (!localOffers) return optional;
         for (var binding : unitLearningMaterialService.orientationBindings(projection.compositionViewIds())) {
             if (usesMigratedAssessmentPlacements(binding.viewId(), projection)) continue;
             var material = unitLearningMaterialService.find(binding.landscapeId(), binding.viewId(), binding.compositionNodeId()).orElseThrow();
@@ -629,6 +642,18 @@ public class LearnerService {
             }
         }
         return optional;
+    }
+
+    private Set<String> assessmentParts(GoalProjection projection) {
+        return unitLearningMaterialService.assessmentBindings(projection.compositionViewIds()).stream()
+                .flatMap(binding -> binding.contract().parts().stream())
+                .map(UnitAssessmentContract.Part::goalId).collect(Collectors.toSet());
+    }
+
+    private Optional<BlockAssessment> blockAssessment(LearningGoal closing, GoalProjection projection,
+            Map<String, LearningGoal> graph, Set<String> partIds) {
+        return BlockAssessment.read(closing, graph, projection.regularTargetGoalIds(), projection.prerequisiteOnlyGoalIds(),
+                partIds, landscapeService::getLandscapeIdForGoal, this::releasedSectionAssessment);
     }
 
     private Set<String> voluntarySectionAssessments(String profileId, GoalProjection projection,
@@ -662,15 +687,16 @@ public class LearnerService {
     /** A section-wide plan includes its required assessments. An explicit additional goal stays required. */
     Set<String> implicitVoluntaryAssessments(Learner learner, List<String> roots, Collection<String> captured) {
         if (learner == null || captured.isEmpty() || unitLearningMaterialService == null || roots.stream().anyMatch(Objects::isNull)) return Set.of();
-        if (!unitLearningMaterialService.hasIndividualOfferIn(captured)
-                && (!unitPlanningCreditsEnabled() || roots.stream().noneMatch(root -> hasCapturedVoluntaryAssessment(root, captured)))) return Set.of();
         var projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        if (!unitLearningMaterialService.hasIndividualOfferIn(captured)
+                && captured.stream().map(projection.visibleGoals()::get).noneMatch(BlockAssessment::declared)
+                && (!unitPlanningCreditsEnabled() || roots.stream().noneMatch(root -> hasCapturedVoluntaryAssessment(root, captured)))) return Set.of();
         var graph = completionGraph(learner, projection);
         Set<String> optional = new HashSet<>();
         Set<String> requiredByAnotherRoot = new HashSet<>();
         for (String root : roots) {
             var targets = projectedAtomicTargetIds(List.of(root), projection);
-            var choices = voluntaryAssessments(AUTOMATIC_COMPLETION_PREFIX + root, projection, graph, targets);
+            var choices = voluntaryAssessments(AUTOMATIC_COMPLETION_PREFIX + root, projection, graph, targets, captured);
             optional.addAll(choices);
             targets.stream().filter(id -> !choices.contains(id)).forEach(requiredByAnotherRoot::add);
         }
@@ -4620,10 +4646,10 @@ public class LearnerService {
      */
     private List<String> collapseContainedFocusIds(List<String> goalIds, Map<String, LearningGoal> goals,
             GoalProjection projection) {
-        var trees = projection == null ? CatalogUnitsByRule.Trees.EMPTY : projection.catalogTrees();
-        if (trees.isEmpty() || goalIds == null || goalIds.isEmpty() || goals == null || goals.isEmpty()) {
+        if (projection == null || goalIds == null || goalIds.isEmpty() || goals == null || goals.isEmpty()) {
             return collapseContainedGoalIds(goalIds, goals);
         }
+        var trees = projection.catalogTrees();
         LinkedHashSet<String> orderedGoalIds = new LinkedHashSet<>(goalIds);
         Set<String> redundantGoalIds = new HashSet<>();
         for (String goalId : orderedGoalIds) {
@@ -4633,6 +4659,25 @@ public class LearnerService {
                 Set<String> descendants = new HashSet<>();
                 collectDescendants(goalId, goals, descendants);
                 redundantGoalIds.addAll(descendants);
+            }
+        }
+        // An explicitly ordered exam is additional work if the broader focus would otherwise waive it.
+        if (unitLearningMaterialService != null && orderedGoalIds.size() > 1 && orderedGoalIds.stream()
+                .filter(redundantGoalIds::contains).map(projection.visibleGoals()::get)
+                .anyMatch(CompletionProfileCompiler::isAssessment)) {
+            var graph = projection.canonicalPrerequisiteGoals();
+            var parts = assessmentParts(projection);
+            for (String root : orderedGoalIds) {
+                if (redundantGoalIds.contains(root) || isAtomicGoal(goals.get(root))) continue;
+                var unit = projection.declaredUnits().focus(root);
+                // A subject root in a course view retains its catalog ID. Use the targets of the current course.
+                var atoms = unit == null ? projectedAtomicTargetIds(List.of(root), projection) : unit.atoms();
+                for (String id : atoms) {
+                    var closing = graph.get(id);
+                    if (!BlockAssessment.declared(closing) || !BlockAssessment.referencesAny(closing, orderedGoalIds)) continue;
+                    blockAssessment(closing, projection, graph, parts).ifPresent(block ->
+                            redundantGoalIds.removeAll(block.voluntary(atoms, atoms)));
+                }
             }
         }
         return orderedGoalIds.stream().filter(goalId -> !redundantGoalIds.contains(goalId)).toList();
@@ -9370,6 +9415,39 @@ public class LearnerService {
         }
     }
 
+    /** Narrow only the recommendation read. The course evaluation and all stored results remain unchanged. */
+    private Set<String> focusWaivers(Learner learner, GoalProjection projection, List<String> focus, Set<String> waived) {
+        if (projection == null || unitLearningMaterialService == null || completionApplicationService == null
+                || !completionApplicationService.catalog().automatic() || !completionApplicationService.catalog().enabled()) return waived;
+        var closings = projection.visibleGoals().values().stream().filter(BlockAssessment::declared).toList();
+        if (closings.isEmpty()) return waived;
+        var partIds = assessmentParts(projection);
+        var graph = completionGraph(learner, projection);
+        var blocks = closings.stream().map(goal -> blockAssessment(graph.get(goal.getId()), projection, graph, partIds))
+                .flatMap(Optional::stream).toList();
+        if (blocks.isEmpty()) return waived;
+        var roots = focus.stream().map(root -> projectedAtomicTargetIds(List.of(root), projection)).toList();
+        Set<String> planned = new HashSet<>();
+        if (learner.getActiveGoalId() != null) planned.add(learner.getActiveGoalId());
+        for (var plan : currentFollowedLearningPlans(learner)) {
+            if (!Objects.equals(plan.getCurriculumId(), learner.getSelectedCurriculum())) continue;
+            try {
+                var captured = readPortableLearningPlanBlocks(plan);
+                if (!isLearningPlanCompatible(learner.getSkillpilotId(), plan.getCurriculumId(),
+                        plan.getLandscapeId(), captured)) continue;
+                LearnerLearningPlanService.effectivePlanBlocks(this, learner, plan.getLandscapeId(), captured).stream()
+                        .filter(block -> block.isActive() && block.isAtomicLearning())
+                        .map(LearnerLearningPlanApi.Block::atomicGoalIds).filter(Objects::nonNull).forEach(planned::addAll);
+            } catch (ResponseStatusException exception) {
+                if (exception.getStatusCode().is5xxServerError()) throw exception;
+            } catch (IllegalStateException | IllegalArgumentException invalidCapture) {
+                // As in followedPlanScope, unreadable plans add no obligations.
+            }
+        }
+        return BlockAssessment.focusWaivers(blocks, waived, roots, planned,
+                () -> frontierPrerequisiteCompiler.normalizePrerequisites(graph));
+    }
+
     /** Lift derived completion to navigation clusters without changing mastery. */
     private Set<String> completedFrontierWork(Map<String, LearningGoal> goals,
             Map<String, Double> effectiveMastery, Set<String> waived) {
@@ -9419,12 +9497,9 @@ public class LearnerService {
         Map<String, Double> effectiveMastery = computeEffectiveMastery(allGoals, masteryMap);
         FrontierCompletion frontierCompletion = automaticFrontierCompletion(learner, projection, masteryMap);
         if (frontierCompletion == null) return List.of();
-        Set<String> waived = frontierCompletion.waived();
+        List<String> projectedFocusIds = resolveRuntimeProjectedFocusIds(learner, projection);
+        Set<String> waived = focusWaivers(learner, projection, projectedFocusIds, frontierCompletion.waived());
         Set<String> completedWork = completedFrontierWork(allGoals, effectiveMastery, waived);
-
-        List<String> projectedFocusIds = resolveRuntimeProjectedFocusIds(
-                learner,
-                projection);
         List<String> plannedIds = resolveProjectedTargetScopeIds(projectedFocusIds, projection);
         Set<String> scope = Collections.emptySet();
         List<FrontierGoal> requiredOrientationGoals = List.of();
@@ -9595,14 +9670,14 @@ public class LearnerService {
         Map<String, Double> effectiveMastery = facts.effectiveMastery();
         Set<String> automaticWaivers = facts.automaticWaivers();
         if (requiredRecommendations && automaticWaivers == null) return List.of();
-        Set<String> waived = automaticWaivers == null ? Set.of() : automaticWaivers;
-        Set<String> completedWork = requiredRecommendations
-                ? completedFrontierWork(allFilteredGoals, effectiveMastery, waived) : Set.of();
-
         // The focus is the union of selected roots and their contains descendants.
         List<String> projectedFocusIds = prospectiveFocusGoalIds == null
                 ? resolveRuntimeProjectedFocusIds(learner, projection)
                 : resolveProjectedTargetFocusIds(prospectiveFocusGoalIds, projection);
+        Set<String> waived = requiredRecommendations ? focusWaivers(learner, projection, projectedFocusIds, automaticWaivers)
+                : automaticWaivers == null ? Set.of() : automaticWaivers;
+        Set<String> completedWork = requiredRecommendations
+                ? completedFrontierWork(allFilteredGoals, effectiveMastery, waived) : Set.of();
         List<String> plannedIds = resolveProjectedTargetScopeIds(
                 projectedFocusIds,
                 projection);
@@ -11836,7 +11911,10 @@ public class LearnerService {
         } else {
             ordinary = automaticFrontierCompletion(learner, goalProjection, mastery);
         }
-        Set<String> ordinaryWaivers = ordinary == null ? null : ordinary.waived();
+        Set<String> ordinaryWaivers = ordinary == null ? null : ordinary == FrontierCompletion.NONE ? ordinary.waived()
+                : focusWaivers(learner, goalProjection, plannedIds, ordinary.waived());
+        if (ordinary != null && ordinaryWaivers != ordinary.waived())
+            ordinary = new FrontierCompletion(ordinaryWaivers, ordinary.ownDemand(), ordinary.pendingCardOrigins());
         Set<String> focusTargetAtoms = goalProjection == null ? Set.of()
                 : projectedAtomicTargetIds(plannedIds, goalProjection);
         if (!scope.isEmpty() && goalProjection != null) {

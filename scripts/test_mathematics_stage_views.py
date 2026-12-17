@@ -951,7 +951,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         # The earlier spectrum chain and the former acceleration model reached
         # function evaluation. Keep every observed context, including both retired pairs.
         report = read(ROOT / 'curricula/DE/Gymnasium/quality/learning-units/'
-                      'math-physics-learning-flow-20261216-acceleration-v1/math-foreign-demand-retirements.actual.json')
+                      'math-physics-learning-flow-20261216-camera-v1/math-foreign-demand-retirements.actual.json')
         self.assertEqual(report['policySha256'], hashlib.sha256(successor_path.read_bytes()).hexdigest())
         for key in ('predecessorSha256', 'planarPlacementPolicySha256'):
             self.assertEqual(report[key], policy[key])

@@ -1,11 +1,10 @@
 # Goal Marks: Kind and State
 
-**Status: Product Owner decisions of 1 December 2026, implemented.** Every
-learner-facing goal, unit and section in the Cockpit has one mark. The same
+Every learner-facing goal, unit and section in the Cockpit has one mark. The same
 mark appears in the goal tree, on the learning map with its rails and search
 results, on the goal card and in the tree's header counter. The learning focus
 region is shown by intensity alone, on every one of these surfaces alike
-(section 5). This page states the scheme, the decisions behind it and where it
+(section 5). This page states the scheme, the rules behind it and where it
 lives in the code.
 
 ## 1. Two channels
@@ -24,8 +23,7 @@ A mark carries two pieces of information on two separate channels.
 
   Every grouping node has the same glyph. After the conversion to units every
   goal lies in a unit, and the few grouping nodes above the top units (a stage
-  or a phase, for example) use the same glyph as the units (Product Owner,
-  1 December 2026).
+  or a phase, for example) use the same glyph as the units.
 
 - **Colour and a small badge at the lower right say the state.** The badge's
   shape carries the state also without colour, for colour-blind readers and in
@@ -58,10 +56,7 @@ The matrix is rendered from the component itself, light and dark.
 
 ![Goal marks: kind by state, on a light and a dark background](assets/goal-marks-matrix.png)
 
-## 4. Decisions
-
-The Product Owner approved the scheme on 1 December 2026 together with these
-decisions:
+## 4. Rules behind the scheme
 
 1. **Active wins.** When a goal is active and already has evidence, the paper
    plane is shown; the accessible name carries both ("Fachziel, aktiv, direkt
@@ -100,9 +95,8 @@ In addition:
 ## 5. The learning focus region
 
 The learner sets a learning focus: a goal, a unit or a section. The focus
-region is everything under it; the rest lies outside. The Product Owner
-decided on 1 December 2026 to show the region by intensity, never by another
-hue, with a very clear difference, and uniformly in the tree, on the map's
+region is everything under it; the rest lies outside. The region is
+shown by intensity, never by another hue, with a very clear difference, and uniformly in the tree, on the map's
 boxes, on the rails, in the map's search results and on the goal card
 ("Variante C").
 

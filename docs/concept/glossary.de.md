@@ -17,7 +17,7 @@
 - **Jeder Eintrag erklärt einen Begriff in Kürze.** Für Einzelheiten und verbindliche Regeln gilt das jeweils verlinkte Fachdokument.
 - **EN** nennt jeweils das englische Äquivalent aus Code, englischer Dokumentation und Spezifikation. Feldnamen wie `contains`, `requires` oder `applicability` sind technische Bezeichner und bleiben in beiden Sprachen englisch.
 - **Die Kapitel folgen dem Weg vom Lehrplan zum Lernen.** Sie führen von den Quellen über den Skill-Graphen und die persönliche Auswahl bis zum Lerngespräch und zur Qualitätssicherung.
-- **Vorschläge sind gekennzeichnet.** Der [Vorschlag zum Einheitenabschluss vom 19. November 2026](skill-graph/unit-assessment-discussion-2026-11-19.de.md) ist als allgemeine Regel offen. Für den ausdrücklich gewählten Einheitenauftrag E.1 in hessischer Physik gilt eine eigene Entscheidung.
+- **Vorschläge sind gekennzeichnet.** Der [Vorschlag zum Einheitenabschluss](skill-graph/unit-assessment-discussion-2026-11-19.de.md) ist als allgemeine Regel offen. Für den ausdrücklich gewählten Einheitenauftrag E.1 in hessischer Physik gilt eine eigene Entscheidung.
 
 Zwei Grundgedanken helfen beim Lesen.
 
@@ -53,7 +53,7 @@ Eine abgegrenzte, veröffentlichte Instanz eines Skill-Graphen: eine nach Fach u
 
 *EN: Canonical landscape* — siehe [Canonical Gymnasium Rollout Policy](skill-graph/canonical-gymnasium-rollout.de.md)
 
-Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
+Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Er soll die Inhalte aller Länder vereinen, und jedes Land wählt daraus aus. Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
 
 ### Wurzelcurriculum und Curriculum-Manifest
 
@@ -181,7 +181,7 @@ Zur Prüfung gehören eindeutige und auflösbare Ziel-IDs sowie die Zyklenfreihe
 
 *EN: Motivation anchor* — siehe [Context & Views](skill-graph/context-and-views.de.md)
 
-Ein Orientierungsziel eröffnet ein Fach, einen Kurs oder eine Einheit. Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
+Ein Orientierungsziel eröffnet einen Kurs oder einen Ordner mit eigener, größerer Frage. Viele Kurse haben heute noch einen Einstieg je Einheit. Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
 
 ### Terminales Autonomieziel
 
@@ -201,11 +201,23 @@ Die Eigenschaft, dass jedes routenrelevante atomare Lernziel auf mindestens eine
 
 Eine Planeinheit ordnet den Stoff im gemeinsamen Plan eines Landes und Dauermodells. Beispiele sind ein Jahrgang oder ein Halbjahr wie Q1. Planeinheiten können mehrere Fächer umfassen. Ihre Reihenfolge folgt E1–E4. Die Einordnung allein begründet keine Anerkennung.
 
+### Baustein
+
+*EN: Building block* — siehe [Vom Lernziel zum Kurs](skill-graph/learning-units.de.md#sec-building-blocks)
+
+Ein Baustein vermittelt eine Idee und beantwortet eine Frage. Er umfasst höchstens acht Lernziele und endet mit einer eigenen Abschlussaufgabe, die genau diese Ziele prüft. Ein Baustein braucht einen anderen, wenn seine Abschlussaufgabe ohne dessen Lernziele nicht lösbar ist. Bausteine enthalten keine weiteren Bausteine.
+
+### Ordner
+
+*EN: Folder* — siehe [Vom Lernziel zum Kurs](skill-graph/learning-units.de.md#sec-folders)
+
+Ein Ordner fasst Bausteine zusammen, die gemeinsam eine größere Frage beantworten. Er beginnt mit einem Einstieg und endet mit einem verbindenden Baustein. Ein gemeinsames Thema allein ergibt keinen Ordner, sondern ein Merkmal der Bausteine.
+
 ### Fachliche Einheit
 
 *EN: Subject unit* — siehe [Lerneinheiten](skill-graph/learning-units.de.md)
 
-Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
+Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Einheit ist der gemeinsame Oberbegriff für Baustein, Ordner und Kurs. Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
 
 ### Lernversprechen
 
@@ -508,13 +520,13 @@ Für jedes atomare Ziel speichert SkillPilot unter seiner stabilen ID, ob die Pe
 
 Zur **effektiven Beherrschung** $M_{\mathrm{eff}} = M \cup I$ zählen nach dem geltenden Vertrag ausdrückliche Ergebnisse $M$ und gültige, abgeleitete Anerkennungen $I$. Prüfungen und Kartenstapel brauchen eigene Nachweise. Die revisionsgebundene Anerkennung ist technisch erst teilweise umgesetzt. Entfällt in einem Auftrag der Bedarf an einer Vorbereitung, lässt sich daraus keine globale Beherrschung ableiten.
 
-### Einheitennachweis (Vorschlag vom 19. November 2026)
+### Einheitennachweis (Vorschlag für die Fachrunde)
 
 *EN: Unit qualification (proposal)* — siehe [Einheitenabschluss](skill-graph/learning-units.de.md#sec-proposal-unit-completion)
 
 Der Vorschlag sieht vor, eine benannte Einheit auf dem ausgewiesenen Niveau durch repräsentative Leistungen nachzuweisen. Das Urteil lässt offen, welche Einzelziele separat nachgewiesen wurden. Für den ausdrücklich gewählten Auftrag E.1 in hessischer Physik gilt bereits eine begrenzte Entscheidung. Mit den vier zur jeweiligen Fassung passenden Prüfungserfolgen A bis D endet die Pflichtarbeit dieses Auftrags. Gesonderte Aufträge behalten ihre eigenen Pflichten.
 
-### Planungsfreigabe (Vorschlag vom 19. November 2026)
+### Planungsfreigabe (Vorschlag für die Fachrunde)
 
 *EN: Planning release (proposal)* — siehe [Planungsfreigabe](skill-graph/assessment-gated-completion.de.md#sec-proposal-planning-release)
 
@@ -646,7 +658,7 @@ Eine *Graph-Validation-Rollout*-Regel mit stabiler ID im CI-Validator, z. B. `GV
 
 *EN: Maturity level* — siehe [Curriculum-Qualität](../qa-ci/curriculum-quality-maturity-and-routes.md) und [Qualitäts- und Erprobungskonzept](curriculum-quality-and-human-trial.md)
 
-Der Reifegrad gilt für einen benannten Umfang und Inhaltsstand. Die Skala reicht für einen einzelnen QA-Scope von `M0` bis `M4`, für ein Curriculum von `M0` bis `M7`. Mit `M5` sind die Kernprüfungen der Qualitätssicherung erfüllt. `M6` ergänzt die Prüfung der Lernkarten. `M7` verlangt zusätzlich die vertiefte maschinelle Prüfung der Beschreibungen, Verständnisprofile, Atomarität, Kartenentscheidungen und Visualisierungen sowie die vorgesehenen Fachprüfungen.
+Der Reifegrad gilt für einen benannten Umfang und Inhaltsstand. Die Skala reicht für einen einzelnen QA-Scope von `M0` bis `M4`, für ein Curriculum von `M0` bis `M7`. Für einen ganzen Kurs kommen M8 „Die Karte steht“ und M9 „Das Lernen trägt“ dazu, M9 zuerst für den einzelnen Baustein. Lineare Algebra trägt M8 nach einer früheren Fassung der Kriterien; die Vergabe nach der heutigen Fassung ist noch nicht gebaut. Mit `M5` sind die Kernprüfungen der Qualitätssicherung erfüllt. `M6` ergänzt die Prüfung der Lernkarten. `M7` verlangt zusätzlich die vertiefte maschinelle Prüfung der Beschreibungen, Verständnisprofile, Atomarität, Kartenentscheidungen und Visualisierungen sowie die vorgesehenen Fachprüfungen.
 
 `M7` beschreibt den Stand der maschinellen Qualitätssicherung. Die praktische Erprobung durch Curriculum Champions wird gesondert dokumentiert. Ob Lernende dadurch mehr oder besser lernen, ist eine weitere Frage und erfordert eigene Wirksamkeitsnachweise.
 
@@ -689,7 +701,7 @@ Ein durch ein Skript erzeugter Bericht, Status-Snapshot oder Dokumentations-Buil
 | Lerneinheit vs. Zielschwierigkeit | Erwerbs- und Abschlusseinheit vs. Anspruchsniveau eines einzelnen Ziels (`level`). |
 | Einheitsabschluss und Zielverfügbarkeit | Der Abschluss folgt aus den erfüllten Pflichten. Welche Ziele für die weitere Arbeit erreichbar sind, bestimmt die Frontier. |
 | Einheit und Einheit mit Prüfungen | E1–E4 betreffen Aufbau und Reihenfolge. Eine fachliche Anerkennung erfordert einen gültigen Prüfungsvertrag nach R1–R5 mit vollständigen aktuellen `coverageReviews`. |
-| Einheitennachweis vs. Einzelresultat | Im Vorschlag vom 19. November kann die repräsentative Leistung eine Einheit nachweisen, während nie einzeln geprüfte Details offenbleiben. Pflichtbelege und tatsächlich abgelegte Einzelprüfungen bleiben sichtbar. |
+| Einheitennachweis vs. Einzelresultat | Im Vorschlag für die Fachrunde kann die repräsentative Leistung eine Einheit nachweisen, während nie einzeln geprüfte Details offenbleiben. Pflichtbelege und tatsächlich abgelegte Einzelprüfungen bleiben sichtbar. |
 | Planungsfreigabe vs. Mastery | Die vorgeschlagene Freigabe betrifft fachlich geprüfte eigene Inhaltsatome der bestandenen Einheit für die weitere Planung. Sie schreibt weder Einzelmastery noch neue Periodenereignisse; die Produktentscheidung steht aus. |
 | Geführt in vs. steht in | Belegte amtliche Quellenzuordnung (`officialSource`) vs. didaktischer Lernplatz in der Planeinheit (inkl. begründeter Vorarbeit und abgeleitetem frühestem Bedarf in $L$). |
 | Lernzielbaum vs. Lernkarte | Vollständiger Baum inkl. gewöhnlicher Fachcluster vs. entlang `contains` kontrahierte Sicht nur aus Einheiten und atomaren Zielen mit aggregierten Kindpfeilen. |

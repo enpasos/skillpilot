@@ -405,6 +405,16 @@ def ramp_digest(read, report):
                          {f: hashlib.sha256(read(f) or b"").hexdigest() for f in files})
 
 
+SERVICE = "backend/src/main/java/com/skillpilot/backend/service/"
+BLOCK_ASSESSMENT = SERVICE + "BlockAssessment.java"
+
+
+def motion_services(read):
+    """Include the block completion rule from its first revision onward."""
+    learner = SERVICE + "LearnerService.java"
+    return (learner, BLOCK_ASSESSMENT) if read(BLOCK_ASSESSMENT) is not None else (learner,)
+
+
 def first_measurement_checks(read, document, routes):
     """Check both visits on one account. Test execution is a separate CI result."""
     registry = document("curricula/unit-learning-materials.json")
@@ -433,7 +443,7 @@ def first_measurement_checks(read, document, routes):
     continuation = f"{UNITS}/applications/upper_two_visits.md"
     root = "backend/src/"
     tests = root + "test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1"
-    files = (root + "main/java/com/skillpilot/backend/service/LearnerService.java",
+    files = (*motion_services(read),
              tests + "FirstMeasurementIntegrationTest.java", tests + "SectionWalkSupport.java",
              f"{UNITS}/math-physics-learning-flow-20261214-st-motion-v1/chat-seki.json",
              f"{UNITS}/applications/chat-measurement-sl.json",
@@ -474,7 +484,78 @@ NATIVE_CHECK = "app/scripts/testMathPhysicsNativeInventory.ts"
 MOTION_CHAT = "backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1"
 
 
-def acceleration_receipts(read, document):
+CAMERA = f"{UNITS}/math-physics-learning-flow-20261216-camera-v1"
+CAMERA_ID = "eb19a416-1df6-5016-b7ef-1f0b99d42c46"
+CAMERA_TASK = f"{GYM}/assessments/physik/motion-camera-20261216-v1/camera.md"
+CAMERA_CHAT = MOTION_CHAT + "MotionClosingIntegrationTest.java"
+CAMERA_TRACE = f"{UNITS}/applications/chat-motion-closing.json"
+CAMERA_PLANS = MOTION_CHAT.removesuffix("ClaudeV1") + "MathPhysicsPlanReplayIntegrationTest.java"
+
+
+def camera_receipts(document, goals, files, full_views):
+    """Reuse the reviewed task, the measured choices and the two automated Coach cases."""
+    goal = goals[CAMERA_ID]
+    exam = goal.get("examData", {})
+    score = exam.get("scoring", {})
+    steps = score.get("steps", [])
+    review = document(CAMERA + "/review.json")
+    closing = review.get("closing", {})
+    probe = closing.get("scoringProbe", {})
+    findings = review.get("findings", {})
+    skills = [key for _, key, _ in MOTION] + [INSTANT]
+    task = files((CAMERA_TASK, CAMERA + "/assessment.md"))
+    result = {}
+    if (exam.get("reviewStatus") == "released" and exam.get("sourceArtifactPath") == CAMERA_TASK
+            and exam.get("coveredGoalIds") == skills and goal.get("requires") == skills[-2:]
+            and closing.get("taskId") == CAMERA_ID and all(task.values())):
+        result["camera_task"] = review_digest(exam_digest(goal), CAMERA_ID, task)
+    if (probe.get("taskId") == CAMERA_ID
+            and findings.get("assessment", {}).get("outcome") == "passed"
+            and [step.get("points") for step in steps] == [10] * 6
+            and score.get("maxPoints") == probe.get("validAlternative") == 60
+            and score.get("passingPoints") == 51 and probe.get("minorSlip") == 59.5
+            and probe.get("omissions") == [{"performanceId": name, "pointsOtherwiseFull": 50} for name in (
+                "own-protocol", "signed-intervals", "uniform-model", "instantaneous-speed", "start-from-end", "frame-count")]):
+        result["camera_scoring"] = review_digest(CAMERA_ID, findings["assessment"], probe)
+
+    # Count actual choices. One profile can have two durations, while the catalog and internal tests have none.
+    physics = SUBJECTS["Physik"][1]
+    units = [u for c in document(STATUS).get("curricula", []) if c["landscapeId"] == physics
+             for u in (c.get("learningFlow") or {}).get("units", []) if u["id"] == "S1.06"]
+    profiles = units[0]["projections"] if len(units) == 1 and units[0].get("accepted") is True else []
+    offers = [k for p in profiles for k in p.get("offeringIds", [])]
+    complete = [p for p in profiles if set(p["key"].split(":")[0].split("+")) <= full_views]
+    singles = goal.get("extendedData", {}).get("individualAssessmentGoalIds", [])
+    registry = document("curricula/unit-learning-materials.json")
+    lessons = [CART, *(f"DE/Gymnasium/materials/physics/{name}.json" for name in
+                       ("motion-measurement", "he-e1-motion-practice", "he-e1-uniform-motion"))]
+    course = files((CAMERA + "/review.json", "app/scripts/lib/learningFlowInventory.ts",
+                    "app/scripts/testLearningFlowInventory.ts", "curricula/" + TANGENT,
+                    *("curricula/" + path for path in lessons)))
+    plans = files((SERVICE + "LearnerService.java", BLOCK_ASSESSMENT,
+                   "backend/src/test/java/com/skillpilot/backend/service/BlockAssessmentTest.java", CAMERA_PLANS))
+    if (len(full_views) == 32 and len(complete) == 48 and sum(len(p["offeringIds"]) for p in complete) == 45
+            and len(offers) == len(set(offers)) == len(profiles) == 115 and all(course.values())
+            and all(registry.get("materials", []).count(path) == 1 for path in lessons)
+            and registry.get("goalExercises", []).count(TANGENT) == 1
+            and {p["key"] for p in profiles} == set(review.get("profiles", {}))
+            and all(p.get("accepted") is True for p in profiles)
+            and all(set(skills) <= set(p.get("practiceGoalIds", [])) for p in complete)
+            and all(key in goals for key in skills)):
+        shared = [item for item in registry.get("sharedUnitExercises", []) if item.get("material") == CART]
+        result["camera_courses"] = review_digest([exam_digest(goals[key]) for key in skills], [profiles, shared], course)
+    if (all(plans.values()) and len(singles) == 4 and all(key in goals for key in singles)
+            and all(goals[key].get("examData", {}).get("reviewStatus") == "released" for key in singles)):
+        result["camera_plans"] = review_digest(CAMERA_ID, [exam_digest(goals[key]) for key in singles], plans)
+
+    chat = files((CAMERA_TRACE, CAMERA_CHAT, MOTION_CHAT + "SectionWalkSupport.java", SERVICE + "srs/SrsCardScope.java"))
+    if all(chat.values()) and closing.get("chatRuns") == [
+            {"autoPilot": flag, "chatOnly": True, "automated": True, "trace": CAMERA_TRACE} for flag in (False, True)]:
+        result["camera_chat"] = review_digest(CAMERA_ID, closing["chatRuns"], chat)
+    return result
+
+
+def acceleration_receipts(read, document, *, camera=False):
     """Fingerprint the reviewed cases. Test execution is a separate CI result, never an M8 or human award."""
     def checksum(path):
         data = read(path)
@@ -493,19 +574,41 @@ def acceleration_receipts(read, document):
     checks = files((delta, "scripts/test_generate_laender_physics_stage_views.py", NATIVE_CHECK,
                     "app/scripts/reportMathPhysicsNativeInventory.ts", "app/src/generated/gymnasiumDurationOfferings.ts",
                     CATALOG + "OVERVIEW.de.json"))
-    result = {}
-    if (len(views) == 90 and all(checks.values()) and all(
-            path.startswith(f"{GYM}/composition-views/physik/") and path.isprintable() and ".." not in path
-            and expected and checksum(path) == expected for path, expected in views.items())):
-        result["motion_places"] = review_digest("motion_places", views, checks)
+    # Keep the original acceleration snapshot. Later view editions must bind both
+    # snapshots to the same 90 paths and match the current K4 inventory byte for byte.
+    source = document("scripts/config/physics-arrow-current-receipts.json").get("k4CurrentOffer", "")
+    rows = (document(source).get("viewBindings", []) if isinstance(source, str) and source.startswith(UNITS + "/")
+            and source.endswith("/k4-current-offer.successor.actual.json")
+            and source.isprintable() and ".." not in source else [])
+    current = {row.get("path"): row.get("sha256") for row in rows if isinstance(row, dict)}
+    if current != views:
+        checks.update(files(("scripts/generate_hessen_physics_stage_views.py",)))
+    # Collect the complete view IDs while verifying the exact same bytes, once per revision.
+    full_views = set()
 
+    def matches(path, expected):
+        data = read(path)
+        if not data or hashlib.sha256(data).hexdigest() != expected:
+            return False
+        if camera and CAMERA_ID.encode() in data:
+            full_views.add(json.loads(data)["viewId"])
+        return True
+
+    result = {}
+    if (len(views) == len(rows) == 90 and current.keys() == views.keys() and all(checks.values()) and all(
+            path.startswith(f"{GYM}/composition-views/physik/") and path.isprintable() and ".." not in path
+            and expected and matches(path, expected) for path, expected in current.items())):
+        snapshots = views if current == views else [views, current]
+        result["motion_places"] = review_digest("motion_places", snapshots, checks)
+
+    goals = {g["id"]: g for name in ("PHYSIK", "MATHEMATIK")
+             for g in document(CATALOG + name + ".de.json").get("goals", [])}
+    if camera and CAMERA_ID in goals:
+        result.update(camera_receipts(document, goals, files, full_views))
     receipt = document(ACCELERATION + "/graded-additions.actual.json")
     if receipt.get("reviewAuthority") != "independent-ai-review":
         return result
     registered = document("curricula/unit-learning-materials.json").get("goalExercises", [])
-    goals = {g["id"]: g for name in ("PHYSIK", "MATHEMATIK")
-             for g in document(CATALOG + name + ".de.json").get("goals", [])}
-    service = "backend/src/main/java/com/skillpilot/backend/service/"
     for key, name, task, *_ in ACCELERATION_CASES:
         rows = [r for r in receipt.get("additions", []) if r["goalId"] == task]
         if len(rows) != 1 or task not in goals:
@@ -538,7 +641,7 @@ def acceleration_receipts(read, document):
                         and r.get("sha256") and checksum(r["path"]) == r["sha256"] for r in sources)):
             result[key] = review_digest(task, bindings, [row, practice])
         chat = files((MOTION_CHAT + "Motion" + name + "IntegrationTest.java", MOTION_CHAT + "SectionWalkSupport.java",
-                      service + "LearnerService.java", service + "srs/SrsCardScope.java"))
+                      *motion_services(read), SERVICE + "srs/SrsCardScope.java"))
         deck = "motion_mean_acceleration" if name == "Film" else "mechanics_ephase"
         for lang in ("de", "en"):
             file = f"de_gymnasium_physics_flashcards_{deck}.{lang}.json"
@@ -551,9 +654,10 @@ def acceleration_receipts(read, document):
     return result
 
 
-def acceleration_checks(read, document):
+def acceleration_checks(read, document, *, camera=False):
     pins = reviewed_applications(read)
-    actual = acceleration_receipts(read, document) if any(k in pins for k, *_ in ACCELERATION_CASES) else {}
+    present = any(k in pins for k, *_ in ACCELERATION_CASES) or "camera_task" in pins
+    actual = acceleration_receipts(read, document, camera=camera) if present else {}
 
     def valid(key):
         return bool(actual.get(key) and actual[key] == pins.get(key))
@@ -566,6 +670,25 @@ def acceleration_checks(read, document):
             (f"Coach-Prüffall hinterlegt · {course} · mit und ohne AutoPilot", verified and valid("motion_places") and valid(key + "_chat"),
              MOTION_CHAT + "Motion" + name + "IntegrationTest.java"),
         ]
+
+    if not camera:
+        return
+    task = valid("camera_task")
+    scored = task and valid("camera_scoring")
+    course = scored and valid("motion_places") and valid("camera_courses")
+    protected = course and valid("camera_plans")
+    yield "2.1", "camera_task", "Den Startort der Kamera selbst ermitteln", [
+        ("Eigene Messung, Rückrechnung und Deutung der Bildfolge", task, CAMERA_TASK),
+        ("Ohne eine der sechs Leistungen bleiben höchstens 50 von 60 Punkten. 51 sind nötig.",
+         scored, CAMERA + "/assessment.md"),
+    ]
+    yield "2.1", "camera_courses", "Eine gemeinsame Abschlussaufgabe", [
+        ("45 vollständige Angebote mit der Kamera · 70 mit Teilumfang oder Vorbereitung",
+         course, "app/scripts/testLearningFlowInventory.ts"),
+        ("Vier Einzelaufgaben und frühere Pläne bleiben erhalten", protected, CAMERA_PLANS),
+        ("Automatisierter Coach-Prüffall im Kurs ohne Land mit und ohne AutoPilot",
+         protected and valid("camera_chat"), CAMERA_CHAT),
+    ]
 
 
 def evidence(read):
@@ -608,7 +731,7 @@ def evidence(read):
             *((node, kind, "Länder mit geprüftem Lernweg und Bewertung", list(application_cases(read, subject, task)))
               for node, kind, subject, task in APPLICATIONS),
             *routes, *first_measurement_checks(read, document, routes),
-            *shared_motion_checks(read, document), *acceleration_checks(read, document)]
+            *shared_motion_checks(read, document), *acceleration_checks(read, document, camera=True)]
 
 
 def attach_checks(history, objects):

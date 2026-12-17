@@ -24,7 +24,7 @@ What counts is the **intersection of all five gates across the current goal set*
 
 100% means complete coverage by this QA process, not guaranteed freedom from errors or demonstrated classroom effectiveness. The [quality and human-trial concept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial.en/) explains the binding rules.
 
-**M7 is followed by milestone M8 for didactically reviewed learning units.** For each unit, the review checks whether learners can work through it with their prior knowledge and then demonstrate the promised performance independently. The Linear Algebra course is the first offering to reach M8 (section 5.3). For the Gymnasium subjects, M8 is the development goal; their learning units are being worked out first in Mathematics and Physics.
+**M7 is followed by two milestones for the whole.** A course reaches M8 “The map stands” when it is cut completely into building blocks, each with one idea and its own closing task, when its order works and when an independent reviewer has read it as a whole. M9 “The learning holds” is awarded to the single block first. Learners work through it with their prior knowledge and then solve unfamiliar problems on their own. Both milestones were decided on 17 December 2026, display and award are still to follow. The Linear Algebra course holds M8 under the criteria of 12 December 2026 (section 5.3). For the Gymnasium subjects, M8 and M9 are the development goal, and their blocks are being built first in Mathematics and Physics.
 
 **How the reviewed goals work in actual learning is tested separately.** **Curriculum Champions** contribute their subject expertise to this process:
 
@@ -64,7 +64,7 @@ The architectural framework is defined. The details of mappings and exchange for
 
 ### Outlook: Applying the Approach to Higher Education {#sec:higher-education}
 
-A first higher-education course is built entirely with learning units: **Linear Algebra, aligned with MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), in German and English. The course comprises 21 learning units with 114 learning goals and 36 assessments and is the first offering to reach M8 (section 5.1). Its texts are written independently and link to the lectures without reproducing their material.
+A first higher-education course is built entirely with learning units: **Linear Algebra, aligned with MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), in German and English. The course comprises 21 learning units with 114 learning goals and 36 assessments and is the first offering to hold M8, under the criteria of 12 December 2026 (section 5.1). Its texts are written independently and link to the lectures without reproducing their material.
 
 The repository also contains content for other school types, further higher-education curricula, and CEFR-based language learning. These illustrate how the approach transfers to other settings, but they are not the current development focus.
 

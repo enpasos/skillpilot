@@ -8,13 +8,13 @@
 
 **Sprache / Language:** **Deutsch (DE)** · [English (EN)](content-integration.en.md) | **PDF:** [Deutsches PDF](skillpilot-skill-graph-architecture.de.pdf) · [English PDF](skillpilot-skill-graph-architecture.en.pdf)
 
-**Kompendium:** [§1 Allgemeines Zielsystem](general-goal-system-and-migration.de.md) · [§2 Knotentypen](node-types.de.md) · [§3 Sichtenprojektion](view-projection-and-goal-placement.de.md) · [§4 Quellen- & Ressourcenlinks](source-and-resource-links.de.md) · **§5 Contentanbindung** · [§6 Quellenbegründungen](human-readable-source-rationales.de.md) · [§7 Zielvisualisierungen](atomic-goal-visualizations.de.md) · [§8 Lernzielbuch](learning-goal-book-and-evidence-review-pipeline.de.md) · [§9 Gymnasium-Rollout](canonical-gymnasium-rollout.de.md) · [§10 MEM/FWU-Plan](mem-fwu-roundtrip-plan.de.md) · [§11 Duale Paket-Releases](dual-curriculum-package-releases.md) · [§12 Einheitsentwurf & Beispiele](learning-unit-design-and-examples.de.md) · [§13 Wissenskontext](knowledge-context.de.md)
+**Kompendium:** [§1 Allgemeines Zielsystem](general-goal-system-and-migration.de.md) · [§2 Knotentypen](node-types.de.md) · [§3 Sichtenprojektion](view-projection-and-goal-placement.de.md) · [§4 Quellen- & Ressourcenlinks](source-and-resource-links.de.md) · **§5 Contentanbindung** · [§6 Quellenbegründungen](human-readable-source-rationales.de.md) · [§7 Zielvisualisierungen](atomic-goal-visualizations.de.md) · [§8 Lernzielbuch](learning-goal-book-and-evidence-review-pipeline.de.md) · [§9 Gymnasium-Rollout](canonical-gymnasium-rollout.de.md) · [§10 MEM/FWU-Plan](mem-fwu-roundtrip-plan.de.md) · [§11 Duale Paket-Releases](dual-curriculum-package-releases.md) · [§12 Bausteine entwerfen](learning-unit-design-and-examples.de.md) · [§13 Wissenskontext](knowledge-context.de.md)
 
 ---
 <a id="sec-sga-content-integration"></a>
 ## 5. Contentanbindung: Architekturrahmen
 
-Dieses Kapitel definiert den verbindlichen Architekturrahmen v1.1 (Product-Owner-Entscheidung vom **21. September 2026**, GitHub Issue `#50`; PoC- und Ausbaudetails unter [Physik-Libre-PoC](../../dev/content-integration-physik-libre-pilot.md), [PoC-Betrieb](../../dev/content-integration-poc.md) und [Content-Pakete zu Issue #54](../../dev/content-packages-issue-54.md)).
+Dieses Kapitel definiert den verbindlichen Architekturrahmen v1.1 (GitHub Issue `#50`; PoC- und Ausbaudetails unter [Physik-Libre-PoC](../../dev/content-integration-physik-libre-pilot.md), [PoC-Betrieb](../../dev/content-integration-poc.md) und [Content-Pakete zu Issue #54](../../dev/content-packages-issue-54.md)).
 
 <a id="sec-sga-ci-layers"></a>
 ### 5.1. Dreischichtige Entkopplung und persönliche Auswahl

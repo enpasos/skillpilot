@@ -105,6 +105,7 @@ abstract class ClaudeV1SectionWalkSupport {
 
     static final String TANGENT = "bf8517a9-142b-5789-826a-767f3b277998";
     static final String TANGENT_EXAM = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de";
+    static final String MOTION_CLOSING = "eb19a416-1df6-5016-b7ef-1f0b99d42c46";
     static final String TANGENT_CARD = "physics_e1_secant_tangent";
     private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
 
@@ -204,6 +205,7 @@ abstract class ClaudeV1SectionWalkSupport {
             assertThat(placed).containsSequence(TANGENT, ACCELERATION);
         }
         assertThat(scope.learningAtomicGoalIds().contains(TANGENT_EXAM)).isEqualTo(!preparation);
+        assertThat(scope.seedAtomicGoalIds().contains(MOTION_CLOSING)).isEqualTo(!preparation);
         boolean prediction = Set.of("DE-HB", "DE-NI", "DE-NW").contains(walk.jurisdiction());
         boolean limits = "DE-HB".equals(walk.jurisdiction());
         checkMotionExtensionScope(unit, scope, PREDICTION, prediction);
@@ -262,9 +264,13 @@ abstract class ClaudeV1SectionWalkSupport {
             return;
         }
 
-        JsonNode closed = assessTangent(autoPilot);
-        assertThat(closed.at("/progress/totalGoals").asInt(-1)).isEqualTo(9);
-        assertThat(closed.at("/progress/masteredGoals").asInt(-1)).isEqualTo(9);
+        // The parent offers the joint assessment. Revisit the final child to ask for its
+        // individual exam as well. Keep the four independent attempts in the historical trace.
+        JsonNode closed = assessTangent(autoPilot, speed);
+        var earned = learnerService.getMastery(learnerId);
+        assertThat(placedUnder(unit)).hasSize(10).allSatisfy(id -> assertThat(earned).containsEntry(id, 1.0));
+        assertThat(closed.at("/progress/totalGoals").asInt(-1)).isEqualTo(10);
+        assertThat(closed.at("/progress/masteredGoals").asInt(-1)).isEqualTo(10);
         assertThat(closed.at("/cardStep/dueCards").asInt(-1)).isZero();
         assertThat(closed.at("/cardStep/boxCards").asInt(-1)).isZero();
         assertThat(closed.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
@@ -368,7 +374,7 @@ abstract class ClaudeV1SectionWalkSupport {
         assertThat(after.lockedCardIds().contains(TANGENT_CARD)).isEqualTo(preparation);
     }
 
-    JsonNode assessTangent(boolean autoPilot) throws Exception {
+    JsonNode assessTangent(boolean autoPilot, Walk individualSection) throws Exception {
         Set<String> reviewed = new LinkedHashSet<>();
         // The next exam would hide the card step. Even with AutoPilot its activation waits for practice.
         JsonNode boundary = context();
@@ -381,6 +387,12 @@ abstract class ClaudeV1SectionWalkSupport {
         checkCards(ready, reviewed, CART_CARDS.size());
         motionTrace.add(Map.of("step", "cards", "checked", reviewed.stream().sorted().toList()));
         newChat();
+        if (individualSection != null) {
+            var parent = context();
+            assertThat(chooseGoal(parent, autoPilot)).isEqualTo(MOTION_CLOSING);
+            assertThat(frontierIds(parent)).doesNotContain(TANGENT_EXAM);
+            assertThat(descend(chain(individualSection))).isTrue();
+        }
         JsonNode offer = context();
         String next = chooseGoal(offer, autoPilot);
         assertThat(next).isEqualTo(TANGENT_EXAM);
@@ -389,9 +401,29 @@ abstract class ClaudeV1SectionWalkSupport {
         JsonNode retry = retryMotionAssessment(exam, TANGENT_EXAM);
         passMotionAssessment(retry, TANGENT_EXAM, 6);
         newChat();
-        assertThat(learnerService.getMastery(learnerId).get(TANGENT_EXAM)).isEqualTo(1.0);
-        JsonNode closed = context();
-        return closed;
+        var earned = learnerService.getMastery(learnerId);
+        assertThat(earned).containsEntry(TANGENT_EXAM, 1.0);
+        assertThat(earned.getOrDefault(MOTION_CLOSING, 0.0)).isZero();
+        var finished = context();
+        assertThat(frontierIds(finished)).doesNotContain(MOTION_CLOSING);
+        assertThat(finished.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
+        if (individualSection == null) return finished;
+        assertThat(finished.at("/progress/totalGoals").asInt(-1)).isEqualTo(2);
+        assertThat(finished.at("/progress/masteredGoals").asInt(-1)).isEqualTo(2);
+        // Only the complete parent requires the joint task. Return to it through the chat.
+        var path = chain(individualSection);
+        assertThat(descend(path.subList(0, path.size() - 1))).isTrue();
+        var pending = context();
+        assertThat(chooseGoal(pending, autoPilot)).isEqualTo(MOTION_CLOSING);
+        var closing = activate(pending, MOTION_CLOSING);
+        assertThat(closing.at("/activeGoal/examData/task").asText()).contains("Wo muss sie starten?", "was Pia zählt");
+        var evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", MOTION_CLOSING));
+        assertThat(evaluation.at("/scoring/passingPoints").asDouble()).isEqualTo(51);
+        write(ClaudeV1Contract.TOOL_SET_MASTERY, closing, Map.of("goalId", MOTION_CLOSING, "earnedPoints", 51,
+                "evaluationCapability", evaluation.required("evaluationCapability").asText()));
+        assertThat(learnerService.getMastery(learnerId)).containsEntry(MOTION_CLOSING, 1.0);
+        newChat();
+        return context();
     }
 
     private void checkMotionExtensionScope(Walk unit, PersonalCurriculumLearningScope scope,

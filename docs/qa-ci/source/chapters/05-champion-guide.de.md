@@ -21,5 +21,5 @@ Die zentrale **„Curricula“-Seite** gliedert sich in vier Bereiche:
 
 1. **Visuelle Einführung:** Vier-Panel-Cartoon (*Nano Banana Pro*) zur Idee der Curriculum-Champions.
 2. **Meine Champion-Rollen:** Anmeldung über **„Mit GitHub verbinden“**, die eigenen Rollen mit ihrer Erprobung, **Rolle hinzufügen** und **Rolle beenden**.
-3. **Curriculum-Verzeichnis:** Übersicht aller verfügbaren Curricula samt Zahl atomarer Ziele, aggregierter gemeisterter Achievements, QS-Meilenstein (`M0`–`M7`) und Erprobungsstatus.
+3. **Curriculum-Verzeichnis:** Übersicht aller verfügbaren Curricula samt Zahl atomarer Ziele, aggregierter gemeisterter Achievements, QS-Meilenstein (`M0`–`M7`, bei der Linearen Algebra `M8`) und Erprobungsstatus.
 4. **Champion-Leaderboard:** Pro Curriculum Liste der aktiven Champions (und beendeter Rollen mit bestätigter Erprobung) mit öffentlicher GitHub-ID, maskierter SkillPilot-ID sowie Anzahl ihrer GitHub-Issues und Pull Requests.

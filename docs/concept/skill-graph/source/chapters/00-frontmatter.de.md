@@ -1,12 +1,12 @@
 :::titlebox {title="Geltung dieser Fassung"}
-**Fassung vom 11. Dezember 2026.** Die am 4. und 11. November bestätigte Anerkennungsregel gilt. Sie bestimmt, wie Lernergebnisse und gültig anerkannte Kompetenzen die nächsten Lernziele und den Abschluss beeinflussen. Die Abschnitte~@ref{sec:state}, @ref{sec:unit-completion} und~@ref{sec:assessment} enthalten die Formeln. Anhang~@ref{sec:implementation} beschreibt den Stand der Software.
+**Fassung vom 17. Dezember 2026.** Dieses Dokument beschreibt das Modell, nach dem SkillPilot Curricula aufbaut: vom einzelnen Lernziel über Bausteine und Ordner bis zum Kurs eines Landes. Es erklärt außerdem, wie Lernergebnisse die nächsten Lernziele und den Abschluss bestimmen. Was die Software davon schon umsetzt, steht gesammelt in Anhang~@ref{sec:implementation}.
 
-**Vorschlag für die Fachrunde vom 19. November.** Eine bestandene Einheit könnte ein Gesamturteil auf dem ausgewiesenen Niveau tragen. Für die weitere Planung würde die zuständige Einheit nur ihre fachlich belegten eigenen Inhaltsziele freigeben. Die gesondert gekennzeichneten Abschnitte~@ref{sec:proposal-unit-completion} und~@ref{sec:proposal-unit-assessment} stellen diesen Entwurf zur Diskussion.
+**Vorschlag für die Fachrunde.** Ein Teil ist noch nicht entschieden. Eine bestandene Einheit könnte ein Gesamturteil auf dem ausgewiesenen Niveau tragen. Für die weitere Planung würde die zuständige Einheit nur ihre fachlich belegten eigenen Inhaltsziele freigeben. Die gesondert gekennzeichneten Abschnitte~@ref{sec:proposal-unit-completion} und~@ref{sec:proposal-unit-assessment} stellen diesen Entwurf zur Diskussion.
 :::
 
 ## Leserführung und Geltungsbereich {#sec:readers-guide unnumbered=true}
 
-Die ersten Kapitel erklären den Graphen und seine Auswertung für eine Person. Darauf bauen Lerneinheiten, Zeitplanung und die Anerkennung durch Prüfungen auf. Die Beispiele veranschaulichen das Modell. Die verbindlichen Inhalte eines Fachs stehen im jeweiligen Curriculum.
+Die ersten Kapitel erklären den Graphen und seine Auswertung für eine Person. Darauf bauen der Weg vom Baustein zum Kurs, die Zeitplanung und die Anerkennung durch Prüfungen auf. Die Beispiele veranschaulichen das Modell. Die verbindlichen Inhalte eines Fachs stehen im jeweiligen Curriculum.
 
 ### Das Modell in sieben Schritten {#sec:seven-steps unnumbered=true}
 
@@ -17,8 +17,8 @@ Die Schritte nehmen den Gedankengang des Dokuments vorweg. Die englischen Zielna
 3. **Lernzustand und Frontier.** Ein ausdrückliches Ergebnis gehört zu einem atomaren Ziel. Die *Frontier* enthält die offenen Ziele, für die im betrachteten Bereich alle nötigen Voraussetzungen erfüllt sind (Abschnitt~@ref{sec:state}).
 4. **Ausschnitte.** Das Personal Curriculum legt den längerfristigen persönlichen Umfang fest, der Fokus den vorübergehenden Arbeitsbereich. Abgeleitet wird stets im ganzen Graphen und erst danach eingeschränkt. Der Normalmodus prüft die Voraussetzungen innerhalb des Ausschnitts, der strikte Modus alle (Abschnitte~@ref{sec:filters} bis~@ref{sec:personal-scope}).
 5. **Zieltypen.** Ein Fachziel kann Verstehen, Anwendung oder eigenes Handeln verlangen. Der Einzelbeleg muss diesen Anspruch erfüllen. Orientierung, Memorierung und Prüfungen haben jeweils einen eigenen Ergebnisvertrag (Abschnitt~@ref{sec:goal-types}).
-6. **Lerneinheiten.** Das Lernversprechen beschreibt das neue Können. `after` ordnet Einheiten unter Geschwistern. Der geltende Abschluss umfasst die effektiv beherrschten eigenen Ziele und abgeschlossene Kinder (Abschnitt~@ref{sec:unit-completion}). Einen repräsentativen Abschluss über erklärte Pflichtleistungen schlägt Abschnitt~@ref{sec:proposal-unit-completion} vor.
-7. **Anerkennung durch Prüfungen.** Unter R1–R5 kann ein eigenes gewöhnliches Ziel bereits vor dem ganzen Einheitenabschluss anerkannt werden. Diese Anerkennung gilt fachübergreifend (Abschnitt~@ref{sec:assessment}). Welche spätere Planungsfreigabe stattdessen zur Diskussion steht, erklärt Abschnitt~@ref{sec:proposal-planning-release}.
+6. **Vom Lernziel zum Kurs.** Ein *Baustein* vermittelt eine Idee und endet mit einer eigenen Abschlussaufgabe. Ein *Ordner* fasst Bausteine unter einer größeren Frage zusammen, und der *Kurs* ist der ganze Weg. Ein Land wählt aus dem kanonischen Kurs aus. Welcher Baustein einen anderen braucht, ergibt sich aus den Lernzielen, ebenso der Abschluss (Abschnitt~@ref{sec:learning-units}).
+7. **Anerkennung durch Prüfungen.** Unter R1–R5 kann ein eigenes gewöhnliches Ziel bereits vor dem ganzen Einheitenabschluss anerkannt werden. Diese Anerkennung gilt fachübergreifend (Abschnitt~@ref{sec:assessment}). Einen repräsentativen Abschluss und eine gesonderte Planungsfreigabe stellen die Abschnitte~@ref{sec:proposal-unit-completion} und~@ref{sec:proposal-planning-release} zur Diskussion.
 
 ### Aufbau, Status und Regelkennungen {#sec:structure-and-status unnumbered=true}
 
@@ -29,7 +29,7 @@ Das Register in Anhang~@ref{sec:rule-milestones} dokumentiert die geltenden Prü
 | --- | --- | --- | --- |
 | @ref{sec:core}--@ref{sec:filters}: Formaler Kern | Was kann gelernt werden, was setzt es voraus, und was ist als Nächstes verfügbar -- im ganzen Graphen und in einem Ausschnitt? | Normativer Kern | `GD-C` |
 | @ref{sec:context-model}--@ref{sec:evidence-context}: Kontext, Sichten, Zieltypen, Qualität | Wo steht ein Ziel in einem Bildungsgang, was gehört zum persönlichen Umfang, wann gilt ein Ziel als geschafft, und woher stammt es? | Angrenzender Vertrag | `GD-X` |
-| @ref{sec:learning-units}: Lerneinheiten | Welche Ziele bilden ein fachliches Ganzes, und wann ist es abgeschlossen? | Fachliche Struktur | `GD-U` |
+| @ref{sec:learning-units}: Bausteine, Ordner und Kurs | Wie entsteht aus Lernzielen ein verständlicher Weg, und wann ist ein Teil davon abgeschlossen? | Fachliche Struktur | `GD-U` |
 | @ref{sec:levels}: Erwerbs- und Zeitplanung | Lässt sich der Erwerb in eine Reihenfolge und ein Zeitbudget einpassen? | Optionales Profil | `GD-P` |
 | @ref{sec:assessment} Anerkennung | Wann gilt eine Kompetenz nach R1–R5 als nachgewiesen? | Geltender Vertrag | `GD-A` |
 | Anhänge~@ref{sec:rule-milestones}--@ref{sec:build} | Wie wird welche Regel geprüft, wo weicht die Implementierung ab, und was bedeuten Begriffe und Symbole? | Nachschlageteil | `GD-D` |
@@ -49,4 +49,4 @@ Für die Arbeit am Curriculum sind vor allem die Gültigkeit des Graphen, die Zi
 
 ### Quellen und Grenzen der Aussagen {#sec:frontmatter-sources unnumbered=true}
 
-Die fachlichen Verträge im Repository bleiben die maßgeblichen Einzelquellen. Anhang~@ref{sec:sources} ordnet alle Kapitel diesen Quellen zu. Anhang~@ref{sec:implementation} stellt die datierten Entscheidungen des Product Owners zusammen, auf die der Text verweist, und nennt die beim Erstellen überprüften Implementierungsabweichungen. Mathematische Beispiele, Bildunterschriften und Plausibilitätsprüfungen ersetzen weder fachliche Aufgabenreviews noch Untersuchungen mit Lernenden.
+Die fachlichen Verträge im Repository bleiben die maßgeblichen Einzelquellen. Anhang~@ref{sec:sources} ordnet alle Kapitel diesen Quellen zu. Anhang~@ref{sec:implementation} nennt je Regel den Stand der Software. Mathematische Beispiele, Bildunterschriften und Plausibilitätsprüfungen ersetzen weder fachliche Aufgabenreviews noch Untersuchungen mit Lernenden.

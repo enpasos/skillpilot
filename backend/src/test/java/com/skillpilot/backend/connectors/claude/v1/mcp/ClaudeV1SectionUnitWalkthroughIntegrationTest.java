@@ -203,7 +203,9 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
         var recipient = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(placedUnder(cart).stream().filter(id -> !exam.equals(id))
                 .map(id -> new Mastery(recipient, id, 1.0)).toList());
-        learnerService.setPlannedGoals(learnerId, Set.copyOf(archive.data().plannedGoals()));
+        // The recipient explicitly selected the individual exam. Importing the source's
+        // parent focus then makes the joint task the next required assessment.
+        learnerService.setPlannedGoals(learnerId, Set.of(exam));
         newChat();
         JsonNode taking = activate(context(), exam);
         assertThat(taking.at("/activeGoal/examData/task").asText()).isNotBlank();
@@ -215,14 +217,15 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
         JsonNode boundary = context();
         assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(exam);
         assertThat(activeId(boundary)).isBlank();
-        assertThat(frontierIds(boundary)).contains(TANGENT_EXAM);
+        assertThat(focusIds()).containsExactlyElementsOf(archive.data().plannedGoals());
+        assertThat(frontierIds(boundary)).contains(MOTION_CLOSING).doesNotContain(TANGENT_EXAM);
         assertThat(autopilotChoice(boundary)).isNull();
         assertThat(boundary.at("/cardStep/dueCards").asInt(-1)).isEqualTo(1);
         assertThat(boundary.at("/cardStep/practiceAction").isObject()).isTrue();
         Set<String> reviewed = new LinkedHashSet<>();
         JsonNode ready = practiseDueCards(boundary, reviewed, Set.of(TANGENT_CARD));
         assertThat(reviewed).containsExactly(TANGENT_CARD);
-        assertThat(chooseGoal(ready, true)).isEqualTo(TANGENT_EXAM);
+        assertThat(chooseGoal(ready, true)).isEqualTo(MOTION_CLOSING);
     }
 
     static Stream<Arguments> saxonyAnhaltCourses() {
