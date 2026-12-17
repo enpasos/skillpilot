@@ -289,6 +289,53 @@ footer {padding:18px 0 32px}
   .sprint-points>details>summary {align-items:baseline;display:grid;grid-template-columns:auto minmax(0,1fr)}
   .sprint-points>details>summary .pill {margin:0;grid-column:2;justify-self:start}
 }
+#sections {flex-wrap:wrap;gap:8px 18px}
+#sections [aria-current] {color:var(--blue);text-decoration:underline;text-underline-offset:6px}
+#overview .panel {padding:16px 20px;margin-bottom:14px}
+#overview .small,#overview small {color:var(--muted);font-size:13px;font-weight:400}
+#overview h2 {margin:0}
+#overview .total {font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.7px}
+#overview .split,#overview .legend {display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap}
+#overview .split {justify-content:space-between}
+#overview .track {display:flex;height:12px;margin:14px 0 9px;border-radius:4px;overflow:hidden}
+#overview .legend span {display:flex;align-items:center;gap:5px}
+#overview .legend i {width:12px;height:12px;border-radius:3px}
+#overview .s0 {background:var(--track)}
+#overview .s1 {background:#729ce7}
+#overview .s2 {background:#deb04d}
+#overview .s3 {background:var(--bar)}
+#overview .footnote {margin-top:8px}
+#deadline {font:inherit;color:var(--ink);background:var(--subtle);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+#pace {width:100%;border-collapse:collapse;text-align:right;margin-top:8px}
+#pace th,#pace td {padding:7px 5px;border-bottom:1px solid var(--line)}
+#pace th:first-child {text-align:left;padding-left:0}
+#pace thead {font-size:13px;color:var(--muted)}
+#pace tbody th {font-weight:600;color:var(--ink)}
+#pace td:nth-child(3) {font-weight:700}
+#pace small {display:block}
+#pace th {hyphens:manual}
+#counting summary {color:var(--blue)}
+#overview .blocks {display:grid;grid-template-columns:6.5rem 1fr 1fr;gap:6px 14px;align-items:center;margin-top:10px;font-size:13px}
+#overview .tiles {display:flex;flex-wrap:wrap;gap:3px;align-content:center}
+#overview .tiles button {width:15px;height:15px;border-radius:3px}
+#overview .tiles button:is(:hover,[aria-pressed=true]) {outline:2px solid var(--ink);outline-offset:1px}
+#block-info {position:sticky;top:3px;z-index:1;min-height:60px;background:var(--subtle);border-left:3px solid var(--blue);padding:9px 12px;margin:10px 0;font-size:13px}
+#overview button[data-block] {scroll-margin-top:100px}
+@media (max-width:680px) {
+  #overview .panel {padding:12px}
+  #block-info {min-height:100px;max-height:35vh;overflow:auto}
+  #overview button[data-block] {scroll-margin-top:36vh}
+  #overview .blocks {grid-template-columns:4.8rem 1fr 1fr;gap:9px 5px;font-size:12px}
+  #overview .legend {display:grid;grid-template-columns:1fr 1fr;font-size:12px}
+  #overview .tiles button {width:18px;height:18px}
+  #pace,#pace thead {font-size:12px;table-layout:fixed}
+  #pace th,#pace td {padding:7px 2px}
+  #pace th:first-child {width:30%}
+  #pace th:nth-child(2) {width:11%}
+  #pace small {display:none}
+  #pace thead {font-size:11px}
+  #sections {font-size:12px;gap:7px 12px}
+}
 </style>
 </head>
 <body>
@@ -298,7 +345,8 @@ footer {padding:18px 0 32px}
       <svg class="logo icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13m11-11-7 20-4-9-9-4Z"/></svg>
       SkillPilot <span>Fortschritt</span>
     </div>
-    <nav aria-label="Direkt zu">
+    <nav id="sections" hidden aria-label="Seiten"></nav>
+    <nav id="original-nav" aria-label="Direkt zu">
       <a href="#sprint">Sprint</a><a href="#barriers" id="route-link" hidden>Engpässe</a><a href="#products" id="product-link">Produktbaum</a><a href="#review">Rückblick</a>
     </nav>
   </div>
@@ -311,6 +359,7 @@ footer {padding:18px 0 32px}
   <noscript>Bitte JavaScript aktivieren, um den Fortschritt zu sehen.</noscript>
   <p id="message" class="notice" role="status">Die erste Messung läuft. Der Stand erscheint hier automatisch.</p>
   <div id="report" hidden>
+    <section id="overview" hidden aria-label="Gesamtblick"></section>
     <section id="metrics" class="topics" aria-label="Umsetzungsgrad"></section>
     <div id="basis" hidden></div>
     <section id="sprint" aria-label="Wochensprint"></section>
@@ -630,7 +679,7 @@ $('sprint').addEventListener('click',event=>{
   location.hash = link.hash
   focusProduct(link.dataset.node)
 })
-function goalSummary(g) {
+function goalSummary(g, archive=false) {
   const box = (title,done,total,text) => `<article class="panel"><h3>${title}</h3>
     <p class="score">${done == null ? 'Noch nicht erfasst' :
       `<strong>${num(done)}</strong> ${total == null ? 'belegt' : 'von '+num(total)}`}</p>
@@ -639,7 +688,7 @@ function goalSummary(g) {
   const covered = scope.length === 1 ? 'Einheit ' + html(scope[0]) : num(scope.length) + ' erfasste Einheiten'
   return box('Lernwege bis zum Abitur',g.pathCount,g.pathTotal,
     g.pathTotal == null ? 'Die vollständige Liste der Abschlussleistungen ist noch offen.' : 'Neue Aufgaben auf Abiturniveau selbstständig lösen und begründen.') +
-    box('Fachlich geprüfte Bausteine',g.offerTotal ? g.blockCount : null,null,
+    box(archive?'Frühere Einzelnachweise':'Fachlich geprüfte Bausteine',g.offerTotal ? g.blockCount : null,null,
       'Vollständig geprüfte Einheiten · ' + num(g.done) + ' von ' + num(g.total) + '. ' +
       g.subjects.map(s=>html(s.subject)+' '+num(s.done.length)+'/'+num(s.total)).join(' · ')) +
     box('Geprüfte Kursangebote',g.offerTotal ? g.offerCount : null,g.offerTotal || null,
@@ -663,7 +712,7 @@ function programForecast(g) {
     </details>
   </section>`
 }
-function basis(g) {
+function basis(g, archive=false) {
   const status = g.subjects.map(s=>{
     const blocks = (s.blocks || []).map(b=>html(b.unit)+' · '+html(b.title))
     const paths = s.paths.map(p=>`${html(p.label)} (${p.passed?'geprüft':'offen'})`)
@@ -673,11 +722,11 @@ function basis(g) {
       ${blocks.length ? '<ul>'+blocks.map(title=>'<li>'+title+'</li>').join('')+'</ul>' : ''}
       ${paths.length ? '<br>'+paths.join(' · ') : ''}</li>`
   }).join('')
-  return `${programForecast(g)}
+  return `${archive?'<p>Die Angebote und früheren Einzelnachweise werden separat geprüft. Sie zählen nicht als Abnahmen im neuen Zuschnitt.</p>':programForecast(g)}
     ${githubLink(g.dossier,'Dossier')}<a href="./lernfluss/">Prüfungen und CI</a>
     <details id="evidence"><summary>${arrow}Wie wird gezählt?</summary>
       <ul><li>Ein Lernweg zählt, wenn die Vorbereitung bis zur selbstständigen Anwendung auf Abiturniveau geprüft ist. Jede Einheit hat ihr eigenes Lernziel.</li>
-      <li>Ein Baustein zählt einmal, sobald seine Idee in einem geprüften Angebot mit eigener Aufgabe, Übung und Lernkarte belegt ist. Weitere Angebote derselben Einheit zählen jeweils für sich.</li>
+      <li>Ein früherer Einzelnachweis zählt einmal, sobald die Idee in einem geprüften Angebot mit eigener Aufgabe, Übung und Lernkarte belegt ist. Weitere Angebote derselben Einheit zählen jeweils für sich.</li>
       <li>Eine Einheit zählt einmal, wenn Lernversprechen, Lernweg, Abschluss und Coach-Chat für alle zugehörigen Angebote geprüft sind. Der Meilenstein M8 setzt für das ganze Fach gültiges M7 und vollständige Nachweise voraus.</li>
       <li>${num(g.places.length)} von ${num(g.placesTotal)} vollständig geprüft. Ein Land zählt, wenn in beiden Fächern alle angebotenen Stufen und Kursvarianten geprüft sind. Für den Fachkurs ohne Landeswahl gilt dasselbe.</li>
       ${!g.known || !g.placesKnown || g.pathTotal == null ? '<li>Die zentrale Auswertung erfasst den Umfang noch nicht vollständig. Angezeigt werden nur belegte Abschlüsse.</li>' : ''}
@@ -713,6 +762,120 @@ function goalSprint({current,proposal}) {
     <article class="week panel">${current ? sprintPoints(current) : 'Aktuell ist kein Sprint bestätigt.'}
     ${current?.decision ? `<p class="small">${html(current.decision)}</p>` : ''}</article>${plan}`
 }
+const labels = ['leer','angefangen','alle Teile da','abgenommen']
+const view = new URLSearchParams(location.search).get('seite') || 'gesamt'
+let selectedBlock, deadline
+function showOverview(o) {
+  const {blocks,day,delta} = o
+  const states = labels.map((_,i)=>blocks.filter(b=>b.state===i).length)
+  const total = blocks.length
+  const sum = f=>blocks.reduce((n,b)=>n+Number(f(b)),0)
+  const targets = sum(b=>b.targets)
+  const rows = [
+    ['Abnahmen','Unabhängig im neuen Zuschnitt geprüft',states[3],total],
+    ['Abschluss&shy;aufgaben','Gleiche Prüfziele, davon '+num(sum(b=>!!b.released))+' freigegeben',sum(b=>b.tasks>0),total],
+    ['Lernkarten','Bausteine mit mindestens einem Kartenbezug',sum(b=>b.cards>0),total],
+    ['Übungen','Lernziele mit mindestens einer Übung',sum(b=>b.exercises),targets],
+  ]
+  const legend = [3,2,1,0]
+  const terms = ['5','6','7','8','9','10','E1','E2','Q1','Q2','Q3','frei']
+  function tiles(term,subject) {
+    return '<div class="tiles">'+blocks.filter(b=>b.term===term && b.subject===subject).map(b=>
+      `<button class="s${b.state}" data-block="${html(b.id)}" aria-pressed="false" aria-controls="block-info"
+       aria-label="${subject==='M'?'Mathematik':'Physik'} · ${html(term)} · ${html(b.name)} · ${labels[b.state]}"></button>`
+    ).join('')+'</div>'
+  }
+  $('overview').innerHTML = `
+    <div class="panel">
+      <div class="split"><h2><strong class="total">${num(total-states[3])} von ${num(total)}</strong> Bausteinen offen</h2>
+      <span class="small">${o.provisional?'Vorläufiger Zuschnitt · lokale Kurskarten':'Zuschnitt auf main'} · ${num(targets)} Lernziele</span></div>
+      <div class="track" aria-hidden="true">${legend.map(i=>`<i class="s${i}" style="flex:${states[i]}"></i>`).join('')}</div>
+      <div class="legend">${legend.map(i=>`<span><i class="s${i}"></i><b>${num(states[i])}</b> ${labels[i]}</span>`).join('')}</div>
+      <p class="small footnote">Nur unabhängige Abnahmen zählen als Fortschritt. Frühere Nachweise bleiben bis zur Prüfung der Übertragbarkeit getrennt.</p>
+    </div>
+    <div class="panel">
+      <div class="split"><h2>Arbeit und Tempo</h2><label>Zieldatum <input type="date" id="deadline"></label></div>
+      <table id="pace"><thead><tr><th>Arbeit</th><th>Da</th><th>Offen</th><th>Letzte 7 Tage</th><th>Nötig je Woche</th></tr></thead><tbody></tbody></table>
+      <p class="small footnote" id="pace-note"></p>
+      <details class="small footnote" id="counting"><summary>${arrow}Wie wird gezählt?</summary>
+        <p>Jeder Baustein zählt einmal. „Alle Teile da“ heißt, dass auf main eine Aufgabe genau dieselben Ziel-IDs prüft, mindestens eine Karte zugeordnet ist und jedes Ziel eine Übung hat. Auch eine Teilaufgabe zählt als Anfang.</p>
+        <p>Von den ${num(rows[1][2])} Bausteinen mit gleichen Prüfziel-IDs haben ${num(sum(b=>!!b.released))} eine freigegebene Aufgabe. Ob die Aufgabe zum Kurs passt, eine Rückwärtsfrage und eine Deutung enthält und die Karten ausreichen, bleibt fachlich zu prüfen. Lokale Aufgaben zählen nie.</p>
+        <p>Die Veränderung ist der Saldo auf der Hauptlinie von main. Beide Stände werden mit derselben Bausteinliste verglichen. Das gewählte Datum dient zum Rechnen. Eine belastbare Terminprognose braucht genügend Abnahmen.</p>
+      </details>
+    </div>
+    <div class="panel">
+      <div class="split"><h2>Alle Bausteine</h2><span class="small">Ein Feld je Baustein. Antippen zeigt, was noch fehlt.</span></div>
+      <div id="block-info" role="status"><strong>Was fehlt noch?</strong><br>Wähle ein Feld, um die Leitfrage und die vorhandenen Materialien zu sehen.</div>
+      <div class="blocks"><span></span><strong>Mathematik · ${num(sum(b=>b.subject==='M'))}</strong><strong>Physik · ${num(sum(b=>b.subject==='P'))}</strong>
+      ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':t.length<=2?'Klasse '+t:t}</span>${tiles(t,'M')}${tiles(t,'P')}`).join('')}</div>
+    </div>`
+  const input = $('deadline')
+  const iso = stamp=>new Date(stamp).toISOString().slice(0,10)
+  const start = Date.parse(day)
+  input.min = iso(start+86400000)
+  if (deadline===undefined) {
+    try {deadline=localStorage.getItem('skillpilot-progress-date')} catch {}
+    deadline ||= day<'2027-06-30'?'2027-06-30':iso(start+182*86400000)
+  }
+  input.value = deadline
+  function pace() {
+    const days = (input.valueAsNumber-start)/86400000
+    $('pace').tBodies[0].innerHTML=rows.map(([name,meaning,count,all],i)=>{
+      const open = all-count
+      const change = delta ? (delta[i]>0?'+':'')+num(delta[i]) : '–'
+      return `<tr><th scope="row">${name}<small>${meaning}</small></th><td>${num(count)}</td><td>${num(open)}</td>
+        <td>${change}</td><td>${days>0?num(Math.ceil(open*7/days)):'–'}</td></tr>`
+    }).join('')
+    $('pace-note').textContent = (!(days>0)?'Bitte ein künftiges Datum wählen. ':'') +
+      (o.reset?'Neuer Zuschnitt. Die Messung beginnt am '+date(o.reset,{dateStyle:'long'})+' neu. ':'') +
+      (delta?'Saldo auf main'+(o.since?' seit '+date(o.since):'')+'. Der Wochenbedarf ist aufgerundet.':'Noch kein vergleichbarer Sieben-Tage-Stand.')
+  }
+  input.oninput=()=>{
+    deadline=input.value
+    if (input.validity.valid && deadline) try {localStorage.setItem('skillpilot-progress-date',deadline)} catch {}
+    pace()
+  }
+  pace()
+  const grid=$('overview').querySelector('.blocks')
+  function select(tile) {
+    if (!tile) return
+    const b=blocks.find(b=>b.id===tile.dataset.block)
+    selectedBlock=b.id
+    grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false')
+    tile.setAttribute('aria-pressed','true')
+    const task=b.tasks?(b.released?'Zielmenge passt, freigegeben':'Zielmenge passt, Freigabe offen'):b.partial?'nur Teilziele':'fehlt'
+    $('block-info').innerHTML=`<strong>${html(b.name)} · ${labels[b.state]}</strong> &nbsp; ${html(b.question)}<br>
+      Aufgabe · ${task} &nbsp; Lernkarten · ${num(b.cards)} &nbsp; Übungen · ${num(b.exercises)} von ${num(b.targets)} Zielen`
+  }
+  grid.onclick=grid.onfocusin=e=>select(e.target.closest('[data-block]'))
+  grid.onpointerover=e=>{if (e.pointerType==='mouse') select(e.target.closest('[data-block]'))}
+  select(Array.from(grid.querySelectorAll('button')).find(b=>b.dataset.block===selectedBlock))
+}
+
+function switchPage(data) {
+  const active = Boolean(data.overview)
+  $('sections').hidden = !active
+  $('original-nav').hidden = active
+  const page = ['kurse','rueckblick','produktbaum'].includes(view) ? view : 'gesamt'
+  $('overview').hidden = !active || page!=='gesamt'
+  $('metrics').hidden = $('sprint').hidden = $('review').hidden = false
+  if (!active) return
+  const titles = {gesamt:'Gesamtblick',kurse:'Kursangebote',rueckblick:'Rückblick',produktbaum:'Produktbaum'}
+  $('sections').innerHTML=Object.entries(titles).map(([id,title])=>
+    `<a href="?seite=${id}" ${page===id?'aria-current="page"':''}>${title}</a>`
+  ).join('')+'<a href="./lernfluss/">Prüfungen und CI</a>'
+  $('metrics').hidden = $('basis').hidden = $('barriers').hidden = page!=='kurse'
+  $('products').hidden = $('extras').hidden = page!=='produktbaum'
+  $('sprint').hidden = page!=='gesamt'
+  $('review').hidden = page!=='rueckblick'
+  if (page==='gesamt') showOverview(data.overview)
+  if (page==='produktbaum') {
+    $('tree').innerHTML=data.root.children.map(node=>product(node,1)).join('')
+    $('products').querySelector('.rule').textContent='Technischer Rückblick nach Einheiten und Ländern. Der Gesamtblick zählt jeden Baustein einmal.'
+  }
+  if (page!=='gesamt') document.querySelector('.intro h1').textContent=titles[page]
+}
+
 function renderGoals(data, sprints) {
   const g = data.learningGoals
   document.body.classList.toggle('goals-view',Boolean(g))
@@ -726,8 +889,8 @@ function renderGoals(data, sprints) {
     ? githubLink('https://github.com/enpasos/skillpilot/commit/'+g.head,'main · '+html(g.head.slice(0,10)))
     : 'Jede Lerneinheit soll das Niveau des Kurses Lineare Algebra erreichen.'
   if (g) {
-    $('metrics').innerHTML = goalSummary(g)
-    $('basis').innerHTML = basis(g)
+    $('metrics').innerHTML = goalSummary(g, Boolean(data.overview))
+    $('basis').innerHTML = basis(g, Boolean(data.overview))
     $('sprint').innerHTML = goalSprint(sprints)
     $('barriers').innerHTML = barriers(g.obstacles)
     $('tree').replaceChildren()
@@ -756,6 +919,7 @@ function render(data) {
   }
   targets = new Set((sprints.current?.goals || []).filter(goal=>!goal.withdrawn).map(goal=>goal.node))
   renderGoals(data,sprints)
+  switchPage(data)
   $('weeks').innerHTML = (sprints.review || []).map(s=>week(s,Boolean(data.learningGoals))).join('') || '<p class="empty">Noch keine abgeschlossene Woche.</p>'
   const message = (data.sunday || '').trim().split(/\r?\n/).slice(0,10).join('\n')
   $('sunday-message').textContent = message
@@ -773,7 +937,7 @@ function render(data) {
 let revision = ''
 function update(data) {
   if (data?.root) {
-    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday,data.learningGoals])
+    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday,data.learningGoals,data.overview])
     if (revision !== key) {
       render(data)
       revision = key
