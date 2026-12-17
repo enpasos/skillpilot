@@ -468,9 +468,9 @@ try {
   assert.notEqual(highlightedOrder.color, unrelatedOrder.color, 'selection still highlights the adjacent order in blue')
   assert.ok(parseFloat(highlightedOrder.width) > parseFloat(unrelatedOrder.width), 'selection still emphasizes adjacent order lines')
   await page.screenshot({ path: join(artifacts, '02-native-order-unrelated-selection.png') })
-  assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'a level above that holds only this one is no place to go back to')
-  await page.getByRole('navigation', { name: 'Aktuelle Kartenebene' }).getByRole('button', { name: 'Meine Lernziele', exact: true }).click()
+  await page.getByRole('button', { name: 'Zurück zu: Meine Lernziele', exact: true }).click()
   await scope(page, mapRoot)
+  assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'nothing is above the top level')
   assert.deepEqual(await page.locator('.lum-node[data-entry-id]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-entry-id'))),
     [section.stageUnit], 'subjects are filters, not nodes: the root shows one Sekundarstufe II')
   await node(page, section.stageUnit).dblclick({ delay: 100 })

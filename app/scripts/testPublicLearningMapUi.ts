@@ -71,7 +71,10 @@ try {
     const box = (id: string) => dialog.locator(`.lum-node[data-entry-id="${entryId(id)}"]`)
     await board(top.id).waitFor()
     assert.equal(new URL(page.url()).searchParams.get('map'), '1')
-    assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'the course is the top level')
+    await page.getByRole('button', { name: 'Zurück zu: Lernziele', exact: true }).click()
+    await dialog.locator('.lum-node').first().waitFor()
+    await box(top.id).locator('.lum-node-open').click()
+    await board(top.id).waitFor()
     assert.match(await box(part).locator('.lum-node-meta').innerText(), new RegExp(`${units(part).length} Einheiten`), 'a box says what it holds')
 
     await box(part).locator('.lum-node-open').click()
@@ -115,6 +118,23 @@ try {
     await page.getByTestId('guest-other-curricula').click()
     await page.locator('form').first().waitFor()
     assert.equal(new URL(page.url()).search, '?choose=explorer', 'every other curriculum stays within reach')
+
+    if (!phone) {
+      await page.goto(`${origin}/explorer?l=${courseId}&map=1`)
+      await board(top.id).waitFor()
+      await box(part).locator('.lum-node-open').click()
+      await board(part).waitFor()
+      await box(unit).locator('.lum-node-open').click()
+      await board(unit).waitFor()
+      // The second click comes before the Cockpit has rendered the address of the first one.
+      await box(ordinary).locator('.lum-node-main').evaluate((element: HTMLElement) => {
+        element.click()
+        requestAnimationFrame(() => element.click())
+      })
+      await dialog.waitFor({ state: 'hidden' })
+      await page.waitForFunction(() => !location.search.includes('map=1'))
+      assert.equal(new URL(page.url()).pathname, `/explorer/${ordinary}`, 'a quick double click opens the goal, not the course')
+    }
 
     assert.deepEqual(requests.filter(request => !request.startsWith('GET ')), [], 'nothing is written')
     assert.deepEqual(requests.filter(request => /learners|updates/u.test(request)), [], 'nothing about the remembered learner is read')

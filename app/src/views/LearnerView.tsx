@@ -3738,9 +3738,11 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   const finishLearningMapSession = () => {
     if (learningMapDialogRef.current?.open) return
     setIsLearningMapOpen(false)
-    if (guest && opensLearningMapAtOnce(location.search)) {
+    // Two quick clicks select and open a goal before this view has rendered its address: read the address itself.
+    const address = window.location
+    if (guest && opensLearningMapAtOnce(address.search)) {
       // The address now names the goal, so that a reload shows it.
-      navigate({ pathname: location.pathname, search: withoutOpenMapParameter(location.search) }, { replace: true })
+      navigate({ pathname: address.pathname, search: withoutOpenMapParameter(address.search) }, { replace: true })
     }
     const session = learningMapSessionRef.current
     learningMapSessionRef.current = null
