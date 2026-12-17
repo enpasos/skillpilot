@@ -11,7 +11,7 @@ const ruleSources = [
   'app/scripts/lib/learningUnitContracts.ts', 'app/src/utils/boardOrder.ts', 'app/src/utils/catalogLearningUnits.ts',
 ]
 /** Recorded evidence the award rests on. The coach conversations of single units belong to M9. */
-const evidence = /^(?:curriculum_manifest\.json|goal-visualization-qa\.json|json\/[\w.-]+\.json|reviews\/(?:course-map|understanding|recall)\/[\w.-]+|reviews\/units\/(?:runs|manual|autopilot)\.json)$/
+const evidence = /^(?:curriculum_manifest\.json|goal-visualization-qa\.json|json\/[\w.-]+\.json|reviews\/(?:course-map|understanding|recall)\/[\w.-]+\.\w+|reviews\/units\/(?:runs|manual|autopilot)\.json)$/
 const required = ['curriculum_manifest.json', 'goal-visualization-qa.json', 'reviews/course-map/review.json',
   'reviews/understanding/review-index.json', 'reviews/recall/decisions.json', 'reviews/units/runs.json']
 
