@@ -795,8 +795,19 @@ const EARLY_MOTION_OCCURRENCES = 6 * (1 + 2 + 2)
 // The six Bavarian projections add mean acceleration. ST promotes the model
 // from preparation to a target in six projections outside the national selector.
 const ACCELERATION_OCCURRENCES_PER_LAND = 6
+// The new resistance skill is a target in every lower-stage projection scope.
+// Only that skill enters the route count. Its exam is an endpoint, the deck is practice.
+const RESISTANCE_ROUTE_OCCURRENCES = 106
+const RESISTANCE_TERMINAL = 'af4ed192-0202-509a-8e01-8c23844aa54c'
+const DISCHARGE_TERMINALS = [
+  'bba51b09-e00f-5ee2-ad45-64b88327d54e',
+  '940f7db8-a810-5aca-9a11-a612c8ba00b7',
+]
+const FLASH_TERMINAL_TASK = 'cf93e0c9-f911-5305-af90-07dbb5c9f6fa'
 const EXPECTED_PHYSICS_SEKI_PROJECTED_ROUTE_TARGET_OCCURRENCES = 9233 + 12 + 3 + 84 + 52 + EARLY_MOTION_OCCURRENCES + 2 * ACCELERATION_OCCURRENCES_PER_LAND
+  + RESISTANCE_ROUTE_OCCURRENCES
 const EXPECTED_PHYSICS_SEKI_PROFILE_SELECTED_TARGET_OCCURRENCES = 8739 + 84 + 52 + ACCELERATION_OCCURRENCES_PER_LAND
+  + RESISTANCE_ROUTE_OCCURRENCES
 const EXPECTED_PHYSICS_SEKI_PROFILE_SELECTOR_EXCLUDED_OCCURRENCES = 494 + 12 + 3 + EARLY_MOTION_OCCURRENCES + ACCELERATION_OCCURRENCES_PER_LAND
 const EXPECTED_PHYSICS_SEKI_PROFILE_SELECTOR_EXCLUDED_UNIQUE_GOALS = 61 + 2
 const EXPECTED_PHYSICS_SEKI_ADDED_TARGET_OCCURRENCES = new Map([
@@ -6656,7 +6667,26 @@ function withMotion(rule: BellMvRouteRule): BellMvRouteRule {
       metrics.visibleProjectedRouteTargetGoalOccurrencesExcludedByProfileSelector + projected,
   } }
 }
-assert.deepEqual(routeMetrics, withMotion(bellMvSamples.bellAndMv.cqr104).metrics)
+// Each full national course adds the charge skill, its deck, the measured
+// discharge and the flash. Only LK adds the differential equation exam.
+// All of those stay out of Sek I in each of the 17 stage authorities.
+const upperCircuitTargets = [DISCHARGE_ATLAS_TARGET, '3701f1c3-aa3d-59e9-8cfc-cac6df053f0c',
+  DISCHARGE_TERMINALS[0], FLASH_TERMINAL_TASK]
+const upperCircuitLk = [...upperCircuitTargets, DISCHARGE_TERMINALS[1]]
+function withMotionAndCircuits(rule: BellMvRouteRule): BellMvRouteRule {
+  const prior = withMotion(rule)
+  const { metrics } = prior
+  const excluded = 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority'
+  return { ...prior, metrics: { ...metrics,
+    [excluded]: metrics[excluded] + lowerAuthorities.length * (upperCircuitTargets.length + upperCircuitLk.length),
+    requiredTerminalAutonomyGoals: metrics.requiredTerminalAutonomyGoals + 1,
+    minimumRequiredTerminalAutonomyGoals: metrics.minimumRequiredTerminalAutonomyGoals + 1,
+    visibleSelectedAtomicGoalOccurrences: metrics.visibleSelectedAtomicGoalOccurrences + RESISTANCE_ROUTE_OCCURRENCES,
+    visibleProfileSelectedAtomicGoalOccurrences: metrics.visibleProfileSelectedAtomicGoalOccurrences + RESISTANCE_ROUTE_OCCURRENCES,
+    visibleProjectedRouteTargetGoalOccurrences: metrics.visibleProjectedRouteTargetGoalOccurrences + RESISTANCE_ROUTE_OCCURRENCES,
+  } }
+}
+assert.deepEqual(routeMetrics, withMotionAndCircuits(bellMvSamples.bellAndMv.cqr104).metrics)
 
 const w1VectorContexts = new Map(w1VectorMeasured.authorityContexts.map(row => [row.scope, row]))
 assert.equal(w1VectorContexts.size, 51)
@@ -6765,6 +6795,20 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
     assert(!upperProfile.terminalAutonomyGoalIds?.includes(skillGoalId))
     assert(!upperProfile.terminalAutonomyGoalIds?.includes(deckGoalId))
   }
+  assert(currentRouteProfile.terminalAutonomyGoalIds?.includes(RESISTANCE_TERMINAL))
+  for (const id of DISCHARGE_TERMINALS) assert(upperProfile.terminalAutonomyGoalIds?.includes(id))
+  assert(!upperProfile.terminalAutonomyGoalIds?.includes(FLASH_TERMINAL_TASK))
+  // Check each side of the stage cut independently of the aggregate offsets.
+  for (const [file, expected] of [
+    ...lowerAuthorities.map(path => [path, []] as const),
+    ['curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-gk.view.json', upperCircuitTargets],
+    ['curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-lk.view.json', upperCircuitLk],
+  ] as const) {
+    const view = normalizeCompositionView(readJson(file))
+    const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, physicsAndMathGoalById)
+    assert(targetGoalIds.has(RESISTANCE_ATLAS_TARGET) && targetGoalIds.has(RESISTANCE_TERMINAL), file)
+    assert.deepEqual(upperCircuitLk.filter(id => targetGoalIds.has(id)), expected, file)
+  }
   const ids = bellMvRoute.goalIds
   function measure(landscape: SkillLandscape, id: 'CQR-104' | 'CQR-203', compilation = applicabilityCompilation): BellMvRouteRule {
     const documents = completeCatalog.map(doc => doc.landscapeId === landscape.landscapeId ? landscape : doc)
@@ -6791,27 +6835,27 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
   }
   const withoutBell = excludeFromJurisdictions([ids.bell])
   const withoutMv = excludeFromJurisdictions([ids.mvUnderstanding, ids.mv])
-  assert.deepEqual(measure(currentPhysics, 'CQR-104'), withMotion(bellMvSamples.bellAndMv.cqr104))
-  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), withMotion(bellMvSamples.baseline.cqr104))
-  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutMv), withMotion(bellMvSamples.bell.cqr104))
+  assert.deepEqual(measure(currentPhysics, 'CQR-104'), withMotionAndCircuits(bellMvSamples.bellAndMv.cqr104))
+  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutBell), withMotionAndCircuits(bellMvSamples.baseline.cqr104))
+  assert.deepEqual(measure(currentPhysics, 'CQR-104', withoutMv), withMotionAndCircuits(bellMvSamples.bell.cqr104))
 
   // Replay both historical tag controls without Bell. Each must reproduce
-  // its entire predecessor measurement plus the same S1.06 exposure delta.
+  // its entire predecessor measurement plus the same motion and circuit additions.
   const withoutOwnTask = structuredClone(currentPhysics)
   const ownTask = withoutOwnTask.goals.find(goal => goal.id === kk3aRoute.cause.goalId)!
   ownTask.tags = ownTask.tags!.map(tag => tag === 'LK' ? 'GK' : tag)
   assert.deepEqual(measure(withoutOwnTask, 'CQR-104', withoutBell),
-    withMotion({ status: 'pass', metrics: kk3aRoute.metricsBefore }))
+    withMotionAndCircuits({ status: 'pass', metrics: kk3aRoute.metricsBefore }))
   const withGrundkurs = structuredClone(withoutOwnTask)
   const quantumTask = withGrundkurs.goals.find(goal => goal.id === k428Route.cause.goalId)!
   quantumTask.tags = [...k428Route.cause.tagsBefore]
   assert.deepEqual(measure(withGrundkurs, 'CQR-104', withoutBell),
-    withMotion({ status: 'pass', metrics: k428Route.metricsBefore }))
+    withMotionAndCircuits({ status: 'pass', metrics: k428Route.metricsBefore }))
 
   // Both S1.06 extensions and the S1.07 handover remain complete in every historical Bell/MV counterexample.
   assert(upperProfile.terminalAutonomyGoalIds?.includes(handover.goalId))
   assert(upperProfile.terminalAutonomyGoalIds?.includes(motionClosingId))
-  const addedTerminals = motionExtensions.length + 2
+  const addedTerminals = motionExtensions.length + 2 + DISCHARGE_TERMINALS.length
   function withExtensions(rule: BellMvRouteRule): BellMvRouteRule {
     const { terminalAutonomyGoals, releasedCoverageCompleteExamData } = rule.metrics
     return { ...rule, metrics: { ...rule.metrics,
@@ -6828,7 +6872,8 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
 const legacySelectedGoalIds = currentPhysics.goals.filter(legacyRouteProfile.goalSelector).map(goal => goal.id)
 const currentSelectedGoalIds = currentPhysics.goals.filter(currentRouteProfile.goalSelector).map(goal => goal.id)
 assert(legacySelectedGoalIds.includes(film.skillGoalId))
-assert.equal(legacySelectedGoalIds.filter(id => id !== film.skillGoalId).length, 102)
+assert(legacySelectedGoalIds.includes(RESISTANCE_ATLAS_TARGET))
+assert.equal(legacySelectedGoalIds.filter(id => id !== film.skillGoalId && id !== RESISTANCE_ATLAS_TARGET).length, 102)
 assert(legacySelectedGoalIds.includes(DIRECTED_QUANTITY_GOAL_ID))
 for (const id of W1_ADDED_ATLAS_TARGET_IDS) assert(legacySelectedGoalIds.includes(id))
 assert.deepEqual(
@@ -6846,6 +6891,11 @@ assert.deepEqual(
   ].sort(compareCodePoints),
   'The current shared Physics Sek-I lane retains the reviewed split/semiconductor targets and the eight reviewed stage-plan additions',
 )
+const resistanceRoutes = evaluateRouteProfile(currentPhysics, {
+  ...currentRouteProfile, goalSelector: goal => goal.id === RESISTANCE_ATLAS_TARGET,
+}, applicabilityCompilation).rules.find(rule => rule.id === 'CQR-104')!.metrics!
+assert.equal(resistanceRoutes.evaluatedProjectionScopes, RESISTANCE_ROUTE_OCCURRENCES)
+assert.equal(resistanceRoutes.visibleProfileSelectedAtomicGoalOccurrences, RESISTANCE_ROUTE_OCCURRENCES)
 const addedTargetOccurrences = new Map([...EXPECTED_PHYSICS_SEKI_ADDED_TARGET_OCCURRENCES.keys()].map(goalId => {
   const measured = evaluateRouteProfile(currentPhysics, {
     ...currentRouteProfile, goalSelector: goal => goal.id === goalId,
