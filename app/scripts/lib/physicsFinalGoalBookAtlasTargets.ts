@@ -13,6 +13,8 @@ const REQUIRED_ATLAS_TARGETS = [
   ...FINAL_CHILD_IDS,
   'ec183d9d-9d14-534c-a106-b788f3c8844a',
   'fb45c7a0-61e2-553b-aeac-5c815b1870b7',
+  '14fc5a25-0c9b-510f-8bdc-b3ec14704d07',
+  '6d9cfc4f-2464-5ca6-9e50-361fa4cf658e',
   '19872eeb-cfb0-5251-9a54-faaccb780fe1', // Mean acceleration from two velocity measurements.
 ] as const
 

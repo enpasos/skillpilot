@@ -123,6 +123,11 @@ def kind_of(goal):
     return "opening" if goal.get("semanticKind") == "orientation" else "goal"
 
 
+def task_coverage_ids(goal):
+    """Use prerequisites only for legacy tasks without a coverage field. An empty list claims no goals."""
+    return (goal.get("examData") or {}).get("coveredGoalIds", goal.get("requires")) or []
+
+
 def atoms_below(goal_id, goals, seen=None):
     seen = set() if seen is None else seen
     if goal_id not in goals or goal_id in seen:
@@ -537,8 +542,7 @@ def unit_counter(sections, goals, live):
         near = own[key]["goal"].union(*(own[id(c)]["goal"] for c in section.children))
         closed[key] = set()
         for task in own[key]["task"]:
-            exam = goals[task].get("examData") or {}
-            closed[key] |= near & set(exam.get("coveredGoalIds") or goals[task].get("requires") or [])
+            closed[key] |= near & set(task_coverage_ids(goals[task]))
         units = [child for child in section.children if below[id(child)]]
         if len(units) > 1:  # a board: its units need an order that no requirement and no authored step contradicts
             home = {goal_id: child.id for child in units for goal_id in below[id(child)]}

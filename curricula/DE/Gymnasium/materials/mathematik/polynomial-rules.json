@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+      "de": {
+        "title": "Woran erkennst du die passende Ableitungsregel?",
+        "prompt": "Du kennst die Steigung als Grenzwert. Ableitungsregeln fassen zusammen, was beim Bilden dieses Grenzwerts herauskommt. Eine Zahl als konstanter Funktionswert hat Steigung null. Für eine Potenz mit natürlichem Exponenten $n\\ge1$ gilt $(x^n)'=nx^{n-1}$. Die Zahl $e\\approx2{,}718$ ist so gewählt, dass $(e^x)'=e^x$ gilt. Die Steigungen von Summanden werden addiert, konstante Faktoren bleiben stehen.\n\nZwei Modelle für ein Signal lauten $P(t)=3t^2+2t^3-1$ und $E(t)=3e^t-1$. Bestimme die beiden Änderungsraten. Ein Teammitglied benutzt bei beiden Modellen die Potenzregel. Erkläre, woran du den Fehler erkennst. Wie unterscheiden sich die Raten beim Start bei $t=0$?",
+        "hint": "Steht die Zeit in der Basis oder im Exponenten? Welchen Beitrag leistet die feste Verschiebung?",
+        "solution": "Bei $t^2$ und $t^3$ ändert sich die Basis. Die Exponenten stehen fest. Aus $3t^2$ wird $6t$, aus $2t^3$ wird $6t^2$. Bei $e^t$ bleibt die Basis fest und der Exponent ändert sich. Hier gilt die Regel für die Exponentialfunktion. Die feste Verschiebung hat in beiden Modellen die Steigung null.\n\n$P'(t)=6t+6t^2$ und $E'(t)=3e^t$. Weil $e^0=1$, beginnt das zweite Signal mit der Rate $3$, das erste mit der Rate $0$.",
+        "evidenceCriteria": [
+          "Unterscheide die Rolle der Zeit in den beiden Termen.",
+          "Begründe für jeden Summanden die gewählte Regel.",
+          "Vergleiche die beiden Änderungsraten am Anfang."
+        ]
+      },
+      "en": {
+        "title": "How do you choose a differentiation rule?",
+        "prompt": "You know the slope as a limit. Differentiation rules summarise the results of taking this limit. A constant function has slope zero. For a power with an integer exponent $n\\ge1$, $(x^n)'=nx^{n-1}$. The number $e\\approx2.718$ is chosen so that $(e^x)'=e^x$. Add the derivatives of the terms in a sum and keep constant factors.\n\nTwo models for a signal are $P(t)=3t^2+2t^3-1$ and $E(t)=3e^t-1$. Find both rates of change. A teammate uses the power rule for both models. How can you spot the mistake? How do the rates compare at the start, when $t=0$?",
+        "hint": "Is time in the base or in the exponent? What does the constant shift contribute?",
+        "solution": "In $t^2$ and $t^3$ the base changes. The exponents are fixed. The derivative of $3t^2$ is $6t$ and that of $2t^3$ is $6t^2$. In $e^t$ the base stays fixed while the exponent changes. The exponential rule applies. The constant shift has slope zero in each model.\n\n$P'(t)=6t+6t^2$ and $E'(t)=3e^t$. Since $e^0=1$, the second signal starts at a rate of $3$ and the first at $0$.",
+        "evidenceCriteria": [
+          "Distinguish the role of time in the two expressions.",
+          "Justify the rule for each term.",
+          "Compare the rates of change at the start."
+        ]
+      }
+    },
+    {
+      "goalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+      "de": {
+        "title": "Was wird aus der Startzahl?",
+        "prompt": "Zu Beginn sind 18 Tropfen einer Flüssigkeit in einem Gefäß. Für die ersten zwei Minuten beschreibt $V(t)=18+5t+3t^2$ die Menge in Tropfen, $t$ in Minuten. Wie schnell nimmt sie nach einer Minute zu? Leite zuerst den Term ab und erkläre, was bei jedem Summanden passiert. Was würde sich an der Rate ändern, wenn zu Beginn 25 Tropfen im Gefäß wären und der Zufluss gleich bliebe?",
+        "hint": "Welcher Summand ändert sich überhaupt nicht? Für positive ganze Exponenten gilt die Potenzregel. Multipliziere mit dem bisherigen Exponenten und senke ihn um eins. Welcher Faktor stand vorher schon vor der Potenz?",
+        "solution": "Nach der Summenregel darfst du jeden Summanden einzeln ableiten. Die 18 ist konstant, also ist ihr Beitrag null. Nach der Faktorregel bleiben 5 und 3 stehen. Aus $t$ wird 1 und aus $t^2$ wird nach der Potenzregel $2t$. Daher gilt $V^\\prime(t)=0+5\\cdot1+3\\cdot2t=5+6t$. Nach einer Minute sind das 11 Tropfen je Minute. Die neue Startmenge hebt alle Mengen um sieben Tropfen an. Die Rate bleibt gleich.",
+        "evidenceCriteria": [
+          "Nenne für alle Summanden die passende Regel.",
+          "Vereinfache die Rate und setze die Zeit ein.",
+          "Erkläre die Wirkung einer anderen Startmenge."
+        ]
+      },
+      "en": {
+        "title": "What happens to the starting amount?",
+        "prompt": "A container holds 18 drops of liquid at the start. For the first two minutes $V(t)=18+5t+3t^2$ models the amount in drops, with $t$ in minutes. How fast is the amount increasing after one minute? Differentiate first and explain what happens to each term. Would the rate change if the container started with 25 drops and the inflow stayed the same?",
+        "hint": "Which term never changes? For a positive integer exponent the power rule says to multiply by the old exponent and decrease the exponent by one. Which factor was already in front of the power?",
+        "solution": "The sum rule lets you differentiate the terms separately. The constant 18 contributes zero. The constant multiple rule keeps 5 and 3 as factors. The derivative of $t$ is 1, and by the power rule the derivative of $t^2$ is $2t$. Thus $V^\\prime(t)=0+5\\cdot1+3\\cdot2t=5+6t$. After one minute this gives 11 drops per minute. The new starting amount adds seven drops at every time. The rate stays the same.",
+        "evidenceCriteria": [
+          "Name the appropriate rule for each term.",
+          "Simplify the rate and substitute the time.",
+          "Explain the effect of a different starting amount."
+        ]
+      }
+    },
+    {
+      "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+      "de": {
+        "title": "Warum rückt die Drei nach vorn?",
+        "prompt": "Ein Würfel hat die Kantenlänge $x>0$. Jede Kante wächst um $h$. Vergleiche die Änderung des Volumens je Änderung der Kantenlänge mit der eines Quadrats der Seitenlänge $x$ und seiner Fläche. Was folgt für die Ableitung von $x^3$ und $x^2$? Formuliere die vermutete Potenzregel und nenne die Grenze deiner Begründung.",
+        "hint": "Bilde den Quotienten aus der jeweiligen Änderung und $h\\ne0$. Um $(x+h)^3$ auszumultiplizieren, rechne zuerst $(x+h)^2$ aus und multipliziere noch einmal mit $(x+h)$. Was bleibt nach dem Kürzen, wenn du auch kleine negative $h$ zulässt?",
+        "solution": "Beim Würfel ist die Änderung $3x^2h+3xh^2+h^3$. Durch $h\\ne0$ teilen ergibt $3x^2+3xh+h^2$. Für $h\\to0$ von beiden Seiten bleibt $3x^2$. Beim Quadrat ist die Änderung $2xh+h^2$, geteilt durch $h$ also $2x+h$. Die Ableitung ist $2x$. Die Steigungen passen zur Potenzregel $(x^n)^\\prime=nx^{n-1}$. Die Rechnung begründet die Fälle 2 und 3. Dieselbe Algebra gilt auch für $x\\le0$, obwohl das keine positiven Längen sind. Andere Exponenten brauchen noch eine Begründung.",
+        "evidenceCriteria": [
+          "Bilde beide Differenzenquotienten und erkläre das Kürzen.",
+          "Begründe die Steigungen durch Annäherung von beiden Seiten.",
+          "Unterscheide die allgemeine Regel von den geprüften Beispielen."
+        ]
+      },
+      "en": {
+        "title": "Why does the three move to the front?",
+        "prompt": "A cube has edge length $x>0$. Its edge length increases by $h$. Compare the change in volume per change in edge length with the corresponding rate for the area of a square of side $x$. What follows for the derivatives of $x^3$ and $x^2$? State the power rule this suggests and say how far your reasoning goes.",
+        "hint": "Divide each change by $h\\ne0$. To expand $(x+h)^3$, first expand $(x+h)^2$ and multiply once more by $(x+h)$. After cancelling, what happens if small negative values of $h$ are allowed as well?",
+        "solution": "For the cube the change is $3x^2h+3xh^2+h^3$. Dividing by $h\\ne0$ gives $3x^2+3xh+h^2$. As $h\\to0$ from both sides this tends to $3x^2$. For the square the change is $2xh+h^2$, which divided by $h$ gives $2x+h$. The derivative is $2x$. These slopes fit the power rule $(x^n)^\\prime=nx^{n-1}$. The calculations establish the cases 2 and 3. The same algebra works for $x\\le0$ even though those values do not represent positive lengths. Other exponents still need justification.",
+        "evidenceCriteria": [
+          "Form both difference quotients and explain the cancellation.",
+          "Use the approach from both sides to justify the slopes.",
+          "Distinguish the general rule from the examples checked."
+        ]
+      }
+    },
+    {
+      "goalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+      "de": {
+        "title": "Lässt sich eine Steigung aufteilen?",
+        "prompt": "Eine Maschine schneidet aus einer rechteckigen Platte eine Fläche aus. Für die Breite $x>2$ beschreibt $A(x)=3x^2-5x$ die Restfläche. Nutze zwei verschiedene Breiten $x$ und $x+h$. Zeige, warum die Ableitung der Restfläche aus den einzelnen Beiträgen entsteht und warum die Faktoren dabei stehen bleiben. Was ändert sich im Argument, wenn du $3$ und $-5$ durch andere feste Zahlen ersetzt?",
+        "hint": "Schreibe die ganze Differenz in eine Klammer. Welche Summanden gehören jeweils zum selben Faktor? Teile jede Gruppe durch dieselbe Änderung der Breite.",
+        "solution": "Für $h\\ne0$ gilt $\\frac{A(x+h)-A(x)}{h}=3\\frac{(x+h)^2-x^2}{h}-5\\frac{(x+h)-x}{h}=3(2x+h)-5$. Die Konstanten lassen sich schon vor dem Grenzübergang ausklammern. Für $h\\to0$ nähern sich die Brüche $2x$ und $1$. Weil beide Grenzwerte existieren, darfst du die Beiträge addieren. Also gilt $A^\\prime(x)=6x-5$. Allgemein führen dieselben Schritte bei festen Zahlen $a$ und $b$ und differenzierbaren Funktionen $f$ und $g$ zur Faktor- und Summenregel $(af+bg)^\\prime=af^\\prime+bg^\\prime$.",
+        "evidenceCriteria": [
+          "Zeige in der Differenz, woher die Vorzeichen kommen.",
+          "Erkläre mit den Brüchen, warum die Faktoren erhalten bleiben.",
+          "Bilde den Grenzwert und begründe die Übertragung auf andere feste Zahlen."
+        ]
+      },
+      "en": {
+        "title": "Can a slope be split into parts?",
+        "prompt": "A machine removes part of a rectangular sheet. For width $x>2$ the remaining area is $A(x)=3x^2-5x$. Use two different widths $x$ and $x+h$. Explain why the derivative comes from the individual contributions and why the factors stay in place. How does the argument change if you replace $3$ and $-5$ with other fixed numbers?",
+        "hint": "Write the entire difference using brackets. Which terms belong to the same factor? Divide each group by the same change in width.",
+        "solution": "For $h\\ne0$ we have $\\frac{A(x+h)-A(x)}{h}=3\\frac{(x+h)^2-x^2}{h}-5\\frac{(x+h)-x}{h}=3(2x+h)-5$. The constants can be factored out before taking the limit. As $h\\to0$ the two fractions tend to $2x$ and $1$. Since both limits exist, the contributions can be added. This gives $A^\\prime(x)=6x-5$. More generally, for fixed numbers $a$ and $b$ and differentiable functions $f$ and $g$ the same steps give the constant multiple and sum rules $(af+bg)^\\prime=af^\\prime+bg^\\prime$.",
+        "evidenceCriteria": [
+          "Explain the signs in the difference.",
+          "Use the fractions to explain why the factors stay in place.",
+          "Take the limit and justify using other fixed numbers."
+        ]
+      }
+    },
+    {
+      "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+      "de": {
+        "title": "Wie schnell steigt die Last zwischen zwei Signalen?",
+        "prompt": "Ein kleiner Kran hebt eine Last. Die Höhe in Zentimetern ist in den ersten fünf Sekunden $s(t)=20+t^3-6t^2+15t$, die Zeit $t$ in Sekunden. Der Kran gibt jeweils bei einer Aufwärtsgeschwindigkeit von 12 cm/s ein Signal. Bestimme die beiden Zeiten und die zugehörigen Höhen. Wie schnell steigt die Last zwischen den Signalen im Mittel?",
+        "hint": "In welcher Gleichung kommt die Geschwindigkeit vor? Stelle sie so um, dass du eine quadratische Gleichung lösen kannst. Mit welchen beiden Messpunkten kannst du anschließend rechnen?",
+        "solution": "Glied für Glied erhalte ich $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. Bei der gesuchten Geschwindigkeit gilt $3t^2-12t+15=12$, also $(t-2)^2=3$. Die Zeiten sind $2-\\sqrt3$ und $2+\\sqrt3$ Sekunden. Für die Probe schreibe ich $s^\\prime(t)=3(t-2)^2+3$. Beide Zeiten liefern 12. Setze ich sie in die Höhe ein, erhalte ich etwa 23,6 cm und 44,4 cm. Die Last gewinnt in etwa 3,46 Sekunden rund 20,8 cm an Höhe. Das sind im Mittel ungefähr 6 cm/s. Genau gerechnet ergibt sich $\\frac{12\\sqrt3}{2\\sqrt3}=6$. An beiden Enden beträgt die Geschwindigkeit 12 cm/s, dazwischen ist sie kleiner.",
+        "evidenceCriteria": [
+          "Erkläre die Ableitung jedes Summanden und vereinfache.",
+          "Finde alle Zeiten mit der gemessenen Geschwindigkeit.",
+          "Vergleiche die momentane Geschwindigkeit mit dem Mittelwert zwischen den Signalen."
+        ]
+      },
+      "en": {
+        "title": "How fast does the load rise between two signals?",
+        "prompt": "A small crane lifts a load. During the first five seconds its height in centimetres is $s(t)=20+t^3-6t^2+15t$, with $t$ in seconds. The crane beeps each time the upward velocity is 12 cm/s. Find both times and the corresponding heights. How fast does the load rise on average between the beeps?",
+        "hint": "Which equation involves the velocity? Rearrange it to obtain a quadratic equation. Which two points can you then use?",
+        "solution": "Term by term I get $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. For the given velocity $3t^2-12t+15=12$, so $(t-2)^2=3$. The times are $2-\\sqrt3$ and $2+\\sqrt3$ seconds. To check I write $s^\\prime(t)=3(t-2)^2+3$. Both times give 12. Substituting into the height function gives about 23.6 cm and 44.4 cm. The load rises about 20.8 cm in about 3.46 seconds, giving an average of about 6 cm/s. Using exact values gives $\\frac{12\\sqrt3}{2\\sqrt3}=6$. At both ends the velocity is 12 cm/s, and in between it is lower.",
+        "evidenceCriteria": [
+          "Explain the derivative of each term and simplify.",
+          "Find all times with the recorded velocity.",
+          "Compare the instantaneous velocity with the average velocity between the beeps."
+        ]
+      }
+    },
+    {
+      "goalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
+      "de": {
+        "title": "Wie schnell wächst das Rechteck?",
+        "prompt": "Ein Rechteck hat zur Zeit $t$ in Sekunden die Seitenlängen $t+1$ und $t^2-1$ in Zentimetern, mit $t>1$. Wenn sich beide Seiten ändern, kommen an zwei Seiten schmale Streifen hinzu. Ihr gemeinsames Eckstück wird beim Übergang zur momentanen Rate vernachlässigbar. Für das Produkt $A=u\\cdot v$ gilt deshalb $A^{\\prime}=u^{\\prime} v+u v^{\\prime}$. Bestimme die momentane Flächenänderung nach zwei Sekunden. Erkläre, wofür die beiden Summanden stehen, und prüfe dein Ergebnis durch Ausmultiplizieren.",
+        "hint": "Wie breit und wie lang ist jeder der beiden Streifen bei einer kleinen Zeitänderung?",
+        "solution": "Die erste Seite wächst mit $1\\,\\mathrm{cm/s}$, die zweite mit $2t\\,\\mathrm{cm/s}$. Zur Zeit $t=2$ sind beide $3\\,\\mathrm{cm}$ lang. Die Beiträge zur Rate sind also $1\\cdot3$ und $3\\cdot4$, zusammen $15\\,\\mathrm{cm^2/s}$. Zur Kontrolle liefert $A(t)=t^3+t^2-t-1$ die Ableitung $3t^2+2t-1$ und damit ebenfalls 15.",
+        "evidenceCriteria": [
+          "Ordne beide Beiträge den Seitenänderungen zu.",
+          "Gib die Rate mit passender Einheit an.",
+          "Kontrolliere sie auf einem zweiten Rechenweg."
+        ]
+      },
+      "en": {
+        "title": "How fast is the rectangle growing?",
+        "prompt": "At time $t$ in seconds the sides of a rectangle measure $t+1$ and $t^2-1$ centimetres, with $t>1$. As both lengths change, two thin strips are added. The small corner where they meet contributes negligibly in the limit used to find the instantaneous rate. For the product $A=u\\cdot v$ this gives $A^{\\prime}=u^{\\prime} v+u v^{\\prime}$. Find the rate of change of the area after two seconds. Explain what each term represents and check by expanding the product.",
+        "hint": "How wide and how long is each strip for a small change in time?",
+        "solution": "The first side grows at $1\\,\\mathrm{cm/s}$ and the second at $2t\\,\\mathrm{cm/s}$. At $t=2$ both are $3\\,\\mathrm{cm}$ long. Their contributions to the rate are $1\\cdot3$ and $3\\cdot4$, giving $15\\,\\mathrm{cm^2/s}$ in total. As a check, $A(t)=t^3+t^2-t-1$ has derivative $3t^2+2t-1$, again giving 15.",
+        "evidenceCriteria": [
+          "Relate each term to the change in one side.",
+          "Give the rate with its unit.",
+          "Check the rate using another calculation."
+        ]
+      }
+    }
+  ]
+}

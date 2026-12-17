@@ -53,6 +53,8 @@ def structure(identifier, label, children):
 
 
 class Normalizer:
+    path_closings = ()
+
     def __init__(self, root=ROOT):
         self.root = Path(root)
         self.goals = {}
@@ -62,6 +64,12 @@ class Normalizer:
         self.he_q3_groups = read(self.root / 'app/scripts/config/math-he-q3-groups.json')
         self.he_q4_groups = read(self.root / 'app/scripts/config/math-he-q4-groups.json')
         self.he_seki_groups = read(self.root / 'app/scripts/config/math-he-seki-groups.json')
+        path_review = read(self.root / 'curricula/DE/Gymnasium/quality/learning-units/'
+                           'math-physics-learning-flow-20261216-path-a-v1/math-view-catalog-delta.actual.json')
+        self.path_closings = tuple(path_review['addedGoalIds'])
+        self.published_excerpts = path_review['publishedExcerpts']
+        self.path_previous_requires = {row['goalId']: row['previous']['requires'] for row in path_review['changes']
+                                       if 'requires' in row['previous']}
         self.math_atoms = set()
         for path in (self.root / 'curricula/DE/Gymnasium/canonical').glob('*.json'):
             goals = read(path).get('goals', [])
@@ -1247,6 +1255,21 @@ class Normalizer:
                     sourcePlacement=['SekII', 'J11'], learningPlacement=['SekI', 'J8'],
                     reason='Same J8 acquisition place as both complete BY course views; SekII target membership retained, before the combined-course J9 linked-events demand.'))
         for parent in [node for root in view['rootNodes'] for node in walk(root) if node['kind'] == 'structure']:
+            # Whole powers prepare square roots. The rational-exponent
+            # application then needs the simplified root terms. If both were
+            # grouped with powers, keep the application with the roots.
+            if parent['id'] == 'math-acquisition-seki-j9-10':
+                prefix = parent['id'] + '-required-foundations-content-'
+                groups = {c['id']: c for c in parent['children'] if c['kind'] == 'structure'}
+                powers = groups.get(prefix + '289db903-2831-45ef-afc2-c0619c91d680')
+                roots = groups.get(prefix + '8a0b0baf-c7e6-43df-a470-f56050ecaa46')
+                rational = '88abc886-cce8-55cf-b86c-eb4ba45a92d7'
+                if powers and roots and direct(powers, rational) and direct(roots, '68505a32-3b1d-57b2-a495-00b4097eb50d'):
+                    ref, = (c for c in powers['children'] if c.get('goalId') == rational)
+                    if not ref.get('acquisitionPlacement') or ref.get('projectionRole') != 'prerequisiteOnly':
+                        raise ValueError('Expected rational powers as a preparation')
+                    powers['children'].remove(ref)
+                    roots['children'].append(ref)
             for rule in getattr(self, 'reviewed_topic_cuts', []):
                 if view.get('scope', {}).get('jurisdiction') not in rule['jurisdictions'] or parent['id'] not in rule['parentIds']:
                     continue
@@ -1714,6 +1737,24 @@ class Normalizer:
         math_learning = seeds | {p for seed in seeds for p in self.prerequisite_closure(seed)}
         paths = {g: [g] for g in sorted(seeds)}
         foreign_rows = getattr(self, 'foreign_demands', {}).get(view['viewId'], [])
+        # An existing preparation can now serve both subjects. Keep the
+        # published section identity for plans that refer to its former
+        # Physics-only place. Only today's requirements authorize a place.
+        previous = getattr(self, 'path_previous_requires', {})
+
+        def prior_closure(goals):
+            result = set(goals).difference(self.path_closings)
+            queue = list(result)
+            for atom in queue:
+                for ref in previous.get(atom, self.goals.get(atom, {}).get('requires', [])):
+                    dep = ref.split(':')[-1]
+                    if dep not in result:
+                        result.add(dep)
+                        queue.append(dep)
+            return result
+
+        retained_sections = (prior_closure(row['goalId'] for row in foreign_rows) - prior_closure(seeds)
+                             if previous and foreign_rows else set())
         for row in foreign_rows:
             atom = row['goalId']
             if atom not in paths:
@@ -1923,7 +1964,7 @@ class Normalizer:
             reference = dict(kind='goalEntry', goalId=atom,
                 projectionRole='prerequisiteOnly', acquisitionPlacement=True)
             foreign_only = atom not in math_learning
-            if foreign_only:
+            if foreign_only or atom in retained_sections:
                 # A conditional atom must not add completion prerequisites to
                 # a unit that survives without the foreign consumer. Give its
                 # canonical subject family a wholly conditional sibling unit.
@@ -2032,7 +2073,7 @@ class Normalizer:
         managed = getattr(self, 'planar_goals', set()) | {COMPLEX_COORDINATES, COMPLEX_TRANSLATION, TRANSLATION_EXAM, ROOTS_OF_UNITY_EXAM}
         remaining = []
         for node in nodes:
-            if node.get('goalId') in managed:
+            if node.get('goalId') in managed or (node['kind'] == 'goalEntry' and node.get('goalId') in self.path_closings):
                 continue
             if node['kind'] == 'structure' and node['children']:
                 children = self.without_planar_vector_places(node['children'])
@@ -2246,9 +2287,20 @@ class Normalizer:
                 children[spatial], children[pythagoras] = children[pythagoras], children[spatial]
 
     def group_he_analysis(self, view):
+        contents = self.group_he_introductory(view)
+        if contents is None:
+            return view
+        self.group_he_q1_analysis(contents)
+        self.group_he_q2(view, contents)
+        self.group_he_q3(view, contents)
+        self.group_he_q4(view, contents)
+        self.declare_orders(view)
+        return view
+
+    def group_he_introductory(self, view):
         scope = view['scope']
         if scope.get('jurisdiction') != 'DE-HE' or scope.get('stage') == 'SekI':
-            return view
+            return None
         def sections(nodes):
             for node in nodes:
                 if node['kind'] == 'structure':
@@ -2256,7 +2308,7 @@ class Normalizer:
                     yield from sections(node['children'])
         contents = {node['id']: node for node in sections(view['rootNodes'])}
         if 'he-upper-0-e-1' not in contents:
-            return view
+            return None
         groups = self.he_introductory_analysis
         owners = {goal: group['id'] for group in groups for goal in group['goalIds'] + group['taskIds']}
         collected = defaultdict(list)
@@ -2343,12 +2395,7 @@ class Normalizer:
         if phase_tasks:
             index = phase['children'].index(fields[6]) + 1
             phase['children'][index:index] = phase_tasks
-        self.group_he_q1_analysis(contents)
-        self.group_he_q2(view, contents)
-        self.group_he_q3(view, contents)
-        self.group_he_q4(view, contents)
-        self.declare_orders(view)
-        return view
+        return contents
 
     def group_he_q1_analysis(self, sections):
         """Keep reviewed references intact while restoring the same Q1 split on derived inputs."""
@@ -3300,6 +3347,87 @@ class Normalizer:
             move(goal, linear, index)
         self.declare_orders(view)
 
+    def place_path_closings(self, view):
+        """Keep inherited tasks and finish split topics at the last required skill."""
+        if not self.path_closings:
+            return view
+        roots, scope = view['rootNodes'], view['scope']
+        roles = self.atomic_roles(roots)
+        targets = {g for g, role in roles.items() if role == 'target' and self.goal_applies(g, scope)}
+        places = defaultdict(list)
+
+        def references(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield from references(node['children'])
+                elif node.get('projectionRole', 'target') == 'target' or node.get('acquisitionPlacement'):
+                    yield nodes, node
+
+        for rank, (nodes, node) in enumerate(references(roots)):
+            ref = node['goalId']
+            atoms = self.atoms(ref) if node['kind'] == 'canonicalSubtree' else {ref}
+            for atom in atoms:
+                places[atom].append((rank, nodes, node))
+
+        changed = False
+        for task in self.path_closings:
+            goal = self.goals[task]
+            assessed = set(goal['examData']['coveredGoalIds'])
+            if not assessed or scope['stage'] == 'SekI' or not assessed <= targets or not self.goal_applies(task, scope):
+                if task in roles:
+                    raise ValueError(f"{view['viewId']}: inherited closing without its full block: {task}")
+                continue
+            # A preparation can support a solution without being assessed. It
+            # must have a learning place, never just a scope declaration.
+            anchors = assessed | set(goal['requires'])
+            if any(not places[g] for g in anchors):
+                raise ValueError(f"{view['viewId']}: missing learning place before closing: {task}")
+            rank, nodes, anchor = max((place for g in anchors for place in places[g]), key=lambda p: p[0])
+            entry = dict(kind='goalEntry', goalId=task)
+            if task in roles:
+                if task not in targets or len(places[task]) != 1:
+                    raise ValueError(f"{view['viewId']}: misplaced or repeated closing: {task}")
+                current, siblings, entry = places[task][0]
+                if current >= rank:
+                    continue
+                # A split canonical reference can precede its own anchor in
+                # the same section. Move only that reference, never a subtree.
+                if siblings is not nodes or entry['goalId'] != task:
+                    raise ValueError(f"{view['viewId']}: inherited closing before its block: {task}")
+                siblings.remove(entry)
+            nodes.insert(nodes.index(anchor) + 1, entry)
+            changed = True
+        if changed:
+            self.declare_orders(view)
+        return view
+
+    def retain_rc_preparation_reference(self, view):
+        """Keep the former Q2 plan address without assigning the LK method in a GK."""
+        if view['viewId'] not in ('de-he-gym-sekii-math-gk', 'de-he-gym-math-gk-g8', 'de-he-gym-math-gk-g9'):
+            return
+        family = '899ed286-0cc2-4d6d-ba46-7d4e40a11f41'
+        section_id = 'q2-physics-needed-content-' + family
+        chain = 'ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75'
+        if any(row['goalId'] == chain for row in self.foreign_demands.get(view['viewId'], [])):
+            return
+        sections = {}
+        def visit(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    sections[node['id']] = node
+                    visit(node['children'])
+        visit(view['rootNodes'])
+        # The duration templates already carry this address. The upper-only
+        # template rebuilds it from conditional demand, which is now gone.
+        if section_id not in sections:
+            sections['q2']['children'].insert(0, structure(section_id, self.goals[family]['title'], [
+                dict(kind='goalEntry', goalId=chain, projectionRole='prerequisiteOnly')]))
+            return
+        entry, = sections[section_id]['children']
+        if entry.get('goalId') != chain or entry.get('projectionRole') != 'prerequisiteOnly':
+            raise ValueError(f"{view['viewId']}: expected the former RC preparation")
+        entry.pop('acquisitionPlacement', None)
+
     def normalize(self, value):
         self.current_view_id = value['viewId']
         try:
@@ -3307,7 +3435,8 @@ class Normalizer:
             normalized = self.group_he_seki(self.group_he_analysis(self.apply_planar_vector_places(base)))
             self.place_cistern_task(normalized)
             self.place_motion_math(normalized)
-            return self.place_complex_coordinates(normalized)
+            self.retain_rc_preparation_reference(normalized)
+            return self.place_path_closings(self.place_complex_coordinates(normalized))
         finally:
             self.current_view_id = None
 
@@ -3374,6 +3503,11 @@ class Normalizer:
             self.restore_selected_examination_unit(view)
             self.apply_he_h1_placements(view)
             self.place_reviewed_exam_preparations(view)
+            # The original HE templates collect derivatives and extrema in
+            # E.1. Use the reviewed topic split before checking unit order.
+            # The final pass also sorts the later extremum placements.
+            if state == 'HE' and not duration:
+                self.group_he_introductory(view)
             self.declare_orders(view)
             return view
         supports, contents = [], []

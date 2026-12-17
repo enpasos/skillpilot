@@ -249,6 +249,7 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
     || sha(Buffer.from(JSON.stringify(units.map(goal => goal.id).sort()))) !==
       'sha256:1468ad11f7beb94fbf894d4e17a96ff9bb31a4e64ce653265f68a9884acc9dd7'
     || course.goals.some(goal => Object.hasOwn(goal.extendedData ?? {}, 'individualAssessmentGoalIds')
+      || Object.hasOwn(goal.extendedData ?? {}, 'regularOriginCardIds')
       || [...goal.contains, ...goal.requires].some(id => !ids.has(id)))) return false
   // These four sources are identical in both recording commits and in the reviewed revision.
   for (const [file, hash] of Object.entries({
@@ -273,40 +274,45 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
 }
 
 /** Both recorded algebra catalogs (9f3e30ba and 1e4a4b6d) have the same closed set
- * of 211 goals. Neither declares individualAssessmentGoalIds. standaloneAlgebra
+ * of 211 goals. Neither declares individualAssessmentGoalIds or
+ * regularOriginCardIds. standaloneAlgebra
  * checks that boundary again on the current catalog. With no plan, no view and
  * no such declaration, neither obligations nor focus waivers can change here.
  * Bind both Java sources before reversing the exact hunks, last first. The
  * unmodified beforePlanRanking then verifies the complete previous file. */
 function beforeBlockAssessment(courseDir: string, source: Buffer): Buffer | undefined {
   const block = resolve(courseDir, '../../../..', 'backend/src/main/java/com/skillpilot/backend/service/BlockAssessment.java')
-  if (sha(source) !== 'sha256:849b9768c2e2dc79bc4d48ce841b27a1a077268e709bd34b5b26d4ff7b76ae03'
+  if (sha(source) !== 'sha256:bae422c16ab8cbd5667b9839b84630aca0a733c5269a23b04d5afb43812abca5'
     || !existsSync(block) || !lstatSync(block).isFile()
     || sha(readFileSync(block)) !== 'sha256:1fd24c7e41b46d03e76c54c46961175db4dd00763fcd37223b5aa733c0354cce') return undefined
   const lines = source.toString('utf8').split('\n')
   // Neither algebra course has an additional block exam alongside a subject focus.
-  lines.splice(4678, 1,
+  lines.splice(4694, 1,
     '                            redundantGoalIds.removeAll(block.voluntary(unit.atoms(), unit.atoms())));')
-  lines.splice(4672, 3,
+  lines.splice(4688, 3,
     '                if (unit == null) continue;',
     '                for (String id : unit.atoms()) {')
-  lines.splice(4670, 1,
+  lines.splice(4686, 1,
     '                if (!trees.cluster(root) || redundantGoalIds.contains(root)) continue;')
-  lines.splice(4663, 4,
+  lines.splice(4679, 4,
     '        // An explicitly ordered exam is additional work if its catalog unit would otherwise waive it.',
     '        if (unitLearningMaterialService != null && orderedGoalIds.stream().filter(redundantGoalIds::contains)',
     '                .map(projection.visibleGoals()::get).anyMatch(CompletionProfileCompiler::isAssessment)) {')
-  lines.splice(4651, 1)
-  lines.splice(4648, 1,
+  lines.splice(4667, 1)
+  lines.splice(4664, 1,
     '        var trees = projection == null ? CatalogUnitsByRule.Trees.EMPTY : projection.catalogTrees();',
     '        if (trees.isEmpty() || goalIds == null || goalIds.isEmpty() || goals == null || goals.isEmpty()) {')
-  if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:83cfd95d140ed629781f58f6191cdb1461c815cf36c5ce2d8be5fef1636f4f95') return undefined
+  if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:784d3fa201f3b91464ed763889f6b7126606f0241d150f0f004b3bcb7e6df569') return undefined
   // Restore the exact previous focus selection before checking the earlier source bindings.
-  lines[9417] = '        if (waived.isEmpty() || projection == null || unitLearningMaterialService == null) return waived;'
-  lines[9418] = '        var closings = projection.visibleGoals().values().stream().filter(BlockAssessment::declared)'
-  lines[9419] = '                .filter(goal -> BlockAssessment.referencesAny(goal, waived)).toList();'
-  lines[9424] = '                .flatMap(Optional::stream).filter(block -> !Collections.disjoint(block.individuals(), waived)).toList();'
-  lines[11911] = '        Set<String> ordinaryWaivers = ordinary == null ? null'
+  lines[9433] = '        if (waived.isEmpty() || projection == null || unitLearningMaterialService == null) return waived;'
+  lines[9434] = '        var closings = projection.visibleGoals().values().stream().filter(BlockAssessment::declared)'
+  lines[9435] = '                .filter(goal -> BlockAssessment.referencesAny(goal, waived)).toList();'
+  lines[9440] = '                .flatMap(Optional::stream).filter(block -> !Collections.disjoint(block.individuals(), waived)).toList();'
+  lines[11927] = '        Set<String> ordinaryWaivers = ordinary == null ? null'
+  if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:73d711d643f2cd388bfb057ddffecaa5646d153149ab630169fdffbc1f2b2849') return undefined
+  // The algebra decks have no regular-origin declaration. Restore the exact previous scope reader.
+  lines.splice(2306, 16)
+  lines[2303] = '        return SrsCardScope.forDeck(deck, projection.compositionViewIds(),'
   if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:a720ee251931b166e8ed624810139acce9c659150ad94b3896f3bdd802fe3684') return undefined
   // A standalone algebra catalog has no catalog tree by rule. Undo only the explicit exam focus branch.
   lines.splice(4663, 17)

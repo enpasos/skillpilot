@@ -29,16 +29,19 @@ const filmExam = '3c5bfda6-7bce-5857-ba47-51e2f367a034'
 const meanAcceleration = '19872eeb-cfb0-5251-9a54-faaccb780fe1'
 const handoverExam = '627f0953-1c61-5215-922e-158b39b78428'
 const motionLaws = '262f807a-30d0-503e-986f-856cbd048e8e'
+const resistanceExam = 'af4ed192-0202-509a-8e01-8c23844aa54c'
+const resistance = '14fc5a25-0c9b-510f-8bdc-b3ec14704d07'
 const closingIds = ['d8fc6295-d0db-59e5-bd90-080bbc508c3a', 'b50e9903-58b3-520d-96bf-d5bc1fe51ebf', arrowExam, ...forceClosingIds]
 const byId = new Map(physics.goals.map(goal => [goal.id, goal]))
 for (const heldGoalId of ['43b2c500-bbd9-5c92-9f3e-618d310e5690', '3a2accd7-639f-50e1-a7b1-5a9d3c2432a6',
   'bd349d82-6bec-54b4-8aad-6b32cb62dc88', 'bcc3adc6-867a-5d4f-86fb-a5abe69bf720']) {
   assert(!byId.has(heldGoalId), 'W1 keeps T/F and their tasks outside the active catalog until a voluntary role exists')
 }
-assert.deepEqual(resolveExplicitAtomicRouteEndpoints([measurementExam, filmExam, handoverExam, ...closingIds, ...actualIds], byId).issues, [])
+const lowerEndpointIds = [measurementExam, filmExam, handoverExam, resistanceExam, ...closingIds, ...actualIds]
+assert.deepEqual(resolveExplicitAtomicRouteEndpoints(lowerEndpointIds, byId).issues, [])
 assert.deepEqual(createRouteProfiles().find(profile => profile.profileId === 'canonical-physics-sek1')!.terminalAutonomyGoalIds,
-  [measurementExam, filmExam, handoverExam, ...closingIds, ...actualIds],
-  'the lower inventory includes all eight subject-owned closing tasks and all thirteen retained endpoints')
+  lowerEndpointIds,
+  'the lower inventory includes all nine subject-owned closing tasks and all thirteen retained endpoints')
 assert.equal(createRouteProfiles().find(profile => profile.profileId === 'canonical-physics-sek2')!
   .terminalAutonomyGoalIds?.includes(actualIds[4]) ?? false, false,
   'the lower lens-eye eligibility does not create an additional upper-stage endpoint obligation')
@@ -59,6 +62,23 @@ assert.deepEqual(byId.get(energyDerivationExam)!.examData!.coveredGoalIds, [ener
 
 assert(!upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(filmExam))
 assert(upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(handoverExam))
+assert(!upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(resistanceExam))
+const resistanceTask = byId.get(resistanceExam)!
+assert.deepEqual(resistanceTask.requires, [resistance])
+assert.deepEqual(resistanceTask.examData!.coveredGoalIds, [resistance])
+assert(!explicitAtomicEndpointApplies(resistanceTask, new Set(), new Set([resistance])),
+  'A course that needs resistance only as preparation does not acquire its assessment')
+for (const id of ['bba51b09-e00f-5ee2-ad45-64b88327d54e', '940f7db8-a810-5aca-9a11-a612c8ba00b7']) {
+  assert(upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(id))
+  const task = byId.get(id)!
+  assert(explicitAtomicEndpointApplies(task, new Set(task.examData!.coveredGoalIds), new Set(byId.keys())))
+  assert(!explicitAtomicEndpointApplies(task, new Set(task.examData!.coveredGoalIds), new Set()))
+}
+const flash = byId.get('cf93e0c9-f911-5305-af90-07dbb5c9f6fa')!
+assert.deepEqual(flash.examData!.coveredGoalIds, [])
+assert(!upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(flash.id))
+assert(!explicitAtomicEndpointApplies(flash, new Set(flash.requires), new Set(flash.requires)),
+  'The combined problem does not certify any of its prerequisites individually')
 for (const [examId, skill, other] of [[filmExam, meanAcceleration, motionLaws], [handoverExam, motionLaws, meanAcceleration]]) {
   const task = byId.get(examId)!
   assert.deepEqual(task.requires, [skill])
@@ -181,4 +201,4 @@ try {
 } finally {
   rmSync(fixture, { recursive: true, force: true })
 }
-console.log(`Explicit atomic endpoints: ${3 + closingIds.length + actualIds.length} released tasks with ${offers.length} exact bounded offers, 8 invalid configurations, CQR/direct/hard-semantic consumers, lower-only eligibility, missing task and out-of-basis cases passed.`)
+console.log(`Explicit atomic endpoints: ${lowerEndpointIds.length} released tasks with ${offers.length} exact bounded offers, 8 invalid configurations, CQR/direct/hard-semantic consumers, lower-only eligibility, missing task and out-of-basis cases passed.`)

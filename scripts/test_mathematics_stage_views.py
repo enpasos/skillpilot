@@ -938,6 +938,21 @@ class MathematicsStageViewsTest(unittest.TestCase):
             n.stable_editorial_ids(view)
         self.assertEqual(views[0], views[1])
 
+    def test_rc_keeps_the_plan_address_without_a_second_chain_rule_lesson(self):
+        for suffix in ('sekii-gk', 'gk-g8', 'gk-g9'):
+            view = read(VIEW_DIR / f'de-he-{suffix}.view.json')
+            nodes = list(view['rootNodes'])
+            for node in nodes:
+                nodes.extend(node.get('children', []))
+            old, = [node for node in nodes
+                    if node.get('id') == 'q2-physics-needed-content-899ed286-0cc2-4d6d-ba46-7d4e40a11f41']
+            self.assertEqual(old['children'], [dict(kind='goalEntry', projectionRole='prerequisiteOnly',
+                              goalId='ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75')])
+            self.assertFalse(any(node.get('acquisitionPlacement') and
+                                 node.get('goalId', '').startswith('ae5010cc-') for node in nodes))
+            self.assertEqual(self.normalizer.atomic_roles(view['rootNodes'])['d0a9e407-e654-5940-958f-6f608bf3d654'],
+                             'target')
+
     def test_foreign_acquisition_policy_has_current_atomic_witnesses(self):
         n = self.normalizer
         predecessor_path = ROOT / 'app/scripts/config/math-foreign-acquisition-demand.json'
@@ -948,18 +963,24 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(policy['schemaVersion'], 2)
         self.assertEqual(policy['predecessorSha256'], hashlib.sha256(predecessor_path.read_bytes()).hexdigest())
         self.assertEqual(policy['planarPlacementPolicySha256'], hashlib.sha256(placement_path.read_bytes()).hexdigest())
-        # The earlier spectrum chain and the former acceleration model reached
-        # function evaluation. Keep every observed context, including both retired pairs.
+        # Earlier motion and spectrum models used function evaluation. The RC
+        # model now uses the derivative of an exponential with linear argument.
+        # Keep each prior request, including the six former chain-rule demands.
         report = read(ROOT / 'curricula/DE/Gymnasium/quality/learning-units/'
-                      'math-physics-learning-flow-20261216-camera-v1/math-foreign-demand-retirements.actual.json')
+                      'math-physics-learning-flow-20261216-path-a-v1/math-foreign-demand-retirements.actual.json')
         self.assertEqual(report['policySha256'], hashlib.sha256(successor_path.read_bytes()).hexdigest())
         for key in ('predecessorSha256', 'planarPlacementPolicySha256'):
             self.assertEqual(report[key], policy[key])
         functions = {'09f47964-2cd0-410e-93ee-9632b582fc91', 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'}
+        chain = 'ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75'
+        rc_profiles = ('bb-gym-math-gk', 'bb-gym-sekii-math-gk', 'be-gym-math-gk',
+                       'he-gym-math-gk-g8', 'he-gym-math-gk-g9', 'he-gym-sekii-math-gk')
         retired = report['retiredDemands']
         self.assertCountEqual([(r['mathViewId'], r['physicsViewId'], r['goalId']) for r in retired],
                               [(f'de-{state}-gym-seki-math', f'de-{state}-gym-seki-physics', goal)
-                               for state in ('sl', 'sn') for goal in functions])
+                               for state in ('sl', 'sn') for goal in functions] +
+                              [('de-' + key, 'de-' + key.replace('-math-', '-physics-'), chain)
+                               for key in rc_profiles])
 
         def request(math, row):
             return math, row['physicsViewId'], row['goalId']
@@ -975,21 +996,23 @@ class MathematicsStageViewsTest(unittest.TestCase):
         for key, contexts in observed:
             self.assertEqual(expected[key], contexts, key)
         self.assertEqual(len(dict(observed)), len(expected))
-        for state in ('sl', 'sn'):
-            source = f'curricula/DE/Gymnasium/composition-views/physik/de-{state}-seki.view.json'
+        for row in retired:
+            source = row['currentPhysicsSourcePath']
             view = read(ROOT / source)
-            self.assertEqual(view['viewId'], f'de-{state}-gym-seki-physics')
+            self.assertEqual(view['viewId'], row['physicsViewId'])
             targets = {atom for atom, role in n.atomic_roles(view['rootNodes']).items()
                        if role == 'target' and n.goal_applies(atom, view['scope'])}
             learning = targets | {atom for goal in targets for atom in n.prerequisite_closure(goal)}
-            self.assertTrue(functions.isdisjoint(learning))
-            for row in retired:
-                if row['physicsViewId'] != view['viewId']:
-                    continue
-                self.assertEqual(row['currentPhysicsSourcePath'], source)
-                self.assertEqual(row['currentPhysicsSourceSha256'], policy['currentPhysicsSourcePins'][source])
-                self.assertEqual(row['currentAtomicTargets'], sorted(targets))
-                self.assertEqual(row['currentLearningClosure'], sorted(learning))
+            if row['goalId'] == chain:
+                self.assertNotIn(chain, learning)
+                self.assertTrue(any(g.startswith('d0a9e407-') for g in learning))
+            else:
+                self.assertTrue(functions.isdisjoint(learning))
+                self.assertEqual(source, 'curricula/DE/Gymnasium/composition-views/physik/'
+                                 + row['physicsViewId'].replace('-gym-seki-physics', '-seki.view.json'))
+            self.assertEqual(row['currentPhysicsSourceSha256'], policy['currentPhysicsSourcePins'][source])
+            self.assertEqual(row['currentAtomicTargets'], sorted(targets))
+            self.assertEqual(row['currentLearningClosure'], sorted(learning))
         places_by_view = {}
         for path, digest in policy['currentPhysicsSourcePins'].items():
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest, path)
@@ -2438,6 +2461,144 @@ class MathematicsStageViewsTest(unittest.TestCase):
         places['he-lower-8-g9-8-2-triangles-circle'].add(loner)
         self.assertEqual(impurities(places).get('he-lower-8-g9-8-2-triangles-circle'), [loner])
 
+    def test_path_closings_check_coverage_before_an_implicit_or_direct_offer(self):
+        n = object.__new__(Normalizer)
+        n.cache = {}
+        n.path_closings = ('task',)
+        n.goals = {g: dict(id=g, title=g) for g in ['idea', 'use', 'algebra']}
+        n.goals['task'] = dict(title='Task', requires=['use', 'algebra'], examData=dict(coveredGoalIds=['idea', 'use']))
+        n.goals['block'] = dict(contains=['idea', 'use', 'task'])
+        algebra = dict(kind='goalEntry', goalId='algebra', projectionRole='prerequisiteOnly', acquisitionPlacement=True)
+        idea = dict(kind='goalEntry', goalId='idea')
+        use = dict(kind='goalEntry', goalId='use')
+        task = dict(kind='goalEntry', goalId='task')
+        block = dict(kind='canonicalSubtree', goalId='block')
+
+        def place(*items):
+            view = dict(viewId='split', scope=dict(stage='SekII'), rootNodes=[structure('unit', 'Unit', list(items))])
+            first = n.place_path_closings(view)
+            self.assertEqual(n.place_path_closings(copy.deepcopy(first)), first)
+            return first['rootNodes'][0]['children']
+
+        self.assertEqual(place(algebra, idea, use), [algebra, idea, use, task])
+        self.assertEqual(place(algebra, task, idea, use), [algebra, idea, use, task])
+        self.assertEqual(place(algebra, block), [algebra, block])
+        self.assertEqual(place(algebra, use), [algebra, use])
+        prep = dict(idea, projectionRole='prerequisiteOnly', acquisitionPlacement=True)
+        self.assertEqual(place(algebra, prep, use), [algebra, prep, use])
+        with self.assertRaisesRegex(ValueError, 'without its full block'):
+            place(algebra, prep, block)
+        with self.assertRaisesRegex(ValueError, 'missing learning place'):
+            place(dict(algebra, acquisitionPlacement=False), idea, use)
+        with self.assertRaisesRegex(ValueError, 'repeated closing'):
+            place(algebra, block, task)
+
+    def test_logarithm_preparation_keeps_its_published_section_when_both_subjects_need_it(self):
+        atom = '3c1d6ce7-099e-4267-9ff2-3d1526209a89'
+
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        for region, unit in [('bb', 'j10'), ('be', 'j10'), ('th', 'j9-10')]:
+            for course in ('gk', 'lk'):
+                with self.subTest(region=region, course=course):
+                    view = read(VIEW_DIR / f'de-{region}-sekii-{course}.view.json')
+                    section = f'math-acquisition-seki-{unit}-physics-needed-content-{atom}'
+                    match, = (s for s in sections(view['rootNodes']) if s['id'] == section)
+                    self.assertEqual(self.normalizer.atomic_roles(match['children']), {atom: 'prerequisiteOnly'})
+                    self.assertTrue(match['children'][0].get('acquisitionPlacement'))
+
+    def test_path_a_preserves_saved_lower_stage_sections_without_extra_learning_places(self):
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        for region in ('bb', 'be', 'th'):
+            with self.subTest(region=region):
+                view = read(VIEW_DIR / f'de-{region}-seki.view.json')
+                published = self.normalizer.published_excerpts[view['viewId']]
+                rows = list(sections(view['rootNodes']))
+                by_id = {n['id']: n for n in rows}
+                self.assertEqual(len(rows), len(by_id))
+                if region == 'th':
+                    self.assertEqual(len(published['serialByCanonicalSource']), 33)
+                    for source_id, suffix in published['serialByCanonicalSource'].items():
+                        unit = by_id[f'math-seki-membership-{source_id}-{suffix}']
+                        self.assertEqual(unit['canonicalSourceGoalId'], source_id)
+                else:
+                    self.assertEqual(len(published['retainedSupports']), 2)
+                    for record in published['retainedSupports']:
+                        unit = by_id[record['sectionId']]
+                        self.assertIn(unit, by_id[record['parentId']]['children'])
+                        self.assertEqual(unit['children'], [
+                            dict(kind='goalEntry', goalId=g, projectionRole='prerequisiteOnly')
+                            for g in record['goalIds']])
+
+    def test_path_a_whole_powers_prepare_roots_before_rational_powers(self):
+        view = read(VIEW_DIR / 'de-bw-sekii-gk.view.json')
+        queue = list(view['rootNodes'])
+        for node in queue:
+            queue.extend(node.get('children', []))
+        parent, = (n for n in queue if n.get('id') == 'math-acquisition-seki-j9-10')
+        prefix = parent['id'] + '-required-foundations-content-'
+        groups = {c['id']: c for c in parent['children'] if c['kind'] == 'structure'}
+        powers = groups[prefix + '289db903-2831-45ef-afc2-c0619c91d680']
+        roots = groups[prefix + '8a0b0baf-c7e6-43df-a470-f56050ecaa46']
+        self.assertIn(dict(unit=roots['id'], after=powers['id']), parent['childOrder']['after'])
+        self.assertIn('6596405a-9728-41df-9163-53670ec2a937', [c.get('goalId') for c in powers['children']])
+        places = [c['goalId'] for c in roots['children'] if c.get('acquisitionPlacement')
+                  and c.get('projectionRole') == 'prerequisiteOnly']
+        self.assertLess(places.index('68505a32-3b1d-57b2-a495-00b4097eb50d'),
+                        places.index('88abc886-cce8-55cf-b86c-eb4ba45a92d7'))
+
+    def test_path_a_product_rule_needs_polynomials_before_combinations(self):
+        product = 'cf48c918-f6c1-5429-8da6-14df43f2f550'
+        mixed = '3db949bd-3091-5a25-a1a0-c8ff0369db94'
+        polynomial = '623cd47f-6f9e-58a7-911c-69e4a8609a27'
+        chain = 'ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75'
+        exponential = '3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb'
+        self.assertEqual(self.normalizer.goals[product]['requires'], [polynomial])
+        self.assertEqual(set(self.normalizer.goals[mixed]['requires']), {product, chain, exponential})
+        self.assertIn(polynomial, self.normalizer.prerequisite_closure(mixed))
+
+        # The Physics consumer inherits the new mathematical dependency.
+        for course in ('de-bb-lk', 'de-bb-sekii-lk', 'de-be-lk'):
+            with self.subTest(course=course):
+                view = read(VIEW_DIR / f'{course}.view.json')
+                places = authored_places(view, self.normalizer)
+                request, = (r for r in self.normalizer.foreign_demands[view['viewId']] if r['goalId'] == product)
+                self.assertIn(polynomial, self.normalizer.prerequisite_closure(request['consumerGoalId']))
+                for goal, required in ((product, polynomial), (mixed, product), (mixed, chain), (mixed, exponential)):
+                    self.assertLessEqual(self.normalizer.placement_rank(places[required]['place']),
+                                         self.normalizer.placement_rank(places[goal]['place']))
+
+    def test_path_a_hessian_template_resolves_the_rate_before_checking_unit_order(self):
+        n = copy.copy(self.normalizer)
+        n.order_conflicts = []
+        values = 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'
+        average = 'ae20183e-92b5-5521-b8e0-9a8662cf51f5'
+        instant = '2143e9e8-b176-545b-b2fa-91bbb6c8cf5c'
+        slope = 'b1dcc191-d046-50de-984a-ee5c17157628'
+        fields = [structure(f'he-upper-0-e-{i}', f'E.{i}', []) for i in range(1, 8)]
+        fields[0]['children'] = [dict(kind='goalEntry', goalId=g) for g in (values, average, slope)]
+        fields[1]['children'] = [dict(kind='goalEntry', goalId=instant)]
+        phase = structure('e-phase', 'Einführungsphase', fields)
+        view = dict(viewId='he-template', scope=dict(jurisdiction='DE-HE', stage='SekII'), rootNodes=[phase])
+        n.declare_orders(view)
+        self.assertEqual([c['parentId'] for c in n.order_conflicts], ['e-phase'])
+        n.group_he_introductory(view)
+        n.declare_orders(view)
+        self.assertEqual(len(n.order_conflicts), 1, 'The regrouped view must add no further conflict')
+        self.assertEqual(n.atomic_roles(fields[0]['children']), {values: 'target'})
+        rates, = fields[1]['children']
+        self.assertEqual([c['goalId'] for c in rates['children']], [average, instant, slope])
+        self.assertEqual(phase['childOrder']['after'], [dict(unit=fields[1]['id'], after=fields[0]['id'])])
+
     def test_all_live_mathematics_views_are_normalized(self):
         paths = sorted((ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik').glob('*.view.json'))
         self.assertEqual(len(paths), 100)
@@ -2449,6 +2610,14 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertEqual(value.get('$schema'), SCHEMA)
                 self.assertEqual(value.get('viewFormatVersion'), '1.2')
                 self.assertEqual(self.normalizer.normalize(value), value)
+                roles = self.normalizer.atomic_roles(value['rootNodes'])
+                self.assertEqual(len(set(self.normalizer.path_closings)), 10)
+                for task in self.normalizer.path_closings:
+                    covered = self.normalizer.goals[task]['examData']['coveredGoalIds']
+                    self.assertTrue(covered)
+                    full = all(roles.get(g) == 'target' and self.normalizer.goal_applies(g, value['scope'])
+                               for g in covered)
+                    self.assertEqual(roles.get(task), 'target' if full else None, task)
         self.assertEqual(self.normalizer.learning_window_conflicts, [], 'Every selected preparation must fit its actual demand window')
         self.assertEqual(self.normalizer.order_conflicts, [], 'All 100 authored views must have learnable contiguous sibling units')
 

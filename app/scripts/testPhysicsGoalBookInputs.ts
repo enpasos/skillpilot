@@ -6,6 +6,7 @@ import {
   type W1RegistryRows, type W1RowSection, type W1ScoredSuccessor,
 } from './lib/w1GoalScopedIndex'
 import { w1AccelerationClosureIds } from './lib/w1AccelerationPreparation'
+import { physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
 import './testHePhysicsQuantumTemplate'
 import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringReviewChain } from './lib/e1AchievableScoringReviews'
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
@@ -688,20 +689,24 @@ const HESSE_E1_ASSESSMENT_IDS = new Set([
 // Prediction and limiting lines each add one area, one atom, one task and one deck.
 // The first acceleration experiment adds one area, one skill, its deck and a film task. The laws gain their own task.
 // S1.06 adds one combined closing task. All four individual assessments stay available.
+// Path A adds two electricity goals, two decks, three circuit tasks and a joint application.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
-  curricularAtomic: 501,
+  curricularAtomic: 503,
   curricularArea: 117,
-  practiceAssessment: 265,
+  practiceAssessment: 269,
   programStructure: 1,
-  memory: 9,
+  memory: 11,
   runtimeSupport: 4,
   orientation: 16,
-  total: 913,
+  total: 921,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
 const ATLAS_PREPARATION_ONLY_GOAL_ID = '13b338eb-f761-5817-9058-11043b9cb253'
-const EXPECTED_ATLAS_TARGET_COUNT = 500
+const EXPECTED_ATLAS_TARGET_COUNT = 502
+const RESISTANCE_ATLAS_TARGET = '14fc5a25-0c9b-510f-8bdc-b3ec14704d07'
+const DISCHARGE_ATLAS_TARGET = '6d9cfc4f-2464-5ca6-9e50-361fa4cf658e'
+const CIRCUIT_ATLAS_TARGETS = [RESISTANCE_ATLAS_TARGET, DISCHARGE_ATLAS_TARGET]
 const MV_ENTANGLEMENT_ATLAS_GOAL_ID = 'dd725435-fcd1-5649-b1b2-ab93f23e032f'
 const DIRECTED_QUANTITY_GOAL_ID = 'b77a7e93-22f9-5722-a4cc-f18a149ab030'
 const ENERGY_DERIVATION_GOAL_ID = '2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b'
@@ -1001,6 +1006,8 @@ const explicitClassification = (
           '13b338eb-f761-5817-9058-11043b9cb253', // Measurement-rate preparation atom.
           'd61ea362-f6c3-5eab-ac30-2d0e265ac0f6', // Video velocity acquisition.
           '677a192d-8bbe-57fc-bb7a-1c1ed5fba32b', // Guided acceleration experiment.
+          '14fc5a25-0c9b-510f-8bdc-b3ec14704d07', // Resistance from paired readings.
+          '6d9cfc4f-2464-5ca6-9e50-361fa4cf658e', // Charge from a current graph.
           '7d4d6a39-0c78-5fb0-b7bf-182ed00972f7', // Narrowed prerequisite: pn model only.
           // Final astronomy package: four operationalised descriptions and one narrowed prerequisite.
           '4c5c7cb1-f238-52c8-b82c-159c6c299c0e',
@@ -2525,6 +2532,23 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
     materials: string[]; goalExercises?: string[]; sharedUnitExercises?: unknown; reviewedPlanningReleases: Record<string, string>
   }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
+  // Path A adds 14 exercise files and shares just two existing exercises.
+  // Remove exactly these additions to replay the unchanged S1.07 registry checks.
+  assert(registry.goalExercises && Array.isArray(registry.sharedUnitExercises))
+  const pathAExercises = [
+    ...['rates-on-a-graph', 'rates-by-limits', 'slope-graphs', 'polynomial-rules', 'extrema-and-rates',
+      'extrema-models', 'signed-changes', 'balance-rectangles', 'balance-antiderivatives', 'fading-glow', 'bright-pulse']
+      .map(name => `DE/Gymnasium/materials/mathematik/${name}.json`),
+    ...['resistance-pairs', 'discharge-record', 'discharge-equation']
+      .map(name => `DE/Gymnasium/materials/physics/${name}.json`),
+  ]
+  assert.deepEqual(registry.goalExercises.splice(-pathAExercises.length), pathAExercises)
+  assert.deepEqual(registry.sharedUnitExercises.splice(-2), [
+    { material: 'DE/Gymnasium/materials/mathematik/be-gk-extrema.json', goalIds: ['d2b8f4e7-2418-412b-881f-917f04d26fca'] },
+    { material: 'DE/Gymnasium/materials/mathematik/by-j12-balance.json', goalIds: ['23c8b5f9-ab35-4071-a3d4-b76a669a0995'] },
+  ])
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    '1c11deacb5c429d9e50f6a9e003f65d0bad5421955a4cd712471e38c14840a6e')
   // S1.07 appends five optional exercises. Recover the exact S1.06 registry first.
   assert(registry.goalExercises)
   const exerciseSpecs = [
@@ -3850,6 +3874,33 @@ assert.deepEqual(config, {
   outputPath: 'tmp/goal-books/de-gym-physik-bundesweit.book-model.json',
 })
 
+// Keep the two electricity diagrams, their independent readings and the learner-facing copies together.
+{
+  const path = 'curricula/DE/Gymnasium/quality/goal-visualization-review/physics-electricity-20261216-v1/images.json'
+  const bytes = (file: string) => readFileSync(resolve(repoRoot, file))
+  assert.equal(w1Digest(bytes(path)), '6c181b73143edfc2e2417a0ad947b0ae68911dc78d8a8ed50de9c62748308838')
+  const review = readJson<{
+    drawing: EvidenceFile; reviews: EvidenceFile[]
+    images: Array<{ goalId: string; source: EvidenceFile; asset: EvidenceFile; svg: EvidenceFile; brief: EvidenceFile }>
+  }>(path)
+  const qa = readJson<{ records: Array<{ goalId: string; aiApproved: string; aiApprovedAssetSha256: string }> }>(
+    String(config.goalVisualizationQaPath),
+  )
+  const files = [review.drawing, ...review.reviews]
+  for (const { goalId, source, asset, svg, brief } of review.images) {
+    files.push(source, asset, svg, brief)
+    const links = rawGoalById.get(goalId)?.resourceLinks as Array<{ skillpilotId: string; url: string; altText: string }>
+    assert.equal(links.length, 1)
+    assert.equal(links[0].skillpilotId, goalId)
+    assert.equal('app/public' + links[0].url, asset.path)
+    assert(bytes(svg.path).toString('utf8').includes(`<desc id="description">${links[0].altText}</desc>`))
+    const record = qa.records.find(row => row.goalId === goalId)
+    assert.equal(record?.aiApproved, 'yes')
+    assert.equal(record?.aiApprovedAssetSha256, asset.sha256)
+  }
+  for (const file of files) assert.equal('sha256:' + w1Digest(bytes(file.path)), file.sha256, file.path)
+}
+
 const sourceManifest = readJson<SourceManifest>(SOURCE_MANIFEST_PATH)
 const sourceManifestSchema = readJson<Record<string, unknown>>(SOURCE_MANIFEST_SCHEMA_PATH)
 const sourceManifestAjv = new Ajv2020({ allErrors: true, strict: true })
@@ -4551,6 +4602,34 @@ function checkMotionAtlasDelta(viewId: string, nodes: CompositionViewNode[], ids
   for (const id of expected) assert(previous.delete(id), viewId)
   return previous
 }
+// Path A adds one regular target in each stage. The upper-stage excerpt
+// still teaches resistance as a preparation. Only regular targets get pages.
+function targetsBeforeCircuits(view: ReturnType<typeof normalizeCompositionView>, ids: Set<string>): Set<string> {
+  const { viewId, scope, rootNodes } = view
+  const expected = scope.stage === 'SekI' ? [RESISTANCE_ATLAS_TARGET]
+    : scope.stage === 'SekII' ? [DISCHARGE_ATLAS_TARGET] : CIRCUIT_ATLAS_TARGETS
+  const targets: string[] = []
+  const preparations: string[] = []
+  const visit = (node: CompositionViewNode) => {
+    if (node.kind === 'structure') node.children.forEach(visit)
+    else if (node.kind !== 'landscapeEntry' && CIRCUIT_ATLAS_TARGETS.includes(node.goalId)) {
+      assert(node.kind === 'goalEntry', viewId)
+      if (node.projectionRole === 'prerequisiteOnly') {
+        assert.equal(node.acquisitionPlacement, true, viewId)
+        preparations.push(node.goalId)
+      } else {
+        targets.push(node.goalId)
+      }
+    }
+  }
+  rootNodes.forEach(visit)
+  assert.deepEqual(preparations, scope.stage === 'SekII' ? [RESISTANCE_ATLAS_TARGET] : [], viewId)
+  assert.deepEqual(targets, expected, viewId)
+  assert.deepEqual(CIRCUIT_ATLAS_TARGETS.filter(id => ids.has(id)), expected, viewId)
+  const previous = new Set(ids)
+  for (const id of expected) assert(previous.delete(id), viewId)
+  return previous
+}
 const mvCurricularAtomicGoalIds = new Set<string>()
 const atlasCurricularAtomicGoalIds = new Set<string>()
 let atlasPreparationOnlyOccurrences = 0
@@ -4712,7 +4791,8 @@ sourceManifest.sourcePaths.forEach((sourcePath) => {
   const viewAtlasTargets = new Set([...collectAtomicGoalIds(compilation.compiledRootNodes, physicsAndMathGoalById)]
     .filter(id => decisionByGoalId.get(id)?.semanticKind === 'curricularAtomic'))
   viewAtlasTargets.forEach(id => atlasCurricularAtomicGoalIds.add(id))
-  const previousTargets = checkMotionAtlasDelta(view.viewId, view.rootNodes, viewAtlasTargets)
+  const beforeCircuits = targetsBeforeCircuits(view, viewAtlasTargets)
+  const previousTargets = checkMotionAtlasDelta(view.viewId, view.rootNodes, beforeCircuits)
   assertMvAtlasView(view.viewId, previousTargets, mvAtlasSources.get(view.viewId))
   previousTargets.forEach(id => mvCurricularAtomicGoalIds.add(id))
   sourceViews.push({
@@ -5039,12 +5119,16 @@ assert.deepEqual(mvAtlas.previousUnion, atlasSetDigest(forceAtlas.currentUnionGo
 assert.equal(mvAtlas.addedCurricularTarget, MV_ENTANGLEMENT_ATLAS_GOAL_ID)
 assert.deepEqual(mvAtlas.removedCurricularTargets, [])
 assert.deepEqual(mvAtlas.currentUnion, atlasSetDigest(mvCurricularAtomicGoalIds))
-assert.deepEqual([...atlasCurricularAtomicGoalIds].sort(compareCodePoints),
-  [...mvCurricularAtomicGoalIds, ...MOTION_ATLAS_TARGETS, MEAN_ACCELERATION_TARGET].sort(compareCodePoints))
 assert.deepEqual(atlasSetDigest(atlasCurricularAtomicGoalIds), {
+  count: 502, sha256: '1dad875c001af3c53477e922f25420871469985c359cf26c53e6059ae4d9e715',
+})
+const atlasBeforeCircuits = [...atlasCurricularAtomicGoalIds].filter(id => !CIRCUIT_ATLAS_TARGETS.includes(id))
+assert.deepEqual(atlasBeforeCircuits.sort(compareCodePoints),
+  [...mvCurricularAtomicGoalIds, ...MOTION_ATLAS_TARGETS, MEAN_ACCELERATION_TARGET].sort(compareCodePoints))
+assert.deepEqual(atlasSetDigest(atlasBeforeCircuits), {
   count: 500, sha256: '86d2a395701465bc81f5f07d0096547032711d15e211e97c40728a26c43d1ef6',
 })
-assert.deepEqual(atlasSetDigest([...atlasCurricularAtomicGoalIds].filter(id => id !== MEAN_ACCELERATION_TARGET)), {
+assert.deepEqual(atlasSetDigest(atlasBeforeCircuits.filter(id => id !== MEAN_ACCELERATION_TARGET)), {
   count: 499, sha256: '8bf018d26a7c542b4eb0aafe78fe005c4ee2957baf064ade1b8b66671b0ccf82',
 })
 assert.deepEqual(forceAtlas.canonicalProfileTargets.goalIds, arrowAtlas.canonicalProfileTargets.goalIds)
@@ -5075,7 +5159,11 @@ assert.equal(mvAtlas.archivedSourceManifest.sha256, forceAtlas.currentManifest.s
 assert.deepEqual(JSON.parse(archivedAtlasManifest),
   { ...sourceManifest, expectedCurricularAtomicGoalCount: forceAtlas.currentActualUnionCount })
 // Replay the byte-exact MV inputs. The sole manifest delta is its count.
-assert.equal(sha256(readFileSync(resolve(repoRoot, SOURCE_MANIFEST_PATH), 'utf8')), 'e01f8bf8788fc39daad6e49d183f3ab4d7e9f816debf101977be84f2119a9d5c')
+assert.equal(sha256(readFileSync(resolve(repoRoot, SOURCE_MANIFEST_PATH), 'utf8')),
+  '5030cf3a23fb02c188cffdb59bdd00317c343ada5fa010108dd8c4308a5897b7')
+const accelerationManifest = { ...sourceManifest, expectedCurricularAtomicGoalCount: 500 }
+assert.equal(sha256(JSON.stringify(accelerationManifest, null, 2) + '\n'),
+  'e01f8bf8788fc39daad6e49d183f3ab4d7e9f816debf101977be84f2119a9d5c')
 const previousManifest = { ...sourceManifest, expectedCurricularAtomicGoalCount: 499 }
 assert.equal(sha256(`${JSON.stringify(previousManifest, null, 2)}\n`),
   '2f01f075d5438c82b01abf48b3fb69ab5f305b66153d289788e7ded780b03633')
@@ -5084,8 +5172,21 @@ assert.deepEqual(mvAtlas.currentSourceManifest,
   { path: SOURCE_MANIFEST_PATH, sha256: sha256(`${JSON.stringify(mvSourceManifest, null, 2)}\n`) })
 assert.equal(mvAtlas.navigation.path, sourceManifest.navigationViewPath)
 assert.equal(sha256(readFileSync(resolve(repoRoot, mvAtlas.navigation.path), 'utf8')),
-  'e18f41ef8eb49810baffd31951f49900f66b00f7bb24c6892246f84232754ccf')
+  '9a377c378d82fe4e6f9fd5458eeedef24474d6dce8b2d0d43c87e316c7f75f0c')
 const precedingNavigation = readJson<{rootNodes: CompositionViewNode[]}>(mvAtlas.navigation.path)
+for (const [chapterId, anchor, target] of [
+  ['canonical-structure:physics-seki-voltage-circuits-safety-batch-011', '53196a71-9dbd-4835-b2f9-ff21b8a8962c', RESISTANCE_ATLAS_TARGET],
+  ['canonical-goal-8fca14c7-3251-5526-adde-2567ea6816b2', '0b4f2020-8486-5372-9cb9-6e59f698ac2d', DISCHARGE_ATLAS_TARGET],
+] as const) {
+  const chapters = collectCompositionStructures(precedingNavigation.rootNodes, chapterId)
+  assert.equal(chapters.length, 1, chapterId)
+  const entries = chapters[0].children
+  const index = entries.findIndex(entry => entry.kind === 'goalEntry' && entry.goalId === anchor)
+  assert(index >= 0, anchor)
+  assert.deepEqual(entries.splice(index + 1, 1), [{ kind: 'goalEntry', goalId: target }])
+}
+assert.equal(sha256(JSON.stringify(precedingNavigation, null, 2) + '\n'),
+  'e18f41ef8eb49810baffd31951f49900f66b00f7bb24c6892246f84232754ccf')
 const earlyChapters = collectCompositionStructures(precedingNavigation.rootNodes, 'canonical-goal-9645f0d8-43a3-5f29-873c-daa5ace638db')
 assert.equal(earlyChapters.length, 1)
 const earlyEntries = earlyChapters[0].children
@@ -5397,6 +5498,8 @@ for (const row of motionBindings) {
   assert.equal(individualMotionTaskIds.every(id => targetGoalIds.has(id)), offered, row.path)
   assert.equal(targetGoalIds.has(motionClosingId), offered, row.path)
   assert(!prerequisiteOnlyGoalIds.has(motionClosingId), row.path)
+  // Keep the offer checks on the live course. Reverse the circuit changes before the camera entry.
+  const cameraBytes = physicsViewBeforeCircuits(repoRoot, raw)
   if (offered) {
     // Removing only the new entry must reproduce the exact earlier course.
     closingOffers++
@@ -5418,9 +5521,12 @@ for (const row of motionBindings) {
         nodes.splice(i, 1)
       })
     }
-    undoClosing(authored.rootNodes)
+    const cameraView = JSON.parse(cameraBytes) as { rootNodes: CompositionViewNode[] }
+    undoClosing(cameraView.rootNodes)
+    assert.equal(sha256(JSON.stringify(cameraView, null, 2) + '\n'), beforeClosing.get(row.path), row.path)
+  } else {
+    assert.equal(sha256(cameraBytes), beforeClosing.get(row.path), row.path)
   }
-  assert.equal(offered ? sha256(JSON.stringify(authored, null, 2) + '\n') : row.sha256, beforeClosing.get(row.path), row.path)
 }
 assert.equal(closingOffers, 32)
 assert.equal(parentClosings, 24)
@@ -5861,8 +5967,10 @@ for (const profilePath of [
     }
   })
   assert.equal(profileTargetIds.has(MV_ENTANGLEMENT_ATLAS_GOAL_ID), false)
-  const earlierProfile = checkMotionAtlasDelta(view.viewId, view.rootNodes, profileTargetIds)
-  assert.deepEqual([...profileTargetIds].filter(id => !earlierProfile.has(id)), [MEAN_ACCELERATION_TARGET])
+  assert.equal(view.scope.stage, 'CrossStage')
+  const beforeCircuits = targetsBeforeCircuits(view, profileTargetIds)
+  const earlierProfile = checkMotionAtlasDelta(view.viewId, view.rootNodes, beforeCircuits)
+  assert.deepEqual([...beforeCircuits].filter(id => !earlierProfile.has(id)), [MEAN_ACCELERATION_TARGET])
   assertMvAtlasView(view.viewId, earlierProfile, mvAtlas.canonicalNationalProfiles.find(row => row.viewId === view.viewId))
   assert.deepEqual(
     [...profileTargetIds].filter((goalId) => wellSplitGoalIds.has(goalId)).sort(compareCodePoints),
@@ -5874,10 +5982,12 @@ for (const profilePath of [
 // Native projection against the pre-B035 checkpoint proved the exact delta:
 // remove the former mixed atom, add energy and interval probability, keep all
 // other target IDs unchanged. Bind that full prior set, not only the new count.
-assert.equal(canonicalProfileTargetIds.size, 426)
+assert.equal(canonicalProfileTargetIds.size, 428)
+const profilesBeforeCircuits = [...canonicalProfileTargetIds].filter(id => !CIRCUIT_ATLAS_TARGETS.includes(id))
+assert.equal(profilesBeforeCircuits.length, 426)
 assert.ok(canonicalProfileTargetIds.has(MEAN_ACCELERATION_TARGET))
 assert.ok(canonicalProfileTargetIds.has(DIRECTED_QUANTITY_GOAL_ID))
-const profileTargetsBeforeArrow = [...canonicalProfileTargetIds].filter(id => id !== MEAN_ACCELERATION_TARGET && id !== DIRECTED_QUANTITY_GOAL_ID).sort(compareCodePoints)
+const profileTargetsBeforeArrow = profilesBeforeCircuits.filter(id => id !== MEAN_ACCELERATION_TARGET && id !== DIRECTED_QUANTITY_GOAL_ID).sort(compareCodePoints)
 assert.equal(e2AtlasDelta.canonicalProfileTargets.unchangedFromE1, true)
 assert.equal(e2AtlasDelta.canonicalProfileTargets.count, 424)
 assert.deepEqual(profileTargetsBeforeArrow, e2AtlasDelta.canonicalProfileTargets.goalIds,
@@ -6056,7 +6166,7 @@ for (const [branchId, parentId] of expectedPhysicsBranchParents) {
     `${branchId} must be nested in ${parentId}, not beside Physics`,
   )
 }
-const requiredAtlasIds = [...FINAL_SPLIT_CHILD_IDS, ...MOTION_ATLAS_TARGETS, MEAN_ACCELERATION_TARGET]
+const requiredAtlasIds = [...FINAL_SPLIT_CHILD_IDS, ...MOTION_ATLAS_TARGETS, MEAN_ACCELERATION_TARGET, ...CIRCUIT_ATLAS_TARGETS]
 const requiredAtlasDraft = requiredAtlasIds.map(goalId => ({ kind: 'goalEntry', goalId }))
 assertFinalPhysicsAtlasDraftTargets(requiredAtlasDraft)
 for (const id of requiredAtlasIds) {

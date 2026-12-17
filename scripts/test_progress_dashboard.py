@@ -458,6 +458,18 @@ class Counting(unittest.TestCase):
         counts = dashboard.measure_subject(config, store.files, store, "rule.md")
         self.assertEqual(counts["DE-HE/all"]["sources"], [1, 3])  # g1 is named; g2 only through its cluster
 
+    def test_only_missing_coverage_falls_back_to_prerequisites(self):
+        goals = catalog(g1="goal", g2="goal", task=[])
+        goals["task"].update(nodeKind="exam", requires=["g1", "g2"])
+        root = structure("root", *entries("g1", "g2", "task"))
+        counts, _ = count(goals, root)
+        self.assertEqual(counts["closing"], [0, 2])
+        self.assertEqual(counts["tasked"], [1, 1])
+        goals["task"]["examData"]["coveredGoalIds"] = ["g1"]
+        self.assertEqual(count(goals, root)[0]["closing"], [1, 2])
+        del goals["task"]["examData"]["coveredGoalIds"]
+        self.assertEqual(count(goals, root)[0]["closing"], [2, 2])
+
     def test_a_closing_task_counts_only_inside_its_unit_or_the_one_above(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", near=["g1"], above=["g2"], far=["g3"])
         counts, _ = count(goals, structure("root", structure("part", structure("a", *entries("g1", "near")),

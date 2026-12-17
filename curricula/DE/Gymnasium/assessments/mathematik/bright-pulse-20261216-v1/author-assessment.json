@@ -1,0 +1,114 @@
+{
+  "id": "c6ed91ff-81e9-5945-a40f-2febf34be21d",
+  "type": "atomic",
+  "title": "Wann ist der Lichtimpuls am stärksten?",
+  "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+  ],
+  "weight": 1,
+  "description": "Die lernende Person bestimmt aus dem Modell eines Lichtimpulses den besten Zeitpunkt für eine Aufnahme. Sie prüft ihre Ableitung, gewinnt eine Einstellung aus einer gemessenen Steigung zurück und deutet einen Term für die Änderung einer Fläche.",
+  "phase": "E",
+  "requires": [
+    "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+    "d0a9e407-e654-5940-958f-6f608bf3d654",
+    "350fc8b1-ead0-4239-b28a-217cbd3bd1c3"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityFromRequires": true
+  },
+  "examData": {
+    "reviewStatus": "needs_review",
+    "coveredGoalIds": [
+      "1341c20b-87ab-51e7-bd4a-50166c27806e",
+      "864f9a45-badf-5a31-88d3-da4525808c2d",
+      "d0a9e407-e654-5940-958f-6f608bf3d654",
+      "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+    ],
+    "taskContent": "**A · Die Aufnahme (10 BE)**\n\nEine Kamera soll im hellsten Augenblick eines Lichtimpulses auslösen. In den ersten sechs Sekunden beschreibt\n\n$$P(t)=(2t+1)e^{-t/2}$$\n\ndie Lichtleistung in Watt. Die Zeit $t$ zählt in Sekunden ab Beginn. Wann muss die Kamera in diesen sechs Sekunden auslösen? Wie groß ist die Leistung dann?\n\nÜberzeuge das Team mit einer Rechnung. Erkläre dabei, wie der Aufbau des Terms deine Ableitung bestimmt. Überprüfe deine Ableitung bei $t=1$ auf einem zweiten Weg und beurteile die Aussagekraft deiner Kontrolle.\n\n**B · Die Einstellung (5 BE)**\n\nIn einem anderen Versuch zeigt ein Sensor für $t\\ge0$ die Spannung $U(t)=5+4e^{kt+1}$ in Volt an, $t$ in Sekunden. Zu Beginn sinkt sie mit $6e$ Volt pro Sekunde. Welcher Wert von $k$ war eingestellt? Gib seine Einheit an. Begründe, ob die Spannung im Modell jemals genau $5$ Volt erreichen kann.\n\n**C · Der Eintrag (5 BE)**\n\nDie von einer Pflanze bedeckte Fläche in Quadratzentimetern wächst im Modell nach $G(u)=12\\cdot1{,}5^u$, mit $u$ in Tagen. Ein Rechenprogramm liefert $G'(u)=G(u)\\ln(1{,}5)$. Im Heft steht\n\n$$G(2)+G'(2)\\cdot1=G(3).$$\n\nErkläre die Idee der linken Seite. Prüfe mit Zahlen, ob die Gleichung stimmt, und erkläre die Richtung einer möglichen Abweichung aus dem Wachstumsverlauf.\n\nEin wissenschaftlicher Taschenrechner ist erlaubt. Gib bei Ergebnissen im Sachzusammenhang passende Einheiten an. Runde erst am Schluss.",
+    "reviewNote": "Entwurf für den gemeinsamen GK und LK. Unabhängige fachliche Prüfung, Kursprüfung und technische Abnahme stehen aus.",
+    "taskContentEn": "**A · The photograph (10 marks)**\n\nA camera should take a photograph at the brightest instant of a light pulse. During the first six seconds the light output in watts is modelled by\n\n$$P(t)=(2t+1)e^{-t/2},$$\n\nwhere $t$ is the time in seconds since the start. When during those six seconds should the camera take the photograph? What is the light output then?\n\nConvince the team with a calculation. Explain how the structure of the expression determines your derivative. Check your derivative at $t=1$ by a second method and assess what that check establishes.\n\n**B · The setting (5 marks)**\n\nIn a different experiment a sensor displays a voltage $U(t)=5+4e^{kt+1}$ in volts for $t\\ge0$, where $t$ is measured in seconds. Initially the voltage drops at $6e$ volts per second. What was the setting of $k$? Include its unit. Explain whether the voltage can ever reach exactly $5$ volts in this model.\n\n**C · The entry (5 marks)**\n\nA model for the area covered by a plant in square centimetres is $G(u)=12\\cdot1.5^u$, where $u$ is measured in days. Software gives $G'(u)=G(u)\\ln(1.5)$. A notebook entry reads\n\n$$G(2)+G'(2)\\cdot1=G(3).$$\n\nExplain the reasoning behind the left side. Check the equation numerically. Use the growth pattern to explain the direction of any discrepancy.\n\nYou may use a scientific calculator. Use appropriate units for results in context. Round only at the end.",
+    "solutionContent": "**A.** Die beiden Faktoren ändern sich. Im zweiten Faktor steht die lineare Funktion $-t/2$ im Exponenten. Die Ableitung von $e^x$ ist $e^x$. Die innere Steigung $-1/2$ ergibt daher für den zweiten Faktor die Ableitung $-e^{-t/2}/2$. Nach der Produktregel folgt\n\n$$P'(t)=2e^{-t/2}-(2t+1)e^{-t/2}/2=(1{,}5-t)e^{-t/2}.$$\n\nDer Exponentialfaktor bleibt positiv. Die Leistung steigt von Beginn an bis $t=1{,}5$ und fällt danach bis zum Ende. Die Randwerte können also nicht größer sein. Die Kamera soll nach $1{,}5\\,\\mathrm{s}$ auslösen. Dann gilt $P(1{,}5)=4e^{-0{,}75}\\approx1{,}89$ in Watt.\n\nBei $t=1$ liefert die Ableitung $0{,}5e^{-0{,}5}\\approx0{,}30327$ in Watt pro Sekunde. Aus den ursprünglichen Funktionswerten ergibt sich\n\n$$\\frac{P(1{,}01)-P(0{,}99)}{0{,}02}\\approx0{,}30328.$$\n\nDie Sekante über ein kurzes Intervall bestätigt die Größenordnung und das Vorzeichen der Steigung an dieser Stelle. Diese einzelne Kontrolle beweist die Formel nicht.\n\n**B.** Der konstante Summand hat die Ableitung null. Es gilt $U'(t)=4ke^{kt+1}$, zu Beginn also $4ke=-6e$. Damit ist $k=-1{,}5\\,\\mathrm{s}^{-1}$. Die Spannung sinkt gegen $5\\,\\mathrm{V}$. Bei jeder endlichen Zeit ist der Exponentialterm positiv, die Spannung also größer als $5\\,\\mathrm{V}$.\n\n**C.** Zu $G(2)=27\\,\\mathrm{cm}^2$ wird der Zuwachs addiert, der sich für einen Tag bei unveränderter momentaner Rate vom Zeitpunkt $u=2$ ergeben würde. Diese beträgt $27\\ln(1{,}5)\\approx10{,}95$ in Quadratzentimetern pro Tag. Links stehen rund $37{,}95\\,\\mathrm{cm}^2$, rechts $40{,}5\\,\\mathrm{cm}^2$. Die Rate wächst wegen des positiven festen Faktors $\\ln(1{,}5)$ mit der Fläche. Im Laufe des Tages nimmt die Fläche deshalb schneller zu, als die Rechnung links annimmt.",
+    "solutionContentEn": "**A.** Both factors change. In the second factor the exponent is the linear function $-t/2$. The derivative of $e^x$ is $e^x$. The inner slope $-1/2$ therefore gives the derivative $-e^{-t/2}/2$ for the second factor. The product rule yields\n\n$$P'(t)=2e^{-t/2}-(2t+1)e^{-t/2}/2=(1.5-t)e^{-t/2}.$$\n\nThe exponential factor stays positive. The output increases from the start to $t=1.5$ and decreases from there to the end. Neither endpoint can give a larger value. Take the photograph after $1.5\\,\\mathrm{s}$. The output in watts is $P(1.5)=4e^{-0.75}\\approx1.89$.\n\nAt $t=1$ the derivative gives $0.5e^{-0.5}\\approx0.30327$ watts per second. Using the original function values gives\n\n$$\\frac{P(1.01)-P(0.99)}{0.02}\\approx0.30328.$$\n\nThe secant over a short interval supports the magnitude and sign of the slope at this point. A single check does not prove the formula.\n\n**B.** The constant term has derivative zero. We have $U'(t)=4ke^{kt+1}$, so initially $4ke=-6e$. Thus $k=-1.5\\,\\mathrm{s}^{-1}$. The voltage approaches $5\\,\\mathrm{V}$ from above. At every finite time the exponential term is positive, so the voltage remains above $5\\,\\mathrm{V}$.\n\n**C.** The left side adds to $G(2)=27\\,\\mathrm{cm}^2$ the increase over one day if the instantaneous rate at $u=2$ stayed constant. This rate is $27\\ln(1.5)\\approx10.95$ square centimetres per day. The left side gives about $37.95\\,\\mathrm{cm}^2$ while the right side is $40.5\\,\\mathrm{cm}^2$. The rate grows along with the area because $\\ln(1.5)$ is a positive constant. During that day the area therefore grows faster than the left side assumes.",
+    "scoring": {
+      "maxPoints": 20,
+      "passingPoints": 16,
+      "steps": [
+        {
+          "id": "bright_pulse_1",
+          "points": 5,
+          "description": "A1. Unverzichtbar sind die richtige Zerlegung in zwei veränderliche Faktoren, die Erklärung der inneren Steigung und beider Beiträge zur Ableitung sowie eine eigenständige Kontrolle bei der angegebenen Zeit. Eine passende Sekante oder eine zweite Herleitung genügt. Fehlt ein Kernbestandteil oder bleibt eine Fehlvorstellung dazu bestehen, gibt es hier 0 BE. Sonst 4,5 BE und zusätzlich 0,5 BE für das Urteil zur Aussagekraft der Kontrolle. Gleichwertige Belege aus der ganzen Abgabe gelten. Bei richtiger Idee je kleinem Rechen-, Vorzeichen-, Übertragungs-, Rundungs-, Schreib- oder Einheitenfehler höchstens einmal 0,5 BE abziehen. Keine Doppel- oder Folgeabzüge und keine negativen Punkte.",
+          "descriptionEn": "A1. Require recognition of the two varying factors, an explanation of the inner slope and both contributions to the derivative, and an independent check at the specified time. A suitable secant or second derivation suffices. Give zero for this step if an essential item is missing or a misconception about it persists. Otherwise award 4.5 marks and a further 0.5 for an assessment of what the check establishes. Accept equivalent evidence anywhere in the submission. With a sound approach, deduct at most 0.5 once per minor arithmetic, sign, copying, rounding, notation or unit slip. No double penalties, consequential deductions or negative marks."
+        },
+        {
+          "id": "bright_pulse_2",
+          "points": 5,
+          "description": "A2. Unverzichtbar sind die Herleitung des Zeitpunkts und der Leistung sowie die Begründung des Maximums für das ganze Intervall einschließlich der Ränder. Ein vollständiges Monotonieargument genügt. Fehlt ein Kernbestandteil oder bleibt eine Fehlvorstellung dazu bestehen, gibt es hier 0 BE. Sonst 4,5 BE und zusätzlich 0,5 BE für passende Einheiten der beiden Ergebnisse. Gleichwertige Belege aus der ganzen Abgabe gelten. Bei richtiger Idee je kleinem Rechen-, Vorzeichen-, Übertragungs-, Rundungs-, Schreib- oder Einheitenfehler höchstens einmal 0,5 BE abziehen. Keine Doppel- oder Folgeabzüge und keine negativen Punkte.",
+          "descriptionEn": "A2. Require derivation of the time and output and justification of the maximum over the entire interval including the endpoints. A complete monotonicity argument suffices. Give zero for this step if an essential item is missing or a misconception about it persists. Otherwise award 4.5 marks and a further 0.5 for appropriate units for both results. Accept equivalent evidence anywhere in the submission. With a sound approach, deduct at most 0.5 once per minor arithmetic, sign, copying, rounding, notation or unit slip. No double penalties, consequential deductions or negative marks."
+        },
+        {
+          "id": "bright_pulse_3",
+          "points": 5,
+          "description": "B. Unverzichtbar sind die Ableitung des verschobenen Modells mit dem Faktor der inneren Steigung, die Herleitung der Einstellung aus der negativen Anfangsrate und die Begründung, warum der Grenzwert bei endlicher Zeit nicht erreicht wird. Fehlt ein Kernbestandteil oder bleibt eine Fehlvorstellung dazu bestehen, gibt es hier 0 BE. Sonst 4,5 BE und zusätzlich 0,5 BE für die Einheit der Einstellung. Gleichwertige Belege aus der ganzen Abgabe gelten. Bei richtiger Idee je kleinem Rechen-, Vorzeichen-, Übertragungs-, Rundungs-, Schreib- oder Einheitenfehler höchstens einmal 0,5 BE abziehen. Keine Doppel- oder Folgeabzüge und keine negativen Punkte.",
+          "descriptionEn": "B. Require the derivative of the shifted model including the inner slope factor, recovery of the setting from the negative initial rate, and an explanation of why the limit is never reached in finite time. Give zero for this step if an essential item is missing or a misconception about it persists. Otherwise award 4.5 marks and a further 0.5 for the unit of the setting. Accept equivalent evidence anywhere in the submission. With a sound approach, deduct at most 0.5 once per minor arithmetic, sign, copying, rounding, notation or unit slip. No double penalties, consequential deductions or negative marks."
+        },
+        {
+          "id": "bright_pulse_4",
+          "points": 5,
+          "description": "C. Unverzichtbar sind die Deutung der Fortschreibung mit einer festgehaltenen Momentanrate, der Zahlenvergleich unter Verwendung der angegebenen Ableitung oder einer gleichwertigen Berechnung und die Erklärung der Unterschätzung durch den Anstieg der Rate. Fehlt ein Kernbestandteil oder bleibt eine Fehlvorstellung dazu bestehen, gibt es hier 0 BE. Sonst 4,5 BE und zusätzlich 0,5 BE für die klare Unterscheidung der Einheiten für Fläche und Rate. Gleichwertige Belege aus der ganzen Abgabe gelten. Bei richtiger Idee je kleinem Rechen-, Vorzeichen-, Übertragungs-, Rundungs-, Schreib- oder Einheitenfehler höchstens einmal 0,5 BE abziehen. Keine Doppel- oder Folgeabzüge und keine negativen Punkte.",
+          "descriptionEn": "C. Require an interpretation of the projection using a fixed instantaneous rate, a numerical comparison using the supplied derivative or an equivalent calculation, and an explanation of the underestimate in terms of the increasing rate. Give zero for this step if an essential item is missing or a misconception about it persists. Otherwise award 4.5 marks and a further 0.5 for a clear distinction between the units of area and rate. Accept equivalent evidence anywhere in the submission. With a sound approach, deduct at most 0.5 once per minor arithmetic, sign, copying, rounding, notation or unit slip. No double penalties, consequential deductions or negative marks."
+        }
+      ]
+    },
+    "coveredStrands": [
+      "L2",
+      "L4"
+    ],
+    "demandLevels": [
+      "AB1",
+      "AB2"
+    ],
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/bright-pulse-20261216-v1/author-assessment.json"
+  },
+  "titleEn": "When is the light pulse strongest?",
+  "descriptionEn": "The learner uses a model of a light pulse to find the best time for a photograph. They check the derivative, recover a setting from a measured slope and interpret an expression for a change in area.",
+  "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/bright-pulse-20261216-v1/author-assessment.json",
+  "shortKey": "assess_exponential_bright_pulse",
+  "dimensionTags": {
+    "framework": "canonical-gymnasium-math",
+    "demandLevel": "AB2",
+    "processCompetencies": [
+      "K1.4",
+      "K2.3",
+      "K3.2"
+    ],
+    "guidingIdeas": [
+      "L2",
+      "L4"
+    ],
+    "phase": "E"
+  }
+}

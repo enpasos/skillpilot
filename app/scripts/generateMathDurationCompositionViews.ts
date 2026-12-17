@@ -526,6 +526,35 @@ if (!Array.isArray(cup?.requires) || !Array.isArray(cup.examData?.coveredGoalIds
   || sha256WithoutLearningUnitLayer(canonicalMathBytes) !== replayMathDigest()) {
   throw new Error('Invalid Mathematics cup assessment or catalog serialization')
 }
+// Replay the same calendar decisions as before path A. Restore only reviewed
+// edits to existing goals on this working copy. Compilation uses the live graph.
+const pathAReview = readJson<{
+  previousCatalogSha256WithoutLearningUnits: string
+  currentCatalogSha256WithoutLearningUnits: string
+  addedGoalIds: string[]
+  changes: Array<{ goalId: string; previous: Partial<Pick<LearningGoal, 'contains' | 'requires' | 'description' | 'descriptionEn' | 'applicability'>> }>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-path-a-v1/math-view-catalog-delta.actual.json',
+))
+const addedClosings = new Set(pathAReview.addedGoalIds)
+if (!canonicalMath.goals || replayMathDigest() !== pathAReview.currentCatalogSha256WithoutLearningUnits
+  || addedClosings.size !== 10 || addedClosings.size !== pathAReview.addedGoalIds.length
+  || pathAReview.addedGoalIds.some(id => predecessorGoals.get(id)?.nodeKind !== 'exam')) {
+  throw new Error('Unreviewed Mathematics path A catalog or closing tasks')
+}
+canonicalMath.goals = canonicalMath.goals.filter(goal => !goal.id || !addedClosings.has(goal.id))
+for (const id of addedClosings) predecessorGoals.delete(id)
+for (const { goalId, previous } of pathAReview.changes) {
+  const goal = predecessorGoals.get(goalId)
+  if (!goal || Object.keys(previous).some(k => !['contains', 'requires', 'description', 'descriptionEn'].includes(k)
+    && !(k === 'applicability' && goalId === 'c420e0be-1e74-4050-834c-d8da7f41095a'))) {
+    throw new Error('Unexpected Mathematics path A amendment: ' + goalId)
+  }
+  Object.assign(goal, previous)
+}
+if (replayMathDigest() !== pathAReview.previousCatalogSha256WithoutLearningUnits) {
+  throw new Error('Mathematics path A does not restore the previous calendar input')
+}
 // Recover the mixed-task layout on the replay copy. Keep the two new
 // assessment identities in the live catalog used for the final compilation.
 const mixedTask = 'a8525adc-fad3-53f5-953f-213bd37b09e8'

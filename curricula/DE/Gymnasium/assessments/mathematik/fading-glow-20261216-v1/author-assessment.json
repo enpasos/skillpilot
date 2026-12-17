@@ -1,0 +1,116 @@
+{
+  "id": "9c63daa7-f20b-5434-8a48-6b3caa06719c",
+  "type": "atomic",
+  "title": "Wie hell leuchtete das Schild zu Beginn?",
+  "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+  ],
+  "weight": 1,
+  "description": "Die lernende Person prüft ein Modell für das Nachleuchten eines Schildes. Sie unterscheidet den Faktor für eine volle Stunde von der momentanen relativen Rate und erklärt, wie bei der natürlichen Exponentialfunktion Wert und Steigung zusammenhängen.",
+  "phase": "E",
+  "requires": [
+    "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+    "9db266a2-1889-5792-82b0-a7463f0832f1",
+    "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+    "ccd47872-4d9d-44db-8c8d-eda24019b502"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityFromRequires": true
+  },
+  "examData": {
+    "reviewStatus": "needs_review",
+    "coveredGoalIds": [
+      "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+      "ccd47872-4d9d-44db-8c8d-eda24019b502",
+      "628928a6-4f48-54dc-952d-dec0e69dc856",
+      "9db266a2-1889-5792-82b0-a7463f0832f1",
+      "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad"
+    ],
+    "taskContent": "**A · Die Leuchttafel (10 BE)**\n\nNach dem Ausschalten der Beleuchtung leuchtet ein Schild nach. Eine fest montierte Messsonde erfasst nur das Licht des Schilds. Nach zwei Stunden misst sie $72\\,\\mathrm{lx}$ und nach vier Stunden $40{,}5\\,\\mathrm{lx}$. Behandle diese beiden Werte als exakt.\n\nDas Team vermutet, dass die gemessene Beleuchtungsstärke in den ersten sechs Stunden mit konstanter relativer Änderungsrate stetig abnimmt. Wie hoch war sie dann beim Ausschalten? Bestimme ein passendes Modell für die Zeit $t$ in Stunden, einmal mit dem Faktor je Stunde und einmal zur Basis $e$. Erkläre an den Zahlen, um wie viel Prozent der Wert in einer ganzen Stunde sinkt und was die momentane relative Änderungsrate angibt.\n\nNach sechs Stunden misst ein Kontrollgerät an derselben Stelle bei gleicher Ausrichtung ebenfalls nur das Licht des Schilds. Es zeigt $25\\,\\mathrm{lx}$ an. Sein Messfehler beträgt höchstens $1\\,\\mathrm{lx}$. Passt das zur Vermutung? Gib an, wie groß die Abweichung vom angezeigten Wert ist.\n\n**B · Die natürliche Basis (5 BE)**\n\nFür $F(x)=e^x$ ist $F'(0)=1$ bekannt. Begründe ausgehend von dieser einen Steigung, warum die Tangentensteigung an jeder Stelle gleich dem Funktionswert ist. Wie erhältst du für die Basis $e$ eine Näherung auf zwei Nachkommastellen?\n\n**C · Bildschirmfoto (5 BE)**\n\nDie Wertetabelle eines Plotters zeigt für $e^{-9}$ den Wert $0{,}00$. Sam schreibt dazu „Hier erreicht der Graph die waagerechte Achse und bleibt weiter links darauf.“ Erkläre die Anzeige anhand des Zahlenwerts, beurteile die Aussage und begründe, wie sich der Graph von $F$ nach links und nach rechts fortsetzt.\n\nBegründe alle Antworten. Ein wissenschaftlicher Taschenrechner ist erlaubt. Gib bei Ergebnissen im Sachzusammenhang passende Einheiten an. Runde erst am Schluss.",
+    "reviewNote": "Entwurf für den gemeinsamen GK und LK. Unabhängige fachliche Prüfung, Kursprüfung und technische Abnahme stehen aus.",
+    "taskContentEn": "**A · The glowing sign (10 marks)**\n\nA sign keeps glowing after the lights are switched off. A sensor in a fixed position detects only light from the sign. After two hours it reads $72\\,\\mathrm{lx}$ and after four hours $40.5\\,\\mathrm{lx}$. Treat these two readings as exact.\n\nThe team thinks that during the first six hours the illuminance decreases continuously at a constant relative rate. What was the illuminance at switch-off according to that model? Express the model for time $t$ in hours both in terms of an hourly factor and in base $e$. Use your figures to explain the percentage decrease over a whole hour and the meaning of the instantaneous relative rate.\n\nAfter six hours a second instrument in the same position and orientation also detects only light from the sign. It reads $25\\,\\mathrm{lx}$. Its measurement error is at most $1\\,\\mathrm{lx}$. Is this consistent with the team's hypothesis? Give the size of the discrepancy from the displayed value.\n\n**B · The natural base (5 marks)**\n\nYou know that $F'(0)=1$ for $F(x)=e^x$. Starting from this one slope, explain why the tangent slope at every point equals the function value. How can you obtain an approximation to the base $e$ to two decimal places?\n\n**C · Screen capture (5 marks)**\n\nA plotter's table displays $0.00$ for $e^{-9}$. Sam writes, “The graph reaches the horizontal axis here and stays on it further to the left.” Use the numerical value to explain the display, evaluate the claim and justify how the graph of $F$ continues in both directions.\n\nJustify your answers. You may use a scientific calculator. Use appropriate units for results in context. Round only at the end.",
+    "solutionContent": "**A.** In zwei Stunden bleibt jeweils der Anteil $40{,}5/72=9/16$. Der stündliche Faktor ist positiv, also $a=\\sqrt{9/16}=3/4$. Beim Ausschalten waren es $72/a^2=128\\,\\mathrm{lx}$. Mit $k=\\ln(3/4)\\approx-0{,}28768$ gilt für $0\\le t\\le6$ in Lux\n\n$$L(t)=128\\cdot(3/4)^t=128e^{kt}.$$\n\nDer Faktor $e^k=0{,}75$ bedeutet über jede volle Stunde eine Abnahme um $25\\,\\%$ des jeweiligen Ausgangswerts. In einem Augenblick beträgt die Änderungsrate dagegen $k$ mal den aktuellen Messwert pro Stunde. So nimmt der Wert anfangs mit rund $36{,}82\\,\\mathrm{lx/h}$ ab, nach zwei Stunden nur noch mit rund $20{,}71\\,\\mathrm{lx/h}$. Die relative Rate bleibt dieselbe.\n\nDie Vorhersage $L(6)=22{,}78125\\,\\mathrm{lx}$ unterschreitet die Anzeige um $2{,}21875\\,\\mathrm{lx}$. Sie liegt außerhalb des möglichen Bereichs von $24$ bis $26\\,\\mathrm{lx}$. Zusammen mit den beiden exakten Werten passt diese Messung nicht zum Modell für die ganzen sechs Stunden.\n\n**B.** Wegen $F(0)=1$ und $F(x+h)=F(x)F(h)$ gilt für $h\\ne0$\n\n$$\\frac{F(x+h)-F(x)}{h}=F(x)\\frac{F(h)-F(0)}{h}.$$\n\nDer zweite Faktor nähert sich für $h\\to0$ der gegebenen Steigung $1$. Damit ist $F'(x)=F(x)$. Die Basis ist der Wert an der Stelle $1$. Mit der Taste für die natürliche Exponentialfunktion erhält man $F(1)\\approx2{,}72$. Auch ein erklärtes Näherungsverfahren ist möglich.\n\n**C.** Der Wert $e^{-9}=1/e^9\\approx0{,}0001234$ rundet sich auf zwei Nachkommastellen zu null. Alle Werte bleiben positiv. Wegen $e>1$ wächst $e^x$ nach rechts ohne Schranke. In der Gegenrichtung geht der Kehrwert dieser immer größeren Werte gegen null. Sam verwechselt die Anzeige mit dem genauen Wert.",
+    "solutionContentEn": "**A.** The factor over two hours is $40.5/72=9/16$. The hourly factor is positive, so $a=\\sqrt{9/16}=3/4$. At switch-off the illuminance was $72/a^2=128\\,\\mathrm{lx}$. With $k=\\ln(3/4)\\approx-0.28768$, the model in lux for $0\\le t\\le6$ is\n\n$$L(t)=128\\cdot(3/4)^t=128e^{kt}.$$\n\nThe factor $e^k=0.75$ means a decrease of $25\\,\\%$ of the starting value over any whole hour. At any instant the rate of change is $k$ times the current illuminance per hour. The initial decrease is about $36.82\\,\\mathrm{lx/h}$, falling to about $20.71\\,\\mathrm{lx/h}$ after two hours. The relative rate stays constant.\n\nThe prediction $L(6)=22.78125\\,\\mathrm{lx}$ is $2.21875\\,\\mathrm{lx}$ below the reading, outside the possible range from $24$ to $26\\,\\mathrm{lx}$. Together with the two exact readings this rules out the model for the full six hours.\n\n**B.** Since $F(0)=1$ and $F(x+h)=F(x)F(h)$, for $h\\ne0$ we have\n\n$$\\frac{F(x+h)-F(x)}{h}=F(x)\\frac{F(h)-F(0)}{h}.$$\n\nAs $h\\to0$, the second factor approaches the given slope $1$. Hence $F'(x)=F(x)$. The base is the value at $1$. Using the natural exponential key gives $F(1)\\approx2.72$. A justified approximation method is also valid.\n\n**C.** The value $e^{-9}=1/e^9\\approx0.0001234$ rounds to zero to two decimal places. All values remain positive. As $e>1$, $e^x$ grows without bound to the right. To the left the reciprocals of those ever larger numbers approach zero. Sam mistakes the display for the exact value.",
+    "scoring": {
+      "maxPoints": 20,
+      "passingPoints": 16,
+      "steps": [
+        {
+          "id": "fading_glow_1",
+          "points": 5,
+          "description": "A1. Unverzichtbar sind der aus beiden Messwerten hergeleitete Stundenfaktor, der rückwärts ermittelte Anfangswert und dasselbe zeitabhängige Modell in beiden Schreibweisen. Fehlt ein Kernbestandteil oder bleibt eine Fehlvorstellung dazu bestehen, gibt es hier 0 BE. Sonst 4,5 BE und zusätzlich 0,5 BE für die Zeiteinheit am Modell oder im Begleittext. Gleichwertige Belege aus der ganzen Abgabe gelten. Bei richtiger Idee je kleinem Rechen-, Vorzeichen-, Übertragungs-, Rundungs-, Schreib- oder Einheitenfehler höchstens einmal 0,5 BE abziehen. Keine Doppel- oder Folgeabzüge und keine negativen Punkte.",
+          "descriptionEn": "A1. Require the hourly factor derived from both readings, recovery of the initial value and the same time-dependent model in both forms. Give zero for this step if an essential item is missing or a misconception about it persists. Otherwise award 4.5 marks and a further 0.5 for the time unit with the model or in the accompanying text. Accept equivalent evidence anywhere in the submission. With a sound approach, deduct at most 0.5 once per minor arithmetic, sign, copying, rounding, notation or unit slip. No double penalties, consequential deductions or negative marks."
+        },
+        {
+          "id": "fading_glow_2",
+          "points": 5,
+          "description": "A2. Unverzichtbar sind der Unterschied zwischen Stundenverlust in Prozent und momentaner Rate relativ zum jeweils aktuellen Wert, mit beiden Zahlen, und die Prüfung der Vorhersage an der Fehlergrenze. Fehlt ein Kernbestandteil oder bleibt eine Fehlvorstellung dazu bestehen, gibt es hier 0 BE. Sonst 4,5 BE und zusätzlich 0,5 BE für den Betrag der Abweichung von der Anzeige. Gleichwertige Belege aus der ganzen Abgabe gelten. Bei richtiger Idee je kleinem Rechen-, Vorzeichen-, Übertragungs-, Rundungs-, Schreib- oder Einheitenfehler höchstens einmal 0,5 BE abziehen. Keine Doppel- oder Folgeabzüge und keine negativen Punkte.",
+          "descriptionEn": "A2. Require a numerical distinction between the percentage loss over an hour and the instantaneous rate relative to the current value, and a check of the prediction against the error limit. Give zero for this step if an essential item is missing or a misconception about it persists. Otherwise award 4.5 marks and a further 0.5 for the magnitude of the discrepancy from the display. Accept equivalent evidence anywhere in the submission. With a sound approach, deduct at most 0.5 once per minor arithmetic, sign, copying, rounding, notation or unit slip. No double penalties, consequential deductions or negative marks."
+        },
+        {
+          "id": "fading_glow_3",
+          "points": 5,
+          "description": "B. Unverzichtbar sind die begründete Übertragung der Steigung bei null auf jede Stelle und eine nachvollziehbare Näherung für die Basis. Der Funktionswert bei eins mit dem Rechner genügt für die Näherung. Die bekannte Ableitungsregel nur zu zitieren genügt für die Begründung nicht. Fehlt ein Kernbestandteil oder bleibt eine Fehlvorstellung dazu bestehen, gibt es hier 0 BE. Sonst 4,5 BE und zusätzlich 0,5 BE für die geforderte Rundung. Gleichwertige Belege aus der ganzen Abgabe gelten. Bei richtiger Idee je kleinem Rechen-, Vorzeichen-, Übertragungs-, Rundungs-, Schreib- oder Einheitenfehler höchstens einmal 0,5 BE abziehen. Keine Doppel- oder Folgeabzüge und keine negativen Punkte.",
+          "descriptionEn": "B. Require a justification extending the slope at zero to every point and a reasoned approximation of the base. Evaluating the function at one with a calculator suffices for the approximation. Quoting the derivative rule alone does not justify it. Give zero for this step if an essential item is missing or a misconception about it persists. Otherwise award 4.5 marks and a further 0.5 for the requested rounding. Accept equivalent evidence anywhere in the submission. With a sound approach, deduct at most 0.5 once per minor arithmetic, sign, copying, rounding, notation or unit slip. No double penalties, consequential deductions or negative marks."
+        },
+        {
+          "id": "fading_glow_4",
+          "points": 5,
+          "description": "C. Unverzichtbar sind die Erklärung der Anzeige als gerundeter positiver Wert und die Begründung, warum die Kurve nach links der waagerechten Achse beliebig nahe kommt, ohne sie zu treffen, und rechts unbegrenzt wächst. Fehlt ein Kernbestandteil oder bleibt eine Fehlvorstellung dazu bestehen, gibt es hier 0 BE. Sonst 4,5 BE und zusätzlich 0,5 BE für eine zahlenmäßige Kontrolle der Rundung. Gleichwertige Belege aus der ganzen Abgabe gelten. Bei richtiger Idee je kleinem Rechen-, Vorzeichen-, Übertragungs-, Rundungs-, Schreib- oder Einheitenfehler höchstens einmal 0,5 BE abziehen. Keine Doppel- oder Folgeabzüge und keine negativen Punkte.",
+          "descriptionEn": "C. Require an explanation of the display as a rounded positive value and a justification that the curve approaches the axis on the left without reaching it and grows without bound on the right. Give zero for this step if an essential item is missing or a misconception about it persists. Otherwise award 4.5 marks and a further 0.5 for a numerical check of the rounding. Accept equivalent evidence anywhere in the submission. With a sound approach, deduct at most 0.5 once per minor arithmetic, sign, copying, rounding, notation or unit slip. No double penalties, consequential deductions or negative marks."
+        }
+      ]
+    },
+    "coveredStrands": [
+      "L2",
+      "L4"
+    ],
+    "demandLevels": [
+      "AB1",
+      "AB2"
+    ],
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/fading-glow-20261216-v1/author-assessment.json"
+  },
+  "titleEn": "How bright was the sign at the start?",
+  "descriptionEn": "The learner tests a model for the fading glow of a sign. They distinguish the factor over a full hour from the instantaneous relative rate and explain how value and slope are related for the natural exponential function.",
+  "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/fading-glow-20261216-v1/author-assessment.json",
+  "shortKey": "assess_exponential_fading_glow",
+  "dimensionTags": {
+    "framework": "canonical-gymnasium-math",
+    "demandLevel": "AB2",
+    "processCompetencies": [
+      "K1.4",
+      "K2.3",
+      "K3.2"
+    ],
+    "guidingIdeas": [
+      "L2",
+      "L4"
+    ],
+    "phase": "E"
+  }
+}

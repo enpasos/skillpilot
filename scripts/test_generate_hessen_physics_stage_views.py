@@ -13,6 +13,18 @@ from unittest.mock import patch
 import generate_hessen_physics_stage_views as generator
 
 
+CIRCUITS = generator.CircuitProjection(generator.GOALS, generator.role_atoms)
+
+
+def fixed_input(path):
+    # The source planner uses its reviewed authority. The additional projection has its own check.
+    current = json.loads(path.read_text())
+    previous = CIRCUITS.source(current)
+    if CIRCUITS.author(previous) != current:
+        raise AssertionError(f"Missing current circuit edition in {path}")
+    return previous
+
+
 def find(view, identifier):
     return next(node for node in generator.walk(view["rootNodes"]) if node.get("id") == identifier)
 
@@ -37,7 +49,8 @@ def year_ownership(view):
 class HessenPhysicsEPhasePlacement(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.views = {name: json.loads((generator.DIRECTORY / name).read_text())
+        cls.enterClassContext(CIRCUITS.source_graph(generator.GOALS, generator.prerequisites))
+        cls.views = {name: fixed_input(generator.DIRECTORY / name)
                      for name in generator.FILES}
 
     def test_h1_q1_charge_is_a_single_regular_pair(self):
@@ -70,7 +83,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
         induction_lk_only = "d18d4190-ddc1-5181-b1b6-e79947b737c2"
         power = "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b"
         for path in sorted(generator.DIRECTORY.glob("de-he-*.view.json")):
-            view = json.loads(path.read_text())
+            view = fixed_input(path)
             stage = view["scope"]["stage"]
             if stage == "SekI":
                 continue
@@ -103,7 +116,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
         task = edition if edition in generator.placed_unit_goals() else generator.HESSEN_ENERGY_DERIVATION_ASSESSMENT
         released = generator.HESSEN_ENERGY_DERIVATION_ASSESSMENT
         outputs = {name: generator.generate_complete(view)[0] for name, view in self.views.items()}
-        outputs.update({path.name: view for path, view, _ in generator.duration_outputs()})
+        outputs.update({path.name: view for path, view, _ in generator.duration_outputs(CIRCUITS.source)})
         admitted = []
         for name, view in outputs.items():
             roles = generator.role_atoms(view)
@@ -132,7 +145,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             ("he-physics-topic-9743baad-9371-52b6-98ee-72bc6dc68701", "E.7 Drehbewegungen (nicht verbindlich)"),
         ]
         outputs = {name: generator.generate_complete(view)[0] for name, view in self.views.items()}
-        outputs.update({path.name: view for path, view, _ in generator.duration_outputs()
+        outputs.update({path.name: view for path, view, _ in generator.duration_outputs(CIRCUITS.source)
                         if view["scope"]["stage"] != "SekI"})
         self.assertEqual(len(outputs), 8)
         for name, view in outputs.items():
@@ -170,7 +183,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                     "physics-current-measurement-5ff392b6", "physics-current-digital-modelling-5ff392b6",
                     "physics-he-practice-physics-e-phase"}
         outputs = {name: generator.generate_complete(view)[0] for name, view in self.views.items()}
-        outputs.update({path.name: view for path, view, _ in generator.duration_outputs()
+        outputs.update({path.name: view for path, view, _ in generator.duration_outputs(CIRCUITS.source)
                         if view["scope"]["stage"] != "SekI"})
         for name, view in outputs.items():
             with self.subTest(view=name):
@@ -217,7 +230,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
         if generator.HESSEN_ENERGY_DERIVATION_EDITION in generator.placed_unit_goals():
             exams.add(generator.HESSEN_ENERGY_DERIVATION_ASSESSMENT)
         outputs = {name: generator.generate_complete(view)[0] for name, view in self.views.items()}
-        outputs.update({path.name: view for path, view, _ in generator.duration_outputs()
+        outputs.update({path.name: view for path, view, _ in generator.duration_outputs(CIRCUITS.source)
                         if view["scope"]["stage"] != "SekI"})
         self.assertEqual(len(outputs), 8)
         for name, view in outputs.items():
@@ -391,7 +404,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
         e3 = "he-physics-topic-287739a3-6143-55d0-abe7-1a08889e9b49"
         expected_topics.extend((identifier, "physics-e2-newton-and-conservation" if index == 2 else e3)
                                for index, identifier in enumerate(optional))
-        outputs = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()
+        outputs = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs(CIRCUITS.source)
                                                if view["scope"]["stage"] != "SekI"]
         orders = []
         for view in outputs:
@@ -514,7 +527,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             ("c5413852-abae-566b-b435-f9939209ca63", "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda", "physics-q4"),
             ("e296aba6-f407-5944-a2bd-e5296e4c9f06", "he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e", "physics-q3"),
         )
-        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs(CIRCUITS.source)]
         named_goals = {goal for _, _, members in groups for goal in members} | {goal for goal, _, _ in moves}
         seen = set()
         for view in views:
@@ -710,7 +723,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
             )),
         )
-        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs(CIRCUITS.source)]
         named_goals = {goal for _, _, _, goals in groups for goal in goals}
         seen = set()
         for view in views:
@@ -842,7 +855,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             ), None),
         )
         tasks = {"E5": {"GK": ("7e0308d8",), "LK": ("1b432223", "8a1d4093")}, "E6": ("6ba2e47f",), "E7": ("6d25344c",)}
-        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs(CIRCUITS.source)]
         seen = set()
         for view in views:
             if view["scope"]["stage"] == "SekI":
@@ -978,7 +991,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 ("physics-he-seki-electricity-household", "physics-he-seki-electricity-circuits")},
         }
         child_ids = {group[1] for group in groups}
-        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs(CIRCUITS.source)]
         seen = set()
         for view in views:
             identifiers = {node.get("id") for node in generator.walk(view["rootNodes"])}
@@ -1060,7 +1073,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             self.assertTrue(generator.GOALS[task].get("examData"))
         for name in self.DIODE_TASK_VIEWS:
             with self.subTest(view=name):
-                view = json.loads((generator.DIRECTORY / name).read_text())
+                view = fixed_input(generator.DIRECTORY / name)
                 diode = find(view, generator.DIODE_SECTION)
                 semiconductor = find(view, generator.SEMICONDUCTOR_SECTION)
                 self.assertEqual(diode["label"], "Dioden")
@@ -1110,7 +1123,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                     "preparations": {"tasks": (), "preparations": generator.DIODE_PREPARATIONS, "order": False},
                     "one preparation and order": {"tasks": (), "preparations": generator.DIODE_PREPARATIONS[1:]}}
         for name in self.DIODE_TASK_VIEWS:
-            current = json.loads((generator.DIRECTORY / name).read_text())
+            current = fixed_input(generator.DIRECTORY / name)
             for variant, arguments in variants.items():
                 with self.subTest(view=name, variant=variant):
                     mutated = self.former_diode_form(copy.deepcopy(current), **arguments)
@@ -1168,7 +1181,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 lambda view, diode, semiconductor: semiconductor["children"].remove(reference(semiconductor, junction)),
         }
         for name in ("de-he-gk.view.json", "de-he-sekii-gk.view.json", "de-he-lk-g9.view.json"):
-            original = json.loads((generator.DIRECTORY / name).read_text())
+            original = fixed_input(generator.DIRECTORY / name)
             for message, change in cases.items():
                 if "physics-e2-inertia" in message and not any(node.get("id") == "physics-e2-inertia"
                                                                for node in generator.walk(original["rootNodes"])):
@@ -1182,12 +1195,12 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                         else:
                             generator.complete_authoring(view)
         # Lower-stage views hold neither section nor task and pass unchanged.
-        seki = json.loads((generator.DIRECTORY / "de-he-seki-g9.view.json").read_text())
+        seki = fixed_input(generator.DIRECTORY / "de-he-seki-g9.view.json")
         self.assertIsNone(generator.diode_places(seki))
         self.assertEqual(generator.author_diode_task_places(copy.deepcopy(seki)), seki)
 
     def test_all_he_thematic_parents_are_partial_and_srt_has_no_invented_q4_predecessor(self):
-        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs(CIRCUITS.source)]
         # Q1 editorial progression approved on 4 December: these two
         # specific sibling pairs are pedagogical order, not prerequisites.
         q1_policy = {
@@ -1303,9 +1316,10 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
 class HessenPhysicsDurationViews(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.originals = {profile: json.loads((generator.DIRECTORY / f"de-he-{profile}.view.json").read_text())
+        cls.enterClassContext(CIRCUITS.source_graph(generator.GOALS, generator.prerequisites))
+        cls.originals = {profile: fixed_input(generator.DIRECTORY / f"de-he-{profile}.view.json")
                          for profile in ("gk", "lk")}
-        cls.outputs = {path.name: (view, report) for path, view, report in generator.duration_outputs()}
+        cls.outputs = {path.name: (view, report) for path, view, report in generator.duration_outputs(CIRCUITS.source)}
 
     def test_exact_scope_roles_seeds_basis_and_common_upper_secondary(self):
         for profile, original in self.originals.items():
@@ -1457,7 +1471,7 @@ class HessenPhysicsDurationViews(unittest.TestCase):
 
     def test_upper_only_stage_identity_and_late_risk_placement_repair(self):
         for profile in ("gk", "lk"):
-            current = json.loads((generator.DIRECTORY / f"de-he-sekii-{profile}.view.json").read_text())
+            current = fixed_input(generator.DIRECTORY / f"de-he-sekii-{profile}.view.json")
             root = find(current, "physics-root")
             stage = find(current, "physics-sekii-" + profile)
             self.assertIn(stage, root["children"])
