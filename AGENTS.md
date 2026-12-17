@@ -1,5 +1,29 @@
 # AGENTS.md – Skill Graph Memory & Design Guide
 
+## Product decision of 17 December 2026 · Folders above blocks, in every course
+
+A block teaches one idea and ends with its own closing task. A folder
+groups blocks. This rule holds for every subject and course.
+
+- **When a folder is worthwhile.** It asks a larger question of its own and
+  ends with a connecting block, whose closing task combines several blocks of
+  the folder. Otherwise its blocks stand directly in the folder above. A
+  folder holds no learning goals of its own apart from its opening.
+- **Where an opening belongs.** Only such a folder has one. It shows which
+  content awaits the learner and what that is good for. The course is the
+  outermost folder and keeps its opening. A block needs none. Guided
+  learning there begins with its first goal.
+- **Stages, grades and semesters** order a course in time. They need no
+  question, connecting block or opening.
+
+Apply the rule to new cuts and whenever an existing cut is revised. It is
+decided and not built. Existing sections, openings, IDs, saved plans and
+results stay valid, and all checks stay in force. Removing openings or
+sections needs a list approved by the Product Owner. Before a catalog course
+such as Linear Algebra follows the rule, the check that asks every unit with
+goals of its own for an opening (`app/src/utils/catalogLearningUnits.ts`)
+needs a reviewed change.
+
 ## Product decision of 16 December 2026 · Mathematics and physics at the Gymnasium
 
 The [canonical course](docs/dev/kanonischer-kurs-konzept.md) governs course
