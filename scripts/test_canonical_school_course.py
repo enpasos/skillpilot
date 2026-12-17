@@ -56,6 +56,11 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                             self.assertNotIn(goal, source.owner, path)
                         if goal in source.owner and goal in targets:
                             self.assertEqual(path[-1], source.owner[goal])
+                            block = source.blocks[path[-1]]
+                            title = source.goals[goal]['title']
+                            if goal == block.get('taskId') and title == block['title']:
+                                self.assertEqual(row.get('displayLabel'), 'Abschlussaufgabe · ' + title)
+                            self.assertNotEqual(row.get('displayLabel', title), block['title'])
                     self.assertEqual(placed, source.demand(targets))
                     regular[key] = targets
             for profile in ('GK', 'LK'):
