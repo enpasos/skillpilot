@@ -534,12 +534,11 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     const rows = sorted.get(cluster.id)!
     const unitRows = units.map(unit => clusters.find(item => fixture.entryPaths![item.id]?.at(-2) === boardOf(unit))!.id)
     assert.deepEqual(rows.slice(0, units.length + 1), [opening, ...unitRows], `${part}: tree rows start at the opening, then the unit clusters`)
-    // The laid-out board puts the opening first and every other own goal after the last unit.
+    // The laid-out board puts the opening first; the card deck, a goal without an arrow, stands in the last column.
     const { positions } = await computeLearningScopeLayout(elk, fixture, boardOf(part), 'RIGHT', { wrap: false })
-    const lastUnit = boardOf(units.at(-1)!)
     for (const id of units.map(boardOf)) assert(positions[opening].x < positions[id].x, `${part}: the opening comes before ${id}`)
-    for (const id of board.slice(units.length + 1)) assert(positions[lastUnit].x < positions[id].x,
-      `${part}: ${course.goalIndexAll.get(id)?.title} comes after the last unit`)
+    for (const id of board.slice(units.length + 1)) for (const unit of units.map(boardOf)) assert(positions[unit].x <= positions[id].x,
+      `${part}: ${course.goalIndexAll.get(id)?.title} stands before ${unit}`)
   }
   // Since 30 November 2026 the course declares the order of its sibling units (`after`): each board
   // draws exactly these pairs as solid declared arrows, and no derived arrow that the order implies.
@@ -557,10 +556,10 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
       if (fixture.entries[relation.source].kind === 'unit' && fixture.entries[relation.target].kind === 'unit') assert.equal(relation.unitOrder, 'declared')
     }
   }
-  assert.deepEqual(boards.map(parent => unitArrows(boardOf(parent)).length), [3, 21, 11, 11],
-    'the course, Part I, Part II and Part III draw 3, 21, 11 and 11 unit arrows')
+  assert.deepEqual(boards.map(parent => unitArrows(boardOf(parent)).length), [3, 21, 10, 11],
+    'the course, Part I, Part II and Part III draw 3, 21, 10 and 11 unit arrows')
   const step = (parent: string, from: string, to: string) => findRelation(fixture, boardOf(parent), boardOf(from), boardOf(to))
-  // Every declared step of the building blocks carries the demand between them, except four: a part's connecting block
+  // Every declared step of the building blocks carries the demand between them, except three: a part's connecting block
   // comes after every block that no other follows, also where it needs none of its goals. Such a step is drawn without
   // atomic provenance.
   const nameOfBoard = (board: string) => [...clusterByName].find(([, id]) => boardOf(id) === board)?.[0] ?? board
@@ -568,7 +567,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     .filter(relation => fixture.entries[relation.source].kind === 'unit' && fixture.entries[relation.target].kind === 'unit'
       && relation.provenance.length === 0).map(relation => `${nameOfBoard(relation.source)} -> ${nameOfBoard(relation.target)}`)),
   ['matrix-spaces-sums-and-rank-one -> connecting-part-i', 'a-graph-and-its-incidence-matrix -> connecting-part-i',
-    'markov-matrices-and-steady-states -> connecting-part-iii', 'fourier-series-the-fourier-matrix-and-the-fft -> connecting-part-iii'])
+    'markov-matrices-and-steady-states -> connecting-part-iii'])
   assert(step('part-1', 'row-picture-column-picture-and-matrix-form', 'what-elimination-reveals')!.provenance.length > 0,
     'a declared step carries the demand between its two units')
   assert.equal(step('part-1', 'row-picture-column-picture-and-matrix-form', 'laws-of-multiplication-and-inverses'), undefined,
@@ -619,8 +618,8 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   const courseChain = ['u0', 'part-1', 'part-2', 'part-3'].map(boardOf)
   courseChain.slice(0, -1).forEach((child, index) => assert.deepEqual(drawnBy('course').filter(relation => relation.source === child)
     .map(relation => relation.target), [courseChain[index + 1]], `course: exactly one arrow leaves ${fixture.entries[child].title}, to the next unit`))
-  assert.deepEqual(boards.map(parent => drawnBy(parent).length), [4, 22, 12, 15],
-    'the course, Part I, Part II and Part III draw 4, 22, 12 and 15 arrows')
+  assert.deepEqual(boards.map(parent => drawnBy(parent).length), [4, 22, 11, 15],
+    'the course, Part I, Part II and Part III draw 4, 22, 11 and 15 arrows')
   // Every part ends with its connecting building block (its three integrating goals and its exam), which no arrow leaves.
   // The Product Owner's case is "Measure areas and volumes" in Part II, which needs goals of the cofactor block: the
   // connecting block comes after the diagonalization block, so one arrow leaves the cofactor block.
@@ -881,8 +880,9 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     .findings.map(finding => [finding.kind, finding.unitKeys]), [['memberUnitCycle', [keyOf('u0')]]], 'a self-parent is reported')
 }
 
-// Declared order reaches what the learner sees: two independent child units swap their places in the
-// map's children, the tree rows and the laid-out board when their `order` swaps.
+// Declared order reaches what the learner reads as a list: two independent child units swap their places in the
+// map's children and the tree rows when their `order` swaps. The laid-out board shows that neither waits for the
+// other: both stand side by side, between the opening and the parent's other goals.
 {
   const courseId = 'course-with-independent-children'
   const node = (id: string, contains: string[], extra: Partial<UiGoal> = {}, treeOrder?: number): UiGoal => ({
@@ -902,7 +902,6 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     return buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
   }
   const elk = new Elk()
-  const layouts = []
   for (const [orderA, orderB] of [[0, 1], [1, 0]]) {
     const fixture = project(orderA, orderB)
     const part = fixture.unitEntryIds[`learning-unit:${courseId}:part`]
@@ -914,12 +913,11 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     for (const direction of ['RIGHT', 'DOWN'] as const) {
       const { positions } = await computeLearningScopeLayout(elk, fixture, part, direction, { wrap: false })
       const axis = direction === 'RIGHT' ? 'x' : 'y'
-      assert(positions[first][axis] < positions[second][axis], `${direction}: the first declared child comes first`)
+      assert(positions['i-open'][axis] < positions[first][axis], `${direction}: the opening comes first`)
+      assert.equal(positions[first][axis], positions[second][axis], `${direction}: independent children stand side by side`)
       assert(positions[second][axis] < positions['i-int'][axis], `${direction}: the parent's other goals follow its children`)
-      layouts.push(positions)
     }
   }
-  assert.notDeepEqual(layouts[0], layouts[2], 'swapping the order swaps the coordinates')
 }
 
 // Declared order of course units (`after`, 30 November 2026): the map draws the declared pairs as solid
