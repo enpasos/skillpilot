@@ -145,7 +145,9 @@ class CourseTaskScopeIntegrationTest {
 
     @ParameterizedTest
     @CsvSource({
-        MATHEMATICS + ",GK,6"
+        MATHEMATICS + ",GK,6",
+        PHYSICS + ",GK,4",
+        PHYSICS + ",LK,9"
     })
     void nationalBlocksAdmitOnlyTheirReviewedTeachingTargets(String subject, String course, int count) throws Exception {
         var review = NationalCourseTargets.forCourse(subject, course);
@@ -163,13 +165,17 @@ class CourseTaskScopeIntegrationTest {
             }).toList();
             assertThat(targetExceptions).containsExactlyInAnyOrderElementsOf(ids);
             assertThat(learnerService.getPlanningScope(id, subject).scopeAtomicGoalIds()).containsAll(ids);
+            if (PHYSICS.equals(subject) && "GK".equals(course)) {
+                // Admitting "Fotoeffekt-Daten auswerten" does not also admit the task tagged for both courses.
+                assertThat(targets(id)).doesNotContain("22bdd29e-00d3-5d43-97d6-8b442b8bfc8c");
+            }
         }
         String land = learner(subject, "DE-HE", "SekII", null, course);
         assertThat(learningScope(land).seedAtomicGoalIds()).doesNotContainAnyElementsOf(ids);
     }
 
     @ParameterizedTest
-    @CsvSource({MATHEMATICS})
+    @CsvSource({MATHEMATICS, PHYSICS})
     void eachNationalDeckKeepsCardsThatWaitForTheirLearningBasis(String subject) throws Exception {
         var target = AopTestUtils.getUltimateTargetObject(learnerService);
         for (String stage : List.of("SekI", "SekII", "CrossStage")) {

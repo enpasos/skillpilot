@@ -8,8 +8,13 @@ import {
 
 export const PHYSICS_QA_LANDSCAPE_ID = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 export const PHYSICS_QA_CANONICAL_PATH = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'
+export const PHYSICS_QA_KINDS_PATH = 'curricula/DE/Gymnasium/quality/release-model/physik.semantic-kinds.json'
 const mathPath = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'
 const mathOwner = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced'
+// The common course also uses Chemistry as preparation. A regular
+// target must still have a Physics owner, before and after role expansion.
+const chemistryPath = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json'
+const chemistryOwner = 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0'
 export const PHYSICS_QA_STAGE_VIEWS = [
   { path: 'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-seki-physics.view.json', viewId: 'de-de-gym-seki-physics', stage: 'SekI' },
   { path: 'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-sekii-physics-gk.view.json', viewId: 'de-de-gym-sekii-physics-gk', stage: 'SekII', courseProfile: 'GK' },
@@ -32,7 +37,7 @@ export const PHYSICS_QA_STAGE_VIEWS = [
 
 /** Every runtime source of this selector, including the role resolver's dependency. */
 export const PHYSICS_QA_SELECTOR_INPUT_PATHS = [
-  PHYSICS_QA_CANONICAL_PATH, mathPath, ...PHYSICS_QA_STAGE_VIEWS.map(view => view.path),
+  PHYSICS_QA_CANONICAL_PATH, PHYSICS_QA_KINDS_PATH, mathPath, chemistryPath, ...PHYSICS_QA_STAGE_VIEWS.map(view => view.path),
   'app/scripts/lib/physicsQaStageTargets.ts',
   'app/src/utils/authoring/compositionViewAuthoring.ts',
   'app/src/utils/authoring/canonicalAuthoring.ts',
@@ -44,12 +49,41 @@ const ensure: (condition: unknown, message: string) => asserts condition = (cond
 }
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 
+// The new learning places move seven earlier measurement goals into the
+// introductory phase and ten upper goals into Sek I. Keep their previous QA
+// obligations as well. This does not add targets to a learner's projection.
+export const retainedPhysicsQaTargets = {
+  SekI: new Set([
+    '691c11d0-fa6a-5d2e-a19c-086e89c3c233', // Digitale Messdaten mit Sensoren erfassen
+    '72effc66-87f4-5f5e-8d36-1547677365fb', // Digitale Messdaten auswerten und Unsicherheiten berücksichtigen
+    '75b9ca4c-178e-5df2-adc4-f7f78e9d28e5', // Digitale und analoge Messverfahren vergleichen
+    '8aff7aac-321b-5172-ac55-877876bfd2cd', // Messabweichungen und Fehlerarten unterscheiden
+    'b615830a-e8b0-5754-81e0-99da98343a8d', // Signifikante Stellen korrekt verwenden
+    'f23fdfa9-38b6-5157-8301-ed302476c456', // Mittelwert und Streuung aus Messreihen bestimmen
+    'f6b1d812-ce8b-5852-b417-e6c29b533c7a', // Messunsicherheiten angeben
+  ]),
+  SekII: new Set([
+    '2084b7d4-300d-5fa0-8b8d-c480c40f853e', // Sperrschicht und Polung am p-n-Übergang erklären
+    '3857891b-d328-585b-9936-85c7aff122ee', // Die Strom-Spannungs-Kennlinie einer Diode experimentell bestimmen
+    '3b586f2a-60e2-5019-aa08-6a47616a1f1f', // Die Gleichrichterfunktion einer Diodenschaltung erklären
+    '3ed3279e-c524-5230-a277-dda89493df6d', // SI-Einheiten in physikalischen Beispielen nutzen
+    '5355fee0-0477-5570-a234-561477bf77ba', // Beobachtung und Erklärung unterscheiden
+    '68034218-8f3e-5f7f-ae4e-ed057dd4e44e', // Die Funktion eines thermischen Kernreaktors erklären
+    '6a4c6042-052b-502b-a39a-0ed8941247ac', // Brechung und optische Hebung qualitativ beschreiben
+    '7d4d6a39-0c78-5fb0-b7bf-182ed00972f7', // Einen bipolaren Transistor als Schalter funktional untersuchen
+    'd2e6f87d-795b-5631-a7cc-0bfb5dc5142e', // Physikalische Informationen aus Quellen auswerten
+    'e5bc2227-d900-585f-8ac0-9d3f1cb40e27', // Funktion physikalischer Modelle erläutern
+  ]),
+}
+
 /** No import-time repository reads or cached target sets: the caller owns the input snapshot. */
 export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (path: string) => string) {
   const goals = new Map<string, SkillLandscape['goals'][number]>()
   const ownerByGoalId = new Map<string, string>()
   let physics!: SkillLandscape
-  for (const [path, owner] of [[PHYSICS_QA_CANONICAL_PATH, PHYSICS_QA_LANDSCAPE_ID], [mathPath, mathOwner]]) {
+  for (const [path, owner] of [
+    [PHYSICS_QA_CANONICAL_PATH, PHYSICS_QA_LANDSCAPE_ID], [mathPath, mathOwner], [chemistryPath, chemistryOwner],
+  ]) {
     const landscape = JSON.parse(readText(resolve(repositoryRoot, path))) as SkillLandscape
     ensure(landscape.landscapeId === owner && Array.isArray(landscape.goals), `canonical owner/shape mismatch: ${path}`)
     if (owner === PHYSICS_QA_LANDSCAPE_ID) physics = landscape
@@ -63,6 +97,21 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
   for (const goal of goals.values()) for (const id of goal.contains ?? []) {
     ensure(goals.has(id), `unknown canonical child: ${goal.id}->${id}`)
   }
+  // Some Abitur proposals have no Assessment tag. The authoritative ledger
+  // distinguishes practice material from ordinary subject goals.
+  const ledger = JSON.parse(readText(resolve(repositoryRoot, PHYSICS_QA_KINDS_PATH))) as unknown
+  ensure(record(ledger) && ledger.sourceLandscapeId === PHYSICS_QA_LANDSCAPE_ID && Array.isArray(ledger.decisions),
+    'invalid semantic kind ledger')
+  const assessed = new Set<string>()
+  const classified = new Set<string>()
+  for (const row of ledger.decisions) {
+    ensure(record(row) && typeof row.goalId === 'string' && !classified.has(row.goalId)
+      && ownerByGoalId.get(row.goalId) === PHYSICS_QA_LANDSCAPE_ID && row.decisionStatus === 'authoritative'
+      && typeof row.semanticKind === 'string', 'invalid or duplicate semantic kind decision')
+    classified.add(row.goalId)
+    if (row.semanticKind === 'practiceAssessment') assessed.add(row.goalId)
+  }
+  ensure(classified.size === physics.goals.length, 'incomplete semantic kind ledger')
   const explicitTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])
   const allTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])
   const coursePathsByStage = new Map<PhysicsQaStage, Map<string, readonly string[]>>()
@@ -115,5 +164,5 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
       if (explicitTargets.has(id)) explicitTargetIdsByStage.get(source.stage)!.add(id)
     }
   }
-  return { physics, explicitTargetIdsByStage, allTargetIdsByStage, coursePathsByStage }
+  return { physics, assessed, explicitTargetIdsByStage, allTargetIdsByStage, coursePathsByStage }
 }

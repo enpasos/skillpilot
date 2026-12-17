@@ -147,11 +147,14 @@ assert.deepEqual(mv[0].references.map((r: { field: string; deckId: string; refer
 ])
 const motionExtensions = [
   { name: 'mean_acceleration', cardId: 'physics_motion_mean_acceleration_sign', deckGoal: '327d1635-b6fe-546d-a779-3c82b57b6f62',
-    origin: '19872eeb-cfb0-5251-9a54-faaccb780fe1', lands: ['DE-BY', 'DE'] },
+    origin: '19872eeb-cfb0-5251-9a54-faaccb780fe1', task: '3c5bfda6-7bce-5857-ba47-51e2f367a034',
+    lands: ['DE-BY'] },
   { name: 'prediction', cardId: 'physics_motion_prediction_check', deckGoal: 'c1812ded-4ed2-50af-80ae-7f3e52af9b1a',
-    origin: 'ec183d9d-9d14-534c-a106-b788f3c8844a', lands: ['DE-HB', 'DE-NI', 'DE-NW'] },
+    origin: 'ec183d9d-9d14-534c-a106-b788f3c8844a', task: '13f07a51-71a4-5d5e-aa41-f50efa800590',
+    lands: ['DE-HB', 'DE-NI', 'DE-NW'] },
   { name: 'limits', cardId: 'physics_motion_limits_fit_all', deckGoal: '3bf7cf08-daa9-556b-9f02-7c83914be8f6',
-    origin: 'fb45c7a0-61e2-553b-aeac-5c815b1870b7', lands: ['DE-HB'] },
+    origin: 'fb45c7a0-61e2-553b-aeac-5c815b1870b7', task: '7837d03e-8ab8-5b59-bb0b-db4eb3f83e91',
+    lands: ['DE-HB'] },
 ]
 const physics = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 // A matching total could hide a missing setup choice behind an internal QA
@@ -191,7 +194,9 @@ for (const row of courseRows) {
   // computation may be required long before the experiment or an independent exam.
   const region = row.scope.jurisdiction ?? 'DE'
   const full = row.scope.stage === 'CrossStage'
-  const lab = (full || !upper) && ['DE', 'DE-BY'].includes(region)
+  // In the national course the initial experiment belongs to E1. The Bavarian
+  // excerpt keeps the experiment in the lower stage.
+  const lab = region === 'DE' ? upper : region === 'DE-BY' && (full || !upper)
   const modelRequired = full || (upper ? !['DE-BW', 'DE-BY'].includes(region)
     : ['DE-BW', 'DE-BY', 'DE-SN', 'DE-ST'].includes(region))
   const modelUsed = upper || modelRequired || region === 'DE-RP'
@@ -221,7 +226,7 @@ for (const row of courseRows) {
 assert.deepEqual([...byOffer.keys()], [], 'S1.06 reports courses without a measurement in the backend')
 assert.equal(closingOffers, 45, 'S1.06 selectable courses with four regular targets')
 
-for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
+for (const { name, cardId, deckGoal, origin, task, lands } of motionExtensions) {
   const decks = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === deckGoal)
   assert.equal(decks.length, 1)
   assert.equal(decks[0].landscapeId, physics)
@@ -239,7 +244,7 @@ for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
     assert.deepEqual(JSON.parse(readFileSync(resolve(root, 'app/public' + path), 'utf8')), file)
   }
 
-  // The first experiment is a regular target in the lower and combined courses only.
+  // National E1 covers the experiment and the prediction. The limits are an LK extension.
   const early = name === 'mean_acceleration'
   const offered: string[] = []
   for (const row of rows) {
@@ -248,14 +253,15 @@ for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
     const group = classes[row.membershipClass]
     const targets = decodeGoalSetBits(pool, group.targetBits)
     const direct = decodeGoalSetBits(pool, group.seedTargetBits)
-    const expected = stage !== (early ? 'SekII' : 'SekI') && lands.includes(jurisdiction ?? 'DE')
+    const expected = jurisdiction
+      ? stage !== (early ? 'SekII' : 'SekI') && lands.includes(jurisdiction)
+      : stage !== 'SekI' && (name !== 'limits' || courseProfile === 'LK' || courseProfile === 'GK+LK')
     if (early) {
-      const film = '3c5bfda6-7bce-5857-ba47-51e2f367a034'
       assert.equal(direct.includes('677a192d-8bbe-57fc-bb7a-1c1ed5fba32b'), expected, row.key)
-      assert.equal(direct.includes(film), expected, row.key)
-      assert.equal(targets.includes(film), expected, row.key)
-      assert(!decodeGoalSetBits(pool, group.prerequisiteOnlyBits).includes(film), row.key)
     }
+    assert.equal(direct.includes(task), expected, row.key)
+    assert.equal(targets.includes(task), expected, row.key)
+    assert(!decodeGoalSetBits(pool, group.prerequisiteOnlyBits).includes(task), row.key)
     assert.equal(direct.includes(origin), expected, row.key)
     assert.equal(direct.includes(deckGoal), expected, row.key)
     assert.equal(targets.includes(deckGoal), expected, row.key)
@@ -265,6 +271,11 @@ for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
   const expectedOffers = (early ? ['SekI', 'CrossStage'] : ['SekII', 'CrossStage']).flatMap(stage =>
     lands.flatMap(land => (stage === 'SekI' ? ['-'] : ['GK', 'LK', 'GK+LK'])
       .map(course => stage + '/' + land + '/' + course)))
+  for (const stage of ['SekII', 'CrossStage']) {
+    for (const course of name === 'limits' ? ['LK', 'GK+LK'] : ['GK', 'LK', 'GK+LK']) {
+      expectedOffers.push(stage + '/DE/' + course)
+    }
+  }
   assert.deepEqual(offered.sort(), expectedOffers.sort())
 }
 console.log(`Native inventory integrity passed: ${rows.length} configurations, ${Object.keys(classes).length} membership classes, `

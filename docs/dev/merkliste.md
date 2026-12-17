@@ -43,6 +43,11 @@ Der [Versuch mit sechs Halbjahren](kanonischer-kurs-mathematik-versuch.md) ergä
 
 ## Physik
 
+### Gemeinsame Fachziele und Zusatzübungen · 17. Dezember 2026
+
+- **E1 und E2.** Die gemeinsamen Fachbausteine enthalten dieselben Lernziele. Die älteren Zusatzübungen `22561c66` und `72649cf5` sind auf den GK beschränkt. Beim Bau die Eignung für beide Kurse prüfen.
+- **Elektrische Sicherheit.** In Rheinland-Pfalz die Zuordnung der Versuchsdokumentation zur Sicherheitsunterweisung überprüfen. Bei `d0eb16e9` und `77257ded` den tatsächlich verlangten Anteil am Bohrmodell abgrenzen. Die beiden Aufgaben `0f5346d6` und `4a58df57` schreiben der Orientierung `70b358bf` eine Fachleistung zu.
+
 Die Länderhinweise zu Wagenfahrt und Beschleunigung dokumentieren frühere Befunde. Nach #537 prüfen wir alle Angebote automatisch und untersuchen von Hand nur Auffälligkeiten.
 
 | Einheit | Was zu tun ist | Quelle |
@@ -76,6 +81,69 @@ Die Länderhinweise zu Wagenfahrt und Beschleunigung dokumentieren frühere Befu
 | `S6.01` | Lichtuhr und Zeitdilatation von Michelson-Versuch, Synchronisation, Längenkontraktion und GPS trennen. | G |
 | `S6.03` | `bfea7a23` Masse und Energie braucht die Zeitdilatation `19aef2ed` nicht als Voraussetzung. | G |
 | `S2.08`, `S5.11`, `MA5.05` | Bei `18058384`, `64b30d2e` und `01217f4a` reicht es nicht, eine Voraussetzung zu streichen. Die verlangte Leistung muss mit angepasst werden. | C |
+
+### Abiturvorschläge ohne Land · 17. Dezember 2026
+
+Die Stichprobe zu den folgenden 14 Vorschlägen verglich Aufgaben, Lösungen und Punktvergabe im [Physikkatalog](../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json) mit dem eingetragenen Vorwissen. Im Fachpaket klären wir für jede Teilaufgabe, wo die geforderte Leistung gelernt wird und ob die vorgelegten Materialien für die Übertragung ausreichen. Die Stichprobe erteilt keine Qualitätsfreigabe. Die Rydberg-Formel steht bei allen acht LK-Vorschlägen als Voraussetzung. Keiner verwendet sie.
+
+| Vorschlag | Im Fachpaket zu prüfen |
+| --- | --- |
+| GK B `d8a08f79` | Teil 2 verlangt für sieben Punkte die Erklärung der Dämpfung an der Resonanzkurve. Das gehört derzeit zum LK-Ziel `3efa0cda`. |
+| GK C `706703af` | Teil 2 nutzt vorgegebene Energieniveaus. Nur 589 nm passt zum Modell. Den Umgang mit den übrigen Linien sowie die Bindung an Franck-Hertz und Rydberg prüfen. |
+| GK D `d82ac375` | Teil 3 verlangt die Erklärung des periodischen Anodenstroms beim Franck-Hertz-Versuch (`cf340ce4`). Wofür wäre zusätzlich Rydberg nötig? |
+| GK B `7be8cb95` | Teil 2 verlangt beide Dopplerfrequenzen bei bewegter Quelle ohne Formelvorgabe. Die eingetragene Resonanz erklärt diese Rechnung nicht. |
+| GK C `66100588` | Teil 2 nutzt die gemessene Wellenlängendifferenz und die Photonenenergien. Teil 3 gibt die Niveaus vor. Die Bindung an Rydberg anhand von `d2860d7f` und `904670af` prüfen. |
+| GK D `c3c24489` | Teil 2 gibt die Rydberg-Beziehung vollständig vor. Genügen für die Rückrechnung der Hauptquantenzahl die Wasserstoffniveaus (`d7244ce4`) und das Umstellen der Gleichung? |
+| LK A `86015397` | In Teil 1 und 2 Energieänderung und Feldmodell mit dem Bewertungsraster abgleichen. Dort stehen Beschleunigungsspannung und Hall-Sensor. |
+| LK B `fa333c2f` | Teil 3 verlangt ein qualitatives Modell. Den Bedarf am Lösen einer ungedämpften Differenzialgleichung prüfen. Teil 4 verlangt die quantitative Brechung, `d716a35e` bleibt qualitativ. |
+| LK C `e73de7c5` | Die Energieniveaus sind gegeben. Linearisierung und Modellgrenzen mit dem Moseley-Gesetz in `48e77690` abgleichen. |
+| LK D `5733c2c5` | Teile 2 und 3 verlangen quantitative Abschwächung und Bragg-Bedingung ohne Formelvorgabe. Den Bezug zum Rayleigh-Kriterium prüfen. |
+| LK A `cf892388` | Teil 3 verlangt das Übersetzungsverhältnis des idealen Transformators (`af1094c1`). Das Anwendungsziel `fdcd5faf` bleibt qualitativ. |
+| LK B `99954602` | Teil 2 braucht Güte und Halbwertsbreite, Teil 5 Schwebungsfrequenz und Schwebungsperiode. Die verwendete Breite in der Lösung prüfen. |
+| LK C `422dcfaa` | Teil 1 gibt die Compton-Beziehung für den Zahlenvergleich vor. Teile 4 und 5 verlangen Moseley. Die Bindungen an Bragg und das qualitative Compton-Ziel prüfen. |
+| LK D `5c6d2ec8` | Teil 2 verlangt die Berechnung des Schwächungskoeffizienten, Teil 4 die Bragg-Bedingung. Die angegebene Formel für die Halbwertsdicke genügt dafür nicht. |
+
+### Offene Prüfungswege im Physikkurs · 17. Dezember 2026
+
+Bei 60 der 503 Fachziele führt noch keine durchgehende Folge von Voraussetzungen zu einer freigegebenen Aufgabe. Drei liegen in der Sek I, 57 in der Sek II. Die Tabelle nennt die 33 betroffenen Bausteine im [Kursplan](../../scripts/config/canonical-course-physik.json). Die Kürzel bezeichnen die Fachziele im [Katalog](../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json).
+
+Beim Bau des jeweiligen Bausteins prüfen wir zuerst, welche Handlung eine vorhandene Aufgabe tatsächlich verlangt und bewertet. Fehlt diese Leistung, braucht es eine passende Aufgabe. Eine Voraussetzung allein belegt keine Prüfungsleistung.
+
+| Lernort | Baustein | Offene Ziel-IDs |
+| --- | --- | --- |
+| Klasse 9 | Die Bildweite am Modellauge messen | `ce14a7e7` |
+| Klasse 10 | Planeten, Monde und Kometen im Sonnensystem | `982df2f3` |
+| Klasse 10 | Strahlenschutz beim Keimfreimachen von Verbandsmaterial | `af1c3116` |
+| E2 | Die Klimabilanz einer Heizung | `2973da95` |
+| Q3 | Lichtnachweis mit dem Fotoeffekt | `d81576e9` |
+| Q3 | Das Pauli-Prinzip in der Atomhülle | `badb0ef3` |
+| Erweiterung | Die Auflösungsgrenze von Augen und Instrumenten | `8fe0ebf1` |
+| Erweiterung | Mit der Sternkarte am Himmel | `e06dd9c7`, `d024aa45`, `0b8a4215`, `6e1cd027` |
+| Erweiterung | Mondbahn und Gezeiten | `5e9cd796`, `2014791b` |
+| Erweiterung | Vom rückläufigen Mars zur Gravitation | `6d18104b`, `44766569` |
+| Erweiterung | Sonnenflecken und Weltraumwetter | `bebc3738`, `23335a89`, `4e823349` |
+| Erweiterung | Temperatur und Bewegung aus Sternspektren | `f9c025ce`, `5c5d6698`, `ce037050` |
+| Erweiterung | Strahlungsleistung und Wasserstofffusion | `9851bd02` |
+| Erweiterung | Hinweise auf bewohnbare Exoplaneten | `a5031dfc`, `e2014db8` |
+| Erweiterung | Sternentfernungen im Hertzsprung-Russell-Diagramm | `5cf160e5`, `9f85de48` |
+| Erweiterung | Gravitationswellen zweier Schwarzer Löcher | `09995ab9`, `1b7e800a` |
+| Erweiterung | Galaxienrotation und dunkle Materie | `826af579`, `f3dbcafa`, `c53b3f0c` |
+| Erweiterung | Das Alter des expandierenden Universums | `206a7d3d`, `44f0eefa`, `6ae54ff9` |
+| Erweiterung | Frequenzwahl im Wechselstromkreis | `5f97952e`, `ef0f2391`, `e413a352` |
+| Erweiterung | Vom Schwingkreis zur Sendeantenne | `91f1838c`, `5da7d4d0` |
+| Erweiterung | Die Weiterleitung eines Nervenimpulses | `db47ac91`, `c2e0fc31`, `8cdef591`, `3aaac6ad`, `8fbae050` |
+| Erweiterung | Elektrische Signale an der Körperoberfläche | `e19fccd7`, `2825b528` |
+| Erweiterung | Kontrastsehen und neuronale Netze | `0b08aed8` |
+| Erweiterung | Vom Klang zum Signal im Innenohr | `bdaa56ad`, `09e058e9` |
+| Erweiterung | Schallortung und Hörbelastung | `9678afc1` |
+| Erweiterung | Zwei Tonsignale auf einem Lichtweg | `3d3e5917`, `122e83ac` |
+| Erweiterung | Die größte Leistung einer Solarzelle | `02876b2e`, `92076a27` |
+| Erweiterung | Elektronenbeugung an Kristallen | `e296aba6` |
+| Erweiterung | Weginformation im Quanteninterferometer | `52b6722a` |
+| Erweiterung | Elektronen an schmalen Barrieren | `43adaa0b` |
+| Erweiterung | Vom Zählimpuls zur Strahlendosis | `b1ad9493` |
+| Erweiterung | Kreisbeschleuniger in der Strahlentherapie | `d1306bda` |
+| Erweiterung | Energiebilanz beim Alphazerfall | `64b30d2e` |
 
 ## Karten
 

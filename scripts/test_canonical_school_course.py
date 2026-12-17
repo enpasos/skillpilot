@@ -4,9 +4,9 @@
 import unittest
 from copy import deepcopy
 
-from canonical_school_course import CATALOG, Course, course, ordered, project, read
+from canonical_school_course import CATALOG, UPPER, Course, course, ordered, project, read
 
-SUBJECTS = ('mathematik',)
+SUBJECTS = ('mathematik', 'physik')
 
 
 def leaves(node, path=()):
@@ -65,6 +65,22 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                 expected = {g for g, b in source.owner.items()
                             if source.blocks[b]['level'] in levels and g in source.goals}
                 self.assertEqual(selected & source.owner.keys(), expected)
+
+    def test_mathematics_precedes_its_first_physics_use(self):
+        def terms(view):
+            rows = {}
+            for step, path in leaves(view['rootNodes'][0]):
+                if step.get('acquisitionPlacement'):
+                    term = path[2].rsplit('-', 1)[-1].upper()
+                    rows[step['goalId']] = UPPER.index('frei' if term == 'EXTENSIONS' else term)
+            return rows
+
+        maths, physics = map(views, SUBJECTS)
+        for a in ('GK', 'LK'):
+            first = terms(maths['SekII', a])
+            for b in ('GK', 'LK'):
+                use = terms(physics['SekII', b])
+                self.assertFalse({g for g in first.keys() & use.keys() if first[g] > use[g]}, (a, b))
 
     def test_invalid_assignments(self):
         for subject in SUBJECTS:

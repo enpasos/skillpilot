@@ -122,6 +122,7 @@ assert.equal(viewsRead, 3)
 // The review must account for exactly these pairs and both active views must place them as regular targets.
 for (const [subjectName, counts] of [
   ['mathematik', { GK: 6, LK: 0 }],
+  ['physik', { GK: 4, LK: 9 }],
 ] as const) {
   const catalog = read(`curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_${subjectName.toUpperCase()}.de.json`) as SkillLandscape
   const { blocks } = read(`scripts/config/canonical-course-${subjectName}.json`) as {

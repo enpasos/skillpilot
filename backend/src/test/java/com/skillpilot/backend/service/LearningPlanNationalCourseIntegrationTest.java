@@ -78,7 +78,12 @@ class LearningPlanNationalCourseIntegrationTest {
                 new Move("mathematik", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "de-de-gym-math-gk",
                         "analysis-basics-topics-topic-fa273adc-25c0-4ba7-90da-57e68c59390e",
                         "b1dcc191-d046-50de-984a-ee5c17157628", "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
-                        "ead4ee87-f5dc-5707-a0ae-2b2385b48d74", "4d5e034c-513d-59f6-888f-4bd03227ab74"));
+                        "ead4ee87-f5dc-5707-a0ae-2b2385b48d74", "4d5e034c-513d-59f6-888f-4bd03227ab74"),
+                // Dispersion and mixing colours now have separate units.
+                new Move("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-physics-gk",
+                        "physics-seki-colour",
+                        "a4681378-ade4-4f20-bf77-fb020469510f", "cdab9fd1-5054-4a7e-8c9a-4474062ddd23",
+                        "30ee074b-0e3a-552e-9ffb-11226fd627d0", "380c1c2f-51aa-5df1-8fd5-37f3c8abec81"));
     }
 
     @ParameterizedTest
@@ -164,7 +169,12 @@ class LearningPlanNationalCourseIntegrationTest {
                 new EarlierTarget("mathematik", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "de-de-gym-math-gk",
                         "math-root", "67c4d6f8-45fc-53d5-8c95-a4c423e421a6"),
                 new EarlierTarget("mathematik", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "de-de-gym-math-gk",
-                        SERIES, "74b5a01b-c086-51d0-bc66-046029c92ef7"));
+                        SERIES, "74b5a01b-c086-51d0-bc66-046029c92ef7"),
+                // Measurement errors and length contraction are no longer targets at those levels.
+                new EarlierTarget("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-seki-physics",
+                        "physics-seki-measurement-foundations", "8aff7aac-321b-5172-ac55-877876bfd2cd"),
+                new EarlierTarget("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-physics-gk",
+                        "physics-root", "0c305cf9-3923-51cf-a9ae-5849edc99c9f"));
     }
 
     enum Focus { SECTION, DIRECT, MULTIPLE, NONE, CLUSTER }

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:e9ab88961fc894a878c0e4f58732d37f9d42103ab8f61ec964eee045bebbe8a9",
+  "reviewInputFingerprint": "sha256:6b8c6c58e50dc15787352870f87deabb81e18bc8231aa856dd92def400f1a525",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physics-kurs-atommodelle-20261217-v1-a",
+      "roundId": "physics-kurs-atommodelle-20261217-v1-first-pass-a",
+      "independenceGroupId": "physics-kurs-atommodelle-20261217-v1-independent-a",
+      "runIds": [
+        "physics-kurs-atommodelle-20261217-v1-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physics-kurs-atommodelle-20261217-v1-b",
+      "roundId": "physics-kurs-atommodelle-20261217-v1-first-pass-b",
+      "independenceGroupId": "physics-kurs-atommodelle-20261217-v1-independent-b",
+      "runIds": [
+        "physics-kurs-atommodelle-20261217-v1-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI Codex::GPT-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "8ea46612-7f0d-4ef4-a732-9428e640ae92",
+      "firstRecordId": "physics-kurs-atommodelle-20261217-v1-first-pass-a.batch-001-codex-8ea46612-7f0d-4ef4-a732-9428e640ae92",
+      "secondRecordId": "physics-kurs-atommodelle-20261217-v1-first-pass-b.batch-001-codex-8ea46612-7f0d-4ef4-a732-9428e640ae92",
+      "firstRunId": "physics-kurs-atommodelle-20261217-v1-first-pass-a.batch-001-codex",
+      "secondRunId": "physics-kurs-atommodelle-20261217-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

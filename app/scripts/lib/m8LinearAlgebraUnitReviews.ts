@@ -121,9 +121,9 @@ function beforeNationalCourse(name: string, source: Buffer): Buffer | undefined 
   let lines: string[]
   switch (name) {
     case 'service/CompositionViewService.java':
-      if (sha(source) !== 'sha256:c2cd4069f7bfe613f0a90fd5bd3ded1ff0a65043cc22096c853c34b45f902a73') return undefined
+      if (sha(source) !== 'sha256:9d60396c5d29f0255ebe72dd7c93eae112d40e02f3d0e6f26deb5bd70c668eec') return undefined
       lines = text.split('\n')
-      lines.splice(167, 107)
+      lines.splice(167, 115)
       lines.splice(139, 9)
       lines.splice(70, 1)
       lines.splice(28, 2)

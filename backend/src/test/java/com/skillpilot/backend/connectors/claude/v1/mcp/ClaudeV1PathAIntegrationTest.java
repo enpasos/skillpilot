@@ -28,7 +28,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
     private static final String PHYSICS_GK = "de-de-gym-physics-gk";
     private static final String MATH_GK = "de-de-gym-math-gk";
-    private static final String CART = "physics-motion-and-acceleration";
+    private static final String CART = "physics-motion-cart";
     private static final String FLASH = "cf93e0c9";
     private static final Set<String> OPTIONAL = Set.of("cd182a3c", "74cc92a7", "092df3f3", "235a6d5f");
     private static final Set<String> BRIDGES = Set.of("31a2ef52", "a94cfe1c", "5f289cdc", "c1c71daa",
@@ -237,10 +237,8 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
         if (result.contains(CART)) {
             int cart = result.indexOf(CART);
             assertThat(cart).isPositive();
-            // The national cross-stage board wraps only this unit. Navigation publishes
-            // the board and skips the nested section with the identical target set.
-            assertThat(sections.get(cart - 1).referencedGoalIds())
-                    .containsExactlyInAnyOrderElementsOf(sections.get(cart).referencedGoalIds());
+            assertThat(result.get(cart - 1)).isEqualTo("physics-e1");
+            assertThat(sections.get(cart).referencedGoalIds()).contains(CART_OPENING, MOTION_CLOSING, TANGENT);
         }
         assertThat(result).as(goal).isNotEmpty();
         return result;
@@ -248,18 +246,12 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
 
     private JsonNode start(Stage stage, String key) throws Exception {
         String view = stage.name().startsWith("MA") ? MATH_GK : PHYSICS_GK;
-        // Enter the section that teaches each preparation via a regular application
-        // in that section. Charge rate and potential have different learning places.
-        String anchor = switch (key) {
-            case "bbee4c52" -> id("8da5c981"); // field basics, before Coulomb's law
-            case "1730c01d" -> id("9f59a088"); // potential, before the capacitor
-            default -> id(key);
-        };
-        var chain = path(view, anchor);
+        // In the national course charge rate and potential now have their own regular learning places.
+        var chain = path(view, id(key));
         if (FLASH.equals(key)) assertThat(chain).contains("physics-q4");
         if (stage == PATH.getFirst()) {
             assertThat(chain).contains(CART);
-            chain = chain.subList(0, chain.indexOf(CART));
+            chain = chain.subList(0, chain.indexOf(CART) + 1);
         }
         assertThat(descend(chain)).as("%s %s via %s", stage.name(), key, chain).isTrue();
         for (int attempt = 0; attempt < 8; attempt++) {

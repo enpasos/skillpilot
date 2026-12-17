@@ -475,7 +475,7 @@ def first_measurement_checks(read, document, routes):
 ACCELERATION = f"{UNITS}/math-physics-learning-flow-20261216-acceleration-v1/assessment"
 ACCELERATION_CASES = (
     ("motion_change", "Film", "3c5bfda6-7bce-5857-ba47-51e2f367a034",
-     "Wann kehrt der Wagen um?", "8 Angebote mit Film und eigenem Versuch · 107 zur Vorbereitung · 12 ohne diesen Schritt", "Bayern"),
+     "Wann kehrt der Wagen um?", "Film und eigener Versuch in den Kursangeboten", "Bayern"),
     ("motion_handover", "Handover", "627f0953-1c61-5215-922e-158b39b78428",
      "Ort und Geschwindigkeit bei der Übergabe", "107 Angebote mit Übergabe · 7 zur Vorbereitung · 13 ohne diesen Schritt",
      "Grundkurs in Hessen und ohne Landeswahl"),
@@ -654,6 +654,18 @@ def acceleration_receipts(read, document, *, camera=False):
     return result
 
 
+def film_role_label(read, task):
+    """Distinguish the two reviewed editions after verifying motion_places against all 90 views."""
+    # Moving the national experiment to E1 adds GK, LK and their joint selection,
+    # removes one Sek I offer and leaves the combined course and all Länder intact.
+    prefix = f"{GYM}/composition-views/physik/de-de-gym-"
+    stages = tuple(task.encode() in (read(prefix + suffix + ".view.json") or b"")
+                   for suffix in ("seki-physics", "sekii-physics-gk", "sekii-physics-lk"))
+    counts = {(True, False, False): (8, 107, 12), (False, True, True): (10, 104, 13)}.get(stages)
+    if counts:
+        return "{} Angebote mit Film und eigenem Versuch · {} zur Vorbereitung · {} ohne diesen Schritt".format(*counts)
+
+
 def acceleration_checks(read, document, *, camera=False):
     pins = reviewed_applications(read)
     present = any(k in pins for k, *_ in ACCELERATION_CASES) or "camera_task" in pins
@@ -662,8 +674,10 @@ def acceleration_checks(read, document, *, camera=False):
     def valid(key):
         return bool(actual.get(key) and actual[key] == pins.get(key))
 
-    for key, name, _, title, roles, course in ACCELERATION_CASES:
+    for key, name, task, title, roles, course in ACCELERATION_CASES:
         verified = valid(key)
+        if name == "Film" and verified and valid("motion_places"):
+            roles = film_role_label(read, task) or roles
         yield "2.1", key, title, [
             ("Übung und unabhängige KI-Prüfung der Aufgabe", verified, f"{ACCELERATION}/{name.lower()}-review.md"),
             (roles, verified and valid("motion_places"), NATIVE_CHECK),

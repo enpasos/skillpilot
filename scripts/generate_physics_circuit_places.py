@@ -4,11 +4,13 @@
 from contextlib import contextmanager
 from copy import deepcopy
 from functools import cache
+import gzip
 import hashlib
 import json
 from pathlib import Path
 from generate_physics_partial_orders import calendar_barrier, course_seeds, partial_order
 from math_course_predecessor import catalog_before_math_course
+from physics_course_predecessor import catalog_before_physics_course
 
 BASIS = Path(__file__).with_name("config") / "physics-circuit-predecessor.json"
 VOLTAGE = "53196a71-9dbd-4835-b2f9-ff21b8a8962c"
@@ -124,25 +126,78 @@ def _national_math_order(view, restore=False):
 
 def physics_view_before_math_course(view):
     """Invert only the Mathematics prerequisite change, before the circuit replay."""
-    previous = deepcopy(view)
-    for row in _retired_math_places(previous).values():
-        if "acquisitionPlacement" in row:
-            raise ValueError("Unexpected Mathematics placement in " + view["viewId"])
-        row["acquisitionPlacement"] = True
+    previous = _restore_places(view, _retired_math_places)
     _national_math_order(previous, restore=True)
+    return previous
+
+
+def _restore_places(view, retired):
+    previous = deepcopy(view)
+    for row in retired(previous).values():
+        if "acquisitionPlacement" in row:
+            raise ValueError("Unexpected preparation in " + view["viewId"])
+        row["acquisitionPlacement"] = True
+    return previous
+
+
+def _retired_physics_places(view):
+    """Only direct consumers in the preceding Land courses brought in these preparations."""
+    former_uses = {
+        "727d0946-7019-50ed-8fc6-85db12508733": "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+        "d7244ce4-5409-58d1-a1b4-bfae35f391e1": "ce89fa04-bbd8-53b2-be01-812e3b3044ed",
+        "6d323d54-0aee-55d0-a9e1-ef2efdea0346": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+    }
+    active = {row["goalId"] for row in walk(view["rootNodes"]) if "goalId" in row
+              and (row.get("projectionRole") != "prerequisiteOnly" or row.get("acquisitionPlacement"))}
+    retired = {former_uses[key] for key in active & former_uses.keys()}
+    places = {}
+    for row in walk(view["rootNodes"]):
+        if row.get("goalId") in retired and row.get("projectionRole") == "prerequisiteOnly":
+            places.setdefault(row["goalId"], row)
+    return places
+
+
+@cache
+def _national_predecessors():
+    path = BASIS.parents[2] / "backend/src/main/resources/curriculum-compatibility/physik-20261217.json.gz"
+    archive = path.read_bytes()
+    if hashlib.sha256(archive).hexdigest() != "64530bf2888b07ded1385c6640b7a441095732186f69b32572995db567ea32fe":
+        raise ValueError("Unexpected national Physics archive")
+    return json.loads(gzip.decompress(archive))
+
+
+def physics_view_before_physics_course(view):
+    """Return the course after the Mathematics changes and before the Physics changes."""
+    if view["scope"].get("jurisdiction"):
+        return _restore_places(view, _retired_physics_places)
+    # Saved plans refer to the original national tree, before either prerequisite change.
+    previous = json.loads(_national_predecessors()[view["viewId"] + ".view.json"])
+    if any(view[key] != previous[key] for key in ("viewId", "landscapeId", "scope")):
+        raise ValueError("National Physics course changed identity")
+    for row in _retired_math_places(previous).values():
+        if row.pop("acquisitionPlacement", None) is not True:
+            raise ValueError("Missing archived Mathematics preparation")
+    _national_math_order(previous)
     return previous
 
 
 class CircuitProjection:
     def __init__(self, goals, role_atoms, basis=None):
         self.basis = basis if basis is not None else json.loads(BASIS.read_text())
-        self.goals = goals.copy()
         self.current_requires = closure(goals.copy())
         root = BASIS.parents[2]
-        math = json.loads((root / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json").read_text())
-        prior = catalog_before_math_course(math, root)
-        self.math_changes = {g["id"] for g, current in zip(prior["goals"], math["goals"], strict=True) if g != current}
-        self.goals.update({g["id"]: g for g in prior["goals"] if g["id"] in self.math_changes})
+
+        def replay(subject, predecessor):
+            path = root / f"curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
+            catalog = json.loads(path.read_text())
+            prior = predecessor(catalog, root)
+            return {g["id"]: g for g, current in zip(prior["goals"], catalog["goals"], strict=True) if g != current}
+
+        physics = replay("PHYSIK", catalog_before_physics_course)
+        math = replay("MATHEMATIK", catalog_before_math_course)
+        self.course_changes = physics.keys() | math.keys()
+        self.math_requires = closure(goals | physics)
+        self.goals = goals | physics | math
         self.roles = role_atoms
         self.previous = self.goals.copy()
         for key, fields in self.basis["earlierGraph"].items():
@@ -153,7 +208,7 @@ class CircuitProjection:
     @contextmanager
     def source_graph(self, goals, prerequisites):
         """Reproduce the signed source placements before applying the new lesson and first-use delta."""
-        prior = {key: goals[key] for key in self.math_changes | self.basis["earlierGraph"].keys()}
+        prior = {key: goals[key] for key in self.course_changes | self.basis["earlierGraph"].keys()}
         try:
             goals.update({key: self.previous[key] for key in prior})
             prerequisites.cache_clear()
@@ -163,20 +218,27 @@ class CircuitProjection:
             prerequisites.cache_clear()
 
     def author(self, previous, trace=None):
-        """Retain the circuit edition, then retire only preparations no longer demanded."""
+        """Replay the published editions in order, preserving every Land course identity."""
         view = self._author_circuit(previous, trace)
+        self._retire(view, self.math_requires, _retired_math_places)
+        _national_math_order(view)
+        if not view["scope"].get("jurisdiction"):
+            from canonical_school_course import project
+            return project(view)
+        self._retire(view, self.current_requires, _retired_physics_places)
+        return view
+
+    def _retire(self, view, requires, prior_places):
         raw = self.roles(view)["target"]
         seeds = course_seeds(raw, self.goals, view["scope"])
-        support = {p for key in seeds for p in self.current_requires(key)} - raw
+        support = {p for key in seeds for p in requires(key)} - raw
         places = {row["goalId"]: row for row in walk(view["rootNodes"]) if row.get("acquisitionPlacement")}
-        retired = _retired_math_places(view)
+        retired = prior_places(view)
         if (not support <= places.keys() or places.keys() - support != retired.keys()
                 or any(places[key] is not row for key, row in retired.items())):
-            raise ValueError("Unexpected Mathematics demand after circuits in " + view["viewId"])
+            raise ValueError("Unexpected course demand after circuits in " + view["viewId"])
         for key in retired:
             del places[key]["acquisitionPlacement"]
-        _national_math_order(view)
-        return view
 
     def _author_circuit(self, previous, trace):
         """Add one edition and recompute only the preparation changes needed by this scope."""
@@ -312,7 +374,7 @@ class CircuitProjection:
         receipt = self.basis["views"][view["viewId"]]
         if fingerprint(view) == receipt["beforeSha256"]:
             return view
-        result = physics_view_before_math_course(view)
+        result = physics_view_before_math_course(physics_view_before_physics_course(view))
         rows = list(walk(result["rootNodes"]))
         if any(not (0 <= i < len(rows)) for key in ("inserted", "earlierAcquisitions") for i in receipt[key]):
             raise ValueError("Invalid circuit places in " + view["viewId"])
