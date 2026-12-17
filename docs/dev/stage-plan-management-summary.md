@@ -6,6 +6,8 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 ## 17. Dezember 2026 – Wann soll der Blitz die Solarzelle treffen?
 
+**Neu abgenommen nach M9** ist noch kein Baustein. Für die einzelnen Bausteine steht die unabhängige Prüfung im neuen Zuschnitt aus.
+
 **Was können Lernende zeigen?** Am Stromverlauf unterscheiden sie die schnellste Zunahme von der größten Ladung. Sie verbinden das Ergebnis mit der Bewegung der Zelle und bestimmen selbst, wie weit sie den Startort verschieben müssen.
 
 **Wo kann der Weg stocken?** Ein Strommessgerät zeigt, wie schnell sich die Ladung ändert. Die [Laboraufgabe](weg-a-aenderung-und-bestand.md) verlangt auch das Vorzeichen, die Anfangsladung und eine begründete Aussage zur Messlücke. Wer den Strom am Ende der Messung mit null gleichsetzt, unterschätzt die Anfangsladung.

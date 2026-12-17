@@ -110,6 +110,9 @@ class Normalizer:
                 raise ValueError('Stale Mathematics foreign-acquisition predecessor')
         else:
             current = read(foreign_policy) if foreign_policy.exists() else {}
+        # Saved Q2 sections depend on the verified predecessor even after the
+        # corresponding Physics consumer no longer asks for the chain rule.
+        self.previous_foreign_demands = read(foreign_policy)['views'] if successor.exists() else {}
         self.foreign_demands = current.get('views', {})
         planar_policy = self.root / 'app/scripts/config/math-planar-vector-placements.json'
         planar = read(planar_policy) if planar_policy.exists() else {}
@@ -3412,11 +3415,12 @@ class Normalizer:
 
     def retain_rc_preparation_reference(self, view):
         """Keep the former Q2 plan address without assigning the LK method in a GK."""
-        if view['viewId'] not in ('de-he-gym-sekii-math-gk', 'de-he-gym-math-gk-g8', 'de-he-gym-math-gk-g9'):
-            return
         family = '899ed286-0cc2-4d6d-ba46-7d4e40a11f41'
         section_id = 'q2-physics-needed-content-' + family
         chain = 'ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75'
+        previous = self.previous_foreign_demands.get(view['viewId'], [])
+        if not any(row['goalId'] == chain and row['demandPlace'] == ['SekII', 'Q2'] for row in previous):
+            return
         if any(row['goalId'] == chain for row in self.foreign_demands.get(view['viewId'], [])):
             return
         sections = {}
