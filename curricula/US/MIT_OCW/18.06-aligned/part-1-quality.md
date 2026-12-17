@@ -1,6 +1,8 @@
 # Part I quality card · Linear systems, from elimination to the four subspaces
 
-## Current assessment edition · 13 December 2026
+This card describes the edition of 13 December 2026. Its integrating goals and exam form the building block *Connecting Part I* today; the [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of each unit of that edition.
+
+## Assessment edition of 13 December 2026
 
 The Part I paper passes at 17/20. Its three own goals concern reconstructing a matrix from a complete affine solution, solving through invertible factors, and proving or refuting matrix statements. The groups now carry 7.75, 5.75 and 6.5 points respectively. A pass requires evidence from all three. The paper exercises no U6b-specific network or matrix-space skill. Those performances have their own closing tasks.
 

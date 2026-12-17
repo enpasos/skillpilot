@@ -25,8 +25,8 @@
     "en": "Least Squares, Orthogonal Matrices and Gram–Schmidt"
   },
   "courseLabel": {
-    "de": "SkillPilot-Kurs: Lineare Algebra · Einheit U8: Kleinste Quadrate, orthogonale Matrizen und Gram-Schmidt-Verfahren (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
-    "en": "SkillPilot Course: Linear Algebra · Unit U8: Least Squares, Orthogonal Matrices and Gram–Schmidt (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+    "de": "SkillPilot-Kurs: Lineare Algebra · Teil II · Orthogonalität, Determinanten und Eigenwerte · Bausteine „Kleinste Quadrate“, „Orthonormale Richtungen“ und „Gram-Schmidt-Verfahren und A = QR“ (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Part II · Orthogonality, determinants and eigenvalues · Building blocks “Least squares”, “Orthonormal directions”, and “Gram–Schmidt and A = QR” (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
   },
   "frame": {
     "signature": "skillpilot.com",
@@ -85,13 +85,13 @@
         "stumblingBlock": "„Bei x₁ + x₂ = 6, x₁ − x₂ = 2 und 2x₁ + x₂ = 3 erfüllt x = (4, 2) die ersten beiden Gleichungen mit Fehler 0! Wieso ist x̂ = (2, 1) – das KEINE einzige Gleichung exakt trifft – trotzdem echt besser?!“",
         "openQuestion": "Für A = [[1, 1], [1, −1], [2, 1]] (erste Spalte a₁ = (1, 1, 2)) und b = (6, 2, 3) gelten x̂ = (2, 1), p = (3, 1, 5) und das Minimum ||e||² = 14: Wie groß ist ||A · x − b||² für x = (3, 1) – und ändert eine dritte Spalte a₃ = 2 · a₁ die Projektion p oder das Minimum 14?",
         "openQuestionAnswer": "Für x = (3, 1) ist x − x̂ = (1, 0), also A(x − x̂) = a₁ = (1, 1, 2) mit ||a₁||² = 1 + 1 + 4 = 6; per Pythagoras folgt sofort ||A·(3, 1) − b||² = 14 + 6 = 20! Eine abhängige dritte Spalte a₃ = 2·a₁ vergrößert den Spaltenraum C(A) nicht: Der nächste Punkt p = (3, 1, 5) und das Minimum ||e||² = 14 bleiben exakt gleich (jedes (2 − 2s, 1, s) erreicht 14)!",
-        "prerequisites": "Projektion auf einen Spaltenraum über Normalgleichungen AᵀA·x̂ = Aᵀb (U7-07) sowie Orthogonalität und Satz des Pythagoras in Rⁿ (U7-01).",
+        "prerequisites": "Projektion auf einen Spaltenraum über Normalgleichungen AᵀA·x̂ = Aᵀb sowie Orthogonalität und Satz des Pythagoras in Rⁿ (Comics „Normalgleichungen AᵀA · x̂ = Aᵀb“ und „Orthogonale Vektoren“).",
         "learningPath": {
-          "before": "Normalgleichungen & Spaltenraum-Projektion (U7-07)",
-          "current": "U8-01 · Kleinste-Quadrate-Lösung x̂ & Pythagoras-Optimalitätsbeweis",
-          "next": "Ausgleichsgerade b = C + Dt für Messpunkte (U8-02)"
+          "before": "Comic „Normalgleichungen AᵀA · x̂ = Aᵀb“",
+          "current": "Baustein „Kleinste Quadrate“ · Kleinste-Quadrate-Lösung x̂ & Pythagoras-Optimalitätsbeweis",
+          "next": "Comic „Ausgleichsgerade b = C + Dt“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U8: Methode der kleinsten Quadrate) · Brücke zur Sek II (systematisches Lösen auch überbestimmter linearer Gleichungssysteme, Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung sowie Satz des Pythagoras, z. B. KCGO Hessen Q2.3 & Sek I)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Methode der kleinsten Quadrate, im Baustein „Kleinste Quadrate“) · Brücke zur Sek II (systematisches Lösen auch überbestimmter linearer Gleichungssysteme, Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung sowie Satz des Pythagoras, z. B. KCGO Hessen Q2.3 & Sek I)",
         "keywords": [
           "Methode der kleinsten Quadrate",
           "überbestimmtes Gleichungssystem lösen",
@@ -118,13 +118,13 @@
         "stumblingBlock": "“In x₁ + x₂ = 6, x₁ − x₂ = 2, 2x₁ + x₂ = 3, x = (4, 2) solves the first two equations with ZERO error! Why does x̂ = (2, 1)—which misses EVERY equation—beat (4, 2) hands down?!”",
         "openQuestion": "For A = [[1, 1], [1, −1], [2, 1]] (first column a₁ = (1, 1, 2)) and b = (6, 2, 3), we found x̂ = (2, 1), p = (3, 1, 5), and minimum ||e||² = 14: what is ||A · x − b||² at x = (3, 1)—and does appending a third column a₃ = 2 · a₁ change p or the minimum 14?",
         "openQuestionAnswer": "At x = (3, 1) we have x − x̂ = (1, 0), so A(x − x̂) = a₁ = (1, 1, 2) with ||a₁||² = 1 + 1 + 4 = 6; Pythagoras immediately gives ||A·(3, 1) − b||² = 14 + 6 = 20! Appending a₃ = 2·a₁ does not enlarge C(A), so the closest point p = (3, 1, 5) and minimum ||e||² = 14 stay unchanged (every (2 − 2s, 1, s) attains 14)!",
-        "prerequisites": "Column-space projection via the normal equations AᵀA·x̂ = Aᵀb (U7-07) plus orthogonality and Pythagoras in Rⁿ (U7-01).",
+        "prerequisites": "Column-space projection via the normal equations AᵀA·x̂ = Aᵀb plus orthogonality and Pythagoras in Rⁿ (comics “Normal Equations AᵀA · x̂ = Aᵀb” and “Orthogonal Vectors”).",
         "learningPath": {
-          "before": "Normal Equations & Column-Space Projection (U7-07)",
-          "current": "U8-01 · Least Squares Solution x̂ & Pythagorean Optimality Proof",
-          "next": "Fitting a Straight Line b = C + Dt to Data Points (U8-02)"
+          "before": "Comic “Normal Equations AᵀA · x̂ = Aᵀb”",
+          "current": "Building block “Least squares” · Least Squares Solution x̂ & Pythagorean Optimality Proof",
+          "next": "Comic “Fitting a Line b = C + Dt”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U8: Least Squares Approximations) · Upper Secondary Bridge (overdetermined linear systems, foot-of-perpendicular distance to a plane, and the Pythagorean theorem)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Least Squares Approximations, in the building block “Least squares”) · Upper Secondary Bridge (overdetermined linear systems, foot-of-perpendicular distance to a plane, and the Pythagorean theorem)",
         "keywords": [
           "least squares solution unsolvable system",
           "Pythagoras proof least squares optimality",
@@ -163,13 +163,13 @@
         "stumblingBlock": "„Vier Messpunkte liegen auf keiner Geraden in der (t, b)-Ebene! Wie wird daraus plötzlich eine Vektorprojektion im R⁴ – und warum addieren sich die vertikalen Fehler eᵢ immer exakt zu 0?!“",
         "openQuestion": "Gegeben sind die drei Messpunkte (0, 1), (1, 1) und (2, 7): Wie lautet die Ausgleichsgerade b = Ĉ + D̂t aus AᵀA · x̂ = Aᵀb – und welche Summe ergeben die drei vertikalen Fehler e₁ + e₂ + e₃?",
         "openQuestionAnswer": "Mit m = 3, ∑tᵢ = 3, ∑tᵢ² = 5, ∑bᵢ = 9 und ∑tᵢbᵢ = 0 + 1 + 14 = 15 lauten die Normalgleichungen 3Ĉ + 3D̂ = 9 und 3Ĉ + 5D̂ = 15. Subtraktion liefert 2D̂ = 6 → D̂ = 3 und Ĉ = 0, also die Ausgleichsgerade b = 3t (Höhen p = (0, 3, 6), Fehler e = (1, −2, 1)). Weil e senkrecht auf der Einsenspalte (1, 1, 1) steht, gilt e₁ + e₂ + e₃ = 1 − 2 + 1 = 0!",
-        "prerequisites": "Kleinste-Quadrate-Lösung x̂ und Fehlervektor e ∈ N(Aᵀ) (U8-01) sowie Normalgleichungen für C(A) (U7-07).",
+        "prerequisites": "Kleinste-Quadrate-Lösung x̂ und Fehlervektor e ∈ N(Aᵀ) sowie Normalgleichungen für C(A) (Comics „Kleinste Quadrate“ und „Normalgleichungen AᵀA · x̂ = Aᵀb“).",
         "learningPath": {
-          "before": "Kleinste-Quadrate-Lösung & Pythagoras (U8-01)",
-          "current": "U8-02 · Ausgleichsgerade b = Ĉ + D̂t & Fehlerbilanzen ∑eᵢ = 0, ∑tᵢeᵢ = 0",
-          "next": "Orthonormale Spalten & orthogonale Matrizen Q (U8-03)"
+          "before": "Comic „Kleinste Quadrate“",
+          "current": "Baustein „Kleinste Quadrate“ · Ausgleichsgerade b = Ĉ + D̂t & Fehlerbilanzen ∑eᵢ = 0, ∑tᵢeᵢ = 0",
+          "next": "Abschlussaufgabe des Bausteins „Kleinste Quadrate“ & Comic „Orthonormale Spalten Q“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U8: Lineare Regression & Ausgleichsgerade) · Brücke zur Sek II (Modellieren von Realsituationen mithilfe linearer Funktionen, überbestimmte lineare Gleichungssysteme und orthogonale Projektion, z. B. KCGO Hessen E.1 & Q2.3; Beurteilen erhobener Daten über Mittelwert und empirische Varianz im Wahlthemenfeld Q3.5)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Lineare Regression & Ausgleichsgerade, im Baustein „Kleinste Quadrate“) · Brücke zur Sek II (Modellieren von Realsituationen mithilfe linearer Funktionen, überbestimmte lineare Gleichungssysteme und orthogonale Projektion, z. B. KCGO Hessen E.1 & Q2.3; Beurteilen erhobener Daten über Mittelwert und empirische Varianz im Wahlthemenfeld Q3.5)",
         "keywords": [
           "Ausgleichsgerade kleinste Quadrate",
           "lineare Regression Normalgleichungen Matrix",
@@ -196,13 +196,13 @@
         "stumblingBlock": "“Four measurements don’t lie on any line in the (t, b) plane! How does fitting a 2D line turn into a vector projection inside R⁴—and why do the vertical errors eᵢ always add up to 0?!”",
         "openQuestion": "Given the three data points (0, 1), (1, 1), and (2, 7): what is the best least-squares line b = Ĉ + D̂t from AᵀA · x̂ = Aᵀb—and what is the sum of the three vertical errors e₁ + e₂ + e₃?",
         "openQuestionAnswer": "Here m = 3, ∑tᵢ = 3, ∑tᵢ² = 5, ∑bᵢ = 9, and ∑tᵢbᵢ = 0 + 1 + 14 = 15, giving 3Ĉ + 3D̂ = 9 and 3Ĉ + 5D̂ = 15. Subtracting leaves 2D̂ = 6 → D̂ = 3 and Ĉ = 0, so the best line is b = 3t (heights p = (0, 3, 6), errors e = (1, −2, 1)). Because e is orthogonal to the ones column (1, 1, 1), e₁ + e₂ + e₃ = 1 − 2 + 1 = 0!",
-        "prerequisites": "Least squares solution x̂ and residual e ∈ N(Aᵀ) (U8-01) plus normal equations onto C(A) (U7-07).",
+        "prerequisites": "Least squares solution x̂ and residual e ∈ N(Aᵀ) plus normal equations onto C(A) (comics “Least Squares” and “Normal Equations AᵀA · x̂ = Aᵀb”).",
         "learningPath": {
-          "before": "Least Squares Solution & Pythagoras (U8-01)",
-          "current": "U8-02 · Fitting a Line b = Ĉ + D̂t & Zero-Sum Laws ∑eᵢ = 0, ∑tᵢeᵢ = 0",
-          "next": "Orthonormal Columns & Orthogonal Matrices Q (U8-03)"
+          "before": "Comic “Least Squares”",
+          "current": "Building block “Least squares” · Fitting a Line b = Ĉ + D̂t & Zero-Sum Laws ∑eᵢ = 0, ∑tᵢeᵢ = 0",
+          "next": "Closing task of the building block “Least squares” & comic “Orthonormal Columns Q”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U8: Fitting a Straight Line by Least Squares) · Upper Secondary Bridge (linear modeling of measurement data, overdetermined linear systems, and orthogonal projection)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Fitting a Straight Line by Least Squares, in the building block “Least squares”) · Upper Secondary Bridge (linear modeling of measurement data, overdetermined linear systems, and orthogonal projection)",
         "keywords": [
           "fit a line by least squares",
           "linear regression normal equations matrix",
@@ -242,13 +242,13 @@
         "stumblingBlock": "„Für orthonormale Spalten gilt doch immer QᵀQ = I! Heißt das etwa, dass Qᵀ immer die Inverse Q⁻¹ ist und auch QQᵀ = I gilt – selbst bei einer hohen 3×2-Matrix Q?!“",
         "openQuestion": "Betrachte die 2×2-Matrix Q mit den Spalten q₁ = (3/5, 4/5) und q₂ = (−4/5, 3/5): Sind q₁ und q₂ orthonormal – und welchen Vektor x (samt Länge ||x||) hat Q · x = (5, 0) ganz ohne Elimination?",
         "openQuestionAnswer": "Beide Spalten haben Längenquadrat (9 + 16)/25 = 1 und Skalarprodukt (−12 + 12)/25 = 0 – sie sind orthonormal! Da Q quadratisch (2×2) ist, ist Q orthogonal mit Q⁻¹ = Qᵀ: Es folgt sofort x = Qᵀ · (5, 0) = (3, −4) mit unveränderter Länge ||x|| = √(9 + 16) = 5 = ||(5, 0)||!",
-        "prerequisites": "Orthogonale Vektoren und Einheitsvektoren (U7-01), Transponierte und Permutationsmatrizen (U3-05, U3-06) sowie Spaltenraum-Basis und Rang (U6-04).",
+        "prerequisites": "Orthogonale Vektoren und Einheitsvektoren, Transponierte und Permutationsmatrizen sowie Spaltenraum-Basis und Rang (Comics „Orthogonale Vektoren“, „Transponierte“, „Permutationsmatrizen“ und „Basis des Spaltenraums C(A)“).",
         "learningPath": {
-          "before": "Ausgleichsgerade (U8-02) & Orthogonale Vektoren (U7-01)",
-          "current": "U8-03 · Orthonormale Spalten QᵀQ = I, Längentreue & Orthogonale Matrix Qᵀ = Q⁻¹",
-          "next": "Projektion mit orthonormalen & orthogonalen Spalten P = QQᵀ (U8-04)"
+          "before": "Comics „Ausgleichsgerade b = C + Dt“ und „Orthogonale Vektoren“",
+          "current": "Baustein „Orthonormale Richtungen“ · Orthonormale Spalten QᵀQ = I, Längentreue & Orthogonale Matrix Qᵀ = Q⁻¹",
+          "next": "Comic „Projektion ohne Gleichungslösen“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U8: Orthonormale Vektoren & Orthogonale Matrizen) · Brücke zur Sek II (Betrag und Orthogonalität von Vektoren sowie Abbildungsmatrizen orthogonaler Spiegelungen an Koordinatenebenen und im LK Drehungen um Koordinatenachsen, z. B. KCGO Hessen Q2.2 sowie Wahlthemenfeld Q2.5 & Q2.5 LK)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Orthonormale Vektoren & Orthogonale Matrizen, im Baustein „Orthonormale Richtungen“) · Brücke zur Sek II (Betrag und Orthogonalität von Vektoren sowie Abbildungsmatrizen orthogonaler Spiegelungen an Koordinatenebenen und im LK Drehungen um Koordinatenachsen, z. B. KCGO Hessen Q2.2 sowie Wahlthemenfeld Q2.5 & Q2.5 LK)",
         "keywords": [
           "orthonormale Spalten QTQ gleich I",
           "orthogonale Matrix Inverse gleich Transponierte",
@@ -275,13 +275,13 @@
         "stumblingBlock": "“Orthonormal columns always satisfy QᵀQ = I! Doesn’t that mean Qᵀ is always Q⁻¹ and QQᵀ = I too—even when Q is a tall 3×2 matrix?!”",
         "openQuestion": "Consider the 2×2 matrix Q with columns q₁ = (3/5, 4/5) and q₂ = (−4/5, 3/5): are q₁ and q₂ orthonormal—and what vector x (and length ||x||) solves Q · x = (5, 0) without elimination?",
         "openQuestionAnswer": "Each column has squared length (9 + 16)/25 = 1 and their dot product is (−12 + 12)/25 = 0—they are orthonormal! Since Q is square (2×2), Q is an orthogonal matrix with Q⁻¹ = Qᵀ, giving x = Qᵀ · (5, 0) = (3, −4) immediately, with preserved length ||x|| = √(9 + 16) = 5 = ||(5, 0)||!",
-        "prerequisites": "Orthogonal vectors and unit vectors (U7-01), transposes and permutation matrices (U3-05, U3-06), and column-space basis and rank (U6-04).",
+        "prerequisites": "Orthogonal vectors and unit vectors, transposes and permutation matrices, and column-space basis and rank (comics “Orthogonal Vectors”, “Transposes”, “Permutation Matrices”, and “Basis for Column Space C(A)”).",
         "learningPath": {
-          "before": "Line Fitting (U8-02) & Orthogonal Vectors (U7-01)",
-          "current": "U8-03 · Orthonormal Columns QᵀQ = I, Length Preservation & Square Qᵀ = Q⁻¹",
-          "next": "Projecting with Orthonormal & Orthogonal Columns P = QQᵀ (U8-04)"
+          "before": "Comics “Fitting a Line b = C + Dt” and “Orthogonal Vectors”",
+          "current": "Building block “Orthonormal directions” · Orthonormal Columns QᵀQ = I, Length Preservation & Square Qᵀ = Q⁻¹",
+          "next": "Comic “Projecting Without Solving Equations”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U8: Orthonormal Vectors & Orthogonal Matrices) · Upper Secondary Bridge (unit vectors, dot-product orthogonality, and reflection/rotation matrices in 2D and 3D)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Orthonormal Vectors & Orthogonal Matrices, in the building block “Orthonormal directions”) · Upper Secondary Bridge (unit vectors, dot-product orthogonality, and reflection/rotation matrices in 2D and 3D)",
         "keywords": [
           "orthonormal columns QTQ equals I",
           "orthogonal matrix transpose equals inverse",
@@ -317,16 +317,16 @@
         "goalTitle": "Mit orthonormalen oder orthogonalen Spalten ohne Gleichungsauflösen projizieren und Ausgleichsprobleme entkoppeln",
         "summary": "Orthonormale Spalten machen QᵀQ = I, verkürzen QᵀQ·x̂ = Qᵀb zu x̂ᵢ = qᵢᵀb, p = (q₁ᵀb)q₁ + … + (qₙᵀb)qₙ und P = QQᵀ; orthogonale Spalten aᵢ liefern x̂ᵢ = (aᵢᵀb)/(aᵢᵀaᵢ) (etwa durch Zeit-Zentrierung Tᵢ = tᵢ − t̄)!",
         "coreIdea": "Allgemeine Spalten sind gekoppelt und verlangen das Lösen von AᵀA·x̂ = Aᵀb. Bei orthonormalen Spalten Q ersetzt QᵀQ = I die gekoppelte Systemmatrix durch die Einheitsmatrix: Sofort gilt x̂ = Qᵀb (ein Skalarprodukt x̂ᵢ = qᵢᵀb pro Richtung!), p = (q₁ᵀb)q₁ + … + (qₙᵀb)qₙ mit ||p||² = x̂₁² + … + x̂ₙ² und P = Q(QᵀQ)⁻¹Qᵀ = QQᵀ = q₁q₁ᵀ + … + qₙqₙᵀ (P² = Q(QᵀQ)Qᵀ = P). Sind Spalten aᵢ ≠ 0 paarweise orthogonal, aber nicht normiert, ist AᵀA diagonal und x̂ᵢ = (aᵢᵀb)/(aᵢᵀaᵢ). Praxis-Trick für Geraden: Zieht man den Zeit-Mittelwert t̄ ab (Tᵢ = tᵢ − t̄, ∑Tᵢ = 0), stehen Einsenspalte und T-Spalte orthogonal – c = b̄ und d = (∑Tᵢbᵢ)/(∑Tᵢ²) stehen sofort ohne LGS da!",
-        "stumblingBlock": "„In U7 mussten wir für eine Ebenenprojektion erst AᵀA invertieren! Wieso darf ich bei orthonormalen Spalten q₁, q₂ einfach zwei getrennte Geradenprojektionen (q₁ᵀb)q₁ + (q₂ᵀb)q₂ addieren – ganz ohne Gleichungssystem?!“",
+        "stumblingBlock": "„Bisher mussten wir für eine Ebenenprojektion erst AᵀA invertieren! Wieso darf ich bei orthonormalen Spalten q₁, q₂ einfach zwei getrennte Geradenprojektionen (q₁ᵀb)q₁ + (q₂ᵀb)q₂ addieren – ganz ohne Gleichungssystem?!“",
         "openQuestion": "Im R⁴ seien q₁ = (1/2)(1, 1, 1, 1) und q₂ = (1/2)(1, 1, −1, −1) orthonormal sowie b = (4, 0, 2, −2): Wie groß sind die Gewichte x̂₁ = q₁ᵀb und x̂₂ = q₂ᵀb – und welchen Vektor p samt ||p||² liefert die Projektion auf C(Q)?",
         "openQuestionAnswer": "Ein Skalarprodukt je Spalte genügt: x̂₁ = q₁ᵀb = (4 + 0 + 2 − 2)/2 = 2 und x̂₂ = q₂ᵀb = (4 + 0 − 2 + 2)/2 = 2. Damit ist p = 2·q₁ + 2·q₂ = (1, 1, 1, 1) + (1, 1, −1, −1) = (2, 2, 0, 0), und weil gemischte Produkte wegfallen, gilt ||p||² = x̂₁² + x̂₂² = 4 + 4 = 8!",
-        "prerequisites": "Orthonormale Spalten QᵀQ = I (U8-03), Projektionsmatrix P = A(AᵀA)⁻¹Aᵀ (U7-08) sowie Spalten-mal-Zeilen-Zerlegung (U2-03).",
+        "prerequisites": "Orthonormale Spalten QᵀQ = I, Projektionsmatrix P = A(AᵀA)⁻¹Aᵀ sowie Spalten-mal-Zeilen-Zerlegung (Comics „Orthonormale Spalten Q“, „Projektionsmatrix P = A(AᵀA)⁻¹Aᵀ“ und „Spalte mal Zeile“).",
         "learningPath": {
-          "before": "Orthonormale Spalten & Orthogonale Matrizen (U8-03)",
-          "current": "U8-04 · Entkoppelte Projektion p = QQᵀb & Mittelwert-Zentrierung Tᵢ = tᵢ − t̄",
-          "next": "Gram-Schmidt-Verfahren: Unabhängige Vektoren orthonormalisieren (U8-05)"
+          "before": "Comic „Orthonormale Spalten Q“",
+          "current": "Baustein „Orthonormale Richtungen“ · Entkoppelte Projektion p = QQᵀb & Mittelwert-Zentrierung Tᵢ = tᵢ − t̄",
+          "next": "Abschlussaufgabe des Bausteins „Orthonormale Richtungen“ & Comic „Gram-Schmidt-Verfahren“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U8: Projektion mit orthonormalen Spalten) · Brücke zur Sek II (Orthogonalität über das Skalarprodukt und orthogonale Projektion sowie Abbildungsmatrizen von Parallelprojektionen auf Koordinatenebenen und im LK auf beliebige Ursprungsebenen, z. B. KCGO Hessen Q2.2, Q2.3 sowie Wahlthemenfeld Q2.5 & Q2.5 LK)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Projektion mit orthonormalen Spalten, im Baustein „Orthonormale Richtungen“) · Brücke zur Sek II (Orthogonalität über das Skalarprodukt und orthogonale Projektion sowie Abbildungsmatrizen von Parallelprojektionen auf Koordinatenebenen und im LK auf beliebige Ursprungsebenen, z. B. KCGO Hessen Q2.2, Q2.3 sowie Wahlthemenfeld Q2.5 & Q2.5 LK)",
         "keywords": [
           "Projektion orthonormale Spalten QQT",
           "Ausgleichsgerade Zeiten zentrieren Mittelwert",
@@ -350,16 +350,16 @@
         "goalTitle": "Project onto orthonormal or orthogonal columns and decouple least-squares fits without solving linear systems",
         "summary": "Orthonormal columns turn QᵀQ·x̂ = Qᵀb into x̂ᵢ = qᵢᵀb, p = (q₁ᵀb)q₁ + … + (qₙᵀb)qₙ, and P = QQᵀ; orthogonal columns aᵢ give diagonal AᵀA with x̂ᵢ = (aᵢᵀb)/(aᵢᵀaᵢ) (such as centering times Tᵢ = tᵢ − t̄)!",
         "coreIdea": "Non-orthogonal columns couple together inside AᵀA·x̂ = Aᵀb. When Q has orthonormal columns, QᵀQ = I wipes out the coupling: x̂ = Qᵀb gives one dot product per axis (x̂ᵢ = qᵢᵀb), p = (q₁ᵀb)q₁ + … + (qₙᵀb)qₙ has ||p||² = x̂₁² + … + x̂ₙ², and P = Q(QᵀQ)⁻¹Qᵀ collapses to P = QQᵀ = q₁q₁ᵀ + … + qₙqₙᵀ (P² = Q(QᵀQ)Qᵀ = P). If columns aᵢ ≠ 0 are orthogonal without unit length, AᵀA is diagonal so x̂ᵢ = (aᵢᵀb)/(aᵢᵀaᵢ). Line-fitting payoff: shifting times by their mean t̄ (Tᵢ = tᵢ − t̄, ∑Tᵢ = 0) makes ones and T orthogonal, giving c = b̄ and d = (∑Tᵢbᵢ)/(∑Tᵢ²) immediately!",
-        "stumblingBlock": "“In U7, projecting onto a 2D plane forced us to invert AᵀA! Why do orthonormal columns q₁, q₂ let us simply add two separate 1D line projections (q₁ᵀb)q₁ + (q₂ᵀb)q₂ with zero equation solving?!”",
+        "stumblingBlock": "“Until now, projecting onto a 2D plane forced us to invert AᵀA! Why do orthonormal columns q₁, q₂ let us simply add two separate 1D line projections (q₁ᵀb)q₁ + (q₂ᵀb)q₂ with zero equation solving?!”",
         "openQuestion": "In R⁴, let q₁ = (1/2)(1, 1, 1, 1) and q₂ = (1/2)(1, 1, −1, −1) be orthonormal and b = (4, 0, 2, −2): what are the weights x̂₁ = q₁ᵀb and x̂₂ = q₂ᵀb—and what projection p and squared length ||p||² do they give onto C(Q)?",
         "openQuestionAnswer": "One dot product per column: x̂₁ = q₁ᵀb = (4 + 0 + 2 − 2)/2 = 2 and x̂₂ = q₂ᵀb = (4 + 0 − 2 + 2)/2 = 2. Thus p = 2·q₁ + 2·q₂ = (1, 1, 1, 1) + (1, 1, −1, −1) = (2, 2, 0, 0), and because cross terms vanish, ||p||² = x̂₁² + x̂₂² = 4 + 4 = 8!",
-        "prerequisites": "Orthonormal columns QᵀQ = I (U8-03), projection matrix P = A(AᵀA)⁻¹Aᵀ (U7-08), and column-times-row outer products (U2-03).",
+        "prerequisites": "Orthonormal columns QᵀQ = I, projection matrix P = A(AᵀA)⁻¹Aᵀ, and column-times-row outer products (comics “Orthonormal Columns Q”, “Projection Matrix P = A(AᵀA)⁻¹Aᵀ”, and “Columns Times Rows”).",
         "learningPath": {
-          "before": "Orthonormal Columns & Orthogonal Matrices (U8-03)",
-          "current": "U8-04 · Decoupled Projection p = QQᵀb & Time-Centering Tᵢ = tᵢ − t̄",
-          "next": "The Gram–Schmidt Process: Building Orthonormal Directions (U8-05)"
+          "before": "Comic “Orthonormal Columns Q”",
+          "current": "Building block “Orthonormal directions” · Decoupled Projection p = QQᵀb & Time-Centering Tᵢ = tᵢ − t̄",
+          "next": "Closing task of the building block “Orthonormal directions” & comic “The Gram–Schmidt Process”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U8: Projection onto Orthonormal Columns) · Upper Secondary Bridge (dot-product orthogonality and matrix representations of orthogonal projections onto planes)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Projection onto Orthonormal Columns, in the building block “Orthonormal directions”) · Upper Secondary Bridge (dot-product orthogonality and matrix representations of orthogonal projections onto planes)",
         "keywords": [
           "projection onto orthonormal columns QQT",
           "centering times linear regression orthogonal columns",
@@ -398,13 +398,13 @@
         "stumblingBlock": "„Warum muss ich beim dritten Schritt C aus c die Projektionen auf die NEUEN Vektoren A und B abziehen – statt einfach die Projektionen auf die ursprünglichen Vektoren a und b?!“",
         "openQuestion": "Wende Gram-Schmidt auf u₁ = (3, 0, 4) und u₂ = (3, 2, 4) an: Welche orthonormalen Vektoren q₁ und q₂ entstehen – und für welche Zahl k bricht das Verfahren beim dritten Vektor u₃ = (6, 2, k) mit Rest 0 ab?",
         "openQuestionAnswer": "A₁ = (3, 0, 4) hat Länge √(9 + 16) = 5, also q₁ = (1/5)(3, 0, 4). Wegen A₁ᵀu₂ = 9 + 0 + 16 = 25 = A₁ᵀA₁ folgt A₂ = u₂ − 1·A₁ = (0, 2, 0) mit Länge 2, also q₂ = (0, 1, 0). Die lineare Hülle von u₁ und u₂ wird von (3, 0, 4) und (0, 1, 0) aufgespannt: u₃ = (6, 2, k) liegt genau für u₃ = 2·(3, 0, 4) + 2·(0, 1, 0) = (6, 2, 8), also k = 8, in dieser Ebene und lässt Rest 0!",
-        "prerequisites": "Projektion eines Vektors auf eine Gerade (U7-06), orthonormale Vektoren (U8-03) sowie lineare Unabhängigkeit und lineare Hülle (U6-01).",
+        "prerequisites": "Projektion eines Vektors auf eine Gerade, orthonormale Vektoren sowie lineare Unabhängigkeit und lineare Hülle (Comics „Projektion auf eine Gerade“, „Orthonormale Spalten Q“ und „Lineare Unabhängigkeit“).",
         "learningPath": {
-          "before": "Projektion mit orthonormalen Spalten (U8-04) & Geradenprojektion (U7-06)",
-          "current": "U8-05 · Gram-Schmidt-Orthonormalisierung A, B, C → q₁, q₂, q₃",
-          "next": "Matrixform des Gram-Schmidt-Verfahrens: A = Q · R (U8-06)"
+          "before": "Comics „Projektion ohne Gleichungslösen“ und „Projektion auf eine Gerade“",
+          "current": "Baustein „Gram-Schmidt-Verfahren und A = QR“ · Gram-Schmidt-Orthonormalisierung A, B, C → q₁, q₂, q₃",
+          "next": "Comic „Gram-Schmidt als Matrixprodukt A = Q · R“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U8: Gram-Schmidt-Verfahren) · Brücke zur Sek II (Orthogonalität und Normierung von Vektoren auf Länge 1 sowie Lotanteil und Punkt-Gerade-Abstand im Raum, z. B. KCGO Hessen Q2.2 & Q2.3 LK)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Gram-Schmidt-Verfahren, im Baustein „Gram-Schmidt-Verfahren und A = QR“) · Brücke zur Sek II (Orthogonalität und Normierung von Vektoren auf Länge 1 sowie Lotanteil und Punkt-Gerade-Abstand im Raum, z. B. KCGO Hessen Q2.2 & Q2.3 LK)",
         "keywords": [
           "Gram-Schmidt-Verfahren Beispiel ganzzahlig",
           "Vektoren orthonormalisieren Schritt für Schritt",
@@ -431,13 +431,13 @@
         "stumblingBlock": "“In Step 3, why must I subtract c’s projections onto the NEW vectors A and B instead of subtracting c’s projections onto the original vectors a and b?!”",
         "openQuestion": "Apply Gram–Schmidt to u₁ = (3, 0, 4) and u₂ = (3, 2, 4): what orthonormal vectors q₁ and q₂ do you get—and for which number k does the process stop with residual 0 on u₃ = (6, 2, k)?",
         "openQuestionAnswer": "A₁ = (3, 0, 4) has length √(9 + 16) = 5, giving q₁ = (1/5)(3, 0, 4). Since A₁ᵀu₂ = 9 + 0 + 16 = 25 = A₁ᵀA₁, we get A₂ = u₂ − 1·A₁ = (0, 2, 0) of length 2, giving q₂ = (0, 1, 0). Because u₁ and u₂ span the plane of (3, 0, 4) and (0, 1, 0), u₃ = (6, 2, k) lies in that plane precisely when u₃ = 2·(3, 0, 4) + 2·(0, 1, 0) = (6, 2, 8), i.e. k = 8!",
-        "prerequisites": "Projecting a vector onto a line (U7-06), orthonormal vectors (U8-03), and linear independence and span (U6-01).",
+        "prerequisites": "Projecting a vector onto a line, orthonormal vectors, and linear independence and span (comics “Projecting onto a Line”, “Orthonormal Columns Q”, and “Linear Independence”).",
         "learningPath": {
-          "before": "Projecting onto Orthonormal Columns (U8-04) & Line Projection (U7-06)",
-          "current": "U8-05 · Gram–Schmidt Orthonormalization A, B, C → q₁, q₂, q₃",
-          "next": "Matrix Form of Gram–Schmidt: Factorization A = Q · R (U8-06)"
+          "before": "Comics “Projecting Without Solving Equations” and “Projecting onto a Line”",
+          "current": "Building block “Gram–Schmidt and A = QR” · Gram–Schmidt Orthonormalization A, B, C → q₁, q₂, q₃",
+          "next": "Comic “Gram–Schmidt as A = Q · R”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U8: The Gram–Schmidt Process) · Upper Secondary Bridge (dot-product orthogonality, normalizing vectors to unit length, and perpendicular decomposition along a line)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: The Gram–Schmidt Process, in the building block “Gram–Schmidt and A = QR”) · Upper Secondary Bridge (dot-product orthogonality, normalizing vectors to unit length, and perpendicular decomposition along a line)",
         "keywords": [
           "Gram-Schmidt process integer example",
           "orthonormalize vectors step by step",
@@ -476,13 +476,13 @@
         "stumblingBlock": "„In A = Q · R berechnet R = QᵀA doch alle Skalarprodukte qᵢᵀaⱼ! Warum sind sämtliche Einträge unterhalb der Diagonale garantiert 0 – und wieso spart A = QR bei Kleinsten Quadraten das Ausrechnen von AᵀA?!“",
         "openQuestion": "Für das obere 2×2-Dreieckssystem R · x̂ = Qᵀd mit R = [[3, 3], [0, 3]] und Qᵀd = (6, 3)ᵀ: Welches x̂ = (x̂₁, x̂₂) liefert Rückwärtseinsetzen – und warum ist bei drei unabhängigen Spalten in A = Q · R der Eintrag r₃₁ = q₃ᵀa₁ garantiert 0?",
         "openQuestionAnswer": "Rückwärtseinsetzen startet unten: 3x̂₂ = 3 → x̂₂ = 1; Einsetzen oben in 3x̂₁ + 3·1 = 6 liefert 3x̂₁ = 3 → x̂₁ = 1, also x̂ = (1, 1)! Bei drei unabhängigen Spalten konstruiert Gram-Schmidt den dritten Einheitsvektor q₃ orthogonal zur gesamten Hülle der früheren Spalten a₁ und a₂ – insbesondere gilt r₃₁ = q₃ᵀa₁ = 0!",
-        "prerequisites": "Gram-Schmidt-Verfahren (U8-05), Kleinste-Quadrate-Normalgleichungen (U8-01), spaltenweise Matrizenmultiplikation (U2-02) sowie Rückwärtseinsetzen in oberen Dreieckssystemen (U1-06).",
+        "prerequisites": "Gram-Schmidt-Verfahren, Kleinste-Quadrate-Normalgleichungen, spaltenweise Matrizenmultiplikation sowie Rückwärtseinsetzen in oberen Dreieckssystemen (Comics „Gram-Schmidt-Verfahren“, „Kleinste Quadrate“, „Ganze Spalten und Zeilen“ und „Rückwärtseinsetzen“).",
         "learningPath": {
-          "before": "Gram-Schmidt-Orthonormalisierung (U8-05) & Kleinste Quadrate (U8-01)",
-          "current": "U8-06 · Zerlegung A = Q · R (R = QᵀA) & Dreieckssystem R · x̂ = Qᵀb",
-          "next": "Abschlussaufgaben zu U8 & Einheit U9 (Determinanten und Volumina)"
+          "before": "Comics „Gram-Schmidt-Verfahren“ und „Kleinste Quadrate“",
+          "current": "Baustein „Gram-Schmidt-Verfahren und A = QR“ · Zerlegung A = Q · R (R = QᵀA) & Dreieckssystem R · x̂ = Qᵀb",
+          "next": "Abschlussaufgabe des Bausteins „Gram-Schmidt-Verfahren und A = QR“ & Baustein „Determinanten: Eigenschaften, Elimination und Leibniz-Formel“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U8: QR-Zerlegung & Kleinste Quadrate) · Brücke zur Sek II (systematisches Lösen gestaffelter Dreieckssysteme durch Rückwärtseinsetzen, Rechnen mit Matrizen und einfache inverse Matrizen, z. B. KCGO Hessen Q2.3 sowie Wahlthemenfelder Q2.4/Q2.5)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: QR-Zerlegung & Kleinste Quadrate, im Baustein „Gram-Schmidt-Verfahren und A = QR“) · Brücke zur Sek II (systematisches Lösen gestaffelter Dreieckssysteme durch Rückwärtseinsetzen, Rechnen mit Matrizen und einfache inverse Matrizen, z. B. KCGO Hessen Q2.3 sowie Wahlthemenfelder Q2.4/Q2.5)",
         "keywords": [
           "QR-Zerlegung Gram-Schmidt erklären",
           "warum R obere Dreiecksmatrix QTA",
@@ -509,13 +509,13 @@
         "stumblingBlock": "“In A = Q · R, matrix R = QᵀA computes all dot products qᵢᵀaⱼ! Why is every entry below the diagonal guaranteed to be 0—and how does A = QR solve least squares without multiplying AᵀA?!”",
         "openQuestion": "In the 2×2 upper triangular system R · x̂ = Qᵀd with R = [[3, 3], [0, 3]] and Qᵀd = (6, 3)ᵀ: what x̂ = (x̂₁, x̂₂) does back substitution give—and with three independent columns in A = Q · R, why is entry r₃₁ = q₃ᵀa₁ guaranteed to equal 0?",
         "openQuestionAnswer": "Back substitution starts at the bottom row: 3x̂₂ = 3 → x̂₂ = 1; substituting into row 1 gives 3x̂₁ + 3(1) = 6 → x̂₁ = 1, so x̂ = (1, 1)! With three independent columns, Gram–Schmidt constructs q₃ orthogonal to the entire span of earlier columns a₁ and a₂—in particular r₃₁ = q₃ᵀa₁ = 0!",
-        "prerequisites": "The Gram–Schmidt process (U8-05), least-squares normal equations (U8-01), column-by-column matrix multiplication (U2-02), and back substitution on upper triangular systems (U1-06).",
+        "prerequisites": "The Gram–Schmidt process, least-squares normal equations, column-by-column matrix multiplication, and back substitution on upper triangular systems (comics “The Gram–Schmidt Process”, “Least Squares”, “Whole Columns and Rows”, and “Back Substitution”).",
         "learningPath": {
-          "before": "Gram–Schmidt Orthonormalization (U8-05) & Least Squares (U8-01)",
-          "current": "U8-06 · Factorization A = Q · R (R = QᵀA) & Triangular Least Squares R · x̂ = Qᵀb",
-          "next": "Unit U8 Closing Tasks & Unit U9 (Determinants and Volumes)"
+          "before": "Comics “The Gram–Schmidt Process” and “Least Squares”",
+          "current": "Building block “Gram–Schmidt and A = QR” · Factorization A = Q · R (R = QᵀA) & Triangular Least Squares R · x̂ = Qᵀb",
+          "next": "Closing task of the building block “Gram–Schmidt and A = QR” & building block “Determinants: properties, elimination and the big formula”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U8: A = QR Factorization & Least Squares) · Upper Secondary Bridge (solving upper-triangular linear systems by back substitution, matrix multiplication, and invertibility)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: A = QR Factorization & Least Squares, in the building block “Gram–Schmidt and A = QR”) · Upper Secondary Bridge (solving upper-triangular linear systems by back substitution, matrix multiplication, and invertibility)",
         "keywords": [
           "QR factorization Gram-Schmidt explained",
           "why R is upper triangular QTA",

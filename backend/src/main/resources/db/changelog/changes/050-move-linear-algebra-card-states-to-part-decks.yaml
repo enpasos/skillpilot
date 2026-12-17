@@ -1,0 +1,271 @@
+databaseChangeLog:
+  # The cut of the Linear Algebra course into building blocks (17 December 2026) removed the 16 card decks of
+  # the former units. Their cards keep their IDs and belong to the deck of their course part since then
+  # (backend/src/main/resources/declared-course-units/recut-linear-algebra-2026-12-17.json, deckSuccessors).
+  # This change moves the stored card rows to that deck. A card row moves only where the part deck holds no row
+  # of the same card; a part deck without a node record gets one with the latest timestamp of the moved rows.
+  # Nothing is deleted: the node records of the former decks, a damaged former deck and a card row that did not
+  # move stay where they are. Every statement can run again without effect. learner_client_state stays unchanged.
+  # The rollback moves the cards of each former deck back by their IDs; a node record this change added stays.
+  - changeSet:
+      id: 050-move-linear-algebra-card-states-to-part-decks
+      author: skillpilot
+      changes:
+        # Lernkarten · Teil I (49e5c7c3-a2ba-5e7e-ae76-281ec6289c96): node record of the part deck
+        - sql:
+            sql: >-
+              INSERT INTO learner_card_state (skillpilot_id, node_id, card_id, practice_repetition, updated_at)
+              SELECT s.skillpilot_id, '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96', '', 0, MAX(s.updated_at)
+              FROM learner_card_state s
+              WHERE s.node_id IN ('73fa3e31-7e9d-54a0-988e-dd2500e31546', 'e01d5eea-acd6-578e-b5ff-e801554e125e', '4107ebd2-cf67-527a-87e0-4cb58e816f2a', '84936089-32ee-57eb-ab81-5ddb611ea118', '3c87ee24-13b8-5a13-993c-99547cc72df8', '3bd226ed-e0cb-5eb2-876d-c81f2fc46459', '2ad2e1f8-6779-502d-b6d5-1b7a1e23b93a')
+              AND s.invalid_reason IS NULL
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = s.skillpilot_id
+              AND n.node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND n.card_id = '')
+              GROUP BY s.skillpilot_id
+        # Lernkarten · Lineare Gleichungssysteme (73fa3e31-7e9d-54a0-988e-dd2500e31546)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96'
+              WHERE node_id = '73fa3e31-7e9d-54a0-988e-dd2500e31546' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Matrizenprodukte und inverse Matrizen (e01d5eea-acd6-578e-b5ff-e801554e125e)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96'
+              WHERE node_id = 'e01d5eea-acd6-578e-b5ff-e801554e125e' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Zerlegung, Permutationen und Transponierte (4107ebd2-cf67-527a-87e0-4cb58e816f2a)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96'
+              WHERE node_id = '4107ebd2-cf67-527a-87e0-4cb58e816f2a' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Vektorräume, Spaltenraum und Nullraum (84936089-32ee-57eb-ab81-5ddb611ea118)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96'
+              WHERE node_id = '84936089-32ee-57eb-ab81-5ddb611ea118' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Pivots, Basislösungen und allgemeine Lösung (3c87ee24-13b8-5a13-993c-99547cc72df8)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96'
+              WHERE node_id = '3c87ee24-13b8-5a13-993c-99547cc72df8' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Lineare Unabhängigkeit, Basis, Dimension und die vier Unterräume (3bd226ed-e0cb-5eb2-876d-c81f2fc46459)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96'
+              WHERE node_id = '3bd226ed-e0cb-5eb2-876d-c81f2fc46459' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Räume von Matrizen, Rang eins und Graphen (2ad2e1f8-6779-502d-b6d5-1b7a1e23b93a)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96'
+              WHERE node_id = '2ad2e1f8-6779-502d-b6d5-1b7a1e23b93a' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Teil II (e9674962-7676-5ad5-8b8e-cb2d3d6e3515): node record of the part deck
+        - sql:
+            sql: >-
+              INSERT INTO learner_card_state (skillpilot_id, node_id, card_id, practice_repetition, updated_at)
+              SELECT s.skillpilot_id, 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515', '', 0, MAX(s.updated_at)
+              FROM learner_card_state s
+              WHERE s.node_id IN ('b2a01485-3059-54eb-aace-5e07ee228706', '0bee031b-e738-544c-ba16-bd72092058cb', '5d38f55f-0b65-5ad1-bc28-dc6579e957f4', '9810f6c6-0741-5fbe-bcc3-d1a6a65dfda8')
+              AND s.invalid_reason IS NULL
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = s.skillpilot_id
+              AND n.node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515' AND n.card_id = '')
+              GROUP BY s.skillpilot_id
+        # Lernkarten · Orthogonalität und Projektionen (b2a01485-3059-54eb-aace-5e07ee228706)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515'
+              WHERE node_id = 'b2a01485-3059-54eb-aace-5e07ee228706' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Kleinste Quadrate, orthogonale Matrizen und Gram-Schmidt-Verfahren (0bee031b-e738-544c-ba16-bd72092058cb)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515'
+              WHERE node_id = '0bee031b-e738-544c-ba16-bd72092058cb' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Determinanten (5d38f55f-0b65-5ad1-bc28-dc6579e957f4)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515'
+              WHERE node_id = '5d38f55f-0b65-5ad1-bc28-dc6579e957f4' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Eigenwerte und Diagonalisierung (9810f6c6-0741-5fbe-bcc3-d1a6a65dfda8)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515'
+              WHERE node_id = '9810f6c6-0741-5fbe-bcc3-d1a6a65dfda8' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Teil III (ed84a79b-571a-50e2-980d-76dde86df192): node record of the part deck
+        - sql:
+            sql: >-
+              INSERT INTO learner_card_state (skillpilot_id, node_id, card_id, practice_repetition, updated_at)
+              SELECT s.skillpilot_id, 'ed84a79b-571a-50e2-980d-76dde86df192', '', 0, MAX(s.updated_at)
+              FROM learner_card_state s
+              WHERE s.node_id IN ('896288ff-75d7-56f3-a0a6-274308d202e8', '1d5f1c02-2307-5230-b051-66083360d465', '25e08572-e74b-5d14-8ee4-4cc42cef1547', 'db914576-de93-5738-8ed8-6667026976fe', '0d691091-ec60-5c82-9bab-c3906732c3cd')
+              AND s.invalid_reason IS NULL
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = s.skillpilot_id
+              AND n.node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND n.card_id = '')
+              GROUP BY s.skillpilot_id
+        # Lernkarten · Differentialgleichungen und Markov-Matrizen (896288ff-75d7-56f3-a0a6-274308d202e8)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'ed84a79b-571a-50e2-980d-76dde86df192'
+              WHERE node_id = '896288ff-75d7-56f3-a0a6-274308d202e8' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Symmetrische und positiv definite Matrizen (1d5f1c02-2307-5230-b051-66083360d465)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'ed84a79b-571a-50e2-980d-76dde86df192'
+              WHERE node_id = '1d5f1c02-2307-5230-b051-66083360d465' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Ähnliche Matrizen, jordansche Normalform und Singulärwertzerlegung (25e08572-e74b-5d14-8ee4-4cc42cef1547)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'ed84a79b-571a-50e2-980d-76dde86df192'
+              WHERE node_id = '25e08572-e74b-5d14-8ee4-4cc42cef1547' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Lineare Abbildungen, Basiswechsel und Pseudoinverse (db914576-de93-5738-8ed8-6667026976fe)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'ed84a79b-571a-50e2-980d-76dde86df192'
+              WHERE node_id = 'db914576-de93-5738-8ed8-6667026976fe' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND n.card_id = learner_card_state.card_id)
+        # Lernkarten · Komplexe Vektoren und Matrizen, Fourier-Reihen und die FFT (0d691091-ec60-5c82-9bab-c3906732c3cd)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'ed84a79b-571a-50e2-980d-76dde86df192'
+              WHERE node_id = '0d691091-ec60-5c82-9bab-c3906732c3cd' AND card_id <> ''
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state n WHERE n.skillpilot_id = learner_card_state.skillpilot_id
+              AND n.node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND n.card_id = learner_card_state.card_id)
+      rollback:
+        # Lernkarten · Lineare Gleichungssysteme (73fa3e31-7e9d-54a0-988e-dd2500e31546)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '73fa3e31-7e9d-54a0-988e-dd2500e31546'
+              WHERE node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND card_id IN ('d257af4c-8956-55ec-840e-5d71ce9e48f5', '43d582b2-a89e-50c4-bd4b-dee67f4485fe', 'a30fc7fb-83f5-5197-9ff3-9df0944bb609', '3d7e1f79-d9dc-5df1-8420-53fcee5e9db7', '2e630e8c-3c84-50cf-84d2-b31cd3efd990')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '73fa3e31-7e9d-54a0-988e-dd2500e31546' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Matrizenprodukte und inverse Matrizen (e01d5eea-acd6-578e-b5ff-e801554e125e)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'e01d5eea-acd6-578e-b5ff-e801554e125e'
+              WHERE node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND card_id IN ('ba755595-899e-540a-905a-b9eb2c2f626d', '716d32ed-4dcd-5fac-adfb-152b1380c593', 'a5ac9395-1528-58f2-9281-8961c65e044a', '37c7f01e-0de2-5123-9ddc-dadb4e8232c3', '2dfa05d4-5fd5-5de1-ba32-8c4bfae7b20c', '8830b342-5c00-5e49-9e76-0f81d8729604', '18e90fce-646f-5a38-a87e-03d274639534')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = 'e01d5eea-acd6-578e-b5ff-e801554e125e' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Zerlegung, Permutationen und Transponierte (4107ebd2-cf67-527a-87e0-4cb58e816f2a)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '4107ebd2-cf67-527a-87e0-4cb58e816f2a'
+              WHERE node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND card_id IN ('442c7531-b673-5cbf-9774-9d0c5d05346c', 'caefd3c8-f34e-519d-90a3-ef9d8f40f6ab', '86fe0693-c854-56fa-9521-e53959d4a4d9', 'f51b87e3-6bbc-51af-978e-8bf944e3c9ba', '5adc43b9-c46d-51d8-85e6-16b10b6f17c0', 'de9a60a9-62be-53b8-8e41-985cfffed17e', '2778e155-ba16-5dd9-a66d-5dcd02cd1f78')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '4107ebd2-cf67-527a-87e0-4cb58e816f2a' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Vektorräume, Spaltenraum und Nullraum (84936089-32ee-57eb-ab81-5ddb611ea118)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '84936089-32ee-57eb-ab81-5ddb611ea118'
+              WHERE node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND card_id IN ('ffc85096-568f-59bb-9ac2-94e86f87cea6', '2a1b7419-ceda-53e2-9aa5-0829fc627138', '0cb45c51-50a9-5d1b-9564-d445d8e4b251', '6c9bdbe5-9705-5c36-8fa8-bbfad066cdba', 'acca0e65-7541-50ed-893a-b50d728872ab', '16fadb8b-2061-50e6-a229-d7733c779c50')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '84936089-32ee-57eb-ab81-5ddb611ea118' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Pivots, Basislösungen und allgemeine Lösung (3c87ee24-13b8-5a13-993c-99547cc72df8)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '3c87ee24-13b8-5a13-993c-99547cc72df8'
+              WHERE node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND card_id IN ('9791f308-16ef-5bc4-ad6c-13d1f78dac3c', '43bc6f9d-0a9d-5974-8d62-eab79215af54', 'c84496e8-a64b-5147-922e-032ac4cda137', '40895fda-f2aa-5dc5-956a-b49f4489ad4c', '46ac2048-d5e4-5475-aceb-1ec5dabf1eea', '86393db0-0f20-5f55-aeed-3bc816ad46d2')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '3c87ee24-13b8-5a13-993c-99547cc72df8' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Lineare Unabhängigkeit, Basis, Dimension und die vier Unterräume (3bd226ed-e0cb-5eb2-876d-c81f2fc46459)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '3bd226ed-e0cb-5eb2-876d-c81f2fc46459'
+              WHERE node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND card_id IN ('3aff3ec2-edcc-53c8-abff-6232177712d6', 'd58945ee-742b-5c8a-9bf0-02d87f697112', '43f48b27-b138-5dfe-a813-45854ef028a4', '8572ba8d-7024-50ca-b15f-0eea13592418', 'be980bbf-d277-5740-9f8b-099b09d074a8', '1ae3245f-8084-5154-9c00-3348efdbb6e3', '569027c7-1c57-57b1-a02a-025c34a3f084')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '3bd226ed-e0cb-5eb2-876d-c81f2fc46459' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Räume von Matrizen, Rang eins und Graphen (2ad2e1f8-6779-502d-b6d5-1b7a1e23b93a)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '2ad2e1f8-6779-502d-b6d5-1b7a1e23b93a'
+              WHERE node_id = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96' AND card_id IN ('cc8845fe-2ffb-5f77-81f9-30fa6e26e34c', '61e66d54-bd0c-520d-be0f-e006bf5a6c0c', 'f1c10d4d-acfa-5c84-b054-90e85e60acaa', '55ba41cb-31a3-5d07-a20c-dea73ee63637', 'f39481a2-03fc-5411-a1e9-053b3e69e9d9', '8af25f62-47a1-5f7c-9f5e-d4ddfd415377')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '2ad2e1f8-6779-502d-b6d5-1b7a1e23b93a' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Orthogonalität und Projektionen (b2a01485-3059-54eb-aace-5e07ee228706)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'b2a01485-3059-54eb-aace-5e07ee228706'
+              WHERE node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515' AND card_id IN ('18a8c93d-ba72-5b49-a903-1c486bba890f', 'c070c642-7e06-5b8c-a9d8-3d81ad3ae351', 'c566cef9-f32a-5b6a-83e2-6c6e4327a17b', 'e46e016d-2832-532c-86a3-b15b4d0527ec', '4decab0c-1cd8-5088-b1df-1d8b67a04baf', '6dcac46f-934f-5a71-8822-d3a147178853', '73eeef96-a044-502b-81d4-fb96d65221f8')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = 'b2a01485-3059-54eb-aace-5e07ee228706' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Kleinste Quadrate, orthogonale Matrizen und Gram-Schmidt-Verfahren (0bee031b-e738-544c-ba16-bd72092058cb)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '0bee031b-e738-544c-ba16-bd72092058cb'
+              WHERE node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515' AND card_id IN ('313677f9-8e48-5601-afea-6a3cc4166b5b', 'c9664d77-7515-594c-b000-50682e550ad2', 'c85b3664-17f1-54da-9a65-fdb145f747e7', '9c405eec-4bbb-5550-8c1c-f4db9b129890', '3466c469-a404-54d9-b2d4-a301bb686559', '9da4f64b-2599-5e3a-90b7-9ca7c5bcc043')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '0bee031b-e738-544c-ba16-bd72092058cb' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Determinanten (5d38f55f-0b65-5ad1-bc28-dc6579e957f4)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '5d38f55f-0b65-5ad1-bc28-dc6579e957f4'
+              WHERE node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515' AND card_id IN ('712f1c41-e935-548b-aa5b-45f4cc418c3b', '2415db70-94db-5442-ad8d-e2ac917d22fe', 'd29d5b27-819b-53af-a8d0-f849c07967ba', '21256260-f4c7-5a6a-81e4-c751df96d88a', '19a092ac-d453-5dd9-8410-486295ae477f', '94f5c274-add0-5c54-961e-6740898d99cf')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '5d38f55f-0b65-5ad1-bc28-dc6579e957f4' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Eigenwerte und Diagonalisierung (9810f6c6-0741-5fbe-bcc3-d1a6a65dfda8)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '9810f6c6-0741-5fbe-bcc3-d1a6a65dfda8'
+              WHERE node_id = 'e9674962-7676-5ad5-8b8e-cb2d3d6e3515' AND card_id IN ('2640bb33-40d9-5c41-bd95-dd03488c594e', 'f0b1a538-fa9f-577d-afee-fc4e95559a40', '46fc8226-94fc-572a-88f2-f27e27a2a651', '13b5ffbf-e6ca-52b9-bda0-fde5bb070189', '65114025-e363-5252-967d-055da2d9668d', '8a7bcb2e-f085-5ca0-b2f9-d01a4cee3c96')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '9810f6c6-0741-5fbe-bcc3-d1a6a65dfda8' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Differentialgleichungen und Markov-Matrizen (896288ff-75d7-56f3-a0a6-274308d202e8)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '896288ff-75d7-56f3-a0a6-274308d202e8'
+              WHERE node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND card_id IN ('dcac3d83-b0b9-5006-85c1-60e83107d819', 'ea8b0d14-58a0-5687-b44a-3609786e6445', '44d579b2-b29f-5630-bf71-388882849e0d', 'e95d2a9d-396e-5f42-9c8a-5c754d268659', 'f91b296b-b712-5e1d-a53f-d2f0198be11f', 'a2b79042-a7e3-58d8-b1c6-22ecc985a35b', '77738142-a362-584e-9fad-c487304ac465')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '896288ff-75d7-56f3-a0a6-274308d202e8' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Symmetrische und positiv definite Matrizen (1d5f1c02-2307-5230-b051-66083360d465)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '1d5f1c02-2307-5230-b051-66083360d465'
+              WHERE node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND card_id IN ('a1ea2eaf-ab64-58a4-8e67-9e0d035d98ee', '3d77b3c3-687e-5234-85e6-b5f2537f6a54', '2c12015c-7d0a-5fb5-92ca-6394ef8b4b5d', 'dcb4ddbc-45ce-5a75-b9e7-c64faf76c977', '3b01f391-a697-5b9a-a87b-2d10309df546', '65d8bb41-b1a2-5d7e-a576-207b72a0e792')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '1d5f1c02-2307-5230-b051-66083360d465' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Ähnliche Matrizen, jordansche Normalform und Singulärwertzerlegung (25e08572-e74b-5d14-8ee4-4cc42cef1547)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '25e08572-e74b-5d14-8ee4-4cc42cef1547'
+              WHERE node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND card_id IN ('37c2abaa-5a91-539f-9542-11963a64828b', '7e11e05a-e35d-53b9-9208-3f30767b801f', '7eed5b78-5912-594d-8dff-d65a75e7f55c', 'c2ba42f3-864d-51ac-b4b7-be2977d87dee', 'aa947177-c6a8-51d0-b586-cbaf4c234d93', '5a294601-aba5-5cf9-bbb7-e73f1f3bcd06')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '25e08572-e74b-5d14-8ee4-4cc42cef1547' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Lineare Abbildungen, Basiswechsel und Pseudoinverse (db914576-de93-5738-8ed8-6667026976fe)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = 'db914576-de93-5738-8ed8-6667026976fe'
+              WHERE node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND card_id IN ('8366afb8-e2ed-5abe-b8b8-cc4b44d76839', '2352ec1f-4356-5c20-a009-4bf4a17a98da', '96e3a3ae-5383-58d4-877f-e6a2ed2617d6', 'c18b8cc9-947e-5a22-a07a-1e059e4804fd', 'c374a5a0-2504-5475-9dd4-6b509e9987f8', 'c7d16e9c-61d5-51ea-bc42-9f90f02eea10')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = 'db914576-de93-5738-8ed8-6667026976fe' AND o.card_id = learner_card_state.card_id)
+        # Lernkarten · Komplexe Vektoren und Matrizen, Fourier-Reihen und die FFT (0d691091-ec60-5c82-9bab-c3906732c3cd)
+        - sql:
+            sql: >-
+              UPDATE learner_card_state SET node_id = '0d691091-ec60-5c82-9bab-c3906732c3cd'
+              WHERE node_id = 'ed84a79b-571a-50e2-980d-76dde86df192' AND card_id IN ('a82f7b55-6901-5991-9092-4c7dcd3d6a81', '64c7401a-e06e-5681-ae19-9d848162da24', '0e0c2d1f-3b01-5df1-9090-11768437fee8', '515580c1-0cc7-5ed7-b923-5f8b3895f153', '62583d0e-3b67-5ade-8899-d2f15ffa5fe7', '103d8812-8d17-531b-97a4-4da81f7469d8')
+              AND NOT EXISTS (SELECT 1 FROM learner_card_state o WHERE o.skillpilot_id = learner_card_state.skillpilot_id
+              AND o.node_id = '0d691091-ec60-5c82-9bab-c3906732c3cd' AND o.card_id = learner_card_state.card_id)

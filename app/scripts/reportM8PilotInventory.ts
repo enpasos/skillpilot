@@ -4,7 +4,6 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
-import { projectCatalogLearningUnits, type ProjectedCatalogUnit } from '../src/utils/catalogLearningUnits'
 import type { ProjectedViewUnit, ViewUnitProjection } from '../src/utils/compositionViewUnits'
 import { collectCompositionProjectionRoleGoalIds, type CompositionView } from '../src/utils/authoring/compositionViewAuthoring'
 import { compareLearnerCompositionScopeMatches, scoreLearnerCompositionScope } from '../src/utils/learnerCompositionScopeMatching'
@@ -14,7 +13,6 @@ import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from '.
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { projectSourceViewUnits } from './lib/viewLearningUnits'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
-import { reviewAlgebraUnits } from './lib/m8LinearAlgebraUnitReviews'
 import { evaluateM8PilotControls } from './lib/m8PilotControls'
 import { listRepositorySchoolOfferings } from './reportMathPhysicsNativeInventory'
 
@@ -24,7 +22,6 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const algebraDirectory = 'curricula/US/MIT_OCW/18.06-aligned'
 const schoolDirectory = 'curricula/DE/Gymnasium'
 const physicsId = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
-const algebraId = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
 const scope = { schoolForm: 'Gymnasium', jurisdiction: 'DE-HE', stage: 'SekII', courseProfile: 'GK' }
 const read = (path: string) => JSON.parse(readFileSync(join(root, path), 'utf8'))
 const unique = <T>(values: readonly T[], name: string) => {
@@ -49,9 +46,7 @@ function viewOfSchoolOffering(physics: SkillLandscape) {
   return { offering, ...match }
 }
 
-type Unit = ProjectedCatalogUnit | ProjectedViewUnit
-
-export function inventoryUnits(units: Unit[], allGoals: ReadonlyMap<string, LearningGoal>, outsideUnitIds: string[],
+export function inventoryUnits(units: ProjectedViewUnit[], allGoals: ReadonlyMap<string, LearningGoal>, outsideUnitIds: string[],
   expectedUnitIds: ReadonlySet<string>) {
   assert(units.length, 'Empty unit inventory')
   const unitById = new Map(units.map(unit => [unit.id, unit]))
@@ -71,7 +66,7 @@ export function inventoryUnits(units: Unit[], allGoals: ReadonlyMap<string, Lear
   const roots = units.filter(unit => !unit.parentUnitId)
   assert(roots.length, 'No root unit')
   const reachable = new Set<string>()
-  const visit = (unit: Unit) => {
+  const visit = (unit: ProjectedViewUnit) => {
     assert(!reachable.has(unit.id), `Cycle in unit tree at ${unit.id}`)
     reachable.add(unit.id)
     for (const id of unit.childUnitIds) {
@@ -194,25 +189,8 @@ function schoolAssessmentRoutes(viewId: string, offered: ReadonlySet<string>, go
 }
 
 export function buildM8PilotInventory() {
-  const manifestPath = `${algebraDirectory}/curriculum_manifest.json`
-  const manifest = read(manifestPath) as { curricula: { id: string }[] }
-  const standalone = unique(manifest.curricula.filter(item => item.id === algebraId), 'standalone curriculum declaration')
-  const registeredRoots = read('curricula/curriculum_manifest.json') as typeof manifest
-  unique(registeredRoots.curricula.filter(item => item.id === standalone.id), 'global course root')
-  const algebraPath = `${algebraDirectory}/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json`
-  const algebra = read(algebraPath) as SkillLandscape
-  assert.equal(algebra.landscapeId, standalone.id, 'Incorrect standalone curriculum root')
-  const algebraProjection = projectCatalogLearningUnits(algebra)
-  assert.deepEqual(algebraProjection.findings, [])
-  assert.deepEqual(algebraProjection.goalIdsOutsideUnits, [], 'Standalone curriculum contains unplaced goals')
-  const algebraGoals = new Map(algebra.goals.map(g => [g.id, g]))
-  const declaredUnits = new Set(algebra.goals.filter(goal => goal.learningUnit).map(goal => goal.id))
-  const algebraInventory = inventoryUnits(algebraProjection.units, algebraGoals, [], declaredUnits)
-  const unitReviews = reviewAlgebraUnits(algebra, algebraProjection.units, join(root, algebraDirectory), join(root,
-    'backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1LinearAlgebraWalkthroughIntegrationTest.java'))
-  const algebraOffered = new Set(algebraProjection.units.flatMap(u => u.ownGoalIds))
-  assert.deepEqual(algebraOffered, new Set(algebra.goals.filter(g => g.type === 'atomic').map(g => g.id)), 'Missing standalone goals')
-
+  const algebra = read(`${algebraDirectory}/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json`) as SkillLandscape
+  const algebraOffered = new Set(algebra.goals.filter(g => g.type === 'atomic').map(g => g.id))
   const schools = loadCurrentCurriculumCatalog(liveVerificationInputs).entries
   const school = unique(schools.filter(s => s.landscape.landscapeId === physicsId), 'current Physics catalog')
   const physics = school.landscape as unknown as SkillLandscape
@@ -230,16 +208,8 @@ export function buildM8PilotInventory() {
   const schoolStatus = unique((read(statusPath).curricula as { landscapeId: string; maturity: string }[])
     .filter(row => row.landscapeId === physicsId), 'school subject maturity')
   assert(schoolStatus.maturity, 'Missing school maturity')
-  const profile = read(algebraPath).courseQualityProfile as { levels: { level: string; status: string }[] }
-  assert(profile.levels.length && profile.levels.every(level => level.level && level.status), 'Missing course quality status')
   return { schemaVersion: 1, scope: 'pilot', m8Award: null,
     offerings: [
-      { offeringId: standalone.id, mode: 'standaloneCatalog', landscapeId: algebraId, catalog: algebraPath,
-        binding: digest({ manifest, catalog: algebra }), courseQualityLevels: profile.levels.map(({ level, status }) => ({ level, status })),
-        ...algebraInventory, didacticCaseCount: unitReviews.filter(r => r.teaching.state === 'verified').length,
-        unitsWithBothWalks: unitReviews.filter(r => r.walks.every(w => w.state === 'verified')).length,
-        didacticallyAcceptedUnitCount: unitReviews.filter(r => r.didacticReview === 'accepted').length,
-        units: algebraInventory.units.map((unit, i) => ({ ...unit, didacticReview: unitReviews[i].didacticReview, review: unitReviews[i] })) },
       { offeringId: offering.key, mode: 'repositorySchoolOffering', landscapeId: physicsId, scope: offering.scope,
         projectionSha256: schoolProjectionBinding(offering.scope, view, schoolProjection, physicsInventory, materialSources),
         catalog: school.path, selectedViewId: view.viewId, selectedView: viewPath, subjectMaturity: schoolStatus.maturity,
@@ -257,7 +227,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   writeFileSync(output, JSON.stringify(report, null, 2) + '\n')
   for (const row of report.offerings) {
     console.log(`${row.offeringId}: ${row.inventoriedUnitCount} units, ${row.hardCheckReadyAssessments}/${row.assessmentCount} assessments ready, ${row.didacticallyAcceptedUnitCount} didactically accepted`)
-    if ('didacticCaseCount' in row) console.log(`  ${row.didacticCaseCount}/${row.inventoriedUnitCount} current teaching case files; ${row.unitsWithBothWalks}/${row.inventoriedUnitCount} verified in both AutoPilot modes.`)
   }
   console.log(`Pilot; M8 not awarded. ${relative(root, output)}`)
 }

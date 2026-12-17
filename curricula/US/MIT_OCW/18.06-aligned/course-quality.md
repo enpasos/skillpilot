@@ -1,6 +1,26 @@
-# Course quality card · Linear Algebra as a learning unit
+# Course quality card · Linear Algebra
 
-## Course milestones on the Champion page
+The course is cut into a refresher and three parts with 37 building blocks in all; the [README](README.md#structure) lists them. This card names the evidence of each milestone and what is open. The Champion page shows the highest milestone that the [central award report](../../../../docs/qa-ci/status/learning-unit-quality-status.json) confirms for the current content.
+
+| Milestone | Evidence |
+|---|---|
+| M1 and M2 · sources and coverage | The [lecture map](lecture-map.md) lists every MIT lecture passage and practice problem with the goal or closing task that links it. |
+| M3 · learning paths | Every prerequisite of a goal lies in its building block or in one before it. The order of the blocks follows the requirements of their goals, and each part ends with its connecting block. |
+| M4 and M5 · assessments | Each building block ends with one closing task that examines exactly its goals, at most eight. The [scoring review](reviews/assessment-omissions.md) shows what a learner can omit and still pass. |
+| M6 · recall | All 114 understanding goals have a recall decision: 105 get cards, nine a named course problem. The three part decks hold 117 cards, and a card enters the learner's box only when the goals it recalls are passed. [Decisions and checks](reviews/recall/README.md) |
+| M7 · understanding goals | All 114 understanding goals pass the five checks: two transfer cases in both languages, two independent readings with a synthesis, an atomicity decision, a recall decision and a visual review. The review index maps each reading to the goals it covers, and the goal texts changed in the cut have a further independent reading bound to their wording. [Readings](reviews/understanding/README.md) |
+| M8 · The map stands | Awarded centrally by the [M8 rule](../../../../docs/concept/curriculum-quality-and-human-trial.en.md#sec-qa-unit-quality-m8) (`learning-unit-quality-v2`): M7 for all 114 understanding goals, the four computed conditions and the two readings of the map, readability and the whole, in [`reviews/course-map/`](reviews/course-map/), each bound to the current map. The award also needs the two recorded coach walks through the whole course, with AutoPilot off and on, for the current content ([walks](reviews/units/runs.json)). |
+| M9 · The learning holds | Not awarded and not shown. |
+
+**Open.** Human didactic acceptance and an observed trial with adult learners. The scoring review was written for the 36 assessments of the edition of 13 December 2026; the closing tasks of the blocks *Least squares*, *Orthonormal directions* and *Gram–Schmidt and $A = QR$* are newer. The reading of the whole course in `reviews/course-map/` lists its known points.
+
+The course definition, both card editions and the local illustrations are bound by content digest. Run `./gradlew test --tests '*CourseQualityProfileServiceTest'` from `backend/` to verify the binding and the highest current stage returned by the public curriculum endpoint.
+
+## Earlier editions
+
+The sections below record the editions of 30 November, 12 December and 13 December 2026. They name the units of that cut (U0 to U15 and U6b); the [README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of each unit. The coach-conversation records of single units in `reviews/units/` belong to the edition of 13 December 2026 and are kept for M9; no check reads them.
+
+### Course milestones on the Champion page · 13 December 2026
 
 On 13 December 2026 the standalone course reached **M8**. The central review covers all 21 catalog units, all 114 understanding goals and all 36 assessments. The evidence includes a complete coach-chat walkthrough in each AutoPilot setting. The walkthroughs used prepared learner turns. Human trials have a separate status. [Central award for this edition](../../../../docs/qa-ci/status/learning-unit-quality-status.json) M1 and M2 use the [MIT source and scope map](lecture-map.md). M3 checks the prerequisite paths, M4 the assessment endpoints and M5 the reviewed lessons and assessments. The editions and limits of each claim are recorded below.
 
@@ -46,9 +66,8 @@ The [scoring review](reviews/assessment-omissions.md) revisited all 36 assessmen
 
 The unit validator found 21 units and zero findings. All 245 direct prerequisite edges are transitively minimal. The learner map has 207 arrows, all pointing forward. Each book contains all 150 goal or assessment entries. In the earlier 320-page German U13 edition, the Jordan paper occupies pages 273–274 and the SVD paper page 275. In the earlier 300-page English U13 edition, they occupy pages 256 and 257. The Jordan paper previously needed an extra English page for an empty list of dependants. The German continuation carries real links to assessed goals and a prerequisite. [U13 print and figure review](reviews/understanding/u13-visuals.md) The U14 edition has 321 German and 301 English pages. The eight U14 figure placements carry their localized alternatives, including the two coefficients in the compression diagram. [U14 print and figure review](reviews/understanding/u14-visuals.md) The U15 review checks all twelve localized figures and the complete printed pages of both examinations in each language. [U15 print and figure review](reviews/understanding/u15-visuals.md) The linked MIT material titles display their mathematical expressions in the books and in the web view. Physical pagination depends on the available fonts.
 
-The course definition, both card editions and the local illustrations are bound by content digest. Run `./gradlew test --tests '*CourseQualityProfileServiceTest'` from `backend/` to verify the binding and the highest current stage returned by the public curriculum endpoint.
 
-## Review of the full course · 12 December 2026
+### Review of the full course · 12 December 2026
 
 The audit started at [main, 8e2fa27](https://github.com/enpasos/skillpilot/commit/8e2fa27a9ccadb9b9d9a1e8d319a3c3eb12cfbcd). It covered the 113 original understanding goals, all 21 openings, the prerequisite paths and the 36 assessments. The opening now describes where learners enter and how U11 and U15 supply the calculus facts used later. The alignment follows all 31 content videos plus the four review lectures in the agreed scope. MIT lists multivariable calculus as the prerequisite for its university course. [Syllabus](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/) · [Lecture map](lecture-map.md)
 
@@ -59,10 +78,10 @@ The audit started at [main, 8e2fa27](https://github.com/enpasos/skillpilot/commi
 | What does the graph establish? | The 21 units own all 190 atoms. They include 114 understanding goals, 21 openings, 36 assessments and 19 decks. All 231 prerequisite edges resolve between atoms, the graph is acyclic and each direct edge is transitively minimal. The learner map has 207 arrows across the 21 boards and zero backward arrows, compared with 205 and zero at the baseline. Both goal books contain 150 goal and assessment entries. With chapter openings and page continuations, the validated A4 PDFs have 323 pages in German and 299 in English. The renderer checked the page destinations, links, tagged headings, outline and overflow in both editions. |
 | How was scoring checked? | The authors and independent AI readers examined the normal tasks, solutions, marking steps and counterexamples. The U0 self-test has four skills worth three points each, with 10/12 required. The review tested omissions at the level of whole questions and performance groups. The 13 December review above also tested bypasses within those groups. Concrete boundary cases and remaining evidence limits are recorded in the [scoring review](scoring-review-2026-12-12.md). |
 | What does the software check? | Both languages agree on mathematical expressions, assessment scores and the identity and order of all 112 recall cards. Checks cover card sources in both languages and render the course formulas using the Cockpit Markdown and KaTeX pipeline. The map test lays out every board horizontally and vertically. All 45 targeted backend tests passed, covering course selection and progression, bilingual recall decks, verified exam results, fractional scores, material revisions and stored completion receipts. The two independent readings of the new illustration bind their findings to the exact image bytes. [Image reviews](reviews/u14-compression/) |
-| Can readers follow the sources? | On 12 December all 58 distinct MIT links in the course folder opened successfully. Each of the 21 U14 video passages begins and ends at an official caption boundary. All 14 references to problem sections resolve in the three linked PDFs. [U14 lecture and exercise map](lecture-map.md#u14) |
+| Can readers follow the sources? | On 12 December all 58 distinct MIT links in the course folder opened successfully. Each of the 21 U14 video passages begins and ends at an official caption boundary. All 14 references to problem sections resolve in the three linked PDFs. [U14 lecture and exercise map](lecture-map.md#linear-transformations-their-matrices-and-a-change-of-basis) |
 | Which approvals are open? | The current revision has an AI subject review and local technical checks. Human didactic acceptance of the revision and an observed end-to-end trial with learners remain open. The cluster declaration records ownership and prerequisite paths. It has no R2 recognition contract for the 114 ordinary goals. The validator reports these separately, and these content reviews grant no learner credit. [Course unit contract](../../../../docs/dev/course-units-on-clusters-concept-2026-12-01.md) |
 
-## Original review of the course opening
+### Original review of the course opening
 
 | Question | State on 30 November 2026 |
 |---|---|

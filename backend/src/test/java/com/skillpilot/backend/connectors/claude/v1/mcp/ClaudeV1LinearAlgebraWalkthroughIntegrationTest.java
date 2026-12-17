@@ -140,16 +140,26 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 setOriginMastery(Set.of(missing), 1.0);
             }
         }
-        assertThat(decks).isEqualTo(19);
+        assertThat(decks).isEqualTo(3);
         assertThat(allCards).hasSize(117);
     }
 
+    /**
+     * Five cards were added to five unit decks after learners had passed the six cards of each. Since the cut into
+     * building blocks (17 December 2026) they lie in the decks of the parts, three in Part I and one each in Parts II and
+     * III: a learner who passed every other card of a part deck keeps those results, and the deck waits for the addition.
+     */
     @Test
-    void previousRecallAndPracticeSurviveTheFiveExtendedDecks() throws Exception {
+    void previousRecallAndPracticeSurviveTheExtendedDecks() throws Exception {
         configureLearner(false);
         Set<String> additions = Set.of("18e90fce-646f-5a38-a87e-03d274639534", "2778e155-ba16-5dd9-a66d-5dcd02cd1f78",
                 "569027c7-1c57-57b1-a02a-025c34a3f084", "73eeef96-a044-502b-81d4-fb96d65221f8", "77738142-a362-584e-9fad-c487304ac465");
+        Map<String, Integer> additionsPerDeck = Map.of("49e5c7c3-a2ba-5e7e-ae76-281ec6289c96", 3,
+                "e9674962-7676-5ad5-8b8e-cb2d3d6e3515", 1, "ed84a79b-571a-50e2-980d-76dde86df192", 1);
+        Map<String, Integer> previousPerDeck = Map.of("49e5c7c3-a2ba-5e7e-ae76-281ec6289c96", 46,
+                "e9674962-7676-5ad5-8b8e-cb2d3d6e3515", 30, "ed84a79b-571a-50e2-980d-76dde86df192", 36);
         Set<String> visited = new HashSet<>();
+        Set<String> extendedDecks = new HashSet<>();
         var catalog = new SrsDeckCatalog(mapper);
         var reviewedAt = Instant.parse("2026-12-10T12:00:00Z");
         String learnerId = learner.getSkillpilotId();
@@ -159,10 +169,11 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             var cards = catalog.deck(resources.resolveDeckResource(deck.getId(), data.get("vocabularySource").toString()), null).cards(true);
             List<SrsCard> newCards = cards.stream().filter(card -> additions.contains(card.id())).toList();
             if (newCards.isEmpty()) continue;
-            assertThat(newCards).hasSize(1);
-            visited.add(newCards.getFirst().id());
+            extendedDecks.add(deck.getId());
+            assertThat(newCards).as(deck.getTitle()).hasSize(additionsPerDeck.getOrDefault(deck.getId(), 0));
+            newCards.forEach(card -> visited.add(card.id()));
             var oldCards = cards.stream().filter(card -> !additions.contains(card.id())).toList();
-            assertThat(oldCards).hasSize(6);
+            assertThat(oldCards).as(deck.getTitle()).hasSize(previousPerDeck.getOrDefault(deck.getId(), 0));
             Map<String, Object> prior = new LinkedHashMap<>();
             for (var card : oldCards) {
                 Instant at = reviewedAt.plusSeconds(prior.size());
@@ -174,13 +185,15 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             var before = cardStates.loadNode(learnerId, deck.getId());
             assertThat(before.readable()).containsExactlyInAnyOrderEntriesOf(prior);
             var summaries = cardStates.summaries(learnerId, List.of(deck.getId())).get(deck.getId()).cards();
-            assertThat(SrsCardSelection.deckMastered(oldCards, summaries)).as("previous six cards").isTrue();
+            assertThat(SrsCardSelection.deckMastered(oldCards, summaries)).as("every previous card").isTrue();
             assertThat(learners.resolveSrsMasterySnapshot(learnerId, List.of(deck))).containsEntry(deck.getId(), false);
-            assertThat(summaries).hasSize(6).doesNotContainKey(newCards.getFirst().id());
+            assertThat(summaries).hasSize(oldCards.size());
+            newCards.forEach(card -> assertThat(summaries).doesNotContainKey(card.id()));
             assertThat(cardStates.loadNode(learnerId, deck.getId())).isEqualTo(before);
             assertThat(passes.findForGoal(learnerId, deck.getId())).isEmpty();
         }
         assertThat(visited).isEqualTo(additions);
+        assertThat(extendedDecks).isEqualTo(additionsPerDeck.keySet());
     }
 
     @ParameterizedTest(name = "AutoPilot {0}")
@@ -232,11 +245,13 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             state = context();
         }
         assertThat(learned).containsExactlyInAnyOrderElementsOf(expected);
-        assertThat(examCount).isEqualTo(36);
-        assertThat(openings).isEqualTo(21);
+        assertThat(examCount).isEqualTo(37);
+        // The openings of the course and its three parts; a building block and the refresher U0 open without one.
+        assertThat(openings).isEqualTo(4);
         assertThat(recalled).hasSize(117);
         assertThat(state.path("levelCompletion").path("complete").asBoolean()).as("whole course completion").isTrue();
-        assertThat(state.path("progress").path("masteredGoals").asInt()).isEqualTo(190);
+        // Every ordinary goal and the three part decks.
+        assertThat(state.path("progress").path("masteredGoals").asInt()).isEqualTo(expected.size() + 3).isEqualTo(158);
         if (record) {
             assertThat(backendSources()).as("same backend sources throughout the run").isEqualTo(backendAtStart);
             var files = new TreeMap<String, String>();
@@ -498,27 +513,40 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16.75;
                 }
             }
-            case "linear-algebra-u8-closing-task-least-squares" -> {
+            case "linear-algebra-u8-closing-task-least-squares-trial" -> {
                 if (autoPilot) {
-                    // Gives a projector formula and a candidate first column without computing the components.
-                    missing = Set.of("onp-column");
-                    partialCredits = Map.of("onp-column", 0.5);
+                    // Computes the solution, p and e, but compares only sample vectors instead of arguing for an arbitrary x,
+                    // so neither the minimum value nor where it is reached follows.
+                    missing = Set.of("ls-split", "ls-inequality", "ls-minimum", "ls-equality");
+                    expected = 7;
                 } else {
                     // States the residual conditions without checking either on the fitted data.
                     missing = Set.of("fit-sums");
                     partialCredits = Map.of("fit-sums", 0.25);
+                    expected = 7.75;
                 }
-                expected = 13.75;
             }
-            case "linear-algebra-u8-closing-task-gram-schmidt" -> {
+            case "linear-algebra-u8-closing-task-orthonormal-directions-trial" -> {
+                if (autoPilot) {
+                    // Gives a projector formula and a candidate first column without computing the components.
+                    missing = Set.of("onp-column");
+                    partialCredits = Map.of("onp-column", 0.5);
+                    expected = 6.75;
+                } else {
+                    // Finds x and the weight by elimination instead of with the transpose, and checks lengths on one example.
+                    missing = Set.of("onc-inverse", "onc-length", "onc-weight");
+                    expected = 7.75;
+                }
+            }
+            case "linear-algebra-u8-closing-task-gram-schmidt-trial" -> {
                 missing = Set.of("qr-derive", "qr-least");
                 if (autoPilot) {
                     // Derives the symbolic system but never carries out a triangular step on the data.
                     partialCredits = Map.of("qr-derive", 0.5);
-                    expected = 11.75;
+                    expected = 7.75;
                 } else {
                     // Correct factors and scaling, with no least squares derivation or solve.
-                    expected = 11.25;
+                    expected = 7.25;
                 }
             }
             case "linear-algebra-u9-closing-task-properties" -> {

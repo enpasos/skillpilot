@@ -1,5 +1,7 @@
 # U11 quality card · Differential equations and Markov matrices
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 The two-state swap keeps the normalized vector $(\tfrac12,\tfrac12)$ fixed while an initial vector $(1,0)$ alternates. The lesson teaches both facts before recall. The earlier conditional-convergence card retains its identity and the new counterexample has its own card. [Review of 13 December 2026](course-quality.md#what-changed-in-the-course)
 
 In the revised differential-equations paper a learner who skips the second-order initial-value problem can earn at most 15.5/20. Passing requires 17. The Markov paper asks for the expected counts at both locations after an arbitrary number of nights. Giving the equilibrium and a partial start without the time-dependent distribution caps the score at 9.75/12. Passing requires 10. Either eigenmode propagation or a solved scalar recurrence with conservation can establish the full evolution. [Current scoring review](reviews/understanding/u11-review-b.md) · [Dated omission trials](reviews/assessment-omissions.md)

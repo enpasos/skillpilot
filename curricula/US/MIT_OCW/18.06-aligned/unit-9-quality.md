@@ -1,5 +1,7 @@
 # U9 quality card · Determinants
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 ## Current review · 13 December 2026
 
 The two papers retain their matrices, assessment identities and pass marks of 17/20. The current tasks and rubrics require independent signed determinant calculations and connect the adjugate formula to a proof for arbitrary indices. The earlier trials and point allocations below record the previous edition. [Final learning-path synthesis](reviews/understanding/u9-synthesis.md) · [Current scoring bounds](reviews/understanding/u9-review-b.md)

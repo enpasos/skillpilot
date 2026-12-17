@@ -172,9 +172,9 @@ class CourseQualityProfileServiceTest {
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.highestVerifiedLevel").value("M8"))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[7].status").value("verified"))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.offeringId").value(actual.getLandscapeId()))
-                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.units").value(21))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.units").value(41))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.understandingGoals").value(114))
-                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.assessments").value(36))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.assessments").value(37))
                     .andExpect(jsonPath("$.curricula[0].title").value(actual.getTitle()))
                     .andExpect(jsonPath("$.curricula[0].titleEn").value(actual.getTitleEn())).andReturn();
             observed.add(mapper.readTree(result.getResponse().getContentAsByteArray()).path("curricula").get(0));

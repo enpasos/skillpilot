@@ -1,22 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Golden comparison of step S2 (Product Owner decision of 1 December 2026,
- * docs/dev/course-units-on-clusters-concept-2026-12-01.md): the Linear Algebra course read from its units on their
- * catalog clusters gives the learner map and both goal-book editions it gave in the old form.
+ * The Linear Algebra course read from its units on their catalog clusters (Product Owner decision of 1 December
+ * 2026, docs/dev/course-units-on-clusters-concept-2026-12-01.md): every unit gets its board of the learner map
+ * without a finding and its chapter in both goal-book editions, each named by its cluster's title; and the scoring
+ * of every task protects its independent performances.
  *
- *   cd app && npx tsx scripts/testLinearAlgebraUnitsOnClusters.ts            # compare with the snapshot
- *   cd app && npx tsx scripts/testLinearAlgebraUnitsOnClusters.ts --write    # write the snapshot
- *
- * The snapshot (fixtures/linear-algebra-units-before-s2.json) was written from the course in the old form, before
- * its conversion by convertLinearAlgebraUnitsToClusters.ts. It holds, per unit by its cluster ID, every board of the
- * map (hierarchy, order, openings, arrows, paths) and every chapter and page of the German and the English goal book
- * (order, introductions, practice material). A unit's key and name are the only things that may change: the key
- * names the cluster, the name is the cluster's title with its number, and chapter anchors move from `unit:u0` to
- * `unit:<cluster ID>`. After a deliberate change of the map or the book, `--write` takes the snapshot from the
- * current form.
+ *   cd app && npx tsx scripts/testLinearAlgebraUnitsOnClusters.ts
  */
 import assert from 'node:assert/strict'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { UiGoal } from '../src/goalTypes'
@@ -25,12 +17,10 @@ import { buildLearnerUnitMapProjection, type LearnerUnitMapFixture } from '../sr
 import { deriveLearnerUnitMapPreview, learnerUnitMapSubjectIds } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { buildGoalBookUnitChaptersModel, type GoalBookUnitChaptersModel } from './goalBookModel'
-import { convertCourseUnitsToClusters, type OldFormCourse } from './lib/courseUnitsOnClusters'
 import { reviewCandidateCourseQa } from './testGoalBookUnitChaptersModel'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
-const SNAPSHOT_PATH = 'app/scripts/fixtures/linear-algebra-units-before-s2.json'
 
 type RawGoal = { id: string; shortKey?: string; title: string; titleEn?: string; type?: string; tags?: string[]; contains?: string[]
   examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { id: string; points: number; description: string; descriptionEn: string }[] } };
@@ -45,13 +35,11 @@ const uiGoal = (raw: RawGoal, landscapeId: string): UiGoal => ({
   semanticKind: raw.semanticKind as UiGoal['semanticKind'], extendedData: raw.extendedData, landscapeId,
 })
 
-/** Each unit's cluster ID: the old form's unit IDs through their atom sets, the new form's IDs as they are. */
-const clusterIds = (course: Course): Map<string, string> => course.programUnits
-  ? convertCourseUnitsToClusters(course as unknown as OldFormCourse).clusterOf
-  : new Map(course.goals.filter(goal => goal.learningUnit).map(goal => [goal.id, goal.id]))
+/** The cluster IDs of the course's units. */
+const clusterIds = (course: Course): string[] => course.goals.filter(goal => goal.learningUnit).map(goal => goal.id)
 
-/** The learner map in English, every unit board named `board:<cluster ID>`, without unit names. */
-const mapShape = (course: Course, clusterOf: Map<string, string>) => {
+/** The learner map in English: the name of every unit board, as `board:<cluster ID>`. */
+const mapNames = (course: Course, clusterIds: string[]) => {
   const { goals: rawGoals, ...meta } = withCatalogLearningUnits(course)
   const goals = rawGoals.map(raw => uiGoal(raw, course.landscapeId))
   const goalIndexAll = new Map(goals.map(goal => [goal.id, goal]))
@@ -67,26 +55,30 @@ const mapShape = (course: Course, clusterOf: Map<string, string>) => {
   const fixture: LearnerUnitMapFixture = buildLearnerUnitMapProjection({ ...tree, units: preview.units, after: preview.after,
     memberUnits: preview.memberUnits })
   assert.deepEqual(fixture.findings, [])
-  const renames = [...clusterOf].map(([unitId, clusterId]) => {
+  return Object.fromEntries(clusterIds.map(unitId => {
     const entry = fixture.unitEntryIds[`learning-unit:${course.landscapeId}:${unitId}`]
     assert(entry, `unit ${unitId} has its board`)
-    return [entry, `board:${clusterId}`, fixture.entries[entry].title] as const
-  }).sort((left, right) => right[0].length - left[0].length)
-  const rename = (value: string) => renames.reduce((text, [entry, name]) =>
-    text.replace(new RegExp(`${entry.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}(?![A-Za-z0-9_-])`, 'gu'), name), value)
-  const walk = (value: unknown): unknown => typeof value === 'string' ? rename(value)
-    : Array.isArray(value) ? value.map(walk)
-      : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value)
-        .filter(([, entry]) => typeof entry !== 'function').map(([key, entry]) => [rename(key), walk(entry)])) : value
-  const { unitEntryIds: _keys, ...rest } = fixture
-  void _keys
-  const shape = walk(rest) as { entries: Record<string, { kind?: string; title?: string }> }
-  for (const entry of Object.values(shape.entries)) if (entry.kind === 'unit') delete entry.title
-  return { shape, names: Object.fromEntries(renames.map(([, name, title]) => [name, title])) }
+    const children = fixture.entries[entry].children ?? []
+    const kinds = children.map(child => fixture.entries[child]?.kind)
+    if (kinds.includes('unit')) {
+      // A folder opens with its own orientation goal, first on its board.
+      assert.equal(fixture.unitOpeningIds?.[entry], children[0], `${unitId}: the folder's board starts at its opening`)
+      assert.equal(kinds[0], 'motivation', `${unitId}: the opening is an orientation goal`)
+    } else {
+      // A building block has no opening: its goals in the order of their requires, its closing task last.
+      assert.equal(fixture.unitOpeningIds?.[entry], undefined, `${unitId}: a building block has no opening`)
+      assert.deepEqual(kinds.map(kind => kind === 'assessment'), children.map((_, index) => index === children.length - 1),
+        `${unitId}: the building block's closing task comes last`)
+      for (const relation of fixture.scopeRelations?.[entry] ?? []) {
+        assert(children.indexOf(relation.source) < children.indexOf(relation.target), `${unitId}: ${relation.target} after ${relation.source}`)
+      }
+    }
+    return [`board:${unitId}`, fixture.entries[entry].title]
+  }))
 }
 
-/** A goal-book edition: chapters by `unit:<cluster ID>` and pages, without the chapter labels. */
-const bookShape = async (course: Course, clusterOf: Map<string, string>, language: 'de' | 'en') => {
+/** A goal-book edition: its chapter labels by `unit:<cluster ID>` and its number of pages. */
+const bookNames = async (course: Course, language: 'de' | 'en') => {
   const { qa, assetDigests } = await reviewCandidateCourseQa(course as never, 'curricula/US/MIT_OCW/18.06-aligned')
   const model: GoalBookUnitChaptersModel = buildGoalBookUnitChaptersModel({
     landscape: course,
@@ -102,28 +94,7 @@ const bookShape = async (course: Course, clusterOf: Map<string, string>, languag
       atlasBaseUrl: 'https://skillpilot.com/lernzielbuch', evidenceReviewPaths: [],
     },
   } as never)
-  const chapterOf = new Map([...clusterOf].map(([unitId, clusterId]) => [`unit:${unitId}`, `unit:${clusterId}`]))
-  const chapter = (id: string | null) => id === null ? null : chapterOf.get(id) ?? id
-  return {
-    shape: {
-      chapters: model.chapters.map(entry => ({ chapterId: chapter(entry.chapterId), parentChapterId: chapter(entry.parentChapterId),
-        order: entry.order, treeOrder: entry.treeOrder, goalIds: entry.goalIds, pageNumbers: entry.pageNumbers,
-        promise: entry.introduction.promise, opening: entry.introduction.opening?.goalId ?? null,
-        practiceMaterial: entry.introduction.practiceMaterial.map(({ url, title }) => [url, title]) })),
-      pages: model.pages.map(page => ({ pageNumber: page.pageNumber, goalId: page.goalId, title: page.title, anchor: page.anchor,
-        chapterIds: page.chapterIds.map(id => chapter(id)) })),
-      excluded: model.excludedTargetGoals,
-    },
-    names: Object.fromEntries(model.chapters.map(entry => [chapter(entry.chapterId), entry.label])),
-  }
-}
-
-const shapeOf = async (course: Course) => {
-  const clusterOf = clusterIds(course)
-  assert.equal(clusterOf.size, 21, 'the course has 21 units')
-  const map = mapShape(course, clusterOf)
-  const de = await bookShape(course, clusterOf, 'de'), en = await bookShape(course, clusterOf, 'en')
-  return { shape: { map: map.shape, books: { de: de.shape, en: en.shape } }, names: { map: map.names, de: de.names, en: en.names } }
+  return { names: Object.fromEntries(model.chapters.map(entry => [entry.chapterId, entry.label])), pages: model.pages.length }
 }
 
 const course = JSON.parse(readFileSync(resolve(root, COURSE_PATH), 'utf8')) as Course
@@ -175,13 +146,15 @@ const omissionTrials: Array<{
   { assessment: 'u7-closing-task-projections', omitted: ['plane-error'], partialCredit: 0.25 },
   { assessment: 'u7-closing-task-projections', omitted: ['line-error', 'plane-error'], partialCredit: 3.5 },
   { assessment: 'u7-closing-task-projections', omitted: ['pmat-derive'], partialCredit: 0.75 },
-  { assessment: 'u8-closing-task-least-squares', omitted: ['ls-split', 'ls-inequality', 'ls-minimum', 'ls-equality'] },
-  { assessment: 'u8-closing-task-least-squares', omitted: ['fit-sums'], partialCredit: 0.25 },
-  { assessment: 'u8-closing-task-least-squares', omitted: ['onp-column'], partialCredit: 0.5 },
-  { assessment: 'u8-closing-task-gram-schmidt', omitted: ['onc-backward', 'onc-inverse', 'onc-weight'] },
-  { assessment: 'u8-closing-task-gram-schmidt', omitted: ['gs-second', 'gs-third', 'gs-unit'] },
-  { assessment: 'u8-closing-task-gram-schmidt', omitted: ['qr-r', 'qr-scale'], partialCredit: 0.25 },
-  { assessment: 'u8-closing-task-gram-schmidt', omitted: ['qr-derive', 'qr-least'], partialCredit: 0.5 },
+  // The two former closing tasks of least squares and Gram-Schmidt are three tasks with the same steps since the cut
+  // into building blocks (17 December 2026); each trial follows its steps.
+  { assessment: 'u8-closing-task-least-squares-trial', omitted: ['ls-split', 'ls-inequality', 'ls-minimum', 'ls-equality'] },
+  { assessment: 'u8-closing-task-least-squares-trial', omitted: ['fit-sums'], partialCredit: 0.25 },
+  { assessment: 'u8-closing-task-orthonormal-directions-trial', omitted: ['onp-column'], partialCredit: 0.5 },
+  { assessment: 'u8-closing-task-orthonormal-directions-trial', omitted: ['onc-backward', 'onc-inverse', 'onc-weight'] },
+  { assessment: 'u8-closing-task-gram-schmidt-trial', omitted: ['gs-second', 'gs-third', 'gs-unit'] },
+  { assessment: 'u8-closing-task-gram-schmidt-trial', omitted: ['qr-r', 'qr-scale'], partialCredit: 0.25 },
+  { assessment: 'u8-closing-task-gram-schmidt-trial', omitted: ['qr-derive', 'qr-least'], partialCredit: 0.5 },
   { assessment: 'u9-closing-task-properties', omitted: ['prop-sum'], partialCredit: 0.25 },
   { assessment: 'u9-closing-task-properties', omitted: ['elim-value'], partialCredit: 0.25 },
   { assessment: 'u9-closing-task-properties', omitted: ['prod-product', 'prod-inverse'], partialCredit: 0.5 },
@@ -321,6 +294,18 @@ for (const trial of omissionTrials) {
     [trial.assessment, ...trial.omitted].join(' '))
 }
 
+/** Whether one goal requires another directly or transitively. */
+const reaches = (from: string, to: string) => {
+  const byId = new Map(course.goals.map(entry => [entry.id, entry]))
+  const seen = new Set<string>(), pending = [...goal(from).requires ?? []]
+  while (pending.length) {
+    const next = pending.pop()!
+    if (seen.has(next)) continue
+    seen.add(next)
+    pending.push(...byId.get(next)?.requires ?? [])
+  }
+  return seen.has(goal(to).id)
+}
 const compression = goal('u14-signal-compression')
 const fourierSeries = goal('u15-fourier-series').id
 assert.deepEqual(new Set(goal('u11-solve-system').requires),
@@ -329,16 +314,18 @@ assert.deepEqual(new Set(goal('u11-solve-system').requires),
 assert.deepEqual(new Set(goal('u11-markov-steady-state').requires),
   new Set([goal('u11-markov-matrices').id, goal('u10-difference-equations').id]),
   'Markov trajectories retain the discrete initial-value method')
-assert.ok(goal('part-3-long-run').requires?.includes(goal('u10-powers').id),
-  'the integrated long-run comparison uses discrete matrix powers')
+assert.deepEqual(new Set(goal('part-3-long-run').requires), new Set([goal('u11-solve-system').id, goal('u15-fourier-matrix').id,
+  goal('u13-similar-matrices').id, goal('u10-difference-equations').id]),
+  "complex eigenvalues need Euler's formula, which the goal on the Fourier matrix states")
+assert.ok(reaches('part-3-long-run', 'u10-powers'), 'the integrated long-run comparison uses discrete matrix powers')
 assert.deepEqual(goal('u12-symmetric-eigenvalues').requires, [goal('u10-trace-determinant').id],
   'the symmetric eigenspace argument starts from characteristic roots, trace and shifted kernels')
 assert.deepEqual(goal('u12-positive-definite').requires, [goal('u12-pivot-signs').id],
   'the energy test uses pivot signs and proves the reciprocal action locally')
-assert.deepEqual(goal('u13-singular-values').requires, [goal('u12-spectral-theorem').id],
+assert.deepEqual(new Set(goal('u13-singular-values').requires), new Set([goal('u12-spectral-theorem').id, goal('u12-positive-definite').id]),
   'an orthonormal eigenbasis of the Gram matrix supplies the singular directions')
-assert.deepEqual(new Set(goal('part-3-eigenvalues-singular-values').requires),
-  new Set([goal('u13-svd-four-subspaces').id, goal('u10-shift').id]),
+assert.deepEqual(goal('part-3-eigenvalues-singular-values').requires, [goal('u13-svd-four-subspaces').id])
+assert.ok(reaches('part-3-eigenvalues-singular-values', 'u10-shift'),
   'the integrated spectral comparison shifts eigenvalues when adding a scalar multiple of the identity')
 assert.deepEqual(goal('u15-fourier-matrix').requires, [goal('u15-complex-vectors').id],
   'the discrete Fourier matrix can be learned before continuous Fourier projection')
@@ -355,34 +342,30 @@ assert.deepEqual(course.goals.filter(entry => entry.examData?.coveredGoalIds.inc
 assert.ok(!course.goals.some(entry => entry.id === 'dc67c3b4-cfb4-5534-b813-88d34efac40e'),
   'the former assessment identity is retired from the current course')
 
-const current = await shapeOf(course)
-if (process.argv.includes('--write')) {
-  writeFileSync(resolve(root, SNAPSHOT_PATH), `${JSON.stringify(current.shape)}\n`)
-  console.log(`Wrote ${SNAPSHOT_PATH} from the course in the ${course.programUnits ? 'old' : 'new'} form.`)
-} else {
-  assert.equal(course.programUnits, undefined, 'the course declares its units on its clusters (step S2)')
-  assert.equal((course as { goalPlacements?: unknown }).goalPlacements, undefined)
-  const before = JSON.parse(readFileSync(resolve(root, SNAPSHOT_PATH), 'utf8')) as typeof current.shape
-  // Compared as the snapshot stores them: as JSON.
-  const now = JSON.parse(JSON.stringify(current.shape)) as typeof current.shape
-  assert.deepEqual(now.map, before.map, 'reviewed 21 map boards: hierarchy, order, openings, arrows and paths')
-  assert.deepEqual(now.books.de, before.books.de, 'reviewed German goal book: chapters, pages, order and material')
-  assert.deepEqual(now.books.en, before.books.en, 'reviewed English goal book: chapters, pages, order and material')
-  // The names: every unit is named by its cluster's title with its number, in the map and in both books.
-  const titles = new Map(course.goals.map(goal => [goal.id, goal]))
-  for (const [name, title] of Object.entries(current.names.map)) {
-    const cluster = titles.get(name.slice('board:'.length))!
-    assert.equal(title, cluster.titleEn ?? cluster.title, `${name}: the English map names the unit by its cluster`)
-  }
-  for (const [language, names] of [['de', current.names.de], ['en', current.names.en]] as const) {
-    for (const [chapter, label] of Object.entries(names)) {
-      const cluster = titles.get(String(chapter).slice('unit:'.length))!
-      assert.equal(label, language === 'en' ? cluster.titleEn ?? cluster.title : cluster.title, `${chapter}: the ${language} chapter is named by its cluster`)
-    }
-  }
-  const u15 = titles.get('864ba1c6-4412-5295-a85c-6e57f4e05006')!
-  assert.match(u15.title, /^U15 · .*und die schnelle Fourier-Transformation$/u)
-  assert.match(u15.titleEn!, /^U15 · .*and the fast Fourier transform$/u)
-  console.log(`Linear Algebra units on their clusters: ${Object.keys(current.names.map).length} map boards and both goal-book `
-    + `editions (${current.shape.books.de.pages.length} pages each) match the reviewed snapshot.`)
+assert.equal(course.programUnits, undefined, 'the course declares its units on its clusters (step S2)')
+assert.equal((course as { goalPlacements?: unknown }).goalPlacements, undefined)
+const units = clusterIds(course)
+assert.equal(units.length, 41, 'the course has 41 units: the course, its three parts and 37 building blocks')
+const names = { map: mapNames(course, units), de: await bookNames(course, 'de'), en: await bookNames(course, 'en') }
+assert.equal(names.de.pages, names.en.pages, 'both goal-book editions have the same pages')
+// The names: every unit is named by its cluster's title, in the map and in both books, and has its chapter.
+const titles = new Map(course.goals.map(goal => [goal.id, goal]))
+assert.deepEqual(Object.keys(names.map).sort(), units.map(id => `board:${id}`).sort(), 'every unit has its map board')
+for (const [name, title] of Object.entries(names.map)) {
+  const cluster = titles.get(name.slice('board:'.length))!
+  assert.equal(title, cluster.titleEn ?? cluster.title, `${name}: the English map names the unit by its cluster`)
 }
+for (const [language, book] of [['de', names.de], ['en', names.en]] as const) {
+  assert.deepEqual(Object.keys(book.names).sort(), units.map(id => `unit:${id}`).sort(), `every unit has its ${language} chapter`)
+  for (const [chapter, label] of Object.entries(book.names)) {
+    const cluster = titles.get(String(chapter).slice('unit:'.length))!
+    assert.equal(label, language === 'en' ? cluster.titleEn ?? cluster.title : cluster.title, `${chapter}: the ${language} chapter is named by its cluster`)
+  }
+}
+// The units are named by their content, without the former numbers U0 to U15.
+for (const id of units) {
+  const cluster = titles.get(id)!
+  assert.doesNotMatch(`${cluster.title} ${cluster.titleEn}`, /\bU(?:\d+b?)\b/u, `${id}: the unit's name carries no former unit number`)
+}
+console.log(`Linear Algebra units on their clusters: ${units.length} map boards and both goal-book editions `
+  + `(${names.de.pages} pages each) name every unit by its cluster.`)

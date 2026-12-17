@@ -13,7 +13,7 @@ export interface CourseQualityProfile {
   bindingStatus: 'current' | 'stale' | 'unavailable'
   highestVerifiedLevel: CourseQualityMaturityLevel | null
   centralAward?: {
-    rulesVersion: 'learning-unit-quality-v1'
+    rulesVersion: 'learning-unit-quality-v2'
     offeringId: string
     contentSha256: string
     projectionSha256: string
@@ -82,7 +82,7 @@ export const getCourseQualityProfile = (
   const awarded = profile.highestVerifiedLevel === 'M8'
   if (awarded) {
     if (profile.scope !== 'full' || profile.bindingStatus !== 'current' || !central
-      || central.rulesVersion !== 'learning-unit-quality-v1' || !candidate?.curriculumId
+      || central.rulesVersion !== 'learning-unit-quality-v2' || !candidate?.curriculumId
       || central.offeringId !== candidate.curriculumId
       || ![central.contentSha256, central.projectionSha256, central.evidenceSha256]
         .every(value => typeof value === 'string' && /^sha256:[0-9a-f]{64}$/.test(value))

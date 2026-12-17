@@ -12,10 +12,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/** One content-bound result of the separately published native unit review. */
+/** One content-bound result of the separately published course rule M8 "The map stands". */
 record LearningUnitQualityAward(String offeringId, String contentSha256, String projectionSha256, String baselineSha256,
         String evidenceSha256, List<String> unitIds, List<String> understandingGoalIds, List<String> assessmentIds) {
-    static final String RULES = "learning-unit-quality-v1";
+    static final String RULES = "learning-unit-quality-v2";
     static final String EVIDENCE_URL = "https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json";
 
     CourseQualityProfile.CentralAward publicEvidence() {

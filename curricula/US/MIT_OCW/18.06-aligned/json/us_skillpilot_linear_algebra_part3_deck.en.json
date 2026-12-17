@@ -1,9 +1,354 @@
 {
   "schemaVersion": 2,
   "deckId": "us_skillpilot_linear_algebra_part3",
-  "title": "Recall the links between the units of Part III",
+  "title": "Flashcards · Part III",
   "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
   "cards": [
+    {
+      "id": "dcac3d83-b0b9-5006-85c1-60e83107d819",
+      "front": "What is the rate of change of $Ce^{\\lambda t}$, and what does the sign of $\\lambda$ say about $e^{\\lambda t}$ as $t$ grows?",
+      "back": "$\\lambda Ce^{\\lambda t}$, so $y = Ce^{\\lambda t}$ solves $\\frac{dy}{dt} = \\lambda y$ with $y(0) = C$. For $\\lambda > 0$ the exponential grows without bound, for $\\lambda < 0$ it decays toward $0$, and for $\\lambda = 0$ it stays $1$.",
+      "originGoalIds": [
+        "afffbbf4-e144-5585-a4d7-1ad9d4d094be"
+      ],
+      "tags": [
+        "goal:afffbbf4-e144-5585-a4d7-1ad9d4d094be"
+      ]
+    },
+    {
+      "id": "ea8b0d14-58a0-5687-b44a-3609786e6445",
+      "front": "How do you solve $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ from $\\mathbf{u}(0)$ when $A$ has $n$ independent eigenvectors?",
+      "back": "Each eigenvector $\\mathbf{x}$ with its eigenvalue $\\lambda$ gives the solution $e^{\\lambda t}\\mathbf{x}$. Write $\\mathbf{u}(0) = c_1\\mathbf{x}_1 + \\dots + c_n\\mathbf{x}_n = S\\mathbf{c}$; then $\\mathbf{u}(t) = c_1e^{\\lambda_1t}\\mathbf{x}_1 + \\dots + c_ne^{\\lambda_nt}\\mathbf{x}_n$.",
+      "originGoalIds": [
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ],
+      "tags": [
+        "goal:c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ]
+    },
+    {
+      "id": "44d579b2-b29f-5630-bf71-388882849e0d",
+      "front": "For real eigenvalues and $n$ independent eigenvectors, when do the solutions of $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ decay, settle or blow up?",
+      "back": "Each initial component along an eigenvector with $\\lambda<0$ decays. The components with $\\lambda=0$ persist and their sum is the limit whenever the initial state has no component with $\\lambda>0$. Any such positive mode with nonzero weight gives unbounded growth. Every initial state decays to $\\mathbf{0}$ exactly when all eigenvalues are negative.",
+      "originGoalIds": [
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ],
+      "tags": [
+        "goal:c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ]
+    },
+    {
+      "id": "e95d2a9d-396e-5f42-9c8a-5c754d268659",
+      "front": "What is $e^{At}$ for $A = S\\Lambda S^{-1}$, and what does it do?",
+      "back": "$e^{At} = Se^{\\Lambda t}S^{-1}$, with $e^{\\lambda_1t}, \\dots, e^{\\lambda_nt}$ on the diagonal of $e^{\\Lambda t}$. It takes every start to the solution, $\\mathbf{u}(t) = e^{At}\\mathbf{u}(0)$; it is $I$ at $t = 0$, and its inverse is $e^{-At}$.",
+      "originGoalIds": [
+        "4e903d7a-e396-59e6-9de0-4f45f1349fdd"
+      ],
+      "tags": [
+        "goal:4e903d7a-e396-59e6-9de0-4f45f1349fdd"
+      ]
+    },
+    {
+      "id": "f91b296b-b712-5e1d-a53f-d2f0198be11f",
+      "front": "Which $2 \\times 2$ system replaces $y'' + by' + ky = 0$, and what are the solutions of the original equation when $\\lambda^2 + b\\lambda + k = 0$ has two different real roots?",
+      "back": "With $\\mathbf{u} = (y', y)$: $\\frac{d\\mathbf{u}}{dt} = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix}\\mathbf{u}$. Its eigenvalues are the roots $\\lambda_1$ and $\\lambda_2$, and the solution of the original equation is the second component of the state vector: $y = c_1e^{\\lambda_1t} + c_2e^{\\lambda_2t}$.",
+      "originGoalIds": [
+        "350ff224-daf5-5e61-89ca-733917cf3659"
+      ],
+      "tags": [
+        "goal:350ff224-daf5-5e61-89ca-733917cf3659"
+      ]
+    },
+    {
+      "id": "a2b79042-a7e3-58d8-b1c6-22ecc985a35b",
+      "front": "Why does a Markov matrix $A$ have eigenvalue $1$? Give sufficient conditions for $\\mathbf{u}_{k+1}=A\\mathbf{u}_k$ to converge, and explain how the steady state depends on the total population.",
+      "back": "Its columns sum to $1$, so the rows of $A-I$ sum to zero and $A-I$ is singular. If $1$ is a simple eigenvalue, all others have magnitude below $1$ and $A$ has an eigenbasis, every initial distribution converges to the stationary probability distribution $p$ with $Ap=p$. Strict positivity of all entries is also sufficient. For a total count $N$, expected counts converge to $Np$.",
+      "originGoalIds": [
+        "570b3dce-c660-5ec6-8304-1440db235f70",
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ],
+      "tags": [
+        "goal:570b3dce-c660-5ec6-8304-1440db235f70",
+        "goal:f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ]
+    },
+    {
+      "id": "77738142-a362-584e-9fad-c487304ac465",
+      "front": "What makes a probability distribution $\\mathbf{p}$ stationary? What happens to $(1/2,1/2)$ and to $(1,0)$ when a Markov matrix swaps two states?",
+      "back": "A stationary distribution has nonnegative entries with sum $1$ and satisfies $A\\mathbf{p}=\\mathbf{p}$. The swap keeps $(1/2,1/2)$ fixed while $(1,0)$ switches at every step. A stationary distribution can therefore exist even when the chain does not converge from the chosen starting state.",
+      "originGoalIds": [
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ],
+      "tags": [
+        "goal:f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ]
+    },
+    {
+      "id": "a1ea2eaf-ab64-58a4-8e67-9e0d035d98ee",
+      "front": "What do the eigenvalues and eigenvectors of a real symmetric matrix look like, and why are eigenvectors for different eigenvalues perpendicular?",
+      "back": "The eigenvalues are real, and the eigenvectors can be chosen perpendicular. If $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ and $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ with $\\lambda_1 \\neq \\lambda_2$, then $\\lambda_1\\mathbf{x}^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm T}\\mathbf{y}$, so $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$.",
+      "originGoalIds": [
+        "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
+      ],
+      "tags": [
+        "goal:afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
+      ]
+    },
+    {
+      "id": "3d77b3c3-687e-5234-85e6-b5f2537f6a54",
+      "front": "How do you factor a real symmetric matrix using an orthonormal eigenbasis?",
+      "back": "$A = Q\\Lambda Q^{\\mathrm T} = \\lambda_1\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\dots + \\lambda_n\\mathbf{q}_n\\mathbf{q}_n^{\\mathrm T}$, with orthonormal eigenvectors in $Q$, so $Q^{-1} = Q^{\\mathrm T}$; each $\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ projects onto the line through $\\mathbf{q}_i$.",
+      "originGoalIds": [
+        "68878913-a88e-5ff2-84ff-290d47629067"
+      ],
+      "tags": [
+        "goal:68878913-a88e-5ff2-84ff-290d47629067"
+      ]
+    },
+    {
+      "id": "2c12015c-7d0a-5fb5-92ca-6394ef8b4b5d",
+      "front": "What do the pivots of a symmetric matrix tell about its eigenvalues?",
+      "back": "When elimination needs no row exchanges and gives $n$ nonzero pivots, the numbers of positive and of negative pivots equal the numbers of positive and of negative eigenvalues. The positive pivots of $A - cI$, from its own elimination, which must also need no row exchanges and give a full set of nonzero pivots, count the eigenvalues above $c$.",
+      "originGoalIds": [
+        "4603a52f-da4a-5b04-8282-0131cc1ee23c"
+      ],
+      "tags": [
+        "goal:4603a52f-da4a-5b04-8282-0131cc1ee23c"
+      ]
+    },
+    {
+      "id": "dcb4ddbc-45ce-5a75-b9e7-c64faf76c977",
+      "front": "Which tests decide that a symmetric matrix is positive definite, and how does completing the square show the pivots?",
+      "back": "All eigenvalues positive, $n$ positive pivots without row exchanges, all upper left determinants positive, or $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ for every nonzero $\\mathbf{x}$. For $2 \\times 2$ with $a\\ne0$: $ax^2 + 2bxy + cy^2 = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ac - b^2}{a}y^2$, with the pivots outside the squares.",
+      "originGoalIds": [
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ],
+      "tags": [
+        "goal:567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ]
+    },
+    {
+      "id": "3b01f391-a697-5b9a-a87b-2d10309df546",
+      "front": "What are the axes of the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ for a positive definite $2 \\times 2$ matrix $A$?",
+      "back": "They lie along the unit eigenvectors $\\mathbf{q}_1$ and $\\mathbf{q}_2$, with the half-lengths $\\frac{1}{\\sqrt{\\lambda_1}}$ and $\\frac{1}{\\sqrt{\\lambda_2}}$, because $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2$ for $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$.",
+      "originGoalIds": [
+        "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+      ],
+      "tags": [
+        "goal:3a806116-f7ac-5dee-943b-7588ba9d3b59"
+      ]
+    },
+    {
+      "id": "65d8bb41-b1a2-5d7e-a576-207b72a0e792",
+      "front": "When is $A^{\\mathrm T}A$ positive definite, and why?",
+      "back": "When the columns of $A$ are independent: $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\lVert A\\mathbf{x}\\rVert^2$ is positive unless $A\\mathbf{x} = \\mathbf{0}$, which then needs $\\mathbf{x} = \\mathbf{0}$. With dependent columns $A^{\\mathrm T}A$ is only semidefinite.",
+      "originGoalIds": [
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ],
+      "tags": [
+        "goal:567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ]
+    },
+    {
+      "id": "37c2abaa-5a91-539f-9542-11963a64828b",
+      "front": "When are two square matrices $A$ and $B$ similar, and what do they share?",
+      "back": "When $B = M^{-1}AM$ for an invertible $M$. They have the same characteristic polynomial, so the same eigenvalues with the same multiplicities, the same trace and the same determinant, and each eigenvalue has the same number of independent eigenvectors; an eigenvector $\\mathbf{x}$ of $A$ gives the eigenvector $M^{-1}\\mathbf{x}$ of $B$.",
+      "originGoalIds": [
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ],
+      "tags": [
+        "goal:f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ]
+    },
+    {
+      "id": "7e11e05a-e35d-53b9-9208-3f30767b801f",
+      "front": "How do you connect two $n \\times n$ matrices with the same $n$ different eigenvalues?",
+      "back": "Diagonalize both with the eigenvalues in the same order: $S_A^{-1}AS_A = \\Lambda = S_B^{-1}BS_B$. Then $M = S_AS_B^{-1}$ gives $B = M^{-1}AM$; check it with $AM = MB$ and $\\det M \\neq 0$.",
+      "originGoalIds": [
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ],
+      "tags": [
+        "goal:f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ]
+    },
+    {
+      "id": "7eed5b78-5912-594d-8dff-d65a75e7f55c",
+      "front": "What is a Jordan block, and what does the number of blocks for an eigenvalue $\\lambda$ tell?",
+      "back": "A Jordan block has $\\lambda$ on its diagonal, $1$ in each place just above it and $0$ elsewhere, and only one independent eigenvector. The number of blocks for $\\lambda$ is the number of independent eigenvectors, $n$ minus the rank of $A - \\lambda I$, and their sizes add up to the multiplicity of $\\lambda$.",
+      "originGoalIds": [
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ],
+      "tags": [
+        "goal:9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ]
+    },
+    {
+      "id": "c2ba42f3-864d-51ac-b4b7-be2977d87dee",
+      "front": "Which $2 \\times 2$ matrices with the double eigenvalue $\\lambda$ are similar to each other, and how is $M$ built for one of them?",
+      "back": "$\\lambda I$ is similar only to itself. Every other one has one independent eigenvector and is similar to $J_2(\\lambda)$, with $\\lambda$ twice on the diagonal and $1$ above it: with $N = A - \\lambda I$, a vector $\\mathbf{x}_2$ with $N\\mathbf{x}_2 \\neq \\mathbf{0}$ and $\\mathbf{x}_1 = N\\mathbf{x}_2$, the matrix $M = \\begin{bmatrix} \\mathbf{x}_1 & \\mathbf{x}_2 \\end{bmatrix}$ gives $AM = MJ_2(\\lambda)$.",
+      "originGoalIds": [
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ],
+      "tags": [
+        "goal:9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ]
+    },
+    {
+      "id": "aa947177-c6a8-51d0-b586-cbaf4c234d93",
+      "front": "How do you find the singular values and singular vectors of $A$, and why take $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$?",
+      "back": "Take orthonormal eigenvectors $\\mathbf{v}_i$ of $A^{\\mathrm T}A$ with the eigenvalues $\\sigma_i^2$, and the positive roots $\\sigma_i$. The vectors $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$ for $\\sigma_i > 0$ are orthonormal, because $\\mathbf{u}_i^{\\mathrm T}\\mathbf{u}_j = \\sigma_j\\mathbf{v}_i^{\\mathrm T}\\mathbf{v}_j/\\sigma_i$, and they keep $A\\mathbf{v}_i = \\sigma_i\\mathbf{u}_i$, which an eigenvector of $AA^{\\mathrm T}$ found on its own can miss by a sign, and, for a repeated singular value, by pointing in another direction of the shared eigenspace.",
+      "originGoalIds": [
+        "dc750adf-de41-529b-8eb0-cd96d85253dc"
+      ],
+      "tags": [
+        "goal:dc750adf-de41-529b-8eb0-cd96d85253dc"
+      ]
+    },
+    {
+      "id": "5a294601-aba5-5cf9-bbb7-e73f1f3bcd06",
+      "front": "Which bases does the full singular value decomposition of an $m \\times n$ matrix of rank $r$ give, and how does $A$ split into pieces?",
+      "back": "Orthonormal bases: $\\mathbf{v}_1, \\dots, \\mathbf{v}_r$ of the row space, $\\mathbf{v}_{r+1}, \\dots, \\mathbf{v}_n$ of the nullspace, $\\mathbf{u}_1, \\dots, \\mathbf{u}_r$ of the column space and $\\mathbf{u}_{r+1}, \\dots, \\mathbf{u}_m$ of the left nullspace. Then $A = U\\Sigma V^{\\mathrm T} = \\sigma_1\\mathbf{u}_1\\mathbf{v}_1^{\\mathrm T} + \\dots + \\sigma_r\\mathbf{u}_r\\mathbf{v}_r^{\\mathrm T}$, with $\\Sigma$ of size $m \\times n$.",
+      "originGoalIds": [
+        "099771da-10b1-57e1-9948-019c9341be2f"
+      ],
+      "tags": [
+        "goal:099771da-10b1-57e1-9948-019c9341be2f"
+      ]
+    },
+    {
+      "id": "8366afb8-e2ed-5abe-b8b8-cc4b44d76839",
+      "front": "When is a transformation $T$ linear, and how does a basis decide it?",
+      "back": "When $T(c\\mathbf{v} + d\\mathbf{w}) = cT(\\mathbf{v}) + dT(\\mathbf{w})$ for all vectors and numbers; then $T(\\mathbf{0}) = \\mathbf{0}$. If $\\mathbf{v} = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ in a basis, $T(\\mathbf{v}) = c_1T(\\mathbf{v}_1) + \\dots + c_nT(\\mathbf{v}_n)$; for a basis of $\\mathbf{R}^n$ in the columns of $W$, the coordinates solve $W\\mathbf{c} = \\mathbf{v}$.",
+      "originGoalIds": [
+        "9d5cda6e-e53f-59ae-887e-256de2f51f11"
+      ],
+      "tags": [
+        "goal:9d5cda6e-e53f-59ae-887e-256de2f51f11"
+      ]
+    },
+    {
+      "id": "2352ec1f-4356-5c20-a009-4bf4a17a98da",
+      "front": "How do you build the matrix of a linear transformation in an input basis and an output basis?",
+      "back": "Column $j$ holds the coordinates of $T(\\mathbf{v}_j)$ in the output basis. Then the matrix times the input coordinates gives the output coordinates; one transformation after another has the product of their matrices when the output basis of the first is the input basis of the second.",
+      "originGoalIds": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ],
+      "tags": [
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ]
+    },
+    {
+      "id": "96e3a3ae-5383-58d4-877f-e6a2ed2617d6",
+      "front": "What is the matrix of $T(\\mathbf{x}) = A\\mathbf{x}$ in the basis of the columns of an invertible $W$, and which basis makes it diagonal?",
+      "back": "$B = W^{-1}AW$, similar to $A$, with the same eigenvalues, trace and determinant; backward $A = WBW^{-1}$. A basis of $n$ independent eigenvectors of $A$ gives the diagonal matrix $\\Lambda$.",
+      "originGoalIds": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ],
+      "tags": [
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ]
+    },
+    {
+      "id": "c18b8cc9-947e-5a22-a07a-1e059e4804fd",
+      "front": "How do you compress a signal $\\mathbf{x}$ in a basis, and which coefficients do you keep?",
+      "back": "Take $\\mathbf{c} = W^{-1}\\mathbf{x}$, keep a few coefficients and rebuild $\\hat{\\mathbf{x}}$ from the kept pieces $c_i\\mathbf{w}_i$. In an orthogonal basis $c_i = \\mathbf{w}_i^{\\mathrm T}\\mathbf{x}/\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$, the squared error is the sum of the values $c_i^2\\,\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$ of the dropped pieces, so keep the largest pieces; in a basis that is not orthogonal, cross terms between the dropped pieces can enter, and $\\hat{\\mathbf{x}}$ need not be the closest vector in the span of the kept vectors.",
+      "originGoalIds": [
+        "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
+      ],
+      "tags": [
+        "goal:f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
+      ]
+    },
+    {
+      "id": "c374a5a0-2504-5475-9dd4-6b509e9987f8",
+      "front": "Which one-sided inverses does a matrix of full rank have, and what are the products in the other order?",
+      "back": "Independent columns: $L = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ with $LA = I$, and $AL$ is the projection onto $C(A)$. Independent rows: $R = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}$ with $AR = I$, and $RA$ is the projection onto the row space.",
+      "originGoalIds": [
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ],
+      "tags": [
+        "goal:ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ]
+    },
+    {
+      "id": "c7d16e9c-61d5-51ea-bc42-9f90f02eea10",
+      "front": "What is the pseudoinverse $A^+$, and what does $A^+\\mathbf{b}$ give?",
+      "back": "$A^+ = V\\Sigma^+U^{\\mathrm T}$, with $\\frac{1}{\\sigma_i}$ for the nonzero singular values in $\\Sigma^+$; it takes each vector of $C(A)$ back to the one vector of $C(A^{\\mathrm T})$ that $A$ sends to it, and sends $N(A^{\\mathrm T})$ to $\\mathbf{0}$. $A^+\\mathbf{b}$ is the shortest least squares solution.",
+      "originGoalIds": [
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ],
+      "tags": [
+        "goal:ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ]
+    },
+    {
+      "id": "a82f7b55-6901-5991-9092-4c7dcd3d6a81",
+      "front": "How do you divide by a complex number $w \\neq 0$, and what is $\\lvert z\\rvert$?",
+      "back": "Multiply above and below by $\\bar w$: $\\frac{z}{w} = \\frac{z\\bar w}{\\lvert w\\rvert^2}$, with a real denominator. For $z = a + bi$, $z\\bar z = a^2 + b^2 = \\lvert z\\rvert^2$, the squared distance of the point $(a, b)$ from $0$, and the absolute value is the nonnegative square root of this squared distance; and $\\lvert zw\\rvert = \\lvert z\\rvert\\lvert w\\rvert$.",
+      "originGoalIds": [
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ],
+      "tags": [
+        "goal:136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ]
+    },
+    {
+      "id": "64c7401a-e06e-5681-ae19-9d848162da24",
+      "front": "What are the solutions of $z^n = 1$ for a positive integer exponent, and what is $w = e^{2\\pi i/n}$?",
+      "back": "There are $n$ of them, all with $\\lvert z\\rvert = 1$: the powers $1, w, \\dots, w^{n-1}$ of $w$, equally spaced on the unit circle from $1$, with $w^n = 1$ and $\\bar w = w^{n-1}$. For $n = 4$, $w = i$; for $n = 8$, $w = \\frac{1 + i}{\\sqrt{2}}$; for $n = 3$, $w = \\frac{-1 + i\\sqrt{3}}{2}$, checked by multiplication.",
+      "originGoalIds": [
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ],
+      "tags": [
+        "goal:136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ]
+    },
+    {
+      "id": "0e0c2d1f-3b01-5df1-9090-11768437fee8",
+      "front": "How do you measure complex vectors, and when is a complex matrix unitary?",
+      "back": "With the conjugate transpose: $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} = \\lvert z_1\\rvert^2 + \\dots + \\lvert z_n\\rvert^2$ and the inner product $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, zero for orthogonal vectors. A square $U$ is unitary when $U^{\\mathrm H}U = I$; then $U^{-1} = U^{\\mathrm H}$, $\\lVert U\\mathbf{x}\\rVert = \\lVert\\mathbf{x}\\rVert$, and its eigenvalues have $\\lvert\\lambda\\rvert = 1$.",
+      "originGoalIds": [
+        "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+      ],
+      "tags": [
+        "goal:382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+      ]
+    },
+    {
+      "id": "515580c1-0cc7-5ed7-b923-5f8b3895f153",
+      "front": "Why does a Hermitian matrix, $A^{\\mathrm H} = A$, have real eigenvalues, and orthogonal eigenvectors for different eigenvalues?",
+      "back": "$\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ equals its conjugate $\\mathbf{x}^{\\mathrm H}A^{\\mathrm H}\\mathbf{x}$, so it is real, and $A\\mathbf{x} = \\lambda\\mathbf{x}$ with $\\mathbf{x} \\neq \\mathbf{0}$ gives the real $\\lambda = \\mathbf{x}^{\\mathrm H}A\\mathbf{x}/\\mathbf{x}^{\\mathrm H}\\mathbf{x}$. For real $\\lambda_1 \\neq \\lambda_2$, $\\lambda_1\\mathbf{x}^{\\mathrm H}\\mathbf{y} = \\mathbf{x}^{\\mathrm H}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ forces $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$. Choosing an orthonormal eigenbasis, whose existence we use without proof, gives $A = U\\Lambda U^{\\mathrm H}$ with a unitary $U$.",
+      "originGoalIds": [
+        "e67f23d0-1071-54cc-a792-6183efdd54db"
+      ],
+      "tags": [
+        "goal:e67f23d0-1071-54cc-a792-6183efdd54db"
+      ]
+    },
+    {
+      "id": "62583d0e-3b67-5ade-8899-d2f15ffa5fe7",
+      "front": "How do you find the Fourier coefficients of a function $f$ on $[0, 2\\pi]$?",
+      "back": "For a real $f$, by projection onto the orthogonal functions, with $(f, g)$ the integral of $fg$: $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$, $b_k = \\frac{(f, \\sin kx)}{\\pi}$, because $\\lVert 1\\rVert^2 = 2\\pi$ and $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$. The first terms are the closest combination, with the squared distance $\\lVert f\\rVert^2 - 2\\pi a_0^2 - \\pi\\sum(a_k^2 + b_k^2)$.",
+      "originGoalIds": [
+        "4162f580-d1b3-5818-9123-099029c9750e"
+      ],
+      "tags": [
+        "goal:4162f580-d1b3-5818-9123-099029c9750e"
+      ]
+    },
+    {
+      "id": "103d8812-8d17-531b-97a4-4da81f7469d8",
+      "front": "What are the entries and the inverse of $F_n$, and how does the fast Fourier transform split it?",
+      "back": "$(F_n)_{jk} = w_n^{jk}$ for $j, k = 0, \\dots, n - 1$; the columns are orthogonal, $F_n^{\\mathrm H}F_n = nI$ and $F_n^{-1} = \\frac{1}{n}\\bar F_n$. For $n = 2m$, with the even- and odd-numbered coefficients transformed by $F_m$, $y_j = y'_j + w_n^jy''_j$ and $y_{j+m} = y'_j - w_n^jy''_j$; repeated down to size $1$ for $n = 2^{\\ell}$, $\\frac{1}{2}n\\log_2 n$ multiplications by entries of the diagonal matrices.",
+      "originGoalIds": [
+        "ac1720f0-c992-592b-83d2-79caf49217d8",
+        "20884d6a-05a0-536f-9ed2-dd489c04d09b"
+      ],
+      "tags": [
+        "goal:ac1720f0-c992-592b-83d2-79caf49217d8",
+        "goal:20884d6a-05a0-536f-9ed2-dd489c04d09b"
+      ]
+    },
     {
       "id": "64179628-21f6-54be-9a5e-ad15539bc7b9",
       "front": "How do the real eigenvalues of a real square matrix compare with its singular values, and why?",
@@ -29,7 +374,7 @@
     {
       "id": "f6f2a5b2-3450-517c-88bb-1c0ee6e74a05",
       "front": "For a real matrix with $n$ independent eigenvectors, when do the solutions of $d\\mathbf{u}/dt = A\\mathbf{u}$ and of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decay, also with complex eigenvalues?",
-      "back": "The differential equation decays exactly when every eigenvalue has a negative real part, as U11 states. The powers decay exactly when every eigenvalue has $\\lvert\\lambda\\rvert < 1$, because $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$ and the eigenvectors are independent. Conjugate eigenvalues of a real matrix have conjugate parts, so a real start gives real solutions.",
+      "back": "The differential equation decays exactly when every eigenvalue has a negative real part. The powers decay exactly when every eigenvalue has $\\lvert\\lambda\\rvert < 1$, because $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$ and the eigenvectors are independent. Conjugate eigenvalues of a real matrix have conjugate parts, so a real start gives real solutions.",
       "originGoalIds": [
         "d2e4d5bd-9885-594f-9668-14a93ce7a592"
       ],

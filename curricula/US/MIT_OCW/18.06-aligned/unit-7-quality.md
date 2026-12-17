@@ -1,5 +1,7 @@
 # U7 quality card · Orthogonality and projections
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 The 13 December edition uses two revised 20-point papers with a pass mark of 17. The opening, eight lessons and seven recall cards distinguish computing a perpendicular component from verifying it on the actual vectors. The first paper asks for a full complement basis. The second requires a derivation of the projector on arbitrary inputs. Computing both decompositions while omitting both sets of numerical residual checks leaves at most 16.5 points. An equivalent normal-vector argument earns method credit. [Current learning path and independent trials](reviews/understanding/u7-synthesis.md) · [Current scoring limits](reviews/understanding/u7-review-b.md)
 
 ## Earlier review and scoring trials

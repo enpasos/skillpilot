@@ -1,5 +1,7 @@
 # U8 quality card · Least squares, orthogonal matrices and Gram–Schmidt
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today. The two closing tasks of U8 are replaced by the three closing tasks of the building blocks *Least squares*, *Orthonormal directions* and *Gram–Schmidt and $A = QR$*.
+
 The 13 December edition asks for a justified QR solve and a check of the actual residual on the line-fitting paper. A correct QR factorization with the whole least squares solve omitted earns at most 11.25/15. On the other paper, an abstract statement of residual orthogonality without a single numerical test gives at most 13.75/17. The pass marks are 12 and 14 respectively. [Current learning path and limits](reviews/understanding/u8-synthesis.md) · [Current scoring trials](reviews/understanding/u8-review-b.md)
 
 ## Earlier review and scoring trials

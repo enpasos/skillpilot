@@ -32,7 +32,7 @@ const criteria = {
     M5: 'Sind alle fachlichen Kernprüfungen bestanden?',
     M6: 'Ist je Lernziel klar, welche Karten nötig sind und wo sie erscheinen?',
     M7: 'Ist jedes fachliche Lernziel klar abgegrenzt? Passen Erklärung, Verständnisnachweis, Karten und Bilder dazu?',
-    M8: 'Führt der Coach-Chat in jeder Einheit vom nötigen Vorwissen zum selbstständigen Lösen der Aufgaben?',
+    M8: 'Steht die Karte des ganzen Kurses, mit einer Aufgabe für jeden Baustein und allem Nötigen davor?',
   },
   en: {
     M1: 'Is the scope defined and are the sources traceable?',
@@ -42,7 +42,7 @@ const criteria = {
     M5: 'Have all mandatory subject checks passed?',
     M6: 'Is it clear which recall cards each goal needs and where learners can see them?',
     M7: 'Is each subject learning goal clearly defined? Have its explanation, checks for understanding, recall cards and images been reviewed?',
-    M8: 'Can learners work through each unit in coach chat, from prerequisites to solving the tasks independently?',
+    M8: 'Does the map of the whole course stand, with a task for each building block and everything it needs before it?',
   },
 } as const
 
@@ -93,7 +93,7 @@ export const courseMaturityCopy = {
       M5: 'Fachlicher Kern',
       M6: 'Lernkarten',
       M7: 'Vertiefte Zielprüfung',
-      M8: 'Lerneinheiten',
+      M8: 'Die Karte steht',
     },
   },
   en: {
@@ -117,7 +117,7 @@ export const courseMaturityCopy = {
       M5: 'Subject core',
       M6: 'Recall cards',
       M7: 'In-depth goal review',
-      M8: 'Learning units',
+      M8: 'The map stands',
     },
   },
 } as const
