@@ -989,6 +989,7 @@ public class LearnerLearningPlanService {
         }
         plans.delete(stored);
         plans.flush();
+        learners.invalidatePlanProjections();
         eventPublisher.publishEvent(new LearnerStateChangedEvent(
                 this,
                 skillpilotId,
@@ -1767,7 +1768,9 @@ public class LearnerLearningPlanService {
         plan.setBlocksJson(writeBlocks(prepared.blocks()));
         plan.setCapturedAt(prepared.scope().capturedAt());
         try {
-            return plans.saveAndFlush(plan);
+            var saved = plans.saveAndFlush(plan);
+            learners.invalidatePlanProjections();
+            return saved;
         } catch (DataIntegrityViolationException exception) {
             if (prepared.existing().isEmpty()) {
                 throw conflict("A learning plan for this landscape was created concurrently");

@@ -11,7 +11,10 @@ import {
 } from '../src/utils/authoring/compositionViewAuthoring'
 import { normalizeCanonicalLandscape } from '../src/utils/authoring/canonicalAuthoring'
 import { projectOutLearningUnits, sha256WithoutLearningUnitLayer } from './learningUnitLayerProjection'
-import { replayMathDurationStagePlacements, type MathDurationStagePlacementPolicy } from './mathDurationStagePlacementPolicy'
+import {
+  replayMathCoursePrerequisites, replayMathDurationStagePlacements,
+  type MathCoursePrerequisiteDelta, type MathDurationStagePlacementPolicy,
+} from './mathDurationStagePlacementPolicy'
 
 type DurationModel = 'G8' | 'G9'
 
@@ -56,6 +59,7 @@ interface ReviewedGoalText {
 
 interface LearningGoal {
   id?: string
+  type?: string
   weight?: number
   description?: string
   descriptionEn?: string
@@ -389,7 +393,10 @@ const canonicalMathWithPlanarVectors = projectOutLearningUnits(JSON.parse(canoni
 const planarVectorPath = resolve(scriptDir, 'config/math-planar-vector-placements.json')
 const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
-const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
+const courseDelta = readJson<MathCoursePrerequisiteDelta>(
+  resolve(scriptDir, 'config/math-course-prerequisite-replay-20261217.json'),
+)
+const canonicalMath = replayMathCoursePrerequisites(canonicalMathWithPlanarVectors, courseDelta)
 // The split-layout and stage-placement decisions replay the exact predecessor
 // graph. Replay the reviewed amendments only on this working copy. The final
 // normalizer and compiler still consume the live catalog and its requirements.
@@ -523,7 +530,7 @@ const stockGoals = ['ece68088-71a8-466b-874c-09e6baac19fc', '23c8b5f9-ab35-4071-
 if (!Array.isArray(cup?.requires) || !Array.isArray(cup.examData?.coveredGoalIds)
   || cup.title !== 'Das Fassungsvermögen eines Trinkbechers bestimmen'
   || cup.description !== 'Die lernende Person kann aus dem Innenprofil eines Bechers sein Volumen und die mittlere Querschnittsfläche berechnen, den Integralansatz begründen und prüfen, ob eine vorgegebene Getränkemenge hineinpasst.'
-  || sha256WithoutLearningUnitLayer(canonicalMathBytes) !== replayMathDigest()) {
+  || sha256WithoutLearningUnitLayer(canonicalMathBytes) !== courseDelta.currentCatalogSha256WithoutLearningUnits) {
   throw new Error('Invalid Mathematics cup assessment or catalog serialization')
 }
 // Replay the same calendar decisions as before path A. Restore only reviewed
@@ -706,7 +713,7 @@ if (catalogBeforeComplexOpening !== complexReview.currentCatalogSha256WithoutLea
   || new Set(complexReview.changes.map(change => change.goalId)).size !== complexReview.changes.length) {
   throw new Error('Changed Mathematics complex-number split')
 }
-canonicalMath.goals = canonicalMath.goals.filter(goal => !complexReview.addedGoalIds.includes(goal.id))
+canonicalMath.goals = canonicalMath.goals.filter(goal => !goal.id || !complexReview.addedGoalIds.includes(goal.id))
 for (const { goalId, previous, addedFields } of complexReview.changes) {
   const goal = predecessorGoals.get(goalId)
   if (!goal || complexReview.addedGoalIds.includes(goalId) || addedFields.some(field => !(field in goal))) {

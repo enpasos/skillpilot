@@ -185,7 +185,7 @@ assert.deepEqual(published.openUnitIds, [])
   assert(!unchangedAlgebraCardBranch(path, recorded, source, course, [...catalogs, 'sha256:' + '0'.repeat(64)]))
   assert(!matches(source, { ...course, landscapeId: physicsId }))
   for (const deckId of ['9f2f5ab8-0ae4-5792-b831-82a05af5895c', 'ca708087-71f8-5fae-91c5-b80721a4208f',
-    '1eb0b286-2dac-5164-8d39-cd36c5704bc4']) {
+    '1eb0b286-2dac-5164-8d39-cd36c5704bc4', 'ffbdd7a9-45c6-54f1-988c-58256ca05eeb']) {
     const collision = structuredClone(course)
     collision.goals.find(g => g.semanticKind === 'memory')!.id = deckId
     assert(!matches(source, collision))
@@ -355,7 +355,8 @@ try {
   const materialSource = join(dirname(sourcePath), 'UnitLearningMaterialService.java')
   mkdirSync(join(probe, dirname(sourcePath)), { recursive: true })
   symlinkSync(join(scratch, 'curricula'), join(probe, 'curricula'))
-  const projectionSources = ['CompositionViewService', 'DeclaredCourseUnits', 'CatalogUnitsByRule', 'CatalogLearningUnits',
+  mkdirSync(join(probe, dirname(sourcePath), 'srs'))
+  const projectionSources = ['srs/SrsDeck', 'CompositionViewService', 'DeclaredCourseUnits', 'CatalogUnitsByRule', 'CatalogLearningUnits',
     'LearnerLearningPlanService', 'PreparationPlacement']
     .map(name => join(dirname(sourcePath), name + '.java'))
   const serviceFiles = [sourcePath, materialSource, blockSource, ...projectionSources]
@@ -365,6 +366,20 @@ try {
     const original = readFileSync(join(root, path))
     writeFileSync(join(probe, path), Buffer.concat([original, Buffer.from('\n')]))
     assert(!compare(probe), path)
+    writeFileSync(join(probe, path), original)
+  }
+
+  // A changed scope or card projection cannot inherit the original release recording.
+  const release = 'service/srs/SrsCardRelease.java'
+  const recordedRelease = read(join(courseDir, 'reviews/units/manual.json')).backendSources[release]
+  const compareRelease = () => sameRecordedBackend(join(probe, courseDir), release, recordedRelease, course, [catalog])
+  const cardFiles = ['SrsCardScope', 'SrsCardRelease'].map(name => join(dirname(sourcePath), 'srs', name + '.java'))
+  for (const path of cardFiles) copyFileSync(join(root, path), join(probe, path))
+  assert(compareRelease())
+  for (const path of cardFiles) {
+    const original = readFileSync(join(root, path))
+    writeFileSync(join(probe, path), Buffer.concat([original, Buffer.from('\n')]))
+    assert(!compareRelease(), path)
     writeFileSync(join(probe, path), original)
   }
 
@@ -387,7 +402,8 @@ try {
     writeFileSync(join(probe, sourcePath), guarded.replace(token, '&& true'))
     assert(!compare(probe), token)
   }
-  for (const token of ['|| !projection.compositionViewIds().isEmpty()', 'box.tallies().values().stream().anyMatch(tally -> tally.dueCards() > 0)',
+  for (const token of ['!CANONICAL_GYMNASIUM_ROOT_ID.equals(learner.getSelectedCurriculum())',
+    '|| !projection.compositionViewIds().isEmpty()', 'box.tallies().values().stream().anyMatch(tally -> tally.dueCards() > 0)',
     'box.context().section().landscapeId().equals(landscapeService.getLandscapeIdForGoal(nextId))',
     'id == null || projection.compositionViewIds().isEmpty()', 'mastery.getOrDefault(id, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD',
     '() -> coachChoiceCardBox(learner, projection, request)', 'hasDueUnitCards(box, nextGoal.id())',

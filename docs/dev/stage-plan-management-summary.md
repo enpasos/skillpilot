@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 17. Dezember 2026 – Mathematik ohne Land
+
+**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 814 bestehende Fachziele. Für einen der 283 geplanten Bausteine fehlt noch das Lernziel zur Schätzung eines Anteils aus einer Stichprobe.
+
+**Was ändert sich für Lernende?** Bis einschließlich E2 lernen alle dieselben Fachbausteine. Ab Q1 kommt der GK mit den eigenen Fachzielen aus. Für Q4 bleiben Wiederholung, unbekannte Probleme und Abituraufgaben. Gespeicherte Pläne behalten ihre bisherigen Ziele.
+
+**Wo stockt der Weg?** Für die geometrische Reihe braucht man keinen Beweis zur harmonischen Reihe. Nach dem Trennen fehlt der harmonischen Reihe eine passende Prüfung. Die [Merkliste](merkliste.md) hält die Lücke fest.
+
 ## 17. Dezember 2026 – Wann soll der Blitz die Solarzelle treffen?
 
 **Neu abgenommen nach M9** ist noch kein Baustein. Für die einzelnen Bausteine steht die unabhängige Prüfung im neuen Zuschnitt aus.

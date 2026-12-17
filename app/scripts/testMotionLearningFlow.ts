@@ -1174,14 +1174,28 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     const concept = '09f47964-2cd0-410e-93ee-9632b582fc91'
     for (const m of partners) for (const p of views) {
       const { regular, trail, map, seeds } = earlyMap(catalog, graph, [m, p], [...targets(m), ...targets(p)])
-      const preparationOnly = lower ? (land === 'bw' ? [introduction, axes, functionValues] : [introduction]) : []
-      for (const id of [axes, introduction, concept, functionValues, measure.id, accel.id, laws.id]) {
+      // A function needs the idea of a mapping. The upper-stage orientation is
+      // still a preparation in BW Sek I, but is no longer needed in BY Sek I.
+      if (lower && land === 'by') assert(!seeds.has(introduction) && !trail.has(introduction), m.viewId)
+      else if (lower) assert(!seeds.has(introduction) && trail.has(introduction), m.viewId)
+      else regular(introduction)
+      const preparationOnly = lower && land === 'bw' ? [axes, functionValues]
+        : land === 'de' && !fullCourse ? [axes, concept, functionValues] : []
+      for (const id of [axes, concept, functionValues, measure.id, accel.id, laws.id]) {
         if (preparationOnly.includes(id)) assert(!seeds.has(id) && trail.has(id), m.viewId + ': ' + id)
         else regular(id)
       }
       const edges = [...trail.keys()].flatMap(id => getLearningScopeRelations(map, id))
       const context = m.viewId + '/' + p.viewId
-      if (land === 'de' && fullCourse) assert.deepEqual(edges.filter(e => e.backward), [], context)
+      assert.deepEqual(map.entries[concept].requires, [mapping], context)
+      if (land === 'de') {
+        assert.deepEqual(edges.filter(e => e.backward), [], context)
+        for (const [id, year] of [[mapping, 'j6'], [figureArea, 'j6'], [termValue, 'j7'], [concept, 'j8']]) {
+          if (fullCourse) regular(id)
+          else assert(!seeds.has(id), context)
+          assert(trail.get(id)?.some(part => part.endsWith(':' + (fullCourse ? year : 'math-e1'))), context + ': ' + id)
+        }
+      }
       if (activeExtensions.length) {
         regular(rounding.id)
         const year = land === 'nw' ? 'j5-6' : 'j6'
@@ -1195,18 +1209,16 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert(!edge[0].backward && edge[0].source.endsWith('sek1') && edge[0].target === '__unit__:sek2', context)
       }
       for (const [from, to] of [[axes, diagram.id], [axes, find('13b338eb').id],
-        [mapping, concept], [introduction, concept], [concept, functionValues], [figureArea, accel.id], [termValue, laws.id]]) {
+        [mapping, concept], [concept, functionValues], [figureArea, accel.id], [termValue, laws.id]]) {
         const links = edges.filter(edge => edge.provenance.some(f => f.requiredGoalId === from
           && f.dependentGoalId === to && !f.inherited && !f.unresolved))
-        if (!fullCourse && from === introduction && (land === 'ni' || land === 'nw')) {
-          // The E board reduces this direct prerequisite to two drawn arrows via
-          // the polynomial section. Both the requirement and its visible order must survive.
-          assert(map.entries[to].requires.includes(from), context)
-          const board = trail.get(from)!.at(-1)!
-          const first = trail.get(to)![trail.get(to)!.indexOf(board) + 1]
-          const order = getLearningScopeRelations(map, board)
-          const bridge = order.find(e => e.source === from && e.target.includes('7a28dc26') && !e.backward)
-          assert(bridge && order.some(e => e.source === bridge.target && e.target === first && !e.backward), context)
+        if (land === 'de' && fullCourse && from === mapping) {
+          // The year 7 board reduces the direct year 6 → year 8 requirement.
+          const years = getLearningScopeRelations(map, '__unit__:sek1')
+          for (const [before, after] of [['j6', 'j7'], ['j7', 'j8']]) {
+            assert(years.some(e => e.source.endsWith(':' + before) && e.target.endsWith(':' + after)
+              && e.unitOrder === 'declared' && !e.backward), context)
+          }
           assert.equal(links.length, 0, context)
           continue
         }
@@ -1216,14 +1228,10 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
           const earlier = fullCourse || lower
           const split = land === 'by' || land === 'bw'
           const start = earlier ? 'math-layout-seki-' : 'math-acquisition-seki-'
-          if (land === 'de') {
-            const year = from === figureArea ? 'j6' : 'j7'
-            const place = fullCourse ? year : start + year
-            assert(trail.get(from)?.some(id => id.endsWith(':' + place)), context)
-          } else {
-            assert(trail.get(from)?.some(id => id.includes(':' + start)), context)
-          }
-          if (split) {
+          if (land !== 'de') assert(trail.get(from)?.some(id => id.includes(':' + start)), context)
+          if (land === 'de' && !fullCourse) {
+            assert(links[0].source.endsWith(':math-e1') && links[0].target.endsWith(':physics-e-phase'), context)
+          } else if (split) {
             const year = from === figureArea ? (land === 'by' ? 'j5' : 'j5-6') : (land === 'by' ? 'j7' : 'j7-8')
             const modelYear = land === 'by' ? 'physics-by-year-10' : 'physics-bw-unit-j9-10'
             assert(links[0].source.endsWith(':' + start + year), context)
@@ -1238,14 +1246,17 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         st: 'j5-6', nw: 'j5-6', ni: 'j5', sn: 'j5', bb: 'j7', hb: 'j7', sl: 'j7', mv: 'j7',
         th: 'j7-8', hh: 'j7-8', rp: 'j7-8', sh: 'j7-8-9', be: 'j7', by: 'j7', bw: 'j7-8',
       }
-      const year = land === 'de' ? (fullCourse ? 'j7' : 'math-layout-sekii-e') : prefix + periods[land]
+      // A shared preparation is taught once, in the first selected subject that needs it.
+      const year = land === 'de'
+        ? fullCourse ? 'j6' : m.scope.courseProfile === 'LK' ? 'math-e1' : 'physics-e-phase'
+        : prefix + periods[land]
       if (fullCourse) {
         regular(axesExam.id)
         assert.deepEqual(trail.get(axesExam.id), trail.get(axes), context)
       }
       const models: Record<string, string> = {
         st: 'math-acquisition-seki-j7-8', sn: 'math-layout-sekii-j11-12', hh: 'math-layout-sekii-q1-q2',
-        de: fullCourse ? 'analysis-basics' : 'math-layout-sekii-e', by: 'math-layout-seki-j8', bw: 'math-layout-seki-j7-8',
+        de: fullCourse ? 'j8' : 'math-e1', by: 'math-layout-seki-j8', bw: 'math-layout-seki-j7-8',
       }
       const model = models[land] ?? 'math-layout-sekii-e'
       assert(trail.get(axes)?.some(section => section.endsWith(':' + year)), context + ': ' + trail.get(axes))

@@ -14,7 +14,9 @@ import {
 import { readViewLearningUnitMetadata } from './authoring/compositionViewLearningUnits'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from './curriculumDisplay'
 import { normalizeDurationModel } from './durationModel'
-import { splitFilterIds } from './goalFilters'
+import { NATIONAL_COURSE_TARGET, splitFilterIds } from './goalFilters'
+import { atomicGoalKind } from './taskUnitPlacement'
+import nationalCourseTargets from '../../../backend/src/main/resources/curriculum-compatibility/national-course-targets.json'
 import { normalizeJurisdictionCode } from './jurisdictionMetadata'
 import {
   GLOBAL_STAGE_SCOPE_OPTIONS,
@@ -658,12 +660,14 @@ interface CanonicalSubtreePresentation {
   displayLabel?: string
   treeOrder?: number
   opaque?: boolean
+  directParentId?: string
 }
 
 const collectCanonicalSubtreePresentation = (
   nodes: CompositionViewNode[],
   presentationByGoalId: Map<string, CanonicalSubtreePresentation>,
   rootGoalIdByLandscapeId: Map<string, string>,
+  parentId?: string,
 ) => {
   nodes.forEach((node, index) => {
     if (node.kind === 'canonicalSubtree') {
@@ -687,6 +691,7 @@ const collectCanonicalSubtreePresentation = (
         ...(displayLabel ? { displayLabel } : {}),
         treeOrder: index,
         opaque: true,
+        directParentId: node.projectionRole === undefined || node.projectionRole === 'target' ? parentId : undefined,
       })
       return
     }
@@ -704,7 +709,7 @@ const collectCanonicalSubtreePresentation = (
       return
     }
 
-    collectCanonicalSubtreePresentation(node.children, presentationByGoalId, rootGoalIdByLandscapeId)
+    collectCanonicalSubtreePresentation(node.children, presentationByGoalId, rootGoalIdByLandscapeId, node.id)
   })
 }
 
@@ -1082,10 +1087,17 @@ export const applyCompositionViewProjection = (
       (goal.tags ?? []).includes(ROOT_TAG) && goal.contains.length > 0,
     )
 
+    // NationalCourseTargets in the backend uses the same reviewed pairs. A former section or an
+    // unselected extension cannot confer a course, even when it mentions the same goal.
+    const { stage, courseProfile, schoolForm, jurisdiction } = view.scope
+    const reviewed = schoolForm === 'Gymnasium' && !jurisdiction && (stage === 'SekII' || stage === 'CrossStage')
+      ? nationalCourseTargets.find(row => row.landscapeId === view.landscapeId
+        && row.courseProfile === courseProfile && row.views[stage] === view.viewId) : undefined
+    const blockByGoal: Record<string, string | undefined> = reviewed?.blockByGoal ?? {}
     const strippedGoals = entry.goals.map((goal) => {
       const originalChildren = goal.contains ?? []
       const targetChildren = originalChildren.filter((childId) => !prerequisiteOnlyGoalIds.has(childId))
-      const strippedGoal = stripRootTag({
+      const strippedGoal: UiGoal & { [NATIONAL_COURSE_TARGET]?: string } = stripRootTag({
         ...goal,
         contains: targetChildren,
         // Preserve the distinction between malformed source clusters and valid
@@ -1098,7 +1110,13 @@ export const applyCompositionViewProjection = (
           },
         } : {}),
       })
+      delete strippedGoal[NATIONAL_COURSE_TARGET]
       const presentation = presentationByGoalId.get(strippedGoal.id)
+      if (reviewed && presentation?.directParentId && presentation.directParentId === blockByGoal[goal.id]
+        && !prerequisiteOnlyGoalIds.has(goal.id) && goal.type !== 'cluster' && !originalChildren.length
+        && goal.release?.courseLevel == null && atomicGoalKind(goal) === 'ordinary') {
+        strippedGoal[NATIONAL_COURSE_TARGET] = reviewed.courseProfile
+      }
       const withRootTag = authoredRootGoal?.id === strippedGoal.id
         && !prerequisiteOnlyGoalIds.has(strippedGoal.id)
         && !(strippedGoal.tags ?? []).includes(ROOT_TAG)

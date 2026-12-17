@@ -62,6 +62,11 @@ const PUBLIC_DATA_ROOT = path.resolve(APP_ROOT, 'public', 'data')
 const execFileAsync = promisify(execFile)
 
 const PACKAGE_CONSUMER_SOURCE_REPLACEMENTS = new Map([
+  // The installed course supplies its own projection. Never embed repository course IDs in the package client.
+  [
+    path.resolve(REPO_ROOT, 'backend/src/main/resources/curriculum-compatibility/national-course-targets.json'),
+    path.resolve(APP_ROOT, 'src/packageConsumer/nationalCourseTargets.ts'),
+  ],
   [
     path.resolve(APP_ROOT, 'src', 'generated', 'gymnasiumDurationOfferings'),
     path.resolve(APP_ROOT, 'src', 'packageConsumer', 'gymnasiumDurationOfferings.ts'),

@@ -512,6 +512,20 @@ test('Motion evidence applies only to the independently reviewed learner project
   // both profiles using the GK view. The earlier order is for replay only.
   const pathReport = '/math-physics-learning-flow-20261216-path-a-v1/motion-paths'
   assert.equal(input.reviews.length, 460)
+  // The mathematics revision affects all profiles except the first measurement in Saarland.
+  const courseProof = '/kanonischer-kurs-20261217-v1/voraussetzungen/'
+  const mathProof = courseProof + 'mathematik/wagenfahrt'
+  const withoutMath = motionReviews(root, unit, { ...inputs,
+    exists: file => !file.endsWith(mathProof + '.md') && inputs.exists(file) })
+  assert.deepEqual(surviving(withoutMath), [sl.key])
+  assert.deepEqual(surviving(motionReviews(root, unit, { ...inputs,
+    readText: file => inputs.readText(file) + (file.endsWith(mathProof + '.actual.json') ? ' ' : '') })), [])
+  const stalePlacement = motionReviews(root, unit, { ...inputs, readText(file) {
+    const text = inputs.readText(file)
+    return file.endsWith('/mathematik/de-de-gk.view.json')
+      ? text.replaceAll('80c232f1-8f72-5829-9dbe-5a610ccab3be', 'missing-axes') : text
+  } })
+  assert.deepEqual(surviving(stalePlacement), reviewed.filter(key => !key.startsWith('de-de-gym-physics-')))
   const missingPathReview = motionReviews(root, unit, { ...inputs,
     exists: file => !file.endsWith(pathReport + '.md') && inputs.exists(file) })
   assert.equal(missingPathReview.length, 460 - 55)

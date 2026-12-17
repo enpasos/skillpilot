@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:6a30cccdbef8d750e347139a06e0f33d75e6621c7acf5d95f70c78a43193ac65",
+  "reviewInputFingerprint": "sha256:8102f8c352b28af54eb45d3afc021a20a7cf6bcc0627306ea31169a92bc6e590",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "math-kurs-haeufigkeiten-20261217-v1-a",
+      "roundId": "math-kurs-haeufigkeiten-20261217-v1-first-pass-a",
+      "independenceGroupId": "math-kurs-haeufigkeiten-20261217-v1-independent-a",
+      "runIds": [
+        "math-kurs-haeufigkeiten-20261217-v1-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-kurs-haeufigkeiten-20261217-v1-b",
+      "roundId": "math-kurs-haeufigkeiten-20261217-v1-first-pass-b",
+      "independenceGroupId": "math-kurs-haeufigkeiten-20261217-v1-independent-b",
+      "runIds": [
+        "math-kurs-haeufigkeiten-20261217-v1-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI Codex::GPT-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+      "firstRecordId": "math-kurs-haeufigkeiten-20261217-v1-first-pass-a.batch-001-codex-8823e26e-694c-581b-9adf-4db7db6f43c9",
+      "secondRecordId": "math-kurs-haeufigkeiten-20261217-v1-first-pass-b.batch-001-codex-8823e26e-694c-581b-9adf-4db7db6f43c9",
+      "firstRunId": "math-kurs-haeufigkeiten-20261217-v1-first-pass-a.batch-001-codex",
+      "secondRunId": "math-kurs-haeufigkeiten-20261217-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

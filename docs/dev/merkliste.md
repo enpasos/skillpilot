@@ -6,6 +6,12 @@ C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfu
 
 ## Mathematik
 
+### Mathematik ohne Land · 17. Dezember 2026
+
+- **Harmonische Reihe** (`565fcd3f`). Die Aufgaben der Klausur `1969d4dc` über Polynomscharen prüfen den eingetragenen Divergenzbeweis nicht. Beim Bau die Zuordnung der Klausur überprüfen und einen eigenen Abschluss vorsehen. Der geometrischen Reihe genügen Teilsummen.
+- **Kurvenmodellierung.** Der vorhandene Gauß-Baustein behandelt analytische Geometrie. Vor der Anwendung auf Kurven die nötigen Schritte unabhängig vom geometrischen Kontext lehren.
+- **Einen Anteil aus einer Stichprobe schätzen.** Die Planung für Q3 hat noch kein katalogisiertes Lernziel. Der Baustein wird mit seinem ersten eigenen Ziel sichtbar.
+
 Der [Versuch mit sechs Halbjahren](kanonischer-kurs-mathematik-versuch.md) ergänzt die Einträge vom 15. Dezember. Beim Bau die [betroffenen Aufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/mathematik-g9-versuch-20261216/aufgaben.tsv) und die [Vorschläge zum Vorwissen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/mathematik-g9-versuch-20261216/vorwissen.tsv) je Einheit heranziehen. Die IDs bleiben erhalten.
 
 | Einheit | Was zu tun ist | Quelle |

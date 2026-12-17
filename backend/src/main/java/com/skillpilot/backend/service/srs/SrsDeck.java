@@ -103,6 +103,13 @@ public final class SrsDeck {
         return cards.stream().filter(matched::contains).toList();
     }
 
+    /** Match projected origins while retaining card identity for the deck's tag selection. */
+    public List<SrsCard> cardsForUnderstandingGoals(Collection<String> goalIds, SrsCardScope scope) {
+        if (goalIds == null || !scope.useProbabilityAlternative()) return cardsForUnderstandingGoals(goalIds);
+        return cards.stream().filter(card -> !Collections.disjoint(
+                scope.project(card).understandingGoalIds(), goalIds)).toList();
+    }
+
     /** Position of the first card with this identifier, or -1. */
     public int position(String cardId) {
         Integer position = cardId == null ? null : positions.get(cardId);

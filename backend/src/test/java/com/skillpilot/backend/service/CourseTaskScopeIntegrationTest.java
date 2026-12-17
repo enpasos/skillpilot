@@ -143,6 +143,55 @@ class CourseTaskScopeIntegrationTest {
     @Autowired DeckResourceService decks;
     @Autowired ObjectMapper mapper;
 
+    @ParameterizedTest
+    @CsvSource({
+        MATHEMATICS + ",GK,6"
+    })
+    void nationalBlocksAdmitOnlyTheirReviewedTeachingTargets(String subject, String course, int count) throws Exception {
+        var review = NationalCourseTargets.forCourse(subject, course);
+        var ids = review.blockByGoal().keySet();
+        assertThat(ids).hasSize(count);
+        for (String stage : List.of("SekII", "CrossStage")) {
+            String id = learner(subject, null, stage, null, course);
+            Set<String> views = invoke(projection(id), "compositionViewIds");
+            assertThat(views).contains(review.views().get(stage));
+            var other = "GK".equals(course) ? "LK" : "GK";
+            var targetExceptions = learningScope(id).seedAtomicGoalIds().stream().filter(key -> {
+                var goal = landscapes.getGoalDefinition(key);
+                return goal.getTags() != null && goal.getTags().contains(other) && !goal.getTags().contains(course)
+                        && (goal.getRelease() == null || !course.equals(goal.getRelease().getCourseLevel()));
+            }).toList();
+            assertThat(targetExceptions).containsExactlyInAnyOrderElementsOf(ids);
+            assertThat(learnerService.getPlanningScope(id, subject).scopeAtomicGoalIds()).containsAll(ids);
+        }
+        String land = learner(subject, "DE-HE", "SekII", null, course);
+        assertThat(learningScope(land).seedAtomicGoalIds()).doesNotContainAnyElementsOf(ids);
+    }
+
+    @ParameterizedTest
+    @CsvSource({MATHEMATICS})
+    void eachNationalDeckKeepsCardsThatWaitForTheirLearningBasis(String subject) throws Exception {
+        var target = AopTestUtils.getUltimateTargetObject(learnerService);
+        for (String stage : List.of("SekI", "SekII", "CrossStage")) {
+            for (String course : "SekI".equals(stage) ? List.of("") : List.of("GK", "LK", "GK+LK")) {
+                String id = learner(subject, null, stage, null, course.isEmpty() ? null : course);
+                Object projection = projection(id);
+                var scope = learningScope(id);
+                var basis = scope.learningAtomicGoalIds();
+                var decks = scope.seedAtomicGoalIds().stream().map(landscapes::getGoalDefinition)
+                        .filter(CompletionProfileCompiler::isMemory).toList();
+                assertThat(decks).as("%s %s %s", subject, stage, course).isNotEmpty();
+                for (var deck : decks) {
+                    var before = deckCardRelease(target, projection, deck, new SrsCardRelease(basis, Set.of()));
+                    var after = deckCardRelease(target, projection, deck, new SrsCardRelease(basis, basis));
+                    var cards = before.countedCards(deckCards(target, deck));
+                    assertThat(cards).as("%s %s %s", deck.getId(), stage, course).isNotEmpty()
+                            .noneMatch(before::isReleased).allMatch(after::isReleased);
+                }
+            }
+        }
+    }
+
     @Test
     void onlyOneStoredCourseTakesOutTheTasksThatRequireAGoalOfTheOtherCourse() throws Exception {
         String grundkurs = learner(PHYSICS, "DE-HE", "SekII", null, "GK");

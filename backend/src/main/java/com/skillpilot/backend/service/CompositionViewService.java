@@ -24,8 +24,10 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Stream;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
+import java.util.zip.GZIPInputStream;
 import org.springframework.util.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -66,6 +68,7 @@ public class CompositionViewService {
     private final Supplier<Set<String>> orientationGoalSupplier;
     private volatile RepositoryViewIndex repositoryViewIndex;
     private volatile StagePlanRuntimeIndex stagePlanRuntimeIndex;
+    private final Map<String, Map<String, Map<String, Object>>> previousCourses = new ConcurrentHashMap<>();
     private final Object mergedViewCacheLock = new Object();
     private final Map<List<Map<String, Object>>, List<Map<String, Object>>> mergedViewRoots =
             new LinkedHashMap<>(16, 0.75f, true);
@@ -134,6 +137,15 @@ public class CompositionViewService {
         }
 
         Map<String, Object> node = findStructureNode(view.get("rootNodes"), reference.nodeId());
+        if (node == null && hasNationalCourseHistory(reference.viewId())) {
+            // A filtered section (extension choice, task placement) must stay filtered. Only an address
+            // that disappeared from the authored course itself can name a pre-cut section.
+            var authored = learnerViews.containsKey(reference.viewId()) ? findViewById(reference.viewId()) : view;
+            if (authored != null && reference.viewId().equals(authored.get("viewId"))
+                    && (authored == view || findStructureNode(authored.get("rootNodes"), reference.nodeId()) == null)) {
+                node = findStructureNode(previousCourseRoots(authored), reference.nodeId());
+            }
+        }
         if (node == null) {
             return null;
         }
@@ -151,6 +163,113 @@ public class CompositionViewService {
                 asString(node.get("label")),
                 List.copyOf(referencedGoalIds),
                 asString(node.get("labelEn")));
+    }
+
+    private static final Set<String> PREVIOUS_NATIONAL_COURSES = Set.of(
+            "de-de-gym-seki-math",
+            "de-de-gym-math-gk",
+            "de-de-gym-math-lk",
+            "merged:de-de-gym-math-lk+de-de-gym-math-gk",
+            "de-de-gym-sekii-math-gk",
+            "de-de-gym-sekii-math-lk",
+            "merged:de-de-gym-sekii-math-lk+de-de-gym-sekii-math-gk");
+
+    /** The active national course of this subject, including a course supplied by a package. */
+    boolean isNationalCourse(String viewId, Supplier<String> landscapeId) {
+        if (viewId == null || !PREVIOUS_NATIONAL_COURSES.contains(viewId)) return false;
+        // A repository merge would validate the entire tree again for each deck. Check its sources directly.
+        if (packageState == null && viewId.startsWith("merged:")) {
+            return Arrays.stream(viewId.substring(7).split("\\+")).allMatch(id -> isNationalCourse(id, landscapeId));
+        }
+        var view = findViewById(viewId);
+        return view != null && view.get("scope") instanceof Map<?, ?> scope && !scope.containsKey("jurisdiction")
+                && view.get("landscapeId") instanceof String subject && subject.equals(landscapeId.get());
+    }
+
+    boolean hasNationalCourseHistory(String viewId) {
+        return packageState == null && viewId != null && PREVIOUS_NATIONAL_COURSES.contains(viewId);
+    }
+
+    private Object formerCourseRoots(String viewId, String landscapeId) {
+        if (!hasNationalCourseHistory(viewId)) return null;
+        var current = findViewById(viewId);
+        if (current == null || !viewId.equals(current.get("viewId"))
+                || !landscapeId.equals(current.get("landscapeId"))) return null;
+        return previousCourseRoots(current);
+    }
+
+    /** Direct and unfocused selections carry no section. Check the old course of the active subject and profile. */
+    List<String> formerCourseGoals(Set<String> viewIds, String landscapeId) {
+        var ids = new LinkedHashSet<String>();
+        for (String viewId : viewIds) {
+            for (var node : asNodeList(formerCourseRoots(viewId, landscapeId))) collectReferencedGoalIds(node, ids);
+        }
+        return List.copyOf(ids);
+    }
+
+    /** Verify a stored section even when a current section continues its ID with a changed selection. */
+    List<String> formerSectionGoals(String section, String landscapeId) {
+        var reference = parseStructureReference(section);
+        if (reference == null) return null;
+        var node = findStructureNode(formerCourseRoots(reference.viewId(), landscapeId), reference.nodeId());
+        if (node == null) return null;
+        var ids = new LinkedHashSet<String>();
+        collectReferencedGoalIds(node, ids);
+        return List.copyOf(ids);
+    }
+
+    /**
+     * A stored plan can name a section before the national course was regrouped on 17 December 2026.
+     * Resolve its address only in the same repository course. The old tree contributes no offerings,
+     * learning places or new targets. LearnerService intersects the references with the current targets
+     * and the plan keeps the atoms it actually captured. A combined course uses its original merge.
+     */
+    private Object previousCourseRoots(Map<String, Object> view) {
+        String subject = switch (asString(view.get("landscapeId"))) {
+            case "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced" -> "mathematik";
+            default -> null;
+        };
+        if (subject == null || asMap(view.get("scope")).containsKey("jurisdiction")) return null;
+        var previous = previousCourses.computeIfAbsent(subject, this::readPreviousCourse);
+        if (view.get("mergedFromViewIds") instanceof List<?> ids) {
+            if (ids.size() != 2 || !view.get("viewId").equals("merged:" + ids.get(0) + "+" + ids.get(1))) return null;
+            List<Map<String, Object>> sources = new ArrayList<>();
+            for (Object id : ids) {
+                var old = previous.get(id);
+                var current = findSingleViewById(asString(id));
+                if (!sameCourse(current, old)) return null;
+                sources.add(old);
+            }
+            return mergedRoots(sources);
+        }
+        var old = previous.get(view.get("viewId"));
+        return sameCourse(view, old) ? old.get("rootNodes") : null;
+    }
+
+    private static boolean sameCourse(Map<String, Object> current, Map<String, Object> previous) {
+        return current != null && previous != null && previous.get("landscapeId").equals(current.get("landscapeId"))
+                && previous.get("viewId").equals(current.get("viewId")) && previous.get("scope").equals(current.get("scope"));
+    }
+
+    private Map<String, Map<String, Object>> readPreviousCourse(String subject) {
+        String path = "/curriculum-compatibility/" + subject + "-20261217.json.gz";
+        try (var resource = CompositionViewService.class.getResourceAsStream(path)) {
+            if (resource == null) throw new IllegalStateException("Missing course history " + path);
+            try (var zipped = new GZIPInputStream(resource)) {
+                Map<String, String> files = objectMapper.readValue(zipped, new TypeReference<>() {});
+                Map<String, Map<String, Object>> views = new LinkedHashMap<>();
+                for (String text : files.values()) {
+                    var course = objectMapper.readValue(text, MAP_TYPE);
+                    String id = asString(course.get("viewId"));
+                    if (!hasNationalCourseHistory(id) || views.putIfAbsent(id, course) != null) {
+                        throw new IllegalStateException("Invalid course history " + path);
+                    }
+                }
+                return Map.copyOf(views);
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot read course history " + path, e);
+        }
     }
 
     /** The view a section reference names, or null when the ID is no section reference. */

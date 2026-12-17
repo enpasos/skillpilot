@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "math-kurs-prisma-20261217-v1-current",
+  "reviewedAt": "2026-12-17T16:25:21Z",
+  "reviewer": "OpenAI Codex · Prüfung der Voraussetzungen für das Volumen gerader Prismen",
+  "goals": [
+    {
+      "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "reason": "Die Grundfläche und die senkrechte Körperhöhe lassen sich aus den angegebenen Maßen bestimmen. Die Schichtung erklärt beim dreieckigen Behälter den Übergang von 30 Quadratzentimetern zu 210 Kubikzentimetern und damit zur Füllmenge in Millilitern. Beim Parallelogramm sind die beiden Höhen zu unterscheiden. Nur die Verdopplung der Körperhöhe wird hier betrachtet. Dafür reichen Flächenberechnung und Volumeneinheiten als Vorbereitung.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "base-layer-solid-height-volume",
+            "essentialUnderstandingDe": "Ein gerades Prisma besteht entlang der zu seinen kongruenten Grundflächen senkrechten Körperhöhe aus gleich großen Querschnitten. Deshalb ist sein Rauminhalt V = G · h. Die Höhe zur Berechnung der ebenen Grundfläche und die Körperhöhe können verschiedene Strecken sein; das Ergebnis trägt eine Volumeneinheit.",
+            "essentialUnderstandingEn": "A right prism consists of congruent cross-sections along the solid height perpendicular to its bases. Therefore its volume is V = G × h. The altitude used for the planar base area and the prism's solid height can be different segments; the result uses a volume unit.",
+            "observablePerformanceDe": "Die lernende Person identifiziert bei einem nicht abgebildeten geraden Prisma die Grundfläche und die dazu senkrechte Körperhöhe, erklärt die Schichtung, berechnet G und V und deutet den Rauminhalt mit korrekter Einheit im Kontext.",
+            "observablePerformanceEn": "For an unfamiliar right prism, the learner identifies a base and the perpendicular solid height, explains the layering, calculates G and V, and interprets the capacity with the correct unit in context."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "base-layer-solid-height-volume"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "base-shape-and-altitude",
+            "textDe": "Rechtwinklig-dreieckige Grundfläche gegenüber schiefer parallelogrammförmiger Grundfläche; im zweiten Fall ist die Grundflächenhöhe ausdrücklich nicht die Körperhöhe.",
+            "textEn": "Right-triangular base versus oblique parallelogram base; in the second case the base altitude explicitly differs from the solid height."
+          },
+          {
+            "id": "capacity-interpretation",
+            "textDe": "Kubikzentimeter als Rauminhalt gegenüber Milliliter als Füllmenge einer geschlossenen Form.",
+            "textEn": "Cubic centimetres as geometric volume versus millilitres as the capacity of a closed shape."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "triangular-water-container",
+            "taskDemandDe": "Ein gerader, innen vollständig nutzbarer Wasserbehälter hat als Grundfläche ein rechtwinkliges Dreieck mit Katheten 5 cm und 12 cm; die beiden Dreiecksflächen sind 7 cm voneinander entfernt. Bestimme den Rauminhalt in cm³ und die entsprechende Füllmenge in ml. Erkläre, welche Strecke die Körperhöhe ist und weshalb G · h die Füllmenge beschreibt.",
+            "taskDemandEn": "A right water container with fully usable interior has a right-triangular base with legs 5 cm and 12 cm; its two triangular faces are 7 cm apart. Find its volume in cm³ and capacity in ml. Explain which segment is the solid height and why G × h describes the capacity.",
+            "expectedPerformanceDe": "G = 5 · 12 / 2 = 30 cm². Die Körperhöhe ist der senkrechte Abstand von 7 cm zwischen den Dreiecksflächen, also V = 30 · 7 = 210 cm³ = 210 ml. Entlang dieser 7 cm liegen gleich große Dreiecksquerschnitte; ihre Schichtung erklärt das Produkt.",
+            "expectedPerformanceEn": "G = 5 × 12 / 2 = 30 cm². The solid height is the perpendicular 7 cm separation of the triangular faces, so V = 30 × 7 = 210 cm³ = 210 ml. Congruent triangular cross-sections extend along those 7 cm, explaining the product.",
+            "understandingFocusDe": "Die zweidimensionale Dreiecksfläche wird entlang einer eigenen senkrechten Körperhöhe zu einem dreidimensionalen Füllraum geschichtet.",
+            "understandingFocusEn": "A two-dimensional triangular area is layered along a distinct perpendicular solid height to form a three-dimensional capacity."
+          },
+          {
+            "id": "parallelogram-base-transfer",
+            "taskDemandDe": "Ein gerades Prisma hat eine parallelogrammförmige Grundfläche. Deren Seite ist 6 cm lang und die senkrechte Höhe innerhalb des Parallelogramms 3 cm; der Abstand der beiden parallelogrammförmigen Grundflächen beträgt 8 cm. Bestimme das Volumen und begründe, welche der beiden Höhen in welchem Rechenschritt verwendet wird. Wie ändert sich V, wenn nur der Abstand der Grundflächen verdoppelt wird?",
+            "taskDemandEn": "A right prism has a parallelogram base. One side is 6 cm and its perpendicular altitude within the parallelogram is 3 cm; the distance between the two parallelogram bases is 8 cm. Find the volume and justify which of the two heights is used at each step. How does V change if only the distance between the bases doubles?",
+            "expectedPerformanceDe": "Die 3 cm sind die Grundflächenhöhe, also G = 6 · 3 = 18 cm². Die 8 cm sind die dazu senkrechte Körperhöhe, also V = 18 · 8 = 144 cm³. Bei unveränderter Grundfläche und verdoppelter Körperhöhe entstehen doppelt so viele gleich große Schichten; V wird 288 cm³.",
+            "expectedPerformanceEn": "The 3 cm is the base altitude, so G = 6 × 3 = 18 cm². The 8 cm is the perpendicular solid height, so V = 18 × 8 = 144 cm³. Doubling the solid height while keeping the base fixed doubles the stack of congruent layers, giving 288 cm³.",
+            "understandingFocusDe": "Transfer auf eine andere Grundform und saubere Unterscheidung der beiden geometrischen Höhen; die Schichtungsbegründung erklärt die lineare Volumenänderung.",
+            "understandingFocusEn": "Transfer to a different base shape and clear distinction between its two geometric heights; the layer interpretation explains the linear volume change."
+          }
+        ]
+      }
+    }
+  ]
+}

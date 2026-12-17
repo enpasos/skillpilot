@@ -31,6 +31,54 @@ class SrsCardRulesTest {
     }
 
     @Test
+    void nationalDeckRequiresACountedOriginWithoutRelaxingStricterRules() {
+        var regular = Set.of("regular");
+        var basis = Set.of("regular", "preparation");
+        var special = Set.of("regular-only");
+        var scope = new SrsCardScope(false, special, special, regular, Set.of());
+        var cards = List.of(card("ordinary", "regular"), card("prep", "preparation"),
+                card("regular-only", "preparation"), card("missing", "outside"), card("empty"));
+        var national = scope.forCourse("deck", true, () -> basis, Set.of("preparation"));
+        var release = new SrsCardRelease(basis, regular).within(national);
+        assertThat(release.countedCards(cards)).containsExactly(cards.get(0), cards.get(1));
+        assertThat(cards.stream().filter(release::isReleased)).containsExactly(cards.getFirst());
+        assertThat(new SrsCardRelease(basis, basis).within(national).isReleased(cards.get(1))).isTrue();
+        assertThat(scope.forCourse("deck", false, Set::of, Set.of())).isSameAs(scope);
+        assertThat(SrsCardRelease.all().within(scope).countedCards(cards)).hasSize(4);
+    }
+
+    @Test
+    void conditionalProbabilityUsesTheEquivalentRegularGoalOnlyWhenTheOriginalIsAbsent() throws Exception {
+        String deckId = "ffbdd7a9-45c6-54f1-988c-58256ca05eeb";
+        String primary = "c3b9c561-dd83-5903-9ec6-49c7f51bafd5";
+        String other = "508292f2-671b-4fd3-acbf-53d705e44693";
+        var both = Set.of(primary, other);
+        var alternate = Set.of(other);
+        for (String language : List.of("de", "en")) {
+            String name = "de_gymnasium_math_flashcards_stochastics_core." + language + ".json";
+            var deck = SrsDeck.parse(Files.readAllBytes(Path.of("../curricula/DE/Gymnasium/memory-decks", name)), MAPPER);
+            var card = deck.cards(true).getFirst();
+            assertThat(card.id()).isEqualTo("math_stoch_c01");
+            var scope = SrsCardScope.UNCHANGED.forCourse(deckId, false, () -> alternate, Set.of());
+            var locked = new SrsCardRelease(alternate, Set.of()).within(scope);
+            assertThat(locked.isReleased(card)).isFalse();
+            var unit = deck.cardsForUnderstandingGoals(alternate, scope);
+            assertThat(unit).contains(card);
+            assertThat(locked.countedCards(unit).getFirst().understandingGoalIds()).containsExactly(other);
+            assertThat(new SrsCardRelease(alternate, alternate).within(scope).isReleased(card)).isTrue();
+            assertThat(deck.cardsForUnderstandingGoals(Set.of(primary), scope)).doesNotContain(card);
+            assertThat(deck.cards(true).getFirst().understandingGoalIds()).containsExactly(primary);
+            var ordinary = SrsCardScope.UNCHANGED.forCourse(deckId, false, () -> both, Set.of(primary));
+            assertThat(new SrsCardRelease(both, alternate).within(ordinary).isReleased(card)).isFalse();
+            assertThat(new SrsCardRelease(both, Set.of(primary)).within(ordinary).isReleased(card)).isTrue();
+            for (var counted : List.of(Set.<String>of(), alternate)) {
+                var national = SrsCardScope.UNCHANGED.forCourse(deckId, true, () -> counted, alternate);
+                assertThat(SrsCardRelease.all().within(national).countsCard(card)).isFalse();
+            }
+        }
+    }
+
+    @Test
     void originGoalIdsReplaceGoalTagsAndTagsRemainTheFallback() {
         SrsDeck deck = deck("""
                 {"cards":[

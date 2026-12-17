@@ -108,11 +108,163 @@ export const coachBackendSources = ['connectors/claude/v1/mcp/ClaudeV1CoachConte
 const cardSources = ['service/srs/SrsCardScope.java', 'service/srs/SrsCardRelease.java']
 const walkSources = [...coachBackendSources, ...cardSources]
 
+/**
+ * The recorded 18.06 runs have no school profile, composition view or plan. The
+ * new projection exits at the Gymnasium root check. With no national view and
+ * no stochastics deck, forCourse returns the old scope, project returns the original
+ * card, and cardsForUnderstandingGoals delegates to the original method.
+ * Bind these implementations and restore the exact inputs of the earlier
+ * checks. Coordinates are zero-based in the pinned source, last hunk first.
+ */
+function beforeNationalCourse(name: string, source: Buffer): Buffer | undefined {
+  const text = source.toString('utf8')
+  let lines: string[]
+  switch (name) {
+    case 'service/CompositionViewService.java':
+      if (sha(source) !== 'sha256:c2cd4069f7bfe613f0a90fd5bd3ded1ff0a65043cc22096c853c34b45f902a73') return undefined
+      lines = text.split('\n')
+      lines.splice(167, 107)
+      lines.splice(139, 9)
+      lines.splice(70, 1)
+      lines.splice(28, 2)
+      lines.splice(26, 1, 'import java.util.stream.Stream;')
+      return Buffer.from(lines.join('\n'))
+    case 'service/LearnerLearningPlanService.java':
+      if (sha(source) !== 'sha256:bfbb0d26190c4c34ec86f388136c44989353908279f513b0c1768568171e58aa') return undefined
+      lines = text.split('\n')
+      lines.splice(1770, 3, '            return plans.saveAndFlush(plan);')
+      lines.splice(991, 1)
+      return Buffer.from(lines.join('\n'))
+    case 'service/srs/SrsDeck.java':
+      if (sha(source) !== 'sha256:43911873227dbfe24aed0811f21fb68ca7c64fa3c9fa551f6f49e4c39cdb565c') return undefined
+      lines = text.split('\n')
+      lines.splice(105, 7)
+      return Buffer.from(lines.join('\n'))
+    case 'service/srs/SrsCardRelease.java':
+      if (sha(source) !== 'sha256:cb2aa9392cea8db147b60e2f14abc7c79b2f62e03820283446be4ff1409b1dae') return undefined
+      lines = text.split('\n')
+      lines.splice(92, 3,
+        '        if (!countsCard(card)) {',
+        '            return false;',
+        '        }')
+      lines.splice(88, 1, '                : cards.stream().filter(this::countsCard).toList();')
+      lines.splice(73, 5, '        if (card == null || !scope.includes(card)) return false;')
+      lines.splice(19, 2,
+        ' * before. Cards without understanding goals stay in the deck. No card state is',
+        ' * written for an exclusion.</p>')
+      lines.splice(3, 1)
+      return Buffer.from(lines.join('\n'))
+    case 'service/srs/SrsCardScope.java':
+      if (sha(source) !== 'sha256:5ed1f48da8600d90360b16c604f8213e9052dc673ce62d79151b8a877ea792c8') return undefined
+      lines = text.split('\n')
+      lines.splice(94, 2)
+      lines.splice(93, 0, '        if (!wholeDeck && !cards.contains(card.id())) return true;')
+      lines.splice(69, 23)
+      lines.splice(12, 7, '        Set<String> preparations) {')
+      lines.splice(4, 2)
+      return Buffer.from(lines.join('\n'))
+    case 'service/LearnerService.java':
+      // Only a stored Gymnasium plan can retain the server's flow state on a settings save.
+      if (sha(source) !== 'sha256:02d87c6fac98ed132690de7f71d1738cf10e2c017667c6874e34d16a494e6003') return undefined
+      lines = text.split('\n')
+      lines.splice(7820, 9)
+      lines.splice(7816, 1,
+        '            finalConfig = SubjectExtensionScope.mergeCockpitSettings(',
+        '                    mutablePersonalCurriculumPayload(learner.getPersonalCurriculum()), submitted);')
+      lines.splice(7813, 1)
+      if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:ce7e6e4b9ae42782944355100cdb6550ae34f26284af37b3ee2cae2ce322d37d') return undefined
+      lines = lines.join('\n').replaceAll('getGoalProjection(learner)',
+        'getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum())').split('\n')
+      // Restore the line breaks without changing any coordinates until all calls have been handled.
+      for (const position of [11553, 6499, 4961, 4918]) lines[position] =
+        '        GoalProjection projection = getGoalProjection(\n                curriculumId,\n                learner.getPersonalCurriculum());'
+      for (const position of [11332, 9662, 9518]) lines[position] =
+        '        GoalProjection projection = getGoalProjection(curriculumId, learner.getPersonalCurriculum());'
+      for (const position of [7433, 5602]) lines[position] =
+        '            GoalProjection projection = getGoalProjection(\n                    learner.getSelectedCurriculum(),\n                    learner.getPersonalCurriculum());'
+      for (const position of [6042, 6016, 5440, 5035, 5012]) lines[position] =
+        '        GoalProjection projection = getGoalProjection(\n                learner.getSelectedCurriculum(), learner.getPersonalCurriculum());'
+      lines.splice(17977, 1)
+      lines.splice(17927, 5)
+      lines.splice(17908, 1)
+      lines.splice(17906, 1, '        restoreImportedPlannedGoals(existing, data.plannedGoals());')
+      lines.splice(15694, 6)
+      lines.splice(15670, 4)
+      lines.splice(15556, 13)
+      lines.splice(15261, 1, '                courseExcludedTaskIds, courseExcludedTargets);')
+      lines.splice(15223, 5)
+      lines.splice(15202, 3,
+        '                String course = ignoreCourseFilters || WITHOUT_COURSE_RULE_OF_TASKS.get() ? null',
+        '                        : courseOfTaskRule(l, effectiveFilterIds);')
+      lines.splice(15129, 1)
+      lines.splice(15097, 5)
+      lines.splice(14964, 101)
+      lines.splice(14930, 1)
+      lines.splice(14917, 1)
+      lines.splice(14902, 2, '     * suspension for REQUIRES_NEW; it stores no learner/mastery/session state.')
+      lines.splice(14895, 2)
+      lines.splice(13539, 1,
+        '            visibleGoals = getFilteredGoals(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());')
+      lines.splice(11770, 1,
+        '            goalProjection = getGoalProjection(curriculumId, learner.getPersonalCurriculum());')
+      lines.splice(11739, 1, '                : getGoalProjection(curriculumId, learner.getPersonalCurriculum());')
+      lines.splice(11732, 1,
+        '            GoalProjection focusProjection = getGoalProjection(',
+        '                    curriculumId,',
+        '                    learner.getPersonalCurriculum());')
+      lines.splice(8828, 3,
+        '        GoalProjection projection = getGoalProjection(',
+        '                learner.getSelectedCurriculum(),',
+        '                projectedConfigJson);')
+      lines.splice(7656, 1,
+        '        GoalProjection projection = getGoalProjection(landscapeId, learner.getPersonalCurriculum());')
+      lines.splice(7476, 1,
+        '            GoalProjection projection = getGoalProjection(',
+        '                    curriculumId,',
+        '                    learner.getPersonalCurriculum());')
+      lines.splice(7347, 1,
+        '            projection = getGoalProjection(curriculumId, learner.getPersonalCurriculum());')
+      lines.splice(5991, 5)
+      lines.splice(5981, 1,
+        '                    || block.focusGoalIds().isEmpty() || block.focusGoalIds().stream().anyMatch(Objects::isNull)) {')
+      lines.splice(5975, 5)
+      lines.splice(5965, 2,
+        '     * blocks with exactly these foci. This is what a stored or restored plan, or the stored state')
+      lines.splice(5934, 7)
+      lines.splice(5923, 7)
+      lines.splice(5919, 2,
+        '        GoalProjection projection = getGoalProjection(',
+        '                curriculumId,',
+        '                learner.getPersonalCurriculum());',
+        '')
+      lines.splice(4774, 1,
+        '            visibleGoals = getFilteredGoals(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());')
+      lines.splice(4141, 1, '        return getGoalProjection(curriculumId, learner.getPersonalCurriculum());')
+      lines.splice(3665, 1,
+        '        GoalProjection projection = getGoalProjection(',
+        '                learner.getSelectedCurriculum(),',
+        '                learner.getPersonalCurriculum());')
+      lines.splice(3627, 1,
+        '        GoalProjection projection = getGoalProjection(',
+        '                lockedLearner.getSelectedCurriculum(), lockedLearner.getPersonalCurriculum());')
+      lines.splice(3365, 1,
+        '            cards = SrsCardRelease.all().within(reviewedCardScope(projection, deckId)).countedCards(cards);')
+      lines.splice(3356, 2, '            List<SrsCard> byGoal = deck.cardsForUnderstandingGoals(atoms);')
+      lines.splice(2303, 10,
+        '        var scope = SrsCardScope.forDeck(deck, projection.compositionViewIds(),',
+        '                () -> countedCardOriginGoals(projection),',
+        '                projection.learningScope() == null ? Set.of() : projection.learningScope().requiredByPaths().keySet());')
+      return Buffer.from(lines.join('\n'))
+    default: return source
+  }
+}
+
 function backendSource(courseDir: string, name: string) {
   return sha(readFileSync(resolve(courseDir, '../../../..', 'backend/src/main/java/com/skillpilot/backend', name)))
 }
 
 const learnerSource = 'service/LearnerService.java'
+const recordedAlgebraCardScope = 'sha256:c5057da09613c790e981ff1ff8932d0ec9fb446b7d285ec4d2f12d743f32c44c'
 const currentAlgebraCatalog = 'sha256:c359359ad4ea5e26824dcfae8520cc3805ea78b99dfa76449fe76794b186c220'
 const firstAlgebraCatalog = 'sha256:f3c2f71e6ae9f2b03a7b4ae0de491b67c452dd8dc9ed31bea5f4f3caa7981b6d'
 
@@ -124,11 +276,13 @@ const firstAlgebraCatalog = 'sha256:f3c2f71e6ae9f2b03a7b4ae0de491b67c452dd8dc9ed
  */
 export function unchangedAlgebraCardBranch(name: string, recorded: string | undefined, source: Buffer,
   course: SkillLandscape, recordedCatalogs: readonly string[]): boolean {
-  if (name !== 'service/srs/SrsCardScope.java' || course.landscapeId !== '3bdc6a37-9468-50ab-aee4-0a6180db477b'
-    || recorded !== 'sha256:c5057da09613c790e981ff1ff8932d0ec9fb446b7d285ec4d2f12d743f32c44c'
-    || sha(source) !== 'sha256:4712ac4b0a6c39b99898b38aee4e86a2e9414f3858e08f0db0f96f3d827b5602') return false
+  const previousScope = beforeNationalCourse(name, source)
+  if (!previousScope || course.goals.some(goal => goal.id === 'ffbdd7a9-45c6-54f1-988c-58256ca05eeb')
+    || name !== 'service/srs/SrsCardScope.java' || course.landscapeId !== '3bdc6a37-9468-50ab-aee4-0a6180db477b'
+    || recorded !== recordedAlgebraCardScope
+    || sha(previousScope) !== 'sha256:4712ac4b0a6c39b99898b38aee4e86a2e9414f3858e08f0db0f96f3d827b5602') return false
   // The new cards affect only the reviewed mechanics deck. Recover its exact previous scope first.
-  const beforeStopping = source.toString('utf8')
+  const beforeStopping = previousScope.toString('utf8')
     .replace(',\n                            "physics_e1_drop_log", "physics_e_cov_012"', '')
     .replace('        boolean stopping = views.contains("de-bw-gym-seki-physics")\n                || views.contains("de-bw-gym-physics-gk") || views.contains("de-bw-gym-physics-lk")\n                || views.contains("merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk")\n                || views.contains("merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk");\n', '')
     .replace(' || stopping', ' || views.contains("de-bw-gym-seki-physics")\n                        || views.contains("de-bw-gym-physics-gk") || views.contains("de-bw-gym-physics-lk")\n                        || views.contains("merged:de-bw-gym-physics-gk+de-bw-gym-physics-lk")\n                        || views.contains("merged:de-bw-gym-physics-lk+de-bw-gym-physics-gk")')
@@ -251,17 +405,20 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
     || course.goals.some(goal => Object.hasOwn(goal.extendedData ?? {}, 'individualAssessmentGoalIds')
       || Object.hasOwn(goal.extendedData ?? {}, 'regularOriginCardIds')
       || [...goal.contains, ...goal.requires].some(id => !ids.has(id)))) return false
-  // These four sources are identical in both recording commits and in the reviewed revision.
+  // Check the exact previous bindings, including the original deck lookup and both plan services.
   for (const [file, hash] of Object.entries({
+    'srs/SrsDeck': '1095ba9e3bdcebc59ffc3fead73ecee72a025b20aa80bc8901918443ed9f7880',
+    LearnerLearningPlanService: 'a4e85f0bb94a4b3292e7e425f95840a91e81ae1222b0823affe407bd81b8c7f3',
     CompositionViewService: '9dc8d015b239dcc8a62c081a77da17e7dada5d0b6bb9bfecfefef36a6724059b',
     DeclaredCourseUnits: '0e695d3db9fdd824aed48d6875595b40d6b78cb786f294c414e30dece06be6b7',
     CatalogUnitsByRule: '844725a5f7ac864279671c38894f55774afd64be45d3e6a5b2f8e0f773d65b7f',
     CatalogLearningUnits: '14dd29fbece8701c7ead3a577baec45ae8120ffdffacc0ff6e27ec45e562e155',
-  })) if (backendSource(courseDir, 'service/' + file + '.java') !== 'sha256:' + hash) return false
-  // The recorded learners have no plan and this catalog contributes no placement order.
-  // Guard both the sole caller of the new fallback and the code building that order.
-  if (backendSource(courseDir, 'service/LearnerLearningPlanService.java') !==
-      'sha256:a4e85f0bb94a4b3292e7e425f95840a91e81ae1222b0823affe407bd81b8c7f3') return false
+  })) {
+    const name = 'service/' + file + '.java'
+    const bytes = readFileSync(resolve(courseDir, '../../../..', 'backend/src/main/java/com/skillpilot/backend', name))
+    const previous = beforeNationalCourse(name, bytes)
+    if (!previous || sha(previous) !== 'sha256:' + hash) return false
+  }
   if (backendSource(courseDir, 'service/PreparationPlacement.java') !==
       'sha256:43c63051d76fcf627566d1a991b466478b1576079b6863d7824507e1932ab5b0') return false
   // Follow CompositionViewService.loadRepositoryViewIndex, including nested files and ID normalization.
@@ -412,8 +569,18 @@ function backendForCourse(courseDir: string, course: SkillLandscape) {
     const source = readFileSync(resolve(repository, 'backend/src/main/java/com/skillpilot/backend', name))
     if (sha(source) === recorded) return true
     if (resolve(courseDir) !== resolve(repository, 'curricula/US/MIT_OCW/18.06-aligned')) return false
-    if (name !== learnerSource) return unchangedAlgebraCardBranch(name, recorded, source, course, recordedCatalogs)
-    const prior = beforeBlockAssessment(courseDir, source)
+    if (name === 'service/srs/SrsCardScope.java') return unchangedAlgebraCardBranch(name, recorded, source, course, recordedCatalogs)
+    const previousSource = beforeNationalCourse(name, source)
+    if (!previousSource) return false
+    if (name === 'service/srs/SrsCardRelease.java') {
+      const scope = 'service/srs/SrsCardScope.java'
+      const bytes = readFileSync(resolve(repository, 'backend/src/main/java/com/skillpilot/backend', scope))
+      return sha(previousSource) === recorded && unchangedAlgebraCardBranch(scope,
+        recordedAlgebraCardScope, bytes, course, recordedCatalogs)
+        && (standalone ??= standaloneAlgebra(courseDir, course))
+    }
+    if (name !== learnerSource) return false
+    const prior = beforeBlockAssessment(courseDir, previousSource)
     const ranked = prior && beforePlanRanking(prior)
     const preparation = ranked && beforeViewPreparation(ranked)
     const previous = preparation && beforeViewCardGate(preparation)

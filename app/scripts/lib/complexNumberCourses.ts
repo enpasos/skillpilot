@@ -108,6 +108,7 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
   }
   const offers: Record<string, string> = {}
   const counts = { GK: 0, LK: 0, joint: 0 }
+  const formerNationalGk = new Set(['de-de-gym-math-gk', 'de-de-gym-sekii-math-gk'])
   const paths = Object.keys(sources).filter(path => path.endsWith('.view.json'))
   assert.equal(paths.length, views.length)
   for (const { viewIds, projection } of configurations) {
@@ -121,6 +122,17 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
     assert(!targets.includes(previous) && !owners(previous).length, name)
     const common = owners(deck).length > 0
     const advanced = owners(matrix).length > 0
+    // Both national GK profiles now finish without the complex-number extension.
+    // Its two tasks and its cards stay available in the LK and the joint course.
+    if (viewIds.some(id => id.startsWith('de-de-gym-'))) {
+      const offered = viewIds.some(id => id.endsWith('-lk'))
+      assert.equal(common, offered, name)
+      assert.equal(advanced, offered, name)
+      if (viewIds.length === 1 && formerNationalGk.has(viewIds[0])) {
+        assert(!targets.some(id => covered.includes(id) || id === product), name)
+        formerNationalGk.delete(viewIds[0])
+      }
+    }
     assert.equal(owners(core).length, Number(common), name)
     assert.equal(owners(extension).length, Number(common && advanced), name)
     if (!common) continue
@@ -150,6 +162,7 @@ export function checkComplexNumberCourses(math: SkillLandscape, context: Knowled
     const path = paths[i]
     offers[path.split('/').at(-1)!.replace('.view.json', '')] = sources[path]
   }
-  assert.deepEqual(counts, { GK: 14, LK: 14, joint: 14 })
+  assert.equal(formerNationalGk.size, 0)
+  assert.deepEqual(counts, { GK: 12, LK: 14, joint: 14 })
   return { files, offers, goals, goalExercises: [practice.slice('curricula/'.length)] }
 }

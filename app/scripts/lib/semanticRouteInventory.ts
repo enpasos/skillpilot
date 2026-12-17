@@ -148,7 +148,9 @@ export function deriveSemanticRouteProfiles(
       // Preserve Mathematics' established explicit stage boundary. Other scopes
       // use the validator's canonical-node convention: common prerequisite atoms
       // may prove paths, while the selected curricular goals stay QA-scope local.
-      routeGoalSelector: qaStageOnly ? (goal) => ownGoal(goal) && profile.clusterSelector(goal) : undefined,
+      routeGoalSelector: qaStageOnly ? (goal) => ownGoal(goal) && (profile.clusterSelector(goal)
+        || (profile.priorStageSupport?.(goal) === true && (semanticKindByGoalId.get(goal.id) === 'curricularAtomic'
+          || profile.motivationAnchorGoalIds.includes(goal.id)))) : undefined,
       goalSelector: (goal) => ownGoal(goal) && profile.clusterSelector(goal)
         && semanticKindByGoalId.get(goal.id) === 'curricularAtomic',
       required: scopeById.get(profile.profileId)!.status === 'required',

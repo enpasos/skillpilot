@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
-from copy import deepcopy
+from copy import copy, deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -55,8 +55,10 @@ def structure(identifier, label, children):
 class Normalizer:
     path_closings = ()
 
-    def __init__(self, root=ROOT, *, before_path_a=None):
+    def __init__(self, root=ROOT, *, before_path_a=None, before_course=False):
         self.root = Path(root)
+        if before_course and before_path_a is not None:
+            raise ValueError('Select only one Mathematics catalog predecessor')
         self.goals = {}
         self.he_introductory_analysis = read(self.root / 'app/scripts/config/math-he-e-analysis-groups.json')
         self.he_q1_analysis = read(self.root / 'app/scripts/config/math-he-q1-analysis-groups.json')
@@ -77,9 +79,19 @@ class Normalizer:
             self.path_closings = ()
             self.path_previous_requires = {}
         self.math_atoms = set()
+        self.course_predecessor = {}
+        self.predecessor_prerequisite_cache = {}
         for path in (self.root / 'curricula/DE/Gymnasium/canonical').glob('*.json'):
-            if before_path_a is not None and path.name == 'DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json':
-                goals = before_path_a['goals']
+            if path.name == 'DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json':
+                if before_path_a is not None:
+                    goals = before_path_a['goals']
+                else:
+                    from math_course_predecessor import catalog_before_math_course
+                    current = read(path)
+                    published = catalog_before_math_course(current, self.root)['goals']
+                    goals = published if before_course else current['goals']
+                    if not before_course:
+                        self.course_predecessor = {g['id']: g for g in published}
             else:
                 goals = read(path).get('goals', [])
             self.goals.update({g['id']: g for g in goals})
@@ -98,6 +110,7 @@ class Normalizer:
         self.placements = {}
         self.support_places = {}
         self.acquisitions = []
+        self.course_preparation_changes = []
         self.order_conflicts = []
         self.acquisition_repairs = []
         self.prerequisite_cache = {}
@@ -682,8 +695,7 @@ class Normalizer:
         jurisdiction = scope.get('jurisdiction')
         return not jurisdiction or not jurisdictions or jurisdiction in jurisdictions
 
-    def declare_orders(self, view, report_conflicts=True):
-        self.report_order_conflicts = report_conflicts
+    def order_scope(self, view):
         roles = self.atomic_roles(view['rootNodes'])
         seeds = {g for g, role in roles.items()
                  if role == 'target' and self.goal_applies(g, view['scope'])}
@@ -699,8 +711,11 @@ class Normalizer:
                 if required not in learning:
                     learning.add(required)
                     queue.append(required)
-        self.order_learning = learning
-        self.order_targets = {g for g, role in roles.items() if role == 'target' and g in learning}
+        return learning, {g for g, role in roles.items() if role == 'target' and g in learning}
+
+    def declare_orders(self, view, report_conflicts=True):
+        self.report_order_conflicts = report_conflicts
+        self.order_learning, self.order_targets = self.order_scope(view)
         self.order_view_id = view['viewId']
         for node in view['rootNodes']:
             self.explicit_orders(node)
@@ -1735,7 +1750,7 @@ class Normalizer:
         if self.atomic_roles(view['rootNodes']) != roles:
             raise ValueError('Presentation cleanup changed canonical atomic roles: ' + view['viewId'])
 
-    def add_acquisition_places(self, view):
+    def add_acquisition_places(self, view, *, only=None):
         """Add honest support places only for proven canonical prerequisites.
 
         The runtime opt-in never changes enrollment: only authoritative L may
@@ -1930,6 +1945,10 @@ class Normalizer:
                         prerequisiteGoalId=latest_goal, afterPlace=list(earliest_place),
                         requiredByPath=paths[atom], beforePlace=list(required_at)))
             acquisition_places[atom] = place
+            # A course revision needs the full demand windows above but only
+            # adds missing places. Existing published sections keep their IDs.
+            if only is not None and atom not in only:
+                continue
             for node, _, old_stage, old_unit in occurrences[atom]:
                 if node.get('acquisitionPlacement') and old_stage and old_unit and self.placement_rank((old_stage, old_unit))[:2] != self.placement_rank(place)[:2]:
                     node.pop('acquisitionPlacement')
@@ -3444,6 +3463,73 @@ class Normalizer:
         entry.pop('acquisitionPlacement', None)
 
     def normalize(self, value):
+        if getattr(self, 'course_predecessor', None) and value['viewId'].startswith('de-de-'):
+            from canonical_school_course import project
+            return project(value)
+        if not getattr(self, 'course_predecessor', None):
+            return self.normalize_legacy(value)
+        # Replay the verified Land timetable before applying the live graph.
+        # The sources and containment hierarchy are unchanged. Share their
+        # indexes and conflict reports, never a prerequisite closure across editions.
+        prior = copy(self)
+        prior.goals = self.goals | self.course_predecessor
+        prior.prerequisite_cache = self.predecessor_prerequisite_cache
+        return self.refresh_course_preparations(prior.normalize_legacy(value), prior)
+
+    def refresh_course_preparations(self, view, prior):
+        """Preserve each published Land placement unless its preparation demand changed."""
+        before, former_targets = prior.order_scope(view)
+        current, targets = self.order_scope(view)
+        needed = (current - targets) & self.math_atoms
+        former = (before - former_targets) & self.math_atoms
+        retired = former - needed
+
+        def acquisitions():
+            groups = [view['rootNodes']]
+            for entries in groups:
+                for entry in entries:
+                    if entry['kind'] == 'structure':
+                        groups.append(entry['children'])
+                    elif entry.get('acquisitionPlacement'):
+                        yield entries, entry
+
+        # Passive references retain published addresses for saved plans.
+        for _, node in acquisitions():
+            if node['goalId'] in retired:
+                node.pop('acquisitionPlacement')
+        missing = needed - {node['goalId'] for _, node in acquisitions()}
+        if missing:
+            self.add_acquisition_places(view, only=missing)
+            self.integrate_acquisition_contexts(view)
+        # Inside a topic the entries have no separate childOrder. Show a
+        # new preparation just before the first sibling that requires it,
+        # preserving the relative order of every published entry.
+        added = needed - former
+        places = list(acquisitions())
+        for entries, entry in places:
+            if entry['goalId'] not in added:
+                continue
+            for i, sibling in enumerate(entries):
+                if sibling is entry:
+                    break
+                if sibling['kind'] == 'structure' or (sibling.get('projectionRole') == 'prerequisiteOnly'
+                                                       and not sibling.get('acquisitionPlacement')):
+                    continue
+                atoms = self.atoms(sibling['goalId']) if sibling['kind'] == 'canonicalSubtree' else {sibling['goalId']}
+                if any(ref.split(':')[-1] == entry['goalId']
+                       for atom in atoms & current for ref in self.goals[atom].get('requires', [])):
+                    entries.remove(entry)
+                    entries.insert(i, entry)
+                    break
+        if Counter(node['goalId'] for _, node in places) != Counter(needed):
+            raise ValueError(f"{view['viewId']}: missing, extra or repeated Mathematics preparation")
+        if former != needed:
+            self.course_preparation_changes.append(dict(viewId=view['viewId'],
+                retainedAsPassiveReferences=sorted(retired), newAcquisitions=sorted(added)))
+        self.declare_orders(view)
+        return view
+
+    def normalize_legacy(self, value):
         self.current_view_id = value['viewId']
         try:
             base = self.place_complex_applications(self.normalize_base_view(value))
@@ -3659,9 +3745,11 @@ def main():
             placementDecisions=decisions, earlierLearningPlaces=normalizer.moves,
             prerequisiteAcquisitionPlacements=normalizer.acquisitions,
             acquisitionContextRepairs=normalizer.acquisition_repairs,
+            coursePreparationChanges=normalizer.course_preparation_changes,
             unresolvedLearningWindows=normalizer.learning_window_conflicts,
             unresolvedContiguousGrouping=normalizer.order_conflicts,
-            policy='Source mappings take precedence; no source semester is invented. Unspecified content retains an editorial placement.')))
+            policy='Source mappings take precedence. No source semester is invented. Unspecified content retains an editorial placement. '
+                   'Placement paths describe the graph used at each authoring step. Course preparation changes record the final Land revision.')))
     print(f'Mathematics stage views: {len(changes)} differences')
     print(f'Unresolved learning windows: {len(normalizer.learning_window_conflicts)}; grouping conflicts: {len(normalizer.order_conflicts)}')
     if args.check and (changes or normalizer.learning_window_conflicts or normalizer.order_conflicts):
