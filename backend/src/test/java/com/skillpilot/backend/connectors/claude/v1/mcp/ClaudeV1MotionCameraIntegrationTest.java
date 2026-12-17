@@ -61,7 +61,7 @@ class ClaudeV1MotionCameraIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(views.stream().flatMap(v -> Stream.of(v.replaceFirst("^merged:", "").split("[+]")))
                 .filter(v -> v.contains("-physics-")).toList()).containsExactlyInAnyOrderElementsOf(expected);
         PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
-        assertThat(scope.seedAtomicGoalIds()).contains(CAMERA, MEASURE, UNIFORM, AREA, TANGENT, ERRORS, BOUNDS)
+        assertThat(scope.seedAtomicGoalIds()).contains(CAMERA, MEASURE, UNIFORM, AREA, TANGENT, ERRORS, BOUNDS, MOTION_CLOSING)
                 .containsAll(CORE_EXAMS);
         var before = learnerService.getMastery(learnerId);
         for (String id : List.of(CAMERA, MEASURE, UNIFORM, AREA, TANGENT, ERRORS, BOUNDS)) {
@@ -131,15 +131,16 @@ class ClaudeV1MotionCameraIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(next).isIn(PROTOCOL, FREE_FALL);
         motionTrace.add(Map.of("step", "continue", "anotherTask", true));
         passMotionAssessment(context(), next, next.equals(PROTOCOL) ? 20 : 26);
+        // The next visit has an explicit assignment of the four individual exams.
+        // This fixture changes only the saved focus. The joint task is a different assignment.
+        learnerService.setPlannedGoals(learnerId, new LinkedHashSet<>(CORE_EXAMS));
         newChat();
-        // These four assessments remain independent of E.1 part A. A learner may ask
-        // for an offered assessment explicitly, even with AutoPilot enabled.
+        assertThat(focusIds()).containsExactlyInAnyOrderElementsOf(CORE_EXAMS);
         for (String id : CORE_EXAMS) {
-            var unit = id.equals(CORE_EXAMS.getFirst()) ? "he-physics-topic-1e9ec823-384b-5e5f-974c-4ce224d05c19" : "physics-e-phase";
-            assertThat(descend(chain(section(walk, unit, null)))).as("reach %s", unit).isTrue();
             JsonNode offer = context();
+            assertThat(frontierIds(offer)).doesNotContain(MOTION_CLOSING);
             if (!id.equals(activeId(offer))) {
-                assertThat(frontierIds(offer)).as("reached %s", unit).contains(id);
+                assertThat(frontierIds(offer)).contains(id);
                 write(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, offer, Map.of("goalId", id, "redirect", !activeId(offer).isBlank()));
             }
             var attempt = context();
@@ -151,6 +152,8 @@ class ClaudeV1MotionCameraIntegrationTest extends ClaudeV1SectionWalkSupport {
         var result = learnerService.getMastery(learnerId);
         for (String id : CORE_EXAMS) assertThat(result).containsEntry(id, 1.0);
         assertThat(result).containsEntry(CAMERA, 1.0);
+        assertThat(result.getOrDefault(MOTION_CLOSING, 0.0)).isZero();
+        assertThat(descend(chain(section(walk, "physics-e-phase", null)))).isTrue();
         var proceed = context();
         String option = chooseGoal(proceed, autoPilot);
         assertThat(option).isNotBlank().isNotIn(CORE_EXAMS).isNotEqualTo(CAMERA);

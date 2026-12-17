@@ -300,6 +300,7 @@ LAW = "262f807a-30d0-503e-986f-856cbd048e8e"
 HANDOVER = "627f0953-1c61-5215-922e-158b39b78428"
 PROTOCOL = "a8dc0290-9f80-5763-8943-e16b8d2aa860"
 HE_FOLLOW = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"
+MOTION_CLOSING = "eb19a416-1df6-5016-b7ef-1f0b99d42c46"
 MECHANICS_DECK = "9f2f5ab8-0ae4-5792-b831-82a05af5895c"
 
 
@@ -355,6 +356,11 @@ def acceleration_prior_bytes(path):
     pins, records = acceleration_records()
     name = path.rsplit("/", 1)[-1]
     raw = (authoring.ROOT / path).read_bytes()
+    if MOTION_CLOSING.encode() in raw:
+        view = json.loads(raw)
+        if encoded(view) != raw:
+            raise AssertionError("Unexpected view encoding: " + name)
+        raw = encoded(authoring.graph.without_motion_closing(view))
     if name in records:
         raw = restore(raw, records[name])
     if hashlib.sha256(raw).hexdigest() != pins[path]:
@@ -1027,6 +1033,8 @@ def retained_authority_seeds(view, roles, baseline):
     allowed_new_task.update(motion_delta(view, roles))
     allowed_new_task.update(motion_placement_delta(view))
     allowed_new_task.update(acceleration_delta(view, roles))
+    if {EARLY_MEASUREMENT, *MOTION_TASKS} <= roles["target"]:
+        allowed_new_task.add(MOTION_CLOSING)
     allowed_new_task.update(quantum_pairs_delta(view, roles))
     allowed_new_task.update(arrow_delta(view, roles))
     allowed_new_task.update(force_balance_delta(view, roles))
@@ -1112,10 +1120,61 @@ class PhysicsStageAuthoring(unittest.TestCase):
                                                    "matchType": "partial", "reviewDecisionId": row["id"]}])
         self.assertEqual(authoring.graph.GOALS[FILM]["examData"]["coveredGoalIds"], [MEAN])
 
+    def test_one_cart_closing_after_all_four_regular_targets(self):
+        graph = authoring.graph
+        counts = collections.Counter()
+        for filename, view in self.views.items():
+            with self.subTest(view=filename):
+                entries = [n for n in graph.walk(view["rootNodes"]) if "goalId" in n]
+                roles = graph.role_atoms(view)
+                required = {EARLY_MEASUREMENT, *MOTION_TASKS}
+                expected = required <= roles["target"]
+                actual = [n for n in entries if n["goalId"] == MOTION_CLOSING]
+                self.assertEqual(actual, [{"kind": "goalEntry", "goalId": MOTION_CLOSING}] if expected else [])
+                self.assertEqual(MOTION_CLOSING in roles["target"], expected)
+                self.assertNotIn(MOTION_CLOSING, roles["prerequisiteOnly"])
+                if not expected:
+                    continue
+                section, = [s for s in view_sections(view).values() if actual[0] in s["children"]]
+                counts[section["id"]] += 1
+                ids = [r.get("goalId", r.get("id")) for r in section["children"]]
+                if section["id"] == "physics-motion-and-acceleration":
+                    self.assertEqual(ids[-2:], ["physics-motion-speed", MOTION_CLOSING])
+                    speed = section["children"][-2]
+                    self.assertEqual([r["goalId"] for r in speed["children"]], [graph.MOTION_TANGENT, HE_FOLLOW])
+                else:
+                    self.assertEqual(section["id"], "physics-e-phase")
+                    self.assertEqual(ids.index(MOTION_CLOSING), ids.index(HE_FOLLOW) + 1)
+                regular = [n["goalId"] for n in entries if n.get("projectionRole") != "prerequisiteOnly"]
+                for goal in required:
+                    self.assertLess(regular.index(goal), regular.index(MOTION_CLOSING))
+        self.assertEqual(counts, {"physics-motion-and-acceleration": 24, "physics-e-phase": 8})
+
+    def test_joint_cart_rejects_repeated_moved_or_unearned_reference(self):
+        for change in ("duplicate", "moved", "inside speed", "role", "preparation"):
+            with self.subTest(change=change):
+                view = copy.deepcopy(self.views["de-de-gym-physics-gk.view.json"])
+                sections = view_sections(view)
+                rows = sections["physics-motion-and-acceleration"]["children"]
+                speed = sections["physics-motion-speed"]["children"]
+                self.assertEqual(rows[-1], {"kind": "goalEntry", "goalId": MOTION_CLOSING})
+                if change == "duplicate":
+                    rows.append(copy.deepcopy(rows[-1]))
+                elif change == "moved":
+                    rows[-2], rows[-1] = rows[-1], rows[-2]
+                elif change == "inside speed":
+                    speed.append(rows.pop())
+                elif change == "role":
+                    rows[-1]["projectionRole"] = "prerequisiteOnly"
+                else:
+                    speed[0]["projectionRole"] = "prerequisiteOnly"
+                with self.assertRaises(ValueError):
+                    authoring.graph.motion_generation_input(view)
+
     def test_acceleration_keeps_cart_roles_and_places(self):
         graph = authoring.graph
         for filename, before in self.cart_views.items():
-            view = self.views[filename]
+            view = graph.without_motion_closing(self.views[filename])
             with self.subTest(view=filename):
                 roles = graph.role_atoms(before)
                 added = acceleration_delta(before, roles)
@@ -1134,7 +1193,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 self.assertEqual(graph.role_atoms(view), {"target": roles["target"] | added,
                                                            "prerequisiteOnly": support})
                 self.assert_acceleration_places(before, view, added)
-                self.assertEqual(encoded(graph.author_motion_tasks(graph.motion_generation_input(view))), encoded(view))
+                self.assertEqual(encoded(graph.author_motion_tasks(graph.motion_generation_input(view))),
+                                 (authoring.DIRECTORY / filename).read_bytes())
 
     def assert_acceleration_places(self, before, view, added):
         old, new = map(view_sections, (before, view))
@@ -1268,7 +1328,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 ("he-gk", "physics-e-phase", "task")):
             filename = f"de-{name}.view.json"
             with self.subTest(view=filename, change=change):
-                view = copy.deepcopy(self.views[filename])
+                view = copy.deepcopy(authoring.graph.without_motion_closing(self.views[filename]))
                 node = view_sections(view)[section]
                 rows = node["children"]
                 if change == "support":
@@ -1301,7 +1361,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
         for state in ("sl", "sn", "st"):
             for change in ("order", "preparation", "assessment"):
                 with self.subTest(state=state, change=change):
-                    view = copy.deepcopy(self.views[f"de-{state}-gk.view.json"])
+                    view = copy.deepcopy(authoring.graph.without_motion_closing(self.views[f"de-{state}-gk.view.json"]))
                     sections = view_sections(view)
                     speed = sections["physics-motion-speed"]["children"]
                     if change == "order":

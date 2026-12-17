@@ -284,6 +284,7 @@ MOTION_CORE = ("ce431132-dfc4-42c2-aff6-bd72035190f8",
                "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
                "1e459a1b-4159-5049-84eb-9928129c1610")
 MOTION_TANGENT = "bf8517a9-142b-5789-826a-767f3b277998"
+MOTION_CLOSING = "eb19a416-1df6-5016-b7ef-1f0b99d42c46"
 MOTION_MEASUREMENT = "cd182a3c-be23-5f5a-87f6-0898ea16cb74"
 MOTION_DECK = "9f2f5ab8-0ae4-5792-b831-82a05af5895c"
 MOTION_PRACTICE = {"DE-BY": "physics-by-practice-8", "DE-BE": "physics-be-unit-q-practice"}
@@ -519,6 +520,15 @@ def motion_tasks():
     members[index:index + 1] = measured
     if tuple(child for child in members if child in MOTION_CORE) != MOTION_CORE:
         raise ValueError("Check the membership and order of the S1.06 core")
+    if members.pop() != MOTION_CLOSING or MOTION_CLOSING in members:
+        raise ValueError("S1.06 needs one closing task at the end")
+    closing = GOALS[MOTION_CLOSING]
+    exam = closing.get("examData", {})
+    required = [*MOTION_CORE, MOTION_TANGENT]
+    if (closing.get("requires") != required[2:] or exam.get("coveredGoalIds") != required
+            or exam.get("reviewStatus") != "released" or not exam.get("taskContent")
+            or not {"GK", "LK"} <= set(closing["tags"])):
+        raise ValueError("Invalid S1.06 closing assessment")
     for child in members:
         task = GOALS[child]
         exam = task.get("examData")
@@ -1335,7 +1345,7 @@ def join_motion_topic(view):
 
 def motion_generation_input(view):
     """The source-year planners see the original references. Rebuild the unit's own tasks after selection."""
-    view = undo_acceleration(view)
+    view = undo_acceleration(without_motion_closing(view))
     # Check before unpacking. The planner strips the diagram tasks and
     # would otherwise silently turn a preparation into a regular assessment.
     for section in walk(view["rootNodes"]):
@@ -1380,8 +1390,41 @@ def motion_generation_input(view):
     return result
 
 
+def motion_closing_place(view):
+    """Keep the joint assessment outside the individual speed assignment."""
+    sections = {n["id"]: n for n in walk(view["rootNodes"]) if "id" in n}
+    lesson = owner(sections, HE_FOLLOW)
+    if GROUP in sections and SPEED in sections and lesson is sections[SPEED]["children"]:
+        rows = sections[GROUP]["children"]
+        return rows, index(rows, SPEED) + 1
+    if "physics-e-phase" in sections and lesson is sections["physics-e-phase"]["children"]:
+        return lesson, index(lesson, HE_FOLLOW) + 1
+    raise ValueError("Unexpected S1.06 closing place in " + view["viewId"])
+
+
+def without_motion_closing(view):
+    """Expose exactly the previous edition for the unchanged acceleration and source planners."""
+    matches = [n for n in walk(view["rootNodes"]) if n.get("goalId") == MOTION_CLOSING]
+    if not matches:
+        return view
+    result = copy.deepcopy(view)
+    rows, at = motion_closing_place(result)
+    if (matches != [reference(MOTION_CLOSING)] or index(rows, MOTION_CLOSING) != at
+            or not set(GOALS[MOTION_CLOSING]["examData"]["coveredGoalIds"]) <= role_atoms(result)["target"]):
+        raise ValueError("Unexpected S1.06 closing assessment in " + view["viewId"])
+    rows.remove(reference(MOTION_CLOSING))
+    return result
+
+
 def author_motion_tasks(view):
-    return author_acceleration(author_cart_tasks(view))
+    return author_motion_closing(author_acceleration(author_cart_tasks(view)))
+
+
+def author_motion_closing(result):
+    if set(GOALS[MOTION_CLOSING]["examData"]["coveredGoalIds"]) <= role_atoms(result)["target"]:
+        rows, at = motion_closing_place(result)
+        rows.insert(at, reference(MOTION_CLOSING))
+    return result
 
 
 def author_cart_tasks(view):

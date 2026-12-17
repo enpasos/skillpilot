@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 16. Dezember 2026 – Wo muss die Kamera starten?
+
+**Was gelingt?** Wer eine Fahrt misst und eine Umkehr im Diagramm erkennt, kann vom gewünschten Endort auf den Startort zurückrechnen. Die [gemeinsame Aufgabe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-camera-v1/README.md) verlangt zusätzlich die Deutung einer fremden Zeitrechnung.
+
+**Wo gilt das?** 45 der 115 Angebote zur Bewegung enthalten alle vier Lernziele als regulären Stoff. Dort genügt im Gesamtauftrag ein Abschluss. Die übrigen 70 behalten ihren Teilumfang. Alte Aufträge und Ergebnisse bleiben erhalten.
+
+**Was fehlt?** Die Erprobung mit einer Person steht aus. Als Nächstes klären wir am Füllstand, wann eine momentane Rate aus einem Graphen bestimmbar ist und wann die Daten dafür fehlen.
+
 ## 16. Dezember 2026 – Wann kehrt der Wagen um?
 
 **Was gelingt?** An zwei Messwerten mit entgegengesetzten Vorzeichen erkennen Lernende die Umkehr eines Wagens. Sie erklären, warum der genaue Zeitpunkt offenbleibt. Mit einem begründeten Modell prüfen sie, ob zwei Wagen ein Paket übergeben können.

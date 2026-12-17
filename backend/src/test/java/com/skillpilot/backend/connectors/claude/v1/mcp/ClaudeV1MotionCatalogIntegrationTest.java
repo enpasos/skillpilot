@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -51,10 +52,25 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
     private int verifiedMechanics;
     private String pendingCheck;
 
+    @Test
+    void catalogFocusKeepsOnlyTheExplicitAdditionalExamAlongsideTheWholeUnit() throws Exception {
+        migrateAndPrepare(false);
+        var requested = new LinkedHashSet<>(List.of(TANGENT_EXAM, TANGENT, MOTION_CLOSING, CART));
+        assertThat(learnerService.setPlannedGoals(learnerId, requested)).containsExactlyInAnyOrder(CART, TANGENT_EXAM);
+        assertThat(focusIds()).containsExactlyInAnyOrder(CART, TANGENT_EXAM);
+        var restored = learnerService.getPlannedGoals(learnerId);
+        assertThat(restored).containsExactlyInAnyOrder(CART, TANGENT_EXAM);
+        assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, PHYSICS, restored))
+                .contains(TANGENT_EXAM, MOTION_CLOSING).doesNotContain(FIRST_EXAM);
+        // The measurement alone still requires its own exam. It is redundant as an extra focus here.
+        assertThat(learnerService.setPlannedGoals(learnerId, Set.of(TRIP, FIRST_EXAM))).containsExactly(TRIP);
+        assertThat(learnerService.setPlannedGoals(learnerId, Set.of(CART))).containsExactly(CART);
+    }
+
     @ParameterizedTest(name = "Catalog S1.06, AutoPilot {0}")
     @ValueSource(booleans = {false, true})
     void readTheCameraAndStillDemonstrateEachSkill(boolean autoPilot) throws Exception {
-        migrateAndPrepare(autoPilot);
+        var earlierAssignment = migrateAndPrepare(autoPilot);
         newChat();
         enter("bf980fff-b62b-4ea4-a20d-31681a7ad785", E, METHODS);
         learn(request(RATE), RATE);
@@ -84,7 +100,11 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
         motionTrace.add(Map.of("step", "feedback", "goal", CAMERA, "missingCriterion", "A2"));
         var retry = retryAfterFeedback(attempt, CAMERA, evaluation, List.of(13, 13.5));
         passMotionAssessment(retry, CAMERA, 17);
+        // Return with the precise earlier set of goals, including the individual exams.
+        // This is a saved-focus fixture, not a way to enter the current joint assignment.
+        learnerService.setPlannedGoals(learnerId, earlierAssignment);
         newChat();
+        assertThat(focusIds()).containsExactlyInAnyOrderElementsOf(earlierAssignment);
         var remaining = new LinkedHashSet<>(PASS.keySet());
         remaining.remove(FIRST_EXAM);
         remaining.addAll(List.of(AREA, TANGENT, PREDICT, LIMITS));
@@ -92,11 +112,12 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(after).containsEntry(CAMERA, 1.0).containsEntry(FIRST_EXAM, 1.0);
         for (String id : remaining) assertThat(after.getOrDefault(id, 0.0)).as(id).isZero();
 
-        enter(CART);
+        assertThat(frontierIds(context())).doesNotContain(MOTION_CLOSING);
         while (!remaining.isEmpty()) remaining.remove(step(autoPilot, remaining));
         assertThat(pendingCheck).isNull();
         var done = learnerService.getMastery(learnerId);
         for (String exam : PASS.keySet()) assertThat(done).containsEntry(exam, 1.0);
+        assertThat(done.getOrDefault(MOTION_CLOSING, 0.0)).isZero();
         assertThat(reviewed).containsExactlyInAnyOrderElementsOf(CARDS.values().stream().flatMap(Set::stream).toList());
         enter(MOTION);
         assertThat(request(ACCELERATION).at("/activeGoalContext/practiceExercise/prompt").asText()).isNotBlank();
@@ -106,7 +127,7 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
                 .isEqualTo(mapper.readTree(trace.toFile()).required(autoPilot ? "autoPilot" : "manual"));
     }
 
-    private void migrateAndPrepare(boolean autoPilot) throws Exception {
+    private Set<String> migrateAndPrepare(boolean autoPilot) throws Exception {
         learnerId = "cart-catalog-" + UUID.randomUUID();
         var learner = new Learner();
         learner.setSkillpilotId(learnerId);
@@ -135,8 +156,13 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
         var own = new LinkedHashSet<>(PASS.keySet());
         own.addAll(List.of(CART_OPENING, MEASUREMENT_OPENING, MEASURE, UNIFORM, AREA, TANGENT, PREDICT, LIMITS));
         own.addAll(DECKS.values());
+        var earlierAssignment = new LinkedHashSet<>(own);
+        own.add(MOTION_CLOSING);
+        var required = new LinkedHashSet<>(own);
+        required.removeAll(List.of(FIRST_EXAM, TANGENT_EXAM,
+                "74cc92a7-129c-5ba0-a4cc-96d89b68b458", "092df3f3-a556-547b-a9cc-3c50e9bbedc2"));
         assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(CART)))
-                .containsExactlyInAnyOrderElementsOf(own);
+                .containsExactlyInAnyOrderElementsOf(required);
         own.addAll(List.of(RATE, ERRORS, BOUNDS, ROUNDING, CAMERA, ACCELERATION));
         PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
         assertThat(scope.seedAtomicGoalIds()).containsAll(own);
@@ -151,6 +177,7 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
         masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(migrated, id, 1.0)).toList());
         var before = learnerService.getMastery(learnerId);
         for (String id : own) assertThat(before.getOrDefault(id, 0.0)).as(id).isZero();
+        return earlierAssignment;
     }
 
     // Consume only published navigation options. A raw "contains" also lists duplicate learning places.

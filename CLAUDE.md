@@ -30,7 +30,12 @@ their own tasks and cards. GK includes the test idea. The LK core includes
 GK, full tests, elevated KMK and IQB requirements and justified additions.
 Each further Land topic belongs to the full LK as an extension without a
 fixed national semester. Each Land schedules its required extensions, even
-in its GK. In both stages include a reverse question and interpretation of
+in its GK. Without a Land, introduce all new material in GK and the LK
+core by the end of Q3. Keep Q4 for review, unfamiliar problems and full
+Abitur papers. The separate Physics trial follows this rule. Present any
+departure and its reason to the Product Owner. Länder keep their schedules.
+
+In both stages include a reverse question and interpretation of
 a given approach in each new block closing task. Identify both parts in the
 assessment evidence. Preserve independent work.
 Apply this to existing tasks when building their block, retaining old IDs

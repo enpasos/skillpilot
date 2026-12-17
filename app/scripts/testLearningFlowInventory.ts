@@ -59,6 +59,7 @@ test('Motion evidence applies only to the independently reviewed learner project
   const sl = profile('de-sl-gym-seki-physics')
   const st = profile('de-st-gym-seki-physics')
   const motion = (prefix: string) => unit.goalIds.find(id => id.startsWith(prefix))!
+  const closingId = 'eb19a416-1df6-5016-b7ef-1f0b99d42c46'
   const measured = motion('ce431132')
   const tangent = motion('bf8517a9')
   assert(he.requiredGoalIds.includes(tangent) && !he.preparationIds.includes(tangent))
@@ -146,6 +147,56 @@ test('Motion evidence applies only to the independently reviewed learner project
     ['13f07a51', motion('ec183d9d'), 20, 17], ['7837d03e', motion('fb45c7a0'), 12, 10],
   ] as const
   const offered = (p: typeof he) => p.assessments.map(t => t.id.slice(0, 8)).sort()
+  // The added assessment is required only when all four skills are actual targets.
+  // Its immediate prerequisites and the skills evidenced on passing are different sets.
+  const combinedSkills = [...core, tangent]
+  const combined = profiles.filter(p => combinedSkills.every(id =>
+    p.requiredGoalIds.includes(id) && !p.preparationIds.includes(id)))
+  assert.equal(combined.length, 49) // 32 physical views, 16 merged pairs and the catalog
+  let parentClosings = 0
+  for (const p of profiles) {
+    const tasks = p.assessments.filter(t => t.id === closingId)
+    assert.equal(tasks.length, Number(combined.includes(p)), p.key)
+    if (!tasks.length) continue
+    const [task] = tasks
+    assert.deepEqual(task.requires, combinedSkills.slice(2))
+    assert.deepEqual(task.examData.coveredGoalIds, combinedSkills)
+    assert.deepEqual(task.demonstratedGoalIds, combinedSkills)
+    assert.deepEqual(task.performanceIds, ['own-protocol', 'signed-intervals', 'uniform-model',
+      'instantaneous-speed', 'start-from-end', 'frame-count'])
+    const { maxPoints, passingPoints, steps } = task.examData.scoring
+    assert.deepEqual([maxPoints, passingPoints, task.minorSlipCredit], [60, 51, 59.5])
+    assert.equal(steps.length, task.performanceIds.length)
+    const single = p.assessments.find(t => t.id.startsWith('235a6d5f'))!
+    const places = p.placements.filter(place => 'own' in place && (place.own as string[]).includes(closingId))
+    assert.equal(places.length, 1, p.key)
+    const place = places[0] as { id: string; own: string[] }
+    if (p.key === 'catalog:physik' || p.jurisdiction === 'DE-HE') {
+      assert.equal(place.id, p.key === 'catalog:physik' ? '7b025a5d-2fac-5a6c-9713-2ecb7c854c86' : 'physics-e-phase', p.key)
+      assert(place.own.includes(single.id), p.key)
+    } else {
+      // Selecting only the speed lesson must not request the whole cart assessment.
+      parentClosings++
+      assert.equal(place.id, 'physics-motion-and-acceleration', p.key)
+      assert.deepEqual(place.own, [closingId], p.key)
+      const speed = p.placements.find(m => 'id' in m && m.id === 'physics-motion-speed')
+      assert(speed && 'own' in speed && 'ancestry' in speed, p.key)
+      assert.equal((speed.ancestry as string[]).at(-1), place.id, p.key)
+      assert.deepEqual(speed.own, [single.id, tangent], p.key)
+    }
+    const evidence = input.reviews.filter(r => r.row.projectionKeys.includes(p.key))
+    const assessment = evidence.find(r => r.row.criterion === 'assessment')!.row
+    const probe = assessment.scoringProbes!.find(item => item.taskId === closingId)!
+    assert.deepEqual(probe.omissions, task.performanceIds.map(performanceId => ({ performanceId, pointsOtherwiseFull: 50 })))
+    assert.equal(probe.validAlternative, 60)
+    assert.equal(probe.minorSlip, 59.5)
+    const runs = evidence.find(r => r.row.criterion === 'chat')!.row.chatRuns!
+    const joint = runs.filter(run => run.trace.endsWith('/chat-motion-closing.json'))
+    assert.equal(runs.length, 4)
+    assert.deepEqual(joint.map(run => run.autoPilot), [false, true])
+    assert(runs.every(run => run.chatOnly && run.automated))
+  }
+  assert.equal(parentClosings, 36) // 24 single views and their 12 merged pairs
   const byUpper = profile('de-by-gym-sekii-physics-gk')
   const national = profiles.find(p => p.key === 'catalog:physik')!
   assert.deepEqual(offered(byUpper), [])
@@ -174,7 +225,7 @@ test('Motion evidence applies only to the independently reviewed learner project
   assert.deepEqual('after' in inside[0] && inside[0].after, [])
   assert.deepEqual(by.preparationIds, [tangent])
   assert(be.preparationIds.includes(tangent))
-  assert.deepEqual(offered(he), ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'ee7d5f3d'])
+  assert.deepEqual(offered(he), ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'eb19a416', 'ee7d5f3d'])
   assert.deepEqual(offered(national), [...offered(he), '13f07a51', '7837d03e'].sort())
   assert(he.materials.some(m => 'part' in m && (m.part as { goalId: string }).goalId.startsWith('ee7d5f3d')))
   assert.equal(he.cards.length, 5)
@@ -208,7 +259,7 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert.deepEqual(p.preparationIds, preparation ? [tangent] : [])
     const { prediction, limits } = extensionScope(p)
     const extra = [...(prediction ? ['13f07a51'] : []), ...(limits ? ['7837d03e'] : [])]
-    assert.deepEqual(offered(p), preparation ? [...offered(be), ...extra].sort() : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c'])
+    assert.deepEqual(offered(p), preparation ? [...offered(be), ...extra].sort() : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'eb19a416'])
     assert.equal(p.cards.length, (preparation ? 4 : 5) + extra.length)
     assert.equal(p.cards.some(c => c.id === 'physics_e1_secant_tangent'), !preparation)
     if (prediction) {
@@ -250,7 +301,7 @@ test('Motion evidence applies only to the independently reviewed learner project
     const course = `de-${state}-gym-physics-`
     for (const view of [course + 'gk', course + 'lk', course + 'gk+' + course + 'lk']) {
       const p = profile(view)
-      assert.deepEqual(offered(p), ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c'])
+      assert.deepEqual(offered(p), ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'eb19a416'])
       assert.deepEqual(p.preparationIds, [])
       assert.equal(p.cards.length, 5)
       assert.deepEqual(p.blockers, [])
@@ -402,6 +453,8 @@ test('Motion evidence applies only to the independently reviewed learner project
     .units.find(u => u.id === unit.id)!.reviewedBlocks!
   const counted = learningFlowReport(input).units.find(u => u.id === unit.id)!.projections
   const offers = counted.flatMap(p => p.offeringIds!)
+  const completeKeys = new Set(combined.map(p => p.key))
+  assert.equal(counted.filter(p => completeKeys.has(p.key)).flatMap(p => p.offeringIds!).length, 45)
   const withPractice = (id: string) => counted.filter(p => p.practiceGoalIds!.includes(id)).flatMap(p => p.offeringIds!)
   assert.deepEqual(core.map(id => withPractice(id).length), [115, 114, 114])
   assert.equal(new Set(offers).size, offers.length)
@@ -451,6 +504,17 @@ test('Motion evidence applies only to the independently reviewed learner project
   const otherThan = (key: string) => reviewed.filter(id => id !== key)
   const surviving = (reviews: typeof input.reviews) =>
     accepted(evaluateLearningFlowQuality({ ...input, reviews })).sort()
+  // Earlier chat and assessment traces cannot stand in for the combined task or vice versa.
+  const partialKeys = profiles.filter(p => !combined.includes(p)).map(p => p.key).sort()
+  for (const suffix of ['/chat-motion-closing.json', '/math-physics-learning-flow-20261216-camera-v1/assessment.md']) {
+    assert.deepEqual(surviving(motionReviews(root, unit, { ...inputs,
+      exists: file => !file.endsWith(suffix) && inputs.exists(file) })), partialKeys, suffix)
+  }
+  assert.deepEqual(surviving(motionReviews(root, unit, { ...inputs,
+    readText: file => file.endsWith('/chat-motion-closing.json')
+      ? inputs.readText(file).replace('camera_6', 'camera_5') : inputs.readText(file) })), partialKeys)
+  assert.deepEqual(surviving(motionReviews(root, unit, { ...inputs,
+    exists: file => !file.endsWith('/math-physics-learning-flow-20261216-camera-v1/review.json') && inputs.exists(file) })), [])
   const without = unit.projections.filter(p => p !== st)
   // A stale exercise link, an incomplete translation or a missing placement earns no sprint credit.
   for (const partial of [
@@ -489,6 +553,7 @@ test('Motion evidence applies only to the independently reviewed learner project
   for (const broken of [
     { ...national, requiredGoalIds: national.requiredGoalIds.filter(id => !id.startsWith('fb45c7a0')) },
     { ...national, applicationTaskIds: [] },
+    { ...national, assessments: national.assessments.filter(t => t.id !== closingId) },
     { ...national, assessments: national.assessments.map(t => t.id.startsWith('ee7d5f3d')
       ? { ...t, demonstratedGoalIds: [measured] } : t) },
   ]) {
@@ -690,7 +755,7 @@ test('Released tasks still require the current bilingual text and an attestation
     readDirectory: () => [],
     readText: path => {
       if (path.endsWith('/independent-d17-successor-b.md')) return 'obsolete application review'
-      if (path.endsWith('/displacement.md')) return 'obsolete material'
+      if (path.endsWith('/displacement.md') || path.endsWith('/camera.md')) return 'obsolete material'
       const text = liveVerificationInputs.readText(path)
       return path.endsWith('/measurement/review.de.md')
         ? text.replace('| gleichfoermig.json |', 'Rejected earlier draft of gleichfoermig.json') : text
@@ -699,6 +764,8 @@ test('Released tasks still require the current bilingual text and an attestation
   const catalog = input.actual.units[0].projections.find(p => p.key === 'catalog:physik')!
   assert(catalog.blockers.includes('unconfirmed-performance'))
   assert(catalog.blockers.includes('unconfirmed-cart-performance'))
+  assert(catalog.blockers.includes('invalid-motion-closing'))
+  assert.deepEqual(catalog.assessments.find(t => t.id.startsWith('eb19a416'))!.demonstratedGoalIds, [])
   assert.deepEqual(catalog.assessments.find(t => t.id.startsWith('ee7d5f3d'))!.performanceIds, [])
   assert.deepEqual(catalog.assessments.find(t => t.id.startsWith('092df3f3'))!.demonstratedGoalIds, [])
   assert.deepEqual(catalog.assessments.find(t => t.id.startsWith('74cc92a7'))!.demonstratedGoalIds, [])

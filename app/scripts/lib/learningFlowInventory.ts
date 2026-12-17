@@ -12,7 +12,7 @@ import { viewUnitPreparationPlacements } from '../../src/utils/authoring/composi
 import { compareLearnerCompositionScopeMatches, scoreLearnerCompositionScope } from '../../src/utils/learnerCompositionScopeMatching'
 import { listRepositorySchoolOfferings } from '../reportMathPhysicsNativeInventory'
 import { UnitGraph } from './learningUnitContracts'
-import { evaluateLearningFlowQuality, type ExpectedUnit, type LearningFlowInput,
+import { evaluateLearningFlowQuality, reviewRevision, type ExpectedUnit, type LearningFlowInput,
   type ProjectionInput, type Review, type TaskRow, type UnitInput } from './learningFlowQuality'
 import { readGoalExercises, readUnitMapMaterials } from './unitLearningMaterialCatalog'
 import type { VerificationInputReader } from './verificationInputSnapshot'
@@ -119,8 +119,39 @@ function motionTasks(root: string, inputs: VerificationInputReader, catalog: Ski
       performanceIds: current ? [...performances] : [], demonstratedGoalIds: current ? [goal] : [],
       ...(current ? { minorSlipCredit: checked.scoring.maxPoints - 0.5 } : {}) })
   }
+  rows.set(combinedId, motionClosing(root, inputs, catalog))
   addMeasurementTasks(root, inputs, catalog, rows)
   return rows
+}
+
+// Keep the four individual editions and their claims for partial or earlier assignments.
+// This closing task has its own independent review and cannot rescue a stale individual rubric.
+const combinedId = 'eb19a416-1df6-5016-b7ef-1f0b99d42c46'
+const combinedEvidence = gym + '/quality/learning-units/math-physics-learning-flow-20261216-camera-v1'
+const combinedPerformances = ['own-protocol', 'signed-intervals', 'uniform-model', 'instantaneous-speed',
+  'start-from-end', 'frame-count']
+
+function motionClosing(root: string, inputs: VerificationInputReader, catalog: SkillLandscape): TaskRow {
+  const task = catalog.goals.find(g => g.id === combinedId)
+  const exam = task?.examData
+  if (!task || !exam) throw new Error('Missing S1.06 closing task')
+  const review = inputs.readText(resolve(root, combinedEvidence, 'assessment.md'))
+  const source = gym + '/assessments/physik/motion-camera-20261216-v1/camera.md'
+  const sourceRevision = digest(inputs.readText(resolve(root, source)))
+  const draft = { ...task, examData: { ...exam, reviewStatus: 'draft', reviewNote: 'Independent scoring review pending.' } }
+  const draftRevision = digest(JSON.stringify(draft, null, 2) + '\n')
+  const goals = motionClaims.map(([, goal]) => fullId(catalog, goal))
+  const individuals = motionClaims.map(([prefix]) => fullId(catalog, prefix))
+  const current = digest(review) === '06107fbce84de1b54519222d46858482f04cb495c34bc3f30bb81a408fd7efbc'
+    && review.includes('| camera-draft.json | ' + draftRevision + ' |')
+    && review.includes('| camera.md | ' + sourceRevision + ' |')
+    && exam.sourceArtifactPath === source && isDeepStrictEqual(task.requires, goals.slice(2))
+    && isDeepStrictEqual(exam.coveredGoalIds, goals)
+    && isDeepStrictEqual(task.extendedData?.individualAssessmentGoalIds, individuals)
+  return { ...task, examData: { ...exam, reviewStatus: exam.reviewStatus ?? '' },
+    sourceRevision, assessmentReviewRevision: digest(review),
+    performanceIds: current ? [...combinedPerformances] : [], demonstratedGoalIds: current ? goals : [],
+    ...(current ? { minorSlipCredit: exam.scoring.maxPoints - 0.5 } : {}) }
 }
 
 const estimateClaims = [
@@ -263,6 +294,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   const translated = ['mechanics_ephase', 'motion_prediction', 'motion_limits'].flatMap(name =>
     motionCards(root, inputs, catalog, plan.goalIds, name))
   const candidates = motionTasks(root, inputs, catalog)
+  const combinedSkills = motionClaims.map(([, goal]) => fullId(catalog, goal))
   const opening = fullId(catalog, 'd848a3f7')
   const acceleration = fullId(catalog, 'e4b38061')
   const prediction = fullId(catalog, 'ec183d9d')
@@ -338,6 +370,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const mandatory = requiredGoalIds.filter(id => regular.has(id))
     const assessments = [...candidates.values()].filter(task => regular.has(task.id))
       .map(row => localGoal(row, jurisdiction))
+    const combined = combinedSkills.every(id => mandatory.includes(id))
     const selected = new Set([...requiredGoalIds, ...assessments.map(t => t.id)])
     const camera = regular.has(cart.id)
     if (camera) cameraPreparation.forEach(id => selected.add(id))
@@ -446,7 +479,11 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
           || cameraContracts.has(key) !== (cartContract.length === 1))
           ? ['unconfirmed-cart-performance'] : []),
         ...(assessments.some(row => row.examData.reviewStatus !== 'released') ? ['unreleased-task'] : []),
-        ...(mandatory.some(id => !assessments.some(t => t.demonstratedGoalIds.includes(id)))
+        ...(regular.has(combinedId) !== combined || preparation.has(combinedId)
+          || (combined && (placements.filter(p => p.own.includes(combinedId)).length !== 1
+            || !isDeepStrictEqual(candidates.get(combinedId)?.demonstratedGoalIds, combinedSkills)))
+          ? ['invalid-motion-closing'] : []),
+        ...(mandatory.some(id => !assessments.some(t => t.id !== combinedId && t.demonstratedGoalIds.includes(id)))
           ? ['unconfirmed-performance'] : []),
       ] })
   }
@@ -477,7 +514,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   }
   for (const p of plan.projections) p.offeringIds = choices.get(p.key) ?? []
   return { id: plan.id, goalIds: [...plan.goalIds],
-    promise: 'Eine Bewegung messen, Gleichförmigkeit prüfen und nach der Umkehr Ortsänderung und Strecke aus Flächen begründen. Mittlere und momentane Geschwindigkeit unterscheiden. Zur Vorbereitung gibt es dafür eine Übung, bei einem regulären Lernziel zusätzlich eine eigene Prüfung.',
+    promise: 'Ich kann eine Fahrt selbst messen, prüfen, ob eine gleichförmige Fahrt zu den Messwerten passt, mittlere und momentane Geschwindigkeit unterscheiden und nach einer Umkehr Ort und Strecke aus dem Geschwindigkeitsdiagramm begründen. Im neuen Gesamtauftrag zeige ich die vier Leistungen in der Kameraaufgabe. Eine reine Vorbereitung hat keine eigene Pflichtprüfung.',
     projections }
 }
 
@@ -691,13 +728,76 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
   })
 }
 
-export function motionReviews(root: string, unit: UnitInput, inputs: VerificationInputReader): Review[] {
+function individualReviews(root: string, unit: UnitInput, inputs: VerificationInputReader): Review[] {
   return [...lowerLands.flatMap(land => lowerReviews(root, inputs, unit, land)),
     ...upperLands.flatMap(land => upperReviews(root, inputs, unit, land)),
     ...lowerLands.flatMap(land => upperReviews(root, inputs, unit, land, 'two_visits')),
     ...upperLands.filter(land => preparationKeys(land).length).flatMap(land => upperReviews(root, inputs, unit, land, 'ramp')),
     ...upperReviews(root, inputs, unit, 'he', 'camera'),
     ...upperReviews(root, inputs, unit, 'de', 'catalog')]
+}
+
+type MotionUpdate = {
+  id: string
+  landscapeId: string
+  author: string
+  findings: Record<Exclude<ReviewRow['criterion'], 'transfer'>, Pick<ReviewRow, 'reviewer' | 'outcome' | 'blockers' | 'finding'>>
+  closing: {
+    taskId: string
+    scoringProbe: NonNullable<ReviewRow['scoringProbes']>[number]
+    chatRuns: Omit<NonNullable<ReviewRow['chatRuns']>[number], 'steps'>[]
+  }
+  profiles: Record<string, { inputRevision: string; revisions: Record<Exclude<ReviewRow['criterion'], 'transfer'>, string> }>
+}
+
+// The original reports still bind the local placements, individual rubrics and chat exercises.
+// The new report covers the change once and pins the resulting projection and all four decisions
+// separately for every affected profile. The reader never issues its own approval.
+export function motionReviews(root: string, unit: UnitInput, inputs: VerificationInputReader): Review[] {
+  const reference = combinedEvidence + '/review.json'
+  const trace = evidence + '/applications/chat-motion-closing.json'
+  const assessment = combinedEvidence + '/assessment.md'
+  if (!inputs.exists(resolve(root, reference))) return []
+  const update = JSON.parse(inputs.readText(resolve(root, reference))) as MotionUpdate
+  if (update.id !== unit.id || update.closing.taskId !== combinedId
+    || !isDeepStrictEqual(new Set(Object.keys(update.profiles)), reviewedKeys)) return []
+  const combinedInputs = [assessment, trace].every(file => inputs.exists(resolve(root, file)))
+  const report = combinedInputs ? inputs.readText(resolve(root, assessment)) : ''
+  const chat = combinedInputs ? inputs.readText(resolve(root, trace)) : ''
+  const steps = chat ? (JSON.parse(chat) as { step: string }[]).map(event => event.step) : []
+  const current = new Map(unit.projections.map(p => [p.key, p]))
+  const bothModes = (runs: Omit<NonNullable<ReviewRow['chatRuns']>[number], 'steps'>[]) =>
+    [true, false].every(mode => runs.some(run => run.autoPilot === mode))
+  return individualReviews(root, unit, inputs).flatMap(previous => {
+    const { criterion, projectionKeys, landscapeId } = previous.row
+    const key = projectionKeys[0]
+    const profile = current.get(key)
+    const binding = update.profiles[key]
+    if (!profile || !binding || criterion === 'transfer' || previous.revision !== reviewRevision(previous)
+      || update.landscapeId !== landscapeId || previous.row.id !== update.id || projectionKeys.length !== 1) return []
+    const prior = previous.row
+    if (prior.outcome !== 'passed' || prior.blockers.length || !prior.finding.trim() || !prior.reviewer.trim()
+      || !prior.author.trim() || prior.author.trim().toLowerCase() === prior.reviewer.trim().toLowerCase()) return []
+    const combined = profile.assessments.some(row => row.id === combinedId)
+    if (combined && !combinedInputs) return []
+    const earlierRuns = prior.chatRuns ?? []
+    if (criterion === 'chat' && (!bothModes(earlierRuns) || (combined && !bothModes(update.closing.chatRuns)))) return []
+    const finding = update.findings[criterion]
+    const row = {
+      landscapeId, id: update.id, projectionKeys, inputRevision: binding.inputRevision, author: update.author,
+      criterion, ...finding, individualRevision: previous.revision,
+      ...(criterion === 'assessment' && {
+        scoringProbes: [...(prior.scoringProbes ?? []), ...(combined ? [update.closing.scoringProbe] : [])],
+        ...(combined && { assessmentRevision: digest(report) }),
+      }),
+      ...(criterion === 'chat' && {
+        ...(combined && { traceRevision: digest(chat) }),
+        chatRuns: [...earlierRuns, ...(combined ? update.closing.chatRuns.map(run => ({ ...run,
+          steps: run.trace === trace && run.automated === true ? steps : [] })) : [])],
+      }),
+    }
+    return [{ reference, revision: binding.revisions[criterion], row }]
+  })
 }
 
 export function learningFlowInput(root: string, inputs: VerificationInputReader, subject: Subject,
