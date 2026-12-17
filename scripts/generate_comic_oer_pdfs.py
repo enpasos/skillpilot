@@ -251,6 +251,8 @@ _WINANSI_TRANSLATION = str.maketrans(
         "₇": "7",
         "₈": "8",
         "₉": "9",
+        "₊": "+",
+        "₋": "-",
         "⁰": "0",
         "¹": "1",
         "⁴": "4",
@@ -294,8 +296,14 @@ def _normalize_winansi_text(text: str) -> str:
         .replace("⁻", "^-")
         .replace("ᵀ", "^T")
         .replace("ᵢⱼ", "_ij")
+        .replace("\u0108", "C_hat")
+        .replace("C\u0302", "C_hat")
+        .replace("D\u0302", "D_hat")
         .replace("x\u0302", "x_hat")
         .replace("\u0302", "_hat")
+        .replace("t\u0304", "t_bar")
+        .replace("b\u0304", "b_bar")
+        .replace("\u0304", "_bar")
         .replace("√", "sqrt")
         .replace("ℓ", "l")
         .replace("≈", "~")
