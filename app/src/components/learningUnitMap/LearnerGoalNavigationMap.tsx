@@ -146,12 +146,16 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     const regions = buildFocusRegions([fixture.rootId], children, seeds)
     return (id: string) => focusRegionOf(regions.has(id) ? regions : treeRegions, id)
   }, [fixture, treeRegions])
-  // With only the course itself selected, the map opens on its own level.
-  const command = useMemo(() => props.selectedGoalId === fixture.startScopeId && !props.revealRequest ? null : ({ entryId: props.selectedGoalId,
+  // „Lernkarte erkunden“ starts above the course: there the selected course is its box, which has no goal ID of its own.
+  const { startScopeId } = fixture
+  const selectedEntryId = props.guest && startScopeId && !fixture.entries[props.selectedGoalId]
+    && fixture.entryPaths?.[props.selectedGoalId]?.at(-2) === startScopeId ? startScopeId : props.selectedGoalId
+  // With only the course itself selected, the map of a learner opens on its own level.
+  const command = useMemo(() => !props.guest && selectedEntryId === startScopeId && !props.revealRequest ? null : ({ entryId: selectedEntryId,
     // This is the global reveal sequence, independent of ordinary selection.
     nonce: props.revealRequest?.nonce ?? 0,
     revealEntryId: props.revealRequest?.entryId,
-  }), [props.selectedGoalId, props.revealRequest, fixture.startScopeId])
+  }), [props.guest, selectedEntryId, props.revealRequest, startScopeId])
 
   if (!baseFixture.entries[baseFixture.rootId].children?.length) return <div className="learner-map-status" role="status" data-testid="learner-map-empty">
     <p>{english ? 'No learning goals are visible in this curriculum view.' : 'In dieser Lehrplanansicht sind keine Lernziele sichtbar.'}</p>
@@ -187,6 +191,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
       rootLabel={props.guest ? english ? 'Learning goals' : 'Lernziele' : english ? 'My learning goals' : 'Meine Lernziele'}
       language={props.language} learnerProgress={props.guest ? undefined : progress} activeGoalId={props.activeGoalId}
       getFocusRegion={getFocusRegion}
+      initialScopeId={props.guest ? fixture.rootId : undefined}
       command={command} assessmentContext={props.assessmentContext}
       toolbar={toolbar} locationBarContainer={props.locationBarContainer}
       getGoalAction={getGoalAction} materialScopes={materialScopes}
