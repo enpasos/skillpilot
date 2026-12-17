@@ -349,11 +349,18 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
 
     def test_missing_topic_or_duplicate_or_wrong_throw_reference_fails_closed(self):
         original = self.views["de-he-gk.view.json"]
-        missing_topic = copy.deepcopy(original)
-        phase = find(missing_topic, "physics-e-phase")
-        phase["children"] = [node for node in phase["children"] if node.get("id") != "physics-e1-motion"]
-        with self.assertRaisesRegex(ValueError, "expected one E-phase authoring topic physics-e1-motion"):
-            generator.generate_complete(missing_topic)
+        # With the joint assessment still present, removing E.1 breaks its coverage first.
+        # Its predecessor must still fail specifically on the missing authoring topic.
+        for view, message in (
+            (original, "Unexpected S1.06 closing assessment"),
+            (generator.without_motion_closing(original), "expected one E-phase authoring topic physics-e1-motion"),
+        ):
+            with self.subTest(message=message):
+                missing_topic = copy.deepcopy(view)
+                phase = find(missing_topic, "physics-e-phase")
+                phase["children"] = [node for node in phase["children"] if node.get("id") != "physics-e1-motion"]
+                with self.assertRaisesRegex(ValueError, message):
+                    generator.generate_complete(missing_topic)
         for mutation in ("duplicate", "wrong-kind"):
             with self.subTest(mutation=mutation):
                 invalid = copy.deepcopy(original)
