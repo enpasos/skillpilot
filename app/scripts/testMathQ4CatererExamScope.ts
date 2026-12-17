@@ -2,15 +2,25 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gunzipSync } from 'node:zlib'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import {
   collectCompositionProjectionRoleGoalIds,
   normalizeCompositionView,
 } from '../src/utils/authoring/compositionViewAuthoring'
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
-import { loadVerifiedPrerequisiteReductionContext, reviewBindingGoal } from './prerequisiteReductionProof'
+import { projectOutLearningUnits } from './learningUnitLayerProjection'
+import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
+import {
+  fingerprintPrerequisiteReductionRecord,
+  loadVerifiedPrerequisiteReductionContext,
+  PREREQUISITE_REDUCTION_REGISTRY_PATH,
+  reviewBindingGoal,
+  type GoalScopedPrerequisiteReductionRegistry,
+} from './prerequisiteReductionProof'
 
 const prerequisiteReductionContext = await loadVerifiedPrerequisiteReductionContext()
+assert(prerequisiteReductionContext)
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const readJson = (path: string) => JSON.parse(readFileSync(resolve(repoRoot, path), 'utf8'))
@@ -36,34 +46,29 @@ assert.deepEqual(exam.coveredGoalIds, coveredIds, 'Exam coverage must match the 
 assert.deepEqual(examGoal.dimensionTags?.guidingIdeas, ['L1', 'L4'], 'Only number and functional-relation strands are assessed')
 assert.deepEqual(exam.coveredStrands, ['L1', 'L4'])
 
-// Atomic tail cuts 855–857 remove direct preparation edges, not assessment
-// coverage. Check their literal final witnesses against the current raw graph.
-const preparationWitnesses = [
-  [
-    examId, '5836c821-d43b-5c02-9ee5-e86bb87bb054',
-    'e03eca28-9a57-5b24-877c-2e63fecee986', 'dd582580-5cd3-55b3-b05e-e1c102533737',
-    '8d2021d0-aa14-5023-998b-187356de7986',
-  ],
-  [
-    examId, '5836c821-d43b-5c02-9ee5-e86bb87bb054',
-    'e03eca28-9a57-5b24-877c-2e63fecee986', 'dd582580-5cd3-55b3-b05e-e1c102533737',
-    '11f7090c-3e44-522f-9b77-1e07cceffc0f', 'a41761f2-8ba8-5af4-87c1-eb5e4ab1d020',
-    '70f37fda-545f-51dc-a002-c8e435e5c4a5',
-  ],
-  [
-    examId, '5836c821-d43b-5c02-9ee5-e86bb87bb054',
-    'e03eca28-9a57-5b24-877c-2e63fecee986', 'dd582580-5cd3-55b3-b05e-e1c102533737',
-    '11f7090c-3e44-522f-9b77-1e07cceffc0f', 'a41761f2-8ba8-5af4-87c1-eb5e4ab1d020',
-    '70f37fda-545f-51dc-a002-c8e435e5c4a5', 'fde351a8-98b1-5d75-b4df-813beb2bbe3c',
-  ],
-]
-for (const witness of preparationWitnesses) {
-  for (let index = 0; index < witness.length - 1; index += 1) {
-    const source = witness[index]
-    const prerequisite = witness[index + 1]
-    assert(goalById.get(source)?.requires.includes(prerequisite), `Missing current preparation witness: ${source} -> ${prerequisite}`)
+// Keep the literal witnesses for tail cuts 855–857 in the published catalog.
+// In the new course, discussing model limitations directly needs both the
+// interpretation and the model equations. The four assessed skills stay the same.
+const published = replayMathCoursePrerequisites(projectOutLearningUnits(rawLandscape),
+  readJson('app/scripts/config/math-course-prerequisite-replay-20261217.json'))
+const publishedById = new Map(published.goals.map(goal => [goal.id, goal]))
+const [equations, calculation, interpretation, limits] = coveredIds
+const common = [examId, limits, 'e03eca28-9a57-5b24-877c-2e63fecee986', 'dd582580-5cd3-55b3-b05e-e1c102533737']
+const discussion = '11f7090c-3e44-522f-9b77-1e07cceffc0f'
+const plausibility = 'a41761f2-8ba8-5af4-87c1-eb5e4ab1d020'
+const checkWitness = (goals: typeof goalById, ...tail: string[]) => {
+  const path = [...common, ...tail]
+  for (let i = 1; i < path.length; i++) {
+    assert(goals.get(path[i - 1])?.requires.includes(path[i]),
+      `Missing ${goals === goalById ? 'current' : 'published'} preparation witness: ${path[i - 1]} -> ${path[i]}`)
   }
 }
+checkWitness(publishedById, calculation)
+checkWitness(publishedById, discussion, plausibility, interpretation)
+checkWitness(publishedById, discussion, plausibility, interpretation, equations)
+checkWitness(goalById, calculation)
+checkWitness(goalById, discussion, interpretation)
+checkWitness(goalById, discussion, equations)
 
 const kinds = readJson(kindPath) as {
   decisions: Array<{ goalId: string, semanticKind: string, decisionStatus: string, sourceFingerprint: string }>
@@ -81,12 +86,38 @@ for (const id of coveredIds) {
   assert.equal(decisions[0].sourceFingerprint, fingerprintSemanticKindSourceGoal(reviewBindingGoal(
     prerequisiteReductionContext, `${rawLandscape.landscapeId}:${id}`, rawGoal,
   )), `${id}: stale semantic-kind binding`)
-  if (id === '70f37fda-545f-51dc-a002-c8e435e5c4a5') {
-    assert.notEqual(decisions[0].sourceFingerprint, fingerprintSemanticKindSourceGoal(reviewBindingGoal(
-      undefined, `${rawLandscape.landscapeId}:${id}`, rawGoal,
-    )), 'The reduced interpretation goal needs the verified comparison context')
-  }
 }
+
+// The previous interpretation goal was bound to a V9 reduction. Verify its
+// original review against the frozen transfer. Today's edited goal has its own
+// review and may no longer inherit that fingerprint.
+const qualified = rawLandscape.landscapeId + ':' + interpretation
+const registry = readJson(PREREQUISITE_REDUCTION_REGISTRY_PATH) as GoalScopedPrerequisiteReductionRegistry
+const transfer = registry.transfers.find(item => item.source === qualified)
+assert(transfer)
+const former = publishedById.get(interpretation)! as unknown as Record<string, unknown>
+assert.equal(fingerprintPrerequisiteReductionRecord(former), transfer.frozenGoalDigest)
+assert.deepEqual(transfer.reviewedAbsentFields, [])
+const reviewed = { ...former, ...transfer.reviewedFields }
+assert.equal(fingerprintPrerequisiteReductionRecord(reviewed), transfer.reviewedGoalDigest)
+const formerFingerprint = 'sha256:f45a774244fc199cea4c88dd0351bb1e2eb8255a3836f75220902c9030830271'
+assert.equal(fingerprintSemanticKindSourceGoal(reviewed), formerFingerprint)
+assert.notEqual(fingerprintSemanticKindSourceGoal(former), formerFingerprint)
+assert.throws(() => reviewBindingGoal(prerequisiteReductionContext, qualified, former), /snapshot/u)
+const current = goalById.get(interpretation)! as unknown as Record<string, unknown>
+assert.notEqual(fingerprintSemanticKindSourceGoal(current), formerFingerprint)
+assert.deepEqual(reviewBindingGoal(prerequisiteReductionContext, qualified, current), current)
+
+// The unchanged assessment itself still needs its verified reduction.
+const rawExam = examGoal as unknown as Record<string, unknown>
+const examKey = rawLandscape.landscapeId + ':' + examId
+const reviewedExam = reviewBindingGoal(prerequisiteReductionContext, examKey, rawExam)
+assert.deepEqual(reviewedExam.requires, coveredIds)
+const examDecision = kinds.decisions.find(entry => entry.goalId === examId)!
+assert.equal(examDecision.sourceFingerprint, fingerprintSemanticKindSourceGoal(reviewedExam))
+assert.notEqual(examDecision.sourceFingerprint, fingerprintSemanticKindSourceGoal(
+  reviewBindingGoal(undefined, examKey, rawExam),
+), 'The reduced exam needs the verified comparison context')
 
 // A direct GK/LK tag is insufficient if an LK-only prerequisite is hidden
 // further upstream in the canonical requires route.
@@ -147,9 +178,29 @@ assert.equal(exam.scoring?.steps?.reduce((sum, step) => sum + step.points, 0), 2
 const targetViews: string[] = []
 const gkTargetViews: string[] = []
 const missingByView: string[] = []
-for (const name of readdirSync(resolve(repoRoot, viewDir)).filter((entry) => entry.endsWith('.view.json'))) {
+const files = readdirSync(resolve(repoRoot, viewDir)).filter(entry => entry.endsWith('.view.json'))
+const archive: Record<string, string> = JSON.parse(gunzipSync(readFileSync(resolve(repoRoot,
+  'backend/src/main/resources/curriculum-compatibility/mathematik-20261217.json.gz'))).toString('utf8'))
+assert.equal(files.length, 100)
+assert.equal(Object.keys(archive).length, 5)
+assert.deepEqual(Object.keys(archive).sort(), files.filter(name => name.startsWith('de-de-')).sort())
+for (const name of files) {
   const view = normalizeCompositionView(readJson(`${viewDir}/${name}`))
   const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalById)
+  if (Object.hasOwn(archive, name)) {
+    const previous = normalizeCompositionView(JSON.parse(archive[name]))
+    assert.equal(previous.viewId, view.viewId, name)
+    const earlier = collectCompositionProjectionRoleGoalIds(previous.rootNodes, publishedById)
+    const upper = name !== 'de-de-seki.view.json'
+    for (const id of [examId, ...coveredIds]) assert.equal(earlier.targetGoalIds.has(id), upper, name + ': ' + id)
+    // The new isolated upper courses bring in the first three skills from Sek I.
+    const isolatedUpper = name.startsWith('de-de-sekii-')
+    for (const id of [examId, limits]) assert.equal(targetGoalIds.has(id), upper, name + ': ' + id)
+    for (const id of [equations, calculation, interpretation]) {
+      assert.equal(targetGoalIds.has(id), !isolatedUpper, name + ': ' + id)
+      assert.equal(prerequisiteOnlyGoalIds.has(id), isolatedUpper, name + ': ' + id)
+    }
+  }
   if (!targetGoalIds.has(examId)) continue
   targetViews.push(name)
   if (name.includes('-gk')) gkTargetViews.push(name)

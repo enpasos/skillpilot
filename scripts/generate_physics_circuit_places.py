@@ -8,7 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 from generate_physics_partial_orders import calendar_barrier, course_seeds, partial_order
-from math_course_predecessor import catalog_before_math_course
+from math_course_predecessor import HARMONIC_ASSESSMENT, catalog_before_math_course
 
 BASIS = Path(__file__).with_name("config") / "physics-circuit-predecessor.json"
 VOLTAGE = "53196a71-9dbd-4835-b2f9-ff21b8a8962c"
@@ -141,7 +141,10 @@ class CircuitProjection:
         root = BASIS.parents[2]
         math = json.loads((root / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json").read_text())
         prior = catalog_before_math_course(math, root)
-        self.math_changes = {g["id"] for g, current in zip(prior["goals"], math["goals"], strict=True) if g != current}
+        # The replay verified the one appended exam. Compare every earlier row in its original position.
+        del self.goals[HARMONIC_ASSESSMENT]
+        self.math_changes = {g["id"] for g, current in zip(prior["goals"], math["goals"][:-1], strict=True)
+                             if g != current}
         self.goals.update({g["id"]: g for g in prior["goals"] if g["id"] in self.math_changes})
         self.roles = role_atoms
         self.previous = self.goals.copy()
@@ -153,12 +156,14 @@ class CircuitProjection:
     @contextmanager
     def source_graph(self, goals, prerequisites):
         """Reproduce the signed source placements before applying the new lesson and first-use delta."""
-        prior = {key: goals[key] for key in self.math_changes | self.basis["earlierGraph"].keys()}
+        prior = goals.copy()
         try:
-            goals.update({key: self.previous[key] for key in prior})
+            del goals[HARMONIC_ASSESSMENT]
+            goals.update({key: self.previous[key] for key in self.math_changes | self.basis["earlierGraph"].keys()})
             prerequisites.cache_clear()
             yield
         finally:
+            goals.clear()
             goals.update(prior)
             prerequisites.cache_clear()
 

@@ -1230,6 +1230,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
       '8c523d15-865e-5dcf-bf30-4bab96faab30',
       'c6ed91ff-81e9-5945-a40f-2febf34be21d',
       '9c63daa7-f20b-5434-8a48-6b3caa06719c',
+      // The harmonic series has its own LK task outside the historical practice folders.
+      '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3',
     ],
     // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
     // Keep the stage anchor and the complete route check for subject goals and assessments.

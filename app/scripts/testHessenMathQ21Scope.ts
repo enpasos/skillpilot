@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gunzipSync } from 'node:zlib'
+import { projectOutLearningUnits } from './learningUnitLayerProjection'
+import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
 import { fingerprintSemanticKindSourceGoal } from './goalBookModel'
 import { createRouteProfiles } from './generateCurriculumQualityStatus'
 import { deriveSemanticRouteProfiles } from './lib/semanticRouteInventory'
@@ -82,8 +85,8 @@ assert.deepEqual(rawGoalById.get(assessmentClusterId)?.contains, tasks)
 
 // Applicability is a compiled eligibility cache, not a composition placement.
 // These original assessments have no independent source-goal mapping: derive
-// eligibility from all assessed prerequisites, while the views below retain
-// their deliberately HE-GK-only target placement.
+// eligibility from all assessed prerequisites. The Land and national views
+// below independently determine where the tasks are offered.
 for (const id of tasks) {
   assert.equal(rawGoalById.get(id)?.extendedData?.applicabilityFromRequires, true, `${id}: assessment applicability must derive from all prerequisites`)
   assert.equal(rawGoalById.get(id)?.extendedData?.applicabilityMappingInheritance, 'boundary', `${id}: broad ancestor mappings must not supply assessment applicability`)
@@ -234,10 +237,38 @@ const memory = readFileSync(resolve(repoRoot, 'curricula/DE/Gymnasium/quality/me
   .trim().split('\n').map((line) => JSON.parse(line) as { goalId: string, status: string, memoryGoalIds?: string[] })
 let checkedHe = 0
 let checkedHeLk = 0
-let checkedOther = 0
-for (const name of readdirSync(resolve(repoRoot, viewDir)).filter((name) => name.endsWith('.view.json'))) {
+let checkedOtherLand = 0
+// Before the 17 December course change the national views excluded all
+// three tasks. Replay those views against the catalog they were built for.
+const published = replayMathCoursePrerequisites(projectOutLearningUnits(raw),
+  readJson('app/scripts/config/math-course-prerequisite-replay-20261217.json'))
+export const publishedMathGoalById = new Map(published.goals.map(goal => [goal.id, goal]))
+const archive: Record<string, string> = JSON.parse(gunzipSync(readFileSync(resolve(repoRoot,
+  'backend/src/main/resources/curriculum-compatibility/mathematik-20261217.json.gz'))).toString('utf8'))
+const files = readdirSync(resolve(repoRoot, viewDir)).filter(name => name.endsWith('.view.json'))
+assert.deepEqual(Object.keys(archive).sort(), [
+  'de-de-gk.view.json', 'de-de-lk.view.json', 'de-de-seki.view.json', 'de-de-sekii-gk.view.json', 'de-de-sekii-lk.view.json',
+])
+assert.deepEqual(files.filter(name => name.startsWith('de-de-')).sort(), Object.keys(archive).sort())
+for (const name of files) {
   const view = normalizeCompositionView(readJson(`${viewDir}/${name}`))
   const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalById)
+  assert.equal(Boolean(view.scope.jurisdiction), !Object.hasOwn(archive, name), name)
+  if (Object.hasOwn(archive, name)) {
+    const earlier = normalizeCompositionView(JSON.parse(archive[name]))
+    assert.equal(earlier.viewId, view.viewId, name)
+    const previous = collectCompositionProjectionRoleGoalIds(earlier.rootNodes, publishedMathGoalById)
+    for (const id of tasks) assert(!previous.targetGoalIds.has(id), `${name}: unexpected historical assessment ${id}`)
+
+    // The national GK and LK cover the ten goals from E1 to Q1. The
+    // assessments follow in E2 and Q1. Sek I alone offers none of them.
+    const upper = name !== 'de-de-seki.view.json'
+    for (const id of [...common, ...tasks]) {
+      assert.equal(targetGoalIds.has(id), upper, `${name}: unexpected national target role for ${id}`)
+      assert(!prerequisiteOnlyGoalIds.has(id), `${name}: unexpected preparation for ${id}`)
+    }
+    continue
+  }
   if (!heGkFiles.has(name)) {
     const inverseOffered = heLkFiles.has(name)
     for (const id of tasks) {
@@ -245,7 +276,7 @@ for (const name of readdirSync(resolve(repoRoot, viewDir)).filter((name) => name
         `${name}: unexpected assessment offer for ${id}`)
     }
     if (inverseOffered) checkedHeLk += 1
-    else checkedOther += 1
+    else checkedOtherLand += 1
     continue
   }
   checkedHe += 1
@@ -301,5 +332,5 @@ for (const name of readdirSync(resolve(repoRoot, viewDir)).filter((name) => name
 }
 assert.equal(checkedHe, 4)
 assert.equal(checkedHeLk, 4)
-assert.equal(checkedOther, 92)
-console.log(`HE Q2.1 regression passed: ${checkedHe} GK views, 10 shared goals, 3 local assessments; ${checkedHeLk} LK views offer the inverse-function task only; ${checkedOther} other views exclude the HE assessments; native requires-derived/child-union applicability, current caches, memory visibility and removed prerequisite coupling checked.`)
+assert.equal(checkedOtherLand, 87)
+console.log(`HE Q2.1 regression passed for ${checkedHe} GK and ${checkedHeLk} LK views, ${checkedOtherLand} other Land views, five current and five archived national views. Assessment scope, applicability, caches, memory visibility and prerequisite paths checked.`)

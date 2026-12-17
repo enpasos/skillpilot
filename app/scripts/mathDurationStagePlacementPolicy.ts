@@ -35,6 +35,8 @@ export const mathDurationViewSha256 = (value: unknown): string => createHash('sh
 
 export interface MathCoursePrerequisiteDelta {
   currentCatalogSha256WithoutLearningUnits: string
+  harmonicAssessmentSha256: string
+  beforeHarmonicAssessmentSha256WithoutLearningUnits: string
   beforeOutlookSha256WithoutLearningUnits: string
   previousOrientationByPathId: Record<string, Record<string, string | string[]>>
   previousCatalogSha256WithoutLearningUnits: string
@@ -58,7 +60,24 @@ export function replayMathCoursePrerequisites<T extends {
     throw new Error('Unreviewed Mathematics course catalog')
   }
   const previous = structuredClone(live)
-  const goals = new Map(previous.goals?.map(goal => [goal.id, goal] as const))
+  // Only the released harmonic series task and the last edge of the subject root were appended.
+  const harmonicId = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+  const rows = previous.goals ?? []
+  const task = rows.at(-1)
+  const parent = rows.find(goal => goal.id === 'c01b1ce9-a667-4a46-b251-ec33ae602b15')
+  if (task?.id !== harmonicId || task.type !== 'atomic' || task.nodeKind !== 'exam'
+    || (task.examData as { reviewStatus?: string } | undefined)?.reviewStatus !== 'released'
+    || mathDurationViewSha256(task) !== delta.harmonicAssessmentSha256 || parent?.type !== 'cluster'
+    || !Array.isArray(parent.contains) || parent.contains.at(-1) !== task.id) {
+    throw new Error('Invalid Mathematics harmonic assessment')
+  }
+  rows.pop()
+  parent.contains.pop()
+  if (rows.some(goal => goal.id === harmonicId || goal.contains?.includes(harmonicId))
+    || mathDurationViewSha256(previous) !== delta.beforeHarmonicAssessmentSha256WithoutLearningUnits) {
+    throw new Error('Mathematics harmonic assessment does not restore the previous catalog')
+  }
+  const goals = new Map(rows.map(goal => [goal.id, goal] as const))
   // Replay only the changed fields of the Mathematics orientation, preserving path IDs and order.
   const opening = goals.get('71cec9fb-3751-4d61-8b34-c5adbbf6e5f2')
   const data = opening?.extendedData as { orientationOutlook?: { paths?: { id: string }[] } } | undefined

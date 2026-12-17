@@ -24,7 +24,7 @@ import {
 import { applyGoalPlacementProjection } from '../src/utils/goalPlacementProjection'
 import { normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import './testHessePhysicsTree'
-import './testHessenMathQ21Scope'
+import { publishedMathGoalById } from './testHessenMathQ21Scope'
 
 const createGoal = (
   id: string,
@@ -560,8 +560,6 @@ const hesseLkDirectPrerequisiteClosure = [
   ['508292f2-671b-4fd3-acbf-53d705e44693', '4ac925cf-3862-4810-be2a-d92efff7d735'],
   ['2e40a879-b62e-5dbf-aa45-020c0625a902', '96c55cb6-d2c7-5145-8567-b5f570f55a8a'],
   ['2e40a879-b62e-5dbf-aa45-020c0625a902', '74dc4b0d-a167-564c-bdc1-5cf510aee280'],
-  ['4a53a441-3c2a-53aa-8a1a-e08a6898e826', '9278bc5e-a77f-5f72-8636-0d0d3e3d32ae'],
-  ['8cb5c712-9c58-5910-8c63-8c3736369b80', 'fac75b4a-4ec2-5d38-bbce-9b002c8a4904'],
   ['bd3576b8-f4e5-542a-a8a2-74524d9cee21', 'fac75b4a-4ec2-5d38-bbce-9b002c8a4904'],
   ['3256476b-ec65-4038-9f5a-a8808fbcf207', '265af6af-8eac-5632-b730-800aafcde26a'],
   ['509ae03b-96b1-4bb1-b015-b83d14569dae', 'effe43eb-cabe-56cb-a228-35887d7915c1'],
@@ -828,6 +826,27 @@ assert.ok(
   learnerFacingGoalById.has(hesseLkProjectionRegressionIds.projectionPrerequisite),
   'The direct orthogonal-projection prerequisite must be present in the projected structural lookup.',
 )
+// Two Hessen LK targets have a new preparation basis in the 17 December
+// course. Keep the published edges and the current learner projection distinct.
+for (const [target, previous, current] of [
+  // Precise language builds on clarifying assumptions and terms.
+  ['4a53a441-3c2a-53aa-8a1a-e08a6898e826', [
+    'f0f9c084-631f-5c04-a1c2-93b6b548dd32', '9278bc5e-a77f-5f72-8636-0d0d3e3d32ae',
+  ], ['50b9426f-ebec-526d-8b9d-e61d9707a46e']],
+  // Reflecting a point in a plane uses a normal line and a linear equation.
+  ['8cb5c712-9c58-5910-8c63-8c3736369b80', ['fac75b4a-4ec2-5d38-bbce-9b002c8a4904'], [
+    '325771e1-602d-4bca-a199-a8f39a2d3dee', '66a96282-340d-5220-91a6-cc97e2ec2220',
+    'effe43eb-cabe-56cb-a228-35887d7915c1',
+  ]],
+] as const) {
+  assert.deepEqual(publishedMathGoalById.get(target)?.requires, previous, `${target}: published prerequisites`)
+  assert(compositionViewExposesGoal([canonicalMathEntry], hesseSekundarstufeTwoLkView, target), target)
+  assert.deepEqual(canonicalGoalById.get(target)?.requires, current, `${target}: canonical prerequisites`)
+  assert.deepEqual(learnerFacingGoalById.get(target)?.requires, current, `${target}: Hessen LK prerequisites`)
+  for (const id of [...previous, ...current]) {
+    assert(learnerFacingGoalById.has(id), `${target}: missing goal in the Hessen LK lookup: ${id}`)
+  }
+}
 hesseLkDirectPrerequisiteClosure.forEach(([targetGoalId, prerequisiteGoalId]) => {
   assert.equal(
     compositionViewExposesGoal(

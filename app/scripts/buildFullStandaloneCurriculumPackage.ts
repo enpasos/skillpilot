@@ -312,8 +312,8 @@ const DEFAULT_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/
 const DEFAULT_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.md'
 const V15_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.5-course-map-20261217.review.json'
 const V13_CURRENT_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-derivative-20261211.review.json'
-const V13_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261216-path-a.review.json'
-const V13_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.3-candidate-20261216-path-a.md'
+const V13_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261217-course-map.review.json'
+const V13_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.3-candidate-20261217-course-map.md'
 const RELEASE_MODEL_VALIDATOR_PATH = 'scripts/validate_curriculum_release_model.py'
 const STRUCTURED_ASSESSMENT_SOURCES = [
   'data/assessment-sources/stage-plan-direct-evidence-20261115-v7/reviewed-assessments.json',
@@ -335,6 +335,7 @@ const STRUCTURED_ASSESSMENT_SOURCES = [
   'data/assessment-sources/slope-graphs-20261216-v1/author-assessment.json',
   'data/assessment-sources/tank-rate-20261216-v1/author-assessment.json',
   'data/assessment-sources/weighing-20261216-v1/author-assessment.json',
+  'data/assessment-sources/harmonic-steps-20261217-v1/author-assessment.json',
 ]
 const REDISTRIBUTION_REVIEW_CHECKER_PATH = 'scripts/generate_curriculum_package_redistribution_review.py'
 const SOURCE_VERIFICATION_CHECKER_PATH = 'scripts/generate_curriculum_source_verification_review.py'

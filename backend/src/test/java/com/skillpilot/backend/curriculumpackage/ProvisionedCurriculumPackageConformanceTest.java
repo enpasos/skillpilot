@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:d911437f562fb8a62e1149ee5dcd7c430e54dcee087b99f5ba17fabccd9b8250");
+                .isEqualTo("sha256:f778191a9bef5ebf37e4d79ee9684006f3116da68f8774e77f5ee4e01c40c5ef");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -89,7 +89,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
                         .count())
                 .isEqualTo(24);
-        assertThat(snapshot.artifactsByKey()).hasSize(1153);
+        assertThat(snapshot.artifactsByKey()).hasSize(1154);
         assertThat(snapshot.artifactsByRole().get("mapping"))
                 .singleElement()
                 .satisfies(artifact -> {
@@ -99,7 +99,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.artifactsByRole().get("quality-evidence"))
                 .singleElement()
                 .satisfies(artifact -> assertThat(artifact.runtimeRequired()).isFalse());
-        assertThat(snapshot.definitionCount()).isEqualTo(2918);
+        assertThat(snapshot.definitionCount()).isEqualTo(2919);
 
         PackageCompositionViewState compositionViews = PackageCompositionViewState.load(snapshot, mapper);
         assertThat(compositionViews.generationSha256()).isEqualTo(snapshot.generationSha256());
@@ -133,7 +133,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 mapper);
         assertThat(domainState.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(domainState.landscapes()).hasSize(1);
-        assertThat(domainState.landscapeIdByGoalId()).hasSize(1337);
+        assertThat(domainState.landscapeIdByGoalId()).hasSize(1338);
         // Reading coordinates precedes arithmetic. Interpreting a translation is a separate goal.
         String coordinates = "b2fab23f-4b80-5f94-97a8-4e821a1bb642";
         String arithmetic = "22b66c1e-50b1-505f-a388-c39131a4e1c3";
@@ -149,6 +149,17 @@ class ProvisionedCurriculumPackageConformanceTest {
                     assertThat(exam.getCoveredGoalIds()).containsExactly(translation);
                     assertThat(exam.getScoring().getMaxPoints()).isEqualTo(8.0);
                     assertThat(exam.getScoring().getPassingPoints()).isEqualTo(6.0);
+                });
+        String harmonicSeries = "565fcd3f-52cd-5402-a0ac-a1069ed9c598";
+        assertThat(goals).filteredOn(goal -> "2f4b2db0-c4e6-5229-bc51-6b6f189b21e3".equals(goal.getId()))
+                .singleElement().satisfies(goal -> {
+                    assertThat(goal.getRequires()).containsExactly(harmonicSeries);
+                    var exam = goal.getExamData();
+                    assertThat(exam.getCoveredGoalIds()).containsExactly(harmonicSeries);
+                    var scoring = exam.getScoring();
+                    assertThat(scoring.getMaxPoints()).isEqualTo(12.0);
+                    assertThat(scoring.getPassingPoints()).isEqualTo(10.0);
+                    assertThat(scoring.getSteps()).extracting(step -> step.getId()).containsExactly("A1", "A2", "B");
                 });
         String matrixGoal = "eda8580e-1f10-5dbd-9aaf-92367f40a6bd";
         assertThat(goals).filteredOn(goal -> "95445a98-d6c5-53e5-b4d9-b11e8a0ea962".equals(goal.getId()))

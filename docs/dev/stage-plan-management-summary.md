@@ -6,11 +6,11 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 ## 17. Dezember 2026 – Mathematik ohne Land
 
-**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 814 bestehende Fachziele. Für einen der 283 geplanten Bausteine fehlt noch das Lernziel zur Schätzung eines Anteils aus einer Stichprobe.
+**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 814 Fachziele in 283 geplanten Bausteinen. Alte Lernpläne behalten ihre bisherigen Ziele.
 
-**Was ändert sich für Lernende?** Bis einschließlich E2 lernen alle dieselben Fachbausteine. Ab Q1 kommt der GK mit den eigenen Fachzielen aus. Für Q4 bleiben Wiederholung, unbekannte Probleme und Abituraufgaben. Gespeicherte Pläne behalten ihre bisherigen Ziele.
+**Was können Lernende jetzt zeigen?** In der [LK-Erweiterung zur harmonischen Reihe](../../curricula/DE/Gymnasium/quality/learning-units/math-harmonic-steps-20261217-v1/assessment.md) beweisen sie, warum ein Punkt mit immer kleineren Schritten jede feste Marke überschreitet. Sie geben eine Schrittzahl an, die mehr als 50 Meter garantiert, und prüfen die Begründung zu einer zweiten Bewegung.
 
-**Wo stockt der Weg?** Für die geometrische Reihe braucht man keinen Beweis zur harmonischen Reihe. Nach dem Trennen fehlt der harmonischen Reihe eine passende Prüfung. Die [Merkliste](merkliste.md) hält die Lücke fest.
+**Wo stockt der Weg?** Dem Schätzen eines Anteils aus einer Stichprobe fehlt noch das eigene Lernziel. Wer direkt in die Oberstufe einsteigt, bekommt unter Umständen beide Einführungen angeboten. Die [Merkliste](merkliste.md) beschreibt den betroffenen Einstieg.
 
 ## 17. Dezember 2026 – Wann soll der Blitz die Solarzelle treffen?
 

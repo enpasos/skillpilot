@@ -9,7 +9,7 @@ C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfu
 ### Mathematik ohne Land · 17. Dezember 2026
 
 - **Einstieg in die Oberstufe.** Wer in GK oder LK nur die Sek II gewählt hat und noch keinen Fortschritt mitbringt, sieht nach der Einführung zur Oberstufe (`71cec9fb`) bei Fokus auf die ganze Stufe zunächst auch die Einführung zur Sek I (`65365dce`). Sie ist Vorbereitung für Potenzfunktionen (`30c013ac`). Mit Fokus auf „Messwerte und Simulation“ lässt sich die Tabellenkalkulation (`f378917f`) direkt nach der oberen Einführung beginnen. Beim Bau von E1 prüfen, ob der zweite Überblick vor den Potenzfunktionen fachlich nötig ist.
-- **Harmonische Reihe** (`565fcd3f`). Die Aufgaben der Klausur `1969d4dc` über Polynomscharen prüfen den eingetragenen Divergenzbeweis nicht. Beim Bau die Zuordnung der Klausur überprüfen und einen eigenen Abschluss vorsehen. Der geometrischen Reihe genügen Teilsummen.
+- **Harmonische Reihe** (`565fcd3f`). Die Aufgaben der Klausur `1969d4dc` über Polynomscharen prüfen den eingetragenen Divergenzbeweis nicht. Die [eigene Aufgabe zur harmonischen Reihe](../../curricula/DE/Gymnasium/quality/learning-units/math-harmonic-steps-20261217-v1/assessment.md) (`2f4b2db0`) verlangt den Beweis. Bei der Überarbeitung der Klausur ihre Zuordnung prüfen. Der geometrischen Reihe genügen Teilsummen.
 - **Kurvenmodellierung.** Der vorhandene Gauß-Baustein behandelt analytische Geometrie. Vor der Anwendung auf Kurven die nötigen Schritte unabhängig vom geometrischen Kontext lehren.
 - **Einen Anteil aus einer Stichprobe schätzen.** Die Planung für Q3 hat noch kein katalogisiertes Lernziel. Der Baustein wird mit seinem ersten eigenen Ziel sichtbar.
 
