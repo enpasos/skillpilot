@@ -989,6 +989,134 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Drei Regeln legen det A fest: Warum ist det(2A) = 2ⁿ · det A und meist det(A + B) ≠ det A + det B?",
+        "path": "/comics/linear-algebra/u9/properties",
+        "pdfPath": "/comics/linear-algebra/u9/u9-01-properties.de.oer.pdf"
+      },
+      "en": {
+        "title": "Three Rules Define det A: Why Is det(2A) = 2ⁿ · det A and Usually det(A + B) ≠ det A + det B?",
+        "path": "/comics/linear-algebra/u9/properties/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-01-properties.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Determinante per Elimination: Warum lässt Rᵢ − ℓRⱼ den Wert von det A völlig unverändert?",
+        "path": "/comics/linear-algebra/u9/elimination",
+        "pdfPath": "/comics/linear-algebra/u9/u9-02-elimination.de.oer.pdf"
+      },
+      "en": {
+        "title": "Determinants by Elimination: Why Does Rᵢ − ℓRⱼ Leave det A Completely Unchanged?",
+        "path": "/comics/linear-algebra/u9/elimination/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-02-elimination.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Produkt- & Transpositionsregel: Warum gilt det(AB) = (det A)(det B) und det Aᵀ = det A?",
+        "path": "/comics/linear-algebra/u9/product-transpose",
+        "pdfPath": "/comics/linear-algebra/u9/u9-03-product-transpose.de.oer.pdf"
+      },
+      "en": {
+        "title": "Product & Transpose Rules: Why Do det(AB) = (det A)(det B) and det Aᵀ = det A Always Hold?",
+        "path": "/comics/linear-algebra/u9/product-transpose/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-03-product-transpose.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Die Leibniz-Formel: Wie viele Nullen 24 Terme auf 2 schrumpfen – und warum Sarrus ab 4×4 scheitert!",
+        "path": "/comics/linear-algebra/u9/big-formula",
+        "pdfPath": "/comics/linear-algebra/u9/u9-04-big-formula.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Big Formula (Leibniz): How Zeros Shrink 24 Terms to 2 — and Why 3×3 Diagonals Fail at 4×4!",
+        "path": "/comics/linear-algebra/u9/big-formula/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-04-big-formula.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kofaktorentwicklung: Schachbrett-Vorzeichen (−1)ⁱ⁺ʲ, Nullen-Wahl – und warum jede Zeile & Spalte −28 gibt!",
+        "path": "/comics/linear-algebra/u9/cofactors",
+        "pdfPath": "/comics/linear-algebra/u9/u9-05-cofactors.de.oer.pdf"
+      },
+      "en": {
+        "title": "Cofactor Expansion: Checkerboard Sign (−1)ⁱ⁺ʲ, Picking Zeros — and Why Every Row & Column Gives −28!",
+        "path": "/comics/linear-algebra/u9/cofactors/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-05-cofactors.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Inverse aus Kofaktoren A⁻¹ = Cᵀ / det A: Warum MUSS C transponiert werden – und warum stehen außen lauter Nullen?",
+        "path": "/comics/linear-algebra/u9/inverse-formula",
+        "pdfPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.de.oer.pdf"
+      },
+      "en": {
+        "title": "Cofactor Inverse A⁻¹ = Cᵀ / det A: Why MUST We Transpose C — and Why Do Off-Diagonals Vanish?",
+        "path": "/comics/linear-algebra/u9/inverse-formula/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Cramersche Regel xⱼ = det Bⱼ / det A: Wie Spaltenersatz eine Unbekannte isoliert – und warum Elimination schneller rechnet!",
+        "path": "/comics/linear-algebra/u9/cramer",
+        "pdfPath": "/comics/linear-algebra/u9/u9-07-cramer.de.oer.pdf"
+      },
+      "en": {
+        "title": "Cramer's Rule xⱼ = det Bⱼ / det A: How Column Replacement Isolates One Unknown — and Why Elimination Wins at Scale!",
+        "path": "/comics/linear-algebra/u9/cramer/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-07-cramer.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fläche & Spatvolumen = |det A|: Warum Scherungen Winkel und Wurzeln komplett überflüssig machen!",
+        "path": "/comics/linear-algebra/u9/volume",
+        "pdfPath": "/comics/linear-algebra/u9/u9-08-volume.de.oer.pdf"
+      },
+      "en": {
+        "title": "Area & Box Volume = |det A|: Why Shearing Makes Angles and Square Roots Unnecessary!",
+        "path": "/comics/linear-algebra/u9/volume/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-08-volume.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -1113,6 +1241,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u8",
       "en": "/comics/linear-algebra/u8/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "d59125b9-4788-55fd-9835-8b60fa0c25e4",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 8,
+    "paths": {
+      "de": "/comics/linear-algebra/u9",
+      "en": "/comics/linear-algebra/u9/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
