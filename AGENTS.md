@@ -18,11 +18,21 @@ criteria stand in the
   and the whole path has been walked, in Sek II with complete Abitur tasks.
 - **Public map.** A course appears under "Lernkarte erkunden" once it has
   M8. M9 unlocks and disables nothing. Trials with real learners remain a
-  separate sign outside the ladder.
+  separate sign outside the ladder. The map opens in the Cockpit without
+  signing in (`/explorer?l=<landscape>`, courses listed in
+  `app/src/utils/publicLearningMap.ts`, today Linear Algebra). It is the same
+  surface a learner knows and neither reads nor writes anything about a
+  learner. "Andere Curricula" leads to the choice of all other curricula.
+- **One way to use the map**, in the Cockpit and without signing in. The
+  first click on a box shows its connections, the second one opens it. The
+  button in the corner leads back to the level above. The wheel moves the
+  map, with Shift it changes the size. A phone shows one column from top to
+  bottom, a wide screen reads from left to right and wraps long boards. A new
+  control replaces an old one, because the surface must get simpler.
 - **Länder.** A Land selects from the canonical course. Reviews of unchanged
   blocks remain valid. Its completeness and order are checked.
 
-Decided and not built. Until display and award follow, the M8 criteria of
+The award and display of M8 and M9 are decided and not built. Until they follow, the M8 criteria of
 12 December stay in force for the existing award of Linear Algebra. Its new
 rules start together with its new cut in the app. Read an earlier decision
 that names M8 as the target for reviewed units as M9. Confirmed sprint goals

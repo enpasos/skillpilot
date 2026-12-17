@@ -146,11 +146,12 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     const regions = buildFocusRegions([fixture.rootId], children, seeds)
     return (id: string) => focusRegionOf(regions.has(id) ? regions : treeRegions, id)
   }, [fixture, treeRegions])
-  const command = useMemo(() => ({ entryId: props.selectedGoalId,
+  // With only the course itself selected, the map opens on its own level.
+  const command = useMemo(() => props.selectedGoalId === fixture.startScopeId && !props.revealRequest ? null : ({ entryId: props.selectedGoalId,
     // This is the global reveal sequence, independent of ordinary selection.
     nonce: props.revealRequest?.nonce ?? 0,
     revealEntryId: props.revealRequest?.entryId,
-  }), [props.selectedGoalId, props.revealRequest])
+  }), [props.selectedGoalId, props.revealRequest, fixture.startScopeId])
 
   if (!baseFixture.entries[baseFixture.rootId].children?.length) return <div className="learner-map-status" role="status" data-testid="learner-map-empty">
     <p>{english ? 'No learning goals are visible in this curriculum view.' : 'In dieser Lehrplanansicht sind keine Lernziele sichtbar.'}</p>
@@ -183,7 +184,8 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
   return <div className="learner-native-goal-map" data-testid="native-cockpit-map" data-map-view="units"
     data-selected-goal-id={props.selectedGoalId} data-map-active={props.active}>
     <LearningUnitMap fixture={fixture} embedded active={props.active} headingMode="context"
-      rootLabel={english ? 'My learning goals' : 'Meine Lernziele'} language={props.language} learnerProgress={progress} activeGoalId={props.activeGoalId}
+      rootLabel={props.guest ? english ? 'Learning goals' : 'Lernziele' : english ? 'My learning goals' : 'Meine Lernziele'}
+      language={props.language} learnerProgress={props.guest ? undefined : progress} activeGoalId={props.activeGoalId}
       getFocusRegion={getFocusRegion}
       command={command} assessmentContext={props.assessmentContext}
       toolbar={toolbar} locationBarContainer={props.locationBarContainer}
@@ -192,6 +194,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
         const goal = goalIndexAll.get(goalId)
         if (goal && !goal.personalCurriculumProjection?.presentationOnly) props.onSelectGoal(goalId)
       }}
+      onGoalOpen={props.onOpenGoal}
       onReturnToTree={props.onReturnToTree} onEscape={props.onEscape} />
   </div>
 }

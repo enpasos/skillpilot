@@ -22,9 +22,10 @@ Dann <http://localhost:5173/prototypes/learning-map.html> öffnen.
 vernetzte Karte mit 56 Bereichen und 98 Verbindungen verfügbar. Letztere enthält
 auch Verzweigungen, Zusammenführungen, lange Verbindungen und unabhängige Bereiche.
 
-- Einheit doppelklicken, „Öffnen“ wählen oder über ihr hineinzoomen.
-- Über Shift + Doppelklick, „Auftauchen“, Escape, die Pfadleiste oder weites
-  Herauszoomen zurückkehren.
+- Einheit doppelklicken oder ihren Pfeil wählen, um sie zu öffnen.
+- Über den Knopf oben links, Shift + Doppelklick, Escape oder die Pfadleiste
+  zurückkehren.
+- Das Mausrad verschiebt die Karte, mit Shift ändert es die Größe.
 - Auf einer fokussierten Karte öffnen Enter und Leertaste die Einheit bzw. Details.
 - Die freie Kartenfläche ziehen, um den Ausschnitt zu verschieben.
 - Knoten auswählen: Direkte Vorbereitungen und Folgeschritte werden hervorgehoben.
@@ -32,7 +33,7 @@ auch Verzweigungen, Zusammenführungen, lange Verbindungen und unabhängige Bere
 - Die Suche findet Ziele in der aktuellen Ebene und zentriert den gewählten Treffer.
   Auswahl und Suche ändern weder die Knotenpositionen noch die Beziehungen.
 - Die Übersichtskarte unten rechts dient zum Verschieben und zur Orientierung.
-  Der Pfeil oben rechts dreht die Lernrichtung zwischen horizontal und vertikal.
+  Der Pfeil in der Bedienleiste dreht die Lernrichtung zwischen horizontal und vertikal.
 - „Diese Ebene einpassen“ zeigt den gesamten aktuellen Ausschnitt. Auf kleinen
   Bildschirmen startet die Karte zugunsten lesbarer Texte bei der ersten Einheit.
 

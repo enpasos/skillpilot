@@ -75,6 +75,7 @@ import {
   isLatestRequestForScope,
 } from '../utils/latestRequestSequence'
 import { getLearnerViewCopy } from '../utils/learnerViewCopy'
+import { CURRICULUM_CHOICE_PATH, opensLearningMapAtOnce, withoutOpenMapParameter } from '../utils/publicLearningMap'
 import {
   clearDeletedLearnerBrowserState,
   LearnerDataApiError,
@@ -191,12 +192,16 @@ export interface LearnerGoalNavigationMapProps {
   useRawGoalTitles?: boolean
   /** Element in the host's title row that takes the map's path row, so both share one row. `null` while it is not mounted yet. */
   locationBarContainer?: HTMLElement | null
+  /** The Cockpit without signing in: the map shows the course, no learner. */
+  guest?: boolean
 }
 
 /** Where focus goes after the full-window learning map closes. */
 type LearningMapReturnTarget = 'opener' | 'tree' | 'none'
 
 export interface LearnerViewProps {
+  /** The Cockpit without signing in („Lernkarte erkunden“): everything can be looked at, nothing is saved. */
+  guest?: boolean
   rootGoals: UiGoal[]
   goalIndexAll: Map<string, UiGoal>
   /**
@@ -473,6 +478,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   parentMap,
   onLandscapeChange,
   renderGoalNavigationMap,
+  guest = false,
 }) => {
   // The goal tree always stays in the goal menu. The learning map is opened
   // from the main area as a full-window dialog and stays mounted once visited,
@@ -3673,7 +3679,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
       onShowGoal={showCompletionGoalInTree} />) : undefined
   const resumeFromIntroduction = !!currentIntroduction && !!contextualAssessmentEntry
     && !startFromIntroduction && !isGuidedPersonalizationRequired
-  const coachStartLink = <Link to={buildCompletionRouteStartHref(completionRouteActive ? levelCompletion?.profileId : undefined)} data-testid="learner-coach-start-link"
+  // Without a learner the start leads to the ordinary sign-in and takes the chosen goal along.
+  const coachStartLink = <Link reloadDocument={guest}
+    to={guest ? `/learner/${currentGoal?.id ?? ''}?l=${landscapeId ?? ''}` : buildCompletionRouteStartHref(completionRouteActive ? levelCompletion?.profileId : undefined)} data-testid="learner-coach-start-link"
     title={t.startPage.login.coachProviderLabel}
     className="inline-flex min-h-11 items-center gap-2 rounded-full border border-sky-500 bg-sky-600 px-4 py-2 max-[420px]:px-2 text-sm font-semibold text-white hover:bg-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
     <Send size={16} aria-hidden="true" />{t.startPage.cards.gpt.title}
@@ -3706,6 +3714,12 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     setHasOpenedLearningMap(true)
     setIsLearningMapOpen(true)
   }
+  const opensMapAtOnce = useRef(guest && opensLearningMapAtOnce(location.search))
+  useEffect(() => {
+    if (!opensMapAtOnce.current) return
+    opensMapAtOnce.current = false
+    openLearningMap()
+  })
   const closeLearningMap = useCallback((returnTo: LearningMapReturnTarget = 'opener') => {
     if (learningMapSessionRef.current) learningMapSessionRef.current.returnTo = returnTo
     setIsLearningMapOpen(false)
@@ -3724,6 +3738,10 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   const finishLearningMapSession = () => {
     if (learningMapDialogRef.current?.open) return
     setIsLearningMapOpen(false)
+    if (guest && opensLearningMapAtOnce(location.search)) {
+      // The address now names the goal, so that a reload shows it.
+      navigate({ pathname: location.pathname, search: withoutOpenMapParameter(location.search) }, { replace: true })
+    }
     const session = learningMapSessionRef.current
     learningMapSessionRef.current = null
     if (!session || session.returnTo === 'none') return
@@ -3738,6 +3756,14 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     }
     learningMapOpenButtonRef.current?.focus({ preventScroll: true })
   }
+
+  const guestLinks = guest && [
+    { to: CURRICULUM_CHOICE_PATH, label: learnerViewCopy.otherCurricula, testId: 'guest-other-curricula' },
+    { to: '/', label: learnerViewCopy.startPage, testId: 'guest-start-page' },
+  ].map(({ to, label, testId }) => (
+    <Link key={to} to={to} data-testid={testId}
+      className="inline-flex min-h-9 items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-sky-50 hover:text-sky-600 dark:hover:bg-sky-950/30 dark:hover:text-sky-300">{label}</Link>
+  ))
 
   return (
     <div className="flex h-screen bg-chat-bg text-text-primary overflow-hidden transition-colors">
@@ -3765,8 +3791,10 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
       >
         <div className="p-4 border-b border-border-color flex items-center justify-between shrink-0">
           <div className="flex-1 min-w-0 mr-2">
-            <h2 className="font-bold text-sky-600 dark:text-sky-400 truncate">{t.learner.myGoals}</h2>
-            {learnerStateLoadStatus !== 'ready' || personalConfigLoadStatus !== 'ready' ? (
+            <h2 className="font-bold text-sky-600 dark:text-sky-400 truncate">{guest ? learnerViewCopy.guestHeading : t.learner.myGoals}</h2>
+            {guest ? (
+              <p className="mt-1 text-xs text-text-secondary">{learnerViewCopy.guestNote}</p>
+            ) : learnerStateLoadStatus !== 'ready' || personalConfigLoadStatus !== 'ready' ? (
               <div className="mt-2 h-4 w-36 rounded bg-border-color" aria-hidden="true" data-testid="learner-progress-loading" />
             ) : (
               <div className="text-xs flex items-center gap-2 mt-1">
@@ -3809,7 +3837,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
           <div className="flex items-center gap-1 shrink-0">
 
             {/* SSE auto-refresh now active - manual refresh button removed */}
-            <button type="button" aria-label={localizedLanguage === 'de' ? 'Einstellungen öffnen' : 'Open settings'} onClick={() => setIsSetupOpen(true)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-secondary hover:text-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"><Settings size={18} aria-hidden="true" /></button>
+            {!guest && <button type="button" aria-label={localizedLanguage === 'de' ? 'Einstellungen öffnen' : 'Open settings'} onClick={() => setIsSetupOpen(true)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-secondary hover:text-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"><Settings size={18} aria-hidden="true" /></button>}
             <button
               ref={desktopHideButtonRef}
               type="button"
@@ -3866,6 +3894,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
               plannedGoals={shownPlannedGoals}
               plannedScopeGoalIds={plannedScopeGoalIds}
               onTogglePlan={togglePlan}
+              readOnly={guest}
               onSelect={onSelectGoal}
               selectedId={targetByAlias.get(selectedId) ?? selectedId}
               activeFilter={effectiveActiveFilter}
@@ -3889,7 +3918,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
           )}
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-border-color p-2">
-          <button
+          {guest ? (!isMobile || isSidebarOpen) && guestLinks : <button
             type="button"
             onClick={() => {
               setLearnerDeleteError(null)
@@ -3899,7 +3928,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
           >
             <Database size={16} />
             <span>{learnerDataManagementCopy.openAction}</span>
-          </button>
+          </button>}
           {onLogout && <LogoutButton onLogout={onLogout} />}
         </div>
 
@@ -4078,7 +4107,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                   nextStep={introductionNextGoal ? { title: getLearnerGoalTitle(introductionNextGoal), open: () => onSelectGoal(introductionNextGoal.id) } : undefined}
                   active={!isLearningMapOpen && !isSetupOpen && !isDataManagementOpen && !isModalOpen
                     && learnerStateLoadStatus === 'ready' && !isPersonalConfigHydrating}
-                  onContinue={startFromIntroduction ? continueUnitIntroduction : undefined} /> : currentGoalIsFlashcardDeck ? (
+                  onContinue={startFromIntroduction ? continueUnitIntroduction : undefined} /> : currentGoalIsFlashcardDeck && !guest ? (
                     <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-border-color p-6">
                       <div className="mb-6 border-b border-border-color pb-4">
                         <h1 className="text-2xl font-bold text-sky-600 dark:text-sky-400 mb-2">
@@ -4248,7 +4277,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                           ? getFilteredMastery(currentGoal.id)
                           : getEffectiveMastery(currentGoal.id)
                       }
-                      showLearnerTools={true}
+                      showLearnerTools={!guest}
                       hideTechnicalStructureUi
                       isPlanned={shownPlannedGoals.has(currentGoal.id)}
                       focusRegion={(() => {
@@ -4270,7 +4299,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                     />
                   )}
 
-                <GoalExamPassHistory goal={currentGoal} skillpilotId={skillpilotId} language={localizedLanguage} />
+                {!guest && <GoalExamPassHistory goal={currentGoal} skillpilotId={skillpilotId} language={localizedLanguage} />}
 
                 {selectedGoalAssessments.length > 0 ? <div data-testid="selected-goal-assessment-shortcuts" className="mt-3 flex flex-col items-start gap-2 text-sm">
                   {selectedGoalAssessments.map(({ profileId, profileTitle, assessment }) => <div key={profileId} className="flex flex-wrap items-center gap-3">
@@ -4344,12 +4373,12 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                   goalId={currentGoal.id}
                   language={localizedLanguage}
                 />
-                <GoalAdditionalMaterials
+                {!guest && <GoalAdditionalMaterials
                   skillpilotId={skillpilotId}
                   goalId={currentGoal.id}
                   language={localizedLanguage}
                   refreshKey={materialSelectionRefresh}
-                />
+                />}
                 <LearnerGoalFeedbackAction
                   key={`${currentGoal.landscapeId ?? 'unknown'}:${currentGoal.id}`}
                   goal={currentGoal}
@@ -4498,6 +4527,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
               </LearnerPlanManagement>}
           </div>
         </div>
+        {/* On a phone the goal menu is closed, so the ways out also stand below the goal. */}
+        {guest && isMobile && !isSidebarOpen && <nav className="mt-8 flex w-full justify-between border-t border-border-color pt-2">{guestLinks}</nav>}
       </main>
 
       <dialog
@@ -4578,7 +4609,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             } : undefined,
             onSelectGoal: selectMapGoal,
             onRequestUnitStudy: requestUnitStudy,
-            getFlashcardSource: getSrsSource,
+            guest,
+            getFlashcardSource: guest ? undefined : getSrsSource,
             onPracticeFlashcards: request => {
               if (!visibleGoals.has(request.goalId) || !goalIndexAll.has(request.goalId)) return
               setMemoryPractice(request)

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { TermsAcceptance } from './TermsAcceptance'
 import { CurriculumDropdown } from './CurriculumDropdown'
 import { LearnerSetupStepCard } from './LearnerSetupStepCard'
@@ -10,7 +10,7 @@ import { SkillpilotIdFilePasswordDialog } from './SkillpilotIdFilePasswordDialog
 import { LearnerDataManagementDialog } from './LearnerDataManagementDialog'
 import { ThemeToggle } from './ThemeToggle'
 import { ArrowRight, Check, Github, Send, Compass, ExternalLink, KeyRound, UserPlus, Bot, FileDown, FileUp, Database } from 'lucide-react'
-
+import { asksForCurriculumChoice } from '../utils/publicLearningMap'
 
 type Role = 'learner' | 'trainer' | 'explorer'
 type ClaudeActionState = 'idle' | 'opening-setup' | 'setup-opened' | 'launching' | 'launched' | 'fallback' | 'failed'
@@ -167,7 +167,9 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
   const [learnerDeleteError, setLearnerDeleteError] = useState<'missing' | 'failed' | null>(null)
 
   // Collapsible logic for Login form
-  const [showLogin, setShowLogin] = useState(isCoachEntry);
+  const navigate = useNavigate()
+  const choosesCurriculum = asksForCurriculumChoice(location.search)
+  const [showLogin, setShowLogin] = useState(isCoachEntry || choosesCurriculum);
   const [skillpilotIdFileStatus, setSkillpilotIdFileStatus] = useState<SkillpilotIdFileStatus>('idle')
   const [skillpilotIdFileDialogMode, setSkillpilotIdFileDialogMode] = useState<'save' | 'load' | null>(null)
   const [skillpilotIdFileDialogBusy, setSkillpilotIdFileDialogBusy] = useState(false)
@@ -1073,11 +1075,13 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
     setShowLogin(true)
   }
 
-  const openRoleStart = (nextRole: Extract<Role, 'explorer'>) => {
-    setRole(nextRole)
-    resetTransientSetupState(true)
+  // The choice of all curricula has its own address: „Andere Curricula“ leads here.
+  React.useEffect(() => {
+    if (!choosesCurriculum) return
+    setRole('explorer')
+    resetTransientSetupStateRef.current(true)
     setShowLogin(true)
-  }
+  }, [choosesCurriculum, setRole])
 
   return (
     <div className={`min-h-screen flex flex-col items-center text-text-primary transition-colors relative ${showLogin ? 'bg-chat-bg px-6 py-10' : 'public-landing-page px-4 py-5 sm:px-8 lg:px-10'}`}>
@@ -1124,7 +1128,6 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
                 accessBanner={t.startPage.banner}
                 onStartLearning={openLearnerStart}
                 onOpenCoursePlanning={openTrainerStart}
-                onExploreSkillGraph={() => openRoleStart('explorer')}
               />
             </div>
           ) : ( // ACTUAL MATCH TARGET BELOW
@@ -1137,6 +1140,7 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
                       resetTransientSetupState(true)
                       setShowLogin(false)
                       setRole(null)
+                      if (choosesCurriculum) navigate('/', { replace: true })
                     }}
                     className="flex items-center text-sm text-text-secondary hover:text-text-primary transition-colors hover:-translate-x-1 duration-200"
                   >

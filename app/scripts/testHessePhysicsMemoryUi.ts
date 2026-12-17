@@ -202,6 +202,11 @@ async function checkMapLayout(page: Page, dialog: Locator, releaseDeck: () => vo
   await assertBoardStable('receiving a new active goal on the same board preserves the layout and camera')
 }
 
+/** The search selects its result; a board without a search selects with Enter. Enter on a selected box opens it. */
+async function selectBox(box: Locator) {
+  if (!await box.evaluate(element => element.classList.contains('is-focused'))) await box.locator('.lum-node-main').press('Enter')
+}
+
 async function centerGoal(dialog: Locator, title: string) {
   const search = dialog.getByRole('textbox', { name: 'In dieser Ebene suchen' })
   if (await search.count() === 0) {
@@ -279,7 +284,7 @@ async function checkProjectionGraph(page: Page, dialog: Locator, releaseDeck: ()
     'neighbouring assessments retain full contrast when a peer is selected')
   await centerGoal(dialog, cart.title)
   await waitForReadable(cart.id)
-  await graph.locator(`[data-entry-id="${cart.id}"] .lum-node-main`).press('Enter')
+  await selectBox(graph.locator(`[data-entry-id="${cart.id}"]`))
   await dialog.locator(`[data-selected-goal-id="${cart.id}"]`).waitFor()
   const probe = await monitorBoard(dialog)
   releaseDeck()
@@ -353,14 +358,16 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
   releaseDeck()
   await parent.locator(`[data-entry-id="${memoryId}"]`).waitFor()
   await parent.waitFor()
-  assert.deepEqual(await deckProbe.evaluate(value => value.activity), { layouts: 1, busy: 1, loading: 1 },
+  // The one column of a phone is laid out without ELK, so its worker gets nothing to do.
+  const layouts = page.viewportSize()!.width <= 760 ? 0 : 1
+  assert.deepEqual(await deckProbe.evaluate(value => value.activity), { layouts, busy: 1, loading: 1 },
     'the real deck changes parent-board topology exactly once')
   const observed: string[] = []
   for (const child of children) {
     const scopeId = `composition:${viewId}:structure:${child.id}`
     const unit = parent.locator(`[data-entry-id="${scopeId}"]`)
     await centerGoal(dialog, child.title)
-    await unit.getByRole('button', { name: `In ${child.title} hineinzoomen`, exact: true }).press('Enter')
+    await unit.getByRole('button', { name: `${child.title} öffnen`, exact: true }).press('Enter')
     const board = dialog.locator(`.lum-canvas[data-scope-id="${scopeId}"][aria-busy="false"]`)
     await board.waitFor()
     await fitLevel(dialog)
@@ -372,13 +379,13 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
     observed.push(...ids)
     await board.locator(`[data-entry-id="${memoryId}"]`).waitFor()
     if (child.assessments.length === 0) {
-      await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+      await dialog.getByTestId('learning-map-up').click()
       await parent.waitFor()
       continue
     }
     const selectedAssessment = child.assessments.at(-1)!
     await centerGoal(dialog, canonical.goals.find(goal => goal.id === selectedAssessment)!.title)
-    await board.locator(`[data-entry-id="${selectedAssessment}"] .lum-node-main`).press('Enter')
+    await selectBox(board.locator(`[data-entry-id="${selectedAssessment}"]`))
     await dialog.locator(`[data-selected-goal-id="${selectedAssessment}"]`).waitFor()
     assert(await leaves.evaluateAll(nodes => nodes.every(node => getComputedStyle(node).opacity === '1')),
       'assessments retain full contrast when a peer is selected on their real child board')
@@ -412,7 +419,7 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
       assert(await original?.evaluate(element => element.isConnected))
       assert.equal(await camera(), before)
     }
-    await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+    await dialog.getByTestId('learning-map-up').click()
     await parent.waitFor()
   }
   assert.deepEqual(observed.sort(), [...requiredAssessmentIds, horizontalThrowAdditionalAssessmentId,
@@ -641,14 +648,14 @@ try {
     if (viewFile && !flatCameraFixture) {
       assert.equal(await dialog.locator('.lum-canvas').getAttribute('data-scope-id'), initialTopic,
         'the real selected B assessment opens its actual two-motions child')
-      await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+      await dialog.getByTestId('learning-map-up').click()
       await dialog.locator(`.lum-canvas[data-scope-id="${dataTopic}"][aria-busy="false"]`).waitFor()
       console.log(JSON.stringify({ navigation: 'actual child to parent via visible up button', initialTopic, parent: dataTopic, width }))
     }
     assert.equal(await dialog.locator('.lum-scope-actions, .lum-inspector, .unit-introduction, [data-testid="unit-assessment-summary"], [data-testid="learner-unit-assignment"], [data-testid="learning-map-flashcard-practice"]').count(), 0,
       'the real subject map shows only its header and graph, including nested topic boards')
     if (checkChildBoard) {
-      await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+      await dialog.getByTestId('learning-map-up').click()
       await checkTabReturn(page, dialog, `composition:${dataView.viewId}:structure:physics-e-phase`)
       await dialog.locator(`[data-entry-id="${dataTopic}"] .lum-node-open`).press('Enter')
       const topicBoard = dialog.locator(`.lum-canvas[data-scope-id="${dataTopic}"][aria-busy="false"]`)
@@ -662,7 +669,7 @@ try {
       await centerGoal(dialog, title)
       const unit = dialog.locator(`[data-entry-id="${nestedScope}"]`)
       assert.equal(await unit.getByRole('button', { name: /üben/i }).count(), 0)
-      await unit.getByRole('button', { name: `In ${title} hineinzoomen`, exact: true }).press('Enter')
+      await unit.getByRole('button', { name: `${title} öffnen`, exact: true }).press('Enter')
       const board = dialog.locator(`.lum-canvas[data-scope-id="${nestedScope}"][aria-busy="false"]`)
       await board.waitFor()
       await board.locator('[data-entry-id="09029573-864f-40ca-bf8a-cee7bf6dcb73"] .lum-node-main').waitFor()
@@ -710,14 +717,13 @@ try {
           const leaf = unitBoard.locator(`[data-entry-id="${example.id}"][data-entry-kind="assessment"]`)
           await leaf.waitFor()
           assert.equal(await leaf.locator('.lum-node-meta').innerText(), 'Prüfung', 'a moved task names its kind, not the group it left')
-          assert.equal(await leaf.locator('.lum-node-open').count(), 0)
-          await leaf.locator('.lum-node-main').press('Enter')
+          assert.equal(await leaf.locator('.lum-node-open').count(), 1, 'its arrow opens the task')
           await dialog.locator(`[data-selected-goal-id="${example.id}"]`).waitFor()
           // The phase board where the group stood shows neither the task nor its emptied group any more.
-          await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+          await dialog.getByTestId('learning-map-up').click()
           const topicBoard = await board(example.topic)
           await topicBoard.locator(`[data-entry-id="${scope(example.unit)}"]`).waitFor()
-          await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+          await dialog.getByTestId('learning-map-up').click()
           const groupBoard = await board(example.phase)
           await groupBoard.locator(`[data-entry-id="${scope(example.topic)}"]`).waitFor()
           assert.equal(await groupBoard.locator(`[data-entry-id="${example.id}"]`).count(), 0, 'the task left the phase board')
@@ -747,12 +753,14 @@ try {
         assert.equal(await dialog.locator(`[data-entry-id="${memoryId}"]`).count(), 0)
         const hydration = await monitorBoard(dialog)
         releaseDeck()
-        await page.waitForFunction(value => value.activity.layouts === 1, hydration)
+        // One column on a phone is arranged without the layout worker.
+        const layouts = width <= 760 ? 0 : 1
+        await page.waitForFunction(([value, count]) => value.activity.busy === 1 && value.activity.layouts === count, [hydration, layouts] as const)
         await dialog.locator(`.lum-canvas[data-scope-id="${dataTopic}"][aria-busy="false"]`).waitFor()
       }
-      assert.equal(await throwNode.getByRole('button').count(), 1, 'authored material does not add a second button')
+      assert.equal(await throwNode.getByRole('button').count(), 2, 'the goal and its arrow; authored material adds no button')
       assert.equal(await dialog.locator(`[data-entry-id="${roadSafety.id}"]`).count(), 0)
-      await subjectGoal.press('Enter')
+      await selectBox(throwNode)
       await dialog.locator(`[data-selected-goal-id="${horizontalThrow.id}"]`).waitFor()
       assert.equal(await dialog.isVisible(), true, 'selecting a goal stays on the map')
       assert.deepEqual(writes, [])
@@ -809,7 +817,7 @@ try {
       assert.equal(await dialog.locator(`[data-entry-id="${energyTopicId}"]`).count(), 0)
       const energy = dialog.locator(`[data-entry-id="${energyId}"][data-entry-kind="goal"]`)
       assert.match(await energy.locator('.lum-node-meta').innerText(), /E\.2 Energie/u)
-      assert.equal(await energy.getByRole('button').count(), 1, 'a single-goal section also has no practice shortcut')
+      assert.equal(await energy.getByRole('button').count(), 2, 'a single-goal section has the goal and its arrow, no practice shortcut')
       await dialog.getByRole('button', { name: 'Gesamten Lernkartenstapel üben', exact: true }).click()
       await page.getByText(/Karte 1 von [12]/).waitFor()
       if (!await page.getByText('E2 Frage', { exact: true }).isVisible()) {
