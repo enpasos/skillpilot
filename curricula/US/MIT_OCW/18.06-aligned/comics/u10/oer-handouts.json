@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "linear-algebra",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitSlug": "u10",
+  "unitId": "d344c5d1-365e-5852-84a1-8bab22af31d5",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Lineare Algebra",
+    "en": "Linear Algebra"
+  },
+  "courseNote": {
+    "de": "angelehnt an MIT 18.06 (MIT OpenCourseWare)",
+    "en": "aligned with MIT 18.06 (MIT OpenCourseWare)"
+  },
+  "unitTitle": {
+    "de": "Eigenwerte und Diagonalisierung",
+    "en": "Eigenvalues and diagonalization"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Lineare Algebra · Einheit U10: Eigenwerte und Diagonalisierung (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Unit U10: Eigenvalues and diagonalization (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-17",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-17",
+  "educationalLevel": {
+    "de": "Oberstufe Vertiefung und erstes Semester MINT",
+    "en": "Upper secondary enrichment and first-year university STEM"
+  },
+  "about": {
+    "de": [
+      "Lineare Algebra",
+      "Eigenvektoren, charakteristische Gleichung, Spur und Determinante",
+      "Verschiebung durch cI, algebraische und geometrische Vielfachheit",
+      "Diagonalisierung A = SΛS⁻¹, Matrixpotenzen und Differenzengleichungen"
+    ],
+    "en": [
+      "Linear algebra",
+      "Eigenvectors, characteristic equation, trace and determinant",
+      "Shifts by cI, algebraic and geometric multiplicity",
+      "Diagonalization A = SΛS⁻¹, matrix powers and difference equations"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "eigenvectors",
+      "assetSlug": "u10-01-eigenvectors",
+      "goalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "d3c42193-f1b7-5c6d-a991-bf034d99359f",
+        "35558905-753d-5fcb-b25e-7f85ffdbff56",
+        "ed5d869b-af4e-4b80-b34d-a2338e16ce34"
+      ],
+      "de": {
+        "title": "Eigenvektoren erkennen: Welche Richtungen bleiben unter A auf ihrer Geraden – ganz ohne Formel?",
+        "goalTitle": "Eigenvektoren und Eigenwerte erkennen",
+        "summary": "Ein Vektor x ≠ 0 ist genau dann Eigenvektor von A, wenn A·x = λ·x auf seiner Ursprungsgeraden bleibt (x = 0 zählt nie!). Für λ = 0 sind das die Vektoren x ≠ 0 in N(A) – und bei Projektionen P sowie Rang-1-Matrizen u·vᵀ liest man Eigenvektoren direkt an der Wirkung ab!",
+        "coreIdea": "Die meisten Vektoren drehen sich aus ihrer Richtung heraus, wenn man sie mit einer quadratischen Matrix A multipliziert. Bleibt das Bild eines Vektors x ≠ 0 auf seiner eigenen Ursprungsgeraden, gilt A·x = λ·x: Dann heißt x Eigenvektor und die Zahl λ (positiv, negativ oder 0) sein Eigenwert. Der Nullvektor x = 0 zählt niemals als Eigenvektor, weil A·0 = λ·0 für jedes λ gilt; dagegen gehört jedes Vielfache c·x (c ≠ 0) zum selben Eigenwert λ. Genau dann ist λ = 0 ein Eigenwert, wenn A singulär ist – die zugehörigen Eigenvektoren sind alle x ≠ 0 im Nullraum N(A). Bei bekannter Wirkung findet man Eigenvektoren ohne jede Determinante: Eine orthogonale Projektion P auf einen Unterraum hält jeden Vektor x ≠ 0 darin fest (λ = 1) und schickt orthogonale Vektoren x ≠ 0 auf 0 (λ = 0); eine Rang-1-Matrix M = u·vᵀ (u, v ≠ 0) bildet u auf (vᵀu)·u ab (λ = vᵀu) und jedes x ≠ 0 mit vᵀx = 0 auf 0 (λ = 0).",
+        "stumblingBlock": "„Warum darf der Nullvektor x = 0 niemals Eigenvektor heißen, während der Eigenwert λ = 0 völlig erlaubt ist – und wie finde ich Eigenvektoren von P oder u·vᵀ ohne eine einzige Determinante?!“",
+        "openQuestion": "Gegeben sind u = (1, 3) und v = (2, 1) sowie die Rang-1-Matrix R = u · vᵀ: Warum ist u = (1, 3) ohne Determinante ein Eigenvektor von R und wie groß ist sein Eigenwert λ₁ – und welcher Vektor (1, c) ≠ 0 gehört zum Eigenwert λ₂ = 0?",
+        "openQuestionAnswer": "Wegen R·x = u·(vᵀx) gilt R·u = (vᵀu)·u mit vᵀu = 2·1 + 1·3 = 5, also ist u = (1, 3) ein Eigenvektor mit λ₁ = 5! Und R·(1, c) = 0 gilt genau für vᵀ(1, c) = 2·1 + 1·c = 0, also c = −2: Der Vektor (1, −2) ≠ 0 liegt in N(R) und hat den Eigenwert λ₂ = 0!",
+        "prerequisites": "Orthogonale Projektion auf eine Gerade (U7-06) und Rang-1-Matrizen als Spalte mal Zeile u·vᵀ (U6b-03).",
+        "learningPath": {
+          "before": "Projektion auf eine Gerade (U7-06) & Rang-1-Matrix u·vᵀ (U6b-03)",
+          "current": "U10-01 · Eigenvektoren A·x = λ·x (x ≠ 0), λ = 0 in N(A), Projektionen & Rang 1",
+          "next": "Eigenwerte systematisch aus det(A − λI) = 0 bestimmen (U10-02)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U10: Eigenvektoren und Eigenwerte) · Brücke zur Sek II (Fixvektoren, Projektionen, zentrische Streckungen am Ursprung und Fixpunkte linearer Abbildungen, z. B. KCGO Hessen Wahlthemenfelder Q2.4 & Q2.5)",
+        "keywords": [
+          "Eigenvektor und Eigenwert",
+          "Ax gleich lambda x",
+          "Eigenwert null Nullraum",
+          "Projektion und Rang-1-Matrix Eigenvektoren",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Eigenvektoren und Eigenwerten: An A = [[4, 1], [2, 3]] kippt (0, 1) auf (1, 3) aus seiner Geraden, während (1, 1) mit λ = 5 und (1, −2) mit λ = 2 auf ihren Ursprungsgeraden bleiben; rechts liefern Projektion P auf (2, 1) (λ = 1 und λ = 0) sowie Rang-1-Matrix M = (1, 2)(3, 1)ᵀ (λ = 5 und λ = 0) ihre Eigenrichtungen direkt aus der Wirkung.",
+        "panels": [
+          "Panel 1 – Grundidee A·x = λ·x (x ≠ 0): Bild bleibt auf derselben Ursprungsgeraden; x = 0 zählt nie als Eigenvektor, aber λ = 0 gehört zu allen x ≠ 0 in N(A) (A singulär)!",
+          "Panel 2 – Aminas Denkanstoß: Warum ist λ = 0 erlaubt, x = 0 aber verboten – und wie erkennt man Eigenvektoren einer Projektion P oder einer Rang-1-Matrix u·vᵀ ganz ohne Determinante?",
+          "Panel 3 – Direkter Test vs. bekannte Wirkung: Links dreht A = [[4, 1], [2, 3]] den Vektor (0, 1) auf (1, 3) von der Achse weg, streckt aber (1, 1) auf (5, 5) = 5·(1, 1) (λ = 5) und (1, −2) auf (2, −4) = 2·(1, −2) (λ = 2). Rechts hält die Projektion P auf die Gerade durch (2, 1) den Vektor (2, 1) fest (λ = 1) und löscht (1, −2) aus (λ = 0), während M = (1, 2)(3, 1)ᵀ = [[3, 1], [6, 2]] den Vektor u = (1, 2) mit vᵀu = 5 skaliert (λ = 5) und (1, −3) wegen vᵀx = 0 auf 0 schickt (λ = 0)!",
+          "Panel 4 – Schnelltest für R = u·vᵀ mit u = (1, 3) und v = (2, 1): Welchen Eigenwert λ₁ hat u = (1, 3), und für welches c hat (1, c) ≠ 0 den Eigenwert λ₂ = 0?"
+        ]
+      },
+      "en": {
+        "title": "Recognizing Eigenvectors: Which Directions Stay on Their Own Line Under A — Without Any Formula?",
+        "goalTitle": "Recognize eigenvectors and eigenvalues",
+        "summary": "A nonzero vector x ≠ 0 is an eigenvector of A exactly when A·x = λ·x stays on its line through 0 (x = 0 never counts!). Eigenvalue λ = 0 belongs to nonzero vectors in N(A)—and projections P or rank-1 matrices u·vᵀ reveal their eigenvectors directly from their action!",
+        "coreIdea": "Most vectors change direction when multiplied by a square matrix A. When a nonzero vector x ≠ 0 has its image on its own line through the origin, A·x = λ·x: we call x an eigenvector of A and the scalar λ (positive, negative, or 0) its eigenvalue. The zero vector x = 0 is never an eigenvector because A·0 = λ·0 holds for every λ, whereas every nonzero multiple c·x (c ≠ 0) is an eigenvector for the same λ. The number 0 is an eigenvalue if and only if A is singular, with eigenvectors equal to all nonzero vectors in N(A). When a matrix's action is known, you need no determinant: an orthogonal projection P onto a subspace keeps every nonzero vector in the subspace fixed (λ = 1) and sends every nonzero orthogonal vector to 0 (λ = 0); a rank-1 matrix M = u·vᵀ (u, v ≠ 0) maps u to (vᵀu)·u (λ = vᵀu) and maps every nonzero x with vᵀx = 0 to 0 (λ = 0).",
+        "stumblingBlock": "“Why is the zero vector x = 0 banned from being an eigenvector while eigenvalue λ = 0 is completely allowed—and how can I spot eigenvectors of P or u·vᵀ without computing a single determinant?!”",
+        "openQuestion": "Given u = (1, 3) and v = (2, 1) with rank-1 matrix R = u · vᵀ: without a determinant, why is u = (1, 3) an eigenvector of R and what is its eigenvalue λ₁—and which nonzero vector (1, c) belongs to eigenvalue λ₂ = 0?",
+        "openQuestionAnswer": "Since R·x = u·(vᵀx), we get R·u = (vᵀu)·u with vᵀu = 2·1 + 1·3 = 5, so u = (1, 3) is an eigenvector with λ₁ = 5! And R·(1, c) = 0 holds exactly when vᵀ(1, c) = 2·1 + 1·c = 0, giving c = −2: the vector (1, −2) ≠ 0 lies in N(R) with eigenvalue λ₂ = 0!",
+        "prerequisites": "Orthogonal projection onto a line (U7-06) and rank-1 matrices written as column times row u·vᵀ (U6b-03).",
+        "learningPath": {
+          "before": "Projection onto a Line (U7-06) & Rank-One Matrix u·vᵀ (U6b-03)",
+          "current": "U10-01 · Eigenvectors A·x = λ·x (x ≠ 0), λ = 0 in N(A), Projections & Rank 1",
+          "next": "Finding Eigenvalues Systematically from det(A − λI) = 0 (U10-02)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U10: Eigenvectors and Eigenvalues) · Upper Secondary Bridge (fixed vectors, projections, central stretches at the origin, and fixed points of linear mappings)",
+        "keywords": [
+          "eigenvector and eigenvalue",
+          "Ax equals lambda x",
+          "zero eigenvalue nullspace",
+          "projection and rank one eigenvectors",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on recognizing eigenvectors and eigenvalues: under A = [[4, 1], [2, 3]], (0, 1) turns off its line to (1, 3), whereas (1, 1) scales by λ = 5 and (1, −2) scales by λ = 2 along their lines; on the right, projection P onto (2, 1) (λ = 1 and λ = 0) and rank-1 matrix M = (1, 2)(3, 1)ᵀ (λ = 5 and λ = 0) reveal their eigenvectors directly.",
+        "panels": [
+          "Panel 1 – Core definition A·x = λ·x (x ≠ 0): image stays on the same line through 0; x = 0 is never an eigenvector, whereas λ = 0 belongs to all x ≠ 0 in N(A) (A singular)!",
+          "Panel 2 – Amina’s question: Why is λ = 0 allowed while x = 0 is forbidden—and how do we read off eigenvectors of a projection P or rank-1 matrix u·vᵀ without any determinant?",
+          "Panel 3 – Direct check vs. known action: Left card tests A = [[4, 1], [2, 3]], which knocks (0, 1) off its axis to (1, 3) but scales (1, 1) to (5, 5) = 5·(1, 1) (λ = 5) and (1, −2) to (2, −4) = 2·(1, −2) (λ = 2). Right card shows projection P onto the line through (2, 1) keeping (2, 1) fixed (λ = 1) and sending (1, −2) to 0 (λ = 0), while M = (1, 2)(3, 1)ᵀ = [[3, 1], [6, 2]] scales u = (1, 2) by vᵀu = 5 (λ = 5) and sends (1, −3) with vᵀx = 0 to 0 (λ = 0)!",
+          "Panel 4 – Quick check on R = u·vᵀ with u = (1, 3) and v = (2, 1): What eigenvalue λ₁ belongs to u = (1, 3), and which c makes (1, c) ≠ 0 an eigenvector for λ₂ = 0?"
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "characteristic-equation",
+      "assetSlug": "u10-02-characteristic-equation",
+      "goalId": "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "9023226b-fc17-412b-807c-2bb45cd551d5",
+        "27cfa1b3-be6f-5f81-b9a2-ae3bad9c14b6"
+      ],
+      "de": {
+        "title": "Charakteristische Gleichung det(A − λI) = 0: Warum berechnen wir erst λ und danach x?",
+        "goalTitle": "Eigenwerte aus det(A − λI) = 0 bestimmen",
+        "summary": "In A·x = λ·x multiplizieren sich zwei Unbekannte! Umstellen zu (A − λI)·x = 0 zeigt: Ein x ≠ 0 existiert genau dann, wenn A − λI singulär ist, also det(A − λI) = 0 – erst findet man alle λ, dann zu jedem λ den Eigenraum N(A − λI)!",
+        "coreIdea": "Die Gleichung A·x = λ·x lässt sich nicht direkt durch Elimination lösen, weil sich die beiden Unbekannten λ und x gegenseitig multiplizieren. Bringt man λ·x = λI·x nach links, entsteht das homogene System (A − λI)·x = 0, bei dem λ ausschließlich von den Diagonaleinträgen abgezogen wird. Wäre det(A − λI) ≠ 0, so wäre A − λI invertierbar und x = 0 die einzige Lösung – kein Eigenvektor! Eine Lösung x ≠ 0 existiert genau dann, wenn A − λI singulär ist, also die charakteristische Gleichung det(A − λI) = 0 erfüllt ist (ein Polynom vom Grad n in λ mit n Nullstellen, mit Vielfachheit gezählt, teils evtl. nicht reell; bei einer Dreiecksmatrix stehen die Eigenwerte direkt auf der Diagonale!). Im zweiten Schritt setzt man jedes gefundene λ in (A − λI)·x = 0 ein und bestimmt per Elimination mit freien Variablen eine Basis des Eigenraums N(A − λI).",
+        "stumblingBlock": "„In A·x = λ·x sind sowohl λ als auch x unbekannt – warum scheitert Gauß-Elimination direkt an A·x = λ·x, und wieso muss A − λI ausgerechnet singulär sein, damit es klappt?!“",
+        "openQuestion": "Stelle für M = [[1, 4], [2, 3]] die charakteristische Gleichung det(M − λI) = 0 auf: Welche beiden Eigenwerte λ₁ > λ₂ hat M, und für welches c liegt (2, c) im Eigenraum N(M − λ₁I) zum größeren Eigenwert λ₁?",
+        "openQuestionAnswer": "Es gilt det(M − λI) = (1 − λ)(3 − λ) − 8 = λ² − 4λ − 5 = (λ − 2)² − 9 = 0, also λ − 2 = ±3 und damit λ₁ = 5 sowie λ₂ = −1! Für λ₁ = 5 hat M − 5I = [[−4, 4], [2, −2]] die Gleichung −4x₁ + 4x₂ = 0 (x₂ = x₁), also liegt (2, 2) – somit c = 2 – als Eigenvektor in N(M − 5I)!",
+        "prerequisites": "Eigenvektor-Gleichung A·x = λ·x (U10-01) und Kofaktorentwicklung von Determinanten (U9-05).",
+        "learningPath": {
+          "before": "Eigenvektoren A·x = λ·x (U10-01) & Kofaktorentwicklung (U9-05)",
+          "current": "U10-02 · Charakteristische Gleichung det(A − λI) = 0 & Eigenraum N(A − λI)",
+          "next": "Eigenwerte mit Spur und Determinante prüfen (U10-03) & um cI verschieben (U10-04)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U10: Charakteristische Gleichung und Eigenräume) · Brücke zur Sek I & Sek II (quadratische Gleichungen mit quadratischer Ergänzung sowie homogene lineare Gleichungssysteme mit freien Parametern, z. B. KCGO Hessen Q2.3)",
+        "keywords": [
+          "charakteristische Gleichung",
+          "det A minus lambda I gleich null",
+          "charakteristisches Polynom",
+          "Eigenraum Nullraum bestimmen",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur charakteristischen Gleichung det(A − λI) = 0 an A = [[4, 2], [3, −1]]: Schritt 1 liefert über (4 − λ)(−1 − λ) − 6 = λ² − 3λ − 10 = 0 per quadratischer Ergänzung λ₁ = 5 und λ₂ = −2; Schritt 2 bestimmt N(A − 5I) mit (2, 1) und N(A + 2I) mit (1, −3) sowie die Diagonaleigenwerte einer Dreiecksmatrix.",
+        "panels": [
+          "Panel 1 – Vom Produkt zweier Unbekannter zu (A − λI)·x = 0: x ≠ 0 existiert genau dann, wenn A − λI singulär ist, also det(A − λI) = 0 (bei Dreiecksmatrizen direkt die Diagonaleinträge)!",
+          "Panel 2 – Noahs Denkanstoß: Warum kann man A·x = λ·x nicht sofort mit Elimination lösen, und warum wäre ein invertierbares A − λI eine Sackgasse?",
+          "Panel 3 – Zweischritt-Verfahren an A = [[4, 2], [3, −1]]: Links liefert det(A − λI) = (4 − λ)(−1 − λ) − 6 = λ² − 3λ − 10 = (λ − 3/2)² − 49/4 = 0 die Eigenwerte λ₁ = 5 und λ₂ = −2 (bei λ = 1 ist det(A − I) = −12 ≠ 0 → nur x = 0!). Rechts liefert N(A − 5I) mit A − 5I = [[−1, 2], [3, −6]] den Eigenvektor (2, 1) und N(A + 2I) mit A + 2I = [[6, 2], [3, 1]] den Eigenvektor (1, −3); bei oberer Dreiecksmatrix T = [[3, 7, −1], [0, −2, 5], [0, 0, 4]] liest man λ = 3, −2, 4 direkt auf der Diagonale ab!",
+          "Panel 4 – Schnelltest für M = [[1, 4], [2, 3]]: Welche Eigenwerte λ₁ > λ₂ liefert det(M − λI) = 0, und für welches c liegt (2, c) in N(M − λ₁I)?"
+        ]
+      },
+      "en": {
+        "title": "Characteristic Equation det(A − λI) = 0: Why Do We Solve for λ First and x Second?",
+        "goalTitle": "Find eigenvalues from det(A − λI) = 0",
+        "summary": "In A·x = λ·x, two unknowns multiply each other! Rewriting as (A − λI)·x = 0 shows that x ≠ 0 exists if and only if A − λI is singular, i.e. det(A − λI) = 0—find every λ first, then get each eigenspace N(A − λI)!",
+        "coreIdea": "Elimination cannot solve A·x = λ·x directly because the two unknowns λ and x multiply each other. Moving λ·x = λI·x to the left creates the homogeneous system (A − λI)·x = 0, subtracting λ from each diagonal entry of A. Whenever det(A − λI) ≠ 0, A − λI is invertible and x = 0 is the only solution—no eigenvector! A nonzero solution x ≠ 0 exists if and only if A − λI is singular, meaning λ satisfies the characteristic equation det(A − λI) = 0 (a degree-n polynomial in λ with n roots counted with multiplicity, some possibly nonreal; for a triangular matrix, the eigenvalues sit right on the diagonal!). In Step 2, plug each root λ back into (A − λI)·x = 0 and use elimination with free variables to build a basis for the eigenspace N(A − λI).",
+        "stumblingBlock": "“In A·x = λ·x both λ and x are unknown—why can’t Gaussian elimination attack A·x = λ·x right away, and why do we actually WANT A − λI to be singular?!”",
+        "openQuestion": "Set up the characteristic equation det(M − λI) = 0 for M = [[1, 4], [2, 3]]: what are its two eigenvalues λ₁ > λ₂, and for which c does (2, c) lie in the eigenspace N(M − λ₁I) for the larger eigenvalue λ₁?",
+        "openQuestionAnswer": "We compute det(M − λI) = (1 − λ)(3 − λ) − 8 = λ² − 4λ − 5 = (λ − 2)² − 9 = 0, so λ − 2 = ±3, giving λ₁ = 5 and λ₂ = −1! For λ₁ = 5, M − 5I = [[−4, 4], [2, −2]] gives −4x₁ + 4x₂ = 0 (x₂ = x₁), so (2, 2)—meaning c = 2—is an eigenvector in N(M − 5I)!",
+        "prerequisites": "Eigenvector equation A·x = λ·x (U10-01) and cofactor expansion of determinants (U9-05).",
+        "learningPath": {
+          "before": "Eigenvectors A·x = λ·x (U10-01) & Cofactor Expansion (U9-05)",
+          "current": "U10-02 · Characteristic Equation det(A − λI) = 0 & Eigenspace N(A − λI)",
+          "next": "Checking Eigenvalues with Trace and Determinant (U10-03) & Shifting by cI (U10-04)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U10: Characteristic Equation and Eigenspaces) · Secondary Bridge (completing the square for quadratic equations and solving homogeneous linear systems with free parameters)",
+        "keywords": [
+          "characteristic equation",
+          "det A minus lambda I equals zero",
+          "characteristic polynomial",
+          "eigenspace nullspace",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the characteristic equation det(A − λI) = 0 for A = [[4, 2], [3, −1]]: Step 1 expands (4 − λ)(−1 − λ) − 6 = λ² − 3λ − 10 = 0 and completes the square to find λ₁ = 5 and λ₂ = −2; Step 2 solves N(A − 5I) for (2, 1) and N(A + 2I) for (1, −3), plus reads eigenvalues off the diagonal of a triangular matrix.",
+        "panels": [
+          "Panel 1 – From two multiplied unknowns to (A − λI)·x = 0: nonzero x exists iff A − λI is singular, i.e. det(A − λI) = 0 (for triangular matrices, eigenvalues are the diagonal entries)!",
+          "Panel 2 – Noah’s question: Why can’t elimination solve A·x = λ·x directly, and why would an invertible A − λI kill every eigenvector?",
+          "Panel 3 – Two-step recipe on A = [[4, 2], [3, −1]]: Left card solves det(A − λI) = (4 − λ)(−1 − λ) − 6 = λ² − 3λ − 10 = (λ − 3/2)² − 49/4 = 0 for λ₁ = 5 and λ₂ = −2 (at λ = 1, det(A − I) = −12 ≠ 0 → only x = 0!). Right card solves N(A − 5I) with A − 5I = [[−1, 2], [3, −6]] to get (2, 1) and N(A + 2I) with A + 2I = [[6, 2], [3, 1]] to get (1, −3), while upper triangular T = [[3, 7, −1], [0, −2, 5], [0, 0, 4]] shows λ = 3, −2, 4 directly on its diagonal!",
+          "Panel 4 – Quick check on M = [[1, 4], [2, 3]]: What eigenvalues λ₁ > λ₂ come from det(M − λI) = 0, and which c puts (2, c) in N(M − λ₁I)?"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "trace-determinant",
+      "assetSlug": "u10-03-trace-determinant",
+      "goalId": "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+        "9023226b-fc17-412b-807c-2bb45cd551d5"
+      ],
+      "de": {
+        "title": "Spur und Determinante: Warum verraten Diagonalsumme und det A Summe und Produkt aller Eigenwerte?",
+        "goalTitle": "Eigenwerte mit Spur und Determinante prüfen",
+        "summary": "Mit algebraischer Vielfachheit gezählt gilt für jede n×n-Matrix: λ₁ + … + λₙ = Spur(A) = a₁₁ + … + aₙₙ und λ₁ · … · λₙ = det A! Denn in det(A − λI) = (λ₁ − λ)⋯(λₙ − λ) liefert λ = 0 sofort det A und nur das Diagonalprodukt trägt zu λⁿ⁻¹ bei!",
+        "coreIdea": "Für jede quadratische n×n-Matrix A hat das charakteristische Polynom mit den Nullstellen λ₁, …, λₙ (mit algebraischer Vielfachheit gezählt, auch für nichtreelle Wurzeln) die Faktorisierung det(A − λI) = (λ₁ − λ)(λ₂ − λ)⋯(λₙ − λ). Setzt man λ = 0 ein, folgt sofort det A = λ₁ · λ₂ · … · λₙ: Das Produkt aller Eigenwerte ist die Determinante! Vergleicht man außerdem den Koeffizienten von λⁿ⁻¹, steht rechts (−1)ⁿ⁻¹(λ₁ + … + λₙ). Links lässt in der Leibniz-Formel für det(A − λI) jeder Permutations-Term außer dem reinen Diagonalprodukt (a₁₁ − λ)⋯(aₙₙ − λ) mindestens zwei Diagonaleinträge aus und hat daher höchstens Grad n − 2 in λ! Also liefert allein die Hauptdiagonale (−1)ⁿ⁻¹(a₁₁ + … + aₙₙ), und die Summe der Eigenwerte ist exakt die Spur Spur(A) = a₁₁ + … + aₙₙ. Bei 2×2-Matrizen lautet die Gleichung λ² − (Spur A)·λ + det A = 0.",
+        "stumblingBlock": "„Nebendiagonaleinträge verändern doch jeden einzelnen Eigenwert komplett! Wieso bleibt ihre Summe λ₁ + … + λₙ trotzdem stur gleich der bloßen Diagonalsumme a₁₁ + … + aₙₙ?!“",
+        "openQuestion": "Eine 2×2-Matrix M hat die Diagonaleinträge 5 und 2, die Determinante det M = −8 und den bekannten Eigenwert λ₁ = −1: Wie groß sind Spur(M) und der zweite Eigenwert λ₂ – und stimmt die Produktprobe λ₁ · λ₂ = det M?",
+        "openQuestionAnswer": "Die Spur beträgt Spur(M) = 5 + 2 = 7 = λ₁ + λ₂, woraus sofort λ₂ = 7 − (−1) = 8 folgt! Und die Produktprobe bestätigt λ₁ · λ₂ = (−1) · 8 = −8 = det M!",
+        "prerequisites": "Charakteristische Gleichung det(A − λI) = 0 (U10-02) sowie Leibniz-Formel über Spaltenpermutationen (U9-04).",
+        "learningPath": {
+          "before": "Charakteristische Gleichung det(A − λI) = 0 (U10-02)",
+          "current": "U10-03 · Eigenwertsumme = Spur(A) & Eigenwertprodukt = det A",
+          "next": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen (U10-05)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U10: Spur und Determinante aus Eigenwerten) · Brücke zur Sek I & Sek II (quadratische Gleichungen / Satz von Vieta sowie Matrixstruktur, z. B. KCGO Hessen Wahlthemenfeld Q2.4)",
+        "keywords": [
+          "Spur Summe der Eigenwerte",
+          "Determinante Produkt der Eigenwerte",
+          "Spur und Determinante Kontrolle",
+          "charakteristisches Polynom 2x2",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Spur und Determinante: Links beweist det(A − λI) = (λ₁ − λ)⋯(λₙ − λ) bei λ = 0 das Produkt det A = λ₁⋯λₙ und über den alleinigen λⁿ⁻¹-Beitrag des Diagonalprodukts die Summe Spur(A) = λ₁ + … + λₙ; rechts zeigen A = [[4, 2], [3, −1]] (Spur 3, det −10, λ = 5, −2) und eine 3×3-Kontrolle (Diagonale 4, −1, 5; λ₁ = 2, λ₂ = −3 → λ₃ = 9, det = −54) die Blitz-Kontrolle.",
+        "panels": [
+          "Panel 1 – Zwei Sofort-Proben (mit algebraischer Vielfachheit gezählt): ∑ λᵢ = Spur(A) = a₁₁ + … + aₙₙ und ∏ λᵢ = det A; für 2×2 gilt direkt λ² − (Spur A)·λ + det A = 0!",
+          "Panel 2 – Mias Denkanstoß: Wenn Nebendiagonaleinträge die einzelnen Eigenwerte völlig verschieben – warum ändert sich ihre Summe λ₁ + … + λₙ dabei um kein Jota gegenüber a₁₁ + … + aₙₙ?",
+          "Panel 3 – Warum nur die Diagonale λⁿ⁻¹ trifft & Blitz-Kontrolle: Links zeigt det(A − λI) = (λ₁ − λ)⋯(λₙ − λ) für λ = 0 direkt det A = λ₁⋯λₙ, während in der Leibniz-Formel jeder Nicht-Diagonalterm mindestens 2 Diagonalfaktoren auslässt (Grad ≤ n − 2) und nur (a₁₁ − λ)⋯(aₙₙ − λ) den λⁿ⁻¹-Term (−1)ⁿ⁻¹·Spur(A) liefert. Rechts bestätigt A = [[4, 2], [3, −1]] die Werte Spur = 3 = 5 + (−2) und det A = −10 = 5·(−2), und bei einer 3×3-Matrix B mit Diagonale 4, −1, 5 (Spur 8) und λ₁ = 2, λ₂ = −3 folgen sofort λ₃ = 9 und det B = −54!",
+          "Panel 4 – Schnelltest für eine 2×2-Matrix M mit Diagonale 5 und 2, det M = −8 und λ₁ = −1: Wie groß sind Spur(M) und λ₂, und geht λ₁ · λ₂ = det M auf?"
+        ]
+      },
+      "en": {
+        "title": "Trace and Determinant: Why Do the Diagonal Sum and det A Reveal the Sum and Product of All Eigenvalues?",
+        "goalTitle": "Check eigenvalues with the trace and the determinant",
+        "summary": "Counted with algebraic multiplicity, every n×n matrix obeys λ₁ + … + λₙ = trace(A) = a₁₁ + … + aₙₙ and λ₁ · … · λₙ = det A! In det(A − λI) = (λ₁ − λ)⋯(λₙ − λ), setting λ = 0 gives det A while ONLY the diagonal product reaches λⁿ⁻¹!",
+        "coreIdea": "For any n×n matrix A, factoring the characteristic polynomial over its n roots λ₁, …, λₙ (counted with algebraic multiplicity, including nonreal roots) gives det(A − λI) = (λ₁ − λ)(λ₂ − λ)⋯(λₙ − λ). Plugging in λ = 0 immediately yields det A = λ₁ · λ₂ · … · λₙ: the product of the eigenvalues equals the determinant! Next, compare the coefficient of λⁿ⁻¹: on the right it is (−1)ⁿ⁻¹(λ₁ + … + λₙ). On the left, every permutation term in the big formula for det(A − λI) other than the pure diagonal product (a₁₁ − λ)⋯(aₙₙ − λ) misses at least two diagonal entries and therefore has degree at most n − 2 in λ! Thus the diagonal alone produces (−1)ⁿ⁻¹(a₁₁ + … + aₙₙ), proving that the eigenvalues add up to trace(A) = a₁₁ + … + aₙₙ. For 2×2 matrices, λ² − (trace A)·λ + det A = 0.",
+        "stumblingBlock": "“Off-diagonal entries change every individual eigenvalue completely! Why on earth does their sum λ₁ + … + λₙ still stay locked to the bare diagonal sum a₁₁ + … + aₙₙ?!”",
+        "openQuestion": "A 2×2 matrix M has diagonal entries 5 and 2, determinant det M = −8, and one known eigenvalue λ₁ = −1: what are trace(M) and the second eigenvalue λ₂—and does the product check λ₁ · λ₂ = det M match?",
+        "openQuestionAnswer": "Its trace is trace(M) = 5 + 2 = 7 = λ₁ + λ₂, which immediately gives λ₂ = 7 − (−1) = 8! And the product check confirms λ₁ · λ₂ = (−1) · 8 = −8 = det M!",
+        "prerequisites": "Characteristic equation det(A − λI) = 0 (U10-02) and the big formula over column permutations (U9-04).",
+        "learningPath": {
+          "before": "Characteristic Equation det(A − λI) = 0 (U10-02)",
+          "current": "U10-03 · Sum of Eigenvalues = trace(A) & Product = det A",
+          "next": "Recognizing Matrices Without Enough Real Eigenvectors (U10-05)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U10: Trace and Determinant Checks) · Secondary Bridge (quadratic equations / Vieta's root relations and matrix entry structure)",
+        "keywords": [
+          "trace sum of eigenvalues",
+          "determinant product of eigenvalues",
+          "check eigenvalues trace determinant",
+          "2x2 characteristic equation trace",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on trace and determinant: left card uses det(A − λI) = (λ₁ − λ)⋯(λₙ − λ) at λ = 0 for det A = λ₁⋯λₙ and shows that only the diagonal product reaches λⁿ⁻¹ to prove trace(A) = λ₁ + … + λₙ; right card checks A = [[4, 2], [3, −1]] (trace 3, det −10, λ = 5, −2) and finds the missing 3rd eigenvalue λ₃ = 9 and det B = −54 for a 3×3 matrix B with diagonal 4, −1, 5.",
+        "panels": [
+          "Panel 1 – Two instant checks (counted with algebraic multiplicity): ∑ λᵢ = trace(A) = a₁₁ + … + aₙₙ and ∏ λᵢ = det A; for 2×2, λ² − (trace A)·λ + det A = 0!",
+          "Panel 2 – Mia’s question: Off-diagonal entries reshape individual eigenvalues completely—so why doesn’t λ₁ + … + λₙ ever budge away from a₁₁ + … + aₙₙ?",
+          "Panel 3 – Why only the diagonal reaches λⁿ⁻¹ & fast checks: Left card sets λ = 0 in det(A − λI) = (λ₁ − λ)⋯(λₙ − λ) for det A = λ₁⋯λₙ and notes that every off-diagonal permutation skips ≥ 2 diagonal factors (degree ≤ n − 2), leaving only (a₁₁ − λ)⋯(aₙₙ − λ) for (−1)ⁿ⁻¹·trace(A). Right card checks A = [[4, 2], [3, −1]] (trace = 3 = 5 + (−2), det A = −10 = 5·(−2)) and uses diagonal 4, −1, 5 (trace 8) with λ₁ = 2, λ₂ = −3 on 3×3 matrix B to get λ₃ = 9 and det B = −54!",
+          "Panel 4 – Quick check on 2×2 matrix M with diagonal 5 and 2, det M = −8, and λ₁ = −1: What are trace(M) and λ₂, and does λ₁ · λ₂ = det M check out?"
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "shift",
+      "assetSlug": "u10-04-shift",
+      "goalId": "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+        "4fb40e58-58c1-5964-b58e-3347a8022b97"
+      ],
+      "de": {
+        "title": "Verschiebung A + cI vs. Summe A + B: Wann addieren sich Eigenwerte – und warum meistens nicht?",
+        "goalTitle": "Eigenwerte durch cI verschieben und allgemeine Matrixsummen untersuchen",
+        "summary": "Aus A·x = λ·x (x ≠ 0) folgt sofort (A + cI)·x = (λ + c)·x bei exakt denselben Eigenvektoren! Bei A + B klappt (A + B)·x = (λ + α)·x aber nur für gemeinsame Eigenvektoren – weil A und B meist verschiedene Eigenrichtungen haben, addieren sich ihre Eigenwerte im Allgemeinen nicht!",
+        "coreIdea": "Gilt A·x = λ·x für ein x ≠ 0, dann liefert die Addition von cI direkt (A + cI)·x = A·x + c·x = (λ + c)·x: Jeder Eigenwert verschiebt sich ohne neue Determinante um +c, und jeder Eigenvektor bleibt unverändert (selbst wenn ein mehrfacher Eigenwert nur eine Eigenrichtung besitzt). Warum gilt das für eine allgemeine Summe A + B nicht? Haben A und B einen gemeinsamen Eigenvektor x ≠ 0 mit A·x = λ·x und B·x = α·x, folgt tatsächlich (A + B)·x = (λ + α)·x (und für das Produkt A·B·x = (λ·α)·x); teilen sie sogar eine ganze Eigenvektorbasis, addieren sich die Eigenwerte entlang jeder Basisrichtung. Im Allgemeinen haben verschiedene Matrizen jedoch verschiedene Eigenvektoren: Dann bestimmen die Einzelspektren von A und B das Spektrum von A + B nicht einmal eindeutig!",
+        "stumblingBlock": "„Bei A + 3I addiere ich einfach +3 zu jedem Eigenwert von A – warum darf ich dann bei D + B nicht genauso die Eigenwerte von D und B zusammenzählen?!“",
+        "openQuestion": "Eine 3×3-Matrix M hat die Eigenwerte −2, 1, 4 zu den Eigenvektoren v₁, v₂, v₃: Welche Eigenwerte und Eigenvektoren hat M − 3I ohne neue Determinante – und welchen Eigenwert hat M + N entlang v₃, falls auch N·v₃ = 6·v₃ für denselben Vektor v₃ gilt?",
+        "openQuestionAnswer": "Wegen (M − 3I)·vᵢ = (λᵢ − 3)·vᵢ behält M − 3I dieselben Eigenvektoren v₁, v₂, v₃ mit den um −3 verschobenen Eigenwerten −5, −2 und 1! Und weil v₃ ein gemeinsamer Eigenvektor von M (Eigenwert 4) und N (Eigenwert 6) ist, gilt (M + N)·v₃ = 4·v₃ + 6·v₃ = 10·v₃, also gehört zu v₃ der Eigenwert 10!",
+        "prerequisites": "Charakteristische Gleichung det(A − λI) = 0 und Eigenvektor-Definition A·x = λ·x (U10-02).",
+        "learningPath": {
+          "before": "Charakteristische Gleichung det(A − λI) = 0 (U10-02)",
+          "current": "U10-04 · Verschiebung A + cI (λ → λ + c, gleiches x) vs. allgemeine Summe A + B",
+          "next": "Matrizen mit zu wenigen reellen Eigenvektoren (U10-05) & Diagonalisierung (U10-06)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U10: Eigenwertverschiebung und Matrixsummen) · Brücke zur Sek II (Matrizenaddition, skalare Multiplikation und Einheitsmatrix, z. B. KCGO Hessen Wahlthemenfelder Q2.4 & Q2.5)",
+        "keywords": [
+          "Eigenwerte A plus cI verschieben",
+          "Eigenwerte einer Matrixsumme",
+          "gemeinsamer Eigenvektor",
+          "warum Eigenwerte sich nicht addieren",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Verschiebung A + cI und zu Matrixsummen: Links behält A + 3I = [[7, 2], [3, 2]] die Eigenvektoren (2, 1) und (1, −3) von A = [[4, 2], [3, −1]] mit verschobenen Eigenwerten 8 und 1; rechts haben D = [[3, 0], [0, 0]] und B = [[1, 2], [1, 2]] beide die Eigenwerte 3 und 0, aber verschiedene Eigenrichtungen – D + B = [[4, 2], [1, 2]] hat die Eigenwerte 3 ± √3 statt 0, 3 oder 6, während D + D die Eigenwerte 6 und 0 hat.",
+        "panels": [
+          "Panel 1 – Verschiebungsregel vs. allgemeine Summe: (A + cI)·x = (λ + c)·x für dasselbe x ≠ 0; bei A + B addieren sich Eigenwerte nur entlang gemeinsamer Eigenvektoren (im Allgemeinen λ(A + B) ≠ λ(A) + λ(B))!",
+          "Panel 2 – Leos Denkanstoß: Warum klappt λ + 3 bei A + 3I mühelos für jeden Eigenwert, während D + B komplett andere Eigenwerte als alle Paarsummen liefern kann?",
+          "Panel 3 – Gleiche Richtungen vs. fremde Richtungen: Links verschiebt A + 3I = [[7, 2], [3, 2]] für A = [[4, 2], [3, −1]] die Eigenwerte 5 und −2 bei festen Eigenvektoren (2, 1) und (1, −3) direkt auf 8 und 1. Rechts haben D = [[3, 0], [0, 0]] (Richtungen (1, 0), (0, 1)) und B = [[1, 2], [1, 2]] (Richtungen (1, 1), (−2, 1)) zwar beide die Eigenwerte 3 und 0, teilen aber keinen Eigenvektor: D + B = [[4, 2], [1, 2]] hat det((D + B) − λI) = λ² − 6λ + 6 = 0, also λ = 3 ± √3 (keine der Summen 0, 3, 6!), während D + D dieselben Einzelspektren zu λ = 6, 0 addiert!",
+          "Panel 4 – Schnelltest für 3×3-Matrix M (λ = −2, 1, 4 zu v₁, v₂, v₃): Welche Eigenpaare hat M − 3I, und welchen Eigenwert hat M + N entlang v₃ bei N·v₃ = 6·v₃?"
+        ]
+      },
+      "en": {
+        "title": "Shifting A + cI vs. Adding A + B: When Do Eigenvalues Add — and Why Usually Not?",
+        "goalTitle": "Shift eigenvalues by cI, and see why sums of matrices differ",
+        "summary": "From A·x = λ·x (x ≠ 0) we get (A + cI)·x = (λ + c)·x on the exact same eigenvectors! For A + B, however, (A + B)·x = (λ + α)·x works only along a shared eigenvector—because A and B usually have different eigendirections, eigenvalues do not add in general!",
+        "coreIdea": "Whenever A·x = λ·x for a nonzero x, adding cI gives (A + cI)·x = A·x + c·x = (λ + c)·x: every eigenvalue shifts by +c and every eigenvector stays identically the same without computing a new determinant (even when a repeated eigenvalue has only one eigendirection). Why doesn't the same shortcut work for a general sum A + B? If A and B share a nonzero eigenvector x with A·x = λ·x and B·x = α·x, then indeed (A + B)·x = (λ + α)·x (and A·B·x = (λ·α)·x); if they share a full basis of eigenvectors, eigenvalues add along every basis vector. In general, however, two matrices have different eigenvectors—and then the individual spectra of A and B do not even uniquely determine the spectrum of A + B!",
+        "stumblingBlock": "“For A + 3I I just add +3 to every eigenvalue of A—so why can’t I add the eigenvalues of D and B in the exact same way for D + B?!”",
+        "openQuestion": "A 3×3 matrix M has eigenvalues −2, 1, 4 with eigenvectors v₁, v₂, v₃: without a determinant, what are the eigenvalues and eigenvectors of M − 3I—and if another 3×3 matrix N also satisfies N·v₃ = 6·v₃ on that same v₃, what eigenvalue of M + N belongs to v₃?",
+        "openQuestionAnswer": "Since (M − 3I)·vᵢ = (λᵢ − 3)·vᵢ, M − 3I keeps the exact same eigenvectors v₁, v₂, v₃ with shifted eigenvalues −5, −2, and 1! And because v₃ is a common eigenvector of M (eigenvalue 4) and N (eigenvalue 6), (M + N)·v₃ = 4·v₃ + 6·v₃ = 10·v₃, giving eigenvalue 10 along v₃!",
+        "prerequisites": "Characteristic equation det(A − λI) = 0 and eigenvector definition A·x = λ·x (U10-02).",
+        "learningPath": {
+          "before": "Characteristic Equation det(A − λI) = 0 (U10-02)",
+          "current": "U10-04 · Shift A + cI (λ → λ + c, same x) vs. General Sum A + B",
+          "next": "Recognizing Matrices Without Enough Real Eigenvectors (U10-05) & Diagonalization (U10-06)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U10: Shifting Eigenvalues and Sums of Matrices) · Upper Secondary Bridge (matrix addition, scalar multiplication, and the identity matrix)",
+        "keywords": [
+          "shift eigenvalues A plus cI",
+          "eigenvalues of sum of matrices",
+          "common eigenvector",
+          "why eigenvalues do not add",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on shifting by cI vs. general matrix sums: left card shifts A = [[4, 2], [3, −1]] (λ = 5, −2 on (2, 1), (1, −3)) to A + 3I = [[7, 2], [3, 2]] with λ = 8, 1 on the same eigenvectors; right card contrasts D = [[3, 0], [0, 0]] and B = [[1, 2], [1, 2]], which both have eigenvalues 3 and 0 on different eigenvectors so D + B = [[4, 2], [1, 2]] has eigenvalues 3 ± √3 rather than 0, 3, or 6, whereas D + D has eigenvalues 6 and 0.",
+        "panels": [
+          "Panel 1 – Shift rule vs. general sum: (A + cI)·x = (λ + c)·x for the exact same x ≠ 0; for A + B, eigenvalues add only on shared eigenvectors (in general λ(A + B) ≠ λ(A) + λ(B))!",
+          "Panel 2 – Leo’s question: Why does adding +3 work effortlessly on A + 3I, while D + B can land on eigenvalues outside every pairwise sum?",
+          "Panel 3 – Shared directions vs. mismatched directions: Left card adds 3I to A = [[4, 2], [3, −1]] to get A + 3I = [[7, 2], [3, 2]], shifting λ = 5, −2 to 8, 1 on the same eigenvectors (2, 1) and (1, −3). Right card compares D = [[3, 0], [0, 0]] (axes (1, 0), (0, 1)) and B = [[1, 2], [1, 2]] (lines (1, 1), (−2, 1)), both with spectrum {3, 0} but no shared eigenvector: D + B = [[4, 2], [1, 2]] has det((D + B) − λI) = λ² − 6λ + 6 = 0 → λ = 3 ± √3 (none of 0, 3, 6!), whereas D + D gives 6, 0!",
+          "Panel 4 – Quick check on 3×3 matrix M (λ = −2, 1, 4 on v₁, v₂, v₃): What are the eigenpairs of M − 3I, and what eigenvalue of M + N belongs to v₃ if N·v₃ = 6·v₃?"
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "missing-eigenvectors",
+      "assetSlug": "u10-05-missing-eigenvectors",
+      "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "7bd8f022-5002-5610-994c-a9cec1890558",
+        "d3c42193-f1b7-5c6d-a991-bf034d99359f"
+      ],
+      "de": {
+        "title": "Fehlende reelle Eigenvektoren: Drehung ohne reelle Wurzel vs. mehrfaches λ mit zu kleinem Eigenraum!",
+        "goalTitle": "Matrizen mit zu wenigen reellen Eigenvektoren erkennen",
+        "summary": "Zwei völlig verschiedene Hindernisse können eine reelle Eigenbasis verhindern: (1) Eine ebene Drehung (Winkel kein ganzzahliges Vielfaches von π) hat gar keine reelle Nullstelle; (2) ein mehrfacher reeller Eigenwert hat geometrische Vielfachheit dim N(A − λI) = n − Rang(A − λI) kleiner als seine algebraische Vielfachheit!",
+        "coreIdea": "Nicht jede reelle n×n-Matrix besitzt n linear unabhängige reelle Eigenvektoren – aus zwei grundverschiedenen Gründen. Erstens: Dreht eine Matrix die Ebene um 0 um einen Winkel, der kein ganzzahliges Vielfaches von π (180°) ist, kippt sie jeden Vektor x ≠ 0 von seiner Ursprungsgeraden weg; ihre charakteristische Gleichung hat keine reelle Lösung (die komplexen Eigenwerte mit i² = −1 folgen in einer späteren Einheit). Zweitens: Ein reeller Eigenwert λ kann mehrfach als Nullstelle von det(A − λI) = 0 auftreten – diese Häufigkeit heißt algebraische Vielfachheit (AV). Die Anzahl linear unabhängiger Eigenvektoren zu λ ist dagegen die geometrische Vielfachheit (GV) dim N(A − λI) = n − Rang(A − λI). Bei einer 2×2-Matrix mit doppeltem Eigenwert λ (AV = 2) liefert nur Rang(A − λI) = 0 (also A = λI) eine ganze Ebene (GV = 2); hat A − λI den Rang 1, bleibt nur eine einzige Eigengerade (GV = 1 < AV)!",
+        "stumblingBlock": "„Eine 2×2-Matrix hat doch ein quadratisches Polynom mit zwei Wurzeln – wie können ihr trotzdem reelle Eigenvektoren fehlen, selbst wenn beide Wurzeln reell sind?!“",
+        "openQuestion": "Betrachte die obere 2×2-Dreiecksmatrix T = [[−2, 5], [0, −2]]: Welchen mehrfachen Eigenwert λ mit welcher algebraischen Vielfachheit hat T – und wie groß sind Rang(T + 2I), die geometrische Vielfachheit dim N(T + 2I) sowie die zugehörige Eigengerade?",
+        "openQuestionAnswer": "Wegen det(T − λI) = (−2 − λ)² = 0 hat T den doppelten Eigenwert λ = −2 mit algebraischer Vielfachheit 2! Da T + 2I = [[0, 5], [0, 0]] den Rang 1 hat (Gleichung 5x₂ = 0), beträgt die geometrische Vielfachheit nur 2 − 1 = 1, und der Eigenraum ist lediglich die x₁-Achse t · (1, 0)!",
+        "prerequisites": "Spur und Determinante aus Eigenwerten (U10-03) sowie Nullraumdimension dim N(B) = n − r (U6-05).",
+        "learningPath": {
+          "before": "Spur & Determinante aus Eigenwerten (U10-03)",
+          "current": "U10-05 · Zwei Hindernisse über ℝ: Drehung ohne reelle Wurzel vs. GV < AV",
+          "next": "Eine Matrix mit n unabhängigen Eigenvektoren als A = SΛS⁻¹ diagonalisieren (U10-06)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U10: Fehlende reelle Eigenvektoren, algebraische und geometrische Vielfachheit) · Brücke zur Sek II (Drehmatrizen und Fixpunkte linearer Abbildungen, z. B. KCGO Hessen Wahlthemenfeld Q2.5 LK)",
+        "keywords": [
+          "algebraische und geometrische Vielfachheit",
+          "Drehmatrix keine reellen Eigenvektoren",
+          "mehrfacher Eigenwert Eigenraum",
+          "Matrizen mit zu wenigen Eigenvektoren",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu fehlenden reellen Eigenvektoren: Links dreht die 90°-Drehung Q = [[0, −1], [1, 0]] jeden Vektor x ≠ 0 von seiner Geraden weg (λ² + 1 = 0 hat keine reelle Lösung); rechts hat H = [[4, −1], [1, 2]] (Spur 6, det 9) das Polynom (λ − 3)² = 0 (AV = 2), aber H − 3I = [[1, −1], [1, −1]] hat Rang 1 und nur die Gerade t·(1, 1) (GV = 1 < 2), im Kontrast zu 3I mit GV = 2.",
+        "panels": [
+          "Panel 1 – Zwei Hindernisse über ℝ: (1) Drehung (Winkel kein ganzzahliges Vielfaches von π) → keine reelle Wurzel; (2) Mehrfaches λ: AV = Wurzel-Vielfachheit vs. GV = dim N(A − λI) = n − Rang(A − λI)!",
+          "Panel 2 – Aminas Denkanstoß: Warum reichen zwei gezählte Wurzeln bei einer 2×2-Matrix nicht automatisch für zwei unabhängige reelle Eigenvektoren?",
+          "Panel 3 – Beide Hindernisse im Vergleich: Links dreht die 90°-Drehmatrix Q = [[0, −1], [1, 0]] jeden Vektor x ≠ 0 um 90° von seiner Geraden weg, und det(Q − λI) = λ² + 1 = 0 besitzt keine reelle Lösung (0 reelle Eigenvektoren). Rechts hat H = [[4, −1], [1, 2]] (Spur 6, det 9) die Gleichung (λ − 3)² = 0, also λ = 3 mit AV = 2, doch H − 3I = [[1, −1], [1, −1]] hat Rang 1 und daher nur die 1D-Gerade t·(1, 1) (GV = 2 − 1 = 1 < 2) – ganz anders als 3I mit Rang(3I − 3I) = 0 und GV = 2!",
+          "Panel 4 – Schnelltest für T = [[−2, 5], [0, −2]]: Wie lauten λ und AV, und wie groß sind Rang(T + 2I), GV = dim N(T + 2I) und die Eigengerade?"
+        ]
+      },
+      "en": {
+        "title": "Missing Real Eigenvectors: Rotation With No Real Root vs. Repeated λ With Too Small an Eigenspace!",
+        "goalTitle": "Recognize matrices without enough real eigenvectors",
+        "summary": "Two distinct obstacles can block a real eigenbasis: (1) a 2D rotation (angle not an integer multiple of π) has no real root at all; (2) a repeated real eigenvalue has geometric multiplicity dim N(A − λI) = n − rank(A − λI) strictly smaller than its algebraic multiplicity!",
+        "coreIdea": "Not every real n×n matrix has n independent real eigenvectors—for two completely different reasons. First, a matrix that turns the plane about 0 by an angle not an integer multiple of π (180°) moves every nonzero vector off its line; its characteristic equation has no real root (its complex eigenvalues built with i² = −1 appear in a later unit). Second, a real eigenvalue λ can be a repeated root of det(A − λI) = 0—how many times it repeats is its algebraic multiplicity (AM). The count of independent eigenvectors for λ is its geometric multiplicity (GM), dim N(A − λI) = n − rank(A − λI). For a 2×2 matrix with a double eigenvalue λ (AM = 2), only rank(A − λI) = 0 (meaning A = λI) gives a full plane of eigenvectors (GM = 2); whenever rank(A − λI) = 1, only a single line of eigenvectors survives (GM = 1 < AM)!",
+        "stumblingBlock": "“Every 2×2 matrix has a quadratic polynomial with two roots—how can it still run short of real eigenvectors, even when both roots are 100% real?!”",
+        "openQuestion": "Consider the upper triangular 2×2 matrix T = [[−2, 5], [0, −2]]: what is its repeated eigenvalue λ and algebraic multiplicity—and what are rank(T + 2I), its geometric multiplicity dim N(T + 2I), and its eigenspace line?",
+        "openQuestionAnswer": "From det(T − λI) = (−2 − λ)² = 0, T has the double eigenvalue λ = −2 with algebraic multiplicity 2! Because T + 2I = [[0, 5], [0, 0]] has rank 1 (equation 5x₂ = 0), its geometric multiplicity is only 2 − 1 = 1, and its eigenspace is just the x₁-axis t · (1, 0)!",
+        "prerequisites": "Trace and determinant checks (U10-03) plus nullspace dimension dim N(B) = n − r (U6-05).",
+        "learningPath": {
+          "before": "Trace & Determinant Checks (U10-03)",
+          "current": "U10-05 · Two Obstacles over ℝ: Rotation With No Real Root vs. GM < AM",
+          "next": "Diagonalizing a Matrix With n Independent Eigenvectors as A = SΛS⁻¹ (U10-06)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U10: Missing Real Eigenvectors, Algebraic vs. Geometric Multiplicity) · Upper Secondary Bridge (rotation matrices and fixed lines/points of linear transformations)",
+        "keywords": [
+          "algebraic vs geometric multiplicity",
+          "rotation matrix no real eigenvectors",
+          "repeated eigenvalue defective matrix",
+          "missing eigenvectors",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on missing real eigenvectors: left card shows the 90° rotation Q = [[0, −1], [1, 0]] turning every nonzero vector off its line (λ² + 1 = 0 has no real root); right card shows H = [[4, −1], [1, 2]] (trace 6, det 9) with (λ − 3)² = 0 (AM = 2), where H − 3I = [[1, −1], [1, −1]] has rank 1 and only the 1D line t·(1, 1) (GM = 1 < 2), contrasted with 3I where GM = 2.",
+        "panels": [
+          "Panel 1 – Two obstacles over ℝ: (1) 2D rotation (angle not an integer multiple of π) → no real root; (2) repeated λ: AM = root count vs. GM = dim N(A − λI) = n − rank(A − λI)!",
+          "Panel 2 – Amina’s question: If a 2×2 quadratic has two roots, how can we still end up without two independent real eigenvectors—even when both roots are real?",
+          "Panel 3 – Side-by-side comparison: Left card turns every nonzero vector by 90° with Q = [[0, −1], [1, 0]], where det(Q − λI) = λ² + 1 = 0 has 0 real roots and 0 real eigenvectors. Right card checks H = [[4, −1], [1, 2]] (trace 6, det 9) with (λ − 3)² = 0 (λ = 3, AM = 2), where H − 3I = [[1, −1], [1, −1]] has rank 1 and only the line t·(1, 1) (GM = 2 − 1 = 1 < 2)—unlike 3I, which has rank(3I − 3I) = 0 and GM = 2!",
+          "Panel 4 – Quick check on T = [[−2, 5], [0, −2]]: What are λ and AM, and what are rank(T + 2I), GM = dim N(T + 2I), and the eigenspace line?"
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "diagonalization",
+      "assetSlug": "u10-06-diagonalization",
+      "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "ce198bc9-b014-52ba-814f-25cc3e020668",
+        "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c"
+      ],
+      "de": {
+        "title": "Diagonalisierung A = SΛS⁻¹: Warum muss AS = SΛ heißen – und hat das etwas mit A⁻¹ zu tun?",
+        "goalTitle": "Eine Matrix als A = SΛS⁻¹ diagonalisieren",
+        "summary": "Stehen n Eigenvektoren als Spalten in S, skaliert A·S jede Spalte j mit λⱼ – das ist S·Λ (nicht Λ·S!). Genau bei n linear unabhängigen Eigenvektoren ist S invertierbar mit A = SΛS⁻¹; mit der Invertierbarkeit von A selbst (λ ≠ 0) hat das nichts zu tun!",
+        "coreIdea": "Schreibt man n Eigenvektoren x₁, …, xₙ einer n×n-Matrix A als Spalten in eine Matrix S, so ist die j-te Spalte von A·S gleich A·xⱼ = λⱼ·xⱼ. Rechtsmultiplikation mit der Diagonalmatrix Λ = diag(λ₁, …, λₙ) skaliert genau die j-te Spalte von S mit λⱼ (während Λ·S die Zeilen skalieren würde!). Also gilt A·S = S·Λ in derselben Spaltenreihenfolge. Genau dann, wenn die n Eigenvektoren linear unabhängig sind, ist S invertierbar und es folgen S⁻¹AS = Λ sowie A = SΛS⁻¹. Eigenvektoren zu verschiedenen Eigenwerten sind automatisch linear unabhängig; daher ist jede n×n-Matrix mit n verschiedenen reellen Eigenwerten über ℝ diagonalisierbar (bei mehrfachen Eigenwerten genau dann, wenn alle n Wurzeln von det(A − λI) = 0 reell sind und überall GV = AV gilt). Achtung: Diagonalisierbarkeit (S invertierbar!) und Invertierbarkeit von A (kein Eigenwert 0!) sind völlig unabhängige Eigenschaften!",
+        "stumblingBlock": "„Warum muss rechts unbedingt S·Λ statt Λ·S stehen – und Moment: Ist eine singuläre Matrix mit λ = 0 etwa auch diagonalisierbar, während eine invertierbare Matrix scheitern kann?!“",
+        "openQuestion": "Eine 2×2-Matrix B hat den Eigenvektor x₁ = (1, 2) zu λ₁ = 4 und den Eigenvektor x₂ = (3, 1) zu λ₂ = 0: Ist B invertierbar, ist B über ℝ diagonalisierbar, und wie lauten S und Λ in B·S = S·Λ, wenn du x₂ in Spalte 1 und x₁ in Spalte 2 stellst?",
+        "openQuestionAnswer": "Wegen λ₂ = 0 ist det B = 4 · 0 = 0, also ist B NICHT invertierbar! Trotzdem hat B zwei verschiedene reelle Eigenwerte (4 ≠ 0) und damit zwei linear unabhängige Eigenvektoren – B ist also diagonalisierbar! Mit x₂ in Spalte 1 und x₁ in Spalte 2 lauten S = [[3, 1], [1, 2]] und passend geordnet Λ = [[0, 0], [0, 4]]!",
+        "prerequisites": "Fehlende Eigenvektoren, algebraische und geometrische Vielfachheit (U10-05) sowie spaltenweise Matrizenmultiplikation (U2-02).",
+        "learningPath": {
+          "before": "Fehlende reelle Eigenvektoren & Vielfachheiten (U10-05)",
+          "current": "U10-06 · Eigenvektormatrix S, A·S = S·Λ und Diagonalisierung A = SΛS⁻¹",
+          "next": "Matrixpotenzen Aᵏ = SΛᵏS⁻¹ aus Eigenwerten berechnen (U10-07)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U10: Diagonalisierung A = SΛS⁻¹) · Brücke zur Sek II (Verkettung linearer Abbildungen als Matrizenprodukt und inverse 2×2-Matrizen, z. B. KCGO Hessen Wahlthemenfelder Q2.4 & Q2.5)",
+        "keywords": [
+          "Matrix diagonalisieren S Lambda S hoch minus 1",
+          "AS gleich S Lambda",
+          "diagonalisierbar vs invertierbar",
+          "Eigenvektormatrix S",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Diagonalisierung A = SΛS⁻¹: Links liefert A = [[4, 2], [3, −1]] mit S = [[2, 1], [1, −3]] und Λ = [[5, 0], [0, −2]] spaltenweise AS = [[10, −2], [5, 6]] = SΛ (während ΛS = [[10, 5], [−2, 6]] Zeilen skaliert!) und A = SΛS⁻¹; rechts zeigt der Vier-Fälle-Kontrast, dass P = [[1, 0], [0, 0]] singulär, aber diagonal ist, während H = [[4, −1], [1, 2]] invertierbar (det = 9), aber wegen GV = 1 < 2 nicht diagonalisierbar ist.",
+        "panels": [
+          "Panel 1 – Vom Spaltenbild zu A = SΛS⁻¹: Eigenvektoren x₁, …, xₙ als Spalten von S ergeben A·S = S·Λ; sind sie linear unabhängig (S invertierbar), folgt S⁻¹AS = Λ und A = SΛS⁻¹!",
+          "Panel 2 – Noahs Denkanstoß: Warum ist S·Λ etwas völlig anderes als Λ·S – und haben Diagonalisierbarkeit und Invertierbarkeit von A irgendetwas miteinander zu tun?",
+          "Panel 3 – Spaltenordnung & Diagonalisierbar ≠ Invertierbar: Links ergibt A = [[4, 2], [3, −1]] mit S = [[2, 1], [1, −3]] (det S = −7 ≠ 0) und Λ = [[5, 0], [0, −2]] spaltenweise A·S = [[10, −2], [5, 6]] = S·Λ (aber Λ·S = [[10, 5], [−2, 6]] ≠ A·S!) und mit S⁻¹ = (1/7)[[3, 1], [1, −2]] die Zerlegung A = SΛS⁻¹. Rechts trennt der Vergleich beide Begriffe: n verschiedene reelle λ garantieren unabhängige Spalten in S; P = [[1, 0], [0, 0]] (λ = 1, 0) ist singulär, aber diagonalisierbar (S = I), während H = [[4, −1], [1, 2]] (λ = 3, 3; det H = 9 ≠ 0) invertierbar, aber wegen GV = 1 < 2 nicht diagonalisierbar ist!",
+          "Panel 4 – Schnelltest für 2×2-Matrix B mit x₁ = (1, 2) zu λ₁ = 4 und x₂ = (3, 1) zu λ₂ = 0: Ist B invertierbar, diagonalisierbar, und wie lauten S und Λ mit x₂ in Spalte 1?"
+        ]
+      },
+      "en": {
+        "title": "Diagonalization A = SΛS⁻¹: Why Must It Be AS = SΛ — and Does It Depend on A⁻¹?",
+        "goalTitle": "Diagonalize a matrix as A = SΛS⁻¹",
+        "summary": "Putting n eigenvectors into the columns of S makes A·S scale column j by λⱼ—which is S·Λ (never Λ·S!). Whenever A has n independent eigenvectors, S is invertible and A = SΛS⁻¹, which is completely separate from whether A itself is invertible (λ ≠ 0)!",
+        "coreIdea": "Place n eigenvectors x₁, …, xₙ of an n×n matrix A into the columns of an eigenvector matrix S. Column j of A·S is A·xⱼ = λⱼ·xⱼ. Multiplying S on the right by the diagonal matrix Λ = diag(λ₁, …, λₙ) scales column j of S by λⱼ (whereas Λ·S would scale the rows of S!). Thus A·S = S·Λ in matching column order. If and only if the n eigenvectors are linearly independent, S is invertible, giving S⁻¹AS = Λ and A = SΛS⁻¹. Eigenvectors for distinct eigenvalues are automatically independent, so n distinct real eigenvalues guarantee diagonalizability over ℝ (with repeated eigenvalues, A is diagonalizable over ℝ iff all n roots of det(A − λI) = 0 are real and GM = AM for every eigenvalue). Crucially, diagonalizability (invertible S!) and invertibility of A (no eigenvalue 0!) are two completely separate questions!",
+        "stumblingBlock": "“Why does Λ have to sit on the right in S·Λ instead of Λ·S—and wait: can a singular matrix with λ = 0 really be diagonalizable while an invertible matrix fails?!”",
+        "openQuestion": "A 2×2 matrix B has eigenvector x₁ = (1, 2) for λ₁ = 4 and eigenvector x₂ = (3, 1) for λ₂ = 0: is B invertible, is B diagonalizable over ℝ, and what are S and Λ in B·S = S·Λ if you place x₂ in Column 1 and x₁ in Column 2?",
+        "openQuestionAnswer": "Because λ₂ = 0, det B = 4 · 0 = 0, so B is NOT invertible! Yet B has two distinct real eigenvalues (4 ≠ 0) and hence two independent eigenvectors—so B IS diagonalizable! Putting x₂ in Column 1 and x₁ in Column 2 gives S = [[3, 1], [1, 2]] and matching Λ = [[0, 0], [0, 4]]!",
+        "prerequisites": "Missing eigenvectors, algebraic vs. geometric multiplicity (U10-05), and column-by-column matrix multiplication (U2-02).",
+        "learningPath": {
+          "before": "Missing Real Eigenvectors & Multiplicities (U10-05)",
+          "current": "U10-06 · Eigenvector Matrix S, A·S = S·Λ, and Diagonalization A = SΛS⁻¹",
+          "next": "Computing Matrix Powers Aᵏ = SΛᵏS⁻¹ from Eigenvalues (U10-07)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U10: Diagonalization A = SΛS⁻¹) · Upper Secondary Bridge (composing linear mappings via matrix products and inverting 2×2 matrices)",
+        "keywords": [
+          "diagonalize matrix S Lambda S inverse",
+          "AS equals S Lambda",
+          "diagonalizable vs invertible",
+          "eigenvector matrix S",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on diagonalization A = SΛS⁻¹: left card checks A = [[4, 2], [3, −1]] with S = [[2, 1], [1, −3]] and Λ = [[5, 0], [0, −2]], giving AS = [[10, −2], [5, 6]] = SΛ column by column (whereas ΛS = [[10, 5], [−2, 6]] scales rows!) and A = SΛS⁻¹; right card contrasts singular diagonal P = [[1, 0], [0, 0]] with invertible non-diagonalizable H = [[4, −1], [1, 2]].",
+        "panels": [
+          "Panel 1 – From columns to A = SΛS⁻¹: eigenvectors x₁, …, xₙ as columns of S give A·S = S·Λ; when independent (S invertible), S⁻¹AS = Λ and A = SΛS⁻¹!",
+          "Panel 2 – Noah’s question: Why is S·Λ completely different from Λ·S—and does diagonalizability have anything to do with whether A⁻¹ exists?",
+          "Panel 3 – Column matching & Diagonalizable ≠ Invertible: Left card uses A = [[4, 2], [3, −1]] with S = [[2, 1], [1, −3]] (det S = −7 ≠ 0) and Λ = [[5, 0], [0, −2]] to verify A·S = [[10, −2], [5, 6]] = S·Λ (whereas Λ·S = [[10, 5], [−2, 6]] ≠ A·S!) and A = SΛS⁻¹ with S⁻¹ = (1/7)[[3, 1], [1, −2]]. Right card separates the two concepts: n distinct real λ guarantee independent columns in S; P = [[1, 0], [0, 0]] (λ = 1, 0) is singular yet diagonalizable (S = I), while H = [[4, −1], [1, 2]] (λ = 3, 3; det H = 9 ≠ 0) is invertible yet not diagonalizable (GM = 1 < 2)!",
+          "Panel 4 – Quick check on 2×2 matrix B with x₁ = (1, 2) for λ₁ = 4 and x₂ = (3, 1) for λ₂ = 0: Is B invertible, diagonalizable, and what are S and Λ with x₂ in Column 1?"
+        ]
+      }
+    },
+    {
+      "order": 7,
+      "routeSlug": "powers",
+      "assetSlug": "u10-07-powers",
+      "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+        "0de1e45c-aea9-5e53-932a-027dcf509efa",
+        "1b888f4c-df57-52a9-9551-b2b692e929fa"
+      ],
+      "de": {
+        "title": "Matrixpotenzen Aᵏ = SΛᵏS⁻¹: Wie heben sich innere Faktoren auf – und wann gilt Aᵏ → 0?",
+        "goalTitle": "Matrixpotenzen aus Eigenwerten berechnen",
+        "summary": "Aus A·x = λ·x (x ≠ 0) folgen Aᵏ·x = λᵏ·x und (für invertierbares A) A⁻¹·x = (1/λ)·x! In (SΛS⁻¹)⋯(SΛS⁻¹) kürzen sich alle inneren Paare S⁻¹S = I zu Aᵏ = SΛᵏS⁻¹ – und für diagonalisierbares A gilt Aᵏ → 0 genau dann, wenn jeder Eigenwert |λᵢ| < 1 erfüllt!",
+        "coreIdea": "Gilt A·x = λ·x für ein x ≠ 0, so liefert wiederholtes Anwenden A²·x = A(λ·x) = λ²·x und allgemein Aᵏ·x = λᵏ·x (k ≥ 1) – derselbe Eigenvektor wird einfach mit λᵏ skaliert! Ist A invertierbar (kein Eigenwert 0), gilt ebenso A⁻¹·x = (1/λ)·x. Für eine diagonalisierbare Matrix A = SΛS⁻¹ kollabiert das k-fache Produkt Aᵏ = (SΛS⁻¹)(SΛS⁻¹)⋯(SΛS⁻¹) wie ein Teleskop, weil sich alle inneren Paare S⁻¹S = I aufheben: Es bleibt Aᵏ = S·Λᵏ·S⁻¹ mit der simplen Diagonalmatrix Λᵏ = diag(λ₁ᵏ, …, λₙᵏ). Da S und S⁻¹ für festes A konstant bleiben, entscheidet allein Λᵏ über das Langzeitverhalten: Für diagonalisierbares A konvergiert Aᵏ für k → ∞ genau dann gegen die Nullmatrix, wenn alle Eigenwerte |λᵢ| < 1 erfüllen – die Pivots allein verraten das nicht!",
+        "stumblingBlock": "„Muss ich für A¹⁰ wirklich neunmal Zeile mal Spalte rechnen – und Moment: Warum schrumpft Cᵏ = ((1/3)A)ᵏ gegen die Nullmatrix, obwohl C Einträge und ein erstes Pivot größer als 1 hat?!“",
+        "openQuestion": "Eine diagonalisierbare 2×2-Matrix D hat die Eigenwerte λ₁ = −1/2 und λ₂ = 1/4 zu den Eigenvektoren v₁ und v₂: Ist D invertierbar, welche Eigenwerte haben D³ und D⁻¹ entlang v₁, v₂ – und wohin strebt Dᵏ für k → ∞?",
+        "openQuestionAnswer": "Beide Eigenwerte sind ungleich 0, also ist D invertierbar! Entlang derselben Eigenvektoren v₁, v₂ hat D³ die Eigenwerte (−1/2)³ = −1/8 und (1/4)³ = 1/64, während D⁻¹ die Kehrwerte −2 und 4 als Eigenwerte besitzt. Und weil sowohl |−1/2| < 1 als auch |1/4| < 1 gilt, strebt Λᵏ → 0 und damit Dᵏ = SΛᵏS⁻¹ → 0 (Nullmatrix) für k → ∞!",
+        "prerequisites": "Diagonalisierung A = SΛS⁻¹ mit invertierbarer Eigenvektormatrix S (U10-06).",
+        "learningPath": {
+          "before": "Diagonalisierung A = SΛS⁻¹ (U10-06)",
+          "current": "U10-07 · Teleskop-Formel Aᵏ = SΛᵏS⁻¹, Eigenwerte 1/λ von A⁻¹ & Kriterium |λᵢ| < 1",
+          "next": "Differenzengleichungen uₖ₊₁ = A·uₖ mit Eigenvektoren lösen (U10-08)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U10: Matrixpotenzen und Zerfallskriterium |λ| < 1) · Brücke zur Sek II (Nullfolgen und Grenzwerte sowie Matrixpotenzen und Grenzmatrizen in Übergangsprozessen, z. B. KCGO Hessen Wahlthemenfelder E.7 & Q2.4)",
+        "keywords": [
+          "Matrixpotenzen berechnen S Lambda hoch k S hoch minus 1",
+          "Eigenwerte von A hoch k und A hoch minus 1",
+          "Konvergenz Matrixpotenzen Betrag lambda kleiner 1",
+          "Teleskopprodukt Diagonalisierung",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Matrixpotenzen Aᵏ = SΛᵏS⁻¹: Links liefert A = [[5, −3], [6, −4]] mit S = [[1, 1], [1, 2]], Λ = [[2, 0], [0, −1]] und S⁻¹ = [[2, −1], [−1, 1]] ohne wiederholtes Multiplizieren sofort Aᵏ und A⁴ = [[31, −15], [30, −14]] sowie λ(A⁻¹) = 1/2, −1; rechts hat C = (1/3)A zwar das erste Pivot 5/3 > 1, aber wegen λ = 2/3 und −1/3 (beide |λ| < 1) gilt Cᵏ → 0!",
+        "panels": [
+          "Panel 1 – Teleskop-Kürzung: Für x ≠ 0 folgen Aᵏ·x = λᵏ·x und A⁻¹·x = (1/λ)·x (det A ≠ 0), sowie (SΛS⁻¹)⋯(SΛS⁻¹) = SΛᵏS⁻¹; für diagonalisierbares A gilt Aᵏ → 0 (k → ∞) ⇔ alle |λᵢ| < 1!",
+          "Panel 2 – Mias Denkanstoß: Wie erspart mir SΛS⁻¹ neun Matrixmultiplikationen bei A¹⁰ – und warum geht Cᵏ gegen 0, obwohl C ein Pivot 5/3 > 1 besitzt?",
+          "Panel 3 – Geschlossene Formel & |λ| < 1 vs. Pivot: Links hat A = [[5, −3], [6, −4]] die Zerlegung S = [[1, 1], [1, 2]], Λ = [[2, 0], [0, −1]], S⁻¹ = [[2, −1], [−1, 1]], also Aᵏ = S·diag(2ᵏ, (−1)ᵏ)·S⁻¹ (z. B. A⁴ = [[31, −15], [30, −14]] in einem Schritt und λ(A⁻¹) = 1/2, −1). Rechts hat C = (1/3)A = [[5/3, −1], [2, −4/3]] zwar den ersten Diagonaleintrag/Pivot 5/3 > 1, aber die Eigenwerte 2/3 und −1/3 (beide |λ| < 1): Da S und S⁻¹ fest bleiben und diag((2/3)ᵏ, (−1/3)ᵏ) → 0 schrumpft, folgt Cᵏ → 0!",
+          "Panel 4 – Schnelltest für diagonalisierbare 2×2-Matrix D mit λ₁ = −1/2, λ₂ = 1/4 zu v₁, v₂: Welche Eigenwerte haben D³ und D⁻¹, und wohin strebt Dᵏ für k → ∞?"
+        ]
+      },
+      "en": {
+        "title": "Matrix Powers Aᵏ = SΛᵏS⁻¹: How Inner Factors Cancel — and When Does Aᵏ → 0?",
+        "goalTitle": "Compute powers of a matrix from its eigenvalues",
+        "summary": "From A·x = λ·x (x ≠ 0) we get Aᵏ·x = λᵏ·x and (for invertible A) A⁻¹·x = (1/λ)·x! Inside (SΛS⁻¹)⋯(SΛS⁻¹), every inner pair S⁻¹S = I cancels to leave Aᵏ = SΛᵏS⁻¹—and for diagonalizable A, Aᵏ → 0 holds if and only if every eigenvalue has |λᵢ| < 1!",
+        "coreIdea": "If A·x = λ·x for a nonzero vector x, applying A repeatedly gives A²·x = A(λ·x) = λ²·x and in general Aᵏ·x = λᵏ·x (k ≥ 1)—the exact same eigenvector simply scales by λᵏ! When A is invertible (no eigenvalue 0), A⁻¹·x = (1/λ)·x holds on the same eigenvector too. For a diagonalizable matrix A = SΛS⁻¹, the k-fold product Aᵏ = (SΛS⁻¹)(SΛS⁻¹)⋯(SΛS⁻¹) telescopes because every inner pair S⁻¹S = I cancels out, leaving Aᵏ = S·Λᵏ·S⁻¹ with the effortless diagonal matrix Λᵏ = diag(λ₁ᵏ, …, λₙᵏ). Because S and S⁻¹ stay fixed as k grows, Λᵏ alone governs long-run behavior: for diagonalizable A, Aᵏ approaches the zero matrix as k → ∞ if and only if every eigenvalue satisfies |λᵢ| < 1—pivots alone cannot tell you this!",
+        "stumblingBlock": "“Do I really have to multiply row-by-column nine times to get A¹⁰—and wait: why does Cᵏ = ((1/3)A)ᵏ shrink to the zero matrix when C has entries and a first pivot bigger than 1?!”",
+        "openQuestion": "A diagonalizable 2×2 matrix D has eigenvalues λ₁ = −1/2 and λ₂ = 1/4 with eigenvectors v₁ and v₂: is D invertible, what are the eigenvalues of D³ and D⁻¹ along v₁, v₂—and what happens to Dᵏ as k → ∞?",
+        "openQuestionAnswer": "Both eigenvalues are nonzero, so D is invertible! Along the same eigenvectors v₁, v₂, D³ has eigenvalues (−1/2)³ = −1/8 and (1/4)³ = 1/64, while D⁻¹ has the reciprocal eigenvalues −2 and 4. And because both |−1/2| < 1 and |1/4| < 1, Λᵏ → 0 and therefore Dᵏ = SΛᵏS⁻¹ → 0 (the zero matrix) as k → ∞!",
+        "prerequisites": "Diagonalization A = SΛS⁻¹ with invertible eigenvector matrix S (U10-06).",
+        "learningPath": {
+          "before": "Diagonalization A = SΛS⁻¹ (U10-06)",
+          "current": "U10-07 · Telescoping Aᵏ = SΛᵏS⁻¹, Reciprocal Eigenvalues of A⁻¹ & |λᵢ| < 1 Decay Test",
+          "next": "Solving Difference Equations uₖ₊₁ = A·uₖ With Eigenvectors (U10-08)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U10: Matrix Powers and Decay Criterion |λ| < 1) · Upper Secondary Bridge (null sequences and limits plus matrix powers and limiting matrices in transition processes)",
+        "keywords": [
+          "powers of a matrix S Lambda to the k S inverse",
+          "eigenvalues of A to the k and A inverse",
+          "matrix powers go to zero eigenvalue magnitude",
+          "telescoping diagonalization",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on matrix powers Aᵏ = SΛᵏS⁻¹: left card factors A = [[5, −3], [6, −4]] with S = [[1, 1], [1, 2]], Λ = [[2, 0], [0, −1]], S⁻¹ = [[2, −1], [−1, 1]] to compute Aᵏ and A⁴ = [[31, −15], [30, −14]] in one step plus λ(A⁻¹) = 1/2, −1; right card shows C = (1/3)A has first pivot 5/3 > 1 yet eigenvalues 2/3 and −1/3 (both |λ| < 1), so Cᵏ → 0!",
+        "panels": [
+          "Panel 1 – Telescoping cancellation: For x ≠ 0, Aᵏ·x = λᵏ·x and A⁻¹·x = (1/λ)·x (det A ≠ 0), plus (SΛS⁻¹)⋯(SΛS⁻¹) = SΛᵏS⁻¹; for diagonalizable A, Aᵏ → 0 (k → ∞) ⇔ all |λᵢ| < 1!",
+          "Panel 2 – Mia’s question: How does SΛS⁻¹ skip nine matrix multiplications for A¹⁰—and how can Cᵏ decay to 0 when C’s very first pivot is 5/3 > 1?",
+          "Panel 3 – Closed formula & |λ| < 1 vs. pivots: Left card factors A = [[5, −3], [6, −4]] with S = [[1, 1], [1, 2]], Λ = [[2, 0], [0, −1]], S⁻¹ = [[2, −1], [−1, 1]] to get Aᵏ = S·diag(2ᵏ, (−1)ᵏ)·S⁻¹ (giving A⁴ = [[31, −15], [30, −14]] right away and λ(A⁻¹) = 1/2, −1). Right card checks C = (1/3)A = [[5/3, −1], [2, −4/3]]: despite first entry/pivot 5/3 > 1, its eigenvalues are 2/3 and −1/3 (both |λ| < 1), so fixed S and S⁻¹ sandwich diag((2/3)ᵏ, (−1/3)ᵏ) → 0 and force Cᵏ → 0!",
+          "Panel 4 – Quick check on diagonalizable 2×2 matrix D with λ₁ = −1/2, λ₂ = 1/4 on v₁, v₂: What are the eigenvalues of D³ and D⁻¹, and where does Dᵏ go as k → ∞?"
+        ]
+      }
+    },
+    {
+      "order": 8,
+      "routeSlug": "difference-equations",
+      "assetSlug": "u10-08-difference-equations",
+      "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "03685f87-7570-5bb3-b1c7-134124abb317",
+        "67c4d6f8-45fc-53d5-8c95-a4c423e421a6",
+        "10efb267-9733-5db3-a807-03f4cf54e336"
+      ],
+      "de": {
+        "title": "Differenzengleichungen uₖ₊₁ = A·uₖ: Wie entkoppeln Eigenvektoren eine Rekursion in reine Potenzen?",
+        "goalTitle": "Differenzengleichungen uₖ₊₁ = A·uₖ lösen",
+        "summary": "Ist A diagonalisierbar, zerlege den Startwert in unabhängige Eigenvektoren u₀ = c₁x₁ + … + cₙxₙ (S·c = u₀): Dann wächst jede Eigenmode unabhängig zu uₖ = c₁λ₁ᵏx₁ + … + cₙλₙᵏxₙ! Und jede Rekursion yₖ₊₂ = a·yₖ₊₁ + b·yₖ wird mit uₖ = (yₖ₊₁, yₖ) zu einem 2×2-System erster Ordnung!",
+        "coreIdea": "Eine lineare Differenzengleichung uₖ₊₁ = A·uₖ multipliziert in jedem Schritt mit A, hat also die Lösung uₖ = Aᵏ·u₀. Ist A diagonalisierbar, löst man sie ohne Matrixpotenzen in drei klaren Schritten: (1) Schreibe den Startvektor als Linearkombination unabhängiger Eigenvektoren u₀ = c₁x₁ + … + cₙxₙ (d. h. löse S·c = u₀); (2) jeder Schritt skaliert jede Eigenrichtung mit ihrem eigenen Eigenwert zu uₖ = c₁·λ₁ᵏ·x₁ + … + cₙ·λₙᵏ·xₙ (= SΛᵏS⁻¹u₀); (3) besitzt ein Eigenwert mit cᵢ ≠ 0 einen strikt größeren Betrag als alle anderen beteiligten Eigenwerte, dominiert sein Term für große k und multipliziert ‖uₖ‖ pro Schritt ungefähr mit |λᵢ|. Eine Zahlenrekursion zweiter Ordnung yₖ₊₂ = a·yₖ₊₁ + b·yₖ wird durch den Zustandsvektor uₖ = (yₖ₊₁, yₖ) und die Hilfszeile yₖ₊₁ = yₖ₊₁ direkt zu uₖ₊₁ = [[a, b], [1, 0]]·uₖ.",
+        "stumblingBlock": "„In yₖ₊₂ = 3yₖ₊₁ + 4yₖ hängt jedes Glied von zwei Vorgängern gleichzeitig ab – wie mache ich daraus uₖ₊₁ = A·uₖ, und wie lese ich y₁₀₀ ab, ohne 99 Folgenglieder auszurechnen?!“",
+        "openQuestion": "Nutze dieselbe Übergangsmatrix A = [[3, 4], [1, 0]] zur Rekursion yₖ₊₂ = 3yₖ₊₁ + 4yₖ mit den Eigenvektoren x₁ = (4, 1) (λ₁ = 4) und x₂ = (−1, 1) (λ₂ = −1), aber jetzt mit Start y₀ = 2, y₁ = 3, also u₀ = (3, 2) = c₁(4, 1) + c₂(−1, 1): Wie groß sind c₁ und c₂, wie lautet die geschlossene Formel für yₖ, und um welchen Faktor wächst yₖ für große k ungefähr pro Schritt?",
+        "openQuestionAnswer": "Wegen (4, 1) + (−1, 1) = (3, 2) gelten direkt c₁ = 1 und c₂ = 1! Daraus folgt uₖ = 4ᵏ·(4, 1) + (−1)ᵏ·(−1, 1), und der zweite Eintrag liefert yₖ = 4ᵏ + (−1)ᵏ (Probe: y₀ = 2, y₁ = 3, y₂ = 17 = 3·3 + 4·2). Da c₁ = 1 ≠ 0 und |4| > |−1| gilt, wächst yₖ für große k in jedem Schritt ungefähr um den Faktor 4!",
+        "prerequisites": "Matrixpotenzen Aᵏ = SΛᵏS⁻¹ und Eigenvektorbasis einer diagonalisierbaren Matrix (U10-07).",
+        "learningPath": {
+          "before": "Matrixpotenzen Aᵏ = SΛᵏS⁻¹ (U10-07)",
+          "current": "U10-08 · Drei-Schritt-Lösung uₖ = ∑ cᵢλᵢᵏxᵢ, 2×2-Begleitmatrix & dominante Mode",
+          "next": "Differentialgleichungen du/dt = A·u und Markov-Matrizen (Einheit U11)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U10: Lineare Differenzengleichungen und Rekursionen) · Brücke zur Sek II (geometrische und rekursive Folgen sowie Übergangsprozesse uₖ₊₁ = A·uₖ mit Zustandsvektoren, z. B. KCGO Hessen Wahlthemenfelder E.7 & Q2.4)",
+        "keywords": [
+          "Differenzengleichung mit Eigenvektoren lösen",
+          "Rekursion zweiter Ordnung als Matrix schreiben",
+          "dominanter Eigenwert Wachstum",
+          "uk gleich c1 lambda1 hoch k x1",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Differenzengleichungen uₖ₊₁ = A·uₖ: Links übersetzt uₖ = (yₖ₊₁, yₖ) die Rekursion yₖ₊₂ = 3yₖ₊₁ + 4yₖ (y₀ = 0, y₁ = 5) in uₖ₊₁ = [[3, 4], [1, 0]]·uₖ mit λ₁ = 4 zu x₁ = (4, 1) und λ₂ = −1 zu x₂ = (−1, 1); rechts zerlegt u₀ = (5, 0) = 1·(4, 1) − 1·(−1, 1) die Lösung in yₖ = 4ᵏ − (−1)ᵏ (Faktor ≈ 4 pro Schritt; Start u₀ = (−1, 1) löscht 4ᵏ zu yₖ = (−1)ᵏ aus).",
+        "panels": [
+          "Panel 1 – Drei Schritte für uₖ₊₁ = A·uₖ (diagonalisierbares A): (1) u₀ = c₁x₁ + … + cₙxₙ, (2) uₖ = c₁λ₁ᵏx₁ + … + cₙλₙᵏxₙ, (3) strikt größtes |λᵢ| (mit cᵢ ≠ 0) bestimmt das Wachstum; Rekursion yₖ₊₂ = a·yₖ₊₁ + b·yₖ wird mit uₖ = (yₖ₊₁, yₖ) zu [[a, b], [1, 0]]!",
+          "Panel 2 – Leos Denkanstoß: Wie wird aus einer Zwei-Vorgänger-Rekursion yₖ₊₂ = 3yₖ₊₁ + 4yₖ ein Einschritt-System uₖ₊₁ = A·uₖ, und wie springt man direkt zu jedem Folgenglied yₖ?",
+          "Panel 3 – Vom Zustandsvektor zur geschlossenen Formel: Links schreibt uₖ = (yₖ₊₁, yₖ) die Rekursion yₖ₊₂ = 3yₖ₊₁ + 4yₖ als uₖ₊₁ = [[3, 4], [1, 0]]·uₖ mit det(A − λI) = λ² − 3λ − 4 = (λ − 4)(λ + 1) = 0, also λ₁ = 4 zu x₁ = (4, 1) und λ₂ = −1 zu x₂ = (−1, 1). Rechts zerlegt Start y₀ = 0, y₁ = 5 den Vektor u₀ = (5, 0) = 1·(4, 1) − 1·(−1, 1) zu uₖ = 4ᵏ(4, 1) − (−1)ᵏ(−1, 1), also yₖ = 4ᵏ − (−1)ᵏ (Probe: 0, 5, 15, 65; Wachstum ≈ Faktor 4, während Start u₀ = (−1, 1) mit c₁ = 0 nur yₖ = (−1)ᵏ liefert)!",
+          "Panel 4 – Schnelltest mit A = [[3, 4], [1, 0]] und neuem Start y₀ = 2, y₁ = 3 (u₀ = (3, 2)): Wie lauten c₁, c₂, die Formel für yₖ und der Wachstumsfaktor für große k?"
+        ]
+      },
+      "en": {
+        "title": "Difference Equations uₖ₊₁ = A·uₖ: How Do Eigenvectors Uncouple a Recursion Into Pure Powers?",
+        "goalTitle": "Solve difference equations uₖ₊₁ = A·uₖ",
+        "summary": "When A is diagonalizable, expand the start in independent eigenvectors u₀ = c₁x₁ + … + cₙxₙ (S·c = u₀): then each eigenmode evolves on its own as uₖ = c₁λ₁ᵏx₁ + … + cₙλₙᵏxₙ! And any 2nd-order recursion yₖ₊₂ = a·yₖ₊₁ + b·yₖ becomes a 2×2 first-order system via uₖ = (yₖ₊₁, yₖ)!",
+        "coreIdea": "A linear difference equation uₖ₊₁ = A·uₖ multiplies by A at every step, giving uₖ = Aᵏ·u₀. When A is diagonalizable, solve it without matrix powers in three crisp steps: (1) expand the initial state in n independent eigenvectors, u₀ = c₁x₁ + … + cₙxₙ (solving S·c = u₀); (2) let each step multiply each eigenvector by its own eigenvalue to get uₖ = c₁·λ₁ᵏ·x₁ + … + cₙ·λₙᵏ·xₙ (= SΛᵏS⁻¹u₀); (3) if one active eigenvalue (with cᵢ ≠ 0) has strictly larger magnitude than every other active eigenvalue, its term dominates for large k and multiplies ‖uₖ‖ by about |λᵢ| per step. Any second-order sequence recursion yₖ₊₂ = a·yₖ₊₁ + b·yₖ turns into uₖ₊₁ = [[a, b], [1, 0]]·uₖ by stacking the state vector uₖ = (yₖ₊₁, yₖ) with the identity row yₖ₊₁ = yₖ₊₁.",
+        "stumblingBlock": "“In yₖ₊₂ = 3yₖ₊₁ + 4yₖ each term depends on two previous numbers at once—how do I turn that into uₖ₊₁ = A·uₖ and jump straight to y₁₀₀ without computing 99 terms in between?!”",
+        "openQuestion": "Using the same transition matrix A = [[3, 4], [1, 0]] for yₖ₊₂ = 3yₖ₊₁ + 4yₖ with eigenvectors x₁ = (4, 1) (λ₁ = 4) and x₂ = (−1, 1) (λ₂ = −1), start instead from y₀ = 2, y₁ = 3 so u₀ = (3, 2) = c₁(4, 1) + c₂(−1, 1): what are the weights c₁ and c₂, what closed formula gives yₖ, and by about what factor does yₖ grow per step for large k?",
+        "openQuestionAnswer": "Since (4, 1) + (−1, 1) = (3, 2), we immediately get c₁ = 1 and c₂ = 1! That gives uₖ = 4ᵏ·(4, 1) + (−1)ᵏ·(−1, 1), whose second entry is yₖ = 4ᵏ + (−1)ᵏ (check: y₀ = 2, y₁ = 3, y₂ = 17 = 3·3 + 4·2). Because c₁ = 1 ≠ 0 and |4| > |−1|, yₖ grows by about the factor 4 per step for large k!",
+        "prerequisites": "Matrix powers Aᵏ = SΛᵏS⁻¹ and an eigenbasis of a diagonalizable matrix (U10-07).",
+        "learningPath": {
+          "before": "Matrix Powers Aᵏ = SΛᵏS⁻¹ (U10-07)",
+          "current": "U10-08 · Three-Step Solution uₖ = ∑ cᵢλᵢᵏxᵢ, 2×2 Companion Matrix & Dominant Mode",
+          "next": "Differential Equations du/dt = A·u and Markov Matrices (Unit U11)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U10: Linear Difference Equations and Recurrences) · Upper Secondary Bridge (geometric and recursive sequences plus discrete transition systems uₖ₊₁ = A·uₖ with state vectors)",
+        "keywords": [
+          "solve difference equation eigenvectors",
+          "second order recursion matrix form",
+          "dominant eigenvalue growth rate",
+          "uk equals c1 lambda1 to the k x1",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on solving difference equations uₖ₊₁ = A·uₖ: left card rewrites yₖ₊₂ = 3yₖ₊₁ + 4yₖ (y₀ = 0, y₁ = 5) via uₖ = (yₖ₊₁, yₖ) as uₖ₊₁ = [[3, 4], [1, 0]]·uₖ with λ₁ = 4 on x₁ = (4, 1) and λ₂ = −1 on x₂ = (−1, 1); right card expands u₀ = (5, 0) = 1·(4, 1) − 1·(−1, 1) to get yₖ = 4ᵏ − (−1)ᵏ (factor ≈ 4 per step, while starting at u₀ = (−1, 1) cancels 4ᵏ to leave yₖ = (−1)ᵏ).",
+        "panels": [
+          "Panel 1 – Three steps for uₖ₊₁ = A·uₖ (diagonalizable A): (1) u₀ = c₁x₁ + … + cₙxₙ, (2) uₖ = c₁λ₁ᵏx₁ + … + cₙλₙᵏxₙ, (3) strictly largest |λᵢ| (with cᵢ ≠ 0) sets growth; recursion yₖ₊₂ = a·yₖ₊₁ + b·yₖ becomes [[a, b], [1, 0]] via uₖ = (yₖ₊₁, yₖ)!",
+          "Panel 2 – Leo’s question: How does a two-step recursion yₖ₊₂ = 3yₖ₊₁ + 4yₖ become a one-step matrix rule uₖ₊₁ = A·uₖ, and how do we jump straight to any yₖ?",
+          "Panel 3 – From stacked state vector to closed formula: Left card stacks uₖ = (yₖ₊₁, yₖ) to turn yₖ₊₂ = 3yₖ₊₁ + 4yₖ into uₖ₊₁ = [[3, 4], [1, 0]]·uₖ with det(A − λI) = λ² − 3λ − 4 = (λ − 4)(λ + 1) = 0, giving λ₁ = 4 on x₁ = (4, 1) and λ₂ = −1 on x₂ = (−1, 1). Right card expands y₀ = 0, y₁ = 5 as u₀ = (5, 0) = 1·(4, 1) − 1·(−1, 1) to get uₖ = 4ᵏ(4, 1) − (−1)ᵏ(−1, 1) and yₖ = 4ᵏ − (−1)ᵏ (check: 0, 5, 15, 65; growth ≈ factor 4 per step, whereas start u₀ = (−1, 1) has c₁ = 0 and gives yₖ = (−1)ᵏ)!",
+          "Panel 4 – Quick check with A = [[3, 4], [1, 0]] and new start y₀ = 2, y₁ = 3 (u₀ = (3, 2)): What are c₁, c₂, the closed formula for yₖ, and the long-run growth factor?"
+        ]
+      }
+    }
+  ]
+}

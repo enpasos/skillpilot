@@ -81,13 +81,13 @@ For each atomic goal, SkillPilot uses the goal’s stable ID to record whether t
 
 Under the current contract, **effective mastery** $M_{\mathrm{eff}} = M \cup I$ combines explicit results $M$ with valid derived credit $I$. Assessments and card decks need their own evidence. The runtime implements revision-bound credit only in part. If an assignment no longer requires a preparation step, that alone gives no basis for inferring global mastery.
 
-### Unit qualification (proposal of 19 November 2026) {unnumbered=true}
+### Unit qualification (proposal for expert review) {unnumbered=true}
 
 *DE: Einheitennachweis (Vorschlag)* — see [Unit completion](repo:docs/concept/skill-graph/learning-units.md#sec-proposal-unit-completion)
 
 The proposal would allow representative work to demonstrate achievement of a named unit at its stated level. Individual results remain a separate question. A limited decision already applies when learners explicitly choose the E.1 assignment in Physics in Hesse. Passing all four parts A to D for the required version ends the compulsory work for that assignment. Separate assignments retain their own requirements.
 
-### Planning release (proposal of 19 November 2026) {unnumbered=true}
+### Planning release (proposal for expert review) {unnumbered=true}
 
 *DE: Planungsfreigabe (Vorschlag)* — see [Planning release](repo:docs/concept/skill-graph/assessment-gated-completion.md#sec-proposal-planning-release)
 

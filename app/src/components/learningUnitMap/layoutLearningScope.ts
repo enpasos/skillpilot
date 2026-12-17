@@ -5,7 +5,7 @@ import type { LayoutDirection, LearningLayoutOptions, LearningScopeLayout } from
 import { NODE_HEIGHT, NODE_WIDTH } from './layoutTypes'
 import { computeLearningScopeLayout } from './learningScopeLayoutCore'
 
-export { NODE_HEIGHT, NODE_WIDTH } from './layoutTypes'
+export { NARROW_NODE_SIZE, NODE_HEIGHT, NODE_WIDTH } from './layoutTypes'
 export type { LayoutDirection, LayoutPoint, LayoutPort, LearningLayoutOptions, LearningScopeLayout } from './layoutTypes'
 
 let worker: Promise<ELK> | undefined
@@ -35,7 +35,8 @@ export function layoutLearningScope(
 ): Promise<LearningScopeLayout> {
   let layouts = cache.get(fixture)
   if (!layouts) { layouts = new Map(); cache.set(fixture, layouts) }
-  const key = JSON.stringify([scopeId, direction, options.nodeWidth ?? NODE_WIDTH, options.nodeHeight ?? NODE_HEIGHT])
+  const key = JSON.stringify([scopeId, direction, options.nodeWidth ?? NODE_WIDTH, options.nodeHeight ?? NODE_HEIGHT,
+    options.wrap !== false, options.singleColumn === true])
   const cached = layouts.get(key)
   if (cached) return cached
   const pending = getWorker().then(elk => computeLearningScopeLayout(elk, fixture, scopeId, direction, options))

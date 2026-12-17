@@ -2,16 +2,35 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { getViewportForBounds, useReactFlow, useStoreApi, type OnMove, type Viewport } from '@xyflow/react'
 import type { LearningMapFixture } from './types'
 import { defaultMapScopePath, mapEntryPath, validMapScopePath } from './mapEntryPath'
-import { NODE_HEIGHT, NODE_WIDTH } from './layoutTypes'
+import { NODE_HEIGHT, NODE_WIDTH, OVERVIEW_BOX_LIMIT, type LayoutDirection } from './layoutTypes'
 
 type Phase = 'idle' | 'leaving' | 'entering'
-type Gesture = { direction: number; at: number }
+
+/** How a board is drawn; every arrangement of a scope keeps a camera of its own. */
+export interface MapArrangement {
+  direction: LayoutDirection
+  /** Tells the arrangements of one scope apart, see `mapViewKey`. */
+  key: string
+  /** The drawn width of a board from top to bottom, once it is laid out. */
+  columnWidth?: number
+  /** The drawn width of a board in several rows: the arrows between the rows run outside its boxes. */
+  wrappedWidth?: number
+}
+export const mapViewKey = (scopeId: string, arrangement: Pick<MapArrangement, 'key'>) => `${scopeId}:${arrangement.key}`
+
+/** Below the top level the button to the level above stands in the corner of the board. */
+export const UP_BUTTON_MARGIN = 60
+const fitMargins = (belowTop: boolean) => ({ top: belowTop ? `${UP_BUTTON_MARGIN}px` as const : '28px' as const,
+  bottom: '28px' as const, left: '2%' as const, right: '2%' as const })
+/** A board drawn smaller than this is not readable. */
+const READABLE_ZOOM = 0.6
 
 /** Camera history belongs to a scope, never to its individual visible nodes. */
 export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boolean,
-  layoutScopeKey?: string | null, direction = 'RIGHT', initialScopeId?: string, active = true,
+  layoutScopeKey: string | null, arrangement: MapArrangement, initialScopeId?: string, active = true,
   focusBoundaryRef?: RefObject<HTMLElement | null>, focusSurfaceRef?: RefObject<HTMLElement | null>,
   overviewScopes?: ReadonlySet<string>, onScopeEnter?: (scopeId: string) => void) {
+  const { direction, columnWidth, wrappedWidth } = arrangement
   const flow = useReactFlow()
   const store = useStoreApi()
   // Until the learner navigates, the map follows the fixture's start board (the root, or the
@@ -26,21 +45,29 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
   const [phase, setPhase] = useState<Phase>('entering')
   const [zoom, setZoom] = useState(1)
   const cameras = useRef(new Map<string, Viewport>())
-  const initialZooms = useRef(new Map<string, number>())
   const busy = useRef(true)
   const epoch = useRef(0)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const armed = useRef(true)
-  const unlockAt = useRef(0)
-  const lastGesture = useRef<Gesture>({ direction: 0, at: 0 })
   const restoreMapFocus = useRef(false)
   const scopeId = path[path.length - 1]
-  const viewKey = `${scopeId}:${direction}`
+  const viewKey = mapViewKey(scopeId, arrangement)
+  const belowTop = path.length > 1
   const overview = overviewScopes?.has(scopeId) === true
-  const layoutReady = active && (layoutScopeKey === undefined || layoutScopeKey === viewKey)
+  const layoutReady = active && layoutScopeKey === viewKey
   const cameraTarget = useMemo(() => layoutReady ? { fixture, viewKey, overview, reducedMotion } : null,
     [layoutReady, fixture, viewKey, overview, reducedMotion])
   const [placedTarget, setPlacedTarget] = useState<typeof cameraTarget>(null)
+
+  /** The camera that shows the whole board with the arrows between its rows. */
+  const wholeBoard = useCallback((minZoom: number) => {
+    const { width, height } = store.getState()
+    const boxes = flow.getNodesBounds(flow.getNodes())
+    const narrow = window.matchMedia('(max-width: 760px)').matches
+    return getViewportForBounds(wrappedWidth ? { ...boxes, x: 0, width: wrappedWidth } : boxes, width, height,
+      minZoom, 1.1, fitMargins(belowTop && !narrow))
+  }, [flow, store, belowTop, wrappedWidth])
+  const fitLevel = useCallback(() => void flow.setViewport(wholeBoard(0.08), { duration: reducedMotion ? 0 : 200 }),
+    [flow, wholeBoard, reducedMotion])
 
   useEffect(() => {
     const version = ++epoch.current
@@ -58,25 +85,32 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
         else {
           const nodes = flow.getNodes()
           const { width, height } = store.getState()
+          const narrow = window.matchMedia('(max-width: 760px)').matches
           const introductionId = fixture.entries[scopeId]?.orientationGoalId
           const introduction = introductionId ? flow.getNode(introductionId) : undefined
-          const overviewWouldCrop = introduction && width > 0 && height > 0
-            && getViewportForBounds(flow.getNodesBounds(nodes), width, height, 0, 1.1, 0.2).zoom < 0.35
-          const anchor = window.matchMedia('(max-width: 760px)').matches || (!overview && nodes.length > 16) || overviewWouldCrop
+          const wholeZoom = () => wholeBoard(0).zoom
+          const overviewWouldCrop = introduction && width > 0 && height > 0 && wholeZoom() < 0.35
+          const anchor = narrow || (!overview && nodes.length > OVERVIEW_BOX_LIMIT && wholeZoom() < READABLE_ZOOM) || overviewWouldCrop
           const first = anchor && (introduction ?? nodes.find(node => fixture.entries[node.id]?.children?.length) ?? nodes[0])
-          if (first) {
+          if (columnWidth && width > 0 && (narrow || columnWidth * READABLE_ZOOM <= width)) {
+            // From top to bottom: the whole board where it stays readable, otherwise its beginning in the full width.
+            const boardHeight = flow.getNodesBounds(nodes).height
+            const whole = (height - 40) / boardHeight
+            const zoom = Math.min(1.1, Math.max(READABLE_ZOOM, (width - 8) / columnWidth), !narrow && whole >= 0.75 ? whole : Infinity)
+            const top = Math.max(belowTop && !narrow ? UP_BUTTON_MARGIN : 16, Math.min((height - boardHeight * zoom) / 3, 60))
+            await flow.setViewport({ x: Math.max(4, (width - columnWidth * zoom) / 2), y: top, zoom }, { duration: 0 })
+          } else if (first) {
             const centerX = first.position.x + (first.width ?? NODE_WIDTH) / 2
             const centerY = first.position.y + (first.height ?? NODE_HEIGHT) / 2
-            if (introduction || (nodes.length > 16 && width > 760)) {
+            if (introduction || (nodes.length > OVERVIEW_BOX_LIMIT && width > 760)) {
               await flow.setViewport(direction === 'RIGHT'
                 ? { x: 36 - first.position.x, y: height / 2 - centerY, zoom: 1 }
                 : { x: width / 2 - centerX, y: 36 - first.position.y, zoom: 1 }, { duration: 0 })
             } else await flow.setCenter(centerX, centerY, { zoom: 1, duration: 0 })
-          } else await flow.fitView({ padding: 0.2, minZoom: 0.35, maxZoom: 1.1, duration: 0 })
+          } else await flow.setViewport(wholeBoard(0.35), { duration: 0 })
         }
         if (version !== epoch.current) return
         cameras.current.set(viewKey, flow.getViewport())
-        if (!initialZooms.current.has(viewKey)) initialZooms.current.set(viewKey, flow.getZoom())
         setZoom(flow.getZoom())
         timer.current = setTimeout(() => {
           if (version !== epoch.current) return
@@ -100,7 +134,7 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
       cancelAnimationFrame(innerFrame)
       clearTimeout(timer.current)
     }
-  }, [cameraTarget, flow, store, direction, scopeId, active, focusSurfaceRef])
+  }, [cameraTarget, flow, store, direction, columnWidth, wholeBoard, belowTop, scopeId, active, focusSurfaceRef])
 
   const navigate = useCallback((nextPath: string[], towardId?: string, explicit = true) => {
     if (busy.current || nextPath[nextPath.length - 1] === scopeId) return
@@ -108,8 +142,6 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
     restoreMapFocus.current = !!focusBoundaryRef?.current?.contains(document.activeElement)
     cameras.current.set(viewKey, flow.getViewport())
     busy.current = true
-    armed.current = false
-    unlockAt.current = performance.now() + 750
     setPhase('leaving')
     if (towardId && !reducedMotion) {
       const node = flow.getNode(towardId)
@@ -142,33 +174,12 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
     if (targetPath && fixture.entries[id]?.children?.length) navigate(targetPath, undefined, false)
   }, [fixture, navigate])
 
-  const recordGesture = useCallback((direction: number) => {
-    const now = performance.now()
-    // A new gesture after a quiet gap is required after every semantic transition.
-    // Momentum from one wheel/pinch gesture can therefore never cascade down levels.
-    if (now - lastGesture.current.at > 220 && now >= unlockAt.current) armed.current = true
-    lastGesture.current = { direction, at: now }
-  }, [])
-
   const onMove: OnMove = useCallback((_event, viewport) => {
     if (!active) return
     setZoom(viewport.zoom)
     if (!busy.current) cameras.current.set(viewKey, viewport)
   }, [active, viewKey])
 
-  const considerSemanticZoom = useCallback((viewport: Viewport, targetId: string | null) => {
-    const gesture = lastGesture.current
-    if (busy.current || !armed.current || performance.now() < unlockAt.current
-      || performance.now() - gesture.at > 240) return
-    const base = initialZooms.current.get(viewKey) ?? 1
-    if (gesture.direction > 0 && viewport.zoom >= Math.max(1.5, base * 1.65) && targetId) {
-      const target = fixture.entries[targetId]
-      if (target?.children?.length) enter(targetId)
-    } else if (gesture.direction < 0 && path.length > 1 && viewport.zoom <= Math.max(0.18, base * 0.52)) {
-      goUp()
-    }
-  }, [enter, fixture, goUp, path.length, viewKey])
-
-  return { path, scopeId, phase, zoom, enter, goUp, goToDepth, goToScope, recordGesture,
-    onMove, considerSemanticZoom, isTransitioning: phase !== 'idle' || !cameraTarget || placedTarget !== cameraTarget }
+  return { belowTop, path, scopeId, phase, zoom, enter, goUp, goToDepth, goToScope, fitLevel, onMove,
+    isTransitioning: phase !== 'idle' || !cameraTarget || placedTarget !== cameraTarget }
 }

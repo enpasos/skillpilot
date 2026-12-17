@@ -512,7 +512,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     const unitRows = units.map(unit => clusters.find(item => fixture.entryPaths![item.id]?.at(-2) === boardOf(unit))!.id)
     assert.deepEqual(rows.slice(0, units.length + 1), [opening, ...unitRows], `${part}: tree rows start at the opening, then the unit clusters`)
     // The laid-out board puts the opening first and every other own goal after the last unit.
-    const { positions } = await computeLearningScopeLayout(elk, fixture, boardOf(part), 'RIGHT')
+    const { positions } = await computeLearningScopeLayout(elk, fixture, boardOf(part), 'RIGHT', { wrap: false })
     const lastUnit = boardOf(units.at(-1)!)
     for (const id of units.map(boardOf)) assert(positions[opening].x < positions[id].x, `${part}: the opening comes before ${id}`)
     for (const id of board.slice(units.length + 1)) assert(positions[lastUnit].x < positions[id].x,
@@ -846,7 +846,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     const rows = buildSortedChildrenMap(course.visibleChildrenByParent, course.goalIndexAll, 'learner', fixture).get('i-part')
     assert.deepEqual(rows, ['i-open', ...orderA < orderB ? ['i-a', 'i-b'] : ['i-b', 'i-a'], 'i-int'], 'the tree rows follow the declared order')
     for (const direction of ['RIGHT', 'DOWN'] as const) {
-      const { positions } = await computeLearningScopeLayout(elk, fixture, part, direction)
+      const { positions } = await computeLearningScopeLayout(elk, fixture, part, direction, { wrap: false })
       const axis = direction === 'RIGHT' ? 'x' : 'y'
       assert(positions[first][axis] < positions[second][axis], `${direction}: the first declared child comes first`)
       assert(positions[second][axis] < positions['i-int'][axis], `${direction}: the parent's other goals follow its children`)

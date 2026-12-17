@@ -121,8 +121,13 @@ function beforeNationalCourse(name: string, source: Buffer): Buffer | undefined 
   let lines: string[]
   switch (name) {
     case 'service/CompositionViewService.java':
-      if (sha(source) !== 'sha256:c2cd4069f7bfe613f0a90fd5bd3ded1ff0a65043cc22096c853c34b45f902a73') return undefined
+      // The 18.06 algebra walkthroughs use no Land view or former school preparations.
+      if (sha(source) !== 'sha256:897e2dc38592ffae0ade95a0e4cbec882835c5e083a017b7ed3fdc4260fd1d15') return undefined
       lines = text.split('\n')
+      lines.splice(244, 5)
+      lines.splice(234, 1)
+      lines.splice(192, 30)
+      if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:c2cd4069f7bfe613f0a90fd5bd3ded1ff0a65043cc22096c853c34b45f902a73') return undefined
       lines.splice(167, 107)
       lines.splice(139, 9)
       lines.splice(70, 1)
@@ -130,10 +135,17 @@ function beforeNationalCourse(name: string, source: Buffer): Buffer | undefined 
       lines.splice(26, 1, 'import java.util.stream.Stream;')
       return Buffer.from(lines.join('\n'))
     case 'service/LearnerLearningPlanService.java':
-      if (sha(source) !== 'sha256:bfbb0d26190c4c34ec86f388136c44989353908279f513b0c1768568171e58aa') return undefined
+      // The 18.06 walkthroughs never save a plan or update its course history.
+      if (sha(source) !== 'sha256:ce95fabfe8e0fca14cbcf50a5cce2d8ef0b67aa025a74f89ddbe8d6c4939d938') return undefined
       lines = text.split('\n')
-      lines.splice(1770, 3, '            return plans.saveAndFlush(plan);')
+      lines.splice(3208, 0,
+        '        return List.copyOf(withCurrentSectionFoci(plan.getLearner(), plan.getLandscapeId(), stored));')
+      lines.splice(3204, 1, '            stored = List.copyOf(blocks);')
+      lines.splice(3195, 4, '        List<LearnerLearningPlanApi.Block> stored;')
+      lines.splice(1774, 3, '            return plans.saveAndFlush(plan);')
+      lines.splice(1767, 4)
       lines.splice(991, 1)
+      lines.splice(867, 1, '        var blocks = new ArrayList<>(readStoredBlocks(plan));')
       return Buffer.from(lines.join('\n'))
     case 'service/srs/SrsDeck.java':
       if (sha(source) !== 'sha256:43911873227dbfe24aed0811f21fb68ca7c64fa3c9fa551f6f49e4c39cdb565c') return undefined
@@ -164,81 +176,88 @@ function beforeNationalCourse(name: string, source: Buffer): Buffer | undefined 
       lines.splice(4, 2)
       return Buffer.from(lines.join('\n'))
     case 'service/LearnerService.java':
-      // Only a stored Gymnasium plan can retain the server's flow state on a settings save.
-      if (sha(source) !== 'sha256:02d87c6fac98ed132690de7f71d1738cf10e2c017667c6874e34d16a494e6003') return undefined
-      lines = text.split('\n')
-      lines.splice(7820, 9)
-      lines.splice(7816, 1,
-        '            finalConfig = SubjectExtensionScope.mergeCockpitSettings(',
-        '                    mutablePersonalCurriculumPayload(learner.getPersonalCurriculum()), submitted);')
-      lines.splice(7813, 1)
-      if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:ce7e6e4b9ae42782944355100cdb6550ae34f26284af37b3ee2cae2ce322d37d') return undefined
-      lines = lines.join('\n').replaceAll('getGoalProjection(learner)',
+      // The recorded learners have no saved plans, milestones or imported selections.
+      if (sha(source) !== 'sha256:b8b643b395c3a88988c21206c72016ee3e88cbb5d86fbc3d0fe22ce4aaf22596') return undefined
+      lines = text.replaceAll('getGoalProjection(learner)',
         'getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum())').split('\n')
-      // Restore the line breaks without changing any coordinates until all calls have been handled.
-      for (const position of [11553, 6499, 4961, 4918]) lines[position] =
+      // Restore repeated calls in place so every remaining offset still refers to the pinned source.
+      for (const position of [13561, 4774]) lines[position] =
+        '            visibleGoals = getFilteredGoals(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());'
+      for (const position of [11575, 6512, 4961, 4918]) lines[position] =
         '        GoalProjection projection = getGoalProjection(\n                curriculumId,\n                learner.getPersonalCurriculum());'
-      for (const position of [11332, 9662, 9518]) lines[position] =
+      for (const position of [11354, 9684, 9540]) lines[position] =
         '        GoalProjection projection = getGoalProjection(curriculumId, learner.getPersonalCurriculum());'
-      for (const position of [7433, 5602]) lines[position] =
+      for (const position of [7446, 5602]) lines[position] =
         '            GoalProjection projection = getGoalProjection(\n                    learner.getSelectedCurriculum(),\n                    learner.getPersonalCurriculum());'
-      for (const position of [6042, 6016, 5440, 5035, 5012]) lines[position] =
+      for (const position of [6023, 5440, 5035, 5012]) lines[position] =
         '        GoalProjection projection = getGoalProjection(\n                learner.getSelectedCurriculum(), learner.getPersonalCurriculum());'
-      lines.splice(17977, 1)
-      lines.splice(17927, 5)
-      lines.splice(17908, 1)
-      lines.splice(17906, 1, '        restoreImportedPlannedGoals(existing, data.plannedGoals());')
-      lines.splice(15694, 6)
-      lines.splice(15670, 4)
-      lines.splice(15556, 13)
-      lines.splice(15261, 1, '                courseExcludedTaskIds, courseExcludedTargets);')
-      lines.splice(15223, 5)
-      lines.splice(15202, 3,
+      lines.splice(18049, 1)
+      lines.splice(18037, 1)
+      lines.splice(17998, 5)
+      lines.splice(17979, 1)
+      lines.splice(17977, 1, '        restoreImportedPlannedGoals(existing, data.plannedGoals());')
+      lines.splice(17872, 1, '    private List<LearnerLearningPlanApi.Block> readPortableLearningPlanBlocks(')
+      lines.splice(17867, 2, '                        readPortableLearningPlanBlocks(plan)))')
+      lines.splice(17651, 2,
+        '                        plan.landscapeId(), plan.planLabel(), LearnerLearningPlanService.withUnitFoci(plan.blocks(), focusOf)))')
+      lines.splice(15757, 12)
+      lines.splice(15733, 4)
+      lines.splice(15619, 13)
+      lines.splice(15324, 1, '                courseExcludedTaskIds, courseExcludedTargets);')
+      lines.splice(15286, 5)
+      lines.splice(15265, 3,
         '                String course = ignoreCourseFilters || WITHOUT_COURSE_RULE_OF_TASKS.get() ? null',
         '                        : courseOfTaskRule(l, effectiveFilterIds);')
-      lines.splice(15129, 1)
-      lines.splice(15097, 5)
-      lines.splice(14964, 101)
-      lines.splice(14930, 1)
-      lines.splice(14917, 1)
-      lines.splice(14902, 2, '     * suspension for REQUIRES_NEW; it stores no learner/mastery/session state.')
-      lines.splice(14895, 2)
-      lines.splice(13539, 1,
-        '            visibleGoals = getFilteredGoals(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());')
-      lines.splice(11770, 1,
+      lines.splice(15192, 1)
+      lines.splice(15160, 5)
+      lines.splice(14986, 142)
+      lines.splice(14952, 1)
+      lines.splice(14939, 1)
+      lines.splice(14924, 2, '     * suspension for REQUIRES_NEW; it stores no learner/mastery/session state.')
+      lines.splice(14917, 2)
+      lines.splice(11792, 1,
         '            goalProjection = getGoalProjection(curriculumId, learner.getPersonalCurriculum());')
-      lines.splice(11739, 1, '                : getGoalProjection(curriculumId, learner.getPersonalCurriculum());')
-      lines.splice(11732, 1,
+      lines.splice(11761, 1,
+        '                : getGoalProjection(curriculumId, learner.getPersonalCurriculum());')
+      lines.splice(11754, 1,
         '            GoalProjection focusProjection = getGoalProjection(',
         '                    curriculumId,',
         '                    learner.getPersonalCurriculum());')
-      lines.splice(8828, 3,
+      lines.splice(8850, 3,
         '        GoalProjection projection = getGoalProjection(',
         '                learner.getSelectedCurriculum(),',
         '                projectedConfigJson);')
-      lines.splice(7656, 1,
+      lines.splice(7833, 9)
+      lines.splice(7829, 1,
+        '            finalConfig = SubjectExtensionScope.mergeCockpitSettings(',
+        '                    mutablePersonalCurriculumPayload(learner.getPersonalCurriculum()), submitted);')
+      lines.splice(7826, 1)
+      lines.splice(7669, 1,
         '        GoalProjection projection = getGoalProjection(landscapeId, learner.getPersonalCurriculum());')
-      lines.splice(7476, 1,
+      lines.splice(7489, 1,
         '            GoalProjection projection = getGoalProjection(',
         '                    curriculumId,',
         '                    learner.getPersonalCurriculum());')
-      lines.splice(7347, 1,
+      lines.splice(7360, 1,
         '            projection = getGoalProjection(curriculumId, learner.getPersonalCurriculum());')
-      lines.splice(5991, 5)
-      lines.splice(5981, 1,
+      lines.splice(6056, 3,
+        '            atoms.addAll(validateLearningPlanFocus(root, "selected-scope", landscapeId, projection));')
+      lines.splice(6049, 5,
+        '        GoalProjection projection = getGoalProjection(',
+        '                learner.getSelectedCurriculum(), learner.getPersonalCurriculum());')
+      lines.splice(5998, 5)
+      lines.splice(5988, 1,
         '                    || block.focusGoalIds().isEmpty() || block.focusGoalIds().stream().anyMatch(Objects::isNull)) {')
-      lines.splice(5975, 5)
-      lines.splice(5965, 2,
+      lines.splice(5982, 5)
+      lines.splice(5972, 2,
         '     * blocks with exactly these foci. This is what a stored or restored plan, or the stored state')
-      lines.splice(5934, 7)
-      lines.splice(5923, 7)
-      lines.splice(5919, 2,
+      lines.splice(5935, 13)
+      lines.splice(5924, 7)
+      lines.splice(5919, 3,
         '        GoalProjection projection = getGoalProjection(',
         '                curriculumId,',
         '                learner.getPersonalCurriculum());',
         '')
-      lines.splice(4774, 1,
-        '            visibleGoals = getFilteredGoals(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());')
       lines.splice(4141, 1, '        return getGoalProjection(curriculumId, learner.getPersonalCurriculum());')
       lines.splice(3665, 1,
         '        GoalProjection projection = getGoalProjection(',

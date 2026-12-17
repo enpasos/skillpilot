@@ -45,7 +45,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
       'FAQ',
       'Kursorganisation öffnen',
       'Physik-Lernkarte ansehen · 1 Min.',
-      'SkillGraph erkunden',
+      'Lernkarte erkunden',
       'Lernzielbuch',
       'Ideen-Comics',
       'Curriculum-Champion werden',
@@ -77,7 +77,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
       'FAQ',
       'Open course organization',
       'Watch the physics map tour · 1 min',
-      'Explore SkillGraph',
+      'Explore the learning map',
       'Learning goal book',
       'Idea comics',
       'Become a Curriculum Champion',
@@ -110,7 +110,6 @@ const callbackActions: Array<{
 }> = [
   { actionTestId: 'public-landing-action-learning', role: 'learner' },
   { actionTestId: 'public-landing-action-course-planning', role: 'trainer' },
-  { actionTestId: 'public-landing-action-explorer', role: 'explorer' },
 ]
 
 const landingPillActionTestIds = [
@@ -152,6 +151,7 @@ const routeActions = (language: Language) => ([
   ['public-landing-action-quickstart', `/quickstart/${language}`],
   ['public-landing-action-faq', '/faq'],
   ['public-landing-action-map-video', `/learning-map/${language}`],
+  ['public-landing-action-explorer', '/explorer?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1'],
   ['skillpilot-overview-format-audio', `/whitepaper/${language}?play=audio#audio`],
   ['skillpilot-overview-format-video', `/presentation/${language}`],
   ['skillpilot-overview-format-whitepaper', `/whitepaper/${language}#whitepaper`],

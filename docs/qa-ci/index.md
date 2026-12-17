@@ -9,7 +9,7 @@ Use this page by role: start with the bilingual handbooks and durable contracts 
 ## Start Here (Quality & CI Compendia)
 
 - [Quality Handbook (PDF)](skillpilot-curriculum-quality-handbook.en.pdf)
-  Unified single-source compendium covering `M0`–`M7` maturity & human trials, QA scopes & `CQR-*` rules, `GVR-*`/`APV-*`/`CPV-*` validators, semantic atomicity review, and the Curriculum Champion program.
+  Unified single-source compendium covering `M0`–`M7` maturity, the milestones M8 and M9 & human trials, QA scopes & `CQR-*` rules, `GVR-*`/`APV-*`/`CPV-*` validators, semantic atomicity review, and the Curriculum Champion program.
 - [CI, Release Contracts & Review Lanes (PDF)](skillpilot-qa-lanes-and-release-contracts.en.pdf)
   Companion Volume IVb covering two-tier CI, the Quality Dashboard and Mapping Workbench, `full-standalone-v1` package readiness, release-model conformance, dual JSON/OWL release contracts, `HR-001`–`HR-006`, and review runbooks.
 - [Graph Definition: All Rules and Milestones](graph-definition-rule-milestone-matrix.en.md)
@@ -17,7 +17,7 @@ Use this page by role: start with the bilingual handbooks and durable contracts 
 - [Curriculum Quality: Maturity Levels, QA Scopes, and CQR Rules](curriculum-quality-maturity-and-routes.en.md)
   Detailed meaning of `M0` to `M7`, QA scopes, routes, terminal autonomy, and `CQR-*` rules.
 - [M8 pilot inventory (German)](m8-pilot-inventory.md)
-  Lists the units and assessments offered in Linear Algebra and the Hessian upper-secondary physics Grundkurs, with the evidence required for M8.
+  Lists the units and assessments offered in Linear Algebra and the Hessian upper-secondary physics Grundkurs, with their didactic acceptance under the M8 criteria of 12 December 2026. Since 17 December this acceptance belongs to M9.
 - [CI Overview](ci.md)
   Local and GitHub Actions validation entry points.
 - [Automated OpenAI Dialog Regression (DE)](openai-dialog-regression.md)
@@ -87,7 +87,7 @@ Nutze diese Übersicht nach Rolle: Starte mit den zweisprachigen Handbüchern un
 ## Einstieg (Qualitäts- & CI-Kompendien)
 
 - [Qualitätshandbuch (PDF)](skillpilot-curriculum-quality-handbook.de.pdf)
-  Einheitliches Single-Source-Kompendium zu `M0`–`M7`-Reifegraden & menschlicher Erprobung, QA-Scopes & `CQR-*`-Regeln, `GVR-*`/`APV-*`/`CPV-*`-Validatoren, semantischem Atomaritäts-Review und dem Curriculum-Champion-Programm.
+  Einheitliches Single-Source-Kompendium zu `M0`–`M7`-Reifegraden, den Meilensteinen M8 und M9 & menschlicher Erprobung, QA-Scopes & `CQR-*`-Regeln, `GVR-*`/`APV-*`/`CPV-*`-Validatoren, semantischem Atomaritäts-Review und dem Curriculum-Champion-Programm.
 - [CI, Release-Verträge & Review-Lanes (PDF)](skillpilot-qa-lanes-and-release-contracts.de.pdf)
   Begleitband IVb zu zweistufiger CI, Qualitäts-Dashboard und Mapping-Workbench, `full-standalone-v1`-Paketreife, Release-Modell-Konformität, dualen JSON/OWL-Release-Verträgen, `HR-001`–`HR-006` und Review-Runbooks.
 - [Graph-Definition: alle Regeln und ihre Meilensteine](graph-definition-rule-milestone-matrix.md)
@@ -95,7 +95,7 @@ Nutze diese Übersicht nach Rolle: Starte mit den zweisprachigen Handbüchern un
 - [Curriculum-Qualität: Reifegrade, QA-Scopes und CQR-Regeln](curriculum-quality-maturity-and-routes.md)
   Bedeutung von `M0` bis `M7`, QA-Scopes, Routen, Abschlussautonomie und `CQR-*`-Regeln im Detail.
 - [Pilotinventar für M8](m8-pilot-inventory.md)
-  Erfasst die angebotenen Einheiten und Prüfungen in Linearer Algebra und im hessischen Physik-Grundkurs der Oberstufe sowie die für M8 erforderlichen Nachweise.
+  Erfasst die angebotenen Einheiten und Prüfungen in Linearer Algebra und im hessischen Physik-Grundkurs der Oberstufe sowie ihre didaktische Abnahme nach den M8-Kriterien vom 12. Dezember 2026. Seit dem 17. Dezember gehört diese Abnahme zu M9.
 - [CI-Überblick](ci.de.md)
   Lokale Validierungskommandos und GitHub-Actions-Einstiegspunkte.
 - [Automatische OpenAI-Dialogregression](openai-dialog-regression.md)

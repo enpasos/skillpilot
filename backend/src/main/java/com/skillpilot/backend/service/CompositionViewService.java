@@ -190,6 +190,36 @@ public class CompositionViewService {
         return packageState == null && viewId != null && PREVIOUS_NATIONAL_COURSES.contains(viewId);
     }
 
+    /** Preparations that belonged to this exact offering before its prerequisite graph changed. */
+    private static final class FormerPreparations {
+        private static final Map<String, Set<String>> BY_VIEW = readFormerPreparations();
+    }
+
+    private static Map<String, Set<String>> readFormerPreparations() {
+        String resource = "/curriculum-compatibility/former-preparations-20261217.json";
+        try (var stream = CompositionViewService.class.getResourceAsStream(resource)) {
+            if (stream == null) throw new IllegalStateException("Missing " + resource);
+            return new ObjectMapper().readValue(stream, new TypeReference<>() {});
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot read " + resource, e);
+        }
+    }
+
+    boolean hasPreparationHistory(String viewId) {
+        return packageState == null && viewId != null && FormerPreparations.BY_VIEW.containsKey(viewId);
+    }
+
+    boolean wasPreparation(String viewId, String goalId) {
+        return hasPreparationHistory(viewId) && FormerPreparations.BY_VIEW.get(viewId).contains(goalId);
+    }
+
+    private Set<String> formerPreparations(String viewId, String landscapeId) {
+        if (!hasPreparationHistory(viewId)) return Set.of();
+        var current = findViewById(viewId);
+        return current != null && viewId.equals(current.get("viewId")) && landscapeId.equals(current.get("landscapeId"))
+                && asMap(current.get("scope")).containsKey("jurisdiction") ? FormerPreparations.BY_VIEW.get(viewId) : Set.of();
+    }
+
     private Object formerCourseRoots(String viewId, String landscapeId) {
         if (!hasNationalCourseHistory(viewId)) return null;
         var current = findViewById(viewId);
@@ -202,6 +232,7 @@ public class CompositionViewService {
     List<String> formerCourseGoals(Set<String> viewIds, String landscapeId) {
         var ids = new LinkedHashSet<String>();
         for (String viewId : viewIds) {
+            ids.addAll(formerPreparations(viewId, landscapeId));
             for (var node : asNodeList(formerCourseRoots(viewId, landscapeId))) collectReferencedGoalIds(node, ids);
         }
         return List.copyOf(ids);
@@ -211,6 +242,11 @@ public class CompositionViewService {
     List<String> formerSectionGoals(String section, String landscapeId) {
         var reference = parseStructureReference(section);
         if (reference == null) return null;
+        var preparations = formerPreparations(reference.viewId(), landscapeId);
+        if (!preparations.isEmpty()) {
+            var resolved = resolveStructureReference(section);
+            return resolved == null ? null : resolved.referencedGoalIds().stream().filter(preparations::contains).toList();
+        }
         var node = findStructureNode(formerCourseRoots(reference.viewId(), landscapeId), reference.nodeId());
         if (node == null) return null;
         var ids = new LinkedHashSet<String>();

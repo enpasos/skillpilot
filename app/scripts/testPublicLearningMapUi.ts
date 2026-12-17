@@ -1,0 +1,154 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { chromium } from 'playwright'
+import { createServer } from 'vite'
+
+// „Lernkarte erkunden“: the Cockpit without signing in, on the real application and the real course. The browser
+// remembers a learner, and nothing about this learner may be read or written.
+const courseId = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
+const course = JSON.parse(await readFile(new URL(
+  '../../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', import.meta.url), 'utf8')) as {
+  landscapeId: string; goals: { id: string; title: string; type?: string; contains?: string[]; tags?: string[]; learningUnit?: unknown }[] }
+assert.equal(course.landscapeId, courseId)
+const byId = new Map(course.goals.map(goal => [goal.id, goal]))
+const isUnit = (id: string) => Boolean(byId.get(id)?.learningUnit)
+const units = (id: string) => (byId.get(id)?.contains ?? []).filter(isUnit)
+const top = course.goals.find(goal => goal.learningUnit && !course.goals.some(other => other.learningUnit && other.contains?.includes(goal.id)))!
+const part = units(top.id).find(id => units(id).length > 3)!
+const unit = units(part)[0]
+/** The map names a declared unit by its landscape and goal, and a goal by its own ID. */
+const entryId = (id: string) => isUnit(id) ? `__unit__:learning-unit:${courseId}:${id}` : id
+const ordinary = byId.get(unit)!.contains!.filter(id => !byId.get(id)?.contains?.length)[1]
+
+const cacheDir = await mkdtemp(join(tmpdir(), 'skillpilot-public-map-'))
+const server = await createServer({
+  root: fileURLToPath(new URL('../', import.meta.url)), configFile: false, cacheDir, logLevel: 'error',
+  define: { 'import.meta.env.VITE_API_BASE': JSON.stringify('') },
+  plugins: [react(), tailwindcss(), {
+    name: 'public-map-test-no-service-worker',
+    resolveId(source) { if (source === 'virtual:pwa-register') return '\0public-map-test-pwa' },
+    load(source) { if (source === '\0public-map-test-pwa') return 'export const registerSW = () => () => {}' },
+  }],
+  optimizeDeps: { entries: ['index.html'], include: ['react/jsx-dev-runtime'] },
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false },
+})
+await server.listen()
+const address = server.httpServer?.address()
+assert.ok(address && typeof address !== 'string')
+const origin = `http://127.0.0.1:${address.port}`
+const browser = await chromium.launch({ headless: true })
+try {
+  for (const width of [1440, 390]) {
+    const phone = width < 760
+    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: phone, reducedMotion: 'reduce',
+      serviceWorkers: 'block', acceptDownloads: true })
+    await context.addInitScript(() => {
+      localStorage.setItem('skillpilot_lang', 'de')
+      localStorage.setItem('skillpilot_role', 'learner')
+      localStorage.setItem('skillpilot_id', 'SP-REMEMBERED-LEARNER')
+    })
+    const page = await context.newPage()
+    const requests: string[] = [], errors: string[] = []
+    page.on('pageerror', error => errors.push(error.message))
+    await context.route('**/*', route => {
+      const request = route.request(), url = new URL(request.url())
+      if (url.origin !== origin) return /^(blob|data):/.test(request.url()) ? route.continue() : route.abort()
+      if (!url.pathname.startsWith('/api/')) return route.continue()
+      requests.push(`${request.method()} ${url.pathname}`)
+      if (url.pathname === `/api/ui/landscapes/${courseId}/closure`) return route.fulfill({ json: [course] })
+      return route.fulfill({ status: 404, json: {} })
+    })
+
+    await page.goto(`${origin}/`)
+    await page.getByTestId('public-landing-action-explorer').click()
+    const dialog = page.getByTestId('learner-learning-map-dialog')
+    const board = (id: string) => dialog.locator(`.lum-canvas[data-scope-id="${entryId(id)}"][aria-busy="false"]`)
+    const box = (id: string) => dialog.locator(`.lum-node[data-entry-id="${entryId(id)}"]`)
+    const openCourse = async () => {
+      await box(top.id).locator('.lum-node-open').click()
+      await board(top.id).waitFor()
+    }
+    await box(top.id).waitFor()
+    assert.equal(new URL(page.url()).searchParams.get('map'), '1')
+    assert.equal(await dialog.locator('.lum-node').count(), 1, 'the map starts above the course')
+    assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'nothing is above the start')
+    await openCourse()
+    await page.getByRole('button', { name: 'Zurück zu: Lernziele', exact: true }).click()
+    await openCourse()
+    assert.match(await box(part).locator('.lum-node-meta').innerText(), new RegExp(`${units(part).length} Einheiten`), 'a box says what it holds')
+
+    await box(part).locator('.lum-node-open').click()
+    await board(part).waitFor()
+    const lefts = new Set(await dialog.locator('.react-flow__node').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().x))))
+    if (phone) assert.equal(lefts.size, 1, 'a phone reads the map in one column')
+    else {
+      assert.ok(lefts.size > 1)
+      const wrap = page.getByTestId('learning-map-wrap')
+      assert.equal(await wrap.getAttribute('aria-pressed'), 'true', 'a long board is wrapped')
+      const readable = Number.parseInt(await dialog.getByLabel('Zoomwert').innerText())
+      await wrap.click()
+      await board(part).waitFor()
+      assert.ok(Number.parseInt(await dialog.getByLabel('Zoomwert').innerText()) < readable, 'in one row the same board is smaller')
+      await wrap.click()
+      await board(part).waitFor()
+    }
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('learning-map-save').click()])
+    assert.match(download.suggestedFilename(), /^SkillPilot Lernkarte - .*\.pdf$/u)
+
+    await box(unit).locator('.lum-node-open').click()
+    await board(unit).waitFor()
+    await box(ordinary).locator('.lum-node-main').click()
+    await dialog.locator(`.lum-node[data-entry-id="${ordinary}"].is-focused`).waitFor()
+    assert.equal(await dialog.evaluate((element: HTMLDialogElement) => element.open), true, 'the first click only selects')
+    await box(ordinary).locator('.lum-node-main').click()
+    await dialog.waitFor({ state: 'hidden' })
+    await page.waitForFunction(() => !location.search.includes('map=1'))
+    assert.equal(new URL(page.url()).pathname, `/explorer/${ordinary}`)
+    const start = page.getByTestId('learner-coach-start-link')
+    assert.equal(await start.getAttribute('href'), `/learner/${ordinary}?l=${courseId}`, 'learning starts with the chosen goal')
+    assert.equal(await page.getByRole('button', { name: 'Einstellungen öffnen' }).count(), 0)
+    assert.equal(await page.locator('.learner-tree-navigation button[aria-pressed], [data-testid="completion-tree-progress"]').count(), 0,
+      'the tree shows neither a focus to set nor progress')
+
+    await page.getByTestId('learner-learning-map-open').click()
+    await board(unit).waitFor()
+    await page.getByTestId('learning-map-up').click()
+    await board(part).waitFor()
+    await page.getByTestId('learner-learning-map-close').click()
+    await page.getByTestId('guest-other-curricula').click()
+    await page.locator('form').first().waitFor()
+    assert.equal(new URL(page.url()).search, '?choose=explorer', 'every other curriculum stays within reach')
+
+    if (!phone) {
+      await page.goto(`${origin}/explorer?l=${courseId}&map=1`)
+      await openCourse()
+      await box(part).locator('.lum-node-open').click()
+      await board(part).waitFor()
+      await box(unit).locator('.lum-node-open').click()
+      await board(unit).waitFor()
+      // The second click comes before the Cockpit has rendered the address of the first one.
+      await box(ordinary).locator('.lum-node-main').evaluate((element: HTMLElement) => {
+        element.click()
+        requestAnimationFrame(() => element.click())
+      })
+      await dialog.waitFor({ state: 'hidden' })
+      await page.waitForFunction(() => !location.search.includes('map=1'))
+      assert.equal(new URL(page.url()).pathname, `/explorer/${ordinary}`, 'a quick double click opens the goal, not the course')
+    }
+
+    assert.deepEqual(requests.filter(request => !request.startsWith('GET ')), [], 'nothing is written')
+    assert.deepEqual(requests.filter(request => /learners|updates/u.test(request)), [], 'nothing about the remembered learner is read')
+    assert.deepEqual(errors, [])
+    await context.close()
+  }
+  console.log('Public learning map passed: entry without signing in, levels, wrapping, one column on a phone, PDF, goal, way out; no learner is read or written.')
+} finally {
+  await browser.close()
+  await server.close()
+  await rm(cacheDir, { recursive: true, force: true })
+}

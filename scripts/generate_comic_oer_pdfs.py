@@ -251,6 +251,8 @@ _WINANSI_TRANSLATION = str.maketrans(
         "₇": "7",
         "₈": "8",
         "₉": "9",
+        "₊": "+",
+        "₋": "-",
         "⁰": "0",
         "¹": "1",
         "⁴": "4",
@@ -264,6 +266,8 @@ _WINANSI_TRANSLATION = str.maketrans(
         "≥": ">=",
         "∞": "inf",
         "ℝ": "R",
+        "ℂ": "C",
+        "ℤ": "Z",
         "∈": "in",
         "∉": "not in",
         "⊆": "<=",
@@ -285,17 +289,50 @@ _WINANSI_TRANSLATION = str.maketrans(
         "⇔": "<=>",
         "⊕": "+",
         "∑": "sum",
+        "∏": "prod",
     }
 )
 
 def _normalize_winansi_text(text: str) -> str:
     text = (
         text.replace("⁻¹", "^-1")
+        .replace("ⁿ⁻¹", "^(n-1)")
+        .replace("ⁿ⁻²", "^(n-2)")
+        .replace("ⁱ⁺ʲ", "^(i+j)")
+        .replace("²⁺³", "^(2+3)")
+        .replace("²⁺²", "^(2+2)")
+        .replace("³⁺¹", "^(3+1)")
+        .replace("ₙ₋₁", "_(n-1)")
+        .replace("ₙ₋₂", "_(n-2)")
+        .replace("ₖ₊₁", "_(k+1)")
+        .replace("ₖ₊₂", "_(k+2)")
         .replace("⁻", "^-")
+        .replace("⁺", "+")
+        .replace("ⁱ", "^i")
+        .replace("ʲ", "^j")
+        .replace("ᵏ", "^k")
         .replace("ᵀ", "^T")
         .replace("ᵢⱼ", "_ij")
+        .replace("ⱼᵢ", "_ji")
+        .replace("\u0108", "C_hat")
+        .replace("C\u0302", "C_hat")
+        .replace("D\u0302", "D_hat")
         .replace("x\u0302", "x_hat")
         .replace("\u0302", "_hat")
+        .replace("t\u0304", "t_bar")
+        .replace("b\u0304", "b_bar")
+        .replace("\u0304", "_bar")
+        .replace("θ", "theta")
+        .replace("α", "alpha")
+        .replace("β", "beta")
+        .replace("γ", "gamma")
+        .replace("ω", "omega")
+        .replace("λ", "lambda")
+        .replace("Λ", "Lambda")
+        .replace("π", "pi")
+        .replace("σ", "sigma")
+        .replace("Σ", "Sigma")
+        .replace("⋯", "...")
         .replace("√", "sqrt")
         .replace("ℓ", "l")
         .replace("≈", "~")

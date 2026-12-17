@@ -112,7 +112,7 @@ Jeder Cluster besitzt mindestens ein atomares Blatt: In einem endlichen azyklisc
 
 In $(g,p)\in R$ steht $g$ für das Ziel und $p$ für seine Voraussetzung. Der Pfeil zeigt von $g$ auf das, was vorher erworben oder erledigt sein muss. So kann ein Inhaltsziel auch den motivierenden Einstieg voraussetzen. Mehrere Pfeile von $g$ bedeuten, dass alle genannten Voraussetzungen gelten. Alternativen brauchen eine eigene Auswahlregel. $R$ ist azyklisch. Abbildung~@ref{fig:requires} zeigt ein Ziel mit vier Voraussetzungen.
 
-Nach der verbindlichen Entscheidung vom 8. November 2026 gilt im kanonischen Zielzustand
+Im kanonischen Zielzustand gilt
 
 :::equation {#eq:atomic-target}
 R\subseteq A\times A.
@@ -201,11 +201,11 @@ Die DAG-Bedingung für $R$ folgt bereits aus derjenigen für $\Reff$, weil $R\su
 
 #### Zur transitiven Minimalität.
 
-In der atomaren Kette $\nd{Q}\to\nd{B}\to\nd{A}$ muss eine zusätzliche direkte Kante $\nd{Q}\to\nd{A}$ entfallen. Über $\nd{B}$ bleibt $\nd{A}$ weiterhin erreichbar und als Voraussetzung wirksam, auch wenn $\nd{B}$ schon gemeistert ist. Der Beschluss vom 4. November 2026 verlangt diese transitive Minimalität, der vom 8. November die atomare Normalform.
+In der atomaren Kette $\nd{Q}\to\nd{B}\to\nd{A}$ muss eine zusätzliche direkte Kante $\nd{Q}\to\nd{A}$ entfallen. Über $\nd{B}$ bleibt $\nd{A}$ weiterhin erreichbar und als Voraussetzung wirksam, auch wenn $\nd{B}$ schon gemeistert ist.
 
 #### G17 als Voraussetzung für die Fachmeilensteine.
 
-Nach dem Beschluss vom 12. November 2026 prüft `G17` vor jedem Fach-Meilenstein `M1`--`M7` den vollständigen aktuellen kanonischen Bestand des Fachs. Dazu gehören die benötigten fachfremden Voraussetzungen und alle Vorfahren, von denen Anforderungen geerbt werden.
+`G17` prüft vor jedem Fach-Meilenstein `M1`--`M7` den vollständigen aktuellen kanonischen Bestand des Fachs. Dazu gehören die benötigten fachfremden Voraussetzungen und alle Vorfahren, von denen Anforderungen geerbt werden.
 
 Erforderlich sind gültige Identitäten und Referenzen, Azyklizität, atomare Endpunkte aller `requires`, konsistente explizite Typen und vollständige transitive Minimalität. Ein Verstoß oder eine unvollständige Prüfung begrenzt das Fach und seine Teilbereiche auf `M0`. Bei unvollständigem Katalog bricht der Statuslauf ab ([GD-C17](@rule{GD-C17})).
 
@@ -229,13 +229,13 @@ Der bisher unter `G17` verwendete *Entfernungstest* ist ebenfalls eine Diagnose 
 
 #### Was die heutigen Prüfungen belegen.
 
-Seit dem 11. November 2026 führt der [Statusgenerator](repo:app/scripts/generateCurriculumQualityStatus.ts) für `CQR-001` den [Entfernungsauditor](repo:app/scripts/auditTransitiveMinimality.ts) an jeder deklarierten kanonischen Gymnasialwurzel aus. Er meldet fehlerhafte Referenzen, Zyklen im effektiven Graphen, nichtatomare Endpunkte, redundante Anforderungen und widersprüchliche explizite Typen. Bei atomarer Normalform entspricht sein Entfernungskriterium genau @eqref{eq:atomicmin}.
+Der [Statusgenerator](repo:app/scripts/generateCurriculumQualityStatus.ts) führt für `CQR-001` den [Entfernungsauditor](repo:app/scripts/auditTransitiveMinimality.ts) an jeder deklarierten kanonischen Gymnasialwurzel aus. Er meldet fehlerhafte Referenzen, Zyklen im effektiven Graphen, nichtatomare Endpunkte, redundante Anforderungen und widersprüchliche explizite Typen. Bei atomarer Normalform entspricht sein Entfernungskriterium genau @eqref{eq:atomicmin}.
 
-Das [Kataloginventar](repo:app/scripts/currentCurriculumCatalog.ts) gleicht Curriculum-Manifest und Fachdeklarationen mit dem kanonischen Verzeichnis ab. `check:transitive-minimality` prüft alle 21 Wurzeln unabhängig vom vorgeschriebenen Mindestmeilenstein. `check:curriculum-maturity-floors` prüft zusätzlich die fest gebundenen Verpflichtungen einzelner Fächer und Teilbereiche gegen die mit `--base-ref` gewählte Git-Basis. Das am 12. November eingefrorene Reduktionsregister regelt ausschließlich die Wiederverwendung früherer Reviews je Ziel. Bei geändertem Ziel gelten die strikten Prüfungen der aktuellen Revieweingaben (Anhang~@ref{sec:rule-milestones}).
+Das [Kataloginventar](repo:app/scripts/currentCurriculumCatalog.ts) gleicht Curriculum-Manifest und Fachdeklarationen mit dem kanonischen Verzeichnis ab. `check:transitive-minimality` prüft alle 21 Wurzeln unabhängig vom vorgeschriebenen Mindestmeilenstein. `check:curriculum-maturity-floors` prüft zusätzlich die fest gebundenen Verpflichtungen einzelner Fächer und Teilbereiche gegen die mit `--base-ref` gewählte Git-Basis. Das eingefrorene Reduktionsregister regelt ausschließlich die Wiederverwendung früherer Reviews je Ziel. Bei geändertem Ziel gelten die strikten Prüfungen der aktuellen Revieweingaben (Anhang~@ref{sec:rule-milestones}).
 
-Die erste Durchsetzung auf `main` ist für [PR #131](https://github.com/enpasos/skillpilot/pull/131) am 13. November 2026 belegt. Nach Folgeänderungen an Reviewnachweis und Mathematikprüfung bestand `2129b207f4` alle 14 Jobs von [CI #2315](https://github.com/enpasos/skillpilot/actions/runs/43398052180). Der [Liefernachweis](repo:docs/dev/cqr-gvr-hard-gate-plan-2026-11-12.md) ordnet die PR- und Main-Läufe ihren Ständen zu. Er belegt die technischen Prüfungen in ihren jeweiligen Bereichen. Vier Sichtbarkeitsbereiche von `CQR-104` und die Ausweitung von `GVR-012` waren noch offen. Menschliche Erprobung und weitergehende Laufzeitverträge benötigen eigene Nachweise.
+Der [Liefernachweis](repo:docs/dev/cqr-gvr-hard-gate-plan-2026-11-12.md) ordnet die PR- und Main-Läufe ihren Ständen zu. Er belegt die technischen Prüfungen in ihren jeweiligen Bereichen. Vier Sichtbarkeitsbereiche von `CQR-104` und die Ausweitung von `GVR-012` sind noch offen. Menschliche Erprobung und weitergehende Laufzeitverträge benötigen eigene Nachweise.
 
-Die Ownerentscheidung vom 13. November 2026 legt für die Einstufung aller `GD-*`-Regeln den kanonischen Gymnasialkatalog mit 21 Wurzeln fest. Pflichten ab M5, M6 oder M7 werden gegen ihre jeweilige Schwelle geprüft; aktuell sind zehn Fächer auf M6/M7 gebunden, davon fünf auf M7. Nichtkanonische Landschaften sind außerhalb dieses Arbeitsprogramms. Eine harte Einstufung verlangt weiterhin die vollständige Durchsetzung aller Teilpflichten der Zeile: offene Laufzeitverträge, semantische Routenlücken und allgemeine Prüfungsdeckung werden durch die Bereichsentscheidung nicht geschlossen.
+Alle `GD-*`-Regeln werden gegen den kanonischen Gymnasialkatalog mit 21 Wurzeln eingestuft. Pflichten ab M5, M6 oder M7 werden gegen ihre jeweilige Schwelle geprüft; zehn Fächer sind auf M6/M7 gebunden, davon fünf auf M7 (Messstand November 2026). Nichtkanonische Landschaften sind außerhalb dieses Arbeitsprogramms. Eine harte Einstufung verlangt die vollständige Durchsetzung aller Teilpflichten der Zeile. Die Festlegung des Bereichs schließt weder offene Laufzeitverträge noch semantische Routenlücken noch Lücken der allgemeinen Prüfungsdeckung.
 
 Zwei Regelfamilien prüfen heute Teile des Zielzustands: das *Curriculum-Quality-Review* (CQR) und die *graph-validation rollout rules* (GVR). Neben `CQR-001` heißt die Prüfung direkt atomarer Fachrouten `CQR-102`; die harte semantische Routenprüfung der Mathematikprofile Sek I/Sek II sowie von Biologie und Physik Sek II heißt `GVR-012`. Beide verlangen bereits in ihrem jeweiligen Scope, also ihrem benannten Prüfumfang, direkt atomare Routen; geerbte Clusterpfade liefern dort keinen Ersatz. Die Codelegende steht in Anhang~@ref{sec:rule-code-legend}.
 
@@ -290,7 +290,7 @@ Eine prozentuale Abdeckung braucht darüber hinaus einen erklärten Nenner. Solc
 
 ## Lernzustand, Erfüllung und Fortschritt {#sec:state}
 
-**Geltender bestätigter Vertrag (4./11. November 2026).** Die folgenden Formeln mit $\Meff$ beschreiben das verbindliche Anerkennungsmodell. Seine vollständige Umsetzung, insbesondere die revisionsgebundene globale Ableitung, ist gesondert nachzuweisen. Der Vorschlag vom 19. November wird erst in Abschnitt~@ref{sec:proposal-unit-assessment} behandelt.
+**Geltender Vertrag.** Die folgenden Formeln mit $\Meff$ beschreiben das verbindliche Anerkennungsmodell. Seine vollständige Umsetzung, insbesondere die revisionsgebundene globale Ableitung, ist gesondert nachzuweisen. Der noch nicht übernommene Vorschlag für die Fachrunde folgt erst in Abschnitt~@ref{sec:proposal-unit-assessment}.
 
 Die bisherigen Abschnitte beschreiben den Graphen ohne lernende Person. Dieser Abschnitt fügt ihren Lernzustand hinzu: was gespeichert wird, was daraus als effektiv beherrscht gilt, welche Ziele als Nächstes verfügbar sind und wie Fortschritt gezählt wird.
 
@@ -400,7 +400,7 @@ Die effektiven Voraussetzungen werden *vor* der Filterung berechnet. Sonst könn
 
 #### Vollständige Voraussetzungsketten in Projektionen. {#par:projection-closure}
 
-Für den längerfristigen Umfang des Personal Curriculum (Level 2, Abschnitt~@ref{sec:personal-scope}) wählen die geprüften Fächersichten kanonische Ziele aus (Abschnitt~@ref{sec:composition-views}). Innerhalb einer Fächersicht kann ein Ziel die Rolle `target` oder die unterstützende Rolle `prerequisiteOnly` tragen (Abschnitt~@ref{sec:projection-roles}). Die Entscheidung vom 9. November 2026 verlangt, dass der zugrunde liegende Graph für eine Auswahl $T\subseteq A$ mindestens die folgende Menge erhält:
+Für den längerfristigen Umfang des Personal Curriculum (Level 2, Abschnitt~@ref{sec:personal-scope}) wählen die geprüften Fächersichten kanonische Ziele aus (Abschnitt~@ref{sec:composition-views}). Innerhalb einer Fächersicht kann ein Ziel die Rolle `target` oder die unterstützende Rolle `prerequisiteOnly` tragen (Abschnitt~@ref{sec:projection-roles}). Für eine Auswahl $T\subseteq A$ muss der zugrunde liegende Graph mindestens die folgende Menge erhalten:
 
 $$
 \Closure(T)=T\cup\{p\in A\mid\exists t\in T:(t,p)\in\Rat^+\}
@@ -410,7 +410,7 @@ Zu $\Closure(T)$ (früher $U(T)$) gehören die ausgewählten Atome und ihr gesam
 
 Im Pfad $a\to b\to c$ muss der Graph bei einer Auswahl von $a$ und $c$ das Zwischenziel $b$ mitführen. So bleibt die Voraussetzungskette intakt, auch wenn eine Ansicht $b$ ausblendet. Fehlt $b$ im zugrunde liegenden Graphen, ist die Projektion zu korrigieren. Die Kompositionssicht verfasst dafür keine Ersatzkante.
 
-Für den persönlichen Umfang bestimmen zuerst die geprüften Landes- und Kursfilter die atomaren Ausgangsziele $S$ aller gewählten Fächer. Nach der Entscheidung vom 10. November 2026 wird dann $L=\Closure(S)$ auf dem ungekürzten kanonischen Graphen berechnet. Jedes notwendige Atom bleibt im Lernumfang, auch aus anderen Kursen und Fächern. Weitere Geschwister derselben Einheit kommen nur bei eigenem Bedarf hinzu. Welche Arbeit noch ansteht und welche Einheit nachgewiesen ist, wird innerhalb dieses festen Umfangs bestimmt.
+Für den persönlichen Umfang bestimmen zuerst die geprüften Landes- und Kursfilter die atomaren Ausgangsziele $S$ aller gewählten Fächer. Hat eine Person genau einen Kurs gewählt, fällt jede Aufgabe weg, die unmittelbar ein Ziel nur des anderen Kurses verlangt. Dann wird $L=\Closure(S)$ auf dem kanonischen Graphen ohne diese Aufgaben berechnet. Jedes notwendige Atom bleibt im Lernumfang, auch aus anderen Kursen und Fächern. Weitere Geschwister derselben Einheit kommen nur bei eigenem Bedarf hinzu. Welche Arbeit noch ansteht und welche Einheit nachgewiesen ist, wird innerhalb dieses festen Umfangs bestimmt.
 
 Die persönliche Konfiguration und die Curriculum- und Projektionsrevision bestimmen $L$. Ein bereits gemeistertes Ziel bleibt als erfüllt im Nenner und braucht keine Wiederholung. Die Hülle umfasst auch seine Voraussetzungen. Eine angenommene Eingangskenntnis ist noch kein Lernergebnis.
 

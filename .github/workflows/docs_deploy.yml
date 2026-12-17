@@ -25,11 +25,17 @@ jobs:
       - name: Install LuaLaTeX and SVG packages for compendium PDFs
         timeout-minutes: 15
         run: |
+          packages=(texlive-luatex texlive-latex-recommended texlive-latex-extra
+            texlive-fonts-recommended texlive-lang-german texlive-lang-english
+            texlive-science lmodern librsvg2-bin)
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends \
-            texlive-luatex texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended texlive-lang-german texlive-lang-english \
-            texlive-science lmodern librsvg2-bin
+          # These 441 MB normally arrive in under two minutes. A server that answers the
+          # probe can still turn slow later, so after five minutes it goes to the end of
+          # its list and the next one sends the rest.
+          if ! sudo timeout 300 apt-get install --yes --no-install-recommends --download-only "${packages[@]}"; then
+            sudo sed -i 's/priority:1$/priority:9/' /etc/apt/skillpilot-ubuntu-mirrors/*.txt
+          fi
+          sudo apt-get install --yes --no-install-recommends "${packages[@]}"
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'

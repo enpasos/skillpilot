@@ -1,4 +1,4 @@
-# Entwurfskriterien und Beispiele für Lerneinheiten
+# Bausteine entwerfen: Kriterien und Beispiele
 
 > Generated artifact. Do not edit manually.
 >
@@ -8,17 +8,17 @@
 
 **Sprache / Language:** **Deutsch (DE)** · [English (EN)](learning-unit-design-and-examples.md) | **PDF:** [Deutsches PDF](skillpilot-skill-graph-architecture.de.pdf) · [English PDF](skillpilot-skill-graph-architecture.en.pdf)
 
-**Kompendium:** [§1 Allgemeines Zielsystem](general-goal-system-and-migration.de.md) · [§2 Knotentypen](node-types.de.md) · [§3 Sichtenprojektion](view-projection-and-goal-placement.de.md) · [§4 Quellen- & Ressourcenlinks](source-and-resource-links.de.md) · [§5 Contentanbindung](content-integration.md) · [§6 Quellenbegründungen](human-readable-source-rationales.de.md) · [§7 Zielvisualisierungen](atomic-goal-visualizations.de.md) · [§8 Lernzielbuch](learning-goal-book-and-evidence-review-pipeline.de.md) · [§9 Gymnasium-Rollout](canonical-gymnasium-rollout.de.md) · [§10 MEM/FWU-Plan](mem-fwu-roundtrip-plan.de.md) · [§11 Duale Paket-Releases](dual-curriculum-package-releases.md) · **§12 Einheitsentwurf & Beispiele** · [§13 Wissenskontext](knowledge-context.de.md)
+**Kompendium:** [§1 Allgemeines Zielsystem](general-goal-system-and-migration.de.md) · [§2 Knotentypen](node-types.de.md) · [§3 Sichtenprojektion](view-projection-and-goal-placement.de.md) · [§4 Quellen- & Ressourcenlinks](source-and-resource-links.de.md) · [§5 Contentanbindung](content-integration.md) · [§6 Quellenbegründungen](human-readable-source-rationales.de.md) · [§7 Zielvisualisierungen](atomic-goal-visualizations.de.md) · [§8 Lernzielbuch](learning-goal-book-and-evidence-review-pipeline.de.md) · [§9 Gymnasium-Rollout](canonical-gymnasium-rollout.de.md) · [§10 MEM/FWU-Plan](mem-fwu-roundtrip-plan.de.md) · [§11 Duale Paket-Releases](dual-curriculum-package-releases.md) · **§12 Bausteine entwerfen** · [§13 Wissenskontext](knowledge-context.de.md)
 
 ---
 <a id="sec-sga-unit-design"></a>
-## 12. Entwurfskriterien und Beispiele für Lerneinheiten
+## 12. Bausteine entwerfen: Kriterien und Beispiele
 
 Ein Ball fliegt senkrecht nach oben und kehrt nach vier Sekunden auf die Abwurfhöhe zurück. Seine mittlere Geschwindigkeit in vertikaler Richtung war null. Wie passt das zu der weiten Strecke, die er zurückgelegt hat? Und in welchem Augenblick war seine Geschwindigkeit tatsächlich null?
 
-Solche Fragen geben dem **kanonischen Lernfluss** seine Richtung. Lernende entdecken eine Idee, verstehen, was sie erklärt, und setzen sie später selbstständig in einer neuen Situation ein. Beim Entwurf einer [Lerneinheit](learning-units.de.md) klären wir deshalb zuerst, welche Frage die Einheit eröffnet, welche Idee sie erschließt und woran man das neue Können erkennt. Danach ordnen wir die vorhandenen Ziele und Aufgaben zu.
+Solche Fragen geben dem **kanonischen Lernfluss** seine Richtung. Lernende entdecken eine Idee, verstehen, was sie erklärt, und setzen sie später selbstständig in einer neuen Situation ein. Beim Entwurf eines [Bausteins](learning-units.de.md#sec-building-blocks) klären wir deshalb zuerst, welche Frage er beantwortet, welche Idee er erschließt und woran man das neue Können erkennt. Danach ordnen wir die vorhandenen Ziele und Aufgaben zu.
 
-Die Beispiele erläutern den Entwurf. Für Abschluss und Anerkennung gelten die Verträge der jeweiligen Einheit. Der [Vorschlag vom 19. November 2026](unit-assessment-discussion-2026-11-19.de.md) zu repräsentativen Einheitenprüfungen bleibt eine eigene, offene Frage.
+Dieses Kapitel zeigt das Vorgehen an Beispielen. Was ein Baustein, ein Ordner und ein Kurs ist, steht im Kapitel [Vom Lernziel zum Kurs](learning-units.de.md). Wo hier von einer Einheit die Rede ist, gilt die Aussage für jede dieser Größen.
 
 <a id="1-establish-a-secure-foundation"></a>
 <a id="sec-sga-ud-foundation"></a>
@@ -35,7 +35,7 @@ Die Physik fragt, wie sich die Bewegung des Balls beschreiben und vorhersagen l�
 | Anwenden | Am höchsten Punkt die waagerechte Tangente erklären und begründen, warum die Beschleunigung auch bei $v=0$ nach unten zeigt. |
 | Modellieren und prüfen | Für einen Wurf von einer Plattform Anfangswerte und Achsenrichtung wählen, die Flugzeit vorhersagen und die Vorhersage mit Messwerten vergleichen. |
 
-Die Schritte können sich über mehrere Schuljahre verteilen. Beim Wiederaufgreifen einer Idee zeigt der Auftakt, was das vertraute Modell schon erklärt und wo es an seine Grenze kommt. Eine mittlere Geschwindigkeit beschreibt ein Intervall. Um den Zeitpunkt der Umkehr zu finden, brauchen wir eine Aussage über einzelne Augenblicke. Den umgekehrten Weg von der Geschwindigkeit zur Ortsänderung zeigt Abschnitt [12.4](#sec-sga-ud-phys-math) zunächst ohne Integralrechnung.
+Die Schritte können sich über mehrere Schuljahre verteilen. Beim Wiederaufgreifen einer Idee zeigt der Einstieg, was das vertraute Modell schon erklärt und wo es an seine Grenze kommt. Eine mittlere Geschwindigkeit beschreibt ein Intervall. Um den Zeitpunkt der Umkehr zu finden, brauchen wir eine Aussage über einzelne Augenblicke. Den umgekehrten Weg von der Geschwindigkeit zur Ortsänderung zeigt Abschnitt [12.4](#sec-sga-ud-phys-math) zunächst ohne Integralrechnung.
 
 **Die Mathematik führt die Frage weiter.** Beim Wurf mit positiver Achse nach oben gilt am höchsten Punkt $v=0$ und $a<0$. Reicht schon die waagerechte Tangente für einen Hoch- oder Tiefpunkt? An einer inneren Stelle mit $f'(x_0)=0$ sichert $f''(x_0)<0$ einen Hochpunkt und $f''(x_0)>0$ einen Tiefpunkt. Bei $f''(x_0)=0$ bleibt die Frage offen. Für $f(x)=x^3$ und $g(x)=x^4$ verschwinden bei null beide Ableitungen. Nur bei $g$ wechselt die erste Ableitung dort das Vorzeichen von Minus zu Plus. Der Vergleich erklärt, warum nur $g$ dort einen Tiefpunkt hat.
 
@@ -43,7 +43,7 @@ Die Schritte können sich über mehrere Schuljahre verteilen. Beim Wiederaufgrei
 
 <a id="2-recognising-a-meaningful-boundary"></a>
 <a id="sec-sga-ud-boundary"></a>
-### 12.2. Eine sinnvolle Einheitsgrenze erkennen
+### 12.2. Einen Baustein sinnvoll abgrenzen
 
 Das Lernversprechen bestimmt, was zusammengehört. Für den grafischen Einstieg in die Ableitung könnte es lauten „Ich kann an einem unbekannten Graphen erklären, wie aus mittleren Änderungsraten die Steigung an einem Punkt hervorgeht.“ Eine Aufgabe, die dazu zwingend eine symbolische Grenzwertrechnung verlangt, prüft mehr. Entweder gehört diese Rechnung ausdrücklich zum Anspruch oder die Aufgabe für den gemeinsamen Kern muss sich grafisch lösen lassen.
 
@@ -51,9 +51,11 @@ Das Lernversprechen bestimmt, was zusammengehört. Für den grafischen Einstieg 
 
 **Vom Fach zum Kurs.** Gleiches Können behält fachübergreifend dieselbe Zielidentität. Das Kriterium für Extremstellen mit der zweiten Ableitung kann in einem Kurs ein reguläres Ziel mit eigener Prüfung sein und in einem anderen nur die nötige Vorbereitung auf die begründete Wahl eines Verfahrens. Die Vorbereitung bringt ihre Prüfung nicht automatisch mit. Deshalb vergleichen wir den Lernweg auch mit einem Kurs, in dem das Ziel eine andere Rolle hat (Abschnitt [3.3](view-projection-and-goal-placement.de.md#sec-sga-vp-units)). Im Gespräch hilft ein Satz zum konkreten Bedarf. „Mit der Steigung kannst du gleich herausfinden, wie schnell der Ball in diesem Augenblick ist.“
 
-**Vom Thema zum Modul.** Ein Fachstrang wie Mechanik kann an mehreren Stellen des Kurses wiederkehren. Ein Vergleich von Federpendel und elektrischem Schwingkreis braucht beide Modelle. Ob schon die Erklärung des Schwingkreises das Pendel voraussetzt, entscheidet der konkrete Erklärungsschritt. Ein Modul fasst nur Einheiten zusammen, die sich im vorgesehenen Lernfluss zusammenhängend bearbeiten lassen. Seine Größe und die Zahl der Module ergeben sich für jedes Fach einzeln. Eine abschließende Synthese kann für sich stehen.
+**Vom Baustein zum Baustein.** Ein Vergleich von Federpendel und elektrischem Schwingkreis braucht beide Modelle. Setzt schon die Erklärung des Schwingkreises das Pendel voraus? Das entscheidet eine Probe: Wir lösen die Abschlussaufgabe zum Schwingkreis und lassen alles weg, was nur der Baustein zum Pendel lehrt. Gelingt die Lösung, gibt es keinen Pfeil. Dass beide Aufgaben eine Begründung oder ein Diagramm verlangen, zählt dabei nicht. Solche allgemeinen Fähigkeiten wachsen in jedem Baustein mit.
 
-Wie lässt sich die Grenze prüfen? Wir lösen eine Aufgabe aus der ersten Einheit mit dem bis dahin verfügbaren Wissen. Müssen wir dabei auf die nächste Einheit vorgreifen, prüfen wir die Gliederung und den fachlichen Bedarf am Lernversprechen. Jede Änderung einer Voraussetzung braucht eine eigene fachliche Begründung.
+**Vom Thema zum Ordner.** Ein Thema wie Mechanik kehrt an mehreren Stellen des Kurses wieder. Es ist ein Merkmal der Bausteine und noch kein Ordner. Einen Ordner bilden Bausteine, die zusammen eine größere Frage beantworten und mit einem verbindenden Baustein enden. Trägt eine Gruppe nur ein gemeinsames Schlagwort, stehen ihre Bausteine direkt eine Ebene höher.
+
+Wie lässt sich die Grenze prüfen? Wir lösen die Abschlussaufgabe der ersten Einheit mit dem bis dahin verfügbaren Wissen. Müssen wir dabei auf die nächste Einheit vorgreifen, prüfen wir die Gliederung und den fachlichen Bedarf am Lernversprechen. Jede Änderung einer Voraussetzung braucht eine eigene fachliche Begründung.
 
 <a id="the-knowledge-context-of-a-unit"></a>
 <a id="sec-sga-ud-frame"></a>
@@ -73,7 +75,7 @@ Beim Direktversuch sehen Lernende das Lernversprechen und die erforderlichen Lei
 
 Zeigt sich eine Lücke, greift der Coach die offene Frage wieder auf und nimmt die Hilfe schrittweise zurück. Ein erneuter Versuch mit derselben Aufgabe bleibt möglich. Nach Einsicht in die Lösung zeigt ein hinreichend neuer Fall besser, ob die Person das Modell selbst wählen kann. Die geltenden Regeln für [Prüfungsversuche](context-and-views.de.md#sec-exams) bleiben dabei bestehen.
 
-Vom Auftakt bis zum Abschluss soll die Person im Coach-Chat lernen, unterbrechen und wieder einsteigen können. In der Erprobung lassen wir sie nach einer Pause an der offenen Frage weiterarbeiten und an einem veränderten Fall erklären, was sie nun selbst entscheiden kann. Die formale Prüfung des Graphen allein gibt darüber keine Auskunft.
+Vom Einstieg bis zum Abschluss soll die Person im Coach-Chat lernen, unterbrechen und wieder einsteigen können. In der Erprobung lassen wir sie nach einer Pause an der offenen Frage weiterarbeiten und an einem veränderten Fall erklären, was sie nun selbst entscheiden kann. Die formale Prüfung des Graphen allein gibt darüber keine Auskunft.
 
 <a id="4-main-example-motion-with-constant-acceleration-upper-secondary-physics"></a>
 <a id="sec-sga-ud-physics"></a>
@@ -145,7 +147,7 @@ Die hessische E.1-Lernkarte für G8 und G9 verbindet Messung und eindimensionale
 
 Ein möglicher Verlauf führt von Darstellungen für Ort, Geschwindigkeit und Beschleunigung über gleichförmige und gleichmäßig beschleunigte Bewegungen zu unabhängigen Komponenten und deren Überlagerung. Für einen idealisierten Wurf ohne Luftwiderstand werden horizontale und vertikale Bewegung in einem festen Bezugssystem getrennt beschrieben und zur **gleichen Zeit** wieder zusammengeführt. Die Unabhängigkeit folgt aus diesem Modell; sie gilt nicht für beliebige überlagerte Bewegungen.
 
-Die Lernkarte beginnt mit „Gleichförmige Bewegung“. In „Freier Fall schwerer Kugeln“ liegen die Teile A und D, in „Kugel und Feder, Luft und Vakuum“ der Teil C und in „Zwei Bewegungen zugleich“ der Teil B. Alle vier Abschnitte haben einen eigenen Auftakt. Im ausdrücklich gewählten E.1-Auftrag zählen alle vier Prüfungserfolge der passenden Fassung. Wer A, B und C löst, muss in D noch Bewegungsdiagramme zeichnen und die Ortsänderung von der zurückgelegten Strecke nach einer Umkehr unterscheiden. [Teile, Schwellen und Planungswirkung (§13)](assessment-gated-completion.de.md#sec-unit-assessment-example)
+Die Lernkarte beginnt mit „Gleichförmige Bewegung“. In „Freier Fall schwerer Kugeln“ liegen die Teile A und D, in „Kugel und Feder, Luft und Vakuum“ der Teil C und in „Zwei Bewegungen zugleich“ der Teil B. Alle vier Abschnitte haben einen eigenen Einstieg. Im ausdrücklich gewählten E.1-Auftrag zählen alle vier Prüfungserfolge der passenden Fassung. Wer A, B und C löst, muss in D noch Bewegungsdiagramme zeichnen und die Ortsänderung von der zurückgelegten Strecke nach einer Umkehr unterscheiden. [Teile, Schwellen und Planungswirkung (§13)](assessment-gated-completion.de.md#sec-unit-assessment-example)
 
 <a id="recognition-inside-a-larger-unit"></a>
 <a id="sec-sga-ud-phys-recognition"></a>
@@ -157,7 +159,7 @@ Von den zwölf Inhaltszielen des E.1-Vertrags kann nur die beschleunigte Bewegun
 <a id="sec-sga-ud-phys-textbooks"></a>
 #### 12.4. Was Schulbuchstrukturen zeigen
 
-Schulbücher werden daraufhin untersucht, wie sie Zusammenhang, Vorwissen, innere Reihenfolge und Abschlüsse begründen. Daraus entstehen eigene Entwürfe; Aufgaben, Texte oder Kapitelstrukturen werden nicht als Vorlage übernommen. Die folgenden ersten Beobachtungen wurden am 6. November 2026 festgehalten und für dieses Kapitel nicht erneut nachgeprüft:
+Schulbücher werden daraufhin untersucht, wie sie Zusammenhang, Vorwissen, innere Reihenfolge und Abschlüsse begründen. Daraus entstehen eigene Entwürfe; Aufgaben, Texte oder Kapitelstrukturen werden nicht als Vorlage übernommen. Die folgenden ersten Beobachtungen haben den Stand November 2026:
 
 - Die veröffentlichte Zuordnung von **Impulse Physik Oberstufe** zu Hessen (Klett, 2022, PDF-Seiten 2–3) führt innerhalb des ersten Buchkapitels von der geradlinigen Bewegung über den freien Fall und zweidimensionale Bewegungen zu Wurf- und Kreisbewegungen. Kräfte folgen im zweiten Kapitel. Das zeigt eine größere thematische Klammer mit inneren Lernschritten. [Verlagsdokument](https://asset.klett.de/assets/1fe831bc/Stoffverteilungsplan_Impulse_Physik_Oberstufe_HE.pdf)
 - **OpenStax Physics**, Kapitel 5, begründet seine Reihenfolge ausdrücklich: Vektoroperationen bereiten mehrere zweidimensionale Anwendungen vor. Den Zusammenhang stiftet hier also eine gemeinsame Methode. Das Kapitel umfasst auch weitere Anwendungen; seine Grenze deckt sich nicht einfach mit unserer vorgeschlagenen Kinematikgrenze. [Kapiteleinleitung](https://openstax.org/books/physics/pages/5-introduction)
@@ -191,7 +193,7 @@ Für den Abgleich mit dem Graphen lauten die stabilen IDs in dieser Reihenfolge 
 
 Das Lernversprechen lautet: „Ich verstehe den Aufbau der natürlichen Zahlen, kann zwischen Darstellungen wechseln und Größenordnungen begründet abschätzen." Die fünf Ziele sind damit thematisch verbunden. Die vorhandenen fachlichen Pfade sind jedoch sparsam: Darstellung führt zum Ordnen; das Stellenwertsystem führt zum Runden und zur Unbegrenztheit. Darstellung und Stellenwertsystem verlangen zusätzlich den vorhandenen gemeinsamen Orientierungseinstieg, der kein fachlicher Leistungsnachweis ist. Weitere vererbte Fachvoraussetzungen erhalten die fünf Ziele dadurch nicht.
 
-Im Kompatibilitätsvertrag 1.2 bilden diese fünf Ziele zusammen mit zwei zugehörigen Prüfungen bereits eine erste Blatteinheit. Beim Ausbau der kanonischen Facheinheiten (Entscheidung vom 13. Dezember 2026) ist dennoch fachlich gegenzuprüfen, ob die Trennung zwischen „Zahlverständnis" und dem Rechnen mit natürlichen Zahlen als Kindeinheiten unter einer gemeinsamen Obereinheit trägt und sich mit Kern und optionalen Erweiterungen in allen 16 Bundesländern sauber auf deren Zeitstrahl projizieren lässt. Selbstständige Anwendungen, der tatsächliche spätere Bedarf und die Begründbarkeit der Grenze sind gegeneinander abzuwägen; die Anzahl fünf entscheidet diese Frage ebenso wenig wie das Vorliegen zweier Teilzweige.
+Im Kompatibilitätsvertrag 1.2 bilden diese fünf Ziele zusammen mit zwei zugehörigen Prüfungen bereits eine erste Blatteinheit. Beim Schnitt in Bausteine ist dennoch fachlich gegenzuprüfen, ob die fünf Ziele eine Idee tragen oder zwei, ob „Zahlverständnis" und das Rechnen mit natürlichen Zahlen einen gemeinsamen Ordner mit eigener Frage ergeben und ob jeder Baustein in allen 16 Bundesländern an einem Stück in den Zeitplan passt. Selbstständige Anwendungen, der tatsächliche spätere Bedarf und die Begründbarkeit der Grenze sind gegeneinander abzuwägen; die Anzahl fünf entscheidet diese Frage ebenso wenig wie das Vorliegen zweier Teilzweige.
 
 Eine Einkaufssituation verlangt Größen zu schätzen. Ein Kind kann darin erfolgreich sein, ohne die Unbeschränktheit der natürlichen Zahlen mit dem Nachfolgerprinzip begründen zu können. Soll eine neue Abschlussfassung auch diese Begründung tragen, braucht sie eine passende Aufgabe mit einem wirksamen Bestehenskriterium. Ist die Begründung für das engere Gesamturteil entbehrlich, bleibt das Ziel für eine spätere Planung offen. Die beiden vorhandenen Prüfungen behalten ihren vereinbarten Umfang.
 
@@ -201,7 +203,7 @@ Die bestehende Kante vom Ziel „Multiplikation und ganzzahlige Division als Umk
 <a id="sec-sga-ud-validity"></a>
 ### 12.6. Wie Einheitsfolge, Lernstand und Empfehlung zusammenwirken
 
-Die [Ordnungsregeln E1–E4](learning-unit-progression.de.md) gelten im Zielmodell für die fachliche Gliederung und für jeden Landesplan gesondert. Ein prüfungsfreier Abschnitt ordnet den Lernweg. Welche Leistung eine bestandene Prüfung belegt, ergibt sich aus Aufgabe, Bewertung und geprüfter Deckung. Die Projektionsprüfung klärt nach der Entscheidung vom 13. Dezember 2026, ob jede kanonische Einheit über Kern, optionale Erweiterungen und prüfungsfreie Vorbereitungen in jedem Land eine vollständige, zeitlich zulässige Kurseinbettung ergibt.
+Die [Ordnungsregeln E1–E4](learning-unit-progression.de.md) gelten im Zielmodell für die fachliche Gliederung und für jeden Landesplan gesondert. Welche Leistung eine bestandene Prüfung belegt, ergibt sich aus Aufgabe, Bewertung und geprüfter Deckung. Für jedes Land wird geprüft, ob seine Auswahl an Bausteinen vollständig ist und seine Reihenfolge aufgeht. Vorbereitungen ohne eigene Prüfung zählen dabei mit.
 
 - **E1.** Einheiten sind geschachtelt oder haben keine Ziele gemeinsam. Jedes Ziel hat im vollständigen Plan genau einen Lernplatz.
 - **E2.** Die tatsächlichen Voraussetzungen aller Ziele einschließlich der Prüfungen müssen mit der vorgesehenen Reihenfolge zusammenpassen. Verlangt die Prüfung der ersten Einheit ein Ziel aus der zweiten und folgt die zweite auf die erste, lässt sich die erste nicht am Stück bearbeiten. Eine fachübergreifende Synthese kann einen späteren Platz brauchen.
@@ -214,15 +216,15 @@ Eine mögliche Reihenfolge lässt die persönliche Wahl unter erreichbaren Ziele
 
 **Was eine frühere Leistung belegt.** Wer Anfangswert und Wachstumsfaktor einer Exponentialfunktion richtig deutet, hat damit noch keine Verdopplungszeit bestimmt. Bevor ähnlich benannte Ziele zusammengelegt werden, vergleichen wir die geforderten Leistungen und die damaligen Bewertungsregeln. Frühere Ergebnisse behalten ihre ursprüngliche Bedeutung. Zusätzliche Anforderungen bleiben gesondert nachzuweisen.
 
-**Was zur Diskussion steht.** Der [Vorschlag vom 19. November](assessment-gated-completion.de.md#sec-proposal-planning-release) würde ein Gesamturteil über die Einheit von der Freigabe einzelner Ziele für die weitere Planung trennen. Neben Einzelbelegen würden nur fachlich geprüfte Freigaben eigener Inhaltsziele aus einer vollständig bestandenen Einheitenfassung zählen. Eine Kindeinheit könnte ihre Ziele schon freigeben, während die Elternroute noch offen ist.
+**Was zur Diskussion steht.** Ein [Vorschlag für die Fachrunde](assessment-gated-completion.de.md#sec-proposal-planning-release) würde ein Gesamturteil über die Einheit von der Freigabe einzelner Ziele für die weitere Planung trennen. Neben Einzelbelegen würden nur fachlich geprüfte Freigaben eigener Inhaltsziele aus einer vollständig bestandenen Einheitenfassung zählen. Eine Kindeinheit könnte ihre Ziele schon freigeben, während die Elternroute noch offen ist.
 
 <a id="7-short-design-sheet"></a>
 <a id="sec-sga-ud-sheet"></a>
 ### 12.7. Kurzes Entwurfsblatt
 
-1. **Lernversprechen.** Welche Frage weckt Interesse? Welche Idee hilft weiter? Was kann die Person danach selbstständig tun?
+1. **Lernversprechen.** Welche eine Idee vermittelt der Baustein, und welche Frage weckt Interesse? Was kann die Person danach selbstständig tun?
 2. **Vorwissen.** Welcher konkrete Schritt braucht welche Voraussetzung? Was wird hier erstmals erarbeitet? Ist die [Reihenfolge](learning-unit-progression.de.md#sec-declared-unit-order) fachlich begründet und ein rein didaktisches `after` in der Qualitätskarte erklärt?
 3. **Kurs.** Lassen sich Kern und zugehörige Prüfung ohne Erweiterung bewältigen? Dient ein Ziel nur der Vorbereitung, wofür wird es als Nächstes gebraucht?
 4. **Lernweg.** Wie knüpft der Coach an Bekanntes an? Wo lässt die Hilfe nach? Was sehen Lernende vor einem Direktversuch über Anforderungen und bereits erbrachte Leistungen?
-5. **Nachweis.** Welche Antwort muss bestehen? Welche zentrale Fehlvorstellung muss trotz richtiger Nebenrechnungen auffallen? Welche Ziele decken Aufgabe und Bewertung tatsächlich ab?
+5. **Nachweis.** Welcher Teil der Abschlussaufgabe kehrt die Frage um, und in welchem deuten die Lernenden einen fertigen Ansatz? Welche Antwort muss bestehen? Welche zentrale Fehlvorstellung muss trotz richtiger Nebenrechnungen auffallen? Welche Ziele decken Aufgabe und Bewertung tatsächlich ab?
 6. **Weiterlernen.** Wie kann die Person nach einem Fehler oder einer Pause fortfahren? An welchem neuen Fall prüfen wir mit Lernenden, ob sie die Idee übertragen können?

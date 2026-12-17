@@ -8,6 +8,7 @@ import static org.mockito.Mockito.when;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
+import com.skillpilot.backend.api.SignedLearnerDataDTO;
 import com.skillpilot.backend.curriculumpackage.PackageCompositionViewState;
 import com.skillpilot.backend.domain.Mastery;
 import com.skillpilot.backend.landscape.GoalMappingService;
@@ -105,6 +106,7 @@ class LearningPlanNationalCourseIntegrationTest {
                     .contains(move.done(), move.next());
             oldPlans.upsert(id, move.landscape(), new LearnerLearningPlanApi.UpsertRequest(
                     0L, "Plan", List.of(block)), day);
+            beforeMigration(id, move.landscape());
             assertThat(creditPrerequisites(id, move.next())).contains(move.done());
             return oldPlans.getPlan(id, move.landscape(), day);
         });
@@ -211,6 +213,7 @@ class LearningPlanNationalCourseIntegrationTest {
         var saved = new TransactionTemplate(transactions).execute(status -> {
             assertThat(before.getPlanningScope(id, subject).scopeAtomicGoalIds()).contains(goal);
             oldPlans.upsert(id, subject, new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(block)), day);
+            beforeMigration(id, subject);
             creditPrerequisites(id, goal);
             return oldPlans.getPlan(id, subject, day);
         });
@@ -229,6 +232,15 @@ class LearningPlanNationalCourseIntegrationTest {
                         error -> assertThat(error.getStatusCode().value()).isEqualTo(400));
         // An existing plan cannot transfer this permission between an unfocused and a direct selection.
         if (form == Focus.DIRECT || form == Focus.NONE) {
+            if (form == Focus.DIRECT && example.subject().equals("mathematik")) {
+                // An edit cannot drop the only earlier atom but retain it as an extra root of a new focus.
+                String regular = "624764d6-becd-5f9b-ada3-0d4f9d143073";
+                assertThat(learners.getPlanningScope(other, subject).scopeAtomicGoalIds()).contains(regular);
+                var mixed = new LearnerLearningPlanApi.Block("neu", "learning", goal, "Geändert",
+                        block.startDate(), block.endDate(), null, List.of(regular), List.of(goal, regular), true);
+                assertThatThrownBy(() -> plans.upsert(id, subject, new LearnerLearningPlanApi.UpsertRequest(
+                        read.revision(), "Plan", List.of(mixed)), day)).isInstanceOf(ResponseStatusException.class);
+            }
             var changed = new LearnerLearningPlanApi.Block(block.id(), "learning", root == null ? goal : null,
                     block.title(), block.startDate(), block.endDate(), null, atoms, null, true);
             assertThatThrownBy(() -> plans.upsert(id, subject, new LearnerLearningPlanApi.UpsertRequest(
@@ -236,7 +248,7 @@ class LearningPlanNationalCourseIntegrationTest {
                             error -> assertThat(error.getStatusCode().value()).isEqualTo(400));
         }
         if (example.lower()) {
-            var backup = learners.exportLearner(id);
+            var backup = backupRoundTrip(id, false);
             learners.importLearner(other, backup);
             var restored = plans.getPlan(other, subject, day);
             assertThat(restored.stale()).isFalse();
@@ -262,8 +274,242 @@ class LearningPlanNationalCourseIntegrationTest {
         var edit = plans.upsert(id, subject,
                 new LearnerLearningPlanApi.UpsertRequest(read.revision(), "Plan", read.blocks()), day);
         assertThat(edit.blocks()).containsExactly(block);
+        assertThat(plans.getPlan(id, subject, day).stale()).isFalse();
+        if (form == Focus.DIRECT) {
+            var backup = backupRoundTrip(id, true);
+            assertThat(backup.data().learningPlans().getFirst().nationalCourseHistory()).isNotEmpty();
+            learners.importLearner(other, backup);
+            assertThat(plans.getPlan(other, subject, day).stale()).isFalse();
+            assertThat(learners.getStoredLearningPlanFocus(other, subject)).containsExactly(goal);
+        }
+        if (form == Focus.NONE && "mathematik".equals(example.subject())) {
+            // Both are regular in the new upper course. Only the simulation was captured in the old lower course.
+            selectCourse(other, config(subject, "SekII", "GK"));
+            var upper = plans.getPlan(other, subject, day);
+            var mixed = new LearnerLearningPlanApi.Block("neu", "learning", null, "Ergänzt",
+                    block.startDate(), block.endDate(), null, List.of(MEAN_RATE, goal), null, true);
+            plans.upsert(other, subject, new LearnerLearningPlanApi.UpsertRequest(upper.revision(), "Plan", List.of(mixed)), day);
+            var backup = backupRoundTrip(other, true);
+            assertThat(backup.data().learningPlans().getFirst().nationalCourseHistory())
+                    .containsExactly(new LearnerLearningPlanApi.EarlierSelection(List.of(), List.of(goal)));
+            String recipient = createLearner(subject, true);
+            learners.importLearner(recipient, backup);
+            selectCourse(recipient, config(subject, "SekI", "GK"));
+            assertThat(learners.getPlanningScope(recipient, subject).scopeAtomicGoalIds())
+                    .contains(goal).doesNotContain(MEAN_RATE);
+        }
         plans.removePlan(id, subject, edit.revision());
         assertThat(learners.getPlanningScope(id, subject).scopeAtomicGoalIds()).doesNotContain(goal);
+    }
+
+    // The writer uses the actual old course. Model the pre-050 database, which has no history column.
+    private void beforeMigration(String id, String subject) {
+        var row = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(id, subject).orElseThrow();
+        row.setNationalCourseHistory(null);
+        storedPlans.saveAndFlush(row);
+    }
+
+    private SignedLearnerDataDTO backupRoundTrip(String id, boolean withHistory) throws Exception {
+        var backup = learners.exportLearner(id);
+        var bytes = json.writeValueAsBytes(backup);
+        var plan = json.readTree(bytes).path("data").path("learningPlans").get(0);
+        assertThat(plan.has("nationalCourseHistory")).isEqualTo(withHistory);
+        if (!withHistory) assertThat(plan.size()).isEqualTo(3);
+        return json.readValue(bytes, SignedLearnerDataDTO.class);
+    }
+
+    private void selectCourse(String id, String config) {
+        var learner = owners.findById(id).orElseThrow();
+        learner.setPersonalCurriculum(config);
+        owners.saveAndFlush(learner);
+    }
+
+    @Test
+    void aPassiveReferenceInTheSameSectionIsNotEvidenceOfAnEarlierPreparation() {
+        String subject = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
+        String section = "composition:de-he-gym-math-gk-g9:structure:he-upper-0-e-1";
+        String symbols = "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae";
+        String tangent = "06bdbecb-53e0-5ac3-992f-d6fd20555b59";
+        assertThat(views.resolveStructureReference(section).referencedGoalIds()).contains(symbols, tangent);
+        assertThat(views.formerSectionGoals(section, subject)).containsExactly(symbols);
+    }
+
+    static Stream<Arguments> regionalChanges() {
+        return Stream.of(
+                Arguments.of("68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae",
+                        "DE-HE", "de-he-gym-math-gk-g9", "G9"));
+    }
+
+    @ParameterizedTest
+    @MethodSource("regionalChanges")
+    void aNewNationalPlanCannotReactivateAnEarlierPreparationInALand(
+            String subject, String goal, String jurisdiction, String view, String duration) throws Exception {
+        String id = createLearner(subject, false);
+        String other = createLearner(subject, false);
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        var block = new LearnerLearningPlanApi.Block("neu", "learning", goal, "Auswahl",
+                day.minusDays(6), day, null, List.of(goal), null, true);
+        var request = new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(block));
+        assertThat(plans.upsert(id, subject, request, day).stale()).isFalse();
+        learners.importLearner(other, backupRoundTrip(id, true));
+        Map<String, Map<String, Object>> config = json.readValue(config(subject, "CrossStage", "GK"), new TypeReference<>() {});
+        config.get(ROOT).put("filterId", jurisdiction);
+        if (duration != null) config.get(ROOT).put("durationModel", duration);
+        assertThat(views.hasPreparationHistory(view)).isTrue();
+        assertThat(new CompositionViewService(mock(PackageCompositionViewState.class)).hasPreparationHistory(view)).isFalse();
+        for (String learner : List.of(id, other)) {
+            selectCourse(learner, json.writeValueAsString(config));
+            assertThat(learners.getPlanningScope(learner, subject).scopeAtomicGoalIds()).doesNotContain(goal);
+            assertThat(plans.getPlan(learner, subject, day).nextEligibleGoal()).isNull();
+        }
+    }
+
+    @Test
+    void renamingTheEarlierPlanInAnotherCourseKeepsTheOriginalSelection(@TempDir Path directory) throws Exception {
+        String subject = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
+        String goal = "67c4d6f8-45fc-53d5-8c95-a4c423e421a6";
+        String gk = "composition:de-de-gym-math-gk:structure:math-root";
+        String lk = "composition:de-de-gym-math-lk:structure:math-root";
+        String id = createLearner(subject, false);
+        String other = createLearner(subject, false);
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        var block = new LearnerLearningPlanApi.Block("auswahl", "learning", gk, "Reihen",
+                day.minusDays(6), day, null, List.of(goal), List.of(gk), true);
+        var before = new LearnerService(owners, clientState, masteries, focus, catalog, mapping, decks,
+                previousCourse("mathematik", directory), json, event -> {}, transactions, storedPlans);
+        var oldPlans = new LearnerLearningPlanService(storedPlans, before, json, event -> {}, catalog);
+        new TransactionTemplate(transactions).executeWithoutResult(status -> {
+            oldPlans.upsert(id, subject, new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(block)), day);
+            beforeMigration(id, subject);
+            creditPrerequisites(id, goal);
+        });
+        var original = plans.getPlan(id, subject, day);
+        assertThat(original.stale()).isFalse();
+        String basic = config(subject, "CrossStage", "GK");
+        String advanced = config(subject, "CrossStage", "LK");
+        selectCourse(id, advanced);
+        var inAdvanced = plans.getPlan(id, subject, day);
+        assertThat(inAdvanced.stale()).isFalse();
+        assertThat(inAdvanced.blocks().getFirst().focusGoalIds()).containsExactly(lk);
+        var renamed = plans.upsert(id, subject, new LearnerLearningPlanApi.UpsertRequest(
+                inAdvanced.revision(), "Umbenannt", inAdvanced.blocks()), day);
+        assertThat(renamed.stale()).isFalse();
+        var backup = backupRoundTrip(id, true);
+        learners.importLearner(other, backup);
+        for (String learner : List.of(id, other)) {
+            selectCourse(learner, basic);
+            var returned = plans.getPlan(learner, subject, day);
+            assertThat(returned.stale()).isFalse();
+            assertThat(returned.blocks()).containsExactly(block);
+            assertThat(returned.nextEligibleGoal()).isEqualTo(original.nextEligibleGoal());
+            assertThat(plans.upsert(learner, subject,
+                    new LearnerLearningPlanApi.UpsertRequest(returned.revision(), "Zurück", returned.blocks()), day)
+                    .stale()).isFalse();
+        }
+        String recent = createLearner(subject, false);
+        selectCourse(recent, advanced);
+        plans.upsert(recent, subject, new LearnerLearningPlanApi.UpsertRequest(0L, "Neu", inAdvanced.blocks()), day);
+        selectCourse(recent, basic);
+        assertThat(learners.getPlanningScope(recent, subject).scopeAtomicGoalIds()).doesNotContain(goal);
+        assertThat(plans.getPlan(recent, subject, day).nextEligibleGoal()).isNull();
+    }
+
+    static Stream<EarlierTarget> changes() {
+        return earlierTargets().filter(t -> t.section().endsWith("-root") || t.goal().startsWith("e55edcb9"));
+    }
+
+    @ParameterizedTest
+    @MethodSource("changes")
+    void changingCourseNeverTurnsANewSelectionIntoAnEarlierOne(EarlierTarget example) throws Exception {
+        String subject = example.landscape();
+        String goal = example.goal();
+        String source = example.lower() ? config(subject, "SekII", "GK") : config(subject, "CrossStage", "LK");
+        String target = config(subject, example.lower() ? "SekI" : "CrossStage", "GK");
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        for (boolean direct : List.of(true, false)) {
+            String id = createLearner(subject, example.lower());
+            String other = createLearner(subject, example.lower());
+            assertThat(learners.getPlanningScope(id, subject).scopeAtomicGoalIds()).doesNotContain(goal);
+            selectCourse(id, source);
+            var block = new LearnerLearningPlanApi.Block("neu", "learning", direct ? goal : null, "Aktuell",
+                    day.minusDays(6), day, null, List.of(goal), null, true);
+            var saved = plans.upsert(id, subject, new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(block)), day);
+            assertThat(saved.stale()).isFalse();
+            var edit = plans.upsert(id, subject,
+                    new LearnerLearningPlanApi.UpsertRequest(saved.revision(), "Neu", saved.blocks()), day);
+            assertThat(edit.blocks()).containsExactly(block);
+            var backup = backupRoundTrip(id, true);
+            assertThat(backup.data().learningPlans().getFirst().nationalCourseHistory()).isEmpty();
+            if (direct) {
+                var altered = json.valueToTree(backup);
+                ((com.fasterxml.jackson.databind.node.ObjectNode) altered.at("/data/learningPlans/0"))
+                        .remove("nationalCourseHistory");
+                var forged = json.treeToValue(altered, SignedLearnerDataDTO.class);
+                assertThatThrownBy(() -> learners.importLearner(other, forged))
+                        .isInstanceOf(ResponseStatusException.class).hasMessageContaining("Invalid data signature");
+            }
+            learners.importLearner(other, backup);
+            for (String learner : List.of(id, other)) {
+                assertThat(plans.getPlan(learner, subject, day).stale()).isFalse();
+                selectCourse(learner, target);
+                assertThat(learners.getPlanningScope(learner, subject).scopeAtomicGoalIds()).doesNotContain(goal);
+                assertThat(plans.getPlan(learner, subject, day).nextEligibleGoal()).isNull();
+                selectCourse(learner, source);
+                assertThat(plans.getPlan(learner, subject, day).stale()).isFalse();
+            }
+        }
+    }
+
+    record Topic(String stage, String section, int size, String cluster, int clusterSize) { }
+
+    static Stream<Arguments> datedTopics() {
+        return moves().flatMap(move -> {
+            Topic topic = switch (move.subject()) {
+                case "mathematik" -> new Topic("SekII", "composition:de-de-gym-sekii-math-gk:structure:"
+                        + "math-source-b18ec043-d84d-5b88-a5cf-be01d620c98b-sekii-e", 5, SERIES, 2);
+                default -> throw new IllegalArgumentException(move.subject());
+            };
+            return Stream.of(Arguments.of(move, topic.stage(), topic.section(), topic.size()),
+                    Arguments.of(move, topic.stage(), topic.cluster(), topic.clusterSize()));
+        });
+    }
+
+    @ParameterizedTest
+    @MethodSource("datedTopics")
+    void aDatedSectionWithNoRemainingTargetKeepsJustItsOriginalTopic(Move move,
+            String stage, String section, int size, @TempDir Path directory) throws Exception {
+        String subject = move.landscape();
+        String id = createLearner(subject, false);
+        String other = createLearner(subject, false);
+        selectCourse(id, config(subject, stage, "GK"));
+        selectCourse(other, config(subject, stage, "GK"));
+        var before = new LearnerService(owners, clientState, masteries, focus, catalog, mapping, decks,
+                previousCourse(move.subject(), directory), json, event -> {}, transactions, storedPlans);
+        var oldPlans = new LearnerLearningPlanService(storedPlans, before, json, event -> {}, catalog);
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        var topic = new LearnerLearningPlanApi.Block("termin", "milestone", null, "Prüfung",
+                null, null, day.plusDays(2), null, List.of(section), true);
+        var request = new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(topic));
+        var goals = new TransactionTemplate(transactions).execute(status -> {
+            var selected = before.getLearningPlanFocusAtomicGoalIds(id, subject, List.of(section));
+            assertThat(selected).hasSize(size);
+            assertThat(oldPlans.upsert(id, subject, request, day).stale()).isFalse();
+            beforeMigration(id, subject);
+            return selected;
+        });
+        var ordinary = learners.getPlanningScope(other, subject).scopeAtomicGoalIds();
+        assertThat(ordinary).doesNotContainAnyElementsOf(goals);
+        assertThatThrownBy(() -> plans.upsert(other, subject, request, day)).isInstanceOf(ResponseStatusException.class);
+        var read = plans.getPlan(id, subject, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).containsExactly(topic);
+        assertThat(learners.getLearningPlanFocusAtomicGoalIds(id, subject, List.of(section))).isEqualTo(goals);
+        var edit = plans.upsert(id, subject, new LearnerLearningPlanApi.UpsertRequest(read.revision(), "Termin", read.blocks()), day);
+        assertThat(edit.stale()).isFalse();
+        learners.importLearner(other, backupRoundTrip(id, true));
+        assertThat(plans.getPlan(other, subject, day).stale()).isFalse();
+        assertThat(learners.getLearningPlanFocusAtomicGoalIds(other, subject, List.of(section))).isEqualTo(goals);
+        assertThat(learners.getMastery(other).keySet()).doesNotContainAnyElementsOf(goals);
     }
 
     @Test
@@ -283,7 +529,11 @@ class LearningPlanNationalCourseIntegrationTest {
                 previousCourse("mathematik", directory), json, event -> {}, transactions, storedPlans);
         var oldPlans = new LearnerLearningPlanService(storedPlans, before, json, event -> {}, catalog);
         var request = new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", blocks);
-        var saved = new TransactionTemplate(transactions).execute(status -> oldPlans.upsert(id, subject, request, day));
+        var saved = new TransactionTemplate(transactions).execute(status -> {
+            var result = oldPlans.upsert(id, subject, request, day);
+            beforeMigration(id, subject);
+            return result;
+        });
         var read = plans.getPlan(id, subject, day);
         assertThat(read.stale()).isFalse();
         assertThat(read.blocks()).isEqualTo(saved.blocks()).containsExactly(learning, topic);
@@ -361,16 +611,22 @@ class LearningPlanNationalCourseIntegrationTest {
         learner.setFollowLearningPlans(true);
         learner.setAutoPilot(false);
         learner.setStrictMode(true);
+        learner.setPersonalCurriculum(config(subject, lower ? "SekI" : "CrossStage", "GK"));
+        owners.saveAndFlush(learner);
+        return learner.getSkillpilotId();
+    }
+
+    private String config(String subject, String stage, String course) throws Exception {
+        boolean lower = "SekI".equals(stage);
         var config = new LinkedHashMap<String, Object>(Map.of(
-                ROOT, Map.of("selected", true, "stage", lower ? "SekI" : "CrossStage"),
+                ROOT, Map.of("selected", true, "stage", stage),
                 "__skillpilot_stage_scope_sek1__", Map.of("selected", true),
                 "__skillpilot_stage_scope_sek2__", Map.of("selected", true),
-                subject, lower ? Map.of("selected", true) : Map.of("selected", true, "filterId", "GK"),
+                subject, lower ? Map.of("selected", true) : Map.of("selected", true, "filterId", course),
                 "__skillpilotPersonalizationFlow", Map.of(
                         "rootLandscapeId", ROOT, "completedOptionIds", List.of(), "migrationCompleted", true)));
         if (lower) config.remove("__skillpilot_stage_scope_sek2__");
-        learner.setPersonalCurriculum(json.writeValueAsString(config));
-        owners.saveAndFlush(learner);
-        return learner.getSkillpilotId();
+        if ("SekII".equals(stage)) config.remove("__skillpilot_stage_scope_sek1__");
+        return json.writeValueAsString(config);
     }
 }

@@ -16,6 +16,11 @@ export interface LearnerViewCopy {
   closeGoalMenuLabel: string
   showGoalSidebarLabel: string
   hideGoalSidebarLabel: string
+  /** The Cockpit without signing in. */
+  guestHeading: string
+  guestNote: string
+  otherCurricula: string
+  startPage: string
   memoryGoalModeTitle: string
   memoryGoalModeBody: string
   memoryModeLabel: string
@@ -58,6 +63,10 @@ export const getLearnerViewCopy = (language: LabelLanguage): LearnerViewCopy => 
         closeGoalMenuLabel: 'Lernzielmenü schließen',
         showGoalSidebarLabel: 'Lernziele anzeigen',
         hideGoalSidebarLabel: 'Lernziele ausblenden',
+        guestHeading: 'Lernziele',
+        guestNote: 'Ansehen ohne Anmeldung',
+        otherCurricula: 'Andere Curricula',
+        startPage: 'Startseite',
         memoryGoalModeTitle: 'Karteikarten lernen',
         memoryGoalModeBody: 'Lerne hier mit Karteikarten oder starte die harte Prüfung mit dem Lerncoach. Dabei wird die Antwort ohne Kartenhilfe abgefragt und anschließend gespeichert.',
         memoryModeLabel: 'Modus',
@@ -96,6 +105,10 @@ export const getLearnerViewCopy = (language: LabelLanguage): LearnerViewCopy => 
         closeGoalMenuLabel: 'Close learning-goal menu',
         showGoalSidebarLabel: 'Show learning goals',
         hideGoalSidebarLabel: 'Hide learning goals',
+        guestHeading: 'Learning goals',
+        guestNote: 'Looking around without signing in',
+        otherCurricula: 'Other curricula',
+        startPage: 'Start page',
         memoryGoalModeTitle: 'Learn with flashcards',
         memoryGoalModeBody: 'Learn here with flashcards or start strict verification with the Learning Coach. The answer is recalled without card help and then saved.',
         memoryModeLabel: 'Mode',

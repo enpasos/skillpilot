@@ -36,5 +36,5 @@ The **"Curricula" page** comprises four sections:
 
 1. **Visual introduction:** Four-panel *Nano Banana Pro* cartoon explaining the Curriculum Champion concept.
 2. **My Champion roles:** sign-in via **"Connect with GitHub"**, the account's roles with their trials, **Add a role** and **End role**.
-3. **Curriculum directory:** Full catalog of available curricula with total atomic goals, aggregated mastered achievements, QA milestone (`M0`–`M7`), and human-trial badge.
+3. **Curriculum directory:** Full catalog of available curricula with total atomic goals, aggregated mastered achievements, QA milestone (`M0`–`M7`, for Linear Algebra `M8`), and human-trial badge.
 4. **Champion leaderboard:** Per-curriculum roster of the active Champions (and of ended roles with a confirmed trial) displaying public GitHub ID, masked SkillPilot ID, and GitHub Issue / Pull Request contribution counts.

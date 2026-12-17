@@ -202,7 +202,8 @@ test('an order without an arrow never joins the routes of two arrows', async () 
     arrow('d', 'p', 'lifted'), arrow('d', 'q', 'lifted'), arrow('c', 'v', 'lifted'), arrow('p', 'exam'), arrow('q', 'exam'), arrow('v', 'exam')] } }
   const elk = new Elk()
   for (const direction of ['RIGHT', 'DOWN']) {
-    const layout = await computeLearningScopeLayout(elk, fixture, 'board', direction)
+    const layout = await computeLearningScopeLayout(elk, fixture, 'board', direction, { wrap: false })
+    verifySeparateRoutes(await computeLearningScopeLayout(elk, fixture, 'board', direction))
     assert.equal(layout.edges.length, 10)
     assert.equal(Object.values(layout.ports).flat().length, 20, 'ten arrows have twenty ports, the order without an arrow has none')
     assert.deepEqual(layout.ports.deck, [])

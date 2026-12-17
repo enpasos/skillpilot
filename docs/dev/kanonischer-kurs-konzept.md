@@ -1,6 +1,6 @@
 # Der kanonische Kurs in Mathematik und Physik
 
-*Gymnasium · Entscheidungen vom 16. Dezember 2026 · Zielbild vor dem Umbau*
+*Gymnasium · Entscheidungen vom 16. und 17. Dezember 2026 · Zielbild vor dem Umbau*
 
 Dieses Konzept bestimmt den Kursaufbau und die Grenze zwischen Kern und Zusatz. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt die fachlichen Bögen und den Bau der Wege. Das [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md) und die [Merkliste](merkliste.md) halten Prüfungen und offene Befunde fest.
 
@@ -40,6 +40,18 @@ Mathematik · Beispiel aus dem zweiten G9-Versuch
 1. **Nichts verweist nach hinten.** Vorwissen kommt zuerst, auch im selben Halbjahr und über Fachgrenzen hinweg. Für den Einstieg braucht die Physik nur die anschauliche Stufe. Für Kräftebilder genügen ebene Pfeile. Die räumliche Vektorrechnung folgt später.
 2. **Der häufigste Jahrgang zählt.** Wo die Voraussetzungen es erlauben, wählen wir den Jahrgang, in dem die meisten Länder den Baustein unterrichten. Wir begründen jede Abweichung und jede genauere Einordnung innerhalb eines offenen Zeitraums.
 3. **Jede Stufe bleibt ganz.** Teilen Länder ein Thema an der Grenze zwischen Sek I und Sek II unterschiedlich auf, schneiden wir kleinere Bausteine. So können sie das Lesen der Vierfeldertafel und das Berechnen bedingter Wahrscheinlichkeiten getrennt verschieben.
+
+### Wann ein Ordner über Bausteinen sinnvoll ist
+
+Diese Regel gilt seit dem 17. Dezember 2026 für alle Fächer und Kurse.
+
+- **Ein Ordner lohnt sich**, wenn er eine eigene, größere Frage hat und mit einem verbindenden Baustein endet. Dessen Abschlussaufgabe führt mehrere Bausteine des Ordners zusammen. Sonst stehen die Bausteine direkt eine Ebene höher.
+- **Nur ein solcher Ordner bekommt einen Einstieg.** Er zeigt, welche Inhalte kommen und wozu sie gut sind. Auch der Kurs als äußerster Ordner behält seinen Einstieg. Ein Baustein braucht keinen und beginnt mit seinem ersten Lernziel.
+- **Schulstufen, Klassen und Halbjahre** gliedern den Kurs zeitlich. Sie brauchen weder eine eigene Frage noch einen verbindenden Baustein oder einen Einstieg.
+
+Ein Beispiel aus der Linearen Algebra ist der Ordner „Lineare Gleichungssysteme und die vier Unterräume“. Seine Frage lautet: Für welche rechten Seiten hat $A\mathbf{x} = \mathbf{b}$ eine Lösung, und wie sehen alle Lösungen aus? Am Ende führt ein Baustein die Antworten zusammen.
+
+Die Regel gilt für neue Zuschnitte und sobald wir einen bestehenden überarbeiten. Bis dahin bleiben vorhandene Einstiege, Abschnitte und Prüfungen unverändert.
 
 <a id="grundkurs"></a>
 

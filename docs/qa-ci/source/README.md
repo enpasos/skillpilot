@@ -2,7 +2,7 @@
 
 This directory is the canonical bilingual source (`de` + `en`) for **Compendium Volume IV: Curriculum Quality, Validation, and Champion Handbook** (`docs/qa-ci/skillpilot-curriculum-quality-handbook.{de,en}.pdf`) and its 12 generated Web Markdown pages:
 
-1. `01-quality-and-human-trial.{de,en}.md` — QA Maturity Levels (`M0`–`M7`) and Human Trial (`docs/concept/curriculum-quality-and-human-trial.{md,en.md}`)
+1. `01-quality-and-human-trial.{de,en}.md` — QA Maturity Levels (`M0`–`M7`), Milestones M8 and M9 and Human Trial (`docs/concept/curriculum-quality-and-human-trial.{md,en.md}`)
 2. `02-maturity-scopes-cqr.{de,en}.md` — Curriculum Quality: Maturity, QA Scopes, and `CQR-*` Rules (`docs/qa-ci/curriculum-quality-maturity-and-routes.{md,en.md}`)
 3. `03-graph-validation-rules.{de,en}.md` — Algorithmic Graph, Applicability, and Composition-View Validation (`docs/qa-ci/graph-validation-rules.{md,de.md}`)
 4. `04-semantic-atomicity-review.{de,en}.md` — Semantic Atomicity Review (`docs/qa-ci/semantic-atomicity-review.{md,de.md}`)
