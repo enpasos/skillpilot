@@ -163,7 +163,7 @@ Die bestehende Kante vom Ziel „Multiplikation und ganzzahlige Division als Umk
 
 ### Wie Einheitsfolge, Lernstand und Empfehlung zusammenwirken {#sec:sga-ud-validity anchors="6-consistency-with-the-recognition-model-and-the-unit-validity-rules"}
 
-Die [Ordnungsregeln E1–E4](repo:docs/concept/skill-graph/learning-unit-progression.md) gelten im Zielmodell für die fachliche Gliederung und für jeden Landesplan gesondert. Ein prüfungsfreier Abschnitt ordnet den Lernweg. Welche Leistung eine bestandene Prüfung belegt, ergibt sich aus Aufgabe, Bewertung und geprüfter Deckung. Die Projektionsprüfung klärt nach der Entscheidung vom 13. Dezember 2026, ob jede kanonische Einheit über Kern, optionale Erweiterungen und prüfungsfreie Vorbereitungen in jedem Land eine vollständige, zeitlich zulässige Kurseinbettung ergibt.
+Die [Ordnungsregeln E1–E4](repo:docs/concept/skill-graph/learning-unit-progression.md) gelten im Zielmodell für die fachliche Gliederung und für jeden Landesplan gesondert. Schulstufen, Klassen und Halbjahre ordnen den Lernweg zeitlich. Jeder andere Ordner braucht eine eigene, größere Frage und einen verbindenden Baustein (Entscheidung vom 17. Dezember 2026, noch nicht umgesetzt). Welche Leistung eine bestandene Prüfung belegt, ergibt sich aus Aufgabe, Bewertung und geprüfter Deckung. Die Projektionsprüfung klärt nach der Entscheidung vom 13. Dezember 2026, ob jede kanonische Einheit über Kern, optionale Erweiterungen und prüfungsfreie Vorbereitungen in jedem Land eine vollständige, zeitlich zulässige Kurseinbettung ergibt.
 
 - **E1.** Einheiten sind geschachtelt oder haben keine Ziele gemeinsam. Jedes Ziel hat im vollständigen Plan genau einen Lernplatz.
 - **E2.** Die tatsächlichen Voraussetzungen aller Ziele einschließlich der Prüfungen müssen mit der vorgesehenen Reihenfolge zusammenpassen. Verlangt die Prüfung der ersten Einheit ein Ziel aus der zweiten und folgt die zweite auf die erste, lässt sich die erste nicht am Stück bearbeiten. Eine fachübergreifende Synthese kann einen späteren Platz brauchen.
@@ -180,7 +180,7 @@ Eine mögliche Reihenfolge lässt die persönliche Wahl unter erreichbaren Ziele
 
 ### Kurzes Entwurfsblatt {#sec:sga-ud-sheet anchors="7-short-design-sheet"}
 
-1. **Lernversprechen.** Welche Frage weckt Interesse? Welche Idee hilft weiter? Was kann die Person danach selbstständig tun?
+1. **Lernversprechen.** Welche eine Idee vermittelt der Baustein, und welche Frage weckt Interesse? Was kann die Person danach selbstständig tun?
 2. **Vorwissen.** Welcher konkrete Schritt braucht welche Voraussetzung? Was wird hier erstmals erarbeitet? Ist die [Reihenfolge](repo:docs/concept/skill-graph/learning-unit-progression.md#sec-declared-unit-order) fachlich begründet und ein rein didaktisches `after` in der Qualitätskarte erklärt?
 3. **Kurs.** Lassen sich Kern und zugehörige Prüfung ohne Erweiterung bewältigen? Dient ein Ziel nur der Vorbereitung, wofür wird es als Nächstes gebraucht?
 4. **Lernweg.** Wie knüpft der Coach an Bekanntes an? Wo lässt die Hilfe nach? Was sehen Lernende vor einem Direktversuch über Anforderungen und bereits erbrachte Leistungen?

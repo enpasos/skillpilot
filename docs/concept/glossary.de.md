@@ -53,7 +53,7 @@ Eine abgegrenzte, veröffentlichte Instanz eines Skill-Graphen: eine nach Fach u
 
 *EN: Canonical landscape* — siehe [Canonical Gymnasium Rollout Policy](skill-graph/canonical-gymnasium-rollout.de.md)
 
-Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
+Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Er soll die Inhalte aller Länder vereinen, und jedes Land wählt daraus aus (Entscheidung vom 16. Dezember 2026, noch nicht umgesetzt). Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
 
 ### Wurzelcurriculum und Curriculum-Manifest
 
@@ -181,7 +181,7 @@ Zur Prüfung gehören eindeutige und auflösbare Ziel-IDs sowie die Zyklenfreihe
 
 *EN: Motivation anchor* — siehe [Context & Views](skill-graph/context-and-views.de.md)
 
-Ein Orientierungsziel eröffnet ein Fach, einen Kurs oder eine Einheit. Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
+Ein Orientierungsziel eröffnet ein Fach, einen Kurs oder eine Einheit, künftig nur noch den Kurs und Ordner mit eigener, größerer Frage (Entscheidung vom 17. Dezember 2026). Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
 
 ### Terminales Autonomieziel
 
@@ -205,7 +205,7 @@ Eine Planeinheit ordnet den Stoff im gemeinsamen Plan eines Landes und Dauermode
 
 *EN: Subject unit* — siehe [Lerneinheiten](skill-graph/learning-units.de.md)
 
-Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
+Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Im kanonischen Kurs ist sie ein **Baustein**: Er vermittelt eine Idee und endet mit einer eigenen Abschlussaufgabe (entschieden am 16. Dezember 2026, noch nicht umgesetzt). Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
 
 ### Lernversprechen
 
@@ -646,7 +646,7 @@ Eine *Graph-Validation-Rollout*-Regel mit stabiler ID im CI-Validator, z. B. `GV
 
 *EN: Maturity level* — siehe [Curriculum-Qualität](../qa-ci/curriculum-quality-maturity-and-routes.md) und [Qualitäts- und Erprobungskonzept](curriculum-quality-and-human-trial.md)
 
-Der Reifegrad gilt für einen benannten Umfang und Inhaltsstand. Die Skala reicht für einen einzelnen QA-Scope von `M0` bis `M4`, für ein Curriculum von `M0` bis `M7`. Mit `M5` sind die Kernprüfungen der Qualitätssicherung erfüllt. `M6` ergänzt die Prüfung der Lernkarten. `M7` verlangt zusätzlich die vertiefte maschinelle Prüfung der Beschreibungen, Verständnisprofile, Atomarität, Kartenentscheidungen und Visualisierungen sowie die vorgesehenen Fachprüfungen.
+Der Reifegrad gilt für einen benannten Umfang und Inhaltsstand. Die Skala reicht für einen einzelnen QA-Scope von `M0` bis `M4`, für ein Curriculum von `M0` bis `M7`. Für einen ganzen Kurs kommen M8 „Die Karte steht“ und M9 „Das Lernen trägt“ dazu, M9 zuerst für den einzelnen Baustein (beschlossen am 17. Dezember 2026, noch nicht umgesetzt). Lineare Algebra trägt M8 nach den Kriterien vom 12. Dezember. Mit `M5` sind die Kernprüfungen der Qualitätssicherung erfüllt. `M6` ergänzt die Prüfung der Lernkarten. `M7` verlangt zusätzlich die vertiefte maschinelle Prüfung der Beschreibungen, Verständnisprofile, Atomarität, Kartenentscheidungen und Visualisierungen sowie die vorgesehenen Fachprüfungen.
 
 `M7` beschreibt den Stand der maschinellen Qualitätssicherung. Die praktische Erprobung durch Curriculum Champions wird gesondert dokumentiert. Ob Lernende dadurch mehr oder besser lernen, ist eine weitere Frage und erfordert eigene Wirksamkeitsnachweise.
 

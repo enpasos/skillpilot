@@ -99,7 +99,7 @@ M0 to M7 check the parts of a subject: sources, learning paths, learning goals a
 | **Effect** | The course appears under “Explore the learning map”. | The block counts as didactically reviewed. |
 :::
 
-A **block** is a learning unit that teaches one idea and ends with its own closing task. M8 is awarded to a course, for example “Mathematics, Sek II, Leistungskurs”. M7 holds for the learning goals of this course. Six conditions are added:
+A **building block**, or block for short, is a learning unit that teaches one idea and ends with its own closing task. M8 is awarded to a course, for example “Mathematics, Sek II, Leistungskurs”. M7 holds for the learning goals of this course. Six conditions are added:
 
 1. **Complete.** Every requirement the course is meant to cover lies in a block. Each learning goal has exactly one place in the course.
 2. **Real blocks.** The idea of a block can be stated in one sentence. Its closing task assesses exactly its learning goals, and there are at most eight of them. Nobody needs an extension to complete it.

@@ -24,7 +24,7 @@ Maßgeblich ist die **Schnittmenge aller fünf Gates für die aktuelle Zielmenge
 
 100 % steht für die vollständige Abdeckung dieses QS-Verfahrens, nicht für garantierte Fehlerfreiheit oder nachgewiesene Unterrichtswirksamkeit. Die verbindlichen Regeln erläutert das [Qualitäts- und Erprobungskonzept](https://enpasos.github.io/skillpilot/concept/curriculum-quality-and-human-trial/).
 
-**Auf M7 folgt der Meilenstein M8 für didaktisch geprüfte Lerneinheiten.** Für jede Einheit wird geprüft, ob Lernende sie mit ihrem Vorwissen erarbeiten und die versprochene Leistung danach selbstständig zeigen können. Als erstes Angebot hat der Kurs Lineare Algebra M8 erreicht (Abschnitt 5.3). Für die Gymnasialfächer ist M8 das Ausbauziel; ihre Lerneinheiten werden zuerst in Mathematik und Physik ausgearbeitet.
+**Auf M7 folgen zwei Meilensteine für das Ganze.** M8 „Die Karte steht“ bekommt ein Kurs, der vollständig in Bausteine mit je einer Idee und eigener Abschlussaufgabe geschnitten ist, dessen Reihenfolge aufgeht und den eine unabhängige Prüfung als Ganzes gelesen hat. M9 „Das Lernen trägt“ bekommt zuerst der einzelne Baustein. Lernende erarbeiten ihn mit ihrem Vorwissen und lösen danach unbekannte Aufgaben selbstständig. Beide Stufen sind am 17. Dezember 2026 beschlossen, Anzeige und Vergabe folgen noch. Der Kurs Lineare Algebra trägt M8 nach den Kriterien vom 12. Dezember 2026 (Abschnitt 5.3). Für die Gymnasialfächer sind M8 und M9 das Ausbauziel, ihre Bausteine entstehen zuerst in Mathematik und Physik.
 
 **Wie sich die geprüften Ziele beim tatsächlichen Lernen bewähren, wird separat erprobt.** Dafür bringen **Curriculum Champions** ihre fachliche Erfahrung ein:
 
@@ -64,7 +64,7 @@ Den Architekturrahmen haben wir festgelegt. Die konkrete Ausgestaltung von Zuord
 
 ### Ausblick: Übertragbarkeit auf Hochschulen {#sec:higher-education}
 
-Ein erster Hochschulkurs ist vollständig in Lerneinheiten aufgebaut: **Lineare Algebra, angelehnt an MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), auf Deutsch und Englisch. Der Kurs umfasst 21 Lerneinheiten mit 114 Lernzielen und 36 Prüfungen und hat als erstes Angebot M8 erreicht (Abschnitt 5.1). Seine Texte sind eigenständig formuliert und verweisen auf die Vorlesungen, ohne deren Material zu übernehmen.
+Ein erster Hochschulkurs ist vollständig in Lerneinheiten aufgebaut: **Lineare Algebra, angelehnt an MIT 18.06** ([MIT OpenCourseWare](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)), auf Deutsch und Englisch. Der Kurs umfasst 21 Lerneinheiten mit 114 Lernzielen und 36 Prüfungen und trägt als erstes Angebot M8 nach den Kriterien vom 12. Dezember 2026 (Abschnitt 5.1). Seine Texte sind eigenständig formuliert und verweisen auf die Vorlesungen, ohne deren Material zu übernehmen.
 
 Das Repository enthält außerdem Inhalte für weitere Schulformen, andere Hochschulcurricula und Sprachlernen nach CEFR. Sie zeigen die Übertragbarkeit des Ansatzes, stehen derzeit aber nicht im Zentrum der Entwicklung.
 

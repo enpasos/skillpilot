@@ -201,7 +201,7 @@ The existing edge from the goal "Use multiplication and integer division as inve
 <a id="sec-sga-ud-validity"></a>
 ### 12.6. How unit order, evidence and recommendations fit together
 
-In the target model the [ordering rules E1–E4](learning-unit-progression.md) apply separately to the subject structure and to each Land plan. A section without an assessment organises the learning path. The task, scoring and reviewed coverage determine what a pass demonstrates. Under the decision of 13 December 2026, projection review checks whether each canonical unit yields a complete, chronologically admissible course embedding in each Land through its core, optional extensions, and unexamined preparations.
+In the target model the [ordering rules E1–E4](learning-unit-progression.md) apply separately to the subject structure and to each Land plan. Stages, grades and semesters order the learning path in time. Any other folder needs a larger question of its own and a connecting block (decision of 17 December 2026, not yet built). The task, scoring and reviewed coverage determine what a pass demonstrates. Under the decision of 13 December 2026, projection review checks whether each canonical unit yields a complete, chronologically admissible course embedding in each Land through its core, optional extensions, and unexamined preparations.
 
 - **E1.** Units are nested or disjoint. Each goal has exactly one learning placement in the full plan.
 - **E2.** The actual prerequisites of all goals, including assessments, must fit the intended sequence. If the first unit’s assessment requires a goal in the second and the second follows the first, the first cannot be studied as a block. A synthesis across subjects may need a later placement.
@@ -220,7 +220,7 @@ A feasible sequence leaves learners free to choose among reachable goals. `after
 <a id="sec-sga-ud-sheet"></a>
 ### 12.7. Short Design Sheet
 
-1. **Learning promise.** Which question arouses curiosity? Which idea helps answer it? What can learners then do on their own?
+1. **Learning promise.** Which one idea does the building block teach, and which question arouses curiosity? What can learners then do on their own?
 2. **Prior knowledge.** Which action needs which prerequisite? What is first taught here? Is the [order](learning-unit-progression.md#sec-declared-unit-order) justified, with any purely pedagogical `after` explained in the quality card?
 3. **Course.** Can learners complete the core and its assessment without the extension? If a goal serves only as preparation, which next step needs it?
 4. **Learning path.** How does the coach build on familiar ideas? Where does support fade? What can learners see about requirements and prior achievements before a direct attempt?

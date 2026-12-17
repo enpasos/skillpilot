@@ -53,7 +53,7 @@ Use *skill graph* when the point is the model, *skill landscape* when the point 
 
 *DE: kanonische Landschaft* — see [Canonical Gymnasium Rollout Policy](skill-graph/canonical-gymnasium-rollout.md)
 
-SkillPilot maintains a shared catalog for each subject and school type. Different Länder may teach the same goal in different years or courses. Applicability metadata (`applicability`) and composition views express these differences. The goal ID stays the same.
+SkillPilot maintains a shared catalog for each subject and school type. It is to unite the content of all Länder, and each Land selects from it (decision of 16 December 2026, not yet built). Different Länder may teach the same goal in different years or courses. Applicability metadata (`applicability`) and composition views express these differences. The goal ID stays the same.
 
 ### Root curriculum and curriculum manifest
 
@@ -181,7 +181,7 @@ Validation checks that goal IDs are unique, references resolve and `contains`, `
 
 *DE: Motivationsanker* — see [Context & Views](skill-graph/context-and-views.en.md)
 
-An orientation goal opens a subject, course or unit. It uses a concrete question to show why the topic matters. All topic areas in the coach’s overview are part of what lies ahead. A learner’s curiosity can start the conversation without committing them to a direction. Route checks examine which goals connect to this opening.
+An orientation goal opens a subject, course or unit, in future only the course and folders with a larger question of their own (decision of 17 December 2026). It uses a concrete question to show why the topic matters. All topic areas in the coach’s overview are part of what lies ahead. A learner’s curiosity can start the conversation without committing them to a direction. Route checks examine which goals connect to this opening.
 
 ### Terminal autonomy goal
 
@@ -205,7 +205,7 @@ A plan unit organizes content in the shared plan for a Land and a given program 
 
 *DE: Fachliche Einheit* — see [Learning Units](skill-graph/learning-units.md)
 
-A subject unit groups goals around a question learners will be able to answer independently. A unit in the shared subject catalog holds together even when different Länder schedule it at different times. It may have goals of its own and child units. Its own goals are those that belong to none of its child units.
+A subject unit groups goals around a question learners will be able to answer independently. In the canonical course it is a **building block**: it teaches one idea and ends with its own closing task (decided on 16 December 2026, not yet built). A unit in the shared subject catalog holds together even when different Länder schedule it at different times. It may have goals of its own and child units. Its own goals are those that belong to none of its child units.
 
 ### Learning promise
 
@@ -646,7 +646,7 @@ A *Graph-Validation-Rollout* rule with a stable ID enforced by the CI validator,
 
 *DE: Reifegrad* — see [Curriculum Quality](../qa-ci/curriculum-quality-maturity-and-routes.en.md) and [Quality and Human-Trial Concept](curriculum-quality-and-human-trial.en.md)
 
-A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
+A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. For a whole course, M8 “The map stands” and M9 “The learning holds” are added, M9 first for the single building block (decided on 17 December 2026, not yet built). Linear Algebra holds M8 under the criteria of 12 December. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
 
 `M7` reports the status of machine quality assurance. Practical trials by Curriculum Champions are documented separately. Whether learners make greater progress is a further question that requires evidence of effectiveness.
 

@@ -3795,6 +3795,9 @@ stages, without a stored course).
 
 **Guided unit entry, Product Owner decision of 22 November 2026.** Each
 pedagogical unit with assessments of its own has one atomic orientation goal.
+For new and revised cuts since 17 December 2026 only a course and a folder
+with its own larger question have one (decided, not built, see the folder rule
+at the top).
 On entering the unit, show its place, an illustrated situation, a short topic
 overview and its learning promise. Browsing changes no learner result. Guided
 study starts with this goal. Content, exercises and flashcard practice follow

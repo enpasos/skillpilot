@@ -39,7 +39,7 @@ The [glossary](../glossary.md) defines these terms. The [concept index](../index
 
 ## Design history and implementation
 
-For the next implementation steps, see the [mathematics and physics dossier (German)](../../dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md). [Phase 0](../../dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) tests the proposed units against actual tasks and course views.
+The [canonical course (German)](../../dev/kanonischer-kurs-konzept.md) governs the next implementation steps: building blocks, folders, GK and LK, and how a Land selects. The [mathematics and physics dossier (German)](../../dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md) keeps the inventory of goals and assessments.
 
 The earlier designs for [unit boundaries and order](learning-unit-wiring-concept-2026-11-14.md) and [motivation and entry](learning-unit-motivation-concept-2026-11-17.md) trace the development of the rules. The [stage plan handover](../../dev/stage-plan-units-handover-2026-11-15.md) and [mathematics and physics work plan](../../dev/mathematics-physics-learning-units-plan.md) record implementation work at the time.
 
@@ -100,7 +100,7 @@ Im [Glossar](../glossary.de.md) stehen die Begriffe. Die [Konzeptübersicht](../
 
 ## Entstehung und Umsetzung
 
-Für die nächsten Umsetzungsschritte führt das [Dossier zu Mathematik und Physik](../../dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md) von den Lernversprechen zu konkreten Zielen. In [Phase 0](../../dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md#phase-0) prüfen wir den vorgeschlagenen Zuschnitt an Aufgaben und Kurssichten.
+Für die nächsten Umsetzungsschritte gilt der [kanonische Kurs](../../dev/kanonischer-kurs-konzept.md) mit Bausteinen, Ordnern, GK und LK und der Auswahl der Länder. Das [Dossier zu Mathematik und Physik](../../dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md) hält den Bestand an Zielen und Prüfungen fest.
 
 Die früheren Entwürfe zu [Einheitsgrenzen und Reihenfolge](learning-unit-wiring-concept-2026-11-14.md) sowie [Motivation und Einstieg](learning-unit-motivation-concept-2026-11-17.md) dokumentieren, wie die Regeln entstanden sind. Die [Übergabe zu Stufenplänen](../../dev/stage-plan-units-handover-2026-11-15.md) und der [Arbeitsplan für Mathematik und Physik](../../dev/mathematics-physics-learning-units-plan.md) halten die damalige Umsetzung fest.
 

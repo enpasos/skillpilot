@@ -18,7 +18,7 @@ For an atomic goal the [learning workflow](repo:docs/concept/runtime-workflows/l
 
 **Orientation (`semanticKind: "orientation"`):** Checked by `GVR-014` ([Graph Validation Rules](repo:docs/qa-ci/graph-validation-rules.md)) to carry zero `requires` and no exam, memory, example, or assessment metadata. Orientation never tests prior knowledge or terminology. In a complete Land plan, orientation goals likewise carry a justified placement inside `SekI` or `SekII` (never floating beside the root stages) and may belong directly to outer units.
 
-The opening of a unit poses a question drawn from its learning promise. The coach shows the topic areas, all of which belong to the unit. Curiosity can shape the starting point and leaves later choices open. Completion of the orientation is recorded. The [Graph Definition](repo:docs/concept/skill-graph/context-and-views.en.md#sec-orientation) describes guided entry and direct assessment attempts.
+The opening of a unit poses a question drawn from its learning promise. In future only the course and folders with a larger question of their own will have an opening (decision of 17 December 2026, not yet built). The coach shows the topic areas, all of which belong to the unit. Curiosity can shape the starting point and leaves later choices open. Completion of the orientation is recorded. The [Graph Definition](repo:docs/concept/skill-graph/context-and-views.en.md#sec-orientation) describes guided entry and direct assessment attempts.
 
 If any orientation goals are open in the selected working scope, ordinary entry offers only those goals while the learner has neither curricular progress nor an active curricular goal there. The learner can also choose an available assessment directly.
 
