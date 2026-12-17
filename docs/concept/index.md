@@ -34,7 +34,7 @@ A learning promise describes what learners will be able to do independently. The
 
 A learner may pass a goal directly or receive [recognition under R1–R5](skill-graph/completion-semantics-clarification-2026-11-04.md). If work is no longer needed in a particular scope, that fact alone supplies no individual evidence. In the [Hessian physics E.1 pilot](skill-graph/assessment-gated-completion.md#sec-unit-assessment-example), disabled by default, passing all four parts A–D of the selected version completes the explicitly chosen unit assignment. The [general proposal for unit assessment](skill-graph/unit-assessment-discussion-2026-11-19.de.md) remains open.
 
-[Curriculum quality and human trials](curriculum-quality-and-human-trial.en.md) distinguishes machine quality checks through M7 from trials with learners. Demonstrating learning effectiveness requires separate evidence.
+[Curriculum quality and human trials](curriculum-quality-and-human-trial.en.md) distinguishes machine quality checks through M7, the milestones M8 for the map of a course and M9 for the learning in its blocks, and trials with learners. Demonstrating learning effectiveness requires separate evidence.
 
 ## How do the coach and backend work together?
 
@@ -91,7 +91,7 @@ Das Lernversprechen beschreibt, was Lernende selbstständig können sollen. Der 
 
 Eine Person kann ein Ziel selbst bestehen oder unter den [Regeln R1–R5 eine Anerkennung erhalten](skill-graph/completion-semantics-clarification-2026-11-04.md). Entfällt eine Arbeit im persönlichen Umfang, entsteht daraus allein kein Einzelbeleg. Im standardmäßig ausgeschalteten [Pilotprojekt zu Physik E.1 in Hessen](skill-graph/assessment-gated-completion.de.md#sec-unit-assessment-example) endet der ausdrücklich gewählte Einheitenauftrag, sobald alle vier Teile A–D der passenden Fassung bestanden sind. Der [allgemeine Vorschlag zum Einheitenabschluss](skill-graph/unit-assessment-discussion-2026-11-19.de.md) bleibt offen.
 
-Das Konzept zu [Curriculumqualität und Erprobung](curriculum-quality-and-human-trial.md) trennt die maschinelle Qualitätssicherung bis M7 von der Erprobung mit Lernenden. Für einen Wirksamkeitsnachweis braucht es eigene Belege.
+Das Konzept zu [Curriculumqualität und Erprobung](curriculum-quality-and-human-trial.md) unterscheidet die maschinelle Qualitätssicherung bis M7, die Meilensteine M8 für die Karte eines Kurses und M9 für das Lernen in seinen Bausteinen sowie die Erprobung mit Lernenden. Für einen Wirksamkeitsnachweis braucht es eigene Belege.
 
 ## Wie arbeiten Coach und Backend zusammen?
 

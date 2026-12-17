@@ -26,7 +26,7 @@ Eine abgegrenzte, veröffentlichte Instanz eines Skill-Graphen: eine nach Fach u
 
 *EN: Canonical landscape* — siehe [Canonical Gymnasium Rollout Policy](repo:docs/concept/skill-graph/canonical-gymnasium-rollout.md)
 
-Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
+Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Er soll die Inhalte aller Länder vereinen, und jedes Land wählt daraus aus (Entscheidung vom 16. Dezember 2026, noch nicht umgesetzt). Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
 
 ### Wurzelcurriculum und Curriculum-Manifest {unnumbered=true}
 
@@ -153,7 +153,7 @@ Zur Prüfung gehören eindeutige und auflösbare Ziel-IDs sowie die Zyklenfreihe
 
 *EN: Motivation anchor* — siehe [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-Ein Orientierungsziel eröffnet ein Fach, einen Kurs oder eine Einheit. Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
+Ein Orientierungsziel eröffnet ein Fach, einen Kurs oder eine Einheit, künftig nur noch den Kurs und Ordner mit eigener, größerer Frage (Entscheidung vom 17. Dezember 2026). Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
 
 ### Terminales Autonomieziel {unnumbered=true}
 
@@ -177,7 +177,7 @@ Eine Planeinheit ordnet den Stoff im gemeinsamen Plan eines Landes und Dauermode
 
 *EN: Subject unit* — siehe [Lerneinheiten](repo:docs/concept/skill-graph/learning-units.md)
 
-Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
+Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Im kanonischen Kurs ist sie ein **Baustein**: Er vermittelt eine Idee und endet mit einer eigenen Abschlussaufgabe (entschieden am 16. Dezember 2026, noch nicht umgesetzt). Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
 
 ### Lernversprechen {unnumbered=true}
 

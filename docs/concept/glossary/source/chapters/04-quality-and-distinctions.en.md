@@ -34,7 +34,7 @@ A *Graph-Validation-Rollout* rule with a stable ID enforced by the CI validator,
 
 *DE: Reifegrad* — see [Curriculum Quality](repo:docs/qa-ci/curriculum-quality-maturity-and-routes.md) and [Quality and Human-Trial Concept](repo:docs/concept/curriculum-quality-and-human-trial.md)
 
-A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
+A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. For a whole course, M8 “The map stands” and M9 “The learning holds” are added, M9 first for the single building block (decided on 17 December 2026, not yet built). Linear Algebra holds M8 under the criteria of 12 December. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
 
 `M7` reports the status of machine quality assurance. Practical trials by Curriculum Champions are documented separately. Whether learners make greater progress is a further question that requires evidence of effectiveness.
 

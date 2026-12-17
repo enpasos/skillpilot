@@ -34,7 +34,7 @@ Eine *Graph-Validation-Rollout*-Regel mit stabiler ID im CI-Validator, z. B. `GV
 
 *EN: Maturity level* — siehe [Curriculum-Qualität](repo:docs/qa-ci/curriculum-quality-maturity-and-routes.md) und [Qualitäts- und Erprobungskonzept](repo:docs/concept/curriculum-quality-and-human-trial.md)
 
-Der Reifegrad gilt für einen benannten Umfang und Inhaltsstand. Die Skala reicht für einen einzelnen QA-Scope von `M0` bis `M4`, für ein Curriculum von `M0` bis `M7`. Mit `M5` sind die Kernprüfungen der Qualitätssicherung erfüllt. `M6` ergänzt die Prüfung der Lernkarten. `M7` verlangt zusätzlich die vertiefte maschinelle Prüfung der Beschreibungen, Verständnisprofile, Atomarität, Kartenentscheidungen und Visualisierungen sowie die vorgesehenen Fachprüfungen.
+Der Reifegrad gilt für einen benannten Umfang und Inhaltsstand. Die Skala reicht für einen einzelnen QA-Scope von `M0` bis `M4`, für ein Curriculum von `M0` bis `M7`. Für einen ganzen Kurs kommen M8 „Die Karte steht“ und M9 „Das Lernen trägt“ dazu, M9 zuerst für den einzelnen Baustein (beschlossen am 17. Dezember 2026, noch nicht umgesetzt). Lineare Algebra trägt M8 nach den Kriterien vom 12. Dezember. Mit `M5` sind die Kernprüfungen der Qualitätssicherung erfüllt. `M6` ergänzt die Prüfung der Lernkarten. `M7` verlangt zusätzlich die vertiefte maschinelle Prüfung der Beschreibungen, Verständnisprofile, Atomarität, Kartenentscheidungen und Visualisierungen sowie die vorgesehenen Fachprüfungen.
 
 `M7` beschreibt den Stand der maschinellen Qualitätssicherung. Die praktische Erprobung durch Curriculum Champions wird gesondert dokumentiert. Ob Lernende dadurch mehr oder besser lernen, ist eine weitere Frage und erfordert eigene Wirksamkeitsnachweise.
 

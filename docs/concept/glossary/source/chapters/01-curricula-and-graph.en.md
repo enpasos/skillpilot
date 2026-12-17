@@ -26,7 +26,7 @@ Use *skill graph* when the point is the model, *skill landscape* when the point 
 
 *DE: kanonische Landschaft* — see [Canonical Gymnasium Rollout Policy](repo:docs/concept/skill-graph/canonical-gymnasium-rollout.md)
 
-SkillPilot maintains a shared catalog for each subject and school type. Different Länder may teach the same goal in different years or courses. Applicability metadata (`applicability`) and composition views express these differences. The goal ID stays the same.
+SkillPilot maintains a shared catalog for each subject and school type. It is to unite the content of all Länder, and each Land selects from it (decision of 16 December 2026, not yet built). Different Länder may teach the same goal in different years or courses. Applicability metadata (`applicability`) and composition views express these differences. The goal ID stays the same.
 
 ### Root curriculum and curriculum manifest {unnumbered=true}
 
@@ -153,7 +153,7 @@ Validation checks that goal IDs are unique, references resolve and `contains`, `
 
 *DE: Motivationsanker* — see [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-An orientation goal opens a subject, course or unit. It uses a concrete question to show why the topic matters. All topic areas in the coach’s overview are part of what lies ahead. A learner’s curiosity can start the conversation without committing them to a direction. Route checks examine which goals connect to this opening.
+An orientation goal opens a subject, course or unit, in future only the course and folders with a larger question of their own (decision of 17 December 2026). It uses a concrete question to show why the topic matters. All topic areas in the coach’s overview are part of what lies ahead. A learner’s curiosity can start the conversation without committing them to a direction. Route checks examine which goals connect to this opening.
 
 ### Terminal autonomy goal {unnumbered=true}
 
@@ -177,7 +177,7 @@ A plan unit organizes content in the shared plan for a Land and a given program 
 
 *DE: Fachliche Einheit* — see [Learning Units](repo:docs/concept/skill-graph/learning-units.md)
 
-A subject unit groups goals around a question learners will be able to answer independently. A unit in the shared subject catalog holds together even when different Länder schedule it at different times. It may have goals of its own and child units. Its own goals are those that belong to none of its child units.
+A subject unit groups goals around a question learners will be able to answer independently. In the canonical course it is a **building block**: it teaches one idea and ends with its own closing task (decided on 16 December 2026, not yet built). A unit in the shared subject catalog holds together even when different Länder schedule it at different times. It may have goals of its own and child units. Its own goals are those that belong to none of its child units.
 
 ### Learning promise {unnumbered=true}
 
