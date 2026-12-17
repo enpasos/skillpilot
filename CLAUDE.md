@@ -67,8 +67,10 @@ working order, a map readable on laptop and phone, and one independent
 reading of the whole. It then appears under "Lernkarte erkunden". M9 is
 awarded to the single block first: the path can be walked, the closing task
 proves the ability, the path has been walked through in chat, and the review
-is independent. It unlocks and disables nothing. Decided, not built. Until
-then the criteria of 12 December stay in force for the existing M8 of Linear
+is independent. It unlocks and disables nothing. Award and display are
+decided, not built. The public map is built for Linear Algebra: the Cockpit
+without signing in (`app/src/utils/publicLearningMap.ts`). Until the award
+follows the criteria of 12 December stay in force for the existing M8 of Linear
 Algebra. Earlier decisions that name M8 as the target for reviewed units mean
 M9. Sprint goals and the dashboard keep their measure until the Product Owner
 changes it. See the decision at the top of `AGENTS.md`.

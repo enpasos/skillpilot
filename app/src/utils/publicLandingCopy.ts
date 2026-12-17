@@ -76,9 +76,9 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
     },
     curricula: {
       title: 'Curricula & Lernziele',
-      description: 'Erkunde SkillGraphs und Lernzielbücher oder hilf mit, Curricula praxistauglich zu machen.',
+      description: 'Erkunde Lernkarten und Lernzielbücher oder hilf mit, Curricula praxistauglich zu machen.',
       mapVideoAction: 'Physik-Lernkarte ansehen · 1 Min.',
-      explorerAction: 'SkillGraph erkunden',
+      explorerAction: 'Lernkarte erkunden',
       goalBookAction: 'Lernzielbuch',
       comicsAction: 'Ideen-Comics',
       championsAction: 'Curriculum-Champion werden',
@@ -122,9 +122,9 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
     },
     curricula: {
       title: 'Curricula & learning goals',
-      description: 'Explore SkillGraphs and learning goal books, or help make curricula work in practice.',
+      description: 'Explore learning maps and learning goal books, or help make curricula work in practice.',
       mapVideoAction: 'Watch the physics map tour · 1 min',
-      explorerAction: 'Explore SkillGraph',
+      explorerAction: 'Explore the learning map',
       goalBookAction: 'Learning goal book',
       comicsAction: 'Idea comics',
       championsAction: 'Become a Curriculum Champion',

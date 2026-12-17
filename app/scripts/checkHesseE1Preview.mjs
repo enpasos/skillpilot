@@ -326,7 +326,7 @@ async function enterMapScope(page, dialog, scopeId, title, language = 'de') {
       && current.querySelector('.lum-flow--idle')
   }, scopeId, { timeout: 10000 })
   const requestedBoard = board.and(dialog.locator('[data-scope-id="' + scopeId + '"]'))
-  const drill = dialog.getByRole('button', { name: language === 'de' ? `In ${title} hineinzoomen` : `Zoom into ${title}`, exact: true })
+  const drill = dialog.getByRole('button', { name: language === 'de' ? `${title} öffnen` : `Open ${title}`, exact: true })
   // The first board may still be the root while the routed selection travels
   // to its parent. Wait for the destination or its actual drill control.
   const e1Match = /^(.*:structure:)physics-e1-(?:motion|uniform-motion|accelerated-and-free-fall|air-and-vacuum|two-motions)$/.exec(scopeId)
@@ -343,7 +343,7 @@ async function enterMapScope(page, dialog, scopeId, title, language = 'de') {
     && e1ChildUnits.some(([child]) => actualScope === e1Match[1] + child)) {
     // Routed assessments open their actual child. Use the same visible up
     // control as the learner before entering the parent or a sibling child.
-    await dialog.getByRole('button', { name: language === 'de' ? 'Eine Ebene auftauchen' : 'Go up one level', exact: true }).click()
+    await dialog.getByTestId('learning-map-up').click()
     await board.and(dialog.locator('[data-scope-id="' + e1Match[1] + 'physics-e1-motion"][aria-busy="false"]')).waitFor()
   }
   if (await board.getAttribute('data-scope-id') !== scopeId) {
@@ -657,30 +657,30 @@ async function checkGuidedUnitEntry(duration) {
     const actualAssessmentChild = e1ChildScope(section, 'physics-e1-two-motions')
     await checkMapSurface(page, map, { scopeId: actualAssessmentChild, title: 'Zwei Bewegungen zugleich' })
     assert.equal(await map.getByTestId('native-cockpit-map').getAttribute('data-selected-goal-id'), tasks.B.id)
-    await map.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+    await map.getByTestId('learning-map-up').click()
     await checkMapSurface(page, map, { scopeId: section, title: 'E.1 Bewegungen und ihre Beschreibung' })
     const direction = duration === 'G8' ? 'RIGHT' : 'DOWN'
     const firstGoalId = e1ChildScope(section, 'physics-e1-uniform-motion')
     if (direction === 'DOWN') {
       await enterMapScope(page, map, e1ChildScope(section, 'physics-e1-accelerated-and-free-fall'), 'Freier Fall schwerer Kugeln')
       await map.getByRole('button', { name: 'Lernrichtung drehen', exact: true }).click()
-      await map.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+      await map.getByTestId('learning-map-up').click()
       await checkMapSurface(page, map, { scopeId: section, title: 'E.1 Bewegungen und ihre Beschreibung' })
     }
     await checkUnitEntryOrder(page, map, unit.orientationGoalId, firstGoalId, parentMapCardCount, direction,
       e1ChildUnits.map(([child]) => e1ChildScope(section, child)))
-    await map.getByRole('button', { name: 'In Freier Fall schwerer Kugeln hineinzoomen', exact: true }).press('Enter')
+    await map.getByRole('button', { name: 'Freier Fall schwerer Kugeln öffnen', exact: true }).press('Enter')
     await checkMapSurface(page, map, { scopeId: section.replace(/physics-e1-motion$/, 'physics-e1-accelerated-and-free-fall'),
       title: 'Freier Fall schwerer Kugeln' })
     await checkUnitEntryOrder(page, map, childMaterial.unit.orientationGoalId, childMaterial.guidedStudyOrder[0], freeFallMapCardCount(childMaterial), direction, childMaterial.guidedStudyOrder)
     assert.equal(await map.getByTestId('native-cockpit-map').getAttribute('data-selected-goal-id'), tasks.B.id)
     await map.locator('.lum-canvas[aria-busy="false"]').waitFor()
-    await map.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+    await map.getByTestId('learning-map-up').click()
     await checkMapSurface(page, map, { scopeId: section, title: 'E.1 Bewegungen und ihre Beschreibung' })
     assert.equal(await map.getByTestId('native-cockpit-map').getAttribute('data-selected-goal-id'), tasks.B.id)
     // The parent now has unit-order context arrows. Preserve the ordinary
     // learning-arrow/style regression on its real child-owned subject board.
-    await map.getByRole('button', { name: 'In Freier Fall schwerer Kugeln hineinzoomen', exact: true }).click()
+    await map.getByRole('button', { name: 'Freier Fall schwerer Kugeln öffnen', exact: true }).click()
     await checkMapSurface(page, map, { scopeId: e1ChildScope(section, 'physics-e1-accelerated-and-free-fall'),
       title: 'Freier Fall schwerer Kugeln' })
     const board = map.getByTestId('learning-map-board')
@@ -1077,7 +1077,7 @@ async function checkUnitAndChildCards(duration) {
       await enterMapScope(page, dialog, rotationScope, 'Freier Fall schwerer Kugeln')
       await checkInitialEntryViewport(page, rotationScope, childMaterial.unit.orientationGoalId)
       await dialog.getByRole('button', { name: 'Lernrichtung drehen', exact: true }).click()
-      await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+      await dialog.getByTestId('learning-map-up').click()
       await checkMapSurface(page, dialog, { scopeId: section, title: 'E.1 Bewegungen und ihre Beschreibung' })
       await checkInitialEntryViewport(page, section, unit.orientationGoalId)
     }
@@ -1087,7 +1087,7 @@ async function checkUnitAndChildCards(duration) {
     await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
     await enterMapScope(page, dialog, childSection, 'Freier Fall schwerer Kugeln')
     await checkInitialEntryViewport(page, childSection, childMaterial.unit.orientationGoalId)
-    await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+    await dialog.getByTestId('learning-map-up').click()
     await checkMapSurface(page, dialog, { scopeId: section, title: 'E.1 Bewegungen und ihre Beschreibung' })
     await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
     // The explicit resource node opens its content in the Cockpit; the map itself only shows the graph.

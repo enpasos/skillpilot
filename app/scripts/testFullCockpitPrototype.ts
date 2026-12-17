@@ -345,7 +345,7 @@ try {
     const drill = await open(1440, motion)
     const drillComparison = drill.getByTestId('full-cockpit-comparison')
     await openMap(drill, data.mathScopeId)
-    await drill.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+    await drill.getByTestId('learning-map-up').click()
     await drill.locator(`.lum-canvas[data-scope-id="${data.mathLandscapeId}"][aria-busy="false"]`).waitFor()
     const unit = drill.locator(`[data-entry-id="${data.contextId}"] .lum-node-main`)
     assert.equal(await drillComparison.getAttribute('data-selected-goal-id'), data.ordinaryId)
