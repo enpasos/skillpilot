@@ -674,7 +674,16 @@ for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
     const unit = projected.learner.units.find(item => item.id === unitId)
     assert(unit, view.viewId + '/' + unitId)
     const own = [...placement.tasks].filter(([taskId, place]) => place.unitId === unitId && taskId !== forceBalanceTask).map(([taskId]) => taskId).sort()
-    assert.deepEqual(own, [...taskIds].sort(), view.viewId + '/' + unitId)
+    // The resistance task is already authored at the circuit, alongside the two tasks moved from year 8.
+    const expectedTasks = [...taskIds]
+    if (unitId === 'physics-he-seki-electricity-circuits') {
+      const component = 'af4ed192-0202-509a-8e01-8c23844aa54c'
+      const place = placement.tasks.get(component)!
+      assert.deepEqual([place.rule, place.sectionId, place.unitId], ['stays', unitId, unitId], view.viewId)
+      assert(unit.ownGoalIds.includes(component), view.viewId)
+      expectedTasks.push(component)
+    }
+    assert.deepEqual(own, expectedTasks.sort(), view.viewId + '/' + unitId)
     for (const taskId of taskIds) {
       const place = placement.tasks.get(taskId)!
       assert.deepEqual([place.rule, place.sectionId], ['moves', source], view.viewId + '/' + taskId)

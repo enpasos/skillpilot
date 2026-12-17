@@ -2301,9 +2301,25 @@ public class LearnerService {
     }
 
     private SrsCardScope reviewedCardScope(GoalProjection projection, String deck) {
-        return SrsCardScope.forDeck(deck, projection.compositionViewIds(),
+        var scope = SrsCardScope.forDeck(deck, projection.compositionViewIds(),
                 () -> countedCardOriginGoals(projection),
                 projection.learningScope() == null ? Set.of() : projection.learningScope().requiredByPaths().keySet());
+        LearningGoal goal = projection.visibleGoals().get(deck);
+        if (goal == null) goal = landscapeService.getGoalDefinition(deck); // stored deck after a course change
+        if (goal == null || goal.getExtendedData() == null
+                || !goal.getExtendedData().containsKey("regularOriginCardIds")) return scope;
+        if (scope.wholeDeck() || !scope.cards().isEmpty()
+                || !(goal.getExtendedData().get("regularOriginCardIds") instanceof List<?> ids)
+                || ids.isEmpty() || ids.stream().anyMatch(id -> !(id instanceof String key) || key.isBlank())) {
+            throw new IllegalStateException("Invalid or conflicting regularOriginCardIds on " + deck);
+        }
+        // Every origin of a listed card must be a regular target. An implicit prerequisite never qualifies.
+        // The usual release check still waits for mastery of each counted origin.
+        var cards = ids.stream().map(String.class::cast).collect(Collectors.toUnmodifiableSet());
+        var regular = new HashSet<>(projection.regularTargetGoalIds());
+        regular.removeAll(projection.prerequisiteOnlyGoalIds());
+        if (projection.learningScope() != null) regular.retainAll(projection.learningScope().seedAtomicGoalIds());
+        return new SrsCardScope(false, cards, cards, Set.copyOf(regular), Set.of());
     }
 
     private Set<String> countedCardOriginGoals(GoalProjection projection) {

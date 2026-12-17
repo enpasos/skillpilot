@@ -70,7 +70,10 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
         var moved = stage.equals("SekII") ? Set.of(CURRENT, CURRENT_TASK, CHARGE,
                 "b77a7e93-22f9-5722-a4cc-f18a149ab030") : Set.of(CURRENT, CURRENT_TASK);
         // The combined stages now teach oscillations and waves here, after the colour comparison.
-        Set<String> added = new LinkedHashSet<>();
+        // New selections also pick up the charge estimate, deck and lab task alongside
+        // the capacitor. Its mathematical preparations belong to the Mathematics plan.
+        Set<String> added = new LinkedHashSet<>(List.of("6d9cfc4f-2464-5ca6-9e50-361fa4cf658e",
+                "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c", "bba51b09-e00f-5ee2-ad45-64b88327d54e"));
         Set<String> leftDestination = new LinkedHashSet<>();
         if (stage.equals("CrossStage")) {
             added.addAll(List.of("d03f1cb6-c224-53db-ad91-76cc7827978d",
@@ -92,6 +95,8 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             assertThat(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(exercises)))
                     .doesNotContainAnyElementsOf(fieldTasks);
             added.add("627f0953-1c61-5215-922e-158b39b78428");
+            // Without Sek I, resistance has its first learning place before the capacitor.
+            added.add("14fc5a25-0c9b-510f-8bdc-b3ec14704d07");
 
             // The cart now has its own unit. The subject opening, reading diagrams and the
             // subsequent acceleration goal belong directly to Q11, outside induction as well.

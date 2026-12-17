@@ -4,6 +4,16 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 17. Dezember 2026 – Wann soll der Blitz die Solarzelle treffen?
+
+**Neu abgenommen nach M9** ist noch kein Baustein. Für die einzelnen Bausteine steht die unabhängige Prüfung im neuen Zuschnitt aus.
+
+**Was können Lernende zeigen?** Am Stromverlauf unterscheiden sie die schnellste Zunahme von der größten Ladung. Sie verbinden das Ergebnis mit der Bewegung der Zelle und bestimmen selbst, wie weit sie den Startort verschieben müssen.
+
+**Wo kann der Weg stocken?** Ein Strommessgerät zeigt, wie schnell sich die Ladung ändert. Die [Laboraufgabe](weg-a-aenderung-und-bestand.md) verlangt auch das Vorzeichen, die Anfangsladung und eine begründete Aussage zur Messlücke. Wer den Strom am Ende der Messung mit null gleichsetzt, unterschätzt die Anfangsladung.
+
+**Was ist belegt?** Zehn Matheaufgaben und zwei Physikaufgaben führen zur [unbekannten Anwendung](weg-a-lichtblitz.md). Im LK kommt die Differenzialgleichung der Entladung dazu. Eine unabhängige KI löste die Aufgabe mit dem Vorwissen des reinen Physikkurses. Die [Simulation im Coach-Chat](https://github.com/enpasos/skillpilot/actions/runs/49976689524/job/154047780995) gelang im gemeinsamen Grundkurs ohne Land mit und ohne AutoPilot, einschließlich Karten, Pause und Fortsetzung. Die Erprobung mit einer erwachsenen Person ist offen.
+
 ## 17. Dezember 2026 – Wo muss die Kamera starten?
 
 **Was gelingt?** Wer eine Fahrt misst und eine Umkehr im Diagramm erkennt, kann vom gewünschten Endort auf den Startort zurückrechnen. Die [gemeinsame Aufgabe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-camera-v1/README.md) verlangt zusätzlich die Deutung einer fremden Zeitrechnung.

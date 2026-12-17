@@ -118,9 +118,26 @@ for (const deck of inventory.decks) for (const reference of deck.references) {
 }
 assert.equal(inventory.decks.length, inventory.summary.memoryGoals)
 assert.equal(deckReferences, inventory.summary.deckReferences)
-// One further bilingual deck accompanies the first regular use of mean acceleration.
-assert.equal(inventory.summary.memoryGoals, 15)
-assert.equal(inventory.summary.deckReferences, 26)
+// Keep the 15 earlier decks and 26 references. Two bilingual circuit decks and the
+// English edition of Fields Q1 add five references. Both languages use the same cards.
+const circuitDecks = [
+  ['69f0038a-6e2b-55b5-8ff0-d2ea8852e793', 'fields_q1', Array.from({ length: 14 }, (_, i) =>
+    'physics_q1_c' + String(i + 1).padStart(2, '0'))],
+  ['616e5896-9ad0-53a4-96ca-4c941aebe431', 'resistance_pairs', ['physics_resistance_pairs_state', 'physics_resistance_pairs_ammeter']],
+  ['3701f1c3-aa3d-59e9-8cfc-cac6df053f0c', 'discharge_record', ['physics_discharge_record_tail', 'physics_discharge_record_capacitance']],
+] as const
+assert.equal(inventory.summary.memoryGoals, 15 + 2)
+assert.equal(inventory.summary.deckReferences, 26 + 5)
+for (const [goalId, name, cardIds] of circuitDecks) {
+  const decks = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === goalId)
+  assert.equal(decks.length, 1, name)
+  assert.equal(decks[0].landscapeId, '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a')
+  assert.deepEqual(decks[0].references, ['de', 'en'].map(lang => {
+    const file = 'de_gymnasium_physics_flashcards_' + name + '.' + lang + '.json'
+    return { field: lang === 'de' ? 'vocabularySource' : 'vocabularySourceEn', reference: '/data/' + file,
+      path: 'curricula/DE/Gymnasium/memory-decks/' + file, deckId: 'de_gymnasium_physics_' + name, cardIds }
+  }), name)
+}
 const mv = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === '39eb74b9-41fa-5980-87d9-aaf819d9fc8b')
 assert.equal(mv.length, 1)
 assert.deepEqual(mv[0].references.map((r: { field: string; deckId: string; reference: string }) =>

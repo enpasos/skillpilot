@@ -41,7 +41,11 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert(files.has(resolve(root, 'curricula', entry)), entry)
   }
   assert.equal(input.expected.units.length, 85)
-  assert.equal(new Set(input.expected.units.flatMap(u => u.goalIds)).size, 501)
+  assert.equal(new Set(input.expected.units.flatMap(u => u.goalIds)).size, 503)
+  for (const [unitId, key] of [['S3.02', '14fc5a25'], ['S3.09', '6d9cfc4f']]) {
+    const owners = input.expected.units.filter(u => u.goalIds.some(id => id.startsWith(key + '-')))
+    assert.deepEqual(owners.map(u => u.id), [unitId])
+  }
   const unit = input.actual.units.find(u => u.id === 'S1.06')!
   const profiles = unit.projections
   assert.deepEqual(new Set(profiles.map(p => p.jurisdiction)), new Set(['DE', ...KNOWN_JURISDICTIONS]))
@@ -504,6 +508,27 @@ test('Motion evidence applies only to the independently reviewed learner project
   const otherThan = (key: string) => reviewed.filter(id => id !== key)
   const surviving = (reviews: typeof input.reviews) =>
     accepted(evaluateLearningFlowQuality({ ...input, reviews })).sort()
+  // Changing the order while keeping the same set of prerequisite goals invalidates
+  // both profiles using the GK view. The earlier order is for replay only.
+  const pathReport = '/math-physics-learning-flow-20261216-path-a-v1/motion-paths'
+  assert.equal(input.reviews.length, 460)
+  const missingPathReview = motionReviews(root, unit, { ...inputs,
+    exists: file => !file.endsWith(pathReport + '.md') && inputs.exists(file) })
+  assert.equal(missingPathReview.length, 460 - 55)
+  assert.equal(surviving(missingPathReview).length, reviewed.length - 55)
+  const staleDelta = motionReviews(root, unit, { ...inputs,
+    readText: file => inputs.readText(file) + (file.endsWith(pathReport + '.actual.json') ? ' ' : '') })
+  assert.deepEqual(surviving(staleDelta), [])
+  const reversed = motionReviews(root, unit, { ...inputs, readText(file) {
+    const text = inputs.readText(file)
+    if (!file.endsWith('/physik/de-ni-gk.view.json')) return text
+    const mapping = '2bb4bb91-7929-483a-b735-44275f6b5cdc'
+    const ratio = 'c1f50bcc-7848-4e49-b9de-0ec030cc6bca'
+    return text.replace(mapping, 'swap-first').replace(ratio, mapping).replace('swap-first', ratio)
+  } })
+  const independent = reviewed.filter(key => !key.includes('de-ni-gym-physics-gk'))
+  assert.equal(independent.length, reviewed.length - 2)
+  assert.deepEqual(surviving(reversed), independent)
   // Earlier chat and assessment traces cannot stand in for the combined task or vice versa.
   const partialKeys = profiles.filter(p => !combined.includes(p)).map(p => p.key).sort()
   for (const suffix of ['/chat-motion-closing.json', '/math-physics-learning-flow-20261216-camera-v1/assessment.md']) {

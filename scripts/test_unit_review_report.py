@@ -92,6 +92,16 @@ class Findings(unittest.TestCase):
         self.assertEqual(found["noTask"], ["g6"])
         self.assertEqual(by_id(self.report())["child"]["findings"]["noTask"], ["c1"])
 
+    def test_empty_coverage_leaves_prerequisites_without_a_task(self):
+        self.goals["t1"]["nodeKind"] = "exam"
+        self.goals["t1"]["examData"]["coveredGoalIds"] = []
+        field = by_id(self.report(bound=6))["field"]
+        self.assertEqual(len(field["findings"]["noTask"]), 7)
+        self.assertTrue(all(not entry["tasks"] for entry in field["goals"]))
+        self.assertEqual(field["firstCut"]["tasksCoveringNoGoalHere"], ["t1"])
+        del self.goals["t1"]["examData"]["coveredGoalIds"]
+        self.assertEqual(by_id(self.report())["field"]["findings"]["noTask"], ["g6"])
+
     def test_rows_requires_and_tasks_of_a_goal(self):
         goals = {entry["id"]: entry for entry in by_id(self.report())["field"]["goals"]}
         self.assertEqual(goals["g1"]["rows"], {"T1": 2})

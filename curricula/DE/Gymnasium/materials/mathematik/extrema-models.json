@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "6947245e-6bd7-52d7-9bc2-0c60cfa447c5",
+      "de": {
+        "title": "Wo liegt die Spitze?",
+        "prompt": "Der Graph von $p(x)=-x^3+ax$ soll an der Stelle $x=2$ einen Hochpunkt haben. Bestimme $a$. Warum genügt es noch nicht, nur eine waagerechte Tangente nachzuweisen? Zeige ohne die zweite Ableitung, dass dein Wert wirklich passt.",
+        "hint": "Welche Steigung brauchst du an der Stelle 2 und welche Vorzeichen unmittelbar davor und danach?",
+        "solution": "$p^\\prime(x)=-3x^2+a$ muss an der Stelle 2 null sein. Aus $-12+a=0$ folgt $a=12$. Jetzt ist $p^\\prime(x)=3(2-x)(2+x)$. Der Faktor $2+x$ bleibt nahe 2 positiv, während $2-x$ von positiv zu negativ wechselt. Damit wächst die Funktion unmittelbar vor dem Hochpunkt $(2\\mid16)$ und fällt direkt danach. Eine waagerechte Tangente allein wäre auch bei einem Tief- oder Sattelpunkt möglich.",
+        "evidenceCriteria": [
+          "Die notwendige Steigungsbedingung bestimmt den Parameter.",
+          "Das Vorzeichenverhalten bestätigt die geforderte Art des Extrempunkts."
+        ]
+      },
+      "en": {
+        "title": "Where is the peak?",
+        "prompt": "The graph of $p(x)=-x^3+ax$ must have a local maximum at $x=2$. Find $a$. Why is establishing a horizontal tangent alone insufficient? Verify that your value works without using the second derivative.",
+        "hint": "What slope do you need at 2 and what signs do you need just before and after it?",
+        "solution": "$p^\\prime(x)=-3x^2+a$ must vanish at 2. Solving $-12+a=0$ gives $a=12$. Now $p^\\prime(x)=3(2-x)(2+x)$. Near 2 the factor $2+x$ stays positive while $2-x$ changes from positive to negative. So the function rises just before the local maximum at $(2\\mid16)$ and falls immediately afterwards. A horizontal tangent could also occur at a minimum or a stationary point of inflection.",
+        "evidenceCriteria": [
+          "The necessary slope condition determines the parameter.",
+          "The sign pattern confirms that the extremum has the required type."
+        ]
+      }
+    },
+    {
+      "goalId": "250daae6-58fd-59e4-8a11-f994e789ee47",
+      "de": {
+        "title": "Eine verdrehte Skala",
+        "prompt": "Der Graph von $f$ steigt bis zu seinem Hochpunkt $(2\\mid5)$ und fällt danach. Bei $x=4$ wechselt er in $(4\\mid3)$ von Rechts- zu Linkskrümmung. Eine Anzeige verwendet stattdessen $g(x)=a f(x)+b$. Beim Hochpunkt von $f$ zeigt sie $-4$, beim Wendepunkt $0$. Bestimme die Skala. Was geschieht mit den Punkten, der Monotonie und der Krümmung?",
+        "hint": "Wie ändern sich die Unterschiede der angezeigten Werte, wenn du überall dieselbe Zahl addierst?",
+        "solution": "Zwischen den Punkten nimmt $f$ um 2 ab, die Anzeige um 4 zu. Also ist $a=-2$. Aus $-2\\cdot3+b=0$ folgt $b=6$. Alle Höhenunterschiede verdoppeln sich und wechseln ihre Richtung, anschließend liegt die Nulllinie von $f$ auf der Höhe 6 der Anzeige. Die Stellen bleiben gleich. Aus dem Hochpunkt wird ein Tiefpunkt $(2\\mid-4)$. Der Graph von $g$ fällt zuerst und steigt danach. Beim Wendepunkt $(4\\mid0)$ wechselt er von Links- zu Rechtskrümmung. Beide Ableitungen ändern ihr Vorzeichen durch den Faktor $-2$.",
+        "evidenceCriteria": [
+          "Die beiden Werte bestimmen Streckung mit Spiegelung und Verschiebung.",
+          "Die Lösung erklärt die Wirkungen auf beide Punkte, Monotonie und Krümmung."
+        ]
+      },
+      "en": {
+        "title": "A reversed scale",
+        "prompt": "The graph of $f$ rises to its maximum at $(2\\mid5)$ and falls afterwards. At $x=4$ the graph changes from concave down to concave up at the point $(4\\mid3)$. A display uses $g(x)=a f(x)+b$ instead. It shows $-4$ at the maximum of $f$ and $0$ at the point of inflection. Determine the scale. What happens to the two points, monotonicity and concavity?",
+        "hint": "How does adding the same number to every reading affect the differences between readings?",
+        "solution": "Between the two points $f$ falls by 2 and the reading rises by 4, so $a=-2$. Solving $-2\\cdot3+b=0$ gives $b=6$. Vertical differences double and reverse direction, and a value of zero for $f$ becomes 6 on the display. The horizontal positions stay the same. The maximum becomes a minimum at $(2\\mid-4)$. The graph of $g$ falls first and then rises. At the point of inflection $(4\\mid0)$ it changes from concave up to concave down. The factor $-2$ reverses the signs of both derivatives.",
+        "evidenceCriteria": [
+          "The two readings determine the stretch, reflection and translation.",
+          "The solution explains what happens to both points, monotonicity and concavity."
+        ]
+      }
+    },
+    {
+      "goalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+      "de": {
+        "title": "Der fehlende Entwurf einer Rampe",
+        "prompt": "Eine Rampe steigt über eine waagerechte Strecke von sechs Metern von null auf einen Meter Höhe. Am Anfang und Ende verläuft sie waagerecht. Finde einen ganzrationalen Funktionsterm dritten Grades für die Höhe $h(x)$ in Metern auf $0\\le x\\le6$. Prüfe alle Bedingungen und ob die Rampe durchgehend ansteigt.",
+        "hint": "Setze $h(x)=ax^3+bx^2+cx+d$. Welche beiden Koeffizienten stehen schon durch den Anfang fest?",
+        "solution": "Aus $h(0)=0$ und $h^\\prime(0)=0$ folgt $d=c=0$. Am anderen Ende gilt $216a+36b=1$ und $108a+12b=0$. Die zweite Gleichung gibt $b=-9a$, die erste damit $-108a=1$. Es folgt $h(x)=-x^3/108+x^2/12$. Einsetzen ergibt $h(0)=0$ und $h(6)=-2+3=1$. Die Steigung $h^\\prime(x)=x(6-x)/36$ ist an den Enden null und dazwischen positiv. Die Rampe steigt also durchgehend an.",
+        "evidenceCriteria": [
+          "Die vier Anforderungen führen zu einem passenden Gleichungssystem und zum richtigen Funktionsterm.",
+          "Höhen, Steigungen und der Verlauf zwischen den Enden werden geprüft."
+        ]
+      },
+      "en": {
+        "title": "The missing ramp design",
+        "prompt": "A ramp rises from zero to one metre over a horizontal distance of six metres. It is horizontal at both ends. Find a cubic polynomial for its height $h(x)$ in metres on $0\\le x\\le6$. Check all conditions and whether the ramp rises throughout.",
+        "hint": "Start with $h(x)=ax^3+bx^2+cx+d$. Which two coefficients are already determined by the start?",
+        "solution": "From $h(0)=0$ and $h^\\prime(0)=0$ we obtain $d=c=0$. At the other end, $216a+36b=1$ and $108a+12b=0$. The second equation gives $b=-9a$, so the first yields $-108a=1$. This gives $h(x)=-x^3/108+x^2/12$. Checking gives $h(0)=0$ and $h(6)=-2+3=1$. The slope $h^\\prime(x)=x(6-x)/36$ is zero at both ends and positive in between. The ramp rises throughout.",
+        "evidenceCriteria": [
+          "The four requirements lead to an appropriate system of equations and the correct polynomial.",
+          "The answer checks the heights, slopes and behaviour between the endpoints."
+        ]
+      }
+    },
+    {
+      "goalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+      "de": {
+        "title": "Welches Modell schwingt weiter?",
+        "prompt": "Ein Rad mit Radius 1 dreht sich gleichmäßig. Für die Höhe einer Markierung am Rand relativ zur Radmitte stehen zwei Modelle zur Wahl. Der Drehwinkel $x$ ist im Bogenmaß angegeben. Vergleiche $p(x)=1-4x^2/\\pi^2$ und $q(x)=\\cos x$ hinsichtlich Symmetrie, Nullstellen, Extrempunkten und des Verlaufs über mehrere Umdrehungen. Wieso reichen die gemessene Höhe 1 bei $0$ und die Höhe 0 bei $\\pm\\pi/2$ nicht für die Entscheidung? Nenne einen aussagekräftigeren Messwinkel.",
+        "hint": "Wohin kehrt die Markierung nach einer vollen Umdrehung zurück?",
+        "solution": "Beide Graphen sind achsensymmetrisch zur senkrechten Achse, haben bei null ein Maximum mit dem Wert 1 und bei $\\pm\\pi/2$ Nullstellen. Die Parabel hat keine weiteren Nullstellen oder Extrempunkte und fällt für wachsendes positives $x$ unbegrenzt. Der Kosinus wiederholt sich nach $2\\pi$. Er hat bei $k\\pi$ abwechselnd Hoch- und Tiefpunkte mit den Werten 1 und $-1$ und bei $\\pi/2+k\\pi$ Nullstellen für ganze $k$. Nach einer Umdrehung ist $q(2\\pi)=1$, aber $p(2\\pi)=-15$. Nur der Kosinus beschreibt die wiederkehrende Auslenkung über viele Umdrehungen.",
+        "evidenceCriteria": [
+          "Der Vergleich erklärt die Gemeinsamkeiten an allen Messstellen und die unterschiedlichen weiteren Nullstellen und Extrempunkte.",
+          "Die Modellentscheidung nutzt die Wiederkehr und einen Winkel mit unterscheidbaren Vorhersagen."
+        ]
+      },
+      "en": {
+        "title": "Which model keeps oscillating?",
+        "prompt": "A wheel of radius 1 turns at constant angular speed. Two models describe the height of a mark on the rim relative to the centre as a function of angle $x$ in radians. Compare $p(x)=1-4x^2/\\pi^2$ and $q(x)=\\cos x$ in terms of symmetry, zeros, extrema and behaviour over several turns. The measured height is 1 at $0$ and 0 at $\\pm\\pi/2$. Why are these readings insufficient to choose between the models? Give a more informative angle.",
+        "hint": "Where is the mark again after one complete turn?",
+        "solution": "Both graphs are symmetric about the vertical axis, have a maximum of 1 at zero and vanish at $\\pm\\pi/2$. The parabola has no other zeros or extrema and decreases without bound as positive $x$ grows. Cosine repeats after $2\\pi$. Its maxima and minima alternate at $k\\pi$ with values 1 and $-1$, and its zeros occur at $\\pi/2+k\\pi$ for integers $k$. After one turn $q(2\\pi)=1$ but $p(2\\pi)=-15$. Only cosine captures the repeating displacement over many turns.",
+        "evidenceCriteria": [
+          "The comparison explains why both models fit the given measurements and how their other zeros and extrema differ.",
+          "The choice of model uses periodicity and an angle where the predictions differ."
+        ]
+      }
+    }
+  ]
+}

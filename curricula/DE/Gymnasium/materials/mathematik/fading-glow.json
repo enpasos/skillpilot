@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "ccd47872-4d9d-44db-8c8d-eda24019b502",
+      "de": {
+        "title": "Immer kleinere Schritte",
+        "prompt": "Du startest mit $1$ und verteilst ein Wachstum von $100\\,\\%$ pro Jahr auf $n$ gleich lange Schritte. In jedem Schritt kommt der Anteil $1/n$ des gerade vorhandenen Betrags hinzu. Die Endwerte nähern sich der natürlichen Basis $e$. Stelle den Term für das Jahresende auf. Was ergibt sich für $n=1$, $10$ und $10\\,000$? Gib eine Näherung für $e$ an und erkläre, warum der Betrag am Ende bei vielen Schritten größer als $2$ ist.",
+        "hint": "Welchen Faktor wendest du in jedem Schritt auf den aktuellen Betrag an?",
+        "solution": "Der Faktor ist $1+1/n$. Nach $n$ Schritten sind es $(1+1/n)^n$. Das ergibt $2$, ungefähr $2{,}594$ und ungefähr $2{,}71815$. Damit schätze ich $e$ auf $2{,}72$. Nach dem ersten Schritt wird auch der bis dahin entstandene Zuwachs mitvermehrt.",
+        "evidenceCriteria": [
+          "Die Antwort leitet den Endwert aus dem wiederholten Faktor her und ordnet die drei Zahlen den Schrittzahlen zu.",
+          "Sie erkennt den Zuwachs auf den Zuwachs und unterscheidet den Näherungswert von der exakten Basis."
+        ]
+      },
+      "en": {
+        "title": "Ever smaller steps",
+        "prompt": "Start with $1$ and spread a nominal annual growth rate of $100\\,\\%$ over $n$ equal steps. Each step adds $1/n$ of the amount at that point. The year-end values approach the natural base $e$. Give a formula for the year-end amount. What do you get for $n=1$, $10$ and $10\\,000$? Estimate $e$ and explain why the amount exceeds $2$ when there are many steps.",
+        "hint": "What factor do you apply to the current amount at each step?",
+        "solution": "The factor is $1+1/n$. After $n$ steps the amount is $(1+1/n)^n$. The results are $2$, about $2.594$ and about $2.71815$. I estimate $e$ as $2.72$. After the first step, earlier gains also earn a return.",
+        "evidenceCriteria": [
+          "The answer derives the year-end amount from repeated multiplication and matches the results to the step counts.",
+          "It explains growth on earlier gains and distinguishes an approximation from the exact base."
+        ]
+      }
+    },
+    {
+      "goalId": "3a5bf7e5-aacf-4666-b4fa-9868a1e6fcfb",
+      "de": {
+        "title": "Wie wird aus einer Steigung eine ganze Kurve?",
+        "prompt": "Bei $f(x)=e^x$ hat die Tangente an der Stelle $0$ die Steigung $1$. Für gleiche Schritte $h$ gilt $f(2+h)=e^2 f(h)$. Vergleiche die Sekanten mit Schritt $h$ von den Stellen $0$ und $2$ aus. Wie hängen die Tangentensteigungen zusammen? Funktioniert deine Überlegung auch für eine beliebige Stelle $x$?",
+        "hint": "Vergleiche zuerst die beiden Höhenunterschiede. Bei beiden Sekanten ist die waagerechte Strecke gleich.",
+        "solution": "Auch $f(2)=e^2 f(0)$. Damit ist der Höhenunterschied bei $2$ das $e^2$-Fache des Höhenunterschieds bei $0$. Nach dem Teilen durch $h\\ne0$ bleibt derselbe Faktor. Beim Übergang zur Tangente geht die Sekantensteigung bei $0$ gegen $1$, also ist sie bei $2$ gleich $e^2$. Für jede Stelle $x$ gilt analog $f(x+h)=e^xf(h)$. Deshalb ist die Tangentensteigung dort $e^x$, genau die Höhe des Graphen.",
+        "evidenceCriteria": [
+          "Der Vergleich der beiden Höhenunterschiede erklärt den Faktor für die Sekantensteigungen.",
+          "Die Antwort überträgt den Vergleich auf Tangenten und begründet die Aussage für beliebiges $x$."
+        ]
+      },
+      "en": {
+        "title": "From one slope to the whole curve",
+        "prompt": "For $f(x)=e^x$ the tangent slope at $0$ is $1$. For equal steps $h$ we have $f(2+h)=e^2 f(h)$. Compare the secants of step $h$ starting at $0$ and at $2$. How are the tangent slopes related? Would the same reasoning work at an arbitrary point $x$?",
+        "hint": "Compare the two vertical changes first. Both secants have the same horizontal step.",
+        "solution": "We also have $f(2)=e^2 f(0)$. Thus the vertical change at $2$ is $e^2$ times the vertical change at $0$. Dividing by $h\\ne0$ preserves this factor. As the secants approach the tangents the slope at $0$ tends to $1$, so the slope at $2$ is $e^2$. Likewise $f(x+h)=e^xf(h)$ at any $x$. The tangent slope there is $e^x$, exactly the height of the graph.",
+        "evidenceCriteria": [
+          "Comparing vertical changes explains the factor between the secant slopes.",
+          "The answer transfers the comparison to tangents and explains the result for arbitrary $x$."
+        ]
+      }
+    },
+    {
+      "goalId": "628928a6-4f48-54dc-952d-dec0e69dc856",
+      "de": {
+        "title": "Zwei Punkte mit gleichem Abstand zur Mitte",
+        "prompt": "Der Graph von $f(x)=e^x$ verläuft durch $(0\\mid1)$. Wo liegen die Punkte bei $x=3$ und $x=-3$? Erkläre, wie ihre Höhen zusammenhängen. Nutze das Muster, um den Verlauf auf der ganzen Zahlengeraden zu begründen. Für diese Kurve ist die Steigung überall so groß wie der Funktionswert. Was folgt daraus?",
+        "hint": "Was ergibt das Produkt der Höhen bei $x$ und $-x$?",
+        "solution": "Bei $3$ beträgt die Höhe $e^3\\approx20{,}09$, bei $-3$ etwa $0{,}0498$. Wegen $e^x e^{-x}=1$ sind die Höhen Kehrwerte. Da $e>1$ ist, wachsen die Werte nach rechts ohne Schranke, nach links nähern sie sich der Null von oben. Die Steigung $e^x$ ist immer positiv, der Graph steigt also überall und wird nach rechts steiler.",
+        "evidenceCriteria": [
+          "Die Antwort bestimmt beide Werte und begründet die Kehrwertbeziehung.",
+          "Sie erklärt beide Grenzverhalten und begründet mit der Steigung, wie der Graph verläuft."
+        ]
+      },
+      "en": {
+        "title": "Two points equally far from the centre",
+        "prompt": "The graph of $f(x)=e^x$ passes through $(0\\mid1)$. Where are the points at $x=3$ and $x=-3$? Explain how their heights are related. Use the pattern to justify the shape over the entire number line. For this curve the slope everywhere equals the function value. What does that tell you?",
+        "hint": "What is the product of the heights at $x$ and $-x$?",
+        "solution": "The height at $3$ is $e^3\\approx20.09$, and at $-3$ it is about $0.0498$. As $e^x e^{-x}=1$, the heights are reciprocals. Since $e>1$, the values grow without bound to the right and approach zero from above to the left. The slope $e^x$ is always positive, so the graph increases everywhere and becomes steeper to the right.",
+        "evidenceCriteria": [
+          "The answer finds both values and explains the reciprocal relation.",
+          "It explains the behaviour at both ends and uses the slope to justify the shape."
+        ]
+      }
+    },
+    {
+      "goalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+      "de": {
+        "title": "Zwei Geräte, ein Verlauf",
+        "prompt": "Ein Gerät verwendet den Faktor $a$ pro Minute, das andere den Parameter $k$ in $e^{kt}$ für $t$ in Minuten. Die Zahl $\\ln(a)$ ist für $a>0$ der Exponent, mit dem $e$ den Wert $a$ ergibt. Welche Einstellung benötigt das zweite Gerät für $12\\cdot0{,}81^t$? Welchen Faktor stellst du am ersten für $12e^{-0{,}6t}$ ein? Begründe, warum die Umrechnung auch bei einer halben Minute passt.",
+        "hint": "Vergleiche zunächst beide Terme bei einer Minute. Welches Potenzgesetz gilt dann für einen beliebigen Zeitpunkt?",
+        "solution": "Der Faktor pro Minute ist $a=e^k$. Beim ersten Verlauf ist also $k=\\ln(0{,}81)\\approx-0{,}21072$ pro Minute. Beim zweiten ist der Faktor $e^{-0{,}6}\\approx0{,}54881$. Wegen $(e^k)^t=e^{kt}$ gilt die Gleichheit für alle Zeiten. Nach einer halben Minute ist der Faktor im ersten Verlauf $\\sqrt{0{,}81}=0{,}9$, im zweiten $e^{-0{,}3}$.",
+        "evidenceCriteria": [
+          "Die Antwort ermittelt beide Einstellungen und unterscheidet den positiven Faktor vom negativen Parameter.",
+          "Sie überträgt die Gleichheit auf eine halbe Minute und erklärt das Potenzgesetz."
+        ]
+      },
+      "en": {
+        "title": "Two devices, one curve",
+        "prompt": "One device uses a factor $a$ per minute, the other uses the parameter $k$ in $e^{kt}$ for $t$ in minutes. For $a>0$ the number $\\ln(a)$ is the exponent that gives $a$ when applied to base $e$. Which setting does the second device need for $12\\cdot0.81^t$? Which factor would you enter on the first device for $12e^{-0.6t}$? Why does the conversion also work for half a minute?",
+        "hint": "First compare the expressions at one minute. What power law applies at any time?",
+        "solution": "The factor per minute is $a=e^k$. For the first curve, $k=\\ln(0.81)\\approx-0.21072$ per minute. For the second, the factor is $e^{-0.6}\\approx0.54881$. Since $(e^k)^t=e^{kt}$, the equality holds at every time. After half a minute the factor is $\\sqrt{0.81}=0.9$ for the first curve and $e^{-0.3}$ for the second.",
+        "evidenceCriteria": [
+          "The answer finds both settings and distinguishes the positive factor from the negative parameter.",
+          "It shows how the equality applies to half a minute and explains the power law."
+        ]
+      }
+    },
+    {
+      "goalId": "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+      "de": {
+        "title": "Wie viel Duftstoff bleibt?",
+        "prompt": "Im Modell $N(t)=N_0 e^{kt}$ ist die momentane Änderung pro Zeiteinheit das $k$-Fache der jeweiligen Menge. In einem Duftspender sind zu Beginn $30\\,\\mathrm{g}$. In diesem Augenblick verliert er $6\\,\\mathrm{g}$ je Stunde. Die relative Rate bleibt konstant. Bestimme das Modell und den Verlust in der ersten Stunde in Prozent. Nach zwei Stunden misst die Waage $20\\,\\mathrm{g}$ mit höchstens $0{,}2\\,\\mathrm{g}$ Abweichung. Passt das zur Prognose? Reicht dieser Messwert als Beweis für das Modell?",
+        "hint": "Beziehe den Verlust zu Beginn auf die damalige Menge. Welcher Faktor bleibt nach einer Stunde?",
+        "solution": "Es gilt $k=-6/30=-0{,}2$ pro Stunde. In Gramm gilt für $t$ Stunden $N(t)=30e^{-0{,}2t}$. Nach einer Stunde bleibt der Anteil $e^{-0{,}2}\\approx0{,}819$. Der Verlust beträgt damit etwa $18{,}1\\,\\%$. Die momentane Abnahme wird mit sinkender Menge kleiner. Nach zwei Stunden liegen die vorhergesagten $20{,}11\\,\\mathrm{g}$ zwischen $19{,}8$ und $20{,}2\\,\\mathrm{g}$. Das passt, lässt aber andere Verläufe zwischen den Messzeitpunkten zu.",
+        "evidenceCriteria": [
+          "Die Anfangsrate bezogen auf die Anfangsmenge ergibt den Parameter mit Vorzeichen.",
+          "Die Antwort trennt den Verlust über die ganze Stunde von der momentanen Rate und prüft das Modell am Messbereich.",
+          "Sie erläutert die begrenzte Aussagekraft einer einzelnen Kontrollmessung."
+        ]
+      },
+      "en": {
+        "title": "How much fragrance is left?",
+        "prompt": "In the model $N(t)=N_0e^{kt}$ the instantaneous rate of change is $k$ times the current amount per unit of time. A dispenser initially contains $30\\,\\mathrm{g}$ of fragrance. At that instant it loses $6\\,\\mathrm{g}$ per hour. The relative rate stays constant. Find a model and the percentage loss over the first hour. Two hours after the start the scale reads $20\\,\\mathrm{g}$ with an error of at most $0.2\\,\\mathrm{g}$. Is that consistent with the prediction? Is the reading enough to prove the model?",
+        "hint": "Relate the initial loss rate to the initial amount. Which factor remains after one hour?",
+        "solution": "The parameter is $k=-6/30=-0.2$ per hour. In grams with $t$ in hours, $N(t)=30e^{-0.2t}$. After an hour the remaining fraction is $e^{-0.2}\\approx0.819$. The loss is therefore about $18.1\\,\\%$. The instantaneous loss rate decreases as the amount falls. The predicted $20.11\\,\\mathrm{g}$ after two hours falls between $19.8$ and $20.2\\,\\mathrm{g}$. This fits the data, but other trajectories between the readings are possible.",
+        "evidenceCriteria": [
+          "The initial rate relative to the starting amount gives the signed parameter.",
+          "The answer distinguishes the loss over a full hour from the instantaneous rate and checks the model against the measurement interval.",
+          "It explains the limited evidence from a single check."
+        ]
+      }
+    }
+  ]
+}

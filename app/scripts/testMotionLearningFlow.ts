@@ -30,6 +30,7 @@ import { checkViewLearningUnits, inProfileMergeOrder, projectSourceViewUnits, re
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import { readGoalExercises } from './lib/unitLearningMaterialCatalog'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
+import { checkPathAAssessments } from './lib/pathAAssessmentReview'
 
 /** Apply the independent omission probes only to the exact reviewed exercises and marking rules. */
 export function checkMotionAssessmentReview(root: string, physics: SkillLandscape, write = false) {
@@ -574,7 +575,9 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
   // A new course receipt must not make the earlier SN/SL review depend on its views.
   const tangentPractice = gym + '/materials/physics/motion-tangent.json'
   const stFiles: Record<string, string> = { ...files, [tangentPractice]: sha(readFileSync(resolve(root, tangentPractice), 'utf8')) }
-  const practice = readGoalExercises(resolve(root, 'curricula')).filter(ex => ex.landscapeId === physics.landscapeId)
+  const pathExercises = readGoalExercises(resolve(root, 'curricula'))
+  checkPathAAssessments(root, graph, math, physics, pathExercises)
+  const practice = pathExercises.filter(ex => ex.landscapeId === physics.landscapeId)
   const localMaterials = repositoryUnitMaterials()
   const common = localMaterials.find(m => m.unit.compositionNodeId === 'physics-motion-cart')!
   const earlyPractice = localMaterials.find(m => m.unit.compositionNodeId === 'physics-motion-measurement')!

@@ -13,7 +13,7 @@ Read-only. For every section of the view, or of the subtree of `--section`, that
    the bound;
 2. per goal its direct official rows in the Land of the view (`topicCode` and count), the rows it has only through an
    ancestor cluster (never counted as direct), its `requires` in the section, in other sections of the view and
-   outside the view, and the tasks of the section that cover it (`examData.coveredGoalIds`, else `requires`);
+   outside the view, and the tasks of the section that cover it (`requires` only if `examData.coveredGoalIds` is absent);
 3. the findings `other-field` (direct rows, none in a topic field of the section; a topic field is a topic code that
    carries at least a third of the section's goals with direct rows), `no-direct-row` (split into goals that a goal
    of the view with a direct row needs, following `requires` transitively inside the view, and goals that none
@@ -150,8 +150,8 @@ def reach(starts, edges, inside=None):
 
 
 def coverage(goal, goals):
-    """The goals a task covers: `examData.coveredGoalIds`, else its `requires`; a named cluster stands for its atoms."""
-    named = (goal.get("examData") or {}).get("coveredGoalIds") or goal.get("requires") or []
+    """Expand clusters in the coverage list to their atomic goals."""
+    named = dashboard.task_coverage_ids(goal)
     return {atom for goal_id in named for atom in (dashboard.atoms_below(goal_id, goals) if goal_id in goals
                                                     else [goal_id])}
 
