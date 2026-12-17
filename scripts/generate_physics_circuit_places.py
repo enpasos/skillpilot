@@ -190,14 +190,30 @@ class CircuitProjection:
         def replay(subject, predecessor):
             path = root / f"curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
             catalog = json.loads(path.read_text())
-            prior = predecessor(catalog, root)
-            return {g["id"]: g for g, current in zip(prior["goals"], catalog["goals"], strict=True) if g != current}
+            prior = predecessor(catalog, root)["goals"]
+            # Each catalog replay authenticates the appended exams and their root entries.
+            # Compare every earlier row in its original position.
+            current = catalog["goals"]
+            changes = {}
+            for old, live in zip(prior, current[:len(prior)], strict=True):
+                if old["id"] != live["id"]:
+                    raise ValueError(f"Unexpected {subject} course goal order")
+                if old != live:
+                    changes[old["id"]] = old
+            return changes, tuple(g["id"] for g in current[len(prior):])
 
-        physics = replay("PHYSIK", catalog_before_physics_course)
-        math = replay("MATHEMATIK", catalog_before_math_course)
+        physics, physics_tasks = replay("PHYSIK", catalog_before_physics_course)
+        math, math_tasks = replay("MATHEMATIK", catalog_before_math_course)
         self.course_changes = physics.keys() | math.keys()
-        self.math_requires = closure(goals | physics)
-        self.goals = goals | physics | math
+        self.course_additions = physics_tasks + math_tasks
+        # The intermediate edition already has the Mathematics course.
+        before_physics = goals | physics
+        for key in physics_tasks:
+            del before_physics[key]
+        self.math_requires = closure(before_physics)
+        self.goals = before_physics | math
+        for key in math_tasks:
+            del self.goals[key]
         self.roles = role_atoms
         self.previous = self.goals.copy()
         for key, fields in self.basis["earlierGraph"].items():
@@ -208,12 +224,15 @@ class CircuitProjection:
     @contextmanager
     def source_graph(self, goals, prerequisites):
         """Reproduce the signed source placements before applying the new lesson and first-use delta."""
-        prior = {key: goals[key] for key in self.course_changes | self.basis["earlierGraph"].keys()}
+        prior = goals.copy()
         try:
-            goals.update({key: self.previous[key] for key in prior})
+            for key in self.course_additions:
+                del goals[key]
+            goals.update({key: self.previous[key] for key in self.course_changes | self.basis["earlierGraph"].keys()})
             prerequisites.cache_clear()
             yield
         finally:
+            goals.clear()
             goals.update(prior)
             prerequisites.cache_clear()
 

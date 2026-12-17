@@ -60,6 +60,7 @@ V2_ASSESSMENT_SOURCES = (
     "data/assessment-sources/slope-graphs-20261216-v1/author-assessment.json",
     "data/assessment-sources/tank-rate-20261216-v1/author-assessment.json",
     "data/assessment-sources/weighing-20261216-v1/author-assessment.json",
+    "data/assessment-sources/harmonic-steps-20261217-v1/author-assessment.json",
 )
 PUBLICATION_EXTREMUM_SUCCESSIONS = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/math-extremum-p1-AM/successions.actual.json"
@@ -646,6 +647,7 @@ def renderer_review_schema(previous: dict) -> dict:
         override = copy.deepcopy(structured_source)
         override["properties"]["pathPrefix"] = {"const": path}
         overrides.append(override)
+    schema["properties"]["pathClassificationOverrides"]["maxItems"] = len(overrides)
     return schema
 
 

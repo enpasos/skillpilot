@@ -6,18 +6,38 @@ import json
 
 from curriculum_learning_units import project_out_learning_units
 
+HARMONIC_ASSESSMENT = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+
+
+def _sha256(value):
+    body = json.dumps(value, ensure_ascii=False, indent=2) + '\n'
+    return hashlib.sha256(body.encode()).hexdigest()
+
 
 def catalog_before_math_course(catalog, root):
     """Keep live placements intact. The same catalog pins govern the G8/G9 generator."""
     delta = json.loads((root / 'app/scripts/config/math-course-prerequisite-replay-20261217.json').read_text())
 
     def digest(value):
-        body = json.dumps(project_out_learning_units(value), ensure_ascii=False, indent=2) + '\n'
-        return hashlib.sha256(body.encode()).hexdigest()
+        return _sha256(project_out_learning_units(value))
 
     if digest(catalog) != delta['currentCatalogSha256WithoutLearningUnits']:
         raise ValueError('Unreviewed Mathematics course catalog')
     previous = deepcopy(catalog)
+    # Only the released harmonic series task and the last edge of the subject root were appended.
+    rows = previous['goals']
+    task = rows[-1] if rows else {}
+    parent = next((g for g in rows if g['id'] == 'c01b1ce9-a667-4a46-b251-ec33ae602b15'), {})
+    if (task.get('id') != HARMONIC_ASSESSMENT or task.get('type') != 'atomic' or task.get('nodeKind') != 'exam'
+            or not isinstance(task.get('examData'), dict) or task['examData'].get('reviewStatus') != 'released'
+            or _sha256(task) != delta['harmonicAssessmentSha256'] or parent.get('type') != 'cluster'
+            or not isinstance(parent.get('contains'), list) or parent['contains'][-1:] != [HARMONIC_ASSESSMENT]):
+        raise ValueError('Invalid Mathematics harmonic assessment')
+    rows.pop()
+    parent['contains'].pop()
+    if (any(g['id'] == HARMONIC_ASSESSMENT or HARMONIC_ASSESSMENT in g.get('contains', []) for g in rows)
+            or digest(previous) != delta['beforeHarmonicAssessmentSha256WithoutLearningUnits']):
+        raise ValueError('Mathematics harmonic assessment does not restore the previous catalog')
     goals = {goal['id']: goal for goal in previous['goals']}
     # Replay only the changed fields of the Mathematics orientation, preserving path IDs and order.
     opening = goals['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2']

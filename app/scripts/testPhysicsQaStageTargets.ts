@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import type { LearningGoal } from '../src/landscapeTypes'
 import { createRouteProfiles } from './generateCurriculumQualityStatus'
-import { loadPhysicsQaStageTargets, PHYSICS_QA_KINDS_PATH, PHYSICS_QA_CANONICAL_PATH, PHYSICS_QA_LANDSCAPE_ID, PHYSICS_QA_STAGE_VIEWS } from './lib/physicsQaStageTargets'
+import { PHYSICS_ASSESSMENT_REPLAY_PATH, PHYSICS_COURSE_PATH, loadPhysicsQaStageTargets, PHYSICS_QA_KINDS_PATH, PHYSICS_QA_CANONICAL_PATH, PHYSICS_QA_LANDSCAPE_ID, PHYSICS_QA_STAGE_VIEWS } from './lib/physicsQaStageTargets'
 
 function fixture(repositoryRoot: string, suffix = '') {
   const goal = (id: string, contains: string[] = []): LearningGoal => ({
@@ -14,10 +14,15 @@ function fixture(repositoryRoot: string, suffix = '') {
     dimensionTags: { phase: 'GLOBAL' }, tags: ['canonical'],
   })
   const target = goal('explicit-target'), support = goal('support'), inherited = goal('inherited-target')
+  const task = { ...goal('course-task'), type: 'atomic', nodeKind: 'exam', requires: [target.id],
+    examData: { reviewStatus: 'released', coveredGoalIds: [target.id] } }
+  const releasedSha256 = createHash('sha256').update(JSON.stringify(task, null, 2) + '\n').digest('hex')
   const files = new Map<string, unknown>([
+    [resolve(repositoryRoot, PHYSICS_ASSESSMENT_REPLAY_PATH), { assessments: [{ goalId: task.id, releasedSha256 }] }],
+    [resolve(repositoryRoot, PHYSICS_COURSE_PATH), { subject: 'physik', blocks: [{ level: 'I', goalIds: [target.id], taskId: task.id }] }],
     [resolve(repositoryRoot, PHYSICS_QA_CANONICAL_PATH), {
       landscapeId: PHYSICS_QA_LANDSCAPE_ID,
-      goals: [target, support, inherited, goal('support-parent', ['explicit-target', 'support']), goal('target-parent', ['inherited-target'])],
+      goals: [target, support, inherited, goal('support-parent', ['explicit-target', 'support']), goal('target-parent', ['inherited-target']), task],
     }],
     [resolve(repositoryRoot, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), {
       landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', goals: [goal('foreign-support')],
@@ -29,7 +34,7 @@ function fixture(repositoryRoot: string, suffix = '') {
   const raw = files.get(resolve(repositoryRoot, PHYSICS_QA_CANONICAL_PATH)) as { goals: LearningGoal[] }
   files.set(resolve(repositoryRoot, PHYSICS_QA_KINDS_PATH), {
     sourceLandscapeId: PHYSICS_QA_LANDSCAPE_ID,
-    decisions: raw.goals.map(goal => ({ goalId: goal.id, semanticKind: goal.contains.length ? 'curricularArea' : 'curricularAtomic',
+    decisions: raw.goals.map(goal => ({ goalId: goal.id, semanticKind: goal.id === task.id ? 'practiceAssessment' : goal.contains.length ? 'curricularArea' : 'curricularAtomic',
       decisionStatus: 'authoritative' })),
   })
   for (const source of PHYSICS_QA_STAGE_VIEWS) files.set(resolve(repositoryRoot, source.path), {
@@ -49,7 +54,7 @@ function fixture(repositoryRoot: string, suffix = '') {
     assert.ok(files.has(path), `missing fixture input: ${path}`)
     return JSON.stringify(files.get(path))
   }
-  return { files, readText, target, support, inherited }
+  return { files, readText, target, support, inherited, task }
 }
 
 test('reviewed explicit stage targets override inherited support without promoting support or inherited targets', () => {
@@ -66,6 +71,36 @@ test('reviewed explicit stage targets override inherited support without promoti
       { ...input.target, tags: ['Assessment'] }, { ...input.target, tags: ['Practice'] },
       { ...input.target, nodeKind: 'memory' }, { ...input.target, tags: ['Orientation'] },
     ]) assert.equal(profile.goalSelector(excluded), false)
+  }
+})
+
+test('each new endpoint needs a released edition in the replay and one matching course block', () => {
+  const root = '/fixture/physics-course-assessments'
+  const setup = () => {
+    const input = fixture(root)
+    const plan = input.files.get(resolve(root, PHYSICS_COURSE_PATH)) as { blocks: { level: string; goalIds: string[] }[] }
+    const replay = input.files.get(resolve(root, PHYSICS_ASSESSMENT_REPLAY_PATH)) as { assessments: { goalId: string }[] }
+    const profiles = () => createRouteProfiles(root, input).filter(p => p.terminalAutonomyGoalIds?.includes(input.task.id))
+      .map(p => p.profileId)
+    return { ...input, plan, replay, profiles }
+  }
+  const control = setup()
+  assert.deepEqual(control.profiles(), ['canonical-physics-sek1'])
+  control.plan.blocks[0].level = 'X'
+  assert.deepEqual(control.profiles(), ['canonical-physics-sek2'])
+  const mutations: ((input: ReturnType<typeof setup>) => void)[] = [
+    input => { input.task.examData.reviewStatus = 'draft' },
+    input => { input.task.title = 'Another edition' },
+    input => { input.plan.blocks[0].goalIds = [input.support.id] },
+    input => { input.plan.blocks[0].level = 'other' },
+    input => { input.plan.blocks.push(input.plan.blocks[0]) },
+    input => { input.replay.assessments.push(input.replay.assessments[0]) },
+    input => { input.replay.assessments[0].goalId = input.support.id },
+  ]
+  for (const change of mutations) {
+    const input = setup()
+    change(input)
+    assert.throws(input.profiles, /Physics QA stage targets:/)
   }
 })
 

@@ -126,21 +126,17 @@ test('actual validate:graph CLI rejects route and Git-base coverage mutations', 
         const path = join(fixture, view.path)
         return { path, bytes: readFileSync(path) }
       })
-      const changeRole = (nodes: Array<Record<string, unknown>>) => {
-        for (const node of nodes) {
-          if (node.kind === 'structure') changeRole(node.children as Array<Record<string, unknown>>)
-          else if (node.goalId === '68034218-8f3e-5f7f-ae4e-ed057dd4e44e') node.projectionRole = 'prerequisiteOnly'
-        }
-      }
+      // Wrongly promoting a lower-only target to Sek II must require its own
+      // upper terminal. The former reactor example now has a retained obligation.
       try {
         for (const entry of originals) {
           const view = JSON.parse(entry.bytes.toString('utf8'))
-          changeRole(view.rootNodes)
+          view.rootNodes.push({ kind: 'goalEntry', goalId: 'ce14a7e7-7e2a-517f-a465-78ba3fbe414d' })
           writeFileSync(entry.path, JSON.stringify(view))
         }
         const result = runCli(fixture)
         assert.equal(result.status, 1, result.output)
-        assert.match(result.output, /\[GVR-012\].*74a32716-2b46-5d96-8b57-3f6edb90e088.*no route through an ordinary curricular atomic goal/)
+        assert.match(result.output, /\[GVR-012\].*ce14a7e7-7e2a-517f-a465-78ba3fbe414d.*missing direct atomic terminal.*canonical-physics-sek2/)
       } finally {
         originals.forEach(entry => writeFileSync(entry.path, entry.bytes))
       }

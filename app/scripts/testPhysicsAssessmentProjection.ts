@@ -23,6 +23,8 @@ import { buildApplicabilityCompilation } from './applicabilityCompiler'
 import { fingerprintCurrentCurriculumDocument, loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
 import { collectRenderedAtomicGoalIdsFromCompositionView, evaluateRouteProfile, createRouteProfiles } from './generateCurriculumQualityStatus'
 import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
+import { checkPhysicsAssessmentReleases } from './lib/authoredAssessmentReview'
+import { PHYSICS_ASSESSMENT_REPLAY_PATH, PHYSICS_COURSE_PATH } from './lib/physicsQaStageTargets'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { checkUnitPlanningReleases, planningGoalDefinition, reviewedPlanningDefinition, validateIndividualAssessmentOffers, validateSectionAssessmentPolicy } from './checkUnitPlanningReleases'
@@ -720,12 +722,16 @@ function learnerProjection(view: CompositionView) {
   return { course, projected, byId, filters, children, visible, ancestorsById }
 }
 
-const coursePlans = readRepoJson('scripts/config/canonical-course-physik.json') as {
+const coursePlans = readRepoJson(PHYSICS_COURSE_PATH) as {
   openingIds: Record<string, string>
-  blocks: Array<{ level: string; id: string; goalIds: string[]; plannedGoalIds?: string[]; taskId?: string; practiceIds?: string[] }>
+  blocks: Array<{ level: string; id: string; title: string; titleEn: string; goalIds: string[]
+    plannedGoalIds?: string[]; taskId?: string; practiceIds?: string[] }>
   folders: Record<string, Array<{ id: string; closingTaskId?: string }>>
   practice: Array<{ profiles: string[]; taskIds: string[] }>
 }
+checkPhysicsAssessmentReleases(root, canonicalLandscape, sectionGraph, coursePlans.blocks,
+  readRepoJson(PHYSICS_ASSESSMENT_REPLAY_PATH).assessments)
+
 const nationalProfiles = new Set<string>()
 function checkNationalAssessmentProjection(view: CompositionView) {
   const { course, byId, visible, ancestorsById } = learnerProjection(view)

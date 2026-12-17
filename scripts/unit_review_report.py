@@ -252,10 +252,11 @@ def first_cut(members, graph, order, bound, tasks, covers):
 
 # The report
 
-def build(view, goals, rows, bound=dashboard.UNIT_SIZE, section=None, units_bound=frozenset(), tasks_follow=True):
+def build(view, goals, rows, bound=dashboard.UNIT_SIZE, section=None, units_bound=frozenset(), tasks_follow=True,
+          national_targets=()):
     """Return the report of one view as data; `rows` is None when the Land has no source mapping."""
     graph = Graph(goals)
-    sections = dashboard.sections_of(view, goals)
+    sections = dashboard.sections_of(view, goals, national_targets=national_targets)
     if tasks_follow:
         dashboard.place_tasks(sections, goals, units_bound)
     order, place = layout(view, goals)
@@ -522,7 +523,8 @@ def assemble(files, objects, plan, arguments, commit):
     rows, reviews = source_rows(files, objects, land, document.get("landscapeId"))
     tasks_follow = (plan.get("taskRule") or {}).get("marker") in files
     units_bound = dashboard.bound_units(files, objects).get(view.get("viewId"), ()) if tasks_follow else ()
-    report = build(view, goals, rows, arguments.bound, arguments.section, frozenset(units_bound), tasks_follow)
+    report = build(view, goals, rows, arguments.bound, arguments.section, frozenset(units_bound), tasks_follow,
+                   dashboard.national_course_targets(files, objects))
     return {"ref": arguments.ref, "commit": commit, "section": arguments.section,
             "view": {"viewId": view.get("viewId"), "path": view_path, "land": land, "catalog": catalog_path,
                      "landscapeId": document.get("landscapeId")},

@@ -120,8 +120,8 @@ public class LearnerServiceTest {
             "composition:merged:de-de-gym-math-lk+de-de-gym-math-gk:structure:j8";
     private static final String COMPOSITION_DE_MATH_LK_ROOT_SCOPE_ID =
             "composition:de-de-gym-math-lk:structure:math-root";
-    private static final String COMPOSITION_DE_MATH_LK_ANALYSIS_BASICS_SCOPE_ID =
-            "composition:de-de-gym-math-lk:structure:analysis-basics";
+    private static final String COMPOSITION_DE_MATH_LK_POWERS_SCOPE_ID =
+            "composition:de-de-gym-math-lk:structure:3c474b87-978e-558c-ab4c-42f5c01741d1";
     private static final String COMPOSITION_HE_SEK_TWO_MATH_LK_ROOT_SCOPE_ID =
             "composition:de-he-gym-sekii-math-lk:structure:sek2-lk";
     private static final String COMPOSITION_HE_SEK_TWO_MATH_LK_E_ONE_SCOPE_ID =
@@ -141,7 +141,7 @@ public class LearnerServiceTest {
     private static final String VISIBLE_POLYNOMIAL_FUNCTIONS_ID = "1ce8af38-082a-477b-af48-b924c92761bf";
     private static final String HIDDEN_TRIGONOMETRIC_EXPONENTIAL_CORRIDOR_ID =
             "0756b198-0074-49d5-becd-9bb9f161a291";
-    private static final String HIDDEN_POLYNOMIAL_END_BEHAVIOR_ID = "283ec44e-747c-55e3-9a61-4a4cc70ebfab";
+    private static final String POLYNOMIAL_END_BEHAVIOR_ID = "283ec44e-747c-55e3-9a61-4a4cc70ebfab";
     private static final String SEK1_CORE_FORMULAS_FLASHCARDS_ID = "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a";
     private static final String FUNCTIONS_FLASHCARDS_ID = "77259806-add7-5fcb-b89c-376e1b0c88d6";
     private static final String LEGACY_HIDDEN_CURRICULUM_ID = "f050ee48-6891-4f83-995f-0f8be5e31b7f";
@@ -3008,6 +3008,11 @@ public class LearnerServiceTest {
                 .map(canonicalGoals::get)
                 .flatMap(goal -> goal.getRequires().stream())
                 .forEach(directExamRequirementIds::add);
+        Set<String> previousJ8 = new LinkedHashSet<>();
+        compositionViewService.formerSectionGoals(COMPOSITION_MERGED_DE_J8_SCOPE_ID, CANONICAL_MATH_LANDSCAPE_ID)
+                .forEach(id -> collectAtomicGoalIds(id, canonicalGoals, previousJ8));
+        assertThat(previousJ8).hasSize(50).containsAll(allExamTaskIds).contains("e2174adb-545f-5119-8f23-45f67e358d70");
+        Set<String> currentJ8 = new LinkedHashSet<>();
         for (String viewId : List.of(
                 "de-de-gym-math-gk",
                 "de-de-gym-math-lk")) {
@@ -3016,11 +3021,14 @@ public class LearnerServiceTest {
             Set<String> sourceJ8AtomicGoalIds = new LinkedHashSet<>();
             sourceJ8Scope.referencedGoalIds()
                     .forEach(goalId -> collectAtomicGoalIds(goalId, canonicalGoals, sourceJ8AtomicGoalIds));
-            assertThat(sourceJ8AtomicGoalIds)
-                    .as(viewId)
-                    .hasSize(50)
-                    .contains("e2174adb-545f-5119-8f23-45f67e358d70");
-            // Earlier geometry foundations have their own acquisition units.
+            Set<String> former = new LinkedHashSet<>();
+            compositionViewService.formerSectionGoals("composition:" + viewId + ":structure:j8", CANONICAL_MATH_LANDSCAPE_ID)
+                    .forEach(id -> collectAtomicGoalIds(id, canonicalGoals, former));
+            assertThat(former).as(viewId).containsExactlyInAnyOrderElementsOf(previousJ8);
+            assertThat(sourceJ8AtomicGoalIds).as(viewId).hasSize(85)
+                    .containsAll(allExamTaskIds).contains("e2174adb-545f-5119-8f23-45f67e358d70");
+            if (currentJ8.isEmpty()) currentJ8.addAll(sourceJ8AtomicGoalIds);
+            assertThat(sourceJ8AtomicGoalIds).as(viewId).containsExactlyInAnyOrderElementsOf(currentJ8);
             assertThat(personalLearningScope(learnerRepository.findById(learnerId).orElseThrow())
                     .learningAtomicGoalIds()).containsAll(directExamRequirementIds);
         }
@@ -3029,10 +3037,8 @@ public class LearnerServiceTest {
         Set<String> j8AtomicGoalIds = new LinkedHashSet<>();
         j8Scope.referencedGoalIds()
                 .forEach(goalId -> collectAtomicGoalIds(goalId, canonicalGoals, j8AtomicGoalIds));
-        // The former supplementary bundle is now split into subject units.
-        // Preserve its 23 remaining J8 competencies explicitly; its six basic
-        // geometry skills are acquired in earlier years, not deleted from L.
-        Set<String> additionalCompetencyAtomicGoalIds = Set.of(
+        // Of the 23 supplemental competencies in the previous J8, seven are now taught in J7.
+        Set<String> earlierCompetencies = Set.of(
                 "15512e77-31e3-5222-8a6b-84791618e5ce",
                 "17c9e061-fe52-5553-be81-fec7a525fcbd",
                 "1842da92-ca2c-5fed-a946-e6413a6285bb",
@@ -3056,18 +3062,21 @@ public class LearnerServiceTest {
                 "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
                 "fa0b6b69-ce54-4711-90e6-26f27249cd71",
                 "fc34449a-fbf4-574c-884f-ecdf48b42d2e");
-        // The current reviewed algebra-validity task accompanies the J8 goal.
-        assertThat(j8AtomicGoalIds).hasSize(50).contains("e2174adb-545f-5119-8f23-45f67e358d70");
-        assertThat(additionalCompetencyAtomicGoalIds)
-                .isNotEmpty()
-                .doesNotContainAnyElementsOf(allExamTaskIds);
-        assertThat(j8AtomicGoalIds)
-                .containsAll(remainingExamTaskIds)
-                .containsAll(completedExamTaskIds)
-                .containsAll(additionalCompetencyAtomicGoalIds);
+        assertThat(j8AtomicGoalIds).containsExactlyInAnyOrderElementsOf(currentJ8);
+        assertThat(earlierCompetencies).hasSize(23).doesNotContainAnyElementsOf(allExamTaskIds);
+        assertThat(previousJ8).containsAll(earlierCompetencies);
+        Set<String> movedToJ7 = new LinkedHashSet<>(previousJ8);
+        movedToJ7.removeAll(j8AtomicGoalIds);
+        assertThat(movedToJ7).hasSize(7).isSubsetOf(earlierCompetencies);
+        assertThat(compositionViewService.resolveStructureReference(
+                "composition:merged:de-de-gym-math-lk+de-de-gym-math-gk:structure:j7").referencedGoalIds())
+                .containsAll(movedToJ7);
+        Set<String> additionalCompetencyAtomicGoalIds = new LinkedHashSet<>(earlierCompetencies);
+        additionalCompetencyAtomicGoalIds.removeAll(movedToJ7);
+        assertThat(additionalCompetencyAtomicGoalIds).hasSize(16).isSubsetOf(j8AtomicGoalIds);
 
-        // This mirrors the former compact J8 tree: all non-exam targets and
-        // the orientation were complete while six exam targets remained.
+        // The six unfinished exams must wait for these competencies, even when
+        // all other current J8 work (including newly placed tasks) is complete.
         Set<String> formerlyVisibleGoalIds = new LinkedHashSet<>(j8AtomicGoalIds);
         formerlyVisibleGoalIds.removeAll(additionalCompetencyAtomicGoalIds);
         assertThat(formerlyVisibleGoalIds)
@@ -3084,7 +3093,7 @@ public class LearnerServiceTest {
 
         var resumedCoachState = learnerService.getCoachLearnerState(learnerId);
 
-        assertThat(resumedCoachState.goals().scope().total_atomic()).isEqualTo(50);
+        assertThat(resumedCoachState.goals().scope().total_atomic()).isEqualTo(85);
         assertThat(resumedCoachState.goals().scope().mastered_atomic())
                 .isEqualTo(formerlyCompletedAtomicGoalIds.size());
         assertThat(resumedCoachState.stateMachine().requiredAction()).isEqualTo("setActiveGoal");
@@ -3097,27 +3106,28 @@ public class LearnerServiceTest {
                 .map(goalId -> new Mastery(learner, goalId, 1.0))
                 .toList());
 
-        // Task 5 -> cylinder mantle -> circle circumference is a real Main
-        // requirement chain. Circumference belongs to the complete learning
-        // set L, while the selected J8 contains-focus has exactly 50 atoms.
+        // Task 5 needs the cylinder mantle, which needs circumference. The former
+        // focus acquired circumference as a preparation. Both are now regular targets.
         String cylinderMantleId = "f65ab452-1884-57b0-9be3-c7d9e4944891";
         String circleCircumferenceId = "4dbb8e8e-c0b5-5d51-8897-0024d77e8602";
         assertThat(canonicalGoals.get(J8_EXAM_TASK_5_ID).getRequires()).contains(cylinderMantleId);
         assertThat(canonicalGoals.get(cylinderMantleId).getRequires()).contains(circleCircumferenceId);
         assertThat(learnerService.getMastery(learnerId)).containsEntry(circleCircumferenceId, 1.0);
         PersonalCurriculumLearningScope learningScope = personalLearningScope(learner);
-        assertThat(learningScope.seedAtomicGoalIds()).contains(cylinderMantleId)
-                .doesNotContain(circleCircumferenceId);
+        var earlier = PersonalCurriculumLearningScope.compile(canonicalGoals, previousJ8);
+        assertThat(earlier.seedAtomicGoalIds()).contains(cylinderMantleId).doesNotContain(circleCircumferenceId);
+        assertThat(earlier.learningAtomicGoalIds()).contains(circleCircumferenceId);
+        assertCanonicalRequirementPath(earlier.requiredByPaths().get(circleCircumferenceId), canonicalGoals);
+        assertThat(learningScope.seedAtomicGoalIds()).contains(cylinderMantleId, circleCircumferenceId);
         assertThat(learningScope.learningAtomicGoalIds()).contains(circleCircumferenceId);
-        assertCanonicalRequirementPath(learningScope.requiredByPaths().get(circleCircumferenceId), canonicalGoals);
         assertThat(assertMathFocusAtomicTargets(learner, List.of(COMPOSITION_MERGED_DE_J8_SCOPE_ID)))
                 .containsExactlyInAnyOrderElementsOf(j8AtomicGoalIds)
-                .hasSize(50)
-                .doesNotContain(circleCircumferenceId);
+                .hasSize(85)
+                .contains(circleCircumferenceId);
 
         var coachState = learnerService.getCoachLearnerState(learnerId);
 
-        assertThat(coachState.goals().scope().total_atomic()).isEqualTo(50);
+        assertThat(coachState.goals().scope().total_atomic()).isEqualTo(85);
         assertThat(coachState.goals().scope().mastered_atomic())
                 .isEqualTo(coachState.goals().scope().total_atomic() - remainingExamTaskIds.size());
         assertThat(coachState.goals().scope().total_atomic()
@@ -3385,6 +3395,16 @@ public class LearnerServiceTest {
         assertThat(plannedGoalRepository.findByLearner_SkillpilotId(learnerId))
                 .extracting(PlannedGoal::getGoalId)
                 .containsExactly(CANONICAL_MATH_ROOT_SCOPE_ID);
+        // A Physics learner still needs diffusion to explain the resting potential.
+        var basis = personalLearningScope(learner);
+        String diffusion = "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf";
+        String restingPotential = "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e";
+        assertThat(basis.seedAtomicGoalIds()).contains(restingPotential).doesNotContain(diffusion);
+        assertThat(basis.learningAtomicGoalIds()).contains(diffusion);
+        assertThat(basis.requiredByPaths().get(diffusion)).containsExactly(restingPotential, diffusion);
+        assertThat(learnerService.getPersonalCurriculumSubjectIds(learnerId))
+                .containsExactlyInAnyOrder(CANONICAL_MATH_LANDSCAPE_ID, CANONICAL_PHYSICS_LANDSCAPE_ID);
+
         // Direct entry into the cart is offered before the Physics root and the children of Mathematics.
         assertThat(learnerService.getScopeNavigationOptions(learnerId))
                 .extracting(FrontierGoal::id)
@@ -3428,9 +3448,39 @@ public class LearnerServiceTest {
 
     @Test
     @Transactional
+    void explicitlySelectedChemistryKeepsItsOwnNavigationRootAlongsidePhysics() {
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        learner.setSelectedCurriculum(CANONICAL_GYMNASIUM_ROOT_ID);
+        learner.setPersonalCurriculum(completedPersonalizationConfig("""
+                {
+                  "a0e13c56-c25f-4742-9272-3a1a603ee52e": {"selected": true, "filterId": "ALL", "stage": "CrossStage"},
+                  "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced": {"selected": true, "filterId": "LK"},
+                  "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a": {"selected": true, "filterId": "LK"},
+                  "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0": {"selected": true, "filterId": "LK"}
+                }
+                """));
+        learnerRepository.saveAndFlush(learner);
+        learnerService.getLearnerState(learnerId);
+
+        assertThat(learnerService.getPersonalCurriculumSubjectIds(learnerId))
+                .containsExactlyInAnyOrder(CANONICAL_MATH_LANDSCAPE_ID, CANONICAL_PHYSICS_LANDSCAPE_ID,
+                        "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0");
+        assertThat(personalLearningScope(learner).seedAtomicGoalIds())
+                .contains("5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf");
+        assertThat(learnerService.getScopeNavigationOptions(learnerId))
+                .extracting(FrontierGoal::id)
+                .contains(COMPOSITION_DE_PHYSICS_LK_ROOT_SCOPE_ID,
+                        "composition:de-de-gym-chemistry-lk:structure:chemistry-root")
+                .doesNotContain("442c31c5-c561-5c7a-90bb-2335d779175c");
+    }
+
+    @Test
+    @Transactional
     void multiRootFocusWideningPreservesTheUntouchedPhysicsFocus() {
         // The complete Physics root now also acquires the Math foundations;
         // optics provides a genuinely independent focus for the preservation test.
+        // Widen from the domain and range of a square-root function to power and root graphs.
+        String mathFocusId = "composition:de-de-gym-math-lk:structure:8c461268-4e9c-5470-b1ac-7f9df606bd88";
         String physicsFocusId = "composition:de-de-gym-physics-lk:structure:physics-canonical-lower-optics";
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setSelectedCurriculum(CANONICAL_GYMNASIUM_ROOT_ID);
@@ -3455,12 +3505,12 @@ public class LearnerServiceTest {
         learnerService.setPlannedGoals(
                 learnerId,
                 new LinkedHashSet<>(List.of(
-                        "composition:de-de-gym-math-lk:structure:math-v7-retained-source-c9d92f32-167a-4006-a940-b8063a6ed434",
+                        mathFocusId,
                         physicsFocusId)));
         assertThat(plannedGoalRepository.findByLearner_SkillpilotId(learnerId))
                 .extracting(PlannedGoal::getGoalId)
                 .containsExactlyInAnyOrder(
-                        "composition:de-de-gym-math-lk:structure:math-v7-retained-source-c9d92f32-167a-4006-a940-b8063a6ed434",
+                        mathFocusId,
                         physicsFocusId);
         String activeGoalId = learnerService.getLearnerState(learnerId).frontier().stream()
                 .filter(goal -> "atomic".equals(goal.type()))
@@ -3470,11 +3520,11 @@ public class LearnerServiceTest {
         learnerService.setActiveGoal(learnerId, activeGoalId);
 
         FrontierGoal broaderAnalysis = learnerService.getScopeNavigationOptions(learnerId).stream()
-                .filter(option -> COMPOSITION_DE_MATH_LK_ANALYSIS_BASICS_SCOPE_ID.equals(option.id()))
+                .filter(option -> COMPOSITION_DE_MATH_LK_POWERS_SCOPE_ID.equals(option.id()))
                 .findFirst()
                 .orElseThrow();
         assertThat(broaderAnalysis.selectionGoalIds()).containsExactly(
-                COMPOSITION_DE_MATH_LK_ANALYSIS_BASICS_SCOPE_ID,
+                COMPOSITION_DE_MATH_LK_POWERS_SCOPE_ID,
                 physicsFocusId);
 
         var widenedState = learnerService.setScope(
@@ -3641,19 +3691,21 @@ public class LearnerServiceTest {
         assertThat(filteredGoals).containsKeys(VISIBLE_POLYNOMIAL_FUNCTIONS_ID, SEK1_EXERCISES_SCOPE_ID);
         // Lookup retains canonical prerequisite context; its presence is not an
         // acquisition-role assertion. A structural corridor is never an atom.
-        assertThat(filteredGoals).containsKey(HIDDEN_TRIGONOMETRIC_EXPONENTIAL_CORRIDOR_ID)
-                .doesNotContainKey(HIDDEN_POLYNOMIAL_END_BEHAVIOR_ID);
+        String taylorPolynomial = "3773bd34-3631-5fd2-b9b7-dfa01adf5abd";
+        assertThat(filteredGoals).containsKeys(HIDDEN_TRIGONOMETRIC_EXPONENTIAL_CORRIDOR_ID, POLYNOMIAL_END_BEHAVIOR_ID)
+                .doesNotContainKey(taylorPolynomial);
         Object projection = ReflectionTestUtils.invokeMethod(
                 learnerService, "getGoalProjection", CANONICAL_GYMNASIUM_ROOT_ID, personalCurriculum);
         PersonalCurriculumLearningScope learningScope = ReflectionTestUtils.invokeMethod(projection, "learningScope");
         assertThat(filteredGoals.get(HIDDEN_TRIGONOMETRIC_EXPONENTIAL_CORRIDOR_ID).getContains()).isNotEmpty();
-        assertThat(learningScope.learningAtomicGoalIds()).doesNotContain(
-                HIDDEN_TRIGONOMETRIC_EXPONENTIAL_CORRIDOR_ID, HIDDEN_POLYNOMIAL_END_BEHAVIOR_ID);
-        assertThat(learningScope.seedAtomicGoalIds()).doesNotContain(HIDDEN_POLYNOMIAL_END_BEHAVIOR_ID);
+        assertThat(learningScope.learningAtomicGoalIds()).contains(POLYNOMIAL_END_BEHAVIOR_ID)
+                .doesNotContain(HIDDEN_TRIGONOMETRIC_EXPONENTIAL_CORRIDOR_ID, taylorPolynomial);
+        assertThat(learningScope.seedAtomicGoalIds()).contains(POLYNOMIAL_END_BEHAVIOR_ID).doesNotContain(taylorPolynomial);
         Map<String, LearningGoal> canonicalGoals = landscapeService.getById(CANONICAL_MATH_LANDSCAPE_ID)
                 .getGoals().stream().collect(java.util.stream.Collectors.toMap(LearningGoal::getId, goal -> goal));
         assertThat(canonicalGoals.get("2f626446-4b32-5674-a687-9cd754bdfede").getRequires())
-                .contains(HIDDEN_POLYNOMIAL_END_BEHAVIOR_ID);
+                .contains(POLYNOMIAL_END_BEHAVIOR_ID);
+        assertThat(canonicalGoals.get("1b664036-3c29-5d94-9f42-97069aaa2c53").getRequires()).contains(taylorPolynomial);
     }
 
     @Test
@@ -3708,21 +3760,28 @@ public class LearnerServiceTest {
         // well: the Grundkurs basis took it in only through the Q4 task 4c319dfd, which requires
         // Leistungskurs goals and is no goal of a Grundkurs learner.
         String formalNotation = "647ec09d-68ae-57db-9ca4-aeb2da4218f1";
+        // The current course no longer needs "Notation und Symbole deuten" for precise
+        // terms. Its own exam is support-only. A saved selection can still restore it.
+        String symbols = "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae";
+        assertThat(canonicalGoals.get("4a53a441-3c2a-53aa-8a1a-e08a6898e826").getRequires())
+                .containsExactly("50b9426f-ebec-526d-8b9d-e61d9707a46e");
+        assertThat(canonicalGoals.get(J8_EXAM_TASK_8_ID).getRequires()).containsExactly(symbols);
+        assertThat(compositionViewService.formerSectionGoals(COMPOSITION_J8_SCOPE_ID, CANONICAL_MATH_LANDSCAPE_ID))
+                .containsExactly(symbols);
         Set<String> outsideLearning = new LinkedHashSet<>(supportOnlyAssessments);
         outsideLearning.add(formalNotation);
+        outsideLearning.add(symbols);
         Set<String> excludedAuthoredAtoms = new LinkedHashSet<>(authoredJ8Atoms);
         excludedAuthoredAtoms.removeAll(learningScope.learningAtomicGoalIds());
         assertThat(excludedAuthoredAtoms).containsExactlyInAnyOrderElementsOf(outsideLearning);
         authoredJ8Atoms.removeAll(outsideLearning);
-        // The reviewed Hessen year has 67 authored atoms; these five support
-        // assessments are outside L, leaving 62 authored focus targets. Since 3 December 2026 a
-        // task belongs to the unit of what it examines: tasks 3 and 6 of the Year 8 part test
-        // examine Year 7 goals and leave, a Year 9 task on quadratic equations examines a Year 8
-        // goal and joins, leaving 61; without the support goal the course rule takes out, 60.
+        // Of 67 authored atoms, five support-only exams and two preparations are outside L.
+        // Tasks 3 and 6 examine Year 7 goals. A Year 9 task on quadratic equations joins J8.
+        assertThat(authoredJ8Atoms).hasSize(60);
         Set<String> placedJ8Atoms = new LinkedHashSet<>(authoredJ8Atoms);
         placedJ8Atoms.removeAll(Set.of(J8_EXAM_TASK_3_ID, "fbf10244-9e55-597a-98d4-006d972a5c41"));
         placedJ8Atoms.add("6224d04c-bc07-4b60-b4c2-a1c7223adc9f");
-        assertThat(currentAtoms).containsExactlyInAnyOrderElementsOf(placedJ8Atoms).hasSize(60);
+        assertThat(currentAtoms).containsExactlyInAnyOrderElementsOf(placedJ8Atoms).hasSize(59);
         Set<String> precedingAtoms = currentAtoms;
         for (FrontierGoal option : state.stateMachine().goalOptions()) {
             Set<String> optionAtoms = assertMathFocusAtomicTargets(learner, option.selectionGoalIds());
@@ -6134,8 +6193,8 @@ public class LearnerServiceTest {
                 .getGoals().stream().collect(java.util.stream.Collectors.toMap(LearningGoal::getId, goal -> goal));
         assertThat(canonicalGoals.get(cylinderMantleId).getRequires()).contains(circleCircumferenceId);
         PersonalCurriculumLearningScope learningScope = personalLearningScope(learner);
-        assertThat(learningScope.seedAtomicGoalIds()).contains(cylinderMantleId).doesNotContain(circleCircumferenceId);
-        assertCanonicalRequirementPath(learningScope.requiredByPaths().get(circleCircumferenceId), canonicalGoals);
+        assertThat(learningScope.seedAtomicGoalIds()).contains(cylinderMantleId, circleCircumferenceId);
+        assertThat(learningScope.requiredByPaths()).doesNotContainKey(circleCircumferenceId);
         Set<String> structureAtoms = assertMathFocusAtomicTargets(learner, List.of(COMPOSITION_DE_MATH_LK_ROOT_SCOPE_ID));
         Set<String> canonicalAtoms = assertMathFocusAtomicTargets(learner, List.of(CANONICAL_MATH_ROOT_SCOPE_ID));
         assertThat(structureAtoms).contains(cylinderMantleId, circleCircumferenceId);

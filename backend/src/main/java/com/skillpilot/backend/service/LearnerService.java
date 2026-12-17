@@ -2491,6 +2491,7 @@ public class LearnerService {
     @Transactional(readOnly = true)
     public ClientStateSnapshot getClientState(String skillpilotId, String nodeId) {
         ensureLearnerExists(skillpilotId);
+        nodeId = RecutGoalIds.deckSuccessor(nodeId);
         SrsCardStateStore.NodeState stored = loadCardNode(skillpilotId, nodeId);
         DeckCardLocks locks = deckCardLocks(getLearner(skillpilotId), nodeId);
         return new ClientStateSnapshot(stored.updatedAt(), stored.readable(),
@@ -2532,6 +2533,8 @@ public class LearnerService {
         if (request == null) {
             return new ClientStateResponse("ok", Instant.now(), 0);
         }
+        // A client that still names a deck the cut of a course removed writes to the deck that holds its cards today.
+        nodeId = RecutGoalIds.deckSuccessor(nodeId);
 
         SrsCardStateStore.NodeState existing = loadCardNode(skillpilotId, nodeId);
         Instant currentUpdatedAt = existing.updatedAt();
@@ -5274,12 +5277,15 @@ public class LearnerService {
         return getGoalProjection(learner).courseExcludedGoalIds();
     }
 
-    /** Catalog retirements and assessments retained only for history in the learner's matched view. */
+    /**
+     * Catalog retirements, the goals a cut removed from the catalog ({@link RecutGoalIds}), and assessments retained
+     * only for history in the learner's matched view.
+     */
     private Set<String> catalogRetiredGoalIds(Learner learner, String landscapeId) {
         SkillLandscape landscape = landscapeId == null ? null : landscapeService.getById(landscapeId);
         if (landscape == null || landscape.getGoals() == null) return Set.of();
         Set<String> globallyRetired = retiredGoalIdsByLandscape.computeIfAbsent(landscape, loaded -> {
-            Set<String> ids = new HashSet<>();
+            Set<String> ids = new HashSet<>(RecutGoalIds.removedGoalIds(loaded.getLandscapeId()));
             for (LearningGoal goal : loaded.getGoals()) {
                 if (catalogRetiredAtom(goal)) {
                     ids.add(goal.getId());
@@ -15190,7 +15196,7 @@ public class LearnerService {
         Map<String, LearningGoal> allGoals = new LinkedHashMap<>();
         Map<String, LearningGoal> structuralGoals = new LinkedHashMap<>();
         Set<String> courseExcludedTaskIds = new LinkedHashSet<>();
-        Set<String> courseCandidates = new HashSet<>();
+        Map<String, CompositionViewExtensions.Selection> courseViews = new HashMap<>();
         Map<String, Set<String>> excludedCardOrigins = new LinkedHashMap<>();
         for (SkillLandscape l : runtimeLandscapes) {
             // Filter by landscape selection
@@ -15275,6 +15281,7 @@ public class LearnerService {
                     }
                 }
                 List<LearningGoal> kept = new ArrayList<>();
+                Map<String, LearningGoal> courseCandidates = new HashMap<>();
                 LearningGoal historical = null;
                 for (LearningGoal g : l.getGoals()) {
                     structuralGoals.put(g.getId(), g);
@@ -15287,16 +15294,29 @@ public class LearnerService {
                         // Only the course tag may differ. The selected block below must still name this goal directly.
                         if (reviewed != null && reviewed.reviews(g) && matchesAllEffectiveFilters(g, l, effectiveFilterIds,
                                 true, mappedCanonicalGoalIdsByState, canonicalStateCoverageCache)) {
-                            courseCandidates.add(g.getId());
+                            courseCandidates.put(g.getId(), g);
                         }
                         continue;
                     }
                     kept.add(g);
                 }
+                // Resolve the selected national blocks before applying the task rule. The projection below
+                // uses this same tree, including the learner's extension choice.
+                Map<String, NationalCourseTargets.Block> blocks = Map.of();
+                if (reviewed != null && !courseCandidates.isEmpty() && compositionViewService != null
+                        && isCompositionViewCandidate(curriculumId, l, config)) {
+                    String landscapeId = l.getLandscapeId();
+                    var scope = deriveCompositionScope(landscapeId, config);
+                    if (!scope.containsKey("jurisdiction")) {
+                        var selected = selectLearnerView(landscapeId, scope, config);
+                        courseViews.put(landscapeId, selected);
+                        blocks = reviewed.admit(scope, selected.view(), courseCandidates, kept);
+                    }
+                }
                 Set<String> ownGoalIds = course == null ? Set.of()
                         : l.getGoals().stream().map(LearningGoal::getId).collect(Collectors.toSet());
                 Set<String> notOffered = CourseTaskScope.notOffered(kept, course, this::goalDefinitionOfReference,
-                        required -> ownGoalIds.contains(required.getId()), this::matchesCourseFilter);
+                        required -> ownGoalIds.contains(required.getId()), this::matchesCourseFilter, blocks);
                 for (LearningGoal g : kept) {
                     if (notOffered.contains(g.getId())) {
                         courseExcludedTaskIds.add(g.getId());
@@ -15322,7 +15342,7 @@ public class LearnerService {
         // requirements were in the learning basis because of them.
         Set<String> courseExcludedTargets = new LinkedHashSet<>();
         GoalProjection seeds = applyCompositionViewProjection(curriculumId, allGoals, structuralGoals, config, runtimeLandscapes,
-                courseExcludedTaskIds, courseExcludedTargets, courseCandidates, retainedPlanTargets);
+                courseExcludedTaskIds, courseExcludedTargets, courseViews, retainedPlanTargets);
         seeds = seeds.withCourseExclusions(seeds.compositionViewApplied() ? courseExcludedTargets : courseExcludedTaskIds,
                 excludedCardOrigins);
         if (!closeLearningScope) return seeds;
@@ -15589,6 +15609,16 @@ public class LearnerService {
         target.putIfAbsent(landscape.getLandscapeId(), landscape);
     }
 
+    private CompositionViewExtensions.Selection selectLearnerView(String landscapeId, Map<String, String> scope,
+            Map<String, Map<String, Object>> config) {
+        Map<String, Object> view = scope.isEmpty() ? null : compositionViewService.findLearnerScopeView(landscapeId, scope);
+        if (!CompositionViewExtensions.supports(view)) return new CompositionViewExtensions.Selection(view, List.of());
+        var settings = config.getOrDefault(landscapeId, Map.of());
+        Object choice = settings.get(SubjectExtensionScope.KEY);
+        if (settings.containsKey(SubjectExtensionScope.KEY)) CompositionViewExtensions.validateStoredSelection(choice);
+        return compositionViewService.selectExtensionsForLearnerScope(view, choice);
+    }
+
     private Map<String, LearningGoal> applyCompositionViewScope(
             String curriculumId,
             Map<String, LearningGoal> allGoals,
@@ -15618,7 +15648,7 @@ public class LearnerService {
             Set<String> courseExcludedTaskIds,
             Set<String> courseExcludedTargets) {
         return applyCompositionViewProjection(curriculumId, allGoals, structuralGoals, config, closure,
-                courseExcludedTaskIds, courseExcludedTargets, Set.of(), Set.of());
+                courseExcludedTaskIds, courseExcludedTargets, Map.of(), Set.of());
     }
 
     private GoalProjection applyCompositionViewProjection(
@@ -15629,7 +15659,7 @@ public class LearnerService {
             List<SkillLandscape> closure,
             Set<String> courseExcludedTaskIds,
             Set<String> courseExcludedTargets,
-            Set<String> courseCandidates, Set<String> retainedPlanTargets) {
+            Map<String, CompositionViewExtensions.Selection> courseViews, Set<String> retainedPlanTargets) {
         if (compositionViewService == null
                 || curriculumId == null
                 || curriculumId.isBlank()
@@ -15695,10 +15725,11 @@ public class LearnerService {
             if (defaultCurriculumViewRequested && landscapeId.equals(curriculumId)) continue;
             boolean authoritative = compositionViewService.isAuthoritativeForLandscape(landscapeId);
             authoritativeCandidateSeen |= authoritative;
-            Map<String, String> requestedScope = deriveCompositionScope(landscapeId, effectiveConfig);
-            // An empty scope finds no view either; the view lookup of the Cockpit answers 204 for both.
-            Map<String, Object> matchedView = requestedScope.isEmpty() ? null
-                    : compositionViewService.findLearnerScopeView(landscapeId, requestedScope);
+            var selection = courseViews.get(landscapeId);
+            if (selection == null) {
+                selection = selectLearnerView(landscapeId, deriveCompositionScope(landscapeId, effectiveConfig), effectiveConfig);
+            }
+            Map<String, Object> matchedView = selection.view();
             if (CompositionViewService.noMatchingView(matchedView)) {
                 if (!authoritative) {
                     addFilteredLandscapeGoalIds(landscape, allGoals, fallbackGoalIds);
@@ -15714,11 +15745,8 @@ public class LearnerService {
                 Map<String, Object> settings = effectiveConfig.getOrDefault(landscapeId, Map.of());
                 Object choice = settings.get(SubjectExtensionScope.KEY);
                 if (settings.containsKey(SubjectExtensionScope.KEY)) {
-                    CompositionViewExtensions.validateStoredSelection(choice);
                     explicitExtensionLandscapeIds.add(landscapeId);
                 }
-                var selection = compositionViewService.selectExtensionsForLearnerScope(matchedView, choice);
-                matchedView = selection.view();
                 learnerViews.put(readString(matchedView.get("viewId")), matchedView);
                 if (choice != null) {
                     collectCompositionViewGoalReferences(selection.excludedNodes(), excludedReferences);
@@ -15730,10 +15758,6 @@ public class LearnerService {
                         deselectedExtensionReferences.put(landscapeId, references);
                     }
                 }
-            }
-            if (!courseCandidates.isEmpty()) {
-                var reviewed = NationalCourseTargets.forCourse(landscapeId, requestedScope.get("courseProfile"));
-                if (reviewed != null) reviewed.admit(requestedScope, matchedView, courseCandidates, structuralGoals, allGoals);
             }
             addCompositionViewId(matchedView, compositionViewIds);
             placedViews.putIfAbsent(readString(matchedView.get("viewId")), matchedView);
@@ -17627,6 +17651,13 @@ public class LearnerService {
             String landscapeId = alias == null ? landscapeService.getLandscapeIdForGoal(topLevelOption.id())
                     : alias.landscapeId();
             if (landscapeId != null && coveredLandscapeIds.contains(landscapeId)) continue;
+            // A foreign prerequisite can bring its catalog root into the visible tree.
+            // Only a subject with targets of its own needs a separate navigation root.
+            if (projection.learningScope() != null && landscapeId != null && !landscapeId.equals(curriculumId)
+                    && projection.learningScope().seedAtomicGoalIds().stream()
+                            .noneMatch(id -> landscapeId.equals(landscapeService.getLandscapeIdForGoal(id)))) {
+                continue;
+            }
             FrontierGoal entry = alias == null ? topLevelOption : toDeclaredUnitFrontierGoal(alias, "Module");
             options.putIfAbsent(entry.id(), entry);
         }
@@ -17826,6 +17857,26 @@ public class LearnerService {
         return portable == null ? Map.of() : portable.states();
     }
 
+    /**
+     * The card states of a backup under the deck that holds the cards today: the cards of a deck the cut of a course
+     * removed are read under its successor ({@link RecutGoalIds#deckSuccessor}), and a card the successor itself holds
+     * in the backup keeps that state.
+     */
+    static Map<String, Map<String, Object>> withDeckSuccessors(Map<String, Map<String, Object>> states) {
+        if (states.keySet().stream().allMatch(node -> Objects.equals(RecutGoalIds.deckSuccessor(node), node))) return states;
+        Map<String, Map<String, Object>> current = new LinkedHashMap<>();
+        states.forEach((node, cards) -> {
+            if (Objects.equals(RecutGoalIds.deckSuccessor(node), node)) current.put(node, new LinkedHashMap<>(cards));
+        });
+        states.forEach((node, cards) -> {
+            String successor = RecutGoalIds.deckSuccessor(node);
+            if (Objects.equals(successor, node)) return;
+            Map<String, Object> merged = current.computeIfAbsent(successor, ignored -> new LinkedHashMap<>());
+            cards.forEach(merged::putIfAbsent);
+        });
+        return current;
+    }
+
     private Map<String, Map<String, Object>> preparePortableSrsRestore(
             Learner learner, Map<String, Map<String, Object>> states) {
         Map<String, Map<String, Object>> prepared = new LinkedHashMap<>();
@@ -17902,7 +17953,7 @@ public class LearnerService {
 
         LearnerDataDTO data = signedData.data();
         // Validate the entire card restoration contract before the first mutation.
-        Map<String, Map<String, Object>> importedSrs = validatePortableSrsImport(data);
+        Map<String, Map<String, Object>> importedSrs = withDeckSuccessors(validatePortableSrsImport(data));
         Learner existing = learnerRepository.findBySkillpilotIdForUpdate(skillpilotId)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Learner not found"));
         Map<String, Map<String, Object>> restoredSrs = preparePortableSrsRestore(existing, importedSrs);

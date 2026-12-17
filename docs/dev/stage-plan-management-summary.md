@@ -1,24 +1,24 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 17. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
+**Stand vom 18. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
-## 17. Dezember 2026 – Physik ohne Land
+## 18. Dezember 2026 – Physik ohne Land
 
-**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 503 bestehende Fachziele in 215 Bausteinen. Acht weitere Ziele sind vorgeschlagen.
+**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 503 Fachziele in 215 Bausteinen. Acht weitere Ziele sind vorgeschlagen.
 
-**Was ändert sich für Lernende?** In E1 führt die Messfahrt zur eigenen Vorhersage. Wer Physik allein wählt, erarbeitet die nötige Mathematik für die Lichtblitzaufgabe bis Ende Q3.
+**Was können Lernende jetzt zeigen?** Die [33 neuen Abschlussaufgaben](merkliste.md#physik-pruefungswege) schließen die Prüfungslücken für 60 Lernziele. Am Modellauge ermitteln Lernende aus Messwerten, wo ein scharfes Bild entsteht. In der LK-Erweiterung erklären sie, wie ein Dipol dauerhaft Radiowellen aussendet.
 
-**Wo stockt der Weg?** Für 60 Fachziele fehlt noch der Weg zu einer passenden Prüfung. Im GK passen zwei bisherige Abiturvorschläge in Q4. Alle acht LK-Vorschläge verlangen laut Katalog Erweiterungen. Die [Einzelprüfung](merkliste.md) zeigt auch falsch zugeordnete Voraussetzungen.
+**Wo stockt der Weg?** Im GK passen zwei bisherige Abiturvorschläge in Q4. Alle acht LK-Vorschläge verlangen laut Katalog Erweiterungen. Die [Einzelprüfung](merkliste.md) zeigt auch falsch zugeordnete Voraussetzungen.
 
 ## 17. Dezember 2026 – Mathematik ohne Land
 
-**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 814 bestehende Fachziele. Für einen der 283 geplanten Bausteine fehlt noch das Lernziel zur Schätzung eines Anteils aus einer Stichprobe.
+**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 814 Fachziele in 283 geplanten Bausteinen. Alte Lernpläne behalten ihre bisherigen Ziele.
 
-**Was ändert sich für Lernende?** Bis einschließlich E2 lernen alle dieselben Fachbausteine. Ab Q1 kommt der GK mit den eigenen Fachzielen aus. Für Q4 bleiben Wiederholung, unbekannte Probleme und Abituraufgaben. Gespeicherte Pläne behalten ihre bisherigen Ziele.
+**Was können Lernende jetzt zeigen?** In der [LK-Erweiterung zur harmonischen Reihe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-harmonic-steps-20261217-v1/assessment.md) beweisen sie, warum ein Punkt mit immer kleineren Schritten jede feste Marke überschreitet. Sie geben eine Schrittzahl an, die mehr als 50 Meter garantiert, und prüfen die Begründung zu einer zweiten Bewegung.
 
-**Wo stockt der Weg?** Für die geometrische Reihe braucht man keinen Beweis zur harmonischen Reihe. Nach dem Trennen fehlt der harmonischen Reihe eine passende Prüfung. Die [Merkliste](merkliste.md) hält die Lücke fest.
+**Wo stockt der Weg?** Dem Schätzen eines Anteils aus einer Stichprobe fehlt noch das eigene Lernziel. Wer direkt in die Oberstufe einsteigt, bekommt unter Umständen beide Einführungen angeboten. Die [Merkliste](merkliste.md) beschreibt den betroffenen Einstieg.
 
 ## 17. Dezember 2026 – Wann soll der Blitz die Solarzelle treffen?
 

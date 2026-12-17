@@ -80,13 +80,12 @@ class Normalizer:
             self.path_previous_requires = {}
         self.math_atoms = set()
         self.course_predecessor = {}
-        self.predecessor_prerequisite_cache = {}
         for path in (self.root / 'curricula/DE/Gymnasium/canonical').glob('*.json'):
             if path.name == 'DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json':
                 if before_path_a is not None:
                     goals = before_path_a['goals']
                 else:
-                    from math_course_predecessor import catalog_before_math_course
+                    from math_course_predecessor import HARMONIC_ASSESSMENT, catalog_before_math_course
                     current = read(path)
                     published = catalog_before_math_course(current, self.root)['goals']
                     goals = published if before_course else current['goals']
@@ -103,6 +102,16 @@ class Normalizer:
         for goal in self.goals.values():
             for child in goal.get('contains', []):
                 self.parents[child.split(':')[-1]].append(goal['id'])
+        if self.course_predecessor:
+            # The verified delta adds one leaf to the subject root. Keep the
+            # historical graph and its caches separate across all Land views.
+            self.predecessor_goals = self.goals | self.course_predecessor
+            self.predecessor_math_atoms = self.math_atoms - {HARMONIC_ASSESSMENT}
+            self.predecessor_parents = self.parents.copy()
+            del self.predecessor_goals[HARMONIC_ASSESSMENT], self.predecessor_parents[HARMONIC_ASSESSMENT]
+            self.predecessor_atom_cache = {}
+            self.predecessor_depth_cache = {}
+            self.predecessor_prerequisite_cache = {}
         self.evidence = defaultdict(lambda: defaultdict(list))
         self.sources = {}
         self.decisions = {}
@@ -3462,18 +3471,24 @@ class Normalizer:
             raise ValueError(f"{view['viewId']}: expected the former RC preparation")
         entry.pop('acquisitionPlacement', None)
 
+    def course_replay(self):
+        """Share source inputs and conflict reports, keeping the published catalog indexes."""
+        prior = copy(self)
+        prior.goals = self.predecessor_goals
+        prior.math_atoms = self.predecessor_math_atoms
+        prior.parents = self.predecessor_parents
+        prior.cache = self.predecessor_atom_cache
+        prior.depth_cache = self.predecessor_depth_cache
+        prior.prerequisite_cache = self.predecessor_prerequisite_cache
+        return prior
+
     def normalize(self, value):
         if getattr(self, 'course_predecessor', None) and value['viewId'].startswith('de-de-'):
             from canonical_school_course import project
             return project(value)
         if not getattr(self, 'course_predecessor', None):
             return self.normalize_legacy(value)
-        # Replay the verified Land timetable before applying the live graph.
-        # The sources and containment hierarchy are unchanged. Share their
-        # indexes and conflict reports, never a prerequisite closure across editions.
-        prior = copy(self)
-        prior.goals = self.goals | self.course_predecessor
-        prior.prerequisite_cache = self.predecessor_prerequisite_cache
+        prior = self.course_replay()
         return self.refresh_course_preparations(prior.normalize_legacy(value), prior)
 
     def refresh_course_preparations(self, view, prior):
@@ -3481,7 +3496,7 @@ class Normalizer:
         before, former_targets = prior.order_scope(view)
         current, targets = self.order_scope(view)
         needed = (current - targets) & self.math_atoms
-        former = (before - former_targets) & self.math_atoms
+        former = (before - former_targets) & prior.math_atoms
         retired = former - needed
 
         def acquisitions():

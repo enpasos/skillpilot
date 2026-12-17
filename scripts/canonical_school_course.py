@@ -152,7 +152,12 @@ class Course:
                 keys.insert(max(positions) + 1, task)
             if 'taskId' in block:
                 keys.append(block['taskId'])
-            entries[bid] = section(bid, block['title'], block['titleEn'], list(map(target, keys)))
+            children = list(map(target, keys))
+            # The assessment keeps the block's name. Label its role in the view
+            # so the parent and the closing entry are distinguishable (CPV-203).
+            if 'taskId' in block and self.goals[block['taskId']]['title'] == block['title']:
+                children[-1]['displayLabel'] = 'Abschlussaufgabe · ' + block['title']
+            entries[bid] = section(bid, block['title'], block['titleEn'], children)
         subtrees = {k: [k] for k in entries}
         needs = {k: set(b.get('after', ())) for k, b in blocks.items()}
         for g in present:

@@ -2,6 +2,7 @@ package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.tuple;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -9,11 +10,13 @@ import com.skillpilot.backend.api.PersonalizationPlan;
 import com.skillpilot.backend.api.MasteryUpdateRequest;
 import com.skillpilot.backend.api.OrientationOutlook;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
+import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
 import com.skillpilot.backend.domain.MasteryId;
 import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LearningGoal;
+import com.skillpilot.backend.landscape.SkillLandscape.PersonalCurriculumProjection;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
 import java.util.List;
@@ -221,9 +224,7 @@ class LearnerPersonalizationProgressionIntegrationTest {
                 "f242a3e8-55a3-492e-8354-b81b24cdbb78",
                 "25593605-5e13-55cc-9a05-8f3d737e15e9",
                 sekOneOrientation);
-        var learningProjection = learnerService.getLearnerLandscapeClosure(learner.getSkillpilotId(), ROOT_ID, "de")
-                .stream().filter(landscape -> MATH_ID.equals(landscape.getLandscapeId()))
-                .findFirst().orElseThrow().getPersonalCurriculumProjection();
+        var learningProjection = mathProjection(learner.getSkillpilotId());
         assertThat(learningProjection.seedAtomicGoalIds()).contains(requiredOrientationPath.getFirst())
                 .doesNotContain(sekOneOrientation);
         assertThat(learningProjection.targetGoalIds()).containsAll(requiredOrientationPath);
@@ -371,7 +372,7 @@ class LearnerPersonalizationProgressionIntegrationTest {
         assertThat(frontierAfterOrientation)
                 .filteredOn(goal -> entries.contains(goal.id()))
                 .extracting(goal -> goal.id()).containsExactly(productSums, spreadsheet, dispersion);
-        assertThat(learnerService.getMastery(learner.getSkillpilotId())).containsOnlyKeys(MATH_SEK_TWO_ORIENTATION_ID);
+        assertOnlyUpperMathIntroductionMastered(learner.getSkillpilotId(), learningProjection);
         learnerService.setPreferences(learner.getSkillpilotId(), null, null, true);
         assertThat(learnerService.getRichFrontier(learner.getSkillpilotId()))
                 .filteredOn(goal -> entries.contains(goal.id()))
@@ -739,7 +740,7 @@ class LearnerPersonalizationProgressionIntegrationTest {
                     .startsWith(spreadsheet).doesNotContain(lowerIntroduction);
             learnerService.setActiveGoal(id, spreadsheet);
             assertThat(learnerService.getCoachLearnerState(id).activeGoal().id()).isEqualTo(spreadsheet);
-            assertThat(learnerService.getMastery(id)).isEqualTo(Map.of(MATH_SEK_TWO_ORIENTATION_ID, 1.0));
+            assertOnlyUpperMathIntroductionMastered(id, mathProjection(id));
         }
     }
 
@@ -893,6 +894,30 @@ class LearnerPersonalizationProgressionIntegrationTest {
 
         assertThat(state.stateMachine().requiredAction()).isEqualTo("setPersonalization");
         assertThat(state.stateMachine().state()).isEqualTo("PERSONALIZATION");
+    }
+
+    private PersonalCurriculumProjection mathProjection(String learnerId) {
+        return learnerService.getLearnerLandscapeClosure(learnerId, ROOT_ID, "de")
+                .stream().filter(landscape -> MATH_ID.equals(landscape.getLandscapeId()))
+                .findFirst().orElseThrow().getPersonalCurriculumProjection();
+    }
+
+    private void assertOnlyUpperMathIntroductionMastered(String learnerId, PersonalCurriculumProjection projection) {
+        assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId))
+                .extracting(Mastery::getGoalKey, Mastery::getValue)
+                .containsExactly(tuple(MATH_SEK_TWO_ORIENTATION_ID, 1.0));
+
+        // getMastery also reports card-derived results for the course's available decks.
+        var decks = projection.seedAtomicGoalIds().stream()
+                .filter(id -> CompletionProfileCompiler.isMemory(landscapeService.getGoalDefinition(id)))
+                .toList();
+        assertThat(learnerService.getMastery(learnerId))
+                .containsEntry(MATH_SEK_TWO_ORIENTATION_ID, 1.0)
+                .allSatisfy((id, value) -> {
+                    if (MATH_SEK_TWO_ORIENTATION_ID.equals(id)) return;
+                    assertThat(decks).contains(id);
+                    assertThat(value).as("Unpractised deck %s", id).isEqualTo(0.0);
+                });
     }
 
     private void assertMathPlacements(String viewId, Map<String, String> sectionsByGoal) {

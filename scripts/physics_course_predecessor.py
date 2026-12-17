@@ -9,19 +9,43 @@ from curriculum_learning_units import project_out_learning_units
 
 QUANTUM_ASSESSMENT = 'b585ff81-6332-5d11-ae63-ee6a9928c00d'
 DECKS = {'69f0038a-6e2b-55b5-8ff0-d2ea8852e793', '266b6cf8-d49d-5197-862c-9998fcf179a5'}
+PHYSICS_ROOT = 'bf980fff-b62b-4ea4-a20d-31681a7ad785'
+
+
+def _sha256(value):
+    body = json.dumps(value, ensure_ascii=False, indent=2) + '\n'
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
+def _before_assessments(catalog, additions, expected):
+    """Verify both complete editions and each released task before replaying course changes."""
+    if _sha256(project_out_learning_units(catalog)) != additions['currentCatalogSha256WithoutLearningUnits']:
+        raise ValueError('Unreviewed Physics course catalog')
+    previous = deepcopy(catalog)
+    rows = previous['goals']
+    parent = next((g for g in rows if g['id'] == PHYSICS_ROOT), {})
+    pins = additions['assessments']
+    ids = [pin['goalId'] for pin in pins]
+    if (not ids or len(ids) != len(set(ids)) or parent.get('type') != 'cluster'
+            or not isinstance(parent.get('contains'), list) or parent['contains'][-len(ids):] != ids
+            or [g['id'] for g in rows[-len(ids):]] != ids):
+        raise ValueError('Invalid Physics course assessment order')
+    for task, pin in zip(rows[-len(ids):], pins, strict=True):
+        if (task.get('type') != 'atomic' or task.get('nodeKind') != 'exam' or task.get('contains') != []
+                or not isinstance(task.get('examData'), dict) or task['examData'].get('reviewStatus') != 'released'
+                or _sha256(task) != pin['releasedSha256']):
+            raise ValueError('Invalid Physics course assessment: ' + task['id'])
+    del rows[-len(ids):], parent['contains'][-len(ids):]
+    if any(g['id'] in ids for g in rows) or _sha256(project_out_learning_units(previous)) != expected:
+        raise ValueError('Physics course assessments do not restore the previous catalog')
+    return previous
 
 
 def catalog_before_physics_course(catalog, root):
-    """Match both signed catalogs, keeping the live learning units and all assessment data."""
+    """Preserve learning units and every assessment of the earlier edition."""
     delta = json.loads((root / 'app/scripts/config/physics-course-prerequisite-replay-20261217.json').read_text())
-
-    def digest(value):
-        body = json.dumps(project_out_learning_units(value), ensure_ascii=False, indent=2) + '\n'
-        return hashlib.sha256(body.encode()).hexdigest()
-
-    if digest(catalog) != delta['currentCatalogSha256WithoutLearningUnits']:
-        raise ValueError('Unreviewed Physics course catalog')
-    previous = deepcopy(catalog)
+    additions = json.loads((root / 'scripts/config/physics-course-assessment-replay-20261217.json').read_text())
+    previous = _before_assessments(catalog, additions, delta['currentCatalogSha256WithoutLearningUnits'])
     goals = {goal['id']: goal for goal in previous['goals']}
     for goal_id, requires in delta['previousRequiresByGoalId'].items():
         goal = goals[goal_id]
@@ -46,6 +70,6 @@ def catalog_before_physics_course(catalog, root):
                 or any(not isinstance(text, str) or goals[goal_id][k] == text for k, text in fields.items())):
             raise ValueError('Invalid earlier Physics wording: ' + goal_id)
         goals[goal_id].update(fields)
-    if digest(previous) != delta['previousCatalogSha256WithoutLearningUnits']:
+    if _sha256(project_out_learning_units(previous)) != delta['previousCatalogSha256WithoutLearningUnits']:
         raise ValueError('Physics course changes do not restore the previous catalog')
     return previous

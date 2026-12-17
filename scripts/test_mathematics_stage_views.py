@@ -13,6 +13,8 @@ from generate_mathematics_foreign_acquisition_policy import authored_places, ear
 from generate_mathematics_seki_excerpts import POLICY as SEKI_POLICY, build_excerpt
 from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR, encode, read, structure
 
+HARMONIC_TASK = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+
 
 def understands(goal):
     """As atomicGoalKind in app/src/utils/taskUnitPlacement.ts: neither an assessment nor a memory goal (a card deck
@@ -73,6 +75,21 @@ class MathematicsStageViewsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.normalizer = Normalizer()
         cls.before_course = Normalizer(before_course=True)
+
+    def test_land_replay_keeps_the_published_root_with_warm_live_caches(self):
+        root = 'c01b1ce9-a667-4a46-b251-ec33ae602b15'
+        live, published = self.normalizer, self.before_course
+        self.assertIn(HARMONIC_TASK, live.atoms(root))
+        self.assertEqual(live.depths(root)[HARMONIC_TASK], 1)
+        prior = live.course_replay()
+        self.assertEqual(live.goals.keys() - prior.goals.keys(), {HARMONIC_TASK})
+        self.assertEqual(prior.goals.keys(), published.goals.keys())
+        self.assertEqual(prior.math_atoms, published.math_atoms)
+        self.assertNotIn(HARMONIC_TASK, prior.parents)
+        self.assertEqual(prior.atoms(root), published.atoms(root))
+        self.assertEqual(prior.depths(root), published.depths(root))
+        self.assertEqual(live.parents[HARMONIC_TASK], [root])
+        self.assertEqual(live.atoms(root), prior.atoms(root) | {HARMONIC_TASK})
 
     def test_published_national_sections_replay_from_their_authoring_inputs(self):
         # Plans retain the five published trees. Rebuild them from the pinned
@@ -2753,6 +2770,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertEqual(value.get('viewFormatVersion'), '1.2')
                 self.assertEqual(self.normalizer.normalize(value), value)
                 roles = self.normalizer.atomic_roles(value['rootNodes'])
+                harmonic = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json')
+                self.assertEqual(roles.get(HARMONIC_TASK), 'target' if harmonic else None)
                 self.assertEqual(len(set(self.normalizer.path_closings)), 10)
                 for task in self.normalizer.path_closings:
                     covered = self.normalizer.goals[task]['examData']['coveredGoalIds']

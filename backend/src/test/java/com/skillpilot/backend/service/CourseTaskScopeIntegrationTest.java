@@ -166,8 +166,22 @@ class CourseTaskScopeIntegrationTest {
             assertThat(targetExceptions).containsExactlyInAnyOrderElementsOf(ids);
             assertThat(learnerService.getPlanningScope(id, subject).scopeAtomicGoalIds()).containsAll(ids);
             if (PHYSICS.equals(subject) && "GK".equals(course)) {
-                // Admitting "Fotoeffekt-Daten auswerten" does not also admit the task tagged for both courses.
-                assertThat(targets(id)).doesNotContain("22bdd29e-00d3-5d43-97d6-8b442b8bfc8c");
+                // The reviewed target belongs to this block's closing exam only. The older shared task stays out.
+                String closingExam = "2b778a39-b404-55d4-a242-6e7db3c693d2";
+                String oldTask = "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c";
+                String block = "composition:" + review.views().get(stage) + ":structure:83fd32ac-0985-51ac-aec0-028d0d65df31";
+                assertThat(learningScope(id).seedAtomicGoalIds()).contains(closingExam);
+                assertThat(targets(id)).contains(closingExam).doesNotContain(oldTask);
+                assertThat(learnerService.resolveLearningPlanGoalIds(id, subject, List.of(block)))
+                        .contains(closingExam, "5476480f-7ff2-529f-aade-968198c782a9").doesNotContain(oldTask);
+            } else if (PHYSICS.equals(subject) && "LK".equals(course)) {
+                String closingExam = "0431e342-b9d3-5167-b6db-a3a8e124c82e";
+                String block = "composition:" + review.views().get(stage) + ":structure:a204357f-627b-5886-b05f-fe1f649714ae";
+                assertThat(learningScope(id).seedAtomicGoalIds()).contains(closingExam);
+                assertThat(targets(id)).contains(closingExam)
+                        .doesNotContain("dfeda6e5-3256-557c-a706-bec0d0c89ff4", "092017a7-1ce1-54b7-a14c-1658b72d70a7");
+                assertThat(learnerService.resolveLearningPlanGoalIds(id, subject, List.of(block)))
+                        .contains(closingExam, "6a73cacc-e86d-5248-a180-fd3da8454b0f", "3a4b2f86-5c59-5429-8fb4-75d9b2589cb5");
             }
         }
         String land = learner(subject, "DE-HE", "SekII", null, course);

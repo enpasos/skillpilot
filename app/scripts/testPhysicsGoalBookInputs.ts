@@ -7,6 +7,8 @@ import {
 } from './lib/w1GoalScopedIndex'
 import { w1AccelerationClosureIds } from './lib/w1AccelerationPreparation'
 import { physicsContainmentBeforeCircuits, physicsViewAtPathA, physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
+import { physicsBeforeCourse } from './lib/physicsCoursePredecessor'
+import './testPhysicsCoursePredecessor'
 import './testHePhysicsQuantumTemplate'
 import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringReviewChain } from './lib/e1AchievableScoringReviews'
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
@@ -681,6 +683,12 @@ const HESSE_E1_ASSESSMENT_IDS = new Set([
   'c933b7d2-edcb-5747-9378-9762659f260a',
   'f13ca187-b680-5f47-b4ad-76bd474bd8a2',
 ])
+const readJson = <T>(repositoryPath: string): T => (
+  JSON.parse(readFileSync(resolve(repoRoot, repositoryPath), 'utf8')) as T
+)
+const rawLandscape = readJson<Record<string, unknown> & { goals: Array<Record<string, unknown>> }>(LANDSCAPE_PATH)
+const physicsHistory = physicsBeforeCourse(repoRoot, rawLandscape as unknown as SkillLandscape)
+const COURSE_ASSESSMENT_IDS = new Set(physicsHistory.assessments.map(row => row.goalId))
 // The pilot integration of 1 Dec 2026 adds eleven unit openings; the thirteen closing tasks of the Hessian units
 // E.2 and E.3 enter with their release (then practiceAssessment 267, total 901). The curricular atoms are unchanged.
 // KK3 (a) of 9 Dec 2026 adds the own Leistungskurs task 28c24066 (practiceAssessment 255, total 889).
@@ -690,15 +698,16 @@ const HESSE_E1_ASSESSMENT_IDS = new Set([
 // The first acceleration experiment adds one area, one skill, its deck and a film task. The laws gain their own task.
 // S1.06 adds one combined closing task. All four individual assessments stay available.
 // Path A adds two electricity goals, two decks, three circuit tasks and a joint application.
+// Each verified course addition is one new assessment. Every prior count stays fixed.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
   curricularAtomic: 503,
   curricularArea: 117,
-  practiceAssessment: 269,
+  practiceAssessment: 269 + COURSE_ASSESSMENT_IDS.size,
   programStructure: 1,
   memory: 11,
   runtimeSupport: 4,
   orientation: 16,
-  total: 921,
+  total: 921 + COURSE_ASSESSMENT_IDS.size,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
@@ -852,10 +861,6 @@ const EXPECTED_SHARED_PHYSICS_JURISDICTIONS = [
   'DE-BW', 'DE-BY', 'DE-HB', 'DE-HE', 'DE-HH',
   'DE-MV', 'DE-SL', 'DE-SN', 'DE-ST', 'DE-TH',
 ] as const
-
-const readJson = <T>(repositoryPath: string): T => (
-  JSON.parse(readFileSync(resolve(repoRoot, repositoryPath), 'utf8')) as T
-)
 
 const currentRelationRecheckGoalIds = new Set(readJson<{
   resolutions: Array<{ goalId: string }>
@@ -1123,11 +1128,13 @@ const explicitClassification = (
     goal.type === 'atomic'
     && goal.contains.length === 0
     && goal.examData !== undefined
-    && (goal.nodeKind === undefined || (goal.nodeKind === 'exam' && HESSE_E1_ASSESSMENT_IDS.has(goal.id)))
+    && (goal.nodeKind === undefined || (goal.nodeKind === 'exam'
+      && (HESSE_E1_ASSESSMENT_IDS.has(goal.id) || COURSE_ASSESSMENT_IDS.has(goal.id))))
   ) {
     return {
       semanticKind: 'practiceAssessment',
       decisionBasis: (POST_SPLIT_PRACTICE_ASSESSMENT_GOAL_IDS.has(goal.id)
+        || COURSE_ASSESSMENT_IDS.has(goal.id)
         || STAGE_PLAN_PRACTICE_GOAL_IDS.has(goal.id)
         || FINAL_SPLIT_ASSESSMENT_COVERAGE.has(goal.id)
         || SEMICONDUCTOR_ASSESSMENT_COVERAGE.has(goal.id)
@@ -1257,7 +1264,6 @@ const collectAuthoredProjectionGoalIds = (
   return result
 }
 
-const rawLandscape = readJson<Record<string, unknown> & { goals: Array<Record<string, unknown>> }>(LANDSCAPE_PATH)
 const rawMathLandscape = readJson<Record<string, unknown> & { goals: Array<Record<string, unknown>> }>(MATH_LANDSCAPE_PATH)
 const rawChemistryLandscape = readJson<Record<string, unknown> & { goals: Array<Record<string, unknown>> }>(CHEMISTRY_LANDSCAPE_PATH)
 const mathLandscape = normalizeCanonicalLandscape(rawMathLandscape)
@@ -3719,7 +3725,8 @@ assert.equal(examForms.root.previousChildren, lowerMomentumKinds.root.currentChi
 assert.equal(examForms.root.currentChildren, lowerMomentumKinds.root.currentChildren + 1)
 assert.equal(examForms.root.previousSourceFingerprint, lowerMomentumKinds.root.currentSourceFingerprint)
 const arrowAssessmentId = '2569d84a-5bf1-542b-bc43-6ade1df971c4'
-const rootChildren = rootForPractice.contains as string[]
+const rootChildren = physicsHistory.prior.goals.find(goal => goal.id === rootForPractice.id)!.contains
+assert.deepEqual(rootForPractice.contains, [...rootChildren, ...COURSE_ASSESSMENT_IDS])
 assert.equal(rootChildren[1], DIRECTED_QUANTITY_GOAL_ID)
 assert.deepEqual(rootChildren.slice(-4), W1_ADDED_CATALOG_IDS)
 const rootAtArrows = {...rootForPractice, contains: rootChildren.filter(id => !W1_ADDED_CATALOG_IDS.includes(id))}
@@ -4228,6 +4235,10 @@ const physicsCourse = readJson<{
   practice: Array<{ profiles: string[]; taskIds: string[] }>
 }>('scripts/config/canonical-course-physik.json')
 const courseLevels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX' }
+const addedCourseTasks = physicsCourse.blocks.flatMap(({ taskId, level }) =>
+  taskId && COURSE_ASSESSMENT_IDS.has(taskId) ? [{ taskId, level }] : [])
+assert.equal(addedCourseTasks.length, COURSE_ASSESSMENT_IDS.size)
+assert.deepEqual(new Set(addedCourseTasks.map(row => row.taskId)), COURSE_ASSESSMENT_IDS)
 const livePhysicsProfiles = new Set<string>()
 function checkNationalPhysicsCourse(path: string) {
   const view = normalizeCompositionView(readJson(path))
@@ -4295,6 +4306,8 @@ allPhysicsViewPaths.forEach((viewPath) => {
   assert.deepEqual(errors, [], `invalid Physics composition view ${viewPath}`)
 
   const visibleGoalIds = collectVisibleGoalIds(compilation.compiledRootNodes)
+  // The archived national courses and Land views never offered the new closing tasks.
+  for (const id of COURSE_ASSESSMENT_IDS) assert(!visibleGoalIds.has(id), viewPath + ': ' + id)
   assert.equal(
     visibleGoalIds.has(ROAD_SAFETY_GOAL_ID),
     view.scope.stage === 'CrossStage'
@@ -5238,7 +5251,7 @@ assert.equal(w1GoalIndex.scoredPhysicsPayloads.length, w1VectorCatalog.physicsPe
 const w1ScoredSuccessors = readJson<{ successors: W1ScoredSuccessor[] }>(W1_SCORED_SUCCESSORS_PATH).successors
 const w1ScoredPayloads = assertW1ScoredPayloads(repoRoot, w1GoalIndex.scoredPhysicsPayloads, rawLandscape.goals, w1ScoredSuccessors)
 // These additions have their own review above. None inherits a frozen W1 claim.
-for (const { goalId } of [...reviewedMotionTasks, { goalId: motionClosingId }]) {
+for (const { goalId } of [...reviewedMotionTasks, { goalId: motionClosingId }, ...physicsHistory.assessments]) {
   assert(w1PhysicsRows.unbound.includes(goalId) && w1LedgerRows.unbound.includes(goalId), goalId)
   assert(!w1GoalIndex.scoredPhysicsPayloads.some(([id]) => id === goalId), goalId)
   assert(!w1ScoredSuccessors.some(entry => entry.goalId === goalId), goalId)
@@ -5952,7 +5965,10 @@ const q1OpenedTargetGroupIds = [
 ]
 // Q1 opened the capacitor subtree before it gained its four circuit entries.
 // Resolve both sides of Q1 and its H2 predecessor with the same earlier containment.
-const q1AndH2Goals = physicsContainmentBeforeCircuits(repoRoot, rawStagePreparationById)
+const pathAGoals = new Map(rawStagePreparationById)
+for (const id of COURSE_ASSESSMENT_IDS) pathAGoals.delete(id)
+for (const goal of physicsHistory.prior.goals) pathAGoals.set(goal.id, goal)
+const q1AndH2Goals = physicsContainmentBeforeCircuits(repoRoot, pathAGoals)
 const q1OpenedTargetGroupsByView = new Map<string, string[]>()
 for (const row of q1PlaceReceipt.views) {
   const {priorRaw, before, after} = replayHessenRelocation(row, q2PriorRawByPath.get(row.path)!,
@@ -6807,6 +6823,15 @@ function withMotionAndCircuits(rule: BellMvRouteRule): BellMvRouteRule {
     visibleProjectedRouteTargetGoalOccurrences: metrics.visibleProjectedRouteTargetGoalOccurrences + RESISTANCE_ROUTE_OCCURRENCES,
   } }
 }
+// For each Land duration the lower-stage comparison starts with three national
+// views. Count the new tasks exposed there and absent from the Land view.
+const additionalExclusions = addedCourseTasks.reduce((count, { taskId, level }) => {
+  const lands = physicsApplicabilityReport.goals.find(row => row.goalId === taskId)!.compiledApplicability.jurisdiction
+  assert(lands?.length, taskId)
+  const scopes = activeDurationPolicy.decisions.filter(row => row.jurisdiction && lands.includes(row.jurisdiction))
+  const exposures = ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level))
+  return count + scopes.length * exposures.length
+}, 0)
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
@@ -6821,7 +6846,7 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interferen
   const tagControl = control === 'interference' || control === 'both'
   const extraExclusions = control === 'noMv' ? 3 : control === 'both' ? 16 : 0
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
-    [excluded]: metrics[excluded] - 1266 - extraExclusions,
+    [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions,
     [selected]: metrics[selected] + 945,
     [imported]: metrics[imported] + 53,
     [preparations]: metrics[preparations] + 26,
@@ -7020,9 +7045,12 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
   // Both S1.06 extensions and the S1.07 handover remain complete in every historical Bell/MV counterexample.
   assert(upperProfile.terminalAutonomyGoalIds?.includes(handover.goalId))
   assert(upperProfile.terminalAutonomyGoalIds?.includes(motionClosingId))
-  // The six existing upper-stage assessments and their actual covered
-  // goals are checked individually in testExplicitAtomicRouteEndpoints.
-  const courseTerminals = 6
+  // Keep the six existing upper-stage tasks and check the new endpoints on both sides of the cut.
+  for (const { taskId, level } of addedCourseTasks) {
+    assert.equal(currentRouteProfile.terminalAutonomyGoalIds?.includes(taskId), level === 'I', taskId)
+    assert.equal(upperProfile.terminalAutonomyGoalIds?.includes(taskId), level !== 'I', taskId)
+  }
+  const courseTerminals = 6 + addedCourseTasks.filter(row => row.level !== 'I').length
   const addedTerminals = motionExtensions.length + 2 + DISCHARGE_TERMINALS.length + courseTerminals
   function withExtensions(rule: BellMvRouteRule): BellMvRouteRule {
     const { terminalAutonomyGoals, releasedCoverageCompleteExamData } = rule.metrics

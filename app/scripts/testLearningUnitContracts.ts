@@ -264,7 +264,7 @@ for (const fixture of fixtures.cases) {
   const coursePrograms = courseModel.programUnits as UnitGraphLandscape['programUnits'] & object
   const coursePlacements = courseModel.goalPlacements as UnitGraphLandscape['goalPlacements'] & object
   const courseOrder = coursePrograms.flatMap((unit) => ((unit.after ?? []) as string[]).map((previous) => `${previous}<${String(unit.id)}`))
-  assert.equal(courseOrder.length, 16, `the course declares 16 order steps: ${courseOrder.join(' ')}`)
+  assert.equal(courseOrder.length, 45, `the course declares 45 order steps: ${courseOrder.join(' ')}`)
   const courseGraph = new UnitGraph([course])
   assert.deepEqual(lines(validateLearningUnits([course], courseGraph).findings), [], 'the shipped course is valid with its declared order')
   // Direct demand suffices (Graph Definition §11.5): on every board of the course, demand lifted from
@@ -294,7 +294,7 @@ for (const fixture of fixtures.cases) {
         assert(order.precedes(source, target), `board ${board.id}: ${goalId} requires ${idOfKey(required)} transitively, so ${source} comes before ${target}`)
       }
     }
-    assert.equal(courseUnits.length, 21, 'the course has 21 boards')
+    assert.equal(courseUnits.length, 41, 'the course has 41 boards')
     assert(pairs > 1000 && implied > 0 && modelled > implied,
       `transitive demand was checked on ${pairs} goal pairs; ${modelled} pairs are modelled, ${implied} generating pairs follow from longer paths`)
   }
@@ -335,7 +335,8 @@ for (const fixture of fixtures.cases) {
   expectCatalog('two units declared on their clusters', catalogFindings([course()]), [])
   {
     const projection = projectCatalogLearningUnits(course([cluster('nested', ['z-open', 'm-goal', 'a-goal'], declaration()),
-      openingGoal('z-open'), exam('m-goal'), exam('a-goal')], { b: cluster('b', ['ob', 'qb', 'nested'], declaration({ after: ['a'] })) }))
+      openingGoal('z-open'), { ...exam('m-goal', ['a-goal']), examData: { coveredGoalIds: ['a-goal'] } }, { id: 'a-goal' }],
+    { b: cluster('b', ['ob', 'qb', 'nested'], declaration({ after: ['a'] })) }))
     assert.deepEqual(projection.findings, [])
     assert.deepEqual(projection.units.map((unit) => [unit.id, unit.parentUnitId ?? null, unit.order, unit.label, unit.labelEn, unit.openingGoalId]),
       [['a', null, 0, 'Einheit a', 'Unit a', 'oa'], ['b', null, 1, 'Einheit b', 'Unit b', 'ob'], ['nested', 'b', 0, 'Einheit nested', 'Unit nested', 'z-open']],
@@ -358,8 +359,37 @@ for (const fixture of fixtures.cases) {
   [['LU-CATALOG', 'c', /Catalog rule connected: Unit c lies inside unit a under the undeclared cluster g/u]])
   expectCatalog('an opening that is not the first child', catalogFindings([course([], { a: cluster('a', ['qa', 'oa'], declaration()) })]),
     [['LU-CATALOG', 'a', /Catalog rule opening: The opening oa of unit a is not its first child/u]])
-  expectCatalog('a unit without an opening', catalogFindings([course([], { oa: exam('oa') })]),
-    [['LU-CATALOG', 'a', /Catalog rule opening: Unit a has own goals but no opening/u]])
+  // Only a folder (a unit with child units) needs an opening; a building block (a unit without child units) needs one
+  // closing task that examines exactly its at most eight learning goals instead.
+  expectCatalog('a folder without an opening', catalogFindings([course([cluster('nested', ['qn'], declaration()), exam('qn')],
+    { b: cluster('b', ['ob', 'qb', 'nested'], declaration({ after: ['a'] })), ob: exam('ob') })]),
+  [['LU-CATALOG', 'b', /Catalog rule opening: Unit b has child units but no opening/u]])
+  const learningGoal = (id: string): Goal => ({ id })
+  const closingTask = (id: string, covered: string[], requires = covered): Goal => ({ ...exam(id, requires), examData: { coveredGoalIds: covered } })
+  const goalIds = (count: number) => Array.from({ length: count }, (_, index) => `g${index + 1}`)
+  const without = (landscape: UnitGraphLandscape, ids: string[]): UnitGraphLandscape =>
+    ({ ...landscape, goals: landscape.goals.filter((goal) => !ids.includes(goal.id)) })
+  {
+    const eight = without(course(goalIds(8).map(learningGoal),
+      { a: cluster('a', [...goalIds(8), 'qa'], declaration()), qa: closingTask('qa', goalIds(8)) }), ['oa'])
+    const block = projectCatalogLearningUnits(eight)
+    assert.deepEqual(block.findings, [])
+    assert.equal(block.units.find((unit) => unit.id === 'a')!.openingGoalId, undefined, 'a building block has no opening')
+    expectCatalog('a building block with eight learning goals and its closing task, without an opening', catalogFindings([eight]), [])
+  }
+  expectCatalog('a building block with two closing tasks', catalogFindings([course([], { oa: exam('oa') })]),
+    [['LU-CATALOG', 'a', /Catalog rule buildingBlock: Building block a has 2 own closing tasks; it has exactly one/u]])
+  expectCatalog('a building block without a closing task', catalogFindings([without(course([learningGoal('g1')],
+    { a: cluster('a', ['oa', 'g1'], declaration()), qb: exam('qb', ['g1']) }), ['qa'])]),
+  [['LU-CATALOG', 'a', /Catalog rule buildingBlock: Building block a has 0 own closing tasks; it has exactly one/u],
+    ['LU-R1', 'a', /Goal g1 lies on no prerequisite path from an own assessment/u]])
+  expectCatalog('a building block with nine learning goals', catalogFindings([course(goalIds(9).map(learningGoal),
+    { a: cluster('a', ['oa', ...goalIds(9), 'qa'], declaration()), qa: closingTask('qa', goalIds(9)) })]),
+  [['LU-CATALOG', 'a', /Catalog rule buildingBlock: Building block a has 9 learning goals; it has at most 8/u]])
+  expectCatalog('a closing task that examines fewer and other goals than its building block holds', catalogFindings([course(
+    [learningGoal('g1'), learningGoal('g2')],
+    { a: cluster('a', ['oa', 'g1', 'g2', 'qa'], declaration()), qa: closingTask('qa', ['g1', 'oa'], ['g1', 'g2', 'oa']) })]),
+  [['LU-CATALOG', 'a', /Catalog rule buildingBlock: The closing task qa of building block a does not examine exactly its learning goals \(examData\.coveredGoalIds\); missing g2; beyond them oa$/u]])
   expectCatalog('a declaration on an atomic goal', catalogFindings([course([], { qa: { ...exam('qa'), learningUnit: declaration() } })]),
     [['LU-CATALOG', 'qa', /Catalog rule declaration: Goal qa declares learningUnit but is no cluster/u]])
   expectCatalog('a field outside the declaration', catalogFindings([course([], { a: cluster('a', ['oa', 'qa'], declaration({ access: 'open' })) })]),
@@ -408,12 +438,19 @@ for (const fixture of fixtures.cases) {
     return { converted: converted as UnitGraphLandscape, clusterOf, units, own }
   }
   const sameUnits = (label: string, old: UnitGraphLandscape, converted: UnitGraphLandscape, clusterOf: Map<string, string>,
-    units: Array<{ id: string; parentUnitId?: string; after?: string[]; order?: unknown }>, own: (unitId: string) => string[]) => {
-    // The same findings in both forms, by code, unit and goal (the nested fixture is a runtime fixture without R1).
+    units: Array<{ id: string; parentUnitId?: string; after?: string[]; order?: unknown }>, own: (unitId: string) => string[],
+    buildingBlocksWithoutClosingTask: string[]) => {
+    // The same findings in both forms, by code, unit and goal (the nested fixture is a runtime fixture without R1),
+    // besides the building block rule, a rule of units on clusters that the old form does not know.
     const findingKeys = (findings: UnitFinding[], id: (unitId: string) => string) =>
       findings.map((finding) => `${finding.code} ${finding.unitId === undefined ? '-' : id(finding.unitId)} ${finding.goalId ?? '-'}`).sort()
-    assert.deepEqual(findingKeys(catalogFindings([converted]), (id) => id), findingKeys(catalogFindings([old]), (id) => clusterOf.get(id)!),
-      `${label}: the same findings in both forms`)
+    const buildingBlockRule = (finding: UnitFinding) => finding.code === 'LU-CATALOG' && /^Catalog rule buildingBlock: /u.test(finding.message)
+    const convertedFindings = catalogFindings([converted])
+    assert.deepEqual(convertedFindings.filter(buildingBlockRule).map((finding) => `${finding.unitId}: ${finding.message}`).sort(),
+      buildingBlocksWithoutClosingTask.map((id) => `${clusterOf.get(id)}: Catalog rule buildingBlock: Building block ${clusterOf.get(id)} `
+        + 'has 0 own closing tasks; it has exactly one').sort(), `${label}: the building block rule in the new form`)
+    assert.deepEqual(findingKeys(convertedFindings.filter((finding) => !buildingBlockRule(finding)), (id) => id),
+      findingKeys(catalogFindings([old]), (id) => clusterOf.get(id)!), `${label}: the same findings in both forms`)
     const projection = projectCatalogLearningUnits(converted)
     assert.equal(projection.units.length, units.length, `${label}: every unit`)
     const siblingRank = (list: Array<{ id: string; parentUnitId?: string; order?: unknown }>, id: string) => {
@@ -432,20 +469,29 @@ for (const fixture of fixtures.cases) {
     const summaries = (landscape: UnitGraphLandscape, id: (unitId: string) => string) =>
       validateLearningUnits([landscape], new UnitGraph([landscape])).units.map((unit) => ({ ...unit, unitId: id(unit.unitId) }))
         .sort((left, right) => left.unitId.localeCompare(right.unitId))
-    assert.deepEqual(summaries(converted, (id) => id), summaries(old, (id) => clusterOf.get(id)!), `${label}: the same unit summaries`)
+    const blocks = new Set(buildingBlocksWithoutClosingTask.map((id) => clusterOf.get(id)!))
+    assert.deepEqual(summaries(converted, (id) => id), summaries(old, (id) => clusterOf.get(id)!)
+      .map((unit) => blocks.has(unit.unitId) ? { ...unit, structurallyValid: false } : unit), `${label}: the same unit summaries`)
   }
   const nestedOld = json('backend/src/test/resources/nested-unit-course/json/course.en.json') as UnitGraphLandscape
   const nestedNew = json('backend/src/test/resources/nested-unit-course-clusters/json/course.en.json') as UnitGraphLandscape
   const nested = toCatalogForm(nestedOld)
   assert.deepEqual(nested.converted.goals.map((goal) => (goal as Goal).learningUnit ?? null),
     nestedNew.goals.map((goal) => (goal as Goal).learningUnit ?? null), 'the new-form fixture is the nested fixture with its units on their clusters')
-  sameUnits('the nested fixture', nestedOld, nestedNew, nested.clusterOf, nested.units, nested.own)
-  // The Linear Algebra course declares its 21 units on its clusters since step S2; the golden comparison of its boards
-  // and goal-book editions before and after the conversion is testLinearAlgebraUnitsOnClusters.ts.
+  // Its three leaf units open with an orientation goal and have no closing task: building blocks without one in the new form.
+  sameUnits('the nested fixture', nestedOld, nestedNew, nested.clusterOf, nested.units, nested.own, ['refresher', 'child-a', 'child-b'])
+  // The Linear Algebra course declares its 41 units on its clusters: the course, its three parts and 37 building
+  // blocks. Only the course and the parts are folders with an opening; every building block has its closing task.
   const linearAlgebra = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json') as UnitGraphLandscape
   const linearAlgebraUnits = projectCatalogLearningUnits(linearAlgebra)
   assert.deepEqual(linearAlgebraUnits.findings, [])
-  assert.equal(linearAlgebraUnits.units.length, 21, 'every unit of the Linear Algebra course is declared on its cluster')
+  assert.equal(linearAlgebraUnits.units.length, 41, 'every unit of the Linear Algebra course is declared on its cluster')
+  const folders = linearAlgebraUnits.units.filter((unit) => unit.childUnitIds.length > 0)
+  assert.deepEqual(folders.map((unit) => unit.parentUnitId === undefined ? 'course' : unit.childUnitIds.length),
+    ['course', 15, 10, 11], 'the course and its three parts are the folders')
+  assert(folders.every((unit) => unit.openingGoalId !== undefined), 'every folder opens with its own orientation goal')
+  assert(linearAlgebraUnits.units.filter((unit) => unit.childUnitIds.length === 0).every((unit) => unit.openingGoalId === undefined),
+    'no building block has an opening')
   assert.deepEqual(linearAlgebraUnits.goalIdsOutsideUnits, [], 'every atomic goal of the course lies in a unit')
   expectCatalog('the Linear Algebra course in the new form', catalogFindings([linearAlgebra]), [])
   // No package format carries the declaration yet: FWU-OWL and the other package paths refuse it by name.

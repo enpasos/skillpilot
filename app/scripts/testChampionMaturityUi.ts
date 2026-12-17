@@ -197,9 +197,9 @@ try {
 
       const course = response.curricula[1] as unknown as Record<string, unknown>
       const award = {
-        rulesVersion: 'learning-unit-quality-v1', offeringId: courseId,
+        rulesVersion: 'learning-unit-quality-v2', offeringId: courseId,
         contentSha256: 'sha256:' + 'a'.repeat(64), projectionSha256: 'sha256:' + 'b'.repeat(64),
-        evidenceSha256: 'sha256:' + 'c'.repeat(64), units: 21, understandingGoals: 114, assessments: 36,
+        evidenceSha256: 'sha256:' + 'c'.repeat(64), units: 41, understandingGoals: 114, assessments: 37,
       }
       const verified = { ...profile(), highestVerifiedLevel: 'M8', centralAward: award,
         levels: levels.map(level => ({ level, status: 'verified', evidence: [level === 'M8'

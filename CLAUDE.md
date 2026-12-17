@@ -67,12 +67,13 @@ working order, a map readable on laptop and phone, and one independent
 reading of the whole. It then appears under "Lernkarte erkunden". M9 is
 awarded to the single block first: the path can be walked, the closing task
 proves the ability, the path has been walked through in chat, and the review
-is independent. It unlocks and disables nothing. Award and display are
-decided, not built. The public map is built for Linear Algebra: the Cockpit
-without signing in (`app/src/utils/publicLearningMap.ts`). Until the award
-follows the criteria of 12 December stay in force for the existing M8 of Linear
-Algebra. Earlier decisions that name M8 as the target for reviewed units mean
-M9. Sprint goals and the dashboard keep their measure until the Product Owner
+is independent. It unlocks and disables nothing. Built for Linear Algebra:
+the central award gives M8 by these rules (`learning-unit-quality-v2`; cut,
+blocks, folders and order computed, readability and the whole as recorded
+readings bound to the map), and the public map is the Cockpit without signing
+in (`app/src/utils/publicLearningMap.ts`). School courses get no M8 yet; M9 is
+awarded to nothing and not shown. Earlier decisions that name M8 as the target
+for reviewed units mean M9. Sprint goals and the dashboard keep their measure until the Product Owner
 changes it. See the decision at the top of `AGENTS.md`.
 
 **Folders above blocks, in every course (Product Owner, 17 December 2026).**
@@ -81,7 +82,8 @@ worthwhile only with a larger question of its own and a connecting block at
 its end. Only such a folder has an opening, and the course keeps its own.
 A block needs none. Stages, grades and semesters order a course in time and
 need no question, connecting block or opening. Apply this to new cuts and
-whenever an existing cut is revised. Decided, not built. Existing openings,
+whenever an existing cut is revised. Built in the Linear Algebra course,
+decided for all others. Existing openings,
 sections, IDs and checks stay. Removals need an approved list. See the
 decision at the top of `AGENTS.md`.
 
@@ -462,14 +464,12 @@ complete unit being the first piece for the trial with learners
 (MIT OpenCourseWare is CC BY-NC-SA 4.0: link, never copy; own wording;
 "aligned with"; it is the only entry for 18.06, titled "Lineare Algebra ·
 angelehnt an MIT 18.06 (MIT OpenCourseWare)", in English "Linear Algebra ·
-aligned with MIT 18.06 (MIT OpenCourseWare)"; units U0–U14 with U6b and a
-Fourier unit, three parts by the 2010 exams; since 30 November 2026 the course
-is a learning unit (`course`) that contains U0 and the three parts and owns its
-opening "Einstieg in die Lineare Algebra" ("Start Linear Algebra"); the parts
-are nested units (Part I U1–U6b, Part II U7–U10, Part III U11–U15), the former
-review units being the parts themselves, each part ending with its integrating
-goals and part exam; sibling
-units follow a declared `after` order; goal images per goal in the
+aligned with MIT 18.06 (MIT OpenCourseWare)"; 37 building blocks, a vector
+arithmetic refresher and three parts by the 2010 exams; only the course
+(opening "Einstieg in die Lineare Algebra", "Start Linear Algebra") and the
+parts have an opening, each part ends with its connecting block and its
+flashcard deck; the `after` order of the blocks is derived from the
+requirements of their goals; goal images per goal in the
 Mathematics and Physics style, see `AGENTS.md`). Automated scenario tests of plugin and backend with cheap
 models, nightly and at low cost, are decided and not built. See the strategy
 at the top of `AGENTS.md`.

@@ -166,6 +166,7 @@ STRUCTURED_ASSESSMENT_SOURCES = (
     ("slope-graphs", "data/assessment-sources/slope-graphs-20261216-v1/author-assessment.json"),
     ("tank-rate", "data/assessment-sources/tank-rate-20261216-v1/author-assessment.json"),
     ("weighing", "data/assessment-sources/weighing-20261216-v1/author-assessment.json"),
+    ("harmonic-steps", "data/assessment-sources/harmonic-steps-20261217-v1/author-assessment.json"),
 )
 
 USER_PROVIDED_RE = re.compile(r"user-provided", re.IGNORECASE)

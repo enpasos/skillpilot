@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import type { SkillLandscape } from '../../src/landscapeTypes'
 import {
@@ -35,8 +36,12 @@ export const PHYSICS_QA_STAGE_VIEWS = [
   },
 ] as const
 
+export const PHYSICS_COURSE_PATH = 'scripts/config/canonical-course-physik.json'
+export const PHYSICS_ASSESSMENT_REPLAY_PATH = 'scripts/config/physics-course-assessment-replay-20261217.json'
+
 /** Every runtime source of this selector, including the role resolver's dependency. */
 export const PHYSICS_QA_SELECTOR_INPUT_PATHS = [
+  PHYSICS_COURSE_PATH, PHYSICS_ASSESSMENT_REPLAY_PATH,
   PHYSICS_QA_CANONICAL_PATH, PHYSICS_QA_KINDS_PATH, mathPath, chemistryPath, ...PHYSICS_QA_STAGE_VIEWS.map(view => view.path),
   'app/scripts/lib/physicsQaStageTargets.ts',
   'app/src/utils/authoring/compositionViewAuthoring.ts',
@@ -112,6 +117,35 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
     if (row.semanticKind === 'practiceAssessment') assessed.add(row.goalId)
   }
   ensure(classified.size === physics.goals.length, 'incomplete semantic kind ledger')
+  // Only the released additions in the course replay can supplement the reviewed
+  // endpoints. Their block sets the stage independently of a view's current contents.
+  const plan = JSON.parse(readText(resolve(repositoryRoot, PHYSICS_COURSE_PATH))) as unknown
+  const replay = JSON.parse(readText(resolve(repositoryRoot, PHYSICS_ASSESSMENT_REPLAY_PATH))) as unknown
+  ensure(record(plan) && plan.subject === 'physik' && Array.isArray(plan.blocks), 'invalid Physics course')
+  ensure(record(replay) && Array.isArray(replay.assessments) && replay.assessments.length, 'missing course assessments')
+  const courseEndpoints: Record<PhysicsQaStage, string[]> = { SekI: [], SekII: [] }
+  const registered = new Set<string>()
+  for (const row of replay.assessments) {
+    ensure(record(row) && typeof row.goalId === 'string' && !registered.has(row.goalId), 'invalid or repeated course assessment')
+    const id = row.goalId
+    registered.add(id)
+    const task = goals.get(id)
+    ensure(task && assessed.has(id) && task.type === 'atomic' && task.nodeKind === 'exam'
+      && Array.isArray(task.contains) && !task.contains.length
+      && task.examData?.reviewStatus === 'released' && Array.isArray(task.examData.coveredGoalIds)
+      && createHash('sha256').update(JSON.stringify(task, null, 2) + '\n').digest('hex') === row.releasedSha256,
+    'unreleased or changed course assessment: ' + id)
+    const blocks = plan.blocks.filter(block => record(block) && block.taskId === id)
+    const block = blocks[0]
+    const covered = new Set(task.examData.coveredGoalIds)
+    ensure(blocks.length === 1 && ['I', 'E', 'G', 'L', 'X'].includes(block.level)
+      && covered.size === task.examData.coveredGoalIds.length
+      && Array.isArray(block.goalIds) && covered.size > 0 && covered.size === block.goalIds.length
+      && block.goalIds.every((goalId: string) => covered.has(goalId) && classified.has(goalId) && !assessed.has(goalId))
+      && new Set(block.goalIds).size === covered.size,
+    'course assessment does not match exactly one block: ' + id)
+    courseEndpoints[block.level === 'I' ? 'SekI' : 'SekII'].push(id)
+  }
   const explicitTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])
   const allTargetIdsByStage = new Map<PhysicsQaStage, Set<string>>([['SekI', new Set()], ['SekII', new Set()]])
   const coursePathsByStage = new Map<PhysicsQaStage, Map<string, readonly string[]>>()
@@ -164,5 +198,5 @@ export function loadPhysicsQaStageTargets(repositoryRoot: string, readText: (pat
       if (explicitTargets.has(id)) explicitTargetIdsByStage.get(source.stage)!.add(id)
     }
   }
-  return { physics, assessed, explicitTargetIdsByStage, allTargetIdsByStage, coursePathsByStage }
+  return { physics, assessed, courseEndpoints, explicitTargetIdsByStage, allTargetIdsByStage, coursePathsByStage }
 }

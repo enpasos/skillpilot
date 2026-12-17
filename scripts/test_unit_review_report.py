@@ -240,6 +240,16 @@ class WholeReport(unittest.TestCase):
         self.assertEqual(by_id(report)["unit"]["findings"]["noDirectRow"]["neededByGoalWithRow"], [])
         self.assertEqual(by_id(report)["unit"]["findings"]["noDirectRow"]["notNeeded"], ["g2"])
 
+    def test_national_teaching_exceptions_come_from_the_selected_revision(self):
+        store = self.store()
+        store.documents[VIEW]["scope"] = {"schoolForm": "Gymnasium", "stage": "SekII", "courseProfile": "GK"}
+        store.documents[CATALOG]["goals"][0]["tags"] = ["LK"]
+        self.assertEqual(by_id(self.assemble(store))["unit"]["counts"]["goals"], 1)
+        store.add(dashboard.NATIONAL_TARGETS, [{"landscapeId": "L", "courseProfile": "GK", "views": {"SekII": "v-one"},
+                                                "blockByGoal": {"g1": "unit"}}])
+        self.assertIn(dashboard.NATIONAL_TARGETS, dashboard.inputs(PLAN["subjects"]["x"], store.files))
+        self.assertEqual(by_id(self.assemble(store))["unit"]["counts"]["goals"], 2)
+
     def test_tasks_follow_their_goals_only_where_the_commit_carries_the_rule(self):
         store = self.store()
         self.assertEqual(by_id(self.assemble(store))["unit"]["counts"]["tasks"], 0)

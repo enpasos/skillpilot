@@ -47,6 +47,70 @@ def year_ownership(view):
     return ownership
 
 
+class CircuitSourceGraphTest(unittest.TestCase):
+    def test_release_hash_and_both_physics_tails_are_required(self):
+        from generate_physics_circuit_places import fingerprint
+        from physics_course_predecessor import _before_assessments
+        root = {"id": "bf980fff-b62b-4ea4-a20d-31681a7ad785", "type": "cluster", "contains": ["old"]}
+        old = {"id": "old"}
+        first, last = ({"id": key, "type": "atomic", "nodeKind": "exam", "contains": [],
+                        "examData": {"reviewStatus": "released"}} for key in ("first", "last"))
+        parent = dict(root, contains=["old", "first", "last"])
+        pins = [{"goalId": row["id"], "releasedSha256": fingerprint(row)} for row in (first, last)]
+        published = {"goals": [root, old]}
+
+        def replay(*rows):
+            live = {"goals": list(rows)}
+            config = {"assessments": pins, "currentCatalogSha256WithoutLearningUnits": fingerprint(live)}
+            return _before_assessments(live, config, fingerprint(published))
+
+        self.assertEqual(replay(parent, old, first, last), published)
+        for rows in ([parent, old, last, first], [root, old, first, last], [parent, old, first, dict(last, title="other")],
+                     [parent, dict(old, title="other"), first, last]):
+            with self.assertRaisesRegex(ValueError, "Physics course assessment"):
+                replay(*rows)
+
+    def test_appended_assessments_follow_their_course_edition(self):
+        config = generator.ROOT / "scripts/config/physics-course-assessment-replay-20261217.json"
+        physics = [row["goalId"] for row in json.loads(config.read_text())["assessments"]]
+        self.assertTrue(physics)
+        harmonic = "2f4b2db0-c4e6-5229-bc51-6b6f189b21e3"
+        additions = {"bf980fff-b62b-4ea4-a20d-31681a7ad785": physics,
+                     "c01b1ce9-a667-4a46-b251-ec33ae602b15": [harmonic]}
+        live = generator.GOALS.copy()
+        for root, tasks in additions.items():
+            self.assertEqual(live[root]["contains"][-len(tasks):], tasks)
+            for task in tasks:
+                self.assertEqual(generator.prerequisites(task), CIRCUITS.current_requires(task))
+        self.assertEqual(CIRCUITS.math_requires(harmonic), CIRCUITS.current_requires(harmonic))
+        for task in physics:
+            with self.assertRaises(KeyError):
+                CIRCUITS.math_requires(task)
+        with self.assertRaisesRegex(RuntimeError, "interrupted"):
+            with CIRCUITS.source_graph(generator.GOALS, generator.prerequisites):
+                for goals in (generator.GOALS, CIRCUITS.goals, CIRCUITS.previous):
+                    self.assertEqual(live.keys() - goals.keys(), {*physics, harmonic})
+                    for root, tasks in additions.items():
+                        self.assertEqual(goals[root]["contains"], live[root]["contains"][:-len(tasks)])
+                for task in [*physics, harmonic]:
+                    with self.assertRaises(KeyError):
+                        generator.prerequisites(task)
+                raise RuntimeError("interrupted")
+        self.assertEqual(list(generator.GOALS), list(live))
+        self.assertEqual(generator.GOALS, live)
+        for task in [*physics, harmonic]:
+            self.assertEqual(generator.prerequisites(task), CIRCUITS.current_requires(task))
+
+    def test_replay_rejects_reordered_prefix(self):
+        def reordered(catalog, root):
+            first, second = catalog["goals"][:2]
+            return {"goals": [second, first, *catalog["goals"][2:]]}
+
+        with patch("generate_physics_circuit_places.catalog_before_physics_course", reordered):
+            with self.assertRaisesRegex(ValueError, "PHYSIK course goal order"):
+                generator.CircuitProjection(generator.GOALS, generator.role_atoms)
+
+
 class HessenPhysicsEPhasePlacement(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

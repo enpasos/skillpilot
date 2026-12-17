@@ -1,9 +1,493 @@
 {
   "schemaVersion": 2,
   "deckId": "us_skillpilot_linear_algebra_part1",
-  "title": "Lernkarten · Verbindungen zwischen den Einheiten von Teil I",
+  "title": "Lernkarten · Teil I",
   "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
   "cards": [
+    {
+      "id": "d257af4c-8956-55ec-840e-5d71ce9e48f5",
+      "front": "Was liefert im Spaltenbild von $A\\mathbf{x} = \\mathbf{b}$ die Koeffizienten für die Spalten von $A$?",
+      "back": "Die Einträge eines Lösungsvektors $\\mathbf{x}$ sind die Koeffizienten. Die Linearkombination der Spalten mit diesen Koeffizienten ergibt $\\mathbf{b}$.",
+      "originGoalIds": [
+        "8c747481-401b-5a5d-aaf7-735e7749a2ec"
+      ],
+      "tags": [
+        "goal:8c747481-401b-5a5d-aaf7-735e7749a2ec"
+      ]
+    },
+    {
+      "id": "43d582b2-a89e-50c4-bd4b-dee67f4485fe",
+      "front": "Wie berechnen die Zeilenregel und die Spaltenregel jeweils $A\\mathbf{v}$?",
+      "back": "Zeilenregel: Bilde das Skalarprodukt jeder Zeile mit $\\mathbf{v}$ und schreibe die Ergebnisse in der Reihenfolge der Zeilen auf. Spaltenregel: Multipliziere jede Spalte mit dem zugehörigen Eintrag von $\\mathbf{v}$ und addiere.",
+      "originGoalIds": [
+        "63f47380-7d68-5310-b020-5a8a8f708d13"
+      ],
+      "tags": [
+        "goal:63f47380-7d68-5310-b020-5a8a8f708d13"
+      ]
+    },
+    {
+      "id": "a30fc7fb-83f5-5197-9ff3-9df0944bb609",
+      "front": "Welches $m$ gehört in $R_i \\leftarrow R_i - mR_j$, wenn $a_{jj}$ das aktuelle Pivot ungleich null ist und du den Eintrag $a_{ij}$ darunter zu null machen willst?",
+      "back": "Nimm $m = a_{ij}/a_{jj}$. Dann ist der neue Eintrag $a_{ij} - ma_{jj} = 0$. Die Umformung ändert die ganze Zeile der erweiterten Koeffizientenmatrix.",
+      "originGoalIds": [
+        "de79c37e-0a8c-5035-9c66-6e8a74de795c"
+      ],
+      "tags": [
+        "goal:de79c37e-0a8c-5035-9c66-6e8a74de795c"
+      ]
+    },
+    {
+      "id": "3d7e1f79-d9dc-5df1-8420-53fcee5e9db7",
+      "front": "Womit beginnst du das Rückwärtseinsetzen in einem System in oberer Dreiecksgestalt mit Diagonaleinträgen ungleich null?",
+      "back": "Wegen der Nullen unterhalb der Diagonale bestimmt die unterste Gleichung die letzte Unbekannte. Löse sie zuerst und arbeite dich nach oben vor, indem du jeden bekannten Wert einsetzt.",
+      "originGoalIds": [
+        "66baaa16-632c-5e19-8132-e56b5fa087bc"
+      ],
+      "tags": [
+        "goal:66baaa16-632c-5e19-8132-e56b5fa087bc"
+      ]
+    },
+    {
+      "id": "2e630e8c-3c84-50cf-84d2-b31cd3efd990",
+      "front": "Was sagt dir eine Zeile $0 = k$ nach der Elimination?",
+      "back": "Ist $k \\neq 0$, hat das System keine Lösung. Ist $k = 0$, liefert die Zeile keine neue Bedingung.",
+      "originGoalIds": [
+        "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+      ],
+      "tags": [
+        "goal:f6667c63-035d-559c-a1d4-d9232a79e8bd"
+      ]
+    },
+    {
+      "id": "ba755595-899e-540a-905a-b9eb2c2f626d",
+      "front": "Wann ist $AB$ definiert, und welches Format hat es?",
+      "back": "Wenn die Spaltenzahl von $A$ gleich der Zeilenzahl von $B$ ist. Ist $A$ eine $m \\times n$-Matrix und $B$ eine $n \\times p$-Matrix, so ist $AB$ eine $m \\times p$-Matrix.",
+      "originGoalIds": [
+        "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131"
+      ],
+      "tags": [
+        "goal:ce200b4c-a5b2-5f46-a0fb-fea12cd4f131"
+      ]
+    },
+    {
+      "id": "716d32ed-4dcd-5fac-adfb-152b1380c593",
+      "front": "Spalte $j$ von $AB$ ist eine Linearkombination welcher Vektoren, und was sind die Koeffizienten?",
+      "back": "Sie ist eine Linearkombination der Spalten von $A$; die Koeffizienten sind die Einträge der Spalte $j$ von $B$.",
+      "originGoalIds": [
+        "ca5fadbe-bc02-5b8f-93f6-260d282567d6"
+      ],
+      "tags": [
+        "goal:ca5fadbe-bc02-5b8f-93f6-260d282567d6"
+      ]
+    },
+    {
+      "id": "a5ac9395-1528-58f2-9281-8961c65e044a",
+      "front": "Was ergibt eine Spalte mal eine Zeile, und wie setzen solche Produkte $AB$ zusammen?",
+      "back": "Eine Matrix, deren Spalten Vielfache der Spalte und deren Zeilen Vielfache der Zeile sind. $AB$ ist die Summe über $k$ der Produkte aus Spalte $k$ von $A$ und Zeile $k$ von $B$.",
+      "originGoalIds": [
+        "1e5dd502-17e1-515f-b70a-635c2bbe0f1c"
+      ],
+      "tags": [
+        "goal:1e5dd502-17e1-515f-b70a-635c2bbe0f1c"
+      ]
+    },
+    {
+      "id": "37c7f01e-0de2-5123-9ddc-dadb4e8232c3",
+      "front": "Welches Gesetz gilt für Matrizenprodukte immer, und welches kann verletzt sein?",
+      "back": "$(AB)C = A(BC)$ gilt immer. $AB = BA$ kann verletzt sein.",
+      "originGoalIds": [
+        "d78472df-ce6a-5946-a9e8-b03ab6f81082"
+      ],
+      "tags": [
+        "goal:d78472df-ce6a-5946-a9e8-b03ab6f81082"
+      ]
+    },
+    {
+      "id": "2dfa05d4-5fd5-5de1-ba32-8c4bfae7b20c",
+      "front": "Warum hat eine quadratische Matrix $A$ keine Inverse, wenn $A\\mathbf{x} = \\mathbf{0}$ für einen Vektor $\\mathbf{x}$ ungleich null gilt?",
+      "back": "Eine Inverse würde $\\mathbf{x} = A^{-1}A\\mathbf{x} = A^{-1}\\mathbf{0} = \\mathbf{0}$ liefern, ein Widerspruch.",
+      "originGoalIds": [
+        "abab02f7-cb47-594a-b28c-ba6186ffbd77"
+      ],
+      "tags": [
+        "goal:abab02f7-cb47-594a-b28c-ba6186ffbd77"
+      ]
+    },
+    {
+      "id": "8830b342-5c00-5e49-9e76-0f81d8729604",
+      "front": "Womit beginnst du beim Gauß-Jordan-Verfahren, und wo liest du $A^{-1}$ ab?",
+      "back": "Für eine invertierbare Matrix: Beginne mit $\\begin{bmatrix} A & I \\end{bmatrix}$ und eliminiere, bis die linke Hälfte $I$ ist. Dann steht in der rechten Hälfte $A^{-1}$. Bei einer singulären Matrix lässt sich die linke Hälfte durch Zeilenumformungen nicht zur Einheitsmatrix machen.",
+      "originGoalIds": [
+        "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da"
+      ],
+      "tags": [
+        "goal:ea1467ac-faf5-5f0e-aaa2-cebefc12c2da"
+      ]
+    },
+    {
+      "id": "18e90fce-646f-5a38-a87e-03d274639534",
+      "front": "Wann darfst du bei einem Produkt $AB$ mit den eingezeichneten Blöcken wie mit einzelnen Einträgen multiplizieren?",
+      "back": "Die Breiten der Blockspalten von $A$ müssen der Reihe nach den Höhen der Blockzeilen von $B$ entsprechen. Dann ergibt Blockzeile mal Blockspalte einen Ergebnisblock. In jedem Summanden steht der Block aus $A$ links.",
+      "originGoalIds": [
+        "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+      ],
+      "tags": [
+        "goal:2110ccc4-c980-5557-8ed4-ae8c058f107d"
+      ]
+    },
+    {
+      "id": "442c7531-b673-5cbf-9774-9d0c5d05346c",
+      "front": "Was ist $(AB)^{-1}$, wenn $A$ und $B$ invertierbar sind?",
+      "back": "$B^{-1}A^{-1}$, die Inversen in umgekehrter Reihenfolge, denn $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = I$.",
+      "originGoalIds": [
+        "57b00a02-4d1c-5e73-85de-e8ad8a277a84"
+      ],
+      "tags": [
+        "goal:57b00a02-4d1c-5e73-85de-e8ad8a277a84"
+      ]
+    },
+    {
+      "id": "caefd3c8-f34e-519d-90a3-ef9d8f40f6ab",
+      "front": "Wo stehen die Multiplikatoren der Elimination in $A = LU$?",
+      "back": "Ohne Zeilenvertauschungen steht $\\ell_{ij}$ in Zeile $i$, Spalte $j$ von $L$, unterhalb der Einsen auf der Diagonale. Hat die Elimination einen vollständigen Satz von Pivots, so stehen sie auf der Diagonale von $U$; bei einer singulären Matrix steht dort mindestens eine Null.",
+      "originGoalIds": [
+        "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089"
+      ],
+      "tags": [
+        "goal:825f9aad-bc7d-5ebc-a1e2-18dfb2f52089"
+      ]
+    },
+    {
+      "id": "86fe0693-c854-56fa-9521-e53959d4a4d9",
+      "front": "Etwa wie viele Rechenoperationen braucht die Elimination einer $n \\times n$-Matrix, und wie viele jede rechte Seite? Zähle eine Multiplikation mit anschließender Subtraktion als eine Operation.",
+      "back": "Etwa $\\frac{1}{3}n^3$ für die Matrix und etwa $n^2$ für jede rechte Seite.",
+      "originGoalIds": [
+        "d9919c53-38d2-5113-82ae-51f599c240d7"
+      ],
+      "tags": [
+        "goal:d9919c53-38d2-5113-82ae-51f599c240d7"
+      ]
+    },
+    {
+      "id": "f51b87e3-6bbc-51af-978e-8bf944e3c9ba",
+      "front": "Was ist $(AB)^{\\mathrm T}$?",
+      "back": "$B^{\\mathrm T}A^{\\mathrm T}$, die Transponierten in umgekehrter Reihenfolge.",
+      "originGoalIds": [
+        "1f688a50-a204-52e7-97df-f402b10830e5"
+      ],
+      "tags": [
+        "goal:1f688a50-a204-52e7-97df-f402b10830e5"
+      ]
+    },
+    {
+      "id": "5adc43b9-c46d-51d8-85e6-16b10b6f17c0",
+      "front": "Was ist die Inverse einer Permutationsmatrix $P$?",
+      "back": "Ihre Transponierte: $P^{-1} = P^{\\mathrm T}$.",
+      "originGoalIds": [
+        "8d30c055-e9cc-5242-bf1c-163a5c334e95"
+      ],
+      "tags": [
+        "goal:8d30c055-e9cc-5242-bf1c-163a5c334e95"
+      ]
+    },
+    {
+      "id": "de9a60a9-62be-53b8-8e41-985cfffed17e",
+      "front": "Warum ist $R^{\\mathrm T}R$ für jede Matrix $R$ symmetrisch?",
+      "back": "Ihre Transponierte ist $R^{\\mathrm T}(R^{\\mathrm T})^{\\mathrm T} = R^{\\mathrm T}R$.",
+      "originGoalIds": [
+        "e239cd87-daf7-5096-bddd-a97544f91fb7"
+      ],
+      "tags": [
+        "goal:e239cd87-daf7-5096-bddd-a97544f91fb7"
+      ]
+    },
+    {
+      "id": "2778e155-ba16-5dd9-a66d-5dcd02cd1f78",
+      "front": "Erst beim zweiten Pivot wird ein Zeilentausch nötig. An welcher Matrix liest du die Multiplikatoren für $L$ in $PA = LU$ ab?",
+      "back": "Fasse die nötigen Zeilentausche in $P$ zusammen. Beginne mit $PA$ in der endgültigen Zeilenreihenfolge und eliminiere ohne weitere Vertauschung. Die Multiplikatoren dieser Elimination gehören in $L$, auch die des ersten Schritts.",
+      "originGoalIds": [
+        "eeefb5a0-a3c1-5b74-b040-be4a591c2a99"
+      ],
+      "tags": [
+        "goal:eeefb5a0-a3c1-5b74-b040-be4a591c2a99"
+      ]
+    },
+    {
+      "id": "ffc85096-568f-59bb-9ac2-94e86f87cea6",
+      "front": "Welche beiden Bedingungen machen eine nichtleere Teilmenge eines Vektorraums selbst zu einem Vektorraum?",
+      "back": "Jede Summe $\\mathbf{v} + \\mathbf{w}$ und jedes Vielfache $c\\mathbf{v}$ ihrer Vektoren bleibt in der Menge. Damit bleibt jede Linearkombination in ihr, und weil die Menge nichtleer ist, gehört $\\mathbf{0}$ dazu.",
+      "originGoalIds": [
+        "f3abbc29-3de1-530a-be7a-1c32c3c41c5d"
+      ],
+      "tags": [
+        "goal:f3abbc29-3de1-530a-be7a-1c32c3c41c5d"
+      ]
+    },
+    {
+      "id": "2a1b7419-ceda-53e2-9aa5-0829fc627138",
+      "front": "Welches sind die Unterräume von $\\mathbf{R}^3$?",
+      "back": "$\\mathbf{R}^3$ selbst, jede Ebene durch $\\mathbf{0}$, jede Gerade durch $\\mathbf{0}$ und $\\mathbf{Z}$, der Nullvektor allein.",
+      "originGoalIds": [
+        "5ea8daa5-6479-510d-9c4d-ba48d7635f63"
+      ],
+      "tags": [
+        "goal:5ea8daa5-6479-510d-9c4d-ba48d7635f63"
+      ]
+    },
+    {
+      "id": "0cb45c51-50a9-5d1b-9564-d445d8e4b251",
+      "front": "Ist der Durchschnitt zweier Unterräume ein Unterraum? Und ihre Vereinigung?",
+      "back": "Der Durchschnitt immer. Die Vereinigung genau dann, wenn einer der beiden den anderen enthält. Sonst nimm aus jedem einen Vektor, der nicht im anderen liegt: Ihre Summe liegt in keinem der beiden.",
+      "originGoalIds": [
+        "5ea8daa5-6479-510d-9c4d-ba48d7635f63"
+      ],
+      "tags": [
+        "goal:5ea8daa5-6479-510d-9c4d-ba48d7635f63"
+      ]
+    },
+    {
+      "id": "6c9bdbe5-9705-5c36-8fa8-bbfad066cdba",
+      "front": "Was ist der Spaltenraum $C(A)$ einer $m \\times n$-Matrix $A$?",
+      "back": "Die Menge aller Linearkombinationen der Spalten von $A$; das sind genau die Vektoren $A\\mathbf{x}$. Er ist ein Unterraum von $\\mathbf{R}^m$.",
+      "originGoalIds": [
+        "cc4d650f-120b-5e3e-836b-614bf900407a"
+      ],
+      "tags": [
+        "goal:cc4d650f-120b-5e3e-836b-614bf900407a"
+      ]
+    },
+    {
+      "id": "acca0e65-7541-50ed-893a-b50d728872ab",
+      "front": "Für welche $\\mathbf{b}$ hat $A\\mathbf{x} = \\mathbf{b}$ eine Lösung?",
+      "back": "Genau für $\\mathbf{b}$ in $C(A)$. Die Koeffizienten einer Linearkombination der Spalten, die $\\mathbf{b}$ ergibt, bilden $\\mathbf{x}$.",
+      "originGoalIds": [
+        "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2"
+      ],
+      "tags": [
+        "goal:4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2"
+      ]
+    },
+    {
+      "id": "16fadb8b-2061-50e6-a229-d7733c779c50",
+      "front": "Was ist der Nullraum $N(A)$ einer $m \\times n$-Matrix $A$, und wo liegt er?",
+      "back": "Die Menge aller Lösungen $\\mathbf{x}$ von $A\\mathbf{x} = \\mathbf{0}$. Er ist ein Unterraum von $\\mathbf{R}^n$.",
+      "originGoalIds": [
+        "34155562-0cfc-54e7-b6e4-29b65670497e"
+      ],
+      "tags": [
+        "goal:34155562-0cfc-54e7-b6e4-29b65670497e"
+      ]
+    },
+    {
+      "id": "9791f308-16ef-5bc4-ad6c-13d1f78dac3c",
+      "front": "Was ist der Rang $r$ einer Matrix?",
+      "back": "Die Anzahl der Pivots, die die Elimination findet. Jedes Pivot hat eine eigene Zeile und eine eigene Spalte.",
+      "originGoalIds": [
+        "a3faa9ea-7ee2-59cb-9071-8ce11758795a"
+      ],
+      "tags": [
+        "goal:a3faa9ea-7ee2-59cb-9071-8ce11758795a"
+      ]
+    },
+    {
+      "id": "43bc6f9d-0a9d-5974-8d62-eab79215af54",
+      "front": "Wie bestimmst du die Basislösungen von $A\\mathbf{x} = \\mathbf{0}$, und wie viele gibt es?",
+      "back": "Gib einer freien Variablen den Wert $1$ und den übrigen freien Variablen den Wert $0$ und löse dann nach den Pivotvariablen auf. Es gibt eine zu jeder freien Variablen, insgesamt $n - r$.",
+      "originGoalIds": [
+        "6cd0f3be-960f-57c8-9385-676b2cae65e9"
+      ],
+      "tags": [
+        "goal:6cd0f3be-960f-57c8-9385-676b2cae65e9"
+      ]
+    },
+    {
+      "id": "c84496e8-a64b-5147-922e-032ac4cda137",
+      "front": "Was sind die Basislösungen, wenn $R = \\begin{bmatrix} I & F \\\\ 0 & 0 \\end{bmatrix}$ ist?",
+      "back": "Die Spalten von $N = \\begin{bmatrix} -F \\\\ I \\end{bmatrix}$: $-F$ in den Pivotvariablen und $I$ in den freien Variablen.",
+      "originGoalIds": [
+        "4e361263-14a5-5100-a819-7607d88a0f1f"
+      ],
+      "tags": [
+        "goal:4e361263-14a5-5100-a819-7607d88a0f1f"
+      ]
+    },
+    {
+      "id": "40895fda-f2aa-5dc5-956a-b49f4489ad4c",
+      "front": "Wie lautet die allgemeine Lösung von $A\\mathbf{x} = \\mathbf{b}$?",
+      "back": "$\\mathbf{x} = \\mathbf{x}_p + \\mathbf{x}_n$: eine partikuläre Lösung, zum Beispiel mit allen freien Variablen gleich $0$, plus jeder Vektor $\\mathbf{x}_n$ aus dem Nullraum.",
+      "originGoalIds": [
+        "0340b3b5-2b1c-5663-86b5-0ae8033eb626"
+      ],
+      "tags": [
+        "goal:0340b3b5-2b1c-5663-86b5-0ae8033eb626"
+      ]
+    },
+    {
+      "id": "46ac2048-d5e4-5475-aceb-1ec5dabf1eea",
+      "front": "Was folgt aus vollem Spaltenrang $r = n$?",
+      "back": "Keine freien Variablen, $N(A) = \\mathbf{Z}$ und höchstens eine Lösung von $A\\mathbf{x} = \\mathbf{b}$.",
+      "originGoalIds": [
+        "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
+      ],
+      "tags": [
+        "goal:51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
+      ]
+    },
+    {
+      "id": "86393db0-0f20-5f55-aeed-3bc816ad46d2",
+      "front": "Was folgt aus vollem Zeilenrang $r = m$?",
+      "back": "Keine Nullzeilen in $R$, also hat $A\\mathbf{x} = \\mathbf{b}$ für jedes $\\mathbf{b}$ eine Lösung, mit $n - m$ freien Variablen.",
+      "originGoalIds": [
+        "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
+      ],
+      "tags": [
+        "goal:51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
+      ]
+    },
+    {
+      "id": "3aff3ec2-edcc-53c8-abff-6232177712d6",
+      "front": "Wann sind die Vektoren $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ linear unabhängig?",
+      "back": "Wenn nur die Linearkombination mit allen Koeffizienten $0$ den Vektor $\\mathbf{0}$ ergibt. Eine einzige Linearkombination mit einem Koeffizienten ungleich null, die $\\mathbf{0}$ ergibt, macht sie linear abhängig.",
+      "originGoalIds": [
+        "0d15a74e-b8ec-5613-8f6d-371e9ef7229a"
+      ],
+      "tags": [
+        "goal:0d15a74e-b8ec-5613-8f6d-371e9ef7229a"
+      ]
+    },
+    {
+      "id": "d58945ee-742b-5c8a-9bf0-02d87f697112",
+      "front": "Was ist eine Basis eines Raums?",
+      "back": "Eine Menge von Vektoren, die linear unabhängig sind und den Raum aufspannen.",
+      "originGoalIds": [
+        "d0f11a75-a3a3-59e8-96ee-25af8818b5a2"
+      ],
+      "tags": [
+        "goal:d0f11a75-a3a3-59e8-96ee-25af8818b5a2"
+      ]
+    },
+    {
+      "id": "43f48b27-b138-5dfe-a813-45854ef028a4",
+      "front": "Was ist die Dimension eines Raums?",
+      "back": "Die Anzahl der Vektoren einer Basis des Raums. Jede Basis desselben Raums hat so viele Vektoren.",
+      "originGoalIds": [
+        "5f240566-e802-56df-8a49-cb317cf5b360"
+      ],
+      "tags": [
+        "goal:5f240566-e802-56df-8a49-cb317cf5b360"
+      ]
+    },
+    {
+      "id": "8572ba8d-7024-50ca-b15f-0eea13592418",
+      "front": "Welche Vektoren bilden eine Basis von $C(A)$, und wie groß ist $\\dim C(A)$?",
+      "back": "Lies die Pivotpositionen in $U$ oder $R$ ab und wähle die zugehörigen Spalten der ursprünglichen Matrix $A$. Diese $r$ Spalten bilden eine Basis von $C(A)$, also ist $\\dim C(A)=r$.",
+      "originGoalIds": [
+        "69f6c0a5-d2e5-5be5-81ba-f621c47ad040"
+      ],
+      "tags": [
+        "goal:69f6c0a5-d2e5-5be5-81ba-f621c47ad040"
+      ]
+    },
+    {
+      "id": "be980bbf-d277-5740-9f8b-099b09d074a8",
+      "front": "Welche Dimensionen haben die vier Unterräume einer $m \\times n$-Matrix vom Rang $r$?",
+      "back": "$\\dim C(A) = \\dim C(A^{\\mathrm T}) = r$, $\\dim N(A) = n - r$ und $\\dim N(A^{\\mathrm T}) = m - r$.",
+      "originGoalIds": [
+        "eea0eb22-f4bf-5795-becc-3bc6f0a08609"
+      ],
+      "tags": [
+        "goal:eea0eb22-f4bf-5795-becc-3bc6f0a08609"
+      ]
+    },
+    {
+      "id": "1ae3245f-8084-5154-9c00-3348efdbb6e3",
+      "front": "Was sagt ein Vektor $\\mathbf{y}$ aus $N(A^{\\mathrm T})$ über die Zeilen von $A$?",
+      "back": "Seine Einträge sind Koeffizienten für die Zeilen von $A$, mit denen diese zusammen die Nullzeile ergeben: $\\mathbf{y}^{\\mathrm T}A = \\mathbf{0}^{\\mathrm T}$.",
+      "originGoalIds": [
+        "8ceef420-8235-525a-9f7c-35ed503b83af"
+      ],
+      "tags": [
+        "goal:8ceef420-8235-525a-9f7c-35ed503b83af"
+      ]
+    },
+    {
+      "id": "569027c7-1c57-57b1-a02a-025c34a3f084",
+      "front": "Welche Zeilen der reduzierten Zeilenstufenform $R$ bilden eine Basis des Zeilenraums von $A$, und warum?",
+      "back": "Alle von null verschiedenen Zeilen von $R$. Die umkehrbaren Zeilenumformungen erhalten den Zeilenraum. Jede dieser Zeilen hat eine eigene Pivotspalte und ist dadurch von den übrigen linear unabhängig.",
+      "originGoalIds": [
+        "9b60e5d2-d49f-5eaf-81e3-9753b05683f3"
+      ],
+      "tags": [
+        "goal:9b60e5d2-d49f-5eaf-81e3-9753b05683f3"
+      ]
+    },
+    {
+      "id": "cc8845fe-2ffb-5f77-81f9-30fa6e26e34c",
+      "front": "Welche Dimension hat der Raum aller $m \\times n$-Matrizen, und warum?",
+      "back": "$mn$: Die Matrizen mit einem Eintrag $1$ und allen anderen Einträgen $0$ bilden eine Basis.",
+      "originGoalIds": [
+        "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4"
+      ],
+      "tags": [
+        "goal:cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4"
+      ]
+    },
+    {
+      "id": "61e66d54-bd0c-520d-be0f-e006bf5a6c0c",
+      "front": "Wie hängen die Dimensionen zweier Unterräume $\\mathbf{S}$ und $\\mathbf{T}$, ihres Durchschnitts und ihrer Summe zusammen?",
+      "back": "$\\dim \\mathbf{S} + \\dim \\mathbf{T} = \\dim(\\mathbf{S} \\cap \\mathbf{T}) + \\dim(\\mathbf{S} + \\mathbf{T})$.",
+      "originGoalIds": [
+        "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c"
+      ],
+      "tags": [
+        "goal:8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c"
+      ]
+    },
+    {
+      "id": "f1c10d4d-acfa-5c84-b054-90e85e60acaa",
+      "front": "Wie lässt sich jede Matrix vom Rang eins schreiben?",
+      "back": "Als Spalte mal Zeile, $\\mathbf{u}\\mathbf{v}^{\\mathrm T}$ mit $\\mathbf{u}$ und $\\mathbf{v}$ ungleich null. Ihre Spalten sind Vielfache von $\\mathbf{u}$, ihre Zeilen Vielfache von $\\mathbf{v}^{\\mathrm T}$.",
+      "originGoalIds": [
+        "42c9307e-3f57-5a10-adb2-056a04d1263d"
+      ],
+      "tags": [
+        "goal:42c9307e-3f57-5a10-adb2-056a04d1263d"
+      ]
+    },
+    {
+      "id": "55ba41cb-31a3-5d07-a20c-dea73ee63637",
+      "front": "Wie lautet die Zeile der Inzidenzmatrix für eine Kante von Knoten $i$ zu Knoten $j$ mit $i\\ne j$?",
+      "back": "$-1$ in Spalte $i$, $+1$ in Spalte $j$ und $0$ in jeder anderen Spalte.",
+      "originGoalIds": [
+        "4980bdc0-004f-595e-bfec-fd8cc9d04514"
+      ],
+      "tags": [
+        "goal:4980bdc0-004f-595e-bfec-fd8cc9d04514"
+      ]
+    },
+    {
+      "id": "f39481a2-03fc-5411-a1e9-053b3e69e9d9",
+      "front": "Was besagt $A^{\\mathrm T}\\mathbf{y} = \\mathbf{0}$ für die Inzidenzmatrix eines Graphen, und welche Ströme lösen die Gleichung?",
+      "back": "Die kirchhoffsche Knotenregel: An jedem Knoten gleichen die hineinfließenden Ströme die hinausfließenden aus. Alle Lösungen sind Linearkombinationen orientierter Kreisströme, einschließlich des Nullstroms.",
+      "originGoalIds": [
+        "872326b4-4e60-59d5-be6e-7e46dd40c95c"
+      ],
+      "tags": [
+        "goal:872326b4-4e60-59d5-be6e-7e46dd40c95c"
+      ]
+    },
+    {
+      "id": "8af25f62-47a1-5f7c-9f5e-d4ddfd415377",
+      "front": "Wie hängen bei einem zusammenhängenden Graphen die Zahl $n$ der Knoten, die Zahl $m$ der Kanten und die Dimension $\\ell$ des Kreisraums nach der eulerschen Formel zusammen?",
+      "back": "$n-m+\\ell=1$. Ein Spannbaum hat $n-1$ Kanten. Jede der $m-(n-1)$ weiteren Kanten liefert einen Fundamentalkreis; deren Stromvektoren bilden eine Basis von $N(A^{\\mathrm T})$.",
+      "originGoalIds": [
+        "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
+      ],
+      "tags": [
+        "goal:079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
+      ]
+    },
     {
       "id": "6358a7cb-54e7-513a-8bce-38cf12db4874",
       "front": "Welche Spaltenbeziehungen liefern ein Aufpunkt $\\mathbf x_p$ und eine Kernrichtung $\\mathbf v$ der Lösungsmenge von $A\\mathbf x=\\mathbf b$?",

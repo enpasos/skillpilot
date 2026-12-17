@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
+import { collectCompositionProjectionRoleGoalIds, normalizeCompositionView } from '../src/utils/authoring/compositionViewAuthoring'
 import { createRouteProfiles } from './generateCurriculumQualityStatus'
 import { fingerprintSemanticKindSourceGoal, parseSemanticKindLedger } from './goalBookModel'
 import { loadGraphValidationLandscapes } from './lib/graphValidationInventory'
 import { validateHardDirectAtomicRoutes } from './lib/hardLearningRouteValidation'
+import { PHYSICS_ASSESSMENT_REPLAY_PATH, PHYSICS_COURSE_PATH } from './lib/physicsQaStageTargets'
 import { auditSemanticLearningRoutes } from './auditSemanticLearningRoutes'
 import { checkSemanticRoutePolicyMonotonicity, deriveSemanticRouteProfiles, legacySemanticRoutePolicy, loadSemanticRouteInventory, semanticRoutePolicyBaseRef, validateSemanticRoutePolicy, type SemanticRoutePolicy } from './lib/semanticRouteInventory'
 
@@ -108,16 +110,20 @@ test('the actual audit validates current ledgers and records pending routes with
   const report = await auditSemanticLearningRoutes(repositoryRoot)
   assert.deepEqual(report.summary, {
     registeredScopes: 12, directlyRequiredScopes: 4, ledgerBackedScopes: 6,
-    passingScopes: 4, failingScopes: 2, unavailableScopes: 6, routeFindings: 6,
+    passingScopes: 5, failingScopes: 1, unavailableScopes: 6, routeFindings: 3,
   })
   for (const scope of report.scopes.filter(scope => scope.status === 'required')) assert.equal(scope.outcome, 'pass', scope.scopeId)
   assert.deepEqual(report.scopes.filter(scope => scope.outcome === 'fail').map(scope => [scope.scopeId, scope.findings!.length]), [
-    ['canonical-physics-sek1', 3], ['canonical-chemistry-sek2', 3],
+    ['canonical-chemistry-sek2', 3],
   ])
-  const pendingPhysics = report.scopes.find(scope => scope.scopeId === 'canonical-physics-sek1')!
-  assert.deepEqual(pendingPhysics.findings!.map(finding => finding.goalId).sort(), [
-    '14cc61c4-4909-5671-b1ee-930a02cb9f51', '50521f0d-71b1-51cf-b30d-650e3abf3036', 'e0932fef-9e1c-5c95-b00c-7589e76d0e83',
-  ])
+  for (const [scopeId, count] of [['canonical-physics-sek1', 135], ['canonical-physics-sek2', 399]] as const) {
+    const scope = report.scopes.find(scope => scope.scopeId === scopeId)!
+    assert.equal(scope.selectedCurricularGoals, count)
+    assert.deepEqual(scope.findings, [])
+  }
+  for (const path of [PHYSICS_ASSESSMENT_REPLAY_PATH, PHYSICS_COURSE_PATH]) {
+    assert.equal(report.inputBindings.filter(binding => binding.path === path).length, 1)
+  }
   // The field-model assessment and released K4 each close through the early arrow goal.
   for (const terminal of ['b4175564-4397-5c08-90ba-4f13231a75ec', '2569d84a-5bf1-542b-bc43-6ade1df971c4']) {
     assert.deepEqual(report.directedQuantityArrows.paths.find(row => row.goalId === terminal)?.path,
@@ -127,12 +133,79 @@ test('the actual audit validates current ledgers and records pending routes with
   assert.deepEqual(report.inputBindings.filter(binding => binding.path.includes('/composition-views/physik/')).map(binding => binding.path).sort(),
     ['de-by-seki', 'de-de-gym-seki-physics', 'de-de-gym-sekii-physics-gk', 'de-de-gym-sekii-physics-lk']
       .map(name => `curricula/DE/Gymnasium/composition-views/physik/${name}.view.json`))
-  assert.deepEqual(report.scopeAlignmentDebt.map(debt => [debt.profileId, debt.additionalInheritedTargetGoalIds.length, debt.findings.length]), [['canonical-physics-sek2', 43, 42]])
+  assert.deepEqual(report.scopeAlignmentDebt, [], 'Every national stage target has an explicit learning place.')
+})
+
+let routeInventory: ReturnType<typeof loadSemanticRouteInventory> | undefined
+const currentRoutes = () => routeInventory ??= loadSemanticRouteInventory(repositoryRoot,
+  loadGraphValidationLandscapes(resolve(repositoryRoot, 'curricula')))
+
+test('Physics course tasks close the new Sek I routes and keep the earlier stage obligations', async () => {
+  const { goals, semanticKindByGoalId, profiles } = await currentRoutes()
+  const lower = profiles.find(row => row.profileId === 'canonical-physics-sek1')!
+  const upper = profiles.find(row => row.profileId === 'canonical-physics-sek2')!
+  const findings = (profile: typeof lower) => validateHardDirectAtomicRoutes(goals, semanticKindByGoalId, profile)
+    .map(finding => finding.goalId).sort()
+  assert.deepEqual(findings(lower), [])
+  const additions = new Set([
+    '75b54399-a374-5b4f-b43c-15f3ad0fd637', '475f1b44-816b-5093-9051-b10287548bd5', 'd26fa085-0ace-5c59-b081-089df671db08',
+  ])
+  assert.deepEqual(findings({ ...lower, terminalGoalIds: lower.terminalGoalIds!.filter(id => !additions.has(id)) }), [
+    '982df2f3-e040-5f4b-b668-0fe05d994b29', 'af1c3116-5b55-55f5-86da-8c2cfe2c550c', 'ce14a7e7-7e2a-517f-a465-78ba3fbe414d',
+  ])
+
+  // The three earlier terminal findings closed through their actual ordinary
+  // goals. No new assessment may substitute for those learning places.
+  const earlier = new Set(['af5dfdbc-5fd6-5c3e-a81b-093cb7c14b93', '0f6b798b-594e-5480-8c5f-95e2486a4d85'])
+  const lost = findings({ ...lower, goalSelector: goal => lower.goalSelector(goal) && !earlier.has(goal.id) })
+  assert.deepEqual(lost, [
+    '14cc61c4-4909-5671-b1ee-930a02cb9f51', '50521f0d-71b1-51cf-b30d-650e3abf3036', 'e0932fef-9e1c-5c95-b00c-7589e76d0e83',
+  ])
+  // The reactor moved to Sek I. Its original Sek II obligation remains.
+  const reactor = '68034218-8f3e-5f7f-ae4e-ed057dd4e44e'
+  assert(upper.goalSelector(goals.find(goal => goal.id === reactor)!))
+  assert(findings({ ...upper, goalSelector: goal => upper.goalSelector(goal) && goal.id !== reactor })
+    .includes('74a32716-2b46-5d96-8b57-3f6edb90e088'))
+})
+
+test('the harmonic series requires its own assessed LK route and keeps Land offers unchanged', async () => {
+  const { goals, semanticKindByGoalId, profiles } = await currentRoutes()
+  const origin = '565fcd3f-52cd-5402-a0ac-a1069ed9c598'
+  const terminal = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+  const profile = profiles.find(row => row.profileId === 'canonical-math-sek2')!
+  assert.deepEqual(profiles.filter(row => row.terminalGoalIds?.includes(terminal)).map(row => row.profileId), [profile.profileId])
+  const byId = new Map(goals.map(goal => [goal.id, goal]))
+  const task = byId.get(terminal)!
+  assert.equal(semanticKindByGoalId.get(terminal), 'practiceAssessment')
+  assert.deepEqual(task.requires, [origin])
+  assert.deepEqual(task.examData!.coveredGoalIds, [origin])
+  const findings = (graph = goals, scope = profile) =>
+    validateHardDirectAtomicRoutes(graph, semanticKindByGoalId, scope).map(finding => finding.goalId)
+  assert.deepEqual(findings(), [])
+  const removed = { ...profile, terminalGoalIds: profile.terminalGoalIds!.filter(id => id !== terminal) }
+  assert.deepEqual(findings(goals, removed), [origin])
+  assert.deepEqual(findings(goals.map(goal => goal.id === terminal
+    ? { ...task, examData: { ...task.examData!, coveredGoalIds: [] } } : goal)), [origin])
+  assert(findings(goals.map(goal => goal.id === terminal ? { ...task, requires: [] } : goal)).includes(origin))
+
+  // Include inherited targets so placing the assessment inside a Land subtree fails too.
+  const directory = resolve(repositoryRoot, 'curricula/DE/Gymnasium/composition-views/mathematik')
+  const rootIds = new Map([[profile.landscapeId, 'c01b1ce9-a667-4a46-b251-ec33ae602b15']])
+  const offers: string[] = []
+  for (const file of readdirSync(directory).filter(name => name.endsWith('.view.json'))) {
+    const view = normalizeCompositionView(JSON.parse(readFileSync(resolve(directory, file), 'utf8')))
+    const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, byId, rootIds)
+    assert(!prerequisiteOnlyGoalIds.has(terminal), file)
+    if (targetGoalIds.has(terminal)) {
+      assert(targetGoalIds.has(origin), file)
+      offers.push(view.viewId)
+    }
+  }
+  assert.deepEqual(offers.sort(), ['de-de-gym-math-lk', 'de-de-gym-sekii-math-lk'])
 })
 
 test('the Bavarian Ph9.2 path proves only its own assessed terminal and requires every explicit placement and edge', async () => {
-  const { goals, semanticKindByGoalId, ownerByGoalId, profiles } = await loadSemanticRouteInventory(repositoryRoot,
-    loadGraphValidationLandscapes(resolve(repositoryRoot, 'curricula')))
+  const { goals, semanticKindByGoalId, ownerByGoalId, profiles } = await currentRoutes()
   const scope = 'canonical-physics-sek1'
   const profile = profiles.find(row => row.profileId === scope)!
   const terminal = '93cdaa49-88e8-5e26-8506-656366d9ce3c'

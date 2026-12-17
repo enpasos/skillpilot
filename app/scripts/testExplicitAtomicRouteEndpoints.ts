@@ -6,7 +6,9 @@ import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import { explicitAtomicEndpointApplies, resolveExplicitAtomicRouteEndpoints } from './lib/explicitAtomicRouteEndpoints'
 import { evaluateDirectAtomicRouteCoverage } from './lib/directAtomicRouteCoverage'
 import { validateHardDirectAtomicRoutes, type HardRouteSemanticKind } from './lib/hardLearningRouteValidation'
-import { createRouteProfiles, evaluateRouteProfile } from './generateCurriculumQualityStatus'
+import { physicsBeforeCourse } from './lib/physicsCoursePredecessor'
+import { PHYSICS_COURSE_PATH } from './lib/physicsQaStageTargets'
+import { createRouteProfiles, evaluateRouteProfile, routeProfileDefinitions } from './generateCurriculumQualityStatus'
 import type { ApplicabilityCompilationResult } from './applicabilityCompiler'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -38,11 +40,22 @@ for (const heldGoalId of ['43b2c500-bbd9-5c92-9f3e-618d310e5690', '3a2accd7-639f
   assert(!byId.has(heldGoalId), 'W1 keeps T/F and their tasks outside the active catalog until a voluntary role exists')
 }
 const chargeBalance = '9fe94c34-8100-5f4c-b646-69c1983f8adc'
-const lowerEndpointIds = [measurementExam, filmExam, handoverExam, resistanceExam, ...closingIds, ...actualIds, chargeBalance]
+const { assessments } = physicsBeforeCourse(root, physics)
+const blocks = JSON.parse(readFileSync(resolve(root, PHYSICS_COURSE_PATH), 'utf8')).blocks as
+  { level: string; goalIds: string[]; taskId?: string }[]
+const additions = { lower: [] as string[], upper: [] as string[] }
+for (const { goalId } of assessments) {
+  const block = blocks.find(block => block.taskId === goalId)!
+  const task = byId.get(goalId)!
+  assert.deepEqual(new Set(task.examData!.coveredGoalIds), new Set(block.goalIds))
+  additions[block.level === 'I' ? 'lower' : 'upper'].push(goalId)
+}
+const lowerEndpointIds = [measurementExam, filmExam, handoverExam, resistanceExam, ...closingIds, ...actualIds, chargeBalance,
+  ...additions.lower]
 assert.deepEqual(resolveExplicitAtomicRouteEndpoints(lowerEndpointIds, byId).issues, [])
 assert.deepEqual(createRouteProfiles().find(profile => profile.profileId === 'canonical-physics-sek1')!.terminalAutonomyGoalIds,
   lowerEndpointIds,
-  'Retain the lower-stage inventory and add the existing charge balance assessment.')
+  'Retain all existing lower-stage endpoints and add only the published Sek I course tasks.')
 assert.equal(createRouteProfiles().find(profile => profile.profileId === 'canonical-physics-sek2')!
   .terminalAutonomyGoalIds?.includes(actualIds[4]) ?? false, false,
   'the lower lens-eye eligibility does not create an additional upper-stage endpoint obligation')
@@ -69,6 +82,7 @@ assert.deepEqual(resolveExplicitAtomicRouteEndpoints([...upperCourseEndpoints.ke
 for (const id of upperCourseEndpoints.keys()) assert(upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(id), id)
 const courseEndpoints = new Map(upperCourseEndpoints)
 courseEndpoints.set(chargeBalance, ['a6e48b88-51ed-5942-bdb8-8d2192652e0d', '25998fed-ea4d-4c3e-b606-e965b5d7f290'])
+for (const { goalId } of assessments) courseEndpoints.set(goalId, byId.get(goalId)!.examData!.coveredGoalIds!)
 for (const [id, covered] of courseEndpoints) {
   const exam = byId.get(id)!
   assert.deepEqual(exam.examData?.coveredGoalIds, covered, id)
@@ -82,6 +96,9 @@ for (const [id, covered] of courseEndpoints) {
     assert(!explicitAtomicEndpointApplies(exam, selected, incomplete), required)
   }
 }
+const establishedUpper = routeProfileDefinitions.find(profile => profile.profileId === upperPhysicsRoutes.profileId)!
+assert.deepEqual(upperPhysicsRoutes.terminalAutonomyGoalIds, [...establishedUpper.terminalAutonomyGoalIds!, ...additions.upper],
+  'Only the published Sek II course tasks supplement the upper inventory.')
 assert.ok(upperPhysicsRoutes.terminalAutonomyClusterIds.includes(ePhasePractice))
 assert.ok(byId.get(ePhasePractice)!.contains?.includes(energyDerivationExam))
 assert.ok(!upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(energyDerivationExam),

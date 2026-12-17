@@ -1,5 +1,7 @@
 # U10 quality card · Eigenvalues and diagonalization
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 ## Current review · 13 December 2026
 
 Both papers still pass at 17/20. The revised eigenvalue paper compares two pairs with matching individual spectra. The diagonalization paper distinguishes transformed eigenvalues from a concrete matrix power and an explicit recurrence solution. The earlier point allocations and trials below describe the preceding editions. [Current synthesis](reviews/understanding/u10-synthesis.md) · [Current scoring bounds](reviews/understanding/u10-review-b.md)

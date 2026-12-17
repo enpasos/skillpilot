@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import type { SkillLandscape } from '../src/landscapeTypes'
+import { checkAuthoredAssessment } from './lib/authoredAssessmentReview'
 import { collectCompositionProjectionRoleGoalIds } from '../src/utils/authoring/compositionViewAuthoring'
 import { loadGoalBookBuildInputs } from './goalBookModel'
 import { loadVerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
@@ -23,14 +25,20 @@ const pageScopes = (page: { applicability?: Array<{ jurisdiction: string; scopes
     .map((scope) => scopeKey({ jurisdiction, ...scope }))),
 )
 
-const canonical = JSON.parse(readFileSync(canonicalPath, 'utf8')) as { goals: Array<{
-  id: string
-  shortKey?: string
-  tags?: string[]
-  requires?: string[]
-  examData?: { coveredGoalIds?: string[] }
-  extendedData?: { applicabilityFromRequires?: boolean; applicabilityMappingInheritance?: string }
-}> }
+const canonical: SkillLandscape = JSON.parse(readFileSync(canonicalPath, 'utf8'))
+
+// The harmonic series has a separate closing assessment outside the Q2 set.
+checkAuthoredAssessment(root, canonical, {
+  goalId: '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3',
+  skillId: '565fcd3f-52cd-5402-a0ac-a1069ed9c598',
+  parentId: 'c01b1ce9-a667-4a46-b251-ec33ae602b15',
+  source: 'assessments/mathematik/harmonic-steps-20261217-v1/author-assessment.json',
+  review: 'quality/learning-units/math-harmonic-steps-20261217-v1/',
+  material: 'materials/mathematik/harmonic-steps.json',
+  steps: [['A1', 4], ['A2', 4], ['B', 4]],
+  passingPoints: 10,
+})
+
 const byId = new Map(canonical.goals.map((goal) => [goal.id, goal]))
 const exams = canonical.goals.filter((goal) => goal.shortKey?.startsWith('canonical_math_sek2_q2_m7_route_'))
 assert.equal(exams.length, 12)

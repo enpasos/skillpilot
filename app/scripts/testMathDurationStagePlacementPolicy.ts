@@ -59,12 +59,21 @@ const outlook = (value: string) => ({
 const intro = (prior: boolean) => ({ id: introId, semanticKind: 'orientation', extendedData: {
   orientationOutlook: { paths: [{ id: 'change', ...outlook(prior ? 'old' : 'new') }] },
 } })
-const coursePins = (catalog: { goals: { id: string }[] }) => ({
-  currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(catalog),
-  beforeOutlookSha256WithoutLearningUnits: mathDurationViewSha256({
-    goals: catalog.goals.map(goal => goal.id === introId ? intro(true) : goal),
-  }),
-})
+const harmonic = { id: '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3', type: 'atomic', nodeKind: 'exam',
+  examData: { reviewStatus: 'released', points: 12 } }
+const rootId = 'c01b1ce9-a667-4a46-b251-ec33ae602b15'
+const subject = (prior: boolean) => ({ id: rootId, type: 'cluster', contains: prior ? ['cluster'] : ['cluster', harmonic.id] })
+const coursePins = (catalog: { goals: { id: string }[] }) => {
+  const before = catalog.goals.slice(0, -1).map(goal => goal.id === rootId ? subject(true) : goal)
+  return {
+    currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(catalog),
+    harmonicAssessmentSha256: mathDurationViewSha256(harmonic),
+    beforeHarmonicAssessmentSha256WithoutLearningUnits: mathDurationViewSha256({ goals: before }),
+    beforeOutlookSha256WithoutLearningUnits: mathDurationViewSha256({
+      goals: before.map(goal => goal.id === introId ? intro(true) : goal),
+    }),
+  }
+}
 const lesson = (requires: string[], jurisdiction = ['DE-BY', 'DE-HE'], deck: string[] = [], prior = false) => ({ goals: [
   { id: 'lesson', type: 'atomic', requires },
   { id: 'prism', type: 'atomic', applicability: { jurisdiction: [...jurisdiction] } },
@@ -75,7 +84,7 @@ const lesson = (requires: string[], jurisdiction = ['DE-BY', 'DE-HE'], deck: str
   { id: linearAlgebraDeck.goalId, type: 'atomic', nodeKind: 'memory',
     requires: prior ? linearAlgebraDeck.previousRequires : [] },
   { id: stochasticsDeck.goalId, type: 'atomic', nodeKind: 'memory', requires: deck },
-  intro(prior),
+  subject(prior), intro(prior), ...(prior ? [] : [harmonic]),
 ] })
 const live = lesson(['new'])
 const earlier = lesson(['old'], ['DE-HE'], stochasticsDeck.previousRequires, true)
@@ -91,10 +100,31 @@ const delta = {
 }
 assert.deepEqual(replayMathCoursePrerequisites(live, delta), earlier)
 assert.deepEqual(live, lesson(['new']))
+// Even after re-pinning the live catalog, no other tail, parent, task body or prior edit is allowed.
+const prefix = live.goals.slice(0, -3)
+const root = subject(false)
+for (const tail of [
+  [root, harmonic, intro(false)], [root, intro(false)], [root, intro(false), harmonic, harmonic],
+  [{ ...root, contains: [harmonic.id, 'cluster'] }, intro(false), harmonic],
+  [{ ...root, contains: [...root.contains, harmonic.id] }, intro(false), harmonic],
+  [{ ...root, id: 'other' }, intro(false), harmonic],
+  [root, intro(false), { ...harmonic, examData: { ...harmonic.examData, points: 11 } }],
+  [root, intro(false), { ...harmonic, examData: { ...harmonic.examData, reviewStatus: 'draft' } }],
+  [root, intro(false), { id: 'extra' }, harmonic],
+]) {
+  const changed = { goals: [...prefix, ...tail] }
+  assert.throws(() => replayMathCoursePrerequisites(changed, {
+    ...delta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(changed),
+  }), /harmonic assessment/)
+  negatives++
+}
+assert.throws(() => replayMathCoursePrerequisites(live, {
+  ...delta, beforeHarmonicAssessmentSha256WithoutLearningUnits: 'wrong',
+}), /harmonic assessment does not restore/); negatives++
 const foreignIntro = intro(false)
 foreignIntro.extendedData.orientationOutlook.paths[0].entryGoalIds = ['other']
 assert.throws(() => replayMathCoursePrerequisites({
-  goals: [...live.goals.slice(0, -1), foreignIntro],
+  goals: [...live.goals.slice(0, -2), foreignIntro, harmonic],
 }, delta), /Unreviewed/); negatives++
 const invalidOutlooks: MathCoursePrerequisiteDelta['previousOrientationByPathId'][] = [
   { other: outlook('old') }, { change: { ...outlook('old'), title: 'other' } },
@@ -153,7 +183,7 @@ for (const previousRequiresByGoalId of invalidChanges) {
     /Invalid Mathematics course|do not restore/)
   negatives++
 }
-const task = { goals: [{ ...live.goals[0], examData: {} }, intro(false)] }
+const task = { goals: [{ ...live.goals[0], examData: {} }, root, intro(false), harmonic] }
 assert.throws(() => replayMathCoursePrerequisites(task, {
   ...delta, ...coursePins(task),
 }), /Invalid Mathematics course/); negatives++

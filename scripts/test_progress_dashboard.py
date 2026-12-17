@@ -176,6 +176,51 @@ class Counting(unittest.TestCase):
         self.assertEqual(dashboard.beyond_course(sections, goals, lookup, True), {"after"})
         self.assertEqual(dashboard.beyond_course(sections, goals, lookup, False), {"both", "built", "after"})
 
+    def test_national_course_keeps_only_the_reviewed_goal_and_its_own_complete_closing(self):
+        goals = catalog(a="goal", legacy="goal", closing=["legacy", "a"], old=["legacy"], after=[])
+        goals["legacy"]["tags"] = ["LK"]
+        task = goals["closing"]
+        task.update(nodeKind="exam", requires=["legacy"])
+        task["examData"]["reviewStatus"] = "released"
+        goals["old"]["requires"], goals["after"]["requires"] = ["legacy"], ["closing"]
+        prep, = entries("prep", projectionRole="prerequisiteOnly")
+        rows = [{"landscapeId": "p", "courseProfile": "GK", "views": {"SekII": "national"},
+                 "blockByGoal": {"legacy": "block"}}]
+        scope = {"stage": "SekII", "courseProfile": "GK", "schoolForm": "Gymnasium"}
+        good = [*entries("a", "legacy"), prep, *entries("closing")]
+
+        def project(children=good, block="block", reviews=rows, **fields):
+            view = {"landscapeId": "p", "viewId": "national", "scope": scope, **fields,
+                    "rootNodes": [structure(block, *children), structure("other", *entries("old", "after"))]}
+            sections = dashboard.sections_of(view, goals, national_targets=reviews)
+            excluded = dashboard.tasks_outside_course(goals, goals, sections.root.offered)
+            return "legacy" in sections[0].own, excluded, dashboard.beyond_course(sections, goals, course_rule=True)
+
+        self.assertEqual(project(), (True, {"old", "after"}, set()))
+        blocked = {"closing", "old", "after"}
+        for change in (dict(reviews=()), dict(block="old"), dict(landscapeId="other"), dict(viewId="other"),
+                       dict(scope={**scope, "jurisdiction": "DE-HE"}), dict(scope={**scope, "stage": "CrossStage"}),
+                       dict(scope={**scope, "schoolForm": "other"}), dict(reviews=[{**rows[0], "courseProfile": "LK"}]),
+                       dict(children=[good[0], {**good[1], "projectionRole": "prerequisiteOnly"}, *good[2:]]),
+                       dict(children=[good[0], {**good[1], "kind": "canonicalSubtree"}, *good[2:]])):
+            with self.subTest(change=change):
+                self.assertEqual(project(**change)[:2], (False, blocked))
+        for children in (good[:-1], list(reversed(good)), [prep, *good], [good[0], *good], [structure("x"), *good],
+                         [{**prep, "projectionRole": "bad"}, *entries("a", "legacy", "closing")],
+                         entries("legacy", "old", "closing")):
+            with self.subTest(children=children):
+                self.assertEqual(project(children)[:2], (True, blocked))
+        for fields in (dict(nodeKind=None), dict(requires=["legacy", "legacy"]), dict(requires=["legacy", "old"]),
+                       dict(examData={"coveredGoalIds": ["legacy"], "reviewStatus": "released"}),
+                       dict(examData={"coveredGoalIds": ["a", "legacy", "a"], "reviewStatus": "released"}),
+                       dict(examData={"coveredGoalIds": ["a", "legacy"], "reviewStatus": "draft"})):
+            with self.subTest(fields=fields), patch.dict(task, fields):
+                self.assertEqual(project()[:2], (True, blocked))
+        for fields in (dict(release={"courseLevel": "LK"}), dict(nodeKind="memory"), dict(semanticKind="orientation"),
+                       dict(tags=["LK", "motivation"]), dict(type="cluster"), dict(semanticKind="assessment")):
+            with self.subTest(fields=fields), patch.dict(goals["legacy"], fields):
+                self.assertEqual(project()[:2], (False, blocked))
+
     def test_a_requirement_of_another_subject_is_read_in_its_own_catalog(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", task=[])
         maths = {"m1": {"id": "m1", "contains": ["m2"]}, "m2": {"id": "m2", "tags": ["LK"], "requires": ["m3"]},

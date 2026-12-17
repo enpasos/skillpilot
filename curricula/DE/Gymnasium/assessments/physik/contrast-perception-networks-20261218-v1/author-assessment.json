@@ -1,0 +1,108 @@
+{
+  "id": "02ec3b49-c487-5242-babe-0a3ec8b8c38d",
+  "shortKey": "canonical_physics_contrast_perception_networks_assessment_v1",
+  "type": "atomic",
+  "nodeKind": "exam",
+  "title": "Kontrastsehen und neuronale Netze",
+  "titleEn": "Contrast perception and neural networks",
+  "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment",
+    "canonical"
+  ],
+  "weight": 1,
+  "description": "Die lernende Person kann einen Helligkeitseindruck durch gewichtete Signale erklären, mögliche Eingangswerte aus einer Ausgabe erschließen und an einer Kameraschaltung die Grenzen des Vergleichs mit einer Sehbahn beurteilen.",
+  "descriptionEn": "The learner can explain apparent brightness in terms of weighted signals, infer possible inputs from an output and use a camera circuit to assess the limits of the analogy with a visual pathway.",
+  "requires": [
+    "0b08aed8-3c0f-5b38-844c-1bb363abbf68"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityMappingInheritance": "boundary",
+    "applicabilityFromRequires": true
+  },
+  "dimensionTags": {
+    "framework": "canonical-gymnasium-physics",
+    "demandLevel": "AB3",
+    "processCompetencies": [
+      "PK4_KOMMUNIZIEREN",
+      "PK5_BEWERTEN"
+    ],
+    "guidingIdeas": [
+      "LI_WELLEN",
+      "LI_FELDER",
+      "LI_TECHNIK"
+    ],
+    "phase": "GLOBAL",
+    "area": "Biophysik",
+    "topicCode": "CANONICAL.PHYSICS.CONTRAST.PERCEPTION.NETWORKS.ASSESSMENT"
+  },
+  "sourceRef": "curricula/DE/Gymnasium/assessments/physik/contrast-perception-networks-20261218-v1/author-assessment.json",
+  "examData": {
+    "reviewStatus": "draft",
+    "reviewNote": "Independent review and course placement pending.",
+    "coveredGoalIds": [
+      "0b08aed8-3c0f-5b38-844c-1bb363abbf68"
+    ],
+    "coveredStrands": [
+      "LI_WELLEN",
+      "LI_FELDER",
+      "LI_TECHNIK"
+    ],
+    "demandLevels": [
+      "AB2",
+      "AB3"
+    ],
+    "taskContent": "Ein Museum plant eine Station zum Kontrastsehen. Alle Werte stammen aus Simulationen und sind einheitenlos. Größere Lichtwerte bedeuten mehr Licht. Alle Netze arbeiten mit gewichteten Summen ohne weitere Verarbeitung. Die drei Versuche sind voneinander unabhängig.\n\n**A1 · Zwei Streifen**\n\nIm Modell einer Sehbahn erhält eine Zelle S Signale von drei nebeneinanderliegenden Feldern. Die Pfeile zeigen die Verbindungen mit ihren Gewichten. Eine größere Ausgabe von S steht für einen helleren Eindruck des mittleren Streifens.\n\n| Feld | Verbindung | Lichtwert in P | Lichtwert in Q |\n|---|---|---:|---:|\n| links | $L\\xrightarrow{-\\frac12}S$ | 2 | 8 |\n| Streifen | $M\\xrightarrow{+2}S$ | 6 | 6 |\n| rechts | $R\\xrightarrow{-\\frac12}S$ | 2 | 8 |\n\nWelcher der beiden Streifen erscheint im Modell heller? Belege deine Vorhersage mit beiden Ausgaben. Erkläre anhand der Verbindungen, wie die Täuschung zustande kommt.\n\n**A2 · Das verlorene Bild**\n\nEin anderes Modell verwendet links das Gewicht $-1$, in der Mitte $+3$ und rechts $-2$. Jedes der drei Felder kann die ganzzahligen Lichtwerte von 0 bis 5 annehmen. Im Protokoll stehen nur noch der mittlere Lichtwert 4 und die Ausgabe 5.\n\nLässt sich eindeutig feststellen, auf welcher Seite das hellere Nachbarfeld lag? Rekonstruiere so viele mögliche Bilder, wie du für deine Entscheidung brauchst. Begründe rechnerisch.\n\n**B · Die Kamera**\n\nEin künstliches neuronales Netz verarbeitet die Lichtwerte X und Y zweier Kamerapixel. Beide Pfeile führen zur selben Ausgabe Z. Die Zahlen an den Pfeilen sind die Gewichte.\n\n$$X\\xrightarrow{+5}Z\\xleftarrow{-4}Y$$\n\nBei einem Wechsel der Beleuchtung steigt X von 4 auf 7 und Y von 2 auf 5. Das Team schreibt auf das Schild „Der Unterschied zwischen den Pixelwerten bleibt gleich, also bleibt Z gleich. Unser Netz verarbeitet die Signale genau wie eine menschliche Sehbahn.“\n\nErkläre für jeden Pfeil, in welche Richtung und wie stark der Eingang die Ausgabe beeinflusst. Prüfe die erste Aussage rechnerisch. Beurteile die zweite Aussage. Erkläre dazu eine konkrete Gemeinsamkeit der Signalverarbeitung und eine Grenze des Vergleichs.\n\nJeder Teil zählt 4 Punkte. Ein Taschenrechner ist erlaubt.",
+    "taskContentEn": "A museum is designing an exhibit on contrast perception. All values come from simulations and are dimensionless. Higher light levels mean more light. All networks use weighted sums with no further processing. The three trials are independent.\n\n**A1 · Two strips**\n\nIn a model of a visual pathway, a cell S receives signals from three adjacent patches. The arrows show the connections and their weights. A larger output from S represents a brighter appearance of the central strip.\n\n| Patch | Connection | Light level in P | Light level in Q |\n|---|---|---:|---:|\n| Left | $L\\xrightarrow{-\\frac12}S$ | 2 | 8 |\n| Strip | $M\\xrightarrow{+2}S$ | 6 | 6 |\n| Right | $R\\xrightarrow{-\\frac12}S$ | 2 | 8 |\n\nWhich of the two strips looks brighter according to the model? Support your prediction with both outputs. Use the connections to explain how the illusion arises.\n\n**A2 · The lost image**\n\nAnother model uses a weight of $-1$ on the left, $+3$ in the centre and $-2$ on the right. Each of the three patches can have any integer light level from 0 to 5. The log shows only a central light level of 4 and an output of 5.\n\nCan you tell for certain which side had the brighter neighbouring patch? Reconstruct as many possible images as you need to reach a decision. Justify your answer by calculation.\n\n**B · The camera**\n\nAn artificial neural network processes the light levels X and Y of two camera pixels. Both arrows point to the same output Z. The numbers on the arrows are the weights.\n\n$$X\\xrightarrow{+5}Z\\xleftarrow{-4}Y$$\n\nWhen the lighting changes, X rises from 4 to 7 and Y from 2 to 5. The team writes on the label, “The difference between the pixel values stays the same, so Z stays the same. Our network processes signals exactly like a human visual pathway.”\n\nFor each arrow, explain the direction and strength of the effect of the input on the output. Check the first claim by calculation. Evaluate the second claim. Explain one specific similarity in the way signals are processed and one limitation of the comparison.\n\nEach part is worth 4 points. You may use a calculator.",
+    "solutionContent": "**A1.** Beide Streifen haben denselben Lichtwert. Der erregende Eingang der Mitte trägt jeweils $2\\cdot6=12$ bei. Jedes Nachbarfeld hemmt die Ausgabe. In P zieht jedes der beiden Felder 1 ab, in Q jeweils 4. Für P ergibt sich $12-1-1=10$, für Q $12-4-4=4$. Der Streifen in P wirkt heller. Die dunklere Umgebung hemmt hier schwächer. Der Unterschied von 6 betrifft die Modellausgaben. Wie groß der Unterschied im Erleben ist, legt das Modell nicht fest.\n\n**A2.** Ich schreibe die Lichtwerte von links nach rechts auf. Im Bild $(5,4,1)$ ist das linke Nachbarfeld heller. Die Ausgabe ist $-5+3\\cdot4-2\\cdot1=5$. Im Bild $(1,4,3)$ ist das rechte Nachbarfeld heller. Auch hier ergibt sich $-1+3\\cdot4-2\\cdot3=5$. Beide Bilder passen zum Protokoll. Schon diese zwei Beispiele zeigen, dass sich die hellere Seite daraus nicht bestimmen lässt.\n\n**B.** Bei festem Y erhöht eine zusätzliche Einheit X die Ausgabe Z um 5. Der Pfeil von X wirkt erregend. Bei festem X senkt jede weitere Einheit Y die Ausgabe um 4. Der Pfeil von Y wirkt hemmend. Die Differenz bleibt bei $4-2=7-5=2$. Z steigt aber von $5\\cdot4-4\\cdot2=12$ auf $5\\cdot7-4\\cdot5=15$. Der Zuwachs am erregenden Eingang wiegt stärker als die zusätzliche Hemmung. Die erste Aussage ist falsch.\n\nWie im Modell der Sehbahn wirken in der Kamera gewichtete Beiträge zusammen, die das Ausgangssignal verstärken oder abschwächen. Die zweite Aussage geht zu weit. Die Kamera verrechnet für jedes Bild zwei Zahlen. Wie Nervenzellen Signale mit der Zeit als Folge von Impulsen weitergeben, bildet die Rechnung nicht ab.",
+    "solutionContentEn": "**A1.** Both strips have the same light level. The excitatory input from the centre contributes $2\\cdot6=12$ in each case. Each neighbouring patch inhibits the output. Each of the two patches subtracts 1 in P and 4 in Q. This gives $12-1-1=10$ for P and $12-4-4=4$ for Q. The strip in P looks brighter. The darker surround exerts less inhibition. The difference of 6 refers to the model outputs. The model does not specify the magnitude of the perceived difference.\n\n**A2.** I list the light levels from left to right. In image $(5,4,1)$ the left neighbour is brighter. The output is $-5+3\\cdot4-2\\cdot1=5$. In image $(1,4,3)$ the right neighbour is brighter. Again the output is $-1+3\\cdot4-2\\cdot3=5$. Both images fit the log. These two examples alone show that the log cannot determine which side was brighter.\n\n**B.** With Y held constant, one extra unit of X raises the output Z by 5. The arrow from X is excitatory. With X held constant, each extra unit of Y lowers the output by 4. The arrow from Y is inhibitory. The difference stays at $4-2=7-5=2$. Yet Z rises from $5\\cdot4-4\\cdot2=12$ to $5\\cdot7-4\\cdot5=15$. The increase at the excitatory input outweighs the extra inhibition. The first claim is false.\n\nAs in the model of the visual pathway, the camera combines weighted contributions that increase or decrease the output. The second claim goes too far. The camera combines two numbers for each image. The calculation does not represent how nerve cells transmit signals over time as a sequence of impulses.",
+    "scoring": {
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "steps": [
+        {
+          "id": "A1",
+          "points": 4,
+          "description": "Beide Ausgaben rechnerisch belegen und den helleren Eindruck in P trotz gleicher Lichtwerte der Streifen durch die gleiche Erregung und die schwächere Hemmung erklären. Eine gleichwertige Erklärung ohne Fachwörter zählt. Wer aus den Ausgaben dasselbe Verhältnis der empfundenen Helligkeiten ableitet, widerspricht der Modelldeutung. Ein ausdrücklicher Hinweis auf diese Grenze ist freiwillig. Alle verlangten Nachweise ergeben 4 Punkte. Fehlt ein Nachweis oder widerspricht die Antwort einer Kernaussage, gibt es für eine richtige Teilbegründung 1 Punkt, sonst 0. Gleichwertige Belege an jeder Stelle der Abgabe zählen voll. Bei schlüssigem Vorgehen kostet ein einzelner Rechen- oder Schreibfehler 0,5 Punkte. Richtige Folgerungen aus dem fehlerhaften Wert kosten nichts weiter.",
+          "descriptionEn": "Calculate both outputs and explain why P looks brighter despite equal light levels in the strips, using equal excitation and weaker inhibition. Accept equivalent explanations without technical terms. Claiming that the output ratio gives the ratio of perceived brightnesses contradicts the interpretation of the model. An explicit warning about this limitation is optional. Award 4 points for all required evidence. If any evidence is missing or the answer contradicts an essential conclusion, award 1 point for a correct partial justification and 0 otherwise. Accept equivalent evidence anywhere in the submission for full credit. Deduct 0.5 points for an isolated arithmetic or transcription slip in sound reasoning. Apply no further deduction for correct follow-through."
+        },
+        {
+          "id": "A2",
+          "points": 4,
+          "description": "Mit je einem rechnerisch belegten Bild für links heller und rechts heller zeigen, dass die Seite offenbleibt. Eindeutige Paare der Nachbarwerte genügen. Einsetzen, Tabelle und Gleichung zählen gleich. Eine vollständige Liste ist entbehrlich. Alle verlangten Nachweise ergeben 4 Punkte. Fehlt ein Nachweis oder widerspricht die Antwort einer Kernaussage, gibt es für eine richtige Teilbegründung 1 Punkt, sonst 0. Gleichwertige Belege an jeder Stelle der Abgabe zählen voll. Bei schlüssigem Vorgehen kostet ein einzelner Rechen- oder Schreibfehler 0,5 Punkte. Richtige Folgerungen aus dem fehlerhaften Wert kosten nichts weiter.",
+          "descriptionEn": "Show that the side is undetermined using one image with the left brighter and one with the right brighter, each supported by calculation. Clearly identified pairs of neighbouring levels suffice. Accept substitution, a table or an equation equally. No exhaustive list is required. Award 4 points for all required evidence. If any evidence is missing or the answer contradicts an essential conclusion, award 1 point for a correct partial justification and 0 otherwise. Accept equivalent evidence anywhere in the submission for full credit. Deduct 0.5 points for an isolated arithmetic or transcription slip in sound reasoning. Apply no further deduction for correct follow-through."
+        },
+        {
+          "id": "B",
+          "points": 4,
+          "description": "Beide Pfeile nach Richtung der Wirkung und Stärke deuten und bei gleicher Pixeldifferenz die Änderung von Z rechnerisch belegen. Für die Stärke genügt der Beitrag jedes Eingangs zur Änderung oder seine Wirkung pro Einheit. Bloßes Einsetzen in zwei Summen ohne Deutung der Stärke genügt dafür nicht. Die behauptete Gleichheit anhand der gemeinsamen gewichteten Verarbeitung und einer konkreten Grenze erklären und beurteilen. Auch der begründete Einwand zählt, dass kein Vergleich belegt, ob die zwei festen Gewichte die Verarbeitung beim Menschen über alle Helligkeiten beschreiben. „Das ist nur ein Modell“ allein genügt nicht. Alle verlangten Nachweise ergeben 4 Punkte. Fehlt ein Nachweis oder widerspricht die Antwort einer Kernaussage, gibt es für eine richtige Teilbegründung 1 Punkt, sonst 0. Gleichwertige Belege an jeder Stelle der Abgabe zählen voll. Bei schlüssigem Vorgehen kostet ein einzelner Rechen- oder Schreibfehler 0,5 Punkte. Richtige Folgerungen aus dem fehlerhaften Wert kosten nichts weiter.",
+          "descriptionEn": "Interpret the sign and strength of each arrow and calculate how Z changes at constant pixel difference. Accept the contribution of each input to the change or its effect per unit as evidence of strength. Substitution into two sums alone does not establish that the strengths have been interpreted. Explain and assess the claim of identical processing using the shared weighting of signals and one specific limitation. Also accept a reasoned objection that there is no comparison showing that the two fixed weights describe human processing at all light levels. “It is only a model” alone is insufficient. Award 4 points for all required evidence. If any evidence is missing or the answer contradicts an essential conclusion, award 1 point for a correct partial justification and 0 otherwise. Accept equivalent evidence anywhere in the submission for full credit. Deduct 0.5 points for an isolated arithmetic or transcription slip in sound reasoning. Apply no further deduction for correct follow-through."
+        }
+      ]
+    },
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/physik/contrast-perception-networks-20261218-v1/author-assessment.json"
+  }
+}
