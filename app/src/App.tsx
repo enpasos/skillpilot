@@ -32,6 +32,7 @@ import {
 } from './utils/learnerProfile'
 
 type Role = 'learner' | 'trainer' | 'explorer'
+import { hasPublicLearningMap } from './utils/publicLearningMap'
 
 const IS_PACKAGE_CONSUMER_BUILD = import.meta.env.MODE === 'package-consumer'
 const VIDEO_ROUTES = IS_PACKAGE_CONSUMER_BUILD ? ['/presentation'] as const : publicVideoRoutes
@@ -256,10 +257,13 @@ const App: React.FC = () => {
     void import('./views/LearnerView').catch(() => undefined)
   }, [language, sanitizedSkillpilotId, startsLearnerCockpit])
 
+  // The Cockpit without signing in: whatever this browser remembers about a learner stays out of it.
+  const isGuestCockpit = isExplorerRoute && hasPublicLearningMap(location.search)
+
   const core = useAppCore({
-    role: role || 'explorer',
+    role: isGuestCockpit ? 'explorer' : role || 'explorer',
     setLearnerMeta,
-    skillpilotId: sanitizedSkillpilotId,
+    skillpilotId: isGuestCockpit ? '' : sanitizedSkillpilotId,
     enabled: shouldRunApplicationCore(normalizedPath),
   })
   const { currentLandscapeEntry, landscapeEntries } = core
@@ -655,7 +659,7 @@ const App: React.FC = () => {
 
   useEffect(() => {
     if (!hasActiveSession) return
-    if (isPublicRoute) return // Don't redirect if on public route
+    if (isPublicRoute || isGuestCockpit) return // Don't redirect if on public route
 
     // Deep Link Enforcer for Goal Navigation
     if (role === 'learner') {
@@ -691,7 +695,7 @@ const App: React.FC = () => {
       const targetPath = routeGoalToken ? `${desiredPath}/${routeGoalToken}` : desiredPath
       navigate(targetPath + location.search, { replace: true })
     }
-  }, [role, hasActiveSession, navigate, isPublicRoute, location.search, routeGoalToken])
+  }, [role, hasActiveSession, navigate, isPublicRoute, isGuestCockpit, location.search, routeGoalToken])
 
   // Direct check for /curricula using window.location to handle OAuth redirect cache issues
   // This ensures CurriculaView is rendered even if React Router state is out of sync
@@ -944,7 +948,28 @@ const App: React.FC = () => {
         />
         <Route
           path="/explorer/:goalId?"
-          element={
+          element={isGuestCockpit ? (
+            <LearnerView
+              guest
+              rootGoals={core.breadcrumbRootGoals}
+              goalIndexAll={core.goalIndexAll}
+              shownGoalIdOf={core.shownGoalIdOf}
+              canonicalGoalSources={core.prerequisiteGoalSources}
+              getMastery={core.getMasteryValue}
+              currentGoal={core.currentGoal}
+              onSelectGoal={core.handleSelectAbsolute}
+              routeGoalId={core.currentRouteGoalId}
+              skillpilotId=""
+              landscapeId={core.selectedLandscapeId}
+              landscapeSubject={currentLandscapeEntry?.meta.subject}
+              currentLandscapeHasMatchedCompositionView={core.currentLandscapeHasMatchedCompositionView}
+              activeFilter={core.activeFilter}
+              onNotify={handleNotify}
+              availableLandscapes={availableLandscapes}
+              rootLandscapeId={setupRootLandscapeId}
+              parentMap={core.parentMapAll}
+            />
+          ) : (
             <ExplorerView
               breadcrumbCrumbs={core.breadcrumbCrumbs}
               neighbors={core.filteredNeighbors}
@@ -961,7 +986,7 @@ const App: React.FC = () => {
               onLogout={handleLogout}
               goalIndexAll={core.goalIndexAll}
             />
-          }
+          )}
         />
         <Route path="/legal" element={<LegalView />} />
         <Route path="/faq" element={<FaqView />} />

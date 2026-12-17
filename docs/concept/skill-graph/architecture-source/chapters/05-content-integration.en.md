@@ -1,6 +1,6 @@
 ## Content Integration: Architectural Framework {#sec:sga-content-integration}
 
-This chapter establishes the binding v1.1 architectural framework (Product Owner decision of **21 September 2026**, GitHub Issue `#50`; PoC details in [Physik-Libre PoC](repo:docs/dev/content-integration-physik-libre-pilot.md), [PoC Operations](repo:docs/dev/content-integration-poc.md), and [Issue #54 Content Packages](repo:docs/dev/content-packages-issue-54.md)).
+This chapter establishes the binding v1.1 architectural framework (GitHub Issue `#50`; PoC details in [Physik-Libre PoC](repo:docs/dev/content-integration-physik-libre-pilot.md), [PoC Operations](repo:docs/dev/content-integration-poc.md), and [Issue #54 Content Packages](repo:docs/dev/content-packages-issue-54.md)).
 
 ### Three-Layer Separation and Personal Selection {#sec:sga-ci-layers}
 

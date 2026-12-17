@@ -893,6 +893,358 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u7/u7-08-projection-matrix.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kleinste Quadrate: Warum x̂ = (2, 1) besser ist als zwei exakt erfüllte Gleichungen!",
+        "path": "/comics/linear-algebra/u8/least-squares",
+        "pdfPath": "/comics/linear-algebra/u8/u8-01-least-squares.de.oer.pdf"
+      },
+      "en": {
+        "title": "Least Squares: Why x̂ = (2, 1) Beats Solving Two Equations Exactly!",
+        "path": "/comics/linear-algebra/u8/least-squares/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-01-least-squares.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ausgleichsgerade b = C + Dt: Zwei Bilder für ein Problem – und warum sich die Fehler zu 0 aufheben!",
+        "path": "/comics/linear-algebra/u8/fit-line",
+        "pdfPath": "/comics/linear-algebra/u8/u8-02-fit-line.de.oer.pdf"
+      },
+      "en": {
+        "title": "Fitting a Line b = C + Dt: Two Pictures of One Problem — and Why the Errors Sum to Zero!",
+        "path": "/comics/linear-algebra/u8/fit-line/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-02-fit-line.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Orthonormale Spalten Q: Wann gilt QᵀQ = I – und wann ist Qᵀ wirklich Q⁻¹?",
+        "path": "/comics/linear-algebra/u8/orthonormal-columns",
+        "pdfPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.de.oer.pdf"
+      },
+      "en": {
+        "title": "Orthonormal Columns Q: When Does QᵀQ = I Hold — and When Is Qᵀ Truly Q⁻¹?",
+        "path": "/comics/linear-algebra/u8/orthonormal-columns/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-03-orthonormal-columns.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Projektion ohne Gleichungslösen: Wie QᵀQ = I die Ebenensuche in einzelne Skalarprodukte zerlegt!",
+        "path": "/comics/linear-algebra/u8/orthonormal-projection",
+        "pdfPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.de.oer.pdf"
+      },
+      "en": {
+        "title": "Projecting Without Solving Equations: How QᵀQ = I Decouples a Plane into Dot Products!",
+        "path": "/comics/linear-algebra/u8/orthonormal-projection/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-04-orthonormal-projection.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gram-Schmidt-Verfahren: Projektionen auf schon fertige Richtungen abziehen – bis zur Orthonormalbasis!",
+        "path": "/comics/linear-algebra/u8/gram-schmidt",
+        "pdfPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Gram–Schmidt Process: Subtract Projections onto Already-Orthogonal Directions!",
+        "path": "/comics/linear-algebra/u8/gram-schmidt/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-05-gram-schmidt.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gram-Schmidt als Matrixprodukt A = Q · R: Warum R ein Dreieck ist und AᵀA überflüssig macht!",
+        "path": "/comics/linear-algebra/u8/qr-factorization",
+        "pdfPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.de.oer.pdf"
+      },
+      "en": {
+        "title": "Gram–Schmidt as A = Q · R: Why R Is Upper Triangular and Skips AᵀA!",
+        "path": "/comics/linear-algebra/u8/qr-factorization/en",
+        "pdfPath": "/comics/linear-algebra/u8/u8-06-qr-factorization.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Drei Regeln legen det A fest: Warum ist det(2A) = 2ⁿ · det A und meist det(A + B) ≠ det A + det B?",
+        "path": "/comics/linear-algebra/u9/properties",
+        "pdfPath": "/comics/linear-algebra/u9/u9-01-properties.de.oer.pdf"
+      },
+      "en": {
+        "title": "Three Rules Define det A: Why Is det(2A) = 2ⁿ · det A and Usually det(A + B) ≠ det A + det B?",
+        "path": "/comics/linear-algebra/u9/properties/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-01-properties.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Determinante per Elimination: Warum lässt Rᵢ − ℓRⱼ den Wert von det A völlig unverändert?",
+        "path": "/comics/linear-algebra/u9/elimination",
+        "pdfPath": "/comics/linear-algebra/u9/u9-02-elimination.de.oer.pdf"
+      },
+      "en": {
+        "title": "Determinants by Elimination: Why Does Rᵢ − ℓRⱼ Leave det A Completely Unchanged?",
+        "path": "/comics/linear-algebra/u9/elimination/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-02-elimination.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Produkt- & Transpositionsregel: Warum gilt det(AB) = (det A)(det B) und det Aᵀ = det A?",
+        "path": "/comics/linear-algebra/u9/product-transpose",
+        "pdfPath": "/comics/linear-algebra/u9/u9-03-product-transpose.de.oer.pdf"
+      },
+      "en": {
+        "title": "Product & Transpose Rules: Why Do det(AB) = (det A)(det B) and det Aᵀ = det A Always Hold?",
+        "path": "/comics/linear-algebra/u9/product-transpose/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-03-product-transpose.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Die Leibniz-Formel: Wie viele Nullen 24 Terme auf 2 schrumpfen – und warum Sarrus ab 4×4 scheitert!",
+        "path": "/comics/linear-algebra/u9/big-formula",
+        "pdfPath": "/comics/linear-algebra/u9/u9-04-big-formula.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Big Formula (Leibniz): How Zeros Shrink 24 Terms to 2 — and Why 3×3 Diagonals Fail at 4×4!",
+        "path": "/comics/linear-algebra/u9/big-formula/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-04-big-formula.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kofaktorentwicklung: Schachbrett-Vorzeichen (−1)ⁱ⁺ʲ, Nullen-Wahl – und warum jede Zeile & Spalte −28 gibt!",
+        "path": "/comics/linear-algebra/u9/cofactors",
+        "pdfPath": "/comics/linear-algebra/u9/u9-05-cofactors.de.oer.pdf"
+      },
+      "en": {
+        "title": "Cofactor Expansion: Checkerboard Sign (−1)ⁱ⁺ʲ, Picking Zeros — and Why Every Row & Column Gives −28!",
+        "path": "/comics/linear-algebra/u9/cofactors/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-05-cofactors.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Inverse aus Kofaktoren A⁻¹ = Cᵀ / det A: Warum MUSS C transponiert werden – und warum stehen außen lauter Nullen?",
+        "path": "/comics/linear-algebra/u9/inverse-formula",
+        "pdfPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.de.oer.pdf"
+      },
+      "en": {
+        "title": "Cofactor Inverse A⁻¹ = Cᵀ / det A: Why MUST We Transpose C — and Why Do Off-Diagonals Vanish?",
+        "path": "/comics/linear-algebra/u9/inverse-formula/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-06-inverse-formula.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Cramersche Regel xⱼ = det Bⱼ / det A: Wie Spaltenersatz eine Unbekannte isoliert – und warum Elimination schneller rechnet!",
+        "path": "/comics/linear-algebra/u9/cramer",
+        "pdfPath": "/comics/linear-algebra/u9/u9-07-cramer.de.oer.pdf"
+      },
+      "en": {
+        "title": "Cramer's Rule xⱼ = det Bⱼ / det A: How Column Replacement Isolates One Unknown — and Why Elimination Wins at Scale!",
+        "path": "/comics/linear-algebra/u9/cramer/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-07-cramer.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fläche & Spatvolumen = |det A|: Warum Scherungen Winkel und Wurzeln komplett überflüssig machen!",
+        "path": "/comics/linear-algebra/u9/volume",
+        "pdfPath": "/comics/linear-algebra/u9/u9-08-volume.de.oer.pdf"
+      },
+      "en": {
+        "title": "Area & Box Volume = |det A|: Why Shearing Makes Angles and Square Roots Unnecessary!",
+        "path": "/comics/linear-algebra/u9/volume/en",
+        "pdfPath": "/comics/linear-algebra/u9/u9-08-volume.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "30cb20ef-76da-5c34-a777-fe936c986660",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Eigenvektoren erkennen: Welche Richtungen bleiben unter A auf ihrer Geraden – ganz ohne Formel?",
+        "path": "/comics/linear-algebra/u10/eigenvectors",
+        "pdfPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.de.oer.pdf"
+      },
+      "en": {
+        "title": "Recognizing Eigenvectors: Which Directions Stay on Their Own Line Under A — Without Any Formula?",
+        "path": "/comics/linear-algebra/u10/eigenvectors/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-01-eigenvectors.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Charakteristische Gleichung det(A − λI) = 0: Warum berechnen wir erst λ und danach x?",
+        "path": "/comics/linear-algebra/u10/characteristic-equation",
+        "pdfPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.de.oer.pdf"
+      },
+      "en": {
+        "title": "Characteristic Equation det(A − λI) = 0: Why Do We Solve for λ First and x Second?",
+        "path": "/comics/linear-algebra/u10/characteristic-equation/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-02-characteristic-equation.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Spur und Determinante: Warum verraten Diagonalsumme und det A Summe und Produkt aller Eigenwerte?",
+        "path": "/comics/linear-algebra/u10/trace-determinant",
+        "pdfPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.de.oer.pdf"
+      },
+      "en": {
+        "title": "Trace and Determinant: Why Do the Diagonal Sum and det A Reveal the Sum and Product of All Eigenvalues?",
+        "path": "/comics/linear-algebra/u10/trace-determinant/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-03-trace-determinant.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Verschiebung A + cI vs. Summe A + B: Wann addieren sich Eigenwerte – und warum meistens nicht?",
+        "path": "/comics/linear-algebra/u10/shift",
+        "pdfPath": "/comics/linear-algebra/u10/u10-04-shift.de.oer.pdf"
+      },
+      "en": {
+        "title": "Shifting A + cI vs. Adding A + B: When Do Eigenvalues Add — and Why Usually Not?",
+        "path": "/comics/linear-algebra/u10/shift/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-04-shift.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Fehlende reelle Eigenvektoren: Drehung ohne reelle Wurzel vs. mehrfaches λ mit zu kleinem Eigenraum!",
+        "path": "/comics/linear-algebra/u10/missing-eigenvectors",
+        "pdfPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.de.oer.pdf"
+      },
+      "en": {
+        "title": "Missing Real Eigenvectors: Rotation With No Real Root vs. Repeated λ With Too Small an Eigenspace!",
+        "path": "/comics/linear-algebra/u10/missing-eigenvectors/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-05-missing-eigenvectors.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Diagonalisierung A = SΛS⁻¹: Warum muss AS = SΛ heißen – und hat das etwas mit A⁻¹ zu tun?",
+        "path": "/comics/linear-algebra/u10/diagonalization",
+        "pdfPath": "/comics/linear-algebra/u10/u10-06-diagonalization.de.oer.pdf"
+      },
+      "en": {
+        "title": "Diagonalization A = SΛS⁻¹: Why Must It Be AS = SΛ — and Does It Depend on A⁻¹?",
+        "path": "/comics/linear-algebra/u10/diagonalization/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-06-diagonalization.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Matrixpotenzen Aᵏ = SΛᵏS⁻¹: Wie heben sich innere Faktoren auf – und wann gilt Aᵏ → 0?",
+        "path": "/comics/linear-algebra/u10/powers",
+        "pdfPath": "/comics/linear-algebra/u10/u10-07-powers.de.oer.pdf"
+      },
+      "en": {
+        "title": "Matrix Powers Aᵏ = SΛᵏS⁻¹: How Inner Factors Cancel — and When Does Aᵏ → 0?",
+        "path": "/comics/linear-algebra/u10/powers/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-07-powers.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Differenzengleichungen uₖ₊₁ = A·uₖ: Wie entkoppeln Eigenvektoren eine Rekursion in reine Potenzen?",
+        "path": "/comics/linear-algebra/u10/difference-equations",
+        "pdfPath": "/comics/linear-algebra/u10/u10-08-difference-equations.de.oer.pdf"
+      },
+      "en": {
+        "title": "Difference Equations uₖ₊₁ = A·uₖ: How Do Eigenvectors Uncouple a Recursion Into Pure Powers?",
+        "path": "/comics/linear-algebra/u10/difference-equations/en",
+        "pdfPath": "/comics/linear-algebra/u10/u10-08-difference-equations.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -1003,6 +1355,48 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u7",
       "en": "/comics/linear-algebra/u7/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "454f042d-d860-5ce6-bce2-c7883585301e",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/linear-algebra/u8",
+      "en": "/comics/linear-algebra/u8/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "d59125b9-4788-55fd-9835-8b60fa0c25e4",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 8,
+    "paths": {
+      "de": "/comics/linear-algebra/u9",
+      "en": "/comics/linear-algebra/u9/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "d344c5d1-365e-5852-84a1-8bab22af31d5",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 8,
+    "paths": {
+      "de": "/comics/linear-algebra/u10",
+      "en": "/comics/linear-algebra/u10/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",

@@ -2,11 +2,11 @@
 
 Every piece of content that belongs to a learning goal, be it an explanation, an example, a task, a memory card, a goal image, or a sentence of the coach, addresses a learner who knows some things and does not yet know others. This chapter defines that knowledge as a projection of the skill graph and states what the graph must provide for it.
 
-**Implementation status:** Deterministic derivation is implemented as a repository tool (`npm --prefix app run knowledge-context`, [knowledgeContext.ts](repo:app/scripts/lib/knowledgeContext.ts)); the figures in @ref{sec:sga-kc-prototype} come from the 13 November 2026 run. Validation gates, generation pipelines, and live coach delivery follow in stages per @ref{sec:sga-kc-order}.
+**Implementation status:** Deterministic derivation is implemented as a repository tool (`npm --prefix app run knowledge-context`, [knowledgeContext.ts](repo:app/scripts/lib/knowledgeContext.ts)); the figures in @ref{sec:sga-kc-prototype} come from one run (as measured in November 2026). Validation gates, generation pipelines, and live coach delivery follow in stages per @ref{sec:sga-kc-order}.
 
 ### The Requirement {#sec:sga-kc-requirement anchors="the-requirement"}
 
-The learner's knowledge context must be respected. The Product Owner requires three things:
+The learner's knowledge context must be respected. Three requirements apply:
 
 - The knowledge context of a learning goal is derived **deterministically from data stored in the graph**. Nobody writes it by hand.
 - It is **compact** enough to accompany every single step.
@@ -41,7 +41,7 @@ For each card, review the question and answer against its understanding goals (`
 
 **Which connection fits?** An action that learners must already be able to perform at the new goal justifies a requirement through `requires`. A pedagogically useful [sequence](repo:docs/concept/skill-graph/learning-unit-progression.md) among siblings can be expressed through `after`. Neither the sequence nor a reminder in an opening expands $W(g)$. In both subjects we can distinguish encountering a method, explaining it and using it independently in a new situation.
 
-The knowledge context supports content development. It derives from `contains`, `requires`, titles and descriptions. A personal recommendation also uses the learner’s record, including goals recognized under R1–R5. The proposal of 19 November would use individually demonstrated goals and the content goals released for planning by the unit versions that own them and have been passed.
+The knowledge context supports content development. It derives from `contains`, `requires`, titles and descriptions. A personal recommendation also uses the learner’s record, including goals recognized under R1–R5. The proposal for expert review would use individually demonstrated goals and the content goals released for planning by the unit versions that own them and have been passed.
 
 ### What the Derivation Shows {#sec:sga-kc-prototype anchors="what-the-derivation-shows"}
 
@@ -91,9 +91,9 @@ The derivation is deterministic. Whether a text stays inside the context is a re
 | Goal images | The image prompt carries the context; today it carries only the title and description of the goal. The image review records faithfulness. |
 | Memory cards | Each card’s understanding goals and their knowledge contexts bound its question and answer. |
 | Practice tasks and exams | The context of the assessment goal bounds the task, solution and rubric. |
-| Learning units | The knowledge context bounds the tools a task may use. The applicable R1–R5 separately determine recognition of own goals. The proposal of 19 November would additionally review the overall judgement about the unit and its planning releases. |
+| Learning units | The knowledge context bounds the tools a task may use. R1–R5 of the contract in force separately determine recognition of own goals. The proposal for expert review would additionally review the overall judgement about the unit and its planning releases. |
 | Learning-goal book | The context of the goal bounds its page. |
-| Coach | The core context describes the intended subject prerequisites. Personal recommendations use individual evidence including valid recognition under R1–R5. Separate planning release through passed unit versions belongs to the proposal of 19 November. |
+| Coach | The core context describes the intended subject prerequisites. Personal recommendations use individual evidence including valid recognition under R1–R5. Separate planning release through passed unit versions belongs to the proposal for expert review. |
 {cols="30%,70%"}
 
 When discussing a specific learning goal, the coach also needs its place in the personal view. In Hesse the active goal “Analyse horizontal projectile motion” belongs under “Two motions at once” in E.1 “Motion and its description” in the introductory phase of Physics. The backend derives the visible placement and direct subject prerequisites from stored state. It needs no conversation transcript for this. A prerequisite may have individual evidence. If that evidence is missing, what the learner already understands is still an open question. If a prerequisite has been waived in the current section, the coach names the section and the documented reason. The work may no longer be needed, or a passed assessment may cover it.
@@ -103,7 +103,7 @@ On entering a selected unit, the coach can pick up its opening question. When th
 ### Order of Introduction {#sec:sga-kc-order anchors="order-of-introduction"}
 
 1. **Derive.** A deterministic repository tool and a report per subject. No gate changes. This step exists.
-2. **Review sufficiency** block by block, starting with one pilot block per subject. The share of goals with findings shows what it costs to make a subject sufficient. In the pilot of 13 November 2026 (derivative entry of Mathematics, kinematics of the introductory phase of Physics) both independent reviewers found the prerequisites insufficient for 20 of 39 goals; the entry chain of calculus secures no algebra of grades 7 to 9 ([pilot record](repo:docs/dev/knowledge-context-sufficiency-pilot-2026-11-13.md)).
+2. **Review sufficiency** block by block, starting with one pilot block per subject. The share of goals with findings shows what it costs to make a subject sufficient. In the pilot (derivative entry of Mathematics, kinematics of the introductory phase of Physics; as measured in November 2026) both independent reviewers found the prerequisites insufficient for 20 of 39 goals; the entry chain of calculus secures no algebra of grades 7 to 9 ([pilot record](repo:docs/dev/knowledge-context-sufficiency-pilot-2026-11-13.md)).
 3. **Check faithfulness** of images, cards, and tasks, together with the design of the learning units of a block.
 4. **Serve the coach** per subject once the subject is sufficient. A context from an insufficient graph would forbid what learners in fact know.
 

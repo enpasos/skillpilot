@@ -188,7 +188,7 @@ try {
   assert.equal(await map.locator(`[data-entry-id="${assessmentId}"] .goal-mark .lucide-clipboard-list`).count(), 1,
     'a passed assessment keeps its task sheet')
   assert.equal(await map.locator('[data-active-goal="true"]').count(), 0)
-  await page.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+  await page.getByTestId('learning-map-up').click()
   await settled(page, data.rootId)
   assert.equal(await map.getByRole('heading', { name: 'Mathematik', exact: true }).count(), 1)
   const rootLocation = map.getByRole('navigation', { name: 'Aktuelle Kartenebene' })

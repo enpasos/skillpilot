@@ -1,0 +1,159 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Count blocks from the two course files that generate the learner views on main."""
+from collections import Counter, defaultdict
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
+import hashlib
+import json
+
+from progress_block_evidence import accepted
+from progress_dashboard import kind_of
+from progress_flow_products import GYM
+
+PREVIEW = "tmp/kanonischer-kern/karte-17-runde2/probe/vorschau.json"
+SUBJECTS = {"M": ("Mathematik", "MATHEMATIK", "mathe"),
+            "P": ("Physik", "PHYSIK", "physik")}
+COURSES = {code: f"scripts/config/canonical-course-{name.lower()}.json"
+           for code, (name, *_) in SUBJECTS.items()}
+TERMS = "5 6 7 8 9 10 E1 E2 Q1 Q2 Q3 frei".split()
+
+
+def provisional(courses):
+    # Read full goal IDs, never the shortened IDs or task candidates in plan.tsv.
+    for subject, (_, _, name) in SUBJECTS.items():
+        seen = {}
+        for profile in ("seki", "gk", "lk"):
+            entries = courses[f"{name}-{profile}"]["bausteine"]
+            if not entries or len(entries) != len({b["id"] for b in entries}):
+                raise ValueError("Leere oder mehrdeutige Kurskarte.")
+            for b in entries:
+                row = dict(id=b["id"], title=b["name"], term=b["zeit"], question=b["frage"],
+                           goalIds=[g["id"] for g in b["ziele"]])
+                if seen.setdefault(row["id"], row) != row:
+                    raise ValueError("Kurskarten widersprechen sich.")
+        for row in seen.values():
+            yield subject, row
+
+
+def published(sha, objects):
+    # Until both PRs have landed, keep the six-course preview as a single scope.
+    sources = {key: objects.read(f"{sha}:{path}") for key, path in COURSES.items()}
+    if None in sources.values():
+        return None
+    rows = []
+    for key, raw in sources.items():
+        course = json.loads(raw)
+        if (course["schemaVersion"] != 1 or course["subject"] != SUBJECTS[key][0].lower()
+                or not course["blocks"]):
+            raise ValueError(f"Unvollständige oder falsche Kursdatei auf main: {COURSES[key]}")
+        rows.extend((key, block) for block in course["blocks"])
+    return rows
+
+
+def fingerprint(rows):
+    # Changing a title, order or calendar placement does not change the unit of work.
+    ids, goals, parts = set(), set(), []
+    for subject, b in rows:
+        key, targets = b["id"], b["goalIds"]
+        if (not key or key in ids or not b["title"] or b["term"] not in TERMS
+                or not isinstance(targets, list) or not 1 <= len(targets) <= 8
+                or any(not isinstance(g, str) or not g for g in targets)
+                or len(set(targets)) != len(targets) or goals.intersection(targets)):
+            raise ValueError(f"Unklarer Baustein oder doppelte Zuordnung in {key}.")
+        ids.add(key)
+        goals.update(targets)
+        parts.append([subject, key, sorted(targets)])
+    return hashlib.sha256(json.dumps(sorted(parts)).encode()).hexdigest()
+
+
+def measure(rows, files, read, raw, *, published_scope):
+    """Match exact exam coverage. Preparation, partial tasks and card origins never certify a block."""
+    exercises, cards = set(), Counter()
+    for path in files:
+        if path.startswith((f"{GYM}/materials/mathematik/", f"{GYM}/materials/physics/")):
+            exercises.update(e["goalId"] for e in read(path).get("exercises", []))
+        if path.startswith(f"{GYM}/memory-decks/") and path.endswith(".de.json"):
+            for card in read(path).get("cards", []):
+                cards[frozenset(card.get("originGoalIds") or [])] += 1
+    result = []
+    for subject, (label, name, *_) in SUBJECTS.items():
+        exams = defaultdict(list)
+        active = set()
+        for goal in read(f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json")["goals"]:
+            extra = goal.get("extendedData") or {}
+            if extra.get("applicabilityProjection") == "excluded":
+                continue
+            exam = goal.get("examData") or extra.get("examData") or {}
+            covered = exam.get("coveredGoalIds")
+            if covered:
+                exams[frozenset(covered)].append((goal["id"], exam.get("reviewStatus")))
+            elif not exam and not goal.get("contains") and kind_of(goal) == "goal":
+                active.add(goal["id"])
+        subject_rows = [b for kind, b in rows if kind == subject]
+        if published_scope and active - {g for b in subject_rows for g in b["goalIds"]}:
+            raise ValueError(f"Auf main fehlen Fachziele in der Kursdatei für {label}.")
+        for b in subject_rows:
+            goals = frozenset(b["goalIds"])
+            available = goals & active
+            planned = goals - available
+            if published_scope and sorted(planned) != sorted(b.get("plannedGoalIds", [])):
+                raise ValueError(f"Geplante Ziele in {b['id']} widersprechen dem Katalog.")
+            tasks = [] if planned else exams.get(goals, [])
+            partial = not tasks and any(group <= available for group in exams)
+            count = len(exercises & available)
+            origins = sum(n for group, n in cards.items() if not available.isdisjoint(group))
+            state = int(bool(tasks or partial or origins or count))
+            if tasks and origins and count == len(goals):
+                state = 2
+                if published_scope and accepted(label, b, tasks, raw):
+                    state = 3
+            result.append(dict(id=b["id"], subject=subject, term=b["term"], name=b["title"],
+                               question=b["question"], state=state, targets=len(goals), exercises=count,
+                               planned=len(planned), cards=origins, tasks=len(tasks), partial=partial,
+                               released=any(status == "released" for _, status in tasks)))
+    return result
+
+
+def totals(blocks):
+    return [sum(b["state"] == 3 for b in blocks), sum(bool(b["tasks"]) for b in blocks),
+            sum(bool(b["cards"]) for b in blocks), sum(b["exercises"] for b in blocks)]
+
+
+def overview(head, today, previous, preview, git, tree, objects):
+    rows = published(head, objects)
+    draft = rows is None
+    if draft:
+        if not preview.is_file():
+            return None
+        rows = list(provisional(json.loads(preview.read_bytes())))
+    scope = fingerprint(rows)
+    previous = previous or {}
+    reset = previous.get("reset")
+    if previous.get("scope", scope) != scope:
+        reset = today.isoformat()
+
+    def at(sha, blocks, published_scope):
+        files = tree(sha)
+
+        def read(path):
+            return objects.json(files[path])
+
+        return measure(blocks, files, read, lambda path: objects.read(f"{sha}:{path}"),
+                       published_scope=published_scope)
+
+    blocks = at(head, rows, not draft)
+    since = today - timedelta(days=7)
+    cutoff = datetime.combine(since, time(23, 59, 59), ZoneInfo("Europe/Berlin"))
+    base = git("rev-list", "--first-parent", "-1", f"--before={cutoff.isoformat()}", head).decode().strip()
+    delta = None
+    if base and (not reset or date.fromisoformat(reset) <= since):
+        # A published list must also be read from its historical edition. Never
+        # replay today's review against an earlier revision, or cross a recut.
+        old = published(base, objects)
+        then = old if old is not None else rows
+        if fingerprint(then) == scope:
+            delta = [a-b for a, b in zip(totals(blocks), totals(at(base, then, old is not None)))]
+        else:
+            reset = today.isoformat()
+    return dict(blocks=blocks, day=today.isoformat(), provisional=draft, scope=scope,
+                reset=reset, delta=delta, base=base, since=since.isoformat())

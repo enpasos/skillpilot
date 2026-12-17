@@ -1,5 +1,8 @@
 # Lerneinheiten: Motivation am Anfang, Prüfungen am Ende
 
+> [!NOTE]
+> **Früheres Arbeitsdokument.** Es hält fest, wie die Regeln entstanden sind. Das geltende Modell mit Bausteinen, Ordnern und Kurs beschreibt [Vom Lernziel zum Kurs](learning-units.de.md).
+
 **Konzeptentwurf vom 17. November 2026.** Der Product Owner hat die Richtung
 vorgegeben. Der Stand vom 22. November ist unten festgehalten. Der Entwurf ergänzt das
 [bestehende Einheitenkonzept](learning-unit-wiring-concept-2026-11-14.md).

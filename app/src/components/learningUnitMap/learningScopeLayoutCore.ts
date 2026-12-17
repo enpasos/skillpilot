@@ -2,9 +2,13 @@ import type { ELK, ElkEdgeSection, ElkNode } from 'elkjs/lib/elk-api'
 import type { LearningMapFixture } from './types'
 import { getLearningScopeRelations } from './scopeRelations'
 import { declaredChildOrderRelations } from '../../utils/unitStudyOrder'
-import { NODE_HEIGHT, NODE_WIDTH, type LayoutDirection, type LayoutPoint,
+import { NODE_HEIGHT, NODE_WIDTH, OVERVIEW_BOX_LIMIT, type LayoutDirection, type LayoutPoint,
   type LayoutPortSide, type LearningLayoutEdge, type LearningLayoutOptions,
   type LearningScopeLayout } from './layoutTypes'
+import { singleColumnLayout } from './singleColumnLayout'
+
+/** Up to this many columns stay readable side by side on a laptop; a longer board continues in further rows. */
+const MAX_COLUMNS_PER_ROW = 6
 
 type EdgeDefinition = Omit<LearningLayoutEdge, 'points'>
 
@@ -93,6 +97,7 @@ export async function computeLearningScopeLayout(
     if (backward) return { id, source: target, target: source, sourceHandle: `out:${id}`, targetHandle: `in:${id}`, reversed: true }
     return { id, source, target, sourceHandle: `out:${id}`, targetHandle: `in:${id}` }
   })
+  if (options.singleColumn) return singleColumnLayout(scope.children ?? ids, edges, nodeWidth, nodeHeight)
   // A declared order outranks goal demand when cycle breaking must reverse an edge.
   const declared = new Set(relations.filter(relation => relation.unitOrder === 'declared')
     .map(({ source, target }) => `sibling:${source}->${target}`))
@@ -140,6 +145,11 @@ export async function computeLearningScopeLayout(
     const last = Math.max(...layers.values())
     for (const id of terminalAssessments) layers.set(id, last)
   }
+  // A long chain continues in a second row instead of shrinking until nobody can read it. A board with
+  // many boxes is explored by moving over it; rows would not bring it onto one screen.
+  const columns = Math.max(0, ...(layers ?? layersBehindPredecessors(ids, edges))?.values() ?? []) + 1
+  const wrappable = direction === 'RIGHT' && columns > MAX_COLUMNS_PER_ROW && ids.length <= OVERVIEW_BOX_LIMIT
+  const wrapped = wrappable && options.wrap !== false
   const sourceSide: LayoutPortSide = direction === 'RIGHT' ? 'EAST' : 'SOUTH'
   const targetSide: LayoutPortSide = direction === 'RIGHT' ? 'WEST' : 'NORTH'
   const portSides = new Map<string, LayoutPortSide>()
@@ -167,6 +177,8 @@ export async function computeLearningScopeLayout(
       'elk.separateConnectedComponents': scope.orientationGoalId || scope.declaredChildOrder ? 'false' : 'true',
       ...(scope.declaredChildOrder && { 'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
         'elk.layered.crossingMinimization.forceNodeModelOrder': 'true' }),
+      ...(wrapped && { 'elk.aspectRatio': '2.4', 'elk.layered.wrapping.strategy': 'MULTI_EDGE',
+        'elk.layered.wrapping.cutting.strategy': 'MSD', 'elk.layered.wrapping.additionalEdgeSpacing': '14' }),
       ...(layers && { 'elk.partitioning.activate': 'true' }),
     },
     children: ids.map(id => ({
@@ -206,6 +218,6 @@ export async function computeLearningScopeLayout(
   return {
     positions, ports,
     edges: edges.map(edge => ({ ...edge, points: sectionPoints(routes.get(edge.id)?.sections ?? []) })),
-    width: result.width ?? 0, height: result.height ?? 0,
+    width: result.width ?? 0, height: result.height ?? 0, ...(wrappable && { wrappable: true as const }),
   }
 }

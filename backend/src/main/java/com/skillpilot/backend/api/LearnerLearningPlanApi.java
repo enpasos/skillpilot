@@ -261,7 +261,14 @@ public final class LearnerLearningPlanApi {
             UnifiedLearnerStateResponse state) {
     }
 
-    /** Portable signed payload; ownership and database identity are intentionally absent. */
-    public record PortablePlan(String landscapeId, String planLabel, List<Block> blocks) {
+    /** Only the signed backup carries the selections from before the national course changed. */
+    public record EarlierSelection(List<String> focusIds, List<String> goalIds) { }
+
+    /** Omit an absent history so older signed payloads still serialize byte for byte. */
+    public record PortablePlan(String landscapeId, String planLabel, List<Block> blocks,
+            @JsonInclude(JsonInclude.Include.NON_NULL) List<EarlierSelection> nationalCourseHistory) {
+        public PortablePlan(String landscapeId, String planLabel, List<Block> blocks) {
+            this(landscapeId, planLabel, blocks, null);
+        }
     }
 }

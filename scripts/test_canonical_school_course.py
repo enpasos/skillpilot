@@ -4,7 +4,7 @@
 import unittest
 from copy import deepcopy
 
-from canonical_school_course import CATALOG, UPPER, Course, course, ordered, project, read
+from canonical_school_course import CATALOG, LOWER, UPPER, Course, course, ordered, project, read
 
 SUBJECTS = ('mathematik', 'physik')
 
@@ -70,17 +70,25 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
         def terms(view):
             rows = {}
             for step, path in leaves(view['rootNodes'][0]):
-                if step.get('acquisitionPlacement'):
-                    term = path[2].rsplit('-', 1)[-1].upper()
-                    rows[step['goalId']] = UPPER.index('frei' if term == 'EXTENSIONS' else term)
+                if len(path) < 3:  # Course opening outside the timetable.
+                    continue
+                term = path[2].rsplit('-', 1)[-1].upper().removeprefix('J')
+                rows[step['goalId']] = (LOWER + UPPER).index('frei' if term == 'EXTENSIONS' else term)
             return rows
 
+        # A regular maths goal may appear only as preparation in physics.
+        # Compare both placements, including mixed profiles and the common lower stage.
         maths, physics = map(views, SUBJECTS)
-        for a in ('GK', 'LK'):
-            first = terms(maths['SekII', a])
-            for b in ('GK', 'LK'):
-                use = terms(physics['SekII', b])
-                self.assertFalse({g for g in first.keys() & use.keys() if first[g] > use[g]}, (a, b))
+        for (stage, a), math_view in maths.items():
+            first = terms(math_view)
+            for (other_stage, b), physics_view in physics.items():
+                if stage != other_stage:
+                    continue
+                with self.subTest(stage=stage, maths=a, physics=b):
+                    use = terms(physics_view)
+                    shared = first.keys() & use.keys()
+                    self.assertTrue(shared)
+                    self.assertFalse({g for g in shared if first[g] > use[g]})
 
     def test_invalid_assignments(self):
         for subject in SUBJECTS:

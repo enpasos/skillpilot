@@ -865,7 +865,7 @@ public class LearnerLearningPlanService {
         long expectedRevision = requireExpectedRevision(request.expectedRevision());
         learners.acquireLearningPlanMutationLock(learnerId);
         var plan = requireCurrentPlan(learnerId, planId, expectedRevision);
-        var blocks = new ArrayList<>(readStoredBlocks(plan));
+        var blocks = new ArrayList<>(readOriginalBlocks(plan));
         var matches = blocks.stream().filter(item -> blockId.equals(item.id())).toList();
         if (matches.size() > 1) throw conflict("Stored block ID is ambiguous");
         if (matches.isEmpty() || !"learning".equals(matches.getFirst().kind()) || matches.getFirst().unitAssignment() == null) {
@@ -1765,6 +1765,10 @@ public class LearnerLearningPlanService {
         plan.setCurriculumId(prepared.scope().curriculumId());
         plan.setScopeFingerprint(prepared.fingerprint());
         plan.setPlanLabel(prepared.planLabel());
+        if (NationalPlanHistory.tracks(plan.getLandscapeId())) {
+            var previous = prepared.existing().map(learners::readPortableLearningPlanBlocks).orElse(List.of());
+            NationalPlanHistory.update(plan, previous, prepared.blocks(), learners, objectMapper);
+        }
         plan.setBlocksJson(writeBlocks(prepared.blocks()));
         plan.setCapturedAt(prepared.scope().capturedAt());
         try {
@@ -3189,17 +3193,19 @@ public class LearnerLearningPlanService {
      * document itself stays as it was captured.
      */
     private List<LearnerLearningPlanApi.Block> readStoredBlocks(LearnerLearningPlan plan) {
-        List<LearnerLearningPlanApi.Block> stored;
+        return List.copyOf(withCurrentSectionFoci(plan.getLearner(), plan.getLandscapeId(), readOriginalBlocks(plan)));
+    }
+
+    private List<LearnerLearningPlanApi.Block> readOriginalBlocks(LearnerLearningPlan plan) {
         try {
             List<LearnerLearningPlanApi.Block> blocks = objectMapper.readValue(
                     plan.getBlocksJson(),
                     BLOCK_LIST_TYPE);
             if (blocks == null) return List.of();
-            stored = List.copyOf(blocks);
+            return List.copyOf(blocks);
         } catch (JsonProcessingException | NullPointerException exception) {
             throw conflict("Stored learning-plan blocks are invalid");
         }
-        return List.copyOf(withCurrentSectionFoci(plan.getLearner(), plan.getLandscapeId(), stored));
     }
 
     private List<LearnerLearningPlanApi.Block> withCurrentSectionFoci(Learner learner, String landscapeId,

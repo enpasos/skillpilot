@@ -22,7 +22,7 @@ In MCP-fähigen Hosts wie OpenAI ChatGPT liefert `render_skillpilot_goal_visuali
 
 Prompts, Kandidatenerzeugung und QA-Ledger liegen unter `curricula/DE/Gymnasium/visualizations/` (`prompt.de.md`, `image-reconstruction-prompt.de.md`, Ausspielung per `npm run deploy:assets` als 16:9-PNG um `1600x900`, geprüft auf `360px` Mobil- und `680px` Desktopbreite, kalibriert am Pilotziel `502ecaa7-cca6-5c51-a1cc-da09a7b2382c`).
 
-Gemäß verbindlicher **Product-Owner-Entscheidung vom 13. September 2026** gilt:
+Verbindlich gilt:
 
 - **Standard `KEEP`:** Gute bestehende Mathematik- und Physikbilder bleiben unabhängig vom ursprünglichen Generator erhalten; es erfolgt keine rückwirkende Konvertierung zur Provider-Vereinheitlichung.
 - **Provider-Priorität bei Neu- oder Korrekturbildern:** Bevorzugt wird **ChatGPT/Codex-Bildgenerierung** in der freundlichen, abstrakten, klaren, comicartigen Raster-Bildsprache von SkillPilot, sofern Fachrichtigkeit und Darstellung passen. **Nano Banana Pro** (`gemini-3-pro-image`) ist ohne vorherigen Fehlversuch als reguläre Alternative zulässig, wenn es die fachliche Darstellung besser trifft.

@@ -225,6 +225,10 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         // de-he-sekii-gk and de-he-sekii-lk, the E-phase sections AO touches.
         learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
         configureSubjectTestCurriculum(duration, stage, course, "DE-HE", MATH);
+        var capturedBlock = mapper.treeToValue(capture.required("block"),
+                com.skillpilot.backend.api.LearnerLearningPlanApi.Block.class);
+        boolean checkNotation = "SekII".equals(stage) && "LK".equals(course) && "learner/he-upper-0-e-1".equals(section);
+        var ordinary = checkNotation ? freshLearningPlanSelection(section, capturedBlock) : List.<String>of();
         var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91", ARCHIVED_Q43_EXAM);
         // The course rule of tasks (Product Owner, 5 December 2026): the Grundkurs does not offer the Q4 tasks 1969d4dc,
         // 4c319dfd, 7337049a, 99b3435a, b9a501c4, e45a39e5 and f77b9b40 (each directly requires a goal of the
@@ -259,6 +263,11 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         expected.removeAll(moved.getKey());
         expected.addAll(moved.getValue());
         expected.removeAll(leftOut);
+        if (checkNotation) {
+            assertThat(ordinary).containsExactlyInAnyOrderElementsOf(expected);
+            assertThat(learners.getPlanningScope(learnerId, MATH).scopeAtomicGoalIds())
+                    .contains("9278bc5e-a77f-5f72-8636-0d0d3e3d32ae");
+        }
         assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
         String target = capture.required("target").asText();
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
@@ -362,7 +371,11 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             case "he-upper-0-e-1" -> {
                 in.add(vertex);
                 // Only the LK learner selection of the full E.1 now includes simplifying fractional expressions.
-                if (upperLk && learner) in.add("c420e0be-1e74-4050-834c-d8da7f41095a");
+                if (upperLk && learner) {
+                    in.add("c420e0be-1e74-4050-834c-d8da7f41095a");
+                    // The older E.1 selection alone held the general notation preparation here.
+                    out.add("9278bc5e-a77f-5f72-8636-0d0d3e3d32ae");
+                }
             }
             case "he-upper-0-e-1-special-points" -> in.add(vertex);
             case "he-upper-0-e-4" -> {

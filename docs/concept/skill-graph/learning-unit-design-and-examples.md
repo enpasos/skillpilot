@@ -1,4 +1,4 @@
-# Learning-Unit Design Criteria and Examples
+# Designing Building Blocks: Criteria and Examples
 
 > Generated artifact. Do not edit manually.
 >
@@ -8,17 +8,17 @@
 
 **Language / Sprache:** **English (EN)** · [Deutsch (DE)](learning-unit-design-and-examples.de.md) | **PDF:** [English PDF](skillpilot-skill-graph-architecture.en.pdf) · [Deutsches PDF](skillpilot-skill-graph-architecture.de.pdf)
 
-**Compendium:** [§1 General Goal System](general-goal-system-and-migration.md) · [§2 Node Types](node-types.md) · [§3 View Projection](view-projection-and-goal-placement.md) · [§4 Source & Resource Links](source-and-resource-links.md) · [§5 Content Integration](content-integration.en.md) · [§6 Source Rationales](human-readable-source-rationales.md) · [§7 Goal Visualizations](atomic-goal-visualizations.md) · [§8 Learning-Goal Book](learning-goal-book-and-evidence-review-pipeline.md) · [§9 Gymnasium Rollout](canonical-gymnasium-rollout.md) · [§10 MEM/FWU Plan](mem-fwu-roundtrip-plan.md) · [§11 Dual Package Releases](dual-curriculum-package-releases.en.md) · **§12 Unit Design & Examples** · [§13 Knowledge Context](knowledge-context.md)
+**Compendium:** [§1 General Goal System](general-goal-system-and-migration.md) · [§2 Node Types](node-types.md) · [§3 View Projection](view-projection-and-goal-placement.md) · [§4 Source & Resource Links](source-and-resource-links.md) · [§5 Content Integration](content-integration.en.md) · [§6 Source Rationales](human-readable-source-rationales.md) · [§7 Goal Visualizations](atomic-goal-visualizations.md) · [§8 Learning-Goal Book](learning-goal-book-and-evidence-review-pipeline.md) · [§9 Gymnasium Rollout](canonical-gymnasium-rollout.md) · [§10 MEM/FWU Plan](mem-fwu-roundtrip-plan.md) · [§11 Dual Package Releases](dual-curriculum-package-releases.en.md) · **§12 Designing Building Blocks** · [§13 Knowledge Context](knowledge-context.md)
 
 ---
 <a id="sec-sga-unit-design"></a>
-## 12. Learning-Unit Design Criteria and Examples
+## 12. Designing Building Blocks: Criteria and Examples
 
 A ball is thrown straight up and returns to its starting height after four seconds. Its average vertical velocity was zero. How can that be when it travelled so far? And at what instant was its velocity actually zero?
 
-Questions like these give the **canonical learning flow** its direction. Learners encounter an idea, understand what it explains and later use it independently in a new situation. To design a [learning unit](learning-units.md), we first ask what question opens it, which idea helps answer it and how to recognise the new ability. We then match existing goals and tasks to that purpose.
+Questions like these give the **canonical learning flow** its direction. Learners encounter an idea, understand what it explains and later use it independently in a new situation. To design a [building block](learning-units.md#sec-building-blocks), we first ask which question it answers, which idea it teaches and how to recognise the new ability. We then match existing goals and tasks to that purpose.
 
-The examples illustrate the design. The contracts of each unit govern completion and recognition. The [proposal of 19 November 2026](unit-assessment-discussion-2026-11-19.de.md) on representative unit assessments remains a separate, open question.
+This chapter shows the approach through examples. The chapter [From Goal to Course](learning-units.md) explains what a building block, a folder and a course are. Where this chapter speaks of a unit, the statement holds for each of them.
 
 <a id="1-establish-a-secure-foundation"></a>
 <a id="sec-sga-ud-foundation"></a>
@@ -43,7 +43,7 @@ These steps can span several school years. When an idea returns, the opening sho
 
 <a id="2-recognising-a-meaningful-boundary"></a>
 <a id="sec-sga-ud-boundary"></a>
-### 12.2. Recognising a Meaningful Boundary
+### 12.2. Drawing a Sensible Boundary for a Block
 
 The learning promise determines what belongs together. For a graphical introduction to the derivative it might read “Given an unfamiliar graph, I can explain how average rates of change lead to the slope at a point.” A task that requires a symbolic limit calculation asks for more. Either the promise explicitly includes the calculation or the common core needs a task that can be solved graphically.
 
@@ -51,9 +51,11 @@ The learning promise determines what belongs together. For a graphical introduct
 
 **From subject to course.** The same skill keeps its goal identity across subjects. The second derivative test for extrema can be a regular target with its own assessment in one course and serve only as preparation for choosing a method in another. Preparation does not automatically bring its assessment into scope. We therefore also check the learning path in a course where the goal has a different role (Section [3.3](view-projection-and-goal-placement.md#sec-sga-vp-units)). In conversation it helps to name the immediate use. “The slope will tell you how fast the ball is moving at that instant.”
 
-**From topic to module.** A strand such as mechanics can recur at several points in a course. Comparing a mass on a spring with an electrical oscillator requires both models. Whether explaining the circuit itself requires the mechanical oscillator depends on the specific reasoning involved. A module groups only units that can be studied in one continuous block in the intended sequence. The size and number of modules follow from each subject’s needs. A final synthesis can stand on its own.
+**From block to block.** Comparing a mass on a spring with an electrical oscillator requires both models. Does explaining the circuit itself already require the mechanical oscillator? A test decides: we solve the closing task on the circuit and leave out everything that only the block on the mechanical oscillator teaches. If the solution succeeds, there is no arrow. That both tasks call for reasoning or a diagram does not count. Such general abilities grow in every block.
 
-How can we test the boundary? We solve a task from the first unit using only the knowledge available at that point. If it calls for a later unit, we review the structure and prerequisites against the learning promise. Each prerequisite change needs its own subject-matter justification.
+**From topic to folder.** A topic such as mechanics recurs at several points in a course. It is an attribute of the blocks and not yet a folder. Blocks form a folder when they answer a larger question together and end with a connecting block. If a group shares only a keyword, its blocks stand directly one level higher.
+
+How can we test the boundary? We solve the closing task of the first unit using only the knowledge available at that point. If it calls for a later unit, we review the structure and prerequisites against the learning promise. Each prerequisite change needs its own subject-matter justification.
 
 <a id="the-knowledge-context-of-a-unit"></a>
 <a id="sec-sga-ud-frame"></a>
@@ -157,7 +159,7 @@ Of the twelve content goals in the E.1 contract, only accelerated motion is elig
 <a id="sec-sga-ud-phys-textbooks"></a>
 #### 12.4. What Textbook Structures Show
 
-Textbooks are examined for how they justify coherence, prior knowledge, inner order, and conclusions. Our own drafts arise from this; tasks, texts, or chapter structures are not adopted as templates. The following first observations were recorded on 6 November 2026 and have not been re-checked for this page:
+Textbooks are examined for how they justify coherence, prior knowledge, inner order, and conclusions. Our own drafts arise from this; tasks, texts, or chapter structures are not adopted as templates. The following first observations date from November 2026:
 
 - The published assignment of **Impulse Physik Oberstufe** to Hessen (Klett, 2022, PDF pages 2–3) leads, within the first book chapter, from linear motion through free fall and two-dimensional motion to projectiles and circular motion. Forces follow in the second chapter. This shows a larger thematic bracket with inner learning steps. [Publisher document](https://asset.klett.de/assets/1fe831bc/Stoffverteilungsplan_Impulse_Physik_Oberstufe_HE.pdf)
 - **OpenStax Physics**, chapter 5, explains its order explicitly: vector operations prepare several two-dimensional applications. The coherence is therefore a shared method. The chapter also includes other applications; its boundary is not simply our proposed kinematics boundary. [Chapter introduction](https://openstax.org/books/physics/pages/5-introduction)
@@ -191,7 +193,7 @@ For comparison with the graph, the stable IDs in this order are `624764d6-becd-5
 
 The learning promise reads: "I understand the structure of the natural numbers, can switch between representations, and estimate orders of magnitude with justification." The five goals are thus connected by one theme. The existing subject-matter paths are sparse, however: representation leads to ordering; place value leads to rounding and to unboundedness. Representation and place value additionally require the existing shared orientation entry, which is not subject-matter evidence. The five goals acquire no additional inherited subject prerequisites through this.
 
-Under compatibility contract 1.2, these five goals together with two associated assessments already form an initial leaf unit. During the canonical subject-unit rollout (decision of 13 December 2026), subject review still examines whether separating "number sense" and natural-number arithmetic as child units beneath a shared parent unit holds up didactically and projects cleanly onto the timeline of all 16 Bundesländer through core and optional extensions. Independent applications, actual downstream demand, and boundary justifiability must be weighed against each other; the count of five decides this question as little as the existence of two branches does.
+Under compatibility contract 1.2, these five goals together with two associated assessments already form an initial leaf unit. When the subject is cut into building blocks, subject review still examines whether the five goals carry one idea or two, whether "number sense" and natural-number arithmetic form a shared folder with a question of its own, and whether each block fits into the timeline of all 16 Bundesländer in one piece. Independent applications, actual downstream demand, and boundary justifiability must be weighed against each other; the count of five decides this question as little as the existence of two branches does.
 
 A shopping problem calls for estimating quantities. A child can succeed without being able to justify the unboundedness of natural numbers using the successor principle. If a new qualifying version is meant to support that claim, it needs a suitable task and an effective passing criterion. If the justification is dispensable to a narrower overall judgment, the goal remains open for later planning. The two existing assessments retain their agreed scope.
 
@@ -201,7 +203,7 @@ The existing edge from the goal "Use multiplication and integer division as inve
 <a id="sec-sga-ud-validity"></a>
 ### 12.6. How unit order, evidence and recommendations fit together
 
-In the target model the [ordering rules E1–E4](learning-unit-progression.md) apply separately to the subject structure and to each Land plan. A section without an assessment organises the learning path. The task, scoring and reviewed coverage determine what a pass demonstrates. Under the decision of 13 December 2026, projection review checks whether each canonical unit yields a complete, chronologically admissible course embedding in each Land through its core, optional extensions, and unexamined preparations.
+In the target model the [ordering rules E1–E4](learning-unit-progression.md) apply separately to the subject structure and to each Land plan. The task, scoring and reviewed coverage determine what a pass demonstrates. For each Land, review checks whether its selection of blocks is complete and its order works out. Preparations without an assessment of their own count as well.
 
 - **E1.** Units are nested or disjoint. Each goal has exactly one learning placement in the full plan.
 - **E2.** The actual prerequisites of all goals, including assessments, must fit the intended sequence. If the first unit’s assessment requires a goal in the second and the second follows the first, the first cannot be studied as a block. A synthesis across subjects may need a later placement.
@@ -214,15 +216,15 @@ A feasible sequence leaves learners free to choose among reachable goals. `after
 
 **What prior work demonstrates.** Interpreting the initial value and growth factor of an exponential function leaves the ability to calculate doubling time untested. Before merging similarly named goals, compare the performances required and the scoring rules that applied at the time. Earlier results retain their original meaning. Additional requirements still need evidence.
 
-**What remains open.** The [proposal of 19 November](assessment-gated-completion.md#sec-proposal-planning-release) would distinguish a judgement about the whole unit from the release of individual goals for later planning. Alongside individual evidence, only reviewed releases of a unit’s own content goals from a fully passed unit version would count. A child unit could release its goals while the parent route was still open.
+**What remains open.** A [proposal for expert review](assessment-gated-completion.md#sec-proposal-planning-release) would distinguish a judgement about the whole unit from the release of individual goals for later planning. Alongside individual evidence, only reviewed releases of a unit’s own content goals from a fully passed unit version would count. A child unit could release its goals while the parent route was still open.
 
 <a id="7-short-design-sheet"></a>
 <a id="sec-sga-ud-sheet"></a>
 ### 12.7. Short Design Sheet
 
-1. **Learning promise.** Which question arouses curiosity? Which idea helps answer it? What can learners then do on their own?
+1. **Learning promise.** Which one idea does the building block teach, and which question arouses curiosity? What can learners then do on their own?
 2. **Prior knowledge.** Which action needs which prerequisite? What is first taught here? Is the [order](learning-unit-progression.md#sec-declared-unit-order) justified, with any purely pedagogical `after` explained in the quality card?
 3. **Course.** Can learners complete the core and its assessment without the extension? If a goal serves only as preparation, which next step needs it?
 4. **Learning path.** How does the coach build on familiar ideas? Where does support fade? What can learners see about requirements and prior achievements before a direct attempt?
-5. **Evidence.** Which answer should pass? Which central misconception must surface even when the arithmetic is correct? Which goals do the task and scoring actually cover?
+5. **Evidence.** Which part of the closing task reverses the question, and in which do learners interpret a finished approach? Which answer should pass? Which central misconception must surface even when the arithmetic is correct? Which goals do the task and scoring actually cover?
 6. **Continuing.** How can learners resume after a mistake or a pause? What new situation can we use with learners to test whether they can transfer the idea?

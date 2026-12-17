@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 050-add-learning-plan-national-history
+      author: skillpilot
+      changes:
+        - addColumn:
+            tableName: learner_learning_plan
+            columns:
+              - column:
+                  name: national_course_history
+                  # Unbounded on PostgreSQL and H2. Liquibase turns TEXT into a JDBC CLOB on H2.
+                  type: VARCHAR
+      rollback:
+        - dropColumn:
+            tableName: learner_learning_plan
+            columnName: national_course_history

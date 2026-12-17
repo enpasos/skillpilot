@@ -18,7 +18,7 @@ Wie genau unser Stoff Satz für Satz mit einem Lehrplan übereinstimmt, ist kein
 
 ## 2. Das Gesamtbild
 
-Die Zuordnung aus Fassung 2 umfasste 1.220 Lernziele. Hier geht es um die Frage, wie daraus ein Zusammenhang entsteht. Der Vorschlag ordnet alle 174 Einheiten [je einem Bogen zu](#zuordnung). Ein **Bogen** verbindet mehrere Ideen zu einer größeren Fähigkeit. Ein **Weg** folgt einer Frage durch die dafür nötigen Bausteine und kann mehrere Bögen und beide Fächer verbinden.
+Die Zuordnung aus Fassung 2 umfasste 1.220 Lernziele. Hier geht es um die Frage, wie daraus ein Zusammenhang entsteht. Der Vorschlag ordnet die 174 Einheiten des Dossiers [je einem Bogen zu](#zuordnung). Geplant und gezählt wird in Bausteinen. Ein **Bogen** verbindet mehrere Ideen zu einer größeren Fähigkeit. Ein **Weg** folgt einer Frage durch die dafür nötigen Bausteine und kann mehrere Bögen und beide Fächer verbinden.
 
 ### Mathematik · Zusammenhänge so genau fassen, dass man mit ihnen rechnen und sie begründen kann
 
@@ -167,7 +167,7 @@ Für alle drei gelten dieselben Fragen.
 
 **Die Reihenfolge ist entschieden.** Weg A beginnt bei `S1.06`. Die acht Bögen je Fach bleiben ein Vorschlag. Vor der ersten Umstellung klären und prüfen wir, wie bestehende Pläne weiterlaufen, wenn ein Ziel die Pflicht verlässt. IDs, Pläne, Lernstände, Kartenstände und Belege bleiben auch bei Kurswechsel erhalten. Die Laufzeit wird nur additiv erweitert. Löschungen brauchen die Freigabe einer konkreten Liste.
 
-**Projektabschluss.** Alle Bögen beider Fächer müssen abgenommen sein. Eine unabhängige Prüfung vergleicht jede zulässige Auswahl der SkillPilot-Abiture mit vollständigen Originalen. E1–E4, G17, Kursfilter, V9, W1, bestehende Prüfungen, Pins und Reifestufen bleiben verbindlich. Beide Fächer müssen [M8](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) erreichen. Zur Lieferung gehören die erfolgreiche PR-CI und ein frischer erfolgreicher Lauf auf dem integrierten Stand von `main`.
+**Projektabschluss.** Alle Bögen beider Fächer müssen abgenommen sein. Eine unabhängige Prüfung vergleicht jede zulässige Auswahl der SkillPilot-Abiture mit vollständigen Originalen. E1–E4, G17, Kursfilter, V9, W1, bestehende Prüfungen, Pins und Reifestufen bleiben verbindlich. Jeder Kurs beider Fächer muss [M8](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) und [M9](../concept/curriculum-quality-and-human-trial.md#sec-qa-learning-quality-m9) erreichen. Zur Lieferung gehören die erfolgreiche PR-CI und ein frischer erfolgreicher Lauf auf dem integrierten Stand von `main`.
 
 <a id="zuordnung"></a>
 

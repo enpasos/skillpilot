@@ -197,6 +197,8 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   const localizedLanguage = language === 'en' ? 'en' : 'de'
   const goal = allGoals.get(goalId)
   const parentGoal = parentGoalId ? allGoals.get(parentGoalId) : undefined
+  // The learner's tree without a learner: the goals only, neither progress nor a focus to set.
+  const browseOnly = audience === 'learner' && readOnly
   const learnerInitialExpandDepth = 5
   const shouldInitiallyExpand =
     audience === 'learner' && structureMode === 'content'
@@ -406,7 +408,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({
           </small>}
         </div>
 
-        {hasChildren && completionProgress && (
+        {hasChildren && completionProgress && !browseOnly && (
           <TreeCompletionProgressBar
             progress={completionProgress}
             title={displayTitle}
@@ -424,7 +426,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({
           </span>
         )}
 
-        {aggregatedPlannedGoals ? (
+        {browseOnly ? null : aggregatedPlannedGoals ? (
           <div className="flex items-center gap-1 text-slate-500">
             {plannedCount > 0 && (
               <>

@@ -263,11 +263,34 @@ const stage = map.unitEntryIds.sek1
 const relations = map.scopeRelations?.[stage] ?? []
 assert(relations.some(relation => relation.unitOrder === 'declared'),
   'the real Sekundarstufe I board exercises declared orders')
-const real = await computeLearningScopeLayout(elk, map, stage, 'RIGHT')
+const real = await computeLearningScopeLayout(elk, map, stage, 'RIGHT', { wrap: false })
 for (const relation of relations) {
   if (relation.unitOrder === 'declared') assert(before(real, 'RIGHT', relation.source, relation.target),
     `${map.entries[relation.source].title} -> ${map.entries[relation.target].title}: a declared order points with the flow`)
   if (relation.backward) assert.equal(real.edges.find(edge => edge.id === `sibling:${relation.source}->${relation.target}`)?.reversed, true)
+}
+
+// The same board is too long for one row: wrapped, it reads row by row, and every box and arrow stays.
+const wrapped = await computeLearningScopeLayout(elk, map, stage, 'RIGHT')
+assert.equal(real.wrappable, true)
+assert.equal(wrapped.wrappable, true)
+assert(wrapped.width < real.width, 'a wrapped board is narrower than one row')
+assert.deepEqual(Object.keys(wrapped.positions).sort(), Object.keys(real.positions).sort())
+assert.deepEqual(wrapped.edges.map(edge => edge.id).sort(), real.edges.map(edge => edge.id).sort())
+for (const relation of relations.filter(({ unitOrder }) => unitOrder === 'declared')) {
+  const from = wrapped.positions[relation.source], to = wrapped.positions[relation.target]
+  assert(from.x < to.x || from.y < to.y, `${map.entries[relation.target].title}: a declared order reads to the right or in a lower row`)
+}
+
+// On a phone every board is one column in learning order, whatever its size.
+for (const scope of [stage, ...map.entries[stage].children!.filter(id => (map.entries[id].children?.length ?? 0) > 1).slice(0, 4)]) {
+  const column = await computeLearningScopeLayout(elk, map, scope, 'DOWN', { singleColumn: true })
+  const boxes = Object.entries(column.positions).sort(([, left], [, right]) => left.y - right.y)
+  assert.equal(new Set(boxes.map(([, { x }]) => x)).size, 1, 'one column')
+  boxes.slice(1).forEach(([, { y }], index) => assert(y > boxes[index][1].y + 60, 'the boxes of the column do not touch'))
+  assert.deepEqual(boxes.map(([id]) => id).sort(), [...map.entries[scope].children!].sort())
+  for (const relation of (map.scopeRelations?.[scope] ?? []).filter(({ unitOrder }) => unitOrder === 'declared'))
+    assert(column.positions[relation.source].y < column.positions[relation.target].y, 'the column keeps the declared order')
 }
 
 console.log(`Learner unit map layout passed: declared order directs, Rückgriffe are drawn back (RIGHT and DOWN), declared order outranks derived demand, `

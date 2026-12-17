@@ -5919,6 +5919,7 @@ public class LearnerService {
         String requestedLandscapeId = landscapeId == null ? "" : landscapeId.trim();
         var ordinary = getGoalProjection(curriculumId, learner.getPersonalCurriculum());
         GoalProjection projection = withStoredPlanSelections(learner, ordinary, null);
+        var submitted = projection == ordinary ? Map.<Set<String>, Set<String>>of() : learningPlanCapturedSelections(blocks);
         for (LearnerLearningPlanApi.Block block : blocks) {
             if (block == null || !(block.isAtomicLearning() || "milestone".equals(block.kind()))) continue;
             if (projection != ordinary && block.isAtomicLearning() && block.atomicGoalIds() != null) {
@@ -5932,11 +5933,17 @@ public class LearnerService {
                     ? block.goalIds() == null ? List.of() : block.goalIds()
                     : block.focusGoalIds();
             if (roots.isEmpty()) continue;
-            if (projection != ordinary && "milestone".equals(block.kind())) {
+            if (projection != ordinary) {
+                // A new focus cannot depend on a former goal that this edit will drop.
+                var key = new HashSet<>(roots);
                 for (String id : roots) {
-                    if (isCountedAtomicGoal(projection.structuralGoals().get(id))
-                            && !ordinary.regularTargetGoalIds().contains(id)
-                            && !captured.containsKey(milestoneSelection(id))) throw invalidLearningPlanFocus(block.id());
+                    if (!resolveProjectedFocusTargetIds(id, ordinary).isEmpty()) continue;
+                    var restored = resolveProjectedFocusTargetIds(id, projection);
+                    if (restored.isEmpty()) continue;
+                    boolean kept = "milestone".equals(block.kind()) ? captured.containsKey(milestoneSelection(id))
+                            : restored.stream().anyMatch(goal -> captured.getOrDefault(key, Set.of()).contains(goal)
+                                    && submitted.getOrDefault(key, Set.of()).contains(goal));
+                    if (!kept) throw invalidLearningPlanFocus(block.id());
                 }
             }
             LinkedHashSet<String> allowedAtoms = new LinkedHashSet<>();
@@ -5990,7 +5997,7 @@ public class LearnerService {
     }
 
     /** A dated topic cannot grant a new learning block permission to keep the same goal, or vice versa. */
-    private static Set<String> milestoneSelection(String id) {
+    static Set<String> milestoneSelection(String id) {
         return Set.of("milestone:" + id);
     }
 
@@ -6041,9 +6048,15 @@ public class LearnerService {
             String skillpilotId, String landscapeId, List<String> roots) {
         Learner learner = getLearner(skillpilotId);
         GoalProjection projection = getGoalProjection(learner);
+        // Fresh selections in a Land follow today's course. A stored exam can still name a lost topic.
+        GoalProjection offered = compositionViewService != null && projection.compositionViewIds().stream()
+                .anyMatch(compositionViewService::hasPreparationHistory)
+                ? getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum()) : projection;
         LinkedHashSet<String> atoms = new LinkedHashSet<>();
         for (String root : roots) {
-            atoms.addAll(validateLearningPlanFocus(root, "selected-scope", landscapeId, projection));
+            var reading = offered == projection || resolveProjectedFocusTargetIds(root, offered).isEmpty()
+                    ? projection : offered;
+            atoms.addAll(validateLearningPlanFocus(root, "selected-scope", landscapeId, reading));
         }
         atoms.removeAll(implicitVoluntaryAssessments(learner, roots, atoms));
         return projection.regularTargetGoalIds().stream().filter(atoms::contains).toList();
@@ -14993,9 +15006,11 @@ public class LearnerService {
     private GoalProjection withStoredPlanSelections(Learner learner, GoalProjection current,
             List<LearnerLearningPlanApi.PortablePlan> imported) {
         if (!CANONICAL_GYMNASIUM_ROOT_ID.equals(learner.getSelectedCurriculum()) || learnerLearningPlanRepository == null
-                || compositionViewService == null || learner.getSkillpilotId() == null
-                || current.compositionViewIds().stream().noneMatch(compositionViewService::hasNationalCourseHistory)
-                || resolveProjectionStateFilterId(learner) != null) return current;
+                || compositionViewService == null || learner.getSkillpilotId() == null) return current;
+        boolean regional = resolveProjectionStateFilterId(learner) != null;
+        if (current.compositionViewIds().stream().noneMatch(regional
+                ? compositionViewService::hasPreparationHistory
+                : compositionViewService::hasNationalCourseHistory)) return current;
         var cache = transactionProjectionCache();
         var key = new PlanProjectionKey(learner.getSkillpilotId(), learner.getPersonalCurriculum(),
                 WITHOUT_COURSE_RULE_OF_TASKS.get());
@@ -15005,7 +15020,8 @@ public class LearnerService {
         Set<String> kept = new LinkedHashSet<>();
         if (imported != null) {
             for (var plan : imported) {
-                if (plan != null) keepFormerTargets(current, plan.landscapeId(), plan.blocks(), kept);
+                if (plan != null) keepFormerTargets(current, plan.landscapeId(), plan.blocks(),
+                        plan.nationalCourseHistory(), kept);
             }
         } else {
             var plans = learnerLearningPlanRepository.findByLearner_SkillpilotIdOrderByLandscapeIdAsc(learner.getSkillpilotId());
@@ -15014,11 +15030,19 @@ public class LearnerService {
                 List<LearnerLearningPlanApi.Block> blocks;
                 try {
                     blocks = readPortableLearningPlanBlocks(plan);
+                    keepFormerTargets(current, plan.getLandscapeId(), blocks, NationalPlanHistory.read(plan, objectMapper), kept);
                 } catch (IllegalStateException unreadable) {
                     continue; // An unreadable plan grants no additional goals.
                 }
-                keepFormerTargets(current, plan.getLandscapeId(), blocks, kept);
             }
+        }
+        // A Land keeps only preparations its view still names. Course exclusions remain in force.
+        if (regional && !kept.isEmpty()) {
+            kept.retainAll(current.prerequisiteOnlyGoalIds());
+            kept.removeAll(current.courseExcludedGoalIds());
+            kept.removeAll(current.extensionPreparations());
+        } else if (!kept.isEmpty()) {
+            kept.removeIf(id -> !NationalPlanHistory.formerlyPlannable(current.compositionViewIds(), id));
         }
         var result = kept.isEmpty() ? current
                 : projectGoals(learner.getSelectedCurriculum(), learner.getPersonalCurriculum(), false, true, kept);
@@ -15026,20 +15050,53 @@ public class LearnerService {
         return result;
     }
 
+    private Set<String> formerCourseTargets(GoalProjection current, String landscapeId) {
+        var roots = compositionViewService.formerCourseGoals(current.compositionViewIds(), landscapeId);
+        return computeScope(roots, current.structuralGoals(), Map.of());
+    }
+
     private void keepFormerTargets(GoalProjection current, String landscapeId,
-            List<LearnerLearningPlanApi.Block> blocks, Set<String> kept) {
-        if (landscapeId == null || blocks == null) return;
+            List<LearnerLearningPlanApi.Block> blocks, List<LearnerLearningPlanApi.EarlierSelection> history,
+            Set<String> kept) {
+        if (landscapeId == null || blocks == null || (history != null && history.isEmpty())) return;
+        var earlier = NationalPlanHistory.earlierBlocks(blocks, history);
+        var mapped = LearnerLearningPlanService.withUnitFoci(earlier,
+                id -> currentSectionFocusId(id, landscapeId, current));
         var regular = current.regularTargetGoalIds();
         Set<String> formerCourse = null;
-        for (var block : blocks) {
+        for (var block : mapped) {
             if (block == null) continue;
             boolean milestone = "milestone".equals(block.kind());
             if (!milestone && !block.isAtomicLearning()) continue;
-            // A date holds only its explicit topic IDs. A topic that names a cluster captures no individual atoms.
-            var held = milestone ? block.goalIds() : block.atomicGoalIds();
-            if (held == null || held.stream().noneMatch(id -> id != null && !regular.contains(id)
-                    && isCountedAtomicGoal(current.structuralGoals().get(id)))) continue;
             var foci = block.focusGoalIds();
+            var held = milestone ? block.goalIds() : block.atomicGoalIds();
+            if (held == null || held.isEmpty()) continue;
+            // A date can name a whole section or catalog cluster without listing atoms. Only a
+            // topic lost in its entirety needs its former members in this profile.
+            if (milestone) {
+                for (String id : held) {
+                    if (isCountedAtomicGoal(current.structuralGoals().get(id))
+                            || !resolveProjectedFocusTargetIds(id, current).isEmpty()) continue;
+                    String view = compositionViewService.structureReferenceViewId(id);
+                    List<String> former;
+                    if (view == null) {
+                        if (!landscapeId.equals(landscapeService.getLandscapeIdForGoal(id))) continue;
+                        if (formerCourse == null) formerCourse = formerCourseTargets(current, landscapeId);
+                        former = List.of(id);
+                    } else {
+                        if (!current.compositionViewIds().contains(view)) continue;
+                        former = compositionViewService.formerSectionGoals(id, landscapeId);
+                        if (former == null) continue;
+                    }
+                    for (String goal : computeScope(former, current.structuralGoals(), Map.of())) {
+                        if ((view != null || formerCourse.contains(goal))
+                                && landscapeId.equals(landscapeService.getLandscapeIdForGoal(goal))
+                                && isCountedAtomicGoal(current.structuralGoals().get(goal))) kept.add(goal);
+                    }
+                }
+            }
+            if (held.stream().noneMatch(id -> !regular.contains(id)
+                    && isCountedAtomicGoal(current.structuralGoals().get(id)))) continue;
             Set<String> sections = new HashSet<>();
             List<String> canonical = new ArrayList<>();
             for (String root : foci) {
@@ -15062,10 +15119,7 @@ public class LearnerService {
                     kept.add(id);
                 } else if (foci.isEmpty() || focused.contains(id)) {
                     // Without a view address, require membership in the earlier course of this exact profile.
-                    if (formerCourse == null) {
-                        var roots = compositionViewService.formerCourseGoals(current.compositionViewIds(), landscapeId);
-                        formerCourse = computeScope(roots, current.structuralGoals(), Map.of());
-                    }
+                    if (formerCourse == null) formerCourse = formerCourseTargets(current, landscapeId);
                     if (formerCourse.contains(id)) kept.add(id);
                 }
             }
@@ -15701,9 +15755,15 @@ public class LearnerService {
             }
         }
 
-        // Retain only the selected atoms. The existing course and task filters still apply, and the
-        // ordinary prerequisite closure below supplies what the learner needs before starting them.
+        // A Land may have taught a preparation only through a prerequisite, without any Land tag.
+        // Keep the captured atom in that same view only. Never reintroduce a task or deck here.
         for (String id : retainedPlanTargets) {
+            var goal = structuralGoals.get(id);
+            if (!allGoals.containsKey(id) && isAtomicGoal(goal) && !CompletionProfileCompiler.isAssessment(goal)
+                    && !CompletionProfileCompiler.isMemory(goal) && !CompletionProfileCompiler.isOrientation(goal)
+                    && compositionViewIds.stream().anyMatch(view -> compositionViewService.wasPreparation(view, id))) {
+                allGoals.put(id, goal);
+            }
             if (allGoals.containsKey(id)) fallbackGoalIds.add(id);
         }
 
@@ -17589,7 +17649,8 @@ public class LearnerService {
                 mastery,
                 planned.stream().map(focusOf).distinct().toList(),
                 exportPersonalLearningPlans(skillpilotId).stream().map(plan -> new LearnerLearningPlanApi.PortablePlan(
-                        plan.landscapeId(), plan.planLabel(), LearnerLearningPlanService.withUnitFoci(plan.blocks(), focusOf)))
+                        plan.landscapeId(), plan.planLabel(), LearnerLearningPlanService.withUnitFoci(plan.blocks(), focusOf),
+                        plan.nationalCourseHistory()))
                         .toList());
     }
 
@@ -17804,11 +17865,12 @@ public class LearnerService {
                 .map(plan -> new LearnerLearningPlanApi.PortablePlan(
                         plan.getLandscapeId(),
                         plan.getPlanLabel(),
-                        readPortableLearningPlanBlocks(plan)))
+                        readPortableLearningPlanBlocks(plan),
+                        NationalPlanHistory.read(plan, objectMapper)))
                 .toList();
     }
 
-    private List<LearnerLearningPlanApi.Block> readPortableLearningPlanBlocks(
+    List<LearnerLearningPlanApi.Block> readPortableLearningPlanBlocks(
             LearnerLearningPlan plan) {
         try {
             List<LearnerLearningPlanApi.Block> blocks = objectMapper.readValue(
@@ -17973,6 +18035,7 @@ public class LearnerService {
                     plan = restoredOutdatedLearningPlan(
                             learner, landscapeId, planLabel, blocks, exception, true);
                 }
+                NationalPlanHistory.store(plan, portable.nationalCourseHistory(), objectMapper);
                 restored.add(plan);
             }
             return null;

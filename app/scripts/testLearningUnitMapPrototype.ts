@@ -234,7 +234,7 @@ try {
   await page.keyboard.press('Escape')
   await settled(page, 'demo:mechanics')
   assert.equal(await camera(page), mechanicsCamera)
-  await page.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+  await page.getByTestId('learning-map-up').click()
   await settled(page, 'demo:root')
   assert.equal(await camera(page), rootCamera)
 
@@ -250,7 +250,7 @@ try {
   await shiftDoubleClickPane(page)
   await settled(page, 'demo:mechanics')
   assert.equal(await page.getByRole('complementary').count(), 0)
-  await page.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+  await page.getByTestId('learning-map-up').click()
   await settled(page, 'demo:root')
 
   // Direct breadcrumb return must preserve the overview camera too.
@@ -260,19 +260,21 @@ try {
   await settled(page, 'demo:root')
   assert.equal(await camera(page), rootCamera)
 
-  // One wheel gesture changes one hierarchy level; momentum must not cascade.
-  await page.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
-  await page.waitForTimeout(800)
+  // The wheel moves the map, with Shift it changes its size; neither changes the level.
+  stage = 'wheel'
+  const zoomValue = () => page.getByLabel('Zoomwert').innerText()
+  const fittedZoom = await zoomValue()
   await page.locator('[data-entry-id="demo:mechanics"]').hover()
+  await page.keyboard.down('Shift')
   await page.mouse.wheel(0, -850)
-  await settled(page, 'demo:mechanics')
-  for (let step = 0; step < 8; step++) {
-    await page.mouse.wheel(0, -40)
-    await page.waitForTimeout(30)
-  }
-  await settled(page, 'demo:mechanics')
-  await page.waitForTimeout(800)
-  await page.mouse.wheel(0, 1800)
+  await page.waitForFunction(before => document.querySelector('[aria-label="Zoomwert"]')?.textContent !== before, fittedZoom)
+  await page.keyboard.up('Shift')
+  await page.waitForTimeout(400)
+  const largeZoom = await zoomValue(), largeCamera = await camera(page)
+  await page.mouse.wheel(0, 120)
+  await page.waitForTimeout(400)
+  assert.equal(await zoomValue(), largeZoom, 'the plain wheel keeps the size')
+  assert.notEqual(await camera(page), largeCamera, 'the plain wheel moves the map')
   await settled(page, 'demo:root')
 
   stage = 'complex overview and geometry'
@@ -340,6 +342,9 @@ try {
   await complex.getByRole('combobox', { name: 'Beispielkarte' }).selectOption('complex')
   await settled(complex, complexRoot)
   assert.equal(await complex.getByRole('complementary').count(), 0)
+  assert.deepEqual(await complexGeometry(complex, 'DOWN'), downPositions, 'the chosen direction holds on every map')
+  await complex.getByRole('button', { name: 'Lernrichtung drehen' }).click()
+  await settled(complex, complexRoot)
   assert.deepEqual(await complexGeometry(complex, 'RIGHT'), rootPositions)
   assert.equal(await complex.getByRole('navigation', { name: 'Aktuelle Kartenebene' }).getByRole('button').count(), 1)
   // The bare entry now defaults to the complex example too.
@@ -357,23 +362,22 @@ try {
     await settled(mobile, id)
   }
   await mobile.screenshot({ path: `${artifacts}/05-mobile-inner.png` })
-  await mobile.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+  await mobile.getByTestId('learning-map-up').click()
   await settled(mobile, 'demo:kinematics')
 
   // Pinch navigation belongs to the map, never to native browser page zoom.
   stage = 'small mobile pinch'
   const touch = await pageFor(390, 844, true)
+  const touchZoom = await touch.getByLabel('Zoomwert').innerText()
   await pinchOn(touch, 'demo:tools', [20, 26, 32, 38, 44, 50, 56, 62, 68, 74, 80])
-  await settled(touch, 'demo:tools')
-  assert.equal(await touch.evaluate(() => window.visualViewport?.scale), 1)
-  await touch.waitForTimeout(800)
-  await pinchOn(touch, 'demo:tools:units', [80, 72, 64, 56, 48, 40, 32, 24, 16, 10])
+  await touch.waitForFunction(before => document.querySelector('[aria-label="Zoomwert"]')?.textContent !== before, touchZoom)
   await settled(touch, 'demo:root')
   assert.equal(await touch.evaluate(() => window.visualViewport?.scale), 1)
 
   stage = 'complex mobile layout'
   const complexMobile = await pageFor(390, 844, true, 'complex')
-  await assertOverviewOutsideDrawing(complexMobile)
+  assert.equal(await complexMobile.locator('.react-flow__minimap').count(), 0, 'the one column of a phone needs no overview')
+  assert.equal(new Set(await complexMobile.locator('.react-flow__node').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().x))).size, 1)
   assert.equal(await complexMobile.locator('body').evaluate(element => element.scrollWidth <= window.innerWidth), true)
   assert.match(await complexMobile.locator('.lum-map-summary').innerText(), /56 Bereiche · 98 Verbindungen/)
   await complexMobile.locator('[data-entry-id="demo:complex:tools"] .lum-node-main').tap()
@@ -383,7 +387,7 @@ try {
   await complexMobile.locator('[data-entry-id="demo:complex:tools"] .lum-node-open').tap()
   await settled(complexMobile, 'demo:complex:tools')
   assert.ok((await ids(complexMobile)).every(id => id?.startsWith('demo:complex:tools:')))
-  await complexMobile.getByRole('button', { name: 'Eine Ebene auftauchen' }).tap()
+  await complexMobile.getByTestId('learning-map-up').tap()
   await settled(complexMobile, complexRoot)
 
   assert.deepEqual(rejectedRequests, [], 'Prototype must not call production or learner APIs')

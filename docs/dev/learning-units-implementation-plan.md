@@ -189,13 +189,14 @@ Der Baum bleibt dauerhaft im Lernzielmenü. Nach Owner-Vorgabe vom 9. November
 2026 steht **Lernkarte** im Hauptbereich oben rechts neben **Lernen starten** und
 öffnet die zusätzliche Navigation als Dialog über das ganze Fenster; ein
 Schließen-Kreuz oder Escape führt zurück ins Cockpit. Erst beim ersten Öffnen
-werden die Karte und ihre Layouttechnik geladen. Einzelklick oder Enter wählt
+werden die Karte und ihre Layouttechnik geladen. Der erste Klick oder Enter wählt
 ein Ziel für die gewohnte Zielkarte, ohne die Karte zu schließen; danach zeigen
-Zielkarte und Baum dieses Ziel. Beim erneuten Öffnen bleibt die zuletzt gezeigte
+Zielkarte und Baum dieses Ziel. Der zweite Klick öffnet die Zielkarte. Beim erneuten Öffnen bleibt die zuletzt gezeigte
 Kartenebene erhalten, solange zwischenzeitlich kein anderes Ziel gewählt oder
 angesteuert wurde.
-Doppelklick oder der eigene Öffnungsknopf führt in einen Bereich, Shift mit
-Doppelklick wieder hinaus. Blattziele besitzen keinen Öffnungsknopf.
+Der zweite Klick oder der Pfeil im Kasten führt in einen Bereich, der Knopf oben
+links auf der Karte wieder hinaus. Das Mausrad verschiebt die Karte, mit Shift
+ändert es die Größe.
 Auswahl und Zoom setzen weder Mastery noch Lernfokus oder aktives Ziel.
 
 Bereiche zeigen die vorhandene sichtbare Hierarchie. Zusammengefasste Pfeile

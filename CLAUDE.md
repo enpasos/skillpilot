@@ -60,6 +60,31 @@ Follow the independent review, automated checks of every offering, chat and
 adult trial rules in [AGENTS.md](AGENTS.md). Keep [unit findings](docs/dev/merkliste.md)
 with their blocks.
 
+**M8 for the map, M9 for the learning (Product Owner, 17 December 2026).**
+M0 to M7 check the parts of a subject, M8 and M9 the whole. M8 is awarded to
+one course: cut completely into blocks with their own closing tasks, a
+working order, a map readable on laptop and phone, and one independent
+reading of the whole. It then appears under "Lernkarte erkunden". M9 is
+awarded to the single block first: the path can be walked, the closing task
+proves the ability, the path has been walked through in chat, and the review
+is independent. It unlocks and disables nothing. Award and display are
+decided, not built. The public map is built for Linear Algebra: the Cockpit
+without signing in (`app/src/utils/publicLearningMap.ts`). Until the award
+follows the criteria of 12 December stay in force for the existing M8 of Linear
+Algebra. Earlier decisions that name M8 as the target for reviewed units mean
+M9. Sprint goals and the dashboard keep their measure until the Product Owner
+changes it. See the decision at the top of `AGENTS.md`.
+
+**Folders above blocks, in every course (Product Owner, 17 December 2026).**
+A block teaches one idea and ends with its own closing task. A folder is
+worthwhile only with a larger question of its own and a connecting block at
+its end. Only such a folder has an opening, and the course keeps its own.
+A block needs none. Stages, grades and semesters order a course in time and
+need no question, connecting block or opening. Apply this to new cuts and
+whenever an existing cut is revised. Decided, not built. Existing openings,
+sections, IDs and checks stay. Removals need an approved list. See the
+decision at the top of `AGENTS.md`.
+
 **Binding learning rule (23 November 2026).** After Personal Curriculum setup,
 every learning step must be possible in coach chat with zero required Cockpit
 visits. Autopilot determines only who chooses the next frontier goal. With it
@@ -191,8 +216,8 @@ packages 2 to 4 are open. See the decision at the top of `AGENTS.md`.
 
 **Quality status outside the maturity ladder (Product Owner, 3 December
 2026; M8 added 12 December 2026).** A curriculum the ladder M0–M7 (with
-planned M8 for didactically reviewed learning units) does not cover is
-experimental, except
+M8 for the map of a course and M9 for the learning in its blocks, decided
+17 December 2026) does not cover is experimental, except
 a course built with units that states `learningUnitCoverage: "complete"`: its
 unit gates make it machine-checked (today Linear Algebra, the only university
 offer the preset of the learning start shows). Compatibility and legacy views
@@ -520,7 +545,8 @@ request (target under 15 minutes), the rest runs nightly as a report and may
 lag behind; a quality card per unit with seven questions (source, scope,
 graph, unit, human acceptance, trial with learners, path in chat) replaces
 the maturity ladder in the focus (integrated into the ladder on 12 December
-2026 as planned milestone `M8 · Didaktisch geprüfte Lerneinheiten`). Until that exists the present gates and
+2026 as planned milestone `M8`, since 17 December the new M9). Until that
+exists the present gates and
 floors apply unchanged. Prefer the smaller solution: each package says what
 it removes, a new concept is tried on a small example with numbers first, at
 most one independent review round. Nothing is deleted and no gate stops
@@ -1172,7 +1198,8 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   learning-unit progress is derived from atomic descendants; no completion
   ever writes mastery to children. Exams and memory goals always need their
   own explicit results.
-  Guided entry starts at the chosen unit's own atomic orientation goal.
+  Guided entry starts at the chosen unit's own atomic orientation goal where
+  it has one.
   Browsing is free. Guided content, exercise and card work follow confirmed
   orientation or valid planning credit. Direct assessment remains available.
   Direct entry into a child opens its own orientation (22 November decision).
@@ -1525,7 +1552,7 @@ Full rules: `docs/dev/documentation-guidelines.md`.
 
 - `docs/concept/runtime-workflows/provider-neutral-coach-boundary.md` — canonical ChatClient/backend contract
 - `docs/concept/runtime-workflows/learning-workflow.md` — goal-type workflows
-- `docs/concept/curriculum-quality-and-human-trial.md` — maturity levels M0–M7, human trial
+- `docs/concept/curriculum-quality-and-human-trial.md` — maturity levels M0–M7, milestones M8 and M9, human trial
 - `docs/concept/skill-graph/` — goal system, composition views, learning units, assessment-gated completion, visualizations, goal books, packages; `knowledge-context.md` — what a learner can be assumed to know at a goal (concept, AGENTS.md §2.5)
 - `docs/concept/didactic/unified-learning-plan-status.md` — learning-plan contract
 - `docs/dev/mathematics-physics-learning-units-plan.md` — working plan for learning units (Mathematics, then Physics); units live in `programUnits`/`goalPlacements`, package contract `contracts/curriculum-package/v1.2/`

@@ -14,6 +14,8 @@ export type LearningMapGoalAction = { title: string; context?: string; label: st
 export type MapNodeData = {
   entry: LearningMapEntry
   childCount: number
+  /** What lies in the box, named where the map shows no learning results. */
+  contentLabel?: string
   ports: LayoutPort[]
   active: boolean
   related: boolean
@@ -27,11 +29,13 @@ export type MapNodeData = {
   goalAction?: LearningMapGoalAction
   onSelect: (id: string) => void
   onOpen: (id: string) => void
+  /** A learning goal of this map opens as well: its goal card. */
+  opensGoal?: boolean
 }
 export type LearningFlowNode = Node<MapNodeData, 'learningUnit'>
 
 /** Evidence markers and accessible progress for graphic map nodes. */
-function entryPresentation(entry: LearningMapEntry, childCount: number, progress: LearningEntryProgress | undefined,
+function entryPresentation(entry: LearningMapEntry, childCount: number, contentLabel: string | undefined, progress: LearningEntryProgress | undefined,
   activeLearningGoal: boolean | undefined, language: 'de' | 'en' | undefined, focusRegion: FocusRegion | undefined) {
   const english = language === 'en'
   const kindLabel = getEntryKindLabel(entry, language ?? 'de')
@@ -56,7 +60,7 @@ function entryPresentation(entry: LearningMapEntry, childCount: number, progress
   // The mark names kind and state; the meta line names every kind but the ordinary goal, whose mark already says it.
   const metaKind = entry.kind === 'goal' ? '' : kindLabel
   const meta = [progress ? metaKind : entry.eyebrow ?? metaKind, expandable ? (total ? `${withEvidence}/${total} ${english ? 'with evidence' : 'mit Nachweis'}`
-    : `${childCount} ${english ? 'sections' : 'Bereiche'}`) : ''].filter(Boolean).join(' · ')
+    : contentLabel) : ''].filter(Boolean).join(' · ')
   const preparationLabel = english ? 'Preparation' : 'Vorbereitung'
   const preparationTitle = english ? 'Added from outside the plan because a goal here needs it.'
     : 'Kommt von außerhalb des Plans hinzu, weil ein Ziel hier es braucht.'
@@ -72,7 +76,7 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
     updateNodeInternals(entry.id)
   }, [entry.id, ports, updateNodeInternals])
   const { english, expandable, total, explicit, implicit, progressLabel, mark, marker, statusLabel, meta,
-    preparationLabel, preparationTitle } = entryPresentation(entry, childCount, progress, activeLearningGoal, data.language, focusRegion)
+    preparationLabel, preparationTitle } = entryPresentation(entry, childCount, data.contentLabel, progress, activeLearningGoal, data.language, focusRegion)
   const source = entry.sourceSections?.map(section => section.title).join(' › ')
   const role = data.unitEntry ? (english ? 'Introduction' : 'Einstieg') : meta
   const detail = goalAction?.context ?? [role, source].filter(Boolean).join(' · ')
@@ -102,10 +106,10 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
       <span className="is-explicit" style={{ width: `${(progress?.explicitRatio ?? explicit / total) * 100}%` }} />
       <span className="is-implicit" style={{ width: `${(progress?.implicitRatio ?? implicit / total) * 100}%` }} />
     </div>}
-    {expandable && <button type="button" className="lum-node-open nodrag" onClick={event => {
+    {(expandable || (data.opensGoal && !goalAction)) && <button type="button" className="lum-node-open nodrag" onClick={event => {
       event.stopPropagation()
       if (!event.shiftKey) onOpen(entry.id)
-    }} title={english ? 'Open section' : entry.kind === 'unit' ? 'Einheit öffnen' : 'Bereich öffnen'} aria-label={english ? `Zoom into ${plainMapTitle(entry.title)}` : `In ${plainMapTitle(entry.title)} hineinzoomen`}>
+    }} title={english ? 'Open' : 'Öffnen'} aria-label={english ? `Open ${plainMapTitle(entry.title)}` : `${plainMapTitle(entry.title)} öffnen`}>
       <ArrowDownRight size={15} strokeWidth={1.7} />
     </button>}
   </article>

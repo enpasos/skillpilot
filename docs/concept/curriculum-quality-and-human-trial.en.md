@@ -27,7 +27,7 @@ SkillPilot communicates the quality of a skill landscape through two **orthogona
 
 > **Maturity describes the verified inspection stage. Champion status describes practical human trial.** (Example: *Physics · M7 · Human-tested* — never a blanket guarantee of zero defects.)
 
-The maturity levels currently awarded form a cumulative ladder based on current central verification evidence. The additional milestone for the quality of whole learning units is specified in [1.5](#sec-qa-unit-quality-m8).
+The maturity levels currently awarded form a cumulative ladder based on current central verification evidence. Two milestones are added for whole courses and their blocks: M8 “The map stands” ([1.5](#sec-qa-unit-quality-m8)) and M9 “The learning holds” ([1.6](#sec-qa-learning-quality-m9)).
 
 | Level | Domain statement |
 | --- | --- |
@@ -97,16 +97,48 @@ For Gymnasium subjects the Champion page shows the attained maturity, and the le
 | **Scope, UI & collections** | Partial scopes stay bounded, edits invalidate only affected stations, uniform gray-to-green palette everywhere, zero blanket collection promotion. |
 
 <a id="sec-qa-unit-quality-m8"></a>
-### 1.5. Milestone M8 · Didactically reviewed learning units
+### 1.5. Milestone M8 · The map stands
 
-The milestone requested on 12 December 2026 asks whether learners can work through a unit with the knowledge available to them and then independently demonstrate what it promises. For a canonical Gymnasium subject, an award requires current M7 and current evidence for **every** unit across all learning paths the subject offers. The same unit criteria apply to other school types and university courses. Each offering must satisfy its applicable QA baseline. Linear Algebra provides the first comparison for units declared in a catalog. For Gymnasium subjects, the product decision of 13 December 2026 likewise stipulates that learning units are cut once with core and extensions in the canonical catalog and projected into the 16 Länder (decided, not built). A numerical award depends on the domain covered by the central evaluator.
+M0 to M7 check the parts of a subject: sources, learning paths, learning goals and flashcards. M8 and M9 check the whole. The display and the automatic award have not been changed yet.
 
-1. **Learning promise and instruction.** The opening names the subject question, the prior knowledge and the performance learners can attain. A subject reviewer works through an example from introduction to independent application and records what the unit teaches, what it presupposes and what help is available during assessment. Each course identifies its core and extensions. A unit that only groups other units lists its children and the performances they cover.
-2. **Learning path in the actual offering.** Each required preparation has a reachable path through atomic goals before its first use. The order of sibling units and the subject prerequisites each have their own justification. For school curricula, the review covers the actual projection, including nested units, for each applicable state, programme, year or phase and course profile. The source comparison preserves the official placement. Reviewers investigate backward arrows and unreachable prerequisites on the actual path and correct the underlying curriculum.
-3. **Meaning of completion.** An independent subject review compares the promised performance with the task, accepted solution methods, rubric and pass mark. For each performance explicitly claimed as indispensable, the reviewer tests a submission that omits it entirely and solves everything else correctly. Its score must fall below the pass mark. A valid alternative earns the credit due and a minor slip with a correct method receives the applicable partial credit. A representative unit assessment specifies the level it establishes. In Sek II, a common standard applies to the same skill at the same level. Reviewers justify their choice of the most demanding comparable Abitur task among the states examined. The reference, materials and aids show what candidates must decide independently. Equivalent work must receive equivalent credit across the courses compared. Preparatory units identify the later application and organisational units the relevant assessments. Without evidence the comparison remains open. Any additional recognition of individual goals requires its own evidence.
-4. **Working through the unit in the product.** A repeatable walkthrough in coach chat covers entry, instruction, a pause, resumption, assessment with feedback, and the next reachable step. Learners can complete the entire path in chat with AutoPilot both on and off. It also exercises a performance that is still outstanding. The map, coach and stored progress must reflect the same course scope. Records identify automated walkthroughs as such.
-5. **Verifiable status.** The central QA process should identify every expected unit from the catalog and actual views. It binds independent findings to the goals, prerequisites, assessment editions and projections reviewed. An empty or incomplete inventory, a missing or stale review, or an open blocking finding keeps the subject below M8. Partial reports give reviewed and expected unit counts for each scope. Offerings may share evidence for a unit when its learning path, assessment claims and content coincide. A change requires renewal of the evidence it affects.
+|  | M8 · The map stands | M9 · The learning holds |
+| --- | --- | --- |
+| **Question** | Can I see the whole path? | Can I walk it and then solve unfamiliar problems on my own? |
+| **Applies to** | the course as a whole | each single block |
+| **Effect** | The course appears under “Explore the learning map”. | The block counts as didactically reviewed. |
 
-**Two acceptance cases.** In school physics, learners can determine displacement on a journey with a change of direction by combining the rectangular areas above and below the time axis with their respective signs. This demonstrates that they can interpret signed areas in a velocity–time graph. Independent symbolic integration requires an additional performance. In U14 of university Linear Algebra, a learner can find the representation matrix correctly without choosing a single signal coefficient. The second task requires compression. Omitting all compression work left 13 of 20 points in the 12 December 2026 edition and leaves 14 of 20 in the 13 December edition. Both require 17 points to pass. [Mathematics and physics learning path](https://github.com/enpasos/skillpilot/blob/main/docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md) · [U14 assessment split](https://github.com/enpasos/skillpilot/pull/467)
+A **building block**, or block for short, is a learning unit that teaches one idea and ends with its own closing task. M8 is awarded to a course, for example “Mathematics, Sek II, Leistungskurs”. M7 holds for the learning goals of this course. Six conditions are added:
 
-**Award status.** The central evaluator awards M8 to the standalone Linear Algebra course for its current edition. Its M7 baseline covers 114 understanding goals. Every one of its 21 units has a current review, and all 36 assessments are covered by the two course walkthroughs. The evaluator enumerates 127 school physics offerings as a separate control. None has a complete unit review, so physics retains M7. The public course profile checks the evidence and material bindings when it reads the award. Practical trials by Champions and personal learner results keep their own records. [Central award and school control](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json)
+1. **Complete.** Every requirement the course is meant to cover lies in a block. Each learning goal has exactly one place in the course.
+2. **Real blocks.** The idea of a block can be stated in one sentence. Its closing task assesses exactly its learning goals, and there are at most eight of them. Nobody needs an extension to complete it.
+3. **Folders with a reason.** A folder has a larger question of its own and ends with a connecting block. School stages, grades and semesters are exempt because they only order time.
+4. **Coherent order.** No block needs anything that comes later. This also holds between subjects, for example for the mathematics used in physics.
+5. **Readable map.** On every level, titles and arrows can be read on a laptop and on a phone without zooming in.
+6. **One whole.** A subject reviewer who took no part in the cut reads the course once from beginning to end. The reviewer confirms that the blocks build on each other and together tell a comprehensible story.
+
+CI will check whatever can be computed on every change. A change that would cost a course its M8 is stopped. No course therefore disappears unnoticed from the public map.
+
+**Länder.** A Land selects from the canonical course. The review of a block remains valid there as long as the block is unchanged. For the Land, the check covers whether its selection is complete and its order works. Each course receives its level on its own.
+
+**Award status and transition.** The central evaluator currently awards M8 to the standalone Linear Algebra course. This award rests on the [criteria of 12 December 2026](https://github.com/enpasos/skillpilot/blob/0ab9cf36e75f1212a7f8c821c036075a661c2346/docs/concept/curriculum-quality-and-human-trial.en.md#sec-qa-unit-quality-m8) and on the cut into 21 units. Every unit has a review. The new rules apply to this course from the day its new cut into blocks reaches the app. Until then the award and its display remain unchanged. The school subjects stand at M7 at most. [Central award report](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json)
+
+<a id="sec-qa-learning-quality-m9"></a>
+### 1.6. Milestone M9 · The learning holds
+
+M9 is first awarded to the single block:
+
+1. **The path can be walked.** An example shows how learners get from the first question to independent application with the knowledge they have.
+2. **The closing task proves the ability.** A learner who omits an indispensable performance entirely does not pass, even if everything else is right. Other correct methods receive full credit, and small calculation errors cost little.
+3. **The level is right.** In Sek II the closing task is compared with real Abitur tasks for the same skill. The same standard applies in all courses to the same skill at the same level. A connecting block sets a task that has not appeared in this form before.
+4. **Walked through in chat.** A traceable walkthrough shows entry, instruction, a pause, resumption, assessment, feedback and the next step, with and without AutoPilot.
+5. **Independently reviewed.** Whoever built the block does not approve it.
+
+The course receives M9 when it has M8, all its blocks have M9 and the path has been walked from beginning to end. In Sek II this includes complete Abitur tasks. Until then the course shows its interim status, for example “M8 · 12 of 37 blocks at M9”.
+
+If a block changes, only this block is reviewed again, together with the blocks whose learning path is affected.
+
+**An example.** The block “Row picture, column picture and matrix form” in Linear Algebra shows that the same system of equations can be read as an intersection of lines and as a combination of columns. For M8 it counts that the block has this one idea, that everything it needs comes before it and that its map is readable. For M9 it counts that a learner who masters only the row picture does not pass the closing task, and that the path to it has been walked through in chat.
+
+**No locks.** M8 only decides about the public map. M9 neither unlocks nor disables anything. Anyone learning with a course today continues to learn.
+
+**People remain a separate sign.** Whether real learners have tried the course is shown beside the ladder and is not part of it. An automated walkthrough is always marked as such.
