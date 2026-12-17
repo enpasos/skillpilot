@@ -1,9 +1,354 @@
 {
   "schemaVersion": 2,
   "deckId": "us_skillpilot_linear_algebra_part3",
-  "title": "Lernkarten · Zusammenhänge zwischen den Einheiten von Teil III",
+  "title": "Lernkarten · Teil III",
   "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
   "cards": [
+    {
+      "id": "dcac3d83-b0b9-5006-85c1-60e83107d819",
+      "front": "Wie lautet die Ableitung von $Ce^{\\lambda t}$? Was sagt das Vorzeichen von $\\lambda$ über das Verhalten von $e^{\\lambda t}$ bei wachsendem $t$?",
+      "back": "$\\lambda Ce^{\\lambda t}$, also löst $y = Ce^{\\lambda t}$ die Gleichung $\\frac{dy}{dt} = \\lambda y$ zum Anfangswert $y(0) = C$. Für $\\lambda > 0$ wächst die Exponentialfunktion unbeschränkt, für $\\lambda < 0$ klingt sie gegen $0$ ab und für $\\lambda = 0$ bleibt sie konstant gleich $1$.",
+      "originGoalIds": [
+        "afffbbf4-e144-5585-a4d7-1ad9d4d094be"
+      ],
+      "tags": [
+        "goal:afffbbf4-e144-5585-a4d7-1ad9d4d094be"
+      ]
+    },
+    {
+      "id": "ea8b0d14-58a0-5687-b44a-3609786e6445",
+      "front": "Wie löst du $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ zum Anfangswert $\\mathbf{u}(0)$, wenn $A$ genau $n$ linear unabhängige Eigenvektoren hat?",
+      "back": "Jeder Eigenvektor $\\mathbf{x}$ mit Eigenwert $\\lambda$ liefert die Lösung $e^{\\lambda t}\\mathbf{x}$. Schreibe $\\mathbf{u}(0) = c_1\\mathbf{x}_1 + \\dots + c_n\\mathbf{x}_n = S\\mathbf{c}$. Dann ergibt sich $\\mathbf{u}(t) = c_1e^{\\lambda_1t}\\mathbf{x}_1 + \\dots + c_ne^{\\lambda_nt}\\mathbf{x}_n$.",
+      "originGoalIds": [
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ],
+      "tags": [
+        "goal:c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ]
+    },
+    {
+      "id": "44d579b2-b29f-5630-bf71-388882849e0d",
+      "front": "Reelle Eigenwerte und $n$ linear unabhängige Eigenvektoren seien gegeben. Wann klingen die Lösungen von $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ ab, wann nähern sie sich einem stationären Zustand und wann wachsen sie unbeschränkt?",
+      "back": "Jeder Anfangsanteil entlang eines Eigenvektors zu $\\lambda<0$ klingt ab. Die Anteile zu $\\lambda=0$ bleiben erhalten und ihre Summe ist der Grenzwert, sofern der Anfangswert keinen Anteil zu $\\lambda>0$ hat. Jeder solche positive Modus mit Gewicht ungleich null führt zu unbeschränktem Wachstum. Genau dann klingen alle Anfangswerte gegen $\\mathbf{0}$ ab, wenn alle Eigenwerte negativ sind.",
+      "originGoalIds": [
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ],
+      "tags": [
+        "goal:c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ]
+    },
+    {
+      "id": "e95d2a9d-396e-5f42-9c8a-5c754d268659",
+      "front": "Wie lautet $e^{At}$ für $A = S\\Lambda S^{-1}$ und welche Abbildung beschreibt sie?",
+      "back": "$e^{At} = Se^{\\Lambda t}S^{-1}$, mit $e^{\\lambda_1t}, \\dots, e^{\\lambda_nt}$ auf der Diagonalen von $e^{\\Lambda t}$. Sie bildet jeden Anfangswert auf die Lösung ab, $\\mathbf{u}(t) = e^{At}\\mathbf{u}(0)$. Sie ist $I$ bei $t = 0$, und ihre Inverse ist $e^{-At}$.",
+      "originGoalIds": [
+        "4e903d7a-e396-59e6-9de0-4f45f1349fdd"
+      ],
+      "tags": [
+        "goal:4e903d7a-e396-59e6-9de0-4f45f1349fdd"
+      ]
+    },
+    {
+      "id": "f91b296b-b712-5e1d-a53f-d2f0198be11f",
+      "front": "Welches $2 \\times 2$-System ersetzt die Differentialgleichung $y'' + by' + ky = 0$, und wie lauten die Lösungen der ursprünglichen Gleichung, wenn $\\lambda^2 + b\\lambda + k = 0$ zwei verschiedene reelle Nullstellen hat?",
+      "back": "Mit $\\mathbf{u} = (y', y)$ ergibt sich $\\frac{d\\mathbf{u}}{dt} = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix}\\mathbf{u}$. Die Eigenwerte der Systemmatrix sind die Nullstellen $\\lambda_1$ und $\\lambda_2$. Als zweite Komponente des Lösungsvektors ergibt sich die Lösung der ursprünglichen Gleichung: $y = c_1e^{\\lambda_1t} + c_2e^{\\lambda_2t}$.",
+      "originGoalIds": [
+        "350ff224-daf5-5e61-89ca-733917cf3659"
+      ],
+      "tags": [
+        "goal:350ff224-daf5-5e61-89ca-733917cf3659"
+      ]
+    },
+    {
+      "id": "a2b79042-a7e3-58d8-b1c6-22ecc985a35b",
+      "front": "Warum hat eine Markov-Matrix $A$ den Eigenwert $1$? Nenne hinreichende Bedingungen für die Konvergenz von $\\mathbf{u}_{k+1}=A\\mathbf{u}_k$ und erkläre, wie der Gleichgewichtszustand vom Gesamtbestand abhängt.",
+      "back": "Ihre Spalten haben Summe $1$. Die Zeilen von $A-I$ summieren sich zur Nullzeile, also ist $A-I$ singulär. Ist $1$ ein einfacher Eigenwert, sind alle übrigen Eigenwerte betragsmäßig kleiner als $1$ und besitzt $A$ eine Eigenbasis, konvergiert jede Anfangsverteilung zur stationären Wahrscheinlichkeitsverteilung $p$ mit $Ap=p$. Auch ausschließlich positive Einträge genügen. Für einen Gesamtbestand $N$ konvergieren die erwarteten Bestände gegen $Np$.",
+      "originGoalIds": [
+        "570b3dce-c660-5ec6-8304-1440db235f70",
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ],
+      "tags": [
+        "goal:570b3dce-c660-5ec6-8304-1440db235f70",
+        "goal:f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ]
+    },
+    {
+      "id": "77738142-a362-584e-9fad-c487304ac465",
+      "front": "Was macht eine Wahrscheinlichkeitsverteilung $\\mathbf{p}$ stationär? Was geschieht mit $(1/2,1/2)$ und mit $(1,0)$ bei einer Markov-Matrix, die zwei Zustände vertauscht?",
+      "back": "Eine stationäre Verteilung hat nichtnegative Komponenten mit Summe $1$ und erfüllt $A\\mathbf{p}=\\mathbf{p}$. Beim Vertauschen bleibt $(1/2,1/2)$ fest, während $(1,0)$ bei jedem Schritt den Zustand wechselt. Eine stationäre Verteilung kann also auch dann existieren, wenn die Kette vom gewählten Startwert aus nicht konvergiert.",
+      "originGoalIds": [
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ],
+      "tags": [
+        "goal:f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ]
+    },
+    {
+      "id": "a1ea2eaf-ab64-58a4-8e67-9e0d035d98ee",
+      "front": "Was gilt für Eigenwerte und Eigenvektoren einer reellen symmetrischen Matrix? Warum stehen Eigenvektoren zu verschiedenen Eigenwerten senkrecht aufeinander?",
+      "back": "Die Eigenwerte sind reell, und die Eigenvektoren lassen sich orthogonal wählen. Aus $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ und $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ mit $\\lambda_1 \\neq \\lambda_2$ folgt $\\lambda_1\\mathbf{x}^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm T}\\mathbf{y}$, also $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$.",
+      "originGoalIds": [
+        "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
+      ],
+      "tags": [
+        "goal:afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
+      ]
+    },
+    {
+      "id": "3d77b3c3-687e-5234-85e6-b5f2537f6a54",
+      "front": "Wie stellst du eine reelle symmetrische Matrix mit einer orthonormalen Eigenbasis dar?",
+      "back": "$A = Q\\Lambda Q^{\\mathrm T} = \\lambda_1\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\dots + \\lambda_n\\mathbf{q}_n\\mathbf{q}_n^{\\mathrm T}$, mit orthonormalen Eigenvektoren in $Q$, sodass $Q^{-1} = Q^{\\mathrm T}$ gilt. Jedes $\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ projiziert auf die Gerade durch $\\mathbf{q}_i$.",
+      "originGoalIds": [
+        "68878913-a88e-5ff2-84ff-290d47629067"
+      ],
+      "tags": [
+        "goal:68878913-a88e-5ff2-84ff-290d47629067"
+      ]
+    },
+    {
+      "id": "2c12015c-7d0a-5fb5-92ca-6394ef8b4b5d",
+      "front": "Was sagen die Pivots einer symmetrischen Matrix über ihre Eigenwerte aus?",
+      "back": "Kommt die Elimination ohne Zeilentausch aus und liefert sie $n$ Pivots ungleich null, sind die Anzahlen positiver und negativer Pivots gleich den jeweiligen Anzahlen positiver und negativer Eigenwerte. Die Anzahl der positiven Pivots von $A - cI$ gibt an, wie viele Eigenwerte der ursprünglichen Matrix oberhalb von $c$ liegen. Auch die Elimination der verschobenen Matrix muss ohne Zeilentausch auskommen und ebenso viele Pivots ungleich null wie Zeilen liefern.",
+      "originGoalIds": [
+        "4603a52f-da4a-5b04-8282-0131cc1ee23c"
+      ],
+      "tags": [
+        "goal:4603a52f-da4a-5b04-8282-0131cc1ee23c"
+      ]
+    },
+    {
+      "id": "dcb4ddbc-45ce-5a75-b9e7-c64faf76c977",
+      "front": "Wie prüfst du, ob eine symmetrische Matrix positiv definit ist? Wo erscheinen die Pivots nach quadratischer Ergänzung?",
+      "back": "Alle Eigenwerte positiv, $n$ positive Pivots ohne Zeilentausch, alle führenden Hauptminoren positiv oder $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ für jeden Vektor $\\mathbf{x}$ ungleich null. Für $2 \\times 2$ und $a\\ne0$ erhältst du $ax^2 + 2bxy + cy^2 = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ac - b^2}{a}y^2$, mit den Pivots als Koeffizienten vor den Quadraten.",
+      "originGoalIds": [
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ],
+      "tags": [
+        "goal:567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ]
+    },
+    {
+      "id": "3b01f391-a697-5b9a-a87b-2d10309df546",
+      "front": "Wie verlaufen die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ zu einer positiv definiten $2 \\times 2$-Matrix $A$?",
+      "back": "Sie verlaufen in Richtung der normierten Eigenvektoren $\\mathbf{q}_1$ und $\\mathbf{q}_2$, mit den Halbachsenlängen $\\frac{1}{\\sqrt{\\lambda_1}}$ und $\\frac{1}{\\sqrt{\\lambda_2}}$, denn es gilt $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2$ für $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$.",
+      "originGoalIds": [
+        "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+      ],
+      "tags": [
+        "goal:3a806116-f7ac-5dee-943b-7588ba9d3b59"
+      ]
+    },
+    {
+      "id": "65d8bb41-b1a2-5d7e-a576-207b72a0e792",
+      "front": "Wann ist $A^{\\mathrm T}A$ positiv definit, und warum?",
+      "back": "Wenn die Spalten von $A$ linear unabhängig sind. Dann ist $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\lVert A\\mathbf{x}\\rVert^2$ positiv, außer wenn $A\\mathbf{x} = \\mathbf{0}$ gilt, und das erzwingt $\\mathbf{x} = \\mathbf{0}$. Bei linear abhängigen Spalten ist $A^{\\mathrm T}A$ nur positiv semidefinit.",
+      "originGoalIds": [
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ],
+      "tags": [
+        "goal:567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ]
+    },
+    {
+      "id": "37c2abaa-5a91-539f-9542-11963a64828b",
+      "front": "Wann sind zwei quadratische Matrizen $A$ und $B$ ähnlich, und was haben sie gemeinsam?",
+      "back": "Wenn $B = M^{-1}AM$ für ein invertierbares $M$ gilt. Sie haben dasselbe charakteristische Polynom, also dieselben Eigenwerte mit denselben Vielfachheiten, dieselbe Spur und dieselbe Determinante. Zu jedem Eigenwert haben sie gleich viele linear unabhängige Eigenvektoren. Ein Eigenvektor $\\mathbf{x}$ von $A$ liefert den Eigenvektor $M^{-1}\\mathbf{x}$ von $B$.",
+      "originGoalIds": [
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ],
+      "tags": [
+        "goal:f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ]
+    },
+    {
+      "id": "7e11e05a-e35d-53b9-9208-3f30767b801f",
+      "front": "Wie verbindest du zwei $n \\times n$-Matrizen mit denselben $n$ paarweise verschiedenen Eigenwerten?",
+      "back": "Diagonalisiere beide mit den Eigenwerten in derselben Reihenfolge: $S_A^{-1}AS_A = \\Lambda = S_B^{-1}BS_B$. Dann liefert $M = S_AS_B^{-1}$ die Gleichung $B = M^{-1}AM$. Prüfe sie anhand von $AM = MB$ und $\\det M \\neq 0$.",
+      "originGoalIds": [
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ],
+      "tags": [
+        "goal:f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ]
+    },
+    {
+      "id": "7eed5b78-5912-594d-8dff-d65a75e7f55c",
+      "front": "Was ist ein Jordan-Block, und was sagt die Anzahl der Blöcke zu einem Eigenwert $\\lambda$ aus?",
+      "back": "Ein Jordan-Block hat $\\lambda$ auf seiner Diagonalen, $1$ jeweils direkt darüber und $0$ an allen übrigen Stellen. Er hat genau einen linear unabhängigen Eigenvektor. Die Anzahl der Blöcke zu $\\lambda$ ist die Anzahl linear unabhängiger Eigenvektoren, also $n$ minus dem Rang von $A - \\lambda I$. Die Summe der Blockgrößen ist die Vielfachheit von $\\lambda$.",
+      "originGoalIds": [
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ],
+      "tags": [
+        "goal:9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ]
+    },
+    {
+      "id": "c2ba42f3-864d-51ac-b4b7-be2977d87dee",
+      "front": "Welche $2 \\times 2$-Matrizen mit dem doppelten Eigenwert $\\lambda$ sind zueinander ähnlich, und wie stellst du für eine von ihnen $M$ auf?",
+      "back": "Die Matrix $\\lambda I$ ist nur zu sich selbst ähnlich. Jede andere hat einen linear unabhängigen Eigenvektor und ist zu $J_2(\\lambda)$ ähnlich, mit zweimal $\\lambda$ auf der Diagonalen und $1$ darüber. Mit $N = A - \\lambda I$, einem Vektor $\\mathbf{x}_2$ mit $N\\mathbf{x}_2 \\neq \\mathbf{0}$ und $\\mathbf{x}_1 = N\\mathbf{x}_2$ liefert die Matrix $M = \\begin{bmatrix} \\mathbf{x}_1 & \\mathbf{x}_2 \\end{bmatrix}$ die Gleichung $AM = MJ_2(\\lambda)$.",
+      "originGoalIds": [
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ],
+      "tags": [
+        "goal:9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ]
+    },
+    {
+      "id": "aa947177-c6a8-51d0-b586-cbaf4c234d93",
+      "front": "Wie findest du die Singulärwerte und Singulärvektoren von $A$, und warum verwendest du $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$?",
+      "back": "Wähle orthonormale Vektoren $\\mathbf{v}_i$ als Eigenvektoren von $A^{\\mathrm T}A$ mit den Eigenwerten $\\sigma_i^2$ und die positiven Wurzeln $\\sigma_i$. Die Vektoren $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$ für $\\sigma_i > 0$ sind orthonormal, weil $\\mathbf{u}_i^{\\mathrm T}\\mathbf{u}_j = \\sigma_j\\mathbf{v}_i^{\\mathrm T}\\mathbf{v}_j/\\sigma_i$ gilt. Sie erfüllen $A\\mathbf{v}_i = \\sigma_i\\mathbf{u}_i$. Ein unabhängig bestimmter Eigenvektor von $AA^{\\mathrm T}$ kann das falsche Vorzeichen haben. Bei mehrfachen Singulärwerten kann er im gemeinsamen Eigenraum auch in eine andere Richtung zeigen.",
+      "originGoalIds": [
+        "dc750adf-de41-529b-8eb0-cd96d85253dc"
+      ],
+      "tags": [
+        "goal:dc750adf-de41-529b-8eb0-cd96d85253dc"
+      ]
+    },
+    {
+      "id": "5a294601-aba5-5cf9-bbb7-e73f1f3bcd06",
+      "front": "Welche Basen liefert die vollständige Singulärwertzerlegung einer $m \\times n$-Matrix vom Rang $r$, und in welche Summanden zerfällt $A$?",
+      "back": "Orthonormalbasen $\\mathbf{v}_1, \\dots, \\mathbf{v}_r$ des Zeilenraums, $\\mathbf{v}_{r+1}, \\dots, \\mathbf{v}_n$ des Nullraums, $\\mathbf{u}_1, \\dots, \\mathbf{u}_r$ des Spaltenraums und $\\mathbf{u}_{r+1}, \\dots, \\mathbf{u}_m$ des linken Nullraums. Dann gilt $A = U\\Sigma V^{\\mathrm T} = \\sigma_1\\mathbf{u}_1\\mathbf{v}_1^{\\mathrm T} + \\dots + \\sigma_r\\mathbf{u}_r\\mathbf{v}_r^{\\mathrm T}$ mit $\\Sigma$ vom Format $m \\times n$.",
+      "originGoalIds": [
+        "099771da-10b1-57e1-9948-019c9341be2f"
+      ],
+      "tags": [
+        "goal:099771da-10b1-57e1-9948-019c9341be2f"
+      ]
+    },
+    {
+      "id": "8366afb8-e2ed-5abe-b8b8-cc4b44d76839",
+      "front": "Wann ist eine Abbildung $T$ linear, und wie bestimmt eine Basis die Abbildung?",
+      "back": "Wenn $T(c\\mathbf{v} + d\\mathbf{w}) = cT(\\mathbf{v}) + dT(\\mathbf{w})$ für alle Vektoren und Zahlen gilt. Dann gilt $T(\\mathbf{0}) = \\mathbf{0}$. Für $\\mathbf{v} = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ in einer Basis gilt $T(\\mathbf{v}) = c_1T(\\mathbf{v}_1) + \\dots + c_nT(\\mathbf{v}_n)$. Steht eine Basis von $\\mathbf{R}^n$ in den Spalten von $W$, lösen die Koordinaten $W\\mathbf{c} = \\mathbf{v}$.",
+      "originGoalIds": [
+        "9d5cda6e-e53f-59ae-887e-256de2f51f11"
+      ],
+      "tags": [
+        "goal:9d5cda6e-e53f-59ae-887e-256de2f51f11"
+      ]
+    },
+    {
+      "id": "2352ec1f-4356-5c20-a009-4bf4a17a98da",
+      "front": "Wie stellst du die Matrix einer linearen Abbildung in einer Basis des Definitionsraums und einer Basis des Zielraums auf?",
+      "back": "Spalte $j$ enthält die Koordinaten von $T(\\mathbf{v}_j)$ in der Basis des Zielraums. Das Produkt der Matrix mit den Eingabekoordinaten ergibt die Ausgabekoordinaten. Die Matrix einer Verkettung ist das Produkt der beiden Matrizen, wenn die Basis des Zielraums der ersten Abbildung mit der Basis des Definitionsraums der zweiten übereinstimmt.",
+      "originGoalIds": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ],
+      "tags": [
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ]
+    },
+    {
+      "id": "96e3a3ae-5383-58d4-877f-e6a2ed2617d6",
+      "front": "Wie lautet die Matrix von $T(\\mathbf{x}) = A\\mathbf{x}$ in der Basis aus den Spalten eines invertierbaren $W$, und in welcher Basis ist sie diagonal?",
+      "back": "Die Matrix ist $B = W^{-1}AW$, ähnlich zu $A$ mit denselben Eigenwerten, derselben Spur und derselben Determinante. Umgekehrt gilt $A = WBW^{-1}$. Eine Basis aus $n$ linear unabhängigen Eigenvektoren von $A$ liefert die Diagonalmatrix $\\Lambda$.",
+      "originGoalIds": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ],
+      "tags": [
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ]
+    },
+    {
+      "id": "c18b8cc9-947e-5a22-a07a-1e059e4804fd",
+      "front": "Wie komprimierst du ein Signal $\\mathbf{x}$ in einer Basis, und welche Koeffizienten behältst du?",
+      "back": "Bestimme $\\mathbf{c} = W^{-1}\\mathbf{x}$, behalte einige Koeffizienten und rekonstruiere $\\hat{\\mathbf{x}}$ aus den behaltenen Anteilen $c_i\\mathbf{w}_i$. In einer orthogonalen Basis gilt $c_i = \\mathbf{w}_i^{\\mathrm T}\\mathbf{x}/\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$, und der quadrierte Fehler ist die Summe der Werte $c_i^2\\,\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$ der weggelassenen Anteile. Behalte deshalb die größten Anteile. In einer nicht orthogonalen Basis können Kreuzterme zwischen den weggelassenen Anteilen hinzukommen. Der Vektor $\\hat{\\mathbf{x}}$ ist dann im Allgemeinen nicht der nächstgelegene Vektor in der linearen Hülle der behaltenen Vektoren.",
+      "originGoalIds": [
+        "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
+      ],
+      "tags": [
+        "goal:f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
+      ]
+    },
+    {
+      "id": "c374a5a0-2504-5475-9dd4-6b509e9987f8",
+      "front": "Welche einseitigen Inversen hat eine Matrix mit vollem Rang, und was ergeben die Produkte in der anderen Reihenfolge?",
+      "back": "Linear unabhängige Spalten: $L = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ mit $LA = I$, und $AL$ ist die Projektion auf $C(A)$. Linear unabhängige Zeilen: $R = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}$ mit $AR = I$, und $RA$ ist die Projektion auf den Zeilenraum.",
+      "originGoalIds": [
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ],
+      "tags": [
+        "goal:ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ]
+    },
+    {
+      "id": "c7d16e9c-61d5-51ea-bc42-9f90f02eea10",
+      "front": "Was ist die Pseudoinverse $A^+$, und was liefert $A^+\\mathbf{b}$?",
+      "back": "Die Pseudoinverse ist $A^+ = V\\Sigma^+U^{\\mathrm T}$, mit $\\frac{1}{\\sigma_i}$ für die von null verschiedenen Singulärwerte in $\\Sigma^+$. Sie bildet jeden Vektor aus $C(A)$ auf genau den Vektor aus $C(A^{\\mathrm T})$ zurück, den $A$ auf ihn abbildet. Sie bildet $N(A^{\\mathrm T})$ auf $\\mathbf{0}$ ab. Der Vektor $A^+\\mathbf{b}$ ist die kürzeste Kleinste-Quadrate-Lösung.",
+      "originGoalIds": [
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ],
+      "tags": [
+        "goal:ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ]
+    },
+    {
+      "id": "a82f7b55-6901-5991-9092-4c7dcd3d6a81",
+      "front": "Wie dividierst du durch eine komplexe Zahl $w \\neq 0$, und was ist $\\lvert z\\rvert$?",
+      "back": "Multipliziere Zähler und Nenner mit $\\bar w$. So erhältst du $\\frac{z}{w} = \\frac{z\\bar w}{\\lvert w\\rvert^2}$ mit reellem Nenner. Für $z = a + bi$ gilt $z\\bar z = a^2 + b^2 = \\lvert z\\rvert^2$, das Quadrat des Abstands des Punkts $(a, b)$ von $0$. Der Betrag ist die nichtnegative Quadratwurzel dieses Abstandsquadrats. Außerdem gilt $\\lvert zw\\rvert = \\lvert z\\rvert\\lvert w\\rvert$.",
+      "originGoalIds": [
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ],
+      "tags": [
+        "goal:136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ]
+    },
+    {
+      "id": "64c7401a-e06e-5681-ae19-9d848162da24",
+      "front": "Welche Lösungen hat $z^n = 1$ für einen positiven ganzzahligen Exponenten, und was ist $w = e^{2\\pi i/n}$?",
+      "back": "Es gibt $n$ Lösungen, alle mit $\\lvert z\\rvert = 1$. Es sind die Potenzen $1, w, \\dots, w^{n-1}$ von $w$. Sie liegen von $1$ aus gleichmäßig verteilt auf dem Einheitskreis, mit $w^n = 1$ und $\\bar w = w^{n-1}$. Für $n = 4$ gilt $w = i$, für $n = 8$ gilt $w = \\frac{1 + i}{\\sqrt{2}}$ und für $n = 3$ gilt $w = \\frac{-1 + i\\sqrt{3}}{2}$. Das kannst du durch Multiplikation prüfen.",
+      "originGoalIds": [
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ],
+      "tags": [
+        "goal:136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ]
+    },
+    {
+      "id": "0e0c2d1f-3b01-5df1-9090-11768437fee8",
+      "front": "Wie bestimmst du die Länge und das Skalarprodukt komplexer Vektoren, und wann ist eine komplexe Matrix unitär?",
+      "back": "Verwende die konjugiert Transponierte. Das Längenquadrat ist $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} = \\lvert z_1\\rvert^2 + \\dots + \\lvert z_n\\rvert^2$ und das Skalarprodukt $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$. Orthogonale Vektoren haben das Skalarprodukt null. Eine quadratische Matrix $U$ ist unitär, wenn $U^{\\mathrm H}U = I$ gilt. Dann gelten $U^{-1} = U^{\\mathrm H}$ und $\\lVert U\\mathbf{x}\\rVert = \\lVert\\mathbf{x}\\rVert$, und ihre Eigenwerte erfüllen $\\lvert\\lambda\\rvert = 1$.",
+      "originGoalIds": [
+        "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+      ],
+      "tags": [
+        "goal:382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+      ]
+    },
+    {
+      "id": "515580c1-0cc7-5ed7-b923-5f8b3895f153",
+      "front": "Warum hat eine hermitesche Matrix mit $A^{\\mathrm H} = A$ reelle Eigenwerte, und warum sind ihre Eigenvektoren zu verschiedenen Eigenwerten orthogonal?",
+      "back": "$\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ ist gleich der dazu konjugiert komplexen Zahl $\\mathbf{x}^{\\mathrm H}A^{\\mathrm H}\\mathbf{x}$, also reell. Aus $A\\mathbf{x} = \\lambda\\mathbf{x}$ mit $\\mathbf{x} \\neq \\mathbf{0}$ folgt der reelle Eigenwert $\\lambda = \\mathbf{x}^{\\mathrm H}A\\mathbf{x}/\\mathbf{x}^{\\mathrm H}\\mathbf{x}$. Für verschiedene reelle Eigenwerte $\\lambda_1 \\neq \\lambda_2$ folgt aus $\\lambda_1\\mathbf{x}^{\\mathrm H}\\mathbf{y} = \\mathbf{x}^{\\mathrm H}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ zwingend $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$. Wählt man eine Orthonormalbasis aus Eigenvektoren, deren Existenz wir ohne Beweis verwenden, gilt $A = U\\Lambda U^{\\mathrm H}$ mit einer unitären Matrix $U$.",
+      "originGoalIds": [
+        "e67f23d0-1071-54cc-a792-6183efdd54db"
+      ],
+      "tags": [
+        "goal:e67f23d0-1071-54cc-a792-6183efdd54db"
+      ]
+    },
+    {
+      "id": "62583d0e-3b67-5ade-8899-d2f15ffa5fe7",
+      "front": "Wie bestimmst du die Fourier-Koeffizienten einer Funktion $f$ auf $[0, 2\\pi]$?",
+      "back": "Für eine reelle Funktion $f$ projizierst du auf die orthogonalen Basisfunktionen. Dabei ist $(f, g)$ das Integral von $fg$. Du erhältst $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$ und $b_k = \\frac{(f, \\sin kx)}{\\pi}$, weil $\\lVert 1\\rVert^2 = 2\\pi$ und $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$ gelten. Die ersten Terme bilden die nächstgelegene Linearkombination, mit dem Abstandsquadrat $\\lVert f\\rVert^2 - 2\\pi a_0^2 - \\pi\\sum(a_k^2 + b_k^2)$.",
+      "originGoalIds": [
+        "4162f580-d1b3-5818-9123-099029c9750e"
+      ],
+      "tags": [
+        "goal:4162f580-d1b3-5818-9123-099029c9750e"
+      ]
+    },
+    {
+      "id": "103d8812-8d17-531b-97a4-4da81f7469d8",
+      "front": "Welche Einträge und welche Inverse hat $F_n$, und wie zerlegt die schnelle Fourier-Transformation die Multiplikation mit dieser Matrix?",
+      "back": "Es gilt $(F_n)_{jk} = w_n^{jk}$ für $j, k = 0, \\dots, n - 1$. Die Spalten sind orthogonal und es gelten $F_n^{\\mathrm H}F_n = nI$ und $F_n^{-1} = \\frac{1}{n}\\bar F_n$. Für $n = 2m$ transformierst du die Koeffizienten mit geradem und mit ungeradem Index getrennt mit $F_m$. Dann gelten $y_j = y'_j + w_n^jy''_j$ und $y_{j+m} = y'_j - w_n^jy''_j$. Wiederholst du die Aufteilung bis zur Größe $1$, erfordert das für $n = 2^{\\ell}$ insgesamt $\\frac{1}{2}n\\log_2 n$ Multiplikationen mit Einträgen der Diagonalmatrizen.",
+      "originGoalIds": [
+        "ac1720f0-c992-592b-83d2-79caf49217d8",
+        "20884d6a-05a0-536f-9ed2-dd489c04d09b"
+      ],
+      "tags": [
+        "goal:ac1720f0-c992-592b-83d2-79caf49217d8",
+        "goal:20884d6a-05a0-536f-9ed2-dd489c04d09b"
+      ]
+    },
     {
       "id": "64179628-21f6-54be-9a5e-ad15539bc7b9",
       "front": "Wie hängen die reellen Eigenwerte einer reellen quadratischen Matrix mit ihren Singulärwerten zusammen? Warum?",
@@ -29,7 +374,7 @@
     {
       "id": "f6f2a5b2-3450-517c-88bb-1c0ee6e74a05",
       "front": "Eine reelle Matrix hat $n$ linear unabhängige Eigenvektoren. Wann klingen die Lösungen von $d\\mathbf{u}/dt = A\\mathbf{u}$ und von $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ ab, auch wenn komplexe Eigenwerte vorkommen?",
-      "back": "Die Lösungen der Differentialgleichung klingen genau dann ab, wenn jeder Eigenwert einen negativen Realteil hat, wie in U11. Die Potenzen klingen genau dann ab, wenn jeder Eigenwert $\\lvert\\lambda\\rvert < 1$ erfüllt, denn $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$ gilt und die Eigenvektoren sind linear unabhängig. Bei einer reellen Matrix gehören zu konjugierten Eigenwerten konjugierte Beiträge. Ein reeller Anfangsvektor liefert deshalb reelle Lösungen.",
+      "back": "Die Lösungen der Differentialgleichung klingen genau dann ab, wenn jeder Eigenwert einen negativen Realteil hat. Die Potenzen klingen genau dann ab, wenn jeder Eigenwert $\\lvert\\lambda\\rvert < 1$ erfüllt, denn $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$ gilt und die Eigenvektoren sind linear unabhängig. Bei einer reellen Matrix gehören zu konjugierten Eigenwerten konjugierte Beiträge. Ein reeller Anfangsvektor liefert deshalb reelle Lösungen.",
       "originGoalIds": [
         "d2e4d5bd-9885-594f-9668-14a93ce7a592"
       ],
