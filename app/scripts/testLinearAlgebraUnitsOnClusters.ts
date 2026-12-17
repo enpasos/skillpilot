@@ -314,8 +314,9 @@ assert.deepEqual(new Set(goal('u11-solve-system').requires),
 assert.deepEqual(new Set(goal('u11-markov-steady-state').requires),
   new Set([goal('u11-markov-matrices').id, goal('u10-difference-equations').id]),
   'Markov trajectories retain the discrete initial-value method')
-assert.deepEqual(new Set(goal('part-3-long-run').requires), new Set([goal('u11-solve-system').id, goal('u15-complex-vectors').id,
-  goal('u13-similar-matrices').id, goal('u10-difference-equations').id]))
+assert.deepEqual(new Set(goal('part-3-long-run').requires), new Set([goal('u11-solve-system').id, goal('u15-fourier-matrix').id,
+  goal('u13-similar-matrices').id, goal('u10-difference-equations').id]),
+  "complex eigenvalues need Euler's formula, which the goal on the Fourier matrix states")
 assert.ok(reaches('part-3-long-run', 'u10-powers'), 'the integrated long-run comparison uses discrete matrix powers')
 assert.deepEqual(goal('u12-symmetric-eigenvalues').requires, [goal('u10-trace-determinant').id],
   'the symmetric eigenspace argument starts from characteristic roots, trace and shifted kernels')
