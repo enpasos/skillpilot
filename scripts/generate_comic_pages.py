@@ -649,6 +649,7 @@ def build_app_index(sets: list[ComicSet]) -> str:
                         "title": comic[lang]["title"],
                         "path": comic_set.comic_page_path(comic, lang),
                         "pdfPath": comic_set.asset_path(comic, lang, "oer.pdf"),
+                        "thumbPath": comic_set.asset_path(comic, lang, "thumb.webp"),
                     }
                     for lang in editions(comic_set, comic)
                 },
@@ -665,6 +666,7 @@ def build_app_index(sets: list[ComicSet]) -> str:
         "  readonly title: string",
         "  readonly path: string",
         "  readonly pdfPath: string",
+        "  readonly thumbPath: string",
         "}",
         "",
         "export interface ComicIndexEntry {",

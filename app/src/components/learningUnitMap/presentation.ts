@@ -8,13 +8,27 @@ const unitTypeLabels = {
   de: { unit: 'Einheit', unitWithAssessments: 'Einheit mit Prüfungen' },
   en: { unit: 'Unit', unitWithAssessments: 'Unit with assessments' },
 } as const
+const courseLevelLabels = {
+  de: { block: 'Baustein', part: 'Teil', course: 'Kurs' },
+  en: { block: 'Building block', part: 'Part', course: 'Course' },
+} as const
 
-export const getEntryKindLabel = (entry: Pick<LearningMapEntry, 'kind' | 'unitType'>, language: 'de' | 'en') =>
-  entry.kind === 'unit' && entry.unitType ? unitTypeLabels[language][entry.unitType] : getKindLabels(language)[entry.kind]
+export const getEntryKindLabel = (entry: Pick<LearningMapEntry, 'kind' | 'unitType' | 'courseLevel'>, language: 'de' | 'en') =>
+  entry.courseLevel ? courseLevelLabels[language][entry.courseLevel]
+    : entry.kind === 'unit' && entry.unitType ? unitTypeLabels[language][entry.unitType] : getKindLabels(language)[entry.kind]
+
+/** The building blocks below an entry of a course. */
+const blockCount = (fixture: LearningMapFixture, entryId: string): number =>
+  (fixture.entries[entryId]?.children ?? []).reduce((count, id) =>
+    count + (fixture.entries[id]?.courseLevel === 'block' ? 1 : blockCount(fixture, id)), 0)
 
 /** What lies in a box, for a map without learning results: its units, else its learning goals. */
 export function entryContentLabel(fixture: LearningMapFixture, entryId: string, language: 'de' | 'en'): string {
-  const { children = [], orientationGoalId } = fixture.entries[entryId]
+  const { children = [], orientationGoalId, courseLevel } = fixture.entries[entryId]
+  if (courseLevel && courseLevel !== 'block') {
+    const blocks = blockCount(fixture, entryId)
+    return language === 'en' ? `${blocks} ${blocks === 1 ? 'building block' : 'building blocks'}` : `${blocks} ${blocks === 1 ? 'Baustein' : 'Bausteine'}`
+  }
   const entries = children.flatMap(id => fixture.entries[id] ?? [])
   const units = entries.filter(entry => entry.children?.length).length
   const goals = entries.filter(entry => entry.kind === 'goal' && entry.id !== orientationGoalId).length

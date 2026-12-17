@@ -8,13 +8,14 @@ import tailwindcss from '@tailwindcss/vite'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { OVERVIEW_BOX_LIMIT } from '../src/components/learningUnitMap/layoutTypes'
+import { comicPageForGoal } from '../src/utils/comicLinks'
 
 // „Lernkarte erkunden“: the Cockpit without signing in, on the real application and the real course. The browser
 // remembers a learner, and nothing about this learner may be read or written.
 const courseId = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
 const course = JSON.parse(await readFile(new URL(
   '../../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', import.meta.url), 'utf8')) as {
-  landscapeId: string; goals: { id: string; title: string; type?: string; contains?: string[]; tags?: string[]; learningUnit?: unknown }[] }
+  landscapeId: string; goals: { id: string; title: string; type?: string; contains?: string[]; tags?: string[]; learningUnit?: { promise: string } }[] }
 assert.equal(course.landscapeId, courseId)
 const byId = new Map(course.goals.map(goal => [goal.id, goal]))
 const isUnit = (id: string) => Boolean(byId.get(id)?.learningUnit)
@@ -26,6 +27,9 @@ const unit = units(part)[0]
 /** The map names a declared unit by its landscape and goal, and a goal by its own ID. */
 const entryId = (id: string) => isUnit(id) ? `__unit__:learning-unit:${courseId}:${id}` : id
 const ordinary = byId.get(unit)!.contains!.filter(id => !byId.get(id)?.contains?.length)[1]
+const blocks = course.goals.filter(goal => goal.learningUnit && !units(goal.id).length).length
+const comics = byId.get(unit)!.contains!.flatMap(id => comicPageForGoal(id, 'de') ?? [])
+assert.ok(comics.length > 1, 'the building block has idea comics')
 
 const cacheDir = await mkdtemp(join(tmpdir(), 'skillpilot-public-map-'))
 const server = await createServer({
@@ -76,16 +80,23 @@ try {
       await board(top.id).waitFor()
     }
     await box(top.id).waitFor()
+    assert.match(await box(top.id).locator('.lum-node-meta').innerText(), new RegExp(`^Kurs · ${blocks} Bausteine`))
     assert.equal(new URL(page.url()).searchParams.get('map'), '1')
     assert.equal(await dialog.locator('.lum-node').count(), 1, 'the map starts above the course')
     assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'nothing is above the start')
     await openCourse()
     await page.getByRole('button', { name: 'Zurück zu: Lernziele', exact: true }).click()
     await openCourse()
-    assert.match(await box(part).locator('.lum-node-meta').innerText(), new RegExp(`${units(part).length} Einheiten`), 'a box says what it holds')
+    assert.match(await box(part).locator('.lum-node-meta').innerText(), new RegExp(`^Teil · ${units(part).length} Bausteine`), 'a box says what it holds')
+    const question = page.getByTestId('learning-map-question'), questionSwitch = page.getByTestId('learning-map-question-switch')
+    const comicRow = page.getByTestId('learning-map-comics'), comicsSwitch = page.getByTestId('learning-map-comics-switch')
+    assert.equal(await question.count() + await questionSwitch.count(), 0, 'the course states what it offers, not a question')
 
     await box(part).locator('.lum-node-open').click()
     await board(part).waitFor()
+    assert.equal(await question.innerText(), `Die große Frage: ${byId.get(part)!.learningUnit!.promise}`, 'a part asks its big question')
+    assert.equal(await comicsSwitch.count(), 0, 'a part holds building blocks, not comics')
+    assert.match(await box(unit).locator('.lum-node-meta').innerText(), /^Baustein · \d+ Lernziele/u)
     const lefts = new Set(await dialog.locator('.react-flow__node').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().x))))
     if (phone) assert.equal(lefts.size, 1, 'a phone reads the map in one column')
     else {
@@ -104,6 +115,30 @@ try {
 
     await box(unit).locator('.lum-node-open').click()
     await board(unit).waitFor()
+    assert.equal(await question.innerText(), `Die große Frage: ${byId.get(unit)!.learningUnit!.promise}`, 'a building block asks its big question')
+    assert.deepEqual(await comicRow.locator('a').evaluateAll(links => links.map(link => [link.getAttribute('href'),
+      link.querySelector('img')!.getAttribute('src'), link.querySelector('strong')!.textContent])),
+    comics.map(comic => [comic.path, comic.thumbPath, comic.title]), 'the comics of its goals stand in a row below the board')
+    // Each switch gives its row's height to the board; the choice stays after reloading.
+    const boardHeight = async () => (await dialog.locator('.lum-flow').boundingBox())!.height
+    const withBoth = await boardHeight()
+    await comicsSwitch.click()
+    await board(unit).waitFor()
+    const withQuestion = await boardHeight()
+    await questionSwitch.click()
+    await board(unit).waitFor()
+    assert.ok(withBoth < withQuestion && withQuestion < await boardHeight(), 'hiding the comics and the question makes the board higher')
+    await page.reload()
+    await openCourse()
+    await box(part).locator('.lum-node-open').click()
+    await board(part).waitFor()
+    await box(unit).locator('.lum-node-open').click()
+    await board(unit).waitFor()
+    assert.equal(await question.count() + await comicRow.count(), 0, 'the question and the comics stay hidden after reloading')
+    assert.deepEqual([await questionSwitch.getAttribute('aria-pressed'), await comicsSwitch.getAttribute('aria-pressed')], ['false', 'false'])
+    await questionSwitch.click()
+    await comicsSwitch.click()
+    await Promise.all([question.waitFor(), comicRow.waitFor(), board(unit).waitFor()])
     await box(ordinary).locator('.lum-node-main').click()
     await dialog.locator(`.lum-node[data-entry-id="${ordinary}"].is-focused`).waitFor()
     assert.equal(await dialog.evaluate((element: HTMLDialogElement) => element.open), true, 'the first click only selects')
@@ -152,7 +187,7 @@ try {
     assert.deepEqual(errors, [])
     await context.close()
   }
-  console.log('Public learning map passed: entry without signing in, levels, wrapping, one column on a phone, PDF, goal, way out; no learner is read or written.')
+  console.log('Public learning map passed: entry without signing in, levels, big questions and idea comics with their switches, wrapping, one column on a phone, PDF, goal, way out; no learner is read or written.')
 } finally {
   await browser.close()
   await server.close()

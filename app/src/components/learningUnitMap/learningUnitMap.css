@@ -174,6 +174,21 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 .lum-sheet-error { margin: 0 6px; font-size: 11px; color: #9a5d5d; }
 .lum-control-divider { height: 15px; width: 1px; background: var(--lum-line); margin: 0 3px; }
 /* Keep both the controls and the interactive overview outside the pannable drawing. */
+/* The big question of a course unit stands in a row of its own, so that it never covers a box. Below the top level
+   the button to the level above stands in the same row (212 px wide and 16 px from the edge). */
+.lum-question { flex-shrink: 0; margin: 0; padding: 12px 48px 6px; text-align: center; text-wrap: balance; font-size: 19px; line-height: 1.35; }
+.lum-question--below-top { min-height: 52px; padding-inline: 244px; }
+/* A formula of the question stays on one line. */
+.lum-question .katex { white-space: nowrap; }
+.lum-comics { flex-shrink: 0; display: flex; justify-content: center; padding: 0 20px 6px; }
+.lum-comics > ul { display: flex; gap: 12px; max-width: 100%; margin: 0; padding: 2px; list-style: none; overflow-x: auto; touch-action: pan-x; }
+.lum-comics a { display: flex; gap: 10px; width: 264px; height: 100%; padding: 6px; border: 1px solid var(--lum-control-line); border-radius: 6px; background: var(--lum-surface); color: var(--lum-ink); text-decoration: none; }
+.lum-comics a:hover { border-color: var(--lum-edge-highlight); background: var(--lum-hover); }
+.lum-comics a:focus-visible { outline: 2px solid var(--lum-edge-highlight); outline-offset: 1px; }
+.lum-comics img { flex-shrink: 0; width: 72px; height: 128px; border-radius: 3px; background: #fff; }
+.lum-comics a > span { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding-top: 2px; }
+.lum-comics strong { font-size: 12px; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 13 5 5; }
+.lum-comics small { font-size: 10.5px; line-height: 1.3; color: var(--lum-meta); }
 .lum-map-bottom-bar { display: flex; align-items: center; gap: 12px; padding: 3px 20px 4px; flex-shrink: 0; }
 .lum-map-footer { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1px 18px; pointer-events: none; }
 .lum-map-hint { color: var(--lum-faint); font-size: 10px; pointer-events: auto; }
@@ -207,10 +222,15 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   .lum-map-summary h1 { font-size: 12px; }
   .lum-map-summary > span { font-size: 9px; }
   .lum-workspace { flex-direction: column; }
-  .lum-map-bottom-bar { gap: 5px 8px; padding: 3px 8px 4px; }
-  .lum-map-footer { gap: 1px 6px; }
+  /* Beside the controls the hint keeps at most two lines; with less room it moves below them. */
+  .lum-map-bottom-bar { flex-wrap: wrap; gap: 5px 8px; padding: 3px 8px 4px; }
+  .lum-map-footer { min-width: 72px; gap: 1px 6px; }
   .lum-map-hint { font-size: 8px; }
   .lum-map-hint > .lum-map-hint-wheel { display: none; }
+  .lum-question, .lum-question--below-top { min-height: 0; padding: 8px 12px 4px; font-size: 15px; }
+  .lum-comics { justify-content: flex-start; padding: 0 8px 6px; }
+  /* As wide as on a laptop: long titles keep the row low, and the next card shows that the row scrolls. */
+  .lum-comics img { width: 45px; height: 80px; }
   .lum-connections--rows .lum-rail-copy > small { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
   .lum-order-legend { gap: 2px 8px; font-size: 8.5px; }
   /* The legend already says how the arrows read; both lines do not fit beside the overview map. */
