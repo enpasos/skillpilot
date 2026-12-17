@@ -3934,10 +3934,19 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
 
         var selected = learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(section));
         var physicsScope = learners.getPlanningScope(learnerId, physics).scopeAtomicGoalIds();
-        // Complete: every Physics goal of the learner that the section names directly is selected.
+        // Only the whole phase includes the joint closing task. The four single exams stay
+        // addressable but are voluntary when the learner plans the whole phase.
+        var direct = compositionViews.resolveStructureReference(section).referencedGoalIds().stream()
+                .filter(physicsScope::contains).toList();
+        if ("physics-sl-unit-e".equals(structure)) {
+            assertThat(selected).contains("eb19a416-1df6-5016-b7ef-1f0b99d42c46");
+            assertThat(direct.stream().filter(id -> !selected.contains(id)).toList()).containsExactlyInAnyOrder(
+                    "cd182a3c-be23-5f5a-87f6-0898ea16cb74", "74cc92a7-129c-5ba0-a4cc-96d89b68b458",
+                    "092df3f3-a556-547b-a9cc-3c50e9bbedc2", "235a6d5f-efc1-5c67-8cf4-c7301c82f6de");
+        } else {
+            assertThat(selected).containsAll(direct);
+        }
         assertThat(selected).doesNotContainAnyElementsOf(integrals).isSubsetOf(physicsScope)
-                .containsAll(compositionViews.resolveStructureReference(section).referencedGoalIds().stream()
-                        .filter(physicsScope::contains).toList())
                 .hasSizeGreaterThanOrEqualTo(20)
                 .allSatisfy(id -> assertThat(landscapeDefinitions.getLandscapeIdForGoal(id)).isEqualTo(physics));
         var day = java.time.LocalDate.of(2026, 11, 26);
