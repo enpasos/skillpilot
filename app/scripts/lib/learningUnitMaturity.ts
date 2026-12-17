@@ -41,12 +41,6 @@ export interface AuditedOffering {
     }
   }[]
 }
-export interface ScopeBaseline {
-  currentM7: boolean
-  expectedGoalIds: string[]
-  verifiedGoalIds: string[]
-}
-
 function sameIds(actual: readonly string[], expected: readonly string[]): boolean {
   const expectedSet = new Set(expected)
   return expectedSet.size === expected.length && new Set(actual).size === actual.length
@@ -126,14 +120,4 @@ export function evaluateOfferingCoverage(landscapeId: string,
   }
   return { landscapeId, validatedOfferings: validatedOfferings.sort(), openOfferingIds: openOfferingIds.sort(),
     openUnits, fullScope: correctScope && !openOfferingIds.length }
-}
-
-export function evaluateUnitMaturity(landscapeId: string, baseline: ScopeBaseline,
-  expected: ExpectedOffering[], audited: AuditedOffering[]) {
-  const coverage = evaluateOfferingCoverage(landscapeId, expected, audited)
-  const scopedUnderstanding = [...new Set(expected.flatMap(offer => offer.units.flatMap(unit => unit.understandingGoalIds)))]
-  const baselineReady = baseline.expectedGoalIds.every(id => typeof id === 'string' && id.trim().length > 0)
-    && sameIds(scopedUnderstanding, baseline.expectedGoalIds) && baseline.currentM7 && baseline.expectedGoalIds.length > 0
-    && sameIds(baseline.verifiedGoalIds, baseline.expectedGoalIds)
-  return { ...coverage, baselineReady, awardedM8: baselineReady && coverage.fullScope }
 }

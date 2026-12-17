@@ -24,7 +24,7 @@ const reviewedMaterials: Record<string, string> = {
   [sliderTask]: 'a3c5842e3cbb8adba4a6ec2d9bbb3d0d7b817e7c64d757aeae2e0f2976beaa6e',
   [accelerationTask]: 'ee8df70c6cc77906c88ae1132385c545e139f7ac967467eb3f6b7bc873bec097',
   [matrixTask]: '26cd3223de2b3c350e839378e0496215a4f5a00bb68bedaa59c41c42f296e1e3',
-  [compressionTask]: '30996879d50c7088b566eef70cf688f7e99cc764e76877cec139f78519354883',
+  [compressionTask]: 'd592f4521045b3b871fa7038a1f84ea9ee4622247696c02d2087971c901a49e3',
 }
 
 function reviewedTask(catalog: SkillLandscape, offered: ReadonlySet<string>, id: string) {

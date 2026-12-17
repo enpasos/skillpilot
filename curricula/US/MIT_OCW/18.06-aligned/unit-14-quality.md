@@ -1,5 +1,7 @@
 # U14 quality card · Linear transformations, change of basis, compression and the pseudoinverse
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 > Scoring update, 12 December 2026: the [current scoring review](scoring-review-2026-12-12.md) supersedes the minor-slip deductions of the historical trials below. With the mathematical core visibly correct, a minor slip costs at most 0.5 points once, without follow-on deductions. Task data, rubric step maxima and pass marks are unchanged.
 
 ## Revised U14 assessment edition · 13 December 2026

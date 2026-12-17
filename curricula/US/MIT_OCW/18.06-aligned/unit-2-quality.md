@@ -1,5 +1,7 @@
 # U2 quality card · Matrix multiplication and inverses
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 The 13 December edition revises both tasks and their scoring. The block square uses noncommuting blocks. The inverse task requires an upward elimination step to reach the pass mark. The current unit has seven cards. Both bridge examples and the two assessment editions have been checked in German and English. [Current learning path and scoring](reviews/understanding/u2-synthesis.md) · [Visual review](reviews/understanding/u2-visuals.md)
 
 > Current scoring notice · 12 December 2026: the [dated scoring review](scoring-review-2026-12-12.md) supersedes the whole-point deductions for minor slips in the historical trials below. Minor slips with a visibly correct mathematical core cost at most 0.5 points once, without follow-on deductions. Current omission trials and the specific rubric repairs are recorded there; historical acceptance and learner-trial status are preserved.

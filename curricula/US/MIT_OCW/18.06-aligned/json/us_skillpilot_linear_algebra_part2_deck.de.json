@@ -1,9 +1,292 @@
 {
   "schemaVersion": 2,
   "deckId": "us_skillpilot_linear_algebra_part2",
-  "title": "Lernkarten · Zusammenhänge zwischen den Einheiten von Teil II",
+  "title": "Lernkarten · Teil II",
   "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
   "cards": [
+    {
+      "id": "18a8c93d-ba72-5b49-a903-1c486bba890f",
+      "front": "Wann sind zwei Vektoren $\\mathbf{x}$ und $\\mathbf{y}$ aus $\\mathbf{R}^n$ orthogonal, und was folgt für die Längen?",
+      "back": "Sie sind orthogonal, wenn $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$ gilt. Genau dann gilt $\\|\\mathbf{x}\\|^2 + \\|\\mathbf{y}\\|^2 = \\|\\mathbf{x} + \\mathbf{y}\\|^2$ nach dem Satz des Pythagoras.",
+      "originGoalIds": [
+        "8414a743-eefe-5e8e-bec3-87cf1d3837a9"
+      ],
+      "tags": [
+        "goal:8414a743-eefe-5e8e-bec3-87cf1d3837a9"
+      ]
+    },
+    {
+      "id": "c070c642-7e06-5b8c-a9d8-3d81ad3ae351",
+      "front": "Welche Unterräume einer $m \\times n$-Matrix $A$ sind zueinander orthogonal?",
+      "back": "Der Nullraum $N(A)$ und der Zeilenraum $C(A^{\\mathrm T})$ in $\\mathbf{R}^n$ sowie der linke Nullraum $N(A^{\\mathrm T})$ und der Spaltenraum $C(A)$ in $\\mathbf{R}^m$. Aus $A\\mathbf{x} = \\mathbf{0}$ folgt, dass $\\mathbf{x}$ zu jeder Zeile orthogonal ist.",
+      "originGoalIds": [
+        "78cd130e-e9fe-5f15-81f9-1291833533fe"
+      ],
+      "tags": [
+        "goal:78cd130e-e9fe-5f15-81f9-1291833533fe"
+      ]
+    },
+    {
+      "id": "c566cef9-f32a-5b6a-83e2-6c6e4327a17b",
+      "front": "Was ist das orthogonale Komplement des Zeilenraums von $A$, und wie addieren sich die Dimensionen?",
+      "back": "Es ist der Nullraum $N(A)$, also die Menge aller zu den Zeilen orthogonalen Vektoren. Die Dimensionen $r$ und $n - r$ ergeben zusammen $n$.",
+      "originGoalIds": [
+        "bd1ef377-6c4c-5364-afff-c2c8abc1821b"
+      ],
+      "tags": [
+        "goal:bd1ef377-6c4c-5364-afff-c2c8abc1821b"
+      ]
+    },
+    {
+      "id": "e46e016d-2832-532c-86a3-b15b4d0527ec",
+      "front": "Unter welcher Bedingung ist $A^{\\mathrm T}A$ invertierbar?",
+      "back": "Genau dann, wenn die Spalten von $A$ linear unabhängig sind, denn $A^{\\mathrm T}A$ und $A$ haben denselben Nullraum.",
+      "originGoalIds": [
+        "00a19968-f0d5-5e88-9aa1-3593075692ac"
+      ],
+      "tags": [
+        "goal:00a19968-f0d5-5e88-9aa1-3593075692ac"
+      ]
+    },
+    {
+      "id": "4decab0c-1cd8-5088-b1df-1d8b67a04baf",
+      "front": "Welche Gleichungen bestimmen die Projektion $\\mathbf{p} = A\\hat{\\mathbf{x}}$ von $\\mathbf{b}$ auf $C(A)$, und warum?",
+      "back": "Es gelten die Normalgleichungen $A^{\\mathrm T}A\\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$, denn der Fehlervektor $\\mathbf{b} - A\\hat{\\mathbf{x}}$ muss zu jeder Spalte von $A$ orthogonal sein.",
+      "originGoalIds": [
+        "9fe43b35-ead9-56c0-b51f-a49955ab9074"
+      ],
+      "tags": [
+        "goal:9fe43b35-ead9-56c0-b51f-a49955ab9074"
+      ]
+    },
+    {
+      "id": "6dcac46f-934f-5a71-8822-d3a147178853",
+      "front": "Wie lautet die Projektionsmatrix auf $C(A)$ bei linear unabhängigen Spalten, und welche zwei Eigenschaften hat sie?",
+      "back": "Bei linear unabhängigen Spalten gilt $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$. Für die Gerade durch einen Vektor $\\mathbf{a}$ ungleich null ergibt sich $\\mathbf{a}\\mathbf{a}^{\\mathrm T}/\\mathbf{a}^{\\mathrm T}\\mathbf{a}$. Die Projektionsmatrix ist symmetrisch, $P^{\\mathrm T} = P$, und es gilt $P^2 = P$.",
+      "originGoalIds": [
+        "96f30cd1-5100-538d-8afb-34ce59bd8221"
+      ],
+      "tags": [
+        "goal:96f30cd1-5100-538d-8afb-34ce59bd8221"
+      ]
+    },
+    {
+      "id": "73eeef96-a044-502b-81d4-fb96d65221f8",
+      "front": "Du projizierst $\\mathbf{b}$ auf die Gerade durch einen Vektor $\\mathbf{a}$ ungleich null. Was ist der Koeffizient und was ist der Projektionsvektor?",
+      "back": "Der Koeffizient ist die Zahl $c = (\\mathbf{a}^{\\mathrm T}\\mathbf{b})/(\\mathbf{a}^{\\mathrm T}\\mathbf{a})$. Der Projektionsvektor ist $c\\mathbf{a}$. Zur Probe hat der Rest $\\mathbf e=\\mathbf b-c\\mathbf a$ das Skalarprodukt $\\mathbf a^{\\mathrm T}\\mathbf e=0$, auch wenn er selbst der Nullvektor ist.",
+      "originGoalIds": [
+        "f650ceda-a170-571f-9c78-655ab9821d96"
+      ],
+      "tags": [
+        "goal:f650ceda-a170-571f-9c78-655ab9821d96"
+      ]
+    },
+    {
+      "id": "313677f9-8e48-5601-afea-6a3cc4166b5b",
+      "front": "Was minimiert eine Kleinste-Quadrate-Lösung $\\hat{\\mathbf{x}}$ von $A\\mathbf{x} = \\mathbf{b}$, und welche Gleichungen bestimmen sie?",
+      "back": "Sie minimiert $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$, die Summe der Fehlerquadrate. Sie löst $A^{\\mathrm T}A\\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$, und $A\\hat{\\mathbf{x}}$ ist die Projektion von $\\mathbf{b}$ auf $C(A)$.",
+      "originGoalIds": [
+        "228639dc-0c39-5266-a6ea-7ac250441d83"
+      ],
+      "tags": [
+        "goal:228639dc-0c39-5266-a6ea-7ac250441d83"
+      ]
+    },
+    {
+      "id": "c9664d77-7515-594c-b000-50682e550ad2",
+      "front": "Welche zwei Gleichungen bestimmen die Ausgleichsgerade $b = C + Dt$ zu den Punkten $(t_i, b_i)$, $i = 1, \\dots, m$?",
+      "back": "Es gelten $mC + (\\sum t_i)D = \\sum b_i$ und $(\\sum t_i)C + (\\sum t_i^2)D = \\sum t_ib_i$, die Normalgleichungen für die Einsenspalte und die Spalte der Zeitpunkte.",
+      "originGoalIds": [
+        "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+      ],
+      "tags": [
+        "goal:d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+      ]
+    },
+    {
+      "id": "c85b3664-17f1-54da-9a65-fdb145f747e7",
+      "front": "Was sagt $Q^{\\mathrm T}Q = I$ über $Q$ aus, und was gilt zusätzlich, wenn $Q$ quadratisch ist?",
+      "back": "Die Spalten von $Q$ sind orthonormal. Eine quadratische Matrix $Q$ ist dann orthogonal: $Q^{\\mathrm T} = Q^{-1}$, also gilt auch $QQ^{\\mathrm T} = I$.",
+      "originGoalIds": [
+        "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
+      ],
+      "tags": [
+        "goal:e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
+      ]
+    },
+    {
+      "id": "9c405eec-4bbb-5550-8c1c-f4db9b129890",
+      "front": "Was sind $\\hat{\\mathbf{x}}$, $\\mathbf{p}$ und $P$, wenn die Spalten von $Q$ orthonormal sind?",
+      "back": "Die drei Ausdrücke lauten $\\hat{\\mathbf{x}} = Q^{\\mathrm T}\\mathbf{b}$, $\\mathbf{p} = (\\mathbf{q}_1^{\\mathrm T}\\mathbf{b})\\mathbf{q}_1 + \\dots + (\\mathbf{q}_n^{\\mathrm T}\\mathbf{b})\\mathbf{q}_n$ und $P = QQ^{\\mathrm T}$.",
+      "originGoalIds": [
+        "d7420c0d-a0b1-547f-aadb-55047cc51350"
+      ],
+      "tags": [
+        "goal:d7420c0d-a0b1-547f-aadb-55047cc51350"
+      ]
+    },
+    {
+      "id": "3466c469-a404-54d9-b2d4-a301bb686559",
+      "front": "Wie macht das Gram-Schmidt-Verfahren den zweiten Vektor $\\mathbf{b}$ zum ersten Vektor $\\mathbf{A} = \\mathbf{a}$ orthogonal?",
+      "back": "Es zieht die Projektion von $\\mathbf{b}$ auf die Gerade durch $\\mathbf{A}$ ab: $\\mathbf{B} = \\mathbf{b} - \\frac{\\mathbf{A}^{\\mathrm T}\\mathbf{b}}{\\mathbf{A}^{\\mathrm T}\\mathbf{A}}\\mathbf{A}$. Du kannst am Ende oder nach jedem Schritt normieren. Mit der bereits normierten Richtung $\\mathbf q_1$ ziehst du $(\\mathbf q_1^{\\mathrm T}\\mathbf b)\\mathbf q_1$ ab.",
+      "originGoalIds": [
+        "00c5180c-f41a-5a3e-84fa-65035cc042df"
+      ],
+      "tags": [
+        "goal:00c5180c-f41a-5a3e-84fa-65035cc042df"
+      ]
+    },
+    {
+      "id": "9da4f64b-2599-5e3a-90b7-9ca7c5bcc043",
+      "front": "Warum ist $R$ in $A = QR$ eine obere Dreiecksmatrix?",
+      "back": "Die Einträge sind $\\mathbf{q}_i^{\\mathrm T}\\mathbf{a}_j$. Jeder Vektor $\\mathbf{q}_i$ ist zu den früheren Spalten $\\mathbf{a}_1, \\dots, \\mathbf{a}_{i-1}$ orthogonal.",
+      "originGoalIds": [
+        "7c59107d-6dfb-596a-9d7c-9532891b36ed"
+      ],
+      "tags": [
+        "goal:7c59107d-6dfb-596a-9d7c-9532891b36ed"
+      ]
+    },
+    {
+      "id": "712f1c41-e935-548b-aa5b-45f4cc418c3b",
+      "front": "Welche drei Eigenschaften legen die Determinante einer quadratischen Matrix fest?",
+      "back": "Es gilt $\\det I = 1$. Vertauschst du zwei Zeilen, kehrt sich das Vorzeichen um. In jeder einzelnen Zeile ist die Determinante linear, solange die übrigen Zeilen fest bleiben.",
+      "originGoalIds": [
+        "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+      ],
+      "tags": [
+        "goal:e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+      ]
+    },
+    {
+      "id": "2415db70-94db-5442-ad8d-e2ac917d22fe",
+      "front": "Wie erhältst du $\\det A$ einer $n \\times n$-Matrix $A$ durch Elimination, und wann gilt $\\det A = 0$?",
+      "back": "Bei Elimination ohne Zeilenskalierung gilt: Gibt es $n$ Pivots, ist $\\det A$ ihr Produkt mit einem Faktor $-1$ für jede Zeilenvertauschung. Das Abziehen von Zeilenvielfachen ändert die Determinante nicht. Entsteht eine Nullzeile, gibt es weniger als $n$ Pivots und es gilt $\\det A = 0$. Das ist genau dann der Fall, wenn $A$ singulär ist. Verwendest du eine Skalierung um $s\\ne0$, teilst du das Ergebnis durch $s$, um die frühere Determinante zu erhalten.",
+      "originGoalIds": [
+        "7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
+      ],
+      "tags": [
+        "goal:7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
+      ]
+    },
+    {
+      "id": "d29d5b27-819b-53af-a8d0-f849c07967ba",
+      "front": "Wie lauten $\\det AB$, $\\det A^{-1}$ und $\\det A^{\\mathrm T}$ für gleich große quadratische Matrizen $A$ und $B$, wenn $A$ für den Ausdruck $A^{-1}$ als invertierbar vorausgesetzt wird?",
+      "back": "$(\\det A)(\\det B)$, $1/\\det A$ und $\\det A$.",
+      "originGoalIds": [
+        "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85"
+      ],
+      "tags": [
+        "goal:1a7cb3ab-cee9-5b26-badd-019d7c5b4e85"
+      ]
+    },
+    {
+      "id": "21256260-f4c7-5a6a-81e4-c751df96d88a",
+      "front": "Welche Produkte kommen in der Leibniz-Formel für eine $n \\times n$-Determinante vor, und wie lautet die Entwicklung nach Kofaktoren entlang der Zeile $i$?",
+      "back": "Die $n!$ Produkte mit je einem Eintrag aus jeder Zeile und jeder Spalte. Jedes trägt das Vorzeichen seiner Permutationsmatrix. Es gilt $\\det A = a_{i1}C_{i1} + \\dots + a_{in}C_{in}$ mit $C_{ij} = (-1)^{i+j}\\det M_{ij}$. Dabei entsteht $M_{ij}$ aus $A$ durch Streichen von Zeile $i$ und Spalte $j$.",
+      "originGoalIds": [
+        "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "dbad4786-edc2-5056-a590-97dda2f80606"
+      ],
+      "tags": [
+        "goal:07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "goal:dbad4786-edc2-5056-a590-97dda2f80606"
+      ]
+    },
+    {
+      "id": "19a092ac-d453-5dd9-8410-486295ae477f",
+      "front": "Wie erhältst du mit Kofaktoren die Inverse $A^{-1}$ und die Lösung von $A\\mathbf{x} = \\mathbf{b}$ für eine quadratische Matrix $A$ mit $\\det A \\neq 0$?",
+      "back": "$A^{-1} = C^{\\mathrm T}/\\det A$, wobei die Kofaktormatrix transponiert wird. Die cramersche Regel lautet $x_j = \\det B_j/\\det A$. Für $B_j$ nimmst du $A$ und ersetzt die Spalte $j$ durch $\\mathbf{b}$.",
+      "originGoalIds": [
+        "549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "7436cd38-d45c-556a-a5f2-232db16f5dc4"
+      ],
+      "tags": [
+        "goal:549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "goal:7436cd38-d45c-556a-a5f2-232db16f5dc4"
+      ]
+    },
+    {
+      "id": "94f5c274-add0-5c54-961e-6740898d99cf",
+      "front": "Welchen Flächeninhalt hat das Parallelogramm mit den Kanten $(a,b)$ und $(c,d)$ und welches Volumen hat der Spat, dessen drei Kanten die Zeilen einer $3\\times3$-Matrix $A$ sind?",
+      "back": "$|ad - bc|$ beziehungsweise $|\\det A|$.",
+      "originGoalIds": [
+        "1e83de1e-9574-5e17-8e49-45a9adb7225a"
+      ],
+      "tags": [
+        "goal:1e83de1e-9574-5e17-8e49-45a9adb7225a"
+      ]
+    },
+    {
+      "id": "2640bb33-40d9-5c41-bd95-dd03488c594e",
+      "front": "Wann ist ein Vektor $\\mathbf{x}$ ungleich null ein Eigenvektor einer quadratischen Matrix $A$, und welche Eigenvektoren gehören zum Eigenwert $0$?",
+      "back": "Wenn $A\\mathbf{x} = \\lambda\\mathbf{x}$ für eine Zahl $\\lambda$ gilt, seinen Eigenwert. Für $\\lambda = 0$ sind das die Vektoren ungleich null in $N(A)$. Daher ist $0$ genau dann ein Eigenwert, wenn $A$ singulär ist.",
+      "originGoalIds": [
+        "30cb20ef-76da-5c34-a777-fe936c986660"
+      ],
+      "tags": [
+        "goal:30cb20ef-76da-5c34-a777-fe936c986660"
+      ]
+    },
+    {
+      "id": "f0b1a538-fa9f-577d-afee-fc4e95559a40",
+      "front": "Welche Gleichung liefert die Eigenwerte einer quadratischen Matrix $A$, und wo liegen ihre Eigenvektoren?",
+      "back": "$\\det(A - \\lambda I) = 0$, denn eine Lösung ungleich null von $(A - \\lambda I)\\mathbf{x} = \\mathbf{0}$ setzt voraus, dass $A - \\lambda I$ singulär ist. Für jeden Eigenwert sind die Eigenvektoren die Vektoren ungleich null in $N(A - \\lambda I)$.",
+      "originGoalIds": [
+        "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
+      ],
+      "tags": [
+        "goal:cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
+      ]
+    },
+    {
+      "id": "46fc8226-94fc-572a-88f2-f27e27a2a651",
+      "front": "Was ergeben Summe und Produkt aller komplexen Eigenwerte einer reellen $n\\times n$-Matrix $A$, wenn jeder mit seiner algebraischen Vielfachheit gezählt wird?",
+      "back": "Ihre Summe ist die Spur $a_{11} + \\dots + a_{nn}$, ihr Produkt ist $\\det A$.",
+      "originGoalIds": [
+        "28654f60-be3f-51e6-aeec-0d35aa63bb07"
+      ],
+      "tags": [
+        "goal:28654f60-be3f-51e6-aeec-0d35aa63bb07"
+      ]
+    },
+    {
+      "id": "13b5ffbf-e6ca-52b9-bda0-fde5bb070189",
+      "front": "Gilt $A\\mathbf{x} = \\lambda\\mathbf{x}$ für ein $\\mathbf{x}$ ungleich null, wie wirkt $A + cI$ auf $\\mathbf{x}$, und wann funktioniert dasselbe für $A + B$?",
+      "back": "$(A + cI)\\mathbf{x} = (\\lambda + c)\\mathbf{x}$. Der Eigenvektor bleibt gleich und hat den Eigenwert $\\lambda + c$. Bei $A + B$ gilt das für einen gemeinsamen Eigenvektor von $A$ und $B$. Teilen sie eine Eigenvektorbasis, gilt es für alle Eigenwerte. Ohne diese Basis ergeben sich die Eigenwerte von $A + B$ im Allgemeinen nicht als solche Summen.",
+      "originGoalIds": [
+        "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
+      ],
+      "tags": [
+        "goal:c2fc0019-59a7-5882-872b-7ecb5c5ee124"
+      ]
+    },
+    {
+      "id": "65114025-e363-5252-967d-055da2d9668d",
+      "front": "Wann ist eine reelle $n\\times n$-Matrix $A$ über den reellen Zahlen diagonalisierbar?",
+      "back": "Genau dann, wenn sie $n$ linear unabhängige reelle Eigenvektoren hat. Sie bilden die Spalten von $S$, und in $\\Lambda$ stehen die Eigenwerte in derselben Reihenfolge. $n$ verschiedene reelle Eigenwerte genügen. Hat ein mehrfacher Eigenwert weniger linear unabhängige reelle Eigenvektoren als seine algebraische Vielfachheit angibt, geht es nicht. Eine Drehung in der Ebene, deren Winkel kein ganzzahliges Vielfaches von $\\pi$ ist, hat gar keine reellen Eigenvektoren.",
+      "originGoalIds": [
+        "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+        "c5edbcd4-7568-569a-9981-682d356c0f13"
+      ],
+      "tags": [
+        "goal:db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+        "goal:c5edbcd4-7568-569a-9981-682d356c0f13"
+      ]
+    },
+    {
+      "id": "8a7bcb2e-f085-5ca0-b2f9-d01a4cee3c96",
+      "front": "Was sind für eine diagonalisierbare Matrix $A = S\\Lambda S^{-1}$ der Ausdruck $A^k$ und die Lösung von $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$?",
+      "back": "$A^k = S\\Lambda^kS^{-1}$ und $\\mathbf{u}_k = c_1\\lambda_1^k\\mathbf{x}_1 + \\dots + c_n\\lambda_n^k\\mathbf{x}_n$, wobei $\\mathbf{u}_0 = c_1\\mathbf{x}_1 + \\dots + c_n\\mathbf{x}_n$.",
+      "originGoalIds": [
+        "c2835cd9-1fa9-572f-b063-16375517c62b",
+        "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
+      ],
+      "tags": [
+        "goal:c2835cd9-1fa9-572f-b063-16375517c62b",
+        "goal:c4be0896-3ff0-5d8e-b851-c8146ff8435c"
+      ]
+    },
     {
       "id": "ee578d55-a845-5495-93c1-0015400811c7",
       "front": "Welche Eigenwerte kann eine quadratische Matrix mit $P^2 = P$ haben? Warum?",

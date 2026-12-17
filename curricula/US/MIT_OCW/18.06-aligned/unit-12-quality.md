@@ -1,5 +1,7 @@
 # U12 quality card · Symmetric and positive definite matrices
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 In the revised symmetric-matrix paper the two pivot lists and a justified count in the requested interval determine whether the inertia calculation passes. The second paper uses a direct and an inverse ellipse calculation. With the whole forward calculation missing, the previous 17/20 has become 15.25/20. Learners can recover the eigendirections by recognizing a rank-one term and a scalar multiple of the identity. Both directions must be matched to the correct semiaxis lengths. [Reviewed omissions and alternatives](reviews/understanding/u12-review-b.md)
 
 

@@ -25,8 +25,8 @@
     "en": "Vector Spaces, Column Space and Nullspace"
   },
   "courseLabel": {
-    "de": "SkillPilot-Kurs: Lineare Algebra · Einheit U4: Vektorräume, Spaltenraum & Nullraum (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
-    "en": "SkillPilot Course: Linear Algebra · Unit U4: Vector Spaces, Column Space & Nullspace (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+    "de": "SkillPilot-Kurs: Lineare Algebra · Teil I · Lineare Gleichungssysteme und die vier Unterräume · Bausteine „Unterräume und der Spaltenraum“ und „Lösbarkeit und der Nullraum“ (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Part I · Linear systems and the four subspaces · Building blocks “Subspaces and the column space” and “Solvability and the nullspace” (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
   },
   "frame": {
     "signature": "skillpilot.com",
@@ -83,13 +83,13 @@
         "stumblingBlock": "„In der oberen Halbebene y ≥ 0 liegt der Nullvektor (0, 0), und jede Summe zweier Vektoren bleibt oben! Wieso ist sie trotzdem KEIN Unterraum?!“",
         "openQuestion": "Für welche einzige reelle Zahl a bilden die Vektoren (x, y, z) in R³ mit 2x − z = a einen Unterraum von R³ – und woran scheitern alle anderen Werte für a sofort?",
         "openQuestionAnswer": "Nur für a = 0: Jeder Unterraum muss den Nullvektor (0, 0, 0) enthalten, und Einsetzen liefert 2·0 − 0 = 0 = a. Für a = 0 bleiben Summen (0 + 0 = 0) und Vielfache (c · 0 = 0) für beliebige Vektoren der Menge erhalten.",
-        "prerequisites": "Vektoraddition, Skalarvielfache und Linearkombinationen von Spaltenvektoren (U0 & U1-03).",
+        "prerequisites": "Vektoraddition, Skalarvielfache und Linearkombinationen von Spaltenvektoren (Auffrischung: Rechnen mit Vektoren; Comic „Das Spaltenbild“).",
         "learningPath": {
-          "before": "Linearkombinationen von Vektoren (U0 & U1-03)",
-          "current": "U4-01 · Vektorraum- & Unterraumtest",
-          "next": "Unterräume von R² und R³ (U4-02)"
+          "before": "Linearkombinationen von Vektoren (Auffrischung: Rechnen mit Vektoren; Comic „Das Spaltenbild“)",
+          "current": "Baustein „Unterräume und der Spaltenraum“ · Vektorraum- & Unterraumtest",
+          "next": "Comic „Unterräume in R² & R³“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U4: Vektorräume & Unterräume) · Brücke zur Sek II (Ebenen durch den Ursprung vs. verschobene Ebenen in Koordinatenform, z. B. KCGO Hessen Q2.3)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Vektorräume & Unterräume, im Baustein „Unterräume und der Spaltenraum“) · Brücke zur Sek II (Ebenen durch den Ursprung vs. verschobene Ebenen in Koordinatenform, z. B. KCGO Hessen Q2.3)",
         "keywords": [
           "Vektorraum prüfen",
           "Unterraum Bedingungen",
@@ -117,13 +117,13 @@
         "stumblingBlock": "“The upper half-plane y ≥ 0 contains (0, 0), and adding any two vectors stays in the upper half-plane! Why on earth is it STILL not a subspace?!”",
         "openQuestion": "For which single real number a do the vectors (x, y, z) in R³ satisfying 2x − z = a form a subspace of R³—and why does every other value of a fail immediately?",
         "openQuestionAnswer": "Only for a = 0: every subspace must contain the zero vector (0, 0, 0), which forces 2·0 − 0 = 0 = a. When a = 0, both sums (0 + 0 = 0) and scalar multiples (c · 0 = 0) hold for arbitrary vectors in the set.",
-        "prerequisites": "Vector addition, scalar multiples, and linear combinations of column vectors (U0 & U1-03).",
+        "prerequisites": "Vector addition, scalar multiples, and linear combinations of column vectors (Vector arithmetic refresher; comic “The Column Picture”).",
         "learningPath": {
-          "before": "Linear Combinations of Vectors (U0 & U1-03)",
-          "current": "U4-01 · Vector Space & Subspace Test",
-          "next": "Subspaces of R² and R³ (U4-02)"
+          "before": "Linear Combinations of Vectors (Vector arithmetic refresher; comic “The Column Picture”)",
+          "current": "Building block “Subspaces and the column space” · Vector Space & Subspace Test",
+          "next": "Comic “Subspaces of R² & R³”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 4: Vector Spaces & Subspaces) · Upper Secondary Bridge (planes through the origin vs. shifted planes in R³)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Vector Spaces & Subspaces, in the building block “Subspaces and the column space”) · Upper Secondary Bridge (planes through the origin vs. shifted planes in R³)",
         "keywords": [
           "subspace test",
           "vector space closure",
@@ -157,17 +157,17 @@
         "title": "Unterräume in R² & R³: Durchschnitt klappt immer – Vereinigung fast nie!",
         "goalTitle": "Die Unterräume von R² und R³ aufzählen sowie Durchschnitte und Vereinigungen beurteilen",
         "summary": "In R³ sind die Unterräume R³, Ursprungsebenen, Ursprungsgeraden und Z = {0}; jeder Durchschnitt zweier Unterräume bleibt ein Unterraum, ihre Vereinigung nur bei Inklusion.",
-        "coreIdea": "Die Unterräume von R² sind R² selbst, jede Gerade durch 0 und der Nullraum Z = {0}; in R³ kommen alle Ebenen durch 0 hinzu. Der Durchschnitt zweier Unterräume (alle Vektoren, die in beiden liegen) enthält 0 und ist immer wieder ein Unterraum. Ihre Vereinigung ist dagegen genau dann ein Unterraum, wenn einer der beiden Unterräume den anderen bereits ganz enthält – sonst bricht die Summe je eines Vektors aus beiden Räumen aus der Vereinigung aus.",
+        "coreIdea": "Die Unterräume von R² sind R² selbst, jede Gerade durch 0 und der Nullvektorraum Z = {0}; in R³ kommen alle Ebenen durch 0 hinzu. Der Durchschnitt zweier Unterräume (alle Vektoren, die in beiden liegen) enthält 0 und ist immer wieder ein Unterraum. Ihre Vereinigung ist dagegen genau dann ein Unterraum, wenn einer der beiden Unterräume den anderen bereits ganz enthält – sonst bricht die Summe zweier Vektoren, die jeweils nicht im anderen Raum liegen, aus der Vereinigung aus.",
         "stumblingBlock": "„Der Durchschnitt zweier Unterräume ist immer ein Unterraum – warum bilden zwei Ursprungsgeraden zusammen als Vereinigung plötzlich KEINEN Unterraum mehr?!“",
         "openQuestion": "Warum ist eine Gerade durch (0, 0) in R² (etwa alle Vielfachen von (1, 2)) nicht derselbe Vektorraum wie R¹ – und was ist der Durchschnitt zweier verschiedener Ursprungsgeraden in R³?",
         "openQuestionAnswer": "Jeder Vektor t · (1, 2) = (t, 2t) auf der Geraden hat zwei Komponenten und liegt in R², während Vektoren in R¹ nur eine Komponente haben. Zwei verschiedene Ursprungsgeraden in R³ haben genau den Nullvektor gemeinsam; ihr Durchschnitt ist der Nullunterraum Z = {0}.",
-        "prerequisites": "Unterraumbedingungen v + w und c · v (U4-01) sowie Zeilenbild linearer Gleichungen (U1-01).",
+        "prerequisites": "Unterraumbedingungen v + w und c · v sowie Zeilenbild linearer Gleichungen (Comics „Vektorräume & Unterräume“ und „Das Zeilenbild“).",
         "learningPath": {
-          "before": "Unterraumtest (U4-01) & Zeilenbild (U1-01)",
-          "current": "U4-02 · Unterräume von R²/R³, Schnitt & Vereinigung",
-          "next": "Spaltenraum C(A) einer Matrix (U4-03)"
+          "before": "Comics „Vektorräume & Unterräume“ und „Das Zeilenbild“",
+          "current": "Baustein „Unterräume und der Spaltenraum“ · Unterräume von R²/R³, Schnitt & Vereinigung",
+          "next": "Comic „Der Spaltenraum C(A)“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U4: Unterräume von R² & R³, Schnitt und Vereinigung) · Brücke zur Sek II (Ursprungsgeraden, Ebenen & Schnittgeraden im Raum, z. B. KCGO Hessen Q2.3)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Unterräume von R² & R³, Schnitt und Vereinigung, im Baustein „Unterräume und der Spaltenraum“) · Brücke zur Sek II (Ursprungsgeraden, Ebenen & Schnittgeraden im Raum, z. B. KCGO Hessen Q2.3)",
         "keywords": [
           "Unterräume von R2 und R3",
           "Durchschnitt von Unterräumen",
@@ -195,13 +195,13 @@
         "stumblingBlock": "“The intersection of two subspaces is always a subspace—so why does putting two lines through (0, 0) together as their union suddenly FAIL to be a subspace?!”",
         "openQuestion": "Why is a line through (0, 0) inside R² (such as all multiples of (1, 2)) NOT the vector space R¹—and what is the intersection of two distinct lines through 0 in R³?",
         "openQuestionAnswer": "Every vector t · (1, 2) = (t, 2t) on the line has two components and lives in R², whereas vectors in R¹ have only one component. Two distinct lines through 0 in R³ share only the zero vector, so their intersection is the zero subspace Z = {0}.",
-        "prerequisites": "Subspace closure rules v + w and c · v (U4-01) and the row picture of linear equations (U1-01).",
+        "prerequisites": "Subspace closure rules v + w and c · v and the row picture of linear equations (comics “Vector Spaces & Subspaces” and “The Row Picture”).",
         "learningPath": {
-          "before": "Subspace Test (U4-01) & Row Picture (U1-01)",
-          "current": "U4-02 · Subspaces of R²/R³, Intersections & Unions",
-          "next": "Column Space C(A) of a Matrix (U4-03)"
+          "before": "Comics “Vector Spaces & Subspaces” and “The Row Picture”",
+          "current": "Building block “Subspaces and the column space” · Subspaces of R²/R³, Intersections & Unions",
+          "next": "Comic “The Column Space C(A)”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 4: Subspaces of R² & R³, Intersections and Unions) · Upper Secondary Bridge (lines and planes through the origin in R³)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Subspaces of R² & R³, Intersections and Unions, in the building block “Subspaces and the column space”) · Upper Secondary Bridge (lines and planes through the origin in R³)",
         "keywords": [
           "subspaces of R2 and R3",
           "intersection of subspaces",
@@ -239,13 +239,13 @@
         "stumblingBlock": "„Beide Matrizen A und B haben Format 3 × 2 – also je zwei Spalten in R³! Wieso spannt C(A) eine ganze Ebene durch 0 auf, während C(B) auf eine bloße Gerade schrumpft?!“",
         "openQuestion": "Was ändert sich am Spaltenraum C(A) von A = [[1, 3], [0, 1], [2, 5]], wenn wir als dritte Spalte (4, 1, 7) = (1, 0, 2) + (3, 1, 5) anhängen?",
         "openQuestionAnswer": "Gar nichts – C(A) bleibt exakt dieselbe Ursprungsebene in R³! Weil (4, 1, 7) die Summe der ersten beiden Spalten ist, lässt sich jedes Gewicht x₃ · (4, 1, 7) direkt auf x₁ · (1, 0, 2) und x₂ · (3, 1, 5) umlegen.",
-        "prerequisites": "Spaltenbild A · x als Linearkombination der Spalten (U1-03) und Unterräume von R² und R³ (U4-02).",
+        "prerequisites": "Spaltenbild A · x als Linearkombination der Spalten und Unterräume von R² und R³ (Comics „Das Spaltenbild“ und „Unterräume in R² & R³“).",
         "learningPath": {
-          "before": "Spaltenbild (U1-03) & Unterräume von R²/R³ (U4-02)",
-          "current": "U4-03 · Spaltenraum C(A) in Rᵐ",
-          "next": "Lösbarkeit A·x = b (U4-04) & Abschlussaufgabe 1"
+          "before": "Comics „Das Spaltenbild“ und „Unterräume in R² & R³“",
+          "current": "Baustein „Unterräume und der Spaltenraum“ · Spaltenraum C(A) in Rᵐ",
+          "next": "Abschlussaufgabe des Bausteins „Unterräume und der Spaltenraum“ & Comic „Wann ist A · x = b lösbar?“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U4: Spaltenraum C(A)) · Brücke zur Sek II (Kollinearität von Vektoren & Aufspannen von Geraden und Ebenen in R³, z. B. KCGO Hessen Q2.2 & Q2.3)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Spaltenraum C(A, im Baustein „Unterräume und der Spaltenraum“)) · Brücke zur Sek II (Kollinearität von Vektoren & Aufspannen von Geraden und Ebenen in R³, z. B. KCGO Hessen Q2.2 & Q2.3)",
         "keywords": [
           "Spaltenraum Matrix",
           "Bild einer Matrix C(A)",
@@ -272,13 +272,13 @@
         "stumblingBlock": "“Matrices A and B both have shape 3 × 2—two columns in R³! Why do the combinations C(A) fill a whole plane through 0 while C(B) collapses onto a single line?!”",
         "openQuestion": "What happens to the column space C(A) of A = [[1, 3], [0, 1], [2, 5]] if we append a third column (4, 1, 7) = (1, 0, 2) + (3, 1, 5)?",
         "openQuestionAnswer": "Nothing changes—C(A) remains the exact same plane through 0 in R³! Because (4, 1, 7) is the sum of Columns 1 and 2, any weight x₃ · (4, 1, 7) redistributes directly onto Columns 1 and 2.",
-        "prerequisites": "Column picture A · x as a combination of columns (U1-03) and the subspaces of R² and R³ (U4-02).",
+        "prerequisites": "Column picture A · x as a combination of columns and the subspaces of R² and R³ (comics “The Column Picture” and “Subspaces of R² & R³”).",
         "learningPath": {
-          "before": "Column Picture (U1-03) & Subspaces of R²/R³ (U4-02)",
-          "current": "U4-03 · Column Space C(A) in Rᵐ",
-          "next": "Solvability of A·x = b (U4-04) & Closing Task 1"
+          "before": "Comics “The Column Picture” and “Subspaces of R² & R³”",
+          "current": "Building block “Subspaces and the column space” · Column Space C(A) in Rᵐ",
+          "next": "Closing task of the building block “Subspaces and the column space” & comic “When Is A · x = b Solvable?”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 4: Column Space C(A)) · Upper Secondary Bridge (collinear vectors vs. planes spanned by two directions in R³)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Column Space C(A, in the building block “Subspaces and the column space”)) · Upper Secondary Bridge (collinear vectors vs. planes spanned by two directions in R³)",
         "keywords": [
           "column space of a matrix",
           "span of columns C(A)",
@@ -316,13 +316,13 @@
         "stumblingBlock": "„Für b = (4, 2, 6) hat A · x = b sofort eine Lösung – ich ändere bloß die letzte Zahl von 6 auf 7 zu (4, 2, 7), und plötzlich gibt es GAR KEINE Lösung mehr! Warum?!“",
         "openQuestion": "Welcher Wert für b₃ macht den Vektor b = (5, 1, b₃) für A = [[1, 3], [0, 1], [2, 5]] erreichbar (Bedingung b₃ = 2b₁ − b₂) – und welche Lösung x = (x₁, x₂) gehört dazu?",
         "openQuestionAnswer": "b₃ = 2·5 − 1 = 9! Mit x₂ = b₂ = 1 und x₁ = b₁ − 3b₂ = 5 − 3 = 2 ergibt sich 2 · (1, 0, 2) + 1 · (3, 1, 5) = (5, 1, 9), also liegt (5, 1, 9) in C(A) mit Lösung x = (2, 1).",
-        "prerequisites": "Spaltenraum C(A) (U4-03) sowie singuläre und unlösbare Fälle der Elimination (U1-07).",
+        "prerequisites": "Spaltenraum C(A) sowie singuläre und unlösbare Fälle der Elimination (Comics „Der Spaltenraum C(A)“ und „Eine, keine oder unendlich viele Lösungen?“).",
         "learningPath": {
-          "before": "Spaltenraum C(A) (U4-03) & Unlösbarkeit (U1-07)",
-          "current": "U4-04 · Lösbarkeit A·x = b über b in C(A)",
-          "next": "Nullraum N(A) (U4-05) & Abschlussaufgabe 2"
+          "before": "Comics „Der Spaltenraum C(A)“ und „Eine, keine oder unendlich viele Lösungen?“",
+          "current": "Baustein „Lösbarkeit und der Nullraum“ · Lösbarkeit A·x = b über b in C(A)",
+          "next": "Comic „Der Nullraum N(A)“ & Abschlussaufgabe des Bausteins „Lösbarkeit und der Nullraum“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U4: Lösbarkeit & Spaltenraum) · Brücke zur Sek II (Lösbarkeit linearer Gleichungssysteme & Punktprobe an Ebenen im Raum, z. B. KCGO Hessen Q2.3)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Lösbarkeit & Spaltenraum, im Baustein „Lösbarkeit und der Nullraum“) · Brücke zur Sek II (Lösbarkeit linearer Gleichungssysteme & Punktprobe an Ebenen im Raum, z. B. KCGO Hessen Q2.3)",
         "keywords": [
           "Lösbarkeit Ax gleich b",
           "b im Spaltenraum C(A)",
@@ -349,13 +349,13 @@
         "stumblingBlock": "“For b = (4, 2, 6), A · x = b solves right away—I change ONLY the last entry from 6 to 7 in (4, 2, 7), and suddenly NO solution exists at all! Why?!”",
         "openQuestion": "Using the plane condition b₃ = 2b₁ − b₂ for A = [[1, 3], [0, 1], [2, 5]], which value of b₃ makes b = (5, 1, b₃) lie in C(A)—and which weights x = (x₁, x₂) solve A · x = b?",
         "openQuestionAnswer": "b₃ = 2·5 − 1 = 9! Then x₂ = b₂ = 1 and x₁ = b₁ − 3b₂ = 5 − 3 = 2 give 2 · (1, 0, 2) + 1 · (3, 1, 5) = (5, 1, 9), placing b inside C(A) with solution x = (2, 1).",
-        "prerequisites": "Column space C(A) (U4-03) together with singular and unsolvable elimination cases (U1-07).",
+        "prerequisites": "Column space C(A) together with singular and unsolvable elimination cases (comics “The Column Space C(A)” and “One, None, or Infinitely Many Solutions?”).",
         "learningPath": {
-          "before": "Column Space C(A) (U4-03) & No-Solution Cases (U1-07)",
-          "current": "U4-04 · Solvability of A·x = b via b in C(A)",
-          "next": "Nullspace N(A) (U4-05) & Closing Task 2"
+          "before": "Comics “The Column Space C(A)” and “One, None, or Infinitely Many Solutions?”",
+          "current": "Building block “Solvability and the nullspace” · Solvability of A·x = b via b in C(A)",
+          "next": "Comic “The Nullspace N(A)” & closing task of the building block “Solvability and the nullspace”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 4: Solvability & Column Space) · Upper Secondary Bridge (solvability of linear systems & testing whether a point lies on a plane in R³)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Solvability & Column Space, in the building block “Solvability and the nullspace”) · Upper Secondary Bridge (solvability of linear systems & testing whether a point lies on a plane in R³)",
         "keywords": [
           "solvability of Ax equals b",
           "b in column space C(A)",
@@ -393,13 +393,13 @@
         "stumblingBlock": "„Bei unserer 2×3-Matrix A liegt C(A) in R², aber N(A) in R³ – und wieso bilden die Lösungen von A · x = 0 immer einen Unterraum, die Lösungen von A · x = b mit b ≠ 0 aber NIE?!“",
         "openQuestion": "Wir suchen in R² eine 2×2-Matrix M ≠ 0, deren Nullraum N(M) genau die Ursprungsgerade aller Vielfachen von (3, −2) ist: Welche Gleichung erfüllt (3, −2), und wie können die zwei Zeilen von M lauten?",
         "openQuestionAnswer": "(3, −2) erfüllt 2x₁ + 3x₂ = 0 (denn 2·3 + 3·(−2) = 0). Wählt man z. B. M = [[2, 3], [4, 6]] (Zeile 2 ist das Doppelte von Zeile 1), ist M · x = (0, 0) gleichbedeutend mit 2x₁ + 3x₂ = 0 – also ist N(M) genau die Gerade aller Vielfachen von (3, −2)!",
-        "prerequisites": "Unterraumtest (U4-01), Spaltenraum C(A) (U4-03) und Elimination mit freien Variablen (U1-07).",
+        "prerequisites": "Unterraumtest, Spaltenraum C(A) und Elimination mit freien Variablen (Comics „Vektorräume & Unterräume“, „Der Spaltenraum C(A)“ und „Eine, keine oder unendlich viele Lösungen?“).",
         "learningPath": {
-          "before": "Unterraumtest (U4-01) & Elimination (U1-07)",
-          "current": "U4-05 · Nullraum N(A) in Rⁿ",
-          "next": "Abschlussaufgabe 2 & Einheit U5 (Ax = 0 und Ax = b)"
+          "before": "Comics „Vektorräume & Unterräume“ und „Eine, keine oder unendlich viele Lösungen?“",
+          "current": "Baustein „Lösbarkeit und der Nullraum“ · Nullraum N(A) in Rⁿ",
+          "next": "Abschlussaufgabe des Bausteins „Lösbarkeit und der Nullraum“ & Baustein „Pivots, Basislösungen und R“"
         },
-        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U4: Nullraum / Kern einer Matrix) · Brücke zur Sek II (unterbestimmte homogene vs. inhomogene Gleichungssysteme & Lösungsgeraden, z. B. KCGO Hessen Q2.3)",
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06: Nullraum / Kern einer Matrix, im Baustein „Lösbarkeit und der Nullraum“) · Brücke zur Sek II (unterbestimmte homogene vs. inhomogene Gleichungssysteme & Lösungsgeraden, z. B. KCGO Hessen Q2.3)",
         "keywords": [
           "Nullraum Matrix",
           "Kern einer Matrix N(A)",
@@ -426,13 +426,13 @@
         "stumblingBlock": "“For our 2×3 matrix A, C(A) lives in R² while N(A) lives in R³—and why do solutions of A · x = 0 always form a subspace, while solutions of A · x = b (b ≠ 0) NEVER do?!”",
         "openQuestion": "In R², we want a nonzero 2×2 matrix M whose nullspace N(M) is the exact line of all multiples of (3, −2): which equation holds for (3, −2), and how can we choose the two rows of M?",
         "openQuestionAnswer": "Vector (3, −2) satisfies 2x₁ + 3x₂ = 0 (since 2·3 + 3·(−2) = 0). Choosing M = [[2, 3], [4, 6]] (where Row 2 doubles Row 1) makes M · x = (0, 0) equivalent to 2x₁ + 3x₂ = 0—so N(M) is the exact line of all multiples of (3, −2)!",
-        "prerequisites": "Subspace test (U4-01), column space C(A) (U4-03), and elimination with free variables (U1-07).",
+        "prerequisites": "Subspace test, column space C(A), and elimination with free variables (comics “Vector Spaces & Subspaces”, “The Column Space C(A)”, and “One, None, or Infinitely Many Solutions?”).",
         "learningPath": {
-          "before": "Subspace Test (U4-01) & Elimination (U1-07)",
-          "current": "U4-05 · Nullspace N(A) in Rⁿ",
-          "next": "Closing Task 2 & Unit U5 (Solving Ax = 0 and Ax = b)"
+          "before": "Comics “Vector Spaces & Subspaces” and “One, None, or Infinitely Many Solutions?”",
+          "current": "Building block “Solvability and the nullspace” · Nullspace N(A) in Rⁿ",
+          "next": "Closing task of the building block “Solvability and the nullspace” & building block “Pivots, special solutions and R”"
         },
-        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit 4: Nullspace of a Matrix) · Upper Secondary Bridge (homogeneous vs. nonhomogeneous underdetermined linear systems & solution lines)",
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06: Nullspace of a Matrix, in the building block “Solvability and the nullspace”) · Upper Secondary Bridge (homogeneous vs. nonhomogeneous underdetermined linear systems & solution lines)",
         "keywords": [
           "nullspace of a matrix",
           "kernel N(A)",

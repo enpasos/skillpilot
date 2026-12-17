@@ -17,6 +17,8 @@ export type MapNodeData = {
   /** What lies in the box, named where the map shows no learning results. */
   contentLabel?: string
   ports: LayoutPort[]
+  /** The title lines every box of this board has room for. */
+  titleLines: number
   active: boolean
   related: boolean
   muted: boolean
@@ -82,7 +84,8 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
   const detail = goalAction?.context ?? [role, source].filter(Boolean).join(' · ')
   return <article className={`lum-node lum-node--${entry.kind}${active ? ' is-focused' : ''}${related ? ' is-related' : ''}${muted ? ' is-muted' : ''}`}
     data-entry-id={entry.id} data-entry-kind={entry.kind} data-active-goal={activeLearningGoal || undefined} data-focus-region={focusRegion}
-    data-preparation={entry.preparation || undefined} data-unit-entry={data.unitEntry || undefined}>
+    data-preparation={entry.preparation || undefined} data-unit-entry={data.unitEntry || undefined}
+    style={{ '--lum-title-lines': data.titleLines } as React.CSSProperties}>
     {ports.map(port => <Handle key={port.id} id={port.id}
       type={port.side === 'WEST' || port.side === 'NORTH' ? 'target' : 'source'}
       position={sides[port.side]} isConnectable={false} style={{ left: port.x, top: port.y }} />)}

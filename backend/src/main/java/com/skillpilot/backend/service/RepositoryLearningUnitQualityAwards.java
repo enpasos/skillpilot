@@ -24,7 +24,7 @@ import java.util.regex.Pattern;
 final class RepositoryLearningUnitQualityAwards {
     private static final String FILE = "learning-unit-quality-status.json";
     private static final Path LOCATION = Path.of("docs", "qa-ci", "status", FILE);
-    private static final List<String> COURSE_EVIDENCE = List.of("reviews/units/cases.json", "reviews/units/groups.json",
+    private static final List<String> COURSE_EVIDENCE = List.of("reviews/course-map/review.json",
             "reviews/units/runs.json", "reviews/understanding/review-index.json", "reviews/recall/decisions.json",
             "goal-visualization-qa.json");
     private static final Pattern SHA = Pattern.compile("sha256:[0-9a-f]{64}");
@@ -124,11 +124,12 @@ final class RepositoryLearningUnitQualityAwards {
         if (!(row instanceof ObjectNode object) || id.isBlank() || !id.equals(row.path("landscapeId").textValue())
                 || !"standaloneCatalog".equals(row.path("mode").textValue())
                 || !row.path("awardedM8").isBoolean() || !row.path("awardedM8").booleanValue()
-                || !row.path("openUnitIds").isArray() || !row.path("openUnitIds").isEmpty()) return null;
-        for (String name : List.of("contentSha256", "projectionSha256", "baselineSha256", "evidenceSha256")) {
+                || !row.path("openUnitIds").isArray() || !row.path("openUnitIds").isEmpty()
+                || !row.path("openConditions").isArray() || !row.path("openConditions").isEmpty()) return null;
+        for (String name : List.of("contentSha256", "projectionSha256", "mapSha256", "baselineSha256", "evidenceSha256")) {
             if (!SHA.matcher(row.path(name).asText("")).matches()) return null;
         }
-        var units = matchingIds(row, "unitIds", "expectedUnits", "acceptedUnits", "unitsWithBothWalks");
+        var units = matchingIds(row, "unitIds", "expectedUnits", "acceptedUnits");
         var goals = matchingIds(row, "understandingGoalIds", "expectedGoals", "verifiedGoals");
         var exams = matchingIds(row, "assessmentIds", "assessments", "hardCheckReadyAssessments");
         if (units.isEmpty() || goals.isEmpty() || exams.isEmpty()) return null;

@@ -1,9 +1,292 @@
 {
   "schemaVersion": 2,
   "deckId": "us_skillpilot_linear_algebra_part2",
-  "title": "Recall the links between the units of Part II",
+  "title": "Flashcards · Part II",
   "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
   "cards": [
+    {
+      "id": "18a8c93d-ba72-5b49-a903-1c486bba890f",
+      "front": "When are two vectors $\\mathbf{x}$ and $\\mathbf{y}$ of $\\mathbf{R}^n$ orthogonal, and what does it do to lengths?",
+      "back": "When $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$. Exactly then $\\|\\mathbf{x}\\|^2 + \\|\\mathbf{y}\\|^2 = \\|\\mathbf{x} + \\mathbf{y}\\|^2$, the law of Pythagoras.",
+      "originGoalIds": [
+        "8414a743-eefe-5e8e-bec3-87cf1d3837a9"
+      ],
+      "tags": [
+        "goal:8414a743-eefe-5e8e-bec3-87cf1d3837a9"
+      ]
+    },
+    {
+      "id": "c070c642-7e06-5b8c-a9d8-3d81ad3ae351",
+      "front": "Which subspaces of an $m \\times n$ matrix $A$ are orthogonal to each other?",
+      "back": "$N(A)$ and the row space $C(A^{\\mathrm T})$ in $\\mathbf{R}^n$, and $N(A^{\\mathrm T})$ and the column space $C(A)$ in $\\mathbf{R}^m$. $A\\mathbf{x} = \\mathbf{0}$ says the dot product of $\\mathbf{x}$ with each row is zero.",
+      "originGoalIds": [
+        "78cd130e-e9fe-5f15-81f9-1291833533fe"
+      ],
+      "tags": [
+        "goal:78cd130e-e9fe-5f15-81f9-1291833533fe"
+      ]
+    },
+    {
+      "id": "c566cef9-f32a-5b6a-83e2-6c6e4327a17b",
+      "front": "What is the orthogonal complement of the row space of $A$, and how do the dimensions add up?",
+      "back": "It is $N(A)$, every vector orthogonal to all the rows. The dimensions $r$ and $n - r$ add up to $n$.",
+      "originGoalIds": [
+        "bd1ef377-6c4c-5364-afff-c2c8abc1821b"
+      ],
+      "tags": [
+        "goal:bd1ef377-6c4c-5364-afff-c2c8abc1821b"
+      ]
+    },
+    {
+      "id": "e46e016d-2832-532c-86a3-b15b4d0527ec",
+      "front": "When is $A^{\\mathrm T}A$ invertible?",
+      "back": "Exactly when the columns of $A$ are independent, because $A^{\\mathrm T}A$ and $A$ have the same nullspace.",
+      "originGoalIds": [
+        "00a19968-f0d5-5e88-9aa1-3593075692ac"
+      ],
+      "tags": [
+        "goal:00a19968-f0d5-5e88-9aa1-3593075692ac"
+      ]
+    },
+    {
+      "id": "4decab0c-1cd8-5088-b1df-1d8b67a04baf",
+      "front": "Which equations give the projection $\\mathbf{p} = A\\hat{\\mathbf{x}}$ of $\\mathbf{b}$ onto $C(A)$, and why?",
+      "back": "$A^{\\mathrm T}A\\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$, because the error $\\mathbf{b} - A\\hat{\\mathbf{x}}$ must be orthogonal to every column of $A$.",
+      "originGoalIds": [
+        "9fe43b35-ead9-56c0-b51f-a49955ab9074"
+      ],
+      "tags": [
+        "goal:9fe43b35-ead9-56c0-b51f-a49955ab9074"
+      ]
+    },
+    {
+      "id": "6dcac46f-934f-5a71-8822-d3a147178853",
+      "front": "What is the projection matrix onto $C(A)$ for independent columns, and which two properties does it have?",
+      "back": "For independent columns, $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$; onto the line through a nonzero $\\mathbf{a}$, simply $\\mathbf{a}\\mathbf{a}^{\\mathrm T}/\\mathbf{a}^{\\mathrm T}\\mathbf{a}$. It is symmetric, $P^{\\mathrm T} = P$, and $P^2 = P$.",
+      "originGoalIds": [
+        "96f30cd1-5100-538d-8afb-34ce59bd8221"
+      ],
+      "tags": [
+        "goal:96f30cd1-5100-538d-8afb-34ce59bd8221"
+      ]
+    },
+    {
+      "id": "73eeef96-a044-502b-81d4-fb96d65221f8",
+      "front": "You project $\\mathbf{b}$ onto the line through a nonzero vector $\\mathbf{a}$. What is the coefficient and what is the projection vector?",
+      "back": "The coefficient is the number $c = (\\mathbf{a}^{\\mathrm T}\\mathbf{b})/(\\mathbf{a}^{\\mathrm T}\\mathbf{a})$. The projection vector is $c\\mathbf{a}$. Check the residual $\\mathbf e=\\mathbf b-c\\mathbf a$ by testing $\\mathbf a^{\\mathrm T}\\mathbf e=0$. This also works when the residual is the zero vector.",
+      "originGoalIds": [
+        "f650ceda-a170-571f-9c78-655ab9821d96"
+      ],
+      "tags": [
+        "goal:f650ceda-a170-571f-9c78-655ab9821d96"
+      ]
+    },
+    {
+      "id": "313677f9-8e48-5601-afea-6a3cc4166b5b",
+      "front": "What does a least squares solution $\\hat{\\mathbf{x}}$ of $A\\mathbf{x} = \\mathbf{b}$ make as small as possible, and which equations give it?",
+      "back": "$\\|A\\mathbf{x} - \\mathbf{b}\\|^2$, the sum of the squared errors. It solves $A^{\\mathrm T}A\\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$, and $A\\hat{\\mathbf{x}}$ is the projection of $\\mathbf{b}$ onto $C(A)$.",
+      "originGoalIds": [
+        "228639dc-0c39-5266-a6ea-7ac250441d83"
+      ],
+      "tags": [
+        "goal:228639dc-0c39-5266-a6ea-7ac250441d83"
+      ]
+    },
+    {
+      "id": "c9664d77-7515-594c-b000-50682e550ad2",
+      "front": "Which two equations give the best line $b = C + Dt$ fitted to the points $(t_i, b_i)$, $i = 1, \\dots, m$?",
+      "back": "$mC + (\\sum t_i)D = \\sum b_i$ and $(\\sum t_i)C + (\\sum t_i^2)D = \\sum t_ib_i$, the normal equations for the column of ones and the column of times.",
+      "originGoalIds": [
+        "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+      ],
+      "tags": [
+        "goal:d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+      ]
+    },
+    {
+      "id": "c85b3664-17f1-54da-9a65-fdb145f747e7",
+      "front": "What does $Q^{\\mathrm T}Q = I$ say about $Q$, and what more holds when $Q$ is square?",
+      "back": "The columns of $Q$ are orthonormal. A square $Q$ is an orthogonal matrix: $Q^{\\mathrm T} = Q^{-1}$, so $QQ^{\\mathrm T} = I$ too.",
+      "originGoalIds": [
+        "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
+      ],
+      "tags": [
+        "goal:e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
+      ]
+    },
+    {
+      "id": "9c405eec-4bbb-5550-8c1c-f4db9b129890",
+      "front": "What are $\\hat{\\mathbf{x}}$, $\\mathbf{p}$ and $P$ when the columns of $Q$ are orthonormal?",
+      "back": "$\\hat{\\mathbf{x}} = Q^{\\mathrm T}\\mathbf{b}$, $\\mathbf{p} = (\\mathbf{q}_1^{\\mathrm T}\\mathbf{b})\\mathbf{q}_1 + \\dots + (\\mathbf{q}_n^{\\mathrm T}\\mathbf{b})\\mathbf{q}_n$ and $P = QQ^{\\mathrm T}$.",
+      "originGoalIds": [
+        "d7420c0d-a0b1-547f-aadb-55047cc51350"
+      ],
+      "tags": [
+        "goal:d7420c0d-a0b1-547f-aadb-55047cc51350"
+      ]
+    },
+    {
+      "id": "3466c469-a404-54d9-b2d4-a301bb686559",
+      "front": "How does the Gram–Schmidt process make a second vector $\\mathbf{b}$ orthogonal to the first vector $\\mathbf{A} = \\mathbf{a}$?",
+      "back": "It subtracts the projection of $\\mathbf{b}$ onto the line through $\\mathbf{A}$: $\\mathbf{B} = \\mathbf{b} - \\frac{\\mathbf{A}^{\\mathrm T}\\mathbf{b}}{\\mathbf{A}^{\\mathrm T}\\mathbf{A}}\\mathbf{A}$. You can normalize at the end or after each step. With an already normalized direction $\\mathbf q_1$, subtract $(\\mathbf q_1^{\\mathrm T}\\mathbf b)\\mathbf q_1$.",
+      "originGoalIds": [
+        "00c5180c-f41a-5a3e-84fa-65035cc042df"
+      ],
+      "tags": [
+        "goal:00c5180c-f41a-5a3e-84fa-65035cc042df"
+      ]
+    },
+    {
+      "id": "9da4f64b-2599-5e3a-90b7-9ca7c5bcc043",
+      "front": "Why is $R$ upper triangular in $A = QR$?",
+      "back": "Its entries are $\\mathbf{q}_i^{\\mathrm T}\\mathbf{a}_j$, and each $\\mathbf{q}_i$ is orthogonal to the earlier columns $\\mathbf{a}_1, \\dots, \\mathbf{a}_{i-1}$.",
+      "originGoalIds": [
+        "7c59107d-6dfb-596a-9d7c-9532891b36ed"
+      ],
+      "tags": [
+        "goal:7c59107d-6dfb-596a-9d7c-9532891b36ed"
+      ]
+    },
+    {
+      "id": "712f1c41-e935-548b-aa5b-45f4cc418c3b",
+      "front": "Which three properties define the determinant of a square matrix?",
+      "back": "$\\det I = 1$; exchanging two rows reverses the sign; and the determinant is linear in each single row while the other rows stay the same.",
+      "originGoalIds": [
+        "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+      ],
+      "tags": [
+        "goal:e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+      ]
+    },
+    {
+      "id": "2415db70-94db-5442-ad8d-e2ac917d22fe",
+      "front": "How does elimination give $\\det A$ for an $n \\times n$ matrix $A$, and when is $\\det A = 0$?",
+      "back": "Without row scaling, if elimination gives $n$ pivots, $\\det A$ is their product, with a factor $-1$ for each row exchange; subtracting multiples of rows changes nothing. When it ends with a row of zeros, fewer than $n$ pivots, $\\det A = 0$: exactly when $A$ is singular. If you scale a row by $s\\ne0$, divide the result by $s$ to recover the earlier determinant.",
+      "originGoalIds": [
+        "7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
+      ],
+      "tags": [
+        "goal:7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
+      ]
+    },
+    {
+      "id": "d29d5b27-819b-53af-a8d0-f849c07967ba",
+      "front": "What are $\\det AB$, $\\det A^{-1}$ and $\\det A^{\\mathrm T}$ for square matrices $A$ and $B$ of the same size, with $A$ invertible for $A^{-1}$?",
+      "back": "$(\\det A)(\\det B)$, $1/\\det A$ and $\\det A$.",
+      "originGoalIds": [
+        "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85"
+      ],
+      "tags": [
+        "goal:1a7cb3ab-cee9-5b26-badd-019d7c5b4e85"
+      ]
+    },
+    {
+      "id": "21256260-f4c7-5a6a-81e4-c751df96d88a",
+      "front": "Which products make up the big formula for an $n \\times n$ determinant, and how does the cofactor expansion along row $i$ read?",
+      "back": "The $n!$ products with one entry in every row and every column, each with the sign of its permutation matrix. $\\det A = a_{i1}C_{i1} + \\dots + a_{in}C_{in}$ with $C_{ij} = (-1)^{i+j}\\det M_{ij}$, where $M_{ij}$ is $A$ without row $i$ and column $j$.",
+      "originGoalIds": [
+        "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "dbad4786-edc2-5056-a590-97dda2f80606"
+      ],
+      "tags": [
+        "goal:07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "goal:dbad4786-edc2-5056-a590-97dda2f80606"
+      ]
+    },
+    {
+      "id": "19a092ac-d453-5dd9-8410-486295ae477f",
+      "front": "How do cofactors give $A^{-1}$ and the solution of $A\\mathbf{x} = \\mathbf{b}$ for a square $A$ with $\\det A \\neq 0$?",
+      "back": "$A^{-1} = C^{\\mathrm T}/\\det A$, with the transpose of the cofactor matrix. Cramer's rule: $x_j = \\det B_j/\\det A$, where $B_j$ is $A$ with column $j$ replaced by $\\mathbf{b}$.",
+      "originGoalIds": [
+        "549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "7436cd38-d45c-556a-a5f2-232db16f5dc4"
+      ],
+      "tags": [
+        "goal:549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "goal:7436cd38-d45c-556a-a5f2-232db16f5dc4"
+      ]
+    },
+    {
+      "id": "94f5c274-add0-5c54-961e-6740898d99cf",
+      "front": "What is the area of the parallelogram with edges $(a,b)$ and $(c,d)$, and the volume of the parallelepiped whose three edges are the rows of a $3\\times3$ matrix $A$?",
+      "back": "$|ad - bc|$, and $|\\det A|$.",
+      "originGoalIds": [
+        "1e83de1e-9574-5e17-8e49-45a9adb7225a"
+      ],
+      "tags": [
+        "goal:1e83de1e-9574-5e17-8e49-45a9adb7225a"
+      ]
+    },
+    {
+      "id": "2640bb33-40d9-5c41-bd95-dd03488c594e",
+      "front": "When is a nonzero vector $\\mathbf{x}$ an eigenvector of a square matrix $A$, and which eigenvectors belong to the eigenvalue $0$?",
+      "back": "When $A\\mathbf{x} = \\lambda\\mathbf{x}$ for a number $\\lambda$, its eigenvalue. For $\\lambda = 0$ they are the nonzero vectors of $N(A)$, so $0$ is an eigenvalue exactly when $A$ is singular.",
+      "originGoalIds": [
+        "30cb20ef-76da-5c34-a777-fe936c986660"
+      ],
+      "tags": [
+        "goal:30cb20ef-76da-5c34-a777-fe936c986660"
+      ]
+    },
+    {
+      "id": "f0b1a538-fa9f-577d-afee-fc4e95559a40",
+      "front": "Which equation gives the eigenvalues of a square matrix $A$, and where are its eigenvectors?",
+      "back": "$\\det(A - \\lambda I) = 0$, because a nonzero solution of $(A - \\lambda I)\\mathbf{x} = \\mathbf{0}$ needs a singular $A - \\lambda I$. For each eigenvalue the eigenvectors are the nonzero vectors of $N(A - \\lambda I)$.",
+      "originGoalIds": [
+        "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
+      ],
+      "tags": [
+        "goal:cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
+      ]
+    },
+    {
+      "id": "46fc8226-94fc-572a-88f2-f27e27a2a651",
+      "front": "What do all complex eigenvalues of a real $n\\times n$ matrix $A$ sum and multiply to, when each is counted with its algebraic multiplicity?",
+      "back": "They add up to the trace $a_{11} + \\dots + a_{nn}$ and multiply to $\\det A$.",
+      "originGoalIds": [
+        "28654f60-be3f-51e6-aeec-0d35aa63bb07"
+      ],
+      "tags": [
+        "goal:28654f60-be3f-51e6-aeec-0d35aa63bb07"
+      ]
+    },
+    {
+      "id": "13b5ffbf-e6ca-52b9-bda0-fde5bb070189",
+      "front": "If $A\\mathbf{x} = \\lambda\\mathbf{x}$ for a nonzero $\\mathbf{x}$, what does $A + cI$ do to $\\mathbf{x}$, and when does the same work for $A + B$?",
+      "back": "$(A + cI)\\mathbf{x} = (\\lambda + c)\\mathbf{x}$: the same eigenvector with the eigenvalue $\\lambda + c$. For $A + B$ it works for an eigenvector that $A$ and $B$ share, and for all eigenvalues when they share a basis of eigenvectors; without one the eigenvalues of $A + B$ are usually no sums.",
+      "originGoalIds": [
+        "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
+      ],
+      "tags": [
+        "goal:c2fc0019-59a7-5882-872b-7ecb5c5ee124"
+      ]
+    },
+    {
+      "id": "65114025-e363-5252-967d-055da2d9668d",
+      "front": "When is a real $n\\times n$ matrix $A$ diagonalizable over the real numbers?",
+      "back": "Exactly when it has $n$ independent real eigenvectors, the columns of $S$, with the eigenvalues in $\\Lambda$ in the same order; $n$ different real eigenvalues are enough. Not when a repeated eigenvalue has fewer independent eigenvectors than its multiplicity; and a turn of the plane by an angle that is not an integer multiple of $\\pi$ has no real eigenvectors at all.",
+      "originGoalIds": [
+        "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+        "c5edbcd4-7568-569a-9981-682d356c0f13"
+      ],
+      "tags": [
+        "goal:db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+        "goal:c5edbcd4-7568-569a-9981-682d356c0f13"
+      ]
+    },
+    {
+      "id": "8a7bcb2e-f085-5ca0-b2f9-d01a4cee3c96",
+      "front": "For a diagonalizable $A = S\\Lambda S^{-1}$, what are $A^k$ and the solution of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$?",
+      "back": "$A^k = S\\Lambda^kS^{-1}$, and $\\mathbf{u}_k = c_1\\lambda_1^k\\mathbf{x}_1 + \\dots + c_n\\lambda_n^k\\mathbf{x}_n$, where $\\mathbf{u}_0 = c_1\\mathbf{x}_1 + \\dots + c_n\\mathbf{x}_n$.",
+      "originGoalIds": [
+        "c2835cd9-1fa9-572f-b063-16375517c62b",
+        "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
+      ],
+      "tags": [
+        "goal:c2835cd9-1fa9-572f-b063-16375517c62b",
+        "goal:c4be0896-3ff0-5d8e-b851-c8146ff8435c"
+      ]
+    },
     {
       "id": "ee578d55-a845-5495-93c1-0015400811c7",
       "front": "Which eigenvalues can a square matrix with $P^2 = P$ have, and why?",

@@ -1,5 +1,7 @@
 # U1 quality card · Linear systems by geometry and elimination
 
+This card describes the edition of 13 December 2026. The [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of this unit today.
+
 The 13 December edition uses two different systems in the two closing tasks. Actual substitution, independent use of both product methods and the reasoning in the singular parameter cases have new scoring boundaries. Earlier scores belong to their original editions. [Current U1 review and pass limits](reviews/understanding/u1-synthesis.md)
 
 ## Historical reviews

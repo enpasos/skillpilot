@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 2,
+  "courseSlug": "linear-algebra",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "unitSlug": "u11",
+  "unitId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+  "firstLanguage": "de",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "baseWebOrigin": "https://skillpilot.com",
+  "courseTitle": {
+    "de": "Lineare Algebra",
+    "en": "Linear Algebra"
+  },
+  "courseNote": {
+    "de": "angelehnt an MIT 18.06 (MIT OpenCourseWare)",
+    "en": "aligned with MIT 18.06 (MIT OpenCourseWare)"
+  },
+  "unitTitle": {
+    "de": "Differentialgleichungen und Markov-Matrizen",
+    "en": "Differential equations and Markov matrices"
+  },
+  "courseLabel": {
+    "de": "SkillPilot-Kurs: Lineare Algebra · Einheit U11: Differentialgleichungen und Markov-Matrizen (Oberstufe Vertiefung / 1. Semester MINT · MIT-18.06-orientiert)",
+    "en": "SkillPilot Course: Linear Algebra · Unit U11: Differential equations and Markov matrices (Upper Secondary Enrichment / 1st-Year STEM · MIT 18.06-aligned)"
+  },
+  "frame": {
+    "signature": "skillpilot.com",
+    "signatureBoxPx": [
+      1000,
+      2646,
+      1512,
+      2688
+    ]
+  },
+  "imageDisclosure": {
+    "de": "Comicbild KI-erzeugt mit Google Gemini Notebook aus eigenen SkillPilot-Lehrtexten, fachlich geprüft.",
+    "en": "Comic image AI-generated with Google Gemini Notebook from SkillPilot's own teaching texts, checked for mathematical accuracy."
+  },
+  "teacherNotesReview": {
+    "authority": "ai",
+    "checkedAt": "2026-12-17",
+    "humanApproved": "no"
+  },
+  "modified": "2026-12-17",
+  "educationalLevel": {
+    "de": "Oberstufe Vertiefung und erstes Semester MINT",
+    "en": "Upper secondary enrichment and first-year university STEM"
+  },
+  "about": {
+    "de": [
+      "Lineare Algebra",
+      "Exponentialfunktion e^(λt) und lineare Differentialgleichungssysteme du/dt = A·u",
+      "Matrixexponential e^(At) = S·e^(Λt)·S⁻¹ und Differentialgleichungen zweiter Ordnung",
+      "Markov-Matrizen, Eigenwert 1 und stationäre Verteilungen von Markov-Ketten"
+    ],
+    "en": [
+      "Linear algebra",
+      "Exponential function e^(λt) and linear differential equation systems du/dt = A·u",
+      "Matrix exponential e^(At) = S·e^(Λt)·S⁻¹ and second-order differential equations",
+      "Markov matrices, eigenvalue 1, and steady states of Markov chains"
+    ]
+  },
+  "handouts": [
+    {
+      "order": 1,
+      "routeSlug": "exponential",
+      "assetSlug": "u11-01-exponential",
+      "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "628928a6-4f48-54dc-952d-dec0e69dc856",
+        "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad",
+        "d0a9e407-e654-5940-958f-6f608bf3d654"
+      ],
+      "de": {
+        "title": "Exponentialfunktion e^(λt) & ihre Ableitung: Warum entscheidet hier λ < 0 statt |λ| < 1 über das Abklingen?",
+        "goalTitle": "Die Exponentialfunktion e^(λt) und ihre Ableitung verwenden",
+        "summary": "Es gilt d/dt e^(λt) = λ·e^(λt) und e⁰ = 1: Deshalb löst y(t) = C·e^(λt) eindeutig dy/dt = λ·y zum Startwert y(0) = C! Für reelles λ wächst e^(λt) bei λ > 0 unbeschränkt, bleibt bei λ = 0 konstant 1 und klingt bei λ < 0 gegen 0 ab!",
+        "coreIdea": "Für jede reelle Zahl λ und jede Zeit t ist e^(λt) positiv (e ≈ 2,718), es gilt e⁰ = 1 und eᵃ·eᵇ = e^(a+b). Die Ableitung liefert das λ-Fache des Funktionswerts: d/dt e^(λt) = λ·e^(λt). Wegen der Linearität des Ableitens löst y(t) = C·e^(λt) eindeutig die Differentialgleichung dy/dt = λ·y zum Anfangswert y(0) = C; für y(t) ≠ 0 ist y'(t)/y(t) = λ die konstante relative Änderungsrate (während aus y(0) = 0 stets y(t) = 0 folgt und λ daraus nicht ablesbar ist). Anders als bei diskreten Potenzen λᵏ (Grenze |λ| = 1) entscheidet bei e^(λt) das Vorzeichen von λ (weil e⁰ = 1 gilt): Für λ > 0 wächst e^(λt) unbeschränkt, für λ = 0 bleibt es konstant 1 und für λ < 0 klingt es gegen 0 ab – selbst wenn C < 0 negativ ist und die Kurve von unten mit positiver Steigung y'(t) = λ·y(t) > 0 gegen 0 steigt!",
+        "stumblingBlock": "„Bei Potenzen in U10 hieß Abklingen |λ| < 1 – warum liegt die Grenze bei e^(λt) plötzlich bei λ = 0 statt bei 1? Und wenn y(0) = −6 negativ startet, aber y'(0) = +3 positiv steigt: Wächst der Betrag dann oder klingt y(t) ab?!“",
+        "openQuestion": "Gegeben ist y(t) = 4e⁻³ᵗ + 2eᵗ: Wie groß sind y(0) und die Anfangsrate y'(0)? Und für g(t) = C·e^(λt) mit g(0) = 8 und g'(0) = −4: Wie lauten C und λ – und für welche Zahlen a klingt e^((4 − a)t) bei wachsendem t gegen 0 ab?",
+        "openQuestionAnswer": "Wegen e⁰ = 1 ist y(0) = 4 + 2 = 6, und aus y'(t) = −12e⁻³ᵗ + 2eᵗ folgt y'(0) = −12 + 2 = −10! Für g(t) liefern g(0) = C = 8 und g'(0) = λ·8 = −4 sofort λ = −1/2 < 0 (g(t) = 8e^(−t/2) klingt ab). Und e^((4 − a)t) klingt genau dann gegen 0 ab, wenn der Koeffizient 4 − a < 0 negativ ist, also für alle a > 4!",
+        "prerequisites": "Potenzgesetze, lineare Kombinationen und elementarer Ableitungsbegriff als momentane Änderungsrate dy/dt.",
+        "learningPath": {
+          "before": "Diskrete Potenzen λᵏ in Differenzengleichungen (U10-08)",
+          "current": "U11-01 · Ableitung d/dt e^(λt) = λ·e^(λt), dy/dt = λ·y & Vorzeichentest an λ",
+          "next": "Gekoppelte Systeme du/dt = A·u mit Eigenvektoren lösen (U11-02)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U11: Exponentialfunktion e^(λt) und Änderungsrate) · Brücke zur Sek II (natürliche Exponentialfunktion, Kettenregel sowie Wachstums- und Zerfallsmodelle mit Differenzialgleichungen 1. Ordnung, z. B. KCGO Hessen Themenfelder E.4 & Q1.3 sowie Wahlthemenfeld Q1.5)",
+        "keywords": [
+          "Exponentialfunktion e hoch lambda t Ableitung",
+          "Differentialgleichung dy nach dt gleich lambda y",
+          "Abklingen Wachstum Vorzeichen lambda",
+          "relative Änderungsrate",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Exponentialfunktion e^(λt) und ihrer Ableitung: Links zeigt das t-y-Diagramm ab (0, 1) das Wachstum für λ > 0, Konstanz für λ = 0 und Abklingen gegen 0 für λ < 0 (im Kontrast zu λᵏ mit |λ| < 1); rechts werden y(t) = 2e³ᵗ + 5e⁻ᵗ (y(0) = 7, y'(0) = 1) sowie die Rückwärtsaufgabe y(0) = −6, y'(0) = +3 mit λ = −1/2 < 0 (y(t) = −6e^(−t/2) steigt von unten gegen 0, Betrag nimmt ab!) ausgewertet.",
+        "panels": [
+          "Panel 1 – Grundregel für reelles λ: e⁰ = 1, eᵃ·eᵇ = e^(a+b), d/dt e^(λt) = λ·e^(λt); y(t) = C·e^(λt) löst eindeutig dy/dt = λ·y zu y(0) = C, und für e^(λt) entscheidet das Vorzeichen von λ über Wachstum (λ > 0), Konstanz 1 (λ = 0) oder Abklingen gegen 0 (λ < 0)!",
+          "Panel 2 – Aminas Denkanstoß: Warum wechselt die Abklinggrenze von |λ| < 1 (bei λᵏ) zu λ < 0 (bei e^(λt)) – und wächst oder schrumpft der Betrag, wenn y(0) = −6 negativ und y'(0) = +3 positiv ist?",
+          "Panel 3 – Vorzeichen von λ vs. Vorzeichen von C: Links startet e^(λt) für alle λ bei (0, 1) (λ = 0 entspricht e⁰ = 1, während λ = +1/2 wegen e^(t/2) > 1 für t > 0 wächst!) und trennt λ > 0, λ = 0 und λ < 0. Rechts liefert y(t) = 2e³ᵗ + 5e⁻ᵗ sofort y(0) = 7 und y'(0) = 6 − 5 = 1, während aus y(0) = −6 und y'(0) = +3 über λ·(−6) = 3 der negative Wert λ = −1/2 < 0 folgt: y(t) = −6e^(−t/2) steigt von unten gegen 0, sein Betrag klingt ab!",
+          "Panel 4 – Schnelltest für y(t) = 4e⁻³ᵗ + 2eᵗ (y(0), y'(0)?) sowie g(t) = C·e^(λt) mit g(0) = 8, g'(0) = −4 und Abklingbedingung für e^((4 − a)t)!"
+        ]
+      },
+      "en": {
+        "title": "The Exponential exp(λt) & Its Rate of Change: Why Does λ < 0 Decide Decay Here Instead of |λ| < 1?",
+        "goalTitle": "Use the exponential e^(λt) and its rate of change",
+        "summary": "Because d/dt e^(λt) = λ·e^(λt) and e⁰ = 1, y(t) = C·e^(λt) is the unique solution of dy/dt = λ·y with y(0) = C! For real λ, e^(λt) grows without bound when λ > 0, stays 1 when λ = 0, and decays toward 0 when λ < 0!",
+        "coreIdea": "For every real number λ and every time t, e^(λt) is positive (e ≈ 2.718), obeying e⁰ = 1 and eᵃ·eᵇ = e^(a+b). Its rate of change is λ times its own value: d/dt e^(λt) = λ·e^(λt). By linearity of differentiation, y(t) = C·e^(λt) uniquely solves dy/dt = λ·y from initial value y(0) = C; whenever y(t) ≠ 0, y'(t)/y(t) = λ is the constant relative rate of change (whereas y(0) = 0 forces y(t) = 0 for every λ, so λ cannot be identified from it). Unlike discrete powers λᵏ (boundary |λ| = 1), continuous exponentials split at λ = 0 because e⁰ = 1: for λ > 0, e^(λt) grows without bound; for λ = 0, it stays 1; and for λ < 0, it decays toward 0—even when C < 0 starts negative and rises upward toward 0 with positive slope y'(t) = λ·y(t) > 0!",
+        "stumblingBlock": "“For powers in U10, decay meant |λ| < 1—why did the cutoff for e^(λt) suddenly shift to λ < 0? And if y(0) = −6 starts negative while y'(0) = +3 slopes upward, is its magnitude growing or decaying?!”",
+        "openQuestion": "Given y(t) = 4e⁻³ᵗ + 2eᵗ: what are y(0) and its initial rate of change y'(0)? And for g(t) = C·e^(λt) with g(0) = 8 and g'(0) = −4: what are C and λ—and for which numbers a does e^((4 − a)t) decay toward 0 as t increases?",
+        "openQuestionAnswer": "Since e⁰ = 1, y(0) = 4 + 2 = 6, and differentiating gives y'(t) = −12e⁻³ᵗ + 2eᵗ so y'(0) = −12 + 2 = −10! For g(t), g(0) = C = 8 and g'(0) = λ·8 = −4 immediately yield λ = −1/2 < 0 (so g(t) = 8e^(−t/2) decays). Finally, e^((4 − a)t) decays toward 0 if and only if 4 − a < 0, that is for all a > 4!",
+        "prerequisites": "Exponent rules, linear combinations, and basic rate of change (derivative dy/dt).",
+        "learningPath": {
+          "before": "Discrete Powers λᵏ in Difference Equations (U10-08)",
+          "current": "U11-01 · Derivative d/dt e^(λt) = λ·e^(λt), dy/dt = λ·y & Sign Test on λ",
+          "next": "Solving Coupled Systems du/dt = A·u With Eigenvectors (U11-02)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U11: Exponential e^(λt) and Rate of Change) · Upper Secondary Bridge (natural exponential function, chain rule on e^(kx), and first-order exponential growth and decay differential equations)",
+        "keywords": [
+          "exponential e to lambda t derivative",
+          "dy dt equals lambda y",
+          "growth decay sign of lambda",
+          "relative rate of change",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the exponential e^(λt) and its derivative: left card plots e^(λt) starting at (0, 1) for λ > 0 (growth), λ = 0 (constant 1), and λ < 0 (decay to 0, contrasting with |λ| < 1 for λᵏ); right card evaluates y(t) = 2e³ᵗ + 5e⁻ᵗ (y(0) = 7, y'(0) = 1) and solves backward from y(0) = −6, y'(0) = +3 to get λ = −1/2 < 0 (y(t) = −6e^(−t/2) rises toward 0 as its magnitude shrinks).",
+        "panels": [
+          "Panel 1 – Core rule for real λ: e⁰ = 1, eᵃ·eᵇ = e^(a+b), d/dt e^(λt) = λ·e^(λt); y(t) = C·e^(λt) uniquely solves dy/dt = λ·y with y(0) = C, and for e^(λt) the sign of λ decides growth (λ > 0), constant 1 (λ = 0), or decay to 0 (λ < 0)!",
+          "Panel 2 – Amina’s question: Why does decay switch from |λ| < 1 (for λᵏ) to λ < 0 (for e^(λt))—and does magnitude grow or shrink when y(0) = −6 is negative while y'(0) = +3 is positive?",
+          "Panel 3 – Sign of λ vs. sign of C: Left card plots e^(λt) from (0, 1) (where λ = 0 gives e⁰ = 1, while λ = +1/2 gives e^(t/2) > 1 for t > 0 and grows!) to separate λ > 0, λ = 0, and λ < 0. Right card computes y(0) = 7 and y'(0) = 6 − 5 = 1 for y(t) = 2e³ᵗ + 5e⁻ᵗ, then solves y(0) = −6, y'(0) = +3 via λ·(−6) = 3 to get λ = −1/2 < 0: y(t) = −6e^(−t/2) rises upward toward 0 while its magnitude decays!",
+          "Panel 4 – Quick check on y(t) = 4e⁻³ᵗ + 2eᵗ (y(0), y'(0)?) plus g(t) = C·e^(λt) with g(0) = 8, g'(0) = −4 and decay condition for e^((4 − a)t)!"
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "routeSlug": "solve-system",
+      "assetSlug": "u11-02-solve-system",
+      "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "5fe4218e-4fb0-5339-8764-c989befa244e",
+        "28cdee95-3c8e-5760-a68a-405b7f9c6cbf",
+        "f05acdc5-4949-54c7-b8cd-56ddd1fbdbad"
+      ],
+      "de": {
+        "title": "Systeme du/dt = A·u lösen: Wie entkoppeln Eigenvektoren die Zeit – und warum reicht Spur(A) < 0 nicht für Stabilität?",
+        "goalTitle": "du/dt = A·u lösen und das Verhalten bei wachsendem t bestimmen",
+        "summary": "Besitzt A genau n unabhängige Eigenvektoren v₁, …, vₙ, zerlegt u(0) = c₁v₁ + … + cₙvₙ (S·c = u(0)) die Lösung in unabhängige Moden u(t) = c₁e^(λ₁t)v₁ + … + cₙe^(λₙt)vₙ! Für reelle λᵢ klingen alle Starts genau dann gegen 0 ab, wenn alle λᵢ < 0 sind (bei 2×2: Spur(A) < 0 UND det A > 0)!",
+        "coreIdea": "Für eine konstante n×n-Matrix A löst ein Ansatz fester Richtung u(t) = e^(λt)·v (v ≠ 0) das System du/dt = A·u genau dann, wenn A·v = λ·v gilt: Jeder Eigenvektor liefert eine reine Exponentiallösung auf seiner Ursprungsgeraden. Hat A genau n linear unabhängige Eigenvektoren v₁, …, vₙ (Spalten von S), bestimmt der Anfangswert bei t = 0 (da e⁰ = 1) eindeutig die Gewichte u(0) = c₁v₁ + … + cₙvₙ (c = S⁻¹u(0)), und die Lösung lautet u(t) = c₁e^(λ₁t)v₁ + … + cₙe^(λₙt)vₙ (mit e^(λt) anstelle von λᵏ aus U10). Bei reellen Eigenwerten klingen Anteile mit λᵢ < 0 gegen 0 ab, Anteile mit λᵢ = 0 bleiben konstant (stationärer Zustand, falls kein λⱼ > 0 aktiv ist) und jeder aktive Anteil mit λᵢ > 0 (cᵢ ≠ 0) wächst unbeschränkt. Alle Starts klingen genau dann gegen 0 ab, wenn alle λᵢ < 0 sind – bei einer 2×2-Matrix mit reellen Eigenwerten heißt das Spur(A) < 0 UND det A > 0 (negative Spur allein reicht bei det A < 0 nicht!).",
+        "stumblingBlock": "„In u₁' = −2u₁ + 2u₂ und u₂' = u₁ − 3u₂ hängen beide Änderungsraten kreuz und quer voneinander ab – wie trennen Eigenvektoren sie sofort, und warum genügt Spur(A) < 0 bei 2×2-Matrizen NICHT für Abklingen?!“",
+        "openQuestion": "Gegeben ist du/dt = B·u mit B = [[−1, 3], [1, −3]], den Eigenwerten λ₁ = 0 zu v₁ = (3, 1) und λ₂ = −4 zu v₂ = (1, −1) sowie dem Startwert u(0) = (7, 1): Wie lauten die Gewichte c₁ und c₂, die Lösung u(t) – und welchem stationären Zustand nähert sich u(t) für t → ∞?",
+        "openQuestionAnswer": "Aus u(0) = (7, 1) = c₁(3, 1) + c₂(1, −1) folgen 3c₁ + c₂ = 7 und c₁ − c₂ = 1, also 4c₁ = 8 und damit c₁ = 2 sowie c₂ = 1! Wegen e^(0·t) = 1 lautet die Lösung u(t) = 2·(3, 1) + e⁻⁴ᵗ·(1, −1) = (6 + e⁻⁴ᵗ, 2 − e⁻⁴ᵗ). Für t → ∞ klingt e⁻⁴ᵗ → 0 ab und u(t) nähert sich dem stationären Zustand 2·(3, 1) = (6, 2)!",
+        "prerequisites": "Ableitung von e^(λt) (U11-01) sowie Diagonalisierung und Eigenvektorbasis S einer n×n-Matrix (U10-06).",
+        "learningPath": {
+          "before": "Exponentialfunktion e^(λt) (U11-01) & Eigenvektormatrix S (U10-06)",
+          "current": "U11-02 · Reine Moden e^(λt)·v, Lösung u(t) = ∑ cᵢe^(λᵢt)vᵢ & Langzeitverhalten",
+          "next": "Matrixexponential e^(At) = S·e^(Λt)·S⁻¹ (U11-03) & Gleichungen 2. Ordnung (U11-04)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U11: Lineare Differentialgleichungssysteme und Stabilität) · Brücke zur Sek II (exponentielle Wachstums- und Zerfallsmodelle sowie gewöhnliche Differenzialgleichungen 1. Ordnung, z. B. KCGO Hessen Themenfeld E.4 und Wahlthemenfeld Q1.5)",
+        "keywords": [
+          "Differentialgleichungssystem mit Eigenvektoren lösen",
+          "du nach dt gleich A u",
+          "asymptotische Stabilität Spur und Determinante",
+          "stationärer Zustand Eigenwert null",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zum Lösen von du/dt = A·u: Links hat A = [[−2, 2], [1, −3]] (Spur −5, det 4) die Eigenpaare λ₁ = −1 zu v₁ = (2, 1) und λ₂ = −4 zu v₂ = (1, −1) und löst u(0) = (5, 1) zu u(t) = 2e⁻ᵗ(2, 1) + e⁻⁴ᵗ(1, −1) → (0, 0); rechts kontrastiert M₀ = [[−1, 2], [1, −2]] (λ = 0, −3 → stationärer Grenzwert (4, 2)) mit der Spur-Falle H = [[0, 2], [2, −3]] (Spur −3 < 0, aber det −4 < 0 → λ₁ = +1 explodiert!).",
+        "panels": [
+          "Panel 1 – Entkopplung mit n unabhängigen Eigenvektoren v₁, …, vₙ: u(0) = c₁v₁ + … + cₙvₙ liefert u(t) = c₁e^(λ₁t)v₁ + … + cₙe^(λₙt)vₙ; für reelle λᵢ klingen alle Lösungen genau für alle λᵢ < 0 gegen 0 ab!",
+          "Panel 2 – Noahs Denkanstoß: Wie lösen Eigenvektoren ein kreuzweise gekoppeltes 2×2-System sofort – und warum kann eine Matrix mit Spur(A) < 0 trotzdem unbeschränkt explodieren?",
+          "Panel 3 – Komplettlösung & Spur-Determinanten-Test (reelle λ): Links liefert A = [[−2, 2], [1, −3]] (Spur −5 < 0, det 4 > 0) die Eigenwerte λ₁ = −1 zu v₁ = (2, 1) und λ₂ = −4 zu v₂ = (1, −1); aus u(0) = (5, 1) = 2(2, 1) + 1(1, −1) folgt u(t) = 2e⁻ᵗ(2, 1) + e⁻⁴ᵗ(1, −1) → (0, 0). Rechts konvergiert M₀ = [[−1, 2], [1, −2]] (λ₁ = 0, λ₂ = −3) vom selben Start (5, 1) gegen den stationären Zustand 2(2, 1) = (4, 2), während H = [[0, 2], [2, −3]] trotz Spur(H) = −3 < 0 wegen det H = −4 < 0 die Eigenwerte λ₁ = +1 und λ₂ = −4 hat und entlang (2, 1) mit eᵗ wächst!",
+          "Panel 4 – Schnelltest für B = [[−1, 3], [1, −3]] (λ₁ = 0 zu v₁ = (3, 1), λ₂ = −4 zu v₂ = (1, −1)) mit Start u(0) = (7, 1): Wie lauten c₁, c₂, u(t) und der Grenzwert für t → ∞?"
+        ]
+      },
+      "en": {
+        "title": "Solving Systems du/dt = A·u: How Do Eigenvectors Uncouple Time — and Why Isn't trace(A) < 0 Enough for Decay?",
+        "goalTitle": "Solve du/dt = A·u and tell how its solutions behave as t grows",
+        "summary": "When A has n independent eigenvectors v₁, …, vₙ, expanding u(0) = c₁v₁ + … + cₙvₙ (S·c = u(0)) splits the solution into independent modes u(t) = c₁e^(λ₁t)v₁ + … + cₙe^(λₙt)vₙ! For real λᵢ, all starts decay to 0 iff every λᵢ < 0 (for 2×2: trace(A) < 0 AND det A > 0)!",
+        "coreIdea": "For a constant n×n matrix A, a fixed-direction trial u(t) = e^(λt)·v (v ≠ 0) solves du/dt = A·u if and only if A·v = λ·v: every eigenvector yields a pure exponential solution staying on its line through 0. When A has n independent eigenvectors v₁, …, vₙ (columns of S), setting t = 0 (since e⁰ = 1) fixes the weights from u(0) = c₁v₁ + … + cₙvₙ (c = S⁻¹u(0)), giving u(t) = c₁e^(λ₁t)v₁ + … + cₙe^(λₙt)vₙ (with e^(λt) replacing λᵏ from U10). For real eigenvalues, modes with λᵢ < 0 decay to 0, modes with λᵢ = 0 stay constant (giving a steady state whenever no λⱼ > 0 is active), and any active mode with λᵢ > 0 (cᵢ ≠ 0) blows up. Every start decays to 0 iff all λᵢ < 0—for a 2×2 matrix with real eigenvalues, that requires trace(A) < 0 AND det A > 0 (a negative trace alone fails whenever det A < 0!).",
+        "stumblingBlock": "“In u₁' = −2u₁ + 2u₂ and u₂' = u₁ − 3u₂ both rates depend on each other—how do eigenvectors uncouple them at once, and why isn't trace(A) < 0 enough to make a 2×2 system decay?!”",
+        "openQuestion": "Given du/dt = B·u for B = [[−1, 3], [1, −3]] with eigenvalues λ₁ = 0 on v₁ = (3, 1) and λ₂ = −4 on v₂ = (1, −1), starting from u(0) = (7, 1): what are the weights c₁ and c₂, the solution u(t)—and what steady state does u(t) approach as t → ∞?",
+        "openQuestionAnswer": "Expanding u(0) = (7, 1) = c₁(3, 1) + c₂(1, −1) gives 3c₁ + c₂ = 7 and c₁ − c₂ = 1, so 4c₁ = 8, yielding c₁ = 2 and c₂ = 1! Since e^(0·t) = 1, u(t) = 2·(3, 1) + e⁻⁴ᵗ·(1, −1) = (6 + e⁻⁴ᵗ, 2 − e⁻⁴ᵗ). As t → ∞, e⁻⁴ᵗ → 0 and u(t) approaches the steady state 2·(3, 1) = (6, 2)!",
+        "prerequisites": "Rate of change of e^(λt) (U11-01) plus diagonalization and an eigenbasis S of an n×n matrix (U10-06).",
+        "learningPath": {
+          "before": "Exponential Function e^(λt) (U11-01) & Eigenvector Matrix S (U10-06)",
+          "current": "U11-02 · Pure Modes e^(λt)·v, Solution u(t) = ∑ cᵢe^(λᵢt)vᵢ & Long-Run Behavior",
+          "next": "Matrix Exponential e^(At) = S·e^(Λt)·S⁻¹ (U11-03) & Second-Order Equations (U11-04)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U11: Linear Systems of Differential Equations and Stability) · Upper Secondary Bridge (exponential growth/decay models and first-order ordinary differential equations)",
+        "keywords": [
+          "solve system of differential equations eigenvectors",
+          "du dt equals A u",
+          "stability trace and determinant",
+          "steady state zero eigenvalue",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on solving du/dt = A·u: left card solves A = [[−2, 2], [1, −3]] (trace −5, det 4, λ₁ = −1 on v₁ = (2, 1), λ₂ = −4 on v₂ = (1, −1)) from u(0) = (5, 1) to get u(t) = 2e⁻ᵗ(2, 1) + e⁻⁴ᵗ(1, −1) → (0, 0); right card compares M₀ = [[−1, 2], [1, −2]] (λ = 0, −3 → steady state (4, 2)) against the trace trap H = [[0, 2], [2, −3]] (trace −3 < 0 yet det −4 < 0 → λ₁ = +1 blows up!).",
+        "panels": [
+          "Panel 1 – Uncoupling with n independent eigenvectors v₁, …, vₙ: u(0) = c₁v₁ + … + cₙvₙ gives u(t) = c₁e^(λ₁t)v₁ + … + cₙe^(λₙt)vₙ; for real λᵢ, every start decays to 0 iff all λᵢ < 0!",
+          "Panel 2 – Noah’s question: How do eigenvectors uncouple a cross-linked 2×2 system in one move—and how can a matrix with trace(A) < 0 still blow up?",
+          "Panel 3 – Full solution & trace-determinant test (real λ): Left card solves A = [[−2, 2], [1, −3]] (trace −5 < 0, det 4 > 0) with λ₁ = −1 on v₁ = (2, 1) and λ₂ = −4 on v₂ = (1, −1); from u(0) = (5, 1) = 2(2, 1) + 1(1, −1) we get u(t) = 2e⁻ᵗ(2, 1) + e⁻⁴ᵗ(1, −1) → (0, 0). Right card shows M₀ = [[−1, 2], [1, −2]] (λ₁ = 0, λ₂ = −3) approaching steady state 2(2, 1) = (4, 2) from (5, 1), while H = [[0, 2], [2, −3]] has trace(H) = −3 < 0 yet det H = −4 < 0, giving λ₁ = +1 and λ₂ = −4 so any part along (2, 1) blows up as eᵗ!",
+          "Panel 4 – Quick check on B = [[−1, 3], [1, −3]] (λ₁ = 0 on v₁ = (3, 1), λ₂ = −4 on v₂ = (1, −1)) from u(0) = (7, 1): What are c₁, c₂, u(t), and the limit as t → ∞?"
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "routeSlug": "matrix-exponential",
+      "assetSlug": "u11-03-matrix-exponential",
+      "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+      "learner": "Mia",
+      "gymnasiumBridgeGoalIds": [
+        "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+        "ce198bc9-b014-52ba-814f-25cc3e020668",
+        "d0a9e407-e654-5940-958f-6f608bf3d654"
+      ],
+      "de": {
+        "title": "Matrixexponential eᴬᵗ = S · exp(Λt) · S⁻¹: Warum nie eintragsweise – und wieso ist eᴬᵗ immer invertierbar?",
+        "goalTitle": "Die Lösung mit dem Matrixexponential e^(At) schreiben",
+        "summary": "Für A = SΛS⁻¹ bündelt e^(At) = S·e^(Λt)·S⁻¹ mit e^(Λt) = diag(e^(λ₁t), …, e^(λₙt)) die Lösung u(t) = e^(At)·u(0) für jeden Start zugleich! Bei t = 0 gilt e^(A·0) = I, die Ableitung bei t = 0 liefert A zurück, und die Inverse ist immer e^(−At)!",
+        "coreIdea": "Substituiert man u = S·v für eine Matrix A = SΛS⁻¹ mit n unabhängigen Eigenvektoren, entkoppelt sich du/dt = A·u zu dv/dt = S⁻¹AS·v = Λ·v mit der Diagonallösung v(t) = e^(Λt)·v(0), wobei e^(Λt) = diag(e^(λ₁t), …, e^(λₙt)) nur auf der Diagonale Exponentialfunktionen trägt. Rückeinsetzen mit v(0) = S⁻¹u(0) ergibt u(t) = S·e^(Λt)·S⁻¹·u(0) = e^(At)·u(0): Spalte j von e^(At) ist die Lösung zum j-ten Einheitsvektor als Start! Man darf NIEMALS einfach e^(aᵢⱼt) in die Einträge von A schreiben (bei t = 0 stünden überall Einsen statt I = SIS⁻¹!). Für jeden Eigenvektor gilt direkt e^(At)·vᵢ = e^(λᵢt)·vᵢ; da e^(λᵢt) nie 0 wird (für reelle λᵢ positiv!), ist e^(At) für jedes t invertierbar – selbst für singuläres A – mit Inverser (e^(At))⁻¹ = e^(−At). Wegen d/dt e^(At) = A·e^(At) sind die Ableitungen der Einträge von e^(At) bei t = 0 exakt die Matrix A!",
+        "stumblingBlock": "„Warum darf ich bei e^(At) NICHT einfach e^(aᵢⱼt) in jeden einzelnen Eintrag von A schreiben – und wieso ist e^(At) sogar dann für jedes t invertierbar, wenn A selbst singulär (det A = 0) ist?!“",
+        "openQuestion": "Für eine 2×2-Matrix M gilt e^(Mt) = [[3 − 2e²ᵗ, −1 + e²ᵗ], [6 − 6e²ᵗ, −2 + 3e²ᵗ]]: Wie lautet M aus den Änderungsraten bei t = 0, welche Eigenwerte hat M (ist M selbst invertierbar?) – und wie lautet ohne 2×2-Inversion sofort die Inverse (e^(Mt))⁻¹?",
+        "openQuestionAnswer": "Ableiten jedes Eintrags nach t und Einsetzen von t = 0 liefert direkt M = [[−4, 2], [−12, 6]]! Aus Spur(M) = 2 und det M = −24 + 24 = 0 folgen die Eigenwerte λ₁ = 0 und λ₂ = 2, also ist M selbst NICHT invertierbar. Trotzdem hat e^(Mt) die positiven Eigenwerte e⁰ = 1 und e²ᵗ > 0 und besitzt für jedes t die Inverse e^(−Mt) = [[3 − 2e⁻²ᵗ, −1 + e⁻²ᵗ], [6 − 6e⁻²ᵗ, −2 + 3e⁻²ᵗ]]!",
+        "prerequisites": "Differentialgleichungssysteme du/dt = A·u mit Eigenvektorbasis S lösen (U11-02).",
+        "learningPath": {
+          "before": "Lösung u(t) = ∑ cᵢe^(λᵢt)vᵢ für einen Startvektor (U11-02)",
+          "current": "U11-03 · Entwicklungsmatrix e^(At) = S·e^(Λt)·S⁻¹, Rückgewinnung von A bei t = 0 & Inverse e^(−At)",
+          "next": "Differentialgleichungen 2. Ordnung y'' + by' + ky = 0 als 2×2-System (U11-04)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U11: Matrixexponential e^(At) = S·e^(Λt)·S⁻¹) · Brücke zur Sek II (Matrixprodukte, inverse 2×2-Matrizen sowie Ableitungsregeln für Exponentialfunktionen, z. B. KCGO Hessen Themenfelder E.4 & Q1.3 und Wahlthemenfelder Q2.4 & Q2.5)",
+        "keywords": [
+          "Matrixexponential berechnen S e hoch Lambda t S hoch minus 1",
+          "u von t gleich e hoch At u0",
+          "Inverse des Matrixexponentials",
+          "Ableitung Matrixexponential bei t gleich 0",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zum Matrixexponential e^(At) = S·e^(Λt)·S⁻¹: Links ergibt A = [[1, −4], [2, −5]] mit S = [[2, 1], [1, 1]], Λ = diag(−1, −3), S⁻¹ = [[1, −1], [−1, 2]] sofort e^(At) = [[2e⁻ᵗ − e⁻³ᵗ, −2e⁻ᵗ + 2e⁻³ᵗ], [e⁻ᵗ − e⁻³ᵗ, −e⁻ᵗ + 2e⁻³ᵗ]] (bei t = 0 exakt I statt [[1, 1], [1, 1]]!); rechts zeigt e^(Ct) = [[2 − e⁻²ᵗ, −1 + e⁻²ᵗ], [2 − 2e⁻²ᵗ, −1 + 2e⁻²ᵗ]] die Rückgewinnung des singulären C = [[2, −2], [4, −4]] bei t = 0 sowie die stets existierende Inverse e^(−Ct).",
+        "panels": [
+          "Panel 1 – Alle Starts auf einen Streich: Für A = SΛS⁻¹ gilt u(t) = e^(At)·u(0) mit e^(At) = S·e^(Λt)·S⁻¹; es gelten e^(A·0) = I, d/dt e^(At) = A·e^(At), e^(At)·vᵢ = e^(λᵢt)·vᵢ und (e^(At))⁻¹ = e^(−At)!",
+          "Panel 2 – Mias Denkanstoß: Warum ist e^(At) NICHT die Matrix der e^(aᵢⱼt) – und warum bleibt e^(At) selbst bei einer singulären Matrix A mit λ = 0 für jedes t invertierbar?",
+          "Panel 3 – Konstruktion S·e^(Λt)·S⁻¹ & Rückwärtsprobe bei t = 0: Links liefert A = [[1, −4], [2, −5]] (λ₁ = −1 zu (2, 1), λ₂ = −3 zu (1, 1)) mit S = [[2, 1], [1, 1]] und S⁻¹ = [[1, −1], [−1, 2]] die Matrix e^(At) = [[2e⁻ᵗ − e⁻³ᵗ, −2e⁻ᵗ + 2e⁻³ᵗ], [e⁻ᵗ − e⁻³ᵗ, −e⁻ᵗ + 2e⁻³ᵗ]] (t = 0 ergibt I statt [[1, 1], [1, 1]] und e^(At)(2, 1) = e⁻ᵗ(2, 1) ohne Matrixprodukt!). Rechts liefert die Ableitung von e^(Ct) = [[2 − e⁻²ᵗ, −1 + e⁻²ᵗ], [2 − 2e⁻²ᵗ, −1 + 2e⁻²ᵗ]] bei t = 0 das singuläre C = [[2, −2], [4, −4]] (λ = 0, −2) – dennoch sind die Eigenwerte von e^(Ct) positiv (e⁰ = 1, e⁻²ᵗ > 0) mit Inverser e^(−Ct)!",
+          "Panel 4 – Schnelltest für e^(Mt) = [[3 − 2e²ᵗ, −1 + e²ᵗ], [6 − 6e²ᵗ, −2 + 3e²ᵗ]]: Wie lauten M (aus der Ableitung bei t = 0), die Eigenwerte von M und die Inverse (e^(Mt))⁻¹?"
+        ]
+      },
+      "en": {
+        "title": "Matrix Exponential eᴬᵗ = S · exp(Λt) · S⁻¹: Why Never Entrywise — and Why Is eᴬᵗ Always Invertible?",
+        "goalTitle": "Write the solution with the matrix exponential e^(At)",
+        "summary": "For A = SΛS⁻¹, e^(At) = S·e^(Λt)·S⁻¹ with e^(Λt) = diag(e^(λ₁t), …, e^(λₙt)) maps every start u(0) to u(t) = e^(At)·u(0) at once! At t = 0 we get e^(A·0) = I, its derivative at t = 0 recovers A, and its inverse is always e^(−At)!",
+        "coreIdea": "Substituting u = S·v for a matrix A = SΛS⁻¹ with n independent eigenvectors uncouples du/dt = A·u into dv/dt = S⁻¹AS·v = Λ·v with diagonal solution v(t) = e^(Λt)·v(0), where e^(Λt) = diag(e^(λ₁t), …, e^(λₙt)) exponentiates ONLY the diagonal eigenvalues. Transforming back with v(0) = S⁻¹u(0) yields u(t) = S·e^(Λt)·S⁻¹·u(0) = e^(At)·u(0): Column j of e^(At) is the solution starting at Column j of I! You must NEVER exponentiate the individual entries aᵢⱼt of A (at t = 0 that would produce all ones instead of I = SIS⁻¹!). On any eigenvector, e^(At)·vᵢ = e^(λᵢt)·vᵢ right away; because e^(λᵢt) is never 0 (positive for real λᵢ!), e^(At) is invertible for every t—even when A is singular—with inverse (e^(At))⁻¹ = e^(−At). And since d/dt e^(At) = A·e^(At), differentiating the entries of e^(At) at t = 0 recovers A directly!",
+        "stumblingBlock": "“Why can’t I just put e^(aᵢⱼt) into every entry of A to get e^(At)—and how on earth is e^(At) invertible for every t even when A itself is singular (det A = 0)?!”",
+        "openQuestion": "A 2×2 matrix M has matrix exponential e^(Mt) = [[3 − 2e²ᵗ, −1 + e²ᵗ], [6 − 6e²ᵗ, −2 + 3e²ᵗ]]: what is M from the rates of change at t = 0, what are the eigenvalues of M (is M itself invertible?)—and without inverting a 2×2 matrix, what is (e^(Mt))⁻¹?",
+        "openQuestionAnswer": "Differentiating each entry with respect to t and plugging in t = 0 immediately recovers M = [[−4, 2], [−12, 6]]! Since trace(M) = 2 and det M = −24 + 24 = 0, M has eigenvalues λ₁ = 0 and λ₂ = 2, so M itself is NOT invertible. Yet e^(Mt) has positive eigenvalues e⁰ = 1 and e²ᵗ > 0, and its inverse for every t is simply e^(−Mt) = [[3 − 2e⁻²ᵗ, −1 + e⁻²ᵗ], [6 − 6e⁻²ᵗ, −2 + 3e⁻²ᵗ]]!",
+        "prerequisites": "Solving systems du/dt = A·u using an eigenbasis S (U11-02).",
+        "learningPath": {
+          "before": "Mode Expansion u(t) = ∑ cᵢe^(λᵢt)vᵢ for One Start (U11-02)",
+          "current": "U11-03 · Evolution Matrix e^(At) = S·e^(Λt)·S⁻¹, Recovering A at t = 0 & Inverse e^(−At)",
+          "next": "Turning Second-Order Equations y'' + by' + ky = 0 Into a 2×2 System (U11-04)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U11: Matrix Exponential e^(At) = S·e^(Λt)·S⁻¹) · Upper Secondary Bridge (matrix multiplication, 2×2 matrix inverses, and chain rule derivatives of exponential functions)",
+        "keywords": [
+          "matrix exponential S e to Lambda t S inverse",
+          "u of t equals e to At u0",
+          "inverse of matrix exponential",
+          "derivative of matrix exponential at t equals 0",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the matrix exponential e^(At) = S·e^(Λt)·S⁻¹: left card uses A = [[1, −4], [2, −5]] with S = [[2, 1], [1, 1]], Λ = diag(−1, −3), S⁻¹ = [[1, −1], [−1, 2]] to build e^(At) = [[2e⁻ᵗ − e⁻³ᵗ, −2e⁻ᵗ + 2e⁻³ᵗ], [e⁻ᵗ − e⁻³ᵗ, −e⁻ᵗ + 2e⁻³ᵗ]] (giving I at t = 0 instead of [[1, 1], [1, 1]]!); right card differentiates e^(Ct) = [[2 − e⁻²ᵗ, −1 + e⁻²ᵗ], [2 − 2e⁻²ᵗ, −1 + 2e⁻²ᵗ]] at t = 0 to recover singular C = [[2, −2], [4, −4]] while showing (e^(Ct))⁻¹ = e^(−Ct) always exists.",
+        "panels": [
+          "Panel 1 – Every start at once: For A = SΛS⁻¹, u(t) = e^(At)·u(0) with e^(At) = S·e^(Λt)·S⁻¹; it satisfies e^(A·0) = I, d/dt e^(At) = A·e^(At), e^(At)·vᵢ = e^(λᵢt)·vᵢ, and (e^(At))⁻¹ = e^(−At)!",
+          "Panel 2 – Mia’s question: Why isn’t e^(At) just the matrix of entrywise e^(aᵢⱼt)—and why does e^(At) stay invertible for every t even when A has eigenvalue λ = 0?",
+          "Panel 3 – Building S·e^(Λt)·S⁻¹ & backward check at t = 0: Left card factors A = [[1, −4], [2, −5]] (λ₁ = −1 on (2, 1), λ₂ = −3 on (1, 1)) with S = [[2, 1], [1, 1]] and S⁻¹ = [[1, −1], [−1, 2]] to obtain e^(At) = [[2e⁻ᵗ − e⁻³ᵗ, −2e⁻ᵗ + 2e⁻³ᵗ], [e⁻ᵗ − e⁻³ᵗ, −e⁻ᵗ + 2e⁻³ᵗ]] (at t = 0 it equals I rather than [[1, 1], [1, 1]], and e^(At)(2, 1) = e⁻ᵗ(2, 1) directly!). Right card differentiates e^(Ct) = [[2 − e⁻²ᵗ, −1 + e⁻²ᵗ], [2 − 2e⁻²ᵗ, −1 + 2e⁻²ᵗ]] at t = 0 to recover singular C = [[2, −2], [4, −4]] (λ = 0, −2)—yet e^(Ct) has positive eigenvalues e⁰ = 1 and e⁻²ᵗ > 0 with inverse e^(−Ct)!",
+          "Panel 4 – Quick check on e^(Mt) = [[3 − 2e²ᵗ, −1 + e²ᵗ], [6 − 6e²ᵗ, −2 + 3e²ᵗ]]: What are M (from the derivative at t = 0), the eigenvalues of M, and the inverse (e^(Mt))⁻¹?"
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "routeSlug": "second-order",
+      "assetSlug": "u11-04-second-order",
+      "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+      "learner": "Leo",
+      "gymnasiumBridgeGoalIds": [
+        "58fda9b4-4336-5594-99ce-722c4a453372",
+        "9023226b-fc17-412b-807c-2bb45cd551d5",
+        "28cdee95-3c8e-5760-a68a-405b7f9c6cbf"
+      ],
+      "de": {
+        "title": "Gleichungen 2. Ordnung y'' + by' + ky = 0: Wie macht u = (y', y) daraus ein 2×2-System erster Ordnung?",
+        "goalTitle": "y'' + by' + ky = 0 in ein 2×2-System überführen",
+        "summary": "Mit dem Zustandsvektor u = (y', y) und der Hilfszeile y' = y' wird y'' + by' + ky = 0 zu du/dt = [[−b, −k], [1, 0]]·u mit det(A − λI) = λ² + bλ + k = 0! Zu zwei verschiedenen reellen Wurzeln λ₁ ≠ λ₂ gehören die Eigenvektoren (λ₁, 1), (λ₂, 1) und als 2. Komponente y(t) = c₁e^(λ₁t) + c₂e^(λ₂t)!",
+        "coreIdea": "Um eine lineare Differentialgleichung zweiter Ordnung y'' + by' + ky = 0 mit konstanten Koeffizienten auf du/dt = A·u zurückzuführen, stapelt man Änderungsrate und Wert im Zustandsvektor u = (y', y) (wie uₖ = (yₖ₊₁, yₖ) bei Rekursionen in U10-08!). Zusammen mit der Identität y' = y' entsteht du/dt = (y'', y') = [[−b, −k], [1, 0]]·(y', y): Zeile 1 lautet y'' = −by' − ky, Zeile 2 lautet y' = 1·y' + 0·y. Ihre charakteristische Gleichung det[[−b − λ, −k], [1, −λ]] = λ² + bλ + k = 0 stimmt exakt mit der Bedingung aus dem Ansatz y = e^(λt) überein ((λ² + bλ + k)e^(λt) = 0, da e^(λt) ≠ 0). Weil in u = (y', y) der erste Eintrag die Ableitung des zweiten ist, gehört zu jeder Nullstelle λ automatisch der Eigenvektor v = (λ, 1)! Bei zwei verschiedenen reellen Nullstellen λ₁ ≠ λ₂ liefert die zweite Komponente von u(t) = c₁e^(λ₁t)(λ₁, 1) + c₂e^(λ₂t)(λ₂, 1) die Lösung y(t) = c₁e^(λ₁t) + c₂e^(λ₂t), wobei c₁ + c₂ = y(0) und λ₁c₁ + λ₂c₂ = y'(0) gelten.",
+        "stumblingBlock": "„Unser Matrixverfahren du/dt = A·u kennt doch nur erste Ableitungen! Wie verstecke ich eine zweite Ableitung y'' in einer 2×2-Matrix – und wieso hat der Eigenvektor zu λ immer automatisch die Form (λ, 1)?!“",
+        "openQuestion": "Überführe y'' − y' − 6y = 0 mit y(0) = 5 und y'(0) = 5 mithilfe von u = (y', y) in du/dt = A·u: Wie lautet die 2×2-Matrix A, welche Eigenwerte λ₁ > λ₂ und Eigenvektoren (λᵢ, 1) hat A – und wie lautet die Lösung y(t)?",
+        "openQuestionAnswer": "Mit b = −1 und k = −6 lautet die Systemmatrix A = [[1, 6], [1, 0]] zum Start u(0) = (y'(0), y(0)) = (5, 5)! Aus det(A − λI) = λ² − λ − 6 = (λ − 3)(λ + 2) = 0 folgen λ₁ = 3 mit v₁ = (3, 1) und λ₂ = −2 mit v₂ = (−2, 1). Die Gleichungen c₁ + c₂ = 5 und 3c₁ − 2c₂ = 5 ergeben 5c₁ = 15, also c₁ = 3 und c₂ = 2 – die zweite Komponente von u(t) liefert y(t) = 3e³ᵗ + 2e⁻²ᵗ!",
+        "prerequisites": "Lineare Differentialgleichungssysteme du/dt = A·u mit Eigenvektoren lösen (U11-02).",
+        "learningPath": {
+          "before": "Systeme erster Ordnung du/dt = A·u lösen (U11-02)",
+          "current": "U11-04 · Zustandsvektor u = (y', y), Begleitmatrix [[−b, −k], [1, 0]] & Eigenvektor (λ, 1)",
+          "next": "Diskreter Zweig: Markov-Matrizen und ihren Eigenwert 1 erkennen (U11-05)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U11: Differentialgleichungen zweiter Ordnung als 2×2-System) · Brücke zur Sek I & Sek II (quadratische Gleichungen sowie gewöhnliche Differenzialgleichungen 1. Ordnung und im LK 2. Ordnung, z. B. KCGO Hessen Wahlthemenfeld Q1.5)",
+        "keywords": [
+          "Differentialgleichung zweiter Ordnung in 2x2 System",
+          "Zustandsvektor y Strich und y",
+          "Begleitmatrix charakteristische Gleichung",
+          "Eigenvektor lambda 1",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur Überführung von y'' + by' + ky = 0 in du/dt = [[−b, −k], [1, 0]]·u für u = (y', y): Links ergibt y'' + 5y' + 6y = 0 (y(0) = 1, y'(0) = −1) die Matrix A = [[−5, −6], [1, 0]] mit λ² + 5λ + 6 = 0, also λ₁ = −2 zu (−2, 1), λ₂ = −3 zu (−3, 1) und y(t) = 2e⁻²ᵗ − e⁻³ᵗ; rechts erklärt Zeile 2 von A·(p, q) = λ·(p, q) (p = λq) den Eigenvektor (λ, 1) und bestimmt rückwärts k = −28 in y'' + 3y' + ky = 0 zur Eigenrichtung (4, 1).",
+        "panels": [
+          "Panel 1 – Stapel-Idee u = (y', y): Mit y' = y' wird y'' + by' + ky = 0 zu du/dt = [[−b, −k], [1, 0]]·u; det(A − λI) = λ² + bλ + k = 0 liefert für λ₁ ≠ λ₂ (reell) die Eigenvektoren (λ₁, 1), (λ₂, 1) und als 2. Eintrag y(t) = c₁e^(λ₁t) + c₂e^(λ₂t)!",
+          "Panel 2 – Leos Denkanstoß: Wie ersetzt ein 2×2-System erster Ordnung eine Gleichung mit y'' – und warum steht in jedem Eigenvektor zu λ oben immer λ und unten 1?",
+          "Panel 3 – Komplettbeispiel & Rückwärts-Frage: Links übersetzt u = (y', y) die Gleichung y'' + 5y' + 6y = 0 mit y(0) = 1, y'(0) = −1 in A = [[−5, −6], [1, 0]] und u(0) = (−1, 1); λ² + 5λ + 6 = (λ + 2)(λ + 3) = 0 liefert λ₁ = −2 zu (−2, 1) und λ₂ = −3 zu (−3, 1), und aus c₁ + c₂ = 1, −2c₁ − 3c₂ = −1 (c₁ = 2, c₂ = −1) folgt im 2. Eintrag y(t) = 2e⁻²ᵗ − e⁻³ᵗ. Rechts zeigt Zeile 2 von A·(p, q) = λ·(p, q) sofort p = λq (für q = 1 also v = (λ, 1)), und die Vorgabe (4, 1) bei y'' + 3y' + ky = 0 erzwingt λ₁ = 4 sowie 16 + 12 + k = 0 → k = −28 (λ₂ = −7)!",
+          "Panel 4 – Schnelltest für y'' − y' − 6y = 0 mit y(0) = 5, y'(0) = 5 und u = (y', y): Wie lauten A, die Eigenpaare und die Lösung y(t)?"
+        ]
+      },
+      "en": {
+        "title": "Second-Order Equations y'' + by' + ky = 0: How Does u = (y', y) Turn Them Into a 2×2 First-Order System?",
+        "goalTitle": "Turn y'' + by' + ky = 0 into a 2×2 system",
+        "summary": "Stacking u = (y', y) with the trivial row y' = y' rewrites y'' + by' + ky = 0 as du/dt = [[−b, −k], [1, 0]]·u with det(A − λI) = λ² + bλ + k = 0! Two distinct real roots λ₁ ≠ λ₂ have eigenvectors (λ₁, 1), (λ₂, 1) and 2nd component y(t) = c₁e^(λ₁t) + c₂e^(λ₂t)!",
+        "coreIdea": "To solve a constant-coefficient second-order differential equation y'' + by' + ky = 0 via du/dt = A·u, stack the rate of change above the value in the state vector u = (y', y) (matching uₖ = (yₖ₊₁, yₖ) for recursions in U10-08!). Pairing y'' = −by' − ky with the identity y' = y' gives du/dt = (y'', y') = [[−b, −k], [1, 0]]·(y', y). Its characteristic equation det[[−b − λ, −k], [1, −λ]] = λ² + bλ + k = 0 is the exact condition forced by trying y = e^(λt) ((λ² + bλ + k)e^(λt) = 0, since e^(λt) ≠ 0). Because the first entry of u = (y', y) is the rate of change of the second, every root λ automatically has the eigenvector v = (λ, 1)! When λ₁ ≠ λ₂ are two distinct real roots, the second component of u(t) = c₁e^(λ₁t)(λ₁, 1) + c₂e^(λ₂t)(λ₂, 1) gives y(t) = c₁e^(λ₁t) + c₂e^(λ₂t), with c₁ + c₂ = y(0) and λ₁c₁ + λ₂c₂ = y'(0).",
+        "stumblingBlock": "“Our matrix solver du/dt = A·u only knows first derivatives! How do I pack a second derivative y'' into a 2×2 matrix—and why does every eigenvector for root λ automatically look like (λ, 1)?!”",
+        "openQuestion": "Rewrite y'' − y' − 6y = 0 with y(0) = 5 and y'(0) = 5 as du/dt = A·u using u = (y', y): what is the 2×2 matrix A, what are its eigenvalues λ₁ > λ₂ and eigenvectors (λᵢ, 1)—and what is the solution y(t)?",
+        "openQuestionAnswer": "With b = −1 and k = −6, the system matrix is A = [[1, 6], [1, 0]] with initial state u(0) = (y'(0), y(0)) = (5, 5)! Solving det(A − λI) = λ² − λ − 6 = (λ − 3)(λ + 2) = 0 gives λ₁ = 3 on v₁ = (3, 1) and λ₂ = −2 on v₂ = (−2, 1). From c₁ + c₂ = 5 and 3c₁ − 2c₂ = 5 we get 5c₁ = 15, so c₁ = 3 and c₂ = 2—reading off the second component of u(t) yields y(t) = 3e³ᵗ + 2e⁻²ᵗ!",
+        "prerequisites": "Solving first-order linear differential equation systems du/dt = A·u with eigenvectors (U11-02).",
+        "learningPath": {
+          "before": "Solving First-Order Systems du/dt = A·u (U11-02)",
+          "current": "U11-04 · State Vector u = (y', y), Companion Matrix [[−b, −k], [1, 0]] & Eigenvector (λ, 1)",
+          "next": "Discrete Branch: Recognizing Markov Matrices and Their Eigenvalue 1 (U11-05)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U11: Second-Order Differential Equations as 2×2 Systems) · Secondary Bridge (quadratic equations and first- and second-order ordinary differential equations)",
+        "keywords": [
+          "second order differential equation 2x2 system",
+          "state vector y prime and y",
+          "companion matrix characteristic equation",
+          "eigenvector lambda 1",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on turning y'' + by' + ky = 0 into du/dt = [[−b, −k], [1, 0]]·u for u = (y', y): left card rewrites y'' + 5y' + 6y = 0 (y(0) = 1, y'(0) = −1) with A = [[−5, −6], [1, 0]] and λ² + 5λ + 6 = 0 to get λ₁ = −2 on (−2, 1), λ₂ = −3 on (−3, 1), and y(t) = 2e⁻²ᵗ − e⁻³ᵗ; right card shows why Row 2 forces eigenvector (λ, 1) and solves backward for k = −28 when (4, 1) is prescribed in y'' + 3y' + ky = 0.",
+        "panels": [
+          "Panel 1 – Stacking u = (y', y): Adding y' = y' turns y'' + by' + ky = 0 into du/dt = [[−b, −k], [1, 0]]·u; det(A − λI) = λ² + bλ + k = 0 gives eigenvectors (λ₁, 1), (λ₂, 1) for distinct real roots λ₁ ≠ λ₂ and 2nd component y(t) = c₁e^(λ₁t) + c₂e^(λ₂t)!",
+          "Panel 2 – Leo’s question: How does a 2×2 first-order system replace an equation with y''—and why does every eigenvector for λ automatically have λ on top and 1 on the bottom?",
+          "Panel 3 – Worked solution & reverse design: Left card converts y'' + 5y' + 6y = 0 with y(0) = 1, y'(0) = −1 via u = (y', y) into A = [[−5, −6], [1, 0]] and u(0) = (−1, 1); λ² + 5λ + 6 = (λ + 2)(λ + 3) = 0 gives λ₁ = −2 on (−2, 1) and λ₂ = −3 on (−3, 1), and c₁ + c₂ = 1, −2c₁ − 3c₂ = −1 (c₁ = 2, c₂ = −1) yields 2nd entry y(t) = 2e⁻²ᵗ − e⁻³ᵗ. Right card shows Row 2 of A·(p, q) = λ·(p, q) forcing p = λq (so q = 1 gives v = (λ, 1)), and prescribing (4, 1) for y'' + 3y' + ky = 0 fixes λ₁ = 4 and 16 + 12 + k = 0 → k = −28 (λ₂ = −7)!",
+          "Panel 4 – Quick check on y'' − y' − 6y = 0 with y(0) = 5, y'(0) = 5 and u = (y', y): What are A, its eigenpairs, and the solution y(t)?"
+        ]
+      }
+    },
+    {
+      "order": 5,
+      "routeSlug": "markov-matrices",
+      "assetSlug": "u11-05-markov-matrices",
+      "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+      "learner": "Amina",
+      "gymnasiumBridgeGoalIds": [
+        "9bf67cce-4c8f-5497-8e64-825b83c6aa40",
+        "6aa593a3-6690-581d-9b7d-37cac78187a1",
+        "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf"
+      ],
+      "de": {
+        "title": "Markov-Matrizen & Eigenwert 1: Warum ist A − I ohne Determinante singulär – und warum ist (1,…,1) selten der Eigenvektor?",
+        "goalTitle": "Eine Markov-Matrix und ihren Eigenwert 1 erkennen",
+        "summary": "Eine quadratische Matrix A mit aᵢⱼ ≥ 0 und allen Spaltensummen = 1 ((1, …, 1)ᵀA = (1, …, 1)ᵀ) heißt Markov-Matrix! Die Zeilen von A − I addieren sich zur Nullzeile, also ist λ₁ = 1 immer Eigenwert; jeder reelle Eigenwert erfüllt |λ| ≤ 1, und zu λ ≠ 1 haben Eigenvektoren von A die Komponentensumme 0!",
+        "coreIdea": "Eine Markov-Matrix (spaltenstochastische Matrix) ist quadratisch, besitzt ausschließlich nichtnegative Einträge aᵢⱼ ≥ 0 und in jeder Spalte die Summe 1 ((1, …, 1)ᵀA = (1, …, 1)ᵀ; Produkte AB und Potenzen Aᵏ sind wieder Markov-Matrizen). Weil jede Spalte von A − I die Summe 1 − 1 = 0 hat, addieren sich die Zeilen von A − I zur Nullzeile: Sie sind linear abhängig, A − I ist singulär, und λ₁ = 1 ist ohne jede Determinante ein Eigenwert! Dabei ist der Einsvektor (1, …, 1) wegen (A − I)ᵀ·(1, …, 1) = (0, …, 0) ein Eigenvektor von Aᵀ zu 1, während der rechte Eigenvektor von A selbst in N(A − I) liegt und meist kein Vielfaches von (1, …, 1) ist! Für jeden Eigenvektor x ≠ 0 zu einem reellen Eigenwert λ liefert die Dreiecksungleichung ∑ᵢ |(Ax)ᵢ| ≤ ∑ⱼ (∑ᵢ aᵢⱼ)|xⱼ| = ∑ⱼ |xⱼ|, nach Division durch ∑ⱼ |xⱼ| > 0 also |λ| ≤ 1. Für λ ≠ 1 erhält Multiplikation mit A die Komponentensumme ∑ᵢ xᵢ = ∑ᵢ (Ax)ᵢ = λ·∑ᵢ xᵢ und erzwingt damit ∑ᵢ xᵢ = 0! Bei einer 2×2-Markov-Matrix A ≠ I liefert die Spur sofort λ₂ = a₁₁ + a₂₂ − 1 mit Eigenvektor (1, −1) (strikt |λ₂| < 1, falls alle aᵢⱼ > 0).",
+        "stumblingBlock": "„Wenn sich jede Spalte von A zu 1 addiert, ist dann nicht einfach (1, 1, …, 1) der Eigenvektor von A zum Eigenwert 1 – und warum müssen sich bei jedem Eigenwert λ ≠ 1 die Komponenten des Eigenvektors ausgerechnet zu 0 aufheben?!“",
+        "openQuestion": "Betrachte C = [[3/4, 1/8], [1/4, 7/8]]: Warum ist C eine Markov-Matrix, wie lauten ganz ohne charakteristische Gleichung beide Eigenwerte λ₁, λ₂ sowie ein Eigenvektor zu λ₂ ≠ 1 – und warum kann (2, 3) niemals ein Eigenvektor einer Markov-Matrix zu λ ≠ 1 sein?",
+        "openQuestionAnswer": "Alle vier Einträge von C sind ≥ 0 und beide Spaltensummen betragen 3/4 + 1/4 = 1 sowie 1/8 + 7/8 = 1 – also ist C eine Markov-Matrix! Damit ist λ₁ = 1 automatisch Eigenwert, und die Spur liefert λ₂ = Spur(C) − 1 = 3/4 + 7/8 − 1 = 5/8 mit Nullsummen-Eigenvektor v₂ = (1, −1) (Probe: C·(1, −1) = (5/8, −5/8)). Der Vektor (2, 3) hat die Komponentensumme 2 + 3 = 5 ≠ 0 und kann deshalb bei keiner Markov-Matrix zu einem Eigenwert λ ≠ 1 gehören!",
+        "prerequisites": "Eigenwerte mit Spur und Determinante prüfen (U10-03) sowie Nullraum einer singulären Matrix N(A − λI) (U10-02).",
+        "learningPath": {
+          "before": "Spur- und Determinantenprobe für Eigenwerte (U10-03)",
+          "current": "U11-05 · Spaltensummen = 1, Eigenwert 1 ohne Determinante, Schranke |λ| ≤ 1 & Nullsumme bei λ ≠ 1",
+          "next": "Stationäre Verteilung und Langzeitentwicklung von Markov-Ketten uₖ₊₁ = A·uₖ (U11-06)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U11: Spaltenstochastische Markov-Matrizen und Eigenwertschranke) · Brücke zur Sek II (stochastische Übergangsmatrizen, Spaltenkonvention und Fixvektoren A·p = p, z. B. KCGO Hessen Wahlthemenfeld Q2.4)",
+        "keywords": [
+          "Markov Matrix erkennen Spaltensumme 1",
+          "spaltenstochastische Matrix Eigenwert 1",
+          "Eigenwertschranke Betrag lambda kleiner gleich 1",
+          "Eigenvektor Komponentensumme null",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zu Markov-Matrizen und ihrem Eigenwert 1: Links hat A = [[1/2, 1/3, 0], [1/2, 1/3, 1/2], [0, 1/3, 1/2]] nichtnegative Einträge und Spaltensummen 1 (wobei A·(1, 1, 1) = (5/6, 4/3, 5/6) ≠ (1, 1, 1) ist, aber die Zeilen von A − I sich zu (0, 0, 0) addieren und v₁ = (2, 3, 2) in N(A − I) liefern); rechts begründet ∑ᵢ |(Ax)ᵢ| ≤ ∑ⱼ |xⱼ| die Schranke |λ| ≤ 1, zeigt ∑ᵢ xᵢ = 0 für λ ≠ 1 und liest an B = [[4/5, 1/2], [1/5, 1/2]] sofort λ₂ = 3/10 mit v₂ = (1, −1) ab.",
+        "panels": [
+          "Panel 1 – Zwei Bedingungen & Eigenwert 1: Quadratisch, alle aᵢⱼ ≥ 0 und jede Spaltensumme = 1 ((1, …, 1)ᵀA = (1, …, 1)ᵀ); Zeilen von A − I addieren sich zur Nullzeile → A − I singulär → λ₁ = 1, reelle |λ| ≤ 1 und ∑ᵢ xᵢ = 0 für λ ≠ 1!",
+          "Panel 2 – Aminas Denkanstoß: Warum ist (1, …, 1) meist nur Eigenvektor von Aᵀ statt von A – und warum müssen sich bei jedem Eigenwert λ ≠ 1 die Einträge des Eigenvektors zu 0 addieren?",
+          "Panel 3 – Nullraum N(A − I) vs. Schranke |λ| ≤ 1: Links erfüllt A = [[1/2, 1/3, 0], [1/2, 1/3, 1/2], [0, 1/3, 1/2]] alle aᵢⱼ ≥ 0 und Spaltensummen 1, 1, 1; A·(1, 1, 1) = (5/6, 4/3, 5/6) ≠ (1, 1, 1), aber in A − I ergibt Zeile 1 + Zeile 2 + Zeile 3 = (0, 0, 0) und N(A − I) liefert v₁ = (2, 3, 2) mit A·(2, 3, 2) = (2, 3, 2). Rechts beweist ∑ᵢ |(Ax)ᵢ| ≤ ∑ⱼ |xⱼ| für x ≠ 0 direkt |λ| ≤ 1, ∑ᵢ (Ax)ᵢ = ∑ᵢ xᵢ = λ·∑ᵢ xᵢ erzwingt ∑ᵢ xᵢ = 0 für λ ≠ 1, und an B = [[4/5, 1/2], [1/5, 1/2]] liefert die Spur ohne Determinante λ₂ = 4/5 + 1/2 − 1 = 3/10 zu v₂ = (1, −1)!",
+          "Panel 4 – Schnelltest für C = [[3/4, 1/8], [1/4, 7/8]]: Warum ist C eine Markov-Matrix, wie lauten ohne Determinante λ₁, λ₂ und ein Eigenvektor zu λ₂ – und kann (2, 3) zu λ ≠ 1 gehören?"
+        ]
+      },
+      "en": {
+        "title": "Markov Matrices & Eigenvalue 1: Why Is A − I Singular Without a Determinant — and Why Isn't (1,…,1) the Eigenvector?",
+        "goalTitle": "Recognize a Markov matrix and its eigenvalue 1",
+        "summary": "A square matrix A with all aᵢⱼ ≥ 0 and every column sum = 1 ((1, …, 1)ᵀA = (1, …, 1)ᵀ) is a Markov matrix! The rows of A − I add to the zero row, so λ₁ = 1 is always an eigenvalue; every real eigenvalue obeys |λ| ≤ 1, and eigenvectors of A for λ ≠ 1 have component sum 0!",
+        "coreIdea": "A Markov matrix (column-stochastic matrix) is square, has nonnegative entries aᵢⱼ ≥ 0, and has column sums equal to 1 ((1, …, 1)ᵀA = (1, …, 1)ᵀ; products AB and powers Aᵏ are Markov matrices too). Because every column of A − I adds up to 1 − 1 = 0, the rows of A − I add up to the zero row: the rows are dependent, A − I is singular, and λ₁ = 1 is an eigenvalue without computing any determinant! Since (A − I)ᵀ·(1, …, 1) = (0, …, 0), the all-ones vector (1, …, 1) is an eigenvector of Aᵀ for 1, whereas A's own right eigenvector lies in N(A − I) and is usually not a multiple of (1, …, 1)! For any eigenvector x ≠ 0 with real eigenvalue λ, the triangle inequality gives ∑ᵢ |(Ax)ᵢ| ≤ ∑ⱼ (∑ᵢ aᵢⱼ)|xⱼ| = ∑ⱼ |xⱼ|, and dividing by ∑ⱼ |xⱼ| > 0 proves |λ| ≤ 1. Whenever λ ≠ 1, column-sum conservation gives ∑ᵢ xᵢ = ∑ᵢ (Ax)ᵢ = λ·∑ᵢ xᵢ and forces the components of x to sum to 0! For any 2×2 Markov matrix A ≠ I, the trace immediately gives λ₂ = a₁₁ + a₂₂ − 1 on eigenvector (1, −1) (strictly |λ₂| < 1 when all aᵢⱼ > 0).",
+        "stumblingBlock": "“If every column of A adds up to 1, why isn’t (1, 1, …, 1) automatically A’s eigenvector for λ = 1—and why must the components of any eigenvector for λ ≠ 1 cancel out to 0?!”",
+        "openQuestion": "Inspect C = [[3/4, 1/8], [1/4, 7/8]]: why is C a Markov matrix, what are both eigenvalues λ₁, λ₂ and an eigenvector for λ₂ ≠ 1 without using a characteristic equation—and why can (2, 3) never be an eigenvector of any Markov matrix for λ ≠ 1?",
+        "openQuestionAnswer": "All four entries of C are ≥ 0 and its columns sum to 3/4 + 1/4 = 1 and 1/8 + 7/8 = 1—so C is a Markov matrix! That guarantees λ₁ = 1, and the trace gives λ₂ = trace(C) − 1 = 3/4 + 7/8 − 1 = 5/8 with zero-sum eigenvector v₂ = (1, −1) (check: C·(1, −1) = (5/8, −5/8)). Because the components of (2, 3) sum to 2 + 3 = 5 ≠ 0, it can never belong to an eigenvalue λ ≠ 1 of a Markov matrix!",
+        "prerequisites": "Checking eigenvalues with trace and determinant (U10-03) and finding the nullspace N(A − λI) of a singular matrix (U10-02).",
+        "learningPath": {
+          "before": "Trace and Determinant Eigenvalue Checks (U10-03)",
+          "current": "U11-05 · Column Sums = 1, Eigenvalue 1 Without Determinants, Bound |λ| ≤ 1 & Zero-Sum Modes",
+          "next": "Finding the Steady State of a Markov Chain uₖ₊₁ = A·uₖ (U11-06)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U11: Column-Stochastic Markov Matrices and Eigenvalue Bounds) · Upper Secondary Bridge (stochastic transition matrices, column convention, and fixed vectors A·p = p)",
+        "keywords": [
+          "recognize Markov matrix column sum 1",
+          "column stochastic matrix eigenvalue 1",
+          "eigenvalue bound magnitude at most 1",
+          "eigenvector components sum to zero",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on Markov matrices and eigenvalue 1: left card checks A = [[1/2, 1/3, 0], [1/2, 1/3, 1/2], [0, 1/3, 1/2]] (entries ≥ 0, column sums 1; A·(1, 1, 1) = (5/6, 4/3, 5/6) ≠ (1, 1, 1), while the rows of A − I add to (0, 0, 0) and N(A − I) yields v₁ = (2, 3, 2)); right card proves |λ| ≤ 1 via ∑ᵢ |(Ax)ᵢ| ≤ ∑ⱼ |xⱼ|, shows ∑ᵢ xᵢ = 0 for λ ≠ 1, and reads λ₂ = 3/10 on v₂ = (1, −1) off B = [[4/5, 1/2], [1/5, 1/2]].",
+        "panels": [
+          "Panel 1 – Two rules & eigenvalue 1: Square, all aᵢⱼ ≥ 0, and every column sum = 1 ((1, …, 1)ᵀA = (1, …, 1)ᵀ); rows of A − I sum to the zero row → A − I singular → λ₁ = 1, real |λ| ≤ 1, and ∑ᵢ xᵢ = 0 for λ ≠ 1!",
+          "Panel 2 – Amina’s question: Why is (1, …, 1) usually an eigenvector of Aᵀ rather than A—and why must every eigenvector of A for λ ≠ 1 have components adding up to 0?",
+          "Panel 3 – Nullspace N(A − I) vs. bound |λ| ≤ 1: Left card checks A = [[1/2, 1/3, 0], [1/2, 1/3, 1/2], [0, 1/3, 1/2]] (all aᵢⱼ ≥ 0, column sums 1, 1, 1); A·(1, 1, 1) = (5/6, 4/3, 5/6) ≠ (1, 1, 1), yet Row 1 + Row 2 + Row 3 of A − I equals (0, 0, 0) and N(A − I) gives v₁ = (2, 3, 2) with A·(2, 3, 2) = (2, 3, 2). Right card proves |λ| ≤ 1 from ∑ᵢ |(Ax)ᵢ| ≤ ∑ⱼ |xⱼ| (x ≠ 0), deduces ∑ᵢ xᵢ = 0 for λ ≠ 1 from ∑ᵢ (Ax)ᵢ = ∑ᵢ xᵢ = λ·∑ᵢ xᵢ, and reads λ₂ = 4/5 + 1/2 − 1 = 3/10 on v₂ = (1, −1) off B = [[4/5, 1/2], [1/5, 1/2]]!",
+          "Panel 4 – Quick check on C = [[3/4, 1/8], [1/4, 7/8]]: Why is C a Markov matrix, what are λ₁, λ₂ and an eigenvector for λ₂ without a determinant—and can (2, 3) belong to λ ≠ 1?"
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "routeSlug": "markov-steady-state",
+      "assetSlug": "u11-06-markov-steady-state",
+      "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+      "learner": "Noah",
+      "gymnasiumBridgeGoalIds": [
+        "10a33d93-dc20-5edd-ae3b-32338d05407c",
+        "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+        "922d89fc-1cbd-56e9-ac5d-5cb59085de6c"
+      ],
+      "de": {
+        "title": "Stationäre Verteilung von uₖ₊₁ = A·uₖ: Wie gleichen sich Flüsse aus – und wann konvergiert eine Markov-Kette?",
+        "goalTitle": "Die stationäre Verteilung einer Markov-Kette uₖ₊₁ = A·uₖ bestimmen",
+        "summary": "In uₖ₊₁ = A·uₖ (aᵢⱼ = P(j → i)) bleibt der Gesamtbestand N erhalten! Eine stationäre Verteilung p (pᵢ ≥ 0, ∑ pᵢ = 1, A·p = p) gleicht Zu- und Abflüsse aus; bei positivem A (oder Eigenbasis mit einfachem λ₁ = 1 und übrigen |λᵢ| < 1) strebt uₖ → N·p und Aᵏ → [p … p]!",
+        "coreIdea": "In einer Markov-Kette uₖ₊₁ = A·uₖ steht in Eintrag aᵢⱼ die Übergangswahrscheinlichkeit in einem Schritt von Zustand j nach Zustand i: Spalte j erfasst den gesamten Abgang aus Zustand j (Summe 1), sodass der Gesamtbestand N = ∑ᵢ (uₖ)ᵢ = ∑ᵢ (u₀)ᵢ erhalten bleibt. Eine stationäre Verteilung p hat Einträge pᵢ ≥ 0 mit Summe 1 und erfüllt A·p = p (stationäre erwartete Bestände: N·p, bei denen erwarteter Zu- und Abfluss in jedem Zustand gleich groß sind). Hat A genau n unabhängige Eigenvektoren, ist λ₁ = 1 einfach und gilt |λᵢ| < 1 für alle i ≥ 2, so liefert uₖ = c₁v₁ + c₂λ₂ᵏv₂ + … + cₙλₙᵏvₙ den Grenzwert c₁v₁ = N·p (weil alle übrigen vᵢ die Summe 0 haben!). Sind alle Einträge aᵢⱼ > 0 strikt positiv, gilt dies für jeden Start sogar ohne Eigenbasis-Voraussetzung, und Aᵏ konvergiert gegen [p … p]. Dagegen besitzt die Vertauschungsmatrix P = [[0, 1], [1, 0]] (λ₂ = −1, |λ₂| = 1) zwar p = (1/2, 1/2) als stationäre Verteilung, aber der Start (1, 0) springt periodisch zwischen (1, 0) und (0, 1) hin und her!",
+        "stumblingBlock": "„Warum vergisst eine positive Markov-Kette ihren genauen Startwert bis auf den Gesamtbestand N komplett – und wieso existiert bei P = [[0, 1], [1, 0]] eine stationäre Verteilung, obwohl (1, 0) nie konvergiert?!“",
+        "openQuestion": "Zwei Servergruppen teilen sich N = 100 Aufträge nach M = [[3/4, 3/8], [1/4, 5/8]] ab u₀ = (20, 80): Wie lauten aus der Flussbilanz (1/4)p₁ = (3/8)p₂ die stationäre Verteilung p und der stationäre Erwartungsbestand 100·p, wie groß ist λ₂ – und wie lautet uₖ für jedes k?",
+        "openQuestionAnswer": "Aus (1/4)p₁ = (3/8)p₂ folgt 2p₁ = 3p₂, also mit p₁ + p₂ = 1 die stationäre Verteilung p = (3/5, 2/5) und bei N = 100 der stationäre Bestand 100·p = (60, 40)! Der zweite Eigenwert ist λ₂ = Spur(M) − 1 = 3/4 + 5/8 − 1 = 3/8 zu v₂ = (1, −1). Mit der Anfangsabweichung u₀ − (60, 40) = (−40, 40) = −40·(1, −1) gilt für jedes k exakt uₖ = (60, 40) − 40·(3/8)ᵏ·(1, −1) (Probe k = 1: u₁ = (45, 55))!",
+        "prerequisites": "Markov-Matrizen, Eigenwert 1 und Nullsummen-Eigenvektoren (U11-05) sowie Differenzengleichungen uₖ₊₁ = A·uₖ (U10-08).",
+        "learningPath": {
+          "before": "Markov-Matrizen & Eigenwert 1 (U11-05) sowie Differenzengleichungen uₖ₊₁ = A·uₖ (U10-08)",
+          "current": "U11-06 · Flussgleichgewicht A·p = p, Entwicklung uₖ = N·p + ∑ cᵢλᵢᵏvᵢ & Grenzmatrix Aᵏ",
+          "next": "Abschlussaufgaben zu U11 & Einheit U12 (Symmetrische und positiv definite Matrizen)"
+        },
+        "curriculumAnchor": "Hochschule MINT (Lineare Algebra / MIT 18.06 Einheit U11: Markov-Ketten, stationäre Verteilungen und Konvergenz) · Brücke zur Sek II (Übergangsprozesse, Fixvektoren A·p = p sowie im LK langfristige Entwicklung und Grenzmatrizen, z. B. KCGO Hessen Wahlthemenfeld Q2.4)",
+        "keywords": [
+          "stationäre Verteilung Markov Kette bestimmen",
+          "Flussbilanz Gleichgewichtszustand",
+          "Grenzmatrix A hoch k",
+          "erwartete Bestände Markov Prozess",
+          "MIT 18.06",
+          "OER Arbeitsblatt Lineare Algebra",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Vier-Panel-Lerncomic zur stationären Verteilung von uₖ₊₁ = A·uₖ: Links modelliert A = [[3/4, 1/2], [1/4, 1/2]] den täglichen Wechsel von N = 90 Lieferboxen zwischen Lager Ost und West (Bilanz (1/4)p₁ = (1/2)p₂ → p = (2/3, 1/3), 90·p = (60, 30), λ₂ = 1/4 zu (1, −1), Start u₀ = (30, 60) liefert uₖ = (60, 30) − 30·(1/4)ᵏ(1, −1)); rechts zeigt Aᵏ → [[2/3, 2/3], [1/3, 1/3]] für aᵢⱼ > 0 im Kontrast zum Zustandstausch P = [[0, 1], [1, 0]] (p = (1/2, 1/2) fest, aber (1, 0) wechselt ewig).",
+        "panels": [
+          "Panel 1 – Stationäre Verteilung & Konvergenz: Spalte j = Abgang aus Zustand j (Gesamtsumme N bleibt fest); pᵢ ≥ 0 mit ∑ pᵢ = 1 und A·p = p ist stationär, und für aᵢⱼ > 0 (oder Eigenbasis mit einfachem λ₁ = 1 & übrigen |λᵢ| < 1) gilt uₖ → N·p!",
+          "Panel 2 – Noahs Denkanstoß: Warum hängt der Grenzwert N·p einer positiven Markov-Kette nur von N ab – und wieso hat P = [[0, 1], [1, 0]] eine stationäre Verteilung, obwohl (1, 0) nie zur Ruhe kommt?",
+          "Panel 3 – Flussbilanz & Grenzmatrix vs. periodischer Tausch: Links wechseln N = 90 Boxen nach A = [[3/4, 1/2], [1/4, 1/2]] (Ost → West: 1/4, West → Ost: 1/2); Bilanz (1/4)p₁ = (1/2)p₂ ergibt p₁ = 2p₂, also p = (2/3, 1/3) und 90·p = (60, 30), und mit λ₂ = 1/4 zu (1, −1) sowie u₀ = (30, 60) = (60, 30) − 30(1, −1) folgt uₖ = (60, 30) − 30·(1/4)ᵏ(1, −1) (u₁ = (52,5 ; 37,5)). Rechts strebt für aᵢⱼ > 0 jede Spalte von Aᵏ gegen p, also Aᵏ → [[2/3, 2/3], [1/3, 1/3]], während beim Zustandstausch P = [[0, 1], [1, 0]] (λ₂ = −1, |λ₂| = 1!) zwar P·(1/2, 1/2) = (1/2, 1/2) fest bleibt, aber u₀ = (1, 0) ewig zwischen (1, 0) und (0, 1) pendelt!",
+          "Panel 4 – Schnelltest für N = 100 Aufträge unter M = [[3/4, 3/8], [1/4, 5/8]] ab u₀ = (20, 80): Wie lauten p, 100·p, λ₂ und der erwartete Bestandsvektor uₖ für jedes k?"
+        ]
+      },
+      "en": {
+        "title": "Steady State of uₖ₊₁ = A·uₖ: How Do Flows Balance — and When Does a Markov Chain Converge?",
+        "goalTitle": "Find the steady state of a Markov chain uₖ₊₁ = A·uₖ",
+        "summary": "In uₖ₊₁ = A·uₖ (aᵢⱼ = P(j → i)), total count N is conserved! A stationary distribution p (pᵢ ≥ 0, ∑ pᵢ = 1, A·p = p) balances inflows and outflows; when all aᵢⱼ > 0 (or with an eigenbasis, simple λ₁ = 1, and other |λᵢ| < 1), uₖ → N·p and Aᵏ → [p … p]!",
+        "coreIdea": "In a Markov chain uₖ₊₁ = A·uₖ, entry aᵢⱼ is the one-step transition probability from state j to state i: Column j accounts for everything leaving state j (sum 1), conserving the total count N = ∑ᵢ (uₖ)ᵢ = ∑ᵢ (u₀)ᵢ. A stationary distribution p has entries pᵢ ≥ 0 summing to 1 with A·p = p (stationary expected counts: N·p, where expected outflow equals expected inflow in every state). When A has n independent eigenvectors, λ₁ = 1 is simple, and |λᵢ| < 1 for all i ≥ 2, uₖ = c₁v₁ + c₂λ₂ᵏv₂ + … + cₙλₙᵏvₙ converges to c₁v₁ = N·p (because all other vᵢ sum to 0!). Whenever all entries aᵢⱼ > 0 are strictly positive, convergence uₖ → N·p holds from every start even without assuming n independent eigenvectors, and Aᵏ approaches [p … p]. By contrast, the swap matrix P = [[0, 1], [1, 0]] (λ₂ = −1, |λ₂| = 1) still has stationary distribution p = (1/2, 1/2), even though starting at (1, 0) alternates between (1, 0) and (0, 1) forever!",
+        "stumblingBlock": "“Why does a positive Markov chain forget everything about its initial distribution except the total count N—and how can P = [[0, 1], [1, 0]] have a stationary distribution when starting at (1, 0) never converges?!”",
+        "openQuestion": "Two server pools share N = 100 jobs under M = [[3/4, 3/8], [1/4, 5/8]] starting from u₀ = (20, 80): from the flow balance (1/4)p₁ = (3/8)p₂, what are the stationary distribution p and stationary expected counts 100·p, what is λ₂—and what is uₖ for every step k?",
+        "openQuestionAnswer": "Balancing flows gives (1/4)p₁ = (3/8)p₂, or 2p₁ = 3p₂, which with p₁ + p₂ = 1 yields p = (3/5, 2/5) and stationary expected counts 100·p = (60, 40)! The second eigenvalue is λ₂ = trace(M) − 1 = 3/4 + 5/8 − 1 = 3/8 on v₂ = (1, −1). Using the initial deviation u₀ − (60, 40) = (−40, 40) = −40·(1, −1), we obtain uₖ = (60, 40) − 40·(3/8)ᵏ·(1, −1) for every k (check at k = 1: u₁ = (45, 55))!",
+        "prerequisites": "Markov matrices, eigenvalue 1, and zero-sum eigenvectors (U11-05) plus solving difference equations uₖ₊₁ = A·uₖ (U10-08).",
+        "learningPath": {
+          "before": "Markov Matrices & Eigenvalue 1 (U11-05) and Difference Equations uₖ₊₁ = A·uₖ (U10-08)",
+          "current": "U11-06 · Flow Balance A·p = p, Evolution uₖ = N·p + ∑ cᵢλᵢᵏvᵢ & Limit Matrix Aᵏ",
+          "next": "Unit U11 Closing Tasks & Unit U12 (Symmetric and Positive Definite Matrices)"
+        },
+        "curriculumAnchor": "University STEM (Linear Algebra / MIT 18.06 Unit U11: Markov Chains, Stationary Distributions, and Convergence) · Upper Secondary Bridge (transition processes, fixed vectors A·p = p, long-term behavior, and limiting matrices)",
+        "keywords": [
+          "steady state of a Markov chain",
+          "stationary distribution flow balance",
+          "limiting matrix A to the k",
+          "expected counts Markov process",
+          "MIT 18.06",
+          "OER linear algebra handout",
+          "CC BY 4.0",
+          "SkillPilot"
+        ],
+        "altText": "Four-panel learning comic on the steady state of uₖ₊₁ = A·uₖ: left card models N = 90 delivery crates moving daily between East and West hubs via A = [[3/4, 1/2], [1/4, 1/2]] (flow balance (1/4)p₁ = (1/2)p₂ → p = (2/3, 1/3), 90·p = (60, 30), λ₂ = 1/4 on (1, −1), start u₀ = (30, 60) gives uₖ = (60, 30) − 30·(1/4)ᵏ(1, −1)); right card contrasts Aᵏ → [[2/3, 2/3], [1/3, 1/3]] for aᵢⱼ > 0 against swap matrix P = [[0, 1], [1, 0]] (p = (1/2, 1/2) fixed, while (1, 0) alternates forever).",
+        "panels": [
+          "Panel 1 – Stationary distribution & convergence: Column j = outflow from state j (conserving total N); pᵢ ≥ 0 with ∑ pᵢ = 1 and A·p = p is stationary, and when all aᵢⱼ > 0 (or with an eigenbasis, simple λ₁ = 1, and other |λᵢ| < 1), uₖ → N·p!",
+          "Panel 2 – Noah’s question: Why does the limit N·p of a positive Markov chain depend only on N—and how can P = [[0, 1], [1, 0]] have a stationary distribution when (1, 0) never settles down?",
+          "Panel 3 – Flow balance & limit matrix vs. periodic swap: Left card tracks N = 90 crates under A = [[3/4, 1/2], [1/4, 1/2]] (East → West: 1/4, West → East: 1/2); flow balance (1/4)p₁ = (1/2)p₂ gives p₁ = 2p₂, so p = (2/3, 1/3) and 90·p = (60, 30), and with λ₂ = 1/4 on (1, −1) from u₀ = (30, 60) = (60, 30) − 30(1, −1) we get uₖ = (60, 30) − 30·(1/4)ᵏ(1, −1) (u₁ = (52.5, 37.5)). Right card shows every column of Aᵏ approaching p when aᵢⱼ > 0 so Aᵏ → [[2/3, 2/3], [1/3, 1/3]], whereas swap P = [[0, 1], [1, 0]] (λ₂ = −1, |λ₂| = 1!) keeps P·(1/2, 1/2) = (1/2, 1/2) fixed while u₀ = (1, 0) alternates between (1, 0) and (0, 1) forever!",
+          "Panel 4 – Quick check on N = 100 jobs under M = [[3/4, 3/8], [1/4, 5/8]] from u₀ = (20, 80): What are p, 100·p, λ₂, and the expected count vector uₖ for every k?"
+        ]
+      }
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
+import { OVERVIEW_BOX_LIMIT } from '../src/components/learningUnitMap/layoutTypes'
 
 // „Lernkarte erkunden“: the Cockpit without signing in, on the real application and the real course. The browser
 // remembers a learner, and nothing about this learner may be read or written.
@@ -19,7 +20,8 @@ const byId = new Map(course.goals.map(goal => [goal.id, goal]))
 const isUnit = (id: string) => Boolean(byId.get(id)?.learningUnit)
 const units = (id: string) => (byId.get(id)?.contains ?? []).filter(isUnit)
 const top = course.goals.find(goal => goal.learningUnit && !course.goals.some(other => other.learningUnit && other.contains?.includes(goal.id)))!
-const part = units(top.id).find(id => units(id).length > 3)!
+// A part that needs a second row and still fits the screen whole in one row (Part II; Part I then opens at its beginning).
+const part = units(top.id).find(id => units(id).length > 3 && (byId.get(id)?.contains ?? []).length <= OVERVIEW_BOX_LIMIT)!
 const unit = units(part)[0]
 /** The map names a declared unit by its landscape and goal, and a goal by its own ID. */
 const entryId = (id: string) => isUnit(id) ? `__unit__:learning-unit:${courseId}:${id}` : id
@@ -110,7 +112,11 @@ try {
     await page.waitForFunction(() => !location.search.includes('map=1'))
     assert.equal(new URL(page.url()).pathname, `/explorer/${ordinary}`)
     const start = page.getByTestId('learner-coach-start-link')
-    assert.equal(await start.getAttribute('href'), `/learner/${ordinary}?l=${courseId}`, 'learning starts with the chosen goal')
+    // The address changes before the Cockpit has rendered the goal (about 1.7 s on a loaded machine, 17 December 2026).
+    const startHref = `/learner/${ordinary}?l=${courseId}`
+    await page.waitForFunction(href => document.querySelector('[data-testid="learner-coach-start-link"]')?.getAttribute('href') === href,
+      startHref, { timeout: 15_000 }).catch(() => undefined)
+    assert.equal(await start.getAttribute('href'), startHref, 'learning starts with the chosen goal')
     assert.equal(await page.getByRole('button', { name: 'Einstellungen öffnen' }).count(), 0)
     assert.equal(await page.locator('.learner-tree-navigation button[aria-pressed], [data-testid="completion-tree-progress"]').count(), 0,
       'the tree shows neither a focus to set nor progress')

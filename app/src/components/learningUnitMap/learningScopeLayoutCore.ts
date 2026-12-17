@@ -123,8 +123,13 @@ export async function computeLearningScopeLayout(
     }
     return false
   }
-  // A constraint that the laid-out edges already imply adds nothing.
-  const orderConstraints = declaredChildOrderRelations(fixture, scopeId).filter(({ source, target }) => {
+  // The board of a course unit draws its whole modelled order, so every building block stands as early as it can
+  // start; only a goal without any arrow (the card deck) is kept behind the units, in the last layer.
+  const modelledOrder = scope.boardOrder === true
+  const trailing = new Set(modelledOrder ? declaredChildOrderRelations(fixture, scopeId).map(({ target }) => target)
+    .filter(id => fixture.entries[id].kind !== 'unit' && !edges.some(edge => edge.source === id || edge.target === id)) : [])
+  // On any other board the declared order adds constraints; one that the laid-out edges already imply adds nothing.
+  const orderConstraints = modelledOrder ? [] : declaredChildOrderRelations(fixture, scopeId).filter(({ source, target }) => {
     if (!siblings.has(source) || !siblings.has(target) || reaches(target, source) || reaches(source, target)) return false
     laidOut.get(source)!.add(target)
     return true
@@ -145,10 +150,11 @@ export async function computeLearningScopeLayout(
     const last = Math.max(...layers.values())
     for (const id of terminalAssessments) layers.set(id, last)
   }
-  // A long chain continues in a second row instead of shrinking until nobody can read it. A board with
-  // many boxes is explored by moving over it; rows would not bring it onto one screen.
+  // A long chain continues in a second row instead of shrinking until nobody can read it. Many boxes without a
+  // modelled order are explored by moving over them; rows would not bring them onto one screen.
   const columns = Math.max(0, ...(layers ?? layersBehindPredecessors(ids, edges))?.values() ?? []) + 1
-  const wrappable = direction === 'RIGHT' && columns > MAX_COLUMNS_PER_ROW && ids.length <= OVERVIEW_BOX_LIMIT
+  const wrappable = direction === 'RIGHT' && columns > MAX_COLUMNS_PER_ROW
+    && (modelledOrder || ids.length <= OVERVIEW_BOX_LIMIT)
   const wrapped = wrappable && options.wrap !== false
   const sourceSide: LayoutPortSide = direction === 'RIGHT' ? 'EAST' : 'SOUTH'
   const targetSide: LayoutPortSide = direction === 'RIGHT' ? 'WEST' : 'NORTH'
@@ -166,7 +172,7 @@ export async function computeLearningScopeLayout(
       'elk.spacing.edgeNode': '20',
       'elk.spacing.edgeEdge': '10',
       'elk.spacing.componentComponent': '50',
-      'elk.layered.spacing.nodeNodeBetweenLayers': '76',
+      'elk.layered.spacing.nodeNodeBetweenLayers': modelledOrder ? '52' : '76',
       'elk.layered.spacing.edgeNodeBetweenLayers': '22',
       'elk.layered.spacing.edgeEdgeBetweenLayers': '12',
       'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',
@@ -176,9 +182,8 @@ export async function computeLearningScopeLayout(
       // disconnected resources and assessments that can be attempted directly.
       'elk.separateConnectedComponents': scope.orientationGoalId || scope.declaredChildOrder ? 'false' : 'true',
       ...(scope.declaredChildOrder && { 'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
-        'elk.layered.crossingMinimization.forceNodeModelOrder': 'true' }),
-      ...(wrapped && { 'elk.aspectRatio': '2.4', 'elk.layered.wrapping.strategy': 'MULTI_EDGE',
-        'elk.layered.wrapping.cutting.strategy': 'MSD', 'elk.layered.wrapping.additionalEdgeSpacing': '14' }),
+        ...(modelledOrder ? { 'elk.layered.layering.strategy': 'LONGEST_PATH_SOURCE' }
+          : { 'elk.layered.crossingMinimization.forceNodeModelOrder': 'true' }) }),
       ...(layers && { 'elk.partitioning.activate': 'true' }),
     },
     children: ids.map(id => ({
@@ -186,7 +191,7 @@ export async function computeLearningScopeLayout(
       layoutOptions: { 'elk.portConstraints': 'FIXED_SIDE', 'elk.nodeSize.constraints': '[]',
         ...(layers ? { 'elk.partitioning.partition': String(layers.get(id)) } : {
           ...(id === scope.orientationGoalId && { 'elk.layered.layering.layerConstraint': 'FIRST_SEPARATE' }),
-          ...(terminalAssessments.has(id) && { 'elk.layered.layering.layerConstraint': 'LAST' }) }) },
+          ...((terminalAssessments.has(id) || trailing.has(id)) && { 'elk.layered.layering.layerConstraint': 'LAST' }) }) },
       // Every drawn relation has its own two ports and nothing else has one: ELK spreads the ports of a
       // side evenly, so a single arrow leaves and enters a card at the middle of its side.
       ports: edges.flatMap(edge => {
@@ -202,7 +207,16 @@ export async function computeLearningScopeLayout(
       : { id: edge.id, sources: [edge.sourceHandle], targets: [edge.targetHandle] }),
   }
 
-  const result = await elk.layout(graph)
+  const wrapping = { 'elk.aspectRatio': '2.4', 'elk.layered.wrapping.strategy': 'MULTI_EDGE',
+    'elk.layered.wrapping.cutting.strategy': 'MSD', 'elk.layered.wrapping.additionalEdgeSpacing': '14' }
+  // ELK's wrapping can fail on a board whose layers are partitions: such a board keeps one row and offers no wrapping.
+  let rowsFailed = false
+  const result = wrapped
+    ? await elk.layout({ ...graph, layoutOptions: { ...graph.layoutOptions, ...wrapping } }).catch(() => {
+      rowsFailed = true
+      return elk.layout(graph)
+    })
+    : await elk.layout(graph)
   const positions: LearningScopeLayout['positions'] = {}
   const ports: LearningScopeLayout['ports'] = {}
   for (const node of result.children ?? []) {
@@ -218,6 +232,6 @@ export async function computeLearningScopeLayout(
   return {
     positions, ports,
     edges: edges.map(edge => ({ ...edge, points: sectionPoints(routes.get(edge.id)?.sections ?? []) })),
-    width: result.width ?? 0, height: result.height ?? 0, ...(wrappable && { wrappable: true as const }),
+    width: result.width ?? 0, height: result.height ?? 0, ...(wrappable && !rowsFailed && { wrappable: true as const }),
   }
 }

@@ -1,6 +1,8 @@
 # Part II quality card · Orthogonality, determinants and the eigenvalues of a matrix
 
-## Current assessment, 13 December 2026
+This card describes the edition of 13 December 2026. Its integrating goals and exam form the building block *Connecting Part II* today; the [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of each unit of that edition.
+
+## Assessment edition of 13 December 2026
 
 The single Part II exam still passes at 17/20. It awards 7.5 points for projection and reflection, 6.25 for the determinant families and 6.25 for area and volume. Omitting the entire three-dimensional construction and cross-check leaves 16/20. Giving a determinant and a general QR argument without constructing the third height leaves at most 16.75/20. The substantive general idempotency argument linked to the concrete subspaces, and the changed-corner cofactor calculation linked to its modal weights, each carry a separate 16.75 ceiling. A missing inverse alone can still leave 19/20. A single minor slip costs at most 0.5 points once across the paper when the method is evident. [Detailed grading limits and edition](reviews/understanding/part-2-review-b.md)
 
