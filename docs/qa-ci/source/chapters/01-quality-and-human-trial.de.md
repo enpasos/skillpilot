@@ -13,7 +13,7 @@ SkillPilot weist die Qualität einer Skill-Landschaft über zwei **getrennte** D
 
 > **Der Reifegrad beschreibt den erreichten Prüfstand. Der Champion-Status beschreibt die praktische Erprobung.** (Beispiel: *Physik · M7 · Menschlich erprobt* — kein Garantie-Siegel für absolute Fehlerfreiheit.)
 
-Die heute vergebenen Reifegrade bilden eine kumulative Leiter. Ihre Einstufung beruht auf aktuellen zentralen Prüfnachweisen. Der zusätzliche Meilenstein für die Qualität ganzer Lerneinheiten steht in @ref{sec:qa-unit-quality-m8}.
+Die heute vergebenen Reifegrade bilden eine kumulative Leiter. Ihre Einstufung beruht auf aktuellen zentralen Prüfnachweisen. Für ganze Kurse und ihre Bausteine kommen zwei Meilensteine dazu: M8 „Die Karte steht“ (@ref{sec:qa-unit-quality-m8}) und M9 „Das Lernen trägt“ (@ref{sec:qa-learning-quality-m9}).
 
 :::table{cols="1.8cm,X"}
 | Stufe | Fachliche Aussage |
@@ -87,16 +87,49 @@ Die Champion-Seite zeigt bei den Gymnasialfächern den erreichten Reifegrad und 
 | **Umfang, Sichten & Sammlungen** | Teilnachweise bleiben begrenzt, Änderungen entwerten nur betroffene Ziele, gleiche Grau-Grün-Skala überall, keine pauschale Sammelaufwertung. |
 :::
 
-### Meilenstein M8 · Didaktisch geprüfte Lerneinheiten {#sec:qa-unit-quality-m8}
+### Meilenstein M8 · Die Karte steht {#sec:qa-unit-quality-m8}
 
-Der am 12. Dezember 2026 vorgesehene Meilenstein prüft, ob Lernende eine Einheit mit ihrem Vorwissen erarbeiten und die versprochene Leistung anschließend selbstständig zeigen können. Für ein kanonisches Gymnasialfach setzt die Vergabe weiterhin gültiges M7 und aktuelle Nachweise für **jede** Einheit in allen angebotenen Lernwegen des Fachs voraus. Für andere Schulformen und Hochschulkurse gelten dieselben Einheitenkriterien. Voraussetzung ist der nachgewiesene QS-Grundstand des jeweiligen Angebots. Lineare Algebra liefert den ersten Vergleichsfall für Katalogeinheiten. Für die Gymnasialfächer legt die Produktentscheidung vom 13. Dezember 2026 fest, dass Lerneinheiten ebenfalls einmal mit Kern und Erweiterungen im kanonischen Katalog geschnitten und in die 16 Länder projiziert werden (entschieden, noch nicht gebaut). Die numerische Vergabe richtet sich nach dem vom zentralen Verfahren abgedeckten Geltungsbereich.
+M0 bis M7 prüfen die Teile eines Fachs: Quellen, Lernwege, Lernziele und Lernkarten. M8 und M9 prüfen das Ganze. Der Product Owner hat beide Stufen am 17. Dezember 2026 beschlossen. Anzeige und automatische Vergabe sind noch nicht umgestellt.
 
-1. **Lernversprechen und Erarbeitung.** Der Einstieg benennt die fachliche Frage, das Vorwissen und das erreichbare Können. Das Fachreview geht an einem Beispiel den Weg von der Einführung bis zur selbstständigen Anwendung durch. Es hält fest, was die Einheit lehrt, was sie voraussetzt und welche Hilfen beim Prüfen verfügbar sind. Kern und Erweiterungen sind im jeweiligen Kurs erkennbar. Eine reine Gliederungseinheit weist ihre Kindeinheiten und deren Leistungen aus.
-2. **Lernweg im tatsächlichen Angebot.** Für jede benötigte Vorbereitung lässt sich ein erreichbarer atomarer Lernweg vor ihrer ersten Anwendung zeigen. Die Reihenfolge von Geschwistereinheiten und fachliche Voraussetzungen sind getrennt begründet. Für Schulcurricula wird die tatsächlich angebotene Projektion einschließlich verschachtelter Einheiten je Land, Bildungsgang, Jahr oder Phase und Kursprofil geprüft. Der Abgleich mit der Quelle erhält die amtliche Zuordnung. Rückwärtspfeile und unerreichbare Vorbereitungen werden am konkreten Weg untersucht und fachlich behoben.
-3. **Aussage des Abschlusses.** Eine unabhängige fachliche Prüfung gleicht die versprochene Leistung mit Aufgabe, zulässigen Lösungswegen, Raster und Bestehensgrenze ab. Für jede beim Bestehen ausdrücklich beanspruchte unverzichtbare Leistung bewertet das Review eine Abgabe, die diese Leistung ganz auslässt und alle übrigen Aufgaben richtig löst. Ihr Ergebnis muss unter der Bestehensgrenze liegen. Eine fachlich richtige Alternative erhält die vorgesehenen Punkte, ein kleiner Rechenfehler bei richtigem Ansatz die geltende Teilwertung. Für eine repräsentative Einheitenprüfung wird das geprüfte Niveau benannt. In der Sek II gilt für dieselbe Fähigkeit bei gleichem Anforderungsniveau ein gemeinsamer Maßstab. Das Review begründet die Wahl der anspruchsvollsten vergleichbaren Abituraufgabe aus den geprüften Ländern. Fundstelle, Material und Hilfen zeigen, welche Entscheidung selbstständig zu treffen ist. Dieselbe Leistung muss in den verglichenen Kursen gleich bewertet werden. Vorbereitende Einheiten benennen die spätere Anwendung, Gliederungseinheiten die zugehörigen Abschlüsse. Ohne Beleg bleibt der Vergleich offen. Eine darüber hinausgehende Anrechnung einzelner Ziele braucht ihren eigenen Nachweis.
-4. **Bearbeitung im Produkt.** Ein reproduzierbarer Durchlauf im Coach-Chat zeigt Einstieg, Erarbeitung, Pause, Wiedereinstieg, Prüfung mit Rückmeldung und den erreichbaren nächsten Schritt. Der Weg ist mit ein- und ausgeschaltetem AutoPilot vollständig im Chat bearbeitbar. Er umfasst auch eine noch offene Leistung. Karte, Coach und gespeicherter Fortschritt müssen denselben Kursumfang widerspiegeln. Ein automatisierter Durchlauf wird als solcher gekennzeichnet.
-5. **Prüfbarer Stand.** Das zentrale QS-Verfahren soll alle erwarteten Einheiten aus Katalog und tatsächlichen Sichten erfassen. Es bindet die unabhängigen Befunde an die verwendeten Ziele, Voraussetzungen, Prüfungsfassungen und Projektionen. Ein leeres oder unvollständiges Inventar, eine fehlende oder veraltete Prüfung und ein offener blockierender Befund halten das Fach unter M8. Teilstände weisen geprüfte und erwartete Einheiten je Umfang aus. Mehrere Angebote können denselben Nachweis nutzen, wenn Lernweg, Prüfungsanspruch und Inhalte für die betreffende Einheit übereinstimmen. Nach einer Änderung sind die davon betroffenen Nachweise zu erneuern.
+:::table{cols="2.2cm,X,X"}
+| | M8 · Die Karte steht | M9 · Das Lernen trägt |
+| --- | --- | --- |
+| **Frage** | Sehe ich den ganzen Weg? | Kann ich ihn gehen und danach unbekannte Aufgaben allein lösen? |
+| **Gilt für** | den Kurs als Ganzes | jeden einzelnen Baustein |
+| **Folge** | Der Kurs erscheint unter „Lernkarte erkunden“. | Der Baustein gilt als didaktisch geprüft. |
+:::
 
-**Zwei Abnahmefälle.** In der Schulphysik kann eine Person die Ortsänderung auf einem Weg mit Richtungswechsel bestimmen, indem sie die Rechteckflächen oberhalb und unterhalb der Zeitachse mit ihrem jeweiligen Vorzeichen verrechnet. Damit zeigt sie, dass sie Flächen im Geschwindigkeits-Zeit-Diagramm mit Vorzeichen deuten kann. Eine Prüfung der selbstständigen symbolischen Integration erfordert eine zusätzliche Leistung. In U14 des Hochschulkurses Lineare Algebra lässt sich die Darstellungsmatrix richtig bestimmen, ohne einen einzigen Signalkoeffizienten auszuwählen. Erst die zweite Aufgabe verlangt die Kompression. Ohne die gesamte Kompressionsleistung waren in der Fassung vom 12. Dezember 2026 höchstens 13 von 20 Punkten erreichbar. In der Fassung vom 13. Dezember sind es 14 von 20 Punkten. In beiden Fassungen sind zum Bestehen 17 Punkte nötig. [Lernweg Mathematik und Physik](https://github.com/enpasos/skillpilot/blob/main/docs/dev/canonical-math-physics-learning-flow-dossier-2026-12-11.md) · [Prüfungsaufteilung U14](https://github.com/enpasos/skillpilot/pull/467)
+Ein **Baustein** ist eine Lerneinheit, die eine Idee vermittelt und mit einer eigenen Abschlussaufgabe endet. M8 bekommt ein Kurs, zum Beispiel „Mathematik, Sek II, Leistungskurs“. Für die Lernziele dieses Kurses gilt M7. Dazu kommen sechs Bedingungen:
 
-**Vergabestand.** Die zentrale Auswertung vergibt M8 für die aktuelle Ausgabe des eigenständigen Kurses Lineare Algebra. M7 ist für alle 114 Verständnisziele belegt. Für jede der 21 Einheiten liegt eine aktuelle Abnahme vor. Beide Kursdurchläufe zusammen mit ihren Prüfungsbelegen decken alle 36 Prüfungen ab. Als Gegenprobe ermittelt die Auswertung die 127 auswählbaren Physikangebote. Für keines liegt eine vollständige Einheitenabnahme vor. Physik bleibt auf M7. Das öffentliche Kursprofil prüft beim Lesen der Vergabe die Bindung an Material und Nachweise. Champion-Erprobungen und persönliche Lernergebnisse werden separat geführt. [Zentraler Vergabebericht und Schulkontrolle](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json)
+1. **Vollständig.** Jede Anforderung, die der Kurs abdecken soll, steckt in einem Baustein. Jedes Lernziel hat im Kurs genau einen Platz.
+2. **Echte Bausteine.** Die Idee eines Bausteins lässt sich in einem Satz sagen. Seine Abschlussaufgabe prüft genau seine Lernziele, und das sind höchstens acht. Für seinen Abschluss braucht niemand eine Erweiterung.
+3. **Ordner mit Grund.** Ein Ordner hat eine eigene, größere Frage und endet mit einem verbindenden Baustein. Schulstufen, Klassen und Halbjahre sind davon ausgenommen, sie ordnen nur die Zeit.
+4. **Stimmige Reihenfolge.** Kein Baustein braucht etwas, das erst später kommt. Das gilt auch zwischen den Fächern, etwa für die Mathematik in der Physik.
+5. **Lesbare Karte.** Auf jeder Ebene sind Titel und Pfeile am Laptop und auf dem Handy ohne Vergrößern lesbar.
+6. **Ein Ganzes.** Eine fachkundige Prüfung, die am Schnitt nicht beteiligt war, liest den Kurs einmal von Anfang bis Ende. Sie bestätigt, dass die Bausteine aufeinander aufbauen und zusammen eine verständliche Geschichte ergeben.
+
+Was sich davon berechnen lässt, prüft künftig die CI bei jeder Änderung. Eine Änderung, durch die ein Kurs M8 verlieren würde, wird angehalten. So verschwindet kein Kurs unbemerkt aus der öffentlichen Karte.
+
+**Bundesländer.** Ein Land wählt aus dem kanonischen Kurs aus. Die Prüfung eines Bausteins gilt dort weiter, solange er unverändert ist. Für das Land wird geprüft, ob seine Auswahl vollständig ist und seine Reihenfolge aufgeht. Jeder Kurs bekommt seine Stufe für sich.
+
+**Vergabestand und Umstellung.** Die zentrale Auswertung vergibt M8 heute für den eigenständigen Kurs Lineare Algebra. Diese Vergabe beruht auf den [Kriterien vom 12. Dezember 2026](https://github.com/enpasos/skillpilot/blob/0ab9cf36e75f1212a7f8c821c036075a661c2346/docs/concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) und auf dem Schnitt in 21 Einheiten. Für jede Einheit liegt eine Abnahme vor. Die neuen Regeln gelten für diesen Kurs ab dem Tag, an dem sein neuer Schnitt in Bausteine in die App kommt. Bis dahin bleiben Vergabe und Anzeige unverändert. Die Schulfächer stehen bei höchstens M7. [Zentraler Vergabebericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json)
+
+### Meilenstein M9 · Das Lernen trägt {#sec:qa-learning-quality-m9}
+
+M9 bekommt zuerst der einzelne Baustein:
+
+1. **Der Weg ist gangbar.** An einem Beispiel ist gezeigt, wie Lernende mit ihrem Vorwissen von der ersten Frage bis zur selbstständigen Anwendung kommen.
+2. **Der Abschluss beweist das Können.** Wer eine unverzichtbare Leistung ganz auslässt, besteht nicht, auch wenn alles andere stimmt. Andere richtige Lösungswege bekommen volle Punkte, kleine Rechenfehler kosten wenig.
+3. **Das Niveau stimmt.** In der Sek II wird der Abschluss mit echten Abituraufgaben zur selben Fähigkeit verglichen. Für dieselbe Fähigkeit und dasselbe Niveau gilt in allen Kursen derselbe Maßstab. Ein verbindender Baustein stellt eine Aufgabe, die so noch nicht vorkam.
+4. **Im Chat durchgespielt.** Ein nachvollziehbarer Durchlauf zeigt Einstieg, Erarbeitung, Pause, Wiedereinstieg, Prüfung, Rückmeldung und den nächsten Schritt, mit und ohne AutoPilot.
+5. **Unabhängig begutachtet.** Wer den Baustein gebaut hat, nimmt ihn nicht selbst ab.
+
+Der Kurs bekommt M9, wenn er M8 hat, alle seine Bausteine M9 haben und der Weg von Anfang bis Ende durchgespielt ist. Zur Sek II gehören dabei vollständige Abituraufgaben. Bis dahin steht am Kurs der Zwischenstand, zum Beispiel „M8 · 12 von 37 Bausteinen auf M9“.
+
+Ändert sich ein Baustein, wird nur dieser neu geprüft, dazu die Bausteine, deren Lernweg davon betroffen ist.
+
+**Ein Beispiel.** Der Baustein „Zeilenbild, Spaltenbild und Matrixform“ aus der Linearen Algebra zeigt, dass sich dasselbe Gleichungssystem als Schnitt von Geraden und als Kombination von Spalten lesen lässt. Für M8 zählt, dass er diese eine Idee hat, dass alles Nötige vorher kommt und dass seine Karte lesbar ist. Für M9 zählt, dass die Abschlussaufgabe nicht besteht, wer nur das Zeilenbild beherrscht, und dass der Weg dorthin im Chat durchgespielt ist.
+
+**Kein Sperren.** M8 entscheidet nur über die öffentliche Karte. M9 schaltet nichts frei und nichts ab. Wer heute mit einem Kurs lernt, lernt weiter.
+
+**Menschen bleiben ein eigenes Zeichen.** Ob echte Lernende den Kurs erprobt haben, steht daneben und nicht in der Leiter. Ein automatischer Durchlauf wird immer als solcher gekennzeichnet.

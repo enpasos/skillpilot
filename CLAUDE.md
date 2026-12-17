@@ -55,6 +55,19 @@ Follow the independent review, automated checks of every offering, chat and
 adult trial rules in [AGENTS.md](AGENTS.md). Keep [unit findings](docs/dev/merkliste.md)
 with their blocks.
 
+**M8 for the map, M9 for the learning (Product Owner, 17 December 2026).**
+M0 to M7 check the parts of a subject, M8 and M9 the whole. M8 is awarded to
+one course: cut completely into blocks with their own closing tasks, a
+working order, a map readable on laptop and phone, and one independent
+reading of the whole. It then appears under "Lernkarte erkunden". M9 is
+awarded to the single block first: the path can be walked, the closing task
+proves the ability, the path has been walked through in chat, and the review
+is independent. It unlocks and disables nothing. Decided, not built. Until
+then the criteria of 12 December stay in force for the existing M8 of Linear
+Algebra. Earlier decisions that name M8 as the target for reviewed units mean
+M9. Sprint goals and the dashboard keep their measure until the Product Owner
+changes it. See the decision at the top of `AGENTS.md`.
+
 **Folders above blocks, in every course (Product Owner, 17 December 2026).**
 A block teaches one idea and ends with its own closing task. A folder is
 worthwhile only with a larger question of its own and a connecting block at
