@@ -8,9 +8,9 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 **Was können Lernende zeigen?** Am Stromverlauf unterscheiden sie die schnellste Zunahme von der größten Ladung. Sie verbinden das Ergebnis mit der Bewegung der Zelle und bestimmen selbst, wie weit sie den Startort verschieben müssen.
 
-**Wo kann der Weg stocken?** Ein Strommessgerät zeigt, wie schnell sich die Ladung ändert. Die [Laboraufgabe](weg-a-aenderung-und-bestand.md) verlangt auch das Vorzeichen, die Anfangsladung und eine begründete Aussage zur Messlücke. Im Grundkurs reichen Messwerte und die Ableitungsregel für die Exponentialfunktion.
+**Wo kann der Weg stocken?** Ein Strommessgerät zeigt, wie schnell sich die Ladung ändert. Die [Laboraufgabe](weg-a-aenderung-und-bestand.md) verlangt auch das Vorzeichen, die Anfangsladung und eine begründete Aussage zur Messlücke. Wer den Strom am Ende der Messung mit null gleichsetzt, unterschätzt die Anfangsladung.
 
-**Was ist belegt?** Zehn Matheaufgaben und zwei Physikaufgaben führen zur [unbekannten Anwendung](weg-a-lichtblitz.md). Im LK kommt die Differenzialgleichung der Entladung dazu. Eine unabhängige KI löste die Anwendung auch mit dem Vorwissen aus dem reinen Physikkurs. Die Erprobung mit einer erwachsenen Person ist offen.
+**Was ist belegt?** Zehn Matheaufgaben und zwei Physikaufgaben führen zur [unbekannten Anwendung](weg-a-lichtblitz.md). Im LK kommt die Differenzialgleichung der Entladung dazu. Eine unabhängige KI löste die Aufgabe mit dem Vorwissen des reinen Physikkurses. Die [Simulation im Coach-Chat](https://github.com/enpasos/skillpilot/actions/runs/49976689524/job/154047780995) gelang im gemeinsamen Grundkurs ohne Land mit und ohne AutoPilot, einschließlich Karten, Pause und Fortsetzung. Die Erprobung mit einer erwachsenen Person ist offen.
 
 ## 17. Dezember 2026 – Wo muss die Kamera starten?
 

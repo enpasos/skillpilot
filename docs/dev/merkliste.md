@@ -62,7 +62,7 @@ Die Länderhinweise zu Wagenfahrt und Beschleunigung dokumentieren frühere Befu
 | `S3.14`, `S4.05` | Die bisherige Q2-Klausur `50328a4f` zieht über den Schwingkreis `a7255b83` und die Schwingungsgleichung `b2fb9a25` den exponentiellen Lösungsansatz `09f2cdbd` in den GK. Beim Bau des Schwingkreises prüfen, welche Leistung die Aufgabe wirklich verlangt. Die Flächenschätzung `6d9cfc4f` und der Lichtblitz `cf93e0c9` kommen ohne diesen Ansatz aus. | Abgleich der Kursvoraussetzungen für Weg A |
 | `S3.14` | `692db5b6` rechnet mit $\tau = L/R$ und ist Vertiefung. Nachgeprüft. | C, G |
 | `S4.08` | `215f5558` bleibt Kern, wenn es den Phasensprung erklärt, ohne abzuleiten. | C, G |
-| `S5.03` | Bohr’sche Postulate `ce89fa04` als Vertiefung. `d7244ce4` verlangt dafür `904670af` und `cf340ce4`. Der Lehrplan von NRW nennt Bohr nicht. Nachgeprüft. | C, G |
+| `S5.03` | Im GK die Übergänge im Wasserstoffatom (`d7244ce4`) aus den Energiedifferenzen (`904670af`) erklären. Heute setzen sie die Bohr’schen Postulate (`ce89fa04`) voraus. Diese als Vertiefung prüfen. Der Franck-Hertz-Versuch (`cf340ce4`) baut schon auf den Übergängen auf. Ihn auch vorauszusetzen würde einen Kreis erzeugen. | C, G. Vorbefund vom 15. Dezember zur fehlenden Nennung Bohrs in NRW nachgeprüft. Reihenfolge am 17. Dezember im Katalog geprüft. |
 | `S6.01` | Lichtuhr und Zeitdilatation von Michelson-Versuch, Synchronisation, Längenkontraktion und GPS trennen. | G |
 | `S6.03` | `bfea7a23` Masse und Energie braucht die Zeitdilatation `19aef2ed` nicht als Voraussetzung. | G |
 | `S2.08`, `S5.11`, `MA5.05` | Bei `18058384`, `64b30d2e` und `01217f4a` reicht es nicht, eine Voraussetzung zu streichen. Die verlangte Leistung muss mit angepasst werden. | C |
