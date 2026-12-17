@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+      "de": {
+        "title": "Eine Rate, zwei Füllstände",
+        "prompt": "Zwei Behälter enthalten nach $t$ Minuten jeweils $F(t)=t^2+2t+5$ und $G(t)=t^2+2t+18$ Liter. Kann die Änderungsrate in beiden Behältern dieselbe sein? Gib sie an. Warum reicht die Rate allein nicht aus, um den Behälter zu erkennen? Erkläre dabei den Begriff Stammfunktion.",
+        "hint": "Wie verändert sich die Ableitung, wenn du eine Konstante addierst?",
+        "solution": "Beide Ableitungen lauten $2t+2$. Die Rate ist in beiden Behältern gleich und wird in Litern pro Minute gemessen. Beide Funktionen sind Stammfunktionen dieser Rate, weil ihre Ableitungen die Rate ergeben. Die Anfangsmengen unterscheiden sich um $13$ Liter und dieser Abstand bleibt erhalten. Eine einzelne Messung der Menge zu einem bekannten Zeitpunkt kann die Behälter unterscheiden.",
+        "evidenceCriteria": [
+          "Die Person beschreibt eine Stammfunktion durch ihre Ableitung und zeigt, dass beide Funktionen passen.",
+          "Sie erklärt die Bedeutung einer additiven Konstante."
+        ]
+      },
+      "en": {
+        "title": "One rate, two different volumes",
+        "prompt": "After $t$ minutes two tanks hold $F(t)=t^2+2t+5$ and $G(t)=t^2+2t+18$ litres, respectively. Could the rates of change be the same? Give the rate. Why is the rate alone insufficient to identify the tank? Explain the term antiderivative.",
+        "hint": "How does the derivative change if you add a constant?",
+        "solution": "Both derivatives are $2t+2$. The rate is the same for both tanks and is measured in litres per minute. Both functions are antiderivatives of this rate because differentiating either gives the rate. The initial volumes differ by $13$ litres and the difference stays the same. A single volume reading at a known time can distinguish the tanks.",
+        "evidenceCriteria": [
+          "The learner explains an antiderivative in terms of its derivative and verifies both functions.",
+          "They explain the meaning of an additive constant."
+        ]
+      }
+    },
+    {
+      "goalId": "31be24f0-3ab1-54d2-856d-fa9b7f36552f",
+      "de": {
+        "title": "Die Kontrolle ohne Rechner",
+        "prompt": "Finde ohne Hilfsmittel eine Stammfunktion von $g(t)=6t^2-4t+3$, die bei $t=0$ den Wert $7$ hat. Prüfe deinen Vorschlag.",
+        "hint": "Um wie viel sinkt der Exponent beim Ableiten von Potenzen? Welcher Faktor tritt dabei auf?",
+        "solution": "Beim Ableiten entsteht aus $2t^3$ der Term $6t^2$, aus $-2t^2$ der Term $-4t$ und aus $3t$ die Konstante $3$. Der Startwert verlangt $G(t)=2t^3-2t^2+3t+7$. Die Probe ergibt $G(0)=7$ und $G^\\prime(t)=6t^2-4t+3=g(t)$.",
+        "evidenceCriteria": [
+          "Die richtige Funktion erfüllt den Anfangswert.",
+          "Die Person prüft die Ableitung gliedweise."
+        ]
+      },
+      "en": {
+        "title": "Check without a calculator",
+        "prompt": "Without aids, find an antiderivative of $g(t)=6t^2-4t+3$ that has value $7$ at $t=0$. Check your result.",
+        "hint": "How much does the exponent decrease when differentiating a power? Which factor appears?",
+        "solution": "Differentiation turns $2t^3$ into $6t^2$, $-2t^2$ into $-4t$ and $3t$ into the constant $3$. The starting value gives $G(t)=2t^3-2t^2+3t+7$. Checking yields $G(0)=7$ and $G^\\prime(t)=6t^2-4t+3=g(t)$.",
+        "evidenceCriteria": [
+          "The correct function meets the initial condition.",
+          "The learner checks the derivative term by term."
+        ]
+      }
+    },
+    {
+      "goalId": "24f21c0c-b506-56ec-ad17-39b209af4585",
+      "de": {
+        "title": "Die Uhr startet bei Minute zwei",
+        "prompt": "In einer Garage ist $r(t)$ die Änderungsrate der Lufttemperatur in Grad Celsius pro Minute. Von Minute zwei bis vier beträgt sie $1$, von Minute vier bis fünf beträgt sie $-3$. Definiere eine Funktion $D$, die für jeden Zeitpunkt von Minute zwei bis fünf die Temperaturänderung seit Minute zwei angibt. Deute $D(2)$, $D(4)$ und $D(5)$.",
+        "hint": "Was sammelt sich bei einer späteren Ablesung zusätzlich an?",
+        "solution": "Für $2\\le t\\le5$ gilt $D(t)=\\int_2^t r(u)\\,\\mathrm du$. Die untere Grenze markiert den Bezugspunkt, die obere wandert mit der Ablesung. Beim Start ist noch nichts hinzugekommen, also $D(2)=0$. Bis Minute vier steigt die Temperatur um zwei Grad, also $D(4)=2$. In der letzten Minute fällt sie um drei Grad. Damit ist $D(5)=-1$. Die aktuelle Temperatur selbst bleibt ohne Anfangsmessung offen.",
+        "evidenceCriteria": [
+          "Die Integralfunktion hat den richtigen Bezugspunkt und eine bewegliche Grenze.",
+          "Die Person deutet die drei Werte als Änderungen und berücksichtigt beide Vorzeichen."
+        ]
+      },
+      "en": {
+        "title": "The clock starts at minute two",
+        "prompt": "In a garage $r(t)$ is the rate of change of air temperature in degrees Celsius per minute. From minute two to minute four it is $1$, and from minute four to minute five it is $-3$. Define a function $D$ giving the change in temperature since minute two at any time from minute two to minute five. Interpret $D(2)$, $D(4)$ and $D(5)$.",
+        "hint": "What additional change accumulates when the reading is taken later?",
+        "solution": "For $2\\le t\\le5$ we have $D(t)=\\int_2^t r(u)\\,\\mathrm du$. The lower limit marks the reference time and the upper limit follows the reading time. At the start nothing has accumulated, so $D(2)=0$. By minute four the temperature has risen two degrees, so $D(4)=2$. It falls three degrees in the last minute, so $D(5)=-1$. The actual temperature remains unknown without the initial reading.",
+        "evidenceCriteria": [
+          "The integral function has the correct reference point and a variable limit.",
+          "The learner interprets all three values as changes and accounts for both signs."
+        ]
+      }
+    },
+    {
+      "goalId": "90662398-a0fd-45bf-9ce9-2abbc20428ed",
+      "de": {
+        "title": "Ein Streifen unter der Achse",
+        "prompt": "Vor Minute drei liegt der Graph der Rate $r(t)=t-3$ unter der Zeitachse. Betrachte die Änderung $D(t)=\\int_0^t r(u)\\,\\mathrm du$. Bei $t=1$ wandert die obere Grenze ein kleines Stück nach rechts. Was passiert mit $D$? Begründe aus dem Flächenstreifen die Ableitung an dieser Stelle. Was gilt an anderen Stellen mit glattem Verlauf?",
+        "hint": "Wie hoch ist der Streifen am linken und am rechten Rand? Welcher Wert bleibt, wenn du die vorzeichenbehaftete Fläche durch die Breite teilst und diese immer kleiner wird?",
+        "solution": "Bei Minute eins ist die Höhe $-2$, nach einem kurzen Schritt $h$ ist sie $-2+h$. Der Beitrag ist negativ. Der Quotient aus Zuwachs und Breite liegt zwischen den beiden Höhen, die sich beim Verkleinern der Breite beide $-2$ nähern. Von links fällt beim Vorrücken zur Minute eins ebenfalls ein negativer Streifen an. Also gilt $D^\\prime(1)=-2$. Am glatten Graphen nähern sich die Höhen auf einem kurzen Abschnitt dem Wert an der betrachteten Stelle. So wird $D^\\prime(t)=r(t)$ verständlich. Die Integralfunktion ist eine Stammfunktion der Rate.",
+        "evidenceCriteria": [
+          "Die Begründung erklärt, warum eine größere Obergrenze den Wert auch senken kann.",
+          "Die Person deutet den Zuwachs pro Breite an schmalen Streifen und verbindet Ableitung und Stammfunktion."
+        ]
+      },
+      "en": {
+        "title": "A strip below the axis",
+        "prompt": "The graph of the rate $r(t)=t-3$ lies below the time axis until minute three. Consider the change $D(t)=\\int_0^t r(u)\\,\\mathrm du$. At $t=1$ the upper limit moves a short distance to the right. What happens to $D$? Use the strip of area to justify the derivative there. What happens elsewhere on a smooth graph?",
+        "hint": "How high is the strip at its left and right ends? What remains when you divide signed area by width and let that width shrink?",
+        "solution": "At minute one the height is $-2$ and after a short step $h$ it is $-2+h$. The contribution is negative. The change divided by the width lies between the two heights, which both approach $-2$ as the width shrinks. Moving up to minute one from the left also adds a negative strip. Thus $D^\\prime(1)=-2$. For a smooth graph the heights on a short interval approach the value at the point. This explains $D^\\prime(t)=r(t)$. The integral function is an antiderivative of the rate.",
+        "evidenceCriteria": [
+          "The explanation shows why raising the upper limit can lower the value.",
+          "The learner interprets change per unit width using narrow strips and links derivative and antiderivative."
+        ]
+      }
+    },
+    {
+      "goalId": "8675a3d8-9aaa-4f35-b4ed-383d1c93ea24",
+      "de": {
+        "title": "Warum zählt die Startstelle?",
+        "prompt": "Für $r(t)=2t$ und $t\\ge1$ sei $D(t)=\\int_1^t r(u)\\,\\mathrm du$. Warum ist $D^\\prime(t)=2t$ für $t>1$? Lea schlägt $D(t)=t^2$ vor. Was fehlt? Begründe, wie eine Stammfunktion hier zur richtigen Bilanz führt.",
+        "hint": "Welche Höhe hat der zusätzliche schmale Streifen ungefähr? Was ergibt die Bilanz am Anfang?",
+        "solution": "Der neu hinzukommende schmale Streifen hat ungefähr die Höhe $2t$. Beim Teilen durch seine Breite nähert sich der Quotient dieser Höhe, wenn die Breite gegen null geht. Deshalb gilt $D^\\prime(t)=2t$. Auch $F(t)=t^2$ hat diese Ableitung. Sind zwei Ableitungen gleich, hat die Differenz der Funktionen Steigung null und ist im ganzen Intervall konstant. Da $D(1)=0$ sein muss, gilt $D(t)=F(t)-F(1)=t^2-1$.",
+        "evidenceCriteria": [
+          "Die Person erklärt den Grenzübergang am schmalen Streifen.",
+          "Sie begründet die Konstante aus der Startstelle und der gleichen Ableitung."
+        ]
+      },
+      "en": {
+        "title": "Why does the starting point matter?",
+        "prompt": "For $r(t)=2t$ and $t\\ge1$ let $D(t)=\\int_1^t r(u)\\,\\mathrm du$. Why is $D^\\prime(t)=2t$ for $t>1$? Lea suggests $D(t)=t^2$. What is missing? Explain how an antiderivative gives the right change here.",
+        "hint": "Approximately how high is the added narrow strip? What is the change at the start?",
+        "solution": "The narrow strip added is about $2t$ high. Dividing by the width gives a quotient that approaches this height as the width tends to zero. Hence $D^\\prime(t)=2t$. The function $F(t)=t^2$ also has this derivative. When two derivatives are equal the difference of the functions has slope zero and is constant on the interval. Since $D(1)=0$ we have $D(t)=F(t)-F(1)=t^2-1$.",
+        "evidenceCriteria": [
+          "The learner explains the limiting process using the narrow strip.",
+          "They justify the constant using the starting point and the equal derivatives."
+        ]
+      }
+    },
+    {
+      "goalId": "b9bbd2a8-1379-5ffb-817f-41467d48abef",
+      "de": {
+        "title": "Welcher Wert gehört zur Messung?",
+        "prompt": "Die Höhe eines Ballons ändert sich mit der Rate $v(t)=4-2t$ in Metern pro Sekunde. Eine Messung läuft von Sekunde eins bis Sekunde vier. Bestimme mit einer Stammfunktion die Höhenänderung und prüfe das Vorzeichen am Graphen.",
+        "hint": "Wann wechselt die Richtung? Wie viel passiert vor Beginn der Messung?",
+        "solution": "Für $F(t)=4t-t^2$ gilt $F^\\prime(t)=4-2t$. Die Änderung während der Messung beträgt $F(4)-F(1)=0-3=-3$ Meter. Von Sekunde eins bis zwei gewinnt der Ballon einen Meter. Von Sekunde zwei bis vier verliert er vier Meter. Der Höhenverlust passt also zum negativen Integral. $F(4)$ allein würde die Bewegung vor Messbeginn mitzählen.",
+        "evidenceCriteria": [
+          "Die Antwort verwendet beide Grenzen und prüft die Ableitung.",
+          "Sie deutet das Vorzeichen an den beiden Teilflächen."
+        ]
+      },
+      "en": {
+        "title": "Which value belongs to the measurement?",
+        "prompt": "A balloon changes height at a rate $v(t)=4-2t$ in metres per second. A measurement starts after one second and ends after four seconds. Use an antiderivative to find the change in height and check the sign against the graph.",
+        "hint": "When does the direction change? What happens before the measurement starts?",
+        "solution": "For $F(t)=4t-t^2$ we have $F^\\prime(t)=4-2t$. The change during the measurement is $F(4)-F(1)=0-3=-3$ metres. Between seconds one and two the balloon gains one metre. Between seconds two and four it loses four metres. This net loss agrees with the negative integral. Using $F(4)$ alone would include motion before the measurement started.",
+        "evidenceCriteria": [
+          "The answer uses both limits and checks the derivative.",
+          "It interprets the sign using the two regions in the graph."
+        ]
+      }
+    },
+    {
+      "goalId": "649b673c-1a74-5dc5-af01-b4c9e090b90d",
+      "de": {
+        "title": "Zwei Zähler, ein Zeitraum",
+        "prompt": "Ein Sammelbecken hat einen Zufluss $z$ und einen Ablauf $a$. Die Zähler starten um zwölf Uhr bei null. Nach einer Stunde zeigen sie $7$ und $3$ Liter, nach vier Stunden $23$ und $20$ Liter. Bestimme die Änderung von 13 bis 16 Uhr. Zeige mit Integralen, warum du erst die beiden Zeitabschnitte oder erst die beiden Zähler verrechnen darfst.",
+        "hint": "Welche Menge zeigt ein Zähler um 13 Uhr an? Wie erhältst du aus beiden Zählern die Änderung seit zwölf Uhr?",
+        "solution": "Von 13 bis 16 Uhr fließen $23-7=16$ Liter hinein und $20-3=17$ Liter heraus. Die Änderung beträgt $-1$ Liter. Die Bilanz seit zwölf Uhr beträgt nach vier Stunden $23-20=3$ Liter, nach einer Stunde $7-3=4$ Liter. Die Differenz ist wieder $-1$ Liter. Mit der Stundenzahl seit zwölf Uhr gilt $\\int_1^4(z-a)\\,\\mathrm dt=\\int_1^4 z\\,\\mathrm dt-\\int_1^4 a\\,\\mathrm dt=\\int_0^4(z-a)\\,\\mathrm dt-\\int_0^1(z-a)\\,\\mathrm dt$. In jedem Abschnitt kann man die Beiträge mit ihren Vorzeichen zusammenfassen. Die erste Stunde ist in beiden langen Zählerständen enthalten und fällt beim Abziehen weg.",
+        "evidenceCriteria": [
+          "Die Person begründet die Differenz der Raten über die Wirkungsrichtungen.",
+          "Sie erklärt das Zerlegen des Zeitintervalls und verbindet beide Rechnungen."
+        ]
+      },
+      "en": {
+        "title": "Two meters, one time interval",
+        "prompt": "A tank has an inflow rate $z$ and an outflow rate $a$. Both meters start at zero at noon. After one hour they read $7$ and $3$ litres, and after four hours $23$ and $20$ litres. Find the change from 1 pm to 4 pm. Use integrals to show why you can first combine either the time intervals or the readings of the two meters.",
+        "hint": "How much does each meter show at 1 pm? How do both readings give the change since noon?",
+        "solution": "From 1 pm to 4 pm, $23-7=16$ litres flow in and $20-3=17$ litres flow out. The change is $-1$ litre. The net change since noon is $23-20=3$ litres after four hours and $7-3=4$ litres after one hour. The difference is again $-1$ litre. In hours since noon we have $\\int_1^4(z-a)\\,\\mathrm dt=\\int_1^4 z\\,\\mathrm dt-\\int_1^4 a\\,\\mathrm dt=\\int_0^4(z-a)\\,\\mathrm dt-\\int_0^1(z-a)\\,\\mathrm dt$. Contributions combine with their signs on each interval. Both cumulative readings include the first hour, which cancels on subtraction.",
+        "evidenceCriteria": [
+          "The learner justifies subtracting the rates from the directions of flow.",
+          "They explain splitting the time interval and connect both calculations."
+        ]
+      }
+    }
+  ]
+}

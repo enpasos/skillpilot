@@ -1215,6 +1215,16 @@ export const routeProfileDefinitions: RouteProfile[] = [
       '65cfab82-2269-4a28-880b-5d702e8cfe7a',
       '0908a10d-9b8c-4c09-8e8f-04e236bd2af8',
       'd4c44697-d842-4346-be8f-38c3b9a305a4',
+      // Path A keeps these assessments in their units. The start-volume task belongs to the Q1 practice cluster.
+      '44bfe7b6-53a1-5664-93ab-92fead52648e',
+      '27c5c260-152c-5252-be39-0a7bbef9c76b',
+      '7d059b8f-601f-5f7b-b926-0a95025cdc86',
+      '061a2dea-7521-5a3e-b218-765ba906e050',
+      'a025cf8a-e853-5ccf-9924-55b27698feed',
+      'eba9f2b4-bd4e-5646-b4b5-f9b22d14b079',
+      '8c523d15-865e-5dcf-bf30-4bab96faab30',
+      'c6ed91ff-81e9-5945-a40f-2febf34be21d',
+      '9c63daa7-f20b-5434-8a48-6b3caa06719c',
     ],
     // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
     // Keep the stage anchor and the complete route check for subject goals and assessments.
@@ -1247,6 +1257,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
       // Measured mean acceleration and the motion law are separate achievements.
       '3c5bfda6-7bce-5857-ba47-51e2f367a034',
       '627f0953-1c61-5215-922e-158b39b78428',
+      // Paired voltage and current readings close the resistance unit.
+      'af4ed192-0202-509a-8e01-8c23844aa54c',
       'd8fc6295-d0db-59e5-bd90-080bbc508c3a',
       'b50e9903-58b3-520d-96bf-d5bc1fe51ebf',
       '2569d84a-5bf1-542b-bc43-6ade1df971c4',
@@ -1288,6 +1300,9 @@ export const routeProfileDefinitions: RouteProfile[] = [
       '7837d03e-8ab8-5b59-bb0b-db4eb3f83e91',
       // A single S1.06 closing task where all four motion skills are regular targets.
       'eb19a416-1df6-5016-b7ef-1f0b99d42c46',
+      // The measured discharge and its differential equation have separate assessments.
+      'bba51b09-e00f-5ee2-ad45-64b88327d54e',
+      '940f7db8-a810-5aca-9a11-a612c8ba00b7',
       // In courses that teach the laws here, the handover closes the modelling step.
       '627f0953-1c61-5215-922e-158b39b78428',
     ],

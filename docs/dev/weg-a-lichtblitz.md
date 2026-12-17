@@ -1,6 +1,6 @@
 # Ein Lichtblitz für die Solarzelle
 
-**Entwurf der Bogenaufgabe zu [Weg A](weg-a-aenderung-und-bestand.md)** · Die Aufgabe ist noch nicht im Kurs. Für den Probelauf erhalten Lernende nur den folgenden Abschnitt.
+**Abschluss von [Weg A](weg-a-aenderung-und-bestand.md)** · Im kanonischen Kurs liegt diese Anwendung in Q4. Lernende erhalten nur den Auftrag. Die [Aufgabenfassung im Katalog](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/assessments/physik/solar-flash-20261216-v1/task.md) trägt die Kennung `cf93e0c9`.
 
 ## Aufgabe
 
@@ -31,7 +31,7 @@ Für den Ladestand genügt eine begründete Näherung mit höchstens 0,5 mC Abwe
 
 ---
 
-## Musterlösung für die Prüfung des Entwurfs
+## Musterlösung
 
 Die Zelle muss **1 cm weiter rechts** starten, also bei 3 cm. Den Blitz **nach 5 s** auslösen. Dann liegt die Markierung genau am linken Rand des Messfensters. Weder A noch B trifft den richtigen Zeitpunkt.
 
@@ -57,10 +57,24 @@ Fünf Leistungen zu je 4 Punkten. Bestanden ab 17 von 20. Die ganze Abgabe zähl
 
 Ohne eine Leistung bleiben höchstens 16 Punkte. Keine Punkte allein für das Nennen einer Formel. Bei einem Rechenfehler in C prüfen wir D und E mit der selbst bestimmten Zeit. Ein Folgefehler kostet keine weiteren Punkte. Jede tragende Idee muss dabei erkennbar bleiben.
 
-**Wenn ein Folgefehler die Rückfahrt oder die Verschiebung erspart.** Wer etwa trotz richtigem Ansatz 3 s statt 5 s überträgt, ist genau am Umkehrpunkt und schon im Messfenster. Fehlt dadurch ein Nachweis in E, erhält die Person vor der Bewertung einmal die Frage „Bei einem weiteren Probelauf soll der Blitz nach 5,5 s auslösen. Wie weit ist die Zelle dann gefahren? Um wie viel und in welche Richtung musst du den Startort mindestens verschieben? Begründe deine Antwort.“ Beim ursprünglichen Start liegt die Markierung dann bei 3 cm. Die Zelle hat 7 cm zurückgelegt, der Start muss mindestens 2 cm nach rechts. Gelingt der fehlende Nachweis, bleiben bei sonst vollständiger Lösung 19,5 Punkte. Ohne ihn bleibt E offen. Die Gegenprobe ersetzt keine fehlende Begründung für C.
+**Wenn ein Folgefehler die Rückfahrt oder die Verschiebung erspart.** Wer etwa trotz richtigem Ansatz 3 s statt 5 s überträgt, ist genau am Umkehrpunkt und schon im Messfenster. Fehlt dadurch ein Nachweis in E, erhält die Person vor der Bewertung einmal die Frage „Bei einem weiteren Probelauf mit dem ursprünglichen Startort von 2 cm soll der Blitz nach 5,5 s auslösen. Wie weit ist die Zelle dann gefahren? Um wie viel und in welche Richtung musst du den Startort mindestens verschieben? Begründe deine Antwort.“ Beim ursprünglichen Start liegt die Markierung dann bei 3 cm. Die Zelle hat 7 cm zurückgelegt, der Start muss mindestens 2 cm nach rechts. Gelingt der fehlende Nachweis, bleiben bei sonst vollständiger Lösung 19,5 Punkte. Ohne ihn bleibt E offen. Die Gegenprobe ersetzt keine fehlende Begründung für C.
 
 **Andere richtige Wege.** Das Maximum des Stroms lässt sich auch über die Ableitung und einen Vergleich mit den Randwerten sichern. Die Ladung kann man über eine Stammfunktion oder eine begründete, genügend genaue Flächenschätzung bestimmen. Die Simpson-Regel ist hier exakt, weil der Strom quadratisch ist. Auch $10+5(5+4\cdot8{,}75+0)/6$ ergibt $130/3$ mC. Die zurückgelegten Strecken lassen sich aus mittleren Geschwindigkeiten oder durch stückweise Integration gewinnen. Eine Verschiebung ist auch mit einer Skizze nachvollziehbar.
 
 **Gleichwertige Nachweise.** Wer dem Strom in Scheitelform die Spitze bei 2 s zuordnet und die Höhe 9 in der angegebenen Einheit sichtbar macht, hat die Rate belegt. Ein weiterer Satz ist entbehrlich. Für die maximale Ladung genügt der Vergleich der einzigen inneren kritischen Stelle mit beiden Randwerten $Q(0)=10$ mC und $Q(6)=40$ mC. Für den Ladestand ist eine begründete Abweichung bis 0,5 mC zulässig. Beispielsweise ergeben Trapeze von 0,5 s Breite 43,125 mC. Da die Parabel über jeder Sehne liegt und um höchstens 0,0625 mA von ihr abweicht, bleibt die Abweichung unter 0,313 mC. Bei E reicht die Rechnung vom ursprünglichen Ort 4 cm bis zum nächsten Rand bei 5 cm mit Angabe der Richtung. Die Minimalität ist darin schon enthalten.
 
 **Kleiner Fehler.** Wer einmalig $4-2=1$ rechnet, den ursprünglichen Ort entsprechend bei 3 cm sieht und schlüssig 2 cm Verschiebung nach rechts verlangt, erhält bei sonst vollständiger Lösung 19,5 Punkte. Wer die Rückfahrt grundsätzlich zum Ort addiert, verfehlt E.
+
+## Gegenprobe mit Physik allein
+
+Auch wer nur Physik belegt, muss den Ladestand begründen können. Die erste blinde KI-Probe hatte 42 Lernschritte zur Verfügung, darunter den Hauptsatz der Differential- und Integralrechnung. Der Physikweg setzt ihn für diese Aufgabe nicht voraus. Eine zweite KI erhielt nur den Auftrag und Material zu 21 tatsächlich vorausgesetzten Lernzielen, darunter 18 mit Übung und Lösung. Die Bewertung blieb verdeckt.
+
+Die zweite Lösung kam ohne Stammfunktion aus. Zehn Trapeze von je $0{,}5$ s ergaben mit der Anfangsladung $43{,}125$ mC. Für die Genauigkeit verglich sie die Stromkurve mit der Verbindungsgeraden zweier Messpunkte. Nach $u$ Sekunden innerhalb eines solchen Abschnitts beträgt der Abstand in mA
+
+$$
+u(0{,}5-u)=0{,}0625-(u-0{,}25)^2.
+$$
+
+Der Abstand ist also höchstens $0{,}0625$ mA. In fünf Sekunden fehlen höchstens $0{,}3125$ mC. Damit hält die Lösung die geforderte Genauigkeit ein. Den größten Strom bei 2 s, die Umkehr bei 3 s, die größte Ladung bei 5 s und den kleinsten Eingriff in den Startort begründete die zweite KI ebenfalls.
+
+Bei der Erprobung mit einer Person achten wir besonders darauf, ob der Übergang von der Sekante zur Fehlerschranke gelingt. Die beiden KI-Proben lassen diese Frage offen.

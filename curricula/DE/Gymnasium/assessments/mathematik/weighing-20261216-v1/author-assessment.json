@@ -1,0 +1,97 @@
+{
+  "id": "8c523d15-865e-5dcf-bf30-4bab96faab30",
+  "type": "atomic",
+  "title": "Reicht die Farbe für den Auftrag?",
+  "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment"
+  ],
+  "weight": 1,
+  "description": "Die lernende Person schätzt die Änderung der Farbmenge durch Rechtecksummen ab und bestimmt eine passende Unterteilung. Sie beurteilt eine Trapeznäherung.",
+  "phase": "Q1",
+  "requires": [
+    "b559e2ea-60ef-4b3f-a37c-669b867ace29",
+    "3862890e-9ea9-4c62-bcf2-e354c9d8f306",
+    "ece68088-71a8-466b-874c-09e6baac19fc"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityFromRequires": true
+  },
+  "examData": {
+    "reviewStatus": "needs_review",
+    "coveredGoalIds": [
+      "2afba4a2-287d-5e8f-aeee-a3bcf8652236",
+      "94d63ad9-ae1c-5ff2-b05e-188a0f5ebec6",
+      "3862890e-9ea9-4c62-bcf2-e354c9d8f306",
+      "b559e2ea-60ef-4b3f-a37c-669b867ace29",
+      "ece68088-71a8-466b-874c-09e6baac19fc"
+    ],
+    "taskContent": "**A · Mischanlage.** In einem Behälter sind zunächst $8$ Kilogramm Farbe. In den nächsten zwei Minuten beschreibt $r(t)=t^2-0{,}5$ die momentane Änderungsrate der Farbmenge in Kilogramm pro Minute. Die Zeit $t$ wird in Minuten gemessen. Für einen Auftrag brauchen wir am Ende mindestens $8{,}5$ Kilogramm.\n\n1. Prüfe mit vier gleich breiten Rechtecken für die Untersumme und vier für die Obersumme, ob die Menge am Ende sicher reicht. Begründe die Wahl der Höhen und die Aussage beider Summen. (4 BE)\n2. Das Gerät kann auch andere Anzahlen gleich breiter Teilintervalle verwenden. Der Abstand zwischen Ober- und Untersumme soll höchstens $0{,}1$ Kilogramm betragen. Welche kleinste Anzahl muss das Team einstellen? Leite dazu den Abstand für $n$ gleich breite Teilintervalle her. Überprüfe ihn für deine Einstellung. (4 BE)\n3. Erkläre an diesem Beispiel, wie bei immer feinerer Unterteilung aus den Produkten ein bestimmtes Integral entsteht. Was bedeutet sein Wert? Gib auch einen exakten Ausdruck für die Farbmenge nach zwei Minuten an. Eine Auswertung des Integrals ist nicht nötig. (8 BE)\n\n**B · Verpackung.** Eine andere Maschine füllt Granulat ab. Ihre momentane Förderrate steigt in drei Minuten von $1$ auf $7$ Kilogramm pro Minute. Zwischen Anfang und Ende verläuft ihr Graph durchgehend unterhalb der Verbindungsstrecke der beiden Messpunkte.\n\nIm Protokoll steht $\\frac{1+7}{2}\\cdot3=12$. Was wird hier geschätzt? Erkläre, welches vereinfachte Modell die Rechnung exakt beschreibt und ob tatsächlich mehr, weniger oder genauso viel Granulat abgefüllt wurde. (4 BE)\n\nZeige deinen Lösungsweg.",
+    "reviewNote": "Autorenvorschlag für GK und LK. Fachliche und technische Abnahme offen.",
+    "taskContentEn": "**A · Mixing plant.** A tank initially holds $8$ kilograms of paint. During the next two minutes $r(t)=t^2-0.5$ models the instantaneous rate of change of the mass of paint in kilograms per minute. Time $t$ is in minutes. The order requires at least $8.5$ kilograms at the end.\n\n1. Use four equal-width rectangles for the lower sum and four for the upper sum to decide whether there is definitely enough paint at the end. Justify your choice of heights and what both sums tell you. (4 marks)\n2. The device also allows other numbers of equal subintervals. The gap between the upper and lower sums must be at most $0.1$ kilograms. What is the smallest number of subintervals the team must select? Derive the gap for $n$ equal subintervals and check it for your chosen setting. (4 marks)\n3. Use this example to explain how the products lead to a definite integral as the subdivision gets finer. What does its value represent? Give an exact expression for the mass of paint after two minutes as well. You need not evaluate the integral. (8 marks)\n\n**B · Packaging.** A separate machine dispenses granules. Its instantaneous delivery rate rises from $1$ to $7$ kilograms per minute over three minutes. Between the endpoints its graph lies strictly below the line segment joining the two readings.\n\nThe log reads $\\frac{1+7}{2}\\cdot3=12$. What quantity is being estimated? Explain which simplified model makes the calculation exact and whether the machine actually dispensed more, less or exactly that amount. (4 marks)\n\nShow your reasoning.",
+    "solutionContent": "**A1.** Auf dem betrachteten Intervall steigt $t^2$ und damit die Rate. Links liegt jeweils der kleinste, rechts der größte Wert. Auch die negativen Höhen zählen mit ihrem Vorzeichen, denn zu Beginn wird die Farbmenge kleiner. In Schritten von einer halben Minute ergeben sich die Raten $-0{,}5$, $-0{,}25$, $0{,}5$, $1{,}75$ und $3{,}5$.\n\n$$\n\\underline{S}_4=0{,}5(-0{,}5-0{,}25+0{,}5+1{,}75)=0{,}75\n$$\n\n$$\n\\overline{S}_4=0{,}5(-0{,}25+0{,}5+1{,}75+3{,}5)=2{,}75\n$$\n\nDie Änderung liegt zwischen $0{,}75$ und $2{,}75$ Kilogramm. Die Masse liegt damit am Ende zwischen $8{,}75$ und $10{,}75$ Kilogramm. Bereits die untere Grenze reicht für den Auftrag.\n\n**A2.** Bei $n$ Abschnitten beträgt die Breite $2/n$. Jede innere Höhe kommt in beiden Summen einmal vor. Beim Subtrahieren bleiben nur die äußeren Höhen übrig.\n\n$$\n\\overline{S}_n-\\underline{S}_n=\\frac{2}{n}\\big(r(2)-r(0)\\big)=\\frac{8}{n}\n$$\n\nDamit der Abstand höchstens $0{,}1$ Kilogramm beträgt, muss $n\\ge 80$ gelten. Bei $80$ wird die Grenze gerade erreicht.\n\n**A3.** Jedes Produkt gibt an, wie viel Farbe bei einer über den Abschnitt konstanten Rate hinzukäme oder verloren ginge, gemessen in Kilogramm. Bei den kleinsten und größten Raten schließen die Produktsummen die tatsächliche Änderung von unten und oben ein. Durch weiteres Unterteilen dieser Abschnitte steigt die untere Schranke und die obere fällt. Ihr Abstand $8/n$ geht gegen null. Beide Näherungen laufen also auf denselben Wert zu. Das ist das bestimmte Integral der Rate. Negative Beiträge zählen als Entnahme. Die Masse nach zwei Minuten beträgt in Kilogramm\n\n$$\n8+\\int_0^2(t^2-0{,}5)\\,\\mathrm dt.\n$$\n\n**B.** Die $12$ Kilogramm schätzen die gesamte abgefüllte Menge. Bei geradlinig ansteigender Rate ist die Fläche ein Trapez mit den parallelen Seiten $1$ und $7$ und Breite $3$. Dann wäre die Schätzung exakt. Der tatsächliche Graph liegt dazwischen tiefer, also wurden weniger als $12$ Kilogramm abgefüllt.",
+    "solutionContentEn": "**A1.** On this interval $t^2$ increases, so the rate increases. The minimum occurs on the left of each subinterval and the maximum on the right. Negative heights keep their signs because the mass of paint falls initially. In half-minute steps the rates are $-0.5$, $-0.25$, $0.5$, $1.75$ and $3.5$.\n\n$$\n\\underline{S}_4=0.5(-0.5-0.25+0.5+1.75)=0.75\n$$\n\n$$\n\\overline{S}_4=0.5(-0.25+0.5+1.75+3.5)=2.75\n$$\n\nThe change is between $0.75$ and $2.75$ kilograms. The final mass is therefore between $8.75$ and $10.75$ kilograms. Even the lower bound is enough for the order.\n\n**A2.** With $n$ subintervals the width is $2/n$. Each interior height appears once in each sum. Only the two endpoint heights remain in the difference.\n\n$$\n\\overline{S}_n-\\underline{S}_n=\\frac{2}{n}\\big(r(2)-r(0)\\big)=\\frac{8}{n}\n$$\n\nTo make the gap at most $0.1$ kilograms we need $n\\ge 80$. At $80$ we meet the limit exactly.\n\n**A3.** Each product gives the change in kilograms that would occur if the rate stayed constant over the subinterval. Using the smallest and largest rates gives sums of products bounding the actual change from below and above. Further subdivision of these intervals raises the lower bound and lowers the upper bound. The gap $8/n$ tends to zero, so both approximations approach the same value. This is the definite integral of the rate. Negative contributions represent losses. In kilograms the mass after two minutes is\n\n$$\n8+\\int_0^2(t^2-0.5)\\,\\mathrm dt.\n$$\n\n**B.** The $12$ kilograms estimate the total dispensed. A linearly increasing rate gives a trapezoid with parallel sides $1$ and $7$ and width $3$. The estimate would then be exact. The actual graph lies lower in between, so the machine dispensed less than $12$ kilograms.",
+    "scoring": {
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "steps": [
+        {
+          "id": "weighing_1",
+          "points": 4,
+          "description": "A1 · Schranken. Kern sind die aus dem Anstieg begründeten Höhen beider Summen, die Rechnung mit vier gleichen Breiten und den Vorzeichen sowie die gesicherte Entscheidung für den Auftrag aus Anfangsmenge und unterer Schranke. Ergänzung ist die explizite obere Grenze der Endmenge. Für alle Leistungen gelten dieselben Regeln. Ein vollständiger Kern zählt 3,5 BE, die genannte Ergänzung weitere 0,5 BE. Fehlt ein Teil des Kerns oder bleibt ein fachlicher Widerspruch dazu, gibt es für diese Leistung 0 BE. Bei tragfähigem Ansatz kosten einzelne kleine Rechen-, Vorzeichen-, Übertragungs-, Schreib-, Rundungs- und Einheitenfehler je höchstens 0,5 BE. Diese Fehlerregel geht vor. Einen Fehler samt Folgen nur einmal zählen. Keine negativen Punkte. Gleichwertige Belege aus der ganzen Lösung und andere schlüssige Wege anerkennen.",
+          "descriptionEn": "A1 · Bounds. Both sets of heights justified by the increasing rate, the signed sums for four equal widths and a reliable decision based on the initial mass and lower bound are essential. The extra is the explicit upper bound on the final mass. The same rules apply to every criterion. Complete essential evidence earns 3.5 marks and the specified extra earns 0.5. If any essential element is missing or still contradicted conceptually, award zero for that criterion. With sound reasoning, deduct at most 0.5 for each minor arithmetic, sign, copying, notation, rounding or unit slip. This rule takes precedence. Penalise a mistake only once, including any consequences. No negative marks. Accept equivalent evidence anywhere in the solution and other valid approaches."
+        },
+        {
+          "id": "weighing_2",
+          "points": 4,
+          "description": "A2 · Rückwärts. Kern sind eine für beliebige Unterteilungen in gleich breite Abschnitte begründete Differenz und die kleinste passende ganze Anzahl aus dem verlangten Abstand. Auch ein gleichwertiger Vergleich aller kleineren Anzahlen zählt. Ergänzung ist die Prüfung des erreichten Abstands an der Grenze.",
+          "descriptionEn": "A2 · Work backwards. The gap justified for any number of equal subintervals and the least suitable integer inferred from the required gap are essential. An equivalent way of ruling out all smaller numbers counts too. The extra is checking the gap at the threshold."
+        },
+        {
+          "id": "weighing_3",
+          "points": 4,
+          "description": "A3 · Übergang. Kern sind die Bedeutung eines Produkts, das Einschließen durch beide Summen und der begründete gemeinsame Grenzwert als bestimmtes Integral. Eine Verfeinerung durch Halbieren oder ein gleichwertiges anschauliches Argument genügt. Ergänzung ist die Einheit eines Produkts.",
+          "descriptionEn": "A3 · Limit. The meaning of a product, bounds from both sums and justification of the definite integral as their common limit are essential. Repeated halving or an equivalent intuitive argument suffices. The extra is the unit of a product."
+        },
+        {
+          "id": "weighing_4",
+          "points": 4,
+          "description": "A3 · Bestandsrechnung. Kern sind ein exakter Integralansatz mit den richtigen Grenzen, die Deutung des Werts als vorzeichenbehaftete Änderung und die daraus mit dem Anfangswert gewonnene Endmenge. Ergänzung ist die Einheit der Endmenge.",
+          "descriptionEn": "A3 · Final mass. A definite integral with correct limits, interpretation as a signed change and the resulting final mass accounting for the initial value are essential. The extra is the unit of the final mass."
+        },
+        {
+          "id": "weighing_5",
+          "points": 4,
+          "description": "B · Ansatz deuten. Kern sind die Bedeutung als geschätzte Fördermenge, eine Erklärung der Rechnung mit dem geradlinigen Ersatzverlauf und ein begründetes Urteil über die Abweichung. Ergänzung ist die Einheit der Menge.",
+          "descriptionEn": "B · Interpretation. Identifying the estimated total, explaining the calculation with a linear replacement and justifying the direction of the error are essential. The extra is the unit of the total."
+        }
+      ]
+    }
+  },
+  "titleEn": "Is there enough paint for the order?",
+  "descriptionEn": "The learner bounds a change in the mass of paint with rectangle sums and chooses an appropriate subdivision. They assess a trapezoidal estimate.",
+  "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/weighing-20261216-v1/author-assessment.json"
+}

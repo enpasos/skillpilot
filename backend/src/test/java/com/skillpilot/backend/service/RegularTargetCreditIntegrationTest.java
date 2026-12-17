@@ -67,10 +67,12 @@ class RegularTargetCreditIntegrationTest {
     private static final String READ_DIAGRAMS = "5e7d5ff2-b92c-4989-85bc-8d87ad7edadd";
     /** "Diagramme deuten": in Hessian G9 no exam and no deck covers it, and it requires "Diagramme lesen". */
     private static final String INTERPRET_DIAGRAMS = "0c2ddfcd-1399-41ad-aaed-4f061812602a";
-    /** Hessian Sek II GK: E.4 exponential functions, its two closing assessments, and an integration goal of the Q phase with its cluster. */
+    /** Hessian Sek II GK: E.4 exponential functions, its four closing assessments, and an integration goal of the Q phase with its cluster. */
     private static final String EXPONENTIAL_UNIT = "automatic:composition:de-he-gym-sekii-math-gk:structure:he-upper-0-e-4";
     private static final String EXPONENTIAL_MODEL_EXAM = "c87597fd-4d54-5e9a-a3d0-9a2943d8153c";
     private static final String EXPONENTIAL_EXAM = "9634bfe1-39ea-5428-a042-c3f970f811a3";
+    private static final String AFTERGLOW_EXAM = "9c63daa7-f20b-5434-8a48-6b3caa06719c";
+    private static final String LIGHT_PULSE_EXAM = "c6ed91ff-81e9-5945-a40f-2febf34be21d";
     private static final String INTEGRATION_GOAL = "23589682-2028-54cb-9034-b468b42688f1";
     private static final String INTEGRATION_CLUSTER = "460b3df5-5d18-43c0-b29a-1c347a0a27f6";
 
@@ -225,7 +227,7 @@ class RegularTargetCreditIntegrationTest {
     /**
      * The reviewer's fault injection: in memory only, an integration goal of the Q phase requires its own cluster, so the
      * coverage of the whole Personal Curriculum cannot be compiled. The independent E.4 unit reads as without the rule:
-     * none of its seventeen regular targets becomes an obligation, its two exams suffice for completion, and one
+     * none of its seventeen regular targets becomes an obligation, its four exams are necessary and sufficient, and one
      * warning names the scope. (Eighteen before the course rule of 5 December 2026: "Exponential- und Potenzfunktionen
      * asymptotisch vergleichen", 49f9059a, a Leistungskurs goal, was in the Grundkurs basis only as a prerequisite of the
      * practice task "Funktionenscharen und Ortskurven untersuchen", 1969d4dc, which the Grundkurs no longer offers.)
@@ -272,13 +274,23 @@ class RegularTargetCreditIntegrationTest {
             assertThat(regularTargets).hasSize(17).doesNotContain("49f9059a-876c-5051-8146-d008b5cc691c");
             assertThat(unit.protectedGoalIds()).as("obligations of the unit").isEqualTo(control.protectedGoalIds())
                     .doesNotContainAnyElementsOf(regularTargets);
-            assertThat(unit.requiredAssessmentGoalIds()).containsExactlyInAnyOrder(EXPONENTIAL_MODEL_EXAM, EXPONENTIAL_EXAM);
+            assertThat(unit.requiredAssessmentGoalIds()).containsExactlyInAnyOrder(
+                    EXPONENTIAL_MODEL_EXAM, EXPONENTIAL_EXAM, AFTERGLOW_EXAM, LIGHT_PULSE_EXAM);
             assertThat(fresh.evaluate(unit, Map.of(EXPONENTIAL_MODEL_EXAM, 1.0)).complete()).isFalse();
             assertThat(fresh.evaluate(unit, Map.of(EXPONENTIAL_EXAM, 1.0)).complete()).isFalse();
-            Map<String, Double> examsPassed = Map.of(EXPONENTIAL_MODEL_EXAM, 1.0, EXPONENTIAL_EXAM, 1.0);
+            assertThat(fresh.evaluate(unit, Map.of(EXPONENTIAL_MODEL_EXAM, 1.0, EXPONENTIAL_EXAM, 1.0)).complete()).isFalse();
+            Map<String, Double> examsPassed = Map.of(EXPONENTIAL_MODEL_EXAM, 1.0, EXPONENTIAL_EXAM, 1.0,
+                    AFTERGLOW_EXAM, 1.0, LIGHT_PULSE_EXAM, 1.0);
+            for (String exam : examsPassed.keySet()) {
+                Map<String, Double> partial = new LinkedHashMap<>(examsPassed);
+                partial.remove(exam);
+                assertThat(fresh.evaluate(unit, partial).complete()).as("missing exam %s", exam).isFalse();
+            }
             CompletionEvaluation evaluation = fresh.evaluate(unit, examsPassed);
             assertThat(evaluation.complete()).isTrue();
-            assertThat(evaluation.waivedGoalIds()).isEqualTo(fresh.evaluate(control, examsPassed).waivedGoalIds());
+            assertThat(evaluation.masteredAssessmentGoalIds()).isEqualTo(examsPassed.keySet());
+            assertThat(evaluation.waivedGoalIds()).containsAll(regularTargets)
+                    .isEqualTo(fresh.evaluate(control, examsPassed).waivedGoalIds());
             assertThat(log.lines().filter(line -> line.contains("WARN") && line.contains(identity)).count())
                     .as("one warning names the scope whose coverage cannot be compiled: %s", log).isEqualTo(1);
         } finally {

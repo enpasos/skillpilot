@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:20019fb0285abe458c82578f185429935e576ab646c0d6d0ef29159c5d6fecff");
+                .isEqualTo("sha256:883d70039768559cbaafd7c221d24009991c92c9a9796e33e91fe80e66727986");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -54,8 +54,8 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.viewsById()).hasSize(100);
         assertThat(snapshot.offeringsById()).hasSize(140);
         assertThat(snapshot.decksByKey()).hasSize(12);
-        assertThat(snapshot.resourcesById()).hasSize(948);
-        assertThat(snapshot.resourcesByPublicUrl()).hasSize(872);
+        assertThat(snapshot.resourcesById()).hasSize(954);
+        assertThat(snapshot.resourcesByPublicUrl()).hasSize(878);
         long cardCount = snapshot.decksByKey().values().stream().mapToLong(deck -> {
             try {
                 return mapper.readTree(deck.json()).path("cards").size();
@@ -66,14 +66,14 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(cardCount).isEqualTo(146);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
-                .hasSize(872);
-        // The new matrix diagram replaces one JPEG with an embedded PNG.
+                .hasSize(878);
+        // Path A adds six SVG files for the German and English assessment prompts.
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
                         .mapToLong(CurriculumRuntimeSnapshot.Artifact::bytes)
                         .sum())
-                .isEqualTo(1_547_448_024L);
+                .isEqualTo(1_547_468_699L);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/jpeg"))
@@ -88,8 +88,8 @@ class ProvisionedCurriculumPackageConformanceTest {
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
                         .count())
-                .isEqualTo(18);
-        assertThat(snapshot.artifactsByKey()).hasSize(1137);
+                .isEqualTo(24);
+        assertThat(snapshot.artifactsByKey()).hasSize(1153);
         assertThat(snapshot.artifactsByRole().get("mapping"))
                 .singleElement()
                 .satisfies(artifact -> {
@@ -99,7 +99,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.artifactsByRole().get("quality-evidence"))
                 .singleElement()
                 .satisfies(artifact -> assertThat(artifact.runtimeRequired()).isFalse());
-        assertThat(snapshot.definitionCount()).isEqualTo(2902);
+        assertThat(snapshot.definitionCount()).isEqualTo(2918);
 
         PackageCompositionViewState compositionViews = PackageCompositionViewState.load(snapshot, mapper);
         assertThat(compositionViews.generationSha256()).isEqualTo(snapshot.generationSha256());
@@ -133,7 +133,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 mapper);
         assertThat(domainState.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(domainState.landscapes()).hasSize(1);
-        assertThat(domainState.landscapeIdByGoalId()).hasSize(1327);
+        assertThat(domainState.landscapeIdByGoalId()).hasSize(1337);
         // Reading coordinates precedes arithmetic. Interpreting a translation is a separate goal.
         String coordinates = "b2fab23f-4b80-5f94-97a8-4e821a1bb642";
         String arithmetic = "22b66c1e-50b1-505f-a388-c39131a4e1c3";
@@ -309,7 +309,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 new CurriculumPackageArtifactReader(reader));
         assertThat(resources.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(resources.deckHrefs()).hasSize(12);
-        assertThat(resources.resourceHrefs()).hasSize(948);
+        assertThat(resources.resourceHrefs()).hasSize(954);
         var germanDeck = resources.resolveDeck(
                         PACKAGE_ID,
                         PACKAGE_VERSION,
@@ -338,7 +338,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 .isEqualTo("de_gymnasium_math_flashcards_seki_core.en.json");
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.resourceKind().equals("assessment-material"))
-                .hasSize(28);
+                .hasSize(34);
         String opening = "d21d3651-bec2-5511-a63b-379438f8d648";
         var board = snapshot.resourcesByPublicUrl().get(
                 "/assets/goal-visualizations/mathematik/" + opening + "/" + opening + ".png");

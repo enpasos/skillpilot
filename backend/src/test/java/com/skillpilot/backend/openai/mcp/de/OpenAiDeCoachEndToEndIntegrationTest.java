@@ -2001,7 +2001,9 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         String session = sample.startLearning();
         JsonNode before = readReviewStartContext(token, session);
         assertThat(before.hasNonNull("activeGoal")).isFalse();
-        assertThat(before.required("frontier")).hasSize(9);
+        assertThat(before.required("frontier")).hasSize(10);
+        assertThat(before.required("frontier").findValuesAsText("goalId"))
+                .containsOnlyOnce("c420e0be-1e74-4050-834c-d8da7f41095a");
         Map<String, Double> mastery = learnerService.getMastery(sample.learnerId());
         assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId())).isEmpty();
 

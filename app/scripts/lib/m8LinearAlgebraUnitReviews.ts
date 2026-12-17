@@ -249,6 +249,7 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
     || sha(Buffer.from(JSON.stringify(units.map(goal => goal.id).sort()))) !==
       'sha256:1468ad11f7beb94fbf894d4e17a96ff9bb31a4e64ce653265f68a9884acc9dd7'
     || course.goals.some(goal => Object.hasOwn(goal.extendedData ?? {}, 'individualAssessmentGoalIds')
+      || Object.hasOwn(goal.extendedData ?? {}, 'regularOriginCardIds')
       || [...goal.contains, ...goal.requires].some(id => !ids.has(id)))) return false
   // These four sources are identical in both recording commits and in the reviewed revision.
   for (const [file, hash] of Object.entries({
@@ -273,40 +274,45 @@ function standaloneAlgebra(courseDir: string, course: SkillLandscape): boolean {
 }
 
 /** Both recorded algebra catalogs (9f3e30ba and 1e4a4b6d) have the same closed set
- * of 211 goals. Neither declares individualAssessmentGoalIds. standaloneAlgebra
+ * of 211 goals. Neither declares individualAssessmentGoalIds or
+ * regularOriginCardIds. standaloneAlgebra
  * checks that boundary again on the current catalog. With no plan, no view and
  * no such declaration, neither obligations nor focus waivers can change here.
  * Bind both Java sources before reversing the exact hunks, last first. The
  * unmodified beforePlanRanking then verifies the complete previous file. */
 function beforeBlockAssessment(courseDir: string, source: Buffer): Buffer | undefined {
   const block = resolve(courseDir, '../../../..', 'backend/src/main/java/com/skillpilot/backend/service/BlockAssessment.java')
-  if (sha(source) !== 'sha256:849b9768c2e2dc79bc4d48ce841b27a1a077268e709bd34b5b26d4ff7b76ae03'
+  if (sha(source) !== 'sha256:bae422c16ab8cbd5667b9839b84630aca0a733c5269a23b04d5afb43812abca5'
     || !existsSync(block) || !lstatSync(block).isFile()
     || sha(readFileSync(block)) !== 'sha256:1fd24c7e41b46d03e76c54c46961175db4dd00763fcd37223b5aa733c0354cce') return undefined
   const lines = source.toString('utf8').split('\n')
   // Neither algebra course has an additional block exam alongside a subject focus.
-  lines.splice(4678, 1,
+  lines.splice(4694, 1,
     '                            redundantGoalIds.removeAll(block.voluntary(unit.atoms(), unit.atoms())));')
-  lines.splice(4672, 3,
+  lines.splice(4688, 3,
     '                if (unit == null) continue;',
     '                for (String id : unit.atoms()) {')
-  lines.splice(4670, 1,
+  lines.splice(4686, 1,
     '                if (!trees.cluster(root) || redundantGoalIds.contains(root)) continue;')
-  lines.splice(4663, 4,
+  lines.splice(4679, 4,
     '        // An explicitly ordered exam is additional work if its catalog unit would otherwise waive it.',
     '        if (unitLearningMaterialService != null && orderedGoalIds.stream().filter(redundantGoalIds::contains)',
     '                .map(projection.visibleGoals()::get).anyMatch(CompletionProfileCompiler::isAssessment)) {')
-  lines.splice(4651, 1)
-  lines.splice(4648, 1,
+  lines.splice(4667, 1)
+  lines.splice(4664, 1,
     '        var trees = projection == null ? CatalogUnitsByRule.Trees.EMPTY : projection.catalogTrees();',
     '        if (trees.isEmpty() || goalIds == null || goalIds.isEmpty() || goals == null || goals.isEmpty()) {')
-  if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:83cfd95d140ed629781f58f6191cdb1461c815cf36c5ce2d8be5fef1636f4f95') return undefined
+  if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:784d3fa201f3b91464ed763889f6b7126606f0241d150f0f004b3bcb7e6df569') return undefined
   // Restore the exact previous focus selection before checking the earlier source bindings.
-  lines[9417] = '        if (waived.isEmpty() || projection == null || unitLearningMaterialService == null) return waived;'
-  lines[9418] = '        var closings = projection.visibleGoals().values().stream().filter(BlockAssessment::declared)'
-  lines[9419] = '                .filter(goal -> BlockAssessment.referencesAny(goal, waived)).toList();'
-  lines[9424] = '                .flatMap(Optional::stream).filter(block -> !Collections.disjoint(block.individuals(), waived)).toList();'
-  lines[11911] = '        Set<String> ordinaryWaivers = ordinary == null ? null'
+  lines[9433] = '        if (waived.isEmpty() || projection == null || unitLearningMaterialService == null) return waived;'
+  lines[9434] = '        var closings = projection.visibleGoals().values().stream().filter(BlockAssessment::declared)'
+  lines[9435] = '                .filter(goal -> BlockAssessment.referencesAny(goal, waived)).toList();'
+  lines[9440] = '                .flatMap(Optional::stream).filter(block -> !Collections.disjoint(block.individuals(), waived)).toList();'
+  lines[11927] = '        Set<String> ordinaryWaivers = ordinary == null ? null'
+  if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:73d711d643f2cd388bfb057ddffecaa5646d153149ab630169fdffbc1f2b2849') return undefined
+  // The algebra decks have no regular-origin declaration. Restore the exact previous scope reader.
+  lines.splice(2306, 16)
+  lines[2303] = '        return SrsCardScope.forDeck(deck, projection.compositionViewIds(),'
   if (sha(Buffer.from(lines.join('\n'))) !== 'sha256:a720ee251931b166e8ed624810139acce9c659150ad94b3896f3bdd802fe3684') return undefined
   // A standalone algebra catalog has no catalog tree by rule. Undo only the explicit exam focus branch.
   lines.splice(4663, 17)
@@ -581,10 +587,28 @@ const openAiSharedHarness = ['scripts/openai_codex_journey_actor.mjs', 'scripts/
   'scripts/openai_dialog_eval.mjs', 'scripts/openai_plugin_submission.mjs',
   'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java']
 
+const u1ObserverSource = 'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java'
+
+/** P5 now checks the additional Hessian preparation. Recover the exact file that ran U1,
+ * including its shared setup, helpers and observer. No other edit can use this proof. */
+function matchesOpenAiSource(path: string, source: Buffer, recorded: string, revision: string) {
+  const current = sha(source)
+  if (current === recorded) return true
+  if (path !== u1ObserverSource || revision !== '9f3e30ba1b42d9ebfc9ab9f72441b82f0712bda9'
+    || recorded !== 'sha256:68accf79020a1c48645bd7f96c069e91ae686232cbf155dad43c9d79e12a5c4f'
+    || current !== 'sha256:d6b674567ff543699e349e47e75f033e9397d8ab7cfd162da28f6a7e04fbf87c') return false
+  const original = source.toString('utf8').replace(
+    'assertThat(before.required("frontier")).hasSize(10);\n'
+    + '        assertThat(before.required("frontier").findValuesAsText("goalId"))\n'
+    + '                .containsOnlyOnce("c420e0be-1e74-4050-834c-d8da7f41095a");',
+    'assertThat(before.required("frontier")).hasSize(9);')
+  return sha(Buffer.from(original)) === recorded
+}
+
 /** The historical U1 observation and the independently selected case bind their own executed fixtures. */
 export function openAiExamHarnessSources(repo: string, unitId: string, observer: string) {
   if (unitId === '7306eed2-7efa-5f27-a91f-af2443aa26ca' && observer === 'OpenAiDeCoachEndToEndIntegrationTest.codexAlgebraU1ExamFeedback') {
-    return [...openAiSharedHarness, 'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java']
+    return [...openAiSharedHarness, u1ObserverSource]
   }
   const match = /^OpenAiCodexCaseIntegrationTest\.observeSelectedExam\(([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\)$/.exec(observer)
   assert(match && match[0] === observer && match[1].length <= 48, 'The OpenAI observer is not bound to a local exam fixture')
@@ -713,7 +737,7 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, backend: Ba
     for (const path of sourceNames) {
       const matches = path === 'backend/src/main/java/com/skillpilot/backend/' + learnerSource
         ? backend(learnerSource, exchange.sourceFiles[path], [exchange.sourceFiles[openAiCatalog]], record.sourceCommit)
-        : sha(readFileSync(join(repo, path))) === exchange.sourceFiles[path]
+        : matchesOpenAiSource(path, readFileSync(join(repo, path)), exchange.sourceFiles[path], record.sourceCommit)
       if (!matches) {
         throw new HistoricalFeedbackError('The observed OpenAI source changed: ' + path, {sourceCommit: record.sourceCommit,
           exchange: reference.exchange, independentReview: reference.review, changedBackendSource: path})
