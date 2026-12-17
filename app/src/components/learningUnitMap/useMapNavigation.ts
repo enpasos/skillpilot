@@ -51,8 +51,7 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
   const restoreMapFocus = useRef(false)
   const scopeId = path[path.length - 1]
   const viewKey = mapViewKey(scopeId, arrangement)
-  // A level above that holds only this one is no place to go back to.
-  const belowTop = path.length > 2 || path.length === 2 && (fixture.entries[path[0]].children?.length ?? 0) > 1
+  const belowTop = path.length > 1
   const overview = overviewScopes?.has(scopeId) === true
   const layoutReady = active && layoutScopeKey === viewKey
   const cameraTarget = useMemo(() => layoutReady ? { fixture, viewKey, overview, reducedMotion } : null,
