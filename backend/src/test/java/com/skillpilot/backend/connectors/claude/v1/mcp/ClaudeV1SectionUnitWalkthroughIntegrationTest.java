@@ -299,28 +299,41 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
         createLearner(grade, false);
         newChat();
         assertThat(descend(chain(grade))).isTrue();
-        // The entire year includes preparation taught here. The other three cards are first taught in year nine.
+        // Year six includes the circuit lessons. The other three mechanics cards belong to year nine.
+        String resistanceDeck = "616e5896-9ad0-53a4-96ca-4c941aebe431";
+        Set<String> circuitCards = Set.of("physics_resistance_pairs_state", "physics_resistance_pairs_ammeter");
         Set<String> own = placedUnder(grade, true);
         Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
         own.retainAll(visible.keySet());
         assertThat(own).contains(MEASUREMENT_OPENING, measurement, "cd182a3c-be23-5f5a-87f6-0898ea16cb74")
+                .contains("f1a078ae-6262-4444-a4bc-a5ab275621cf", "14fc5a25-0c9b-510f-8bdc-b3ec14704d07", resistanceDeck)
                 .doesNotContain(uniform, area);
         Set<String> earned = new LinkedHashSet<>(own);
-        assertThat(earned).doesNotContain(MECHANICS_DECK);
+        earned.remove(resistanceDeck); // Both decks need actual recall, even with all lessons complete.
+        assertThat(earned).doesNotContain(MECHANICS_DECK, resistanceDeck);
         var learner = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(earned.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
         newChat();
         Set<String> reviewed = new LinkedHashSet<>();
         JsonNode before = context();
-        JsonNode ready = practiseDueCards(before, reviewed, Set.of(DIAGRAM_CARD));
-        assertThat(reviewed).containsExactly(DIAGRAM_CARD);
+        Set<String> yearSixCards = new LinkedHashSet<>(circuitCards);
+        yearSixCards.add(DIAGRAM_CARD);
+        assertThat(before.at("/cardStep/dueCards").asInt(-1)).isEqualTo(3);
+        JsonNode ready = practiseDueCards(before, reviewed, yearSixCards);
+        assertThat(reviewed).containsExactlyInAnyOrderElementsOf(yearSixCards);
+        assertThat(learnerService.getMastery(learnerId).get(resistanceDeck)).isZero();
+        // One verified batch per deck, each starting at zero.
         checkCards(ready, Set.of(DIAGRAM_CARD), 0);
+        JsonNode circuits = context();
+        assertThat(circuits.at("/cardStep/boxCards").asInt(-1)).isEqualTo(2);
+        checkCards(circuits, circuitCards, 0);
         newChat();
         JsonNode end = context();
         var mastery = learnerService.getMastery(learnerId);
         assertThat(mastery.getOrDefault(uniform, 0.0)).isZero();
         assertThat(mastery.getOrDefault(area, 0.0)).isZero();
         assertThat(mastery.get(MECHANICS_DECK)).isZero();
+        assertThat(mastery.get(resistanceDeck)).isEqualTo(1.0);
         assertThat(end.at("/cardStep/boxCards").asInt(-1)).isZero();
         assertThat(end.at("/cardStep/dueCards").asInt(-1)).isZero();
         assertThat(end.at("/progress/masteredGoals").asInt(-1))
@@ -330,6 +343,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
 
     private static final String NET_RATE = "23c8b5f9-ab35-4071-a3d4-b76a669a0995";
     private static final String STORED_AMOUNT = "ece68088-71a8-466b-874c-09e6baac19fc";
+    private static final String PAINT = "8c523d15-865e-5dcf-bf30-4bab96faab30";
     private static final String CISTERN = "9cad015d-6dad-5658-bf0e-84529d49dab4";
 
     private static Walk balanceSection(String course, int year) {
@@ -351,13 +365,17 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
         Walk second = balanceSection(course, 13);
         createLearner(first, autoPilot);
         assertThat(placedUnder(first)).containsExactly(NET_RATE);
-        assertThat(placedUnder(second)).containsExactlyInAnyOrder(STORED_AMOUNT, CISTERN);
+        assertThat(placedUnder(second)).containsExactlyInAnyOrder(STORED_AMOUNT, PAINT, CISTERN);
         var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         var deps = new com.skillpilot.backend.completion.CompletionProfileCompiler().normalizePrerequisites(graph);
         Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
         Set<String> prior = new LinkedHashSet<>(deps.transitivePrerequisites(CISTERN));
         assertThat(prior).contains(NET_RATE, STORED_AMOUNT, "0b23413e-a334-5dd3-98e5-de067208819e");
-        prior.removeAll(Set.of(NET_RATE, STORED_AMOUNT, CISTERN));
+        var paintPrerequisites = deps.transitivePrerequisites(PAINT);
+        assertThat(paintPrerequisites).contains(STORED_AMOUNT, "b559e2ea-60ef-4b3f-a37c-669b867ace29",
+                "3862890e-9ea9-4c62-bcf2-e354c9d8f306");
+        prior.addAll(paintPrerequisites);
+        prior.removeAll(Set.of(NET_RATE, STORED_AMOUNT, PAINT, CISTERN));
         prior.retainAll(visible.keySet());
         var learner = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
@@ -371,7 +389,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
             assertThat(descend(chain(section))).as("enter %s in chat", section).isTrue();
             JsonNode offer = context();
             assertThat(chooseGoal(offer, autoPilot)).isEqualTo(goal);
-            assertThat(frontierIds(offer)).doesNotContain(CISTERN);
+            assertThat(frontierIds(offer)).doesNotContain(PAINT, CISTERN);
             assertThat(offer.at("/cardStep/practiceAction").isObject()).isFalse();
             JsonNode active = activate(offer, goal);
             JsonNode intro = active.at("/activeGoalContext/unitIntroduction");
@@ -388,19 +406,24 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
             complete(back);
             JsonNode ready = practiseDueCards(context(), reviewed, Set.of(card));
             if (!start) {
-                // A started assessment owns navigation. Finish it before practising any newly due card.
-                assertThat(chooseGoal(ready, autoPilot)).isEqualTo(CISTERN);
-                JsonNode problem = activate(ready, CISTERN);
-                assertThat(problem.at("/activeGoal/examData/task").asText()).containsIgnoringCase("Zisterne");
-                newChat();
-                JsonNode resumed = context();
-                assertThat(activeId(resumed)).isEqualTo(CISTERN);
-                assertThat(resumed.required("stateVersion")).isEqualTo(problem.required("stateVersion"));
-                assertThat(resumed.at("/activeGoal/examData/task")).isEqualTo(problem.at("/activeGoal/examData/task"));
-                JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", CISTERN));
-                write(ClaudeV1Contract.TOOL_SET_MASTERY, resumed, Map.of("goalId", CISTERN, "earnedPoints", 17,
-                        "evaluationCapability", evaluation.required("evaluationCapability").asText()));
-                ready = practiseDueCards(context(), reviewed, Set.of(card));
+                // Both tasks require the battery lesson. A started assessment owns navigation until it is passed.
+                for (String task : List.of(PAINT, CISTERN)) {
+                    assertThat(chooseGoal(ready, autoPilot)).isEqualTo(task);
+                    JsonNode problem = activate(ready, task);
+                    assertThat(problem.at("/activeGoal/examData/task").asText())
+                            .containsIgnoringCase(task.equals(PAINT) ? "Mischanlage" : "Zisterne");
+                    newChat();
+                    JsonNode resumed = context();
+                    assertThat(activeId(resumed)).isEqualTo(task);
+                    assertThat(resumed.required("stateVersion")).isEqualTo(problem.required("stateVersion"));
+                    assertThat(resumed.at("/activeGoal/examData/task")).isEqualTo(problem.at("/activeGoal/examData/task"));
+                    JsonNode evaluation = read(ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId", task));
+                    assertThat(evaluation.at("/scoring/passingPoints").asDouble()).isEqualTo(17.0);
+                    write(ClaudeV1Contract.TOOL_SET_MASTERY, resumed, Map.of("goalId", task, "earnedPoints", 17,
+                            "evaluationCapability", evaluation.required("evaluationCapability").asText()));
+                    assertThat(learnerService.getMastery(learnerId).get(task)).isEqualTo(1.0);
+                    ready = practiseDueCards(context(), reviewed, Set.of(card));
+                }
             }
             assertThat(reviewed).contains(card);
             assertThat(ready.at("/cardStep/boxCards").asInt(-1)).isEqualTo(1);
@@ -408,7 +431,7 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
             checkCards(ready, Set.of(card), start ? 0 : 1);
             newChat();
             JsonNode end = context();
-            assertThat(end.at("/progress/masteredGoals").asInt(-1)).isEqualTo(start ? 1 : 2);
+            assertThat(end.at("/progress/masteredGoals").asInt(-1)).isEqualTo(start ? 1 : 3);
             assertThat(end.at("/cardStep/boxCards").asInt(-1)).isZero();
             assertThat(end.at("/cardStep/dueCards").asInt(-1)).isZero();
             assertThat(end.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");

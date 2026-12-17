@@ -354,6 +354,7 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
      * 4a58df57, which the course does not offer, and the course rule of tasks takes it out of a new selection.
      */
     private static final String BELL_CORRELATION_TASK_SINCE_459 = "528c6dca-bf5f-51c5-990e-ed3cd2c7d446";
+    private static final String SOLAR_CELL_FLASH_TASK = "cf93e0c9-f911-5305-af90-07dbb5c9f6fa";
     private static final String DELAYED_CHOICE_LEISTUNGSKURS = "8c97c234-a932-5e84-aed5-237b4e2a8336";
     private static final String DIODE_MERGED_VIEW = "merged:de-he-gym-physics-lk-g9+de-he-gym-physics-gk-g9";
     private static final String MERGED_SEMICONDUCTOR = "composition:" + DIODE_MERGED_VIEW
@@ -392,9 +393,10 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
                 if (diodes) expected.remove(SEMICONDUCTOR_PREPARATIONS.getFirst());
                 if (section.equals("learner/physics-q4")) {
                     assertThat(block.atomicGoalIds()).contains(SINGLE_PHOTON_INTERFERENCE, DELAYED_CHOICE_LEISTUNGSKURS)
-                            .doesNotContain(BELL_CORRELATION_TASK_SINCE_459);
-                    // A new selection of Q4 takes the Bell task in every course.
+                            .doesNotContain(BELL_CORRELATION_TASK_SINCE_459, SOLAR_CELL_FLASH_TASK);
+                    // A new selection of Q4 takes the Bell task and the solar cell flash task in every course.
                     expected.add(BELL_CORRELATION_TASK_SINCE_459);
+                    expected.add(SOLAR_CELL_FLASH_TASK);
                     if ("GK".equals(course)) {
                         expected.add(RELATIVITY_TASK_GRUNDKURS_SINCE_428);
                         // A fresh Grundkurs plan can now reach the two-path interferometer without the LK experiment.

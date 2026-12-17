@@ -691,6 +691,115 @@ def acceleration_checks(read, document, *, camera=False):
     ]
 
 
+PATH_A = f"{UNITS}/math-physics-learning-flow-20261216-path-a-v1"
+PATH_A_CHAT = MOTION_CHAT + "PathAIntegrationTest.java"
+PATH_A_REVIEW = "app/scripts/lib/pathAAssessmentReview.ts"
+
+
+def path_a_receipts(read, document):
+    """Reuse the reviewed editions and their dependencies. Never infer a chat run from test code."""
+    rows = document(PATH_A + "/assessments.actual.json")
+    proof = document(PATH_A + "/review-bindings.actual.json")
+    if (not isinstance(rows, list) or len(rows) != 14 or len(proof.get("assessments", {})) != 14
+            or {r["goalId"] for r in rows} != set(proof["assessments"]) or len(proof.get("lessons", {})) != 42):
+        return {}
+    goals = {g["id"]: g for name in ("MATHEMATIK", "PHYSIK")
+             for g in document(CATALOG + name + ".de.json").get("goals", [])}
+    result = {}
+
+    def bind(name, data, paths):
+        digests = {}
+        for path in paths:
+            raw = read(path)
+            if not raw:
+                return
+            digests[path] = hashlib.sha256(raw).hexdigest()
+        result[name] = review_digest(name, data, digests)
+
+    # A changed task, source, diagram or marking scheme needs a new review.
+    for subject, count, key in (("mathematik", 10, "path_a_rates"), ("physik", 4, "path_a_flash")):
+        exams = {}
+        files = [PATH_A + "/assessment.md", PATH_A_REVIEW, "app/scripts/testMotionLearningFlow.ts"]
+        for row in rows:
+            goal = goals.get(row["goalId"], {})
+            exam = goal.get("examData", {})
+            source = exam.get("sourceArtifactPath", "")
+            if not source.startswith(f"{GYM}/assessments/{subject}/"):
+                continue
+            encoded = (json.dumps(goal, ensure_ascii=False, indent=2) + "\n").encode()
+            if (".." in source or not source.isprintable() or exam.get("reviewStatus") != "released"
+                    or hashlib.sha256(encoded).hexdigest() != row.get("releasedSha256")):
+                return result
+            exams[goal["id"]] = [row, proof["assessments"][goal["id"]]]
+            files.append(source)
+            if subject == "physik":
+                files.append(source.rsplit("/", 1)[0] + "/task.en.md")
+        if subject == "mathematik":
+            for path in proof.get("diagrams", {}):
+                if not path.startswith("/assets/assessment-materials/mathematik/") or ".." in path or not path.isprintable():
+                    return {}
+                files.append("app/public" + path)
+        if len(exams) == count:
+            bind(key, exams, files)
+
+    # Include the prerequisites of the blind trial, even those taught in the other subject.
+    pending = list(proof["assessments"]) + list(proof["lessons"])
+    lessons = {}
+    while pending:
+        key = pending.pop()
+        if key not in goals:
+            return result
+        if key not in lessons:
+            lessons[key] = exam_digest(goals[key])
+            pending.extend(goals[key].get("requires", []))
+    registry = document("curricula/unit-learning-materials.json")
+    shared = {e["material"]: e["goalIds"] for e in registry.get("sharedUnitExercises", [])}
+    practice = {}
+    for path in [*registry.get("goalExercises", []), *shared]:
+        if not path.startswith(("DE/Gymnasium/materials/mathematik/", "DE/Gymnasium/materials/physics/")):
+            continue
+        if ".." in path or not path.isprintable():
+            return result
+        for item in document("curricula/" + path).get("exercises", []):
+            key = item.get("goalId")
+            if key in lessons and (path not in shared or key in shared[path]):
+                if key in practice:
+                    return result
+                practice[key] = [path, exam_digest(item)]
+    if not proof["lessons"].keys() <= practice.keys():
+        return result
+    views = f"{GYM}/composition-views/"
+    bind("path_a_courses", [lessons, practice, proof], [
+        "scripts/test_mathematics_stage_views.py", "scripts/test_generate_laender_physics_stage_views.py",
+        "scripts/generate_physics_circuit_places.py",
+        *(views + name + level + ".view.json" for level in ("gk", "lk")
+          for name in ("mathematik/de-de-", "physik/de-de-gym-physics-"))])
+    bind("path_a_chat", lessons, [PATH_A_CHAT, MOTION_CHAT + "SectionWalkSupport.java", *motion_services(read),
+                                  SERVICE + "srs/SrsCardScope.java"])
+    return result
+
+
+def path_a_checks(read, document):
+    pins = reviewed_applications(read)
+    actual = path_a_receipts(read, document) if any(k.startswith("path_a_") for k in pins) else {}
+
+    def valid(key):
+        return bool(actual.get(key) and actual[key] == pins.get(key))
+
+    rates = valid("path_a_rates")
+    course = rates and valid("path_a_courses")
+    flash = course and valid("path_a_flash")
+    yield "2.2", "path_a_rates", "Aus der Rate den Bestand ermitteln", [
+        ("Zehn Aufgaben mit Rückwärtsfrage und Deutung", rates, PATH_A + "/assessment.md"),
+        ("Vorwissen und Übungen für die Anwendung in Mathematik und Physik", course, PATH_A_REVIEW),
+    ]
+    yield "2.1", "path_a_flash", "Von der Strommessung zum Lichtblitz", [
+        ("Drei Aufgaben zum Stromkreis und die unabhängige KI-Probe zum Lichtblitz", flash, PATH_A + "/assessment.md"),
+        ("Simulierter Coach-Chat im Grundkurs ohne Land mit und ohne AutoPilot",
+         flash and valid("path_a_chat"), PATH_A_CHAT),
+    ]
+
+
 def evidence(read):
     def document(path):
         return json.loads(read(path) or b"{}")
@@ -731,7 +840,8 @@ def evidence(read):
             *((node, kind, "Länder mit geprüftem Lernweg und Bewertung", list(application_cases(read, subject, task)))
               for node, kind, subject, task in APPLICATIONS),
             *routes, *first_measurement_checks(read, document, routes),
-            *shared_motion_checks(read, document), *acceleration_checks(read, document, camera=True)]
+            *shared_motion_checks(read, document), *acceleration_checks(read, document, camera=True),
+            *path_a_checks(read, document)]
 
 
 def attach_checks(history, objects):

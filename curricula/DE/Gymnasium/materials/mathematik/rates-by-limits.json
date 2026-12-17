@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+      "de": {
+        "title": "Was passiert, wenn der zweite Messpunkt näher rückt?",
+        "prompt": "Ein Wagen fährt auf einer geraden Schiene. Sein Ort in Metern ist für die ersten zwei Sekunden durch $s(t)=1+3t^2$ gegeben. Die Zeit $t$ zählt in Sekunden. Ein Messpunkt bleibt bei $t=1$. Der zweite liegt bei $t=1+h$. Bestimme für $h=-0{,}1$, $-0{,}01$, $0{,}01$ und $0{,}1$ die jeweilige Sekantensteigung. Was legt der Vergleich für die Geschwindigkeit nach genau einer Sekunde nahe? Wie passt das zur Tangente im festen Punkt?\n\nSchreibe deine Vermutung als vollständige Gleichung mit $\\lim$. Lies sie in eigenen Worten vor. Was nähert sich welchem Wert? Erkläre, weshalb du im ursprünglichen Quotienten nicht einfach $h=0$ einsetzen kannst.\n\nVier Messwerte reichen für eine Vermutung. Begründe aus dem Ortsmodell, warum die Steigung von beiden Seiten gegen denselben Wert geht. Für welche $h$ darfst du kürzen und warum?\n\nIn einem anderen Versuch steht $\\lim_{u\\to4}p(u)=9$. Was bedeutet das? Muss der Graph von $p$ den Punkt $(4\\mid9)$ enthalten? Begründe.",
+        "hint": "Bei $h=-0{,}1$ liegt der zweite Messpunkt zeitlich vor dem festen Punkt. In welcher Reihenfolge ziehst du in Zähler und Nenner die Werte voneinander ab? Vergleiche je zwei gleich große Abstände. Unterscheide beim Schreiben die Größe, die du veränderst, von dem Ausdruck, dessen Werte du beobachtest.",
+        "solution": "Nach einer Sekunde ist der Wagen bei $s(1)=4$ Metern. Teile die Ortsänderung $s(1+h)-s(1)$ durch die Zeitänderung $h$. Für $h=-0{,}1$ ergibt sich $(3{,}43-4)/(-0{,}1)=5{,}7$ Meter pro Sekunde. Die vier Werte lauten in der angegebenen Reihenfolge $5{,}7$, $5{,}97$, $6{,}03$ und $6{,}3$ Meter pro Sekunde.\n\n$$\n\\lim_{h\\to 0}\\frac{s(1+h)-s(1)}{h}=6.\n$$\n\nDer Zeitunterschied nähert sich von beiden Seiten null. Die Steigungen der Sekanten nähern sich der Steigung der Tangente. Der Wagen fährt nach einer Sekunde mit $6\\,\\mathrm{m/s}$. Bei $h=0$ fielen beide Punkte zusammen und der Quotient wäre $0/0$. Die vier Werte stützen die Vermutung. Aus dem Modell folgt sie auch rechnerisch. Für $h\\ne0$ vereinfacht sich der Quotient zu $h(6+3h)/h=6+3h$. Erst klammerst du im ganzen Zähler den Faktor $h$ aus. Dann darfst du durch ihn teilen, denn die beiden Zeitpunkte sind verschieden. Egal, von welcher Seite $h$ gegen null geht, der Summand $3h$ geht gegen null.\n\nIm zweiten Versuch nähert sich $u$ von beiden Seiten der Zahl $4$ und die Werte von $p$ nähern sich $9$. Bei $4$ muss die Funktion keinen Wert haben. Ein Beispiel ist $p(u)=u+5$ für $u\\ne4$ ohne Wert bei $4$.",
+        "evidenceCriteria": [
+          "Halte den Zeitpunkt bei einer Sekunde fest und gib die vier Steigungen mit Einheiten an.",
+          "Vergleiche die Annäherung von beiden Seiten und deute die Tangente.",
+          "Schreibe eine vollständige Gleichung mit $\\lim$, deute die Annäherung und erkläre, warum der Nenner von null verschieden bleibt.",
+          "Begründe die Vermutung für alle zulässigen $h\\ne0$ mit dem Ortsmodell.",
+          "Lies den anderen Grenzwert und begründe, was über den einzelnen Funktionswert offenbleibt."
+        ]
+      },
+      "en": {
+        "title": "What happens as the second measurement approaches the first?",
+        "prompt": "A cart moves along a straight track. Its position in metres during the first two seconds is $s(t)=1+3t^2$, with $t$ in seconds. Keep one point at $t=1$ and place another at $t=1+h$. Find each secant slope for $h=-0.1$, $-0.01$, $0.01$ and $0.1$. What do the values suggest about the velocity at exactly one second? How does this relate to the tangent at the fixed point?\n\nWrite your conjecture as a complete equation using $\\lim$. Read it in your own words. What approaches what? Explain why you cannot simply put $h=0$ in the original quotient.\n\nFour values suggest a conjecture. Use the position model to justify why the slopes approach the same value from either side. For which $h$ is cancellation valid, and why?\n\nA different experiment gives $\\lim_{u\\to4}p(u)=9$. What does this mean? Must the graph of $p$ contain $(4\\mid9)$? Explain.",
+        "hint": "For $h=-0.1$ the second point comes before the fixed point in time. Which way round do you subtract the values in the numerator and denominator? Compare equal distances on either side. When writing the equation, distinguish the quantity you vary from the expression whose values you observe.",
+        "solution": "The cart is at $s(1)=4$ metres after one second. Divide the change in position $s(1+h)-s(1)$ by the time difference $h$. For $h=-0.1$ this gives $(3.43-4)/(-0.1)=5.7$ metres per second. The four values in order are $5.7$, $5.97$, $6.03$ and $6.3$ metres per second.\n\n$$\n\\lim_{h\\to 0}\\frac{s(1+h)-s(1)}{h}=6.\n$$\n\nThe time difference approaches zero from both sides. The secant slopes approach the tangent slope. The cart’s velocity after one second is $6\\,\\mathrm{m/s}$. At $h=0$ the two points would coincide and the quotient would be $0/0$. The four values support the conjecture. The model also establishes it algebraically. For $h\\ne0$ the quotient simplifies to $h(6+3h)/h=6+3h$. First factor $h$ out of the entire numerator. The two times are different, so this factor is nonzero and can be cancelled. As $h$ approaches zero from either side, the term $3h$ tends to zero.\n\nIn the second experiment, as $u$ approaches $4$ from either side, the values of $p$ approach $9$. The function may be undefined at $4$. One example is $p(u)=u+5$ for $u\\ne4$ with no value at $4$.",
+        "evidenceCriteria": [
+          "Keep the time fixed at one second and give the four slopes with units.",
+          "Compare the approaches on both sides and interpret the tangent.",
+          "Write a complete equation using $\\lim$, interpret the limit and explain why the denominator stays nonzero.",
+          "Justify your conjecture using the position model for all admissible $h\\ne0$.",
+          "Read the other limit and explain what remains unknown about the individual function value."
+        ]
+      }
+    },
+    {
+      "goalId": "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+      "de": {
+        "title": "Wie schnell steigt der Ballon jetzt?",
+        "prompt": "Die Höhe eines Ballons in Metern ist für die ersten vier Sekunden durch $H(t)=3+8t-t^2$ gegeben. Die Zeit $t$ zählt in Sekunden. Wie schnell steigt der Ballon im Mittel zwischen den Zeitpunkten 3 s und 4 s und wie schnell nach genau drei Sekunden? Gewinne den zweiten Wert aus den mittleren Raten zwischen 3 und $3+h$. Begründe ihn für beliebig kleine positive und negative Zeitabstände. Ergänze deine Begründung durch eine vollständige Gleichung mit $\\lim$. Skizziere den Graphen oder beschreibe an ihm, weshalb sich die beiden Ergebnisse unterscheiden.",
+        "hint": "Schreibe zuerst $H(3+h)$ mit Klammern auf. Denke an $(3+h)^2=9+6h+h^2$. Was bleibt beim Abziehen von $H(3)$ übrig? Kannst du den Zähler als Produkt schreiben?",
+        "solution": "$H(3)=18$ m und $H(4)=19$ m. Die Sekante zwischen diesen Zeitpunkten steigt mit 1 m/s. Für $-3\\le h\\le1$ und $h\\ne0$ gilt $H(3+h)=3+8(3+h)-(3+h)^2$ und damit $H(3+h)=18+2h-h^2$. Damit ist $\\frac{H(3+h)-H(3)}{h}=\\frac{h(2-h)}{h}=2-h$. Du darfst den Faktor $h$ kürzen, weil $h\\ne0$ ist. Erst jetzt betrachten wir den Grenzwert. Für $h \\to 0$ nähert sich $2-h$ von beiden Seiten dem Wert 2.\n\n$$\n\\lim_{h\\to 0}\\frac{H(3+h)-H(3)}{h}=2.\n$$\n\nDie Tangente bei $t=3$ s steigt mit 2 m/s. Der Ballon steigt anschließend langsamer, daher ist die mittlere Rate bis $t=4$ s kleiner.",
+        "evidenceCriteria": [
+          "Berechne und deute die Sekantensteigung über die volle Sekunde.",
+          "Zeige, welche Faktoren du unter welcher Bedingung kürzen darfst.",
+          "Begründe den Grenzwert von beiden Seiten und vergleiche die Steigungen mit Einheit.",
+          "Schreibe den Grenzübergang vollständig mit $\\lim$."
+        ]
+      },
+      "en": {
+        "title": "How fast is the balloon rising now?",
+        "prompt": "The height of a balloon in metres during the first four seconds is $H(t)=3+8t-t^2$, where $t$ is in seconds. How fast does the balloon rise on average between 3 and 4 seconds and how fast at exactly 3 seconds? Obtain the second value from average rates between 3 and $3+h$. Justify it for arbitrarily small positive and negative time differences. Include a complete equation using $\\lim$ in your justification. Sketch or describe the graph to explain why the two results differ.",
+        "hint": "Write $H(3+h)$ with brackets first. Recall that $(3+h)^2=9+6h+h^2$. What remains when you subtract $H(3)$? Can you write the numerator as a product?",
+        "solution": "$H(3)=18$ m and $H(4)=19$ m. The secant between these times has slope 1 m/s. For $-3\\le h\\le1$ and $h\\ne0$, $H(3+h)=3+8(3+h)-(3+h)^2$, which gives $H(3+h)=18+2h-h^2$. Hence $\\frac{H(3+h)-H(3)}{h}=\\frac{h(2-h)}{h}=2-h$. We may cancel the factor $h$ because $h\\ne0$. Now take the limit. As $h \\to 0$ from either side, $2-h$ approaches 2.\n\n$$\n\\lim_{h\\to 0}\\frac{H(3+h)-H(3)}{h}=2.\n$$\n\nThe tangent at $t=3$ s has slope 2 m/s. The balloon rises more slowly afterwards, so the average rate up to $t=4$ s is smaller.",
+        "evidenceCriteria": [
+          "Find and interpret the secant slope over the full second.",
+          "Explain which factors you can cancel and under what condition.",
+          "Justify the limit from both sides and compare the slopes with units.",
+          "Write the complete limit equation using $\\lim$."
+        ]
+      }
+    }
+  ]
+}

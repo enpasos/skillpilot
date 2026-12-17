@@ -2277,6 +2277,25 @@ def main():
     parser.add_argument("--jurisdiction", choices=["ALL", "DE", "BW", "BY", "BB", "BE", "HB", "HH", "HE", "MV", "NI", "NW", "RP", "SL", "SN", "ST", "SH", "TH"], default="ALL")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    projection = graph.CircuitProjection(graph.GOALS, graph.role_atoms)
+    with projection.source_graph(graph.GOALS, graph.prerequisites):
+        plans, report = source_plans(args, projection)
+    outputs = [(path, projection.author(view)) for path, view in plans]
+    for (path, generated), row in zip(outputs, report, strict=True):
+        row["changed"] = not path.exists() or json.loads(path.read_text()) != generated
+        if args.write:
+            path.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n")
+        elif json.loads(path.read_text()) != generated:
+            raise ValueError("Stale Physics stage placement: " + path.name)
+    for (_, generated), record in zip(outputs, report):
+        record["acquisitionTemplateWitnesses"] = actual_acquisition_evidence(generated)
+    if args.report:
+        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    print(f"Physics stage views: {len(outputs)} {args.jurisdiction} views checked; atomic roles preserved.")
+
+
+
+def source_plans(args, projection):
     outputs, report = [], []
     lower_authorities = {}
     for path in sorted(DIRECTORY.glob("*.view.json")):
@@ -2286,6 +2305,7 @@ def main():
             continue
         if state != "DE" and current["scope"]["stage"] == "SekI":
             continue  # Derived from the source-authoritative full view below.
+        current = projection.source(current)
         generate = generate_canonical if state == "DE" else generate_bavaria if state == "BY" else generate_source_land
         if args.report:
             print("Physics authoring: " + path.name, flush=True)
@@ -2326,7 +2346,7 @@ def main():
             generated, momentum_preparation_places = momentum_preparation_sibling(Author(generated), state)
             path = outputs[index][0]
             generated = apply_arrow_places(generated, graph.GOALS)
-            previous = json.loads(path.read_text())
+            previous = projection.source(json.loads(path.read_text()))
             if state in ("SN", "SL") and stage == "CrossStage":
                 previous = graph.motion_generation_input(previous)
             generated = preserve_unchanged_sibling_presentation_order(generated, previous)
@@ -2352,7 +2372,7 @@ def main():
         retain_motion_references(generated)
         place_early_motion(generated)
         graph.join_motion_topic(generated)
-        previous = json.loads(path.read_text())
+        previous = projection.source(json.loads(path.read_text()))
         if graph.upper_motion(generated):
             # Apply the recorded spectrum delta to the same references as before
             # the local motion grouping. The planner still owns every goal.
@@ -2366,15 +2386,7 @@ def main():
                 reviewed_spectrum_layout(base, graph.without_motion_closing(previous)))
         report[index]["changed"] = previous != generated
         outputs[index] = path, generated
-        if args.write:
-            path.write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n")
-        elif json.loads(path.read_text()) != generated:
-            raise ValueError("Stale Physics stage placement: " + path.name)
-    for (_, generated), record in zip(outputs, report):
-        record["acquisitionTemplateWitnesses"] = actual_acquisition_evidence(generated)
-    if args.report:
-        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    print(f"Physics stage views: {len(outputs)} {args.jurisdiction} views checked; atomic roles preserved.")
+    return outputs, report
 
 
 if __name__ == "__main__":

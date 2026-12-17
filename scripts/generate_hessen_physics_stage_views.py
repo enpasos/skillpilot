@@ -16,6 +16,7 @@ import json
 from dataclasses import dataclass
 from functools import cache, wraps
 from pathlib import Path
+from generate_physics_circuit_places import CircuitProjection
 from generate_physics_partial_orders import (
     INTERFEROMETER, VECTOR_SECTION, acquisition_placements, contextual_targets, course_seeds, partial_order,
 )
@@ -3279,10 +3280,10 @@ def seki_excerpt(view, duration):
         for identifier in sorted(removed)]}
 
 
-def duration_outputs():
+def duration_outputs(source=lambda view: view):
     outputs = []
     for profile in ("gk", "lk"):
-        current = json.loads((DIRECTORY / f"de-he-{profile}.view.json").read_text())
+        current = source(json.loads((DIRECTORY / f"de-he-{profile}.view.json").read_text()))
         diode_places(current)
         g8, report = generate_g8(current)
         repeated, _ = generate_g8(g8)
@@ -3665,11 +3666,32 @@ def main():
     parser.add_argument("--report", type=Path)
     parser.add_argument("--duration-views", action="store_true", help="derive only explicit G8/G9 views; retained inputs stay byte-identical")
     args = parser.parse_args()
+    projection = CircuitProjection(GOALS, role_atoms)
+    with projection.source_graph(GOALS, prerequisites):
+        plans, report = source_plans(args, projection)
+    outputs = [(path, projection.author(view)) for path, view in plans]
+    for (path, generated), row in zip(outputs, report, strict=True):
+        row["changed"] = not path.exists() or json.loads(path.read_text()) != generated
+    # All four outputs pass preflight before any write.
+    for path, generated in outputs:
+        if args.write:
+            payload = (json.dumps(generated, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            if not path.exists() or path.read_bytes() != payload:
+                path.write_bytes(payload)
+        elif not path.exists() or json.loads(path.read_text()) != generated:
+            raise ValueError(path.name + ": stale Hessen Physics stage placement")
+    if args.report:
+        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    print(f"Hessen Physics stage views: {len(outputs)} checked; atomic target/support roles verified.")
+
+
+
+def source_plans(args, projection):
     outputs = []
     report = []
     for name in ([] if args.duration_views else FILES):
         path = DIRECTORY / name
-        current = json.loads(path.read_text())
+        current = projection.source(json.loads(path.read_text()))
         generated, shifts = generate_complete(current)
         repeated, _ = generate_complete(generated)
         if generated != repeated:
@@ -3687,21 +3709,11 @@ def main():
                            [(pair["unit"], pair["after"]) for pair in node["childOrder"]["after"]])[1]}
                            for node in walk(generated["rootNodes"]) if "childOrder" in node]})
     if args.duration_views:
-        for path, generated, details in duration_outputs():
+        for path, generated, details in duration_outputs(projection.source):
             outputs.append((path, generated))
             report.append({"file": path.name, "changed": not path.exists() or json.loads(path.read_text()) != generated, **details})
     outputs = [(path, complete_authoring(view)) for path, view in outputs]
-    # All four outputs pass preflight before any write.
-    for path, generated in outputs:
-        if args.write:
-            payload = (json.dumps(generated, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-            if not path.exists() or path.read_bytes() != payload:
-                path.write_bytes(payload)
-        elif not path.exists() or json.loads(path.read_text()) != generated:
-            raise ValueError(path.name + ": stale Hessen Physics stage placement")
-    if args.report:
-        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    print(f"Hessen Physics stage views: {len(outputs)} checked; atomic target/support roles verified.")
+    return outputs, report
 
 
 if __name__ == "__main__":

@@ -248,8 +248,8 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var leftOut = new java.util.TreeSet<>(hidden);
         leftOut.addAll(outsideTheGrundkurs);
         leftOut.add(ARCHIVED_Q43_EXAM);
-        // A stored block keeps every goal it captured; a new selection of the same focus differs exactly by the goals
-        // the cut moved out of it or into it and, in the Grundkurs, by the entries left out there. The moved goal
+        // A stored block keeps every goal it captured. A fresh selection reflects moves, new preparations and
+        // assessments and, in the Grundkurs, the entries left out there. The moved goal
         // 8e18154d is one of them, so a new Q4.2 or Q4.3 selection of the Grundkurs shows its move no longer.
         var moved = mathQ4MovedGoals(stage, course, section);
         var fresh = freshLearningPlanSelection(section, block);
@@ -359,7 +359,19 @@ class HessianMathUpperStagePlanReplayIntegrationTest extends HessianPlanReplaySu
                 if (upperLk) out.add(vertex);
                 if (upperGk && !learner) in.add(exponential);
             }
-            case "he-upper-0-e-1", "he-upper-0-e-1-special-points" -> in.add(vertex);
+            case "he-upper-0-e-1" -> {
+                in.add(vertex);
+                // Only the LK learner selection of the full E.1 now includes simplifying fractional expressions.
+                if (upperLk && learner) in.add("c420e0be-1e74-4050-834c-d8da7f41095a");
+            }
+            case "he-upper-0-e-1-special-points" -> in.add(vertex);
+            case "he-upper-0-e-4" -> {
+                // Both readings of E.4 include the new tasks on the illuminated sign and the light pulse.
+                if (upperGk || upperLk) {
+                    in.add("9c63daa7-f20b-5434-8a48-6b3caa06719c");
+                    in.add("c6ed91ff-81e9-5945-a40f-2febf34be21d");
+                }
+            }
             default -> { }
         }
         return Map.entry(List.copyOf(out), List.copyOf(in));

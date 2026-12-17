@@ -126,7 +126,8 @@ const landscapes = [{
   // transmits no message (dd725435); all prior atoms remain.
   // S1.06 adds prediction (ec183d9d) and the range of plausible speeds (fb45c7a0).
   // S1.07 adds mean acceleration from two velocity measurements (19872eeb).
-  curricularAtomicCount: 501,
+  // Weg A adds a measured circuit and a charge balance (14fc5a25 and 6d9cfc4f).
+  curricularAtomicCount: 503,
   // Physics cluster weights are authored workload weights, not counts of atomic descendants,
   // and Physics marks an assessment by its exam data alone; the projection adds the node kind.
   countedClusterWeights: false,

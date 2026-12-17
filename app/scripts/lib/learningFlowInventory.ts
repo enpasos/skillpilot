@@ -750,6 +750,46 @@ type MotionUpdate = {
   profiles: Record<string, { inputRevision: string; revisions: Record<Exclude<ReviewRow['criterion'], 'transfer'>, string> }>
 }
 
+type MotionPathDelta = {
+  profiles: Record<string, { previous: string; current: string }>
+  previousPlaces: Record<string, (number | { index: number; ancestry?: string[]; after?: object[] })[]>
+  reviewSha256: string
+}
+
+function motionPathDelta(root: string, inputs: VerificationInputReader) {
+  const folder = resolve(root, evidence, 'math-physics-learning-flow-20261216-path-a-v1')
+  const file = resolve(folder, 'motion-paths.actual.json')
+  const report = resolve(folder, 'motion-paths.md')
+  const text = inputs.exists(file) ? inputs.readText(file) : ''
+  if (digest(text) !== '1b2f4b2ecedab5b68d4b3f9653337327f74f0ab03d01d16e960f2ebba4b3edd4') return undefined
+  const delta = JSON.parse(text) as MotionPathDelta
+  return { ...delta, reviewed: inputs.exists(report) && digest(inputs.readText(report)) === delta.reviewSha256 }
+}
+
+// Only the 55 path reviews with a changed preparation order need both editions.
+// Check the exact current row first, including its order. Rebuild the previous
+// order from the same nodes for the original signature check in motionReviews.
+function previousMotionReview(review: Review, delta: ReturnType<typeof motionPathDelta>): Review | undefined {
+  if (review.row.criterion !== 'path') return review
+  if (!delta) return undefined
+  const binding = delta.profiles[review.row.projectionKeys[0]]
+  if (!binding) return review
+  if (!delta.reviewed || review.revision !== binding.previous || reviewRevision(review) !== binding.current) return undefined
+  const row = review.row as ReviewRow & { mathPlaces: { viewId: string; places: object[] }[] }
+  const mathPlaces = row.mathPlaces.map(view => {
+    const order = delta.previousPlaces[view.viewId]
+    if (!order) return view
+    const places = order.map(position => {
+      if (typeof position === 'number') return view.places[position]
+      const { index, ...previous } = position
+      return { ...view.places[index], ...previous }
+    })
+    return { ...view, places }
+  })
+  const prior = { ...row, mathPlaces }
+  return { ...review, row: prior }
+}
+
 // The original reports still bind the local placements, individual rubrics and chat exercises.
 // The new report covers the change once and pins the resulting projection and all four decisions
 // separately for every affected profile. The reader never issues its own approval.
@@ -768,7 +808,10 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   const current = new Map(unit.projections.map(p => [p.key, p]))
   const bothModes = (runs: Omit<NonNullable<ReviewRow['chatRuns']>[number], 'steps'>[]) =>
     [true, false].every(mode => runs.some(run => run.autoPilot === mode))
-  return individualReviews(root, unit, inputs).flatMap(previous => {
+  const delta = motionPathDelta(root, inputs)
+  return individualReviews(root, unit, inputs).flatMap(observed => {
+    const previous = previousMotionReview(observed, delta)
+    if (!previous) return []
     const { criterion, projectionKeys, landscapeId } = previous.row
     const key = projectionKeys[0]
     const profile = current.get(key)
