@@ -19,7 +19,7 @@ import { getPublicLandingCopy } from '../utils/publicLandingCopy'
 import { SkillPilotOverviewCard } from './SkillPilotOverviewCard'
 import { PublicLandingLearningScenes } from './PublicLandingLearningScenes'
 import { PublicLandingOer } from './PublicLandingOer'
-import { CURRICULUM_CHOICE_PATH, PUBLIC_LEARNING_MAP_PATH } from '../utils/publicLearningMap'
+import { PUBLIC_LEARNING_MAP_PATH } from '../utils/publicLearningMap'
 
 interface AccessBannerCopy {
   text: string
@@ -234,9 +234,8 @@ export const PublicLandingPanels = ({
               </li>
             )}
             <li>
-              {/* The package-consumer edition does not carry the course with the public map. */}
               <Link
-                to={import.meta.env.MODE === 'package-consumer' ? CURRICULUM_CHOICE_PATH : PUBLIC_LEARNING_MAP_PATH}
+                to={PUBLIC_LEARNING_MAP_PATH}
                 data-testid="public-landing-action-explorer"
                 className={curriculaActionClassName}
               >
