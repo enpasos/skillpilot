@@ -108,6 +108,10 @@ abstract class ClaudeV1SectionWalkSupport {
     static final String TANGENT_CARD = "physics_e1_secant_tangent";
     private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
 
+    static final String MOTION_MEAN = "19872eeb-cfb0-5251-9a54-faaccb780fe1";
+    static final String MOTION_MEAN_DECK = "327d1635-b6fe-546d-a779-3c82b57b6f62";
+    private static final String STOPPING = "4a2bf015-052b-4af0-aed7-324259fa1a8a";
+
     private static final String ROUNDING = "b615830a-e8b0-5754-81e0-99da98343a8d";
     private static final String PREDICTION_EXAM = "13f07a51-71a4-5d5e-aa41-f50efa800590";
     private static final String LIMITS_EXAM = "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91";
@@ -156,9 +160,17 @@ abstract class ClaudeV1SectionWalkSupport {
         Walk speed = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
                 "physics-motion-speed", null);
         assertThat(chain(walk)).endsWith(unit.node(), walk.node());
-        assertThat(chain(speed)).endsWith(unit.node(), speed.node());
+        boolean separateYears = Set.of("DE-BY", "DE-BW").contains(walk.jurisdiction());
+        if (separateYears) {
+            boolean bavaria = "DE-BY".equals(walk.jurisdiction());
+            assertThat(chain(unit)).contains(bavaria ? "physics-by-year-8" : "physics-bw-unit-j7-8");
+            assertThat(chain(speed)).endsWith(bavaria ? "physics-by-year-10" : "physics-bw-unit-j9-10",
+                    bavaria ? "physics-by-ph10-3" : "physics-bw-j9-10-topic-050e9dacf9ec", speed.node());
+        } else {
+            assertThat(chain(speed)).endsWith(unit.node(), speed.node());
+        }
         createLearner(walk, autoPilot);
-        // Include the mathematics for acceleration up front. The learner earns the preparation in chat.
+        // Supply only the external prerequisites for the current visit.
         creditExternalPrerequisites(unit, Set.of(TANGENT));
         newChat();
         var openingMastery = learnerService.getMastery(learnerId);
@@ -177,7 +189,20 @@ abstract class ClaudeV1SectionWalkSupport {
         // A necessary preparation is in the learning basis. Its path to a course goal distinguishes it from a seed.
         assertThat(scope.requiredByPaths().containsKey(TANGENT)).isEqualTo(preparation);
         assertThat(scope.seedAtomicGoalIds().contains(TANGENT)).isEqualTo(!preparation);
-        if (preparation) assertThat(scope.requiredByPaths().get(TANGENT)).containsExactly(ACCELERATION, TANGENT);
+        if (preparation) {
+            // The first use is the ramp in this section. A later spreadsheet course goal is also a direct
+            // consumer. Its smaller ID wins the scope's shortest-path tie, never the active lesson's caption.
+            String spreadsheet = "ac25ffe3-fd42-592d-a937-79cc13460313";
+            boolean both = !"DE-BW".equals(walk.jurisdiction()) && !"SekI".equals(walk.stage());
+            assertThat(scope.seedAtomicGoalIds().contains(spreadsheet)).isEqualTo(both);
+            assertThat(scope.seedAtomicGoalIds()).contains(ACCELERATION);
+            var canonical = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+            assertThat(canonical.get(ACCELERATION).getRequires()).contains(TANGENT);
+            if (both) assertThat(canonical.get(spreadsheet).getRequires()).contains(TANGENT);
+            assertThat(scope.requiredByPaths().get(TANGENT)).containsExactly(both ? spreadsheet : ACCELERATION, TANGENT);
+            List<String> placed = invoke(projection, "placedFrontierOrder");
+            assertThat(placed).containsSequence(TANGENT, ACCELERATION);
+        }
         assertThat(scope.learningAtomicGoalIds().contains(TANGENT_EXAM)).isEqualTo(!preparation);
         boolean prediction = Set.of("DE-HB", "DE-NI", "DE-NW").contains(walk.jurisdiction());
         boolean limits = "DE-HB".equals(walk.jurisdiction());
@@ -191,6 +216,9 @@ abstract class ClaudeV1SectionWalkSupport {
         assertThat(learnerService.getMastery(learnerId).getOrDefault(TANGENT, 0.0)).isZero();
         int cartSteps = motionTrace.size();
         String nextAfterCart = continueAfterCart(walk, autoPilot);
+        if (separateYears) {
+            nextAfterCart = returnToSpeed(unit, speed, nextAfterCart, autoPilot);
+        }
         if (prediction) {
             assertThat(nextAfterCart).isEqualTo(ROUNDING);
             newChat();
@@ -218,6 +246,7 @@ abstract class ClaudeV1SectionWalkSupport {
             assertThat(next).isEqualTo(ACCELERATION);
             JsonNode accelerated = activate(offer, next);
             assertThat(activeId(accelerated)).isEqualTo(ACCELERATION);
+            if (separateYears) assertRampExercise(accelerated);
             motionTrace.add(Map.of("step", "continue", "goal", activeId(accelerated)));
             // The common cart and the later preparation must still reproduce the reviewed run.
             if (prediction) {
@@ -242,6 +271,62 @@ abstract class ClaudeV1SectionWalkSupport {
         String successor = continueAfterCart(unit, autoPilot);
         assertThat(activeId(context())).isEqualTo(successor);
         checkUpperTrace("st");
+    }
+
+    // Keep the four cart cards and the reviewed cart/tangent trace. Verify the extra
+    // lesson and its separate recall at their real time, before changing year in chat.
+    private String returnToSpeed(Walk unit, Walk speed, String next, boolean autoPilot) throws Exception {
+        boolean bavaria = "DE-BY".equals(unit.jurisdiction());
+        String lesson = bavaria ? MOTION_MEAN : STOPPING;
+        String deck = bavaria ? MOTION_MEAN_DECK : MECHANICS_DECK;
+        String card = bavaria ? "physics_motion_mean_acceleration_sign" : "physics_e_cov_012";
+        assertThat(placedUnder(unit, true)).contains(lesson).doesNotContain(TANGENT, ACCELERATION);
+        assertThat(next).isEqualTo(lesson);
+        JsonNode active = context();
+        assertThat(activeId(active)).isEqualTo(lesson);
+        assertThat(frontierIds(active)).doesNotContain(TANGENT, TANGENT_EXAM, ACCELERATION);
+        var pending = learnerService.getClientState(learnerId, deck);
+        assertThat(pending.excludedCardIds()).doesNotContain(card);
+        assertThat(pending.lockedCardIds()).contains(card);
+        var exercise = active.at("/activeGoalContext/practiceExercise");
+        if (bavaria) {
+            assertThat(exercise.required("prompt").asText()).contains("Aufzug", "−5 m/s", "−2 m/s");
+            assertThat(exercise.required("evidenceCriteria").toString()).contains("Zwischenwerte", "Anfangswert");
+        } else {
+            assertThat(exercise.required("prompt").asText()).contains("0,40 s", "Bremsweg", "3,90 m", "Reaktionszeit");
+            assertThat(exercise.required("evidenceCriteria").toString()).contains("Anhaltewegs", "Messwerte", "Reserve");
+        }
+        complete(active);
+        JsonNode due = context();
+        assertThat(due.at("/cardStep/practiceAction/arguments/goalId").asText()).isEqualTo(deck);
+        var reviewed = new LinkedHashSet<String>();
+        JsonNode ready = practiseDueCards(due, reviewed, Set.of(card));
+        assertThat(reviewed).containsExactly(card);
+        checkCards(ready, Set.of(card), bavaria ? 0 : CART_CARDS.size());
+        var earned = learnerService.getMastery(learnerId);
+        assertThat(earned).containsEntry(lesson, 1.0);
+        for (String id : List.of(TANGENT, TANGENT_EXAM, ACCELERATION)) {
+            assertThat(earned.getOrDefault(id, 0.0)).as("before return %s", id).isZero();
+        }
+
+        // Same account, later year. Never award the cart, the tangent or any exam.
+        var supplied = creditExternalPrerequisites(speed, Set.of(TANGENT));
+        var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
+        assertThat(supplied).doesNotContainAnyElementsOf(placedUnder(unit))
+                .doesNotContain(TANGENT, ACCELERATION).allSatisfy(id -> assertThat(graph.get(id).getExamData()).isNull());
+        assertThat(learnerService.getMastery(learnerId)).containsEntry(MOTION_MEAN, 1.0);
+        newChat();
+        assertThat(descend(chain(speed))).as("return to %s in chat", speed).isTrue();
+        return activeId(startOfferedGoal(autoPilot, TANGENT));
+    }
+
+    static void assertRampExercise(JsonNode active) {
+        assertThat(activeId(active)).isEqualTo(ACCELERATION);
+        var exercise = active.at("/activeGoalContext/practiceExercise");
+        assertThat(exercise.required("prompt").asText()).contains("Mia", "Tacho", "Rampe", "Beschleunigungsdiagramm");
+        assertThat(exercise.required("evidenceCriteria").toString())
+                .contains("Umkehr", "Ort und Strecke", "mittlere gerichtete Geschwindigkeit", "Rechtecks");
+        assertThat(exercise.toString()).doesNotContain("\"solution\"", "\"hint\"");
     }
 
     void verifyCourses(Walk walk, Object projection) {
@@ -466,6 +551,7 @@ abstract class ClaudeV1SectionWalkSupport {
         Set<String> prior = new LinkedHashSet<>();
         for (String id : own) prior.addAll(deps.transitivePrerequisites(id));
         if ("physics-motion-and-acceleration".equals(walk.node()) && !own.contains(ACCELERATION)
+                && !Set.of("DE-BY", "DE-BW").contains(walk.jurisdiction())
                 && (!"DE-ST".equals(walk.jurisdiction()) || "CrossStage".equals(walk.stage()))) {
             // The acceleration lesson is outside these nine goals. Supply its
             // external mathematics, never the cart, the tangent or its exam.

@@ -43,6 +43,15 @@ class ClaudeV1MotionPreparationIntegrationTest extends ClaudeV1SectionWalkSuppor
         assertThat(active.at("/cardStep/checkAction").isObject()).isFalse();
     }
 
+    private Set<String> segment(Walk walk, boolean withPreparation) throws Exception {
+        var ids = new LinkedHashSet<>(placedUnder(walk, withPreparation));
+        if ("GK+LK".equals(walk.course())) {
+            ids.addAll(placedUnder(new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), "LK",
+                    walk.viewFile().replace("-gk.view.json", "-lk.view.json"), walk.node(), null), withPreparation));
+        }
+        return ids;
+    }
+
     @ParameterizedTest(name = "{0}, AutoPilot {1}")
     @MethodSource("courses")
     void prepare(Walk walk, boolean autoPilot) throws Exception {
@@ -51,33 +60,53 @@ class ClaudeV1MotionPreparationIntegrationTest extends ClaudeV1SectionWalkSuppor
         verifyCourses(walk, projection);
         PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
         String assessment = walk.stage().equals("SekI") ? TRAFFIC : FIELD;
-        assertThat(scope.learningAtomicGoalIds()).containsAll(PREPARATION).contains(assessment)
-                .doesNotContain(MECHANICS_DECK, TANGENT_EXAM)
+        assertThat(scope.learningAtomicGoalIds()).containsAll(PREPARATION).contains(assessment, MOTION_MEAN)
+                .doesNotContain(MECHANICS_DECK, TANGENT_EXAM, MOTION_MEAN_DECK)
                 .noneMatch(id -> id.startsWith("cd182a3c") || id.startsWith("74cc92a7") || id.startsWith("092df3f3"));
-        assertThat(scope.seedAtomicGoalIds()).doesNotContainAnyElementsOf(PREPARATION).contains(assessment);
+        assertThat(scope.seedAtomicGoalIds()).doesNotContainAnyElementsOf(PREPARATION)
+                .doesNotContain(MOTION_MEAN).contains(assessment);
         var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         var deps = new com.skillpilot.backend.completion.CompletionProfileCompiler().normalizePrerequisites(graph);
         // Isolate this return to the cart. No credit for the measurement, its successors or any exam.
         assertThat(deps.transitivePrerequisites(assessment)).containsAll(PREPARATION);
         Set<String> prior = new LinkedHashSet<>(deps.transitivePrerequisites(assessment));
-        var segment = new LinkedHashSet<>(placedUnder(walk));
-        if ("GK+LK".equals(walk.course())) {
-            segment.addAll(placedUnder(new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), "LK",
-                    walk.viewFile().replace("-gk.view.json", "-lk.view.json"), walk.node(), null)));
+        assertThat(deps.directPrerequisites(CHANGE)).contains(AREA, TANGENT, MOTION_MEAN);
+        boolean split = "DE-BY".equals(walk.jurisdiction());
+        Walk ramp = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(),
+                walk.viewFile(), split ? "physics-by-ph11-2" : walk.node(), null);
+        var targets = segment(walk, false);
+        if (split) {
+            assertThat(segment(walk, true)).contains(MEASURE, UNIFORM).doesNotContain(AREA, TANGENT, CHANGE);
+            assertThat(segment(ramp, true)).contains(AREA, TANGENT, CHANGE).doesNotContain(MEASURE, UNIFORM);
+            targets.addAll(segment(ramp, false));
+        } else {
+            assertThat(segment(walk, true)).containsAll(PREPARATION);
         }
-        for (String id : segment) {
+        for (String id : targets) {
             prior.addAll(deps.transitivePrerequisites(id));
             if (graph.get(id).getExamData() == null) prior.add(id);
         }
         prior.removeIf(id -> PREPARATION.contains(id) || deps.transitivePrerequisites(id).contains(MEASURE));
         prior.retainAll(scope.learningAtomicGoalIds());
-        assertThat(prior).allSatisfy(id -> assertThat(graph.get(id).getExamData()).as(id).isNull());
+        assertThat(prior).contains(MOTION_MEAN).allSatisfy(id -> assertThat(graph.get(id).getExamData()).as(id).isNull());
         var learner = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
         newChat();
         assertThat(descend(chain(walk))).isTrue();
         motionTrace.add(Map.of("step", "entry", "role", "preparation"));
-        for (String id : PREPARATION) {
+        // On returning in the next Bavarian section the speed comparison comes first.
+        // Both that comparison and the signed area must precede the ramp.
+        var order = split ? List.of(MEASURE, UNIFORM, TANGENT, AREA, CHANGE) : PREPARATION;
+        for (String id : order) {
+            if (split && TANGENT.equals(id)) {
+                var learned = learnerService.getMastery(learnerId);
+                assertThat(learned).containsEntry(MEASURE, 1.0).containsEntry(UNIFORM, 1.0);
+                for (String later : List.of(AREA, TANGENT, CHANGE)) {
+                    assertThat(learned.getOrDefault(later, 0.0)).as(later).isZero();
+                }
+                newChat();
+                assertThat(descend(chain(ramp))).as("return to %s in chat", ramp).isTrue();
+            }
             JsonNode offer = context();
             String next = autoPilot ? chooseGoal(offer, true) : id;
             assertThat(next).as(walk.name()).isEqualTo(id);
@@ -95,7 +124,7 @@ class ClaudeV1MotionPreparationIntegrationTest extends ClaudeV1SectionWalkSuppor
                 assertThat(active.at("/activeGoalContext/practiceExercise")).isEqualTo(exercise);
                 motionTrace.add(Map.of("step", "resume", "goal", id));
             }
-            if (id.equals(CHANGE)) assertThat(exercise.required("prompt").asText()).contains("Mia", "Tacho", "Rampe");
+            if (id.equals(CHANGE)) assertRampExercise(active);
             complete(active);
             motionTrace.add(Map.of("step", "learning", "goal", id));
         }
@@ -155,6 +184,6 @@ class ClaudeV1MotionPreparationIntegrationTest extends ClaudeV1SectionWalkSuppor
         motionTrace.add(Map.of("step", "continue", "outsidePreparation", true));
         var trace = VIEWS.resolveSibling("quality/learning-units/applications/chat-ramp.json");
         assertThat(mapper.<JsonNode>valueToTree(motionTrace))
-                .isEqualTo(mapper.readTree(trace.toFile()).required(traffic ? "traffic" : "field"));
+                .isEqualTo(mapper.readTree(trace.toFile()).required(traffic ? "traffic" : split ? "fieldReturn" : "field"));
     }
 }

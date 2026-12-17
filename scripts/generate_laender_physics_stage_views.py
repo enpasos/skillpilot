@@ -354,6 +354,15 @@ def generate_bavaria(view):
     root = author.find("physics-root")[2]
     # These reviewed acquisition assessments operationalise the Ph10.1 skills;
     # they belong to that learning field rather than a detached practice bin.
+    # Ph11.2 supplies the pendulum and the oscillation period. The spectrum
+    # in Ph9.2 needs no mechanical pendulum or its trigonometry.
+    oscillations = author.find("physics-by-ph11-2")
+    if oscillations and author.find("physics-by-ph9-2"):
+        for pendulum in ("d03f1cb6-c224-53db-ad91-76cc7827978d", "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e"):
+            entry = author.extract(pendulum)
+            if not entry:
+                raise ValueError("Missing pendulum in " + view["viewId"])
+            oscillations[2]["children"].append(entry)
     ph10 = author.find("physics-by-ph10-1")
     if ph10:
         for identifier in ("b4175564-4397-5c08-90ba-4f13231a75ec", "e0932fef-9e1c-5c95-b00c-7589e76d0e83"):
@@ -2165,8 +2174,53 @@ SPECTRUM_LAYOUT_DELTAS = {
 }
 
 
+# After reserving the first use of mean acceleration, keep the reviewed
+# spectrum grouping. In upper-only views the velocity arrows are needed
+# for circular motion. The prior course layouts remain pinned above.
+ACCELERATION_LAYOUT_DELTAS = {
+    # The speed lesson is now in grade 10. Only the comparison of falling
+    # bodies moves from the unit into its prerequisites, before idealisation.
+    "de-by-gym-seki-physics": "34e868b02a0ead28fd8f447270fd84f2cee7e74a9de114ccb5db7d66766bcc17",
+    "de-hb-gym-physics-gk": "ce2ee294601f5758732f1807e8c1efdbe425b3ea5ce1c8c1fe02294c5ef1ba98",
+    "de-hb-gym-physics-lk": "5026ee66ae0bd5c06b38f2dd06cb05b6816d5309e9e49b0068f3e7ecc1c10a7f",
+    "de-hb-gym-seki-physics": "a3321b4a67fd529e9849bb78ca07f3a7d759fbead5b068fded971a9ae33a7df8",
+    "de-hb-gym-sekii-physics-gk": "e19196fc42920ef52ffba22809f20ab5957311cfcf5c049e924c71cdaec85044",
+    "de-hb-gym-sekii-physics-lk": "04c00a1ae56b948220a337c4c702e8c8e683476b25d4ecb8917d740e8112bb77",
+    "de-mv-gym-physics-gk": "fbe15cf9960a8c67bb958727b96442d614346a4824f0aed23e7e73c360c4dddb",
+    "de-mv-gym-physics-lk": "ff9bb9779e2970b5dbfee44676ddb7060d13a8160031b203fc62fbd58b1cb1fb",
+    "de-mv-gym-seki-physics": "396a37f276f31d2be23ff70eecb0b037cd5d34aaf17ec5b0b3f3ca7049da4e44",
+    "de-mv-gym-sekii-physics-gk": "fa741812192543f99c93e84333de02437f3bd826f13a2fca5d7f72422cc9c843",
+    "de-mv-gym-sekii-physics-lk": "870db0cd39d24867b49107e0d96f5be730168bec99e12eff0fc52d5f769662e4",
+    "de-ni-gym-physics-gk": "eac0995c250c6633c1a96dd8f0665ae008466be8ff488a513c1ef9218aa47e18",
+    "de-ni-gym-physics-lk": "ce4d35186740e7bde83ec358524d3a204488e1724b58a9144548ba0cf990450e",
+    "de-ni-gym-seki-physics": "f82b79b2c1f76422438db9390e8d0f15aa564f69b458857611f79d655d0c9fda",
+    "de-ni-gym-sekii-physics-gk": "9db4750b105bd80a4e1f8b41872ae55c0c86fee0b2876a7af863e37a5e2c6a46",
+    "de-ni-gym-sekii-physics-lk": "5562da794c565fefc079ad26e045a845361f95d6aa527205f8bc7f4f7a89644b",
+    "de-nw-gym-physics-gk": "02e6225e04aa5decbc25adb35e0456868aeb0f3f7ea3415a60e93452d0457680",
+    "de-nw-gym-physics-lk": "316a33b894357e43b673d6f8d7f76e515ad209ac0ca95391b1170d8baab17db0",
+    "de-nw-gym-seki-physics": "2a29935ba63b9f80891f60d739ff72193e2bb47f8d6c644b58f3ae92362f7070",
+    "de-nw-gym-sekii-physics-gk": "0c8285d5b8e41e5f589d423b108da6ee79fb7026a1de02371527e51506c52a98",
+    "de-nw-gym-sekii-physics-lk": "325defbb9711ebc3ad2a47c89d1f8be4ca3eb6cf2423dfef40d060000364d32f",
+    "de-sh-gym-physics-gk": "ef7124a9d76315d7dcae83b2c720b3a2cbee1156d8ccc3769049d3a5d6f6151b",
+    "de-sh-gym-physics-lk": "efd82d0859188cb28c83ad8fc741ad5faec13fef89d8f12ffe4f27c7c12ebfff",
+    "de-sh-gym-seki-physics": "7d23e2aab6233750a33289d2b75ed256cc8bc952a1b6d194a49e41aa9de3a1a9",
+    "de-sh-gym-sekii-physics-gk": "d3e951c67130a326c0b2a7abbcb202fb119ccff6b62fd4872c2637d1e21b9c6b",
+    "de-sh-gym-sekii-physics-lk": "242986891b9a015c93fbdd20c469d980fcb173a430f978267b54d211d5072b1c",
+    "de-sn-gym-sekii-physics-gk": "1c0066aff22ea0e59f379ea74e3026fd747d25c302d6d3b766157cdc91132c5f",
+    "de-sn-gym-sekii-physics-lk": "8436b2e38d9cd1b0f030d4d797d761fe26b0bb00d1e2744f1c57de4b88cfa022",
+    "de-st-gym-physics-gk": "82f392a2b5513f92e7c3de7fb8cab10bd9a5d88f169a41c077d2a3f4ef3c44b1",
+    "de-st-gym-physics-lk": "9e4e69a7d6117476155da7064bf2e2f69ac47bbe9f63581baf7ffc04a835bd1a",
+    "de-st-gym-sekii-physics-gk": "b793ef9b851558ba402be2f1710a46982be03b9272f6fa60c2c56f3c6f0ef03e",
+    "de-st-gym-sekii-physics-lk": "3e49cc5f80170a445ad37afa3a61b6b453a7c43f81eaab1d2a684ac37f0d4747"
+}
+
+
 def reviewed_spectrum_layout(view, previous):
     expected = SPECTRUM_LAYOUT_DELTAS.get(view["viewId"])
+    if view["viewId"] in ACCELERATION_LAYOUT_DELTAS:
+        roles = graph.role_atoms(view)
+        if graph.MEAN in roles["target"] or graph.MEAN in roles["prerequisiteOnly"]:
+            expected = ACCELERATION_LAYOUT_DELTAS[view["viewId"]]
     if not expected:
         return view
     if view["viewId"] == "de-by-gym-seki-physics":
@@ -2297,6 +2351,7 @@ def main():
         preserve_saarland_preparation(generated)
         retain_motion_references(generated)
         place_early_motion(generated)
+        graph.join_motion_topic(generated)
         previous = json.loads(path.read_text())
         if graph.upper_motion(generated):
             # Apply the recorded spectrum delta to the same references as before

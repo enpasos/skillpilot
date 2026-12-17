@@ -125,7 +125,8 @@ const landscapes = [{
   // Case 8 adds the Leistungskurs goal of Mecklenburg-Vorpommern on why entanglement alone
   // transmits no message (dd725435); all prior atoms remain.
   // S1.06 adds prediction (ec183d9d) and the range of plausible speeds (fb45c7a0).
-  curricularAtomicCount: 500,
+  // S1.07 adds mean acceleration from two velocity measurements (19872eeb).
+  curricularAtomicCount: 501,
   // Physics cluster weights are authored workload weights, not counts of atomic descendants,
   // and Physics marks an assessment by its exam data alone; the projection adds the node kind.
   countedClusterWeights: false,

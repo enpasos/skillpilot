@@ -101,7 +101,11 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 [path] = [p for goal, p in preparations(math['rootNodes']) if goal == opening]
                 self.assertIn('math-layout-seki-j7-8', path)
                 physics = read(VIEW_DIR.parent / 'physik' / name)
-                for atom in (functions, values):
+                # The experiment needs areas and the laws need substitution.
+                # Reading a table of values as a function is a separate Maths goal.
+                self.assertTrue({functions, values}.isdisjoint(
+                    atom for atom, _ in preparations(physics['rootNodes'])))
+                for atom in ('87c55be5-06a9-41e2-a0d4-c60f7c8b8078', 'a6469c01-6ca3-5eb2-a82c-94f3d0560b32'):
                     [path] = [p for goal, p in preparations(physics['rootNodes']) if goal == atom]
                     self.assertIn('physics-st-unit-j9', path)
 
@@ -198,7 +202,13 @@ class MathematicsStageViewsTest(unittest.TestCase):
         values = 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'
         acceleration = 'e4b38061-1f28-43ad-8371-a3e7c0e81856'
         demand = n.prerequisite_closure(acceleration)
-        self.assertIn(values, {r.split(':')[-1] for r in n.goals[acceleration]['requires']})
+        laws = '262f807a-30d0-503e-986f-856cbd048e8e'
+        area = '87c55be5-06a9-41e2-a0d4-c60f7c8b8078'
+        substitute = 'a6469c01-6ca3-5eb2-a82c-94f3d0560b32'
+        self.assertIn(area, {r.split(':')[-1] for r in n.goals[acceleration]['requires']})
+        self.assertNotIn(substitute, demand)
+        self.assertTrue({acceleration, substitute} <= {r.split(':')[-1] for r in n.goals[laws]['requires']})
+        self.assertTrue({functions, values}.isdisjoint(n.prerequisite_closure(laws)))
 
         def sections(nodes):
             for node in nodes:
@@ -220,8 +230,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     with patch.object(n, 'place_motion_math'):
                         original = n.normalize(upper)
                     roles = n.atomic_roles(upper['rootNodes'])
-                    self.assertEqual({atom for atom in demand if roles.get(atom) == 'target'},
-                                     {axes, opening, functions, values})
+                    self.assertEqual({atom for atom in demand if roles.get(atom) == 'target'}, {axes})
+                    self.assertTrue(all(roles.get(atom) == 'target' for atom in (opening, functions, values)))
                     self.assertEqual(roles, n.atomic_roles(original['rootNodes']))
                     old_ids = {node['id'] for node in sections(original['rootNodes'])}
                     nodes = list(sections(upper['rootNodes']))
@@ -916,7 +926,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     self.assertEqual(node['projectionRole'], 'prerequisiteOnly')
                     if node.get('acquisitionPlacement'):
                         acquisitions.append((parent, node['goalId']))
-            self.assertEqual(acquisitions, [(published, atom) for atom in members] if state == 'sn'
+            self.assertEqual(acquisitions, [('math-layout-sekii-j11-12', members[-1])] if state == 'sn'
                              else [('math-layout-sekii-e', members[-1])])
 
     def test_shared_editorial_topic_identity_is_not_course_array_index(self):
@@ -938,19 +948,19 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(policy['schemaVersion'], 2)
         self.assertEqual(policy['predecessorSha256'], hashlib.sha256(predecessor_path.read_bytes()).hexdigest())
         self.assertEqual(policy['planarPlacementPolicySha256'], hashlib.sha256(placement_path.read_bytes()).hexdigest())
-        # The old spectrum path reached acceleration through harmonic waves.
-        # Audit both lost demands against *all* applicable Physics targets,
-        # including their prerequisites, and retain every observed context.
+        # The earlier spectrum chain and the former acceleration model reached
+        # function evaluation. Keep every observed context, including both retired pairs.
         report = read(ROOT / 'curricula/DE/Gymnasium/quality/learning-units/'
-                      'math-physics-learning-flow-20261214-measurement-v1/math-foreign-demand-retirements.actual.json')
+                      'math-physics-learning-flow-20261216-acceleration-v1/math-foreign-demand-retirements.actual.json')
         self.assertEqual(report['policySha256'], hashlib.sha256(successor_path.read_bytes()).hexdigest())
         for key in ('predecessorSha256', 'planarPlacementPolicySha256'):
             self.assertEqual(report[key], policy[key])
         functions = {'09f47964-2cd0-410e-93ee-9632b582fc91', 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'}
         retired = report['retiredDemands']
-        sl = 'de-sl-gym-seki-math'
         self.assertCountEqual([(r['mathViewId'], r['physicsViewId'], r['goalId']) for r in retired],
-                              [(sl, 'de-sl-gym-seki-physics', goal) for goal in functions])
+                              [(f'de-{state}-gym-seki-math', f'de-{state}-gym-seki-physics', goal)
+                               for state in ('sl', 'sn') for goal in functions])
+
         def request(math, row):
             return math, row['physicsViewId'], row['goalId']
         expected = {request(math, row): row['actualContexts']
@@ -965,21 +975,21 @@ class MathematicsStageViewsTest(unittest.TestCase):
         for key, contexts in observed:
             self.assertEqual(expected[key], contexts, key)
         self.assertEqual(len(dict(observed)), len(expected))
-        source = 'curricula/DE/Gymnasium/composition-views/physik/de-sl-seki.view.json'
-        view = read(ROOT / source)
-        self.assertEqual(view['viewId'], 'de-sl-gym-seki-physics')
-        targets = {atom for atom, role in n.atomic_roles(view['rootNodes']).items()
-                   if role == 'target' and n.goal_applies(atom, view['scope'])}
-        learning = targets | {atom for goal in targets for atom in n.prerequisite_closure(goal)}
-        self.assertTrue(functions.isdisjoint(learning))
-        for row in retired:
-            self.assertEqual(row['currentPhysicsSourcePath'], source)
-            self.assertEqual(row['currentPhysicsSourceSha256'], policy['currentPhysicsSourcePins'][source])
-            self.assertEqual(row['currentAtomicTargets'], sorted(targets))
-            self.assertEqual(row['currentLearningClosure'], sorted(learning))
-        # The same two skills are still needed in Sachsen, first in year 9.
-        self.assertEqual({r['goalId']: r['demandPlace'] for r in policy['views']['de-sn-gym-seki-math']
-                          if r['goalId'] in functions}, {g: ['SekI', 'J9'] for g in functions})
+        for state in ('sl', 'sn'):
+            source = f'curricula/DE/Gymnasium/composition-views/physik/de-{state}-seki.view.json'
+            view = read(ROOT / source)
+            self.assertEqual(view['viewId'], f'de-{state}-gym-seki-physics')
+            targets = {atom for atom, role in n.atomic_roles(view['rootNodes']).items()
+                       if role == 'target' and n.goal_applies(atom, view['scope'])}
+            learning = targets | {atom for goal in targets for atom in n.prerequisite_closure(goal)}
+            self.assertTrue(functions.isdisjoint(learning))
+            for row in retired:
+                if row['physicsViewId'] != view['viewId']:
+                    continue
+                self.assertEqual(row['currentPhysicsSourcePath'], source)
+                self.assertEqual(row['currentPhysicsSourceSha256'], policy['currentPhysicsSourcePins'][source])
+                self.assertEqual(row['currentAtomicTargets'], sorted(targets))
+                self.assertEqual(row['currentLearningClosure'], sorted(learning))
         places_by_view = {}
         for path, digest in policy['currentPhysicsSourcePins'].items():
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest, path)
@@ -989,7 +999,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
         # The reviewed MV source-scope correction retired the former demand
         # for scalar multiplication (571793bd...) from this conditional policy.
         # The canonical skill and its prerequisites remain in the curriculum.
-        self.assertEqual(len({row['goalId'] for row in rows}), 51)
+        active = {row['goalId'] for row in rows}
+        self.assertTrue(functions.isdisjoint(active))
+        self.assertEqual(len(active | functions), 51)
         for row in rows:
             self.assertIn(row['goalId'], n.math_atoms)
             selected = earliest_consumer(places_by_view[row['physicsViewId']], row['goalId'], n)

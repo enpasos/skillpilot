@@ -257,12 +257,17 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             // also "Festkoerperphysik und Halbleiterelektronik"); passed practice tasks of the block cover both. At the
             // original learning state the block is complete. Continue beyond it in the current open offer.
             assertThat(historicalTargetCreditedInTheCourse(block, target)).as("only the course rule credits it").isTrue();
-            // The E-phase preparation precedes motion. CrossStage places the lower-stage preparation
-            // earlier still. The transistor replay already includes it among the passed prerequisites.
+            // Both views now introduce motion before the upper-stage maths opening. Only the transistor
+            // replay has already covered the lower-stage maths opening through its prerequisites.
             String lower = "65365dce-f33f-49d8-9516-42f75883aa86";
-            String upper = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
-            boolean lowerOpen = learners.getMastery(learnerId).getOrDefault(lower, 0.0) < 1.0;
-            assertThat(offered).isEqualTo("CrossStage".equals(stage) && lowerOpen ? lower : upper);
+            if (section.equals("learner/physics-b034-transistor")) {
+                assertThat(learners.getMastery(learnerId)).containsEntry(lower, 1.0);
+                assertThat(offered).isEqualTo(MOTION_OPENING);
+            } else {
+                assertThat(target).isEqualTo("af5dfdbc-5fd6-5c3e-a81b-093cb7c14b93");
+                assertThat(learners.getMastery(learnerId).getOrDefault(lower, 0.0)).isLessThan(1.0);
+                assertThat(offered).isEqualTo(lower);
+            }
             assertContinuationBeyondTheBlock(block, target, offered);
             return;
         }

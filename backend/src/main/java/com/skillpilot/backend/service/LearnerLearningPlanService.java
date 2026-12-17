@@ -60,6 +60,8 @@ import org.springframework.web.server.ResponseStatusException;
 public class LearnerLearningPlanService {
 
     static final double MASTERY_THRESHOLD = 0.9;
+    private static final Comparator<DueGoal> SCHEDULE_ORDER = Comparator.comparing(DueGoal::scheduledDate)
+            .thenComparing(DueGoal::blockEndDate).thenComparing(DueGoal::blockStartDate);
     private static final int MAX_BLOCKS = 500;
     private static final int MAX_ATOMIC_IDS = 10_000;
     private static final int MAX_ACTIVATION_PLANS = 50;
@@ -2320,10 +2322,17 @@ public class LearnerLearningPlanService {
             var planned = firstEligibleDueGoal(skillpilotId, landscapeId, blocks, scheduleEnd, mastery, waived);
             if (planned.isPresent() || hasActiveUnitAssignment(blocks)) return planned;
             Set<String> inactive = inactiveOnlyAtomicIds(blocks);
-            return learners.getPersonalCurriculumSubjectFrontier(skillpilotId, landscapeId).stream()
+            List<String> eligible = learners.getPersonalCurriculumSubjectFrontier(skillpilotId, landscapeId).stream()
                     .filter(goal -> "atomic".equals(goal.type()) && !goal.voluntaryStudy()
                             && !inactive.contains(goal.id()) && !waived.contains(goal.id()))
-                    .findFirst().map(goal -> new DueGoal(goal.id(), goal.id(), null, null));
+                    .map(FrontierGoal::id).toList();
+            if (eligible.isEmpty()) return Optional.empty();
+            // The plan can predate a new prerequisite. When no scheduled goal
+            // can start, prefer a step that actually unblocks the plan.
+            List<String> open = openGoalsInScheduleOrder(blocks, mastery, waived);
+            String next = learners.firstAvailablePlanPrerequisite(skillpilotId, open, eligible)
+                    .orElse(eligible.getFirst());
+            return Optional.of(new DueGoal(next, next, null, null));
         }
         if (scope.goalIds().isEmpty()) return Optional.empty();
         Set<String> selectedIds = Set.copyOf(scope.goalIds());
@@ -2480,9 +2489,7 @@ public class LearnerLearningPlanService {
                 }
             }
         }
-        Comparator<DueGoal> scheduleOrder = Comparator.comparing(DueGoal::scheduledDate)
-                .thenComparing(DueGoal::blockEndDate).thenComparing(DueGoal::blockStartDate);
-        Optional<DueGoal> first = candidates.stream().min(scheduleOrder);
+        Optional<DueGoal> first = candidates.stream().min(SCHEDULE_ORDER);
         if (first.isEmpty() || studyPreparation.isEmpty()) return first;
         Set<String> visited = new HashSet<>();
         DueGoal selected = first.get();
@@ -2492,7 +2499,7 @@ public class LearnerLearningPlanService {
             String blockId = blockIds.get(selected.requestedGoalId());
             Optional<DueGoal> next = candidates.stream().filter(goal -> preparation.contains(goal.atomicGoalId())
                     && !visited.contains(goal.atomicGoalId()) && Objects.equals(blockId, blockIds.get(goal.requestedGoalId())))
-                    .min(scheduleOrder);
+                    .min(SCHEDULE_ORDER);
             if (next.isEmpty()) break;
             selected = next.get();
         }
@@ -2751,6 +2758,22 @@ public class LearnerLearningPlanService {
         LinkedHashSet<String> roots = new LinkedHashSet<>();
         for (String root : rawRoots) roots.add(requireText(root, "block.goalIds entry", 255));
         return List.copyOf(roots);
+    }
+
+    // Overlapping blocks can put an earlier deadline in the later block.
+    // Reuse the real due slots and the same tie-breaks as direct continuation.
+    static List<String> openGoalsInScheduleOrder(List<LearnerLearningPlanApi.Block> blocks,
+            Map<String, Double> mastery, Set<String> waived) {
+        List<DueGoal> open = new ArrayList<>();
+        for (var scheduled : learningDueSchedule(blocks).blocks()) {
+            var block = scheduled.block();
+            for (int i = 0; i < block.atomicGoalIds().size(); i++) {
+                String id = block.atomicGoalIds().get(i);
+                if (waived.contains(id) || mastery.getOrDefault(id, 0.0) >= MASTERY_THRESHOLD) continue;
+                open.add(new DueGoal(id, id, block.startDate(), block.endDate(), scheduled.dueDates().get(i)));
+            }
+        }
+        return open.stream().sorted(SCHEDULE_ORDER).map(DueGoal::atomicGoalId).distinct().toList();
     }
 
     /**

@@ -32,7 +32,7 @@
 | Gegenstand | Einordnung |
 | --- | --- |
 | Geltende Regeln | Die [Graph-Definition](../concept/skill-graph/index.md) regelt Voraussetzungen, Reihenfolge und Anerkennung. Der [Lernablauf](../concept/runtime-workflows/learning-workflow.de.md) beschreibt den Weg im Coach-Chat. |
-| Geprüfter Bestand | Am [Ausgangsstand `245d888b52`](https://github.com/enpasos/skillpilot/commit/245d888b522edd931b983db93230519e175687d8) umfassten die Kataloge 498 Inhaltsziele in Physik und 812 in Mathematik. Die beiden Erweiterungen von `S1.06` erhöhen die Zahl der [Physikziele](#physik) auf 500. Es bleibt bei 85 Einheiten. |
+| Geprüfter Bestand | Am [Ausgangsstand `245d888b52`](https://github.com/enpasos/skillpilot/commit/245d888b522edd931b983db93230519e175687d8) umfassten die Kataloge 498 Inhaltsziele in Physik und 812 in Mathematik. Die beiden Erweiterungen von `S1.06` und die mittlere Beschleunigung in `S1.07` erhöhen die Zahl der [Physikziele](#physik) auf 501. Es bleibt bei 85 Einheiten. |
 | Entwurf aus Fassung 1.5 | 85 Physik- und 89 Mathematikeinheiten, je 14 vorgeschlagene Module, zehn fachübergreifende Methoden, 38 Übergänge und 13 Vorschläge zur Zusammenführung von 16 Alt-IDs. Die Modulzahl darf sich aus fachlichen Gründen ändern. |
 | Noch offen | Der vollständige Lernweg mit allen Voraussetzungen und Prüfungen, die Einbettung je Land und Kurs, die Erhaltung alter Ergebnisse und die Erprobung im Chat. Zwei konkrete Konflikte stehen in [Abschnitt 2](#module). |
 | Bisherige Arbeiten | Der [Plan vom 15. November](mathematics-physics-learning-units-plan.md) dokumentiert die damaligen Entscheidungen und Pilotarbeiten. Der [Stufenplan-Auftrag](stage-plan-units-handover-2026-11-15.md) und seine [Liefernachweise](stage-plan-management-summary.md) bleiben separat nachvollziehbar. |
@@ -138,16 +138,16 @@ Der [Mathematikkatalog](https://github.com/enpasos/skillpilot/blob/245d888b522ed
 
 ## 2. Vorschlag für die Gliederung der Fächer
 
-Die Tabellen geben für beide Fächer eine mögliche Folge von je 14 Modulen an. Die Modulfolgen allein sind kreisfrei. Für [E1 bis E4](../concept/skill-graph/learning-unit-progression.de.md#sec-unit-progression) müssen zusätzlich die atomaren Voraussetzungen, Prüfungen und tatsächlichen Lernplätze zusammenpassen. Schon zwei Gegenbeispiele zeigen den offenen Arbeitsbedarf.
+Die Tabellen geben für beide Fächer eine mögliche Folge von je 14 Modulen an. Die Modulfolgen allein sind kreisfrei. Für [E1 bis E4](../concept/skill-graph/learning-unit-progression.de.md#sec-unit-progression) müssen zusätzlich die atomaren Voraussetzungen, Prüfungen und tatsächlichen Lernplätze zusammenpassen. Die folgenden Beispiele zeigen, wie wir die Reihenfolge und den Prüfungsanspruch überprüfen.
 
 | Geplante Folge | Gegenprobe im Katalog | Nächste fachliche Frage |
 | --- | --- | --- |
 | Physik `PM05` vor `PM06` | `ac25ffe3` in `M0.04` setzt `30ddb2d7` aus `S1.12` voraus. Damit würde die frühere Tabellenmodellierung bereits die spätere Bewegung mit Reibung verlangen. | Können Lernende das Verfahren an einem einfacheren Modell erwerben oder gehört das Ziel an einen späteren Lernplatz? |
-| Mathematik `MA2.13` vor `MA2.14` | `01acfcc8` zur Ableitungsfunktion verlangt `858113c5` aus der Folgeeinheit. Auch die in Anhang D vorgeschlagene Umkehr beim Grenzwert behebt diese Abhängigkeit nicht. | Welche Berechnungen braucht die Erklärung der Ableitungsfunktion tatsächlich? |
+| Mathematik `MA2.13` vor `MA2.14` | Zur Ableitungsfunktion (`01acfcc8`) genügt die Deutung der Steigung im Punkt (`b1dcc191`). Die Rechenregeln (`858113c5`) sind dafür keine Voraussetzung. Die Aufgabe `296fdd9f` nennt die Annäherung an die Tangente und die lokale Differenzierbarkeit als geprüft. Sie lässt sich aber vollständig durch Rechnen an einem Polynom lösen. | Können Lernende an einem unbekannten Graphen erklären, wie die Steigung entsteht und warum sie an einem Knick fehlt? |
 
 Die Spalte „Vorlauf“ in A und B nennt die beabsichtigte Folge. 55 Verweise in Physik und 50 in Mathematik führen über Modulgrenzen. Für solche Paare prüfen wir die Reihenfolge der beiden Geschwister am kleinsten gemeinsamen Vorfahren. Ist die Folge dort bereits abgedeckt, entfällt ein weiterer Eintrag. Der [Aufbau der Lernkarte](https://github.com/enpasos/skillpilot/blob/245d888b522edd931b983db93230519e175687d8/app/src/utils/boardOrder.ts) ist davon getrennt zu prüfen.
 
-### 2.1 Physik · 85 Einheiten mit 500 Inhaltszielen
+### 2.1 Physik · 85 Einheiten mit 501 Inhaltszielen
 
 | Modul | Stufe | Titel des Kursmoduls (Makro-Navigation für Lernende) | Einh. | Ziele | Geplantes `after` | Enthaltene Katalog-Einheiten |
 | --- | --- | --- | ---: | ---: | --- | --- |
@@ -155,7 +155,7 @@ Die Spalte „Vorlauf“ in A und B nennt die beabsichtigte Folge. 55 Verweise i
 | `PM02` | `Grundstufe` | **Temperatur, Teilchenmodell, Wärme und Phasenübergänge** | 2 | 10 | `PM01` | `S2.01`, `S2.02` |
 | `PM03` | `Grundstufe` | **Stromkreise, Widerstand, elektrische Leistung, Dioden und Magnete** | 6 | 29 | `PM01` | `S3.01`, `S3.02`, `S3.03`, `S3.04`, `S3.05`, `S3.06` |
 | `PM04` | `Grundstufe` | **Strahlenoptik, Linsen, Farben, Schall und Radioaktivität** | 5 | 37 | `PM02`, `PM03` | `S4.01`, `S4.02`, `S4.03`, `S4.04`, `S5.01` |
-| `PM05` | `Aufbaustufe` | **Messunsicherheit, digitale Sensorik, Kinematik und Newtonsche Dynamik** | 7 | 41 | `PM01` | `M0.03`, `M0.04`, `S1.06`, `S1.07`, `S1.08`, `S1.09`, `S1.10` |
+| `PM05` | `Aufbaustufe` | **Messunsicherheit, digitale Sensorik, Kinematik und Newtonsche Dynamik** | 7 | 42 | `PM01` | `M0.03`, `M0.04`, `S1.06`, `S1.07`, `S1.08`, `S1.09`, `S1.10` |
 | `PM06` | `Aufbaustufe` | **Arbeit, Energieerhaltung, Δt-Simulation, Impuls, Rotation und Gravitation** | 9 | 50 | `PM05` | `S1.11`, `S1.12`, `S1.13`, `S1.14`, `S1.15`, `S1.16`, `S1.17`, `S1.18`, `S1.19` |
 | `PM07` | `Aufbaustufe` | **Hauptsätze der Thermodynamik, Entropie, Mikrozustände und Wärmekraftmaschinen** | 6 | 33 | `PM02`, `PM03`, `PM06` | `S2.03`, `S2.04`, `S2.05`, `S2.06`, `S2.07`, `S2.08` |
 | `PM08` | `Aufbaustufe` | **Elektrisches und magnetisches Feld, Kondensator und Teilchenbahnen** | 6 | 38 | `PM03`, `PM06` | `S3.07`, `S3.08`, `S3.09`, `S3.10`, `S3.11`, `S3.12` |
@@ -262,7 +262,7 @@ Vor jeder Übertragung gleichen wir die geplante Lieferfolge mit den fachlichen 
 
 ## Anhang A · 85 vorgeschlagene Physikeinheiten
 
-Alle 500 Inhaltsziele stehen jeweils einmal in der letzten Spalte. Die Kurz-ID bezeichnet die ersten acht Zeichen der Katalog-ID. „Vorlauf“ ist die didaktische Absicht aus [Abschnitt 2](#module).
+Alle 501 Inhaltsziele stehen jeweils einmal in der letzten Spalte. Die Kurz-ID bezeichnet die ersten acht Zeichen der Katalog-ID. „Vorlauf“ ist die didaktische Absicht aus [Abschnitt 2](#module).
 
 | Einheit | Modul / Strang | Titel der Lerneinheit (`revisits` & `inSituTools`) | Ziele | Vorlauf | Schnittstelle (`Eingang → Ausgang`) | Zugeordnete Bestands-Ziel-IDs (8-stellig) |
 | --- | --- | --- | ---: | --- | --- | --- |
@@ -277,7 +277,7 @@ Alle 500 Inhaltsziele stehen jeweils einmal in der letzten Spalte. Die Kurz-ID b
 | `S1.04` | `PM01` / `S1` | **Druck, Auftrieb und Strömung** | 4 | `S1.03` | Dichte ρ, Kraft F & Gewichtskraft F_G, Fläche A → Druck p = F/A, Schweredruck, Archimedischer Auftrieb, dynamischer Auftrieb & Strömungsmodelle (LK) | `5308de76`, `e11b2ee9`, `24b4686a`, `333ca92b` |
 | `S1.05` | `PM01` / `S1` | **Arbeit, mechanische Energieformen, Leistung und Wirkungsgrad** | 5 | `S1.03` | Kraft F, Weg s, Prozentrechnung → Arbeit & einfache Maschinen, Höhen-/Bewegungs-/Spannenergie qualitativ, Energieketten, Leistung P = ΔE/Δt, Wirkungsgrad η | `327302e3`, `722857cf`, `30a936ec`, `b92827a7`, `f7f2c254` |
 | `S1.06` | `PM05` / `S1` | **Geradlinige Kinematik: t-s- und t-v-Diagramme** — *Rückblick auf* S1.02 (Vom qualitativen Weg-Zeit-Bild zur Änderungsrate und t-v-Fläche); *`inSituTools` (`D5`):* Rechtecks- und Dreiecksflächen im t-v-Diagramm geometrisch als Ortsänderung Δs deuten | 6 | `M0.03`, `S1.02` | Weg-Zeit-Diagramm, Änderungsraten Δs/Δt, lineare Funktionen & Steigung → Gleichförmige Bewegung s(t)=v·t, Durchschnitts- vs. Momentangeschwindigkeit, t-v-Diagramm & Ortsänderung als Fläche. Erweiterungen für Vorhersagen und Grenzgeraden. | `ce431132`, `971beafa`, `bf8517a9`, `1e459a1b`, `ec183d9d`, `fb45c7a0` |
-| `S1.07` | `PM05` / `S1` | **Gleichmäßig beschleunigte Bewegung und freier Fall** | 8 | `M0.04`, `S1.06` | t-s- und t-v-Diagramm, Momentangeschwindigkeit, Messunsicherheiten & digitale Video-/Sensorerfassung → Beschleunigung a, Gesetze s=½at² & v=at, Freier Fall (Vakuum vs. Luft), Videoanalyse, Modellgrenzen & Bremswege | `e0004439`, `e4b38061`, `262f807a`, `09029573`, `d67502e3`, `d9a6ea85`, `d6dc0e02`, `4a2bf015` |
+| `S1.07` | `PM05` / `S1` | **Beschleunigung und freier Fall** | 9 | `M0.04`, `S1.06` | Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen. Am Diagramm erklären, wann der Wagen umkehrt. Für eine Übergabe Ort und Geschwindigkeit beider Wagen vorhersagen. Beim Fallen und Bremsen die Grenzen des Modells prüfen. | `19872eeb`, `e0004439`, `e4b38061`, `262f807a`, `09029573`, `d67502e3`, `d9a6ea85`, `d6dc0e02`, `4a2bf015` |
 | `S1.08` | `PM05` / `S1` | **Bezugssysteme und Würfe in zwei Dimensionen** | 4 | `S1.07` | Gleichförmige & gleichmäßig beschleunigte Bewegung, Vektoraddition → Bezugssystemwechsel & Geschwindigkeitsüberlagerung, Unabhängigkeitsprinzip, waagerechter & schiefer Wurf | `68c90ba6`, `89a8cf15`, `0fee53f2`, `fbecbd60` |
 | `S1.09` | `PM05` / `S1` | **Newtons Axiome und Inertialsysteme** — *Rückblick auf* S1.03 (Vom statischen Kräftegleichgewicht zu F_res = m·a und Inertialsystemen) | 8 | `S1.03`, `S1.07` | Kräftebilanz, Beschleunigung a, Bezugssysteme → Inertialsystem, Trägheitsprinzip (Newton 1), Grundgleichung F_res = m·a (Newton 2), Wechselwirkungsprinzip (Newton 3), Reibungsgesetze | `00245a43`, `31a2ef52`, `32b896b9`, `a94cfe1c`, `5f289cdc`, `ad984bb6`, `a0aaedcb`, `5fd45dbc` |
 | `S1.10` | `PM05` / `S1` | **Kreisbewegung, Zentripetalkraft und rotierende Systeme** | 5 | `S1.08`, `S1.09` | Geschwindigkeitsvektor, F_res = m·a, Kreisgeometrie/Bogenmaß → Winkelgeschwindigkeit ω, Bahngeschwindigkeit v = ω·r, Zentripetalkraft F_Z = m·v²/r, Kurvenfahrt, Scheinkräfte | `ec7a0a68`, `e918b31f`, `accb1d9e`, `e2da5eec`, `39b2a0c4` |

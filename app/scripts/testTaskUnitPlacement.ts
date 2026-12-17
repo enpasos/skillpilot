@@ -431,7 +431,6 @@ for (const profile of ['gk', 'lk']) {
     ['physics-sekii-' + profile]: [
       '6345871e-eab4-59c1-a3b6-8456ab9bd7df', // Video calibration
       'b7e366e2-8323-5171-83a1-1f536c2062d8', // Air resistance
-      'b1808b4c-5e02-5e1f-831f-47ee126e00ee', // Centripetal force
       '0cf2a5b0-8660-578d-8316-2b8a50fbdff7', // Potential and kinetic energy
       'b4175564-4397-5c08-90ba-4f13231a75ec', // Magnetic field models
     ],
@@ -448,6 +447,21 @@ for (const profile of ['gk', 'lk']) {
     while (current && current !== branch) current = byId.get(current)?.parentUnitId ?? null
     assert.equal(current, branch)
   }
+  // Drawing directed quantities is transitive through circular motion. The
+  // direct input is a preparation, so it cannot own the assessment.
+  const curve = 'b1808b4c-5e02-5e1f-831f-47ee126e00ee'
+  const centripetal = 'accb1d9e-cd48-5983-bcef-9b9bca4a9114'
+  const key = catalog.resolve(curve, physics.landscapeId)
+  assert.deepEqual(catalog.directAtomicRequires(key), [catalog.resolve(centripetal, physics.landscapeId)])
+  assert(catalog.reach(key).has(catalog.resolve('b77a7e93-22f9-5722-a4cc-f18a149ab030', physics.landscapeId)))
+  assert.equal(catalog.reach(key).size, 69)
+  assert.equal([...byId.values()].filter(unit => unit.preparationGoalIds.includes(centripetal)).length, 1)
+  const sectionId = 'physics-e-generic-competency-assessments'
+  assert.deepEqual(placements.get(curve), { sectionId, rule: 'staysNoExaminedGoal', unitId: null, examinedGoalIds: [] })
+  assert.deepEqual([...byId.values()].filter(unit => unit.ownGoalIds.includes(curve)).map(unit => unit.id), [sectionId])
+  let section: string | null = sectionId
+  while (section && section !== 'physics-sekii-' + profile) section = byId.get(section)?.parentUnitId ?? null
+  assert.equal(section, 'physics-sekii-' + profile)
 }
 
 const he = projectSourceViewUnitsBoth(physics, physicsView, { graph: catalog, materials })

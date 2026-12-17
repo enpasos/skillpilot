@@ -1244,6 +1244,9 @@ export const routeProfileDefinitions: RouteProfile[] = [
       // Own lower-stage closing tasks: current reviewed offering remains source-scope bounded.
       // The cart experiment closes the measurement itself, including where mechanics continues only in Sek II.
       'cd182a3c-be23-5f5a-87f6-0898ea16cb74',
+      // Measured mean acceleration and the motion law are separate achievements.
+      '3c5bfda6-7bce-5857-ba47-51e2f367a034',
+      '627f0953-1c61-5215-922e-158b39b78428',
       'd8fc6295-d0db-59e5-bd90-080bbc508c3a',
       'b50e9903-58b3-520d-96bf-d5bc1fe51ebf',
       '2569d84a-5bf1-542b-bc43-6ade1df971c4',
@@ -1283,6 +1286,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
     terminalAutonomyGoalIds: [
       '13f07a51-71a4-5d5e-aa41-f50efa800590',
       '7837d03e-8ab8-5b59-bb0b-db4eb3f83e91',
+      // In courses that teach the laws here, the handover closes the modelling step.
+      '627f0953-1c61-5215-922e-158b39b78428',
     ],
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymPhysicsSek2Goal(goal)

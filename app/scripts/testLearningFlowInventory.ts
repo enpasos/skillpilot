@@ -41,7 +41,7 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert(files.has(resolve(root, 'curricula', entry)), entry)
   }
   assert.equal(input.expected.units.length, 85)
-  assert.equal(new Set(input.expected.units.flatMap(u => u.goalIds)).size, 500)
+  assert.equal(new Set(input.expected.units.flatMap(u => u.goalIds)).size, 501)
   const unit = input.actual.units.find(u => u.id === 'S1.06')!
   const profiles = unit.projections
   assert.deepEqual(new Set(profiles.map(p => p.jurisdiction)), new Set(['DE', ...KNOWN_JURISDICTIONS]))
@@ -85,12 +85,17 @@ test('Motion evidence applies only to the independently reviewed learner project
   // A mention in the prerequisite appendix is not a teaching place. Check the
   // authored sequence in each constituent course as well as the projected offer.
   const firstAcceleration = physics.goals.find(g => g.id.startsWith('e4b38061'))!
+  const mean = physics.goals.find(g => g.id.startsWith('19872eeb'))!
+  const laws = physics.goals.find(g => g.id.startsWith('262f807a'))!
   assert(firstAcceleration.requires?.includes(tangent))
+  assert(firstAcceleration.requires?.includes(mean.id))
+  assert(laws.requires?.includes(firstAcceleration.id))
+  const model = [mean.id, tangent, firstAcceleration.id, laws.id]
   const firstUse = (nodes: CompositionViewNode[]): string[] => nodes.flatMap(node => {
     if (node.kind === 'structure') return firstUse(node.children)
     if (node.kind !== 'goalEntry' && node.kind !== 'canonicalSubtree') return []
     if (node.projectionRole === 'prerequisiteOnly' && !node.acquisitionPlacement) return []
-    return node.goalId === tangent || node.goalId === firstAcceleration.id ? [node.goalId] : []
+    return model.includes(node.goalId) ? [node.goalId] : []
   })
   const upperViews = new Set<string>()
   const viewDirectory = resolve(root, 'curricula/DE/Gymnasium/composition-views/physik')
@@ -98,7 +103,10 @@ test('Motion evidence applies only to the independently reviewed learner project
     if (dirname(file) !== viewDirectory || !file.endsWith('.view.json')) continue
     const view: CompositionView = JSON.parse(liveVerificationInputs.readText(file))
     if (view.scope.stage === 'SekI') continue
-    assert.deepEqual(firstUse(view.rootNodes), [tangent, firstAcceleration.id], view.viewId)
+    const steps = firstUse(view.rootNodes)
+    // The two inputs may be taught in either order. Each must precede the model exactly once.
+    assert.deepEqual(steps.slice(0, 2).sort(), [mean.id, tangent].sort(), view.viewId)
+    assert.deepEqual(steps.slice(2), [firstAcceleration.id, laws.id], view.viewId)
     upperViews.add(view.viewId)
   }
   assert.equal(upperViews.size, 34 + 38) // Direct upper entry and full course, including both Hessian durations.
@@ -214,7 +222,25 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert(cart && 'opening' in cart && String(cart.opening).startsWith('d848a3f7'))
     const speed = p.placements.find(m => 'id' in m && m.id === 'physics-motion-speed')
     assert(speed && 'after' in speed)
-    assert.deepEqual(speed.after, [limits ? 'physics-motion-limits' : prediction ? 'physics-motion-prediction' : 'physics-motion-cart'])
+    if (p.jurisdiction === 'DE-BY' || p.jurisdiction === 'DE-BW') {
+      // The cart has a local successor. The tangent and model share a later section.
+      const bavaria = p.jurisdiction === 'DE-BY'
+      const firstYear = bavaria ? 'physics-by-year-8' : 'physics-bw-unit-j7-8'
+      const secondYear = bavaria ? 'physics-by-year-10' : 'physics-bw-unit-j9-10'
+      assert('ancestry' in cart && (cart.ancestry as string[]).includes(firstYear), p.key)
+      assert('ancestry' in speed && (speed.ancestry as string[]).includes(secondYear), p.key)
+      assert.deepEqual(speed.after, [], p.key)
+      assert('own' in speed && (speed.own as string[]).includes(firstAcceleration.id), p.key)
+      assert(p.placements.some(m => 'prepared' in m && (m.prepared as string[]).includes(tangent)
+        && 'ancestry' in m && (m.ancestry as string[]).includes(secondYear)), p.key)
+      if (bavaria) {
+        const practice = p === by ? 'physics-by-practice-10' : 'physics-by-practice-13'
+        assert(p.placements.some(m => 'id' in m && m.id === practice && 'own' in m
+          && (m.own as string[]).some(id => id.startsWith('9f2f5ab8'))), p.key)
+      }
+    } else {
+      assert.deepEqual(speed.after, [limits ? 'physics-motion-limits' : prediction ? 'physics-motion-prediction' : 'physics-motion-cart'])
+    }
     const exercise = p.materials.find(m => 'unit' in m && (m.unit as { compositionNodeId: string })
       .compositionNodeId === 'physics-motion-cart')
     assert(exercise && 'unit' in exercise)
@@ -496,6 +522,8 @@ test('Motion evidence applies only to the independently reviewed learner project
     ['/chat-seki.json', 'displacement_3', 'displacement_1'],
     ['/de-st-seki.view.json', '"id": "math-layout-seki-j5-6"', '"id": "later"'],
     ['/review-seki.json', '"automated": true', '"automated": false'],
+    ['/physik/de-st-seki.view.json', mean.id, 'missing-mean-acceleration'],
+    ['/mathematik/de-st-seki.view.json', 'a6469c01-6ca3-5eb2-a82c-94f3d0560b32', 'missing-substitution'],
   ]) {
     const altered = motionReviews(root, unit, { ...inputs, readText(file) {
       const text = inputs.readText(file)
@@ -525,7 +553,7 @@ test('Motion evidence applies only to the independently reviewed learner project
     const transfer = structuredClone(p)
     const acceleration = transfer.goals.find(g => g.id.startsWith('e4b38061'))!
     assert(!p.requiredGoalIds.includes(acceleration.id))
-    transfer.goals.find(g => g.id.startsWith('c65ecabf'))!.description = 'Changed preparation'
+    transfer.goals.find(g => g.id === mean.id)!.description = 'Changed preparation'
     assert.deepEqual(accepted(replace([...missing, transfer])).sort(), otherThan(p.key))
     const opening = p.goals.find(g => g.id.startsWith('d848a3f7'))!
     const jurisdictions = (opening.applicability as { jurisdiction: string[] }).jurisdiction
@@ -620,7 +648,7 @@ test('Motion evidence applies only to the independently reviewed learner project
       }
       // Moving a prerequisite of acceleration matters even if it is not needed for the measurement.
       const areas = '87c55be5-06a9-41e2-a0d4-c60f7c8b8078'
-      const required = [areas]
+      const required = [areas, mean.id]
       if (shared || land === 'hb') {
         required.push('b615830a-e8b0-5754-81e0-99da98343a8d', 'f6b1d812-ce8b-5852-b417-e6c29b533c7a')
       }

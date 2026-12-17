@@ -1103,8 +1103,239 @@ def bw_cart(view, *, restore=False):
     return result
 
 
+MEAN = "19872eeb-cfb0-5251-9a54-faaccb780fe1"
+CARD = "327d1635-b6fe-546d-a779-3c82b57b6f62"
+FILM = "3c5bfda6-7bce-5857-ba47-51e2f367a034"
+PRACTICAL = "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b"
+STOPPING = "4a2bf015-052b-4af0-aed7-324259fa1a8a"
+LAW = "262f807a-30d0-503e-986f-856cbd048e8e"
+HANDOVER = "627f0953-1c61-5215-922e-158b39b78428"
+PROTOCOL = "a8dc0290-9f80-5763-8943-e16b8d2aa860"
+HE_FOLLOW = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de"
+BY_EXPERIMENT_AFTER = "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6"
+SPEED = "physics-motion-speed"
+GROUP = "physics-motion-and-acceleration"
+EARLY = {"DE-BY": "physics-motion-mean-acceleration", "DE-BW": "physics-motion-stopping"}
+
+
+def reference(identifier):
+    return {"kind": "goalEntry", "goalId": identifier}
+
+
+def index(rows, identifier):
+    positions = [i for i, n in enumerate(rows) if n.get("goalId", n.get("id")) == identifier]
+    if len(positions) != 1:
+        raise ValueError(f"Expected a single {identifier} in the acceleration lesson")
+    return positions[0]
+
+
+def owner(sections, identifier):
+    candidates = [s for s in sections.values() if any(
+        c.get("goalId") == identifier and (c.get("projectionRole") != "prerequisiteOnly"
+                                         or c.get("acquisitionPlacement")) for c in s["children"])]
+    if len(candidates) != 1:
+        raise ValueError(f"Missing or duplicate learning place for {identifier}")
+    return candidates[0]["children"]
+
+
+def separate_lessons(view, sections, state, *, restore):
+    """Keep the saved speed lesson, including its preparation, with the full model."""
+    group = sections[GROUP]
+    cart, early = group["children"]
+    if cart["id"] != MOTION_SECTION or group["childOrder"] != motion_order([cart, early]):
+        raise ValueError("Check measurement sequence in " + view["viewId"])
+    bavaria = state == "DE-BY"
+    before = sections["physics-by-ph8-3" if bavaria else "physics-bw-j7-8-topic-050e9dacf9ec"]["children"]
+    later = sections["physics-by-ph10-3" if bavaria else "physics-bw-j9-10-topic-050e9dacf9ec"]["children"]
+    application = PRACTICAL if bavaria else STOPPING
+    if restore:
+        at = index(later, SPEED)
+        if at + 1 != index(later, LAW):
+            raise ValueError("Speed must immediately precede the motion laws")
+        speed = later.pop(at)
+        position = (index(before, BY_EXPERIMENT_AFTER) + 1 if bavaria else
+                    index(before, "5ea765ac-c279-551a-8a94-a07da2381e5b"))
+        before.insert(position, early["children"][-1])
+    else:
+        speed = early
+        last = before.pop(index(before, application))
+        later.insert(index(later, LAW), speed)
+        early = last
+    if speed["id"] != SPEED or speed["children"][-1].get("goalId") != ACCELERATION:
+        raise ValueError("Check the original speed lesson in " + view["viewId"])
+    expected = reference(application)
+    if view["scope"]["stage"] == "SekI":
+        expected["projectionRole"] = "target"
+    lesson = structure(EARLY[state], "Wie ändert sich die Geschwindigkeit?" if bavaria else
+                             "Wie viel Platz braucht der Wagen zum Anhalten?",
+                             [reference(MEAN), reference(CARD), reference(FILM), expected] if bavaria else [expected])
+    lesson["labelEn"] = "How does velocity change?" if bavaria else "How much room does the cart need to stop?"
+    if early != (lesson if restore else expected):
+        raise ValueError("Check the early measurement lesson in " + view["viewId"])
+    group["children"] = [cart, speed if restore else lesson]
+    group["childOrder"] = motion_order(group["children"])
+    if bavaria:
+        # Each card follows its origin. The deck as a whole also needs the
+        # video analysis in grade 10 and, in a combined course, Kepler in 13.
+        early_rows = motion_practice(view)
+        final_grade = "10" if view["scope"]["stage"] == "SekI" else "13"
+        late_rows = sections["physics-by-practice-" + final_grade]["children"]
+        rows = owner(sections, MOTION_DECK)
+        if rows is not (late_rows if restore else early_rows):
+            raise ValueError("Check the full mechanics deck in " + view["viewId"])
+        entry = rows.pop(index(rows, MOTION_DECK))
+        if entry != reference(MOTION_DECK):
+            raise ValueError("Check mechanics deck role in " + view["viewId"])
+        if restore:
+            at = next(i for i, c in enumerate(early_rows) if c.get("projectionRole") != "prerequisiteOnly"
+                      and c.get("goalId", "") > MOTION_DECK)
+            early_rows.insert(at, entry)
+        else:
+            late_rows.append(entry)
+
+
+def national_experiment(view, sections, *, restore):
+    """Give the same lower-stage experiment the same unit in the full and lower courses."""
+    code = "physics-acquisition-" + PRACTICAL
+    lower = view["scope"]["stage"] == "SekI"
+    name = "Grundlagen: Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten"
+    initial = {"kind": "canonicalSubtree", "goalId": PRACTICAL} if lower else reference(PRACTICAL)
+    previous = {"kind": "structure", "id": code, "label": name, "children": [initial]}
+    lesson = {"kind": "structure", "id": code, "label": "Wie ändert sich die Geschwindigkeit?",
+              "labelEn": "How does velocity change?",
+              "children": [reference(MEAN), reference(CARD), reference(FILM), initial]}
+    if lower:
+        unit = sections[code]
+        if unit != (lesson if restore else previous):
+            raise ValueError("Check the national experiment in " + view["viewId"])
+        unit.clear()
+        unit.update(previous if restore else lesson)
+    else:
+        entries = sections["physics-seki-mechanics"]["children"]
+        at = index(entries, code if restore else PRACTICAL)
+        if entries[at] != (lesson if restore else initial):
+            raise ValueError("Check the experiment in mechanics in " + view["viewId"])
+        entries[at] = initial if restore else lesson
+
+
+def undo_acceleration(view):
+    """Expose the underlying regular goals to the source planners, including the retained model."""
+    entries = list(walk(view["rootNodes"]))
+    if not any(n.get("goalId") in (CARD, FILM, HANDOVER) or n.get("id") in EARLY.values() for n in entries):
+        return view
+    result = copy.deepcopy(view)
+    sections = {s["id"]: s for s in walk(result["rootNodes"]) if "id" in s}
+    state = view["scope"].get("jurisdiction", "DE")
+    if EARLY.get(state) in sections:
+        separate_lessons(result, sections, state, restore=True)
+    if state == "DE" and any(n.get("goalId") == FILM for n in entries):
+        national_experiment(view, sections, restore=True)
+    if any(n.get("goalId") == HANDOVER for n in entries):
+        rows = owner(sections, HANDOVER)
+        at = index(rows, HANDOVER)
+        anchor = index(rows, HE_FOLLOW) + 1 if state == "DE-HE" else index(rows, PROTOCOL)
+        if at != (anchor if state == "DE-HE" else anchor - 1) or rows.pop(at) != reference(HANDOVER):
+            raise ValueError("Unexpected motion law task in " + view["viewId"])
+    if view["viewId"] == "de-st-gym-seki-physics":
+        rows = owner(sections, ACCELERATION)
+        node = rows[index(rows, ACCELERATION)]
+        if node != {**reference(ACCELERATION), "projectionRole": "target"}:
+            raise ValueError("Check the grade 9 model in Saxony-Anhalt")
+        node.update(projectionRole="prerequisiteOnly", acquisitionPlacement=True)
+    return result
+
+
+def place_bavarian_wave_quantities(sections):
+    # Ph11.2 connects the period of one oscillator to the distance a wave
+    # travels in that time. Keep the existing preparation role for v = λf.
+    rows = sections["physics-by-ph11-2"]["children"]
+    wave = "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8"
+    source = owner(sections, wave)
+    position = index(source, wave)
+    if not source[position].get("acquisitionPlacement"):
+        raise ValueError("Check the role of the wave quantities in Ph11.2")
+    preparation = source.pop(position)
+    pendulum = rows.pop(index(rows, "d03f1cb6-c224-53db-ad91-76cc7827978d"))
+    period = rows.pop(index(rows, "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e"))
+    at = index(rows, "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d")
+    rows[at:at] = [pendulum, period]
+    rows.insert(index(rows, "bf559969-a05c-58b5-82c5-3d719d96555d"), preparation)
+
+
+def author_acceleration(view):
+    sections = {s["id"]: s for s in walk(view["rootNodes"]) if "id" in s}
+    targets = role_atoms(view)["target"]
+    state = view["scope"].get("jurisdiction", "DE")
+    if state == "DE-BY" and "physics-by-ph11-2" in sections:
+        place_bavarian_wave_quantities(sections)
+    if state in ("DE-BY", "DE") and PRACTICAL in targets:
+        # The source planner can infer a prerequisite from the model. The same
+        # atom is taught and checked in its own right before the experiment.
+        for section in sections.values():
+            section["children"][:] = [n for n in section["children"] if not (
+                n.get("goalId") == MEAN and n.get("projectionRole") == "prerequisiteOnly")]
+        if state == "DE":
+            national_experiment(view, sections, restore=False)
+    if state in EARLY and view["scope"]["stage"] != "SekII":
+        separate_lessons(view, sections, state, restore=False)
+    if view["viewId"] == "de-st-gym-seki-physics":
+        rows = owner(sections, ACCELERATION)
+        model = rows[index(rows, ACCELERATION)]
+        if model.get("projectionRole") != "prerequisiteOnly" or not model.pop("acquisitionPlacement", False):
+            raise ValueError("Check the grade 9 model in Saxony-Anhalt")
+        model["projectionRole"] = "target"
+    if LAW in targets:
+        if state == "DE-HE":
+            # Never change the released parts of the Hessian E.1 contract.
+            rows = sections["physics-e-phase"]["children"]
+            at = index(rows, HE_FOLLOW) + 1
+        else:
+            rows = owner(sections, PROTOCOL)
+            at = index(rows, PROTOCOL)
+        rows.insert(at, reference(HANDOVER))
+    return view
+
+def join_motion_topic(view):
+    """The BW source cut separates reading a journey and the signed area.
+    Keep the common early cart before the stopping question. Its speed/model
+    section will move intact to the later lesson when we add the assessments.
+    """
+    if view["scope"].get("jurisdiction") != "DE-BW" or view["scope"]["stage"] == "SekII":
+        return
+    sections = {s["id"]: s for s in walk(view["rootNodes"]) if "id" in s}
+    source = "physics-bw-j7-8-topic-292c43784870"
+    if source not in sections:
+        return
+    grade = sections["physics-bw-unit-j7-8"]
+    home = "physics-bw-j7-8-topic-050e9dacf9ec"
+    lesson = sections[home]["children"]
+    topic = sections[source]
+    extra = topic["children"][:]
+    tangent = extra.pop(index(extra, MOTION_TANGENT))
+    model = extra.pop(index(extra, ACCELERATION))
+    area = extra.pop(index(extra, MOTION_CORE[-1]))
+    if (len(extra) != 3 or not all(n.get("acquisitionPlacement") for n in extra)
+            or not tangent.get("acquisitionPlacement") or model.get("projectionRole", "target") != "target"):
+        raise ValueError("Check BW kinematics references")
+    before = index(lesson, STOPPING)
+    lesson[before:before] = [area, model]
+    lesson.insert(index(lesson, MOTION_CORE[1]) + 1, tangent)
+    foundations = sections["physics-required-preparation-physics-bw-unit-j7-8"]["children"]
+    for entry in extra:
+        if any(c.get("goalId") == entry["goalId"] for c in foundations):
+            raise ValueError("Repeated BW preparation")
+        foundations.append(entry)
+    previous = {"unit": source, "after": home}
+    links = grade["childOrder"]["after"]
+    if [pair for pair in links if source in pair.values()] != [previous]:
+        raise ValueError("Review order of the BW kinematics lesson")
+    grade["children"].remove(topic)
+    links.remove(previous)
+
+
 def motion_generation_input(view):
     """The source-year planners see the original references. Rebuild the unit's own tasks after selection."""
+    view = undo_acceleration(view)
     # Check before unpacking. The planner strips the diagram tasks and
     # would otherwise silently turn a preparation into a regular assessment.
     for section in walk(view["rootNodes"]):
@@ -1150,6 +1381,11 @@ def motion_generation_input(view):
 
 
 def author_motion_tasks(view):
+    return author_acceleration(author_cart_tasks(view))
+
+
+def author_cart_tasks(view):
+    """Build the cart through S1.06, before placing acceleration in S1.07."""
     result = bw_cart(author_motion_assessments(view))
     if upper_motion(result):
         place_upper_motion(result)
@@ -1672,6 +1908,16 @@ def generate(view):
     shifts.extend(contextual_shifts)
     acquisition_placements(result, GOALS, selected, prerequisites, structure,
                            consumer_seeds=selected & applicable_learning)
+    # Falling with drag (E.4) and gravitation (E.5) both use weight. In the
+    # upper-only course prepare it with force and mass after the introduction
+    # to forces. Neither optional topic then depends on taking the other.
+    if scope["stage"] == "SekII":
+        weight = take("9c328f68-41ed-55dd-9e02-34414a6246f2")
+        if weight.get("projectionRole") != "prerequisiteOnly" or not weight.get("acquisitionPlacement"):
+            raise ValueError(f"{view['viewId']}: expected a preparation for weight in E.2")
+        unit = find("physics-e2-force-mass-acceleration")[2]
+        rows, at, _ = find("5f289cdc-fda1-4058-b44f-041ba1398e79", unit["children"])
+        rows.insert(at, weight)
     # Guided-entry bindings are authored in the shared material catalog. Keep
     # each orientation at its own learning place, including before a generated
     # preparation group; an orientation is not a subject-matter prerequisite.
@@ -2802,7 +3048,7 @@ def check_g8_working_copy(path, expected_digest):
     return True
 
 
-def generate_g8(view):
+def _generate_g8(view):
     """Use the official G8 topic/year placement, retaining the reviewed scope.
 
     This is deliberately independent of the G9 regrouping. The input is a
@@ -2816,8 +3062,6 @@ def generate_g8(view):
     source = json.loads(G8_SOURCE.read_text())
     pdf = ROOT / source["sourceDocument"]["path"]
     check_g8_working_copy(pdf, source["sourceDocument"]["sha256"])
-    if view["scope"].get("stage") != "CrossStage" or view["scope"].get("jurisdiction") != "DE-HE":
-        raise ValueError("G8 Physics authoring requires a reviewed HE CrossStage view")
     result = copy.deepcopy(view)
     result["viewId"] = "de-he-gym-physics-" + view["scope"]["courseProfile"].lower() + "-g8"
     result["scope"]["durationModel"] = "G8"
@@ -3016,10 +3260,10 @@ def duration_outputs():
 
 # A2 remains own preparation in every Hessen view, with its own reviewed place.
 generate = with_arrow_places(generate, GOALS)
-generate_g8 = with_arrow_places(generate_g8, GOALS)
+_generate_g8 = with_arrow_places(_generate_g8, GOALS)
 seki_excerpt = with_arrow_places(seki_excerpt, GOALS)
 generate = with_clean_force_input(generate)
-generate_g8 = with_clean_force_input(generate_g8)
+_generate_g8 = with_clean_force_input(_generate_g8)
 seki_excerpt = with_clean_force_input(seki_excerpt)
 
 
@@ -3346,7 +3590,14 @@ def with_diode_generation_input(step):
 
 
 generate = with_diode_generation_input(generate)
-generate_g8 = with_diode_generation_input(generate_g8)
+_generate_g8 = with_diode_generation_input(_generate_g8)
+
+
+def generate_g8(view):
+    """Check the input scope before unpacking subject-specific lesson references."""
+    if view["scope"].get("stage") != "CrossStage" or view["scope"].get("jurisdiction") != "DE-HE":
+        raise ValueError("G8 Physics authoring requires a reviewed HE CrossStage view")
+    return _generate_g8(view)
 
 
 def complete_authoring(view):

@@ -7,6 +7,7 @@ import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Map;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
@@ -139,13 +140,14 @@ class ClaudeV1FirstMeasurementIntegrationTest extends ClaudeV1SectionWalkSupport
 
     private void interveningMathematics(Walk measurement, Walk unit) throws Exception {
         var inChat = new LinkedHashSet<>(placedUnder(measurement));
-        inChat.addAll(List.of(RATE, LINE));
+        // The extra physics preparation uses RATE. Supply it only after the learner has earned RATE.
+        inChat.addAll(List.of(RATE, LINE, MOTION_MEAN));
         // Proportional functions are prior knowledge. Two points on a line that
         // does not pass through the origin must still be interpreted in chat.
         assertThat(creditExternalPrerequisites(unit, inChat))
                 .contains("f3167cab-bb23-4bb9-8a27-22e3c5015d44")
                 .allSatisfy(id -> assertThat(landscapes.getLandscapeIdForGoal(id)).as(id).isEqualTo(MATHEMATICS));
-        assertThat(learnerService.getMastery(learnerId)).doesNotContainKeys(RATE, LINE, TANGENT);
+        assertThat(learnerService.getMastery(learnerId)).doesNotContainKeys(RATE, LINE, TANGENT, MOTION_MEAN);
     }
 
     static Stream<Arguments> fullCourses() {
@@ -181,6 +183,12 @@ class ClaudeV1FirstMeasurementIntegrationTest extends ClaudeV1SectionWalkSupport
         assertThat(closed.at("/cardStep/dueCards").asInt(-1)).isZero();
         assertThat(closed.at("/cardStep/boxCards").asInt(-1)).isZero();
         assertThat(closed.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
+        // Only this external prerequisite remains before the return to accelerated motion.
+        var earned = learnerService.getMastery(learnerId);
+        assertThat(earned).containsEntry(RATE, 1.0).containsEntry(LINE, 1.0).containsEntry(TANGENT, 1.0);
+        assertThat(earned.getOrDefault(MOTION_MEAN, 0.0)).isZero();
+        assertThat(creditExternalPrerequisites(unit, Set.of(TANGENT))).containsExactly(MOTION_MEAN);
+        newChat();
         String next = continueAfterCart(unit, autoPilot);
         assertThat(activeId(context())).isEqualTo(next);
         var trace = VIEWS.resolveSibling("quality/learning-units/applications/chat-two-visits.json");

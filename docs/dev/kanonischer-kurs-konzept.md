@@ -13,6 +13,8 @@ Dieses Konzept bestimmt den Kursaufbau und die Grenze zwischen Kern und Zusatz. 
 - **Sek I.** Die Klassen 5 bis 10 sind ein Weg für alle. Es gibt keine Kurswahl, keine Aufteilung in Kern und Zusatz und keine Kennzeichnung als Zusatz. Was nur einzelne Länder in der Sek I unterrichten, ist ein eigener Baustein, damit ein Land es weglassen kann.
 - **Sek II.** Die Einführungsphase (E) ist gemeinsam. Mit Q1 trennen sich Grundkurs (GK) und Leistungskurs (LK). Der GK vermittelt die gemeinsame Abiturgrundlage und ergänzt, was das Fach für einen stimmigen Aufbau braucht. Der LK umfasst den GK, vertieft ihn und enthält die weiteren Themen aller Länder. Die gemeinsame Zeitleiste ordnet den GK und den LK-Kern ein. Erweiterungen haben ohne Landeswahl kein festes Halbjahr.
 
+**Bis Ende Q3** führen wir im kanonischen Kurs ohne Landeswahl den gesamten neuen Stoff für den GK und den LK-Kern ein. **Q4** bleibt für Wiederholung, unbekannte Probleme und vollständige Abiturprüfungen frei. Die Länder behalten ihre eigenen Zeiten.
+
 **Bausteine.** Ein Thema kehrt in Stufen wieder, jedes Mal mit neuem Anspruch. Jede Stufe ist ein Baustein mit eigenen Zielen und eigener Abschlussaufgabe. In beiden Schulstufen lösen Lernende darin auch eine Rückwärtsfrage und deuten einen vorgegebenen Ansatz.
 
 **Drei Regeln für die Reihenfolge.** Vorwissen kommt vor dem ersten Gebrauch. Wo Spielraum bleibt, zählt der häufigste Jahrgang. Jede Stufe hat genau einen Platz.
@@ -73,9 +75,11 @@ Die Deutung darf den Ansatz für die selbstständige Lösung nicht verraten. Daf
 
 <a id="versuch"></a>
 
-## 5. Mathematik in sechs Halbjahren prüfen
+## 5. Die sechs Halbjahre in Mathematik und Physik prüfen
 
-Der [erste Versuch](https://github.com/enpasos/skillpilot/blob/f4780d5160db72ac477666236185207755bdf021/docs/dev/kanonischer-kurs-mathematik-versuch.md) ordnete alle Inhalte bis Q4 ein. Die [Gegenprobe](kanonischer-kurs-mathematik-versuch.md) trennt die Erweiterungen vom LK-Kern. Wir prüfen, ob der GK und der LK-Kern bis Ende Q3 aufgebaut sein können und Q4 für unbekannte Probleme und vollständige Prüfungen bleibt. Die Verteilung ist ein Vorschlag. Die Tabelle steht im Versuch.
+Der [erste Mathematikversuch](https://github.com/enpasos/skillpilot/blob/f4780d5160db72ac477666236185207755bdf021/docs/dev/kanonischer-kurs-mathematik-versuch.md) ordnete neue Inhalte bis Q4 ein. Die [Gegenprobe](kanonischer-kurs-mathematik-versuch.md) trennt die Erweiterungen vom LK-Kern und hält Q4 frei. Der Product Owner hat diese Zeitgrenze am 16. Dezember 2026 für beide Fächer festgelegt. Die Verteilung der einzelnen Bausteine in der Tabelle bleibt ein Vorschlag.
+
+Für Physik gilt dieselbe Vorgabe im eigenen Halbjahresversuch. Wir prüfen insbesondere, ob die nötige Mathematik bei der ersten Anwendung schon verfügbar ist. Jede vorgeschlagene Abweichung von der Zeitgrenze legen wir dem Product Owner mit dem betroffenen Baustein und dem fachlichen Grund vor.
 
 Beide Versuche vergleichen die Zeilen mit der Liste des grundlegenden Niveaus und dem Bedarf der Physik. Lernt die Klasse ein Werkzeug erst später formal kennen, benennen wir die früher verfügbare anschauliche Stufe und prüfen die erste Anwendung damit. Rechtecke und Dreiecke genügen für die Ortsänderung bei einer gleichmäßig beschleunigten Fahrt in E1. Der allgemeine Zusammenhang von Ableitung und Integral folgt in Q2. Das Ergebnis samt Antworten auf die Prüffragen geht vor dem Umbau der Sicht ohne Land an den Product Owner.
 

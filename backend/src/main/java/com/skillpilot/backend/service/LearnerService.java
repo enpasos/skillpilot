@@ -5041,6 +5041,37 @@ public class LearnerService {
                 .toList();
     }
 
+    /** Rank an already filtered subject frontier. This cannot widen a focus, grant
+     * credit or add a new obligation to a stored plan. */
+    @Transactional(readOnly = true)
+    Optional<String> firstAvailablePlanPrerequisite(
+            String skillpilotId, List<String> openGoals, List<String> eligibleIds) {
+        if (openGoals.isEmpty() || eligibleIds.isEmpty()) return Optional.empty();
+        Learner learner = getLearner(skillpilotId);
+        if (!Boolean.TRUE.equals(learner.getStrictMode())) return Optional.empty();
+        var projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        var preparation = eligibleIds.stream().filter(id -> {
+            LearningGoal goal = projection.visibleGoals().get(id);
+            return goal != null && !isSrsGoal(goal) && !CompletionProfileCompiler.isAssessment(goal);
+        }).toList();
+        if (preparation.isEmpty()) return Optional.empty();
+        try {
+            var graph = prerequisiteGraph(learner, projection);
+            var topology = frontierPrerequisiteCompiler.normalizePrerequisites(graph);
+            Set<String> candidates = Set.copyOf(preparation);
+            for (String goal : openGoals) {
+                if (!graph.containsKey(goal)) continue;
+                var required = topology.matchingTransitivePrerequisites(List.of(goal), candidates);
+                var next = preparation.stream().filter(required::contains).findFirst();
+                if (next.isPresent()) return next;
+            }
+        } catch (CompletionCompilationException unavailable) {
+            // Ranking is optional. Leave the existing subject order in force.
+            return Optional.empty();
+        }
+        return Optional.empty();
+    }
+
     /**
      * Catalog retirements, assessments retained only for history in the learner's matched view, what the course
      * rule of tasks takes out for the learner ({@link #courseExcludedGoalIds(Learner, String)}), and every other goal of
@@ -14000,6 +14031,23 @@ public class LearnerService {
             }
         }
         var target = projection.visibleGoals().get(path.getFirst());
+        // Equal-length witnesses are sorted by ID. If this preparation is taught immediately before
+        // another direct use in this course, name that use. Keep the scope and the frontier unchanged.
+        if (path.size() == 2) {
+            var order = projection.placedFrontierOrder();
+            int at = order.indexOf(goal.id());
+            if (at >= 0 && at + 1 < order.size()) {
+                String next = order.get(at + 1);
+                var local = projection.visibleGoals().get(next);
+                var canonical = projection.canonicalPrerequisiteGoals();
+                if (local != null && scope.seedAtomicGoalIds().contains(next)
+                        && !CompletionProfileCompiler.isAssessment(local)
+                        && !CompletionProfileCompiler.isMemory(local) && !CompletionProfileCompiler.isOrientation(local)
+                        && isDirectRequirement(canonical.get(next), goal.id(), canonical)) {
+                    target = local;
+                }
+            }
+        }
         return goal.withPreparationTarget(new FrontierGoal.PreparationTarget(target.getTitle(), target.getTitleEn()));
     }
 
@@ -15863,7 +15911,7 @@ public class LearnerService {
              * understanding goals all left with them leaves the deck.
              */
             Set<String> courseExcludedGoalIds,
-            /** Authored order including explicit preparations, for ranking eligible choices only. */
+            /** Authored order for ranking eligible choices and describing the immediate use of a preparation. */
             List<String> placedFrontierOrder) {
         GoalProjection(Map<String, LearningGoal> visibleGoals, Set<String> targetGoalIds, Set<String> prerequisiteOnlyGoalIds,
                 Map<String, LearningGoal> structuralGoals, Set<String> compositionViewIds, List<String> presentationRootGoalIds,

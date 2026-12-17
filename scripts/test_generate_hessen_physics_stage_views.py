@@ -369,6 +369,21 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
         generated, _ = generator.generate_complete(missing_member)
         self.assertEqual(generated, original, "an E.1 assessment is admitted again into its child unit")
 
+    def test_weight_is_prepared_once_before_both_optional_topics(self):
+        weight = "9c328f68-41ed-55dd-9e02-34414a6246f2"
+        for profile in ("gk", "lk"):
+            view = self.views[f"de-he-sekii-{profile}.view.json"]
+            with self.subTest(view=view["viewId"]):
+                unit = find(view, "physics-e2-force-mass-acceleration")
+                goals = [entry.get("goalId") for entry in unit["children"]]
+                self.assertEqual(goals[goals.index(weight) + 1], "5f289cdc-fda1-4058-b44f-041ba1398e79")
+                places = [entry for entry in generator.walk(view["rootNodes"])
+                          if entry.get("goalId") == weight and entry.get("acquisitionPlacement")]
+                self.assertEqual(places, [unit["children"][goals.index(weight)]])
+                self.assertEqual(places[0]["projectionRole"], "prerequisiteOnly")
+                for user in ("12260012-cf04-5409-b57d-f5b3a46d9126", "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff"):
+                    self.assertIn(weight, generator.GOALS[user]["requires"])
+
     def test_explicit_ephase_policy_and_separate_complete_requirement_candidates(self):
         expected_topics = [("physics-e2-newton-and-conservation", "physics-e1-motion"),
             ("he-physics-topic-287739a3-6143-55d0-abe7-1a08889e9b49", "physics-e2-newton-and-conservation")]

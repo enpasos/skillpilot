@@ -22,4 +22,4 @@ Bei sonst voller Leistung bleiben jeweils **höchstens 9 Punkte**. Erforderlich 
 
 [Bewegungsbeispiel für Klasse 9](../../../input/ST/FLP_Physik_Gym_01082022_swd.pdf#page=45), konstruiert. Vorwärts zählt positiv. Für 0–4 s gilt v(t)=(2−t) m/s (t in Sekunden). Nach 3 s gilt v(3)=(2−3) m/s=−1 m/s. Der Wagen fährt rückwärts, sein Tempo beträgt 1 m/s. 5 s liegen außerhalb des Modells.
 
-Die [gemeinsame Lernkarte](axes_st.actual.json) führt im Gesamtkurs in 7/8 vom Überblick über Funktionen zum Einsetzen. In der reinen Sek I genügt die Vorbereitung vor der Anwendung. Die Diagrammprüfung belegt das Einsetzen nicht. Eine menschliche Erprobung steht aus.
+Auf der [gemeinsamen Lernkarte](axes_st.actual.json) üben Lernende die Flächen von Rechtecken und Dreiecken in 5/6 und das Einsetzen in Terme in 7/8. In der Physik nutzen sie zunächst die Flächen im Geschwindigkeitsdiagramm. Für die Vorhersage mit einem Bewegungsgesetz setzen sie eine Zeit in den Term ein. Das gelingt auch ohne den vollständigen Mathematikabschnitt zu Funktionen. Die Diagrammprüfung belegt das Einsetzen nicht. Eine menschliche Erprobung steht aus.

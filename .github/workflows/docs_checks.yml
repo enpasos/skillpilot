@@ -135,7 +135,8 @@ jobs:
 
   docs-build:
     name: MkDocs Build
-    runs-on: ubuntu-latest
+    # Match the Ubuntu release used by the other PDF jobs. Keep the same TeX packages and checks.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v6

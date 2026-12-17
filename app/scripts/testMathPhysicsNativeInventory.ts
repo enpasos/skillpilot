@@ -118,9 +118,9 @@ for (const deck of inventory.decks) for (const reference of deck.references) {
 }
 assert.equal(inventory.decks.length, inventory.summary.memoryGoals)
 assert.equal(deckReferences, inventory.summary.deckReferences)
-// MV entanglement and two independent motion extensions add three bilingual decks.
-assert.equal(inventory.summary.memoryGoals, 14)
-assert.equal(inventory.summary.deckReferences, 24)
+// One further bilingual deck accompanies the first regular use of mean acceleration.
+assert.equal(inventory.summary.memoryGoals, 15)
+assert.equal(inventory.summary.deckReferences, 26)
 const mv = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === '39eb74b9-41fa-5980-87d9-aaf819d9fc8b')
 assert.equal(mv.length, 1)
 assert.deepEqual(mv[0].references.map((r: { field: string; deckId: string; reference: string }) =>
@@ -129,6 +129,8 @@ assert.deepEqual(mv[0].references.map((r: { field: string; deckId: string; refer
   ['vocabularySourceEn', 'de_gymnasium_physics_mv_q4', '/data/de_gymnasium_physics_flashcards_entanglement_mv.en.json'],
 ])
 const motionExtensions = [
+  { name: 'mean_acceleration', cardId: 'physics_motion_mean_acceleration_sign', deckGoal: '327d1635-b6fe-546d-a779-3c82b57b6f62',
+    origin: '19872eeb-cfb0-5251-9a54-faaccb780fe1', lands: ['DE-BY', 'DE'] },
   { name: 'prediction', cardId: 'physics_motion_prediction_check', deckGoal: 'c1812ded-4ed2-50af-80ae-7f3e52af9b1a',
     origin: 'ec183d9d-9d14-534c-a106-b788f3c8844a', lands: ['DE-HB', 'DE-NI', 'DE-NW'] },
   { name: 'limits', cardId: 'physics_motion_limits_fit_all', deckGoal: '3bf7cf08-daa9-556b-9f02-7c83914be8f6',
@@ -165,6 +167,28 @@ for (const row of courseRows) {
   assert.equal(seeds.has(instant), ownExam, row.key)
   assert.equal(seeds.has(speedExam), ownExam, row.key)
   assert.equal(targets.has(speedExam), ownExam, row.key)
+  // Probe the backend after course filtering and prerequisite closure. A practised
+  // computation may be required long before the experiment or an independent exam.
+  const region = row.scope.jurisdiction ?? 'DE'
+  const full = row.scope.stage === 'CrossStage'
+  const lab = (full || !upper) && ['DE', 'DE-BY'].includes(region)
+  const modelRequired = full || (upper ? !['DE-BW', 'DE-BY'].includes(region)
+    : ['DE-BW', 'DE-BY', 'DE-SN', 'DE-ST'].includes(region))
+  const modelUsed = upper || modelRequired || region === 'DE-RP'
+  const mean = '19872eeb-cfb0-5251-9a54-faaccb780fe1'
+  const laws = '262f807a-30d0-503e-986f-856cbd048e8e'
+  const handover = '627f0953-1c61-5215-922e-158b39b78428'
+  const practical = '7c2a3450-9b82-54e6-b302-358a964b34ec'
+  assert.equal(targets.has(mean), modelUsed || lab, row.key)
+  assert.equal(seeds.has(mean), lab, row.key)
+  assert.equal(targets.has(laws), modelUsed, row.key)
+  assert.equal(seeds.has(laws), modelRequired, row.key)
+  const support = new Set(decodeGoalSetBits(pool, group.prerequisiteOnlyBits))
+  for (const [task, expected] of [[handover, modelRequired], [practical, lab]] as const) {
+    assert.equal(targets.has(task), expected, row.key)
+    assert.equal(seeds.has(task), expected, row.key)
+    assert(!support.has(task), row.key)
+  }
   if (targets.has(measurement)) {
     const ids = row.mergedFromViewIds.length ? row.mergedFromViewIds : [row.viewId]
     assert.equal(byOffer.get(row.key), ids.join('+'), row.key)
@@ -191,7 +215,8 @@ for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
     assert.deepEqual(JSON.parse(readFileSync(resolve(root, 'app/public' + path), 'utf8')), file)
   }
 
-  // The extensions follow the first upper-stage cart even when lower years are selected too.
+  // The first experiment is a regular target in the lower and combined courses only.
+  const early = name === 'mean_acceleration'
   const offered: string[] = []
   for (const row of rows) {
     const { jurisdiction, stage, courseProfile } = row.scope
@@ -199,15 +224,24 @@ for (const { name, cardId, deckGoal, origin, lands } of motionExtensions) {
     const group = classes[row.membershipClass]
     const targets = decodeGoalSetBits(pool, group.targetBits)
     const direct = decodeGoalSetBits(pool, group.seedTargetBits)
-    const expected = stage !== 'SekI' && lands.includes(jurisdiction ?? 'DE')
+    const expected = stage !== (early ? 'SekII' : 'SekI') && lands.includes(jurisdiction ?? 'DE')
+    if (early) {
+      const film = '3c5bfda6-7bce-5857-ba47-51e2f367a034'
+      assert.equal(direct.includes('677a192d-8bbe-57fc-bb7a-1c1ed5fba32b'), expected, row.key)
+      assert.equal(direct.includes(film), expected, row.key)
+      assert.equal(targets.includes(film), expected, row.key)
+      assert(!decodeGoalSetBits(pool, group.prerequisiteOnlyBits).includes(film), row.key)
+    }
     assert.equal(direct.includes(origin), expected, row.key)
     assert.equal(direct.includes(deckGoal), expected, row.key)
     assert.equal(targets.includes(deckGoal), expected, row.key)
     assert(!decodeGoalSetBits(pool, group.prerequisiteOnlyBits).includes(deckGoal), row.key)
-    if (expected) offered.push(stage + '/' + jurisdiction + '/' + courseProfile)
+    if (expected) offered.push(stage + '/' + (jurisdiction ?? 'DE') + '/' + (courseProfile ?? '-'))
   }
-  assert.deepEqual(offered.sort(), ['SekII', 'CrossStage'].flatMap(stage => lands.flatMap(land =>
-    ['GK', 'LK', 'GK+LK'].map(course => stage + '/' + land + '/' + course))).sort())
+  const expectedOffers = (early ? ['SekI', 'CrossStage'] : ['SekII', 'CrossStage']).flatMap(stage =>
+    lands.flatMap(land => (stage === 'SekI' ? ['-'] : ['GK', 'LK', 'GK+LK'])
+      .map(course => stage + '/' + land + '/' + course)))
+  assert.deepEqual(offered.sort(), expectedOffers.sort())
 }
 console.log(`Native inventory integrity passed: ${rows.length} configurations, ${Object.keys(classes).length} membership classes, `
   + `${checkedMembers} classified members, ${deckReferences} exact deck references.`)

@@ -14,6 +14,8 @@ import hashlib
 import json
 from pathlib import Path
 
+# The earlier C2/C14 catalogs did not yet teach mean acceleration.
+MEAN_ACCELERATION = "19872eeb-cfb0-5251-9a54-faaccb780fe1"
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = json.loads(
     (ROOT / "scripts/generate_laender_physics_stage_views.sources.json").read_text()
@@ -151,7 +153,16 @@ def apply_force_places(view, goals):
                     )
                 )
         nodes = result["rootNodes"]
-        for identifier in row["place"]:
+        place = row["place"]
+        if MEAN_ACCELERATION in goals and result["viewId"] == "de-st-gym-physics-lk" and row["goal"] == "G":
+            # ST Physik (2022), pp. 45–46 and 79–80. The LK applies a grade 9
+            # construction again. Give the whole course its first learning place,
+            # leaving the upper-only source assignment and both IDs intact.
+            lower, = (p for p in BY_VIEW["de-st-gym-seki-physics"]["placements"] if p["goal"] == "G")
+            if any(row[k] != lower[k] for k in ("goalId", "assessmentGoalId", "projectionRole", "assessmentOffered")):
+                raise ValueError("Check the two uses of the inclined plane in Saxony-Anhalt")
+            place = lower["place"]
+        for identifier in place:
             matched = [
                 n
                 for n in nodes
@@ -629,6 +640,27 @@ def complete_force_authoring(view, goals):
                         basis="new G/KG beside the actual selected weight prerequisite; avoids a grouping cycle through existing friction modelling",
                     )
                 )
+
+    # The derivation on a circle uses two velocity arrows before the later
+    # force balance. Keep the existing support role, in the same school year.
+    # In Hamburg a similar first use is weight in the terminal-speed model.
+    if MEAN_ACCELERATION in goals and result["scope"]["stage"] == "SekII":
+        land = result["scope"].get("jurisdiction", "DE")
+        new_use = None
+        if land in {"DE", "DE-NW", "DE-RP", "DE-SN", "DE-ST"}:
+            new_use = ("b77a7e93-22f9-5722-a4cc-f18a149ab030", "e918b31f-6f39-5dee-ade6-3617080fb24f")
+        if land == "DE-HH":
+            new_use = ("9c328f68-41ed-55dd-9e02-34414a6246f2", "12260012-cf04-5409-b57d-f5b3a46d9126")
+        if new_use:
+            preparation, user = new_use
+            if preparation not in goals[user]["requires"]:
+                raise ValueError("Check the first use of " + preparation)
+            current = list(references(result["rootNodes"]))
+            source, = [(s, n) for s, n, _ in current if n.get("goalId") == preparation and n.get("acquisitionPlacement")]
+            destination, = [(s, n) for s, n, _ in current if n.get("goalId") == user
+                            and n.get("projectionRole") != "prerequisiteOnly"]
+            source[0].remove(source[1])
+            destination[0].insert(destination[0].index(destination[1]), source[1])
 
     # Complete sibling reachability with real direct atomic edges and retain
     # explicit old calendar/order constraints; transitive reduction is exact.

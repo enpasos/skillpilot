@@ -462,6 +462,112 @@ def first_measurement_checks(read, document, routes):
     yield "2.1", "first_measurement", "Von der ersten Messung bis zum Tacho im selben Konto", courses
 
 
+ACCELERATION = f"{UNITS}/math-physics-learning-flow-20261216-acceleration-v1/assessment"
+ACCELERATION_CASES = (
+    ("motion_change", "Film", "3c5bfda6-7bce-5857-ba47-51e2f367a034",
+     "Wann kehrt der Wagen um?", "8 Angebote mit Film und eigenem Versuch · 107 zur Vorbereitung · 12 ohne diesen Schritt", "Bayern"),
+    ("motion_handover", "Handover", "627f0953-1c61-5215-922e-158b39b78428",
+     "Ort und Geschwindigkeit bei der Übergabe", "107 Angebote mit Übergabe · 7 zur Vorbereitung · 13 ohne diesen Schritt",
+     "Grundkurs in Hessen und ohne Landeswahl"),
+)
+NATIVE_CHECK = "app/scripts/testMathPhysicsNativeInventory.ts"
+MOTION_CHAT = "backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/ClaudeV1"
+
+
+def acceleration_receipts(read, document):
+    """Fingerprint the reviewed cases. Test execution is a separate CI result, never an M8 or human award."""
+    def checksum(path):
+        data = read(path)
+        return hashlib.sha256(data).hexdigest() if data else None
+
+    def files(paths):
+        return {path: checksum(path) for path in paths}
+
+    # The 90 authored views feed 127 selectable offerings. Use the same input set as
+    # the placement regression, including both unchanged Hessian lower-stage views.
+    earlier = document(f"{UNITS}/math-physics-learning-flow-20261216-motion-v1/k4-current-offer.successor.actual.json")
+    delta = "scripts/test_generate_laender_physics_stage_views.acceleration.json"
+    changes = document(delta)
+    views = {row["path"]: changes.get(row["path"].split("/")[-1], {}).get("currentSha256", row["sha256"])
+             for row in earlier.get("viewBindings", [])}
+    checks = files((delta, "scripts/test_generate_laender_physics_stage_views.py", NATIVE_CHECK,
+                    "app/scripts/reportMathPhysicsNativeInventory.ts", "app/src/generated/gymnasiumDurationOfferings.ts",
+                    CATALOG + "OVERVIEW.de.json"))
+    result = {}
+    if (len(views) == 90 and all(checks.values()) and all(
+            path.startswith(f"{GYM}/composition-views/physik/") and path.isprintable() and ".." not in path
+            and expected and checksum(path) == expected for path, expected in views.items())):
+        result["motion_places"] = review_digest("motion_places", views, checks)
+
+    receipt = document(ACCELERATION + "/graded-additions.actual.json")
+    if receipt.get("reviewAuthority") != "independent-ai-review":
+        return result
+    registered = document("curricula/unit-learning-materials.json").get("goalExercises", [])
+    goals = {g["id"]: g for name in ("PHYSIK", "MATHEMATIK")
+             for g in document(CATALOG + name + ".de.json").get("goals", [])}
+    service = "backend/src/main/java/com/skillpilot/backend/service/"
+    for key, name, task, *_ in ACCELERATION_CASES:
+        rows = [r for r in receipt.get("additions", []) if r["goalId"] == task]
+        if len(rows) != 1 or task not in goals:
+            continue
+        row, goal = rows[0], goals[task]
+        exam = goal.get("examData", {})
+        if not {"exercise", "skillGoalId", "sourceArtifact", "independentReview", "releasedGoalSha256"} <= row.keys():
+            continue
+        practice = [row["exercise"]]
+        pending = [task]
+        if name == "Film":
+            # The physical experiment and its own assessment remain distinct from interpreting the film.
+            pending.extend(["327d1635-b6fe-546d-a779-3c82b57b6f62", "7c2a3450-9b82-54e6-b302-358a964b34ec"])
+            practice.extend(r for r in receipt.get("goalExercises", [])
+                            if r.get("path", "").endswith("/motion-windows.json"))
+            if len(practice) != 2:
+                continue
+        bindings = {}
+        while pending:
+            identifier = pending.pop()
+            if identifier not in bindings and identifier in goals:
+                bindings[identifier] = exam_digest(goals[identifier])
+                pending.extend(goals[identifier].get("requires", []))
+        sources = [*practice, row["sourceArtifact"], row["independentReview"], *row.get("decks", [])]
+        if (row["releasedGoalSha256"] == exam_digest(goal) and exam.get("reviewStatus") == "released"
+                and goal.get("requires") == exam.get("coveredGoalIds") == [row["skillGoalId"]]
+                and all(registered.count(r.get("path", "").removeprefix("curricula/")) == 1 for r in practice)
+                and all(r.get("path", "").startswith(GYM + "/") and r["path"].isprintable()
+                        and ".." not in r["path"]
+                        and r.get("sha256") and checksum(r["path"]) == r["sha256"] for r in sources)):
+            result[key] = review_digest(task, bindings, [row, practice])
+        chat = files((MOTION_CHAT + "Motion" + name + "IntegrationTest.java", MOTION_CHAT + "SectionWalkSupport.java",
+                      service + "LearnerService.java", service + "srs/SrsCardScope.java"))
+        deck = "motion_mean_acceleration" if name == "Film" else "mechanics_ephase"
+        for lang in ("de", "en"):
+            file = f"de_gymnasium_physics_flashcards_{deck}.{lang}.json"
+            source = f"{GYM}/memory-decks/{file}"
+            chat[source] = checksum(source)
+            if checksum("app/public/data/" + file) != chat[source]:
+                chat[source] = None
+        if all(chat.values()):
+            result[key + "_chat"] = review_digest(task, name, chat)
+    return result
+
+
+def acceleration_checks(read, document):
+    pins = reviewed_applications(read)
+    actual = acceleration_receipts(read, document) if any(k in pins for k, *_ in ACCELERATION_CASES) else {}
+
+    def valid(key):
+        return bool(actual.get(key) and actual[key] == pins.get(key))
+
+    for key, name, _, title, roles, course in ACCELERATION_CASES:
+        verified = valid(key)
+        yield "2.1", key, title, [
+            ("Übung und unabhängige KI-Prüfung der Aufgabe", verified, f"{ACCELERATION}/{name.lower()}-review.md"),
+            (roles, verified and valid("motion_places"), NATIVE_CHECK),
+            (f"Coach-Prüffall hinterlegt · {course} · mit und ohne AutoPilot", verified and valid("motion_places") and valid(key + "_chat"),
+             MOTION_CHAT + "Motion" + name + "IntegrationTest.java"),
+        ]
+
+
 def evidence(read):
     def document(path):
         return json.loads(read(path) or b"{}")
@@ -502,7 +608,7 @@ def evidence(read):
             *((node, kind, "Länder mit geprüftem Lernweg und Bewertung", list(application_cases(read, subject, task)))
               for node, kind, subject, task in APPLICATIONS),
             *routes, *first_measurement_checks(read, document, routes),
-            *shared_motion_checks(read, document)]
+            *shared_motion_checks(read, document), *acceleration_checks(read, document)]
 
 
 def attach_checks(history, objects):

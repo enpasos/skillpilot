@@ -55,6 +55,7 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
     // The openings of E.2 and of its child "several forces", where road traffic stands since the E.2 cut.
     private static final List<String> TRAFFIC_UNIT_OPENINGS = List.of(
             "4efac441-84c2-5f00-8662-b60e187782c1", "1e8447ae-a678-5333-8a3f-461111bd2dba");
+    private static final String LOWER_MATH_OPENING = "65365dce-f33f-49d8-9516-42f75883aa86";
     private static final String UNIFORM_MOTION_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
     private static final java.util.Set<String> CHILD_OPENINGS = java.util.Set.of(FALL_OPENING,
             UNIFORM_MOTION_OPENING, "a8ed16f6-c907-590d-8dc4-0ee08c7b949d", "2f16e818-e631-54a8-8da4-c63aa7507550");
@@ -1140,14 +1141,15 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         if (strict) {
             var preparationFocus = new java.util.ArrayList<>(expected);
             preparationFocus.add(acceleration);
-            String closest = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
-            // Since the pilot integration of 1 Dec 2026 the uniform-motion child opens with its own opening,
-            // which the guided entry offers before that child's goals among the prerequisites.
+            // The acceleration model uses areas and substitution. No upper-stage
+            // Mathematics opening is required before this first application.
+            assertThat(expected).contains(LOWER_MATH_OPENING)
+                    .doesNotContain("71cec9fb-3751-4d61-8b34-c5adbbf6e5f2");
             assertThat(learners.getUncompactedRichFrontierForFocus(learnerId, preparationFocus))
-                    .extracting(com.skillpilot.backend.api.FrontierGoal::id).containsExactlyInAnyOrder(closest,
-                            "65365dce-f33f-49d8-9516-42f75883aa86", UNIFORM_MOTION_OPENING);
-            // The opening of a prerequisite's child (here uniform motion) is no start of the goal's own entry.
-            assertThat(action.practice().startGoalId()).as("Shortest eligible prerequisite path (3 instead of 5)").isEqualTo(closest);
+                    .extracting(com.skillpilot.backend.api.FrontierGoal::id)
+                    .containsExactlyInAnyOrder(LOWER_MATH_OPENING, UNIFORM_MOTION_OPENING);
+            // The opening of a prerequisite's own unit is not a start of this goal.
+            assertThat(action.practice().startGoalId()).isEqualTo(LOWER_MATH_OPENING);
             assertThat(action.practice().orientationGoalId()).isNull();
             assertThatThrownBy(() -> learners.setActiveGoal(learnerId, acceleration))
                     .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
@@ -2173,9 +2175,9 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         String active = learners.getLearner(learnerId).getActiveGoalId();
         assertThat(active).isNotNull().isEqualTo(((Map<?, ?>) choices.getFirst()).get("id"));
         assertThat(map(map(resumed, "context"), "activeGoal")).containsEntry("id", active);
-        // The first step in this open Sek II offer is the Mathematics preparation before E.1.
+        // The first step before E.1 is the lower-stage Mathematics preparation.
         assertThat(offered).contains(active);
-        assertThat(active).isEqualTo("71cec9fb-3751-4d61-8b34-c5adbbf6e5f2");
+        assertThat(active).isEqualTo(LOWER_MATH_OPENING);
         assertThat(learners.getPlanningScope(learnerId, physics).scopeAtomicGoalIds()).doesNotContain(active);
         assertThat(learningPlans.getPlan(learnerId, physics, today).stale()).isTrue();
     }
@@ -3014,17 +3016,18 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
         var monday = today.with(java.time.DayOfWeek.MONDAY);
         var currentSection = learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(forces));
-        // What left the section selection of the Sek II view with the cut: the three gravitation
-        // goals and "Masse und Gewichtskraft unterscheiden", whose explicit learning place followed
-        // them to E.5. The Leistungskurs deepening of energy conservation needs the potential and
-        // moved too. Before the cut the section held 32 goals in both courses.
+        // The three gravitation goals and the LK deepening remain in E.5.
+        // Mass and weight moved with them in November but are taught back in
+        // E.2 before the choice of E.4 or E.5. Replay all originally moved IDs.
+        String weight = "9c328f68-41ed-55dd-9e02-34414a6246f2";
         var moved = new java.util.ArrayList<>(List.of("eb0ffdea-c12d-56df-b7e8-c0297d2f8aff",
-                "a42f91a4-0d21-5aa9-ae11-f48be6f2e431", "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
-                "9c328f68-41ed-55dd-9e02-34414a6246f2"));
+                "a42f91a4-0d21-5aa9-ae11-f48be6f2e431", "594f7f21-6b8a-531c-8424-5f1dcbaf0f23"));
         if (course.equals("LK")) moved.add("e359f8bb-6106-44aa-9edf-694528d2d2a9");
-        assertThat(currentSection).isNotEmpty().doesNotContainAnyElementsOf(moved);
+        assertThat(currentSection).containsOnlyOnce(weight).doesNotContainAnyElementsOf(moved);
+        var replay = new java.util.ArrayList<>(moved);
+        replay.add(weight);
         // This is the actual dated native capture from before the cut, not today's section
-        // with moved goals added. Later curricular additions never enter the old learner's plan.
+        // with replay goals added. Later curricular additions never enter the old learner's plan.
         byte[] captureBytes;
         try (var input = getClass().getResourceAsStream("/fixtures/e2-forces-before-cut-20261125.json")) {
             assertThat(input).isNotNull();
@@ -3042,13 +3045,13 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         assertThat(stored).hasSize(1);
         var captured = stored.getFirst().atomicGoalIds();
         assertThat(capture.path("staleAtCapture").asBoolean()).isFalse();
-        assertThat(captured).hasSize(32).doesNotHaveDuplicates().containsAll(moved);
+        assertThat(captured).hasSize(32).doesNotHaveDuplicates().containsAll(replay);
         assertThat(stored).singleElement().satisfies(block -> {
             assertThat(block.focusGoalIds()).containsExactly(forces);
             assertThat(block.startDate()).isEqualTo(java.time.LocalDate.parse("2026-11-23"));
             assertThat(block.endDate()).isEqualTo(java.time.LocalDate.parse("2026-11-23"));
         });
-        assertThat(learners.getPlanningScope(learnerId, physics).scopeAtomicGoalIds()).containsAll(moved);
+        assertThat(learners.getPlanningScope(learnerId, physics).scopeAtomicGoalIds()).containsAll(replay);
         learningPlans.upsert(learnerId, physics, new LearnerLearningPlanApi.UpsertRequest(0L, "E.2", List.of(
                 new LearnerLearningPlanApi.Block("section", "learning", forces, "E.2", monday, monday,
                         null, currentSection, List.of(forces), true))), today);
@@ -3068,24 +3071,31 @@ class ClaudeV1CompletionRouteIntegrationTest extends ClaudeV1CompletionRouteTest
         assertThat(restored.stale()).isFalse();
         assertThat(restored.blocks()).isEqualTo(stored);
 
-        // Every other goal of the captured section and each current prerequisite of the moved goals is done.
+        // Every other goal of the captured section and each current prerequisite of the original goals is done.
         var learner = learnerRepository.findById(learnerId).orElseThrow();
         var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(
                 learners.getLearningPlanCompletionContext(learnerId).canonicalGoals());
+        // Like the E.2 traffic replay, enter both levels before isolating the
+        // old obligations. Neither guided opening may enter the dated plan.
+        var openings = List.of(TRAFFIC_UNIT_OPENINGS.getFirst(), "7d956a48-cc3f-5edb-80ad-f717d4fdb961");
+        assertThat(currentSection).containsAll(openings);
+        assertThat(captured).doesNotContainAnyElementsOf(openings);
         var finished = new java.util.LinkedHashSet<String>(captured);
-        for (String goal : moved) finished.addAll(prerequisites.transitivePrerequisites(goal));
-        finished.removeAll(moved);
+        finished.addAll(openings);
+        for (String goal : replay) finished.addAll(prerequisites.transitivePrerequisites(goal));
+        finished.removeAll(replay);
         masteryRepository.saveAllAndFlush(finished.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
-        // The plan offers every one of the moved goals in turn, and nothing else of the subject.
+        // The plan offers every one of the original goals in turn, and nothing else of the subject.
         var offered = new java.util.LinkedHashSet<String>();
-        for (int step = 0; step < moved.size(); step++) {
+        for (int step = 0; step < replay.size(); step++) {
             var next = learningPlans.getPlan(learnerId, physics, today).nextEligibleGoal();
             assertThat(next).isNotNull();
-            assertThat(moved).contains(next.goalId());
+            assertThat(replay).contains(next.goalId());
             assertThat(offered.add(next.goalId())).isTrue();
             masteryRepository.saveAndFlush(new Mastery(learner, next.goalId(), 1.0));
         }
-        assertThat(offered).containsExactlyInAnyOrderElementsOf(moved);
+        assertThat(offered).containsExactlyInAnyOrderElementsOf(replay);
+        assertThat(learningPlans.getPlan(learnerId, physics, today).blocks()).isEqualTo(stored);
     }
 
     // A kept goal must stay reachable as planned work, not only counted: the plan names it as the

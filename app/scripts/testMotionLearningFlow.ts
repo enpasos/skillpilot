@@ -13,7 +13,7 @@ import { deriveLearnerUnitMapPreview } from '../src/utils/learnerNavigation/lear
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 import { buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
   placeUnitLearningResources, unitResourcePlacements } from '../src/components/learningUnitMap/unitLearningMaterialActions'
-import { convertLearningGoal } from '../src/goalTypes'
+import { convertLearningGoal, type UiGoal } from '../src/goalTypes'
 import { findUnitPracticeExercise, isUnitMaterialSource } from '../src/utils/unitLearningMaterial'
 import { selectPracticeCards } from '../src/utils/flashcardPractice'
 import { getSrsFilterTagsForGoal } from '../src/utils/srsTags'
@@ -316,6 +316,171 @@ function earlyMap(catalog: SkillLandscape[], graph: UnitGraph, selected: Composi
   return { map, regular, trail, seeds, visibleGoalIds, navigationGoals }
 }
 
+/** Check the quantities in the actual DE/EN exercises selected by the learner map. */
+function checkAccelerationPractice(find: (prefix: string) => LearningGoal, goal: (g: LearningGoal) => UiGoal,
+  practice: ReturnType<typeof readGoalExercises>, localMaterials: ReturnType<typeof repositoryUnitMaterials>) {
+  const [mean, acceleration, laws, experiment, stopping] =
+    ['19872eeb', 'e4b38061', '262f807a', '677a192d', '4a2bf015'].map(find)
+  const fallUnit = localMaterials.find(m => m.unit.compositionNodeId === 'physics-e1-accelerated-and-free-fall')!
+  const local = fallUnit.exercises.filter(e => e.goalId === acceleration.id)
+  assert.equal(local.length, 1)
+  assert(!local[0].requiredForRegularLearning)
+  assert.deepEqual(experiment.requires, [find('13b338eb').id])
+  const exams = [[find('3c5bfda6'), mean], [find('627f0953'), laws], [find('7c2a3450'), experiment],
+    [find('f13ca187'), acceleration]]
+  for (const [test, skill] of exams) {
+    assert.deepEqual(test.examData?.coveredGoalIds, [skill.id])
+    assert(!practice.some(ex => ex.goalId === test.id))
+  }
+  for (const lang of ['de', 'en'] as const) {
+    const shared = (g: LearningGoal) => {
+      const matches = practice.filter(ex => ex.goalId === g.id)
+      assert.equal(matches.length, 1, g.id)
+      const exercise = findUnitPracticeExercise(goal(g), [], () => undefined, lang, practice)
+      assert(exercise)
+      assert.deepEqual(exercise, matches[0][lang])
+      return exercise
+    }
+    const [lift, ramp, video, windows, stop] = [mean, acceleration, laws, experiment, stopping].map(shared)
+    const pass = shared(find('fbecbd60'))
+    const inUnit = (g: LearningGoal) => findUnitPracticeExercise(goal(g),
+      [fallUnit.unit.compositionNodeId], () => fallUnit, lang, practice)
+    const fall = inUnit(acceleration)
+    assert(fall)
+    assert.deepEqual(fall, local[0][lang])
+    assert.notEqual(fall.prompt, ramp.prompt)
+    assert.deepEqual(inUnit(laws), video)
+    for (const [test] of exams) assert.equal(inUnit(test), undefined)
+    for (const exercise of [lift, ramp, video, windows, stop, fall, pass]) {
+      assert(exercise.title.trim() && exercise.prompt.trim() && exercise.hint.trim() && exercise.solution.trim())
+      assert((exercise.evidenceCriteria?.length ?? 0) >= 3, exercise.title)
+    }
+
+    // Keep signed values and units together. A velocity must never pass as a position or acceleration.
+    const values = (text: string, unit: string) =>
+      [...text.replaceAll('{,}', ',').replaceAll('\\,\\mathrm{m}', ' m')
+        .matchAll(/([+−-]?\d+(?:[.,]\d+)?) (m\/s²|m\/s|cm|ms|m|s)(?![\p{L}²/])/gu)]
+        .filter(m => m[2] === unit).map(m => {
+          assert(!m[1].includes(lang === 'de' ? '.' : ','), m[0])
+          return Number(m[1].replace('−', '-').replace(',', '.'))
+        })
+    const shows = (exercise: typeof lift, unit: string, ...expected: number[]) => {
+      const actual = values(exercise.solution, unit)
+      for (const n of expected) assert(actual.includes(Number(n.toFixed(2))), exercise.title + ' / ' + n + ' ' + unit)
+    }
+
+    // The highest point is only halfway to the catch at the release height.
+    // The second pass is higher but lands closer, even at the same launch speed.
+    const [sketch, ...extension] = pass.evidenceCriteria!
+    assert(sketch.includes(lang === 'de' ? 'genügt die begründete Skizze' : 'is sufficient for this learning goal'))
+    assert(extension.every(part => part.startsWith(lang === 'de'
+      ? 'Angeleitete Weiterarbeit zur Flugweite' : 'Guided practice on range')))
+    const [gravity] = values(pass.prompt, 'm/s²')
+    const [, , horizontal, vertical] = values(pass.prompt, 'm/s')
+    assert.deepEqual([gravity, horizontal, vertical], [10, 8, 6])
+    const flight = 2 * vertical / gravity
+    const launchSpeed = Math.hypot(horizontal, vertical)
+    const secondRange = launchSpeed * 0.5 * (2 * launchSpeed * 0.866 / gravity)
+    assert(secondRange < horizontal * flight)
+    shows(pass, 's', flight / 2, flight)
+    shows(pass, 'm', horizontal * flight, secondRange, horizontal * flight - secondRange)
+
+    // A positive mean acceleration can go with a decrease in speed.
+    const [start, end, between, later] = values(lift.prompt, 's')
+    const [initial, final, secondFinal] = values(lift.prompt, 'm/s')
+    const [secondMean] = values(lift.prompt, 'm/s²')
+    const rate = (final - initial) / (end - start)
+    assert(initial < final && final < 0 && rate > 0 && secondMean < 0)
+    shows(lift, 'm/s²', rate)
+    shows(lift, 's', start - initial / rate)
+    shows(lift, 'm/s', initial + rate * (between - start), initial + rate * (later - start),
+      secondFinal - secondMean * (end - start))
+
+    // On the ramp the two triangles have opposite signs for displacement.
+    const [up, down, speed] = values(ramp.prompt, 'm/s')
+    const [from, to] = values(ramp.prompt, 's')
+    assert.match(ramp.prompt, lang === 'de' ? /vier Sekunden/ : /four seconds/)
+    const slope = (down - up) / 4
+    const turn = -up / slope
+    assert.equal(up + slope * to, -speed)
+    const outward = up * turn / 2, back = speed * (to - turn) / 2
+    shows(ramp, 'm/s²', slope)
+    shows(ramp, 's', turn)
+    shows(ramp, 'm', outward - back, outward + back)
+    shows(ramp, 'm/s', -speed, (outward - back) / to, slope * (to - from))
+
+    // Hessian unit practice uses the same skill with downwards positive.
+    const times = values(fall.prompt, 'ms')
+    const drops = values(fall.prompt, 'cm')
+    assert.equal(drops.length, 2)
+    shows(fall, 'm/s', ...drops.map((cm, i) => cm * 10 / times[i]))
+    const [before, after] = values(fall.prompt, 'm/s')
+    const [duration] = values(fall.prompt, 's')
+    assert(before < 0 && before === -after)
+    shows(fall, 'm/s²', (after - before) / duration)
+    shows(fall, 's', duration / 2)
+    shows(fall, 'm', before * duration / 4, after * duration / 4, after * duration / 2)
+
+    // The video clock is already running when the stopwatch starts.
+    const [clock, first, last, frame] = values(video.prompt, 's')
+    const [v0, v1] = values(video.prompt, 'm/s')
+    const [x0] = values(video.prompt, 'm')
+    assert.equal(clock, first)
+    const dt = frame - clock, a = (v1 - v0) / (last - first)
+    const v = v0 + a * dt, dx = (v0 + v) * dt / 2
+    assert(v < 0 && dx > 0)
+    shows(video, 'm/s²', a)
+    shows(video, 'm/s', v, dx / dt)
+    shows(video, 'm', dx, x0 + dx, x0 + v * dt)
+
+    // Three positions yield two interval averages. Their time labels are
+    // the midpoints because the velocity graph is straight in this film.
+    const [left, middle, right] = values(video.prompt, 's').slice(-4)
+    assert.deepEqual([left, middle, right], [first, (first + last) / 2, last])
+    const position = (t: number) => x0 + v0 * (t - first) + a * (t - first) ** 2 / 2
+    const u1 = (position(middle) - position(left)) / (middle - left)
+    const u2 = (position(right) - position(middle)) / (right - middle)
+    const centre1 = (left + middle) / 2, centre2 = (middle + right) / 2
+    assert.equal((u2 - u1) / (centre2 - centre1), a)
+    const estimate = video.solution.split('\n\n').at(-1)!
+    assert.deepEqual(values(estimate, 'm').slice(0, 3), [left, middle, right].map(position))
+    assert.deepEqual(values(estimate, 'm/s').slice(0, 2), [u1, u2])
+    assert.deepEqual(values(estimate, 's'), [middle - left, centre1, centre2, centre2 - centre1, centre2 - centre1])
+    assert.deepEqual(values(estimate, 'm/s²'), [a])
+
+    // The surface changes only the braking distance.
+    const [reaction] = values(stop.prompt, 's')
+    const [slow, fast] = values(stop.prompt, 'm/s')
+    const [short, long, line, margin] = values(stop.prompt, 'm')
+    assert.match(stop.prompt, /25\s*%/)
+    assert.equal(long / short, (fast / slow) ** 2)
+    const braking = long * 1.25, total = fast * reaction + braking
+    assert(total > line && line > braking)
+    shows(stop, 'm', slow * reaction + short, fast * reaction + long, braking, total, total - line, total + margin)
+    shows(stop, 's', (line - braking) / fast)
+
+    // Window averages are separated by the time between centres, not the width of one window.
+    const readings = windows.prompt.split('\n').filter(line => line.startsWith('- ')).map(line =>
+      [...values(line, 's'), ...values(line, 'm')])
+    assert.deepEqual(readings.map(row => row.length), [3, 3, 3, 3])
+    const [[t0, a0, b0], [t1, a1, b1], [t2, a2, b2], [t3, a3, b3]] = readings
+    const width = t1 - t0, elapsed = (t2 + t3 - t0 - t1) / 2
+    assert(width > 0 && elapsed > width && Math.abs(t3 - t2 - width) < 1e-10)
+    const va = (a1 - a0) / width, vb = (b1 - b0) / width
+    const wa = (a3 - a2) / width, wb = (b3 - b2) / width
+    const estimateA = (wa - va) / elapsed, estimateB = (wb - vb) / elapsed
+    assert(estimateB > estimateA && estimateA > 0 && va < 0 && vb < 0)
+    const compatible = b2 + width * (vb + elapsed * estimateA)
+    assert(Math.abs(compatible - b3) <= 0.01 + 1e-10)
+    assert.equal(values(windows.prompt, 'm').at(-1), 0.01)
+    shows(windows, 'm/s', va, wa, vb, wb)
+    shows(windows, 'm/s²', estimateA, estimateB)
+    shows(windows, 'm', compatible)
+    shows(windows, 's', width, elapsed)
+    assert((windows.evidenceCriteria?.length ?? 0) >= 4)
+  }
+}
+
 function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGraph, physics: SkillLandscape,
   find: (prefix: string) => LearningGoal, write: boolean) {
   const math = catalog.find(c => c.subject === 'Mathematik')!
@@ -325,6 +490,14 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
   const areaExam = find('092df3f3')
   const axes = '80c232f1-8f72-5829-9dbe-5a610ccab3be'
   const functionValues = 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'
+  const figureArea = '87c55be5-06a9-41e2-a0d4-c60f7c8b8078'
+  const termValue = 'a6469c01-6ca3-5eb2-a82c-94f3d0560b32'
+  const [mean, laws, handover] = ['19872eeb', '262f807a', '627f0953'].map(find)
+  const requirements = (goal: LearningGoal) => graph.directAtomicRequires(graph.resolve(goal.id, physics.landscapeId))
+    .map(key => graph.goal(key).id)
+  assert.deepEqual(requirements(accel).sort(), [tangent.id, area.id, figureArea, mean.id].sort())
+  assert.deepEqual(requirements(laws).sort(), [accel.id, 'f08d06dc-139d-5fd2-892c-8cc919b1e4fc', termValue].sort())
+  assert.deepEqual(requirements(handover), [laws.id])
   const early = [opening.id, measure.id, task.id]
   assert.deepEqual(find('8343c3eb').contains, early)
   assert.deepEqual(concreteExamReadinessIssues(task), [])
@@ -389,7 +562,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       assert(intro.scene?.trim() && intro.question.trim() && intro.promise.trim() && intro.topics?.length)
       for (const id of required) {
         const ex = material.exercises.find(exercise => exercise.goalId === id)?.[lang]
-        assert(ex?.prompt.trim() && ex.solution.trim() && ex.hint.trim() && ex.evidenceCriteria?.length, viewId + ':' + id)
+        assert(ex && ex.prompt.trim() && ex.solution.trim() && ex.hint.trim() && ex.evidenceCriteria?.length, viewId + ':' + id)
         if (id === uniform.id) {
           assert(ex.prompt.includes('s(t) = s₀ + v · (t − t₀)') && ex.prompt.includes('−4 cm/s'), viewId + ':' + lang)
           assert(ex.solution.includes('30 cm − 12 cm = 18 cm'), viewId + ':' + lang)
@@ -424,6 +597,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     assert.equal(findUnitPracticeExercise({ ...goal(measure), landscapeId: math.landscapeId },
       [], () => undefined, lang, practice), undefined)
   }
+  checkAccelerationPractice(find, goal, practice, localMaterials)
   const exercises = practice.filter(ex => ex.goalId === tangent.id)
   assert.equal(exercises.length, 1)
   for (const lang of ['de', 'en'] as const) {
@@ -518,7 +692,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     if (later) checkResources(viewId, reading, cart.id, 'physics-motion-cart', [uniform.id, area.id])
 
     const positions = acquisitionPositions(view, graph, seeds)
-    const closure = new Set(later ? [task.id, uniformExam.id, areaExam.id, accel.id] : [task.id])
+    const closure = new Set(later ? [task.id, uniformExam.id, areaExam.id, accel.id, laws.id, handover.id] : [task.id])
     for (const id of closure) {
       assert(positions.has(id) && visibleGoalIds.has(id), viewId + ': missing ' + id)
       for (const key of graph.directAtomicRequires(graph.resolve(id, physics.landscapeId))) {
@@ -528,14 +702,14 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       }
     }
     if (later) {
-      if (st && stage === 'SekI') {
-        assert(!seeds.has(accel.id) && visibleGoalIds.has(accel.id), viewId)
-        const laws = find('262f807a')
-        regular(laws.id)
-        assert(positions.get(accel.id)! < positions.get(laws.id)!, viewId)
-      } else regular(accel.id)
+      // The mean is enough for the first experiment. The model comes before
+      // substituting values in the laws, including the regular ST grade 9 model.
+      for (const id of [accel.id, laws.id, handover.id]) regular(id)
+      for (const [from, to] of [[mean.id, accel.id], [figureArea, accel.id], [termValue, laws.id]]) {
+        assert(!seeds.has(from) && visibleGoalIds.has(from) && positions.get(from)! < positions.get(to)!, viewId)
+      }
+      assert(positions.get(accel.id)! < positions.get(laws.id)! && positions.get(laws.id)! < positions.get(handover.id)!, viewId)
       assert.equal(map.entries[areaExam.id].kind, 'assessment', viewId)
-      assert(!seeds.has(functionValues) && visibleGoalIds.has(functionValues) && positions.get(functionValues)! < positions.get(accel.id)!, viewId)
       assert(order.indexOf(uniform.id) < order.indexOf(tangent.id) && order.indexOf(tangent.id) < order.indexOf(accel.id), viewId)
       if (stage === 'SekI') assert(!seeds.has(tangent.id) && !seeds.has(tangentExam.id), viewId)
       else {
@@ -565,17 +739,24 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       const { id, edge, f } = match[0]
       assert(!f.inherited && !f.unresolved && !edge.backward, context)
       assert.equal(id, board, context)
-      assert(edge.source.endsWith(':' + source) && edge.target.endsWith(':' + target), context)
+      assert(source === need ? edge.source === need : edge.source.endsWith(':' + source), context)
+      assert(edge.target.endsWith(':' + target), context)
     }
     return { regular, check, seeds, trail }
   }
   const partners = single.filter(v => v.scope.jurisdiction === 'DE-SL' && v.scope.courseProfile)
   assert.equal(partners.length * paired.length, 4)
   for (const m of paired) for (const p of partners) {
-    const { regular, check } = bridges(m, p)
+    const { regular, check, trail } = bridges(m, p)
     regular(functionValues)
     regular(accel.id)
-    check(functionValues, accel.id, '__unit__:sek2', 'math-layout-sekii-e', 'physics-sl-unit-e')
+    regular(laws.id)
+    for (const [from, to, year] of [[figureArea, accel.id, 'j5-6'], [termValue, laws.id, 'j7']]) {
+      regular(from)
+      assert(trail.get(from)?.some(id => id.endsWith(':math-layout-seki-' + year)), m.viewId)
+      assert(trail.get(to)?.some(id => id.endsWith(':physics-sl-unit-e')), p.viewId)
+      check(from, to, '__learner_goal_map_root__', 'sek1', 'sek2')
+    }
   }
 
   // A move from year 5/6 to 7/8 is late even if both endpoints are on the Sek I board.
@@ -605,21 +786,18 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       for (const target of [diagram.id, find('13b338eb').id]) {
         check(axes, target, '__unit__:sek1', 'math-layout-seki-j5-6', 'physics-st-unit-j6')
       }
+      for (const id of [figureArea, termValue, accel.id, laws.id]) regular(id)
+      check(figureArea, accel.id, '__unit__:sek1', 'math-layout-seki-j5-6', 'physics-st-unit-j9')
+      check(termValue, laws.id, '__unit__:sek1', 'math-layout-seki-j7-8', 'physics-st-unit-j9')
       if (lower) {
-        assert(!seeds.has(functionValues) && !seeds.has(accel.id))
-        check('71cec9fb-3751-4d61-8b34-c5adbbf6e5f2', '09f47964-2cd0-410e-93ee-9632b582fc91',
-          '__unit__:sek1', 'math-layout-seki-j7-8', 'physics-st-unit-j9')
-        check(functionValues, accel.id, 'composition:' + p.viewId + ':structure:physics-st-unit-j9',
-          'physics-required-preparation-physics-st-unit-j9', 'physics-st-j9-topic-c3f9e8323c3a')
-      } else {
-        regular(functionValues)
-        regular(accel.id)
-        check(functionValues, accel.id, '__unit__:sek1', 'math-layout-seki-j7-8', 'physics-st-unit-j9')
-      }
+        assert(!seeds.has(functionValues) && !trail.has(functionValues))
+        check(mean.id, accel.id, 'composition:' + p.viewId + ':structure:physics-st-unit-j9',
+          mean.id, 'physics-st-j9-topic-c3f9e8323c3a')
+      } else regular(functionValues)
     }
   }
   checkReceipt(root, catalog, graph, math.landscapeId, evidence + '/applications/axes_st',
-    [axesExam.id, functionValues], axesFiles, mathOffers, write)
+    [axesExam.id, functionValues, figureArea, termValue], axesFiles, mathOffers, write)
 
   // The regular math goal takes precedence over physics preparation. A forward
   // cross-subject arrow can still start a year too late, so check both endpoints.
@@ -648,15 +826,18 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert(arrows[0].target.endsWith(':physics-' + land + '-unit-' + physicsYear), p.viewId)
         assert(!arrows[0].backward, p.viewId)
         if (land === 'sn' && level !== 'seki') {
-          const motion = find('e4b38061').id
           regular(functionValues)
-          regular(motion)
-          const substitution = getLearningScopeRelations(map, '__unit__:sek1').filter(e =>
-            e.provenance.some(r => r.requiredGoalId === functionValues && r.dependentGoalId === motion))
-          assert.equal(substitution.length, 1, p.viewId)
-          assert(substitution[0].source.endsWith(':math-layout-seki-j8'), m.viewId)
-          assert(substitution[0].target.endsWith(':physics-sn-unit-j9'), p.viewId)
-          assert(!substitution[0].backward, p.viewId)
+          assert(trail.get(functionValues)?.some(id => id.endsWith(':math-layout-seki-j8')), m.viewId)
+          for (const [from, to, year] of [[figureArea, accel.id, 'j5'], [termValue, laws.id, 'j7']]) {
+            regular(from)
+            regular(to)
+            const demand = getLearningScopeRelations(map, '__unit__:sek1').filter(e =>
+              e.provenance.some(r => r.requiredGoalId === from && r.dependentGoalId === to && !r.inherited && !r.unresolved))
+            assert.equal(demand.length, 1, p.viewId)
+            assert(demand[0].source.endsWith(':math-layout-seki-' + year), m.viewId)
+            assert(demand[0].target.endsWith(':physics-sn-unit-j9'), p.viewId)
+            assert(!demand[0].backward, p.viewId)
+          }
         }
       }
     }
@@ -740,7 +921,21 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert.deepEqual(part.preparationGoalIds, [], label)
         previous = ext.section
       }
-      assert.deepEqual(follow.after, [previous], label)
+      const split = land === 'by' || land === 'bw'
+      const bavaria = land === 'by'
+      const firstYear = bavaria ? 'physics-by-year-8' : 'physics-bw-unit-j7-8'
+      const secondYear = bavaria ? 'physics-by-year-10' : 'physics-bw-unit-j9-10'
+      const local = bavaria ? 'physics-motion-mean-acceleration' : 'physics-motion-stopping'
+      if (split) {
+        const part = projection.units.find(u => u.id === local)!
+        assert.deepEqual(part.ancestry, unit.ancestry, label)
+        assert.deepEqual(part.after, [previous], label)
+        const lesson = bavaria ? ['19872eeb', '327d1635', '3c5bfda6', '677a192d', '7c2a3450'] : ['4a2bf015']
+        assert.deepEqual(part.ownGoalIds.toSorted(), lesson.map(code => find(code).id).sort(), label)
+        assert.deepEqual(part.preparationGoalIds, [], label)
+        assert(unit.ancestry.includes(firstYear) && follow.ancestry.includes(secondYear), label)
+        assert.deepEqual(follow.after, [], label)
+      } else assert.deepEqual(follow.after, [previous], label)
       const nested = land === 'by' && lower
       if (nested) {
         const node = views[0].rootNodes
@@ -823,7 +1018,42 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
           assert(!reading.seeds.has(id) && !visibleGoalIds.has(id) && !trail.has(id) && !map.entries[id], label + ': ' + id)
         }
       }
-      if (!activeExtensions.length) arrow(uniform.id, tangent.id, home(uniform.id), home(tangent.id))
+      if (split) {
+        // The cart leads to an age-appropriate application. Check the actual board,
+        // including the single stopping goal that stands for its unit in BW.
+        const group = home(home(cart.id))
+        const next = bavaria ? home(mean.id) : find('4a2bf015').id
+        assert.deepEqual(getLearningScopeRelations(map, group).map(e => [e.source, e.target, e.unitOrder, !!e.backward]),
+          [[home(cart.id), next, 'declared', false]], label)
+        const section = (id: string, suffix: string) => trail.get(id)!.find(key => key.endsWith(':' + suffix))!
+        const earlyYear = section(cart.id, firstYear)
+        const laterYear = section(tangent.id, secondYear)
+        assert(earlyYear && laterYear && home(earlyYear) === home(laterYear), label)
+        const years = bavaria ? [earlyYear, earlyYear.replace(/-8$/u, '-9'), laterYear] : [earlyYear, laterYear]
+        const timeline = getLearningScopeRelations(map, home(earlyYear))
+        for (const [i, to] of years.slice(1).entries()) {
+          assert(timeline.some(edge => edge.source === years[i] && edge.target === to
+            && edge.unitOrder === 'declared' && !edge.backward), label)
+        }
+        assert.deepEqual(map.entries[tangent.id].requires, [uniform.id])
+        assert(map.entries[accel.id].requires.includes(mean.id), label)
+        assert(positions.get(mean.id)! < positions.get(accel.id)! && positions.get(accel.id)! < positions.get(laws.id)!, label)
+        if (bavaria) {
+          // The year 9 board reduces the two direct year 8 → year 10 arrows.
+          assert.deepEqual(links(uniform.id, tangent.id), [], label)
+          assert.deepEqual(links(mean.id, accel.id), [], label)
+          for (const id of [mean.id, find('3c5bfda6').id, find('677a192d').id]) {
+            regular(id)
+            assert(positions.get(areaExam.id)! < positions.get(id)! && positions.get(id)! < positions.get(tangent.id)!, label)
+          }
+          assert(section(cards.id, lower ? secondYear : 'physics-by-year-13'), label)
+        } else {
+          arrow(uniform.id, tangent.id, earlyYear, laterYear)
+          arrow(mean.id, accel.id, earlyYear, laterYear)
+          regular(next)
+          assert(positions.get(areaExam.id)! < positions.get(next)! && positions.get(next)! < positions.get(tangent.id)!, label)
+        }
+      } else if (!activeExtensions.length) arrow(uniform.id, tangent.id, home(uniform.id), home(tangent.id))
       else {
         const group = home(home(cart.id))
         const boards = [home(cart.id), ...activeExtensions.map(ext => home(ext.goal.id)), home(tangent.id)]
@@ -900,7 +1130,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
     for (const m of partners) for (const p of views) {
       const { regular, trail, map, seeds } = earlyMap(catalog, graph, [m, p], [...targets(m), ...targets(p)])
       const preparationOnly = lower ? (land === 'bw' ? [introduction, axes, functionValues] : [introduction]) : []
-      for (const id of [axes, introduction, concept, functionValues, measure.id, accel.id]) {
+      for (const id of [axes, introduction, concept, functionValues, measure.id, accel.id, laws.id]) {
         if (preparationOnly.includes(id)) assert(!seeds.has(id) && trail.has(id), m.viewId + ': ' + id)
         else regular(id)
       }
@@ -920,7 +1150,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert(!edge[0].backward && edge[0].source.endsWith('sek1') && edge[0].target === '__unit__:sek2', context)
       }
       for (const [from, to] of [[axes, diagram.id], [axes, find('13b338eb').id],
-        [mapping, concept], [introduction, concept], [concept, functionValues], [functionValues, accel.id]]) {
+        [mapping, concept], [introduction, concept], [concept, functionValues], [figureArea, accel.id], [termValue, laws.id]]) {
         const links = edges.filter(edge => edge.provenance.some(f => f.requiredGoalId === from
           && f.dependentGoalId === to && !f.inherited && !f.unresolved))
         if (!fullCourse && from === introduction && (land === 'ni' || land === 'nw')) {
@@ -937,6 +1167,26 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         }
         assert.equal(links.length, 1, context + ': ' + from + ' → ' + to)
         assert(!links[0].backward, context)
+        if (from === figureArea || from === termValue) {
+          const earlier = fullCourse || lower
+          const split = land === 'by' || land === 'bw'
+          const start = earlier ? 'math-layout-seki-' : 'math-acquisition-seki-'
+          if (land === 'de') {
+            const year = from === figureArea ? 'j6' : 'j7'
+            const place = fullCourse ? year : start + year
+            assert(trail.get(from)?.some(id => id.endsWith(':' + place)), context)
+          } else {
+            assert(trail.get(from)?.some(id => id.includes(':' + start)), context)
+          }
+          if (split) {
+            const year = from === figureArea ? (land === 'by' ? 'j5' : 'j5-6') : (land === 'by' ? 'j7' : 'j7-8')
+            const modelYear = land === 'by' ? 'physics-by-year-10' : 'physics-bw-unit-j9-10'
+            assert(links[0].source.endsWith(':' + start + year), context)
+            assert(links[0].target.endsWith(':' + modelYear), context)
+          } else {
+            assert(links[0].source.endsWith(':sek1') && links[0].target === '__unit__:sek2', context)
+          }
+        }
       }
       const prefix = fullCourse || lower ? 'math-layout-seki-' : 'math-acquisition-seki-'
       const periods: Record<string, string> = {

@@ -14,7 +14,7 @@ In Sachsen-Anhalt soll ein Kind einen Wagen hinfahren, anhalten und zurückfahre
 
 In allen vier Kombinationen aus Grund- und Leistungskurs verwies die Beschleunigung in Klasse 9 auf Funktionswerte in 11/12. Im reinen Sek-I-Kurs lag der Überblick vor dem Funktionsbegriff ebenfalls in der Oberstufe. Außerdem kam das Achsenlesen erst in 7/8. Diese Lücke blieb auf der Karte unsichtbar, weil beide Jahrgänge zur Sek I gehören.
 
-Der [Test der gemeinsamen Lernkarte](../../../../../../app/scripts/testMotionLearningFlow.ts) verfolgt die ursprüngliche Voraussetzung bis zur Anwendung und prüft den Jahrgang. Im Gesamtkurs steht das Einsetzen jetzt bei den linearen Funktionen in 7/8. In der reinen Sek I genügt die Vorbereitung vor der Anwendung in Physik. Die [Mathematikansichten](../../../../../../scripts/test_mathematics_stage_views.py) behalten ihre Abschnitts-IDs, Lernziele und Prüfpflichten.
+Der [Test der gemeinsamen Lernkarte](../../../../../../app/scripts/testMotionLearningFlow.ts) verfolgt die jeweils benötigte Fähigkeit bis zur Anwendung. Auf die Flächen aus Klasse 5/6 folgt das Einsetzen in Terme in 7/8. Wer allein in Physik lernt, kann die Rechnung dort vorbereiten. Im Gesamtkurs bleibt der Funktionsbegriff in der Mathematik erhalten. Die [Mathematikansichten](../../../../../../scripts/test_mathematics_stage_views.py) behalten ihre Abschnitts-IDs, Lernziele und Prüfpflichten.
 
 ## Was die technischen Proben zeigen
 
