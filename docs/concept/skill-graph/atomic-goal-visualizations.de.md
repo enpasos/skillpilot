@@ -8,7 +8,7 @@
 
 **Sprache / Language:** **Deutsch (DE)** · [English (EN)](atomic-goal-visualizations.md) | **PDF:** [Deutsches PDF](skillpilot-skill-graph-architecture.de.pdf) · [English PDF](skillpilot-skill-graph-architecture.en.pdf)
 
-**Kompendium:** [§1 Allgemeines Zielsystem](general-goal-system-and-migration.de.md) · [§2 Knotentypen](node-types.de.md) · [§3 Sichtenprojektion](view-projection-and-goal-placement.de.md) · [§4 Quellen- & Ressourcenlinks](source-and-resource-links.de.md) · [§5 Contentanbindung](content-integration.md) · [§6 Quellenbegründungen](human-readable-source-rationales.de.md) · **§7 Zielvisualisierungen** · [§8 Lernzielbuch](learning-goal-book-and-evidence-review-pipeline.de.md) · [§9 Gymnasium-Rollout](canonical-gymnasium-rollout.de.md) · [§10 MEM/FWU-Plan](mem-fwu-roundtrip-plan.de.md) · [§11 Duale Paket-Releases](dual-curriculum-package-releases.md) · [§12 Einheitsentwurf & Beispiele](learning-unit-design-and-examples.de.md) · [§13 Wissenskontext](knowledge-context.de.md)
+**Kompendium:** [§1 Allgemeines Zielsystem](general-goal-system-and-migration.de.md) · [§2 Knotentypen](node-types.de.md) · [§3 Sichtenprojektion](view-projection-and-goal-placement.de.md) · [§4 Quellen- & Ressourcenlinks](source-and-resource-links.de.md) · [§5 Contentanbindung](content-integration.md) · [§6 Quellenbegründungen](human-readable-source-rationales.de.md) · **§7 Zielvisualisierungen** · [§8 Lernzielbuch](learning-goal-book-and-evidence-review-pipeline.de.md) · [§9 Gymnasium-Rollout](canonical-gymnasium-rollout.de.md) · [§10 MEM/FWU-Plan](mem-fwu-roundtrip-plan.de.md) · [§11 Duale Paket-Releases](dual-curriculum-package-releases.md) · [§12 Bausteine entwerfen](learning-unit-design-and-examples.de.md) · [§13 Wissenskontext](knowledge-context.de.md)
 
 ---
 <a id="sec-sga-goal-visualizations"></a>
@@ -39,7 +39,7 @@ In MCP-fähigen Hosts wie OpenAI ChatGPT liefert `render_skillpilot_goal_visuali
 
 Prompts, Kandidatenerzeugung und QA-Ledger liegen unter `curricula/DE/Gymnasium/visualizations/` (`prompt.de.md`, `image-reconstruction-prompt.de.md`, Ausspielung per `npm run deploy:assets` als 16:9-PNG um `1600x900`, geprüft auf `360px` Mobil- und `680px` Desktopbreite, kalibriert am Pilotziel `502ecaa7-cca6-5c51-a1cc-da09a7b2382c`).
 
-Gemäß verbindlicher **Product-Owner-Entscheidung vom 13. September 2026** gilt:
+Verbindlich gilt:
 
 - **Standard `KEEP`:** Gute bestehende Mathematik- und Physikbilder bleiben unabhängig vom ursprünglichen Generator erhalten; es erfolgt keine rückwirkende Konvertierung zur Provider-Vereinheitlichung.
 - **Provider-Priorität bei Neu- oder Korrekturbildern:** Bevorzugt wird **ChatGPT/Codex-Bildgenerierung** in der freundlichen, abstrakten, klaren, comicartigen Raster-Bildsprache von SkillPilot, sofern Fachrichtigkeit und Darstellung passen. **Nano Banana Pro** (`gemini-3-pro-image`) ist ohne vorherigen Fehlversuch als reguläre Alternative zulässig, wenn es die fachliche Darstellung besser trifft.

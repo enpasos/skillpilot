@@ -8,7 +8,7 @@
 
 **Sprache / Language:** **Deutsch (DE)** · [English (EN)](knowledge-context.md) | **PDF:** [Deutsches PDF](skillpilot-skill-graph-architecture.de.pdf) · [English PDF](skillpilot-skill-graph-architecture.en.pdf)
 
-**Kompendium:** [§1 Allgemeines Zielsystem](general-goal-system-and-migration.de.md) · [§2 Knotentypen](node-types.de.md) · [§3 Sichtenprojektion](view-projection-and-goal-placement.de.md) · [§4 Quellen- & Ressourcenlinks](source-and-resource-links.de.md) · [§5 Contentanbindung](content-integration.md) · [§6 Quellenbegründungen](human-readable-source-rationales.de.md) · [§7 Zielvisualisierungen](atomic-goal-visualizations.de.md) · [§8 Lernzielbuch](learning-goal-book-and-evidence-review-pipeline.de.md) · [§9 Gymnasium-Rollout](canonical-gymnasium-rollout.de.md) · [§10 MEM/FWU-Plan](mem-fwu-roundtrip-plan.de.md) · [§11 Duale Paket-Releases](dual-curriculum-package-releases.md) · [§12 Einheitsentwurf & Beispiele](learning-unit-design-and-examples.de.md) · **§13 Wissenskontext**
+**Kompendium:** [§1 Allgemeines Zielsystem](general-goal-system-and-migration.de.md) · [§2 Knotentypen](node-types.de.md) · [§3 Sichtenprojektion](view-projection-and-goal-placement.de.md) · [§4 Quellen- & Ressourcenlinks](source-and-resource-links.de.md) · [§5 Contentanbindung](content-integration.md) · [§6 Quellenbegründungen](human-readable-source-rationales.de.md) · [§7 Zielvisualisierungen](atomic-goal-visualizations.de.md) · [§8 Lernzielbuch](learning-goal-book-and-evidence-review-pipeline.de.md) · [§9 Gymnasium-Rollout](canonical-gymnasium-rollout.de.md) · [§10 MEM/FWU-Plan](mem-fwu-roundtrip-plan.de.md) · [§11 Duale Paket-Releases](dual-curriculum-package-releases.md) · [§12 Bausteine entwerfen](learning-unit-design-and-examples.de.md) · **§13 Wissenskontext**
 
 ---
 <a id="sec-sga-knowledge-context"></a>
@@ -16,13 +16,13 @@
 
 Jeder Inhalt, der zu einem Lernziel gehört, ob Erklärung, Beispiel, Aufgabe, Lernkarte, Lernzielbild oder ein Satz des Coachs, richtet sich an Lernende, die manches wissen und anderes noch nicht. Dieses Kapitel bestimmt dieses Wissen als Projektion des Skill-Graphen und nennt, was der Graph dafür leisten muss.
 
-**Implementierungsstand:** Die deterministische Ableitung ist als Werkzeug im Repository umgesetzt (`npm --prefix app run knowledge-context`, [knowledgeContext.ts](https://github.com/enpasos/skillpilot/blob/main/app/scripts/lib/knowledgeContext.ts)); die Kennzahlen in [13.3](#sec-sga-kc-prototype) stammen aus dem Messlauf vom 13. November 2026. Gates, Erzeugungspipelines und die Live-Übergabe an den Coach folgen gestuft gemäß [13.6](#sec-sga-kc-order).
+**Implementierungsstand:** Die deterministische Ableitung ist als Werkzeug im Repository umgesetzt (`npm --prefix app run knowledge-context`, [knowledgeContext.ts](https://github.com/enpasos/skillpilot/blob/main/app/scripts/lib/knowledgeContext.ts)); die Kennzahlen in [13.3](#sec-sga-kc-prototype) stammen aus einem Messlauf (Messstand November 2026). Gates, Erzeugungspipelines und die Live-Übergabe an den Coach folgen gestuft gemäß [13.6](#sec-sga-kc-order).
 
 <a id="the-requirement"></a>
 <a id="sec-sga-kc-requirement"></a>
 ### 13.1. Die Anforderung
 
-Der Wissenskontext der Lernenden muss eingehalten werden. Der Product Owner verlangt dreierlei:
+Der Wissenskontext der Lernenden muss eingehalten werden. Dafür gilt dreierlei:
 
 - Der Wissenskontext eines Lernziels wird **deterministisch aus den im Graphen gespeicherten Daten** abgeleitet. Niemand schreibt ihn von Hand.
 - Er ist so **kompakt**, dass er jeden einzelnen Schritt begleiten kann.
@@ -56,9 +56,9 @@ Bei einer Lernkarte prüfen wir Frage und Antwort an ihren Verständniszielen (`
 
 **Wann braucht die Physik Mathematik?** Im [Beispiel zur Bewegung](learning-unit-design-and-examples.de.md#sec-sga-ud-phys-math) können Lernende eine bekannte Dreiecksfläche im Zeit-Geschwindigkeits-Diagramm berechnen. Dass die Fläche mit Vorzeichen eine Ortsänderung beschreibt, erarbeiten sie in der Physik. Die allgemeine Integralrechnung bleibt dabei offen. Erst wenn ein späteres Ziel verlangt, selbstständig eine Stammfunktion zu bestimmen, braucht es dafür den entsprechenden mathematischen Voraussetzungspfad.
 
-**Welche Verbindung passt?** Eine konkrete Handlung, die am neuen Ziel bereits beherrscht werden muss, begründet einen Bedarf über `requires`. Eine didaktisch sinnvolle [Reihenfolge](learning-unit-progression.de.md) unter Geschwistern lässt sich über `after` ausdrücken. Weder diese Reihenfolge noch ein Rückblick im Auftakt erweitert $W(g)$. Für beide Fächer bleibt erkennbar, welche Methode die Person kennenlernt, was sie erklären kann und was sie in einem neuen Fall selbstständig anwendet.
+**Welche Verbindung passt?** Eine konkrete Handlung, die am neuen Ziel bereits beherrscht werden muss, begründet einen Bedarf über `requires`. Eine didaktisch sinnvolle [Reihenfolge](learning-unit-progression.de.md) unter Geschwistern lässt sich über `after` ausdrücken. Weder diese Reihenfolge noch ein Rückblick im Einstieg erweitert $W(g)$. Für beide Fächer bleibt erkennbar, welche Methode die Person kennenlernt, was sie erklären kann und was sie in einem neuen Fall selbstständig anwendet.
 
-Der Wissenskontext dient der Materialentwicklung. Er ergibt sich aus `contains`, `requires`, Titeln und Beschreibungen. Für eine persönliche Empfehlung gilt zusätzlich der individuelle Nachweisstand einschließlich der nach R1–R5 anerkannten Ziele. Der Vorschlag vom 19. November würde dafür die einzeln nachgewiesenen Ziele und die zur Planung freigegebenen eigenen Inhaltsziele bestandener Einheitenfassungen verwenden.
+Der Wissenskontext dient der Materialentwicklung. Er ergibt sich aus `contains`, `requires`, Titeln und Beschreibungen. Für eine persönliche Empfehlung gilt zusätzlich der individuelle Nachweisstand einschließlich der nach R1–R5 anerkannten Ziele. Der Vorschlag für die Fachrunde würde dafür die einzeln nachgewiesenen Ziele und die zur Planung freigegebenen eigenen Inhaltsziele bestandener Einheitenfassungen verwenden.
 
 <a id="what-the-derivation-shows"></a>
 <a id="sec-sga-kc-prototype"></a>
@@ -112,9 +112,9 @@ Die Ableitung ist deterministisch. Ob ein Text im Kontext bleibt, ist ein Review
 | Lernzielbilder | Der Bild-Prompt trägt den Kontext; heute trägt er nur Titel und Beschreibung des Ziels. Das Bildreview hält die Kontexttreue fest. |
 | Lernkarten | Die Verständnisziele der einzelnen Karte und deren Wissenskontexte begrenzen Frage und Antwort. |
 | Übungsaufgaben und Prüfungen | Der Kontext des Prüfungsziels begrenzt Aufgabe, Lösung und Raster. |
-| Lerneinheiten | Der Wissenskontext begrenzt die fachlichen Mittel einer Aufgabe. Die geltenden R1–R5 bestimmen gesondert die Anerkennung eigener Ziele. Der Vorschlag vom 19. November würde zusätzlich das Gesamturteil über die Einheit und deren Planungsfreigaben prüfen. |
+| Lerneinheiten | Der Wissenskontext begrenzt die fachlichen Mittel einer Aufgabe. Die geltenden R1–R5 bestimmen gesondert die Anerkennung eigener Ziele. Der Vorschlag für die Fachrunde würde zusätzlich das Gesamturteil über die Einheit und deren Planungsfreigaben prüfen. |
 | Lernzielbuch | Der Kontext des Ziels begrenzt dessen Seite. |
-| Coach | Der Kernkontext beschreibt die fachlich vorgesehenen Voraussetzungen. Für die persönliche Empfehlung zählt der individuelle Nachweisstand einschließlich gültiger Anerkennung nach R1–R5. Eine gesonderte Planungsfreigabe durch bestandene Einheitenfassungen gehört zum Vorschlag vom 19. November. |
+| Coach | Der Kernkontext beschreibt die fachlich vorgesehenen Voraussetzungen. Für die persönliche Empfehlung zählt der individuelle Nachweisstand einschließlich gültiger Anerkennung nach R1–R5. Eine gesonderte Planungsfreigabe durch bestandene Einheitenfassungen gehört zum Vorschlag für die Fachrunde. |
 
 Beim Gespräch über ein konkretes Lernziel braucht der Coach außerdem dessen Platz in der persönlichen Sicht. In Hessen führt der Weg vom aktiven Ziel „Waagerechter Wurf analysieren“ über „Zwei Bewegungen zugleich“ und E.1 „Bewegungen und ihre Beschreibung“ zur Einführungsphase der Physik. Das Backend ermittelt die sichtbare Einordnung und die direkten fachlichen Voraussetzungen aus dem gespeicherten Zustand. Dafür benötigt es keinen Gesprächsverlauf. Zu einer Voraussetzung kann ein persönlicher Einzelbeleg vorliegen. Fehlt er, bleibt offen, was der Lernende schon versteht. Ist eine Voraussetzung im aktuellen Abschnitt für die Planung erlassen, nennt der Coach den Abschnitt und den belegten Grund. Der Bedarf kann entfallen sein oder eine bestandene Prüfung kann ihn abdecken.
 
@@ -125,7 +125,7 @@ Beim Einstieg in eine gewählte Einheit kann der Coach ihre Leitfrage aufgreifen
 ### 13.6. Reihenfolge der Einführung
 
 1. **Ableiten.** Ein deterministisches Werkzeug im Repository und ein Bericht je Fach. Kein Gate ändert sich. Diesen Schritt gibt es.
-2. **Hinlänglichkeit prüfen**, blockweise, beginnend mit einem Pilotblock je Fach. Der Anteil der Ziele mit Befund zeigt, was es kostet, ein Fach hinlänglich zu machen. Im Pilot vom 13. November 2026 (Ableitungseinstieg der Mathematik, Kinematik der Einführungsphase der Physik) fanden beide unabhängigen Reviewer die Voraussetzungen bei 20 von 39 Zielen nicht ausreichend; die Einstiegskette der Analysis sichert keine Algebra der Klassen 7 bis 9 ([Pilotprotokoll](../../dev/knowledge-context-sufficiency-pilot-2026-11-13.md)).
+2. **Hinlänglichkeit prüfen**, blockweise, beginnend mit einem Pilotblock je Fach. Der Anteil der Ziele mit Befund zeigt, was es kostet, ein Fach hinlänglich zu machen. Im Pilot (Ableitungseinstieg der Mathematik, Kinematik der Einführungsphase der Physik; Messstand November 2026) fanden beide unabhängigen Reviewer die Voraussetzungen bei 20 von 39 Zielen nicht ausreichend; die Einstiegskette der Analysis sichert keine Algebra der Klassen 7 bis 9 ([Pilotprotokoll](../../dev/knowledge-context-sufficiency-pilot-2026-11-13.md)).
 3. **Kontexttreue prüfen** bei Bildern, Karten und Aufgaben, zusammen mit dem Entwurf der Lerneinheiten eines Blocks.
 4. **Den Coach bedienen**, je Fach, sobald das Fach hinlänglich ist. Ein Kontext aus einem nicht hinlänglichen Graphen würde verbieten, was Lernende tatsächlich wissen.
 

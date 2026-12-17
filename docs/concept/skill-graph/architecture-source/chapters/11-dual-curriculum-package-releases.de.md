@@ -40,7 +40,7 @@ Ein JSON-Runtime-Paket wählt genau einen Laufzeitvertrag: Sein Manifest nennt e
 | Laufzeitvertrag | Capability und Release-Profil | Inhalt |
 | --- | --- | --- |
 | **1.0** | keine; `full-standalone-v1` | Das in diesem Kapitel beschriebene Paket einschließlich der kalenderartigen Platzierungsschicht. |
-| **1.1** | `assessmentCompletionV1`; `full-standalone-completion-v1` | 1.0 plus Completion-Profile, Scopes und deren geprüfte Regeln für den Assessment-Completion-Piloten. Sie setzen die Freistellungssemantik um, die die Konzeptrevision vom 4. November 2026 abgelöst hat. |
+| **1.1** | `assessmentCompletionV1`; `full-standalone-completion-v1` | 1.0 plus Completion-Profile, Scopes und deren geprüfte Regeln für den Assessment-Completion-Piloten. Sie setzen eine Freistellungssemantik um, die der geltende Anerkennungsvertrag ersetzt. |
 | **1.2** | `learningUnitsV1`; `full-standalone-learning-units-v1` | 1.0 plus Lerneinheiten: Programmeinheiten der Art `learningUnit`, `own`-Platzierungen, Deckungsreviews und `learningUnitCoverage` ([Graph-Definition §11.2](repo:docs/concept/skill-graph/learning-units.md#sec-unit-representation)); jedes Reviewprotokoll wird unverändert mit seinem SHA-256 ausgeliefert. Keine Completion-Artefakte. |
 {cols="16%,30%,54%"}
 

@@ -81,13 +81,13 @@ Für jedes atomare Ziel speichert SkillPilot unter seiner stabilen ID, ob die Pe
 
 Zur **effektiven Beherrschung** $M_{\mathrm{eff}} = M \cup I$ zählen nach dem geltenden Vertrag ausdrückliche Ergebnisse $M$ und gültige, abgeleitete Anerkennungen $I$. Prüfungen und Kartenstapel brauchen eigene Nachweise. Die revisionsgebundene Anerkennung ist technisch erst teilweise umgesetzt. Entfällt in einem Auftrag der Bedarf an einer Vorbereitung, lässt sich daraus keine globale Beherrschung ableiten.
 
-### Einheitennachweis (Vorschlag vom 19. November 2026) {unnumbered=true}
+### Einheitennachweis (Vorschlag für die Fachrunde) {unnumbered=true}
 
 *EN: Unit qualification (proposal)* — siehe [Einheitenabschluss](repo:docs/concept/skill-graph/learning-units.md#sec-proposal-unit-completion)
 
 Der Vorschlag sieht vor, eine benannte Einheit auf dem ausgewiesenen Niveau durch repräsentative Leistungen nachzuweisen. Das Urteil lässt offen, welche Einzelziele separat nachgewiesen wurden. Für den ausdrücklich gewählten Auftrag E.1 in hessischer Physik gilt bereits eine begrenzte Entscheidung. Mit den vier zur jeweiligen Fassung passenden Prüfungserfolgen A bis D endet die Pflichtarbeit dieses Auftrags. Gesonderte Aufträge behalten ihre eigenen Pflichten.
 
-### Planungsfreigabe (Vorschlag vom 19. November 2026) {unnumbered=true}
+### Planungsfreigabe (Vorschlag für die Fachrunde) {unnumbered=true}
 
 *EN: Planning release (proposal)* — siehe [Planungsfreigabe](repo:docs/concept/skill-graph/assessment-gated-completion.md#sec-proposal-planning-release)
 

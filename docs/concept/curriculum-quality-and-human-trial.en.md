@@ -99,7 +99,7 @@ For Gymnasium subjects the Champion page shows the attained maturity, and the le
 <a id="sec-qa-unit-quality-m8"></a>
 ### 1.5. Milestone M8 · The map stands
 
-M0 to M7 check the parts of a subject: sources, learning paths, learning goals and flashcards. M8 and M9 check the whole. The Product Owner decided on both levels on 17 December 2026. The display and the automatic award have not been changed yet.
+M0 to M7 check the parts of a subject: sources, learning paths, learning goals and flashcards. M8 and M9 check the whole. The display and the automatic award have not been changed yet.
 
 |  | M8 · The map stands | M9 · The learning holds |
 | --- | --- | --- |

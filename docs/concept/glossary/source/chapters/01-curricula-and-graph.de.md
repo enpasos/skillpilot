@@ -26,7 +26,7 @@ Eine abgegrenzte, veröffentlichte Instanz eines Skill-Graphen: eine nach Fach u
 
 *EN: Canonical landscape* — siehe [Canonical Gymnasium Rollout Policy](repo:docs/concept/skill-graph/canonical-gymnasium-rollout.md)
 
-Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Er soll die Inhalte aller Länder vereinen, und jedes Land wählt daraus aus (Entscheidung vom 16. Dezember 2026, noch nicht umgesetzt). Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
+Für jedes Fach einer Schulform pflegt SkillPilot einen gemeinsamen Katalog. Er soll die Inhalte aller Länder vereinen, und jedes Land wählt daraus aus. Die Länder können dasselbe Lernziel in verschiedenen Jahrgängen oder Kursen führen. Die Gültigkeitsangaben (`applicability`) und die Kompositionssichten bilden diese Unterschiede ab. Die Ziel-ID bleibt gleich.
 
 ### Wurzelcurriculum und Curriculum-Manifest {unnumbered=true}
 
@@ -153,7 +153,7 @@ Zur Prüfung gehören eindeutige und auflösbare Ziel-IDs sowie die Zyklenfreihe
 
 *EN: Motivation anchor* — siehe [Context & Views](repo:docs/concept/skill-graph/context-and-views.en.md)
 
-Ein Orientierungsziel eröffnet ein Fach, einen Kurs oder eine Einheit, künftig nur noch den Kurs und Ordner mit eigener, größerer Frage (Entscheidung vom 17. Dezember 2026). Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
+Ein Orientierungsziel eröffnet einen Kurs oder einen Ordner mit eigener, größerer Frage. Viele Kurse haben heute noch einen Einstieg je Einheit. Es zeigt an einer konkreten Frage, wozu der Inhalt gut ist. Gibt der Coach einen Ausblick auf mehrere Themenbereiche, gehören alle dazu. Was die Person neugierig macht, kann das Gespräch eröffnen und lässt den weiteren Lernweg offen. Die Routenprüfung untersucht, welche Ziele mit diesem Einstieg verbunden sind.
 
 ### Terminales Autonomieziel {unnumbered=true}
 
@@ -173,11 +173,23 @@ Die Eigenschaft, dass jedes routenrelevante atomare Lernziel auf mindestens eine
 
 Eine Planeinheit ordnet den Stoff im gemeinsamen Plan eines Landes und Dauermodells. Beispiele sind ein Jahrgang oder ein Halbjahr wie Q1. Planeinheiten können mehrere Fächer umfassen. Ihre Reihenfolge folgt E1–E4. Die Einordnung allein begründet keine Anerkennung.
 
+### Baustein {unnumbered=true}
+
+*EN: Building block* — siehe [Vom Lernziel zum Kurs](repo:docs/concept/skill-graph/learning-units.md#sec-building-blocks)
+
+Ein Baustein vermittelt eine Idee und beantwortet eine Frage. Er umfasst höchstens acht Lernziele und endet mit einer eigenen Abschlussaufgabe, die genau diese Ziele prüft. Ein Baustein braucht einen anderen, wenn seine Abschlussaufgabe ohne dessen Lernziele nicht lösbar ist. Bausteine enthalten keine weiteren Bausteine.
+
+### Ordner {unnumbered=true}
+
+*EN: Folder* — siehe [Vom Lernziel zum Kurs](repo:docs/concept/skill-graph/learning-units.md#sec-folders)
+
+Ein Ordner fasst Bausteine zusammen, die gemeinsam eine größere Frage beantworten. Er beginnt mit einem Einstieg und endet mit einem verbindenden Baustein. Ein gemeinsames Thema allein ergibt keinen Ordner, sondern ein Merkmal der Bausteine.
+
 ### Fachliche Einheit {unnumbered=true}
 
 *EN: Subject unit* — siehe [Lerneinheiten](repo:docs/concept/skill-graph/learning-units.md)
 
-Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Im kanonischen Kurs ist sie ein **Baustein**: Er vermittelt eine Idee und endet mit einer eigenen Abschlussaufgabe (entschieden am 16. Dezember 2026, noch nicht umgesetzt). Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
+Eine fachliche Einheit bündelt Ziele um eine Frage, die Lernende am Ende selbstständig beantworten können. Einheit ist der gemeinsame Oberbegriff für Baustein, Ordner und Kurs. Im gemeinsamen Fachkatalog behält sie ihren fachlichen Zusammenhang, auch wenn die Länder sie zeitlich unterschiedlich einordnen. Eine Einheit kann eigene Ziele und Untereinheiten haben. Ein eigenes Ziel liegt in keiner ihrer Untereinheiten.
 
 ### Lernversprechen {unnumbered=true}
 

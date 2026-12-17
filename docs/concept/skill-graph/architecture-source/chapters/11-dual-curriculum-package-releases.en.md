@@ -40,7 +40,7 @@ A JSON runtime package selects exactly one runtime contract: its manifest names 
 | Runtime contract | Capability and release profile | Carries |
 | --- | --- | --- |
 | **1.0** | none; `full-standalone-v1` | The package described in this chapter, including the calendar-style placement layer. |
-| **1.1** | `assessmentCompletionV1`; `full-standalone-completion-v1` | 1.0 plus completion profiles, scopes, and their reviewed rules for the assessment-completion pilot. They implement the waiver semantics that the concept revision of 4 November 2026 superseded. |
+| **1.1** | `assessmentCompletionV1`; `full-standalone-completion-v1` | 1.0 plus completion profiles, scopes, and their reviewed rules for the assessment-completion pilot. They implement waiver semantics that the recognition contract in force replaces. |
 | **1.2** | `learningUnitsV1`; `full-standalone-learning-units-v1` | 1.0 plus learning units: program units of kind `learningUnit`, `own` placements, coverage reviews, and `learningUnitCoverage` ([Graph Definition §11.2](repo:docs/concept/skill-graph/learning-units.md#sec-unit-representation)); each review record ships unchanged with its SHA-256. No completion artifacts. |
 {cols="16%,30%,54%"}
 

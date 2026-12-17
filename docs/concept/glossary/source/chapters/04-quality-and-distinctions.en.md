@@ -34,7 +34,7 @@ A *Graph-Validation-Rollout* rule with a stable ID enforced by the CI validator,
 
 *DE: Reifegrad* — see [Curriculum Quality](repo:docs/qa-ci/curriculum-quality-maturity-and-routes.md) and [Quality and Human-Trial Concept](repo:docs/concept/curriculum-quality-and-human-trial.md)
 
-A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. For a whole course, M8 “The map stands” and M9 “The learning holds” are added, M9 first for the single building block (decided on 17 December 2026, not yet built). Linear Algebra holds M8 under the criteria of 12 December. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
+A maturity level applies to a named scope and content revision. The scale runs from `M0` to `M4` for a single QA scope and from `M0` to `M7` for a curriculum. For a whole course, M8 “The map stands” and M9 “The learning holds” are added, M9 first for the single building block. Linear Algebra holds M8 under an earlier version of the criteria; the award under the current version is not built yet. `M5` marks completion of the core quality checks. `M6` adds flashcard review. `M7` also requires the in-depth automated checks of descriptions, understanding profiles, atomicity, flashcard decisions and visualizations, together with the required subject checks.
 
 `M7` reports the status of machine quality assurance. Practical trials by Curriculum Champions are documented separately. Whether learners make greater progress is a further question that requires evidence of effectiveness.
 
@@ -77,7 +77,7 @@ A report, status snapshot, or documentation output produced by a script and carr
 | Learning unit vs goal difficulty | A unit of acquisition and completion vs the demand level of one goal (`level`). |
 | Unit completion and goal availability | Completion follows from meeting the obligations. The frontier determines which goals are within reach next. |
 | Unit and unit with assessments | E1–E4 concern structure and sequence. Recognition requires a valid assessment contract under R1–R5 with complete, current `coverageReviews`. |
-| Unit qualification vs individual result | In the proposal of 19 November, representative performance can demonstrate a unit while individually unassessed details remain open. Required evidence and individual exams actually taken remain visible. |
+| Unit qualification vs individual result | In the proposal for expert review, representative performance can demonstrate a unit while individually unassessed details remain open. Required evidence and individual exams actually taken remain visible. |
 | Planning release vs mastery | Proposed release concerns reviewed whole content goals owned by the passed unit for subsequent planning. It writes neither individual mastery nor new period events; the product decision remains pending. |
 | Carried in vs placed in | Evidenced official source assignment (`officialSource`) vs didactic learning placement inside a plan unit (including justified preparation and derived earliest need in $L$). |
 | Goal tree vs learner map | Full tree including non-unit subject clusters vs `contains`-contracted view showing only units and atomic goals with aggregated child arrows. |

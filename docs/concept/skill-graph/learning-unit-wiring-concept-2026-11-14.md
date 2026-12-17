@@ -1,5 +1,8 @@
 # Lerneinheiten: Cluster, `after` und Lernfluss
 
+> [!NOTE]
+> **Früheres Arbeitsdokument.** Es hält fest, wie die Regeln entstanden sind. Das geltende Modell mit Bausteinen, Ordnern und Kurs beschreibt [Vom Lernziel zum Kurs](learning-units.de.md).
+
 **Stand: 15. November 2026 (normativ in die zweisprachigen Standard-Kompendien übernommen).** Dieses Entscheidungs- und Konzeptdokument hält fest, was eine Lerneinheit ist, wie Einheiten geordnet werden und wie diese Ordnung im Lernfluss wirkt, und dokumentiert in Abschnitt 9 und 10 die empirische Ausgangsmessung sowie die Folgearbeiten `F1` bis `F13`.
 
 **Einordnung vom 19. November 2026.** Dieses Protokoll hält den damaligen Stand fest. Für die aktuelle Arbeitsfassung des Abschlusskonzepts siehe [Einheiten und Lernwege (§11)](learning-units.de.md) und [Abschlussnachweise (§13)](assessment-gated-completion.de.md).
