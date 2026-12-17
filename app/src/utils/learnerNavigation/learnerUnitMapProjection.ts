@@ -39,6 +39,8 @@ export interface LearnerMapUnitOrder {
 export interface LearnerMapMemberUnit {
   key: string
   label: string
+  /** Its big question in the language of the map. */
+  question?: string
   /** Its own goals; a unit with child units also holds the goals of its descendants. */
   goalIds: readonly string[]
   /** Its entry names coverage reviews of its own assessments (concept B2). */
@@ -363,6 +365,10 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
     }
     const id = syntheticUnitId(unit.key)
     entries[id] = { id, title: unit.label, description: '', kind: 'unit', unitType: unit.withAssessments ? 'unitWithAssessments' : 'unit',
+      ...(unit.boardOrder ? { courseLevel: !hierarchy.childrenOf.get(unit.key)?.length ? 'block' as const
+        : unit.parentKey === undefined ? 'course' as const : 'part' as const } : {}),
+      // Only the course itself states what it offers in place of a question.
+      ...(unit.boardOrder && unit.parentKey !== undefined && unit.question ? { question: unit.question } : {}),
       children: [], requires: [], position: { x: 0, y: 0 } }
     childSet.set(id, new Set())
     const siblings = entries[parentId].children!
