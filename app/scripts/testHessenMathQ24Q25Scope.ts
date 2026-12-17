@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -243,12 +244,51 @@ const newLandSekIFiles = new Set(['bb', 'be', 'by', 'hb', 'hh', 'mv', 'ni', 'nw'
 const statisticsSourceIds = ['65cacc1f-e961-5e47-b8fa-764c40c129a7', 'd5054d79-6483-5d8a-a33b-b074f1cd5904']
 assert.deepEqual(statisticsSourceIds.map(id => goalById.get(id)?.title),
   ['Q3.5 Statistik: Kenngrößen', 'Q3.5 Statistik: Datenanalyse und Modellvergleich'])
+// The five earlier national views still resolve stored plans. Replay their original
+// endpoint and diagnostic contract as well as checking today's block-based views.
+const previousNational: Record<string, string> = JSON.parse(gunzipSync(readFileSync(resolve(repoRoot,
+  'backend/src/main/resources/curriculum-compatibility/mathematik-20261217.json.gz'))).toString('utf8'))
+assert.deepEqual(Object.keys(previousNational).sort(), files.filter(name => name.startsWith('de-de-')))
+assert.equal(Object.keys(previousNational).length, 5)
+const leaves = (id: string): string[] => {
+  const goal = goalById.get(id)
+  assert(goal, id)
+  return goal.contains.length ? goal.contains.flatMap(ref => leaves(normalizeGoalRef(ref))) : [id]
+}
+const statistics = statisticsSourceIds.flatMap(leaves)
+const lowerStatistics = new Set(['616c72a4-972d-5cc0-b903-e2a24bcb150c', 'e02976ad-71fc-5929-b764-df7630269c47'])
+const poisson = 'c9a897ca-a0a2-5895-bbc4-23b20840c548'
+assert.equal(new Set(statistics).size, 10)
+for (const id of [...lowerStatistics, poisson]) assert(statistics.includes(id))
+
 let heGkCount = 0
 let heLkCount = 0
 let endpointCount = 0
 let otherGkEndpointCount = 0
 for (const name of files) {
-  const view = normalizeCompositionView(readJson(`${viewDir}/${name}`))
+  const current = normalizeCompositionView(readJson(`${viewDir}/${name}`))
+  const archivedNational = previousNational[name]
+  if (archivedNational !== undefined) {
+    // The course contains the goals directly, without the Q3 source headings or the old exam folder.
+    assert.deepEqual(compileCompositionView(current, landscape).findings, [], name)
+    const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(current.rootNodes, goalById, roots)
+    const lk = current.scope.courseProfile === 'LK'
+    for (const id of [rotation, assessment, sharedAssessment]) {
+      assert.equal(targetGoalIds.has(id), lk, `${name}: rotation, its exam and the separate matrix exam belong to LK`)
+      assert(!prerequisiteOnlyGoalIds.has(id), `${name}: no hidden rotation or assessment`)
+    }
+    for (const id of [cluster, ...statisticsSourceIds]) {
+      assert(!targetGoalIds.has(id) && !prerequisiteOnlyGoalIds.has(id), `${name}: unexpected source folder ${id}`)
+    }
+    for (const id of statistics) {
+      const expected = lowerStatistics.has(id) ? current.scope.stage !== 'SekII'
+        : current.scope.stage !== 'SekI' && (id !== poisson || lk)
+      assert.equal(targetGoalIds.has(id), expected, `${name}: statistics placement ${id}`)
+    }
+  }
+  const view = archivedNational === undefined ? current : normalizeCompositionView(JSON.parse(archivedNational))
+  assert.equal(view.viewId, current.viewId, name)
+  assert.deepEqual(view.scope, current.scope, name)
   // Retained canonical source titles can legitimately carry a phase prefix.
   // Bind the exact known diagnostics; every error and any new warning fails.
   const expectedSourceWarnings = view.scope.stage === 'SekI' ? []
@@ -261,6 +301,38 @@ for (const name of files) {
   expectedSourceWarnings.map(goalId => ({ code: 'CPV-102', severity: 'warning', goalId }))
     .sort((a, b) => a.goalId.localeCompare(b.goalId)), `${name}: unexpected composition finding`)
   const { targetGoalIds: targets, prerequisiteOnlyGoalIds: prerequisites } = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalById, roots)
+  if (archivedNational !== undefined) {
+    // Replay the old Pythagoras, reflection and goal-book cases against today's catalog.
+    const lower = view.scope.stage !== 'SekII'
+    const upper = view.scope.stage !== 'SekI'
+    const checkRole = (expected: 'target' | 'prerequisiteOnly' | 'absent', ...ids: string[]) => {
+      for (const id of ids) {
+        assert(goalById.has(id), id)
+        assert.equal(targets.has(id), expected === 'target', `${name}: archived target ${id}`)
+        assert.equal(prerequisites.has(id), expected === 'prerequisiteOnly', `${name}: archived preparation ${id}`)
+      }
+    }
+    // The four additional Pythagoras skills and four reflections were absent.
+    checkRole('absent',
+      '3a69dab2-3fe8-5076-a980-5b7ac1bd1127', '487ec508-f421-5a5a-a84c-98f88a8fb3e5',
+      '6a3502ee-b616-5db7-88fc-8951f33c9f63', '081c9802-6da7-5ae8-b78e-f99c2b2dbb14',
+      'fcd1d180-ddce-5408-8c5d-70e417b179e7', 'a97c7cce-1343-5d04-926f-4a4f323b3c21',
+      '985d5529-a586-50eb-bd7f-2db2be8906d1', '976def9e-c81c-5875-9d87-a1024318ce48',
+      '0a846521-edcc-5c3c-a844-eac061e053ce') // retired distance aggregate
+    // Their exams occurred only as support declarations. The earlier tasks remained targets.
+    checkRole(lower ? 'prerequisiteOnly' : 'absent',
+      'e086671c-9f55-5d8b-8467-b6390dc6a879', '2686049c-2cb2-5595-be5b-4860c3ceb76b',
+      '5c00b06d-9644-5e23-ac29-6ff1499ee0ca', '241915f4-8d90-5542-ac9c-230aa98bee39')
+    checkRole(upper ? 'prerequisiteOnly' : 'absent', 'a7896fa5-993e-52b9-8aa4-10420b35bfd9', '440edf01-1824-597a-9afa-2f23f5becfba')
+    checkRole(lower ? 'target' : 'prerequisiteOnly', '4d78bbcc-89b8-47f0-aa45-516199e4da5d')
+    checkRole(lower ? 'target' : 'absent', 'fbd97592-d8cc-5de9-a92d-ed2ca4278ce3')
+    checkRole(upper ? 'target' : 'absent', '2f8a3a90-717d-5ac1-b54e-facca26e9008')
+    // Pilot goal, its orientation and the three atlas exceptions.
+    checkRole(upper ? 'target' : 'absent', '8dd9f210-2683-5902-acab-e3be22725232')
+    checkRole(upper ? 'target' : 'prerequisiteOnly', '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2')
+    checkRole(upper ? 'prerequisiteOnly' : 'absent', 'b2fab23f-4b80-5f94-97a8-4e821a1bb642', '3b6fa042-af1e-5c48-a9d0-798a2ab876d0')
+    checkRole(view.scope.courseProfile === 'LK' ? 'prerequisiteOnly' : 'absent', 'b954088f-edef-5009-b82e-02a2f05d3bc8')
+  }
   const hasRotation = targets.has(rotation)
   assert.equal(targets.has(assessment), hasRotation, `${name}: real endpoint must follow the rotation target exactly`)
   assert.equal(targets.has(cluster), hasRotation, `${name}: assessment folder must follow the rotation target exactly`)
@@ -327,4 +399,4 @@ assert.equal(endpointCount, 72)
 // These pre-existing GK choices outside HE are intentionally not reclassified.
 // This endpoint is HE-LK-only, not globally LK-only across the canonical views.
 assert.equal(otherGkEndpointCount, 34)
-console.log(`HE Q2.4/Q2.5 regression passed: ${files.length} valid views, ${heGkCount} corrected HE-GK scopes with an exact Q2.4/Q2.5 content diff; ${endpointCount} exact rotation/endpoint placements including ${otherGkEndpointCount} existing non-HE/national GK views; DAGs, coverage, native binders and bilingual 20-point/13-rubric exam checked.`)
+console.log(`HE Q2.4/Q2.5 regression passed: ${files.length} current views and 5 archived national views, ${heGkCount} corrected HE-GK scopes with an exact Q2.4/Q2.5 content diff; ${endpointCount} historical rotation/endpoint placements including ${otherGkEndpointCount} non-HE/national GK views; DAGs, coverage, native binders and bilingual 20-point/13-rubric exam checked.`)

@@ -23,6 +23,41 @@ export interface OrientationOutlookProfile<TGoal extends OrientationOutlookGoal>
   stageGoalSelector: (goal: TGoal) => boolean
 }
 
+// A route may start with earlier knowledge. Its orientation still describes
+// just one stage and must be checked once, against that stage's own scope.
+export function orientationOutlookOwners<TGoal>(
+  profiles: readonly {
+    profileId: string
+    motivationAnchorGoalIds: readonly string[]
+    clusterSelector: (goal: TGoal) => boolean
+    priorStageSupport?: (goal: TGoal) => boolean
+  }[],
+  goals: ReadonlyMap<string, TGoal>,
+) {
+  const owners = new Map<string, typeof profiles[number]>()
+  const inherited = new Set<string>()
+  for (const profile of profiles) {
+    const before = owners.size
+    for (const id of profile.motivationAnchorGoalIds) {
+      const goal = goals.get(id)
+      if (!goal) throw new Error(`GVR-015: missing orientation ${id} in ${profile.profileId}`)
+      if (profile.clusterSelector(goal)) {
+        if (owners.has(id)) throw new Error(`GVR-015: ambiguous stage for orientation ${id}`)
+        owners.set(id, profile)
+      } else if (profile.priorStageSupport?.(goal)) {
+        inherited.add(id)
+      } else {
+        throw new Error(`GVR-015: foreign orientation ${id} in ${profile.profileId}`)
+      }
+    }
+    if (owners.size === before) throw new Error(`GVR-015: no own orientation for ${profile.profileId}`)
+  }
+  for (const id of inherited) {
+    if (!owners.has(id)) throw new Error(`GVR-015: no owning stage for orientation ${id}`)
+  }
+  return [...owners]
+}
+
 const INTERNAL_AUTHORING_PROCESS_LABEL_PATTERN = /source[\s_-]*extraction/iu
 const PATH_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u
 

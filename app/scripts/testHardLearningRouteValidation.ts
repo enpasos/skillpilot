@@ -7,6 +7,7 @@ import {
   type HardRouteSemanticKind,
 } from './lib/hardLearningRouteValidation'
 import {
+  orientationOutlookOwners,
   validateOrientationOutlooks,
   type OrientationOutlookGoal,
 } from './lib/orientationOutlookValidation'
@@ -333,6 +334,32 @@ assert.ok(
   ).some((finding) => finding.message.includes('Milestone goal-a is not reachable')),
   'contains membership alone must never prove downstream sequencing',
 )
+
+test('a prior-stage route anchor keeps its own outlook, regardless of profile order', () => {
+  const goals = new Map([['lower', 1], ['upper', 2], ['other', 1]])
+  const lower = {
+    profileId: 'lower', motivationAnchorGoalIds: ['lower'], clusterSelector: (n: number) => n === 1,
+  }
+  const upper = {
+    profileId: 'upper', motivationAnchorGoalIds: ['lower', 'upper'],
+    clusterSelector: (n: number) => n === 2, priorStageSupport: lower.clusterSelector,
+  }
+  for (const profiles of [[lower, upper], [upper, lower]]) {
+    const owners = new Map(orientationOutlookOwners(profiles, goals))
+    assert.equal(owners.size, 2)
+    assert.equal(owners.get('lower'), lower)
+    assert.equal(owners.get('upper'), upper)
+  }
+  assert.throws(() => orientationOutlookOwners([upper], goals), /no owning stage/)
+  assert.throws(() => orientationOutlookOwners([lower, lower], goals), /ambiguous stage/)
+  assert.throws(() => orientationOutlookOwners([lower, { ...upper, priorStageSupport: () => false }], goals), /foreign orientation/)
+  for (const [id, error] of [['absent', 'missing orientation'], ['other', 'no owning stage']] as const) {
+    const extra = { ...upper, motivationAnchorGoalIds: ['upper', id] }
+    assert.throws(() => orientationOutlookOwners([lower, extra], goals), new RegExp(error))
+  }
+  const noOpening = { ...upper, motivationAnchorGoalIds: ['lower'] }
+  assert.throws(() => orientationOutlookOwners([lower, noOpening], goals), /no own orientation/)
+})
 
 const crossStageGoals = structuredClone(validOrientationOutlookGoals)
 crossStageGoals.find((goal) => goal.id === 'goal-a')!.stage = 'sekii'

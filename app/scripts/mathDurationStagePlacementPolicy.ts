@@ -35,6 +35,8 @@ export const mathDurationViewSha256 = (value: unknown): string => createHash('sh
 
 export interface MathCoursePrerequisiteDelta {
   currentCatalogSha256WithoutLearningUnits: string
+  beforeOutlookSha256WithoutLearningUnits: string
+  previousOrientationByPathId: Record<string, Record<string, string | string[]>>
   previousCatalogSha256WithoutLearningUnits: string
   previousRequiresByGoalId: Record<string, string[]>
   previousDescriptionsByGoalId: Record<string, { description: string; descriptionEn: string }>
@@ -44,11 +46,11 @@ export interface MathCoursePrerequisiteDelta {
   stochasticsDeck: { goalId: string; previousRequires: string[] }
 }
 
-/** Recover the calendar input on a copy. Both digests cover every projected catalog field. */
+/** Recover the calendar input on a copy. All digests cover every projected catalog field. */
 export function replayMathCoursePrerequisites<T extends {
   goals?: {
     id?: string; type?: string; nodeKind?: string; examData?: unknown; requires?: string[]; contains?: string[]
-    description?: string; descriptionEn?: string
+    description?: string; descriptionEn?: string; semanticKind?: string; extendedData?: unknown
     applicability?: { jurisdiction?: string[] }
   }[]
 }>(live: T, delta: MathCoursePrerequisiteDelta): T {
@@ -57,6 +59,26 @@ export function replayMathCoursePrerequisites<T extends {
   }
   const previous = structuredClone(live)
   const goals = new Map(previous.goals?.map(goal => [goal.id, goal] as const))
+  // Replay only the changed fields of the Mathematics orientation, preserving path IDs and order.
+  const opening = goals.get('71cec9fb-3751-4d61-8b34-c5adbbf6e5f2')
+  const data = opening?.extendedData as { orientationOutlook?: { paths?: { id: string }[] } } | undefined
+  const paths = data?.orientationOutlook?.paths
+  const earlier = delta.previousOrientationByPathId
+  if (opening?.semanticKind !== 'orientation' || !Array.isArray(paths) || !paths.length
+    || paths.length !== Object.keys(earlier).length || new Set(paths.map(p => p.id)).size !== paths.length) {
+    throw new Error('Invalid Mathematics course outlook')
+  }
+  const fields = ['learningOutlook', 'learningOutlookEn', 'practicalContextsEn', 'entryGoalIds', 'milestoneGoalIds']
+  for (const path of paths) {
+    const change = earlier[path.id]
+    if (!change || Object.keys(change).length !== fields.length || fields.some(k => !Object.hasOwn(change, k))) {
+      throw new Error('Invalid Mathematics course outlook change')
+    }
+    Object.assign(path, structuredClone(change))
+  }
+  if (mathDurationViewSha256(previous) !== delta.beforeOutlookSha256WithoutLearningUnits) {
+    throw new Error('Mathematics course outlook does not restore the previous catalog')
+  }
   for (const [id, requires] of Object.entries(delta.previousRequiresByGoalId)) {
     const goal = goals.get(id)
     if (goal?.type !== 'atomic' || goal.nodeKind || goal.examData || !Array.isArray(goal.requires)
