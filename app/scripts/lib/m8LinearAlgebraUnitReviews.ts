@@ -587,10 +587,28 @@ const openAiSharedHarness = ['scripts/openai_codex_journey_actor.mjs', 'scripts/
   'scripts/openai_dialog_eval.mjs', 'scripts/openai_plugin_submission.mjs',
   'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiCodexExamProbe.java']
 
+const u1ObserverSource = 'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java'
+
+/** P5 now checks the additional Hessian preparation. Recover the exact file that ran U1,
+ * including its shared setup, helpers and observer. No other edit can use this proof. */
+function matchesOpenAiSource(path: string, source: Buffer, recorded: string, revision: string) {
+  const current = sha(source)
+  if (current === recorded) return true
+  if (path !== u1ObserverSource || revision !== '9f3e30ba1b42d9ebfc9ab9f72441b82f0712bda9'
+    || recorded !== 'sha256:68accf79020a1c48645bd7f96c069e91ae686232cbf155dad43c9d79e12a5c4f'
+    || current !== 'sha256:d6b674567ff543699e349e47e75f033e9397d8ab7cfd162da28f6a7e04fbf87c') return false
+  const original = source.toString('utf8').replace(
+    'assertThat(before.required("frontier")).hasSize(10);\n'
+    + '        assertThat(before.required("frontier").findValuesAsText("goalId"))\n'
+    + '                .containsOnlyOnce("c420e0be-1e74-4050-834c-d8da7f41095a");',
+    'assertThat(before.required("frontier")).hasSize(9);')
+  return sha(Buffer.from(original)) === recorded
+}
+
 /** The historical U1 observation and the independently selected case bind their own executed fixtures. */
 export function openAiExamHarnessSources(repo: string, unitId: string, observer: string) {
   if (unitId === '7306eed2-7efa-5f27-a91f-af2443aa26ca' && observer === 'OpenAiDeCoachEndToEndIntegrationTest.codexAlgebraU1ExamFeedback') {
-    return [...openAiSharedHarness, 'backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java']
+    return [...openAiSharedHarness, u1ObserverSource]
   }
   const match = /^OpenAiCodexCaseIntegrationTest\.observeSelectedExam\(([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\)$/.exec(observer)
   assert(match && match[0] === observer && match[1].length <= 48, 'The OpenAI observer is not bound to a local exam fixture')
@@ -719,7 +737,7 @@ function checkOpenAiBinding(record: FeedbackFile, courseDir: string, backend: Ba
     for (const path of sourceNames) {
       const matches = path === 'backend/src/main/java/com/skillpilot/backend/' + learnerSource
         ? backend(learnerSource, exchange.sourceFiles[path], [exchange.sourceFiles[openAiCatalog]], record.sourceCommit)
-        : sha(readFileSync(join(repo, path))) === exchange.sourceFiles[path]
+        : matchesOpenAiSource(path, readFileSync(join(repo, path)), exchange.sourceFiles[path], record.sourceCommit)
       if (!matches) {
         throw new HistoricalFeedbackError('The observed OpenAI source changed: ' + path, {sourceCommit: record.sourceCommit,
           exchange: reference.exchange, independentReview: reference.review, changedBackendSource: path})

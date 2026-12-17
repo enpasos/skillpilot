@@ -86,9 +86,12 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
     void fromTheCartToTheSolarCell(boolean enabled) throws Exception {
         autoPilot = enabled;
         prepare();
-        newChat();
+        // One account across separate study and assessment sessions. A simulated pupil can
+        // finish several school years faster than one connection's normal tool budget.
         for (Stage stage : PATH) {
+            int taught = 0;
             for (String key : lessons(stage)) {
+                if (taught++ % 2 == 0) newChat();
                 var lesson = start(stage, key);
                 if (key.equals("d848a3f7")) {
                     var intro = lesson.at("/activeGoalContext/unitIntroduction");
@@ -111,6 +114,7 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
                 record(key);
                 cards(context());
             }
+            newChat();
             assess(stage);
         }
         var results = learnerService.getMastery(learnerId);

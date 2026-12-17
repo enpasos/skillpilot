@@ -51,6 +51,7 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
     private final Set<String> reviewed = new LinkedHashSet<>();
     private int verifiedMechanics;
     private String pendingCheck;
+    private boolean areaCheckDeferred;
 
     @Test
     void catalogFocusKeepsOnlyTheExplicitAdditionalExamAlongsideTheWholeUnit() throws Exception {
@@ -115,11 +116,18 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(frontierIds(context())).doesNotContain(MOTION_CLOSING);
         while (!remaining.isEmpty()) remaining.remove(step(autoPilot, remaining));
         assertThat(pendingCheck).isNull();
+        assertThat(areaCheckDeferred).isEqualTo(autoPilot);
         var done = learnerService.getMastery(learnerId);
         for (String exam : PASS.keySet()) assertThat(done).containsEntry(exam, 1.0);
         assertThat(done.getOrDefault(MOTION_CLOSING, 0.0)).isZero();
         assertThat(reviewed).containsExactlyInAnyOrderElementsOf(CARDS.values().stream().flatMap(Set::stream).toList());
-        enter(MOTION);
+        enter("bf980fff-b62b-4ea4-a20d-31681a7ad785", E, MOTION);
+        if (areaCheckDeferred) {
+            var parent = context();
+            assertThat(parent.at("/cardStep/checkAction/arguments/practiceScopeId").asText()).isEqualTo(MOTION);
+            checkCards(parent, CARDS.get(AREA), verifiedMechanics);
+            motionTrace.add(Map.of("step", "cards", "checked", CARDS.get(AREA).stream().sorted().toList()));
+        }
         assertThat(request(ACCELERATION).at("/activeGoalContext/practiceExercise/prompt").asText()).isNotBlank();
         motionTrace.add(Map.of("step", "continue", "goal", ACCELERATION));
         var trace = VIEWS.resolveSibling("quality/learning-units/applications/chat-catalog.json");
@@ -230,6 +238,14 @@ class ClaudeV1MotionCatalogIntegrationTest extends ClaudeV1SectionWalkSupport {
             // An exam that has already started owns the session. Resume the card check as soon as it ends.
             if (PASS.containsKey(activeId(ready))) {
                 assertThat(ready.at("/cardStep/checkAction").isMissingNode()).isTrue();
+            } else if (AREA.equals(pendingCheck) && PREDICT.equals(activeId(ready))
+                    && ready.at("/cardStep/checkAction").isMissingNode()) {
+                // Starting prediction moves an old multi-goal focus into its own card box.
+                // Return to the parent for the pending area check after the individual exams.
+                assertThat(autoPilot).isTrue();
+                assertThat(reviewed).containsAll(expected);
+                areaCheckDeferred = true;
+                pendingCheck = null;
             } else {
                 assertThat(reviewed).containsAll(expected);
                 var deck = DECKS.get(pendingCheck);

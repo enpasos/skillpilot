@@ -772,8 +772,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
     def test_cistern_is_a_single_upper_stage_target_after_the_local_stock_skills(self):
         task = '9cad015d-6dad-5658-bf0e-84529d49dab4'
         after = {
-            'DE-BY': 'ece68088-71a8-466b-874c-09e6baac19fc',
-            'DE-NW': '23c8b5f9-ab35-4071-a3d4-b76a669a0995',
+            # In Bavaria the MA2.18 closing task follows the last stock skill
+            # immediately, before the existing cistern application.
+            'DE-BY': ('ece68088-71a8-466b-874c-09e6baac19fc', '8c523d15-865e-5dcf-bf30-4bab96faab30'),
+            'DE-NW': ('23c8b5f9-ab35-4071-a3d4-b76a669a0995',),
         }
 
         def entries(nodes, path=()):
@@ -825,8 +827,12 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 nodes, i, path = places[0]
                 state = scope.get('jurisdiction')
                 if state in after:
-                    self.assertGreater(i, 0)
-                    self.assertEqual(nodes[i - 1].get('goalId'), after[state])
+                    expected = after[state]
+                    self.assertGreaterEqual(i, len(expected))
+                    preceding = nodes[i - len(expected):i]
+                    self.assertEqual(tuple(node.get('goalId') for node in preceding), expected)
+                    for node in preceding:
+                        self.assertEqual(node.get('projectionRole', 'target'), 'target')
                     self.assertEqual(path[-1], 'Bestände und Mittelwerte' if state == 'DE-BY'
                                      else 'Anwendungen der Integralrechnung')
                     if state == 'DE-BY':

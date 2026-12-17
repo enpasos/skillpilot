@@ -29,9 +29,9 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
                 .as("the entries the course rule hides").isEqualTo(
                         block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
-        // A stored block keeps every goal it captured; a new selection of the same focus differs exactly by the goals
-        // the cut moved out of it or into it. The school years keep their selections.
-        var moved = mathSekIMovedGoals(duration, section);
+        // A stored block keeps every goal it captured. A new selection reflects the trigonometry move
+        // and the additional preparation for the derivative in the standalone Sek I view.
+        var moved = mathSekIMovedGoals(stage, duration, section);
         var fresh = freshLearningPlanSelection(section, block);
         assertThat(moved.getKey()).allMatch(block.atomicGoalIds()::contains);
         assertThat(moved.getValue()).noneMatch(block.atomicGoalIds()::contains);
@@ -55,8 +55,8 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         assertHistoricalHessianResume(offered);
     }
 
-    /** The goals the Sek I cut moved out of (key) and into (value) a fresh selection of the captured focus. */
-    private static Map.Entry<List<String>, List<String>> mathSekIMovedGoals(String duration, String section) {
+    /** Goals removed from (key) and added to (value) a fresh selection of the captured focus. */
+    private static Map.Entry<List<String>, List<String>> mathSekIMovedGoals(String stage, String duration, String section) {
         var from101 = List.of("302a857d-ad71-4bdf-81f3-851c95aeefe1", "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
                 "82597dfb-0ec6-4a77-abaf-e1d6bdd12041", "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
                 "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1");
@@ -74,6 +74,10 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
         var out = new java.util.ArrayList<String>();
         var in = new java.util.ArrayList<String>();
         switch (section.substring(section.indexOf('/') + 1)) {
+            case "j9-g9" -> {
+                // In Sek I alone, year 9 includes b1dcc191 and now its prerequisite, instantaneous rate of change.
+                if (stage.equals("SekI")) in.add("2143e9e8-b176-545b-b2fa-91bbb6c8cf5c");
+            }
             case "he-lower-10-g9-10-1" -> { out.addAll(from101); out.addAll(tasksFrom101); }
             case "he-lower-10-g9-10-3" -> { out.addAll(from103); out.addAll(tasksFrom103); }
             case "he-lower-10-g9-10-4" -> {

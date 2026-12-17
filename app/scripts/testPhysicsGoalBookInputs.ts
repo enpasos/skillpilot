@@ -5574,7 +5574,7 @@ assert.equal(closingOffers, 32)
 assert.equal(parentClosings, 24)
 const beforeMotion = JSON.parse(execFileSync('python3', ['-B', '-c', `
 from generate_hessen_physics_stage_views import DIRECTORY, ROOT
-from test_generate_laender_physics_stage_views import acceleration_prior_bytes, upper_cart_prior_bytes, st_prior_bytes, early_prior_bytes, motion_prior_bytes
+from test_generate_laender_physics_stage_views import preceding_circuit_bytes, acceleration_prior_bytes, upper_cart_prior_bytes, st_prior_bytes, early_prior_bytes, motion_prior_bytes
 import json
 changed, upper, st, early, motion = {}, set(), set(), set(), set()
 additional = {}
@@ -5595,7 +5595,7 @@ for path in sorted(DIRECTORY.glob('*.view.json')):
         motion.add(path.name)
     if current != prior or path.name == 'de-de-gym-seki-physics.view.json':
         changed[name] = prior.decode('utf-8')
-    elif path.read_bytes() != prior:
+    elif preceding_circuit_bytes(name) != prior:
         # Acceleration also changed views that retained the old cart placements.
         additional[name] = prior.decode('utf-8')
 # Keep every predecessor pinned, including the national chapter now shown in E.
@@ -5623,7 +5623,7 @@ assert len(changed) == 74 + 1 and len(additional) == 13
 print(json.dumps({**changed, **additional}, ensure_ascii=False))
 `], { cwd: resolve(repoRoot, 'scripts'), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })) as Record<string, string>
 assert.equal(Object.keys(beforeMotion).length, 74 + 1 + 13)
-const rawAtSlit = (path: string) => beforeMotion[path] ?? readFileSync(resolve(repoRoot, path), 'utf8')
+const rawAtSlit = (path: string) => beforeMotion[path] ?? physicsViewBeforeCircuits(repoRoot, readFileSync(resolve(repoRoot, path), 'utf8'))
 // Single slit (#232). Undo placement changes before reading the exact C14, C2 and Bell bytes.
 const slitPlaces = readJson<HessenRelocationReceipt>(
   'curricula/DE/Gymnasium/quality/learning-units/math-physics-single-slit-232-20261212-v1/reference-place-successor.actual.json')
