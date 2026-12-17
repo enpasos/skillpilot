@@ -1245,6 +1245,102 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "pdfPath": "/comics/linear-algebra/u10/u10-08-difference-equations.en.oer.pdf"
       }
     }
+  },
+  {
+    "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Exponentialfunktion e^(λt) & ihre Ableitung: Warum entscheidet hier λ < 0 statt |λ| < 1 über das Abklingen?",
+        "path": "/comics/linear-algebra/u11/exponential",
+        "pdfPath": "/comics/linear-algebra/u11/u11-01-exponential.de.oer.pdf"
+      },
+      "en": {
+        "title": "The Exponential exp(λt) & Its Rate of Change: Why Does λ < 0 Decide Decay Here Instead of |λ| < 1?",
+        "path": "/comics/linear-algebra/u11/exponential/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-01-exponential.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Systeme du/dt = A·u lösen: Wie entkoppeln Eigenvektoren die Zeit – und warum reicht Spur(A) < 0 nicht für Stabilität?",
+        "path": "/comics/linear-algebra/u11/solve-system",
+        "pdfPath": "/comics/linear-algebra/u11/u11-02-solve-system.de.oer.pdf"
+      },
+      "en": {
+        "title": "Solving Systems du/dt = A·u: How Do Eigenvectors Uncouple Time — and Why Isn't trace(A) < 0 Enough for Decay?",
+        "path": "/comics/linear-algebra/u11/solve-system/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-02-solve-system.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Matrixexponential eᴬᵗ = S · exp(Λt) · S⁻¹: Warum nie eintragsweise – und wieso ist eᴬᵗ immer invertierbar?",
+        "path": "/comics/linear-algebra/u11/matrix-exponential",
+        "pdfPath": "/comics/linear-algebra/u11/u11-03-matrix-exponential.de.oer.pdf"
+      },
+      "en": {
+        "title": "Matrix Exponential eᴬᵗ = S · exp(Λt) · S⁻¹: Why Never Entrywise — and Why Is eᴬᵗ Always Invertible?",
+        "path": "/comics/linear-algebra/u11/matrix-exponential/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-03-matrix-exponential.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gleichungen 2. Ordnung y'' + by' + ky = 0: Wie macht u = (y', y) daraus ein 2×2-System erster Ordnung?",
+        "path": "/comics/linear-algebra/u11/second-order",
+        "pdfPath": "/comics/linear-algebra/u11/u11-04-second-order.de.oer.pdf"
+      },
+      "en": {
+        "title": "Second-Order Equations y'' + by' + ky = 0: How Does u = (y', y) Turn Them Into a 2×2 First-Order System?",
+        "path": "/comics/linear-algebra/u11/second-order/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-04-second-order.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Markov-Matrizen & Eigenwert 1: Warum ist A − I ohne Determinante singulär – und warum ist (1,…,1) selten der Eigenvektor?",
+        "path": "/comics/linear-algebra/u11/markov-matrices",
+        "pdfPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.de.oer.pdf"
+      },
+      "en": {
+        "title": "Markov Matrices & Eigenvalue 1: Why Is A − I Singular Without a Determinant — and Why Isn't (1,…,1) the Eigenvector?",
+        "path": "/comics/linear-algebra/u11/markov-matrices/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-05-markov-matrices.en.oer.pdf"
+      }
+    }
+  },
+  {
+    "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Stationäre Verteilung von uₖ₊₁ = A·uₖ: Wie gleichen sich Flüsse aus – und wann konvergiert eine Markov-Kette?",
+        "path": "/comics/linear-algebra/u11/markov-steady-state",
+        "pdfPath": "/comics/linear-algebra/u11/u11-06-markov-steady-state.de.oer.pdf"
+      },
+      "en": {
+        "title": "Steady State of uₖ₊₁ = A·uₖ: How Do Flows Balance — and When Does a Markov Chain Converge?",
+        "path": "/comics/linear-algebra/u11/markov-steady-state/en",
+        "pdfPath": "/comics/linear-algebra/u11/u11-06-markov-steady-state.en.oer.pdf"
+      }
+    }
   }
 ]
 
@@ -1397,6 +1493,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/linear-algebra/u10",
       "en": "/comics/linear-algebra/u10/en"
+    },
+    "coursePaths": {
+      "de": "/comics/linear-algebra",
+      "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "59134b59-0941-5d10-b1be-d343c6ba8b77",
+    "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/linear-algebra/u11",
+      "en": "/comics/linear-algebra/u11/en"
     },
     "coursePaths": {
       "de": "/comics/linear-algebra",
