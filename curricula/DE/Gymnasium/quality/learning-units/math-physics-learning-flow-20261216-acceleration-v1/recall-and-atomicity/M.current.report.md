@@ -39,18 +39,18 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 
 | Scope | View | Visible goals | Visible memory goals | Checked memory-required goals | Missing visible memory goals |
 | --- | --- | --- | --- | --- | --- |
-| Physik Gymnasium GK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-gk.view.json` | 572 | 5 | 123 | 0 |
-| Physik Gymnasium LK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-lk.view.json` | 663 | 5 | 142 | 0 |
-| Physik Gymnasium LK (DE-SN) | `curricula/DE/Gymnasium/composition-views/physik/de-sn-lk.view.json` | 611 | 5 | 143 | 0 |
-| Physik Gymnasium LK (DE-MV) | `curricula/DE/Gymnasium/composition-views/physik/de-mv-lk.view.json` | 599 | 6 | 141 | 0 |
+| Physik Gymnasium GK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-gk.view.json` | 573 | 5 | 123 | 0 |
+| Physik Gymnasium LK (DE-HE) | `curricula/DE/Gymnasium/composition-views/physik/de-he-lk.view.json` | 664 | 5 | 142 | 0 |
+| Physik Gymnasium LK (DE-SN) | `curricula/DE/Gymnasium/composition-views/physik/de-sn-lk.view.json` | 612 | 5 | 143 | 0 |
+| Physik Gymnasium LK (DE-MV) | `curricula/DE/Gymnasium/composition-views/physik/de-mv-lk.view.json` | 600 | 6 | 141 | 0 |
 | Physik Gymnasium Sek II GK (DE-HB) | `curricula/DE/Gymnasium/composition-views/physik/de-hb-sekii-gk.view.json` | 386 | 7 | 123 | 0 |
 | Physik Gymnasium Sek II LK (DE-HB) | `curricula/DE/Gymnasium/composition-views/physik/de-hb-sekii-lk.view.json` | 472 | 7 | 140 | 0 |
 | Physik Gymnasium Sek II GK (DE-NI) | `curricula/DE/Gymnasium/composition-views/physik/de-ni-sekii-gk.view.json` | 382 | 6 | 119 | 0 |
 | Physik Gymnasium Sek II LK (DE-NI) | `curricula/DE/Gymnasium/composition-views/physik/de-ni-sekii-lk.view.json` | 468 | 6 | 136 | 0 |
 | Physik Gymnasium Sek II GK (DE-NW) | `curricula/DE/Gymnasium/composition-views/physik/de-nw-sekii-gk.view.json` | 381 | 6 | 121 | 0 |
 | Physik Gymnasium Sek II LK (DE-NW) | `curricula/DE/Gymnasium/composition-views/physik/de-nw-sekii-lk.view.json` | 467 | 6 | 138 | 0 |
-| Physik Gymnasium GK (DE) | `curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-gk.view.json` | 532 | 6 | 106 | 0 |
-| Physik Gymnasium LK (DE) | `curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-lk.view.json` | 619 | 6 | 124 | 0 |
+| Physik Gymnasium GK (DE) | `curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-gk.view.json` | 533 | 6 | 106 | 0 |
+| Physik Gymnasium LK (DE) | `curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-lk.view.json` | 620 | 6 | 124 | 0 |
 
 ## Memory-Required Goals
 

@@ -2444,6 +2444,27 @@ function h2CurrentClosureIds(goalId: string, historicalIds: string[]): string[] 
   assert(!historicalIds.includes(h2FunctionAtomId), goalId)
   return [...historicalIds, h2FunctionAtomId].sort(compareCodePoints)
 }
+// Only gravitation and thermodynamics reach the revised calculus prerequisites.
+// Check the complete S1.07 sets first. Path A adds the qualitative rate and
+// two algebra skills for limits. Only thermodynamics loses elementary derivatives.
+function currentW1ClosureIds(goalId: string, historicalIds: string[]): string[] {
+  const prior = w1AccelerationClosureIds(goalId, h2CurrentClosureIds(goalId, historicalIds))
+  if (goalId !== vectorE2ExamId && goalId !== h2ThermodynamicsId) return prior
+  assert.equal(w1RowDigest(prior), goalId === vectorE2ExamId
+    ? '0f4c24a6b83b9336f8b5648eb23663ceef8cf71f22ac71b2d330a5d19bb03941'
+    : '8c9a19399666d45cf08285cfad6d22615a557017e9ea923336931e9354c5a361', goalId)
+  const ids = new Set(prior)
+  if (goalId === h2ThermodynamicsId) assert(ids.delete('858113c5-e53b-57bb-b01f-ba95c3ddcb6f'), goalId)
+  for (const id of [
+    '2143e9e8-b176-545b-b2fa-91bbb6c8cf5c', // instantaneous rate of change
+    'c420e0be-1e74-4050-834c-d8da7f41095a', // rational expressions
+    'e322310f-f33a-485d-bc23-2412a6b8fa12', // binomial identities
+  ]) {
+    assert(!ids.has(id), goalId)
+    ids.add(id)
+  }
+  return [...ids].sort(compareCodePoints)
+}
 for (const [index, closure] of forcePreparation.closures.entries()) {
   assert.deepEqual(closure.beforeIds, arrowPreparation.closures[index].currentIds)
   assert.deepEqual(closure.removed, [])
@@ -2455,8 +2476,7 @@ for (const [index, closure] of forcePreparation.closures.entries()) {
   const hasVectorSuccessor = closure.goalId === vectorE2ExamId
   if (hasVectorSuccessor) assert.deepEqual(closure.currentIds, vectorE2Preparation.previousIds)
   assert.deepEqual([...actual.atomicGoalIds].sort(compareCodePoints),
-    w1AccelerationClosureIds(closure.goalId,
-      h2CurrentClosureIds(closure.goalId, hasVectorSuccessor ? vectorE2Preparation.currentIds : closure.currentIds)), closure.goalId)
+    currentW1ClosureIds(closure.goalId, hasVectorSuccessor ? vectorE2Preparation.currentIds : closure.currentIds), closure.goalId)
 }
 // Per pin: a goal with its frozen raw digest keeps the source-stage statement
 // and must keep its frozen normalized digest too (normalization drift fails);
@@ -2483,7 +2503,7 @@ for (const kind of ['assessments', 'rejected'] as const) {
     const force = forcePreparation.closures.find(receipt => receipt.goalId === row.goalId)!
     const currentIds = row.goalId === vectorE2ExamId ? vectorE2Preparation.currentIds : force.currentIds
     const vectorDelta = row.goalId === vectorE2ExamId ? vectorE2Added.length - vectorE2Removed.length : 0
-    const current = w1AccelerationClosureIds(row.goalId, h2CurrentClosureIds(row.goalId, currentIds))
+    const current = currentW1ClosureIds(row.goalId, currentIds)
     assert.equal(actual.atomicGoalIds.size, row.currentCount + arrow.added.length + force.added.length + vectorDelta + (current.length - currentIds.length))
     assert.deepEqual([...actual.atomicGoalIds].sort(compareCodePoints), current, row.goalId)
   }
@@ -3384,13 +3404,35 @@ const accelerationMathEdges = [
 ] as const
 const priorForeignEdges = new Set(foreignRequiresEdges.map(({ ownerId, goalId }) => ownerId + '>' + goalId))
 assert.equal(priorForeignEdges.size, foreignRequiresEdges.length)
+// Replay Path A before S1.07. Match each edge, including the owner, so a
+// swap between tasks cannot preserve the proof by keeping the same totals.
+assert.equal(foreignRequiresEdges.length, 180)
+for (const [ownerId, goalId] of [
+  ['09f2cdbd-64e0-55d2-ada7-1190f4fd50df', 'd0a9e407-e654-5940-958f-6f608bf3d654'],
+  [RESISTANCE_ATLAS_TARGET, 'c1f50bcc-7848-4e49-b9de-0ec030cc6bca'],
+  [DISCHARGE_ATLAS_TARGET, '269675a9-13cd-4a3a-ab75-63794f5c9710'],
+  [DISCHARGE_ATLAS_TARGET, '781f133a-08bb-54b9-8fda-efa2f8f9b12c'],
+  ['cf93e0c9-f911-5305-af90-07dbb5c9f6fa', '350fc8b1-ead0-4239-b28a-217cbd3bd1c3'],
+  ['cf93e0c9-f911-5305-af90-07dbb5c9f6fa', 'ece68088-71a8-466b-874c-09e6baac19fc'],
+]) assert(priorForeignEdges.delete(ownerId + '>' + goalId), ownerId)
+for (const edge of [
+  '09f2cdbd-64e0-55d2-ada7-1190f4fd50df>ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75',
+  'e359f8bb-6106-44aa-9edf-694528d2d2a9>2c4830e6-a8d5-48d0-9202-3b7d18a419c2',
+]) {
+  assert(!priorForeignEdges.has(edge), edge)
+  priorForeignEdges.add(edge)
+}
+assert.equal(priorForeignEdges.size, 176)
+assert.equal(w1RowDigest([...priorForeignEdges].sort()), '2b570320f0d3dbc5c856863045309e943ece8f86507ef286964ac243fb0f637b')
+const accelerationForeignGoals = new Set([...priorForeignEdges].map(edge => edge.split('>')[1]))
+assert.equal(accelerationForeignGoals.size, 63)
+assert.equal([...accelerationForeignGoals].filter(id => mathGoalIds.has(id)).length, 62)
 for (const [ownerId, goalId] of accelerationMathEdges) assert(priorForeignEdges.delete(ownerId + '>' + goalId), ownerId)
 const priorFunctionEdge = 'e4b38061-1f28-43ad-8371-a3e7c0e81856>c65ecabf-d00b-4e2d-99ae-b64692325ffb'
 assert(!priorForeignEdges.has(priorFunctionEdge))
 priorForeignEdges.add(priorFunctionEdge)
 assert.equal(priorForeignEdges.size, 168)
 assert.equal(w1RowDigest([...priorForeignEdges].sort()), '916699266ccd12bf3c9ec83719e219df4d43fe36feca28e4df16512a5814f998')
-assert.equal(foreignRequiresEdges.length, 176)
 for (const [ownerId, required] of [
   ['4a7cbe83-b694-57d3-85ce-1eeca418daaf', ['f2e42af5-67a6-477e-82ea-e65b09cc6cb3']],
   ['f6a3a602-1e45-5018-b0ff-3d49933cf634', ['c8818eae-0c4d-4fa1-9085-04a9c95a668b']],
@@ -3416,10 +3458,10 @@ foreignRequiresEdges.forEach(({ ownerId, goalId }) => {
 // replace direct Pythagoras (4d78bbcc), which remains reachable through the planar norm.
 assert.equal(
   new Set(foreignRequiresEdges.map(({ goalId }) => goalId)).size,
-  63,
-  'Physics directly requires 62 Mathematics atoms and one Chemistry atom',
+  68,
+  'Physics directly requires 67 Mathematics atoms and one Chemistry atom',
 )
-assert.equal(new Set(foreignRequiresEdges.filter(({ goalId }) => mathGoalIds.has(goalId)).map(({ goalId }) => goalId)).size, 62)
+assert.equal(new Set(foreignRequiresEdges.filter(({ goalId }) => mathGoalIds.has(goalId)).map(({ goalId }) => goalId)).size, 67)
 assert.deepEqual(foreignRequiresEdges.filter(({ goalId }) => chemistryGoalIds.has(goalId)), [
   { ownerId: 'db47ac91-7bb0-5ba3-b39d-e2d6fc98396e', goalId: '5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf' },
 ])

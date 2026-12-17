@@ -55,7 +55,7 @@ def structure(identifier, label, children):
 class Normalizer:
     path_closings = ()
 
-    def __init__(self, root=ROOT):
+    def __init__(self, root=ROOT, *, before_path_a=None):
         self.root = Path(root)
         self.goals = {}
         self.he_introductory_analysis = read(self.root / 'app/scripts/config/math-he-e-analysis-groups.json')
@@ -70,9 +70,18 @@ class Normalizer:
         self.published_excerpts = path_review['publishedExcerpts']
         self.path_previous_requires = {row['goalId']: row['previous']['requires'] for row in path_review['changes']
                                        if 'requires' in row['previous']}
+        if before_path_a is not None:
+            digest = hashlib.sha256(encode(before_path_a).encode()).hexdigest()
+            if digest != path_review['previousCatalogSha256WithoutLearningUnits']:
+                raise ValueError('Unverified Mathematics duration predecessor')
+            self.path_closings = ()
+            self.path_previous_requires = {}
         self.math_atoms = set()
         for path in (self.root / 'curricula/DE/Gymnasium/canonical').glob('*.json'):
-            goals = read(path).get('goals', [])
+            if before_path_a is not None and path.name == 'DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json':
+                goals = before_path_a['goals']
+            else:
+                goals = read(path).get('goals', [])
             self.goals.update({g['id']: g for g in goals})
             if 'MATHEMATIK' in path.name:
                 self.math_atoms.update(g['id'] for g in goals if not g.get('contains'))
@@ -3584,6 +3593,16 @@ class Normalizer:
         return view
 
 
+def normalize_duration_batch(batch, *, before_path_a=None):
+    normalizer = Normalizer(before_path_a=before_path_a)
+    normalizer.full_view_inputs.update({view['viewId']: view for view in batch})
+    result = [normalizer.normalize(view) for view in batch]
+    if normalizer.order_conflicts or normalizer.learning_window_conflicts:
+        conflict = (normalizer.order_conflicts or normalizer.learning_window_conflicts)[0]
+        raise ValueError(f'Cannot reconstruct Mathematics duration order: {conflict}')
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
@@ -3593,7 +3612,16 @@ def main():
     parser.add_argument('--report', type=Path)
     parser.add_argument('--stdin', action='store_true', help='Normalize a JSON array supplied on stdin; write only JSON on stdout.')
     parser.add_argument('--from-authority', action='store_true', help='Regenerate the 70 genuine base views from their pinned original authoring inputs; duration and new stage excerpts are separate generator outputs.')
+    parser.add_argument('--duration-replay', action='store_true',
+                        help='Read duration views and the verified Mathematics catalog before path A on stdin.')
     args = parser.parse_args()
+    if args.duration_replay:
+        data = json.load(sys.stdin)
+        # Rebuild the published learning places before applying new requirements.
+        # Each pass derives its own indexes and receives the matching full HE views.
+        previous = normalize_duration_batch(data['views'], before_path_a=data['beforePathA'])
+        print(encode(normalize_duration_batch(previous)), end='')
+        return
     normalizer = Normalizer()
     if args.stdin:
         batch = json.load(sys.stdin)

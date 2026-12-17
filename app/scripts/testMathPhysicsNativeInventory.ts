@@ -123,8 +123,8 @@ assert.equal(deckReferences, inventory.summary.deckReferences)
 const circuitDecks = [
   ['69f0038a-6e2b-55b5-8ff0-d2ea8852e793', 'fields_q1', Array.from({ length: 14 }, (_, i) =>
     'physics_q1_c' + String(i + 1).padStart(2, '0'))],
-  ['616e5896-9ad0-53a4-96ca-4c941aebe431', 'resistance_pairs', ['physics_resistance_pairs_state']],
-  ['3701f1c3-aa3d-59e9-8cfc-cac6df053f0c', 'discharge_record', ['physics_discharge_record_tail']],
+  ['616e5896-9ad0-53a4-96ca-4c941aebe431', 'resistance_pairs', ['physics_resistance_pairs_state', 'physics_resistance_pairs_ammeter']],
+  ['3701f1c3-aa3d-59e9-8cfc-cac6df053f0c', 'discharge_record', ['physics_discharge_record_tail', 'physics_discharge_record_capacitance']],
 ] as const
 assert.equal(inventory.summary.memoryGoals, 15 + 2)
 assert.equal(inventory.summary.deckReferences, 26 + 5)

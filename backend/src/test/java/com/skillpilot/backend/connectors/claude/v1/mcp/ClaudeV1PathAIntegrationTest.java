@@ -68,7 +68,8 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
             Map.entry(TANGENT_CARD, "bf8517a9"), Map.entry("physics_motion_mean_acceleration_sign", "19872eeb"),
             Map.entry("math_analysis_c04", "d0a9e407"), Map.entry("math_analysis_c15", "b9bbd2a8"),
             Map.entry("math_analysis_c20", "ece68088"), Map.entry("math_analysis_c21", "23c8b5f9"),
-            Map.entry("physics_resistance_pairs_state", "14fc5a25"), Map.entry("physics_discharge_record_tail", "6d9cfc4f"));
+            Map.entry("physics_resistance_pairs_ammeter", "f1a078ae"), Map.entry("physics_resistance_pairs_state", "14fc5a25"),
+            Map.entry("physics_discharge_record_capacitance", "9f59a088"), Map.entry("physics_discharge_record_tail", "6d9cfc4f"));
     private final Map<String, String> ids = new LinkedHashMap<>();
     private final Set<String> done = new LinkedHashSet<>();
     private final Set<String> reviewed = new LinkedHashSet<>();
@@ -196,9 +197,12 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
         masteries.saveAllAndFlush(prior.stream().map(pre -> new Mastery(saved, pre, 1.0)).toList());
         var before = learnerService.getMastery(learnerId);
         for (String goal : order) assertThat(before.getOrDefault(goal, 0.0)).as(goal).isZero();
-        for (String deck : List.of("616e5896", "3701f1c3", "327d1635")) {
-            assertThat(learnerService.getClientState(learnerId, id(deck)).lockedCardIds()).hasSize(1);
-        }
+        assertThat(learnerService.getClientState(learnerId, id("616e5896")).lockedCardIds())
+                .containsExactly("physics_resistance_pairs_state", "physics_resistance_pairs_ammeter");
+        assertThat(learnerService.getClientState(learnerId, id("3701f1c3")).lockedCardIds())
+                .containsExactly("physics_discharge_record_tail", "physics_discharge_record_capacitance");
+        assertThat(learnerService.getClientState(learnerId, id("327d1635")).lockedCardIds())
+                .containsExactly("physics_motion_mean_acceleration_sign");
         // Only IDs, no card contents or answers, are used to limit the shared practice helper.
         for (String target : scope.seedAtomicGoalIds()) {
             var goal = graph.get(target);
