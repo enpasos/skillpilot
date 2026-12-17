@@ -188,10 +188,10 @@ test('a single arrow leaves and enters a card at the middle of its side, also be
 })
 
 test('an order without an arrow never joins the routes of two arrows', async () => {
-  // The board of Part II of the linear algebra course: four units in declared order, two goals that follow the last
-  // unit d, one goal v that follows the unit c, a deck and the exam of the three goals. All goals stand behind d.
-  // Routed as an edge that shared the ports of drawn arrows, the order between d and v once joined the arrow from
-  // c to v and an arrow from d into one line with a common trunk.
+  // A course part with four units in declared order, two goals that follow the last unit d, one goal v that follows
+  // the unit c, a deck and the exam of the three goals. The board draws its whole modelled order, so v stands as early
+  // as c allows, and the deck, which no arrow reaches, stands in the last layer. Routed as an edge that shared the ports
+  // of drawn arrows, an order between d and v once joined the arrow from c to v and an arrow from d into one line.
   const unit = id => ({ ...goal(id, 'unit'), children: [`${id}-goal`] })
   const arrow = (source, target, unitOrder) => ({ source, target, kind: unitOrder ? 'summary' : 'requirement', provenance: [], ...(unitOrder && { unitOrder }) })
   const fixture = { entries: { board: { ...goal('board', 'unit'), children: ['open', 'a', 'b', 'c', 'd', 'p', 'q', 'v', 'deck', 'exam'],
@@ -210,13 +210,14 @@ test('an order without an arrow never joins the routes of two arrows', async () 
     verifySeparateRoutes(layout)
     const axis = direction === 'RIGHT' ? 'x' : 'y'
     const size = direction === 'RIGHT' ? NODE_WIDTH : NODE_HEIGHT
-    for (const [first, second] of [['open', 'a'], ['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'p'], ['d', 'q'], ['d', 'v'], ['d', 'deck'], ['v', 'exam']]) {
+    for (const [first, second] of [['open', 'a'], ['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'p'], ['d', 'q'], ['c', 'v'], ['d', 'deck'], ['v', 'exam']]) {
       assert.ok(layout.positions[first][axis] + size <= layout.positions[second][axis], `${direction}: ${first} before ${second}`)
     }
-    assert.deepEqual(['q', 'v', 'deck'].map(id => layout.positions[id][axis]), Array(3).fill(layout.positions.p[axis]),
-      `${direction}: the goals and the deck share the layer behind the last unit`)
+    assert.equal(layout.positions.q[axis], layout.positions.p[axis], `${direction}: the goals behind the last unit share a layer`)
+    assert.equal(layout.positions.v[axis], layout.positions.d[axis], `${direction}: a goal stands as early as its unit allows`)
+    assert.equal(layout.positions.deck[axis], layout.positions.exam[axis], `${direction}: the deck stands in the last layer`)
   }
-  // Two goals behind the last unit c that follow the earlier units a and b: with shared ports the two arrows ran
+  // Two goals that follow the earlier units a and b, not the last unit c: with shared ports the two arrows once ran
   // together along one line.
   const fan = { entries: { board: { ...goal('board', 'unit'), children: ['open', 'a', 'b', 'c', 'x', 'deck'], declaredChildOrder: true,
     orientationGoalId: 'open', boardOrder: true }, open: goal('open'), a: unit('a'), b: unit('b'), c: unit('c'), x: goal('x'), deck: goal('deck', 'memory') },
@@ -226,6 +227,6 @@ test('an order without an arrow never joins the routes of two arrows', async () 
     const layout = await computeLearningScopeLayout(elk, fan, 'board', direction)
     verifySeparateRoutes(layout)
     const axis = direction === 'RIGHT' ? 'x' : 'y'
-    assert.ok(layout.positions.c[axis] < layout.positions.x[axis] && layout.positions.c[axis] < layout.positions.deck[axis])
+    assert.ok(layout.positions.b[axis] < layout.positions.x[axis] && layout.positions.a[axis] < layout.positions.deck[axis])
   }
 })

@@ -2468,6 +2468,7 @@ public class LearnerService {
     @Transactional(readOnly = true)
     public ClientStateSnapshot getClientState(String skillpilotId, String nodeId) {
         ensureLearnerExists(skillpilotId);
+        nodeId = RecutGoalIds.deckSuccessor(nodeId);
         SrsCardStateStore.NodeState stored = loadCardNode(skillpilotId, nodeId);
         DeckCardLocks locks = deckCardLocks(getLearner(skillpilotId), nodeId);
         return new ClientStateSnapshot(stored.updatedAt(), stored.readable(),
@@ -2509,6 +2510,8 @@ public class LearnerService {
         if (request == null) {
             return new ClientStateResponse("ok", Instant.now(), 0);
         }
+        // A client that still names a deck the cut of a course removed writes to the deck that holds its cards today.
+        nodeId = RecutGoalIds.deckSuccessor(nodeId);
 
         SrsCardStateStore.NodeState existing = loadCardNode(skillpilotId, nodeId);
         Instant currentUpdatedAt = existing.updatedAt();
@@ -5259,12 +5262,15 @@ public class LearnerService {
         return getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum()).courseExcludedGoalIds();
     }
 
-    /** Catalog retirements and assessments retained only for history in the learner's matched view. */
+    /**
+     * Catalog retirements, the goals a cut removed from the catalog ({@link RecutGoalIds}), and assessments retained
+     * only for history in the learner's matched view.
+     */
     private Set<String> catalogRetiredGoalIds(Learner learner, String landscapeId) {
         SkillLandscape landscape = landscapeId == null ? null : landscapeService.getById(landscapeId);
         if (landscape == null || landscape.getGoals() == null) return Set.of();
         Set<String> globallyRetired = retiredGoalIdsByLandscape.computeIfAbsent(landscape, loaded -> {
-            Set<String> ids = new HashSet<>();
+            Set<String> ids = new HashSet<>(RecutGoalIds.removedGoalIds(loaded.getLandscapeId()));
             for (LearningGoal goal : loaded.getGoals()) {
                 if (catalogRetiredAtom(goal)) {
                     ids.add(goal.getId());
@@ -17592,6 +17598,26 @@ public class LearnerService {
         return portable == null ? Map.of() : portable.states();
     }
 
+    /**
+     * The card states of a backup under the deck that holds the cards today: the cards of a deck the cut of a course
+     * removed are read under its successor ({@link RecutGoalIds#deckSuccessor}), and a card the successor itself holds
+     * in the backup keeps that state.
+     */
+    static Map<String, Map<String, Object>> withDeckSuccessors(Map<String, Map<String, Object>> states) {
+        if (states.keySet().stream().allMatch(node -> Objects.equals(RecutGoalIds.deckSuccessor(node), node))) return states;
+        Map<String, Map<String, Object>> current = new LinkedHashMap<>();
+        states.forEach((node, cards) -> {
+            if (Objects.equals(RecutGoalIds.deckSuccessor(node), node)) current.put(node, new LinkedHashMap<>(cards));
+        });
+        states.forEach((node, cards) -> {
+            String successor = RecutGoalIds.deckSuccessor(node);
+            if (Objects.equals(successor, node)) return;
+            Map<String, Object> merged = current.computeIfAbsent(successor, ignored -> new LinkedHashMap<>());
+            cards.forEach(merged::putIfAbsent);
+        });
+        return current;
+    }
+
     private Map<String, Map<String, Object>> preparePortableSrsRestore(
             Learner learner, Map<String, Map<String, Object>> states) {
         Map<String, Map<String, Object>> prepared = new LinkedHashMap<>();
@@ -17667,7 +17693,7 @@ public class LearnerService {
 
         LearnerDataDTO data = signedData.data();
         // Validate the entire card restoration contract before the first mutation.
-        Map<String, Map<String, Object>> importedSrs = validatePortableSrsImport(data);
+        Map<String, Map<String, Object>> importedSrs = withDeckSuccessors(validatePortableSrsImport(data));
         Learner existing = learnerRepository.findBySkillpilotIdForUpdate(skillpilotId)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Learner not found"));
         Map<String, Map<String, Object>> restoredSrs = preparePortableSrsRestore(existing, importedSrs);

@@ -16,6 +16,8 @@ import { useMapWheel } from './useMapWheel'
 import { readMapDirection, readMapWrap, writeMapDirection, writeMapWrap } from './mapViewSettings'
 import { layoutLearningScope, NARROW_NODE_SIZE, NODE_HEIGHT, NODE_WIDTH, restartLearningScopeLayoutWorker, type LayoutDirection,
   type LearningScopeLayout } from './layoutLearningScope'
+import type { LearningBoxSize } from './layoutTypes'
+import { boardBoxSize } from './boxSize'
 import { ElkRoutedEdge } from './ElkRoutedEdge'
 import { mapEntryPath } from './mapEntryPath'
 import { getLearningScopeRelations } from './scopeRelations'
@@ -25,7 +27,8 @@ import './learningUnitMap.css'
 
 const nodeTypes = { learningUnit: MapNode }
 const edgeTypes = { routed: ElkRoutedEdge }
-const NODE_SIZE = { width: NODE_WIDTH, height: NODE_HEIGHT }
+const NODE_SIZE: LearningBoxSize = { width: NODE_WIDTH, height: NODE_HEIGHT, titleLines: 3 }
+const NARROW_SIZE: LearningBoxSize = { ...NARROW_NODE_SIZE, titleLines: 3 }
 type Example = { id: string; label: string }
 type MapProps = {
   fixture: LearningMapFixture
@@ -110,12 +113,12 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   const [wrap, setWrap] = useState(readMapWrap)
   const toggleWrap = () => { writeMapWrap(!wrap); setWrap(!wrap) }
   const singleColumn = narrowScreen && direction === 'DOWN'
-  const nodeSize = narrowScreen ? NARROW_NODE_SIZE : NODE_SIZE
   const arrangementKey = [direction, narrowScreen && 'narrow', !wrap && 'one-row'].filter(Boolean).join(':')
   /** The whole board is being put on one page: every box is drawn, without a selection. */
   const [sheet, setSheet] = useState<'file' | 'paper' | null>(null)
   const [sheetError, setSheetError] = useState(false)
-  const [layout, setLayout] = useState<{ fixture: LearningMapFixture; key: string; data: LearningScopeLayout } | null>(null)
+  const [layout, setLayout] = useState<{ fixture: LearningMapFixture; key: string; data: LearningScopeLayout; box: LearningBoxSize } | null>(null)
+  const nodeSize = layout?.box ?? (narrowScreen ? NARROW_SIZE : NODE_SIZE)
   const canvasWidth = useStore(state => state.width)
   const canvasHeight = useStore(state => state.height)
   const assessmentScope = assessmentContext?.scopeGoalId
@@ -198,13 +201,14 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     const timeout = window.setTimeout(() => {
       if (current) setLayoutError(language === 'en' ? 'Arranging the map is taking longer than expected.' : 'Das Anordnen der Karte dauert länger als erwartet.')
     }, 15000)
+    const box = boardBoxSize(visibleIds.map(id => fixture.entries[id].title), narrowScreen)
     void layoutLearningScope(fixture, nav.scopeId, direction,
-      { wrap, singleColumn, nodeWidth: nodeSize.width, nodeHeight: nodeSize.height }).then(data => {
-      if (current) { setLayout({ fixture, key: layoutKey, data }); setLayoutError(null) }
+      { wrap, singleColumn, nodeWidth: box.width, nodeHeight: box.height }).then(data => {
+      if (current) { setLayout({ fixture, key: layoutKey, data, box }); setLayoutError(null) }
     }).catch(() => { if (current) setLayoutError(language === 'en' ? 'The map could not be arranged.' : 'Die Karte konnte nicht angeordnet werden.') })
       .finally(() => window.clearTimeout(timeout))
     return () => { current = false; window.clearTimeout(timeout) }
-  }, [active, fixture, nav.scopeId, direction, wrap, singleColumn, nodeSize, layoutKey, layoutAttempt, language])
+  }, [active, fixture, nav.scopeId, visibleIds, direction, wrap, singleColumn, narrowScreen, layoutKey, layoutAttempt, language])
 
   const highlight = useCallback((id: string) => {
     if (!visible.has(id)) return
@@ -389,9 +393,9 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     const assessmentPeer = entry.kind === 'assessment' && inspected?.kind === 'assessment'
     // ReactFlow preserves measured handles across data updates when the fixed ELK dimensions stay set.
     return { id, type: 'learningUnit', position: activeLayout.positions[id],
-      ...nodeSize, measured: nodeSize, draggable: false, selectable: false,
+      width: nodeSize.width, height: nodeSize.height, measured: nodeSize, draggable: false, selectable: false,
       data: { entry, childCount: entry.children?.length ?? 0, contentLabel: learnerProgress ? undefined : entryContentLabel(fixture, id, language),
-        ports: activeLayout.ports[id], active: selectedId === id,
+        ports: activeLayout.ports[id], titleLines: nodeSize.titleLines, active: selectedId === id,
         progress: learnerProgress?.[id], activeLearningGoal: activeGoalId === id, focusRegion: getFocusRegion?.(id),
         unitEntry: id === scope.orientationGoalId, language,
         related: selectedId !== id && related.has(id), muted: !!selectedId && !related.has(id) && !goalAction && !assessmentPeer,
@@ -582,7 +586,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
             proOptions={{ hideAttribution: true }} preventScrolling>
             <Background variant={BackgroundVariant.Dots} gap={24} size={0.65} color="var(--lum-dots)" />
           </ReactFlow>
-          {outside && railAnchor && <OutsideConnectionRails key={selectedId} connections={outside} anchor={narrowScreen ? null : railAnchor}
+          {outside && railAnchor && <OutsideConnectionRails key={selectedId} connections={outside} anchor={narrowScreen ? null : { x: railAnchor.x, y: railAnchor.y + nodeSize.height / 2 }}
             learnerProgress={learnerProgress} activeGoalId={activeGoalId} getFocusRegion={getFocusRegion} language={language} onJump={jumpTo} />}
         </div>
         {layoutError && <div className="lum-layout-error" role="alert" data-testid="learner-map-layout-error"><p>{layoutError}</p>

@@ -51,18 +51,20 @@ class RepositoryLearningUnitQualityAwardsTest {
                 .put("mode", "standaloneCatalog").put("awardedM8", true)
                 .put("contentSha256", profile.path("contentSha256").textValue())
                 .put("baselineSha256", LearningUnitQualityAward.baselineDigest(profile, mapper))
-                .put("projectionSha256", LearningUnitQualityAward.projectionDigest(landscape, mapper));
+                .put("projectionSha256", LearningUnitQualityAward.projectionDigest(landscape, mapper))
+                .put("mapSha256", "sha256:" + "1".repeat(64));
         for (String key : List.of("expectedUnits", "acceptedUnits", "expectedGoals", "verifiedGoals", "assessments",
-                "hardCheckReadyAssessments", "unitsWithBothWalks")) row.put(key, 1);
+                "hardCheckReadyAssessments")) row.put(key, 1);
         row.putArray("unitIds").add("unit");
         row.putArray("assessmentIds").add("exam");
         row.putArray("understandingGoalIds").add("goal");
         row.putArray("openUnitIds");
+        row.putArray("openConditions");
         ObjectNode catalog = (ObjectNode) mapper.readTree(raw);
         catalog.set("courseQualityProfile", profile.deepCopy());
         var inputs = row.putObject("inputs");
-        for (String name : List.of("json/course.json", "json/deck.json", "reviews/units/cases.json", "reviews/units/groups.json",
-                "reviews/units/runs.json", "reviews/understanding/review-index.json", "reviews/recall/decisions.json",
+        for (String name : List.of("json/course.json", "json/deck.json", "reviews/course-map/review.json", "reviews/units/runs.json",
+                "reviews/understanding/review-index.json", "reviews/recall/decisions.json",
                 "goal-visualization-qa.json")) {
             String key = "curricula/test/" + name;
             Path file = repo.resolve(key);
@@ -129,14 +131,15 @@ class RepositoryLearningUnitQualityAwardsTest {
                 r -> r.put("offeringId", "course:BE:GK"),
                 r -> r.put("mode", "repositorySchoolOffering"),
                 r -> r.put("awardedM8", "true"),
-                r -> r.put("unitsWithBothWalks", 0), r -> r.put("verifiedGoals", 0), r -> r.put("hardCheckReadyAssessments", 0),
-                r -> r.putArray("openUnitIds").add("unit"), r -> r.putArray("unitIds").add("unit").add("unit"),
+                r -> r.put("acceptedUnits", 0), r -> r.put("verifiedGoals", 0), r -> r.put("hardCheckReadyAssessments", 0),
+                r -> r.putArray("openUnitIds").add("unit"), r -> r.putArray("openConditions").add("whole"),
+                r -> r.remove("openConditions"), r -> r.put("mapSha256", "unbound"), r -> r.putArray("unitIds").add("unit").add("unit"),
                 r -> r.putArray("assessmentIds").add("other"), r -> r.putArray("understandingGoalIds").add("other"),
                 r -> r.put("projectionSha256", r.path("contentSha256").asText()),
                 r -> r.put("contentSha256", r.path("projectionSha256").asText()),
                 r -> r.put("baselineSha256", r.path("projectionSha256").asText()),
                 r -> r.putObject("inputs"),
-                r -> ((ObjectNode) r.get("inputs")).remove("curricula/test/reviews/units/groups.json"),
+                r -> ((ObjectNode) r.get("inputs")).remove("curricula/test/reviews/course-map/review.json"),
                 r -> ((ObjectNode) r.get("inputs")).put("../outside", r.path("contentSha256").asText()));
         for (var mutation : mutations) {
             var modified = row.deepCopy();

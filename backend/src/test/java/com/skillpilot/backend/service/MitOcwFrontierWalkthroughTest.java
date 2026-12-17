@@ -44,8 +44,9 @@ class MitOcwFrontierWalkthroughTest {
     private static final String LINEAR_ALGEBRA_CURRICULUM_ID = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
     private static final String LANDSCAPE_6_100L = "157803a5-e13c-5ab9-9d9d-fd6a060e6023";
     private static final String LINEAR_ALGEBRA_COURSE_OPENING_ID = "836fcf37-e661-5eeb-926c-b53ae0227ef4";
-    private static final List<String> LINEAR_ALGEBRA_TOP_OPENINGS = List.of(
-            "af04325b-61dd-5b5a-a156-27483f60ec4d",
+    /** The first goal of the refresher U0, which opens without an orientation goal, and the openings of the three parts. */
+    private static final List<String> LINEAR_ALGEBRA_AFTER_OPENING = List.of(
+            "b8e742fe-ead8-519e-aa79-847b9fae6c71",
             "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
             "aafe5810-dc5f-502d-8532-bf36bca29308",
             "40278126-380a-503d-b33d-69461ef8415b");
@@ -149,10 +150,6 @@ class MitOcwFrontierWalkthroughTest {
     }
 
     /**
-     * Since 30 November 2026 the linear algebra course is a learning unit of its own: the start offers
-     * exactly its opening, and after it the openings of U0 and of the three parts.
-     */
-    /**
      * The learning start presets automated QA. Of the university offers only this course reaches
      * it, by its unit gates; the others are experimental (Product Owner, 3 December 2026).
      */
@@ -186,6 +183,11 @@ class MitOcwFrontierWalkthroughTest {
                 .allSatisfy(id -> assertThat(statusById).containsEntry(id, "experimental"));
     }
 
+    /**
+     * Since 30 November 2026 the linear algebra course is a learning unit of its own: the start offers
+     * exactly its opening, and after it, since the cut into building blocks (17 December 2026), the first
+     * goal of U0 and the openings of the three parts.
+     */
     @Test
     void linearAlgebraStartsAtTheCourseOpeningAndThenOffersTheOpeningsOfItsParts() {
         learner.setSelectedCurriculum(LINEAR_ALGEBRA_CURRICULUM_ID);
@@ -193,7 +195,7 @@ class MitOcwFrontierWalkthroughTest {
         assertThat(frontierIds()).containsExactly(LINEAR_ALGEBRA_COURSE_OPENING_ID);
 
         setMasteredGoals(Set.of(LINEAR_ALGEBRA_COURSE_OPENING_ID));
-        assertThat(frontierIds()).containsExactlyInAnyOrderElementsOf(LINEAR_ALGEBRA_TOP_OPENINGS);
+        assertThat(frontierIds()).containsExactlyInAnyOrderElementsOf(LINEAR_ALGEBRA_AFTER_OPENING);
     }
 
     /**
@@ -224,7 +226,8 @@ class MitOcwFrontierWalkthroughTest {
                 assertThat(deck.path("cards").size()).as("%s %s", goal.getId(), source).isPositive();
             }
         }
-        assertThat(deckGoals).isEqualTo(19);
+        // One deck per part since the cut into building blocks (17 December 2026).
+        assertThat(deckGoals).isEqualTo(3);
     }
 
     @Test

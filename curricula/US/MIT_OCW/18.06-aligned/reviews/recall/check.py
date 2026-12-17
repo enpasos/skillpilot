@@ -55,6 +55,11 @@ def review():
             require(child in goals and child not in owners, f'Invalid or repeated unit child: {child}')
             owners[child] = unit['id']
 
+    def inside(unit, child):
+        while child in owners and child != unit:
+            child = owners[child]
+        return child == unit
+
     expected_decks = unique(ledger['decks'], 'id')
     require(decks.keys() == expected_decks.keys(), 'Review every offered deck')
     linked_files = set()
@@ -84,7 +89,7 @@ def review():
                 origins = card['originGoalIds']
                 require(origins and len(set(origins)) == len(origins), f'Invalid origins: {card["id"]}')
                 for origin in origins:
-                    require(origin in lessons and owners[origin] == owners[deck_id],
+                    require(origin in lessons and inside(owners[deck_id], origin),
                             f'Origin is outside the owning unit: {card["id"]}')
                 require(card['tags'] == [f'goal:{origin}' for origin in origins],
                         f'Unexpected selector: {card["id"]}')

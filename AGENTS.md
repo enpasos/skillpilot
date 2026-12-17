@@ -32,9 +32,11 @@ criteria stand in the
 - **Länder.** A Land selects from the canonical course. Reviews of unchanged
   blocks remain valid. Its completeness and order are checked.
 
-The award and display of M8 and M9 are decided and not built. Until they follow, the M8 criteria of
-12 December stay in force for the existing award of Linear Algebra. Its new
-rules start together with its new cut in the app. Read an earlier decision
+Built for Linear Algebra: the central award gives M8 by these rules
+(`learning-unit-quality-v2`; cut, blocks, folders and order computed,
+readability and the whole as recorded readings bound to the map, in
+`reviews/course-map/`), and the Champion page shows it. School courses get no
+M8 yet. M9 is awarded to nothing and not shown. Read an earlier decision
 that names M8 as the target for reviewed units as M9. Confirmed sprint goals
 and the dashboard keep their measure until the Product Owner changes it.
 
@@ -55,12 +57,12 @@ groups blocks. This rule holds for every subject and course.
   question, connecting block or opening.
 
 Apply the rule to new cuts and whenever an existing cut is revised. It is
-decided and not built. Existing sections, openings, IDs, saved plans and
-results stay valid, and all checks stay in force. Removing openings or
-sections needs a list approved by the Product Owner. Before a catalog course
-such as Linear Algebra follows the rule, the check that asks every unit with
-goals of its own for an opening (`app/src/utils/catalogLearningUnits.ts`)
-needs a reviewed change.
+built in the Linear Algebra course and decided for all others. Existing
+sections, openings, IDs, saved plans and results stay valid, and all checks
+stay in force. Removing openings or sections needs a list approved by the
+Product Owner. In a catalog course the check of
+`app/src/utils/catalogLearningUnits.ts` asks only a folder for an opening and
+holds every block to one closing task over at most eight goals.
 
 ## Product decision of 16 December 2026 · Mathematics and physics at the Gymnasium
 
@@ -1752,7 +1754,7 @@ the learner sees in the tree. It is declared on that cluster by a
 with the goal IDs of sibling units), the same way composition view 1.4
 declares a unit on a structure node; parent, sibling order, own goals and
 opening are read from the catalog, and the unit's name is the cluster's
-`title`/`titleEn` with its number ("U1 · …"). The cluster ID is the unit's
+`title`/`titleEn`. The cluster ID is the unit's
 only ID, for focus and card scope; the computed focus and card-scope IDs
 written from 27 November to 1 December 2026 are translated by a frozen table
 without an expiry date, so stored foci, plan blocks, issued card checks and
@@ -1990,30 +1992,23 @@ decision of that day below.
    "Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)", in
    English "Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)".
    18.06 Spring 2010 has 34 numbered lectures plus 24b; the four reviews (13,
-   24b, 32, 34) get no unit of their own, and the four 2010 sessions without
-   video stay out of scope. Units: U0 refresher (own), U1–U5 (Lectures 1–8,
-   built), U6 (Lecture 9, Lecture 10 to 43:04), U6b (Lecture 10 from 43:04,
-   Lectures 11–12), U7–U10 (Lectures 14–22), U11 (Lecture 23, Lecture 24 to
-   35:13), U12 (Lectures 25, 27, 28 to 11:05), U13 (Lecture 28 from 11:05,
-   Lecture 29), U14 (Lectures 30, 31, 33), and a small Fourier unit (Lecture 24
-   from 35:13, Lecture 26) built last; at most about eight understanding goals
-   per unit with two closing tasks. Three parts follow what the 2010 exams
-   test: Part I = U1–U6b, Part II = U7–U10, Part III = U11–U14 and the Fourier
-   unit; the final exam and Lecture 34 are practice material at the course
-   root. Since 30 November 2026 the course is a learning unit (`course`) that
-   contains U0 and the three parts and owns its opening "Einstieg in die
-   Lineare Algebra" ("Start Linear Algebra"), so the coach starts the course
-   with one opening; the parts are nested units (Part I U1–U6b, Part II U7–U10, Part III U11–U15), the former
-   review units being the parts themselves: each part owns its opening with
-   the plan of the part and, at its end, its review (three to five integrating
-   goals of its own, the part exam, the review lecture as material). Sibling
-   units follow a declared `after` order (B9). The learner map draws the nested units
-   since 30 November 2026 (issue #234). An integrating goal is one
-   performance on one object that needs atomic goals of at least two units and
-   is assessed by no child task; a part exam covers three to five of them.
-   Every learning goal later gets a goal image in the comic-like style of the
-   Mathematics and Physics goal images, without bling, after its unit is
-   accepted.
+   24b, 32, 34) get no building block of their own, and the four 2010
+   sessions without video stay out of scope. The course is cut into 37
+   building blocks, each with at most eight goals and its own closing task: a
+   vector arithmetic refresher and three parts that follow what the 2010
+   exams test. The course and each part have an opening; a block has none.
+   Each part ends with its connecting block (its integrating goals and the
+   part exam, the review lecture as material) and then its flashcard deck;
+   the blocks have no deck of their own. The final exam and Lecture 34 are
+   practice material at the course root. The order of the blocks (`after`,
+   B9) is derived from the requirements of their goals, and a part's
+   connecting block comes last. The [lecture map](curricula/US/MIT_OCW/18.06-aligned/lecture-map.md)
+   names the block of every lecture passage. The learner map draws the nested
+   units (issue #234). An integrating goal is one performance on one object
+   that needs atomic goals of at least two blocks and is assessed by no other
+   closing task; a part exam covers three to five of them. Every learning
+   goal later gets a goal image in the comic-like style of the Mathematics
+   and Physics goal images, without bling, after its block is accepted.
 5. **Automated tests of the interaction between plugin and backend.**
    Scripted learner scenarios run against the real MCP server with the
    cheapest suitable models of Claude, OpenAI or Gemini as the coach and
@@ -5244,24 +5239,25 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   units as solid declared arrows and no derived arrow that this order already
   implies, keeps the red backward mark for demand against it and the dashed
   derived arrow for demand between siblings without a declared order, and the
-  Linear Algebra course declares its order on every level (3 steps at the
-  root, 6 in Part I, 3 in Part II, 4 in Part III). The board of a course unit
+  Linear Algebra course declares its order on every level, derived from the
+  requirements of its goals. The board of a course unit
   draws exactly its modelled order (the order of a board, above): the
   declared order and the derived order between a child unit and an own goal of
   the parent as solid arrows, no arrow that follows from a longer path, the
-  closing goals on the last unit (Part I draws 13 arrows: six declared steps,
-  U6b to the three integrating goals, these to the part exam, the opening to
-  U1; in Part II "Measure areas and volumes" hangs on U10 and one arrow leaves
-  U9 "Determinants"), the opening's arrows on every board (since 2 December 2026 also on a board
-  without child units, to the goals nothing else precedes),
-  and no arrow by rule to a deck. The units an integrating goal draws on are
+  closing goals on the last unit, the opening's arrows on every board that
+  has one (also on a board without child units, to the goals nothing else
+  precedes; a block has no opening), and no arrow by rule to a deck. Part I
+  of the Linear Algebra course thus draws its 21 declared steps and one arrow
+  from the opening to its first block; in Part II the connecting block, whose
+  goal "Measure areas and volumes" needs the cofactor block, comes after the
+  last block, and one arrow leaves the cofactor block. The units an integrating goal draws on are
   on the rails of the selected goal. Gymnasium boards keep their arrows. An arrow that is alone on a side of a box leaves and enters
   at the middle of that side. Every arrow has its own two ports and its own
   route; an order that has no arrow (the units in their declared order, a
   parent's other goals behind its last unit) only fixes the layers of the
   layout and is never routed, because a route shared with a drawn arrow
   shows a connection that does not exist (`testLearnerUnitMapLayout.ts`
-  checks all 21 boards of the Linear Algebra course).
+  checks all 41 boards of the Linear Algebra course).
 
 
 - **Stage authority and normative precedence (15 November 2026).** The F7
@@ -6332,7 +6328,8 @@ milestone for whole learning units, including school curricula. On
 **17 December 2026** he divided it into two:
 [M8 for the map of a course and M9 for the learning in its blocks](docs/concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8).
 Both build on current M7 for the goals of the course. Linear Algebra pilots
-the criteria for a university course. A future award requires a central gate
+the criteria for a university course; its central award of M8 is described
+in the decision at the top, and an award of M9 requires a central gate
 covering all blocks of the course. Champion trial
 status continues to follow the independent rules below.
 

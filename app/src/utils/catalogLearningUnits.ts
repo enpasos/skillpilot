@@ -4,7 +4,7 @@
  * docs/dev/course-units-on-clusters-concept-2026-12-01.md). A cluster becomes a unit through one object,
  * as a structure node of a composition view 1.4 does:
  *
- *   { "id": "…", "type": "cluster", "title": "U1 · …", "titleEn": "U1 · …",
+ *   { "id": "…", "type": "cluster", "title": "Was die Elimination zeigt", "titleEn": "What elimination reveals",
  *     "learningUnit": { "promise": "…", "promiseEn": "…", "revision": "2026-11-30-v1", "after": ["…"] } }
  *
  * Everything else is read from the catalog, in the shape of a course unit (`programUnits` entry with its
@@ -18,15 +18,18 @@
  *                        (goal IDs of sibling units, order only, B9)
  *   own goals            the atomic goals under the cluster and under no deeper declared cluster, in `contains`
  *                        order (never sorted by ID)
- *   opening              the unit's one own orientation goal, its first child
+ *   opening              the unit's one own orientation goal, its first child (a building block may have none)
  *
  * It also checks the rules of the declaration: the object itself, connected (a declared cluster has at most one
  * parent in its landscape; inside a unit its parent is declared, and the topmost declared clusters are siblings),
- * opening (as in view format 1.4) and one place (every path from a declared cluster to a goal reaches the same
- * owning unit). A present empty `after` is refused by the unit validator (`LU-ORDER`).
+ * opening (a folder, a unit with child units, opens with its one own orientation goal as its first child),
+ * building block (a unit without child units has one closing task that examines exactly its at most
+ * `BUILDING_BLOCK_MAX_GOALS` learning goals, `examData.coveredGoalIds`) and one place (every path from a declared
+ * cluster to a goal reaches the same owning unit). A present empty `after` is refused by the unit validator (`LU-ORDER`).
  */
 import { isOrientationGoal } from '../goalTypes'
 import type { GoalPlacement, ProgramUnit } from '../landscapeTypes'
+import { atomicGoalKind } from './taskUnitPlacement'
 
 export interface CatalogLearningUnitDeclaration {
   promise: string
@@ -37,7 +40,10 @@ export interface CatalogLearningUnitDeclaration {
   after?: string[]
 }
 
-export type CatalogUnitRule = 'declaration' | 'connected' | 'opening' | 'onePlace' | 'bothForms'
+export type CatalogUnitRule = 'declaration' | 'connected' | 'opening' | 'buildingBlock' | 'onePlace' | 'bothForms'
+
+/** The most learning goals (own ordinary goals) a building block holds besides its closing task. */
+export const BUILDING_BLOCK_MAX_GOALS = 8
 
 export interface CatalogUnitFinding {
   rule: CatalogUnitRule
@@ -81,7 +87,10 @@ type CatalogGoal = {
   type?: unknown
   contains?: readonly unknown[] | null
   semanticKind?: unknown
+  nodeKind?: unknown
   tags?: readonly unknown[] | null
+  examData?: { coveredGoalIds?: unknown } | null
+  extendedData?: Record<string, unknown> | null
   learningUnit?: unknown
 }
 
@@ -103,6 +112,14 @@ export function declaresCatalogLearningUnits(landscape: { goals?: readonly { lea
 
 const orientation = (goal: CatalogGoal): boolean => isOrientationGoal({
   semanticKind: typeof goal.semanticKind === 'string' ? goal.semanticKind as never : undefined,
+  tags: Array.isArray(goal.tags) ? goal.tags.filter((tag): tag is string => typeof tag === 'string') : [],
+})
+/** The kind of an atomic goal, as the unit validator and the backend read it. */
+const kindOf = (goal: CatalogGoal) => atomicGoalKind({
+  nodeKind: typeof goal.nodeKind === 'string' ? goal.nodeKind as never : undefined,
+  semanticKind: typeof goal.semanticKind === 'string' ? goal.semanticKind as never : undefined,
+  examData: goal.examData as never,
+  extendedData: goal.extendedData ?? undefined,
   tags: Array.isArray(goal.tags) ? goal.tags.filter((tag): tag is string => typeof tag === 'string') : [],
 })
 
@@ -209,16 +226,39 @@ export function projectCatalogLearningUnits(landscape: CatalogUnitLandscape): Ca
         unitById.set(id, declared)
         units.push(declared)
         for (const child of children) visit(child, declared, id)
-        // Rule opening (view format 1.4): at most one own orientation goal, as the first child, and one once the
-        // unit has another own goal.
+        // Rule opening (view format 1.4): at most one own orientation goal, as the first child, and one in a folder
+        // (a unit with child units).
         const openings = declared.ownGoalIds.filter(goalId => orientation(goals.get(goalId)!))
         if (openings.length > 1) {
           report('opening', `Unit ${id} has ${openings.length} own orientation goals; it has at most one opening`, { unitId: id })
         } else if (openings.length === 1 && children[0] !== openings[0]) {
           report('opening', `The opening ${openings[0]} of unit ${id} is not its first child`, { unitId: id, goalId: openings[0] })
-        } else if (openings.length === 0 && declared.ownGoalIds.length > 0) {
-          report('opening', `Unit ${id} has own goals but no opening (an own orientation goal as its first child)`, { unitId: id })
+        } else if (openings.length === 0 && declared.childUnitIds.length > 0) {
+          report('opening', `Unit ${id} has child units but no opening (an own orientation goal as its first child)`, { unitId: id })
         } else if (openings.length === 1) declared.openingGoalId = openings[0]
+        // Rule building block, in place of the opening for a unit without child units: one closing task that
+        // examines exactly the unit's learning goals, of which it has at most BUILDING_BLOCK_MAX_GOALS.
+        if (declared.childUnitIds.length === 0) {
+          const ofKind = (kind: string) => declared.ownGoalIds.filter(goalId => kindOf(goals.get(goalId)!) === kind)
+          const tasks = ofKind('assessment'), learningGoals = ofKind('ordinary')
+          if (learningGoals.length > BUILDING_BLOCK_MAX_GOALS) {
+            report('buildingBlock', `Building block ${id} has ${learningGoals.length} learning goals; it has at most ${BUILDING_BLOCK_MAX_GOALS}`,
+              { unitId: id })
+          }
+          if (tasks.length !== 1) {
+            report('buildingBlock', `Building block ${id} has ${tasks.length} own closing tasks; it has exactly one`, { unitId: id })
+          } else {
+            const declaredCoverage = goals.get(tasks[0])!.examData?.coveredGoalIds ?? []
+            const covered = Array.isArray(declaredCoverage) ? declaredCoverage.map(ref => resolve(ref) ?? String(ref)) : []
+            const missing = learningGoals.filter(goalId => !covered.includes(goalId))
+            const beyond = [...new Set(covered.filter(goalId => !learningGoals.includes(goalId)))]
+            if (!Array.isArray(declaredCoverage) || missing.length || beyond.length) {
+              report('buildingBlock', `The closing task ${tasks[0]} of building block ${id} does not examine exactly its learning goals `
+                + `(examData.coveredGoalIds)${missing.length ? `; missing ${missing.join(', ')}` : ''}${beyond.length ? `; beyond them ${beyond.join(', ')}` : ''}`
+                + `${Array.isArray(declaredCoverage) ? '' : '; coveredGoalIds is not a list'}`, { unitId: id, goalId: tasks[0] })
+            }
+          }
+        }
         return
       }
       if (children.length > 0) {

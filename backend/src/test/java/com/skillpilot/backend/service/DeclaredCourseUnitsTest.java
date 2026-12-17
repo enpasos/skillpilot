@@ -32,6 +32,23 @@ public class DeclaredCourseUnitsTest {
     private static final String NESTED = "e72074bb-cec2-5ed8-9db9-db676079d797";
     private static final String LINEAR_ALGEBRA = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
     private static final String LINEAR_ALGEBRA_FILE = "US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json";
+    /**
+     * The 21 units of the course before its cut into building blocks (17 December 2026) by their former names, each on
+     * the cluster that carries its ID on: the course, U0 and the parts themselves, every other unit its first building
+     * block. Read from the short keys of the catalog before the cut ("linear-algebra-u1"; the course is the root).
+     */
+    private static final Map<String, String> FORMER_UNIT_CLUSTERS = orderedMap(
+            "course", "a8a56fa9-3f55-57fc-ab16-963750ebce0e", "u0", "0910a75b-c873-5463-9b31-4c2a291b3dba",
+            "part-1", "93009908-73e0-50ad-823b-4ba5ed0d465c", "u1", "7306eed2-7efa-5f27-a91f-af2443aa26ca",
+            "u2", "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1", "u3", "684be705-e7a9-58bb-9922-03def1d1e305",
+            "u4", "93c6400b-bb83-5885-b7cb-648f5ca0e365", "u5", "c4de9da1-bca0-535c-b913-8aa95bbe4f3c",
+            "u6", "e96ffbb9-7d54-5276-b036-addc69c6d974", "u6b", "0913a6db-1ef8-5a3b-964c-cb8079928ab2",
+            "part-2", "d2bba998-03f4-50f0-a566-f72539b4453d", "u7", "073299b6-59a3-596e-83b0-338a771d4480",
+            "u8", "454f042d-d860-5ce6-bce2-c7883585301e", "u9", "d59125b9-4788-55fd-9835-8b60fa0c25e4",
+            "u10", "d344c5d1-365e-5852-84a1-8bab22af31d5", "part-3", "f0d40ccb-0e54-5b26-8282-23dc7a567e83",
+            "u11", "59134b59-0941-5d10-b1be-d343c6ba8b77", "u12", "b2960393-9679-56e7-8803-3d3056010a51",
+            "u13", "37a275b6-7e31-5396-9e53-fe45ab88edc7", "u14", "e55e49e3-f9de-5fe1-8461-81012eaeb083",
+            "u15", "864ba1c6-4412-5295-a85c-6e57f4e05006");
     private final ObjectMapper mapper = new SkillpilotApplication().objectMapper();
 
     @TempDir Path directory;
@@ -152,7 +169,7 @@ public class DeclaredCourseUnitsTest {
         Map<String, LearningGoal> goals = course.getGoals().stream()
                 .collect(Collectors.toMap(LearningGoal::getId, Function.identity()));
         var units = build(course);
-        assertThat(units.units()).hasSize(21).allSatisfy(unit -> {
+        assertThat(units.units()).hasSize(declaredClusters(course).size()).hasSize(41).allSatisfy(unit -> {
             assertThat(goals.get(unit.focusId())).isNotNull();
             assertThat(LearnerService.isAtomicGoal(goals.get(unit.focusId()))).isFalse();
             assertThat(atoms(unit.focusId(), goals)).isEqualTo(unit.atoms());
@@ -165,7 +182,8 @@ public class DeclaredCourseUnitsTest {
 
     /**
      * The frozen table (1 December 2026) holds the computed focus and card-scope IDs of the 21 units, 42 rows, each
-     * computed as the backend computed it and naming the unit's cluster; a stored computed ID selects the unit.
+     * computed as the backend computed it and naming the unit's cluster; a stored computed ID selects the unit, since the
+     * cut into building blocks (17 December 2026) the unit on the cluster that carries the ID on.
      */
     @Test
     void theFrozenTableTranslatesEveryComputedIdOfTheLinearAlgebraCourse() throws Exception {
@@ -178,12 +196,11 @@ public class DeclaredCourseUnitsTest {
         assertThat(table.path("landscapeId").asText()).isEqualTo(LINEAR_ALGEBRA);
         assertThat(table.path("rows")).hasSize(42);
         assertThat(StoredUnitIds.table()).hasSize(42);
-        // The expected cluster of each unit comes from the catalog alone, not from the table: the cluster with the unit's
-        // short key ("linear-algebra-u1"; the course is the root), three of them written out here.
-        Map<String, String> clusterOf = clustersByShortKey(course);
-        assertThat(clusterOf).hasSize(21).containsEntry("u1", "7306eed2-7efa-5f27-a91f-af2443aa26ca")
-                .containsEntry("u2", "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1")
-                .containsEntry("course", "a8a56fa9-3f55-57fc-ab16-963750ebce0e");
+        // The expected cluster of each unit comes from the short keys of the catalog before the cut, not from the table,
+        // and each of them is a unit of the course today.
+        Map<String, String> clusterOf = FORMER_UNIT_CLUSTERS;
+        Set<String> declared = declaredClusters(course).stream().map(LearningGoal::getId).collect(Collectors.toSet());
+        assertThat(clusterOf).hasSize(21).allSatisfy((unitId, cluster) -> assertThat(declared).as(unitId).contains(cluster));
         var rowsByUnit = new java.util.HashMap<String, List<String>>();
         for (JsonNode row : table.path("rows")) {
             String unitId = row.path("unitId").asText(), kind = row.path("kind").asText();
@@ -208,22 +225,23 @@ public class DeclaredCourseUnitsTest {
         assertThat(StoredUnitIds.translate(null)).isNull();
     }
 
-    /** Each unit of the course by its name of before step S2 and the cluster it is declared on, by the cluster's short key. */
-    private static Map<String, String> clustersByShortKey(SkillLandscape course) {
+    /** The clusters the course declares its units on, in catalog order. */
+    private static List<LearningGoal> declaredClusters(SkillLandscape course) {
+        return course.getGoals().stream().filter(goal -> goal.getLearningUnit() != null).toList();
+    }
+
+    private static Map<String, String> orderedMap(String... keysAndValues) {
         var result = new java.util.LinkedHashMap<String, String>();
-        for (LearningGoal goal : course.getGoals()) {
-            if (goal.getLearningUnit() == null) continue;
-            String name = "linear-algebra-root".equals(goal.getShortKey()) ? "course"
-                    : goal.getShortKey().replaceFirst("^linear-algebra-", "");
-            result.put(name, goal.getId());
-        }
-        return result;
+        for (int i = 0; i < keysAndValues.length; i += 2) result.put(keysAndValues[i], keysAndValues[i + 1]);
+        return java.util.Collections.unmodifiableMap(result);
     }
 
     /**
-     * The Linear Algebra course declares its units on its clusters since step S2 (1 December 2026): its 21 units have
-     * their clusters as focus and card scope, the clusters' atoms, titles and first children as openings, and a stored
-     * computed focus or card scope selects its unit through the frozen table alone.
+     * The Linear Algebra course declares its units on its clusters since step S2 (1 December 2026), since its cut into
+     * building blocks (17 December 2026) 41 of them: each has its cluster as focus and card scope, the cluster's atoms
+     * and titles, and its first child as opening where that is an orientation goal (the course and its three parts; a
+     * building block and the refresher U0 open without one). A stored computed focus or card scope of one of the 21
+     * former units selects the unit on its cluster through the frozen table alone.
      */
     @Test
     void theLinearAlgebraCourseOnItsClustersResolvesItsUnits() throws Exception {
@@ -233,30 +251,37 @@ public class DeclaredCourseUnitsTest {
         Map<String, LearningGoal> goals = course.getGoals().stream()
                 .collect(Collectors.toMap(LearningGoal::getId, Function.identity()));
         var units = build(course);
-        assertThat(units.units()).hasSize(21);
+        assertThat(units.units()).hasSize(41);
         assertThat(units.rejectedOpenings()).isEmpty();
-        for (var entry : clustersByShortKey(course).entrySet()) {
-            var unit = units.focus(entry.getValue());
-            LearningGoal cluster = goals.get(entry.getValue());
-            assertThat(unit).as(entry.getKey()).isNotNull();
+        Set<String> openings = new LinkedHashSet<>();
+        for (LearningGoal cluster : declaredClusters(course)) {
+            var unit = units.focus(cluster.getId());
+            assertThat(unit).as(cluster.getShortKey()).isNotNull();
             assertThat(unit.scopeId()).isEqualTo(unit.focusId());
             assertThat(unit.atoms()).isEqualTo(atoms(cluster.getId(), goals));
             assertThat(unit.label()).isEqualTo(cluster.getTitle());
             assertThat(unit.labelEn()).isEqualTo(cluster.getTitleEn());
-            assertThat(unit.openingId()).as(entry.getKey()).isEqualTo(cluster.getContains().getFirst());
-            assertThat(LearnerService.isOrientationGoal(goals.get(unit.openingId()))).isTrue();
+            String first = cluster.getContains().getFirst();
+            assertThat(unit.openingId()).as(cluster.getShortKey())
+                    .isEqualTo(LearnerService.isOrientationGoal(goals.get(first)) ? first : null);
+            if (unit.openingId() != null) openings.add(cluster.getId());
+        }
+        assertThat(openings).containsExactly(FORMER_UNIT_CLUSTERS.get("course"), FORMER_UNIT_CLUSTERS.get("part-1"),
+                FORMER_UNIT_CLUSTERS.get("part-2"), FORMER_UNIT_CLUSTERS.get("part-3"));
+        for (var entry : FORMER_UNIT_CLUSTERS.entrySet()) {
+            var unit = units.focus(entry.getValue());
             // Without the old form only the table leads a stored computed ID to its unit, and to the right one.
             assertThat(units.focus(DeclaredCourseUnits.computedFocusId(LINEAR_ALGEBRA, entry.getKey()))).as(entry.getKey()).isEqualTo(unit);
             assertThat(units.scope(DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, entry.getKey()))).as(entry.getKey()).isEqualTo(unit);
             assertThat(unit.legacyScopeId()).isEqualTo(DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, entry.getKey()));
         }
-        assertThat(units.focus(clustersByShortKey(course).get("u15")).label()).endsWith("und die schnelle Fourier-Transformation");
-        assertThat(units.focus(clustersByShortKey(course).get("u15")).labelEn()).endsWith("and the fast Fourier transform");
+        assertThat(units.focus(FORMER_UNIT_CLUSTERS.get("u15")).label()).isEqualTo("Komplexe Zahlen, komplexe Vektoren und hermitesche Matrizen");
+        assertThat(units.focus(FORMER_UNIT_CLUSTERS.get("u15")).labelEn()).isEqualTo("Complex numbers, complex vectors and Hermitian matrices");
         // Every atom lies in its innermost unit first, up to the course.
-        for (String atom : atoms(clustersByShortKey(course).get("course"), goals)) {
+        for (String atom : atoms(FORMER_UNIT_CLUSTERS.get("course"), goals)) {
             var path = units.path(atom);
             assertThat(path).as(atom).isNotEmpty();
-            assertThat(path.getLast().focusId()).isEqualTo(clustersByShortKey(course).get("course"));
+            assertThat(path.getLast().focusId()).isEqualTo(FORMER_UNIT_CLUSTERS.get("course"));
             assertThat(goals.get(path.getFirst().focusId()).getContains()).as(atom).contains(atom);
         }
     }

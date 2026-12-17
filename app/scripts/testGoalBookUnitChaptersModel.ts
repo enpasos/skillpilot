@@ -507,8 +507,8 @@ const testShippedCourse = async (): Promise<void> => {
   const model = build()
   assert.equal(model.book.locale, 'de-DE', 'without a language the book takes the locale of the course')
   // Since step S2 (1 December 2026) the course declares its units on its clusters: a chapter's ID is its cluster and its
-  // label the cluster's title with its number, in both editions. testLinearAlgebraUnitsOnClusters.ts compares both
-  // editions with the snapshot of the old form.
+  // label the cluster's title, in both editions. testLinearAlgebraUnitsOnClusters.ts checks both editions against the
+  // course's units.
   assert.equal(landscape.programUnits, undefined, 'the course has no programUnits since step S2')
   for (const book of [model, build('en')]) {
     for (const chapter of book.chapters) {

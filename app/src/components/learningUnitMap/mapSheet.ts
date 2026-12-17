@@ -22,7 +22,6 @@ html,body{margin:0;padding:0;background:#fff}
 .lum-sheet header strong{display:block;margin-top:2px;font-size:22px;line-height:1.25;color:#26323d}
 .lum-sheet-board{position:relative;flex-shrink:0;margin:22px 24px}
 .lum-sheet .react-flow__viewport{position:absolute;inset:0;transform:none!important}
-.lum-sheet .lum-node{width:100%}
 .lum-sheet .lum-node-open,.lum-sheet .react-flow__handle{display:none!important}
 .lum-sheet .lum-node .lum-node-main{padding-right:8px}
 .lum-sheet footer{width:100%;display:flex;align-items:center;gap:8px;padding:0 32px 20px;font-size:12px;color:#62778b}

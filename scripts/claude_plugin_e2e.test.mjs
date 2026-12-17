@@ -452,7 +452,7 @@ test('card counts come from the stored card state of the deck goals', () => {
 })
 
 test('a card practice is judged by the component\'s calls, the rated cards and the stored card state', () => {
-  const DECK = '73fa3e31-7e9d-54a0-988e-dd2500e31546'
+  const DECK = '49e5c7c3-a2ba-5e7e-ae76-281ec6289c96'
   const journey = scenario('first-session-journey')
   const withCards = { ...journey, cardDecks: [DECK], expect: { ...journey.expect, backend: { ...journey.expect.backend, cardsReviewedAtLeast: 1, recallPassedAtLeast: 1 } } }
   const practised = (practice = {}, [before, after] = [{ reviewed: 0, recallPassed: 0 }, { reviewed: 2, recallPassed: 1 }]) => {

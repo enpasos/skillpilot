@@ -134,7 +134,11 @@ class VerifiedExamPassIntegrationTest {
             }
         }
         assertThat(histories).hasSize(35);
-        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(46);
+        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(57);
+        // The cut into building blocks (17 December 2026) removed two exams of U8; their editions stay receipts.
+        var removed = RecutGoalIds.removedGoalIds("3bdc6a37-9468-50ab-aee4-0a6180db477b");
+        assertThat(histories.keySet().stream().filter(removed::contains))
+                .containsExactlyInAnyOrder("526ab6b8-71d3-51f2-b09e-f6d4fd8d57cb", "cc6d81c1-b8d2-511c-8de0-27173501d28f");
         var learner = learners.findById(learnerId).orElseThrow();
         for (var entry : histories.entrySet()) {
             var examId = entry.getKey();
@@ -154,6 +158,12 @@ class VerifiedExamPassIntegrationTest {
                 originals.add(receipt);
             }
 
+            if (removed.contains(examId)) {
+                assertThat(landscapes.getGoalDefinition(examId)).as(examId).isNull();
+                assertThat(passes.findForGoal(learnerId, examId)).containsExactlyInAnyOrderElementsOf(originals);
+                assertThat(mastery.findById(new MasteryId(learnerId, examId)).orElseThrow().getValue()).isEqualTo(1.0);
+                continue;
+            }
             var material = landscapes.getGoalDefinition(examId).getExamData();
             var current = AssessmentMaterialRevision.of(material);
             double maximum = material.getScoring().getMaxPoints();

@@ -96,7 +96,8 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
     @Test
     void p1OrdinaryEnglishStartTeachesLinearAlgebraAndReturnsTheActiveSuccessor() throws Exception {
         String opening = "836fcf37-e661-5eeb-926c-b53ae0227ef4";
-        String successorId = "af04325b-61dd-5b5a-a156-27483f60ec4d";
+        // The first goal of the refresher U0, which opens without an orientation goal since the cut into building blocks.
+        String successorId = "b8e742fe-ead8-519e-aa79-847b9fae6c71";
         ReviewSample sample = ReviewSample.prepare("P1", port, mapper);
         learnerId = sample.learnerId();
         assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId)).isEmpty();
@@ -128,7 +129,7 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
         JsonNode successor = saved.path("context");
         assertThat(successor.at("/activeGoal/goalId").asText())
                 .as("active successor: %s", successor.path("activeGoal")).isEqualTo(successorId);
-        assertThat(successor.at("/activeGoal/title").asText()).isEqualTo("Start the vector refresher");
+        assertThat(successor.at("/activeGoal/title").asText()).isEqualTo("Read and write vector components");
         assertThat(activeGoalId()).isEqualTo(successorId);
         assertThat(successor.path("goalVisualization").isObject()).isFalse();
         assertThat(optionIds(successor)).isEmpty();

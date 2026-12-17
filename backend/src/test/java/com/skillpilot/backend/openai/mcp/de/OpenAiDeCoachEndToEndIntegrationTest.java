@@ -2061,7 +2061,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
     void codexAlgebraU1ExamFeedback(boolean autoPilot) throws Exception {
         final String course = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
         final String exam = "630c42c7-64d5-56eb-9f17-3071cc31cdb9";
-        final String title = "Abschlussaufgabe 2 · Was die Elimination zeigt";
+        final String title = "Abschlussaufgabe · Was die Elimination zeigt";
         assertThat(System.getenv("CI")).isNullOrEmpty();
         Learner learner = learnerRepository.findById(PERMANENT_SKILLPILOT_ID).orElseThrow();
         learner.setSelectedCurriculum(course);
