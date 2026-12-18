@@ -78,13 +78,15 @@ SHA256_PATTERN = re.compile(r"^[a-f0-9]{64}$")
 # Update them intentionally whenever one of the named helpers changes.
 PINNED_HELPER_SHA256 = {
     "app/scripts/buildPackageConsumerFrontend.ts": "376b6f26df3a502c7b702f8a30761123e9a911862fb49f08cf89109c9e3f630c",
-    "app/vite.config.ts": "dca46dfd17d0de02f3eae0a52a439d68b628e3309381e3e12541a2467a2ce207",
+    "app/vite.config.ts": "2bbd94939abf1348a98ef80435f6c7c16bd497c36c7e1adf6cf4df3fda1253d0",
     "app/src/utils/legacyCurriculumFormats.ts": "ff4a87643a38fc3a36bfe86cd4e0efb2fc3038a28eba4bf525ca4ed691a6519b",
     "app/scripts/lib/unitLearningMaterialCatalog.ts": "f8e97028a07f7a14eaf73e4e22d397db953799099a89779ba97df8e4b9ec467c",
     "backend/src/main/resources/action-regression-openapi.yaml": "17f9f7283c13148d3d19fa7c041e56c67938cc3b4ffe3b621a0918d43d805f87",
     "backend/src/main/resources/action-regression-report.html": "a8531a620b3d923cfdc3b9f8839d99d9b60edf01795c33fd84b2572c06ae59fe",
     "backend/src/main/resources/claude-mcp-regression-report.html": "0237929c224ab7cf1e512cfedbb31e2401766d80a4b5e16bc937dcbf5b01addf",
     "backend/src/main/resources/db/changelog/changes/030-add-oauth-client-security.yaml": "1e35e8063d2bb93423223f0d427935d9fdd616cccc705bfec235abc25d5823d9",
+    # The backend checks this membership table against the installed course and its exact block IDs.
+    "backend/src/main/resources/curriculum-compatibility/national-course-targets.json": "0a8ae57c0fd2a8473467ca793aa650833625579614ff93fba30e1c0bdfb6a618",
     # The frozen unit ID table (1 December 2026): StoredUnitIds needs it on the classpath for every unit lookup.
     "backend/src/main/resources/declared-course-units/computed-unit-ids-2026-12-01.json": "21a21bec3274d4506770214ab8465e057e9dfdc8afadf75919001c5d6d0c96bd",
     "scripts/v1.3/package_consumer_browser_smoke.cjs": "f3bc947aee48eb9bbeac8e9f975b655f35cde6dfbd3f0a947801230ca0a92643",
@@ -98,6 +100,7 @@ BACKEND_CLASSPATH_RESOURCES = (
     "backend/src/main/resources/action-regression-report.html",
     "backend/src/main/resources/claude-mcp-regression-report.html",
     "backend/src/main/resources/db/changelog/changes/030-add-oauth-client-security.yaml",
+    "backend/src/main/resources/curriculum-compatibility/national-course-targets.json",
     "backend/src/main/resources/declared-course-units/computed-unit-ids-2026-12-01.json",
 )
 
