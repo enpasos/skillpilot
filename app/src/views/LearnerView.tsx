@@ -2936,7 +2936,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   // Sidebar state
   const [sidebarWidth, setSidebarWidth] = useState(320)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useState(true)
+  // Looking around without signing in shows the goal first; the tree stays one click away.
+  const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useState(!guest)
   const [completionTreeRevealId, setCompletionTreeRevealId] = useState<string | null>(null)
   const revealGoalRowInTree = useCallback((goalId: string) => {
     if (!visibleGoals.has(goalId)) return false
@@ -3679,9 +3680,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
       onShowGoal={showCompletionGoalInTree} />) : undefined
   const resumeFromIntroduction = !!currentIntroduction && !!contextualAssessmentEntry
     && !startFromIntroduction && !isGuidedPersonalizationRequired
-  // Without a learner the start leads to the ordinary sign-in and takes the chosen goal along.
-  const coachStartLink = <Link reloadDocument={guest}
-    to={guest ? `/learner/${currentGoal?.id ?? ''}?l=${landscapeId ?? ''}` : buildCompletionRouteStartHref(completionRouteActive ? levelCompletion?.profileId : undefined)} data-testid="learner-coach-start-link"
+  // Looking around without signing in offers no start: the map is there to explore.
+  const coachStartLink = guest ? null : <Link
+    to={buildCompletionRouteStartHref(completionRouteActive ? levelCompletion?.profileId : undefined)} data-testid="learner-coach-start-link"
     title={t.startPage.login.coachProviderLabel}
     className="inline-flex min-h-11 items-center gap-2 rounded-full border border-sky-500 bg-sky-600 px-4 py-2 max-[420px]:px-2 text-sm font-semibold text-white hover:bg-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
     <Send size={16} aria-hidden="true" />{t.startPage.cards.gpt.title}
@@ -3843,10 +3844,10 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             <button
               ref={desktopHideButtonRef}
               type="button"
-              aria-label={learnerViewCopy.hideGoalSidebarLabel}
+              aria-label={(guest ? learnerViewCopy.guestHideSidebarLabel : learnerViewCopy.hideGoalSidebarLabel)}
               aria-controls="learner-goal-sidebar"
               aria-expanded={isDesktopSidebarOpen}
-              title={learnerViewCopy.hideGoalSidebarLabel}
+              title={(guest ? learnerViewCopy.guestHideSidebarLabel : learnerViewCopy.hideGoalSidebarLabel)}
               onClick={() => {
                 setIsDesktopSidebarOpen(false)
                 requestAnimationFrame(() => desktopShowButtonRef.current?.focus())
@@ -4029,7 +4030,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             <button
               ref={desktopShowButtonRef}
               type="button"
-              aria-label={learnerViewCopy.showGoalSidebarLabel}
+              aria-label={(guest ? learnerViewCopy.guestShowSidebarLabel : learnerViewCopy.showGoalSidebarLabel)}
               aria-controls="learner-goal-sidebar"
               aria-expanded={isDesktopSidebarOpen}
               onClick={() => {
@@ -4039,7 +4040,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
               className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border-color bg-sidebar-bg px-3 text-sm font-medium text-text-secondary shadow-sm hover:text-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             >
               <PanelLeftOpen size={18} aria-hidden="true" />
-              {learnerViewCopy.showGoalSidebarLabel}
+              {(guest ? learnerViewCopy.guestShowSidebarLabel : learnerViewCopy.showGoalSidebarLabel)}
             </button>
           </div>
         )}
@@ -4103,7 +4104,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                 {currentIntroduction ? <UnitIntroduction key={`${learnerStateScopeKey}:${currentIntroduction.unit.orientationGoalId ?? currentIntroduction.unit.compositionNodeId}`}
                   material={currentIntroduction} language={localizedLanguage} context={introductionContext}
                   assessmentEntry={contextualAssessmentEntry}
-                  resumeLink={resumeFromIntroduction ? coachStartLink : undefined}
+                  resumeLink={resumeFromIntroduction && coachStartLink ? coachStartLink : undefined}
                   completed={introductionCompleted}
                   credited={introductionCredited}
                   nextStep={introductionNextGoal ? { title: getLearnerGoalTitle(introductionNextGoal), open: () => onSelectGoal(introductionNextGoal.id) } : undefined}

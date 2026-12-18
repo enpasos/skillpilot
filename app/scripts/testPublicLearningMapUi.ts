@@ -146,12 +146,16 @@ try {
     await dialog.waitFor({ state: 'hidden' })
     await page.waitForFunction(() => !location.search.includes('map=1'))
     assert.equal(new URL(page.url()).pathname, `/explorer/${ordinary}`)
-    const start = page.getByTestId('learner-coach-start-link')
-    // The address changes before the Cockpit has rendered the goal (about 1.7 s on a loaded machine, 17 December 2026).
-    const startHref = `/learner/${ordinary}?l=${courseId}`
-    await page.waitForFunction(href => document.querySelector('[data-testid="learner-coach-start-link"]')?.getAttribute('href') === href,
-      startHref, { timeout: 15_000 }).catch(() => undefined)
-    assert.equal(await start.getAttribute('href'), startHref, 'learning starts with the chosen goal')
+    // Looking around offers no start, and on a wide screen the goal comes first: the outline stays one click away.
+    await page.getByRole('heading', { name: byId.get(ordinary)!.title }).first().waitFor()
+    assert.equal(await page.getByTestId('learner-coach-start-link').count(), 0, 'exploring offers no start of learning')
+    if (!phone) {
+      const showOutline = page.getByRole('button', { name: 'Gliederung anzeigen' })
+      await showOutline.waitFor()
+      assert.equal(await page.locator('#learner-goal-sidebar').isVisible(), false, 'the outline starts collapsed')
+      await showOutline.click()
+      await page.getByRole('heading', { name: 'Gliederung' }).waitFor()
+    }
     assert.equal(await page.getByRole('button', { name: 'Einstellungen öffnen' }).count(), 0)
     assert.equal(await page.locator('.learner-tree-navigation button[aria-pressed], [data-testid="completion-tree-progress"]').count(), 0,
       'the tree shows neither a focus to set nor progress')
