@@ -127,9 +127,11 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
         else assertThat(automatic).isEmpty();
         newChat();
         assertThat(frontierIds(context())).doesNotContain(id(FLASH));
-        // Continue outside the terminal task, using a published broader section.
-        var parent = path(PHYSICS_GK, id(FLASH));
-        assertThat(descend(parent.subList(0, parent.size() - 1))).isTrue();
+        // A single path does not prepare a learner for a complete Q4 paper. Return
+        // through the published focus options to the rest of upper secondary Physics.
+        var path = path(PHYSICS_GK, id(FLASH));
+        assertThat(path).endsWith("physics-sekii-gk", "physics-q4", "physics-q4-review");
+        assertThat(descend(path.subList(0, path.indexOf("physics-q4")))).isTrue();
         var offer = cards(context());
         String next = chooseGoal(offer, autoPilot);
         assertThat(next).isNotBlank().isNotIn(done);

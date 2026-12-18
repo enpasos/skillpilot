@@ -180,14 +180,20 @@ class ClaudeV1MotionCameraIntegrationTest extends ClaudeV1SectionWalkSupport {
         PersonalCurriculumLearningScope scope = invoke(projection, "learningScope");
         assertThat(scope.seedAtomicGoalIds()).contains(CAMERA, UNIFORM, BOUNDS);
         assertThat(placedUnder(practice)).contains(CAMERA);
-        assertThat(chain(practice)).endsWith("physics-e1", practice.node());
+        var path = chain(practice);
+        assertThat(path).endsWith("physics-e1", practice.node());
+        // The combined course offers a single upper stage between the root and the semester or extensions.
+        if ("CrossStage".equals(course.stage()) && "GK+LK".equals(course.course())) {
+            assertThat(path).startsWith("physics-root", "physics-sekii-gk");
+            path.set(1, "physics-sekii-gk-lk");
+        }
         var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         assertThat(graph.get(CAMERA).getRequires()).containsExactlyInAnyOrder(UNIFORM, BOUNDS);
         var supplied = creditExternalPrerequisites(practice, Set.of(), Set.of(CAMERA));
         assertThat(supplied).contains(MEASURE, UNIFORM, ERRORS, BOUNDS).doesNotContain(AREA, TANGENT, CAMERA)
                 .allSatisfy(id -> assertThat(graph.get(id).getExamData()).isNull());
         newChat();
-        assertThat(descend(chain(practice))).isTrue();
+        assertThat(descend(path)).isTrue();
         // Request this additional task explicitly, without giving credit for any other task in E1.
         var offer = context();
         if (!CAMERA.equals(activeId(offer))) {

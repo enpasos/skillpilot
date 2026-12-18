@@ -46,8 +46,14 @@ class ClaudeV1UpperMotionIntegrationTest extends ClaudeV1SectionWalkSupport {
         Set<String> own = Set.of(extension.goal(), extension.exam(), extension.deck());
         assertThat(scope.seedAtomicGoalIds()).containsAll(own);
         assertThat(placedUnder(walk)).contains(extension.goal(), extension.exam());
-        if (prediction) assertThat(chain(walk)).endsWith("physics-e1", section);
-        else assertThat(chain(walk)).contains("physics-extensions");
+        var path = chain(walk);
+        if (prediction) assertThat(path).endsWith("physics-e1", section);
+        else assertThat(path).contains("physics-extensions");
+        // The combined course offers a single upper stage between the root and the semester or extensions.
+        if ("CrossStage".equals(course.stage()) && "GK+LK".equals(course.course())) {
+            assertThat(path).startsWith("physics-root", prediction ? "physics-sekii-gk" : "physics-sekii-lk");
+            path.set(1, "physics-sekii-gk-lk");
+        }
         // The unrelated chaos lesson must not advance any prerequisites of this measurement.
         var prior = creditExternalPrerequisites(walk, Set.of(), prediction ? placedUnder(walk) : own);
         assertThat(prior).doesNotContainAnyElementsOf(own).doesNotContain(TANGENT, TANGENT_EXAM);
@@ -55,7 +61,7 @@ class ClaudeV1UpperMotionIntegrationTest extends ClaudeV1SectionWalkSupport {
         assertThat(deck.excludedCardIds()).isEmpty();
         assertThat(deck.lockedCardIds()).containsExactly(extension.card());
         newChat();
-        assertThat(descend(chain(walk))).isTrue();
+        assertThat(descend(path)).isTrue();
         if (prediction) {
             Set<String> reviewed = new LinkedHashSet<>();
             Set<String> cards = Set.of("physics_e_cov_001", "physics_e1_uncertainty_notation");

@@ -1421,7 +1421,10 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       const steps: { step: string; goal?: string; deck?: string; checked?: string[]; acceptedPoints?: number }[] =
         JSON.parse(bindUpper(file))
       assert.equal(steps.filter(s => s.step === 'learning').at(-1)?.goal, ext.goal.id)
-      assert.deepEqual(steps.filter(s => s.step === 'cards').map(s => [s.deck, s.checked]), [[ext.deck.id, [ext.card]]])
+      assert.deepEqual(steps.filter(s => s.step === 'cards').map(s => [s.deck, s.checked]), [
+        ...(ext.name === 'prediction' ? [[cards.id, ['physics_e1_uncertainty_notation', 'physics_e_cov_001']]] : []),
+        [ext.deck.id, [ext.card]],
+      ])
       assert.deepEqual(steps.filter(s => s.step === 'assessment').map(s => [s.goal, s.acceptedPoints]),
         [[ext.exam.id, ext.exam.examData!.scoring.passingPoints]])
     }
