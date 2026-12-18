@@ -15,6 +15,8 @@ export interface MapArrangement {
   columnWidth?: number
   /** The drawn width of a board in several rows: the arrows between the rows run outside its boxes. */
   wrappedWidth?: number
+  /** The big questions stand in a row of their own above the board, beside the button to the level above. */
+  questionRow?: boolean
 }
 export const mapViewKey = (scopeId: string, arrangement: Pick<MapArrangement, 'key'>) => `${scopeId}:${arrangement.key}`
 
@@ -30,7 +32,7 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
   layoutScopeKey: string | null, arrangement: MapArrangement, initialScopeId?: string, active = true,
   focusBoundaryRef?: RefObject<HTMLElement | null>, focusSurfaceRef?: RefObject<HTMLElement | null>,
   overviewScopes?: ReadonlySet<string>, onScopeEnter?: (scopeId: string) => void) {
-  const { direction, columnWidth, wrappedWidth } = arrangement
+  const { direction, columnWidth, wrappedWidth, questionRow } = arrangement
   const flow = useReactFlow()
   const store = useStoreApi()
   // Until the learner navigates, the map follows the fixture's start board (the root, or the
@@ -52,6 +54,7 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
   const scopeId = path[path.length - 1]
   const viewKey = mapViewKey(scopeId, arrangement)
   const belowTop = path.length > 1
+  const upButtonOverBoard = belowTop && !(questionRow && fixture.entries[scopeId]?.question)
   const overview = overviewScopes?.has(scopeId) === true
   const layoutReady = active && layoutScopeKey === viewKey
   const cameraTarget = useMemo(() => layoutReady ? { fixture, viewKey, overview, reducedMotion } : null,
@@ -64,8 +67,8 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
     const boxes = flow.getNodesBounds(flow.getNodes())
     const narrow = window.matchMedia('(max-width: 760px)').matches
     return getViewportForBounds(wrappedWidth ? { ...boxes, x: 0, width: wrappedWidth } : boxes, width, height,
-      minZoom, 1.1, fitMargins(belowTop && !narrow))
-  }, [flow, store, belowTop, wrappedWidth])
+      minZoom, 1.1, fitMargins(upButtonOverBoard && !narrow))
+  }, [flow, store, upButtonOverBoard, wrappedWidth])
   const fitLevel = useCallback(() => void flow.setViewport(wholeBoard(0.08), { duration: reducedMotion ? 0 : 200 }),
     [flow, wholeBoard, reducedMotion])
 
@@ -97,7 +100,7 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
             const boardHeight = flow.getNodesBounds(nodes).height
             const whole = (height - 40) / boardHeight
             const zoom = Math.min(1.1, Math.max(READABLE_ZOOM, (width - 8) / columnWidth), !narrow && whole >= 0.75 ? whole : Infinity)
-            const top = Math.max(belowTop && !narrow ? UP_BUTTON_MARGIN : 16, Math.min((height - boardHeight * zoom) / 3, 60))
+            const top = Math.max(upButtonOverBoard && !narrow ? UP_BUTTON_MARGIN : 16, Math.min((height - boardHeight * zoom) / 3, 60))
             await flow.setViewport({ x: Math.max(4, (width - columnWidth * zoom) / 2), y: top, zoom }, { duration: 0 })
           } else if (first) {
             const centerX = first.position.x + (first.width ?? NODE_WIDTH) / 2
@@ -134,7 +137,7 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
       cancelAnimationFrame(innerFrame)
       clearTimeout(timer.current)
     }
-  }, [cameraTarget, flow, store, direction, columnWidth, wholeBoard, belowTop, scopeId, active, focusSurfaceRef])
+  }, [cameraTarget, flow, store, direction, columnWidth, wholeBoard, upButtonOverBoard, scopeId, active, focusSurfaceRef])
 
   const navigate = useCallback((nextPath: string[], towardId?: string, explicit = true) => {
     if (busy.current || nextPath[nextPath.length - 1] === scopeId) return
@@ -180,6 +183,6 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
     if (!busy.current) cameras.current.set(viewKey, viewport)
   }, [active, viewKey])
 
-  return { belowTop, path, scopeId, phase, zoom, enter, goUp, goToDepth, goToScope, fitLevel, onMove,
+  return { belowTop, upButtonOverBoard, path, scopeId, phase, zoom, enter, goUp, goToDepth, goToScope, fitLevel, onMove,
     isTransitioning: phase !== 'idle' || !cameraTarget || placedTarget !== cameraTarget }
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowDown, ArrowRight, ArrowUpLeft, ChevronRight, Compass, Expand, FileDown,
+import { ArrowDown, ArrowRight, ArrowUpLeft, BookOpen, ChevronRight, CircleHelp, Compass, Expand, FileDown,
   Minus, Plus, Printer, Search, WrapText, X } from 'lucide-react'
 import { Background, BackgroundVariant, MarkerType, MiniMap, ReactFlow, ReactFlowProvider,
   getViewportForBounds, useReactFlow, useStore, type Edge, type Viewport } from '@xyflow/react'
@@ -13,7 +13,7 @@ import { focusRegionLabel, type FocusRegion } from '../goalKindMarks'
 import { MathText } from '../MathText'
 import { mapViewKey, UP_BUTTON_MARGIN, useMapNavigation } from './useMapNavigation'
 import { useMapWheel } from './useMapWheel'
-import { readMapDirection, readMapWrap, writeMapDirection, writeMapWrap } from './mapViewSettings'
+import { readMapComics, readMapDirection, readMapQuestion, readMapWrap, writeMapComics, writeMapDirection, writeMapQuestion, writeMapWrap } from './mapViewSettings'
 import { layoutLearningScope, NARROW_NODE_SIZE, NODE_HEIGHT, NODE_WIDTH, restartLearningScopeLayoutWorker, type LayoutDirection,
   type LearningScopeLayout } from './layoutLearningScope'
 import type { LearningBoxSize } from './layoutTypes'
@@ -23,6 +23,7 @@ import { mapEntryPath } from './mapEntryPath'
 import { getLearningScopeRelations } from './scopeRelations'
 import { getOutsideConnections } from './outsideConnections'
 import { OutsideConnectionRails } from './OutsideConnectionRails'
+import { comicPageForGoal } from '../../utils/comicLinks'
 import './learningUnitMap.css'
 
 const nodeTypes = { learningUnit: MapNode }
@@ -113,7 +114,13 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   const [wrap, setWrap] = useState(readMapWrap)
   const toggleWrap = () => { writeMapWrap(!wrap); setWrap(!wrap) }
   const singleColumn = narrowScreen && direction === 'DOWN'
-  const arrangementKey = [direction, narrowScreen && 'narrow', !wrap && 'one-row'].filter(Boolean).join(':')
+  const [questionShown, setQuestionShown] = useState(readMapQuestion)
+  const toggleQuestion = () => { writeMapQuestion(!questionShown); setQuestionShown(!questionShown) }
+  const [comicsShown, setComicsShown] = useState(readMapComics)
+  const toggleComics = () => { writeMapComics(!comicsShown); setComicsShown(!comicsShown) }
+  // Hiding the question or the comics gives the board more space, so it is fitted anew.
+  const arrangementKey = [direction, narrowScreen && 'narrow', !wrap && 'one-row', !questionShown && 'no-question', !comicsShown && 'no-comics']
+    .filter(Boolean).join(':')
   /** The whole board is being put on one page: every box is drawn, without a selection. */
   const [sheet, setSheet] = useState<'file' | 'paper' | null>(null)
   const [sheetError, setSheetError] = useState(false)
@@ -175,7 +182,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   const currentLayout = layout?.fixture === fixture ? layout : null
   const nav = useMapNavigation(fixture, reducedMotion, currentLayout?.key ?? null,
     { direction, key: arrangementKey, columnWidth: direction === 'DOWN' ? currentLayout?.data.width : undefined,
-      wrappedWidth: wrap && currentLayout?.data.wrappable ? currentLayout.data.width : undefined }, initialScopeId, active, mapContainer, mapSurface, materialScopes, acknowledgeScopeEntry)
+      wrappedWidth: wrap && currentLayout?.data.wrappable ? currentLayout.data.width : undefined, questionRow: questionShown }, initialScopeId, active, mapContainer, mapSurface, materialScopes, acknowledgeScopeEntry)
   const { enter, goUp, goToDepth, goToScope } = nav
   const [selection, setSelection] = useState<{ scope: string; id: string } | null>(null)
   const [query, setQuery] = useState('')
@@ -184,6 +191,10 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   const scope = fixture.entries[nav.scopeId]
   const visibleIds = useMemo(() => (scope.children ?? []).filter(id => fixture.entries[id]), [fixture, scope])
   const visible = useMemo(() => new Set(visibleIds), [visibleIds])
+  const comics = useMemo(() => visibleIds.flatMap(id => {
+    const page = comicPageForGoal(id, language)
+    return page ? [{ id, ...page }] : []
+  }), [visibleIds, language])
   const selectedId = !sheet && selection?.scope === nav.scopeId && visible.has(selection.id) ? selection.id : null
   const inspected = selectedId ? fixture.entries[selectedId] : null
   const layoutKey = mapViewKey(nav.scopeId, { key: arrangementKey })
@@ -482,7 +493,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   }, [active, goUp, locationBarContainer, onEscape, searchOpen, selectedId])
 
   const { belowTop } = nav
-  useMapWheel(mapSurface, active && !nav.isTransitioning, reducedMotion, belowTop && !narrowScreen ? UP_BUTTON_MARGIN : 12)
+  useMapWheel(mapSurface, active && !nav.isTransitioning, reducedMotion, nav.upButtonOverBoard && !narrowScreen ? UP_BUTTON_MARGIN : 12)
 
   useEffect(() => {
     if (!sheet || !activeLayout || !mapContainer.current) return
@@ -567,6 +578,8 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
         {headingMode === 'standard' && <div className="lum-map-summary"><h1>{scopeTitle}</h1>
           <span>{visibleIds.length} Bereiche · {activeLayout?.edges.length ?? '…'} Verbindungen</span>
         </div>}
+        {questionShown && scope.question && <p className={`lum-question${belowTop ? ' lum-question--below-top' : ''}`} data-testid="learning-map-question">
+          <strong>{label('Die große Frage:', 'The big question:')}</strong> <MathText text={scope.question} /></p>}
         <div ref={mapSurface} tabIndex={-1} className={`lum-flow lum-flow--${nav.phase}`}
           // A Shift double-click leads out of the level; its clicks neither select nor open the box below them.
           onClickCapture={event => { if (event.shiftKey) event.stopPropagation() }} onDoubleClickCapture={event => {
@@ -594,6 +607,14 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
           {onReturnToTree && <button type="button" onClick={onReturnToTree}>{label('Zum Baum wechseln', 'Return to tree')}</button>}
         </div>}
         {!activeLayout && !layoutError && <div className="lum-loading" role="status">{label('Karte wird angeordnet…', 'Arranging map…')}</div>}
+        {/* On a phone the connections of a selected goal need this space. */}
+        {comicsShown && comics.length > 0 && !(narrowScreen && selectedId) && <section className="lum-comics" data-testid="learning-map-comics"
+          aria-label={label('Ideen-Comics zu diesen Lernzielen', 'Idea comics for these learning goals')}>
+          <ul>{comics.map(comic => <li key={comic.id}><a href={comic.path} target="_blank" rel="noopener noreferrer">
+            <img src={comic.thumbPath} alt="" loading="lazy" />
+            <span><strong>{comic.title}</strong><small>{label('Comic öffnen', 'Open comic')} ↗
+              <span className="lum-sr-only">{label(' (neuer Tab)', ' (new tab)')}</span></small></span></a></li>)}</ul>
+        </section>}
         <div className="lum-map-bottom-bar">
           <div className="lum-map-controls" aria-label={label('Kartensteuerung', 'Map controls')}>
             {belowTop && narrowScreen && <>
@@ -614,6 +635,12 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
                 : label('Diese Karte braucht keinen Umbruch', 'This map needs no wrapping')
                 : wrap ? label('Umbruch ausschalten: alles in einer Zeile', 'Turn wrapping off: everything in one row')
                   : label('Umbruch einschalten: in mehreren Zeilen', 'Turn wrapping on: several rows')}><WrapText size={16} /></button>}
+            {scope.question && <button type="button" data-testid="learning-map-question-switch" aria-pressed={questionShown} onClick={toggleQuestion}
+              aria-label={label('Große Frage zeigen', 'Show the big question')}
+              title={questionShown ? label('Große Frage ausblenden', 'Hide the big question') : label('Große Frage zeigen', 'Show the big question')}><CircleHelp size={16} /></button>}
+            {comics.length > 0 && <button type="button" data-testid="learning-map-comics-switch" aria-pressed={comicsShown} onClick={toggleComics}
+              aria-label={label('Ideen-Comics zeigen', 'Show the idea comics')}
+              title={comicsShown ? label('Ideen-Comics ausblenden', 'Hide the idea comics') : label('Ideen-Comics zeigen', 'Show the idea comics')}><BookOpen size={16} /></button>}
             <span className="lum-control-divider" />
             <button type="button" data-testid="learning-map-save" disabled={!activeLayout || !!sheet} onClick={() => setSheet('file')}
               aria-label={label('Ganze Karte als PDF speichern', 'Save the whole map as a PDF')} title={label('Ganze Karte als PDF speichern', 'Save the whole map as a PDF')}><FileDown size={16} /></button>

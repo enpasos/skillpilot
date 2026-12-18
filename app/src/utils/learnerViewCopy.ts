@@ -17,7 +17,7 @@ export interface LearnerViewCopy {
   showGoalSidebarLabel: string
   hideGoalSidebarLabel: string
   /** The Cockpit without signing in. */
-  guestHeading: string
+  outlineHeading: string
   guestNote: string
   otherCurricula: string
   startPage: string
@@ -61,9 +61,10 @@ export const getLearnerViewCopy = (language: LabelLanguage): LearnerViewCopy => 
         learningProgressHeading: 'Dein Lernstand',
         openGoalMenuLabel: 'Lernzielmenü öffnen',
         closeGoalMenuLabel: 'Lernzielmenü schließen',
-        showGoalSidebarLabel: 'Lernziele anzeigen',
-        hideGoalSidebarLabel: 'Lernziele ausblenden',
-        guestHeading: 'Lernziele',
+        showGoalSidebarLabel: 'Gliederung anzeigen',
+        hideGoalSidebarLabel: 'Gliederung ausblenden',
+        // The tree is the outline of the course; the learning map is the other way to look at it.
+        outlineHeading: 'Gliederung',
         guestNote: 'Ansehen ohne Anmeldung',
         otherCurricula: 'Andere Curricula',
         startPage: 'Startseite',
@@ -103,9 +104,9 @@ export const getLearnerViewCopy = (language: LabelLanguage): LearnerViewCopy => 
         learningProgressHeading: 'Your learning progress',
         openGoalMenuLabel: 'Open learning-goal menu',
         closeGoalMenuLabel: 'Close learning-goal menu',
-        showGoalSidebarLabel: 'Show learning goals',
-        hideGoalSidebarLabel: 'Hide learning goals',
-        guestHeading: 'Learning goals',
+        showGoalSidebarLabel: 'Show outline',
+        hideGoalSidebarLabel: 'Hide outline',
+        outlineHeading: 'Outline',
         guestNote: 'Looking around without signing in',
         otherCurricula: 'Other curricula',
         startPage: 'Start page',

@@ -70,6 +70,8 @@ const tree = (goals: UiGoal[], rootIds: string[]) => {
   for (const id of preparationIds) assert(fixture.entryPaths![id].includes(fixture.unitEntryIds.sek2))
   assert.equal(Object.keys(fixture.entries).filter(id => preparationIds.includes(id)).length, 7)
   assert.equal(JSON.stringify([...input.goalIndexAll]), before, 'Overview traversal cannot change the canonical learning basis.')
+  assert(Object.values(fixture.entries).every(entry => entry.courseLevel === undefined && entry.question === undefined),
+    'a unit of a Gymnasium view stays a unit, without a course level or a big question')
 }
 const unitsOf = (entries: Record<string, string>) => new Map<string, LearnerMapUnitIdentity>(Object.entries(entries).map(([node, key]) => [node, { key }]))
 const project = (input: Omit<LearnerUnitMapProjectionInput, 'units'> & { units?: LearnerUnitMapProjectionInput['units'] }) =>
@@ -506,6 +508,15 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assert(courseOpening && ownedBy('course').has(courseOpening), 'the course has its own opening')
   assert.deepEqual(children(fixture, boardOf('course')), [courseOpening, ...['u0', 'part-1', 'part-2', 'part-3'].map(boardOf)],
     'the course board: its opening, then the refresher and the three parts')
+  // A box names where it stands in the course; a part and a building block carry their big question, the course none.
+  type PromisedUnit = CourseUnit & { promiseEn: string }
+  for (const unit of programUnits as PromisedUnit[]) {
+    const entry = fixture.entries[boardOf(unit.id)]
+    const level = !unit.parentUnitId ? 'course' : programUnits.some(other => other.parentUnitId === unit.id) ? 'part' : 'block'
+    assert.equal(entry.courseLevel, level, `${unit.labelEn} is a ${level}`)
+    assert.equal(entry.question, level === 'course' ? undefined : unit.promiseEn, `${unit.labelEn}: its big question`)
+  }
+  assert.equal(Object.values(fixture.entries).filter(entry => entry.courseLevel === 'block').length, 37, '37 building blocks')
   const partChildren = {
     'part-1': ['row-picture-column-picture-and-matrix-form', 'what-elimination-reveals', 'four-ways-to-multiply-matrices',
       'laws-of-multiplication-and-inverses', 'elimination-as-lu', 'transposes-permutations-and-symmetry', 'subspaces-and-the-column-space',

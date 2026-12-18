@@ -2936,7 +2936,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   // Sidebar state
   const [sidebarWidth, setSidebarWidth] = useState(320)
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useState(true)
+  // Looking around without signing in shows the goal first; the tree stays one click away.
+  const [isDesktopSidebarOpen, setIsDesktopSidebarOpen] = useState(!guest)
   const [completionTreeRevealId, setCompletionTreeRevealId] = useState<string | null>(null)
   const revealGoalRowInTree = useCallback((goalId: string) => {
     if (!visibleGoals.has(goalId)) return false
@@ -3679,9 +3680,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
       onShowGoal={showCompletionGoalInTree} />) : undefined
   const resumeFromIntroduction = !!currentIntroduction && !!contextualAssessmentEntry
     && !startFromIntroduction && !isGuidedPersonalizationRequired
-  // Without a learner the start leads to the ordinary sign-in and takes the chosen goal along.
-  const coachStartLink = <Link reloadDocument={guest}
-    to={guest ? `/learner/${currentGoal?.id ?? ''}?l=${landscapeId ?? ''}` : buildCompletionRouteStartHref(completionRouteActive ? levelCompletion?.profileId : undefined)} data-testid="learner-coach-start-link"
+  // Looking around without signing in offers no start: the map is there to explore.
+  const coachStartLink = guest ? null : <Link
+    to={buildCompletionRouteStartHref(completionRouteActive ? levelCompletion?.profileId : undefined)} data-testid="learner-coach-start-link"
     title={t.startPage.login.coachProviderLabel}
     className="inline-flex min-h-11 items-center gap-2 rounded-full border border-sky-500 bg-sky-600 px-4 py-2 max-[420px]:px-2 text-sm font-semibold text-white hover:bg-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
     <Send size={16} aria-hidden="true" />{t.startPage.cards.gpt.title}
@@ -3793,7 +3794,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
       >
         <div className="p-4 border-b border-border-color flex items-center justify-between shrink-0">
           <div className="flex-1 min-w-0 mr-2">
-            <h2 className="font-bold text-sky-600 dark:text-sky-400 truncate">{guest ? learnerViewCopy.guestHeading : t.learner.myGoals}</h2>
+            <h2 className="font-bold text-sky-600 dark:text-sky-400 truncate">{learnerViewCopy.outlineHeading}</h2>
             {guest ? (
               <p className="mt-1 text-xs text-text-secondary">{learnerViewCopy.guestNote}</p>
             ) : learnerStateLoadStatus !== 'ready' || personalConfigLoadStatus !== 'ready' ? (
@@ -4103,7 +4104,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                 {currentIntroduction ? <UnitIntroduction key={`${learnerStateScopeKey}:${currentIntroduction.unit.orientationGoalId ?? currentIntroduction.unit.compositionNodeId}`}
                   material={currentIntroduction} language={localizedLanguage} context={introductionContext}
                   assessmentEntry={contextualAssessmentEntry}
-                  resumeLink={resumeFromIntroduction ? coachStartLink : undefined}
+                  resumeLink={resumeFromIntroduction && coachStartLink ? coachStartLink : undefined}
                   completed={introductionCompleted}
                   credited={introductionCredited}
                   nextStep={introductionNextGoal ? { title: getLearnerGoalTitle(introductionNextGoal), open: () => onSelectGoal(introductionNextGoal.id) } : undefined}

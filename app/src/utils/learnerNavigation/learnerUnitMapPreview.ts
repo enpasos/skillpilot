@@ -477,8 +477,10 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
       if (!hierarchy.scopeGoalIds(unit.id).length) continue
       // The declared parent passes on unchanged, so that the projection reports a cycle or a self-parent.
       const parent = unit.parentUnitId !== undefined && unitIds.has(unit.parentUnitId) ? unit.parentUnitId : undefined
+      const question = language === 'en' ? unit.promiseEn ?? unit.promise : unit.promise
       memberUnits.push({ key: keyOf(unit.id),
         label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds: ownGoals.get(unit.id)!,
+        ...(question ? { question } : {}),
         withAssessments: (unit.coverageReviews?.length ?? 0) > 0,
         ...(parent !== undefined ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}),
         // The board of a course unit draws its modelled order; a unit of a partial unit layer keeps the present arrows.

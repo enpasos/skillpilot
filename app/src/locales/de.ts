@@ -280,7 +280,6 @@ export const de = {
         classImportFailed: "Klasse konnte nicht importiert werden."
     },
     learner: {
-        myGoals: "Meine Lernziele",
         structureMode: "Struktur",
         structureAll: "Alle",
         structureContent: "Inhalte",
