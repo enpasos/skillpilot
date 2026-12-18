@@ -2001,9 +2001,20 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         String session = sample.startLearning();
         JsonNode before = readReviewStartContext(token, session);
         assertThat(before.hasNonNull("activeGoal")).isFalse();
-        assertThat(before.required("frontier")).hasSize(10);
-        assertThat(before.required("frontier").findValuesAsText("goalId"))
-                .containsOnlyOnce("c420e0be-1e74-4050-834c-d8da7f41095a");
+        // The live E.1 offer includes rational expressions once. Unlike the historical
+        // replay, it has no notation preparation (9278bc5e) because its last Hessian
+        // LK consumer, "Begriffe präzise verwenden" (4a53a441), now requires 50b9426f.
+        assertThat(before.required("frontier")).hasSize(9);
+        assertThat(before.required("frontier").findValuesAsText("goalId")).containsExactlyInAnyOrder(
+                "80c232f1-8f72-5829-9dbe-5a610ccab3be",
+                "2bb4bb91-7929-483a-b735-44275f6b5cdc",
+                "c420e0be-1e74-4050-834c-d8da7f41095a",
+                "74dc4b0d-a167-564c-bdc1-5cf510aee280",
+                "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+                "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+                "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+                "8dd9f210-2683-5902-acab-e3be22725232",
+                "4ac925cf-3862-4810-be2a-d92efff7d735");
         Map<String, Double> mastery = learnerService.getMastery(sample.learnerId());
         assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId())).isEmpty();
 

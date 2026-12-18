@@ -118,6 +118,8 @@ public class LearnerServiceTest {
             "composition:de-he-gym-math-gk-g9:structure:j10-g9";
     private static final String COMPOSITION_MERGED_DE_J8_SCOPE_ID =
             "composition:merged:de-de-gym-math-lk+de-de-gym-math-gk:structure:j8";
+    private static final String COMPOSITION_DE_MATH_GK_REPRESENTATIONS_SCOPE_ID =
+            "composition:de-de-gym-math-gk:structure:5563167a-6382-5b54-a02b-03df62dfc839";
     private static final String COMPOSITION_DE_MATH_LK_ROOT_SCOPE_ID =
             "composition:de-de-gym-math-lk:structure:math-root";
     private static final String COMPOSITION_DE_MATH_LK_POWERS_SCOPE_ID =
@@ -5061,7 +5063,7 @@ public class LearnerServiceTest {
                 .isEqualTo(beforeRevision + 1);
         assertThat(plannedGoalRepository.findByLearner_SkillpilotId(learnerId))
                 .extracting(PlannedGoal::getGoalId)
-                .containsExactly(CANONICAL_REPRESENTATION_CLUSTER_ID);
+                .containsExactly(COMPOSITION_DE_MATH_GK_REPRESENTATIONS_SCOPE_ID);
         assertVerifiedRecallDailyCredit(LocalDate.parse("2026-09-01"), 2, 1);
     }
 
@@ -5101,7 +5103,7 @@ public class LearnerServiceTest {
         assertThat(successor.getCoachStateRevision()).isEqualTo(beforeFinalRevision + 1);
         assertThat(plannedGoalRepository.findByLearner_SkillpilotId(learnerId))
                 .extracting(PlannedGoal::getGoalId)
-                .containsExactly(CANONICAL_REPRESENTATION_CLUSTER_ID);
+                .containsExactly(COMPOSITION_DE_MATH_GK_REPRESENTATIONS_SCOPE_ID);
         assertVerifiedRecallDailyCredit(LocalDate.parse("2026-09-01"), 2, 1);
     }
 
@@ -5121,7 +5123,7 @@ public class LearnerServiceTest {
                                         "Lernkarten", today.minusDays(1), today.minusDays(1), null,
                                         List.of(SEK1_CORE_FORMULAS_FLASHCARDS_ID)),
                                 new com.skillpilot.backend.api.LearnerLearningPlanApi.Block(
-                                        "representations", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                                        "representations", "learning", COMPOSITION_DE_MATH_GK_REPRESENTATIONS_SCOPE_ID,
                                         "Darstellungen", today, today, null,
                                         List.of(CANONICAL_CHOOSE_REPRESENTATION_ID)))),
                 today);
@@ -5145,7 +5147,7 @@ public class LearnerServiceTest {
         assertVerifiedRecallDailyCredit(today, 1, 0);
         assertThat(subjectBalance(today, CANONICAL_MATH_LANDSCAPE_ID).rueckstand()).isEqualTo(1);
         assertThat(learnerService.getUncompactedRichFrontierForFocus(
-                learnerId, List.of(CANONICAL_REPRESENTATION_CLUSTER_ID)))
+                learnerId, List.of(COMPOSITION_DE_MATH_GK_REPRESENTATIONS_SCOPE_ID)))
                 .extracting(FrontierGoal::id).contains(CANONICAL_CHOOSE_REPRESENTATION_ID);
         assertThat(learnerService.getMastery(learnerId).getOrDefault(CANONICAL_CHOOSE_REPRESENTATION_ID, 0.0))
                 .isZero();
@@ -5838,7 +5840,8 @@ public class LearnerServiceTest {
     private void prepareMemoryThenRepresentationLearningPlan() {
         activateSekOneCoreFormulaFlashcards();
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
-        masteryRepository.saveAndFlush(new Mastery(learner, CANONICAL_MATH_ORIENTATION_ID, 1.0));
+        // The national GK now introduces representations alongside charts in lower secondary.
+        masteryRepository.saveAndFlush(new Mastery(learner, CANONICAL_MATH_SEK_ONE_ORIENTATION_ID, 1.0));
 
         LocalDate planDate = LocalDate.parse("2026-09-01");
         ZoneId berlin = ZoneId.of("Europe/Berlin");
@@ -5869,7 +5872,7 @@ public class LearnerServiceTest {
                                 new com.skillpilot.backend.api.LearnerLearningPlanApi.Block(
                                         "representations",
                                         "learning",
-                                        CANONICAL_REPRESENTATION_CLUSTER_ID,
+                                        COMPOSITION_DE_MATH_GK_REPRESENTATIONS_SCOPE_ID,
                                         "Darstellungen",
                                         planDate,
                                         planDate,
