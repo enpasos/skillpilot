@@ -10,7 +10,8 @@ import { filterLearnerUnitMapToSubjects } from '../../utils/learnerNavigation/le
 import { learnerMapSubjectFilter, learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAPE_ID, PHYSICS_LANDSCAPE_ID,
   UNIT_MAP_PREVIEW_SUBJECT_IDS } from '../../utils/learnerNavigation/learnerUnitMapPreview'
 import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerUnitFixture'
-import type { LearningEntryProgress } from './types'
+import type { LearningEntryProgress, LearningMapFixture } from './types'
+import { courseClassification } from '../../utils/curriculumCategory'
 import { buildFocusRegions, focusRegionOf } from '../../utils/focusRegion'
 import { buildUnitAssessmentActions, buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
   placeUnitLearningResources, unitResourcePlacements, unitStudyScopeGoalId } from './unitLearningMaterialActions'
@@ -22,6 +23,23 @@ const subjectLabel = (landscapeId: string, english: boolean, courseTitles: Reado
       : courseTitles.get(landscapeId) ?? (english ? 'Course' : 'Kurs')
 
 /** Lazy product adapter; the original GoalCard remains the only goal detail view. */
+/** The course boxes on the top level name their subject and kind of course in place of the bare word „Kurs“. */
+function withCourseClassification(fixture: LearningMapFixture, sources: LearnerGoalNavigationMapProps['canonicalGoalSources'],
+  language: 'de' | 'en'): LearningMapFixture {
+  const metas = new Map((sources ?? []).flatMap(({ meta }) => meta?.landscapeId ? [[meta.landscapeId, meta] as const] : []))
+  const entries = { ...fixture.entries }
+  let changed = false
+  for (const id of fixture.entries[fixture.rootId]?.children ?? []) {
+    const entry = entries[id]
+    const meta = entry?.subjects?.length === 1 ? metas.get(entry.subjects[0]) : undefined
+    const classification = meta && courseClassification(meta, language)
+    if (!entry || !classification) continue
+    entries[id] = { ...entry, eyebrow: classification }
+    changed = true
+  }
+  return changed ? { ...fixture, entries } : fixture
+}
+
 export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMapProps) {
   const { goalIndexAll, visibleGoalIds,
     getMastery, completionWaivers, onPracticeFlashcards, getFlashcardSource, onOpenGoal, onRequestUnitStudy } = props
@@ -94,7 +112,10 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
       unitResourcePlacements({ material, scopes, cardDeckIds, assessments })),
     ...unitResourcePlacements({ scopes: cardScopes, cardDeckIds, assessments: new Map() })])
   }, [resources, cardActions, materialScopes])
-  const fixture = useMemo(() => placeUnitLearningResources(progressFixture, JSON.parse(placementKey)), [progressFixture, placementKey])
+  const placedFixture = useMemo(() => placeUnitLearningResources(progressFixture, JSON.parse(placementKey)), [progressFixture, placementKey])
+  // A visitor who has chosen nothing yet sees where each course belongs: subject and school, university or other.
+  const fixture = useMemo(() => props.guest ? withCourseClassification(placedFixture, props.canonicalGoalSources, english ? 'en' : 'de')
+    : placedFixture, [placedFixture, props.guest, props.canonicalGoalSources, english])
   const requestStudy = useCallback(async (scopeId: string, goalId: string) => {
     return !onRequestUnitStudy || await onRequestUnitStudy(unitStudyScopeGoalId(progressFixture, scopeId, goalId, goalIndexAll))
   }, [progressFixture, goalIndexAll, onRequestUnitStudy])

@@ -80,7 +80,8 @@ try {
       await board(top.id).waitFor()
     }
     await box(top.id).waitFor()
-    assert.match(await box(top.id).locator('.lum-node-meta').innerText(), new RegExp(`^Kurs · ${blocks} Bausteine`))
+    assert.equal((await box(top.id).locator('.lum-node-meta').innerText()).replace(/\s+/gu, ' '), `Mathematik · Universität & Hochschule · ${blocks} Bausteine`,
+      'a visitor sees where the course belongs')
     assert.equal(new URL(page.url()).searchParams.get('map'), '1')
     assert.equal(await dialog.locator('.lum-node').count(), 1, 'the map starts above the course')
     assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'nothing is above the start')

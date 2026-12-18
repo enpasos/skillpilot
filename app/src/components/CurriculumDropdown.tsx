@@ -11,6 +11,7 @@ import {
     getCurriculumDropdownCopy,
     type CurriculumDropdownCategory as Category,
 } from '../utils/curriculumDropdownCopy'
+import { curriculumCategory } from '../utils/curriculumCategory'
 import {
     CURRICULUM_QUALITY_FILTER_AVAILABLE,
     filterCurriculaByQuality,
@@ -127,26 +128,7 @@ export const CurriculumDropdown: React.FC<CurriculumDropdownProps> = ({
         }
     }, [providedLandscapes, language, showCompatibilityViews, currentLandscapeId]) // Re-fetch when language changes
 
-    const getCategory = (l: LandscapeSummary): Category => {
-        const sType = (l.schoolType || l.type || '').toUpperCase()
-        const title = (l.title || '').toUpperCase()
-
-        // Explicit School Types
-        const schoolTypes = ['GRUNDSCHULE', 'MITTELSCHULE', 'REALSCHULE', 'GYMNASIUM', 'FOS', 'BOS', 'WIRTSCHAFTSSCHULE', 'BERUFSOBERSCHULE', 'FACHOBERSCHULE', 'GYM', 'GESAMT', 'PROGRAMM']
-        if (schoolTypes.some(t => sType.includes(t)) || title.includes('SCHULE') || title.includes('GYMNASIUM') || title.includes('GYMNASIAL')) return 'SCHOOL'
-
-        // Explicit Uni keywords
-        if (sType === 'U') return 'UNI'
-        if (title.includes('OPENCOURSEWARE') || title.includes('OCW')) return 'UNI'
-        if (title.includes('BACHELOR') || title.includes('MASTER')) return 'UNI'
-        if (['TUM', 'HEIDELBERG', 'MANNHEIM', 'DARMSTADT', 'UNI', 'HOCHSCHULE'].some(t => sType.includes(t) || title.includes(t))) return 'UNI'
-
-        // CEFR / Languages
-        if (sType === 'CEFR' || title.includes('CEFR') || title.includes('LANGUAGE') || title.includes('SPRACHE')) return 'OTHER'
-
-        // Fallback
-        return 'OTHER'
-    }
+    const getCategory = (l: LandscapeSummary): Category => curriculumCategory(l)
 
     const getDisplayTitle = (l: LandscapeSummary) => getCurriculumDisplayTitle({
         curriculumId: l.curriculumId,

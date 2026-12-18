@@ -221,6 +221,8 @@ export interface SkillLandscape {
   locale: string
   /** Human-readable subject name, e.g. "Mathematik", "Physik". */
   subject?: string
+  /** Kind of school or institution as the catalog states it, e.g. "U" for a university course. */
+  schoolType?: string
   /** Identifier for the underlying curriculum/framework, e.g. "hessen-kc-2024-math". */
   frameworkId?: string
   title: string

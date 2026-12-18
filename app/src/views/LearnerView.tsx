@@ -165,7 +165,8 @@ export interface LearnerGoalNavigationMapProps {
   /** Learner landscapes; the map also reads their declared learning units from `meta`. */
   canonicalGoalSources?: readonly {
     goals: readonly UiGoal[]
-    meta?: Pick<SkillLandscape, 'landscapeId' | 'title' | 'programUnits' | 'goalPlacements' | 'learningUnitCoverage' | 'personalCurriculumProjection'>
+    meta?: Pick<SkillLandscape, 'landscapeId' | 'title' | 'subject' | 'schoolType' | 'programUnits' | 'goalPlacements' | 'learningUnitCoverage'
+      | 'personalCurriculumProjection'>
   }[]
   visibleGoalIds: ReadonlySet<string>
   visibleChildrenByParent: ReadonlyMap<string, readonly string[]>
