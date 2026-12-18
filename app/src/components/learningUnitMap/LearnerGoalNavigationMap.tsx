@@ -189,6 +189,9 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     data-selected-goal-id={props.selectedGoalId} data-map-active={props.active}>
     <LearningUnitMap fixture={fixture} embedded active={props.active} headingMode="context"
       rootLabel={props.guest ? english ? 'Learning goals' : 'Lernziele' : english ? 'My learning goals' : 'Meine Lernziele'}
+      // Looking around without signing in shows only courses whose map is finished; the visitor learns why there are few.
+      rootNote={props.guest ? english ? 'These are the courses whose learning map is finished. More will follow.'
+        : 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.' : undefined}
       language={props.language} learnerProgress={props.guest ? undefined : progress} activeGoalId={props.activeGoalId}
       getFocusRegion={getFocusRegion}
       initialScopeId={props.guest ? fixture.rootId : undefined}
