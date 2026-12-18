@@ -84,8 +84,11 @@ def measure(sha, git, objects):
     course = catalog["landscapeId"]
     status = next((s for s in doc(STATUS).get("courses", [])
                    if s["mode"] == "standaloneCatalog" and s["landscapeId"] == s["offeringId"] == course), {})
-    m8 = (status.get("awardedM8") is True and status.get("inputs", {}).get(CATALOG) == digest(raw)
-          and status.get("contentSha256") == catalog["courseQualityProfile"]["contentSha256"])
+    # The catalog can stay unchanged while a deck, review or award rule changes.
+    inputs = status.get("inputs", {})
+    m8 = (status.get("awardedM8") is True and CATALOG in inputs and WHOLE in inputs
+          and status.get("contentSha256") == catalog["courseQualityProfile"]["contentSha256"]
+          and all((data := read(path)) and digest(data) == expected for path, expected in inputs.items()))
     names = git("ls-tree", "-r", "--name-only", sha, "--", ROOT + "json", UNITS).decode().splitlines()
     cards = {origin for p in names if "_deck." in p and p.endswith(".json")
              for card in doc(p).get("cards", []) for origin in card.get("originGoalIds", [])}
@@ -103,7 +106,7 @@ def measure(sha, git, objects):
     walks = {}
     for mode in ("manual", "autopilot"):
         log = read(UNITS + mode + ".json")
-        if log and digest(log) == status.get("inputs", {}).get(UNITS + mode + ".json"):
+        if log and digest(log) == inputs.get(UNITS + mode + ".json"):
             walks[mode] = json.loads(log)
     dialogs = set()
     for path in names:

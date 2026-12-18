@@ -29,10 +29,11 @@ class AlgebraTest(TestCase):
         self.feedback = dict(records=[dict(assessmentId="exam", mode="manual", materialFingerprint="edition",
                                            savedPass=dict(fingerprint="edition"))])
 
-    def report(self, previous="edition"):
+    def report(self, previous="edition", whole=b"checked"):
         logs = {la.UNITS + mode + ".json": raw(walk) for mode, walk in self.walks.items()}
         inputs = {path: la.digest(value) for path, value in logs.items()}
         inputs[la.CATALOG] = la.digest(raw(self.catalog))
+        inputs[la.WHOLE] = la.digest(b"checked")
         status = dict(mode="standaloneCatalog", landscapeId="course", offeringId="course", awardedM8=True,
                       contentSha256="profile", inputs=inputs)
         exchange = la.UNITS + "unit-feedback"
@@ -40,6 +41,8 @@ class AlgebraTest(TestCase):
         files = {la.CATALOG: raw(self.catalog), la.STATUS: raw(dict(courses=[status])), la.OMISSIONS: self.notes,
                  la.ROOT + "reviews/recall/decisions.json": raw(dict(landscapeId="course", decisions=[self.assertion])),
                  exchange + ".json": raw(self.feedback), exchange + "-review.json": raw(review), **logs}
+        if whole is not None:
+            files[la.WHOLE] = whole
         data = {"main:" + path: value for path, value in files.items()}
         if previous:
             data[la.READING + ":" + la.OMISSIONS] = self.notes
@@ -57,6 +60,13 @@ class AlgebraTest(TestCase):
         self.assertIsNone(result["delta"])
         self.assertIsNone(result["findings"])
         self.assertEqual(["one line", "two"], la.known_points(b"## Known points\n- one\n  line\n- two\n## Next\n- other"))
+
+    def test_m8_needs_current_evidence_even_when_the_catalog_is_unchanged(self):
+        for review in (b"new findings", None):
+            with self.subTest(review=review):
+                result = self.report(whole=review)
+                self.assertFalse(result["m8"])
+                self.assertTrue(result["blocks"][0]["released"])
 
     def test_older_reading_or_dialog_is_not_current(self):
         self.feedback["records"][0].update(materialFingerprint="old", savedPass=dict(fingerprint="old"))
