@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Check authored Mathematics course pairs before the actual Java merge."""
 import argparse
+from graphlib import CycleError, TopologicalSorter
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -14,10 +16,48 @@ def identity(value):
     return ID_PROFILE.sub(lambda match: match[1] + '{profile}', value).lower()
 
 
-def inspect_pair(left, right):
+def shared_upper_paths(course):
+    """The two national profiles can group the same block differently within its semester."""
+    paths = {b['id']: [] for b in course['blocks'] if b['level'] in ('E', 'G')
+             and set(b['goalIds']) - set(b.get('plannedGoalIds', []))}
+    terms = {b['id']: 'math-' + b['term'].lower() for b in course['blocks']}
+    for profile in ('gk', 'lk'):
+        parents = {}
+        for folder in course['folders'][profile]:
+            for child in folder['children']:
+                if child in parents:
+                    raise ValueError(f'{profile}: duplicate parent of {child}')
+                parents[child] = folder['id']
+        for key in paths:
+            chain = []
+            node = key
+            while node in parents:
+                node = parents[node]
+                if node in chain:
+                    raise ValueError(f'{profile}: circular folder path for {key}')
+                chain.append(node)
+            paths[key].append((terms[key], *reversed(chain)))
+    # Pin both exact placements independently of the generated views. This includes
+    # 67 blocks in paired folders and two with an additional folder only in LK.
+    digest = hashlib.sha256(json.dumps(paths, sort_keys=True).encode()).hexdigest()
+    if digest != '6182c7758d3bfab4450e9e43b5927e5623e437590615d7ab038962e1fcb5b2cd':
+        raise ValueError(f'Review the shared national block paths: {digest}')
+    return paths
+
+
+def inspect_pair(left, right, national_stage=None):
     """Mirror strict structure identity, metadata and after-union obligations."""
     issues, records = [], {}
-    for view in (left, right):
+    paths = {}
+    block_ids = set()
+    if national_stage:
+        config = Path(__file__).resolve().parent / 'config/canonical-course-mathematik.json'
+        course = json.loads(config.read_bytes())
+        paths = shared_upper_paths(course)
+        block_ids = {b['id'] for b in course['blocks']}
+        prefix = {'CrossStage': ('math-root', 'sek2-{profile}'), 'SekII': ('math-layout-root', 'sek-ii')}[national_stage]
+    shared_order = TopologicalSorter()
+    for profile, view in enumerate((left, right)):
         own_ids = set()
         def visit(nodes, path=()):
             for node in nodes:
@@ -29,8 +69,16 @@ def inspect_pair(left, right):
                 own_ids.add(key)
                 metadata = {k: v for k, v in node.items() if k not in ('id', 'children', 'childOrder', 'label')}
                 label = LABEL_PROFILE.sub('{profile}', node['label']).lower()
-                record = records.setdefault(key, dict(path=path, metadata=metadata, label=label, children=set(), edges=set()))
-                for field, value in [('path', path), ('metadata', metadata), ('label', label)]:
+                # CourseProfileCompositionViewMerger.singleParents keeps the first profile's
+                # parent. Verify each full source path before comparing the common semester.
+                placement = path
+                if key in paths:
+                    expected = prefix + paths[key][profile]
+                    if path != expected:
+                        issues.append(dict(kind='path', id=key, viewId=view['viewId'], expected=expected, actual=path))
+                    placement = expected[:3]
+                record = records.setdefault(key, dict(path=placement, metadata=metadata, label=label, children=set(), edges=set()))
+                for field, value in [('path', placement), ('metadata', metadata), ('label', label)]:
                     if record[field] != value:
                         issues.append(dict(kind=field, id=key, left=record[field], right=value))
                 children = {identity(child['id']) for child in node['children'] if child['kind'] == 'structure'}
@@ -42,6 +90,29 @@ def inspect_pair(left, right):
                     record['edges'].add((source, target))
                 visit(node['children'], path + (key,))
         visit(view['rootNodes'])
+        for key in sorted(paths.keys() - own_ids):
+            issues.append(dict(kind='missingSharedBlock', viewId=view['viewId'], id=key))
+
+        # Different folder IDs must not conceal opposing orders of shared blocks.
+        # Include LK-only steps, which can connect two shared blocks indirectly.
+        def block_descendants(node):
+            key = identity(node['id'])
+            if key in block_ids:
+                return {key}
+            parts = {identity(c['id']): block_descendants(c) for c in node['children'] if c['kind'] == 'structure'}
+            for edge in node.get('childOrder', {}).get('after', []):
+                for unit in parts.get(identity(edge['unit']), ()):
+                    shared_order.add(unit, *parts.get(identity(edge['after']), ()))
+            return set().union(*parts.values())
+
+        if paths:
+            for node in view['rootNodes']:
+                if node['kind'] == 'structure':
+                    block_descendants(node)
+    try:
+        shared_order.prepare()
+    except CycleError as error:
+        issues.append(dict(kind='combinedOrderCycle', id='sharedBlocks', children=error.args[1]))
     for key, record in records.items():
         pending = set(record['children'])
         while pending:
@@ -63,7 +134,8 @@ def check(directory):
         if not other.exists():
             raise ValueError('Missing Mathematics course pair: ' + str(other))
         left, right = (json.loads(p.read_text()) for p in (path, other))
-        pairs.append(dict(gk=path.name, lk=other.name, issues=inspect_pair(left, right)))
+        stage = {'de-de-gk.view.json': 'CrossStage', 'de-de-sekii-gk.view.json': 'SekII'}.get(path.name)
+        pairs.append(dict(gk=path.name, lk=other.name, issues=inspect_pair(left, right, stage)))
     if len(paths) != 100 or len(pairs) != 40:
         raise ValueError(f'Incomplete Mathematics inventory: {len(paths)} views, {len(pairs)} pairs')
     return pairs

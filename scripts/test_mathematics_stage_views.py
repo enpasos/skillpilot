@@ -91,14 +91,17 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(live.parents[HARMONIC_TASK], [root])
         self.assertEqual(live.atoms(root), prior.atoms(root) | {HARMONIC_TASK})
 
-    def test_published_national_sections_replay_from_their_authoring_inputs(self):
-        # Plans retain the five published trees. Rebuild them from the pinned
-        # authoring inputs independently of the archive and the new live views.
+    def published_national_sections(self):
         path = ROOT / 'backend/src/main/resources/curriculum-compatibility/mathematik-20261217.json.gz'
         payload = gzip.decompress(path.read_bytes())
         self.assertEqual(hashlib.sha256(payload).hexdigest(),
                          '4f22b15f16b0279c764ee1e5f973c2fac1fcb4caa52804c5195dafdbb6bae948')
-        archive = json.loads(payload)
+        return json.loads(payload)
+
+    def test_published_national_sections_replay_from_their_authoring_inputs(self):
+        # Plans retain the five published trees. Rebuild them from the pinned
+        # authoring inputs independently of the archive and the new live views.
+        archive = self.published_national_sections()
         n = self.before_course
         self.assertEqual(set(archive), {f'de-de-{suffix}.view.json' for suffix in
                                         ('gk', 'lk', 'seki', 'sekii-gk', 'sekii-lk')})
@@ -184,21 +187,29 @@ class MathematicsStageViewsTest(unittest.TestCase):
             def visit(nodes):
                 for node in nodes:
                     if node['kind'] == 'structure':
-                        groups[node['id']] = node['children']
+                        groups[node['id']] = node
                         visit(node['children'])
             visit(view['rootNodes'])
-            linear = groups['math-source-4fb3444d-1299-4ac2-bf3d-6ef238427f6a-seki-j8']
+            linear = groups['math-source-4fb3444d-1299-4ac2-bf3d-6ef238427f6a-seki-j8']['children']
             before = authored_places(view, n)
             for i, goal in enumerate(('71cec9fb-3751-4d61-8b34-c5adbbf6e5f2',
                                       '09f47964-2cd0-410e-93ee-9632b582fc91',
                                       'c65ecabf-d00b-4e2d-99ae-b64692325ffb')):
                 self.assertEqual(before[goal]['place'], ('SekII', 'J11_12'))
-                source = groups[before[goal]['path'][-1]]
+                source = groups[before[goal]['path'][-1]]['children']
                 row, = [c for c in source if c.get('goalId') == goal]
                 source.remove(row)
                 self.assertTrue(source)
                 linear.insert(i, row)
                 self.assertEqual(authored_places(view, n)[goal]['place'], ('SekI', 'J8'))
+
+            # The current catalogue links conditional probability to the opening.
+            # In year 8 the opening no longer orders the two upper topics.
+            # Account for exactly this edge in the independent reconstruction.
+            after = groups['math-layout-sekii-j11-12']['childOrder']['after']
+            edge = dict(unit='stochastics-sekii-j11-12', after='analysis-basics-sekii-j11-12')
+            self.assertEqual(after.count(edge), 1)
+            after.remove(edge)
 
         for state, year, exam_year in [('ni', 'J5', 'J7'), ('nw', 'J5_6', 'J7_8'), ('sn', 'J5', 'J7')]:
             # Reconstruct the previous full courses and the excerpt derived from GK.
@@ -361,7 +372,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     self.assertEqual(view, read(VIEW_DIR / name))
 
     def test_j8_and_j10_preparations_keep_their_own_prerequisites_before_them(self):
-        n = self.normalizer
+        archive = self.published_national_sections()
         cases = [
             ('f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0', 'e09072f9-67d9-412c-b872-24ecbf329232',
              ['bb', 'be', 'hb'], ['de-seki']),
@@ -380,7 +391,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
             names = [f'{state}-{profile}' for state in states for profile in ('gk', 'lk', 'seki')] + extra
             for name in names:
                 with self.subTest(view=name, preparation=preparation):
-                    view = read(VIEW_DIR / f'de-{name}.view.json')
+                    # Saved national plans retain these acquisition placements.
+                    filename = f'de-{name}.view.json'
+                    n = self.before_course if filename in archive else self.normalizer
+                    view = json.loads(archive[filename]) if filename in archive else read(VIEW_DIR / filename)
                     seen, count = set(), 0
                     for children, i, entry in entries(view['rootNodes']):
                         if entry.get('goalId') == preparation and entry.get('acquisitionPlacement'):
@@ -394,6 +408,33 @@ class MathematicsStageViewsTest(unittest.TestCase):
                             seen.update(n.atoms(entry['goalId']) if entry['kind'] == 'canonicalSubtree'
                                         else {entry['goalId']})
                     self.assertEqual(count, 1)
+
+    def test_national_course_teaches_representations_and_counting_as_year_8_targets(self):
+        # Both former preparations now have their own place in the shared Sek I.
+        n = self.normalizer
+        targets = {'f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0', '3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6'}
+
+        def entries(nodes, path=()):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield from entries(node['children'], path + (node['id'],))
+                elif node.get('projectionRole', 'target') == 'target' or node.get('acquisitionPlacement'):
+                    yield node, path
+
+        for profile in ('seki', 'gk', 'lk'):
+            with self.subTest(profile=profile):
+                view = read(VIEW_DIR / f'de-de-{profile}.view.json')
+                seen, found = set(), []
+                for entry, path in entries(view['rootNodes']):
+                    atoms = n.atoms(entry['goalId']) if entry['kind'] == 'canonicalSubtree' else {entry['goalId']}
+                    for goal in targets & atoms:
+                        self.assertEqual(entry.get('projectionRole', 'target'), 'target')
+                        self.assertFalse(entry.get('acquisitionPlacement'))
+                        self.assertIn('math-layout-seki-j8' if profile == 'seki' else 'j8', path)
+                        self.assertEqual(n.prerequisite_closure(goal) - seen, set())
+                        found.append(goal)
+                    seen.update(atoms)
+                self.assertCountEqual(found, targets)
 
     def test_topic_numbers_are_not_whole_phase_containers(self):
         self.assertTrue(self.normalizer.year_structure(structure('q3', 'Q3: Stochastik', [])))
