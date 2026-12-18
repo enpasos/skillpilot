@@ -114,17 +114,21 @@ Die CI berechnet die Vergabe bei jeder Änderung neu. Eine Änderung, durch die 
 
 **Bundesländer.** Ein Land wählt aus dem kanonischen Kurs aus. Die Prüfung eines Bausteins gilt dort weiter, solange er unverändert ist. Für das Land wird geprüft, ob seine Auswahl vollständig ist und seine Reihenfolge aufgeht. Jeder Kurs bekommt seine Stufe für sich.
 
-**Stand.** Die zentrale Auswertung wendet die Regel heute auf einen Kurs an, den eigenständigen Kurs Lineare Algebra (Regelstand `learning-unit-quality-v2`). Er besteht aus einer Auffrischung und drei Teilen mit zusammen 37 Bausteinen. Jeder Teil endet mit seinem verbindenden Baustein und seinem Kartenstapel. Einen Einstieg haben nur der Kurs und die drei Teile. M8 wird vergeben, wenn M7 für alle 114 Verständnisziele gilt, die Bedingungen 1 bis 4 erfüllt sind und beide Lesungen zur aktuellen Karte gehören. Die Lesungen liegen im Kursordner unter `reviews/course-map/`. Schulkurse bekommen noch kein M8. Das Physik-Angebot des hessischen Grundkurses in der Sek II bleibt als Kontrolle im Bericht. Von den 127 auswählbaren Physikangeboten ist keines abgenommen. M9 ist für keinen Kurs und keinen Baustein vergeben und wird nicht angezeigt. [Zentraler Vergabebericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json) · [Schulangebot und fachliche Kontrollen](repo:docs/qa-ci/m8-pilot-inventory.md)
+**Stand.** Die zentrale Auswertung wendet die Regel heute auf einen Kurs an, den eigenständigen Kurs Lineare Algebra (Regelstand `learning-unit-quality-v2`). Er besteht aus einer Auffrischung und drei Teilen mit zusammen 37 Bausteinen. Jeder Teil endet mit seinem verbindenden Baustein und seinem Kartenstapel. Einen Einstieg haben nur der Kurs und die drei Teile. M8 wird vergeben, wenn M7 für alle 114 Verständnisziele gilt, die Bedingungen 1 bis 4 erfüllt sind und beide Lesungen zur aktuellen Karte gehören. Die Lesungen liegen im Kursordner unter `reviews/course-map/`. Schulkurse bekommen noch kein M8. Das Physik-Angebot des hessischen Grundkurses in der Sek II bleibt als Kontrolle im Bericht. Von den 127 auswählbaren Physikangeboten ist keines abgenommen. M9 ist für keinen Baustein vergeben. Eine Auswertung je Baustein ist noch nicht gebaut. Bis dahin steht die Lineare Algebra bei „M8 · 0 von 37 Bausteinen auf M9“. [Zentraler Vergabebericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json) · [Schulangebot und fachliche Kontrollen](repo:docs/qa-ci/m8-pilot-inventory.md)
 
 ### Meilenstein M9 · Das Lernen trägt {#sec:qa-learning-quality-m9}
 
+M9 ist die letzte Stufe. Mehr lässt sich ohne echte Lernende nicht prüfen: Ein Kurs mit M9 ist in diesem Sinn fertig.
+
 M9 bekommt zuerst der einzelne Baustein:
 
-1. **Der Weg ist gangbar.** An einem Beispiel ist gezeigt, wie Lernende mit ihrem Vorwissen von der ersten Frage bis zur selbstständigen Anwendung kommen.
-2. **Der Abschluss beweist das Können.** Wer eine unverzichtbare Leistung ganz auslässt, besteht nicht, auch wenn alles andere stimmt. Andere richtige Lösungswege bekommen volle Punkte, kleine Rechenfehler kosten wenig.
-3. **Das Niveau stimmt.** In der Sek II wird der Abschluss mit echten Abituraufgaben zur selben Fähigkeit verglichen. Für dieselbe Fähigkeit und dasselbe Niveau gilt in allen Kursen derselbe Maßstab. Ein verbindender Baustein stellt eine Aufgabe, die so noch nicht vorkam.
-4. **Im Chat durchgespielt.** Ein nachvollziehbarer Durchlauf zeigt Einstieg, Erarbeitung, Pause, Wiedereinstieg, Prüfung, Rückmeldung und den nächsten Schritt, mit und ohne AutoPilot.
-5. **Unabhängig begutachtet.** Wer den Baustein gebaut hat, nimmt ihn nicht selbst ab.
+1. **Der Weg ist gangbar.** An einem Beispiel ist gezeigt, wie Lernende mit ihrem Vorwissen von der ersten Frage bis zur selbstständigen Anwendung kommen. *Beleg:* die aufgezeichnete Lesung eines Modells, das am Baustein nicht mitgebaut hat und nur das Vorwissen nutzt, das der Wissenskontext des Lernziels ausweist.
+2. **Der Abschluss beweist das Können.** Wer eine unverzichtbare Leistung ganz auslässt, besteht nicht, auch wenn alles andere stimmt. Andere richtige Lösungswege bekommen volle Punkte, kleine Rechenfehler kosten wenig. *Beleg:* berechnet. Ohne eine unverzichtbare Leistung bleibt die Höchstpunktzahl unter der Bestehensgrenze. Die unverzichtbaren Leistungen stehen dafür in den Daten der Aufgabe.
+3. **Das Niveau stimmt.** In der Sek II wird der Abschluss mit echten Abituraufgaben zur selben Fähigkeit verglichen. Für dieselbe Fähigkeit und dasselbe Niveau gilt in allen Kursen derselbe Maßstab. Ein verbindender Baustein stellt eine Aufgabe, die so noch nicht vorkam. Ein Kurs ohne Abitur misst sich an den veröffentlichten Klausuren seines Bezugskurses, die nur verlinkt werden. *Beleg:* der aufgezeichnete Vergleich eines unbeteiligten Modells mit den verlinkten echten Aufgaben.
+4. **Im Chat durchgespielt.** Ein nachvollziehbarer Durchlauf zeigt Einstieg, Erarbeitung, Pause, Wiedereinstieg, Prüfung, Rückmeldung und den nächsten Schritt, mit und ohne AutoPilot. *Beleg:* ein aufgezeichneter Durchlauf mit dem Coach und einem Lernenden-Modell, das die Lösung nicht kennt.
+5. **Unabhängig begutachtet.** Wer den Baustein gebaut hat, nimmt ihn nicht selbst ab. *Beleg:* die aufgezeichnete Abnahme durch einen Menschen oder ein Modell, das am Bau nicht beteiligt war.
+
+Jeder Beleg ist an den Prüfwert des Bausteins gebunden. Wie bei M8 berechnet die CI die Vergabe bei jeder Änderung neu.
 
 Der Kurs bekommt M9, wenn er M8 hat, alle seine Bausteine M9 haben und der Weg von Anfang bis Ende durchgespielt ist. Zur Sek II gehören dabei vollständige Abituraufgaben. Bis dahin steht am Kurs der Zwischenstand, zum Beispiel „M8 · 12 von 37 Bausteinen auf M9“.
 
@@ -134,4 +138,4 @@ Der Kurs bekommt M9, wenn er M8 hat, alle seine Bausteine M9 haben und der Weg v
 
 **Kein Sperren.** M8 entscheidet nur über die öffentliche Karte. M9 schaltet nichts frei und nichts ab. Wer heute mit einem Kurs lernt, lernt weiter.
 
-**Menschen bleiben ein eigenes Zeichen.** Ob echte Lernende den Kurs erprobt haben, steht daneben und nicht in der Leiter. Ein automatischer Durchlauf wird immer als solcher gekennzeichnet.
+**Menschen bleiben ein eigenes Zeichen.** Ob echte Lernende den Kurs erprobt haben, steht daneben und nicht in der Leiter. Ein automatischer Durchlauf wird immer als solcher gekennzeichnet. Er zeigt, dass der Coach richtig führt und bewertet. Ob Menschen danach unbekannte Aufgaben allein lösen, zeigt erst die Erprobung mit echten Lernenden.

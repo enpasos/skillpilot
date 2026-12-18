@@ -67,12 +67,16 @@ working order, a map readable on laptop and phone, and one independent
 reading of the whole. It then appears under "Lernkarte erkunden". M9 is
 awarded to the single block first: the path can be walked, the closing task
 proves the ability, the path has been walked through in chat, and the review
-is independent. It unlocks and disables nothing. Built for Linear Algebra:
+is independent. It unlocks and disables nothing. M9 is the last level that
+can be checked without real learners, so a course with M9 is finished in
+that sense; each criterion names its evidence (18 December 2026). Built for Linear Algebra:
 the central award gives M8 by these rules (`learning-unit-quality-v2`; cut,
 blocks, folders and order computed, readability and the whole as recorded
 readings bound to the map), and the public map is the Cockpit without signing
 in (`app/src/utils/publicLearningMap.ts`). School courses get no M8 yet; M9 is
-awarded to nothing and not shown. Earlier decisions that name M8 as the target
+awarded to no block, because no evaluation per block is built (Linear
+Algebra: "M8 · 0 of 37 blocks at M9"). Linear Algebra is the lead course
+brought to M9 first, with a dashboard page of what is there and missing. Earlier decisions that name M8 as the target
 for reviewed units mean M9. Sprint goals and the dashboard keep their measure until the Product Owner
 changes it. See the decision at the top of `AGENTS.md`.
 

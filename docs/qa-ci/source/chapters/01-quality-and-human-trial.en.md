@@ -114,17 +114,21 @@ CI recomputes the award on every change. A change that would cost a course its M
 
 **Länder.** A Land selects from the canonical course. The review of a block remains valid there as long as the block is unchanged. For the Land, the check covers whether its selection is complete and its order works. Each course receives its level on its own.
 
-**Status.** Today the central evaluator applies the rule to one course, the standalone Linear Algebra course (rules version `learning-unit-quality-v2`). It consists of a refresher and three parts with 37 blocks in all. Each part ends with its connecting block and its flashcard deck. Only the course and its three parts have an opening. M8 is awarded when M7 holds for all 114 understanding goals, conditions 1 to 4 are met and both readings belong to the current map. The readings lie in the course folder under `reviews/course-map/`. School courses do not receive M8 yet. The physics offering of the Hessian Grundkurs in Sek II remains in the report as a control. None of the 127 selectable physics offerings has been accepted. M9 has been awarded to no course and no block and is not displayed. [Central award report](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json) · [School offering and subject controls](repo:docs/qa-ci/m8-pilot-inventory.md)
+**Status.** Today the central evaluator applies the rule to one course, the standalone Linear Algebra course (rules version `learning-unit-quality-v2`). It consists of a refresher and three parts with 37 blocks in all. Each part ends with its connecting block and its flashcard deck. Only the course and its three parts have an opening. M8 is awarded when M7 holds for all 114 understanding goals, conditions 1 to 4 are met and both readings belong to the current map. The readings lie in the course folder under `reviews/course-map/`. School courses do not receive M8 yet. The physics offering of the Hessian Grundkurs in Sek II remains in the report as a control. None of the 127 selectable physics offerings has been accepted. M9 has been awarded to no block. An evaluation per block is not built yet. Until then Linear Algebra stands at “M8 · 0 of 37 blocks at M9”. [Central award report](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json) · [School offering and subject controls](repo:docs/qa-ci/m8-pilot-inventory.md)
 
 ### Milestone M9 · The learning holds {#sec:qa-learning-quality-m9}
 
+M9 is the last level. Nothing more can be checked without real learners: a course with M9 is finished in this sense.
+
 M9 is first awarded to the single block:
 
-1. **The path can be walked.** An example shows how learners get from the first question to independent application with the knowledge they have.
-2. **The closing task proves the ability.** A learner who omits an indispensable performance entirely does not pass, even if everything else is right. Other correct methods receive full credit, and small calculation errors cost little.
-3. **The level is right.** In Sek II the closing task is compared with real Abitur tasks for the same skill. The same standard applies in all courses to the same skill at the same level. A connecting block sets a task that has not appeared in this form before.
-4. **Walked through in chat.** A traceable walkthrough shows entry, instruction, a pause, resumption, assessment, feedback and the next step, with and without AutoPilot.
-5. **Independently reviewed.** Whoever built the block does not approve it.
+1. **The path can be walked.** An example shows how learners get from the first question to independent application with the knowledge they have. *Evidence:* the recorded reading of a model that did not help build the block and uses only the prior knowledge that the knowledge context of the goal states.
+2. **The closing task proves the ability.** A learner who omits an indispensable performance entirely does not pass, even if everything else is right. Other correct methods receive full credit, and small calculation errors cost little. *Evidence:* computed. Without an indispensable performance the maximum score stays below the pass mark. For this the indispensable performances stand in the data of the task.
+3. **The level is right.** In Sek II the closing task is compared with real Abitur tasks for the same skill. The same standard applies in all courses to the same skill at the same level. A connecting block sets a task that has not appeared in this form before. A course without an Abitur is measured against the published exams of its reference course, which are only linked. *Evidence:* the recorded comparison by an uninvolved model with the linked real tasks.
+4. **Walked through in chat.** A traceable walkthrough shows entry, instruction, a pause, resumption, assessment, feedback and the next step, with and without AutoPilot. *Evidence:* a recorded walkthrough with the coach and a learner model that does not know the solution.
+5. **Independently reviewed.** Whoever built the block does not approve it. *Evidence:* the recorded approval by a person or by a model that took no part in building it.
+
+Each piece of evidence is bound to the checksum of the block. As for M8, CI recomputes the award on every change.
 
 The course receives M9 when it has M8, all its blocks have M9 and the path has been walked from beginning to end. In Sek II this includes complete Abitur tasks. Until then the course shows its interim status, for example “M8 · 12 of 37 blocks at M9”.
 
@@ -134,4 +138,4 @@ If a block changes, only this block is reviewed again, together with the blocks 
 
 **No locks.** M8 only decides about the public map. M9 neither unlocks nor disables anything. Anyone learning with a course today continues to learn.
 
-**People remain a separate sign.** Whether real learners have tried the course is shown beside the ladder and is not part of it. An automated walkthrough is always marked as such.
+**People remain a separate sign.** Whether real learners have tried the course is shown beside the ladder and is not part of it. An automated walkthrough is always marked as such. It shows that the coach guides and grades correctly. Whether people then solve unfamiliar tasks on their own is shown only by the trial with real learners.
