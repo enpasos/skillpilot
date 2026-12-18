@@ -18,7 +18,7 @@ criteria stand in the
   and the whole path has been walked, in Sek II with complete Abitur tasks.
   M9 is the last level: nothing more can be checked without real learners,
   so a course with M9 is finished in this sense (Product Owner, 18 December
-  2026). Each criterion names its evidence: the closing task is computed,
+  2026). Each criterion names its evidence: the closing-task criterion is computed,
   the others are recorded readings, comparisons, walkthroughs or approvals
   by a person or a model that took no part in building the block.
 - **Public map.** A course appears under "Lernkarte erkunden" once it has
@@ -43,8 +43,9 @@ readability and the whole as recorded readings bound to the map, in
 `reviews/course-map/`), and the Champion page shows it. School courses get no
 M8 yet. M9 is awarded to no block: no evaluation per block is built, so
 Linear Algebra stands at "M8 · 0 of 37 blocks at M9". Linear Algebra is the
-lead course that is brought to M9 first, and the progress dashboard gets a
-page that shows what is there and what is missing (18 December 2026). Read an earlier decision
+lead course that is brought to M9 first; a separate dashboard page showing
+what is there and what is missing is decided, not built, and the home page
+and its measure stay (18 December 2026). Read an earlier decision
 that names M8 as the target for reviewed units as M9. Confirmed sprint goals
 and the dashboard keep their measure until the Product Owner changes it.
 

@@ -76,7 +76,8 @@ readings bound to the map), and the public map is the Cockpit without signing
 in (`app/src/utils/publicLearningMap.ts`). School courses get no M8 yet; M9 is
 awarded to no block, because no evaluation per block is built (Linear
 Algebra: "M8 · 0 of 37 blocks at M9"). Linear Algebra is the lead course
-brought to M9 first, with a dashboard page of what is there and missing. Earlier decisions that name M8 as the target
+brought to M9 first; a separate dashboard page showing what is there and
+what is missing is decided, not built. Earlier decisions that name M8 as the target
 for reviewed units mean M9. Sprint goals and the dashboard keep their measure until the Product Owner
 changes it. See the decision at the top of `AGENTS.md`.
 
