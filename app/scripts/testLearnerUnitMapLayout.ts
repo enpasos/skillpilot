@@ -220,7 +220,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
       if (childUnits.length) singles.push(single)
     }
   }
-  assert.equal(arrows, 180, 'the 41 boards of the course draw 180 arrows')
+  assert.equal(arrows, 184, 'the 42 boards of the course draw 184 arrows')
   // Each box of a board that is read at a glance has room for the whole title, on a laptop and on a phone; the boxes of
   // a board without a long title keep the standard size.
   const sixPixels = (text: string) => text.length * 6
@@ -257,7 +257,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   const pseudoinverseBlock = getLearningScopeRelations(course, boardOf('compression-one-sided-inverses-and-the-pseudoinverse'))
   assert.deepEqual(pseudoinverseBlock.map(edge => edge.target), [clusterOf('u14-closing-task-compression-pseudoinverse')],
     'the block of one-sided inverses keeps its short key and leads to its own task')
-  assert.deepEqual(singles, [8, 8, 19, 19, 18, 18, 19, 19], 'sides with a single arrow on the course board and the three part boards')
+  assert.deepEqual(singles, [8, 8, 19, 19, 18, 18, 21, 21], 'sides with a single arrow on the course board and the three part boards')
   // The Product Owner's case on the board of Part II: one arrow leaves the cofactor block, to the next block. The goal
   // "Measure areas and volumes", which needs goals of the Gram-Schmidt and the cofactor block, lies in the connecting
   // block, which comes after the Gram-Schmidt block and the last block of the determinant and eigenvalue chain.

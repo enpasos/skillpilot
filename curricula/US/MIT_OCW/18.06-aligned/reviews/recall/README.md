@@ -2,9 +2,10 @@
 
 This folder holds the recall decisions of the course and their check.
 
-- [`decisions.json`](decisions.json) holds one decision for each of the 114 understanding goals: spaced recall with cards (105 goals) or retrieval in a named course problem (nine goals). Each decision gives its reason, its card ids and the digests of the texts it read. A changed goal text, task or deck fails the check until the decision is read again.
+- [`decisions.json`](decisions.json) holds one decision for each of the 115 understanding goals: spaced recall with cards (106 goals) or retrieval in a named course problem (nine goals). Each decision gives its reason, its card ids and the digests of the texts it read. A changed goal text, task or deck fails the check until the decision is read again.
 - [`check.py`](check.py) checks the ledger against the catalog and the decks.
 - [`u6.md`](u6.md) is a recall review of the edition of 13 December 2026.
+- [`cards-2026-12-18-reading.md`](cards-2026-12-18-reading.md) is the independent reading of the cards and the 18 decisions changed by the findings fix of 18 December 2026. Its [correction reading](../understanding/cards-and-pivots-correction-reading.md) confirmed the decisions, the counts and the cards except one sentence on card `dcb4ddbc`. That sentence was changed afterwards in the words it prescribed, and a [later reading](../understanding/whole-course-second-correction-reading.md) confirmed it.
 
 The cards of the course are in three decks, one per part, with 49, 31 and 37 cards, 117 in all. The deck is the last goal of its part, after the connecting building block. A card enters the learner's box only when every goal it recalls (`originGoalIds`) is passed or credited; the backend decides this. [Card release predicate](../../../../../../backend/src/main/java/com/skillpilot/backend/service/srs/SrsCardRelease.java)
 

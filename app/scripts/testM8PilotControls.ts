@@ -54,14 +54,17 @@ assert.equal(released.reviewStatus, 'released')
 assert.deepEqual(released.signedAreasMetres, [-0.25, 2.25])
 assert.deepEqual([released.distanceMetres, released.ceilingWithoutAreaBalance, released.passingPoints], [2.5, 16, 17])
 const { representation, compression, measuredFit } = algebraCompression
-assert.deepEqual([representation.earnedForMatrix, compression.pairSquaredError, compression.singleSquaredError], [4, 272, 1379])
-assert.deepEqual([compression.omissionCeiling, compression.maxPoints, compression.passingPoints], [14, 20, 17])
+assert.deepEqual([representation.earnedForMatrix, compression.pairSquaredError, compression.singleSquaredError], [4, 36, 381])
+assert.deepEqual(compression.orthogonalSquaredErrors, { best: 52, largestCoefficients: 66 })
+assert.equal(compression.crossTerm, 120)
+assert.deepEqual([compression.omissionCeiling, compression.maxPoints, compression.passingPoints], [4, 10, 8])
 
 assert.deepEqual(measuredFit.prediction, [4, 4, -7])
 assert.deepEqual(measuredFit.residual, [1, -1, 0])
 assert.deepEqual(measuredFit.shortestFit, [6 / 121, -7 / 121, 6 / 121])
 assert.equal(measuredFit.alternativeSquaredNormIncrease, 2)
-assert.equal(measuredFit.measurementOmissionCeiling, 16)
+assert.deepEqual([measuredFit.measurementOmissionCeiling, measuredFit.maxPoints, measuredFit.passingPoints], [15, 20, 17])
+assert.notEqual(measuredFit.assessmentId, compression.assessmentId)
 
 // Content in the full catalog does not make an assessment available in a particular offering.
 for (const id of [measurement.assessmentId, practice.assessmentId, released.assessmentId]) {
@@ -69,9 +72,11 @@ for (const id of [measurement.assessmentId, practice.assessmentId, released.asse
   hiddenPhysics.delete(id)
   assert.throws(() => evaluateM8PilotControls(physics, algebra, hiddenPhysics, algebraOffered), /missing from the offering/)
 }
-const hiddenCompression = new Set(algebraOffered)
-hiddenCompression.delete(compression.assessmentId)
-assert.throws(() => evaluateM8PilotControls(physics, algebra, physicsOffered, hiddenCompression), /missing from the offering/)
+for (const id of [compression.assessmentId, measuredFit.assessmentId]) {
+  const hiddenAlgebra = new Set(algebraOffered)
+  hiddenAlgebra.delete(id)
+  assert.throws(() => evaluateM8PilotControls(physics, algebra, physicsOffered, hiddenAlgebra), /missing from the offering/)
+}
 
 // A changed item, scoring rule or claim requires a new reading of that actual material.
 const changedPhysics = structuredClone(physics)
@@ -86,7 +91,7 @@ assert.throws(() => evaluateM8PilotControls(obsoleteMeasurement, algebra, physic
 const changedAlgebra = structuredClone(algebra)
 const score = changedAlgebra.goals.find(x => x.id === compression.assessmentId)!.examData!.scoring
 score.steps.find(x => x.id === 'comp-pair')!.points -= 1
-score.steps.find(x => x.id === 'pinv-right')!.points += 1
+score.steps.find(x => x.id === 'comp-why')!.points += 1
 assert.throws(() => evaluateM8PilotControls(physics, changedAlgebra, physicsOffered, algebraOffered), /Stale pilot reading/)
 const wrongCoverage = structuredClone(algebra)
 wrongCoverage.goals.find(x => x.id === representation.assessmentId)!.examData!.coveredGoalIds!.push(compression.goalId)

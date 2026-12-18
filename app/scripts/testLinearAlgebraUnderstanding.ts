@@ -58,8 +58,20 @@ try {
   writeFileSync(path, JSON.stringify(stale))
   await assert.rejects(() => reportUnderstanding(path), /stale review context/)
   const reworded = structuredClone(index)
-  reworded.followUp.goals[Object.keys(reworded.followUp.goals)[0]] = 'sha256:' + '0'.repeat(64)
+  const latest = reworded.followUp.at(-1).goals
+  latest[Object.keys(latest)[0]] = 'sha256:' + '0'.repeat(64)
   writeFileSync(path, JSON.stringify(reworded))
+  await assert.rejects(() => reportUnderstanding(path), /changed after its follow-up reading/)
+  // A later round binds a goal anew: the earlier round may keep the text it read, but not the later one.
+  const superseded = structuredClone(index)
+  const [first, ...later] = superseded.followUp
+  const rebound = Object.keys(first.goals).find(id => later.some((round: { goals: Record<string, string> }) => id in round.goals))
+  assert.ok(rebound, 'a later follow-up round binds a goal of the first round anew')
+  first.goals[rebound] = 'sha256:' + '0'.repeat(64)
+  writeFileSync(path, JSON.stringify(superseded))
+  await reportUnderstanding(path)
+  for (const round of later) if (rebound in round.goals) round.goals[rebound] = 'sha256:' + '0'.repeat(64)
+  writeFileSync(path, JSON.stringify(superseded))
   await assert.rejects(() => reportUnderstanding(path), /changed after its follow-up reading/)
   const unread = structuredClone(index)
   unread.reviews.find((entry: { batch: string }) => entry.batch === u1.batch).goalIds.pop()

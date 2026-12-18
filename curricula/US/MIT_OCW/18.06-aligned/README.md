@@ -15,7 +15,7 @@ The course is cut into 38 building blocks. A building block is one closing task 
   - *What elimination reveals*, 12 of 15.
   - *Four ways to multiply matrices*, 13 of 16.
   - *Laws of multiplication and inverses*, 12 of 15.
-  - *Elimination as $A = LU$*, 13 of 16.
+  - *Elimination as $A = LU$*, 17 of 20.
   - *Transposes, permutations and symmetry*, 13 of 16.
   - *Subspaces and the column space*, 12 of 15.
   - *Solvability and the nullspace*, 10 of 12.

@@ -432,9 +432,9 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 expected = 10;
             }
             case "linear-algebra-u3-closing-task-lu" -> {
-                // In the cost question only scaling the dimension was answered.
+                // In the cost question only scaling the dimension was answered (20 points, pass mark 17 since 18 December 2026).
                 missing = Set.of("cost-matrix", "cost-right-side", "cost-reuse");
-                expected = 12.75;
+                expected = 16.75;
             }
             case "linear-algebra-u3-closing-task-permutations" -> {
                 // The exchanges and the lower factor are correct. The upper factor and reconstruction are absent.
