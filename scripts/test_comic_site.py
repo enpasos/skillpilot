@@ -371,6 +371,25 @@ class ComicSiteTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 comic_sets._check(broken)
 
+    def test_a_comic_belongs_to_exactly_one_learning_goal(self) -> None:
+        comic_sets.check_one_goal_per_comic(self.sets)
+        goals = [comic["goalId"] for comic_set in self.sets for comic in comic_set.comics]
+        self.assertEqual(len(goals), len(set(goals)), "no learning goal has two comics")
+        original = self.sets[0]
+
+        def variant(goal_id) -> ComicSet:
+            manifest = json.loads(json.dumps(original.manifest))
+            if goal_id is None:
+                del manifest["handouts"][0]["goalId"]
+            else:
+                manifest["handouts"][0]["goalId"] = goal_id
+            return ComicSet(original.manifest_path, manifest)
+
+        for broken in (variant(None), variant(""), variant([original.comics[1]["goalId"]]),
+                       variant(original.comics[1]["goalId"]), variant(self.sets[1].comics[0]["goalId"])):
+            with self.assertRaises(ValueError):
+                comic_sets.check_one_goal_per_comic([broken, *self.sets[1:]])
+
     def test_published_material_links_still_lead_to_a_comic_page(self) -> None:
         addresses = {
             self.origin + comic_set.comic_page_path(comic, lang) for comic_set, comic, lang in self.editions()

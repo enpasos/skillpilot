@@ -1022,8 +1022,12 @@ stay unchanged; published images are derived by hand
 signature `skillpilot.com`. A curriculum alignment is published only after a
 check against its official text. `python3 scripts/deploy_comics.py`
 generates, `python3 scripts/preview_comic_site.py` shows the result locally,
-`npm --prefix app run test:comic-site` checks it. See the decision near the
-top of `AGENTS.md` and `docs/concept/idea-comics.md`.
+`npm --prefix app run test:comic-site` checks it. A comic belongs to exactly
+one learning goal and a goal has at most one comic (Product Owner,
+18 December 2026); inside SkillPilot it stands at its goal: a mark on the box
+in the learning map, the comic with its preview in the goal card, and the
+goal's page in the goal book (not built yet). See the decision near the top
+of `AGENTS.md` and `docs/concept/idea-comics.md`.
 
 ## What SkillPilot is
 
