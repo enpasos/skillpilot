@@ -68,10 +68,13 @@ const images = [variable, chain.id, 'd8305a49-6d45-52aa-ab88-9163c3b9f198'].map(
   }
 })
 const moments = { id: '6053aeda-84f7-4c2c-98d7-1753a7e26dcc', type: 'atomic', requires: [variable] }
-const originalRequires = [chain.id, coefficient, variable, moments.id]
+const binomial = '66f432e9-22d3-51a9-8787-35f91db30616'
+const normal = '8c32d941-b51c-5663-951c-a610f8900f76'
+const approximation = { id: '44dba16e-2e86-56be-974b-a62093ef9211', type: 'atomic', requires: [binomial, normal] }
+const originalRequires = [chain.id, binomial, normal, coefficient, variable, moments.id]
 const distribution = { id: '9cf020ee-4f6b-554e-97d6-eca3e2aabe99', type: 'atomic', contains: [],
   requires: originalRequires, examData: { reviewStatus: 'released', points: 12, coveredGoalIds: [...originalRequires, 'extra'] } }
-const reduced = { ...distribution, requires: [chain.id, moments.id] }
+const reduced = { ...distribution, requires: [chain.id, approximation.id, moments.id] }
 const introId = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
 const outlook = (value: string) => ({
   learningOutlook: value, learningOutlookEn: value, practicalContextsEn: [value],
@@ -107,7 +110,7 @@ const lesson = (requires: string[], jurisdiction = ['DE-BY', 'DE-HE'], deck: str
   { id: busModel, type: 'atomic', nodeKind: 'exam', examData: { points: 2 },
     requires: prior ? ['model'] : ['model', 'check'] },
   ...images.map(({ id, previous }) => ({ ...(id === chain.id ? chain : { id, type: 'atomic' }), resourceLinks: [previous] })),
-  moments, distribution,
+  moments, approximation, distribution,
   { id: sample, type: 'atomic', requires: ['lesson'] },
   { id: events, type: 'atomic' }, { id: choices, type: 'atomic' },
   { id: linearAlgebraDeck.goalId, type: 'atomic', nodeKind: 'memory',
@@ -338,10 +341,19 @@ for (const rules of [[regular], [regular, covered, regular], [regular, covered +
   }), /Path B deck/)
   negatives++
 }
+for (const missing of [binomial, normal]) {
+  const goals = altered(approximation.id, { requires: approximation.requires.filter(key => key !== missing) })
+  assert.throws(() => replayMathCoursePrerequisites({ goals }, {
+    ...finalDelta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256({ goals }),
+  }), /Missing Mathematics Path B distribution prerequisite via/)
+  negatives++
+}
 // Re-pinning the live task cannot authorize editing coverage, marks or another edge.
 const change = pathB.distributionAssessment
 for (const modified of [
-  distribution, { ...reduced, requires: [moments.id, chain.id] }, { ...reduced, requires: [chain.id] },
+  distribution, { ...reduced, requires: reduced.requires.slice().reverse() }, { ...reduced, requires: [chain.id] },
+  { ...reduced, requires: [chain.id, moments.id] },
+  { ...reduced, requires: [chain.id, binomial, normal, moments.id] },
   { ...reduced, requires: [...reduced.requires, 'extra'] },
   { ...reduced, examData: { ...reduced.examData, coveredGoalIds: reduced.requires } },
   { ...reduced, examData: { ...reduced.examData, coveredGoalIds: originalRequires } },
@@ -357,7 +369,7 @@ for (const modified of [
 const invalidPathB: Partial<typeof pathB>[] = [
   { distributionAssessment: { ...change, goalId: 'other' } },
   { distributionAssessment: { ...change, previousRequires: [...originalRequires, variable] } },
-  { distributionAssessment: { ...change, previousRequires: [chain.id, coefficient, moments.id] } },
+  { distributionAssessment: { ...change, previousRequires: originalRequires.filter(key => key !== variable) } },
   { distributionAssessment: Object.assign({}, change, { examData: distribution.examData }) },
   { assessments: [] }, { assessments: [pathB.assessments[0], pathB.assessments[0]] },
   { skills: { lesson: { ...pathB.skills.lesson, previous: { requires: ['now'] } } } },

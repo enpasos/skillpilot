@@ -139,13 +139,17 @@ function restorePathBVisualizations(catalog: MathCatalog, change: MathCoursePrer
   }
 }
 
-/** Only these two preparations became transitive. Both remain assessed. */
+/** Four preparations remain assessed. Part 2 requires the normal approximation itself. */
 function restoreDistributionRequires(
   goals: Map<string | undefined, NonNullable<MathCatalog['goals']>[number]>,
   change: MathCoursePrerequisiteDelta['pathB']['distributionAssessment'],
 ) {
   const id = '9cf020ee-4f6b-554e-97d6-eca3e2aabe99'
+  const binomial = '66f432e9-22d3-51a9-8787-35f91db30616'
+  const approximation = '44dba16e-2e86-56be-974b-a62093ef9211'
   const via = new Map([
+    [binomial, approximation],
+    ['8c32d941-b51c-5663-951c-a610f8900f76', approximation],
     ['d81bc960-4eff-5c87-90b8-fec8e1cb8b3a', '837b015a-c2a2-5f31-831c-ae16ee2ee6ce'],
     ['5927ca6a-91d5-4541-84e9-833bbb2cd7df', '6053aeda-84f7-4c2c-98d7-1753a7e26dcc'],
   ])
@@ -158,7 +162,11 @@ function restoreDistributionRequires(
     || mathDurationViewSha256(task) !== change.currentSha256 || exam?.reviewStatus !== 'released'
     || !identifiers(covered) || old.some(key => !covered.includes(key))
     || [...via.keys()].some(key => !old.includes(key)) || !identifiers(task.requires)
-    || JSON.stringify(task.requires) !== JSON.stringify(old.filter(key => !via.has(key)))) {
+    || old.includes(approximation)) {
+    throw new Error('Invalid Mathematics Path B distribution assessment')
+  }
+  const expected = old.map(key => key === binomial ? approximation : key).filter(key => !via.has(key))
+  if (JSON.stringify(task.requires) !== JSON.stringify(expected)) {
     throw new Error('Invalid Mathematics Path B distribution assessment')
   }
   for (const [target, witness] of via) {

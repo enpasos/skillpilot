@@ -143,13 +143,16 @@ class MathematicsPathBReplayTest(unittest.TestCase):
         variable = '5927ca6a-91d5-4541-84e9-833bbb2cd7df'
         chain = dict(id='837b015a-c2a2-5f31-831c-ae16ee2ee6ce', type='atomic', requires=[coefficient])
         moments = dict(id='6053aeda-84f7-4c2c-98d7-1753a7e26dcc', type='atomic', requires=[variable])
-        original = [chain['id'], coefficient, variable, moments['id']]
+        binomial = '66f432e9-22d3-51a9-8787-35f91db30616'
+        normal = '8c32d941-b51c-5663-951c-a610f8900f76'
+        approximation = dict(id='44dba16e-2e86-56be-974b-a62093ef9211', type='atomic', requires=[binomial, normal])
+        original = [chain['id'], binomial, normal, coefficient, variable, moments['id']]
         exam = dict(reviewStatus='released', coveredGoalIds=[*original, 'extra'], points=12)
         task = dict(id='9cf020ee-4f6b-554e-97d6-eca3e2aabe99', type='atomic', contains=[],
                     requires=original, examData=exam)
-        reduced = dict(task, requires=[chain['id'], moments['id']])
+        reduced = dict(task, requires=[chain['id'], approximation['id'], moments['id']])
         change = dict(goalId=task['id'], previousRequires=original, currentSha256=_sha256(reduced))
-        old = dict(goals=[root, skill, deck, chain, moments, task, stoch])
+        old = dict(goals=[root, skill, deck, chain, moments, task, stoch, approximation])
         updated = dict(skill, description='Neu', descriptionEn='New', requires=['input'])
         regular = 'srs-deck-rule:regular:math_seki_c13'
         covered = f"srs-deck-rule:covered:math_seki_c13:{stoch['id']}:math_stoch_c06"
@@ -164,7 +167,7 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                     distributionAssessment=change,
                     skills={'skill': dict(currentSha256=_sha256(updated), previous=text)},
                     decks={deck['id']: _sha256(cards), stoch['id']: _sha256(origins)})
-        rows = [parent, updated, cards, chain, moments, reduced, origins, first, last]
+        rows = [parent, updated, cards, chain, moments, reduced, origins, approximation, first, last]
 
         def replay(goals, **override):
             live = dict(goals=goals)
@@ -179,7 +182,7 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                                  (2, dict(cards, tags=[*deck['tags'], regular, covered])),
                                  (3, dict(chain, requires=[])), (4, dict(moments, requires=[coefficient])),
                                  (5, dict(reduced, title='Changed')), (6, dict(origins, title='Changed')),
-                                 (7, last), (8, dict(last, title='Changed'))):
+                                 (8, last), (9, dict(last, title='Changed'))):
             with self.assertRaisesRegex(ValueError, 'Path B'):
                 replay([*rows[:pos], replacement, *rows[pos + 1:]])
         for rules in ([regular], [regular, covered, regular], [regular, covered + '0'],
@@ -189,11 +192,17 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                 replay([*rows[:2], changed, *rows[3:]], decks={**path['decks'], deck['id']: _sha256(changed)})
         for invalid in (None, dict(change, goalId='other'), dict(change, examData=exam),
                         dict(change, previousRequires=[*original, variable]),
-                        dict(change, previousRequires=[chain['id'], coefficient, moments['id']])):
+                        dict(change, previousRequires=[key for key in original if key != variable])):
             with self.assertRaisesRegex(ValueError, 'Path B distribution'):
                 replay(rows, distributionAssessment=invalid)
+        for missing in (binomial, normal):
+            broken = dict(approximation, requires=[key for key in approximation['requires'] if key != missing])
+            with self.assertRaisesRegex(ValueError, 'Missing Mathematics Path B distribution prerequisite via'):
+                replay([*rows[:7], broken, *rows[8:]])
         # Re-pinning the live task cannot authorize editing coverage, marks or another edge.
         for modified in (task, dict(reduced, requires=reduced['requires'][::-1]),
+                         dict(reduced, requires=[chain['id'], moments['id']]),
+                         dict(reduced, requires=[chain['id'], binomial, normal, moments['id']]),
                          dict(reduced, requires=[chain['id']]), dict(reduced, requires=[*reduced['requires'], 'extra']),
                          dict(reduced, examData=dict(exam, coveredGoalIds=reduced['requires'])),
                          dict(reduced, examData=dict(exam, coveredGoalIds=original)),

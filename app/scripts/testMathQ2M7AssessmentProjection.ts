@@ -58,8 +58,8 @@ checkAuthoredBlocks(root, canonical, course.blocks, {
       ],
     },
     {
-      blockId: 'daa79c05-c226-5a30-bb36-e3cb29e738b5', goalId: 'bbe403a0-b24c-5ce8-9f55-0559b0ff6dbb',
-      source: 'assessments/mathematik/game-spread-20261218-v7/author-assessment.json',
+      blockId: 'daa79c05-c226-5a30-bb36-e3cb29e738b5', goalId: '1020b33a-dcb1-5c25-93c0-a3887863c70c',
+      source: 'assessments/mathematik/game-spread-20261218-v8/author-assessment.json',
     },
     {
       blockId: '46414402-7476-5573-aeee-0210944b58b5', goalId: '6d6607ed-c857-5563-bdaf-09d9e298b0fe',
@@ -71,8 +71,8 @@ checkAuthoredBlocks(root, canonical, course.blocks, {
       preparations: ['71d1fd4d-8471-5f25-94a0-4c531a74783c'], // disjoint events in part C
     },
     {
-      blockId: '3b2c7b6c-e463-5ef2-9c33-a2b8f991146f', goalId: 'f0beccdb-8b8c-5459-b9b8-8f796ef7f7f2',
-      source: 'assessments/mathematik/seedling-trays-20261218-v5/author-assessment.json',
+      blockId: '3b2c7b6c-e463-5ef2-9c33-a2b8f991146f', goalId: 'eaae9ec8-1491-50e9-8474-b6a45cf7b18e',
+      source: 'assessments/mathematik/seedling-trays-20261218-v6/author-assessment.json',
     },
   ],
 })

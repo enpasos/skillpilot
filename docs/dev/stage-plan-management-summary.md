@@ -8,9 +8,9 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 **Neu abgenommen** sind null Bausteine. Die ersten fünf Bausteine von Weg B haben [eigene Abschlussaufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md).
 
-**Was können Lernende jetzt zeigen?** Zwei Spiele bringen im Mittel je 25 Cent. Lernende begründen, warum das Spiel mit der kleineren Verlustchance trotzdem stärker schwanken kann. Bei der Aussaat rechnen sie rückwärts und zeigen, warum für mindestens drei Keimlinge mit 90 Prozent Sicherheit 18 Samen reichen und 17 zu wenig sind.
+**Was können Lernende jetzt zeigen?** Lernende erklären, warum das Spiel mit der kleineren Verlustchance stärker schwanken kann. Sie begründen, warum für mindestens drei Keimlinge mit 90 Prozent Sicherheit 18 Samen reichen und 17 zu wenig sind. In einer zweiten Situation erkennen sie, dass selbst das beste Angebot die geforderte Keimchance verfehlt.
 
-**Wo stockt der Weg?** Wer zwei Trefferbereiche zusammenfasst, muss Doppelzählungen erkennen. Das üben Lernende vor der Aufgabe zu verspäteten Datenpaketen. Die unabhängige Prüfung des vollständigen Lernwegs im Coach steht noch aus.
+**Wo stockt der Weg?** Im lokalen Test schafften beide Lernendenmodelle die fünf Aufgaben im Chat, eines mit und eines ohne AutoPilot. In der Lernkarte kann eine zweite Übung zur Binomialformel ins Leere führen. Der Übergang von der Versuchszahl zum Urteil über eine Stichprobe steht noch aus.
 
 ## 18. Dezember 2026 – Physik ohne Land
 

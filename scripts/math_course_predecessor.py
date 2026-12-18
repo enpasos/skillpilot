@@ -87,8 +87,12 @@ def _restore_path_b_visualizations(catalog, change):
 
 
 def _restore_distribution_requires(goals, change):
-    """Only these two preparations became transitive. Both remain assessed."""
+    """Four preparations remain assessed. Part 2 requires the normal approximation itself."""
+    binomial = '66f432e9-22d3-51a9-8787-35f91db30616'
+    approximation = '44dba16e-2e86-56be-974b-a62093ef9211'
     via = {
+        binomial: approximation,
+        '8c32d941-b51c-5663-951c-a610f8900f76': approximation,
         'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a': '837b015a-c2a2-5f31-831c-ae16ee2ee6ce',
         '5927ca6a-91d5-4541-84e9-833bbb2cd7df': '6053aeda-84f7-4c2c-98d7-1753a7e26dcc',
     }
@@ -100,7 +104,10 @@ def _restore_distribution_requires(goals, change):
             or task.get('type') != 'atomic' or task.get('contains') != [] or 'nodeKind' in task
             or not isinstance(exam, dict) or exam.get('reviewStatus') != 'released'
             or not _identifiers(exam.get('coveredGoalIds')) or not set(old) <= set(exam['coveredGoalIds'])
-            or not via.keys() <= set(old) or task.get('requires') != [key for key in old if key not in via]):
+            or not via.keys() <= set(old) or approximation in old):
+        raise ValueError('Invalid Mathematics Path B distribution assessment')
+    expected = [approximation if key == binomial else key for key in old if key == binomial or key not in via]
+    if task.get('requires') != expected:
         raise ValueError('Invalid Mathematics Path B distribution assessment')
     for target, witness in via.items():
         requires = goals.get(witness, {}).get('requires')

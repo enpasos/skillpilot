@@ -169,10 +169,10 @@ STRUCTURED_ASSESSMENT_SOURCES = (
     ("weighing", "data/assessment-sources/weighing-20261216-v1/author-assessment.json"),
     ("harmonic-steps", "data/assessment-sources/harmonic-steps-20261217-v1/author-assessment.json"),
     ("colour-patterns", "data/assessment-sources/colour-patterns-20261218-v4/author-assessment.json"),
-    ("game-spread", "data/assessment-sources/game-spread-20261218-v7/author-assessment.json"),
+    ("game-spread", "data/assessment-sources/game-spread-20261218-v8/author-assessment.json"),
     ("harbour-raffle", "data/assessment-sources/harbour-raffle-20261218-v4/author-assessment.json"),
     ("late-packets", "data/assessment-sources/late-packets-20261218-v6/author-assessment.json"),
-    ("seedling-trays", "data/assessment-sources/seedling-trays-20261218-v5/author-assessment.json"),
+    ("seedling-trays", "data/assessment-sources/seedling-trays-20261218-v6/author-assessment.json"),
 )
 
 USER_PROVIDED_RE = re.compile(r"user-provided", re.IGNORECASE)
