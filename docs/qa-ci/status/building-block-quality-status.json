@@ -10,12 +10,12 @@
       "awardedBlocks": 0,
       "metPerCriterion": {
         "path": 0,
-        "closing": 0,
+        "closing": 36,
         "level": 0,
         "chat": 0,
         "acceptance": 0
       },
-      "courseSha256": "sha256:ca4c6f8407faebbd31ae7887ddbb132aa1860e9a4d8ec6eca382f0b3728f0b09",
+      "courseSha256": "sha256:d2c9dc73ad5022bb4071861e2566f0f60912f7d9a01f8355e9564c0af6a49dba",
       "walk": {
         "met": false,
         "findings": [
@@ -46,9 +46,74 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:d8881ec4175116851f8a1a9a8230995c51f8bd730bf898400e29682b722a4954",
+          "contentSha256": "sha256:5ce0293e1610bdc2994d7b93bf3c1756707a71cc236cda3c69430531d3d373d2",
           "priorKnowledgeSha256": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-          "performances": [],
+          "performances": [
+            {
+              "id": "components-read-write",
+              "goalIds": [
+                "b8e742fe-ead8-519e-aa79-847b9fae6c71"
+              ],
+              "label": "Komponenten eines Pfeils in fester Achsenreihenfolge angeben und deuten",
+              "labelEn": "Give and read the components of an arrow in a fixed axis order",
+              "steps": [
+                "plane-components",
+                "space-components",
+                "component-order"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9,
+              "holds": true
+            },
+            {
+              "id": "displacement-both-directions",
+              "goalIds": [
+                "9e3c9b4b-15fc-5f23-a093-99740da70dc2"
+              ],
+              "label": "Verschiebung als Endpunkt minus Startpunkt berechnen, umkehren und den Startpunkt bestimmen",
+              "labelEn": "Compute a displacement as end minus start, reverse it and find the start point",
+              "steps": [
+                "displacement-forward",
+                "displacement-reverse",
+                "displacement-start"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9,
+              "holds": true
+            },
+            {
+              "id": "linear-combination-and-weight",
+              "goalIds": [
+                "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf"
+              ],
+              "label": "Eine Linearkombination komponentenweise berechnen und ein fehlendes Gewicht bestimmen",
+              "labelEn": "Compute a linear combination componentwise and find a missing weight",
+              "steps": [
+                "scale-vectors",
+                "subtract-vectors",
+                "combination-weight"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9,
+              "holds": true
+            },
+            {
+              "id": "dot-product-both-directions",
+              "goalIds": [
+                "1cec0d1b-48a9-5b39-ad06-698217acab51"
+              ],
+              "label": "Ein Skalarprodukt aus Produkten der Einträge berechnen und einen fehlenden Eintrag bestimmen",
+              "labelEn": "Compute a dot product from entry products and find a missing entry",
+              "steps": [
+                "coordinate-products",
+                "dot-product-sum",
+                "dot-product-unknown"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -59,12 +124,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -114,9 +175,93 @@
           ],
           "maxPoints": 16,
           "passingPoints": 13,
-          "contentSha256": "sha256:3f172121ea95ecc8b0311ee4fe7dffc8c9d2f7ac5813209a6c21273aaf067b3a",
+          "contentSha256": "sha256:e6589b0800b12d4a2c86a8c2037dcacd6b5661b6ac6d37c85438cadee04140c7",
           "priorKnowledgeSha256": "sha256:e6a57276a53675e17d7660a5f8987ad3c3c3589b9628a6752b7997f163817cfb",
-          "performances": [],
+          "performances": [
+            {
+              "id": "row-picture",
+              "goalIds": [
+                "52d2d088-ed2e-5908-9864-e257918a6c49"
+              ],
+              "label": "Gleichungen als Geraden und Ebenen deuten und einen gemeinsamen Punkt durch Einsetzen prüfen",
+              "labelEn": "Read equations as lines and planes and check a common point by substitution",
+              "steps": [
+                "row-planar-construction",
+                "row-planar-check",
+                "row-space-objects",
+                "row-space-common-point"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12,
+              "holds": true
+            },
+            {
+              "id": "matrix-form",
+              "goalIds": [
+                "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
+              ],
+              "label": "Das System als $A\\mathbf{x} = \\mathbf{b}$ mit Koeffizientenzeilen, Unbekanntenspalte und rechter Seite schreiben",
+              "labelEn": "Write the system as $A\\mathbf{x} = \\mathbf{b}$ with coefficient rows, unknown column and right-hand side",
+              "steps": [
+                "matrix-coefficients",
+                "matrix-row-order",
+                "matrix-unknown-vector",
+                "matrix-right-hand-side"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12,
+              "holds": true
+            },
+            {
+              "id": "column-picture",
+              "goalIds": [
+                "8c747481-401b-5a5d-aaf7-735e7749a2ec"
+              ],
+              "label": "Die Lösung als Gewichte der Spalten deuten, die $\\mathbf{b}$ ergeben",
+              "labelEn": "Read the solution as column weights that give $\\mathbf{b}$",
+              "steps": [
+                "column-vectors",
+                "column-weights",
+                "column-target",
+                "column-interpretation"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12,
+              "holds": true
+            },
+            {
+              "id": "product-by-rows",
+              "goalIds": [
+                "63f47380-7d68-5310-b020-5a8a8f708d13"
+              ],
+              "label": "$A\\mathbf{v}$ mit Skalarprodukten der Zeilen berechnen und mit der Spaltenrechnung abgleichen",
+              "labelEn": "Compute $A\\mathbf{v}$ by row dot products and compare with the column calculation",
+              "steps": [
+                "product-row-setup",
+                "product-row-values",
+                "product-method-check"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12.75,
+              "holds": true
+            },
+            {
+              "id": "product-by-columns",
+              "goalIds": [
+                "63f47380-7d68-5310-b020-5a8a8f708d13"
+              ],
+              "label": "$A\\mathbf{v}$ als gewichtete Summe der Spalten berechnen und mit der Zeilenrechnung abgleichen",
+              "labelEn": "Compute $A\\mathbf{v}$ as a weighted column sum and compare with the row calculation",
+              "steps": [
+                "product-column-setup",
+                "product-column-values",
+                "product-method-check"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -127,12 +272,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -181,9 +322,88 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:ecc7b5ada002236c5c2432354e31ca6fcd20d5b9440e1d7bf6f89e18ecb7c8a7",
+          "contentSha256": "sha256:710f2ea68fe692df4cc92a7b1fa9078c34916a069c11340349383f5161e37510",
           "priorKnowledgeSha256": "sha256:f004015c3b0253c2e45a64ac071367b708040fe6dc8cbfa4f7c4360449a34ad5",
-          "performances": [],
+          "performances": [
+            {
+              "id": "elimination-to-triangle",
+              "goalIds": [
+                "de79c37e-0a8c-5035-9c66-6e8a74de795c"
+              ],
+              "label": "Mit Multiplikatoren und Zeilentausch auf obere Dreiecksgestalt eliminieren",
+              "labelEn": "Eliminate to upper triangular form with multipliers and a row exchange",
+              "steps": [
+                "elimination-first-column",
+                "elimination-multipliers",
+                "elimination-next-pivot",
+                "elimination-triangular-system",
+                "elimination-pivot-labels"
+              ],
+              "partialPoints": 0,
+              "ceiling": 11.5,
+              "holds": true
+            },
+            {
+              "id": "back-substitution-upward",
+              "goalIds": [
+                "66baaa16-632c-5e19-8132-e56b5fa087bc"
+              ],
+              "label": "Bekannte Werte von unten nach oben in die höheren Gleichungen einsetzen",
+              "labelEn": "Substitute known values upward into the higher equations",
+              "steps": [
+                "substitution-middle",
+                "substitution-top",
+                "substitution-arithmetic",
+                "substitution-vector"
+              ],
+              "partialPoints": 0,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "infinitely-many-case",
+              "goalIds": [
+                "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+              ],
+              "label": "Für $s = 5$ unendlich viele Lösungen in beiden Bildern begründen",
+              "labelEn": "Explain infinitely many solutions for $s = 5$ in both pictures",
+              "steps": [
+                "classification-consistent"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "no-solution-case",
+              "goalIds": [
+                "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+              ],
+              "label": "Für $s \\ne 5$ die Unlösbarkeit in beiden Bildern begründen",
+              "labelEn": "Explain why there is no solution for $s \\ne 5$ in both pictures",
+              "steps": [
+                "classification-inconsistent"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "second-picture",
+              "goalIds": [
+                "f6667c63-035d-559c-a1d4-d9232a79e8bd"
+              ],
+              "label": "Beide Fälle für $s$ nicht nur in einem, sondern in beiden Bildern begründen",
+              "labelEn": "Explain both cases of $s$ in both pictures, not in one alone",
+              "steps": [
+                "classification-consistent",
+                "classification-inconsistent"
+              ],
+              "partialPoints": 3,
+              "ceiling": 11,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -194,12 +414,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -249,9 +465,76 @@
           ],
           "maxPoints": 16,
           "passingPoints": 13,
-          "contentSha256": "sha256:48c0386f1d987a87986a04cce356805f2995f24907eb28c8d922b23f6532ec38",
+          "contentSha256": "sha256:8ffffc20a8e359dda1ee9c316168312ddca9a25adf76649238fe3c332c2e4b52",
           "priorKnowledgeSha256": "sha256:166e125c687a83ff9ed76eece954134901146cdd47e666bba32371d21b5886e2",
-          "performances": [],
+          "performances": [
+            {
+              "id": "product-entries",
+              "goalIds": [
+                "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131"
+              ],
+              "label": "Einträge von $AB$ und $BA$ als Zeile mal Spalte berechnen, auch mit unbekanntem Eintrag",
+              "labelEn": "Compute entries of $AB$ and $BA$ as row times column, also with an unknown entry",
+              "steps": [
+                "product-entry-ab",
+                "product-entry-ba",
+                "product-entry-backward"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12.5,
+              "holds": true
+            },
+            {
+              "id": "columns-and-rows",
+              "goalIds": [
+                "ca5fadbe-bc02-5b8f-93f6-260d282567d6"
+              ],
+              "label": "Eine Spalte und eine Zeile von $AB$ als Linearkombination aufbauen und eine passende Eingabespalte begründen",
+              "labelEn": "Build a column and a row of $AB$ as combinations and justify a matching input column",
+              "steps": [
+                "by-columns-combination",
+                "by-rows-combination",
+                "by-columns-construction",
+                "by-columns-reason"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12,
+              "holds": true
+            },
+            {
+              "id": "outer-products",
+              "goalIds": [
+                "1e5dd502-17e1-515f-b70a-635c2bbe0f1c"
+              ],
+              "label": "$AB$ als Summe von Spalte-mal-Zeile-Produkten schreiben und eine Matrix als Spalte mal Zeile erkennen",
+              "labelEn": "Write $AB$ as a sum of column-times-row products and recognize a column times a row",
+              "steps": [
+                "outer-terms",
+                "outer-sum",
+                "outer-factor",
+                "outer-reason"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12,
+              "holds": true
+            },
+            {
+              "id": "block-product",
+              "goalIds": [
+                "2110ccc4-c980-5557-8ed4-ae8c058f107d"
+              ],
+              "label": "$M^2$ blockweise in der richtigen Reihenfolge bilden und einen unbekannten Block bestimmen",
+              "labelEn": "Form $M^2$ by blocks in the right order and find an unknown block",
+              "steps": [
+                "blocks-square",
+                "blocks-values",
+                "blocks-backward"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12.5,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -262,12 +545,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -316,9 +595,60 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:894077d3e99253b793451de93f42ade420dbf607433c08deef48e7c3391b39be",
+          "contentSha256": "sha256:218b9569deadca146dcd6114dc9ae8693bd57a0801c984f0d662f0cbbb015b80",
           "priorKnowledgeSha256": "sha256:fe1a5e60a7f29e3fd8cabb8550589611a1d77bcdcaacfcc46258302d13781d03",
-          "performances": [],
+          "performances": [
+            {
+              "id": "order-of-factors",
+              "goalIds": [
+                "d78472df-ce6a-5946-a9e8-b03ab6f81082"
+              ],
+              "label": "Prüfen, wann $AB$ und $BA$ übereinstimmen: Produkte vergleichen, vertauschbare Matrix bauen, Formate begründen",
+              "labelEn": "Check when $AB$ and $BA$ agree: compare products, build a commuting matrix, explain shapes",
+              "steps": [
+                "order-products",
+                "order-condition",
+                "order-construction",
+                "order-shapes"
+              ],
+              "partialPoints": 0,
+              "ceiling": 11,
+              "holds": true
+            },
+            {
+              "id": "singular-by-elimination",
+              "goalIds": [
+                "abab02f7-cb47-594a-b28c-ba6186ffbd77"
+              ],
+              "label": "Mit Elimination entscheiden, für welches $t$ die Matrix $M$ singulär ist, und das Fehlen der Inversen mit einem Nullvektor begründen",
+              "labelEn": "Decide by elimination for which $t$ the matrix $M$ is singular and explain the missing inverse with a null vector",
+              "steps": [
+                "invert-pivot",
+                "invert-condition",
+                "invert-null-vector",
+                "invert-reason"
+              ],
+              "partialPoints": 0,
+              "ceiling": 11,
+              "holds": true
+            },
+            {
+              "id": "gauss-jordan",
+              "goalIds": [
+                "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da"
+              ],
+              "label": "$M^{-1}$ mit dem Gauß-Jordan-Verfahren aus $\\begin{bmatrix} M & I \\end{bmatrix}$ berechnen",
+              "labelEn": "Compute $M^{-1}$ by Gauss-Jordan elimination from $\\begin{bmatrix} M & I \\end{bmatrix}$",
+              "steps": [
+                "gauss-jordan-down",
+                "gauss-jordan-up",
+                "gauss-jordan-result"
+              ],
+              "partialPoints": 0,
+              "ceiling": 10.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -329,12 +659,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -384,9 +710,91 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:16cff37458386b1eded4d1d6f106143a4cce74533ffbf3c74b54367161ecc0d8",
+          "contentSha256": "sha256:00df006eab4bc60881fbceb2a0901d6f8c14b8739f4e03998804ea2436d53026",
           "priorKnowledgeSha256": "sha256:9c177385c2f68cdbdbeaa5cff3cf9be462be3428f368a0821d122dcb69a5f388",
-          "performances": [],
+          "performances": [
+            {
+              "id": "elimination-matrices",
+              "goalIds": [
+                "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd"
+              ],
+              "label": "Eliminationsschritte als Matrizen $E_{21}$, $E_{31}$, $E_{32}$ schreiben, ordnen und einen Schritt umkehren",
+              "labelEn": "Write elimination steps as matrices $E_{21}$, $E_{31}$, $E_{32}$, order them and undo a step",
+              "steps": [
+                "elimination-multipliers",
+                "elimination-matrices",
+                "elimination-order",
+                "elimination-undo"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.5,
+              "holds": true
+            },
+            {
+              "id": "product-inverse",
+              "goalIds": [
+                "57b00a02-4d1c-5e73-85de-e8ad8a277a84"
+              ],
+              "label": "Ein Produkt in umgekehrter Reihenfolge invertieren und $C^{-1}$ aus $(BC)^{-1}$ und $B$ gewinnen",
+              "labelEn": "Invert a product in reverse order and obtain $C^{-1}$ from $(BC)^{-1}$ and $B$",
+              "steps": [
+                "inverse-reverse",
+                "inverse-check",
+                "inverse-backward-formula",
+                "inverse-backward-value"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "ldu-split",
+              "goalIds": [
+                "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089"
+              ],
+              "label": "Die Pivots als $D$ abspalten und $A = LDU$ zusammensetzen",
+              "labelEn": "Split off the pivots as $D$ and assemble $A = LDU$",
+              "steps": [
+                "lu-ldu"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.5,
+              "holds": true
+            },
+            {
+              "id": "lower-factor",
+              "goalIds": [
+                "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089"
+              ],
+              "label": "Den unteren Faktor $L$ aus den Multiplikatoren aufstellen und $A = LU$ an einer Zeile prüfen",
+              "labelEn": "Build the lower factor $L$ from the multipliers and check $A = LU$ on a row",
+              "steps": [
+                "lu-lower",
+                "lu-check",
+                "lu-ldu"
+              ],
+              "partialPoints": 1,
+              "ceiling": 16.25,
+              "holds": true
+            },
+            {
+              "id": "elimination-cost",
+              "goalIds": [
+                "d9919c53-38d2-5113-82ae-51f599c240d7"
+              ],
+              "label": "Den Aufwand für Matrix und rechte Seite abschätzen und begründen, warum sich $L$ und $U$ lohnen",
+              "labelEn": "Estimate the cost for the matrix and a right-hand side and explain why keeping $L$ and $U$ pays",
+              "steps": [
+                "cost-matrix",
+                "cost-right-side",
+                "cost-scaling",
+                "cost-reuse"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.25,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -397,12 +805,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -452,9 +856,76 @@
           ],
           "maxPoints": 16,
           "passingPoints": 13,
-          "contentSha256": "sha256:c0f849db9a4502b29360aa40e6c72f4ad12bc4ec71f02461c40f8b0f52f29553",
+          "contentSha256": "sha256:4cdd9dc3a06ea63bbe175105d17adea420be6dcb2deee829b31c97c361fa84df",
           "priorKnowledgeSha256": "sha256:7e3524e57afb8794e586f5b04d66739ec0b578e986958839b7f54271138b2444",
-          "performances": [],
+          "performances": [
+            {
+              "id": "transpose-rules",
+              "goalIds": [
+                "1f688a50-a204-52e7-97df-f402b10830e5"
+              ],
+              "label": "$(AB)^{\\mathrm T} = B^{\\mathrm T}A^{\\mathrm T}$ und $(M^{\\mathrm T})^{-1} = (M^{-1})^{\\mathrm T}$ anwenden und begründen",
+              "labelEn": "Apply and justify $(AB)^{\\mathrm T} = B^{\\mathrm T}A^{\\mathrm T}$ and $(M^{\\mathrm T})^{-1} = (M^{-1})^{\\mathrm T}$",
+              "steps": [
+                "transpose-shapes",
+                "transpose-entry",
+                "transpose-inverse",
+                "transpose-reason"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12,
+              "holds": true
+            },
+            {
+              "id": "permutation-matrix",
+              "goalIds": [
+                "8d30c055-e9cc-5242-bf1c-163a5c334e95"
+              ],
+              "label": "Eine Permutationsmatrix aufstellen, mit $P^{\\mathrm T}$ invertieren, ihre Wirkung von rechts angeben und zählen",
+              "labelEn": "Build a permutation matrix, invert it by $P^{\\mathrm T}$, state its action from the right and count",
+              "steps": [
+                "permutation-build",
+                "permutation-inverse",
+                "permutation-columns",
+                "permutation-count"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12,
+              "holds": true
+            },
+            {
+              "id": "pa-lu",
+              "goalIds": [
+                "eeefb5a0-a3c1-5b74-b040-be4a591c2a99"
+              ],
+              "label": "Zu $PA$ das zusammengehörige Faktorenpaar $L$, $U$ bestimmen und an einer veränderten Zeile prüfen",
+              "labelEn": "Find the matching factor pair $L$, $U$ for $PA$ and check it on a changed row",
+              "steps": [
+                "palu-lower",
+                "palu-upper"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 12.75,
+              "holds": true
+            },
+            {
+              "id": "symmetry",
+              "goalIds": [
+                "e239cd87-daf7-5096-bddd-a97544f91fb7"
+              ],
+              "label": "Symmetrie an Spiegeleinträgen erkennen, $R^{\\mathrm T}R$ berechnen und allgemein als symmetrisch nachweisen",
+              "labelEn": "Recognize symmetry by mirror entries, compute $R^{\\mathrm T}R$ and prove it symmetric in general",
+              "steps": [
+                "symmetric-entries",
+                "symmetric-product",
+                "symmetric-diagonal",
+                "symmetric-proof"
+              ],
+              "partialPoints": 0,
+              "ceiling": 12,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -465,12 +936,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -519,9 +986,56 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:3e2b91853c1ed27dc32f495f6495cd389cd0f98a09d962f8e72018101a5c98d8",
+          "contentSha256": "sha256:9898e5f4662cdc7cfb4db36eb0f905a4cc9b3212e1daacecafcc65f11067deac",
           "priorKnowledgeSha256": "sha256:f004015c3b0253c2e45a64ac071367b708040fe6dc8cbfa4f7c4360449a34ad5",
-          "performances": [],
+          "performances": [
+            {
+              "id": "closure-proof",
+              "goalIds": [
+                "f3abbc29-3de1-530a-be7a-1c32c3c41c5d"
+              ],
+              "label": "Für die Ebene (a) allgemein zeigen, dass Summen und Vielfache in der Menge bleiben",
+              "labelEn": "Show in general that sums and multiples stay in the plane (a)",
+              "steps": [
+                "space-proof"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "intersection-union",
+              "goalIds": [
+                "5ea8daa5-6479-510d-9c4d-ba48d7635f63"
+              ],
+              "label": "Schnitt und Vereinigung zweier Unterräume untersuchen und passende Geraden durch $\\mathbf{0}$ angeben",
+              "labelEn": "Examine intersection and union of two subspaces and give suitable lines through $\\mathbf{0}$",
+              "steps": [
+                "subspace-intersection",
+                "subspace-line",
+                "subspace-union",
+                "subspace-construct",
+                "subspace-zero"
+              ],
+              "partialPoints": 0,
+              "ceiling": 10,
+              "holds": true
+            },
+            {
+              "id": "column-space-construction",
+              "goalIds": [
+                "cc4d650f-120b-5e3e-836b-614bf900407a"
+              ],
+              "label": "Eine Matrix $B$ mit $C(B) = \\mathbf{P}$ bauen und beide Inklusionen begründen",
+              "labelEn": "Build a matrix $B$ with $C(B) = \\mathbf{P}$ and justify both inclusions",
+              "steps": [
+                "column-construct"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -532,12 +1046,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -585,9 +1095,52 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:b73977e19ff0ce34faf00db4f8c031a1fd5c65b28bcc6e8de98921e26943fdca",
+          "contentSha256": "sha256:010193e6c24327a92f42cfe1557e54241a3e11fb3f7b2eaaee2a2e8eec945cc2",
           "priorKnowledgeSha256": "sha256:e263a67e0b68c54b5c91a50a592ecbe179bc491f7410916fa8848e912d1d37e1",
-          "performances": [],
+          "performances": [
+            {
+              "id": "solvability-condition",
+              "goalIds": [
+                "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2"
+              ],
+              "label": "Eine notwendige und hinreichende Bedingung für $\\mathbf{b} \\in C(A)$ herleiten und beide Richtungen begründen",
+              "labelEn": "Derive a necessary and sufficient condition for $\\mathbf{b} \\in C(A)$ and justify both directions",
+              "steps": [
+                "solvable-every"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "nullspace-subspace-proof",
+              "goalIds": [
+                "34155562-0cfc-54e7-b6e4-29b65670497e"
+              ],
+              "label": "Für jede Matrix $M$ zeigen, dass $N(M)$ unter Summen und Vielfachen abgeschlossen ist",
+              "labelEn": "Show for every matrix $M$ that $N(M)$ is closed under sums and multiples",
+              "steps": [
+                "nullspace-proof"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 9.5,
+              "holds": true
+            },
+            {
+              "id": "whole-nullspace",
+              "goalIds": [
+                "34155562-0cfc-54e7-b6e4-29b65670497e"
+              ],
+              "label": "Den ganzen Nullraum $N(B)$ durch Elimination bestimmen und als Gerade beschreiben",
+              "labelEn": "Find all of $N(B)$ by elimination and describe it as a line",
+              "steps": [
+                "nullspace-line"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 9.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -598,12 +1151,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -652,9 +1201,58 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:66b9f0d4a69c349061e5609d53fd92292d7ecb52943765754a9bf5174e042486",
+          "contentSha256": "sha256:6064677924e3aa1a554ccf82e4a2b99eb47018809097768910ba639be71582a5",
           "priorKnowledgeSha256": "sha256:e0ead0415db83f7389b33788b2ae82cfd9b711c387dbb6fb8fefc0aec67614de",
-          "performances": [],
+          "performances": [
+            {
+              "id": "echelon-form",
+              "goalIds": [
+                "a3faa9ea-7ee2-59cb-9071-8ce11758795a"
+              ],
+              "label": "Mit ganzen Zeilenschritten auf Stufenform eliminieren und das Überspringen von Spalte 3 erklären",
+              "labelEn": "Eliminate to echelon form by whole-row steps and explain why column 3 is skipped",
+              "steps": [
+                "echelon-staircase"
+              ],
+              "partialPoints": 0,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "special-solutions",
+              "goalIds": [
+                "6cd0f3be-960f-57c8-9385-676b2cae65e9"
+              ],
+              "label": "Die Basislösungen über die freien Variablen herleiten und zeigen, dass ihre Kombinationen ganz $N(A)$ ergeben",
+              "labelEn": "Derive the special solutions from the free variables and show that their combinations give all of $N(A)$",
+              "steps": [
+                "special-first",
+                "special-second",
+                "special-nullspace"
+              ],
+              "partialPoints": 1.25,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "reduced-form",
+              "goalIds": [
+                "4e361263-14a5-5100-a819-7607d88a0f1f"
+              ],
+              "label": "$U$ zu $R$ reduzieren, $N$ aus $F$ ablesen und $\\widetilde{R}$ aus gegebenen Basislösungen bestimmen",
+              "labelEn": "Reduce $U$ to $R$, read $N$ from $F$ and find $\\widetilde{R}$ from given special solutions",
+              "steps": [
+                "reduced-divide",
+                "reduced-r",
+                "reduced-nullspace",
+                "reduced-pivots",
+                "reduced-backward"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 10.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -665,12 +1263,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -718,9 +1312,68 @@
           ],
           "maxPoints": 13,
           "passingPoints": 11,
-          "contentSha256": "sha256:761e223590e7f8d68dcbcac63e9a85792fc7322f1532e61d3a92b73ce9a00939",
+          "contentSha256": "sha256:c96957175b2d26713c89d2573a9f3c9feacc53e04a2ec47128757eeccb1af1a7",
           "priorKnowledgeSha256": "sha256:3f3c7e84ebb76da4751c85df70754d158c05c52b13320d1167adb21832e892f7",
-          "performances": [],
+          "performances": [
+            {
+              "id": "consistency-condition",
+              "goalIds": [
+                "0340b3b5-2b1c-5663-86b5-0ae8033eb626"
+              ],
+              "label": "Die Lösbarkeitsbedingung an $\\mathbf{b}$ an der erweiterten Matrix herleiten und in beiden Richtungen begründen",
+              "labelEn": "Derive the condition on $\\mathbf{b}$ from the augmented matrix and justify both directions",
+              "steps": [
+                "complete-condition"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 10.75,
+              "holds": true
+            },
+            {
+              "id": "complete-solution",
+              "goalIds": [
+                "0340b3b5-2b1c-5663-86b5-0ae8033eb626"
+              ],
+              "label": "Die allgemeine Lösung $\\mathbf{x}_p + c\\,\\mathbf{s}$ aufstellen und begründen, dass sie genau alle Lösungen enthält",
+              "labelEn": "Write the complete solution $\\mathbf{x}_p + c\\,\\mathbf{s}$ and justify that it holds exactly all solutions",
+              "steps": [
+                "complete-particular",
+                "complete-family",
+                "complete-reason"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9.5,
+              "holds": true
+            },
+            {
+              "id": "full-column-rank",
+              "goalIds": [
+                "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
+              ],
+              "label": "Aus vollem Spaltenrang auf $N(M)$, $R$ und die Zahl der Lösungen schließen",
+              "labelEn": "Conclude $N(M)$, $R$ and the number of solutions from full column rank",
+              "steps": [
+                "rank-column"
+              ],
+              "partialPoints": 0,
+              "ceiling": 10.75,
+              "holds": true
+            },
+            {
+              "id": "full-row-rank",
+              "goalIds": [
+                "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
+              ],
+              "label": "Aus vollem Zeilenrang auf Lösbarkeit für jedes $\\mathbf{b}$ und die freien Variablen schließen",
+              "labelEn": "Conclude solvability for every $\\mathbf{b}$ and the free variables from full row rank",
+              "steps": [
+                "rank-row"
+              ],
+              "partialPoints": 0,
+              "ceiling": 10.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -731,12 +1384,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -786,9 +1435,92 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:43dc0ea832d61aad59960c8276d1e4c4bc1a5e85b2d8f094f8175a7fe5a86a6a",
+          "contentSha256": "sha256:6a16f3db6473c890f65f5b2637877460b716cce2e297c8734980e9ab131dbce4",
           "priorKnowledgeSha256": "sha256:f67a16f9f932f9bfdc895e085bf2f4ff521b43db0c019c36f73836600c18c42b",
-          "performances": [],
+          "performances": [
+            {
+              "id": "independence",
+              "goalIds": [
+                "0d15a74e-b8ec-5613-8f6d-371e9ef7229a"
+              ],
+              "label": "Abhängigkeit mit einer Kombination zu $\\mathbf{0}$ belegen und Unabhängigkeit über den Nullraum begründen",
+              "labelEn": "Show dependence by a combination giving $\\mathbf{0}$ and independence through the nullspace",
+              "steps": [
+                "independence-dependent",
+                "independence-other",
+                "independence-four",
+                "independence-zero",
+                "independence-construct"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "basis-properties",
+              "goalIds": [
+                "d0f11a75-a3a3-59e8-96ee-25af8818b5a2"
+              ],
+              "label": "Basen an beiden Eigenschaften prüfen: aufspannen und linear unabhängig sein",
+              "labelEn": "Test bases by both properties: spanning and independence",
+              "steps": [
+                "basis-plane",
+                "basis-outside",
+                "basis-complete",
+                "basis-properties",
+                "basis-choose"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 17.5,
+              "holds": false
+            },
+            {
+              "id": "dimension-arguments",
+              "goalIds": [
+                "5f240566-e802-56df-8a49-cb317cf5b360"
+              ],
+              "label": "Dimensionen bestimmen und Basisfragen mit der Dimension statt durch Lösen entscheiden",
+              "labelEn": "Find dimensions and settle basis questions by dimension rather than by solving",
+              "steps": [
+                "dimension-plane",
+                "dimension-basis",
+                "dimension-three",
+                "dimension-span",
+                "dimension-counts"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "column-basis-independent",
+              "goalIds": [
+                "69f6c0a5-d2e5-5be5-81ba-f621c47ad040"
+              ],
+              "label": "Für ein gewähltes Paar von Originalspalten von $B$ die lineare Unabhängigkeit nachweisen",
+              "labelEn": "Prove independence of a chosen pair of original columns of $B$",
+              "steps": [
+                "colbasis-independent"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16.5,
+              "holds": true
+            },
+            {
+              "id": "column-basis-spanning",
+              "goalIds": [
+                "69f6c0a5-d2e5-5be5-81ba-f621c47ad040"
+              ],
+              "label": "Nachweisen, dass die gewählten Originalspalten alle Spalten von $B$ erzeugen",
+              "labelEn": "Prove that the chosen original columns span all columns of $B$",
+              "steps": [
+                "colbasis-spanning"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16.5,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -802,7 +1534,14 @@
               "met": false,
               "findings": [
                 {
-                  "code": "performancesMissing"
+                  "code": "performancePasses",
+                  "performanceId": "basis-properties",
+                  "ceiling": 17.5,
+                  "passingPoints": 17
+                },
+                {
+                  "code": "goalWithoutPerformance",
+                  "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2"
                 }
               ]
             },
@@ -854,9 +1593,75 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:101d71b10ddba5bea8d0439dd7047ab1b29dfc3111c5efec6c42ee4c0746ae04",
+          "contentSha256": "sha256:658f6b05e084e99f9d210e12951a86b546d87ad20c2e8f922e48a2956f9b92c6",
           "priorKnowledgeSha256": "sha256:e6be5b4f6844ff79f9e2ebc3ebc3d07c1bf34fbcb615efe77bcdbfabcf5b50a4",
-          "performances": [],
+          "performances": [
+            {
+              "id": "nullspace-basis",
+              "goalIds": [
+                "4913d74a-0d6a-585d-9cfa-156828bd6d0c"
+              ],
+              "label": "Eine Basis und die Dimension von $N(A)$ bestimmen und mit $n - r$ begründen",
+              "labelEn": "Find a basis and the dimension of $N(A)$ and justify them with $n - r$",
+              "steps": [
+                "null-basis",
+                "null-dimension",
+                "null-other",
+                "null-backward",
+                "null-construct"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 17,
+              "holds": false
+            },
+            {
+              "id": "row-space-from-r",
+              "goalIds": [
+                "9b60e5d2-d49f-5eaf-81e3-9753b05683f3"
+              ],
+              "label": "Eine Basis des Zeilenraums aus $R$ ablesen, begründen und Gewichte an den Pivotspalten ablesen",
+              "labelEn": "Read a row-space basis from $R$, justify it and read weights at the pivot columns",
+              "steps": [
+                "row-reduce",
+                "row-same",
+                "row-combination",
+                "row-columns",
+                "row-backward"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 17.25,
+              "holds": false
+            },
+            {
+              "id": "left-nullspace-from-e",
+              "goalIds": [
+                "8ceef420-8235-525a-9f7c-35ed503b83af"
+              ],
+              "label": "Eine Basis von $N(A^{\\mathrm T})$ aus der Zeile von $E$ neben der Nullzeile von $R$ ablesen und als vollständig begründen",
+              "labelEn": "Read a basis of $N(A^{\\mathrm T})$ from the row of $E$ beside the zero row of $R$ and justify completeness",
+              "steps": [
+                "left-e",
+                "left-basis"
+              ],
+              "partialPoints": 1.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "left-nullspace-condition",
+              "goalIds": [
+                "8ceef420-8235-525a-9f7c-35ed503b83af"
+              ],
+              "label": "Mit $\\mathbf{y}$ eine notwendige und hinreichende Bedingung für die Lösbarkeit herleiten",
+              "labelEn": "Derive a necessary and sufficient solvability condition with $\\mathbf{y}$",
+              "steps": [
+                "left-condition"
+              ],
+              "partialPoints": 1.25,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -870,7 +1675,28 @@
               "met": false,
               "findings": [
                 {
-                  "code": "performancesMissing"
+                  "code": "performancePasses",
+                  "performanceId": "nullspace-basis",
+                  "ceiling": 17,
+                  "passingPoints": 17
+                },
+                {
+                  "code": "performancePasses",
+                  "performanceId": "row-space-from-r",
+                  "ceiling": 17.25,
+                  "passingPoints": 17
+                },
+                {
+                  "code": "goalWithoutPerformance",
+                  "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c"
+                },
+                {
+                  "code": "goalWithoutPerformance",
+                  "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609"
+                },
+                {
+                  "code": "goalWithoutPerformance",
+                  "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3"
                 }
               ]
             },
@@ -921,9 +1747,69 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:98f1d570c2be9edc95bf9ed4f6e5196542f44678dd79820c63be0d1d931a0695",
+          "contentSha256": "sha256:ac970261e5d6d953ab33fd80ddcc94213bb1c31a38f3266caa8945d17ccd09db",
           "priorKnowledgeSha256": "sha256:702728d35095e42c04ab7d3efbf080cff0c3ff33b1bfe11168b35c805721064f",
-          "performances": [],
+          "performances": [
+            {
+              "id": "trace-zero-basis",
+              "goalIds": [
+                "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4"
+              ],
+              "label": "Eine Basis von $\\mathbf{W}$ begründet angeben und zu einer Basis von $\\mathbf{M}$ ergänzen",
+              "labelEn": "Give a justified basis of $\\mathbf{W}$ and extend it to a basis of $\\mathbf{M}$",
+              "steps": [
+                "matrix-basis",
+                "matrix-extend"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "dimension-formula",
+              "goalIds": [
+                "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c"
+              ],
+              "label": "Mit der Dimensionsformel $\\dim(\\mathbf{S} + \\mathbf{W})$ und $\\dim(\\mathbf{D} + \\mathbf{W})$ bestimmen",
+              "labelEn": "Find $\\dim(\\mathbf{S} + \\mathbf{W})$ and $\\dim(\\mathbf{D} + \\mathbf{W})$ with the dimension formula",
+              "steps": [
+                "sum-dimension",
+                "sum-diagonal"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9.5,
+              "holds": true
+            },
+            {
+              "id": "rank-one-factors",
+              "goalIds": [
+                "42c9307e-3f57-5a10-adb2-056a04d1263d"
+              ],
+              "label": "$K$ als Spalte mal Zeile schreiben und die vier Unterräume aus den Faktoren ablesen",
+              "labelEn": "Write $K$ as a column times a row and read its four subspaces from the factors",
+              "steps": [
+                "rank-backward",
+                "rank-spaces"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "rank-two-split",
+              "goalIds": [
+                "42c9307e-3f57-5a10-adb2-056a04d1263d"
+              ],
+              "label": "$G$ als Summe zweier Spalte-mal-Zeile-Produkte schreiben und die Summe prüfen",
+              "labelEn": "Write $G$ as a sum of two column-times-row products and check the sum",
+              "steps": [
+                "rank-split"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 9.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -934,12 +1820,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -988,9 +1870,84 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:4ee7e07f6eb6f7ebcddb599a1743a865b553283aabc4b55aceaf2bbfe07de929",
+          "contentSha256": "sha256:b06112c8f713dfc9759ed0bef92a8286877df968ec5f728ac7bac324683296e8",
           "priorKnowledgeSha256": "sha256:d90b573ea90f41b48854ca9284d2f7f6c67dcee8b83379e8d667511cfb7515de",
-          "performances": [],
+          "performances": [
+            {
+              "id": "incidence-and-grounding",
+              "goalIds": [
+                "4980bdc0-004f-595e-bfec-fd8cc9d04514"
+              ],
+              "label": "Die Inzidenzmatrix aufstellen und nach dem Erden die Unabhängigkeit der übrigen Spalten begründen",
+              "labelEn": "Build the incidence matrix and justify independence of the remaining columns after grounding",
+              "steps": [
+                "inc-matrix",
+                "inc-ground"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9.5,
+              "holds": true
+            },
+            {
+              "id": "nullspace-and-grounding",
+              "goalIds": [
+                "4980bdc0-004f-595e-bfec-fd8cc9d04514"
+              ],
+              "label": "$N(A)$ aus den Potentialdifferenzen bestimmen und nach dem Erden die Unabhängigkeit der Spalten begründen",
+              "labelEn": "Find $N(A)$ from the potential differences and justify column independence after grounding",
+              "steps": [
+                "inc-nullspace",
+                "inc-ground"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9.5,
+              "holds": true
+            },
+            {
+              "id": "loop-currents",
+              "goalIds": [
+                "872326b4-4e60-59d5-be6e-7e46dd40c95c"
+              ],
+              "label": "Maschenströme der Dreiecke als Basis von $N(A^{\\mathrm T})$ nachweisen und damit die Ströme zu zwei Kantenwerten bestimmen",
+              "labelEn": "Show the triangle loop currents are a basis of $N(A^{\\mathrm T})$ and use them for the currents with two given edge values",
+              "steps": [
+                "kcl-loops",
+                "kcl-basis",
+                "kcl-backward"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 9.5,
+              "holds": true
+            },
+            {
+              "id": "spanning-tree",
+              "goalIds": [
+                "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
+              ],
+              "label": "Einen eigenen Spannbaum wählen und begründen, dass seine Zeilen eine Basis von $C(A^{\\mathrm T})$ bilden",
+              "labelEn": "Choose an own spanning tree and justify that its rows form a basis of $C(A^{\\mathrm T})$",
+              "steps": [
+                "tree-choose"
+              ],
+              "partialPoints": 0,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "euler-comparison",
+              "goalIds": [
+                "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
+              ],
+              "label": "Die eulersche Formel auf beide Graphen anwenden und die neuen Kanten in Baum- und Kreiskanten aufteilen",
+              "labelEn": "Apply Euler's formula to both graphs and split the new edges into tree and loop edges",
+              "steps": [
+                "tree-euler"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 9.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1001,12 +1958,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1055,9 +2008,73 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:834991040549f29f2530484d8667a78698c780619d6be1234d8a5cf229f344c5",
+          "contentSha256": "sha256:00954b873c7c50dd68f42b4ea367275a97566411fd15d8c5f1e054de0a85e25c",
           "priorKnowledgeSha256": "sha256:198b243c4242725658065b0cecd765d99bbba8efaa5d72ea4fee0a8929461780",
-          "performances": [],
+          "performances": [
+            {
+              "id": "admissible-b",
+              "goalIds": [
+                "68515080-0b1c-5a80-9da0-45254a211c8c"
+              ],
+              "label": "Zulässige Matrizen $B$ bauen und nachweisen, dass ihre Lösungsmenge genau die vorgegebene Gerade ist",
+              "labelEn": "Build admissible matrices $B$ and prove that their solution set is exactly the given line",
+              "steps": [
+                "rebuild-choose"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "general-condition",
+              "goalIds": [
+                "0203cfa6-afc4-5a18-9ca3-362f85c727c1"
+              ],
+              "label": "$\\mathbf{c} = C^{-1}\\mathbf{b}$ allgemein bestimmen und die Lösbarkeitsbedingung aus den Faktoren in beiden Richtungen begründen",
+              "labelEn": "Find $\\mathbf{c} = C^{-1}\\mathbf{b}$ in general and justify the solvability condition from the factors in both directions",
+              "steps": [
+                "factor-general",
+                "factor-condition"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "solution-through-factors",
+              "goalIds": [
+                "0203cfa6-afc4-5a18-9ca3-362f85c727c1"
+              ],
+              "label": "Die allgemeine Lösung von $B\\mathbf{x} = \\mathbf{b}$ über die Faktoren $C$ und $D$ bestimmen, ohne $CD$ auszumultiplizieren",
+              "labelEn": "Find the complete solution of $B\\mathbf{x} = \\mathbf{b}$ through the factors $C$ and $D$ without multiplying out $CD$",
+              "steps": [
+                "factor-reason",
+                "factor-special",
+                "factor-substitute",
+                "factor-complete",
+                "factor-general",
+                "factor-condition"
+              ],
+              "partialPoints": 1.25,
+              "ceiling": 16.25,
+              "holds": true
+            },
+            {
+              "id": "checked-counterexamples",
+              "goalIds": [
+                "dac07628-86fb-5280-8764-a414cc136b59"
+              ],
+              "label": "Die falschen Aussagen (b) und (e) mit geprüften Gegenbeispielen widerlegen",
+              "labelEn": "Refute the false statements (b) and (e) with checked counterexamples",
+              "steps": [
+                "judge-column",
+                "judge-four"
+              ],
+              "partialPoints": 1.5,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1068,12 +2085,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1123,9 +2136,72 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:5a2852fddf245df4decc24ba5fd9fe2402914a5634e5d58e92efc7a8f66048fd",
+          "contentSha256": "sha256:d3841fdb8baafb1f3de2313046be06722e8564ec3ece9729a875581d98d951bc",
           "priorKnowledgeSha256": "sha256:d90b573ea90f41b48854ca9284d2f7f6c67dcee8b83379e8d667511cfb7515de",
-          "performances": [],
+          "performances": [
+            {
+              "id": "vector-orthogonality-and-lengths",
+              "goalIds": [
+                "8414a743-eefe-5e8e-bec3-87cf1d3837a9"
+              ],
+              "label": "Orthogonalität per Skalarprodukt prüfen und Längen nach Pythagoras nutzen (Teilaufgabe 1)",
+              "labelEn": "Test orthogonality with dot products and use the lengths of the right triangle (item 1)",
+              "steps": [
+                "orth-backward",
+                "orth-pythagoras",
+                "orth-difference",
+                "orth-unit",
+                "orth-zero"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "generator-pair-test",
+              "goalIds": [
+                "f1f9d76b-e2fd-52de-9013-2febc372092f"
+              ],
+              "label": "Orthogonalität der Ebenen $\\mathbf{S}$ und $\\mathbf{T}$ an den vier Erzeugerpaaren prüfen",
+              "labelEn": "Test the orthogonality of the planes $\\mathbf{S}$ and $\\mathbf{T}$ on the four generator pairs",
+              "steps": [
+                "sub-backward"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "four-subspaces-orthogonality-proof",
+              "goalIds": [
+                "78cd130e-e9fe-5f15-81f9-1291833533fe"
+              ],
+              "label": "Begründen, dass der Nullraum zum ganzen Zeilenraum und der linke Nullraum zum ganzen Spaltenraum orthogonal ist",
+              "labelEn": "Show that the nullspace is orthogonal to the whole row space and the left nullspace to the whole column space",
+              "steps": [
+                "perp-row",
+                "perp-left",
+                "perp-pairs"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 15.5,
+              "holds": true
+            },
+            {
+              "id": "complement-basis",
+              "goalIds": [
+                "bd1ef377-6c4c-5364-afff-c2c8abc1821b"
+              ],
+              "label": "Eine vollständige, begründete Basis von $\\mathbf{V}^\\perp$ bestimmen",
+              "labelEn": "Find a complete, justified basis of $\\mathbf{V}^\\perp$",
+              "steps": [
+                "comp-basis"
+              ],
+              "partialPoints": 1.25,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1136,12 +2212,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1191,9 +2263,86 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:afdbd446ffc858cf46804642a24cad6109c442774d235a2eafd1b3911bd38b4a",
+          "contentSha256": "sha256:ddab009df36c4fe63170c44276238a430e8ce0f669a4d42fcca8cdd5a3d39817",
           "priorKnowledgeSha256": "sha256:4ca425b9f94672812440d4c6f8b0bc46295b63ccb0ea51d6e7e76f0882a66595",
-          "performances": [],
+          "performances": [
+            {
+              "id": "gram-invertibility-and-rank",
+              "goalIds": [
+                "00a19968-f0d5-5e88-9aa1-3593075692ac"
+              ],
+              "label": "Invertierbarkeit und Rang von $A^{\\mathrm T}A$ und $AA^{\\mathrm T}$ aus den Nullräumen von $A$ begründen",
+              "labelEn": "Decide the invertibility and rank of $A^{\\mathrm T}A$ and $AA^{\\mathrm T}$ from the nullspaces of $A$",
+              "steps": [
+                "ata-backward",
+                "ata-reason",
+                "ata-rank",
+                "ata-wide",
+                "ata-sizes"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.5,
+              "holds": true
+            },
+            {
+              "id": "line-projection-and-error",
+              "goalIds": [
+                "f650ceda-a170-571f-9c78-655ab9821d96"
+              ],
+              "label": "Projektion und Fehler auf der Geraden konkret berechnen und $\\mathbf{a}^{\\mathrm T}\\mathbf{e} = 0$ prüfen",
+              "labelEn": "Compute the projection and the error on the line and check $\\mathbf{a}^{\\mathrm T}\\mathbf{e} = 0$",
+              "steps": [
+                "line-error"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "column-space-projection-and-error",
+              "goalIds": [
+                "9fe43b35-ead9-56c0-b51f-a49955ab9074"
+              ],
+              "label": "Projektion und Fehler auf $C(A)$ aus $\\hat{\\mathbf{x}}$ konkret berechnen und an beiden Spalten prüfen",
+              "labelEn": "Compute the projection and the error on $C(A)$ from $\\hat{\\mathbf{x}}$ and check them against both columns",
+              "steps": [
+                "plane-error"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "both-residual-checks",
+              "goalIds": [
+                "f650ceda-a170-571f-9c78-655ab9821d96",
+                "9fe43b35-ead9-56c0-b51f-a49955ab9074"
+              ],
+              "label": "Beide Fehlervektoren konkret auf Orthogonalität zur Geraden und zu $C(A)$ prüfen",
+              "labelEn": "Check both error vectors numerically for orthogonality to the line and to $C(A)$",
+              "steps": [
+                "line-error",
+                "plane-error"
+              ],
+              "partialPoints": 3.5,
+              "ceiling": 16.5,
+              "holds": true
+            },
+            {
+              "id": "projection-matrix-derivation",
+              "goalIds": [
+                "96f30cd1-5100-538d-8afb-34ce59bd8221"
+              ],
+              "label": "Die Projektionsmatrix auf $C(A)$, etwa $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$, für jede rechte Seite herleiten",
+              "labelEn": "Derive the projection matrix onto $C(A)$, such as $P = A(A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$, for every right-hand side",
+              "steps": [
+                "pmat-derive"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1204,12 +2353,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1257,9 +2402,41 @@
           ],
           "maxPoints": 11,
           "passingPoints": 9,
-          "contentSha256": "sha256:e85c14fccb01c574e9211fd40483099de5bc7f6de66d3e3dbf7758fc0a0bd114",
+          "contentSha256": "sha256:8df7b2e780bb2c846f8479e40ed3ab4747a6cb259771294b8028207e272aad9e",
           "priorKnowledgeSha256": "sha256:462a3d014ca85c10cae1fcd1ecdc3d3550fc61f73801baa84435ffebbe708029",
-          "performances": [],
+          "performances": [
+            {
+              "id": "minimality-proof",
+              "goalIds": [
+                "228639dc-0c39-5266-a6ea-7ac250441d83"
+              ],
+              "label": "Für beliebiges $\\mathbf{x}$ beweisen, dass $\\hat{\\mathbf{x}}$ den Wert $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$ minimiert",
+              "labelEn": "Prove for an arbitrary $\\mathbf{x}$ that $\\hat{\\mathbf{x}}$ minimizes $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$",
+              "steps": [
+                "ls-split",
+                "ls-inequality",
+                "ls-minimum",
+                "ls-equality"
+              ],
+              "partialPoints": 0,
+              "ceiling": 7,
+              "holds": true
+            },
+            {
+              "id": "fitted-residual-checks",
+              "goalIds": [
+                "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+              ],
+              "label": "Fehler der Ausgleichsgerade konkret mit $\\sum e_i = 0$ und $\\sum t_ie_i = 0$ prüfen",
+              "labelEn": "Check the errors of the fitted line with $\\sum e_i = 0$ and $\\sum t_ie_i = 0$",
+              "steps": [
+                "fit-sums"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 7.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1270,12 +2447,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1323,9 +2496,40 @@
           ],
           "maxPoints": 10,
           "passingPoints": 8,
-          "contentSha256": "sha256:d8f611f0bb47169aa352435964bbbf05f3351047845a352396efdcecbcbbdf0a",
+          "contentSha256": "sha256:7549306b12fe21e3c671d4f5be02e063aac70c031065327a17016b040b3b67b1",
           "priorKnowledgeSha256": "sha256:b3267013b82e6bb4c178b94f5eda7155a5e199281366e2a52f313d40929ad9cb",
-          "performances": [],
+          "performances": [
+            {
+              "id": "orthogonal-matrix-use",
+              "goalIds": [
+                "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
+              ],
+              "label": "$Q$ zur orthogonalen Matrix ergänzen, mit $Q^{-1} = Q^{\\mathrm T}$ lösen und ein Gewicht per Skalarprodukt bestimmen",
+              "labelEn": "Complete $Q$ to an orthogonal matrix, solve with $Q^{-1} = Q^{\\mathrm T}$ and find a weight by one dot product",
+              "steps": [
+                "onc-backward",
+                "onc-inverse",
+                "onc-weight"
+              ],
+              "partialPoints": 0,
+              "ceiling": 6.75,
+              "holds": true
+            },
+            {
+              "id": "projector-column-from-components",
+              "goalIds": [
+                "d7420c0d-a0b1-547f-aadb-55047cc51350"
+              ],
+              "label": "Komponenten des ersten Koordinatenvektors längs $\\mathbf{q}_1$ und $\\mathbf{q}_2$ zur ersten Spalte von $P$ zusammensetzen",
+              "labelEn": "Combine the components of the first coordinate vector along $\\mathbf{q}_1$ and $\\mathbf{q}_2$ into column 1 of $P$",
+              "steps": [
+                "onp-column"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 6.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1336,12 +2540,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1389,9 +2589,56 @@
           ],
           "maxPoints": 11,
           "passingPoints": 9,
-          "contentSha256": "sha256:591ed7cef63ff8a2bc8ce8567cfa3384d053865de6a24e6aeded22bad4ef65a1",
+          "contentSha256": "sha256:378c96cec61d6395d66f15e74899fc4cf7ec77cff49e8f5b0151566426ef6cb0",
           "priorKnowledgeSha256": "sha256:179e9e952026d2c4d4506c5d4d01f20f038d865527a92d459dacdae52a8cb4ce",
-          "performances": [],
+          "performances": [
+            {
+              "id": "gram-schmidt-process",
+              "goalIds": [
+                "00c5180c-f41a-5a3e-84fa-65035cc042df"
+              ],
+              "label": "$\\mathbf{B}$ und $\\mathbf{C}$ nach Gram-Schmidt bilden, auf Orthogonalität prüfen und normieren",
+              "labelEn": "Build $\\mathbf{B}$ and $\\mathbf{C}$ by Gram–Schmidt, check their orthogonality and normalize",
+              "steps": [
+                "gs-second",
+                "gs-third",
+                "gs-unit"
+              ],
+              "partialPoints": 0,
+              "ceiling": 7.75,
+              "holds": true
+            },
+            {
+              "id": "triangular-factor",
+              "goalIds": [
+                "7c59107d-6dfb-596a-9d7c-9532891b36ed"
+              ],
+              "label": "$R$ mit $A = QR$ aus den konkreten Koeffizienten $\\mathbf{q}_i^{\\mathrm T}\\mathbf{a}_j$ bestimmen, auch für die Spalte $2\\mathbf{a}$",
+              "labelEn": "Find $R$ with $A = QR$ from the concrete coefficients $\\mathbf{q}_i^{\\mathrm T}\\mathbf{a}_j$, also for the column $2\\mathbf{a}$",
+              "steps": [
+                "qr-r",
+                "qr-scale"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 8,
+              "holds": true
+            },
+            {
+              "id": "triangular-least-squares",
+              "goalIds": [
+                "7c59107d-6dfb-596a-9d7c-9532891b36ed"
+              ],
+              "label": "$R\\hat{\\mathbf{x}} = Q^{\\mathrm T}\\mathbf{d}$ herleiten und durch Rückwärtseinsetzen lösen",
+              "labelEn": "Derive $R\\hat{\\mathbf{x}} = Q^{\\mathrm T}\\mathbf{d}$ and solve it by back substitution",
+              "steps": [
+                "qr-derive",
+                "qr-least"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 7.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1402,12 +2649,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1457,9 +2700,67 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:2e9110ca6bd3cc8dd245ca6b1066554acc426fea7e2d0bc1f92819cf60dec453",
+          "contentSha256": "sha256:474932b30dc9ec79ebb6282846d175bc65d6379a7782617d3b378747af76b817",
           "priorKnowledgeSha256": "sha256:dda49cdb73aeff3f26ad3fecfdca6ff24108c2e26ca417ad38880add598081fb",
-          "performances": [],
+          "performances": [
+            {
+              "id": "row-linearity-sum",
+              "goalIds": [
+                "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+              ],
+              "label": "$\\det(A + W)$ zeilenweise mit der Linearität berechnen und von $\\det A + \\det W$ unterscheiden",
+              "labelEn": "Compute $\\det(A + W)$ row by row with linearity and tell it apart from $\\det A + \\det W$",
+              "steps": [
+                "prop-sum"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "pivot-determinant",
+              "goalIds": [
+                "7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
+              ],
+              "label": "$\\det M$ aus beiden konkreten Dreiecksformen mit ihren Vorzeichen gewinnen",
+              "labelEn": "Recover $\\det M$ from both concrete triangular forms with their signs",
+              "steps": [
+                "elim-value"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "product-and-transpose-rules",
+              "goalIds": [
+                "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85"
+              ],
+              "label": "$\\det(A^{\\mathrm T}B^2)$ und $\\det(A^{-1}B^{\\mathrm T})$ mit Produkt- und Transpositionsregel berechnen",
+              "labelEn": "Compute $\\det(A^{\\mathrm T}B^2)$ and $\\det(A^{-1}B^{\\mathrm T})$ with the product and transpose rules",
+              "steps": [
+                "prod-product",
+                "prod-inverse"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "signed-leibniz-expansion",
+              "goalIds": [
+                "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
+              ],
+              "label": "$\\det N$ als Summe der vorzeichenbehafteten Terme der Leibniz-Formel bilden",
+              "labelEn": "Assemble $\\det N$ as the sum of the signed terms of the big formula",
+              "steps": [
+                "big-value"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1470,12 +2771,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1525,9 +2822,98 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:136d69c7f438419741527aea834e72a032471e373c96a56906c3b693f752fa65",
+          "contentSha256": "sha256:068efd5966d48798542af2fbf3485e8faee65e4dcf0c7f1d45ad84f703c18c66",
           "priorKnowledgeSha256": "sha256:7d63b86b729201f143e6d9fc804e2c6d06f66deb15285569916a539b08a28a89",
-          "performances": [],
+          "performances": [
+            {
+              "id": "column-cofactor-expansion",
+              "goalIds": [
+                "dbad4786-edc2-5056-a590-97dda2f80606"
+              ],
+              "label": "$\\det K$ als vorzeichenbehaftete Kofaktorsumme der zweiten Spalte bilden und daraus $s$ bestimmen",
+              "labelEn": "Form $\\det K$ as the signed cofactor sum down column 2 and find $s$ from it",
+              "steps": [
+                "cof-value",
+                "cof-backward"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "cofactor-inverse",
+              "goalIds": [
+                "549c406b-7dfc-547f-b9d7-1aaae650706c"
+              ],
+              "label": "$A^{-1} = \\frac{1}{\\det A}C^{\\mathrm T}$ aus den Kofaktoren berechnen",
+              "labelEn": "Compute $A^{-1} = \\frac{1}{\\det A}C^{\\mathrm T}$ from the cofactors",
+              "steps": [
+                "inv-inverse"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "adjugate-identity-proof",
+              "goalIds": [
+                "549c406b-7dfc-547f-b9d7-1aaae650706c"
+              ],
+              "label": "$AC^{\\mathrm T} = (\\det A)I$ für alle Positionen begründen",
+              "labelEn": "Prove $AC^{\\mathrm T} = (\\det A)I$ for every position",
+              "steps": [
+                "inv-offdiag"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "cramer-justification",
+              "goalIds": [
+                "7436cd38-d45c-556a-a5f2-232db16f5dc4"
+              ],
+              "label": "Begründen, warum die cramersche Regel $x_3$ liefert",
+              "labelEn": "Explain why Cramer's rule gives $x_3$",
+              "steps": [
+                "cramer-reason"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "cramer-concrete-coordinates",
+              "goalIds": [
+                "7436cd38-d45c-556a-a5f2-232db16f5dc4"
+              ],
+              "label": "$x_3$ und $x_1$ mit den Ersatzdeterminanten konkret berechnen und die Regel daran begründen",
+              "labelEn": "Compute $x_3$ and $x_1$ with the replacement determinants and justify the rule on them",
+              "steps": [
+                "cramer-x3",
+                "cramer-x1",
+                "cramer-backward",
+                "cramer-reason"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "box-volume-determinant",
+              "goalIds": [
+                "1e83de1e-9574-5e17-8e49-45a9adb7225a"
+              ],
+              "label": "Volumen des Spats konkret als Betrag seiner Kantendeterminante berechnen",
+              "labelEn": "Compute the volume of the parallelepiped as the absolute value of its edge determinant",
+              "steps": [
+                "vol-box"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1538,12 +2924,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1593,9 +2975,113 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:1978c1bd0e7411282aa6d2b796d2bee8531aa4bc3417ec5587dd0649c8ce1af9",
+          "contentSha256": "sha256:a1b58b550565231f65d37c92d34518df82185ad0f21dff1b71b1cfa332d9b801",
           "priorKnowledgeSha256": "sha256:e3eda27eb82c67af5814ab56abd5ff86b2f1361ae89184b775b75c6c8ae1c87c",
-          "performances": [],
+          "performances": [
+            {
+              "id": "rank-one-eigenvectors",
+              "goalIds": [
+                "30cb20ef-76da-5c34-a777-fe936c986660"
+              ],
+              "label": "Eigenvektoren der Rang-eins-Abbildung $M$ aus ihrer Wirkung bestimmen",
+              "labelEn": "Find the eigenvectors of the rank-one map $M$ from its action",
+              "steps": [
+                "eig-rank-u",
+                "eig-rank-plane"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "characteristic-equation",
+              "goalIds": [
+                "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
+              ],
+              "label": "Charakteristische Gleichung $\\det(B_{-2} - \\lambda I) = 0$ herleiten",
+              "labelEn": "Derive the characteristic equation $\\det(B_{-2} - \\lambda I) = 0$",
+              "steps": [
+                "char-poly"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "roots-to-eigenpairs",
+              "goalIds": [
+                "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
+              ],
+              "label": "Nullstellen der charakteristischen Gleichung über Nullräume zu Eigenpaaren verbinden",
+              "labelEn": "Link the roots of the characteristic equation to eigenpairs through nullspaces",
+              "steps": [
+                "char-poly",
+                "char-vectors"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "trace-determinant-reverse",
+              "goalIds": [
+                "28654f60-be3f-51e6-aeec-0d35aa63bb07"
+              ],
+              "label": "In den $2 \\times 2$-Umkehrfragen Eigenwerte und Eintrag aus Spur und Determinante bestimmen",
+              "labelEn": "Find the eigenvalues and the entry from trace and determinant in the $2 \\times 2$ reverse questions",
+              "steps": [
+                "trace-pair",
+                "trace-backward"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "shift-by-ci",
+              "goalIds": [
+                "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
+              ],
+              "label": "Eigenwerte und Eigenvektoren von $B_{-2} + 4I$ durch Verschieben angeben und begründen",
+              "labelEn": "Give and justify the eigenvalues and eigenvectors of $B_{-2} + 4I$ by the shift",
+              "steps": [
+                "shift-values",
+                "shift-vectors"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "sum-spectra-comparison",
+              "goalIds": [
+                "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
+              ],
+              "label": "Zwei Paare mit gleichen Einzelspektren und nachweislich verschiedenen Summenspektren vergleichen",
+              "labelEn": "Compare two pairs with equal single spectra and verified different sum spectra",
+              "steps": [
+                "shift-reason"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "sum-counterexample",
+              "goalIds": [
+                "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
+              ],
+              "label": "$F$ und $G$ mit einem Summeneigenwert außerhalb von $2$, $3$, $4$ prüfen und mit einem zweiten Paar vergleichen",
+              "labelEn": "Verify $F$ and $G$ with a sum eigenvalue outside $2$, $3$, $4$ and compare them with a second pair",
+              "steps": [
+                "shift-pair",
+                "shift-reason"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.25,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1606,12 +3092,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1661,9 +3143,82 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:eab911c7af3a5f1cc88c57b6edddd591f3d22b6d673d93fcded517eb2ed74b39",
+          "contentSha256": "sha256:661be12f430bd32df096cd79732d7560044939ae9679ab58f48a2df63e37a10d",
           "priorKnowledgeSha256": "sha256:38810d7363a198de4a0b88f4abf71c945c19d03aef4b9542e92f18b9418bbc1b",
-          "performances": [],
+          "performances": [
+            {
+              "id": "two-obstructions",
+              "goalIds": [
+                "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc"
+              ],
+              "label": "Beide Hindernisse für eine reelle Eigenbasis an den Daten nachweisen und vergleichen",
+              "labelEn": "Establish and compare both obstructions to a real eigenbasis from the data",
+              "steps": [
+                "rep-geometric"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "checked-diagonalization",
+              "goalIds": [
+                "c5edbcd4-7568-569a-9981-682d356c0f13"
+              ],
+              "label": "$A = S\\Lambda S^{-1}$ mit zwei geprüften Eigenrichtungen zu den Faktoren $2$ und $3$ nachweisen",
+              "labelEn": "Establish $A = S\\Lambda S^{-1}$ with two checked eigendirections for the factors $2$ and $3$",
+              "steps": [
+                "diag-check"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "concrete-power-formula",
+              "goalIds": [
+                "c2835cd9-1fa9-572f-b063-16375517c62b"
+              ],
+              "label": "$A^k$ für allgemeines $k$ als konkrete Matrix aus den Eigenwerten herleiten",
+              "labelEn": "Derive $A^k$ for general $k$ as a concrete matrix from the eigenvalues",
+              "steps": [
+                "pow-formula"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "power-formula-applications",
+              "goalIds": [
+                "c2835cd9-1fa9-572f-b063-16375517c62b"
+              ],
+              "label": "$A^k$ konkret herleiten und für den Eintrag von $A^5$ und den Grenzwert von $(cA)^k$ nutzen",
+              "labelEn": "Derive $A^k$ concretely and use it for the entry of $A^5$ and the limit of $(cA)^k$",
+              "steps": [
+                "pow-formula",
+                "pow-entry",
+                "pow-steady"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16,
+              "holds": true
+            },
+            {
+              "id": "difference-equation-modes",
+              "goalIds": [
+                "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
+              ],
+              "label": "$y_k$ aus den beiden Anfangsmoden herleiten und damit $y_{10}$ berechnen",
+              "labelEn": "Derive $y_k$ from the two initial modes and compute $y_{10}$ with it",
+              "steps": [
+                "de-formula"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1674,12 +3229,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1728,9 +3279,100 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:8402ad1f64f5641830cd29b832842ae9a4583402c348fa7a891823f449bff013",
+          "contentSha256": "sha256:dd5235bea1cc48982ec7bc837076676d9d480964523f04ec98865b80c4efc6cb",
           "priorKnowledgeSha256": "sha256:5fb2e3acce84655633322728bbf655b8a3920fed135db14ee60d4106510ed540",
-          "performances": [],
+          "performances": [
+            {
+              "id": "idempotent-eigenvalues",
+              "goalIds": [
+                "8a01847e-f45a-511a-941d-0f4b0845a062"
+              ],
+              "label": "Eigenwerte $0$ und $1$ allgemein aus $P^2 = P$ herleiten und den beiden Räumen zuordnen",
+              "labelEn": "Derive the eigenvalues $0$ and $1$ from $P^2 = P$ in general and assign them to the two spaces",
+              "steps": [
+                "proj-eigen"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "combinations-of-p-and-i",
+              "goalIds": [
+                "8a01847e-f45a-511a-941d-0f4b0845a062"
+              ],
+              "label": "Für $M = aP + bI$ Inverse, orthogonale Paare und Spiegelung aus den Eigenwerten von $P$ bestimmen",
+              "labelEn": "For $M = aP + bI$, find the inverse, the orthogonal pairs and the reflection from the eigenvalues of $P$",
+              "steps": [
+                "proj-inverse",
+                "proj-orthogonal",
+                "proj-reflection"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "corner-family-spectral-solution",
+              "goalIds": [
+                "b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
+              ],
+              "label": "$U_n$ der Familie mit geänderter Ecke über eine Kofaktorrelation und die Eigenmoden lösen",
+              "labelEn": "Solve $U_n$ of the family with the changed corner through a cofactor relation and the eigenmodes",
+              "steps": [
+                "rec-corner-split"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "corner-family-recursion-to-growth",
+              "goalIds": [
+                "b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
+              ],
+              "label": "Rekursion für $U_n$ aus der letzten Zeile herleiten, spektral lösen und das Wachstum begründen",
+              "labelEn": "Derive the recursion for $U_n$ from the last row, solve it spectrally and explain the growth",
+              "steps": [
+                "rec-corner",
+                "rec-corner-split",
+                "rec-corner-growth"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16,
+              "holds": true
+            },
+            {
+              "id": "third-height-and-qr-check",
+              "goalIds": [
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "label": "Dritte orthogonale Komponente $\\mathbf{C}$ konstruieren und das Volumen über $K = QR$ mit $\\det K$ abgleichen",
+              "labelEn": "Construct the third orthogonal component $\\mathbf{C}$ and match the volume with $\\det K$ through $K = QR$",
+              "steps": [
+                "vol-height",
+                "vol-qr"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "qr-links-to-measures",
+              "goalIds": [
+                "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+              ],
+              "label": "$\\det(G^{\\mathrm T}G)$ und $|\\det K|$ über $QR$ auf die orthogonalen Längen zurückführen",
+              "labelEn": "Trace $\\det(G^{\\mathrm T}G)$ and $|\\det K|$ back to the orthogonal lengths through $QR$",
+              "steps": [
+                "vol-gram",
+                "vol-qr"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1741,12 +3383,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1796,9 +3434,67 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:c91eda9894f3cbc073688d9aa521a063d6e9a275a237ce599c49ad7e5e0a9969",
+          "contentSha256": "sha256:d12f4fb7c89877f9e554c8944a5e8044092ebace957ae113db2ed34273649128",
           "priorKnowledgeSha256": "sha256:7ab9b1967b5b1e92f9c6cb8aeda260b7285c977e8ca60cba9957e8b7b4234450",
-          "performances": [],
+          "performances": [
+            {
+              "id": "exponential-rate-and-backward",
+              "goalIds": [
+                "afffbbf4-e144-5585-a4d7-1ad9d4d094be"
+              ],
+              "label": "Exponentialterme ableiten und aus Anfangswert und Anfangsrate $C$ und $\\lambda$ von $Ce^{\\lambda t}$ bestimmen",
+              "labelEn": "Differentiate the exponential terms and find $C$ and $\\lambda$ of $Ce^{\\lambda t}$ from the initial value and the initial rate",
+              "steps": [
+                "exp-rate",
+                "exp-backward"
+              ],
+              "partialPoints": 0,
+              "ceiling": 16.5,
+              "holds": true
+            },
+            {
+              "id": "system-solution-from-start",
+              "goalIds": [
+                "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+              ],
+              "label": "$d\\mathbf{u}/dt = A\\mathbf{u}$ zum Anfangswert $\\mathbf{u}(0) = (4, 1)$ lösen: beide Gewichte, beide Komponenten und ihr Grenzwert",
+              "labelEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ from $\\mathbf{u}(0) = (4, 1)$: both weights, both components and their limit",
+              "steps": [
+                "sys-solution"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "matrix-exponential-entries",
+              "goalIds": [
+                "4e903d7a-e396-59e6-9de0-4f45f1349fdd"
+              ],
+              "label": "Das Matrixexponential $e^{At}$ konkret mit allen vier Einträgen als Funktionen der Zeit bestimmen",
+              "labelEn": "Determine the matrix exponential $e^{At}$ concretely, with all four entries as functions of time",
+              "steps": [
+                "mexp-build"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "second-order-through-system",
+              "goalIds": [
+                "350ff224-daf5-5e61-89ca-733917cf3659"
+              ],
+              "label": "$y'' + y' - 30y = 0$ über das System für $\\mathbf{u} = (y', y)$ mit beiden Anfangswerten lösen",
+              "labelEn": "Solve $y'' + y' - 30y = 0$ through the system for $\\mathbf{u} = (y', y)$ with both initial values",
+              "steps": [
+                "ode-solution"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1809,12 +3505,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1862,9 +3554,52 @@
           ],
           "maxPoints": 12,
           "passingPoints": 10,
-          "contentSha256": "sha256:14e4dcb03202504f58447b8475fc973984ad0dca602e77e7b39d02e15df9a893",
+          "contentSha256": "sha256:973375408d0298a90ac7c68a293494013d9c6a282f9e81e93d107a35cecd2b12",
           "priorKnowledgeSha256": "sha256:38e06082214c0ee4a3166d57fbedf4b6d9766b4e283a5cb96288721c4b6d3607",
-          "performances": [],
+          "performances": [
+            {
+              "id": "markov-eigenvalue-bound",
+              "goalIds": [
+                "570b3dce-c660-5ec6-8304-1440db235f70"
+              ],
+              "label": "$\\lvert\\lambda\\rvert \\le 1$ ohne Eigenwertrechnung aus den nichtnegativen Spalten mit Summe $1$ begründen, Schärfe am Fixvektor zeigen",
+              "labelEn": "Prove $\\lvert\\lambda\\rvert \\le 1$ from the nonnegative columns with sum $1$, without eigenvalues, and show sharpness with the fixed vector",
+              "steps": [
+                "markov-size"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "stationary-counts-from-balance",
+              "goalIds": [
+                "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+              ],
+              "label": "Die stationären erwarteten Bestände aus dem Ausgleich der erwarteten Zu- und Abgänge und dem Gesamtbestand $1200$ herleiten",
+              "labelEn": "Derive the stationary expected counts from balancing expected arrivals and departures with the total $1200$",
+              "steps": [
+                "chain-balance"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 9.75,
+              "holds": true
+            },
+            {
+              "id": "expected-counts-for-every-step",
+              "goalIds": [
+                "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+              ],
+              "label": "Den erwarteten Bestandsvektor $\\mathbf{u}_k$ für jedes $k$ aus dem Start $\\mathbf{u}_0 = (300, 900)$ herleiten",
+              "labelEn": "Derive the expected-count vector $\\mathbf{u}_k$ for every $k$ from the start $\\mathbf{u}_0 = (300, 900)$",
+              "steps": [
+                "chain-uk"
+              ],
+              "partialPoints": 1.25,
+              "ceiling": 9.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1875,12 +3610,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1929,9 +3660,52 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:a0c42bd768a6cce74d174aa51ba7e54535c00851cdc3842bcf5f383e9f6ec422",
+          "contentSha256": "sha256:4d116c3ef9c293761990325ef89d2bcd9d22875f7de0f609b82d32975f081119",
           "priorKnowledgeSha256": "sha256:68975348e0d81f1b0a61d33142b29eedfeda003817e0bf56b608712b1bb1cdb1",
-          "performances": [],
+          "performances": [
+            {
+              "id": "orthonormal-eigenbasis-proof",
+              "goalIds": [
+                "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
+              ],
+              "label": "Reelle Eigenwerte, senkrechte Eigenvektoren und eine orthonormale Eigenbasis symmetrischer $2 \\times 2$-Matrizen allgemein begründen",
+              "labelEn": "Prove in general that a real symmetric $2 \\times 2$ matrix has real eigenvalues, perpendicular eigenvectors and an orthonormal eigenbasis",
+              "steps": [
+                "sym-perp"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "projector-decomposition-of-s",
+              "goalIds": [
+                "68878913-a88e-5ff2-84ff-290d47629067"
+              ],
+              "label": "Für $S$ eine orthonormale Eigenbasis bestimmen und $S$ in Projektionsmatrizen $P_1$, $P_2$ mit den Eigenwerten $30$ und $1$ zerlegen",
+              "labelEn": "Find an orthonormal eigenbasis of $S$ and split $S$ into projection matrices $P_1$, $P_2$ with the eigenvalues $30$ and $1$",
+              "steps": [
+                "spec-pieces"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "eigenvalues-between-from-pivots",
+              "goalIds": [
+                "4603a52f-da4a-5b04-8282-0131cc1ee23c"
+              ],
+              "label": "Aus den Pivots von $T$ und $T - 2I$ begründet zählen, wie viele Eigenwerte zwischen $0$ und $2$ liegen",
+              "labelEn": "Count from the pivots of $T$ and $T - 2I$, with reasons, how many eigenvalues lie between $0$ and $2$",
+              "steps": [
+                "piv-between"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -1942,12 +3716,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1996,9 +3766,66 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:cc7e7f775b1ebe652bf91a36c7570edb96fcd59cb8f388e86a6b56a18ae2adab",
+          "contentSha256": "sha256:eb6ff66117f80559fe0b86e6c709755df1b8d5adc56043137f81f6a631bd7176",
           "priorKnowledgeSha256": "sha256:8a57f9e43fd023b292e0ff845a56c001264c4f58b4d5aee6a1d72858612820fb",
-          "performances": [],
+          "performances": [
+            {
+              "id": "weighted-squares-of-k2",
+              "goalIds": [
+                "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+              ],
+              "label": "$\\mathbf{x}^{\\mathrm T}K_2\\mathbf{x}$ als pivotgewichtete Summe dreier Quadrate schreiben und seine Nullstellen mit dem Rand vergleichen",
+              "labelEn": "Write $\\mathbf{x}^{\\mathrm T}K_2\\mathbf{x}$ as three squares weighted by the pivots and compare its zeros with the border case",
+              "steps": [
+                "pd-three"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "sum-of-two-gram-matrices",
+              "goalIds": [
+                "0f09b12e-b8b7-545a-8c14-cda9a88929d0"
+              ],
+              "label": "Ohne die Summe zu berechnen zeigen, dass $B_6^{\\mathrm T}B_6 + C^{\\mathrm T}C$ keinen gemeinsamen Kern hat und positiv definit ist",
+              "labelEn": "Show from the data, without computing the sum, that $B_6^{\\mathrm T}B_6 + C^{\\mathrm T}C$ has no common kernel and is positive definite",
+              "steps": [
+                "build-two"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "axes-of-ellipse-e",
+              "goalIds": [
+                "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+              ],
+              "label": "Für $\\mathbf{x}^{\\mathrm T}E\\mathbf{x} = 1$ beide Achsenrichtungen herleiten und jeder ihren Eigenwert und ihre Halbachsenlänge zuordnen",
+              "labelEn": "Derive both axis directions of $\\mathbf{x}^{\\mathrm T}E\\mathbf{x} = 1$ and match each to its eigenvalue and half-length",
+              "steps": [
+                "ell-axes"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "matrix-of-given-ellipse",
+              "goalIds": [
+                "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+              ],
+              "label": "Die symmetrische Matrix $F$ der Ellipse mit den Halbachsen $\\frac{1}{3}$ längs $(2, 7)$ und $\\frac{1}{2}$ längs $(-7, 2)$ bestimmen",
+              "labelEn": "Build the symmetric matrix $F$ of the ellipse with the half-lengths $\\frac{1}{3}$ along $(2, 7)$ and $\\frac{1}{2}$ along $(-7, 2)$",
+              "steps": [
+                "ell-backward"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -2009,12 +3836,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -2062,9 +3885,54 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:a99dc20fa873247b76b67dc4a8ae45bf37bacc4a27cfa49583f2cba043405c63",
+          "contentSha256": "sha256:37feed550547189eaa18725bf28496ffaebc163aa834263956ca7e5820c490d6",
           "priorKnowledgeSha256": "sha256:7ab9b1967b5b1e92f9c6cb8aeda260b7285c977e8ca60cba9957e8b7b4234450",
-          "performances": [],
+          "performances": [
+            {
+              "id": "connecting-matrix-for-p-and-r",
+              "goalIds": [
+                "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+              ],
+              "label": "Eine invertierbare Matrix $M$ mit $PM = MR$ konkret konstruieren und ohne Inverse prüfen",
+              "labelEn": "Construct an invertible matrix $M$ with $PM = MR$ and check it without an inverse",
+              "steps": [
+                "sim-connect",
+                "sim-check"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "jordan-blocks-from-ranks",
+              "goalIds": [
+                "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+              ],
+              "label": "Die Jordan-Blockgrößen von $K_1$, $K_2$ und $K_3$ aus den Rängen der Matrizen $K_i - 5I$ bestimmen",
+              "labelEn": "Find the Jordan block sizes of $K_1$, $K_2$ and $K_3$ from the ranks of the matrices $K_i - 5I$",
+              "steps": [
+                "jor-blocks"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "jordan-chain-for-g",
+              "goalIds": [
+                "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+              ],
+              "label": "Für $G$ eine vollständige Jordan-Kette konstruieren und $GM_G = M_GJ$ mit invertierbarem $M_G$ nachweisen",
+              "labelEn": "Construct a full Jordan chain for $G$ and verify $GM_G = M_GJ$ with an invertible $M_G$",
+              "steps": [
+                "jor-chain",
+                "jor-check"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 11.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -2075,12 +3943,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -2128,9 +3992,52 @@
           ],
           "maxPoints": 15,
           "passingPoints": 12,
-          "contentSha256": "sha256:0fcb4850f03a8404f2fdc769ea635786ad76d4a68a8894e709c0d8b40351e05f",
+          "contentSha256": "sha256:41883964e7c2182b28b9d3a7d50154f7ddfbc18ecf1c62c67f35e73fd087fd18",
           "priorKnowledgeSha256": "sha256:d612a9fd11fb08430fbcb133c1e930caba48d56463d46751a602148f6ac0be46",
-          "performances": [],
+          "performances": [
+            {
+              "id": "svd-of-a",
+              "goalIds": [
+                "dc750adf-de41-529b-8eb0-cd96d85253dc"
+              ],
+              "label": "$A = U\\Sigma V^{\\mathrm T}$ mit gepaarten orthonormalen Singulärvektoren konkret bestimmen und an einer Spalte prüfen",
+              "labelEn": "Find $A = U\\Sigma V^{\\mathrm T}$ concretely with paired orthonormal singular vectors and check it on one column",
+              "steps": [
+                "sv-factor"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "full-svd-of-r",
+              "goalIds": [
+                "099771da-10b1-57e1-9948-019c9341be2f"
+              ],
+              "label": "Die vollständige Singulärwertzerlegung von $R$ mit konkreten Orthonormalbasen beider Nullräume angeben",
+              "labelEn": "Complete the singular value decomposition of $R$ with concrete orthonormal bases of both nullspaces",
+              "steps": [
+                "fs-shapes"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
+              "holds": true
+            },
+            {
+              "id": "build-c-with-left-null-line",
+              "goalIds": [
+                "099771da-10b1-57e1-9948-019c9341be2f"
+              ],
+              "label": "Eine Matrix $C$ vom Rang $2$ mit den Singulärwerten $6$ und $3$ und dem linken Nullraum durch $(8, 9, 12)$ konstruieren und prüfen",
+              "labelEn": "Construct and check a rank-two $C$ with the singular values $6$ and $3$ and the left nullspace through $(8, 9, 12)$",
+              "steps": [
+                "fs-build"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 11.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -2141,12 +4048,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -2194,9 +4097,66 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:5fc461778a8c1a379ba3a983168be64c29994f54ba047daa199ab7a4733e8b79",
+          "contentSha256": "sha256:38361de4bcd1815cee831854b43d158c3a74a227a70b25d8de3bbd111bb2062c",
           "priorKnowledgeSha256": "sha256:d9b0bf34c7c2db79c00f44bb95c4eae39c8b4b6a0712faa2015e5cae5de50a21",
-          "performances": [],
+          "performances": [
+            {
+              "id": "linearity-proof-and-refutation",
+              "goalIds": [
+                "9d5cda6e-e53f-59ae-887e-256de2f51f11"
+              ],
+              "label": "Linearität für alle Eingaben begründen und Nichtlinearität mit einer gescheiterten Zahlenprobe widerlegen",
+              "labelEn": "Justify linearity for all inputs and refute linearity with a failing numerical check",
+              "steps": [
+                "lin-linear"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "transformation-from-basis-images",
+              "goalIds": [
+                "9d5cda6e-e53f-59ae-887e-256de2f51f11"
+              ],
+              "label": "Die ganze Abbildung $T$ aus den Bildern von $(1, 4)$ und $(1, 5)$ herleiten und ihre Standardmatrix angeben",
+              "labelEn": "Derive the whole transformation $T$ from the images of $(1, 4)$ and $(1, 5)$ and give its standard matrix",
+              "steps": [
+                "lin-standard"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "matrix-of-g-in-given-bases",
+              "goalIds": [
+                "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+              ],
+              "label": "Die Matrix von $G$ in den Basen $E_{11}, E_{12}, E_{21}, E_{22}$ und $\\mathbf{z}_1, \\mathbf{z}_2$ vollständig herleiten",
+              "labelEn": "Derive the whole matrix of $G$ in the bases $E_{11}, E_{12}, E_{21}, E_{22}$ and $\\mathbf{z}_1, \\mathbf{z}_2$",
+              "steps": [
+                "mat-matrix"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "matrix-in-new-basis",
+              "goalIds": [
+                "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+              ],
+              "label": "Die Matrix $B$ derselben Abbildung $H$ in der Basis $\\mathbf{w}_1, \\mathbf{w}_2$ aus ihrer Wirkung herleiten und $AW = WB$ zeigen",
+              "labelEn": "Derive the matrix $B$ of the same $H$ in the basis $\\mathbf{w}_1, \\mathbf{w}_2$ from its action and show $AW = WB$",
+              "steps": [
+                "mat-new"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -2207,12 +4167,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -2259,9 +4215,53 @@
           ],
           "maxPoints": 10,
           "passingPoints": 8,
-          "contentSha256": "sha256:02b6db01c0b6d9aef398c646410d04687579325dff5dcae7afece1cb9131dc8c",
+          "contentSha256": "sha256:36f3334a759c2d681637df33e82a24d7ee2480004aecb42146867cfc32744463",
           "priorKnowledgeSha256": "sha256:6ff81f76425236682ae96a9e5d704efb4e2a2adb478ff40231156ff21035828b",
-          "performances": [],
+          "performances": [
+            {
+              "id": "keep-pair-in-orthogonal-basis",
+              "goalIds": [
+                "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
+              ],
+              "label": "In der orthogonalen Basis die zwei zu behaltenden Koeffizienten über die quadrierten Längen der Anteile begründet wählen",
+              "labelEn": "In the orthogonal basis, choose the two coefficients to keep from the squared lengths of the pieces, with the reason",
+              "steps": [
+                "comp-orth-keep"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 7.75,
+              "holds": true
+            },
+            {
+              "id": "keep-single-in-non-orthogonal-basis",
+              "goalIds": [
+                "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
+              ],
+              "label": "In der nicht orthogonalen Basis den einen zu behaltenden Koeffizienten durch Vergleich der quadrierten Fehler wählen",
+              "labelEn": "In the non-orthogonal basis, choose the single coefficient to keep by comparing the squared errors",
+              "steps": [
+                "comp-single"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 7.75,
+              "holds": true
+            },
+            {
+              "id": "cross-term-of-the-error",
+              "goalIds": [
+                "f462f7d5-2221-5de3-a0f2-fd7ad66dcff6"
+              ],
+              "label": "Mit dem Kreuzterm $120$ erklären, warum der Fehler $381$ und nicht $261$ ist und warum orthogonale Basen keine Kreuzterme haben",
+              "labelEn": "Explain with the cross term $120$ why the error is $381$ and not $261$, and why orthogonal bases have no cross terms",
+              "steps": [
+                "comp-single",
+                "comp-why"
+              ],
+              "partialPoints": 1.25,
+              "ceiling": 7.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -2272,12 +4272,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -2324,9 +4320,52 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:b6ede4153de1c8fd78801a68d9eb283df5d3f40533798f274463a71cd17712e6",
+          "contentSha256": "sha256:f10e828f19aee71dc7c23f2b3c1db04fbb38b72c57e397a01bdf756fbd535a99",
           "priorKnowledgeSha256": "sha256:c26f8700865767829ccefe038ed42366e587c9dbf2ef861709682306ff333428",
-          "performances": [],
+          "performances": [
+            {
+              "id": "least-squares-left-inverse",
+              "goalIds": [
+                "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+              ],
+              "label": "Die Linksinverse $L$ als Kleinste-Quadrate-Operator für beliebige Messwerte herleiten, $LA = I$ prüfen und anwenden",
+              "labelEn": "Derive the left inverse $L$ as the least-squares operator for arbitrary data, check $LA = I$ and apply it",
+              "steps": [
+                "pinv-left"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 15.75,
+              "holds": true
+            },
+            {
+              "id": "minimum-norm-right-inverse",
+              "goalIds": [
+                "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+              ],
+              "label": "Die Rechtsinverse $R$, die für beliebige Daten die kürzeste Lösung liefert, herleiten und $BR = I$ prüfen",
+              "labelEn": "Derive the right inverse $R$ that gives the shortest solution for arbitrary data and check $BR = I$",
+              "steps": [
+                "pinv-right"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 15.75,
+              "holds": true
+            },
+            {
+              "id": "shortest-least-squares-solution",
+              "goalIds": [
+                "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+              ],
+              "label": "Mit $C^+$ die kürzeste Kleinste-Quadrate-Lösung zu $\\mathbf{d}$ bestimmen: Vorhersage, senkrechtes Residuum und minimale Norm",
+              "labelEn": "Use $C^+$ for the shortest least-squares solution for $\\mathbf{d}$: prediction, perpendicular residual and minimum norm",
+              "steps": [
+                "pinv-solve"
+              ],
+              "partialPoints": 0.5,
+              "ceiling": 16,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -2337,12 +4376,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -2391,9 +4426,83 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:149c50a84e068ab6d021b267a47e65a7d9efb110f472109c4bc9b7f6c8ce2505",
+          "contentSha256": "sha256:762733e0c5b76790a2cc158b49d7924b4887053a68a9c27780e89df1198349f3",
           "priorKnowledgeSha256": "sha256:57c21ff9f0f04cd5de8785508541602e21adb3a03a5eeee2e488fa94527d1c92",
-          "performances": [],
+          "performances": [
+            {
+              "id": "roots-of-z6-as-family",
+              "goalIds": [
+                "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+              ],
+              "label": "Alle sechs Lösungen von $z^6 = -64$ als Familie herleiten und begründen, dass sie Lösungen sind und keine weiteren existieren",
+              "labelEn": "Derive all six solutions of $z^6 = -64$ as a family and justify that they are solutions and that there are no others",
+              "steps": [
+                "cn-roots-why"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "complex-inner-products",
+              "goalIds": [
+                "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+              ],
+              "label": "Mit $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ rechnen: Längen, Orthogonalität, Projektion und $\\lvert\\lambda\\rvert = 1$ für das unitäre $V$",
+              "labelEn": "Work with $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$: lengths, orthogonality, projection and $\\lvert\\lambda\\rvert = 1$ for the unitary $V$",
+              "steps": [
+                "cv-orth",
+                "cv-backward",
+                "cv-project",
+                "un-eigen"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "build-unitary-matrices",
+              "goalIds": [
+                "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+              ],
+              "label": "Die unitären Matrizen $V$ und $W$ aus der Orthogonalitätsbedingung ihrer Spalten konstruieren",
+              "labelEn": "Construct the unitary matrices $V$ and $W$ from the orthogonality condition of their columns",
+              "steps": [
+                "un-backward"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "unitary-inverse-applied",
+              "goalIds": [
+                "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+              ],
+              "label": "$V^{-1}$ und $W^{-1}$ ohne Elimination als konjugiert Transponierte angeben und damit $W\\mathbf{x} = (7, 7i)$ lösen",
+              "labelEn": "Give $V^{-1}$ and $W^{-1}$ as conjugate transposes without elimination and solve $W\\mathbf{x} = (7, 7i)$ with them",
+              "steps": [
+                "un-inverse"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "hermitian-proofs",
+              "goalIds": [
+                "e67f23d0-1071-54cc-a792-6183efdd54db"
+              ],
+              "label": "Aus $K^{\\mathrm H} = K$ allgemein herleiten, dass die Eigenwerte reell und Eigenvektoren zu verschiedenen Eigenwerten orthogonal sind",
+              "labelEn": "Derive from $K^{\\mathrm H} = K$ that the eigenvalues are real and that eigenvectors for different eigenvalues are orthogonal",
+              "steps": [
+                "he-orth"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -2404,12 +4513,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -2458,9 +4563,66 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:97dd272ff226a009a50f93703046bab4b932f8f0ac6c1e5fa9a2378e716f09d7",
+          "contentSha256": "sha256:f67b732c5977a3e6ec3d4a95943675652476c781ac6b6f18adac1ba0580f785d",
           "priorKnowledgeSha256": "sha256:d385a69fb842dd786d2d7d34d76e29173dc43ca30e7b67f17c2575f8104fd064",
-          "performances": [],
+          "performances": [
+            {
+              "id": "closest-trigonometric-combination",
+              "goalIds": [
+                "4162f580-d1b3-5818-9123-099029c9750e"
+              ],
+              "label": "Aus den Skalarprodukten die nächstgelegene Kombination von $1$, $\\cos x$, $\\sin x$ herleiten und ihre Minimalität begründen",
+              "labelEn": "Derive the closest combination of $1$, $\\cos x$, $\\sin x$ from the inner products and prove that it minimizes the distance",
+              "steps": [
+                "fs-closest"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "orthogonal-fourier-columns",
+              "goalIds": [
+                "ac1720f0-c992-592b-83d2-79caf49217d8"
+              ],
+              "label": "Für jedes $n \\ge 2$ zeigen, dass zwei verschiedene Spalten von $F_n$ orthogonal sind",
+              "labelEn": "Show for every $n \\ge 2$ that two different columns of $F_n$ are orthogonal",
+              "steps": [
+                "fm-general"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "inverse-fourier-on-data",
+              "goalIds": [
+                "ac1720f0-c992-592b-83d2-79caf49217d8"
+              ],
+              "label": "$F_6^{-1} = F_6^{\\mathrm H}/6$ herleiten und die konjugierten Gewichte auf die Messung anwenden, besonders für $d_1$",
+              "labelEn": "Derive $F_6^{-1} = F_6^{\\mathrm H}/6$ and apply the conjugated weights to the measurement, in particular for $d_1$",
+              "steps": [
+                "fm-coeff"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "fft-recombination",
+              "goalIds": [
+                "20884d6a-05a0-536f-9ed2-dd489c04d09b"
+              ],
+              "label": "Die beiden Halbtransformationen mit $F_3$ über die Drehfaktoren konkret zu $F_6\\mathbf{c}$ verknüpfen",
+              "labelEn": "Recombine the two half-size transforms with $F_3$ into $F_6\\mathbf{c}$ using the twiddle factors",
+              "steps": [
+                "fft-combine"
+              ],
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -2471,12 +4633,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -2525,9 +4683,66 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:a532a37d0ebc9ea44077c8305c807881873492723b78b85f41eb0164ed82d086",
+          "contentSha256": "sha256:2b06920107e260e5d175325daac5f785d0c2f26b8b39e04044ac63f45c3bc9db",
           "priorKnowledgeSha256": "sha256:0aaf32aede743947218ef64de7b0388ceb58369f845a9c102b0afc2670cdb801",
-          "performances": [],
+          "performances": [
+            {
+              "id": "eigenvalue-range-from-singular-values",
+              "goalIds": [
+                "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
+              ],
+              "label": "Die möglichen Eigenwerte $9 \\le \\lvert\\lambda\\rvert \\le 25$ begründen: allgemeiner Ausschluss, erreichende Familie, geprüfter Dreieckszeuge",
+              "labelEn": "Establish the eigenvalues $9 \\le \\lvert\\lambda\\rvert \\le 25$: general exclusion, an attaining family and a checked triangular witness",
+              "steps": [
+                "cmp-range"
+              ],
+              "partialPoints": 1,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "decay-criteria-from-trace-and-determinant",
+              "goalIds": [
+                "d2e4d5bd-9885-594f-9668-14a93ce7a592"
+              ],
+              "label": "Die Abklingkriterien $\\tau < 0$ und $\\delta < 1$ für ein nichtreelles Paar herleiten und auf $cM$ samt Randwerten anwenden",
+              "labelEn": "Derive the decay criteria $\\tau < 0$ and $\\delta < 1$ for a nonreal pair and apply them to $cM$, including the endpoints",
+              "steps": [
+                "run-criteria"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "singular-bases-for-n",
+              "goalIds": [
+                "ae0c2615-ca17-54bd-911f-55202d1046d8"
+              ],
+              "label": "Gepaarte Orthonormalbasen konstruieren, in denen $T$ die Matrix $\\Sigma_N$ hat, und sie vom Fall einer einzigen Basis abgrenzen",
+              "labelEn": "Construct the paired orthonormal bases in which $T$ has the matrix $\\Sigma_N$, and set them apart from a single basis",
+              "steps": [
+                "bas-sigma"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "pseudoinverse-in-reversed-bases",
+              "goalIds": [
+                "ae0c2615-ca17-54bd-911f-55202d1046d8"
+              ],
+              "label": "Basen und Diagonaldarstellungen von $R$ und $R^+$ angeben, die Wirkung von $R^+$ herleiten und auf $\\mathbf{b} = (4, -8, 3)$ anwenden",
+              "labelEn": "Give the bases and diagonal matrices of $R$ and $R^+$, derive the action of $R^+$ and apply it to $\\mathbf{b} = (4, -8, 3)$",
+              "steps": [
+                "bas-pinv"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            }
+          ],
           "criteria": {
             "path": {
               "met": false,
@@ -2538,12 +4753,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancesMissing"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -2585,6 +4796,7 @@
         "app/scripts/lib/knowledgeContext.ts": "sha256:4ef6d7c8be94091469a12e381a2246716b21e067b7bcf8a728486b9cc4990791",
         "app/scripts/lib/learningUnitContracts.ts": "sha256:5f5a74122832c8ef5f4b2aa65d54e422f87f66c47458f743bbd215ab0182d818",
         "app/src/utils/catalogLearningUnits.ts": "sha256:bc42178e862108477965c9ea1b0ec200ea7de96df1dae93a3744a296ed9cec02",
+        "curricula/US/MIT_OCW/18.06-aligned/indispensable-performances.json": "sha256:e350a5f43a8ac22ac6dba7a0a81c7b0c481b97f7feb2bbdcf04a396e8c8746c0",
         "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json": "sha256:d9a8e480151e0d72e2274083196bee19766a2cbe7cd565579da791a09a3ec146",
         "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part1_deck.de.json": "sha256:62e7fd0a35e23e4b178bc105944c781246ded76bb9a0014250b4f24081e6a4ed",
         "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part1_deck.en.json": "sha256:690bb7ca9f68fd3cf76565ef113e233e77eb7669a8e7be39a4300d72029723c8",
