@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 18. Dezember 2026 – Vom Losgewinn zur Zahl der Versuche
+
+**Neu abgenommen** sind null Bausteine. Die ersten fünf Bausteine von Weg B haben [eigene Abschlussaufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md).
+
+**Was können Lernende jetzt zeigen?** Zwei Spiele bringen im Mittel je 25 Cent. Lernende begründen, warum das Spiel mit der kleineren Verlustchance trotzdem stärker schwanken kann. Bei der Aussaat rechnen sie rückwärts und zeigen, warum für mindestens drei Keimlinge mit 90 Prozent Sicherheit 18 Samen reichen und 17 zu wenig sind.
+
+**Wo stockt der Weg?** Wer zwei Trefferbereiche zusammenfasst, muss Doppelzählungen erkennen. Das üben Lernende vor der Aufgabe zu verspäteten Datenpaketen. Die unabhängige Prüfung des vollständigen Lernwegs im Coach steht noch aus.
+
 ## 18. Dezember 2026 – Physik ohne Land
 
 **Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 503 Fachziele in 215 Bausteinen. Acht weitere Ziele sind vorgeschlagen.

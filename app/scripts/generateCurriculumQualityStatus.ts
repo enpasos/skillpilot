@@ -1232,6 +1232,12 @@ export const routeProfileDefinitions: RouteProfile[] = [
       '9c63daa7-f20b-5434-8a48-6b3caa06719c',
       // The harmonic series has its own LK task outside the historical practice folders.
       '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3',
+      // Path B closes each block on winnings and success counts with its own assessment.
+      '07d5feae-1136-5746-870e-425226ae87f6',
+      'bbe403a0-b24c-5ce8-9f55-0559b0ff6dbb',
+      '6d6607ed-c857-5563-bdaf-09d9e298b0fe',
+      'f214edb5-a033-5276-86be-0366e7eee284',
+      'f0beccdb-8b8c-5459-b9b8-8f796ef7f7f2',
     ],
     // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
     // Keep the stage anchor and the complete route check for subject goals and assessments.
