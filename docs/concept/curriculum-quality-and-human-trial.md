@@ -141,7 +141,7 @@ Jeder aufgezeichnete Beleg ist an den Prüfwert des Bausteins gebunden. Er umfas
 
 Der Kurs bekommt M9, wenn er M8 hat, alle seine Bausteine M9 haben und der Weg von Anfang bis Ende durchgespielt ist. Zur Sek II gehören dabei vollständige Abituraufgaben. Bis dahin steht am Kurs der Zwischenstand, zum Beispiel „M8 · 12 von 37 Bausteinen auf M9“.
 
-Ändert sich ein Baustein, wird nur dieser neu geprüft, dazu die Bausteine, deren Lernweg davon betroffen ist.
+Ändert sich ein Baustein, wird nur dieser neu geprüft, dazu die Bausteine, deren Lernweg davon betroffen ist. Anders als bei M8 hält die CI dabei keine Änderung an: Der geänderte Baustein verliert M9, bis er neu belegt ist.
 
 **Ein Beispiel.** Der Baustein „Zeilenbild, Spaltenbild und Matrixform“ aus der Linearen Algebra zeigt, dass sich dasselbe Gleichungssystem als Schnitt von Geraden und als Kombination von Spalten lesen lässt. Für M8 zählt, dass er diese eine Idee hat, dass alles Nötige vorher kommt und dass seine Karte lesbar ist. Für M9 zählt, dass die Abschlussaufgabe nicht besteht, wer nur das Zeilenbild beherrscht, und dass der Weg dorthin im Chat durchgespielt ist.
 

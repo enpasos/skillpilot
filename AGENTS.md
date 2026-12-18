@@ -20,7 +20,8 @@ criteria stand in the
   so a course with M9 is finished in this sense (Product Owner, 18 December
   2026). Each criterion names its evidence: the closing-task criterion is computed,
   the others are recorded readings, comparisons, walkthroughs or approvals
-  by a person or a model that took no part in building the block.
+  by a person or a model that took no part in building the block. CI never
+  stops a change for M9: a changed block loses M9 until its evidence is renewed.
 - **Public map.** A course appears under "Lernkarte erkunden" once it has
   M8. M9 unlocks and disables nothing. Trials with real learners remain a
   separate sign outside the ladder. The map opens in the Cockpit without

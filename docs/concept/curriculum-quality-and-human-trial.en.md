@@ -141,7 +141,7 @@ Each piece of recorded evidence is bound to the fingerprint of the block. It cov
 
 The course receives M9 when it has M8, all its blocks have M9 and the path has been walked from beginning to end. In Sek II this includes complete Abitur tasks. Until then the course shows its interim status, for example “M8 · 12 of 37 blocks at M9”.
 
-If a block changes, only this block is reviewed again, together with the blocks whose learning path is affected.
+If a block changes, only this block is reviewed again, together with the blocks whose learning path is affected. Unlike M8, CI stops no change for this: the changed block loses M9 until its evidence is renewed.
 
 **An example.** The block “Row picture, column picture and matrix form” in Linear Algebra shows that the same system of equations can be read as an intersection of lines and as a combination of columns. For M8 it counts that the block has this one idea, that everything it needs comes before it and that its map is readable. For M9 it counts that a learner who masters only the row picture does not pass the closing task, and that the path to it has been walked through in chat.
 
