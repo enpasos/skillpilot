@@ -1900,6 +1900,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                    'he-upper-4-q4-2-communication-precision',
                    *(key for key in children if children[key]['parentId'] == number_theory)}
         a, b, c, d, e, f, g = groups
+        before_path_b = self.before_path_b()
         cluster, = config['atomizedClusters']
         deck = '1eb0b286-2dac-5164-8d39-cd36c5704bc4'
         for course in ('gk', 'lk'):
@@ -2010,17 +2011,22 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     # Only the LK still has an exercise outside the bound unit that needs Q4.3.
                     self.assertEqual({(edge['after'], edge['unit']) for edge in by_id['q4']['childOrder']['after']},
                                      {(q41, q42), (q42, exercises)} | ({(q43, exercises)} if course == 'lk' else set()))
-                    # Precise terminology now needs clarified assumptions. Documenting
+                    def replay_edges(model):
+                        previous = copy.deepcopy(view)
+                        copy.copy(model).declare_orders(previous)
+                        former, = (s for s in sections(previous['rootNodes']) if s['id'] == q42)
+                        return {(edge['after'], edge['unit']) for edge in former['childOrder']['after']}
+
+                    shared = {(a, b), (b, c)} | ({(a, g)} if course == 'lk' else set())
+                    self.assertEqual(replay_edges(self.before_course), shared | {(a, f), (d, e), (d, f)})
+                    # Precise terminology needs clarified assumptions. Documenting
                     # steps needs clear statements, and a dimension check needs units.
-                    # Argumentation precedes applications transitively along this chain.
-                    shared = {(a, b), (b, c), (d, f)} | ({(a, g)} if course == 'lk' else set())
-                    previous = copy.deepcopy(view)
-                    copy.copy(self.before_course).declare_orders(previous)
-                    former, = (s for s in sections(previous['rootNodes']) if s['id'] == q42)
-                    self.assertEqual({(edge['after'], edge['unit']) for edge in former['childOrder']['after']},
-                                     shared | {(a, f), (d, e)})
+                    course_edges = shared | {(a, e), (e, c), (c, d)}
+                    self.assertEqual(replay_edges(before_path_b), course_edges | {(d, f)})
+                    # Path B removes the only D → F demand (2e40a879 → d8305a49).
+                    # The continuity argument (591cb948 → 27bdc580) now exposes A → F.
                     self.assertEqual({(edge['after'], edge['unit']) for edge in by_id[q42]['childOrder']['after']},
-                                     shared | {(a, e), (e, c), (c, d)})
+                                     course_edges | {(a, f)})
                     leaf_edges = {(edge['after'], edge['unit']) for key in expected_groups
                                   for edge in by_id[key].get('childOrder', {}).get('after', [])}
                     self.assertIn(('he-upper-4-q4-2-problem-solving-models', 'he-upper-4-q4-2-problem-solving-reflection'), leaf_edges)
@@ -2931,18 +2937,24 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual([c['goalId'] for c in rates['children']], [average, instant, slope])
         self.assertEqual(phase['childOrder']['after'], [dict(unit=fields[1]['id'], after=fields[0]['id'])])
 
-    def test_land_course_revision_preserves_preparation_addresses_and_fills_only_new_demand(self):
-        n = self.normalizer
+    def before_path_b(self):
         # Keep the pre-course → first course comparison separate from Path B.
         # Neither the replay cache nor the active catalog may absorb the other.
         from math_course_predecessor import math_course_editions
+        n = self.normalizer
         catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
         prior, _ = math_course_editions(catalog, ROOT)
         first = copy.copy(n)
         first.goals = {k: row for k, row in n.goals.items() if k not in self.path_b_tasks}
         first.goals.update({row['id']: row for row in prior['goals']})
         first.math_atoms = n.math_atoms - self.path_b_tasks
+        first.cache = {}
         first.prerequisite_cache = {}
+        return first
+
+    def test_land_course_revision_preserves_preparation_addresses_and_fills_only_new_demand(self):
+        n = self.normalizer
+        first = self.before_path_b()
         added, retired_by_path = Counter(), Counter()
         prism = '68fb0e78-34f2-5572-8db6-e7f5ebcff70f'
         cavalieri = 'a506fc1d-b784-548f-90c3-5aae1b819b68'

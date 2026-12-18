@@ -10,7 +10,7 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 **Was können Lernende zeigen?** Sie erklären, warum ein Spiel mit kleinerer Verlustchance stärker schwanken kann. Sie begründen, warum für mindestens drei Keimlinge mit 90 Prozent Sicherheit 18 Samen reichen und 17 zu wenig sind.
 
-**Wo stockt der Weg?** Nach der Prüfung führt der Chat über „Gewinne und Trefferzahlen“ zur Streuung. Die erste Auswahl im abgeschlossenen Baustein ist leer. Wer beide Schulstufen gewählt hat, sieht auf der Lernkarte außerdem eine leere Übung zur Binomialformel. Bis zum Urteil über eine Stichprobe fehlt noch der weitere Lernweg.
+**Wo stockt der Weg?** Nach der bestandenen Aufgabe zur Versuchszahl steht der Baustein bei zwei von drei Zielen. Die Lernansicht zählt schon in Q2 eine Abituraufgabe aus Q4 mit. Über „Gewinne und Trefferzahlen“ gelingt der Wechsel zur Streuung. Bei gemeinsamer Auswahl beider Schulstufen zeigt die Lernkarte noch eine leere Übung zur Binomialformel.
 
 ## 18. Dezember 2026 – Physik ohne Land
 
