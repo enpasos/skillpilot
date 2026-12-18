@@ -183,6 +183,8 @@ const omissionTrials: Array<{
   { assessment: 'part-1-exam', omitted: ['rebuild-relations', 'rebuild-columns', 'rebuild-check'] },
   { assessment: 'part-1-exam', omitted: ['rebuild-choose'], partialCredit: 0.5 },
   { assessment: 'part-1-exam', omitted: ['factor-general', 'factor-condition'], partialCredit: 0.25 },
+  // Without a concrete solution family through the factors the six steps on C and D keep at most 1.25 together.
+  { assessment: 'part-1-exam', omitted: ['factor-reason', 'factor-special', 'factor-substitute', 'factor-complete', 'factor-general', 'factor-condition'], partialCredit: 1.25 },
   { assessment: 'part-1-exam', omitted: ['judge-column', 'judge-four'], partialCredit: 1.5 },
   { assessment: 'part-1-exam', omitted: ['judge-three', 'judge-four', 'judge-even'] },
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-values', 'shift-vectors'] },
@@ -269,6 +271,12 @@ const omissionTrials: Array<{
   { assessment: 'u15-closing-task-fourier', omitted: ['fft-split', 'fft-combine'] },
   { assessment: 'u15-closing-task-fourier', omitted: ['fs-norm', 'fs-distance', 'fs-backward', 'fs-built', 'fs-closest'], partialCredit: 0.25 },
 ]
+// The trial above for a missing solution family stands for the cap in `factor-complete`. The Part I exam is the only
+// closing task of solving through an invertible factor.
+const factorFamily = goal('part-1-exam').examData!.scoring.steps.find(step => step.id === 'factor-complete')!
+assert.match(factorFamily.description, /die sechs Schritte zu \$C\$ und \$D\$ in Teilaufgabe 2 zusammen höchstens 1,25 Punkte/)
+assert.match(factorFamily.descriptionEn, /the six steps on \$C\$ and \$D\$ in item 2 together earn at most 1\.25 points/)
+
 // In a real U12 attempt the general formula received extra credit for E even though E was absent.
 const ellipseRules = goal('u12-closing-task-positive-definite').examData!.scoring.steps
 const numericalAxes = ellipseRules.find(step => step.id === 'ell-axes')!
