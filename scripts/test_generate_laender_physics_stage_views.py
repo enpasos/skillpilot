@@ -1997,17 +1997,34 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     authoring.graph.motion_generation_input(view)
 
     def test_upper_cart_replay_rejects_replaced_or_swapped_tasks(self):
+        # The same two tasks are direct children in the old cart and belong
+        # to separate blocks under that folder in the national course.
+        task_ids = [MOTION_TASKS[goal] for goal in authoring.graph.MOTION_CORE[1:]]
+
+        def altered(original, change):
+            view = copy.deepcopy(original)
+            cart = view_sections(view)["physics-motion-cart"]
+            tasks = [node for node in authoring.graph.walk(cart["children"]) if node.get("goalId") in task_ids]
+            self.assertEqual([node["goalId"] for node in tasks], task_ids)
+            first, second = tasks
+            if change == "replace":
+                first["goalId"] = MEASUREMENT_TASK
+            else:
+                first["goalId"], second["goalId"] = second["goalId"], first["goalId"]
+            return view
+
         for filename in UPPER_CART_FILES:
+            live = self.views[filename]
             for change in ("replace", "swap"):
-                with self.subTest(view=filename, change=change):
-                    view = copy.deepcopy(self.views[filename])
-                    children = view_sections(view)["physics-motion-cart"]["children"]
-                    if change == "replace":
-                        children[4]["goalId"] = MEASUREMENT_TASK
-                    else:
-                        children[4], children[6] = children[6], children[4]
+                with self.subTest(view=filename, change=change, replay="motion"):
+                    view = altered(self.before_national_course[filename], change)
                     with self.assertRaisesRegex(ValueError, "Unexpected upper motion section"):
                         authoring.graph.motion_generation_input(view)
+                if not live["scope"].get("jurisdiction"):
+                    with self.subTest(view=filename, change=change, replay="national"):
+                        view = altered(live, change)
+                        with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + live["viewId"]):
+                            CIRCUITS.source(view)
 
     def test_rolling_cart_opens_only_the_local_motion_core(self):
         intro = CART_OPENING
@@ -2251,7 +2268,9 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertIn("d8fc6295-d0db-59e5-bd90-080bbc508c3a", authoring.graph.GOALS)
         approved = set(selection["approvedAssessmentGoalIds"])
         pairs = set()
-        for view in self.views.values():
+        # The nine approved Land offers still apply. The previous national
+        # views offered neither task and remain available for saved plans.
+        for view in self.before_national_course.values():
             roles = authoring.graph.role_atoms(view)
             for task, states in offers.items():
                 expected = task in approved and view["scope"].get("jurisdiction") in states and view["scope"]["stage"] in ("CrossStage", "SekI")
@@ -2261,6 +2280,43 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     if expected:
                         pairs.add((view["viewId"], task))
         self.assertEqual(len(pairs), selection["expectedActualOfferCount"])
+
+        self.assert_national_practice_after_block(
+            "physics-e2", "322e61ce-a7b7-50a8-926a-4905481d9350",
+            skills={"53afbda1-5776-502b-8867-471975d7b766", "ecbaa101-cb10-5da3-9368-ae40ff587d74"},
+            tasks=approved,
+        )
+
+    def assert_national_practice_after_block(self, term, block, skills, tasks):
+        # Pin the five live views independently of the course generator.
+        national = {
+            "de-de-gym-seki-physics": ("SekI", None),
+            "de-de-gym-sekii-physics-gk": ("SekII", "GK"),
+            "de-de-gym-sekii-physics-lk": ("SekII", "LK"),
+            "de-de-gym-physics-gk": ("CrossStage", "GK"),
+            "de-de-gym-physics-lk": ("CrossStage", "LK"),
+        }
+        live = [view for view in self.views.values() if not view["scope"].get("jurisdiction")]
+        self.assertCountEqual([view["viewId"] for view in live], national.keys())
+        practice = term + "-practice"
+        tracked = tasks | skills
+        for view in live:
+            with self.subTest(view=view["viewId"], term=term):
+                stage, profile = national[view["viewId"]]
+                self.assertEqual((view["scope"]["stage"], view["scope"].get("courseProfile")), (stage, profile))
+                roles = authoring.graph.role_atoms(view)
+                self.assertEqual(roles["target"] & tracked, set() if stage == "SekI" else tracked)
+                self.assertFalse(roles["prerequisiteOnly"] & tracked)
+                places = [(row["reference"]["goalId"], row["path"]) for row in ordered_reference_places(view)
+                          if row["reference"].get("goalId") in tracked]
+                if stage == "SekI":
+                    self.assertEqual(places, [])
+                    continue
+                path = ("physics-root", "physics-sekii-" + profile.lower(), term)
+                self.assertCountEqual(places, [(goal, (*path, block)) for goal in skills]
+                                      + [(task, (*path, practice)) for task in tasks])
+                order = view_sections(view)[term]["childOrder"]["after"]
+                self.assertIn(block, ancestors(practice, {(edge["unit"], edge["after"]) for edge in order}))
 
     @preceding_source_plan
     def test_lower_momentum_closures_add_no_missing_preparation(self):
@@ -2784,12 +2840,18 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertTrue(HESSEN_MEASUREMENT_VIEWS <= set(self.authorities))
         self.assertTrue(HESSEN_MEASUREMENT_VIEWS <= {view["viewId"] for view in self.views.values()})
         pairs = set()
-        for view in self.views.values():
+        # Keep the original Hessian source delta separate from national E1 practice.
+        for view in self.before_national_course.values():
             with self.subTest(view=view["viewId"]):
                 roles = authoring.graph.role_atoms(view)
                 expected = measurement_delta(view, roles)
                 pairs.update((view["viewId"], goal) for goal in expected)
         self.assertEqual(len(pairs), 16)
+        self.assert_national_practice_after_block(
+            "physics-e1", "632c0bae-6bc6-5c73-86af-64dc7b1c3ec3",
+            skills={"e0004439-ed34-5caf-858a-6107918224eb"},
+            tasks={"c6e2942d-1ff4-5e86-a52a-4ca4c8568291"},
+        )
 
     @preceding_source_plan
     def test_measurement_delta_cannot_widen_or_erase_the_retained_authority(self):
