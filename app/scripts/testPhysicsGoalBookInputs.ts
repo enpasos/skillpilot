@@ -4886,9 +4886,28 @@ sourceManifest.sourcePaths.forEach((sourcePath) => {
       const excerptStages = collectCompositionStructures(view.rootNodes, 'physics-seki')
       assert.equal(sourceStages.length, 1)
       const beforeForceCut = (nodes: CompositionViewNode[]): CompositionViewNode[] => nodes
-        .filter(node => node.kind === 'structure' || !W1_ADDED_CATALOG_IDS.includes(node.goalId))
+        .filter(node => node.kind === 'structure' || node.kind === 'landscapeEntry' || !W1_ADDED_CATALOG_IDS.includes(node.goalId))
         .map(node => node.kind === 'structure' ? {...node, children: beforeForceCut(node.children)} : node)
-      assert.deepEqual(beforeForceCut(excerptStages), sourceStages,
+      // Only the combined course still needs natural powers for E.2 gravitation.
+      // Verify each marker before replaying the original lower-stage references.
+      const beforeMathCourse = (nodes: CompositionViewNode[], combined: boolean) => {
+        const powers = [naturalPowers, negativePowers, scientificNotation]
+        const remaining = new Set(powers)
+        const replay = (node: CompositionViewNode): CompositionViewNode => {
+          if (node.kind === 'structure') return { ...node, children: node.children.map(replay) }
+          if (node.kind === 'landscapeEntry' || !powers.includes(node.goalId)) return node
+          assert(remaining.delete(node.goalId), view.viewId)
+          assert.deepEqual(node, {
+            kind: 'goalEntry', goalId: node.goalId, projectionRole: 'prerequisiteOnly',
+            ...(combined && node.goalId === naturalPowers ? { acquisitionPlacement: true } : {}),
+          }, view.viewId)
+          return { ...node, acquisitionPlacement: true }
+        }
+        const previous = nodes.map(replay)
+        assert.equal(remaining.size, 0, view.viewId)
+        return previous
+      }
+      assert.deepEqual(beforeMathCourse(beforeForceCut(excerptStages), false), beforeMathCourse(sourceStages, true),
         `${view.viewId}: retain every previous lower-stage reference; W1 adds only B and KB to the separate lower view`)
       const ownAtoms = (ids: Set<string>) => [...ids]
         .filter((id) => semanticGoalById.get(id)?.contains.length === 0).sort(compareCodePoints)
@@ -4908,6 +4927,8 @@ sourceManifest.sourcePaths.forEach((sourcePath) => {
         required.add(id)
         pending.push(...(physicsAndMathGoalById.get(id)?.requires ?? []).map(normalizeGoalRef))
       }
+      assert(![naturalPowers, negativePowers, scientificNotation].some(id => required.has(id)), view.viewId)
+      assert(sourceRoles.targetGoalIds.has(vectorE2ExamId) && !sourceTargetIds.has(vectorE2ExamId), view.viewId)
       const explicitStageSupport = new Set(ownAtoms(stageRoles.prerequisiteOnlyGoalIds))
       const expectedSupport = new Set(ownAtoms(sourceRoles.prerequisiteOnlyGoalIds)
         .filter((id) => required.has(id) || explicitStageSupport.has(id)))
