@@ -19,6 +19,7 @@ import { CANONICAL_GYMNASIUM_ROOT_ID } from '../utils/curriculumDisplay'
 import { getGoalNavigationSearch, getStoredLandscapeIdForRole, normalizeLearnerLandscapeId } from '../utils/learnerProfile'
 import {
   applyMatchedCompositionRouteGoalProjection,
+  findSplitTopicSection,
   applyCompositionViewProjection,
   deriveRuntimeGoalPlacementFilters,
   deriveRuntimeCompositionScope,
@@ -829,14 +830,22 @@ export function useAppCore({
     setSelectedLandscapeId(routeGoalLandscapeId)
   }, [goalId, goalIndexAll, role, routeGoal?.landscapeId, runtimeCatalogState, selectedLandscapeId])
 
+  // Resolve only the navigation target. A stored focus still refers to
+  // the original topic, not to everything taught in the enclosing section.
+  const splitTopicSection = useMemo(() => {
+    if (role !== 'learner' || !goalId || !routeGoal || shownGoalIdOf(goalId) !== goalId) return undefined
+    return findSplitTopicSection(selectionGoalIndexAll.get(goalId) ?? routeGoal, goalIndexAll)
+  }, [role, goalId, routeGoal, shownGoalIdOf, selectionGoalIndexAll, goalIndexAll])
+
   const currentGoal = useMemo(() => {
+    if (splitTopicSection) return splitTopicSection
     if (goalId) {
       const shownId = shownGoalIdOf(goalId)
       const candidate = shownId === undefined ? undefined : goalIndexAll.get(shownId)
       if (candidate) return candidate
     }
     return goals[0] ?? null
-  }, [goalId, goalIndexAll, goals, shownGoalIdOf])
+  }, [goalId, goalIndexAll, goals, shownGoalIdOf, splitTopicSection])
 
   const currentGoalId = currentGoal?.id ?? ''
 
@@ -1098,7 +1107,7 @@ export function useAppCore({
       : undefined,
     showLearnerTools,
     selectedLandscapeId,
-    currentRouteGoalId: goalId ?? '',
+    currentRouteGoalId: splitTopicSection?.id ?? goalId ?? '',
     currentLandscapeEntry,
     currentLandscapeHasMatchedCompositionView,
     activeFilter,

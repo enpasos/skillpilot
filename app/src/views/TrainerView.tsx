@@ -46,6 +46,7 @@ import { isRepositoryGymnasiumFramework } from '../utils/curriculumDisplay'
 import {
   applyCompositionViewProjection,
   applyMatchedCompositionRouteGoalProjection,
+  findSplitTopicSection,
   deriveRuntimeCompositionScope,
 } from '../utils/compositionViewRuntime'
 import {
@@ -1133,7 +1134,10 @@ export const TrainerView: React.FC<TrainerViewProps> = ({
       goalMatchesActiveClassConfig(routeGoal)
 
     if (!routeGoalIsValid) {
-      const fallbackGoalId = classRootGoals[0]?.id
+      const section = routeGoal?.landscapeId === activeClass.landscapeId
+        ? findSplitTopicSection(coursePlanReferenceGoals.get(routeGoalId) ?? routeGoal, classGoalIndexAll) : undefined
+      const fallbackGoalId = section?.landscapeId === activeClass.landscapeId && goalMatchesActiveClassConfig(section)
+        ? section.id : classRootGoals[0]?.id
       if (fallbackGoalId && fallbackGoalId !== routeGoalId) {
         onContextChange(
           activeClass.landscapeId,
@@ -1165,6 +1169,7 @@ export const TrainerView: React.FC<TrainerViewProps> = ({
     classGoalIndexAll,
     classRootGoals,
     classes,
+    coursePlanReferenceGoals,
     goalMatchesActiveClassConfig,
     isTrainerCompositionPending,
     isTrainerCompositionUnavailable,

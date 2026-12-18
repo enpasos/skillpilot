@@ -8,6 +8,8 @@ import {
 import { w1AccelerationClosureIds } from './lib/w1AccelerationPreparation'
 import { physicsContainmentBeforeCircuits, physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
 import './testHePhysicsQuantumTemplate'
+import { projectOutLearningUnits } from './learningUnitLayerProjection'
+import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
 import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringReviewChain } from './lib/e1AchievableScoringReviews'
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
 import { assertFinalPhysicsAtlasPublishedTargets, assertFinalPhysicsAtlasDraftTargets } from './lib/physicsFinalGoalBookAtlasTargets'
@@ -1851,13 +1853,33 @@ for (const row of arrowInputRecords) {
 }
 beforeFfx.set(ffxGoalId, JSON.parse(originalFfxBytes))
 const beforeHeadings = beforeReleasedMarkingHeadings(repoRoot, beforeFfx)
+const negativePowers = '26f668a0-6425-5466-9cf7-6295dd189005'
+const scientificNotation = 'e331a425-e9c6-46eb-89cb-dedf72857974'
+const naturalPowers = 'd658e26a-e351-4bca-824e-f346deaa87c5'
 // The November rounds compared three covered goals and the throw preparation
 // with their own editions. Pin the five live rows and replay those exact inputs
 // on a copy. Neither the live closure nor the current release is rewritten.
 const e1ReviewGoals = new Map(beforeHeadings)
-const e1ReviewPreparation = new Map(preparationLandscape.goals.map(goal =>
+// Keep the November scoring review on its own mathematics graph. The
+// course replay verifies both full catalog hashes before returning a copy.
+const mathBeforeCourse = replayMathCoursePrerequisites(
+  projectOutLearningUnits(rawMathLandscape as unknown as SkillLandscape),
+  readJson('app/scripts/config/math-course-prerequisite-replay-20261217.json'))
+const preparationBeforeCourse = {
+  ...preparationLandscape,
+  goals: [...(rawLandscape as unknown as SkillLandscape).goals, ...mathBeforeCourse.goals,
+    ...(rawChemistryLandscape as unknown as SkillLandscape).goals],
+}
+const e1ReviewPreparation = new Map(preparationBeforeCourse.goals.map(goal =>
   [goal.id, goal as unknown as Record<string, unknown>]))
 {
+  // On today's throw path only the detour through powers has disappeared.
+  const throwGoal = '0fee53f2-1c02-5b12-9b6c-aa9fa462d921'
+  const earlier = collectWholeMaterialPrerequisiteClosure(preparationBeforeCourse, throwGoal)
+  const now = collectWholeMaterialPrerequisiteClosure(preparationLandscape, throwGoal)
+  assert.deepEqual([...earlier.unresolvedReferences, ...now.unresolvedReferences], [])
+  for (const id of [negativePowers, scientificNotation, naturalPowers]) assert(earlier.atomicGoalIds.delete(id), id)
+  assert.deepEqual(now.atomicGoalIds, earlier.atomicGoalIds, 'current horizontal throw preparation')
   const covered = [
     ['4a2bf015-052b-4af0-aed7-324259fa1a8a', 'dfd2628f-b44e-51b3-86e8-99158861be8c/v4'],
     ['e4b38061-1f28-43ad-8371-a3e7c0e81856', 'a8dc0290-9f80-5763-8943-e16b8d2aa860/v8'],
@@ -2479,9 +2501,6 @@ function pathAClosureIds(goalId: string, historicalIds: string[]): string[] {
 // The common maths course removes the detour through negative powers and
 // powers of ten. Gravitation still uses natural powers independently.
 // Account for each affected task, without recomputing expectations on the live graph.
-const negativePowers = '26f668a0-6425-5466-9cf7-6295dd189005'
-const scientificNotation = 'e331a425-e9c6-46eb-89cb-dedf72857974'
-const naturalPowers = 'd658e26a-e351-4bca-824e-f346deaa87c5'
 const shorterMathPreparation = new Set([
   'a8dc0290-9f80-5763-8943-e16b8d2aa860',
   'f41e4e30-794e-5ce4-ba5e-cc72712cd691',
@@ -2588,6 +2607,13 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
     materials: string[]; goalExercises?: string[]; sharedUnitExercises?: unknown; reviewedPlanningReleases: Record<string, string>
   }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
+  // Undo the course additions on this local copy before replaying Path A.
+  assert(registry.goalExercises)
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    'b87237f33dca2e309255735dae1183483e6108a3b6b8ce79dda53d3d615fe4b7')
+  assert.equal(registry.goalExercises.pop(), 'DE/Gymnasium/materials/mathematik/harmonic-steps.json')
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    'e49d1296fdce2e09abdc31be65226a04ad6fed8eed9150b0e9448d1d4abbdcfe')
   // Path A adds 14 exercise files and shares just two existing exercises.
   // Remove exactly these additions to replay the unchanged S1.07 registry checks.
   assert(registry.goalExercises && Array.isArray(registry.sharedUnitExercises))
