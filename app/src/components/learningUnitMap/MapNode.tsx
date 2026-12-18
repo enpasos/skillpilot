@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowDownRight } from 'lucide-react'
+import { ArrowDownRight, BookOpen } from 'lucide-react'
 import { Handle, Position, useUpdateNodeInternals, type Node, type NodeProps } from '@xyflow/react'
 import type { LearningEntryProgress, LearningMapEntry } from './types'
 import type { LayoutPort } from './layoutLearningScope'
@@ -33,6 +33,8 @@ export type MapNodeData = {
   onOpen: (id: string) => void
   /** A learning goal of this map opens as well: its goal card. */
   opensGoal?: boolean
+  /** The goal has an idea comic. The mark is a hint; the comic itself is in the goal card. */
+  hasComic?: boolean
 }
 export type LearningFlowNode = Node<MapNodeData, 'learningUnit'>
 
@@ -97,11 +99,13 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
           if (goalAction) goalAction.open(); else onSelect(entry.id)
         }
       }} aria-pressed={goalAction ? undefined : active} aria-description={[data.unitEntry && role, goalAction?.context ?? source, expandable ? (progress ? progressLabel : undefined) : statusLabel,
-        focusRegion && focusRegionLabel(focusRegion, english ? 'en' : 'de')].filter(Boolean).join('. ')} aria-label={goalAction ? plainMapTitle(goalAction.label) : `${plainMapTitle(entry.title)}, ${english ? 'Show details' : 'Details anzeigen'}${activeLearningGoal ? english ? ', active learning goal' : ', aktives Lernziel' : ''}${entry.preparation ? `, ${preparationLabel}` : ''}`}>
+        focusRegion && focusRegionLabel(focusRegion, english ? 'en' : 'de'),
+        data.hasComic && (english ? 'With an idea comic' : 'Mit Ideen-Comic')].filter(Boolean).join('. ')} aria-label={goalAction ? plainMapTitle(goalAction.label) : `${plainMapTitle(entry.title)}, ${english ? 'Show details' : 'Details anzeigen'}${activeLearningGoal ? english ? ', active learning goal' : ', aktives Lernziel' : ''}${entry.preparation ? `, ${preparationLabel}` : ''}`}>
       <GoalMark mark={mark} size={18} className="lum-node-icon" testId={marker}
         title={mark.evidence === 'credited' && progress?.waiverLabel ? `${mark.label}. ${progress.waiverLabel}` : undefined} />
       <span className="lum-node-copy"><strong><MathText text={goalAction?.title ?? entry.title} /></strong>
-        <span className="lum-node-meta" title={detail}>{detail}</span>
+        <span className="lum-node-meta" title={detail}>{data.hasComic && <BookOpen size={11} strokeWidth={1.9} className="lum-node-comic"
+          data-testid="learning-map-comic-mark" aria-hidden="true" />}{detail}</span>
       </span>
     </button>
     {entry.preparation && <span className="lum-node-tag" title={preparationTitle}>{preparationLabel}</span>}

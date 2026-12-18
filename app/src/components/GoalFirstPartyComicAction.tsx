@@ -1,78 +1,56 @@
 import React from 'react'
-import { BookOpen, Download } from 'lucide-react'
-import { comicPageForGoal, comicUnitForGoal } from '../utils/comicLinks'
+import { Download } from 'lucide-react'
+import { comicPageForGoal } from '../utils/comicLinks'
 
 interface Props {
   goalId: string
   language: 'de' | 'en'
 }
 
-// The comics are static pages outside the application, so both links are plain anchors.
+// A comic belongs to exactly one learning goal and stands in that goal's card: the comic with its
+// preview and the printable sheet. The comics are static pages outside the application, so both
+// links are plain anchors.
 export const GoalFirstPartyComicAction: React.FC<Props> = ({ goalId, language }) => {
   const de = language === 'de'
   const comic = comicPageForGoal(goalId, language)
-
-  if (comic) {
-    return (
-      <section
-        aria-label={de ? 'Ideen-Comic zu diesem Lernziel' : 'Idea comic for this learning goal'}
-        data-testid="goal-first-party-comic-action"
-        className="mt-4 flex flex-wrap items-center gap-2.5"
+  if (!comic) return null
+  return (
+    <section
+      aria-label={de ? 'Ideen-Comic zu diesem Lernziel' : 'Idea comic for this learning goal'}
+      data-testid="goal-first-party-comic-action"
+      className="mt-4 flex flex-wrap items-stretch gap-2.5"
+    >
+      <a
+        href={comic.path}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="goal-comic-link"
+        className="flex max-w-md items-start gap-3 rounded-lg border border-sky-500/40 bg-sky-500/10 p-2 pr-3.5 text-sky-700 hover:bg-sky-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-sky-300 transition-colors"
       >
-        <a
-          href={comic.path}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-sm font-semibold text-sky-700 hover:bg-sky-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-sky-300 transition-colors"
-        >
-          <BookOpen aria-hidden="true" className="h-4 w-4 shrink-0" />
-          <span>
-            {de ? `Ideen-Comic: ${comic.title}` : `Idea Comic: ${comic.title}`}
+        <img src={comic.thumbPath} alt="" loading="lazy" width={72} height={128}
+          className="h-32 w-[72px] shrink-0 rounded bg-white object-cover" data-testid="goal-comic-preview" />
+        <span className="flex min-w-0 flex-col gap-1.5 pt-0.5">
+          <span className="text-xs font-medium text-text-secondary">{de ? 'Ideen-Comic' : 'Idea comic'}</span>
+          <span className="text-sm font-semibold leading-snug">{comic.title}</span>
+          <span className="text-xs">
+            {de ? 'Comic öffnen ↗' : 'Open comic ↗'}
             <span className="sr-only">{de ? ' (neuer Tab)' : ' (new tab)'}</span>
           </span>
-        </a>
+        </span>
+      </a>
 
-        <a
-          href={comic.pdfPath}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-color bg-sidebar-bg/70 px-3 py-2 text-xs font-medium text-text-secondary hover:border-sky-500/50 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 transition-colors"
-        >
-          <Download aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-sky-500" />
-          <span>
-            {de ? 'Blatt zum Ausdrucken (PDF · CC BY 4.0)' : 'Printable sheet (PDF · CC BY 4.0)'}
-            <span className="sr-only">{de ? ' (neuer Tab)' : ' (new tab)'}</span>
-          </span>
-        </a>
-      </section>
-    )
-  }
-
-  const unit = comicUnitForGoal(goalId, language)
-  if (unit) {
-    return (
-      <section
-        aria-label={de ? 'Ideen-Comics zu diesem Thema' : 'Idea comics on this topic'}
-        data-testid="unit-first-party-comics-action"
-        className="mt-4"
+      <a
+        href={comic.pdfPath}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 items-center gap-1.5 self-end rounded-lg border border-border-color bg-sidebar-bg/70 px-3 py-2 text-xs font-medium text-text-secondary hover:border-sky-500/50 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 transition-colors"
       >
-        <a
-          href={unit.path}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3.5 py-2 text-sm font-semibold text-sky-700 hover:bg-sky-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:text-sky-300 transition-colors"
-        >
-          <BookOpen aria-hidden="true" className="h-4 w-4 shrink-0" />
-          <span>
-            {de
-              ? `Ideen-Comics zu diesem Thema: ${unit.comicCount} Blätter zum Ausdrucken`
-              : `Idea comics on this topic: ${unit.comicCount} printable sheets`}
-            <span className="sr-only">{de ? ' (neuer Tab)' : ' (new tab)'}</span>
-          </span>
-        </a>
-      </section>
-    )
-  }
-
-  return null
+        <Download aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-sky-500" />
+        <span>
+          {de ? 'Blatt zum Ausdrucken (PDF · CC BY 4.0)' : 'Printable sheet (PDF · CC BY 4.0)'}
+          <span className="sr-only">{de ? ' (neuer Tab)' : ' (new tab)'}</span>
+        </span>
+      </a>
+    </section>
+  )
 }

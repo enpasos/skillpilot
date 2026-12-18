@@ -224,6 +224,14 @@ hold this work back.
 
 Rules for every agent that adds or changes comics:
 
+- **One comic, one learning goal** (Product Owner, 18 December 2026). A comic
+  names exactly one learning goal, and a goal has at most one comic. The comic
+  goes with its goal through every cut and view; a building block has no
+  comic of its own. Inside SkillPilot the comic stands at its goal: a small
+  mark on the goal's box in the learning map (a hint, no link), the comic with
+  its preview in the goal card, and on the goal's page of the goal book (not
+  built yet). There is no row of comics beside the map. `scripts/comic_sets.py`
+  refuses a comic without a goal and a goal with two comics.
 - **One manifest per unit.** `oer-handouts.json` beside the comic images is
   the only source of pages, sheets, sitemap, catalog and the application's
   index; `scripts/config/comic-sets.json` lists the manifests. A further unit,

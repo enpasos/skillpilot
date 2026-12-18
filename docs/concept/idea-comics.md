@@ -4,6 +4,20 @@ An idea comic shows the one idea a learning goal turns on, as a short conversati
 
 The comics are outreach. The sheet a teacher prints carries SkillPilot into the classroom, and its one job beyond the lesson is to lead back to SkillPilot and to make that step attractive (Product Owner, 14 December 2026).
 
+## One comic, one learning goal
+
+A comic belongs to exactly one learning goal, and a learning goal has at most one comic; not every goal needs one (Product Owner, 18 December 2026). The goal stays when a course is cut anew into building blocks or placed in another view, so its comic goes with it everywhere the goal appears. A building block has no comic of its own: its face is its big question, and where that question deserves a comic, the comic belongs to the goal that carries the idea. `scripts/comic_sets.py` refuses a manifest whose comic names no goal or a goal that already has a comic.
+
+Inside SkillPilot a comic stands at its goal:
+
+| Where | What |
+| --- | --- |
+| Learning map | A small comic mark on the goal's box. It is a hint and no link; the box opens the goal as before. |
+| Goal card | The comic with its preview image and the printable sheet |
+| Goal book | The comic on the goal's page (not built yet) |
+
+An overview of all comics of a unit or building block belongs on the public comic pages, not into the map or the goal card.
+
 ## What a visitor gets
 
 **The page** shows only what a visitor came for:

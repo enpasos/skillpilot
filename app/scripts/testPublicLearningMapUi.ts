@@ -28,8 +28,10 @@ const unit = units(part)[0]
 const entryId = (id: string) => isUnit(id) ? `__unit__:learning-unit:${courseId}:${id}` : id
 const ordinary = byId.get(unit)!.contains!.filter(id => !byId.get(id)?.contains?.length)[1]
 const blocks = course.goals.filter(goal => goal.learningUnit && !units(goal.id).length).length
-const comics = byId.get(unit)!.contains!.flatMap(id => comicPageForGoal(id, 'de') ?? [])
-assert.ok(comics.length > 1, 'the building block has idea comics')
+const comicGoals = byId.get(unit)!.contains!.filter(id => comicPageForGoal(id, 'de')).sort()
+assert.ok(comicGoals.length > 1, 'the building block has idea comics')
+const ordinaryComic = comicPageForGoal(ordinary, 'de')
+assert.ok(ordinaryComic, 'the goal that is opened has an idea comic')
 
 const cacheDir = await mkdtemp(join(tmpdir(), 'skillpilot-public-map-'))
 const server = await createServer({
@@ -89,13 +91,11 @@ try {
     await openCourse()
     assert.match(await box(part).locator('.lum-node-meta').innerText(), new RegExp(`^Teil · ${units(part).length} Bausteine`), 'a box says what it holds')
     const question = page.getByTestId('learning-map-question'), questionSwitch = page.getByTestId('learning-map-question-switch')
-    const comicRow = page.getByTestId('learning-map-comics'), comicsSwitch = page.getByTestId('learning-map-comics-switch')
     assert.equal(await question.count() + await questionSwitch.count(), 0, 'the course states what it offers, not a question')
 
     await box(part).locator('.lum-node-open').click()
     await board(part).waitFor()
     assert.equal(await question.innerText(), `Die große Frage: ${byId.get(part)!.learningUnit!.promise}`, 'a part asks its big question')
-    assert.equal(await comicsSwitch.count(), 0, 'a part holds building blocks, not comics')
     assert.match(await box(unit).locator('.lum-node-meta').innerText(), /^Baustein · \d+ Lernziele/u)
     const lefts = new Set(await dialog.locator('.react-flow__node').evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().x))))
     if (phone) assert.equal(lefts.size, 1, 'a phone reads the map in one column')
@@ -116,29 +116,28 @@ try {
     await box(unit).locator('.lum-node-open').click()
     await board(unit).waitFor()
     assert.equal(await question.innerText(), `Die große Frage: ${byId.get(unit)!.learningUnit!.promise}`, 'a building block asks its big question')
-    assert.deepEqual(await comicRow.locator('a').evaluateAll(links => links.map(link => [link.getAttribute('href'),
-      link.querySelector('img')!.getAttribute('src'), link.querySelector('strong')!.textContent])),
-    comics.map(comic => [comic.path, comic.thumbPath, comic.title]), 'the comics of its goals stand in a row below the board')
-    // Each switch gives its row's height to the board; the choice stays after reloading.
+    // A comic belongs to its goal: a small mark on the goal's box, no row of comics beside the board.
+    assert.deepEqual((await dialog.locator('.lum-node:has([data-testid="learning-map-comic-mark"])').evaluateAll(nodes =>
+      nodes.map(node => node.getAttribute('data-entry-id')))).sort(), comicGoals, 'each goal with a comic carries the mark')
+    assert.match(await box(ordinary).locator('.lum-node-main').getAttribute('aria-description') ?? '', /Mit Ideen-Comic/u)
+    assert.equal(await page.getByTestId('learning-map-comics').count() + await page.getByTestId('learning-map-comics-switch').count(), 0,
+      'no row of comics and no switch for it')
+    // The switch gives the question's height to the board; the choice stays after reloading.
     const boardHeight = async () => (await dialog.locator('.lum-flow').boundingBox())!.height
-    const withBoth = await boardHeight()
-    await comicsSwitch.click()
-    await board(unit).waitFor()
     const withQuestion = await boardHeight()
     await questionSwitch.click()
     await board(unit).waitFor()
-    assert.ok(withBoth < withQuestion && withQuestion < await boardHeight(), 'hiding the comics and the question makes the board higher')
+    assert.ok(withQuestion < await boardHeight(), 'hiding the question makes the board higher')
     await page.reload()
     await openCourse()
     await box(part).locator('.lum-node-open').click()
     await board(part).waitFor()
     await box(unit).locator('.lum-node-open').click()
     await board(unit).waitFor()
-    assert.equal(await question.count() + await comicRow.count(), 0, 'the question and the comics stay hidden after reloading')
-    assert.deepEqual([await questionSwitch.getAttribute('aria-pressed'), await comicsSwitch.getAttribute('aria-pressed')], ['false', 'false'])
+    assert.equal(await question.count(), 0, 'the question stays hidden after reloading')
+    assert.equal(await questionSwitch.getAttribute('aria-pressed'), 'false')
     await questionSwitch.click()
-    await comicsSwitch.click()
-    await Promise.all([question.waitFor(), comicRow.waitFor(), board(unit).waitFor()])
+    await Promise.all([question.waitFor(), board(unit).waitFor()])
     await box(ordinary).locator('.lum-node-main').click()
     await dialog.locator(`.lum-node[data-entry-id="${ordinary}"].is-focused`).waitFor()
     assert.equal(await dialog.evaluate((element: HTMLDialogElement) => element.open), true, 'the first click only selects')
@@ -149,6 +148,9 @@ try {
     // Looking around offers no start, and on a wide screen the goal comes first: the outline stays one click away.
     await page.getByRole('heading', { name: byId.get(ordinary)!.title }).first().waitFor()
     assert.equal(await page.getByTestId('learner-coach-start-link').count(), 0, 'exploring offers no start of learning')
+    // The goal card holds the comic of its goal with its preview.
+    assert.equal(await page.getByTestId('goal-comic-link').getAttribute('href'), ordinaryComic!.path)
+    assert.equal(await page.getByTestId('goal-comic-preview').getAttribute('src'), ordinaryComic!.thumbPath, 'the goal card shows the comic with its preview')
     if (!phone) {
       const showOutline = page.getByRole('button', { name: 'Gliederung anzeigen' })
       await showOutline.waitFor()
@@ -191,7 +193,7 @@ try {
     assert.deepEqual(errors, [])
     await context.close()
   }
-  console.log('Public learning map passed: entry without signing in, levels, big questions and idea comics with their switches, wrapping, one column on a phone, PDF, goal, way out; no learner is read or written.')
+  console.log('Public learning map passed: entry without signing in, levels, big questions with their switch, idea comics at their goals, wrapping, one column on a phone, PDF, goal, way out; no learner is read or written.')
 } finally {
   await browser.close()
   await server.close()
