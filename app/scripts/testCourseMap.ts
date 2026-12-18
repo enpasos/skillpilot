@@ -14,7 +14,7 @@ const course: SkillLandscape = JSON.parse(readFileSync(join(directory, 'json/US_
 // The recorded readings of the real course are current.
 const recorded = evaluateRepositoryCourseMap(course, directory)
 assert.deepEqual(recorded.open, [])
-assert.deepEqual([recorded.buildingBlockIds.length, recorded.folderIds.length], [37, 4])
+assert.deepEqual([recorded.buildingBlockIds.length, recorded.folderIds.length], [38, 4])
 assert.deepEqual(recorded.readyAssessmentIds, recorded.assessmentIds)
 assert.equal(recorded.assessmentIds.length, recorded.buildingBlockIds.length)
 

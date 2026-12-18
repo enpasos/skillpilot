@@ -169,7 +169,7 @@ public class DeclaredCourseUnitsTest {
         Map<String, LearningGoal> goals = course.getGoals().stream()
                 .collect(Collectors.toMap(LearningGoal::getId, Function.identity()));
         var units = build(course);
-        assertThat(units.units()).hasSize(declaredClusters(course).size()).hasSize(41).allSatisfy(unit -> {
+        assertThat(units.units()).hasSize(declaredClusters(course).size()).hasSize(42).allSatisfy(unit -> {
             assertThat(goals.get(unit.focusId())).isNotNull();
             assertThat(LearnerService.isAtomicGoal(goals.get(unit.focusId()))).isFalse();
             assertThat(atoms(unit.focusId(), goals)).isEqualTo(unit.atoms());
@@ -238,8 +238,8 @@ public class DeclaredCourseUnitsTest {
 
     /**
      * The Linear Algebra course declares its units on its clusters since step S2 (1 December 2026), since its cut into
-     * building blocks (17 December 2026) 41 of them: each has its cluster as focus and card scope, the cluster's atoms
-     * and titles, and its first child as opening where that is an orientation goal (the course and its three parts; a
+     * building blocks (17 December 2026) and the own block of compression (18 December 2026) 42 of them: each has its
+     * cluster as focus and card scope, the cluster's atoms and titles, and its first child as opening where that is an orientation goal (the course and its three parts; a
      * building block and the refresher U0 open without one). A stored computed focus or card scope of one of the 21
      * former units selects the unit on its cluster through the frozen table alone.
      */
@@ -251,7 +251,7 @@ public class DeclaredCourseUnitsTest {
         Map<String, LearningGoal> goals = course.getGoals().stream()
                 .collect(Collectors.toMap(LearningGoal::getId, Function.identity()));
         var units = build(course);
-        assertThat(units.units()).hasSize(41);
+        assertThat(units.units()).hasSize(42);
         assertThat(units.rejectedOpenings()).isEmpty();
         Set<String> openings = new LinkedHashSet<>();
         for (LearningGoal cluster : declaredClusters(course)) {
