@@ -6,8 +6,8 @@ from zoneinfo import ZoneInfo
 import hashlib
 import json
 
-from progress_block_evidence import accepted
-from progress_dashboard import kind_of
+from progress_block_evidence import accepted, observed_sha256
+from progress_dashboard import MATERIALS, kind_of
 from progress_flow_products import GYM
 
 PREVIEW = "tmp/kanonischer-kern/karte-17-runde2/probe/vorschau.json"
@@ -68,18 +68,37 @@ def fingerprint(rows):
 
 def measure(rows, files, read, raw, *, published_scope):
     """Match exact exam coverage. Preparation, partial tasks and card origins never certify a block."""
-    exercises, cards = set(), Counter()
+    exercises, cards = defaultdict(list), Counter()
+    inventory = read(MATERIALS) if MATERIALS in files else {}
+    registered = {"curricula/" + path for path in inventory.get("goalExercises", [])}
     for path in files:
         if path.startswith((f"{GYM}/materials/mathematik/", f"{GYM}/materials/physics/")):
-            exercises.update(e["goalId"] for e in read(path).get("exercises", []))
+            for exercise in read(path).get("exercises", []):
+                exercises[exercise["goalId"]].append(exercise if path in registered else None)
         if path.startswith(f"{GYM}/memory-decks/") and path.endswith(".de.json"):
             for card in read(path).get("cards", []):
                 cards[frozenset(card.get("originGoalIds") or [])] += 1
     result = []
-    for subject, (label, name, *_) in SUBJECTS.items():
+    subjects = {s: read(f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json")["goals"]
+                for s, (_, name, *_) in SUBJECTS.items()}
+    goals_by_id = {g["id"]: g for items in subjects.values() for g in items}
+
+    def decks():
+        for key, goal in goals_by_id.items():
+            extra = goal.get("extendedData") or {}
+            if goal.get("nodeKind") != "memory" or extra.get("applicabilityProjection") == "excluded":
+                continue
+            for lang, suffix in (("de", ""), ("en", "En")):
+                source = extra.get("vocabularySource" + suffix)
+                if isinstance(source, str):
+                    path = f"{GYM}/memory-decks/{source.rsplit('/', 1)[-1]}"
+                    if path in files:
+                        yield key, lang, read(path)
+
+    for subject, (label, *_) in SUBJECTS.items():
         exams = defaultdict(list)
         active = set()
-        for goal in read(f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json")["goals"]:
+        for goal in subjects[subject]:
             extra = goal.get("extendedData") or {}
             if extra.get("applicabilityProjection") == "excluded":
                 continue
@@ -100,12 +119,14 @@ def measure(rows, files, read, raw, *, published_scope):
                 raise ValueError(f"Geplante Ziele in {b['id']} widersprechen dem Katalog.")
             tasks = [] if planned else exams.get(goals, [])
             partial = not tasks and any(group <= available for group in exams)
-            count = len(exercises & available)
+            count = len(exercises.keys() & available)
             origins = sum(n for group, n in cards.items() if not available.isdisjoint(group))
             state = int(bool(tasks or partial or origins or count))
             if tasks and origins and count == len(goals):
                 state = 2
-                if published_scope and accepted(label, b, tasks, raw):
+                if published_scope and accepted(
+                        label, b, tasks, raw,
+                        observed=lambda: observed_sha256(b, goals_by_id, exercises, decks(), origins)):
                     state = 3
             result.append(dict(id=b["id"], subject=subject, term=b["term"], name=b["title"],
                                question=b["question"], state=state, targets=len(goals), exercises=count,

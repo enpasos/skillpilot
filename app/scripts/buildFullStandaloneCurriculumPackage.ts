@@ -336,11 +336,11 @@ const STRUCTURED_ASSESSMENT_SOURCES = [
   'data/assessment-sources/tank-rate-20261216-v1/author-assessment.json',
   'data/assessment-sources/weighing-20261216-v1/author-assessment.json',
   'data/assessment-sources/harmonic-steps-20261217-v1/author-assessment.json',
-  'data/assessment-sources/colour-patterns-20261218-v4/author-assessment.json',
-  'data/assessment-sources/game-spread-20261218-v8/author-assessment.json',
-  'data/assessment-sources/harbour-raffle-20261218-v4/author-assessment.json',
-  'data/assessment-sources/late-packets-20261218-v6/author-assessment.json',
-  'data/assessment-sources/seedling-trays-20261218-v6/author-assessment.json',
+  'data/assessment-sources/colour-patterns-20261218-v5/author-assessment.json',
+  'data/assessment-sources/game-spread-20261218-v9/author-assessment.json',
+  'data/assessment-sources/harbour-raffle-20261218-v5/author-assessment.json',
+  'data/assessment-sources/late-packets-20261218-v7/author-assessment.json',
+  'data/assessment-sources/seedling-trays-20261218-v7/author-assessment.json',
 ]
 const REDISTRIBUTION_REVIEW_CHECKER_PATH = 'scripts/generate_curriculum_package_redistribution_review.py'
 const SOURCE_VERIFICATION_CHECKER_PATH = 'scripts/generate_curriculum_source_verification_review.py'

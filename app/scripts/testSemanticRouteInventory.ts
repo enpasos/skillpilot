@@ -227,7 +227,7 @@ test('Path B closes five mathematics blocks through their own assessed Sek II ro
   assert.deepEqual(validateHardDirectAtomicRoutes(goals, semanticKindByGoalId, profile), [])
   // The packet task uses a union of events. It does not award that preparation.
   const union = '71d1fd4d-8471-5f25-94a0-4c531a74783c'
-  const packets = 'f214edb5-a033-5276-86be-0366e7eee284'
+  const packets = 'da541e89-01bf-5d65-895d-c1bb86793e1f'
   const task = goals.find(goal => goal.id === packets)!
   assert(terminals.has(packets) && task.requires?.includes(union))
   assert(!task.examData!.coveredGoalIds!.includes(union))

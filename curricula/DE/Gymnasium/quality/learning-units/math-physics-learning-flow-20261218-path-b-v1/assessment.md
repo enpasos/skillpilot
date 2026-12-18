@@ -1,21 +1,19 @@
 # Vom Losgewinn zur Zahl der Versuche
 
-Am 18. Dezember 2026 lösten zwei KI-Prüfer die fünf Aufgaben unabhängig auf Deutsch und Englisch. Sie sahen jeweils nur Vorwissen, Lerntexte, [Übungen](../../../materials/mathematik/winnings-and-success-counts.json), Karten und Aufgaben ihrer Sprache. Spätere Lerntexte greifen frühere Verfahren auf. Deshalb gilt die Reihenfolge der Bausteine.
+**Was können Lernende selbst lösen?** Sie bestimmen, wie viel sie bei einer Verlosung gewinnen können, und vergleichen das Risiko zweier Spiele. Dann zählen sie Trefferfolgen, berechnen Wahrscheinlichkeiten für ganze Bereiche und begründen, wie viele Samen eine Gärtnerei mindestens aussäen muss.
 
-Zwei Gegenbeispiele führten zu neuen Aufgaben für die Spiele und die Gärtnerei. Die [früheren Nachweise und Bewertungen](https://github.com/enpasos/skillpilot/tree/cc910a420d9dcc7521d4fe02dcb7a8e053dbfe65/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1) zu [Spiele v7](../../../assessments/mathematik/game-spread-20261218-v7/author-assessment.json) und [Gärtnerei v5](../../../assessments/mathematik/seedling-trays-20261218-v5/author-assessment.json) bleiben beim Stand `cc910a420d9dcc7521d4fe02dcb7a8e053dbfe65`.
+**Was änderte die Prüfung?** Die [Freiwurfübung](../../../materials/mathematik/winnings-and-success-counts.json) verlangt nach einem Beispiel mit fünf Würfen jetzt sieben. In der Paketaufgabe bewies eine lernende Modellrolle, dass jede kleinere und jede größere Grenze scheitert. Für zwei fehlende Einzelwerte verlor sie trotzdem einen halben Punkt. Die neuen Raster erkennen gleichwertige Beweise an. Aufgaben und Lösungen der [vorigen Fassungen](https://github.com/enpasos/skillpilot/tree/3793f8c88d8a3dbb3a72d878421b1ddbb17c4f05/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1) bleiben gleich. Die [älteren Nachweise](https://github.com/enpasos/skillpilot/tree/cc910a420d9dcc7521d4fe02dcb7a8e053dbfe65/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1) bleiben erhalten.
 
-Zwei neue KI-Prüfer lösten die beiden geänderten Blätter unabhängig auf Deutsch und Englisch. Kein späterer Teil verriet ihnen den Lösungsweg des ersten. Zwei weitere bewerteten acht Antworten mit den deutschen und englischen Rastern übereinstimmend. Fehlt in einem der fünf Bereiche die Kernleistung, bleiben höchstens 16 Punkte. Die Abnahme im gesamten Kurs und die Erprobung mit Menschen bleiben offen.
+**Was trägt die Bewertung?** Ein unabhängiger KI-Prüfer löste die fünf Aufgaben mit dem Lernmaterial und bestätigte alle fünf Bausteine fachlich. Bei 35 Antworten stimmten die getrennten Korrekturen anhand der deutschen und englischen Raster in jedem Teil überein. 19 Lösungen erhielten 20 Punkte, sechs mit kleinem Fehler 19,5 und zehn ohne eine unverzichtbare Leistung 16. In beiden Kursen blieben bei 16 und 16,5 Punkten alle fünf Prüfungen offen. Nach dem Wiedereinstieg wurden im Grundkurs 17 und im Leistungskurs 19,5 Punkte anerkannt.
 
-**Was geschah im Chat?** In einem lokalen Kursausschnitt lernten zwei Modelle mit jeweils einem eigenen Coach. Im GK wählte die lernende Rolle, im LK AutoPilot. Beide bearbeiteten zwölf Übungen, fünf Karten und fünf Prüfungen. Nach jeder Prüfungsunterbrechung erschien dasselbe Blatt in einer neuen Sitzung. Zwischen den Prüfungen gelangen vier Übergänge. Das Testkonto kannte 74 vorausgesetzte Ziele. Die beiden Stapel waren auf 13 Karten begrenzt.
+**Wie weit reicht die Chatprobe?** Im lokalen Ausschnitt mit 74 bekannten Zielen und 13 Karten bearbeiteten zwei Modellrollen je zwölf Übungen, fünf Karten und fünf Prüfungen. Im Grundkurs wählte die lernende Rolle, im Leistungskurs AutoPilot. Die Kartenprüfung begann jeweils auf Wunsch. Nach jeder Pause stand dieselbe Aufgabe wieder bereit. Die neuen Raster wurden mit denselben zehn Abgaben im Backend erneut geprüft. Bei vier weiteren Testkonten mit vollständiger Sek II und gesetzten Vorleistungen gelang nach der letzten Aufgabe der Wechsel über „Gewinne und Trefferzahlen“ zur Streuung, in beiden Kursen mit und ohne AutoPilot.
 
-Die erste Simulation startete die Kartenprüfung zu früh. In der Gegenprobe spielten wir die Lern- und Prüfungsschritte mit denselben Antworten erneut ein. Die Rollen entschieden live über die Karten. Die Prüfung begann erst auf ausdrücklichen Wunsch. Die direkte Wiederholung zeigt den Ablauf. Ob die Antworten Tage später noch gelingen, bleibt offen.
+Die Lernkarte bietet bei gemeinsamer Auswahl beider Schulstufen eine zusätzliche leere Kartenübung an. Die vollständige Prüfung des Wegs, das Erinnern nach längerer Zeit, die menschliche Erprobung und M9 bleiben offen.
 
 | Lokaler Nachweis | SHA-256 |
 | --- | --- |
-| Eigenlösungen, Bewertungsgrenzen, Abiturvergleich, beide Dialoge und Gegenprobe je Fassung | `cf0e1ccf1c38ad1bd48c2b3daefd18c2bb86e30b80803af4e989dcb4d49dd36c` |
-| Liste der zehn Lernblätter | `a778c7172119c1536e0c98971a4269f2b3a7d8ad04074cff0dff70018860628e` |
-| Spiele v8 mit Raster und vier Antworten | `451730746e9de58fc580a907340883a0fd14cadf1c59a900d27764b52edd099a` |
-| Gärtnerei v6 mit Raster und vier Antworten | `d630a5dd756dd161c9f2e248428ae9bc4086da8916616b95e2681b1c3116e40c` |
+| Unabhängige fachliche Schlussprüfung der fünf Bausteine | `d57a0121b0a0cbb9c2ec3ce61acbceaac2bca40aa680ae0b12bfc22c276cc6cd` |
+| Verzeichnis der Lernblätter, Korrekturen, Dialoge und Laufzeitprüfungen | `c3b851b8014be8650fb535abf05037162a320e30616aebceeaba9d14336c718c` |
 
 **Was davon verlangt das Abitur?** Ein weiterer KI-Prüfer verglich alle fünf aktuellen Aufgaben mit tatsächlich gestellten Abituraufgaben. In [NRW 2020, GK, A1 d(3), S. 3 und 6](https://media.frag-den-staat.de/files/docs/46/b7/dd/46b7dd41eaa9489ab737d9b7185b9dff/m_20_c_g_ht_gg.pdf#page=3) rechneten die Prüflinge ohne Hilfsmittel. In [NRW 2020, GK, B5 CAS b–c, S. 51–52](https://media.frag-den-staat.de/files/docs/46/b7/dd/46b7dd41eaa9489ab737d9b7185b9dff/m_20_c_g_ht_gg.pdf#page=51) war ein CAS erlaubt. In [Bayern 2026, erhöhtes Niveau, Teil B, S. 1 und 6–9](https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Leistungserhebungen/Abiturpruefung/Mathematik/1607_Abiturpruefung_Mathematik_2026_-_Teil_B.pdf#page=6) war ein wissenschaftlicher Taschenrechner zugelassen. Die [Auswahl und weiteren Hilfsmittel](https://github.com/enpasos/skillpilot/blob/main/docs/dev/weg-b-vom-zufall-zum-schluss.md) unterscheiden sich. Die bayerischen Vergleiche aus 2018 bis 2020 stammen aus Teil B ohne getrennte Kursstufen, 2018 mit CAS, 2019 und 2020 mit wissenschaftlichem Taschenrechner. Die Lernblätter legen weder Hilfsmittel noch Einzelzeiten fest. Die Vergleiche betreffen die selbstständige Denkleistung.
 
@@ -29,7 +27,7 @@ Die erste Simulation startete die Kartenprüfung zu früh. In der Gegenprobe spi
 
 Entscheidend für die nächste Aufgabe ist die Trennung von Rechnung und Urteil. Die [Bewertung in NRW c(2), S. 55–57](https://media.frag-den-staat.de/files/docs/46/b7/dd/46b7dd41eaa9489ab737d9b7185b9dff/m_20_c_g_ht_gg.pdf#page=55) vergibt eigene Punkte dafür, die Fehlentscheidung unter einem geänderten Anteil zu erklären.
 
-## 4c5ee925 · [Vom Zufallsergebnis zur Gewinnverteilung](../../../assessments/mathematik/harbour-raffle-20261218-v4/author-assessment.json)
+## 4c5ee925 · [Vom Zufallsergebnis zur Gewinnverteilung](../../../assessments/mathematik/harbour-raffle-20261218-v5/author-assessment.json)
 
 Bestanden ab 17 von 20 Punkten.
 
@@ -41,7 +39,7 @@ Bestanden ab 17 von 20 Punkten.
 
 **Fehlende Leistung** · Wer Boot und Fisch je zwei Lose zuteilt und ihre Gleichverteilung voraussetzt, übersieht zwei mögliche Aufteilungen und verfehlt B. Die Unterscheidung zwischen Modell und Beobachtung und die Multiplikation entlang eines Pfades sind Vorwissen. Die Aufgabe belegt nur die drei Ziele zur Verteilung.
 
-## daa79c05 · [Erwartungswert und Streuung beim Spielen](../../../assessments/mathematik/game-spread-20261218-v8/author-assessment.json)
+## daa79c05 · [Erwartungswert und Streuung beim Spielen](../../../assessments/mathematik/game-spread-20261218-v9/author-assessment.json)
 
 Bestanden ab 17 von 20 Punkten.
 
@@ -53,7 +51,7 @@ Bestanden ab 17 von 20 Punkten.
 
 **Fehlende Leistung** · W rechnet mit dem Verschiebungssatz richtig, erklärt aber an keinem Spiel, was die Varianz mittelt. A2 fehlt. Eine in eigenen Worten erläuterte Rechnung genügt. J behauptet einen sicheren Gewinn in der nächsten Runde und verfehlt A3. Beide erhalten 16 Punkte.
 
-## 46414402 · [Von Trefferfolgen zur Binomialformel](../../../assessments/mathematik/colour-patterns-20261218-v4/author-assessment.json)
+## 46414402 · [Von Trefferfolgen zur Binomialformel](../../../assessments/mathematik/colour-patterns-20261218-v5/author-assessment.json)
 
 Bestanden ab 17 von 20 Punkten.
 
@@ -65,7 +63,7 @@ Bestanden ab 17 von 20 Punkten.
 
 **Fehlende Leistung** · Die gleichen Einzelchancen begründen keine Unabhängigkeit. Wer für beide Lampen 9/25 behauptet und den gemeinsamen Fall nicht prüft, verfehlt C.
 
-## 5061ee84 · [Trefferbereiche und ihre Wahrscheinlichkeiten](../../../assessments/mathematik/late-packets-20261218-v6/author-assessment.json)
+## 5061ee84 · [Trefferbereiche und ihre Wahrscheinlichkeiten](../../../assessments/mathematik/late-packets-20261218-v7/author-assessment.json)
 
 Bestanden ab 17 von 20 Punkten.
 
@@ -77,7 +75,7 @@ Bestanden ab 17 von 20 Punkten.
 
 **Fehlende Leistung** · Wer nur die Grenze drei einsetzt, belegt ihre Eindeutigkeit noch nicht. B fehlt. Wer in C dieselben Ergebnisse zweimal zählt, verfehlt die Deutung. Jeder der beiden Fehler allein verhindert das Bestehen.
 
-## 3b2c7b6c · [Die nötige Zahl von Versuchen bestimmen](../../../assessments/mathematik/seedling-trays-20261218-v6/author-assessment.json)
+## 3b2c7b6c · [Die nötige Zahl von Versuchen bestimmen](../../../assessments/mathematik/seedling-trays-20261218-v7/author-assessment.json)
 
 Bestanden ab 17 von 20 Punkten.
 

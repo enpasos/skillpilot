@@ -6,11 +6,11 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 ## 18. Dezember 2026 – Vom Losgewinn zur Zahl der Versuche
 
-**Neu abgenommen** sind null Bausteine. Die ersten fünf Bausteine von Weg B haben [eigene Abschlussaufgaben](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md).
+**Drei Bausteine zählen im Sprint.** Für den Vergleich von Spielen, die Binomialformel und Trefferbereiche liegen Aufgaben, Übungen, Karten und eine unabhängige Abnahme vor. Die [fachliche Prüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md) bestätigt auch Gewinnverteilung und Versuchszahl. Bei beiden ist der Verzicht auf Lernkarten begründet. Der Gesamtblick verlangt bislang mindestens eine Karte je Baustein.
 
-**Was können Lernende jetzt zeigen?** Lernende erklären, warum das Spiel mit der kleineren Verlustchance stärker schwanken kann. Sie begründen, warum für mindestens drei Keimlinge mit 90 Prozent Sicherheit 18 Samen reichen und 17 zu wenig sind. In einer zweiten Situation erkennen sie, dass selbst das beste Angebot die geforderte Keimchance verfehlt.
+**Was können Lernende zeigen?** Sie erklären, warum ein Spiel mit kleinerer Verlustchance stärker schwanken kann. Sie begründen, warum für mindestens drei Keimlinge mit 90 Prozent Sicherheit 18 Samen reichen und 17 zu wenig sind.
 
-**Wo stockt der Weg?** Im lokalen Test schafften beide Lernendenmodelle die fünf Aufgaben im Chat, eines mit und eines ohne AutoPilot. In der Lernkarte kann eine zweite Übung zur Binomialformel ins Leere führen. Der Übergang von der Versuchszahl zum Urteil über eine Stichprobe steht noch aus.
+**Wo stockt der Weg?** Nach der Prüfung führt der Chat über „Gewinne und Trefferzahlen“ zur Streuung. Die erste Auswahl im abgeschlossenen Baustein ist leer. Wer beide Schulstufen gewählt hat, sieht auf der Lernkarte außerdem eine leere Übung zur Binomialformel. Bis zum Urteil über eine Stichprobe fehlt noch der weitere Lernweg.
 
 ## 18. Dezember 2026 – Physik ohne Land
 

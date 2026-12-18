@@ -98,7 +98,7 @@ const coursePins = (catalog: { goals: { id: string }[] }) => {
     }),
   }
 }
-const late = 'f214edb5-a033-5276-86be-0366e7eee284'
+const late = 'da541e89-01bf-5d65-895d-c1bb86793e1f'
 const sample = '1462c189-8679-5f32-bf58-6e81e99e4635'
 const events = '71d1fd4d-8471-5f25-94a0-4c531a74783c'
 const choices = '1b67aeb4-2a55-531f-94da-283b4e3df5f1'

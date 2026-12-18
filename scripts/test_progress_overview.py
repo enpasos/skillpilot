@@ -4,9 +4,9 @@ from datetime import date
 import hashlib
 import json
 from unittest import TestCase
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
-from progress_block_evidence import inputs_sha256
+from progress_block_evidence import inputs_sha256, observed_sha256
 from progress_overview import COURSES, GYM, SUBJECTS, fingerprint, overview, provisional, sprint_blocks, totals
 
 
@@ -122,6 +122,52 @@ class OverviewTest(TestCase):
         self.publish()
         with self.assertRaises(ValueError):
             self.get()
+
+    def test_change_in_teaching_or_scoring_invalidates_only_the_reviewed_edition(self):
+        block = self.rows["Mathematik"]["blocks"][0]
+        block["taskId"] = "exam"
+        report = self.files["now:report"] = b"review"
+        catalog = self.files["now:"+GYM+"/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"]["goals"]
+        catalog.append(dict(id="deck", nodeKind="memory", extendedData={
+            "vocabularySource": "/data/a.de.json", "vocabularySourceEn": "/data/a.en.json"}))
+        goals = {g["id"]: g for g in catalog}
+        self.task["requires"] = ["MQ2-x"]
+        goals["MQ2-x"]["requires"] = ["MQ2-y"]
+        prior = goals["MQ2-y"]
+        exercises = self.files["now:"+GYM+"/materials/mathematik/a.json"]["exercises"]
+        exercises.pop(1)
+        deck = self.files["now:"+GYM+"/memory-decks/a.de.json"]
+        deck["cards"][0]["id"] = "item"
+        registry = self.files["now:curricula/unit-learning-materials.json"] = {
+            "goalExercises": ["DE/Gymnasium/materials/mathematik/a.json"]}
+        translation = self.files["now:"+GYM+"/memory-decks/a.en.json"] = {
+            "cards": [dict(id="item", originGoalIds=["M8-x", "M8-y"])]}
+        value = observed_sha256(block, goals, {e["goalId"]: [e] for e in exercises},
+                                [("deck", "de", deck), ("deck", "en", translation)], 1)
+        evidence = block["evidence"] = dict(author="A", task={"id": "exam"}, withPriorSha256=value)
+        evidence["review"] = dict(reviewer="B", outcome="passed", blockers=[],
+                                  inputsSha256=inputs_sha256("Mathematik", block),
+                                  report={"path": "report", "sha256": hashlib.sha256(report).hexdigest()})
+        self.publish()
+
+        def state():
+            return self.get()["blocks"][0]["state"]
+        self.assertEqual(state(), 3)
+        for obj in [self.task["examData"], goals["M8-x"], prior, exercises[0],
+                    deck["cards"][0], translation["cards"][0]]:
+            with self.subTest(obj=obj), patch.dict(obj, {"text": "revised"}):
+                self.assertEqual(state(), 2)
+        with patch.dict(registry, {"goalExercises": []}):
+            self.assertEqual(state(), 2)
+        with patch.dict(goals["deck"]["extendedData"], {"applicabilityProjection": "excluded"}):
+            self.assertEqual(state(), 2)
+        orphan = "now:" + GYM + "/memory-decks/orphan.de.json"
+        with patch.dict(self.files, {orphan: {"cards": [{"id": "extra", "originGoalIds": ["M8-x"]}]}}):
+            self.assertEqual(state(), 2)
+        with patch.dict(goals["prep"], {"text": "unrelated"}):
+            self.assertEqual(state(), 3)
+        exercises.append(dict(exercises[0]))
+        self.assertEqual(state(), 2)
 
     def test_publication_reads_only_main_and_never_backdates_reviews(self):
         first = self.get()
