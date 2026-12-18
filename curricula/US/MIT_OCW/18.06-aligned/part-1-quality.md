@@ -2,7 +2,7 @@
 
 This card describes the edition of 13 December 2026. Its integrating goals and exam form the building block *Connecting Part I* today; the [note in the README](README.md#notes-on-the-edition-of-13-december-2026) gives the building blocks of each unit of that edition.
 
-> Findings fix, 18 December 2026. The factor work is reweighted, and item 3(c) adds a space of matrices as a sampled performance. A verified matrix with the prescribed solution line and a checked counterexample are still required: without either the paper stops at 16.75. The concrete solution family through the factors is protected only together with the other factor work (16.25). Without the family alone a script can reach exactly 17; this is open. [Scoring review, 18 December 2026](reviews/assessment-omissions.md#findings-fix--18-december-2026)
+> Findings fix, 18 December 2026. The factor work is reweighted, and item 3(c) adds a space of matrices as a sampled performance. A verified matrix with the prescribed solution line and a checked counterexample are still required: without either the paper stops at 16.75. Without a concrete solution family through the factors the six steps on $C$ and $D$ earn at most 1.25 together, so the paper stops at 16.25; a family from the multiplied-out product $CD$ does not lift this cap. [Scoring review, 18 December 2026](reviews/assessment-omissions.md#findings-fix--18-december-2026)
 
 ## Assessment edition of 13 December 2026
 
