@@ -64,7 +64,8 @@ function entryPresentation(entry: LearningMapEntry, childCount: number, contentL
   // The mark names kind and state; the meta line names every kind but the ordinary goal, whose mark already says it.
   const metaKind = entry.kind === 'goal' ? '' : kindLabel
   const meta = [progress ? metaKind : entry.eyebrow ?? metaKind, expandable ? (total ? `${withEvidence}/${total} ${english ? 'with evidence' : 'mit Nachweis'}`
-    : contentLabel) : ''].filter(Boolean).join(' · ')
+    // A classified course box may wrap its meta line; the count stays with its word.
+    : entry.eyebrow ? contentLabel?.replace(/ /gu, '\u00a0') : contentLabel) : ''].filter(Boolean).join(' · ')
   const preparationLabel = english ? 'Preparation' : 'Vorbereitung'
   const preparationTitle = english ? 'Added from outside the plan because a goal here needs it.'
     : 'Kommt von außerhalb des Plans hinzu, weil ein Ziel hier es braucht.'
@@ -87,6 +88,7 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
   return <article className={`lum-node lum-node--${entry.kind}${active ? ' is-focused' : ''}${related ? ' is-related' : ''}${muted ? ' is-muted' : ''}`}
     data-entry-id={entry.id} data-entry-kind={entry.kind} data-active-goal={activeLearningGoal || undefined} data-focus-region={focusRegion}
     data-preparation={entry.preparation || undefined} data-unit-entry={data.unitEntry || undefined}
+    data-classified={(!!entry.eyebrow && !progress) || undefined}
     style={{ '--lum-title-lines': data.titleLines } as React.CSSProperties}>
     {ports.map(port => <Handle key={port.id} id={port.id}
       type={port.side === 'WEST' || port.side === 'NORTH' ? 'target' : 'source'}

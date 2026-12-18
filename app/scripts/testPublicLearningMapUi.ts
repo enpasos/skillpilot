@@ -82,11 +82,16 @@ try {
       await board(top.id).waitFor()
     }
     await box(top.id).waitFor()
-    assert.match(await box(top.id).locator('.lum-node-meta').innerText(), new RegExp(`^Kurs · ${blocks} Bausteine`))
+    assert.equal((await box(top.id).locator('.lum-node-meta').innerText()).replace(/\s+/gu, ' '), `Mathematik · Universität & Hochschule · ${blocks} Bausteine`,
+      'a visitor sees where the course belongs')
     assert.equal(new URL(page.url()).searchParams.get('map'), '1')
     assert.equal(await dialog.locator('.lum-node').count(), 1, 'the map starts above the course')
     assert.equal(await page.getByTestId('learning-map-up').count(), 0, 'nothing is above the start')
+    const rootNote = page.getByTestId('learning-map-root-note')
+    assert.equal(await rootNote.innerText(), 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.',
+      'the top level says why it shows few courses')
     await openCourse()
+    assert.equal(await rootNote.count(), 0, 'inside a course the sentence gives way')
     await page.getByRole('button', { name: 'Zurück zu: Lernziele', exact: true }).click()
     await openCourse()
     assert.match(await box(part).locator('.lum-node-meta').innerText(), new RegExp(`^Teil · ${units(part).length} Bausteine`), 'a box says what it holds')

@@ -40,6 +40,8 @@ type MapProps = {
   active?: boolean
   headingMode?: 'standard' | 'context'
   rootLabel?: string
+  /** A sentence above the top level that says what the visitor sees there. */
+  rootNote?: string
   learnerProgress?: Record<string, LearningEntryProgress>
   activeGoalId?: string | null
   /** The learner's focus region of an entry (goal-marks.md, section 5); absent, the map shows no region. */
@@ -94,7 +96,7 @@ function useNarrowScreen() {
 }
 
 function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = false,
-  active = true, headingMode = 'standard', rootLabel,
+  active = true, headingMode = 'standard', rootLabel, rootNote,
   learnerProgress, activeGoalId, getFocusRegion, initialScopeId, command, assessmentContext, onEntrySelect, onGoalOpen,
   onSelectionChange, materialScopes, getGoalAction, onReturnToTree, onEscape, language = 'de',
   toolbar, locationBarContainer }: MapProps) {
@@ -572,6 +574,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
         {headingMode === 'standard' && <div className="lum-map-summary"><h1>{scopeTitle}</h1>
           <span>{visibleIds.length} Bereiche · {activeLayout?.edges.length ?? '…'} Verbindungen</span>
         </div>}
+        {nav.scopeId === fixture.rootId && rootNote && <p className="lum-question" data-testid="learning-map-root-note">{rootNote}</p>}
         {questionShown && scope.question && <p className={`lum-question${belowTop ? ' lum-question--below-top' : ''}`} data-testid="learning-map-question">
           <strong>{label('Die große Frage:', 'The big question:')}</strong> <MathText text={scope.question} /></p>}
         <div ref={mapSurface} tabIndex={-1} className={`lum-flow lum-flow--${nav.phase}`}
