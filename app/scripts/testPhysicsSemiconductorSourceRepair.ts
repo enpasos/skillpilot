@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { physicsViewAtPathA } from './lib/physicsCircuitPredecessor'
 import { applyPhysicsFinalDiodeMappings } from './physicsFinalDiodeMappings'
 import { diodeChildren, diodeOwnedIds, expectedDiodeTargets, preserveFinalDiodePlacementsFromCurrent } from './lib/physicsFinalDiodeViewPlacements'
 import { preserveB034PlacementsFromCurrent } from './lib/physicsB034ViewPlacements'
@@ -170,10 +171,11 @@ const referenceContexts = (nodes: PhysicsPlacementNode[], goalId: string, ancest
     ...(node.goalId === goalId ? [{ node, ancestors }] : []),
     ...referenceContexts(node.children ?? [], goalId, [...ancestors, node]),
   ])
-const assertLowerExperimentPlaces = (view: PhysicsPlacementView, goalId: string, taskId?: string) => {
+const assertLowerExperimentPlaces = (view: PhysicsPlacementView, goalId: string, taskId?: string,
+  section = 'physics-semiconductor-seki') => {
   const goal = referenceContexts(view.rootNodes, goalId)
   assert.equal(goal.length, 1, 'The own experiment retains one exact source placement.')
-  assert(goal[0].ancestors.some(node => node.id === 'physics-semiconductor-seki'))
+  assert(goal[0].ancestors.some(node => node.id === section))
   const places = taskId ? [...goal, ...referenceContexts(view.rootNodes, taskId)] : goal
   assert.equal(places.length, taskId ? 2 : 1, 'The assessment retains one exact source placement.')
   for (const place of places) {
@@ -210,7 +212,31 @@ const viewPaths = readdirSync(resolve(root, 'curricula/DE/Gymnasium/composition-
   .filter(path => path.endsWith('.view.json')).map(path => `curricula/DE/Gymnasium/composition-views/physik/${path}`)
 viewPaths.push('app/scripts/config/goal-books/navigation/de-gym-physics-national-atlas.view.json')
 for (const path of viewPaths) {
-  const current = readJson<PhysicsPlacementView>(path)
+  const live = readJson<PhysicsPlacementView>(path)
+  const national = path.includes('/de-de-gym-')
+  if (national) {
+    // The common course keeps both experiments in year ten. The task
+    // must follow its experiment, even across a block boundary.
+    const block = 'ca842460-893c-5206-a8fc-019df327b27f'
+    for (const [goal, task] of [
+      ['77ab31a9-8961-511c-8637-06e98023d869', '2cfd5c6a-a16a-5f90-aab7-b27b29271f72'],
+      [ownAmplifier, amplifierAssessment],
+    ]) {
+      const expected = live.scope.stage !== 'SekII'
+      for (const id of [goal, task]) {
+        const refs = referenceContexts(live.rootNodes, id)
+        assert.equal(refs.length, expected ? 1 : 0, path)
+        for (const { node, ancestors } of refs) {
+          assert.equal(node.kind, 'goalEntry', path)
+          assert.notEqual(node.projectionRole, 'prerequisiteOnly', path)
+          assert(ancestors.some(parent => parent.id === 'physics-j10'), path)
+        }
+      }
+      if (expected) assertLowerExperimentPlaces(live, goal, task, block)
+    }
+  }
+  // The earlier generator must still restore the exact reviewed placements.
+  const current = national ? JSON.parse(physicsViewAtPathA(root, read(path))) as PhysicsPlacementView : live
   if (current.scope.jurisdiction === 'DE-HE' && current.scope.stage !== 'SekI') {
     const paths: string[][] = []
     const findPrep = (nodes: PhysicsPlacementNode[], ancestors: string[] = []) => nodes.forEach(node => {

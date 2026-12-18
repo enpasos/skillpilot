@@ -14,6 +14,7 @@ import unittest
 from unittest.mock import patch
 
 import generate_laender_physics_stage_views as authoring
+from generate_physics_circuit_places import physics_view_before_physics_course
 from physics_view_delta import apply_sections, encoded, restore, sections as view_sections
 from generate_physics_partial_orders import acquisition_placements, partial_order, course_seeds, contextual_targets
 
@@ -1124,11 +1125,82 @@ class PhysicsStageAuthoring(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.views = {path.name: json.loads(path.read_text()) for path in authoring.DIRECTORY.glob("*.view.json")}
+        # Assertions about an earlier national section, a reviewed set of
+        # Land offers or a historical negative control use the section tree
+        # that was in force then. Land offerings are always read live.
+        cls.before_national_course = {
+            name: view if view["scope"].get("jurisdiction") else physics_view_before_physics_course(view)
+            for name, view in cls.views.items()
+        }
         cls.plans = {name: json.loads(preceding_circuit_bytes(
             "curricula/DE/Gymnasium/composition-views/physik/" + name)) for name in cls.views}
         cls.cart_views = {name: json.loads(acceleration_prior_bytes(
             "curricula/DE/Gymnasium/composition-views/physik/" + name)) for name in cls.views}
         cls.authorities = json.loads((authoring.ROOT / "scripts/generate_laender_physics_stage_views.memberships.json").read_text())["authorities"]
+
+    def test_national_course_has_exactly_one_place_per_goal_and_only_needed_preparations(self):
+        course = json.loads((authoring.ROOT / "scripts/config/canonical-course-physik.json").read_text())
+        self.assertEqual(course["subject"], "physik")
+        by_profile = {"seki": "I", "gk": "IEG", "lk": "IEGLX", "sekii-gk": "EG", "sekii-lk": "EGLX"}
+        seen = set()
+        for filename, view in self.views.items():
+            scope = view["scope"]
+            if scope.get("jurisdiction"):
+                continue
+            profile = {"CrossStage": "", "SekII": "sekii-", "SekI": "seki"}[scope["stage"]] + scope.get("courseProfile", "").lower()
+            with self.subTest(profile=profile):
+                self.assertNotIn(profile, seen)
+                seen.add(profile)
+                stages = [stage for stage in ("SekI", "SekII") if scope["stage"] in ("CrossStage", stage)]
+                expected = {course["openingIds"][stage] for stage in stages} | set(course["decks"][profile])
+                sections = view_sections(view)
+                for block in course["blocks"]:
+                    ids = set(block["goalIds"]) - set(block.get("plannedGoalIds", ()))
+                    if block["level"] not in by_profile[profile] or not ids:
+                        self.assertNotIn(block["id"], sections)
+                        continue
+                    ids.update(block.get("practiceIds", []))
+                    if "taskId" in block:
+                        ids.add(block["taskId"])
+                    expected.update(ids)
+                    node = sections[block["id"]]
+                    self.assertCountEqual([row["goalId"] for row in node["children"]
+                                           if row.get("projectionRole") != "prerequisiteOnly"], ids, block["id"])
+                    term = block["term"]
+                    self.assertNotEqual(term, "Q4")
+                    key = "extensions" if term == "frei" else "j" + term if term.isdigit() else term.lower()
+                    self.assertIn(node, list(authoring.graph.walk(sections["physics-" + key]["children"])))
+                for stage in stages:
+                    group = "seki" if stage == "SekI" else scope["courseProfile"].lower()
+                    for folder in course["folders"][group]:
+                        for key in ("openingId", "closingTaskId"):
+                            if key in folder:
+                                expected.add(folder[key])
+                for practice in course["practice"]:
+                    if profile in practice["profiles"]:
+                        expected.update(practice["taskIds"])
+                refs = [row for row in authoring.graph.walk(view["rootNodes"]) if "goalId" in row]
+                regular = [row["goalId"] for row in refs if row.get("projectionRole") != "prerequisiteOnly"]
+                self.assertCountEqual(regular, expected)
+                needed = {p for goal in expected for p in authoring.graph.prerequisites(goal)} - expected
+                self.assertCountEqual([row["goalId"] for row in refs if row.get("acquisitionPlacement")], needed)
+                self.assertEqual(authoring.graph.role_atoms(view)["target"], expected)
+                self.assertEqual(MOTION_CLOSING in expected, {EARLY_MEASUREMENT, *MOTION_TASKS} <= expected)
+                if MOTION_CLOSING in expected:
+                    cart = sections["physics-motion-cart"]["children"]
+                    self.assertEqual([n.get("id", n.get("goalId"))[:8] for n in cart
+                                      if n.get("projectionRole") != "prerequisiteOnly"],
+                                     ["d848a3f7", "71774e62", "f8e48cda", "8eafd1ce", MOTION_CLOSING[:8]])
+                    for goal in {EARLY_MEASUREMENT, *MOTION_TASKS}:
+                        self.assertLess(regular.index(goal), regular.index(MOTION_CLOSING))
+                # A changed target, even on a view with an authentic archived
+                # predecessor, must not pass the live inverse.
+                broken = copy.deepcopy(view)
+                first = next(n for n in authoring.graph.walk(broken["rootNodes"]) if n.get("goalId") in expected)
+                first["projectionRole"] = "prerequisiteOnly"
+                with self.assertRaises(ValueError):
+                    CIRCUITS.source(broken)
+        self.assertEqual(seen, by_profile.keys())
 
     def test_math_course_cannot_restore_an_unneeded_or_remove_a_needed_preparation(self):
         # The lower course no longer acquires negative powers. Natural
@@ -1153,9 +1225,10 @@ class PhysicsStageAuthoring(unittest.TestCase):
         from generate_physics_circuit_places import AFTER, NEW_IDS, FLASH, FLASH_SECTION, PREPARATION, CAPACITOR, EQUATION, RESISTANCE, VOLTAGE
         graph = authoring.graph
         counts = collections.Counter()
-        for filename, current in self.views.items():
+        for filename, live in self.views.items():
             previous = self.plans[filename]
-            with self.subTest(view=current["viewId"]):
+            current = self.before_national_course[filename]
+            with self.subTest(view=live["viewId"]):
                 roles, now = map(graph.role_atoms, (previous, current))
                 seeds = course_seeds(roles["target"], graph.GOALS, current["scope"])
                 expected = {key for source, keys in AFTER.items() if source in seeds for key in keys}
@@ -1178,8 +1251,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     self.assertFalse({x["goalId"] for x in graph.walk(q4["children"])
                                       if x.get("acquisitionPlacement")} & CIRCUITS.requires(FLASH))
                 self.assertEqual(set(view_sections(previous)) | added, set(view_sections(current)))
-                self.assertEqual(CIRCUITS.author(previous), current)
-                self.assertEqual(encoded(current), (authoring.DIRECTORY / filename).read_bytes())
+                self.assertEqual(CIRCUITS.author(previous), live)
+                self.assertEqual(encoded(live), (authoring.DIRECTORY / filename).read_bytes())
                 references = [n for n in graph.walk(current["rootNodes"]) if n.get("goalId") in NEW_IDS]
                 self.assertCountEqual([n["goalId"] for n in references if n.get("projectionRole") != "prerequisiteOnly"], expected)
                 self.assertEqual({n["goalId"] for n in references if n.get("acquisitionPlacement")},
@@ -1194,8 +1267,9 @@ class PhysicsStageAuthoring(unittest.TestCase):
                         keys = [c.get("goalId") for c in section["children"] if c.get("projectionRole") != "prerequisiteOnly"]
                         at = keys.index(anchor) + 1
                         self.assertEqual(tuple(keys[at:at+len(group)]), group)
-                invalid = copy.deepcopy(current)
-                altered = next(n for n in graph.walk(invalid["rootNodes"]) if n.get("goalId") in expected)
+                invalid = copy.deepcopy(live)
+                altered = next(n for n in graph.walk(invalid["rootNodes"]) if n.get("goalId") in expected
+                               and n.get("projectionRole") != "prerequisiteOnly")
                 altered["projectionRole"] = "prerequisiteOnly"
                 with self.assertRaises(ValueError):
                     CIRCUITS.source(invalid)
@@ -1244,7 +1318,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
     def test_one_cart_closing_after_all_four_regular_targets(self):
         graph = authoring.graph
         counts = collections.Counter()
-        for filename, view in self.views.items():
+        for filename, view in self.before_national_course.items():
             with self.subTest(view=filename):
                 entries = [n for n in graph.walk(view["rootNodes"]) if "goalId" in n]
                 roles = graph.role_atoms(view)
@@ -1274,7 +1348,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
     def test_joint_cart_rejects_repeated_moved_or_unearned_reference(self):
         for change in ("duplicate", "moved", "inside speed", "role", "preparation"):
             with self.subTest(change=change):
-                view = copy.deepcopy(self.views["de-de-gym-physics-gk.view.json"])
+                view = copy.deepcopy(self.before_national_course["de-de-gym-physics-gk.view.json"])
                 sections = view_sections(view)
                 rows = sections["physics-motion-and-acceleration"]["children"]
                 speed = sections["physics-motion-speed"]["children"]
@@ -1731,7 +1805,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
 
     def test_shared_experiment_methods_come_before_both_applications_in_the_national_course(self):
         for level in ("gk", "lk"):
-            view = self.views[f"de-de-gym-physics-{level}.view.json"]
+            view = self.before_national_course[f"de-de-gym-physics-{level}.view.json"]
             sections = view_sections(view)
             methods = sections["physics-seki-methods"]
             opening = sections["physics-seki"]["children"][0]
@@ -1817,8 +1891,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
 
     def test_measurement_extensions_follow_the_reviewed_courses_in_both_stages(self):
         all_targets = extension_targets(EXTENSION_MEMBERS)
-        self.assertTrue(EXTENSION_VIEWS.keys() <= {v["viewId"] for v in self.views.values()})
-        for view in self.views.values():
+        self.assertTrue(EXTENSION_VIEWS.keys() <= {v["viewId"] for v in self.before_national_course.values()})
+        for view in self.before_national_course.values():
             with self.subTest(view=view["viewId"]):
                 units = EXTENSION_VIEWS.get(view["viewId"], ())
                 self.assertEqual(view_sections(view).keys() & EXTENSION_MEMBERS.keys(), set(units))
@@ -1923,17 +1997,34 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     authoring.graph.motion_generation_input(view)
 
     def test_upper_cart_replay_rejects_replaced_or_swapped_tasks(self):
+        # The same two tasks are direct children in the old cart and belong
+        # to separate blocks under that folder in the national course.
+        task_ids = [MOTION_TASKS[goal] for goal in authoring.graph.MOTION_CORE[1:]]
+
+        def altered(original, change):
+            view = copy.deepcopy(original)
+            cart = view_sections(view)["physics-motion-cart"]
+            tasks = [node for node in authoring.graph.walk(cart["children"]) if node.get("goalId") in task_ids]
+            self.assertEqual([node["goalId"] for node in tasks], task_ids)
+            first, second = tasks
+            if change == "replace":
+                first["goalId"] = MEASUREMENT_TASK
+            else:
+                first["goalId"], second["goalId"] = second["goalId"], first["goalId"]
+            return view
+
         for filename in UPPER_CART_FILES:
+            live = self.views[filename]
             for change in ("replace", "swap"):
-                with self.subTest(view=filename, change=change):
-                    view = copy.deepcopy(self.views[filename])
-                    children = view_sections(view)["physics-motion-cart"]["children"]
-                    if change == "replace":
-                        children[4]["goalId"] = MEASUREMENT_TASK
-                    else:
-                        children[4], children[6] = children[6], children[4]
+                with self.subTest(view=filename, change=change, replay="motion"):
+                    view = altered(self.before_national_course[filename], change)
                     with self.assertRaisesRegex(ValueError, "Unexpected upper motion section"):
                         authoring.graph.motion_generation_input(view)
+                if not live["scope"].get("jurisdiction"):
+                    with self.subTest(view=filename, change=change, replay="national"):
+                        view = altered(live, change)
+                        with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + live["viewId"]):
+                            CIRCUITS.source(view)
 
     def test_rolling_cart_opens_only_the_local_motion_core(self):
         intro = CART_OPENING
@@ -2177,7 +2268,9 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertIn("d8fc6295-d0db-59e5-bd90-080bbc508c3a", authoring.graph.GOALS)
         approved = set(selection["approvedAssessmentGoalIds"])
         pairs = set()
-        for view in self.views.values():
+        # The nine approved Land offers still apply. The previous national
+        # views offered neither task and remain available for saved plans.
+        for view in self.before_national_course.values():
             roles = authoring.graph.role_atoms(view)
             for task, states in offers.items():
                 expected = task in approved and view["scope"].get("jurisdiction") in states and view["scope"]["stage"] in ("CrossStage", "SekI")
@@ -2187,6 +2280,43 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     if expected:
                         pairs.add((view["viewId"], task))
         self.assertEqual(len(pairs), selection["expectedActualOfferCount"])
+
+        self.assert_national_practice_after_block(
+            "physics-e2", "322e61ce-a7b7-50a8-926a-4905481d9350",
+            skills={"53afbda1-5776-502b-8867-471975d7b766", "ecbaa101-cb10-5da3-9368-ae40ff587d74"},
+            tasks=approved,
+        )
+
+    def assert_national_practice_after_block(self, term, block, skills, tasks):
+        # Pin the five live views independently of the course generator.
+        national = {
+            "de-de-gym-seki-physics": ("SekI", None),
+            "de-de-gym-sekii-physics-gk": ("SekII", "GK"),
+            "de-de-gym-sekii-physics-lk": ("SekII", "LK"),
+            "de-de-gym-physics-gk": ("CrossStage", "GK"),
+            "de-de-gym-physics-lk": ("CrossStage", "LK"),
+        }
+        live = [view for view in self.views.values() if not view["scope"].get("jurisdiction")]
+        self.assertCountEqual([view["viewId"] for view in live], national.keys())
+        practice = term + "-practice"
+        tracked = tasks | skills
+        for view in live:
+            with self.subTest(view=view["viewId"], term=term):
+                stage, profile = national[view["viewId"]]
+                self.assertEqual((view["scope"]["stage"], view["scope"].get("courseProfile")), (stage, profile))
+                roles = authoring.graph.role_atoms(view)
+                self.assertEqual(roles["target"] & tracked, set() if stage == "SekI" else tracked)
+                self.assertFalse(roles["prerequisiteOnly"] & tracked)
+                places = [(row["reference"]["goalId"], row["path"]) for row in ordered_reference_places(view)
+                          if row["reference"].get("goalId") in tracked]
+                if stage == "SekI":
+                    self.assertEqual(places, [])
+                    continue
+                path = ("physics-root", "physics-sekii-" + profile.lower(), term)
+                self.assertCountEqual(places, [(goal, (*path, block)) for goal in skills]
+                                      + [(task, (*path, practice)) for task in tasks])
+                order = view_sections(view)[term]["childOrder"]["after"]
+                self.assertIn(block, ancestors(practice, {(edge["unit"], edge["after"]) for edge in order}))
 
     @preceding_source_plan
     def test_lower_momentum_closures_add_no_missing_preparation(self):
@@ -2454,7 +2584,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 self.assertCountEqual(marked, demanded)
 
     def test_momentum_target_routes_and_uncovered_electives(self):
-        for view in self.views.values():
+        for view in self.before_national_course.values():
             with self.subTest(view=view["viewId"]):
                 momentum_delta(view, authoring.graph.role_atoms(view))
         for state in ("BE", "BB"):
@@ -2462,7 +2592,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
             self.assertEqual(decision["pages"], [17, 21])
             self.assertEqual(decision["schoolForms"], (["Integrierte Sekundarschule", "Gemeinschaftsschule"] if state == "BE" else ["Gesamtschule", "berufliches Gymnasium"]))
         # No national official target is invented from the canonical catalog.
-        for view in self.views.values():
+        for view in self.before_national_course.values():
             if view["scope"].get("jurisdiction", "DE") in ("DE", "DE-BE", "DE-BB", "DE-NI"):
                 self.assertFalse(authoring.graph.role_atoms(view)["target"] & MOMENTUM_IDS)
 
@@ -2479,7 +2609,17 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual((correction["goalId"], correction["sourceTopicCode"], correction["sourceYear"]),
                          ("839ecc8f-3a60-418b-bc92-64bfeef33824", "Ph10.2", 10))
         self.assertEqual(correction["retainedEarlierConsumerGoalId"], "e790de73-f8e5-4027-bc05-9f12a0e8c9cb")
-        self.assertIn(correction["goalId"], authoring.graph.GOALS[correction["retainedEarlierConsumerGoalId"]]["requires"])
+        # The source assignment and both targets stay. The earlier graph
+        # reached conservation first. Computing a force impulse now only
+        # needs individual momenta, the resultant and a diagram's area.
+        consumer = correction["retainedEarlierConsumerGoalId"]
+        self.assertIn(correction["goalId"], CIRCUITS.previous[consumer]["requires"])
+        self.assertEqual(authoring.graph.GOALS[consumer]["requires"], [
+            "53afbda1-5776-502b-8867-471975d7b766",
+            "5f289cdc-fda1-4058-b44f-041ba1398e79",
+            "87c55be5-06a9-41e2-a0d4-c60f7c8b8078",
+        ])
+        self.assertNotIn(correction["goalId"], authoring.graph.prerequisites(consumer))
         for filename in ("de-by-gk.view.json", "de-by-lk.view.json", "de-by-seki.view.json"):
             roles = authoring.graph.role_atoms(self.views[filename])
             self.assertTrue({correction["goalId"], correction["retainedEarlierConsumerGoalId"]} <= roles["target"])
@@ -2631,7 +2771,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
 
     def test_energy_derivation_has_exactly_fourteen_regular_source_routes(self):
         offered = []
-        for view in self.views.values():
+        for view in self.before_national_course.values():
             expected = energy_derivation_delta(view, authoring.graph.role_atoms(view))
             if expected:
                 offered.append(view["viewId"])
@@ -2647,7 +2787,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
         changed["requires"] = ["7eeff2de-6015-49a6-a96e-a488d886dc9f"]
         with patch.dict(authoring.graph.GOALS, {task["id"]: changed}):
             with self.assertRaisesRegex(ValueError, "ordinary assessment contract"):
-                authoring.admit_energy_derivation_targets(self.views["de-sl-gk.view.json"])
+                authoring.admit_energy_derivation_targets(self.before_national_course["de-sl-gk.view.json"])
 
     def test_energy_derivation_primary_source_and_hessen_mapping_are_exact(self):
         broken = copy.deepcopy(authoring.SOURCE_PLAN)
@@ -2700,12 +2840,18 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertTrue(HESSEN_MEASUREMENT_VIEWS <= set(self.authorities))
         self.assertTrue(HESSEN_MEASUREMENT_VIEWS <= {view["viewId"] for view in self.views.values()})
         pairs = set()
-        for view in self.views.values():
+        # Keep the original Hessian source delta separate from national E1 practice.
+        for view in self.before_national_course.values():
             with self.subTest(view=view["viewId"]):
                 roles = authoring.graph.role_atoms(view)
                 expected = measurement_delta(view, roles)
                 pairs.update((view["viewId"], goal) for goal in expected)
         self.assertEqual(len(pairs), 16)
+        self.assert_national_practice_after_block(
+            "physics-e1", "632c0bae-6bc6-5c73-86af-64dc7b1c3ec3",
+            skills={"e0004439-ed34-5caf-858a-6107918224eb"},
+            tasks={"c6e2942d-1ff4-5e86-a52a-4ca4c8568291"},
+        )
 
     @preceding_source_plan
     def test_measurement_delta_cannot_widen_or_erase_the_retained_authority(self):
@@ -2810,7 +2956,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
         # The old focus is used by stored plans. Its location follows the remaining consumer.
         section = "physics-required-preparation-physics-q3"
         consumer = "52b6722a-b3b2-5d2d-a507-0215532b0422"
-        cases = [v for v in self.views.values() if v["scope"].get("jurisdiction", "DE") in ("DE", "DE-HE")
+        cases = [v for v in self.before_national_course.values() if v["scope"].get("jurisdiction", "DE") in ("DE", "DE-HE")
                  and v["scope"]["stage"] in ("CrossStage", "SekII")]
         self.assertEqual(len(cases), 12)
         for view in cases:
@@ -2993,7 +3139,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
             if view["scope"].get("jurisdiction", "DE") != "DE" or view["scope"]["stage"] == "SekI":
                 continue
             author = authoring.Author(view)
-            for phase_id in ("physics-e-phase", "physics-q1", "physics-q2", "physics-q3", "physics-q4"):
+            for phase_id in ("physics-e1", "physics-e2", "physics-q1", "physics-q2", "physics-q3", "physics-q4"):
                 phase = author.find(phase_id)[2]
                 loose = [node["goalId"] for node in phase["children"] if node["kind"] != "structure" and author.atoms(node)
                          and not authoring.graph.GOALS[node["goalId"]]["title"].startswith("Lernkarten")]
@@ -3222,7 +3368,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
 
     def test_canonical_eye_inventory_stays_dormant_and_other_new_tasks_reuse_existing_learning(self):
         for profile in ("gk", "lk"):
-            view = self.views[f"de-de-gym-physics-{profile}.view.json"]
+            view = self.before_national_course[f"de-de-gym-physics-{profile}.view.json"]
             roles = authoring.graph.role_atoms(view)
             self.assertNotIn(NEW_EYE_ASSESSMENT_ID, roles["target"])
             self.assertIn(NEW_EYE_ASSESSMENT_ID, roles["prerequisiteOnly"])

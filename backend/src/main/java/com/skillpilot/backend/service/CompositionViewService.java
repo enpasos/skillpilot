@@ -172,7 +172,14 @@ public class CompositionViewService {
             "merged:de-de-gym-math-lk+de-de-gym-math-gk",
             "de-de-gym-sekii-math-gk",
             "de-de-gym-sekii-math-lk",
-            "merged:de-de-gym-sekii-math-lk+de-de-gym-sekii-math-gk");
+            "merged:de-de-gym-sekii-math-lk+de-de-gym-sekii-math-gk",
+            "de-de-gym-seki-physics",
+            "de-de-gym-physics-gk",
+            "de-de-gym-physics-lk",
+            "merged:de-de-gym-physics-lk+de-de-gym-physics-gk",
+            "de-de-gym-sekii-physics-gk",
+            "de-de-gym-sekii-physics-lk",
+            "merged:de-de-gym-sekii-physics-lk+de-de-gym-sekii-physics-gk");
 
     /** The active national course of this subject, including a course supplied by a package. */
     boolean isNationalCourse(String viewId, Supplier<String> landscapeId) {
@@ -263,6 +270,7 @@ public class CompositionViewService {
     private Object previousCourseRoots(Map<String, Object> view) {
         String subject = switch (asString(view.get("landscapeId"))) {
             case "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced" -> "mathematik";
+            case "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a" -> "physik";
             default -> null;
         };
         if (subject == null || asMap(view.get("scope")).containsKey("jurisdiction")) return null;

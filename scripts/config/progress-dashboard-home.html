@@ -771,6 +771,10 @@ function showOverview(o) {
   const total = blocks.length
   const sum = f=>blocks.reduce((n,b)=>n+Number(f(b)),0)
   const targets = sum(b=>b.targets)
+  const planned = sum(b=>b.planned || 0)
+  const pending = blocks.filter(b=>b.planned===b.targets)
+  const pendingNote = pending.length===1 ? '„'+html(pending[0].name)+'“ ist als ganzer Baustein noch im Entwurf.'
+    : pending.length ? 'Für '+num(pending.length)+' Bausteine fehlen noch alle Lernziele im Katalog.' : ''
   const rows = [
     ['Abnahmen','Unabhängig im neuen Zuschnitt geprüft',states[3],total],
     ['Abschluss&shy;aufgaben','Gleiche Prüfziele, davon '+num(sum(b=>!!b.released))+' freigegeben',sum(b=>b.tasks>0),total],
@@ -789,6 +793,7 @@ function showOverview(o) {
     <div class="panel">
       <div class="split"><h2><strong class="total">${num(total-states[3])} von ${num(total)}</strong> Bausteinen offen</h2>
       <span class="small">${o.provisional?'Vorläufiger Zuschnitt · lokale Kurskarten':'Zuschnitt auf main'} · ${num(targets)} Lernziele</span></div>
+      ${planned?`<p class="small">${num(targets-planned)} Lernziele stehen im Katalog, ${num(planned)} sind geplant. ${pendingNote}</p>`:''}
       <div class="track" aria-hidden="true">${legend.map(i=>`<i class="s${i}" style="flex:${states[i]}"></i>`).join('')}</div>
       <div class="legend">${legend.map(i=>`<span><i class="s${i}"></i><b>${num(states[i])}</b> ${labels[i]}</span>`).join('')}</div>
       <p class="small footnote">Nur unabhängige Abnahmen zählen als Fortschritt. Frühere Nachweise bleiben bis zur Prüfung der Übertragbarkeit getrennt.</p>
@@ -807,7 +812,7 @@ function showOverview(o) {
       <div class="split"><h2>Alle Bausteine</h2><span class="small">Ein Feld je Baustein. Antippen zeigt, was noch fehlt.</span></div>
       <div id="block-info" role="status"><strong>Was fehlt noch?</strong><br>Wähle ein Feld, um die Leitfrage und die vorhandenen Materialien zu sehen.</div>
       <div class="blocks"><span></span><strong>Mathematik · ${num(sum(b=>b.subject==='M'))}</strong><strong>Physik · ${num(sum(b=>b.subject==='P'))}</strong>
-      ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':t.length<=2?'Klasse '+t:t}</span>${tiles(t,'M')}${tiles(t,'P')}`).join('')}</div>
+      ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':/^\d+$/.test(t)?'Klasse '+t:t}</span>${tiles(t,'M')}${tiles(t,'P')}`).join('')}</div>
     </div>`
   const input = $('deadline')
   const iso = stamp=>new Date(stamp).toISOString().slice(0,10)
@@ -845,6 +850,7 @@ function showOverview(o) {
     tile.setAttribute('aria-pressed','true')
     const task=b.tasks?(b.released?'Zielmenge passt, freigegeben':'Zielmenge passt, Freigabe offen'):b.partial?'nur Teilziele':'fehlt'
     $('block-info').innerHTML=`<strong>${html(b.name)} · ${labels[b.state]}</strong> &nbsp; ${html(b.question)}<br>
+      ${b.planned?`Lernziele · ${num(b.targets-b.planned)} im Katalog, ${num(b.planned)} geplant<br>`:''}
       Aufgabe · ${task} &nbsp; Lernkarten · ${num(b.cards)} &nbsp; Übungen · ${num(b.exercises)} von ${num(b.targets)} Zielen`
   }
   grid.onclick=grid.onfocusin=e=>select(e.target.closest('[data-block]'))

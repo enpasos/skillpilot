@@ -39,10 +39,10 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
     @MethodSource("courses")
     void resumeTheTwoClocksThenTestTheHandoverAndContinue(Walk walk, boolean autoPilot) throws Exception {
         boolean hessen = "DE-HE".equals(walk.jurisdiction());
-        Walk motion = section(walk, "physics-e1-motion");
+        Walk motion = section(walk, hessen ? "physics-e1-motion" : "e731801c-04dd-58b8-b8fc-834a821ab26f");
         Walk fall = section(walk, "physics-e1-accelerated-and-free-fall");
         Walk lesson = hessen ? fall : motion;
-        Walk exam = hessen ? section(walk, "physics-e-phase") : fall;
+        Walk exam = hessen ? section(walk, "physics-e-phase") : motion;
         String protocol = hessen ? "f13ca187-b680-5f47-b4ad-76bd474bd8a2" : "a8dc0290-9f80-5763-8943-e16b8d2aa860";
 
         createLearner(walk, autoPilot);
@@ -128,6 +128,12 @@ class ClaudeV1MotionHandoverIntegrationTest extends ClaudeV1SectionWalkSupport {
         var earned = learnerService.getMastery(learnerId);
         assertThat(earned).containsEntry(LAWS, 1.0).containsEntry(HANDOVER, 1.0);
         assertThat(earned.getOrDefault(protocol, 0.0)).isZero();
+        if (!hessen) {
+            // The national block ends at the handover. Continue in its semester via chat.
+            var path = chain(exam);
+            assertThat(path).endsWith("physics-e1", exam.node());
+            assertThat(descend(path.subList(0, path.size() - 1))).isTrue();
+        }
         JsonNode follow = practiseDueCards(context(), reviewed, CARDS);
         String next = chooseGoal(follow, autoPilot);
         assertThat(next).isNotBlank().isNotIn(LAWS, HANDOVER);

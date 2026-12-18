@@ -1886,12 +1886,14 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(previousMastery);
         assertThat(receipt.at("/continuation/consentRequired").asBoolean()).isTrue();
         JsonNode afterRecall = receipt.required("context");
-        // In the Hessian LK unit the explicit placement of average force precedes conservation.
-        // The signed momentum goal needed for both was the only choice after the opening.
+        // In this unit, signed momentum now opens impulse independently of conservation.
+        // The card checks signed momentum alone. Impulse remains a next choice.
+        String impulseId = "e790de73-f8e5-4027-bc05-9f12a0e8c9cb";
+        assertThat(previousMastery).containsEntry(MOMENTUM_ID, 1.0).doesNotContainKey(impulseId);
         assertThat(afterRecall.path("options").findValuesAsText("label")).containsExactly(
-                "Mittlere resultierende Kraft aus der Impulsänderung bestimmen", "Impulserhaltung");
+                "Mittlere resultierende Kraft aus der Impulsänderung bestimmen", "Impulserhaltung", "Kraftstoß");
         assertThat(afterRecall.path("options").findValuesAsText("id")).containsExactly(
-                "ecbaa101-cb10-5da3-9368-ae40ff587d74", "839ecc8f-3a60-418b-bc92-64bfeef33824");
+                "ecbaa101-cb10-5da3-9368-ae40ff587d74", "839ecc8f-3a60-418b-bc92-64bfeef33824", impulseId);
         assertThat(afterRecall.path("options").findValuesAsText("id"))
                 .isEqualTo(afterPractice.path("options").findValuesAsText("id"));
         assertThat(afterRecall.at("/cardStep/boxCards").asInt()).isZero();

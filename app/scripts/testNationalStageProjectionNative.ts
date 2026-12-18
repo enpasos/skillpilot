@@ -27,11 +27,12 @@ const fixture = mkdtempSync(resolve(fixtureParent, 'cqr-national-stage-native-')
 try {
   const nationalFile = resolve(fixture, 'national.view.json'), bwFile = resolve(fixture, 'bw.view.json')
   const stageFile = resolve(fixture, 'bw-stage.view.json')
+  const advancedFile = resolve(viewDir, 'de-de-gym-physics-lk.view.json')
   writeFileSync(bwFile, JSON.stringify(bw))
   writeFileSync(stageFile, JSON.stringify(bwStage))
   const invoke = (candidate: CompositionView) => {
     writeFileSync(nationalFile, JSON.stringify(candidate))
-    return evaluateRouteProfile(landscape, profile, scopedApplicability, catalog, [nationalFile, bwFile, stageFile])
+    return evaluateRouteProfile(landscape, profile, scopedApplicability, catalog, [nationalFile, advancedFile, bwFile, stageFile])
       .rules.find(rule => rule.id === 'CQR-104')!
   }
   const baseline = invoke(national)
@@ -59,6 +60,20 @@ try {
   assert.equal(missingTerminal.metrics?.requiredTerminalAutonomyGoals, baseline.metrics?.requiredTerminalAutonomyGoals)
   assert(missingTerminal.details?.some(detail => detail.startsWith('Missing terminal autonomy goal(s):') && detail.includes(terminal)),
     'The actual CQR-104 invocation must reject a missing national full-space terminal despite the unchanged BW target')
+  assert(missingTerminal.details?.some(detail => detail.includes('Missing national target: ' + terminal)),
+    'The intact LK view cannot replace a missing GK task.')
+  const early = without(national, terminal)
+  const moveToStart = (nodes: CompositionViewNode[]): boolean => nodes.some(node => {
+    if (node.kind !== 'structure') return false
+    if (node.id !== 'physics-j5') return moveToStart(node.children)
+    node.children.unshift({ kind: 'goalEntry', goalId: terminal })
+    return true
+  })
+  assert(moveToStart(early.rootNodes))
+  const premature = invoke(early)
+  assert.equal(premature.status, 'fail')
+  assert(premature.details?.some(detail => detail.includes('Expected ' + terminal + ' in ')),
+    'A fully visible task in an earlier semester must fail the independent placement check.')
   const missingPreparation = invoke(without(national, prerequisite, true))
   assert.equal(missingPreparation.status, 'fail')
   assert(missingPreparation.details?.some(detail => detail.startsWith('Explicitly scoped terminal prerequisite(s) missing from projection:')

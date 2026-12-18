@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
 import { test } from 'node:test'
+import { readFileSync } from 'node:fs'
 import type { LearningGoal } from '../src/landscapeTypes'
 import { createRouteProfiles } from './generateCurriculumQualityStatus'
-import { PHYSICS_QA_CANONICAL_PATH, PHYSICS_QA_LANDSCAPE_ID, PHYSICS_QA_STAGE_VIEWS } from './lib/physicsQaStageTargets'
+import { PHYSICS_ASSESSMENT_REPLAY_PATH, PHYSICS_COURSE_PATH, loadPhysicsQaStageTargets, PHYSICS_QA_KINDS_PATH, PHYSICS_QA_CANONICAL_PATH, PHYSICS_QA_LANDSCAPE_ID, PHYSICS_QA_STAGE_VIEWS } from './lib/physicsQaStageTargets'
 
 function fixture(repositoryRoot: string, suffix = '') {
   const goal = (id: string, contains: string[] = []): LearningGoal => ({
@@ -12,15 +14,29 @@ function fixture(repositoryRoot: string, suffix = '') {
     dimensionTags: { phase: 'GLOBAL' }, tags: ['canonical'],
   })
   const target = goal('explicit-target'), support = goal('support'), inherited = goal('inherited-target')
+  const task = { ...goal('course-task'), type: 'atomic', nodeKind: 'exam', requires: [target.id],
+    examData: { reviewStatus: 'released', coveredGoalIds: [target.id] } }
+  const releasedSha256 = createHash('sha256').update(JSON.stringify(task, null, 2) + '\n').digest('hex')
   const files = new Map<string, unknown>([
+    [resolve(repositoryRoot, PHYSICS_ASSESSMENT_REPLAY_PATH), { assessments: [{ goalId: task.id, releasedSha256 }] }],
+    [resolve(repositoryRoot, PHYSICS_COURSE_PATH), { subject: 'physik', blocks: [{ level: 'I', goalIds: [target.id], taskId: task.id }] }],
     [resolve(repositoryRoot, PHYSICS_QA_CANONICAL_PATH), {
       landscapeId: PHYSICS_QA_LANDSCAPE_ID,
-      goals: [target, support, inherited, goal('support-parent', ['explicit-target', 'support']), goal('target-parent', ['inherited-target'])],
+      goals: [target, support, inherited, goal('support-parent', ['explicit-target', 'support']), goal('target-parent', ['inherited-target']), task],
     }],
     [resolve(repositoryRoot, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), {
       landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', goals: [goal('foreign-support')],
     }],
+    [resolve(repositoryRoot, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json'), {
+      landscapeId: 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0', goals: [goal('chemistry-support')],
+    }],
   ])
+  const raw = files.get(resolve(repositoryRoot, PHYSICS_QA_CANONICAL_PATH)) as { goals: LearningGoal[] }
+  files.set(resolve(repositoryRoot, PHYSICS_QA_KINDS_PATH), {
+    sourceLandscapeId: PHYSICS_QA_LANDSCAPE_ID,
+    decisions: raw.goals.map(goal => ({ goalId: goal.id, semanticKind: goal.id === task.id ? 'practiceAssessment' : goal.contains.length ? 'curricularArea' : 'curricularAtomic',
+      decisionStatus: 'authoritative' })),
+  })
   for (const source of PHYSICS_QA_STAGE_VIEWS) files.set(resolve(repositoryRoot, source.path), {
     viewId: source.viewId, landscapeId: PHYSICS_QA_LANDSCAPE_ID,
     scope: { schoolForm: 'Gymnasium', stage: source.stage, ...('jurisdiction' in source ? { jurisdiction: source.jurisdiction } : {}),
@@ -31,13 +47,14 @@ function fixture(repositoryRoot: string, suffix = '') {
       { kind: 'goalEntry', goalId: support.id, projectionRole: 'prerequisiteOnly' },
       { kind: 'canonicalSubtree', goalId: 'target-parent' + suffix },
       { kind: 'goalEntry', goalId: 'foreign-support' + suffix, projectionRole: 'prerequisiteOnly' },
+      { kind: 'goalEntry', goalId: 'chemistry-support' + suffix, projectionRole: 'prerequisiteOnly' },
     ],
   })
   const readText = (path: string) => {
     assert.ok(files.has(path), `missing fixture input: ${path}`)
     return JSON.stringify(files.get(path))
   }
-  return { files, readText, target, support, inherited }
+  return { files, readText, target, support, inherited, task }
 }
 
 test('reviewed explicit stage targets override inherited support without promoting support or inherited targets', () => {
@@ -54,6 +71,36 @@ test('reviewed explicit stage targets override inherited support without promoti
       { ...input.target, tags: ['Assessment'] }, { ...input.target, tags: ['Practice'] },
       { ...input.target, nodeKind: 'memory' }, { ...input.target, tags: ['Orientation'] },
     ]) assert.equal(profile.goalSelector(excluded), false)
+  }
+})
+
+test('each new endpoint needs a released edition in the replay and one matching course block', () => {
+  const root = '/fixture/physics-course-assessments'
+  const setup = () => {
+    const input = fixture(root)
+    const plan = input.files.get(resolve(root, PHYSICS_COURSE_PATH)) as { blocks: { level: string; goalIds: string[] }[] }
+    const replay = input.files.get(resolve(root, PHYSICS_ASSESSMENT_REPLAY_PATH)) as { assessments: { goalId: string }[] }
+    const profiles = () => createRouteProfiles(root, input).filter(p => p.terminalAutonomyGoalIds?.includes(input.task.id))
+      .map(p => p.profileId)
+    return { ...input, plan, replay, profiles }
+  }
+  const control = setup()
+  assert.deepEqual(control.profiles(), ['canonical-physics-sek1'])
+  control.plan.blocks[0].level = 'X'
+  assert.deepEqual(control.profiles(), ['canonical-physics-sek2'])
+  const mutations: ((input: ReturnType<typeof setup>) => void)[] = [
+    input => { input.task.examData.reviewStatus = 'draft' },
+    input => { input.task.title = 'Another edition' },
+    input => { input.plan.blocks[0].goalIds = [input.support.id] },
+    input => { input.plan.blocks[0].level = 'other' },
+    input => { input.plan.blocks.push(input.plan.blocks[0]) },
+    input => { input.replay.assessments.push(input.replay.assessments[0]) },
+    input => { input.replay.assessments[0].goalId = input.support.id },
+  ]
+  for (const change of mutations) {
+    const input = setup()
+    change(input)
+    assert.throws(input.profiles, /Physics QA stage targets:/)
   }
 })
 
@@ -83,6 +130,8 @@ test('missing inputs, unknown identities, wrong owners, stages and roles fail cl
   const landscape = (files: Map<string, unknown>) => files.get(resolve(root, PHYSICS_QA_CANONICAL_PATH)) as MutableLandscape
   const mutations: Array<(files: Map<string, unknown>) => void> = [
     files => { files.delete(viewPath) },
+    files => { files.delete(resolve(root, PHYSICS_QA_KINDS_PATH)) },
+    files => { files.set(resolve(root, PHYSICS_QA_KINDS_PATH), { sourceLandscapeId: PHYSICS_QA_LANDSCAPE_ID, decisions: [] }) },
     files => { view(files).landscapeId = 'other-owner' },
     files => { view(files).viewId = 'other-view' },
     files => { view(files).scope.stage = 'SekII' },
@@ -92,8 +141,13 @@ test('missing inputs, unknown identities, wrong owners, stages and roles fail cl
     files => { view(files).rootNodes[1].projectionRole = 'unreviewed-role' },
     files => { view(files).rootNodes[1].kind = 'unknown' },
     files => { view(files).rootNodes[4].projectionRole = 'target' },
+    files => { view(files).rootNodes[5].projectionRole = 'target' },
     files => {
       view(files).rootNodes.pop()
+      landscape(files).goals[4].contains.push('chemistry-support')
+    },
+    files => {
+      view(files).rootNodes.splice(4, 1)
       landscape(files).goals[4].contains.push('foreign-support')
     },
     files => { landscape(files).landscapeId = 'wrong-owner' },
@@ -104,4 +158,29 @@ test('missing inputs, unknown identities, wrong owners, stages and roles fail cl
     mutate(input.files)
     assert.throws(() => createRouteProfiles(root, input), /Physics QA stage targets:|missing fixture input/)
   }
+})
+
+test('both Physics profiles retain the reviewed positions and cover all subject targets across stages', () => {
+  const root = resolve(import.meta.dirname, '../..')
+  const { physics, assessed } = loadPhysicsQaStageTargets(root, path => readFileSync(path, 'utf8'))
+  const ledger = JSON.parse(readFileSync(resolve(root, PHYSICS_QA_KINDS_PATH), 'utf8')) as {
+    decisions: Array<{ goalId: string; semanticKind: string }>
+  }
+  const ordinary = ledger.decisions.filter(row => row.semanticKind === 'curricularAtomic').map(row => row.goalId).sort()
+  const selected = new Set<string>()
+  for (const [scope, count, digest] of [
+    ['canonical-physics-sek1', 135, '0afc5ef9867c282311f5d5ad14d3c333ccd0c84ed0f965208ca12c5340285e19'],
+    ['canonical-physics-sek2', 399, '718e266d5d6edad0c95c3b9616a5d8a5e671a2de5b1435560c5f02f15a82e2b1'],
+  ] as const) {
+    const profile = createRouteProfiles(root).find(item => item.profileId === scope)!
+    const ids = physics.goals.filter(profile.goalSelector).map(goal => goal.id).sort()
+    assert.equal(ids.length, count)
+    assert.equal(createHash('sha256').update(ids.join('\n')).digest('hex'), digest)
+    for (const id of ids) {
+      assert(!assessed.has(id))
+      selected.add(id)
+    }
+  }
+  assert.equal(ordinary.length, 503)
+  assert.deepEqual([...selected].sort(), ordinary)
 })

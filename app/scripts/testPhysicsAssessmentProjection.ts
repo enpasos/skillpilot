@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import './testCurriculumQualityStatus'
+import { physicsViewAtPathA } from './lib/physicsCircuitPredecessor'
 import { checkMotionAssessmentReview } from './testMotionLearningFlow'
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -22,6 +23,8 @@ import { buildApplicabilityCompilation } from './applicabilityCompiler'
 import { fingerprintCurrentCurriculumDocument, loadCurrentCurriculumCatalog } from './currentCurriculumCatalog'
 import { collectRenderedAtomicGoalIdsFromCompositionView, evaluateRouteProfile, createRouteProfiles } from './generateCurriculumQualityStatus'
 import { assessmentReviewRevisions, UnitGraph, type UnitGraphLandscape } from './lib/learningUnitContracts'
+import { checkPhysicsAssessmentReleases } from './lib/authoredAssessmentReview'
+import { PHYSICS_ASSESSMENT_REPLAY_PATH, PHYSICS_COURSE_PATH } from './lib/physicsQaStageTargets'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 import { checkUnitPlanningReleases, planningGoalDefinition, reviewedPlanningDefinition, validateIndividualAssessmentOffers, validateSectionAssessmentPolicy } from './checkUnitPlanningReleases'
@@ -697,17 +700,7 @@ const derivationGoalId = '2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b'
 const derivationTaskId = 'e0085acf-af64-5c73-8abf-85a5bbfbdaa6'
 let derivationTargetViews = 0
 const jurisdictions = new Set<string>()
-for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith('.view.json')).sort()) {
-  const view = JSON.parse(readFileSync(resolve(viewDirectory, filename), 'utf8')) as CompositionView
-  const previousCounts = counts()
-  const recordDurationCounts = () => {
-    const added = newHesseDurationViewIds.has(view.viewId) ? newDurationCounts
-      : newLandSekIViewIds.has(view.viewId) ? newLandCounts : undefined
-    if (!added) return
-    for (const key of Object.keys(added) as Array<keyof typeof added>) {
-      added[key] += counts()[key] - previousCounts[key]
-    }
-  }
+function learnerProjection(view: CompositionView) {
   const course = view.scope.courseProfile
   const [projected] = normalizeLearnerProjectedEntries(applyCompositionViewProjection([canonical], view))
   assert(projected)
@@ -726,6 +719,122 @@ for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith
     ;(children.get(id) ?? []).forEach((childId) => visit(childId, [...ancestors, id]))
   }
   projected.goals.filter((goal) => goal.tags?.includes('root')).forEach((goal) => visit(goal.id))
+  return { course, projected, byId, filters, children, visible, ancestorsById }
+}
+
+const coursePlans = readRepoJson(PHYSICS_COURSE_PATH) as {
+  openingIds: Record<string, string>
+  blocks: Array<{ level: string; id: string; title: string; titleEn: string; goalIds: string[]
+    plannedGoalIds?: string[]; taskId?: string; practiceIds?: string[] }>
+  folders: Record<string, Array<{ id: string; closingTaskId?: string }>>
+  practice: Array<{ profiles: string[]; taskIds: string[] }>
+}
+checkPhysicsAssessmentReleases(root, canonicalLandscape, sectionGraph, coursePlans.blocks,
+  readRepoJson(PHYSICS_ASSESSMENT_REPLAY_PATH).assessments)
+
+const nationalProfiles = new Set<string>()
+function checkNationalAssessmentProjection(view: CompositionView) {
+  const { course, byId, visible, ancestorsById } = learnerProjection(view)
+  const { stage } = view.scope
+  const track = course?.toLowerCase()
+  const profile = stage === 'SekI' ? 'seki' : stage === 'SekII' ? 'sekii-' + track : track
+  const levels: Record<string, string> = { seki: 'I', gk: 'IEG', lk: 'IEGLX', 'sekii-gk': 'EG', 'sekii-lk': 'EGLX' }
+  assert(profile && levels[profile] && !nationalProfiles.has(profile), view.viewId)
+  nationalProfiles.add(profile)
+  const places = (id: string) => (ancestorsById.get(id) ?? []).map(parent => byId.get(parent)?.extendedData?.compositionNodeId)
+  const expected = new Set<string>()
+  for (const block of coursePlans.blocks) {
+    if (!levels[profile].includes(block.level)) continue
+    const tasks = [...(block.practiceIds ?? []), ...(block.taskId ? [block.taskId] : [])]
+    for (const id of tasks) {
+      assert(!expected.has(id) && places(id).includes(block.id), id)
+      expected.add(id)
+    }
+  }
+  for (const group of stage === 'CrossStage' ? ['seki', profile] : [profile.replace('sekii-', '')]) {
+    for (const { id, closingTaskId } of coursePlans.folders[group]) {
+      if (!closingTaskId) continue
+      assert(!expected.has(closingTaskId) && places(closingTaskId).includes(id), id)
+      expected.add(closingTaskId)
+    }
+  }
+  for (const row of coursePlans.practice) if (row.profiles.includes(profile)) {
+    for (const id of row.taskIds) {
+      assert(!expected.has(id), id)
+      expected.add(id)
+    }
+  }
+  const offered = new Set([...visible].filter(id => byId.get(id)?.examData))
+  assert.deepEqual(offered, expected, view.viewId)
+  for (const id of offered) {
+    const source = canonicalById.get(id)!
+    const priorPaper = places(id).includes('physics-abitur') && source.examData?.reviewStatus === undefined
+    assert(priorPaper || source.examData?.reviewStatus === 'released', id)
+    assert.equal(byId.get(id)?.nodeKind, 'exam', id)
+    assert.deepEqual(byId.get(id)?.examData, source.examData, id)
+    assert.equal(places(id).filter(section => typeof section === 'string' && /^physics-sek(?:i|ii-(?:gk|lk))$/u.test(section)).length, 1, id)
+  }
+  assert.equal(visible.has(fermiAssessmentId), visible.has(fermiGoalId), view.viewId)
+  for (const id of [multiphaseGoal, historicalTwoMotionsGoal, retainedVerticalAssessmentId, retiredMixedMotionAssessmentId]) {
+    assert(!visible.has(id), id)
+  }
+  if (course === 'GK') assert(!visible.has(quantumTaskId), view.viewId)
+  if (course === 'GK' || course === 'LK') {
+    const exams = [...collectDescendants(abiturRootIds[course], canonicalById)].filter(id => canonicalById.get(id)?.examData)
+    assert.equal(exams.length, 8, view.viewId)
+    // The historical tests below retain all eight proposals per course.
+    // Independently derive today's offer from the Physics actions required
+    // by each proposal. Earlier stages are available to both upper courses.
+    const levelByGoal = new Map(coursePlans.blocks.flatMap(block => block.goalIds
+      .filter(id => !block.plannedGoalIds?.includes(id)).map(id => [id, block.level] as const)))
+    const eligible = new Set<string>()
+    for (const id of exams) {
+      const levelsNeeded = new Set<string>()
+      const pending = [id]
+      const visited = new Set<string>()
+      while (pending.length) {
+        const goal = pending.pop()!
+        if (visited.has(goal)) continue
+        visited.add(goal)
+        for (const ref of canonicalById.get(goal)!.requires) {
+          const prerequisite = ref.split(':').at(-1)!
+          if (!canonicalById.has(prerequisite) || Object.values(coursePlans.openingIds).includes(prerequisite)) continue
+          const level = levelByGoal.get(prerequisite)
+          assert(level, prerequisite)
+          levelsNeeded.add(level)
+          pending.push(prerequisite)
+        }
+      }
+      assert(levelsNeeded.size, id)
+      const admitted = [...levelsNeeded].every(level => levels[course.toLowerCase()].includes(level))
+      assert.equal(visible.has(id), admitted, id)
+      if (!admitted) continue
+      eligible.add(id)
+      assert.equal(places(id).includes('physics-extensions'), levelsNeeded.has('X'), id)
+      assert.equal(places(id).includes('physics-q4'), !levelsNeeded.has('X'), id)
+    }
+    assert.equal(eligible.size, course === 'GK' ? 2 : 8, view.viewId)
+    assert.deepEqual(new Set([...offered].filter(id => places(id).includes('physics-abitur'))), eligible, view.viewId)
+  }
+}
+
+for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith('.view.json')).sort()) {
+  const raw = readFileSync(resolve(viewDirectory, filename), 'utf8')
+  const national = filename.startsWith('de-de-gym-')
+  if (national) checkNationalAssessmentProjection(JSON.parse(raw) as CompositionView)
+  // Source collections, course exceptions and their complete counters
+  // are obligations of the edition in which they were reviewed.
+  const view = JSON.parse(national ? physicsViewAtPathA(root, raw) : raw) as CompositionView
+  const previousCounts = counts()
+  const recordDurationCounts = () => {
+    const added = newHesseDurationViewIds.has(view.viewId) ? newDurationCounts
+      : newLandSekIViewIds.has(view.viewId) ? newLandCounts : undefined
+    if (!added) return
+    for (const key of Object.keys(added) as Array<keyof typeof added>) {
+      added[key] += counts()[key] - previousCounts[key]
+    }
+  }
+  const { course, projected, byId, filters, children, visible, ancestorsById } = learnerProjection(view)
   if (quantumTaskLeftViewFiles.has(filename)) {
     assert.equal(course, 'GK', `${view.viewId}: the quantum task left Grundkurs views only`)
     assert(!visible.has(quantumTaskId), `${view.viewId}: the quantum task names the Leistungskurs only (#428)`)
@@ -971,6 +1080,7 @@ for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith
   recordDurationCounts()
 }
 console.log('Physics duration assessment counts:', JSON.stringify({ total: counts(), addedHesseDuration: newDurationCounts, addedLandSekI: newLandCounts }))
+assert.deepEqual(nationalProfiles, new Set(['seki', 'gk', 'lk', 'sekii-gk', 'sekii-lk']))
 const assertCount = (key: keyof typeof newDurationCounts, legacy: number, added: number, message: string): void => {
   assert.equal(counts()[key] - newDurationCounts[key] - newLandCounts[key], legacy, `${message} Preserve the exact existing-view floor.`)
   assert.equal(newDurationCounts[key], added, `${message} Check every additional HE duration obligation.`)

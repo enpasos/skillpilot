@@ -22,6 +22,12 @@ def digest(path):
 def time_unit(node, stage):
     """Interpret only explicit authored time units, not topic text or IDs."""
     label = node.get('label', '')
+    year = re.fullmatch(r'Klasse (\d+)', label)
+    if year and stage == 'SekI':
+        return (stage, 'J' + year[1])
+    semester = re.fullmatch(r'(E[12]) · Einführungsphase|Halbjahr (Q[1-4])', label)
+    if semester and stage == 'SekII':
+        return (stage, semester[1] or semester[2])
     if label.startswith('Einführungsphase'):
         return ('SekII', 'E')
     if re.match(r'^Q[1-4]\b', label):

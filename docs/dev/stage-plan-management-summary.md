@@ -1,8 +1,16 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 17. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
+**Stand vom 18. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
+
+## 18. Dezember 2026 – Physik ohne Land
+
+**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 503 Fachziele in 215 Bausteinen. Acht weitere Ziele sind vorgeschlagen.
+
+**Was können Lernende jetzt zeigen?** Die [33 neuen Abschlussaufgaben](merkliste.md#physik-pruefungswege) schließen die Prüfungslücken für 60 Lernziele. Am Modellauge ermitteln Lernende aus Messwerten, wo ein scharfes Bild entsteht. In der LK-Erweiterung erklären sie, wie ein Dipol dauerhaft Radiowellen aussendet.
+
+**Wo stockt der Weg?** Im GK passen zwei bisherige Abiturvorschläge in Q4. Alle acht LK-Vorschläge verlangen laut Katalog Erweiterungen. Die [Einzelprüfung](merkliste.md) zeigt auch falsch zugeordnete Voraussetzungen.
 
 ## 17. Dezember 2026 – Mathematik ohne Land
 

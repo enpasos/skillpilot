@@ -1,0 +1,106 @@
+{
+  "id": "b718d26a-0a7e-5bf3-b465-5456169e0d79",
+  "shortKey": "canonical_physics_body_surface_signals_assessment_v1",
+  "type": "atomic",
+  "nodeKind": "exam",
+  "title": "Elektrische Signale an der Körperoberfläche",
+  "titleEn": "Electrical signals at the surface of the body",
+  "tags": [
+    "GK",
+    "LK",
+    "Practice",
+    "Assessment",
+    "canonical"
+  ],
+  "weight": 1,
+  "description": "Die lernende Person prüft in zwei Simulationen, wann eine Messung der Nervenleitungsgeschwindigkeit gelingt und was der Verlauf einer EKG-Spannung über einen veränderlichen Herzdipol aussagt.",
+  "descriptionEn": "The learner uses two simulations to assess when a measurement of nerve conduction speed works and what an ECG voltage trace reveals about a changing cardiac dipole.",
+  "requires": [
+    "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+    "2825b528-00ee-52d0-870e-686890cb1195"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityMappingInheritance": "boundary",
+    "applicabilityFromRequires": true
+  },
+  "dimensionTags": {
+    "framework": "canonical-gymnasium-physics",
+    "demandLevel": "AB3",
+    "processCompetencies": [
+      "PK2_MODELLIEREN",
+      "PK3_MATHEMATISIEREN",
+      "PK4_KOMMUNIZIEREN",
+      "PK5_BEWERTEN"
+    ],
+    "guidingIdeas": [
+      "LI_WELLEN",
+      "LI_FELDER",
+      "LI_TECHNIK"
+    ],
+    "phase": "GLOBAL",
+    "area": "Biophysik",
+    "topicCode": "CANONICAL.PHYSICS.BODY.SURFACE.SIGNALS.ASSESSMENT"
+  },
+  "sourceRef": "curricula/DE/Gymnasium/assessments/physik/body-surface-signals-20261218-v1/author-assessment.json",
+  "examData": {
+    "reviewStatus": "draft",
+    "reviewNote": "Independent review and course placement pending.",
+    "coveredGoalIds": [
+      "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+      "2825b528-00ee-52d0-870e-686890cb1195"
+    ],
+    "coveredStrands": [
+      "LI_WELLEN",
+      "LI_FELDER",
+      "LI_TECHNIK"
+    ],
+    "demandLevels": [
+      "AB2",
+      "AB3"
+    ],
+    "taskContent": "Ein Technikmuseum zeigt zwei unabhängige Simulationen. Prüfe die Anzeigen für die Ausstellung. Alle Zahlen gelten nur für die Modelle. Jeder Teil zählt 6 Punkte.\n\n**A. Wie schnell ist der Nervenimpuls?**\n\nIn einem Axonmodell passiert ein Impuls zwei Messstellen im Abstand von $18\\,\\mathrm{cm}$. Die erste meldet ihn bei $t=0$. Das Signal der zweiten Messstelle ist bis $t=3\\,\\mathrm{ms}$ null und springt dann auf $400\\,\\mathrm{\\mu V}$. Die Anzeige berechnet die Geschwindigkeit aus dem Abstand und der Zeit zwischen den Meldungen. Die zweite Meldung erfolgt, sobald der Betrag der Spannung am zweiten Eingang erstmals mindestens $252\\,\\mathrm{\\mu V}$ erreicht.\n\nNur die Leitung zum zweiten Eingang ist einer Störung ausgesetzt. Sie bildet eine ruhende Schleife mit einer Windung im homogenen Innenfeld einer langen Luftspule. Die Schleifenebene steht senkrecht zur Spulenachse. Die Spule hat $1000$ Windungen pro Meter. Ihr Strom steigt von $t=1\\,\\mathrm{ms}$ bis $t=2\\,\\mathrm{ms}$ linear von null auf $0{,}40\\,\\mathrm{A}$. Davor und danach bleibt er konstant. Eine Störspannung der Schleife geht vollständig in die Anzeige ein. Die Simulation ordnet eine Meldung während des Stromanstiegs dessen Beginn zu. Rechne im Modell mit $\\mu_0=1{,}26\\cdot10^{-6}\\,\\mathrm{V\\,s/(A\\,m)}$.\n\nWelchen Bereich darf die Schleifenfläche haben, damit die Anzeige die richtige Geschwindigkeit liefert? Begründe die Grenze einschließlich des Grenzfalls mit einer Abschätzung des Magnetfelds und einer physikalischen Erklärung der Störung. Dem Museum stehen zwei Schleifen mit $3\\,\\mathrm{cm^2}$ bzw. $6\\,\\mathrm{cm^2}$ zur Wahl. Welche Geschwindigkeit zeigt jede Variante an und welche eignet sich?\n\n**B. Eine Lücke im EKG?**\n\nDas zweite Modell beschreibt die elektrische Aktivität des Herzens mit zwei gleich großen, entgegengesetzten Ladungen. Ihr Betrag kann bis auf null sinken. Sie liegen symmetrisch zum Mittelpunkt eines Kreises in einem homogenen Medium. Die Dipolachse verläuft in der Kreisebene. Vier Elektroden auf dem Kreis stehen für Punkte an der Körperoberfläche. Die Simulation gibt ihre Potenziale in $\\mathrm{\\mu V}$ gegenüber demselben Nullpunkt aus. Andere Felder und Messstörungen sind ausgeschlossen.\n\n| Bild | P oben | Q rechts | R unten | S links |\n| --- | ---: | ---: | ---: | ---: |\n| 1 | $0$ | $600$ | $0$ | $-600$ |\n| 2 | $600$ | $0$ | $-600$ | $0$ |\n| 3 | $0$ | $-600$ | $0$ | $600$ |\n\nAuf der Tafel steht\n\n$$U_{QS}=\\varphi_Q-\\varphi_S\\quad\\longrightarrow\\quad(+1200,\\ 0,\\ -1200)\\,\\mathrm{\\mu V}.$$\n\n„Im zweiten Bild ist der elektrische Dipol verschwunden.“\n\nDeute die Rechnung und prüfe die Aussage mit einer zweiten Elektrodenpaarung. Erkläre den Verlauf der EKG-Spannung durch die Ausrichtung des Dipols in den drei Bildern. Beschreibe für Bild 2 eine ganze Äquipotenziallinie in der Kreisebene und begründe ihren Verlauf. Welche räumliche Information über die elektrische Aktivität des Herzens geht beim Übergang zu einem einzigen Dipol verloren?",
+    "taskContentEn": "A technology museum has two independent simulations. Check the displays for the exhibition. All figures apply only to the models. Each part is worth 6 points.\n\n**A. How fast is the nerve impulse?**\n\nIn a model axon, an impulse passes two sensors $18\\,\\mathrm{cm}$ apart. The first detects it at $t=0$. The signal from the second sensor is zero until $t=3\\,\\mathrm{ms}$, when it jumps to $400\\,\\mathrm{\\mu V}$. The display calculates the speed from the distance and the time between detections. The second detection occurs as soon as the magnitude of the voltage at the second input first reaches or exceeds $252\\,\\mathrm{\\mu V}$.\n\nOnly the lead to the second input is subject to interference. It forms a stationary single-turn loop in the uniform field inside a long air-core solenoid. The plane of the loop is perpendicular to the solenoid axis. The solenoid has $1000$ turns per metre. Its current rises linearly from zero to $0{,}40\\,\\mathrm{A}$ between $t=1\\,\\mathrm{ms}$ and $t=2\\,\\mathrm{ms}$. It is constant before and after the rise. The full interference voltage of the loop contributes to the reading. The simulation timestamps any detection during the rise at the start of the rise. In this model use $\\mu_0=1{,}26\\cdot10^{-6}\\,\\mathrm{V\\,s/(A\\,m)}$.\n\nWhat range of loop areas allows the display to show the correct speed? Justify the limit, including the case of equality, by estimating the magnetic field and explaining the physics of the interference. The museum has two loops to choose from, one of $3\\,\\mathrm{cm^2}$ and one of $6\\,\\mathrm{cm^2}$. What speed does each version display and which is suitable?\n\n**B. A gap in the ECG?**\n\nThe second model represents the electrical activity of the heart by two charges of equal magnitude and opposite sign. Their magnitude can drop to zero. They are placed symmetrically about the centre of a circle in a uniform medium. The dipole axis lies in the plane of the circle. Four electrodes on the circle represent points on the surface of the body. The simulation gives their potentials in $\\mathrm{\\mu V}$ relative to the same reference. There are no other fields or measurement disturbances.\n\n| Frame | P top | Q right | R bottom | S left |\n| --- | ---: | ---: | ---: | ---: |\n| 1 | $0$ | $600$ | $0$ | $-600$ |\n| 2 | $600$ | $0$ | $-600$ | $0$ |\n| 3 | $0$ | $-600$ | $0$ | $600$ |\n\nThe display panel reads\n\n$$U_{QS}=\\varphi_Q-\\varphi_S\\quad\\longrightarrow\\quad(+1200,\\ 0,\\ -1200)\\,\\mathrm{\\mu V}.$$\n\n“The electric dipole has disappeared in the second frame.”\n\nInterpret the calculation and test the claim using a second pair of electrodes. Explain the ECG voltage over the three frames in terms of the orientation of the dipole. Describe one entire equipotential line in the plane of the circle for frame 2 and justify its shape and position. What spatial information about the electrical activity of the heart is lost when it is represented by a single dipole?",
+    "solutionContent": "**A.** Die kleinere Schleife eignet sich. Für die lange Luftspule mit $n=1000\\,\\mathrm{m^{-1}}$ wächst das Feld während des Stromanstiegs um\n$$\\Delta B=\\mu_0 n\\,\\Delta I=5{,}04\\cdot10^{-4}\\,\\mathrm{T}.$$\nDas Feld durchsetzt die Fläche $A$ senkrecht. Der magnetische Fluss $\\Phi=BA$ wächst daher gleichmäßig. Seine Änderung induziert eine Spannung in der Schleife. Bei konstantem Strom vor und nach dem Anstieg bleibt der Fluss konstant und die Störspannung verschwindet. Während des Anstiegs gilt für eine Windung\n$$|U_{\\mathrm{ind}}|=\\frac{|\\Delta\\Phi|}{\\Delta t}=A\\cdot0{,}504\\,\\mathrm{T/s}.$$\nDer Betrag muss unter der Meldeschwelle bleiben. Daraus folgt\n$$A<\\frac{252\\cdot10^{-6}\\,\\mathrm{V}}{0{,}504\\,\\mathrm{T/s}}=5\\cdot10^{-4}\\,\\mathrm{m^2}=5\\,\\mathrm{cm^2}.$$\nJede kleinere Schleifenfläche ist geeignet. Bei Gleichheit kommt es bereits zur verfrühten Meldung.\n\nFür $3\\,\\mathrm{cm^2}$ beträgt die Störspannung dem Betrag nach $151{,}2\\,\\mathrm{\\mu V}$. Erst der Impuls löst die Meldung aus. Die Anzeige stimmt mit $0{,}18\\,\\mathrm{m}/(0{,}003\\,\\mathrm{s})=60\\,\\mathrm{m/s}$. Für $6\\,\\mathrm{cm^2}$ genügen schon die $302{,}4\\,\\mathrm{\\mu V}$ der Störung. Der falsche Ankunftszeitpunkt ergibt $0{,}18\\,\\mathrm{m}/(0{,}001\\,\\mathrm{s})=180\\,\\mathrm{m/s}$.\n\n**B.** Die Tafel gibt die Potenzialdifferenz von Q gegenüber S richtig wieder. Der positive Pol liegt vom Mittelpunkt aus gesehen zuerst rechts in Richtung Q, im zweiten Bild oben in Richtung P und zuletzt links in Richtung S. Der negative Pol liegt jeweils gegenüber. Das Potenzial bei Q ist damit zuerst höher als bei S, dann gleich und zuletzt niedriger. So wechselt die Spannung der waagerechten Elektroden von positiv über null zu negativ.\n\nIn Bild 2 ist die ganze Gerade durch Q und S die Mittelsenkrechte der Verbindung beider Ladungen. Jeder ihrer Punkte ist gleich weit von beiden entfernt. Die Potenzialbeiträge der entgegengesetzten Ladungen heben sich dort auf. Auf dieser Äquipotenziallinie ist das Potenzial null. Gleichzeitig gilt $U_{PR}=600\\,\\mathrm{\\mu V}-(-600\\,\\mathrm{\\mu V})=1200\\,\\mathrm{\\mu V}$. Der Dipol ist also noch da. Das Modell fasst die elektrische Aktivität zu einem einzigen Dipol zusammen. Es zeigt etwa nicht, welche räumlich getrennten Bereiche gleichzeitig zur Gesamtwirkung beitragen.",
+    "solutionContentEn": "**A.** The smaller loop is suitable. For the long air-core solenoid with $n=1000\\,\\mathrm{m^{-1}}$, the field increases during the current rise by\n$$\\Delta B=\\mu_0 n\\,\\Delta I=5{,}04\\cdot10^{-4}\\,\\mathrm{T}.$$\nThe field is perpendicular to the loop of area $A$. The magnetic flux $\\Phi=BA$ therefore increases at a constant rate. The change in flux induces a voltage in the loop. With constant current before and after the rise, the flux is constant and the interference voltage vanishes. During the rise, for one turn,\n$$|U_{\\mathrm{ind}}|=\\frac{|\\Delta\\Phi|}{\\Delta t}=A\\cdot0{,}504\\,\\mathrm{T/s}.$$\nThe magnitude must stay below the detection threshold. This gives\n$$A<\\frac{252\\cdot10^{-6}\\,\\mathrm{V}}{0{,}504\\,\\mathrm{T/s}}=5\\cdot10^{-4}\\,\\mathrm{m^2}=5\\,\\mathrm{cm^2}.$$\nAny smaller loop area works. Equality already causes an early detection.\n\nFor $3\\,\\mathrm{cm^2}$ the interference voltage has magnitude $151{,}2\\,\\mathrm{\\mu V}$. Only the impulse triggers detection. The display correctly shows $0{,}18\\,\\mathrm{m}/(0{,}003\\,\\mathrm{s})=60\\,\\mathrm{m/s}$. For $6\\,\\mathrm{cm^2}$ the interference alone reaches $302{,}4\\,\\mathrm{\\mu V}$ and triggers detection. Using the false arrival time, the display gives $0{,}18\\,\\mathrm{m}/(0{,}001\\,\\mathrm{s})=180\\,\\mathrm{m/s}$.\n\n**B.** The panel correctly gives the potential difference at Q relative to S. The positive pole is initially on the right towards Q, then at the top towards P in frame 2, and finally on the left towards S. The negative pole is opposite in each case. The potential at Q is therefore higher than at S, then equal and finally lower. This explains why the voltage across the horizontal pair goes from positive through zero to negative.\n\nIn frame 2 the entire line through Q and S is the perpendicular bisector of the segment joining the two charges. Every point on this line is equidistant from them. The potential contributions of the opposite charges cancel there. The potential on this equipotential line is zero. At the same time, $U_{PR}=600\\,\\mathrm{\\mu V}-(-600\\,\\mathrm{\\mu V})=1200\\,\\mathrm{\\mu V}$. So the dipole is still present. The model reduces electrical activity to a single dipole. For instance, it cannot show which separate regions contribute simultaneously to the overall effect.",
+    "scoring": {
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "steps": [
+        {
+          "id": "A",
+          "points": 6,
+          "description": "Drei Nachweise. (1) Die Magnetfeldänderung oder ihre Rate aus dem Spulenmodell abschätzen. (2) Die Induktion über die zeitliche Flussänderung in der Schleife erklären und daraus die Bedingung $A<5\\,\\mathrm{cm^2}$ ableiten. Die strikte Grenze muss erkennbar sein, denn Gleichheit löst aus. (3) Für beide Flächen aus der Meldeschwelle die richtige oder vorzeitige Meldung begründen und beide Anzeigewerte herleiten. Die passende Variante muss daraus hervorgehen. Ein Vergleich mit der Flächengrenze genügt anstelle einzelner Störspannungen. Ein zusammengefasster Rechenweg über die Stromänderung zählt, wenn Feld und Fluss darin erkennbar sind. Alle drei Nachweise ergeben 6 Punkte. Sonst je 1 Punkt pro vollständigem und 0,5 pro teilweise richtigem Nachweis, 0 bei fehlendem oder ganz falschem Nachweis. Bloßes Abschreiben der Vorgaben zählt nicht. Ein ungelöster Widerspruch macht den betreffenden Nachweis unvollständig. Gleichwertige Wege und Belege an jeder Stelle der Abgabe zählen voll. Bei schlüssigem Vorgehen bleiben die Nachweise trotz einzelner Rechen- oder Schreibversehen gültig. Je unabhängigem Versehen 0,5 Punkte abziehen, mindestens 0 Punkte für den Teil. Folgerichtig weitergeführte Fehler nicht erneut abziehen.",
+          "descriptionEn": "Three requirements. (1) Estimate the change in magnetic field or its rate from the solenoid model. (2) Explain induction in terms of the changing flux through the loop and derive the condition $A<5\\,\\mathrm{cm^2}$. The strict limit must be clear because equality triggers detection. (3) For each area, use the detection threshold to justify correct or early detection and derive both displayed speeds. The suitable version must be clear. Comparison with the area limit suffices in place of individual interference voltages. A combined calculation using the change in current counts if it accounts for field and flux. Award 6 points for all three requirements. Otherwise give 1 point per complete requirement, 0.5 for a partly correct one and 0 for an absent or entirely incorrect one. Merely copying the given data earns no credit. An unresolved contradiction makes that requirement incomplete. Give full credit for equivalent methods and evidence anywhere in the submission. Isolated arithmetic or transcription slips in sound reasoning leave the requirements met. Deduct 0.5 points per independent slip, with a minimum score of 0 for the part. Do not penalise consistent follow-through again."
+        },
+        {
+          "id": "B",
+          "points": 6,
+          "description": "Drei Nachweise. (1) Die angegebene Potenzialdifferenz mit ihren Vorzeichen in allen drei Bildern durch die jeweilige Polung des Dipols erklären. (2) In Bild 2 eine ganze Äquipotenziallinie physikalisch begründen, etwa die Mittelsenkrechte über gleiche Abstände und sich aufhebende Beiträge. Zwei gleiche Tabellenwerte allein reichen nicht. (3) Die Behauptung in Bild 2 durch eine weitere Elektrodenpaarung mit verschiedener Potenzialhöhe widerlegen und einen konkreten räumlichen Informationsverlust des Einzeldipols nennen. Jede schlüssige Paarung und Polung zählt. Eine begründete Ungleichheit der Potenziale reicht auch ohne Differenzwert. Eine bloße Behauptung ohne Gegenbeleg und ohne konkreten Informationsverlust ergibt für (3) 0 Punkte. Alle drei Nachweise ergeben 6 Punkte. Sonst je 1 Punkt pro vollständigem und 0,5 pro teilweise richtigem Nachweis, 0 bei fehlendem oder ganz falschem Nachweis. Bloßes Abschreiben der Vorgaben zählt nicht. Ein ungelöster Widerspruch macht den betreffenden Nachweis unvollständig. Gleichwertige Wege und Belege an jeder Stelle der Abgabe zählen voll. Bei schlüssigem Vorgehen bleiben die Nachweise trotz einzelner Rechen- oder Schreibversehen gültig. Je unabhängigem Versehen 0,5 Punkte abziehen, mindestens 0 Punkte für den Teil. Folgerichtig weitergeführte Fehler nicht erneut abziehen.",
+          "descriptionEn": "Three requirements. (1) Explain the given potential difference and its sign in all three frames in terms of the dipole polarity in each. (2) Physically justify an entire equipotential line in frame 2, for example the perpendicular bisector using equal distances and cancelling contributions. Two equal table entries alone do not suffice. (3) Disprove the claim in frame 2 using another electrode pair at unequal potentials and identify a specific loss of spatial information in the single-dipole model. Accept any valid pair and consistent polarity. A justified inequality of potentials suffices without a numerical difference. A bare assertion with neither a counterexample nor a specific loss of information earns 0 for (3). Award 6 points for all three requirements. Otherwise give 1 point per complete requirement, 0.5 for a partly correct one and 0 for an absent or entirely incorrect one. Merely copying the given data earns no credit. An unresolved contradiction makes that requirement incomplete. Give full credit for equivalent methods and evidence anywhere in the submission. Isolated arithmetic or transcription slips in sound reasoning leave the requirements met. Deduct 0.5 points per independent slip, with a minimum score of 0 for the part. Do not penalise consistent follow-through again."
+        }
+      ]
+    },
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/physik/body-surface-signals-20261218-v1/author-assessment.json"
+  }
+}

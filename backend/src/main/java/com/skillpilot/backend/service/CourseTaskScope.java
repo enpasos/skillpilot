@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
@@ -97,6 +98,12 @@ public final class CourseTaskScope {
     public static Set<String> notOffered(Collection<LearningGoal> goals, String course,
             Function<String, LearningGoal> definitions, Predicate<LearningGoal> ownSubject,
             BiPredicate<LearningGoal, String> inCourse) {
+        return notOffered(goals, course, definitions, ownSubject, inCourse, Map.of());
+    }
+
+    static Set<String> notOffered(Collection<LearningGoal> goals, String course,
+            Function<String, LearningGoal> definitions, Predicate<LearningGoal> ownSubject,
+            BiPredicate<LearningGoal, String> inCourse, Map<String, NationalCourseTargets.Block> blocks) {
         Set<String> excluded = new LinkedHashSet<>();
         if (course == null || goals == null) return excluded;
         List<LearningGoal> tasks = new ArrayList<>();
@@ -118,7 +125,34 @@ public final class CourseTaskScope {
                 }
             }
         }
+        // A reviewed national target can satisfy the requirements of its own block's closing exam.
+        // Apply this after the fixpoint so no other task gains access through the closing exam.
+        if (!blocks.isEmpty() && !excluded.isEmpty()) {
+            Set<String> teaching = new HashSet<>();
+            for (LearningGoal goal : goals) {
+                if (NationalCourseTargets.teachingTarget(goal)) teaching.add(goal.getId());
+            }
+            for (LearningGoal task : tasks) {
+                var block = blocks.get(task.getId());
+                if (block != null && excluded.contains(task.getId()) && closingExam(task, block, teaching)) {
+                    excluded.remove(task.getId());
+                }
+            }
+        }
         return excluded;
+    }
+
+    /** Coverage identifies the closing exam. Its direct requirements must independently belong to the block. */
+    private static boolean closingExam(LearningGoal task, NationalCourseTargets.Block block, Set<String> teaching) {
+        var exam = task.getExamData();
+        if (!"exam".equals(task.getNodeKind()) || exam == null || !"released".equals(exam.getReviewStatus())
+                || !teaching.containsAll(block.teaching())) return false;
+        List<String> covered = exam.getCoveredGoalIds();
+        if (covered == null || covered.size() != block.teaching().size()
+                || !block.teaching().equals(new HashSet<>(covered))) return false;
+        List<String> required = task.getRequires();
+        return required != null && required.size() == new HashSet<>(required).size()
+                && block.teaching().containsAll(required) && required.stream().anyMatch(block.reviewed()::contains);
     }
 
     /** The direct requirements of a goal within its own subject, a required cluster read as its atomic goals (E1). */

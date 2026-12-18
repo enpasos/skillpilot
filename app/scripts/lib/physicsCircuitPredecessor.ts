@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { basename, resolve } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import type { CompositionChildOrder, CompositionView, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
 
 type CircuitDelta = {
@@ -42,36 +43,41 @@ export function physicsContainmentBeforeCircuits(repoRoot: string, goals: Readon
 }
 
 // Compare the previous edition independently of the Python authoring pass.
-// Only the first preparation marker for each obsolete maths prerequisite left.
+// Only the first preparation marker for each obsolete prerequisite left.
 // Every section, role, reference, sibling order and other flag remains byte-bound.
-function restoreMathPreparations(view: CompositionView): string {
+function restoreCoursePreparations(view: CompositionView): string {
   const missing = new Set([
     '26f668a0-6425-5466-9cf7-6295dd189005',
     'e331a425-e9c6-46eb-89cb-dedf72857974',
   ])
-  // In lower secondary school, centripetal force still needs natural powers.
-  const usesCentripetalForce = (nodes: CompositionViewNode[]): boolean => nodes.some(node =>
-    node.kind === 'structure' ? usesCentripetalForce(node.children)
-      : node.kind !== 'landscapeEntry' && node.goalId === 'e918b31f-6f39-5dee-ade6-3617080fb24f')
-  if (view.scope.stage === 'SekI' && !usesCentripetalForce(view.rootNodes)) {
+  // The same old target may be a preparation elsewhere. Restore a
+  // marker only where the consumer was actually taught and its former
+  // requirement is in the support inventory of this course.
+  const active = new Set<string>()
+  const support = new Set<string>()
+  function inspect(nodes: CompositionViewNode[]) {
+    for (const node of nodes) {
+      if (node.kind === 'structure') inspect(node.children)
+      else if (node.kind !== 'landscapeEntry') {
+        if (node.projectionRole === 'prerequisiteOnly') support.add(node.goalId)
+        if (node.projectionRole !== 'prerequisiteOnly' || node.acquisitionPlacement) active.add(node.goalId)
+      }
+    }
+  }
+  inspect(view.rootNodes)
+  const centripetal = 'e918b31f-6f39-5dee-ade6-3617080fb24f'
+  if (view.scope.stage === 'SekI' && !active.has(centripetal) && !support.has(centripetal)) {
     missing.add('d658e26a-e351-4bca-824e-f346deaa87c5')
   }
-  // The new direct prerequisite for powers changes the transitive
-  // reduction of one board in each national course. Undo exactly one pair.
-  const board = 'physics-required-preparation-physics-' + (view.scope.stage === 'SekII' ? 'e-phase' : 'seki')
-  let restored = 0
+  for (const [consumer, prior] of [
+    ['727d0946-7019-50ed-8fc6-85db12508733', 'b05da028-65e4-5cd1-a13c-6c1a95b6dfdf'],
+    ['d7244ce4-5409-58d1-a1b4-bfae35f391e1', 'ce89fa04-bbd8-53b2-be01-812e3b3044ed'],
+    ['6d323d54-0aee-55d0-a9e1-ef2efdea0346', 'ad62f563-4fee-5399-8d9c-03a214658aa9'],
+  ]) {
+    if (active.has(consumer) && support.has(prior)) missing.add(prior)
+  }
   function visit(nodes: CompositionViewNode[]) {
     for (const node of nodes) {
-      if (view.viewId.startsWith('de-de-gym-') && node.kind === 'structure' && node.id === board) {
-        const prefix = 'physics-canonical-board-topic-' + board + '-'
-        const pairs = node.childOrder?.after.filter(row =>
-          row.unit === prefix + '8dd5199b-f614-4ebd-8819-b5ff37326524-4bc7e415bf'
-          && row.after === prefix + '8dd5199b-f614-4ebd-8819-b5ff37326524-d014778ab1')
-        assert(pairs && pairs.length === 1, view.viewId)
-        pairs[0].unit = prefix + 'de39c9fe-5940-4320-aca8-2be85d6ada8f'
-        pairs[0].after = prefix + '86862fe1-d1cc-40b6-b250-0858df508abc-262ab3b436'
-        restored++
-      }
       if (node.kind === 'structure') visit(node.children)
       if (node.kind !== 'goalEntry' || !missing.delete(node.goalId)) continue
       assert.equal(node.projectionRole, 'prerequisiteOnly', node.goalId)
@@ -80,14 +86,13 @@ function restoreMathPreparations(view: CompositionView): string {
     }
   }
   visit(view.rootNodes)
-  assert.equal(restored, view.viewId.startsWith('de-de-gym-') ? 1 : 0, view.viewId)
   assert.equal(missing.size, 0, view.viewId)
   return JSON.stringify(view, null, 2) + '\n'
 }
 
-/** Invert the preorder changes of CircuitProjection.source for an exact Path A view.
- * The two offer receipts bind the input and output separately, including sibling order. */
-export function physicsViewBeforeCircuits(repoRoot: string, raw: string): string {
+// Bind all five national predecessors to the same edition as the Land
+// projections. Both saved-plan lookup and these checks read the same bytes.
+export function physicsViewAtPathA(repoRoot: string, raw: string): string {
   const view = JSON.parse(raw) as CompositionView
   const read = (path: string) => readFileSync(resolve(repoRoot, path), 'utf8')
   const receipt = (edition: string) => read(units + edition + '-v1/k4-current-offer.successor.actual.json')
@@ -99,8 +104,35 @@ export function physicsViewBeforeCircuits(repoRoot: string, raw: string): string
   assert(index >= 0, view.viewId)
   const binding = current.viewBindings[index]
   assert.equal(JSON.stringify(view, null, 2) + '\n', raw, binding.path)
-  assert.equal(sha256(restoreMathPreparations(view)), binding.sha256, binding.path)
+  if (binding.path.includes('/de-de-gym-')) {
+    // The five national courses changed their section tree. Saved plans use
+    // this same archive. The Path A receipt authenticates every original byte.
+    const archive = readFileSync(resolve(repoRoot, 'backend/src/main/resources/curriculum-compatibility/physik-20261217.json.gz'))
+    const saved = JSON.parse(gunzipSync(archive).toString('utf8')) as Record<string, string>
+    assert.deepEqual(Object.keys(saved).sort(), current.viewBindings
+      .filter(row => row.path.includes('/de-de-gym-')).map(row => basename(row.path)).sort())
+    const original = saved[basename(binding.path)]
+    assert.equal(sha256(original), binding.sha256, binding.path)
+    const previous = JSON.parse(original) as CompositionView
+    assert.deepEqual(view.scope, previous.scope, binding.path)
+    assert.equal(view.landscapeId, previous.landscapeId, binding.path)
+    assert.equal(view.viewId, previous.viewId, binding.path)
+    return original
+  }
+  const original = restoreCoursePreparations(view)
+  assert.equal(sha256(original), binding.sha256, binding.path)
+  return original
+}
 
+/** Invert the preorder changes of CircuitProjection.source for an exact Path A view.
+ * The two offer receipts bind the input and output separately, including sibling order. */
+export function physicsViewBeforeCircuits(repoRoot: string, raw: string): string {
+  const view = JSON.parse(physicsViewAtPathA(repoRoot, raw)) as CompositionView
+  const read = (path: string) => readFileSync(resolve(repoRoot, path), 'utf8')
+  const receipt = (edition: string) => read(units + edition + '-v1/k4-current-offer.successor.actual.json')
+  const current = JSON.parse(receipt('path-a')) as OfferReceipt
+  const index = current.viewStates.findIndex(row => row.viewId === view.viewId)
+  const binding = current.viewBindings[index]
   const camera = receipt('camera')
   assert.equal(sha256(camera), '9006ce0fccffce1eb3b503a93689529841d1db1f99e5007d2493e11b9c46c8b5')
   const earlier = JSON.parse(camera) as OfferReceipt

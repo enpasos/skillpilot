@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:5b9095c212adc639b5b489f24397a2488d62ac8f00e7f23b7fdfbe2e4cdc0325",
+  "reviewInputFingerprint": "sha256:23fdbab5e3c2274fe87234b23e870c714090e763989cba3ef6271e9b93121a59",
+  "goalCount": 2,
+  "rounds": {
+    "first": {
+      "campaignId": "physics-kurs-vorwissen-20261217-v1-a",
+      "roundId": "physics-kurs-vorwissen-20261217-v1-first-pass-a",
+      "independenceGroupId": "physics-kurs-vorwissen-20261217-v1-independent-a",
+      "runIds": [
+        "physics-kurs-vorwissen-20261217-v1-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physics-kurs-vorwissen-20261217-v1-b",
+      "roundId": "physics-kurs-vorwissen-20261217-v1-first-pass-b",
+      "independenceGroupId": "physics-kurs-vorwissen-20261217-v1-independent-b",
+      "runIds": [
+        "physics-kurs-vorwissen-20261217-v1-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI Codex::GPT-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 2,
+    "unavailable": 0,
+    "requiresSynthesis": 2
+  },
+  "goals": [
+    {
+      "goalId": "8ea46612-7f0d-4ef4-a732-9428e640ae92",
+      "firstRecordId": "physics-kurs-vorwissen-20261217-v1-first-pass-a.batch-001-codex-8ea46612-7f0d-4ef4-a732-9428e640ae92",
+      "secondRecordId": "physics-kurs-vorwissen-20261217-v1-first-pass-b.batch-001-codex-8ea46612-7f0d-4ef4-a732-9428e640ae92",
+      "firstRunId": "physics-kurs-vorwissen-20261217-v1-first-pass-a.batch-001-codex",
+      "secondRunId": "physics-kurs-vorwissen-20261217-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "revise",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+      "firstRecordId": "physics-kurs-vorwissen-20261217-v1-first-pass-a.batch-001-codex-d8b2b349-b83a-5225-a180-1afe205750cd",
+      "secondRecordId": "physics-kurs-vorwissen-20261217-v1-first-pass-b.batch-001-codex-d8b2b349-b83a-5225-a180-1afe205750cd",
+      "firstRunId": "physics-kurs-vorwissen-20261217-v1-first-pass-a.batch-001-codex",
+      "secondRunId": "physics-kurs-vorwissen-20261217-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

@@ -9,7 +9,7 @@ from unittest.mock import patch
 from progress_sprint_evidence import (ACCELERATION, BLOCK_ASSESSMENT, CAMERA, CAMERA_CHAT, CAMERA_PLANS,
                                       CAMERA_TASK, CAMERA_TRACE, MOTION_CHAT, acceleration_checks,
                                       CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, SUBJECTS, TANGENT, UNITS,
-                                      application_cases, exam_digest, first_measurement_checks, motion_checks,
+                                      application_cases, exam_digest, film_role_label, first_measurement_checks, motion_checks,
                                       PATH_A, PATH_A_CHAT, path_a_checks, path_a_receipts,
                                       review_digest, route_checks, shared_motion_checks)
 
@@ -53,6 +53,18 @@ class SprintEvidenceTest(TestCase):
                            (PATH_A_CHAT, 3)):
             with self.subTest(path=path), patch.dict(changed, {path: None}):
                 self.assertEqual(run(), [True] * keep + [False] * (4 - keep))
+
+    def test_film_counts_follow_the_reviewed_national_stage(self):
+        task = "3c5bfda6-7bce-5857-ba47-51e2f367a034"
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual(film_role_label(lambda path: (root / path).read_bytes(), task),
+                         "10 Angebote mit Film und eigenem Versuch · 104 zur Vorbereitung · 13 ohne diesen Schritt")
+        def previous(path):
+            return task.encode() if path.endswith("seki-physics.view.json") else b""
+
+        self.assertEqual(film_role_label(previous, task),
+                         "8 Angebote mit Film und eigenem Versuch · 107 zur Vorbereitung · 12 ohne diesen Schritt")
+        self.assertIsNone(film_role_label(lambda path: None, task))
 
     def test_acceleration_checks_need_current_scope_review_and_chat(self):
         root = Path(__file__).resolve().parents[1]

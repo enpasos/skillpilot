@@ -33,6 +33,8 @@ import {
 } from './lib/viewLearningUnits'
 import { projectOutLearningUnits } from './learningUnitLayerProjection'
 import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
+import { physicsViewAtPathA } from './lib/physicsCircuitPredecessor'
+import { physicsBeforeCourse } from './lib/physicsCoursePredecessor'
 import { collectViewLearningUnitFindings } from './lib/viewLearningUnitRules'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -423,48 +425,115 @@ assert(compared > 5000, `goal facts compared on every atomic goal of the catalog
 // "Übungen Q2" to "Übungen Q4" move into the topic whose goals they examine and close the phase where they examine several.
 const physicsView = read('curricula/DE/Gymnasium/composition-views/physik/de-he-sekii-gk.view.json') as View
 const physics = landscapes.find(landscape => landscape.landscapeId === physicsView.landscapeId)!
-// The national courses share the stage boundary. An earlier introduction to forces cannot pull a
-// curve, an air resistance model or a video calibration into Sek I ahead of its own prerequisites.
-for (const profile of ['gk', 'lk']) {
-  const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-${profile}.view.json`) as View
-  const projected = projectSourceViewUnitsBoth(physics, view, { graph: catalog, materials })
-  const byId = new Map(projected.learner.units.map(unit => [unit.id, unit]))
-  const placements = projected.learner.taskPlacement!.tasks
-  const tasks = {
-    ['physics-sekii-' + profile]: [
-      '6345871e-eab4-59c1-a3b6-8456ab9bd7df', // Video calibration
-      'b7e366e2-8323-5171-83a1-1f536c2062d8', // Air resistance
-      '0cf2a5b0-8660-578d-8316-2b8a50fbdff7', // Potential and kinetic energy
-      'b4175564-4397-5c08-90ba-4f13231a75ec', // Magnetic field models
-    ],
-    'physics-seki-practice-assessments': [
-      '924e1187-a067-5eb6-8d8d-85525ee6c837', // Conductivity
-      '77257ded-ccf0-521f-8a8c-38c8f85fd3ca', // Presenting electrical safety
-    ],
+// An early introduction to forces cannot pull a later task into Sek I.
+const video = '6345871e-eab4-59c1-a3b6-8456ab9bd7df'
+const airResistance = 'b7e366e2-8323-5171-83a1-1f536c2062d8'
+const energy = '0cf2a5b0-8660-578d-8316-2b8a50fbdff7'
+const magneticField = 'b4175564-4397-5c08-90ba-4f13231a75ec'
+const conductivity = '924e1187-a067-5eb6-8d8d-85525ee6c837'
+const electricalSafety = '77257ded-ccf0-521f-8a8c-38c8f85fd3ca'
+const curve = 'b1808b4c-5e02-5e1f-831f-47ee126e00ee'
+const centripetal = 'accb1d9e-cd48-5983-bcef-9b9bca4a9114'
+const nationalPhysics = (suffix: string) => readFileSync(resolve(root,
+  'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-' + suffix + '.view.json'), 'utf8')
+const physicsHistory = physicsBeforeCourse(root, physics)
+function checkCurveInputs(graph: UnitGraph) {
+  const key = graph.resolve(curve, physics.landscapeId)
+  assert.deepEqual(graph.directAtomicRequires(key), [graph.resolve(centripetal, physics.landscapeId)])
+  assert(graph.reach(key).has(graph.resolve('b77a7e93-22f9-5722-a4cc-f18a149ab030', physics.landscapeId)))
+  assert.equal(graph.reach(key).size, 69)
+}
+
+// Saved plans still use these sections. Replay both subject catalogs and the signed Path A views.
+function checkPublishedPhysics(pathAMath: UnitGraphLandscape) {
+  const prior = physicsHistory.prior
+  const graph = new UnitGraph(landscapes.map(item => item === physics
+    ? { landscapeId: prior.landscapeId, goals: prior.goals }
+    : item.landscapeId === pathAMath.landscapeId ? pathAMath : item))
+  checkCurveInputs(graph)
+  for (const profile of ['gk', 'lk']) {
+    const view = JSON.parse(physicsViewAtPathA(root, nationalPhysics('physics-' + profile))) as View
+    const { learner } = projectSourceViewUnitsBoth(prior, view, { graph, materials })
+    const byId = new Map(learner.units.map(unit => [unit.id, unit]))
+    const placements = learner.taskPlacement!.tasks
+    const tasks = {
+      ['physics-sekii-' + profile]: [video, airResistance, energy, magneticField],
+      'physics-seki-practice-assessments': [conductivity, electricalSafety],
+    }
+    for (const [branch, ids] of Object.entries(tasks)) for (const taskId of ids) {
+      const place = placements.get(taskId)!
+      assert.equal(place.rule, 'stays', view.viewId + '/' + taskId)
+      assert.equal(place.unitId, place.sectionId)
+      let current = place.unitId
+      while (current && current !== branch) current = byId.get(current)?.parentUnitId ?? null
+      assert.equal(current, branch)
+    }
+    // A preparation cannot own the assessment.
+    assert.equal(learner.units.filter(unit => unit.preparationGoalIds.includes(centripetal)).length, 1)
+    const sectionId = 'physics-e-generic-competency-assessments'
+    assert.deepEqual(placements.get(curve), { sectionId, rule: 'staysNoExaminedGoal', unitId: null, examinedGoalIds: [] })
+    assert.deepEqual(learner.units.filter(unit => unit.ownGoalIds.includes(curve)).map(unit => unit.id), [sectionId])
+    let section: string | null = sectionId
+    while (section && section !== 'physics-sekii-' + profile) section = byId.get(section)?.parentUnitId ?? null
+    assert.equal(section, 'physics-sekii-' + profile)
   }
-  for (const [branch, ids] of Object.entries(tasks)) for (const taskId of ids) {
-    const place = placements.get(taskId)!
-    assert.equal(place.rule, 'stays', view.viewId + '/' + taskId)
-    assert.equal(place.unitId, place.sectionId)
-    let current = place.unitId
-    while (current && current !== branch) current = byId.get(current)?.parentUnitId ?? null
-    assert.equal(current, branch)
+}
+
+checkCurveInputs(catalog)
+const physicsBlocks = read('scripts/config/canonical-course-physik.json').blocks as
+  { id: string; level: 'I' | 'E' | 'G' | 'L' | 'X'; taskId?: string }[]
+for (const [suffix, levels] of [
+  ['seki-physics', 'I'], ['sekii-physics-gk', 'EG'], ['sekii-physics-lk', 'EGLX'],
+  ['physics-gk', 'IEG'], ['physics-lk', 'IEGLX'],
+]) {
+  const view = JSON.parse(nationalPhysics(suffix)) as View
+  const { authored, learner } = projectSourceViewUnitsBoth(physics, view, { graph: catalog, materials })
+  const placements = learner.taskPlacement!.tasks
+  const owners = (projection: ViewUnitProjection, id: string) => projection.units.filter(unit => unit.ownGoalIds.includes(id))
+  const absent = (id: string) => {
+    const label = view.viewId + '/' + id
+    assert(!placements.has(id), label)
+    for (const projection of [authored, learner]) {
+      assert.equal(owners(projection, id).length, 0, label)
+      assert(!projection.goalIdsOutsideUnits.includes(id), label)
+    }
   }
-  // Drawing directed quantities is transitive through circular motion. The
-  // direct input is a preparation, so it cannot own the assessment.
-  const curve = 'b1808b4c-5e02-5e1f-831f-47ee126e00ee'
-  const centripetal = 'accb1d9e-cd48-5983-bcef-9b9bca4a9114'
-  const key = catalog.resolve(curve, physics.landscapeId)
-  assert.deepEqual(catalog.directAtomicRequires(key), [catalog.resolve(centripetal, physics.landscapeId)])
-  assert(catalog.reach(key).has(catalog.resolve('b77a7e93-22f9-5722-a4cc-f18a149ab030', physics.landscapeId)))
-  assert.equal(catalog.reach(key).size, 69)
-  assert.equal([...byId.values()].filter(unit => unit.preparationGoalIds.includes(centripetal)).length, 1)
-  const sectionId = 'physics-e-generic-competency-assessments'
-  assert.deepEqual(placements.get(curve), { sectionId, rule: 'staysNoExaminedGoal', unitId: null, examinedGoalIds: [] })
-  assert.deepEqual([...byId.values()].filter(unit => unit.ownGoalIds.includes(curve)).map(unit => unit.id), [sectionId])
-  let section: string | null = sectionId
-  while (section && section !== 'physics-sekii-' + profile) section = byId.get(section)?.parentUnitId ?? null
-  assert.equal(section, 'physics-sekii-' + profile)
+  // Closing a common ancestor leaves the task in its authored section, even when
+  // the examined skills span both stages. Only a move changes its visible owner.
+  const check = (id: string, level: string, section: string, rule: 'stays' | 'moves' | 'closesUnitAbove', unit = section) => {
+    if (!levels.includes(level)) return absent(id)
+    const label = view.viewId + '/' + id
+    const place = placements.get(id)
+    assert(place, label)
+    assert.deepEqual([place.rule, place.sectionId, place.unitId], [rule, section, unit], label)
+    assert.deepEqual(owners(authored, id).map(row => row.id), [section], label)
+    const visible = owners(learner, id)
+    assert.deepEqual(visible.map(row => row.id), [rule === 'moves' ? unit : section], label)
+    const branch = level === 'I' ? 'physics-seki' : 'physics-sekii-' + suffix.slice(-2)
+    assert(visible[0].ancestry.includes(branch), label)
+  }
+  check(conductivity, 'I', 'physics-j9-practice', 'closesUnitAbove', 'physics-seki')
+  check(electricalSafety, 'I', 'physics-j9-practice', 'closesUnitAbove', 'physics-seki')
+  check(video, 'E', 'physics-e1-practice', 'closesUnitAbove', 'physics-e1')
+  check(airResistance, 'E', '41af4dd0-9a2c-566a-acd9-6dfea010c874', 'stays')
+  check(energy, 'E', 'physics-e2-practice', 'closesUnitAbove', levels.includes('I') ? 'physics-root' : 'physics-e2')
+  const fieldBlock = '23a1820e-1e4e-5b41-8df5-6e821ba6b171'
+  if (levels.includes('I')) check(magneticField, 'L', 'physics-q1-practice', 'closesUnitAbove', 'physics-root')
+  else check(magneticField, 'L', 'physics-q1-practice', 'moves', fieldBlock)
+
+  // Circular motion is now taught in E1. The curve follows that regular target.
+  const circularMotion = '2bc4e833-480f-59f4-a845-ba1d472af754'
+  check(curve, 'E', 'physics-e1-practice', 'moves', circularMotion)
+  if (levels.includes('E')) {
+    assert.deepEqual(placements.get(curve)!.examinedGoalIds, [centripetal])
+    assert.deepEqual(owners(learner, centripetal).map(row => row.id), [circularMotion])
+    assert(!learner.units.some(unit => unit.preparationGoalIds.includes(centripetal)))
+  }
+  for (const { goalId } of physicsHistory.assessments) {
+    const matches = physicsBlocks.filter(block => block.taskId === goalId)
+    assert.equal(matches.length, 1, goalId)
+    check(goalId, matches[0].level, matches[0].id, 'stays')
+  }
 }
 
 const he = projectSourceViewUnitsBoth(physics, physicsView, { graph: catalog, materials })
@@ -1099,6 +1168,8 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
   }
 }
 assert(views >= 16, `Hessian views compared (${views})`)
+
+checkPublishedPhysics(previousMath)
 
 // 6. The linear algebra course has no composition view: nothing moves.
 const course = read('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json') as SkillLandscape

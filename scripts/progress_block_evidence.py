@@ -25,6 +25,7 @@ def accepted(subject, block, tasks, read):
     task = evidence.get("task") or {}
     if (not author or not reviewer or author == reviewer
             or review.get("outcome") != "passed" or review.get("blockers") != []
+            or task.get("id") != block.get("taskId")
             or (task.get("id"), "released") not in tasks
             or review.get("inputsSha256") != inputs_sha256(subject, block)):
         return False
