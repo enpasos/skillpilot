@@ -7,7 +7,7 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 from progress_block_evidence import inputs_sha256
-from progress_overview import COURSES, GYM, SUBJECTS, fingerprint, overview, provisional, totals
+from progress_overview import COURSES, GYM, SUBJECTS, fingerprint, overview, provisional, sprint_blocks, totals
 
 
 class OverviewTest(TestCase):
@@ -168,3 +168,40 @@ class OverviewTest(TestCase):
         self.rows["Physik"]["blocks"][0]["goalIds"] = ["PQ2-x", "P8-y"]
         self.publish()
         self.assertIsNone(self.get()["delta"])
+
+    def test_sprint_replays_the_overview_and_keeps_missing_blocks_open(self):
+        block = self.rows["Mathematik"]["blocks"][0]
+        block["taskId"] = "exam"
+        evidence = block["evidence"] = {"author": "A", "task": {"id": "exam"}}
+        evidence["review"] = dict(reviewer="B", outcome="passed", blockers=[],
+                                  inputsSha256=inputs_sha256("Mathematik", block),
+                                  report={"path": "report", "sha256": hashlib.sha256(b"ok").hexdigest()})
+        self.files["now:report"] = b"ok"
+        self.publish()
+        goal = dict(kind="first_blocks", blocks=["M8", "missing"], node="2.2")
+        history = [dict(sha=s) for s in ("old", "first", "same", "lost", "changed", "now")]
+        def read(k):
+            sha, path = k.split(":", 1)
+            if k == "changed:report":
+                return b"bad"
+            return self.files.get(k if sha == "old" else "now:" + path)
+
+        objects = Mock(read=read, json=self.files.get)
+
+        def tree(sha, markers):
+            self.assertIn("report", markers)
+            self.assertNotIn(sha, ("old", "now"))
+            files = {k[4:]: k for k in self.files if k.startswith("now:")}
+            if sha == "lost":
+                del files[GYM + "/memory-decks/a.de.json"]
+            if sha == "changed":
+                files["report"] = "changed"
+            return files
+
+        self.files["changed"] = b"bad"
+        overall = self.get()
+        checks = dict(sprint_blocks(history, [goal], "now", overall, tree, objects))
+        self.assertNotIn("old", checks)
+        self.assertEqual(list(checks), ["first", "same", "lost", "changed", "now"])
+        for sha, (_, _, _, cases) in checks.items():
+            self.assertEqual([passed for _, passed, _ in cases], [sha in {"first", "same", "now"}, False])

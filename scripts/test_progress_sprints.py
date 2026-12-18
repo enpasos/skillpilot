@@ -52,6 +52,13 @@ def example():
 
 
 class WeeklySprints(unittest.TestCase):
+    def test_block_goal_needs_every_named_block(self):
+        goal = dict(GOAL, kind="test_blocks", blocks=["a", "b"])
+        report([], at(15), dict(SPRINT, goals=[goal]))
+        for changes in (dict(blocks=[]), dict(blocks=["a", "a"]), dict(target=1), dict(kind="openings")):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                report([], at(15), dict(SPRINT, goals=[dict(goal, **changes)]))
+
     def test_goal_view_keeps_an_active_sunday_report_short(self):
         data = report([state(at(11), 0), state(at(13), 1)], at(13, 12), KICKOFF)
         text = sunday_report(data, {"pathCount": 0, "done": 1, "total": 174,

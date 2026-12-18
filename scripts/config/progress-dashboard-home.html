@@ -462,6 +462,11 @@ $('metrics').addEventListener('click',event=>{
 })
 const pill = (text, tone='') => `<span class="pill ${tone}">${html(text)}</span>`
 function caption(sprint) {
+  const blockGoal = sprint.goals?.length === 1 && sprint.goals[0]
+  if (blockGoal?.blocks && !blockGoal.withdrawn) {
+    if (blockGoal.current == null) return 'Abnahmen noch nicht gemessen'
+    return `${num(blockGoal.current)} von ${num(blockGoal.blocks.length)} ${blockGoal.blocks.length === 1 ? 'Baustein' : 'Bausteinen'} abgenommen`
+  }
   return `${num(sprint.reached)} von ${num(sprint.total)} ${sprint.total === 1 ? 'Ziel' : 'Zielen'} erreicht`
 }
 function cell(label, text) {

@@ -1281,14 +1281,21 @@ def report(plan, head, now=None):
     timeline = history_trees(log, plan, prior_counts(log, plan), phases, flow_products(log, git), now)
     objects = Objects()
     try:
-        attach_checks(timeline, objects)
         goals = learning_goals(log, objects.read, git, now, BERLIN)
         overall = overview(head, datetime.fromtimestamp(now, BERLIN).date(), snapshot("home").get("overview"),
                            ROOT / PREVIEW, git, tree, objects)
         schedule_source = objects.read(f"{head}:{SPRINTS.relative_to(ROOT).as_posix()}")
+        config = json.loads(schedule_source) if schedule_source else {"sprints": []}
+        goals_by_block = [g for row in config["sprints"] for g in row["goals"] if "blocks" in g]
+        extra = {}
+        if goals_by_block:
+            from progress_overview import sprint_blocks
+            for sha, check in sprint_blocks(timeline, goals_by_block, head, overall, tree, objects):
+                extra.setdefault(sha, []).append(check)
+        attach_checks(timeline, objects, extra)
     finally:
         objects.close()
-    schedule = sprints(json.loads(schedule_source) if schedule_source else {"sprints": []}, timeline, now)
+    schedule = sprints(config, timeline, now)
     goals["planning"] = sprint_scenarios(goals, schedule, now, BERLIN)
     root = timeline[-1]["root"]
     for item in walk(root):

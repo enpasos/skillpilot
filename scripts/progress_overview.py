@@ -119,6 +119,47 @@ def totals(blocks):
             sum(bool(b["cards"]) for b in blocks), sum(b["exercises"] for b in blocks)]
 
 
+def measure_at(sha, rows, files, objects, *, published_scope):
+    return measure(rows, files, lambda path: objects.json(files[path]),
+                   lambda path: objects.read(f"{sha}:{path}"), published_scope=published_scope)
+
+
+def sprint_blocks(history, goals, head, overall, tree, objects):
+    """Reuse the overview for today and replay the published evidence at each prior change."""
+    wanted = {key for goal in goals for key in goal["blocks"]}
+    previous = None
+    for point in history:
+        sha = point["sha"]
+        rows = published(sha, objects)
+        if rows is None:
+            continue
+        selected = {b["id"]: b for _, b in rows if b["id"] in wanted}
+        if sha == head:
+            states = overall["blocks"]
+        elif any((b.get("evidence") or {}).get("review") for b in selected.values()):
+            # A report can change independently of its course file or the exercises.
+            reports = [((b.get("evidence") or {}).get("review") or {}).get("report") or {}
+                       for b in selected.values()]
+            markers = [r["path"] for r in reports if isinstance(r.get("path"), str) and r["path"].isprintable()]
+            files = tree(sha, markers)
+            inputs = rows, files
+            if inputs != previous:
+                fingerprint(rows)
+                measured = measure_at(sha, rows, files, objects, published_scope=True)
+                previous = inputs
+            states = measured
+        else:
+            states = []
+        passed = {b["id"] for b in states if b["state"] == 3}
+        for goal in goals:
+            cases = []
+            for key in goal["blocks"]:
+                block = selected.get(key, {})
+                path = block["evidence"]["review"]["report"]["path"] if key in passed else None
+                cases.append((block.get("title", f"Fehlender Baustein {key}"), key in passed, path))
+            yield sha, (goal["node"], goal["kind"], "Unabhängig abgenommene Bausteine", cases)
+
+
 def overview(head, today, previous, preview, git, tree, objects):
     rows = published(head, objects)
     draft = rows is None
@@ -132,16 +173,7 @@ def overview(head, today, previous, preview, git, tree, objects):
     if previous.get("scope", scope) != scope:
         reset = today.isoformat()
 
-    def at(sha, blocks, published_scope):
-        files = tree(sha)
-
-        def read(path):
-            return objects.json(files[path])
-
-        return measure(blocks, files, read, lambda path: objects.read(f"{sha}:{path}"),
-                       published_scope=published_scope)
-
-    blocks = at(head, rows, not draft)
+    blocks = measure_at(head, rows, tree(head), objects, published_scope=not draft)
     since = today - timedelta(days=7)
     cutoff = datetime.combine(since, time(23, 59, 59), ZoneInfo("Europe/Berlin"))
     base = git("rev-list", "--first-parent", "-1", f"--before={cutoff.isoformat()}", head).decode().strip()
@@ -152,7 +184,8 @@ def overview(head, today, previous, preview, git, tree, objects):
         old = published(base, objects)
         then = old if old is not None else rows
         if fingerprint(then) == scope:
-            delta = [a-b for a, b in zip(totals(blocks), totals(at(base, then, old is not None)))]
+            prior = measure_at(base, then, tree(base), objects, published_scope=old is not None)
+            delta = [a-b for a, b in zip(totals(blocks), totals(prior))]
         else:
             reset = today.isoformat()
     return dict(blocks=blocks, day=today.isoformat(), provisional=draft, scope=scope,
