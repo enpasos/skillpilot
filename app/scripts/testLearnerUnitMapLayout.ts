@@ -164,7 +164,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   }
 }
 
-// The shipped linear algebra course, all 41 boards in both directions: the laid-out arrows are, by their two ends,
+// The shipped linear algebra course, all 42 boards in both directions: the laid-out arrows are, by their two ends,
 // exactly the modelled order of the board (the Hasse diagram of `deriveBoardOrder`, derived here from the course data;
 // the opening's arrows on every board that has one, without an arrow that a rule alone would draw to a deck), every
 // arrow is drawn on its own, and an arrow that is alone on its side sits at the middle. With the closing rule every child
@@ -196,7 +196,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   const pair = (edge: { source: string; target: string }) => `${edge.source} -> ${edge.target}`
   const singles: number[] = []
   let arrows = 0
-  assert.equal(units.length, 41)
+  assert.equal(units.length, 42)
   for (const unit of units) {
     const childUnits = units.filter(child => child.parentUnitId === unit.id)
     const openings = ownOf(unit.id).filter(id => goalIndexAll.get(id)!.semanticKind === 'orientation')
@@ -220,7 +220,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
       if (childUnits.length) singles.push(single)
     }
   }
-  assert.equal(arrows, 180, 'the 41 boards of the course draw 180 arrows')
+  assert.equal(arrows, 184, 'the 42 boards of the course draw 184 arrows')
   // Each box of a board that is read at a glance has room for the whole title, on a laptop and on a phone; the boxes of
   // a board without a long title keep the standard size.
   const sixPixels = (text: string) => text.length * 6
@@ -247,13 +247,17 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   assert.equal(cofactors.length, 6)
   assert.deepEqual(cofactors.filter(edge => edge.target === clusterOf('u9-closing-task-cofactors')).map(edge => edge.source).sort(),
     ['u9-inverse-formula', 'u9-cramer', 'u9-volume'].map(clusterOf).sort())
-  // The separate compression goal adds a second entry path on the board of its block.
+  // Compression has its own block since 18 December 2026: its goal leads to the closing task that asks the learner to
+  // reconstruct a signal, and the pseudoinverse leads to its own task on the block of one-sided inverses.
   const compression = clusterOf('u14-signal-compression')
-  const compressionTask = clusterOf('u14-closing-task-compression-pseudoinverse')
-  const compressionBlock = getLearningScopeRelations(course, boardOf('compression-one-sided-inverses-and-the-pseudoinverse'))
+  const compressionTask = clusterOf('u14-closing-task-compression')
+  const compressionBlock = getLearningScopeRelations(course, boardOf('compression-in-a-good-basis'))
   assert.deepEqual(compressionBlock.filter(edge => edge.source === compression).map(edge => edge.target), [compressionTask],
     'compression leads to the assessment that asks the learner to reconstruct a signal')
-  assert.deepEqual(singles, [8, 8, 19, 19, 18, 18, 19, 19], 'sides with a single arrow on the course board and the three part boards')
+  const pseudoinverseBlock = getLearningScopeRelations(course, boardOf('compression-one-sided-inverses-and-the-pseudoinverse'))
+  assert.deepEqual(pseudoinverseBlock.map(edge => edge.target), [clusterOf('u14-closing-task-compression-pseudoinverse')],
+    'the block of one-sided inverses keeps its short key and leads to its own task')
+  assert.deepEqual(singles, [8, 8, 19, 19, 18, 18, 21, 21], 'sides with a single arrow on the course board and the three part boards')
   // The Product Owner's case on the board of Part II: one arrow leaves the cofactor block, to the next block. The goal
   // "Measure areas and volumes", which needs goals of the Gram-Schmidt and the cofactor block, lies in the connecting
   // block, which comes after the Gram-Schmidt block and the last block of the determinant and eigenvalue chain.
@@ -328,5 +332,5 @@ for (const scope of [stage, ...map.entries[stage].children!.filter(id => (map.en
 }
 
 console.log(`Learner unit map layout passed: declared order directs, Rückgriffe are drawn back (RIGHT and DOWN), declared order outranks derived demand, `
-  + `arrows centred on their side and each drawn on its own (synthetic part boards and all 41 boards of the linear algebra course, whose laid-out `
+  + `arrows centred on their side and each drawn on its own (synthetic part boards and all 42 boards of the linear algebra course, whose laid-out `
   + `arrows are the modelled order), real BY Sek I board (${relations.length} relations).`)

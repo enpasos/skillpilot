@@ -119,7 +119,7 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   const needing = all.filter(item => item.needs.length)
   const needed = all.filter(item => item.neededBy.length)
   const crossEdges = all.reduce((sum, item) => sum + item.needs.length, 0)
-  assert.deepEqual([needing.length, needed.length, crossEdges], [81, 64, 120],
+  assert.deepEqual([needing.length, needed.length, crossEdges], [83, 67, 124],
     `linear algebra (${leaves.length} goals): external prerequisites, externally needed goals and distinct connections`)
   const crossings = { siblings: 0, parentAndChild: 0, acrossParts: 0 }
   for (const { id, board, needs } of all) for (const prerequisite of needs) {
@@ -134,7 +134,7 @@ const brief = (fixture: LearningMapFixture, id: string) => {
   }
   // Since the cut into building blocks (17 December 2026) every goal but the openings and decks lies in a building block,
   // the integrating goals of a part included: no connection runs between a part and one of its blocks.
-  assert.deepEqual(crossings, { siblings: 81, parentAndChild: 0, acrossParts: 39 })
+  assert.deepEqual(crossings, { siblings: 85, parentAndChild: 0, acrossParts: 39 })
   assert.deepEqual([Math.max(...all.map(item => item.needs.length)), Math.max(...all.map(item => item.neededBy.length))], [4, 5],
     'no side of a rail in the course needs bundling')
   // Part III combines the continuous system solution, Euler's formula, similarity and discrete difference equations.
@@ -169,4 +169,4 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 }
 
 console.log('Learner map outside connections passed: nested unit paths, backward mark, not-on-map goals, '
-  + 'bundling above six, reverse index once per fixture, linear algebra 81/64/120 and exact authored connections.')
+  + 'bundling above six, reverse index once per fixture, linear algebra 83/67/124 and exact authored connections.')

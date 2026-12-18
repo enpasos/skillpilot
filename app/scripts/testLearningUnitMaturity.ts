@@ -151,9 +151,9 @@ for (const state of ['he', 'be']) {
 
 // The one awarded course. testCourseMap.ts denies each of its six conditions in turn.
 assert(published.awardedM8 && published.landscapeId === course.landscapeId && published.offeringId === course.landscapeId)
-assert.deepEqual([published.acceptedUnits, published.expectedUnits, published.buildingBlocks, published.folders], [41, 41, 37, 4])
-assert.deepEqual([published.verifiedGoals, published.expectedGoals], [114, 114])
-assert.deepEqual([published.assessments, published.hardCheckReadyAssessments], [37, 37])
+assert.deepEqual([published.acceptedUnits, published.expectedUnits, published.buildingBlocks, published.folders], [42, 42, 38, 4])
+assert.deepEqual([published.verifiedGoals, published.expectedGoals], [115, 115])
+assert.deepEqual([published.assessments, published.hardCheckReadyAssessments], [38, 38])
 assert.deepEqual(published.verifiedCardsPerWalk, { manual: 117, autopilot: 117 })
 assert.deepEqual([published.openConditions, published.openUnitIds], [[], []])
 for (const path of ['json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', 'reviews/course-map/review.json',

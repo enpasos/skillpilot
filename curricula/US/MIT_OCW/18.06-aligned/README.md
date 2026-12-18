@@ -6,7 +6,7 @@ The [course quality card](course-quality.md) records the quality of the course: 
 
 ## Structure
 
-The course is cut into 37 building blocks. A building block is one closing task with the at most eight learning goals it examines; it has no opening and no flashcard deck of its own. The blocks sit in two kinds of folders: the course, which holds the refresher and the three parts, and the parts. Only the folders have an opening. Each part ends with its connecting building block, which joins the blocks of the part and holds the part exam, and then with the flashcard deck of the part. The order of the blocks follows the prerequisites of their goals, and the connecting block of a part comes after all other blocks of the part. The points each closing task requires are given after its block.
+The course is cut into 38 building blocks. A building block is one closing task with the at most eight learning goals it examines; it has no opening and no flashcard deck of its own. The blocks sit in two kinds of folders: the course, which holds the refresher and the three parts, and the parts. Only the folders have an opening. Each part ends with its connecting building block, which joins the blocks of the part and holds the part exam, and then with the flashcard deck of the part. The order of the blocks follows the prerequisites of their goals, and the connecting block of a part comes after all other blocks of the part. The points each closing task requires are given after its block.
 
 - **Start Linear Algebra.** The opening of the course: what the course is, how it is learned with the coach, the plan of the refresher, the three parts and the final review, and a first plan of the learner.
 - **Vector arithmetic refresher.** Read and write vector components, compute a displacement from two points, form linear combinations and compute dot products. The short check asks each skill once in reverse and requires 10 of 12 points.
@@ -15,7 +15,7 @@ The course is cut into 37 building blocks. A building block is one closing task 
   - *What elimination reveals*, 12 of 15.
   - *Four ways to multiply matrices*, 13 of 16.
   - *Laws of multiplication and inverses*, 12 of 15.
-  - *Elimination as $A = LU$*, 13 of 16.
+  - *Elimination as $A = LU$*, 17 of 20.
   - *Transposes, permutations and symmetry*, 13 of 16.
   - *Subspaces and the column space*, 12 of 15.
   - *Solvability and the nullspace*, 10 of 12.
@@ -25,7 +25,7 @@ The course is cut into 37 building blocks. A building block is one closing task 
   - *The four subspaces*, 17 of 20.
   - *Matrix spaces, sums and rank one*, 10 of 12.
   - *A graph and its incidence matrix*, 10 of 12. The [graph figure](static/assets/goal-visualizations/mit-1806/incidence-graph.svg) shows the graph of the worked example.
-  - *Connecting Part I*: rebuild a matrix from a right-hand side and the complete solution of its system, solve a system through an invertible factor without multiplying out, and judge general statements about matrices with a reason or a checked counterexample. The *Part I exam* requires 17 of 20 points and links Exam 1 of 2010 and Lecture 13 as practice.
+  - *Connecting Part I*: rebuild a matrix from a right-hand side and the complete solution of its system, solve a system through an invertible factor without multiplying out, and judge general statements about matrices, also about the incidence matrix of a graph and a space of matrices, with a reason or a checked counterexample. The *Part I exam* requires 17 of 20 points and links Exam 1 of 2010 and Lecture 13 as practice.
   - *Flashcards · Part I*, 49 cards.
 - **Part II · Orthogonality, determinants and eigenvalues.** *Start Part II* gives the plan of the part.
   - *Orthogonal vectors and subspaces*, 17 of 20.
@@ -47,14 +47,15 @@ The course is cut into 37 building blocks. A building block is one closing task 
   - *Similar matrices and the Jordan form*, 12 of 15.
   - *The singular value decomposition*, 12 of 15. The [circle and ellipse figure](static/assets/goal-visualizations/mit-1806/svd-circle-ellipse.svg) shows the unit circle of the worked example with its singular vectors and the ellipse it goes to.
   - *Linear transformations, their matrices and a change of basis*, 17 of 20.
-  - *Compression, one-sided inverses and the pseudoinverse*, 17 of 20.
+  - *Compression in a good basis*, 8 of 10.
+  - *One-sided inverses and the pseudoinverse*, 17 of 20.
   - *Complex numbers, complex vectors and Hermitian matrices*, 17 of 20.
   - *Fourier series, the Fourier matrix and the FFT*, 17 of 20.
-  - *Connecting Part III*: compare the eigenvalues and the singular values of a square matrix, decide the long run of $\frac{d\mathbf{u}}{dt} = A\mathbf{u}$ and of $\mathbf{u}_{k+1} = A\mathbf{u}_k$ from the eigenvalues, also complex ones, and find the bases in which the matrix of a linear transformation is simplest. The *Part III exam* requires 17 of 20 points and links Exam 3 of 2010 and Lecture 32 as practice.
+  - *Connecting Part III*: compare the eigenvalues and the singular values of a square matrix, decide the long run of $\frac{d\mathbf{u}}{dt} = A\mathbf{u}$ and of $\mathbf{u}_{k+1} = A\mathbf{u}_k$ from the eigenvalues, also complex ones, and find the bases in which the matrix of a linear transformation is simplest. The *Part III exam* also draws on Markov matrices, the Fourier matrix and compression, requires 17 of 20 points and links Exam 3 of 2010 and Lecture 32 as practice.
   - *Flashcards · Part III*, 37 cards.
 - **Final review.** The course root links Lecture 34, the final course review, and the final exam of 2010 with its solutions as practice for the whole course; the link to the solutions names five places where a printed answer needs a check. The course has no exam of its own.
 
-Each closing task links matching problems of the MIT problem sets and exams as practice; the SkillPilot tasks share their kind of thinking, never their wording or numbers. No 2010 problem set or exam asks about compression, the pseudoinverse, the Fourier matrix or the fast Fourier transform.
+Each closing task except the one on compression links matching problems of the MIT problem sets and exams as practice; the SkillPilot tasks share their kind of thinking, never their wording or numbers. No 2010 problem set or exam asks about compression, the pseudoinverse, the Fourier matrix or the fast Fourier transform.
 
 **One course in two languages.** The course is carried the way the Gymnasium subjects carry German and English: German in the main fields of the goals, building blocks, tasks, rubric steps, links and the decks named by `vocabularySource`, with `locale: de-DE` and the catalog file `US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json`; English in the `*En` fields and the decks named by `vocabularySourceEn`. It is titled „Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)“, in English "Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)". Both languages share the landscape id, the goal ids, the card ids and the learner's mastery; the German interface and a German coach session read the German text, the English interface and an English session the English text. The catalog declares `bilingualCheck: "gate"`, so `npm run check:two-languages` blocks it when an element states other formulas in its two languages or a deck pair differs in its cards. The goal book has two listed editions, the German `us-linear-algebra-mit-1806-aligned-de` and the English `us-linear-algebra-mit-1806-aligned`, and its tab opens the edition of the interface language. The MIT material stays English and linked. A figure with words has its German file at `url` and its English file at `urlEn`; the 80 German files serve 82 goals, and the 32 figures that show only formulas, numbers and symbols serve both languages with one file. Each file has its own review status and, in the [figure QA ledger](goal-visualization-qa.json), its own record per goal and language, bound to its bytes, and each edition of the goal book prints the figures of its language. A release of a figure applies to the file it was given for: the released English files keep `released` in `reviewStatusEn`, and their German files are `pilot` until the Product Owner releases them.
 
@@ -83,7 +84,7 @@ The notes below, the dated licence comparisons further down, the quality cards `
 | U11 | Solving $d\mathbf{u}/dt = A\mathbf{u}$ · Markov matrices and steady states |
 | U12 | Symmetric matrices, $Q\Lambda Q^{\mathrm T}$ and the signs of pivots · Positive definite matrices, ellipses and $A^{\mathrm T}A$ |
 | U13 | Similar matrices and the Jordan form · The singular value decomposition |
-| U14 | Linear transformations, their matrices and a change of basis · Compression, one-sided inverses and the pseudoinverse |
+| U14 | Linear transformations, their matrices and a change of basis · Compression in a good basis · One-sided inverses and the pseudoinverse |
 | U15 | Complex numbers, complex vectors and Hermitian matrices · Fourier series, the Fourier matrix and the FFT |
 | Integrating goals and exam of Part I, II or III | Connecting Part I, II or III |
 

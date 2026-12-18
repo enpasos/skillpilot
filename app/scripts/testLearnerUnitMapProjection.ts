@@ -460,7 +460,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   const programUnits = meta.programUnits as CourseUnit[]
   const clusterByName = new Map((rawGoals as (RawGoal & { shortKey?: string; learningUnit?: unknown })[]).filter(item => item.learningUnit)
     .map(item => [item.shortKey === 'linear-algebra-root' ? 'course' : String(item.shortKey).replace('linear-algebra-', ''), item.id]))
-  assert.equal(clusterByName.size, 41, 'the course, its three parts and 37 building blocks')
+  assert.equal(clusterByName.size, 42, 'the course, its three parts and 38 building blocks')
   const unitIdOf = (name: string) => clusterByName.get(name) ?? name
   const boardOf = (id: string) => fixture.unitEntryIds[`learning-unit:${meta.landscapeId}:${unitIdOf(id)}`]
   const byOrder = (units: CourseUnit[]) => [...units].sort((left, right) => (left.order ?? 0) - (right.order ?? 0))
@@ -516,7 +516,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     assert.equal(entry.courseLevel, level, `${unit.labelEn} is a ${level}`)
     assert.equal(entry.question, level === 'course' ? undefined : unit.promiseEn, `${unit.labelEn}: its big question`)
   }
-  assert.equal(Object.values(fixture.entries).filter(entry => entry.courseLevel === 'block').length, 37, '37 building blocks')
+  assert.equal(Object.values(fixture.entries).filter(entry => entry.courseLevel === 'block').length, 38, '38 building blocks')
   const partChildren = {
     'part-1': ['row-picture-column-picture-and-matrix-form', 'what-elimination-reveals', 'four-ways-to-multiply-matrices',
       'laws-of-multiplication-and-inverses', 'elimination-as-lu', 'transposes-permutations-and-symmetry', 'subspaces-and-the-column-space',
@@ -528,7 +528,8 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
       'eigenvectors-the-characteristic-equation-and-the-trace', 'diagonalization-powers-and-difference-equations', 'connecting-part-ii'],
     'part-3': ['solving-du-dt-equals-au', 'markov-matrices-and-steady-states', 'symmetric-matrices-q-lambda-qt-and-the-signs-of-pivots',
       'positive-definite-matrices-ellipses-and-ata', 'similar-matrices-and-the-jordan-form', 'the-singular-value-decomposition',
-      'linear-transformations-their-matrices-and-a-change-of-basis', 'compression-one-sided-inverses-and-the-pseudoinverse',
+      'linear-transformations-their-matrices-and-a-change-of-basis', 'compression-in-a-good-basis',
+      'compression-one-sided-inverses-and-the-pseudoinverse',
       'complex-numbers-complex-vectors-and-hermitian-matrices', 'fourier-series-the-fourier-matrix-and-the-fft', 'connecting-part-iii'],
   }
   const sorted = buildSortedChildrenMap(course.visibleChildrenByParent, course.goalIndexAll, 'learner', fixture)
@@ -567,18 +568,17 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
       if (fixture.entries[relation.source].kind === 'unit' && fixture.entries[relation.target].kind === 'unit') assert.equal(relation.unitOrder, 'declared')
     }
   }
-  assert.deepEqual(boards.map(parent => unitArrows(boardOf(parent)).length), [3, 21, 10, 11],
-    'the course, Part I, Part II and Part III draw 3, 21, 10 and 11 unit arrows')
+  assert.deepEqual(boards.map(parent => unitArrows(boardOf(parent)).length), [3, 21, 10, 12],
+    'the course, Part I, Part II and Part III draw 3, 21, 10 and 12 unit arrows')
   const step = (parent: string, from: string, to: string) => findRelation(fixture, boardOf(parent), boardOf(from), boardOf(to))
-  // Every declared step of the building blocks carries the demand between them, except three: a part's connecting block
-  // comes after every block that no other follows, also where it needs none of its goals. Such a step is drawn without
-  // atomic provenance.
+  // Every declared step of the building blocks carries the demand between them. A part's connecting block comes after
+  // every block that no other follows; since 18 December 2026 the part exams of Parts I and III also need the goals of
+  // the three blocks whose step into the connecting block once was drawn without atomic provenance.
   const nameOfBoard = (board: string) => [...clusterByName].find(([, id]) => boardOf(id) === board)?.[0] ?? board
   assert.deepEqual(['part-1', 'part-2', 'part-3'].flatMap(parent => (fixture.scopeRelations?.[boardOf(parent)] ?? [])
     .filter(relation => fixture.entries[relation.source].kind === 'unit' && fixture.entries[relation.target].kind === 'unit'
       && relation.provenance.length === 0).map(relation => `${nameOfBoard(relation.source)} -> ${nameOfBoard(relation.target)}`)),
-  ['matrix-spaces-sums-and-rank-one -> connecting-part-i', 'a-graph-and-its-incidence-matrix -> connecting-part-i',
-    'markov-matrices-and-steady-states -> connecting-part-iii'])
+  [])
   assert(step('part-1', 'row-picture-column-picture-and-matrix-form', 'what-elimination-reveals')!.provenance.length > 0,
     'a declared step carries the demand between its two units')
   assert.equal(step('part-1', 'row-picture-column-picture-and-matrix-form', 'laws-of-multiplication-and-inverses'), undefined,
@@ -629,8 +629,8 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   const courseChain = ['u0', 'part-1', 'part-2', 'part-3'].map(boardOf)
   courseChain.slice(0, -1).forEach((child, index) => assert.deepEqual(drawnBy('course').filter(relation => relation.source === child)
     .map(relation => relation.target), [courseChain[index + 1]], `course: exactly one arrow leaves ${fixture.entries[child].title}, to the next unit`))
-  assert.deepEqual(boards.map(parent => drawnBy(parent).length), [4, 22, 11, 15],
-    'the course, Part I, Part II and Part III draw 4, 22, 11 and 15 arrows')
+  assert.deepEqual(boards.map(parent => drawnBy(parent).length), [4, 22, 11, 17],
+    'the course, Part I, Part II and Part III draw 4, 22, 11 and 17 arrows')
   // Every part ends with its connecting building block (its three integrating goals and its exam), which no arrow leaves.
   // The Product Owner's case is "Measure areas and volumes" in Part II, which needs goals of the cofactor block: the
   // connecting block comes after the diagonalization block, so one arrow leaves the cofactor block.
@@ -658,7 +658,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   // A building block has no opening (17 December 2026): its board draws only the requires between its goals, in their
   // order, and its closing task comes last: no arrow leaves it, and every other goal leads somewhere.
   const buildingBlocks = programUnits.filter(unit => !programUnits.some(child => child.parentUnitId === unit.id))
-  assert.equal(buildingBlocks.length, 37)
+  assert.equal(buildingBlocks.length, 38)
   for (const block of buildingBlocks) {
     const drawn = drawnBy(block.id)
     const task = [...ownedBy(block.id)].filter(id => course.goalIndexAll.get(id)!.nodeKind === 'exam')

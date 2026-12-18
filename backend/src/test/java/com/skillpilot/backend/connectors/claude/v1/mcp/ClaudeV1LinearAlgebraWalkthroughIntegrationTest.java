@@ -245,13 +245,13 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
             state = context();
         }
         assertThat(learned).containsExactlyInAnyOrderElementsOf(expected);
-        assertThat(examCount).isEqualTo(37);
+        assertThat(examCount).isEqualTo(38);
         // The openings of the course and its three parts; a building block and the refresher U0 open without one.
         assertThat(openings).isEqualTo(4);
         assertThat(recalled).hasSize(117);
         assertThat(state.path("levelCompletion").path("complete").asBoolean()).as("whole course completion").isTrue();
         // Every ordinary goal and the three part decks.
-        assertThat(state.path("progress").path("masteredGoals").asInt()).isEqualTo(expected.size() + 3).isEqualTo(158);
+        assertThat(state.path("progress").path("masteredGoals").asInt()).isEqualTo(expected.size() + 3).isEqualTo(160);
         if (record) {
             assertThat(backendSources()).as("same backend sources throughout the run").isEqualTo(backendAtStart);
             var files = new TreeMap<String, String>();
@@ -432,9 +432,9 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 expected = 10;
             }
             case "linear-algebra-u3-closing-task-lu" -> {
-                // In the cost question only scaling the dimension was answered.
+                // In the cost question only scaling the dimension was answered (20 points, pass mark 17 since 18 December 2026).
                 missing = Set.of("cost-matrix", "cost-right-side", "cost-reuse");
-                expected = 12.75;
+                expected = 16.75;
             }
             case "linear-algebra-u3-closing-task-permutations" -> {
                 // The exchanges and the lower factor are correct. The upper factor and reconstruction are absent.
@@ -701,7 +701,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 if (autoPilot) {
                     // The learner proves the true claims and omits both counterexamples and the even-order construction.
                     missing = Set.of("judge-column", "judge-four", "judge-even");
-                    expected = 14.5;
+                    expected = 14.75;
                 } else {
                     // The admissible third columns are described, but no concrete matrix B is constructed.
                     missing = Set.of("rebuild-choose");
@@ -721,15 +721,28 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                     expected = 16;
                 }
             }
+            case "linear-algebra-u14-closing-task-compression" -> {
+                if (autoPilot) {
+                    // The orthogonal basis is handled correctly; in the skew basis the single piece comes without a reasoned comparison.
+                    missing = Set.of("comp-single");
+                    partialCredits = Map.of("comp-single", 0.25);
+                } else {
+                    // The skew basis is handled correctly; in the orthogonal basis the kept pair comes without a reasoned comparison.
+                    missing = Set.of("comp-orth-keep");
+                    partialCredits = Map.of("comp-orth-keep", 0.25);
+                }
+                expected = 7.75;
+            }
             case "linear-algebra-u14-closing-task-compression-pseudoinverse" -> {
                 if (autoPilot) {
-                    // Both pseudoinverses and their applications are correct; the signal was never reconstructed.
-                    missing = Set.of("comp-coeffs", "comp-pieces", "comp-pair", "comp-size", "comp-single", "comp-closest", "comp-why");
-                    expected = 14;
-                } else {
                     // The operator and its two projectors are given, but the measured fit and minimum norm are blank.
                     missing = Set.of("pinv-solve", "pinv-shortest");
-                    expected = 16;
+                    expected = 15;
+                } else {
+                    // The least-squares operator is an unevaluated formula; everything else is correct.
+                    missing = Set.of("pinv-left");
+                    partialCredits = Map.of("pinv-left", 0.25);
+                    expected = 15.75;
                 }
             }
             case "linear-algebra-u15-closing-task-complex" -> {

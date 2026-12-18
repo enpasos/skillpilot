@@ -60,8 +60,9 @@ export const reviewContext = (goals: Map<string, LearningGoal>, goalIds: readonl
 export async function reportUnderstanding(indexPath = resolve(reviewDir, 'review-index.json')) {
   const course: Course = read(courseFile)
   const index: { schemaVersion: number; landscapeId: string; reviews: Review[]
-    /** The later independent reading of every goal whose text changed, bound to the text it confirmed. */
-    followUp: { reading: Evidence; goals: Record<string, string> } } = read(indexPath)
+    /** Later independent readings of goals whose text changed, in order, each bound to the texts it confirmed.
+     * A later round binds a goal anew; an earlier round keeps the text it read. */
+    followUp: { reading: Evidence; goals: Record<string, string> }[] } = read(indexPath)
   assert.equal(index.schemaVersion, 2)
   assert.equal(index.landscapeId, course.landscapeId)
   const goals = new Map(course.goals.map(goal => [goal.id, goal]))
@@ -88,8 +89,13 @@ export async function reportUnderstanding(indexPath = resolve(reviewDir, 'review
     return { paths: config.evidenceReviewPaths.map(path => resolve(root, path)),
       pages: new Map(model.pages.map(page => [page.goalId, page.evidenceReview])) }
   }))
-  checkedFile(index.followUp.reading)
-  for (const [id, fingerprint] of Object.entries(index.followUp.goals)) {
+  assert.ok(Array.isArray(index.followUp) && index.followUp.length > 0, 'follow-up readings must be a list of rounds')
+  const followUps = new Map<string, string>()
+  for (const round of index.followUp) {
+    checkedFile(round.reading)
+    for (const [id, fingerprint] of Object.entries(round.goals)) followUps.set(id, fingerprint)
+  }
+  for (const [id, fingerprint] of followUps) {
     assert.ok(scope.has(id), 'follow-up reading of an unknown goal: ' + id)
     assert.equal(fingerprintGoal(goals.get(id)!, atomicityRule), fingerprint, 'the text changed after its follow-up reading: ' + id)
   }

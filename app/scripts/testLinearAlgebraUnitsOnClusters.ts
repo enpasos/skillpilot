@@ -183,6 +183,8 @@ const omissionTrials: Array<{
   { assessment: 'part-1-exam', omitted: ['rebuild-relations', 'rebuild-columns', 'rebuild-check'] },
   { assessment: 'part-1-exam', omitted: ['rebuild-choose'], partialCredit: 0.5 },
   { assessment: 'part-1-exam', omitted: ['factor-general', 'factor-condition'], partialCredit: 0.25 },
+  // Without a concrete solution family through the factors the six steps on C and D keep at most 1.25 together.
+  { assessment: 'part-1-exam', omitted: ['factor-reason', 'factor-special', 'factor-substitute', 'factor-complete', 'factor-general', 'factor-condition'], partialCredit: 1.25 },
   { assessment: 'part-1-exam', omitted: ['judge-column', 'judge-four'], partialCredit: 1.5 },
   { assessment: 'part-1-exam', omitted: ['judge-three', 'judge-four', 'judge-even'] },
   { assessment: 'u10-closing-task-eigenvalues', omitted: ['shift-values', 'shift-vectors'] },
@@ -236,14 +238,17 @@ const omissionTrials: Array<{
   { assessment: 'u14-closing-task-transformations', omitted: ['lin-standard'], partialCredit: 0.75 },
   { assessment: 'u14-closing-task-transformations', omitted: ['mat-matrix'], partialCredit: 0.75 },
   { assessment: 'u14-closing-task-transformations', omitted: ['mat-new'], partialCredit: 0.75 },
-  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['comp-coeffs', 'comp-pieces', 'comp-pair', 'comp-size', 'comp-single', 'comp-closest', 'comp-why'] },
-  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['comp-pair', 'comp-single'], partialCredit: 0.25 },
+  // Compression and the pseudoinverse are two building blocks since 18 December 2026; the pseudoinverse task keeps
+  // its ID and short key, compression has its own task.
+  { assessment: 'u14-closing-task-compression', omitted: ['comp-orth-keep'], partialCredit: 0.25 },
+  { assessment: 'u14-closing-task-compression', omitted: ['comp-single'], partialCredit: 0.25 },
+  { assessment: 'u14-closing-task-compression', omitted: ['comp-pair', 'comp-single'] },
+  { assessment: 'u14-closing-task-compression', omitted: ['comp-coeffs', 'comp-pieces', 'comp-pair', 'comp-size', 'comp-single', 'comp-closest', 'comp-why'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-left'], partialCredit: 0.25 },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-right'], partialCredit: 0.25 },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-solve', 'pinv-shortest'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-solve'], partialCredit: 0.5 },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-matrix', 'pinv-solve'], partialCredit: 0.5 },
-  { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['comp-pair', 'comp-single'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-left', 'pinv-other'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-right', 'pinv-row'] },
   { assessment: 'u14-closing-task-compression-pseudoinverse', omitted: ['pinv-matrix', 'pinv-solve', 'pinv-diag'] },
@@ -266,6 +271,12 @@ const omissionTrials: Array<{
   { assessment: 'u15-closing-task-fourier', omitted: ['fft-split', 'fft-combine'] },
   { assessment: 'u15-closing-task-fourier', omitted: ['fs-norm', 'fs-distance', 'fs-backward', 'fs-built', 'fs-closest'], partialCredit: 0.25 },
 ]
+// The trial above for a missing solution family stands for the cap in `factor-complete`. The Part I exam is the only
+// closing task of solving through an invertible factor.
+const factorFamily = goal('part-1-exam').examData!.scoring.steps.find(step => step.id === 'factor-complete')!
+assert.match(factorFamily.description, /die sechs Schritte zu \$C\$ und \$D\$ in Teilaufgabe 2 zusammen höchstens 1,25 Punkte/)
+assert.match(factorFamily.descriptionEn, /the six steps on \$C\$ and \$D\$ in item 2 together earn at most 1\.25 points/)
+
 // In a real U12 attempt the general formula received extra credit for E even though E was absent.
 const ellipseRules = goal('u12-closing-task-positive-definite').examData!.scoring.steps
 const numericalAxes = ellipseRules.find(step => step.id === 'ell-axes')!
@@ -321,8 +332,11 @@ assert.ok(reaches('part-3-long-run', 'u10-powers'), 'the integrated long-run com
 assert.deepEqual(goal('u12-symmetric-eigenvalues').requires, [goal('u10-trace-determinant').id],
   'the symmetric eigenspace argument starts from characteristic roots, trace and shifted kernels')
 assert.deepEqual(goal('u12-positive-definite').requires, [goal('u12-pivot-signs').id],
-  'the energy test uses pivot signs and proves the reciprocal action locally')
-assert.deepEqual(new Set(goal('u13-singular-values').requires), new Set([goal('u12-spectral-theorem').id, goal('u12-positive-definite').id]),
+  'the energy test uses pivot signs')
+assert.deepEqual(goal('u12-positive-definite-construction').requires, [goal('u12-positive-definite').id],
+  'the construction of positive definite matrices starts from the tests')
+assert.deepEqual(new Set(goal('u13-singular-values').requires),
+  new Set([goal('u12-spectral-theorem').id, goal('u12-positive-definite-construction').id]),
   'an orthonormal eigenbasis of the Gram matrix supplies the singular directions')
 assert.deepEqual(goal('part-3-eigenvalues-singular-values').requires, [goal('u13-svd-four-subspaces').id])
 assert.ok(reaches('part-3-eigenvalues-singular-values', 'u10-shift'),
@@ -335,8 +349,10 @@ assert.deepEqual(new Set(goal('u15-closing-task-fourier').requires),
 const matrix = goal('u14-transformation-matrix')
 assert.deepEqual(goal('u14-closing-task-transformations').examData?.coveredGoalIds,
   [goal('u14-linear-transformations').id, matrix.id])
-const compressionTask = goal('u14-closing-task-compression-pseudoinverse')
-assert.deepEqual(compressionTask.examData?.coveredGoalIds, [compression.id, goal('u14-pseudoinverse').id])
+const compressionTask = goal('u14-closing-task-compression')
+assert.deepEqual(compressionTask.examData?.coveredGoalIds, [compression.id])
+assert.deepEqual(goal('u14-closing-task-compression-pseudoinverse').examData?.coveredGoalIds, [goal('u14-pseudoinverse').id],
+  'the pseudoinverse task keeps its ID and examines only the pseudoinverse')
 assert.deepEqual(course.goals.filter(entry => entry.examData?.coveredGoalIds.includes(compression.id)).map(entry => entry.id),
   [compressionTask.id], 'only the reconstruction assessment directly examines compression')
 assert.ok(!course.goals.some(entry => entry.id === 'dc67c3b4-cfb4-5534-b813-88d34efac40e'),
@@ -345,7 +361,7 @@ assert.ok(!course.goals.some(entry => entry.id === 'dc67c3b4-cfb4-5534-b813-88d3
 assert.equal(course.programUnits, undefined, 'the course declares its units on its clusters (step S2)')
 assert.equal((course as { goalPlacements?: unknown }).goalPlacements, undefined)
 const units = clusterIds(course)
-assert.equal(units.length, 41, 'the course has 41 units: the course, its three parts and 37 building blocks')
+assert.equal(units.length, 42, 'the course has 42 units: the course, its three parts and 38 building blocks')
 const names = { map: mapNames(course, units), de: await bookNames(course, 'de'), en: await bookNames(course, 'en') }
 assert.equal(names.de.pages, names.en.pages, 'both goal-book editions have the same pages')
 // The names: every unit is named by its cluster's title, in the map and in both books, and has its chapter.

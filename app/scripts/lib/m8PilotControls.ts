@@ -12,10 +12,12 @@ const historicalSource = 'curricula/DE/Gymnasium/quality/learning-units/math-phy
 const historicalMaterial = '512a49343ded5ba8659205f8fb6df19ca682833a5e5765ed4e87d76986ee53c0'
 const accelerationTask = 'f13ca187-b680-5f47-b4ad-76bd474bd8a2'
 const matrixTask = '4ed1678a-bca3-59e1-931a-6d1588057100'
-const compressionTask = '3781448c-9a53-5143-92fe-7d20005d204d'
+const pseudoinverseTask = '3781448c-9a53-5143-92fe-7d20005d204d'
+const compressionTask = '1976e0ca-dfde-58d4-badd-6320534f23cf'
 const areaGoal = '1e459a1b-4159-5049-84eb-9928129c1610'
 const matrixGoal = 'c867d5d7-2d00-5a4d-88b7-eea861922b90'
 const compressionGoal = 'f462f7d5-2221-5de3-a0f2-fd7ad66dcff6'
+const pseudoinverseGoal = 'ba4e43fb-ca69-545c-b20d-5821e155e99c'
 
 // Bind both language editions and the scored steps to the readings below.
 // These are pilot-review hashes. They have no effect on a learner's receipt.
@@ -24,7 +26,8 @@ const reviewedMaterials: Record<string, string> = {
   [sliderTask]: 'a3c5842e3cbb8adba4a6ec2d9bbb3d0d7b817e7c64d757aeae2e0f2976beaa6e',
   [accelerationTask]: 'ee8df70c6cc77906c88ae1132385c545e139f7ac967467eb3f6b7bc873bec097',
   [matrixTask]: '26cd3223de2b3c350e839378e0496215a4f5a00bb68bedaa59c41c42f296e1e3',
-  [compressionTask]: 'd592f4521045b3b871fa7038a1f84ea9ee4622247696c02d2087971c901a49e3',
+  [pseudoinverseTask]: '0ba9191c0d6c471864a39397eaf4d16f38e8454c317c0b5b34adec99039c73bc',
+  [compressionTask]: '3516fe3eb6d73bbc2776f95e585300af208b7bb499bd6fbf4e82df150a5af338',
 }
 
 function reviewedTask(catalog: SkillLandscape, offered: ReadonlySet<string>, id: string) {
@@ -155,12 +158,13 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
   assert.equal(physics.landscapeId, '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a')
   assert.equal(algebra.landscapeId, '3bdc6a37-9468-50ab-aee4-0a6180db477b')
   for (const id of [measurementGoal, areaGoal]) assert(physicsOffered.has(id), `Missing physics goal: ${id}`)
-  for (const id of [matrixGoal, compressionGoal]) assert(algebraOffered.has(id), `Missing U14 goal: ${id}`)
+  for (const id of [matrixGoal, compressionGoal, pseudoinverseGoal]) assert(algebraOffered.has(id), `Missing U14 goal: ${id}`)
   const measurement = reviewedTask(physics, physicsOffered, measurementTask)
   const slider = reviewedTask(physics, physicsOffered, sliderTask)
   const acceleration = reviewedTask(physics, physicsOffered, accelerationTask)
   const matrix = reviewedTask(algebra, algebraOffered, matrixTask)
   const compression = reviewedTask(algebra, algebraOffered, compressionTask)
+  const pseudoinverse = reviewedTask(algebra, algebraOffered, pseudoinverseTask)
 
   // On the released D2 task the reversal splits the graph into two triangles.
   // Full geometry covers the row; showing only the acceleration-area conversion reaches level 1.
@@ -183,16 +187,27 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
   assert.deepEqual(matrixColumns, [[20, -5], [-4, 1], [-15, 5], [3, -1]])
   assert(matrix.data.coveredGoalIds?.includes(matrixGoal))
   assert(!matrix.data.coveredGoalIds?.includes(compressionGoal))
-  assert(compression.data.coveredGoalIds?.includes(compressionGoal))
+  assert.deepEqual(compression.data.coveredGoalIds, [compressionGoal])
+  assert.deepEqual(pseudoinverse.data.coveredGoalIds, [pseudoinverseGoal])
 
-  // U14. Compute the squared residuals independently with the original coefficients retained.
-  const signal = [51, 47, 17], coefficients = [4, 6, 3], basis = [[3, 2, 2], [4, 4, 1], [5, 5, 1]]
+  // U14, orthogonal item: each dropped piece costs its own squared length, the rule by size does not.
+  const row = [21, 11, 9, 7], orthogonal = [[1, 1, 1, 1], [1, 1, -1, -1], [1, -1, 0, 0], [0, 0, 1, -1]]
+  const dot = (a: number[], b: number[]) => total(a.map((value, i) => value * b[i]))
+  const orthogonalCoefficients = orthogonal.map(vector => dot(row, vector) / squaredNorm(vector))
+  const orthogonalPieces = orthogonal.map((vector, i) => squaredNorm(vector) * orthogonalCoefficients[i] ** 2)
+  assert.deepEqual([orthogonalCoefficients, orthogonalPieces], [[12, 4, 5, 1], [576, 64, 50, 2]])
+  const keepTwo = (kept: number[]) => squaredNorm(row.map((value, j) => value
+    - total(kept.map(i => orthogonalCoefficients[i] * orthogonal[i][j]))))
+  assert.deepEqual([keepTwo([0, 1]), keepTwo([0, 2])], [52, 66])
+
+  // U14, non-orthogonal item. Compute the squared residuals independently with the original coefficients retained.
+  const signal = [26, 11, 20], coefficients = [5, 2, 6], basis = [[2, 1, 2], [5, 3, 5], [1, 0, 0]]
   const pieces = basis.map((vector, i) => vector.map(value => value * coefficients[i]))
   assert.deepEqual(signal.map((_, j) => total(pieces.map(piece => piece[j]))), signal)
   const pairErrors = pieces.map(squaredNorm)
   const singleErrors = pieces.map(piece => squaredNorm(signal.map((value, j) => value - piece[j])))
-  assert.deepEqual(pairErrors, [272, 1188, 459])
-  assert.deepEqual(singleErrors, [3123, 1379, 2516])
+  assert.deepEqual(pairErrors, [225, 236, 36])
+  assert.deepEqual(singleErrors, [392, 381, 921])
   const dropped = pairErrors.indexOf(Math.min(...pairErrors))
   const retainedPair = pieces.map((_, i) => i + 1).filter(index => index !== dropped + 1)
   const retainedSingle = singleErrors.indexOf(Math.min(...singleErrors)) + 1
@@ -200,19 +215,19 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
   const singleReconstruction = pieces[retainedSingle - 1]
   const [firstDropped, secondDropped] = pieces.filter((_, i) => i !== retainedSingle - 1)
   const crossTerm = 2 * total(firstDropped.map((value, j) => value * secondDropped[j]))
-  assert.deepEqual([pairReconstruction, singleReconstruction], [[39, 39, 9], [24, 24, 6]])
-  assert.equal(crossTerm, 648)
+  assert.deepEqual([pairReconstruction, singleReconstruction], [[20, 11, 20], [10, 6, 10]])
+  assert.equal(crossTerm, 120)
   assert.equal(squaredNorm(firstDropped) + squaredNorm(secondDropped) + crossTerm, singleErrors[retainedSingle - 1])
-  const steps = compression.data.scoring.steps
-  const compressionCriteria = steps.filter(step => step.id.startsWith('comp-'))
-  const omissionCeiling = total(steps.filter(step => !step.id.startsWith('comp-')).map(step => step.points))
-  assert.equal(omissionCeiling + total(compressionCriteria.map(step => step.points)), compression.data.scoring.maxPoints)
-  assert.equal(omissionCeiling, 14)
+  const compressionCriteria = compression.data.scoring.steps
+  assert(compressionCriteria.every(step => step.id.startsWith('comp-')))
+  assert.equal(total(compressionCriteria.map(step => step.points)), compression.data.scoring.maxPoints)
+  // All three actual coefficient selections omitted, everything else complete.
+  const selections = ['comp-orth-keep', 'comp-pair', 'comp-single']
+  const omissionCeiling = compression.data.scoring.maxPoints - total(selections.map(id => pointsFor(compression.data, id)))
   assert(omissionCeiling < compression.data.scoring.passingPoints)
 
   // The prediction and shortest input live in different spaces. Check the actual rank-one measurement.
   const imageDirection = [4, 4, -7], rowDirection = [6, -7, 6], observedVector = [5, 3, -7]
-  const dot = (a: number[], b: number[]) => total(a.map((value, i) => value * b[i]))
   const scale = dot(imageDirection, observedVector) / squaredNorm(imageDirection)
   const prediction = imageDirection.map(value => scale * value)
   const residual = observedVector.map((value, i) => value - prediction[i])
@@ -220,9 +235,9 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
   const otherDifference = [1, 0, -1]
   assert.equal(dot(imageDirection, residual), 0)
   assert.equal(dot(rowDirection, otherDifference), 0)
-  const measurementOmissionCeiling = compression.data.scoring.maxPoints
-    - pointsFor(compression.data, 'pinv-solve') - pointsFor(compression.data, 'pinv-shortest')
-  assert(measurementOmissionCeiling < compression.data.scoring.passingPoints)
+  const measurementOmissionCeiling = pseudoinverse.data.scoring.maxPoints
+    - pointsFor(pseudoinverse.data, 'pinv-solve') - pointsFor(pseudoinverse.data, 'pinv-shortest')
+  assert(measurementOmissionCeiling < pseudoinverse.data.scoring.passingPoints)
 
   return {
     physicsSignedArea: {
@@ -236,15 +251,17 @@ export function evaluateM8PilotControls(physics: SkillLandscape, algebra: SkillL
       scope: 'Only the archived task included the old rectangle item. The current measurement assesses a position–time experiment. The separate slider task and D2 assess signed areas. These responses provide no evidence of symbolic integration.',
     },
     algebraCompression: {
-      measuredFit: { assessmentId: compression.binding.assessmentId, goalId: 'ba4e43fb-ca69-545c-b20d-5821e155e99c',
-        prediction, residual, shortestFit, alternativeSquaredNormIncrease: squaredNorm(otherDifference), measurementOmissionCeiling },
+      measuredFit: { ...pseudoinverse.binding, goalId: pseudoinverseGoal,
+        prediction, residual, shortestFit, alternativeSquaredNormIncrease: squaredNorm(otherDifference), measurementOmissionCeiling,
+        maxPoints: pseudoinverse.data.scoring.maxPoints, passingPoints: pseudoinverse.data.scoring.passingPoints },
       representation: { ...matrix.binding, goalId: matrixGoal, criterion: 'mat-matrix', matrixColumns, earnedForMatrix: pointsFor(matrix.data, 'mat-matrix') },
       compression: { ...compression.binding, goalId: compressionGoal, criteria: compressionCriteria.map(step => step.id),
+        orthogonalCoefficients, orthogonalSquaredErrors: { best: keepTwo([0, 1]), largestCoefficients: keepTwo([0, 2]) },
         retainedPair, pairReconstruction, pairSquaredError: pairErrors[dropped],
         retainedSingle, singleReconstruction, singleSquaredError: singleErrors[retainedSingle - 1], crossTerm,
-        pointsForBothSelections: pointsFor(compression.data, 'comp-pair') + pointsFor(compression.data, 'comp-single'),
+        pointsForSelections: total(selections.map(id => pointsFor(compression.data, id))),
         omissionCeiling, maxPoints: compression.data.scoring.maxPoints, passingPoints: compression.data.scoring.passingPoints },
-      scope: 'Both U14 assessments are offered. The matrix response earns the representation criterion. Retaining coefficients and comparing reconstruction errors is scored in the other assessment. When that work is omitted the remaining pseudoinverse criteria alone cannot pass it.',
+      scope: 'The three assessments are offered. The matrix response earns the representation criterion. Retaining coefficients and comparing reconstruction errors is scored in the closing task of the block on compression in a good basis; when its three coefficient selections are omitted the remaining criteria cannot pass it. The measured fit is scored in the closing task of the block on one-sided inverses and the pseudoinverse; when it is omitted that task cannot be passed.',
     },
   }
 }

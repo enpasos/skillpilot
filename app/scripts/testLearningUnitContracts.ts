@@ -264,7 +264,7 @@ for (const fixture of fixtures.cases) {
   const coursePrograms = courseModel.programUnits as UnitGraphLandscape['programUnits'] & object
   const coursePlacements = courseModel.goalPlacements as UnitGraphLandscape['goalPlacements'] & object
   const courseOrder = coursePrograms.flatMap((unit) => ((unit.after ?? []) as string[]).map((previous) => `${previous}<${String(unit.id)}`))
-  assert.equal(courseOrder.length, 45, `the course declares 45 order steps: ${courseOrder.join(' ')}`)
+  assert.equal(courseOrder.length, 46, `the course declares 46 order steps: ${courseOrder.join(' ')}`)
   const courseGraph = new UnitGraph([course])
   assert.deepEqual(lines(validateLearningUnits([course], courseGraph).findings), [], 'the shipped course is valid with its declared order')
   // Direct demand suffices (Graph Definition §11.5): on every board of the course, demand lifted from
@@ -294,7 +294,7 @@ for (const fixture of fixtures.cases) {
         assert(order.precedes(source, target), `board ${board.id}: ${goalId} requires ${idOfKey(required)} transitively, so ${source} comes before ${target}`)
       }
     }
-    assert.equal(courseUnits.length, 41, 'the course has 41 boards')
+    assert.equal(courseUnits.length, 42, 'the course has 42 boards')
     assert(pairs > 1000 && implied > 0 && modelled > implied,
       `transitive demand was checked on ${pairs} goal pairs; ${modelled} pairs are modelled, ${implied} generating pairs follow from longer paths`)
   }
@@ -480,15 +480,15 @@ for (const fixture of fixtures.cases) {
     nestedNew.goals.map((goal) => (goal as Goal).learningUnit ?? null), 'the new-form fixture is the nested fixture with its units on their clusters')
   // Its three leaf units open with an orientation goal and have no closing task: building blocks without one in the new form.
   sameUnits('the nested fixture', nestedOld, nestedNew, nested.clusterOf, nested.units, nested.own, ['refresher', 'child-a', 'child-b'])
-  // The Linear Algebra course declares its 41 units on its clusters: the course, its three parts and 37 building
+  // The Linear Algebra course declares its 42 units on its clusters: the course, its three parts and 38 building
   // blocks. Only the course and the parts are folders with an opening; every building block has its closing task.
   const linearAlgebra = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json') as UnitGraphLandscape
   const linearAlgebraUnits = projectCatalogLearningUnits(linearAlgebra)
   assert.deepEqual(linearAlgebraUnits.findings, [])
-  assert.equal(linearAlgebraUnits.units.length, 41, 'every unit of the Linear Algebra course is declared on its cluster')
+  assert.equal(linearAlgebraUnits.units.length, 42, 'every unit of the Linear Algebra course is declared on its cluster')
   const folders = linearAlgebraUnits.units.filter((unit) => unit.childUnitIds.length > 0)
   assert.deepEqual(folders.map((unit) => unit.parentUnitId === undefined ? 'course' : unit.childUnitIds.length),
-    ['course', 15, 10, 11], 'the course and its three parts are the folders')
+    ['course', 15, 10, 12], 'the course and its three parts are the folders')
   assert(folders.every((unit) => unit.openingGoalId !== undefined), 'every folder opens with its own orientation goal')
   assert(linearAlgebraUnits.units.filter((unit) => unit.childUnitIds.length === 0).every((unit) => unit.openingGoalId === undefined),
     'no building block has an opening')

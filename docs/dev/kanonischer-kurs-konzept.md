@@ -49,7 +49,7 @@ Diese Regel gilt seit dem 17. Dezember 2026 für alle Fächer und Kurse.
 - **Nur ein solcher Ordner bekommt einen Einstieg.** Er zeigt, welche Inhalte kommen und wozu sie gut sind. Auch der Kurs als äußerster Ordner behält seinen Einstieg. Ein Baustein braucht keinen und beginnt mit seinem ersten Lernziel.
 - **Schulstufen, Klassen und Halbjahre** gliedern den Kurs zeitlich. Sie brauchen weder eine eigene Frage noch einen verbindenden Baustein oder einen Einstieg.
 
-Ein Beispiel aus der Linearen Algebra ist der Ordner „Lineare Gleichungssysteme und die vier Unterräume“. Seine Frage lautet: Für welche rechten Seiten hat $A\mathbf{x} = \mathbf{b}$ eine Lösung, und wie sehen alle Lösungen aus? Am Ende führt ein Baustein die Antworten zusammen.
+Ein Beispiel aus der Linearen Algebra ist der Ordner „Lineare Gleichungssysteme und die vier Unterräume“. Seine Frage lautet: Wann hat ein lineares Gleichungssystem eine Lösung, und wie sehen alle seine Lösungen aus? Am Ende führt ein Baustein die Antworten zusammen.
 
 Die Regel gilt für neue Zuschnitte und sobald wir einen bestehenden überarbeiten. Bis dahin bleiben vorhandene Einstiege, Abschnitte und Prüfungen unverändert.
 

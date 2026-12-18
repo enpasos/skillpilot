@@ -134,7 +134,10 @@ class VerifiedExamPassIntegrationTest {
             }
         }
         assertThat(histories).hasSize(35);
-        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(57);
+        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(63);
+        // The findings fix (18 December 2026) rescored the LU closing task from 13 of 16 to 17 of 20 points.
+        assertThat(histories.get("fe8293ee-9cc5-59d9-af13-26694e631bc8")).extracting(HistoricalEdition::maximum)
+                .containsOnly(16.0);
         // The cut into building blocks (17 December 2026) removed two exams of U8; their editions stay receipts.
         var removed = RecutGoalIds.removedGoalIds("3bdc6a37-9468-50ab-aee4-0a6180db477b");
         assertThat(histories.keySet().stream().filter(removed::contains))
@@ -168,11 +171,14 @@ class VerifiedExamPassIntegrationTest {
             var current = AssessmentMaterialRevision.of(material);
             double maximum = material.getScoring().getMaxPoints();
             double passMark = material.getScoring().getPassingPoints();
-            assertThat(originals).allSatisfy(pass -> {
-                assertThat(pass.fingerprint()).isNotEqualTo(current.fingerprint());
-                assertThat(pass.maxPoints()).isEqualTo(maximum);
-                assertThat(pass.passingPoints()).isEqualTo(passMark);
-            });
+            // Each earlier receipt keeps the scale of its own edition, also where the current edition rescored the task.
+            for (int i = 0; i < originals.size(); i++) {
+                var pass = originals.get(i);
+                var edition = entry.getValue().get(i);
+                assertThat(pass.fingerprint()).as("%s at %s", examId, edition.commit()).isNotEqualTo(current.fingerprint());
+                assertThat(pass.maxPoints()).as("%s at %s", examId, edition.commit()).isEqualTo(edition.maximum());
+                assertThat(pass.passingPoints()).as("%s at %s", examId, edition.commit()).isEqualTo(edition.passMark());
+            }
             assertThat(passes.findForGoal(learnerId, examId)).containsExactlyInAnyOrderElementsOf(originals);
 
             transactions.executeWithoutResult(status ->
