@@ -1267,6 +1267,7 @@ def report(plan, head, now=None):
     """No working tree or pull request can enter these measurements."""
     from progress_flow_products import flow_products
     from progress_overview import PREVIEW, overview
+    from progress_linear_algebra import linear_algebra
     from progress_learning_goals import learning_goals
     from progress_products import history_trees, walk
     from progress_sprint_evidence import attach_checks
@@ -1285,6 +1286,7 @@ def report(plan, head, now=None):
         goals = learning_goals(log, objects.read, git, now, BERLIN)
         overall = overview(head, datetime.fromtimestamp(now, BERLIN).date(), snapshot("home").get("overview"),
                            ROOT / PREVIEW, git, tree, objects)
+        algebra = linear_algebra(head, datetime.fromtimestamp(now, BERLIN).date(), git, objects)
         schedule_source = objects.read(f"{head}:{SPRINTS.relative_to(ROOT).as_posix()}")
     finally:
         objects.close()
@@ -1298,7 +1300,7 @@ def report(plan, head, now=None):
                         for r in item["rows"]]
     measured = datetime.fromtimestamp(now, BERLIN)
     return {"measuredAt": measured.isoformat(timespec="seconds"),
-            "learningGoals": goals, "overview": overall,
+            "learningGoals": goals, "overview": overall, "linearAlgebra": algebra,
             "sunday": sunday_report(schedule, goals) if measured.weekday() == 6 else None,
             "root": root, "sprints": schedule, "refreshing": False, "stale": False}
 

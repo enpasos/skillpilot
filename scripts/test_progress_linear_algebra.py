@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Only evidence for this edition belongs in the algebra overview."""
+from datetime import date
+import json
+from unittest import TestCase
+from unittest.mock import Mock
+
+import progress_linear_algebra as la
+
+
+def raw(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+class AlgebraTest(TestCase):
+    def setUp(self):
+        self.task = dict(id="exam", nodeKind="exam", shortKey="linear-algebra-test-closing-task",
+                         examData=dict(reviewStatus="released", coveredGoalIds=["goal"], scoring=dict(passingPoints=6)),
+                         resourceLinks=[dict(type="practice", url="practice")])
+        self.catalog = dict(landscapeId="course", courseQualityProfile={"contentSha256": "profile"}, goals=[
+            dict(id="root", shortKey="linear-algebra-root", contains=["unit"]),
+            dict(id="unit", title="Block", learningUnit={"promise": "?"}, contains=["goal", "exam"]),
+            dict(id="goal", semanticKind="curricularAtomic"), self.task])
+        self.walks = {mode: dict(autoPilot=mode == "autopilot", goalBindings={"exam": la.digest(raw(self.task))},
+                                 assessments={"exam": dict(fingerprint="edition", incompleteScore=5, passingPoints=6)})
+                      for mode in ("manual", "autopilot")}
+        self.assertion = dict(id="goal", decision="retrieval-in-problems", assessmentId="exam", reason="in task")
+        self.notes = b"## One checked omission in every assessment\n| Test | omitted |\n"
+        self.feedback = dict(records=[dict(assessmentId="exam", mode="manual", materialFingerprint="edition",
+                                           savedPass=dict(fingerprint="edition"))])
+
+    def report(self, previous="edition", whole=b"checked"):
+        logs = {la.UNITS + mode + ".json": raw(walk) for mode, walk in self.walks.items()}
+        inputs = {path: la.digest(value) for path, value in logs.items()}
+        inputs[la.CATALOG] = la.digest(raw(self.catalog))
+        manifest = raw(dict(landscapeId="course", whole=dict(file="whole.md", result="confirmed",
+                                                          sha256=la.digest(b"checked"))))
+        inputs[la.MAP + "review.json"] = la.digest(manifest)
+        inputs[la.MAP + "whole.md"] = la.digest(b"checked")
+        status = dict(mode="standaloneCatalog", landscapeId="course", offeringId="course", awardedM8=True,
+                      contentSha256="profile", inputs=inputs)
+        exchange = la.UNITS + "unit-feedback"
+        review = dict(exchangeSha256=la.digest(raw(self.feedback)), decisions=[dict(mode="manual", decision="supported")])
+        files = {la.CATALOG: raw(self.catalog), la.STATUS: raw(dict(courses=[status])), la.OMISSIONS: self.notes,
+                 la.ROOT + "reviews/recall/decisions.json": raw(dict(landscapeId="course", decisions=[self.assertion])),
+                 exchange + ".json": raw(self.feedback), exchange + "-review.json": raw(review), **logs}
+        files[la.MAP + "review.json"] = manifest
+        if whole is not None:
+            files[la.MAP + "whole.md"] = whole
+        data = {"main:" + path: value for path, value in files.items()}
+        if previous:
+            data[la.READINGS[0] + ":" + la.OMISSIONS] = self.notes
+            data[la.READINGS[0] + ":" + la.UNITS + "manual.json"] = raw(dict(assessments={"exam": dict(fingerprint=previous)}))
+        git = Mock(side_effect=[("\n".join(files)).encode(), b"old\n", b"change 1797508800\n"])
+        return la.linear_algebra("main", date(2026, 12, 18), git, Mock(read=data.get))
+
+    def test_inventory_and_dialog_do_not_award_m9(self):
+        result = self.report()
+        b, = result["blocks"]
+        self.assertTrue(result["m8"] and b["linked"] and b["dialog"])
+        self.assertEqual((2, 0, 1), (b["state"], b["cards"], b["exceptions"]))
+        self.assertEqual([None, 1, 1, None, None, 0], la.totals(result))
+        self.assertEqual("2026-12-17", result["reset"])
+        self.assertIsNone(result["delta"])
+        self.assertIsNone(result["findings"])
+        self.assertEqual(["one line", "two"], la.known_points(b"## Known points\n- one\n  line\n- two\n## Next\n- other"))
+
+    def test_m8_needs_current_evidence_even_when_the_catalog_is_unchanged(self):
+        for review in (b"new findings", None):
+            with self.subTest(review=review):
+                result = self.report(whole=review)
+                self.assertFalse(result["m8"])
+                self.assertTrue(result["blocks"][0]["released"])
+
+    def test_current_course_reading_supersedes_archived_findings(self):
+        current = b"## Known points\nThe seven points listed on 17 December have been addressed."
+        name = "whole-2026-12-18.md"
+        manifest = raw(dict(landscapeId="course", whole=dict(file=name, result="confirmed", sha256=la.digest(current))))
+        files = {la.MAP + "whole.md": b"## Known points\n- old", la.MAP + name: current, la.MAP + "review.json": manifest}
+        inputs = {path: la.digest(content) for path, content in files.items()}
+        self.assertEqual((name, []), la.course_reading(files.get, "course", inputs))
+        self.assertIsNone(la.known_points(b"## Known points\nSee previous report."))
+        files[la.MAP + name] = b"changed"
+        self.assertEqual((None, None), la.course_reading(files.get, "course", inputs))
+
+    def test_split_task_uses_its_own_row_and_matching_edition(self):
+        notes = b"## One checked omission in every assessment\n| u14-pseudoinverse | test |\n"
+        data = {la.READINGS[1] + ":" + la.OMISSIONS: notes,
+                la.READINGS[1] + ":" + la.UNITS + "manual.json": raw(dict(assessments={"exam": {"fingerprint": "new"}}))}
+        previous, labels = la.omissions(notes, Mock(read=data.get))
+        self.assertIn("u14-compression-pseudoinverse", labels)
+        self.assertNotIn("u14-compression", labels)
+        self.assertEqual("new", previous["exam"]["fingerprint"])
+        self.assertEqual((None, set()), la.omissions(notes + b"changed", Mock(read=data.get)))
+
+    def test_older_reading_or_dialog_is_not_current(self):
+        self.feedback["records"][0].update(materialFingerprint="old", savedPass=dict(fingerprint="old"))
+        b, = self.report("old")["blocks"]
+        self.assertTrue(b["calculated"])
+        self.assertFalse(b["reading"] or b["dialog"])
+        self.assertIsNone(la.totals(self.report(None))[2])
+
+    def test_both_modes_must_agree_and_fail_when_incomplete(self):
+        for mode, walk in self.walks.items():
+            for change in (dict(incompleteScore=6), dict(fingerprint="different"), dict(passingPoints=7)):
+                with self.subTest(mode=mode, change=change):
+                    record = walk["assessments"]["exam"]
+                    walk["assessments"]["exam"] = {**record, **change}
+                    self.assertIsNone(la.checked_task(self.task, self.walks))
+                    walk["assessments"]["exam"] = record
+
+    def test_task_coverage_and_exception_need_a_match(self):
+        self.assertion["assessmentId"] = "elsewhere"
+        self.assertEqual(1, self.report()["blocks"][0]["state"])
+        self.task["examData"]["coveredGoalIds"].append("extra")
+        b, = self.report()["blocks"]
+        self.assertFalse(b["released"] or b["calculated"] or b["reading"] or b["dialog"])

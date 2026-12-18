@@ -336,6 +336,31 @@ footer {padding:18px 0 32px}
   #pace thead {font-size:11px}
   #sections {font-size:12px;gap:7px 12px}
 }
+#courses {display:inline-flex;gap:3px;padding:3px;background:var(--track);border-radius:9px;max-width:100%;margin-bottom:12px}
+#courses a {padding:7px 12px;border-radius:6px;text-align:center}
+#courses [aria-current] {background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #14243b18}
+#overview .course-line {display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:8px}
+#overview .algebra {grid-template-columns:7rem 1fr;gap:9px 12px}
+#overview .algebra .tiles {gap:6px}
+#overview .algebra button {width:34px;height:32px;font-size:12px;font-weight:650;text-align:center}
+#overview .algebra .s2 {color:#30220b}
+#overview .algebra .s1 {color:#112344}
+#overview .algebra .s3 {color:white;background:#087360}
+#overview .checks {display:flex;flex-wrap:wrap;gap:3px 20px;margin-top:6px}
+#overview .checks span {display:inline-block}
+#overview .notes {padding:0 4px;line-height:1.75}
+#overview .notes ul {margin:6px 0 8px 20px}
+@media (max-width:680px) {
+  #courses {font-size:12px}
+  #courses a {padding:8px 6px}
+  #overview .algebra {grid-template-columns:1fr;gap:6px}
+  #overview .algebra .tiles {margin-bottom:5px}
+  #overview .algebra button {height:35px;width:35px}
+  #overview.algebra-view #pace small {display:block;font-size:11px}
+  #overview.algebra-view #pace th:first-child {width:38%}
+  #overview.algebra-view #pace th:nth-child(3) {width:14%}
+  #overview.algebra-view #block-info {position:static;max-height:none}
+}
 </style>
 </head>
 <body>
@@ -356,6 +381,10 @@ footer {padding:18px 0 32px}
     <h1>Gymnasium in neuer Form</h1>
     <p>Jede Lerneinheit soll das Niveau des Kurses Lineare Algebra erreichen.</p>
   </div>
+  <nav id="courses" hidden aria-label="Kurs wählen">
+    <a href="?seite=gesamt">Mathematik und Physik</a>
+    <a href="?kurs=lineare-algebra">Lineare Algebra</a>
+  </nav>
   <noscript>Bitte JavaScript aktivieren, um den Fortschritt zu sehen.</noscript>
   <p id="message" class="notice" role="status">Die erste Messung läuft. Der Stand erscheint hier automatisch.</p>
   <div id="report" hidden>
@@ -765,17 +794,47 @@ function goalSprint({current,proposal}) {
 const labels = ['leer','angefangen','alle Teile da','abgenommen']
 const view = new URLSearchParams(location.search).get('seite') || 'gesamt'
 let selectedBlock, deadline
-function showOverview(o) {
+const algebraRequested = new URLSearchParams(location.search).get('kurs') === 'lineare-algebra'
+function mathText(text) {
+  return html(text.replace(/\$/g,'').replace(/\\mathbf\{(.)\}/g,'$1').replaceAll('\\Lambda','Λ')
+    .replaceAll('^{\\mathrm T}','ᵀ').replaceAll('^{-1}','⁻¹').replaceAll('`',''))
+}
+function algebraDetails(b,readingAvailable) {
+  const criteria = [
+    ['Lernweg','Unabhängige Lesung des Lernwegs nicht belegt'],
+    ['Aufgabe',b.released?'freigegeben':'Freigabe fehlt'],
+    ['Auslassen',[b.calculated?'berechnet':'Berechnung fehlt',b.reading?'gelesen':
+      readingAvailable?'Lesung fehlt':'Lesung nicht zuordenbar'].join(' · ')],
+    ['Niveau',(b.linked?'Übung verlinkt':'Übungslink fehlt')+' · Vergleich fehlt'],
+    ['Chat',(b.dialog?'Prüfungsdialog da · ':'')+'Modell-Durchlauf fehlt'],
+    ['Lernkarten',num(b.cards)+' von '+num(b.targets)+' Zielen'+(b.exceptions?' · '+num(b.exceptions)+' mit Ausnahme':'')],
+    ['Abnahme','offen · unabhängige Begutachtung noch nicht ausgewertet'],
+    ['Ideen-Comics',num(b.comics)+' von '+num(b.targets)],
+  ]
+  return `<strong>${mathText(b.name)} · ${labels[b.state]}</strong><br>${mathText(b.question)}
+    <div class="checks">${criteria.map(([title,text])=>`<span><b>${title}</b> · ${text}</span>`).join('')}</div>`
+}
+function showOverview(o,algebra=false) {
   const {blocks,day,delta} = o
   const states = labels.map((_,i)=>blocks.filter(b=>b.state===i).length)
   const total = blocks.length
   const sum = f=>blocks.reduce((n,b)=>n+Number(f(b)),0)
   const targets = sum(b=>b.targets)
+  const exceptions = algebra ? sum(b=>b.exceptions) : 0
+  const read = algebra ? sum(b=>b.calculated && b.reading) : 0
   const planned = sum(b=>b.planned || 0)
   const pending = blocks.filter(b=>b.planned===b.targets)
   const pendingNote = pending.length===1 ? '„'+html(pending[0].name)+'“ ist als ganzer Baustein noch im Entwurf.'
     : pending.length ? 'Für '+num(pending.length)+' Bausteine fehlen noch alle Lernziele im Katalog.' : ''
-  const rows = [
+  const rows = algebra ? [
+    ['Abnahmen (M9)','Auswertung noch nicht gebaut',states[3],total],
+    ['Abschluss&shy;aufgaben freigegeben','Genau den Zielen des Bausteins zugeordnet',sum(b=>b.released),total],
+    ['Auslassen geprüft',num(sum(b=>b.calculated))+' berechnet · '+(o.readingAvailable?num(read)+' gelesen':'Lesungen nicht zuordenbar'),o.readingAvailable?read:null,total],
+    ['Niveauvergleich',num(sum(b=>b.linked))+' mit Übungslink · Vergleich fehlt',0,total],
+    ['Chat mit Modell',num(sum(b=>b.dialog))+' mit Prüfungsdialog · vollständiger Durchlauf fehlt',0,total],
+    ['Lernkarten',num(sum(b=>b.cards))+' von '+num(targets)+' Zielen · '+num(exceptions)+' begründete Ausnahmen',
+      sum(b=>b.cards),targets-exceptions],
+  ] : [
     ['Abnahmen','Unabhängig im neuen Zuschnitt geprüft',states[3],total],
     ['Abschluss&shy;aufgaben','Gleiche Prüfziele, davon '+num(sum(b=>!!b.released))+' freigegeben',sum(b=>b.tasks>0),total],
     ['Lernkarten','Bausteine mit mindestens einem Kartenbezug',sum(b=>b.cards>0),total],
@@ -789,55 +848,84 @@ function showOverview(o) {
        aria-label="${subject==='M'?'Mathematik':'Physik'} · ${html(term)} · ${html(b.name)} · ${labels[b.state]}"></button>`
     ).join('')+'</div>'
   }
+  function algebraTiles(part) {
+    return `<strong>${html(part)}</strong><div class="tiles">${blocks.filter(b=>b.part===part).map((b,i)=>
+      `<button class="s${b.state}" data-block="${html(b.id)}" aria-pressed="false" aria-controls="block-info"
+       aria-label="${html(part)} · ${i+1} · ${mathText(b.name)} · ${labels[b.state]}">${i+1}</button>`
+    ).join('')}</div>`
+  }
+  $('overview').classList.toggle('algebra-view',algebra)
   $('overview').innerHTML = `
     <div class="panel">
       <div class="split"><h2><strong class="total">${num(total-states[3])} von ${num(total)}</strong> Bausteinen offen</h2>
       <span class="small">${o.provisional?'Vorläufiger Zuschnitt · lokale Kurskarten':'Zuschnitt auf main'} · ${num(targets)} Lernziele</span></div>
+      ${algebra?`<div class="course-line">
+        <span><strong>M8</strong> · ${o.m8?'Die Karte steht ✓':'Nachweis fehlt'}</span>
+        <span><strong>M9</strong> · ${num(states[3])} von ${num(total)} Bausteinen</span>
+        <span>Menschlich erprobt · kein Nachweis</span></div>`:''}
       ${planned?`<p class="small">${num(targets-planned)} Lernziele stehen im Katalog, ${num(planned)} sind geplant. ${pendingNote}</p>`:''}
       <div class="track" aria-hidden="true">${legend.map(i=>`<i class="s${i}" style="flex:${states[i]}"></i>`).join('')}</div>
       <div class="legend">${legend.map(i=>`<span><i class="s${i}"></i><b>${num(states[i])}</b> ${labels[i]}</span>`).join('')}</div>
-      <p class="small footnote">Nur unabhängige Abnahmen zählen als Fortschritt. Frühere Nachweise bleiben bis zur Prüfung der Übertragbarkeit getrennt.</p>
+      <p class="small footnote">${algebra?
+        'M9 „Das Lernen trägt“ ist die letzte maschinell prüfbare Stufe. Ein Baustein mit M9 ist abgenommen. Der Kurs ist fertig, wenn M8 belegt ist, alle Bausteine M9 haben und der ganze Weg durchgespielt ist.':
+        'Nur unabhängige Abnahmen zählen als Fortschritt. Frühere Nachweise bleiben bis zur Prüfung der Übertragbarkeit getrennt.'}</p>
     </div>
     <div class="panel">
       <div class="split"><h2>Arbeit und Tempo</h2><label>Zieldatum <input type="date" id="deadline"></label></div>
       <table id="pace"><thead><tr><th>Arbeit</th><th>Da</th><th>Offen</th><th>Letzte 7 Tage</th><th>Nötig je Woche</th></tr></thead><tbody></tbody></table>
       <p class="small footnote" id="pace-note"></p>
       <details class="small footnote" id="counting"><summary>${arrow}Wie wird gezählt?</summary>
+        ${algebra?`<p>„Alle Teile da“ heißt hier, dass die freigegebene Aufgabe genau den Lernzielen des Bausteins zugeordnet ist. Für jedes Ziel gibt es Karten oder eine begründete Ausnahme.</p>
+        <p>Für jede Aufgabe wird mit und ohne AutoPilot je eine unvollständige Lösung bewertet. Sie muss unter der Bestehensgrenze bleiben. „Da“ zählt Aufgaben mit Berechnung und passender ${githubLink(o.source+'assessment-omissions.md','dokumentierten Lesung')}. Die Lesung ist in Textform dokumentiert und hat keinen eigenen Prüfwert.</p>
+        <p>Für M9 muss bei jeder unverzichtbaren Leistung feststehen, dass man ohne sie die Aufgabe nicht bestehen kann. Die Bestehensgrenze darf höchstens 85 % der Punkte betragen.</p>
+        <p>Ein Übungslink allein belegt kein vergleichbares Niveau. Ein Prüfungsdialog deckt nur die Prüfung ab. Für M9 fehlt die Auswertung je Baustein.</p>`:`
         <p>Jeder Baustein zählt einmal. „Alle Teile da“ heißt, dass auf main eine Aufgabe genau dieselben Ziel-IDs prüft, mindestens eine Karte zugeordnet ist und jedes Ziel eine Übung hat. Auch eine Teilaufgabe zählt als Anfang.</p>
         <p>Von den ${num(rows[1][2])} Bausteinen mit gleichen Prüfziel-IDs haben ${num(sum(b=>!!b.released))} eine freigegebene Aufgabe. Ob die Aufgabe zum Kurs passt, eine Rückwärtsfrage und eine Deutung enthält und die Karten ausreichen, bleibt fachlich zu prüfen. Lokale Aufgaben zählen nie.</p>
-        <p>Die Veränderung ist der Saldo auf der Hauptlinie von main. Beide Stände werden mit derselben Bausteinliste verglichen. Das gewählte Datum dient zum Rechnen. Eine belastbare Terminprognose braucht genügend Abnahmen.</p>
+        <p>Die Veränderung ist der Saldo auf der Hauptlinie von main. Beide Stände werden mit derselben Bausteinliste verglichen. Das gewählte Datum dient zum Rechnen. Eine belastbare Terminprognose braucht genügend Abnahmen.</p>`}
       </details>
     </div>
     <div class="panel">
       <div class="split"><h2>Alle Bausteine</h2><span class="small">Ein Feld je Baustein. Antippen zeigt, was noch fehlt.</span></div>
       <div id="block-info" role="status"><strong>Was fehlt noch?</strong><br>Wähle ein Feld, um die Leitfrage und die vorhandenen Materialien zu sehen.</div>
+      ${algebra?`<div class="blocks algebra">${[...new Set(blocks.map(b=>b.part))].map(algebraTiles).join('')}</div>`:`
       <div class="blocks"><span></span><strong>Mathematik · ${num(sum(b=>b.subject==='M'))}</strong><strong>Physik · ${num(sum(b=>b.subject==='P'))}</strong>
-      ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':/^\d+$/.test(t)?'Klasse '+t:t}</span>${tiles(t,'M')}${tiles(t,'P')}`).join('')}</div>
-    </div>`
+      ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':/^\d+$/.test(t)?'Klasse '+t:t}</span>${tiles(t,'M')}${tiles(t,'P')}`).join('')}</div>`}
+    </div>
+    ${algebra?`<aside class="notes small">
+      <p><strong>Ideen-Comics</strong> · ${num(sum(b=>b.comics))} von ${num(targets)} Zielen · ${num(sum(b=>b.targets>0 && b.comics===b.targets))} von ${num(total)} Bausteinen vollständig</p>
+      <details id="findings"><summary>${arrow}Bekannte Befunde · ${o.findings?.length === 0 ? 'alle aufgeführten behoben' : o.findings?.length ?? 'kein Nachweis'}</summary>
+        <ul lang="en">${(o.findings || []).map(item=>`<li>${mathText(item)}</li>`).join('')}</ul>
+        ${o.courseReading?githubLink(o.source+'course-map/'+o.courseReading+'#known-points','Kursprüfung im englischen Original'):''}</details>
+      <p><strong>Menschliche Erprobung</strong> · kein Nachweis auf main</p>
+    </aside>`:''}`
   const input = $('deadline')
   const iso = stamp=>new Date(stamp).toISOString().slice(0,10)
   const start = Date.parse(day)
+  const dateKey = algebra?'skillpilot-progress-algebra-date':'skillpilot-progress-date'
   input.min = iso(start+86400000)
   if (deadline===undefined) {
-    try {deadline=localStorage.getItem('skillpilot-progress-date')} catch {}
-    deadline ||= day<'2027-06-30'?'2027-06-30':iso(start+182*86400000)
+    try {deadline=localStorage.getItem(dateKey)} catch {}
+    if (!algebra) deadline ||= day<'2027-06-30'?'2027-06-30':iso(start+182*86400000)
   }
-  input.value = deadline
+  input.value = deadline || ''
   function pace() {
     const days = (input.valueAsNumber-start)/86400000
     $('pace').tBodies[0].innerHTML=rows.map(([name,meaning,count,all],i)=>{
+      if(count===null) return `<tr><th scope="row">${name}<small>${meaning}</small></th><td>–</td><td>–</td><td>–</td><td>–</td></tr>`
       const open = all-count
-      const change = delta ? (delta[i]>0?'+':'')+num(delta[i]) : '–'
+      const change = delta?.[i] != null ? (delta[i]>0?'+':'')+num(delta[i]) : '–'
       return `<tr><th scope="row">${name}<small>${meaning}</small></th><td>${num(count)}</td><td>${num(open)}</td>
         <td>${change}</td><td>${days>0?num(Math.ceil(open*7/days)):'–'}</td></tr>`
     }).join('')
-    $('pace-note').textContent = (!(days>0)?'Bitte ein künftiges Datum wählen. ':'') +
+    $('pace-note').textContent = (algebra?'Abschluss noch nicht abschätzbar. Das Zieldatum dient nur zur Berechnung des Wochenbedarfs. ':'') +
+      (!(days>0) && (!algebra || input.value)?'Bitte ein künftiges Datum wählen. ':'') +
       (o.reset?'Neuer Zuschnitt. Die Messung beginnt am '+date(o.reset,{dateStyle:'long'})+' neu. ':'') +
       (delta?'Saldo auf main'+(o.since?' seit '+date(o.since):'')+'. Der Wochenbedarf ist aufgerundet.':'Noch kein vergleichbarer Sieben-Tage-Stand.')
   }
   input.oninput=()=>{
     deadline=input.value
-    if (input.validity.valid && deadline) try {localStorage.setItem('skillpilot-progress-date',deadline)} catch {}
+    if (input.validity.valid && deadline) try {localStorage.setItem(dateKey,deadline)} catch {}
+    if (algebra && !deadline) try {localStorage.removeItem(dateKey)} catch {}
     pace()
   }
   pace()
@@ -848,23 +936,39 @@ function showOverview(o) {
     selectedBlock=b.id
     grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false')
     tile.setAttribute('aria-pressed','true')
+    if (algebra) {
+      $('block-info').innerHTML=algebraDetails(b,o.readingAvailable)
+      return
+    }
     const task=b.tasks?(b.released?'Zielmenge passt, freigegeben':'Zielmenge passt, Freigabe offen'):b.partial?'nur Teilziele':'fehlt'
     $('block-info').innerHTML=`<strong>${html(b.name)} · ${labels[b.state]}</strong> &nbsp; ${html(b.question)}<br>
       ${b.planned?`Lernziele · ${num(b.targets-b.planned)} im Katalog, ${num(b.planned)} geplant<br>`:''}
       Aufgabe · ${task} &nbsp; Lernkarten · ${num(b.cards)} &nbsp; Übungen · ${num(b.exercises)} von ${num(b.targets)} Zielen`
   }
-  grid.onclick=grid.onfocusin=e=>select(e.target.closest('[data-block]'))
+  grid.onfocusin=e=>select(e.target.closest('[data-block]'))
+  grid.onclick=e=>{
+    const button=e.target.closest('[data-block]')
+    select(button)
+    if (algebra && button) $('block-info').scrollIntoView({block:'nearest'})
+  }
   grid.onpointerover=e=>{if (e.pointerType==='mouse') select(e.target.closest('[data-block]'))}
   select(Array.from(grid.querySelectorAll('button')).find(b=>b.dataset.block===selectedBlock))
 }
 
 function switchPage(data) {
-  const active = Boolean(data.overview)
+  const algebra = algebraRequested && Boolean(data.linearAlgebra)
+  const active = Boolean(data.overview || algebra)
   $('sections').hidden = !active
   $('original-nav').hidden = active
   const page = ['kurse','rueckblick','produktbaum'].includes(view) ? view : 'gesamt'
   $('overview').hidden = !active || page!=='gesamt'
   $('metrics').hidden = $('sprint').hidden = $('review').hidden = false
+  const courses = $('courses')
+  courses.hidden = !data.linearAlgebra || page!=='gesamt'
+  Array.from(courses.children).forEach((a,i)=>{
+    if (i===Number(algebra)) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  })
   if (!active) return
   const titles = {gesamt:'Gesamtblick',kurse:'Kursangebote',rueckblick:'Rückblick',produktbaum:'Produktbaum'}
   $('sections').innerHTML=Object.entries(titles).map(([id,title])=>
@@ -872,9 +976,16 @@ function switchPage(data) {
   ).join('')+'<a href="./lernfluss/">Prüfungen und CI</a>'
   $('metrics').hidden = $('basis').hidden = $('barriers').hidden = page!=='kurse'
   $('products').hidden = $('extras').hidden = page!=='produktbaum'
-  $('sprint').hidden = page!=='gesamt'
+  $('sprint').hidden = page!=='gesamt' || algebra
   $('review').hidden = page!=='rueckblick'
-  if (page==='gesamt') showOverview(data.overview)
+  if (page==='gesamt') {
+    if (algebra) {
+      document.querySelector('.intro h1').textContent='Lineare Algebra'
+      document.title='Lineare Algebra · SkillPilot Fortschritt'
+      showOverview(data.linearAlgebra,true)
+    } else if (data.overview) showOverview(data.overview)
+    else $('overview').innerHTML='<p class="panel">Der Zuschnitt für Mathematik und Physik liegt noch nicht vor.</p>'
+  }
   if (page==='produktbaum') {
     $('tree').innerHTML=data.root.children.map(node=>product(node,1)).join('')
     $('products').querySelector('.rule').textContent='Technischer Rückblick nach Einheiten und Ländern. Der Gesamtblick zählt jeden Baustein einmal.'
@@ -943,7 +1054,7 @@ function render(data) {
 let revision = ''
 function update(data) {
   if (data?.root) {
-    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday,data.learningGoals,data.overview])
+    const key = data.measuredAt + JSON.stringify([data.sprints,data.sunday,data.learningGoals,data.overview,data.linearAlgebra])
     if (revision !== key) {
       render(data)
       revision = key
