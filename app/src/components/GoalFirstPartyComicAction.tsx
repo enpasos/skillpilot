@@ -52,7 +52,7 @@ export const GoalFirstPartyComicAction: React.FC<Props> = ({ goalId, language })
   if (unit) {
     return (
       <section
-        aria-label={de ? 'Ideen-Comics zu dieser Einheit' : 'Idea comics for this unit'}
+        aria-label={de ? 'Ideen-Comics zu diesem Thema' : 'Idea comics on this topic'}
         data-testid="unit-first-party-comics-action"
         className="mt-4"
       >
@@ -65,8 +65,8 @@ export const GoalFirstPartyComicAction: React.FC<Props> = ({ goalId, language })
           <BookOpen aria-hidden="true" className="h-4 w-4 shrink-0" />
           <span>
             {de
-              ? `Alle ${unit.comicCount} Ideen-Comics dieser Einheit mit Blättern zum Ausdrucken`
-              : `All ${unit.comicCount} idea comics of this unit with printable sheets`}
+              ? `Ideen-Comics zu diesem Thema: ${unit.comicCount} Blätter zum Ausdrucken`
+              : `Idea comics on this topic: ${unit.comicCount} printable sheets`}
             <span className="sr-only">{de ? ' (neuer Tab)' : ' (new tab)'}</span>
           </span>
         </a>
