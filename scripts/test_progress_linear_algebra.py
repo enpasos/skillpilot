@@ -33,7 +33,10 @@ class AlgebraTest(TestCase):
         logs = {la.UNITS + mode + ".json": raw(walk) for mode, walk in self.walks.items()}
         inputs = {path: la.digest(value) for path, value in logs.items()}
         inputs[la.CATALOG] = la.digest(raw(self.catalog))
-        inputs[la.WHOLE] = la.digest(b"checked")
+        manifest = raw(dict(landscapeId="course", whole=dict(file="whole.md", result="confirmed",
+                                                          sha256=la.digest(b"checked"))))
+        inputs[la.MAP + "review.json"] = la.digest(manifest)
+        inputs[la.MAP + "whole.md"] = la.digest(b"checked")
         status = dict(mode="standaloneCatalog", landscapeId="course", offeringId="course", awardedM8=True,
                       contentSha256="profile", inputs=inputs)
         exchange = la.UNITS + "unit-feedback"
@@ -41,12 +44,13 @@ class AlgebraTest(TestCase):
         files = {la.CATALOG: raw(self.catalog), la.STATUS: raw(dict(courses=[status])), la.OMISSIONS: self.notes,
                  la.ROOT + "reviews/recall/decisions.json": raw(dict(landscapeId="course", decisions=[self.assertion])),
                  exchange + ".json": raw(self.feedback), exchange + "-review.json": raw(review), **logs}
+        files[la.MAP + "review.json"] = manifest
         if whole is not None:
-            files[la.WHOLE] = whole
+            files[la.MAP + "whole.md"] = whole
         data = {"main:" + path: value for path, value in files.items()}
         if previous:
-            data[la.READING + ":" + la.OMISSIONS] = self.notes
-            data[la.READING + ":" + la.UNITS + "manual.json"] = raw(dict(assessments={"exam": dict(fingerprint=previous)}))
+            data[la.READINGS[0] + ":" + la.OMISSIONS] = self.notes
+            data[la.READINGS[0] + ":" + la.UNITS + "manual.json"] = raw(dict(assessments={"exam": dict(fingerprint=previous)}))
         git = Mock(side_effect=[("\n".join(files)).encode(), b"old\n", b"change 1797508800\n"])
         return la.linear_algebra("main", date(2026, 12, 18), git, Mock(read=data.get))
 
@@ -67,6 +71,27 @@ class AlgebraTest(TestCase):
                 result = self.report(whole=review)
                 self.assertFalse(result["m8"])
                 self.assertTrue(result["blocks"][0]["released"])
+
+    def test_current_course_reading_supersedes_archived_findings(self):
+        current = b"## Known points\nThe seven points listed on 17 December have been addressed."
+        name = "whole-2026-12-18.md"
+        manifest = raw(dict(landscapeId="course", whole=dict(file=name, result="confirmed", sha256=la.digest(current))))
+        files = {la.MAP + "whole.md": b"## Known points\n- old", la.MAP + name: current, la.MAP + "review.json": manifest}
+        inputs = {path: la.digest(content) for path, content in files.items()}
+        self.assertEqual((name, []), la.course_reading(files.get, "course", inputs))
+        self.assertIsNone(la.known_points(b"## Known points\nSee previous report."))
+        files[la.MAP + name] = b"changed"
+        self.assertEqual((None, None), la.course_reading(files.get, "course", inputs))
+
+    def test_split_task_uses_its_own_row_and_matching_edition(self):
+        notes = b"## One checked omission in every assessment\n| u14-pseudoinverse | test |\n"
+        data = {la.READINGS[1] + ":" + la.OMISSIONS: notes,
+                la.READINGS[1] + ":" + la.UNITS + "manual.json": raw(dict(assessments={"exam": {"fingerprint": "new"}}))}
+        previous, labels = la.omissions(notes, Mock(read=data.get))
+        self.assertIn("u14-compression-pseudoinverse", labels)
+        self.assertNotIn("u14-compression", labels)
+        self.assertEqual("new", previous["exam"]["fingerprint"])
+        self.assertEqual((None, set()), la.omissions(notes + b"changed", Mock(read=data.get)))
 
     def test_older_reading_or_dialog_is_not_current(self):
         self.feedback["records"][0].update(materialFingerprint="old", savedPass=dict(fingerprint="old"))

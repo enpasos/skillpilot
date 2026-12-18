@@ -829,7 +829,7 @@ function showOverview(o,algebra=false) {
   const rows = algebra ? [
     ['Abnahmen (M9)','Auswertung noch nicht gebaut',states[3],total],
     ['Abschluss&shy;aufgaben freigegeben','Genau den Zielen des Bausteins zugeordnet',sum(b=>b.released),total],
-    ['Auslassen geprüft',num(sum(b=>b.calculated))+' berechnet · '+(o.readingAvailable?num(read)+' gelesen':'Lesungen nicht zuordenbar'),read,total],
+    ['Auslassen geprüft',num(sum(b=>b.calculated))+' berechnet · '+(o.readingAvailable?num(read)+' gelesen':'Lesungen nicht zuordenbar'),o.readingAvailable?read:null,total],
     ['Niveauvergleich',num(sum(b=>b.linked))+' mit Übungslink · Vergleich fehlt',0,total],
     ['Chat mit Modell',num(sum(b=>b.dialog))+' mit Prüfungsdialog · vollständiger Durchlauf fehlt',0,total],
     ['Lernkarten',num(sum(b=>b.cards))+' von '+num(targets)+' Zielen · '+num(exceptions)+' begründete Ausnahmen',
@@ -876,7 +876,7 @@ function showOverview(o,algebra=false) {
       <p class="small footnote" id="pace-note"></p>
       <details class="small footnote" id="counting"><summary>${arrow}Wie wird gezählt?</summary>
         ${algebra?`<p>„Alle Teile da“ heißt hier, dass die freigegebene Aufgabe genau den Lernzielen des Bausteins zugeordnet ist. Für jedes Ziel gibt es Karten oder eine begründete Ausnahme.</p>
-        <p>Für jede Aufgabe wird mit und ohne AutoPilot je eine unvollständige Lösung bewertet. Sie muss unter der Bestehensgrenze bleiben. „Da“ zählt Aufgaben mit Berechnung und passender ${githubLink(o.source+'assessment-omissions.md','Lesung vom 13. Dezember')}. Die Lesung ist in Textform dokumentiert und hat keinen eigenen Prüfwert.</p>
+        <p>Für jede Aufgabe wird mit und ohne AutoPilot je eine unvollständige Lösung bewertet. Sie muss unter der Bestehensgrenze bleiben. „Da“ zählt Aufgaben mit Berechnung und passender ${githubLink(o.source+'assessment-omissions.md','dokumentierten Lesung')}. Die Lesung ist in Textform dokumentiert und hat keinen eigenen Prüfwert.</p>
         <p>Für M9 muss bei jeder unverzichtbaren Leistung feststehen, dass man ohne sie die Aufgabe nicht bestehen kann. Die Bestehensgrenze darf höchstens 85 % der Punkte betragen.</p>
         <p>Ein Übungslink allein belegt kein vergleichbares Niveau. Ein Prüfungsdialog deckt nur die Prüfung ab. Für M9 fehlt die Auswertung je Baustein.</p>`:`
         <p>Jeder Baustein zählt einmal. „Alle Teile da“ heißt, dass auf main eine Aufgabe genau dieselben Ziel-IDs prüft, mindestens eine Karte zugeordnet ist und jedes Ziel eine Übung hat. Auch eine Teilaufgabe zählt als Anfang.</p>
@@ -893,9 +893,9 @@ function showOverview(o,algebra=false) {
     </div>
     ${algebra?`<aside class="notes small">
       <p><strong>Ideen-Comics</strong> · ${num(sum(b=>b.comics))} von ${num(targets)} Zielen · ${num(sum(b=>b.targets>0 && b.comics===b.targets))} von ${num(total)} Bausteinen vollständig</p>
-      <details id="findings"><summary>${arrow}Bekannte Befunde · ${o.findings?.length ?? 'kein Nachweis'}</summary>
+      <details id="findings"><summary>${arrow}Bekannte Befunde · ${o.findings?.length === 0 ? 'alle aufgeführten behoben' : o.findings?.length ?? 'kein Nachweis'}</summary>
         <ul lang="en">${(o.findings || []).map(item=>`<li>${mathText(item)}</li>`).join('')}</ul>
-        ${githubLink(o.source+'course-map/whole.md#known-points','Kursprüfung im englischen Original')}</details>
+        ${o.courseReading?githubLink(o.source+'course-map/'+o.courseReading+'#known-points','Kursprüfung im englischen Original'):''}</details>
       <p><strong>Menschliche Erprobung</strong> · kein Nachweis auf main</p>
     </aside>`:''}`
   const input = $('deadline')
@@ -911,6 +911,7 @@ function showOverview(o,algebra=false) {
   function pace() {
     const days = (input.valueAsNumber-start)/86400000
     $('pace').tBodies[0].innerHTML=rows.map(([name,meaning,count,all],i)=>{
+      if(count===null) return `<tr><th scope="row">${name}<small>${meaning}</small></th><td>–</td><td>–</td><td>–</td><td>–</td></tr>`
       const open = all-count
       const change = delta?.[i] != null ? (delta[i]>0?'+':'')+num(delta[i]) : '–'
       return `<tr><th scope="row">${name}<small>${meaning}</small></th><td>${num(count)}</td><td>${num(open)}</td>

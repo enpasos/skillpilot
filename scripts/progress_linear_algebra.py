@@ -11,9 +11,13 @@ CATALOG = ROOT + "json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json"
 STATUS = "docs/qa-ci/status/learning-unit-quality-status.json"
 UNITS = ROOT + "reviews/units/"
 OMISSIONS = ROOT + "reviews/assessment-omissions.md"
-WHOLE = ROOT + "reviews/course-map/whole.md"
-# Final main edition of 13 December, with the 36 readings documented in OMISSIONS.
-READING = "fbb0d78369dde962f3bdbe897e7ad11281920c40"
+MAP = ROOT + "reviews/course-map/"
+# The omission tables have no fingerprints. Pair each reviewed text with
+# the assessment fingerprints of its edition. Never use a later task by name.
+READINGS = (
+    "fbb0d78369dde962f3bdbe897e7ad11281920c40",  # 13 December
+    "07d1a596358d5be01d20d4380a88a22725ae2292",  # 18 December
+)
 BERLIN = ZoneInfo("Europe/Berlin")
 
 
@@ -67,7 +71,42 @@ def known_points(raw):
     if not section:
         return None
     lines = re.split(r"^(?:## |Result:)", section, flags=re.M)[0]
-    return [" ".join(item.split()) for item in re.findall(r"^- (.*(?:\n +.*)*)", lines, re.M)]
+    points = [" ".join(item.split()) for item in re.findall(r"^- (.*(?:\n +.*)*)", lines, re.M)]
+    if not points and "The seven points listed on 17 December have been addressed." in lines:
+        return []
+    return points or None
+
+
+def course_reading(read, course, inputs):
+    manifest = MAP + "review.json"
+    raw = read(manifest)
+    if not raw or digest(raw) != inputs.get(manifest):
+        return None, None
+    review = json.loads(raw)
+    whole = review.get("whole", {})
+    name = whole.get("file", "")
+    if (review.get("landscapeId") != course or whole.get("result") != "confirmed"
+            or not re.fullmatch(r"[a-zA-Z0-9._-]+\.md", name)):
+        return None, None
+    report = read(MAP + name)
+    if not report or digest(report) != whole.get("sha256") or digest(report) != inputs.get(MAP + name):
+        return None, None
+    return name, known_points(report)
+
+
+def omissions(notes, objects):
+    for revision in READINGS:
+        if not notes or notes != objects.read(f"{revision}:{OMISSIONS}"):
+            continue
+        prior = objects.read(f"{revision}:{UNITS}manual.json")
+        if prior:
+            table = notes.decode().partition("## One checked omission in every assessment")[2].split("##")[0]
+            labels = {name.strip().lower().replace(" ", "-") for name in re.findall(r"^\| ([^|]+)\|", table, re.M)}
+            # U14 retained its short key when compression got a separate closing task.
+            if "u14-pseudoinverse" in labels:
+                labels.add("u14-compression-pseudoinverse")
+            return json.loads(prior)["assessments"], labels
+    return None, set()
 
 
 def measure(sha, git, objects):
@@ -86,7 +125,8 @@ def measure(sha, git, objects):
                    if s["mode"] == "standaloneCatalog" and s["landscapeId"] == s["offeringId"] == course), {})
     # The catalog can stay unchanged while a deck, review or award rule changes.
     inputs = status.get("inputs", {})
-    m8 = (status.get("awardedM8") is True and CATALOG in inputs and WHOLE in inputs
+    whole, points = course_reading(read, course, inputs)
+    m8 = (status.get("awardedM8") is True and CATALOG in inputs and whole is not None
           and status.get("contentSha256") == catalog["courseQualityProfile"]["contentSha256"]
           and all((data := read(path)) and digest(data) == expected for path, expected in inputs.items()))
     names = git("ls-tree", "-r", "--name-only", sha, "--", ROOT + "json", UNITS).decode().splitlines()
@@ -122,16 +162,7 @@ def measure(sha, git, objects):
             if (row.get("mode") in supported and fingerprint
                     and (row.get("savedPass") or {}).get("fingerprint") == fingerprint):
                 dialogs.add((row.get("assessmentId"), fingerprint))
-    # Prose has no per-task signature. Show overlap with the reviewed edition
-    # only while the same review is available. It cannot certify a new task.
-    notes = read(OMISSIONS)
-    reviewed = None
-    if notes and notes == objects.read(f"{READING}:{OMISSIONS}"):
-        prior = objects.read(f"{READING}:{UNITS}manual.json")
-        if prior:
-            reviewed = json.loads(prior)["assessments"]
-            table = notes.decode().partition("## One checked omission in every assessment")[2].split("##")[0]
-            readings = {name.strip().lower().replace(" ", "-") for name in re.findall(r"^\| ([^|]+)\|", table, re.M)}
+    reviewed, readings = omissions(read(OMISSIONS), objects)
 
     blocks = []
     for part, unit, ids, task in outline(catalog):
@@ -153,7 +184,8 @@ def measure(sha, git, objects):
                            reading=bool(fingerprint and reviewed and label in readings
                                         and reviewed.get(key, {}).get("fingerprint") == fingerprint),
                            dialog=(key, fingerprint) in dialogs))
-    return dict(blocks=blocks, m8=m8, readingAvailable=reviewed is not None, findings=known_points(read(WHOLE)),
+    return dict(blocks=blocks, m8=m8, readingAvailable=reviewed is not None, findings=points,
+                courseReading=whole,
                 source=f"https://github.com/enpasos/skillpilot/blob/{sha}/{ROOT}reviews/")
 
 
