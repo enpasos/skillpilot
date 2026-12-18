@@ -280,7 +280,6 @@ export const en = {
         classImportFailed: "Class could not be imported."
     },
     learner: {
-        myGoals: "My Learning Goals",
         structureMode: "Structure",
         structureAll: "All",
         structureContent: "Content",

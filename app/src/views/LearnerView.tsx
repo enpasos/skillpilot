@@ -3794,7 +3794,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
       >
         <div className="p-4 border-b border-border-color flex items-center justify-between shrink-0">
           <div className="flex-1 min-w-0 mr-2">
-            <h2 className="font-bold text-sky-600 dark:text-sky-400 truncate">{guest ? learnerViewCopy.guestHeading : t.learner.myGoals}</h2>
+            <h2 className="font-bold text-sky-600 dark:text-sky-400 truncate">{learnerViewCopy.outlineHeading}</h2>
             {guest ? (
               <p className="mt-1 text-xs text-text-secondary">{learnerViewCopy.guestNote}</p>
             ) : learnerStateLoadStatus !== 'ready' || personalConfigLoadStatus !== 'ready' ? (
@@ -3844,10 +3844,10 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             <button
               ref={desktopHideButtonRef}
               type="button"
-              aria-label={(guest ? learnerViewCopy.guestHideSidebarLabel : learnerViewCopy.hideGoalSidebarLabel)}
+              aria-label={learnerViewCopy.hideGoalSidebarLabel}
               aria-controls="learner-goal-sidebar"
               aria-expanded={isDesktopSidebarOpen}
-              title={(guest ? learnerViewCopy.guestHideSidebarLabel : learnerViewCopy.hideGoalSidebarLabel)}
+              title={learnerViewCopy.hideGoalSidebarLabel}
               onClick={() => {
                 setIsDesktopSidebarOpen(false)
                 requestAnimationFrame(() => desktopShowButtonRef.current?.focus())
@@ -4030,7 +4030,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             <button
               ref={desktopShowButtonRef}
               type="button"
-              aria-label={(guest ? learnerViewCopy.guestShowSidebarLabel : learnerViewCopy.showGoalSidebarLabel)}
+              aria-label={learnerViewCopy.showGoalSidebarLabel}
               aria-controls="learner-goal-sidebar"
               aria-expanded={isDesktopSidebarOpen}
               onClick={() => {
@@ -4040,7 +4040,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
               className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border-color bg-sidebar-bg px-3 text-sm font-medium text-text-secondary shadow-sm hover:text-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             >
               <PanelLeftOpen size={18} aria-hidden="true" />
-              {(guest ? learnerViewCopy.guestShowSidebarLabel : learnerViewCopy.showGoalSidebarLabel)}
+              {learnerViewCopy.showGoalSidebarLabel}
             </button>
           </div>
         )}
