@@ -7,6 +7,7 @@ import Ajv2020 from 'ajv/dist/2020.js'
 import {
   goalBookPlainText,
   goalBookUnitThirdPartyNotices,
+  inspectGoalBookUnitPdfArtifact,
   loadGoalBookUnitVisualizations,
   paginateGoalBookUnitPage,
   renderGoalBookMarkdown,
@@ -96,6 +97,15 @@ assert.deepEqual(goalBookUnitThirdPartyNotices(model), [{ provider: 'MIT OpenCou
 assert.match(html, /Lecture passages and review material link to MIT OpenCourseWare \(CC BY-NC-SA 4\.0\)\. The linked material is not part of this book and not covered by its licence; it keeps its own terms\. SkillPilot is not affiliated with or endorsed by MIT OpenCourseWare\./u)
 assert.match(html, /<img src="\/assets\/goal-visualizations\/fixture-course\/a-1\.svg" alt="A line\.">/u)
 
+// The idea comic stands on its goal's page: title linking its page, the printable sheet, the printed address; no comic image.
+const goalFlow = (source: string, goalId: string) => source.split('<section class="flow" ')
+  .find((flow) => flow.startsWith(`data-flow="goal" data-id="${goalId}"`)) ?? ''
+assert.match(goalFlow(html, 'a-1'), /<p class="unit-heading keep-with-next">Idea comic<\/p><ul class="passages"><li><a href="https:\/\/skillpilot\.com\/comics\/fixture-course\/u1\/a-1\/en">A comic on a-1<\/a> <span class="passage-meta">· <a href="https:\/\/skillpilot\.com\/comics\/fixture-course\/u1\/u1-01-a-1\.en\.oer\.pdf">Printable sheet \(PDF · CC BY 4\.0\)<\/a><\/span><span class="passage-url">https:\/\/skillpilot\.com\/comics\/fixture-course\/u1\/a-1\/en<\/span><\/li><\/ul>/u,
+  'a goal with a comic prints its title, its sheet and its address')
+assert.equal(html.split('>Idea comic<').length - 1, 1, 'a goal without a comic prints none')
+assert.equal(goalFlow(html, 'a-2').includes('skillpilot.com/comics/'), false)
+assert.equal(/thumb|\.webp/u.test(html), false, 'the book prints no comic image')
+
 const mathLinksModel = unitChaptersFixtureModel(landscape => addFormulaMaterialTitles(landscape.goals))
 const mathLinksHtml = renderGoalBookUnitHtml(mathLinksModel, options)
 for (const [url, literalStart, literalEnd] of [
@@ -126,7 +136,9 @@ for (const words of ['<p class="cover-kicker">Lernzielbuch</p>', 'Kapitel aus de
   'Wird direkt vorausgesetzt von', 'Feedback zu diesem Lernziel', 'Zur Prüfung', 'Geprüfte Lernziele', '>Aufgabe</p>', 'In diesem Kapitel',
   '<span>Lernziel-ID</span>', '<span>Prüfungs-ID</span>', 'Ziel-Fingerprint <code>', 'Buch-Digest <code>', 'Fortsetzung · ', '>Seite <span',
   'aria-label="Kapitelpfad"', '<span class="kind">· Lerneinheit</span>', '<span class="kind">· Prüfung</span>', 'S.\u00a0000',
-  'skillpilot.com/lernzielbuch?book=fixture-course-book-de']) {
+  'skillpilot.com/lernzielbuch?book=fixture-course-book-de', '>Ideen-Comic</p>',
+  '<a href="https://skillpilot.com/comics/fixture-course/u1/a-1">Ein Comic zu a-1</a>',
+  '<a href="https://skillpilot.com/comics/fixture-course/u1/u1-01-a-1.de.oer.pdf">Blatt zum Ausdrucken (PDF · CC BY 4.0)</a>']) {
   assert.ok(germanHtml.includes(words), `the German edition prints ${words}`)
 }
 assert.match(germanHtml, /<p class="assessment-facts"><span>6 Punkte<\/span><span>Bestanden ab 4,5 von 6 Punkten<\/span><\/p>/u,
@@ -135,9 +147,14 @@ assert.match(germanHtml, /Vorlesungsabschnitte \(englisch\)<\/p><ul class="passa
   'a lecture keeps its MIT title under a heading that names its language')
 assert.match(germanHtml, /Schlussrückblick \(englisch\)<\/p>/u)
 assert.match(germanHtml, /Die verlinkten Vorlesungsabschnitte und das Übungsmaterial stammen von MIT OpenCourseWare \(CC BY-NC-SA 4\.0\), sind englischsprachig, gehören nicht zu diesem Buch und behalten ihre eigenen Bedingungen\. SkillPilot steht in keiner Verbindung zu MIT OpenCourseWare und wird von MIT OpenCourseWare nicht empfohlen\./u)
-assert.equal(/Learning-goal|Direct prerequisites|Directly required|Pass mark|Linked lecture|Front matter|Back to cover|Open contents|Book digest|Goal fingerprint|continued ·|>Page |Licence|Chapter introduction/u.test(germanHtml),
+assert.equal(/Learning-goal|Direct prerequisites|Directly required|Pass mark|Linked lecture|Front matter|Back to cover|Open contents|Book digest|Goal fingerprint|continued ·|>Page |Licence|Chapter introduction|Idea comic|Printable sheet/u.test(germanHtml),
   false, 'no fixed English word remains in the German edition')
 assert.equal(/\(englisch\)|englischsprachig|\(English\)|is in English/u.test(html), false, 'the English edition names no language for its English material')
+
+const englishOnlyComic = buildGoalBookUnitChaptersModel({ ...germanInput, comics: germanInput.comics!.map((comic) => ({ ...comic, firstLanguage: 'en',
+  pages: { en: comic.pages.en } })), config: { ...germanInput.config, bookId: 'fixture-course-book-de', language: 'de' } })
+assert.match(renderGoalBookUnitHtml(englishOnlyComic, options), /<p class="unit-heading keep-with-next">Ideen-Comic \(englisch\)<\/p><ul class="passages"><li><a href="https:\/\/skillpilot\.com\/comics\/fixture-course\/u1\/a-1\/en">A comic on a-1<\/a>/u,
+  'a comic only in another language names it')
 
 // The approved cover of the German course edition: the book's own notice names the lecturer, printed verbatim.
 const APPROVED_NOTICE = 'Die verlinkten Vorlesungen von Prof. Gilbert Strang und das Übungsmaterial stammen von MIT OpenCourseWare (CC BY-NC-SA 4.0), sind englischsprachig, gehören nicht zu diesem Buch und behalten ihre eigenen Bedingungen. SkillPilot steht in keiner Verbindung zum MIT und wird vom MIT nicht empfohlen.'
@@ -311,6 +328,13 @@ const runChromiumChecks = async (required: boolean, renderPdf: boolean) => {
     for (const words of ['Answer in order.', 'Last nested words.', 'Name the pivot columns.', 'State the rank.']) {
       assert.ok(examText.includes(words), `the split task keeps "${words}"`)
     }
+    // The PDF check requires the comic links: a PDF without them does not pass for a model with a comic.
+    const withoutComic = buildGoalBookUnitChaptersModel({ ...unitChaptersFixtureInput(), comics: [] })
+    const withComic = buildGoalBookUnitChaptersModel(unitChaptersFixtureInput())
+    const plainPdf = join(directory, 'without-comic.pdf')
+    const plainManifest = await writeGoalBookUnitPdf(withoutComic, plainPdf, options)
+    await assert.rejects(inspectGoalBookUnitPdfArtifact(plainPdf, withComic, plainManifest, options.feedbackBaseUrl),
+      /missing link annotations: [^\n]*a-1->https:\/\/skillpilot\.com\/comics\/fixture-course\/u1\/a-1\/en, a-1->https:\/\/skillpilot\.com\/comics\/fixture-course\/u1\/u1-01-a-1\.en\.oer\.pdf/u)
     console.log(`Unit goal-book Chromium smoke passed: ${manifest.physicalPageCount} pages, long goal on ${longGoal.physicalPageCount}`)
   } finally {
     rmSync(directory, { recursive: true, force: true })

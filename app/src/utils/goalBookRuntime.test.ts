@@ -1062,6 +1062,9 @@ assert.deepEqual(unitRuntime.pages.map(({ goalId, semanticKind }) => [goalId, se
 ])
 assert.deepEqual(unitRuntime.pages[2].assessment?.coveredGoals.map(({ pageNumber }) => pageNumber), [1, 2])
 assert.equal(unitRuntime.pages[0].linkedMaterial?.[0].provider, 'MIT OpenCourseWare')
+assert.deepEqual(unitRuntime.pages.map(({ comic }) => comic?.url ?? null), ['https://skillpilot.com/comics/fixture-course/u1/a-1/en', null, null, null, null],
+  'the goal with an idea comic links its page; the others have none')
+assert.equal(unitRuntime.pages[0].comic?.sheetUrl, 'https://skillpilot.com/comics/fixture-course/u1/u1-01-a-1.en.oer.pdf')
 assert.deepEqual(unitRuntime.chapters.map(({ introduction }) => introduction?.practiceMaterial.map(({ title }) => title)),
   [['Lecture 9 · Part review'], []], 'the part chapter carries its final review')
 assert.deepEqual(goalBookLinkedMaterialNotices(unitRuntime), [{ provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0' }])
@@ -1092,6 +1095,9 @@ const unitRefusals: Array<[string, (model: Record<string, any>) => void]> = [
   ['a text that links material the book does not print', (model) => { model.pages[0].description += ' See https://example.org/notes.' }],
   ['a task that links a solution', (model) => { model.pages[2].assessment.task += ' [Key](https://ocw.mit.edu/lecture-1/answers)' }],
   ['a review link to solutions', (model) => { model.chapters[0].introduction.practiceMaterial[0].url = 'https://ocw.mit.edu/final_solutions.pdf' }],
+  ['a comic outside skillpilot.com/comics/', (model) => { model.pages[0].comic.url = 'https://example.org/comics/a-1' }],
+  ['a comic sheet that is no PDF', (model) => { model.pages[0].comic.sheetUrl = 'https://skillpilot.com/comics/fixture-course/u1/a-1' }],
+  ['a comic with an image', (model) => { model.pages[0].comic.thumbPath = '/comics/fixture-course/u1/a-1.thumb.webp' }],
 ]
 for (const [label, change] of unitRefusals) {
   const model = unitModel()

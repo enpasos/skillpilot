@@ -1025,8 +1025,8 @@ generates, `python3 scripts/preview_comic_site.py` shows the result locally,
 `npm --prefix app run test:comic-site` checks it. A comic belongs to exactly
 one learning goal and a goal has at most one comic (Product Owner,
 18 December 2026); inside SkillPilot it stands at its goal: a mark on the box
-in the learning map, the comic with its preview in the goal card, and the
-goal's page in the goal book (not built yet). See the decision near the top
+in the learning map, the comic with its preview in the goal card, and its
+links on the goal's page in the goal book. See the decision near the top
 of `AGENTS.md` and `docs/concept/idea-comics.md`.
 
 ## What SkillPilot is
