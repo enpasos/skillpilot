@@ -16,6 +16,7 @@ import {
 } from './goalBookModel'
 import { parseGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
 import { courseModelOf } from '../src/utils/catalogLearningUnits'
+import { COMICS } from '../src/generated/comicIndex'
 
 const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
@@ -23,6 +24,15 @@ const sha256 = (bytes: Uint8Array | string) => `sha256:${createHash('sha256').up
 export const UNIT_FIXTURE_FIGURE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><line x1="0" y1="0" x2="4" y2="4" stroke="black"/></svg>'
 export const UNIT_FIXTURE_FIGURE_URL = '/assets/goal-visualizations/fixture-course/a-1.svg'
 const SOLUTION = 'The secret solution: x = 7.'
+/** The idea comic of goal a-1, in both languages, as the app's comic index carries it; the other goals have none. */
+export const UNIT_FIXTURE_COMIC = {
+  goalId: 'a-1',
+  firstLanguage: 'de',
+  pages: {
+    de: { title: 'Ein Comic zu a-1', path: '/comics/fixture-course/u1/a-1', pdfPath: '/comics/fixture-course/u1/u1-01-a-1.de.oer.pdf' },
+    en: { title: 'A comic on a-1', path: '/comics/fixture-course/u1/a-1/en', pdfPath: '/comics/fixture-course/u1/u1-01-a-1.en.oer.pdf' },
+  },
+}
 
 const OCW = { resourceType: 'webpage', provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0' }
 /** One printable review link among links that stay online: solutions (by type, title or URL), unsectioned, video. */
@@ -103,6 +113,7 @@ const fixtureInput = (): GoalBookUnitChaptersBuildInput => ({
     `curricula/fixture/static${UNIT_FIXTURE_FIGURE_URL}`, sha256(UNIT_FIXTURE_FIGURE))] },
   goalVisualizationAssetDigests: { [UNIT_FIXTURE_FIGURE_URL]: sha256(UNIT_FIXTURE_FIGURE) },
   evidenceReviewSources: [],
+  comics: [UNIT_FIXTURE_COMIC],
   config: {
     edition: 'unit-chapters-v1',
     bookId: 'fixture-course-book',
@@ -229,6 +240,27 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
   'a lecture passage keeps title, time range, provider, licence and URL; the video twin and section-less links stay online')
   assert.equal(a1.visualization?.url, UNIT_FIXTURE_FIGURE_URL)
   assert.equal(a1.visualization?.qaStatus, 'review_candidate')
+  // The idea comic stands at its goal: page and sheet on skillpilot.com in the book's language; a goal without one has none.
+  assert.deepEqual(a1.comic, { title: 'A comic on a-1', url: 'https://skillpilot.com/comics/fixture-course/u1/a-1/en',
+    sheetUrl: 'https://skillpilot.com/comics/fixture-course/u1/u1-01-a-1.en.oer.pdf' })
+  assert.deepEqual([a2, task, link, exam].map(({ comic }) => comic), [null, null, null, null])
+  assert.equal(parseGoalBookRuntimeModel(JSON.parse(JSON.stringify(model))).pages[0].comic?.url, a1.comic?.url,
+    'the browser reads the comic of a goal')
+  const withoutComics = buildGoalBookUnitChaptersModel({ ...input, comics: [] })
+  assert.equal(withoutComics.pages[0].comic, null)
+  assert.notEqual(withoutComics.digest, model.digest, 'the comic is part of the page and of the book digest')
+  assert.notEqual(withoutComics.pages[0].pageFingerprint, a1.pageFingerprint)
+  assert.equal(withoutComics.pages[1].pageFingerprint, a2.pageFingerprint, 'a page without a comic is unchanged')
+  const germanOnlyComic = buildGoalBookUnitChaptersModel({ ...input, comics: [{ ...UNIT_FIXTURE_COMIC,
+    pages: { de: UNIT_FIXTURE_COMIC.pages.de } }] })
+  assert.deepEqual(germanOnlyComic.pages[0].comic, { title: 'Ein Comic zu a-1', url: 'https://skillpilot.com/comics/fixture-course/u1/a-1',
+    sheetUrl: 'https://skillpilot.com/comics/fixture-course/u1/u1-01-a-1.de.oer.pdf', lang: 'de' },
+  'without a comic in the book\'s language the book links the comic\'s first language and names it')
+  parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(germanOnlyComic))
+  assert.throws(() => buildGoalBookUnitChaptersModel({ ...input, comics: [UNIT_FIXTURE_COMIC, UNIT_FIXTURE_COMIC] }),
+    /goal a-1 has two idea comics/u, 'a goal has at most one comic')
+  assert.throws(() => buildGoalBookUnitChaptersModel({ ...input, comics: [{ ...UNIT_FIXTURE_COMIC, pages: { en: {
+    ...UNIT_FIXTURE_COMIC.pages.en, path: '/lernzielbuch/a-1' } } }] }), /lies outside \/comics\//u)
   assert.deepEqual(a2.requires.map(({ goalId, pageNumber }) => [goalId, pageNumber]), [['a-1', 1]])
   assert.deepEqual(link.reverseRequires.map(({ goalId }) => goalId), ['exam'])
   assert.equal(a1.assessment, null)
@@ -344,6 +376,12 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
   invalid((copy) => { (copy.pages[0] as unknown as Record<string, unknown>).applicability = [] }, /closed JSON Schema/u)
   invalid((copy) => { (copy.book as unknown as Record<string, unknown>).viewId = 'a-view' }, /closed JSON Schema/u)
   invalid((copy) => { copy.pages[0].description = 'x'.repeat(20_001) }, /closed JSON Schema/u)
+  invalid((copy) => { copy.pages[0].comic!.url = 'https://example.org/comics/a-1' }, /closed JSON Schema/u)
+  invalid((copy) => { copy.pages[0].comic!.sheetUrl = 'https://skillpilot.com/comics/fixture-course/u1/a-1/en' }, /closed JSON Schema/u)
+  const ownLanguageComic = structuredClone(model)
+  ownLanguageComic.pages[0].comic = { ...ownLanguageComic.pages[0].comic!, lang: 'en' }
+  assert.throws(() => parseAndValidateGoalBookUnitChaptersModel(restampPage(ownLanguageComic, 'a-1')), /comic with the book's own language/u)
+  invalid((copy) => { copy.pages[1].comic = { ...copy.pages[0].comic! } }, /stale pageFingerprint/u)
   assert.throws(() => parseAndValidateGoalBookModel(model), /closed JSON Schema/u, 'the 1.1 contract does not accept the unit edition')
 
   // The file loaders: a course image beside its data, the edition dispatch, and the older loader's refusal.
@@ -358,7 +396,9 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
     await write('curricula/fixture/goal-visualization-qa.json', JSON.stringify(input.goalVisualizationQa))
     await write('book.json', JSON.stringify({ schemaVersion: 1, ...input.config, outputPath: 'out/book-model.json' }))
     const loaded = await loadAnyGoalBookBuildInputs('book.json', root)
-    assert.equal(loaded.model.digest, model.digest, 'the loader reads a course image from <course>/static')
+    assert.equal(loaded.model.digest, buildGoalBookUnitChaptersModel({ ...input, comics: COMICS }).digest,
+      'the loader reads a course image from <course>/static and the comics from the app\'s comic index')
+    assert.equal((loaded.model as GoalBookUnitChaptersModel).pages[0].comic, null, 'the comic index names no goal of the fixture course')
     await write('book-de.json', JSON.stringify({ schemaVersion: 1, ...input.config, language: 'de', outputPath: 'out/book-model.json' }))
     assert.equal((await loadAnyGoalBookBuildInputs('book-de.json', root)).model.book.locale, 'de-DE', 'the loader reads the book language')
     await write('book-fr.json', JSON.stringify({ schemaVersion: 1, ...input.config, language: 'fr', outputPath: 'out/book-model.json' }))
@@ -416,6 +456,9 @@ const testLanguages = (input: GoalBookUnitChaptersBuildInput): void => {
   assert.deepEqual([en.pages[0].breadcrumbs, de.pages[0].breadcrumbs], [['Part', 'Unit one'], ['Part', 'Einheit eins']])
   assert.deepEqual([en.chapters[1].introduction.promise, de.chapters[1].introduction.promise], ['Do one.', 'Mache eins.'])
   assert.deepEqual([en.pages[0].visualization?.altText, de.pages[0].visualization?.altText], ['A line.', 'Eine Linie.'])
+  assert.deepEqual([en, de].map((model) => [model.pages[0].comic?.title, model.pages[0].comic?.url, model.pages[0].comic?.lang]),
+    [['A comic on a-1', 'https://skillpilot.com/comics/fixture-course/u1/a-1/en', undefined],
+      ['Ein Comic zu a-1', 'https://skillpilot.com/comics/fixture-course/u1/a-1', undefined]], 'each edition links the comic in its language')
   assert.deepEqual([en, de].map((model) => model.pages[0].linkedMaterial.map(({ title, lang }) => [title, lang])),
     [[['Lecture 1 · lecture page (EN)', undefined]], [['Lecture 1 · lecture page', 'en']]],
   'English reads a link\'s English title; the German edition keeps the MIT title and marks the lecture as English')
@@ -491,6 +534,7 @@ const testShippedCourse = async (): Promise<void> => {
     goalVisualizationQa: { records: qa.records.map((record) => ({ ...(record as object), landscapeId: landscape.landscapeId })) },
     goalVisualizationAssetDigests: assetDigests,
     evidenceReviewSources: [],
+    comics: COMICS,
     config: {
       edition: 'unit-chapters-v1',
       bookId: language ? 'us-skillpilot-linear-algebra' : 'us-skillpilot-linear-algebra-de',
@@ -550,6 +594,17 @@ const testShippedCourse = async (): Promise<void> => {
   assert.deepEqual([model, englishModel].map(({ chapters }) => chapters.find(({ unitId }) => unitId === courseCluster)?.label),
     ['Lineare Algebra', 'Linear Algebra'], 'each edition names the course in its own language')
   assert.equal(JSON.stringify(model).includes('final_answers'), false, 'the final exam solutions stay online')
+  // Every idea comic of a goal with a page stands on that page, in the edition's language; other pages have none.
+  for (const [book, language] of [[model, 'de'], [englishModel, 'en']] as const) {
+    const comicPages = book.pages.filter(({ goalId }) => COMICS.some((comic) => comic.goalId === goalId))
+    assert.ok(comicPages.length > 0, `the ${language} edition links idea comics`)
+    assert.equal(book.pages.filter(({ comic }) => comic !== null).length, comicPages.length, 'only a goal with a comic links one')
+    for (const page of comicPages) {
+      const comic = COMICS.find(({ goalId }) => goalId === page.goalId)!.pages[language]
+      assert.deepEqual(page.comic, { title: comic.title, url: `https://skillpilot.com${comic.path}`,
+        sheetUrl: `https://skillpilot.com${comic.pdfPath}` }, `the comic of ${page.goalId} in the ${language} edition`)
+    }
+  }
   assert.ok(model.pages.some(({ visualization }) => visualization?.url.endsWith('.svg')), 'the course links SVG figures')
 }
 

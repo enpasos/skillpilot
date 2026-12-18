@@ -1398,6 +1398,12 @@ try {
   assert((await lectureLink.innerText()).includes('& comparing <rows> for $5') && await lectureLink.locator('rows').count() === 0,
     'a source link typesets its formula and keeps surrounding punctuation, markup-like text and a lone dollar literal')
   await coursePage.getByTestId('goal-book-linked-material').getByRole('heading', { name: 'Vorlesungsabschnitte (englisch)', exact: true }).waitFor()
+  // The idea comic stands on its goal's page: its page and its printable sheet on skillpilot.com.
+  const courseComic = coursePage.getByTestId('goal-book-comic')
+  await courseComic.getByRole('heading', { name: 'Ideen-Comic (englisch)', exact: true }).waitFor()
+  assert(await courseComic.locator('a[href="https://skillpilot.com/comics/fixture-course/u1/a-1/en"]').getByText('A comic on a-1').count() === 1
+    && await courseComic.locator('a[href="https://skillpilot.com/comics/fixture-course/u1/u1-01-a-1.en.oer.pdf"]').count() === 1,
+  'the goal page links its idea comic and its printable sheet')
   assert((await page.getByTestId('goal-book-license-linked-material').innerText()).includes('MIT OpenCourseWare (CC BY-NC-SA 4.0)'),
     'the licence notice names the linked material and its own licence')
   assert(await page.locator('nav[aria-label="Kapitel"] .katex').count() > 0, 'a TeX chapter label is typeset in the tree')
@@ -1457,6 +1463,9 @@ try {
   assert(await page.getByTestId('goal-book-content-language').count() === 0, 'a German edition needs no notice in a German page')
   await page.getByTestId('goal-book-page').getByTestId('goal-book-linked-material')
     .getByRole('heading', { name: 'Vorlesungsabschnitte (englisch)', exact: true }).waitFor()
+  await page.getByTestId('goal-book-page').getByTestId('goal-book-comic').getByRole('heading', { name: 'Ideen-Comic', exact: true }).waitFor()
+  assert(await page.getByTestId('goal-book-comic').locator('a[href="https://skillpilot.com/comics/fixture-course/u1/a-1"]')
+    .getByText('Ein Comic zu a-1').count() === 1, 'the German edition links the German comic')
   await page.getByRole('button', { name: 'EN', exact: true }).click()
   await page.getByTestId('goal-book-page').getByTestId('goal-book-linked-material')
     .getByRole('heading', { name: 'Linked lecture passages', exact: true }).waitFor()

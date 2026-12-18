@@ -160,6 +160,8 @@ const copy = {
     task: 'Aufgabe',
     coveredGoals: 'Geprüfte Lernziele',
     linkedPassages: 'Vorlesungsabschnitte',
+    ideaComic: 'Ideen-Comic',
+    comicSheet: 'Blatt zum Ausdrucken (PDF · CC BY 4.0)',
     finalReview: 'Schlussrückblick',
     reviewAndPractice: 'Wiederholung und Übung',
     pageShort: 'S.',
@@ -260,6 +262,8 @@ const copy = {
     task: 'Task',
     coveredGoals: 'Learning goals this assessment covers',
     linkedPassages: 'Linked lecture passages',
+    ideaComic: 'Idea comic',
+    comicSheet: 'Printable sheet (PDF · CC BY 4.0)',
     finalReview: 'Final review',
     reviewAndPractice: 'Review and practice',
     pageShort: 'p.',
@@ -681,6 +685,17 @@ const GoalPage: React.FC<{
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {page.comic && (
+        <section data-testid="goal-book-comic" className="mt-6">
+          <h3 className="text-lg font-semibold text-text-primary">{materialHeading(c.ideaComic, [page.comic], model.book.locale, language, c)}</h3>
+          <p className="mt-2 text-sm text-text-primary">
+            <a href={page.comic.url} rel="noreferrer noopener" className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300"><MathText text={page.comic.title} /></a>
+            <span className="text-text-secondary"> · </span>
+            <a href={page.comic.sheetUrl} rel="noreferrer noopener" className="text-sky-700 underline underline-offset-2 dark:text-sky-300">{c.comicSheet}</a>
+          </p>
         </section>
       )}
 

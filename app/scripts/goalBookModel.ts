@@ -37,6 +37,7 @@ import {
 import { aiApprovalStatus } from '../src/utils/goalVisualizationQaStatus'
 import { resourceLinkInLanguage } from '../src/utils/resourceLinkLanguage'
 import { goalBookLanguageOfLocale, goalBookReferenceEdition, type GoalBookLanguage } from '../src/utils/goalBookPublicationRegistry'
+import { COMICS } from '../src/generated/comicIndex'
 import {
   goalBookLinkMarksSolution,
   goalBookNormalizedLinkUrl,
@@ -3012,10 +3013,34 @@ export interface GoalBookAssessment {
   task: string
 }
 
+/**
+ * The idea comic of a goal (a goal has at most one): its public page and its printable sheet on
+ * skillpilot.com, in the book's language or else the comic's first language. The book prints links,
+ * never the comic image.
+ */
+export interface GoalBookComic {
+  title: string
+  url: string
+  sheetUrl: string
+  /** The language of the comic, only where it differs from the book's. */
+  lang?: string
+}
+
+/** One idea comic as the app's generated comic index carries it (src/generated/comicIndex.ts). */
+export interface GoalBookComicSource {
+  goalId: string
+  firstLanguage: string
+  pages: Readonly<Record<string, { title: string; path: string; pdfPath: string }>>
+}
+
+/** The origin of the comic pages and sheets (the comic manifests' baseWebOrigin). */
+export const GOAL_BOOK_COMIC_ORIGIN = 'https://skillpilot.com' as const
+
 export interface GoalBookUnitChaptersPage extends Omit<GoalBookPage, 'applicability'> {
   semanticKind: GoalBookUnitChaptersPageKind
   linkedMaterial: GoalBookLinkedMaterial[]
   assessment: GoalBookAssessment | null
+  comic: GoalBookComic | null
 }
 
 export interface GoalBookChapterIntroduction {
@@ -3121,6 +3146,8 @@ export interface GoalBookUnitChaptersBuildInput {
   goalVisualizationQa: unknown
   goalVisualizationAssetDigests: Record<string, string>
   evidenceReviewSources: GoalBookEvidenceReviewBuildSource[]
+  /** The idea comics (the loader passes the app's comic index); a goal without an entry has no comic. */
+  comics?: readonly GoalBookComicSource[]
   config: Omit<GoalBookUnitChaptersConfigFile, 'schemaVersion' | 'outputPath'>
 }
 
@@ -3206,6 +3233,34 @@ const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practic
     })
 }
 
+/**
+ * The idea comic of each goal that has one, in the book's language or else the comic's first language,
+ * as absolute addresses on skillpilot.com. A goal with two comics is refused.
+ */
+const goalBookComicsByGoalId = (comics: readonly GoalBookComicSource[], language: GoalBookLanguage): Map<string, GoalBookComic> => {
+  const result = new Map<string, GoalBookComic>()
+  const address = (path: unknown, label: string) => {
+    const value = nonEmptyString(path, label)
+    if (!/^\/comics\/\S+$/u.test(value)) fail(`${label} ${value} lies outside /comics/.`)
+    return `${GOAL_BOOK_COMIC_ORIGIN}${value}`
+  }
+  for (const comic of comics) {
+    const goalId = nonEmptyString(comic.goalId, 'comic goalId')
+    if (result.has(goalId)) fail(`goal ${goalId} has two idea comics; a goal has at most one.`)
+    const comicLanguage = comic.pages[language] ? language : comic.firstLanguage
+    const page = comic.pages[comicLanguage] ?? fail(`the comic of goal ${goalId} has no page in its first language ${comicLanguage}.`)
+    const sheetUrl = address(page.pdfPath, `comic sheet of goal ${goalId}`)
+    if (!sheetUrl.endsWith('.pdf')) fail(`comic sheet of goal ${goalId} is no PDF: ${sheetUrl}.`)
+    result.set(goalId, {
+      title: nonEmptyString(page.title, `comic title of goal ${goalId}`),
+      url: address(page.path, `comic page of goal ${goalId}`),
+      sheetUrl,
+      ...(comicLanguage !== language ? { lang: comicLanguage } : {}),
+    })
+  }
+  return result
+}
+
 /** A book's own notice on linked material must name every provider and licence its printed links carry. */
 const goalBookLinkedMaterialNoticeProblems = (model: {
   book: { linkedMaterialNotice?: string }
@@ -3267,6 +3322,7 @@ export const buildGoalBookUnitChaptersModel = ({
   goalVisualizationQa: rawGoalVisualizationQa,
   goalVisualizationAssetDigests,
   evidenceReviewSources: rawEvidenceReviewSources,
+  comics = [],
   config,
 }: GoalBookUnitChaptersBuildInput): GoalBookUnitChaptersModel => {
   if (config.edition !== GOAL_BOOK_UNIT_CHAPTERS_EDITION) {
@@ -3364,6 +3420,7 @@ export const buildGoalBookUnitChaptersModel = ({
   const goalVisualizationQaRecords = parseGoalVisualizationQa(rawGoalVisualizationQa, landscapeId, goalVisualizationAssetDigests)
   const evidenceReviews = parseEvidenceReviewSources(rawEvidenceReviewSources, evidenceReviewPaths, landscape,
     semanticKindByGoalId, goalVisualizationQaRecords, rawLandscape, courseProof)
+  const comicByGoalId = goalBookComicsByGoalId(comics, language)
   const orderedGoalIds = projection.placements.map(({ goalId }) => goalId)
   const pageNumberById = new Map(orderedGoalIds.map((goalId, index) => [goalId, index + 1]))
   const placementById = new Map(projection.placements.map((placement) => [placement.goalId, placement]))
@@ -3441,6 +3498,7 @@ export const buildGoalBookUnitChaptersModel = ({
         .map((id) => resolvedExternalReference(id, textGoalById, undefined, goalUrl(landscapeId, id), mode)),
       linkedMaterial: linkedMaterial(text, 'lecture', solutionUrls, language),
       assessment,
+      comic: comicByGoalId.get(goalId) ?? null,
       visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode, language),
       evidenceReview: evidenceReviews.summaryByGoalId.get(goalId) ?? null,
     }
@@ -3624,6 +3682,9 @@ export const parseAndValidateGoalBookUnitChaptersModel = (raw: unknown): GoalBoo
       }
       if (page.assessment.reviewStatus !== 'released') fail(`model contains unreleased assessment ${page.goalId}.`)
     }
+    if (page.comic?.lang !== undefined && page.comic.lang === goalBookLanguageOfLocale(model.book.locale)) {
+      fail(`page ${page.goalId} marks its comic with the book's own language.`)
+    }
     if (page.visualization) {
       if (page.visualization.approvedForPublication !== (page.visualization.qaStatus === 'approved')) {
         fail(`page ${page.goalId} visualization QA approval fields disagree.`)
@@ -3786,6 +3847,8 @@ export const loadGoalBookUnitChaptersBuildInputs = async (
     evidenceReviewSources: await Promise.all(config.evidenceReviewPaths.map(async (path, index) => ({
       path, text: await read(path, `config.evidenceReviewPaths[${index}]`),
     }))),
+    // The idea comics stand at their goals: the app's index, generated from the comic manifests.
+    comics: COMICS,
     config,
   })
   return {

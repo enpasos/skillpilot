@@ -229,9 +229,11 @@ Rules for every agent that adds or changes comics:
   goes with its goal through every cut and view; a building block has no
   comic of its own. Inside SkillPilot the comic stands at its goal: a small
   mark on the goal's box in the learning map (a hint, no link), the comic with
-  its preview in the goal card, and on the goal's page of the goal book (not
-  built yet). There is no row of comics beside the map. `scripts/comic_sets.py`
-  refuses a comic without a goal and a goal with two comics.
+  its preview in the goal card, and on the goal's page of the goal book (its
+  title linking the comic page, the printable sheet and the printed address,
+  no image; see edition `unit-chapters-v1`). There is no row of comics beside
+  the map. `scripts/comic_sets.py` refuses a comic without a goal and a goal
+  with two comics.
 - **One manifest per unit.** `oer-handouts.json` beside the comic images is
   the only source of pages, sheets, sitemap, catalog and the application's
   index; `scripts/config/comic-sets.json` lists the manifests. A further unit,
@@ -6289,6 +6291,12 @@ Rules:
   English `us-linear-algebra-mit-1806-aligned`; the course tab opens the
   edition of the interface language. Its lecture passages print with their
   provider and licence and a derived notice that they are not part of the book.
+  A goal with an idea comic links it on its page (Product Owner, 18 December
+  2026), in the PDF and in the web view: the comic's title leads to its page
+  on skillpilot.com, a second link to its printable sheet, and the PDF prints
+  the page address; no comic image. The model carries it as `comic`, read
+  from the app's comic index in the book's language or else the comic's first
+  language, and the PDF check requires both links.
   A chapter introduction also lists the sectioned practice links of its unit's
   structure node, never a solution link: for the course its final review
   (Lecture 34 and the problems of the 2010 final exam). No printed link leads

@@ -82,6 +82,8 @@ type GoalBookUnitCopy = {
   task: string
   coveredGoals: string
   lecturePassages: string
+  ideaComic: string
+  comicSheet: string
   /** The language of linked material in parentheses, where it is not the book's language. */
   materialLanguage: (language: string) => string
   assessmentId: string
@@ -141,6 +143,8 @@ const UNIT_COPY: Record<'de' | 'en', GoalBookUnitCopy> = {
     task: 'Task',
     coveredGoals: 'Learning goals this assessment covers',
     lecturePassages: 'Linked lecture passages',
+    ideaComic: 'Idea comic',
+    comicSheet: `Printable sheet (PDF · ${OWN_LICENCE})`,
     materialLanguage: (language) => ({ de: 'German', en: 'English' }[language] ?? language),
     assessmentId: 'Assessment ID',
     goalId: 'Learning-goal ID',
@@ -194,6 +198,8 @@ const UNIT_COPY: Record<'de' | 'en', GoalBookUnitCopy> = {
     task: 'Aufgabe',
     coveredGoals: 'Geprüfte Lernziele',
     lecturePassages: 'Vorlesungsabschnitte',
+    ideaComic: 'Ideen-Comic',
+    comicSheet: `Blatt zum Ausdrucken (PDF · ${OWN_LICENCE})`,
     materialLanguage: (language) => ({ de: 'deutsch', en: 'englisch' }[language] ?? language),
     assessmentId: 'Prüfungs-ID',
     goalId: 'Lernziel-ID',
@@ -520,6 +526,13 @@ const materialList = (heading: string, materials: GoalBookUnitChaptersPage['link
       `<li><a href="${escapeHtml(material.url)}">${materialTitle(material.title)}</a> <span class="passage-meta">· ${escapeHtml(material.sections.join(', '))} · ${escapeHtml(material.provider)} · ${escapeHtml(material.license)}</span><span class="passage-url">${escapeHtml(material.url)}</span></li>`
     )).join('')}</ul></section>` : '')
 
+/**
+ * The idea comic of a goal as printed: its title linking its page, the link to its printable sheet and
+ * the page address, so that a printed book leads there too; the comic image stays online.
+ */
+const comicSection = (comic: GoalBookUnitChaptersPage['comic'], c: GoalBookUnitCopy) => (comic ? `
+    <section class="split-children"><p class="unit-heading keep-with-next">${escapeHtml(comic.lang ? `${c.ideaComic} (${c.materialLanguage(comic.lang)})` : c.ideaComic)}</p><ul class="passages"><li><a href="${escapeHtml(comic.url)}">${materialTitle(comic.title)}</a> <span class="passage-meta">· <a href="${escapeHtml(comic.sheetUrl)}">${words(c.comicSheet)}</a></span><span class="passage-url">${escapeHtml(comic.url)}</span></li></ul></section>` : '')
+
 const markdownBlocks = (text: string, label: string, className = '') => (
   `<div class="md split-children${className ? ` ${className}` : ''}">${renderGoalBookMarkdown(text, label)}</div>`
 )
@@ -597,6 +610,7 @@ const renderGoalFlow = (
     ${markdownBlocks(assessment.task, `assessment ${page.goalId} task`)}
     <section class="covered-goals split-children"><p class="unit-heading keep-with-next">${words(c.coveredGoals)}</p><ul class="reference-list">${referenceItems(assessment.coveredGoals, c)}</ul></section>` : ''
   const passages = materialSection(c.lecturePassages, page.linkedMaterial, c)
+  const comic = comicSection(page.comic, c)
   return `<section class="flow" data-flow="goal" data-id="${escapeHtml(page.goalId)}" data-anchor="${escapeHtml(page.anchor)}">
   <template class="first-header">${breadcrumbs(page.breadcrumbs, page.chapterIds, c)}
     <h2 class="goal-title" id="${escapeHtml(page.anchor)}-title" aria-label="${escapeHtml(goalBookPlainText(page.title))}"><a class="goal-self-link" href="#${escapeHtml(page.anchor)}">${titleHtml}</a></h2>
@@ -610,6 +624,7 @@ const renderGoalFlow = (
     ${markdownBlocks(page.description, `goal ${page.goalId} description`)}
     ${assessmentBlocks}
     ${passages}
+    ${comic}
     <div class="relations split-children">
       ${referenceSection(c.directPrerequisites, page.requires, c)}
       ${assessment && page.reverseRequires.length === 0 ? '' : referenceSection(c.requiredBy, page.reverseRequires, c)}
@@ -1189,7 +1204,8 @@ export const inspectGoalBookUnitPdfArtifact = async (
     }
     const external = [...page.externalPrerequisites, ...page.externalReverseRequires]
       .flatMap(({ canonicalUrl }) => canonicalUrl ? [canonicalUrl] : [])
-    for (const url of [...external, ...page.linkedMaterial.map(({ url: materialUrl }) => materialUrl)]) {
+    const comic = page.comic ? [page.comic.url, page.comic.sheetUrl] : []
+    for (const url of [...external, ...page.linkedMaterial.map(({ url: materialUrl }) => materialUrl), ...comic]) {
       if (!xml.includes(`href="${href(url)}"`)) missing.push(`${page.goalId}->${url}`)
     }
     if (!xml.includes(`href="${href(feedbackUrl(feedbackBaseUrl, model, page))}"`)) missing.push(`${page.goalId}->feedback`)
