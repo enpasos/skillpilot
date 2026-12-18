@@ -1,6 +1,7 @@
 import React from 'react'
 import { Download } from 'lucide-react'
 import { comicPageForGoal } from '../utils/comicLinks'
+import { MathText } from './MathText'
 
 interface Props {
   goalId: string
@@ -9,7 +10,7 @@ interface Props {
 
 // A comic belongs to exactly one learning goal and stands in that goal's card: the comic with its
 // preview and the printable sheet. The comics are static pages outside the application, so both
-// links are plain anchors.
+// links are plain anchors. A formula in the comic's title is set like every formula of the app.
 export const GoalFirstPartyComicAction: React.FC<Props> = ({ goalId, language }) => {
   const de = language === 'de'
   const comic = comicPageForGoal(goalId, language)
@@ -31,7 +32,7 @@ export const GoalFirstPartyComicAction: React.FC<Props> = ({ goalId, language })
           className="h-32 w-[72px] shrink-0 rounded bg-white object-cover" data-testid="goal-comic-preview" />
         <span className="flex min-w-0 flex-col gap-1.5 pt-0.5">
           <span className="text-xs font-medium text-text-secondary">{de ? 'Ideen-Comic' : 'Idea comic'}</span>
-          <span className="text-sm font-semibold leading-snug">{comic.title}</span>
+          <MathText className="text-sm font-semibold leading-snug" text={comic.title} />
           <span className="text-xs">
             {de ? 'Comic öffnen ↗' : 'Open comic ↗'}
             <span className="sr-only">{de ? ' (neuer Tab)' : ' (new tab)'}</span>
