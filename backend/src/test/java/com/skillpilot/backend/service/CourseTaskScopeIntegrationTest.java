@@ -1120,6 +1120,7 @@ class CourseTaskScopeIntegrationTest {
         }
     }
 
+    private static final String MEAN_RATE = "ae20183e-92b5-5521-b8e0-9a8662cf51f5";
     private static final String COMPLEX_DECK = "1eb0b286-2dac-5164-8d39-cd36c5704bc4";
     private static final String COMPLEX_CORE = "95445a98-d6c5-53e5-b4d9-b11e8a0ea962";
     private static final String COMPLEX_MATRIX = "eda8580e-1f10-5dbd-9aaf-92367f40a6bd";
@@ -1192,7 +1193,10 @@ class CourseTaskScopeIntegrationTest {
             throws Exception {
         String id = courseChangingLearner(MATHEMATICS, land, "SekII", first);
         LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
-        List<String> captured = first.equals("GK") ? List.of(COMPLEX_CORE) : List.of(COMPLEX_CORE, COMPLEX_MATRIX_TASK);
+        // The national GK has no complex numbers. Keep a shared goal in the plan across both switches.
+        List<String> shared = land == null ? List.of(MEAN_RATE) : List.of(COMPLEX_CORE);
+        List<String> captured = first.equals("GK") ? shared : land == null
+                ? List.of(MEAN_RATE, COMPLEX_CORE, COMPLEX_MATRIX_TASK) : List.of(COMPLEX_CORE, COMPLEX_MATRIX_TASK);
         learningPlans.upsert(id, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q4", List.of(
                 unfocusedBlock("complex", day.with(DayOfWeek.MONDAY), captured))), day);
         List<Object> row = storedRow(id, MATHEMATICS);
@@ -1221,11 +1225,20 @@ class CourseTaskScopeIntegrationTest {
             String course = courses.get(step);
             if (step > 0) changeCourse(id, MATHEMATICS, course);
             boolean basic = course.equals("GK");
+            boolean outsideCourse = basic && land == null;
             transactions.executeWithoutResult(status -> {
                 var open = learnerService.getPlanningScope(id, MATHEMATICS).openAtomicGoalIds();
-                assertThat(open).contains(COMPLEX_CORE).doesNotContain(old);
-                assertThat(targets(id)).contains(COMPLEX_CORE, COMPLEX_DECK).doesNotContain(old);
+                assertThat(open).containsAll(shared).doesNotContain(old);
+                assertThat(targets(id)).doesNotContain(old);
                 assertThat(learningScope(id).learningAtomicGoalIds()).doesNotContain(old);
+                if (outsideCourse) {
+                    assertThat(open).doesNotContain(COMPLEX_CORE, COMPLEX_DECK);
+                    assertThat(targets(id)).doesNotContain(COMPLEX_CORE, COMPLEX_DECK);
+                    assertThat(learningScope(id).learningAtomicGoalIds()).doesNotContain(COMPLEX_CORE, COMPLEX_DECK);
+                } else {
+                    assertThat(open).contains(COMPLEX_CORE);
+                    assertThat(targets(id)).contains(COMPLEX_CORE, COMPLEX_DECK);
+                }
                 if (basic) {
                     assertThat(open).doesNotContain(COMPLEX_MATRIX_TASK, COMPLEX_MATRIX, ROOTS_OF_UNITY, ROOTS_TASK);
                 } else {
@@ -1235,20 +1248,28 @@ class CourseTaskScopeIntegrationTest {
                 assertThat(read.stale()).isFalse();
                 assertThat(read.blocks()).singleElement().satisfies(block ->
                         assertThat(block.atomicGoalIds()).containsExactlyInAnyOrderElementsOf(
-                                basic ? List.of(COMPLEX_CORE) : captured));
+                                basic ? shared : captured));
                 assertThat(storedRow(id, MATHEMATICS)).isEqualTo(row);
-                assertThat(learnerService.getMastery(id)).containsEntry(old, 1.0)
-                        .containsEntry(COMPLEX_DECK, basic ? 1.0 : 0.0).doesNotContainKeys(COMPLEX_CORE, COMPLEX_MATRIX_TASK);
+                var mastery = learnerService.getMastery(id);
+                assertThat(mastery).containsEntry(old, 1.0).doesNotContainKeys(COMPLEX_CORE, COMPLEX_MATRIX_TASK);
+                if (outsideCourse) assertThat(mastery).doesNotContainKey(COMPLEX_DECK);
+                else assertThat(mastery).containsEntry(COMPLEX_DECK, basic ? 1.0 : 0.0);
                 assertThat(examPasses.findForGoal(id, old)).containsExactly(receipt);
                 assertThat(examPasses.findForGoal(id, COMPLEX_CORE)).isEmpty();
                 assertThat(examPasses.findForGoal(id, COMPLEX_MATRIX_TASK)).isEmpty();
                 var counted = deckCardRelease(target, projection(id), deck, SrsCardRelease.all()).countedCards(cards);
-                assertThat(counted).extracting(SrsCard::id).hasSize(basic ? 7 : 9).containsAll(COMPLEX_CORE_CARDS);
                 var state = learnerService.getClientState(id, COMPLEX_DECK);
                 assertThat(state.srsState()).isEqualTo(stored);
-                assertThat(state.lockedCardIds()).contains(ROOTS_CARD, MATRIX_CARD);
-                assertThat(state.excludedCardIds()).containsExactlyInAnyOrderElementsOf(
-                        basic ? List.of(ROOTS_CARD, MATRIX_CARD) : List.of());
+                if (outsideCourse) {
+                    assertThat(counted).isEmpty();
+                    assertThat(state.lockedCardIds()).containsExactlyInAnyOrderElementsOf(stored.keySet());
+                    assertThat(state.excludedCardIds()).containsExactlyInAnyOrderElementsOf(stored.keySet());
+                } else {
+                    assertThat(counted).extracting(SrsCard::id).hasSize(basic ? 7 : 9).containsAll(COMPLEX_CORE_CARDS);
+                    assertThat(state.lockedCardIds()).contains(ROOTS_CARD, MATRIX_CARD);
+                    assertThat(state.excludedCardIds()).containsExactlyInAnyOrderElementsOf(
+                            basic ? List.of(ROOTS_CARD, MATRIX_CARD) : List.of());
+                }
                 if (basic) {
                     Map<String, Object> practice = new LinkedHashMap<>(stored);
                     practice.keySet().retainAll(COMPLEX_CORE_CARDS);
@@ -1320,9 +1341,21 @@ class CourseTaskScopeIntegrationTest {
         String id = courseChangingLearner(MATHEMATICS, land, "SekII", first);
         LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
         LocalDate monday = day.with(DayOfWeek.MONDAY);
+        if (land == null) {
+            assertThatThrownBy(() -> learningPlans.upsert(id, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(
+                    0L, "Q4", List.of(unfocusedBlock("q4", monday, List.of(division)))), day))
+                    .isInstanceOfSatisfying(ResponseStatusException.class, failure -> {
+                        assertThat(failure.getStatusCode().value()).isEqualTo(400);
+                        assertThat(failure.getReason()).contains("Unknown atomicGoalIds", division);
+                    });
+        }
         learningPlans.upsert(id, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q4", List.of(
-                unfocusedBlock("q4", monday, List.of(division)))), day);
-        storeCapturedBlocks(id, MATHEMATICS, List.of(unfocusedBlock("q4", monday, List.of(division, old))));
+                unfocusedBlock("q4", monday, List.of(land == null ? MEAN_RATE : division)))), day);
+        // Model the pre-050 row. Only a previously captured selection can keep division in the national GK.
+        var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, MATHEMATICS).orElseThrow();
+        row.setBlocksJson(mapper.writeValueAsString(List.of(unfocusedBlock("q4", monday, List.of(division, old)))));
+        row.setNationalCourseHistory(null);
+        planRepository.saveAndFlush(row);
         List<Object> mixed = storedRow(id, MATHEMATICS);
         for (String course : List.of(first, first.equals("GK") ? "LK" : "GK", first)) {
             changeCourse(id, MATHEMATICS, course);
@@ -1340,8 +1373,10 @@ class CourseTaskScopeIntegrationTest {
         assertThat(read.canContinue()).isFalse();
         assertThat(read.nextEligibleGoal()).isNull();
         assertThat(storedRow(id, MATHEMATICS)).isEqualTo(single);
-        assertThat(learnerService.getPlanningScope(id, MATHEMATICS).openAtomicGoalIds())
-                .contains(COMPLEX_CORE, division).doesNotContain(old);
+        var open = learnerService.getPlanningScope(id, MATHEMATICS).openAtomicGoalIds();
+        assertThat(open).doesNotContain(old);
+        if (land == null) assertThat(open).doesNotContain(COMPLEX_CORE, division);
+        else assertThat(open).contains(COMPLEX_CORE, division);
     }
 
     // Case 9 of Mathematics (8 December 2026): the Leistungskurs goal NORMAL_FORM is no longer a direct prerequisite of
@@ -1614,7 +1649,7 @@ class CourseTaskScopeIntegrationTest {
     private List<Object> storedRow(String learnerId, String landscapeId) {
         var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, landscapeId).orElseThrow();
         return java.util.Arrays.asList(row.getId(), row.getBlocksJson(), row.getRevision(), row.getScopeFingerprint(),
-                row.getCurriculumId(), row.getCapturedAt(), row.getPlanLabel());
+                row.getCurriculumId(), row.getCapturedAt(), row.getPlanLabel(), row.getNationalCourseHistory());
     }
 
     private String storedBlocksJson(String learnerId) {

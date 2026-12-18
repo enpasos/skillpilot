@@ -2146,6 +2146,12 @@ public class LearnerControllerIntegrationTest {
             assertThat(jsonTextValues(delta.required("addedSeedAtomicGoalIds")))
                     .contains("d2b8f4e7-2418-412b-881f-917f04d26fca", "65cfab82-2269-4a28-880b-5d702e8cfe7a");
             applyReviewedLearningDelta(fixture, key, delta);
+            // The original RP and SH cross-stage rows pin only the seeds. Bind their
+            // reviewed closures here too, before applying the complex-number delta.
+            if (key.contains("|CrossStage|") && !fixture.has("currentLearningAtomicGoalIdsSha256")) {
+                fixture.set("currentLearningCount", delta.required("currentLearningCount"));
+                fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
+            }
         }
         // Complex numbers: only HE gains the translation and its exercise. Both HE and RP need
         // the coordinate reading as preparation. Compare every retained scope, including unchanged SH.
@@ -2198,6 +2204,7 @@ public class LearnerControllerIntegrationTest {
         }
         applyReviewedMeasurementChanges(scopes);
         applyReviewedAccelerationChanges(scopes);
+        attachReviewedPreparations(scopes);
         return scopes;
     }
 
@@ -2355,6 +2362,44 @@ public class LearnerControllerIntegrationTest {
         };
     }
 
+    // Keep the reviewed changes independent of the current catalog and exported projection.
+    private void attachReviewedPreparations(JsonNode scopes) throws java.io.IOException {
+        Set<String> reviewedGoals = new LinkedHashSet<>();
+        Set<String> reviewedScopes = new LinkedHashSet<>();
+        int assignments = 0;
+        try (var stream = getClass().getResourceAsStream("/course-order-reviewed-preparations.json")) {
+            assertThat(stream).isNotNull();
+            JsonNode changes = objectMapper.reader()
+                    .with(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION).readTree(stream);
+            assertThat(changes.isArray()).isTrue();
+            for (JsonNode change : changes) {
+                String reason = change.required("reason").asText();
+                assertThat(reason).isNotBlank();
+                String landscapeId = change.required("landscapeId").asText();
+                assertThat(change.has("released")).as(reason).isNotEqualTo(change.has("added"));
+                String direction = change.has("released") ? "released" : "added";
+                List<String> ids = jsonTextValues(change.required(direction));
+                List<String> suffixes = jsonTextValues(change.required("scopes"));
+                assertThat(ids).as(reason).isNotEmpty();
+                for (String id : ids) assertThat(reviewedGoals.add(id)).as("unique preparation %s", id).isTrue();
+                assertThat(suffixes).as(reason).isNotEmpty().doesNotHaveDuplicates();
+                for (String suffix : suffixes) {
+                    String key = landscapeId + "|" + suffix;
+                    var row = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
+                    assertThat(row.has("currentLearningAtomicGoalIds") || row.has("currentLearningAtomicGoalIdsSha256"))
+                            .as(key + " has a reviewed closure").isTrue();
+                    var preparations = row.withArray(direction + "Preparations");
+                    ids.forEach(preparations::add);
+                    reviewedScopes.add(key);
+                    assignments += ids.size();
+                }
+            }
+        }
+        assertThat(reviewedGoals).hasSize(20);
+        assertThat(reviewedScopes).hasSize(56);
+        assertThat(assignments).isEqualTo(131);
+    }
+
     private void assertReviewedSeedFixture(SoftAssertions softly, JsonNode fixtures, String landscapeId,
             String jurisdiction, String stage, String duration, String course, RequiredLearningProjection projection)
             throws NoSuchAlgorithmException {
@@ -2417,6 +2462,23 @@ public class LearnerControllerIntegrationTest {
                         .containsAll(preparations);
                 additions.addAll(preparations);
             }
+        }
+        List<String> added = jsonTextValues(fixture.path("addedPreparations"));
+        if (!added.isEmpty()) {
+            assertThat(seeds).as(key + " only preparations enter the course").doesNotContainAnyElementsOf(added);
+            softly.assertThat(projection.requiredByPaths().keySet()).as(key + " new preparations").containsAll(added);
+            additions.addAll(added);
+        }
+        List<String> released = jsonTextValues(fixture.path("releasedPreparations"));
+        if (!released.isEmpty()) {
+            assertThat(seeds).as(key + " only preparations leave the course").doesNotContainAnyElementsOf(released);
+            if (fixture.has("currentLearningAtomicGoalIds")) {
+                assertThat(jsonTextValues(fixture.required("currentLearningAtomicGoalIds"))).as(key).containsAll(released);
+            }
+            softly.assertThat(projection.requiredByPaths().keySet()).as(key + " released preparations")
+                    .doesNotContainAnyElementsOf(released);
+            removals = new LinkedHashSet<>(removals);
+            removals.addAll(released);
         }
         if (fixture.has("currentLearningAtomicGoalIds")) {
             List<String> learning = new ArrayList<>(jsonTextValues(fixture.path("currentLearningAtomicGoalIds")));
