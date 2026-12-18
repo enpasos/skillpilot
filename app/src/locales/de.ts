@@ -204,7 +204,6 @@ export const de = {
     statsHub: {
         title: "Statistiken",
         subtitle: "Entdecke das Wachstum unserer Lern-Community.",
-        back: "Zurück zur Startseite",
         cards: {
             users: {
                 title: "SkillPilot-IDs",
@@ -348,7 +347,6 @@ export const de = {
         subtitle: "Champions bringen Curricula in die Praxis und treiben sie voran.",
         noData: {
             title: "Noch keine Curricula verfügbar.",
-            button: "Zurück zur Startseite"
         },
         intro: {
             title: "Was ist ein Curriculum-Champion?",
@@ -413,7 +411,6 @@ export const de = {
             issues: "Issues",
             prs: "PRs"
         },
-        back: "Zurück zu SkillPilot",
         loading: "Lade Curricula..."
     },
     usersPage: {
@@ -422,7 +419,6 @@ export const de = {
         loading: "Lade ID-Statistiken...",
         empty: "Noch keine ID-Daten vorhanden.",
         error: "ID-Statistiken konnten nicht geladen werden.",
-        back: "Zurück zu SkillPilot",
         stats: {
             total: "IDs gesamt",
             totalHint: "Alle registrierten IDs",

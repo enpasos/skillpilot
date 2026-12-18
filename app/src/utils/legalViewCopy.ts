@@ -2,7 +2,6 @@ import type { LabelLanguage } from './filterLabels'
 import { CURRENT_TERMS_VERSION } from './legalTermsVersion'
 
 export interface LegalViewCopy {
-  backToApp: string
   title: string
   markdown: string
   oerLogo: {
@@ -310,7 +309,6 @@ The legal bases are the [AI Act, Regulation (EU) 2024/1689](https://eur-lex.euro
 export const getLegalViewCopy = (language: LabelLanguage): LegalViewCopy => (
   language === 'en'
     ? {
-        backToApp: 'Back to App',
         title: 'Terms of Use & Legal Notices',
         markdown: LEGAL_TEXT_EN,
         oerLogo: {
@@ -323,7 +321,6 @@ export const getLegalViewCopy = (language: LabelLanguage): LegalViewCopy => (
         },
       }
     : {
-        backToApp: 'Zurück zur App',
         title: 'Nutzungsbedingungen & rechtliche Hinweise',
         markdown: LEGAL_TEXT_DE,
         oerLogo: {

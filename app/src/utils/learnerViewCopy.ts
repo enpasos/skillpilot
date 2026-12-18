@@ -20,7 +20,6 @@ export interface LearnerViewCopy {
   outlineHeading: string
   guestNote: string
   otherCurricula: string
-  startPage: string
   memoryGoalModeTitle: string
   memoryGoalModeBody: string
   memoryModeLabel: string
@@ -67,7 +66,6 @@ export const getLearnerViewCopy = (language: LabelLanguage): LearnerViewCopy => 
         outlineHeading: 'Gliederung',
         guestNote: 'Ansehen ohne Anmeldung',
         otherCurricula: 'Andere Curricula',
-        startPage: 'Startseite',
         memoryGoalModeTitle: 'Karteikarten lernen',
         memoryGoalModeBody: 'Lerne hier mit Karteikarten oder starte die harte Prüfung mit dem Lerncoach. Dabei wird die Antwort ohne Kartenhilfe abgefragt und anschließend gespeichert.',
         memoryModeLabel: 'Modus',
@@ -109,7 +107,6 @@ export const getLearnerViewCopy = (language: LabelLanguage): LearnerViewCopy => 
         outlineHeading: 'Outline',
         guestNote: 'Looking around without signing in',
         otherCurricula: 'Other curricula',
-        startPage: 'Start page',
         memoryGoalModeTitle: 'Learn with flashcards',
         memoryGoalModeBody: 'Learn here with flashcards or start strict verification with the Learning Coach. The answer is recalled without card help and then saved.',
         memoryModeLabel: 'Mode',

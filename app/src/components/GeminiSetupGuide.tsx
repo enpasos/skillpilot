@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, ExternalLink } from 'lucide-react'
+import { ArrowRight, Download, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import {
@@ -120,7 +120,7 @@ export function GeminiSetupGuide({ language }: { language: LabelLanguage }) {
         <p className="mt-2 text-sm font-medium leading-relaxed">{copy.privacy}</p>
       </aside>
       <Link to="/?coach=gemini" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-teal-700 px-4 py-2 text-sm font-semibold text-white">
-        <ArrowLeft size={16} aria-hidden="true" />{copy.returnToStart}
+        {copy.returnToStart}<ArrowRight size={16} aria-hidden="true" />
       </Link>
     </article>
   )

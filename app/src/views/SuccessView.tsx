@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { BackLink } from '../components/BackLink'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useLanguage } from '../contexts/LanguageContext'
-import { Trophy, ArrowLeft } from 'lucide-react'
+import { Trophy } from 'lucide-react'
 
 interface UserCountPoint {
     date: string
@@ -98,9 +98,11 @@ export const SuccessView: React.FC = () => {
 
     if (error || !data) {
         return (
-            <div className="min-h-screen bg-chat-bg text-text-primary p-6 flex flex-col items-center justify-center space-y-4">
+            <div className="relative min-h-screen bg-chat-bg text-text-primary p-6 flex flex-col items-center justify-center space-y-4">
+                <div className="absolute left-6 top-[18px]">
+                    <BackLink />
+                </div>
                 <p className="text-lg font-semibold">Failed to load data.</p>
-                <Link to="/stats" className="text-sky-500 hover:underline">Back to Statistics</Link>
             </div>
         )
     }
@@ -112,10 +114,8 @@ export const SuccessView: React.FC = () => {
                 <ThemeToggle />
             </div>
 
-            <div className="absolute top-6 left-6">
-                <Link to="/stats" className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-text-secondary">
-                    <ArrowLeft size={24} />
-                </Link>
+            <div className="absolute left-6 top-[18px]">
+                <BackLink />
             </div>
 
             <div className="max-w-5xl mx-auto p-6 space-y-8 pt-20">

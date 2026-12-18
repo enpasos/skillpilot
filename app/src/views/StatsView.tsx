@@ -2,9 +2,10 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { LanguageToggle } from '../components/LanguageToggle'
+import { BackLink } from '../components/BackLink'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useTranslation } from '../hooks/useTranslation'
-import { Users, Trophy, ArrowRight, ArrowLeft } from 'lucide-react'
+import { Users, Trophy, ArrowRight } from 'lucide-react'
 
 export const StatsView: React.FC = () => {
     const t = useTranslation()
@@ -15,6 +16,9 @@ export const StatsView: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-chat-bg text-text-primary overflow-y-auto transition-colors duration-300 relative">
+            <div className="absolute left-6 top-[18px]">
+                <BackLink />
+            </div>
             <div className="absolute top-6 right-6 flex items-center gap-4">
                 <LanguageToggle />
                 <ThemeToggle />
@@ -52,16 +56,6 @@ export const StatsView: React.FC = () => {
                         <p className="text-base leading-relaxed text-text-secondary">
                             {cards.successes?.description || 'Total number of mastered learning goals across the platform.'}
                         </p>
-                    </Link>
-                </div>
-
-                <div className="mt-16">
-                    <Link
-                        to="/"
-                        className="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors group"
-                    >
-                        <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-                        {statsHub.back || 'Back to Home'}
                     </Link>
                 </div>
             </div>

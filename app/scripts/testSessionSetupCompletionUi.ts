@@ -759,8 +759,8 @@ try {
   const cockpitStart = returning.page.getByTestId('learner-cockpit-start')
   assert(
     await cockpitStart.getByRole('heading', { name: 'Cockpit: Überblick und Einstellungen' }).isVisible()
-      && await cockpitStart.getByRole('link', { name: 'Cockpit öffnen' }).getAttribute('target') === '_blank',
-    'the start step offers the Cockpit separately as overview and settings',
+      && await cockpitStart.getByRole('link', { name: 'Cockpit öffnen' }).getAttribute('target') === null,
+    'the start step offers the Cockpit separately as overview and settings, in this tab',
   )
   assert(
     await returning.page.getByRole('button', { name: /Lernen mit Claude starten/u }).isVisible()
@@ -1052,21 +1052,19 @@ try {
     afterSecureConfirm.remembered === null && afterSecureConfirm.tab === null,
     'confirming a secure ID stores it nowhere before a start',
   )
-  const [secureCockpit] = await Promise.all([
-    secure.page.waitForEvent('popup'),
-    secure.page.getByTestId('learner-cockpit-start').getByRole('link').click(),
-  ])
-  await secureCockpit.waitForLoadState('domcontentloaded')
+  // The Cockpit opens in this tab. Its navigation is held back here so that the
+  // start page stays for the following steps; the start itself has run.
+  await secure.page.evaluate(() => {
+    document.addEventListener('click', (event) => {
+      if ((event.target as Element | null)?.closest('[data-testid="learner-cockpit-start"] a')) event.preventDefault()
+    }, { once: true })
+  })
+  await secure.page.getByTestId('learner-cockpit-start').getByRole('link').click()
   const afterSecureStart = await storedId(secure.page)
   assert(
     afterSecureStart.remembered === null && afterSecureStart.tab === existingLearnerId,
-    'a secure start keeps the ID with the tab and out of the durable browser storage',
+    'a secure start keeps the ID with the tab, where the Cockpit opens, and out of the durable browser storage',
   )
-  assert(
-    (await storedId(secureCockpit)).tab === existingLearnerId,
-    'the Cockpit tab opened from a secure start receives the access',
-  )
-  await secureCockpit.close()
   const unrelatedTab = await retentionContext.newPage()
   await unrelatedTab.goto(baseUrl)
   const unrelated = await storedId(unrelatedTab)

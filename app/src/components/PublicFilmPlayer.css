@@ -1,6 +1,6 @@
 .film-player {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
   color-scheme: dark;
@@ -48,8 +48,8 @@
   flex-wrap: wrap;
   column-gap: .3rem;
   row-gap: 0;
-  padding: 2px max(.45rem, env(safe-area-inset-right)) max(2px, env(safe-area-inset-bottom)) max(.45rem, env(safe-area-inset-left));
-  border-top: 1px solid #293239;
+  padding: max(2px, env(safe-area-inset-top)) max(.45rem, env(safe-area-inset-right)) 2px max(.45rem, env(safe-area-inset-left));
+  border-bottom: 1px solid #293239;
   background: #151a1e;
 }
 
@@ -78,8 +78,7 @@
   .film-player-bar {
     position: absolute;
     inset: 0 0 auto;
-    padding-top: max(2px, env(safe-area-inset-top));
-    border-top: 0;
+    border-bottom: 0;
     background: rgb(16 20 24 / 94%);
     transition: opacity 140ms ease-out;
   }

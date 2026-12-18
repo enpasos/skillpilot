@@ -1,12 +1,12 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle,
-  ArrowLeft,
   CheckCircle2,
   MessageSquareText,
   Send,
 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import { BackLink } from '../components/BackLink'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { MathText } from '../components/MathText'
 import { ThemeToggle } from '../components/ThemeToggle'
@@ -22,10 +22,7 @@ import {
   parseGoalBookFeedbackSubmissionReceipt,
   type GoalBookFeedbackResolvedContext,
 } from '../utils/goalBookFeedback'
-import {
-  isLearnerCockpitGoalFeedbackNavigationState,
-  learnerCockpitGoalFeedbackReturnPath,
-} from '../utils/goalFeedbackReturnNavigation'
+import { acceptedBackOrigin } from '../utils/backNavigation'
 import { goalBookRoute } from '../utils/goalBookPublicationRegistry'
 
 type LoadState =
@@ -43,8 +40,6 @@ type SubmitState =
 
 const copy = {
   de: {
-    backToGoalBook: 'Zurück zum Lernzielbuch',
-    backToCockpit: 'Zurück zum Cockpit',
     eyebrow: 'Deine Rückmeldung',
     title: 'Feedback geben',
     introduction: 'Was können wir verbessern? Ob Lerninhalt, Coach oder Bedienung: Beschreibe einfach, was dir aufgefallen ist.',
@@ -52,7 +47,6 @@ const copy = {
     goalScope: 'Zu diesem Lernziel',
     generalScope: 'Allgemein zu SkillPilot',
     goalDetails: 'Lernziel und Bild ansehen',
-    backToStart: 'Zurück zur Startseite',
     loading: 'Lernziel wird geladen …',
     generalFallback: 'Allgemeines Feedback geben',
     invalidTitle: 'Feedbacklink nicht gültig',
@@ -89,8 +83,6 @@ const copy = {
     privacyConsent: 'Ich willige in die Verarbeitung meiner Angaben zur Prüfung meiner Rückmeldung und zur Verbesserung von SkillPilot ein. Die Einwilligung ist freiwillig und kann für die Zukunft widerrufen werden.',
   },
   en: {
-    backToGoalBook: 'Back to the learning goal book',
-    backToCockpit: 'Back to the cockpit',
     eyebrow: 'Your feedback',
     title: 'Give feedback',
     introduction: 'What could we improve? Learning content, the coach, or using SkillPilot: simply describe what you noticed.',
@@ -98,7 +90,6 @@ const copy = {
     goalScope: 'This learning goal',
     generalScope: 'SkillPilot in general',
     goalDetails: 'View the learning goal and image',
-    backToStart: 'Back to the start page',
     loading: 'Loading the learning goal …',
     generalFallback: 'Give general feedback',
     invalidTitle: 'Invalid feedback link',
@@ -229,14 +220,9 @@ export const GoalBookFeedbackPilotView: React.FC = () => {
     return () => controller.abort()
   }, [binding, location.pathname, location.search])
 
-  const bookTarget = binding ? goalBookRoute(binding.bookId) : '/lernzielbuch'
-  const cockpitTarget = isLearnerCockpitGoalFeedbackNavigationState(location.state)
-    ? binding ? learnerCockpitGoalFeedbackReturnPath(binding) : '/learner'
-    : null
-  const backTarget = cockpitTarget
-    ? cockpitTarget
-    : binding ? `${bookTarget}#goal-${binding.goalId}` : '/'
-  const backLabel = cockpitTarget ? c.backToCockpit : binding ? c.backToGoalBook : c.backToStart
+  // Feedback on a goal leads back to that goal in its book, general feedback
+  // home; the Cockpit that opened the page in this tab overrides both.
+  const cockpitOrigin = acceptedBackOrigin(location.state, ['cockpit'])
   const acknowledgementsAreCurrent = acknowledgements.bindingSearch === acknowledgementKey
     && acknowledgements.locale === locale
 
@@ -298,10 +284,9 @@ export const GoalBookFeedbackPilotView: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-6 text-text-primary transition-colors dark:bg-app-gradient sm:px-6">
       <header className="mx-auto flex max-w-3xl items-center justify-between gap-4">
-        <Link to={backTarget} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-text-secondary hover:text-sky-600">
-          <ArrowLeft size={18} aria-hidden="true" />
-          {backLabel}
-        </Link>
+        <BackLink route="/lernziel-feedback" {...(binding
+          ? { destination: 'goalBook' as const, to: `${goalBookRoute(binding.bookId)}#goal-${binding.goalId}` }
+          : { destination: 'home' as const })} />
         <div className="flex items-center gap-3">
           <LanguageToggle />
           <ThemeToggle />
@@ -328,7 +313,7 @@ export const GoalBookFeedbackPilotView: React.FC = () => {
               {loadState.status === 'invalid-link' ? c.invalidText : c.unavailableText}
             </p>
             <Link to="/lernziel-feedback"
-              state={isLearnerCockpitGoalFeedbackNavigationState(location.state) ? location.state : null}
+              state={cockpitOrigin}
               className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-amber-400 px-3 py-2 text-sm font-semibold underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600">
               {c.generalFallback}
             </Link>

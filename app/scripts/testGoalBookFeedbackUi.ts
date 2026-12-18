@@ -185,7 +185,7 @@ try {
   assert(await page.locator('form').count() === 1, 'an exact verified binding exposes one form')
   assert(await page.getByText(goalId, { exact: true }).count() === 1, 'the exact public goal ID is visible')
   assert(
-    await page.getByRole('link', { name: 'Zurück zum Lernzielbuch' }).getAttribute('href')
+    await page.getByRole('link', { name: 'Lernzielbuch', exact: true }).getAttribute('href')
       === `/lernzielbuch#goal-${goalId}`,
     'a direct learning-goal-book feedback link returns to its exact book goal',
   )
@@ -195,18 +195,18 @@ try {
   const fieldBox = await page.locator('textarea').boundingBox()
   assert(fieldBox && fieldBox.height >= 200, 'the free-text field has generous writing space')
 
-  await page.evaluate((goalFeedbackOrigin) => {
+  await page.evaluate((returnTo) => {
     const current = window.history.state && typeof window.history.state === 'object'
       ? window.history.state
       : {}
-    window.history.replaceState({ ...current, usr: { goalFeedbackOrigin } }, '', window.location.href)
-  }, 'learner-cockpit')
+    window.history.replaceState({ ...current, usr: { backOrigin: 'cockpit', returnTo } }, '', window.location.href)
+  }, `/learner/${goalId}`)
   await page.reload()
   await page.getByRole('heading', { name: 'Rationale Zahlen darstellen und ordnen' }).waitFor()
   assert(
-    await page.getByRole('link', { name: 'Zurück zum Cockpit' }).getAttribute('href')
+    await page.getByRole('link', { name: 'Cockpit', exact: true }).getAttribute('href')
       === `/learner/${goalId}`,
-    'Cockpit-origin feedback returns to the exact learner goal without replacing the personal curriculum after reload',
+    'Cockpit-origin feedback returns to the exact Cockpit address after reload',
   )
   assert(
     contextUrls.length === 2
@@ -239,8 +239,8 @@ try {
   await page.getByText('Show privacy details', { exact: true }).waitFor()
   await page.getByRole('heading', { name: 'Privacy for feedback' }).waitFor()
   assert(
-    await page.getByRole('link', { name: 'Back to the cockpit' }).count() === 1,
-    'the Cockpit return action is localized without changing its target',
+    await page.getByRole('link', { name: 'Cockpit', exact: true }).getAttribute('href') === `/learner/${goalId}`,
+    'the Cockpit return action keeps its name and target in English',
   )
   await page.getByText(/Notice version: 2026-11-13\.1/u).waitFor()
   assert(
@@ -276,7 +276,7 @@ try {
   await page.getByRole('button', { name: 'Feedback absenden' }).click()
   await page.getByRole('heading', { name: 'Feedback wurde gespeichert' }).waitFor()
   assert(
-    await page.getByRole('link', { name: 'Zurück zum Cockpit' }).getAttribute('href')
+    await page.getByRole('link', { name: 'Cockpit', exact: true }).getAttribute('href')
       === `/learner/${goalId}`,
     'the submitted receipt keeps the Cockpit return action visible',
   )
@@ -298,7 +298,7 @@ try {
     `unexpected feedback envelope: ${JSON.stringify(submission)}`,
   )
   assert(
-    !JSON.stringify(submission).match(/skillpilotId|learnerId|sessionId|chatSession|goalFeedbackOrigin|returnUrl/iu),
+    !JSON.stringify(submission).match(/skillpilotId|learnerId|sessionId|chatSession|backOrigin|returnTo|returnUrl/iu),
     'no learner, session, origin, or return-navigation state is transmitted',
   )
   const dimensions = await page.evaluate(() => ({
@@ -307,7 +307,7 @@ try {
   }))
   assert(dimensions.scroll <= dimensions.client, `390px feedback form overflows: ${JSON.stringify(dimensions)}`)
 
-  await page.getByRole('link', { name: 'Zurück zum Cockpit' }).click()
+  await page.getByRole('link', { name: 'Cockpit', exact: true }).click()
   await page.waitForURL(`**/learner/${goalId}`)
   const cockpitReturnUrl = new URL(page.url())
   assert(

@@ -118,14 +118,14 @@ try {
   assert.equal(destinationParams.get('page'), String(binding.page))
   assert(!/skillpilotId|learnerId|sessionId|chatSession/iu.test(destinationSearch))
   const destinationState = await page.getByTestId('feedback-state').textContent() ?? ''
-  assert.deepEqual(JSON.parse(destinationState), { goalFeedbackOrigin: 'learner-cockpit' })
+  assert.deepEqual(JSON.parse(destinationState), { backOrigin: 'cockpit', returnTo: '/learner' })
   assert(!/skillpilotId|learnerId|sessionId|chatSession|returnUrl/iu.test(destinationState))
   await page.goto(`${server.baseUrl}/scripts/fixtures/learnerGoalFeedbackUi.html`)
   const lookupsBeforeGeneral = lookupUrls.length
   await page.getByRole('link', { name: 'Feedback geben', exact: true }).click()
   await page.getByRole('heading', { name: 'Bestehender Feedbackweg' }).waitFor()
   assert.equal(await page.getByTestId('feedback-search').textContent(), '')
-  assert.deepEqual(JSON.parse(await page.getByTestId('feedback-state').textContent() ?? '{}'), { goalFeedbackOrigin: 'learner-cockpit' })
+  assert.deepEqual(JSON.parse(await page.getByTestId('feedback-state').textContent() ?? '{}'), { backOrigin: 'cockpit', returnTo: '/learner' })
   assert.equal(lookupUrls.length, lookupsBeforeGeneral, 'general feedback needs no learning-goal lookup')
   for (const [subject, bookId] of [['chemistry', 'de-gym-chemie-bundesweit'], ['biology', 'de-gym-biologie-bundesweit']]) {
     const before = lookupUrls.length
@@ -150,7 +150,7 @@ try {
     assert.equal(params.get('bookDigest'), binding.bookDigest)
     assert.equal(params.get('goalFingerprint'), binding.goalFingerprint)
     assert.equal(params.get('pageFingerprint'), binding.pageFingerprint)
-    assert.deepEqual(JSON.parse(await page.getByTestId('feedback-state').textContent() ?? '{}'), { goalFeedbackOrigin: 'learner-cockpit' })
+    assert.deepEqual(JSON.parse(await page.getByTestId('feedback-state').textContent() ?? '{}'), { backOrigin: 'cockpit', returnTo: '/learner' })
   }
   assert.equal(errors.length, 0, `Cockpit feedback UI browser errors:\n${errors.join('\n')}`)
   await context.close()
