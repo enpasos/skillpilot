@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { BackLink } from '../components/BackLink'
 import { FlashcardFlipCard } from '../components/srs/FlashcardFlipCard'
 import { LanguageToggle } from '../components/LanguageToggle'
 
@@ -693,6 +693,9 @@ export const FlashcardEditorView: React.FC = () => {
     <div className="min-h-screen bg-chat-bg text-text-primary p-4 md:p-6">
       <div className="mx-auto max-w-[1800px] flex flex-col gap-4">
         <header className="rounded-2xl border border-border-color bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm p-4 md:p-6">
+          <div className="mb-3">
+            <BackLink />
+          </div>
           <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
             <div>
               <h1 className="text-2xl font-bold text-sky-600 dark:text-sky-400">Flashcard Deck Editor</h1>
@@ -701,12 +704,6 @@ export const FlashcardEditorView: React.FC = () => {
               </p>
             </div>
             <div className="flex items-center gap-2 self-start">
-              <Link
-                to="/workbench"
-                className="rounded-lg border border-border-color px-3 py-2 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                Workbench
-              </Link>
               <LanguageToggle />
             </div>
           </div>

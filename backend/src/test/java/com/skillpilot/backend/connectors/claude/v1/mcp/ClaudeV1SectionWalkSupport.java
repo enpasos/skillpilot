@@ -105,6 +105,9 @@ abstract class ClaudeV1SectionWalkSupport {
 
     static final String TANGENT = "bf8517a9-142b-5789-826a-767f3b277998";
     static final String TANGENT_EXAM = "235a6d5f-efc1-5c67-8cf4-c7301c82f6de";
+    private static final String NATIONAL_MEASUREMENT = "71774e62-0942-5c6c-b518-121a0e797c4a";
+    private static final String NATIONAL_AREA = "f8e48cda-0bc0-51a9-877f-1602136eb95c";
+    private static final String NATIONAL_TANGENT = "8eafd1ce-aec4-5942-bf1f-f0a8a89a31be";
     static final String MOTION_CLOSING = "eb19a416-1df6-5016-b7ef-1f0b99d42c46";
     static final String TANGENT_CARD = "physics_e1_secant_tangent";
     private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
@@ -117,12 +120,14 @@ abstract class ClaudeV1SectionWalkSupport {
     private static final String PREDICTION_EXAM = "13f07a51-71a4-5d5e-aa41-f50efa800590";
     private static final String LIMITS_EXAM = "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91";
 
-    private record MotionExtension(String node, String goal, String deck, String card, String exam) {}
+    record MotionExtension(String node, String goal, String deck, String card, String exam) {
+        @Override public String toString() { return node; }
+    }
 
-    private static final MotionExtension PREDICTION = new MotionExtension("physics-motion-prediction",
+    static final MotionExtension PREDICTION = new MotionExtension("physics-motion-prediction",
             "ec183d9d-9d14-534c-a106-b788f3c8844a", "c1812ded-4ed2-50af-80ae-7f3e52af9b1a",
             "physics_motion_prediction_check", PREDICTION_EXAM);
-    private static final MotionExtension LIMITS = new MotionExtension("physics-motion-limits",
+    static final MotionExtension LIMITS = new MotionExtension("physics-motion-limits",
             "fb45c7a0-61e2-553b-aeac-5c815b1870b7", "3bf7cf08-daa9-556b-9f02-7c83914be8f6",
             "physics_motion_limits_fit_all", LIMITS_EXAM);
 
@@ -156,11 +161,13 @@ abstract class ClaudeV1SectionWalkSupport {
             case "DE-BB", "DE-HB", "DE-NI", "DE-NW", "DE-RP", "DE-HH", "DE-TH", "DE-BY", "DE-BW", "DE-BE" -> true;
             default -> throw new IllegalArgumentException(walk.name());
         };
-        Walk unit = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
+        boolean national = "DE".equals(walk.jurisdiction());
+        Walk unit = national ? walk : new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
                 "physics-motion-and-acceleration", null);
         Walk speed = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(), walk.viewFile(),
-                "physics-motion-speed", null);
-        assertThat(chain(walk)).endsWith(unit.node(), walk.node());
+                national ? NATIONAL_TANGENT : "physics-motion-speed", null);
+        if (national) assertThat(chain(walk)).endsWith("physics-e1", walk.node());
+        else assertThat(chain(walk)).endsWith(unit.node(), walk.node());
         boolean separateYears = Set.of("DE-BY", "DE-BW").contains(walk.jurisdiction());
         if (separateYears) {
             boolean bavaria = "DE-BY".equals(walk.jurisdiction());
@@ -208,8 +215,8 @@ abstract class ClaudeV1SectionWalkSupport {
         assertThat(scope.seedAtomicGoalIds().contains(MOTION_CLOSING)).isEqualTo(!preparation);
         boolean prediction = Set.of("DE-HB", "DE-NI", "DE-NW").contains(walk.jurisdiction());
         boolean limits = "DE-HB".equals(walk.jurisdiction());
-        checkMotionExtensionScope(unit, scope, PREDICTION, prediction);
-        checkMotionExtensionScope(unit, scope, LIMITS, limits);
+        checkMotionExtensionScope(unit, scope, PREDICTION, prediction || national);
+        checkMotionExtensionScope(unit, scope, LIMITS, limits || national && !"GK".equals(walk.course()));
         var before = learnerService.getClientState(learnerId, MECHANICS_DECK);
         assertThat(before.excludedCardIds()).doesNotContainAnyElementsOf(CART_CARDS);
         assertThat(before.lockedCardIds()).containsAll(CART_CARDS);
@@ -217,7 +224,14 @@ abstract class ClaudeV1SectionWalkSupport {
 
         assertThat(learnerService.getMastery(learnerId).getOrDefault(TANGENT, 0.0)).isZero();
         int cartSteps = motionTrace.size();
-        String nextAfterCart = continueAfterCart(walk, autoPilot);
+        String nextAfterCart;
+        if (national) {
+            // Return from the area block to the shared course, not to the next semester.
+            assertThat(descend(chain(unit))).isTrue();
+            nextAfterCart = activeId(startOfferedGoal(autoPilot, TANGENT));
+        } else {
+            nextAfterCart = continueAfterCart(walk, autoPilot);
+        }
         if (separateYears) {
             nextAfterCart = returnToSpeed(unit, speed, nextAfterCart, autoPilot);
         }
@@ -269,8 +283,9 @@ abstract class ClaudeV1SectionWalkSupport {
         JsonNode closed = assessTangent(autoPilot, speed);
         var earned = learnerService.getMastery(learnerId);
         assertThat(placedUnder(unit)).hasSize(10).allSatisfy(id -> assertThat(earned).containsEntry(id, 1.0));
-        assertThat(closed.at("/progress/totalGoals").asInt(-1)).isEqualTo(10);
-        assertThat(closed.at("/progress/masteredGoals").asInt(-1)).isEqualTo(10);
+        int total = 10 + (national ? suppliedPreparations(unit) : 0);
+        assertThat(closed.at("/progress/totalGoals").asInt(-1)).isEqualTo(total);
+        assertThat(closed.at("/progress/masteredGoals").asInt(-1)).isEqualTo(total);
         assertThat(closed.at("/cardStep/dueCards").asInt(-1)).isZero();
         assertThat(closed.at("/cardStep/boxCards").asInt(-1)).isZero();
         assertThat(closed.at("/stateMachine/requiredAction").asText()).isEqualTo("setScope");
@@ -432,7 +447,7 @@ abstract class ClaudeV1SectionWalkSupport {
             assertThat(scope.seedAtomicGoalIds().contains(id)).as("%s target %s", unit, id).isEqualTo(expected);
             assertThat(scope.learningAtomicGoalIds().contains(id)).as("%s basis %s", unit, id).isEqualTo(expected);
         }
-        if (!expected) return;
+        if (!expected || "DE".equals(unit.jurisdiction())) return;
         Walk section = new Walk(unit.name(), PHYSICS, unit.jurisdiction(), unit.stage(), unit.course(),
                 unit.viewFile(), extension.node(), null);
         assertThat(chain(section)).endsWith(unit.node(), extension.node());
@@ -447,7 +462,7 @@ abstract class ClaudeV1SectionWalkSupport {
     }
 
     // The assertion may reject an unexpected choice, but it never supplies a choice missing from the chat.
-    private JsonNode startOfferedGoal(boolean autoPilot, String expected) throws Exception {
+    JsonNode startOfferedGoal(boolean autoPilot, String expected) throws Exception {
         JsonNode offer = context();
         assertThat(offer.at("/cardStep/practiceAction").isObject()).as("before %s", expected).isFalse();
         String id = chooseGoal(offer, autoPilot);
@@ -460,6 +475,10 @@ abstract class ClaudeV1SectionWalkSupport {
     }
 
     private void finishMotionExtension(MotionExtension extension, boolean autoPilot) throws Exception {
+        finishMotionExtension(extension, autoPilot, extension.node());
+    }
+
+    void finishMotionExtension(MotionExtension extension, boolean autoPilot, String section) throws Exception {
         JsonNode lesson = startOfferedGoal(autoPilot, extension.goal());
         JsonNode practice = lesson.at("/activeGoalContext/practiceExercise");
         String prompt = practice.required("prompt").asText();
@@ -473,7 +492,7 @@ abstract class ClaudeV1SectionWalkSupport {
                     "jede Geschwindigkeit zwischen den Grenzen");
             assertThat(criteria).contains("Beide Grenzgeraden", "Geschwindigkeitsbereich", "Zwischenwerte");
         }
-        motionTrace.add(Map.of("step", "learning", "goal", activeId(lesson), "section", extension.node()));
+        motionTrace.add(Map.of("step", "learning", "goal", activeId(lesson), "section", section));
         assertThat(learnerService.getClientState(learnerId, extension.deck()).lockedCardIds())
                 .containsExactly(extension.card());
         complete(lesson);
@@ -535,15 +554,15 @@ abstract class ClaudeV1SectionWalkSupport {
         assertThat(practice.required("evidenceCriteria").toString()).contains("Zeit-Geschwindigkeits-Diagramm");
     }
 
+    private static boolean isMotionUnit(Walk walk) {
+        return ("DE".equals(walk.jurisdiction()) ? "physics-motion-cart" : "physics-motion-and-acceleration").equals(walk.node());
+    }
+
     String continueAfterCart(Walk walk, boolean autoPilot) throws Exception {
         List<String> chain = chain(walk);
         Set<String> own = placedUnder(walk);
-        // In the national full course an intermediate board contains only this unit.
-        // Continue in the chapter with the next goal, as on the actual learner map.
-        boolean chapter = "DE".equals(walk.jurisdiction()) && "CrossStage".equals(walk.stage())
-                && "physics-motion-and-acceleration".equals(walk.node());
         String parent = "DE-SL".equals(walk.jurisdiction()) && "SekI".equals(walk.stage())
-                ? "physics-sl-unit-j7" : chain.get(chain.size() - (chapter ? 3 : 2));
+                ? "physics-sl-unit-j7" : chain.get(chain.size() - 2);
         JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
         List<String> broader = StreamSupport.stream(navigation.required("navigationOptions").spliterator(), false)
                 .map(item -> StreamSupport.stream(item.required("goalIds").spliterator(), false).map(JsonNode::asText).toList())
@@ -555,7 +574,7 @@ abstract class ClaudeV1SectionWalkSupport {
             if (!TANGENT.equals(activeId(outside))) assertThat(frontierIds(outside)).contains(TANGENT);
             if (!autoPilot) next = TANGENT;
         }
-        if ("physics-motion-and-acceleration".equals(walk.node()) && (!"DE-ST".equals(walk.jurisdiction()) || "CrossStage".equals(walk.stage()))) {
+        if (isMotionUnit(walk) && (!"DE-ST".equals(walk.jurisdiction()) || "CrossStage".equals(walk.stage()))) {
             // After the independent speed task the next lesson must be reachable.
             // Let AutoPilot make its own choice from that same offer.
             if (!ACCELERATION.equals(activeId(outside))) assertThat(frontierIds(outside)).contains(ACCELERATION);
@@ -576,13 +595,16 @@ abstract class ClaudeV1SectionWalkSupport {
     }
 
     Set<String> creditExternalPrerequisites(Walk walk, Set<String> learnedInChat) throws Exception {
-        Set<String> own = placedUnder(walk);
+        return creditExternalPrerequisites(walk, learnedInChat, placedUnder(walk));
+    }
+
+    Set<String> creditExternalPrerequisites(Walk walk, Set<String> learnedInChat, Set<String> own) throws Exception {
         var graph = learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         var deps = new com.skillpilot.backend.completion.CompletionProfileCompiler().normalizePrerequisites(graph);
         Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
         Set<String> prior = new LinkedHashSet<>();
         for (String id : own) prior.addAll(deps.transitivePrerequisites(id));
-        if ("physics-motion-and-acceleration".equals(walk.node()) && !own.contains(ACCELERATION)
+        if (isMotionUnit(walk) && !own.contains(ACCELERATION)
                 && !Set.of("DE-BY", "DE-BW").contains(walk.jurisdiction())
                 && (!"DE-ST".equals(walk.jurisdiction()) || "CrossStage".equals(walk.stage()))) {
             // The acceleration lesson is outside these nine goals. Supply its
@@ -614,6 +636,16 @@ abstract class ClaudeV1SectionWalkSupport {
         return 0;
     }
 
+    // The national E1 also counts preparations at their first use. Check every one against
+    // the learner's stored prerequisites before counting it in that section's progress.
+    private int suppliedPreparations(Walk section) throws Exception {
+        var preparations = placedUnder(section, true);
+        preparations.removeAll(placedUnder(section));
+        var earned = learnerService.getMastery(learnerId);
+        assertThat(preparations).allSatisfy(id -> assertThat(earned).containsEntry(id, 1.0));
+        return preparations.size();
+    }
+
     void finishOpenedMotion(Walk walk, boolean autoPilot, boolean afterMeasurement, boolean retryAssessments,
             boolean openingCompleted) throws Exception {
         Set<String> own = placedUnder(walk);
@@ -622,9 +654,31 @@ abstract class ClaudeV1SectionWalkSupport {
         List<String> expected = early ? List.of("156708d0", "ce431132", "cd182a3c")
                 : afterMeasurement ? List.of("d848a3f7", "971beafa", "74cc92a7", "1e459a1b", "092df3f3")
                 : List.of("d848a3f7", "ce431132", "cd182a3c", "971beafa", "74cc92a7", "1e459a1b", "092df3f3");
+        boolean national = "DE".equals(walk.jurisdiction());
+        int supplied = national ? suppliedPreparations(walk) : 0;
+        int sectionStart = 0;
+        if (national) {
+            assertThat(own).contains(TANGENT, TANGENT_EXAM, MOTION_CLOSING);
+            own.removeAll(Set.of(TANGENT, TANGENT_EXAM, MOTION_CLOSING));
+        }
         assertThat(own).hasSize(expected.size()).contains(walk.opening());
         Set<String> reviewed = new LinkedHashSet<>();
         for (int step = openingCompleted ? 1 : 0; step < expected.size(); step++) {
+            if (national && (step == 1 || step == 5)) {
+                if (step == 5) {
+                    var first = context();
+                    assertThat(first.at("/progress/masteredGoals").asInt(-1)).isEqualTo(supplied + 4);
+                    assertThat(first.at("/progress/totalGoals").asInt(-1)).isEqualTo(supplied + 4);
+                    checkCards(first, Set.of(DIAGRAM_CARD, "physics_e_cov_008"), 0);
+                }
+                String chapter = step == 1 ? NATIONAL_MEASUREMENT : NATIONAL_AREA;
+                Walk part = new Walk(walk.name(), PHYSICS, walk.jurisdiction(), walk.stage(), walk.course(),
+                        walk.viewFile(), chapter, null);
+                assertThat(chain(part)).endsWith(walk.node(), chapter);
+                supplied = suppliedPreparations(part);
+                sectionStart = step;
+                assertThat(descend(chain(part))).isTrue();
+            }
             JsonNode offer = beforeMotionStep(walk, step, autoPilot, practiseDueCards(context(), reviewed, cards));
             String id = chooseGoal(offer, autoPilot);
             assertThat(id).as("step %d", step).isIn(own).startsWith(expected.get(step));
@@ -636,7 +690,8 @@ abstract class ClaudeV1SectionWalkSupport {
             }
             JsonNode active = practiseDueCards(activate(offer, id), reviewed, cards);
             assertThat(activeId(active)).isEqualTo(id);
-            assertThat(active.at("/progress/masteredGoals").asInt(-1)).isEqualTo(step + completedPreparations(walk, step, autoPilot));
+            assertThat(active.at("/progress/masteredGoals").asInt(-1))
+                    .isEqualTo(supplied + step - sectionStart + completedPreparations(walk, step, autoPilot));
             if (step == 0) {
                 JsonNode intro = active.at("/activeGoalContext/unitIntroduction");
                 assertThat(intro.required("orientationGoalId").asText()).isEqualTo(walk.opening());
@@ -674,14 +729,15 @@ abstract class ClaudeV1SectionWalkSupport {
         }
         JsonNode ready = practiseDueCards(context(), reviewed, cards);
         assertThat(reviewed).containsExactlyInAnyOrderElementsOf(cards);
-        assertThat(ready.at("/cardStep/boxCards").asInt(-1)).isEqualTo(cards.size());
+        var remaining = national ? Set.of("physics_motion_signed_area", "physics_motion_velocity_triangle") : cards;
+        assertThat(ready.at("/cardStep/boxCards").asInt(-1)).isEqualTo(remaining.size());
         assertThat(ready.required("cardStep").required("proposeCheck").asBoolean(true)).isFalse();
         // The learner explicitly asks to verify recall after today's practice.
-        checkCards(ready, cards, afterMeasurement ? 1 : 0);
+        checkCards(ready, remaining, national ? 2 : afterMeasurement ? 1 : 0);
         motionTrace.add(Map.of("step", "cards", "checked", reviewed.stream().sorted().toList()));
         newChat();
         JsonNode end = context();
-        int total = own.size() + completedPreparations(walk, expected.size(), autoPilot);
+        int total = national ? supplied + 2 : own.size() + completedPreparations(walk, expected.size(), autoPilot);
         assertThat(end.at("/progress/totalGoals").asInt(-1)).isEqualTo(total);
         assertThat(end.at("/progress/masteredGoals").asInt(-1)).isEqualTo(total);
         assertThat(end.at("/cardStep/dueCards").asInt(-1)).isZero();

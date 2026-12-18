@@ -360,9 +360,17 @@ try {
     const original = await pace.innerText()
     await deadline.fill('2026-12-24')
     assert.notEqual(await pace.innerText(),original)
-    response.overview.blocks.push({...block,id:'c',term:'Q1',name:'Steigung'})
+    response.overview.provisional=false
+    response.overview.blocks.push({...block,id:'c',term:'Q1',name:'Steigung',planned:2,
+      state:0,exercises:0,cards:0,partial:false})
     await page.evaluate(()=>refresh())
     assert.equal(await tiles.count(),3)
+    const summary = await page.locator('#overview').innerText()
+    assert.match(summary,/Zuschnitt auf main.*6 Lernziele/s)
+    assert.match(summary,/4 Lernziele stehen im Katalog, 2 sind geplant.*Steigung/s)
+    assert.doesNotMatch(summary,/Klasse Q1/)
+    await page.locator('#overview [data-block=c]').click()
+    assert.match(await page.locator('#block-info').innerText(),/0 im Katalog, 2 geplant/)
     assert.equal(await deadline.inputValue(),'2026-12-24')
     await fits()
     await page.close()

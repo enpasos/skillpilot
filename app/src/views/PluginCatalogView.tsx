@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import {
   ArrowLeft,
+  ArrowRight,
   CalendarClock,
   Copy,
   Download,
@@ -14,6 +15,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { ChatGptDesktopSetupGuide } from '../components/ChatGptDesktopSetupGuide'
 import { GeminiSetupGuide } from '../components/GeminiSetupGuide'
+import { BackLink } from '../components/BackLink'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -31,7 +33,6 @@ import {
 
 const copy = (version?: string) => ({
   de: {
-    back: 'Zurück zur Startseite',
     title: 'SkillPilot-Plugins',
     subtitle: 'SkillPilot in Claude, ChatGPT Desktop oder im kontrollierten Gemini-Betatest einrichten und aktuell halten.',
     cardTitle: 'SkillPilot Coach',
@@ -152,7 +153,6 @@ const copy = (version?: string) => ({
     renameBody: 'Das Plugin heißt jetzt „SkillPilot Coach“. Claude behandelt es als neues Plugin und aktualisiert ein installiertes „SkillPilot Coach v1“ nicht; dieses ältere Plugin erreicht SkillPilot nicht mehr. Entferne „SkillPilot Coach v1“ unter „Deine Plugins“, installiere „SkillPilot Coach“ und verbinde den enthaltenen SkillPilot-Konnektor einmal neu. Dein Lernfortschritt bleibt erhalten.',
   },
   en: {
-    back: 'Back to the home page',
     title: 'SkillPilot plugins',
     subtitle: 'Set up SkillPilot in Claude, ChatGPT Desktop or the controlled Gemini beta and keep it current.',
     cardTitle: 'SkillPilot Coach',
@@ -681,19 +681,13 @@ export const PluginCatalogView: React.FC = () => {
   return (
     <div className="min-h-screen bg-chat-bg px-4 py-6 text-text-primary transition-colors sm:px-6 lg:px-10">
       <main className="mx-auto w-full max-w-6xl">
-        <nav className="mb-8 flex flex-wrap items-center justify-between gap-4" aria-label={text.back}>
-          <Link
-            to="/"
-            className="inline-flex items-center rounded-lg text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-chat-bg"
-          >
-            <ArrowLeft size={20} className="mr-2" aria-hidden="true" />
-            {text.back}
-          </Link>
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <BackLink />
           <div className="flex items-center gap-3">
             <LanguageToggle />
             <ThemeToggle />
           </div>
-        </nav>
+        </div>
 
         <PublicPageHeader align="left" title={text.title} subtitle={text.subtitle} />
 
@@ -727,7 +721,7 @@ export const PluginCatalogView: React.FC = () => {
           <ChatGptDesktopSetupGuide defaultOpen />
           <p className="text-sm leading-relaxed text-text-secondary">{chatGptCopy.catalogStartHint}</p>
           <Link to="/?coach=chatgpt-desktop" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-700 px-4 py-2 text-sm font-semibold text-white">
-            <ArrowLeft size={16} aria-hidden="true" />{chatGptCopy.returnToStart}
+            {chatGptCopy.returnToStart}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         </article>
         <GeminiSetupGuide language={selectedLanguage} />

@@ -6,8 +6,6 @@ export interface UsersPageCopy {
   loading: string
   error: string
   unknownError: string
-  backToStats: string
-  backToSkillPilot: string
   filters: {
     all: string
     withAchievements: string
@@ -33,8 +31,6 @@ export const getUsersPageCopy = (language: LabelLanguage): UsersPageCopy => (
         loading: 'Lade ID-Statistiken...',
         error: 'ID-Statistiken konnten nicht geladen werden.',
         unknownError: 'Unbekannter Fehler',
-        backToStats: 'Zurück zur Statistik',
-        backToSkillPilot: 'Zurück zu SkillPilot',
         filters: {
           all: 'Alle',
           withAchievements: 'Mit Erfolgen',
@@ -57,8 +53,6 @@ export const getUsersPageCopy = (language: LabelLanguage): UsersPageCopy => (
         loading: 'Loading ID stats...',
         error: 'Unable to load ID statistics.',
         unknownError: 'Unknown error',
-        backToStats: 'Back to Statistics',
-        backToSkillPilot: 'Back to SkillPilot',
         filters: {
           all: 'All',
           withAchievements: 'With Successes',

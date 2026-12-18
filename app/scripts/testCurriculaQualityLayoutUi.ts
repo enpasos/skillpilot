@@ -174,13 +174,13 @@ const loadingCopy = {
     error: 'Die Curricula konnten nicht geladen werden. Bitte versuche es erneut.',
     retry: 'Erneut versuchen',
     noData: 'Noch keine Curricula verfügbar.',
-    home: 'Zurück zur Startseite',
+    home: 'Startseite',
   },
   en: {
     error: 'The curricula could not be loaded. Please try again.',
     retry: 'Retry',
     noData: 'No curricula available yet.',
-    home: 'Back to Home',
+    home: 'Home',
   },
 } as const
 

@@ -4,6 +4,7 @@ import { ThemeToggle } from '../components/ThemeToggle'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { MathText } from '../components/MathText'
 import { mathTextPreview } from '../utils/mathSegments'
+import { BackLink } from '../components/BackLink'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -333,6 +334,9 @@ export const CurriculaView: React.FC = () => {
   if (!data || data.curricula.length === 0) {
     return (
       <div className="min-h-screen bg-chat-bg text-text-primary p-6 flex flex-col items-center justify-center space-y-4 relative">
+        <div className="absolute left-6 top-[18px]">
+          <BackLink />
+        </div>
         <div className="absolute top-6 right-6 flex items-center gap-4">
           <LanguageToggle />
           <ThemeToggle />
@@ -352,18 +356,15 @@ export const CurriculaView: React.FC = () => {
             </button>
           </>
         ) : <p className="text-text-secondary">{t.curriculaPage.noData.title}</p>}
-        <Link
-          to="/"
-          className="px-6 py-2 bg-slate-200/50 dark:bg-slate-700/50 hover:bg-slate-300/50 dark:hover:bg-slate-600/50 rounded-full border border-border-color transition-colors text-text-primary"
-        >
-          {t.curriculaPage.noData.button}
-        </Link>
       </div>
     )
   }
 
   return (
     <div className="min-h-screen bg-chat-bg text-text-primary overflow-y-auto transition-colors duration-300 relative">
+      <div className="absolute left-6 top-[18px]">
+        <BackLink />
+      </div>
       <div className="absolute top-6 right-6 flex items-center gap-4">
         <LanguageToggle />
         <ThemeToggle />
@@ -815,12 +816,6 @@ export const CurriculaView: React.FC = () => {
             </div>
           )}
         </section>
-
-        <div className="text-center pt-8 pb-4">
-          <Link to="/" className="text-text-secondary hover:text-text-primary transition-colors underline underline-offset-4 decoration-slate-300 dark:decoration-slate-600 hover:decoration-sky-500">
-            {t.curriculaPage.back}
-          </Link>
-        </div>
       </div >
     </div >
   )

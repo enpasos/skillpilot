@@ -6,7 +6,9 @@ import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import { explicitAtomicEndpointApplies, resolveExplicitAtomicRouteEndpoints } from './lib/explicitAtomicRouteEndpoints'
 import { evaluateDirectAtomicRouteCoverage } from './lib/directAtomicRouteCoverage'
 import { validateHardDirectAtomicRoutes, type HardRouteSemanticKind } from './lib/hardLearningRouteValidation'
-import { createRouteProfiles, evaluateRouteProfile } from './generateCurriculumQualityStatus'
+import { physicsBeforeCourse } from './lib/physicsCoursePredecessor'
+import { PHYSICS_COURSE_PATH } from './lib/physicsQaStageTargets'
+import { createRouteProfiles, evaluateRouteProfile, routeProfileDefinitions } from './generateCurriculumQualityStatus'
 import type { ApplicabilityCompilationResult } from './applicabilityCompiler'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -37,11 +39,23 @@ for (const heldGoalId of ['43b2c500-bbd9-5c92-9f3e-618d310e5690', '3a2accd7-639f
   'bd349d82-6bec-54b4-8aad-6b32cb62dc88', 'bcc3adc6-867a-5d4f-86fb-a5abe69bf720']) {
   assert(!byId.has(heldGoalId), 'W1 keeps T/F and their tasks outside the active catalog until a voluntary role exists')
 }
-const lowerEndpointIds = [measurementExam, filmExam, handoverExam, resistanceExam, ...closingIds, ...actualIds]
+const chargeBalance = '9fe94c34-8100-5f4c-b646-69c1983f8adc'
+const { assessments } = physicsBeforeCourse(root, physics)
+const blocks = JSON.parse(readFileSync(resolve(root, PHYSICS_COURSE_PATH), 'utf8')).blocks as
+  { level: string; goalIds: string[]; taskId?: string }[]
+const additions = { lower: [] as string[], upper: [] as string[] }
+for (const { goalId } of assessments) {
+  const block = blocks.find(block => block.taskId === goalId)!
+  const task = byId.get(goalId)!
+  assert.deepEqual(new Set(task.examData!.coveredGoalIds), new Set(block.goalIds))
+  additions[block.level === 'I' ? 'lower' : 'upper'].push(goalId)
+}
+const lowerEndpointIds = [measurementExam, filmExam, handoverExam, resistanceExam, ...closingIds, ...actualIds, chargeBalance,
+  ...additions.lower]
 assert.deepEqual(resolveExplicitAtomicRouteEndpoints(lowerEndpointIds, byId).issues, [])
 assert.deepEqual(createRouteProfiles().find(profile => profile.profileId === 'canonical-physics-sek1')!.terminalAutonomyGoalIds,
   lowerEndpointIds,
-  'the lower inventory includes all nine subject-owned closing tasks and all thirteen retained endpoints')
+  'Retain all existing lower-stage endpoints and add only the published Sek I course tasks.')
 assert.equal(createRouteProfiles().find(profile => profile.profileId === 'canonical-physics-sek2')!
   .terminalAutonomyGoalIds?.includes(actualIds[4]) ?? false, false,
   'the lower lens-eye eligibility does not create an additional upper-stage endpoint obligation')
@@ -53,6 +67,38 @@ const energyDerivationExam = 'e0085acf-af64-5c73-8abf-85a5bbfbdaa6'
 const energyDerivation = '2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b'
 const ePhasePractice = '424b07df-bf66-5d7f-99f5-f28b32ad1f22'
 const upperPhysicsRoutes = createRouteProfiles().find(profile => profile.profileId === 'canonical-physics-sek2')!
+// The national route reaches these tasks in the upper stage. The
+// underlying skills define applicability even where a Land teaches
+// the same material earlier. Preparations alone must not trigger exams.
+const upperCourseEndpoints = new Map([
+  ['37eba8c7-c4be-5e27-86a1-9699af99387a', ['39ef1e8a-9203-5192-8c76-8e0c3322646f']], // colour matching
+  ['a0f83a92-bf9e-5325-a914-4b5f09ac67e7', ['6d882aac-9658-5f0d-bf3d-9338f0143bbc']], // own resolution study
+  ['7c2a3450-9b82-54e6-b302-358a964b34ec', ['677a192d-8bbe-57fc-bb7a-1c1ed5fba32b']], // acceleration experiment
+  ['3efcce48-2a2d-5d81-958c-aa216eccaea3', ['8ac61062-f63e-5935-96ae-84014906c368']], // sound pressure
+  ['f602680f-ea75-5bed-ae87-72f6be34a99b', ['af1094c1-511a-5aae-9e0a-3e9196a82d9a']], // transformer
+  ['c2a6ce42-ba20-55c4-b958-c9edb4b98c4c', ['f06c581a-7157-584e-a692-99bcd613cff9']], // spectra
+])
+assert.deepEqual(resolveExplicitAtomicRouteEndpoints([...upperCourseEndpoints.keys()], byId).issues, [])
+for (const id of upperCourseEndpoints.keys()) assert(upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(id), id)
+const courseEndpoints = new Map(upperCourseEndpoints)
+courseEndpoints.set(chargeBalance, ['a6e48b88-51ed-5942-bdb8-8d2192652e0d', '25998fed-ea4d-4c3e-b606-e965b5d7f290'])
+for (const { goalId } of assessments) courseEndpoints.set(goalId, byId.get(goalId)!.examData!.coveredGoalIds!)
+for (const [id, covered] of courseEndpoints) {
+  const exam = byId.get(id)!
+  assert.deepEqual(exam.examData?.coveredGoalIds, covered, id)
+  const basis = new Set([...covered, ...exam.requires])
+  const selected = new Set(covered)
+  assert(explicitAtomicEndpointApplies(exam, selected, basis), id)
+  assert(!explicitAtomicEndpointApplies(exam, new Set(), basis), id)
+  for (const required of basis) {
+    const incomplete = new Set(basis)
+    incomplete.delete(required)
+    assert(!explicitAtomicEndpointApplies(exam, selected, incomplete), required)
+  }
+}
+const establishedUpper = routeProfileDefinitions.find(profile => profile.profileId === upperPhysicsRoutes.profileId)!
+assert.deepEqual(upperPhysicsRoutes.terminalAutonomyGoalIds, [...establishedUpper.terminalAutonomyGoalIds!, ...additions.upper],
+  'Only the published Sek II course tasks supplement the upper inventory.')
 assert.ok(upperPhysicsRoutes.terminalAutonomyClusterIds.includes(ePhasePractice))
 assert.ok(byId.get(ePhasePractice)!.contains?.includes(energyDerivationExam))
 assert.ok(!upperPhysicsRoutes.terminalAutonomyGoalIds?.includes(energyDerivationExam),

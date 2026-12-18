@@ -120,12 +120,15 @@ assert.equal(viewsRead, 3)
 
 // Derive every disagreement independently from the approved blocks and the unchanged catalog, in both directions.
 // The review must account for exactly these pairs and both active views must place them as regular targets.
+const lightDetection = '2b778a39-b404-55d4-a242-6e7db3c693d2'
+const photonModel = '22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'
 for (const [subjectName, counts] of [
   ['mathematik', { GK: 6, LK: 0 }],
+  ['physik', { GK: 4, LK: 9 }],
 ] as const) {
   const catalog = read(`curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_${subjectName.toUpperCase()}.de.json`) as SkillLandscape
   const { blocks } = read(`scripts/config/canonical-course-${subjectName}.json`) as {
-    blocks: { id: string; level: string; goalIds: string[]; plannedGoalIds?: string[] }[]
+    blocks: { id: string; level: string; goalIds: string[]; plannedGoalIds?: string[]; taskId?: string }[]
   }
   const [entry] = prepareLandscapeEntries([structuredClone(catalog)])
   const source = new Map(entry.goals.map(goal => [goal.id, goal]))
@@ -141,10 +144,35 @@ for (const [subjectName, counts] of [
     const review = nationalCourseTargets.find(row => row.landscapeId === catalog.landscapeId && row.courseProfile === profile)
     assert.equal(expectedPairs.size, counts[profile])
     assert.deepEqual(review?.blockByGoal ?? {}, Object.fromEntries(expectedPairs))
+    const excluded = tasksOutsideCourse(entry.goals, profile)
+    // Identify each expected exception from the approved course plan, independently
+    // of the view and its child order. Teaching a goal alone does not admit a task.
+    const closures = blocks.flatMap(block => {
+      if (!block.taskId) return []
+      const task = catalog.goals.find(item => item.id === block.taskId)
+      assert(task)
+      if (!task.requires.some(id => expectedPairs.get(id) === block.id)) return []
+      assert.equal(task.nodeKind, 'exam')
+      assert.equal(task.examData?.reviewStatus, 'released')
+      assert.deepEqual(task.examData?.coveredGoalIds?.slice().sort(), [...block.goalIds].sort())
+      assert(task.requires.every(id => block.goalIds.includes(id)))
+      return [{ block, task }]
+    })
+    if (subjectName === 'physik' && profile === 'GK') {
+      assert(excluded.has(lightDetection) && excluded.has(photonModel))
+      assert(closures.some(({ task }) => task.id === lightDetection))
+      assert(!closures.some(({ task }) => task.id === photonModel))
+    }
     for (const prefix of ['', 'sekii-']) {
       const file = subjectName === 'mathematik' ? `${prefix}${profile.toLowerCase()}` : `gym-${prefix}physics-${profile.toLowerCase()}`
       const view = read(`curricula/DE/Gymnasium/composition-views/${subjectName}/de-de-${file}.view.json`)
       const { learner } = projectSourceViewUnitsBoth(catalog, view, { materials: [], courseProfile: profile })
+      const restored = Object.keys(learner.targetNodeIds).filter(id => excluded.has(id))
+      assert.deepEqual(restored.sort(), closures.map(({ task }) => task.id).sort(), file)
+      for (const { block, task } of closures) {
+        const unit = learner.units.find(unit => unit.id === block.id)
+        assert.deepEqual(unit?.ownGoalIds.filter(id => !unit.preparationGoalIds.includes(id)), [...block.goalIds, task.id].sort())
+      }
       const projected = applyCompositionViewProjection([entry], view)[0]
       for (const [id, block] of expectedPairs) {
         assert.equal(learner.targetNodeIds[id]?.at(-1), block, `${file} must teach ${id} in ${block}`)
@@ -153,7 +181,7 @@ for (const [subjectName, counts] of [
         assert(!goalMatchesFilters(goal, [profile, 'DE-HE']))
         assert(!goalMatchesFilters(source.get(id)!, profile))
         assert(!goalMatchesFilters(structuredClone(goal), profile), 'the scope is not serialized')
-        assert(!goalInCourse(goal, profile), 'a course target never relaxes the task rule')
+        assert(!goalInCourse(goal, profile), 'a reviewed teaching target does not change catalog membership')
       }
     }
     if (!review) continue
@@ -177,6 +205,69 @@ for (const [subjectName, counts] of [
     assert(!accepts({}, {}, blockId, 'exam'))
     assert(!accepts({}, {}, blockId, 'memory'))
   }
+}
+
+// Exercise the learner reading on a small copy of the real block. The ordinary task
+// filter must still reject the earlier assessment even when both tasks cite the same goal.
+const physics = read('curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json') as SkillLandscape
+const reviewed = nationalCourseTargets.find(row => row.landscapeId === physics.landscapeId && row.courseProfile === 'GK')!
+const dataGoal = '5476480f-7ff2-529f-aade-968198c782a9'
+const blockId = reviewed.blockByGoal[dataGoal]
+const exam = physics.goals.find(item => item.id === lightDetection)!
+const covered = exam.examData!.coveredGoalIds!
+assert.deepEqual(exam.requires, ['28f6a324-5f5e-5771-91d2-c007f6c275aa', dataGoal, 'd81576e9-0320-5a90-8a1d-cd824981f2f6'])
+const slice = physics.goals.filter(item => [...covered, lightDetection, photonModel].includes(item.id))
+const target = (goalId: string) => ({ kind: 'goalEntry', goalId })
+const regular = [...covered, lightDetection].map(target)
+const offered = ({ scope = {}, viewId = reviewed.views.SekII, block = blockId, children = regular,
+  closing = {}, teaching = {}, task = lightDetection, followUp = false }: {
+  scope?: Record<string, string>; viewId?: string; block?: string; children?: Record<string, unknown>[]
+  closing?: Partial<typeof exam>; teaching?: Partial<typeof exam>; task?: string; followUp?: boolean
+} = {}) => {
+  const view = { landscapeId: physics.landscapeId, viewId,
+    scope: { schoolForm: 'Gymnasium', stage: 'SekII', courseProfile: 'GK', ...scope },
+    rootNodes: [{ kind: 'structure', id: block, label: 'Block', children }] }
+  const goals = slice.map(item => item.id === task ? { ...item, ...closing }
+    : item.id === dataGoal ? { ...item, ...teaching } : item)
+  if (followUp) {
+    goals.push({ ...exam, id: 'follow-up', requires: [task] })
+    view.rootNodes.push({ kind: 'structure', id: 'other', label: 'Other', children: [target('follow-up')] })
+  }
+  const { authored, learner } = projectSourceViewUnitsBoth({ ...physics, goals }, view, { materials: [], courseProfile: 'GK' }, false)
+  if (followUp) {
+    assert(authored.targetNodeIds['follow-up'])
+    assert(!learner.targetNodeIds['follow-up'], 'a dependent task must not inherit the restored closing exam')
+  }
+  return learner.targetNodeIds[task]?.at(-1) === block
+}
+assert(offered({ followUp: true }))
+assert(offered({ children: [{ ...target(photonModel), projectionRole: 'prerequisiteOnly' },
+  ...regular.map(item => ({ ...item, projectionRole: 'target' }))] }))
+assert(!offered({ viewId: 'former-view' }))
+assert(!offered({ scope: { jurisdiction: 'DE-HE' } }))
+assert(!offered({ scope: { stage: 'CrossStage' } }))
+assert(!offered({ scope: { courseProfile: 'LK' } }))
+assert(!offered({ scope: { schoolForm: 'other' } }))
+assert(!offered({ block: 'former-block' }))
+assert(!offered({ task: photonModel, children: [...covered.map(target), target(photonModel)] }))
+assert(!offered({ children: [target(photonModel), ...regular] }))
+assert(!offered({ children: [regular[0], ...regular] }))
+assert(!offered({ children: [...regular.slice(1), regular[0]] }))
+for (const override of [{ kind: 'canonicalSubtree' }, { projectionRole: 'prerequisiteOnly' }, { projectionRole: 'invalid' }]) {
+  for (const id of [dataGoal, lightDetection]) {
+    assert(!offered({ children: regular.map(item => item.goalId === id ? { ...item, ...override } : item) }))
+  }
+}
+assert(!offered({ teaching: { nodeKind: 'memory' } }))
+assert(!offered({ teaching: { release: { courseLevel: 'LK', status: 'released', examYear: 2026, kind: 'offer' } } }))
+assert(!offered({ closing: { nodeKind: undefined } }))
+assert(!offered({ closing: { tags: ['LK'] } }))
+assert(!offered({ closing: { examData: { ...exam.examData!, reviewStatus: 'draft' } } }))
+for (const coveredGoalIds of [covered.slice(1), [...covered, covered[0]], [covered[1], ...covered.slice(1)]]) {
+  assert(!offered({ closing: { examData: { ...exam.examData!, coveredGoalIds } } }))
+}
+for (const requires of [[...exam.requires, photonModel], [...exam.requires, dataGoal], [dataGoal, 'unknown']]) {
+  assert(!offered({ closing: { requires } }))
 }
 
 console.log(`Course rule for tasks: ${checked} cases, ${expected.singleCourse.length} course readings and ${expected.kinds.length} kinds hold on the twin and the unit validator.`)

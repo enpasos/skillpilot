@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:484a737285477388070177d3972536924af3c2ea2689a4a149e2ef576af96df8",
+  "reviewInputFingerprint": "sha256:15922251e00254a59efa1aef103b7109e1a208726410f8c9b8b5b24b47d4a0e5",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physics-kurs-bohr-neufassung-20261217-v1-a",
+      "roundId": "physics-kurs-bohr-neufassung-20261217-v1-first-pass-a",
+      "independenceGroupId": "physics-kurs-bohr-neufassung-20261217-v1-independent-a",
+      "runIds": [
+        "physics-kurs-bohr-neufassung-20261217-v1-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physics-kurs-bohr-neufassung-20261217-v1-b",
+      "roundId": "physics-kurs-bohr-neufassung-20261217-v1-first-pass-b",
+      "independenceGroupId": "physics-kurs-bohr-neufassung-20261217-v1-independent-b",
+      "runIds": [
+        "physics-kurs-bohr-neufassung-20261217-v1-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI Codex::GPT-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "ce89fa04-bbd8-53b2-be01-812e3b3044ed",
+      "firstRecordId": "physics-kurs-bohr-neufassung-20261217-v1-first-pass-a.batch-001-codex-ce89fa04-bbd8-53b2-be01-812e3b3044ed",
+      "secondRecordId": "physics-kurs-bohr-neufassung-20261217-v1-first-pass-b.batch-001-codex.ce89fa04-bbd8-53b2-be01-812e3b3044ed",
+      "firstRunId": "physics-kurs-bohr-neufassung-20261217-v1-first-pass-a.batch-001-codex",
+      "secondRunId": "physics-kurs-bohr-neufassung-20261217-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

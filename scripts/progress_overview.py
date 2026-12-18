@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""One block per goal set. The local six-course preview supplies scope only."""
+"""Count blocks from the two course files that generate the learner views on main."""
 from collections import Counter, defaultdict
 from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
@@ -7,12 +7,14 @@ import hashlib
 import json
 
 from progress_block_evidence import accepted
+from progress_dashboard import kind_of
 from progress_flow_products import GYM
 
-INVENTORY = "scripts/config/progress-dashboard-blocks.json"
 PREVIEW = "tmp/kanonischer-kern/karte-17-runde2/probe/vorschau.json"
 SUBJECTS = {"M": ("Mathematik", "MATHEMATIK", "mathe"),
             "P": ("Physik", "PHYSIK", "physik")}
+COURSES = {code: f"scripts/config/canonical-course-{name.lower()}.json"
+           for code, (name, *_) in SUBJECTS.items()}
 TERMS = "5 6 7 8 9 10 E1 E2 Q1 Q2 Q3 frei".split()
 
 
@@ -33,16 +35,19 @@ def provisional(courses):
             yield subject, row
 
 
-def published(raw):
-    source = json.loads(raw)
-    if source["schemaVersion"] != 1:
-        raise ValueError("Unbekannte Fassung der Bausteinliste.")
-    for subject, (name, *_) in SUBJECTS.items():
-        inventory = source["subjects"][name]
-        if inventory["complete"] is not True or not inventory["blocks"]:
-            raise ValueError("Unvollständige Bausteinliste auf main.")
-        for row in inventory["blocks"]:
-            yield subject, row
+def published(sha, objects):
+    # Until both PRs have landed, keep the six-course preview as a single scope.
+    sources = {key: objects.read(f"{sha}:{path}") for key, path in COURSES.items()}
+    if None in sources.values():
+        return None
+    rows = []
+    for key, raw in sources.items():
+        course = json.loads(raw)
+        if (course["schemaVersion"] != 1 or course["subject"] != SUBJECTS[key][0].lower()
+                or not course["blocks"]):
+            raise ValueError(f"Unvollständige oder falsche Kursdatei auf main: {COURSES[key]}")
+        rows.extend((key, block) for block in course["blocks"])
+    return rows
 
 
 def fingerprint(rows):
@@ -61,7 +66,7 @@ def fingerprint(rows):
     return hashlib.sha256(json.dumps(sorted(parts)).encode()).hexdigest()
 
 
-def measure(rows, files, read, raw):
+def measure(rows, files, read, raw, *, published_scope):
     """Match exact exam coverage. Preparation, partial tasks and card origins never certify a block."""
     exercises, cards = set(), Counter()
     for path in files:
@@ -73,29 +78,38 @@ def measure(rows, files, read, raw):
     result = []
     for subject, (label, name, *_) in SUBJECTS.items():
         exams = defaultdict(list)
+        active = set()
         for goal in read(f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_{name}.de.json")["goals"]:
             extra = goal.get("extendedData") or {}
+            if extra.get("applicabilityProjection") == "excluded":
+                continue
             exam = goal.get("examData") or extra.get("examData") or {}
             covered = exam.get("coveredGoalIds")
-            if covered and extra.get("applicabilityProjection") != "excluded":
+            if covered:
                 exams[frozenset(covered)].append((goal["id"], exam.get("reviewStatus")))
-        for kind, b in rows:
-            if kind != subject:
-                continue
+            elif not exam and not goal.get("contains") and kind_of(goal) == "goal":
+                active.add(goal["id"])
+        subject_rows = [b for kind, b in rows if kind == subject]
+        if published_scope and active - {g for b in subject_rows for g in b["goalIds"]}:
+            raise ValueError(f"Auf main fehlen Fachziele in der Kursdatei für {label}.")
+        for b in subject_rows:
             goals = frozenset(b["goalIds"])
-            tasks = exams.get(goals, [])
-            partial = not tasks and any(group < goals for group in exams)
-            count = len(exercises & goals)
-            origins = sum(n for group, n in cards.items() if not goals.isdisjoint(group))
+            available = goals & active
+            planned = goals - available
+            if published_scope and sorted(planned) != sorted(b.get("plannedGoalIds", [])):
+                raise ValueError(f"Geplante Ziele in {b['id']} widersprechen dem Katalog.")
+            tasks = [] if planned else exams.get(goals, [])
+            partial = not tasks and any(group <= available for group in exams)
+            count = len(exercises & available)
+            origins = sum(n for group, n in cards.items() if not available.isdisjoint(group))
             state = int(bool(tasks or partial or origins or count))
             if tasks and origins and count == len(goals):
                 state = 2
-            # A local preview never supplies evidence, including for former reviews.
-            if accepted(label, b, tasks, raw):
-                state = 3
-            result.append(dict(id=b["id"], subject=kind, term=b["term"], name=b["title"],
+                if published_scope and accepted(label, b, tasks, raw):
+                    state = 3
+            result.append(dict(id=b["id"], subject=subject, term=b["term"], name=b["title"],
                                question=b["question"], state=state, targets=len(goals), exercises=count,
-                               cards=origins, tasks=len(tasks), partial=partial,
+                               planned=len(planned), cards=origins, tasks=len(tasks), partial=partial,
                                released=any(status == "released" for _, status in tasks)))
     return result
 
@@ -106,28 +120,28 @@ def totals(blocks):
 
 
 def overview(head, today, previous, preview, git, tree, objects):
-    def source(sha):
-        return objects.read(f"{sha}:{INVENTORY}")
-
-    raw = source(head)
-    if raw is None and not preview.is_file():
-        return None
-    rows = list(published(raw) if raw is not None else provisional(json.loads(preview.read_bytes())))
+    rows = published(head, objects)
+    draft = rows is None
+    if draft:
+        if not preview.is_file():
+            return None
+        rows = list(provisional(json.loads(preview.read_bytes())))
     scope = fingerprint(rows)
     previous = previous or {}
     reset = previous.get("reset")
     if previous.get("scope", scope) != scope:
         reset = today.isoformat()
 
-    def at(sha, blocks):
+    def at(sha, blocks, published_scope):
         files = tree(sha)
 
         def read(path):
             return objects.json(files[path])
 
-        return measure(blocks, files, read, lambda path: objects.read(f"{sha}:{path}"))
+        return measure(blocks, files, read, lambda path: objects.read(f"{sha}:{path}"),
+                       published_scope=published_scope)
 
-    blocks = at(head, rows)
+    blocks = at(head, rows, not draft)
     since = today - timedelta(days=7)
     cutoff = datetime.combine(since, time(23, 59, 59), ZoneInfo("Europe/Berlin"))
     base = git("rev-list", "--first-parent", "-1", f"--before={cutoff.isoformat()}", head).decode().strip()
@@ -135,11 +149,11 @@ def overview(head, today, previous, preview, git, tree, objects):
     if base and (not reset or date.fromisoformat(reset) <= since):
         # A published list must also be read from its historical edition. Never
         # replay today's review against an earlier revision, or cross a recut.
-        old = source(base)
-        then = list(published(old)) if old is not None else [(key, dict(row, evidence=None)) for key, row in rows]
+        old = published(base, objects)
+        then = old if old is not None else rows
         if fingerprint(then) == scope:
-            delta = [a-b for a, b in zip(totals(blocks), totals(at(base, then)))]
+            delta = [a-b for a, b in zip(totals(blocks), totals(at(base, then, old is not None)))]
         else:
             reset = today.isoformat()
-    return dict(blocks=blocks, day=today.isoformat(), provisional=raw is None, scope=scope,
+    return dict(blocks=blocks, day=today.isoformat(), provisional=draft, scope=scope,
                 reset=reset, delta=delta, base=base, since=since.isoformat())

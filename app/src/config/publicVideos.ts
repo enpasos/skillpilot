@@ -16,7 +16,6 @@ export interface PublicVideo {
   title: string
   description: string
   url: string
-  back: string
   open: string
   chapter?: { label: string; time: number }
   poster?: string
@@ -24,8 +23,8 @@ export interface PublicVideo {
 }
 
 const playerCopy = {
-  de: { back: 'Zur Startseite', open: 'Video in neuem Tab öffnen' },
-  en: { back: 'Back to the home page', open: 'Open video in a new tab' },
+  de: { open: 'Video in neuem Tab öffnen' },
+  en: { open: 'Open video in a new tab' },
 }
 
 const learningMapCopy = {

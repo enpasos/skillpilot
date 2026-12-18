@@ -81,6 +81,8 @@ interface CoursePlanPilotViewProps {
   onSectionChange?: (section: CoursePlanSection) => void
   onLocalPlanChange?: () => void
   onDraftStateChange?: (hasUnsavedDraft: boolean) => void
+  /** Asks before an unsaved plan is left for another page. */
+  guardLeave?: (proceed: () => void) => void
   onNotify?: (kind: ToastKind, message: string) => void
 }
 
@@ -191,6 +193,7 @@ export const CoursePlanPilotView = ({
   onSectionChange,
   onLocalPlanChange,
   onDraftStateChange,
+  guardLeave,
   onNotify,
 }: CoursePlanPilotViewProps) => {
   const copy = useMemo(() => getCoursePlanCopy(language), [language])
@@ -1712,7 +1715,7 @@ export const CoursePlanPilotView = ({
               })}
             </section>
           )}
-          <CoursePlanLearningBook options={plannableGoalOptions} goals={goals} plannedGoalIds={plannedGoalIds} language={language} onPrepareGoal={startNewBlock} />
+          <CoursePlanLearningBook options={plannableGoalOptions} goals={goals} plannedGoalIds={plannedGoalIds} language={language} onPrepareGoal={startNewBlock} guardLeave={guardLeave} />
           <details className="rounded-xl border border-border-color bg-sidebar-bg"><summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium text-text-secondary">{language === 'de' ? 'Planname & Details' : 'Plan name & details'}</summary>
         <section className="rounded-2xl border border-border-color bg-sidebar-bg p-5">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">

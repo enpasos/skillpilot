@@ -157,6 +157,13 @@ test('Motion evidence applies only to the independently reviewed learner project
   const combined = profiles.filter(p => combinedSkills.every(id =>
     p.requiredGoalIds.includes(id) && !p.preparationIds.includes(id)))
   assert.equal(combined.length, 49) // 32 physical views, 16 merged pairs and the catalog
+  const cartSections = {
+    measurement: '71774e62-0942-5c6c-b518-121a0e797c4a',
+    displacement: 'f8e48cda-0bc0-51a9-877f-1602136eb95c',
+    speed: '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be',
+    prediction: 'e5aeee62-98e5-5e14-a939-1d475ccf2a20',
+    limits: '45bba9ee-8538-5222-8926-0d5cd4777dca',
+  }
   let parentClosings = 0
   for (const p of profiles) {
     const tasks = p.assessments.filter(t => t.id === closingId)
@@ -181,9 +188,11 @@ test('Motion evidence applies only to the independently reviewed learner project
     } else {
       // Selecting only the speed lesson must not request the whole cart assessment.
       parentClosings++
-      assert.equal(place.id, 'physics-motion-and-acceleration', p.key)
-      assert.deepEqual(place.own, [closingId], p.key)
-      const speed = p.placements.find(m => 'id' in m && m.id === 'physics-motion-speed')
+      const direct = p.jurisdiction === 'DE'
+      assert.equal(place.id, direct ? 'physics-motion-cart' : 'physics-motion-and-acceleration', p.key)
+      const opening = p.goals.find(g => g.id.startsWith('d848a3f7'))!
+      assert.deepEqual(place.own, direct ? [opening.id, closingId] : [closingId], p.key)
+      const speed = p.placements.find(m => 'id' in m && m.id === (direct ? cartSections.speed : 'physics-motion-speed'))
       assert(speed && 'own' in speed && 'ancestry' in speed, p.key)
       assert.equal((speed.ancestry as string[]).at(-1), place.id, p.key)
       assert.deepEqual(speed.own, [single.id, tangent], p.key)
@@ -254,8 +263,9 @@ test('Motion evidence applies only to the independently reviewed learner project
   // Establish scope independently of the derived goals. An unintended extra goal
   // with a matching exam and card must fail even when internally consistent.
   const extensionScope = (p: typeof he) => ({
-    prediction: p === national || (withCart.includes(p) && ['DE-NW', 'DE-NI', 'DE-HB'].includes(p.jurisdiction)),
-    limits: p === national || (withCart.includes(p) && p.jurisdiction === 'DE-HB'),
+    prediction: p === national || (withCart.includes(p) && ['DE', 'DE-NW', 'DE-NI', 'DE-HB'].includes(p.jurisdiction)),
+    limits: p === national || (p.jurisdiction === 'DE' && p.key.includes('physics-lk'))
+      || (withCart.includes(p) && p.jurisdiction === 'DE-HB'),
   })
   for (const p of withCart) {
     const preparation = ['DE-BB', 'DE-HB', 'DE-NI', 'DE-NW', 'DE-HH', 'DE-TH', 'DE-RP', 'DE-BE', 'DE-BY', 'DE-BW'].includes(p.jurisdiction)
@@ -263,21 +273,30 @@ test('Motion evidence applies only to the independently reviewed learner project
     assert.deepEqual(p.preparationIds, preparation ? [tangent] : [])
     const { prediction, limits } = extensionScope(p)
     const extra = [...(prediction ? ['13f07a51'] : []), ...(limits ? ['7837d03e'] : [])]
-    assert.deepEqual(offered(p), preparation ? [...offered(be), ...extra].sort() : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'eb19a416'])
-    assert.equal(p.cards.length, (preparation ? 4 : 5) + extra.length)
+    const base = preparation ? offered(be) : ['092df3f3', '235a6d5f', '74cc92a7', 'cd182a3c', 'eb19a416']
+    if (p.jurisdiction === 'DE') extra.push('ee7d5f3d')
+    assert.deepEqual(offered(p), [...base, ...extra].sort())
+    const direct = p.jurisdiction === 'DE'
+    assert.equal(p.cards.length, (preparation ? 4 : 5) + Number(prediction) + Number(limits))
     assert.equal(p.cards.some(c => c.id === 'physics_e1_secant_tangent'), !preparation)
     if (prediction) {
       const rounding = p.goals.find(g => g.id.startsWith('b615830a'))!
-      const section = p.placements.find(m => 'id' in m && m.id === 'physics-motion-prediction')
+      const predictionId = direct ? cartSections.prediction : 'physics-motion-prediction'
+      const section = p.placements.find(m => 'id' in m && m.id === predictionId)
       assert(section && 'own' in section && (section.own as string[]).includes(rounding.id), p.key)
       const uncertainty = p.goals.find(g => g.id.startsWith('f6b1d812'))!
       assert(p.placements.some(m => 'own' in m && (m.own as string[]).includes(uncertainty.id)), p.key)
     }
     const cart = p.placements.find(m => 'id' in m && m.id === 'physics-motion-cart')
     assert(cart && 'opening' in cart && String(cart.opening).startsWith('d848a3f7'))
-    const speed = p.placements.find(m => 'id' in m && m.id === 'physics-motion-speed')
+    const speed = p.placements.find(m => 'id' in m && m.id === (direct ? cartSections.speed : 'physics-motion-speed'))
     assert(speed && 'after' in speed)
-    if (p.jurisdiction === 'DE-BY' || p.jurisdiction === 'DE-BW') {
+    if (direct) {
+      const displacement = p.placements.find(m => 'id' in m && m.id === cartSections.displacement)
+      assert(displacement && 'after' in displacement)
+      assert.deepEqual(displacement.after, [cartSections.measurement], p.key)
+      assert.deepEqual(speed.after, [cartSections.displacement], p.key)
+    } else if (p.jurisdiction === 'DE-BY' || p.jurisdiction === 'DE-BW') {
       // The cart has a local successor. The tangent and model share a later section.
       const bavaria = p.jurisdiction === 'DE-BY'
       const firstYear = bavaria ? 'physics-by-year-8' : 'physics-bw-unit-j7-8'
@@ -337,7 +356,14 @@ test('Motion evidence applies only to the independently reviewed learner project
       if (prefix === 'cd182a3c') assert.deepEqual(task.examData.coveredStrands, ['LI_BEWEGUNG'])
       const places = p.placements.filter(m => 'own' in m && (m.own as string[]).includes(task.id))
       assert.equal(places.length, 1, p.key)
-      if (withCart.includes(p)) {
+      if (withCart.includes(p) && p.jurisdiction === 'DE') {
+        const place = places[0] as { id: string; ancestry: string[] }
+        const section = prefix === '235a6d5f' ? 'speed' : prefix === '092df3f3' ? 'displacement'
+          : prefix === '13f07a51' ? 'prediction' : prefix === '7837d03e' ? 'limits' : 'measurement'
+        assert.equal(place.id, cartSections[section], p.key)
+        assert(place.ancestry.includes(section === 'limits' ? 'physics-extensions' : 'physics-e1'), p.key)
+        if (section !== 'limits' && section !== 'prediction') assert.equal(place.ancestry.at(-1), 'physics-motion-cart')
+      } else if (withCart.includes(p)) {
         const place = places[0] as { id: string; ancestry: string[] }
         const section = prefix === '235a6d5f' ? 'speed'
           : prefix === '13f07a51' ? 'prediction' : prefix === '7837d03e' ? 'limits' : 'cart'
@@ -392,11 +418,15 @@ test('Motion evidence applies only to the independently reviewed learner project
         assert(p.materials.some(m => 'originGoalIds' in m && Array.isArray(m.originGoalIds)
           && m.originGoalIds.length === 1 && m.originGoalIds[0].startsWith(goal)))
       }
-      assert.equal(p.materials.some(m => 'part' in m), /-sekii-|-g[89]/u.test(p.key))
+      assert.equal(p.materials.some(m => 'part' in m), p.jurisdiction === 'DE-HE' && /-sekii-|-g[89]/u.test(p.key))
+      if (p.key.startsWith('de-de-gym-')) {
+        const practice = p.placements.find(m => 'id' in m && m.id === 'physics-e1-practice')
+        assert(practice && 'own' in practice && (practice.own as string[]).includes(cart.id), p.key)
+      }
     }
     assert(!p.blockers.includes('unconfirmed-performance'), p.key)
   }
-  assert.equal(profiles.filter(p => p.applicationTaskIds?.length).length, 13)
+  assert.equal(profiles.filter(p => p.applicationTaskIds?.length).length, 19)
   const revision = () => projectionRevision(input.landscapeId, unit, he)
   const before = revision()
   const changed = (edit: (p: typeof he) => void) => {
@@ -692,6 +722,10 @@ test('Motion evidence applies only to the independently reviewed learner project
   // An absent national Physics view, or one missing Maths counterpart, affects
   // only the profiles that use it, even when they share the same review.
   for (const [suffix, affected, number] of [
+    [courseProof + 'physik/wagenfahrt.md', /^de-de-gym-/, 6],
+    ['/chat-de-prediction.json', /^de-de-gym-/, 6],
+    ['/chat-de-camera.json', /^de-de-gym-/, 6],
+    ['/chat-de-limits.json', /^de-de-gym-.*physics-lk/, 4],
     ['/physik/de-de-gym-physics-lk.view.json', /de-de-gym-physics-lk/, 2],
     ['/mathematik/de-be-sekii-gk.view.json', /^de-be-gym-sekii-physics-/, 3],
     ['/mathematik/de-bw-seki.view.json', /^de-bw-gym-seki-physics:/, 1],

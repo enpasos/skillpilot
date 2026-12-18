@@ -378,7 +378,7 @@ class Normalizer:
     def rank(unit):
         if unit.startswith('J'):
             return int(re.match(r'J(\d+)', unit)[1])
-        return {'E': 11, 'Q': 12, 'Q1': 12, 'Q1_Q2': 12, 'Q2': 13,
+        return {'E': 11, 'E1': 11, 'E2': 11, 'Q': 12, 'Q1': 12, 'Q1_Q2': 12, 'Q2': 13,
                 'Q3': 14, 'Q3_Q4': 14, 'Q4': 15, 'Abitur': 20}.get(unit, 16)
 
     def unit(self, atom, state, stage, duration):

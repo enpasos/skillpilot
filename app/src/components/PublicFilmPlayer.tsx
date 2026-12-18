@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Languages, MessagesSquare, Play } from 'lucide-react'
+import { Languages, MessagesSquare, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { PublicVideo, VideoRoute } from '../config/publicVideos'
+import { BackLink } from './BackLink'
 import type { LabelLanguage } from '../utils/filterLabels'
 import './PublicFilmPlayer.css'
 
@@ -62,6 +63,19 @@ export function PublicFilmPlayer({ video, route, language }: PublicFilmPlayerPro
     <main className="film-player" aria-labelledby="film-title"
       onPointerMove={showNavigation} onPointerDownCapture={showNavigation} onFocusCapture={showNavigation}>
       <h1 id="film-title" className="sr-only">{video.title}</h1>
+      <nav className="film-player-bar" data-visible={navigationVisible} aria-label={english ? 'Film navigation' : 'Filmnavigation'}>
+        <BackLink className="film-player-back" />
+        {chapter && (
+          <button type="button" aria-label={chapter.label} onClick={() => play(chapter.time)}>
+            <MessagesSquare size={17} aria-hidden="true" />
+            <span className="hidden sm:inline">{chapter.label}</span>
+            <span className="sm:hidden">{english ? 'Coach chat' : 'Lerngespräch'}</span>
+          </button>
+        )}
+        <Link to={`${route}/${otherLanguage}`} lang={otherLanguage} hrefLang={otherLanguage}>
+          <Languages size={17} aria-hidden="true" />{english ? 'Deutsch' : 'English'}
+        </Link>
+      </nav>
       <section className="film-player-screen" aria-label={video.title}>
         <video ref={film} aria-label={video.title} src={video.url} poster={video.poster}
           controls playsInline preload="metadata" onPlay={() => setRequiresPlay(false)}
@@ -78,23 +92,6 @@ export function PublicFilmPlayer({ video, route, language }: PublicFilmPlayerPro
           </button>
         )}
       </section>
-      <nav className="film-player-bar" data-visible={navigationVisible} aria-label={english ? 'Film navigation' : 'Filmnavigation'}>
-        <Link to="/" aria-label={video.back}>
-          <ArrowLeft size={17} aria-hidden="true" />
-          <span className="hidden sm:inline">{video.back}</span>
-          <span className="sm:hidden">{english ? 'Home' : 'Startseite'}</span>
-        </Link>
-        {chapter && (
-          <button type="button" aria-label={chapter.label} onClick={() => play(chapter.time)}>
-            <MessagesSquare size={17} aria-hidden="true" />
-            <span className="hidden sm:inline">{chapter.label}</span>
-            <span className="sm:hidden">{english ? 'Coach chat' : 'Lerngespräch'}</span>
-          </button>
-        )}
-        <Link to={`${route}/${otherLanguage}`} lang={otherLanguage} hrefLang={otherLanguage}>
-          <Languages size={17} aria-hidden="true" />{english ? 'Deutsch' : 'English'}
-        </Link>
-      </nav>
     </main>
   )
 }

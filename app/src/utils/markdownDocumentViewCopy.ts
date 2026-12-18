@@ -3,7 +3,6 @@ import type { LabelLanguage } from './filterLabels'
 type MarkdownDocumentKind = 'story' | 'whitepaper'
 
 export interface MarkdownDocumentViewCopy {
-  back: string
   switchLabel: string
   loading: string
   error: string
@@ -55,7 +54,6 @@ export const getMarkdownDocumentViewCopy = (
 
   return language === 'en'
     ? {
-        back: 'Back to App',
         switchLabel: 'Deutsch',
         loading: `Loading ${subject.en}...`,
         error: `${subject.en} could not be loaded.`,
@@ -65,7 +63,6 @@ export const getMarkdownDocumentViewCopy = (
         videoOpen: 'Open video in a new tab',
       }
     : {
-        back: 'Zurück zur App',
         switchLabel: 'English',
         loading: `${subject.de} wird geladen...`,
         error: `${subject.de} konnte nicht geladen werden.`,

@@ -822,6 +822,10 @@ function showOverview(o,algebra=false) {
   const targets = sum(b=>b.targets)
   const exceptions = algebra ? sum(b=>b.exceptions) : 0
   const read = algebra ? sum(b=>b.calculated && b.reading) : 0
+  const planned = sum(b=>b.planned || 0)
+  const pending = blocks.filter(b=>b.planned===b.targets)
+  const pendingNote = pending.length===1 ? '„'+html(pending[0].name)+'“ ist als ganzer Baustein noch im Entwurf.'
+    : pending.length ? 'Für '+num(pending.length)+' Bausteine fehlen noch alle Lernziele im Katalog.' : ''
   const rows = algebra ? [
     ['Abnahmen (M9)','Auswertung noch nicht gebaut',states[3],total],
     ['Abschluss&shy;aufgaben freigegeben','Genau den Zielen des Bausteins zugeordnet',sum(b=>b.released),total],
@@ -859,6 +863,7 @@ function showOverview(o,algebra=false) {
         <span><strong>M8</strong> · ${o.m8?'Die Karte steht ✓':'Nachweis fehlt'}</span>
         <span><strong>M9</strong> · ${num(states[3])} von ${num(total)} Bausteinen</span>
         <span>Menschlich erprobt · kein Nachweis</span></div>`:''}
+      ${planned?`<p class="small">${num(targets-planned)} Lernziele stehen im Katalog, ${num(planned)} sind geplant. ${pendingNote}</p>`:''}
       <div class="track" aria-hidden="true">${legend.map(i=>`<i class="s${i}" style="flex:${states[i]}"></i>`).join('')}</div>
       <div class="legend">${legend.map(i=>`<span><i class="s${i}"></i><b>${num(states[i])}</b> ${labels[i]}</span>`).join('')}</div>
       <p class="small footnote">${algebra?
@@ -884,7 +889,7 @@ function showOverview(o,algebra=false) {
       <div id="block-info" role="status"><strong>Was fehlt noch?</strong><br>Wähle ein Feld, um die Leitfrage und die vorhandenen Materialien zu sehen.</div>
       ${algebra?`<div class="blocks algebra">${[...new Set(blocks.map(b=>b.part))].map(algebraTiles).join('')}</div>`:`
       <div class="blocks"><span></span><strong>Mathematik · ${num(sum(b=>b.subject==='M'))}</strong><strong>Physik · ${num(sum(b=>b.subject==='P'))}</strong>
-      ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':t.length<=2?'Klasse '+t:t}</span>${tiles(t,'M')}${tiles(t,'P')}`).join('')}</div>`}
+      ${terms.map(t=>`<span>${t==='frei'?'Erweite&shy;rungen':/^\d+$/.test(t)?'Klasse '+t:t}</span>${tiles(t,'M')}${tiles(t,'P')}`).join('')}</div>`}
     </div>
     ${algebra?`<aside class="notes small">
       <p><strong>Ideen-Comics</strong> · ${num(sum(b=>b.comics))} von ${num(targets)} Zielen · ${num(sum(b=>b.targets>0 && b.comics===b.targets))} von ${num(total)} Bausteinen vollständig</p>
@@ -936,6 +941,7 @@ function showOverview(o,algebra=false) {
     }
     const task=b.tasks?(b.released?'Zielmenge passt, freigegeben':'Zielmenge passt, Freigabe offen'):b.partial?'nur Teilziele':'fehlt'
     $('block-info').innerHTML=`<strong>${html(b.name)} · ${labels[b.state]}</strong> &nbsp; ${html(b.question)}<br>
+      ${b.planned?`Lernziele · ${num(b.targets-b.planned)} im Katalog, ${num(b.planned)} geplant<br>`:''}
       Aufgabe · ${task} &nbsp; Lernkarten · ${num(b.cards)} &nbsp; Übungen · ${num(b.exercises)} von ${num(b.targets)} Zielen`
   }
   grid.onfocusin=e=>select(e.target.closest('[data-block]'))

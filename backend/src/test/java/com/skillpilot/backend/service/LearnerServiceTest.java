@@ -3397,6 +3397,16 @@ public class LearnerServiceTest {
         assertThat(plannedGoalRepository.findByLearner_SkillpilotId(learnerId))
                 .extracting(PlannedGoal::getGoalId)
                 .containsExactly(CANONICAL_MATH_ROOT_SCOPE_ID);
+        // A Physics learner still needs diffusion to explain the resting potential.
+        var basis = personalLearningScope(learner);
+        String diffusion = "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf";
+        String restingPotential = "db47ac91-7bb0-5ba3-b39d-e2d6fc98396e";
+        assertThat(basis.seedAtomicGoalIds()).contains(restingPotential).doesNotContain(diffusion);
+        assertThat(basis.learningAtomicGoalIds()).contains(diffusion);
+        assertThat(basis.requiredByPaths().get(diffusion)).containsExactly(restingPotential, diffusion);
+        assertThat(learnerService.getPersonalCurriculumSubjectIds(learnerId))
+                .containsExactlyInAnyOrder(CANONICAL_MATH_LANDSCAPE_ID, CANONICAL_PHYSICS_LANDSCAPE_ID);
+
         // Direct entry into the cart is offered before the Physics root and the children of Mathematics.
         assertThat(learnerService.getScopeNavigationOptions(learnerId))
                 .extracting(FrontierGoal::id)
@@ -3436,6 +3446,34 @@ public class LearnerServiceTest {
         assertThat(plannedGoalRepository.findByLearner_SkillpilotId(learnerId))
                 .extracting(PlannedGoal::getGoalId)
                 .containsExactly(CANONICAL_MATH_ROOT_SCOPE_ID);
+    }
+
+    @Test
+    @Transactional
+    void explicitlySelectedChemistryKeepsItsOwnNavigationRootAlongsidePhysics() {
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        learner.setSelectedCurriculum(CANONICAL_GYMNASIUM_ROOT_ID);
+        learner.setPersonalCurriculum(completedPersonalizationConfig("""
+                {
+                  "a0e13c56-c25f-4742-9272-3a1a603ee52e": {"selected": true, "filterId": "ALL", "stage": "CrossStage"},
+                  "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced": {"selected": true, "filterId": "LK"},
+                  "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a": {"selected": true, "filterId": "LK"},
+                  "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0": {"selected": true, "filterId": "LK"}
+                }
+                """));
+        learnerRepository.saveAndFlush(learner);
+        learnerService.getLearnerState(learnerId);
+
+        assertThat(learnerService.getPersonalCurriculumSubjectIds(learnerId))
+                .containsExactlyInAnyOrder(CANONICAL_MATH_LANDSCAPE_ID, CANONICAL_PHYSICS_LANDSCAPE_ID,
+                        "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0");
+        assertThat(personalLearningScope(learner).seedAtomicGoalIds())
+                .contains("5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf");
+        assertThat(learnerService.getScopeNavigationOptions(learnerId))
+                .extracting(FrontierGoal::id)
+                .contains(COMPOSITION_DE_PHYSICS_LK_ROOT_SCOPE_ID,
+                        "composition:de-de-gym-chemistry-lk:structure:chemistry-root")
+                .doesNotContain("442c31c5-c561-5c7a-90bb-2335d779175c");
     }
 
     @Test

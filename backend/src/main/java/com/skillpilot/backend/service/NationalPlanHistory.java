@@ -22,7 +22,8 @@ final class NationalPlanHistory {
     private NationalPlanHistory() { }
 
     static boolean tracks(String landscapeId) {
-        return "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced".equals(landscapeId);
+        return "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced".equals(landscapeId)
+                || "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a".equals(landscapeId);
     }
 
     /** A view can mention inactive prerequisites. Keep only the previously plannable goals lost in this profile. */

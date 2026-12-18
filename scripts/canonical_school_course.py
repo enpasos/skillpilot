@@ -279,6 +279,10 @@ class Course:
             raise ValueError(f'{profile}: unknown preparation {sorted(extra - self.goals.keys())}')
         # A preparation needs a real place inside a section. Preserve the course
         # and calendar levels: put it in the first block that actually uses it.
+        review = next((t for stage_node in stages for t in stage_node['children']
+                       if t.get('id') == self.subject + '-q4'), None)
+        review_demand = self.demand(members(review)) if review else set()
+
         def prepare(node):
             children = []
             for child in node['children']:
@@ -294,6 +298,15 @@ class Course:
                                          acquisitionPlacement=True) for i in support)
                     extra.difference_update(new)
                 children.append(child)
+            # In a stand-alone course the other subject may not be selected.
+            # Finish its remaining preparation before the first Q4 problem.
+            if node['id'] == self.subject + '-q3' and extra & review_demand:
+                support, _ = ordered(sorted(extra & review_demand), self.requires, profile)
+                group = self.data['reviewPreparation']
+                children.append(section(group['id'], group['title'], group['titleEn'], [
+                    dict(target(g), projectionRole='prerequisiteOnly', acquisitionPlacement=True)
+                    for g in support]))
+                extra.difference_update(support)
             node['children'] = children
             fixed = [(p['unit'], p['after']) for p in node['childOrder']['after']]
             node['childOrder'], _ = partial_order(children, members, self.requires.__getitem__, fixed)

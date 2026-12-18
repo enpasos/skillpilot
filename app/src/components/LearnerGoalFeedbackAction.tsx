@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { LoaderCircle, MessageSquareText } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 import { useLanguage } from '../contexts/LanguageContext'
 import type { UiGoal } from '../goalTypes'
@@ -9,7 +9,7 @@ import {
   goalBookFeedbackUrl,
   requestCurrentGoalBookFeedbackBinding,
 } from '../utils/goalBookFeedback'
-import { LEARNER_COCKPIT_GOAL_FEEDBACK_NAVIGATION_STATE } from '../utils/goalFeedbackReturnNavigation'
+import { backOriginState } from '../utils/backNavigation'
 import { goalBookDefinitionByLandscapeId, goalBookDefinitionForLanguage } from '../utils/goalBookPublicationRegistry'
 
 const copy = {
@@ -48,6 +48,7 @@ const canOfferLearnerGoalFeedback = (goal: FeedbackGoal): boolean => (
 
 export const LearnerGoalFeedbackAction: React.FC<{ goal: FeedbackGoal }> = ({ goal }) => {
   const navigate = useNavigate()
+  const location = useLocation()
   const { language } = useLanguage()
   const localizedCopy = copy[language === 'en' ? 'en' : 'de']
   const inFlightRef = useRef(createSynchronousInFlightGuard())
@@ -80,7 +81,7 @@ export const LearnerGoalFeedbackAction: React.FC<{ goal: FeedbackGoal }> = ({ go
       })
       if (!abortController.signal.aborted) {
         navigate(goalBookFeedbackUrl(binding), {
-          state: LEARNER_COCKPIT_GOAL_FEEDBACK_NAVIGATION_STATE,
+          state: backOriginState('cockpit', location),
         })
       }
     } catch {

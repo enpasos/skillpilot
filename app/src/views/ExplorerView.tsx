@@ -5,6 +5,7 @@ import { NeighborSection } from '../components/NeighborSection'
 import { GoalCard } from '../components/GoalCard'
 import { GoalFirstPartyComicAction } from '../components/GoalFirstPartyComicAction'
 import { ThemeToggle } from '../components/ThemeToggle'
+import { BackLink } from '../components/BackLink'
 import { LogoutButton } from '../components/LogoutButton'
 
 import type { NeighborSets } from '../hooks/useCompetenceGraph'
@@ -170,6 +171,9 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
     <div className="min-h-screen flex flex-col bg-chat-bg text-text-primary transition-colors">
       <header className="flex flex-col border-b border-border-color bg-sidebar-bg/90 backdrop-blur transition-colors">
         <div className="flex items-center justify-end gap-4 px-6 py-2">
+          <div className="mr-auto">
+            <BackLink />
+          </div>
           <ThemeToggle />
           {onLogout && (
             <LogoutButton onLogout={onLogout} />

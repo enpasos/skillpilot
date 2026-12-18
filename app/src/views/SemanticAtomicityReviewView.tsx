@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { AlertTriangle, CheckCircle2, Copy as CopyIcon, Home, ListChecks, RefreshCw, Save, XCircle } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Copy as CopyIcon, ListChecks, RefreshCw, Save, XCircle } from 'lucide-react'
+import { BackLink } from '../components/BackLink'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { InlineMathText } from '../components/InlineMathText'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -82,8 +82,6 @@ const COPY = {
     title: 'Semantic Atomicity Review',
     subtitle: 'Lokale Arbeit an Findings-Dateien für semantisch atomare Blattlernziele.',
     boundary: 'Semantische Bulkprüfung: Codex/CLI. Diese Seite: Ledger laden, Queue bearbeiten, Fingerprints speichern.',
-    backHome: 'Startseite',
-    workbench: 'Workbench',
     config: 'Review-Datei',
     refresh: 'Neu laden',
     save: 'Speichern',
@@ -141,8 +139,6 @@ const COPY = {
     title: 'Semantic Atomicity Review',
     subtitle: 'Local work on findings files for semantically atomic leaf learning goals.',
     boundary: 'Semantic bulk review: Codex/CLI. This page: load ledgers, edit queue, save fingerprints.',
-    backHome: 'Home',
-    workbench: 'Workbench',
     config: 'Review file',
     refresh: 'Reload',
     save: 'Save',
@@ -612,6 +608,9 @@ export const SemanticAtomicityReviewView: React.FC = () => {
     <div className="min-h-screen bg-chat-bg p-4 text-text-primary md:p-6">
       <div className="mx-auto flex max-w-[1500px] flex-col gap-4">
         <header className="rounded-2xl border border-border-color bg-white/70 p-4 backdrop-blur-sm dark:bg-slate-900/70 md:p-6">
+          <div className="mb-3">
+            <BackLink />
+          </div>
           <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
             <div className="max-w-4xl">
               <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-sky-700 dark:border-sky-900/50 dark:bg-sky-950/30 dark:text-sky-300">
@@ -626,20 +625,6 @@ export const SemanticAtomicityReviewView: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 self-start">
-              <Link
-                to="/workbench"
-                className="inline-flex items-center gap-2 rounded-lg border border-border-color px-3 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                <ListChecks size={16} />
-                <span>{copy.workbench}</span>
-              </Link>
-              <Link
-                to="/"
-                className="inline-flex items-center gap-2 rounded-lg border border-border-color px-3 py-2 text-sm font-semibold transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                <Home size={16} />
-                <span>{copy.backHome}</span>
-              </Link>
               <LanguageToggle />
             </div>
           </div>

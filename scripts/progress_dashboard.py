@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from check_course_formulas import formula_findings, texts  # noqa: E402
 from check_exam_pass_marks import above_achievable_pass_mark  # noqa: E402
+from curriculum_learning_units import goal_kinds  # noqa: E402
 from learning_flow_progress import ci_status, cli_actions, learning_flow, public_actions  # noqa: E402
 
 HOME_PAGE = ROOT / "scripts/config/progress-dashboard-home.html"
@@ -43,6 +44,7 @@ GYMNASIUM = "curricula/DE/Gymnasium/"
 COURSE = "curricula/US/MIT_OCW/18.06-aligned/"
 ASSETS = "/assets/goal-visualizations/"
 MATERIALS = "curricula/unit-learning-materials.json"
+NATIONAL_TARGETS = "backend/src/main/resources/curriculum-compatibility/national-course-targets.json"
 # The sources of a goal, as the backend reads them for the Land of a learner (`sources_of_goals`).
 PROVENANCE = GYMNASIUM + "provenance/canonical-goal-provenance-registry.json"
 SOURCE_LANDSCAPES = GYMNASIUM + "provenance/source-landscape-registry.json"
@@ -103,7 +105,7 @@ def tree(commit, markers=()):
     """Return the JSON files the dashboard reads, as path -> blob ID; the marker of each rule that is there."""
     listing = git("ls-tree", "-r", "-z", commit, "--", *(GYMNASIUM + name for name in (
         "canonical/", "composition-views/", "memory-decks/", "mapping/", "materials/",
-        "quality/goal-visualization-qa/")), COURSE, MATERIALS, PROVENANCE, SOURCE_LANDSCAPES, *markers)
+        "quality/goal-visualization-qa/")), COURSE, MATERIALS, PROVENANCE, SOURCE_LANDSCAPES, NATIONAL_TARGETS, *markers)
     files = {}
     for entry in filter(None, listing.decode().split("\0")):
         meta, path = entry.split("\t", 1)
@@ -296,34 +298,90 @@ def regular_targets(nodes, goals):
     return {goal_id for goal_id, (_, target) in best.items() if target}
 
 
-def sections_of(view, goals, covered=None):
-    """Place every regular target of a view in its sections, as a learner of its course sees it.
+def national_course_targets(files, objects):
+    """Use only the review table shipped in the measured revision."""
+    return objects.json(files[NATIONAL_TARGETS]) if NATIONAL_TARGETS in files else ()
 
-    The regular targets are those of the backend's projection (`regular_targets`). A target counts only where it
-    applies in the scope of the view (`applies`, with `covered` from `covered_lands`) and where its course offers it
-    (`offered`). It belongs to every section whose entries name it outside a preparation; a target with two places is
-    a finding of its own (`measure_subject`). A caller that does not read the sources passes no `covered`
-    (scripts/unit_review_report.py); then a goal that names no Land is kept, since only its sources could tell.
-    """
-    scope = view.get("scope") or {}
-    profile = scope.get("courseProfile")
-    other = {"GK", "LK"} - {profile} if profile in ("GK", "LK") else None
-    sources_read, covered = covered is not None, covered or {}
-    sections = Sections()
-    targets = regular_targets(view.get("rootNodes") or [], goals)
+
+class CourseOffer:
+    """Keep the original course filter separate from the direct targets admitted by NationalCourseTargets."""
+
+    def __init__(self, view, reviews):
+        scope = view.get("scope") or {}
+        self.landscape = view.get("landscapeId")
+        self.profile = scope.get("courseProfile")
+        self.other = {"GK": "LK", "LK": "GK"}.get(self.profile)
+        self.bavaria = scope.get("jurisdiction") == "DE-BY"
+        self.teaching, self.closings = set(), set()
+        self.blocks = {}
+        if scope.get("schoolForm") == "Gymnasium" and "jurisdiction" not in scope:
+            self.blocks = next((row["blockByGoal"] for row in reviews
+                                if row["landscapeId"] == self.landscape and row["courseProfile"] == self.profile
+                                and scope.get("stage") in row["views"]
+                                and row["views"][scope["stage"]] == view.get("viewId")), {})
+
     # In Bavaria the view of Mathematics decides the course: for a Bavarian learner whose scope in Mathematics has a
     # view, the backend lifts the course filter for the goals of the Mathematics catalog (LearnerService, "Bavaria uses
     # GK for compulsory Mathematics"). A required goal of another catalog is read for a learner of the same course and
     # stage there (`beyond_course`), and Bavaria has a Mathematics view for each course and stage that a Bavarian view
     # of another subject names; so no Mathematics goal is filtered by course in a Bavarian view. A goal of another
     # catalog carries its catalog's `landscapeId` (`required_elsewhere`).
-    lifted = scope.get("jurisdiction") == "DE-BY"
-
-    def offered(goal):  # the catalog entry of the goal, which may lie in the catalog of another subject
-        if lifted and goal.get("landscapeId", view.get("landscapeId")) == MATHEMATICS:
+    def __call__(self, goal):
+        if self.bavaria and goal.get("landscapeId", self.landscape) == MATHEMATICS:
             return True
-        tags = set(goal.get("tags") or [])
-        return not (other and other <= tags and profile not in tags)
+        tags = goal.get("tags") or []
+        return not (self.other and self.other in tags and self.profile not in tags)
+
+    def admit(self, node, goals, targets, applies):
+        """Return the reviewed direct teaching entries of this active block. Only its own closing task can follow."""
+        if node["id"] not in self.blocks.values():
+            return set()
+        children = node.get("children") or []
+        entries = [child.get("goalId") for child in children if child.get("kind") == "goalEntry"
+                   and child.get("projectionRole", "target") == "target"]
+
+        def ordinary(goal):
+            return goal.get("type") != "cluster" and not goal.get("contains") and goal_kinds(goal) == ["ordinary"]
+
+        admitted = {g for g in entries if self.blocks.get(g) == node["id"] and g in targets and g in goals
+                    and ordinary(goals[g]) and not self(goals[g]) and applies(goals[g])
+                    and (goals[g].get("release") or {}).get("courseLevel") is None}
+        self.teaching.update(admitted)
+        if not admitted:
+            return admitted
+        direct = {child["goalId"] for child in children if child.get("kind") == "goalEntry"
+                  and isinstance(child.get("goalId"), str)
+                  and child.get("projectionRole", "target") in ("target", "prerequisiteOnly")}
+        if len(children) != len(direct) or not all(g in targets and g in goals for g in entries):
+            return admitted
+        *taught, last = entries
+        task = goals[last]
+        exam = task.get("examData") or {}
+        covered, required = exam.get("coveredGoalIds") or [], task.get("requires") or []
+        if (all(ordinary(goals[g]) and applies(goals[g]) and (self(goals[g]) or g in admitted) for g in taught)
+                and self(task) and applies(task) and task.get("type") != "cluster" and not task.get("contains")
+                and task.get("nodeKind") == "exam" and exam.get("reviewStatus") == "released"
+                and len(covered) == len(taught) and set(covered) == set(taught)
+                and len(required) == len(set(required)) and set(required) <= set(taught)
+                and admitted.intersection(required)):
+            self.closings.add(last)
+        return admitted
+
+
+def sections_of(view, goals, covered=None, national_targets=()):
+    """Place every regular target of a view in its sections, as a learner of its course sees it.
+
+    The regular targets are those of the backend's projection (`regular_targets`). A target counts only where it
+    applies in the scope of the view (`applies`, with `covered` from `covered_lands`) and where its course offers it
+    (`CourseOffer`). A reviewed teaching exception applies only to its direct block. A target with two places is
+    a finding of its own (`measure_subject`). A caller that does not read the sources passes no `covered`
+    (scripts/unit_review_report.py); then a goal that names no Land is kept, since only its sources could tell.
+    """
+    scope = view.get("scope") or {}
+    sources_read, covered = covered is not None, covered or {}
+    sections = Sections()
+    targets = regular_targets(view.get("rootNodes") or [], goals)
+    offered = CourseOffer(view, national_targets)
 
     # The backend leaves out a goal whose applicability names other values than the learner's Land or duration model
     # (`LearnerService.matchesStateFilter`, `matchesDurationModelFilter`); the course is read from the tags (`offered`).
@@ -350,6 +408,8 @@ def sections_of(view, goals, covered=None):
             here, mine = section, node.get("projectionRole") or role
             if node.get("kind") == "structure":
                 here = Section(node, section, offered)
+                if mine != "prerequisiteOnly" and offered.blocks:
+                    here.own.update(offered.admit(node, goals, targets, applies))
                 sections.append(here)
                 if section:
                     section.children.append(here)
@@ -458,7 +518,7 @@ def beyond_course(sections, goals, lookup=None, course_rule=False):
         for target in section.own:
             kind = kind_of(goals[target])
             outside = {atom for required in goals[target].get("requires") or [] for atom in atoms_below(required, lookup)
-                       if not section.offered(lookup[atom])}
+                       if not section.offered(lookup[atom]) and atom not in section.offered.teaching}
             if kind == "deck" or not outside or target in excluded:
                 continue
             beyond.add(target)
@@ -485,7 +545,8 @@ def tasks_outside_course(goals, lookup, offered):
             if task not in excluded and own_atoms(task) & excluded:
                 excluded.add(task)
                 grown = True
-    return excluded
+    # Restore a reviewed closing only after the fixpoint. No existing task inherits the exception.
+    return excluded - offered.closings
 
 
 def required_elsewhere(goals, everything, catalog_of=None):
@@ -638,12 +699,14 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
 
     views = defaultdict(lambda: defaultdict(list))
     bound = bound_units(files, objects) if tasks_follow else {}
+    national_targets = [row for row in national_course_targets(files, objects)
+                        if row["landscapeId"] == document.get("landscapeId")]
     hessian, converted, as_units = set(), [0, 0], [0, 0]
     offered = defaultdict(list)  # (stage, Land or None for all Länder) -> whether each view offered there is converted
     for path, blob in sorted(files.items()):
         if path.startswith(GYMNASIUM + f"composition-views/{config.get('views')}/") and path.endswith(".view.json"):
             view = objects.json(blob)
-            scope, sections = view.get("scope") or {}, sections_of(view, goals, covered)
+            scope, sections = view.get("scope") or {}, sections_of(view, goals, covered, national_targets)
             if tasks_follow:
                 place_tasks(sections, goals, bound.get(view.get("viewId"), frozenset()))
             land = scope.get("jurisdiction") or "DE"
@@ -864,7 +927,7 @@ def inputs(config, files, markers=()):
     starts = (GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json",
               GYMNASIUM + f"composition-views/{config.get('views')}/", GYMNASIUM + "memory-decks/",
               GYMNASIUM + f"quality/goal-visualization-qa/{config.get('ledger')}.qa.json", GYMNASIUM + "materials/",
-              MATERIALS)
+              MATERIALS, NATIONAL_TARGETS)
     return {path: blob for path, blob in files.items() if path.startswith(starts) or path in markers
             or path.startswith(GYMNASIUM + "mapping/") and any(word in path for word in config.get("mapping", []))}
 
@@ -915,7 +978,7 @@ def measurement_key(plan):
     source = Path(__file__).read_bytes()
     counting = source[source.index(b"\nGYMNASIUM ="):source.index(b"\ndef measurement_key(")]
     helpers = [(ROOT / "scripts" / name).read_bytes() for name in (
-        "check_course_formulas.py", "check_exam_pass_marks.py")]
+        "check_course_formulas.py", "check_exam_pass_marks.py", "curriculum_learning_units.py")]
     counted = [plan["subjects"], *(plan.get(name) for name in (*RULES, "findings"))]
     return hashlib.sha256(counting + b"".join(helpers) + json.dumps(counted, sort_keys=True).encode()).hexdigest()
 
