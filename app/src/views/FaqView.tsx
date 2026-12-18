@@ -1,7 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ChevronDown,
@@ -9,6 +8,7 @@ import {
 } from 'lucide-react'
 
 import { LanguageToggle } from '../components/LanguageToggle'
+import { BackLink } from '../components/BackLink'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -21,19 +21,13 @@ export const FaqView: React.FC = () => {
   return (
     <div className="min-h-screen bg-chat-bg px-4 py-6 text-text-primary transition-colors sm:px-6 lg:px-10">
       <main className="mx-auto w-full max-w-5xl">
-        <nav className="mb-8 flex flex-wrap items-center justify-between gap-4" aria-label={copy.backToApp}>
-          <Link
-            to="/"
-            className="inline-flex items-center rounded-lg text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-chat-bg"
-          >
-            <ArrowLeft size={20} className="mr-2" aria-hidden="true" />
-            {copy.backToApp}
-          </Link>
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <BackLink />
           <div className="flex items-center gap-3">
             <LanguageToggle />
             <ThemeToggle />
           </div>
-        </nav>
+        </div>
 
         <PublicPageHeader
           align="left"

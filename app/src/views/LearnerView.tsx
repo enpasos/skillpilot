@@ -23,6 +23,7 @@ import { GoalMark } from '../components/GoalMark'
 import { resolveMarkState } from '../components/goalKindMarks'
 import { buildTreeCompletionProgressMap } from '../utils/treeCompletionProgress'
 import { InfoModal } from '../components/InfoModal'
+import { BackLink } from '../components/BackLink'
 import { LogoutButton } from '../components/LogoutButton'
 import { LearnerDataManagementDialog } from '../components/LearnerDataManagementDialog'
 import { GoalCard } from '../components/GoalCard'
@@ -3761,13 +3762,16 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     learningMapOpenButtonRef.current?.focus({ preventScroll: true })
   }
 
-  const guestLinks = guest && [
-    { to: CURRICULUM_CHOICE_PATH, label: learnerViewCopy.otherCurricula, testId: 'guest-other-curricula' },
-    { to: '/', label: learnerViewCopy.startPage, testId: 'guest-start-page' },
-  ].map(({ to, label, testId }) => (
-    <Link key={to} to={to} data-testid={testId}
-      className="inline-flex min-h-9 items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-sky-50 hover:text-sky-600 dark:hover:bg-sky-950/30 dark:hover:text-sky-300">{label}</Link>
-  ))
+  // The ways out stand at the top: in the outline when it is shown, otherwise
+  // above the goal (on a phone the outline is a closed drawer).
+  const outlineShown = isMobile ? isSidebarOpen : isDesktopSidebarOpen
+  const renderCockpitExits = (placement: 'outline' | 'main') => (
+    <div className={`flex w-full items-center gap-2 ${placement === 'outline' ? 'justify-between' : 'justify-start sm:gap-4'}`}>
+      <BackLink destination="home" testId={guest ? 'guest-start-page' : 'learner-start-page'} />
+      {guest && <Link to={CURRICULUM_CHOICE_PATH} data-testid="guest-other-curricula"
+        className="inline-flex min-h-11 items-center rounded-lg px-2.5 py-1.5 text-xs font-semibold text-text-secondary transition-colors hover:bg-sky-50 hover:text-sky-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-sky-950/30 dark:hover:text-sky-300">{learnerViewCopy.otherCurricula}</Link>}
+    </div>
+  )
 
   return (
     <div className="flex h-screen bg-chat-bg text-text-primary overflow-hidden transition-colors">
@@ -3793,6 +3797,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
           maxWidth: isMobile ? '320px' : 'none'
         }}
       >
+        {outlineShown && <div className="shrink-0 border-b border-border-color px-4 py-1">{renderCockpitExits('outline')}</div>}
         <div className="p-4 border-b border-border-color flex items-center justify-between shrink-0">
           <div className="flex-1 min-w-0 mr-2">
             <h2 className="font-bold text-sky-600 dark:text-sky-400 truncate">{learnerViewCopy.outlineHeading}</h2>
@@ -3921,8 +3926,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             />
           )}
         </div>
-        <div className="flex items-center justify-between gap-2 border-t border-border-color p-2">
-          {guest ? (!isMobile || isSidebarOpen) && guestLinks : <button
+        {!guest && <div className="flex items-center justify-between gap-2 border-t border-border-color p-2">
+          <button
             type="button"
             onClick={() => {
               setLearnerDeleteError(null)
@@ -3932,9 +3937,9 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
           >
             <Database size={16} />
             <span>{learnerDataManagementCopy.openAction}</span>
-          </button>}
+          </button>
           {onLogout && <LogoutButton onLogout={onLogout} />}
-        </div>
+        </div>}
 
         {/* Resize Handle (Desktop) */}
         {!isMobile && (
@@ -3956,6 +3961,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
         onTouchEnd={finishMobileEdgeSwipe}
         onTouchCancel={() => { mobileEdgeTouchStart.current = null }}
       >
+        {!outlineShown && <div className="mb-2 w-full">{renderCockpitExits('main')}</div>}
         <div className="mb-4 flex w-full flex-wrap items-center justify-end gap-2">
           <LearnerFeedbackLink />
           <div className={headerAssessmentEntry ? 'contents' : 'flex items-center gap-2'}>
@@ -4531,8 +4537,6 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
               </LearnerPlanManagement>}
           </div>
         </div>
-        {/* On a phone the goal menu is closed, so the ways out also stand below the goal. */}
-        {guest && isMobile && !isSidebarOpen && <nav className="mt-8 flex w-full justify-between border-t border-border-color pt-2">{guestLinks}</nav>}
       </main>
 
       <dialog

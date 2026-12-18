@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import type { UiGoal } from '../goalTypes'
+import { backOriginState } from '../utils/backNavigation'
 import { goalBookDefinitionForLanguage, goalBookRoute } from '../utils/goalBookPublicationRegistry'
 import { isFlashcardDeckGoal } from '../utils/srsTags'
 import { InlineMathText } from './InlineMathText'
@@ -18,11 +20,17 @@ interface CoursePlanLearningBookProps {
   plannedGoalIds: ReadonlySet<string> | null
   language: 'de' | 'en'
   onPrepareGoal: (goalId: string) => void
+  /** Asks before an unsaved plan is left; runs `proceed` when leaving is fine. */
+  guardLeave?: (proceed: () => void) => void
 }
 
 /** Current, scope-limited curriculum selection; not a published BookModel. */
-export const CoursePlanLearningBook: React.FC<CoursePlanLearningBookProps> = ({ options, goals, plannedGoalIds, language, onPrepareGoal }) => {
+export const CoursePlanLearningBook: React.FC<CoursePlanLearningBookProps> = ({ options, goals, plannedGoalIds, language, onPrepareGoal, guardLeave }) => {
   const de = language === 'de'
+  const location = useLocation()
+  const navigate = useNavigate()
+  // The book opens in this tab and its back link returns to exactly this course planning.
+  const bookLinkState = backOriginState('trainerCoursePlan', location)
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [onlyUnplanned, setOnlyUnplanned] = useState(false)
@@ -90,7 +98,12 @@ export const CoursePlanLearningBook: React.FC<CoursePlanLearningBookProps> = ({ 
             <p className="mt-2 break-all text-xs text-text-secondary">{selectedGoal.id}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button type="button" disabled={selected.count === 0} onClick={() => onPrepareGoal(selectedGoal.id)} className="min-h-11 rounded-lg bg-sky-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">{de ? 'Als Planabschnitt vorbereiten' : 'Prepare plan section'}</button>
-              {bookLink && <a href={bookLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-lg border border-border-color px-3 py-2 text-sm">{de ? 'Im öffentlichen Lernzielbuch öffnen' : 'Open in the public goal book'}</a>}
+              {bookLink && <Link to={bookLink} state={bookLinkState} onClick={(event) => {
+                if (!guardLeave || event.defaultPrevented || event.button !== 0
+                  || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                event.preventDefault()
+                guardLeave(() => navigate(bookLink, { state: bookLinkState }))
+              }} className="inline-flex min-h-11 items-center rounded-lg border border-border-color px-3 py-2 text-sm">{de ? 'Im öffentlichen Lernzielbuch öffnen' : 'Open in the public goal book'}</Link>}
             </div>
             {selected.atomicGoalIds.length > 1 && <details onToggle={(event) => setShowIncluded(event.currentTarget.open)} className="mt-3 border-t border-border-color pt-2"><summary className="min-h-11 cursor-pointer py-2 text-sm">{de ? 'Zugehörige planbare Lernziele' : 'Included plannable goals'} ({selected.atomicGoalIds.length})</summary>
               {showIncluded && <><p className="text-xs text-text-secondary">{selected.atomicGoalIds.length > 100 ? de ? 'Erste 100 Ziele. Für weitere Ziele die Suche verwenden.' : 'First 100 goals. Use search to find other goals.' : ''}</p><ul className="max-h-48 space-y-2 overflow-y-auto text-sm">{selected.atomicGoalIds.slice(0, 100).map((id) => <li key={id}><InlineMathText text={goals.get(id)?.title ?? id} /> · {plannedGoalIds === null ? de ? 'Zuordnung unklar' : 'assignment unknown' : plannedGoalIds.has(id) ? de ? 'eingeplant' : 'scheduled' : de ? 'noch nicht eingeplant' : 'not yet scheduled'}</li>)}</ul></>}

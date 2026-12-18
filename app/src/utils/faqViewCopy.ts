@@ -16,7 +16,6 @@ export interface FaqSectionCopy {
 }
 
 export interface FaqViewCopy {
-  backToApp: string
   title: string
   subtitle: string
   reviewedLabel: string
@@ -37,7 +36,6 @@ export interface FaqViewCopy {
 }
 
 const germanCopy: FaqViewCopy = {
-  backToApp: 'Zurück zu SkillPilot',
   title: 'Häufige Fragen zu SkillPilot',
   subtitle: 'Mit Claude lernen, ChatGPT Desktop ausprobieren oder den Stand des kontrollierten Gemini-Betatests ansehen.',
   reviewedLabel: 'Stand: 6. Oktober 2026',
@@ -277,7 +275,6 @@ const germanCopy: FaqViewCopy = {
 }
 
 const englishCopy: FaqViewCopy = {
-  backToApp: 'Back to SkillPilot',
   title: 'Frequently asked questions about SkillPilot',
   subtitle: 'Learn with Claude, try ChatGPT Desktop, or check the status of the controlled Gemini beta test.',
   reviewedLabel: 'Status: October 6, 2026',

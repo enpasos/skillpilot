@@ -13,10 +13,13 @@ import {
   requestCurrentGoalBookFeedbackBinding,
 } from './goalBookFeedback'
 import {
-  isLearnerCockpitGoalFeedbackNavigationState,
-  learnerCockpitGoalFeedbackReturnPath,
-  LEARNER_COCKPIT_GOAL_FEEDBACK_NAVIGATION_STATE,
-} from './goalFeedbackReturnNavigation'
+  acceptedBackOrigin,
+  BACK_LINK_PAGES,
+  backLinkPageFor,
+  backOriginState,
+  PAGES_WITHOUT_BACK_LINK,
+  readBackOriginState,
+} from './backNavigation'
 
 const digest = `sha256:${'a'.repeat(64)}`
 const otherDigest = `sha256:${'b'.repeat(64)}`
@@ -53,22 +56,36 @@ assert.equal(
 assert.equal(parseGoalBookFeedbackLinkBinding(`?${search}&goalId=duplicate`), null)
 assert.equal(parseGoalBookFeedbackLinkBinding(`?${search}&unexpected=secret`), null)
 assert.equal(parseGoalBookFeedbackLinkBinding(`?${search.replace('page=42', 'page=0')}`), null)
-assert(isLearnerCockpitGoalFeedbackNavigationState(LEARNER_COCKPIT_GOAL_FEEDBACK_NAVIGATION_STATE))
-assert.equal(isLearnerCockpitGoalFeedbackNavigationState(null), false)
-assert.equal(isLearnerCockpitGoalFeedbackNavigationState({ goalFeedbackOrigin: 'goal-book' }), false)
-assert.equal(isLearnerCockpitGoalFeedbackNavigationState({
-  ...LEARNER_COCKPIT_GOAL_FEEDBACK_NAVIGATION_STATE,
-  returnUrl: 'https://example.org/redirect',
-}), false)
-assert.equal(
-  learnerCockpitGoalFeedbackReturnPath(binding),
-  `/learner/${binding.goalId}`,
-)
-assert.equal(learnerCockpitGoalFeedbackReturnPath({
-  ...binding,
-  bookId: 'unsupported-book',
-  goalId: '../foreign',
-}), null)
+// The Cockpit passes its exact address; the feedback page reads nothing else as an origin.
+const cockpitState = backOriginState('cockpit', { pathname: `/learner/${binding.goalId}`, search: '?l=root' })
+assert.deepEqual(cockpitState, { backOrigin: 'cockpit', returnTo: `/learner/${binding.goalId}?l=root` })
+assert.deepEqual(readBackOriginState(cockpitState), cockpitState)
+assert.deepEqual(acceptedBackOrigin(cockpitState, backLinkPageFor('/lernziel-feedback')?.origins), cockpitState)
+assert.equal(readBackOriginState(null), null)
+assert.equal(readBackOriginState({ goalFeedbackOrigin: 'learner-cockpit' }), null)
+assert.equal(readBackOriginState({ ...cockpitState, returnUrl: 'https://example.org/redirect' }), null)
+for (const returnTo of ['https://example.org/learner', '//example.org/learner', '/trainer/root?view=plan', '/faq', '/learner/a b']) {
+  assert.equal(readBackOriginState({ backOrigin: 'cockpit', returnTo }), null, `no Cockpit return to ${returnTo}`)
+}
+assert.equal(backOriginState('cockpit', { pathname: '/faq' }), undefined)
+// The course planning of a class is the second origin, accepted by the goal book only.
+const coursePlanState = backOriginState('trainerCoursePlan', { pathname: '/trainer/root', search: '?l=x&view=plan' })
+assert.deepEqual(coursePlanState, { backOrigin: 'trainerCoursePlan', returnTo: '/trainer/root?l=x&view=plan' })
+assert.deepEqual(acceptedBackOrigin(coursePlanState, backLinkPageFor('/lernzielbuch')?.origins), coursePlanState)
+assert.equal(acceptedBackOrigin(coursePlanState, backLinkPageFor('/lernziel-feedback')?.origins), null)
+assert.equal(acceptedBackOrigin(cockpitState, backLinkPageFor('/faq')?.origins), null)
+// One table: parents by route, and the pages without a back link are not in it.
+assert.equal(backLinkPageFor('/faq')?.parent, 'home')
+assert.equal(backLinkPageFor('/faq/coach-setup')?.parent, 'faq')
+assert.equal(backLinkPageFor('/quickstart/en')?.parent, 'home')
+assert.equal(backLinkPageFor('/successes')?.parent, 'stats')
+assert.equal(backLinkPageFor('/graph-editor')?.parent, 'workbench')
+for (const { route } of PAGES_WITHOUT_BACK_LINK) {
+  assert(!BACK_LINK_PAGES.some((page) => page.route === route), `${route} has no back link`)
+}
+assert.equal(backLinkPageFor('/'), undefined)
+assert.equal(backLinkPageFor('/learner/goal'), undefined)
+assert.equal(backLinkPageFor('/start/abi26-he-mathe-k1'), undefined)
 
 const plusBindingSearch = new URLSearchParams({
   ...Object.fromEntries(new URLSearchParams(search)),

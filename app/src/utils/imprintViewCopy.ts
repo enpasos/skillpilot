@@ -1,7 +1,6 @@
 import type { LabelLanguage } from './filterLabels'
 
 export interface ImprintViewCopy {
-  backToApp: string
   title: string
   managingDirector: string
   contactLabel: string
@@ -16,7 +15,6 @@ export interface ImprintViewCopy {
 export const getImprintViewCopy = (language: LabelLanguage): ImprintViewCopy => (
   language === 'en'
     ? {
-        backToApp: 'Back to App',
         title: 'Imprint',
         managingDirector: 'Managing Director: Dr. Matthias Unverzagt',
         contactLabel: 'Contact:',
@@ -28,7 +26,6 @@ export const getImprintViewCopy = (language: LabelLanguage): ImprintViewCopy => 
         vatIdDescription: 'VAT Identification Number according to §27 a Value Added Tax Act:',
       }
     : {
-        backToApp: 'Zurück zur App',
         title: 'Impressum',
         managingDirector: 'Geschäftsführer: Dr. Matthias Unverzagt',
         contactLabel: 'Kontakt:',

@@ -8,7 +8,6 @@ import React, {
 import { Link, useLocation } from 'react-router-dom'
 import {
   AlertTriangle,
-  ArrowLeft,
   BookOpen,
   ChevronLeft,
   ChevronRight,
@@ -16,6 +15,7 @@ import {
   FlaskConical,
   Search,
 } from 'lucide-react'
+import { BackLink } from '../components/BackLink'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { InlineMathText } from '../components/InlineMathText'
@@ -66,7 +66,6 @@ import { goalBookFeedbackUrl } from '../utils/goalBookFeedback'
 
 const copy = {
   de: {
-    back: 'Zurück zur Startseite',
     eyebrow: 'LERNZIELBUCH · REVIEW-PILOT',
     titleFallback: 'Lernzielbuch',
     subtitleFallback: 'Gymnasium · Sekundarstufe I und II · Deutschland',
@@ -168,7 +167,6 @@ const copy = {
     materialLanguage: (language: string) => ({ de: 'deutsch', en: 'englisch' } as Record<string, string>)[language] ?? language,
   },
   en: {
-    back: 'Back to home',
     eyebrow: 'LEARNING GOAL BOOK · REVIEW PILOT',
     titleFallback: 'Learning goal book',
     subtitleFallback: 'Gymnasium · lower and upper secondary · Germany',
@@ -1209,10 +1207,7 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
       </a>
       <header className="border-b border-border-color bg-white/75 backdrop-blur dark:bg-slate-950/75">
         <div className="mx-auto flex max-w-[110rem] items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-text-secondary transition hover:text-sky-600">
-            <ArrowLeft size={18} aria-hidden="true" />
-            {c.back}
-          </Link>
+          <BackLink route="/lernzielbuch" />
           <div className="flex items-center gap-3">
             <LanguageToggle />
             <ThemeToggle />

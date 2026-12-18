@@ -8,6 +8,7 @@ import { NeighborSection } from '../components/NeighborSection'
 import { ClassSetup } from '../components/ClassSetup'
 import { ConfirmModal } from '../components/ConfirmModal'
 import { InlineMathText } from '../components/InlineMathText'
+import { BackLink } from '../components/BackLink'
 import { LogoutButton } from '../components/LogoutButton'
 import { TrainerClassFilePasswordDialog } from '../components/TrainerClassFilePasswordDialog'
 import { TrainerLearningPlanActivation } from '../components/TrainerLearningPlanActivation'
@@ -1846,6 +1847,9 @@ export const TrainerView: React.FC<TrainerViewProps> = ({
           onClearError={() => setClassFileError('')}
           onSubmit={(password) => { void handleClassFilePasswordSubmit(password) }}
         />
+        <div className="max-w-4xl mx-auto mb-2">
+          <BackLink />
+        </div>
         <header className="max-w-4xl mx-auto mb-12 flex justify-between items-center">
           <h1 className="text-3xl font-semibold tracking-tight text-slate-700 dark:text-slate-200 sm:text-4xl">{t.dashboard}</h1>
           <div className="flex gap-3">
@@ -1947,12 +1951,14 @@ export const TrainerView: React.FC<TrainerViewProps> = ({
       <aside className={`${trainerWorkspace === 'plan' ? 'w-full md:w-56' : 'w-72'} border-r border-border-color bg-sidebar-bg flex flex-col flex-shrink-0`}>
         <div className="p-4 border-b border-border-color flex justify-between items-start">
           <div>
-            <button onClick={handleShowAllClasses} className="text-xs text-text-secondary hover:text-text-primary mb-2">← {t.allClasses}</button>
+            <div className="mb-1">
+              <BackLink destination="allClasses" onClick={handleShowAllClasses} />
+            </div>
             <h2 className="font-bold text-sky-600 dark:text-sky-400 truncate" title={activeClass.name}>{activeClass.name}</h2>
           </div>
           <div className="flex items-center gap-2">
             {onLogout && (
-              <LogoutButton onLogout={handleTrainerExit} className="text-text-secondary hover:text-rose-600 dark:hover:text-rose-400" />
+              <LogoutButton onLogout={handleTrainerExit} size="icon" className="text-text-secondary hover:text-rose-600 dark:hover:text-rose-400" />
             )}
           </div>
         </div>
@@ -2104,6 +2110,7 @@ export const TrainerView: React.FC<TrainerViewProps> = ({
             ) : undefined}
             onLocalPlanChange={activeClassIsExistingLearner ? handleLocalCoursePlanChange : undefined}
             onDraftStateChange={setCoursePlanHasUnsavedDraft}
+            guardLeave={leavePlanSafely}
             onNotify={onNotify}
           />
         )

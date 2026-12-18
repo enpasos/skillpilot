@@ -1630,12 +1630,10 @@ export const SessionSetup: React.FC<SessionSetupProps> = ({ role, setRole, skill
                             {t.startPage.login.cockpitSectionText}
                           </p>
                         </div>
-                        {/* A tab-only access exists in this tab alone; only a tab opened with its
-                            opener receives a copy. A remembered access needs no such link. */}
+                        {/* The Cockpit opens in this tab, so a tab-only access stays with it;
+                            its "Startseite" leads back here. */}
                         <a
                           href={personalCurriculumReady ? learnerCockpitHref : undefined}
-                          target="_blank"
-                          rel={rememberId ? 'noopener noreferrer' : 'opener'}
                           aria-disabled={!personalCurriculumReady}
                           tabIndex={personalCurriculumReady ? undefined : -1}
                           onClick={handleOpenLearnerCockpit}

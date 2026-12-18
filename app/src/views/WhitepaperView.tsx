@@ -2,8 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { ArrowDown, ArrowLeft, BookOpenText, Headphones, PlayCircle } from 'lucide-react'
+import { ArrowDown, BookOpenText, Headphones, PlayCircle } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { BackLink } from '../components/BackLink'
 import { AudioPlayer, type AudioPlayerHandle } from '../components/AudioPlayer'
 import {
   MarkdownDocumentVideoCard,
@@ -192,10 +193,7 @@ export const WhitepaperView: React.FC = () => {
     <div className="min-h-screen bg-chat-bg text-text-primary px-4 py-6 sm:px-6 lg:px-10 flex justify-center transition-colors">
       <div className="max-w-4xl w-full">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
-          <Link to="/" className="flex items-center text-text-secondary hover:text-text-primary transition-colors">
-            <ArrowLeft size={20} className="mr-2" />
-            {labels.back}
-          </Link>
+          <BackLink />
           <div className="flex items-center gap-4 text-sm">
             <Link
               to={{ pathname: `/whitepaper/${switchLanguage}`, search: location.search, hash: location.hash }}

@@ -487,7 +487,7 @@ try {
   )
 
   const historyLengthBeforeTrainerExit = await page.evaluate(() => history.length)
-  await page.getByRole('button', { name: 'Logout / Startseite', exact: true }).click()
+  await page.getByRole('button', { name: 'Abmelden', exact: true }).click()
   await page.waitForURL((url) => url.pathname === '/')
   const logoutState = await page.evaluate(() => ({
     role: localStorage.getItem('skillpilot_role'),
