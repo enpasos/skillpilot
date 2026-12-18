@@ -204,7 +204,7 @@ const findBestReachableScopeParentId = (
   const candidates = Array.from(reachableGoalIds)
     .map((goalId) => goalById.get(goalId))
     .filter((goal): goal is UiGoal => !!goal)
-    .filter((goal) => extractScopeToken(goal) === routeScopeToken)
+    .filter((goal) => goal.contains.length > 0 && extractScopeToken(goal) === routeScopeToken)
     .map((goal) => ({ goal, distance: 0 }))
     .sort(compareSupplementCandidates)
 
@@ -980,6 +980,38 @@ export const compositionViewExposesGoal = (
   return targetGoalIds.has(goalId)
 }
 
+// An old topic may now have separate lessons. Open their nearest common
+// section without giving the whole section the old topic's focus or mastery.
+export const findSplitTopicSection = (
+  topic: UiGoal,
+  goals: Map<string, UiGoal>,
+): UiGoal | undefined => {
+  if (topic.type !== 'cluster' || !topic.contains.length) return undefined
+  const visible = collectReachableGoalIds(goals)
+  if (visible.has(topic.id) || !topic.contains.every(id => goals.has(id) && visible.has(id))) return undefined
+
+  const parents = buildParentIdsByChild(goals)
+  const paths = topic.contains.map(id => {
+    const path: string[] = []
+    const seen = new Set([id])
+    let current = id
+    while (true) {
+      const above = parents.get(current)?.filter(parent => visible.has(parent)) ?? []
+      if (above.length !== 1 || seen.has(above[0])) break
+      current = above[0]
+      seen.add(current)
+      path.push(current)
+    }
+    return path
+  })
+  for (const id of paths[0]) {
+    const section = goals.get(id)
+    if (section && section.landscapeId === topic.landscapeId && section.extendedData?.syntheticStructureKind === 'compositionView'
+      && paths.every(path => path.includes(id))) return section
+  }
+  return undefined
+}
+
 export const applyMatchedCompositionRouteGoalProjection = (
   entries: LandscapeEntry[],
   routeGoalId?: string | null,
@@ -997,7 +1029,10 @@ export const applyMatchedCompositionRouteGoalProjection = (
     }
 
     const reachableGoalIds = collectReachableGoalIds(goalById)
-    if (reachableGoalIds.has(routeGoalId)) {
+    // Never graft a second copy of already placed competencies onto a
+    // phase inferred from the old catalog. Resolve this link after placement.
+    if (reachableGoalIds.has(routeGoalId) || (routeGoal.type === 'cluster' && routeGoal.contains.length > 0
+      && routeGoal.contains.every(id => reachableGoalIds.has(id)))) {
       return entry
     }
 

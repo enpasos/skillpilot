@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { physicsViewAtPathA } from './lib/physicsCircuitPredecessor'
+import { physicsBeforeCourse } from './lib/physicsCoursePredecessor'
 import { prepareLandscapeEntries, type LandscapeEntry } from '../src/hooks/useLandscapes'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 import type { CompositionView } from '../src/utils/authoring/compositionViewAuthoring'
@@ -132,11 +134,17 @@ assert.deepEqual(filterLearnerUnitMapToSubjects(buildLearnerUnitMapProjection({ 
 
 // Real views: Bavaria and Hesse share one node per stage, without contradictory declarations.
 const read = async (path: string) => JSON.parse(await readFile(fileURLToPath(new URL(`../../curricula/DE/Gymnasium/${path}`, import.meta.url)), 'utf8'))
-const canonical = prepareLandscapeEntries(await Promise.all(['MATHEMATIK', 'PHYSIK'].map(subject => read(`canonical/DE_DEU_S_GYM_CANONICAL_${subject}.de.json`))))
+const root = fileURLToPath(new URL('../../', import.meta.url))
+const currentPhysics = await read('canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json') as SkillLandscape
+const canonical = prepareLandscapeEntries([await read('canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json'), currentPhysics])
+const savedPhysics = prepareLandscapeEntries([physicsBeforeCourse(root, currentPhysics).prior])
+const projectedPhysics = canonical.filter(entry => entry.meta.landscapeId === physics)
+// Existing plans retain the three one-task sections of the published national GK.
 for (const file of ['de-he-gk-g8', 'de-he-sekii-gk', 'de-de-gym-sekii-physics-gk']) {
   const hessian = file !== 'de-de-gym-sekii-physics-gk'
-  const view = await read(`composition-views/physik/${file}.view.json`)
-  const real = learnerTree(canonical.filter(entry => entry.meta.landscapeId === physics), [view])
+  const raw = await readFile(new URL(`../../curricula/DE/Gymnasium/composition-views/physik/${file}.view.json`, import.meta.url), 'utf8')
+  const view = JSON.parse(hessian ? raw : physicsViewAtPathA(root, raw)) as CompositionView
+  const real = learnerTree(hessian ? projectedPhysics : savedPhysics, [view])
   const map = buildLearnerUnitMapProjection({ ...real, ...deriveLearnerUnitMapPreview(real) })
   const sourceId = (node: string) => `composition:${view.viewId}:structure:${node}`
   for (const [leaf, group, title, preceding] of [
@@ -157,6 +165,43 @@ for (const file of ['de-he-gk-g8', 'de-he-sekii-gk', 'de-de-gym-sekii-physics-gk
     assert.deepEqual(incoming.map(edge => edge.source), preceding ? [sourceId(preceding)] : [],
       `${file}: the assessment ${leaf} inherits exactly the declared predecessors of its section`)
     if (preceding) assert(incoming[0].provenance.some(witness => witness.dependentGoalId === leaf))
+  }
+}
+// The current courses collect several assessments under one practice unit.
+// Keep their declared predecessors on the unit rather than duplicating them on its leaves.
+for (const profile of ['gk', 'lk']) {
+  const view = await read(`composition-views/physik/de-de-gym-sekii-physics-${profile}.view.json`) as CompositionView
+  const real = learnerTree(projectedPhysics, [view])
+  const map = buildLearnerUnitMapProjection({ ...real, ...deriveLearnerUnitMapPreview(real) })
+  const sourceId = (node: string) => `composition:${view.viewId}:structure:${node}`
+  const outer = view.rootNodes[0]
+  assert(outer.kind === 'structure')
+  const stage = outer.children[0]
+  assert(stage.kind === 'structure' && stage.id === `physics-sekii-${profile}`)
+  for (const [leaf, term] of [
+    ['716acf20-d882-5152-9735-099876d631b4', 'physics-q1'],
+    ['b4175564-4397-5c08-90ba-4f13231a75ec', 'physics-q1'],
+    ['e0932fef-9e1c-5c95-b00c-7589e76d0e83', 'physics-q2'],
+  ]) {
+    if (profile === 'gk' && term === 'physics-q1') {
+      assert(!real.visibleGoalIds.has(leaf))
+      assert.equal(map.entries[leaf], undefined)
+      continue
+    }
+    const group = term + '-practice'
+    const parent = sourceId(group)
+    assert.equal(map.entries[leaf].kind, 'assessment')
+    assert.deepEqual(map.entryPaths?.[leaf], [map.rootId, sourceId(stage.id), sourceId(term), parent, leaf])
+    assert.equal(map.entries[parent].title, 'Weitere Aufgaben')
+    assert(map.entries[parent].children?.includes(leaf))
+    const semester = stage.children.find(node => node.kind === 'structure' && node.id === term)
+    assert(semester?.kind === 'structure')
+    // A one-goal predecessor appears as the goal, with its source section as an alias.
+    const expected = semester.childOrder?.after.filter(edge => edge.unit === group)
+      .map(edge => map.entryPaths?.[sourceId(edge.after)]?.at(-1))
+    assert(expected?.length)
+    const incoming = (map.scopeRelations?.[sourceId(term)] ?? []).filter(edge => edge.target === parent && edge.unitOrder === 'declared')
+    assert.deepEqual(incoming.map(edge => edge.source).sort(), expected.sort(), `${view.viewId}: predecessors of ${group}`)
   }
 }
 const stageKeys = PROVISIONAL_STAGE_PLAN_UNITS.map(stage => stage.key)
