@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:8097ad1d2db532e2589643d3b51a6b2a57366c243af5f4c397aad80202614b52",
+  "reviewInputFingerprint": "sha256:eeffbd11c5e72b49e79f0bbafa174913bb6cc7ee4e1c717c17278705e0174b33",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "math-kurs-prisma-20261217-v1-a",
+      "roundId": "math-kurs-prisma-20261217-v1-first-pass-a",
+      "independenceGroupId": "math-kurs-prisma-20261217-v1-independent-a",
+      "runIds": [
+        "math-kurs-prisma-20261217-v1-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-kurs-prisma-20261217-v1-b",
+      "roundId": "math-kurs-prisma-20261217-v1-first-pass-b",
+      "independenceGroupId": "math-kurs-prisma-20261217-v1-independent-b",
+      "runIds": [
+        "math-kurs-prisma-20261217-v1-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI Codex::GPT-6::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "firstRecordId": "math-kurs-prisma-20261217-v1-first-pass-a.batch-001-codex-68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "secondRecordId": "math-kurs-prisma-20261217-v1-first-pass-b.batch-001-codex-68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "firstRunId": "math-kurs-prisma-20261217-v1-first-pass-a.batch-001-codex",
+      "secondRunId": "math-kurs-prisma-20261217-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import { PROVISIONAL_STAGE_PLAN_UNITS } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
 import { prepareLandscapeEntries } from '../src/hooks/useLandscapes'
 import { applyCompositionViewProjection } from '../src/utils/compositionViewRuntime'
@@ -9,7 +10,7 @@ import { collectCompositionProjectionRoleGoalIds, type CompositionViewNode } fro
 
 const root = resolve(import.meta.dirname, '../..')
 const directory = resolve(root, process.argv[2] ?? 'curricula/DE/Gymnasium/composition-views/mathematik')
-const identities = new Map(PROVISIONAL_STAGE_PLAN_UNITS.flatMap(stage =>
+const identities: ReadonlyMap<string, string> = new Map(PROVISIONAL_STAGE_PLAN_UNITS.flatMap(stage =>
   stage.viewNodeIds.map(id => [id, stage.key] as const)))
 const checkStage = (node: { id: string; label: string }) => {
   const expected = /^Sekundarstufe II\b/u.test(node.label) ? 'sek2'
@@ -21,8 +22,9 @@ const checkStage = (node: { id: string; label: string }) => {
 // invisible to schema validation and caused complete Sek-II contents to sit
 // outside the shared stage board while backend S/L stayed correct.
 assert.throws(() => checkStage({ id: 'sek2', label: 'Sekundarstufe II' }), /does not recognize/)
-// The explicit preparation must override even a broad target subtree. Exercise
-// both the role resolver and the actual projection that removes target children.
+// In the Länder and the previous national course, an explicit preparation
+// overrides even a broad target subtree. The new national LK teaches the
+// complex plane as a regular goal in its own extension.
 const coordinates = 'b2fab23f-4b80-5f94-97a8-4e821a1bb642'
 const addition = '22b66c1e-50b1-505f-a388-c39131a4e1c3'
 const translation = 'f198e1c7-2c58-4c41-a444-7b3b4040b07e'
@@ -68,8 +70,19 @@ let preparations = 0
 let stages = 0
 const files = readdirSync(directory).filter(name => name.endsWith('.view.json'))
 assert.equal(files.length, 100)
-for (const filename of files) {
-  const view = JSON.parse(readFileSync(resolve(directory, filename), 'utf8'))
+const published: Record<string, string> = JSON.parse(gunzipSync(readFileSync(resolve(root,
+  'backend/src/main/resources/curriculum-compatibility/mathematik-20261217.json.gz'))).toString('utf8'))
+const national = files.filter(filename => filename.startsWith('de-de-')).sort()
+assert.equal(national.length, 5)
+assert.deepEqual(Object.keys(published).sort(), national)
+const cases = [
+  ...files.map(filename => ({ filename, text: readFileSync(resolve(directory, filename), 'utf8'),
+    newCourse: national.includes(filename) })),
+  ...Object.entries(published).map(([filename, text]) => ({ filename, text, newCourse: false })),
+]
+for (const { filename, text, newCourse } of cases) {
+  const view = JSON.parse(text)
+  const nationalLk = newCourse && filename.endsWith('-lk.view.json')
   const leafOrder: string[] = []
   const visit = (nodes: CompositionViewNode[]) => nodes.forEach(node => {
     if (node.kind !== 'structure') {
@@ -82,13 +95,27 @@ for (const filename of files) {
   })
   visit(view.rootNodes)
   const roles = collectCompositionProjectionRoleGoalIds(view.rootNodes, byId)
-  const needed = roles.targetGoalIds.has(addition)
-  assert.equal(roles.targetGoalIds.has(coordinates), false, filename)
+  if (national.includes(filename)) {
+    // Both formerly published GK views included the complex exercises.
+    // Their saved sections remain available independently of today's selection.
+    const offered = newCourse ? nationalLk : view.scope.stage !== 'SekI'
+    assert.equal(roles.targetGoalIds.has(core.id), offered, filename)
+    assert.equal(roles.targetGoalIds.has(extension.id), offered, filename)
+    assert.equal(roles.targetGoalIds.has('1eb0b286-2dac-5164-8d39-cd36c5704bc4'), offered, filename)
+  }
+  if (newCourse) {
+    assert.equal(roles.targetGoalIds.has(addition), nationalLk, filename)
+    assert.equal(roles.targetGoalIds.has('0908a10d-9b8c-4c09-8e8f-04e236bd2af8'), nationalLk, filename)
+    assert.equal(roles.targetGoalIds.has('8e18154d-41d6-592e-ba98-537edad338e8'), nationalLk, filename)
+    assert.equal(roles.targetGoalIds.has('d4c44697-d842-4346-be8f-38c3b9a305a4'), nationalLk, filename)
+  }
+  const needed = !newCourse && roles.targetGoalIds.has(addition)
+  assert.equal(roles.targetGoalIds.has(coordinates), nationalLk, filename)
   assert.equal(roles.prerequisiteOnlyGoalIds.has(coordinates), needed, filename)
   const [projected] = applyCompositionViewProjection(entries, view)
   const places = projected.compositionPreparationPlacements?.filter(p => p.goalId === coordinates) ?? []
   assert.equal(places.length, Number(needed), filename)
-  const included = translationViews.delete(filename)
+  const included = nationalLk || translationViews.delete(filename)
   assert.equal(roles.targetGoalIds.has(translation), included, filename)
   assert(!projected.compositionPreparationPlacements?.some(p => p.goalId === translation), filename)
   // Follow only connected children. Unattached canonical goals remain in the
@@ -105,8 +132,10 @@ for (const filename of files) {
   assert(!roles.targetGoalIds.has(historical.id) && !roles.prerequisiteOnlyGoalIds.has(historical.id), filename)
   assert(!reachable.has(historical.id), filename)
   assert.equal(reachable.has(translation), included, filename)
+  if (newCourse) assert.equal(reachable.has(coordinates), nationalLk, filename)
   if (included) {
-    assert.equal(view.scope.jurisdiction, filename.startsWith('de-he-') ? 'DE-HE' : 'DE-BY', filename)
+    const jurisdiction = nationalLk ? undefined : filename.startsWith('de-he-') ? 'DE-HE' : 'DE-BY'
+    assert.equal(view.scope.jurisdiction, jurisdiction, filename)
     if (view.scope.jurisdiction === 'DE-BY') assert.equal(view.scope.courseProfile, 'LK', filename)
     assert.equal(leafOrder.filter(id => id === translation).length, 1, filename)
     assert(leafOrder.includes(vector) && leafOrder.indexOf(vector) < leafOrder.indexOf(coordinates), filename)
@@ -122,4 +151,4 @@ for (const filename of files) {
 }
 assert.equal(preparations, 70)
 assert.deepEqual([...translationViews], [])
-console.log(`Mathematics source/consumer stage identity: ${files.length} views, ${stages} stage wrappers PASS`)
+console.log(`Mathematics source/consumer stage identity: ${files.length} views, ${national.length} published predecessors, ${stages} stage wrappers PASS`)

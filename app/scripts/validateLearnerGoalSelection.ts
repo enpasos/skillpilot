@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { CompetenceTree } from '../src/components/CompetenceTree'
@@ -19,6 +20,7 @@ import { prepareLandscapeEntries } from '../src/hooks/useLandscapes'
 import {
   applyCompositionViewProjection,
   applyMatchedCompositionRouteGoalProjection,
+  findSplitTopicSection,
   applyPersonalCurriculumProjection,
 } from '../src/utils/compositionViewRuntime'
 import { collectCompositionProjectionRoleGoalIds } from '../src/utils/authoring/compositionViewAuthoring'
@@ -516,21 +518,29 @@ const canonicalMathPrismSurfaceGoalId = 'f1348d40-3872-5e44-8892-3600c811796f'
 const canonicalMathJ8GoalId = 'd64516eb-9dd2-4808-91d0-0040ccdc281f'
 const canonicalMathJ8AxisInterceptGoalId = '0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43'
 
-const compositionProjectedMathEntries = applyCompositionViewProjection(
+// Keep the full regression for the published course: the old cluster
+// belonged to J7 and neither competency could become a target via a link.
+const previousMathArchive = gunzipSync(readFileSync(
+  '../backend/src/main/resources/curriculum-compatibility/mathematik-20261217.json.gz',
+))
+assert.equal(createHash('sha256').update(previousMathArchive).digest('hex'),
+  '4f22b15f16b0279c764ee1e5f973c2fac1fcb4caa52804c5195dafdbb6bae948')
+const previousMathSekIView = JSON.parse(JSON.parse(previousMathArchive.toString())['de-de-seki.view.json'])
+const previousCompositionProjectedMathEntries = applyCompositionViewProjection(
   prepareLandscapeEntries([canonicalMathLandscape]),
-  genericMathSekIView,
+  previousMathSekIView,
 )
-const routeProjectedMathEntries = applyMatchedCompositionRouteGoalProjection(
-  compositionProjectedMathEntries,
+const previousRouteProjectedMathEntries = applyMatchedCompositionRouteGoalProjection(
+  previousCompositionProjectedMathEntries,
   canonicalMathPrismGoalId,
 )
-const normalizedMathEntries = normalizeLearnerProjectedEntries(routeProjectedMathEntries)
-const mathEntry = normalizedMathEntries[0]
-const mathGoalById = new Map(mathEntry.goals.map((goal) => [goal.id, goal] as const))
-const mathChildrenByParent = buildDirectChildrenMap(mathGoalById)
-const mathRootGoal = mathEntry.goals.find((goal) => (goal.tags ?? []).includes('root'))
+const previousNormalizedMathEntries = normalizeLearnerProjectedEntries(previousRouteProjectedMathEntries)
+const previousMathEntry = previousNormalizedMathEntries[0]
+const previousMathGoalById = new Map(previousMathEntry.goals.map((goal) => [goal.id, goal] as const))
+const previousMathChildrenByParent = buildDirectChildrenMap(previousMathGoalById)
+const previousMathRootGoal = previousMathEntry.goals.find((goal) => (goal.tags ?? []).includes('root'))
 
-assert.ok(mathRootGoal, 'The projected canonical mathematics landscape must retain a root goal.')
+assert.ok(previousMathRootGoal, 'The projected canonical mathematics landscape must retain a root goal.')
 
 const findVisiblePath = (
   goalId: string,
@@ -544,7 +554,7 @@ const findVisiblePath = (
     return [currentId]
   }
 
-  for (const childId of mathChildrenByParent.get(currentId) ?? []) {
+  for (const childId of previousMathChildrenByParent.get(currentId) ?? []) {
     const childPath = findVisiblePath(goalId, childId, nextVisited)
     if (childPath) {
       return [currentId, ...childPath]
@@ -554,13 +564,13 @@ const findVisiblePath = (
   return null
 }
 
-const visiblePrismPathIds = findVisiblePath(canonicalMathPrismGoalId, mathRootGoal!.id)
+const visiblePrismPathIds = findVisiblePath(canonicalMathPrismGoalId, previousMathRootGoal!.id)
 assert.ok(
   visiblePrismPathIds,
   'A routed goal outside the explicit composition-view surface must still remain reachable in the learner tree.',
 )
 
-const visiblePrismPathTitles = visiblePrismPathIds!.map((goalId) => mathGoalById.get(goalId)?.title ?? goalId)
+const visiblePrismPathTitles = visiblePrismPathIds!.map((goalId) => previousMathGoalById.get(goalId)?.title ?? goalId)
 
 assert.ok(
   visiblePrismPathTitles.some((title) => title.startsWith('Jahrgangsstufe 7')),
@@ -573,7 +583,7 @@ assert.ok(
 )
 
 assert.equal(
-  mathGoalById.get(canonicalMathPrismGoalId)?.type,
+  previousMathGoalById.get(canonicalMathPrismGoalId)?.type,
   'cluster',
   'The historical combined prism ID must remain a non-atomic topic cluster.',
 )
@@ -583,14 +593,14 @@ assert.deepEqual(
   'The historical prism cluster must contain the two independent competencies exactly once.',
 )
 assert.deepEqual(
-  mathGoalById.get(canonicalMathPrismGoalId)?.contains,
+  previousMathGoalById.get(canonicalMathPrismGoalId)?.contains,
   [],
   'A route to the historical cluster must not promote its prerequisite-only children into course targets.',
 )
 const prismPreparationSource = prepareLandscapeEntries([canonicalMathLandscape])
 const prismCanonicalGoals = new Map(prismPreparationSource[0].goals.map((goal) => [goal.id, goal]))
 const prismSeedId = '0dded9c1-043e-57cb-82fc-792b391e9cb0'
-assert.ok(collectCompositionProjectionRoleGoalIds(genericMathSekIView.rootNodes, prismCanonicalGoals)
+assert.ok(collectCompositionProjectionRoleGoalIds(previousMathSekIView.rootNodes, prismCanonicalGoals)
   .targetGoalIds.has(prismSeedId), 'The prism fixture must start from a real current view target.')
 const prismRequiredPaths = new Map<string, string[]>([[prismSeedId, [prismSeedId]]])
 const prismQueue = [prismSeedId]
@@ -613,7 +623,7 @@ prismPreparationSource[0].meta.personalCurriculumProjection = {
   requiredByPaths: Object.fromEntries([...prismRequiredPaths].filter(([id]) => id !== prismSeedId)),
 }
 const prismPreparationEntries = normalizeLearnerProjectedEntries(applyPersonalCurriculumProjection(
-  compositionProjectedMathEntries,
+  previousCompositionProjectedMathEntries,
   prismPreparationSource,
 ))
 const prismPreparationGoals = new Map(prismPreparationEntries.flatMap((entry) => entry.goals.map((goal) => [goal.id, goal] as const)))
@@ -628,7 +638,7 @@ const visitPrismPreparation = (id: string) => {
 visitPrismPreparation(prismPreparationRoot.id)
 for (const prismChildId of [canonicalMathPrismVolumeGoalId, canonicalMathPrismSurfaceGoalId]) {
   assert.equal(
-    compositionProjectedMathEntries.flatMap((entry) => entry.compositionPreparationPlacements ?? [])
+    previousCompositionProjectedMathEntries.flatMap((entry) => entry.compositionPreparationPlacements ?? [])
       .filter((placement) => placement.goalId === prismChildId).length,
     1,
     'Each independent prism competency must have exactly one authored acquisition placement.',
@@ -636,6 +646,46 @@ for (const prismChildId of [canonicalMathPrismVolumeGoalId, canonicalMathPrismSu
   assert.ok(prismPreparationReachable.has(prismChildId),
     'A prism competency in the canonically closed synthetic learning basis must be reachable through its acquisition placement.')
 }
+
+const compositionProjectedMathEntries = applyCompositionViewProjection(
+  prepareLandscapeEntries([canonicalMathLandscape]),
+  genericMathSekIView,
+)
+const routeProjectedMathEntries = applyMatchedCompositionRouteGoalProjection(
+  compositionProjectedMathEntries,
+  canonicalMathPrismGoalId,
+)
+const normalizedMathEntries = normalizeLearnerProjectedEntries(routeProjectedMathEntries)
+const mathEntry = normalizedMathEntries[0]
+const mathGoalById = new Map(mathEntry.goals.map((goal) => [goal.id, goal] as const))
+const mathChildrenByParent = buildDirectChildrenMap(mathGoalById)
+const mathRootGoal = mathEntry.goals.find((goal) => (goal.tags ?? []).includes('root'))
+
+assert.ok(mathRootGoal, 'The projected canonical mathematics landscape must retain a root goal.')
+
+// In the new course the two targets already have separate places in year 8.
+assert.equal(routeProjectedMathEntries[0], compositionProjectedMathEntries[0],
+  'Opening an old topic must not move any target or graft a second copy into the tree.')
+const prismTopic = mathGoalById.get(canonicalMathPrismGoalId)!
+const prismChildren = [canonicalMathPrismVolumeGoalId, canonicalMathPrismSurfaceGoalId]
+assert.deepEqual(prismTopic.contains, prismChildren)
+const prismYear = findSplitTopicSection(prismTopic, mathGoalById)!
+assert.equal(prismYear?.id, 'composition:de-de-gym-seki-math:structure:math-layout-seki-j8')
+const prismRoles = collectCompositionProjectionRoleGoalIds(genericMathSekIView.rootNodes, mathGoalById)
+const prismParents = prismChildren.map(id => {
+  assert.ok(prismRoles.targetGoalIds.has(id))
+  assert.ok(!prismRoles.prerequisiteOnlyGoalIds.has(id))
+  assert.ok(buildGoalContainsClosure([prismYear.id], mathGoalById).has(id))
+  assert.equal(findSplitTopicSection(mathGoalById.get(id)!, mathGoalById), undefined)
+  const parents = [...buildGoalContainsClosure([mathRootGoal.id], mathGoalById)]
+    .filter(parent => mathChildrenByParent.get(parent)?.includes(id))
+  assert.equal(parents.length, 1, 'Each prism competency must have exactly one visible placement.')
+  return parents[0]
+})
+assert.notEqual(prismParents[0], prismParents[1])
+assert.equal(findSplitTopicSection({ ...prismTopic, contains: [...prismChildren, 'missing'] }, mathGoalById), undefined)
+assert.deepEqual(buildCanonicalFocusScope([prismTopic.id], mathGoalById, prepareLandscapeEntries([canonicalMathLandscape])),
+  new Set([prismTopic.id, ...prismChildren]), 'The historical focus must never expand to the entire year.')
 
 const canonicalIntegerExponentGoalId = '6596405a-9728-41df-9163-53670ec2a937'
 const canonicalPowerFunctionGoalId = '66077296-a8f8-4645-938b-7c3424cb2f14'
@@ -854,6 +904,10 @@ for (const view of [genericMathSekIView, bavariaMathGkView]) {
     const children = buildDirectChildrenMap(presentedGoals)
     const root = presented[0].goals.find((goal) => goal.tags?.includes('root'))!
     const before = JSON.stringify(presented)
+    if (view === genericMathSekIView && routeId === canonicalMathPrismGoalId) {
+      assert.equal(findSplitTopicSection(prismTopic, presentedGoals)?.id, prismYear.id,
+        'The personal curriculum must open the same section without rewriting the selected topic.')
+    }
     const focus = buildCanonicalFocusScope([canonicalMathJ8GoalId], presentedGoals, source)
     const focusAtoms = [...focus].filter((id) => paths.has(id) && canonicalMathGoalById.get(id)?.type === 'atomic').sort()
     const expectedAtoms = [...genericJ8ScopeGoalIds]

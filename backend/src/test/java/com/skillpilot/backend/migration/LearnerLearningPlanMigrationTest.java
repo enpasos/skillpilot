@@ -54,6 +54,16 @@ class LearnerLearningPlanMigrationTest {
                     """;
             try (Statement statement = connection.createStatement()) {
                 statement.executeUpdate(insert);
+                new Liquibase("db/changelog/changes/050-add-learning-plan-national-history.yaml",
+                        new ClassLoaderResourceAccessor(), new JdbcConnection(connection)).update(new Contexts());
+                try (ResultSet row = statement.executeQuery(
+                        "SELECT blocks_json, national_course_history FROM learner_learning_plan")) {
+                    assertThat(row.next()).isTrue();
+                    assertThat(row.getString(1)).isEqualTo("[]");
+                    assertThat(row.getString(2)).isNull();
+                    assertThat(row.getMetaData().getColumnType(2)).isEqualTo(java.sql.Types.VARCHAR);
+                    assertThat(row.getMetaData().getPrecision(2)).isGreaterThan(65535);
+                }
                 assertThatThrownBy(() -> statement.executeUpdate(insert.replace(
                                 "2bcd497b-77f1-426b-a52d-1e9ad11fb771",
                                 "0b321c15-48bd-49c9-a176-6a79b69eae35")))

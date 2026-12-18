@@ -41,6 +41,50 @@ export function physicsContainmentBeforeCircuits(repoRoot: string, goals: Readon
   return prior
 }
 
+// Compare the previous edition independently of the Python authoring pass.
+// Only the first preparation marker for each obsolete maths prerequisite left.
+// Every section, role, reference, sibling order and other flag remains byte-bound.
+function restoreMathPreparations(view: CompositionView): string {
+  const missing = new Set([
+    '26f668a0-6425-5466-9cf7-6295dd189005',
+    'e331a425-e9c6-46eb-89cb-dedf72857974',
+  ])
+  // In lower secondary school, centripetal force still needs natural powers.
+  const usesCentripetalForce = (nodes: CompositionViewNode[]): boolean => nodes.some(node =>
+    node.kind === 'structure' ? usesCentripetalForce(node.children)
+      : node.kind !== 'landscapeEntry' && node.goalId === 'e918b31f-6f39-5dee-ade6-3617080fb24f')
+  if (view.scope.stage === 'SekI' && !usesCentripetalForce(view.rootNodes)) {
+    missing.add('d658e26a-e351-4bca-824e-f346deaa87c5')
+  }
+  // The new direct prerequisite for powers changes the transitive
+  // reduction of one board in each national course. Undo exactly one pair.
+  const board = 'physics-required-preparation-physics-' + (view.scope.stage === 'SekII' ? 'e-phase' : 'seki')
+  let restored = 0
+  function visit(nodes: CompositionViewNode[]) {
+    for (const node of nodes) {
+      if (view.viewId.startsWith('de-de-gym-') && node.kind === 'structure' && node.id === board) {
+        const prefix = 'physics-canonical-board-topic-' + board + '-'
+        const pairs = node.childOrder?.after.filter(row =>
+          row.unit === prefix + '8dd5199b-f614-4ebd-8819-b5ff37326524-4bc7e415bf'
+          && row.after === prefix + '8dd5199b-f614-4ebd-8819-b5ff37326524-d014778ab1')
+        assert(pairs && pairs.length === 1, view.viewId)
+        pairs[0].unit = prefix + 'de39c9fe-5940-4320-aca8-2be85d6ada8f'
+        pairs[0].after = prefix + '86862fe1-d1cc-40b6-b250-0858df508abc-262ab3b436'
+        restored++
+      }
+      if (node.kind === 'structure') visit(node.children)
+      if (node.kind !== 'goalEntry' || !missing.delete(node.goalId)) continue
+      assert.equal(node.projectionRole, 'prerequisiteOnly', node.goalId)
+      assert(!Object.hasOwn(node, 'acquisitionPlacement'), node.goalId)
+      node.acquisitionPlacement = true
+    }
+  }
+  visit(view.rootNodes)
+  assert.equal(restored, view.viewId.startsWith('de-de-gym-') ? 1 : 0, view.viewId)
+  assert.equal(missing.size, 0, view.viewId)
+  return JSON.stringify(view, null, 2) + '\n'
+}
+
 /** Invert the preorder changes of CircuitProjection.source for an exact Path A view.
  * The two offer receipts bind the input and output separately, including sibling order. */
 export function physicsViewBeforeCircuits(repoRoot: string, raw: string): string {
@@ -54,7 +98,8 @@ export function physicsViewBeforeCircuits(repoRoot: string, raw: string): string
   const index = current.viewStates.findIndex(row => row.viewId === view.viewId)
   assert(index >= 0, view.viewId)
   const binding = current.viewBindings[index]
-  assert.equal(sha256(raw), binding.sha256, binding.path)
+  assert.equal(JSON.stringify(view, null, 2) + '\n', raw, binding.path)
+  assert.equal(sha256(restoreMathPreparations(view)), binding.sha256, binding.path)
 
   const camera = receipt('camera')
   assert.equal(sha256(camera), '9006ce0fccffce1eb3b503a93689529841d1db1f99e5007d2493e11b9c46c8b5')

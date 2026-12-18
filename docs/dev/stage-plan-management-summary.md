@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 17. Dezember 2026 – Mathematik ohne Land
+
+**Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 814 Fachziele in 283 geplanten Bausteinen. Alte Lernpläne behalten ihre bisherigen Ziele.
+
+**Was können Lernende jetzt zeigen?** In der [LK-Erweiterung zur harmonischen Reihe](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-harmonic-steps-20261217-v1/assessment.md) beweisen sie, warum ein Punkt mit immer kleineren Schritten jede feste Marke überschreitet. Sie geben eine Schrittzahl an, die mehr als 50 Meter garantiert, und prüfen die Begründung zu einer zweiten Bewegung.
+
+**Wo stockt der Weg?** Dem Schätzen eines Anteils aus einer Stichprobe fehlt noch das eigene Lernziel. Wer direkt in die Oberstufe einsteigt, bekommt unter Umständen beide Einführungen angeboten. Die [Merkliste](merkliste.md) beschreibt den betroffenen Einstieg.
+
 ## 17. Dezember 2026 – Wann soll der Blitz die Solarzelle treffen?
 
 **Neu abgenommen nach M9** ist noch kein Baustein. Für die einzelnen Bausteine steht die unabhängige Prüfung im neuen Zuschnitt aus.

@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "math-kurs-fortsetzung-20261217-v1-current",
+  "reviewedAt": "2026-12-17T16:52:05Z",
+  "reviewer": "OpenAI Codex · Prüfung der Voraussetzungen, Anwendungsfälle und Begründungen im Mathematikkurs",
+  "goals": [
+    {
+      "goalId": "c72a8032-71f6-56ed-a896-06ae435ff2ec",
+      "reason": "Die Fallpaare lassen erkennen, welche inneren Werte die äußere Funktion verarbeiten kann. Bei der Exponentialfunktion nähert sich der Graph der Achse. Beim Logarithmus erzwingt die Bedingung für das Argument zwei endliche Grenzen. Beide Verläufe lassen sich über die Monotonie der Verkettung oder mit begründeten Ableitungen untersuchen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "composition-controls-behaviour",
+            "essentialUnderstandingDe": "Die inneren Werte müssen im Definitionsbereich der äußeren Funktion liegen. Eine streng wachsende äußere Funktion erhält die Reihenfolge dieser Werte. Wie sich die Verkettung am Rand verhält, hängt davon ab, welchen Werten sich die inneren Ausdrücke nähern.",
+            "essentialUnderstandingEn": "Inner values must be in the domain of the outer function. A strictly increasing outer function preserves their order. Boundary behaviour depends on what the inner expressions approach and how the outer function acts on these values.",
+            "observablePerformanceDe": "Die lernende Person begründet Definitionsbereich, Symmetrie, Monotonie, Extremum und Randverhalten der Verkettung anhand beider Funktionen. Sie kann dazu auch die Kettenregel und einen begründeten Vorzeichenvergleich verwenden.",
+            "observablePerformanceEn": "The learner explains the domain, symmetry, monotonicity, extremum and boundary behaviour of the composition using both functions. The chain rule and a justified sign analysis can also be used."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "composition-controls-behaviour"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "outer-function-and-boundary",
+            "textDe": "Ein überall definierter positiver Exponentialverlauf wird mit einem durch die Logarithmusbedingung begrenzten Verlauf verglichen.",
+            "textEn": "Compare an everywhere-defined positive exponential curve with a curve restricted by the logarithm's domain condition."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "exponential-composition",
+            "taskDemandDe": "Untersuche $E(x)=\\exp(-x^2)$ auf Definitionsbereich, Symmetrie, Monotonie, Extremum und Verhalten für große Beträge von $x$. Begründe den Verlauf aus der Verkettung und skizziere ihn.",
+            "taskDemandEn": "Investigate the domain, symmetry, monotonicity, extremum and behaviour for large absolute values of $x$ of $E(x)=\\exp(-x^2)$. Explain the shape using the composition and sketch it.",
+            "expectedPerformanceDe": "Die innere Funktion $-x^2$ ist gerade und nimmt auf der ganzen reellen Achse Werte an, die die Exponentialfunktion verarbeiten kann. Bis zur Null steigt die innere Funktion, danach fällt sie. Die streng wachsende äußere Funktion erhält diese Reihenfolge. Der achsensymmetrische Graph hat sein Maximum bei $(0,1)$. Für wachsende Beträge von $x$ sinkt der Exponent unbegrenzt. Der Funktionswert nähert sich daher der Null von oben.",
+            "expectedPerformanceEn": "The inner function $-x^2$ is even and gives an admissible input to the exponential function for every real number. It increases up to zero and decreases thereafter. The strictly increasing outer function preserves this order. The graph is symmetric about the vertical axis with maximum at $(0,1)$. As the magnitude of $x$ increases without bound, the exponent tends to negative infinity, so the value approaches zero from above.",
+            "understandingFocusDe": "Die äußere Funktion erhält die Reihenfolge der inneren Werte und bildet sie auf positive Zahlen ab.",
+            "understandingFocusEn": "The outer function preserves the order of the inner values and maps them to positive numbers."
+          },
+          {
+            "id": "logarithmic-composition",
+            "taskDemandDe": "Untersuche $L(x)=\\ln(4-x^2)$. Begründe den Definitionsbereich, die Symmetrie, den Verlauf mit Extremum und Nullstellen sowie das Verhalten an den Rändern aus der Verkettung. Skizziere den Graphen.",
+            "taskDemandEn": "Investigate $L(x)=\\ln(4-x^2)$. Use the composition to explain its domain, symmetry, monotonicity, extremum, zeros and boundary behaviour. Sketch the graph.",
+            "expectedPerformanceDe": "Das Argument $4-x^2$ ist nur zwischen $-2$ und $2$ positiv. Dort erhält der streng wachsende Logarithmus die Symmetrie zur senkrechten Achse, den Anstieg bis $x=0$ und den anschließenden Abfall. Der größte innere Wert 4 liefert das Maximum $(0,\\ln 4)$. Das Argument ist bei $x=\\pm\\sqrt{3}$ gleich 1. Dort hat der Logarithmus den Wert null. An beiden Rändern nähert sich das Argument von innen der Null von oben, daher fällt der Funktionswert unbegrenzt.",
+            "expectedPerformanceEn": "The argument $4-x^2$ is positive only between $-2$ and $2$. There the strictly increasing logarithm preserves symmetry about the vertical axis, the rise up to $x=0$ and the subsequent fall. The largest inner value 4 gives a maximum at $(0,\\ln 4)$. At $x=\\pm\\sqrt{3}$ the argument equals 1, so the logarithm is zero. At both ends of the interval the argument approaches zero from above and the function tends to negative infinity.",
+            "understandingFocusDe": "Die Bedingung an das Argument beschränkt den Definitionsbereich. Sein Grenzwert bestimmt zusammen mit dem Logarithmus das Randverhalten.",
+            "understandingFocusEn": "The condition on the argument restricts the domain. Its limit and the behaviour of the logarithm determine the boundary behaviour."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "50b9426f-ebec-526d-8b9d-e61d9707a46e",
+      "reason": "Die erste Verwendung gelingt mit Anzahlen und ganzen Zahlen ab null. Eine gerade Anzahl lässt sich vollständig paaren. In der zweiten Aussage muss ein Kind erkennen, wann von einer Anzahl noch eins weggenommen werden kann. Beide Fälle verlangen eine eindeutige Bedingung und kommen ohne Bruchterme aus.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "concept",
+        "expectations": [
+          {
+            "id": "terms-and-domain",
+            "essentialUnderstandingDe": "Die Bedeutung eines Begriffs und die zugelassenen Werte bestimmen, für welche Fälle eine Aussage gilt.",
+            "essentialUnderstandingEn": "The meaning of a term and the allowed values determine the cases in which a statement applies.",
+            "observablePerformanceDe": "Die lernende Person erklärt einen verwendeten Begriff oder ein Zeichen, benennt die zugelassenen Werte und nennt nötige Bedingungen.",
+            "observablePerformanceEn": "The learner explains a term or symbol, identifies the allowed values and states any necessary conditions."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "terms-and-domain"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "terms-and-conditions",
+            "textDe": "Eine Eigenschaft von Anzahlen erklären oder eine Rechenregel durch eine Bedingung präzisieren.",
+            "textEn": "Explain a property of counts or state a condition needed for an arithmetic rule."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "even-count",
+            "taskDemandDe": "„Bei einer geraden Anzahl von Kindern lassen sich alle zu Paaren zusammenstellen.“ Was bedeutet hier eine Anzahl, was heißt gerade? Gib an, welche Anzahlen in einer Gruppe mit 1 bis 8 Kindern gemeint sind.",
+            "taskDemandEn": "“If the number of children is even, everyone can be paired up.” What does a count mean here and what does even mean? Which counts are covered in a group of 1 to 8 children?",
+            "expectedPerformanceDe": "Man zählt ganze Kinder. Hier kommen die ganzen Zahlen von 1 bis 8 infrage. Gerade heißt, dass beim Aufteilen in Zweiergruppen kein einzelnes Kind übrig bleibt. Das gilt für 2, 4, 6 und 8 Kinder.",
+            "expectedPerformanceEn": "Children are counted in whole numbers, here from 1 to 8. Even means that no single child is left over when making pairs. This holds for 2, 4, 6 and 8 children.",
+            "understandingFocusDe": "Die Gruppengröße grenzt die möglichen Werte ein und die Bedeutung von „gerade“ wählt daraus die passenden aus.",
+            "understandingFocusEn": "Group size restricts the possible counts and the meaning of even selects the relevant ones."
+          },
+          {
+            "id": "one-less",
+            "taskDemandDe": "In einer Kiste können 0 bis 12 Bälle liegen. Im Heft steht „Bei $n$ Bällen bleiben nach dem Herausnehmen eines Balls $n-1$ Bälle übrig.“ Erkläre das Zeichen $n$ und ergänze die fehlende Bedingung.",
+            "taskDemandEn": "A box can hold 0 to 12 balls. A notebook says “With $n$ balls, taking one out leaves $n-1$ balls.” Explain the symbol $n$ and add the missing condition.",
+            "expectedPerformanceDe": "Das Zeichen $n$ steht für die Anzahl der Bälle vor dem Herausnehmen. Das kann jede ganze Zahl von 0 bis 12 sein. Einen Ball kann man nur herausnehmen, wenn mindestens einer darin liegt. Die Aussage gilt also für 1 bis 12 Bälle.",
+            "expectedPerformanceEn": "The symbol $n$ denotes the number of balls before removal. This can be any whole number from 0 to 12. Taking one out requires at least one ball in the box. The statement therefore applies to counts from 1 to 12.",
+            "understandingFocusDe": "Die leere Kiste ist ein möglicher Anfangszustand. Für die beschriebene Handlung muss die Kiste mindestens einen Ball enthalten.",
+            "understandingFocusEn": "An empty box is a possible initial state. The action requires at least one ball in the box."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "8dd9f210-2683-5902-acab-e3be22725232",
+      "reason": "Die Wahl hängt bei den Messdaten von der Frage nach genauen Werten ab. Beim Eintrittspreis steht dagegen die wiederholbare Rechnung im Mittelpunkt. Die Beispiele erlauben den Vergleich mit einer plausiblen Alternative schon mit den Grundrechenarten.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "match-information-purpose",
+            "essentialUnderstandingDe": "Tabelle, Graph, Term und Skizze machen unterschiedliche Informationen besonders direkt zugänglich; die Fragestellung bestimmt deshalb die geeignete Darstellung.",
+            "essentialUnderstandingEn": "Tables, graphs, expressions, and sketches make different information especially accessible; the question therefore determines the suitable representation.",
+            "observablePerformanceDe": "Die lernende Person benennt die benötigte Information und wählt eine Darstellung, in der genau diese Information angemessen genau oder übersichtlich verfügbar ist.",
+            "observablePerformanceEn": "The learner identifies the information needed and chooses a representation in which that information is available with suitable precision or clarity."
+          },
+          {
+            "id": "compare-plausible-alternative",
+            "essentialUnderstandingDe": "Eine Darstellung ist nicht allgemein die beste; ihre Stärke und ihr Informationsverlust zeigen sich erst im Vergleich mit einer plausiblen Alternative für denselben Zweck.",
+            "essentialUnderstandingEn": "No representation is universally best; its strength and information loss emerge only in comparison with a plausible alternative for the same purpose.",
+            "observablePerformanceDe": "Die lernende Person begründet die Wahl mit einem konkreten Kriterium und erklärt, warum eine plausible Alternative für die vorliegende Frage weniger geeignet ist.",
+            "observablePerformanceEn": "The learner justifies the choice with a concrete criterion and explains why a plausible alternative is less suitable for the question at hand."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "match-information-purpose",
+            "compare-plausible-alternative"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "question-purpose",
+            "textDe": "Exakter Einzelwert, Verlauf, allgemeiner Zusammenhang oder qualitative Struktur",
+            "textEn": "Exact value, trend, general relationship, or qualitative structure"
+          },
+          {
+            "id": "available-information",
+            "textDe": "Gemessene Einzelwerte oder eine wiederkehrende Preisregel.",
+            "textEn": "Individual measurements or a pricing rule that can be used repeatedly."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "reading-values",
+            "taskDemandDe": "Um 8, 10 und 12 Uhr ist der Wasserstand 42 cm, 47 cm und 45 cm. Das nächste Team soll jeden Messwert genau ablesen können. Wähle zwischen Tabelle, Graph, Term und Skizze und begründe die Wahl im Vergleich zu einer anderen Darstellung.",
+            "taskDemandEn": "At 8, 10 and 12 o’clock the water levels are 42 cm, 47 cm and 45 cm. The next team needs to read each measurement exactly. Choose a table, graph, expression or sketch and justify your choice by comparing it to another representation.",
+            "expectedPerformanceDe": "Eine Tabelle kann jedem Zeitpunkt direkt den gemessenen Wasserstand in Zentimetern zuordnen. In einem Graphen kann man den Anstieg und Abfall schnell erkennen, muss die einzelnen Höhen aber an der Skala ablesen, wenn die Zahlen nicht dabeistehen. Auch eine andere Wahl mit einem genauen Vergleich ist möglich.",
+            "expectedPerformanceEn": "A table can pair each time directly with the measured level in centimetres. A graph makes the rise and fall easy to see, but individual levels must be read from a scale unless the points are labelled. Another choice backed by a precise comparison is possible.",
+            "understandingFocusDe": "Es kommt auf die genauen Werte zu bestimmten Zeiten an.",
+            "understandingFocusEn": "The aim is to find exact values at specific times."
+          },
+          {
+            "id": "admission-cost",
+            "taskDemandDe": "Eine Gruppe zahlt 5 € für die Buchung und 3 € Eintritt pro Kind. An der Kasse soll man den Gesamtpreis für jede Gruppengröße schnell berechnen können. Welche Darstellung passt dafür? Vergleiche sie mit einer anderen Möglichkeit.",
+            "taskDemandEn": "A group pays a €5 booking fee and €3 per child. Staff should be able to calculate the total quickly for any group size. Which representation suits this purpose? Compare it with an alternative.",
+            "expectedPerformanceDe": "Der Rechenausdruck „5 + 3 mal Kinderzahl“ in Euro enthält die einmalige Gebühr und die Kosten für alle Kinder. Damit kann man sofort für jede neue Gruppe rechnen. Eine kurze Preistabelle hilft vor allem für die bereits eingetragenen Gruppengrößen. Eine andere Wahl ist möglich, wenn sie den genannten Zweck ebenso schlüssig erfüllt.",
+            "expectedPerformanceEn": "The expression “5 + 3 times the number of children” in euros includes the single booking fee and admission for every child. It works immediately for each new group. A short price table mainly helps with sizes already listed. Another choice is possible if it serves the stated purpose equally well and is justified.",
+            "understandingFocusDe": "Die Preisregel soll für wechselnde Gruppengrößen nutzbar sein.",
+            "understandingFocusEn": "The pricing rule must work for different group sizes."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+      "reason": "Die Zeitabstände sind in beiden Fällen angegeben. Die Tabellenwerte wachsen im selben Verhältnis. Bei der Abnahme wird das Zeitintervall für die Halbierung ausdrücklich in Stunden gedeutet. Ein Vergleich der angebotenen Terme an passenden Zeitpunkten genügt.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "equal-interval-ratio",
+            "essentialUnderstandingDe": "Exponentielles Wachstum oder exponentieller Zerfall hat in einem solchen Modell einen konstanten positiven Faktor über gleich lange Zeitintervalle, nicht eine konstante absolute Änderung.",
+            "essentialUnderstandingEn": "In an exponential growth or decay model, equal time intervals have a constant positive multiplicative factor, not a constant absolute change.",
+            "observablePerformanceDe": "Vergleicht passende Quotienten und ordnet Wachstum, Zerfall und die dazu passende Term- oder Graphform begründet zu.",
+            "observablePerformanceEn": "Compares appropriate ratios and justifies identification of growth, decay, and a matching expression or graph."
+          },
+          {
+            "id": "representation-and-limits",
+            "essentialUnderstandingDe": "Anfangswert, Faktor und Zeitintervall müssen in Tabelle, Graph und Kontext zusammenpassen; endlich viele Werte erzwingen ohne Modellannahme keine eindeutige Funktion.",
+            "essentialUnderstandingEn": "Initial value, factor, and time interval must agree across table, graph, and context; finitely many values do not force a unique function without a model assumption.",
+            "observablePerformanceDe": "Verknüpft Darstellungen und bezeichnet die Zuordnung als passendes Modell, nicht als aus wenigen Punkten bewiesenes Naturgesetz.",
+            "observablePerformanceEn": "Connects representations and identifies the assignment as a compatible model, not a natural law proved from a few points."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "equal-interval-ratio",
+            "representation-and-limits"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "table-and-verbal-process",
+            "textDe": "Eine Wachstumstabelle mit gleichen Abständen und einen Zerfallsprozess mit ausdrücklich mehrstündigem Faktor auswerten.",
+            "textEn": "Interpret an equal-step growth table and a decay process with an explicitly multi-hour factor."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "ratio-table",
+            "taskDemandDe": "Eine Tabelle enthält für t=0,1,2 die Werte 50;75;112,5. Entscheide, ob 50+25t oder 50·1,5^t zu allen Werten passt, und beschreibe einen dazu passenden Graphen. Reichen die drei Werte für Eindeutigkeit unter allen Funktionen?",
+            "taskDemandEn": "A table contains values 50,75,112.5 at t=0,1,2. Decide whether 50+25t or 50·1.5^t fits all entries and describe a matching graph. Do the three values ensure uniqueness among all functions?",
+            "expectedPerformanceDe": "Beide Quotienten sind 1,5; die Differenzen 25 und 37,5 sind verschieden. 50·1,5^t passt, der lineare Term liefert bei 2 nur 100. Der Exponentialgraph startet bei 50, bleibt positiv und steigt mit wachsenden Zuwächsen. Andere Funktionen können die drei Punkte ebenfalls treffen.",
+            "expectedPerformanceEn": "Both ratios are 1.5; differences 25 and 37.5 differ. 50·1.5^t fits, whereas the linear expression gives only 100 at 2. The exponential graph starts at 50, stays positive, and increases with increasing increments. Other functions can also pass through the three points.",
+            "understandingFocusDe": "Multiplikative Struktur erkennen, ohne aus endlichen Daten globale Eindeutigkeit abzuleiten.",
+            "understandingFocusEn": "Recognise multiplicative structure without inferring global uniqueness from finite data."
+          },
+          {
+            "id": "three-hour-decay",
+            "taskDemandDe": "Eine Modellbeschreibung sagt: Von anfangs 160 Einheiten bleibt alle drei Stunden die Hälfte. Wähle zwischen 160·0,5^t und 160·0,5^(t/3), wenn t in Stunden gemessen wird. Ergänze Werte bei 3 und 6 Stunden und beschreibe den Verlauf.",
+            "taskDemandEn": "A model states: starting from 160 units, half remains every three hours. Choose between 160·0.5^t and 160·0.5^(t/3), with t measured in hours. Supply values at 3 and 6 hours and describe the course.",
+            "expectedPerformanceDe": "Passend ist 160·0,5^(t/3), mit 80 und 40 Einheiten. Der Graph fällt, bleibt positiv und nähert sich im Modell 0; er erreicht 0 nicht in endlicher Zeit. 0,5^t würde eine Halbierung pro Stunde ausdrücken.",
+            "expectedPerformanceEn": "160·0.5^(t/3) fits, giving 80 and 40 units. The graph decreases, remains positive, and approaches 0 in the model without reaching it in finite time. 0.5^t would describe halving every hour.",
+            "understandingFocusDe": "Den Faktor mit seiner Zeitspanne verbinden und den asymptotischen Verlauf deuten.",
+            "understandingFocusEn": "Connect the factor to its time span and interpret the asymptotic course."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+      "reason": "Die Analyse einer Zuordnung führt hier zur Frage, ob jeder Eingabe genau ein Wert entspricht. Einmal werden aus dem Term beispielhafte Punkte gebildet. Im anderen Fall lässt sich der widersprüchliche Tabellenwert mit Term und Graph berichtigen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "unique-mapping",
+            "essentialUnderstandingDe": "Eine reellwertige Funktion ordnet jedem zugelassenen Eingabewert genau einen Ausgabewert zu; Term, Wertetabelle und Graph beschreiben dieselbe Zuordnung auf ihrem Definitionsbereich.",
+            "essentialUnderstandingEn": "A real-valued function assigns exactly one output to each permitted input; expression, table, and graph describe the same mapping on its domain.",
+            "observablePerformanceDe": "Die lernende Person erklärt die Eindeutigkeit der Zuordnung, erstellt zu einer gegebenen Funktionsvorschrift passende Tabellenwerte und Graphpunkte und verknüpft diese mit denselben Eingabewerten.",
+            "observablePerformanceEn": "The learner explains uniqueness of the assignment, creates matching table values and graph points from a given function rule, and connects these to the same inputs."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "unique-mapping"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "unique-mapping-variation",
+            "textDe": "Zwei verschiedene vorgegebene Funktionsterme auf beschränkten Definitionsbereichen; einmal Darstellungen erzeugen, einmal einen Widerspruch zwischen Darstellungen finden.",
+            "textEn": "Two different given function rules on restricted domains; first create representations, then find an inconsistency between representations."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "given-rule-to-corresponding-forms",
+            "taskDemandDe": "Für die gegebene Funktion f(x)=2x+1 auf [0,2]: erstelle eine Wertetabelle für x=0,1,2 und die zugehörigen Graphpunkte. Erkläre, weshalb jedem zulässigen x genau ein f(x) zugeordnet ist und die Tabelle nicht den ganzen Definitionsbereich enthält.",
+            "taskDemandEn": "For the given function f(x)=2x+1 on [0,2], make a value table for x=0,1,2 and the corresponding graph points. Explain why every permitted x has exactly one f(x) and why the table does not list the entire domain.",
+            "expectedPerformanceDe": "Die Werte sind 1,3,5 und die Punkte (0,1),(1,3),(2,5). Der Graph ist das Geradenstück y=2x+1 für alle 0≤x≤2; die drei Tabellenzeilen sind nur Beispiele daraus. Die Vorschrift liefert zu jedem x im Intervall genau einen Wert.",
+            "expectedPerformanceEn": "Values are 1,3,5 and points (0,1),(1,3),(2,5). The graph is the line segment y=2x+1 for all 0≤x≤2; the three table rows are only samples. The rule assigns exactly one value to every x in the interval.",
+            "understandingFocusDe": "Eindeutige Zuordnung und die gleiche Funktion in Term, Stichprobentabelle und Graph.",
+            "understandingFocusEn": "Unique assignment and the same function in expression, sampled table and graph."
+          },
+          {
+            "id": "given-rule-detect-mismatch",
+            "taskDemandDe": "Die gegebene Funktion g(x)=3−x gilt auf [0,3]. Ein Graph ist das Geradenstück von (0,3) bis (3,0), die Tabelle nennt für x=0,1,2,3 die Werte 3,2,2,0. Prüfe Term, Graph und Tabelle auf Übereinstimmung und korrigiere genau den falschen Eintrag.",
+            "taskDemandEn": "The given function g(x)=3−x is defined on [0,3]. A graph is the line segment from (0,3) to (3,0), and a table lists values 3,2,2,0 for x=0,1,2,3. Check expression, graph and table for agreement and correct the one wrong entry.",
+            "expectedPerformanceDe": "Bei x=2 liefert der Term g(2)=1 und der Graph den Punkt (2,1), nicht den Tabellenwert 2. Korrekt ist die Wertfolge 3,2,1,0; für jeden Eingabewert im Definitionsbereich bleibt die Zuordnung eindeutig.",
+            "expectedPerformanceEn": "At x=2 the rule gives g(2)=1 and the graph contains (2,1), not the tabulated value 2. The correct sequence is 3,2,1,0; each input in the domain still has a unique output.",
+            "understandingFocusDe": "Transfer durch Prüfung der Übereinstimmung statt Herleitung eines angeblich eindeutigen Terms aus endlich vielen Tabellenwerten.",
+            "understandingFocusEn": "Transfer by checking consistency rather than supposedly deriving a unique rule from finitely many table values."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+      "reason": "Bei zwei Münzen bilden zwei der vier Ergebnisse zusammen das gefragte Ereignis. Im zweiten Versuch entscheidet die Aufzeichnung darüber, ob zwei gleichfarbige Lose unterscheidbar bleiben. Die vollständige Beschreibung der Ausgänge gelingt ohne eine Rechnung mit Wahrscheinlichkeiten.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "understanding-3019e775",
+            "essentialUnderstandingDe": "Ein Ergebnis ist ein möglicher einzelner Ausgang, die Ergebnismenge umfasst alle modellierten Ausgänge, und ein Ereignis ist eine Teilmenge davon.",
+            "essentialUnderstandingEn": "An outcome is one possible individual result, the sample space contains all modelled outcomes, and an event is a subset of that space.",
+            "observablePerformanceDe": "Die lernende Person beschreibt ein neues Zufallsexperiment mit vollständiger Ergebnismenge und übersetzt eine verbale Ereignisbedingung in die passenden Ausgänge.",
+            "observablePerformanceEn": "The learner describes a new random experiment with a complete sample space and translates a verbal event condition into the corresponding outcomes."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "understanding-3019e775"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "structural-transfer",
+            "textDe": "Von der Reihenfolge zweier Münzergebnisse zur Wahl zwischen Losnummer und Farbe.",
+            "textEn": "From an ordered pair of coin outcomes to recording ticket number or colour."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "ordered-two-coin-experiment",
+            "taskDemandDe": "Zwei unterscheidbare Münzen werden einmal geworfen und das geordnete Paar ihrer Oberseiten notiert; K steht für Kopf, Z für Zahl. Beschreibe die Ergebnismenge und das Ereignis 'genau einmal Kopf'. Erläutere, was ein einzelnes Ergebnis vom Ereignis unterscheidet.",
+            "taskDemandEn": "Two distinguishable coins are tossed once and the ordered pair of their upper faces is recorded; H denotes heads and T tails. Describe the sample space and the event 'exactly one head'. Explain the difference between an individual outcome and the event.",
+            "expectedPerformanceDe": "Ω={(K,K),(K,Z),(Z,K),(Z,Z)}; E={(K,Z),(Z,K)}. (K,Z) ist ein einzelner möglicher Ausgang, E umfasst zwei Ausgänge. Die Ordnung folgt den unterscheidbaren Münzen. Die reine Ergebnisbeschreibung behauptet noch keine Gleichwahrscheinlichkeit und erfordert keine Fairnessannahme.",
+            "expectedPerformanceEn": "Ω={(H,H),(H,T),(T,H),(T,T)}; E={(H,T),(T,H)}. (H,T) is one possible outcome, whereas E contains two outcomes. Order follows the distinguishable coins. Describing outcomes alone asserts no equal likelihood and requires no fairness assumption.",
+            "understandingFocusDe": "Die vollständige Ergebnismenge hängt davon ab, was beobachtet wird; ein Ereignis sammelt passende Ausgänge.",
+            "understandingFocusEn": "The complete sample space depends on what is observed; an event collects the matching outcomes."
+          },
+          {
+            "id": "tickets",
+            "taskDemandDe": "In einem Beutel liegen die roten Lose 1 und 2 und die blauen Lose 3, 4 und 5. Ein Los wird gezogen. Welche Ergebnisse sind möglich, wenn man seine Nummer aufschreibt? Welche, wenn man nur die Farbe notiert? Beschreibe jeweils das Ereignis „Das Los ist rot“.",
+            "taskDemandEn": "A bag contains red tickets 1 and 2 and blue tickets 3, 4 and 5. One ticket is drawn. What outcomes are possible if its number is recorded? What if only its colour is recorded? Describe the event “The ticket is red” in both cases.",
+            "expectedPerformanceDe": "Bei den Nummern sind die fünf Ergebnisse 1, 2, 3, 4 und 5 möglich. Zum Ereignis „rot“ gehören die Nummern 1 und 2. Wer nur die Farbe notiert, unterscheidet die beiden Ergebnisse rot und blau. Das Ereignis umfasst dann allein das Ergebnis rot.",
+            "expectedPerformanceEn": "With numbers, the five possible outcomes are 1, 2, 3, 4 and 5. Numbers 1 and 2 belong to the event “red”. Recording only the colour gives the two outcomes red and blue. In this case the event contains just the outcome red.",
+            "understandingFocusDe": "Die Wahl der aufgezeichneten Information bestimmt die möglichen Ergebnisse und die Darstellung desselben Ereignisses.",
+            "understandingFocusEn": "The information recorded determines the possible outcomes and how the same event is represented."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+      "reason": "Die beobachteten Anzahlen und Anteile bilden die Grundlage einer Schätzung. Beim Zusammenlegen zweier Serien erklärt die unterschiedliche Zahl an Versuchen, weshalb ein einfacher Mittelwert der Prozentangaben in die Irre führt. Die Schätzung bleibt auch nach dem Zusammenlegen unsicher.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "data",
+        "expectations": [
+          {
+            "id": "understanding-8823e26e",
+            "essentialUnderstandingDe": "Absolute Häufigkeit zählt Ereignistreffer; relative Häufigkeit bezieht sie auf alle Versuche und liefert eine datenabhängige, nicht automatisch exakte Wahrscheinlichkeitsschätzung.",
+            "essentialUnderstandingEn": "Absolute frequency counts event occurrences; relative frequency relates them to all trials and gives a data-dependent probability estimate that is not automatically exact.",
+            "observablePerformanceDe": "Die lernende Person grenzt Ereignis und Versuchszahl ab, berechnet beide Häufigkeiten und erläutert ihre empirische Schätzung samt verbleibender Stichprobenschwankung.",
+            "observablePerformanceEn": "The learner identifies the event and number of trials, calculates both frequencies, and explains the empirical estimate and remaining sampling variability."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "understanding-8823e26e"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "structural-transfer",
+            "textDe": "Sie führt unterschiedlich große Versuchsserien sachgerecht zusammen oder wechselt die Ereignisdefinition und begründet die dadurch nötige neue Zählung statt Prozentwerte ungewichtet zu mitteln.",
+            "textEn": "The learner correctly combines trial series of unequal sizes or changes the event definition and explains the necessary recount rather than averaging percentages without weights."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "empirical-spinner-estimate",
+            "taskDemandDe": "Bei 200 Wiederholungen desselben Zufallsversuchs mit einem unveränderten Drehrad tritt das Ereignis E='blau' 86-mal auf. Bestimme absolute und relative Häufigkeit und formuliere eine empirische Schätzung für P(E), einschließlich ihrer Aussagegrenze.",
+            "taskDemandEn": "In 200 repetitions of the same random experiment with an unchanged spinner, event E='blue' occurs 86 times. Determine the absolute and relative frequencies and formulate an empirical estimate of P(E), including its limitation.",
+            "expectedPerformanceDe": "Die absolute Häufigkeit ist 86, die relative 86/200=0,43=43%. Unter vergleichbaren Wiederholungsbedingungen wird P(E) auf etwa 0,43 geschätzt. Dies ist eine Schätzung aus 200 Datenpunkten, keine exakt bewiesene Wahrscheinlichkeit oder Garantie für die nächsten 200 Versuche.",
+            "expectedPerformanceEn": "The absolute frequency is 86 and the relative frequency is 86/200=0.43=43%. Under comparable repetition conditions, P(E) is estimated at about 0.43. This is an estimate from 200 observations, not an exactly proven probability or a guarantee for the next 200 trials.",
+            "understandingFocusDe": "Ereignistreffer und Gesamtzahl werden getrennt; der beobachtete Anteil erhält eine ausdrücklich empirische Bedeutung.",
+            "understandingFocusEn": "Event occurrences and total trials are distinguished; the observed proportion is explicitly interpreted as empirical."
+          },
+          {
+            "id": "unequal-series-pooling",
+            "taskDemandDe": "Dasselbe unveränderte Drehrad liefert in zwei vergleichbaren Serien 10 blaue Ergebnisse bei 20 Versuchen und 30 bei 100 Versuchen. Bestimme eine gemeinsame Schätzung und begründe, ob das einfache Mittel der beiden Prozentwerte geeignet ist.",
+            "taskDemandEn": "The same unchanged spinner produces 10 blue outcomes in 20 trials and 30 in 100 trials in two comparable series. Determine a pooled estimate and explain whether the simple average of the percentages is suitable.",
+            "expectedPerformanceDe": "Die Gesamtzahl ist 120, die Trefferzahl 40; die Schätzung beträgt 40/120=1/3≈33,3%. Das ungewichtete Mittel (50%+30%)/2=40% behandelt die unterschiedlich großen Serien fälschlich gleich. Zählen oder Gewichtung nach 20 und 100 erhält das Gewicht jedes einzelnen Versuchs; die gemeinsame Schätzung bleibt empirisch.",
+            "expectedPerformanceEn": "There are 120 trials and 40 occurrences; the estimate is 40/120=1/3≈33.3%. The unweighted average (50%+30%)/2=40% incorrectly gives equal weight to unequal series. Counting or weighting by 20 and 100 preserves equal weight per trial; the pooled estimate remains empirical.",
+            "understandingFocusDe": "Neue Datenstruktur statt bloß neuer Zahlen: die Bezugsgröße wird über unterschiedlich große Serien hinweg sachgerecht rekonstruiert.",
+            "understandingFocusEn": "A new data structure rather than merely new numbers: the reference total is reconstructed correctly across unequal series."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+      "reason": "Die Wartezeiten zeigen, wie ein einzelner großer Wert den Mittelwert beeinflusst, während Median und häufigster Wert hier fest bleiben. Bei den Farben fehlt eine natürliche Rangfolge. Damit fordert der zweite Fall eine andere Begründung für die Wahl des Lageparameters.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "data",
+        "expectations": [
+          {
+            "id": "choose-location",
+            "essentialUnderstandingDe": "Mittelwert verteilt die Gesamtsumme auf alle Beobachtungen, Median beschreibt die mittlere Rangposition, Modalwert die häufigste Ausprägung. Extremwerte beeinflussen diese Kennwerte unterschiedlich; die Datenfrage entscheidet über die sinnvolle Wahl.",
+            "essentialUnderstandingEn": "The mean distributes the total across observations, the median describes the middle rank, and the mode the most frequent value. Extreme values affect them differently; the question determines the appropriate choice.",
+            "observablePerformanceDe": "Die lernende Person vergleicht die drei Lageparameter anhand konkreter Daten und begründet eine Wahl für die gefragte Zusammenfassung oder Entscheidung.",
+            "observablePerformanceEn": "The learner compares all three measures using concrete data and justifies which suits the requested summary or decision."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "choose-location"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "structural-variation",
+            "textDe": "Von metrischen, rechtsschiefen Wartezeiten zu nominalen Kategorien ohne sinnvolle Reihenfolge; nicht jeder Lageparameter ist für jede Skala sinnvoll.",
+            "textEn": "Move from right-skewed numerical waiting times to nominal categories without a meaningful order; not every location measure suits every scale."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "waiting-times",
+            "taskDemandDe": "Wartezeiten in Minuten: 2,3,3,4,18. Berechne Mittelwert, Median und Modalwert. Welcher Wert beschreibt eine typische mittlere Wartezeit robust, welcher verteilt die insgesamt gewartete Zeit gleichmäßig? Was verändert sich, wenn 18 durch 38 ersetzt wird?",
+            "taskDemandEn": "Waiting times in minutes are 2,3,3,4,18. Calculate mean, median and mode. Which robustly describes the central waiting time, and which spreads total waiting time equally? What changes if 18 becomes 38?",
+            "expectedPerformanceDe": "Mittelwert=30/5=6 min, Median=3 min, Modalwert=3 min. Median ist robust für die mittlere Wartezeit; Mittelwert ist für den Gesamtzeitanteil je Person passend. Nach Ersetzen: Mittelwert=50/5=10 min; Median und Modalwert bleiben 3 min.",
+            "expectedPerformanceEn": "Mean=30/5=6 min, median=3 min, mode=3 min. The median robustly describes central waiting; the mean suits total time per person. After replacement: mean=50/5=10 min; median and mode remain 3 min.",
+            "understandingFocusDe": "Verschiedene richtige Kennwerte beantworten unterschiedliche Datenfragen.",
+            "understandingFocusEn": "Different correct statistics answer different questions."
+          },
+          {
+            "id": "category-demand",
+            "taskDemandDe": "Ein Laden verkauft rote, blaue und grüne Hüllen: rot 8, blau 5, grün 3. Welche Farbe sollte als häufigste Variante genannt werden? Beurteile den Vorschlag, Farben als 1,2,3 zu codieren und den Mittelwert beziehungsweise Median als 'mittlere Farbe' anzugeben.",
+            "taskDemandEn": "A shop sells red, blue and green cases: red 8, blue 5, green 3. Which colour should be reported as most common? Assess coding colours as 1,2,3 and calling the mean or median the 'middle colour'.",
+            "expectedPerformanceDe": "Modalwert ist rot mit 8 von 16 Verkäufen. Farben sind nominal; Zahlencodes erzeugen weder messbare Abstände noch eine inhaltliche Rangfolge. Mittelwert oder Median dieser willkürlichen Codes beantworten die Farbfrage nicht sinnvoll. Eine andere Codierung könnte das Ergebnis verändern.",
+            "expectedPerformanceEn": "The mode is red with 8 of 16 sales. Colours are nominal; numerical codes create neither meaningful distances nor ordering. The mean or median of arbitrary codes does not meaningfully answer the colour question, and recoding can change the result.",
+            "understandingFocusDe": "Die Auswahl eines Lageparameters berücksichtigt auch das Skalenniveau.",
+            "understandingFocusEn": "Choosing a location measure also depends on measurement scale."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "4af3dfb9-7e15-5da5-8b86-0aac6c80e266",
+      "reason": "Seiten, Winkel und parallele Gegenseiten erlauben eine fachsprachliche Beschreibung. Das gedrehte Quadrat und das rechtwinklige gleichschenklige Dreieck zeigen, wie mehrere Bezeichnungen zugleich passen können. Bei Trapez und Drachen zählt die erläuterte Konvention.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "concept",
+        "expectations": [
+          {
+            "id": "plane-figure-properties",
+            "essentialUnderstandingDe": "Ebene Figuren werden anhand von Seiten, Winkeln und Parallelität fachsprachlich beschrieben. Eigenschaften können zugleich mehrere Figurenklassen begründen; die Lage oder Drehung einer Skizze verändert die Eigenschaften nicht.",
+            "essentialUnderstandingEn": "Plane figures are described using sides, angles and parallelism. Properties may place a figure in several classes; translating or rotating a sketch does not change its properties.",
+            "observablePerformanceDe": "Die Person beschreibt die genannten Dreiecks- und Vierecksarten mit ihren kennzeichnenden Seiten- und Winkeleigenschaften und wendet die Begriffe auf anders orientierte oder mehrfach klassifizierbare Figuren an.",
+            "observablePerformanceEn": "The learner describes the specified triangle and quadrilateral types using characteristic side and angle properties and applies these terms to differently oriented or multiply classifiable figures."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "plane-figure-properties"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "structural-transfer",
+            "textDe": "Vom fachsprachlichen Beschreiben benannter Figuren zur Zuordnung einer nur über Eigenschaften beschriebenen, gedrehten Figur mit mehreren zutreffenden Namen.",
+            "textEn": "Move from describing named figures to classifying a rotated figure specified only by properties, with several applicable names."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "describe-families",
+            "taskDemandDe": "Beschreibe fachsprachlich gleichschenklige, gleichseitige und rechtwinklige Dreiecke sowie Quadrat, Rechteck, Raute, Parallelogramm, Trapez und Drachenviereck anhand ihrer Seiten und Winkel. Sage bei Trapez ausdrücklich, welche Parallelitätskonvention du verwendest.",
+            "taskDemandEn": "Describe isosceles, equilateral and right triangles and squares, rectangles, rhombi, parallelograms, trapezia and kites using their sides and angles. For trapezia, explicitly state your parallelism convention.",
+            "expectedPerformanceDe": "Gleichschenklig: zwei gleiche Seiten und entsprechende Basiswinkel; gleichseitig: drei gleiche Seiten, alle Winkel 60°; rechtwinklig: ein 90°-Winkel. Quadrat: vier gleiche Seiten und rechte Winkel; Rechteck: vier rechte Winkel und paarweise gleiche/parallele Gegenseiten; Raute: vier gleiche Seiten mit parallelen Gegenseiten; Parallelogramm: beide Gegenseitenpaare parallel und gleich lang. Trapez je genannter Konvention mindestens/genau ein paralleles Gegenseitenpaar. Drachen: zwei Paare benachbarter gleich langer Seiten. Mehrfachzuordnungen sind je Konvention zulässig.",
+            "expectedPerformanceEn": "Isosceles: two equal sides and corresponding base angles; equilateral: three equal sides and angles of 60°; right: one 90° angle. Square: four equal sides and right angles; rectangle: four right angles and opposite sides equal/parallel; rhombus: four equal sides with parallel opposite sides; parallelogram: both opposite pairs parallel and equal. A trapezium has at least/exactly one parallel opposite pair according to the stated convention. A kite has two pairs of adjacent equal sides. Multiple classifications are admissible under the chosen convention.",
+            "understandingFocusDe": "Die Begriffe werden durch Eigenschaften statt typische Bildlage unterschieden.",
+            "understandingFocusEn": "Distinguish terms by properties rather than conventional picture orientation."
+          },
+          {
+            "id": "rotate-and-classify",
+            "taskDemandDe": "Eine gedrehte Figur hat vier gleich lange Seiten und vier rechte Winkel. Eine zweite ist ein Dreieck mit Winkeln 45°, 45°, 90°. Beschreibe beide fachsprachlich und begründe jeweils alle unmittelbar zutreffenden Bezeichnungen aus diesen Angaben.",
+            "taskDemandEn": "A rotated figure has four equal sides and four right angles. A second figure is a triangle with angles 45°, 45°, 90°. Describe both precisely and justify all directly applicable classifications from the data.",
+            "expectedPerformanceDe": "Die erste Figur ist ein Quadrat, damit insbesondere auch ein Rechteck, eine Raute und ein Parallelogramm; die Drehung ändert keine Eigenschaft. Das Dreieck ist rechtwinklig und wegen der gleichen spitzen Winkel gleichschenklig, nicht gleichseitig. Ein zusätzlicher Trapez-/Drachenname hängt von ausdrücklich erklärter inklusiver Konvention ab und ist keine Pflicht.",
+            "expectedPerformanceEn": "The first figure is a square and hence also a rectangle, rhombus and parallelogram; rotation changes none of its properties. The triangle is right and, because its acute angles are equal, isosceles, but not equilateral. Additional trapezium/kite labels depend on explicitly stated inclusive conventions and are not required.",
+            "understandingFocusDe": "Eigenschaften werden kombiniert; eine Figur muss nicht genau einen Namen tragen.",
+            "understandingFocusEn": "Combine properties; a figure need not have exactly one name."
+          }
+        ]
+      }
+    }
+  ]
+}

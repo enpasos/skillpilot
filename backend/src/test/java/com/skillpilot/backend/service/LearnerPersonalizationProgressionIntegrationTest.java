@@ -2,6 +2,7 @@ package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.tuple;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -9,11 +10,13 @@ import com.skillpilot.backend.api.PersonalizationPlan;
 import com.skillpilot.backend.api.MasteryUpdateRequest;
 import com.skillpilot.backend.api.OrientationOutlook;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
+import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
 import com.skillpilot.backend.domain.MasteryId;
 import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LearningGoal;
+import com.skillpilot.backend.landscape.SkillLandscape.PersonalCurriculumProjection;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
 import java.util.List;
@@ -221,9 +224,7 @@ class LearnerPersonalizationProgressionIntegrationTest {
                 "f242a3e8-55a3-492e-8354-b81b24cdbb78",
                 "25593605-5e13-55cc-9a05-8f3d737e15e9",
                 sekOneOrientation);
-        var learningProjection = learnerService.getLearnerLandscapeClosure(learner.getSkillpilotId(), ROOT_ID, "de")
-                .stream().filter(landscape -> MATH_ID.equals(landscape.getLandscapeId()))
-                .findFirst().orElseThrow().getPersonalCurriculumProjection();
+        var learningProjection = mathProjection(learner.getSkillpilotId());
         assertThat(learningProjection.seedAtomicGoalIds()).contains(requiredOrientationPath.getFirst())
                 .doesNotContain(sekOneOrientation);
         assertThat(learningProjection.targetGoalIds()).containsAll(requiredOrientationPath);
@@ -283,23 +284,44 @@ class LearnerPersonalizationProgressionIntegrationTest {
                 .collect(java.util.stream.Collectors.toMap(
                         OrientationOutlook.Path::pathId,
                         OrientationOutlook.Path::relatedGoalIds));
+        // The national course introduces both skills in Sek I. Hessen still schedules them
+        // in E.1 and Q4.2, but neither depends on the Sek II introduction.
+        String representations = "8dd9f210-2683-5902-acab-e3be22725232";
+        String assumptions = "50b9426f-ebec-526d-8b9d-e61d9707a46e";
+        assertThat(learningProjection.seedAtomicGoalIds()).contains(representations, assumptions);
+        for (String goal : List.of(representations, assumptions)) {
+            assertThat(landscapeService.getGoalDefinition(goal).getRequires()).containsExactly(sekOneOrientation);
+        }
+        assertMathPlacements("de-de-gym-seki-math", Map.of(
+                assumptions, "math-layout-seki-j5",
+                representations, "math-layout-seki-j6"));
+        assertMathPlacements("de-he-gym-sekii-math-lk", Map.of(
+                representations, "he-upper-0-e-1",
+                assumptions, "he-upper-4-q4-2"));
+
+        String productSums = "269675a9-13cd-4a3a-ab75-63794f5c9710";
+        String spreadsheet = "f378917f-2ca7-4c68-bd66-3f9457095dd5";
+        String dispersion = "e402f330-8ac6-525f-b3ff-bc4be229d131";
         assertThat(relatedGoalIdsByPath).containsExactlyInAnyOrderEntriesOf(Map.of(
                 "change-and-models",
                 List.of(
-                        "8dd9f210-2683-5902-acab-e3be22725232",
+                        "8fa32a68-46eb-414e-8292-a4c4052b2522",
                         "cdf49335-cebf-54b4-9f52-50d5badabe2f",
-                        "50b9426f-ebec-526d-8b9d-e61d9707a46e"),
+                        productSums),
                 "space-and-linear-algebra",
-                List.of("be0e8715-3c3a-5ffb-937a-0b6bce4f01d8"),
+                List.of(
+                        spreadsheet,
+                        "aae119f2-925f-5fc1-b795-b52c9e980863",
+                        "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8"),
                 "data-and-decisions",
-                List.of("508292f2-671b-4fd3-acbf-53d705e44693")));
+                List.of(dispersion, "508292f2-671b-4fd3-acbf-53d705e44693")));
         assertThat(orientationOutlook.paths())
                 .flatExtracting(OrientationOutlook.Path::representativeGoals)
                 .extracting(OrientationOutlook.GoalReference::title)
                 .contains(
                         "Integral als Bestand und Flächeninhalt verstehen",
                         "Skalarprodukt als Orthogonalitätskriterium nutzen",
-                        "Argumentationsmuster von Hypothesentests erläutern")
+                        "Bedingte und gemeinsame Wahrscheinlichkeiten im Kontext unterscheiden")
                 .noneMatch(title -> title.contains("Source-Extraction"));
         OrientationOutlook englishOrientationOutlook = learnerService.getCoachOrientationOutlook(
                 learner.getSkillpilotId(),
@@ -344,12 +366,25 @@ class LearnerPersonalizationProgressionIntegrationTest {
                 .isNotEmpty()
                 .doesNotContain(MATH_SEK_TWO_ORIENTATION_ID);
 
+        // The focused course offers one reviewed entry per area. Strict mode also checks
+        // earlier prerequisites outside the focus, so only the spreadsheet entry is ready.
+        var entries = relatedGoalIdsByPath.values().stream().flatMap(List::stream).toList();
+        assertThat(frontierAfterOrientation)
+                .filteredOn(goal -> entries.contains(goal.id()))
+                .extracting(goal -> goal.id()).containsExactly(productSums, spreadsheet, dispersion);
+        assertOnlyUpperMathIntroductionMastered(learner.getSkillpilotId(), learningProjection);
+        learnerService.setPreferences(learner.getSkillpilotId(), null, null, true);
+        assertThat(learnerService.getRichFrontier(learner.getSkillpilotId()))
+                .filteredOn(goal -> entries.contains(goal.id()))
+                .extracting(goal -> goal.id()).containsExactly(spreadsheet);
+        learnerService.setPreferences(learner.getSkillpilotId(), null, null, false);
+
         // Ordinary progress excuses the subject introduction, but never substitutes for the unit opening.
-        String existingProgressGoalId = frontierAfterOrientation.stream()
-                .filter(goal -> "atomic".equals(goal.type()) && !"orientation".equals(goal.semanticKind()))
-                .findFirst()
-                .orElseThrow()
-                .id();
+        assertThat(frontierAfterOrientation)
+                .filteredOn(goal -> "atomic".equals(goal.type()) && !"orientation".equals(goal.semanticKind()))
+                .extracting(goal -> goal.id())
+                .startsWith(representations).contains(assumptions);
+        String existingProgressGoalId = representations;
         masteryRepository.save(new Mastery(
                 learnerRepository.findById(learner.getSkillpilotId()).orElseThrow(),
                 existingProgressGoalId,
@@ -668,6 +703,48 @@ class LearnerPersonalizationProgressionIntegrationTest {
     }
 
     @Test
+    void nationalMathSekTwoFocusKeepsTheLowerIntroductionOpenWhenStartingMeasurements() throws Exception {
+        String lowerIntroduction = "65365dce-f33f-49d8-9516-42f75883aa86";
+        String spreadsheet = "f378917f-2ca7-4c68-bd66-3f9457095dd5";
+        for (String course : List.of("GK", "LK")) {
+            String id = createLearner("national-math-entry-" + course, null).getSkillpilotId();
+            learnerService.setPreferences(id, null, false, false);
+            applyCurrentValueOption(id, ROOT_ID, "ALL");
+            applyCurrentScopeValueOption(id, ROOT_ID, "stage", "SekII");
+            applyCurrentValueOption(id, MATH_ID, null);
+            completeCurrentGroup(id);
+            applyCurrentValueOption(id, MATH_ID, course);
+
+            String section = "composition:de-de-gym-sekii-math-" + course.toLowerCase(java.util.Locale.ROOT)
+                    + ":structure:";
+            learnerService.setPlannedGoals(id, Set.of(section + "sek-ii"));
+            assertThat(learnerService.getRichFrontier(id)).extracting(goal -> goal.id())
+                    .containsExactly(MATH_SEK_TWO_ORIENTATION_ID, lowerIntroduction);
+            learnerService.setActiveGoal(id, MATH_SEK_TWO_ORIENTATION_ID);
+            learnerService.setMastery(id, new MasteryUpdateRequest(
+                    Map.of(MATH_SEK_TWO_ORIENTATION_ID, 1.0), MATH_SEK_TWO_ORIENTATION_ID));
+            assertThat(learnerService.getRichFrontier(id)).extracting(goal -> goal.id())
+                    .containsExactly(lowerIntroduction);
+            learnerService.setPreferences(id, null, null, true);
+            assertThat(learnerService.getFrontier(id)).containsExactly(lowerIntroduction);
+
+            // The narrower E1 section “Messwerte und Simulation” has its own independent first step.
+            String measurements = course.equals("GK")
+                    ? "a1a940a0-2057-5aa3-8baa-18180d56449f"
+                    : "e1605eda-ae8e-55a0-8c33-edf0673dbd23";
+            learnerService.setPlannedGoals(id, Set.of(section + measurements));
+            assertThat(learnerService.getRichFrontier(id)).extracting(goal -> goal.id())
+                    .containsExactly(spreadsheet);
+            learnerService.setPreferences(id, null, null, false);
+            assertThat(learnerService.getRichFrontier(id)).extracting(goal -> goal.id())
+                    .startsWith(spreadsheet).doesNotContain(lowerIntroduction);
+            learnerService.setActiveGoal(id, spreadsheet);
+            assertThat(learnerService.getCoachLearnerState(id).activeGoal().id()).isEqualTo(spreadsheet);
+            assertOnlyUpperMathIntroductionMastered(id, mathProjection(id));
+        }
+    }
+
+    @Test
     void recoversAnAlreadyPersistedRootOnlyJurisdictionSelection() throws Exception {
         Learner learner = createLearner(
                 "root-only-personalization-recovery",
@@ -817,6 +894,40 @@ class LearnerPersonalizationProgressionIntegrationTest {
 
         assertThat(state.stateMachine().requiredAction()).isEqualTo("setPersonalization");
         assertThat(state.stateMachine().state()).isEqualTo("PERSONALIZATION");
+    }
+
+    private PersonalCurriculumProjection mathProjection(String learnerId) {
+        return learnerService.getLearnerLandscapeClosure(learnerId, ROOT_ID, "de")
+                .stream().filter(landscape -> MATH_ID.equals(landscape.getLandscapeId()))
+                .findFirst().orElseThrow().getPersonalCurriculumProjection();
+    }
+
+    private void assertOnlyUpperMathIntroductionMastered(String learnerId, PersonalCurriculumProjection projection) {
+        assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId))
+                .extracting(Mastery::getGoalKey, Mastery::getValue)
+                .containsExactly(tuple(MATH_SEK_TWO_ORIENTATION_ID, 1.0));
+
+        // getMastery also reports card-derived results for the course's available decks.
+        var decks = projection.seedAtomicGoalIds().stream()
+                .filter(id -> CompletionProfileCompiler.isMemory(landscapeService.getGoalDefinition(id)))
+                .toList();
+        assertThat(learnerService.getMastery(learnerId))
+                .containsEntry(MATH_SEK_TWO_ORIENTATION_ID, 1.0)
+                .allSatisfy((id, value) -> {
+                    if (MATH_SEK_TWO_ORIENTATION_ID.equals(id)) return;
+                    assertThat(decks).contains(id);
+                    assertThat(value).as("Unpractised deck %s", id).isEqualTo(0.0);
+                });
+    }
+
+    private void assertMathPlacements(String viewId, Map<String, String> sectionsByGoal) {
+        var goals = landscapeService.getById(MATH_ID).getGoals().stream()
+                .collect(java.util.stream.Collectors.toMap(LearningGoal::getId, goal -> goal));
+        sectionsByGoal.forEach((goal, section) ->
+                assertThat(compositionViewService.findLearnerFacingFocusAncestors(viewId, goal, goals))
+                        .as("Placement of %s in %s", goal, viewId)
+                        .extracting(CompositionViewService.CompositionStructureResolution::nodeId)
+                        .contains(section));
     }
 
     private Learner createLearner(String learnerId, Map<String, ?> personalCurriculum) throws Exception {

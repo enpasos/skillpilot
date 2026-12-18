@@ -8,6 +8,8 @@ import {
 import { w1AccelerationClosureIds } from './lib/w1AccelerationPreparation'
 import { physicsContainmentBeforeCircuits, physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
 import './testHePhysicsQuantumTemplate'
+import { projectOutLearningUnits } from './learningUnitLayerProjection'
+import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
 import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringReviewChain } from './lib/e1AchievableScoringReviews'
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
 import { assertFinalPhysicsAtlasPublishedTargets, assertFinalPhysicsAtlasDraftTargets } from './lib/physicsFinalGoalBookAtlasTargets'
@@ -1851,13 +1853,33 @@ for (const row of arrowInputRecords) {
 }
 beforeFfx.set(ffxGoalId, JSON.parse(originalFfxBytes))
 const beforeHeadings = beforeReleasedMarkingHeadings(repoRoot, beforeFfx)
+const negativePowers = '26f668a0-6425-5466-9cf7-6295dd189005'
+const scientificNotation = 'e331a425-e9c6-46eb-89cb-dedf72857974'
+const naturalPowers = 'd658e26a-e351-4bca-824e-f346deaa87c5'
 // The November rounds compared three covered goals and the throw preparation
 // with their own editions. Pin the five live rows and replay those exact inputs
 // on a copy. Neither the live closure nor the current release is rewritten.
 const e1ReviewGoals = new Map(beforeHeadings)
-const e1ReviewPreparation = new Map(preparationLandscape.goals.map(goal =>
+// Keep the November scoring review on its own mathematics graph. The
+// course replay verifies both full catalog hashes before returning a copy.
+const mathBeforeCourse = replayMathCoursePrerequisites(
+  projectOutLearningUnits(rawMathLandscape as unknown as SkillLandscape),
+  readJson('app/scripts/config/math-course-prerequisite-replay-20261217.json'))
+const preparationBeforeCourse = {
+  ...preparationLandscape,
+  goals: [...(rawLandscape as unknown as SkillLandscape).goals, ...mathBeforeCourse.goals,
+    ...(rawChemistryLandscape as unknown as SkillLandscape).goals],
+}
+const e1ReviewPreparation = new Map(preparationBeforeCourse.goals.map(goal =>
   [goal.id, goal as unknown as Record<string, unknown>]))
 {
+  // On today's throw path only the detour through powers has disappeared.
+  const throwGoal = '0fee53f2-1c02-5b12-9b6c-aa9fa462d921'
+  const earlier = collectWholeMaterialPrerequisiteClosure(preparationBeforeCourse, throwGoal)
+  const now = collectWholeMaterialPrerequisiteClosure(preparationLandscape, throwGoal)
+  assert.deepEqual([...earlier.unresolvedReferences, ...now.unresolvedReferences], [])
+  for (const id of [negativePowers, scientificNotation, naturalPowers]) assert(earlier.atomicGoalIds.delete(id), id)
+  assert.deepEqual(now.atomicGoalIds, earlier.atomicGoalIds, 'current horizontal throw preparation')
   const covered = [
     ['4a2bf015-052b-4af0-aed7-324259fa1a8a', 'dfd2628f-b44e-51b3-86e8-99158861be8c/v4'],
     ['e4b38061-1f28-43ad-8371-a3e7c0e81856', 'a8dc0290-9f80-5763-8943-e16b8d2aa860/v8'],
@@ -2458,7 +2480,7 @@ function h2CurrentClosureIds(goalId: string, historicalIds: string[]): string[] 
 // Only gravitation and thermodynamics reach the revised calculus prerequisites.
 // Check the complete S1.07 sets first. Path A adds the qualitative rate and
 // two algebra skills for limits. Only thermodynamics loses elementary derivatives.
-function currentW1ClosureIds(goalId: string, historicalIds: string[]): string[] {
+function pathAClosureIds(goalId: string, historicalIds: string[]): string[] {
   const prior = w1AccelerationClosureIds(goalId, h2CurrentClosureIds(goalId, historicalIds))
   if (goalId !== vectorE2ExamId && goalId !== h2ThermodynamicsId) return prior
   assert.equal(w1RowDigest(prior), goalId === vectorE2ExamId
@@ -2475,6 +2497,28 @@ function currentW1ClosureIds(goalId: string, historicalIds: string[]): string[] 
     ids.add(id)
   }
   return [...ids].sort(compareCodePoints)
+}
+// The common maths course removes the detour through negative powers and
+// powers of ten. Gravitation still uses natural powers independently.
+// Account for each affected task, without recomputing expectations on the live graph.
+const shorterMathPreparation = new Set([
+  'a8dc0290-9f80-5763-8943-e16b8d2aa860',
+  'f41e4e30-794e-5ce4-ba5e-cc72712cd691',
+  '68061652-d617-5e51-8d2a-1c686c3c49df',
+  '72649cf5-893c-5f03-88bd-a2497171d434',
+  'be6d4895-65ab-545b-8df9-84e5a308a5e3',
+  '7c0b94b9-2af7-59d4-bfae-278a3418f6a8',
+  vectorE2ExamId,
+  h2ThermodynamicsId,
+])
+function currentW1ClosureIds(goalId: string, historicalIds: string[]): string[] {
+  const prior = pathAClosureIds(goalId, historicalIds)
+  if (!shorterMathPreparation.has(goalId)) return prior
+  const ids = new Set(prior)
+  assert(ids.delete(negativePowers) && ids.delete(scientificNotation), goalId)
+  if (goalId !== vectorE2ExamId) assert(ids.delete(naturalPowers), goalId)
+  else assert(ids.has(naturalPowers), goalId)
+  return [...ids]
 }
 for (const [index, closure] of forcePreparation.closures.entries()) {
   assert.deepEqual(closure.beforeIds, arrowPreparation.closures[index].currentIds)
@@ -2563,6 +2607,13 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
     materials: string[]; goalExercises?: string[]; sharedUnitExercises?: unknown; reviewedPlanningReleases: Record<string, string>
   }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
+  // Undo the course additions on this local copy before replaying Path A.
+  assert(registry.goalExercises)
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    'b87237f33dca2e309255735dae1183483e6108a3b6b8ce79dda53d3d615fe4b7')
+  assert.equal(registry.goalExercises.pop(), 'DE/Gymnasium/materials/mathematik/harmonic-steps.json')
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    'e49d1296fdce2e09abdc31be65226a04ad6fed8eed9150b0e9448d1d4abbdcfe')
   // Path A adds 14 exercise files and shares just two existing exercises.
   // Remove exactly these additions to replay the unchanged S1.07 registry checks.
   assert(registry.goalExercises && Array.isArray(registry.sharedUnitExercises))
@@ -2719,9 +2770,11 @@ for (const row of currentStageOffers.assessments) {
   assert.equal(sha256(JSON.stringify(priorStageNormalized.get(id))), prep.assessmentNormalizedSha256)
   const closure = collectWholeMaterialPrerequisiteClosure(preparationLandscape, id)
   assert.deepEqual([...closure.unresolvedReferences], [])
-  assert.equal(closure.atomicGoalIds.size, row.fullRealPrerequisiteClosureCount)
-  // Both Saxon stage offers retain their historical counts but exchange three prerequisite IDs.
-  assert.deepEqual([...closure.atomicGoalIds].sort(compareCodePoints), w1AccelerationClosureIds(id, prep.fullRealPrerequisiteIds))
+  // S1.07 exchanged three IDs in each offer. The new maths route then removes three powers.
+  const pathA = pathAClosureIds(id, prep.fullRealPrerequisiteIds)
+  assert.equal(pathA.length, row.fullRealPrerequisiteClosureCount)
+  assert.equal(closure.atomicGoalIds.size, row.fullRealPrerequisiteClosureCount - 3)
+  assert.deepEqual([...closure.atomicGoalIds].sort(compareCodePoints), currentW1ClosureIds(id, prep.fullRealPrerequisiteIds))
   assert.deepEqual(row.approvedScopes.map(scope => `${scope.jurisdiction}:${scope.stage}`), id === saxonAccelerationExam
     ? ['DE-SN:SekI', 'DE-ST:SekI'] : ['DE-HE:SekII', 'DE-SN:SekI'])
   if (!bound) {
@@ -4725,9 +4778,28 @@ sourceManifest.sourcePaths.forEach((sourcePath) => {
       const excerptStages = collectCompositionStructures(view.rootNodes, 'physics-seki')
       assert.equal(sourceStages.length, 1)
       const beforeForceCut = (nodes: CompositionViewNode[]): CompositionViewNode[] => nodes
-        .filter(node => node.kind === 'structure' || !W1_ADDED_CATALOG_IDS.includes(node.goalId))
+        .filter(node => node.kind === 'structure' || node.kind === 'landscapeEntry' || !W1_ADDED_CATALOG_IDS.includes(node.goalId))
         .map(node => node.kind === 'structure' ? {...node, children: beforeForceCut(node.children)} : node)
-      assert.deepEqual(beforeForceCut(excerptStages), sourceStages,
+      // Only the combined course still needs natural powers for E.2 gravitation.
+      // Verify each marker before replaying the original lower-stage references.
+      const beforeMathCourse = (nodes: CompositionViewNode[], combined: boolean) => {
+        const powers = [naturalPowers, negativePowers, scientificNotation]
+        const remaining = new Set(powers)
+        const replay = (node: CompositionViewNode): CompositionViewNode => {
+          if (node.kind === 'structure') return { ...node, children: node.children.map(replay) }
+          if (node.kind === 'landscapeEntry' || !powers.includes(node.goalId)) return node
+          assert(remaining.delete(node.goalId), view.viewId)
+          assert.deepEqual(node, {
+            kind: 'goalEntry', goalId: node.goalId, projectionRole: 'prerequisiteOnly',
+            ...(combined && node.goalId === naturalPowers ? { acquisitionPlacement: true } : {}),
+          }, view.viewId)
+          return { ...node, acquisitionPlacement: true }
+        }
+        const previous = nodes.map(replay)
+        assert.equal(remaining.size, 0, view.viewId)
+        return previous
+      }
+      assert.deepEqual(beforeMathCourse(beforeForceCut(excerptStages), false), beforeMathCourse(sourceStages, true),
         `${view.viewId}: retain every previous lower-stage reference; W1 adds only B and KB to the separate lower view`)
       const ownAtoms = (ids: Set<string>) => [...ids]
         .filter((id) => semanticGoalById.get(id)?.contains.length === 0).sort(compareCodePoints)
@@ -4747,6 +4819,8 @@ sourceManifest.sourcePaths.forEach((sourcePath) => {
         required.add(id)
         pending.push(...(physicsAndMathGoalById.get(id)?.requires ?? []).map(normalizeGoalRef))
       }
+      assert(![naturalPowers, negativePowers, scientificNotation].some(id => required.has(id)), view.viewId)
+      assert(sourceRoles.targetGoalIds.has(vectorE2ExamId) && !sourceTargetIds.has(vectorE2ExamId), view.viewId)
       const explicitStageSupport = new Set(ownAtoms(stageRoles.prerequisiteOnlyGoalIds))
       const expectedSupport = new Set(ownAtoms(sourceRoles.prerequisiteOnlyGoalIds)
         .filter((id) => required.has(id) || explicitStageSupport.has(id)))
@@ -6676,8 +6750,11 @@ const upperCircuitLk = [...upperCircuitTargets, DISCHARGE_TERMINALS[1]]
 function withMotionAndCircuits(rule: BellMvRouteRule): BellMvRouteRule {
   const prior = withMotion(rule)
   const { metrics } = prior
+  // Two further imports are required after the shared maths course.
+  const preparations = 'nationalPrerequisiteOnlyGoalOccurrencesImportedByJurisdictionStageAuthority'
   const excluded = 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority'
   return { ...prior, metrics: { ...metrics,
+    [preparations]: metrics[preparations] + 2,
     [excluded]: metrics[excluded] + lowerAuthorities.length * (upperCircuitTargets.length + upperCircuitLk.length),
     requiredTerminalAutonomyGoals: metrics.requiredTerminalAutonomyGoals + 1,
     minimumRequiredTerminalAutonomyGoals: metrics.minimumRequiredTerminalAutonomyGoals + 1,
@@ -6748,6 +6825,12 @@ for (const { projectionScope, activeTargetIds, testedGoalIds, removedIds, prereq
   // In both measured contexts S1.07 replaces function evaluation with mean acceleration.
   // Reverse just this exchange to check the original digest. Compare the live sets below.
   const frozen = new Set(prior)
+  // Both historical lower stages reached negative powers before the common maths course.
+  assert(!frozen.has(negativePowers), projectionScope)
+  frozen.add(negativePowers)
+  const mathOpening = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
+  assert(!frozen.has(mathOpening) && mathGoalIds.has(mathOpening), projectionScope)
+  frozen.add(mathOpening)
   const evaluateFunctions = 'c65ecabf-d00b-4e2d-99ae-b64692325ffb'
   assert(frozen.delete(film.skillGoalId), projectionScope)
   assert(!frozen.has(evaluateFunctions), projectionScope)

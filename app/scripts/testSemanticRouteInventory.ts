@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
+import { collectCompositionProjectionRoleGoalIds, normalizeCompositionView } from '../src/utils/authoring/compositionViewAuthoring'
 import { createRouteProfiles } from './generateCurriculumQualityStatus'
 import { fingerprintSemanticKindSourceGoal, parseSemanticKindLedger } from './goalBookModel'
 import { loadGraphValidationLandscapes } from './lib/graphValidationInventory'
@@ -130,9 +131,48 @@ test('the actual audit validates current ledgers and records pending routes with
   assert.deepEqual(report.scopeAlignmentDebt.map(debt => [debt.profileId, debt.additionalInheritedTargetGoalIds.length, debt.findings.length]), [['canonical-physics-sek2', 43, 42]])
 })
 
+let routeInventory: ReturnType<typeof loadSemanticRouteInventory> | undefined
+const currentRoutes = () => routeInventory ??= loadSemanticRouteInventory(repositoryRoot,
+  loadGraphValidationLandscapes(resolve(repositoryRoot, 'curricula')))
+
+test('the harmonic series requires its own assessed LK route and keeps Land offers unchanged', async () => {
+  const { goals, semanticKindByGoalId, profiles } = await currentRoutes()
+  const origin = '565fcd3f-52cd-5402-a0ac-a1069ed9c598'
+  const terminal = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+  const profile = profiles.find(row => row.profileId === 'canonical-math-sek2')!
+  assert.deepEqual(profiles.filter(row => row.terminalGoalIds?.includes(terminal)).map(row => row.profileId), [profile.profileId])
+  const byId = new Map(goals.map(goal => [goal.id, goal]))
+  const task = byId.get(terminal)!
+  assert.equal(semanticKindByGoalId.get(terminal), 'practiceAssessment')
+  assert.deepEqual(task.requires, [origin])
+  assert.deepEqual(task.examData!.coveredGoalIds, [origin])
+  const findings = (graph = goals, scope = profile) =>
+    validateHardDirectAtomicRoutes(graph, semanticKindByGoalId, scope).map(finding => finding.goalId)
+  assert.deepEqual(findings(), [])
+  const removed = { ...profile, terminalGoalIds: profile.terminalGoalIds!.filter(id => id !== terminal) }
+  assert.deepEqual(findings(goals, removed), [origin])
+  assert.deepEqual(findings(goals.map(goal => goal.id === terminal
+    ? { ...task, examData: { ...task.examData!, coveredGoalIds: [] } } : goal)), [origin])
+  assert(findings(goals.map(goal => goal.id === terminal ? { ...task, requires: [] } : goal)).includes(origin))
+
+  // Include inherited targets so placing the assessment inside a Land subtree fails too.
+  const directory = resolve(repositoryRoot, 'curricula/DE/Gymnasium/composition-views/mathematik')
+  const rootIds = new Map([[profile.landscapeId, 'c01b1ce9-a667-4a46-b251-ec33ae602b15']])
+  const offers: string[] = []
+  for (const file of readdirSync(directory).filter(name => name.endsWith('.view.json'))) {
+    const view = normalizeCompositionView(JSON.parse(readFileSync(resolve(directory, file), 'utf8')))
+    const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, byId, rootIds)
+    assert(!prerequisiteOnlyGoalIds.has(terminal), file)
+    if (targetGoalIds.has(terminal)) {
+      assert(targetGoalIds.has(origin), file)
+      offers.push(view.viewId)
+    }
+  }
+  assert.deepEqual(offers.sort(), ['de-de-gym-math-lk', 'de-de-gym-sekii-math-lk'])
+})
+
 test('the Bavarian Ph9.2 path proves only its own assessed terminal and requires every explicit placement and edge', async () => {
-  const { goals, semanticKindByGoalId, ownerByGoalId, profiles } = await loadSemanticRouteInventory(repositoryRoot,
-    loadGraphValidationLandscapes(resolve(repositoryRoot, 'curricula')))
+  const { goals, semanticKindByGoalId, ownerByGoalId, profiles } = await currentRoutes()
   const scope = 'canonical-physics-sek1'
   const profile = profiles.find(row => row.profileId === scope)!
   const terminal = '93cdaa49-88e8-5e26-8506-656366d9ce3c'

@@ -33,6 +33,7 @@ PUBLICATION_PROFILE_20261212_TANGENT = ROOT / source_verification.V13_CANDIDATE_
 PUBLICATION_PROFILE_20261212_COMPLEX = ROOT / source_verification.V13_CANDIDATE_20261212_COMPLEX.profile_path
 PUBLICATION_PROFILE_20261213_CISTERN = ROOT / source_verification.V13_CANDIDATE_20261213_CISTERN.profile_path
 PUBLICATION_PROFILE_20261214_MATRIX = ROOT / source_verification.V13_CANDIDATE_20261214_MATRIX.profile_path
+PUBLICATION_PROFILE_20261216_PATH_A = ROOT / source_verification.V13_CANDIDATE_20261216_PATH_A.profile_path
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -59,6 +60,7 @@ V2_ASSESSMENT_SOURCES = (
     "data/assessment-sources/slope-graphs-20261216-v1/author-assessment.json",
     "data/assessment-sources/tank-rate-20261216-v1/author-assessment.json",
     "data/assessment-sources/weighing-20261216-v1/author-assessment.json",
+    "data/assessment-sources/harmonic-steps-20261217-v1/author-assessment.json",
 )
 PUBLICATION_EXTREMUM_SUCCESSIONS = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-09/math-extremum-p1-AM/successions.actual.json"
@@ -557,13 +559,23 @@ def publication_evidence_20261214_matrix_profile() -> dict:
     )
 
 
-def publication_evidence_profile() -> dict:
+def publication_evidence_20261216_path_a_profile() -> dict:
     predecessor = publication_evidence_20261214_matrix_profile()
     if PUBLICATION_PROFILE_20261214_MATRIX.read_bytes() != raw(predecessor):
         raise ValueError("Immutable 14 December matrix publication profile differs from its derivation")
     folder = ROOT / "curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261216-path-a-v1/recall-and-atomicity/math"
     return apply_review_successions(
-        predecessor, folder / "successions.actual.json", PUBLICATION_PROFILE_ID, "1.3.14", advance_cards=True,
+        predecessor, folder / "successions.actual.json", source_verification.V13_CANDIDATE_20261216_PATH_A.profile_id, "1.3.14", advance_cards=True,
+    )
+
+
+def publication_evidence_profile() -> dict:
+    predecessor = publication_evidence_20261216_path_a_profile()
+    if PUBLICATION_PROFILE_20261216_PATH_A.read_bytes() != raw(predecessor):
+        raise ValueError("Immutable 16 December path A publication profile differs from its derivation")
+    folder = ROOT / "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-20261217-v1/voraussetzungen/mathematik/recall-and-atomicity"
+    return apply_review_successions(
+        predecessor, folder / "successions.actual.json", PUBLICATION_PROFILE_ID, "1.3.15",
     )
 
 
@@ -635,6 +647,7 @@ def renderer_review_schema(previous: dict) -> dict:
         override = copy.deepcopy(structured_source)
         override["properties"]["pathPrefix"] = {"const": path}
         overrides.append(override)
+    schema["properties"]["pathClassificationOverrides"]["maxItems"] = len(overrides)
     return schema
 
 
@@ -742,6 +755,7 @@ def generated() -> dict[Path, bytes]:
     result[PUBLICATION_PROFILE_20261212_COMPLEX] = raw(publication_evidence_20261212_complex_profile())
     result[PUBLICATION_PROFILE_20261213_CISTERN] = raw(publication_evidence_20261213_cistern_profile())
     result[PUBLICATION_PROFILE_20261214_MATRIX] = raw(publication_evidence_20261214_matrix_profile())
+    result[PUBLICATION_PROFILE_20261216_PATH_A] = raw(publication_evidence_20261216_path_a_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
     result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
     result[source_verification.V13_CANDIDATE_20261202.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261202))
@@ -757,6 +771,7 @@ def generated() -> dict[Path, bytes]:
     result[source_verification.V13_CANDIDATE_20261212_COMPLEX.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261212_COMPLEX))
     result[source_verification.V13_CANDIDATE_20261213_CISTERN.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261213_CISTERN))
     result[source_verification.V13_CANDIDATE_20261214_MATRIX.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261214_MATRIX))
+    result[source_verification.V13_CANDIDATE_20261216_PATH_A.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261216_PATH_A))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)

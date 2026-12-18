@@ -6,7 +6,7 @@ import {
   validateHardDirectAtomicRoutes,
   validateOrientationMotivationStructure,
 } from './lib/hardLearningRouteValidation'
-import { validateOrientationOutlooks } from './lib/orientationOutlookValidation'
+import { orientationOutlookOwners, validateOrientationOutlooks } from './lib/orientationOutlookValidation'
 import { findExamMarkdownTableIssues } from './lib/examMarkdownValidation'
 import { evaluateDirectAtomicRouteCoverage } from './lib/directAtomicRouteCoverage'
 import { buildRouteCatalogContext } from './lib/routeCatalogContext'
@@ -808,14 +808,14 @@ function validateLandscape(landscape: ParsedLandscape) {
     const outlookFindings = validateOrientationOutlooks(
       landscape.goals,
       semanticRoutes.semanticKindByGoalId,
-      mathQaProfiles.flatMap(profile => profile.motivationAnchorGoalIds.map(orientationGoalId => ({
+      orientationOutlookOwners(mathQaProfiles, rawSemanticGoalById).map(([orientationGoalId, profile]) => ({
         orientationGoalId,
         scopeLabel: `${profile.profileId} orientation outlook`,
         stageGoalSelector: (goal) => {
           const rawGoal = rawSemanticGoalById.get(goal.id)
           return rawGoal !== undefined && profile.clusterSelector(rawGoal)
         },
-      }))),
+      })),
     )
     for (const finding of outlookFindings) {
       const pathPart = finding.pathId ? ` path=${finding.pathId}` : ''

@@ -790,6 +790,79 @@ function previousMotionReview(review: Review, delta: ReturnType<typeof motionPat
   return { ...review, row: prior }
 }
 
+type MotionCourse = {
+  reviewSha256: string
+  findings: Record<Exclude<ReviewRow['criterion'], 'transfer'>, string>
+  profiles: MotionUpdate['profiles']
+  // Index identical previous rows. Only changed placements need their former context.
+  contexts: { ancestry: string[]; after: object[] }[]
+  previousPlaces: Record<string, (number | { context: number; node: number | object })[]>
+}
+
+function motionCourse(root: string, inputs: VerificationInputReader, subject: string, pin: string) {
+  const name = evidence + '/kanonischer-kurs-20261217-v1/voraussetzungen/' + subject + '/wagenfahrt'
+  const reference = name + '.md'
+  const file = resolve(root, name + '.actual.json')
+  const description = resolve(root, reference)
+  if (!inputs.exists(file)) return undefined
+  const text = inputs.readText(file)
+  if (digest(text) !== pin) return undefined
+  const data = JSON.parse(text) as MotionCourse
+  const reviewed = inputs.exists(description) && digest(inputs.readText(description)) === data.reviewSha256
+  return { ...data, reference, reviewed }
+}
+
+type CourseRevision = NonNullable<ReturnType<typeof motionCourse>>
+
+// Replay the signed path in its original edition. The new path review separately
+// pins every current placement, including the edges to the neighbouring sections.
+function previousCoursePath(observed: Review, course: CourseRevision): Review | undefined {
+  if (observed.row.criterion !== 'path') return observed
+  const row = observed.row as ReviewRow & { mathPlaces: { viewId: string; places: { node: object }[] }[] }
+  const mathPlaces = []
+  for (const view of row.mathPlaces) {
+    const order = course.previousPlaces[view.viewId]
+    if (!order) {
+      mathPlaces.push(view)
+      continue
+    }
+    const places = []
+    for (const entry of order) {
+      if (typeof entry === 'number') {
+        if (!view.places[entry]) return undefined
+        places.push(view.places[entry])
+      } else {
+        const node = typeof entry.node === 'number' ? view.places[entry.node]?.node : entry.node
+        if (!node) return undefined
+        places.push({ ...course.contexts[entry.context], node })
+      }
+    }
+    mathPlaces.push({ ...view, places })
+  }
+  const prior = { ...row, mathPlaces }
+  return { ...observed, row: prior }
+}
+
+// A passing historical review alone cannot certify a revised course. Keep the
+// original rubric and trace checks and require a separately issued receipt for
+// each changed profile and each criterion. Never sign a value read at runtime.
+function courseReview(previous: Review, observed: Review, course: CourseRevision): Review | undefined {
+  const { criterion, projectionKeys: [key] } = previous.row
+  const binding = course.profiles[key]
+  if (!binding) return previous
+  if (!course.reviewed || criterion === 'transfer' || previous.revision !== reviewRevision(previous)) return undefined
+  const row = {
+    ...previous.row,
+    inputRevision: binding.inputRevision,
+    previousRevision: previous.revision,
+    reviewSha256: course.reviewSha256,
+    reviewer: 'Unabhängige KI-Gegenprüfung der Kursänderung',
+    finding: course.findings[criterion],
+    ...(criterion === 'path' && { placementRevision: reviewRevision(observed) }),
+  }
+  return { reference: course.reference, row, revision: binding.revisions[criterion] }
+}
+
 // The original reports still bind the local placements, individual rubrics and chat exercises.
 // The new report covers the change once and pins the resulting projection and all four decisions
 // separately for every affected profile. The reader never issues its own approval.
@@ -809,8 +882,11 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   const bothModes = (runs: Omit<NonNullable<ReviewRow['chatRuns']>[number], 'steps'>[]) =>
     [true, false].every(mode => runs.some(run => run.autoPilot === mode))
   const delta = motionPathDelta(root, inputs)
+  const math = motionCourse(root, inputs, 'mathematik', 'f8ca34cae65671569db3ade695b671eb66c5caff539ce9a292fb1a8be3ea173e')
+  if (!math) return []
   return individualReviews(root, unit, inputs).flatMap(observed => {
-    const previous = previousMotionReview(observed, delta)
+    const path = previousCoursePath(observed, math)
+    const previous = path && previousMotionReview(path, delta)
     if (!previous) return []
     const { criterion, projectionKeys, landscapeId } = previous.row
     const key = projectionKeys[0]
@@ -839,7 +915,9 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
           steps: run.trace === trace && run.automated === true ? steps : [] })) : [])],
       }),
     }
-    return [{ reference, revision: binding.revisions[criterion], row }]
+    const signed = { reference, revision: binding.revisions[criterion], row }
+    const currentReview = courseReview(signed, observed, math)
+    return currentReview ? [currentReview] : []
   })
 }
 

@@ -2,13 +2,21 @@ package com.skillpilot.backend.service.srs;
 
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
 
 /** Reviewed additions only. A scope filters the offer, never grants or clears a result. */
 public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> jointOrigins, Set<String> countedOrigins,
-        Set<String> preparations) {
+        Set<String> preparations, Set<String> nationalOrigins, boolean useProbabilityAlternative) {
+
+    public SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> jointOrigins, Set<String> countedOrigins,
+            Set<String> preparations) {
+        this(wholeDeck, cards, jointOrigins, countedOrigins, preparations, null, false);
+    }
+
     private record Review(Set<String> views, Set<String> cards, Set<String> jointOrigins) {}
 
     private static final Map<String, Review> REVIEWED = Map.of(
@@ -59,9 +67,33 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
         return new SrsCardScope(whole, review.cards(), review.jointOrigins(), Set.copyOf(origins.get()), preparations);
     }
 
+    private static final String STOCHASTICS = "ffbdd7a9-45c6-54f1-988c-58256ca05eeb";
+    private static final String CONDITIONAL_PROBABILITY = "c3b9c561-dd83-5903-9ec6-49c7f51bafd5";
+    private static final String TREE_AND_TABLE = "508292f2-671b-4fd3-acbf-53d705e44693";
+
+    /** The national course needs a counted origin even on a mixed deck. Stricter card rules still apply. */
+    public SrsCardScope forCourse(String deck, boolean national, Supplier<Set<String>> origins, Set<String> requiredOnly) {
+        if (!national && !STOCHASTICS.equals(deck)) return this;
+        var basis = origins.get();
+        // Both goals teach P(A|B). Keep the authored one whenever it counts, even as a preparation.
+        boolean alternative = STOCHASTICS.equals(deck) && !basis.contains(CONDITIONAL_PROBABILITY)
+                && basis.contains(TREE_AND_TABLE) && !requiredOnly.contains(TREE_AND_TABLE);
+        if (!national && !alternative) return this;
+        return new SrsCardScope(wholeDeck, cards, jointOrigins, countedOrigins, preparations,
+                national ? Set.copyOf(basis) : null, alternative);
+    }
+
+    /** Project only this edition of the question. The shared deck and the learner's card key stay intact. */
+    SrsCard project(SrsCard card) {
+        if (!useProbabilityAlternative || !"math_stoch_c01".equals(card.id())
+                || !card.understandingGoalIds().equals(List.of(CONDITIONAL_PROBABILITY))) return card;
+        return new SrsCard(card.id(), card.front(), card.back(), card.category(), card.tags(), List.of(TREE_AND_TABLE));
+    }
+
     boolean includes(SrsCard card) {
-        if (!wholeDeck && !cards.contains(card.id())) return true;
         var origins = card.understandingGoalIds();
+        if (nationalOrigins != null && Collections.disjoint(nationalOrigins, origins)) return false;
+        if (!wholeDeck && !cards.contains(card.id())) return true;
         if (origins.isEmpty()) return false;
         // Working with changes of speed can require a preparation alone. The extra card
         // tests a geometrical tangent, a performance of the full extension.

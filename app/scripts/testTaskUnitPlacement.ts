@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { prepareLandscapeEntries, type LandscapeEntry } from '../src/hooks/useLandscapes'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { isOrientationGoal, MOVED_TASK_RANK, type UiGoal } from '../src/goalTypes'
+import type { CompositionView } from '../src/utils/authoring/compositionViewAuthoring'
 import { selectCompositionViewExtensions, type ExtensionSelection } from '../src/utils/authoring/compositionViewLearningUnits'
 import { mergeViewUnitProjections, projectViewLearningUnits, viewUnitsAsCourse, type ProjectedViewUnit, type ViewUnitProjection } from '../src/utils/compositionViewUnits'
 import { applyCompositionViewProjection, applyPersonalCurriculumProjection } from '../src/utils/compositionViewRuntime'
@@ -30,6 +31,8 @@ import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import {
   checkViewLearningUnits, inProfileMergeOrder, projectSourceViewUnits, projectSourceViewUnitsBoth, repositoryUnitMaterials, taskUnitGraphFacts,
 } from './lib/viewLearningUnits'
+import { projectOutLearningUnits } from './learningUnitLayerProjection'
+import { replayMathCoursePrerequisites } from './mathDurationStagePlacementPolicy'
 import { collectViewLearningUnitFindings } from './lib/viewLearningUnitRules'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -878,10 +881,16 @@ for (const stem of ['gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'sekii-gk', 
 
 // 5. The projection applier equals the tree applier on the real views (Hessian Mathematics and Physics).
 const viewDir = (subjectFolder: string) => resolve(root, 'curricula/DE/Gymnasium/composition-views', subjectFolder)
+// The Hessian sections did not change. Check the bus task against both sets of prerequisites.
+const bus = '0c44524c-f617-5076-8acf-729cd5515c14'
+const math = landscapes.find(item => item.goals.some(goal => goal.id === bus))!
+const previousMath = replayMathCoursePrerequisites(projectOutLearningUnits(math),
+  read('app/scripts/config/math-course-prerequisite-replay-20261217.json'))
+const previousCatalog = new UnitGraph(landscapes.map(item => item === math ? previousMath : item))
 let views = 0
 for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/]] as const) {
   for (const file of readdirSync(viewDir(folder)).filter(name => pattern.test(name) && name.endsWith('.view.json')).sort()) {
-    const view = JSON.parse(readFileSync(resolve(viewDir(folder), file), 'utf8')) as View
+    const view = JSON.parse(readFileSync(resolve(viewDir(folder), file), 'utf8')) as CompositionView
     const landscape = landscapes.find(item => item.landscapeId === view.landscapeId)
     if (!landscape) continue
     const { learner } = projectSourceViewUnitsBoth(landscape, view, { graph: catalog, materials })
@@ -1014,7 +1023,19 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       assert.deepEqual(q4('0908a10d-9b8c-4c09-8e8f-04e236bd2af8'), ['stays', forms, forms], view.viewId)
       assert.deepEqual(q4('1ff9d055-70cd-52d7-98b1-4338bc1ee59a'), lk ? moves('he-upper-4-q4-3-further-topics') : null, view.viewId)
       assert.deepEqual(q4('99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd'), lkOnlyQ4(moves('he-upper-4-q4-2-problem-solving')), view.viewId)
-      assert.deepEqual(q4('0c44524c-f617-5076-8acf-729cd5515c14'), moves('he-upper-4-q4-2-modelling'), view.viewId)
+      // Plausibility and substitution now have to be ready directly. They belong to two other branches
+      // of Q4.2, so the common section moves up. The three scored skills remain unchanged.
+      const prior = projectSourceViewUnitsBoth(previousMath, view, { graph: previousCatalog, materials })
+        .learner.taskPlacement!.tasks.get(bus)
+      assert(prior, view.viewId)
+      assert.deepEqual([prior.rule, prior.sectionId, prior.unitId], moves('he-upper-4-q4-2-modelling'), view.viewId)
+      const modelling = ['4a630596-6e2f-593e-bac6-2a6d8fa58e2f', 'fb4dcd2a-a6a9-5371-a2fc-95348ee130e0']
+      assert.deepEqual(prior.examinedGoalIds, modelling, view.viewId)
+      assert.deepEqual(q4(bus), moves('he-upper-4-q4-2'), view.viewId)
+      assert.deepEqual(learner.taskPlacement!.tasks.get(bus)!.examinedGoalIds,
+        [...modelling, 'a41761f2-8ba8-5af4-87c1-eb5e4ab1d020', 'f0f9c084-631f-5c04-a1c2-93b6b548dd32'].sort(), view.viewId)
+      assert.deepEqual((math as SkillLandscape).goals.find(goal => goal.id === bus)!.examData?.coveredGoalIds,
+        ['ae2ca565-928d-55f4-b804-7155cf210120', ...modelling], view.viewId)
       assert.deepEqual(q4('1fcb56db-5e3f-57da-862d-f3bdf9984af2'), lk ? moves('he-upper-4-q4-2-modelling-comparison') : null, view.viewId)
       assert.deepEqual(q4('b9a501c4-9d74-5514-b77b-895980b89b1b'), lkOnlyQ4(moves('he-upper-4-q4-2-communication')), view.viewId)
       // The caterer task (decision W5) requires only 5836c821 and closes C4 in all eight views.

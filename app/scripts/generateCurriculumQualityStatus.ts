@@ -1,3 +1,4 @@
+import { midpointTask, nationalCoursePlacementIssues, nationalCourseTargets, nationalCourseViewIds, type NationalCourse } from './lib/nationalCourseEndpoints'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
 import { learningFlowStatus } from './lib/learningFlowInventory'
 import type { LearningFlowQuality } from './lib/learningFlowQuality'
@@ -898,6 +899,8 @@ export interface RouteProfile {
   compositionViewRoutePathMode?: 'visible-atomic'
   goalSelector: (goal: LearningGoal) => boolean
   clusterSelector: (goal: LearningGoal) => boolean
+  /** Earlier subject knowledge available on a route without moving its own assessment to the later stage. */
+  priorStageSupport?: (goal: LearningGoal) => boolean
   /** Broader inherited placement targets remain visible as scope-alignment debt. */
   inheritedStageTargetSelector?: (goal: LearningGoal) => boolean
   terminalCoursePaths?: ReadonlyMap<string, readonly string[]>
@@ -1208,7 +1211,9 @@ export const routeProfileDefinitions: RouteProfile[] = [
     profileId: 'canonical-math-sek2',
     landscapeId: CANONICAL_GYM_MATH_LANDSCAPE_ID,
     label: 'Sekundarstufe II',
-    motivationAnchorGoalIds: [CANONICAL_GYM_MATH_SEK2_MOTIVATION_GOAL_ID],
+    // The upper opening remains a selected goal. A chain begun in Sek I keeps its own subject anchor.
+    motivationAnchorGoalIds: [CANONICAL_GYM_MATH_SEK2_MOTIVATION_GOAL_ID, CANONICAL_GYM_MATH_SEK1_MOTIVATION_GOAL_ID],
+    priorStageSupport: isCanonicalGymMathSek1Goal,
     terminalAutonomyClusterIds: [...CANONICAL_GYM_MATH_SEK2_PRACTICE_CLUSTER_IDS, CANONICAL_GYM_MATH_SEK2_DIRECT_EVIDENCE_CLUSTER_ID],
     // These exams stand beside their respective goals in the subject catalog.
     terminalAutonomyGoalIds: [
@@ -1225,6 +1230,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
       '8c523d15-865e-5dcf-bf30-4bab96faab30',
       'c6ed91ff-81e9-5945-a40f-2febf34be21d',
       '9c63daa7-f20b-5434-8a48-6b3caa06719c',
+      // The harmonic series has its own LK task outside the historical practice folders.
+      '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3',
     ],
     // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
     // Keep the stage anchor and the complete route check for subject goals and assessments.
@@ -2091,9 +2098,9 @@ function evaluateRouteEndpointCompositionVisibility(
       .map((decision) => decision.goalId))
     : null
 
-  const viewEntries = (compositionViewFiles ?? readCompositionViewFilesForLandscapeId(profile.landscapeId))
+  const allViewEntries = (compositionViewFiles ?? readCompositionViewFilesForLandscapeId(profile.landscapeId))
     .map((file) => ({ file, view: normalizeCompositionView(loadJson<unknown>(file)) }))
-    .filter(({ view }) => view.landscapeId === profile.landscapeId
+  const viewEntries = allViewEntries.filter(({ view }) => view.landscapeId === profile.landscapeId
       && (view.scope.stage === profile.compositionViewStage || view.scope.stage === 'CrossStage'))
   const viewFiles = viewEntries.map(({ file }) => file)
 
@@ -2150,6 +2157,36 @@ function evaluateRouteEndpointCompositionVisibility(
   let minRequiredTerminalAutonomyGoals = Number.POSITIVE_INFINITY
   let maxRequiredTerminalAutonomyGoals = 0
   const selectedGoalIds = new Set(selectedGoals.map((goal) => goal.id))
+
+  // Check each authored national course before the separate Land compatibility audit.
+  // Read the actual rendered targets for every isolated stage and every full course.
+  const nationalSubject = profile.profileId === 'canonical-math-sek1' ? 'mathematik' : null
+  const nationalTargets = new Map<string, Map<string, string>>()
+  if (nationalSubject && (!compositionViewFiles || allViewEntries.some(({ view }) =>
+    !view.scope.jurisdiction && view.landscapeId === profile.landscapeId))) {
+    const plan = loadJson<NationalCourse>(resolve(repoRoot, `scripts/config/canonical-course-${nationalSubject}.json`))
+    const profiles = nationalCourseViewIds(nationalSubject)
+    for (const [viewId, key] of profiles) {
+      nationalTargets.set(viewId, nationalCourseTargets(nationalSubject, plan, key, ownGoalIds))
+    }
+    const scheduled = new Set([...nationalTargets.values()].flatMap(targets => [...targets.keys()]))
+    for (const [viewId, key] of profiles) {
+      const matches = allViewEntries.filter(({ view }) => view.viewId === viewId && view.landscapeId === profile.landscapeId)
+      if (!matches.length && compositionViewFiles) continue
+      if (matches.length !== 1) {
+        invalidNationalExposureFamilyScopes.push(`Missing or ambiguous national view: ${viewId}`)
+        continue
+      }
+      const { file, view } = matches[0]
+      const filters = typeof view.scope.courseProfile === 'string' ? [view.scope.courseProfile] : []
+      const rendered = collectRenderedAtomicGoalIdsFromCompositionView(
+        landscape, file, filters, false, 'CrossStage', [], canonicalCatalog,
+      )
+      invalidNationalExposureFamilyScopes.push(...nationalCoursePlacementIssues(
+        view, key, plan, nationalTargets.get(viewId)!, rendered, scheduled,
+      ))
+    }
+  }
 
   viewEntries.forEach(({ file, view }) => {
     const explicitSupportReferences = collectExplicitAtomicSupportReferences(view.rootNodes,
@@ -2427,6 +2464,10 @@ function evaluateRouteEndpointCompositionVisibility(
         // An explicit prerequisite-only exam is support, not a route endpoint.
         // A wholly missing exam still fails unless CPV-211's exact prerequisite
         // condition makes it inapplicable in this target projection.
+        // The entire J9 midpoint task moves to E2 with its assessed skill.
+        // The independent national check above requires both in GK and LK.
+        .filter(goal => !(nationalSubject === 'mathematik' && !viewJurisdiction
+          && nationalTargets.has(view.viewId) && goal.id === midpointTask))
         .filter((goal) => !mathSek1CurricularAtomicGoalIds
           || (jurisdictionStageTargetAuthorityGoalIds?.has(goal.id) && !explicitCourseSupportExclusions.has(goal.id)
             && !hasUnavailableCurricularAtomicAssessmentPrerequisite(goal,
@@ -6572,6 +6613,8 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
   inputs.readText(resolve(repoRoot, 'app/src/goalTypes.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/learningFlowQuality.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/nationalStageProjection.ts'))
+  inputs.readText(resolve(repoRoot, 'app/scripts/lib/nationalCourseEndpoints.ts'))
+  inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-mathematik.json'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/explicitAtomicRouteEndpoints.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/compositionStageRouteMembership.ts'))
   inputs.readText(resolve(repoRoot, 'app/src/utils/learnerCompositionScopeMatching.ts'))

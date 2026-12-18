@@ -47,6 +47,23 @@ def year_ownership(view):
     return ownership
 
 
+class CircuitSourceGraphTest(unittest.TestCase):
+    def test_harmonic_assessment_only_in_live_catalog(self):
+        root = "c01b1ce9-a667-4a46-b251-ec33ae602b15"
+        task = "2f4b2db0-c4e6-5229-bc51-6b6f189b21e3"
+        live = generator.GOALS.copy()
+        self.assertEqual(live[root]["contains"][-1], task)
+        self.assertIn(task, live)
+        with self.assertRaisesRegex(RuntimeError, "interrupted"):
+            with CIRCUITS.source_graph(generator.GOALS, generator.prerequisites):
+                for goals in (generator.GOALS, CIRCUITS.goals, CIRCUITS.previous):
+                    self.assertNotIn(task, goals)
+                    self.assertEqual(goals[root]["contains"], live[root]["contains"][:-1])
+                raise RuntimeError("interrupted")
+        self.assertEqual(list(generator.GOALS), list(live))
+        self.assertEqual(generator.GOALS, live)
+
+
 class HessenPhysicsEPhasePlacement(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -1130,6 +1130,25 @@ class PhysicsStageAuthoring(unittest.TestCase):
             "curricula/DE/Gymnasium/composition-views/physik/" + name)) for name in cls.views}
         cls.authorities = json.loads((authoring.ROOT / "scripts/generate_laender_physics_stage_views.memberships.json").read_text())["authorities"]
 
+    def test_math_course_cannot_restore_an_unneeded_or_remove_a_needed_preparation(self):
+        # The lower course no longer acquires negative powers. Natural
+        # powers still have a consumer in the full course.
+        for filename, prefix, retired in (("de-by-seki.view.json", "26f668a0", True),
+                                           ("de-by-gk.view.json", "d658e26a", False)):
+            with self.subTest(view=filename, goal=prefix):
+                altered = copy.deepcopy(self.views[filename])
+                rows = [node for node in authoring.graph.walk(altered["rootNodes"])
+                        if node.get("goalId", "").startswith(prefix)]
+                self.assertEqual(rows[0]["projectionRole"], "prerequisiteOnly")
+                if retired:
+                    self.assertFalse(any("acquisitionPlacement" in row for row in rows))
+                    rows[0]["acquisitionPlacement"] = True
+                else:
+                    acquired, = [row for row in rows if row.get("acquisitionPlacement")]
+                    del acquired["acquisitionPlacement"]
+                with self.assertRaises(ValueError):
+                    CIRCUITS.source(altered)
+
     def test_circuit_lessons_keep_each_learning_place_and_course_boundary(self):
         from generate_physics_circuit_places import AFTER, NEW_IDS, FLASH, FLASH_SECTION, PREPARATION, CAPACITOR, EQUATION, RESISTANCE, VOLTAGE
         graph = authoring.graph

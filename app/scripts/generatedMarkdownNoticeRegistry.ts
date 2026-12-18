@@ -312,6 +312,19 @@ const staticGeneratedStatusRows: GeneratedStatusRegistryRow[] = [
       'contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261216-path-a.profile.json',
       'curricula/DE/Gymnasium/input/',
     ],
+    regenerateWith: 'python3 -B scripts/generate_curriculum_source_verification_review.py --check --publication-candidate-v13-20261216-path-a',
+    historicalNoticeRegenerateWith: 'python3 -B scripts/generate_curriculum_source_verification_review.py --update --publication-candidate-v13',
+  },
+  {
+    artifactPaths: ['docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.3-candidate-20261217-course-map.md'],
+    generatedBy: 'scripts/generate_curriculum_source_verification_review.py',
+    role: 'Source verification and pending human reviews for the Mathematics 1.5 package candidate, using evidence profile 1.3.15.',
+    roleDe: 'Quelltextprüfung und offene menschliche Prüfungen für den Mathematik-Paketkandidaten 1.5 mit Nachweisprofil 1.3.15.',
+    sourceOfTruth: [
+      'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261217-course-map.review.json',
+      'contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261217-course-map.profile.json',
+      'curricula/DE/Gymnasium/input/',
+    ],
     regenerateWith: 'python3 -B scripts/generate_curriculum_source_verification_review.py --update --publication-candidate-v13',
   },
   {
