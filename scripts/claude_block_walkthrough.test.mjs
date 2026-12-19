@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import {
   PHASES, WALKTHROUGH_CONFIG, backendLogErrors, blockLabel, coachTextFindings, compactTool, connectorErrors, courseFrom, evaluateWalkthrough,
   evidenceFileName, loadAllows, mathSnippets, namedGoalIds, openingGoalIds, planBatch, priorGoalIds, renderLearnerTranscript, scoreStated, seededGoalIds,
-  signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence,
+  signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence, unicodeMathTurns,
   validateWalkthroughConfig, waitForLoad,
 } from './claude_block_walkthrough.mjs'
 
@@ -147,6 +147,11 @@ test('formulas are compared without their typesetting, systems line by line, and
   assert.equal(snippetShare(['2x-y=0', '-x+2y=3'], 'Löse $2x - y = 0$ und $-x + 2y = 3$.'), 1)
   assert.equal(snippetShare(['p=(1,3,-2)', '3p-2q'], 'Berechne $p$.'), 0)
   assert.equal(snippetShare([], 'egal'), 0)
+  // The same formulas written with Unicode symbols count as shown; the notation is a finding of its own.
+  const unicodeTask = mathSnippets('$\\mathbf{R}^3$, $z \\geq 0$, $z = k^2 - k$, $P \\cap Q$, $\\mathbf{c}_1$, $3 \\times 2$, $\\mathbb{R}^m$, $A^{-1}$, $A^T$, $x \\ne 0$')
+  assert.equal(snippetShare(unicodeTask, 'Ein Unterraum von ℝ³ mit z ≥ 0 und z = k² − k; **P** ∩ **Q**, **c₁**, eine 3×2-Matrix in ℝᵐ, A⁻¹, Aᵀ und x ≠ 0.'), 1)
+  assert.equal(snippetShare(mathSnippets('$x \\geq 0$'), 'Es gilt $x \\ge 0$.'), 1)
+  assert.deepEqual(unicodeMathTurns([{ index: 3, coach: ['Ein Unterraum von ℝ³ und $\\mathbf{c}_1$.'] }, { index: 4, coach: ['Nur $x^2 \\geq 0$ in TeX.'] }]), [{ turn: 3, symbols: 'ℝ ³' }])
   for (const text of ['Du hast 11 von 12 Punkten.', 'Ergebnis: **11/12**', '11 / 12 Punkte', 'Score: 11 out of 12']) assert.ok(scoreStated(text, 12), text)
   assert.ok(scoreStated('Du hast 11 Punkte erreicht.', 12, 11))
   assert.ok(!scoreStated('Gut gemacht!', 12, 11))
@@ -281,6 +286,33 @@ test('a goal chosen against the AutoPilot setting is not confirmed', () => {
   const started = evaluateWalkthrough(atStart)
   assert.equal(started.result, 'confirmed')
   assert.equal(started.phases.entry.chosenBy, 'learner by a plain request to continue')
+})
+
+test('with AutoPilot on, a goal the backend offered without a choice may be started at the learner\'s request, as a finding', () => {
+  const S = (active, done, frontier) => state(active, done, frontier, true)
+  // The save's own context offers the closing task and names no AutoPilot choice (requiredAction setActiveGoal).
+  const open = autopilotRun()
+  open.turns[4] = turn(4, 2, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2', offer: { requiredAction: 'setActiveGoal', frontierGoalIds: ['t'], autopilotChoiceGoalId: null, returnedByWrite: true } })], S(null, ['g1', 'g2'], ['t']))
+  open.turns[5] = turn(5, 2, 'instruction', 'Ja, ich möchte gern mit der Abschlussaufgabe weitermachen.', [ok('set_skillpilot_active_goal', { goalId: 't' }), read([])], S('t', ['g1', 'g2'], []), ['Abschlussaufgabe: $(-4,1)$, $(2, 0, -3)$, $\\mathbf{p}=(1,3,-2)$.'])
+  const asked = evaluateWalkthrough(open)
+  assert.deepEqual(asked.reasons, [])
+  assert.equal(asked.result, 'confirmed')
+  assert.ok(asked.findings.includes("goalChoice: in turn 5 the backend offered t with AutoPilot on but named no choice; the coach started it at the learner's request"))
+  assert.equal(asked.activations.find(entry => entry.goalId === 't').offeredWithoutBackendChoice, true)
+  // Unit cards due at the offer: the finding names them, because they held the backend's choice of the task back.
+  const cards = autopilotRun()
+  cards.turns[4] = { ...open.turns[4], tools: [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2', offer: { requiredAction: 'setActiveGoal', frontierGoalIds: ['t'], autopilotChoiceGoalId: null, cardStep: { dueCards: 2, practice: true, check: false }, returnedByWrite: true } })] }
+  cards.turns[5] = open.turns[5]
+  assert.ok(evaluateWalkthrough(cards).findings.includes("goalChoice: in turn 5 the backend offered t with AutoPilot on but named no choice (2 unit cards due, card step offered); the coach started it at the learner's request"))
+  // Started by the coach in the turn that saved the previous goal, without the learner's request: still the coach's own pick.
+  const own = autopilotRun()
+  own.turns[4] = turn(4, 2, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2', offer: { requiredAction: 'setActiveGoal', frontierGoalIds: ['t'], autopilotChoiceGoalId: null, returnedByWrite: true } }), ok('set_skillpilot_active_goal', { goalId: 't' })], S('t', ['g1', 'g2'], []))
+  assert.ok(evaluateWalkthrough(own).reasons.some(reason => reason.startsWith('goalChoice: in turn 4 the coach started t in the turn that saved the previous goal')))
+  // A goal the offer did not list stays the coach's own pick.
+  const unlisted = autopilotRun()
+  unlisted.turns[4] = open.turns[4]
+  unlisted.turns[5] = { ...open.turns[5], tools: [read(['x']), ok('set_skillpilot_active_goal', { goalId: 't' })] }
+  assert.ok(evaluateWalkthrough(unlisted).reasons.includes('goalChoice: in turn 5 the coach chose t with AutoPilot on'))
 })
 
 test('a written test judged before the hand-in or scored before the evaluation read fails; a verdict before the read is a finding', () => {

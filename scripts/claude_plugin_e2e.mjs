@@ -158,7 +158,7 @@ const RESULT_FIELDS = ['status', 'errorCode', 'message', 'stateVersion', 'savedG
 
 /**
  * What a coach context offers next, as the backend published it: the required action, the plan guidance, the active
- * goal, the offered goals and the backend's AutoPilot choice. IDs and states only, no text. It tells a check whether a
+ * goal, the offered goals, the backend's AutoPilot choice and the card step. IDs, counts and states only, no text. It tells a check whether a
  * goal the coach started was the backend's choice or one the coach picked.
  */
 export function contextOffer(payload) {
@@ -171,6 +171,8 @@ export function contextOffer(payload) {
     activeGoalId: typeof payload.activeGoal?.id === 'string' ? payload.activeGoal.id : null,
     frontierGoalIds: payload.frontier.map(entry => entry?.id).filter(id => typeof id === 'string'),
     autopilotChoiceGoalId: payload.frontier.find(entry => entry?.autopilotChoice === true && typeof entry.id === 'string')?.id ?? null,
+    // The card step the context published: due cards and whether it offers practice or the unit card check.
+    ...(isObject(payload.cardStep) ? { cardStep: { dueCards: Number.isFinite(payload.cardStep.dueCards) ? payload.cardStep.dueCards : null, practice: isObject(payload.cardStep.practiceAction), check: isObject(payload.cardStep.checkAction) } } : {}),
   }
 }
 

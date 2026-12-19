@@ -27,7 +27,7 @@ import { checkedSources, childEnvironment, compareVersions, readBackendState, re
 import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY } from './claude_plugin_e2e_assertions.mjs'
 import {
   CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
-  backendLogErrors, backendLogOffset, backendLogSince, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
+  backendLogErrors, backendLogOffset, backendLogSince, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
   evidenceDirectoryOf, examProblems, examReview, examSnippets, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation, namedGoalIds,
   learnerContinues, mastered, readCourse, readJson, registeredFiles, root, runBindings, scoreStated, sha, turnContext, unique,
   validateWalkthroughConfig, waitForLoad, writeState,
@@ -192,6 +192,8 @@ export function evaluateWalk(run) {
   for (const activation of activations) {
     const problem = choiceProblem(activation, autoPilot)
     if (problem) reasons.push(problem)
+    const finding = choiceFinding(activation, autoPilot)
+    if (finding) findings.push(finding)
   }
 
   // Every result the walk stored: its turn, whether the coach saved it, and after what the learner wrote.
