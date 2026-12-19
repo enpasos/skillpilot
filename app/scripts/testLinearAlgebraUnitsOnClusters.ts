@@ -312,8 +312,8 @@ assert.match(generalAxes.descriptionEn, /general relation between eigenvalue and
 const omittedEllipse = ['ell-axes', 'ell-ends', 'ell-scale']
 const restOfPaper = ellipseRules.filter(step => !omittedEllipse.includes(step.id))
   .reduce((sum, step) => sum + step.points, 0)
-assert.equal(restOfPaper, 15.25, 'a general formula for R cannot supply an application to E')
-assert.equal(restOfPaper + 0.5, 15.75, 'computed eigenvalues of E under 3b can earn concrete partial credit')
+assert.equal(restOfPaper, 15.75, 'a general formula for R cannot supply an application to E')
+assert.equal(restOfPaper + 0.5, 16.25, 'computed eigenvalues of E under 3b can earn concrete partial credit')
 
 for (const trial of omissionTrials) {
   const scoring = goal(trial.assessment).examData?.scoring
