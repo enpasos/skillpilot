@@ -918,16 +918,17 @@ function showOverview(o,algebra=false) {
     </div>
     <div class="panel">
       <div class="split"><h2>Arbeit und Tempo</h2><label>Zieldatum <input type="date" id="deadline"></label></div>
-      <table id="pace"><thead><tr><th>Arbeit</th><th>Da</th><th>Offen</th><th>Letzte 7 Tage</th><th>Nötig je Woche</th></tr></thead><tbody></tbody></table>
+      <table id="pace"><thead><tr><th>Arbeit</th><th>Da</th><th>Offen</th><th>${o.reset?'Seit '+date(o.reset,{day:'numeric',month:'short'}):'Letzte 7 Tage'}</th><th>Nötig je Woche</th></tr></thead><tbody></tbody></table>
       <p class="small footnote" id="pace-note"></p>
       <details class="small footnote" id="counting"><summary>${arrow}Wie wird gezählt?</summary>
         ${algebra?`<p>Ein Baustein hat M9, wenn alle fünf Kriterien erfüllt sind. „Alle Teile da“ heißt, dass die freigegebene Aufgabe genau den Lernzielen des Bausteins zugeordnet ist und es für jedes Ziel Karten oder eine begründete Ausnahme gibt.</p>
         <p>Kriterium 2 wird berechnet. Der Kurs benennt für jede Abschlussaufgabe ihre unverzichtbaren Leistungen. Lässt man eine davon aus, bleibt man unter der Bestehensgrenze, auch wenn alles andere stimmt. Jedes geprüfte Lernziel braucht mindestens eine solche Leistung, und die Grenze liegt bei höchstens 85 % der Punkte.</p>
         <p>Die Kriterien 1, 3, 4 und 5 sind aufgezeichnete Belege. Jeder gilt nur für den Stand, den er gelesen hat: Ziele, Leitfrage, Abschlussaufgabe mit Bewertung und benannten Leistungen, Karten. Ändert sich daran etwas, ist der Beleg veraltet. Die Lesung des Lernwegs gilt außerdem nur für das ausgewiesene Vorwissen.</p>
-        <p>Gezählt wird der ${githubLink('https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/building-block-quality-status.json','zentrale Bericht')}, und nur, solange alle seine Eingaben zum gemessenen Stand passen. Ein Übungslink oder ein Prüfungsdialog allein belegt kein Kriterium.</p>`:`
+        <p>Gezählt wird der ${githubLink('https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/building-block-quality-status.json','zentrale Bericht')}, und nur, solange alle seine Eingaben zum gemessenen Stand passen. Ein Übungslink oder ein Prüfungsdialog allein belegt kein Kriterium.</p>
+        <p>Die Veränderung vergleicht den Stand auf main mit dem vor sieben Tagen. Nach einem neuen Zuschnitt ist der erste Stand des neuen Zuschnitts der Vergleich, ab demselben Tag. Was am Vergleichstag noch nicht belegt war, zählt dort als null.</p>`:`
         <p>Jeder Baustein zählt einmal. „Alle Teile da“ heißt, dass auf main eine Aufgabe genau dieselben Ziel-IDs prüft, mindestens eine Karte zugeordnet ist und jedes Ziel eine Übung hat. Auch eine Teilaufgabe zählt als Anfang.</p>
         <p>Von den ${num(rows[1][2])} Bausteinen mit gleichen Prüfziel-IDs haben ${num(sum(b=>!!b.released))} eine freigegebene Aufgabe. Ob die Aufgabe zum Kurs passt, eine Rückwärtsfrage und eine Deutung enthält und die Karten ausreichen, bleibt fachlich zu prüfen. Lokale Aufgaben zählen nie.</p>
-        <p>Die Veränderung ist der Saldo auf der Hauptlinie von main. Beide Stände werden mit derselben Bausteinliste verglichen. Das gewählte Datum dient zum Rechnen. Eine belastbare Terminprognose braucht genügend Abnahmen.</p>`}
+        <p>Die Veränderung ist der Saldo auf der Hauptlinie von main seit dem Stand vor sieben Tagen, nach einem neuen Zuschnitt seit dessen erstem Stand. Beide Stände werden mit derselben Bausteinliste verglichen. Das gewählte Datum dient zum Rechnen. Eine belastbare Terminprognose braucht genügend Abnahmen.</p>`}
       </details>
     </div>
     <div class="panel">
@@ -965,8 +966,8 @@ function showOverview(o,algebra=false) {
     }).join('')
     $('pace-note').textContent = (algebra?'Abschluss noch nicht abschätzbar. Das Zieldatum dient nur zur Berechnung des Wochenbedarfs. ':'') +
       (!(days>0) && (!algebra || input.value)?'Bitte ein künftiges Datum wählen. ':'') +
-      (o.reset?'Neuer Zuschnitt. Die Messung beginnt am '+date(o.reset,{dateStyle:'long'})+' neu. ':'') +
-      (delta?'Saldo auf main'+(o.since?' seit '+date(o.since):'')+'. Der Wochenbedarf ist aufgerundet.':'Noch kein vergleichbarer Sieben-Tage-Stand.')
+      (o.reset?'Neuer Zuschnitt am '+date(o.reset,{dateStyle:'long'})+': verglichen wird mit dem ersten Stand des neuen Zuschnitts auf main. ':'') +
+      (delta?'Saldo auf main'+(o.since?' seit '+date(o.since):'')+'. Jede Verbesserung zählt, sobald sie auf main ist. Der Wochenbedarf ist aufgerundet.':'Noch kein Vergleichsstand auf main.')
   }
   input.oninput=()=>{
     deadline=input.value

@@ -378,6 +378,12 @@ try {
     await page.locator('#overview [data-block=c]').click()
     assert.match(await page.locator('#block-info').innerText(),/0 im Katalog, 2 geplant/)
     assert.equal(await deadline.inputValue(),'2026-12-24')
+    assert.match(await pace.locator('thead').innerText(),/Letzte 7 Tage/)
+    // After a recut the change column counts at once from the first state of the new cut.
+    Object.assign(response.overview,{reset:'2026-12-18',since:'2026-12-18'})
+    await page.evaluate(()=>refresh())
+    assert.match(await pace.locator('thead').innerText(),/Seit 18\. Dez\./)
+    assert.match(await page.locator('#pace-note').innerText(),/Neuer Zuschnitt am 18\. Dezember 2026.*seit 18\. Dezember/s)
     await fits()
     await page.close()
   }

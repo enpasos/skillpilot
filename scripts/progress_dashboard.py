@@ -1284,8 +1284,7 @@ def report(plan, head, now=None):
     try:
         attach_checks(timeline, objects)
         goals = learning_goals(log, objects.read, git, now, BERLIN)
-        overall = overview(head, datetime.fromtimestamp(now, BERLIN).date(), snapshot("home").get("overview"),
-                           ROOT / PREVIEW, git, tree, objects)
+        overall = overview(head, datetime.fromtimestamp(now, BERLIN).date(), ROOT / PREVIEW, git, tree, objects)
         algebra = linear_algebra(head, datetime.fromtimestamp(now, BERLIN).date(), git, objects)
         schedule_source = objects.read(f"{head}:{SPRINTS.relative_to(ROOT).as_posix()}")
     finally:

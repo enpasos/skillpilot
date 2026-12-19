@@ -238,10 +238,14 @@ def linear_algebra(head, today, git, objects):
         commit, timestamp = line.split()
         prior = objects.read(f"{commit}^1:{CATALOG}")
         if not prior or scope(json.loads(prior)) != current:
-            result["reset"] = datetime.fromtimestamp(int(timestamp), BERLIN).date().isoformat()
-            return result
+            # A recut since the reference day: compare at once with the first main state of the new cut.
+            start = datetime.fromtimestamp(int(timestamp), BERLIN).date().isoformat()
+            result.update(reset=start, since=start)
+            base = commit
+            break
     old = measure(base, git, objects)
     if old:
-        result["delta"] = [a-b if a is not None and b is not None else None
-                           for a, b in zip(totals(result), totals(old))]
+        # Before the block report reached main no block was shown to meet a criterion, so its arrival counts.
+        before = [0 if value is None else value for value in totals(old)]
+        result["delta"] = [a-b if a is not None else None for a, b in zip(totals(result), before)]
     return result
