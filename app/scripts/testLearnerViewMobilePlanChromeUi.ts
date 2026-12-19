@@ -614,6 +614,9 @@ try {
   await activeGoalBanner.getByText('You are learning · Mathematics', { exact: true }).waitFor()
 
   await page.setViewportSize({ width: 1280, height: 900 })
+  // React moves the start link from the content into the outline after resize.
+  // Wait for that move before measuring either column.
+  await sidebar.getByTestId('learner-start-page').waitFor({ state: 'visible' })
   const desktopActiveBox = await activeGoalBanner.boundingBox()
   const desktopSelectedBox = await selectedGoal.boundingBox()
   const desktopProgressBox = await learningProgress.boundingBox()

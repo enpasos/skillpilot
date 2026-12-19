@@ -434,6 +434,12 @@ jobs:
           python -B ../scripts/test_ci_checkout_disk_reserve.py
       - name: Validate Schemas
         run: cd .. && python scripts/validate_schemas.py
+      # The printable sheets of the idea comics are printed with the goal-book Chromium.
+      - name: Use Ubuntu package sources
+        uses: ./.github/actions/ubuntu-apt
+      - name: Install pinned Playwright Chromium
+        timeout-minutes: 10
+        run: npx --no-install playwright install --with-deps chromium
       - name: Test the idea comics as they are published
         run: python -B ../scripts/test_comic_site.py
 
@@ -1153,11 +1159,16 @@ jobs:
   backend-ci:
     needs: route
     if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'backend-ci') }}
-    name: ${{ matrix.partition == 'remainder' && 'backend-ci' || 'Backend assessment tests' }}
+    name: ${{ matrix.shard != 'default' && format('Backend tests · {0}', matrix.shard) || matrix.partition == 'remainder' && 'backend-ci' || 'Backend assessment tests' }}
     strategy:
       fail-fast: false
       matrix:
         partition: [remainder, assessment]
+        shard: [default, motion-a, motion-b, replay]
+        exclude:
+          - { partition: remainder, shard: replay }
+          - { partition: assessment, shard: motion-a }
+          - { partition: assessment, shard: motion-b }
     runs-on: ubuntu-latest
     env:
       ORG_GRADLE_PROJECT_backendExcludePublishedCatalog: 'true'
@@ -1187,6 +1198,9 @@ jobs:
           test "${#archives[@]}" -eq 1
           node scripts/openai_dialog_eval.mjs check --zip "${archives[0]}"
           echo "SKILLPILOT_OPENAI_TEST_ZIP=${archives[0]}" >> "${GITHUB_ENV}"
+      - name: Check backend shard coverage rules
+        if: matrix.partition == 'remainder' && matrix.shard == 'default'
+        run: python3 -B ../scripts/test_backend_test_shards.py
       - name: Test backend CI failure prioritization
         if: matrix.partition == 'remainder'
         run: python3 -B ../scripts/test_run_backend_ci.py
@@ -1197,26 +1211,29 @@ jobs:
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/skillpilot-backend-ci/failed-test-selectors.json
-          key: backend-failures-v4-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: backend-failures-v5-${{ matrix.shard }}-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            backend-failures-v4-${{ runner.os }}-${{ github.ref }}-
+            backend-failures-v5-${{ matrix.shard }}-${{ runner.os }}-${{ github.ref }}-
       # Complementary selectors on the original complete CI checkout and runtime resources.
       - name: Run backend tests
         if: matrix.partition == 'remainder'
         id: backend-tests
         env:
+          ORG_GRADLE_PROJECT_backendTestShard: ${{ matrix.shard }}
           BACKEND_FAILURE_MANIFEST: ${{ runner.temp }}/skillpilot-backend-ci/failed-test-selectors.json
         run: python3 -B ../scripts/run_backend_ci.py --forks 3 --manifest "${BACKEND_FAILURE_MANIFEST}" --partition remainder
       - name: Run backend assessment tests
+        env:
+          ORG_GRADLE_PROJECT_backendTestShard: ${{ matrix.shard }}
         if: matrix.partition == 'assessment'
         run: ./gradlew test --rerun --console=plain -PbackendTestForks=3 -PbackendTestPartition=assessment
       - name: Verify backend test partition
-        run: python3 -B ../scripts/verify_backend_test_partition.py ${{ matrix.partition }} build/test-results/test
+        run: python3 -B ../scripts/verify_backend_test_partition.py ${{ matrix.partition }} build/test-results/test --shard "${{ matrix.shard }}"
       - name: Retain backend assessment test evidence
         if: ${{ always() && !cancelled() && matrix.partition == 'assessment' }}
         uses: actions/upload-artifact@v6
         with:
-          name: assessment-completion-ordinary-${{ github.sha }}-${{ github.run_id }}
+          name: assessment-completion-ordinary-${{ matrix.shard }}-${{ github.sha }}-${{ github.run_id }}
           path: |
             backend/build/test-results/test/TEST-*.xml
             backend/build/reports/tests/test/
@@ -1228,7 +1245,7 @@ jobs:
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/skillpilot-backend-ci/failed-test-selectors.json
-          key: backend-failures-v4-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: backend-failures-v5-${{ matrix.shard }}-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify Claude direct-install beta publication
         if: matrix.partition == 'remainder'
         working-directory: .

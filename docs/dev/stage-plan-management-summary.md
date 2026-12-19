@@ -4,6 +4,14 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 18. Dezember 2026 – Vom Losgewinn zur Zahl der Versuche
+
+**Drei Bausteine zählen im Sprint.** Für den Vergleich von Spielen, die Binomialformel und Trefferbereiche liegen Aufgaben, Übungen, Karten und eine unabhängige Abnahme vor. Die [fachliche Prüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md) bestätigt auch Gewinnverteilung und Versuchszahl. Bei beiden ist der Verzicht auf Lernkarten begründet. Der Gesamtblick verlangt bislang mindestens eine Karte je Baustein.
+
+**Was können Lernende zeigen?** Sie erklären, warum ein Spiel mit kleinerer Verlustchance stärker schwanken kann. Sie begründen, warum für mindestens drei Keimlinge mit 90 Prozent Sicherheit 18 Samen reichen und 17 zu wenig sind.
+
+**Wo stockt der Weg?** Nach der bestandenen Aufgabe zur Versuchszahl steht der Baustein bei zwei von drei Zielen. Die Lernansicht zählt schon in Q2 eine Abituraufgabe aus Q4 mit. Im lokalen Chatversuch mit dem ganzen Ordner „Gewinne und Trefferzahlen“ verlangt AutoPilot in beiden Kursen die Standardabweichung bei Trefferzahlen, bevor ihre Bedeutung geklärt ist. Bei gemeinsamer Auswahl beider Schulstufen zeigt die Lernkarte noch eine leere Übung zur Binomialformel.
+
 ## 18. Dezember 2026 – Physik ohne Land
 
 **Neu abgenommen** sind null Bausteine. Die fünf Sichten ordnen 503 Fachziele in 215 Bausteinen. Acht weitere Ziele sind vorgeschlagen.

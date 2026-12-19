@@ -5,7 +5,7 @@ import copy
 import gzip
 import hashlib
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 import unittest
 from unittest.mock import patch
 
@@ -70,26 +70,181 @@ def seki_backward_demands(n, view, configured):
     return found
 
 
+class MathematicsPathBReplayTest(unittest.TestCase):
+    def test_only_the_two_reviewed_applications_gain_their_preparations(self):
+        from math_course_predecessor import _restore_application_preparations, _sha256
+        late = 'da541e89-01bf-5d65-895d-c1bb86793e1f'
+        sample = '1462c189-8679-5f32-bf58-6e81e99e4635'
+        events = '71d1fd4d-8471-5f25-94a0-4c531a74783c'
+        choices = '1b67aeb4-2a55-531f-94da-283b4e3df5f1'
+        old = [dict(id=late, requires=['a'], examData=dict(coveredGoalIds=['a'])),
+               dict(id=sample, requires=['b']), dict(id=events), dict(id=choices)]
+        current = [dict(old[0], requires=['a', events]), dict(old[1], requires=['b', choices]), *old[2:]]
+
+        def restore(rows, **override):
+            # Re-pin both live goals. Only the predecessor may bind everything else.
+            change = dict(currentSha256ByGoalId={g['id']: _sha256(g) for g in rows[:2]},
+                          previousCatalogSha256WithoutLearningUnits=_sha256(dict(goals=old)))
+            copy_of_catalog = dict(goals=copy.deepcopy(rows))
+            _restore_application_preparations(copy_of_catalog, dict(change, **override))
+            return copy_of_catalog['goals']
+
+        self.assertEqual(restore(current), old)
+        for key, preparation in enumerate((events, choices)):
+            goal = current[key]
+            for needs in (old[key]['requires'], goal['requires'][::-1], [*goal['requires'], preparation],
+                          ['a', 'b', preparation], [goal['requires'][0], (choices, events)[key]]):
+                with self.assertRaisesRegex(ValueError, 'Path B application'):
+                    restore([*current[:key], dict(goal, requires=needs), *current[key + 1:]])
+        with self.assertRaisesRegex(ValueError, 'Path B applications do not restore'):
+            restore([dict(current[0], examData=dict(coveredGoalIds=['a', events])), *current[1:]])
+        for override in (dict(currentSha256ByGoalId={late: _sha256(current[0])}), dict(other='unexpected'),
+                         dict(currentSha256ByGoalId={late: _sha256(current[0]), sample: _sha256(old[1])})):
+            with self.assertRaisesRegex(ValueError, 'Path B application'):
+                restore(current, **override)
+
+    def test_only_versioned_distribution_images_restore_the_original_urls(self):
+        from math_course_predecessor import _restore_path_b_visualizations, _sha256
+        old = dict(provider='P', description='D', altText='A', license='L')
+        new = {key: value + '2' for key, value in old.items()}
+        before, current, links = [], [], {}
+        for key, suffix in (('5927ca6a-91d5-4541-84e9-833bbb2cd7df', 'png'),
+                            ('837b015a-c2a2-5f31-831c-ae16ee2ee6ce', 'png'),
+                            ('d8305a49-6d45-52aa-ab88-9163c3b9f198', 'jpg')):
+            base = f'/assets/goal-visualizations/mathematik/{key}/{key}'
+            common = dict(type='goal-visualization', resourceType='image', role='primary', skillpilotId=key)
+            link = dict(common, url=base + '.verteilungen-20261218.png', **new)
+            before.append(dict(id=key, resourceLinks=[dict(common, url=f'{base}.{suffix}', **old)]))
+            current.append(dict(id=key, resourceLinks=[link]))
+            links[key] = dict(currentSha256=_sha256(link), previous=old)
+        change = dict(links=links, previousCatalogSha256WithoutLearningUnits=_sha256(dict(goals=before)))
+        restored = dict(goals=copy.deepcopy(current))
+        _restore_path_b_visualizations(restored, change)
+        self.assertEqual(restored['goals'], before)
+        for goal, original in zip(current, before, strict=True):
+            key = goal['id']
+            modified = dict(goal['resourceLinks'][0], url=original['resourceLinks'][0]['url'])
+            rows = [dict(g, resourceLinks=[modified]) if g['id'] == key else g for g in current]
+            for goals, pin in ((rows, dict(currentSha256=_sha256(modified), previous=old)),
+                               (current, dict(links[key], previous=dict(old, url=modified['url'])))):
+                with self.assertRaisesRegex(ValueError, 'Path B visualization:'):
+                    _restore_path_b_visualizations(dict(goals=copy.deepcopy(goals)),
+                                                   dict(change, links={**links, key: pin}))
+
+    def test_only_reviewed_edits_restore_the_earlier_edition(self):
+        from math_course_predecessor import _before_path_b, _sha256
+        root = dict(id='c01b1ce9-a667-4a46-b251-ec33ae602b15', type='cluster', contains=['skill'])
+        deck = dict(id='4eefbd04-9e49-41ea-a087-9ad6ac71ec5a', type='atomic', nodeKind='memory',
+                    tags=['srs-deck', 'memorization'], extendedData={})
+        stoch = dict(deck, id='ffbdd7a9-45c6-54f1-988c-58256ca05eeb')
+        text = dict(description='Alt', descriptionEn='Old', requires=[])
+        skill = dict(id='skill', type='atomic', **text)
+        coefficient = 'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a'
+        variable = '5927ca6a-91d5-4541-84e9-833bbb2cd7df'
+        chain = dict(id='837b015a-c2a2-5f31-831c-ae16ee2ee6ce', type='atomic', requires=[coefficient])
+        moments = dict(id='6053aeda-84f7-4c2c-98d7-1753a7e26dcc', type='atomic', requires=[variable])
+        binomial = '66f432e9-22d3-51a9-8787-35f91db30616'
+        normal = '8c32d941-b51c-5663-951c-a610f8900f76'
+        approximation = dict(id='44dba16e-2e86-56be-974b-a62093ef9211', type='atomic', requires=[binomial, normal])
+        original = [chain['id'], binomial, normal, coefficient, variable, moments['id']]
+        exam = dict(reviewStatus='released', coveredGoalIds=[*original, 'extra'], points=12)
+        task = dict(id='9cf020ee-4f6b-554e-97d6-eca3e2aabe99', type='atomic', contains=[],
+                    requires=original, examData=exam)
+        reduced = dict(task, requires=[chain['id'], approximation['id'], moments['id']])
+        change = dict(goalId=task['id'], previousRequires=original, currentSha256=_sha256(reduced))
+        old = dict(goals=[root, skill, deck, chain, moments, task, stoch, approximation])
+        updated = dict(skill, description='Neu', descriptionEn='New', requires=['input'])
+        regular = 'srs-deck-rule:regular:math_seki_c13'
+        covered = f"srs-deck-rule:covered:math_seki_c13:{stoch['id']}:math_stoch_c06"
+        cards = dict(deck, tags=['srs-deck', regular, 'memorization', covered])
+        origins = dict(stoch, tags=stoch['tags'] + [f'srs-deck-rule:regular:math_stoch_c{n}'
+                                                   for n in ('04', '06', '13', '14', '15')])
+        first, last = (dict(id=key, type='atomic', nodeKind='exam', contains=[],
+                            examData=dict(reviewStatus='released', coveredGoalIds=['skill'])) for key in ('a', 'b'))
+        parent = dict(root, contains=['skill', 'a', 'b'])
+        path = dict(previousCatalogSha256WithoutLearningUnits=_sha256(old),
+                    assessments=[dict(goalId=t['id'], releasedSha256=_sha256(t)) for t in (first, last)],
+                    distributionAssessment=change,
+                    skills={'skill': dict(currentSha256=_sha256(updated), previous=text)},
+                    decks={deck['id']: _sha256(cards), stoch['id']: _sha256(origins)})
+        rows = [parent, updated, cards, chain, moments, reduced, origins, approximation, first, last]
+
+        def replay(goals, **override):
+            live = dict(goals=goals)
+            delta = dict(currentCatalogSha256WithoutLearningUnits=_sha256(live), pathB=dict(path, **override))
+            return _before_path_b(live, delta)
+
+        inputs = copy.deepcopy((rows, path))
+        self.assertEqual(replay(rows), old)
+        self.assertEqual((rows, path), inputs)
+        for pos, replacement in ((0, root), (0, dict(parent, contains=['skill', 'b', 'a'])),
+                                 (1, dict(updated, descriptionEn='Changed')), (1, dict(updated, requires=[])),
+                                 (2, dict(cards, tags=[*deck['tags'], regular, covered])),
+                                 (3, dict(chain, requires=[])), (4, dict(moments, requires=[coefficient])),
+                                 (5, dict(reduced, title='Changed')), (6, dict(origins, title='Changed')),
+                                 (8, last), (9, dict(last, title='Changed'))):
+            with self.assertRaisesRegex(ValueError, 'Path B'):
+                replay([*rows[:pos], replacement, *rows[pos + 1:]])
+        for rules in ([regular], [regular, covered, regular], [regular, covered + '0'],
+                      [regular, covered, 'srs-deck-rule:other']):
+            changed = dict(cards, tags=deck['tags'] + rules)
+            with self.assertRaisesRegex(ValueError, 'Path B deck'):
+                replay([*rows[:2], changed, *rows[3:]], decks={**path['decks'], deck['id']: _sha256(changed)})
+        for invalid in (None, dict(change, goalId='other'), dict(change, examData=exam),
+                        dict(change, previousRequires=[*original, variable]),
+                        dict(change, previousRequires=[key for key in original if key != variable])):
+            with self.assertRaisesRegex(ValueError, 'Path B distribution'):
+                replay(rows, distributionAssessment=invalid)
+        for missing in (binomial, normal):
+            broken = dict(approximation, requires=[key for key in approximation['requires'] if key != missing])
+            with self.assertRaisesRegex(ValueError, 'Missing Mathematics Path B distribution prerequisite via'):
+                replay([*rows[:7], broken, *rows[8:]])
+        # Re-pinning the live task cannot authorize editing coverage, marks or another edge.
+        for modified in (task, dict(reduced, requires=reduced['requires'][::-1]),
+                         dict(reduced, requires=[chain['id'], moments['id']]),
+                         dict(reduced, requires=[chain['id'], binomial, normal, moments['id']]),
+                         dict(reduced, requires=[chain['id']]), dict(reduced, requires=[*reduced['requires'], 'extra']),
+                         dict(reduced, examData=dict(exam, coveredGoalIds=reduced['requires'])),
+                         dict(reduced, examData=dict(exam, coveredGoalIds=original)),
+                         dict(reduced, examData=dict(exam, points=11))):
+            with self.assertRaisesRegex(ValueError, 'Path B'):
+                replay([*rows[:5], modified, *rows[6:]],
+                       distributionAssessment=dict(change, currentSha256=_sha256(modified)))
+        for override in (dict(assessments=[]), dict(assessments=path['assessments'] * 2), dict(skills={}),
+                         dict(decks={}), dict(previousCatalogSha256WithoutLearningUnits='wrong')):
+            with self.assertRaisesRegex(ValueError, 'Path B'):
+                replay(rows, **override)
+        for fields in (dict(text, title='wrong'), dict(description='Alt'), dict(text, requires=['input'])):
+            with self.assertRaisesRegex(ValueError, 'Path B skill'):
+                replay(rows, skills={'skill': dict(currentSha256=_sha256(updated), previous=fields)})
+
+
 class MathematicsStageViewsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.normalizer = Normalizer()
         cls.before_course = Normalizer(before_course=True)
+        cls.path_b = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['pathB']
+        cls.path_b_tasks = {pin['goalId'] for pin in cls.path_b['assessments']}
 
     def test_land_replay_keeps_the_published_root_with_warm_live_caches(self):
         root = 'c01b1ce9-a667-4a46-b251-ec33ae602b15'
         live, published = self.normalizer, self.before_course
-        self.assertIn(HARMONIC_TASK, live.atoms(root))
-        self.assertEqual(live.depths(root)[HARMONIC_TASK], 1)
+        self.assertEqual(self.path_b['previousCatalogSha256WithoutLearningUnits'],
+                         'cfc001b7891eaa37f6b4734f7721962f4033292c03e4842c66b619270af6edfc')
+        additions = self.path_b_tasks | {HARMONIC_TASK}
+        self.assertTrue(additions <= live.atoms(root))
+        for task in additions:
+            self.assertEqual(live.depths(root)[task], 1)
+            self.assertEqual(live.parents[task], [root])
         prior = live.course_replay()
-        self.assertEqual(live.goals.keys() - prior.goals.keys(), {HARMONIC_TASK})
+        self.assertEqual(live.goals.keys() - prior.goals.keys(), additions)
         self.assertEqual(prior.goals.keys(), published.goals.keys())
         self.assertEqual(prior.math_atoms, published.math_atoms)
-        self.assertNotIn(HARMONIC_TASK, prior.parents)
+        self.assertFalse(additions.intersection(prior.parents))
         self.assertEqual(prior.atoms(root), published.atoms(root))
         self.assertEqual(prior.depths(root), published.depths(root))
-        self.assertEqual(live.parents[HARMONIC_TASK], [root])
-        self.assertEqual(live.atoms(root), prior.atoms(root) | {HARMONIC_TASK})
+        self.assertEqual(live.atoms(root), prior.atoms(root) | additions)
 
     def published_national_sections(self):
         path = ROOT / 'backend/src/main/resources/curriculum-compatibility/mathematik-20261217.json.gz'
@@ -1745,6 +1900,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                    'he-upper-4-q4-2-communication-precision',
                    *(key for key in children if children[key]['parentId'] == number_theory)}
         a, b, c, d, e, f, g = groups
+        before_path_b = self.before_path_b()
         cluster, = config['atomizedClusters']
         deck = '1eb0b286-2dac-5164-8d39-cd36c5704bc4'
         for course in ('gk', 'lk'):
@@ -1855,17 +2011,22 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     # Only the LK still has an exercise outside the bound unit that needs Q4.3.
                     self.assertEqual({(edge['after'], edge['unit']) for edge in by_id['q4']['childOrder']['after']},
                                      {(q41, q42), (q42, exercises)} | ({(q43, exercises)} if course == 'lk' else set()))
-                    # Precise terminology now needs clarified assumptions. Documenting
+                    def replay_edges(model):
+                        previous = copy.deepcopy(view)
+                        copy.copy(model).declare_orders(previous)
+                        former, = (s for s in sections(previous['rootNodes']) if s['id'] == q42)
+                        return {(edge['after'], edge['unit']) for edge in former['childOrder']['after']}
+
+                    shared = {(a, b), (b, c)} | ({(a, g)} if course == 'lk' else set())
+                    self.assertEqual(replay_edges(self.before_course), shared | {(a, f), (d, e), (d, f)})
+                    # Precise terminology needs clarified assumptions. Documenting
                     # steps needs clear statements, and a dimension check needs units.
-                    # Argumentation precedes applications transitively along this chain.
-                    shared = {(a, b), (b, c), (d, f)} | ({(a, g)} if course == 'lk' else set())
-                    previous = copy.deepcopy(view)
-                    copy.copy(self.before_course).declare_orders(previous)
-                    former, = (s for s in sections(previous['rootNodes']) if s['id'] == q42)
-                    self.assertEqual({(edge['after'], edge['unit']) for edge in former['childOrder']['after']},
-                                     shared | {(a, f), (d, e)})
+                    course_edges = shared | {(a, e), (e, c), (c, d)}
+                    self.assertEqual(replay_edges(before_path_b), course_edges | {(d, f)})
+                    # Path B removes the only D → F demand (2e40a879 → d8305a49).
+                    # The continuity argument (591cb948 → 27bdc580) now exposes A → F.
                     self.assertEqual({(edge['after'], edge['unit']) for edge in by_id[q42]['childOrder']['after']},
-                                     shared | {(a, e), (e, c), (c, d)})
+                                     course_edges | {(a, f)})
                     leaf_edges = {(edge['after'], edge['unit']) for key in expected_groups
                                   for edge in by_id[key].get('childOrder', {}).get('after', [])}
                     self.assertIn(('he-upper-4-q4-2-problem-solving-models', 'he-upper-4-q4-2-problem-solving-reflection'), leaf_edges)
@@ -2776,8 +2937,25 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual([c['goalId'] for c in rates['children']], [average, instant, slope])
         self.assertEqual(phase['childOrder']['after'], [dict(unit=fields[1]['id'], after=fields[0]['id'])])
 
+    def before_path_b(self):
+        # Keep the pre-course → first course comparison separate from Path B.
+        # Neither the replay cache nor the active catalog may absorb the other.
+        from math_course_predecessor import math_course_editions
+        n = self.normalizer
+        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        prior, _ = math_course_editions(catalog, ROOT)
+        first = copy.copy(n)
+        first.goals = {k: row for k, row in n.goals.items() if k not in self.path_b_tasks}
+        first.goals.update({row['id']: row for row in prior['goals']})
+        first.math_atoms = n.math_atoms - self.path_b_tasks
+        first.cache = {}
+        first.prerequisite_cache = {}
+        return first
+
     def test_land_course_revision_preserves_preparation_addresses_and_fills_only_new_demand(self):
         n = self.normalizer
+        first = self.before_path_b()
+        added, retired_by_path = Counter(), Counter()
         prism = '68fb0e78-34f2-5572-8db6-e7f5ebcff70f'
         cavalieri = 'a506fc1d-b784-548f-90c3-5aae1b819b68'
         units = 'bb4569bc-01ac-5bf9-8c85-05df42d70698'
@@ -2798,14 +2976,16 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     return ((seeds | {p for g in seeds for p in model.prerequisite_closure(g)})
                             & model.math_atoms) - targets
 
-                before, current = support(self.before_course), support(n)
+                before, current, live = support(self.before_course), support(first), support(n)
                 entries = list(view['rootNodes'])
                 for entry in entries:
                     entries.extend(entry.get('children', []))
                 active = [entry for entry in entries if entry.get('acquisitionPlacement')]
-                self.assertCountEqual([e['goalId'] for e in active], current)
+                self.assertCountEqual([e['goalId'] for e in active], live)
                 self.assertTrue(all(e.get('projectionRole') == 'prerequisiteOnly' for e in active))
-                self.assertLessEqual(before - current, {e['goalId'] for e in entries
+                added.update(live - current)
+                retired_by_path.update(current - live)
+                self.assertLessEqual((before | current) - live, {e['goalId'] for e in entries
                     if e.get('projectionRole') == 'prerequisiteOnly' and not e.get('acquisitionPlacement')})
                 retired += len(before - current)
                 if orientation in before - current:
@@ -2837,6 +3017,69 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(additions, {f'de-by-{suffix}.view.json' for suffix in ('gk', 'lk', 'seki')}
                          | {'de-bw-seki.view.json'})
 
+        self.assertEqual(added, {
+            '122ab909-04ed-572b-a499-754f3bcc8ef0': 1,  # Grundlegende
+            '2a1158e5-d4ca-51d4-860c-f43bd5a86836': 1,  # Ereignisse
+            '52e57eb5-7cd1-5df0-a8c6-7b090f097d9f': 1,  # Vierfeldertafeln
+            '70efdec0-110c-5564-849b-bc05cfff0f6a': 1,  # Kombinationen
+            '935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e': 1,  # Fakultäten
+            'c3b9c561-dd83-5903-9ec6-49c7f51bafd5': 1,  # Bedingte
+            'd711bc18-c27c-4739-8289-edac53dc8ba3': 5,  # Zufallsgrößen
+            'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a': 3,  # Binomialkoeffizienten
+        })
+        # The two counting skills still prepare the hypergeometric model.
+        self.assertEqual(retired_by_path, {})
+        unordered = '1b67aeb4-2a55-531f-94da-283b4e3df5f1'
+        self.assertIn(unordered, n.goals['1462c189-8679-5f32-bf58-6e81e99e4635']['requires'])
+        self.assertNotIn(unordered, n.prerequisite_closure('0408ac7f-0530-5de5-b248-cf581c9b5a17'))
+
+    def test_path_b_preparation_chain_moves_with_first_use_only(self):
+        n = copy.copy(self.normalizer)
+        n.moves = []
+        n.changed_demands = {'consumer'}
+        n.goals = {key: {'requires': needs} for key, needs in {
+            'consumer': ['coefficient'], 'coefficient': ['counting'], 'counting': [], 'later': [],
+        }.items()}
+        consumer = dict(kind='goalEntry', goalId='consumer')
+        coefficient, counting = (dict(kind='goalEntry', goalId=key, projectionRole='prerequisiteOnly',
+                                      acquisitionPlacement=True) for key in ('coefficient', 'counting'))
+        later = dict(kind='goalEntry', goalId='later')
+        lower = structure('s1', 'Jahrgangsstufen 9/10', [coefficient, consumer])
+        upper = structure('s2', 'Qualifikationsphase', [later, counting])
+        view = dict(viewId='sample', rootNodes=[structure('i', 'Sekundarstufe I', [lower]),
+                                                structure('ii', 'Sekundarstufe II', [upper])])
+        for _ in range(2):
+            n.place_earlier(view, set(n.goals), {'consumer', 'later'}, {'coefficient', 'counting'})
+            self.assertEqual(lower['children'], [counting, coefficient, consumer])
+            self.assertEqual(upper['children'], [later])
+            self.assertEqual([(r['goalId'], r['requiredBy']) for r in n.moves], [('counting', 'coefficient')])
+            self.assertEqual(counting['projectionRole'], 'prerequisiteOnly')
+
+    def test_advancing_a_single_skill_keeps_its_section_and_distinguishes_its_topic(self):
+        coefficient = 'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a'
+        n = copy.copy(self.normalizer)
+        n.moves = []
+        n.changed_demands = {'consumer'}
+        n.goals = {coefficient: {}, 'consumer': {'requires': [coefficient]}, 'later': {}}
+        for title in ('Stochastik', 'Kombinatorik'):
+            with self.subTest(title=title):
+                entry = dict(kind='goalEntry', goalId=coefficient)
+                section = structure('saved', title, [entry])
+                consumer = dict(kind='goalEntry', goalId='consumer')
+                topic = structure('topic', 'Stochastik', [consumer])
+                lower = structure('s1', 'Jahrgangsstufen 9/10', [topic])
+                upper = structure('s2', 'Qualifikationsphase', [section, dict(kind='goalEntry', goalId='later')])
+                view = dict(viewId='sample', rootNodes=[structure('i', 'Sekundarstufe I', [lower]),
+                                                       structure('ii', 'Sekundarstufe II', [upper])])
+                if title == 'Stochastik':
+                    with patch.object(n, 'single_skill_topic_labels', {}):
+                        with self.assertRaisesRegex(ValueError, coefficient):
+                            n.place_earlier(view, set(n.goals), set(n.goals), set())
+                n.place_earlier(view, set(n.goals), set(n.goals), set())
+                self.assertEqual(topic['children'], [section, consumer])
+                expected = 'Was der Binomialkoeffizient zählt' if title == 'Stochastik' else title
+                self.assertEqual(section, structure('saved', expected, [entry]))
+
     def test_all_live_mathematics_views_are_normalized(self):
         paths = sorted((ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik').glob('*.view.json'))
         self.assertEqual(len(paths), 100)
@@ -2851,6 +3094,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 roles = self.normalizer.atomic_roles(value['rootNodes'])
                 harmonic = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json')
                 self.assertEqual(roles.get(HARMONIC_TASK), 'target' if harmonic else None)
+                national_upper = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json',
+                                               'de-de-gk.view.json', 'de-de-sekii-gk.view.json')
+                for task in self.path_b_tasks:
+                    self.assertEqual(roles.get(task), 'target' if national_upper else None, task)
                 self.assertEqual(len(set(self.normalizer.path_closings)), 10)
                 for task in self.normalizer.path_closings:
                     covered = self.normalizer.goals[task]['examData']['coveredGoalIds']

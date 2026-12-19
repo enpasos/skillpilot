@@ -22,6 +22,8 @@ PUBLIC_COMICS_DIR = PROJECT_ROOT / "app" / "public" / "comics"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LANGUAGE = re.compile(r"^[a-z]{2}$")
 GOAL_ID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+# `/comics/katex` holds KaTeX's stylesheet and fonts for the formulas of the pages.
+RESERVED_COURSE_SLUGS = {"katex"}
 
 
 @dataclass(frozen=True)
@@ -108,6 +110,8 @@ def _check(comic_set: ComicSet) -> None:
     for slug in (comic_set.course_slug, comic_set.unit_slug):
         if not SLUG.match(slug) or LANGUAGE.match(slug):
             raise ValueError(f"{where}: '{slug}' is no valid course or unit slug")
+    if comic_set.course_slug in RESERVED_COURSE_SLUGS:
+        raise ValueError(f"{where}: '{comic_set.course_slug}' is reserved below /comics")
     languages = comic_set.languages
     if not languages or any(not LANGUAGE.match(lang) for lang in languages):
         raise ValueError(f"{where}: languages must be two-letter codes")

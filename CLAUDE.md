@@ -1032,7 +1032,9 @@ what machines need goes into the head and into the files. Reviewed originals
 stay unchanged; published images are derived by hand
 (`scripts/derive_comic_web_images.py`, needs Pillow) and show the frame
 signature `skillpilot.com`. A curriculum alignment is published only after a
-check against its official text. `python3 scripts/deploy_comics.py`
+check against its official text. Every formula in a comic text is TeX between
+`$…$`, set by KaTeX on pages and sheets (18 December 2026, without exception).
+`python3 scripts/deploy_comics.py`
 generates, `python3 scripts/preview_comic_site.py` shows the result locally,
 `npm --prefix app run test:comic-site` checks it. A comic belongs to exactly
 one learning goal and a goal has at most one comic (Product Owner,
