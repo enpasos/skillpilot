@@ -165,6 +165,11 @@ class CourseQualityProfileServiceTest {
         curricula.refreshMetrics();
         var mvc = MockMvcBuilders.standaloneSetup(new CurriculaController(curricula))
                 .setMessageConverters(new MappingJackson2HttpMessageConverter(mapper)).build();
+        // The maturity test pins the edition. Check the HTTP counts against the served catalog independently.
+        var goals = actual.getGoals();
+        int units = Math.toIntExact(goals.stream().filter(g -> g.getLearningUnit() != null).count());
+        int understanding = Math.toIntExact(goals.stream().filter(g -> "curricularAtomic".equals(g.getSemanticKind())).count());
+        int assessments = Math.toIntExact(goals.stream().filter(g -> g.getExamData() != null).count());
         var observed = new java.util.ArrayList<com.fasterxml.jackson.databind.JsonNode>();
         for (String endpoint : List.of("/api/ui/curricula", "/api/ui/hall-of-fame")) {
             var result = mvc.perform(get(endpoint))
@@ -172,9 +177,9 @@ class CourseQualityProfileServiceTest {
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.highestVerifiedLevel").value("M8"))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.levels[7].status").value("verified"))
                     .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.offeringId").value(actual.getLandscapeId()))
-                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.units").value(42))
-                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.understandingGoals").value(115))
-                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.assessments").value(38))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.units").value(units))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.understandingGoals").value(understanding))
+                    .andExpect(jsonPath("$.curricula[0].courseQualityProfile.centralAward.assessments").value(assessments))
                     .andExpect(jsonPath("$.curricula[0].title").value(actual.getTitle()))
                     .andExpect(jsonPath("$.curricula[0].titleEn").value(actual.getTitleEn())).andReturn();
             observed.add(mapper.readTree(result.getResponse().getContentAsByteArray()).path("curricula").get(0));
