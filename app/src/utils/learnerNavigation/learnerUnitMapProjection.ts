@@ -788,11 +788,14 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   // Every board draws this order, a stage and the map's root as well (Product Owner, 19 December 2026); only a section
   // that a learning material binds and a unit of a course that does not cover its goals keep their own arrows.
   const memberBoardOrderKeys = new Set(memberUnits.filter(unit => unit.boardOrder).map(unit => unit.key))
-  const keyOfBoard = new Map([...unitEntryIdByKey].map(([key, id]) => [id, key]))
+  // A board can stand under several keys (a section and a member unit on the same node): any of them decides.
+  const keysOfBoard = new Map<string, string[]>()
+  for (const [key, id] of unitEntryIdByKey) keysOfBoard.set(id, [...keysOfBoard.get(id) ?? [], key])
   const materialKeys = new Set([...units.values()].filter(identity => identity.materialBound).map(identity => identity.key))
   for (const boardId of new Set([rootId, ...unitEntryIdByKey.values()])) {
-    const key = keyOfBoard.get(boardId)
-    if (key !== undefined && (materialKeys.has(key) || (memberUnitEntryIds.has(boardId) && !memberBoardOrderKeys.has(key)))) continue
+    const keys = keysOfBoard.get(boardId) ?? []
+    if (keys.some(key => materialKeys.has(key))) continue
+    if (memberUnitEntryIds.has(boardId) && !keys.some(key => memberBoardOrderKeys.has(key))) continue
     const board = entries[boardId]
     if (!board?.children?.length) continue
     const relations = scopeRelations[boardId] ?? []
