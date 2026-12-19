@@ -155,6 +155,13 @@ const englishOnlyComic = buildGoalBookUnitChaptersModel({ ...germanInput, comics
   pages: { en: comic.pages.en } })), config: { ...germanInput.config, bookId: 'fixture-course-book-de', language: 'de' } })
 assert.match(renderGoalBookUnitHtml(englishOnlyComic, options), /<p class="unit-heading keep-with-next">Ideen-Comic \(englisch\)<\/p><ul class="passages"><li><a href="https:\/\/skillpilot\.com\/comics\/fixture-course\/u1\/a-1\/en">A comic on a-1<\/a>/u,
   'a comic only in another language names it')
+const formulaComicInput = unitChaptersFixtureInput()
+const formulaComic = buildGoalBookUnitChaptersModel({ ...formulaComicInput, comics: formulaComicInput.comics!.map((comic) => ({ ...comic,
+  pages: Object.fromEntries(Object.entries(comic.pages).map(([lang, page]) => [lang, { ...page, title: 'The exponential $e^{At}$' }])) })) })
+const formulaComicLink = goalFlow(renderGoalBookUnitHtml(formulaComic, options), 'a-1')
+  .match(/<a href="https:\/\/skillpilot\.com\/comics\/fixture-course\/u1\/a-1\/en">([\s\S]*?)<\/a> <span class="passage-meta">/u)?.[1] ?? ''
+assert.ok(formulaComicLink.includes('The exponential ') && formulaComicLink.includes('class="katex"') && !formulaComicLink.includes('$'),
+  'a formula in a comic title is set by KaTeX, inside the link to the comic')
 
 // The approved cover of the German course edition: the book's own notice names the lecturer, printed verbatim.
 const APPROVED_NOTICE = 'Die verlinkten Vorlesungen von Prof. Gilbert Strang und das Übungsmaterial stammen von MIT OpenCourseWare (CC BY-NC-SA 4.0), sind englischsprachig, gehören nicht zu diesem Buch und behalten ihre eigenen Bedingungen. SkillPilot steht in keiner Verbindung zum MIT und wird vom MIT nicht empfohlen.'

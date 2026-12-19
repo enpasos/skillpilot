@@ -7,6 +7,27 @@ import json
 from curriculum_learning_units import project_out_learning_units
 
 HARMONIC_ASSESSMENT = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+PATH_B_DECK_RULES = {
+    'ffbdd7a9-45c6-54f1-988c-58256ca05eeb': {
+        f'srs-deck-rule:regular:math_stoch_c{number}' for number in ('04', '06', '13', '14', '15')
+    },
+    '4eefbd04-9e49-41ea-a087-9ad6ac71ec5a': {
+        'srs-deck-rule:regular:math_seki_c13',
+        'srs-deck-rule:covered:math_seki_c13:ffbdd7a9-45c6-54f1-988c-58256ca05eeb:math_stoch_c06',
+    },
+}
+DISTRIBUTION_ASSESSMENT = '9cf020ee-4f6b-554e-97d6-eca3e2aabe99'
+# Part C joins disjoint events. Sampling without replacement needs unordered selections.
+PATH_B_APPLICATIONS = {
+    'da541e89-01bf-5d65-895d-c1bb86793e1f': '71d1fd4d-8471-5f25-94a0-4c531a74783c',
+    '1462c189-8679-5f32-bf58-6e81e99e4635': '1b67aeb4-2a55-531f-94da-283b4e3df5f1',
+}
+PATH_B_VISUALIZATIONS = {
+    '5927ca6a-91d5-4541-84e9-833bbb2cd7df': 'png',
+    '837b015a-c2a2-5f31-831c-ae16ee2ee6ce': 'png',
+    'd8305a49-6d45-52aa-ab88-9163c3b9f198': 'jpg',
+}
+VISUALIZATION_FIELDS = ('provider', 'description', 'altText', 'license')
 
 
 def _sha256(value):
@@ -14,16 +35,160 @@ def _sha256(value):
     return hashlib.sha256(body.encode()).hexdigest()
 
 
+def _identifiers(values):
+    return (isinstance(values, list) and all(isinstance(key, str) and key.strip() for key in values)
+            and len(set(values)) == len(values))
+
+
+def _restore_application_preparations(catalog, change):
+    """Undo just the two appended prerequisites before checking the earlier task and image pins."""
+    pins = change.get('currentSha256ByGoalId') if isinstance(change, dict) else None
+    if (not isinstance(pins, dict) or pins.keys() != PATH_B_APPLICATIONS.keys()
+            or set(change) != {'currentSha256ByGoalId', 'previousCatalogSha256WithoutLearningUnits'}):
+        raise ValueError('Invalid Mathematics Path B application set')
+    goals = {goal['id']: goal for goal in catalog['goals']}
+    for key, preparation in PATH_B_APPLICATIONS.items():
+        goal = goals.get(key, {})
+        needs = goal.get('requires')
+        if (not _identifiers(needs) or not needs or needs[-1] != preparation
+                or preparation not in goals or _sha256(goal) != pins[key]):
+            raise ValueError('Invalid Mathematics Path B application: ' + key)
+        goal['requires'] = needs[:-1]
+    if _sha256(project_out_learning_units(catalog)) != change['previousCatalogSha256WithoutLearningUnits']:
+        raise ValueError('Mathematics Path B applications do not restore the previous catalog')
+
+
+def _restore_path_b_visualizations(catalog, change):
+    """Derive the three former image URLs and restore their four metadata fields."""
+    links = change.get('links') if isinstance(change, dict) else None
+    if (not isinstance(links, dict) or links.keys() != PATH_B_VISUALIZATIONS.keys()
+            or set(change) != {'links', 'previousCatalogSha256WithoutLearningUnits'}):
+        raise ValueError('Invalid Mathematics Path B visualization set')
+    goals = {g['id']: g for g in catalog['goals']}
+    for key, suffix in PATH_B_VISUALIZATIONS.items():
+        base = f'/assets/goal-visualizations/mathematik/{key}/{key}'
+        resources = goals.get(key, {}).get('resourceLinks')
+        link = resources[0] if isinstance(resources, list) and len(resources) == 1 else None
+        item = links[key]
+        old = item.get('previous') if isinstance(item, dict) else None
+        if (not isinstance(old, dict) or set(old) != set(VISUALIZATION_FIELDS)
+                or set(item) != {'currentSha256', 'previous'} or not isinstance(link, dict)
+                or link.get('type') != 'goal-visualization' or link.get('resourceType') != 'image'
+                or link.get('role') != 'primary' or link.get('skillpilotId') != key
+                or link.get('url') != f'{base}.verteilungen-20261218.png'
+                or _sha256(link) != item['currentSha256']
+                or any(not isinstance(value, str) or not value.strip()
+                       for field in old for value in (old[field], link.get(field)))
+                or any(old[field].strip() == link[field].strip() for field in old)):
+            raise ValueError('Invalid Mathematics Path B visualization: ' + key)
+        link.update(old, url=f'{base}.{suffix}')
+    if _sha256(project_out_learning_units(catalog)) != change['previousCatalogSha256WithoutLearningUnits']:
+        raise ValueError('Mathematics Path B visualizations do not restore the previous catalog')
+
+
+def _restore_distribution_requires(goals, change):
+    """Four preparations remain assessed. Part 2 requires the normal approximation itself."""
+    binomial = '66f432e9-22d3-51a9-8787-35f91db30616'
+    approximation = '44dba16e-2e86-56be-974b-a62093ef9211'
+    via = {
+        binomial: approximation,
+        '8c32d941-b51c-5663-951c-a610f8900f76': approximation,
+        'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a': '837b015a-c2a2-5f31-831c-ae16ee2ee6ce',
+        '5927ca6a-91d5-4541-84e9-833bbb2cd7df': '6053aeda-84f7-4c2c-98d7-1753a7e26dcc',
+    }
+    task = goals.get(DISTRIBUTION_ASSESSMENT, {})
+    exam = task.get('examData')
+    old = change.get('previousRequires') if isinstance(change, dict) else None
+    if (not _identifiers(old) or set(change) != {'goalId', 'currentSha256', 'previousRequires'}
+            or change['goalId'] != DISTRIBUTION_ASSESSMENT or _sha256(task) != change['currentSha256']
+            or task.get('type') != 'atomic' or task.get('contains') != [] or 'nodeKind' in task
+            or not isinstance(exam, dict) or exam.get('reviewStatus') != 'released'
+            or not _identifiers(exam.get('coveredGoalIds')) or not set(old) <= set(exam['coveredGoalIds'])
+            or not via.keys() <= set(old) or approximation in old):
+        raise ValueError('Invalid Mathematics Path B distribution assessment')
+    expected = [approximation if key == binomial else key for key in old if key == binomial or key not in via]
+    if task.get('requires') != expected:
+        raise ValueError('Invalid Mathematics Path B distribution assessment')
+    for target, witness in via.items():
+        requires = goals.get(witness, {}).get('requires')
+        if witness not in task['requires'] or not _identifiers(requires) or target not in requires:
+            raise ValueError('Missing Mathematics Path B distribution prerequisite via ' + witness)
+    task['requires'] = old.copy()
+
+
+def _before_path_b(catalog, delta):
+    """Authenticate the ordered task leaves, their root edges and the revised skills."""
+    if _sha256(project_out_learning_units(catalog)) != delta['currentCatalogSha256WithoutLearningUnits']:
+        raise ValueError('Unreviewed Mathematics course catalog')
+    path = delta['pathB']
+    previous = deepcopy(catalog)
+    if 'applicationPreparations' in path:
+        _restore_application_preparations(previous, path['applicationPreparations'])
+    if 'visualizations' in path:
+        _restore_path_b_visualizations(previous, path['visualizations'])
+    rows = previous['goals']
+    root = next((g for g in rows if g['id'] == 'c01b1ce9-a667-4a46-b251-ec33ae602b15'), {})
+    pins = path['assessments']
+    ids = [pin['goalId'] for pin in pins]
+    if (not ids or not _identifiers(ids) or root.get('type') != 'cluster'
+            or not isinstance(root.get('contains'), list) or root['contains'][-len(ids):] != ids
+            or [g['id'] for g in rows[-len(ids):]] != ids):
+        raise ValueError('Invalid Mathematics Path B assessment order')
+    covered = set()
+    for task, pin in zip(rows[-len(ids):], pins, strict=True):
+        if (task.get('type') != 'atomic' or task.get('nodeKind') != 'exam' or task.get('contains') != []
+                or not isinstance(task.get('examData'), dict) or task['examData'].get('reviewStatus') != 'released'
+                or _sha256(task) != pin['releasedSha256']):
+            raise ValueError('Invalid Mathematics Path B assessment: ' + task['id'])
+        covered.update(task['examData'].get('coveredGoalIds', []))
+    del rows[-len(ids):], root['contains'][-len(ids):]
+    goals = {g['id']: g for g in rows}
+    added = set(ids)
+    if added & goals.keys() or any(added.intersection(g.get('contains', [])) for g in rows):
+        raise ValueError('Duplicate Mathematics Path B assessment')
+    _restore_distribution_requires(goals, path.get('distributionAssessment'))
+    text = {'description', 'descriptionEn'}
+    for goal_id, change in path['skills'].items():
+        goal = goals.get(goal_id, {})
+        old = change['previous']
+        if (goal_id not in covered or goal.get('type') != 'atomic' or goal.get('nodeKind')
+                or goal.get('examData') is not None or _sha256(goal) != change['currentSha256']
+                or set(old) not in (text, text | {'requires'}, {'requires'})
+                or any(not isinstance(value, str) or not value.strip() for key in text.intersection(old)
+                       for value in (goal.get(key), old[key]))
+                or any(old[key] == goal.get(key) for key in old)
+                or ('requires' in old and not (_identifiers(old['requires']) and _identifiers(goal.get('requires'))))):
+            raise ValueError('Invalid Mathematics Path B skill: ' + goal_id)
+        goal.update(deepcopy(old))
+    if path['decks'].keys() != PATH_B_DECK_RULES.keys():
+        raise ValueError('Invalid Mathematics Path B deck set')
+    for goal_id, rules in PATH_B_DECK_RULES.items():
+        deck = goals.get(goal_id, {})
+        tags = deck.get('tags')
+        if (deck.get('type') != 'atomic' or deck.get('nodeKind') != 'memory' or deck.get('examData') is not None
+                or _sha256(deck) != path['decks'][goal_id] or not _identifiers(tags)
+                or {tag for tag in tags if tag.startswith('srs-deck-rule:')} != rules):
+            raise ValueError('Invalid Mathematics Path B deck: ' + goal_id)
+        deck['tags'] = [tag for tag in tags if tag not in rules]
+    if _sha256(project_out_learning_units(previous)) != path['previousCatalogSha256WithoutLearningUnits']:
+        raise ValueError('Mathematics Path B does not restore the previous catalog')
+    return previous
+
+
 def catalog_before_math_course(catalog, root):
     """Keep live placements intact. The same catalog pins govern the G8/G9 generator."""
+    return math_course_editions(catalog, root)[1]
+
+
+def math_course_editions(catalog, root):
+    """The Physics replay also needs the edition after the harmonic series but before Path B."""
     delta = json.loads((root / 'app/scripts/config/math-course-prerequisite-replay-20261217.json').read_text())
+    before_path_b = _before_path_b(catalog, delta)
+    previous = deepcopy(before_path_b)
 
     def digest(value):
         return _sha256(project_out_learning_units(value))
 
-    if digest(catalog) != delta['currentCatalogSha256WithoutLearningUnits']:
-        raise ValueError('Unreviewed Mathematics course catalog')
-    previous = deepcopy(catalog)
     # Only the released harmonic series task and the last edge of the subject root were appended.
     rows = previous['goals']
     task = rows[-1] if rows else {}
@@ -103,4 +268,4 @@ def catalog_before_math_course(catalog, root):
         jurisdictions.remove('DE-BY')
     if digest(previous) != delta['previousCatalogSha256WithoutLearningUnits']:
         raise ValueError('Mathematics course prerequisites do not restore the previous catalog')
-    return previous
+    return before_path_b, previous

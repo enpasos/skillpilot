@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Linear algebra on main. Inventory and partial evidence cannot award M9."""
+"""Linear algebra on main. Only the central building-block report awards M9, and only while its inputs are unchanged."""
 from datetime import datetime, time, timedelta
 from hashlib import sha256
 import json
@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo
 ROOT = "curricula/US/MIT_OCW/18.06-aligned/"
 CATALOG = ROOT + "json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json"
 STATUS = "docs/qa-ci/status/learning-unit-quality-status.json"
+BLOCKS = "docs/qa-ci/status/building-block-quality-status.json"
+CRITERIA = ("path", "closing", "level", "chat", "acceptance")
 UNITS = ROOT + "reviews/units/"
 OMISSIONS = ROOT + "reviews/assessment-omissions.md"
 MAP = ROOT + "reviews/course-map/"
@@ -94,6 +96,18 @@ def course_reading(read, course, inputs):
     return name, known_points(report)
 
 
+def block_report(read, course):
+    """The M9 report of the building blocks, if every input it names is unchanged at this commit."""
+    raw = read(BLOCKS)
+    if not raw:
+        return None
+    row = next((c for c in json.loads(raw).get("courses", []) if c.get("landscapeId") == course), None)
+    inputs = (row or {}).get("inputs") or {}
+    if not inputs or not all((data := read(path)) and digest(data) == expected for path, expected in inputs.items()):
+        return None
+    return row
+
+
 def omissions(notes, objects):
     for revision in READINGS:
         if not notes or notes != objects.read(f"{revision}:{OMISSIONS}"):
@@ -163,6 +177,9 @@ def measure(sha, git, objects):
                     and (row.get("savedPass") or {}).get("fingerprint") == fingerprint):
                 dialogs.add((row.get("assessmentId"), fingerprint))
     reviewed, readings = omissions(read(OMISSIONS), objects)
+    report = block_report(read, course)
+    measured = {b["unitId"]: b for b in (report or {}).get("buildingBlocks", [])}
+    titles = {g["id"]: g.get("title", g["id"]) for g in catalog["goals"]}
 
     blocks = []
     for part, unit, ids, task in outline(catalog):
@@ -175,26 +192,34 @@ def measure(sha, git, objects):
         carded = len(ids & cards)
         exceptions = sum(bool(key) and exemptions.get(i) == key for i in ids - cards)
         complete = released and carded + exceptions == len(ids)
-        # Neither an M8 unit nor an exam conversation is an independent block award.
-        state = 2 if complete else int(bool(task or carded or exceptions))
+        # Neither an M8 unit nor an exam conversation is an independent block award; only the report gives M9.
+        m9 = measured.get(unit["id"])
+        state = 3 if m9 and m9["awardedM9"] else 2 if complete else int(bool(task or carded or exceptions))
         label = task.get("shortKey", "").removeprefix("linear-algebra-").replace("-closing-task", "")
         blocks.append(dict(id=unit["id"], part=part, name=unit["title"], question=unit["learningUnit"]["promise"],
                            state=state, targets=len(ids), released=released, cards=carded, exceptions=exceptions,
                            comics=len(ids & comics), linked=linked, calculated=bool(fingerprint),
                            reading=bool(fingerprint and reviewed and label in readings
                                         and reviewed.get(key, {}).get("fingerprint") == fingerprint),
-                           dialog=(key, fingerprint) in dialogs))
+                           dialog=(key, fingerprint) in dialogs,
+                           m9=m9 and dict(awarded=m9["awardedM9"], criteria=m9["criteria"],
+                                          maxPoints=m9["maxPoints"], passingPoints=m9["passingPoints"],
+                                          performances=[{k: p[k] for k in ("id", "goalIds", "label", "ceiling", "holds")}
+                                                        for p in m9["performances"]],
+                                          goals={i: titles.get(i, i) for i in m9["goalIds"]})))
     return dict(blocks=blocks, m8=m8, readingAvailable=reviewed is not None, findings=points,
-                courseReading=whole,
+                courseReading=whole, m9Report=report is not None,
+                walk=(report or {}).get("walk"), courseM9=bool(report and report.get("awardedM9")),
                 source=f"https://github.com/enpasos/skillpilot/blob/{sha}/{ROOT}reviews/")
 
 
 def totals(result):
+    """The rows of the page: M9, then each of its five criteria, then the cards."""
     blocks = result["blocks"]
-    # No series for block awards, level comparisons or complete model walks yet.
-    readings = sum(b["reading"] for b in blocks) if result["readingAvailable"] else None
-    return [None, sum(b["released"] for b in blocks), readings,
-            None, None, sum(b["cards"] for b in blocks)]
+    if not result.get("m9Report"):
+        return [None] * (len(CRITERIA) + 1) + [sum(b["cards"] for b in blocks)]
+    met = [sum(bool(b["m9"] and b["m9"]["criteria"][c]["met"]) for b in blocks) for c in CRITERIA]
+    return [sum(b["state"] == 3 for b in blocks), *met, sum(b["cards"] for b in blocks)]
 
 
 def linear_algebra(head, today, git, objects):
@@ -213,10 +238,14 @@ def linear_algebra(head, today, git, objects):
         commit, timestamp = line.split()
         prior = objects.read(f"{commit}^1:{CATALOG}")
         if not prior or scope(json.loads(prior)) != current:
-            result["reset"] = datetime.fromtimestamp(int(timestamp), BERLIN).date().isoformat()
-            return result
+            # A recut since the reference day: compare at once with the first main state of the new cut.
+            start = datetime.fromtimestamp(int(timestamp), BERLIN).date().isoformat()
+            result.update(reset=start, since=start)
+            base = commit
+            break
     old = measure(base, git, objects)
     if old:
-        result["delta"] = [a-b if a is not None and b is not None else None
-                           for a, b in zip(totals(result), totals(old))]
+        # Before the block report reached main no block was shown to meet a criterion, so its arrival counts.
+        before = [0 if value is None else value for value in totals(old)]
+        result["delta"] = [a-b if a is not None else None for a, b in zip(totals(result), before)]
     return result

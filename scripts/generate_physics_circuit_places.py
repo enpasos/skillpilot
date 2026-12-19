@@ -9,7 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 from generate_physics_partial_orders import calendar_barrier, course_seeds, partial_order
-from math_course_predecessor import catalog_before_math_course
+from math_course_predecessor import math_course_editions
 from physics_course_predecessor import catalog_before_physics_course
 
 BASIS = Path(__file__).with_name("config") / "physics-circuit-predecessor.json"
@@ -187,10 +187,12 @@ class CircuitProjection:
         self.current_requires = closure(goals.copy())
         root = BASIS.parents[2]
 
-        def replay(subject, predecessor):
+        def read_catalog(subject):
             path = root / f"curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
-            catalog = json.loads(path.read_text())
-            prior = predecessor(catalog, root)["goals"]
+            return json.loads(path.read_text())
+
+        def replay(subject, catalog, earlier):
+            prior = earlier["goals"]
             # Each catalog replay authenticates the appended exams and their root entries.
             # Compare every earlier row in its original position.
             current = catalog["goals"]
@@ -202,13 +204,17 @@ class CircuitProjection:
                     changes[old["id"]] = old
             return changes, tuple(g["id"] for g in current[len(prior):])
 
-        physics, physics_tasks = replay("PHYSIK", catalog_before_physics_course)
-        math, math_tasks = replay("MATHEMATIK", catalog_before_math_course)
-        self.course_changes = physics.keys() | math.keys()
-        self.course_additions = physics_tasks + math_tasks
-        # The intermediate edition already has the Mathematics course.
-        before_physics = goals | physics
-        for key in physics_tasks:
+        live_physics = read_catalog("PHYSIK")
+        physics, physics_tasks = replay("PHYSIK", live_physics, catalog_before_physics_course(live_physics, root))
+        live_math = read_catalog("MATHEMATIK")
+        before_b, published = math_course_editions(live_math, root)
+        path_b, path_b_tasks = replay("MATHEMATIK", live_math, before_b)
+        math, math_tasks = replay("MATHEMATIK", before_b, published)
+        self.course_changes = physics.keys() | math.keys() | path_b.keys()
+        self.course_additions = physics_tasks + math_tasks + path_b_tasks
+        # The intermediate edition already has the harmonic series, but predates Path B.
+        before_physics = goals | physics | path_b
+        for key in physics_tasks + path_b_tasks:
             del before_physics[key]
         self.math_requires = closure(before_physics)
         self.goals = before_physics | math

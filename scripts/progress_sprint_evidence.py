@@ -858,12 +858,13 @@ def evidence(read):
             *path_a_checks(read, document)]
 
 
-def attach_checks(history, objects):
+def attach_checks(history, objects, extra=None):
     """Keep these observations separate from forecasts, unit completion and M8 credit."""
     for point in history:
         sha = point["sha"]
         by_id = {n["id"]: n for n in walk(point["root"])}
-        for key, kind, label, cases in evidence(lambda path: objects.read(f"{sha}:{path}")):
+        checks = evidence(lambda path: objects.read(f"{sha}:{path}"))
+        for key, kind, label, cases in [*checks, *(extra or {}).get(sha, [])]:
             if key not in by_id:
                 continue
             done = sum(ok for _, ok, _ in cases)

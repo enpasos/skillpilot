@@ -27,6 +27,9 @@ FOCUS_PLATFORM = {
     "app/src/components/PersonalCurriculumEditor.tsx", "app/src/components/PersonalCurriculumSetup.tsx",
 }
 AWARD_STATUS = "docs/qa-ci/status/learning-unit-quality-status.json"
+# M9 of the building blocks: a separate report with its own inputs, checked in the same job.
+BLOCK_STATUS = "docs/qa-ci/status/building-block-quality-status.json"
+AWARD_REPORTS = (AWARD_STATUS, BLOCK_STATUS)
 AWARD_PROOF = "curriculum-assessment-proofs"
 AWARD_MARKER = "learning-unit-award-input"
 AWARD_CONSUMERS = {
@@ -57,7 +60,7 @@ def legacy_ci(path):
 
 def jobs_for(path):
     # The focus runs on every PR, also for the empty set of supplemental jobs.
-    if path == AWARD_STATUS:
+    if path in AWARD_REPORTS:
         return {AWARD_PROOF}
     if path in FOCUS_PLATFORM or FOCUS_VIEW.fullmatch(path) or FOCUS_CATALOG.fullmatch(path):
         return set()
@@ -109,7 +112,7 @@ def select(paths, award_inputs=()):
         if not path or path.startswith("/") or ".." in PurePosixPath(path).parts:
             return ALL | {"legacy-ci", "*"}
         selected.update(jobs_for(path))
-        if path == AWARD_STATUS or path in award_inputs or path in AWARD_CONSUMERS:
+        if path in AWARD_REPORTS or path in award_inputs or path in AWARD_CONSUMERS:
             selected.update((AWARD_PROOF, AWARD_MARKER))
         if legacy_ci(path):
             selected.add("legacy-ci")
@@ -123,24 +126,25 @@ def git(*args):
 
 
 def registered_award_inputs(merge):
-    # The route checkout is sparse. Read the register from the actual tested merge.
-    # A branch predating the register has no registered inputs; a deletion still changes AWARD_STATUS.
-    if not git("ls-tree", "-z", merge, "--", AWARD_STATUS):
-        return set()
-    status = json.loads(git("show", merge + ":" + AWARD_STATUS))
-    if not isinstance(status, dict) or status.get("schemaVersion") != 1 or not isinstance(status.get("courses"), list) or not status["courses"]:
-        raise ValueError("unrecognized learning-unit award register")
+    # The route checkout is sparse. Read the registers from the actual tested merge.
+    # A branch predating a register has no inputs in it; a deletion still changes the report itself.
     paths = set()
-    for course in status["courses"]:
-        inputs = course.get("inputs") if isinstance(course, dict) else None
-        if not isinstance(inputs, dict) or not inputs:
-            raise ValueError("missing course award inputs")
-        for path, digest in inputs.items():
-            if (not path or path.startswith("/") or "\\" in path or path != str(PurePosixPath(path))
-                    or ".." in PurePosixPath(path).parts or not isinstance(digest, str)
-                    or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest)):
-                raise ValueError("invalid course award input")
-        paths.update(inputs)
+    for report in AWARD_REPORTS:
+        if not git("ls-tree", "-z", merge, "--", report):
+            continue
+        status = json.loads(git("show", merge + ":" + report))
+        if not isinstance(status, dict) or status.get("schemaVersion") != 1 or not isinstance(status.get("courses"), list) or not status["courses"]:
+            raise ValueError("unrecognized award register " + report)
+        for course in status["courses"]:
+            inputs = course.get("inputs") if isinstance(course, dict) else None
+            if not isinstance(inputs, dict) or not inputs:
+                raise ValueError("missing course award inputs")
+            for path, digest in inputs.items():
+                if (not path or path.startswith("/") or "\\" in path or path != str(PurePosixPath(path))
+                        or ".." in PurePosixPath(path).parts or not isinstance(digest, str)
+                        or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest)):
+                    raise ValueError("invalid course award input")
+            paths.update(inputs)
     return paths
 
 

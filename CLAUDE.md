@@ -74,11 +74,17 @@ until its evidence is renewed, without CI stopping the change (18 December 2026)
 the central award gives M8 by these rules (`learning-unit-quality-v2`; cut,
 blocks, folders and order computed, readability and the whole as recorded
 readings bound to the map), and the public map is the Cockpit without signing
-in (`app/src/utils/publicLearningMap.ts`). School courses get no M8 yet; M9 is
-awarded to no block, because no evaluation per block is built (Linear
-Algebra: "M8 · 0 of 37 blocks at M9"). Linear Algebra is the lead course
-brought to M9 first; a separate dashboard page showing what is there and
-what is missing is decided, not built. Earlier decisions that name M8 as the target
+in (`app/src/utils/publicLearningMap.ts`). School courses get no M8 yet. M9
+per block comes from the central report
+`docs/qa-ci/status/building-block-quality-status.json`: criterion 2 is
+computed from the indispensable performances named beside the course
+(`indispensable-performances.json`, never in the course JSON, which would
+change the M7 and M8 fingerprints), the other criteria are records in
+`reviews/building-blocks/` bound to the block's digest, and CI keeps only the
+report current (Linear Algebra: "M8 · 0 of 38 blocks at M9"). Linear Algebra
+is the lead course brought to M9 first; the dashboard
+(`?kurs=lineare-algebra`) shows per block what is there and what is missing.
+Earlier decisions that name M8 as the target
 for reviewed units mean M9. Sprint goals and the dashboard keep their measure until the Product Owner
 changes it. See the decision at the top of `AGENTS.md`.
 
@@ -1030,7 +1036,9 @@ what machines need goes into the head and into the files. Reviewed originals
 stay unchanged; published images are derived by hand
 (`scripts/derive_comic_web_images.py`, needs Pillow) and show the frame
 signature `skillpilot.com`. A curriculum alignment is published only after a
-check against its official text. `python3 scripts/deploy_comics.py`
+check against its official text. Every formula in a comic text is TeX between
+`$…$`, set by KaTeX on pages and sheets (18 December 2026, without exception).
+`python3 scripts/deploy_comics.py`
 generates, `python3 scripts/preview_comic_site.py` shows the result locally,
 `npm --prefix app run test:comic-site` checks it. A comic belongs to exactly
 one learning goal and a goal has at most one comic (Product Owner,

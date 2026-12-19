@@ -107,7 +107,7 @@ jobs:
   fwu-owl-ci:
     if: ${{ github.event_name != 'pull_request' || contains(fromJSON(inputs.extras), '*') || contains(fromJSON(inputs.extras), 'fwu-owl-ci') }}
     name: FWU-OWL and roundtrip CI
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SKILLPILOT_SOURCE_PDF_MODE: committed-bindings
     steps:
@@ -166,6 +166,11 @@ jobs:
         run: |
           npm --prefix app run typecheck:fwu-owl-package-builder
           npm --prefix app run test:fwu-owl-package-builder
+      # The runtime assets include the printable sheets of the idea comics, printed with this Chromium.
+      - name: Install pinned Playwright Chromium
+        working-directory: app
+        timeout-minutes: 10
+        run: npx --no-install playwright install --with-deps chromium
       - name: Prepare current curriculum runtime assets
         run: npm --prefix app run prepare:runtime-assets
       - name: Build and validate Mathematics subject package

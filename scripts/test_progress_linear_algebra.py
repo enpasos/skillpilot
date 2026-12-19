@@ -29,7 +29,7 @@ class AlgebraTest(TestCase):
         self.feedback = dict(records=[dict(assessmentId="exam", mode="manual", materialFingerprint="edition",
                                            savedPass=dict(fingerprint="edition"))])
 
-    def report(self, previous="edition", whole=b"checked"):
+    def report(self, previous="edition", whole=b"checked", blocks=None, cut=False):
         logs = {la.UNITS + mode + ".json": raw(walk) for mode, walk in self.walks.items()}
         inputs = {path: la.digest(value) for path, value in logs.items()}
         inputs[la.CATALOG] = la.digest(raw(self.catalog))
@@ -45,13 +45,21 @@ class AlgebraTest(TestCase):
                  la.ROOT + "reviews/recall/decisions.json": raw(dict(landscapeId="course", decisions=[self.assertion])),
                  exchange + ".json": raw(self.feedback), exchange + "-review.json": raw(review), **logs}
         files[la.MAP + "review.json"] = manifest
+        if blocks is not None:
+            files[la.BLOCKS] = raw(dict(courses=[blocks]))
         if whole is not None:
             files[la.MAP + "whole.md"] = whole
         data = {"main:" + path: value for path, value in files.items()}
         if previous:
             data[la.READINGS[0] + ":" + la.OMISSIONS] = self.notes
             data[la.READINGS[0] + ":" + la.UNITS + "manual.json"] = raw(dict(assessments={"exam": dict(fingerprint=previous)}))
-        git = Mock(side_effect=[("\n".join(files)).encode(), b"old\n", b"change 1797508800\n"])
+        calls = [("\n".join(files)).encode(), b"old\n", b"change 1797508800\n"]
+        if cut:
+            # The first main state of the new cut: the same course, before the block report reached main.
+            then = {path: value for path, value in files.items() if path != la.BLOCKS}
+            data.update({"change:" + path: value for path, value in then.items()})
+            calls.append(("\n".join(then)).encode())
+        git = Mock(side_effect=calls)
         return la.linear_algebra("main", date(2026, 12, 18), git, Mock(read=data.get))
 
     def test_inventory_and_dialog_do_not_award_m9(self):
@@ -59,7 +67,7 @@ class AlgebraTest(TestCase):
         b, = result["blocks"]
         self.assertTrue(result["m8"] and b["linked"] and b["dialog"])
         self.assertEqual((2, 0, 1), (b["state"], b["cards"], b["exceptions"]))
-        self.assertEqual([None, 1, 1, None, None, 0], la.totals(result))
+        self.assertEqual([None] * 6 + [0], la.totals(result))
         self.assertEqual("2026-12-17", result["reset"])
         self.assertIsNone(result["delta"])
         self.assertIsNone(result["findings"])
@@ -98,7 +106,7 @@ class AlgebraTest(TestCase):
         b, = self.report("old")["blocks"]
         self.assertTrue(b["calculated"])
         self.assertFalse(b["reading"] or b["dialog"])
-        self.assertIsNone(la.totals(self.report(None))[2])
+        self.assertFalse(self.report(None)["blocks"][0]["reading"])
 
     def test_both_modes_must_agree_and_fail_when_incomplete(self):
         for mode, walk in self.walks.items():
@@ -115,3 +123,39 @@ class AlgebraTest(TestCase):
         self.task["examData"]["coveredGoalIds"].append("extra")
         b, = self.report()["blocks"]
         self.assertFalse(b["released"] or b["calculated"] or b["reading"] or b["dialog"])
+
+    def m9_report(self):
+        criteria = {c: dict(met=True, findings=[]) for c in la.CRITERIA}
+        block = dict(unitId="unit", awardedM9=True, criteria=criteria, maxPoints=8, passingPoints=6, goalIds=["goal"],
+                     performances=[dict(id="p", goalIds=["goal"], label="L", ceiling=5, holds=True)])
+        row = dict(landscapeId="course", awardedM9=False, walk=dict(met=False, findings=[]), buildingBlocks=[block],
+                   inputs={la.CATALOG: la.digest(raw(self.catalog))})
+        return criteria, block, row
+
+    def test_a_recut_compares_at_once_and_a_new_report_counts_on_main(self):
+        result = self.report(blocks=self.m9_report()[2], cut=True)
+        self.assertEqual(("2026-12-17", "2026-12-17"), (result["reset"], result["since"]))
+        # Before the report reached main no block met a criterion; its arrival is progress on that day.
+        self.assertEqual([1, 1, 1, 1, 1, 1, 0], result["delta"])
+        self.assertEqual([None] * 6 + [0], self.report(cut=True)["delta"])
+
+    def test_only_a_current_block_report_awards_m9(self):
+        criteria, block, row = self.m9_report()
+        result = self.report(blocks=row)
+        b, = result["blocks"]
+        self.assertTrue(result["m9Report"])
+        self.assertEqual(3, b["state"])
+        self.assertEqual({"goal": None}, {k: None for k in b["m9"]["goals"]})
+        self.assertEqual([1, 1, 1, 1, 1, 1, 0], la.totals(result))
+        # A report whose inputs changed after it was written awards nothing.
+        row["inputs"] = {la.CATALOG: la.digest(b"another catalog")}
+        result = self.report(blocks=row)
+        self.assertFalse(result["m9Report"])
+        self.assertEqual(2, result["blocks"][0]["state"])
+        self.assertIsNone(result["blocks"][0]["m9"])
+        # An open criterion keeps the block below M9, and the rows count each criterion on its own.
+        block.update(awardedM9=False, criteria={**criteria, "chat": dict(met=False, findings=[dict(code="noRecord")])})
+        row["inputs"] = {la.CATALOG: la.digest(raw(self.catalog))}
+        result = self.report(blocks=row)
+        self.assertEqual(2, result["blocks"][0]["state"])
+        self.assertEqual([0, 1, 1, 1, 0, 1, 0], la.totals(result))

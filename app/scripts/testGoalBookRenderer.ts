@@ -17,6 +17,7 @@ import type { GoalBookModel } from './goalBookModel'
 import {
   extractGoalBookPdfOutlineTitles,
   injectGoalBookPdfOutline,
+  inspectGoalBookPageLayout,
   inspectGoalBookPdfArtifact,
   inspectGoalBookPdfOutline,
   goalBookFrontMatterPageCount,
@@ -1116,6 +1117,41 @@ const runChromiumSmoke = async (required: boolean) => {
       publicRoot,
       chromiumExecutablePath: executablePath,
     }
+    const longTitle = 'Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen'
+    const compactModel = {
+      ...localAssetModel,
+      pages: [{
+        ...localAssetModel.pages[0],
+        reverseRequires: [{ ...localAssetModel.pages[0].reverseRequires[0], title: longTitle }],
+        externalPrerequisites: denseExternalModel.pages[0].externalPrerequisites,
+      }, {
+        ...localAssetModel.pages[1],
+        title: longTitle,
+      }],
+    } satisfies GoalBookModel
+    const browser = await chromium.launch({ executablePath })
+    try {
+      const probe = await browser.newPage()
+      await probe.emulateMedia({ media: 'print' })
+      await probe.setContent(renderGoalBookHtml(compactModel, renderOptions))
+      await probe.evaluate(() => document.fonts.ready.then(() => true))
+      // Exercise one narrow link in the dense grid and the space left by a long
+      // description on a separate page, independently of platform line breaks.
+      await probe.addStyleTag({ content: `
+        .goal-page--dense-relations .reference-list { width: 31mm; }
+        .goal-page:last-child .goal-relations { height: 26mm; }
+      ` })
+      const title = probe.locator('.goal-page--dense-relations .reference-list a > span:first-child')
+      assert.equal(await title.textContent(), longTitle)
+      assert.ok(await title.evaluate((node) => node.scrollWidth <= node.clientWidth),
+        'a long compound stays clear of the page number')
+      assert.ok(await probe.locator('.goal-page:last-child .reference-list code').isVisible(),
+        'short reference panels keep the goal identifier visible')
+      await inspectGoalBookPageLayout(probe, 2)
+    } finally {
+      await browser.close()
+    }
+
     const wrongDigestModel = {
       ...localAssetModel,
       pages: [{

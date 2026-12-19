@@ -2301,28 +2301,85 @@ public class LearnerService {
     }
 
     private SrsCardScope reviewedCardScope(GoalProjection projection, String deck) {
+        return reviewedCardScope(projection, deck, null);
+    }
+
+    /** Only declared pairs of equivalent cards can share a question in the current course. */
+    private SrsCardScope reviewedCardScope(GoalProjection projection, String deck, Map<Resource, SrsDeck> cache) {
+        LearningGoal source = projection.visibleGoals().get(deck);
+        if (source == null) source = landscapeService.getGoalDefinition(deck); // stored deck after a course change
+        var rules = SrsCardScope.Rules.read(deck, source == null ? null : source.getTags());
+        var scope = baseCardScope(projection, deck, source, rules.regular());
+        String targetId = rules.target();
+        if (targetId == null || !projection.visibleGoals().containsKey(deck)) return scope;
+        LearningGoal target = projection.visibleGoals().get(targetId);
+        if (target == null) return scope;
+        var preferredRules = SrsCardScope.Rules.read(targetId, target.getTags());
+        // Require a direct witness. Neither chains nor reciprocal claims can hide cards.
+        if (preferredRules.target() != null || preferredRules.regular().isEmpty()) return scope;
+        String subject = landscapeService.getLandscapeIdForGoal(deck);
+        if (subject == null || !unitDeckGoalIds(projection, subject, "de").containsAll(List.of(deck, targetId))) return scope;
+
+        var original = bilingualCardOrigins(projection, source, scope, cache);
+        if (original.size() < 2) return scope;
+        var preferred = baseCardScope(projection, targetId, target, preferredRules.regular());
+        var replacement = bilingualCardOrigins(projection, target, preferred, cache);
+        return scope.excludingCovered(rules.pairs(), original, preferred, replacement);
+    }
+
+    /** Check the real counted offer in both languages, without language fallback or prior mastery. */
+    private Map<String, Set<String>> bilingualCardOrigins(GoalProjection projection, LearningGoal deck,
+            SrsCardScope scope, Map<Resource, SrsDeck> cache) {
+        var data = deck.getExtendedData();
+        if (data == null || !(data.get("vocabularySource") instanceof String de) || de.isBlank()
+                || !(data.get("vocabularySourceEn") instanceof String en) || en.isBlank() || de.equals(en)) return Map.of();
+        var release = applyCardExclusions(projection, deck, SrsCardRelease.all().within(scope),
+                countedCardOriginGoals(projection));
+        Map<String, Set<String>> first = null;
+        for (String source : List.of(de, en)) {
+            List<SrsCard> cards;
+            try {
+                cards = filterSrsCards(deck, srsDeck(deck, source, cache), true);
+            } catch (RuntimeException unavailable) {
+                // A failed lookup cannot justify removing an existing card. Strict deck reads still report the defect.
+                return Map.of();
+            }
+            var counted = release.countedCards(cards).stream().collect(Collectors.toMap(
+                    SrsCard::id, card -> Set.copyOf(card.understandingGoalIds())));
+            // A missing translation affects just the pairs that rely on it.
+            if (first == null) first = counted;
+            else first.entrySet().retainAll(counted.entrySet());
+        }
+        return first;
+    }
+
+    private SrsCardScope baseCardScope(GoalProjection projection, String deck, LearningGoal goal, Set<String> cards) {
         var requiredOnly = projection.learningScope() == null ? Set.<String>of()
                 : projection.learningScope().requiredByPaths().keySet();
         Supplier<Set<String>> origins = () -> countedCardOriginGoals(projection);
         var scope = SrsCardScope.forDeck(deck, projection.compositionViewIds(), origins, requiredOnly);
         boolean national = compositionViewService != null && projection.compositionViewIds().stream()
                 .anyMatch(id -> compositionViewService.isNationalCourse(id, () -> landscapeService.getLandscapeIdForGoal(deck)));
-        return regularCardScope(projection, deck, scope).forCourse(deck, national, origins, requiredOnly);
+        // Existing decks can still declare regular origins in extendedData, never alongside rule tags.
+        if (goal != null && goal.getExtendedData() != null && goal.getExtendedData().containsKey("regularOriginCardIds")) {
+            if (!cards.isEmpty() || !(goal.getExtendedData().get("regularOriginCardIds") instanceof List<?> ids)
+                    || ids.isEmpty() || ids.stream().anyMatch(id -> !(id instanceof String key) || key.isBlank())) {
+                throw new IllegalStateException("Invalid or conflicting regularOriginCardIds on " + deck);
+            }
+            cards = ids.stream().map(String.class::cast).collect(Collectors.toUnmodifiableSet());
+        }
+        if (!cards.isEmpty()) {
+            if (scope.wholeDeck() || !scope.cards().isEmpty()) {
+                throw new IllegalStateException("Conflicting card scopes on " + deck);
+            }
+            scope = regularCardScope(projection, cards);
+        }
+        return scope.forCourse(deck, national, origins, requiredOnly);
     }
 
-    private SrsCardScope regularCardScope(GoalProjection projection, String deck, SrsCardScope scope) {
-        LearningGoal goal = projection.visibleGoals().get(deck);
-        if (goal == null) goal = landscapeService.getGoalDefinition(deck); // stored deck after a course change
-        if (goal == null || goal.getExtendedData() == null
-                || !goal.getExtendedData().containsKey("regularOriginCardIds")) return scope;
-        if (scope.wholeDeck() || !scope.cards().isEmpty()
-                || !(goal.getExtendedData().get("regularOriginCardIds") instanceof List<?> ids)
-                || ids.isEmpty() || ids.stream().anyMatch(id -> !(id instanceof String key) || key.isBlank())) {
-            throw new IllegalStateException("Invalid or conflicting regularOriginCardIds on " + deck);
-        }
+    private SrsCardScope regularCardScope(GoalProjection projection, Set<String> cards) {
         // Every origin of a listed card must be a regular target. An implicit prerequisite never qualifies.
         // The usual release check still waits for mastery of each counted origin.
-        var cards = ids.stream().map(String.class::cast).collect(Collectors.toUnmodifiableSet());
         var regular = new HashSet<>(projection.regularTargetGoalIds());
         regular.removeAll(projection.prerequisiteOnlyGoalIds());
         if (projection.learningScope() != null) regular.retainAll(projection.learningScope().seedAtomicGoalIds());
@@ -2352,6 +2409,11 @@ public class LearnerService {
     private SrsCardRelease deckCardRelease(GoalProjection projection, LearningGoal deck,
             SrsCardRelease release, Set<String> countedOrigins) {
         if (projection == null) return release;
+        return applyCardExclusions(projection, deck, release.within(reviewedCardScope(projection, deck.getId())), countedOrigins);
+    }
+
+    private SrsCardRelease applyCardExclusions(GoalProjection projection, LearningGoal deck,
+            SrsCardRelease release, Set<String> countedOrigins) {
         Set<String> excludedOrigins = Set.of();
         if (!projection.excludedCardOriginsByLandscape().isEmpty()) {
             String landscapeId = landscapeService.getLandscapeIdForGoal(deck.getId());
@@ -2359,7 +2421,6 @@ public class LearnerService {
             if (removed != null) excludedOrigins = removed;
         }
         SrsCardRelease result = excludedOrigins.isEmpty() ? release : release.excludingRemovedOrigins(excludedOrigins);
-        result = result.within(reviewedCardScope(projection, deck.getId()));
         return projection.courseExcludedGoalIds().isEmpty() ? result
                 : result.excludingCourseLeftOrigins(projection.courseExcludedGoalIds(), countedOrigins);
     }
@@ -3357,7 +3418,7 @@ public class LearnerService {
         for (String deckId : unitDeckGoalIds(projection, landscapeId, language)) {
             LearningGoal deckGoal = projection.visibleGoals().get(deckId);
             SrsDeck deck = srsDeck(deckGoal, getVocabularySource(deckGoal, language), decks);
-            var scope = reviewedCardScope(projection, deckId);
+            var scope = reviewedCardScope(projection, deckId, decks);
             List<SrsCard> byGoal = deck.cardsForUnderstandingGoals(atoms, scope);
             if (byGoal.isEmpty()) continue;
             List<SrsCard> selected = filterSrsCards(deckGoal, deck, false);

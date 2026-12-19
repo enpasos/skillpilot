@@ -85,12 +85,18 @@ class Normalizer:
                 if before_path_a is not None:
                     goals = before_path_a['goals']
                 else:
-                    from math_course_predecessor import HARMONIC_ASSESSMENT, catalog_before_math_course
+                    from math_course_predecessor import math_course_editions
                     current = read(path)
-                    published = catalog_before_math_course(current, self.root)['goals']
+                    prior, previous = math_course_editions(current, self.root)
+                    published = previous['goals']
+                    self.changed_demands = {
+                        older['id'] for older, live in zip(prior['goals'], current['goals'])
+                        if older.get('requires') != live.get('requires')
+                    }
                     goals = published if before_course else current['goals']
                     if not before_course:
                         self.course_predecessor = {g['id']: g for g in published}
+                        appended = {g['id'] for g in goals[len(published):]}
             else:
                 goals = read(path).get('goals', [])
             self.goals.update({g['id']: g for g in goals})
@@ -103,12 +109,13 @@ class Normalizer:
             for child in goal.get('contains', []):
                 self.parents[child.split(':')[-1]].append(goal['id'])
         if self.course_predecessor:
-            # The verified delta adds one leaf to the subject root. Keep the
+            # The verified additions are leaves of the subject root. Keep the
             # historical graph and its caches separate across all Land views.
             self.predecessor_goals = self.goals | self.course_predecessor
-            self.predecessor_math_atoms = self.math_atoms - {HARMONIC_ASSESSMENT}
+            self.predecessor_math_atoms = self.math_atoms - appended
             self.predecessor_parents = self.parents.copy()
-            del self.predecessor_goals[HARMONIC_ASSESSMENT], self.predecessor_parents[HARMONIC_ASSESSMENT]
+            for task in appended:
+                del self.predecessor_goals[task], self.predecessor_parents[task]
             self.predecessor_atom_cache = {}
             self.predecessor_depth_cache = {}
             self.predecessor_prerequisite_cache = {}
@@ -3491,6 +3498,63 @@ class Normalizer:
         prior = self.course_replay()
         return self.refresh_course_preparations(prior.normalize_legacy(value), prior)
 
+    def place_earlier(self, view, learning, targets, added):
+        """Advance a needed learning place across year boundaries only by first use."""
+        # First-use adjustments are confined to the changed dependencies.
+        # An existing preparation remains a preparation. Never split a subtree
+        # or empty an existing section when moving a single learning place.
+        where = defaultdict(list)
+        periods = []
+        def walk(nodes, trail=(), term=-1):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    here = term
+                    if trail and self.stage(trail[-1]) and self.year_structure(node):
+                        here = len(periods)
+                        periods.append(node)
+                    walk(node['children'], trail + (node,), here)
+                elif node.get('projectionRole', 'target') == 'target' or node.get('acquisitionPlacement'):
+                    atoms = self.atoms(node['goalId']) if node['kind'] == 'canonicalSubtree' else {node['goalId']}
+                    for a in atoms & (learning if node.get('acquisitionPlacement') else targets):
+                        where[a].append((term, trail, node))
+        walk(view['rootNodes'])
+        def place(g):
+            return min(where[g], key=lambda v: v[0])
+        def need(key):
+            return [r.split(':')[-1] for r in self.goals[key].get('requires', ()) if r.split(':')[-1] in where]
+        def ensure(goal, use):
+            term, trail, node = place(goal)
+            earlier, dest, first = place(use)
+            if term <= earlier or earlier < 0:
+                return
+            if len(where[goal]) != 1 or goal != node['goalId'] or self.goals[goal].get('contains'):
+                raise ValueError(f"{view['viewId']}: ambiguous place for {goal}")
+            # Keep a section with a single member intact when advancing it.
+            container, unit = list(trail), node
+            while len(container[-1]['children']) == 1 and not self.year_structure(container[-1]):
+                unit = container.pop()
+            source = container[-1]['children']
+            if len(source) == 1:
+                raise ValueError(f"{view['viewId']}: emptying {container[-1]['id']}")
+            # A single-skill section can meet its own topic when it moves
+            # to first use. Keep the saved section ID and name the skill.
+            if unit['kind'] == 'structure' and unit['label'] == dest[-1]['label']:
+                label = self.single_skill_topic_labels.get(goal)
+                if not label or label == unit['label']:
+                    raise ValueError(f"{view['viewId']}: distinct single-skill topic label needed for {goal}")
+                unit['label'] = label
+            source.remove(unit)
+            dest[-1]['children'].insert(dest[-1]['children'].index(first), unit)
+            self.moves.append(dict(viewId=view['viewId'], goalId=goal, requiredBy=use,
+                                   sourcePlacement=[periods[term]['id']], learningPlacement=[periods[earlier]['id']],
+                                   reason='Prerequisite needed by first use. Original target membership and role retained.'))
+            where[goal] = [(earlier, dest + trail[len(container):], node)]
+            for parent in need(goal):
+                ensure(parent, goal)
+        for goal in sorted((self.changed_demands | added) & where.keys(), key=lambda k: (place(k)[0], k)):
+            for parent in need(goal):
+                ensure(parent, goal)
+
     def refresh_course_preparations(self, view, prior):
         """Preserve each published Land placement unless its preparation demand changed."""
         before, former_targets = prior.order_scope(view)
@@ -3541,6 +3605,7 @@ class Normalizer:
         if former != needed:
             self.course_preparation_changes.append(dict(viewId=view['viewId'],
                 retainedAsPassiveReferences=sorted(retired), newAcquisitions=sorted(added)))
+        self.place_earlier(view, current, targets, added)
         self.declare_orders(view)
         return view
 

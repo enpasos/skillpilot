@@ -2204,7 +2204,8 @@ public class LearnerControllerIntegrationTest {
         }
         applyReviewedMeasurementChanges(scopes);
         applyReviewedAccelerationChanges(scopes);
-        attachReviewedPreparations(scopes);
+        attachReviewedPreparations(scopes, "/course-order-reviewed-preparations.json", 20, 56, 131);
+        attachReviewedPreparations(scopes, "/path-b-reviewed-preparations.json", 8, 6, 20);
         return scopes;
     }
 
@@ -2363,11 +2364,12 @@ public class LearnerControllerIntegrationTest {
     }
 
     // Keep the reviewed changes independent of the current catalog and exported projection.
-    private void attachReviewedPreparations(JsonNode scopes) throws java.io.IOException {
+    private void attachReviewedPreparations(JsonNode scopes, String resource, int goalCount, int scopeCount,
+            int assignmentCount) throws java.io.IOException {
         Set<String> reviewedGoals = new LinkedHashSet<>();
         Set<String> reviewedScopes = new LinkedHashSet<>();
         int assignments = 0;
-        try (var stream = getClass().getResourceAsStream("/course-order-reviewed-preparations.json")) {
+        try (var stream = getClass().getResourceAsStream(resource)) {
             assertThat(stream).isNotNull();
             JsonNode changes = objectMapper.reader()
                     .with(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION).readTree(stream);
@@ -2395,9 +2397,9 @@ public class LearnerControllerIntegrationTest {
                 }
             }
         }
-        assertThat(reviewedGoals).hasSize(20);
-        assertThat(reviewedScopes).hasSize(56);
-        assertThat(assignments).isEqualTo(131);
+        assertThat(reviewedGoals).as(resource).hasSize(goalCount);
+        assertThat(reviewedScopes).as(resource).hasSize(scopeCount);
+        assertThat(assignments).as(resource).isEqualTo(assignmentCount);
     }
 
     private void assertReviewedSeedFixture(SoftAssertions softly, JsonNode fixtures, String landscapeId,
