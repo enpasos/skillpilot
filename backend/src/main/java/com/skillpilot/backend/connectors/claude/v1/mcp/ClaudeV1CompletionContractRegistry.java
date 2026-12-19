@@ -50,7 +50,7 @@ public final class ClaudeV1CompletionContractRegistry {
         String generation = Objects.toString(catalog.generation(), "");
         boolean enabled = sorted.stream().anyMatch(tool -> TOOL_CONFIRM.equals(tool.name()));
         Registration next = new Registration(fingerprint, generation,
-                sha256("completion-binding-v1\0" + fingerprint + "\0" + generation), enabled);
+                binding(fingerprint, generation), enabled);
         if (registration != null && !registration.equals(next)) {
             throw new IllegalStateException("A running MCP contract cannot be replaced in place");
         }
@@ -69,6 +69,23 @@ public final class ClaudeV1CompletionContractRegistry {
     public boolean isConfirmed(String stamp) {
         Registration current = current();
         return current != null && ("confirmed:" + current.bindingDigest()).equals(stamp);
+    }
+
+    String availableGeneration() {
+        Registration active = current();
+        return active == null ? null : active.generation();
+    }
+
+    /** Only the confirmed form of the exact same advertised contract in the named old generation. */
+    boolean matchesEarlierConfirmation(String stamp, String previousGeneration) {
+        Registration active = current();
+        return active != null && previousGeneration != null && !previousGeneration.isBlank()
+                && !previousGeneration.equals(active.generation())
+                && ("confirmed:" + binding(active.contractFingerprint(), previousGeneration)).equals(stamp);
+    }
+
+    private String binding(String fingerprint, String generation) {
+        return sha256("completion-binding-v1\0" + fingerprint + "\0" + generation);
     }
 
     private Registration current() {

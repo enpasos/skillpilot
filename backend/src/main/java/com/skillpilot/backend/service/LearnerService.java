@@ -291,6 +291,46 @@ public class LearnerService {
                 && definition != null && Objects.equals(workflow.profileRevision(), definition.revision());
     }
 
+    /** Replays must fail closed even when the current curriculum or mastery cannot be evaluated. */
+    public boolean permitsDirectAssessmentReplay(Learner learner, String currentGeneration) {
+        if (!completionRouteOwnsNavigation(learner)) return true;
+        try {
+            var stored = objectMapper.readValue(learner.getCompletionWorkflow(), CompletionWorkflowState.class);
+            return stored != null && (stored.directAssessment() == null || currentGeneration != null
+                    && currentGeneration.equals(stored.curriculumGeneration()));
+        } catch (Exception malformed) {
+            return false;
+        }
+    }
+
+    /**
+     * A locked provider session can renew its technical receipt solely to leave a superseded
+     * assessment. Its task, scope and profile must still identify the same live attempt. This
+     * check confers neither a direct assessment nor authority to score the former attempt.
+     */
+    public String supersededDirectAssessmentGeneration(Learner learner, String provider, String sessionBinding,
+            Instant expiresAt, String currentGeneration) {
+        if (!supportsCompletionWorkflow() || !org.springframework.util.StringUtils.hasText(currentGeneration)
+                || !currentGeneration.equals(completionApplicationService.catalog().generation())) return null;
+        var workflow = completionWorkflow(learner);
+        if (workflow == null || workflow.directAssessment() == null
+                || !org.springframework.util.StringUtils.hasText(workflow.curriculumGeneration())
+                || currentGeneration.equals(workflow.curriculumGeneration())) return null;
+        var attempt = workflow.directAssessment();
+        if (!attempt.live(Instant.now()) || !Objects.equals(attempt.expiresAt(), expiresAt)
+                || !provider.equals(attempt.provider()) || !sessionBinding.equals(attempt.sessionBinding())
+                || !org.springframework.util.StringUtils.hasText(attempt.goalId()) || !attempt.goalId().equals(workflow.currentGoalId())
+                || !attempt.goalId().equals(learner.getActiveGoalId())
+                || !Objects.equals(workflow.curriculumId(), learner.getSelectedCurriculum())
+                || !completionScopeDigest(learner).equals(workflow.personalCurriculumDigest())) return null;
+        var profile = completionDefinition(learner, workflow.profileId());
+        if (profile == null || !Objects.equals(profile.revision(), workflow.profileRevision())) return null;
+        var state = completionSnapshot(learner,
+                getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum()));
+        return state != null && "completion_generation_changed".equals(state.response().notice())
+                ? workflow.curriculumGeneration() : null;
+    }
+
     private boolean currentDirectAssessmentBinding(Learner learner, CompletionWorkflowState workflow) {
         if (!completionWorkflowMatches(learner, workflow) || workflow.directAssessment() == null
                 || !workflow.directAssessment().live(Instant.now())) return false;
