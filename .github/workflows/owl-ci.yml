@@ -107,7 +107,7 @@ jobs:
   fwu-owl-ci:
     if: ${{ github.event_name != 'pull_request' || contains(fromJSON(inputs.extras), '*') || contains(fromJSON(inputs.extras), 'fwu-owl-ci') }}
     name: FWU-OWL and roundtrip CI
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       SKILLPILOT_SOURCE_PDF_MODE: committed-bindings
     steps:
