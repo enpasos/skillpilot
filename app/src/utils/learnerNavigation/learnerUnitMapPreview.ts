@@ -389,7 +389,7 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
         ...(viewUnit.openingGoalId !== undefined ? { openingGoalId: viewUnit.openingGoalId } : {}),
         ...(viewUnit.declaration ? {} : { presentsSingleGoalDirectly: true as const }) }
       : stage ? { key: stage.key, label: stage.label[language] }
-        : hesseCompatibility.has(id) ? { key: keyOf(goal), label: hesseCompatibility.get(id)!.label }
+        : hesseCompatibility.has(id) ? { key: keyOf(goal), label: hesseCompatibility.get(id)!.label, ...(material ? { materialBound: true as const } : {}) }
           : { key: keyOf(goal), ...(material ? { materialBound: true as const } : { presentationGroup: true as const }) })
   }
   // A section unit names its child units by the keys they have in this map.

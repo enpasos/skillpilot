@@ -143,7 +143,8 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
         if (await requestStudy(scopeId, id)) onPracticeFlashcards(cards)
       }
       // A deck keeps its name on every board; the line below says what it offers there (the whole deck or this unit's cards).
-      const deckTitle = progressFixture.entries[id]?.title
+      // On another unit's board the deck's own title says which deck it is; its home keeps the view's label.
+      const deckTitle = (cards.goalIds && goalIndexAll.get(id)?.title) || progressFixture.entries[id]?.title
       if (deckTitle) return { title: deckTitle, context: cards.title, label: `${cards.title}: ${deckTitle}`, open }
       return { title: cards.title, label: cards.title, open }
     }
@@ -154,7 +155,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
         return { title: fixture.entries[id].title, context, label: assessment.title, open: () => onOpenGoal(id) }
       }
     }
-  }, [resources, cardActions, english, fixture, progressFixture, onPracticeFlashcards, onOpenGoal, requestStudy])
+  }, [resources, cardActions, english, fixture, progressFixture, goalIndexAll, onPracticeFlashcards, onOpenGoal, requestStudy])
   const progress = useMemo(() => {
     const fixture = progressFixture
     // Synthetic unit nodes stand in as clusters; only real goals count as atoms.

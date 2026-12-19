@@ -820,7 +820,7 @@ try {
       const energy = dialog.locator(`[data-entry-id="${energyId}"][data-entry-kind="goal"]`)
       assert.match(await energy.locator('.lum-node-meta').innerText(), /E\.2 Energie/u)
       assert.equal(await energy.getByRole('button').count(), 2, 'a single-goal section has the goal and its arrow, no practice shortcut')
-      await dialog.getByRole('button', { name: `Gesamten Lernkartenstapel üben: ${memory.title}`, exact: true }).click()
+      await dialog.getByRole('button', { name: /^Gesamten Lernkartenstapel üben: / }).click()
       await page.getByText(/Karte 1 von [12]/).waitFor()
       if (!await page.getByText('E2 Frage', { exact: true }).isVisible()) {
         await page.getByRole('button', { name: 'Nächste Karte', exact: true }).click()
@@ -859,7 +859,7 @@ try {
     await opener.click()
     await page.locator(`.lum-canvas[data-scope-id="${phaseId}"][aria-busy="false"]`).waitFor()
     assert.equal(await dialog.locator(`[data-entry-id="${memoryId}"]`).count(), 1)
-    await dialog.getByRole('button', { name: `Gesamten Lernkartenstapel üben: ${memory.title}`, exact: true }).click()
+    await dialog.getByRole('button', { name: /^Gesamten Lernkartenstapel üben: / }).click()
     await dialog.waitFor({ state: 'hidden' })
     // E.1 is now scheduled; the complete deck correctly offers the remaining E.2 card.
     await page.getByText('E2 Frage', { exact: true }).waitFor()

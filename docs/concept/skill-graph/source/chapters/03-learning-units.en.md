@@ -250,14 +250,16 @@ A **board** is a unit $P$ with its children $N(P)=\Children(P)\cup\Own(P)$ (Sect
 D_P &= \{(m,n)\mid m\neq n,\ \exists a\in T(n),\,b\in T(m):(a,b)\in\Rat\},\\
 A_P &= \{(m,n)\mid n\ \mathrm{after}\ m\},\\
 S_P &= \{o\}\times\bigl(N(P)\setminus\{o\}\bigr),\\
-Z(P) &= \{g\in\Own(P)\setminus\{o\}\mid \nexists c\in\Children(P):(g,c)\in(A_P\cup D_P)^{+},\ g\notin K\lor\nexists m\in N(P)\setminus\{o\}:(m,g)\in D_P\},\\
+K_P &= \{d\in K\cap\Own(P)\mid \exists m\in N(P)\setminus\{o\}:(m,d)\in D_P\},\\
+Z(P) &= \{g\in\Own(P)\setminus\{o\}\mid \nexists c\in\Children(P):(g,c)\in(A_P\cup D_P)^{+}\}\\
+&\qquad\setminus K_P,\\
 C_P &= \Children(P)\times Z(P),\\
 {\le_P} &= (A_P\cup D_P\cup S_P\cup C_P)^{*},\\
 H_P &= \{(m,n)\mid m<_P n,\ \nexists k: m<_P k<_P n\}.
 \end{aligned}
 :::
 
-$D_P$ is the **lifted demand**: a requirement between goals of two different children counts between these children. A card deck needs the goals of its cards: for each deck $d$ in the set $K$ of card decks, $\Rat$ here also holds the pairs $(d,b)$ with $b$ a goal that a card of $d$ comes from (card field `originGoalIds`). $A_P$ is the **declared order**, authored between child units only. $S_P$ puts the unit's own opening $o$ first as a rule, without demand; it is empty unless the unit has exactly one own opening. $Z(P)$ holds the **closing goals**: the own goals, other than the opening, that no child unit follows through declared order and demand. A card deck that a node other than the opening precedes through demand is none: it already stands behind the goals of its cards. $C_P$ puts every child unit before them, again as a rule. $X^{*}$ is the reflexive and transitive closure. $\le_P$ is the **board order**. Its Hasse diagram $H_P$ is the **modelled order**: the pairs with nothing between them. The order of an own goal is derived, and no field stores it.
+$D_P$ is the **lifted demand**: a requirement between goals of two different children counts between these children. A card deck needs the goals of its cards: for each deck $d$ in the set $K$ of card decks, $\Rat$ here also holds the pairs $(d,b)$ with $b$ a goal that a card of $d$ comes from (card field `originGoalIds`). $A_P$ is the **declared order**, authored between child units only. $S_P$ puts the unit's own opening $o$ first as a rule, without demand; it is empty unless the unit has exactly one own opening. $Z(P)$ holds the **closing goals**: the own goals, other than the opening, that no child unit follows through declared order and demand. $K_P$ holds the card decks of the board that a node other than the opening precedes through demand; they are no closing goals, because they already stand behind the goals of their cards. $C_P$ puts every child unit before them, again as a rule. $X^{*}$ is the reflexive and transitive closure. $\le_P$ is the **board order**. Its Hasse diagram $H_P$ is the **modelled order**: the pairs with nothing between them. The order of an own goal is derived, and no field stores it.
 
 The rules read as follows on a board. E2 holds when $A_P\cup D_P\cup S_P\cup C_P$ has no cycle; $\le_P$ is then a partial order. $C_P$ closes no cycle of its own, because a goal that a child unit needs is no closing goal. E3 holds when demand between two child units follows from the declared order alone. E4 holds when no pair of $A_P$ follows from the others. A pair that follows from a longer path is neither declared nor drawn: exactly $H_P$ is modelled. Direct requirements suffice for $D_P$. Where every board is acyclic, a chain of requirements between two goals of $T(P)$ stays inside $T(P)$, since a goal outside would close a cycle on the board where the chain leaves and returns. Demand lifted from $\Rat^{+}$ therefore already lies in $\le_P$.
 
