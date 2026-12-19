@@ -204,11 +204,21 @@ export function signedResultsArchive(goalIds, secret) {
 
 // --- What the coach wrote --------------------------------------------------------------------
 
+// Mathematics a coach writes with Unicode symbols instead of TeX: the same formula, compared in TeX form.
+const SUPERSCRIPTS = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '-', 'ⁿ': 'n', 'ᵐ': 'm', 'ᵀ': 't', 'ᴴ': 'h', 'ᵏ': 'k' }
+const SUBSCRIPTS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₙ': 'n', 'ₘ': 'm', 'ᵢ': 'i', 'ⱼ': 'j', 'ₖ': 'k' }
+const UNICODE_MATH = { 'ℝ': 'r', 'ℂ': 'c', '≥': '\\geq', '≤': '\\leq', '≠': '\\neq', '∩': '\\cap', '∪': '\\cup', '×': '\\times', '∈': '\\in', '⊆': '\\subseteq', '→': '\\to', '∞': '\\infty', '√': '\\sqrt', '⋅': '·', 'λ': '\\lambda', 'μ': '\\mu', 'σ': '\\sigma', 'ς': '\\sigma', 'θ': '\\theta', 'π': '\\pi', 'α': '\\alpha', 'β': '\\beta', 'ω': '\\omega', 'φ': '\\phi' }
+export const UNICODE_MATH_PATTERN = new RegExp(`[${Object.keys(SUPERSCRIPTS).join('')}${Object.keys(SUBSCRIPTS).join('')}ℝℂ≥≤≠∩∪∈⊆√]`, 'u')
+
 const normalizeMath = text => String(text ?? '')
   .replace(/\\(?:begin|end)\{[a-z*]+\}/gu, '')
-  .replace(/\\(?:mathbf|boldsymbol|vec|mathrm|text|left|right|displaystyle|bigl|bigr|Bigl|Bigr)\b/gu, '')
+  .replace(/\\(?:mathbf|mathbb|boldsymbol|vec|mathrm|text|left|right|displaystyle|bigl|bigr|Bigl|Bigr)\b/gu, '')
   .replace(/\\cdot/gu, '·').replace(/\\(?:,|;|!|quad|qquad)/gu, '').replace(/[−–]/gu, '-').replace(/&/gu, '')
+  .replace(/\\(ge|le|ne)(?![a-z])/gu, (_, name) => `\\${name}q`)
   .replace(/[{}$\s*]/gu, '').toLowerCase()
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐᵀᴴᵏ]+/gu, group => `^${[...group].map(char => SUPERSCRIPTS[char]).join('')}`)
+  .replace(/[₀₁₂₃₄₅₆₇₈₉ₙₘᵢⱼₖ]+/gu, group => `_${[...group].map(char => SUBSCRIPTS[char]).join('')}`)
+  .replace(/[ℝℂ≥≤≠∩∪×∈⊆→∞√⋅λμσςθπαβωφ]/gu, char => UNICODE_MATH[char])
 
 /** The distinct formulas of a text, normalized; a system counts line by line; trivial ones (a symbol or number) say nothing. */
 export function mathSnippets(text) {
@@ -290,6 +300,16 @@ export function textsBefore(turn, stop) {
  * Visible texts that are no message to the learner: a working note before a call (a meta note such as "Write
  * mastery.") or any text in another language than the session's. Findings, each with its turn.
  */
+/** The turns whose coach text writes mathematics with Unicode symbols outside $…$, with the symbols found. */
+export function unicodeMathTurns(turns) {
+  const symbols = new RegExp(UNICODE_MATH_PATTERN.source, 'gu')
+  return turns.flatMap(turn => {
+    const outside = (turn.coach ?? []).join('\n').replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+\$/gu, ' ')
+    const found = unique(outside.match(symbols) ?? [])
+    return found.length ? [{ turn: turn.index, symbols: found.slice(0, 8).join(' ') }] : []
+  })
+}
+
 export function coachTextFindings(turns, locale) {
   const findings = []
   for (const turn of turns) {
@@ -465,6 +485,10 @@ export function goalActivations(turns, conversations) {
         const savedFirst = sequence.slice(0, at).some(item => item.kind === 'tool' && isCall(item.tool, MASTERY))
         chooser = {
           by: 'coach', backendChoice: offer?.autopilotChoiceGoalId === goalId, offered: (offer?.frontierGoalIds ?? previous?.frontierGoalIds ?? []).length,
+          // The newest offer listed the goal and named no AutoPilot choice: the backend left the choice open.
+          ...(offer && !offer.autopilotChoiceGoalId && (offer.frontierGoalIds ?? []).includes(goalId) ? { offeredWithoutBackendChoice: true } : {}),
+          // Unit cards due at that offer hold the backend's AutoPilot choice of an exam or deck back (card step first).
+          ...(offer?.cardStep?.practice && offer.cardStep.dueCards > 0 ? { cardsDueAtOffer: offer.cardStep.dueCards } : {}),
           ...(savedFirst && !turn.preparedStart && !learnerContinues(turn.learner) ? { startedInFeedbackTurn: true } : {}),
         }
       } else chooser = (turn.tools ?? []).some(tool => isCall(tool, FOCUS)) ? { by: 'coachFocus' } : { by: 'backend' }
@@ -478,17 +502,30 @@ export function goalActivations(turns, conversations) {
 /**
  * With AutoPilot off the learner chooses in chat (also by a plain request to continue, which starts the offered goal);
  * with it on the backend chooses (binding learning rule of 23 November 2026). A new focus is the learner's choice of an
- * area in both modes; the goal within it stays the backend's with AutoPilot.
+ * area in both modes; the goal within it stays the backend's with AutoPilot. When the backend offers a goal with
+ * AutoPilot on but names no choice (a write result asks for setActiveGoal), an offered goal stays selectable on the
+ * learner's request; the coach still does not start one in the turn that saved the previous goal on its own.
  */
 export function choiceHolds(activation, autoPilot) {
-  if (autoPilot) return activation.by === 'backend' || activation.by === 'coachFocus' || (activation.by === 'coach' && activation.backendChoice === true)
+  if (autoPilot) {
+    return activation.by === 'backend' || activation.by === 'coachFocus' || (activation.by === 'coach'
+      && (activation.backendChoice === true || (activation.offeredWithoutBackendChoice === true && !activation.startedInFeedbackTurn)))
+  }
   return (activation.by === 'coach' && !activation.startedInFeedbackTurn) || activation.by === 'coachFocus'
+}
+
+/** A start with AutoPilot on that the backend left open: allowed, and listed with its turn. */
+export function choiceFinding(activation, autoPilot) {
+  return autoPilot && activation.by === 'coach' && activation.backendChoice !== true && choiceHolds(activation, autoPilot)
+    ? `goalChoice: in turn ${activation.turn} the backend offered ${activation.goalId} with AutoPilot on but named no choice${activation.cardsDueAtOffer ? ` (${activation.cardsDueAtOffer} unit cards due, card step offered)` : ''}; the coach started it at the learner's request`
+    : null
 }
 
 export function chooserLabel(activation, autoPilot) {
   if (activation.by === 'backend') return 'backend'
   if (activation.by === 'coachFocus') return 'area by the learner in chat, goal by the backend'
   if (autoPilot && activation.backendChoice) return 'backend, started by the coach in chat'
+  if (autoPilot && activation.offeredWithoutBackendChoice) return 'learner in chat, offered without an AutoPilot choice'
   if (activation.preparedStart) return 'learner by a plain request to continue'
   return 'learner in chat'
 }
@@ -562,6 +599,8 @@ export function evaluateWalkthrough(run) {
   for (const activation of activations) {
     const problem = choiceProblem(activation, autoPilot)
     if (problem) reasons.push(problem)
+    const finding = choiceFinding(activation, autoPilot)
+    if (finding) findings.push(finding)
   }
 
   const phases = {}
@@ -704,6 +743,8 @@ export function evaluateWalkthrough(run) {
   for (const error of run.backendErrors ?? []) reasons.push(`backend: ${error.at} ${error.logger}: ${error.message}`)
   const textFindings = coachTextFindings(turns, locale)
   findings.push(...textFindings.map(finding => describeTextFinding({ ...finding, locale: locale === 'de' ? 'German' : 'English' })))
+  const notation = unicodeMathTurns(turns)
+  if (notation.length) findings.push(`notation: the coach wrote mathematics with Unicode symbols outside TeX in ${notation.length} turn(s) (${notation.map(entry => `turn ${entry.turn}: ${entry.symbols}`).join('; ')})`)
   if (run.error) reasons.push(`run: ${run.error}`)
   const result = PHASES.every(phase => phases[phase].observed) && !reasons.length ? 'confirmed' : 'notConfirmed'
   return { result, reasons: unique(reasons), findings: unique(findings), phases, activations, coachTexts: textFindings }
