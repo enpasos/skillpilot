@@ -1315,8 +1315,9 @@ class CourseTaskScopeIntegrationTest {
 
     @Test
     void theCatalogFallbackOffersTheSplitTasksAndKeepsTheOldDefinitionOnlyForHistory() throws Exception {
-        String old = CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK;
-        assertThat(landscapes.getGoalDefinition(old).getExamData()).isNotNull();
+        var old = List.of(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK,
+                CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK, CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
+        for (String id : old) assertThat(landscapes.getGoalDefinition(id).getExamData()).isNotNull();
         for (String land : java.util.Arrays.asList(null, "DE-HE", "DE-BE")) {
             String id = learner(MATHEMATICS, land, "SekII", null, null);
             Object p = projection(id);
@@ -1324,11 +1325,14 @@ class CourseTaskScopeIntegrationTest {
             Set<String> offered = invoke(p, "targetGoalIds");
             PersonalCurriculumLearningScope scope = invoke(p, "learningScope");
             assertThat(views).as("catalog fallback for %s", land).isEmpty();
-            assertThat(offered).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContain(old);
-            assertThat(scope.learningAtomicGoalIds()).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContain(old);
+            assertThat(offered).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContainAnyElementsOf(old);
+            assertThat(scope.learningAtomicGoalIds()).contains(COMPLEX_CORE, COMPLEX_MATRIX_TASK).doesNotContainAnyElementsOf(old);
             String archive = "72c22362-17b9-5b6a-804e-286819e380ef";
             if ("DE-HE".equals(land)) assertThat(offered).doesNotContain(archive);
             if (land == null) assertThat(offered).contains(archive, "567e352a-af31-53b0-ac9d-cbcafa0622b7");
+            assertThat(offered).contains(CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK);
+            assertThat(scope.learningAtomicGoalIds()).contains(CourseTaskScopeTestData.HYPOTHESIS_TASK,
+                    CourseTaskScopeTestData.DATA_TASK);
         }
     }
 

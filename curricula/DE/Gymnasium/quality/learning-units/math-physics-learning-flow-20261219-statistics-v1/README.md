@@ -11,6 +11,8 @@
 
 **Reichweite.** In allen 100 Mathematiksichten wurden die geplanten und die für Lernende projizierten Einheiten vor und nach dem Tausch verglichen. 34 LK-Sichten enthalten beide neuen Aufgaben. Die anderen 66 Sichten bleiben unverändert. Kurszuordnung und angerechnete Ziele werden in [#437](https://github.com/enpasos/skillpilot/issues/437) gesondert geprüft.
 
+**Kurswahl und gespeicherte Ergebnisse.** Auch ohne passende Kursansicht bietet der Katalog in Hessen, in Berlin und ohne Landeswahl die beiden neuen Fassungen an. Archivierte Mathematikprüfungen der Qualifikationsphase bleiben für frühere Nachweise lesbar. Die Gegenprobe mit den Herkunftsdaten der Länder fand vor der Korrektur beide alten Fassungen zusätzlich im hessischen Angebot. Danach bestanden alle fünf lokalen Prüfungen zu Angebot, gespeicherten Plänen und früheren Ergebnissen.
+
 **Unabhängige Prüfung.** Zwei KI-Prüfer lösten die Aufgaben getrennt anhand des deutschen bzw. englischen Aufgabentexts. Beide erhielten dieselbe Grenze und dieselbe Wahrscheinlichkeit. Die Regel „ab k“ gibt die Testrichtung vor. Die Aufgabe belegt daher keine freie Wahl der Testrichtung. Die Erprobung mit einer Person steht aus.
 
 | Lokaler Nachweis | SHA-256 |
