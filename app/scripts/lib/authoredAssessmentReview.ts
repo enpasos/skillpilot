@@ -12,22 +12,22 @@ import { readGoalExercises } from './unitLearningMaterialCatalog'
 import { w1Digest as sha } from './w1GoalScopedIndex'
 
 type ReviewBlock = { id: string; title: string; titleEn: string; goalIds: string[]; taskId?: string }
+type Marking = { steps: [string, number][]; passingPoints: number }
 type ReviewedEdition = {
   goalId: string
   parentId: string
   source: string
   review: string
   material: string
-} & ({ block: ReviewBlock } | { skillId: string; steps: [string, number][]; passingPoints: number })
+} & ({ block: ReviewBlock } | ({ skillId: string } & Marking))
 
+const base = 'curricula/DE/Gymnasium/'
+const reader = (root: string) => (file: string) => readFileSync(resolve(root, base, file), 'utf8')
 const digest = (g: LearningGoal) => sha(JSON.stringify(g, null, 2) + '\n')
 
-/** Replay one complete JSON draft and its bilingual exercise against the reviewed release. */
-export function checkAuthoredAssessment(root: string, { landscapeId, goals }: SkillLandscape, expected: ReviewedEdition,
-  graph = new UnitGraph([{ landscapeId, goals }]), exercises = readGoalExercises(resolve(root, 'curricula'))) {
+function replayEdition(read: ReturnType<typeof reader>, { landscapeId, goals }: SkillLandscape, graph: UnitGraph,
+  expected: ReviewedEdition, section: string, preparations: string[] = []) {
   const { goalId: id, parentId, source, review } = expected
-  const base = 'curricula/DE/Gymnasium/'
-  const read = (file: string) => readFileSync(resolve(root, base, file), 'utf8')
   const goal = goals.find(g => g.id === id)
   assert(goal?.examData && 'titleEn' in goal && typeof goal.titleEn === 'string', id)
   const exam = goal.examData
@@ -37,7 +37,6 @@ export function checkAuthoredAssessment(root: string, { landscapeId, goals }: Sk
   assert(draft.examData?.reviewStatus === 'draft')
   assert.deepEqual(concreteExamReadinessIssues(draft), ['reviewStatus=draft'])
   assert.equal(exam.reviewStatus, 'released')
-  assert(exam.reviewNote?.includes(base + review + 'assessment.md'))
   assert.equal(goal.sourceRef, base + source)
   assert.equal(exam.sourceArtifactPath, base + source)
   assert.deepEqual(concreteExamReadinessIssues(goal), [])
@@ -47,10 +46,10 @@ export function checkAuthoredAssessment(root: string, { landscapeId, goals }: Sk
   const { reviewStatus: draftStatus, reviewNote: draftNote } = draft.examData
   const restored = { ...goal, examData: { ...exam, reviewStatus: draftStatus, reviewNote: draftNote } }
   assert.deepEqual(restored, draft, source)
-  assert.deepEqual(JSON.parse(read(review + 'assessments.actual.json')), [{
+  const receipt = {
     goalId: id, draftStatus, draftNote, draftSha256: digest(restored),
     sourceSha256: sha(body), releasedSha256: digest(goal),
-  }])
+  }
 
   const key = graph.resolve(id, landscapeId)
   assert.deepEqual(graph.kinds(key), ['assessment'])
@@ -59,12 +58,14 @@ export function checkAuthoredAssessment(root: string, { landscapeId, goals }: Sk
   const coverage = 'block' in expected ? expected.block.goalIds : [expected.skillId]
   assert(coverage.length && new Set(coverage).size === coverage.length, id)
   assert.deepEqual(exam.coveredGoalIds?.slice().sort(), [...coverage].sort(), id)
-  const targets = coverage.map(covered => graph.resolve(covered, landscapeId))
-  for (const target of targets) {
+  // Extra prerequisites are independently specified. They never add a coverage claim.
+  assert(preparations.every(p => !coverage.includes(p)), id)
+  const required = [...coverage, ...preparations].map(t => graph.resolve(t, landscapeId))
+  for (const target of required) {
     assert(graph.isAtomic(target) && graph.kind(target) === 'ordinary' && graph.reach(key).has(target), target)
   }
-  // An earlier covered goal reached through another target needs no second edge.
-  const direct = targets.filter(t => !targets.some(other => other !== t && graph.reach(other).has(t)))
+  // A goal reached through another target needs no second edge.
+  const direct = required.filter(t => !required.some(other => other !== t && graph.reach(other).has(t)))
   assert.deepEqual([...goal.requires].sort(), direct.map(t => graph.goal(t).id).sort(), id)
   assert.deepEqual(graph.directAtomicRequires(key), direct.sort(), id)
 
@@ -81,39 +82,102 @@ export function checkAuthoredAssessment(root: string, { landscapeId, goals }: Sk
     id + ' / missing a required part must prevent passing')
   assert(maxPoints - steps.length * 0.5 >= passingPoints, id + ' / one small slip per part')
 
-  // Bind the shared exercise actually returned by the learner map in each language.
-  const material = read(expected.material)
-  const practiceFile = JSON.parse(material)
-  assert(Array.isArray(practiceFile.exercises) && practiceFile.exercises.length === 1, expected.material)
-  const skill = 'skillId' in expected ? expected.skillId : practiceFile.exercises[0].goalId
-  assert(coverage.includes(skill), id)
-  const learnerGoal = convertLearningGoal(goals.find(g => g.id === skill)!, { landscapeId })
-  const practice = (lang: 'de' | 'en') => {
-    const exercise = findUnitPracticeExercise(learnerGoal, [], () => undefined, lang, exercises)
-    assert(exercise?.title.trim() && exercise.prompt.trim() && exercise.hint.trim() && exercise.solution.trim(),
-      expected.material + ' / ' + lang)
-    return exercise
+  if ('block' in expected) {
+    assert.equal(goal.title, expected.block.title, id)
+    assert.equal(goal.titleEn, expected.block.titleEn, id)
   }
-  assert.deepEqual(practiceFile, {
-    schemaVersion: 1, landscapeId, exercises: [{ goalId: skill, de: practice('de'), en: practice('en') }],
-  })
-
-  const sections = read(review + 'assessment.md').split('\n## ').slice(1)
-  assert.equal(sections.length, 1)
-  const section = sections[0].trim()
+  assert(exam.reviewNote?.includes(base + review + 'assessment.md'), id + ' / review reference')
   if ('block' in expected) assert(section.startsWith(expected.block.id.slice(0, 8) + ' · '), id)
   assert(section.includes('[' + goal.title + '](../../../' + source + ')'))
   assert(section.includes('Bestanden ab ' + passingPoints + ' von ' + maxPoints + ' Punkten.'))
   for (const heading of ['Rückwärtsfrage und Deutung', 'Unabhängige Rechnung', 'Kleiner Fehler', 'Fehlende Leistung']) {
     assert(section.includes('**' + heading + '** · '), heading)
   }
-  assert.deepEqual(JSON.parse(read(review + 'review-bindings.actual.json')), {
-    assessments: { [id]: { ...assessmentReviewRevisions(graph.goal(key)), reportSha256: sha(section) } },
+  return {
+    receipt, coverage,
+    binding: { ...assessmentReviewRevisions(graph.goal(key)), reportSha256: sha(section) },
     blindTaskSha256: {
       de: sha('# ' + goal.title + '\n\n' + exam.taskContent + '\n'),
       en: sha('# ' + goal.titleEn + '\n\n' + exam.taskContentEn + '\n'),
     },
+  }
+}
+
+// Use the shared exercise actually returned by the learner map in each language.
+function practiceFor(goal: LearningGoal, landscapeId: string, exercises: ReturnType<typeof readGoalExercises>) {
+  const learnerGoal = convertLearningGoal(goal, { landscapeId })
+  const practice = (lang: 'de' | 'en') => {
+    const exercise = findUnitPracticeExercise(learnerGoal, [], () => undefined, lang, exercises)
+    assert(exercise?.title.trim() && exercise.prompt.trim() && exercise.hint.trim() && exercise.solution.trim(),
+      goal.id + ' / ' + lang)
+    return exercise
+  }
+  return { goalId: goal.id, de: practice('de'), en: practice('en') }
+}
+
+/** Replay one complete JSON draft and its bilingual exercise against the reviewed release. */
+export function checkAuthoredAssessment(root: string, landscape: SkillLandscape, expected: ReviewedEdition,
+  graph = new UnitGraph([{ landscapeId: landscape.landscapeId, goals: landscape.goals }]),
+  exercises = readGoalExercises(resolve(root, 'curricula'))) {
+  const { landscapeId, goals } = landscape
+  const { review, goalId: id } = expected
+  const read = reader(root)
+  const sections = read(review + 'assessment.md').split('\n## ').slice(1)
+  assert.equal(sections.length, 1)
+  const { receipt, binding, blindTaskSha256, coverage } = replayEdition(read, landscape, graph, expected, sections[0].trim())
+  assert.deepEqual(JSON.parse(read(review + 'assessments.actual.json')), [receipt])
+  const material = read(expected.material)
+  const practiceFile = JSON.parse(material)
+  assert(Array.isArray(practiceFile.exercises) && practiceFile.exercises.length === 1, expected.material)
+  const skill = 'skillId' in expected ? expected.skillId : practiceFile.exercises[0].goalId
+  assert(coverage.includes(skill), id)
+  assert.deepEqual(practiceFile, {
+    schemaVersion: 1, landscapeId, exercises: [practiceFor(goals.find(g => g.id === skill)!, landscapeId, exercises)],
+  })
+  assert.deepEqual(JSON.parse(read(review + 'review-bindings.actual.json')), {
+    assessments: { [id]: binding }, blindTaskSha256,
     exerciseSha256: sha(material),
+  })
+}
+
+/** Several blocks can share one material file while retaining independent assessment and lesson bindings. */
+export function checkAuthoredBlocks(root: string, landscape: SkillLandscape, blocks: ReviewBlock[], series: Marking & {
+  review: string; material: string; parentId: string
+  tasks: { blockId: string; goalId: string; source: string; preparations?: string[] }[]
+}) {
+  const { landscapeId, goals } = landscape
+  const { review, material, tasks } = series
+  const read = reader(root)
+  const graph = new UnitGraph([{ landscapeId, goals }])
+  const exercises = readGoalExercises(resolve(root, 'curricula'))
+  const sections = read(review + 'assessment.md').split('\n## ').slice(1)
+  assert(tasks.length && new Set(tasks.map(t => t.goalId)).size === tasks.length)
+  assert.equal(sections.length, tasks.length)
+  const practice: ReturnType<typeof practiceFor>[] = []
+  const rows = tasks.map(({ blockId, goalId, source, preparations }, i) => {
+    const matches = blocks.filter(b => b.taskId === goalId)
+    assert.equal(matches.length, 1, goalId)
+    const block = matches[0]
+    assert.equal(block.id, blockId, goalId)
+    const { receipt, binding, blindTaskSha256 } = replayEdition(read, landscape, graph,
+      { ...series, block, goalId, source }, sections[i].trim(), preparations)
+    const lessons = Object.fromEntries(block.goalIds.map(id => {
+      const goal = goals.find(g => g.id === id)
+      assert(goal && 'titleEn' in goal && 'descriptionEn' in goal, id)
+      const texts = [goal.title, goal.titleEn, goal.description, goal.descriptionEn]
+      assert(texts.every(text => typeof text === 'string' && text.trim()), id)
+      assert.deepEqual(checkTwoLanguages({ goals: [goal] }, () => null).findings, [], id)
+      const exercise = practiceFor(goal, landscapeId, exercises)
+      practice.push(exercise)
+      return [id, sha(JSON.stringify([...texts, goal.requires, exercise]))]
+    }))
+    return { receipt, binding: { ...binding, blindTaskSha256, lessons } }
+  })
+  assert.equal(new Set(practice.map(e => e.goalId)).size, practice.length)
+  assert.deepEqual(JSON.parse(read(material)), { schemaVersion: 1, landscapeId, exercises: practice })
+  assert.deepEqual(JSON.parse(read(review + 'assessments.actual.json')), rows.map(r => r.receipt))
+  assert.deepEqual(JSON.parse(read(review + 'review-bindings.actual.json')), {
+    assessments: Object.fromEntries(rows.map(r => [r.receipt.goalId, r.binding])),
   })
 }
 
@@ -130,8 +194,6 @@ export function checkPhysicsAssessmentReleases(root: string, physics: SkillLands
     const matches = blocks.filter(b => b.taskId === task.id)
     assert.equal(matches.length, 1, task.id)
     const block = matches[0]
-    assert.equal(task.title, block.title, task.id)
-    assert('titleEn' in task && task.titleEn === block.titleEn, task.id)
     const source = /^curricula\/DE\/Gymnasium\/assessments\/physik\/(([a-z0-9-]+)-\d{8}-v\d+)\/author-assessment\.json$/u
       .exec(task.sourceRef ?? '')
     assert(source, task.id)

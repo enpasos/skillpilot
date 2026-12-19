@@ -204,6 +204,42 @@ test('the harmonic series requires its own assessed LK route and keeps Land offe
   assert.deepEqual(offers.sort(), ['de-de-gym-math-lk', 'de-de-gym-sekii-math-lk'])
 })
 
+test('Path B closes five mathematics blocks through their own assessed Sek II routes', async () => {
+  const { goals, semanticKindByGoalId, profiles } = await currentRoutes()
+  const profile = profiles.find(row => row.profileId === 'canonical-math-sek2')!
+  const blocks: { id: string; taskId?: string; goalIds: string[] }[] =
+    JSON.parse(readFileSync(resolve(repositoryRoot, 'scripts/config/canonical-course-mathematik.json'), 'utf8')).blocks
+  const terminals = new Set<string>()
+  for (const blockId of [
+    '4c5ee925-1b2c-5301-b852-9ab30f86fc46', 'daa79c05-c226-5a30-bb36-e3cb29e738b5',
+    '46414402-7476-5573-aeee-0210944b58b5', '5061ee84-ccf0-5b9d-a255-1717bc4f9b9e',
+    '3b2c7b6c-e463-5ef2-9c33-a2b8f991146f',
+  ]) {
+    const block = blocks.find(row => row.id === blockId)
+    assert(block?.taskId, blockId)
+    const { taskId, goalIds } = block
+    assert.deepEqual(profiles.filter(row => row.terminalGoalIds?.includes(taskId)).map(row => row.profileId), [profile.profileId])
+    assert.equal(semanticKindByGoalId.get(taskId), 'practiceAssessment')
+    assert.deepEqual(goals.find(goal => goal.id === taskId)?.examData?.coveredGoalIds, goalIds, taskId)
+    terminals.add(taskId)
+  }
+  assert.equal(terminals.size, 5)
+  assert.deepEqual(validateHardDirectAtomicRoutes(goals, semanticKindByGoalId, profile), [])
+  // The packet task uses a union of events. It does not award that preparation.
+  const union = '71d1fd4d-8471-5f25-94a0-4c531a74783c'
+  const packets = 'da541e89-01bf-5d65-895d-c1bb86793e1f'
+  const task = goals.find(goal => goal.id === packets)!
+  assert(terminals.has(packets) && task.requires?.includes(union))
+  assert(!task.examData!.coveredGoalIds!.includes(union))
+  const withoutUnion = goals.map(goal => goal.id === packets
+    ? { ...goal, requires: goal.requires!.filter(id => id !== union) } : goal)
+  const findings = (graph: typeof goals) =>
+    new Set(validateHardDirectAtomicRoutes(graph, semanticKindByGoalId, profile).map(finding => finding.goalId))
+  assert.deepEqual(findings(withoutUnion), new Set([union]))
+  const cut = goals.map(goal => terminals.has(goal.id) ? { ...goal, requires: [] } : goal)
+  assert.deepEqual(findings(cut), new Set([...terminals, union]))
+})
+
 test('the Bavarian Ph9.2 path proves only its own assessed terminal and requires every explicit placement and edge', async () => {
   const { goals, semanticKindByGoalId, ownerByGoalId, profiles } = await currentRoutes()
   const scope = 'canonical-physics-sek1'

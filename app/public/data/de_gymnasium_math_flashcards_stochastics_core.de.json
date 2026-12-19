@@ -44,8 +44,8 @@
     },
     {
       "id": "math_stoch_c04",
-      "front": "Erwartungswert $E(X)$ einer Zufallsgröße",
-      "back": "Summe der Produkte aus Wert und Wahrscheinlichkeit.\n\n$\\mu = \\sum x_i \\cdot P(X=x_i)$",
+      "front": "Die Zufallsgröße $X$ hat die möglichen Werte $x_1,\\ldots,x_n$. Wie berechnest du ihren Erwartungswert aus den Werten und ihren Wahrscheinlichkeiten?",
+      "back": "$\\mu = \\sum_{i=1}^{n} x_i \\cdot P(X=x_i)$\n\nDas Summenzeichen $\\sum$ bedeutet hier, dass du für $i$ nacheinander die Zahlen von $1$ bis $n$ einsetzt. Multipliziere jeden Wert mit seiner Wahrscheinlichkeit und addiere alle Produkte.",
       "originGoalIds": [
         "6053aeda-84f7-4c2c-98d7-1753a7e26dcc"
       ],
@@ -70,7 +70,7 @@
     },
     {
       "id": "math_stoch_c06",
-      "front": "Bernoulli-Formel (Binomialverteilung)",
+      "front": "Welche Formel gibt die Wahrscheinlichkeit für genau $k$ Treffer in $n$ unabhängigen Versuchen mit gleicher Trefferwahrscheinlichkeit $0 < p < 1$ an?",
       "back": "$P(X=k) = \\binom{n}{k} \\cdot p^k \\cdot (1-p)^{n-k}$",
       "originGoalIds": [
         "837b015a-c2a2-5f31-831c-ae16ee2ee6ce"
@@ -154,6 +154,45 @@
         "677be619-5f0a-59bf-9730-0071c7d3f150"
       ],
       "category": "Tests",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c13",
+      "front": "Die Zufallsgröße $X$ hat die möglichen Werte $x_1,\\ldots,x_n$ und den Erwartungswert $\\mu$. Wie berechnest du Varianz und Standardabweichung?",
+      "back": "Multipliziere jeden quadrierten Abstand vom Erwartungswert mit der zugehörigen Wahrscheinlichkeit und addiere die Produkte.\n\n$\\operatorname{Var}(X)=\\sum_{i=1}^{n}(x_i-\\mu)^2\\cdot P(X=x_i)$\n\n$\\sigma=\\sqrt{\\operatorname{Var}(X)}$",
+      "originGoalIds": [
+        "6053aeda-84f7-4c2c-98d7-1753a7e26dcc"
+      ],
+      "category": "Kenngrößen",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c14",
+      "front": "An einer Kreuzung erfasst du bei 18 Radfahrenden, wer links abbiegt. Unter welchen Bedingungen bilden die Beobachtungen eine Bernoulli-Kette?",
+      "back": "Die Zahl der Versuche steht vorher fest, hier $n=18$. Pro Person zählt nur „links“ oder „nicht links“. Die Versuche sind voneinander unabhängig und die Wahrscheinlichkeit $p$ für „links“ ist jedes Mal gleich.",
+      "originGoalIds": [
+        "e495fa38-b198-5280-a405-9e41cafd6d17"
+      ],
+      "category": "Verteilungen",
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "math_stoch_c15",
+      "front": "Bei einem Quiz mit 24 Fragen zählt $X$ die richtigen Antworten. Eine Tabelle gibt $F(k)=P(X\\le k)$ an. Wie erhältst du die Wahrscheinlichkeit für mindestens 14 richtige Antworten?",
+      "back": "$1-F(13)$. Die 14 gehört dazu. Ziehe deshalb nur die Wahrscheinlichkeit für 0 bis 13 richtige Antworten von eins ab.\n\nFür jede ganze Zahl $k$ gilt hier $P(X\\ge k)=1-F(k-1)$, weil $X$ nur ganze Zahlen annimmt.",
+      "originGoalIds": [
+        "aa00edfa-cf8d-500e-994f-7e33a5ebd045"
+      ],
+      "category": "Verteilungen",
       "tags": [
         "GK",
         "LK"

@@ -2629,7 +2629,10 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
   // Undo the course additions on this local copy before replaying Path A.
   assert(registry.goalExercises)
-  assert.equal(sha256(raw), '96f96c63e6f948f630dbc538a02447d492613bce29cd55166cec3133700b9ebb')
+  assert.equal(sha256(raw), '132fc747820ff674c927678925137f7657ad7ff9ee19ba093984c4f32e705428')
+  assert.equal(registry.goalExercises.pop(), 'DE/Gymnasium/materials/mathematik/winnings-and-success-counts.json')
+  assert.equal(sha256(JSON.stringify(registry, null, 2) + '\n'),
+    '96f96c63e6f948f630dbc538a02447d492613bce29cd55166cec3133700b9ebb')
   const courseExercises = registry.goalExercises.splice(-physicsHistory.assessments.length)
   assert.equal(courseExercises.length, 33)
   assert(courseExercises.every(path => path.startsWith('DE/Gymnasium/materials/physics/')))

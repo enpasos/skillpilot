@@ -75,30 +75,33 @@ class CircuitSourceGraphTest(unittest.TestCase):
         physics = [row["goalId"] for row in json.loads(config.read_text())["assessments"]]
         self.assertTrue(physics)
         harmonic = "2f4b2db0-c4e6-5229-bc51-6b6f189b21e3"
+        math_config = generator.ROOT / "app/scripts/config/math-course-prerequisite-replay-20261217.json"
+        path_b = [row["goalId"] for row in json.loads(math_config.read_text())["pathB"]["assessments"]]
+        self.assertTrue(path_b)
         additions = {"bf980fff-b62b-4ea4-a20d-31681a7ad785": physics,
-                     "c01b1ce9-a667-4a46-b251-ec33ae602b15": [harmonic]}
+                     "c01b1ce9-a667-4a46-b251-ec33ae602b15": [harmonic, *path_b]}
         live = generator.GOALS.copy()
         for root, tasks in additions.items():
             self.assertEqual(live[root]["contains"][-len(tasks):], tasks)
             for task in tasks:
                 self.assertEqual(generator.prerequisites(task), CIRCUITS.current_requires(task))
         self.assertEqual(CIRCUITS.math_requires(harmonic), CIRCUITS.current_requires(harmonic))
-        for task in physics:
+        for task in [*physics, *path_b]:
             with self.assertRaises(KeyError):
                 CIRCUITS.math_requires(task)
         with self.assertRaisesRegex(RuntimeError, "interrupted"):
             with CIRCUITS.source_graph(generator.GOALS, generator.prerequisites):
                 for goals in (generator.GOALS, CIRCUITS.goals, CIRCUITS.previous):
-                    self.assertEqual(live.keys() - goals.keys(), {*physics, harmonic})
+                    self.assertEqual(live.keys() - goals.keys(), {*physics, harmonic, *path_b})
                     for root, tasks in additions.items():
                         self.assertEqual(goals[root]["contains"], live[root]["contains"][:-len(tasks)])
-                for task in [*physics, harmonic]:
+                for task in [*physics, harmonic, *path_b]:
                     with self.assertRaises(KeyError):
                         generator.prerequisites(task)
                 raise RuntimeError("interrupted")
         self.assertEqual(list(generator.GOALS), list(live))
         self.assertEqual(generator.GOALS, live)
-        for task in [*physics, harmonic]:
+        for task in [*physics, harmonic, *path_b]:
             self.assertEqual(generator.prerequisites(task), CIRCUITS.current_requires(task))
 
     def test_replay_rejects_reordered_prefix(self):

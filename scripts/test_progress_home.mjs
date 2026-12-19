@@ -312,6 +312,16 @@ try {
     assert.match(await page.locator('#basis').innerText(),/Einheiten voraussichtlich bis Mai 2028/)
 
     response = structuredClone(measured)
+    const sprintByBlock = response.sprints.current
+    sprintByBlock.total = 1
+    sprintByBlock.reached = 0
+    sprintByBlock.goals = [{...sprintByBlock.goals[0], blocks:['a','b','c','d','e'], current:4, total:5}]
+    await page.reload()
+    await page.locator('#metrics.goal-summary').waitFor()
+    assert.match(await page.locator('#sprint').innerText(),/4 von 5 Bausteinen abgenommen/)
+    await fits()
+
+    response = structuredClone(measured)
     const finished = response.sprints.current
     finished.reached = finished.total
     Object.assign(finished.goals[0],{current:8,status:'erreicht',criteria:criteria('Mathematikkurs',8,8)})

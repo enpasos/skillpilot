@@ -84,7 +84,8 @@ V15_JOURNEY_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-jour
 V15_MEASUREMENT_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-cart-measurement-20261216.review.json")
 V15_MOTION_MODEL_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-motion-model-20261216.review.json")
 V15_PATH_A_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-path-a-20261216.review.json")
-V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-course-map-20261217.review.json")
+V15_COURSE_MAP_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-course-map-20261217.review.json")
+V15_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.5-path-b-20261218.review.json")
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
 REVIEW_SCHEMA_VERSION = 1
@@ -167,6 +168,11 @@ STRUCTURED_ASSESSMENT_SOURCES = (
     ("tank-rate", "data/assessment-sources/tank-rate-20261216-v1/author-assessment.json"),
     ("weighing", "data/assessment-sources/weighing-20261216-v1/author-assessment.json"),
     ("harmonic-steps", "data/assessment-sources/harmonic-steps-20261217-v1/author-assessment.json"),
+    ("colour-patterns", "data/assessment-sources/colour-patterns-20261218-v5/author-assessment.json"),
+    ("game-spread", "data/assessment-sources/game-spread-20261218-v9/author-assessment.json"),
+    ("harbour-raffle", "data/assessment-sources/harbour-raffle-20261218-v5/author-assessment.json"),
+    ("late-packets", "data/assessment-sources/late-packets-20261218-v7/author-assessment.json"),
+    ("seedling-trays", "data/assessment-sources/seedling-trays-20261218-v7/author-assessment.json"),
 )
 
 USER_PROVIDED_RE = re.compile(r"user-provided", re.IGNORECASE)
@@ -2713,6 +2719,7 @@ def main() -> int:
         V15_MEASUREMENT_LEDGER.resolve(),
         V15_MOTION_MODEL_LEDGER.resolve(),
         V15_PATH_A_LEDGER.resolve(),
+        V15_COURSE_MAP_LEDGER.resolve(),
     }:
         parser.error("The earlier 1.3 and 1.5 ledgers are immutable. Use the current language-edition candidate.")
     if args.generate and args.runtime_v13_candidate and args.ledger is None:
@@ -2816,7 +2823,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v15_candidate:
-                previous = read_json(V15_PATH_A_LEDGER)
+                previous = read_json(V15_COURSE_MAP_LEDGER)
             if previous is None and args.runtime_v13_candidate:
                 previous = read_json(V13_FEEDBACK_LEDGER)
             review = build_review(source, previous)
