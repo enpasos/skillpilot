@@ -166,6 +166,11 @@ jobs:
         run: |
           npm --prefix app run typecheck:fwu-owl-package-builder
           npm --prefix app run test:fwu-owl-package-builder
+      # The runtime assets include the printable sheets of the idea comics, printed with this Chromium.
+      - name: Install pinned Playwright Chromium
+        working-directory: app
+        timeout-minutes: 10
+        run: npx --no-install playwright install --with-deps chromium
       - name: Prepare current curriculum runtime assets
         run: npm --prefix app run prepare:runtime-assets
       - name: Build and validate Mathematics subject package

@@ -7,7 +7,8 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_course_formulas import check, check_bounds, formula_findings  # noqa: E402
+from check_course_formulas import check, check_bounds, check_comics, comic_text_findings, formula_findings  # noqa: E402
+from comic_sets import ComicSet  # noqa: E402
 
 
 class FormulaFindings(unittest.TestCase):
@@ -98,6 +99,49 @@ class CourseScope(unittest.TestCase):
             self.write(root, "course.json", self.course("Solve $x + y = 3$."))
             self.assertEqual(len(check(root)[1]), 1)
 
+
+
+class ComicTexts(unittest.TestCase):
+    GOAL = "4e903d7a-e396-59e6-9de0-4f45f1349fdd"
+
+    def test_a_comic_text_writes_math_only_inside_a_formula(self):
+        for text in ("For $A = S\\Lambda S^{-1}$ every $u(0)$", "Linear Algebra · aligned with MIT 18.06",
+                     "Panel 1 – Pilot asks", "costs \\$5"):
+            self.assertEqual(comic_text_findings(text), [], text)
+        self.assertEqual(comic_text_findings("du/dt = A·u"), ["= outside a formula", "math character outside a formula: ·"])
+        self.assertEqual(comic_text_findings("eigenvalue λ of $A$"), ["math character outside a formula: λ"])
+        self.assertEqual(comic_text_findings("e^(At) is invertible"), ["^ outside a formula"])
+
+    def comic_set(self, root, **edition):
+        texts = {"title": "The exponential $e^{At}$", "goalTitle": "Write the solution with $e^{At}$",
+                 "summary": "Every start at once.", "altText": "Pilot shows e^(At) = S·e^(Λt)·S⁻¹", "panels": ["Panel 1"]}
+        manifest = {"landscapeId": "course-1", "unitSlug": "u11", "courseSlug": "linear-algebra", "languages": ["de", "en"],
+                    "firstLanguage": "de", "unitTitle": {"de": "Einheit", "en": "Unit"},
+                    "handouts": [{"order": 1, "routeSlug": "matrix-exponential", "goalId": self.GOAL,
+                                  "de": {**texts, "goalTitle": "Die Lösung mit $e^{At}$ schreiben"},
+                                  "en": {**texts, **edition}}]}
+        path = root / "comics" / "u11" / "oer-handouts.json"
+        catalog = root / "curricula" / "Course" / "course.json"
+        catalog.parent.mkdir(parents=True, exist_ok=True)
+        catalog.write_text(json.dumps({"landscapeId": "course-1", "locale": "de-DE", "goals": [
+            {"id": self.GOAL, "title": "Die Lösung mit $e^{At}$ schreiben", "titleEn": "Write the solution with $e^{At}$"}]}),
+            encoding="utf-8")
+        return ComicSet(path, manifest)
+
+    def test_visible_comic_texts_are_tex_that_katex_sets_and_name_their_goal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            # The image description stays plain: a screen reader reads it aloud.
+            self.assertEqual(check_comics(root, [self.comic_set(root)]), [])
+            problems = check_comics(root, [self.comic_set(root, summary="Then e^(At)·u(0) = u(t).")])
+            self.assertEqual(problems, ["comics/u11/matrix-exponential/en/summary: = outside a formula, "
+                                        "^ outside a formula, math character outside a formula: ·"])
+            problems = check_comics(root, [self.comic_set(root, panels=["Panel 1: $\\undefinedcommand{A}$"])])
+            self.assertEqual(len(problems), 1)
+            self.assertIn("comics/u11/matrix-exponential/en/panels[0]: KaTeX cannot typeset $\\undefinedcommand{A}$", problems[0])
+            problems = check_comics(root, [self.comic_set(root, goalTitle="Write the solution with e^(At)")])
+            self.assertIn("comics/u11/matrix-exponential/en/goalTitle: is not the course goal's title "
+                          "'Write the solution with $e^{At}$'", problems)
 
 
 class CatalogBounds(unittest.TestCase):

@@ -434,6 +434,12 @@ jobs:
           python -B ../scripts/test_ci_checkout_disk_reserve.py
       - name: Validate Schemas
         run: cd .. && python scripts/validate_schemas.py
+      # The printable sheets of the idea comics are printed with the goal-book Chromium.
+      - name: Use Ubuntu package sources
+        uses: ./.github/actions/ubuntu-apt
+      - name: Install pinned Playwright Chromium
+        timeout-minutes: 10
+        run: npx --no-install playwright install --with-deps chromium
       - name: Test the idea comics as they are published
         run: python -B ../scripts/test_comic_site.py
 

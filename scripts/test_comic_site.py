@@ -2,11 +2,13 @@
 """Tests of the idea comics as they are published: pages, printable sheets, images, addresses.
 
 Everything is generated into a temporary folder from the manifests and checked there, so the test
-needs no build. Python standard library only.
+needs no build. Python standard library, node and the Chromium of the goal-book build: the sheets are
+printed, and every formula is set by the application's KaTeX.
 """
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
@@ -14,19 +16,22 @@ import struct
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
-import zlib
 from html.parser import HTMLParser
 from pathlib import Path
 
 import comic_sets
+import comic_tex
+import generate_comic_oer_pdfs as sheets
 import generate_comic_pages as pages
 from comic_sets import PROJECT_ROOT, ComicSet, load_comic_sets
-from generate_comic_oer_pdfs import _normalize_winansi_text, encode_qr_matrix, generate_all_oer_pdfs
+from generate_comic_oer_pdfs import encode_qr_matrix, generate_all_oer_pdfs
 
 CONTENT_PACKAGES = [PROJECT_ROOT / "content" / "skillpilot-comics-linalg" / "1.0.0" / "package.json"]
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 IPTC_AI = b"http://cv.iptc.org/newscodes/digitalsourcetype/"
-A4 = rb"/MediaBox\s+\[0(?:\.00)?\s+0(?:\.00)?\s+595\.28\s+841\.89\]"
+MEDIA_BOX = rb"/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]"
+# What the test reads where KaTeX set a formula.
+MATH = "\u27e6math\u27e7"
 
 
 def sha256(path: Path) -> str:
@@ -39,20 +44,46 @@ def png_size(data: bytes) -> tuple[int, int]:
     return struct.unpack(">II", data[16:24])
 
 
-def pdf_text(pdf: bytes) -> str:
-    """The page content streams of a sheet, decompressed."""
-    chunks: list[str] = []
-    for match in re.finditer(rb"<<(.*?)>>\s*stream\r?\n", pdf, re.S):
-        header = match.group(1)
-        if b"/Subtype /Image" in header or b"/Filter /FlateDecode" not in header:
-            continue
-        length = int(re.search(rb"/Length\s+(\d+)", header).group(1))
-        chunks.append(zlib.decompress(pdf[match.end():match.end() + length]).decode("latin-1"))
-    return "\n".join(chunks)
+def squeeze(text: str) -> str:
+    """Spaces collapsed, and none beside a formula's mark (the parser reads text nodes apart)."""
+    return re.sub(rf"\s*{MATH}\s*", MATH, " ".join(text.split()))
+
+
+def shown(text: str) -> str:
+    """A text as a reader sees it in a page the parser read: each formula one mark."""
+    return squeeze("".join(MATH if kind == "math" else value for kind, value, _ in comic_tex.split(text)))
+
+
+def pdf_trailer(pdf: bytes) -> dict[bytes, bytes]:
+    """The last trailer of a PDF, after checking that its last cross-reference section points at its objects."""
+    xref = int(re.findall(rb"startxref\s+(\d+)\s+%%EOF\s*$", pdf)[-1])
+    if not pdf.startswith(b"xref", xref):
+        raise AssertionError("startxref names no cross-reference section")
+    section = pdf[xref:pdf.index(b"trailer", xref)]
+    for first, count, rows in re.findall(rb"(\d+) (\d+)\r?\n((?:\d{10} \d{5} [nf][ \r]?\n)+)", section):
+        for number, row in enumerate(re.findall(rb"(\d{10}) \d{5} n", rows), start=int(first)):
+            if not re.match(rb"%d\s+0\s+obj" % number, pdf[int(row):int(row) + 24]):
+                raise AssertionError(f"cross-reference entry {number} points at no object")
+    return dict(sheets._pdf_dictionary(pdf, sheets._skip_pdf_space(pdf, pdf.index(b"trailer", xref) + 7)))
+
+
+def pdf_object(pdf: bytes, reference: bytes) -> bytes:
+    start = sheets._object_start(pdf, int(reference.split()[0]))
+    return pdf[start:sheets._pdf_value_end(pdf, start)]
+
+
+def with_formulas(comic_set: ComicSet, **fields: str) -> ComicSet:
+    """The set with the first comic's texts in every language replaced, for trying a formula."""
+    manifest = copy.deepcopy(comic_set.manifest)
+    first = sorted(manifest["handouts"], key=lambda item: int(item["order"]))[0]
+    for lang in manifest["languages"]:
+        if lang in first:
+            first[lang].update(fields)
+    return ComicSet(comic_set.manifest_path, manifest)
 
 
 class Page(HTMLParser):
-    """What a reader without scripts gets from one generated page."""
+    """What a reader without scripts gets from one generated page; a formula KaTeX set reads as MATH."""
 
     def __init__(self, text: str) -> None:
         super().__init__(convert_charrefs=True)
@@ -64,11 +95,13 @@ class Page(HTMLParser):
         self.images: list[dict[str, str]] = []
         self.structured: list[dict] = []
         self.visible: list[str] = []
+        self.formulas = 0
         self._stack: list[str] = []
         self._ld = False
+        self._math_depth: int | None = None
         self.feed(text)
         self.close()
-        self.text = " ".join(" ".join(self.visible).split())
+        self.text = squeeze(" ".join(self.visible))
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {name: value or "" for name, value in attrs}
@@ -89,6 +122,11 @@ class Page(HTMLParser):
             self._ld = values.get("type") == "application/ld+json"
         if tag not in ("meta", "link", "img", "br"):
             self._stack.append(tag)
+            if self._math_depth is None and tag == "span" and "katex" in values.get("class", "").split():
+                self._math_depth = len(self._stack)
+                self.formulas += 1
+                if "body" in self._stack:
+                    self.visible.append(MATH)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "script":
@@ -96,8 +134,12 @@ class Page(HTMLParser):
         if tag in self._stack:
             while self._stack.pop() != tag:
                 pass
+        if self._math_depth is not None and len(self._stack) < self._math_depth:
+            self._math_depth = None
 
     def handle_data(self, data: str) -> None:
+        if self._math_depth is not None:
+            return
         if self._ld:
             self.structured.append(json.loads(data))
         elif "title" in self._stack and "svg" not in self._stack:
@@ -184,15 +226,27 @@ class ComicSiteTest(unittest.TestCase):
             name = f"{comic['assetSlug']}.{lang}.oer.pdf"
             pdf = (self.out / comic_set.course_slug / comic_set.unit_slug / name).read_bytes()
             self.assertTrue(pdf.startswith(b"%PDF-1."), name)
-            self.assertEqual(len(re.findall(rb"/Type\s+/Page\b", pdf)), 2, f"{name}: comic page and teacher page")
-            self.assertEqual(len(re.findall(A4, pdf)), 2, f"{name}: both pages are A4")
-            self.assertRegex(pdf, rb"/Subtype\s+/Image\s+/Width\s+1512\s+/Height\s+2688", name)
+            trailer = pdf_trailer(pdf)
+            self.assertEqual(len(re.findall(rb"/Type\s*/Page\b", pdf)), 2, f"{name}: comic page and teacher page")
+            boxes = [(float(width), float(height)) for width, height in re.findall(MEDIA_BOX, pdf)]
+            self.assertEqual(len(boxes), 2, name)
+            for width, height in boxes:
+                # Chromium rounds A4 (595.28 × 841.89 pt) to its device pixels.
+                self.assertLess(abs(width - sheets.A4_W), 1.0, f"{name}: both pages are A4")
+                self.assertLess(abs(height - sheets.A4_H), 1.0, f"{name}: both pages are A4")
+            self.assertRegex(pdf, rb"/Subtype\s*/Image\s*/Width\s+1512\s*/Height\s+2688", name)
 
             # Machine-readable: the licence of the sheet, who to credit, where it lives, how the image was made.
             self.assertRegex(pdf, rb"/Type\s+/Metadata\s+/Subtype\s+/XML", name)
             page_url = comic_set.origin + comic_set.comic_page_path(comic, lang)
             for needle in (CC_BY, page_url, "xmpRights:Marked", "cc:license", "DigitalSourceType", "SkillPilot"):
                 self.assertIn(needle.encode(), pdf, f"{name}: metadata lacks {needle}")
+            catalog = dict(sheets._pdf_dictionary(pdf, sheets._object_start(pdf, int(trailer[b"/Root"].split()[0]))))
+            self.assertEqual(catalog[b"/Lang"], sheets._pdf_utf16be_hex(lang).encode(), name)
+            self.assertIn(b"/DisplayDocTitle true", catalog[b"/ViewerPreferences"], name)
+            self.assertEqual(pdf_object(pdf, catalog[b"/Metadata"])[:2], b"<<", name)
+            info = dict(sheets._pdf_dictionary(pdf, sheets._object_start(pdf, int(trailer[b"/Info"].split()[0]))))
+            self.assertEqual(info[b"/Title"], sheets._pdf_utf16be_hex(sheets.sheet_title(comic[lang])).encode(), name)
 
             links = [m.group(1).decode("ascii") for m in re.finditer(rb"/URI\s+\(([^)]+)\)", pdf)]
             self.assertTrue(all(link.startswith(f"{comic_set.origin}/") for link in links), f"{name}: {links}")
@@ -204,16 +258,21 @@ class ComicSiteTest(unittest.TestCase):
                     self.assertIn(f"{relative}/index.html" if relative else "index.html", self.site,
                                   f"{name}: {link} names no generated page")
 
-            text = pdf_text(pdf)
-            self.assertIn("CC BY 4.0", text, name)
-            self.assertIn("skillpilot.com", text, name)
-            self.assertIn(comic.get("learner", "Mia"), text, name)
-            self.assertNotIn("**", text, f"{name}: raw markup in the sheet")
-            self.assertNotRegex(text, r"\b[ABEPRT]\?[1T\b]", f"{name}: unmapped WinAnsi superscript in the sheet")
+    def test_every_sheet_shows_its_texts_with_their_formulas_set(self) -> None:
+        for comic_set, comic, lang in self.editions():
+            name = f"{comic['assetSlug']}.{lang}"
+            sheet = Page(sheets.sheet_html(comic_set=comic_set, comic=comic, lang=lang))
+            self.assertEqual(sheet.lang, lang, name)
+            self.assertEqual(sheet.title, sheets.sheet_title(comic[lang]), name)
+            for needle in ("CC BY 4.0", "skillpilot.com", comic.get("learner", "Mia")):
+                self.assertIn(needle, sheet.text, name)
+            self.assertNotIn("**", sheet.text, f"{name}: raw markup in the sheet")
             edition = comic[lang]
-            for field_name in ("title", "goalTitle", "coreIdea", "stumblingBlock", "openQuestion",
-                               "openQuestionAnswer", "prerequisites", "curriculumAnchor"):
-                _normalize_winansi_text(edition[field_name]).encode("cp1252")
+            for field_name in ("title", "goalTitle", "summary", "stumblingBlock", "openQuestion",
+                               "openQuestionAnswer", "prerequisites", "curriculumAnchor", *range(len(edition["panels"]))):
+                text = edition["panels"][field_name] if isinstance(field_name, int) else edition[field_name]
+                self.assertIn(shown(sheets._plain(text)), sheet.text, f"{name}: {field_name}")
+            self.assertNotIn("$", sheet.text, f"{name}: a formula left as TeX source")
 
     def test_the_qr_code_carries_the_address_that_opens_the_answer(self) -> None:
         for comic_set, comic, lang in self.editions():
@@ -252,9 +311,16 @@ class ComicSiteTest(unittest.TestCase):
             self.assertEqual(page.meta["og:url"], url)
 
             # What a visitor reads: the idea, the sheet, the comic, the question with its answer, the way on.
+            # Each formula is set by KaTeX and reads as one mark here; no TeX source is left to read.
             for needle in (edition["title"], edition["summary"], edition["openQuestion"],
                            edition["openQuestionAnswer"], comic.get("learner", "Mia"), *edition["panels"]):
-                self.assertIn(" ".join(needle.split()), page.text, f"{path}: missing text")
+                self.assertIn(shown(needle), page.text, f"{path}: missing text")
+            self.assertNotIn("$", page.text, f"{path}: a formula left as TeX source")
+            stylesheets = [link["href"] for link in page.links if link.get("rel") == "stylesheet"]
+            if page.formulas:
+                self.assertEqual([href.split("?")[0] for href in stylesheets], [pages.KATEX_STYLESHEET], path)
+            else:
+                self.assertEqual(stylesheets, [], f"{path}: KaTeX's stylesheet only where a formula is set")
             pdf_path = comic_set.asset_path(comic, lang, "oer.pdf")
             self.assertIn(pdf_path, page.references, f"{path}: no printable sheet")
             self.assertIn(f"/learner/{comic['goalId']}?l={comic_set.manifest['landscapeId']}", page.references)
@@ -277,6 +343,57 @@ class ComicSiteTest(unittest.TestCase):
             self.assertIn("TrainedAlgorithmicMedia", resource["image"]["digitalSourceType"])
             crumbs = next(node for node in graph if node["@type"] == "BreadcrumbList")
             self.assertEqual(crumbs["itemListElement"][-1]["item"], url)
+
+    def test_formulas_are_set_on_pages_and_sheets_and_kept_as_tex_for_machines(self) -> None:
+        comic_set = with_formulas(
+            self.sets[0],
+            title="Matrix exponential $e^{At} = S e^{\\Lambda t} S^{-1}$",
+            summary="Every start at once: $u(t) = e^{At} u(0)$, costs \\$0.",
+            openQuestion="What is $\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}^{-1}$?",
+        )
+        comic = comic_set.comics[0]
+        site = pages.build_site([comic_set])
+        for lang in comic_set.languages:
+            if not comic_set.has_edition(comic, lang):
+                continue
+            relative = comic_set.comic_page_path(comic, lang).removeprefix("/comics").strip("/")
+            text = site[f"{relative}/index.html"]
+            page = Page(text)
+            self.assertIn(shown(f"Matrix exponential {MATH}"), page.text)
+            self.assertIn(shown(f"Every start at once: {MATH}, costs $0."), page.text)
+            self.assertIn(shown(f"What is {MATH}?"), page.text)
+            self.assertEqual(page.text.count("$"), 1, "only the escaped dollar sign is left")
+            self.assertIn('<h1>Matrix exponential <span class="katex">', text, "the title is set by KaTeX")
+            self.assertIn("<annotation encoding=\"application/x-tex\">e^{At} = S e^{\\Lambda t} S^{-1}</annotation>", text)
+            self.assertIn(pages.KATEX_STYLESHEET, text)
+            # Fields only machines read carry the authored TeX, never an imitation of typesetting.
+            self.assertTrue(page.title.startswith("Matrix exponential $e^{At} = S e^{\\Lambda t} S^{-1}$"))
+            self.assertTrue(page.meta["og:title"].startswith("Matrix exponential $e^{At}"))
+            resource = next(node for node in page.structured[0]["@graph"] if node["@type"] == "LearningResource")
+            self.assertEqual(resource["name"], comic[lang]["title"])
+            sheet = Page(sheets.sheet_html(comic_set=comic_set, comic=comic, lang=lang))
+            self.assertIn(shown(f"Matrix exponential {MATH}"), sheet.text)
+            self.assertEqual(sheet.title, sheets.sheet_title(comic[lang]))
+            self.assertNotIn("$e^", sheet.text)
+        unit = Page(site[comic_set.unit_page_path(comic_set.first_language).removeprefix("/comics/") + "/index.html"])
+        self.assertIn(shown(f"Matrix exponential {MATH}"), unit.text, "overviews set the titles of their comics")
+
+    def test_a_formula_katex_refuses_stops_the_build_and_names_its_text(self) -> None:
+        broken = with_formulas(self.sets[0], summary="An unknown command $\\undefinedcommand{x}$.")
+        with self.assertRaises(comic_tex.KatexError) as refused:
+            pages.build_site([broken])
+        slug = broken.comics[0]["routeSlug"]
+        self.assertIn(f"{broken.unit_slug}/{slug}/{broken.first_language}/summary", str(refused.exception))
+        self.assertIn("\\undefinedcommand", str(refused.exception))
+
+    def test_the_pages_get_katex_stylesheet_and_fonts(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pages.generate_all_pages(root)
+            css = (root / pages.KATEX_FOLDER / "katex.min.css").read_text(encoding="utf-8")
+            fonts = set(re.findall(r"url\(fonts/([A-Za-z0-9_-]+\.woff2)\)", css))
+            self.assertTrue(fonts)
+            self.assertEqual(fonts - {p.name for p in (root / pages.KATEX_FOLDER / "fonts").iterdir()}, set())
 
     def test_every_reference_on_every_page_leads_somewhere(self) -> None:
         assets = set()

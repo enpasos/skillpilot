@@ -267,6 +267,10 @@ Rules for every agent that adds or changes comics:
   only from SkillPilot's own teaching texts.
 - **A claim needs its source.** A curriculum alignment enters a manifest or
   the structured data only after it was checked against the official text.
+- **Formulas are TeX** (Product Owner, 18 December 2026, without exception).
+  Every formula in a comic text is TeX between `$…$`; pages and sheets set it
+  with KaTeX, fields only machines read carry the same source, and
+  `scripts/check_course_formulas.py` holds every visible comic text to it.
 
 `python3 scripts/deploy_comics.py` generates everything as part of each
 application build, `python3 scripts/preview_comic_site.py` shows the result
