@@ -156,6 +156,26 @@ function contentText(content) {
 
 const RESULT_FIELDS = ['status', 'errorCode', 'message', 'stateVersion', 'savedGoalId', 'savedMastery', 'confirmed']
 
+/**
+ * What a coach context offers next, as the backend published it: the required action, the plan guidance, the active
+ * goal, the offered goals, the backend's AutoPilot choice and the card step. IDs, counts and states only, no text. It tells a check whether a
+ * goal the coach started was the backend's choice or one the coach picked.
+ */
+export function contextOffer(payload) {
+  if (!isObject(payload)) return undefined
+  // A write result carries the context after the write as its field `context`.
+  if (!Array.isArray(payload.frontier)) return isObject(payload.context) && Array.isArray(payload.context.frontier) ? { ...contextOffer(payload.context), returnedByWrite: true } : undefined
+  return {
+    requiredAction: payload.stateMachine?.requiredAction ?? null,
+    guidance: payload.learningPlanToday?.guidance?.state ?? null,
+    activeGoalId: typeof payload.activeGoal?.id === 'string' ? payload.activeGoal.id : null,
+    frontierGoalIds: payload.frontier.map(entry => entry?.id).filter(id => typeof id === 'string'),
+    autopilotChoiceGoalId: payload.frontier.find(entry => entry?.autopilotChoice === true && typeof entry.id === 'string')?.id ?? null,
+    // The card step the context published: due cards and whether it offers practice or the unit card check.
+    ...(isObject(payload.cardStep) ? { cardStep: { dueCards: Number.isFinite(payload.cardStep.dueCards) ? payload.cardStep.dueCards : null, practice: isObject(payload.cardStep.practiceAction), check: isObject(payload.cardStep.checkAction) } } : {}),
+  }
+}
+
 /** Turns the host's stream-json lines into the small event model the checks read. */
 export function createEventCollector(candidateName) {
   const prefix = `mcp__plugin_${candidateName}_${CONNECTOR_SERVER}__`
@@ -196,6 +216,8 @@ export function createEventCollector(candidateName) {
         try {
           const parsed = JSON.parse(text)
           if (isObject(parsed)) event.result = Object.fromEntries(RESULT_FIELDS.filter(key => key in parsed).map(key => [key, parsed[key]]))
+          const offer = event.source === 'skillpilot' ? contextOffer(parsed) : undefined
+          if (offer) event.offer = offer
         } catch { /* plain tool text carries no authoritative state */ }
       }
       return null
@@ -270,7 +292,7 @@ export function renderTranscript(events, secrets = []) {
 }
 
 /** The simulated learner is a separate model call without tools, plugin or connector. */
-export function learnerSay({ cli, model, persona, transcript, workspace, timeoutMs }) {
+export function learnerSay({ cli, model, persona, transcript, workspace, timeoutMs, maxCharacters = 4000 }) {
   return new Promise((resolveSay, rejectSay) => {
     const child = spawn(cli.path, ['-p', '--model', model, '--system-prompt', persona, '--tools', '', '--setting-sources', 'project', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json', '--max-budget-usd', '1'],
       { cwd: workspace, env: childEnvironment(process.env, { ENABLE_CLAUDEAI_MCP_SERVERS: 'false' }), stdio: ['pipe', 'pipe', 'ignore'] })
@@ -287,7 +309,7 @@ export function learnerSay({ cli, model, persona, transcript, workspace, timeout
         // its time limit", run 2026-12-06T09-39-03.801Z); it is never a message of the learner.
         assert.ok(result.is_error !== true, `Claude Code answered with an error instead of a learner message: ${text.slice(0, 300)}`)
         assert.ok(result.subtype === 'success' && text, 'Simulated learner returned no message')
-        resolveSay({ text: text.slice(0, 4000), costUsd: Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : 0 })
+        resolveSay({ text: text.slice(0, maxCharacters), costUsd: Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : 0 })
       } catch (error) { rejectSay(new Error(`Simulated learner failed: ${error.message}`)) }
     })
     child.stdin.end(transcript)
@@ -617,13 +639,16 @@ async function backendStart(config) {
   const directory = resolve(root, BACKEND_STATE_DIR)
   mkdirSync(directory, { recursive: true, mode: 0o700 })
   const token = () => randomBytes(32).toString('base64url')
-  const state = { port: config.backend.port, schema: config.backend.schema, clientId: OAUTH_CLIENT_ID, clientSecret: token(), startedAt: new Date().toISOString() }
+  // The archive signing secret lets a test program sign a learner backup for the import route of the web app,
+  // as the block walkthrough (scripts/claude_block_walkthrough.mjs) does to restore earlier learning results.
+  const state = { port: config.backend.port, schema: config.backend.schema, clientId: OAUTH_CLIENT_ID, clientSecret: token(), archiveSigningSecret: token(), startedAt: new Date().toISOString() }
   const prefix = 'skillpilot.claude.connector.v1'
   // Random per start and handed over through the environment, not the command line.
   const properties = {
     'server.port': config.backend.port,
     'spring.datasource.url': `jdbc:postgresql://${database.host}:${database.port}/${database.database}?currentSchema=${config.backend.schema}`,
     'spring.liquibase.default-schema': config.backend.schema,
+    'skillpilot.security.signing-secret': state.archiveSigningSecret,
     'logging.file.name': join(directory, 'skillpilot.log'),
     [`${prefix}.enabled`]: true,
     [`${prefix}.signing-secret`]: token(),

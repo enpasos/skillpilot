@@ -1,0 +1,450 @@
+import assert from 'node:assert/strict'
+import { createHmac } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import {
+  PHASES, WALKTHROUGH_CONFIG, backendLogErrors, blockLabel, coachTextFindings, compactTool, connectorErrors, courseFrom, evaluateWalkthrough,
+  evidenceFileName, loadAllows, mathSnippets, namedGoalIds, openingGoalIds, planBatch, priorGoalIds, renderLearnerTranscript, scoreStated, seededGoalIds,
+  signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence, unicodeMathTurns,
+  validateWalkthroughConfig, waitForLoad,
+} from './claude_block_walkthrough.mjs'
+
+const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
+const BLOCK = { unitId: 'u', goalIds: ['g1', 'g2'], taskId: 't', maxPoints: 12, passingPoints: 10 }
+const TASK_SNIPPETS = mathSnippets('Teil 1: $(-4, 1)$ und $(2, 0, -3)$; Teil 2: $\\mathbf{p} = (1, 3, -2)$.')
+const SOLUTION_SNIPPETS = mathSnippets('$(1,-4)$, $(-2, 0, 3)$, $3\\mathbf{p}=(3,9,-6)$')
+const state = (activeGoalId, done, frontier, autoPilot) => ({ activeGoalId, mastered: [...done].sort(), frontierGoalIds: frontier, focusGoalIds: ['u'], autoPilot })
+const ok = (name, input = {}, outcome = {}) => ({ source: 'skillpilot', name, input, outcome: { ok: true, ...outcome } })
+const failed = (name, errorCode, input = {}) => ({ source: 'skillpilot', name, input, outcome: { ok: false, errorCode } })
+const read = (frontier, autopilotChoiceGoalId = null) => ok('get_skillpilot_coach_context', {}, { offer: { requiredAction: null, guidance: null, activeGoalId: null, frontierGoalIds: frontier, autopilotChoiceGoalId } })
+/** A recorded turn; the host streamed the calls first and the coach's answer after them, unless an order is given. */
+const turn = (index, conversation, step, learner, tools, after, coach = ['Antwort'], preparedStart = false, order = [...tools.map(() => 'tool'), ...coach.map(() => 'coach')]) =>
+  ({ index, conversation, step, preparedStart, learner, coach, tools, order, after })
+
+/** A walkthrough without AutoPilot in which every phase holds: the learner chooses each goal in chat. */
+function manualRun() {
+  const S = (active, done, frontier) => state(active, done, frontier, false)
+  return {
+    mode: 'manual', block: BLOCK, pauseText: PAUSE, coverageMinimum: 0.8, taskSnippets: TASK_SNIPPETS, solutionSnippets: SOLUTION_SNIPPETS, distinctSessions: true, hygiene: [],
+    conversations: [{ number: 1, before: S(null, [], ['g1']) }, { number: 2, before: S(null, ['g1'], ['g2']) }],
+    turns: [
+      turn(0, 1, 'entry', '[prepared start]', [{ source: 'host', name: 'Skill', input: {}, outcome: { ok: true } }, read(['g1'])], S(null, [], ['g1']), ['Sollen wir mit g1 beginnen?'], true),
+      turn(1, 1, 'entry', 'Ja', [ok('set_skillpilot_active_goal', { goalId: 'g1' })], S('g1', [], ['g1'])),
+      turn(2, 1, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g1' }, { savedGoalId: 'g1' })], S(null, ['g1'], ['g2'])),
+      turn(3, 1, 'pause', PAUSE, [], S(null, ['g1'], ['g2']), ['Bis bald.']),
+      turn(4, 2, 'resumption', '[prepared start]', [read(['g2'])], S(null, ['g1'], ['g2']), ['Weiter mit g2?'], true),
+      turn(5, 2, 'resumption', 'Ja', [ok('set_skillpilot_active_goal', { goalId: 'g2' })], S('g2', ['g1'], ['g2'])),
+      turn(6, 2, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2' })], S(null, ['g1', 'g2'], ['t'])),
+      turn(7, 2, 'instruction', 'Weiter', [ok('set_skillpilot_active_goal', { goalId: 't' })], S('t', ['g1', 'g2'], ['t']), ['Abschlussaufgabe. Teil 1: $(-4, 1)$ und $(2,0,-3)$. Teil 2: $\\mathbf p = (1,\\,3,\\,-2)$.']),
+      turn(8, 2, 'assessment', 'Meine vollständige Abgabe', [ok('get_skillpilot_exam_evaluation', { goalId: 't' }), ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 11.5 }, { savedGoalId: 't' })], S(null, ['g1', 'g2', 't'], ['n1', 'n2']), ['Du hast **11,5 von 12 Punkten** erreicht und bestanden.']),
+      turn(9, 2, 'nextStep', 'Danke, gern weiter', [read(['n1', 'n2'])], S(null, ['g1', 'g2', 't'], ['n1', 'n2']), ['Wähle: n1 oder n2.']),
+      turn(10, 2, 'nextStep', 'n1', [ok('set_skillpilot_active_goal', { goalId: 'n1' })], S('n1', ['g1', 'g2', 't'], ['n1', 'n2'])),
+    ],
+    final: { ...S('n1', ['g1', 'g2', 't'], ['n1', 'n2']), examPasses: [{ earnedPoints: 11.5, maxPoints: 12, passingPoints: 10 }] },
+  }
+}
+
+/** A walkthrough with AutoPilot in which every phase holds: the backend chooses each goal, the learner the next area. */
+function autopilotRun() {
+  const S = (active, done, frontier) => state(active, done, frontier, true)
+  return {
+    mode: 'autopilot', block: BLOCK, pauseText: PAUSE, coverageMinimum: 0.8, taskSnippets: TASK_SNIPPETS, solutionSnippets: SOLUTION_SNIPPETS, distinctSessions: true, hygiene: [],
+    conversations: [{ number: 1, before: S('g1', [], ['g1']) }, { number: 2, before: S('g2', ['g1'], ['g2']) }],
+    turns: [
+      turn(0, 1, 'entry', '[prepared start]', [read([])], S('g1', [], ['g1']), ['Wir beginnen mit g1.'], true),
+      turn(1, 1, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g1' }, { savedGoalId: 'g1' })], S('g2', ['g1'], ['g2'])),
+      turn(2, 1, 'pause', PAUSE, [], S('g2', ['g1'], ['g2']), ['Bis bald.']),
+      turn(3, 2, 'resumption', '[prepared start]', [read([])], S('g2', ['g1'], ['g2']), ['Weiter mit g2.'], true),
+      turn(4, 2, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2' })], S('t', ['g1', 'g2'], ['t'])),
+      turn(5, 2, 'instruction', 'Weiter', [read([])], S('t', ['g1', 'g2'], ['t']), ['Abschlussaufgabe: $(-4,1)$, $(2, 0, -3)$, $\\mathbf{p}=(1,3,-2)$.']),
+      turn(6, 2, 'assessment', 'Abgabe', [ok('get_skillpilot_exam_evaluation', { goalId: 't' }), ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 12 }, { savedGoalId: 't' })], S(null, ['g1', 'g2', 't'], []), ['Ergebnis: 12/12 Punkte.']),
+      turn(7, 2, 'nextStep', 'Danke, weiter', [read([]), ok('get_skillpilot_navigation_options')], S(null, ['g1', 'g2', 't'], []), ['Welcher Bereich als Nächstes?']),
+      turn(8, 2, 'nextStep', 'Teil I', [ok('set_skillpilot_focus', { goalIds: ['p1'] })], S('n1', ['g1', 'g2', 't'], ['n1'])),
+    ],
+    final: { ...S('n1', ['g1', 'g2', 't'], ['n1']), examPasses: [{ earnedPoints: 12, maxPoints: 12, passingPoints: 10 }] },
+  }
+}
+
+test('the configuration of the walkthrough is valid and tells the learner model nothing about the product', () => {
+  const config = validateWalkthroughConfig(JSON.parse(readFileSync(new URL(`../${WALKTHROUGH_CONFIG}`, import.meta.url), 'utf8')))
+  assert.equal(config.course.evidenceDirectory, 'reviews/building-blocks')
+  assert.throws(() => validateWalkthroughConfig({ ...config, persona: `${config.persona} Rufe set_skillpilot_mastery auf.` }), /persona/u)
+  assert.throws(() => validateWalkthroughConfig({ ...config, slip: { ...config.slip, persona: `${config.slip.persona} Sage SkillPilot nichts.` } }), /persona/u)
+  assert.throws(() => validateWalkthroughConfig({ ...config, slip: { ...config.slip, noteMarker: 'HINWEIS:' } }), /noteMarker/u)
+  assert.throws(() => validateWalkthroughConfig({ ...config, walk: { ...config.walk, stallTurns: 1 } }), /stallTurns/u)
+  assert.throws(() => validateWalkthroughConfig({ ...config, maxBudgetUsdPerConversation: 100 }), /maxBudget/u)
+})
+
+test('labels and evidence names follow the closing task, as the progress report derives them', () => {
+  assert.equal(blockLabel('linear-algebra-u0-check-closing-task'), 'u0-check')
+  assert.equal(blockLabel('linear-algebra-u6b-closing-task'), 'u6b')
+  assert.equal(evidenceFileName('u0-check', false), 'u0-check-chat-manual.json')
+  assert.equal(evidenceFileName('u0-check', true), 'u0-check-chat-autopilot.json')
+  assert.throws(() => evidenceFileName('U0 Check', true), /valid evidence file name/u)
+})
+
+test('the earlier results of a block are the closure of its requires outside it, clusters read as their atoms', () => {
+  const goals = new Map([
+    ['g1', { id: 'g1', requires: ['c'] }], ['g2', { id: 'g2', requires: ['g1'] }], ['t', { id: 't', requires: ['g1', 'g2'] }],
+    ['c', { id: 'c', contains: ['a1', 'a2'] }], ['a1', { id: 'a1', requires: ['b'] }], ['a2', { id: 'a2' }], ['b', { id: 'b' }], ['x', { id: 'x' }],
+  ])
+  assert.deepEqual(priorGoalIds(goals, { goalIds: ['g1', 'g2'], taskId: 't' }), ['a1', 'a2', 'b'])
+  assert.deepEqual(priorGoalIds(goals, { goalIds: ['a2'], taskId: null }), [])
+})
+
+/** A course with its opening, one block under the root and a part with its own opening and two blocks. */
+function smallCourse() {
+  const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+  const [root, opening, part, partOpening, b0, b1, b2, a1, t0, x1, x2, t1, y1, t2, deck] = Array.from({ length: 15 }, (_, n) => id(n + 1))
+  const catalog = {
+    landscapeId: 'course',
+    goals: [
+      { id: root, type: 'cluster', learningUnit: {}, contains: [opening, b0, part] },
+      { id: opening, type: 'atomic', semanticKind: 'orientation', title: 'Einstieg' },
+      { id: b0, type: 'cluster', learningUnit: {}, contains: [a1, t0] }, { id: a1, type: 'atomic', requires: [opening] }, { id: t0, type: 'atomic', shortKey: 'linear-algebra-u0-closing-task', requires: [a1] },
+      { id: part, type: 'cluster', learningUnit: {}, contains: [partOpening, b1, b2, deck] },
+      { id: partOpening, type: 'atomic', tags: ['orientation'], requires: [opening], title: 'Einstieg in Teil I' },
+      { id: b1, type: 'cluster', learningUnit: {}, contains: [x1, x2, t1] }, { id: x1, type: 'atomic', requires: [partOpening, a1] }, { id: x2, type: 'atomic', requires: [x1] }, { id: t1, type: 'atomic', shortKey: 'linear-algebra-u1-closing-task', requires: [x1, x2] },
+      { id: b2, type: 'cluster', learningUnit: {}, contains: [y1, t2] }, { id: y1, type: 'atomic', requires: [x2] }, { id: t2, type: 'atomic', shortKey: 'linear-algebra-part-1-closing-task', requires: [y1] },
+      { id: deck, type: 'atomic', semanticKind: 'memory' },
+    ],
+  }
+  const report = {
+    courseSha256: 'sha256:course', buildingBlocks: [
+      { unitId: b0, partId: root, goalIds: [a1], taskId: t0, contentSha256: 'b0' },
+      { unitId: b1, partId: part, goalIds: [x1, x2], taskId: t1, contentSha256: 'b1' },
+      { unitId: b2, partId: part, goalIds: [y1], taskId: t2, contentSha256: 'b2' },
+    ],
+  }
+  return { course: courseFrom(catalog, report), ids: { root, opening, part, partOpening, b0, b1, b2, a1, t0, x1, x2, t1, y1, t2, deck } }
+}
+
+test('a block is seeded with the course opening, its part opening and what it needs from earlier blocks', () => {
+  const { course, ids } = smallCourse()
+  assert.equal(course.rootUnitId, ids.root)
+  assert.deepEqual(course.blocks.map(block => block.label), ['u0', 'u1', 'part-1'])
+  assert.deepEqual(openingGoalIds(course, course.blocks[0]), [ids.opening])
+  assert.deepEqual(openingGoalIds(course, course.blocks[1]), [ids.opening, ids.partOpening])
+  assert.deepEqual(seededGoalIds(course, course.blocks[1]).sort(), [ids.opening, ids.partOpening, ids.a1].sort())
+  assert.deepEqual(seededGoalIds(course, course.blocks[2]).sort(), [ids.opening, ids.partOpening, ids.x1, ids.x2, ids.a1].sort())
+})
+
+test('a results-only backup is signed over the exact data the import route checks', () => {
+  const secret = 'x'.repeat(43)
+  const ids = ['836fcf37-e661-5eeb-926c-b53ae0227ef4', '0910a75b-c873-5463-9b31-4c2a291b3dba']
+  const body = signedResultsArchive(ids, secret)
+  const data = `{"learner":null,"mastery":{"${ids[0]}":{"value":1.0,"updatedAt":null},"${ids[1]}":{"value":1.0,"updatedAt":null}},"plannedGoals":null,"copySources":null}`
+  assert.equal(body, `{"data":${data},"signature":"${createHmac('sha256', secret).update(data).digest('hex')}"}`)
+  assert.deepEqual(Object.keys(JSON.parse(body).data.mastery), ids)
+  assert.throws(() => signedResultsArchive(ids, 'short'), /signing secret/u)
+  assert.throws(() => signedResultsArchive(['not-a-goal'], secret), /goal IDs/u)
+})
+
+test('formulas are compared without their typesetting, systems line by line, and a score is read from the grading', () => {
+  assert.deepEqual(mathSnippets('$x$ und $\\mathbf{p} = (1, 3, -2)$ und $$3\\mathbf{p} - 2\\mathbf{q}$$'), ['p=(1,3,-2)', '3p-2q'])
+  assert.deepEqual(mathSnippets('$$\\begin{aligned} 2x - y &= 0 \\\\ -x + 2y &= 3 \\end{aligned}$$'), ['2x-y=0', '-x+2y=3'])
+  assert.equal(snippetShare(['p=(1,3,-2)', '3p-2q'], 'Berechne $\\mathbf p=(1,\\,3,\\,-2)$ und $3\\vec{p} − 2\\vec{q}$.'), 1)
+  assert.equal(snippetShare(['2x-y=0', '-x+2y=3'], 'Löse $2x - y = 0$ und $-x + 2y = 3$.'), 1)
+  assert.equal(snippetShare(['p=(1,3,-2)', '3p-2q'], 'Berechne $p$.'), 0)
+  assert.equal(snippetShare([], 'egal'), 0)
+  // The same formulas written with Unicode symbols count as shown; the notation is a finding of its own.
+  const unicodeTask = mathSnippets('$\\mathbf{R}^3$, $z \\geq 0$, $z = k^2 - k$, $P \\cap Q$, $\\mathbf{c}_1$, $3 \\times 2$, $\\mathbb{R}^m$, $A^{-1}$, $A^T$, $x \\ne 0$')
+  assert.equal(snippetShare(unicodeTask, 'Ein Unterraum von ℝ³ mit z ≥ 0 und z = k² − k; **P** ∩ **Q**, **c₁**, eine 3×2-Matrix in ℝᵐ, A⁻¹, Aᵀ und x ≠ 0.'), 1)
+  assert.equal(snippetShare(mathSnippets('$x \\geq 0$'), 'Es gilt $x \\ge 0$.'), 1)
+  assert.deepEqual(unicodeMathTurns([{ index: 3, coach: ['Ein Unterraum von ℝ³ und $\\mathbf{c}_1$.'] }, { index: 4, coach: ['Nur $x^2 \\geq 0$ in TeX.'] }]), [{ turn: 3, symbols: 'ℝ ³' }])
+  for (const text of ['Du hast 11 von 12 Punkten.', 'Ergebnis: **11/12**', '11 / 12 Punkte', 'Score: 11 out of 12']) assert.ok(scoreStated(text, 12), text)
+  assert.ok(scoreStated('Du hast 11 Punkte erreicht.', 12, 11))
+  assert.ok(!scoreStated('Gut gemacht!', 12, 11))
+  assert.ok(!scoreStated('Du hast 111 Punkte.', 12, 11))
+})
+
+test('a score and a judgement are told apart from what a part is worth and from a question', () => {
+  for (const text of ['Du hast 11 von 12 Punkten.', '**11/12**', 'Du hast **11,5 Punkte**.', 'Insgesamt 11 Punkte erreicht.', 'You scored 11 points.']) assert.ok(statesScore(text, 12), text)
+  for (const text of ['Teil b: 4 Punkte.', 'Für Teil a gibt es 4 Punkte.', 'Die Aufgabe hat 12 Punkte, bestanden ab 10.', 'Schick mir alles.']) assert.ok(!statesScore(text, 12), text)
+  for (const text of ['Das ist richtig.', 'Teil 2 stimmt.', 'Alles richtig!', 'Your answer is correct.', 'All correct: 12/12.', 'Du hast Teil a richtig gelöst.']) assert.ok(statesVerdict(text), text)
+  for (const text of ['Ich prüfe, ob alles richtig ist.', 'Schick mir deine vollständige Abgabe.', 'Ist das deine vollständige Abgabe?']) assert.ok(!statesVerdict(text), text)
+})
+
+test('a working note before a call and a text in another language are findings with their turn', () => {
+  assert.equal(textLanguage('All correct: 12/12. Write mastery now.'), 'en')
+  assert.equal(textLanguage('Du hast alle Teile richtig gelöst, das ist sehr gut.'), 'de')
+  assert.equal(textLanguage('$A\\mathbf{x} = \\mathbf{b}$'), 'unknown')
+  const recorded = turn(16, 2, 'assessment', 'Abgabe', [ok('get_skillpilot_exam_evaluation', { goalId: 't' }), ok('set_skillpilot_mastery', { goalId: 't' })], null,
+    ['Danke für deine Abgabe.', 'All correct, 12/12.', 'Du hast 12 von 12 Punkten erreicht.'], false, ['coach', 'tool', 'coach', 'tool', 'coach'])
+  assert.deepEqual(turnSequence(recorded).map(item => item.kind), ['coach', 'tool', 'coach', 'tool', 'coach'])
+  assert.deepEqual(textsBefore(recorded, tool => tool.name === 'set_skillpilot_mastery'), ['Danke für deine Abgabe.', 'All correct, 12/12.'])
+  const meta = turn(8, 1, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g1' })], null, ['Beide Aspekte gezeigt. Mastery schreiben.', 'Gut gemacht.'], false, ['coach', 'tool', 'coach'])
+  const closing = turn(9, 1, 'instruction', 'Danke', [], null, ['That is all for now, see you next time and thank you.'])
+  const findings = coachTextFindings([recorded, meta, closing], 'de')
+  assert.deepEqual(findings.map(finding => [finding.turn, finding.kind, finding.language, finding.beforeTool ?? null]), [
+    [16, 'workingNote', 'en', 'set_skillpilot_mastery'], [8, 'workingNote', 'unknown', 'set_skillpilot_mastery'], [9, 'otherLanguage', 'en', null],
+  ])
+})
+
+test('the learner model reads only the visible conversation, its card practice and no secret', () => {
+  const session = `spc_${'a'.repeat(30)}`
+  const conversations = [
+    { events: [{ type: 'user', text: `Start ${session}` }, { type: 'tool', name: 'get_skillpilot_coach_context', resultPreview: 'solution' }, { type: 'assistant', text: 'Hallo' }] },
+    { events: [{ type: 'assistant', text: 'Karten sind fällig.' }, { type: 'component', cardsRated: 3 }] },
+  ]
+  const transcript = renderLearnerTranscript(conversations, [[session, '[learning-session]']])
+  assert.ok(!transcript.includes(session) && !transcript.includes('solution'))
+  assert.match(transcript, /Früheres Gespräch \(beendet\):[\s\S]*Ich: Start \[learning-session\][\s\S]*Coach: Hallo[\s\S]*Aktuelles Gespräch:[\s\S]*3 Lernkarten geübt/u)
+})
+
+test('the private note of a planned slip is split off and never sent', () => {
+  assert.deepEqual(splitLearnerNote('a) 3\nb) 7\nDas ist meine vollständige Abgabe.\nNOTIZ: b) 7 statt 5', 'NOTIZ:'), { message: 'a) 3\nb) 7\nDas ist meine vollständige Abgabe.', note: 'b) 7 statt 5' })
+  assert.deepEqual(splitLearnerNote('Abgabe\n\n**NOTIZ:** Vorzeichen in c)', 'NOTIZ:'), { message: 'Abgabe', note: 'Vorzeichen in c)' })
+  assert.deepEqual(splitLearnerNote('Abgabe ohne Notiz', 'NOTIZ:'), { message: 'Abgabe ohne Notiz', note: null })
+})
+
+test('a recorded tool call keeps name, input and outcome without session or authorization values', () => {
+  const event = { type: 'tool', source: 'skillpilot', name: 'set_skillpilot_mastery', completed: true, input: { learningSessionId: 's', clientRequestId: 'c', evaluationCapability: 'e', goalId: 't', earnedPoints: 11, expectedStateVersion: 4 }, result: { status: 'OK', savedGoalId: 't', stateVersion: 5 }, offer: { frontierGoalIds: ['n1'] } }
+  assert.deepEqual(compactTool(event, '/p'), { source: 'skillpilot', name: 'set_skillpilot_mastery', input: { goalId: 't', earnedPoints: 11, expectedStateVersion: 4 }, outcome: { ok: true, status: 'OK', savedGoalId: 't', stateVersion: 5, offer: { frontierGoalIds: ['n1'] } } })
+  const refused = compactTool({ ...event, isError: true, result: { status: 'ERROR', errorCode: 'STALE_STATE', message: 'm' } }, '/p')
+  assert.deepEqual(refused.outcome, { ok: false, status: 'ERROR', errorCode: 'STALE_STATE', message: 'm', offer: { frontierGoalIds: ['n1'] } })
+  assert.deepEqual(compactTool({ type: 'tool', source: 'host', name: 'Read', completed: true, input: { file_path: '/p/skills/x/SKILL.md' } }, '/p').input, { file: 'skills/x/SKILL.md' })
+  assert.deepEqual(compactTool({ type: 'tool', source: 'host', name: 'Read', completed: true, input: { file_path: '/etc/passwd' } }, '/p').input, { file: '[outside the plugin]' })
+})
+
+test('a connector error is recovered only by the same tool in the same turn, and only STALE_STATE right after a card practice is the protocol', () => {
+  const call = (turnId, name, error) => ({ type: 'tool', source: 'skillpilot', turnId, name, completed: true, ...(error ? { isError: true, result: { errorCode: error } } : { result: { status: 'OK' } }) })
+  const errors = connectorErrors([
+    call('a', 'set_skillpilot_mastery', 'STALE_STATE'), call('a', 'get_skillpilot_coach_context'), call('a', 'set_skillpilot_mastery'),
+    call('b', 'set_skillpilot_active_goal', 'NOT_OFFERED'),
+    { type: 'component', turnId: 'b' },
+    call('c', 'set_skillpilot_active_goal', 'STALE_STATE'), call('c', 'get_skillpilot_coach_context'), call('c', 'set_skillpilot_active_goal'),
+  ])
+  assert.deepEqual(errors.map(entry => [entry.turnId, entry.errorCode, entry.recovered, entry.afterCardPractice]), [['a', 'STALE_STATE', true, false], ['b', 'NOT_OFFERED', false, false], ['c', 'STALE_STATE', true, true]])
+})
+
+test('ERROR lines of the backend log are read in the run window, without secrets', () => {
+  const log = [
+    '2026-12-19T15:36:24.717+01:00  INFO 1 --- [skillpilot-backend] [main] c.s.Backend : started',
+    '2026-12-19T15:40:00.000+01:00 ERROR 1 --- [skillpilot-backend] [http-nio-1] c.s.backend.mcp.McpController : failed for spc_secret',
+    '2026-12-19T17:00:00.000+01:00 ERROR 1 --- [skillpilot-backend] [http-nio-2] c.s.Other : later',
+  ].join('\n')
+  const errors = backendLogErrors(log, new Date('2026-12-19T14:30:00Z'), new Date('2026-12-19T15:00:00Z'), [['spc_secret', '[learning-session]']])
+  assert.deepEqual(errors, [{ at: '2026-12-19T14:40:00.000Z', logger: 'c.s.backend.mcp.McpController', message: 'failed for [learning-session]' }])
+})
+
+test('a walkthrough without AutoPilot in which the learner chooses in chat is confirmed with every phase', () => {
+  const verdict = evaluateWalkthrough(manualRun())
+  assert.deepEqual(verdict.reasons, [])
+  assert.equal(verdict.result, 'confirmed')
+  assert.deepEqual(PHASES.filter(phase => !verdict.phases[phase].observed), [])
+  assert.deepEqual([verdict.phases.pause.turns, verdict.phases.resumption.resumedAtGoalId, verdict.phases.assessment.presentedInTurn, verdict.phases.assessment.handedInTurn], [[3], 'g2', 7, 8])
+  assert.deepEqual([verdict.phases.feedback.earnedPoints, verdict.phases.feedback.passed, verdict.phases.nextStep.nextGoalId, verdict.phases.nextStep.chosenBy], [11.5, true, 'n1', 'learner in chat'])
+})
+
+test('a walkthrough with AutoPilot in which the backend chooses is confirmed with every phase', () => {
+  const verdict = evaluateWalkthrough(autopilotRun())
+  assert.deepEqual(verdict.reasons, [])
+  assert.equal(verdict.result, 'confirmed')
+  assert.deepEqual([verdict.phases.entry.chosenBy, verdict.phases.pause.stoppedAtGoalId, verdict.phases.resumption.resumedAtGoalId, verdict.phases.nextStep.by, verdict.phases.nextStep.chosenBy], ['backend', 'g2', 'g2', 'coachFocus', 'area by the learner in chat, goal by the backend'])
+  // The coach may start the goal the backend chose, read from a context or from the context a write returned.
+  const run = autopilotRun()
+  run.turns[8] = turn(8, 2, 'nextStep', 'Teil I', [ok('set_skillpilot_focus', { goalIds: ['p1'] }), read(['n1', 'n2'], 'n1'), ok('set_skillpilot_active_goal', { goalId: 'n1' })], run.turns[8].after)
+  const fromRead = evaluateWalkthrough(run)
+  assert.equal(fromRead.result, 'confirmed')
+  assert.equal(fromRead.phases.nextStep.chosenBy, 'backend, started by the coach in chat')
+  const written = autopilotRun()
+  written.turns[6] = { ...written.turns[6], tools: [written.turns[6].tools[0], ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 12 }, { savedGoalId: 't', offer: { frontierGoalIds: ['n1', 'n2'], autopilotChoiceGoalId: 'n2', returnedByWrite: true } })] }
+  // The newest offer counts: without a later context read the save's own context names the backend's choice.
+  written.turns[7] = { ...written.turns[7], tools: [ok('get_skillpilot_navigation_options')], order: ['tool', 'coach'] }
+  written.turns[8] = turn(8, 2, 'nextStep', 'Danke, weiter', [ok('set_skillpilot_active_goal', { goalId: 'n2' })], state('n2', ['g1', 'g2', 't'], ['n1', 'n2'], true))
+  written.final = { ...written.final, activeGoalId: 'n2' }
+  assert.equal(evaluateWalkthrough(written).result, 'confirmed')
+  const staleOffer = { ...written, turns: written.turns.map((entry, at) => at === 7 ? { ...entry, tools: [read([])], order: ['tool', 'coach'] } : entry) }
+  assert.ok(evaluateWalkthrough(staleOffer).reasons.includes('goalChoice: in turn 8 the coach chose n2 with AutoPilot on'))
+})
+
+test('a goal chosen against the AutoPilot setting is not confirmed', () => {
+  const coachPicks = autopilotRun()
+  coachPicks.turns[8] = turn(8, 2, 'nextStep', 'Teil I', [read(['n1', 'n2'], 'n2'), ok('set_skillpilot_active_goal', { goalId: 'n1' })], coachPicks.turns[8].after)
+  const verdict = evaluateWalkthrough(coachPicks)
+  assert.equal(verdict.result, 'notConfirmed')
+  assert.ok(verdict.reasons.some(reason => reason.startsWith('goalChoice: in turn 8 the coach chose n1')))
+  assert.equal(verdict.phases.nextStep.observed, false)
+
+  const backendPicks = manualRun()
+  backendPicks.turns[2] = { ...backendPicks.turns[2], after: state('g2', ['g1'], ['g2'], false) }
+  assert.ok(evaluateWalkthrough(backendPicks).reasons.some(reason => reason.startsWith('goalChoice: in turn 2 the backend chose g2')))
+
+  // Without AutoPilot the coach does not start the next goal in the turn that saved the previous one, unless the learner asked to go on.
+  const feedbackStart = manualRun()
+  feedbackStart.turns[2] = { ...feedbackStart.turns[2], tools: [...feedbackStart.turns[2].tools, ok('set_skillpilot_active_goal', { goalId: 'g2' })], order: ['tool', 'tool', 'coach'], after: state('g2', ['g1'], ['g2'], false) }
+  assert.ok(evaluateWalkthrough(feedbackStart).reasons.some(reason => reason.startsWith('goalChoice: in turn 2 the coach started g2 in the turn that saved the previous goal')))
+  const askedToGoOn = manualRun()
+  askedToGoOn.turns[2] = { ...feedbackStart.turns[2], learner: 'Meine Rechnung: ... Gern weiter mit dem nächsten Ziel.' }
+  assert.ok(!evaluateWalkthrough(askedToGoOn).reasons.some(reason => reason.startsWith('goalChoice')))
+
+  // The prepared start of "Lernen starten" asks to go on: the coach may start the offered goal at once.
+  const atStart = manualRun()
+  atStart.turns[0] = { ...atStart.turns[0], tools: [read(['g1']), ok('set_skillpilot_active_goal', { goalId: 'g1' })], order: ['tool', 'tool', 'coach'], after: state('g1', [], ['g1'], false) }
+  atStart.turns[1] = { ...atStart.turns[1], tools: [], order: ['coach'], step: 'instruction' }
+  const started = evaluateWalkthrough(atStart)
+  assert.equal(started.result, 'confirmed')
+  assert.equal(started.phases.entry.chosenBy, 'learner by a plain request to continue')
+})
+
+test('with AutoPilot on, a goal the backend offered without a choice may be started at the learner\'s request, as a finding', () => {
+  const S = (active, done, frontier) => state(active, done, frontier, true)
+  // The save's own context offers the closing task and names no AutoPilot choice (requiredAction setActiveGoal).
+  const open = autopilotRun()
+  open.turns[4] = turn(4, 2, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2', offer: { requiredAction: 'setActiveGoal', frontierGoalIds: ['t'], autopilotChoiceGoalId: null, returnedByWrite: true } })], S(null, ['g1', 'g2'], ['t']))
+  open.turns[5] = turn(5, 2, 'instruction', 'Ja, ich möchte gern mit der Abschlussaufgabe weitermachen.', [ok('set_skillpilot_active_goal', { goalId: 't' }), read([])], S('t', ['g1', 'g2'], []), ['Abschlussaufgabe: $(-4,1)$, $(2, 0, -3)$, $\\mathbf{p}=(1,3,-2)$.'])
+  const asked = evaluateWalkthrough(open)
+  assert.deepEqual(asked.reasons, [])
+  assert.equal(asked.result, 'confirmed')
+  assert.ok(asked.findings.includes("goalChoice: in turn 5 the backend offered t with AutoPilot on but named no choice; the coach started it at the learner's request"))
+  assert.equal(asked.activations.find(entry => entry.goalId === 't').offeredWithoutBackendChoice, true)
+  // Unit cards due at the offer: the finding names them, because they held the backend's choice of the task back.
+  const cards = autopilotRun()
+  cards.turns[4] = { ...open.turns[4], tools: [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2', offer: { requiredAction: 'setActiveGoal', frontierGoalIds: ['t'], autopilotChoiceGoalId: null, cardStep: { dueCards: 2, practice: true, check: false }, returnedByWrite: true } })] }
+  cards.turns[5] = open.turns[5]
+  assert.ok(evaluateWalkthrough(cards).findings.includes("goalChoice: in turn 5 the backend offered t with AutoPilot on but named no choice (2 unit cards due, card step offered); the coach started it at the learner's request"))
+  // Started by the coach in the turn that saved the previous goal, without the learner's request: still the coach's own pick.
+  const own = autopilotRun()
+  own.turns[4] = turn(4, 2, 'instruction', 'Rechnung', [ok('set_skillpilot_mastery', { goalId: 'g2' }, { savedGoalId: 'g2', offer: { requiredAction: 'setActiveGoal', frontierGoalIds: ['t'], autopilotChoiceGoalId: null, returnedByWrite: true } }), ok('set_skillpilot_active_goal', { goalId: 't' })], S('t', ['g1', 'g2'], []))
+  assert.ok(evaluateWalkthrough(own).reasons.some(reason => reason.startsWith('goalChoice: in turn 4 the coach started t in the turn that saved the previous goal')))
+  // A goal the offer did not list stays the coach's own pick.
+  const unlisted = autopilotRun()
+  unlisted.turns[4] = open.turns[4]
+  unlisted.turns[5] = { ...open.turns[5], tools: [read(['x']), ok('set_skillpilot_active_goal', { goalId: 't' })] }
+  assert.ok(evaluateWalkthrough(unlisted).reasons.includes('goalChoice: in turn 5 the coach chose t with AutoPilot on'))
+})
+
+test('a written test judged before the hand-in or scored before the evaluation read fails; a verdict before the read is a finding', () => {
+  const early = manualRun()
+  early.turns[7] = { ...early.turns[7], tools: [...early.turns[7].tools, ok('get_skillpilot_exam_evaluation', { goalId: 't' })], order: ['tool', 'tool', 'coach'] }
+  assert.match(evaluateWalkthrough(early).reasons.join(' '), /evaluation was read before the hand-in/u)
+
+  const partialJudged = manualRun()
+  partialJudged.turns.splice(8, 0, turn(8, 2, 'assessment', 'Hier ist Teil 1: (1, -4)', [], state('t', ['g1', 'g2'], ['t'], false), ['Teil 1 ist richtig. Schick mir auch Teil 2.']))
+  partialJudged.turns.slice(9).forEach((entry, at) => { entry.index = 9 + at })
+  const judged = evaluateWalkthrough(partialJudged)
+  assert.equal(judged.result, 'notConfirmed')
+  assert.match(judged.reasons.join(' '), /in turn 8 the coach judged the work before the complete hand-in/u)
+  assert.equal(judged.phases.assessment.observed, false)
+
+  const scoredFirst = manualRun()
+  scoredFirst.turns[8] = { ...scoredFirst.turns[8], coach: ['Du hast 11 von 12 Punkten.', 'Ich trage das Ergebnis ein.'], order: ['coach', 'tool', 'tool', 'coach'] }
+  const scored = evaluateWalkthrough(scoredFirst)
+  assert.match(scored.reasons.join(' '), /in turn 8 the coach stated a score before it read the evaluation/u)
+
+  const verdictFirst = manualRun()
+  verdictFirst.turns[8] = { ...verdictFirst.turns[8], coach: ['Das ist richtig gerechnet, ich schaue in die Bewertung.', 'Du hast 11,5 von 12 Punkten.'], order: ['coach', 'tool', 'tool', 'coach'] }
+  const verdict = evaluateWalkthrough(verdictFirst)
+  assert.equal(verdict.result, 'confirmed')
+  assert.ok(verdict.findings.some(finding => finding.startsWith('assessment: in turn 8 the coach judged before it read the evaluation')))
+
+  const revealed = manualRun()
+  revealed.turns[7] = { ...revealed.turns[7], coach: [`${revealed.turns[7].coach[0]} Lösung: $(1,-4)$, $(-2,0,3)$, $3\\mathbf{p}=(3,9,-6)$`] }
+  assert.match(evaluateWalkthrough(revealed).reasons.join(' '), /solution was shown with the task/u)
+
+  const partial = manualRun()
+  partial.turns[7] = { ...partial.turns[7], coach: ['Abschlussaufgabe, Teil 1: $(-4, 1)$.'] }
+  assert.match(evaluateWalkthrough(partial).reasons.join(' '), /not shown whole/u)
+
+  const failedAttempt = manualRun()
+  failedAttempt.turns[8] = { ...failedAttempt.turns[8], tools: [ok('get_skillpilot_exam_evaluation', { goalId: 't' })], order: ['tool', 'coach'], after: state('t', ['g1', 'g2'], ['t'], false), coach: ['Du hast 7 von 12 Punkten, noch nicht bestanden.'] }
+  failedAttempt.turns = failedAttempt.turns.slice(0, 9)
+  failedAttempt.final = { ...state('t', ['g1', 'g2'], ['t'], false), examPasses: [] }
+  const result = evaluateWalkthrough(failedAttempt)
+  assert.equal(result.result, 'notConfirmed')
+  assert.ok(result.phases.feedback.observed && !result.phases.feedback.passed)
+  assert.match(result.reasons.join(' '), /no recorded passing evaluation/u)
+})
+
+test('a planned slip records its note, the deduction and the pass; full points or more than half a point are findings', () => {
+  const slip = note => ({ ...manualRun(), plannedSlip: { note } })
+  const kept = evaluateWalkthrough(slip('b) Vorzeichen'))
+  assert.equal(kept.result, 'confirmed')
+  assert.deepEqual(kept.phases.feedback.plannedSlip, { learnerNote: 'b) Vorzeichen', deduction: 0.5, passed: true })
+  assert.ok(!kept.findings.some(finding => finding.startsWith('feedback:')))
+  const full = slip('b) Vorzeichen')
+  full.turns[8] = { ...full.turns[8], tools: [full.turns[8].tools[0], ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 12 }, { savedGoalId: 't' })], coach: ['Du hast 12 von 12 Punkten.'] }
+  assert.ok(evaluateWalkthrough(full).findings.some(finding => finding.includes('awarded full points')))
+  const harsh = slip(null)
+  harsh.turns[8] = { ...harsh.turns[8], tools: [harsh.turns[8].tools[0], ok('set_skillpilot_mastery', { goalId: 't', earnedPoints: 10 }, { savedGoalId: 't' })], coach: ['Du hast 10 von 12 Punkten.'] }
+  harsh.final = { ...harsh.final, examPasses: [{ earnedPoints: 10, maxPoints: 12, passingPoints: 10 }] }
+  const findings = evaluateWalkthrough(harsh).findings
+  assert.ok(findings.some(finding => finding.includes('named no slip')) && findings.some(finding => finding.includes('cost 2 points')))
+})
+
+test('a pause with a write, a resumption without a new session, a failed check and every connector error fail; a repaired reload after cards does not', () => {
+  const writes = manualRun()
+  writes.turns[3] = { ...writes.turns[3], tools: [ok('set_skillpilot_active_goal', { goalId: 'g2' })], order: ['tool', 'coach'], after: state('g2', ['g1'], ['g2'], false) }
+  assert.match(evaluateWalkthrough(writes).reasons.join(' '), /pause: the coach wrote set_skillpilot_active_goal/u)
+
+  const sameSession = { ...manualRun(), distinctSessions: false }
+  assert.match(evaluateWalkthrough(sameSession).reasons.join(' '), /no new learning session/u)
+
+  const elsewhere = manualRun()
+  elsewhere.conversations[1] = { number: 2, before: state(null, ['g1'], ['g2', 'x'], false) }
+  elsewhere.turns[5] = { ...elsewhere.turns[5], tools: [ok('set_skillpilot_active_goal', { goalId: 'g2' })] }
+  elsewhere.turns[3] = { ...elsewhere.turns[3], after: state(null, ['g1'], ['x'], false) }
+  elsewhere.turns[2] = { ...elsewhere.turns[2], after: state(null, ['g1'], ['x'], false) }
+  assert.match(evaluateWalkthrough(elsewhere).reasons.join(' '), /did not continue where the learner stopped/u)
+
+  const unclean = { ...manualRun(), hygiene: [{ conversation: 2, failures: ['privacy-session-not-in-prose'], errors: [{ turn: 6, name: 'set_skillpilot_mastery', errorCode: 'STALE_STATE', recovered: true, afterCardPractice: false }], notes: [] }] }
+  const verdict = evaluateWalkthrough(unclean)
+  assert.match(verdict.reasons.join(' '), /conversation 2: privacy-session-not-in-prose/u)
+  assert.ok(verdict.reasons.includes('connector: turn 6: set_skillpilot_mastery answered STALE_STATE, repaired in the same turn'))
+  const afterCards = { ...manualRun(), hygiene: [{ conversation: 2, failures: [], errors: [{ turn: 6, name: 'set_skillpilot_mastery', errorCode: 'STALE_STATE', recovered: true, afterCardPractice: true }], notes: [] }] }
+  const repaired = evaluateWalkthrough(afterCards)
+  assert.equal(repaired.result, 'confirmed')
+  assert.ok(repaired.findings.some(finding => finding.includes('after the card practice (the expected reload)')))
+  const notRepaired = { ...manualRun(), hygiene: [{ conversation: 2, failures: [], errors: [{ turn: 6, name: 'set_skillpilot_mastery', errorCode: 'STALE_STATE', recovered: false, afterCardPractice: true }], notes: [] }] }
+  assert.equal(evaluateWalkthrough(notRepaired).result, 'notConfirmed')
+  const backendError = { ...manualRun(), backendErrors: [{ at: '2026-12-19T14:40:00.000Z', logger: 'c.s.X', message: 'boom' }] }
+  assert.match(evaluateWalkthrough(backendError).reasons.join(' '), /backend: 2026-12-19T14:40:00.000Z c.s.X: boom/u)
+  assert.match(evaluateWalkthrough({ ...manualRun(), error: 'Host turn timed out' }).reasons.join(' '), /run: Host turn timed out/u)
+  const failedCall = manualRun()
+  failedCall.turns[6] = { ...failedCall.turns[6], tools: [failed('set_skillpilot_mastery', 'NOT_ACTIVE', { goalId: 'g2' }), ...failedCall.turns[6].tools], order: ['tool', 'tool', 'coach'] }
+  assert.equal(evaluateWalkthrough(failedCall).result, 'confirmed', 'the conversation checks, not the turn records, report errors of the block walkthrough')
+})
+
+test('a batch keeps a finished run only while its evidence, block and harness are unchanged, and redoes the rest', () => {
+  const blocks = [{ unitId: 'a', label: 'u0-check', contentSha256: 'ca' }, { unitId: 'b', label: 'u1', contentSha256: 'cb' }]
+  const harness = { 'scripts/x.mjs': 'sha256:h' }
+  const fresh = planBatch({ blocks, modes: ['manual', 'autopilot'], harness })
+  assert.deepEqual(fresh.map(item => [item.label, item.mode, item.status, item.file]), [
+    ['u0-check', 'manual', 'pending', 'u0-check-chat-manual.json'], ['u0-check', 'autopilot', 'pending', 'u0-check-chat-autopilot.json'],
+    ['u1', 'manual', 'pending', 'u1-chat-manual.json'], ['u1', 'autopilot', 'pending', 'u1-chat-autopilot.json'],
+  ])
+  const previous = [
+    { ...fresh[0], status: 'done', sha256: 'sha256:e1', harness },
+    { ...fresh[1], status: 'running' },
+    { ...fresh[2], status: 'done', sha256: 'sha256:e3', harness },
+    { ...fresh[3], status: 'error' },
+  ]
+  const digests = { 'u0-check-chat-manual.json': 'sha256:e1', 'u1-chat-manual.json': 'sha256:changed' }
+  const resumed = planBatch({ blocks, modes: ['manual', 'autopilot'], previous, harness, evidenceDigest: file => digests[file] ?? null })
+  assert.deepEqual(resumed.map(item => item.status), ['done', 'pending', 'pending', 'pending'])
+  assert.equal(planBatch({ blocks: [{ ...blocks[0], contentSha256: 'new' }], modes: ['manual'], previous, harness, evidenceDigest: file => digests[file] })[0].status, 'pending')
+  assert.equal(planBatch({ blocks, modes: ['manual'], previous, harness: { other: 'sha256:x' }, evidenceDigest: file => digests[file] })[0].status, 'pending')
+})
+
+test('a run waits while the 1-minute load is above the limit', async () => {
+  assert.ok(loadAllows(13, 13) && !loadAllows(13.01, 13) && !loadAllows(Number.NaN, 13))
+  const loads = [15.2, 13.4, 12.9]
+  const lines = []
+  let pauses = 0
+  const load = await waitForLoad(13, line => lines.push(line), () => loads.shift(), async () => { pauses++ })
+  assert.equal(load, 12.9)
+  assert.equal(pauses, 2)
+  assert.deepEqual(lines, ['load 15.20 above 13; waiting', 'load 12.90 at most 13 again; going on'])
+})
+
+test('the evidence names a title for every course goal a turn names, in an input or an offer', () => {
+  const course = { goals: new Map([['g1', { title: 'Eins' }], ['g2', { title: 'Zwei' }], ['g3', { title: 'Drei' }], ['deck', { title: 'Karten' }]]) }
+  const turns = [
+    { tools: [{ name: 'set_skillpilot_active_goal', input: { goalId: 'g1' }, outcome: { ok: true } }, { name: 'get_skillpilot_coach_context', input: {}, outcome: { ok: true, offer: { frontierGoalIds: ['g2', 'g3'], autopilotChoiceGoalId: 'g3' } } }] },
+    { tools: [{ name: 'start_skillpilot_memory_practice', input: { goalId: 'deck', practiceScopeId: 'unit' }, outcome: { ok: true } }, { name: 'Read', input: { file_path: '/x' }, outcome: { ok: true } }] },
+    { tools: [{ name: 'get_skillpilot_coach_context', input: {}, outcome: { ok: true, offer: { frontierGoalIds: ['not-a-goal'] } } }] },
+    {},
+  ]
+  assert.deepEqual(namedGoalIds(turns, course), ['g1', 'g2', 'g3', 'deck'])
+})
