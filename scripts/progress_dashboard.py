@@ -1283,8 +1283,7 @@ def report(plan, head, now=None):
     objects = Objects()
     try:
         goals = learning_goals(log, objects.read, git, now, BERLIN)
-        overall = overview(head, datetime.fromtimestamp(now, BERLIN).date(), snapshot("home").get("overview"),
-                           ROOT / PREVIEW, git, tree, objects)
+        overall = overview(head, datetime.fromtimestamp(now, BERLIN).date(), ROOT / PREVIEW, git, tree, objects)
         algebra = linear_algebra(head, datetime.fromtimestamp(now, BERLIN).date(), git, objects)
         schedule_source = objects.read(f"{head}:{SPRINTS.relative_to(ROOT).as_posix()}")
         config = json.loads(schedule_source) if schedule_source else {"sprints": []}
@@ -1449,6 +1448,8 @@ def serve(arguments):
                 self.send_header("Location", "/lernfluss/")
                 self.end_headers()
                 return
+            if path.startswith("/katex/"):
+                return self.katex(path.removeprefix("/katex/"))
             if path not in {"/", "/data.json", "/lernfluss/", "/lernfluss/data.json"}:
                 return self.send_error(404)
             detail = path.startswith("/lernfluss/")
@@ -1466,6 +1467,21 @@ def serve(arguments):
             self.end_headers()
             self.wfile.write(content)
 
+        def katex(self, name):
+            """The app's own KaTeX sets the formulas of the page; nothing outside its dist folder is served."""
+            folder = (ROOT / "app/node_modules/katex/dist").resolve()
+            file = (folder / name).resolve()
+            kind = KATEX_TYPES.get(file.suffix)
+            if not kind or not file.is_relative_to(folder) or not file.is_file():
+                return self.send_error(404)
+            content = file.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Length", str(len(content)))
+            self.send_header("Cache-Control", "max-age=3600")
+            self.end_headers()
+            self.wfile.write(content)
+
         def log_message(self, *_):
             pass
 
@@ -1478,6 +1494,10 @@ def serve(arguments):
         pass
     finally:
         server.server_close()
+
+
+KATEX_TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+               ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf"}
 
 
 def main():

@@ -941,6 +941,11 @@ jobs:
         run: |
           npm run test:learning-unit-quality
           npm run check:learning-unit-quality
+      # M9 per building block. A block that loses M9 stops nothing; an outdated report does.
+      - name: Verify the building-block report against the course and its evidence
+        run: |
+          npm run test:building-block-quality
+          npm run check:building-block-quality
       - name: Upload the checked M8 pilot inventory
         uses: actions/upload-artifact@v6
         with:

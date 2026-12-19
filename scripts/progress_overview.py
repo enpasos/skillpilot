@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Count blocks from the two course files that generate the learner views on main."""
 from collections import Counter, defaultdict
-from datetime import date, datetime, time, timedelta
+from datetime import datetime, time, timedelta
 from zoneinfo import ZoneInfo
 import hashlib
 import json
@@ -181,7 +181,7 @@ def sprint_blocks(history, goals, head, overall, tree, objects):
             yield sha, (goal["node"], goal["kind"], "Unabhängig abgenommene Bausteine", cases)
 
 
-def overview(head, today, previous, preview, git, tree, objects):
+def overview(head, today, preview, git, tree, objects):
     rows = published(head, objects)
     draft = rows is None
     if draft:
@@ -189,25 +189,55 @@ def overview(head, today, previous, preview, git, tree, objects):
             return None
         rows = list(provisional(json.loads(preview.read_bytes())))
     scope = fingerprint(rows)
-    previous = previous or {}
-    reset = previous.get("reset")
-    if previous.get("scope", scope) != scope:
-        reset = today.isoformat()
 
     blocks = measure_at(head, rows, tree(head), objects, published_scope=not draft)
     since = today - timedelta(days=7)
-    cutoff = datetime.combine(since, time(23, 59, 59), ZoneInfo("Europe/Berlin"))
+    cutoff = datetime.combine(since, time(23, 59, 59), BERLIN)
     base = git("rev-list", "--first-parent", "-1", f"--before={cutoff.isoformat()}", head).decode().strip()
-    delta = None
-    if base and (not reset or date.fromisoformat(reset) <= since):
-        # A published list must also be read from its historical edition. Never
-        # replay today's review against an earlier revision, or cross a recut.
-        old = published(base, objects)
-        then = old if old is not None else rows
-        if fingerprint(then) == scope:
-            prior = measure_at(base, then, tree(base), objects, published_scope=old is not None)
-            delta = [a-b for a, b in zip(totals(blocks), totals(prior))]
-        else:
-            reset = today.isoformat()
+    reset = delta = None
+    then = edition(base, rows, objects) if base else None
+    if then and fingerprint_or_none(then[0]) != scope:
+        # A recut since the reference day: compare at once with the first main state of the new cut.
+        base, reset = first_of_cut(base, head, rows, scope, git, objects)
+        then = edition(base, rows, objects) if base else None
+        since = reset or since
+    if then:
+        prior = measure_at(base, then[0], tree(base), objects, published_scope=then[1])
+        delta = [a-b for a, b in zip(totals(blocks), totals(prior))]
     return dict(blocks=blocks, day=today.isoformat(), provisional=draft, scope=scope,
-                reset=reset, delta=delta, base=base, since=since.isoformat())
+                reset=reset and reset.isoformat(), delta=delta, base=base, since=since.isoformat())
+
+
+BERLIN = ZoneInfo("Europe/Berlin")
+
+
+def edition(sha, rows, objects):
+    """The block list a main state is measured with, and whether it was published there.
+
+    A published list is read from its historical edition, so today's review is never replayed on an
+    earlier revision. Before the course files existed both states are measured with the same list."""
+    try:
+        old = published(sha, objects)
+    except ValueError:
+        return None
+    return (rows, False) if old is None else (old, True)
+
+
+def fingerprint_or_none(rows):
+    try:
+        return fingerprint(rows)
+    except ValueError:
+        return None
+
+
+def first_of_cut(base, head, rows, scope, git, objects):
+    """The earliest main state since `base` whose block list has the current scope, with its day."""
+    found = (None, None)
+    paths = list(COURSES.values())
+    for line in git("log", "--first-parent", "--format=%H %ct", f"{base}..{head}", "--", *paths).decode().splitlines():
+        sha, stamp = line.split()
+        then = edition(sha, rows, objects)
+        if not then or fingerprint_or_none(then[0]) != scope:
+            break
+        found = (sha, datetime.fromtimestamp(int(stamp), BERLIN).date())
+    return found

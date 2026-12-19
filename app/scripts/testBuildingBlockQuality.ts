@@ -1,0 +1,167 @@
+// SPDX-License-Identifier: Apache-2.0
+/** The M9 rules of a building block on the real Linear Algebra course, each broken once. */
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import type { SkillLandscape } from '../src/landscapeTypes'
+import {
+  evaluateBuildingBlocks, type Deck, type EvidenceRecord, type EvidenceRegister, type IndispensablePerformances,
+} from './lib/buildingBlockQuality'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const directory = resolve(root, 'curricula/US/MIT_OCW/18.06-aligned')
+const original = readFileSync(resolve(directory, 'json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'), 'utf8')
+const decks: Deck[] = readdirSync(resolve(directory, 'json')).filter(name => /_deck\..*\.json$/.test(name)).sort()
+  .map(name => ({ file: 'json/' + name, cards: JSON.parse(readFileSync(resolve(directory, 'json', name), 'utf8')).cards }))
+const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
+
+type Goal = SkillLandscape['goals'][number] & {
+  shortKey?: string; description?: string
+  examData?: { coveredGoalIds: string[]; scoring: { maxPoints: number; passingPoints: number; steps: { id: string; points: number }[] } }
+}
+const fresh = () => JSON.parse(original) as SkillLandscape & { goals: Goal[] }
+const byKey = (course: { goals: Goal[] }, key: string) => {
+  const goal = course.goals.find(entry => entry.shortKey === 'linear-algebra-' + key)
+  assert.ok(goal, key)
+  return goal
+}
+
+// The first closing task of Part I: four goals, multiplied by rows and by columns, a check, and elimination.
+const course = fresh()
+const task = byKey(course, 'u1-closing-task')
+const scoring = task.examData!.scoring
+const covered = task.examData!.coveredGoalIds
+const points = new Map(scoring.steps.map(step => [step.id, step.points]))
+// One heavy group of steps per covered goal stands in for its performance; the real names live in the course file.
+const heavy = [...scoring.steps].sort((a, b) => b.points - a.points)
+function performancesFor(steps: string[][], partial = 0): IndispensablePerformances {
+  return { schemaVersion: 1, landscapeId: course.landscapeId, assessments: { [task.id]: { shortKey: task.shortKey!,
+    performances: covered.map((goalId, index) => ({ id: 'p' + index, goalIds: [goalId], label: 'Leistung', labelEn: 'Performance',
+      steps: steps[index], partialPoints: partial })) } } }
+}
+// Enough steps per goal that leaving them out fails: the heaviest steps until the ceiling drops below the pass mark.
+const failing: string[] = []
+for (const step of heavy) {
+  failing.push(step.id)
+  if (scoring.maxPoints - failing.reduce((sum, id) => sum + points.get(id)!, 0) < scoring.passingPoints) break
+}
+const holding = performancesFor(covered.map(() => failing))
+const evaluate = (input: Partial<Parameters<typeof evaluateBuildingBlocks>[1]> & { course?: SkillLandscape } = {}) =>
+  evaluateBuildingBlocks(input.course ?? course, { performances: input.performances ?? holding, register: input.register ?? null,
+    decks: input.decks ?? decks, readEvidence: input.readEvidence ?? (() => null) })
+const blockOf = (result: ReturnType<typeof evaluate>) => {
+  const block = result.buildingBlocks.find(entry => entry.taskId === task.id)
+  assert.ok(block, 'the task closes a building block')
+  return block
+}
+
+// Criterion 2 holds when every covered goal has a performance whose omission fails.
+let block = blockOf(evaluate())
+assert.equal(block.criteria.closing.met, true, JSON.stringify(block.criteria.closing))
+assert.ok(block.performances.every(performance => performance.ceiling < scoring.passingPoints))
+assert.equal(evaluate().buildingBlocks.filter(entry => entry.criteria.closing.met).length, 1, 'only the named task is computed')
+
+// Leaving one goal without a performance, or naming one that a learner can skip, keeps it open.
+const withoutLast = performancesFor(covered.map(() => failing))
+withoutLast.assessments[task.id].performances.pop()
+block = blockOf(evaluate({ performances: withoutLast }))
+assert.deepEqual(block.criteria.closing.findings, [{ code: 'goalWithoutPerformance', goalId: covered.at(-1) }])
+const lightest = [...scoring.steps].sort((a, b) => a.points - b.points)[0].id
+block = blockOf(evaluate({ performances: performancesFor(covered.map((_, index) => index ? failing : [lightest])) }))
+assert.equal(block.criteria.closing.met, false)
+assert.ok(block.criteria.closing.findings.some(finding => finding.code === 'performancePasses' && finding.performanceId === 'p0'))
+assert.ok(block.criteria.closing.findings.some(finding => finding.code === 'goalWithoutPerformance' && finding.goalId === covered[0]))
+// Credit the rubric still gives within the steps counts against the performance.
+const slack = scoring.passingPoints - (scoring.maxPoints - failing.reduce((sum, id) => sum + points.get(id)!, 0))
+block = blockOf(evaluate({ performances: performancesFor(covered.map(() => failing), slack) }))
+assert.ok(block.criteria.closing.findings.some(finding => finding.code === 'performancePasses'), 'partial credit up to the pass mark')
+// Unknown steps and goals of another task are findings, not silent passes.
+block = blockOf(evaluate({ performances: performancesFor(covered.map(() => ['no-such-step', ...failing])) }))
+assert.ok(block.criteria.closing.findings.some(finding => finding.code === 'stepUnknown'))
+const foreign = performancesFor(covered.map(() => failing))
+foreign.assessments[task.id].performances[0].goalIds = [byKey(course, 'u2-closing-task-products').id]
+assert.ok(blockOf(evaluate({ performances: foreign })).criteria.closing.findings.some(finding => finding.code === 'goalOutsideTask'))
+// A task without names has one finding, and a pass mark above 85 percent is a finding of its own.
+assert.deepEqual(blockOf(evaluate({ performances: { ...holding, assessments: {} } })).criteria.closing.findings, [{ code: 'performancesMissing' }])
+const strict = fresh()
+byKey(strict, 'u1-closing-task').examData!.scoring.passingPoints = Math.ceil(0.9 * scoring.maxPoints)
+assert.ok(blockOf(evaluate({ course: strict })).criteria.closing.findings.some(finding => finding.code === 'passMarkTooHigh'))
+
+// The recorded criteria are bound to the block. With all four records the block reaches M9.
+const files = new Map<string, Buffer>()
+const record = (criterion: EvidenceRecord['criterion'], extra: Partial<EvidenceRecord> = {}, unitId = block.unitId): EvidenceRecord => {
+  const file = `${criterion}${extra.autoPilot === undefined ? '' : extra.autoPilot ? '-autopilot' : '-manual'}.md`
+  const bytes = Buffer.from(`# ${criterion}\n\nConfirmed.\n`)
+  files.set(file, bytes)
+  return { unitId, criterion, file, sha256: sha(bytes), contentSha256: block.contentSha256, result: 'confirmed',
+    reader: 'an independent reader', date: '2026-12-19', ...extra }
+}
+block = blockOf(evaluate())
+const complete: EvidenceRegister = { schemaVersion: 1, landscapeId: course.landscapeId, records: [
+  record('path', { priorKnowledgeSha256: block.priorKnowledgeSha256 }), record('level'),
+  record('chat', { autoPilot: false }), record('chat', { autoPilot: true }), record('acceptance'),
+] }
+const readEvidence = (file: string) => files.get(file) ?? null
+let result = evaluate({ register: complete, readEvidence })
+block = blockOf(result)
+assert.equal(block.awardedM9, true, JSON.stringify(block.criteria))
+assert.equal(result.awardedBlocks, 1)
+
+// A chat run needs both modes.
+result = evaluate({ register: { ...complete, records: complete.records.filter(entry => entry.autoPilot !== true) }, readEvidence })
+assert.deepEqual(blockOf(result).criteria.chat.findings, [{ code: 'noRecord', autoPilot: true }])
+// A changed record file, a rejecting reader and an anonymous one do not count.
+result = evaluate({ register: complete, readEvidence: file => file === 'level.md' ? Buffer.from('changed') : readEvidence(file) })
+assert.deepEqual(blockOf(result).criteria.level.findings, [{ code: 'changedRecord', file: 'level.md' }])
+const rejected = complete.records.map(entry => entry.criterion === 'acceptance' ? { ...entry, result: 'rejected' } : entry)
+assert.equal(blockOf(evaluate({ register: { ...complete, records: rejected }, readEvidence })).criteria.acceptance.met, false)
+const anonymous = complete.records.map(entry => entry.criterion === 'acceptance' ? { ...entry, reader: ' ' } : entry)
+assert.equal(blockOf(evaluate({ register: { ...complete, records: anonymous }, readEvidence })).criteria.acceptance.met, false)
+
+// A changed goal text, rubric, named performance or card makes every record of the block outdated.
+const reworded = fresh()
+const firstGoal = reworded.goals.find(goal => goal.id === covered[0])!
+firstGoal.description = firstGoal.description + ' '
+block = blockOf(evaluate({ course: reworded, register: complete, readEvidence }))
+assert.equal(block.awardedM9, false)
+for (const criterion of ['path', 'level', 'chat', 'acceptance'] as const) {
+  assert.ok(block.criteria[criterion].findings.some(finding => finding.code === 'contentChanged'), criterion)
+}
+const rescored = fresh()
+byKey(rescored, 'u1-closing-task').examData!.scoring.steps[0].description += ' '
+assert.equal(blockOf(evaluate({ course: rescored, register: complete, readEvidence })).criteria.acceptance.met, false)
+const renamed = performancesFor(covered.map(() => failing))
+renamed.assessments[task.id].performances[0].label = 'Andere Leistung'
+assert.equal(blockOf(evaluate({ performances: renamed, register: complete, readEvidence })).criteria.acceptance.met, false)
+const cardGoal = covered.find(goalId => decks.some(deck => deck.cards.some(card => card.originGoalIds?.includes(goalId))))
+assert.ok(cardGoal, 'a goal of the task has cards')
+const recarded = decks.map(deck => ({ ...deck, cards: deck.cards.map(card => card.originGoalIds?.includes(cardGoal)
+  ? { ...card, back: String(card.back) + ' ' } : card) }))
+assert.equal(blockOf(evaluate({ decks: recarded, register: complete, readEvidence })).criteria.level.met, false)
+
+// The reading of the path also binds the prior knowledge: a renamed prerequisite outside the block outdates it alone.
+const prerequisite = course.goals.find(goal => goal.id === covered[0])!.requires?.find(id => !covered.includes(id))
+  ?? course.goals.filter(goal => covered.includes(goal.id)).flatMap(goal => goal.requires ?? []).find(id => !covered.includes(id))
+assert.ok(prerequisite, 'a goal of the task builds on a goal outside the block')
+const renamedPrior = fresh()
+renamedPrior.goals.find(goal => goal.id === prerequisite)!.title += ' '
+block = blockOf(evaluate({ course: renamedPrior, register: complete, readEvidence }))
+assert.deepEqual(block.criteria.path.findings, [{ code: 'priorKnowledgeChanged', file: 'path.md' }])
+assert.equal(block.criteria.acceptance.met, true, 'the other records read the block, not its prior knowledge')
+
+// The whole walk is bound to every block and to the map, with and without AutoPilot.
+result = evaluate({ register: complete, readEvidence })
+const courseRoot = course.goals.find(goal => goal.shortKey === 'linear-algebra-root')!.id
+const walk = (autoPilot: boolean) => ({ ...record('walk', { autoPilot }, courseRoot), contentSha256: result.courseSha256 })
+const walked: EvidenceRegister = { ...complete, records: [...complete.records, walk(false), walk(true)] }
+assert.equal(evaluate({ register: walked, readEvidence }).walk.met, true)
+assert.equal(evaluate({ course: reworded, register: walked, readEvidence }).walk.met, false, 'a changed block is walked again')
+
+// Every building block of the real course has one closing task and its own digest.
+const all = evaluate().buildingBlocks
+assert.equal(all.length, 38)
+assert.ok(all.every(entry => entry.taskId && entry.goalIds.length >= 1 && entry.goalIds.length <= 8))
+assert.equal(new Set(all.map(entry => entry.contentSha256)).size, all.length)
+console.log(`Building-block quality: the M9 rules hold on ${all.length} building blocks of the real course.`)

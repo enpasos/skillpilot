@@ -2362,6 +2362,19 @@ const deckEditorDevPlugin = (useLocalApiProxy: boolean) => ({
           } else if (route === '/' || route === '/lernfluss/') {
             const file = route === '/' ? 'progress-dashboard-home.html' : 'progress-dashboard.html'
             sendText(res, 200, await fs.readFile(path.join(PROGRESS_DASHBOARD_PAGES, file), 'utf8'), 'text/html; charset=utf-8')
+          } else if (route.startsWith('/katex/')) {
+            // The app's own KaTeX sets the formulas of the page; nothing outside its dist folder is served.
+            const folder = path.join(REPO_ROOT, 'app/node_modules/katex/dist')
+            const file = path.resolve(folder, route.slice('/katex/'.length))
+            const kind = ({ '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+              '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf' } as Record<string, string>)[path.extname(file)]
+            if (!kind || !file.startsWith(folder + path.sep) || !existsSync(file)) {
+              sendJson(res, 404, { error: 'Not found' })
+              return
+            }
+            res.statusCode = 200
+            res.setHeader('Content-Type', kind)
+            res.end(await fs.readFile(file))
           } else if (route === '' || route === '/lernfluss') {
             res.statusCode = 302
             res.setHeader('Location', requestUrl.pathname + '/')

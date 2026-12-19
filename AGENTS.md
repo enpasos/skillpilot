@@ -42,11 +42,20 @@ Built for Linear Algebra: the central award gives M8 by these rules
 (`learning-unit-quality-v2`; cut, blocks, folders and order computed,
 readability and the whole as recorded readings bound to the map, in
 `reviews/course-map/`), and the Champion page shows it. School courses get no
-M8 yet. M9 is awarded to no block: no evaluation per block is built, so
-Linear Algebra stands at "M8 · 0 of 37 blocks at M9". Linear Algebra is the
-lead course that is brought to M9 first; a separate dashboard page showing
-what is there and what is missing is decided, not built, and the home page
-and its measure stay (18 December 2026). Read an earlier decision
+M8 yet. M9 per block is computed by the central building-block report
+(`building-block-quality-v1`,
+`docs/qa-ci/status/building-block-quality-status.json`): criterion 2 from the
+indispensable performances the course names beside its catalog
+(`indispensable-performances.json`, outside the course JSON so that the M7
+and M8 fingerprints stay), criteria 1, 3, 4 and 5 and the walk of the whole
+course as records in `reviews/building-blocks/`, each bound to the digest of
+its block (goal texts, guiding question, closing task with its scoring and
+named performances, cards; the path reading also to the stated prior
+knowledge). CI keeps only the report current and never stops a change because
+a block loses M9. Linear Algebra stands at "M8 · 0 of 38 blocks at M9" and is
+the lead course that is brought to M9 first; the dashboard
+(`?kurs=lineare-algebra`) shows per block what is there and what is missing,
+and the home page and its measure stay (18 December 2026). Read an earlier decision
 that names M8 as the target for reviewed units as M9. Confirmed sprint goals
 and the dashboard keep their measure until the Product Owner changes it.
 

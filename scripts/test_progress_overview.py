@@ -15,7 +15,9 @@ class OverviewTest(TestCase):
         self.rows = {}
         self.courses = {}
         self.files = {}
-        self.git = Mock(return_value=b"old\n")
+        # The reference state is "old"; `log` lists the main states since then that touched the course files.
+        self.base, self.log = b"old\n", b""
+        self.git = Mock(side_effect=lambda *args: self.log if args[0] == "log" else self.base)
         for code, (name, suffix, prefix) in SUBJECTS.items():
             blocks = []
             for profile in ("seki", "gk", "lk"):
@@ -46,7 +48,7 @@ class OverviewTest(TestCase):
         for code, path in COURSES.items():
             self.files[f"{sha}:{path}"] = json.dumps(self.rows[SUBJECTS[code][0]]).encode()
 
-    def get(self, previous=None, day=17, *, local=True):
+    def get(self, day=17, *, local=True):
         preview = Mock()
         preview.is_file.return_value = local
         preview.read_bytes.return_value = json.dumps(self.courses).encode()
@@ -55,7 +57,7 @@ class OverviewTest(TestCase):
         def read(k):
             return self.files.get(k)
         obj = Mock(read=read, json=read)
-        return overview("now", date(2026, 12, day), previous, preview, self.git, tree, obj)
+        return overview("now", date(2026, 12, day), preview, self.git, tree, obj)
 
     def test_exact_coverage_deduplicates_profiles_and_exercises(self):
         result = self.get()
@@ -64,19 +66,20 @@ class OverviewTest(TestCase):
         self.assertEqual([2, 0, 0, 0], [b["state"] for b in result["blocks"]])
         self.assertEqual([0, 1, 1, 2], result["delta"])
         self.assertIn("--first-parent", self.git.call_args.args)
-        self.git.return_value = b""
+        self.base = b""
         self.assertIsNone(self.get()["delta"])
 
     def test_changes_and_reordering(self):
         first = self.get()
         b = self.courses["mathe-seki"]["bausteine"][0]
         b["ziele"].reverse()
-        self.assertEqual(first["scope"], self.get(first)["scope"])
+        self.assertEqual(first["scope"], self.get()["scope"])
         b["ziele"][0]["id"] = "M8-z"
-        reset = self.get(first)
-        self.assertEqual("2026-12-17", reset["reset"])
-        self.assertIsNone(self.get(reset, 23)["delta"])
-        self.assertEqual([0, 0, 1, 1], self.get(reset, 24)["delta"])
+        # A preview list measures both states with the same blocks, so a change counts at once.
+        changed = self.get()
+        self.assertNotEqual(first["scope"], changed["scope"])
+        self.assertIsNone(changed["reset"])
+        self.assertEqual([0, 0, 1, 1], changed["delta"])
         b["ziele"][0]["id"] = "MQ2-x"
         with self.assertRaises(ValueError):
             fingerprint(list(provisional(self.courses)))
@@ -116,7 +119,7 @@ class OverviewTest(TestCase):
         with self.assertRaises(ValueError):
             self.get()
         goals.append(dict(id="next"))
-        self.assertEqual(first["scope"], self.get(first)["scope"])
+        self.assertEqual(first["scope"], self.get()["scope"])
         self.assertEqual(0, self.get()["blocks"][-1]["planned"])
         rows.pop()
         self.publish()
@@ -180,7 +183,7 @@ class OverviewTest(TestCase):
         self.files["now:report"] = b"ok"
         def publish():
             self.publish()
-            return self.get(first)
+            return self.get()
         self.courses.clear()
         result = publish()
         self.assertFalse(result["provisional"])
@@ -213,7 +216,19 @@ class OverviewTest(TestCase):
         self.rows["Physik"]["blocks"][1]["goalIds"] = ["PQ2-y", "P8-x"]
         self.rows["Physik"]["blocks"][0]["goalIds"] = ["PQ2-x", "P8-y"]
         self.publish()
+        # A recut is never compared across: the first main state of the new cut is the reference at once.
         self.assertIsNone(self.get()["delta"])
+        self.log = b"now 1797508800\n"
+        recut = self.get()
+        self.assertEqual(("now", "2026-12-17", "2026-12-17"), (recut["base"], recut["reset"], recut["since"]))
+        self.assertEqual([0, 0, 0, 0], recut["delta"])
+        for key, value in list(self.files.items()):
+            if key.startswith("now:") and not key.endswith("memory-decks/a.de.json"):
+                self.files["mid:"+key[4:]] = value
+        self.log = b"now 1797595200\nmid 1797508800\nold 1797422400\n"
+        recut = self.get()
+        self.assertEqual(("mid", "2026-12-17"), (recut["base"], recut["reset"]))
+        self.assertEqual(1, recut["delta"][2], "a card added after the recut counts at once")
 
     def test_sprint_replays_the_overview_and_keeps_missing_blocks_open(self):
         block = self.rows["Mathematik"]["blocks"][0]
