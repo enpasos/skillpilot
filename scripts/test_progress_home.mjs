@@ -4,9 +4,12 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 
 const { chromium } = createRequire(new URL('../app/package.json', import.meta.url))('playwright')
 const pageHtml = await readFile(new URL('config/progress-dashboard-home.html', import.meta.url), 'utf8')
+// The page sets its formulas with the app's own KaTeX, which both servers deliver under katex/.
+const katexDist = fileURLToPath(new URL('../app/node_modules/katex/dist/', import.meta.url))
 const goals = [
   {title:'Der Zuschnitt der Einheiten in Hessen ist fertig.',node:'1'},
   {title:'Jedes Ziel in Hessen hat ein geprüftes Bild.',node:'1'},
@@ -122,6 +125,8 @@ try {
       const target = route.request().url()
       if (target === url) return route.fulfill({contentType:'text/html',body:pageHtml})
       if (target === url+'data.json') return route.fulfill({json:response,status:response.root?200:202})
+      const katexFile = target.startsWith(url+'katex/') && target.slice((url+'katex/').length)
+      if (katexFile && /^[\w-]+(?:\/\w[\w.-]*|\.[\w.-]+)$/.test(katexFile)) return route.fulfill({path:katexDist+katexFile})
       errors.push('Unexpected request '+target)
       return route.abort()
     })
@@ -134,6 +139,7 @@ try {
     }
     await page.goto(url)
     await page.locator('#report').waitFor()
+    assert.equal(await page.evaluate(()=>typeof window.katex?.renderToString),'function','KaTeX must load under '+prefix)
     assert.match(await page.locator('h1').innerText(),/Gymnasium in neuer Form/)
     assert.match(await page.locator('.intro').innerText(),/Niveau des Kurses Lineare Algebra/)
     const metrics = await page.locator('.metric').allInnerTexts()
