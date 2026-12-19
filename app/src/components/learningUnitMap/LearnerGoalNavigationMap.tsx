@@ -143,8 +143,11 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
         if (await requestStudy(scopeId, id)) onPracticeFlashcards(cards)
       }
       // A deck keeps its name on every board; the line below says what it offers there (the whole deck or this unit's cards).
-      // On another unit's board the deck's own title says which deck it is; its home keeps the view's label.
-      const deckTitle = (cards.goalIds && goalIndexAll.get(id)?.title) || progressFixture.entries[id]?.title
+      // On another unit's board the deck's own title says which deck it is, also where a view labels it
+      // shortly on its home ("Lernkarten"); its home keeps the view's label.
+      const deckGoal = cards.goalIds ? goalIndexAll.get(id) : undefined
+      const ownTitle = deckGoal?.extendedData?.compositionCanonicalTitle
+      const deckTitle = (typeof ownTitle === 'string' && ownTitle) || deckGoal?.title || progressFixture.entries[id]?.title
       if (deckTitle) return { title: deckTitle, context: cards.title, label: `${cards.title}: ${deckTitle}`, open }
       return { title: cards.title, label: cards.title, open }
     }
