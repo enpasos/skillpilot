@@ -63,27 +63,28 @@ class ProvisionedCurriculumPackageConformanceTest {
                 throw new AssertionError("real package deck is not readable JSON", error);
             }
         }).sum();
-        assertThat(cardCount).isEqualTo(146);
+        // Path B adds three probability cards in each language.
+        assertThat(cardCount).isEqualTo(152);
         assertThat(snapshot.resourcesById().values())
                 .filteredOn(resource -> resource.delivery().equals("embedded"))
                 .hasSize(878);
-        // Path A adds six SVG files for the German and English assessment prompts.
+        // Path B replaces three diagrams, including one JPEG now delivered as a PNG.
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
                         .mapToLong(CurriculumRuntimeSnapshot.Artifact::bytes)
                         .sum())
-                .isEqualTo(1_547_468_699L);
+                .isEqualTo(1_543_223_785L);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/jpeg"))
                         .count())
-                .isEqualTo(545);
+                .isEqualTo(544);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(309);
+                .isEqualTo(310);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
