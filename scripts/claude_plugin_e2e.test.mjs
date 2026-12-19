@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
-  BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, createEventCollector,
+  BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, contextOffer, createEventCollector,
   PLAN_BLOCK_LAST_DAY, learnerSay, parseRunArguments, planBlockDates, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
 } from './claude_plugin_e2e.mjs'
 import {
@@ -284,6 +284,23 @@ test('host stream events become the checked event model', () => {
   // A second init of the same process must not replace the first host description.
   collector.push({ type: 'system', subtype: 'init', model: 'other' }, 't2')
   assert.equal(collector.host.model, 'claude-opus-5-5')
+})
+
+test('a coach context keeps what it offers next, so a check can tell the backend\'s AutoPilot choice from the coach\'s', () => {
+  const collector = createEventCollector('skillpilot-coach')
+  const prefix = 'mcp__plugin_skillpilot-coach_skillpilot__'
+  const context = { stateVersion: 7, stateMachine: { requiredAction: 'setActiveGoal' }, learningPlanToday: { guidance: { state: 'autopilotChoice', instruction: 'x' } }, activeGoal: null, frontier: [{ id: 'g1', title: 'A' }, { id: 'g2', title: 'B', autopilotChoice: true }, { title: 'no id' }] }
+  collector.push({ type: 'assistant', message: { content: [{ type: 'tool_use', id: 'u1', name: `${prefix}get_skillpilot_coach_context`, input: {} }, { type: 'tool_use', id: 'u2', name: 'mcp__other__tool', input: {} }] } }, 't1')
+  collector.push({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'u1', content: JSON.stringify(context) }, { type: 'tool_result', tool_use_id: 'u2', content: JSON.stringify(context) }] } }, 't1')
+  const [read, foreign] = collector.events
+  assert.deepEqual(read.offer, { requiredAction: 'setActiveGoal', guidance: 'autopilotChoice', activeGoalId: null, frontierGoalIds: ['g1', 'g2'], autopilotChoiceGoalId: 'g2' })
+  assert.deepEqual(read.result, { stateVersion: 7 })
+  assert.equal(foreign.offer, undefined)
+  assert.equal(contextOffer({ status: 'OK' }), undefined)
+  assert.equal(contextOffer({ frontier: [{ id: 'g1' }], activeGoal: { id: 'g0' } }).autopilotChoiceGoalId, null)
+  // A write result returns the context after the write: what it offers counts as well, marked as such.
+  assert.deepEqual(contextOffer({ status: 'SUCCESS', savedGoalId: 'g0', context }), { requiredAction: 'setActiveGoal', guidance: 'autopilotChoice', activeGoalId: null, frontierGoalIds: ['g1', 'g2'], autopilotChoiceGoalId: 'g2', returnedByWrite: true })
+  assert.equal(contextOffer({ status: 'SUCCESS', context: { stateVersion: 3 } }), undefined)
 })
 
 test('the recorded tool inputs are compared with the tools the connector lists', () => {

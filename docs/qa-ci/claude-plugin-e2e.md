@@ -312,6 +312,98 @@ profile asked for, by their `landscapeId`. When the curriculum changes so
 that a profile no longer leads to the state a scenario needs, the scenario
 ends as an error that names the unmet precondition.
 
+## Building blocks and the whole course in chat (M9 criterion 4)
+
+Criterion 4 of [milestone M9](../concept/curriculum-quality-and-human-trial.en.md#sec-qa-learning-quality-m9)
+asks for a recorded walkthrough of every building block in chat, with and
+without AutoPilot, and the course needs one walk from its beginning to its
+end. Two programs record it on the layer of this page: headless Claude Code
+with the plugin candidate against the local test backend, coach and learner
+both real models. Every evidence file states that layer and
+`hostAcceptance: "claude_ai_not_tested"`; it is no evidence for claude.ai.
+
+- **Block walkthrough** (`scripts/claude_block_walkthrough.mjs`): one new
+  synthetic learner per block and mode. A signed backup import restores
+  learning results only: the course opening, the opening of the block's part
+  and the earlier results the block needs. The block is the learning focus.
+  The first conversation covers entry, instruction and a pause in the middle
+  of the block; a second "Lernen starten" covers resumption, closing task,
+  grading and the next step.
+- **Whole walk** (`scripts/claude_course_walk.mjs`): one new learner per mode
+  with nothing restored. It starts at the course opening and continues with a
+  plain "weiter" through every block and part exam to the end of the course,
+  with one pause and resumption per part. The state on disk lets a stopped
+  walk resume from the stored learner state. The evidence binds the
+  `courseSha256` of the central report and lists per block the goals
+  completed, the closing-task result and the transition to the next block.
+- **Learner model** (Claude Sonnet 5.5 by default): it sees its persona, its
+  own messages and the coach's visible text, never a tool result, solution,
+  rubric or catalog. It picks the option the coach recommends, otherwise the
+  first. The program rates the cards of a card practice the coach opens, as
+  in the suite above.
+- **Planned slip:** without AutoPilot the learner makes one small slip of its
+  own in one result a part of the closing task asks for, not in a side
+  calculation, and names it in a private note that is never sent. The
+  evidence records the deduction and whether the learner still passed. With
+  AutoPilot there is no planned slip.
+
+A run fails on a score, verdict or judgement of a part before the learner's
+complete hand-in, a score before the evaluation read, a missing phase (entry,
+instruction, pause, resumption, assessment, feedback, next step), a goal the
+coach starts where the learner (AutoPilot off) or the backend (AutoPilot on)
+chooses, a connector error, or an `ERROR` in the backend log during the run.
+Findings are listed with their turn and do not fail a run: visible working
+notes, text in another language than the course, a verdict before the
+evaluation read, a planned slip without deduction, a `STALE_STATE` right after
+a card practice that the coach repairs in the same turn, and in the walk a
+mastery saved after a plain "weiter".
+
+```bash
+# Free: the test programs and the course bindings.
+node --test scripts/claude_block_walkthrough.test.mjs scripts/claude_course_walk.test.mjs
+node scripts/claude_block_walkthrough.mjs check
+node scripts/claude_course_walk.mjs check
+
+# One block in both modes against a running test backend.
+node scripts/claude_block_walkthrough.mjs run --block u1 --mode both
+
+# Every block, detached and resumable: at most two runs at once, waiting
+# while the one-minute load is above 13 (--max-load).
+node scripts/claude_block_walkthrough.mjs batch --blocks all --modes manual,autopilot \
+  --parallel 2 --detach --manage-backend --batch-dir tmp/claude-block-walkthrough/batches/<name>
+node scripts/claude_block_walkthrough.mjs batch-status --batch-dir tmp/claude-block-walkthrough/batches/<name>
+
+# The whole course in both modes; add --resume to continue a stopped walk.
+node scripts/claude_course_walk.mjs run --mode both --detach --manage-backend
+node scripts/claude_course_walk.mjs status
+```
+
+The same `batch` command with the same `--batch-dir` resumes a batch: a run
+stays done while the harness, the block's digest and its evidence file are
+unchanged, and a run that ended in an error is done again. A walk stops after
+the current turn on the first `SIGTERM`. `walk.maxUsd` and
+`maxBudgetUsdPerConversation` in `scripts/config/claude-block-walkthrough.json`
+cap the cost. The pilot runs of 19 December 2026 on the first two blocks took
+192 to 350 seconds and an estimated 1.51 to 2.75 USD each.
+
+The evidence goes to `curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/`
+as `<label>-chat-manual.json`, `<label>-chat-autopilot.json`,
+`walk-manual.json` and `walk-autopilot.json`, each below 1 MB, with learning
+sessions, tokens and IDs replaced. The walk keeps its full transcript beside
+its state below `tmp/` and names it by its SHA-256. The programs print the
+records and never change `review.json`. Record a confirmed run with
+`app/scripts/recordBuildingBlockEvidence.ts` on the course content the run
+used, because the recorder binds the digests it computes when it records.
+
+**The backend pins the evidence directory.** The test backend pins every JSON
+file under `curricula/`, `reviews/building-blocks/` included. A file written
+there while a backend runs makes that backend fail closed (no next goals,
+notice `completion_generation_unavailable`) until it restarts. The programs
+therefore write evidence into the course only after every run of a batch or
+walk has ended, and they refuse a backend in that state. A batch or walk with
+`--manage-backend` stops the backend it started. Restart a running test
+backend after writing evidence or records.
+
 ## Relation to the release gate
 
 Both Claude release dossiers carry the required gate
