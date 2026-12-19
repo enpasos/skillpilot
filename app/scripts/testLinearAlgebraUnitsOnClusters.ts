@@ -125,6 +125,26 @@ const omissionTrials: Array<{
   { assessment: 'u3-closing-task-lu', omitted: ['lu-ldu'] },
   { assessment: 'u3-closing-task-lu', omitted: ['lu-lower', 'lu-check', 'lu-ldu'], partialCredit: 1 },
   { assessment: 'u4-closing-task-nullspace', omitted: ['nullspace-proof'] },
+  // Criterion 2 of M9 for U6 (19 December 2026): each indispensable performance of both closing tasks, left out with
+  // what a learner without it can still earn with the skill of another goal, stays below 17 of 20.
+  // The reason from dimension for the fourth vector of item 1.
+  { assessment: 'u6-closing-task-independence', omitted: ['independence-dependent', 'independence-other', 'independence-four', 'independence-zero', 'independence-construct'], partialCredit: 0.25 },
+  // The matrix check of $\mathbf{w}$, and the dimension theorem for $\mathbf{P}$ and for the two pairs.
+  { assessment: 'u6-closing-task-independence', omitted: ['basis-plane', 'basis-outside', 'basis-complete', 'basis-properties', 'basis-choose'], partialCredit: 0.75 },
+  // The rank for $\mathbf{P}$ and for the span, and a free variable for three vectors of $\mathbf{P}$ and for $\mathbf{V}$.
+  { assessment: 'u6-closing-task-independence', omitted: ['dimension-plane', 'dimension-basis', 'dimension-three', 'dimension-span', 'dimension-counts'], partialCredit: 1 },
+  // The cap of 0.25 without a chosen original pair or without its proof.
+  { assessment: 'u6-closing-task-independence', omitted: ['colbasis-independent'], partialCredit: 0.25 },
+  { assessment: 'u6-closing-task-independence', omitted: ['colbasis-spanning'], partialCredit: 0.25 },
+  // The dimension by rank and nullity, $c$ and $d$ with the combination, and the construction of item 5.
+  { assessment: 'u6-closing-task-four-subspaces', omitted: ['null-basis', 'null-dimension', 'null-other', 'null-backward', 'null-construct'], partialCredit: 0.75 },
+  // The column basis, the invertible case and the refusal of the $4 \times 3$ matrix.
+  { assessment: 'u6-closing-task-four-subspaces', omitted: ['four-spaces', 'four-colbasis', 'four-dimensions', 'four-backward', 'four-invertible', 'four-refuse'], partialCredit: 0.75 },
+  // The same row space with the changed column space, and $t$ found by solving for the weights of the rows of $R$.
+  { assessment: 'u6-closing-task-four-subspaces', omitted: ['row-reduce', 'row-same', 'row-combination', 'row-backward'], partialCredit: 0.5 },
+  // Without the basis from $E$: 0.25 for $E$ itself and 0.5 for a kernel found another way; with an incomplete $E$: 0.75 for the tracked row.
+  { assessment: 'u6-closing-task-four-subspaces', omitted: ['left-e', 'left-basis'], partialCredit: 0.75 },
+  { assessment: 'u6-closing-task-four-subspaces', omitted: ['left-condition'], partialCredit: 0.75 },
   { assessment: 'u6b-closing-task-matrix-spaces', omitted: ['matrix-basis', 'matrix-extend'], partialCredit: 0.5 },
   { assessment: 'u6b-closing-task-matrix-spaces', omitted: ['sum-dimension', 'sum-diagonal'] },
   { assessment: 'u6b-closing-task-matrix-spaces', omitted: ['rank-backward', 'rank-spaces'], partialCredit: 0.5 },
