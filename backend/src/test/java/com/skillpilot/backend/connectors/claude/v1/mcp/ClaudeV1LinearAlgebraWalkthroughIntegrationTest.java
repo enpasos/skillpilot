@@ -465,15 +465,15 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 expected = 10.75;
             }
             case "linear-algebra-u6-closing-task-independence" -> {
-                // Gives a valid independent original pair and asserts that it spans the column space.
+                // Gives a valid independent original pair and asserts that it spans the column space (rescored 19 December 2026).
                 missing = Set.of("colbasis-spanning");
-                partialCredits = Map.of("colbasis-spanning", 0.5);
-                expected = 16.5;
+                partialCredits = Map.of("colbasis-spanning", 0.25);
+                expected = 16.75;
             }
             case "linear-algebra-u6-closing-task-four-subspaces" -> {
-                // Deduces the necessary condition from the left kernel and omits the converse.
+                // Deduces the necessary condition from the left kernel and omits the converse (rescored 19 December 2026).
                 missing = Set.of("left-condition");
-                partialCredits = Map.of("left-condition", 1.25);
+                partialCredits = Map.of("left-condition", 0.75);
                 expected = 16.75;
             }
             case "linear-algebra-u6b-closing-task-matrix-spaces" -> {

@@ -134,7 +134,8 @@ class VerifiedExamPassIntegrationTest {
             }
         }
         assertThat(histories).hasSize(35);
-        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(63);
+        assertThat(histories.values().stream().mapToInt(List::size).sum()).isEqualTo(65);
+        // The rescoring of both U6 closing tasks (19 December 2026) keeps 17 of 20 points; their earlier editions stay receipts.
         // The findings fix (18 December 2026) rescored the LU closing task from 13 of 16 to 17 of 20 points.
         assertThat(histories.get("fe8293ee-9cc5-59d9-af13-26694e631bc8")).extracting(HistoricalEdition::maximum)
                 .containsOnly(16.0);
