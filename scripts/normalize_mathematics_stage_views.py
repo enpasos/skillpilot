@@ -3536,6 +3536,13 @@ class Normalizer:
             source = container[-1]['children']
             if len(source) == 1:
                 raise ValueError(f"{view['viewId']}: emptying {container[-1]['id']}")
+            # A single-skill section can meet its own topic when it moves
+            # to first use. Keep the saved section ID and name the skill.
+            if unit['kind'] == 'structure' and unit['label'] == dest[-1]['label']:
+                label = self.single_skill_topic_labels.get(goal)
+                if not label or label == unit['label']:
+                    raise ValueError(f"{view['viewId']}: distinct single-skill topic label needed for {goal}")
+                unit['label'] = label
             source.remove(unit)
             dest[-1]['children'].insert(dest[-1]['children'].index(first), unit)
             self.moves.append(dict(viewId=view['viewId'], goalId=goal, requiredBy=use,

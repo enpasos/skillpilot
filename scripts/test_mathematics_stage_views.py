@@ -3055,6 +3055,31 @@ class MathematicsStageViewsTest(unittest.TestCase):
             self.assertEqual([(r['goalId'], r['requiredBy']) for r in n.moves], [('counting', 'coefficient')])
             self.assertEqual(counting['projectionRole'], 'prerequisiteOnly')
 
+    def test_advancing_a_single_skill_keeps_its_section_and_distinguishes_its_topic(self):
+        coefficient = 'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a'
+        n = copy.copy(self.normalizer)
+        n.moves = []
+        n.changed_demands = {'consumer'}
+        n.goals = {coefficient: {}, 'consumer': {'requires': [coefficient]}, 'later': {}}
+        for title in ('Stochastik', 'Kombinatorik'):
+            with self.subTest(title=title):
+                entry = dict(kind='goalEntry', goalId=coefficient)
+                section = structure('saved', title, [entry])
+                consumer = dict(kind='goalEntry', goalId='consumer')
+                topic = structure('topic', 'Stochastik', [consumer])
+                lower = structure('s1', 'Jahrgangsstufen 9/10', [topic])
+                upper = structure('s2', 'Qualifikationsphase', [section, dict(kind='goalEntry', goalId='later')])
+                view = dict(viewId='sample', rootNodes=[structure('i', 'Sekundarstufe I', [lower]),
+                                                       structure('ii', 'Sekundarstufe II', [upper])])
+                if title == 'Stochastik':
+                    with patch.object(n, 'single_skill_topic_labels', {}):
+                        with self.assertRaisesRegex(ValueError, coefficient):
+                            n.place_earlier(view, set(n.goals), set(n.goals), set())
+                n.place_earlier(view, set(n.goals), set(n.goals), set())
+                self.assertEqual(topic['children'], [section, consumer])
+                expected = 'Was der Binomialkoeffizient zählt' if title == 'Stochastik' else title
+                self.assertEqual(section, structure('saved', expected, [entry]))
+
     def test_all_live_mathematics_views_are_normalized(self):
         paths = sorted((ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik').glob('*.view.json'))
         self.assertEqual(len(paths), 100)
