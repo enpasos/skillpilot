@@ -4,6 +4,12 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 19. Dezember 2026 – Wann ist die Fehlerquote zu hoch?
+
+**Zwei Aufgaben korrigiert, kein weiterer Baustein abgenommen.** Lernende bestimmen, ab wie vielen defekten Sensoren sie die Herstellerangabe verwerfen. Die Musterlösung hält die vereinbarte Fehlergrenze von fünf Prozent ein. Bei der Anrufaufgabe ist klar, wann die Unabhängigkeit der Zeitintervalle vorausgesetzt wird.
+
+**Offen bleibt die Anrechnung.** Die Anrufaufgabe bescheinigt zum Beispiel noch die Planung einer Erhebung, obwohl die Daten vorgegeben sind. Die [Korrekturen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261219-statistics-v1/README.md) lassen die früheren Ergebnisse bestehen.
+
 ## 19. Dezember 2026 – Welche Treffer zählen mit?
 
 **Kein weiterer Baustein ist abgenommen.** Im Sprint zählen weiter drei von fünf. Für zwei Bausteine steht die Entscheidung zum begründeten Verzicht auf Lernkarten aus.
