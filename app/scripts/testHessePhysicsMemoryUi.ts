@@ -290,7 +290,7 @@ async function checkProjectionGraph(page: Page, dialog: Locator, releaseDeck: ()
   releaseDeck()
   await page.waitForFunction(value => value.activity.layouts === 1, probe)
   await board.waitFor()
-  await centerGoal(dialog, 'Lernkarten zu E.1 üben')
+  await centerGoal(dialog, memory.title)
   await graph.locator(`[data-entry-id="${memoryId}"]`).waitFor()
   assert.equal(await dialog.getByTestId('native-cockpit-map').getAttribute('data-selected-goal-id'), cart.id,
     'locating a borrowed deck does not route the cockpit away from the selected goal')
@@ -741,7 +741,7 @@ try {
       learnerState.activeGoal.id = horizontalThrow.id
       learnerState.stateMachine.activeGoal.id = horizontalThrow.id
     })
-    const practice = dialog.getByRole('button', { name: 'Lernkarten zu E.1 üben', exact: true })
+    const practice = dialog.getByRole('button', { name: `Lernkarten zu E.1 üben: ${memory.title}`, exact: true })
     if (!futureTopic && !switchDuringSave) {
       assert.equal(await dialog.getByRole('heading', { name: 'Ein Ball rollt vom Tisch. Wo landet er?', exact: true }).count(), 0,
         'the unit introduction stays in the Cockpit rather than above the graph')
@@ -767,16 +767,18 @@ try {
     }
     if (width === 390) await centerGoal(dialog, assessment.title)
     await dialog.locator(`[data-entry-id="${examId}"]`).getByText('Prüfung aus „Themenübergreifende Prüfungen“').waitFor()
-    if (width === 390) await centerGoal(dialog, 'Lernkarten zu E.1 üben')
-    await dialog.locator(`[data-entry-id="${memoryId}"]`).getByText('Aus dem Stapel „Einführungsphase“').waitFor()
+    if (width === 390) await centerGoal(dialog, memory.title)
+    // The deck keeps its name on the unit board; the line below says what it offers there.
+    await dialog.locator(`[data-entry-id="${memoryId}"]`).getByText(memory.title, { exact: true }).waitFor()
+    await dialog.locator(`[data-entry-id="${memoryId}"]`).getByText('Lernkarten zu E.1 üben', { exact: true }).waitFor()
     await practice.waitFor()
     for (const resource of [memoryId, examId]) {
-      if (width === 390) await centerGoal(dialog, resource === memoryId ? 'Lernkarten zu E.1 üben' : assessment.title)
+      if (width === 390) await centerGoal(dialog, resource === memoryId ? memory.title : assessment.title)
       const node = dialog.locator(`[data-entry-id="${resource}"]`)
       assert.equal(await node.evaluate(element => getComputedStyle(element).opacity), '1',
         'both resource labels remain readable while another goal is selected')
     }
-    if (width === 390) await centerGoal(dialog, 'Lernkarten zu E.1 üben')
+    if (width === 390) await centerGoal(dialog, memory.title)
     await practice.focus()
     await page.keyboard.press('Enter')
     await dialog.waitFor({ state: 'hidden' })
@@ -818,7 +820,7 @@ try {
       const energy = dialog.locator(`[data-entry-id="${energyId}"][data-entry-kind="goal"]`)
       assert.match(await energy.locator('.lum-node-meta').innerText(), /E\.2 Energie/u)
       assert.equal(await energy.getByRole('button').count(), 2, 'a single-goal section has the goal and its arrow, no practice shortcut')
-      await dialog.getByRole('button', { name: 'Gesamten Lernkartenstapel üben', exact: true }).click()
+      await dialog.getByRole('button', { name: `Gesamten Lernkartenstapel üben: ${memory.title}`, exact: true }).click()
       await page.getByText(/Karte 1 von [12]/).waitFor()
       if (!await page.getByText('E2 Frage', { exact: true }).isVisible()) {
         await page.getByRole('button', { name: 'Nächste Karte', exact: true }).click()
@@ -857,7 +859,7 @@ try {
     await opener.click()
     await page.locator(`.lum-canvas[data-scope-id="${phaseId}"][aria-busy="false"]`).waitFor()
     assert.equal(await dialog.locator(`[data-entry-id="${memoryId}"]`).count(), 1)
-    await dialog.getByRole('button', { name: 'Gesamten Lernkartenstapel üben', exact: true }).click()
+    await dialog.getByRole('button', { name: `Gesamten Lernkartenstapel üben: ${memory.title}`, exact: true }).click()
     await dialog.waitFor({ state: 'hidden' })
     // E.1 is now scheduled; the complete deck correctly offers the remaining E.2 card.
     await page.getByText('E2 Frage', { exact: true }).waitFor()

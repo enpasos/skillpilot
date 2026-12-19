@@ -390,7 +390,7 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
         ...(viewUnit.declaration ? {} : { presentsSingleGoalDirectly: true as const }) }
       : stage ? { key: stage.key, label: stage.label[language] }
         : hesseCompatibility.has(id) ? { key: keyOf(goal), label: hesseCompatibility.get(id)!.label }
-          : { key: keyOf(goal), ...(material ? {} : { presentationGroup: true }) })
+          : { key: keyOf(goal), ...(material ? { materialBound: true as const } : { presentationGroup: true as const }) })
   }
   // A section unit names its child units by the keys they have in this map.
   const goalIdOfUnit = new Map([...viewUnits.values()].map(unit => [`${unit.viewId}\u0000${unit.id}`, unit.goalId]))

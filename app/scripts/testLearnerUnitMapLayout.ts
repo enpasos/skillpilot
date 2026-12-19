@@ -166,7 +166,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
 
 // The shipped linear algebra course, all 42 boards in both directions: the laid-out arrows are, by their two ends,
 // exactly the modelled order of the board (the Hasse diagram of `deriveBoardOrder`, derived here from the course data;
-// the opening's arrows on every board that has one, without an arrow that a rule alone would draw to a deck), every
+// the opening's arrows on every board that has one, and the closing rule's arrow to a deck that needs nothing on its board), every
 // arrow is drawn on its own, and an arrow that is alone on its side sits at the middle. With the closing rule every child
 // unit of a board except the last leads on to another unit, and the last to none.
 {
@@ -201,12 +201,12 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
     const childUnits = units.filter(child => child.parentUnitId === unit.id)
     const openings = ownOf(unit.id).filter(id => goalIndexAll.get(id)!.semanticKind === 'orientation')
     const order = deriveBoardOrder({
-      nodes: [...childUnits.map(child => ({ id: boardOf(child.id), goalIds: scopeOf(child.id) })), ...ownOf(unit.id).map(id => ({ id }))],
+      nodes: [...childUnits.map(child => ({ id: boardOf(child.id), goalIds: scopeOf(child.id) })),
+        ...ownOf(unit.id).map(id => ({ id, ...(goalIndexAll.get(id)?.nodeKind === 'memory' ? { deck: true } : {}) }))],
       after: childUnits.flatMap(child => (child.after ?? []).map(previous => ({ unit: boardOf(child.id), after: boardOf(previous) }))),
       requiresOf: id => goalIndexAll.get(id)!.requires, openingId: openings[0] })
     assert.deepEqual(order.cycles, [], `${unit.id}: the board order has no cycle`)
-    const byRuleAlone = (edge: { kinds: string[] }) => edge.kinds.length === 1 && edge.kinds[0] !== 'after' && edge.kinds[0] !== 'demand'
-    const modelled = order.hasse.filter(edge => !byRuleAlone(edge) || goalIndexAll.get(edge.target)?.nodeKind !== 'memory').map(pair).sort()
+    const modelled = order.hasse.map(pair).sort()
     assert.deepEqual(getLearningScopeRelations(course, boardOf(unit.id)).map(pair).sort(), modelled, `${unit.id}: the drawn relations are the modelled order`)
     arrows += modelled.length
     const chain = [...childUnits].sort((left, right) => (left.order ?? 0) - (right.order ?? 0)).map(child => boardOf(child.id))
@@ -220,7 +220,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
       if (childUnits.length) singles.push(single)
     }
   }
-  assert.equal(arrows, 184, 'the 42 boards of the course draw 184 arrows')
+  assert.equal(arrows, 187, 'the 42 boards of the course draw 187 arrows, three of them to the deck of a part')
   // Each box of a board that is read at a glance has room for the whole title, on a laptop and on a phone; the boxes of
   // a board without a long title keep the standard size.
   const sixPixels = (text: string) => text.length * 6
@@ -257,7 +257,8 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   const pseudoinverseBlock = getLearningScopeRelations(course, boardOf('compression-one-sided-inverses-and-the-pseudoinverse'))
   assert.deepEqual(pseudoinverseBlock.map(edge => edge.target), [clusterOf('u14-closing-task-compression-pseudoinverse')],
     'the block of one-sided inverses keeps its short key and leads to its own task')
-  assert.deepEqual(singles, [8, 8, 19, 19, 18, 18, 21, 21], 'sides with a single arrow on the course board and the three part boards')
+  // Each part board has two more since its deck hangs on the connecting block (19 December 2026): the block's exit and the deck's entry.
+  assert.deepEqual(singles, [8, 8, 21, 21, 20, 20, 23, 23], 'sides with a single arrow on the course board and the three part boards')
   // The Product Owner's case on the board of Part II: one arrow leaves the cofactor block, to the next block. The goal
   // "Measure areas and volumes", which needs goals of the Gram-Schmidt and the cofactor block, lies in the connecting
   // block, which comes after the Gram-Schmidt block and the last block of the determinant and eigenvalue chain.
