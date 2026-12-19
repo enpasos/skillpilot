@@ -15482,8 +15482,10 @@ public class LearnerService {
     // entries retain their existing fallback behavior. Unmarked editions stay available.
     private boolean retiredQualificationAssessment(SkillLandscape landscape, LearningGoal goal) {
         return CANONICAL_GYMNASIUM_MATH_ID.equals(landscape.getLandscapeId())
-                && catalogRetiredAtom(goal) && isExamGoal(goal)
-                && goal.getPhase() != null && goal.getPhase().matches("Q[1-4]");
+                && catalogRetiredAtom(goal)
+                // Older catalogs marked the combined complex-number task before phase and exam data were present.
+                && ("a8525adc-fad3-53f5-953f-213bd37b09e8".equals(goal.getId())
+                        || (isExamGoal(goal) && goal.getPhase() != null && goal.getPhase().matches("Q[1-4]")));
     }
 
     private static boolean catalogRetiredAtom(LearningGoal goal) {
