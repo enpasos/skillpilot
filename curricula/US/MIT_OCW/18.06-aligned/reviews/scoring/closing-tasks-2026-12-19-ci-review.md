@@ -4,7 +4,7 @@ Independent readings of the German and English materials covered all 38 papers i
 
 The U7 projection rubric now fits the coach's 2,000-character limit. The calculation for arbitrary right-hand sides, the justification of orthogonality and equivalent derivations retain their credit. On the U12 ellipse, omitting axes, ends and scale loses 3.75 + 0.25 + 0.25 points. That leaves 15.75/20 or 16.25 with half a point of partial credit. Both remain below 17. The three U14 pilot examples were solved and scored again in both languages.
 
-The two recorded backend simulations each reach 38 assessments and 117 cards. They check tool behaviour against the integration candidate with the LearnerService change from #579 (`fd4cf7edfc`). The records identify all seven backend sources and eight served files by digest. Chat acceptance and human trials remain separate.
+The two recorded backend simulations each reach 38 assessments and 117 cards. They check tool behaviour against the backend of this branch. The records identify all seven backend sources and eight served files by digest. Chat acceptance and human trials remain separate.
 
 ## Limits of the total score
 
