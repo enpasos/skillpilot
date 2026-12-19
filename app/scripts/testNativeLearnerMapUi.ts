@@ -783,7 +783,11 @@ try {
   await node(unitPage, 'quadratic-9').click()
   await unitPage.getByTestId('unit-map-selected').filter({ hasText: 'quadratic-9' }).waitFor()
   // A title with a formula is rendered as a formula; tooltip and accessible name read it without delimiters.
+  // The board order wraps this chain in rows of five, so the goal between the two assessments can end a row
+  // outside the camera; the map draws only what is in view, so fit the level first.
+  await unitPage.getByRole('button', { name: 'Diese Ebene einpassen' }).click()
   const formulaNode = node(unitPage, 'quadratic-10')
+  await formulaNode.waitFor()
   assert.equal(await formulaNode.locator('strong .katex').count(), 1)
   assert.ok(!(await formulaNode.locator('strong').innerText()).includes('$'))
   assert.equal(await formulaNode.getAttribute('title'), 'Parabel y = x^2 zeichnen')
