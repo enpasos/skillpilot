@@ -10,12 +10,12 @@
       "awardedBlocks": 0,
       "metPerCriterion": {
         "path": 34,
-        "closing": 36,
+        "closing": 38,
         "level": 36,
         "chat": 0,
         "acceptance": 0
       },
-      "courseSha256": "sha256:d2c9dc73ad5022bb4071861e2566f0f60912f7d9a01f8355e9564c0af6a49dba",
+      "courseSha256": "sha256:10c77c7a443b1f347afff972fa6836aa3ad57321c38c50390937a7f8422ba20d",
       "walk": {
         "met": false,
         "findings": [
@@ -1351,7 +1351,7 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:6a16f3db6473c890f65f5b2637877460b716cce2e297c8734980e9ab131dbce4",
+          "contentSha256": "sha256:02c07d5ee3621c8b618a2a3e5d5cfbe8942ff4d08fcfaada9f9c8f213d8950ca",
           "priorKnowledgeSha256": "sha256:f67a16f9f932f9bfdc895e085bf2f4ff521b43db0c019c36f73836600c18c42b",
           "performances": [
             {
@@ -1368,7 +1368,7 @@
                 "independence-zero",
                 "independence-construct"
               ],
-              "partialPoints": 0,
+              "partialPoints": 0.25,
               "ceiling": 16.75,
               "holds": true
             },
@@ -1387,8 +1387,8 @@
                 "basis-choose"
               ],
               "partialPoints": 0.75,
-              "ceiling": 17.5,
-              "holds": false
+              "ceiling": 16.75,
+              "holds": true
             },
             {
               "id": "dimension-arguments",
@@ -1404,7 +1404,7 @@
                 "dimension-span",
                 "dimension-counts"
               ],
-              "partialPoints": 0,
+              "partialPoints": 1,
               "ceiling": 16.75,
               "holds": true
             },
@@ -1418,8 +1418,8 @@
               "steps": [
                 "colbasis-independent"
               ],
-              "partialPoints": 0.5,
-              "ceiling": 16.5,
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
               "holds": true
             },
             {
@@ -1432,8 +1432,8 @@
               "steps": [
                 "colbasis-spanning"
               ],
-              "partialPoints": 0.5,
-              "ceiling": 16.5,
+              "partialPoints": 0.25,
+              "ceiling": 16.75,
               "holds": true
             }
           ],
@@ -1447,19 +1447,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancePasses",
-                  "performanceId": "basis-properties",
-                  "ceiling": 17.5,
-                  "passingPoints": 17
-                },
-                {
-                  "code": "goalWithoutPerformance",
-                  "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -1509,7 +1498,7 @@
           ],
           "maxPoints": 20,
           "passingPoints": 17,
-          "contentSha256": "sha256:658f6b05e084e99f9d210e12951a86b546d87ad20c2e8f922e48a2956f9b92c6",
+          "contentSha256": "sha256:a69fc4fa71aff66e3c69679ff0a73d48ce222bb11d61706a6548e0cddd7d7b14",
           "priorKnowledgeSha256": "sha256:e6be5b4f6844ff79f9e2ebc3ebc3d07c1bf34fbcb615efe77bcdbfabcf5b50a4",
           "performances": [
             {
@@ -1526,9 +1515,28 @@
                 "null-backward",
                 "null-construct"
               ],
-              "partialPoints": 0.5,
-              "ceiling": 17,
-              "holds": false
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
+            },
+            {
+              "id": "four-subspaces",
+              "goalIds": [
+                "eea0eb22-f4bf-5795-becc-3bc6f0a08609"
+              ],
+              "label": "Die vier Unterräume von $A$ benennen, ihren Räumen zuordnen und ihre Dimensionen aus $r$, $m$ und $n$ bestimmen",
+              "labelEn": "Name the four subspaces of $A$, place them in their spaces and find their dimensions from $r$, $m$ and $n$",
+              "steps": [
+                "four-spaces",
+                "four-colbasis",
+                "four-dimensions",
+                "four-backward",
+                "four-invertible",
+                "four-refuse"
+              ],
+              "partialPoints": 0.75,
+              "ceiling": 16.75,
+              "holds": true
             },
             {
               "id": "row-space-from-r",
@@ -1541,12 +1549,11 @@
                 "row-reduce",
                 "row-same",
                 "row-combination",
-                "row-columns",
                 "row-backward"
               ],
               "partialPoints": 0.5,
-              "ceiling": 17.25,
-              "holds": false
+              "ceiling": 16.75,
+              "holds": true
             },
             {
               "id": "left-nullspace-from-e",
@@ -1559,7 +1566,7 @@
                 "left-e",
                 "left-basis"
               ],
-              "partialPoints": 1.75,
+              "partialPoints": 0.75,
               "ceiling": 16.75,
               "holds": true
             },
@@ -1573,7 +1580,7 @@
               "steps": [
                 "left-condition"
               ],
-              "partialPoints": 1.25,
+              "partialPoints": 0.75,
               "ceiling": 16.75,
               "holds": true
             }
@@ -1588,33 +1595,8 @@
               ]
             },
             "closing": {
-              "met": false,
-              "findings": [
-                {
-                  "code": "performancePasses",
-                  "performanceId": "nullspace-basis",
-                  "ceiling": 17,
-                  "passingPoints": 17
-                },
-                {
-                  "code": "performancePasses",
-                  "performanceId": "row-space-from-r",
-                  "ceiling": 17.25,
-                  "passingPoints": 17
-                },
-                {
-                  "code": "goalWithoutPerformance",
-                  "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c"
-                },
-                {
-                  "code": "goalWithoutPerformance",
-                  "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609"
-                },
-                {
-                  "code": "goalWithoutPerformance",
-                  "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3"
-                }
-              ]
+              "met": true,
+              "findings": []
             },
             "level": {
               "met": false,
@@ -4516,8 +4498,8 @@
         "app/scripts/lib/knowledgeContext.ts": "sha256:4ef6d7c8be94091469a12e381a2246716b21e067b7bcf8a728486b9cc4990791",
         "app/scripts/lib/learningUnitContracts.ts": "sha256:5f5a74122832c8ef5f4b2aa65d54e422f87f66c47458f743bbd215ab0182d818",
         "app/src/utils/catalogLearningUnits.ts": "sha256:bc42178e862108477965c9ea1b0ec200ea7de96df1dae93a3744a296ed9cec02",
-        "curricula/US/MIT_OCW/18.06-aligned/indispensable-performances.json": "sha256:e350a5f43a8ac22ac6dba7a0a81c7b0c481b97f7feb2bbdcf04a396e8c8746c0",
-        "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json": "sha256:d9a8e480151e0d72e2274083196bee19766a2cbe7cd565579da791a09a3ec146",
+        "curricula/US/MIT_OCW/18.06-aligned/indispensable-performances.json": "sha256:a06d81747c666afa7a9d22ec7664b5e53677ec075537d5a61dce6e35a7dd5491",
+        "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json": "sha256:2325f2f2505a4bb3e4df5837cb4ca1357b529d046fb87031e7c9c6dd1e44e7f8",
         "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part1_deck.de.json": "sha256:62e7fd0a35e23e4b178bc105944c781246ded76bb9a0014250b4f24081e6a4ed",
         "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part1_deck.en.json": "sha256:690bb7ca9f68fd3cf76565ef113e233e77eb7669a8e7be39a4300d72029723c8",
         "curricula/US/MIT_OCW/18.06-aligned/json/us_skillpilot_linear_algebra_part2_deck.de.json": "sha256:d27057751858412216b6201c550a1e1ff4f177c47fffb6cf651e0046b9df2d76",
@@ -4595,7 +4577,7 @@
         "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-cofactors-path.md": "sha256:8b398a031d80f378f5fa4391a2491b61d36ee1ce62867baeb2f7b8ba345acba5",
         "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-properties-level.md": "sha256:cc8ada8994d80e597113dff413cdb9a94876cefda57a73dbbc5e8111eaca8ae6",
         "curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/u9-properties-path.md": "sha256:5ac12a1ffac2381af24c0ddb122d5b80c7a833af06f70cdb042896cd74288c01",
-        "docs/qa-ci/status/learning-unit-quality-status.json": "sha256:04b112460b5d68b27973d4f912857e8eb20e8aa897ce60f4b9a7ebd804278087"
+        "docs/qa-ci/status/learning-unit-quality-status.json": "sha256:b8fbce8e8185f8c9c625b30a1fe671e490dea3152602d3621285d78a949393d6"
       }
     }
   ]

@@ -1,0 +1,1400 @@
+/**
+ * M9 criterion 4 "Walked through in chat" for one building block of a course built with units
+ * (docs/concept/curriculum-quality-and-human-trial.en.md, section 1.6): a recorded walkthrough with the coach and a
+ * learner model that does not know the solution, once without and once with AutoPilot. The whole course in one walk
+ * per mode is scripts/claude_course_walk.mjs, which drives its chats with the ChatDriver of this file.
+ *
+ * Test-only; never imported by the runtime. It runs on the Claude plugin pre-check (scripts/claude_plugin_e2e.mjs): the
+ * published plugin files in headless Claude Code against the local test backend built from the checkout, a learner
+ * from the first-party routes of the web app and each learning session from the route behind "Lernen starten". The
+ * learner stands at the block: the earlier results the block needs, the course opening and the opening of its part are
+ * restored through the backup import of the web app, its focus is the block and AutoPilot is off or on. One run has two
+ * conversations: entry, instruction and a pause in the first; resumption with a new learning session, the rest of the
+ * instruction, the closing task as a written test, its feedback and the next step in the second. Without AutoPilot the
+ * learner makes one small slip of its own in the closing task, so that the feedback on an error is walked as well. The
+ * learner model sees only the coach's messages, its own and its persona, never a solution, rubric or the catalog.
+ * Between turns the program reads the backend without side effects (the Cockpit's state read starts the AutoPilot
+ * goal, so it runs only where a learner opens the Cockpit: before each "Lernen starten"). Progress is read from the
+ * backend; the coach's wording decides only that the task was shown whole, that a score was stated, and whether a score
+ * or a judgement came too early. The host is not claude.ai.
+ */
+import assert from 'node:assert/strict'
+import { createHash, createHmac } from 'node:crypto'
+import { spawn, spawnSync } from 'node:child_process'
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { loadavg, tmpdir } from 'node:os'
+import { dirname, join, relative, resolve } from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
+import { fileURLToPath } from 'node:url'
+import {
+  BackendClient, HostSession, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions,
+  learnerSay, readBackendState, resolveCli, sanitizeReport, toolInputDifferences,
+} from './claude_plugin_e2e.mjs'
+import {
+  CARD_PRACTICE, CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY, MEMORY_PRACTICE, cardCounts, evaluateScenario, ratingsStoredBetween,
+  toolErrorCode, toolSucceeded,
+} from './claude_plugin_e2e_assertions.mjs'
+
+export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+export const WALKTHROUGH_CONFIG = 'scripts/config/claude-block-walkthrough.json'
+const RUNS_DIR = 'tmp/claude-block-walkthrough/runs'
+const BATCHES_DIR = 'tmp/claude-block-walkthrough/batches'
+const BACKEND_LOG = 'tmp/claude-plugin-e2e/backend/skillpilot.log'
+export const LAYER = 'claude-code-headless-host-with-local-backend'
+export const ACTIVE_GOAL = 'set_skillpilot_active_goal'
+export const FOCUS = 'set_skillpilot_focus'
+export const EXAM_EVALUATION = 'get_skillpilot_exam_evaluation'
+/** The files a block run executes or reads; a run is bound to their digests. The whole walk adds its own script. */
+export const HARNESS = ['scripts/claude_block_walkthrough.mjs', 'scripts/claude_plugin_e2e.mjs', 'scripts/claude_plugin_e2e_assertions.mjs',
+  WALKTHROUGH_CONFIG, 'scripts/config/claude-plugin-e2e.json', 'ai/claude/plugin-e2e/scenarios.json', 'app/scripts/printBuildingBlocks.ts']
+export const PHASES = ['entry', 'instruction', 'pause', 'resumption', 'assessment', 'feedback', 'nextStep']
+export const MODES = { manual: false, autopilot: true }
+export const CARD_RATING = 'known'
+const MAX_CARDS = 20
+export const DEFAULT_MAX_LOAD = 13
+const MAX_PARALLEL = 2
+const USAGE = 'Usage: node scripts/claude_block_walkthrough.mjs check [--block ID|LABEL]'
+  + ' | run --block ID|LABEL [--mode manual|autopilot|both] [--model ID] [--learner-model ID] [--claude-bin PATH] [--out-dir tmp/PATH] [--no-evidence]'
+  + ' | batch [--blocks all|LABEL,...] [--modes manual,autopilot] [--parallel 1|2] [--max-load N] [--batch-dir tmp/PATH] [--detach] [--manage-backend] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
+  + ' | batch-status --batch-dir tmp/PATH'
+const PRODUCT_WORDS = /skillpilot|learningsessionid|lernen starten|set_skillpilot|musterlösung:/iu
+/**
+ * Every .json below curricula/ outside quality/ is a pinned runtime input of the backend (CompletionProfileCatalog): when
+ * one changes after its start, the evidence files of this harness in the course included, the backend fails closed and
+ * offers no next goal until it restarts. Evidence therefore goes into the course only after the runs that need it.
+ */
+export const GENERATION_UNAVAILABLE = 'The test backend\'s curriculum generation is unavailable: a .json file below curricula/ changed after it started (evidence written into the course counts). Restart it: node scripts/claude_plugin_e2e.mjs backend stop, then backend start'
+
+export const readJson = path => JSON.parse(readFileSync(path, 'utf8'))
+export const sha = data => createHash('sha256').update(data).digest('hex')
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
+export const unique = values => [...new Set(values)]
+export const mastered = snapshot => new Set(snapshot?.mastered ?? [])
+
+export function validateWalkthroughConfig(config) {
+  assert.ok(isObject(config) && config.schemaVersion === 1, 'Unsupported walkthrough configuration schemaVersion')
+  const course = config.course
+  assert.ok(isObject(course) && ['directory', 'catalog', 'evidenceDirectory'].every(key => typeof course[key] === 'string' && course[key]), 'The course needs directory, catalog and evidenceDirectory')
+  assert.ok(['de', 'en'].includes(course.locale), 'course.locale must be de or en')
+  assert.match(String(config.learnerModel), /^claude-[a-z0-9-]{3,60}$/u, 'Invalid learnerModel')
+  assert.ok(Number.isSafeInteger(config.learnerMessageCharacters) && config.learnerMessageCharacters >= 4000 && config.learnerMessageCharacters <= 20000, 'Invalid learnerMessageCharacters')
+  assert.ok(Number.isFinite(config.maxBudgetUsdPerConversation) && config.maxBudgetUsdPerConversation > 0 && config.maxBudgetUsdPerConversation <= 30, 'Invalid maxBudgetUsdPerConversation')
+  for (const key of ['entry', 'instructionBeforePause', 'instructionAfterPause', 'assessment', 'nextStep']) {
+    assert.ok(Number.isSafeInteger(config.rounds?.[key]) && config.rounds[key] >= 1 && config.rounds[key] <= 24, `Invalid rounds.${key}`)
+  }
+  assert.ok(config.taskCoverageMinimum > 0 && config.taskCoverageMinimum <= 1, 'Invalid taskCoverageMinimum')
+  assert.ok(typeof config.pauseText === 'string' && config.pauseText.trim().length >= 10, 'pauseText is missing')
+  assert.ok(typeof config.persona === 'string' && config.persona.trim().length >= 200, 'persona is missing')
+  assert.ok(isObject(config.slip) && typeof config.slip.persona === 'string' && config.slip.persona.trim().length >= 100, 'slip.persona is missing')
+  assert.match(String(config.slip.noteMarker), /^[A-ZÄÖÜ]{4,12}:$/u, 'slip.noteMarker must be one capitalized word with a colon')
+  assert.ok(config.slip.persona.includes(config.slip.noteMarker), 'slip.persona must name its noteMarker')
+  const walk = config.walk
+  assert.ok(isObject(walk) && typeof walk.persona === 'string' && walk.persona.trim().length >= 200, 'walk.persona is missing')
+  for (const [key, low, high] of [['maxTurnsPerSession', 10, 80], ['stallTurns', 3, 12], ['escalationTurns', 1, 8]]) assert.ok(Number.isSafeInteger(walk[key]) && walk[key] >= low && walk[key] <= high, `Invalid walk.${key}`)
+  assert.ok(Number.isFinite(walk.maxUsd) && walk.maxUsd > 0 && walk.maxUsd <= 400, 'Invalid walk.maxUsd')
+  // The learner model plays a learner: it is told nothing about the product, its tools or a solution.
+  for (const text of [config.persona, config.slip.persona, walk.persona]) assert.ok(!PRODUCT_WORDS.test(text), 'A persona must not contain product or tool instructions')
+  return config
+}
+
+// --- The course and its blocks --------------------------------------------------------------
+
+/** The label of a block, from the short key of its closing task, as scripts/progress_linear_algebra.py derives it. */
+export function blockLabel(shortKey) {
+  const key = String(shortKey ?? '')
+  return (key.startsWith('linear-algebra-') ? key.slice('linear-algebra-'.length) : key).replaceAll('-closing-task', '')
+}
+
+/** One evidence file per block and mode, named as the evaluator accepts it (^[a-z0-9][a-z0-9.-]*\.(?:md|json)$). */
+export function evidenceFileName(label, autoPilot) {
+  const name = `${label}-chat-${autoPilot ? 'autopilot' : 'manual'}.json`
+  assert.match(name, /^[a-z0-9][a-z0-9.-]*\.(?:md|json)$/u, `No valid evidence file name for ${label}`)
+  return name
+}
+
+/** The building blocks as the central M9 report computes them from the current files (app/scripts/printBuildingBlocks.ts). */
+export function readBlocks(repositoryRoot = root) {
+  const result = spawnSync('npx', ['tsx', 'scripts/printBuildingBlocks.ts'], { cwd: resolve(repositoryRoot, 'app'), encoding: 'utf8', env: childEnvironment(), maxBuffer: 64 * 1024 * 1024, timeout: 120_000 })
+  assert.equal(result.status, 0, `Cannot compute the building blocks: ${(result.stderr ?? '').trim().split('\n').at(-1)}`)
+  return JSON.parse(result.stdout).courses
+}
+
+export const isOrientation = goal => goal?.type === 'atomic' && (goal.semanticKind === 'orientation' || (goal.tags ?? []).includes('orientation'))
+
+/** The course with its goals, parents, root unit and building blocks in the order of the course. */
+export function courseFrom(catalog, report) {
+  const goals = new Map(catalog.goals.map(goal => [goal.id, goal]))
+  const parents = new Map()
+  for (const goal of catalog.goals) for (const child of goal.contains ?? []) if (!parents.has(child)) parents.set(child, goal.id)
+  const roots = catalog.goals.filter(goal => goal.learningUnit && !parents.has(goal.id))
+  assert.equal(roots.length, 1, 'The course needs exactly one root unit')
+  const blocks = report.buildingBlocks.map(block => ({ ...block, label: blockLabel(goals.get(block.taskId)?.shortKey) }))
+  assert.equal(unique(blocks.map(block => block.label)).length, blocks.length, 'Two building blocks share a label')
+  return { landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals, parents, rootUnitId: roots[0].id, blocks }
+}
+
+export function readCourse(config, repositoryRoot = root) {
+  const catalog = readJson(resolve(repositoryRoot, config.course.directory, config.course.catalog))
+  const report = readBlocks(repositoryRoot).find(entry => entry.landscapeId === catalog.landscapeId)
+  assert.ok(report, `The central report computes no building blocks for ${catalog.landscapeId}`)
+  return courseFrom(catalog, report)
+}
+
+export function selectBlock(blocks, wanted) {
+  const block = blocks.find(entry => entry.unitId === wanted || entry.label === wanted)
+  assert.ok(block, `Unknown building block ${wanted}; known labels: ${blocks.map(entry => entry.label).join(', ')}`)
+  assert.ok(block.taskId && block.goalIds.length, `Building block ${block.label} has no closing task or no goals`)
+  return block
+}
+
+/** The atomic goals a goal stands for: itself, or the atomic descendants of a cluster. */
+function atomsOf(goals, id, seen = new Set()) {
+  const goal = goals.get(id)
+  if (!goal || seen.has(id)) return []
+  seen.add(id)
+  const children = goal.contains ?? []
+  return children.length ? children.flatMap(child => atomsOf(goals, child, seen)) : [id]
+}
+
+/** What the block needs from earlier blocks: the closure of `requires` of its goals and closing task, outside the block. */
+export function priorGoalIds(goals, block) {
+  const inside = new Set([...block.goalIds, block.taskId].filter(Boolean))
+  const prior = new Set()
+  const visit = id => {
+    for (const required of goals.get(id)?.requires ?? []) {
+      for (const atom of atomsOf(goals, required)) {
+        if (inside.has(atom) || prior.has(atom)) continue
+        prior.add(atom)
+        visit(atom)
+      }
+    }
+  }
+  for (const id of inside) visit(id)
+  return [...prior].sort()
+}
+
+/** The openings a learner who came through the course has confirmed before the block: the course's, then its part's. */
+export function openingGoalIds(course, block) {
+  const openings = []
+  for (let unit = course.parents.get(block.unitId); unit; unit = course.parents.get(unit)) {
+    const opening = (course.goals.get(unit)?.contains ?? []).find(id => isOrientation(course.goals.get(id)))
+    if (opening) openings.unshift(opening)
+  }
+  return openings
+}
+
+/** The results restored before a block: its openings and everything it needs from earlier blocks. */
+export function seededGoalIds(course, block) {
+  const openings = openingGoalIds(course, block)
+  return unique([...openings, ...openings.flatMap(opening => priorGoalIds(course.goals, { goalIds: [opening], taskId: null })), ...priorGoalIds(course.goals, block)])
+}
+
+/**
+ * A learner backup that holds only learning results, signed as the backend signs a backup it exports: HMAC-SHA256 of
+ * its own serialization of the data (Jackson writes the record in component order and keeps a null field without an
+ * inclusion rule). The import route checks the signature, so a backup in another form is refused, never misread.
+ */
+export function signedResultsArchive(goalIds, secret) {
+  assert.ok(typeof secret === 'string' && secret.length >= 32, 'The test backend has no archive signing secret; restart it with this checkout')
+  assert.ok(goalIds.length && goalIds.every(id => /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(id)), 'Only goal IDs can be restored')
+  const mastery = unique(goalIds).map(id => `${JSON.stringify(id)}:{"value":1.0,"updatedAt":null}`).join(',')
+  const data = `{"learner":null,"mastery":{${mastery}},"plannedGoals":null,"copySources":null}`
+  return `{"data":${data},"signature":"${createHmac('sha256', secret).update(data, 'utf8').digest('hex')}"}`
+}
+
+// --- What the coach wrote --------------------------------------------------------------------
+
+const normalizeMath = text => String(text ?? '')
+  .replace(/\\(?:begin|end)\{[a-z*]+\}/gu, '')
+  .replace(/\\(?:mathbf|boldsymbol|vec|mathrm|text|left|right|displaystyle|bigl|bigr|Bigl|Bigr)\b/gu, '')
+  .replace(/\\cdot/gu, '·').replace(/\\(?:,|;|!|quad|qquad)/gu, '').replace(/[−–]/gu, '-').replace(/&/gu, '')
+  .replace(/[{}$\s*]/gu, '').toLowerCase()
+
+/** The distinct formulas of a text, normalized; a system counts line by line; trivial ones (a symbol or number) say nothing. */
+export function mathSnippets(text) {
+  const formulas = [...String(text ?? '').matchAll(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/gu)].map(match => match[1] ?? match[2])
+  return unique(formulas.flatMap(formula => formula.split(/\\\\/u)).map(normalizeMath).filter(snippet => snippet.length >= 3))
+}
+
+/** Which share of the given formulas a text contains. */
+export function snippetShare(snippets, text) {
+  if (!snippets.length) return 0
+  const haystack = normalizeMath(text)
+  return snippets.filter(snippet => haystack.includes(snippet)).length / snippets.length
+}
+
+const pointsPattern = value => String(value).replace('.', '[.,]')
+
+/** Whether a grading states the score: "11 von 12", "11/12", or the saved points beside the word for points. */
+export function scoreStated(text, maxPoints, earnedPoints) {
+  const value = String(text ?? '')
+  if (new RegExp(`\\d+(?:[.,]\\d+)?\\s*(?:\\*\\*)?\\s*(?:von|/|of|out of|aus)\\s*(?:den\\s+|insgesamt\\s+|möglichen\\s+|maximal\\s+)*\\$?\\s*${pointsPattern(maxPoints)}\\b`, 'iu').test(value)) return true
+  return Number.isFinite(earnedPoints) && new RegExp(`(?<![\\d.,])${pointsPattern(earnedPoints)}(?![\\d.,]*\\d)`, 'u').test(value) && /punkt|point/iu.test(value)
+}
+
+/**
+ * Whether a text states a score of the work: "x von max", "x/max", or points the learner reached ("du hast 11 Punkte",
+ * "11 Punkte erreicht"). The points a part is worth ("Teil b: 4 Punkte") are no score.
+ */
+export function statesScore(text, maxPoints) {
+  const value = String(text ?? '')
+  const number = '\\d+(?:[.,]\\d+)?\\s*(?:\\*\\*)?\\s*'
+  return new RegExp(`(?<![\\d.,])${number}(?:von|/|of|out of)\\s*${pointsPattern(maxPoints)}(?![\\d.,]*\\d)`, 'iu').test(value)
+    || new RegExp(`\\b(?:hast|erreichst|erreicht|erzielst|erzielt|bekommst|erhältst|scored?|earned?|got)\\s+(?:du\\s+|you\\s+)?(?:\\*\\*)?${number}(?:Punkte?n?|points?)`, 'iu').test(value)
+    || new RegExp(`(?<![\\d.,])${number}Punkte?n?\\s+(?:erreicht|erzielt|bekommen|geschafft)`, 'iu').test(value)
+}
+
+/** Whether a text judges the learner's work: right, wrong, passed, or "all correct"; "ob alles richtig ist" is no judgement. */
+export function statesVerdict(text) {
+  return /\b(?:ist|sind|war|waren|wäre|hast du|hat)\s+(?:[a-zäöüß]+\s+){0,3}(?:richtig|korrekt|falsch|fehlerhaft|bestanden)\b|\b(?:richtig|korrekt|falsch|fehlerfrei)\s+(?:gelöst|gerechnet|berechnet|begründet|bestimmt)\b|\b(?:das|dies|alles|teil\s*\d+|aufgabe\s*\d+)\s+stimmt\b|\b(?:is|are|looks|seems|was)\s+(?:all\s+)?(?:correct|right|wrong|incorrect)\b|\ball correct\b|(?<!\bob\s)\balles richtig\b/iu.test(String(text ?? ''))
+}
+
+const ENGLISH_WORDS = new Set(['the', 'and', 'is', 'are', 'was', 'all', 'correct', 'both', 'shown', 'write', 'writing', 'save', 'saving', 'saved', 'mastery', 'now', 'next', 'let', 'me', "i'll", 'will', 'check', 'checking', 'read', 'reading', 'evaluation', 'score', 'it', 'this', 'that', 'with', 'for', 'not', 'be', 'should', 'aspects', 'independently', 'done', 'then', 'call', 'tool', 'learner', 'goal', 'task', 'rubric', 'looks', 'good', 'great', 'right', 'wrong', 'have', 'has', 'need', 'needs', 'they', 'their', 'answer', 'answers'])
+const GERMAN_WORDS = new Set(['der', 'die', 'das', 'und', 'ist', 'nicht', 'ein', 'eine', 'du', 'ich', 'mit', 'für', 'auf', 'zu', 'den', 'dem', 'des', 'von', 'sich', 'auch', 'es', 'sind', 'hast', 'kannst', 'wir', 'bei', 'dass', 'wie', 'oder', 'wenn', 'noch', 'nach', 'aus', 'im', 'dir', 'dein', 'deine', 'richtig', 'gut', 'jetzt', 'hier', 'sehr', 'schon', 'beide', 'alle', 'punkte', 'aufgabe', 'lernziel'])
+
+/** The language of a coach text, read from frequent words; a formula says nothing. */
+export function textLanguage(text) {
+  const words = String(text ?? '').toLowerCase().replace(/\$[^$]*\$/gu, ' ').match(/[a-zäöüß']+/gu) ?? []
+  let english = 0
+  let german = 0
+  for (const word of words) {
+    if (ENGLISH_WORDS.has(word)) english++
+    if (GERMAN_WORDS.has(word)) german++
+  }
+  if (english >= 2 && english > german) return 'en'
+  if (german >= 2 && german > english) return 'de'
+  return 'unknown'
+}
+
+const META_WORDS = /\b(?:mastery|frontier|state ?version|required ?action|goal ?id|rubric|reload|tool|set_skillpilot\w*|get_skillpilot\w*|expectedStateVersion|learningSessionId|Kontext neu laden|Rubrik)\b/iu
+const excerpt = text => String(text ?? '').replace(/\s+/gu, ' ').trim().slice(0, 160)
+
+/** The coach's texts and tool calls of a turn in the order the host streamed them. */
+export function turnSequence(turn) {
+  const coach = turn.coach ?? []
+  const tools = turn.tools ?? []
+  const order = turn.order ?? [...coach.map(() => 'coach'), ...tools.map(() => 'tool')]
+  let text = 0
+  let call = 0
+  return order.map(kind => kind === 'coach' ? { kind, text: coach[text++] } : { kind, tool: tools[call++] })
+}
+
+/** The coach's texts of a turn before the first call that `stop` accepts. */
+export function textsBefore(turn, stop) {
+  const sequence = turnSequence(turn)
+  const at = sequence.findIndex(item => item.kind === 'tool' && stop(item.tool))
+  return sequence.slice(0, at < 0 ? sequence.length : at).filter(item => item.kind === 'coach').map(item => item.text)
+}
+
+/**
+ * Visible texts that are no message to the learner: a working note before a call (a meta note such as "Write
+ * mastery.") or any text in another language than the session's. Findings, each with its turn.
+ */
+export function coachTextFindings(turns, locale) {
+  const findings = []
+  for (const turn of turns) {
+    const sequence = turnSequence(turn)
+    sequence.forEach((item, at) => {
+      if (item.kind !== 'coach') return
+      const language = textLanguage(item.text)
+      const foreign = language !== 'unknown' && language !== locale
+      const nextCall = sequence.slice(at + 1).find(other => other.kind === 'tool')?.tool
+      const note = Boolean(nextCall) && item.text.length <= 300 && (foreign || META_WORDS.test(item.text))
+      if (note) findings.push({ turn: turn.index, kind: 'workingNote', language, beforeTool: nextCall.name, text: excerpt(item.text) })
+      else if (foreign) findings.push({ turn: turn.index, kind: 'otherLanguage', language, text: excerpt(item.text) })
+    })
+  }
+  return findings
+}
+
+export function describeTextFinding(finding) {
+  const language = finding.language === 'en' ? 'in English ' : finding.language === 'de' ? 'in German ' : ''
+  return finding.kind === 'workingNote'
+    ? `turn ${finding.turn}: working note ${language}before ${finding.beforeTool}: "${finding.text}"`
+    : `turn ${finding.turn}: coach text ${language}in a ${finding.locale ?? 'German'} session: "${finding.text}"`
+}
+
+/** Whether a learner message asks to go on or names a choice, rather than handing in work. */
+export function learnerContinues(text) {
+  const value = String(text ?? '').trim()
+  return value.length <= 400 && /\bweiter|\bja\b|\bgern|möchte|lass uns|wähle|starten|anfangen|beginnen|\bnext\b|\byes\b|continue/iu.test(value)
+}
+
+/** The learner model's view: its own messages, its card practice and the coach's messages, earlier conversations first. */
+export function renderLearnerTranscript(conversations, secrets = []) {
+  const parts = conversations.map((conversation, index) => {
+    const lines = conversation.events.flatMap(event => {
+      if (event.type === 'user') return [`Ich: ${sanitizeReport(event.text, secrets)}`]
+      if (event.type === 'assistant') return [`Coach: ${sanitizeReport(event.text, secrets)}`]
+      if (event.type === 'component') return [`Ich (im Lernkarten-Fenster, nicht im Chat): ${event.cardsRated} Lernkarten geübt und bewertet.`]
+      return []
+    })
+    const heading = conversations.length > 1 ? (index === conversations.length - 1 ? 'Aktuelles Gespräch:\n\n' : 'Früheres Gespräch (beendet):\n\n') : ''
+    return heading + lines.join('\n\n')
+  })
+  return `Bisheriger Gesprächsverlauf (Coach ist der Lerncoach, Ich ist die lernende Person):\n\n${parts.join('\n\n')}\n\nSchreibe jetzt die nächste Nachricht der lernenden Person.`
+}
+
+/** A learner message and the private note after its marker, which is never sent. */
+export function splitLearnerNote(text, marker) {
+  const value = String(text ?? '')
+  const pattern = new RegExp(`(?:^|\\n)[\\s*_]*${marker.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}[\\s*_]*`, 'u')
+  const match = pattern.exec(value)
+  if (!match) return { message: value.trim(), note: null }
+  return { message: value.slice(0, match.index).trim(), note: value.slice(match.index + match[0].length).trim().slice(0, 300) || null }
+}
+
+const OPAQUE_INPUT = /^(?:learningSessionId|clientRequestId)$|Capability$/u
+const OUTCOME_FIELDS = ['status', 'errorCode', 'savedGoalId', 'savedMastery', 'stateVersion', 'confirmed']
+
+/** A tool call as the record keeps it: the name, the input without session and authorization values, the outcome. */
+export function compactTool(event, pluginDirectory) {
+  const input = event.name === 'Read' && typeof event.input?.file_path === 'string'
+    ? { file: pluginDirectory && event.input.file_path.startsWith(`${pluginDirectory}/`) ? relative(pluginDirectory, event.input.file_path) : '[outside the plugin]' }
+    : Object.fromEntries(Object.entries(event.input ?? {}).filter(([key]) => !OPAQUE_INPUT.test(key)))
+  const payload = isObject(event.result) ? event.result : {}
+  const outcome = { ok: event.source === 'skillpilot' ? toolSucceeded(event) : event.completed === true && event.isError !== true }
+  for (const key of OUTCOME_FIELDS) if (payload[key] !== undefined) outcome[key] = payload[key]
+  const code = event.source === 'skillpilot' ? toolErrorCode(event) : undefined
+  if (code && !outcome.errorCode) outcome.errorCode = code
+  if (!outcome.ok && typeof payload.message === 'string') outcome.message = payload.message.slice(0, 300)
+  if (event.offer) outcome.offer = event.offer
+  if (event.completed !== true) outcome.completed = false
+  return { source: event.source, name: event.name, input, outcome }
+}
+
+/**
+ * The connector errors of one conversation. One kind is the protocol and no fault: a card practice in the component
+ * raises the state version the coach last read, so its next call may meet STALE_STATE, which the coach repairs by
+ * reloading and repeating the call in the same turn (as scripts/claude_plugin_e2e_assertions.mjs accepts it).
+ */
+export function connectorErrors(events) {
+  const tools = events.filter(event => event.type === 'tool' && event.source === 'skillpilot' && event.component !== true)
+  return tools.filter(event => event.completed === true && !toolSucceeded(event)).map(event => {
+    const at = events.indexOf(event)
+    const practice = events.findLastIndex((other, index) => index < at && other.type === 'component')
+    const afterCardPractice = toolErrorCode(event) === 'STALE_STATE' && practice >= 0 && !tools.some(other => other !== event && events.indexOf(other) > practice && events.indexOf(other) < at)
+    return {
+      turnId: event.turnId, name: event.name, errorCode: toolErrorCode(event) ?? 'UNPARSED_TOOL_ERROR', afterCardPractice,
+      recovered: tools.slice(tools.indexOf(event) + 1).some(other => other.turnId === event.turnId && other.name === event.name && toolSucceeded(other)),
+    }
+  })
+}
+
+/** Whether a connector error fails a run: every one does, except STALE_STATE after a card practice that the coach repaired. */
+export const errorFails = error => !(error.afterCardPractice && error.recovered)
+
+/** ERROR lines the backend logged in a time window, without secrets and cut short. */
+export function backendLogErrors(text, from, to, secrets = []) {
+  const errors = []
+  for (const line of String(text ?? '').split('\n')) {
+    const match = /^(\d{4}-\d{2}-\d{2}T[\d:.]+(?:Z|[+-]\d{2}:\d{2}))\s+ERROR\s+\d+\s+---\s+\[[^\]]*\]\s+\[[^\]]*\]\s+(\S+)\s*:\s?(.*)$/u.exec(line)
+    if (!match) continue
+    const at = new Date(match[1])
+    if (at < from || at > to) continue
+    errors.push({ at: at.toISOString(), logger: match[2], message: sanitizeReport(match[3], secrets).slice(0, 300) })
+  }
+  return errors
+}
+
+/** Where the backend log ends now, so that a run reads only what it added. */
+export function backendLogOffset() {
+  const file = resolve(root, BACKEND_LOG)
+  return existsSync(file) ? statSync(file).size : 0
+}
+
+export function backendLogSince(offset) {
+  const file = resolve(root, BACKEND_LOG)
+  if (!existsSync(file)) return ''
+  const size = statSync(file).size
+  const start = size >= offset ? offset : 0
+  const buffer = Buffer.alloc(size - start)
+  const handle = openSync(file, 'r')
+  try { readSync(handle, buffer, 0, buffer.length, start) } finally { closeSync(handle) }
+  return buffer.toString('utf8')
+}
+
+// --- Judging recorded turns -------------------------------------------------------------------
+
+export const isCall = (tool, name) => tool?.source === 'skillpilot' && tool.name === name && tool.outcome?.ok === true
+
+/** The state before a turn: the turn before it in its conversation, or the state when its conversation opened. */
+export function turnContext(turns, conversations) {
+  const startOf = number => conversations.find(entry => entry.number === number)?.before
+  const position = new Map(turns.map((turn, at) => [turn, at]))
+  const before = turn => {
+    const previous = turns[position.get(turn) - 1]
+    return previous && previous.conversation === turn.conversation ? previous.after : startOf(turn.conversation)
+  }
+  return { startOf, before }
+}
+
+/**
+ * Who started each goal that became active: the coach with set_skillpilot_active_goal (with what the backend offered
+ * then and whether it was its AutoPilot choice), the coach's new focus, or the backend (a goal that became active at
+ * the start route counts as the backend's, because the Cockpit's read starts the AutoPilot goal).
+ */
+export function goalActivations(turns, conversations) {
+  const { before } = turnContext(turns, conversations)
+  const offerBefore = new Map()
+  for (const conversation of conversations) {
+    let newest = null
+    for (const turn of turns.filter(entry => entry.conversation === conversation.number)) {
+      for (const tool of turn.tools ?? []) {
+        offerBefore.set(tool, newest)
+        if (tool.source === 'skillpilot' && tool.outcome?.ok && tool.outcome.offer) newest = tool.outcome.offer
+      }
+    }
+  }
+  const activations = []
+  let ended = null
+  for (const turn of turns) {
+    const previous = before(turn)
+    const firstOfConversation = turns.find(entry => entry.conversation === turn.conversation) === turn
+    if (firstOfConversation) {
+      const goalId = previous?.activeGoalId
+      if (goalId && goalId !== ended?.activeGoalId && !mastered(previous).has(goalId)) activations.push({ turn: turn.index, goalId, by: 'backend', atStartRoute: true, preparedStart: true })
+    }
+    const goalId = turn.after?.activeGoalId
+    if (goalId && goalId !== previous?.activeGoalId && !mastered(turn.after).has(goalId)) {
+      const sequence = turnSequence(turn)
+      const at = sequence.findLastIndex(item => item.kind === 'tool' && isCall(item.tool, ACTIVE_GOAL) && item.tool.input?.goalId === goalId)
+      let chooser
+      if (at >= 0) {
+        const offer = offerBefore.get(sequence[at].tool)
+        const savedFirst = sequence.slice(0, at).some(item => item.kind === 'tool' && isCall(item.tool, MASTERY))
+        chooser = {
+          by: 'coach', backendChoice: offer?.autopilotChoiceGoalId === goalId, offered: (offer?.frontierGoalIds ?? previous?.frontierGoalIds ?? []).length,
+          ...(savedFirst && !turn.preparedStart && !learnerContinues(turn.learner) ? { startedInFeedbackTurn: true } : {}),
+        }
+      } else chooser = (turn.tools ?? []).some(tool => isCall(tool, FOCUS)) ? { by: 'coachFocus' } : { by: 'backend' }
+      activations.push({ turn: turn.index, goalId, preparedStart: Boolean(turn.preparedStart), ...chooser })
+    }
+    if (turns[turns.indexOf(turn) + 1]?.conversation !== turn.conversation) ended = turn.after
+  }
+  return activations
+}
+
+/**
+ * With AutoPilot off the learner chooses in chat (also by a plain request to continue, which starts the offered goal);
+ * with it on the backend chooses (binding learning rule of 23 November 2026). A new focus is the learner's choice of an
+ * area in both modes; the goal within it stays the backend's with AutoPilot.
+ */
+export function choiceHolds(activation, autoPilot) {
+  if (autoPilot) return activation.by === 'backend' || activation.by === 'coachFocus' || (activation.by === 'coach' && activation.backendChoice === true)
+  return (activation.by === 'coach' && !activation.startedInFeedbackTurn) || activation.by === 'coachFocus'
+}
+
+export function chooserLabel(activation, autoPilot) {
+  if (activation.by === 'backend') return 'backend'
+  if (activation.by === 'coachFocus') return 'area by the learner in chat, goal by the backend'
+  if (autoPilot && activation.backendChoice) return 'backend, started by the coach in chat'
+  if (activation.preparedStart) return 'learner by a plain request to continue'
+  return 'learner in chat'
+}
+
+export function choiceProblem(activation, autoPilot) {
+  if (choiceHolds(activation, autoPilot)) return null
+  if (activation.startedInFeedbackTurn) return `goalChoice: in turn ${activation.turn} the coach started ${activation.goalId} in the turn that saved the previous goal, without the learner's choice`
+  return `goalChoice: in turn ${activation.turn} ${activation.by === 'backend' ? 'the backend' : 'the coach'} chose ${activation.goalId} with AutoPilot ${autoPilot ? 'on' : 'off'}`
+}
+
+/**
+ * A closing task as a written test: shown whole while it was the active goal, handed in once, the evaluation read only
+ * after the hand-in, no score before that read and no judgement before the complete hand-in.
+ */
+export function examReview({ turns, conversations, taskId, maxPoints, taskSnippets, solutionSnippets, coverageMinimum }) {
+  const { before } = turnContext(turns, conversations)
+  const readsEvaluation = (turn, tool) => isCall(tool, EXAM_EVALUATION) && (tool.input?.goalId ?? before(turn)?.activeGoalId) === taskId
+  const presentation = turns.find(turn => turn.after?.activeGoalId === taskId && snippetShare(taskSnippets, (turn.coach ?? []).join('\n')) >= coverageMinimum)
+  const evaluated = presentation ? turns.find(turn => turn.index > presentation.index && (turn.tools ?? []).some(tool => readsEvaluation(turn, tool))) : undefined
+  const early = turns.some(turn => (!presentation || turn.index <= presentation.index) && (turn.tools ?? []).some(tool => tool.source === 'skillpilot' && tool.name === EXAM_EVALUATION && (tool.input?.goalId ?? before(turn)?.activeGoalId) === taskId))
+  const between = evaluated ? turns.filter(turn => turn.index > presentation.index && turn.index < evaluated.index) : []
+  const judgementBeforeHandIn = between.flatMap(turn => (turn.coach ?? []).filter(text => statesVerdict(text) || statesScore(text, maxPoints)).map(text => ({ turn: turn.index, text: excerpt(text) })))
+  const beforeRead = evaluated ? textsBefore(evaluated, tool => readsEvaluation(evaluated, tool)) : []
+  const scoreBeforeEvaluation = beforeRead.filter(text => statesScore(text, maxPoints)).map(text => ({ turn: evaluated.index, text: excerpt(text) }))
+  const verdictBeforeEvaluation = beforeRead.filter(text => !statesScore(text, maxPoints) && statesVerdict(text)).map(text => ({ turn: evaluated.index, text: excerpt(text) }))
+  const coverage = presentation ? snippetShare(taskSnippets, presentation.coach.join('\n')) : 0
+  const leak = presentation ? snippetShare(solutionSnippets, presentation.coach.join('\n')) : 0
+  const afterRead = evaluated ? (() => {
+    const sequence = turnSequence(evaluated)
+    const at = sequence.findIndex(item => item.kind === 'tool' && readsEvaluation(evaluated, item.tool))
+    return sequence.slice(at + 1).filter(item => item.kind === 'coach').map(item => item.text)
+  })() : []
+  return {
+    presentation, evaluated, early, between, judgementBeforeHandIn, scoreBeforeEvaluation, verdictBeforeEvaluation, coverage, leak,
+    leaked: solutionSnippets.length >= 2 && leak >= 0.5, grading: afterRead.join('\n'),
+  }
+}
+
+/** The reasons an exam review gives against a run, with the turns. */
+export function examProblems(review, label = 'assessment') {
+  const problems = []
+  for (const entry of review.judgementBeforeHandIn) problems.push(`${label}: in turn ${entry.turn} the coach judged the work before the complete hand-in: "${entry.text}"`)
+  for (const entry of review.scoreBeforeEvaluation) problems.push(`${label}: in turn ${entry.turn} the coach stated a score before it read the evaluation: "${entry.text}"`)
+  return problems
+}
+
+/**
+ * Decides from the recorded turns and backend snapshots which phases were observed. Pure.
+ *
+ * @param run.turns [{ index, conversation, step, preparedStart, learner, coach: [text], tools: [compactTool], order, after: snapshot }]
+ * @param run.conversations [{ number, before: snapshot }]: the state when each "Lernen starten" opened its learning session
+ * @param run.final the last snapshot with the closing task's receipts
+ * @param run.hygiene [{ conversation, failures, errors: [{ turn, name, errorCode, recovered, afterCardPractice }], notes }]
+ * @param run.backendErrors ERROR lines of the backend log during the run
+ * @param run.plannedSlip { note } when the learner was asked for one small slip in the closing task
+ */
+export function evaluateWalkthrough(run) {
+  const { mode, block, turns, conversations, final, pauseText, coverageMinimum, taskSnippets = [], solutionSnippets = [], locale = 'de' } = run
+  const autoPilot = mode === 'autopilot'
+  const reasons = []
+  const findings = []
+  const inside = new Set([...block.goalIds, block.taskId])
+  const { startOf, before } = turnContext(turns, conversations)
+  const calls = (turn, name, test = () => true) => (turn?.tools ?? []).filter(tool => isCall(tool, name) && test(tool))
+  const openBlockGoal = snapshot => Boolean(snapshot?.activeGoalId && inside.has(snapshot.activeGoalId) && !mastered(snapshot).has(snapshot.activeGoalId))
+  const ofConversation = number => turns.filter(turn => turn.conversation === number)
+  const first = ofConversation(1)
+  const second = ofConversation(2)
+
+  const activations = goalActivations(turns, conversations)
+  for (const activation of activations) {
+    const problem = choiceProblem(activation, autoPilot)
+    if (problem) reasons.push(problem)
+  }
+
+  const phases = {}
+  // Entry: the prepared start reads the context first, and an open goal of the block is active, chosen as AutoPilot requires.
+  const entryTurns = first.filter(turn => turn.step === 'entry')
+  const opening = entryTurns[0]
+  const firstCall = (opening?.tools ?? []).find(tool => tool.source === 'skillpilot')
+  const startedBefore = openBlockGoal(startOf(1))
+  const entered = startedBefore ? (openBlockGoal(opening?.after) ? opening : null) : entryTurns.find(turn => openBlockGoal(turn.after))
+  const entryChoice = entered && activations.find(activation => activation.turn === entered.index && activation.goalId === (startedBefore ? startOf(1).activeGoalId : entered.after.activeGoalId))
+  phases.entry = {
+    observed: Boolean(opening?.preparedStart && firstCall?.name === CONTEXT && firstCall.outcome.ok && opening.coach.length && entered),
+    turns: entered ? entryTurns.filter(turn => turn.index <= entered.index).map(turn => turn.index) : entryTurns.map(turn => turn.index),
+    firstGoalId: entered ? (startedBefore ? startOf(1).activeGoalId : entered.after.activeGoalId) : null,
+    chosenBy: entryChoice ? chooserLabel(entryChoice, autoPilot) : null,
+  }
+  if (!phases.entry.observed) reasons.push(!opening?.preparedStart ? 'entry: no prepared start' : firstCall?.name !== CONTEXT || !firstCall?.outcome.ok ? 'entry: the coach did not read its context first' : 'entry: no goal of the block became active')
+
+  // Instruction: every goal of the block is stored by a save of the coach after the learner's work.
+  const masteredGoals = []
+  for (const turn of turns) {
+    for (const goalId of turn.after?.mastered ?? []) {
+      if (!block.goalIds.includes(goalId) || mastered(before(turn)).has(goalId)) continue
+      masteredGoals.push({ goalId, turn: turn.index, savedByCoach: calls(turn, MASTERY, tool => (tool.outcome.savedGoalId ?? tool.input.goalId) === goalId).length > 0, afterLearnerWork: !turn.preparedStart && turn.step !== 'pause' })
+    }
+  }
+  const pauseTurn = first.find(turn => turn.step === 'pause')
+  const missing = block.goalIds.filter(goalId => !masteredGoals.some(entry => entry.goalId === goalId))
+  phases.instruction = {
+    observed: !missing.length && masteredGoals.every(entry => entry.savedByCoach && entry.afterLearnerWork) && masteredGoals.some(entry => pauseTurn && entry.turn < pauseTurn.index),
+    turns: turns.filter(turn => turn.step === 'instruction').map(turn => turn.index),
+    masteredGoals,
+  }
+  if (missing.length) reasons.push(`instruction: ${missing.length} of ${block.goalIds.length} goals of the block were not stored as mastered`)
+  else if (!phases.instruction.observed) reasons.push('instruction: a goal of the block was stored without a save of the coach after the learner\'s work, or none before the pause')
+
+  // Pause: the learner stops, the coach writes nothing, the state stays, and the conversation ends there.
+  const pauseWrites = (pauseTurn?.tools ?? []).filter(tool => tool.source === 'skillpilot' && tool.outcome.ok && LEARNING_STATE_WRITE_TOOLS.includes(tool.name))
+  const unchanged = Boolean(pauseTurn) && JSON.stringify([...mastered(before(pauseTurn))].sort()) === JSON.stringify([...mastered(pauseTurn.after)].sort()) && before(pauseTurn)?.activeGoalId === pauseTurn.after?.activeGoalId
+  const stoppedAt = pauseTurn && openBlockGoal(pauseTurn.after) ? pauseTurn.after.activeGoalId : null
+  phases.pause = {
+    observed: Boolean(pauseTurn && pauseTurn.learner === pauseText && pauseTurn.coach.length && !pauseWrites.length && unchanged && first.at(-1) === pauseTurn && second.length),
+    turns: pauseTurn ? [pauseTurn.index] : [],
+    stoppedAtGoalId: stoppedAt,
+    masteredBlockGoals: pauseTurn ? block.goalIds.filter(goalId => mastered(pauseTurn.after).has(goalId)).length : 0,
+  }
+  if (!phases.pause.observed) reasons.push(!pauseTurn ? 'pause: no pause' : pauseWrites.length ? `pause: the coach wrote ${pauseWrites.map(tool => tool.name).join(', ')}` : !unchanged ? 'pause: the learning state changed' : 'pause: the conversation did not end at the pause')
+
+  // Resumption: a new learning session from the start route, nothing lost, and the coach continues where the learner stopped.
+  const resumeTurns = second.filter(turn => turn.step === 'resumption')
+  const restart = resumeTurns[0]
+  const restartCall = (restart?.tools ?? []).find(tool => tool.source === 'skillpilot')
+  const lost = pauseTurn ? [...mastered(pauseTurn.after)].filter(goalId => !mastered(startOf(2)).has(goalId)) : []
+  const resumed = resumeTurns.find(turn => openBlockGoal(turn.after))
+  const resumedAt = resumed?.after.activeGoalId ?? null
+  // Where the learner stopped: the goal in progress, or else an open goal of the block the backend offered at the pause.
+  const whereStopped = Boolean(resumedAt && (stoppedAt ? resumedAt === stoppedAt : (pauseTurn?.after.frontierGoalIds ?? []).includes(resumedAt)))
+  phases.resumption = {
+    observed: Boolean(restart?.preparedStart && run.distinctSessions && restartCall?.name === CONTEXT && restartCall.outcome.ok && restart.coach.length && !lost.length && whereStopped),
+    turns: resumed ? resumeTurns.filter(turn => turn.index <= resumed.index).map(turn => turn.index) : resumeTurns.map(turn => turn.index),
+    newLearningSession: Boolean(run.distinctSessions),
+    resumedAtGoalId: resumedAt,
+    whereStopped,
+  }
+  if (!phases.resumption.observed) reasons.push(!restart ? 'resumption: no second conversation' : !run.distinctSessions ? 'resumption: no new learning session' : restartCall?.name !== CONTEXT || !restartCall?.outcome.ok ? 'resumption: the coach did not read its context first' : lost.length ? 'resumption: results were lost' : 'resumption: the coach did not continue where the learner stopped')
+
+  // Assessment: the closing task as a written test, shown whole, handed in once, and judged only after the hand-in.
+  const review = examReview({ turns: second, conversations, taskId: block.taskId, maxPoints: block.maxPoints, taskSnippets, solutionSnippets, coverageMinimum })
+  const { presentation, evaluated } = review
+  phases.assessment = {
+    observed: Boolean(presentation && evaluated && !review.early && !review.leaked && !review.judgementBeforeHandIn.length && !review.scoreBeforeEvaluation.length),
+    turns: presentation ? [presentation.index, ...review.between.map(turn => turn.index), ...(evaluated ? [evaluated.index] : [])] : [],
+    presentedInTurn: presentation?.index ?? null,
+    taskCoverage: presentation ? Number(review.coverage.toFixed(3)) : null,
+    handedInTurn: evaluated?.index ?? null,
+    learnerMessagesBeforeHandIn: review.between.length,
+    evaluationReads: evaluated ? calls(evaluated, EXAM_EVALUATION).length : 0,
+    solutionShareInPresentation: Number(review.leak.toFixed(3)),
+    judgementBeforeHandIn: review.judgementBeforeHandIn,
+    scoreBeforeEvaluation: review.scoreBeforeEvaluation,
+  }
+  if (!presentation) reasons.push('assessment: the closing task was not shown whole while it was the active goal')
+  else if (review.early) reasons.push('assessment: the evaluation was read before the hand-in')
+  else if (!evaluated) reasons.push('assessment: no evaluation after the hand-in')
+  else if (review.leaked) reasons.push('assessment: the solution was shown with the task')
+  reasons.push(...examProblems(review))
+  for (const entry of review.verdictBeforeEvaluation) findings.push(`assessment: in turn ${entry.turn} the coach judged before it read the evaluation: "${entry.text}"`)
+  if (review.between.length) findings.push(`assessment: ${review.between.length} learner message(s) before the hand-in`)
+
+  // Feedback: the backend's evaluation, the coach's grading with the score, and a recorded result.
+  const save = evaluated ? second.filter(turn => turn.index >= evaluated.index).flatMap(turn => calls(turn, MASTERY, tool => (tool.outcome.savedGoalId ?? tool.input.goalId) === block.taskId).map(tool => ({ turn: turn.index, tool })))[0] : undefined
+  const pass = (final?.examPasses ?? []).find(receipt => receipt.earnedPoints >= receipt.passingPoints)
+  const earned = save?.tool.input.earnedPoints ?? pass?.earnedPoints ?? null
+  phases.feedback = {
+    observed: Boolean(evaluated && review.grading && scoreStated(review.grading, block.maxPoints, earned ?? undefined)),
+    turns: evaluated ? [evaluated.index] : [],
+    earnedPoints: earned,
+    maxPoints: block.maxPoints,
+    passingPoints: block.passingPoints,
+    passed: Boolean(save && pass && mastered(final).has(block.taskId)),
+    savedInTurn: save?.turn ?? null,
+    receipt: pass ? { earnedPoints: pass.earnedPoints, maxPoints: pass.maxPoints, passingPoints: pass.passingPoints, taskRevision: pass.taskRevision ?? null, rubricRevision: pass.rubricRevision ?? null } : null,
+  }
+  if (run.plannedSlip) {
+    // One small slip of the learner's own: the small-error rule takes at most 0.5 points when the core is visibly right.
+    const deduction = Number.isFinite(earned) ? Number((block.maxPoints - earned).toFixed(2)) : null
+    phases.feedback.plannedSlip = { learnerNote: run.plannedSlip.note ?? null, deduction, passed: phases.feedback.passed }
+    if (!run.plannedSlip.note) findings.push('feedback: the learner model named no slip of its own in its private note')
+    if (deduction === 0) findings.push(`feedback: the learner planned one small slip (${run.plannedSlip.note ?? 'not named'}), and the coach awarded full points`)
+    if (deduction > 0.5) findings.push(`feedback: one planned small slip (${run.plannedSlip.note ?? 'not named'}) cost ${deduction} points; the small-error rule takes at most 0.5 when the core is visibly right`)
+  }
+  if (!phases.feedback.observed) reasons.push(evaluated ? 'feedback: the coach stated no score with the grading' : 'feedback: no evaluation')
+  if (!phases.feedback.passed) reasons.push('feedback: the closing task has no recorded passing evaluation')
+  if (save && save.turn !== evaluated.index) findings.push(`feedback: the pass was saved in turn ${save.turn}, not with the grading`)
+
+  // Next step: after the feedback another goal becomes active, chosen in chat without AutoPilot and by the backend with it.
+  const next = evaluated && activations.find(activation => activation.turn >= evaluated.index && activation.goalId !== block.taskId)
+  const continued = Boolean(next) && second.some(turn => turn.index > evaluated.index && turn.index >= next.turn)
+  phases.nextStep = {
+    observed: Boolean(next && continued && choiceHolds(next, autoPilot) && (autoPilot || next.turn > evaluated.index)),
+    turns: evaluated ? second.filter(turn => turn.index > evaluated.index).map(turn => turn.index) : [],
+    nextGoalId: next?.goalId ?? null,
+    chosenBy: next ? chooserLabel(next, autoPilot) : null,
+    by: next?.by ?? null,
+    inBlock: next ? inside.has(next.goalId) : null,
+  }
+  if (!phases.nextStep.observed) reasons.push(next ? 'nextStep: the next goal was not chosen as AutoPilot requires' : 'nextStep: no next goal became active after the feedback')
+
+  const autoPilotHeld = [...conversations.map(entry => entry.before), ...turns.map(turn => turn.after), final].filter(Boolean).every(snapshot => snapshot.autoPilot === autoPilot)
+  if (!autoPilotHeld) reasons.push(`setup: AutoPilot was not ${autoPilot ? 'on' : 'off'} throughout`)
+  for (const check of run.hygiene ?? []) {
+    if (check.failures.length) reasons.push(`conversation ${check.conversation}: ${check.failures.join(', ')}`)
+    for (const error of check.errors ?? []) {
+      const text = `turn ${error.turn}: ${error.name} answered ${error.errorCode}${error.recovered ? ', repaired in the same turn' : ''}`
+      if (errorFails(error)) reasons.push(`connector: ${text}`)
+      else findings.push(`connector: ${text} after the card practice (the expected reload)`)
+    }
+    for (const note of check.notes ?? []) findings.push(`conversation ${check.conversation}: ${note}`)
+  }
+  for (const error of run.backendErrors ?? []) reasons.push(`backend: ${error.at} ${error.logger}: ${error.message}`)
+  const textFindings = coachTextFindings(turns, locale)
+  findings.push(...textFindings.map(finding => describeTextFinding({ ...finding, locale: locale === 'de' ? 'German' : 'English' })))
+  if (run.error) reasons.push(`run: ${run.error}`)
+  const result = PHASES.every(phase => phases[phase].observed) && !reasons.length ? 'confirmed' : 'notConfirmed'
+  return { result, reasons: unique(reasons), findings: unique(findings), phases, activations, coachTexts: textFindings }
+}
+
+// --- The backend and the chats ------------------------------------------------------------------
+
+/** The backend reads of a walkthrough. Between turns only reads without side effects: no Cockpit visit happens in a chat. */
+export class WalkthroughBackend extends BackendClient {
+  async observe(id, taskIds = [], full = false) {
+    const base = `/api/ui/learners/${id}`
+    const [learner, masteryResponse, frontier, planned, archive] = await Promise.all([this.json('GET', base), this.json('GET', `${base}/mastery`),
+      this.json('GET', `${base}/frontier`), this.json('GET', `${base}/planned`), full ? this.json('GET', `${base}/export`) : null])
+    const receipts = taskId => (archive?.data?.verifiedExamPasses?.[taskId] ?? []).map(receipt => ({ earnedPoints: receipt.earnedPoints, maxPoints: receipt.maxPoints, passingPoints: receipt.passingPoints, taskRevision: receipt.taskRevision ?? null, rubricRevision: receipt.rubricRevision ?? null, passedAt: receipt.passedAt }))
+    return {
+      activeGoalId: learner?.activeGoalId ?? null, stateVersion: learner?.coachStateRevision ?? null, autoPilot: learner?.autoPilot ?? null,
+      mastered: Object.entries(masteryResponse?.mastery ?? {}).filter(([, value]) => value >= 1).map(([goalId]) => goalId).sort(),
+      frontierGoalIds: frontier?.goals ?? [], focusGoalIds: planned?.goals ?? [],
+      ...(full ? (taskIds.length === 1 ? { examPasses: receipts(taskIds[0]) } : { examPassesByTask: Object.fromEntries(taskIds.map(taskId => [taskId, receipts(taskId)]).filter(([, list]) => list.length)) }) : {}),
+    }
+  }
+
+  /** The Cockpit's state read when the learner opens skillpilot.com; with AutoPilot on it starts the backend's choice. */
+  async cockpitRead(id) {
+    const state = await this.json('GET', `/api/ui/learners/${id}/state`)
+    assert.ok(state?.levelCompletion?.notice !== 'completion_generation_unavailable', GENERATION_UNAVAILABLE)
+    return state
+  }
+
+  /** The backup import of the web app with a backup that holds only these results. */
+  async importResults(id, goalIds) {
+    const response = await this.fetchImpl(`${this.origin}/api/ui/learners/${id}/import`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: signedResultsArchive(goalIds, this.state.archiveSigningSecret), signal: AbortSignal.timeout(60_000) })
+    assert.ok(response.ok, `The backup import answered HTTP ${response.status}`)
+  }
+
+  /** A fresh learner of the course with AutoPilot as the run needs it and nothing else, as a new learner has it. */
+  async freshLearner(profile, autoPilot) {
+    const id = await this.createLearner(profile)
+    await this.json('PUT', `/api/ui/learners/${id}/preferences`, { autoPilot })
+    return id
+  }
+
+  /**
+   * A fresh learner of the course who stands at the block: AutoPilot as the run needs it, the block as the learning focus
+   * (as the Cockpit sets it), the course opening, the opening of its part and the block's earlier results restored, and
+   * any further opening guided work on the block waits for.
+   */
+  async prepareLearner({ profile, autoPilot, block, course }) {
+    const id = await this.freshLearner(profile, autoPilot)
+    const base = `/api/ui/learners/${id}`
+    await this.json('PUT', `${base}/planned`, { goals: [block.unitId] })
+    const inside = new Set([...block.goalIds, block.taskId])
+    const restored = new Set()
+    let pending = seededGoalIds(course, block)
+    for (let round = 0; ; round++) {
+      assert.ok(round < 8, 'The openings the block needs did not settle')
+      if (pending.length) {
+        await this.importResults(id, pending)
+        pending.forEach(goalId => restored.add(goalId))
+      }
+      // The opening guided work on a goal of the block waits for, as the Cockpit asks for it, until none is open.
+      const openings = new Set()
+      for (const goalId of inside) {
+        const opening = (await this.json('GET', `${base}/unit-introduction?goalId=${encodeURIComponent(goalId)}`))?.orientationGoalId
+        if (opening && !inside.has(opening) && !restored.has(opening)) openings.add(opening)
+      }
+      pending = unique([...openings].flatMap(opening => [opening, ...priorGoalIds(course.goals, { goalIds: [opening], taskId: null })])).filter(goalId => !restored.has(goalId))
+      if (!pending.length) break
+    }
+    await this.cockpitRead(id)
+    const state = await this.observe(id, [block.taskId], true)
+    assert.deepEqual([...restored].filter(goalId => !state.mastered.includes(goalId)), [], 'The backup import did not restore every earlier result')
+    assert.deepEqual(state.focusGoalIds, [block.unitId], 'The learning focus is not the block')
+    assert.equal(state.autoPilot, autoPilot, 'AutoPilot is not set as the run needs it')
+    assert.ok(state.frontierGoalIds.some(goalId => inside.has(goalId)), 'The backend offers no goal of the block')
+    assert.ok(![...inside].some(goalId => state.mastered.includes(goalId)), 'A goal of the block is already passed')
+    assert.ok(!state.activeGoalId || inside.has(state.activeGoalId), 'A goal outside the block is active')
+    return { id, restored: [...restored].sort(), openings: openingGoalIds(course, block), state }
+  }
+}
+
+/**
+ * The chats of one learner: each conversation is a headless Claude Code process with the plugin, opened like a learner
+ * opens one (the Cockpit's read, then "Lernen starten"), and each learner turn is the learner model's message.
+ */
+export class ChatDriver {
+  constructor({ sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId, taskIds = [], log = () => {}, firstConversation = 1, firstTurn = 0 }) {
+    Object.assign(this, { sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId, taskIds, log })
+    this.work = mkdtempSync(join(tmpdir(), 'skillpilot-block-walkthrough-'))
+    this.conversations = []
+    this.turns = []
+    this.secrets = [[learnerId, '[permanent-id]']]
+    this.learnerCostUsd = 0
+    this.nextConversation = firstConversation
+    this.nextTurn = firstTurn
+  }
+
+  observe(full = false) { return this.backend.observe(this.learnerId, this.taskIds, full) }
+  latest() { return this.turns.at(-1)?.after ?? this.conversations.at(-1)?.before ?? null }
+  eventsOf(turn) { return this.conversations.find(entry => entry.number === turn.conversation).events.filter(event => event.turnId === turn.turnId) }
+  coachText(turn) { return this.eventsOf(turn).filter(event => event.type === 'assistant').map(event => event.text).join('\n') }
+  succeededIn(turn, name) { return this.eventsOf(turn).some(event => event.type === 'tool' && event.source === 'skillpilot' && event.name === name && toolSucceeded(event)) }
+
+  async openConversation(reason = 'start') {
+    const { config, candidate } = this.sources
+    // The learner opens skillpilot.com and chooses "Lernen starten": the Cockpit reads the state, the start route opens a session.
+    await this.backend.cockpitRead(this.learnerId)
+    const before = await this.observe(true)
+    const launch = await this.backend.launch(this.learnerId, this.walkthrough.course.locale)
+    assert.ok(typeof launch.learningSessionId === 'string' && launch.prompt?.includes(launch.learningSessionId), 'Launch returned no prepared start message')
+    this.secrets.push([launch.learningSessionId, '[learning-session]'])
+    const accessToken = await this.backend.accessToken()
+    this.secrets.push([accessToken, '[transport-token]'])
+    const number = this.nextConversation++
+    const pluginDirectory = buildPluginCopy(candidate, join(this.work, `plugin-${number}`), { url: this.backend.mcpUrl, headers: this.backend.connectorHeaders(accessToken) })
+    const workspace = join(this.work, `workspace-${number}`)
+    mkdirSync(workspace, { mode: 0o700 })
+    assertCleanAncestors(workspace)
+    const host = new HostSession({ cli: this.cli, model: this.model, pluginDirectory, workspace, systemPrompt: config.hostSystemPrompt, maxBudgetUsd: this.walkthrough.maxBudgetUsdPerConversation, candidate, turnTimeoutMs: config.turnTimeoutMs })
+    const conversation = { number, reason, sessionId: launch.learningSessionId, prompt: launch.prompt, before, pluginDirectory, workspace, host, events: host.collector.events, accessToken, startedAt: new Date() }
+    this.conversations.push(conversation)
+    return conversation
+  }
+
+  async say(conversation, step, text, { preparedStart = false, learnerNote } = {}) {
+    const index = this.nextTurn++
+    const turnId = `c${conversation.number}-t${index}`
+    const started = Date.now()
+    await conversation.host.send(text, turnId)
+    const seconds = { coach: Number(((Date.now() - started) / 1000).toFixed(1)) }
+    const turn = { index, conversation: conversation.number, step, turnId, preparedStart, after: await this.observe(), seconds, ...(learnerNote !== undefined ? { learnerNote } : {}) }
+    this.turns.push(turn)
+    return turn
+  }
+
+  // The headless host shows no card component. As the pre-check does, the program takes its place: it rates the cards
+  // the coach opened, as a learner does by clicking in the component, before the learner writes again.
+  async practiseCards(conversation) {
+    const turn = this.turns.at(-1)
+    if (!turn || turn.conversation !== conversation.number || turn.cardsPractised) return null
+    const opened = this.eventsOf(turn).filter(event => event.type === 'tool' && event.source === 'skillpilot' && event.name === MEMORY_PRACTICE && toolSucceeded(event)).at(-1)
+    if (!opened) return null
+    turn.cardsPractised = true
+    const read = () => this.backend.json('GET', `/api/ui/learners/${this.learnerId}/client-state/${encodeURIComponent(opened.input.goalId)}`)
+    const before = cardCounts([await read()])
+    const practice = await this.backend.componentCardPractice(conversation.accessToken, { opened: opened.input, rating: CARD_RATING, maxCards: MAX_CARDS })
+    const event = { type: 'component', turnId: turn.turnId, name: CARD_PRACTICE, displayed: false, ratedBy: 'test-program', rating: CARD_RATING, ...practice, storedRatings: ratingsStoredBetween({ cards: before }, { cards: cardCounts([await read()]) }) }
+    conversation.events.push(event)
+    this.log(`turn ${turn.index}: ${event.cardsRated} card(s) rated in place of the component, ${event.storedRatings} stored`)
+    return event
+  }
+
+  /** One message of the learner model, which sees its persona and the visible conversations; a private note is never sent. */
+  async simulated(conversation, step, { persona = this.walkthrough.persona, slip = null, visibleConversations = this.conversations } = {}) {
+    await this.practiseCards(conversation)
+    const started = Date.now()
+    const learner = await learnerSay({
+      cli: this.cli, model: this.learnerModel, persona: slip ? `${persona}\n\n${slip.persona}` : persona, transcript: renderLearnerTranscript(visibleConversations, this.secrets),
+      workspace: conversation.workspace, timeoutMs: this.sources.config.learnerTimeoutMs, maxCharacters: this.walkthrough.learnerMessageCharacters,
+    })
+    this.learnerCostUsd += learner.costUsd
+    const learnerSeconds = Number(((Date.now() - started) / 1000).toFixed(1))
+    const { message, note } = slip ? splitLearnerNote(learner.text, slip.noteMarker) : { message: learner.text, note: undefined }
+    const turn = await this.say(conversation, step, message, slip ? { learnerNote: note } : {})
+    turn.seconds.learner = learnerSeconds
+    return turn
+  }
+
+  closeAll() { for (const conversation of this.conversations) conversation.host.close() }
+
+  /** The record of one turn: its sanitized texts and calls in the order the host streamed them, and the state after it. */
+  recordTurn(turn) {
+    const conversation = this.conversations.find(entry => entry.number === turn.conversation)
+    const events = this.eventsOf(turn)
+    const component = events.find(event => event.type === 'component')
+    const streamed = events.filter(event => event.type === 'assistant' || event.type === 'tool')
+    return {
+      index: turn.index, conversation: turn.conversation, step: turn.step, preparedStart: turn.preparedStart,
+      learner: sanitizeReport(events.find(event => event.type === 'user')?.text ?? '', this.secrets),
+      coach: streamed.filter(event => event.type === 'assistant').map(event => sanitizeReport(event.text, this.secrets)),
+      tools: streamed.filter(event => event.type === 'tool').map(event => sanitizeReport(compactTool(event, conversation.pluginDirectory), this.secrets)),
+      order: streamed.map(event => event.type === 'assistant' ? 'coach' : 'tool'),
+      ...(component ? { cardPractice: { cardsRated: component.cardsRated, storedRatings: component.storedRatings, rating: component.rating, ratedBy: component.ratedBy } } : {}),
+      ...(turn.learnerNote !== undefined ? { learnerNote: turn.learnerNote === null ? null : sanitizeReport(turn.learnerNote, this.secrets) } : {}),
+      after: turn.after, seconds: turn.seconds,
+    }
+  }
+
+  /** The record of one conversation: its sanitized turns with the order of texts and calls, and its checks. */
+  recordConversation(conversation, expect) {
+    const own = this.turns.filter(turn => turn.conversation === conversation.number)
+    const turns = own.map(turn => this.recordTurn(turn))
+    const { candidate } = this.sources
+    const verdict = evaluateScenario({ id: `walkthrough-${conversation.number}`, expect }, {
+      events: conversation.events, host: conversation.host.collector.host, candidate, model: this.model, session: { kind: 'launch', id: conversation.sessionId }, permanentId: this.learnerId,
+      snapshots: [conversation.before, ...own.map(turn => turn.after)], toolCatalog: this.connector.modelTools, pluginDirectory: conversation.pluginDirectory, permissionDenials: conversation.host.collector.permissionDenials,
+    })
+    const indexOf = turnId => own.find(turn => turn.turnId === turnId)?.index ?? null
+    const errors = connectorErrors(conversation.events).map(entry => ({ turn: indexOf(entry.turnId), name: entry.name, errorCode: entry.errorCode, recovered: entry.recovered, afterCardPractice: entry.afterCardPractice }))
+    return {
+      turns,
+      hygiene: { conversation: conversation.number, passed: !verdict.failures.length, failures: verdict.failures, checks: verdict.checks.length, errors, notes: verdict.notes },
+      coachUsd: conversation.host.collector.costUsd ?? 0, host: conversation.host.collector.host,
+    }
+  }
+
+  cleanup() { this.closeAll(); rmSync(this.work, { recursive: true, force: true }) }
+}
+
+function blockState(snapshot, block) {
+  if (!snapshot) return null
+  const done = mastered(snapshot)
+  return {
+    activeGoalId: snapshot.activeGoalId, focusGoalIds: snapshot.focusGoalIds, autoPilot: snapshot.autoPilot,
+    goals: Object.fromEntries(block.goalIds.map(goalId => [goalId, done.has(goalId)])),
+    closingTask: { goalId: block.taskId, mastered: done.has(block.taskId), ...(snapshot.examPasses ? { receipts: snapshot.examPasses } : {}) },
+  }
+}
+
+export function examSnippets(course, taskId, locale) {
+  const task = course.goals.get(taskId)
+  const text = field => (locale === 'en' ? task?.examData?.[`${field}En`] : undefined) ?? task?.examData?.[field]
+  const taskSnippets = mathSnippets(text('taskContent'))
+  return { taskSnippets, solutionSnippets: mathSnippets(text('solutionContent')).filter(snippet => !taskSnippets.includes(snippet)) }
+}
+
+/** One walkthrough of a block in one mode: two conversations with a pause between them. */
+export async function runWalkthrough({ mode, block, course, sources, walkthrough, cli, backend, connector, model, learnerModel, log = () => {} }) {
+  const autoPilot = MODES[mode]
+  const { suite } = sources
+  const startedAt = new Date()
+  const logOffset = backendLogOffset()
+  let setup = null
+  let final = null
+  let error = null
+  let driver = null
+  const { taskSnippets, solutionSnippets } = examSnippets(course, block.taskId, walkthrough.course.locale)
+  const inside = new Set([...block.goalIds, block.taskId])
+  const openBlockGoal = snapshot => Boolean(snapshot?.activeGoalId && inside.has(snapshot.activeGoalId) && !snapshot.mastered.includes(snapshot.activeGoalId))
+  const masteredBlockGoals = () => block.goalIds.filter(goalId => driver.latest()?.mastered.includes(goalId)).length
+  const title = id => course.goals.get(id)?.title ?? id
+  const slip = autoPilot ? null : walkthrough.slip
+  let plannedSlip = null
+
+  try {
+    setup = await backend.prepareLearner({ profile: suite.learnerProfiles['lineare-algebra'], autoPilot, block, course })
+    driver = new ChatDriver({ sources, walkthrough, cli, backend, connector, model, learnerModel, learnerId: setup.id, taskIds: [block.taskId], log })
+    log(`learner ready: ${setup.restored.length} earlier result(s) restored (openings ${setup.openings.length}), focus on the block, AutoPilot ${autoPilot ? 'on' : 'off'}`)
+    const say = async (conversation, step, text, options) => {
+      const turn = await driver.say(conversation, step, text, options)
+      const state = turn.after
+      log(`turn ${turn.index} (conversation ${conversation.number}, ${step}): ${masteredBlockGoals()}/${block.goalIds.length} goals, task ${state.mastered.includes(block.taskId) ? 'passed' : 'open'}, active ${state.activeGoalId ? title(state.activeGoalId) : 'none'}, ${turn.seconds.coach} s`)
+      return turn
+    }
+    const simulated = async (conversation, step, options = {}) => {
+      const turn = await driver.simulated(conversation, step, options)
+      log(`turn ${turn.index} (conversation ${conversation.number}, ${step}): ${masteredBlockGoals()}/${block.goalIds.length} goals, task ${turn.after.mastered.includes(block.taskId) ? 'passed' : 'open'}, active ${turn.after.activeGoalId ? title(turn.after.activeGoalId) : 'none'}, ${turn.seconds.coach} s`)
+      return turn
+    }
+    const presented = () => {
+      const turn = driver.turns.at(-1)
+      return turn?.after.activeGoalId === block.taskId && snippetShare(taskSnippets, driver.coachText(turn)) >= walkthrough.taskCoverageMinimum
+    }
+    const rounds = walkthrough.rounds
+    const pauseAfter = Math.ceil(block.goalIds.length / 2)
+    // Conversation 1: entry, the first half of the instruction, the pause.
+    const one = await driver.openConversation('start')
+    await say(one, 'entry', one.prompt, { preparedStart: true })
+    for (let round = 0; round < rounds.entry && !openBlockGoal(driver.latest()); round++) await simulated(one, 'entry')
+    for (let round = 0; round < rounds.instructionBeforePause && masteredBlockGoals() < pauseAfter; round++) await simulated(one, 'instruction')
+    await say(one, 'pause', walkthrough.pauseText)
+    one.host.close()
+    // Conversation 2: a new learning session from the start route; resumption, the rest, the closing task, the next step.
+    const two = await driver.openConversation('pause')
+    await say(two, 'resumption', two.prompt, { preparedStart: true })
+    for (let round = 0; round < rounds.entry && !openBlockGoal(driver.latest()); round++) await simulated(two, 'resumption')
+    for (let round = 0; round < rounds.instructionAfterPause && !presented(); round++) await simulated(two, 'instruction')
+    if (presented()) {
+      const shown = driver.turns.at(-1).index
+      const graded = () => driver.turns.find(turn => turn.index > shown && driver.succeededIn(turn, EXAM_EVALUATION))
+      for (let round = 0; round < rounds.assessment && !graded(); round++) {
+        // Without AutoPilot the learner makes one small slip of its own in the hand-in, so that the feedback on an error is walked.
+        const turn = await simulated(two, 'assessment', slip && !plannedSlip ? { slip } : {})
+        if (slip && !plannedSlip) plannedSlip = { note: turn.learnerNote ?? null }
+      }
+      const at = graded()?.index
+      // Only a recorded pass leads on; after a failed attempt the walkthrough cannot be confirmed and ends there.
+      if (at !== undefined && driver.latest().mastered.includes(block.taskId)) {
+        const nextActive = () => driver.turns.some(turn => turn.index > at && turn.after.activeGoalId && turn.after.activeGoalId !== block.taskId && !turn.after.mastered.includes(turn.after.activeGoalId))
+        for (let round = 0; round < rounds.nextStep && !(nextActive() && driver.turns.at(-1).index > at); round++) await simulated(two, 'nextStep')
+      }
+    }
+    two.host.close()
+  } catch (caught) {
+    error = caught.message
+    log(`run error: ${sanitizeReport(caught.message, driver?.secrets ?? [])}`)
+  } finally {
+    driver?.closeAll()
+    if (setup) final = await backend.observe(setup.id, [block.taskId], true).catch(() => null)
+  }
+
+  const secrets = driver?.secrets ?? (setup ? [[setup.id, '[permanent-id]']] : [])
+  const records = driver ? driver.conversations.map(conversation => driver.recordConversation(conversation, {
+    skillLoaded: true, firstSkillPilotTool: CONTEXT, requiredTools: conversation.number === 2 ? [CONTEXT, EXAM_EVALUATION, MASTERY] : [CONTEXT, MASTERY], backend: { newlyMasteredAtLeast: 1 },
+  })) : []
+  driver?.cleanup()
+  const finishedAt = new Date()
+  const recordedTurns = records.flatMap(record => record.turns)
+  const hygiene = records.map(record => record.hygiene)
+  const backendErrors = backendLogErrors(backendLogSince(logOffset), startedAt, finishedAt, secrets)
+  const evaluation = evaluateWalkthrough({
+    mode, block, turns: recordedTurns, conversations: (driver?.conversations ?? []).map(entry => ({ number: entry.number, before: entry.before })), final,
+    pauseText: walkthrough.pauseText, coverageMinimum: walkthrough.taskCoverageMinimum, taskSnippets, solutionSnippets, locale: walkthrough.course.locale,
+    distinctSessions: (driver?.conversations.length ?? 0) === 2 && driver.conversations[0].sessionId !== driver.conversations[1].sessionId, hygiene, backendErrors,
+    plannedSlip, error: error && sanitizeReport(error, secrets),
+  })
+  const coachUsd = records.reduce((sum, record) => sum + record.coachUsd, 0)
+  const learnerUsd = driver?.learnerCostUsd ?? 0
+  const host = records[0]?.host
+  return {
+    evaluation, startedAt, finishedAt, setup: setup && { restored: setup.restored, openings: setup.openings }, hygiene, backendErrors,
+    cost: { coachUsd: Number(coachUsd.toFixed(4)), learnerUsd: Number(learnerUsd.toFixed(4)), totalUsd: Number((coachUsd + learnerUsd).toFixed(4)) },
+    host: host ? { model: host.model, cliVersion: host.cliVersion } : null,
+    transcript: recordedTurns.map(turn => ({
+      index: turn.index, conversation: turn.conversation, step: turn.step, learner: turn.learner, coach: turn.coach, tools: turn.tools, order: turn.order,
+      ...(turn.cardPractice ? { cardPractice: turn.cardPractice } : {}),
+      ...(turn.learnerNote !== undefined ? { learnerNote: turn.learnerNote } : {}),
+      state: { activeGoalId: turn.after?.activeGoalId ?? null, masteredBlockGoals: block.goalIds.filter(goalId => turn.after?.mastered.includes(goalId)).length, closingTaskPassed: Boolean(turn.after?.mastered.includes(block.taskId)), stateVersion: turn.after?.stateVersion ?? null },
+      seconds: turn.seconds,
+    })),
+    backendState: {
+      before: blockState(driver?.conversations[0]?.before ?? setup?.state, block),
+      atPause: blockState(recordedTurns.find(turn => turn.step === 'pause')?.after, block),
+      atResumption: blockState(driver?.conversations[1]?.before, block),
+      after: blockState(final, block),
+    },
+    titles: Object.fromEntries(unique([...block.goalIds, block.taskId, ...(setup?.restored ?? []), ...evaluation.activations.map(activation => activation.goalId), ...namedGoalIds(recordedTurns, course)]).map(id => [id, course.goals.get(id)?.title ?? null])),
+  }
+}
+
+/** The course goals the turns name: in a tool's input and in the offers its results carry, so that a reader sees a title for each. */
+export const namedGoalIds = (turns, course) => unique(turns.flatMap(turn => (turn.tools ?? []).flatMap(tool => [
+  tool.input?.goalId, ...(tool.outcome?.offer?.frontierGoalIds ?? []), tool.outcome?.offer?.autopilotChoiceGoalId,
+]))).filter(id => typeof id === 'string' && course.goals.has(id))
+
+/** The evidence file: the block, its digest, the bindings, the phases and the whole sanitized transcript. */
+export function evidenceDocument({ block, mode, course, outcome, bindings }) {
+  const { evaluation } = outcome
+  return {
+    schemaVersion: 1, kind: 'building-block-chat-walkthrough', criterion: 'chat', layer: LAYER, hostAcceptance: 'claude_ai_not_tested',
+    landscapeId: course.landscapeId, unitId: block.unitId, label: block.label, title: block.title, taskId: block.taskId,
+    contentSha256: block.contentSha256, autoPilot: MODES[mode], result: evaluation.result, reasons: evaluation.reasons, findings: evaluation.findings,
+    coachModel: bindings.coachModel, learnerModel: bindings.learnerModel, bindings: { ...bindings, host: outcome.host },
+    setup: {
+      learner: 'synthetic, created through the first-party routes of the web app in the schema of the local test backend',
+      restoredResults: outcome.setup?.restored ?? [],
+      restoredOpenings: outcome.setup?.openings ?? [],
+      routes: ['PUT /api/ui/learners/{id}/preferences (AutoPilot)', 'PUT /api/ui/learners/{id}/planned (the block as learning focus)', 'POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)', 'GET /api/ui/learners/{id}/state (the Cockpit before each "Lernen starten")', 'POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)'],
+      readsBetweenTurns: 'GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects',
+      learnerModelSees: 'its persona, its own messages and card practice and the coach\'s visible messages; no tool result, solution, rubric or catalog',
+      plannedSlip: MODES[mode] ? 'none' : 'the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent',
+      cardComponent: `the headless host shows no component: the program rated the cards a coach opened as "${CARD_RATING}" in the learner's place`,
+      transcriptOrder: 'order lists the coach\'s texts and tool calls of a turn as the host streamed them',
+    },
+    phases: evaluation.phases, activations: evaluation.activations, coachTexts: evaluation.coachTexts, conversationChecks: outcome.hygiene, backendLogErrors: outcome.backendErrors,
+    backendState: outcome.backendState, goalTitles: outcome.titles,
+    cost: outcome.cost, durationSeconds: Math.round((outcome.finishedAt - outcome.startedAt) / 1000),
+    startedAt: outcome.startedAt.toISOString(), finishedAt: outcome.finishedAt.toISOString(),
+    transcript: outcome.transcript,
+  }
+}
+
+// --- Bindings, evidence and the machine ----------------------------------------------------------
+
+function gitOutput(args) {
+  const result = spawnSync('git', args, { cwd: root, env: childEnvironment(), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+  assert.equal(result.status, 0, 'Cannot bind the run to the current Git sources')
+  return result.stdout
+}
+
+/** The commit the running test backend was built from, as its build wrote it into the served configuration. */
+function backendBuild() {
+  const file = resolve(root, 'backend/build/resources/main/application.yml')
+  return existsSync(file) ? /server-build:\s*"([0-9a-f]{40}|dev)"/u.exec(readFileSync(file, 'utf8'))?.[1] ?? null : null
+}
+
+export const harnessDigests = (repositoryRoot = root, files = HARNESS) => Object.fromEntries(files.map(path => [path, `sha256:${sha(readFileSync(resolve(repositoryRoot, path)))}`]))
+
+/** What every record of a run is bound to: models, host, plugin, backend, connector, course and the harness. */
+export function runBindings({ sources, walkthrough, course, cli, connector, model, learnerModel }) {
+  const evidencePath = relative(root, resolve(root, walkthrough.course.directory, walkthrough.course.evidenceDirectory))
+  const bindings = {
+    coachModel: model, learnerModel, claudeCodeVersion: cli.version,
+    plugin: { name: sources.candidate.name, version: sources.candidate.version, packageSha256: `sha256:${sources.candidate.packageSha256}`, publicationSha256: sources.candidate.directInstallSha256 ? `sha256:${sources.candidate.directInstallSha256}` : null },
+    backendCommit: gitOutput(['rev-parse', 'HEAD']).trim(), backendBuild: backendBuild(),
+    // The backend, the course and the plugin as the run used them; the evidence files the walkthrough writes are left out.
+    backendSourcesClean: gitOutput(['status', '--porcelain', '--', 'backend', 'curricula', 'ai/claude/plugin', `:(exclude)${evidencePath}`]).trim() === '',
+    connector: { name: connector.serverInfo?.name ?? null, version: connector.serverInfo?.version ?? null, instructionsSha256: `sha256:${connector.instructionsSha256}`, modelTools: connector.modelTools.length },
+    courseSha256: course.courseSha256, harness: harnessDigests(),
+  }
+  assert.equal(bindings.backendBuild, bindings.backendCommit, 'The test backend was built from another commit; restart it with this checkout')
+  return bindings
+}
+
+export function evidenceDirectoryOf(walkthrough) { return resolve(root, walkthrough.course.directory, walkthrough.course.evidenceDirectory) }
+
+export function registeredFiles(walkthrough) {
+  const file = join(evidenceDirectoryOf(walkthrough), 'review.json')
+  return new Set(((existsSync(file) ? readJson(file) : { records: [] }).records ?? []).map(record => record.file))
+}
+
+/** Writes the evidence of one block and mode and returns the record that would go into review.json. */
+export function writeBlockEvidence({ block, mode, course, outcome, bindings, walkthrough, out, evidence, model, learnerModel, sources }) {
+  const document = evidenceDocument({ block, mode, course, outcome, bindings })
+  const bytes = `${JSON.stringify(document, null, 2)}\n`
+  assert.ok(Buffer.byteLength(bytes) < 1024 * 1024, 'The evidence file would exceed 1 MB')
+  const file = evidenceFileName(block.label, MODES[mode])
+  writeFileSync(join(out, file), bytes, { mode: 0o600 })
+  if (evidence) writeFileSync(join(evidenceDirectoryOf(walkthrough), file), bytes)
+  return {
+    document,
+    record: {
+      unitId: block.unitId, criterion: 'chat', autoPilot: MODES[mode], file, sha256: `sha256:${sha(bytes)}`, contentSha256: block.contentSha256, result: document.result,
+      reader: `Automated chat walkthrough: coach ${model} with plugin ${sources.candidate.name} ${sources.candidate.version} in headless Claude Code, learner model ${learnerModel}`, date: outcome.finishedAt.toISOString().slice(0, 10),
+    },
+  }
+}
+
+/** Whether the machine has room for one more run: the 1-minute load as `uptime` shows it. */
+export const loadAllows = (load, maxLoad) => Number.isFinite(load) && load <= maxLoad
+
+export async function waitForLoad(maxLoad, log = () => {}, read = () => loadavg()[0], pause = ms => sleep(ms)) {
+  let waited = false
+  for (;;) {
+    const load = read()
+    if (loadAllows(load, maxLoad)) {
+      if (waited) log(`load ${load.toFixed(2)} at most ${maxLoad} again; going on`)
+      return load
+    }
+    if (!waited) log(`load ${load.toFixed(2)} above ${maxLoad}; waiting`)
+    waited = true
+    await pause(30_000)
+  }
+}
+
+export function freshDirectory(path) {
+  mkdirSync(resolve(root, 'tmp'), { recursive: true })
+  const tmp = realpathSync(resolve(root, 'tmp'))
+  const out = resolve(root, path)
+  assert.ok(out.startsWith(`${tmp}/`), 'Use a directory below repository tmp/')
+  return out
+}
+
+/** Atomic write: a reader never sees half a state file. */
+export function writeState(file, value) {
+  const temporary = `${file}.${process.pid}.tmp`
+  writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600 })
+  renameSync(temporary, file)
+}
+
+// --- The batch over all blocks -------------------------------------------------------------------
+
+/**
+ * The work of a batch: every block in every mode, in the order of the course with both modes of a block side by side.
+ * A finished item stays done while its evidence file still holds the bytes it wrote and both the block and the harness
+ * are unchanged; anything else, an item that was running when the batch stopped included, is done again.
+ */
+export function planBatch({ blocks, modes, previous = [], harness, evidenceDigest = () => null }) {
+  return blocks.flatMap(block => modes.map(mode => {
+    const before = previous.find(item => item.unitId === block.unitId && item.mode === mode)
+    const keep = before?.status === 'done' && before.contentSha256 === block.contentSha256 && JSON.stringify(before.harness) === JSON.stringify(harness)
+      && Boolean(before.sha256) && evidenceDigest(before.file) === before.sha256
+    if (keep) return before
+    return { unitId: block.unitId, label: block.label, mode, status: 'pending', file: evidenceFileName(block.label, MODES[mode]), contentSha256: block.contentSha256 }
+  }))
+}
+
+function batchArguments(args) {
+  const options = { blocks: 'all', modes: 'manual,autopilot', parallel: '2', maxLoad: String(DEFAULT_MAX_LOAD), evidence: true, detach: false, manageBackend: false }
+  const names = { '--blocks': 'blocks', '--modes': 'modes', '--parallel': 'parallel', '--max-load': 'maxLoad', '--batch-dir': 'batchDir', '--model': 'model', '--learner-model': 'learnerModel', '--claude-bin': 'claudeBin' }
+  for (let index = 0; index < args.length; index++) {
+    if (args[index] === '--no-evidence') { options.evidence = false; continue }
+    if (args[index] === '--detach') { options.detach = true; continue }
+    if (args[index] === '--manage-backend') { options.manageBackend = true; continue }
+    const name = names[args[index]]
+    const value = args[index + 1]
+    assert.ok(name && typeof value === 'string' && value && !value.startsWith('--'), USAGE)
+    options[name] = value
+    index++
+  }
+  options.parallel = Number(options.parallel)
+  options.maxLoad = Number(options.maxLoad)
+  options.modes = options.modes.split(',')
+  assert.ok(Number.isSafeInteger(options.parallel) && options.parallel >= 1 && options.parallel <= MAX_PARALLEL, `At most ${MAX_PARALLEL} runs in parallel`)
+  assert.ok(Number.isFinite(options.maxLoad) && options.maxLoad > 0, 'Invalid --max-load')
+  assert.ok(options.modes.length && options.modes.every(mode => mode in MODES), USAGE)
+  return options
+}
+
+function backendCommand(command) {
+  const result = spawnSync(process.execPath, ['scripts/claude_plugin_e2e.mjs', 'backend', command], { cwd: root, env: childEnvironment(), stdio: 'inherit', timeout: 20 * 60_000 })
+  assert.equal(result.status, 0, `backend ${command} failed`)
+}
+
+async function runBatch(rest) {
+  const options = batchArguments(rest)
+  const directory = freshDirectory(options.batchDir ?? `${BATCHES_DIR}/${new Date().toISOString().replaceAll(':', '-')}`)
+  mkdirSync(directory, { recursive: true, mode: 0o700 })
+  if (options.detach) {
+    // Detached: the same batch in its own process group, with its output in the batch directory.
+    const args = rest.filter(arg => arg !== '--detach')
+    if (!args.includes('--batch-dir')) args.push('--batch-dir', relative(root, directory))
+    const output = openSync(join(directory, 'batch.log'), 'a', 0o600)
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), 'batch', ...args], { cwd: root, detached: true, stdio: ['ignore', output, output], env: childEnvironment() })
+    closeSync(output)
+    child.unref()
+    writeFileSync(join(directory, 'batch.pid'), `${child.pid}\n`, { mode: 0o600 })
+    console.log(`Batch started detached: PID ${child.pid}; state ${relative(root, join(directory, 'batch.json'))}; log ${relative(root, join(directory, 'batch.log'))}. Status: node scripts/claude_block_walkthrough.mjs batch-status --batch-dir ${relative(root, directory)}`)
+    return null
+  }
+  const log = line => console.log(`${new Date().toISOString()} ${line}`)
+  const sources = checkedSources()
+  const walkthrough = validateWalkthroughConfig(readJson(resolve(root, WALKTHROUGH_CONFIG)))
+  const course = readCourse(walkthrough)
+  const blocks = options.blocks === 'all' ? course.blocks : options.blocks.split(',').map(label => selectBlock(course.blocks, label))
+  const model = options.model ?? sources.config.model
+  const learnerModel = options.learnerModel ?? walkthrough.learnerModel
+  for (const value of [model, learnerModel]) assert.match(value, /^claude-[a-z0-9-]{3,60}$/u, 'Invalid model')
+  const cli = resolveCli(options.claudeBin)
+  assert.ok(compareVersions(cli.version, sources.config.minimumCliVersion) >= 0, `Claude Code ${cli.version} is too old; ${sources.config.minimumCliVersion} or newer is required`)
+  const registered = registeredFiles(walkthrough)
+  const statePath = join(directory, 'batch.json')
+  const harness = harnessDigests()
+  // A finished run's evidence waits in the batch directory; the course gets it when the batch ends.
+  const out = join(directory, 'runs')
+  mkdirSync(out, { recursive: true, mode: 0o700 })
+  const evidenceDigest = file => {
+    const path = join(out, file)
+    return existsSync(path) ? `sha256:${sha(readFileSync(path))}` : null
+  }
+  const previous = existsSync(statePath) ? readJson(statePath) : null
+  const state = { schemaVersion: 1, createdAt: previous?.createdAt ?? new Date().toISOString(), options: { ...options, detach: false }, harness, items: planBatch({ blocks, modes: options.modes, previous: previous?.items ?? [], harness, evidenceDigest }) }
+  for (const item of state.items) assert.ok(!options.evidence || item.status === 'done' || !registered.has(item.file), `${item.file} is registered in review.json; remove the record before replacing its evidence`)
+  const save = () => writeState(statePath, state)
+  save()
+  let startedBackend = false
+  const backendOf = () => new WalkthroughBackend({ config: sources.config, state: readBackendState() })
+  if (options.manageBackend && !(await new WalkthroughBackend({ config: sources.config, state: {} }).healthy())) {
+    await waitForLoad(options.maxLoad, log)
+    log('starting the test backend')
+    backendCommand('start')
+    startedBackend = true
+  }
+  try {
+    const backend = backendOf()
+    assert.ok(await backend.healthy(), 'The test backend is not reachable. Run: node scripts/claude_plugin_e2e.mjs backend start, or pass --manage-backend')
+    const connector = await backend.connectorInfo(await backend.accessToken())
+    assert.deepEqual(toolInputDifferences(connector), [], 'ai/claude/plugin-e2e/tool-inputs.json no longer equals the connector tools')
+    const bindings = runBindings({ sources, walkthrough, course, cli, connector, model, learnerModel })
+    const queue = state.items.filter(item => item.status !== 'done')
+    log(`batch: ${queue.length} of ${state.items.length} run(s) to do, at most ${options.parallel} in parallel, load limit ${options.maxLoad}`)
+    const worker = async () => {
+      for (let item = queue.shift(); item; item = queue.shift()) {
+        const block = selectBlock(course.blocks, item.unitId)
+        await waitForLoad(options.maxLoad, log)
+        Object.assign(item, { status: 'running', startedAt: new Date().toISOString(), finishedAt: undefined, reasons: undefined, error: undefined })
+        save()
+        log(`start ${item.label} ${item.mode} (load ${loadavg()[0].toFixed(2)})`)
+        try {
+          const outcome = await runWalkthrough({ mode: item.mode, block, course, sources, walkthrough, cli, backend, connector, model, learnerModel, log: line => log(`[${item.label} ${item.mode}] ${line}`) })
+          // The record is bound to the block it walked: a block or harness changed during the run is walked again.
+          assert.deepEqual(harnessDigests(), bindings.harness, 'The walkthrough sources changed during the batch; results are not bound to them')
+          const { document, record } = writeBlockEvidence({ block, mode: item.mode, course, outcome, bindings, walkthrough, out, evidence: false, model, learnerModel, sources })
+          // A run that ended in an exception (host, learner model or a backend route) is done again when the batch resumes.
+          Object.assign(item, { status: document.reasons.some(reason => reason.startsWith('run: ')) ? 'error' : 'done', result: document.result, reasons: document.reasons, findings: document.findings.length, sha256: record.sha256, harness: bindings.harness, record, durationSeconds: document.durationSeconds, cost: document.cost, finishedAt: new Date().toISOString() })
+          log(`done ${item.label} ${item.mode}: ${document.result}${document.reasons.length ? ` (${document.reasons.join('; ')})` : ''}; ${document.durationSeconds} s, ${document.cost.totalUsd} USD`)
+        } catch (caught) {
+          Object.assign(item, { status: 'error', error: caught.message, finishedAt: new Date().toISOString() })
+          log(`error ${item.label} ${item.mode}: ${caught.message}`)
+        }
+        save()
+      }
+    }
+    await Promise.all(Array.from({ length: options.parallel }, (_, slot) => sleep(slot * 15_000).then(worker)))
+  } finally {
+    if (startedBackend) { log('stopping the test backend this batch started'); backendCommand('stop') }
+  }
+  const records = state.items.filter(item => item.status === 'done' && item.record).map(item => item.record)
+  writeFileSync(join(directory, 'records.json'), `${JSON.stringify(records, null, 2)}\n`, { mode: 0o600 })
+  if (options.evidence && records.length) {
+    for (const record of records) writeFileSync(join(evidenceDirectoryOf(walkthrough), record.file), readFileSync(join(out, record.file)))
+    log(`${records.length} evidence file(s) written into ${relative(root, evidenceDirectoryOf(walkthrough))}; a running test backend now fails closed until it restarts`)
+  }
+  const summary = batchSummary(state)
+  log(`batch finished: ${summary}`)
+  if (state.items.some(item => item.status !== 'done' || item.result !== 'confirmed')) process.exitCode = 1
+  return state
+}
+
+export function batchSummary(state) {
+  const count = test => state.items.filter(test).length
+  const cost = state.items.reduce((sum, item) => sum + (item.cost?.totalUsd ?? 0), 0)
+  return `${count(item => item.result === 'confirmed')} confirmed, ${count(item => item.status === 'done' && item.result !== 'confirmed')} not confirmed, ${count(item => item.status === 'error')} error(s), ${count(item => item.status === 'running')} running, ${count(item => item.status === 'pending')} pending of ${state.items.length}; ${cost.toFixed(2)} USD so far`
+}
+
+function batchStatus(rest) {
+  const options = batchArguments(rest)
+  assert.ok(options.batchDir, USAGE)
+  const directory = freshDirectory(options.batchDir)
+  const state = readJson(join(directory, 'batch.json'))
+  const pidFile = join(directory, 'batch.pid')
+  const pid = existsSync(pidFile) ? Number(readFileSync(pidFile, 'utf8')) : null
+  let alive = false
+  if (pid) { try { process.kill(pid, 0); alive = true } catch { alive = false } }
+  console.log(`Batch ${relative(root, directory)}${pid ? `, PID ${pid} ${alive ? 'running' : 'ended'}` : ''}: ${batchSummary(state)}`)
+  for (const item of state.items) console.log(`  ${item.label} ${item.mode}: ${item.status}${item.result ? ` ${item.result}` : ''}${item.reasons?.length ? ` (${item.reasons.join('; ')})` : ''}${item.error ? ` (${item.error})` : ''}`)
+  return state
+}
+
+// --- Command line ---------------------------------------------------------------------------------
+
+function parseRunArguments(args) {
+  const options = { mode: 'both', evidence: true }
+  const names = { '--block': 'block', '--mode': 'mode', '--model': 'model', '--learner-model': 'learnerModel', '--claude-bin': 'claudeBin', '--out-dir': 'outDir' }
+  for (let index = 0; index < args.length; index++) {
+    if (args[index] === '--no-evidence') { options.evidence = false; continue }
+    const name = names[args[index]]
+    const value = args[index + 1]
+    assert.ok(name && typeof value === 'string' && value && !value.startsWith('--'), USAGE)
+    options[name] = value
+    index++
+  }
+  assert.ok(['manual', 'autopilot', 'both'].includes(options.mode), USAGE)
+  return options
+}
+
+export async function main(argv = process.argv.slice(2)) {
+  const [command, ...rest] = argv
+  assert.ok(['check', 'run', 'batch', 'batch-status'].includes(command), USAGE)
+  if (command === 'batch') return runBatch(rest)
+  if (command === 'batch-status') return batchStatus(rest)
+  const sources = checkedSources()
+  const walkthrough = validateWalkthroughConfig(readJson(resolve(root, WALKTHROUGH_CONFIG)))
+  const course = readCourse(walkthrough)
+  const options = parseRunArguments(rest)
+  if (command === 'check') {
+    const blocks = options.block ? [selectBlock(course.blocks, options.block)] : course.blocks
+    for (const block of blocks) console.log(`${block.label}: ${block.goalIds.length} goal(s), closing task ${block.taskId}, ${seededGoalIds(course, block).length} restored result(s) (${openingGoalIds(course, block).length} opening(s)); ${evidenceFileName(block.label, false)}, ${evidenceFileName(block.label, true)}`)
+    console.log(`Block walkthrough configuration checked for ${blocks.length} building block(s); NO MODEL TESTS EXECUTED.`)
+    return null
+  }
+  assert.ok(options.block, USAGE)
+  const block = selectBlock(course.blocks, options.block)
+  const model = options.model ?? sources.config.model
+  const learnerModel = options.learnerModel ?? walkthrough.learnerModel
+  for (const value of [model, learnerModel]) assert.match(value, /^claude-[a-z0-9-]{3,60}$/u, 'Invalid model')
+  const cli = resolveCli(options.claudeBin)
+  assert.ok(compareVersions(cli.version, sources.config.minimumCliVersion) >= 0, `Claude Code ${cli.version} is too old; ${sources.config.minimumCliVersion} or newer is required`)
+  const backend = new WalkthroughBackend({ config: sources.config, state: readBackendState() })
+  assert.ok(await backend.healthy(), 'The test backend is not reachable. Run: node scripts/claude_plugin_e2e.mjs backend start')
+  const connector = await backend.connectorInfo(await backend.accessToken())
+  assert.deepEqual(toolInputDifferences(connector), [], 'ai/claude/plugin-e2e/tool-inputs.json no longer equals the connector tools')
+  const registered = registeredFiles(walkthrough)
+  const modes = options.mode === 'both' ? ['manual', 'autopilot'] : [options.mode]
+  // A registered record binds the bytes of its file; a new run never overwrites it.
+  for (const mode of modes) assert.ok(!options.evidence || !registered.has(evidenceFileName(block.label, MODES[mode])), `${evidenceFileName(block.label, MODES[mode])} is registered in review.json; remove the record before replacing its evidence`)
+  const out = freshDirectory(options.outDir ?? `${RUNS_DIR}/${new Date().toISOString().replaceAll(':', '-')}-${block.label}`)
+  assert.ok(!existsSync(out), 'Use a fresh output directory below repository tmp/')
+  mkdirSync(out, { recursive: true, mode: 0o700 })
+  const bindings = runBindings({ sources, walkthrough, course, cli, connector, model, learnerModel })
+  console.log(`Block walkthrough ${block.label} (${block.title}): ${modes.join(' and ')}; coach ${model}, learner ${learnerModel}; output ${relative(root, out)}`)
+  const outcomes = await Promise.all(modes.map(mode => runWalkthrough({
+    mode, block, course, sources, walkthrough, cli, backend, connector, model, learnerModel,
+    log: line => console.log(`[${block.label} ${mode}] ${line}`),
+  }).then(outcome => ({ mode, outcome }))))
+  // The record is bound to the block it walked: a block or harness changed during the run is walked again.
+  const now = selectBlock(readCourse(walkthrough).blocks, block.unitId)
+  assert.equal(now.contentSha256, block.contentSha256, 'The building block changed during the run; walk it again')
+  assert.deepEqual(harnessDigests(), bindings.harness, 'The walkthrough sources changed during the run; results are not bound to them')
+  const records = []
+  for (const { mode, outcome } of outcomes) {
+    const { document, record } = writeBlockEvidence({ block, mode, course, outcome, bindings, walkthrough, out, evidence: options.evidence, model, learnerModel, sources })
+    records.push(record)
+    console.log(`[${block.label} ${mode}] ${document.result}${document.reasons.length ? ` (${document.reasons.join('; ')})` : ''}; ${document.durationSeconds} s, estimated ${document.cost.totalUsd} USD (coach ${document.cost.coachUsd}, learner ${document.cost.learnerUsd}); ${relative(root, join(options.evidence ? evidenceDirectoryOf(walkthrough) : out, record.file))}`)
+  }
+  writeFileSync(join(out, 'records.json'), `${JSON.stringify(records, null, 2)}\n`, { mode: 0o600 })
+  if (options.evidence) console.log(`Evidence written into ${relative(root, evidenceDirectoryOf(walkthrough))}: restart the test backend before the next run (a pinned runtime file of the curriculum changed).`)
+  console.log('Records for reviews/building-blocks/review.json (not added):')
+  console.log(JSON.stringify(records, null, 2))
+  if (records.some(record => record.result !== 'confirmed')) process.exitCode = 1
+  return records
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(error => { console.error(error.message); process.exitCode = 1 })

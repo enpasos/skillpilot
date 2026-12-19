@@ -1,0 +1,79 @@
+# Second correction reading of the two U6 closing tasks
+
+## What was read
+
+**19 December 2026. Reader: Codex (GPT-6.2 Astra), independent of the building session.** I compared the working copy with commit `8865194652`. I read the correction reading first, applied “How a ceiling is counted,” and checked both language versions of the tasks, solutions and rubrics against the named performances and scoring records. I used read-only inspection and arithmetic. No files were written and no tests or builds were run.
+
+**Findings 1 and 3 of the correction reading are resolved for `3667f9bd`.** Both previously missed methods now receive credit, and both credits are included in the omission trials. The missing first-reading file is also present. The remaining blocker is `ec7fa52b`. Three of its trials omit credit for complete answers permitted by the task. Each admits a passing script without assigning discretionary partial credit.
+
+The following working-copy digests were computed with `sha256sum`. Paths are relative to `curricula/US/MIT_OCW/18.06-aligned/`, except for the `app/` path, which is repository-relative. The two earlier readings are identified as historical inputs.
+
+| File | SHA-256 |
+|---|---|
+| `json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json` | `b834198d2fb6cc53301f87a2aa240deef6ef99497bc07308589c73a459472d8e` |
+| `indispensable-performances.json` | `aaf5db0287f76a58517277ce6b2112319e0103eee562c38a3378e7e27c173031` |
+| `reviews/building-blocks/closing-tasks.md` | `8da76f6b6d396e7b17d31217b54dd23b14cfdeb1151a9227725064e53a981a52` |
+| `reviews/assessment-omissions.md` | `04770a5c42247bca4d768943c0e48803df86dfd5447c8495ec85252ec2ed704d` |
+| `unit-6-quality.md` | `46782950255c66c81e609112d282bd5d6040e383191bb47355dd9d6fe9c8223d` |
+| `app/scripts/testLinearAlgebraUnitsOnClusters.ts` | `437e217eb19a91704dae6d25da0ffe763a363bb66cddb009981556c59fc8d0c3` |
+| `reviews/scoring/u6-closing-2026-12-19-reading.md` | `2c0227b019551fceba727ba86f904bd899d15ffd5ec43068734d349fab12d0cb` |
+| `reviews/scoring/u6-closing-2026-12-19-correction-reading.md` | `60c59764b3691e93d9edcc8a0bffa005efe00ecea8bec59f54694e7e6fe7d560` |
+
+## Recalculation
+
+`ec7fa52b` has 22 steps. Its independence, basis, dimension and column-space entries total $3.25+4+3.25+9.50=20$. `3667f9bd` has 19 steps. Its nullspace, four-space, row-space and left-nullspace entries total $4+4+3.75+8.25=20$. Both pass marks are 17.
+
+Each omission score is $20-W+C$, where $W$ is the weight of the listed entries and $C$ is the credit still available inside them. All ten **declared** scores calculate to 16.75. A lower bound in bold identifies a passing script using complete answers. No estimate for an unfinished proof enters those bounds.
+
+| Task | Omitted evidence | Rubric entries | Ceiling / required |
+|---|---|---|---:|
+| `ec7fa52b` | Dependence witnessed by a zero combination and independence established through the nullspace | `independence-dependent` 1.25, `independence-other` 0.75, `independence-four` 0.50, `independence-zero` 0.25, `independence-construct` 0.50. Weight 3.25. Declared credit 0. The dimension argument earns 0.50 on `independence-four`. | **≥17.25 / 17** |
+| `ec7fa52b` | Testing a proposed basis by checking both properties | `basis-plane` 1, `basis-outside` 0.75, `basis-complete` 0.75, `basis-properties` 0.75, `basis-choose` 0.75. Weight 4. The matrix check earns the declared 0.75. Two dimension-based basis decisions earn a further 1 and 0.75. | **≥18.50 / 17** |
+| `ec7fa52b` | General dimension arguments and use of dimension to settle a basis question | `dimension-plane` 0.75, `dimension-basis` 0.75, `dimension-three` 0.50, `dimension-span` 0.75, `dimension-counts` 0.50. Weight 3.25. Declared credit 0. The general dependence proof alone retains 0.50. The separate column-space rank rule can also answer `dimension-plane` and `dimension-span`. | **≥17.25 / 17** without giving any dimension in item 3; **≥18.75 / 17** with the two rank answers |
+| `ec7fa52b` | Substantive independence proof for the chosen original columns | `colbasis-independent` 3.75. Without the proof, at most 0.50 remains. A valid minor or pivot proof establishes the named property itself. | 16.75 / 17 |
+| `ec7fa52b` | Substantive spanning proof for the chosen original columns | `colbasis-spanning` 3.75. Without the proof, at most 0.50 remains. A single argument establishing both column properties earns both entries. | 16.75 / 17 |
+| `3667f9bd` | Justified basis of the original nullspace | `null-basis` 2.50, `null-dimension` 0.25, `null-other` 0.75, `null-backward` 0.25, `null-construct` 0.25. Weight 4. Rank–nullity, the coordinates and combination, and the construction from supplied vectors retain 0.75. A justified second basis would itself supply a basis of the original nullspace. | 16.75 / 17 |
+| `3667f9bd` | Four-space classification of a rectangular matrix and its dimensions | `four-spaces` 1, `four-colbasis` 0.25, `four-dimensions` 1.25, `four-backward` 1, `four-invertible` 0.25, `four-refuse` 0.25. Weight 4. The original-column basis, invertible square case and refusal by dimension count retain 0.75. | 16.75 / 17 |
+| `3667f9bd` | Row-space basis from $R$ and coefficients read at the pivots | `row-reduce` 1.50, `row-same` 0.25, `row-combination` 1.75, `row-backward` 0.25. Weight 3.75. The two space comparisons together retain 0.25, and solving for the backward coefficients retains 0.25. | 16.75 / 17 |
+| `3667f9bd` | Complete left-nullspace basis justified from the paired row of the learner’s own complete $E$ | `left-e` 0.25, `left-basis` 3.75. Weight 4. A complete $E$ and a kernel obtained without the row link retain at most $0.25+0.50$. An incomplete $E$ with a justified tracked direction retains at most $0+0.75$. The cases are mutually exclusive. | 16.75 / 17 |
+| `3667f9bd` | Both implications of solvability derived using the left-nullspace direction | `left-condition` 4. A missing implication or derivation through the direction retains at most 0.75. An equation and an individual example alone retain at most 0.50. | 16.75 / 17; 16.50 / 17 for the example alone |
+
+## Findings that block confirmation
+
+1. **`ec7fa52b` · `independence-four` · certain.** Item 1 explicitly asks for a proof from the shape of the matrix, without elimination. Its four columns lie in $\mathbb R^3$. An independent set in that space has at most three members, so the four columns are dependent. This answers the question for **every** fourth vector using the dimension goal `5f240566`. The task does not ask for a zero combination or a free-variable argument in this subquestion. It expressly asks for a combination in the next one. Leaving the other four independence entries blank gives $20-3.25+0.50=17.25$. **Fix:** credit the shape-and-dimension proof, include its 0.50 in the omission trial, and place enough weight on the subquestions that actually demand a relation or a trivial-kernel proof.
+
+2. **`ec7fa52b` · `basis-plane`, `basis-choose`, `basis-complete` · certain.** Item 2 gives $P$ as a plane spanned by $u_1,u_2$. Two generators of a two-dimensional space form a basis. That is a complete answer to the first question. The explicit instruction to identify both properties applies to the following question about $\mathbb R^3$. The changed refusal in `basis-plane` would deny credit for the dimension theorem if applied literally.
+
+   The same theorem answers `basis-choose`. At $k=-3$, take the pairs $\{u_1,u_2\}$ and $\{u_1,u_3\}$. The first spans by the premise. For the second, $u_3=u_2-2u_1$ and $u_2=2u_1+u_3$ establish equality of spans. Each pair consists of two generators of a plane, and a three-element set cannot be a basis of that plane. This supplies every requested answer without separately testing the two basis properties. With the already accepted matrix check for $w$, the script retains $1+0.75+0.75=2.50$, giving $20-4+2.50=18.50$. **Fix:** accept the dimension theorem in both steps, count those points in the trial, and protect the two-property test in `basis-outside` and `basis-properties`, where the task expressly asks for it.
+
+3. **`ec7fa52b` · `dimension-three`, `dimension-plane`, `dimension-span` · certain.** The shortest counterexample leaves every numerical dimension answer in item 3 blank. Write any three vectors in $P$ as the columns of $[u_1\ u_2]M$, where $M$ is a $2\times3$ matrix of coefficients. Its homogeneous system has a free variable, so some $x\ne0$ satisfies $Mx=0$. Hence $[u_1\ u_2]Mx=0$, a dependence of the three vectors. This covers arbitrary vectors. The rubric’s refusal concerns elimination on three *particular* vectors. In both languages the instruction to use the dimension applies to the preceding question about $u_1+u_2$ and $u_1-u_2$. The general proof earns the full 0.50 for `dimension-three`, giving $17.25$.
+
+   The column-space goal `69f6c0a5` also teaches $\dim C(B)=\operatorname{rank}B$. The first two components of $u_1,u_2$ give a minor of determinant $3$, so their column rank is two. For the three-column matrix the echelon diagonal is $1,3,k+3$, giving rank two at $k=-3$ and three otherwise. These are complete, matrix-specific answers to `dimension-plane` and `dimension-span`. Counting those separately earnable steps gives $20-3.25+0.50+0.75+0.75=18.75$. **Fix:** include the general free-variable proof and the column-rank answers in the omission trial. Put the protected weight on work that requires dimension reasoning, including `dimension-basis`, where the learner is explicitly instructed to use it.
+
+4. **`ec7fa52b` · the three corresponding `omissionTrials` and scoring records · certain.** The TypeScript file contains all ten U6 trials. Their step IDs and specified credits match the manifest. The test calculates the score using the supplied credit, so it cannot detect an omitted correct method. With the declared inputs, the aggregate reproduces as 38 qualifying assessments, 153 performances, 115 distinct named goals and 34 quarter-point margins among the 66 performances through Part I. At `8865194652`, 36 assessments qualified and four goals lacked a holding performance. The blanket claim in `closing-tasks.md`, `assessment-omissions.md` and `unit-6-quality.md` that every current U6 omission actually stops at 16.75 fails the three script checks above. **Fix:** update the affected allowances, weights, trials and records together, retaining the numerical distinction between a blank group and a learner who can answer part of it using another goal.
+
+## Resolved findings and checks
+
+- **`3667f9bd` · `null-dimension`, `null-backward`, `null-construct` · certain.** The first two rows of $A$ are independent by their minor of determinant $3$, and the third row is the second minus twice the first. Thus $r=2$ and $\dim N(A)=4-2=2$ without finding a nullspace basis. Both languages now award the 0.25. Together with 0.25 for the coordinates and combination and 0.25 for the construction in item 5, this reproduces the revised allowance exactly.
+
+- **`3667f9bd` · `row-combination`, `row-backward`, `row-same` · certain.** With coefficients $a,b$ on the two nonzero rows of $R$, the last two coordinates give $2a-b=5$ and $-a+3b=-5$. Thus $a=2$, $b=-1$, and the first two coordinates give $(2,t)=(2,-1)$. Both languages award this solution the full 0.25. For the separate question about row 2 of $A$, both task texts explicitly require reading its coefficients at the pivots, supporting the restriction in `row-combination`. The joined `row-same` still asks for the row-space proof and a column witnessing the different column spaces.
+
+- **`3667f9bd` · `left-rows`, `left-e`, `left-basis`, `left-condition` · certain.** The second join preserves the check of the row relation, the explanation of left multiplication, the combination with first coefficient $6$ and its uniqueness. Item 4 explicitly requires tracking the operations, reading from the learner’s complete $E$ and deriving the solvability condition with the resulting vector. The caps protect those named demands. A proof of sufficiency by constructing a solution or comparing dimensions remains eligible. The final uniqueness question permits a direct solution for the coefficients.
+
+- **Both tasks · task texts, bilingual scoring and minor slips · certain.** In both languages the task fields match `8865194652` exactly. Removing the opening principle and its following blank line reproduces the old solution fields exactly. The German and English scoring texts agree on the relevant mathematical demands, including the three alternative-method findings. Complete work showing all the required mathematics with two independent half-point slips retains at least $20-0.50-0.50=19$. I found no changed step that imposes a further automatic deduction for either slip. The ceilings above follow the published convention excluding unquantified credit for merely beginning a performance. In particular, I assigned no extra fraction of `null-basis` for calculating special solutions alone, or of `row-reduce` for calculating $R$ alone.
+
+- **Both tasks · historical scores and the two mixed omissions · certain.** For `ec7fa52b`, the old basis trial with just `basis-complete` retained gives $20-3.25+0.75=17.50$. Either missing original-column proof gives $20-4+0.50=16.50$. For `3667f9bd`, the old nullspace group gives $20-3.50+0.50+0.25=17.25$, rising to 17.75 with the dimension proof. The old four-space group gives $20-3.25+0.50=17.25$ for the refusal, rising to 17.75 with the invertible case, before any unquantified column-basis credit. The old row-space group gives $20-3.25+0.50=17.25$, then 17.75 with equality of row spans and 18.25 with the backward solve. The two old left-basis cases give $20-5+1.25+0.50=16.75$ and $20-5+0.50+1=16.50$. One missing solvability implication gives $20-4.50+1.25=16.75$.
+
+| Task | Mixed omission in the record | Loss at `8865194652` | Current loss | Score before → current |
+|---|---|---:|---:|---:|
+| `ec7fa52b` | `dimension-span`, `dimension-counts`, `colbasis-pivots`, `colbasis-echelon`, `colbasis-pairs`, `colbasis-backward` | $0.75+0.50+0.50+0.50+0.25+0.75=3.25$ | $0.75+0.50+0.25+0.50+0.25+0.75=3$ | 16.75 → **17** |
+| `3667f9bd` | `null-other`, `null-backward`, `four-invertible`, `four-refuse`, both space comparisons, `row-backward`, and both parts now joined in `left-rows` | $0.75+0.50+0.50+0.50+0.50+0.50+0.50+0.25+0.25=4.25$ | $0.75+6(0.25)=2.25$ | 15.75 → **17.75** |
+
+Both mixed-omission records are correct for the specified scripts. The links to the first reading and correction reading resolve. The second-correction link names the designated destination for this report.
+
+## Small wording and notation points
+
+- **`3667f9bd` · `left-rows` · certain.** The multiplier $3$ applies to the reference direction $(2,-1,1)$. For a learner who tracked the equally valid direction $(-2,1,-1)$, the multiplier is $-3$ and the final coefficients are still $(6,-3,3)$. The follow-through sentence permits this. Writing the multiplier as $6/y_1$, with $3$ as the reference example, would make that explicit in both languages.
+- **`3667f9bd` · `left-rows` in the records and the TypeScript omission comments · certain.** The changed learner-facing algebraic expressions use TeX delimiters. The two changed Markdown records still write “weight 6” in prose, where $6$ is a mathematical coefficient. The new TypeScript comments also use plain-text variables and `4 x 3`. For literal compliance across every changed text, write the coefficient as `$6$` and delimit the expressions in those comments. Column indices, step counts and scoring amounts identify rubric data.
+
+Result: not confirmed
