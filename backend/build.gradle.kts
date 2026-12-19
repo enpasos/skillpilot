@@ -112,6 +112,37 @@ tasks.test {
             else filter.includeTestsMatching(selector)
         }
     }
+    // Apply the shard to class files. Additional TestFilter includes would broaden
+    // the existing assessment method selection instead of intersecting it.
+    providers.gradleProperty("backendTestShard").orNull?.let { shard ->
+        val partition = providers.gradleProperty("backendTestPartition").orNull
+        require(partition == "remainder" || partition == "assessment") {
+            "Backend sharding requires the remainder or assessment partition"
+        }
+        val manifest = layout.projectDirectory.file("backend-test-shards.tsv")
+        inputs.file(manifest).withPropertyName("backendTestShardSelection")
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+        inputs.property("backendTestShard", shard)
+        val rows = providers.fileContents(manifest).asText.get().lineSequence()
+            .filter { it.isNotBlank() }
+            .map { it.split('\t') }
+            .onEach { row ->
+                require(row.size == 4 && row[0] in setOf("remainder", "assessment") &&
+                    row[1].matches(Regex("[a-z][a-z-]*")) && row[1] != "default" &&
+                    (row[2].toIntOrNull() ?: 0) > 0 &&
+                    row[3].matches(Regex("""com\.skillpilot\.backend(\.[a-z]\w*)*\.[A-Z]\w*"""))) {
+                    "Invalid backend shard rule: $row"
+                }
+            }.toList()
+        require(rows.distinctBy { it[3] }.size == rows.size) { "Duplicate backend shard class" }
+        val patterns = rows.filter { it[0] == partition && (shard == "default" || it[1] == shard) }
+            .flatMap { row ->
+                val path = row[3].replace('.', '/')
+                listOf("$path.class", "$path\$*.class")
+            }
+        require(patterns.isNotEmpty()) { "Unknown or empty backend shard: $partition/$shard" }
+        if (shard == "default") exclude(patterns) else include(patterns)
+    }
     // Cached failure selectors may outlive JUnit discovery after a source edit.
     // Only the advisory preflight tolerates no matches; the full check stays strict.
     if (providers.gradleProperty("backendFailurePriorityPreflight").orNull == "true") {
