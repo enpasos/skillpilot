@@ -173,7 +173,7 @@ const chain = [{ unit: 'M', after: 'A' }, { unit: 'C', after: 'M' }]
   assert.deepEqual(show(order.hasse.filter(edge => edge.target.startsWith('deck') || edge.target === 'summary')),
     ['Q1->deck-q1[demand]', 'Q2->deck-all[closing]', 'Q2->summary[closing]'], 'the deck of Q1 follows Q1, the deck of the whole stage closes it')
   // The same data without the deck mark keeps the closing rule for every own goal.
-  const unmarked = deriveBoardOrder({ ...stage, nodes: stage.nodes.map(({ deck: _deck, ...node }) => node) })
+  const unmarked = deriveBoardOrder({ ...stage, nodes: stage.nodes.map(node => ({ ...node, deck: false })) })
   assert.deepEqual(unmarked.closingGoals, ['deck-q1', 'deck-all', 'summary'])
 }
 
