@@ -8,7 +8,7 @@ Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erpro
 
 **Kein weiterer Baustein ist abgenommen.** Im Sprint zählen weiter drei von fünf. Für zwei Bausteine steht die Entscheidung zum begründeten Verzicht auf Lernkarten aus.
 
-**Was können Lernende jetzt üben?** Bei 20 bis 26 Anwesenden zählt die 20 schon mit. Die Theaterübung zeigt, warum man am Rechner von „höchstens 26“ den Wert für „höchstens 19“ abzieht. Zwei unabhängige KI-Prüfer übertrugen das Verfahren auf neue Zahlen. Die [Bewertungsprüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md) bestätigt für alle fünf Aufgaben, dass jede Kernleistung zum Bestehen nötig ist.
+**Was können Lernende jetzt üben?** Ein Münzbeispiel im Chat zeigt, wie man am Rechner „genau zwei“ und „höchstens zwei“ unterscheidet. Zwei unabhängige KI-Prüfer übertrugen das Verfahren auf die Theaterprobe und auf neue Zahlen. Die [Bewertungsprüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md) bestätigt für alle fünf Aufgaben, dass jede Kernleistung zum Bestehen nötig ist.
 
 **Wo stockt der Weg?** AutoPilot greift der Erklärung der Streuung vor. Eine Abituraufgabe aus Q4 hält den Abschluss zur Versuchszahl in Q2 offen.
 
