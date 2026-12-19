@@ -69,9 +69,11 @@ type MapProps = {
   locationBarContainer?: HTMLElement | null
 }
 
-/** The arrow of the modelled order as the board draws it: a solid line with its head. */
-const LegendArrow = () => <svg className="lum-legend-arrow" aria-hidden="true" width="26" height="10" viewBox="0 0 26 10">
-  <path d="M0 5H18" stroke="currentColor" strokeWidth="1.5" /><path d="M17 1L25 5L17 9Z" fill="currentColor" /></svg>
+/** An arrow as the board draws it: a line with its head, solid for the order, dashed for the need of the goals. */
+const LegendArrow = ({ dashed = false }: { dashed?: boolean }) => <svg className={dashed ? 'lum-legend-arrow lum-legend-arrow--derived' : 'lum-legend-arrow'}
+  aria-hidden="true" width="26" height="10" viewBox="0 0 26 10">
+  <path d="M0 5H18" stroke="currentColor" strokeWidth={dashed ? 1.2 : 1.5} {...dashed ? { strokeDasharray: '3 2.5' } : {}} />
+  <path d="M17 1L25 5L17 9Z" fill="currentColor" /></svg>
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -644,7 +646,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
                   <LegendArrow />{label('erklärte Reihenfolge', 'declared order')}</span>}
               {dashedRelations && <span title={label('Lernziele am Ende des Pfeils brauchen Lernziele an seinem Anfang. Zwischen zwei Einheiten ist dafür noch keine Reihenfolge erklärt.',
                 'Goals at the end of the arrow need goals at its start. Between two units, no order has been declared for this yet.')}>
-                <i className="lum-legend-line lum-legend-line--derived" />{label('Bedarf der Lernziele', 'need of the goals')}</span>}
+                <LegendArrow dashed />{label('Bedarf der Lernziele', 'need of the goals')}</span>}
               {backwardCount > 0 && <span className="lum-legend-backward" title={label('Früheres braucht Späteres: Ein Ziel braucht ein Ziel aus einer Einheit, die nach seiner eigenen Einheit kommt.', 'Earlier needs later: a goal needs a goal from a unit that comes after its own unit.')}>
                 <i className="lum-legend-line lum-legend-line--backward" />{backwardCount} {label(backwardCount === 1 ? 'Rückgriff' : 'Rückgriffe', backwardCount === 1 ? 'backward dependency' : 'backward dependencies')}</span>}
             </span>}

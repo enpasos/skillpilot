@@ -5033,12 +5033,18 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   comes before them, so they hang on the last unit and each earlier unit of a
   declared chain has one outgoing arrow. The rule closes no cycle of its own
   (a goal that a child unit needs is no closing goal). The order of own goals
-  is derived and no field stores it; decks get no place from their cards yet
-  and no rule draws an arrow to a deck. One pure function holds
+  is derived and no field stores it. A card deck needs the goals of its cards
+  (Product Owner, 19 December 2026: "Auch das Einbetten der Lernkartenstapel
+  muss generell gefixt werden"): on every board it stands on it follows the
+  nodes that hold them and is a closing goal only where no node but the
+  opening holds one. The learner map draws the order on every board, a stage
+  and the top level included (Product Owner, 19 December 2026); sections a
+  learning material binds and course units that do not cover their goals keep
+  their own arrows. One pure function holds
   the rule (`app/src/utils/boardOrder.ts`) for the validator, the learner map
   and the goal book, whose page order must be a linear extension of the order
-  on every board (`GBU-011`). For the Gymnasium the rule runs as a report only
-  (`npm --prefix app run report:board-order`). See Graph Definition §11.5.
+  on every board (`GBU-011`). For the Gymnasium the checks run as a report
+  only (`npm --prefix app run report:board-order`). See Graph Definition §11.5.
 - **Unit validator (12 November 2026).** `npm --prefix app run
   validate:learning-units` enforces R1, R3 and R4 plus the declaration rules
   fail-closed for every learning unit in the canonical landscapes and runs in

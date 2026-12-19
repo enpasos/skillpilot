@@ -12,6 +12,8 @@ export interface LearnerMapUnitIdentity {
   label?: string
   /** A tree node shown as a unit that is no learning unit (a section without any regular target). */
   presentationGroup?: true
+  /** A section that a learning material binds: its board keeps the material's opening and guided study order. */
+  materialBound?: true
   /** A learning unit of a view section (every section with a regular target, 3 December 2026): its board
    * starts at this own opening. */
   openingGoalId?: string
@@ -780,12 +782,22 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   // rule generate. An arrow that follows from a longer path is dropped. Order between a child unit and an
   // own goal is drawn like the declared order, also where only the closing rule puts the goal behind the
   // unit. On every board the opening leads to the nodes nothing else precedes (Product Owner, 2 December
-  // 2026: the opening always marks the start). A deck has no place in the order yet: no rule draws an arrow to it. Demand
+  // 2026: the opening always marks the start). A card deck follows the nodes that hold goals it needs and closes the board
+  // only where it needs none of them (`orderDecksByCardOrigins` adds the goals of its cards once they are loaded). Demand
   // against the declared order closes a cycle with it. A board with a cycle has no such order and keeps every arrow.
+  // Every board draws this order, a stage and the map's root as well (Product Owner, 19 December 2026); only a section
+  // that a learning material binds and a unit of a course that does not cover its goals keep their own arrows.
   const memberBoardOrderKeys = new Set(memberUnits.filter(unit => unit.boardOrder).map(unit => unit.key))
-  for (const [key, boardId] of unitEntryIdByKey) {
-    if (!(memberBoardOrderKeys.has(key) && memberUnitEntryIds.has(boardId)) && !declaredTreeUnitIds.has(boardId)) continue
+  // A board can stand under several keys (a section and a member unit on the same node): any of them decides.
+  const keysOfBoard = new Map<string, string[]>()
+  for (const [key, id] of unitEntryIdByKey) keysOfBoard.set(id, [...keysOfBoard.get(id) ?? [], key])
+  const materialKeys = new Set([...units.values()].filter(identity => identity.materialBound).map(identity => identity.key))
+  for (const boardId of new Set([rootId, ...unitEntryIdByKey.values()])) {
+    const keys = keysOfBoard.get(boardId) ?? []
+    if (keys.some(key => materialKeys.has(key))) continue
+    if (memberUnitEntryIds.has(boardId) && !keys.some(key => memberBoardOrderKeys.has(key))) continue
     const board = entries[boardId]
+    if (!board?.children?.length) continue
     const relations = scopeRelations[boardId] ?? []
     const forward = relations.filter(relation => !relation.backward)
     const opening = unitOpeningIds[boardId]
@@ -793,7 +805,7 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
     // Demand against the declared order is demand too: with the declared order it closes a cycle (LU-E2, as the unit
     // validator finds it), and such a board keeps the tree's order instead of hiding the contradiction.
     const order = deriveBoardOrder({
-      nodes: board.children!.map(id => ({ id, unit: isUnit(id) })),
+      nodes: board.children!.map(id => ({ id, unit: isUnit(id), ...(entries[id].kind === 'memory' ? { deck: true } : {}) })),
       after: forward.filter(relation => relation.unitOrder === 'declared').map(relation => ({ unit: relation.target, after: relation.source })),
       demand: relations.filter(relation => relation.backward || relation.unitOrder !== 'declared' || relation.provenance.length > 0),
       ...(opening !== undefined ? { openingId: opening } : {}),
@@ -809,7 +821,6 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
     for (const edge of order.hasse) {
       // A step of the order by rule alone, without demand between its two ends, has no relation yet.
       const byRule = edge.kinds.length === 1 ? edge.kinds[0] : undefined
-      if (entries[edge.target].kind === 'memory') continue
       if (byRule === 'closing') drawn.push({ source: edge.source, target: edge.target, kind: 'summary', provenance: [], unitOrder: 'closing' })
       else if (byRule === 'opening') drawn.push({ source: edge.source, target: edge.target, kind: 'unitEntry', provenance: [] })
     }
@@ -898,6 +909,66 @@ function promoteSingleGoalGroups(fixture: LearnerUnitMapFixture): LearnerUnitMap
   return { ...fixture, entries, entryPaths, scopeRelations, scopeContext,
     unitEntryIds: Object.fromEntries(Object.entries(fixture.unitEntryIds).filter(([, id]) => !representative.has(id))),
     ...(fixture.unitOpeningIds ? { unitOpeningIds: Object.fromEntries(Object.entries(fixture.unitOpeningIds).filter(([id]) => !representative.has(id))) } : {}) }
+}
+
+/**
+ * A card deck needs the goals of its cards (Graph Definition §11.5). Once its deck file is loaded, the deck
+ * follows the nodes that hold the origin goals of its cards, as demand of the board order, on every board it
+ * stands on: its home and each unit board that offers its cards. It no longer closes such a board: only the
+ * latest of these nodes leads to it. A board without a modelled order, a deck that another node needs and a deck
+ * whose cards come from no node of the board but the opening keep their arrows.
+ */
+export function orderDecksByCardOrigins<T extends LearningMapFixture & { unitOpeningIds?: Readonly<Record<string, string>> }>(
+  fixture: T, originsByDeck: ReadonlyMap<string, readonly string[]>): T {
+  const boardsOfDeck = new Map<string, string[]>()
+  for (const [boardId, entry] of Object.entries(fixture.entries)) {
+    for (const child of entry.children ?? []) {
+      if (originsByDeck.has(child)) boardsOfDeck.set(child, [...boardsOfDeck.get(child) ?? [], boardId])
+    }
+  }
+  let scopeRelations = fixture.scopeRelations
+  for (const [deckId, origins] of originsByDeck) for (const boardId of boardsOfDeck.get(deckId) ?? []) {
+    if (fixture.entries[deckId]?.kind !== 'memory' || !fixture.entries[boardId]?.boardOrder) continue
+    const relations = scopeRelations?.[boardId] ?? []
+    if (relations.some(relation => relation.source === deckId)) continue
+    const opening = fixture.unitOpeningIds?.[boardId]
+    const onBoard = new Set(fixture.entries[boardId].children)
+    const holders = new Map<string, string[]>()
+    for (const goalId of origins) {
+      const goalPath = fixture.entryPaths?.[goalId] ?? []
+      const index = goalPath.indexOf(boardId)
+      const node = index >= 0 ? goalPath[index + 1] : undefined
+      if (node !== undefined && onBoard.has(node) && node !== deckId && node !== opening) holders.set(node, [...holders.get(node) ?? [], goalId])
+    }
+    if (!holders.size) continue
+    const into = relations.filter(relation => relation.target === deckId && !relation.backward)
+    const needed = into.filter(relation => relation.unitOrder !== 'closing' && relation.kind !== 'unitEntry' && relation.source !== opening)
+    const rest = relations.filter(relation => !into.includes(relation))
+    const successors = new Map<string, string[]>()
+    for (const relation of rest) if (!relation.backward) successors.set(relation.source, [...successors.get(relation.source) ?? [], relation.target])
+    const reaches = (from: string, to: string) => {
+      const seen = new Set<string>(), pending = [...successors.get(from) ?? []]
+      while (pending.length) {
+        const next = pending.pop()!
+        if (next === to) return true
+        if (!seen.has(next)) { seen.add(next); pending.push(...successors.get(next) ?? []) }
+      }
+      return false
+    }
+    const sources = [...new Set([...holders.keys(), ...needed.map(relation => relation.source)])]
+    const latest = sources.filter(source => !sources.some(other => other !== source && reaches(source, other)))
+    const drawn = latest.map((source): LearningMapRelation => {
+      const known = needed.find(relation => relation.source === source)
+      const provenance = (holders.get(source) ?? []).map(goalId => ({ requiredGoalId: goalId, dependentGoalId: deckId,
+        inherited: false, sourceGoalIds: [goalId], unresolved: false }))
+      return known ? { ...known, provenance: [...known.provenance, ...provenance.filter(record =>
+        !known.provenance.some(other => other.requiredGoalId === record.requiredGoalId))] }
+        : fixture.entries[source]?.kind === 'unit' ? { source, target: deckId, kind: 'summary', provenance, unitOrder: 'lifted' }
+          : { source, target: deckId, kind: 'requirement', provenance }
+    })
+    scopeRelations = { ...scopeRelations, [boardId]: [...rest, ...relations.filter(relation => relation.target === deckId && relation.backward), ...drawn] }
+  }
+  return scopeRelations === fixture.scopeRelations ? fixture : { ...fixture, scopeRelations }
 }
 
 /**

@@ -161,4 +161,20 @@ const chain = [{ unit: 'M', after: 'A' }, { unit: 'C', after: 'M' }]
   assert.deepEqual([order.generators, order.cycles], [[], []])
 }
 
-console.log('Board order tests passed: the Product Owner\'s two examples, the closing goals, the six variants, cycles with a witness, lifted and supplied demand.')
+{
+  // A card deck needs the goals of its cards (Product Owner, 19 December 2026): on a stage board the deck of Q1 follows Q1,
+  // not the last half-year; a deck that needs only the opening closes the board; the opening rule alone places no deck.
+  const E: BoardOrderNode = { id: 'E', goalIds: ['e'] }, Q1: BoardOrderNode = { id: 'Q1', goalIds: ['q1'] }, Q2: BoardOrderNode = { id: 'Q2', goalIds: ['q2'] }
+  const stage: BoardOrderInput = { nodes: [{ id: 'open' }, E, Q1, Q2, { id: 'deck-q1', deck: true }, { id: 'deck-all', deck: true }, { id: 'summary' }],
+    after: [{ unit: 'Q1', after: 'E' }, { unit: 'Q2', after: 'Q1' }], openingId: 'open',
+    requiresOf: requiresOf({ e: ['open'], 'deck-q1': ['q1', 'e'], 'deck-all': ['open'], summary: ['q1'] }) }
+  const order = deriveBoardOrder(stage)
+  assert.deepEqual(order.closingGoals, ['deck-all', 'summary'], 'a deck that needs a goal of a node is no closing goal; another own goal still is')
+  assert.deepEqual(show(order.hasse.filter(edge => edge.target.startsWith('deck') || edge.target === 'summary')),
+    ['Q1->deck-q1[demand]', 'Q2->deck-all[closing]', 'Q2->summary[closing]'], 'the deck of Q1 follows Q1, the deck of the whole stage closes it')
+  // The same data without the deck mark keeps the closing rule for every own goal.
+  const unmarked = deriveBoardOrder({ ...stage, nodes: stage.nodes.map(node => ({ ...node, deck: false })) })
+  assert.deepEqual(unmarked.closingGoals, ['deck-q1', 'deck-all', 'summary'])
+}
+
+console.log('Board order tests passed: the Product Owner\'s two examples, the closing goals, the six variants, cycles with a witness, lifted and supplied demand, card decks.')
