@@ -1,0 +1,43 @@
+# Evidence for M9 · The learning holds
+
+This folder holds the recorded evidence of the Linear Algebra course for M9: criteria 1, 3, 4 and 5 of each building block, and the walk of the whole path. The criteria are defined in [M9 · The learning holds](../../../../../../docs/concept/curriculum-quality-and-human-trial.en.md#sec-qa-learning-quality-m9).
+
+- `review.json` is the register. `npm --prefix app run report:building-block-quality` evaluates it into `docs/qa-ci/status/building-block-quality-status.json`, and CI keeps that report current.
+- A record binds the SHA-256 of its file and the digests of the block that was read, so a changed block or file loses its evidence.
+- Criterion 2 is computed from `../../indispensable-performances.json`; [closing-tasks.md](closing-tasks.md) explains it.
+- `app/scripts/recordBuildingBlockEvidence.ts` writes the records.
+
+## Readings of the path (criterion 1) and of the level (criterion 3)
+
+**Reader.** Claude Sonnet 5.5 (`claude-sonnet-5-5`). It took no part in building the course; Claude Opus 5.5, Claude Fable 5.2 and Codex (GPT) built it. The Product Owner chose one independent reviewer for all criteria on 19 December 2026.
+
+**Packets.** `app/scripts/buildingBlockPacket.ts` writes three parts per block, outside the repository:
+- part A, what the learner has;
+- part B, what the grader has: model solution, scoring, indispensable performances and cards;
+- the full texts of the prior knowledge.
+
+Its digests are those of the central report.
+
+**Calls.** Each call runs `claude -p` without tools, in a fresh empty directory, at effort high.
+- Path:
+  1. Call 1 gives part A only, and the reader solves the closing task.
+  2. Call 2 gives part A, the answer of call 1 and part B. The reader compares, grades fairly and checks small errors and the indispensable performances.
+  3. Call 3 compares the German and the English edition.
+- Level: one call. It gives the closing task with its solution and scoring, the exam problems it links and the published MIT 18.06 Spring 2010 exams. The exams are extracted outside the repository and only named, never quoted. The prompt states their format as the course pages give it.
+
+**Verdicts.** Every remark carries one label:
+- *blocking*: the path cannot be walked with what is taught, or the task does not prove the skill;
+- *fix*: a correct answer can lose points, an asked result is unscored, a rule is ambiguous, a convention is unstated, there is an error, or the languages diverge;
+- *note*: everything else.
+
+A reading is confirmed only without blocking items. A path reading is recorded only if both editions are equivalent. Each file keeps the reader's answers unedited, and every answer passes a check for wording shared with the exam texts.
+
+## Wave 1, 19 December 2026
+
+Wave 1 read 36 blocks. It left out the two U6 blocks, whose scoring was being corrected.
+
+- Every path and level verdict is confirmed, and no item is blocking.
+- The level is comparable in 16 blocks and above in 20.
+- Both editions are equivalent in 34 blocks. The path readings of `u1` and `u13-svd` found a divergence; they are kept here and not recorded.
+
+The fix items are worked through in one content batch, and every block it changes is read again.

@@ -1,0 +1,184 @@
+// SPDX-License-Identifier: Apache-2.0
+/**
+ * Records one piece of M9 evidence in the register of a course built with units
+ * (docs/concept/curriculum-quality-and-human-trial.en.md, section 1.6; reviews/building-blocks/review.json).
+ *
+ *   tsx scripts/recordBuildingBlockEvidence.ts --unit <unitId> --criterion <path|level|chat|acceptance|walk>
+ *     --file <name in reviews/building-blocks/> --result <confirmed|not confirmed> --reader <who read or ran it>
+ *     --date <YYYY-MM-DD> [--auto-pilot <true|false>] [--course <landscapeId>] [--dry-run]
+ *
+ * `--auto-pilot` is required for chat runs and the whole walk and refused otherwise. The whole walk is recorded on the
+ * course's own unit. The record binds the file's SHA-256 and the digests the central report computes now
+ * (generateBuildingBlockQualityStatus): the block's contentSha256, for the path also its priorKnowledgeSha256, for the
+ * walk the courseSha256. It replaces a record with the same unit, criterion, mode and file; a file already bound to
+ * another unit, criterion or mode is refused. Records stay sorted, so the register's JSON is stable. Afterwards
+ * `npm run report:building-block-quality` writes the report.
+ */
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import type { SkillLandscape } from '../src/landscapeTypes'
+import { projectCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
+import { courses, evidenceDirectory, generateBuildingBlockQualityStatus } from './generateBuildingBlockQualityStatus'
+import type { EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+
+/** The criteria a register records, in the order of the concept; the whole walk last. */
+export const recordedCriteria = ['path', 'level', 'chat', 'acceptance', 'walk'] as const
+/** Results a reader can give. Only `confirmed` counts for M9. */
+export const evidenceResults = ['confirmed', 'not confirmed'] as const
+/** The file names the evaluator reads beside the register. */
+export const evidenceFileName = /^[a-z0-9][a-z0-9.-]*\.(?:md|json)$/
+const withMode = new Set<string>(['chat', 'walk'])
+
+export interface EvidenceInput {
+  unitId: string
+  criterion: string
+  file: string
+  /** The bytes of the recorded file; null when it is missing. */
+  bytes: Buffer | null
+  result: string
+  reader: string
+  date: string
+  autoPilot?: boolean
+}
+
+/** What the recorder binds: the digests of the current course as the report computes them. */
+export interface CurrentCourse {
+  landscapeId: string
+  courseSha256: string
+  /** The course's own unit, which carries the whole walk. */
+  rootUnitId: string
+  buildingBlocks: { unitId: string; contentSha256: string; priorKnowledgeSha256: string }[]
+}
+
+const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
+
+/** A record for the current course, or an error that names what is wrong with the input. */
+export function evidenceRecord(course: CurrentCourse, input: EvidenceInput): EvidenceRecord {
+  const criterion = input.criterion as EvidenceRecord['criterion']
+  if (!(recordedCriteria as readonly string[]).includes(criterion)) {
+    throw new Error(`Unknown criterion ${input.criterion}: give one of ${recordedCriteria.join(', ')}`)
+  }
+  if (!evidenceFileName.test(input.file) || input.file === 'review.json') {
+    throw new Error(`Invalid evidence file name ${JSON.stringify(input.file)}: lowercase letters, digits, dots and hyphens, ending in .md or .json, not the register`)
+  }
+  if (!input.bytes) throw new Error(`Missing evidence file ${input.file} in ${evidenceDirectory}/`)
+  if (!(evidenceResults as readonly string[]).includes(input.result)) {
+    throw new Error(`Unknown result ${JSON.stringify(input.result)}: give ${evidenceResults.map(entry => JSON.stringify(entry)).join(' or ')}`)
+  }
+  const reader = input.reader.trim()
+  if (!reader) throw new Error('Name the reader')
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(input.date) ? new Date(`${input.date}T00:00:00Z`) : null
+  if (!day || Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== input.date) {
+    throw new Error(`Invalid date ${JSON.stringify(input.date)}: give YYYY-MM-DD`)
+  }
+  if (withMode.has(criterion) !== (input.autoPilot !== undefined)) {
+    throw new Error(withMode.has(criterion) ? `${criterion} needs --auto-pilot true or false` : `${criterion} takes no --auto-pilot`)
+  }
+  let contentSha256: string
+  let priorKnowledgeSha256: string | undefined
+  if (criterion === 'walk') {
+    if (input.unitId !== course.rootUnitId) throw new Error(`The whole walk is recorded on the course's own unit ${course.rootUnitId}`)
+    contentSha256 = course.courseSha256
+  } else {
+    const block = course.buildingBlocks.find(entry => entry.unitId === input.unitId)
+    if (!block) throw new Error(`${input.unitId} is no building block of ${course.landscapeId}`)
+    contentSha256 = block.contentSha256
+    if (criterion === 'path') priorKnowledgeSha256 = block.priorKnowledgeSha256
+  }
+  // The field order of EvidenceRecord, so that the register reads the same however it was written.
+  return {
+    unitId: input.unitId, criterion,
+    ...(input.autoPilot === undefined ? {} : { autoPilot: input.autoPilot }),
+    file: input.file, sha256: sha(input.bytes), contentSha256,
+    ...(priorKnowledgeSha256 ? { priorKnowledgeSha256 } : {}),
+    result: input.result, reader, date: input.date,
+  }
+}
+
+const modeRank = (autoPilot: boolean | undefined) => autoPilot === undefined ? 0 : autoPilot ? 2 : 1
+const byCodeUnit = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0
+const sameKey = (a: EvidenceRecord, b: EvidenceRecord) => a.unitId === b.unitId && a.criterion === b.criterion && a.autoPilot === b.autoPilot
+
+/** The register with the record in place of one with the same unit, criterion, mode and file, sorted. */
+export function upsertEvidence(register: EvidenceRegister, record: EvidenceRecord): EvidenceRegister {
+  const elsewhere = register.records.find(entry => entry.file === record.file && !sameKey(entry, record))
+  if (elsewhere) {
+    throw new Error(`${record.file} already records ${elsewhere.criterion}${elsewhere.autoPilot === undefined ? '' : elsewhere.autoPilot ? ' with AutoPilot' : ' without AutoPilot'} of ${elsewhere.unitId}`)
+  }
+  const records = [...register.records.filter(entry => !(sameKey(entry, record) && entry.file === record.file)), record]
+    .sort((a, b) => byCodeUnit(a.unitId, b.unitId)
+      || recordedCriteria.indexOf(a.criterion) - recordedCriteria.indexOf(b.criterion)
+      || modeRank(a.autoPilot) - modeRank(b.autoPilot) || byCodeUnit(a.file, b.file))
+  return { schemaVersion: 1, landscapeId: register.landscapeId, records }
+}
+
+function parseArgs(args: string[]) {
+  const options: Record<string, string> = {}
+  let dryRun = false
+  const known = new Set(['--unit', '--criterion', '--file', '--result', '--reader', '--date', '--auto-pilot', '--course'])
+  for (let index = 0; index < args.length; index++) {
+    const flag = args[index]
+    if (flag === '--dry-run') { dryRun = true; continue }
+    if (!known.has(flag)) throw new Error(`Unknown argument: ${flag}`)
+    const value = args[++index]
+    if (value === undefined || value.startsWith('--')) throw new Error(`${flag} requires a value`)
+    if (flag in options) throw new Error(`${flag} is given twice`)
+    options[flag] = value
+  }
+  for (const flag of ['--unit', '--criterion', '--file', '--result', '--reader', '--date']) {
+    if (!options[flag]) throw new Error(`Give ${flag}`)
+  }
+  const mode = options['--auto-pilot']
+  if (mode !== undefined && mode !== 'true' && mode !== 'false') throw new Error('--auto-pilot must be true or false')
+  return { options, dryRun, autoPilot: mode === undefined ? undefined : mode === 'true' }
+}
+
+function main() {
+  const { options, dryRun, autoPilot } = parseArgs(process.argv.slice(2))
+  const status = generateBuildingBlockQualityStatus()
+  const wanted = options['--course']
+  const rows = status.courses.filter(row => !wanted || row.landscapeId === wanted)
+  if (rows.length !== 1) throw new Error(wanted ? `No course ${wanted} in the report` : 'Several courses: give --course <landscapeId>')
+  const row = rows[0]
+  const source = courses[status.courses.indexOf(row)]
+  const catalog = JSON.parse(readFileSync(join(root, source.directory, source.catalog), 'utf8')) as SkillLandscape
+  assert.equal(catalog.landscapeId, row.landscapeId)
+  const roots = projectCatalogLearningUnits(catalog as never).units.filter(unit => !unit.parentUnitId)
+  const directory = join(root, source.directory, evidenceDirectory)
+  const path = join(directory, options['--file'])
+  const bytes = evidenceFileName.test(options['--file']) && existsSync(path) ? readFileSync(path) : null
+  const record = evidenceRecord({ ...row, rootUnitId: roots.length === 1 ? roots[0].id : '' }, {
+    unitId: options['--unit'], criterion: options['--criterion'], file: options['--file'], bytes,
+    result: options['--result'], reader: options['--reader'], date: options['--date'], autoPilot,
+  })
+  const registerPath = join(directory, 'review.json')
+  const register: EvidenceRegister = existsSync(registerPath)
+    ? JSON.parse(readFileSync(registerPath, 'utf8')) : { schemaVersion: 1, landscapeId: row.landscapeId, records: [] }
+  if (register.schemaVersion !== 1 || register.landscapeId !== row.landscapeId) throw new Error(`${registerPath} belongs to another course or schema`)
+  const next = upsertEvidence(register, record)
+  console.log(JSON.stringify(record, null, 2))
+  if (dryRun) { console.log('Dry run: the register is unchanged.'); return }
+  writeFileSync(registerPath, JSON.stringify(next, null, 2) + '\n')
+  // The effect as the report reads it.
+  const after = generateBuildingBlockQualityStatus().courses.find(entry => entry.landscapeId === row.landscapeId)!
+  const result = record.criterion === 'walk' ? after.walk
+    : after.buildingBlocks.find(block => block.unitId === record.unitId)!.criteria[record.criterion]
+  console.log(`${record.criterion} of ${record.unitId}: ${result.met ? 'met' : 'not met'}${result.findings.length ? ' · ' + JSON.stringify(result.findings) : ''}`)
+  console.log(`${after.awardedBlocks} of ${after.blocks} building blocks on M9 · `
+    + Object.entries(after.metPerCriterion).map(([criterion, count]) => `${criterion} ${count}`).join(' · ')
+    + '. Run npm --prefix app run report:building-block-quality to write the report.')
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    main()
+  } catch (error) {
+    console.error(`recordBuildingBlockEvidence: ${error instanceof Error ? error.message : String(error)}`)
+    process.exitCode = 2
+  }
+}
