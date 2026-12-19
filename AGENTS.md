@@ -74,6 +74,12 @@ groups blocks. This rule holds for every subject and course.
   learning there begins with its first goal.
 - **Stages, grades and semesters** order a course in time. They need no
   question, connecting block or opening.
+- **One folder per shared period** (19 December 2026). On a combined map,
+  show E1 once with the blocks of both Mathematics and Physics. Filtering by
+  subject keeps the learner in E1. Apply this to stages, grades and semesters
+  with the same start and end on the selected timeline. A full year and its
+  first semester remain distinct. Preserve each subject's section IDs,
+  learning order, plan bindings and results.
 
 Apply the rule to new cuts and whenever an existing cut is revised. It is
 built in the Linear Algebra course and decided for all others. Existing
