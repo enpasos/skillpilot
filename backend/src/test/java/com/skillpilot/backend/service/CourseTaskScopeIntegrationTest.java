@@ -1332,6 +1332,44 @@ class CourseTaskScopeIntegrationTest {
         }
     }
 
+    @Test
+    void q3CorrectionsKeepThePlanAndExamPassesOnTheirOriginalEditions() throws Exception {
+        String id = courseChangingLearner(MATHEMATICS, "DE-HE", "SekII", "LK");
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = day.with(DayOfWeek.MONDAY);
+        String shared = "77940875-ad1e-5272-9002-3ca9db810a18";
+        var old = List.of(CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK, CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
+        var current = List.of(CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK);
+        learningPlans.upsert(id, MATHEMATICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q3",
+                List.of(unfocusedBlock("q3", monday, List.of(shared)))), day);
+        storeCapturedBlocks(id, MATHEMATICS, List.of(unfocusedBlock("q3", monday, List.of(shared, old.get(0), old.get(1)))));
+        var row = storedRow(id, MATHEMATICS);
+        var owner = learners.findById(id).orElseThrow();
+        for (String task : old) {
+            var revision = AssessmentMaterialRevision.of(landscapes.getGoalDefinition(task).getExamData());
+            masteries.saveAndFlush(new Mastery(owner, task, 1.0));
+            transactions.executeWithoutResult(status -> examPasses.record(id, task, revision, 10., 20., 10.));
+        }
+        var receipts = old.stream().map(task -> examPasses.findForGoal(id, task).getFirst()).toList();
+        for (String course : List.of("GK", "LK")) {
+            changeCourse(id, MATHEMATICS, course);
+            var plan = learningPlans.getPlan(id, MATHEMATICS, day);
+            assertThat(plan.stale()).isFalse();
+            assertThat(plan.blocks()).singleElement().satisfies(block -> assertThat(block.atomicGoalIds()).containsExactly(shared));
+            assertThat(storedRow(id, MATHEMATICS)).isEqualTo(row);
+            var open = learnerService.getPlanningScope(id, MATHEMATICS).openAtomicGoalIds();
+            assertThat(open).doesNotContainAnyElementsOf(old);
+            if (course.equals("LK")) assertThat(open).containsAll(current);
+            else assertThat(open).doesNotContainAnyElementsOf(current);
+            var mastery = learnerService.getMastery(id);
+            for (int i = 0; i < old.size(); i++) {
+                assertThat(mastery).containsEntry(old.get(i), 1.0).doesNotContainKey(current.get(i));
+                assertThat(examPasses.findForGoal(id, old.get(i))).containsExactly(receipts.get(i));
+                assertThat(examPasses.findForGoal(id, current.get(i))).isEmpty();
+            }
+        }
+    }
+
     @ParameterizedTest
     @CsvSource({"DE-HE,LK", ",GK", "DE-BE,LK"})
     void historicalComplexPlansRetainTheCapturedTaskWithoutOfferingOrSubstitutingIt(String land, String first)

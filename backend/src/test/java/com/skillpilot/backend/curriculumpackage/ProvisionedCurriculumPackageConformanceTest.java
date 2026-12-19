@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:e7f4996d29a5a438ac0c06068f2c1e4f03fbff809310e404ae37cba86da8198c");
+                .isEqualTo("sha256:fc91f7bcf0e68ab1b57587440c9b298369f664d302fe204f9e1a976453c76d4b");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -100,7 +100,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.artifactsByRole().get("quality-evidence"))
                 .singleElement()
                 .satisfies(artifact -> assertThat(artifact.runtimeRequired()).isFalse());
-        assertThat(snapshot.definitionCount()).isEqualTo(2930);
+        assertThat(snapshot.definitionCount()).isEqualTo(2932);
 
         PackageCompositionViewState compositionViews = PackageCompositionViewState.load(snapshot, mapper);
         assertThat(compositionViews.generationSha256()).isEqualTo(snapshot.generationSha256());
@@ -134,7 +134,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 mapper);
         assertThat(domainState.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(domainState.landscapes()).hasSize(1);
-        assertThat(domainState.landscapeIdByGoalId()).hasSize(1343);
+        assertThat(domainState.landscapeIdByGoalId()).hasSize(1345);
         // Reading coordinates precedes arithmetic. Interpreting a translation is a separate goal.
         String coordinates = "b2fab23f-4b80-5f94-97a8-4e821a1bb642";
         String arithmetic = "22b66c1e-50b1-505f-a388-c39131a4e1c3";

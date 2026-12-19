@@ -75291,9 +75291,9 @@
       "contains": [
         "77940875-ad1e-5272-9002-3ca9db810a18",
         "9cf020ee-4f6b-554e-97d6-eca3e2aabe99",
-        "99e45593-8509-5f51-832e-39ed2a9c10d9",
+        "76f38b00-03a8-5afd-8bc8-f737abbb30cb",
         "3c8c4a64-f6d0-5eaf-b35a-d97c8566ee3b",
-        "c83dc2d1-f44f-5fae-86ce-280c68c3c55e",
+        "a03dc5af-44b4-53a6-9d82-fa5103d69374",
         "3f884dbe-108c-57eb-80cc-836bc4c79c9e",
         "14e40ac8-9666-5bf5-a011-870d62b8e597",
         "6644a4dc-a773-525f-a382-5e1e3c592b4f"
@@ -75562,23 +75562,9 @@
       ],
       "contains": [],
       "examples": [],
-      "applicability": {
-        "jurisdiction": [
-          "DE-BB",
-          "DE-BE",
-          "DE-BW",
-          "DE-HB",
-          "DE-HE",
-          "DE-HH",
-          "DE-MV",
-          "DE-NI",
-          "DE-NW",
-          "DE-RP",
-          "DE-SL",
-          "DE-SN",
-          "DE-ST",
-          "DE-TH"
-        ]
+      "extendedData": {
+        "applicabilityProjection": "excluded",
+        "applicabilityMappingInheritance": "boundary"
       },
       "examData": {
         "reviewStatus": "released",
@@ -75761,23 +75747,9 @@
       ],
       "contains": [],
       "examples": [],
-      "applicability": {
-        "jurisdiction": [
-          "DE-BB",
-          "DE-BE",
-          "DE-BW",
-          "DE-HB",
-          "DE-HE",
-          "DE-HH",
-          "DE-MV",
-          "DE-NI",
-          "DE-NW",
-          "DE-RP",
-          "DE-SL",
-          "DE-SN",
-          "DE-ST",
-          "DE-TH"
-        ]
+      "extendedData": {
+        "applicabilityProjection": "excluded",
+        "applicabilityMappingInheritance": "boundary"
       },
       "examData": {
         "reviewStatus": "released",
@@ -94906,7 +94878,9 @@
         "2f626446-4b32-5674-a687-9cd754bdfede",
         "ec707244-9dde-510c-8c1e-955f23016231",
         "af7905d0-e684-5ea3-99ac-8a045455370e",
-        "a8525adc-fad3-53f5-953f-213bd37b09e8"
+        "a8525adc-fad3-53f5-953f-213bd37b09e8",
+        "99e45593-8509-5f51-832e-39ed2a9c10d9",
+        "c83dc2d1-f44f-5fae-86ce-280c68c3c55e"
       ],
       "requires": [],
       "weight": 1,
@@ -102440,6 +102414,228 @@
         "solutionContent": "**A** · Bei $n$ Samen sei $X$ die Zahl der Keimlinge. Mit $X\\sim B(n,0{,}28)$ ist die Chance auf mindestens drei\n\n$$g(n)=1-\\sum_{j=0}^2\\binom nj\\,0{,}28^j\\,0{,}72^{n-j}.$$\n\nMit 17 Samen erhalte ich $g(17)\\approx0{,}894177$, mit 18 Samen $g(18)\\approx0{,}915805$. Ein zusätzlicher Samen kann einen schon erreichten Erfolg nicht rückgängig machen. Damit genügen erstmals 18. Drei Tüten enthalten nur 15 Samen. Vier Tüten liefern 20 Samen, davon darf ich höchstens zwei zurücklegen. Die 90 Prozent sind ein Ziel für die Chance. Weniger als drei Keimlinge sind weiter möglich.\n\n**B** · Die Wahrscheinlichkeit, dass kein Samen keimt, ist $(1-p)^7$. Also brauche ich $1-(1-p)^7\\ge0{,}8$. Die linke Seite wächst mit $p$. Bei 20 Prozent beträgt sie $0{,}7902848$, bei 21 Prozent rund $0{,}807961$. Eine Behandlung genügt also ab 21 Prozent Keimwahrscheinlichkeit. Selbst die beste lieferbare Behandlung bleibt mit 19 Prozent unter der Grenze von 21 Prozent. Keine der drei Behandlungen reicht aus. Ohne die Beschränkung auf ganze Prozent läge die Grenze bei $1-\\sqrt[7]{0{,}2}\\approx0{,}205403$.\n\n**C** · Eine Grenze von neun gefleckten Äpfeln würde in rund $92{,}31\\,\\%$ der Stichproben zur direkten Freigabe führen. Diese Grenze ist zu streng. Für die Wahrscheinlichkeit einer direkten Freigabe ergibt sich\n\n$$P(X\\le 10)=P(X\\le 9)+P(X=10)\\approx 0{,}97453,$$\n\n$$P(X\\le 11)=P(X\\le 10)+P(X=11)\\approx 0{,}99367.$$\n\nMit jeder größeren Grenze kommen weitere mögliche Stichproben hinzu. Alle Grenzen bis zehn verfehlen die Vorgabe. Elf ist die kleinste zulässige Grenze. Ab zwölf Äpfeln mit Flecken folgt die genauere Untersuchung.",
         "solutionContentEn": "**A** · Let $X$ count the seedlings from $n$ seeds. With $X\\sim B(n,0.28)$ the probability of at least three is\n\n$$g(n)=1-\\sum_{j=0}^2\\binom nj\\,0.28^j\\,0.72^{n-j}.$$\n\nFor 17 seeds, $g(17)\\approx0.894177$. For 18, $g(18)\\approx0.915805$. An extra seed cannot undo a success already achieved. Thus 18 is the smallest sufficient number. Three packets hold only 15 seeds. Four hold 20, so at most two seeds can be set aside. The 90 percent target concerns the probability. Fewer than three seedlings are still possible.\n\n**B** · The probability of no germination is $(1-p)^7$. We need $1-(1-p)^7\\ge0.8$. The left side increases with $p$. At 20 percent it is $0.7902848$, and at 21 percent about $0.807961$. A treatment therefore needs a germination probability of at least 21 percent. Even the best available treatment falls short of the 21 percent threshold at 19 percent. None of the three treatments is sufficient. Without the restriction the boundary would be $1-\\sqrt[7]{0.2}\\approx0.205403$.\n\n**C** · With a limit of nine spotted apples, about $92.31\\,\\%$ of samples would lead to immediate clearance. This is too strict. The probabilities of immediate clearance are\n\n$$P(X\\le 10)=P(X\\le 9)+P(X=10)\\approx 0.97453,$$\n\n$$P(X\\le 11)=P(X\\le 10)+P(X=11)\\approx 0.99367.$$\n\nIncreasing the limit adds possible samples to the event. Every limit up to ten falls short. Eleven is the smallest admissible limit. Twelve or more spotted apples trigger further inspection."
       }
+    },
+    {
+      "id": "76f38b00-03a8-5afd-8bc8-f737abbb30cb",
+      "title": "Hypothesentests durchführen und bewerten",
+      "description": "Die lernende Person kann eine Q3-Klausuraufgabe zu Hypothesentests selbstständig lösen, Testentscheidungen begründen und die Aussagekraft fachlich bewerten.",
+      "weight": 1,
+      "tags": [
+        "GK",
+        "LK",
+        "Practice",
+        "Assessment"
+      ],
+      "dimensionTags": {
+        "framework": "hessen-kc-2024",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K2",
+          "K3",
+          "K4",
+          "K6"
+        ],
+        "guidingIdeas": [
+          "L4",
+          "L5"
+        ],
+        "phase": "Q3"
+      },
+      "requires": [
+        "03357e70-2280-532f-b629-5dfa31dc44eb"
+      ],
+      "contains": [],
+      "examples": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "examData": {
+        "reviewStatus": "released",
+        "coveredGoalIds": [
+          "03357e70-2280-532f-b629-5dfa31dc44eb"
+        ],
+        "coveredStrands": [
+          "L4",
+          "L5"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "taskContent": "Ein Hersteller gibt an, dass höchstens $2\\,\\%$ seiner Sensoren defekt sind. In einer Zufallsstichprobe von 400 Sensoren sind 14 defekt. Modellieren Sie die Prüfergebnisse als unabhängig, mit derselben Defektwahrscheinlichkeit $p$ für jeden Sensor. Die Zufallsgröße $X$ zählt die defekten Sensoren.\n\n1. Formulieren Sie die Nullhypothese und die Gegenhypothese für einen Test der Herstellerangabe.\n2. Bestimmen Sie die kleinste ganze Zahl $k$, für die der Test mit der Regel „Verwerfen ab $k$ Defekten“ das Signifikanzniveau von $5\\,\\%$ nach der Normalapproximation mit Stetigkeitskorrektur einhält. Begründen Sie Ihre Wahl.\n3. Entscheiden Sie anhand der Stichprobe und erklären Sie, was das Ergebnis über die Angabe des Herstellers aussagt.\n4. Eine Prüferin möchte die Grenze um einen Defekt senken, um Qualitätsmängel häufiger zu entdecken. Beschreiben Sie einen Fehler erster Art in dieser Situation. Erklären Sie am Beispiel des zusätzlich erfassten Ergebnisses, wie sich die Änderung auf das Risiko dieses Fehlers und die Teststärke bei $p=0{,}04$ auswirkt. Beurteilen Sie den Vorschlag.",
+        "solutionContent": "1. $H_0\\colon p\\le 0{,}02$ gegen $H_1\\colon p>0{,}02$. Je größer $p$ ist, desto wahrscheinlicher sind viele Defekte. Unter $H_0$ ist das Risiko einer Ablehnung deshalb bei $p_0=0{,}02$ am größten.\n\n2. Am Rand gilt $X\\sim B(400,0{,}02)$ mit $\\mu=8$ und $\\sigma=\\sqrt{400\\cdot 0{,}02\\cdot 0{,}98}=2{,}8$. Die Fläche für $X\\ge k$ beginnt bei $k-0{,}5$. Mit der Verteilungsfunktion $\\Phi$ der Standardnormalverteilung gilt\n$$\nP_{p_0}(X\\ge k)\\approx 1-\\Phi\\left(\\frac{k-0{,}5-8}{2{,}8}\\right).\n$$\nDamit die rechte Seite höchstens $0{,}05$ beträgt, muss $k\\ge 8{,}5+2{,}8\\cdot\\Phi^{-1}(0{,}95)\\approx 13{,}106$ gelten. Also ist $k=14$ die kleinste Grenze. Ab 13 Defekten ergeben sich rund $5{,}40\\,\\%$, ab 14 rund $2{,}47\\,\\%$. Auch ein Vergleich dieser zwei Werte begründet die Grenze. Zur Kontrolle ergibt die exakte Binomialrechnung rund $6{,}19\\,\\%$ bzw. $3{,}27\\,\\%$. Diese Gegenprobe ist freiwillig.\n\n3. Die beobachteten 14 Defekte erreichen die Grenze. Wir verwerfen $H_0$. Die Stichprobe spricht für eine Defektquote über $2\\,\\%$. Ein Irrtum bleibt möglich.\n\n4. Bei einem Fehler erster Art beanstanden wir die Qualität, obwohl höchstens $2\\,\\%$ der Sensoren defekt sind. Mit der niedrigeren Grenze verwerfen wir zusätzlich bei genau 13 Defekten. Dieses Ereignis hat sowohl bei $p_0$ als auch bei $p=0{,}04$ positive Wahrscheinlichkeit. Die Teststärke bei $p=0{,}04$ steigt um $P_{0{,}04}(X=13)$. Zugleich steigt das Fehlalarmrisiko am Rand über $5\\,\\%$. Daher scheidet die Änderung bei vorgegebenem Niveau aus.",
+        "scoring": {
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "steps": [
+            {
+              "id": "q3_1",
+              "points": 4,
+              "description": "Nullhypothese und rechtsseitige Alternative passend zur Herstellerangabe formulieren. Die Randform mit p = 0,02 als Prüfwert ist bei korrekter Richtung gleichwertig. Ein kleiner Rechen-, Schreib- oder Rundungsfehler bei richtigem Ansatz kostet einmalig höchstens 0,5 Punkte. Keine Folgeabzüge.",
+              "descriptionEn": "State the null and right-tailed alternative for the claim. Accept the boundary form with p = 0.02 as the test value if the direction is correct. Deduct at most 0.5 points once for a minor arithmetic, notation or rounding slip with a correct method. No further deductions for its consequences."
+            },
+            {
+              "id": "q3_2",
+              "points": 7,
+              "description": "Normalapproximation am Rand mit Stetigkeitskorrektur an der richtigen Intervallgrenze anwenden und die kleinste zulässige Grenze über ein Quantil oder benachbarte Wahrscheinlichkeiten begründen. Ein kleiner Rechen-, Schreib- oder Rundungsfehler bei richtigem Ansatz kostet einmalig höchstens 0,5 Punkte. Keine Folgeabzüge.",
+              "descriptionEn": "Apply the continuity-corrected normal approximation at the boundary using the correct interval endpoint. Justify the smallest admissible threshold using a quantile or adjacent tail probabilities. Deduct at most 0.5 points once for a minor arithmetic, notation or rounding slip with a correct method. No further deductions for its consequences."
+            },
+            {
+              "id": "q3_3",
+              "points": 4,
+              "description": "Die eigene Regel auf die Beobachtung einschließlich des Grenzfalls anwenden und die Aussage im Kontext einordnen. Ein kleiner Rechen-, Schreib- oder Rundungsfehler bei richtigem Ansatz kostet einmalig höchstens 0,5 Punkte. Keine Folgeabzüge.",
+              "descriptionEn": "Apply the derived rule to the observation, including equality, and interpret the decision in context. Deduct at most 0.5 points once for a minor arithmetic, notation or rounding slip with a correct method. No further deductions for its consequences."
+            },
+            {
+              "id": "q3_4",
+              "points": 5,
+              "description": "Den Fehlalarm im Kontext erklären und anhand des zusätzlichen Ergebnisses begründen, warum die Teststärke steigt, die niedrigere Grenze aber das Niveau verletzt. Ein qualitativer Vergleich genügt. Ein kleiner Rechen-, Schreib- oder Rundungsfehler bei richtigem Ansatz kostet einmalig höchstens 0,5 Punkte. Keine Folgeabzüge.",
+              "descriptionEn": "Explain the false alarm in context. Use the additional outcome to explain why power rises but the lower threshold violates the significance level. A qualitative comparison suffices. Deduct at most 0.5 points once for a minor arithmetic, notation or rounding slip with a correct method. No further deductions for its consequences."
+            }
+          ]
+        },
+        "taskContentEn": "A manufacturer claims that at most $2\\%$ of its sensors are defective. A random sample of 400 sensors contains 14 defective sensors. Model the test outcomes as independent, with the same probability $p$ of a defect for each sensor. Let $X$ be the number of defective sensors.\n\n1. State the null and alternative hypotheses for testing the manufacturer's claim.\n2. Find the smallest integer $k$ for which the rule “reject for at least $k$ defects” meets the $5\\%$ significance level under the normal approximation with continuity correction. Justify your choice.\n3. Make a decision based on the sample and explain what the result tells you about the claim.\n4. An inspector suggests lowering the threshold by one defect to detect quality problems more often. Describe a type I error in this setting. Use the additional outcome in the rejection region to explain how the change affects the risk of that error and the power at $p=0.04$. Evaluate the suggestion.",
+        "solutionContentEn": "1. $H_0\\colon p\\le 0.02$ against $H_1\\colon p>0.02$. Larger $p$ makes high counts more likely, so the rejection probability under $H_0$ is greatest at $p_0=0.02$.\n\n2. At the boundary, $X\\sim B(400,0.02)$ with $\\mu=8$ and $\\sigma=\\sqrt{400\\cdot 0.02\\cdot 0.98}=2.8$. The area for $X\\ge k$ starts at $k-0.5$. With the standard normal cumulative distribution function $\\Phi$,\n$$\nP_{p_0}(X\\ge k)\\approx 1-\\Phi\\left(\\frac{k-0.5-8}{2.8}\\right).\n$$\nFor the right-hand side to be at most $0.05$, we need $k\\ge 8.5+2.8\\cdot\\Phi^{-1}(0.95)\\approx 13.106$. The smallest threshold is therefore $k=14$. The probabilities for thresholds of 13 and 14 are about $5.40\\%$ and $2.47\\%$. Comparing these two values also justifies the threshold. An optional exact binomial check gives about $6.19\\%$ and $3.27\\%$, respectively.\n\n3. The observed count of 14 reaches the threshold. We reject $H_0$. The sample provides evidence that the defect rate exceeds $2\\%$. An error remains possible.\n\n4. A type I error means raising a quality alarm even though at most $2\\%$ of the sensors are defective. The lower threshold adds exactly 13 defects to the rejection region. This outcome has positive probability both at $p_0$ and at $p=0.04$. The power at $p=0.04$ increases by $P_{0.04}(X=13)$. The false alarm probability at the boundary also rises, exceeding $5\\%$. The proposed change therefore violates the required level."
+      },
+      "phase": "Q3",
+      "type": "atomic",
+      "titleEn": "Carry out and evaluate hypothesis tests",
+      "descriptionEn": "The learner can solve a hypothesis testing problem independently, justify a decision and explain its limitations."
+    },
+    {
+      "id": "a03dc5af-44b4-53a6-9d82-fa5103d69374",
+      "title": "Statistische Daten und Verteilungen abgleichen",
+      "description": "Die lernende Person kann beobachtete Häufigkeiten mit einem Verteilungsmodell vergleichen, Wahrscheinlichkeiten berechnen und erklären, wie eine Simulation die Beurteilung des Modells unterstützt.",
+      "weight": 1,
+      "tags": [
+        "GK",
+        "LK",
+        "Practice",
+        "Assessment"
+      ],
+      "dimensionTags": {
+        "framework": "hessen-kc-2024",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K2",
+          "K3",
+          "K4",
+          "K6"
+        ],
+        "guidingIdeas": [
+          "L4",
+          "L5"
+        ],
+        "phase": "Q3"
+      },
+      "requires": [
+        "84069c5e-5526-57c1-9417-a886ccfd3f66",
+        "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+        "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+        "c9a897ca-a0a2-5895-bbc4-23b20840c548",
+        "1cefd1ad-a250-5a03-8de7-04bdaf465ad8",
+        "5dbf149c-d335-552c-a918-768a12e09201",
+        "455ef29a-7194-5c5a-b832-1c27fcbf2516",
+        "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+        "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+        "75efcc7c-3c96-47c6-a681-1e9337862a20"
+      ],
+      "contains": [],
+      "examples": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "examData": {
+        "reviewStatus": "released",
+        "coveredGoalIds": [
+          "84069c5e-5526-57c1-9417-a886ccfd3f66",
+          "4aa70ad4-171d-5671-a864-c0c7758fa0ed",
+          "aeb947a2-2dd4-5017-a429-0d777e22db6a",
+          "c9a897ca-a0a2-5895-bbc4-23b20840c548",
+          "1cefd1ad-a250-5a03-8de7-04bdaf465ad8",
+          "5dbf149c-d335-552c-a918-768a12e09201",
+          "455ef29a-7194-5c5a-b832-1c27fcbf2516",
+          "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+          "18293a33-a5ff-4a0f-9b6a-085f171cbffe",
+          "75efcc7c-3c96-47c6-a681-1e9337862a20"
+        ],
+        "coveredStrands": [
+          "L4",
+          "L5"
+        ],
+        "demandLevels": [
+          "AB1",
+          "AB2"
+        ],
+        "taskContent": "In einem Callcenter wird in $100$ gleich langen Zeitintervallen erfasst, wie viele Anrufe eingehen. Die beobachteten Häufigkeiten lauten:\n\n- $0$ Anrufe: $12$\n- $1$ Anruf: $29$\n- $2$ Anrufe: $31$\n- $3$ Anrufe: $17$\n- mindestens $4$ Anrufe: $11$\n\nDie Leitung vermutet, dass die Anzahl der Anrufe pro Intervall durch eine Poisson-Verteilung mit dem Parameter $\\lambda=2$ beschrieben werden kann.\n\nNehmen Sie für die Teile 3 und 4 zusätzlich an, dass die Anrufzahlen in verschiedenen Intervallen voneinander unabhängig sind.\n\n1. Berechnen Sie die erwarteten Häufigkeiten für $0$, $1$, $2$, $3$ und mindestens $4$ Anrufe in $100$ Intervallen.\n2. Vergleichen Sie Beobachtung und Modell. Beurteilen Sie, ob das Modell für die Anrufzahlen plausibel ist.\n3. Bestimmen Sie die Wahrscheinlichkeit, dass in drei aufeinanderfolgenden Intervallen zusammen mindestens $8$ Anrufe eingehen.\n4. Eine Mitarbeiterin simuliert viele Serien aus je 100 Intervallen. Sie ermittelt in jeder Serie die größte absolute Abweichung einer Klassenhäufigkeit von der Modellerwartung. Erklären Sie, wie sich damit der Modellvorschlag prüfen lässt. Welcher Befund in der Simulation würde gegen das Modell sprechen?",
+        "solutionContent": "1. Für $X\\sim\\operatorname{Pois}(2)$ gilt $P(X=k)=2^k\\mathrm{e}^{-2}/k!$. Die letzte Klasse hat die Wahrscheinlichkeit\n$$\nP(X\\ge 4)=1-\\sum_{k=0}^3 P(X=k)=1-\\frac{19}{3}\\mathrm{e}^{-2}\\approx 0{,}1429.\n$$\nMultipliziert man die fünf Wahrscheinlichkeiten mit 100, erhält man in der angegebenen Reihenfolge rund $13{,}53$, $27{,}07$, $27{,}07$, $18{,}04$ und $14{,}29$ Intervalle.\n\n2. Die größte absolute Abweichung liegt bei zwei Anrufen mit $31-27{,}07\\approx 3{,}93$ Intervallen. Mindestens vier Anrufe treten rund $3{,}29$ Intervalle seltener auf als erwartet. Angesichts der kleinen Abweichungen erscheint das Modell als erste Näherung plausibel. Die Tabelle enthält keine zeitliche Reihenfolge und belegt daher keine Unabhängigkeit.\n\n3. Wegen der vorausgesetzten Unabhängigkeit ist die Summe $Y$ der drei Anrufzahlen poissonverteilt mit Parameter $2+2+2=6$. Somit gilt\n$$\nP(Y\\ge 8)=1-\\sum_{k=0}^7\\frac{6^k\\mathrm{e}^{-6}}{k!}\\approx 0{,}2560.\n$$\nDas entspricht rund $25{,}6\\,\\%$.\n\n4. Für jede Serie 100 unabhängige Anrufzahlen nach dem Modell erzeugen und wie in der Tabelle gruppieren. Vergleichen Sie jede größte absolute Abweichung mit dem aus den ungerundeten Erwartungswerten berechneten Beobachtungswert von rund $3{,}93$. Ist ein mindestens so großer Wert in den Simulationen sehr selten, spricht das gegen das Modell. Tritt er häufig auf, sind die Abweichungen mit dem Modell vereinbar.",
+        "scoring": {
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "steps": [
+            {
+              "id": "q3d_1",
+              "points": 7,
+              "description": "Für alle fünf Klassen einschließlich der Sammelklasse die Modellwahrscheinlichkeiten in erwartete Häufigkeiten umrechnen. Ein kleiner Rechen-, Schreib- oder Rundungsfehler bei richtigem Ansatz kostet einmalig höchstens 0,5 Punkte. Keine Folgeabzüge.",
+              "descriptionEn": "Convert the model probabilities into expected frequencies for all five categories, including the grouped tail. Deduct at most 0.5 points once for a minor arithmetic, notation or rounding slip with a correct method. No further deductions for its consequences."
+            },
+            {
+              "id": "q3d_2",
+              "points": 4,
+              "description": "Abweichungen konkret vergleichen und die Eignung des Modells begründet beurteilen. Auch ein begründetes vorsichtiges Urteil gilt. Ein kleiner Rechen-, Schreib- oder Rundungsfehler bei richtigem Ansatz kostet einmalig höchstens 0,5 Punkte. Keine Folgeabzüge.",
+              "descriptionEn": "Compare specific differences and justify a judgement about model fit. Accept a reasoned cautious judgement. Deduct at most 0.5 points once for a minor arithmetic, notation or rounding slip with a correct method. No further deductions for its consequences."
+            },
+            {
+              "id": "q3d_3",
+              "points": 4,
+              "description": "Die Unabhängigkeit bei der Summenverteilung nutzen und die Wahrscheinlichkeit für mindestens acht Anrufe bestimmen. Eine gleichwertige Faltung gilt ebenfalls. Ein kleiner Rechen-, Schreib- oder Rundungsfehler bei richtigem Ansatz kostet einmalig höchstens 0,5 Punkte. Keine Folgeabzüge.",
+              "descriptionEn": "Use independence to obtain the distribution of the total and calculate the probability of at least eight calls. An equivalent convolution is valid. Deduct at most 0.5 points once for a minor arithmetic, notation or rounding slip with a correct method. No further deductions for its consequences."
+            },
+            {
+              "id": "q3d_4",
+              "points": 5,
+              "description": "Die simulierten Serien zum Vergleich mit der beobachteten Abweichung nutzen und erklären, wann der Vergleich gegen das Modell spricht. Ein kleiner Rechen-, Schreib- oder Rundungsfehler bei richtigem Ansatz kostet einmalig höchstens 0,5 Punkte. Keine Folgeabzüge.",
+              "descriptionEn": "Use the simulated series to compare discrepancies with the observed one and explain which result counts against the model. Deduct at most 0.5 points once for a minor arithmetic, notation or rounding slip with a correct method. No further deductions for its consequences."
+            }
+          ]
+        },
+        "taskContentEn": "A call centre records the number of incoming calls in 100 equal time intervals. The observed frequencies are\n\n- 0 calls in 12 intervals\n- 1 call in 29 intervals\n- 2 calls in 31 intervals\n- 3 calls in 17 intervals\n- at least 4 calls in 11 intervals.\n\nManagement suggests a Poisson distribution with parameter $\\lambda=2$ for the number of calls per interval. For parts 3 and 4, also assume that the call counts in different intervals are mutually independent.\n\n1. Calculate the expected frequencies of 0, 1, 2, 3 and at least 4 calls in 100 intervals.\n2. Compare the observations with the model. Assess whether the model is plausible for these call counts.\n3. Find the probability of at least 8 calls in total in three consecutive intervals.\n4. A colleague simulates many series of 100 intervals each. For each series she finds the largest absolute difference between a category frequency and its expected frequency under the model. Explain how to use this statistic to assess the proposed model. What simulation result would count against the model?",
+        "solutionContentEn": "1. For $X\\sim\\operatorname{Pois}(2)$, $P(X=k)=2^k\\mathrm{e}^{-2}/k!$. The last category has probability\n$$\nP(X\\ge 4)=1-\\sum_{k=0}^3 P(X=k)=1-\\frac{19}{3}\\mathrm{e}^{-2}\\approx 0.1429.\n$$\nMultiply each probability by 100. In the stated order, the expected numbers of intervals are about $13.53$, $27.07$, $27.07$, $18.04$ and $14.29$.\n\n2. The largest absolute difference occurs for two calls, with $31-27.07\\approx 3.93$ intervals. The count of intervals with at least four calls is about $3.29$ below expectation. The differences are small enough to make this a plausible first approximation. The table gives no time ordering and cannot establish independence.\n\n3. By the assumed independence, the sum $Y$ of the three counts has a Poisson distribution with parameter $2+2+2=6$. Hence\n$$\nP(Y\\ge 8)=1-\\sum_{k=0}^7\\frac{6^k\\mathrm{e}^{-6}}{k!}\\approx 0.2560.\n$$\nThis is about $25.6\\%$.\n\n4. Generate 100 independent Poisson counts per series and group them as in the table. Compare each maximum absolute difference with the observed value of about $3.93$ calculated using unrounded expected frequencies. If the simulated values very rarely reach or exceed the observed value, this counts against the model. If they often do, the discrepancies are compatible with the model."
+      },
+      "phase": "Q3",
+      "type": "atomic",
+      "titleEn": "Compare statistical data with distributions",
+      "descriptionEn": "The learner can compare observed frequencies with a probability model, calculate probabilities and explain how simulation helps assess the fit."
     }
   ]
 }

@@ -7,6 +7,10 @@ import json
 from curriculum_learning_units import project_out_learning_units
 
 HARMONIC_ASSESSMENT = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+Q3_ASSESSMENT_EDITIONS = {
+    '99e45593-8509-5f51-832e-39ed2a9c10d9': '76f38b00-03a8-5afd-8bc8-f737abbb30cb',
+    'c83dc2d1-f44f-5fae-86ce-280c68c3c55e': 'a03dc5af-44b4-53a6-9d82-fa5103d69374',
+}
 PATH_B_DECK_RULES = {
     'ffbdd7a9-45c6-54f1-988c-58256ca05eeb': {
         f'srs-deck-rule:regular:math_stoch_c{number}' for number in ('04', '06', '13', '14', '15')
@@ -38,6 +42,42 @@ def _sha256(value):
 def _identifiers(values):
     return (isinstance(values, list) and all(isinstance(key, str) and key.strip() for key in values)
             and len(set(values)) == len(values))
+
+
+def _restore_q3_assessments(catalog, change):
+    """Recover the two Q3 slots on the calendar copy. Each original keeps its own exam data."""
+    pins = change.get('currentSha256ByGoalId') if isinstance(change, dict) else None
+    rows = catalog['goals']
+    goals = {g['id']: g for g in rows}
+    active = goals.get('f24096c6-6ca0-5c15-a2f5-7bdaec789a8d', {}).get('contains')
+    archive = goals.get('72c22362-17b9-5b6a-804e-286819e380ef', {}).get('contains')
+    editions = Q3_ASSESSMENT_EDITIONS
+    count = len(editions)
+    if (not isinstance(pins, dict) or pins.keys() != set(editions.values())
+            or set(change) != {'currentSha256ByGoalId', 'previousCatalogSha256WithoutLearningUnits'}
+            or not _identifiers(active) or not _identifiers(archive) or archive[-count:] != list(editions)
+            or [g['id'] for g in rows[-count:]] != list(editions.values())):
+        raise ValueError('Invalid Mathematics Q3 assessment editions')
+    for former, current in editions.items():
+        old, task = goals.get(former, {}), goals[current]
+        exam = task.get('examData')
+        if (current not in active or former in active or 'applicability' in old
+                or old.get('extendedData') != {'applicabilityProjection': 'excluded',
+                                               'applicabilityMappingInheritance': 'boundary'}
+                or _sha256(task) != pins[current] or not task.get('applicability')
+                or task.get('type') != 'atomic' or task.get('contains') != []
+                or task.get('tags') != old.get('tags') or task.get('requires') != old.get('requires')
+                or not isinstance(exam, dict) or exam.get('reviewStatus') != 'released'
+                or not isinstance(old.get('examData'), dict)
+                or exam.get('coveredGoalIds') != old['examData'].get('coveredGoalIds')):
+            raise ValueError('Invalid Mathematics Q3 assessment: ' + current)
+        active[active.index(current)] = former
+        # The predecessor digest binds the position of applicability in the original JSON.
+        rows[rows.index(old)] = dict(('applicability', task['applicability']) if key == 'extendedData'
+                                     else (key, value) for key, value in old.items())
+    del rows[-count:], archive[-count:]
+    if _sha256(project_out_learning_units(catalog)) != change['previousCatalogSha256WithoutLearningUnits']:
+        raise ValueError('Mathematics Q3 assessments do not restore the previous catalog')
 
 
 def _restore_application_preparations(catalog, change):
@@ -122,6 +162,8 @@ def _before_path_b(catalog, delta):
         raise ValueError('Unreviewed Mathematics course catalog')
     path = delta['pathB']
     previous = deepcopy(catalog)
+    if 'q3Assessments' in delta:
+        _restore_q3_assessments(previous, delta['q3Assessments'])
     if 'applicationPreparations' in path:
         _restore_application_preparations(previous, path['applicationPreparations'])
     if 'visualizations' in path:

@@ -11,9 +11,11 @@ from unittest.mock import patch
 
 from generate_mathematics_foreign_acquisition_policy import authored_places, earliest_consumer
 from generate_mathematics_seki_excerpts import POLICY as SEKI_POLICY, build_excerpt
-from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR, encode, read, structure
+from math_course_predecessor import Q3_ASSESSMENT_EDITIONS
+from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR, encode, parent_index, read, structure
 
 HARMONIC_TASK = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
+PREVIOUS_Q3 = {current: former for former, current in Q3_ASSESSMENT_EDITIONS.items()}
 
 
 def understands(goal):
@@ -71,6 +73,29 @@ def seki_backward_demands(n, view, configured):
 
 
 class MathematicsPathBReplayTest(unittest.TestCase):
+    def test_q3_replay_preserves_the_original_solutions_and_scope(self):
+        from math_course_predecessor import _restore_q3_assessments, _sha256
+        change = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['q3Assessments']
+        self.assertEqual(change['previousCatalogSha256WithoutLearningUnits'],
+                         'b802bb8829c62209c954d48fa469a1fb05e4724e0d3754e698c405570c3bcd98')
+        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
+        goals = {row['id']: row for row in catalog['goals']}
+        for former, current in Q3_ASSESSMENT_EDITIONS.items():
+            with self.subTest(task=former):
+                old, live = goals[former], goals[current]
+                damaged = dict(old, examData=dict(old['examData'], solutionContent='Geändert'))
+                rows = [damaged if row is old else row for row in catalog['goals']]
+                with self.assertRaisesRegex(ValueError, 'Q3 assessments do not restore'):
+                    _restore_q3_assessments(copy.deepcopy(dict(catalog, goals=rows)), change)
+                # Even with a new pin for the current edition its coverage must remain unchanged.
+                coverage = [*live['examData']['coveredGoalIds'], 'extra']
+                broader = dict(live, examData=dict(live['examData'], coveredGoalIds=coverage))
+                rows = [broader if row is live else row for row in catalog['goals']]
+                pins = {**change['currentSha256ByGoalId'], current: _sha256(broader)}
+                with self.assertRaisesRegex(ValueError, 'Invalid Mathematics Q3 assessment'):
+                    _restore_q3_assessments(copy.deepcopy(dict(catalog, goals=rows)),
+                                            dict(change, currentSha256ByGoalId=pins))
+
     def test_only_the_two_reviewed_applications_gain_their_preparations(self):
         from math_course_predecessor import _restore_application_preparations, _sha256
         late = 'da541e89-01bf-5d65-895d-c1bb86793e1f'
@@ -232,9 +257,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
         live, published = self.normalizer, self.before_course
         self.assertEqual(self.path_b['previousCatalogSha256WithoutLearningUnits'],
                          'cfc001b7891eaa37f6b4734f7721962f4033292c03e4842c66b619270af6edfc')
-        additions = self.path_b_tasks | {HARMONIC_TASK}
+        root_additions = self.path_b_tasks | {HARMONIC_TASK}
+        additions = root_additions | PREVIOUS_Q3.keys()
         self.assertTrue(additions <= live.atoms(root))
-        for task in additions:
+        for task in root_additions:
             self.assertEqual(live.depths(root)[task], 1)
             self.assertEqual(live.parents[task], [root])
         prior = live.course_replay()
@@ -244,7 +270,32 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertFalse(additions.intersection(prior.parents))
         self.assertEqual(prior.atoms(root), published.atoms(root))
         self.assertEqual(prior.depths(root), published.depths(root))
-        self.assertEqual(live.atoms(root), prior.atoms(root) | additions)
+        q3 = 'f24096c6-6ca0-5c15-a2f5-7bdaec789a8d'
+        archive = '72c22362-17b9-5b6a-804e-286819e380ef'
+        for former, current in Q3_ASSESSMENT_EDITIONS.items():
+            self.assertEqual(prior.parents[former], [q3])
+            self.assertEqual(live.parents[former], [archive])
+            self.assertEqual(live.parents[current], [q3])
+            self.assertEqual(live.depths(root)[current], prior.depths(root)[former])
+        self.assertEqual(live.atoms(root), (prior.atoms(root) - Q3_ASSESSMENT_EDITIONS.keys()) | additions)
+
+    def test_q3_editions_keep_opened_and_inherited_places_and_seki_masks(self):
+        live = self.normalizer
+        prior = live.course_replay()
+        for profile in ('nw-gk', 'he-lk', 'nw-seki'):
+            with self.subTest(profile=profile):
+                view = read(VIEW_DIR / f'de-{profile}.view.json')
+                original = copy.deepcopy(view)
+                previous = prior.normalize_legacy(view)
+                self.assertEqual(view, original)
+                before = prior.atomic_roles(previous['rootNodes'])
+                after = live.atomic_roles(view['rootNodes'])
+                expected = 'prerequisiteOnly' if profile == 'nw-seki' else 'target'
+                for former, current in Q3_ASSESSMENT_EDITIONS.items():
+                    self.assertEqual(before.get(former), expected)
+                    self.assertNotIn(current, before)
+                    self.assertEqual(after.get(current), expected)
+                self.assertEqual(live.refresh_course_preparations(previous, prior), original)
 
     def published_national_sections(self):
         path = ROOT / 'backend/src/main/resources/curriculum-compatibility/mathematik-20261217.json.gz'
@@ -2945,10 +2996,13 @@ class MathematicsStageViewsTest(unittest.TestCase):
         catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
         prior, _ = math_course_editions(catalog, ROOT)
         first = copy.copy(n)
-        first.goals = {k: row for k, row in n.goals.items() if k not in self.path_b_tasks}
+        later = self.path_b_tasks | PREVIOUS_Q3.keys()
+        first.goals = {k: row for k, row in n.goals.items() if k not in later}
         first.goals.update({row['id']: row for row in prior['goals']})
-        first.math_atoms = n.math_atoms - self.path_b_tasks
+        first.math_atoms = n.math_atoms - later
+        first.parents = parent_index(first.goals)
         first.cache = {}
+        first.depth_cache = {}
         first.prerequisite_cache = {}
         return first
 
@@ -2973,8 +3027,11 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 seeds.update(row['goalId'] for row in n.foreign_demands.get(view['viewId'], []))
 
                 def support(model):
-                    return ((seeds | {p for g in seeds for p in model.prerequisite_closure(g)})
-                            & model.math_atoms) - targets
+                    editions = {} if model is n else PREVIOUS_Q3
+                    selected = {editions.get(g, g) for g in seeds}
+                    regular = {editions.get(g, g) for g in targets}
+                    return ((selected | {p for g in selected for p in model.prerequisite_closure(g)})
+                            & model.math_atoms) - regular
 
                 before, current, live = support(self.before_course), support(first), support(n)
                 entries = list(view['rootNodes'])
@@ -3092,7 +3149,11 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertEqual(value.get('viewFormatVersion'), '1.2')
                 self.assertEqual(self.normalizer.normalize(value), value)
                 roles = self.normalizer.atomic_roles(value['rootNodes'])
+                self.assertTrue(Q3_ASSESSMENT_EDITIONS.keys().isdisjoint(roles))
                 harmonic = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json')
+                if path.name.startswith('de-de-'):
+                    for task in PREVIOUS_Q3:
+                        self.assertEqual(roles.get(task), 'target' if harmonic else None)
                 self.assertEqual(roles.get(HARMONIC_TASK), 'target' if harmonic else None)
                 national_upper = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json',
                                                'de-de-gk.view.json', 'de-de-sekii-gk.view.json')
