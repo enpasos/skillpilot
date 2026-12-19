@@ -646,7 +646,7 @@ class ClaudeV1LinearAlgebraWalkthroughIntegrationTest {
                 } else {
                     // The forward numerical geometry is entirely blank; the reverse ellipse and general answers are correct.
                     missing = Set.of("ell-axes", "ell-ends", "ell-scale");
-                    expected = 15.25;
+                    expected = 15.75;
                 }
             }
             case "linear-algebra-u13-closing-task-similar" -> {
