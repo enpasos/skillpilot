@@ -19,7 +19,7 @@ import {
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const buildingBlockStatusFile = 'docs/qa-ci/status/building-block-quality-status.json'
 const unitStatusFile = 'docs/qa-ci/status/learning-unit-quality-status.json'
-const courses = [{ directory: 'curricula/US/MIT_OCW/18.06-aligned', catalog: 'json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json' }]
+export const courses = [{ directory: 'curricula/US/MIT_OCW/18.06-aligned', catalog: 'json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json' }]
 /** Where a course names the indispensable performances of its closing tasks, and where it records the other criteria. */
 export const performancesFile = 'indispensable-performances.json'
 export const evidenceDirectory = 'reviews/building-blocks'
