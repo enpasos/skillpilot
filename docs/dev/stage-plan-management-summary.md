@@ -1,8 +1,16 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 18. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
+**Stand vom 19. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
+
+## 19. Dezember 2026 – Welche Treffer zählen mit?
+
+**Kein weiterer Baustein ist abgenommen.** Im Sprint zählen weiter drei von fünf. Für zwei Bausteine steht die Entscheidung zum begründeten Verzicht auf Lernkarten aus.
+
+**Was können Lernende jetzt üben?** Ein Münzbeispiel im Chat zeigt, wie man am Rechner „genau zwei“ und „höchstens zwei“ unterscheidet. Zwei unabhängige KI-Prüfer übertrugen das Verfahren auf die Theaterprobe und auf neue Zahlen. Die [Bewertungsprüfung](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md) bestätigt für alle fünf Aufgaben, dass jede Kernleistung zum Bestehen nötig ist.
+
+**Wo stockt der Weg?** AutoPilot greift der Erklärung der Streuung vor. Eine Abituraufgabe aus Q4 hält den Abschluss zur Versuchszahl in Q2 offen.
 
 ## 18. Dezember 2026 – Vom Losgewinn zur Zahl der Versuche
 
