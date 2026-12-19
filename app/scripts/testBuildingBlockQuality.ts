@@ -9,6 +9,7 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import {
   evaluateBuildingBlocks, type Deck, type EvidenceRecord, type EvidenceRegister, type IndispensablePerformances,
 } from './lib/buildingBlockQuality'
+import { evidenceRecord, upsertEvidence } from './recordBuildingBlockEvidence'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const directory = resolve(root, 'curricula/US/MIT_OCW/18.06-aligned')
@@ -158,6 +159,33 @@ const walk = (autoPilot: boolean) => ({ ...record('walk', { autoPilot }, courseR
 const walked: EvidenceRegister = { ...complete, records: [...complete.records, walk(false), walk(true)] }
 assert.equal(evaluate({ register: walked, readEvidence }).walk.met, true)
 assert.equal(evaluate({ course: reworded, register: walked, readEvidence }).walk.met, false, 'a changed block is walked again')
+
+// The recorder binds the digests the evaluator computes now and keeps one record per unit, criterion, mode and file.
+const current = { ...evaluate(), rootUnitId: courseRoot }
+const reading = Buffer.from('# Reading\n\nVerdict: confirmed\n')
+const fresh1 = blockOf(evaluate())
+const input = { unitId: fresh1.unitId, criterion: 'path', file: 'u1-path.md', bytes: reading as Buffer | null,
+  result: 'confirmed', reader: 'an independent reader', date: '2026-12-19' }
+const readings = (file: string) => file === 'u1-path.md' ? reading : file === 'u1-level.md' ? reading : null
+let register = upsertEvidence({ schemaVersion: 1, landscapeId: course.landscapeId, records: [] }, evidenceRecord(current, input))
+assert.deepEqual(register.records[0], { unitId: fresh1.unitId, criterion: 'path', file: 'u1-path.md', sha256: sha(reading),
+  contentSha256: fresh1.contentSha256, priorKnowledgeSha256: fresh1.priorKnowledgeSha256, result: 'confirmed',
+  reader: 'an independent reader', date: '2026-12-19' })
+assert.equal(blockOf(evaluate({ register, readEvidence: readings })).criteria.path.met, true)
+register = upsertEvidence(register, evidenceRecord(current, { ...input, criterion: 'level', file: 'u1-level.md' }))
+register = upsertEvidence(register, evidenceRecord(current, { ...input, date: '2026-12-20' }))
+assert.deepEqual(register.records.map(entry => [entry.criterion, entry.date]), [['path', '2026-12-20'], ['level', '2026-12-19']],
+  'the same file replaces its record, and records stay in criterion order')
+assert.equal(blockOf(evaluate({ register, readEvidence: readings })).criteria.level.met, true)
+assert.throws(() => upsertEvidence(register, evidenceRecord(current, { ...input, criterion: 'acceptance' })), /already records path/)
+for (const wrong of [{ criterion: 'closing' }, { file: 'U1 path.md' }, { file: 'review.json' }, { bytes: null },
+  { result: 'Confirmed' }, { reader: ' ' }, { date: '2026-02-30' }, { autoPilot: true }, { unitId: courseRoot }]) {
+  assert.throws(() => evidenceRecord(current, { ...input, ...wrong }), JSON.stringify(wrong))
+}
+assert.throws(() => evidenceRecord(current, { ...input, criterion: 'chat' }), /needs --auto-pilot/)
+assert.throws(() => evidenceRecord(current, { ...input, criterion: 'walk', autoPilot: false }), /course's own unit/)
+assert.equal(evidenceRecord(current, { ...input, unitId: courseRoot, criterion: 'walk', autoPilot: false }).contentSha256,
+  current.courseSha256)
 
 // Every building block of the real course has one closing task and its own digest.
 const all = evaluate().buildingBlocks
