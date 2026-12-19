@@ -956,12 +956,16 @@ child units and own goals) is one rule since 30 November 2026: declared
 `after`, the demand lifted from `requires` to the board's nodes, "opening
 first" and "closing goals last" generate it (a closing goal is an own goal,
 not the opening, that no child unit follows; every child unit comes before
-it), they must be acyclic (`LU-E2`), and its Hasse diagram is what is modelled
+it; a card deck needs the goals of its cards, follows the nodes that hold them
+and closes a board only where it needs nothing there but the opening, 19
+December 2026), they must be acyclic (`LU-E2`), and its Hasse diagram is what is modelled
 (`app/src/utils/boardOrder.ts`; the order of own goals is derived, no field).
-The board of a course unit draws exactly that, the declared order and the
-order between a unit and an own goal both solid, the closing goals on the
+Every board of the learner map draws exactly that (since 19 December 2026
+also a stage and the top level; sections a learning material binds and course
+units that do not cover their goals keep their arrows), the declared order and
+the order between a unit and an own goal both solid, the closing goals on the
 last unit, every arrow on its own route, and the goal book's pages follow it
-(`GBU-011`); for the Gymnasium the rule is a report only
+(`GBU-011`); for the Gymnasium the checks are a report only
 (`npm --prefix app run report:board-order`). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
 Goal marks (Product Owner, 1 December 2026; `docs/concept/skill-graph/goal-marks.md`):
