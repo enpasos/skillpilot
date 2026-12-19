@@ -255,6 +255,72 @@ class ClaudeV1CompletionContractReceiptIntegrationTest {
         successful(session, ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", receipt));
     }
 
+    @Test void confirmedOwnerCanRenewOnlyToLeaveTheOldAttemptAfterAnActualGenerationChange() throws Exception {
+        // Give this independent learner its own test connection and the unchanged per-connection budget.
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
+                "owner-" + learnerId, "unused", SecurityContextHolder.getContext().getAuthentication().getAuthorities()));
+        String confirm = ClaudeV1CompletionContractRegistry.TOOL_CONFIRM;
+        String choose = ClaudeV1McpContractAdapter.TOOL_CHOOSE_COMPLETION_ROUTE;
+        String oldReceipt = receipt(context());
+        successful(session, confirm, Map.of("receiptCapability", oldReceipt));
+        String choice = ((List<?>) map(context(), "levelCompletion").get("choices")).stream().map(String::valueOf)
+                .filter(label -> label.startsWith("Prüfung direkt versuchen: ")).findFirst().orElseThrow();
+        var start = writeArgs(Map.of("choice", choice));
+        var active = successful(session, choose, start);
+        assertThat(successful(session, choose, start)).isEqualTo(active);
+        long revision = version();
+        String previous = stamp(session);
+        String workflow = learnerRepository.findById(learnerId).orElseThrow().getCompletionWorkflow();
+        String other = sessions.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start"))
+                .learningSessionId();
+        sessionRepository.updateCompletionContract(sessionTokens.hash(other), previous);
+
+        var next = new CompletionProfileCatalog(Map.of(), Map.of(), "new-automatic-generation", true);
+        var current = new ClaudeV1CompletionContractRegistry(mapper, next);
+        var changed = new ClaudeV1CompletionContractRegistry(mapper, next);
+        var tools = adapter.toolSpecifications().stream().map(spec -> spec.tool()).toList();
+        current.register(adapter.serverInstructions(), tools);
+        changed.register(adapter.serverInstructions() + " revised", tools);
+        var original = ReflectionTestUtils.getField(learners, "completionApplicationService");
+        try {
+            ReflectionTestUtils.setField(learners, "completionApplicationService",
+                    new com.skillpilot.backend.completion.CompletionApplicationService(next));
+            ReflectionTestUtils.setField(coordinator, "completionContract", changed);
+            assertThat(map(context(), "completionContract")).containsEntry("status", "unavailable")
+                    .doesNotContainKey("receiptCapability");
+            ReflectionTestUtils.setField(coordinator, "completionContract", current);
+            assertThat(map(successful(other, ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of()), "completionContract"))
+                    .containsEntry("status", "unavailable").doesNotContainKey("receiptCapability");
+            String fresh = receipt(context());
+            assertThat(fresh).isNotBlank();
+            assertThat(call(session, choose, start).isError()).isTrue();
+            assertThat(call(session, confirm, Map.of("receiptCapability", oldReceipt)).isError()).isTrue();
+            assertThat(call(other, confirm, Map.of("receiptCapability", fresh)).isError()).isTrue();
+            assertThat(stamp(session)).isEqualTo(previous);
+            var confirmed = successful(session, confirm, Map.of("receiptCapability", fresh));
+            assertThat(confirmed).containsEntry("confirmed", true);
+            assertThat(successful(session, confirm, Map.of("receiptCapability", fresh))).isEqualTo(confirmed);
+            assertThat(stamp(session)).isEqualTo(current.confirmedStamp());
+            assertThat(call(session, choose, start).isError()).isTrue();
+            assertThat(call(session, ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION, Map.of("goalId",
+                    learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId())).isError()).isTrue();
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getCompletionWorkflow()).isEqualTo(workflow);
+            assertThat(version()).isEqualTo(revision);
+            String leave = ((List<?>) map(context(), "levelCompletion").get("choices")).stream().map(String::valueOf)
+                    .filter("Zur normalen Lernansicht"::equals).findFirst().orElseThrow();
+            successful(session, choose, writeArgs(Map.of("choice", leave)));
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getCompletionWorkflow()).isNull();
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isNull();
+            assertThat(mastery.findByLearner_SkillpilotId(learnerId)).isEmpty();
+            assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                    .containsExactly(PREPARATION);
+            assertThat(call(session, choose, start).isError()).isTrue();
+        } finally {
+            ReflectionTestUtils.setField(coordinator, "completionContract", contract);
+            ReflectionTestUtils.setField(learners, "completionApplicationService", original);
+        }
+    }
+
     static Stream<String> unsupportedStamps() {
         return Stream.of(null, "completion@1", "pending:" + "b".repeat(64), "confirmed:" + "b".repeat(64));
     }
