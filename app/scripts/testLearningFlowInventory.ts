@@ -723,6 +723,8 @@ test('Motion evidence applies only to the independently reviewed learner project
   // only the profiles that use it, even when they share the same review.
   for (const [suffix, affected, number] of [
     [courseProof + 'physik/wagenfahrt.md', /^de-de-gym-/, 6],
+    [courseProof + 'physik/wagenfahrt-stapel.md', /^de-de-gym-/, 6],
+    [courseProof + 'physik/wagenfahrt-stapel.actual.json', /^de-de-gym-/, 6],
     ['/chat-de-prediction.json', /^de-de-gym-/, 6],
     ['/chat-de-camera.json', /^de-de-gym-/, 6],
     ['/chat-de-limits.json', /^de-de-gym-.*physics-lk/, 4],

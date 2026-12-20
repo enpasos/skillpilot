@@ -14,6 +14,7 @@ import unittest
 from unittest.mock import patch
 
 import generate_laender_physics_stage_views as authoring
+from canonical_school_course import card_origins
 from generate_physics_circuit_places import physics_view_before_physics_course
 from math_course_predecessor import Q3_ASSESSMENT_EDITIONS
 from physics_view_delta import apply_sections, encoded, restore, sections as view_sections
@@ -1162,6 +1163,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 seen.add(profile)
                 stages = [stage for stage in ("SekI", "SekII") if scope["stage"] in ("CrossStage", stage)]
                 expected = {course["openingIds"][stage] for stage in stages} | set(course["decks"][profile])
+                origins = {deck: card_origins(authoring.graph.GOALS[deck]) for deck in course["decks"][profile]}
                 sections = view_sections(view)
                 for block in course["blocks"]:
                     ids = set(block["goalIds"]) - set(block.get("plannedGoalIds", ()))
@@ -1171,6 +1173,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     ids.update(block.get("practiceIds", []))
                     if "taskId" in block:
                         ids.add(block["taskId"])
+                    # Only a complete set of regular origins makes a deck local to this block.
+                    ids |= {deck for deck, goals in origins.items() if goals and goals <= ids}
                     expected.update(ids)
                     node = sections[block["id"]]
                     self.assertCountEqual([row["goalId"] for row in node["children"]
