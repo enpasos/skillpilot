@@ -62,9 +62,9 @@ public class LearnerControllerIntegrationTest {
     private static final String CANONICAL_GYMNASIUM_ROOT_ID = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String CANONICAL_MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String CANONICAL_MATH_ROOT_ID = "c01b1ce9-a667-4a46-b251-ec33ae602b15";
-    // The historical combined exam has a legacy equivalent but no current learning place.
-    // Of the 288 remaining exact equivalents, 17 are outside the Grundkurs. Neither new
-    // complex-number exam inherits evidence of the combined performance.
+    // The combined exam and two earlier Q3 editions have no current learning place.
+    // Of the 286 remaining exact equivalents, 15 are outside the Grundkurs.
+    // None of the four replacements inherits evidence from the original exams.
     private static final String COMPLEX_CORE = "95445a98-d6c5-53e5-b4d9-b11e8a0ea962";
     private static final String COMPLEX_MATRIX = "29a3514b-f2fa-577f-8888-f0bd6f408194";
     private static final long HESSEN_GK_MATH_CHAMPION_SEED_GOALS = 271;
@@ -723,13 +723,18 @@ public class LearnerControllerIntegrationTest {
         assertThat(projection.seedAtomicGoalIds()).doesNotContainAnyElementsOf(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
         Set<String> withTasksOutsideCourse = new LinkedHashSet<>(projection.seedAtomicGoalIds());
         withTasksOutsideCourse.addAll(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
+        var historical = Set.of(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK,
+                CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK, CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
         assertThat(projection.seedAtomicGoalIds()).contains(COMPLEX_CORE)
-                .doesNotContain(COMPLEX_MATRIX, CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+                .doesNotContain(COMPLEX_MATRIX).doesNotContainAnyElementsOf(historical);
         assertThat(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS).hasSize(17);
-        withTasksOutsideCourse.add(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+        var legacyTasks = new LinkedHashSet<>(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
+        legacyTasks.removeAll(Set.of(CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK));
+        assertThat(legacyTasks).hasSize(15);
+        withTasksOutsideCourse.addAll(historical);
         assertThat(hessenLegacyEquivalentTopicIds(withTasksOutsideCourse, CANONICAL_MATH_ROOT_ID))
-                .hasSize(288).containsAll(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS)
-                .doesNotContain(COMPLEX_CORE, CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+                .hasSize(286).containsAll(legacyTasks).doesNotContainAnyElementsOf(historical)
+                .doesNotContain(COMPLEX_CORE, CourseTaskScopeTestData.HYPOTHESIS_TASK, CourseTaskScopeTestData.DATA_TASK);
         long expectedTopicGoals = hessenLegacyEquivalentTopicIds(projection.expectedLearningGoalIds(), CANONICAL_MATH_ROOT_ID).size();
 
         masteryRepository.saveAll(List.of(
@@ -2409,14 +2414,22 @@ public class LearnerControllerIntegrationTest {
         assertThat(fixtures.has(key)).as("reviewed seed fixture exists for %s", key).isTrue();
         JsonNode fixture = fixtures.path(key);
         Set<String> additions = new LinkedHashSet<>(reviewedBlockAdditions(landscapeId, jurisdiction, stage));
-        Set<String> removals = Set.of();
+        Set<String> removals = new LinkedHashSet<>();
         if (CANONICAL_MATH_ID.equals(landscapeId) && "DE-HE".equals(jurisdiction) && "CrossStage".equals(stage)) {
             additions.add(COMPLEX_CORE);
             // The old combined task was already filtered out of the Grundkurs.
             if ("LK".equals(course)) {
                 additions.add(COMPLEX_MATRIX);
-                removals = Set.of(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
+                removals.add(CourseTaskScopeTestData.HISTORICAL_COMPLEX_TASK);
             }
+        }
+        // Only the HE and RP Leistungskurse in this sample offered the previous Q3 editions.
+        if (CANONICAL_MATH_ID.equals(landscapeId) && "CrossStage".equals(stage) && "LK".equals(course)
+                && Set.of("DE-HE", "DE-RP").contains(jurisdiction)) {
+            removals.add(CourseTaskScopeTestData.HISTORICAL_HYPOTHESIS_TASK);
+            removals.add(CourseTaskScopeTestData.HISTORICAL_DATA_TASK);
+            additions.add(CourseTaskScopeTestData.HYPOTHESIS_TASK);
+            additions.add(CourseTaskScopeTestData.DATA_TASK);
         }
         if (CANONICAL_PHYSICS_ID.equals(landscapeId) && "SekI".equals(stage)) {
             // The quotient comparison is already in all twenty reviewed learning sets.

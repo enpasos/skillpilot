@@ -14,7 +14,9 @@ import unittest
 from unittest.mock import patch
 
 import generate_laender_physics_stage_views as authoring
+from canonical_school_course import card_origins
 from generate_physics_circuit_places import physics_view_before_physics_course
+from math_course_predecessor import Q3_ASSESSMENT_EDITIONS
 from physics_view_delta import apply_sections, encoded, restore, sections as view_sections
 from generate_physics_partial_orders import acquisition_placements, partial_order, course_seeds, contextual_targets
 
@@ -1105,18 +1107,26 @@ def retained_authority_seeds(view, roles, baseline):
         raise AssertionError("Retained source-seed fingerprint changed")
     if len(retained) != baseline["selectedAtomicCount"]:
         raise AssertionError("Retained source-seed count changed")
-    verify_retained_support(view, roles, baseline)
+    verify_retained_support(view, roles, baseline, source_plan=True)
     return retained
 
 
-def verify_retained_support(view, roles, baseline):
+def verify_retained_support(view, roles, baseline, *, source_plan=False):
     original = set(baseline["prerequisiteOnlyAtomicGoalIds"])
     support = roles["prerequisiteOnly"]
     if FORMER_COMPLEX_EXAM not in original or original & COMPLEX_EXAMS:
         raise AssertionError("Unexpected historical Q4 support")
     if FORMER_COMPLEX_EXAM in support or not COMPLEX_EXAMS <= support:
         raise AssertionError("Changed split Q4 support")
-    replayed = (support - COMPLEX_EXAMS) | {FORMER_COMPLEX_EXAM}
+    # The source plan still reads the former Q3 pair. Replay the live editions
+    # only after checking that both tasks are exclusively preparations.
+    former, current = set(Q3_ASSESSMENT_EDITIONS), set(Q3_ASSESSMENT_EDITIONS.values())
+    if not former <= original or original & current:
+        raise AssertionError("Unexpected historical Q3 support")
+    expected = former if source_plan else current
+    if support & (former | current) != expected or roles["target"] & (former | current):
+        raise AssertionError("Changed Q3 support")
+    replayed = (support - COMPLEX_EXAMS - expected) | {FORMER_COMPLEX_EXAM} | former
     if not original <= replayed | h1_promoted_goals(view):
         raise AssertionError("Historical support role lost")
 
@@ -1153,6 +1163,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 seen.add(profile)
                 stages = [stage for stage in ("SekI", "SekII") if scope["stage"] in ("CrossStage", stage)]
                 expected = {course["openingIds"][stage] for stage in stages} | set(course["decks"][profile])
+                origins = {deck: card_origins(authoring.graph.GOALS[deck]) for deck in course["decks"][profile]}
                 sections = view_sections(view)
                 for block in course["blocks"]:
                     ids = set(block["goalIds"]) - set(block.get("plannedGoalIds", ()))
@@ -1162,6 +1173,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     ids.update(block.get("practiceIds", []))
                     if "taskId" in block:
                         ids.add(block["taskId"])
+                    # Only a complete set of regular origins makes a deck local to this block.
+                    ids |= {deck for deck, goals in origins.items() if goals and goals <= ids}
                     expected.update(ids)
                     node = sections[block["id"]]
                     self.assertCountEqual([row["goalId"] for row in node["children"]
@@ -2833,6 +2846,16 @@ class PhysicsStageAuthoring(unittest.TestCase):
             changed["prerequisiteOnly"].symmetric_difference_update({task})
             with self.subTest(task=task), self.assertRaisesRegex(AssertionError, "split Q4 support"):
                 verify(view, changed, baseline)
+
+        for task in set(Q3_ASSESSMENT_EDITIONS) | set(Q3_ASSESSMENT_EDITIONS.values()):
+            changed = copy.deepcopy(roles)
+            changed["prerequisiteOnly"].symmetric_difference_update({task})
+            with self.subTest(task=task), self.assertRaisesRegex(AssertionError, "Q3 support"):
+                verify(view, changed, baseline)
+            promoted = copy.deepcopy(roles)
+            promoted["target"].add(task)
+            with self.subTest(target=task), self.assertRaises(AssertionError):
+                verify(view, promoted, baseline)
 
     def test_measurement_delta_is_exactly_two_targets_in_eight_full_hessian_views(self):
         self.assertEqual(len(HESSEN_MEASUREMENT_GOALS), 2)

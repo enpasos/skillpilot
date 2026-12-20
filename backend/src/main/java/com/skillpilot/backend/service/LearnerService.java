@@ -15383,11 +15383,11 @@ public class LearnerService {
                 }
                 List<LearningGoal> kept = new ArrayList<>();
                 Map<String, LearningGoal> courseCandidates = new HashMap<>();
-                LearningGoal historical = null;
+                Set<String> historicalAssessments = new HashSet<>();
                 for (LearningGoal g : l.getGoals()) {
                     structuralGoals.put(g.getId(), g);
-                    if (!ignoreCourseFilters && historicalComplexAssessment(l, g)) {
-                        historical = g;
+                    if (!ignoreCourseFilters && retiredQualificationAssessment(l, g)) {
+                        historicalAssessments.add(g.getId());
                         continue;
                     }
                     if (!matchesAllEffectiveFilters(g, l, effectiveFilterIds, ignoreCourseFilters, mappedCanonicalGoalIdsByState,
@@ -15426,9 +15426,9 @@ public class LearnerService {
                     }
                 }
                 // A Land may have filtered out every other child. An empty archive is no completion target.
-                if (historical != null) {
+                if (!historicalAssessments.isEmpty()) {
                     for (LearningGoal group : kept) {
-                        if (group.getContains() != null && group.getContains().contains(historical.getId())
+                        if (group.getContains() != null && group.getContains().stream().anyMatch(historicalAssessments::contains)
                                 && group.getExtendedData() != null
                                 && "excluded".equals(group.getExtendedData().get("applicabilityProjection"))
                                 && group.getContains().stream().noneMatch(allGoals::containsKey)) {
@@ -15477,13 +15477,15 @@ public class LearnerService {
                 projection.courseExcludedGoalIds(), projection.placedFrontierOrder());
     }
 
-    // A catalog without a matching view offers every filtered atom, including those under a retained
-    // cluster. Keep the former combined exam in the structural catalog for saved results and imports.
-    // Older catalogs still offer their unmarked exam. Missing replacements cannot reopen a retired one.
-    private static boolean historicalComplexAssessment(SkillLandscape landscape, LearningGoal goal) {
-        return "a8525adc-fad3-53f5-953f-213bd37b09e8".equals(goal.getId())
-                && CANONICAL_GYMNASIUM_MATH_ID.equals(landscape.getLandscapeId())
-                && catalogRetiredAtom(goal);
+    // Without a matching view the catalog offers even atoms in an archive. Keep retired
+    // qualification exams available for imports and results only. The older Sek I
+    // entries retain their existing fallback behavior. Unmarked editions stay available.
+    private boolean retiredQualificationAssessment(SkillLandscape landscape, LearningGoal goal) {
+        return CANONICAL_GYMNASIUM_MATH_ID.equals(landscape.getLandscapeId())
+                && catalogRetiredAtom(goal)
+                // Older catalogs marked the combined complex-number task before phase and exam data were present.
+                && ("a8525adc-fad3-53f5-953f-213bd37b09e8".equals(goal.getId())
+                        || (isExamGoal(goal) && goal.getPhase() != null && goal.getPhase().matches("Q[1-4]")));
     }
 
     private static boolean catalogRetiredAtom(LearningGoal goal) {

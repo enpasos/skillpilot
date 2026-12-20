@@ -352,11 +352,20 @@ complete hand-in, a score before the evaluation read, a missing phase (entry,
 instruction, pause, resumption, assessment, feedback, next step), a goal the
 coach starts where the learner (AutoPilot off) or the backend (AutoPilot on)
 chooses, a connector error, or an `ERROR` in the backend log during the run.
+With AutoPilot on, the backend can offer a goal without naming a choice, for
+example when due unit cards hold back its choice of the closing task. The
+coach may then start the offered goal at the learner's request, but not on
+its own in the turn that saved the previous goal. The closing task counts as
+shown when the coach writes its formulas in TeX or with the same Unicode
+symbols.
 Findings are listed with their turn and do not fail a run: visible working
-notes, text in another language than the course, a verdict before the
-evaluation read, a planned slip without deduction, a `STALE_STATE` right after
-a card practice that the coach repairs in the same turn, and in the walk a
-mastery saved after a plain "weiter".
+notes, text in another language than the course, mathematics written with
+Unicode symbols outside TeX, a goal started at the learner's request that the
+backend offered with AutoPilot on without naming a choice (with the unit cards
+due at that offer), a verdict before the evaluation read, a planned slip
+without deduction, a `STALE_STATE` right after a card practice that the coach
+repairs in the same turn, and in the walk a mastery saved after a plain
+"weiter".
 
 ```bash
 # Free: the test programs and the course bindings.
