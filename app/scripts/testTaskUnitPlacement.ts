@@ -948,6 +948,47 @@ for (const stem of ['gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'sekii-gk', 
   }
 }
 
+// 4d. In the national courses D1 and the spectrum problem revisit earlier work in Q4.
+// Check the learner's tree and the merged units in both profile orders, for both stage selections.
+for (const stage of ['', 'sekii-']) {
+  const d1 = ['c2f6b981-f832-52ab-aa20-5e816eb33e64', '6eb917e6-a204-5150-833f-a4455c8a05b0']
+  const trialCount = '9de07e13-6a5f-5b49-a6d4-0decefb95784'
+  const spectrum = '93cdaa49-88e8-5e26-8506-656366d9ce3c'
+  for (const subject of ['math', 'physics']) {
+    const [gk, lk] = ['gk', 'lk'].map(profile => {
+      const view: View = subject === 'math'
+        ? read(`curricula/DE/Gymnasium/composition-views/mathematik/de-de-${stage}${profile}.view.json`)
+        : JSON.parse(nationalPhysics(`${stage}physics-${profile}`))
+      const landscape = landscapes.find(item => item.landscapeId === view.landscapeId)!
+      return projectSourceViewUnitsBoth(landscape, view, { graph: catalog, materials })
+    })
+    const checkQ4 = (projection: ViewUnitProjection, tasks: string[]) => {
+      const section = subject === 'math' ? 'math-abitur' : 'physics-q4-review'
+      for (const task of tasks) {
+        const label = projection.viewId + '/' + task
+        const place = projection.taskPlacement!.tasks.get(task)
+        assert(place, label)
+        assert.deepEqual([place.rule, place.sectionId, place.unitId], ['stays', section, section], label)
+        if (subject === 'math') assert.deepEqual(place.examinedGoalIds, [trialCount], label)
+        assert.deepEqual(projection.units.filter(unit => unit.ownGoalIds.includes(task))
+          .map(unit => [unit.id, unit.parentUnitId]), [[section, subject + '-q4']], label)
+      }
+      if (subject !== 'math') return
+      const trials = projection.units.find(unit => unit.id === '3b2c7b6c-e463-5ef2-9c33-a2b8f991146f')
+      assert(trials?.ancestry.includes('math-q2'), projection.viewId)
+      assert.deepEqual(trials.childUnitIds, [], projection.viewId)
+      assert.deepEqual(trials.ownGoalIds, [trialCount, 'eabc6f4d-f079-54f8-a278-0abda01247f8'], projection.viewId)
+    }
+    checkQ4(gk.learner, [subject === 'math' ? d1[0] : spectrum])
+    checkQ4(lk.learner, [subject === 'math' ? d1[1] : spectrum])
+    for (const pair of [[lk.authored, gk.authored], [gk.authored, lk.authored]]) {
+      const merged = mergeViewUnitProjections(pair)
+      checkQ4(placeTasksInViewUnits(merged, { ...taskUnitGraphFacts(catalog, merged.landscapeId),
+        boundUnit: unitId => materialBindsUnit(materials, merged.landscapeId, merged.viewId, unitId) }), subject === 'math' ? d1 : [spectrum])
+    }
+  }
+}
+
 // 5. The projection applier equals the tree applier on the real views (Hessian Mathematics and Physics).
 const viewDir = (subjectFolder: string) => resolve(root, 'curricula/DE/Gymnasium/composition-views', subjectFolder)
 // The Hessian sections did not change. Check the bus task against both sets of prerequisites.

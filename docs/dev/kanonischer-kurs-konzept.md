@@ -15,6 +15,8 @@ Dieses Konzept bestimmt den Kursaufbau und die Grenze zwischen Kern und Zusatz. 
 
 **Bis Ende Q3** führen wir im kanonischen Kurs ohne Landeswahl den gesamten neuen Stoff für den GK und den LK-Kern ein. **Q4** bleibt für Wiederholung, unbekannte Probleme und vollständige Abiturprüfungen frei. Die Länder behalten ihre eigenen Zeiten.
 
+Eine für Q4 eingeplante Aufgabe bleibt dort, auch wenn sie auf einen einzigen früheren Baustein zurückgreift. So wird die Abituraufgabe D1 beim Lernen in Q2 keine zusätzliche Abschlussprüfung. Wer D1 bereits im früheren Baustein begonnen oder eingeplant hat, kann dort weiterarbeiten.
+
 **Bausteine.** Ein Thema kehrt in Stufen wieder, jedes Mal mit neuem Anspruch. Jede Stufe ist ein Baustein mit eigenen Zielen und eigener Abschlussaufgabe. In beiden Schulstufen lösen Lernende darin auch eine Rückwärtsfrage und deuten einen vorgegebenen Ansatz.
 
 **Drei Regeln für die Reihenfolge.** Vorwissen kommt vor dem ersten Gebrauch. Wo Spielraum bleibt, zählt der häufigste Jahrgang. Jede Stufe hat genau einen Platz.

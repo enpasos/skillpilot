@@ -7289,7 +7289,7 @@ public class LearnerService {
     /** Whether the task placement of 3 December 2026 moved the task into the unit of what it examines in a learner tree. */
     private static boolean movedByTaskPlacement(String goalId, GoalProjection projection) {
         return projection.taskPlacements().values().stream()
-                .anyMatch(result -> result.moves().stream().anyMatch(move -> move.taskId().equals(goalId)));
+                .anyMatch(result -> result.transitions().anyMatch(move -> move.taskId().equals(goalId)));
     }
 
     private boolean hasCompletedPersonalCurriculum(Learner learner) {
