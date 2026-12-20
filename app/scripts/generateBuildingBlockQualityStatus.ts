@@ -15,6 +15,7 @@ import {
   buildingBlockCriteria, buildingBlockRulesVersion, evaluateBuildingBlocks,
   type Deck, type EvidenceRegister, type IndispensablePerformances,
 } from './lib/buildingBlockQuality'
+import { buildingBlockComics } from './lib/buildingBlockResources'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const buildingBlockStatusFile = 'docs/qa-ci/status/building-block-quality-status.json'
@@ -24,9 +25,9 @@ export const courses = [{ directory: 'curricula/US/MIT_OCW/18.06-aligned', catal
 export const performancesFile = 'indispensable-performances.json'
 export const evidenceDirectory = 'reviews/building-blocks'
 const ruleSources = [
-  'app/scripts/generateBuildingBlockQualityStatus.ts', 'app/scripts/lib/buildingBlockQuality.ts',
+  'app/scripts/generateBuildingBlockQualityStatus.ts', 'app/scripts/lib/buildingBlockQuality.ts', 'app/scripts/lib/buildingBlockResources.ts',
   'app/scripts/lib/courseMap.ts', 'app/scripts/lib/knowledgeContext.ts', 'app/scripts/lib/learningUnitContracts.ts',
-  'app/src/utils/catalogLearningUnits.ts',
+  'app/src/utils/catalogLearningUnits.ts', 'app/src/utils/resourceLinkLanguage.ts',
 ]
 
 const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
@@ -40,7 +41,8 @@ function courseRow(directory: string, catalog: string) {
   const performances = readJson<IndispensablePerformances>(directory + '/' + performancesFile)
   const register = readJson<EvidenceRegister>(directory + '/' + evidenceDirectory + '/review.json')
   const evidence = new Set<string>()
-  const result = evaluateBuildingBlocks(course, { performances, register, decks, readEvidence: file => {
+  const { comics, inputs: comicInputs } = buildingBlockComics(course.landscapeId)
+  const result = evaluateBuildingBlocks(course, { performances, register, decks, comics, readEvidence: file => {
     const path = directory + '/' + evidenceDirectory + '/' + file
     if (!existsSync(join(root, path))) return null
     evidence.add(path)
@@ -51,13 +53,13 @@ function courseRow(directory: string, catalog: string) {
   const inputs = [directory + '/' + catalog, ...decks.map(deck => directory + '/' + deck.file),
     ...[performancesFile, evidenceDirectory + '/review.json'].map(name => directory + '/' + name)
       .filter(path => existsSync(join(root, path))),
-    ...evidence, unitStatusFile, ...ruleSources].sort()
+    ...evidence, ...comicInputs.keys(), unitStatusFile, ...ruleSources].sort()
   return {
     landscapeId: result.landscapeId, awardedM8,
     awardedM9: awardedM8 && result.blocks > 0 && result.awardedBlocks === result.blocks && result.walk.met,
     blocks: result.blocks, awardedBlocks: result.awardedBlocks, metPerCriterion: result.metPerCriterion,
     courseSha256: result.courseSha256, walk: result.walk, buildingBlocks: result.buildingBlocks,
-    inputs: Object.fromEntries(inputs.map(path => [path, sha(readFileSync(join(root, path)))])),
+    inputs: Object.fromEntries(inputs.map(path => [path, sha(comicInputs.get(path) ?? readFileSync(join(root, path)))])),
   }
 }
 

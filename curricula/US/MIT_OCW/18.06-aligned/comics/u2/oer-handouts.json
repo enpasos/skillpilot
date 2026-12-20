@@ -309,8 +309,8 @@
         "summary": "Passt der Spaltenschnitt links zum Zeilenschnitt rechts, darf Blockzeile mal Blockspalte gerechnet werden – solange die Reihenfolge links vor rechts bleibt.",
         "coreIdea": "Stimmt die Spalten-Unterteilung der linken Matrix exakt mit der Zeilen-Unterteilung der rechten Matrix überein, darf Blockzeile mal Blockspalte wie mit Einträgen gerechnet werden – solange in jedem Einzelprodukt die Reihenfolge links vor rechts gewahrt bleibt. Einheits- und Nullblöcke werden so zu schnellen Abkürzungen.",
         "stumblingBlock": "„Darf man einfach mit ganzen Blöcken rechnen wie mit Zahlen – wann passen die Schnitte überhaupt zusammen?!“",
-        "openQuestion": "Warum darf man im oberen rechten Block $A_1 \\cdot B_2 + A_2 \\cdot B_4$ die Reihenfolge niemals zu $B_2 \\cdot A_1$ umdrehen?",
-        "openQuestionAnswer": "Erstens verändern Matrizen beim Vertauschen ihr Produkt (Nicht-Kommutativität), und zweitens wäre $B_2 \\cdot A_1$ oft gar nicht definiert: Ist z. B. $A_1$ vom Format $2 \\times 2$ und $B_2$ vom Format $2 \\times 1$, passt $(2 \\times 2) \\cdot (2 \\times 1)$, aber $(2 \\times 1) \\cdot (2 \\times 2)$ hat innen $1 \\neq 2$!",
+        "openQuestion": "Warum darf man im oberen rechten Block $A_1 \\cdot B_2 + A_2 \\cdot B_4$ die Reihenfolge im Allgemeinen nicht zu $B_2 \\cdot A_1$ umdrehen?",
+        "openQuestionAnswer": "Vertauschen kann das Produkt ändern. Oft ist $B_2 \\cdot A_1$ gar nicht definiert. Ist z. B. $A_1$ vom Format $2 \\times 2$ und $B_2$ vom Format $2 \\times 1$, passt $(2 \\times 2) \\cdot (2 \\times 1)$, aber $(2 \\times 1) \\cdot (2 \\times 2)$ hat innen $1 \\neq 2$!",
         "prerequisites": "Formatregel der Matrizenmultiplikation (Comic „Eintrag für Eintrag“) sowie Rechnen mit Einheitsmatrix $I$ und Nullblöcken.",
         "learningPath": {
           "before": "Comic „Eintrag für Eintrag“",
@@ -342,7 +342,7 @@
         "summary": "Whenever column cuts of $A$ match row cuts of $B$, block rows multiply block columns directly—turning identity and zero blocks into fast shortcuts in strict factor order.",
         "coreIdea": "Whenever the column partition widths of the left matrix match the row partition heights of the right matrix, block rows multiply block columns directly—turning identity and zero blocks into instant shortcuts provided left-to-right factor order is preserved in every sub-product.",
         "stumblingBlock": "“Can we really multiply whole blocks just like entries—when are the block cuts compatible?!”",
-        "openQuestion": "Why must we never flip $A_1 \\cdot B_2$ into $B_2 \\cdot A_1$ inside the top-right block $A_1 \\cdot B_2 + A_2 \\cdot B_4$?",
+        "openQuestion": "Why can’t we generally flip $A_1 \\cdot B_2$ into $B_2 \\cdot A_1$ inside the top-right block $A_1 \\cdot B_2 + A_2 \\cdot B_4$?",
         "openQuestionAnswer": "First, matrix multiplication is not commutative; second, $B_2 \\cdot A_1$ may not even be defined! For instance, if $A_1$ is $2 \\times 2$ and $B_2$ is $2 \\times 1$, then $A_1 \\cdot B_2$ has matching inner size $2 = 2$, whereas $B_2 \\cdot A_1$ has mismatched inner sizes $1 \\neq 2$.",
         "prerequisites": "Matrix product shape rule (comic “Entry by Entry”) and multiplying by an identity block $I$ or a zero block.",
         "learningPath": {
@@ -384,7 +384,7 @@
         "summary": "Reihenfolge tauschen kann das Produkt ändern ($A \\cdot B \\neq B \\cdot A$ im Allgemeinen), aber Klammern dürfen frei wandern ($(A \\cdot B) \\cdot C = A \\cdot (B \\cdot C)$) und $I$ erfüllt $A \\cdot I = I \\cdot A = A$.",
         "coreIdea": "Selbst bei quadratischen Matrizen ist die Multiplikation nicht kommutativ: $A \\cdot B$ und $B \\cdot A$ sind im Allgemeinen verschieden! Das Assoziativgesetz $(A \\cdot B) \\cdot C = A \\cdot (B \\cdot C)$ gilt dagegen immer – Klammern dürfen frei wandern, solange die Reihenfolge der Faktoren fest bleibt – und die Einheitsmatrix $I$ erfüllt $A \\cdot I = I \\cdot A = A$.",
         "stumblingBlock": "„$A$ und $B$ sind doch beide $2 \\times 2$! Kommt bei $A \\cdot B$ und $B \\cdot A$ dann nicht genau dasselbe heraus wie bei $3 \\cdot 5 = 5 \\cdot 3$?!“",
-        "openQuestion": "Wenn $\\mathbf{v}$ ein Spaltenvektor ist: Warum spart $A \\cdot (B \\cdot \\mathbf{v})$ oft viel Rechenarbeit gegenüber $(A \\cdot B) \\cdot \\mathbf{v}$?",
+        "openQuestion": "$A$ und $B$ sind $n \\times n$-Matrizen, $\\mathbf{v}$ ein Spaltenvektor mit $n$ Einträgen. Warum spart $A \\cdot (B \\cdot \\mathbf{v})$ oft viel Rechenarbeit gegenüber $(A \\cdot B) \\cdot \\mathbf{v}$?",
         "openQuestionAnswer": "Bei $A \\cdot (B \\cdot \\mathbf{v})$ rechnet man zweimal Matrix mal Vektor: erst $\\mathbf{w} = B \\cdot \\mathbf{v}$ (ein Vektor), dann $A \\cdot \\mathbf{w}$ (wieder nur ein Vektor). Bei $(A \\cdot B) \\cdot \\mathbf{v}$ müsste man zuerst die volle Matrix $A \\cdot B$ mit allen $n^2$ Skalarprodukten ausrechnen!",
         "prerequisites": "Zwei $2 \\times 2$-Matrizen multiplizieren und eine Matrix mit einem Vektor multiplizieren (Comics „Eintrag für Eintrag“ und „Matrix mal Vektor“).",
         "learningPath": {
@@ -418,7 +418,7 @@
         "summary": "Matrix multiplication is not commutative ($A \\cdot B \\neq B \\cdot A$ in general), yet parentheses move freely by associativity ($(A \\cdot B) \\cdot C = A \\cdot (B \\cdot C)$) and $I$ satisfies $A \\cdot I = I \\cdot A = A$.",
         "coreIdea": "Even for square matrices, multiplication is not commutative: $A \\cdot B \\neq B \\cdot A$ in general! Yet associativity $(A \\cdot B) \\cdot C = A \\cdot (B \\cdot C)$ always holds—parentheses can slide freely as long as left-to-right factor order stays intact—and the identity matrix $I$ satisfies $A \\cdot I = I \\cdot A = A$.",
         "stumblingBlock": "“$A$ and $B$ are both $2 \\times 2$! Don’t $A \\cdot B$ and $B \\cdot A$ give the exact same answer just like $3 \\cdot 5 = 5 \\cdot 3$?!”",
-        "openQuestion": "When $\\mathbf{v}$ is a column vector, why is $A \\cdot (B \\cdot \\mathbf{v})$ often much faster to compute than $(A \\cdot B) \\cdot \\mathbf{v}$?",
+        "openQuestion": "Let $A$ and $B$ be $n \\times n$ matrices and $\\mathbf{v}$ a column vector with $n$ entries. Why is $A \\cdot (B \\cdot \\mathbf{v})$ often much faster to compute than $(A \\cdot B) \\cdot \\mathbf{v}$?",
         "openQuestionAnswer": "$A \\cdot (B \\cdot \\mathbf{v})$ computes two cheap matrix-vector products: first $\\mathbf{w} = B \\cdot \\mathbf{v}$ (one vector), then $A \\cdot \\mathbf{w}$ (one vector). Computing $(A \\cdot B) \\cdot \\mathbf{v}$ first builds the full $n \\times n$ matrix $A \\cdot B$ across all $n^2$ dot products.",
         "prerequisites": "Multiplying two $2 \\times 2$ matrices and multiplying a matrix by a vector (comics “Entry by Entry” and “Matrix Times Vector”).",
         "learningPath": {
@@ -458,11 +458,11 @@
       "de": {
         "title": "Invertierbar oder nicht? Pivots und die Null-Falle",
         "goalTitle": "Entscheiden, ob eine quadratische Matrix invertierbar ist",
-        "summary": "Volle $n$ Pivots machen $A$ invertierbar ($A^{-1} \\cdot A = I$, eindeutige Lösung $\\mathbf{x} = A^{-1} \\cdot \\mathbf{b}$); drückt $A$ einen Vektor $\\mathbf{x} \\neq \\mathbf{0}$ auf $A \\cdot \\mathbf{x} = \\mathbf{0}$ platt, kann keine Matrix $A^{-1}$ ihn aus $\\mathbf{0}$ zurückholen.",
+        "summary": "Eine $n \\times n$-Matrix $A$ ist genau dann invertierbar, wenn die Elimination $n$ Pivots liefert und damit nur $\\mathbf{x} = \\mathbf{0}$ die Gleichung $A \\cdot \\mathbf{x} = \\mathbf{0}$ löst.",
         "coreIdea": "Eine quadratische $n \\times n$-Matrix $A$ ist genau dann invertierbar ($A^{-1} \\cdot A = I$ und $A \\cdot A^{-1} = I$), wenn die Elimination volle $n$ Pivots liefert – dann hat $A \\cdot \\mathbf{x} = \\mathbf{0}$ nur die Lösung $\\mathbf{x} = \\mathbf{0}$ und jedes System $A \\cdot \\mathbf{x} = \\mathbf{b}$ die eindeutige Lösung $\\mathbf{x} = A^{-1} \\cdot \\mathbf{b}$. Drückt $A$ dagegen einen Vektor $\\mathbf{x} \\neq \\mathbf{0}$ auf $A \\cdot \\mathbf{x} = \\mathbf{0}$ platt, kann keine Matrix $A^{-1}$ ihn jemals aus $\\mathbf{0}$ zurückholen.",
         "stumblingBlock": "„$S$ drückt den Vektor $(2, 1)$ auf $(0, 0)$ platt! Warum kann keine Matrix $S^{-1}$ daraus wieder $(2, 1)$ zurückholen?!“",
         "openQuestion": "Für welche Zahl $t$ verliert die $2 \\times 2$-Matrix $\\begin{bmatrix} 2 & 1 \\\\ 4 & t \\end{bmatrix}$ nach einem Eliminationsschritt ihr zweites Pivot?",
-        "openQuestionAnswer": "Zieht man das 2-Fache von Zeile 1 von Zeile 2 ab, wird $\\begin{bmatrix} 4 & t \\end{bmatrix}$ zu $\\begin{bmatrix} 0 & t - 2 \\end{bmatrix}$. Genau für $t = 2$ wird das zweite Pivot 0: Dann ist Zeile 2 das Doppelte von Zeile 1 und die Matrix ist nicht invertierbar.",
+        "openQuestionAnswer": "Zieht man das 2-Fache von Zeile 1 von Zeile 2 ab, wird $\\begin{bmatrix} 4 & t \\end{bmatrix}$ zu $\\begin{bmatrix} 0 & t - 2 \\end{bmatrix}$. Genau für $t = 2$ fehlt das zweite Pivot. Dann ist Zeile 2 das Doppelte von Zeile 1 und die Matrix ist nicht invertierbar.",
         "prerequisites": "Elimination und Pivots sowie die Einheitsmatrix $I$ (Comics „Elimination“, „Eine, keine oder unendlich viele Lösungen?“ und „Rechengesetze“).",
         "learningPath": {
           "before": "Comics „Eine, keine oder unendlich viele Lösungen?“ und „Rechengesetze“",
@@ -492,7 +492,7 @@
       "en": {
         "title": "Invertible or Not? Pivots and the Zero Trap",
         "goalTitle": "Decide whether a square matrix is invertible",
-        "summary": "A square $n \\times n$ matrix is invertible iff elimination yields $n$ pivots; if $A$ crushes any nonzero vector $\\mathbf{x} \\neq \\mathbf{0}$ to $A \\cdot \\mathbf{x} = \\mathbf{0}$, no matrix $A^{-1}$ can recover $\\mathbf{x}$ from $A^{-1} \\cdot \\mathbf{0} = \\mathbf{0}$.",
+        "summary": "An $n \\times n$ matrix $A$ is invertible if and only if elimination gives $n$ pivots, so $\\mathbf{x} = \\mathbf{0}$ is the only solution of $A \\cdot \\mathbf{x} = \\mathbf{0}$.",
         "coreIdea": "A square $n \\times n$ matrix $A$ is invertible ($A^{-1} \\cdot A = I$ and $A \\cdot A^{-1} = I$) if and only if elimination produces a full set of $n$ pivots—then $A \\cdot \\mathbf{x} = \\mathbf{0}$ has only the trivial solution $\\mathbf{x} = \\mathbf{0}$ and $A \\cdot \\mathbf{x} = \\mathbf{b}$ has the unique solution $\\mathbf{x} = A^{-1} \\cdot \\mathbf{b}$. If $A$ crushes any nonzero vector $\\mathbf{x} \\neq \\mathbf{0}$ to $A \\cdot \\mathbf{x} = \\mathbf{0}$, no matrix $A^{-1}$ can ever recover $\\mathbf{x}$ from $A^{-1} \\cdot \\mathbf{0} = \\mathbf{0}$.",
         "stumblingBlock": "“$S$ crushes vector $(2, 1)$ to $(0, 0)$! Why can’t any matrix $S^{-1}$ ever recover $(2, 1)$ from $(0, 0)$?!”",
         "openQuestion": "For which number $t$ does the $2 \\times 2$ matrix $\\begin{bmatrix} 2 & 1 \\\\ 4 & t \\end{bmatrix}$ lose its second pivot after one elimination step?",
@@ -534,10 +534,10 @@
       "de": {
         "title": "Gauß-Jordan: Von $[A \\mid I]$ direkt zu $[I \\mid A^{-1}]$",
         "goalTitle": "Eine Inverse mit dem Gauß-Jordan-Verfahren berechnen",
-        "summary": "Das Gauß-Jordan-Verfahren löst alle $n$ Systeme $A \\cdot A^{-1} = I$ zugleich an $[A \\mid I]$: Nach unten und oben eliminieren (und durch Pivots teilen), bis links $I$ und rechts $A^{-1}$ steht.",
-        "coreIdea": "Spaltenweise gelesen bedeutet $A \\cdot A^{-1} = I$ genau $n$ Gleichungssysteme mit denselben Koeffizienten $A$ und den Einheitsvektoren als rechten Seiten. Das Gauß-Jordan-Verfahren löst alle $n$ Systeme zugleich an der Doppelmatrix $[A \\mid I]$, indem es erst unter und dann auch über den Pivots Nullen erzeugt (und durch die Pivots teilt), bis links $I$ und rechts direkt ablesbar $A^{-1}$ steht.",
+        "summary": "Für eine invertierbare $n \\times n$-Matrix $A$ löst das Gauß-Jordan-Verfahren alle $n$ Systeme von $A \\cdot A^{-1} = I$ zugleich, indem es $[A \\mid I]$ zu $[I \\mid A^{-1}]$ umformt.",
+        "coreIdea": "Sei $A$ eine invertierbare $n \\times n$-Matrix. Spaltenweise gelesen bedeutet $A \\cdot A^{-1} = I$ genau $n$ Gleichungssysteme mit denselben Koeffizienten $A$ und den Einheitsvektoren als rechten Seiten. Das Gauß-Jordan-Verfahren löst alle $n$ Systeme zugleich an der Doppelmatrix $[A \\mid I]$, indem es erst unter und dann auch über den Pivots Nullen erzeugt (und durch die Pivots teilt), bis links $I$ und rechts direkt ablesbar $A^{-1}$ steht.",
         "stumblingBlock": "„Bisher haben wir nur nach unten eliminiert! Wieso steht rechts sofort ganz $A^{-1}$, wenn wir links bis zur Einheitsmatrix $I$ aufräumen?“",
-        "openQuestion": "Welcher letzte Schritt macht links die Einheitsmatrix $I$ fertig, wenn dort schon Nullen außerhalb der Diagonale stehen, in Zeile 2 aber noch Pivot 2 statt 1 steht?",
+        "openQuestion": "Links unterscheidet sich die Matrix nur noch in einem Eintrag von $I$. Das Pivot in Zeile 2 ist $2$ statt $1$. Welcher letzte Schritt fehlt?",
         "openQuestionAnswer": "Man teilt die gesamte Zeile 2 – sowohl links als auch in der rechten Hälfte der Doppelmatrix – durch 2. Dann wird das Pivot links zu 1 (fertiges $I$), und rechts stehen die fertigen Einträge von $A^{-1}$.",
         "prerequisites": "Zeilenumformungen an einer erweiterten Matrix, Spaltensicht auf Matrizenprodukte und Invertierbarkeit über Pivots (Comics „Elimination“, „Ganze Spalten und Zeilen“ und „Invertierbar oder nicht?“).",
         "learningPath": {
@@ -568,10 +568,10 @@
       "en": {
         "title": "Gauss–Jordan: Turning $[A \\mid I]$ into $[I \\mid A^{-1}]$",
         "goalTitle": "Compute an inverse by Gauss–Jordan elimination",
-        "summary": "Gauss–Jordan solves all $n$ systems of $A \\cdot A^{-1} = I$ simultaneously on $[A \\mid I]$: eliminate downward and upward (and divide by pivots) until the left half is $I$ and the right half is $A^{-1}$.",
-        "coreIdea": "Read column by column, $A \\cdot A^{-1} = I$ packs $n$ linear systems sharing matrix $A$ with the columns of $I$ as right-hand sides. Gauss–Jordan elimination solves all $n$ systems simultaneously on $[A \\mid I]$ by clearing zeros both below and above every pivot (and dividing by pivots) until the left half becomes $I$ and the right half displays $A^{-1}$ directly.",
+        "summary": "For an invertible $n \\times n$ matrix $A$, Gauss–Jordan solves all $n$ systems in $A \\cdot A^{-1} = I$ at once by turning $[A \\mid I]$ into $[I \\mid A^{-1}]$.",
+        "coreIdea": "Let $A$ be an invertible $n \\times n$ matrix. Read column by column, $A \\cdot A^{-1} = I$ packs $n$ linear systems sharing matrix $A$ with the columns of $I$ as right-hand sides. Gauss–Jordan elimination solves all $n$ systems simultaneously on $[A \\mid I]$ by creating zeros both below and above every pivot (and dividing by pivots) until the left half becomes $I$ and the right half displays $A^{-1}$ directly.",
         "stumblingBlock": "“So far we only eliminated downward! Why does reducing the left half all the way to $I$ turn the right half straight into $A^{-1}$?”",
-        "openQuestion": "What final step finishes $I$ on the left if all off-diagonal entries are already 0, but Row 2 still has pivot 2 instead of 1?",
+        "openQuestion": "The left half differs from $I$ in just one entry. The pivot in Row 2 is $2$ instead of $1$. What final step is needed?",
         "openQuestionAnswer": "Divide the entire Row 2—across both the left half and the right half of the double matrix—by 2. That turns the left pivot into 1 (completing $I$) and scales Row 2 of $A^{-1}$ on the right to its final entries.",
         "prerequisites": "Row operations on an augmented matrix, column view of matrix products, and invertibility via pivots (comics “Elimination”, “Whole Columns and Rows”, and “Invertible or Not?”).",
         "learningPath": {

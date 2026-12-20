@@ -7,10 +7,12 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import {
-  evaluateBuildingBlocks, type Deck, type EvidenceRecord, type EvidenceRegister, type IndispensablePerformances,
+  evaluateBuildingBlocks, evaluateClosingTask, type Deck, type EvidenceRecord, type EvidenceRegister, type IndispensablePerformances,
 } from './lib/buildingBlockQuality'
 import { evidenceRecord, upsertEvidence } from './recordBuildingBlockEvidence'
 import { buildPackets } from './buildingBlockPacket'
+import { buildingBlockComics, linkText } from './lib/buildingBlockResources'
+import { generateBuildingBlockQualityStatus } from './generateBuildingBlockQualityStatus'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const directory = resolve(root, 'curricula/US/MIT_OCW/18.06-aligned')
@@ -32,6 +34,7 @@ const byKey = (course: { goals: Goal[] }, key: string) => {
 
 // The first closing task of Part I: four goals, multiplied by rows and by columns, a check, and elimination.
 const course = fresh()
+const { comics, inputs: comicInputs } = buildingBlockComics(course.landscapeId)
 const task = byKey(course, 'u1-closing-task')
 const scoring = task.examData!.scoring
 const covered = task.examData!.coveredGoalIds
@@ -52,7 +55,7 @@ for (const step of heavy) {
 const holding = performancesFor(covered.map(() => failing))
 const evaluate = (input: Partial<Parameters<typeof evaluateBuildingBlocks>[1]> & { course?: SkillLandscape } = {}) =>
   evaluateBuildingBlocks(input.course ?? course, { performances: input.performances ?? holding, register: input.register ?? null,
-    decks: input.decks ?? decks, readEvidence: input.readEvidence ?? (() => null) })
+    decks: input.decks ?? decks, comics: input.comics ?? comics, readEvidence: input.readEvidence ?? (() => null) })
 const blockOf = (result: ReturnType<typeof evaluate>) => {
   const block = result.buildingBlocks.find(entry => entry.taskId === task.id)
   assert.ok(block, 'the task closes a building block')
@@ -85,6 +88,24 @@ assert.ok(block.criteria.closing.findings.some(finding => finding.code === 'step
 const foreign = performancesFor(covered.map(() => failing))
 foreign.assessments[task.id].performances[0].goalIds = [byKey(course, 'u2-closing-task-products').id]
 assert.ok(blockOf(evaluate({ performances: foreign })).criteria.closing.findings.some(finding => finding.code === 'goalOutsideTask'))
+// Reusing a step across different performances is legitimate. Repeating one light step cannot increase its weight.
+const repeated = Array<string>(Math.ceil(scoring.maxPoints / points.get(lightest)!)).fill(lightest)
+for (const steps of [repeated, []]) {
+  const invalid = performancesFor(covered.map((_, index) => index ? failing : steps))
+  assert.deepEqual(evaluateClosingTask(task, invalid.assessments[task.id]).result.findings, [{ code: 'invalidPerformance' }])
+}
+const duplicateName = structuredClone(holding.assessments[task.id])
+duplicateName.performances[1].id = 'p0'
+assert.deepEqual(evaluateClosingTask(task, duplicateName).result.findings, [{ code: 'invalidPerformance' }])
+for (const defect of ['duplicate', 'blank', 'wrong total', 'empty']) {
+  const broken = structuredClone(task)
+  const steps = broken.examData!.scoring.steps
+  if (defect === 'duplicate') steps[0].id = steps[1].id
+  if (defect === 'blank') steps[0].id = ''
+  if (defect === 'wrong total') steps[0].points += 0.25
+  if (defect === 'empty') steps.length = 0
+  assert.deepEqual(evaluateClosingTask(broken, holding.assessments[task.id]).result.findings, [{ code: 'invalidRubric' }], defect)
+}
 // A task without names has one finding, and a pass mark above 85 percent is a finding of its own.
 assert.deepEqual(blockOf(evaluate({ performances: { ...holding, assessments: {} } })).criteria.closing.findings, [{ code: 'performancesMissing' }])
 const strict = fresh()
@@ -171,6 +192,88 @@ const walked: EvidenceRegister = { ...complete, records: [...complete.records, w
 assert.equal(evaluate({ register: walked, readEvidence }).walk.met, true)
 assert.equal(evaluate({ course: reworded, register: walked, readEvidence }).walk.met, false, 'a changed block is walked again')
 
+const baseline = evaluate({ register: walked, readEvidence })
+// Folder and opening material is read on the whole walk. Its final-exam notes do not belong to any one block.
+for (const field of ['description', 'descriptionEn', 'url'] as const) {
+  const revised = fresh()
+  const link = field === 'url' ? byKey(revised, 'part-1-opening').resourceLinks![0]
+    : byKey(revised, 'root').resourceLinks!.find(item => item.type === 'solution')!
+  assert.ok(link[field])
+  link[field] += '#revision'
+  const next = evaluate({ course: revised, register: walked, readEvidence })
+  assert.deepEqual(next.buildingBlocks, baseline.buildingBlocks)
+  assert.equal(next.walk.met, false, field)
+}
+// Each edit changes only the block that presents the material, and invalidates the walk of this course.
+function checkLocalEdit(input: Parameters<typeof evaluate>[0]) {
+  const next = evaluate({ ...input, register: walked, readEvidence })
+  const changed = next.buildingBlocks.filter((item, index) => item.contentSha256 !== baseline.buildingBlocks[index].contentSha256)
+  assert.deepEqual(changed.map(item => item.taskId), [task.id])
+  assert.equal(next.walk.met, false)
+  for (const criterion of ['path', 'level', 'chat', 'acceptance'] as const) {
+    assert.ok(changed[0].criteria[criterion].findings.some(finding => finding.code === 'contentChanged'), criterion)
+  }
+}
+for (const field of ['description', 'descriptionEn'] as const) {
+  const revised = fresh()
+  byKey(revised, 'u1-closing-task')[field] += ' Hint.'
+  checkLocalEdit({ course: revised })
+}
+const row = byKey(course, 'u1-row-picture')
+for (const edit of ['practice section', 'practice URL', 'video', 'image', 'learning order']) {
+  const revised = fresh()
+  const practice = byKey(revised, 'u1-closing-task').resourceLinks!.find(link => link.type === 'practice')!
+  const goal = byKey(revised, 'u1-row-picture')
+  if (edit === 'practice section') practice.sections = ['Problem 2']
+  if (edit === 'practice URL') practice.url += '#b'
+  if (edit === 'video') goal.resourceLinks!.find(link => link.resourceType === 'video')!.descriptionEn += ' Hint.'
+  if (edit === 'image') goal.resourceLinks!.find(link => link.type === 'goal-visualization')!.altText += ' Hinweis.'
+  if (edit === 'learning order') goal.requires.push(byKey(course, 'u1-matrix-form').id)
+  checkLocalEdit({ course: revised })
+}
+// Revoking review of a separate English image changes the delivered file. Its translated text remains.
+const imageOf = (source: typeof course) => byKey(source, 'u1-row-picture').resourceLinks!.find(link => link.resourceType === 'image')!
+const approved = imageOf(course)
+assert.ok(approved.urlEn && approved.urlEn !== approved.url)
+assert.equal(linkText(approved, 'en').url, approved.urlEn)
+const fallback = fresh()
+delete imageOf(fallback).reviewStatusEn
+checkLocalEdit({ course: fallback })
+const unreviewed = linkText(imageOf(fallback), 'en')
+assert.equal(unreviewed.url, approved.url)
+assert.equal(unreviewed.altText, approved.altTextEn)
+assert.deepEqual(linkText({ ...approved, urlEn: '/unused.png', reviewStatusEn: 'rejected' }, 'en'), unreviewed)
+assert.equal(linkText({ ...approved, titleEn: ' ' }, 'en').title, approved.title)
+const equivalent = fresh()
+imageOf(equivalent).reviewStatusEn = 'approved'
+const web = byKey(equivalent, 'u1-closing-task').resourceLinks![0]
+web.urlEn = 'https://example.org/unused'
+assert.equal(evaluate({ course: equivalent, register: walked, readEvidence }).walk.met, true, 'unchanged delivered resources')
+// Moving an outside prerequisite between two local goals changes the path even when the prior set is unchanged.
+const reassigned = fresh()
+const dot = byKey(reassigned, 'u0-dot-product').id
+const product = byKey(reassigned, 'u1-matrix-vector-product')
+product.requires = product.requires.filter(id => id !== dot)
+byKey(reassigned, 'u1-column-picture').requires.push(dot)
+const reassignedBlock = blockOf(evaluate({ course: reassigned, register: walked, readEvidence }))
+assert.deepEqual(reassignedBlock.criteria.path.findings, [{ code: 'priorKnowledgeChanged', file: 'path.md' }])
+assert.ok(reassignedBlock.criteria.level.met)
+for (const language of ['de', 'en'] as const) {
+  const revised = structuredClone(comics)
+  revised.get(row.id)![language]!.panels![0] += ' Hint.'
+  checkLocalEdit({ comics: revised })
+  const alternate = structuredClone(comics)
+  alternate.get(row.id)![language]!.altText += ' Hint.'
+  checkLocalEdit({ comics: alternate })
+}
+const metadata = structuredClone(comics)
+Object.assign(metadata.get(row.id)!.de!, { keywords: ['new tag'] })
+assert.equal(evaluate({ comics: metadata, register: walked, readEvidence }).walk.met, true, 'unused comic metadata')
+const generated = generateBuildingBlockQualityStatus().courses.find(entry => entry.landscapeId === course.landscapeId)!
+assert.ok(comicInputs.has('scripts/config/comic-sets.json'))
+assert.ok([...comicInputs.keys()].some(path => path.endsWith('/comics/u1/oer-handouts.json')))
+for (const [path, bytes] of comicInputs) assert.equal(generated.inputs[path], sha(bytes), path)
+
 // The recorder binds the digests the evaluator computes now and keeps one record per unit, criterion, mode and file.
 const current = { ...evaluate(), rootUnitId: courseRoot }
 const reading = Buffer.from('# Reading\n\nVerdict: confirmed\n')
@@ -237,6 +340,8 @@ const leibniz = byKey(course, 'u9-big-formula')
 const cofactor = byKey(course, 'u9-cofactors')
 for (const language of ['de', 'en'] as const) {
   const { blocks } = buildPackets(language)
+  const alternative = comics.get(row.id)![language]!.altText
+  assert.ok(alternative && blocks.find(entry => entry.taskId === task.id)!.partA.includes(`- Alternative text: ${alternative}`))
   assert.deepEqual(blocks.filter(entry => entry.assessmentOnlyGoalIds?.length).map(entry => entry.label), [...assessmentOnly.keys()])
   for (const [label, examples] of assessmentOnly) {
     const packet = blocks.find(entry => entry.label === label)!

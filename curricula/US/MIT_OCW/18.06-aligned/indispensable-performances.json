@@ -79,7 +79,7 @@
             "row-space-objects",
             "row-space-common-point"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "matrix-form",
@@ -94,7 +94,7 @@
             "matrix-unknown-vector",
             "matrix-right-hand-side"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "column-picture",
@@ -259,7 +259,7 @@
             "outer-factor",
             "outer-reason"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "block-product",
@@ -398,7 +398,7 @@
             "cost-scaling",
             "cost-reuse"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         }
       ]
     },
@@ -418,7 +418,7 @@
             "transpose-inverse",
             "transpose-reason"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         },
         {
           "id": "permutation-matrix",
@@ -433,7 +433,7 @@
             "permutation-columns",
             "permutation-count"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.5
         },
         {
           "id": "pa-lu",
@@ -461,7 +461,7 @@
             "symmetric-diagonal",
             "symmetric-proof"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.75
         }
       ]
     },
@@ -478,7 +478,7 @@
           "steps": [
             "space-proof"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0.5
         },
         {
           "id": "intersection-union",
@@ -506,7 +506,7 @@
           "steps": [
             "column-construct"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0.5
         }
       ]
     },
@@ -523,7 +523,7 @@
           "steps": [
             "solvable-every"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 0.75
         },
         {
           "id": "nullspace-subspace-proof",
@@ -535,7 +535,7 @@
           "steps": [
             "nullspace-proof"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0.5
         },
         {
           "id": "whole-nullspace",
@@ -547,7 +547,7 @@
           "steps": [
             "nullspace-line"
           ],
-          "partialPoints": 0.5
+          "partialPoints": 0.75
         }
       ]
     },
@@ -849,7 +849,7 @@
           "steps": [
             "rank-split"
           ],
-          "partialPoints": 0.25
+          "partialPoints": 0.5
         }
       ]
     },
@@ -867,7 +867,7 @@
             "inc-matrix",
             "inc-ground"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.25
         },
         {
           "id": "nullspace-and-grounding",
@@ -880,7 +880,7 @@
             "inc-nullspace",
             "inc-ground"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.25
         },
         {
           "id": "loop-currents",
@@ -902,7 +902,7 @@
             "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
           ],
           "label": "Einen eigenen Spannbaum wählen und begründen, dass seine Zeilen eine Basis von $C(A^{\\mathrm T})$ bilden",
-          "labelEn": "Choose an own spanning tree and justify that its rows form a basis of $C(A^{\\mathrm T})$",
+          "labelEn": "Choose a spanning tree of your own and justify that its rows form a basis of $C(A^{\\mathrm T})$",
           "steps": [
             "tree-choose"
           ],
@@ -999,7 +999,7 @@
             "orth-unit",
             "orth-zero"
           ],
-          "partialPoints": 0
+          "partialPoints": 1
         },
         {
           "id": "generator-pair-test",
@@ -1058,7 +1058,7 @@
             "ata-wide",
             "ata-sizes"
           ],
-          "partialPoints": 0
+          "partialPoints": 1.25
         },
         {
           "id": "line-projection-and-error",
@@ -1160,7 +1160,7 @@
             "onc-inverse",
             "onc-weight"
           ],
-          "partialPoints": 1
+          "partialPoints": 1.5
         },
         {
           "id": "projector-column-from-components",
@@ -1347,12 +1347,14 @@
           "goalIds": [
             "1e83de1e-9574-5e17-8e49-45a9adb7225a"
           ],
-          "label": "Volumen des Spats konkret als Betrag seiner Kantendeterminante berechnen",
-          "labelEn": "Compute the volume of the parallelepiped as the absolute value of its edge determinant",
+          "label": "Die Dreiecksfläche und das Spatvolumen mit Determinanten bestimmen und die geometrischen Faktoren vergleichen",
+          "labelEn": "Compute the triangle area and the volume of the parallelepiped using determinants and compare their geometric factors",
           "steps": [
+            "vol-triangle",
+            "vol-backward",
             "vol-box"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.5
         }
       ]
     },
@@ -1544,7 +1546,7 @@
             "proj-orthogonal",
             "proj-reflection"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.25
         },
         {
           "id": "corner-family-spectral-solution",
@@ -1614,7 +1616,7 @@
             "exp-rate",
             "exp-backward"
           ],
-          "partialPoints": 0
+          "partialPoints": 0.25
         },
         {
           "id": "system-solution-from-start",
@@ -1663,7 +1665,7 @@
             "570b3dce-c660-5ec6-8304-1440db235f70"
           ],
           "label": "$\\lvert\\lambda\\rvert \\le 1$ ohne Eigenwertrechnung aus den nichtnegativen Spalten mit Summe $1$ begründen, Schärfe am Fixvektor zeigen",
-          "labelEn": "Prove $\\lvert\\lambda\\rvert \\le 1$ from the nonnegative columns with sum $1$, without eigenvalues, and show sharpness with the fixed vector",
+          "labelEn": "Prove $\\lvert\\lambda\\rvert \\le 1$ from the nonnegative columns with sum $1$, without calculating the spectrum, and show sharpness with the fixed vector",
           "steps": [
             "markov-size"
           ],
@@ -1703,8 +1705,8 @@
           "goalIds": [
             "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
           ],
-          "label": "Reelle Eigenwerte, senkrechte Eigenvektoren und eine orthonormale Eigenbasis symmetrischer $2 \\times 2$-Matrizen allgemein begründen",
-          "labelEn": "Prove in general that a real symmetric $2 \\times 2$ matrix has real eigenvalues, perpendicular eigenvectors and an orthonormal eigenbasis",
+          "label": "Für reelle symmetrische $2\\times2$-Matrizen reelle Eigenwerte und eine orthonormale Eigenbasis begründen und beweisen, wann die Eigenrichtungen festliegen und wann sie frei wählbar sind",
+          "labelEn": "For real symmetric $2\\times2$ matrices justify real eigenvalues and an orthonormal eigenbasis and prove when its directions are fixed and when they can be chosen freely",
           "steps": [
             "sym-perp"
           ],
@@ -1756,8 +1758,8 @@
           "goalIds": [
             "0f09b12e-b8b7-545a-8c14-cda9a88929d0"
           ],
-          "label": "Ohne die Summe zu berechnen zeigen, dass $B_6^{\\mathrm T}B_6 + C^{\\mathrm T}C$ keinen gemeinsamen Kern hat und positiv definit ist",
-          "labelEn": "Show from the data, without computing the sum, that $B_6^{\\mathrm T}B_6 + C^{\\mathrm T}C$ has no common kernel and is positive definite",
+          "label": "Zeigen, dass $B_6$ und $C$ nur den Nullvektor im gemeinsamen Kern haben, und daraus die positive Definitheit von $B_6^{\\mathrm T}B_6 + C^{\\mathrm T}C$ ohne Ausrechnen der Summe herleiten",
+          "labelEn": "Show that $B_6$ and $C$ have only the zero vector in their common nullspace and deduce that $B_6^{\\mathrm T}B_6 + C^{\\mathrm T}C$ is positive definite without computing the sum",
           "steps": [
             "build-two"
           ],
@@ -2138,8 +2140,8 @@
           "goalIds": [
             "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
           ],
-          "label": "Die möglichen Eigenwerte $9 \\le \\lvert\\lambda\\rvert \\le 25$ begründen: allgemeiner Ausschluss, erreichende Familie, geprüfter Dreieckszeuge",
-          "labelEn": "Establish the eigenvalues $9 \\le \\lvert\\lambda\\rvert \\le 25$: general exclusion, an attaining family and a checked triangular witness",
+          "label": "Die möglichen Eigenwerte $9 \\le \\lvert\\lambda\\rvert \\le 25$ begründen: allgemeiner Ausschluss, erreichende Familie mit Eigenwerten entgegengesetzter Vorzeichen, geprüfter Dreieckszeuge",
+          "labelEn": "Establish the eigenvalues $9 \\le \\lvert\\lambda\\rvert \\le 25$: general exclusion, an attaining family with eigenvalues of opposite signs and a checked triangular witness",
           "steps": [
             "cmp-range"
           ],
@@ -2174,8 +2176,8 @@
           "goalIds": [
             "ae0c2615-ca17-54bd-911f-55202d1046d8"
           ],
-          "label": "Basen und Diagonaldarstellungen von $R$ und $R^+$ angeben, die Wirkung von $R^+$ herleiten und auf $\\mathbf{b} = (4, -8, 3)$ anwenden",
-          "labelEn": "Give the bases and diagonal matrices of $R$ and $R^+$, derive the action of $R^+$ and apply it to $\\mathbf{b} = (4, -8, 3)$",
+          "label": "Basen und Diagonaldarstellungen von $R$ und $R^+$ angeben, die Wirkung von $R^+$ herleiten und die Messung $\\mathbf{b} = (4, -8, 3)$ mit beliebiger Änderung zurückrechnen",
+          "labelEn": "Give the bases and diagonal matrices of $R$ and $R^+$, derive the action of $R^+$ and reconstruct the input for $\\mathbf{b} = (4, -8, 3)$ with an arbitrary change",
           "steps": [
             "bas-pinv"
           ],

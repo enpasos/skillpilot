@@ -18,10 +18,11 @@
  * are named only. Write them outside the repository.
  */
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { ResourceLink } from '../src/landscapeTypes'
+import { buildingBlockComics, comicText, linkText } from './lib/buildingBlockResources'
 import { courses, generateBuildingBlockQualityStatus, performancesFile } from './generateBuildingBlockQualityStatus'
 import { buildingBlockPriorKnowledge, type IndispensablePerformances } from './lib/buildingBlockQuality'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
@@ -29,17 +30,12 @@ import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeCon
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 /** The Linear Algebra course, the one course of the report today. */
 const packetCourse = courses[0]
-const comicSets = 'scripts/config/comic-sets.json'
 
 type Language = 'de' | 'en'
-interface Link {
-  type?: string; title?: string; titleEn?: string; url?: string; urlEn?: string; sections?: string[]
-  description?: string; descriptionEn?: string; altText?: string; altTextEn?: string; resourceType?: string; provider?: string
-}
 interface Step { id: string; points: number; description?: string; descriptionEn?: string }
 interface Goal {
   id: string; shortKey?: string; title?: string; titleEn?: string; description?: string; descriptionEn?: string
-  semanticKind?: string; nodeKind?: string; requires?: string[]; contains?: string[]; resourceLinks?: Link[]
+  semanticKind?: string; nodeKind?: string; requires?: string[]; contains?: string[]; resourceLinks?: ResourceLink[]
   learningUnit?: { promise?: string; promiseEn?: string }
   examData?: {
     coveredGoalIds?: string[]; taskContent?: string; taskContentEn?: string; solutionContent?: string; solutionContentEn?: string
@@ -47,44 +43,12 @@ interface Goal {
   }
 }
 interface Card { id: string; front?: unknown; back?: unknown; originGoalIds?: string[] }
-interface ComicSide {
-  title?: string; summary?: string; coreIdea?: string; stumblingBlock?: string; openQuestion?: string
-  openQuestionAnswer?: string; panels?: string[]; altText?: string
-}
-interface Handout { goalId: string; assetSlug?: string; de?: ComicSide; en?: ComicSide }
 
 /** The label of a block: the short key of its closing task without the course prefix and "-closing-task". */
 export const blockLabel = (shortKey: string | undefined) =>
   (shortKey ?? '').replace(/^linear-algebra-/, '').replace('-closing-task', '').toLowerCase()
 
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(join(root, path), 'utf8')) as T
-
-/** A tracked file; a sparse checkout that leaves it out is read from HEAD. */
-function trackedFile(path: string): { text: string; source: 'worktree' | 'HEAD' } | null {
-  if (existsSync(join(root, path))) return { text: readFileSync(join(root, path), 'utf8'), source: 'worktree' }
-  try {
-    return { text: execFileSync('git', ['-C', root, 'show', `HEAD:${path}`], { encoding: 'utf8', maxBuffer: 64 << 20 }), source: 'HEAD' }
-  } catch {
-    return null
-  }
-}
-
-/** The idea comics of the course, keyed by goal ID, as the comic manifests list them. */
-function comicsByGoal(landscapeId: string): { comics: Map<string, Handout>; notes: string[] } {
-  const comics = new Map<string, Handout>()
-  const notes: string[] = []
-  const config = trackedFile(comicSets)
-  if (!config) return { comics, notes: [`${comicSets} is missing: no comics in the packets`] }
-  for (const path of (JSON.parse(config.text) as { manifests?: string[] }).manifests ?? []) {
-    const manifest = trackedFile(path)
-    if (!manifest) { notes.push(`${path} is missing: its comics are left out`); continue }
-    if (manifest.source === 'HEAD') notes.push(`${path} read from HEAD (not in this checkout)`)
-    const data = JSON.parse(manifest.text) as { landscapeId?: string; handouts?: Handout[] }
-    if (data.landscapeId !== landscapeId) continue
-    for (const handout of data.handouts ?? []) comics.set(handout.goalId, handout)
-  }
-  return { comics, notes }
-}
 
 /** The competence sentence of a description: its first paragraph, cut after the first sentence when that is long. */
 export function shortDescription(description: string | undefined): string {
@@ -113,12 +77,6 @@ function learningOrder(ids: string[], goals: Map<string, Goal>): string[] {
 
 const field = (goal: Goal | undefined, name: 'title' | 'description', language: Language) =>
   (language === 'en' ? goal?.[`${name}En`] : undefined) ?? goal?.[name] ?? ''
-const linkText = (link: Link, language: Language) => ({
-  title: (language === 'en' ? link.titleEn : undefined) ?? link.title ?? '',
-  description: (language === 'en' ? link.descriptionEn : undefined) ?? link.description ?? '',
-  altText: (language === 'en' ? link.altTextEn : undefined) ?? link.altText ?? '',
-  url: (language === 'en' ? link.urlEn : undefined) ?? link.url ?? '',
-})
 const points = (value: number) => Number.isInteger(value) ? String(value) : String(value).replace(/0+$/u, '')
 
 export interface PacketBlock {
@@ -139,7 +97,7 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
   const deckDirectory = `${packetCourse.directory}/json`
   const cards = readdirSync(join(root, deckDirectory)).filter(name => new RegExp(`_deck\\.${language}\\.json$`).test(name)).sort()
     .flatMap(name => readJson<{ cards: Card[] }>(`${deckDirectory}/${name}`).cards)
-  const { comics, notes } = comicsByGoal(course.landscapeId)
+  const { comics, notes } = buildingBlockComics(course.landscapeId)
   const knowledge = new KnowledgeContextIndex([course as unknown as ContextLandscape])
   const parts = new Map<string, string>()
   const blocks = row.buildingBlocks.map((block, index): PacketBlock => {
@@ -159,7 +117,7 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
     const exam = task.examData!
     const scoring = exam.scoring!
     const linkedExams = (task.resourceLinks ?? []).filter(link => link.type === 'practice' && /exam/iu.test(link.url ?? ''))
-      .map(link => `${link.titleEn ?? link.title} (${link.url})`)
+      .map(link => linkText(link, 'en')).map(link => `${link.title} (${link.url})`)
 
     const a: string[] = [
       `# Part A · What the learner has · ${field(cluster, 'title', language)}`,
@@ -191,11 +149,12 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
         const text = linkText(link, language)
         a.push('', `Goal image “${text.title}”: ${text.altText}`)
       }
-      const comic = comics.get(goalId)?.[language] ?? (comics.has(goalId) ? comics.get(goalId)!.de : undefined)
+      const comic = comicText(comics.get(goalId), language)
       if (comic) {
-        a.push('', `Idea comic “${comic.title ?? ''}” (four panels, shown with its page):`)
+        a.push('', `Idea comic “${comic.title}” (four panels, shown with its page):`)
         if (comic.summary) a.push(`- In one sentence: ${comic.summary}`)
-        for (const panel of comic.panels ?? []) a.push(`- ${panel}`)
+        if (comic.altText) a.push(`- Alternative text: ${comic.altText}`)
+        for (const panel of comic.panels) a.push(`- ${panel}`)
         if (comic.coreIdea) a.push(`- Core idea: ${comic.coreIdea}`)
         if (comic.stumblingBlock) a.push(`- Stumbling block: ${comic.stumblingBlock}`)
         if (comic.openQuestion) a.push(`- Pilot's question: ${comic.openQuestion}`)

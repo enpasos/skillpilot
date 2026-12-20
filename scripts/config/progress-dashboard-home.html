@@ -825,6 +825,8 @@ function findingText(f,m) {
   const points = n => num(n,Number.isInteger(n)?0:2)
   switch (f.code) {
     case 'performancesMissing': return 'unverzichtbare Leistungen noch nicht benannt'
+    case 'invalidRubric': return 'Bewertungsschritte, Lernziele oder Punkte sind unvollständig oder widersprüchlich'
+    case 'invalidPerformance': return 'Angaben zu einer unverzichtbaren Leistung fehlen oder sind doppelt aufgeführt'
     case 'goalWithoutPerformance': return 'Ziel „'+mathText(m.goals[f.goalId] ?? f.goalId)+'“ durch keine unverzichtbare Leistung geschützt'
     case 'performancePasses': return 'ohne '+named(f.performanceId)+' noch '+points(f.ceiling)+' Punkte, bestanden ab '+points(f.passingPoints)
     case 'passMarkTooHigh': return 'Bestehensgrenze '+points(f.passingPoints)+' von '+points(f.maxPoints)+' Punkten liegt über 85 %'

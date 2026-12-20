@@ -8,14 +8,20 @@ We tested what a learner can still earn by another method or with knowledge from
 
 | Paper | Counterexample tested | Maximum with that gap | Pass |
 |---|---|---:|---:|
+| U1 pictures | Write coefficients, unknowns and right-hand side separately without expressing the system as a matrix product | 12.75 | 13 |
 | U1 elimination | Count solutions but leave out the second picture in both cases | 11 | 12 |
+| U2 products | Factor the separate matrix and rule out the impossible case, but supply only one term of the outer-product sum | 12.75 | 13 |
 | U2 inverses | Find the singular parameter and a kernel vector but never connect the vector to the absence of an inverse | 11.75 | 12 |
+| U3 elimination cost | Calculate the two costs without comparing them to explain reuse | 16.75 | 17 |
 | U5 complete solution | State the right cases for one matrix without explaining them from its rank | 10.75 | 11 |
 | U6 four subspaces | Supply the elimination matrix and solve the transposed system without identifying the row that gives the left kernel | 16.75 | 17 |
 | Part I | Omit the general solvability argument, even with its proposed vector | 16.75 | 17 |
+| U7 vectors | Check the lengths for a stated parameter and handle the unit and zero vectors, but derive neither the parameter nor the link between the dot product and the squared lengths | 16.75 | 17 |
 | U7 orthogonality | Derive one pair only, even when both pairs are named | 16.75 | 17 |
+| U7 Gram matrices | Find the proportional columns and do the product, norm and separate size calculations without justifying rank and invertibility for the given matrix | 16.5 | 17 |
 | U7 projections | Compute a projection by a different basis without establishing the required normal equations for the given columns | 16.75 | 17 |
 | U8 least squares | Check the fitted residual in only one of the two required directions | 8.75 | 9 |
+| U8 orthonormal directions | Complete the orthogonal matrix and compare lengths, but neither solve in that basis nor recover the weight | 7.75 | 8 |
 | U9 cofactors | Give a general proof and apply it to a different coordinate while omitting one of the two requested determinant calculations | 16.75 | 17 |
 | U14 pseudoinverse | Give a least-squares solution and check its residual without justifying minimum norm | 16 | 17 |
 | U15 complex | Give the two lengths and use length preservation but omit the concrete mixed inner products | 16.75 | 17 |
@@ -24,7 +30,9 @@ We tested what a learner can still earn by another method or with knowledge from
 
 The same evidence can appear in more than one form. For example, transposing a general orthogonality proof establishes the second pair. Two explicit residual tests can verify coefficients found using a different basis. A derivation with one arithmetic slip still demonstrates the method. The rubric charges at most half a point where the slip arose and accepts consistent later work unless the error substantially simplified it.
 
-The [review of the 29 revised papers](scoring/closing-tasks-2026-12-20.md) gives the checks for each change. The [historical register](../../../../../backend/src/test/resources/linear-algebra-assessment-editions.csv) now retains 159 editions across 40 assessment IDs, including earlier U8 assessments. The [regression](../../../../../backend/src/test/java/com/skillpilot/backend/service/VerifiedExamPassIntegrationTest.java) checks that the original result remains attached to its own edition.
+The [first review](scoring/closing-tasks-2026-12-20.md) covered 29 revised papers. In a [second review](understanding/closing-review-be1e27610b.md), two readers checked each of the 36 affected blocks. The [historical register](../../../../../backend/src/test/resources/linear-algebra-assessment-editions.csv) retains the previous 159 editions and the 33 just superseded, across 40 assessment IDs including earlier U8 assessments. The [regression](../../../../../backend/src/test/java/com/skillpilot/backend/service/VerifiedExamPassIntegrationTest.java) checks that each original result remains attached to its own edition.
+
+The second review also challenged the treatment of incomplete answers. In U12 a learner can prove that a scalar matrix admits two orthonormal eigenbases with no common direction by checking a pair explicitly. Omitting only the extension to every orthonormal basis costs half a point. Giving just the condition for a repeated root without establishing the choice of directions leaves at most 11.75 out of 15, below 12. In Part III a verified family can supply the triangular example directly or through a justified orthogonal change of basis. A derivation of the projected reconstruction for all measurements also establishes the reconstruction under arbitrary changes to a particular measurement. The numerical evaluation has its own share of the points.
 
 ## Historical reviews · 13–19 December 2026
 
