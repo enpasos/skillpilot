@@ -1056,6 +1056,13 @@ For example, the task on a bend in the road needs centripetal force. It
 stays in Sek II even when the introduction to forces belongs to Sek I.
 The preparation confers no additional assessment credit.
 
+In the national Mathematics and Physics courses, the Q4 review and Abitur
+collections revisit earlier work by design (16 December decision). Keep
+those tasks at their scheduled place even when their direct requirements
+point to a single earlier unit. Use the former placement only to resume
+work in progress. Existing plans keep their captured targets. Land views
+and extensions without a fixed term keep their own placement rules.
+
 A declared unit (a section with a
 `learningUnit` declaration) and a unit that a learning material binds (the
 reviewed Hessian E.1 to E.3 units of `curricula/unit-learning-materials.json`)

@@ -112,6 +112,15 @@ export function materialBindsUnit(materials: readonly MapPracticeMaterial[], lan
   return materials.some(material => isUnitMaterialSource(material, section))
 }
 
+/** As in TaskUnitPlacement.java: Q4 explicitly revisits earlier work in the national course. */
+function scheduledReview(viewId: string | undefined, chain: readonly string[]): boolean {
+  const subject = chain[1] === 'math-q4' ? 'math' : chain[1] === 'physics-q4' ? 'physics' : undefined
+  if (!viewId || !subject || !(chain[0] === `${subject}-q4-review` || (subject === 'math' && chain[0] === 'math-abitur'))) return false
+  const profiles = viewId.startsWith('merged:') ? viewId.slice(7).split('+') : [viewId]
+  const national = new RegExp(`^de-de-gym-(?:sekii-)?${subject}-(?:gk|lk)$`)
+  return profiles.every(profile => national.test(profile))
+}
+
 type PlacementUnit = Pick<ProjectedViewUnit, 'id' | 'parentUnitId' | 'ownGoalIds' | 'childUnitIds' | 'preparationGoalIds' | 'declaration'>
   & { after?: readonly string[] }
 
@@ -120,7 +129,7 @@ type PlacementUnit = Pick<ProjectedViewUnit, 'id' | 'parentUnitId' | 'ownGoalIds
  * Several tasks keep the order of `targetOrder` (the learner's tree before the rule); a task it does not list comes
  * last, by id.
  */
-export function decideTaskUnitPlacement(projection: { units: readonly PlacementUnit[]; goalIdsOutsideUnits: readonly string[];
+export function decideTaskUnitPlacement(projection: { viewId?: string; units: readonly PlacementUnit[]; goalIdsOutsideUnits: readonly string[];
   targetOrder?: readonly string[] }, graph: TaskUnitGraph): TaskUnitPlacement {
   const units = projection.units
   const byId = new Map(units.map(unit => [unit.id, unit]))
@@ -197,7 +206,8 @@ export function decideTaskUnitPlacement(projection: { units: readonly PlacementU
     const unitId = chains[0].find(candidate => !takesNoMovedTask(candidate) && chains.every(chain => chain.includes(candidate)))
     if (unitId === undefined) place('staysNoCommonUnit', null)
     else if (sectionId !== null && chainOf(sectionId).includes(unitId)) place('closesUnitAbove', unitId)
-    else if (sectionId !== null && required.some(id => preparedIn.get(id)?.some(section => precedes(unitId, section)))) {
+    else if (sectionId !== null && (required.some(id => preparedIn.get(id)?.some(section => precedes(unitId, section)))
+      || scheduledReview(projection.viewId, chainOf(sectionId)))) {
       place('stays', sectionId)
     } else {
       place('moves', unitId)

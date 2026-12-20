@@ -16,6 +16,7 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -465,6 +466,10 @@ def place_tasks(sections, goals, bound=frozenset()):
             yield section
             section = section.parent
 
+    # Single-profile equivalent of TaskUnitPlacement.scheduledReview. An Abitur or review
+    # problem may revisit one earlier goal without becoming another exit task for its unit.
+    national = re.fullmatch(r"de-de-gym-(?:sekii-)?(math|physics)-(?:gk|lk)", sections.root.id)
+    subject = national[1] if national else None
     outcome = {}
     for section in sections:
         tasks = sorted(g for g in section.own if kind_of(goals[g]) == "task" and g not in outcome)
@@ -485,6 +490,9 @@ def place_tasks(sections, goals, bound=frozenset()):
             elif any(unit is s for s in above):
                 section.closes.add(task)
                 outcome[task] = ("closesUnitAbove", unit.id)
+            elif (subject and section.parent and section.parent.id == subject + "-q4"
+                  and (section.id == subject + "-q4-review" or (subject == "math" and section.id == "math-abitur"))):
+                outcome[task] = ("stays", section.id)
             else:
                 section.own.discard(task)
                 unit.own.add(task)

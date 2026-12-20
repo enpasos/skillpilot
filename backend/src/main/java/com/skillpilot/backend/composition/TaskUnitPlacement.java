@@ -66,6 +66,27 @@ import java.util.function.Predicate;
 public final class TaskUnitPlacement {
     private TaskUnitPlacement() {}
 
+    /**
+     * In the national courses the Q4 review and Abitur collections revisit earlier work by design.
+     * Match both levels of the generated course structure and every participating profile. A task in a
+     * Land or a free extension can have identical prerequisites without having this scheduled place.
+     */
+    private static boolean scheduledReview(Object viewId, List<String> chain) {
+        if (chain.size() < 2 || !(viewId instanceof String id)) return false;
+        String subject = switch (chain.get(1)) {
+            case "math-q4" -> "math";
+            case "physics-q4" -> "physics";
+            default -> null;
+        };
+        if (subject == null || !(chain.getFirst().equals(subject + "-q4-review")
+                || ("math".equals(subject) && "math-abitur".equals(chain.getFirst())))) return false;
+        String[] profiles = id.startsWith("merged:") ? id.substring(7).split("\\+", -1) : new String[]{id};
+        for (String profile : profiles) {
+            if (!profile.matches("de-de-gym-(?:sekii-)?" + subject + "-(?:gk|lk)")) return false;
+        }
+        return true;
+    }
+
     /** The kind of an atomic goal, as the app's {@code UnitGraph.kind}: the first predicate that holds. */
     public enum Kind { ASSESSMENT, MEMORY, ORIENTATION, ORDINARY }
 
@@ -94,7 +115,17 @@ public final class TaskUnitPlacement {
      * tree order, and for every section that held a target of the learner's tree before the rule and holds none after
      * it the nearest section above that still holds one (null: none). Its sections are those of the given tree.
      */
-    public record Result(Map<String, Object> view, List<Placement> placements, Map<String, String> emptiedSections) {
+    public record Result(Map<String, Object> view, List<Placement> placements, Map<String, String> emptiedSections,
+            List<Placement> restored) {
+        public Result(Map<String, Object> view, List<Placement> placements, Map<String, String> emptiedSections) {
+            this(view, placements, emptiedSections, List.of());
+        }
+
+        /** Include the former learning place only when resuming work, never when creating a plan. */
+        public java.util.stream.Stream<Placement> transitions() {
+            return java.util.stream.Stream.concat(moves().stream(), restored.stream());
+        }
+
         public boolean changed() {
             return placements.stream().anyMatch(placement -> placement.outcome() == Outcome.MOVES);
         }
@@ -114,7 +145,7 @@ public final class TaskUnitPlacement {
         public String unitMovedOutOf(String taskId, String section) {
             if (taskId == null || section == null || view == null) return null;
             Set<String> below = Tree.of(nodes(view.get("rootNodes"))).below(section);
-            return moves().stream().filter(move -> move.taskId().equals(taskId) && below.contains(move.section())
+            return transitions().filter(move -> move.taskId().equals(taskId) && below.contains(move.section())
                     && !below.contains(move.unit())).map(Placement::unit).findFirst().orElse(null);
         }
     }
@@ -245,6 +276,7 @@ public final class TaskUnitPlacement {
         });
         Set<String> declared = tree.declaredSections();
         Predicate<String> closed = section -> declared.contains(section) || (boundUnit != null && boundUnit.test(section));
+        List<Placement> restored = new ArrayList<>();
         List<Placement> placements = new ArrayList<>();
         for (var entry : sectionOf.entrySet()) {
             String task = entry.getKey();
@@ -273,11 +305,16 @@ public final class TaskUnitPlacement {
             else if (section != null && tree.precedesPreparation(unit, requirements, sectionOf)) {
                 placements.add(new Placement(task, section, Outcome.PLACED, null));
                 continue;
+            } else if (scheduledReview(view.get("viewId"), own)) {
+                // Earlier versions moved this task from Q4 into the unit it revisits.
+                restored.add(new Placement(task, unit, Outcome.MOVES, section));
+                placements.add(new Placement(task, section, Outcome.PLACED, null));
+                continue;
             } else outcome = Outcome.MOVES;
             placements.add(new Placement(task, section, outcome, unit));
         }
         List<Placement> moves = placements.stream().filter(placement -> placement.outcome() == Outcome.MOVES).toList();
-        if (moves.isEmpty()) return new Result(view, List.copyOf(placements), Map.of());
+        if (moves.isEmpty()) return new Result(view, List.copyOf(placements), Map.of(), List.copyOf(restored));
 
         // Copy the structures, take every reference to a moving task out of its section, then add one entry per task at
         // the end of its unit, in the order in which the tree listed the tasks before the rule.
@@ -304,7 +341,7 @@ public final class TaskUnitPlacement {
             if (!heldBefore.contains(section) || heldAfter.contains(section)) continue;
             emptied.put(section, tree.chain(section).stream().filter(heldAfter::contains).findFirst().orElse(null));
         }
-        return new Result(placedView, List.copyOf(placements), Collections.unmodifiableMap(emptied));
+        return new Result(placedView, List.copyOf(placements), Collections.unmodifiableMap(emptied), List.copyOf(restored));
     }
 
     /**

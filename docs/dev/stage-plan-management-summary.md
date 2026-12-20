@@ -1,8 +1,14 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 19. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
+**Stand vom 20. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
+
+## 20. Dezember 2026 – Wann ist die Aufgabe der Gärtnerei abgeschlossen?
+
+Wer die nötige Zahl der Versuche bestimmt und die Abschlussaufgabe löst, kann den Baustein in Q2 abschließen. Die Abituraufgabe D1 greift das später in Q4 wieder auf. Im simulierten Coach-Chat gelang der Übergang in GK und LK jeweils mit und ohne AutoPilot. Alte Pläne behalten D1, begonnene Prüfungen lassen sich fortsetzen.
+
+**Keine neue Abnahme.** Der Sprint steht bei drei von fünf Bausteinen. Als Nächstes muss der Coach die allgemeine Streuung vor ihrer Anwendung auf Binomialverteilungen anbieten.
 
 ## 19. Dezember 2026 – Wo übe ich die Karten zur Fahrt?
 

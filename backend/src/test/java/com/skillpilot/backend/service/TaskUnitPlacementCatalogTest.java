@@ -177,6 +177,51 @@ class TaskUnitPlacementCatalogTest {
         assertThat(views).isEqualTo(8);
     }
 
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "SekII,GK", "SekII,LK", "SekII,GK+LK",
+            "CrossStage,GK", "CrossStage,LK", "CrossStage,GK+LK"
+    })
+    void nationalQ4TasksStayInQ4AndOnlyResumeFromTheirFormerUnits(String stage, String course) throws Exception {
+        String trials = "3b2c7b6c-e463-5ef2-9c33-a2b8f991146f";
+        String basic = "c2f6b981-f832-52ab-aa20-5e816eb33e64";
+        String advanced = "6eb917e6-a204-5150-833f-a4455c8a05b0";
+        var math = nationalPlacement(stage, course, "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "math");
+        // The Q2 unit ends with its own assessment. Neither version of D1 is a third target.
+        assertThat(chain(trials, parents(math.view()))).contains("math-q2");
+        assertThat(childIds(math.view()).get(trials)).containsExactly(
+                "9de07e13-6a5f-5b49-a6d4-0decefb95784", "eabc6f4d-f079-54f8-a278-0abda01247f8");
+        if (course.contains("GK")) assertQ4Task(math, basic, "math-q4", "math-abitur", trials);
+        if (course.contains("LK")) assertQ4Task(math, advanced, "math-q4", "math-abitur", trials);
+
+        var physics = nationalPlacement(stage, course, PHYSICS, "physics");
+        assertQ4Task(physics, "93cdaa49-88e8-5e26-8506-656366d9ce3c",
+                "physics-q4", "physics-q4-review", "physics-q3");
+    }
+
+    private TaskUnitPlacement.Result nationalPlacement(String stage, String course, String landscapeId, String subject)
+            throws Exception {
+        Object projection = projection(Map.of("stage", stage), landscapeId, course);
+        Map<String, TaskUnitPlacement.Result> placements = invoke(projection, "taskPlacements");
+        String prefix = "de-de-gym-" + ("SekII".equals(stage) ? "sekii-" : "") + subject;
+        String viewId = "GK+LK".equals(course) ? "merged:" + prefix + "-lk+" + prefix + "-gk"
+                : prefix + ("GK".equals(course) ? "-gk" : "-lk");
+        assertThat(placements).containsKey(viewId);
+        return placements.get(viewId);
+    }
+
+    private static void assertQ4Task(TaskUnitPlacement.Result result, String task, String term, String group, String formerUnit) {
+        assertThat(parents(result.view())).containsEntry(group, term);
+        assertThat(childIds(result.view()).get(group)).containsOnlyOnce(task);
+        assertThat(in(result, group)).filteredOn(p -> p.taskId().equals(task)).singleElement()
+                .extracting(TaskUnitPlacement.Placement::outcome).isEqualTo(TaskUnitPlacement.Outcome.PLACED);
+        assertThat(result.moves()).noneMatch(move -> move.taskId().equals(task));
+        assertThat(result.changed()).isEqualTo(!result.moves().isEmpty());
+        assertThat(result.unitMovedOutOf(task, formerUnit)).isEqualTo(group);
+        assertThat(result.unitMovedOutOf(task, group)).isNull();
+        assertThat(result.unitMovedOutOf(task, term)).isNull();
+    }
+
     @Test
     void theLinearAlgebraCourseHasNoTaskThatMoves() throws Exception {
         // The course is no composition view; its learner tree is its own catalog with its declared units.

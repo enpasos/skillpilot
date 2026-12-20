@@ -298,6 +298,22 @@ class Counting(unittest.TestCase):
                                    "split": ("staysNoCommonUnit", None)})
         self.assertEqual({s.id: s.own for s in sections}["exercises"], {"opened", "split"})
 
+    def test_review_in_the_national_course_keeps_its_place_in_q4(self):
+        goals = catalog(g="goal", exam=[])
+        goals["exam"]["requires"] = ["g"]
+        for subject, group in (("math", "math-abitur"), ("physics", "physics-q4-review")):
+            def place(view_id, term):
+                roots = structure("root", structure("block", *entries("g")),
+                                  structure(term, structure(group, *entries("exam"))))
+                sections = dashboard.sections_of({"viewId": view_id, "rootNodes": [roots]}, goals)
+                return dashboard.place_tasks(sections, goals)["exam"]
+
+            q4 = subject + "-q4"
+            national = "de-de-gym-sekii-" + subject + "-gk"
+            self.assertEqual(place(national, q4), ("stays", group))
+            self.assertEqual(place(national, subject + "-extensions"), ("moves", "block"))
+            self.assertEqual(place("regional", q4), ("moves", "block"))
+
     def test_a_declared_unit_takes_no_moved_task(self):
         goals = catalog(g1="goal", g2="goal", one=[])
         goals["one"]["requires"] = ["g1"]
