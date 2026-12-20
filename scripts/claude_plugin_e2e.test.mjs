@@ -301,6 +301,8 @@ test('a coach context keeps what it offers next, so a check can tell the backend
   // A write result returns the context after the write: what it offers counts as well, marked as such.
   assert.deepEqual(contextOffer({ status: 'SUCCESS', savedGoalId: 'g0', context }), { requiredAction: 'setActiveGoal', guidance: 'autopilotChoice', activeGoalId: null, frontierGoalIds: ['g1', 'g2'], autopilotChoiceGoalId: 'g2', returnedByWrite: true })
   assert.equal(contextOffer({ status: 'SUCCESS', context: { stateVersion: 3 } }), undefined)
+  const cardStep = { dueCards: 2, boxCards: 3, proposeCheck: false, practiceAction: { tool: 'start_skillpilot_memory_practice', arguments: {} }, instruction: 'Card step ...' }
+  assert.deepEqual(contextOffer({ frontier: [{ id: 'g1' }], cardStep }).cardStep, { dueCards: 2, practice: true, check: false })
 })
 
 test('the recorded tool inputs are compared with the tools the connector lists', () => {

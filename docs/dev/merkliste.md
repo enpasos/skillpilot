@@ -8,6 +8,7 @@ C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfu
 
 ### Weg B · 18. Dezember 2026
 
+- **Statistikaufgaben vom 19. Dezember.** Für [#437](https://github.com/enpasos/skillpilot/issues/437) die aktiven Ausgaben prüfen. Bei den Sensoren (`99e45593` → `76f38b00`) verlangt Teil 4 jetzt den Vergleich zweier Testgrenzen. Prüfen, ob damit `03357e70` hinreichend belegt ist. Beim Callcenter (`c83dc2d1` → `a03dc5af`) bleiben sieben beanstandete Anrechnungen offen. Die neuen Ausgaben übernehmen die bisherigen Zuordnungen. Frühere Ergebnisse bleiben bei der damaligen Aufgabe.
 - **[Losgewinne und Trefferzahlen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261218-path-b-v1/assessment.md).** Im Baustein „Trefferbereiche und ihre Wahrscheinlichkeiten“ (`5061ee84`) müssen Lernende zwei disjunkte Trefferbereiche vereinigen. Die Mengenverknüpfung (`71d1fd4d`) brauchen sie dafür schon vorher. Wie bei allen fünf Aufgaben zählt der Abschluss nur für die Ziele des eigenen Bausteins.
 - **Erster Einsatz.** In Thüringen gehören Bernoulli-Ketten und die Binomialformel schon zur Stochastik in Klasse 10 ([Lehrplan Mathematik 2018, Abschnitt 2.3.4, S. 31](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/input/TH/lp_gy_mathematik_10.04.2019_TSP.pdf#page=31)). Die nötigen Zählschritte stehen vor der Rechnung. Die reine Anzahl von Folgen lässt sich bereits am Baum bestimmen.
 - **Vorwissen in der Sek I.** Für eine Verteilung lernen Schülerinnen und Schüler in Berlin, Brandenburg und Baden-Württemberg zunächst, jedem Ergebnis eine Zahl zuzuordnen. In Baden-Württemberg braucht die Binomialformel auch das Zählen der Anordnungen. Die Zählprinzipien (`122ab909`) setzen bisher die bedingte Wahrscheinlichkeit (`c3b9c561`) voraus. Das bringt drei überflüssige Vorbereitungen mit. Beim Bau der Zählprinzipien an die einfachen Zählverfahren (`2ae76eae`) anschließen und den eigenen Prüfungsweg für die bedingte Wahrscheinlichkeit sichern.
@@ -164,9 +165,16 @@ Die Links führen zur Aufgabe und ihrer Bewertung. Dort steht, welche Bedingung 
 
 | Befund | Stand |
 | --- | --- |
+| In `SrsCardScope.java` entscheiden feste Kurskennungen über die Freigabe. | Vorschlag für die Umstellung siehe unten. |
+| Die Karte `math_analysis_c03` fragt die allgemeine Kettenregel ab. Die GK-Übung zu `864f9a45` in `bright-pulse.json` erklärt den Faktor 3 an $e^{3t}$. | Vor der Karte den Schritt zur Schreibweise $u(v(t))$ erklären. Bei $v(t)=3t$ ist $v'(t)=3$. Eine veränderliche innere Steigung behandeln Lernende im LK bei `ae5010cc`. |
+| Ohne Landeswahl bleibt der Physikstapel „E-Phase“ (`9f2f5ab8`) über mehrere Halbjahre und Erweiterungen verteilt. | Den Stapel je Baustein über die Kartenursprünge eingrenzen. Vor dem Aufteilen die Zuordnung von Karte, Lernstand und Fälligkeit bei Kurswechsel prüfen. |
+| Der Stapel zu komplexen Zahlen (`1eb0b286`) setzt Ableitungen voraus (`858113c5`). | Für die neun Karten ist kein solcher Bedarf erkennbar. Beim Baustein den Ursprung dieser Kante und ihre Folgen für die Freigabe prüfen. |
+| Der Verschränkungsstapel (`39eb74b9`) hat im Kurs ohne Land eine kurze Beschriftung. Sein Katalogtitel nennt in beiden Sprachen ein Land. | Die Benennung auch im Coach und auf Englisch prüfen. Die Pflicht eines Landes gehört in die Kurszuordnung. |
 | Karten ohne Ursprungsziel im Kurs gelten als freigegeben (`SrsCardRelease.isReleased`). In den Grundkurs-Angeboten über beide Stufen sind das 193 von 1.424 in Mathematik und 401 von 2.682 in Physik. Gezählt je Karte und Angebot, ohne die Karten, die das Backend schon heute ausschließt. | Nachgeprüft. Die Regel ist in `AGENTS.md` §7.2 so beschrieben, für drei Kartensätze gibt es seit Dezember geprüfte Ausnahmen. |
 | Eine abgewählte Erweiterung schließt ihre Karten dagegen schon heute aus. | Nachgeprüft |
 | `math_stoch_c10` und `c11` (Fehler 1. und 2. Art) hängen an der Testidee `d1910e24` und gehören zu `4b58b855`. | Nachgeprüft |
+
+**Vorschlag für die Kartenfreigabe.** Die Kartenquelle legt fest, ob für eine Frage alle Ursprünge nötig sind, einer genügt oder eine Vorbereitung ausscheidet. Die Kursdaten am Stapel legen fest, ob die Regel für den ganzen Stapel oder ausgewählte Karten gilt und welche Ursprünge zählen. Der Generator prüft die Verweise und liefert die Regeln auch für kombinierte Kurse. Vor dem Wechsel alle Angebote mit dem bisherigen Backend vergleichen, auch GK und LK in beiden Reihenfolgen. Freigabe, Fälligkeit, bestandene Karten und gespeicherte Pläne müssen gleich bleiben.
 
 ## Quellen
 

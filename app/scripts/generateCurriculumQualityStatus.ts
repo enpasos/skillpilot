@@ -951,6 +951,12 @@ const CANONICAL_GYM_MATH_SEK2_PRACTICE_CLUSTER_IDS = [
   'd2560dc7-f29a-5e51-ba8c-ec2ca0fb8cc1',
   '6b0d2a97-cf9c-4778-9c68-16bb82b7afde',
 ]
+// Pin the complete archived editions of the mixed Q4.3 exam and the two Q3 statistics exams.
+const ARCHIVED_MATH_EXAM_SHA256: ReadonlyMap<string, string> = new Map([
+  ['a8525adc-fad3-53f5-953f-213bd37b09e8', '3446fc891a82e6a5e0d0d47c00d29bf234947a30528ccd99949b4e3df0d0cf8f'],
+  ['99e45593-8509-5f51-832e-39ed2a9c10d9', '5d0a32bcc5ebb047cf63a4cf5781e4ce7c6eeae9efaf1f323e7de4057390bca7'],
+  ['c83dc2d1-f44f-5fae-86ce-280c68c3c55e', 'b69e4d15a19869556a3ac19a91d59b859943960a5fbc66f747caf1ef2f4b986b'],
+])
 const CANONICAL_GYM_PHYSICS_LANDSCAPE_ID = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const CANONICAL_GYM_PHYSICS_MOTIVATION_GOAL_ID = '5c44b9ba-9b05-4774-95d5-073230d3fc4f'
 const CANONICAL_GYM_PHYSICS_SEK1_PRACTICE_CLUSTER_ID = '21ab0854-4d67-5233-9495-ae208e152a3c'
@@ -1242,9 +1248,8 @@ export const routeProfileDefinitions: RouteProfile[] = [
     // A unit opening is confirmed in its unit. It carries no subject prerequisite or exam.
     // Keep the stage anchor and the complete route check for subject goals and assessments.
     goalSelector: (goal) => isAtomicGoal(goal) && isCanonicalGymMathSek2Goal(goal) && !isMemoryGoal(goal)
-      // The mixed Q4.3 exam survives solely for historical results. It cannot provide
-      // any terminal route. Only this exact archived edition leaves the active scope.
-      && !isArchivedComplexExam(goal)
+      // Only exact editions retained for historical results leave the active scope.
+      && !isArchivedMathExam(goal)
       && !(goal.semanticKind === 'orientation' && goal.id !== CANONICAL_GYM_MATH_SEK2_MOTIVATION_GOAL_ID
         && !goal.requires.length && !goal.examData),
     clusterSelector: isCanonicalGymMathSek2Goal,
@@ -1654,12 +1659,12 @@ function isCanonicalGymMathSek1Goal(goal: LearningGoal): boolean {
   return topicCode.includes('SEK1')
 }
 
-function isArchivedComplexExam(goal: LearningGoal): boolean {
-  return goal.id === 'a8525adc-fad3-53f5-953f-213bd37b09e8'
+function isArchivedMathExam(goal: LearningGoal): boolean {
+  const expected = ARCHIVED_MATH_EXAM_SHA256.get(goal.id)
+  return expected !== undefined
     && goal.extendedData?.applicabilityProjection === 'excluded'
     && goal.extendedData?.applicabilityMappingInheritance === 'boundary'
-    && createHash('sha256').update(JSON.stringify(goal)).digest('hex') ===
-      '3446fc891a82e6a5e0d0d47c00d29bf234947a30528ccd99949b4e3df0d0cf8f'
+    && createHash('sha256').update(JSON.stringify(goal)).digest('hex') === expected
 }
 
 function isCanonicalGymMathSek2Goal(goal: LearningGoal): boolean {

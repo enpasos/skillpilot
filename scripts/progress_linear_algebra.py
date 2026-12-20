@@ -19,6 +19,7 @@ MAP = ROOT + "reviews/course-map/"
 READINGS = (
     "fbb0d78369dde962f3bdbe897e7ad11281920c40",  # 13 December
     "07d1a596358d5be01d20d4380a88a22725ae2292",  # 18 December
+    "1b411038e38942f5c545375be4353457a29e1f96",  # 19 December, U6 (PR #584)
 )
 BERLIN = ZoneInfo("Europe/Berlin")
 

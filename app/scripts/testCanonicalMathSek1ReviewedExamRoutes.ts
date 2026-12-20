@@ -241,6 +241,14 @@ for (const key of ['gk', 'lk', 'sekii-gk', 'sekii-lk']) {
       if (result) return result
     }
   }
+  // The LK deck spans several blocks inside the complex numbers folder.
+  const complexDeck = '1eb0b286-2dac-5164-8d39-cd36c5704bc4'
+  const complexNumbers = children(view.rootNodes, '85b537b7-7dc6-59d3-ad44-b7300580a27f') ?? []
+  const direct = complexNumbers.filter(node => node.kind === 'goalEntry' && node.goalId === complexDeck
+    && node.projectionRole !== 'prerequisiteOnly')
+  assert.equal(direct.length, key.endsWith('lk') ? 1 : 0, view.viewId)
+  assert.equal(collectCompositionProjectionRoleGoalIds(view.rootNodes, byId).targetGoalIds.has(complexDeck),
+    key.endsWith('lk'), view.viewId)
   const tasks = children(view.rootNodes, 'math-e2-practice')!
   const index = tasks.findIndex(node => node.kind === 'goalEntry' && node.goalId === midpointTask)
   assert(index >= 0)

@@ -249,8 +249,16 @@ test('a whole walk with AutoPilot accepts the backend\'s goals and refuses the c
 
   const picked = structuredClone(walk)
   picked.snippets = walk.snippets
-  picked.turns[18] = { ...picked.turns[18], tools: [read(['y1']), start('y1')], order: ['tool', 'tool', 'coach'] }
+  picked.turns[18] = { ...picked.turns[18], tools: [ok('get_skillpilot_coach_context', {}, { offer: { frontierGoalIds: ['y1', 'y2'], autopilotChoiceGoalId: 'y2' } }), start('y1')], order: ['tool', 'tool', 'coach'] }
   assert.ok(evaluateWalk(picked).reasons.includes('goalChoice: in turn 18 the coach chose y1 with AutoPilot on'))
+
+  // The backend offered the goal and named no AutoPilot choice: starting it at the learner's request holds, as a finding.
+  const open = structuredClone(walk)
+  open.snippets = walk.snippets
+  open.turns[18] = { ...open.turns[18], tools: [read(['y1']), start('y1')], order: ['tool', 'tool', 'coach'] }
+  const openVerdict = evaluateWalk(open)
+  assert.ok(!openVerdict.reasons.some(reason => reason.startsWith('goalChoice:')))
+  assert.ok(openVerdict.findings.some(finding => finding.startsWith('goalChoice: in turn 18 the backend offered y1 with AutoPilot on but named no choice')))
 
   const plain = manualWalk()
   plain.turns[4] = { ...plain.turns[4], learner: 'weiter' }

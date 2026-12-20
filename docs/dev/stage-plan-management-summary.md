@@ -4,6 +4,20 @@
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
+## 19. Dezember 2026 – Wo übe ich die Karten zur Fahrt?
+
+**Sieben Stapel haben einen genaueren Platz.** Ohne Landeswahl finden Lernende die Karten zur Vorhersage und zur Beschleunigung direkt in den jeweiligen Bausteinen von E1. Die Karten zur Ladung aus Strommessungen liegen in Q1, weil sie zwei Bausteine verbinden. In Mathematik liegen die Karten zu komplexen Zahlen beim zugehörigen Thema im LK.
+
+**Gespeicherte Pläne behalten ihren Umfang.** Wer sich bereits auf den ersten von zwei Prüfungsterminen vorbereitet, setzt diese Arbeit nach dem Umzug der Stapel fort. Bei einer neuen Auswahl von E1 kommen die beiden Stapel hinzu.
+
+**Kein weiterer Baustein ist abgenommen.** Stapel mit Karten aus verschiedenen Halbjahren bleiben vorerst an der Schulstufe. Vor einer Aufteilung müssen wir für jede Karte den bisherigen Lernstand und den nächsten Übungstermin erhalten.
+
+## 19. Dezember 2026 – Wann ist die Fehlerquote zu hoch?
+
+**Zwei Aufgaben korrigiert, kein weiterer Baustein abgenommen.** Lernende bestimmen, ab wie vielen defekten Sensoren sie die Herstellerangabe verwerfen. Die Musterlösung hält die vereinbarte Fehlergrenze von fünf Prozent ein. Bei der Anrufaufgabe ist klar, wann die Unabhängigkeit der Zeitintervalle vorausgesetzt wird.
+
+**Offen bleibt die Anrechnung.** Die Anrufaufgabe bescheinigt zum Beispiel noch die Planung einer Erhebung, obwohl die Daten vorgegeben sind. Die [Korrekturen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261219-statistics-v1/README.md) lassen die früheren Ergebnisse bestehen.
+
 ## 19. Dezember 2026 – Welche Treffer zählen mit?
 
 **Kein weiterer Baustein ist abgenommen.** Im Sprint zählen weiter drei von fünf. Für zwei Bausteine steht die Entscheidung zum begründeten Verzicht auf Lernkarten aus.

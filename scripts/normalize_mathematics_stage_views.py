@@ -52,8 +52,17 @@ def structure(identifier, label, children):
                 childOrder={'after': []})
 
 
+def parent_index(goals):
+    parents = defaultdict(list)
+    for goal in goals.values():
+        for child in goal.get('contains', []):
+            parents[child.split(':')[-1]].append(goal['id'])
+    return parents
+
+
 class Normalizer:
     path_closings = ()
+    q3_editions = {}
 
     def __init__(self, root=ROOT, *, before_path_a=None, before_course=False):
         self.root = Path(root)
@@ -85,9 +94,10 @@ class Normalizer:
                 if before_path_a is not None:
                     goals = before_path_a['goals']
                 else:
-                    from math_course_predecessor import math_course_editions
+                    from math_course_predecessor import Q3_ASSESSMENT_EDITIONS, math_course_editions
                     current = read(path)
                     prior, previous = math_course_editions(current, self.root)
+                    self.q3_editions = Q3_ASSESSMENT_EDITIONS
                     published = previous['goals']
                     self.changed_demands = {
                         older['id'] for older, live in zip(prior['goals'], current['goals'])
@@ -104,18 +114,15 @@ class Normalizer:
                 self.math_atoms.update(g['id'] for g in goals if not g.get('contains'))
         self.cache = {}
         self.depth_cache = {}
-        self.parents = defaultdict(list)
-        for goal in self.goals.values():
-            for child in goal.get('contains', []):
-                self.parents[child.split(':')[-1]].append(goal['id'])
+        self.parents = parent_index(self.goals)
         if self.course_predecessor:
-            # The verified additions are leaves of the subject root. Keep the
-            # historical graph and its caches separate across all Land views.
+            # The archived editions used to belong to Q3. Build the historical
+            # parent index from the same graph as its atom and depth caches.
             self.predecessor_goals = self.goals | self.course_predecessor
             self.predecessor_math_atoms = self.math_atoms - appended
-            self.predecessor_parents = self.parents.copy()
             for task in appended:
-                del self.predecessor_goals[task], self.predecessor_parents[task]
+                del self.predecessor_goals[task]
+            self.predecessor_parents = parent_index(self.predecessor_goals)
             self.predecessor_atom_cache = {}
             self.predecessor_depth_cache = {}
             self.predecessor_prerequisite_cache = {}
@@ -3558,6 +3565,17 @@ class Normalizer:
     def refresh_course_preparations(self, view, prior):
         """Preserve each published Land placement unless its preparation demand changed."""
         before, former_targets = prior.order_scope(view)
+
+        # Whole Q3 subtrees inherit the new editions. The opened NRW collection
+        # and passive Sek I entries name the exams directly. Keep each role.
+        def update_editions(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    update_editions(node['children'])
+                elif node.get('goalId') in self.q3_editions:
+                    node['goalId'] = self.q3_editions[node['goalId']]
+
+        update_editions(view['rootNodes'])
         current, targets = self.order_scope(view)
         needed = (current - targets) & self.math_atoms
         former = (before - former_targets) & prior.math_atoms
@@ -3643,18 +3661,23 @@ class Normalizer:
                    for g in [basin, *self.goals[basin]['requires']]):
                 raise ValueError('Incomplete Hamburg function mean exercise')
         view = deepcopy(value)
+        # A generated Sek I excerpt may already name the current Q3 editions.
+        # Resolve its passive references against the catalog used for this pass.
+        previous_q3 = {new: old for old, new in self.q3_editions.items() if new not in self.goals}
         # The pinned base and duration inputs can still name the mixed task
         # directly. Replace that reference on this copy, preserving its role.
         # Whole Q4 subtrees already inherit the two new tasks from the catalog.
-        def split_mixed_task(nodes):
+        def replay_assessments(nodes):
             for i in reversed(range(len(nodes))):
                 node = nodes[i]
                 if node['kind'] == 'structure':
-                    split_mixed_task(node['children'])
+                    replay_assessments(node['children'])
+                elif node.get('goalId') in previous_q3:
+                    node['goalId'] = previous_q3[node['goalId']]
                 elif node.get('goalId') == COMPLEX_MIXED_TASK:
                     nodes[i:i+1] = [dict(node, goalId=g) for g in COMPLEX_CLOSING_TASKS]
 
-        split_mixed_task(view['rootNodes'])
+        replay_assessments(view['rootNodes'])
         self.repair_fraction_topic(view)
         self.repair_he_probability_place(view)
         self.repair_he_lower_stage_targets(view)

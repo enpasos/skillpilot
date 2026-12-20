@@ -4282,6 +4282,25 @@ function checkNationalPhysicsCourse(path: string) {
   assert(profile && courseLevels[profile] && !livePhysicsProfiles.has(profile), path)
   livePhysicsProfiles.add(profile)
   const expected = new Set(physicsCourse.decks[profile])
+  // Check direct homes independently of the generator. A deck shared by several
+  // blocks belongs to their grade or semester, never to one of the blocks alone.
+  const decksByUnit = new Map<string, string>()
+  const expectDeck = (unitId: string, deckId: string, offered: boolean) => {
+    assert.equal(expected.has(deckId), offered, view.viewId + ': ' + deckId)
+    if (!offered) return
+    const units = collectCompositionStructures(view.rootNodes, unitId)
+    assert.equal(units.length, 1, unitId)
+    const entries = units[0].children.filter(node => node.kind === 'goalEntry'
+      && node.goalId === deckId && node.projectionRole !== 'prerequisiteOnly')
+    assert.equal(entries.length, 1, view.viewId + ': ' + deckId + ' in ' + unitId)
+    decksByUnit.set(unitId, deckId)
+  }
+  expectDeck('physics-j8', '616e5896-9ad0-53a4-96ca-4c941aebe431', stage !== 'SekII')
+  expectDeck('e5aeee62-98e5-5e14-a939-1d475ccf2a20', 'c1812ded-4ed2-50af-80ae-7f3e52af9b1a', stage !== 'SekI')
+  expectDeck('7108eee3-95d4-5f99-aeec-c6575259b7a5', '327d1635-b6fe-546d-a779-3c82b57b6f62', stage !== 'SekI')
+  expectDeck('physics-q1', '3701f1c3-aa3d-59e9-8cfc-cac6df053f0c', stage !== 'SekI')
+  expectDeck('c9f3a6ea-6ddf-5589-bda6-83e1eac8ad40', '39eb74b9-41fa-5980-87d9-aaf819d9fc8b', courseProfile === 'LK')
+  expectDeck('45bba9ee-8538-5222-8926-0d5cd4777dca', '3bf7cf08-daa9-556b-9f02-7c83914be8f6', courseProfile === 'LK')
   for (const [phase, opening] of Object.entries(physicsCourse.openingIds)) {
     if (stage === 'CrossStage' || stage === phase) expected.add(opening)
   }
@@ -4289,6 +4308,8 @@ function checkNationalPhysicsCourse(path: string) {
     if (!courseLevels[profile].includes(block.level)) continue
     const ids = block.goalIds.filter(id => !block.plannedGoalIds?.includes(id))
     ids.push(...(block.practiceIds ?? []))
+    const deck = decksByUnit.get(block.id)
+    if (deck) ids.push(deck)
     if (block.taskId) ids.push(block.taskId)
     if (!ids.length) continue
     const units = collectCompositionStructures(view.rootNodes, block.id)
@@ -6082,14 +6103,19 @@ for (const row of h1RoleReceipt.views) {
   assert.equal(sha256(h2PriorRawByPath.get(row.path) ?? kkPriorOrCurrentRaw(row.path)), row.currentSha256)
 }
 type W1AtlasViewRow = (typeof w1VectorAtlas.views)[number]
-// The Physics views include the maths subtree as possible preparation. W1 saw one
-// combined exam there. Replay its slot only after checking both current roles.
+// The Physics views include the maths subtree as possible preparation. W1 saw the
+// combined Q4 exam and the earlier Q3 editions. Check their live roles before replay.
 const w1ComplexSplit = {
   former: 'a8525adc-fad3-53f5-953f-213bd37b09e8',
   core: '95445a98-d6c5-53e5-b4d9-b11e8a0ea962',
   matrix: '29a3514b-f2fa-577f-8888-f0bd6f408194',
   group: '57f07e66-800c-5f7e-99ab-11dd6e520eb1',
 }
+const w1Q3Group = 'f24096c6-6ca0-5c15-a2f5-7bdaec789a8d'
+const w1Q3Editions = [
+  { slot: 2, former: '99e45593-8509-5f51-832e-39ed2a9c10d9', current: '76f38b00-03a8-5afd-8bc8-f737abbb30cb' },
+  { slot: 4, former: 'c83dc2d1-f44f-5fae-86ce-280c68c3c55e', current: 'a03dc5af-44b4-53a6-9d82-fa5103d69374' },
+]
 // Per frozen view: target and support sets on the goals of the index; each
 // added support goal is a claim whose witness path is checked on the live
 // graph. A missing witness edge takes that claim out of the proof, by name.
@@ -6103,19 +6129,33 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
   const children = goalsById.get(group)?.contains ?? []
   const slot = children.indexOf(core)
   assert(slot >= 0 && children[slot + 1] === matrix && !children.includes(former), row.viewId)
-  assert(goalsById.get('72c22362-17b9-5b6a-804e-286819e380ef')?.contains?.includes(former))
+  const archive = goalsById.get('72c22362-17b9-5b6a-804e-286819e380ef')?.contains ?? []
+  assert(archive.includes(former))
   assert(!liveRoles.prerequisiteOnlyGoalIds.has(former) && !liveRoles.targetGoalIds.has(former), row.viewId)
   for (const id of [core, matrix]) {
     assert(liveRoles.prerequisiteOnlyGoalIds.has(id) && !liveRoles.targetGoalIds.has(id), row.viewId)
   }
   const prior = new Map(goalsById)
   prior.set(group, { contains: [...children.slice(0, slot), former, ...children.slice(slot + 2)] })
-  const replay = collectCompositionProjectionRoleGoalIds(view.rootNodes, prior)
-  assert.deepEqual(replay.targetGoalIds, liveRoles.targetGoalIds, row.viewId)
   const expected = new Set(liveRoles.prerequisiteOnlyGoalIds)
   expected.delete(core)
   expected.delete(matrix)
   expected.add(former)
+  const q3 = [...(goalsById.get(w1Q3Group)?.contains ?? [])]
+  for (const edition of w1Q3Editions) {
+    const { slot, former, current } = edition
+    assert(goalsById.has(former) && goalsById.has(current), row.viewId)
+    assert(q3[slot] === current && !q3.includes(former), row.viewId)
+    assert(archive.includes(former) && !archive.includes(current), row.viewId)
+    assert(!liveRoles.prerequisiteOnlyGoalIds.has(former) && !liveRoles.targetGoalIds.has(former), row.viewId)
+    assert(liveRoles.prerequisiteOnlyGoalIds.has(current) && !liveRoles.targetGoalIds.has(current), row.viewId)
+    q3[slot] = former
+    expected.delete(current)
+    expected.add(former)
+  }
+  prior.set(w1Q3Group, { contains: q3 })
+  const replay = collectCompositionProjectionRoleGoalIds(view.rootNodes, prior)
+  assert.deepEqual(replay.targetGoalIds, liveRoles.targetGoalIds, row.viewId)
   assert.deepEqual(replay.prerequisiteOnlyGoalIds, expected, row.viewId)
   const roles = { targetGoalIds: w1FrozenOnly(liveRoles.targetGoalIds), prerequisiteOnlyGoalIds: w1FrozenOnly(replay.prerequisiteOnlyGoalIds) }
   // S1.06 now offers the mechanics deck in lower-stage BW and BY. The
@@ -6163,8 +6203,11 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
   }
   return claimsLeft
 }
-for (const missing of [w1ComplexSplit.core, w1ComplexSplit.matrix]) {
-  const { group } = w1ComplexSplit
+for (const { group, missing } of [
+  { group: w1ComplexSplit.group, missing: w1ComplexSplit.core },
+  { group: w1ComplexSplit.group, missing: w1ComplexSplit.matrix },
+  ...w1Q3Editions.map(({ current }) => ({ group: w1Q3Group, missing: current })),
+]) {
   const incomplete = new Map(rawStagePreparationById)
   const entry = incomplete.get(group)!
   incomplete.set(group, { ...entry, contains: entry.contains!.filter(id => id !== missing) })
