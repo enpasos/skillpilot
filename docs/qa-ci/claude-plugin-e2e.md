@@ -340,7 +340,12 @@ Every evidence file states that layer and
   own messages and the coach's visible text, never a tool result, solution,
   rubric or catalog. In a block it picks the option the coach recommends,
   otherwise the first. In a whole walk it replies "weiter" to an offer.
-  The program rates the cards the coach opens, as in the suite above.
+  The program rates the cards the coach opens in the same turn, including
+  the last turn before a pause or the end of a conversation. A ready batch
+  needs one stored rating per card (up to 20). An empty box needs none.
+  Opening a ready batch in response to a pause fails the run. The state
+  after practice includes any goal that AutoPilot started on the last
+  rating. A task activated this way still has to appear in a coach reply.
 - **Planned slip** applies only to a block walkthrough without AutoPilot.
   The learner makes one small slip in a result the closing task asks for
   and names it in a private note that is never sent. The evidence records
@@ -362,20 +367,25 @@ A whole walk must start with no results or exam receipts. A learner must
 answer while each instructional goal is active before the coach saves it.
 A plain "weiter" alone cannot establish that work. The programs look for a
 declaration of a complete hand-in and mathematical work in the same message.
+Asking whether an answer is complete or announcing a later submission
+does not qualify.
 The reader still checks the substance of the solution. A truncated or overlong
 learner reply fails before it reaches the coach. A token or context cutoff
 also fails the coach turn. After the evaluation read, the score in the
-grading, the save and the exported pass must agree. The pass must match
-the point scale, task, rubric and bilingual material of that block.
+grading, the save and the exported pass must agree. The check distinguishes
+typeset decimal scores from individual deductions and pass marks. The pass
+must match the point scale, task, rubric and bilingual material of that block.
 
 Findings are listed with their turn and do not fail a run: visible working
 notes, text in another language than the course, mathematics written with
 Unicode symbols outside TeX, a goal started at the learner's request that the
 backend offered with AutoPilot on without naming a choice (with the unit cards
 due at that offer), a verdict before the evaluation read, a planned slip
-without deduction, a `STALE_STATE` right after a card practice that the coach
-repairs in the same turn, and in the walk a mastery saved after a plain
-"weiter".
+without deduction, and in the walk a mastery saved after a plain "weiter".
+The first connector call after card ratings can return `STALE_STATE`. It
+counts as a finding only if the coach reloads the context and successfully
+repeats the call for the same goal and scope in that turn. Otherwise the
+run fails.
 
 ```bash
 # Free: the test programs and the course bindings.
@@ -412,7 +422,8 @@ The programs log [host usage warnings](https://code.claude.com/docs/en/agent-sdk
 when either model stream emits a `rate_limit_event`. A warning at 95% usage
 or higher, a warning without usable utilization data or a rejection stops
 both course walks after their current turns. A batch lets its active blocks
-finish and starts no more. Advance warning is not guaranteed.
+finish and starts no more. If the host reports overage, both actors stop
+before the next model call. Advance warning is not guaranteed.
 
 Each recorded turn names the model that issued the coach's text and tool
 calls, and the model that wrote the learner reply. Prepared starts and fixed

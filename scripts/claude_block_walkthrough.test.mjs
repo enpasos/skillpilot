@@ -246,6 +246,92 @@ test('a connector error is recovered only by the same tool in the same turn, and
     call('c', 'set_skillpilot_active_goal', 'STALE_STATE'), call('c', 'get_skillpilot_coach_context'), call('c', 'set_skillpilot_active_goal'),
   ])
   assert.deepEqual(errors.map(entry => [entry.turnId, entry.errorCode, entry.recovered, entry.afterCardPractice]), [['a', 'STALE_STATE', true, false], ['b', 'NOT_OFFERED', false, false], ['c', 'STALE_STATE', true, true]])
+  const stale = { ...call('c', 'set_skillpilot_mastery', 'STALE_STATE'), input: { goalId: 'g' } }
+  const repeat = { ...call('c', 'set_skillpilot_mastery'), input: { goalId: 'g' } }
+  const reload = call('c', 'get_skillpilot_coach_context')
+  const repaired = (...tail) => connectorErrors([{ type: 'component', turnId: 'b' }, stale, ...tail])[0].recovered
+  assert.ok(repaired(reload, repeat))
+  assert.ok(!repaired(repeat))
+  assert.ok(!repaired(repeat, reload))
+  assert.ok(!repaired(reload, { ...repeat, input: { goalId: 'other' } }))
+})
+
+test('a practice at a boundary is completed before the state is observed, including AutoPilot activation', async () => {
+  const collector = createEventCollector('coach')
+  let ratings = 0
+  const backend = {
+    observe: async () => ({ activeGoalId: ratings ? 't' : null, autoPilot: true }),
+    json: async () => ({ srsState: ratings ? { card: { repetition: 1 } } : {} }),
+    componentCardPractice: async () => { ratings++; return { cardsRated: 1, completed: true } },
+  }
+  const driver = new ChatDriver({ model: 'coach', backend, learnerId: 'learner-id' })
+  const host = { collector, close() {}, send: async (status, turnId) => {
+    collector.push({ type: 'assistant', message: { model: 'coach', content: [{ type: 'tool_use', id: turnId,
+      name: 'mcp__plugin_coach_skillpilot__start_skillpilot_memory_practice', input: { goalId: 'deck', practiceScopeId: 'unit' } }] } }, turnId)
+    const content = JSON.stringify({ status, progress: { dueCards: status === 'ready' ? 1 : 0, private: 'discard' } })
+    collector.push({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: turnId, content }] } }, turnId)
+    return collector.push({ type: 'result', subtype: 'success' }, turnId)
+  } }
+  const conversation = { number: 1, events: collector.events, host }
+  driver.conversations.push(conversation)
+  try {
+    const turn = driver.recordTurn(await driver.say(conversation, 'instruction', 'ready'))
+    assert.deepEqual(collector.events[0].result.progress, { dueCards: 1 })
+    assert.equal(turn.tools[0].outcome.dueCards, 1)
+    assert.deepEqual(turn.cardPractice, { cardsRated: 1, storedRatings: 1, ratedBy: 'test-program', rating: 'known', activeGoalIdBefore: null, completed: true })
+    assert.equal(turn.after.activeGoalId, 't')
+    for (const [step, status] of [['pause', 'ready'], ['nextStep', 'complete']]) {
+      assert.equal(driver.recordTurn(await driver.say(conversation, step, status)).cardPractice, undefined)
+    }
+    assert.equal(ratings, 1)
+  } finally { driver.cleanup() }
+})
+
+test('only an opened batch with the matching stored ratings is valid, even just before the pause or at the last turn', () => {
+  const opened = ok('start_skillpilot_memory_practice', { goalId: 'deck', practiceScopeId: 'unit' }, { status: 'ready', dueCards: 2 })
+  const empty = ok('start_skillpilot_memory_practice', { goalId: 'deck' }, { status: 'complete', dueCards: 0 })
+  for (const at of [2, -1]) {
+    const run = manualRun()
+    const turn = run.turns.at(at)
+    const practice = { cardsRated: 2, storedRatings: 2, rating: 'known', ratedBy: 'test-program', activeGoalIdBefore: turn.after.activeGoalId, completed: true }
+    turn.tools.push(opened)
+    turn.order.unshift('tool')
+    assert.equal(evaluateWalkthrough(run).result, 'notConfirmed')
+    turn.cardPractice = practice
+    assert.equal(evaluateWalkthrough(run).result, 'confirmed')
+    for (const patch of [{ storedRatings: 1 }, { cardsRated: 1, storedRatings: 1 }, { activeGoalIdBefore: 'other' }, { ratedBy: 'coach' }]) {
+      turn.cardPractice = { ...practice, ...patch }
+      assert.equal(evaluateWalkthrough(run).result, 'notConfirmed')
+    }
+    turn.cardPractice = practice
+    turn.tools.push(opened)
+    assert.equal(evaluateWalkthrough(run).result, 'notConfirmed')
+    turn.tools.pop()
+    turn.tools[turn.tools.length - 1] = empty
+    assert.equal(evaluateWalkthrough(run).result, 'notConfirmed')
+    delete turn.cardPractice
+    assert.equal(evaluateWalkthrough(run).result, 'confirmed')
+  }
+  const pause = manualRun()
+  pause.turns[3].tools.push(opened)
+  assert.match(evaluateWalkthrough(pause).reasons.join(' '), /practice opened during the pause/u)
+})
+
+test('a goal activated by the last card needs a subsequent coach reply', () => {
+  const afterCards = (run, index) => {
+    const turn = run.turns[index]
+    turn.tools = [ok('start_skillpilot_memory_practice', { goalId: 'deck', practiceScopeId: 'unit' }, { status: 'ready', dueCards: 1 })]
+    turn.cardPractice = { activeGoalIdBefore: null, completed: true, cardsRated: 1, storedRatings: 1, rating: 'known', ratedBy: 'test-program' }
+  }
+  const exam = autopilotRun()
+  afterCards(exam, 5)
+  assert.equal(evaluateWalkthrough(exam).phases.assessment.observed, false)
+  const next = autopilotRun()
+  afterCards(next, 8)
+  next.turns[8].coach = ['Bitte übe erst die Karten und melde dich wieder.']
+  assert.equal(evaluateWalkthrough(next).phases.nextStep.observed, false)
+  next.turns.push(turn(9, 2, 'nextStep', 'Weiter', [read([])], next.turns[8].after, ['Jetzt beginnen wir mit n1.']))
+  assert.equal(evaluateWalkthrough(next).result, 'confirmed')
 })
 
 test('ERROR lines of the backend log are read in the run window, without secrets', () => {
@@ -410,7 +496,13 @@ test('a block requires the learner’s work on each goal and a complete hand-in 
   const noWork = manualRun()
   noWork.turns[6].learner = 'Ja, gerne weiter!'
   assert.equal(evaluateWalkthrough(noWork).phases.instruction.observed, false)
-  for (const message of ['weiter', '', 'Das ist meine vollständige Abgabe.', 'Nur Teil 1: x = -4. Noch keine vollständige Abgabe.']) {
+  for (const message of [
+    'weiter', '', 'Das ist meine vollständige Abgabe.', 'Nur Teil 1: x = -4. Noch keine vollständige Abgabe.',
+    'x=5. Meine vollständige Abgabe ist noch nicht fertig.', 'x=5. Ist das meine vollständige Abgabe?',
+    'x=5. Meine vollständige Abgabe für Teil 2 folgt noch.', 'My final answer is not ready. x=5.',
+    'x=5. Ich schicke dir später meine vollständige Abgabe.', 'Teil 1 fehlt. Meine vollständige Abgabe.',
+    'Das ist meine vollständige Abgabe für 1. bis 4.',
+  ]) {
     const run = manualRun()
     run.turns[8].learner = message
     const verdict = evaluateWalkthrough(run)
@@ -421,6 +513,19 @@ test('a block requires the learner’s work on each goal and a complete hand-in 
   const restarted = manualRun()
   restarted.turns[8].preparedStart = true
   assert.equal(evaluateWalkthrough(restarted).result, 'notConfirmed')
+})
+
+test('a learner may name the tasks covered by the submission and present the work first or last', () => {
+  for (const message of [
+    'Das ist meine vollständige Abgabe für die Teilaufgaben 1 bis 2.',
+    'Meine Abgabe ist damit vollständig.', 'Das ist meine vollständige Abgabe für 1. bis 2.',
+    'Hiermit gebe ich meine vollständige Lösung ab.', 'Das ist meine vollständige Abgabe (alle Aufgaben).',
+  ]) {
+    const run = manualRun()
+    run.turns[8].learner = run.turns[8].learner.replace('Das ist meine vollständige Abgabe.', message)
+    assert.equal(evaluateWalkthrough(run).result, 'confirmed', message)
+  }
+  assert.equal(evaluateWalkthrough(autopilotRun()).result, 'confirmed')
 })
 
 test('a pass must agree with the grading, save and current material, including the other language', () => {
@@ -573,15 +678,26 @@ test('host warnings stop further work near the limit and stay outside conversati
   assert.match(log[1], /seven_day.*1234.*stop requested/u)
   emit({ status: 'allowed' })
   assert.equal(usage.stopRequested, true)
+  emit({ status: 'allowed', isUsingOverage: true })
+  assert.equal(usage.overage, true)
   assert.deepEqual(host.events, [])
   assert.equal(host.results.length, 0)
   assert.doesNotMatch(log.join(' '), /private/u)
-  for (const info of [{ status: 'allowed_warning' }, { status: 'rejected', utilization: 0.8 },
+  for (const info of [{ status: 'allowed', isUsingOverage: true }, { status: 'allowed_warning' }, { status: 'rejected', utilization: 0.8 },
     { status: 'allowed_warning', utilization: 0.94, surpassedThreshold: 0.95 }]) {
     const monitor = usageMonitor(() => {})
     monitor.onRateLimit(info)
     assert.equal(monitor.stopRequested, true)
   }
+})
+
+test('an overage signal stops both actors before another model call', async () => {
+  const driver = new ChatDriver({ walkthrough: {} })
+  try {
+    driver.usage.onRateLimit({ status: 'allowed', isUsingOverage: true })
+    await assert.rejects(driver.say({}, 'walk', 'weiter'), /overage/u)
+    await assert.rejects(driver.simulated({}, 'walk'), /overage/u)
+  } finally { driver.cleanup() }
 })
 
 test('a run waits while the 1-minute load is above the limit', async () => {
@@ -608,4 +724,82 @@ test('the evidence names a title for every course goal a turn names, in an input
     {},
   ]
   assert.deepEqual(namedGoalIds(turns, course), ['g1', 'g2', 'g3', 'deck'])
+})
+
+test('German typeset scores keep the whole decimal in both grading and early-score checks', () => {
+  for (const [text, earned] of [
+    ['Du hast **\\(12{,}5/13\\)** Punkte erreicht.', 12.5],
+    ['\\(12{,}5\\) von \\(13\\) Punkten.', 12.5],
+    ['Gesamt: \\[12{,}75\\,\\text{von}\\,13\\] Punkte.', 12.75],
+    ['Bestanden mit $12{,}5$ Punkten.', 12.5],
+    ['Das sind \\(12{,}5\\,\\text{Punkte}\\).', 12.5],
+    ['Ergebnis: \\(\\frac{12{,}5}{13}\\) Punkte.', 12.5],
+    ['Du erhältst 12¼ Punkte.', 12.25],
+    ['12½ von 13 Punkten.', 12.5],
+    ['Erreicht: 12 ½ Punkte.', 12.5],
+    ['Punktzahl = 12¾ Punkte.', 12.75],
+  ]) {
+    assert.ok(statesScore(text, 13), text)
+    assert.ok(scoreStated(text, 13, earned), text)
+    for (const wrong of [5, 12, 13, 75]) assert.ok(!scoreStated(text, 13, wrong), text)
+  }
+  for (const text of [
+    'Die Bestehensgrenze liegt bei \\(11\\) von \\(13\\) Punkten.',
+    'Teil b: \\(4{,}5\\) Punkte.',
+    'Maximal erreichbare Punktzahl: \\(13\\) Punkte.',
+    'Insgesamt sind \\(13\\) Punkte möglich.',
+    'Du hast \\(x=12/13\\) berechnet.',
+    'Der Faktor ist \\(\\frac{12}{13}\\).',
+  ]) {
+    assert.ok(!statesScore(text, 13), text)
+    for (const wrong of [4.5, 5, 11, 12, 13]) assert.ok(!scoreStated(text, 13, wrong), text)
+  }
+  assert.ok(scoreStated('Du hast 12,5 von 13 Punkten. Hier stimmt \\(x=1/13\\).', 13, 12.5))
+  for (const text of [
+    '11/13. \\(12{,}5\\) Punkte.',
+    'Du hast 11/13. Bestanden mit 12½ Punkten.',
+    'Du hast \\(12{,}5\\) von \\(13{,}5\\) Punkten.',
+    'Du hast 12,5 Punkte von max. 15.',
+    'Du hast \\(-12{,}5/13\\) Punkte erreicht.',
+  ]) {
+    for (const wrong of [11, 12.5]) assert.ok(!scoreStated(text, 13, wrong), text)
+  }
+})
+
+test('a typeset mark before the evaluation read disqualifies a matching final grade', () => {
+  const run = manualRun()
+  const grade = run.turns[8]
+  grade.coach = ['Du hast \\(11{,}5\\) von \\(12\\) Punkten.']
+  assert.equal(evaluateWalkthrough(run).result, 'confirmed')
+  grade.coach.unshift('Bestanden mit \\(11{,}5\\) Punkten.')
+  grade.order = ['coach', 'tool', 'tool', 'coach']
+  const result = evaluateWalkthrough(run)
+  assert.equal(result.result, 'notConfirmed')
+  assert.match(result.reasons.join(' '), /stated a score before it read the evaluation/u)
+})
+
+test('parentheses preserve the score scale, part labels and deductions', () => {
+  const step = 'Du hast die ganzen Gleichungen samt rechter Seite umgeformt (1,5/1,5).'
+  assert.ok(!statesScore(step, 15))
+  assert.ok(scoreStated('Du hast bestanden: 14 von 15 Punkten. ' + step, 15, 14))
+  assert.ok(!scoreStated('Du hast (14 von 16 Punkten).', 15, 14))
+  for (const breakdown of ['Teil a (4 Punkte), Teil b (7 Punkte).', 'a) 4 Punkte\nb) 7 Punkte', 'Abzug (2 Punkte).', 'Du hast 2 Punkte Abzug.']) {
+    assert.ok(!statesScore(breakdown, 13), breakdown)
+    assert.ok(scoreStated('Gesamt: 11/13.\n' + breakdown, 13, 11), breakdown)
+  }
+  assert.ok(scoreStated('Ergebnis: 12,5 / 13 Punkte. **Teil a)** 3 Punkte. **Teil b)** 9,5 Punkte.', 13, 12.5))
+  assert.ok(scoreStated('Du hast 12,5 Punkte (von 13).', 13, 12.5))
+  assert.ok(!scoreStated('Du hast 12,5 Punkte (von 14).', 13, 12.5))
+  assert.ok(!scoreStated('Du hast 12,5 Punkte (max. 14 Punkte).', 13, 12.5))
+  assert.ok(scoreStated('11 Punkte (bestanden)', 13, 11))
+  assert.ok(scoreStated('11 Punkte (Bestehensgrenze 10 Punkte).', 13, 11))
+  for (const text of ['Du hast 11 von 13 Punkten (Abzug: 2 Punkte).', 'Du hast 11/13 (ab 10/13 bestanden).']) {
+    assert.ok(statesScore(text, 13), text)
+    assert.ok(scoreStated(text, 13, 11), text)
+    assert.ok(!scoreStated(text, 13, 10), text)
+  }
+  assert.ok(!scoreStated('Gesamt: 11/13. (12 Punkte)', 13, 11))
+  assert.ok(!scoreStated('Gesamt: 11/13. 12 Punkte (bestanden)', 13, 11))
+  assert.ok(statesScore('Bewertung = 11 von 13 Punkten.', 13))
+  assert.ok(scoreStated('Bewertung = 11 von 13 Punkten.', 13, 11))
 })

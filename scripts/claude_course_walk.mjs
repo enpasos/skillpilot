@@ -28,9 +28,9 @@ import { checkedSources, childEnvironment, compareVersions, readBackendState, re
 import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY } from './claude_plugin_e2e_assertions.mjs'
 import {
   CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
-  backendLogErrors, backendLogOffset, backendLogSince, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
+  backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
   evidenceDirectoryOf, examPass, examProblems, examReview, examSnippets, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation, namedGoalIds,
-  learnerContinues, mastered, readCourse, readJson, registeredFiles, root, runBindings, scoreStated, sha, turnContext, unique, usageMonitor,
+  learnerContinues, mastered, readCourse, readJson, recoveredCall, registeredFiles, root, runBindings, scoreStated, sha, turnContext, unique, usageMonitor,
   validateWalkthroughConfig, waitForLoad, writeState,
 } from './claude_block_walkthrough.mjs'
 
@@ -153,19 +153,21 @@ export function nextAction({ plan, before, turns, paused, stall, walk, costUsd, 
  */
 export function turnConnectorErrors(turns) {
   const errors = []
-  turns.forEach((turn, at) => {
-    const previous = turns[at - 1]
-    const afterCards = Boolean(previous && previous.conversation === turn.conversation && previous.cardPractice)
+  let practiceIn = null
+  for (const turn of turns) {
     const tools = (turn.tools ?? []).filter(tool => tool.source === 'skillpilot')
     tools.forEach((tool, position) => {
+      const afterCards = practiceIn === turn.conversation && tool.outcome?.errorCode === 'STALE_STATE'
+      practiceIn = null
       if (tool.outcome?.ok || tool.outcome?.completed === false) return
       const errorCode = tool.outcome?.errorCode ?? 'UNPARSED_TOOL_ERROR'
       errors.push({
-        turn: turn.index, name: tool.name, errorCode, afterCardPractice: afterCards && position === 0 && errorCode === 'STALE_STATE',
-        recovered: tools.slice(position + 1).some(other => other.name === tool.name && other.outcome?.ok === true),
+        turn: turn.index, name: tool.name, errorCode, afterCardPractice: afterCards,
+        recovered: recoveredCall(tool, tools.slice(position + 1), afterCards, other => other.outcome?.ok === true),
       })
     })
-  })
+    if (turn.cardPractice) practiceIn = turn.conversation
+  }
   return errors
 }
 
@@ -184,7 +186,7 @@ const savedGoal = tool => tool.outcome?.savedGoalId ?? tool.input?.goalId
 export function evaluateWalk(run) {
   const { mode, plan, turns, conversations, final, pauseText, coverageMinimum, snippets, resumeWindow = 4, locale = 'de', status = 'complete', titles = new Map() } = run
   const autoPilot = mode === 'autopilot'
-  const reasons = []
+  const reasons = cardPracticeProblems(turns)
   const findings = []
   const { before, afterWork } = turnContext(turns, conversations)
   const title = goalId => titles.get(goalId) ?? null
@@ -501,8 +503,6 @@ async function walkConversation({ driver, store, plan, walkthrough, control, log
   }
   try {
     const opened = await driver.say(conversation, reason, conversation.prompt, { preparedStart: true })
-    // The headless host shows no card component: the program rates the cards the coach opened before the learner writes again.
-    await driver.practiseCards(conversation)
     flush(opened)
     for (;;) {
       const decision = nextAction({ plan, before: conversation.before, turns: records, paused: control.paused, stall: control.stall, walk, costUsd: control.costUsd(), stopRequested: control.stopRequested })
@@ -516,7 +516,6 @@ async function walkConversation({ driver, store, plan, walkthrough, control, log
       const costBefore = driver.learnerCostUsd
       const turn = await driver.simulated(conversation, decision.escalate ? 'escalation' : 'walk', { persona: decision.escalate ? walkthrough.persona : walk.persona, visibleConversations: [conversation] })
       turn.learnerUsd = driver.learnerCostUsd - costBefore
-      await driver.practiseCards(conversation)
       flush(turn, decision.escalate ? { escalated: true } : {})
     }
   } catch (caught) {

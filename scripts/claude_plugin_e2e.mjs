@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
-import { APP_ONLY_TOOLS, CARD_PRACTICE, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, unknownSuiteTools, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
+import { APP_ONLY_TOOLS, CARD_PRACTICE, MEMORY_PRACTICE, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, unknownSuiteTools, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const PLUGIN_SOURCE = 'ai/claude/plugin/skillpilot-coach-v1'
@@ -234,6 +234,9 @@ export function createEventCollector(candidateName, onRateLimit) {
         try {
           const parsed = JSON.parse(text)
           if (isObject(parsed)) event.result = Object.fromEntries(RESULT_FIELDS.filter(key => key in parsed).map(key => [key, parsed[key]]))
+          if (event.source === 'skillpilot' && event.name === MEMORY_PRACTICE && Number.isSafeInteger(parsed?.progress?.dueCards)) {
+            event.result.progress = { dueCards: parsed.progress.dueCards }
+          }
           const offer = event.source === 'skillpilot' ? contextOffer(parsed) : undefined
           if (offer) event.offer = offer
         } catch { /* plain tool text carries no authoritative state */ }
